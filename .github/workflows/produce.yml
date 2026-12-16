@@ -2,6 +2,9 @@ name: produce
 on:
   schedule: [{cron: "7 15 * * *"}, {cron: "37 22 * * *"}]   # ~10am & ~5:30pm US Eastern
   workflow_dispatch:
+    inputs:
+      privacy: {description: 'YouTube privacy for this run', default: '', type: string}
+      format: {description: 'trivia or flags (blank = learning loop picks)', default: '', type: string}
 permissions: {contents: write}
 concurrency: {group: state}
 env:
@@ -23,13 +26,13 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
-      - run: python src/make_video.py --out out
+      - run: python src/make_video.py --out out ${{ inputs.format && format('--format {0}', inputs.format) || '' }}
       - name: Upload to YouTube
         if: env.YT_REFRESH_TOKEN != ''
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
         run: python src/upload_youtube.py out/*.json
       - name: Publish release (download on phone -> post to TikTok)
         env: {GH_TOKEN: "${{ github.token }}"}
