@@ -38,6 +38,9 @@ def main():
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
+    made_p = ROOT / "state/made.json"
+    made = json.loads(made_p.read_text()) if made_p.exists() else []
+    ep = len(made) + 1
     fmt = a.format or learn.choose({"format": ["trivia", "flags"]}, rng)["format"]
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.utcnow().strftime("%Y%m%d-%H%M")
@@ -48,7 +51,7 @@ def main():
         arms = learn.choose({"hook": FLAG_HOOKS, **common}, rng)
         hook, voice, theme = arms["hook"], arms["voice"], int(arms["theme"])
         dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, theme)
-        title = f"{hook} 🚩 Find the odd flag #flags #geography #shorts"[:100]
+        title = f"{hook} 🚩 Find the odd flag (Ep {ep}) #flags #geography #shorts"[:100]
         desc = ("Find the odd flag out in every round. Each round gets harder. Comment your score!\n\n"
                 "#flags #geography #puzzle #spotthedifference #brainteaser #shorts")
         cap = f"{hook} How many did you find? 👇 #flags #geography #puzzle #fyp"
@@ -62,7 +65,7 @@ def main():
         hook, voice, theme = arms["hook"], arms["voice"], int(arms["theme"])
         dur = render.build(qs, name, hook, voice, mp4, tts_factory(), seed, theme)
         tag = TAGS[name]
-        title = f"{hook} | {name} Quiz 🧠 #{tag}quiz #shorts"[:100]
+        title = f"{hook} | {name} Quiz (Ep {ep}) 🧠 #{tag}quiz #shorts"[:100]
         desc = (f"{name} trivia quiz: 8 questions from easy to hard. Comment your score!\n\n"
                 f"#quiz #trivia #{tag} #{tag}quiz #brainteaser #generalknowledge #shorts\n\n"
                 "Questions from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.")
@@ -72,6 +75,8 @@ def main():
     meta = {"file": mp4.name, "title": title, "description": desc, "category": arms.get("category", "Flags"),
             "seed": seed, "arms": arms, "duration": round(dur, 1), "tiktok_caption": cap, **extra}
     (out / f"quiz-{stamp}.json").write_text(json.dumps(meta, indent=2))
+    made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    made_p.write_text(json.dumps(made, indent=1))
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
 
 

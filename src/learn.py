@@ -3,7 +3,7 @@
 state/videos.json  : [{id, published, arms:{category,hook,voice,theme}}]  (written by upload_youtube.py)
 state/weights.json : {dimension: {option: [n, mean_log_views, var]}}       (written here, read by choose())
 """
-import datetime as dt, json, math, os, random
+import datetime as dt, json, math, os, random, re
 from pathlib import Path
 import requests
 
@@ -29,9 +29,36 @@ def choose(options: dict, rng=random) -> dict:
     return pick
 
 
+def sync_channel(key, vids):
+    """Find manually uploaded videos on the channel and link them to what we made via '(Ep N)' in the title."""
+    cfg = ROOT / "state/config.json"; made_p = ROOT / "state/made.json"
+    if not cfg.exists() or not made_p.exists(): return vids
+    handle = json.loads(cfg.read_text()).get("youtube_handle")
+    made = {m["ep"]: m for m in json.loads(made_p.read_text())}
+    api = "https://www.googleapis.com/youtube/v3/"
+    ch = requests.get(api + "channels", params={"part": "contentDetails", "forHandle": handle, "key": key}, timeout=30).json()
+    if not ch.get("items"): print("channel not found:", handle); return vids
+    plist = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    known, token = {v["id"] for v in vids}, None
+    for _ in range(10):  # up to 500 latest uploads
+        r = requests.get(api + "playlistItems", params={"part": "snippet", "playlistId": plist, "maxResults": 50,
+                         "pageToken": token, "key": key}, timeout=30).json()
+        for it in r.get("items", []):
+            sn = it["snippet"]; vid = sn["resourceId"]["videoId"]
+            m = re.search(r"\(Ep (\d+)\)", sn["title"])
+            if vid in known or not m or int(m.group(1)) not in made: continue
+            vids.append({"id": vid, "published": sn["publishedAt"].replace("Z", "+00:00"),
+                         "arms": made[int(m.group(1))]["arms"], "ep": int(m.group(1))}); known.add(vid)
+        token = r.get("nextPageToken")
+        if not token: break
+    return vids
+
+
 def update():
     key = os.environ["YT_API_KEY"]
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
+    vids = sync_channel(key, vids)
+    print("tracked videos:", len(vids))
     now = dt.datetime.now(dt.timezone.utc)
     ripe = [v for v in vids if (now - dt.datetime.fromisoformat(v["published"])).total_seconds() > MIN_AGE_H * 3600]
     views = {}
