@@ -10,10 +10,9 @@ import requests
 STATE = Path(__file__).resolve().parent.parent / "state" / "used_questions.json"
 
 # OpenTDB category id -> display name (only categories that read well aloud)
-CATEGORIES = {
+CATEGORIES = {  # broad-appeal only; niche categories (games, books, art) gave obscure questions
     9: "General Knowledge", 17: "Science", 22: "Geography", 23: "History",
-    27: "Animals", 11: "Movies", 12: "Music", 21: "Sports", 18: "Tech",
-    20: "Mythology", 10: "Books", 25: "Art", 15: "Video Games",
+    27: "Animals", 11: "Movies", 12: "Music", 21: "Sports",
 }
 FALLBACK = {  # category name -> OpenTriviaQA file
     "General Knowledge": "general", "Science": "science-technology", "Geography": "geography",
