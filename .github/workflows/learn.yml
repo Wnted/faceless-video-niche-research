@@ -1,0 +1,21 @@
+name: learn
+on:
+  schedule: [{cron: "17 5 * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: state}
+jobs:
+  learn:
+    if: vars.PAUSED != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
+        run: python src/learn.py | tee -a $GITHUB_STEP_SUMMARY
+      - run: |
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add state; git commit -qm "learn: update weights" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

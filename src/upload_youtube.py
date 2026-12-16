@@ -1,0 +1,35 @@
+"""Upload a rendered video to YouTube and record it for the learning loop.
+Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, optional YT_PRIVACY (public|unlisted|private)."""
+import datetime as dt, json, os, sys
+from pathlib import Path
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+ROOT = Path(__file__).resolve().parent.parent
+VIDS = ROOT / "state/videos.json"
+
+
+def main(meta_path):
+    meta = json.loads(Path(meta_path).read_text())
+    creds = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], client_id=os.environ["YT_CLIENT_ID"],
+                        client_secret=os.environ["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token",
+                        scopes=["https://www.googleapis.com/auth/youtube.upload"])
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    body = {"snippet": {"title": meta["title"], "description": meta["description"], "categoryId": "27",
+                        "tags": ["quiz", "trivia", meta["category"].lower(), "brain teaser", "shorts"],
+                        "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+            "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"), "selfDeclaredMadeForKids": False}}
+    media = MediaFileUpload(str(Path(meta_path).with_name(meta["file"])), mimetype="video/mp4", resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
+    vids.append({"id": resp["id"], "published": dt.datetime.now(dt.timezone.utc).isoformat(), "arms": meta["arms"]})
+    VIDS.write_text(json.dumps(vids, indent=1))
+    print("uploaded https://youtube.com/shorts/" + resp["id"])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

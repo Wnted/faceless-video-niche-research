@@ -1,0 +1,61 @@
+"""Learning loop: real YouTube views -> Thompson-sampling weights for each creative choice.
+
+state/videos.json  : [{id, published, arms:{category,hook,voice,theme}}]  (written by upload_youtube.py)
+state/weights.json : {dimension: {option: [n, mean_log_views, var]}}       (written here, read by choose())
+"""
+import datetime as dt, json, math, os, random
+from pathlib import Path
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+VIDS, WEIGHTS = ROOT / "state/videos.json", ROOT / "state/weights.json"
+MIN_AGE_H, EXPLORE = 48, 0.15  # judge a video after 48 h; 15% pure exploration
+
+
+def choose(options: dict, rng=random) -> dict:
+    """Pick one option per dimension. Untested options are tried first, then Thompson sampling."""
+    w = json.loads(WEIGHTS.read_text()) if WEIGHTS.exists() else {}
+    pick = {}
+    for dim, opts in options.items():
+        stats = w.get(dim, {})
+        untested = [o for o in opts if stats.get(o, [0])[0] < 2]
+        if untested or rng.random() < EXPLORE:
+            pick[dim] = rng.choice(untested or opts); continue
+        prior = sum(s[1] for s in stats.values()) / len(stats)
+        def draw(o):
+            n, mean, var = stats[o]
+            return rng.gauss((mean * n + prior) / (n + 1), math.sqrt((var or 1.0) / (n + 1)))
+        pick[dim] = max(opts, key=draw)
+    return pick
+
+
+def update():
+    key = os.environ["YT_API_KEY"]
+    vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
+    now = dt.datetime.now(dt.timezone.utc)
+    ripe = [v for v in vids if (now - dt.datetime.fromisoformat(v["published"])).total_seconds() > MIN_AGE_H * 3600]
+    views = {}
+    for i in range(0, len(ripe), 50):
+        ids = ",".join(v["id"] for v in ripe[i:i + 50])
+        r = requests.get("https://www.googleapis.com/youtube/v3/videos",
+                         params={"part": "statistics", "id": ids, "key": key}, timeout=30).json()
+        for it in r.get("items", []):
+            s = it["statistics"]
+            # reward: log views, bonus for engagement (likes+comments drive the Shorts feed)
+            views[it["id"]] = math.log1p(int(s.get("viewCount", 0))) + 2 * (int(s.get("likeCount", 0)) + 3 * int(s.get("commentCount", 0))) / max(1, int(s.get("viewCount", 1)))
+    acc = {}
+    for v in ripe:
+        if v["id"] not in views: continue
+        v["reward"] = round(views[v["id"]], 3)
+        for dim, opt in v["arms"].items():
+            acc.setdefault(dim, {}).setdefault(opt, []).append(v["reward"])
+    w = {d: {o: [len(r), sum(r) / len(r), (sum((x - sum(r) / len(r)) ** 2 for x in r) / (len(r) - 1)) if len(r) > 1 else 1.0]
+             for o, r in opts.items()} for d, opts in acc.items()}
+    WEIGHTS.write_text(json.dumps(w, indent=1)); VIDS.write_text(json.dumps(vids, indent=1))
+    for d, opts in w.items():
+        best = max(opts.items(), key=lambda kv: kv[1][1])
+        print(f"{d:9} best={best[0]!r} (n={best[1][0]}, score={best[1][1]:.2f})")
+
+
+if __name__ == "__main__":
+    update()

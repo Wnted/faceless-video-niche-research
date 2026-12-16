@@ -1,0 +1,20 @@
+name: research
+on:
+  schedule: [{cron: "23 6 * * 1"}]   # Mondays
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: state}
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests playwright && python -m playwright install --with-deps chromium
+      - env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
+        run: python src/research.py | tee -a $GITHUB_STEP_SUMMARY
+      - run: |
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add research; git commit -qm "research: weekly data" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

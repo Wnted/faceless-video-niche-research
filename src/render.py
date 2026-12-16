@@ -1,0 +1,242 @@
+"""Render a vertical 1080x1920 trivia quiz video (frames via Pillow -> ffmpeg)."""
+import math, subprocess, wave
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+FONTS = ROOT / "assets" / "fonts"
+W, H, FPS, SR = 1080, 1920, 30, 24000
+CD = 2.4  # countdown seconds
+_font_cache = {}
+
+THEMES = [  # bg top, bg bottom, card, accent, text, option bg
+    ((24, 16, 64), (88, 28, 135), (255, 255, 255), (250, 204, 21), (20, 20, 35), (255, 255, 255)),
+    ((8, 47, 73), (14, 116, 144), (255, 255, 255), (251, 146, 60), (15, 23, 42), (240, 249, 255)),
+    ((17, 24, 39), (55, 65, 81), (250, 250, 250), (52, 211, 153), (17, 24, 39), (255, 255, 255)),
+    ((76, 5, 25), (190, 18, 60), (255, 255, 255), (253, 224, 71), (30, 10, 20), (255, 241, 242)),
+    ((6, 78, 59), (16, 185, 129), (255, 255, 255), (253, 186, 116), (6, 40, 30), (236, 253, 245)),
+    ((30, 27, 75), (67, 56, 202), (255, 255, 255), (244, 114, 182), (20, 18, 50), (238, 242, 255)),
+]
+GREEN, RED_DIM = (34, 197, 94), (120, 120, 130)
+DIFF_COL = {"easy": (34, 197, 94), "medium": (245, 158, 11), "hard": (239, 68, 68)}
+
+
+def font(weight, size):
+    k = (weight, size)
+    if k not in _font_cache:
+        _font_cache[k] = ImageFont.truetype(str(FONTS / f"Inter-{weight}.otf"), size)
+    return _font_cache[k]
+
+
+def wrap(draw, text, weight, size, max_w, max_lines, min_size=34):
+    while True:
+        f, words, lines, cur = font(weight, size), text.split(), [], ""
+        for w_ in words:
+            t = (cur + " " + w_).strip()
+            if draw.textlength(t, font=f) <= max_w:
+                cur = t
+            else:
+                lines.append(cur); cur = w_
+        lines.append(cur)
+        if len(lines) <= max_lines or size <= min_size:
+            return f, lines
+        size -= 4
+
+
+def center_text(d, lines, f, cx, y, fill, gap=1.18, stroke=0, stroke_fill=None):
+    lh = f.size * gap
+    for i, ln in enumerate(lines):
+        d.text((cx, y + i * lh), ln, font=f, fill=fill, anchor="ma", stroke_width=stroke, stroke_fill=stroke_fill)
+    return y + len(lines) * lh
+
+
+def gradient(top, bottom, rng):
+    y = np.linspace(0, 1, H)[:, None, None]
+    arr = (np.array(top) * (1 - y) + np.array(bottom) * y).repeat(W, 1).astype(np.float32)
+    img = Image.fromarray(arr.clip(0, 255).astype(np.uint8))
+    glow = Image.new("L", (W, H), 0); g = ImageDraw.Draw(glow)
+    for _ in range(5):  # soft bokeh blobs
+        x, yy, r = rng.integers(0, W), rng.integers(0, H), rng.integers(150, 380)
+        g.ellipse((x - r, yy - r, x + r, yy + r), fill=int(rng.integers(25, 60)))
+    glow = glow.filter(ImageFilter.GaussianBlur(90))
+    return Image.composite(Image.new("RGB", (W, H), (255, 255, 255)), img, glow)
+
+
+class Scene:
+    def __init__(self, theme, rng):
+        self.t, self.rng = theme, rng
+        self.bg = gradient(theme[0], theme[1], rng)
+
+    def intro(self, hook, category):
+        im = self.bg.copy(); d = ImageDraw.Draw(im)
+        f, lines = wrap(d, hook.upper(), "Black", 120, 900, 4)
+        y = center_text(d, lines, f, W // 2, 520, (255, 255, 255), stroke=6, stroke_fill=(0, 0, 0))
+        tag = f"{category.upper()} QUIZ"; ft = font("Black", 64)
+        tw = d.textlength(tag, font=ft)
+        d.rounded_rectangle((W / 2 - tw / 2 - 40, y + 60, W / 2 + tw / 2 + 40, y + 170), 55, fill=self.t[3])
+        d.text((W / 2, y + 115), tag, font=ft, fill=self.t[4], anchor="mm")
+        d.text((W / 2, y + 260), f"{self.n} QUESTIONS  •  EASY → HARD", font=font("Bold", 44), fill=(255, 255, 255), anchor="mm")
+        return im
+
+    def outro(self, category):
+        im = self.bg.copy(); d = ImageDraw.Draw(im)
+        center_text(d, ["HOW MANY", "DID YOU GET?"], font("Black", 118), W // 2, 560, (255, 255, 255), stroke=6, stroke_fill=(0, 0, 0))
+        d.rounded_rectangle((140, 900, 940, 1040), 70, fill=self.t[3])
+        d.text((W / 2, 970), "Comment your score!", font=font("Black", 62), fill=self.t[4], anchor="mm")
+        d.text((W / 2, 1150), f"Follow for a new {category} quiz", font=font("Bold", 50), fill=(255, 255, 255), anchor="mm")
+        d.text((W / 2, 1220), "every day", font=font("Bold", 50), fill=(255, 255, 255), anchor="mm")
+        return im
+
+    def question(self, i, n, q, reveal=False):
+        th = self.t
+        im = self.bg.copy(); d = ImageDraw.Draw(im)
+        # header: progress + difficulty
+        d.rounded_rectangle((80, 290, 520, 380), 45, fill=(255, 255, 255))
+        d.text((300, 335), f"QUESTION {i}/{n}", font=font("Black", 48), fill=th[4], anchor="mm")
+        dc = DIFF_COL[q["difficulty"]]
+        d.rounded_rectangle((560, 290, 860, 380), 45, fill=dc)
+        d.text((710, 335), q["difficulty"].upper(), font=font("Black", 46), fill=(255, 255, 255), anchor="mm")
+        # progress dots
+        for k in range(n):
+            x = 100 + k * 74
+            d.ellipse((x, 410, x + 34, 444), fill=th[3] if k < i else (255, 255, 255, 90) if False else (255, 255, 255) if k == i - 1 else (90, 90, 110))
+        # question card
+        f, lines = wrap(d, q["q"], "Black", 66, 820, 4)
+        ch = int(len(lines) * f.size * 1.2 + 110)
+        d.rounded_rectangle((70, 490, 1010, 490 + ch), 48, fill=th[2])
+        center_text(d, lines, f, W // 2, 545, th[4], gap=1.2)
+        # options
+        y = 490 + ch + 50
+        for k, opt in enumerate(q["options"]):
+            correct = opt == q["answer"]
+            fill, txt, badge = th[5], th[4], th[3]
+            if reveal:
+                fill, txt, badge = (GREEN, (255, 255, 255), (255, 255, 255)) if correct else ((70, 70, 85), (170, 170, 180), RED_DIM)
+            d.rounded_rectangle((90, y, 990, y + 130), 40, fill=fill)
+            d.ellipse((115, y + 22, 201, y + 108), fill=badge)
+            d.text((158, y + 65), "ABCD"[k], font=font("Black", 50), fill=th[4] if not (reveal and correct) else GREEN, anchor="mm")
+            fo, ol = wrap(d, opt, "Bold", 52, 720, 1, min_size=30)
+            d.text((235, y + 65), ol[0], font=fo, fill=txt, anchor="lm")
+            if reveal and correct:
+                d.line([(925, y + 68), (945, y + 88), (972, y + 45)], fill=(255, 255, 255), width=10, joint="curve")
+            y += 152
+        self.timer_y = y + 30
+        return im
+
+    def timer(self, base, frac, secs_left):
+        im = base.copy(); d = ImageDraw.Draw(im); y = self.timer_y
+        d.rounded_rectangle((140, y, 940, y + 34), 17, fill=(255, 255, 255, 60) if False else (60, 60, 80))
+        if frac > 0:
+            col = self.t[3] if frac > 0.34 else (239, 68, 68)
+            d.rounded_rectangle((140, y, 140 + max(34, int(800 * frac)), y + 34), 17, fill=col)
+        d.ellipse((W / 2 - 60, y + 60, W / 2 + 60, y + 180), fill=(255, 255, 255))
+        d.text((W / 2, y + 120), str(secs_left), font=font("Black", 76), fill=self.t[4], anchor="mm")
+        return im
+
+
+# ---------------- audio ----------------
+def tone(freqs, dur, decay, vol):
+    t = np.arange(int(SR * dur)) / SR
+    s = sum(np.sin(2 * math.pi * f * t) for f in freqs) / len(freqs)
+    return (s * np.exp(-t * decay) * vol).astype(np.float32)
+
+
+def whoosh(dur=0.3, vol=0.18, rng=np.random.default_rng(0)):
+    n = int(SR * dur); noise = rng.standard_normal(n).astype(np.float32)
+    k = np.ones(25) / 25; noise = np.convolve(noise, k, "same")
+    env = np.sin(np.linspace(0, math.pi, n)) ** 2
+    return noise * env * vol * 3
+
+
+def pad(total, rng):
+    """Soft ambient chord bed, slowly changing every 4 s."""
+    root = 110 * 2 ** (rng.integers(0, 7) / 12)
+    prog = [[0, 4, 7, 11], [-3, 0, 4, 7], [5, 9, 12, 16], [7, 11, 14, 17]]
+    out = np.zeros(int(SR * total), np.float32); seg = 4.0
+    t = np.arange(int(SR * seg)) / SR
+    env = np.minimum(1, np.minimum(t / 1.2, (seg - t) / 1.2))
+    for i in range(int(total // seg) + 1):
+        chord = prog[i % 4]
+        s = sum(np.sin(2 * math.pi * root * 2 ** (c / 12) * t) for c in chord) / len(chord)
+        s = (s * env * 0.035).astype(np.float32)
+        a = int(i * seg * SR); b = min(len(out), a + len(s))
+        out[a:b] += s[: b - a]
+    return out
+
+
+def write_wav(path, x):
+    x = np.clip(x, -1, 1)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((x * 32767).astype(np.int16).tobytes())
+
+
+# ---------------- assemble ----------------
+def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
+    rng = np.random.default_rng(seed)
+    sc = Scene(THEMES[theme % len(THEMES)], rng); sc.n = len(questions)
+    n = len(questions)
+    segs, clips, t = [], [], 0.0  # segs: (start, dur, kind, data)
+
+    def say(text, at):
+        a = tts(text, voice); clips.append((at, a)); return len(a) / SR
+
+    d = say(f"{hook}! {category} quiz.", 0.15)
+    segs.append((0, d + 0.3, "intro", None)); t = d + 0.3
+    for i, q in enumerate(questions, 1):
+        clips.append((t, whoosh()))
+        ql = say(q["q"], t + 0.25)
+        qd = ql + 0.45
+        segs.append((t, qd, "q", i)); t += qd
+        for s in range(3):
+            clips.append((t + s * CD / 3, tone([1500], 0.06, 60, 0.35)))
+        segs.append((t, CD, "count", i)); t += CD
+        clips.append((t, tone([880, 1320, 1760], 0.7, 6, 0.3)))
+        al = say(f"It's {q['answer']}.", t + 0.25)
+        rd = max(1.3, al + 0.4)
+        segs.append((t, rd, "reveal", i)); t += rd
+    od = say("How many did you get? Comment your score!", t + 0.2)
+    segs.append((t, od + 0.8, "outro", None)); t += od + 0.8
+    total = t
+
+    audio = pad(total + 1, rng)
+    for at, a in clips:
+        s = int(at * SR); e = min(len(audio), s + len(a)); audio[s:e] += a[: e - s]
+    wav = Path(out_path).with_suffix(".wav"); write_wav(wav, audio[: int(total * SR)] * 0.9)
+
+    cache = {}
+    def base(kind, i):
+        k = (kind, i)
+        if k not in cache:
+            if len(cache) > 6: cache.clear()
+            q = questions[i - 1] if i else None
+            cache[k] = {"intro": lambda: sc.intro(hook, category), "outro": lambda: sc.outro(category),
+                        "q": lambda: sc.question(i, n, q), "reveal": lambda: sc.question(i, n, q, True)}[kind]()
+        return cache[k]
+
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+           "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    prev, si = None, 0
+    for fi in range(int(total * FPS)):
+        ft = fi / FPS
+        while si + 1 < len(segs) and ft >= segs[si + 1][0]: si += 1
+        st, du, kind, i = segs[si]
+        if kind == "count":
+            b = base("q", i); el = ft - st
+            img = sc.timer(b, max(0, 1 - el / CD), 3 - min(2, int(el / CD * 3)))
+        else:
+            img = base("q" if kind == "q" else kind, i or 0)
+        if kind in ("q", "intro", "outro") and ft - st < 0.25 and prev is not None:  # slide-in
+            e = (ft - st) / 0.25; e = 1 - (1 - e) ** 3
+            fr = prev.copy(); fr.paste(img.crop((0, 0, int(W * e) or 1, H)), (W - (int(W * e) or 1), 0))
+            img_out = fr
+        else:
+            img_out = img
+            if kind != "count": prev = img
+        p.stdin.write(img_out.tobytes())
+    p.stdin.close(); p.wait(); wav.unlink()
+    if p.returncode: raise RuntimeError("ffmpeg failed")
+    return total
