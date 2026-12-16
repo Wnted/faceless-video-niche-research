@@ -17,7 +17,7 @@ def main(meta_path):
                         scopes=["https://www.googleapis.com/auth/youtube.upload"])
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     body = {"snippet": {"title": meta["title"], "description": meta["description"], "categoryId": "27",
-                        "tags": ["quiz", "trivia", meta["category"].lower(), "brain teaser", "shorts"],
+                        "tags": ["quiz", "trivia", "flags", "geography", meta["category"].lower(), "brain teaser", "shorts"],
                         "defaultLanguage": "en", "defaultAudioLanguage": "en"},
             "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"), "selfDeclaredMadeForKids": False}}
     media = MediaFileUpload(str(Path(meta_path).with_name(meta["file"])), mimetype="video/mp4", resumable=True)

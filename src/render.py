@@ -76,7 +76,7 @@ class Scene:
         tw = d.textlength(tag, font=ft)
         d.rounded_rectangle((W / 2 - tw / 2 - 40, y + 60, W / 2 + tw / 2 + 40, y + 170), 55, fill=self.t[3])
         d.text((W / 2, y + 115), tag, font=ft, fill=self.t[4], anchor="mm")
-        d.text((W / 2, y + 260), f"{self.n} QUESTIONS  •  EASY → HARD", font=font("Bold", 44), fill=(255, 255, 255), anchor="mm")
+        d.text((W / 2, y + 260), f"{self.n} {self.unit}  •  EASY → HARD", font=font("Bold", 44), fill=(255, 255, 255), anchor="mm")
         return im
 
     def outro(self, category):
@@ -175,7 +175,7 @@ def write_wav(path, x):
 # ---------------- assemble ----------------
 def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
     rng = np.random.default_rng(seed)
-    sc = Scene(THEMES[theme % len(THEMES)], rng); sc.n = len(questions)
+    sc = Scene(THEMES[theme % len(THEMES)], rng); sc.n = len(questions); sc.unit = "QUESTIONS"
     n = len(questions)
     segs, clips, t = [], [], 0.0  # segs: (start, dur, kind, data)
 
