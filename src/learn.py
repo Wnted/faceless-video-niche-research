@@ -36,7 +36,14 @@ def sync_channel(key, vids):
     handle = json.loads(cfg.read_text()).get("youtube_handle")
     made = {m["ep"]: m for m in json.loads(made_p.read_text())}
     api = "https://www.googleapis.com/youtube/v3/"
-    ch = requests.get(api + "channels", params={"part": "contentDetails", "forHandle": handle, "key": key}, timeout=30).json()
+    # channel id from one of our own uploads (survives handle renames), else from the handle
+    q = {"part": "contentDetails", "key": key}
+    own = [v["id"] for v in vids][:1]
+    if own:
+        sn = requests.get(api + "videos", params={"part": "snippet", "id": own[0], "key": key}, timeout=30).json().get("items", [])
+        if sn: q["id"] = sn[0]["snippet"]["channelId"]
+    if "id" not in q: q["forHandle"] = handle
+    ch = requests.get(api + "channels", params=q, timeout=30).json()
     if not ch.get("items"): print("channel not found:", handle); return vids
     plist = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     known, token = {v["id"] for v in vids}, None

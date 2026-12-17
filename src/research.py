@@ -23,6 +23,15 @@ NICHES = {  # niche -> search query (only niches we could produce with code + fr
     "life hacks text": "life hacks", "word puzzle": "word puzzle", "spot the difference": "spot the difference",
     "optical illusion": "optical illusion", "iq test": "iq test", "personality test": "personality test",
     "language learning": "learn english words",
+    "hearing test": "hearing test how old are your ears", "eye test": "eye test color vision", "find the odd emoji": "find the odd emoji",
+    "chess puzzle": "chess puzzle mate in 2", "maze": "maze solving animation", "sorting visualized": "sorting algorithm visualization",
+    "size comparison": "size comparison universe", "speed comparison": "speed comparison", "animal comparison": "animal size comparison",
+    "population comparison": "population comparison countries", "money comparison": "how rich is", "timeline history": "history timeline every year",
+    "what if": "what if scenario explained", "true or false": "true or false quiz", "this or that": "this or that choose one",
+    "pick a gift": "choose your gift", "guess the country shape": "guess the country by shape", "guess the capital": "guess the capital city",
+    "hard words": "how to pronounce hard words", "spanish words": "learn spanish words", "math trick": "math trick mental math",
+    "shower thoughts": "shower thoughts", "dark psychology": "dark psychology facts", "ai facts": "ai facts",
+    "money tips": "money saving tips", "ocean facts": "ocean facts deep sea", "body facts": "human body facts", "food facts": "food facts",
 }
 YT = "https://www.googleapis.com/youtube/v3/"
 
