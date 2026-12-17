@@ -3,7 +3,6 @@ name: report
 on:
   schedule: [{cron: "0 6 * * *"}]
   workflow_dispatch:
-  push: {branches: [daily-report], paths: [src/report.py, .github/workflows/report.yml]}   # TEMP test trigger
 permissions: {contents: write}
 concurrency: {group: state}
 jobs:

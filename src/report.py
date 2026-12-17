@@ -51,10 +51,12 @@ def fetch(ids, token, key):
         if token:
             r = requests.get(API, params=q, headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
             if "error" in r:
-                print("oauth videos.list failed:", r["error"].get("message", "")[:120]); r = None
+                print("oauth videos.list failed, using API key:", r["error"].get("message", "")[:120]); r = None
+            else: out["_via"] = "oauth"
         if r is None and key:
             r = requests.get(API, params={**q, "key": key}, timeout=30).json()
             if "error" in r: print("api key videos.list failed:", r["error"].get("message", "")[:120]); r = None
+            else: out.setdefault("_via", "api key")
         if r is None: return None
         for it in r.get("items", []):
             s = it.get("statistics", {})
@@ -129,12 +131,13 @@ def main():
         if not token and not key: print(f"[{ch}] not connected (no token, no YT_API_KEY) - skipped"); continue
         stats = fetch([v["id"] for v in vids], token, key)
         if stats is None: print(f"[{ch}] stats unavailable - skipped"); continue
+        via = stats.pop("_via", "?")
         snap[ch] = {i: s["views"] for i, s in stats.items()}
         sec = channel_section(ch, vids, stats, hist, today)
         sections += sec
         gain, _ = views_7d(ch, snap[ch], hist, today)
         summary.append(f"| {ch} | {len(stats)} | {sum(snap[ch].values()):,} | {'n/a' if gain is None else f'{gain:,}'} |")
-        print(f"[{ch}] {len(stats)} videos, {sum(snap[ch].values())} views ({'oauth' if token else 'api key'})")
+        print(f"[{ch}] {len(stats)} videos, {sum(snap[ch].values())} views (via {via})")
     out += summary + [""] + sections if snap else ["_No connected channel with videos yet._"]
     hist[today] = snap
     cutoff = (dt.date.today() - dt.timedelta(days=KEEP_DAYS)).isoformat()
