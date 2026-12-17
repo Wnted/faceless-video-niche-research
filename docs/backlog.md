@@ -8,7 +8,7 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 
 ## Now
 - [ ] **Portuguese (Brazil) facts channel** `facts_pt`: copy the facts_es pattern (kokoro pt voices pf_dora / pm_alex / pm_santa, lang pt-br), 30 scripts in natural Brazilian Portuguese, fact-checked, produce-facts-pt.yml gated on state/yt_facts_pt.enc. Secrets YT_CLIENT_ID_PT/SECRET_PT (Google project 4, not made yet) with fallback to _ES.
-- [ ] **Quiz new formats**: emoji guess, "this or that", single "only geniuses get this" question, fake flag. Add as a `format` arm in learn.py so the bandit picks. Smoke-test each.
+- [x] 2026-12-17 (quiz-formats) **Quiz new formats**: emoji guess, "this or that", single "only geniuses get this" question, fake flag. Add as a `format` arm in learn.py so the bandit picks. Smoke-test each.
 - [ ] **Motivation queue to 60** scripts (public-domain wording only, formats quote/list/story, never 4 of one format in a row), fact-check every quote on Gutenberg/Wikisource.
 - [ ] **Spanish queue to 60** scripts, fact-checked.
 - [ ] **TikTok fix** (Jacob wants TikTok kept, 2026-12-17): find why sandbox uploads stay PROCESSING_UPLOAD (try PULL_FROM_URL from a verified domain, chunk sizes, video specs per TikTok docs, compare with working open-source posters on GitHub). Then prepare the production app review: app description, demo video plan, scopes. Write findings to docs/tiktok.md.
