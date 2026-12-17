@@ -1,4 +1,4 @@
-﻿# Faceless video system â€” instructions for Claude
+# Faceless video system â€” instructions for Claude
 
 Latest handoff: Wnted/second-brain: Claude Handoffs/2026-12-17-1530-faceless-video-tiktok-sandbox.md (read it first).
 
