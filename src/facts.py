@@ -11,7 +11,7 @@ import json, os, random, shutil, subprocess, tempfile
 from pathlib import Path
 import numpy as np
 import requests
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 import render as R
 
@@ -81,15 +81,27 @@ def pexels_clip(query, dur, tmp, used, rng, landscape=False):
     return None
 
 
-def caption_png(words, hi, style, path, cx=500, maxw=960):
-    """Caption chunk; word index `hi` highlighted."""
+def caption_png(words, hi, style, path, cx=500, maxw=960, look=0):
+    """Caption chunk; word index `hi` highlighted. look 0 heavy stroke, 1 boxed highlight word, 2 two-tone with soft shadow."""
     im = Image.new("RGBA", (1000, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     f = R.font("Black", 92); text = [w.upper() for w in words]
     while sum(d.textlength(w + " ", font=f) for w in text) > maxw and f.size > 44: f = R.font("Black", f.size - 6)
-    x = cx - sum(d.textlength(w + " ", font=f) for w in text) / 2
+    x0 = cx - sum(d.textlength(w + " ", font=f) for w in text) / 2
+    if look == 2:  # soft blurred shadow under the text
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh); x = x0
+        for w in text: sd.text((x + 4, 138), w, font=f, fill=(0, 0, 0, 200), anchor="lm"); x += sd.textlength(w + " ", font=f)
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6))); d = ImageDraw.Draw(im)
+    x = x0
     for i, w in enumerate(text):
-        d.text((x, 130), w, font=f, fill=style[0] if i == hi else (255, 255, 255), anchor="lm",
-               stroke_width=9, stroke_fill=style[1])
+        tw = d.textlength(w, font=f)
+        if look == 1:
+            if i == hi: d.rounded_rectangle((x - 14, 130 - f.size * 0.62, x + tw + 14, 130 + f.size * 0.62), 22, fill=style[0])
+            d.text((x, 130), w, font=f, fill=(0, 0, 0) if i == hi else (255, 255, 255), anchor="lm",
+                   stroke_width=0 if i == hi else 6, stroke_fill=(0, 0, 0))
+        elif look == 2:
+            d.text((x, 130), w, font=f, fill=style[0] if i == hi else (235, 235, 235), anchor="lm", stroke_width=2, stroke_fill=(0, 0, 0))
+        else:
+            d.text((x, 130), w, font=f, fill=style[0] if i == hi else (255, 255, 255), anchor="lm", stroke_width=9, stroke_fill=style[1])
         x += d.textlength(w + " ", font=f)
     im.save(path)
 
@@ -101,10 +113,28 @@ def badge_png(text, path, color):
     d.text((500, 70), text, font=f, fill=(0, 0, 0), anchor="mm"); im.save(path)
 
 
-def hook_png(text, path, cx=500, maxw=940):
+def hook_png(text, path, cx=500, maxw=940, layout=0):
+    """layout 0 centered, 1 left aligned, 2 boxed banner."""
     im = Image.new("RGBA", (1000, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    f, lines = R.wrap(d, text.upper(), "Black", 104, maxw, 4)
-    R.center_text(d, lines, f, cx, 20, (255, 255, 255), stroke=10, stroke_fill=(0, 0, 0)); im.save(path)
+    f, lines = R.wrap(d, text.upper(), "Black", 104 if layout == 0 else 88, maxw if layout != 2 else maxw - 60, 4)
+    if layout == 0:
+        R.center_text(d, lines, f, cx, 20, (255, 255, 255), stroke=10, stroke_fill=(0, 0, 0))
+    elif layout == 1:
+        left = cx - maxw / 2
+        for i, ln in enumerate(lines): d.text((left, 20 + i * f.size * 1.18), ln, font=f, fill=(255, 255, 255), anchor="la", stroke_width=8, stroke_fill=(0, 0, 0))
+    else:
+        w = max(d.textlength(ln, font=f) for ln in lines); h = len(lines) * f.size * 1.18
+        d.rounded_rectangle((cx - w / 2 - 30, 5, cx + w / 2 + 30, 35 + h), 28, fill=(0, 0, 0, 215))
+        R.center_text(d, lines, f, cx, 20, (255, 255, 255), stroke=0)
+    im.save(path)
+
+
+def _jitter(grade, rng):
+    """Shift brightness/saturation/contrast of an eq grade by a few percent."""
+    kv = dict(p.split("=") for p in grade[3:].split(":")) if grade.startswith("eq=") else {}
+    for k, base, amp in (("brightness", 0.0, 0.02), ("saturation", 1.0, 0.05), ("contrast", 1.0, 0.03)):
+        kv[k] = f"{float(kv.get(k, base)) + rng.uniform(-amp, amp):.3f}"
+    return "eq=" + ":".join(f"{k}={v}" for k, v in kv.items())
 
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
@@ -112,6 +142,10 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts)."""
     W, H = size; land = W > H; X = (W - 1000) // 2  # overlays are 1000 px wide
     rng = random.Random(seed); style = STYLES[style_idx % len(STYLES)]
+    vr = random.Random(f"look{seed}")  # separate stream: anti-template variety never shifts clip picks
+    cap_look, hook_look, cap_pos = vr.randrange(3), vr.randrange(3), vr.uniform(0.55, 0.65)
+    cut_len = vr.choice((2.4, 3.0, 3.6)); pan = vr.choice((0.0, 0.0, -0.15, 0.15))  # cut length (s), horizontal zoom anchor
+    grade = _jitter(grade, vr)
     tmp = tempfile.mkdtemp()
     segs = [{"text": script["hook"], "visual": script["lines"][0]["visual"], "kind": "hook"}]
     segs += [{**l, "kind": "fact", "n": i} for i, l in enumerate(script["lines"], 1)]
@@ -135,7 +169,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     inputs, filters, k = [], [], 0
     for si, s in enumerate(segs):
         dur = s["dur"] + (tail if si == len(segs) - 1 else 0)
-        n = 1 if dur <= 4.2 else min(3, max(2, math.ceil(dur / 3.0)))
+        n = 1 if dur <= 4.2 else min(3, max(2, math.ceil(dur / cut_len)))
         queries = [s["visual"], s.get("visual2") or s["visual"], s["visual"]]
         for pi in range(n):
             pd = dur / n
@@ -154,7 +188,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
             z = f"1+{rate:.5f}*on" if rng.random() < 0.6 else f"{1 + rate * frames:.4f}-{rate:.5f}*on"  # zoom in or out
             filters.append(f"[{k}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
                            f"setsar=1,{grade},scale=out_range=tv,trim=duration={pd:.3f},setpts=PTS-STARTPTS,"
-                           f"scale={2 * W}:{2 * H},zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps=30,"
+                           f"scale={2 * W}:{2 * H},zoompan=z='{z}':x='iw/2-iw/zoom/2+{pan}*iw*(1-1/zoom)':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps=30,"
                            f"setsar=1[v{k}]")
             k += 1
     filters.append("".join(f"[v{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0[base]")
@@ -162,7 +196,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     def add_png(path, x, y, a, b):
         nonlocal n_in
         inputs.extend(["-i", str(path)]); overlays.append((n_in, x, y, a, b)); n_in += 1
-    hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp, *((500, 940) if land else (460, 800))); add_png(hp, X, 140 if land else 330, 0, max(2.5, segs[0]["start"] + segs[0]["dur"]))
+    hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp, *((500, 940, 0) if land else (460, 800, hook_look))); add_png(hp, X, 140 if land else 330, 0, max(2.5, segs[0]["start"] + segs[0]["dur"]))
     nfacts = len(script["lines"])
     for s in segs:
         if s["kind"] == "fact" and badge:
@@ -173,8 +207,8 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         for c, ch in enumerate(chunks):
             for wi, w in enumerate(ch):
                 wd = speak * (len(w) + 1) / tot
-                p = Path(tmp) / f"c{len(overlays)}.png"; caption_png(ch, wi, style, p, *((500, 960) if land else (440, 760)))
-                add_png(p, X, H - 300 if land else 1080, t0, t0 + wd); t0 += wd
+                p = Path(tmp) / f"c{len(overlays)}.png"; caption_png(ch, wi, style, p, *((500, 960, 0) if land else (440, 760, cap_look)))
+                add_png(p, X, H - 300 if land else int(cap_pos * H) - 130, t0, t0 + wd); t0 += wd
     chain, last = [], "base"
     for j, (idx, x, y, a, b) in enumerate(overlays):
         chain.append(f"[{last}][{idx}:v]overlay={x}:{y}:enable='between(t,{a:.3f},{b:.3f})'[o{j}]"); last = f"o{j}"
