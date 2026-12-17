@@ -5,7 +5,7 @@ Latest handoff: docs/handoff/2026-12-17-1350-faceless-video-money.md (read it fi
 - Everything heavy runs in GitHub Actions (no Claude tokens). Keep Claude usage low; prefer Python + workflows.
 - Never ask Jacob to paste secrets in chat; give step-by-step instructions with direct links.
 - Commit with git, push to main. State lives in state/; per-channel files are name_<channel>.json (quiz uses plain names).
-- Prompts for scheduled runs start with [automation] (the usage-budget mod pauses them when the weekly reserve is reached).
+- Prompts for scheduled runs start with [automation] (the automation-cap mod skips or wraps them up at 85% of the 5-hour window or the week).
 - When this chat gets big (chat-handoff mod warns at 120k tokens), run /handoff.
 
 ## Saving tokens (Jacob: 85% of weekly usage for earning money; more once profitable)
@@ -15,4 +15,4 @@ Latest handoff: docs/handoff/2026-12-17-1350-faceless-video-money.md (read it fi
 - Verify renders with the push-triggered smoke tests (`smoke-test.yml`, `longform-quiz.yml` on push), not by re-reading code.
 - One chat at a time on this repo (two chats on 2026-12-17 built overlapping long-form features). Always `git pull --rebase` before pushing.
 - Quota: main Google project = quiz (2/day) + long-forms + research; 2nd project (_FACTS secrets) = facts 3/day + motivation 3/day. 1 upload = 1600 of 10k units/day.
-- Anything only Jacob's laptop/browser can do (sign-ups, keys, account settings): write `local-tasks/NNN-name.md` and push; his laptop runner opens a local Claude for it. Never hand Jacob manual steps; check local-tasks/done/ yourself.
+- Anything only Jacob's laptop/browser can do (sign-ups, keys, account settings): write `local-tasks/NNN-name.md` and push; the laptop runner (Wnted/second-brain, `Claude Mods/local-runner`) opens a local Claude for it every 15 min. Never hand Jacob manual steps; check local-tasks/done/ yourself.
