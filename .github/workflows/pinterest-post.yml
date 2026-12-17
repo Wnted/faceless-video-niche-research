@@ -1,0 +1,76 @@
+name: pinterest-post
+# Pins the newest unpinned video of each channel (facts, facts_es, stoic/motivation, quiz) as a Pinterest
+# video pin with a clickable link. Skips cleanly until PINTEREST_TOKEN (or a saved login) and a
+# PINTEREST_BOARD_<CH> secret exist. Setup: docs/pinterest.md
+on:
+  schedule: [{cron: "20 2 * * *"}, {cron: "50 14 * * *"}, {cron: "50 20 * * *"}]   # after the produce runs
+  workflow_dispatch:
+    inputs:
+      channel: {description: 'Only this channel (facts, facts_es, motivation, quiz). Blank = all', default: '', type: string}
+      tag: {description: 'Release tag to pin (blank = newest unpinned)', default: '', type: string}
+      dry_run: {description: 'Only print what would be pinned', default: false, type: boolean}
+      auth_code: {description: 'Pinterest ?code= from the login link (saves a self-renewing login)', default: '', type: string}
+      list_boards: {description: 'Print board ids and stop', default: false, type: boolean}
+permissions: {contents: write}
+concurrency: {group: state}
+env:
+  PINTEREST_TOKEN: ${{ secrets.PINTEREST_TOKEN }}
+  PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+  PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+  PINTEREST_BOARD_FACTS: ${{ secrets.PINTEREST_BOARD_FACTS }}
+  PINTEREST_BOARD_FACTS_ES: ${{ secrets.PINTEREST_BOARD_FACTS_ES }}
+  PINTEREST_BOARD_MOTIVATION: ${{ secrets.PINTEREST_BOARD_MOTIVATION }}
+  PINTEREST_BOARD_STOIC: ${{ secrets.PINTEREST_BOARD_STOIC }}
+  PINTEREST_BOARD_QUIZ: ${{ secrets.PINTEREST_BOARD_QUIZ }}
+  PINTEREST_LINK_FACTS: ${{ vars.PINTEREST_LINK_FACTS }}
+  PINTEREST_LINK_FACTS_ES: ${{ vars.PINTEREST_LINK_FACTS_ES }}
+  PINTEREST_LINK_MOTIVATION: ${{ vars.PINTEREST_LINK_MOTIVATION }}
+  PINTEREST_LINK_QUIZ: ${{ vars.PINTEREST_LINK_QUIZ }}
+  LINK_IN_BIO_URL: ${{ vars.LINK_IN_BIO_URL }}
+  AFFILIATE_FACTS: ${{ vars.AFFILIATE_FACTS }}
+  AFFILIATE_FACTS_ES: ${{ vars.AFFILIATE_FACTS_ES }}
+  AFFILIATE_MOTIVATION: ${{ vars.AFFILIATE_MOTIVATION }}
+  AFFILIATE_QUIZ: ${{ vars.AFFILIATE_QUIZ }}
+  GH_TOKEN: ${{ github.token }}
+  AUTH_CODE: ${{ inputs.auth_code }}
+  CHANNEL: ${{ inputs.channel }}
+  TAG: ${{ inputs.tag }}
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gate
+        id: gate
+        run: |
+          if [ -n "$AUTH_CODE" ] || [ -n "$PINTEREST_TOKEN" ] || { [ -f state/pinterest.enc ] && [ -n "$PINTEREST_APP_SECRET" ]; }; then
+            echo "go=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Pinterest not set up yet (see docs/pinterest.md): skipping"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == '1'
+        with: {python-version: "3.12"}
+      - if: steps.gate.outputs.go == '1'
+        run: pip install -q requests cryptography
+      - name: Save login
+        if: steps.gate.outputs.go == '1' && inputs.auth_code != ''
+        run: python src/pinterest.py auth "$AUTH_CODE"
+      - name: List boards
+        if: steps.gate.outputs.go == '1' && inputs.list_boards
+        run: python src/pinterest.py boards
+      - name: Pin videos
+        if: steps.gate.outputs.go == '1' && inputs.auth_code == '' && !inputs.list_boards
+        run: |
+          DRY=""; [ "${{ inputs.dry_run }}" = "true" ] && DRY="--dry-run"
+          if [ -n "$CHANNEL" ]; then
+            python src/pinterest.py post "$CHANNEL" $TAG $DRY
+          else
+            python src/pinterest.py post-all $DRY
+          fi
+      - name: Save state
+        if: always() && steps.gate.outputs.go == '1'
+        run: |
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add state; git commit -qm "pinterest: pinned videos" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
