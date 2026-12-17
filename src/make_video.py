@@ -40,7 +40,10 @@ def tts_factory(speed=1.15):
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
     def tts(text, voice):
         s, sr = k.create(text, voice=voice, speed=speed, lang={"b": "en-gb", "e": "es"}.get(voice[0], "en-us"))
-        return np.asarray(s, np.float32) * 0.95
+        s = np.asarray(s, np.float32)
+        loud = np.flatnonzero(np.abs(s) > 0.01)  # QA: Kokoro adds ~0.4 s of leading silence; trim to 30 ms
+        if loud.size: s = s[max(0, loud[0] - int(0.03 * sr)): loud[-1] + int(0.03 * sr)]
+        return s * 0.95
     return tts
 
 
@@ -118,11 +121,12 @@ def make_facts(a, seed, rng):
     if ch == "motivation":  # dark cinematic grade, slower deep voice, no numbered badge
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(0.95), seed, badge=None,
                           grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
-        title = f"{sc['title']} #{t} #motivation #stoicism #shorts"[:100]
+        title = f"{sc['title']} " + " ".join(dict.fromkeys(f"#{x}" for x in (t, "motivation", "stoicism", "shorts")))
+        title = title[:100]
         desc = (f"{sc['title']}\n\nFollow for daily stoic wisdom and discipline.\n\n"
-                f"#motivation #{t} #stoicism #discipline #mindset #selfimprovement #shorts\n{facts.credit()}")
+                " ".join(dict.fromkeys(f"#{x}" for x in ("motivation", t, "stoicism", "discipline", "mindset", "selfimprovement", "shorts"))) + f"\n{facts.credit()}")
         cap = f"{sc['title']} #motivation #stoicism #mindset #fyp"
-        tags = ["motivation", "stoicism", sc["topic"], "discipline", "mindset", "self improvement", "shorts"]
+        tags = list(dict.fromkeys(["motivation", "stoicism", sc["topic"], "discipline", "mindset", "self improvement", "shorts"]))
     elif ch == "facts_es":  # Spanish facts Shorts (visual search terms stay English for Pexels/Pixabay)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)
         title = f"{sc['title']} #datoscuriosos #shorts"[:100]

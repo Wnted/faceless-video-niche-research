@@ -111,36 +111,36 @@ class Scene:
             x = 100 + k * 74
             d.ellipse((x, 410, x + 34, 444), fill=th[3] if k < i else (255, 255, 255, 90) if False else (255, 255, 255) if k == i - 1 else (90, 90, 110))
         # question card
-        f, lines = wrap(d, q["q"], "Black", 66, 820, 4)
-        ch = int(len(lines) * f.size * 1.2 + 110)
-        d.rounded_rectangle((70, 490, 1010, 490 + ch), 48, fill=th[2])
-        center_text(d, lines, f, W // 2, 545, th[4], gap=1.2)
+        f, lines = wrap(d, q["q"], "Black", 60, 760, 3)  # QA: keep clear of the Shorts UI (x > 918, y > 1440)
+        ch = int(len(lines) * f.size * 1.2 + 80)
+        d.rounded_rectangle((60, 470, 900, 470 + ch), 44, fill=th[2])
+        center_text(d, lines, f, 480, 510, th[4], gap=1.2)
         # options
-        y = 490 + ch + 50
+        y = 470 + ch + 24
         for k, opt in enumerate(q["options"]):
             correct = opt == q["answer"]
             fill, txt, badge = th[5], th[4], th[3]
             if reveal:
                 fill, txt, badge = (GREEN, (255, 255, 255), (255, 255, 255)) if correct else ((70, 70, 85), (170, 170, 180), RED_DIM)
-            d.rounded_rectangle((90, y, 990, y + 130), 40, fill=fill)
-            d.ellipse((115, y + 22, 201, y + 108), fill=badge)
-            d.text((158, y + 65), "ABCD"[k], font=font("Black", 50), fill=th[4] if not (reveal and correct) else GREEN, anchor="mm")
-            fo, ol = wrap(d, opt, "Bold", 52, 720, 1, min_size=30)
-            d.text((235, y + 65), ol[0], font=fo, fill=txt, anchor="lm")
+            d.rounded_rectangle((70, y, 890, y + 120), 38, fill=fill)
+            d.ellipse((92, y + 19, 174, y + 101), fill=badge)
+            d.text((133, y + 60), "ABCD"[k], font=font("Black", 50), fill=th[4] if not (reveal and correct) else GREEN, anchor="mm")
+            fo, ol = wrap(d, opt, "Bold", 50, 590, 1, min_size=30)
+            d.text((200, y + 60), ol[0], font=fo, fill=txt, anchor="lm")
             if reveal and correct:
-                d.line([(925, y + 68), (945, y + 88), (972, y + 45)], fill=(255, 255, 255), width=10, joint="curve")
-            y += 152
-        self.timer_y = y + 30
+                d.line([(820, y + 63), (840, y + 83), (867, y + 40)], fill=(255, 255, 255), width=10, joint="curve")
+            y += 136
+        self.timer_y = min(y - 16 + 28, 1420 - 57)
         return im
 
     def timer(self, base, frac, secs_left):
         im = base.copy(); d = ImageDraw.Draw(im); y = self.timer_y
-        d.rounded_rectangle((140, y, 940, y + 34), 17, fill=(255, 255, 255, 60) if False else (60, 60, 80))
+        d.rounded_rectangle((80, y, 760, y + 34), 17, fill=(60, 60, 80))
         if frac > 0:
             col = self.t[3] if frac > 0.34 else (239, 68, 68)
-            d.rounded_rectangle((140, y, 140 + max(34, int(800 * frac)), y + 34), 17, fill=col)
-        d.ellipse((W / 2 - 60, y + 60, W / 2 + 60, y + 180), fill=(255, 255, 255))
-        d.text((W / 2, y + 120), str(secs_left), font=font("Black", 76), fill=self.t[4], anchor="mm")
+            d.rounded_rectangle((80, y, 80 + max(34, int(680 * frac)), y + 34), 17, fill=col)
+        d.ellipse((790, y - 23, 870, y + 57), fill=(255, 255, 255))
+        d.text((830, y + 17), str(secs_left), font=font("Black", 56), fill=self.t[4], anchor="mm")
         return im
 
 
@@ -172,6 +172,9 @@ def pad(total, rng):
         a = int(i * seg * SR); b = min(len(out), a + len(s))
         out[a:b] += s[: b - a]
     return out
+
+
+LOUDNORM = "loudnorm=I=-14:TP=-1.5:LRA=11"  # QA: Shorts plays at about -14 LUFS
 
 
 def write_wav(path, x):
@@ -214,7 +217,7 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
     audio = pad(total + 1, rng)
     for at, a in clips:
         s = int(at * SR); e = min(len(audio), s + len(a)); audio[s:e] += a[: e - s]
-    wav = Path(out_path).with_suffix(".wav"); write_wav(wav, audio[: int(total * SR)] * 0.9)
+    wav = Path(out_path).with_suffix(".wav"); write_wav(wav, audio[: int(total * SR)] * 0.9)  # loudness fixed in ffmpeg (-14 LUFS)
 
     cache = {}
     def base(kind, i):
@@ -228,7 +231,7 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-crf", "20",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
+           "-pix_fmt", "yuv420p", "-af", LOUDNORM, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     prev, si = None, 0
     for fi in range(int(total * FPS)):
