@@ -7,6 +7,7 @@ Earn as much money as possible with faceless videos (YouTube Shorts + long-form,
 - Repo `Wnted/faceless-video-niche-research` (private, main). GitHub Actions renders and uploads; Claude tokens only for weekly research and script writing.
 - **Big Brain Quiz** (YouTube @doubleduckyxp3201): `produce.yml` 2/day (15:07, 22:37 UTC). 8-question trivia + "find the odd flag" (6 rounds). Upload WORKS. Each video is also saved as a GitHub release `quiz-<stamp>` (last 40 kept). Only 3 videos are on YouTube so far.
 - **Long-form (NEW)**: `longform.yml` Sundays 16:23 UTC; `src/longform.py` downloads 8-12 unused quiz releases (REST asset API, not `gh release download`), makes a 16:9 video (blurred bg, "QUIZ n OF N" label, intro/outro cards, chapters, thumbnail), under 15 min (unverified-channel limit), uploads to the quiz channel (CHANNEL=quiz_long → state/videos_quiz_long.json). State: state/longform.json. Tested locally on 2 videos and it worked. First real run 2026-12-20; skips if fewer than 8 new videos. `upload_youtube.py` now sets meta["thumbnail"] if present (fails quietly until the channel is phone-verified).
+- **Native long-form quiz (NEW, 2nd session)**: `longform-quiz.yml` Saturdays 14:00 UTC; `src/longform_quiz.py` renders a native 1920x1080 50-question quiz (GK + 4 random category rounds, 10 each, easy→hard, 5 s timer), ~10.5 min (>8 min = mid-rolls, <15 min = unverified limit), chapters + thumbnail, uploads to the quiz channel (CHANNEL=quiz_long, category 24). Push to the script/workflow = 6-question smoke test kept as artifact (run #1 passed 2026-12-17, 99.9 s). `questions.pick` takes a difficulty plan.
 - **Facts**: `produce-facts.yml` 3/day, `src/facts.py`, queue `scripts/facts/queue/` (6). NOT live: needs PEXELS_API_KEY, own YouTube channel, YT_REFRESH_TOKEN_FACTS (ideally 2nd Google Cloud project: YT_CLIENT_ID_FACTS/SECRET_FACTS). `src/check_scripts.py` validates queue scripts (prints size, next id, titles).
 - **Scheduled tasks**: fact-script writer `trig_01Vo6Wko91F3T9xyYsouCfJ9` (Sun 18:00 Copenhagen, Sonnet, skips if queue ≥30; created by http_api, so agents can't edit it: Jacob edits at claude.ai/code/routines). Weekly research review `trig_01M4he2kuaU2pMa4au1pb48D` (Mon 08:12 UTC; also fixes failed Actions runs).
 - **Learning loop** `learn.yml` daily; **research** `research.yml` Mondays.
@@ -31,7 +32,8 @@ Jacob is non-technical: one step at a time, direct links, exact button names, pl
 
 ## Next steps (Claude)
 1. After 2026-12-20: check the longform and produce runs (`gh api repos/Wnted/faceless-video-niche-research/actions/runs`) and the fact writer's first run.
-2. Native long-form formats (e.g. 16:9 facts compilations once Facts is live; "100 questions" trivia rendered natively in 16:9).
+   Also check the first native long-form quiz run (Sat 2026-12-19, longform-quiz.yml) and its views vs the Sunday compilation; drop the weaker one after ~4 weeks.
+2. Native long-form: trivia DONE (longform_quiz.py); next 16:9 facts compilations once Facts is live.
 3. Motivation/Stoic channel (2nd highest niche), affiliate/TikTok Shop.
 
 ## Jacob still has to
