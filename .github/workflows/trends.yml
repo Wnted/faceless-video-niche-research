@@ -2,7 +2,6 @@ name: trends
 on:
   schedule: [{cron: "0 15 * * 0"}]   # Sundays 15:00 UTC
   workflow_dispatch:
-  push: {branches: [trend-feed], paths: [src/trends.py, .github/workflows/trends.yml]}   # TEMP test trigger
 permissions: {contents: write}
 concurrency: {group: "${{ github.ref_name == 'main' && 'state' || github.run_id }}"}   # dry branch runs don't lock state
 jobs:
