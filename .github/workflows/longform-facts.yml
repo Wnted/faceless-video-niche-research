@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
+      min_sec: {description: 'minimum length in seconds (test only; real runs need 510)', default: '510', type: string}
       upload: {description: "'false' = render only: no upload, no state save, mp4 kept as a run artifact", default: 'true', type: string}
   push:   # smoke test: 2 chapters, no upload, kept as a run artifact
     branches: [main]
@@ -47,7 +48,7 @@ jobs:
       - run: pip install -q -r requirements.txt
       - name: Render
         env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
-        run: python src/longform_facts.py --out out ${{ env.TEST == 'true' && '--test' || '' }} ${{ env.DRY == 'true' && '--dry' || '' }}
+        run: python src/longform_facts.py --out out ${{ env.TEST == 'true' && '--test' || '' }} ${{ env.DRY == 'true' && '--dry' || '' }} --min-sec ${{ inputs.min_sec || '510' }}
       - name: Keep test render
         if: env.TEST == 'true' || env.DRY == 'true'
         uses: actions/upload-artifact@v4
