@@ -1,0 +1,29 @@
+{
+ "id": "064",
+ "topic": "océano",
+ "title": "En los caballitos de mar, el que se embaraza es el macho",
+ "hook": "El caballito de mar macho se embaraza.",
+ "hook_text": "EL MACHO SE EMBARAZA",
+ "lines": [
+  {
+   "text": "La hembra deposita los huevos en una bolsa que el macho tiene en el vientre.",
+   "visual": "seahorse",
+   "visual2": "seahorse underwater"
+  },
+  {
+   "text": "Él los fertiliza y los carga durante unas dos a cuatro semanas.",
+   "visual": "seahorse closeup",
+   "visual2": "coral reef"
+  },
+  {
+   "text": "Luego tiene contracciones y expulsa a las crías: desde unas decenas hasta mil o más.",
+   "visual": "baby seahorses",
+   "visual2": "seahorse swimming"
+  },
+  {
+   "text": "Casi ninguna llega a adulta. Por eso nacen tantas de una sola vez.",
+   "visual": "small fish underwater",
+   "visual2": "ocean"
+  }
+ ]
+}

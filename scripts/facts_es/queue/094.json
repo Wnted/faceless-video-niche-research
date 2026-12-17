@@ -1,0 +1,29 @@
+{
+ "id": "094",
+ "topic": "espacio",
+ "title": "En el espacio tus lágrimas no caen",
+ "hook": "En el espacio, las lágrimas no caen.",
+ "hook_text": "LAS LÁGRIMAS NO CAEN",
+ "lines": [
+  {
+   "text": "Sin gravedad, el líquido se queda pegado al ojo y forma una bola de agua.",
+   "visual": "astronaut",
+   "visual2": "water drop floating"
+  },
+  {
+   "text": "El astronauta Chris Hadfield lo probó en la Estación Espacial con un poco de agua.",
+   "visual": "international space station",
+   "visual2": "astronaut inside station"
+  },
+  {
+   "text": "Si sigues llorando, la bola solo se hace más grande.",
+   "visual": "water bubble",
+   "visual2": "eye closeup"
+  },
+  {
+   "text": "Y si crece demasiado, puede despegarse y quedar flotando por la cabina.",
+   "visual": "floating water space",
+   "visual2": "space station interior"
+  }
+ ]
+}

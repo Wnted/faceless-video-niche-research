@@ -1,0 +1,29 @@
+{
+ "id": "071",
+ "topic": "sobrevivir",
+ "title": "Cayó tres kilómetros desde un avión y sobrevivió",
+ "hook": "Cayó de un avión y sobrevivió.",
+ "hook_text": "CAYÓ 3 KM Y SOBREVIVIÓ",
+ "lines": [
+  {
+   "text": "En la Nochebuena de 1971, un avión se partió en una tormenta sobre la selva de Perú.",
+   "visual": "storm clouds airplane",
+   "visual2": "lightning storm"
+  },
+  {
+   "text": "Juliane Koepcke, de 17 años, cayó unos tres mil metros, todavía atada a su asiento.",
+   "visual": "airplane seat",
+   "visual2": "falling through clouds"
+  },
+  {
+   "text": "Despertó herida y sola. Siguió un arroyo, porque sabía que el agua lleva hasta la gente.",
+   "visual": "amazon rainforest",
+   "visual2": "jungle stream"
+  },
+  {
+   "text": "Caminó once días hasta encontrar un campamento, donde unos trabajadores la rescataron.",
+   "visual": "jungle river",
+   "visual2": "wooden hut jungle"
+  }
+ ]
+}

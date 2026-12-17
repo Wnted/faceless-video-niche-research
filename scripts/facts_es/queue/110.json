@@ -1,0 +1,29 @@
+{
+ "id": "110",
+ "topic": "sobrevivir",
+ "title": "Por qué en la cima del Everest empiezas a morir",
+ "hook": "Arriba de ocho mil metros empiezas a morir.",
+ "hook_text": "LA ZONA DE LA MUERTE",
+ "lines": [
+  {
+   "text": "Por encima de los ocho mil metros, los alpinistas lo llaman la zona de la muerte.",
+   "visual": "mount everest",
+   "visual2": "climbers snow"
+  },
+  {
+   "text": "En la cima hay solo un tercio del oxígeno que respiras al nivel del mar.",
+   "visual": "everest summit",
+   "visual2": "oxygen mask"
+  },
+  {
+   "text": "Ahí tu cuerpo no logra adaptarse: se deteriora con cada hora que pasa.",
+   "visual": "mountaineer",
+   "visual2": "snow storm mountain"
+  },
+  {
+   "text": "Los pulmones se pueden llenar de líquido o el cerebro se puede hinchar, y lo único que de verdad ayuda es bajar.",
+   "visual": "climbers descending",
+   "visual2": "himalaya"
+  }
+ ]
+}

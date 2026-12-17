@@ -1,0 +1,29 @@
+{
+ "id": "092",
+ "topic": "sobrevivir",
+ "title": "Las arenas movedizas no te pueden tragar",
+ "hook": "Las arenas movedizas no te tragan.",
+ "hook_text": "NO TE PUEDEN TRAGAR",
+ "lines": [
+  {
+   "text": "La arena movediza es casi el doble de densa que tu cuerpo.",
+   "visual": "quicksand",
+   "visual2": "wet sand"
+  },
+  {
+   "text": "Un estudio de 2005 concluyó que una persona se hunde, como mucho, hasta la cintura.",
+   "visual": "sand closeup",
+   "visual2": "beach wet sand"
+  },
+  {
+   "text": "El problema es salir: sacar un pie a un centímetro por segundo exige la fuerza para levantar un auto.",
+   "visual": "feet stuck mud",
+   "visual2": "car"
+  },
+  {
+   "text": "Lo mejor es moverse despacio. El verdadero peligro es seguir atrapado cuando sube la marea.",
+   "visual": "rising tide beach",
+   "visual2": "ocean waves shore"
+  }
+ ]
+}

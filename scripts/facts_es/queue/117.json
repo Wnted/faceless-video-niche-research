@@ -1,0 +1,29 @@
+{
+ "id": "117",
+ "topic": "geografía",
+ "title": "La Ciudad de México se está hundiendo",
+ "hook": "La Ciudad de México se hunde.",
+ "hook_text": "LA CIUDAD SE ESTÁ HUNDIENDO",
+ "lines": [
+  {
+   "text": "En algunas zonas baja unos dos centímetros al mes, según datos de la NASA.",
+   "visual": "mexico city aerial",
+   "visual2": "mexico city skyline"
+  },
+  {
+   "text": "La causa principal es que se saca agua del subsuelo desde hace más de un siglo.",
+   "visual": "water well pump",
+   "visual2": "water pipe"
+  },
+  {
+   "text": "La ciudad está construida sobre un antiguo lago, y el suelo se compacta al perder agua.",
+   "visual": "mexico city street",
+   "visual2": "cracked ground"
+  },
+  {
+   "text": "Al Ángel de la Independencia le han tenido que agregar catorce escalones en la base.",
+   "visual": "angel of independence",
+   "visual2": "monument stairs"
+  }
+ ]
+}

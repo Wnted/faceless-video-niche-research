@@ -1,0 +1,29 @@
+{
+ "id": "112",
+ "topic": "lugares prohibidos",
+ "title": "Chernóbil se llenó de animales salvajes",
+ "hook": "Chernóbil se llenó de lobos.",
+ "hook_text": "CHERNÓBIL SE LLENÓ DE ANIMALES",
+ "lines": [
+  {
+   "text": "Tras el accidente nuclear de 1986, se evacuó una zona de unos 30 kilómetros alrededor de la planta.",
+   "visual": "chernobyl",
+   "visual2": "abandoned city"
+  },
+  {
+   "text": "Sin personas, volvieron los lobos, los alces, los jabalíes y los linces.",
+   "visual": "wolf",
+   "visual2": "wild boar forest"
+  },
+  {
+   "text": "En 1998 llevaron caballos de Przewalski, una especie en peligro, y hoy viven libres allí.",
+   "visual": "przewalski horse",
+   "visual2": "wild horses"
+  },
+  {
+   "text": "La radiación sigue ahí, y los científicos todavía estudian cómo les afecta.",
+   "visual": "abandoned buildings nature",
+   "visual2": "forest"
+  }
+ ]
+}

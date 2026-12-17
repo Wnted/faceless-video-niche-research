@@ -1,0 +1,29 @@
+{
+ "id": "075",
+ "topic": "océano",
+ "title": "La mitad de tu oxígeno viene del mar",
+ "hook": "La mitad del oxígeno viene del mar.",
+ "hook_text": "LA MITAD DEL OXÍGENO VIENE DEL MAR",
+ "lines": [
+  {
+   "text": "Gran parte no viene de los bosques, sino de algas diminutas que flotan en el océano: el fitoplancton.",
+   "visual": "phytoplankton",
+   "visual2": "ocean surface"
+  },
+  {
+   "text": "Hacen fotosíntesis igual que las plantas, pero muchas son tan pequeñas que no se ven a simple vista.",
+   "visual": "algae microscope",
+   "visual2": "green ocean water"
+  },
+  {
+   "text": "Según la NOAA, una sola de ellas, Prochlorococcus, produce hasta una quinta parte del oxígeno del planeta.",
+   "visual": "microscope",
+   "visual2": "plankton"
+  },
+  {
+   "text": "Pero casi todo ese oxígeno lo consume la propia vida marina.",
+   "visual": "fish school",
+   "visual2": "coral reef"
+  }
+ ]
+}

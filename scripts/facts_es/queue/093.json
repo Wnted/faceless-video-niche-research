@@ -1,0 +1,29 @@
+{
+ "id": "093",
+ "topic": "animales",
+ "title": "La joroba del camello no guarda agua",
+ "hook": "La joroba del camello no tiene agua.",
+ "hook_text": "LA JOROBA NO TIENE AGUA",
+ "lines": [
+  {
+   "text": "Está llena de grasa, una reserva de energía para cuando no hay comida.",
+   "visual": "camel",
+   "visual2": "camel hump"
+  },
+  {
+   "text": "Cuando usa esa grasa, la joroba se encoge.",
+   "visual": "camel desert",
+   "visual2": "camel caravan"
+  },
+  {
+   "text": "Lo impresionante es cómo bebe: puede tomar unos cien litros de agua en unos diez minutos.",
+   "visual": "camel drinking water",
+   "visual2": "water trough"
+  },
+  {
+   "text": "Esa agua va a su sangre y a su cuerpo, no a la joroba.",
+   "visual": "camel closeup",
+   "visual2": "sand dunes"
+  }
+ ]
+}

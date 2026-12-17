@@ -1,0 +1,29 @@
+{
+ "id": "111",
+ "topic": "animales",
+ "title": "Las abejas se dan direcciones bailando",
+ "hook": "Las abejas bailan para dar direcciones.",
+ "hook_text": "LAS ABEJAS BAILAN",
+ "lines": [
+  {
+   "text": "Cuando una abeja encuentra flores, vuelve a la colmena y hace una danza en zigzag.",
+   "visual": "honeybee",
+   "visual2": "beehive"
+  },
+  {
+   "text": "El ángulo de la danza indica hacia dónde están las flores respecto del Sol.",
+   "visual": "bees honeycomb",
+   "visual2": "bees on comb"
+  },
+  {
+   "text": "Y cuanto más dura el baile, más lejos están.",
+   "visual": "bee on flower",
+   "visual2": "bee flying"
+  },
+  {
+   "text": "El científico Karl von Frisch descifró este lenguaje y ganó el Premio Nobel en 1973.",
+   "visual": "flower field",
+   "visual2": "bees pollinating"
+  }
+ ]
+}
