@@ -25,6 +25,8 @@ jobs:
           MOTIVATION_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
           FACTS_ES_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_ES || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
           FACTS_ES_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_ES || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
+          QUIZ_ES_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_ES || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
+          QUIZ_ES_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_ES || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
         run: python src/report.py | tee -a $GITHUB_STEP_SUMMARY
       - name: Save report (main only)
         if: github.ref == 'refs/heads/main'

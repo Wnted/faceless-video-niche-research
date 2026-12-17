@@ -55,6 +55,8 @@ def main():
     rng = random.Random(seed)
     if a.channel in ("facts", "motivation", "facts_es"):
         return make_facts(a, seed, rng)
+    if a.channel == "quiz_es":
+        return make_quiz_es(a, seed, rng)
     made_p = learn.sp("made")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
@@ -96,6 +98,44 @@ def main():
     meta = {"file": mp4.name, "title": title, "description": desc, "category": arms.get("category", "Flags"),
             "seed": seed, "arms": arms, "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, **extra}
     (out / f"quiz-{stamp}.json").write_text(json.dumps(meta, indent=2))
+    made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    made_p.write_text(json.dumps(made, indent=1))
+    print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
+
+
+# Spanish trivia (quiz_es): questions from the verified local bank data/questions_es.json, Spanish voice + UI
+ES_CATS = {"Geografía": ["geografia", "paises", "capitales"], "Historia": ["historia", "historiauniversal"],
+           "Ciencia": ["ciencia", "fisica", "quimica", "biologia"], "Animales": ["animales", "naturaleza"],
+           "Cultura general": ["culturageneral", "preguntas"]}
+ES_HOOKS = ["¿Puedes acertar {n} de {n}?", "¿Puedes ganarle a este quiz?", "La pregunta {k} es la difícil",
+            "¿Eres más listo que el promedio?", "Demuestra que eres un genio", "Apuesto a que fallas la {k}",
+            "Solo los genios aciertan las {n}", "¿Qué tan listo eres en realidad?"]
+
+
+def make_quiz_es(a, seed, rng):
+    ch = "quiz_es"
+    made_p = learn.sp("made", ch)
+    made = json.loads(made_p.read_text()) if made_p.exists() else []
+    ep = len(made) + 1
+    out = ROOT / a.out; out.mkdir(exist_ok=True)
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M"); mp4 = out / f"{ch}-{stamp}.mp4"
+    arms = learn.choose({"category": list(ES_CATS), "hook": ES_HOOKS, "count": COUNTS,
+                         "voice": ["ef_dora", "em_alex", "em_santa"], "theme": [str(i) for i in range(len(render.THEMES))]}, rng, ch)
+    name, n = arms["category"], int(arms["count"])
+    qs = Q.pick_file("es", name, n, rng, PLANS[n])
+    k = max(i for i, q in enumerate(qs, 1) if q["difficulty"] == max((x["difficulty"] for x in qs), key=["easy", "medium", "hard"].index))
+    hook = arms["hook"].format(n=n, k=k)
+    dur = render.build(qs, name, hook, arms["voice"], mp4, tts_factory(1.05), seed, int(arms["theme"]), lang="es")
+    tag = ES_CATS[name][0]
+    title = f"Quiz de {name.lower()}: {hook} {rng.choice(EMOJI)}"[:100]
+    desc = (f"Quiz de {name.lower()}: {n} preguntas de fácil a difícil. ¡Comenta cuántas acertaste!\n\n"
+            f"Síguenos para un quiz nuevo cada día.\n\n#quiz #trivia #{tag} #preguntasyrespuestas #shorts")
+    cap = f"{hook} ¡Comenta cuántas acertaste! 👇 #quiz #trivia #{tag}"
+    tags = [f"quiz de {name.lower()}", "quiz", "trivia", "preguntas y respuestas", "cultura general", *ES_CATS[name], "shorts"]
+    arms["format"] = "trivia"
+    meta = {"file": mp4.name, "title": title, "description": desc, "category": name, "seed": seed, "arms": arms,
+            "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, "questions": [q["q"] for q in qs]}
+    (out / f"{ch}-{stamp}.json").write_text(json.dumps(meta, indent=2))
     made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1))
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
