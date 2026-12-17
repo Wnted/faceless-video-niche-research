@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
 W, H, FPS, SR = 1080, 1920, 30, 24000
-CD = 2.4  # countdown seconds
+CD = 2.1  # countdown seconds (was 2.4; shorter keeps 5-question Shorts near 40 s)
 _font_cache = {}
 
 THEMES = [  # bg top, bg bottom, card, accent, text, option bg
@@ -88,9 +88,18 @@ class Scene:
         d.text((W / 2, 1220), "every day", font=font("Bold", 50), fill=(255, 255, 255), anchor="mm")
         return im
 
-    def question(self, i, n, q, reveal=False):
+    def banner(self, im, text):
+        """Hook / closing line in the strip above the question header (same spot at start and end, so the loop is seamless)."""
+        d = ImageDraw.Draw(im)
+        f, lines = wrap(d, text.upper(), "Black", 76, 960, 2, min_size=50)
+        y = 250 - len(lines) * f.size * 1.12
+        center_text(d, lines, f, W // 2, y, (255, 255, 255), gap=1.12, stroke=5, stroke_fill=(0, 0, 0))
+        return im
+
+    def question(self, i, n, q, reveal=False, banner=None):
         th = self.t
         im = self.bg.copy(); d = ImageDraw.Draw(im)
+        if banner: self.banner(im, banner)
         # header: progress + difficulty
         d.rounded_rectangle((80, 290, 520, 380), 45, fill=(255, 255, 255))
         d.text((300, 335), f"QUESTION {i}/{n}", font=font("Black", 48), fill=th[4], anchor="mm")
@@ -182,22 +191,24 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
     def say(text, at):
         a = tts(text, voice); clips.append((at, a)); return len(a) / SR
 
-    d = say(f"{hook}! {category} quiz.", 0.15)
-    segs.append((0, d + 0.3, "intro", None)); t = d + 0.3
+    # no intro card: Q1 is on screen from frame 0 with the hook overlaid, and the last reveal ends
+    # on the same layout (closing line in the hook's spot) so the Short loops straight back into Q1.
+    hd = say(hook, 0.05) + 0.15
+    t = 0.0
     for i, q in enumerate(questions, 1):
-        clips.append((t, whoosh()))
-        ql = say(q["q"], t + 0.25)
-        qd = ql + 0.45
+        if i > 1: clips.append((t, whoosh()))
+        lead = hd if i == 1 else 0.25
+        ql = say(q["q"], t + lead)
+        qd = ql + lead + 0.25
         segs.append((t, qd, "q", i)); t += qd
         for s in range(3):
             clips.append((t + s * CD / 3, tone([1500], 0.06, 60, 0.35)))
         segs.append((t, CD, "count", i)); t += CD
         clips.append((t, tone([880, 1320, 1760], 0.7, 6, 0.3)))
-        al = say(f"It's {q['answer']}.", t + 0.25)
-        rd = max(1.3, al + 0.4)
+        last = i == n
+        al = say(f"It's {q['answer']}." + (" How many did you get?" if last else ""), t + 0.2)
+        rd = max(1.1, al + 0.3)
         segs.append((t, rd, "reveal", i)); t += rd
-    od = say("How many did you get? Comment your score!", t + 0.2)
-    segs.append((t, od + 0.8, "outro", None)); t += od + 0.8
     total = t
 
     audio = pad(total + 1, rng)
@@ -211,8 +222,8 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
         if k not in cache:
             if len(cache) > 6: cache.clear()
             q = questions[i - 1] if i else None
-            cache[k] = {"intro": lambda: sc.intro(hook, category), "outro": lambda: sc.outro(category),
-                        "q": lambda: sc.question(i, n, q), "reveal": lambda: sc.question(i, n, q, True)}[kind]()
+            ban = hook if (kind == "q" and i == 1) else "How many did you get?" if (kind == "reveal" and i == n) else None
+            cache[k] = sc.question(i, n, q, kind == "reveal", ban)
         return cache[k]
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
@@ -225,11 +236,11 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
         while si + 1 < len(segs) and ft >= segs[si + 1][0]: si += 1
         st, du, kind, i = segs[si]
         if kind == "count":
-            b = base("q", i); el = ft - st
+            b = base("count", i); el = ft - st
             img = sc.timer(b, max(0, 1 - el / CD), 3 - min(2, int(el / CD * 3)))
         else:
-            img = base("q" if kind == "q" else kind, i or 0)
-        if kind in ("q", "intro", "outro") and ft - st < 0.25 and prev is not None:  # slide-in
+            img = base(kind, i)
+        if kind == "q" and i > 1 and ft - st < 0.25 and prev is not None:  # slide-in
             e = (ft - st) / 0.25; e = 1 - (1 - e) ** 3
             fr = prev.copy(); fr.paste(img.crop((0, 0, int(W * e) or 1, H)), (W - (int(W * e) or 1), 0))
             img_out = fr
