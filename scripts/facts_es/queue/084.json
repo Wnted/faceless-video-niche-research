@@ -1,0 +1,29 @@
+{
+ "id": "084",
+ "topic": "espacio",
+ "title": "Plutón no ha dado una vuelta al Sol desde que lo descubrimos",
+ "hook": "Plutón aún no cumple un año.",
+ "hook_text": "PLUTÓN AÚN NO CUMPLE UN AÑO",
+ "lines": [
+  {
+   "text": "Lo descubrieron en 1930, y tarda unos 248 años en darle una vuelta al Sol.",
+   "visual": "pluto planet",
+   "visual2": "solar system"
+  },
+  {
+   "text": "O sea, desde que sabemos que existe, ni siquiera ha completado una órbita.",
+   "visual": "planet orbit",
+   "visual2": "night sky stars"
+  },
+  {
+   "text": "Volverá al punto donde lo vimos por primera vez en el año 2178.",
+   "visual": "telescope",
+   "visual2": "stars timelapse"
+  },
+  {
+   "text": "Y por cada dos vueltas que da Plutón, Neptuno da tres.",
+   "visual": "neptune planet",
+   "visual2": "planets"
+  }
+ ]
+}

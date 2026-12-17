@@ -1,0 +1,29 @@
+{
+ "id": "067",
+ "topic": "cuerpo humano",
+ "title": "Tienes un punto ciego en cada ojo",
+ "hook": "Tienes un punto ciego en cada ojo.",
+ "hook_text": "TIENES UN PUNTO CIEGO",
+ "lines": [
+  {
+   "text": "Es el lugar donde el nervio óptico sale del ojo, y ahí no hay células que detecten luz.",
+   "visual": "human eye closeup",
+   "visual2": "eye anatomy"
+  },
+  {
+   "text": "No lo notas porque tu cerebro rellena el hueco con lo que hay alrededor.",
+   "visual": "brain",
+   "visual2": "colorful pattern"
+  },
+  {
+   "text": "Además, el punto ciego de un ojo no coincide con el del otro, así que se cubren entre sí.",
+   "visual": "two eyes looking",
+   "visual2": "woman eyes"
+  },
+  {
+   "text": "Lo describió por primera vez un científico francés hace más de 350 años.",
+   "visual": "old library books",
+   "visual2": "candle light"
+  }
+ ]
+}

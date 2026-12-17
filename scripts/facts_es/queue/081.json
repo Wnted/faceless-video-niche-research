@@ -1,0 +1,29 @@
+{
+ "id": "081",
+ "topic": "historia",
+ "title": "La Gran Muralla no se ve desde el espacio",
+ "hook": "La Gran Muralla no se ve desde órbita.",
+ "hook_text": "NO SE VE DESDE EL ESPACIO",
+ "lines": [
+  {
+   "text": "Es larguísima, pero en muchas partes mide apenas unos seis metros de ancho.",
+   "visual": "great wall of china",
+   "visual2": "great wall aerial"
+  },
+  {
+   "text": "En 2003, el primer astronauta chino, Yang Liwei, dijo que no la había visto.",
+   "visual": "astronaut",
+   "visual2": "earth from orbit"
+  },
+  {
+   "text": "La NASA confirma que en general no se distingue a simple vista desde la órbita, y mucho menos desde la Luna.",
+   "visual": "earth from space",
+   "visual2": "moon"
+  },
+  {
+   "text": "Solo se ha logrado fotografiar con lentes de zoom.",
+   "visual": "camera zoom lens",
+   "visual2": "space station window"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "096",
+ "topic": "geografía",
+ "title": "La cascada más alta del mundo está en Venezuela",
+ "hook": "La cascada más alta está en Venezuela.",
+ "hook_text": "LA CASCADA MÁS ALTA DEL MUNDO",
+ "lines": [
+  {
+   "text": "El Salto Ángel cae 979 metros desde lo alto de una meseta, en plena selva.",
+   "visual": "angel falls",
+   "visual2": "waterfall venezuela"
+  },
+  {
+   "text": "Su caída más larga, sin interrupciones, es de 807 metros.",
+   "visual": "tall waterfall",
+   "visual2": "waterfall mist"
+  },
+  {
+   "text": "Su nombre indígena, Kerepakupai Merú, significa salto del lugar más profundo.",
+   "visual": "tepui",
+   "visual2": "jungle mountain"
+  },
+  {
+   "text": "Debe su nombre al aviador Jimmie Angel. En 1937 aterrizó arriba, su avioneta quedó atascada y tardó once días en bajar a pie.",
+   "visual": "small airplane",
+   "visual2": "jungle trek"
+  }
+ ]
+}
