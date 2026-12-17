@@ -75,6 +75,7 @@ def post(meta_path, acct="main"):
         raise SystemExit(f"init error: {r['error']}")
     up = requests.put(r["data"]["upload_url"], data=video.read_bytes(), timeout=300,
                       headers={"Content-Type": "video/mp4", "Content-Range": f"bytes 0-{size - 1}/{size}"})
+    print("upload response:", up.status_code, up.text[:300])
     up.raise_for_status()
     print("tiktok upload ok:", r["data"]["publish_id"], "(check your TikTok inbox)" if "inbox" in url else "")
 

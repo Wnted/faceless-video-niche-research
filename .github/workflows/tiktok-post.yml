@@ -8,6 +8,7 @@ on:
       privacy: {description: 'Direct mode privacy (sandbox needs SELF_ONLY)', default: 'SELF_ONLY', type: string}
       account: {description: 'Account label', default: 'main', type: string}
       status_id: {description: 'Only check this publish_id instead of posting', default: '', type: string}
+      reencode: {description: 'Re-encode audio to 48 kHz first', default: false, type: boolean}
 permissions: {contents: write}
 concurrency: {group: state}
 jobs:
@@ -31,6 +32,11 @@ jobs:
           [ -n "$TAG" ] || TAG=$(gh release list --limit 1 --json tagName -q '.[0].tagName')
           mkdir -p out; gh release download "$TAG" -D out -p '*.mp4' -p 'tiktok_caption.txt'
           MP4=$(cd out && ls *.mp4 | head -1)
+          if [ "${{ inputs.reencode }}" = "true" ]; then
+            command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+            ffmpeg -v error -i "out/$MP4" -c:v copy -c:a aac -ar 48000 -b:a 128k -movflags +faststart "out/re.mp4"
+            mv out/re.mp4 "out/$MP4"
+          fi
           jq -n --arg f "$MP4" --rawfile c out/tiktok_caption.txt '{file: $f, tiktok_caption: $c}' > out/post.json
           echo "posting $TAG ($MP4)"
       - name: Send to TikTok
