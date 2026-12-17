@@ -98,3 +98,15 @@ def pick(cat_id: int, n: int = 8, rng=random, plan=None) -> list:
         used.add(_key(c["q"]))
     save_used(used)
     return chosen[:n]
+
+
+def pick_bank(items, keyf, n, rng=random):
+    """n unused items from a hand-written bank (quiz_bank.py); the bank recycles once it runs dry."""
+    used = load_used()
+    pool = [x for x in items if _key(keyf(x)) not in used]
+    if len(pool) < n:  # bank exhausted: forget this bank's history, keep everything else
+        used -= {_key(keyf(x)) for x in items}; pool = list(items)
+    chosen = rng.sample(pool, n)
+    used |= {_key(keyf(x)) for x in chosen}
+    save_used(used)
+    return chosen

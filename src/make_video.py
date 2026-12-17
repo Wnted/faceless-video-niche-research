@@ -48,7 +48,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out"); ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--category", type=int, default=None)
-    ap.add_argument("--format", choices=["trivia", "flags"], default=None)
+    ap.add_argument("--format", choices=learn.QUIZ_FORMATS, default=None)
     ap.add_argument("--channel", default="quiz")
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
@@ -58,12 +58,19 @@ def main():
     made_p = learn.sp("made")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
-    fmt = a.format or learn.choose({"format": ["trivia", "flags"]}, rng)["format"]
+    import quiz_formats as QF
+    fmt = a.format or learn.choose({"format": [f for f in learn.QUIZ_FORMATS if QF.available(f)]}, rng)["format"]
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4 = out / f"quiz-{stamp}.mp4"
     common = {"voice": VOICES, "theme": [str(i) for i in range(len(render.THEMES))]}
-    if fmt == "flags":
+    if fmt in QF.FORMATS:
+        arms = learn.choose({"hook": QF.HOOKS[fmt], **common}, rng)
+        dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, int(arms["theme"]), rng)
+        title, desc, cap, tags = format_meta(fmt, hook, name, qs, rng)
+        extra = {"questions": [q["q"] for q in qs]}
+        if fmt == "genius": arms["category"] = name
+    elif fmt == "flags":
         import flags
         arms = learn.choose({"hook": FLAG_HOOKS, **common}, rng)
         hook, voice, theme = arms["hook"], arms["voice"], int(arms["theme"])
@@ -93,12 +100,37 @@ def main():
         tags = quiz_tags(name)
         extra = {"questions": [q["q"] for q in qs]}
     arms["format"] = fmt
-    meta = {"file": mp4.name, "title": title, "description": desc, "category": arms.get("category", "Flags"),
+    meta = {"file": mp4.name, "title": title, "description": desc, "category": arms.get("category", "Flags" if fmt in ("flags", "fakeflag") else fmt),
             "seed": seed, "arms": arms, "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, **extra}
     (out / f"quiz-{stamp}.json").write_text(json.dumps(meta, indent=2))
     made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1))
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
+
+
+def format_meta(fmt, hook, name, qs, rng):
+    """title, description, TikTok caption, tags for the quiz_formats.py formats."""
+    if fmt == "emoji":
+        cats = sorted({q["cat"] for q in qs})
+        return (f"Emoji Quiz: {hook} {rng.choice(EMOJI)}"[:100],
+                f"Guess the {' / '.join(cats)} from the emojis. Comment your score!\n\n#emojiquiz #quiz #shorts",
+                f"{hook} Comment your score 👇 #emojiquiz #quiz #fyp",
+                ["emoji quiz", "guess the movie", "emoji challenge", "quiz", "trivia", "brain teaser", "shorts"])
+    if fmt == "thisorthat":
+        return (f"This or That: {hook} 🤔"[:100],
+                "Pick one before the timer runs out. Every answer is fact-checked. Comment your score!\n\n#thisorthat #facts #quiz #shorts",
+                f"{hook} Comment your score 👇 #thisorthat #quiz #fyp",
+                ["this or that", "which is bigger", "facts", "quiz", "trivia", "would you guess", "shorts"])
+    if fmt == "fakeflag":
+        return (f"{hook} 🚩 Flag Quiz"[:100],
+                "One flag in every round is fake. Can you spot it? Comment your score!\n\n#flags #geography #shorts",
+                f"{hook} How many did you spot? 👇 #flags #geography #fyp",
+                ["flags", "fake flag", "flag quiz", "geography", "spot the difference", "brain teaser", "shorts"])
+    tag = TAGS.get(name, "trivia")
+    return (f"{hook} {name} 🧠"[:100],
+            f"One hard {name} question, 5 seconds on the clock. Comment your answer!\n\n#quiz #{tag} #shorts\n\n"
+            "Question from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.",
+            f"{hook} Comment your answer 👇 #quiz #{tag} #fyp", quiz_tags(name))
 
 
 def make_facts(a, seed, rng):
