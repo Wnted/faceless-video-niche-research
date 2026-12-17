@@ -7,7 +7,7 @@ The cloud writer prefers these topics when they fit (see src/check_scripts.py).
 python src/trends.py          -> writes state/trends.json
 python src/trends.py --dry    -> prints JSON only
 """
-import datetime as dt, json, os, re, sys, xml.etree.ElementTree as ET
+import datetime as dt, html, json, os, re, sys, xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
@@ -95,7 +95,10 @@ def youtube(key):
                     part="snippet", q=q + " #shorts", type="video", videoDuration="short", order="viewCount",
                     publishedAfter=after, maxResults=15, regionCode="US", relevanceLanguage="en", key=key)).json()
                 for it in s.get("items", []):
-                    t = re.sub(r"\s+", " ", YT_STOP.sub(" ", it["snippet"]["title"].replace("&#39;", "'").replace("&quot;", ""))).strip()
+                    raw = html.unescape(it["snippet"]["title"])
+                    if sum(not c.isascii() for c in raw) > 2:  # relevanceLanguage=en still returns Hindi etc.
+                        continue
+                    t = re.sub(r"\s+", " ", YT_STOP.sub(" ", raw)).strip()
                     if len(t.split()) >= 2:
                         out.setdefault(ch, []).append(f"{t} (YouTube: {q})")
             except Exception as e:
