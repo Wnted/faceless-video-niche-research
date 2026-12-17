@@ -88,5 +88,9 @@ if __name__ == "__main__":
         from urllib.parse import unquote
         tok = _token({"grant_type": "authorization_code", "code": unquote(code), "redirect_uri": REDIRECT})
         save(sys.argv[3] if len(sys.argv) > 3 else "main", tok); print("saved tokens for", tok.get("open_id", "?"))
+    elif cmd == "status":  # python src/tiktok.py status PUBLISH_ID [account]
+        at = access(sys.argv[3] if len(sys.argv) > 3 else "main")
+        print(requests.post(API + "post/publish/status/fetch/", json={"publish_id": sys.argv[2]}, timeout=30,
+                            headers={"Authorization": f"Bearer {at}", "Content-Type": "application/json; charset=UTF-8"}).json())
     elif cmd == "post":
         post(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "main")
