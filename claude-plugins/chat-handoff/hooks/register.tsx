@@ -14,6 +14,11 @@ const HANDOFF = `Write a handoff so a brand-new chat can continue this work exac
 3. If an Obsidian vault repository is configured (run: /handoff-vault to see it), also copy the note into that repo at "Claude Handoffs/<same file name>", commit and push. If none is configured, say so in one line.
 4. Reply with only: where the note was saved, and the one line to paste into a new chat.`
 
+async function handoffText($: { store: { get: (k: string) => Promise<unknown> } }): Promise<string> {
+  const vault = (await $.store.get('vault')) as string | undefined
+  return HANDOFF + (vault ? `\nObsidian vault repository: ${vault}` : '\nNo Obsidian vault repository is configured.')
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({ name: 'handoff', description: 'Write a handoff note (repo + Obsidian) so a new chat can continue this one' })
@@ -22,8 +27,7 @@ export const register: Register = on => {
   })
 
   on('command.run', { command: 'handoff' }, async ($, e) => {
-    const vault = (await $.store.get('vault')) as string | undefined
-    return { context: [HANDOFF + (vault ? `\nObsidian vault repository: ${vault}` : '\nNo Obsidian vault repository is configured.')] }
+    return { context: [await handoffText($)] }
   })
 
   on('command.run', { command: 'handoff-vault' }, async ($, e) => {
@@ -53,7 +57,7 @@ export const register: Register = on => {
     return (
       <Box gap="sm">
         <Text>This chat is {k}k tokens: write a handoff and start a new chat to save usage.</Text>
-        <Button key="go" label="Write handoff" onPress={() => $.prompt.submit({ text: '/handoff' })} />
+        <Button key="go" label="Write handoff" onPress={async () => $.prompt.submit({ text: await handoffText($) })} />
         <Button key="later" label="Later" onPress={() => update($, isDismissed, () => true)} />
       </Box>
     )
