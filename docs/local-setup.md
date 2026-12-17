@@ -8,3 +8,12 @@ Jacob is non-technical. Act directly, keep tokens low, tell him in one short lin
 4. **Connect each channel**: run workflow `youtube-auth` for `facts`, then `motivation` (`gh workflow run youtube-auth.yml -f channel=<ch>` or the Actions tab; first run with empty code) → open the link in the run summary → sign in, choose the right channel → copy the http://localhost/?code=... address → run again with that code. Both must succeed.
 
 Finish: `git pull --rebase`, add one line "Local setup done: <what>" to the newest docs/handoff note, commit, push to main. (A cloud chat watches main and takes over from there.) Then tell Jacob in 3 lines what's done and what's left.
+
+## Part 2: Jacob's other to-dos (do after Part 1; same rules)
+5. **Verify the quiz channel** (@doubleduckyxp3201): https://www.youtube.com/verify, Jacob types the phone code. Unlocks custom thumbnails and videos over 15 min.
+6. **Rename the quiz channel** to "Big Brain Quiz": https://studio.youtube.com → Customization → Basic info → Name → Publish.
+7. **TikTok tidy-up** (TikTok web, https://www.tiktok.com/profile): rename @viral.twitch.clip82 to a quiz name (e.g. bigbrainquiz + digits if taken) and display name "Big Brain Quiz". List the old videos and ask Jacob once before deleting them all. Region can't be set in the app; skip it if no setting exists.
+8. **TikTok developer app**: https://developers.tiktok.com → Manage apps → Connect an app. Products: Login Kit + Content Posting API; scopes user.info.basic, video.upload, video.publish; redirect URI `https://gist.github.com/Wnted/80e7657e9bca6df7481223b8cf6d6b29`; fill the app details (name "Big Brain Quiz uploader", category Entertainment, description "Uploads my own quiz videos to my own account"), submit for review. Save Client key/secret via stdin as `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`. If TikTok allows sandbox authorization before review, run workflow `tiktok-auth` with the URL you land on after authorizing; otherwise note "TikTok app in review".
+9. **Rotate the Google client secret** of the MAIN project (the quiz channel's OAuth client, secret `YT_CLIENT_SECRET`): Google Cloud → APIs & Services → Credentials → that OAuth client → Add secret → save the new one via stdin as `YT_CLIENT_SECRET` → run workflow `produce` once (`gh workflow run produce.yml`) and wait for success → only then disable/delete the OLD secret. If the run fails, do not delete the old secret; report.
+
+Finish Part 2 the same way: add a line "Local to-dos done: <what>, left: <what>" to the newest handoff note, commit, push.
