@@ -7,6 +7,8 @@ const isDismissed = atom({ plugin: 'chat-handoff', key: 'isDismissed' } as const
 
 /** Past this many tokens every turn re-reads a lot of history: time for a fresh chat. */
 const DUE_AT = 120_000
+/** Obsidian vault repo used when /handoff-vault was never set. */
+const DEFAULT_VAULT = 'Wnted/second-brain'
 
 const HANDOFF = `Write a handoff so a brand-new chat can continue this work exactly. Steps:
 1. Write a note (max ~80 lines, plain markdown) with: Goal; Current state (what works, what is deployed/running); Key decisions and the person's preferences; Files and repos that matter (paths); Open problems and risks; Next steps in order; What the person still has to do; Exact text to paste into the new chat to resume.
@@ -15,8 +17,8 @@ const HANDOFF = `Write a handoff so a brand-new chat can continue this work exac
 4. Reply with only: where the note was saved, and the one line to paste into a new chat.`
 
 async function handoffText($: { store: { get: (k: string) => Promise<unknown> } }): Promise<string> {
-  const vault = (await $.store.get('vault')) as string | undefined
-  return HANDOFF + (vault ? `\nObsidian vault repository: ${vault}` : '\nNo Obsidian vault repository is configured.')
+  const vault = ((await $.store.get('vault')) as string | undefined) ?? DEFAULT_VAULT
+  return HANDOFF + `\nObsidian vault repository: ${vault} (attach it with add_repo if needed)`
 }
 
 export const register: Register = on => {
@@ -36,8 +38,8 @@ export const register: Register = on => {
       await $.store.set('vault', arg)
       return { text: `Handoffs will also be pushed to ${arg} (folder "Claude Handoffs").`, isTextDisplayOnly: true }
     }
-    const vault = (await $.store.get('vault')) as string | undefined
-    return { text: vault ? `Obsidian vault repo: ${vault}` : 'No vault set. Use /handoff-vault owner/repo', isTextDisplayOnly: true }
+    const vault = ((await $.store.get('vault')) as string | undefined) ?? DEFAULT_VAULT
+    return { text: `Obsidian vault repo: ${vault}. Change with /handoff-vault owner/repo`, isTextDisplayOnly: true }
   })
 
   on('session.measure', async ($, e, next) => {
@@ -45,7 +47,8 @@ export const register: Register = on => {
     await update($, tokens, () => t)
     if (t >= DUE_AT && !(await read($, isDue))) {
       await update($, isDue, () => true)
-      $.ui.toast(`This chat is ${Math.round(t / 1000)}k tokens. Time for a new one: run /handoff first.`)
+      $.ui.toast(`This chat is ${Math.round(t / 1000)}k tokens: writing a handoff, then start a new chat.`)
+      void $.prompt.submit({ text: await handoffText($) })  // waits until Claude is idle
     }
     return next(e)
   })
@@ -56,8 +59,8 @@ export const register: Register = on => {
     const k = Math.round((await read($, tokens)) / 1000)
     return (
       <Box gap="sm">
-        <Text>This chat is {k}k tokens: write a handoff and start a new chat to save usage.</Text>
-        <Button key="go" label="Write handoff" onPress={async () => $.prompt.submit({ text: await handoffText($) })} />
+        <Text>This chat is {k}k tokens: a handoff was written. Start a new chat to save usage.</Text>
+        <Button key="go" label="Write again" onPress={async () => $.prompt.submit({ text: await handoffText($) })} />
         <Button key="later" label="Later" onPress={() => update($, isDismissed, () => true)} />
       </Box>
     )
