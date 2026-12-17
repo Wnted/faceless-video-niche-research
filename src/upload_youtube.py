@@ -26,10 +26,15 @@ def main(meta_path):
     resp = None
     while resp is None:
         _, resp = req.next_chunk()
+    if meta.get("thumbnail"):  # custom thumbnails need a phone-verified channel; skip quietly if not allowed
+        try:
+            yt.thumbnails().set(videoId=resp["id"], media_body=MediaFileUpload(str(Path(meta_path).with_name(meta["thumbnail"])))).execute()
+        except Exception as e:
+            print("thumbnail not set:", str(e)[:200])
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
     vids.append({"id": resp["id"], "published": dt.datetime.now(dt.timezone.utc).isoformat(), "arms": meta["arms"]})
     VIDS.write_text(json.dumps(vids, indent=1))
-    print("uploaded https://youtube.com/shorts/" + resp["id"])
+    print("uploaded https://youtube.com/" + ("watch?v=" if meta.get("thumbnail") else "shorts/") + resp["id"])
 
 
 if __name__ == "__main__":

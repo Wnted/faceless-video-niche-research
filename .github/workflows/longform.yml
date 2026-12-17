@@ -1,0 +1,39 @@
+name: longform
+# Weekly 10-15 min 16:9 compilation of the week's quiz Shorts -> YouTube long-form (much higher pay per view).
+on:
+  schedule: [{cron: "23 16 * * 0"}]   # Sundays ~11am US Eastern
+  workflow_dispatch:
+    inputs:
+      privacy: {description: 'YouTube privacy for this run', default: '', type: string}
+      min: {description: 'minimum new quiz videos needed', default: '10', type: string}
+permissions: {contents: write}
+concurrency: {group: state}
+env:
+  YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+jobs:
+  make:
+    if: vars.PAUSED != 'true' && vars.PAUSED_LONGFORM != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r requirements.txt
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: python src/longform.py --out out --min ${{ inputs.min || '10' }}
+      - name: Upload to YouTube
+        if: env.YT_REFRESH_TOKEN != '' && hashFiles('out/*.json') != ''
+        env:
+          CHANNEL: quiz_long
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CATEGORY: '24'
+          YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
+        run: python src/upload_youtube.py out/*.json
+      - name: Save state
+        run: |
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add state; git commit -qm "state: long-form compilation" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
