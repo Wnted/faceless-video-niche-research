@@ -2,49 +2,33 @@
  "id": "010",
  "topic": "body",
  "title": "Your brain is doing things you never noticed",
- "hook": "Your brain is doing things you never noticed. Here's why.",
- "hook_text": "YOUR BRAIN IS WILD",
+ "hook": "You can't tickle yourself.",
+ "hook_text": "YOU CAN'T TICKLE YOURSELF",
  "lines": [
   {
-   "text": "Your brain uses about 20 percent of your body's energy, while being only about 2 percent of your weight.",
-   "visual": "brain"
+   "text": "Your brain predicts the feeling before it happens and switches it off.",
+   "visual": "laughing person",
+   "visual2": "brain"
   },
   {
-   "text": "You can't tickle yourself, because your brain predicts the feeling and dulls it.",
-   "visual": "laughing person"
+   "text": "Your brain has no pain receptors, so surgeons can operate on it while you are awake.",
+   "visual": "hospital surgery",
+   "visual2": "brain scan"
   },
   {
-   "text": "Your nose and your brain work so closely that smells can trigger strong memories instantly.",
-   "visual": "flowers"
+   "text": "Each eye has a blind spot, and your brain fills it in so you never notice.",
+   "visual": "eye closeup",
+   "visual2": "eye pupil"
   },
   {
-   "text": "There's a blind spot in each eye, but your brain fills it in so you never see it.",
-   "visual": "eye closeup"
+   "text": "While you sleep, your brain flushes out waste through a cleaning system scientists only found in 2012.",
+   "visual": "sleeping person",
+   "visual2": "brain scan"
   },
   {
-   "text": "Your brain has no pain receptors, which is why some brain surgery can be done while patients are awake.",
-   "visual": "hospital"
-  },
-  {
-   "text": "Yawning may help cool your brain down.",
-   "visual": "yawning"
-  },
-  {
-   "text": "While you sleep, your brain clears out waste through a system scientists only recently described.",
-   "visual": "sleeping"
-  },
-  {
-   "text": "The feeling of déjà vu may happen when familiarity kicks in without a real memory behind it.",
-   "visual": "mirror"
-  },
-  {
-   "text": "Your brain can recognize a familiar face in a fraction of a second.",
-   "visual": "crowd of people"
-  },
-  {
-   "text": "And the brain keeps changing throughout your whole life, forming new connections as you learn.",
-   "visual": "neurons"
+   "text": "And your brain is two percent of your weight, but burns twenty percent of your energy.",
+   "visual": "thinking person",
+   "visual2": "neurons"
   }
- ],
- "cta": "Follow for a new mind-blowing fact video every day."
+ ]
 }

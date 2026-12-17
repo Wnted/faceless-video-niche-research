@@ -2,57 +2,33 @@
  "id": "016",
  "topic": "geography",
  "title": "Countries with crazy facts",
- "hook": "Countries with crazy facts. Here's why.",
- "hook_text": "COUNTRIES WITH CRAZY FACTS",
+ "hook": "Australia is wider than the Moon.",
+ "hook_text": "AUSTRALIA IS WIDER THAN THE MOON",
  "lines": [
   {
+   "text": "Australia is about four thousand kilometers wide. The Moon is only about three and a half thousand.",
+   "visual": "australia outback",
+   "visual2": "full moon"
+  },
+  {
    "text": "Canada has more lakes than the rest of the world combined.",
-   "visual": "canada lake"
+   "visual": "canada lake",
+   "visual2": "lake aerial"
   },
   {
-   "text": "France has more time zones than any other country, thanks to its overseas territories.",
-   "visual": "paris"
-  },
-  {
-   "text": "Australia is wider than the Moon.",
-   "visual": "australia outback"
+   "text": "France has more time zones than any other country, thanks to its islands around the world.",
+   "visual": "paris eiffel tower",
+   "visual2": "tropical island"
   },
   {
    "text": "Vatican City is the smallest country in the world, smaller than many city parks.",
-   "visual": "vatican"
+   "visual": "vatican",
+   "visual2": "st peters square"
   },
   {
-   "text": "Japan has over 6,800 islands.",
-   "visual": "japan"
-  },
-  {
-   "text": "Nepal's flag is the only national flag that isn't a rectangle.",
-   "visual": "nepal mountains"
-  },
-  {
-   "text": "Finland has around 188,000 lakes.",
-   "visual": "finland lake"
-  },
-  {
-   "text": "Bolivia has two capitals, Sucre and La Paz, and La Paz sits about 3,600 meters above sea level.",
-   "visual": "la paz"
-  },
-  {
-   "text": "Indonesia is made of more than 17,000 islands, and people speak hundreds of languages there.",
-   "visual": "indonesia"
-  },
-  {
-   "text": "Greenland is the largest island in the world, but most of it is covered by a thick ice sheet.",
-   "visual": "greenland ice"
-  },
-  {
-   "text": "Monaco is so small that you can walk across the whole country in under an hour.",
-   "visual": "monaco"
-  },
-  {
-   "text": "And Mount Everest grows a few millimeters taller every year.",
-   "visual": "mount everest"
+   "text": "And Nepal's flag is the only national flag that isn't a rectangle.",
+   "visual": "nepal mountains",
+   "visual2": "flag waving"
   }
- ],
- "cta": "Follow for a new mind-blowing fact video every day."
+ ]
 }

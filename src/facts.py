@@ -1,9 +1,12 @@
-"""Narrated facts video: voice + stock clips (Pexels) + bold word captions. Composited by ffmpeg.
+"""Narrated facts video: voice + stock clips (Pexels/Pixabay) + bold word captions. Composited by ffmpeg.
 
-Script JSON (written weekly by Claude into scripts/facts/queue/):
+Script JSON (written weekly by Claude into scripts/facts/queue/; rules in src/check_scripts.py):
  {"id": "...", "topic": "animals", "title": "...", "hook": "spoken first line",
-  "hook_text": "ON-SCREEN HOOK", "lines": [{"text": "...", "visual": "pexels search"}], "cta": "..."}
+  "hook_text": "ON-SCREEN HOOK", "lines": [{"text": "...", "visual": "clip search", "visual2": "optional 2nd search"}],
+  "cta": "optional, only spoken when build(cta=True)"}
+Lines longer than ~4 s get 2-3 different clips (a cut every 2-3 s); every clip has a slow zoom in or out.
 """
+import math
 import json, os, random, shutil, subprocess, tempfile
 from pathlib import Path
 import numpy as np
@@ -100,13 +103,16 @@ def hook_png(text, path):
     R.center_text(d, lines, f, 500, 20, (255, 255, 255), stroke=10, stroke_fill=(0, 0, 0)); im.save(path)
 
 
-def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920)):
+def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
+          cta=True):
+    """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts)."""
     W, H = size; land = W > H; X = (W - 1000) // 2  # overlays are 1000 px wide
     rng = random.Random(seed); style = STYLES[style_idx % len(STYLES)]
     tmp = tempfile.mkdtemp()
     segs = [{"text": script["hook"], "visual": script["lines"][0]["visual"], "kind": "hook"}]
     segs += [{**l, "kind": "fact", "n": i} for i, l in enumerate(script["lines"], 1)]
-    segs.append({"text": script["cta"], "visual": script["lines"][-1]["visual"], "kind": "cta"})
+    if cta and script.get("cta"):
+        segs.append({"text": script["cta"], "visual": script["lines"][-1]["visual"], "kind": "cta"})
     audio, t, used, overlays = [], 0.0, set(), []
     for s in segs:
         a = tts(s["text"], voice); d = len(a) / R.SR
@@ -119,25 +125,34 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     for at, a in audio:
         i = int(max(0, at) * R.SR); e = min(len(mix), i + len(a)); mix[i:e] += a[: e - i]
     wav = Path(tmp) / "a.wav"; R.write_wav(wav, mix[: int(total * R.SR)])
-    # visuals
-    inputs, filters = [], []
-    for k, s in enumerate(segs):
-        dur = s["dur"] + (0.4 if k == len(segs) - 1 else 0)
-        clip = pexels_clip(s["visual"], dur, tmp, used, rng, land)
-        if clip:
-            inputs += ["-stream_loop", "-1", "-t", f"{dur:.3f}", "-i", str(clip)]
-        else:
-            bg = Path(tmp) / f"bg{k}.png"; R.gradient((20, 20, 40), (60, 30, 90), np.random.default_rng(k)).save(bg)
-            inputs += ["-loop", "1", "-t", f"{dur:.3f}", "-i", str(bg)]
-        z = 1.0 + 0.0006 * rng.choice([1, -1])
-        filters.append(f"[{k}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
-                       f"setsar=1,{grade},trim=duration={dur:.3f},setpts=PTS-STARTPTS[v{k}]")
-    filters.append("".join(f"[v{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[base]")
-    n_in = len(segs)
+    # visuals: a line over ~4 s is split into 2-3 pieces (different clips), each with a slow zoom
+    inputs, filters, k = [], [], 0
+    for si, s in enumerate(segs):
+        dur = s["dur"] + (0.4 if si == len(segs) - 1 else 0)
+        n = 1 if dur <= 4.2 else min(3, max(2, math.ceil(dur / 3.0)))
+        queries = [s["visual"], s.get("visual2") or s["visual"], s["visual"]]
+        for pi in range(n):
+            pd = dur / n
+            clip = pexels_clip(queries[pi], pd, tmp, used, rng, land)
+            if not clip and pi: clip = pexels_clip(s["visual"] + " closeup", pd, tmp, used, rng, land)
+            if clip:
+                inputs += ["-stream_loop", "-1", "-t", f"{pd:.3f}", "-i", str(clip)]
+            else:
+                bg = Path(tmp) / f"bg{k}.png"; R.gradient((20, 20, 40), (60, 30, 90), np.random.default_rng(k)).save(bg)
+                inputs += ["-loop", "1", "-t", f"{pd:.3f}", "-i", str(bg)]
+            frames = int(pd * 30) + 1; rate = 0.0006 * rng.uniform(0.8, 1.3)
+            z = f"1+{rate:.5f}*on" if rng.random() < 0.6 else f"{1 + rate * frames:.4f}-{rate:.5f}*on"  # zoom in or out
+            filters.append(f"[{k}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
+                           f"setsar=1,{grade},trim=duration={pd:.3f},setpts=PTS-STARTPTS,"
+                           f"scale={2 * W}:{2 * H},zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps=30,"
+                           f"setsar=1[v{k}]")
+            k += 1
+    filters.append("".join(f"[v{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0[base]")
+    n_in = k
     def add_png(path, x, y, a, b):
         nonlocal n_in
         inputs.extend(["-i", str(path)]); overlays.append((n_in, x, y, a, b)); n_in += 1
-    hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp); add_png(hp, X, 140 if land else 330, 0, segs[0]["start"] + segs[0]["dur"])
+    hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp); add_png(hp, X, 140 if land else 330, 0, max(2.5, segs[0]["start"] + segs[0]["dur"]))
     nfacts = len(script["lines"])
     for s in segs:
         if s["kind"] == "fact" and badge:
@@ -158,4 +173,15 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
            "-map", f"[{last}]", "-map", f"{n_in}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
     subprocess.run(cmd, check=True); shutil.rmtree(tmp, ignore_errors=True)
+    global LAST_SOURCES
+    LAST_SOURCES = {u[0] for u in used}
     return total
+
+
+LAST_SOURCES = set()  # clip sources ("px" Pexels, "pb" Pixabay) used by the last build()
+
+
+def credit():
+    """Stock footage credit line for the description, naming the sources actually used."""
+    names = [n for k, n in (("pb", "Pixabay"), ("px", "Pexels")) if k in LAST_SOURCES]
+    return f"Video clips: {' and '.join(names)}." if names else ""

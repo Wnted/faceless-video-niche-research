@@ -2,57 +2,33 @@
  "id": "011",
  "topic": "food",
  "title": "Foods that aren't what you think",
- "hook": "Foods that aren't what you think. Here's why.",
- "hook_text": "FOODS AREN'T WHAT YOU THINK",
+ "hook": "Your wasabi is probably fake.",
+ "hook_text": "YOUR WASABI IS FAKE",
  "lines": [
   {
-   "text": "Bananas are technically berries, but strawberries are not.",
-   "visual": "bananas"
+   "text": "Most restaurant wasabi is horseradish, mustard and green dye. Real wasabi is rare and expensive.",
+   "visual": "sushi wasabi",
+   "visual2": "horseradish"
   },
   {
-   "text": "Peanuts aren't nuts. They're legumes, like beans and peas.",
-   "visual": "peanuts"
+   "text": "Birds can't feel the burn of chili peppers at all. Capsaicin only hurts mammals.",
+   "visual": "chili peppers",
+   "visual2": "bird eating"
   },
   {
-   "text": "Honey can last for thousands of years. Edible honey has been reported in ancient Egyptian tombs.",
-   "visual": "honey"
+   "text": "Real vanilla flowers have to be pollinated by hand, so almost all vanilla flavor is made in a lab.",
+   "visual": "vanilla flower",
+   "visual2": "laboratory"
   },
   {
-   "text": "White chocolate isn't really chocolate, because it contains no cocoa solids.",
-   "visual": "white chocolate"
+   "text": "Ketchup was sold in the 1830s as a medicine for indigestion.",
+   "visual": "ketchup",
+   "visual2": "old medicine bottles"
   },
   {
-   "text": "Carrots used to be mostly purple or yellow. Orange carrots became popular in the Netherlands.",
-   "visual": "carrots"
-  },
-  {
-   "text": "Cashews grow on the outside of a fruit called the cashew apple.",
-   "visual": "cashews"
-  },
-  {
-   "text": "Pineapples take around two years to grow.",
-   "visual": "pineapple field"
-  },
-  {
-   "text": "Wasabi in most restaurants is actually horseradish dyed green.",
-   "visual": "sushi"
-  },
-  {
-   "text": "Ketchup was once sold in the 1830s as a medicine.",
-   "visual": "ketchup"
-  },
-  {
-   "text": "The heat of chili peppers comes from a chemical called capsaicin, and birds don't feel its burn at all.",
-   "visual": "chili peppers"
-  },
-  {
-   "text": "Most of the vanilla flavor in the world is made in a lab, because real vanilla pods have to be pollinated by hand.",
-   "visual": "vanilla"
-  },
-  {
-   "text": "And almonds are actually the seeds of a fruit closely related to peaches.",
-   "visual": "almonds"
+   "text": "And cashews grow on the outside of a fruit called the cashew apple.",
+   "visual": "cashew fruit",
+   "visual2": "cashews"
   }
- ],
- "cta": "Follow for a new mind-blowing fact video every day."
+ ]
 }

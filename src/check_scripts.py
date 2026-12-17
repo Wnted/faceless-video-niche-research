@@ -3,6 +3,15 @@
 python src/check_scripts.py          -> checks every queued script, prints queue size, exits 1 on errors
 python src/check_scripts.py --channel motivation -> same for scripts/motivation/queue
 python src/check_scripts.py --titles -> also prints all used titles (queue + done) to avoid repeats
+
+Facts writer rules (Shorts are 25-45 s, retention decides reach):
+- 3-5 lines, 60-110 words in total (hook + lines). No cta needed for facts (it is not spoken in Shorts).
+- Hook = the single most shocking concrete claim, under 1.5 s of speech (about 4-7 words), e.g. "An octopus has three hearts."
+  Never "X facts that sound fake. Here's why." Then the strongest remaining facts, best first.
+- Every line has "visual" (and optionally "visual2"): concrete stock clip search terms that show exactly what the line says
+  (e.g. "shark teeth", not "ocean"). Long lines are cut into 2 clips, so visual2 should show a different matching shot.
+- Topic angles to rotate in: human body, everyday objects explained, forbidden/banned places, "could you survive...",
+  plus animals, space, ocean, history, food, geography.
 """
 import json, sys
 from pathlib import Path
@@ -10,11 +19,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CH = sys.argv[sys.argv.index("--channel") + 1] if "--channel" in sys.argv else "facts"
 QUEUE, DONE = ROOT / "scripts" / CH / "queue", ROOT / "scripts" / CH / "done"
-LIMITS = {"facts": ((7, 12), (150, 230)), "motivation": ((5, 9), (60, 150))}[CH]  # (lines, words)
+LIMITS = {"facts": ((3, 5), (60, 110)), "motivation": ((5, 9), (60, 150))}[CH]  # (lines, words)
 
 
 def words(s):
-    return len((s.get("hook", "") + " " + " ".join(l["text"] for l in s.get("lines", [])) + " " + s.get("cta", "")).split())
+    return len((s.get("hook", "") + " " + " ".join(l["text"] for l in s.get("lines", [])) + (" " + s.get("cta", "") if CH != "facts" else "")).split())
 
 
 def check(path):
@@ -23,7 +32,7 @@ def check(path):
         s = json.loads(path.read_text())
     except Exception as e:
         return [f"bad JSON: {e}"]
-    for k in ("id", "topic", "title", "hook", "hook_text", "lines", "cta"):
+    for k in ("id", "topic", "title", "hook", "hook_text", "lines") + (() if CH == "facts" else ("cta",)):
         if not s.get(k):
             errs.append(f"missing {k}")
     if s.get("id") and s["id"] != path.stem:

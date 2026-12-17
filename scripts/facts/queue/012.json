@@ -2,49 +2,33 @@
  "id": "012",
  "topic": "nature",
  "title": "Lightning facts that sound fake",
- "hook": "Lightning facts that sound fake. Here's why.",
- "hook_text": "LIGHTNING IS INSANE",
+ "hook": "Lightning is hotter than the Sun.",
+ "hook_text": "LIGHTNING IS HOTTER THAN THE SUN",
  "lines": [
   {
-   "text": "A bolt of lightning can be about five times hotter than the surface of the Sun.",
-   "visual": "lightning storm"
+   "text": "A bolt can reach around thirty thousand degrees. That's five times hotter than the Sun's surface.",
+   "visual": "lightning storm",
+   "visual2": "sun surface"
   },
   {
-   "text": "Lightning strikes Earth about 100 times every second.",
-   "visual": "thunderstorm"
+   "text": "It hits Earth about one hundred times every second.",
+   "visual": "thunderstorm",
+   "visual2": "lightning sky"
   },
   {
-   "text": "Lightning can strike the same place twice. The Empire State Building gets hit around 20 times a year.",
-   "visual": "new york skyline"
+   "text": "The Empire State Building gets hit by lightning around twenty times a year.",
+   "visual": "empire state building",
+   "visual2": "new york skyline night"
   },
   {
-   "text": "Thunder is the sound of air expanding explosively from the heat of lightning.",
-   "visual": "dark clouds"
+   "text": "Park ranger Roy Sullivan was struck by lightning seven times and survived every single one.",
+   "visual": "forest ranger",
+   "visual2": "forest storm"
   },
   {
-   "text": "Count the seconds between flash and thunder, divide by three, and you get roughly the distance in kilometers.",
-   "visual": "storm clouds"
-  },
-  {
-   "text": "When lightning hits sand, it can form glass tubes called fulgurites.",
-   "visual": "desert sand"
-  },
-  {
-   "text": "Volcanic eruptions can create their own lightning storms.",
-   "visual": "volcano eruption"
-  },
-  {
-   "text": "Park ranger Roy Sullivan was struck by lightning seven times and survived every one.",
-   "visual": "forest"
-  },
-  {
-   "text": "Some lightning travels sideways for hundreds of kilometers. The record is over 700.",
-   "visual": "lightning sky"
-  },
-  {
-   "text": "And Lake Maracaibo in Venezuela has storms on more nights of the year than almost anywhere on Earth.",
-   "visual": "lake night"
+   "text": "And when lightning hits sand, it melts it into glass tubes called fulgurites.",
+   "visual": "desert sand",
+   "visual2": "glass"
   }
- ],
- "cta": "Follow for a new mind-blowing fact video every day."
+ ]
 }

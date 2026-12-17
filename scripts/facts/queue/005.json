@@ -2,49 +2,28 @@
  "id": "005",
  "topic": "animals",
  "title": "Animals with real superpowers",
- "hook": "These animals have real superpowers, and science can prove it.",
- "hook_text": "ANIMALS WITH REAL SUPERPOWERS",
+ "hook": "This animal survived the vacuum of space.",
+ "hook_text": "IT SURVIVED SPACE",
  "lines": [
   {
-   "text": "Tardigrades, tiny water bears, can survive freezing, boiling, radiation, and even the vacuum of space.",
-   "visual": "microscope"
+   "text": "Tardigrades, tiny water bears, survive freezing, boiling, radiation, and even open space.",
+   "visual": "microscope",
+   "visual2": "space stars"
   },
   {
-   "text": "A mantis shrimp punches so fast that the water around its claw boils into bubbles that collapse with a flash of light.",
-   "visual": "shrimp"
+   "text": "A mantis shrimp punches so fast the water around its claw boils and flashes with light.",
+   "visual": "mantis shrimp",
+   "visual2": "bubbles underwater"
   },
   {
-   "text": "Axolotls can regrow lost legs, parts of their heart, and even parts of their brain.",
-   "visual": "axolotl"
+   "text": "Wood frogs freeze solid in winter. No heartbeat at all. Then they thaw back to life in spring.",
+   "visual": "frog",
+   "visual2": "frozen ice winter"
   },
   {
-   "text": "Peregrine falcons dive at more than three hundred kilometers per hour, faster than any other animal.",
-   "visual": "falcon"
-  },
-  {
-   "text": "Sea turtles can sense Earth's magnetic field and use it to find their way back to the beach where they hatched.",
-   "visual": "sea turtle"
-  },
-  {
-   "text": "A cheetah can go from zero to around one hundred kilometers per hour in about three seconds.",
-   "visual": "cheetah"
-  },
-  {
-   "text": "Owls can turn their heads about two hundred and seventy degrees.",
-   "visual": "owl"
-  },
-  {
-   "text": "Wood frogs can freeze solid in winter, with no heartbeat at all, and thaw back to life in spring.",
-   "visual": "frog"
-  },
-  {
-   "text": "One jellyfish species can turn itself back into a younger stage, which is why it's called the immortal jellyfish.",
-   "visual": "jellyfish"
-  },
-  {
-   "text": "And elephants can feel low rumbles through the ground with their feet, from kilometers away.",
-   "visual": "elephant"
+   "text": "And one jellyfish can turn itself back into a baby, which is why it's called the immortal jellyfish.",
+   "visual": "jellyfish",
+   "visual2": "jellyfish glowing"
   }
- ],
- "cta": "Follow for a new mind-blowing fact video every day."
+ ]
 }
