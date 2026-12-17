@@ -55,7 +55,7 @@ def _pixabay(query, dur, tmp, used, rng, landscape, key):
     def portrait(h): v = h["videos"].get("large") or h["videos"]["medium"]; return v.get("height", 0) > v.get("width", 1)
     pref = [h for h in hits if portrait(h) != landscape]
     h = rng.choice((pref or hits)[:6]); used.add(("pb", h["id"]))
-    for size in ("large", "medium", "small"):
+    for size in ("medium", "small", "large"):  # medium = 1080p; large is often 4K and ten 4K decoders OOM the runner
         v = h["videos"].get(size) or {}
         if v.get("url"): return _download(v["url"], tmp, used)
     return None
