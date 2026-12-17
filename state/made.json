@@ -57,5 +57,18 @@
    "format": "trivia"
   },
   "created": "2026-12-17T19:40:07.139373+00:00"
+ },
+ {
+  "ep": 6,
+  "title": "Geography Quiz: Prove you're a genius \ud83e\udde0",
+  "arms": {
+   "category": "Geography",
+   "hook": "Prove you're a genius",
+   "count": "5",
+   "voice": "af_heart",
+   "theme": "0",
+   "format": "trivia"
+  },
+  "created": "2026-12-17T22:29:22.020274+00:00"
  }
 ]
