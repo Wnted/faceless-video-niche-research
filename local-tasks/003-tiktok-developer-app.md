@@ -8,3 +8,5 @@ Public pages (live 2026-12-17): ToS https://gist.github.com/Wnted/fa3b2d56eee9de
 3. `gh workflow run tiktok-auth.yml -R Wnted/faceless-video-niche-research` → auth URL → approve → rerun with `-f code='<landing URL>'` (never echo it).
 4. Record a short screen demo of the sandbox flow (auth + one post), fill production icon/ToS/Privacy/review explanation, submit for review.
 Result line: sandbox auth ok?, review submitted?
+
+Update 2026-12-17 15:30: sandbox saved, target user added, TIKTOK_CLIENT_KEY = sandbox key; TIKTOK_CLIENT_SECRET is WRONG (invalid_client). Next steps: vault Claude Handoffs/2026-12-17-1530-faceless-video-tiktok-sandbox.md.
