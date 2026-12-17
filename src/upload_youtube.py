@@ -7,7 +7,8 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 ROOT = Path(__file__).resolve().parent.parent
-VIDS = ROOT / "state/videos.json"
+CH = os.environ.get("CHANNEL", "quiz")
+VIDS = ROOT / "state" / ("videos.json" if CH == "quiz" else f"videos_{CH}.json")
 
 
 def main(meta_path):
@@ -16,8 +17,8 @@ def main(meta_path):
                         client_secret=os.environ["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token",
                         scopes=["https://www.googleapis.com/auth/youtube.upload"])
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
-    body = {"snippet": {"title": meta["title"], "description": meta["description"], "categoryId": "27",
-                        "tags": ["quiz", "trivia", "flags", "geography", meta["category"].lower(), "brain teaser", "shorts"],
+    body = {"snippet": {"title": meta["title"], "description": meta["description"], "categoryId": os.environ.get("YT_CATEGORY", "27"),
+                        "tags": meta.get("tags") or ["quiz", "trivia", "flags", "geography", meta["category"].lower(), "brain teaser", "shorts"],
                         "defaultLanguage": "en", "defaultAudioLanguage": "en"},
             "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"), "selfDeclaredMadeForKids": False}}
     media = MediaFileUpload(str(Path(meta_path).with_name(meta["file"])), mimetype="video/mp4", resumable=True)

@@ -1,0 +1,50 @@
+{
+ "id": "002",
+ "topic": "space",
+ "title": "Space facts that sound fake",
+ "hook": "These space facts sound fake, but every single one is true.",
+ "hook_text": "SPACE FACTS THAT SOUND FAKE",
+ "lines": [
+  {
+   "text": "A day on Venus is longer than its year. It takes 243 Earth days to spin once, but only 225 to orbit the Sun.",
+   "visual": "planet space"
+  },
+  {
+   "text": "Neutron stars are so dense that one teaspoon of their material would weigh around a billion tons on Earth.",
+   "visual": "stars galaxy"
+  },
+  {
+   "text": "The footprints on the Moon could last for millions of years, because there's no wind or water to erase them.",
+   "visual": "moon"
+  },
+  {
+   "text": "Sunlight takes about eight minutes to reach us, so you always see the Sun as it was eight minutes ago.",
+   "visual": "sunset"
+  },
+  {
+   "text": "Saturn is less dense than water. In a big enough bathtub, it would actually float.",
+   "visual": "night sky"
+  },
+  {
+   "text": "By most estimates, there are more stars in the universe than grains of sand on all of Earth's beaches.",
+   "visual": "beach sand"
+  },
+  {
+   "text": "About one million Earths could fit inside the Sun.",
+   "visual": "sun"
+  },
+  {
+   "text": "Olympus Mons on Mars is about two and a half times taller than Mount Everest.",
+   "visual": "red desert"
+  },
+  {
+   "text": "If you could drive a car straight up at highway speed, you'd reach space in about an hour.",
+   "visual": "highway driving"
+  },
+  {
+   "text": "And space is completely silent, because sound needs air or something else to travel through.",
+   "visual": "astronaut"
+  }
+ ],
+ "cta": "Follow for a new mind-blowing fact video every day."
+}

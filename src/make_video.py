@@ -21,11 +21,11 @@ TAGS = {"General Knowledge": "generalknowledge", "Science": "science", "Geograph
         "Art": "art", "Video Games": "gaming"}
 
 
-def tts_factory():
+def tts_factory(speed=1.15):
     from kokoro_onnx import Kokoro
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
     def tts(text, voice):
-        s, sr = k.create(text, voice=voice, speed=1.15, lang="en-gb" if voice.startswith("b") else "en-us")
+        s, sr = k.create(text, voice=voice, speed=speed, lang="en-gb" if voice.startswith("b") else "en-us")
         return np.asarray(s, np.float32) * 0.95
     return tts
 
@@ -35,15 +35,18 @@ def main():
     ap.add_argument("--out", default="out"); ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--category", type=int, default=None)
     ap.add_argument("--format", choices=["trivia", "flags"], default=None)
+    ap.add_argument("--channel", default="quiz")
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
-    made_p = ROOT / "state/made.json"
+    if a.channel == "facts":
+        return make_facts(a, seed, rng)
+    made_p = learn.sp("made")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
     fmt = a.format or learn.choose({"format": ["trivia", "flags"]}, rng)["format"]
     out = ROOT / a.out; out.mkdir(exist_ok=True)
-    stamp = dt.datetime.utcnow().strftime("%Y%m%d-%H%M")
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4 = out / f"quiz-{stamp}.mp4"
     common = {"voice": VOICES, "theme": [str(i) for i in range(len(render.THEMES))]}
     if fmt == "flags":
@@ -77,6 +80,29 @@ def main():
     (out / f"quiz-{stamp}.json").write_text(json.dumps(meta, indent=2))
     made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1))
+    print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
+
+
+def make_facts(a, seed, rng):
+    import facts
+    made_p = learn.sp("made", "facts")
+    made = json.loads(made_p.read_text()) if made_p.exists() else []
+    ep = len(made) + 1
+    path, sc = facts.next_script()
+    arms = learn.choose({"voice": ["am_michael", "bf_emma", "am_adam"], "style": ["0", "1", "2"]}, rng, "facts")
+    arms["topic"] = sc.get("topic", "general")
+    out = ROOT / a.out; out.mkdir(exist_ok=True)
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M"); mp4 = out / f"facts-{stamp}.mp4"
+    dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed)
+    t = sc["topic"].replace(" ", "")
+    title = f"{sc['title']} (Ep {ep}) #{t}facts #facts #shorts"[:100]
+    desc = f"{sc['title']}\n\nFollow for a new fact video every day.\n\n#facts #{t} #didyouknow #learnontiktok #shorts\nVideo clips: Pexels."
+    meta = {"file": mp4.name, "title": title, "description": desc, "category": sc["topic"], "seed": seed, "arms": arms,
+            "duration": round(dur, 1), "tiktok_caption": f"{sc['title']} 🤯 #facts #{t} #didyouknow #fyp",
+            "tags": ["facts", sc["topic"], "did you know", "shorts"], "script": sc["id"]}
+    (out / f"facts-{stamp}.json").write_text(json.dumps(meta, indent=2))
+    made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    made_p.write_text(json.dumps(made, indent=1)); facts.mark_done(path)
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
 
 

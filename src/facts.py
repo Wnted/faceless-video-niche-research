@@ -1,0 +1,133 @@
+"""Narrated facts video: voice + stock clips (Pexels) + bold word captions. Composited by ffmpeg.
+
+Script JSON (written weekly by Claude into scripts/facts/queue/):
+ {"id": "...", "topic": "animals", "title": "...", "hook": "spoken first line",
+  "hook_text": "ON-SCREEN HOOK", "lines": [{"text": "...", "visual": "pexels search"}], "cta": "..."}
+"""
+import json, os, random, shutil, subprocess, tempfile
+from pathlib import Path
+import numpy as np
+import requests
+from PIL import Image, ImageDraw
+
+import render as R
+
+ROOT = Path(__file__).resolve().parent.parent
+QUEUE, DONE = ROOT / "scripts/facts/queue", ROOT / "scripts/facts/done"
+STYLES = [((255, 230, 0), (0, 0, 0)), ((0, 255, 170), (0, 0, 0)), ((255, 90, 90), (0, 0, 0))]  # highlight, stroke
+
+
+def next_script():
+    files = sorted(QUEUE.glob("*.json"))
+    if not files:
+        raise SystemExit("facts queue empty - weekly Claude writer must refill scripts/facts/queue")
+    return files[0], json.loads(files[0].read_text())
+
+
+def mark_done(path):
+    DONE.mkdir(parents=True, exist_ok=True); shutil.move(str(path), DONE / path.name)
+
+
+def pexels_clip(query, dur, tmp, used, rng):
+    key = os.environ.get("PEXELS_API_KEY")
+    if not key: return None
+    try:
+        r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": key}, timeout=20,
+                         params={"query": query, "orientation": "portrait", "size": "medium", "per_page": 15}).json()
+        vids = [v for v in r.get("videos", []) if v["id"] not in used and v["duration"] >= min(dur, 4)]
+        if not vids: return None
+        v = rng.choice(vids[:6]); used.add(v["id"])
+        files = sorted((f for f in v["video_files"] if f.get("height") and f["height"] >= f.get("width", 0)),
+                       key=lambda f: abs(f["height"] - 1920))
+        if not files: return None
+        out = Path(tmp) / f"clip{len(used)}.mp4"
+        out.write_bytes(requests.get(files[0]["link"], timeout=60).content)
+        return out
+    except Exception as e:
+        print("pexels failed:", query, e); return None
+
+
+def caption_png(words, hi, style, path):
+    """Caption chunk; word index `hi` highlighted."""
+    im = Image.new("RGBA", (1000, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f = R.font("Black", 92); text = [w.upper() for w in words]
+    while sum(d.textlength(w + " ", font=f) for w in text) > 960 and f.size > 50: f = R.font("Black", f.size - 6)
+    x = (1000 - sum(d.textlength(w + " ", font=f) for w in text)) / 2
+    for i, w in enumerate(text):
+        d.text((x, 130), w, font=f, fill=style[0] if i == hi else (255, 255, 255), anchor="lm",
+               stroke_width=9, stroke_fill=style[1])
+        x += d.textlength(w + " ", font=f)
+    im.save(path)
+
+
+def badge_png(text, path, color):
+    f = R.font("Black", 54); im = Image.new("RGBA", (1000, 140), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    w = d.textlength(text, font=f)
+    d.rounded_rectangle((500 - w / 2 - 40, 20, 500 + w / 2 + 40, 120), 50, fill=color)
+    d.text((500, 70), text, font=f, fill=(0, 0, 0), anchor="mm"); im.save(path)
+
+
+def hook_png(text, path):
+    im = Image.new("RGBA", (1000, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f, lines = R.wrap(d, text.upper(), "Black", 104, 940, 4)
+    R.center_text(d, lines, f, 500, 20, (255, 255, 255), stroke=10, stroke_fill=(0, 0, 0)); im.save(path)
+
+
+def build(script, voice, style_idx, out_path, tts, seed):
+    rng = random.Random(seed); style = STYLES[style_idx % len(STYLES)]
+    tmp = tempfile.mkdtemp()
+    segs = [{"text": script["hook"], "visual": script["lines"][0]["visual"], "kind": "hook"}]
+    segs += [{**l, "kind": "fact", "n": i} for i, l in enumerate(script["lines"], 1)]
+    segs.append({"text": script["cta"], "visual": script["lines"][-1]["visual"], "kind": "cta"})
+    audio, t, used, overlays = [], 0.0, set(), []
+    for s in segs:
+        a = tts(s["text"], voice); d = len(a) / R.SR
+        s["start"], s["dur"] = t, d + 0.25
+        audio.append((t, a)); t += s["dur"]
+    total = t + 0.4
+    # audio: voice + quiet pad + whoosh on cuts
+    mix = R.pad(total + 1, np.random.default_rng(seed)) * 0.7
+    for s in segs[1:]: audio.append((s["start"] - 0.1, R.whoosh(vol=0.08)))
+    for at, a in audio:
+        i = int(max(0, at) * R.SR); e = min(len(mix), i + len(a)); mix[i:e] += a[: e - i]
+    wav = Path(tmp) / "a.wav"; R.write_wav(wav, mix[: int(total * R.SR)])
+    # visuals
+    inputs, filters = [], []
+    for k, s in enumerate(segs):
+        dur = s["dur"] + (0.4 if k == len(segs) - 1 else 0)
+        clip = pexels_clip(s["visual"], dur, tmp, used, rng)
+        if clip:
+            inputs += ["-stream_loop", "-1", "-t", f"{dur:.3f}", "-i", str(clip)]
+        else:
+            bg = Path(tmp) / f"bg{k}.png"; R.gradient((20, 20, 40), (60, 30, 90), np.random.default_rng(k)).save(bg)
+            inputs += ["-loop", "1", "-t", f"{dur:.3f}", "-i", str(bg)]
+        z = 1.0 + 0.0006 * rng.choice([1, -1])
+        filters.append(f"[{k}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,"
+                       f"setsar=1,eq=brightness=-0.06:saturation=1.15,trim=duration={dur:.3f},setpts=PTS-STARTPTS[v{k}]")
+    filters.append("".join(f"[v{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[base]")
+    n_in = len(segs)
+    def add_png(path, x, y, a, b):
+        nonlocal n_in
+        inputs.extend(["-i", str(path)]); overlays.append((n_in, x, y, a, b)); n_in += 1
+    hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp); add_png(hp, 40, 330, 0, segs[0]["start"] + segs[0]["dur"])
+    nfacts = len(script["lines"])
+    for s in segs:
+        if s["kind"] == "fact":
+            bp = Path(tmp) / f"b{s['n']}.png"; badge_png(f"FACT {s['n']}/{nfacts}", bp, style[0])
+            add_png(bp, 40, 260, s["start"], s["start"] + s["dur"])
+        words = s["text"].split(); chunks = [words[i:i + 3] for i in range(0, len(words), 3)]
+        speak = s["dur"] - 0.25; tot = sum(len(w) + 1 for w in words); t0 = s["start"]
+        for c, ch in enumerate(chunks):
+            for wi, w in enumerate(ch):
+                wd = speak * (len(w) + 1) / tot
+                p = Path(tmp) / f"c{len(overlays)}.png"; caption_png(ch, wi, style, p)
+                add_png(p, 40, 1080, t0, t0 + wd); t0 += wd
+    chain, last = [], "base"
+    for j, (idx, x, y, a, b) in enumerate(overlays):
+        chain.append(f"[{last}][{idx}:v]overlay={x}:{y}:enable='between(t,{a:.3f},{b:.3f})'[o{j}]"); last = f"o{j}"
+    fg = Path(tmp) / "graph.txt"; fg.write_text(";".join(filters + chain))
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", str(wav), "-filter_complex_script", str(fg),
+           "-map", f"[{last}]", "-map", f"{n_in}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
+    subprocess.run(cmd, check=True); shutil.rmtree(tmp, ignore_errors=True)
+    return total

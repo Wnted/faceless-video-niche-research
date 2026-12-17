@@ -1,0 +1,58 @@
+{
+ "id": "006",
+ "topic": "food",
+ "title": "Foods you've been eating wrong your whole life",
+ "hook": "You've eaten these foods your whole life without knowing this.",
+ "hook_text": "FOOD FACTS NOBODY TOLD YOU",
+ "lines": [
+  {
+   "text": "Honey basically never spoils. Archaeologists have found honey in ancient Egyptian tombs that was still edible.",
+   "visual": "honey"
+  },
+  {
+   "text": "Bananas are very slightly radioactive, because they contain potassium, and a tiny bit of it is radioactive.",
+   "visual": "bananas"
+  },
+  {
+   "text": "Carrots weren't always orange. The first cultivated carrots were mostly purple and yellow.",
+   "visual": "carrots"
+  },
+  {
+   "text": "Peanuts aren't nuts. They're legumes, which makes them closer to beans and peas.",
+   "visual": "peanuts"
+  },
+  {
+   "text": "Strawberries aren't true berries, but bananas, grapes, and even avocados are.",
+   "visual": "strawberries"
+  },
+  {
+   "text": "In the 1830s, ketchup was sold in pharmacies as a medicine for indigestion.",
+   "visual": "tomatoes"
+  },
+  {
+   "text": "White chocolate isn't technically chocolate, because it has no cocoa solids.",
+   "visual": "chocolate"
+  },
+  {
+   "text": "A pineapple plant takes around two years to grow a single pineapple.",
+   "visual": "pineapple"
+  },
+  {
+   "text": "Cashews grow on the outside of a fruit called the cashew apple.",
+   "visual": "cashew"
+  },
+  {
+   "text": "Potatoes were the first vegetable ever grown in space, on the Space Shuttle Columbia in 1995.",
+   "visual": "potatoes"
+  },
+  {
+   "text": "Apples float in water, because about a quarter of an apple is air.",
+   "visual": "apples"
+  },
+  {
+   "text": "And almonds aren't really nuts either. They're the seeds of a fruit closely related to peaches.",
+   "visual": "almonds"
+  }
+ ],
+ "cta": "Follow for a new mind-blowing fact video every day."
+}

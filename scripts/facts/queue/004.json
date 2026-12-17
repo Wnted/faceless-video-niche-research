@@ -1,0 +1,50 @@
+{
+ "id": "004",
+ "topic": "ocean",
+ "title": "The ocean is terrifying",
+ "hook": "We know more about the surface of Mars than the bottom of our own ocean.",
+ "hook_text": "THE OCEAN IS TERRIFYING",
+ "lines": [
+  {
+   "text": "About three quarters of the sea floor still hasn't been mapped in high detail.",
+   "visual": "ocean waves"
+  },
+  {
+   "text": "The deepest point, the Challenger Deep, is nearly eleven kilometers down. Mount Everest would fit inside with room to spare.",
+   "visual": "mountain peak"
+  },
+  {
+   "text": "The pressure down there is more than a thousand times what you feel at the surface.",
+   "visual": "deep ocean"
+  },
+  {
+   "text": "The ocean produces at least half of the oxygen we breathe, mostly from tiny plankton.",
+   "visual": "ocean sunlight underwater"
+  },
+  {
+   "text": "Blue whales are the largest animals that have ever lived, bigger than any dinosaur we know of.",
+   "visual": "whale"
+  },
+  {
+   "text": "Many deep sea creatures make their own light. It's called bioluminescence.",
+   "visual": "jellyfish"
+  },
+  {
+   "text": "The Pacific Ocean is bigger than all of Earth's land put together.",
+   "visual": "pacific ocean"
+  },
+  {
+   "text": "Sound travels about four times faster in water than in air.",
+   "visual": "dolphins"
+  },
+  {
+   "text": "There's an estimated twenty million tons of gold dissolved in the ocean, but it's far too spread out to collect.",
+   "visual": "gold"
+  },
+  {
+   "text": "And there are lakes on the bottom of the ocean, pools of extra salty water that sink below the rest.",
+   "visual": "underwater"
+  }
+ ],
+ "cta": "Follow for a new mind-blowing fact video every day."
+}

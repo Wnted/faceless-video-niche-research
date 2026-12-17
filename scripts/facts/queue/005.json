@@ -1,0 +1,50 @@
+{
+ "id": "005",
+ "topic": "animals",
+ "title": "Animals with real superpowers",
+ "hook": "These animals have real superpowers, and science can prove it.",
+ "hook_text": "ANIMALS WITH REAL SUPERPOWERS",
+ "lines": [
+  {
+   "text": "Tardigrades, tiny water bears, can survive freezing, boiling, radiation, and even the vacuum of space.",
+   "visual": "microscope"
+  },
+  {
+   "text": "A mantis shrimp punches so fast that the water around its claw boils into bubbles that collapse with a flash of light.",
+   "visual": "shrimp"
+  },
+  {
+   "text": "Axolotls can regrow lost legs, parts of their heart, and even parts of their brain.",
+   "visual": "axolotl"
+  },
+  {
+   "text": "Peregrine falcons dive at more than three hundred kilometers per hour, faster than any other animal.",
+   "visual": "falcon"
+  },
+  {
+   "text": "Sea turtles can sense Earth's magnetic field and use it to find their way back to the beach where they hatched.",
+   "visual": "sea turtle"
+  },
+  {
+   "text": "A cheetah can go from zero to around one hundred kilometers per hour in about three seconds.",
+   "visual": "cheetah"
+  },
+  {
+   "text": "Owls can turn their heads about two hundred and seventy degrees.",
+   "visual": "owl"
+  },
+  {
+   "text": "Wood frogs can freeze solid in winter, with no heartbeat at all, and thaw back to life in spring.",
+   "visual": "frog"
+  },
+  {
+   "text": "One jellyfish species can turn itself back into a younger stage, which is why it's called the immortal jellyfish.",
+   "visual": "jellyfish"
+  },
+  {
+   "text": "And elephants can feel low rumbles through the ground with their feet, from kilometers away.",
+   "visual": "elephant"
+  }
+ ],
+ "cta": "Follow for a new mind-blowing fact video every day."
+}

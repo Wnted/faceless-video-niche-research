@@ -1,0 +1,50 @@
+{
+ "id": "001",
+ "topic": "animals",
+ "title": "Octopuses are basically aliens",
+ "hook": "Octopuses are basically aliens living on Earth. Here's why.",
+ "hook_text": "OCTOPUSES ARE BASICALLY ALIENS",
+ "lines": [
+  {
+   "text": "An octopus has three hearts. Two pump blood to the gills, and the third pumps it to the rest of the body.",
+   "visual": "octopus"
+  },
+  {
+   "text": "Their blood is blue, because it carries oxygen with a copper-based protein instead of iron.",
+   "visual": "octopus underwater"
+  },
+  {
+   "text": "About two thirds of an octopus's neurons are in its arms, so each arm can react on its own.",
+   "visual": "octopus tentacles"
+  },
+  {
+   "text": "They can change color and texture in a fraction of a second, even though they're thought to be colorblind.",
+   "visual": "octopus camouflage"
+  },
+  {
+   "text": "An octopus has no bones, so it can squeeze through almost any gap bigger than its hard beak.",
+   "visual": "coral reef"
+  },
+  {
+   "text": "Some octopuses carry coconut shells around and use them as portable shelters.",
+   "visual": "coconut shell beach"
+  },
+  {
+   "text": "Octopuses can taste with their suckers, which are packed with chemical sensors.",
+   "visual": "octopus closeup"
+  },
+  {
+   "text": "In 2016, an octopus named Inky escaped his tank at a New Zealand aquarium and slid down a drainpipe into the sea.",
+   "visual": "aquarium"
+  },
+  {
+   "text": "Researchers have reported octopuses recognizing individual people, and even squirting water at ones they didn't like.",
+   "visual": "octopus eye"
+  },
+  {
+   "text": "And most octopuses only live one to two years. Many mothers stop eating while they guard their eggs.",
+   "visual": "deep sea"
+  }
+ ],
+ "cta": "Follow for a new mind-blowing fact video every day."
+}

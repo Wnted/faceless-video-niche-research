@@ -8,13 +8,22 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-VIDS, WEIGHTS = ROOT / "state/videos.json", ROOT / "state/weights.json"
+CHANNELS = ["quiz", "facts", "motivation"]
+
+
+def sp(name, channel="quiz"):
+    """state file for a channel; the quiz channel keeps the original names."""
+    return ROOT / "state" / (f"{name}.json" if channel == "quiz" else f"{name}_{channel}.json")
+
+
+VIDS, WEIGHTS = sp("videos"), sp("weights")
 MIN_AGE_H, EXPLORE = 48, 0.15  # judge a video after 48 h; 15% pure exploration
 
 
-def choose(options: dict, rng=random) -> dict:
+def choose(options: dict, rng=random, channel="quiz") -> dict:
     """Pick one option per dimension. Untested options are tried first, then Thompson sampling."""
-    w = json.loads(WEIGHTS.read_text()) if WEIGHTS.exists() else {}
+    W = sp("weights", channel)
+    w = json.loads(W.read_text()) if W.exists() else {}
     pick = {}
     for dim, opts in options.items():
         stats = w.get(dim, {})
@@ -29,11 +38,11 @@ def choose(options: dict, rng=random) -> dict:
     return pick
 
 
-def sync_channel(key, vids):
+def sync_channel(key, vids, channel="quiz"):
     """Find manually uploaded videos on the channel and link them to what we made via '(Ep N)' in the title."""
-    cfg = ROOT / "state/config.json"; made_p = ROOT / "state/made.json"
-    if not cfg.exists() or not made_p.exists(): return vids
-    handle = json.loads(cfg.read_text()).get("youtube_handle")
+    cfg = ROOT / "state/config.json"; made_p = sp("made", channel)
+    if not made_p.exists(): return vids
+    handle = json.loads(cfg.read_text()).get("youtube_handle") if channel == "quiz" and cfg.exists() else None
     made = {m["ep"]: m for m in json.loads(made_p.read_text())}
     api = "https://www.googleapis.com/youtube/v3/"
     # channel id from one of our own uploads (survives handle renames), else from the handle
@@ -42,7 +51,9 @@ def sync_channel(key, vids):
     if own:
         sn = requests.get(api + "videos", params={"part": "snippet", "id": own[0], "key": key}, timeout=30).json().get("items", [])
         if sn: q["id"] = sn[0]["snippet"]["channelId"]
-    if "id" not in q: q["forHandle"] = handle
+    if "id" not in q:
+        if not handle: return vids
+        q["forHandle"] = handle
     ch = requests.get(api + "channels", params=q, timeout=30).json()
     if not ch.get("items"): print("channel not found:", handle); return vids
     plist = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
@@ -61,11 +72,12 @@ def sync_channel(key, vids):
     return vids
 
 
-def update():
-    key = os.environ["YT_API_KEY"]
+def update(channel="quiz"):
+    key = os.environ["YT_API_KEY"]; VIDS, WEIGHTS = sp("videos", channel), sp("weights", channel)
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
-    vids = sync_channel(key, vids)
-    print("tracked videos:", len(vids))
+    vids = sync_channel(key, vids, channel)
+    print(f"[{channel}] tracked videos:", len(vids))
+    if not vids: return
     now = dt.datetime.now(dt.timezone.utc)
     ripe = [v for v in vids if (now - dt.datetime.fromisoformat(v["published"])).total_seconds() > MIN_AGE_H * 3600]
     views = {}
@@ -92,4 +104,5 @@ def update():
 
 
 if __name__ == "__main__":
-    update()
+    for ch in CHANNELS:
+        update(ch)
