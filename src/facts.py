@@ -135,6 +135,10 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
             pd = dur / n
             clip = pexels_clip(queries[pi], pd, tmp, used, rng, land)
             if not clip and pi: clip = pexels_clip(s["visual"] + " closeup", pd, tmp, used, rng, land)
+            # no hits: retry with the term's last word, then the script topic, before the gradient
+            for q in (queries[pi].split()[-1], script.get("topic")):
+                if clip or not q or q == queries[pi]: continue
+                clip = pexels_clip(q, pd, tmp, used, rng, land)
             if clip:
                 inputs += ["-stream_loop", "-1", "-t", f"{pd:.3f}", "-i", str(clip)]
             else:

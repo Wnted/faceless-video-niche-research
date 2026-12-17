@@ -5,6 +5,7 @@ on:
   push:
     branches: [clip-audit]
     paths: [src/clip_audit.py, .github/workflows/clip-audit.yml]
+permissions: {contents: write}
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -18,3 +19,7 @@ jobs:
         run: python src/clip_audit.py | tee audit.tsv
       - uses: actions/upload-artifact@v4
         with: {name: clip-audit, path: audit.tsv, retention-days: 7}
+      - run: |
+          mkdir -p state && cp audit.tsv state/clip_audit.tsv
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add state/clip_audit.tsv && git commit -qm "clip audit result" && git push
