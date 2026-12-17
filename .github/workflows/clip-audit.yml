@@ -1,6 +1,10 @@
 name: clip-audit
 # Prints Pixabay hit count + top 3 tags for every clip search term in the facts queues.
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [clip-audit]
+    paths: [src/clip_audit.py, .github/workflows/clip-audit.yml]
 jobs:
   audit:
     runs-on: ubuntu-latest
