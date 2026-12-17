@@ -12,6 +12,7 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
   (e.g. "shark teeth", not "ocean"). Long lines are cut into 2 clips, so visual2 should show a different matching shot.
 - Topic angles to rotate in: human body, everyday objects explained, forbidden/banned places, "could you survive...",
   plus animals, space, ocean, history, food, geography.
+- Prefer topics from state/trends.json (weekly trend feed, key = channel) when they fit the channel; never force a bad fit.
 """
 import json, sys
 from pathlib import Path

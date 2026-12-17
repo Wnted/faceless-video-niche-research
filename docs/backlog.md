@@ -16,7 +16,7 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 
 ## Next
 - [ ] Long-form in Spanish (weekly 10 min compilation from done facts_es scripts).
-- [ ] Trend feed: weekly research of what facts/quiz/stoic topics trend (last 30 days), write state/trends.json that the cloud writer reads for topic choice.
+- [x] Trend feed (branch trend-feed): weekly research of what facts/quiz/stoic topics trend (last 30 days), write state/trends.json that the cloud writer reads for topic choice.
 - [ ] Clip relevance audit: render one facts video, extract a frame per line, check it matches the narration; tighten search terms or add a fallback list.
 - [ ] Hindi facts channel `facts_hi` (huge views, low RPM) after PT works.
 - [ ] Thumbnails for long-form: bold text + cutout, A/B through learn arms.
