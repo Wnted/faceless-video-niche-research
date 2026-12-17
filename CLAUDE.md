@@ -15,3 +15,4 @@ Latest handoff: docs/handoff/2026-12-17-1350-faceless-video-money.md (read it fi
 - Verify renders with the push-triggered smoke tests (`smoke-test.yml`, `longform-quiz.yml` on push), not by re-reading code.
 - One chat at a time on this repo (two chats on 2026-12-17 built overlapping long-form features). Always `git pull --rebase` before pushing.
 - Quota: main Google project = quiz (2/day) + long-forms + research; 2nd project (_FACTS secrets) = facts 3/day + motivation 3/day. 1 upload = 1600 of 10k units/day.
+- Anything only Jacob's laptop/browser can do (sign-ups, keys, account settings): write `local-tasks/NNN-name.md` and push; his laptop runner opens a local Claude for it. Never hand Jacob manual steps; check local-tasks/done/ yourself.
