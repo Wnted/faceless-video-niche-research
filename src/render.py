@@ -2,13 +2,14 @@
 import math, subprocess, wave
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
 W, H, FPS, SR = 1080, 1920, 30, 24000
 CD = 2.1  # countdown seconds (was 2.4; shorter keeps 5-question Shorts near 40 s)
 _font_cache = {}
+FONT_OVERRIDE = None  # e.g. "NotoSansDevanagari-Black.ttf" for Hindi (needs Pillow with raqm for correct shaping)
 
 THEMES = [  # bg top, bg bottom, card, accent, text, option bg
     ((24, 16, 64), (88, 28, 135), (255, 255, 255), (250, 204, 21), (20, 20, 35), (255, 255, 255)),
@@ -23,9 +24,13 @@ DIFF_COL = {"easy": (34, 197, 94), "medium": (245, 158, 11), "hard": (239, 68, 6
 
 
 def font(weight, size):
-    k = (weight, size)
+    k = (weight, size, FONT_OVERRIDE)
     if k not in _font_cache:
-        _font_cache[k] = ImageFont.truetype(str(FONTS / f"Inter-{weight}.otf"), size)
+        if FONT_OVERRIDE:
+            eng = ImageFont.Layout.RAQM if features.check("raqm") else ImageFont.Layout.BASIC
+            _font_cache[k] = ImageFont.truetype(str(FONTS / FONT_OVERRIDE), size, layout_engine=eng)
+        else:
+            _font_cache[k] = ImageFont.truetype(str(FONTS / f"Inter-{weight}.otf"), size)
     return _font_cache[k]
 
 

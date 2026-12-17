@@ -39,7 +39,7 @@ def tts_factory(speed=1.15):
     from kokoro_onnx import Kokoro
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
     def tts(text, voice):
-        s, sr = k.create(text, voice=voice, speed=speed, lang={"b": "en-gb", "e": "es"}.get(voice[0], "en-us"))
+        s, sr = k.create(text, voice=voice, speed=speed, lang={"b": "en-gb", "e": "es", "h": "hi"}.get(voice[0], "en-us"))
         return np.asarray(s, np.float32) * 0.95
     return tts
 
@@ -53,7 +53,7 @@ def main():
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
-    if a.channel in ("facts", "motivation", "facts_es"):
+    if a.channel in ("facts", "motivation", "facts_es", "facts_hi"):
         return make_facts(a, seed, rng)
     made_p = learn.sp("made")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
@@ -108,7 +108,8 @@ def make_facts(a, seed, rng):
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
     path, sc = facts.next_script(ch)
-    voices = {"motivation": ["am_adam", "bm_george", "am_michael"], "facts_es": ["ef_dora", "em_alex", "em_santa"]}.get(
+    voices = {"motivation": ["am_adam", "bm_george", "am_michael"], "facts_es": ["ef_dora", "em_alex", "em_santa"],
+              "facts_hi": ["hf_alpha", "hf_beta", "hm_omega", "hm_psi"]}.get(
         ch, ["am_michael", "bf_emma", "am_adam"])
     arms = learn.choose({"voice": voices, "style": ["0", "1", "2"]}, rng, ch)
     arms["topic"] = sc.get("topic", "general")
@@ -131,6 +132,17 @@ def make_facts(a, seed, rng):
                 f"#datoscuriosos #sabiasque #curiosidades #{t} #shorts\n{cr}")
         cap = f"{sc['title']} 🤯 #datoscuriosos #sabiasque #curiosidades"
         tags = ["datos curiosos", "sabías que", "curiosidades", sc["topic"], "datos", "shorts"]
+    elif ch == "facts_hi":  # Hindi facts Shorts: Devanagari font for captions + hook (Inter has no Hindi glyphs)
+        from PIL import features
+        if not features.check("raqm"): print("WARNING: Pillow has no raqm, Hindi text may render wrong")
+        render.FONT_OVERRIDE = "NotoSansDevanagari-Black.ttf"
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.0), seed, badge=None, cta=False)
+        title = f"{sc['title']} #facts #hindi #shorts"[:100]
+        cr = facts.credit()
+        desc = (f"{sc['title']}\n\nरोज़ एक नया रोचक तथ्य देखने के लिए फ़ॉलो करें।\n\n"
+                f"#facts #hindifacts #रोचकतथ्य #amazingfacts #{t} #shorts\n{cr}")
+        cap = f"{sc['title']} 🤯 #facts #hindifacts #रोचकतथ्य"
+        tags = ["hindi facts", "रोचक तथ्य", "amazing facts", "facts in hindi", sc["topic"], "shorts"]
     else:
         # Shorts: no spoken CTA, no "FACT n/N" pill (long-form keeps both via longform_facts.py)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)
