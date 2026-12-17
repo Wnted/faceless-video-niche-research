@@ -46,3 +46,7 @@ Money Setup checklist (above) · phone-verify quiz channel (youtube.com/verify) 
 
 ## Resume
 "Continue the faceless video project: read CLAUDE.md and the latest note in docs/handoff/ in Wnted/faceless-video-niche-research."
+
+Local setup done (partial, 2026-12-17): Google project disco-light (My Project 4368) has YouTube API + consent screen + Desktop client, secrets YT_CLIENT_ID_FACTS/YT_CLIENT_SECRET_FACTS set; Pexels BLOCKED (Pexels paused new API keys); channels "Mind Blown Facts"/"Stoic Mindset" + youtube-auth NOT done (YouTube needs account verification first, SMS to Jacob's number failed).
+Local to-dos done: quiz channel renamed Big Brain Quiz; TikTok renamed @bigbrainquiz82 / "Big Brain Quiz", all 15 old videos deleted; YT_CLIENT_SECRET rotated (produce run 50077108721 uploaded OK, old secret e4us disabled, not deleted). Left: phone-verify quiz channel, TikTok developer app (Jacob must log in), TikTok region (no setting).
+Local runner installed (Windows; also installed Claude Code CLI via winget).
