@@ -74,15 +74,15 @@ export const register: Register = on => {
     const r = await read($, reading)
     if (e.props.hasSurvey || r === null || (r.session === null && r.week === null)) return next(e)
     const { Box, Text } = $.ui.resolve(e)
-    const h = e.surface === 'terminal' ? 1 : 0.3
+    const ht = e.surface === 'terminal' ? 1 : 0.3
     const track = e.surface === 'terminal' ? 'userMessageBackground' : 'promptBorder'
     const bar = (label: string, pct: number | null, color: string) => (
       <Box key={label} flexDirection="column" gap="xs" flexGrow={1}>
         <Text dimColor>
           {label}: {pct === null ? '–' : `${pct}%`}
         </Text>
-        <Box backgroundColor={track} height={h} width="100%">
-          <Box backgroundColor={color} height={h} width={`${Math.min(100, Math.round(pct ?? 0))}%`} />
+        <Box backgroundColor={track} height={ht} width="100%">
+          <Box backgroundColor={color} height={ht} width={`${Math.min(100, Math.round(pct ?? 0))}%`} />
         </Box>
       </Box>
     )
