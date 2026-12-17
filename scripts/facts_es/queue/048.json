@@ -1,0 +1,29 @@
+{
+ "id": "048",
+ "topic": "objetos",
+ "title": "Por qué las teclas F y J tienen una rayita",
+ "hook": "Mira las letras F y J de tu teclado.",
+ "hook_text": "MIRA LA F Y LA J",
+ "lines": [
+  {
+   "text": "Tienen una pequeña línea en relieve que las otras teclas no tienen.",
+   "visual": "keyboard keys closeup",
+   "visual2": "laptop keyboard"
+  },
+  {
+   "text": "Sirve para que tus dedos índices encuentren su lugar sin mirar.",
+   "visual": "typing keyboard",
+   "visual2": "hands typing"
+  },
+  {
+   "text": "Desde ahí, cada dedo alcanza sus letras. Es la base de la mecanografía.",
+   "visual": "fast typing",
+   "visual2": "office computer"
+  },
+  {
+   "text": "Muchos teclados numéricos también tienen una marca en el cinco, por la misma razón.",
+   "visual": "numeric keypad",
+   "visual2": "calculator"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "021",
+ "topic": "cuerpo humano",
+ "title": "No tienes diez veces más bacterias que células",
+ "hook": "Te mintieron sobre tus bacterias.",
+ "hook_text": "TE MINTIERON SOBRE TUS BACTERIAS",
+ "lines": [
+  {
+   "text": "Durante décadas se repitió que tenías diez bacterias por cada célula humana.",
+   "visual": "bacteria microscope",
+   "visual2": "science textbook"
+  },
+  {
+   "text": "En 2016, un equipo del Instituto Weizmann volvió a hacer las cuentas.",
+   "visual": "scientist laboratory",
+   "visual2": "calculator notes"
+  },
+  {
+   "text": "Un adulto tiene unos 30 billones de células propias y cerca de 38 billones de bacterias.",
+   "visual": "human cells microscope",
+   "visual2": "gut bacteria"
+  },
+  {
+   "text": "O sea, la proporción real es casi uno a uno. Y cada vez que vas al baño, cambia un poco.",
+   "visual": "human body anatomy",
+   "visual2": "bathroom door"
+  }
+ ]
+}

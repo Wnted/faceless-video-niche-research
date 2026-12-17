@@ -1,0 +1,29 @@
+{
+ "id": "022",
+ "topic": "cuerpo humano",
+ "title": "La piel de gallina es un resto de cuando teníamos pelaje",
+ "hook": "La piel de gallina no sirve para nada.",
+ "hook_text": "LA PIEL DE GALLINA NO SIRVE",
+ "lines": [
+  {
+   "text": "Cada pelo de tu piel tiene un músculo diminuto que lo puede levantar.",
+   "visual": "goosebumps skin",
+   "visual2": "arm hair closeup"
+  },
+  {
+   "text": "En animales con pelaje, eso atrapa aire caliente y los hace verse más grandes.",
+   "visual": "cat fur standing",
+   "visual2": "scared cat"
+  },
+  {
+   "text": "Un gato erizado o un chimpancé con el pelo de punta usan exactamente ese reflejo.",
+   "visual": "chimpanzee",
+   "visual2": "angry cat"
+  },
+  {
+   "text": "Nosotros perdimos casi todo el pelaje, pero el reflejo se quedó. Por eso aparece con frío o con una canción que te emociona.",
+   "visual": "cold winter person",
+   "visual2": "person listening music headphones"
+  }
+ ]
+}

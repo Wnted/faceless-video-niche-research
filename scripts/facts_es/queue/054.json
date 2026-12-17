@@ -1,0 +1,29 @@
+{
+ "id": "054",
+ "topic": "historia",
+ "title": "Los vikingos no usaban cascos con cuernos",
+ "hook": "Los vikingos nunca usaron cuernos.",
+ "hook_text": "LOS VIKINGOS SIN CUERNOS",
+ "lines": [
+  {
+   "text": "No hay ningún casco vikingo de batalla con cuernos encontrado por los arqueólogos.",
+   "visual": "viking helmet",
+   "visual2": "museum artifact"
+  },
+  {
+   "text": "La imagen viene de 1876, de los trajes de una ópera de Wagner.",
+   "visual": "opera stage",
+   "visual2": "theater costume"
+  },
+  {
+   "text": "Los cuernos habrían sido un estorbo en combate y fáciles de agarrar.",
+   "visual": "sword fight",
+   "visual2": "viking reenactment"
+  },
+  {
+   "text": "Los pocos cascos vikingos que se conocen son redondos, simples y de hierro.",
+   "visual": "iron helmet",
+   "visual2": "viking ship"
+  }
+ ]
+}

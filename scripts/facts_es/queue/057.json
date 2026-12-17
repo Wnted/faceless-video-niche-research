@@ -1,0 +1,29 @@
+{
+ "id": "057",
+ "topic": "sobrevivir",
+ "title": "Cuánto sobrevivirías en el espacio sin traje",
+ "hook": "¿Sobrevivirías en el espacio sin traje?",
+ "hook_text": "¿SIN TRAJE EN EL ESPACIO?",
+ "lines": [
+  {
+   "text": "Tu cuerpo no explotaría ni tu sangre herviría al instante, como en las películas.",
+   "visual": "astronaut space",
+   "visual2": "movie explosion"
+  },
+  {
+   "text": "El problema es el oxígeno. En unos quince segundos perderías el conocimiento.",
+   "visual": "space dark stars",
+   "visual2": "holding breath"
+  },
+  {
+   "text": "En 1965, un técnico de la NASA quedó expuesto casi al vacío en una cámara de pruebas y se desmayó en unos catorce segundos.",
+   "visual": "nasa vacuum chamber",
+   "visual2": "space suit"
+  },
+  {
+   "text": "Lo salvaron porque volvieron a meter aire en menos de un minuto.",
+   "visual": "astronaut training",
+   "visual2": "earth from space"
+  }
+ ]
+}

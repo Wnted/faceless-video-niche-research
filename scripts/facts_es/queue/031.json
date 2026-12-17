@@ -1,0 +1,29 @@
+{
+ "id": "031",
+ "topic": "animales",
+ "title": "Las nutrias marinas tienen el pelaje más denso del mundo",
+ "hook": "Las nutrias duermen tomadas de la mano.",
+ "hook_text": "LAS NUTRIAS SE DAN LA MANO",
+ "lines": [
+  {
+   "text": "Así evitan que la corriente las separe mientras flotan boca arriba.",
+   "visual": "sea otters holding hands",
+   "visual2": "sea otter floating"
+  },
+  {
+   "text": "No tienen grasa como las focas, así que dependen de su pelaje para no congelarse.",
+   "visual": "sea otter",
+   "visual2": "seal"
+  },
+  {
+   "text": "Tienen hasta 150 mil pelos por centímetro cuadrado, el pelaje más denso de cualquier animal.",
+   "visual": "otter fur",
+   "visual2": "sea otter grooming"
+  },
+  {
+   "text": "Y guardan su piedra favorita en un bolsillo de piel bajo el brazo para romper conchas.",
+   "visual": "sea otter eating",
+   "visual2": "sea otter rock"
+  }
+ ]
+}
