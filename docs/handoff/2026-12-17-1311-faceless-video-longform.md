@@ -13,7 +13,7 @@ Earn as much money as possible with faceless videos (YouTube Shorts + long-form,
 - **Scheduled tasks**: script writer for facts AND motivation (one session, gated by queue size) `trig_01Vo6Wko91F3T9xyYsouCfJ9` (Sun 18:00 Copenhagen, Sonnet, skips if queue ≥30; created by http_api, so agents can't edit it: Jacob edits at claude.ai/code/routines). Weekly research review `trig_01M4he2kuaU2pMa4au1pb48D` (Mon 11:12 UTC; research.yml moved to Mon 09:23 UTC for quota; also fixes failed Actions runs).
 - **Learning loop** `learn.yml` daily; **research** `research.yml` Mondays.
 - **TikTok**: `src/tiktok.py` official API, inbox mode. Waiting on TikTok developer app.
-- **Claude mods** usage-budget + chat-handoff, installed by Default env setup script. Not yet verified in a fresh chat.
+- **Claude mods** usage-budget, chat-handoff, automation-cap: installed by the Default env setup script. VERIFIED 2026-12-17 13:48 UTC in a fresh chat (all 3 in installed_plugins.json, setup script succeeded).
 - **Obsidian vault** `Wnted/second-brain`: synced and working (Jacob's backups pushed 13:41/13:59 CET).
 
 ## Research (2026-12-17, small-channel 7-day medians)
