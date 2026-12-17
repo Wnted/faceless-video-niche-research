@@ -1,0 +1,26 @@
+{
+  "id": "106",
+  "topic": "human body and brain",
+  "title": "Your Heart Beats 100,000 Times Today",
+  "hook": "Your heart will beat about 100,000 times today without you thinking once.",
+  "hook_text": "100,000 BEATS A DAY",
+  "lines": [
+    {
+      "text": "Over a lifetime, that adds up to more than two and a half billion beats.",
+      "visual": "human heart anatomy"
+    },
+    {
+      "text": "Your blood vessels, laid end to end, are often estimated at about 60,000 miles. That's more than twice around the Earth.",
+      "visual": "blood vessels"
+    },
+    {
+      "text": "A single blood cell can loop around your entire body in about a minute.",
+      "visual": "red blood cells"
+    },
+    {
+      "text": "And the muscle doing all that work is only about the size of your fist.",
+      "visual": "clenched fist"
+    }
+  ],
+  "cta": "Follow for more."
+}

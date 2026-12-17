@@ -1,0 +1,26 @@
+{
+  "id": "159",
+  "topic": "space, Earth and extreme nature",
+  "title": "Saturn Could Float in a Giant Bathtub",
+  "hook": "Saturn is so light for its size that it would float in water.",
+  "hook_text": "SATURN WOULD FLOAT",
+  "lines": [
+    {
+      "text": "Its average density is lower than water. You'd just need a bathtub bigger than the planet.",
+      "visual": "saturn planet"
+    },
+    {
+      "text": "Its rings stretch up to 175,000 miles from the planet, but they're often only around 30 feet thick.",
+      "visual": "saturn rings"
+    },
+    {
+      "text": "They're made of ice and rock, some pieces as small as dust and others as big as houses.",
+      "visual": "ice chunks"
+    },
+    {
+      "text": "And scientists think the rings could be gone in a few hundred million years.",
+      "visual": "planet rings space"
+    }
+  ],
+  "cta": "Follow for more."
+}

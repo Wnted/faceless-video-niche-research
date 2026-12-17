@@ -1,0 +1,26 @@
+{
+  "id": "135",
+  "topic": "animals and ocean",
+  "title": "This Salamander Can Regrow Almost Anything",
+  "hook": "This smiling salamander can regrow parts of its own brain.",
+  "hook_text": "IT REGROWS ITS BRAIN",
+  "lines": [
+    {
+      "text": "The axolotl can rebuild lost legs, its tail, its spinal cord, and even parts of its heart and brain.",
+      "visual": "axolotl"
+    },
+    {
+      "text": "And the new parts usually grow back with no scar.",
+      "visual": "axolotl swimming"
+    },
+    {
+      "text": "It also never really grows up. It keeps its baby features and frilly gills its whole life.",
+      "visual": "axolotl closeup"
+    },
+    {
+      "text": "In the wild, it lives only in the canals of Xochimilco in Mexico City, and it's critically endangered.",
+      "visual": "mexico city canals"
+    }
+  ],
+  "cta": "Follow for more."
+}

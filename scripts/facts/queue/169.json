@@ -1,0 +1,14 @@
+{
+  "id": "169",
+  "topic": "history and forbidden places",
+  "title": "The Summer a Whole Town Couldn't Stop Dancing",
+  "hook": "What if you started dancing and couldn't stop for days?",
+  "hook_text": "THEY COULDN'T STOP",
+  "lines": [
+    {"text": "In 1518, in Strasbourg, one woman began dancing in the street and kept going for days.", "visual": "old european street"},
+    {"text": "Within weeks, dozens of people had joined her, and some accounts say hundreds.", "visual": "crowd dancing"},
+    {"text": "Officials thought more dancing would cure it, so they hired musicians and built a stage.", "visual": "medieval musicians"},
+    {"text": "Historians still debate the cause, with ideas ranging from mass stress to religious fear.", "visual": "old town square"}
+  ],
+  "cta": "Follow for more."
+}

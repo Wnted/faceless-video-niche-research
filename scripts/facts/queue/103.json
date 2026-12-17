@@ -1,0 +1,14 @@
+{
+  "id": "103",
+  "topic": "human body and brain",
+  "title": "You Were Born With 300 Bones. Where Did They Go?",
+  "hook": "You were born with about 300 bones, but right now you have 206.",
+  "hook_text": "WHERE DID 94 BONES GO?",
+  "lines": [
+    {"text": "As you grow, many of them fuse together. A baby's skull starts as separate plates that slowly join.", "visual": "baby sleeping"},
+    {"text": "More than half of all your bones are in your hands and feet.", "visual": "hand x-ray"},
+    {"text": "The smallest bone in your body sits deep inside your ear, and it's smaller than a grain of rice.", "visual": "human ear closeup"},
+    {"text": "Bone is alive. Your skeleton keeps rebuilding itself and is replaced roughly every ten years.", "visual": "skeleton model"}
+  ],
+  "cta": "Follow for more."
+}

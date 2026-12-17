@@ -1,0 +1,14 @@
+{
+  "id": "193",
+  "topic": "everyday objects and technology",
+  "title": "You've Been Storing Bread Wrong",
+  "hook": "You've been storing bread wrong. The fridge makes it stale faster.",
+  "hook_text": "STOP DOING THIS",
+  "lines": [
+    {"text": "Bread in the fridge goes stale much faster than bread left on the counter.", "visual": "refrigerator open"},
+    {"text": "Stale bread isn't just dried out. The starch inside slowly crystallizes and turns hard.", "visual": "bread loaf"},
+    {"text": "Cold temperatures speed that up, but freezing almost stops it.", "visual": "freezer food"},
+    {"text": "That's why toasting stale bread works. Heat breaks up those crystals and softens it for a while.", "visual": "toast toaster"}
+  ],
+  "cta": "Follow for more."
+}

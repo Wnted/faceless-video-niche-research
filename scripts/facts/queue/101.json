@@ -1,0 +1,14 @@
+{
+  "id": "101",
+  "topic": "human body and brain",
+  "title": "Why Your Stomach Doesn't Digest Itself",
+  "hook": "Your stomach is full of acid that could eat through its own walls.",
+  "hook_text": "YOUR STOMACH EATS ITSELF?",
+  "lines": [
+    {"text": "The only thing stopping it is a thick layer of mucus that coats the inside of your stomach.", "visual": "stomach anatomy"},
+    {"text": "And the cells lining your stomach get replaced every few days, so damage never gets a chance to build up.", "visual": "cells microscope"},
+    {"text": "Your stomach can also stretch to hold several times its normal size after a big meal.", "visual": "big meal eating"},
+    {"text": "That growling sound? It's mostly gas and fluid being squeezed through your gut.", "visual": "hungry man stomach"}
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "152",
+  "topic": "space, Earth and extreme nature",
+  "title": "On This Planet It Rains Glass Sideways",
+  "hook": "On one planet, it rains glass sideways at thousands of miles per hour.",
+  "hook_text": "IT RAINS GLASS HERE",
+  "lines": [
+    {"text": "A blue planet called HD 189733b has winds of about 5,400 miles per hour, and scientists think its rain is made of glass.", "visual": "blue planet space"},
+    {"text": "On Neptune, winds top 1,200 miles per hour, the fastest in our solar system.", "visual": "neptune planet"},
+    {"text": "Scientists think it may even rain diamonds deep inside Neptune and Uranus.", "visual": "diamond sparkle"},
+    {"text": "And on Saturn's moon Titan, it rains liquid methane into lakes and rivers.", "visual": "rain on lake"}
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "172",
+  "topic": "history and forbidden places",
+  "title": "The Doomsday Vault Hidden Inside a Mountain",
+  "hook": "Over a million seed samples are locked inside an Arctic mountain.",
+  "hook_text": "THE DOOMSDAY VAULT",
+  "lines": [
+    {"text": "The Svalbard Global Seed Vault in Norway stores backup copies of crop seeds from all over the world.", "visual": "snowy mountain"},
+    {"text": "It holds more than a million samples, kept at around zero degrees Fahrenheit.", "visual": "frozen seeds"},
+    {"text": "In 2015, scientists made the first withdrawal, to replace seed collections lost in Syria.", "visual": "wheat seeds"},
+    {"text": "The public can't go inside, and the doors open only a few times a year.", "visual": "arctic landscape"}
+  ],
+  "cta": "Follow for more."
+}

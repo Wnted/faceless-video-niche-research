@@ -1,0 +1,26 @@
+{
+  "id": "113",
+  "topic": "human body and brain",
+  "title": "One Hair Can Hold an Apple",
+  "hook": "One strand of your hair can hold about 100 grams, roughly the weight of a small apple.",
+  "hook_text": "ONE HAIR HOLDS AN APPLE",
+  "lines": [
+    {
+      "text": "You have around 100,000 hairs on your head, and losing 50 to 100 a day is totally normal.",
+      "visual": "woman brushing hair"
+    },
+    {
+      "text": "Your fingernails grow about twice as fast as your toenails.",
+      "visual": "fingernails closeup"
+    },
+    {
+      "text": "Nails on your dominant hand tend to grow a little faster than the other hand.",
+      "visual": "writing with pen"
+    },
+    {
+      "text": "And hair and nails are made of keratin, the same protein found in horse hooves.",
+      "visual": "horse hooves"
+    }
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "128",
+  "topic": "animals and ocean",
+  "title": "The Jellyfish That Can Turn Back Into a Baby",
+  "hook": "This jellyfish can turn back into a baby when its life goes wrong.",
+  "hook_text": "IT AGES IN REVERSE",
+  "lines": [
+    {
+      "text": "When it's hurt, starving, or old, the immortal jellyfish can turn back into an early life stage, a tiny polyp.",
+      "visual": "jellyfish swimming"
+    },
+    {
+      "text": "Its cells actually change into different kinds of cells. Then it grows up all over again.",
+      "visual": "jellyfish closeup"
+    },
+    {
+      "text": "In theory, it could repeat this cycle forever. The adult is smaller than your pinky nail.",
+      "visual": "small jellyfish ocean"
+    },
+    {
+      "text": "But in the wild, most still die. They get eaten or catch diseases before they can reset.",
+      "visual": "fish eating ocean"
+    }
+  ],
+  "cta": "Follow for more."
+}

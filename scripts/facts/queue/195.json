@@ -1,0 +1,14 @@
+{
+  "id": "195",
+  "topic": "everyday objects and technology",
+  "title": "Everyday Things You Never Knew Had Names",
+  "hook": "You touch these things every day, and you don't know their names.",
+  "hook_text": "THESE HAVE NAMES?",
+  "lines": [
+    {"text": "The plastic tip on a shoelace is called an aglet. It stops the lace from fraying.", "visual": "tying shoelaces"},
+    {"text": "The metal band that holds the eraser onto a pencil is called a ferrule.", "visual": "pencil writing"},
+    {"text": "The dent in the bottom of a wine bottle is called a punt.", "visual": "wine bottle"},
+    {"text": "And the little dot over a lowercase i or j? That's called a tittle.", "visual": "handwriting paper"}
+  ],
+  "cta": "Follow for more."
+}

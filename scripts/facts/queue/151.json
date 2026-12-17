@@ -1,0 +1,14 @@
+{
+  "id": "151",
+  "topic": "space, Earth and extreme nature",
+  "title": "Mount Everest Would Vanish in This Ocean Trench",
+  "hook": "Drop Mount Everest into the Mariana Trench, and its peak would still be underwater.",
+  "hook_text": "EVEREST WOULD DISAPPEAR",
+  "lines": [
+    {"text": "The deepest spot, the Challenger Deep, is nearly 36,000 feet down. That's deeper than Everest is tall.", "visual": "deep ocean"},
+    {"text": "The water pressure there is over 1,000 times what you feel at the surface.", "visual": "submarine underwater"},
+    {"text": "Sunlight fades out completely after about 3,300 feet, so most of the trench is pitch black.", "visual": "dark ocean"},
+    {"text": "Yet tiny shrimp like creatures called amphipods still live all the way at the bottom.", "visual": "deep sea creatures"}
+  ],
+  "cta": "Follow for more."
+}

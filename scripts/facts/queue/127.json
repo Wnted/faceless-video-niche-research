@@ -1,0 +1,26 @@
+{
+  "id": "127",
+  "topic": "animals and ocean",
+  "title": "The Biggest Animal Ever Is Alive Right Now",
+  "hook": "The biggest animal that has ever lived isn't a dinosaur. It's alive today.",
+  "hook_text": "BIGGER THAN ANY DINOSAUR",
+  "lines": [
+    {
+      "text": "The blue whale can grow to about 100 feet long and weigh around 150 tons.",
+      "visual": "blue whale"
+    },
+    {
+      "text": "Its heart alone can weigh around 400 pounds. When it dives, it may beat just two times a minute.",
+      "visual": "whale diving ocean"
+    },
+    {
+      "text": "Its calls are among the loudest sounds made by any animal. They can travel hundreds of miles underwater.",
+      "visual": "whale underwater"
+    },
+    {
+      "text": "And it gets this huge by eating some of the smallest animals in the sea, tiny krill.",
+      "visual": "krill swarm"
+    }
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "196",
+  "topic": "everyday objects and technology",
+  "title": "Why Does a Stop Sign Have 8 Sides?",
+  "hook": "Why does a stop sign have exactly eight sides?",
+  "hook_text": "WHY 8 SIDES?",
+  "lines": [
+    {"text": "In the 1920s, US road engineers made a rule. The more sides a sign has, the more dangerous the spot.", "visual": "stop sign"},
+    {"text": "Circles were used for railroad crossings. The octagon was saved for the most important command, stop.", "visual": "railroad crossing"},
+    {"text": "Its unique shape means drivers can recognize it even from behind, or covered in snow.", "visual": "snowy road"},
+    {"text": "Stop signs were yellow for decades. They only turned red in 1954, once paint that wouldn't fade was available.", "visual": "yellow road sign"}
+  ],
+  "cta": "Follow for more."
+}

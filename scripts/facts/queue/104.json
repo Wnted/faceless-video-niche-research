@@ -1,0 +1,14 @@
+{
+  "id": "104",
+  "topic": "human body and brain",
+  "title": "Your Eyes See Everything Upside Down",
+  "hook": "Did you know your eyes actually see the whole world upside down?",
+  "hook_text": "YOU SEE UPSIDE DOWN",
+  "lines": [
+    {"text": "The lens in your eye flips the image on the back of your eye. Your brain turns it right side up.", "visual": "human eye closeup"},
+    {"text": "Each eye also has a blind spot where the nerve connects. Your brain fills in the gap, so you never notice.", "visual": "eye exam"},
+    {"text": "Your eyes make tiny jumps several times every second, and your brain hides the blur.", "visual": "woman reading book"},
+    {"text": "And you blink around fifteen times a minute without ever seeing the darkness.", "visual": "blinking eye"}
+  ],
+  "cta": "Follow for more."
+}

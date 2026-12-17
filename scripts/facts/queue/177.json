@@ -1,0 +1,14 @@
+{
+  "id": "177",
+  "topic": "history and forbidden places",
+  "title": "The Mountain Nobody Is Allowed to Climb",
+  "hook": "There's a mountain no one has ever climbed, and it's not even that tall.",
+  "hook_text": "NEVER BEEN CLIMBED",
+  "lines": [
+    {"text": "Mount Kailash in Tibet is sacred to four religions, including Hinduism and Buddhism.", "visual": "tibet mountain"},
+    {"text": "Climbing it is banned out of respect, so its summit has never been reached.", "visual": "snowy peak"},
+    {"text": "Instead, pilgrims walk all the way around its base, a loop of about 32 miles.", "visual": "pilgrims walking"},
+    {"text": "At about 21,800 feet, it's far shorter than Everest, which thousands of people have stood on top of.", "visual": "mountain summit clouds"}
+  ],
+  "cta": "Follow for more."
+}

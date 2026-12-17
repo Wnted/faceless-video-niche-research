@@ -1,0 +1,14 @@
+{
+  "id": "170",
+  "topic": "history and forbidden places",
+  "title": "The War Where the Only Casualty Was a Pig",
+  "hook": "The US and Britain almost went to war over one pig.",
+  "hook_text": "WAR OVER A PIG",
+  "lines": [
+    {"text": "In 1859, an American farmer on San Juan Island shot a British-owned pig that was eating his potatoes.", "visual": "pig farm"},
+    {"text": "Both countries claimed the island, so soldiers and warships quickly showed up.", "visual": "warship sea"},
+    {"text": "But nobody fired at anyone. The pig was the only casualty.", "visual": "island coast"},
+    {"text": "Both sides shared the island for about 12 years, until a German emperor settled the border in 1872.", "visual": "forest island coast"}
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "122",
+  "topic": "animals and ocean",
+  "title": "The Tiny Animal That Survived Outer Space",
+  "hook": "Could you survive ten days in open space with no suit? This animal did.",
+  "hook_text": "IT SURVIVED SPACE NAKED",
+  "lines": [
+    {"text": "In 2007, scientists sent tardigrades into orbit and exposed them to open space. Some came back alive and even had babies.", "visual": "satellite orbiting earth"},
+    {"text": "Tardigrades are about half a millimeter long. They're often called water bears because of how they crawl.", "visual": "microscope laboratory"},
+    {"text": "When things get rough, they dry out and curl into a ball called a tun. Their body nearly shuts down.", "visual": "moss closeup"},
+    {"text": "In that state, they've survived freezing close to absolute zero in labs. Add water, and they wake back up.", "visual": "water drops moss"}
+  ],
+  "cta": "Follow for more."
+}

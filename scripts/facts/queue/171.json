@@ -1,0 +1,26 @@
+{
+  "id": "171",
+  "topic": "history and forbidden places",
+  "title": "The Lost Egyptian City Found Underwater",
+  "hook": "A lost Egyptian city sat underwater for over a thousand years.",
+  "hook_text": "SUNKEN CITY FOUND",
+  "lines": [
+    {
+      "text": "Heracleion was a busy port near the mouth of the Nile, and ancient Greek writers mentioned it.",
+      "visual": "nile river"
+    },
+    {
+      "text": "Then it sank into the sea, as earthquakes and floods turned the soft, waterlogged ground to mush.",
+      "visual": "underwater ruins"
+    },
+    {
+      "text": "Divers finally found it in 2000, about four miles off Egypt's coast.",
+      "visual": "scuba diver"
+    },
+    {
+      "text": "They pulled up giant statues, gold coins, and dozens of ancient shipwrecks.",
+      "visual": "ancient statue"
+    }
+  ],
+  "cta": "Follow for more."
+}

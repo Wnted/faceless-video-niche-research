@@ -1,0 +1,14 @@
+{
+  "id": "149",
+  "topic": "space, Earth and extreme nature",
+  "title": "Everest Isn't Actually the Tallest Mountain",
+  "hook": "You've been told Everest is the tallest mountain. That's only half true.",
+  "hook_text": "EVEREST ISN'T THE TALLEST",
+  "lines": [
+    {"text": "Mauna Kea in Hawaii is taller from base to peak, over 33,000 feet. Most of it is just hidden underwater.", "visual": "hawaii volcano"},
+    {"text": "Everest is only the highest above sea level, at about 29,000 feet.", "visual": "mount everest"},
+    {"text": "Chimborazo in Ecuador has the peak farthest from Earth's center, because Earth bulges at the equator.", "visual": "snowy mountain peak"},
+    {"text": "And Everest still grows a few millimeters every year as India pushes into Asia.", "visual": "himalaya mountains"}
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "167",
+  "topic": "history and forbidden places",
+  "title": "The Roman City Frozen in a Single Day",
+  "hook": "An entire Roman city was buried under ash in about a day.",
+  "hook_text": "FROZEN IN TIME",
+  "lines": [
+    {"text": "In 79 AD, Mount Vesuvius erupted and buried Pompeii under meters of ash and stone.", "visual": "volcano eruption"},
+    {"text": "The city stayed hidden for more than 1,600 years before serious digging began in 1748.", "visual": "ancient ruins"},
+    {"text": "Archaeologists found loaves of bread still in the oven, turned to charcoal.", "visual": "bread oven"},
+    {"text": "The walls are covered in ancient graffiti, including jokes, ads, and election slogans.", "visual": "roman ruins wall"}
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "143",
+  "topic": "space, Earth and extreme nature",
+  "title": "Lightning Is Hotter Than the Surface of the Sun",
+  "hook": "A single bolt of lightning is about five times hotter than the Sun's surface.",
+  "hook_text": "HOTTER THAN THE SUN",
+  "lines": [
+    {
+      "text": "Lightning heats the air around it to roughly 50,000 degrees Fahrenheit in a split second.",
+      "visual": "lightning strike"
+    },
+    {
+      "text": "The air expands so fast it makes a shock wave. That's the boom you hear as thunder.",
+      "visual": "thunderstorm night"
+    },
+    {
+      "text": "Satellites show lightning flashes about 40 to 50 times every second somewhere on Earth.",
+      "visual": "lightning storm"
+    },
+    {
+      "text": "And it does strike the same place twice. The Empire State Building gets hit about 20 times a year.",
+      "visual": "city skyscraper night"
+    }
+  ],
+  "cta": "Follow for more."
+}

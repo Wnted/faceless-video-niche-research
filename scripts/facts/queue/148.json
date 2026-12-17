@@ -1,0 +1,26 @@
+{
+  "id": "148",
+  "topic": "space, Earth and extreme nature",
+  "title": "What Mars Would Do to You Without a Suit",
+  "hook": "Could you survive on Mars without a suit? Not for long.",
+  "hook_text": "COULD YOU SURVIVE MARS?",
+  "lines": [
+    {
+      "text": "The air is so thin that the spit on your tongue and the moisture in your eyes would boil at body temperature.",
+      "visual": "mars surface"
+    },
+    {
+      "text": "That air is mostly carbon dioxide, so there's almost no oxygen to breathe.",
+      "visual": "red desert"
+    },
+    {
+      "text": "At night, it can drop to around minus 100 degrees Fahrenheit.",
+      "visual": "starry night sky"
+    },
+    {
+      "text": "And dust storms can grow big enough to cover the entire planet for weeks.",
+      "visual": "dust storm"
+    }
+  ],
+  "cta": "Follow for more."
+}

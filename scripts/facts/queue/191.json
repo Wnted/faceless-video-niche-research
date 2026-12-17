@@ -1,0 +1,14 @@
+{
+  "id": "191",
+  "topic": "everyday objects and technology",
+  "title": "Bubble Wrap Was Supposed to Be Wallpaper",
+  "hook": "Bubble wrap was first meant to be wallpaper.",
+  "hook_text": "IT WAS WALLPAPER",
+  "lines": [
+    {"text": "In 1957, two engineers sealed plastic sheets together with air bubbles trapped inside. They hoped to sell it as textured wallpaper.", "visual": "bubble wrap"},
+    {"text": "Nobody wanted it. So they tried selling it as greenhouse insulation. That flopped too.", "visual": "greenhouse plants"},
+    {"text": "Then IBM needed a way to ship its new computers safely, and bubble wrap was perfect.", "visual": "old computer"},
+    {"text": "Now it protects packages all over the world.", "visual": "package delivery"}
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "199",
+  "topic": "everyday objects and technology",
+  "title": "3 Sweeteners Found by Accidentally Tasting Chemicals",
+  "hook": "Three famous sweeteners were found by scientists accidentally tasting lab chemicals.",
+  "hook_text": "FOUND BY ACCIDENT",
+  "lines": [
+    {"text": "In 1879, chemist Constantin Fahlberg ate dinner without washing his hands, and his bread tasted sweet. That was saccharin.", "visual": "chemist laboratory"},
+    {"text": "In 1965, James Schlatter licked his finger to turn a page and tasted something sweet. That was aspartame.", "visual": "turning book pages"},
+    {"text": "And in 1976, a student was asked to test a chemical. He heard taste instead, and found sucralose.", "visual": "sugar cubes"},
+    {"text": "Lab safety rules today would never allow any of this.", "visual": "lab safety goggles"}
+  ],
+  "cta": "Follow for more."
+}

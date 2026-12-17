@@ -1,0 +1,26 @@
+{
+  "id": "129",
+  "topic": "animals and ocean",
+  "title": "This Tiny Shrimp Is One of the Loudest Animals in the Sea",
+  "hook": "One of the loudest animals in the ocean is a finger sized shrimp.",
+  "hook_text": "THE SHRIMP WITH A SONIC GUN",
+  "lines": [
+    {
+      "text": "The pistol shrimp snaps its claw shut so fast it shoots out a jet of water and a bubble. The pop can top 200 decibels underwater.",
+      "visual": "shrimp underwater"
+    },
+    {
+      "text": "For a split second, that collapsing bubble gets nearly as hot as the surface of the sun.",
+      "visual": "sun surface"
+    },
+    {
+      "text": "The blast is strong enough to stun small fish.",
+      "visual": "small fish reef"
+    },
+    {
+      "text": "In World War Two, big groups of snapping shrimp were so loud they messed with submarine sonar.",
+      "visual": "submarine ocean"
+    }
+  ],
+  "cta": "Follow for more."
+}

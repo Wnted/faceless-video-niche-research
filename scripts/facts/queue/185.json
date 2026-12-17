@@ -1,0 +1,14 @@
+{
+  "id": "185",
+  "topic": "everyday objects and technology",
+  "title": "Why Honey Basically Never Goes Bad",
+  "hook": "Honey can stay edible for thousands of years.",
+  "hook_text": "IT NEVER GOES BAD",
+  "lines": [
+    {"text": "Archaeologists have found pots of honey in ancient Egyptian tombs, and it still hadn't spoiled.", "visual": "egyptian pyramids"},
+    {"text": "Honey has so little water that bacteria trying to grow in it get dried out and die.", "visual": "honey dripping"},
+    {"text": "It's also acidic, which makes it even harder for germs to survive.", "visual": "honey jar"},
+    {"text": "And bees add an enzyme that slowly releases tiny amounts of hydrogen peroxide, a natural germ killer.", "visual": "bees honeycomb"}
+  ],
+  "cta": "Follow for more."
+}

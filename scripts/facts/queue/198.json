@@ -1,0 +1,14 @@
+{
+  "id": "198",
+  "topic": "everyday objects and technology",
+  "title": "Your Fridge Doesn't Actually Make Cold",
+  "hook": "Your fridge doesn't make cold. It just moves heat somewhere else.",
+  "hook_text": "YOUR FRIDGE ISN'T COLD",
+  "lines": [
+    {"text": "Inside the walls, a liquid called a refrigerant evaporates. That soaks up heat from your food.", "visual": "open refrigerator"},
+    {"text": "A compressor then squeezes that gas, which makes it really hot.", "visual": "machine motor"},
+    {"text": "The heat escapes through coils on the back or bottom. That's why it feels warm behind a fridge.", "visual": "kitchen appliance"},
+    {"text": "So if you leave the fridge door open, your kitchen actually gets warmer, not cooler.", "visual": "kitchen interior"}
+  ],
+  "cta": "Follow for more."
+}

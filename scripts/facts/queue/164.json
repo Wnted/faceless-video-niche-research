@@ -1,0 +1,14 @@
+{
+  "id": "164",
+  "topic": "history and forbidden places",
+  "title": "This Island Is Younger Than Your Grandparents",
+  "hook": "Iceland has an island that didn't exist until 1963.",
+  "hook_text": "BORN IN 1963",
+  "lines": [
+    {"text": "Surtsey rose out of the ocean during a volcanic eruption that lasted almost four years.", "visual": "volcano eruption ocean"},
+    {"text": "Scientists wanted to watch life arrive on brand new land, so tourists were banned.", "visual": "volcanic rock"},
+    {"text": "Only a few researchers may land, and they must not bring in seeds or leave anything behind.", "visual": "scientist field research"},
+    {"text": "Once, a tomato plant sprouted from human waste a visitor left, and it was quickly pulled out.", "visual": "tomato plant"}
+  ],
+  "cta": "Follow for more."
+}

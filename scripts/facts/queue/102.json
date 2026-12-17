@@ -1,0 +1,26 @@
+{
+  "id": "102",
+  "topic": "human body and brain",
+  "title": "What Your Brain Secretly Does While You Sleep",
+  "hook": "Every night while you sleep, your brain basically gives itself a bath.",
+  "hook_text": "YOUR BRAIN WASHES ITSELF",
+  "lines": [
+    {
+      "text": "Studies suggest that during deep sleep, fluid flows through your brain and helps flush out waste that built up during the day.",
+      "visual": "sleeping woman bed"
+    },
+    {
+      "text": "When you dream, your body paralyzes most of your muscles so you don't act out your dreams.",
+      "visual": "person dreaming night"
+    },
+    {
+      "text": "You dream several times every night, even if you wake up remembering nothing.",
+      "visual": "night sky stars"
+    },
+    {
+      "text": "And staying awake for 24 hours slows you down about as much as being legally drunk.",
+      "visual": "tired driver night"
+    }
+  ],
+  "cta": "Follow for more."
+}

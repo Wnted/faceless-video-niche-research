@@ -1,0 +1,26 @@
+{
+  "id": "108",
+  "topic": "human body and brain",
+  "title": "Could You Survive in Space Without a Suit?",
+  "hook": "Could you survive in space without a suit? You'd get about 15 seconds before you black out.",
+  "hook_text": "NO SPACESUIT. 15 SECONDS.",
+  "lines": [
+    {
+      "text": "That's roughly how long your brain lasts on the oxygen left in your blood.",
+      "visual": "astronaut spacewalk"
+    },
+    {
+      "text": "You would not explode like in the movies. Your skin is strong enough to hold you together.",
+      "visual": "outer space earth"
+    },
+    {
+      "text": "But the water on your tongue would start to boil, because the pressure is so low.",
+      "visual": "boiling water"
+    },
+    {
+      "text": "Experts think you could likely recover if you were rescued within about 90 seconds.",
+      "visual": "space station"
+    }
+  ],
+  "cta": "Follow for more."
+}

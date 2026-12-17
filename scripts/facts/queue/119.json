@@ -1,0 +1,14 @@
+{
+  "id": "119",
+  "topic": "human body and brain",
+  "title": "Your Ears Never Turn Off, Even in Your Sleep",
+  "hook": "Your ears never switch off, not even while you're fast asleep.",
+  "hook_text": "YOUR EARS NEVER SLEEP",
+  "lines": [
+    {"text": "Your brain just tunes most sounds out, but it still reacts to your name or a strange noise.", "visual": "sleeping man"},
+    {"text": "Earwax isn't dirt. It cleans and protects your ear, then slowly moves itself out.", "visual": "ear closeup"},
+    {"text": "The tiny hair cells that let you hear don't grow back in humans once loud noise destroys them.", "visual": "loud concert crowd"},
+    {"text": "And your voice sounds deeper to you than to others, because you also hear it through your skull.", "visual": "man singing microphone"}
+  ],
+  "cta": "Follow for more."
+}

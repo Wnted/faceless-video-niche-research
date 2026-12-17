@@ -1,0 +1,14 @@
+{
+  "id": "140",
+  "topic": "animals and ocean",
+  "title": "Starfish Are So Much Weirder Than You Think",
+  "hook": "Starfish eat by pushing their stomach out of their body.",
+  "hook_text": "ITS STOMACH COMES OUT",
+  "lines": [
+    {"text": "A sea star wraps around a clam, pries it open a crack, and slides its stomach inside. It digests the clam right in its shell.", "visual": "starfish"},
+    {"text": "It has no brain and no blood. It pumps seawater through its body instead.", "visual": "starfish underwater"},
+    {"text": "There's a simple eye at the tip of each arm.", "visual": "starfish closeup"},
+    {"text": "And it's not even a fish. That's why scientists prefer the name sea star.", "visual": "tide pool"}
+  ],
+  "cta": "Follow for more."
+}

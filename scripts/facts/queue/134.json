@@ -1,0 +1,14 @@
+{
+  "id": "134",
+  "topic": "animals and ocean",
+  "title": "Why a Cockroach Can Live Without Its Head",
+  "hook": "A cockroach can live for about a week without its head.",
+  "hook_text": "ALIVE WITHOUT A HEAD",
+  "lines": [
+    {"text": "Cockroaches don't breathe through their mouth. They breathe through tiny holes along their body.", "visual": "cockroach closeup"},
+    {"text": "Their blood isn't pumped under high pressure like ours, so they don't bleed out.", "visual": "insect macro"},
+    {"text": "In the end, they usually die because they can't drink water.", "visual": "water droplet"},
+    {"text": "They can also hold their breath for around 40 minutes, and some can survive a month without food.", "visual": "cockroach crawling"}
+  ],
+  "cta": "Follow for more."
+}

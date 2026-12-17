@@ -1,0 +1,14 @@
+{
+  "id": "130",
+  "topic": "animals and ocean",
+  "title": "A Hummingbird's Heart Is Basically a Machine Gun",
+  "hook": "A hummingbird's heart can beat more than 1,200 times a minute.",
+  "hook_text": "1,200 HEARTBEATS A MINUTE",
+  "lines": [
+    {"text": "That's about 20 beats every second while it's feeding. Yours does around one.", "visual": "hummingbird flying"},
+    {"text": "Their wings can beat up to around 80 times a second. That's what makes the humming sound.", "visual": "hummingbird slow motion"},
+    {"text": "They're the only birds that can truly fly backwards.", "visual": "hummingbird flower"},
+    {"text": "At night, they can drop into a deep sleep called torpor. Their heart rate slows to around 50 beats a minute to save energy.", "visual": "bird sleeping branch"}
+  ],
+  "cta": "Follow for more."
+}

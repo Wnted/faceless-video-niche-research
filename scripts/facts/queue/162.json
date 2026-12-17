@@ -1,0 +1,14 @@
+{
+  "id": "162",
+  "topic": "history and forbidden places",
+  "title": "Could You Survive Brazil's Snake Island?",
+  "hook": "Could you survive one night on an island crawling with deadly vipers?",
+  "hook_text": "THE SNAKE ISLAND",
+  "lines": [
+    {"text": "Snake Island, off the coast of Brazil, is home to the golden lancehead, a viper found nowhere else on Earth.", "visual": "yellow snake"},
+    {"text": "A few thousand of them live on an island smaller than half a square mile.", "visual": "rocky island ocean"},
+    {"text": "Rising seas cut the island off thousands of years ago, so the snakes learned to hunt migrating birds.", "visual": "bird flying sea"},
+    {"text": "Today, Brazil only lets its navy and approved researchers land there.", "visual": "navy ship ocean"}
+  ],
+  "cta": "Follow for more."
+}

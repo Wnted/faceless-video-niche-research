@@ -1,0 +1,26 @@
+{
+  "id": "163",
+  "topic": "history and forbidden places",
+  "title": "The Famous Cave Almost Nobody Can Enter",
+  "hook": "Some of the world's oldest masterpieces are locked in a cave almost nobody can enter.",
+  "hook_text": "LOCKED AWAY FOREVER",
+  "lines": [
+    {
+      "text": "The Lascaux cave in France holds animal paintings made around 17,000 years ago.",
+      "visual": "cave painting"
+    },
+    {
+      "text": "Four teenagers stumbled onto it in 1940, and soon crowds were pouring in.",
+      "visual": "teenagers forest"
+    },
+    {
+      "text": "Their breath and body heat changed the air inside, and green algae started growing on the walls.",
+      "visual": "green algae closeup"
+    },
+    {
+      "text": "It closed to the public in 1963, so visitors now tour exact replicas built nearby.",
+      "visual": "dark cave tunnel"
+    }
+  ],
+  "cta": "Follow for more."
+}

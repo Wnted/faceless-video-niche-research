@@ -1,0 +1,26 @@
+{
+  "id": "111",
+  "topic": "human body and brain",
+  "title": "You Shed Thousands of Skin Cells Every Minute",
+  "hook": "In the next minute, tens of thousands of your skin cells will fall off.",
+  "hook_text": "YOU'RE SHEDDING RIGHT NOW",
+  "lines": [
+    {
+      "text": "Your skin is your largest organ, weighing roughly eight pounds on an average adult.",
+      "visual": "human skin closeup"
+    },
+    {
+      "text": "Your outer layer of skin completely renews itself every month or two.",
+      "visual": "woman skincare mirror"
+    },
+    {
+      "text": "A lot of the dust in your home is dead skin, mixed with fibers, dirt, and pollen.",
+      "visual": "dust sunlight"
+    },
+    {
+      "text": "And your fingerprints formed before you were born. Even identical twins have different ones.",
+      "visual": "fingerprint closeup"
+    }
+  ],
+  "cta": "Follow for more."
+}

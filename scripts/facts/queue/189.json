@@ -1,0 +1,14 @@
+{
+  "id": "189",
+  "topic": "everyday objects and technology",
+  "title": "The Secret Jobs of Tiny Holes in Everyday Things",
+  "hook": "That tiny hole in your pen cap is there on purpose.",
+  "hook_text": "THE HOLE HAS A JOB",
+  "lines": [
+    {"text": "Many pen caps have a hole at the top so air can still pass through if a kid accidentally swallows one.", "visual": "pen cap"},
+    {"text": "Airplane windows have a tiny hole too. It balances air pressure, so the outer pane takes the load.", "visual": "airplane window"},
+    {"text": "Padlocks often have a small hole at the bottom. It lets water drain out so the lock doesn't rust or freeze.", "visual": "padlock"},
+    {"text": "And the hole at the end of a pot handle is for hanging it on a hook.", "visual": "kitchen pots hanging"}
+  ],
+  "cta": "Follow for more."
+}

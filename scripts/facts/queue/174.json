@@ -1,0 +1,26 @@
+{
+  "id": "174",
+  "topic": "history and forbidden places",
+  "title": "It's Illegal to Own Just One Guinea Pig Here",
+  "hook": "In Switzerland, owning just one guinea pig breaks the law.",
+  "hook_text": "ONE PET IS ILLEGAL",
+  "lines": [
+    {
+      "text": "Swiss animal welfare rules say social animals like guinea pigs must have company of their own kind.",
+      "visual": "guinea pig"
+    },
+    {
+      "text": "Keeping one alone breaks the rules, because they get lonely and stressed.",
+      "visual": "two guinea pigs"
+    },
+    {
+      "text": "The same idea covers other social pets, like budgies.",
+      "visual": "budgie bird"
+    },
+    {
+      "text": "There's even a service that rents out guinea pigs, so a pet whose partner dies isn't left alone.",
+      "visual": "guinea pig eating"
+    }
+  ],
+  "cta": "Follow for more."
+}

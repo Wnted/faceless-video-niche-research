@@ -1,0 +1,14 @@
+{
+  "id": "144",
+  "topic": "space, Earth and extreme nature",
+  "title": "What Happens If You Go to Space Without a Suit?",
+  "hook": "Without a spacesuit, you'd stay awake in space for only about 15 seconds.",
+  "hook_text": "NO SUIT IN SPACE?",
+  "lines": [
+    {"text": "Your blood runs out of oxygen fast, so you'd pass out in around 15 seconds.", "visual": "astronaut floating"},
+    {"text": "But you wouldn't explode. Your skin is strong enough to hold you together.", "visual": "astronaut spacewalk"},
+    {"text": "The spit on your tongue would start to bubble and boil, because there's no air pressure.", "visual": "boiling water"},
+    {"text": "Animal studies suggest you'd need to be rescued within about 90 seconds to survive.", "visual": "space station orbit"}
+  ],
+  "cta": "Follow for more."
+}

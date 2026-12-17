@@ -1,0 +1,26 @@
+{
+  "id": "110",
+  "topic": "human body and brain",
+  "title": "Why You Can't Tickle Yourself",
+  "hook": "Try all you want. You physically can't tickle yourself, and your brain is why.",
+  "hook_text": "YOU CAN'T TICKLE YOURSELF",
+  "lines": [
+    {
+      "text": "Your brain predicts exactly how your own touch will feel, so it cancels the surprise.",
+      "visual": "child laughing tickled"
+    },
+    {
+      "text": "Yawning is contagious too. Just reading about yawning can make you do it.",
+      "visual": "person yawning"
+    },
+    {
+      "text": "Goosebumps are left over from hairy ancestors, who puffed up their fur to stay warm or look bigger.",
+      "visual": "goosebumps skin"
+    },
+    {
+      "text": "And a hiccup is your diaphragm suddenly twitching, then your vocal cords snapping shut. That snap is the hic.",
+      "visual": "man hiccups"
+    }
+  ],
+  "cta": "Follow for more."
+}

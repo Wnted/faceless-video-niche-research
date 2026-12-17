@@ -1,0 +1,14 @@
+{
+  "id": "107",
+  "topic": "human body and brain",
+  "title": "Your Brain Runs on Less Power Than a Light Bulb",
+  "hook": "Your brain is 2% of your weight but burns 20% of your energy.",
+  "hook_text": "YOUR BRAIN IS HUNGRY",
+  "lines": [
+    {"text": "Even so, it runs on about 20 watts. That's less than a dim light bulb.", "visual": "light bulb glowing"},
+    {"text": "It's packed with around 86 billion nerve cells, linked by trillions of connections.", "visual": "neurons network"},
+    {"text": "Your brain has no pain sensors of its own. That's why some brain surgeries are done while the patient is awake.", "visual": "brain scan"},
+    {"text": "And by dry weight, about 60% of your brain is fat.", "visual": "brain model"}
+  ],
+  "cta": "Follow for more."
+}

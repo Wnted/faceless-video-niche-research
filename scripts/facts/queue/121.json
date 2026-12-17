@@ -1,0 +1,14 @@
+{
+  "id": "121",
+  "topic": "animals and ocean",
+  "title": "This Shrimp Punches So Hard the Water Flashes",
+  "hook": "This shrimp punches so fast the water around its claw flashes with light.",
+  "hook_text": "THE SHRIMP THAT PUNCHES LIGHT",
+  "lines": [
+    {"text": "The mantis shrimp swings its club at about 50 miles per hour. It's one of the fastest strikes of any animal.", "visual": "mantis shrimp"},
+    {"text": "The hit is so fast it rips tiny bubbles into the water. When they collapse, they release a flash of light and heat.", "visual": "underwater bubbles closeup"},
+    {"text": "That means prey gets hit twice. Once by the club, then again by the bubble shockwave.", "visual": "crab on reef"},
+    {"text": "Some mantis shrimp have even cracked aquarium glass, so keepers give them extra thick tanks.", "visual": "aquarium fish tank"}
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "125",
+  "topic": "animals and ocean",
+  "title": "Three Hearts, Blue Blood, and Brains in Its Arms",
+  "hook": "An octopus has three hearts, and one of them stops when it swims.",
+  "hook_text": "3 HEARTS AND BLUE BLOOD",
+  "lines": [
+    {"text": "Two hearts pump blood through the gills. The third pumps it to the rest of the body, and it pauses while the octopus swims.", "visual": "octopus swimming"},
+    {"text": "That's one reason octopuses usually crawl instead. Swimming wears them out fast.", "visual": "octopus crawling seabed"},
+    {"text": "Their blood is blue because it uses copper to carry oxygen, not iron like ours.", "visual": "blue water closeup"},
+    {"text": "And about two thirds of their neurons are in their arms. Each arm can react to things on its own.", "visual": "octopus tentacles"}
+  ],
+  "cta": "Follow for more."
+}

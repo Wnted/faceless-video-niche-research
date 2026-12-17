@@ -1,0 +1,14 @@
+{
+  "id": "157",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Moon Is Slowly Running Away From Us",
+  "hook": "Every year, the Moon drifts about an inch and a half farther from Earth.",
+  "hook_text": "THE MOON IS LEAVING",
+  "lines": [
+    {"text": "Scientists measure it by bouncing lasers off mirrors that Apollo astronauts left on the surface.", "visual": "full moon"},
+    {"text": "The Moon's pull is also slowly making Earth's days a tiny bit longer.", "visual": "moon rising"},
+    {"text": "We always see the same side of the Moon, because it spins exactly once each time it circles us.", "visual": "moon surface"},
+    {"text": "And astronaut footprints up there could last for millions of years, since there's no wind to erase them.", "visual": "astronaut moon"}
+  ],
+  "cta": "Follow for more."
+}

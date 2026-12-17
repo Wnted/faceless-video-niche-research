@@ -1,0 +1,26 @@
+{
+  "id": "105",
+  "topic": "human body and brain",
+  "title": "The Tongue Map You Learned in School Is Wrong",
+  "hook": "You've been taught the tongue map in school, and it's completely wrong.",
+  "hook_text": "THE TONGUE MAP IS FAKE",
+  "lines": [
+    {
+      "text": "Every part of your tongue can taste sweet, salty, sour, bitter, and savory. The famous map came from a misread old study.",
+      "visual": "tongue closeup"
+    },
+    {
+      "text": "You have thousands of taste buds, and their cells replace themselves about every two weeks.",
+      "visual": "woman tasting food"
+    },
+    {
+      "text": "A huge part of what you call flavor actually comes from smell. That's why food tastes bland when you have a cold.",
+      "visual": "person sick cold"
+    },
+    {
+      "text": "And the savory taste, umami, was only named in 1908 by a Japanese scientist.",
+      "visual": "bowl of ramen"
+    }
+  ],
+  "cta": "Follow for more."
+}

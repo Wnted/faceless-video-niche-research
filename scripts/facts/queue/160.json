@@ -1,0 +1,14 @@
+{
+  "id": "160",
+  "topic": "space, Earth and extreme nature",
+  "title": "You've Been Picturing Tsunamis All Wrong",
+  "hook": "You've been picturing tsunamis wrong. Most aren't one giant curling wave.",
+  "hook_text": "TSUNAMIS AREN'T WHAT YOU THINK",
+  "lines": [
+    {"text": "A tsunami usually looks like the sea rising fast and flooding inland, and it keeps coming for minutes.", "visual": "flood water"},
+    {"text": "In the deep ocean, it can travel as fast as a jet plane, over 500 miles per hour.", "visual": "ocean waves"},
+    {"text": "Out at sea, ships might not even notice it passing under them.", "visual": "ship at sea"},
+    {"text": "One big warning sign is the ocean suddenly pulling far back from the beach.", "visual": "beach low tide"}
+  ],
+  "cta": "Follow for more."
+}

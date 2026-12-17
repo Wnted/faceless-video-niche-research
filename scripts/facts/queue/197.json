@@ -1,0 +1,26 @@
+{
+  "id": "197",
+  "topic": "everyday objects and technology",
+  "title": "Chili Peppers Are Lying to Your Brain",
+  "hook": "Chili peppers trick your brain into thinking your mouth is on fire.",
+  "hook_text": "YOUR MOUTH ISN'T BURNING",
+  "lines": [
+    {
+      "text": "Chilies contain capsaicin. It triggers the same nerve sensor that detects real heat.",
+      "visual": "red chili peppers"
+    },
+    {
+      "text": "So your brain gets a burn signal, even though nothing is actually hot.",
+      "visual": "eating spicy food"
+    },
+    {
+      "text": "Birds don't have that reaction. They eat chilies without feeling the burn and spread the seeds.",
+      "visual": "bird eating chili"
+    },
+    {
+      "text": "Scientists think that's why peppers got spicy, to keep mammals away and let birds do the planting.",
+      "visual": "pepper plant"
+    }
+  ],
+  "cta": "Follow for more."
+}

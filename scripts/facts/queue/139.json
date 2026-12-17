@@ -1,0 +1,14 @@
+{
+  "id": "139",
+  "topic": "animals and ocean",
+  "title": "Animal Senses That Feel Like Superpowers",
+  "hook": "Sharks can feel the tiny electric signals from a fish's beating heart.",
+  "hook_text": "THEY SENSE ELECTRICITY",
+  "lines": [
+    {"text": "Sharks have jelly filled pores on their snout that pick up weak electric fields. They can find fish hiding under sand.", "visual": "shark closeup"},
+    {"text": "The platypus does something similar with its bill. It hunts with its eyes, ears, and nose shut.", "visual": "platypus swimming"},
+    {"text": "Pit vipers have heat sensing pits that let them pick up warm bodies in total darkness.", "visual": "snake closeup"},
+    {"text": "And elephants can pick up rumbles through the ground with their feet.", "visual": "elephants walking"}
+  ],
+  "cta": "Follow for more."
+}

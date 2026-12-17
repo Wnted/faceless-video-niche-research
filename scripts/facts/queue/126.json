@@ -1,0 +1,26 @@
+{
+  "id": "126",
+  "topic": "animals and ocean",
+  "title": "The Strongest Insect Is a Tiny Beetle",
+  "hook": "One beetle can pull over 1,100 times its own body weight.",
+  "hook_text": "STRONGER THAN ANY HUMAN",
+  "lines": [
+    {
+      "text": "The horned dung beetle is the strongest insect ever measured. In tests, a male pulled 1,141 times its own weight.",
+      "visual": "dung beetle rolling"
+    },
+    {
+      "text": "For a person, that's like dragging six double decker buses full of people.",
+      "visual": "double decker bus"
+    },
+    {
+      "text": "Some dung beetles even steer at night using the Milky Way. They're the first insects shown to do that.",
+      "visual": "milky way night sky"
+    },
+    {
+      "text": "And many ants can carry things 10 to 50 times their own weight.",
+      "visual": "ants carrying leaf"
+    }
+  ],
+  "cta": "Follow for more."
+}

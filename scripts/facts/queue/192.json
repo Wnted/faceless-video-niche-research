@@ -1,0 +1,26 @@
+{
+  "id": "192",
+  "topic": "everyday objects and technology",
+  "title": "Carrots Weren't Always Orange",
+  "hook": "Carrots weren't always orange. They used to be purple.",
+  "hook_text": "CARROTS WERE PURPLE",
+  "lines": [
+    {
+      "text": "The first farmed carrots, grown in Central Asia over a thousand years ago, were mostly purple and yellow.",
+      "visual": "purple carrots"
+    },
+    {
+      "text": "Orange carrots took off in the Netherlands in the 1600s, after Dutch farmers bred them.",
+      "visual": "carrot field"
+    },
+    {
+      "text": "That orange color comes from beta carotene, the same pigment that colors pumpkins.",
+      "visual": "pumpkins"
+    },
+    {
+      "text": "Wild carrots still grow today. Their roots are thin, pale, and tough.",
+      "visual": "wild carrot"
+    }
+  ],
+  "cta": "Follow for more."
+}

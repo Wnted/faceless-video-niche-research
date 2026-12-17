@@ -1,0 +1,26 @@
+{
+  "id": "132",
+  "topic": "animals and ocean",
+  "title": "Could You Survive the Deepest Point on Earth?",
+  "hook": "Could you survive the bottom of the Mariana Trench? Not for a second.",
+  "hook_text": "COULD YOU SURVIVE DOWN HERE?",
+  "lines": [
+    {
+      "text": "The deepest point, called Challenger Deep, is about 36,000 feet down. Drop Mount Everest in, and its peak would still be over a mile underwater.",
+      "visual": "deep ocean"
+    },
+    {
+      "text": "The pressure there is over 1,000 times what you feel at the surface. That's like having an elephant stand on your thumb.",
+      "visual": "elephant walking"
+    },
+    {
+      "text": "It's pitch black and just above freezing.",
+      "visual": "dark ocean water"
+    },
+    {
+      "text": "Yet life is down there. Tiny shrimp like animals live on the bottom, and snailfish swim over five miles deep.",
+      "visual": "deep sea creatures"
+    }
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "123",
+  "topic": "animals and ocean",
+  "title": "The Deep Sea Fish That Fuses to Its Partner",
+  "hook": "Some male anglerfish bite their mate and literally become part of her body.",
+  "hook_text": "HE FUSES TO HER FOREVER",
+  "lines": [
+    {"text": "In some deep sea anglerfish, the tiny male bites onto the female and never lets go. Their skin and blood vessels fuse together.", "visual": "deep sea fish"},
+    {"text": "After that, he gets all his food from her blood. Some females carry several males at once.", "visual": "dark ocean water"},
+    {"text": "Males can be many times smaller than females. They exist mostly to find a mate in the dark.", "visual": "deep ocean darkness"},
+    {"text": "The female's glowing lure gets its light from bacteria living inside it. It pulls prey right to her mouth.", "visual": "bioluminescence underwater"}
+  ],
+  "cta": "Follow for more."
+}

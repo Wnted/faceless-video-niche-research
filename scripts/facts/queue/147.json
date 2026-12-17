@@ -1,0 +1,26 @@
+{
+  "id": "147",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Biggest Desert on Earth Is Covered in Ice",
+  "hook": "The largest desert on Earth isn't the Sahara. It's covered in ice.",
+  "hook_text": "THE BIGGEST DESERT IS ICE",
+  "lines": [
+    {
+      "text": "Antarctica counts as a desert because it gets so little snow or rain each year.",
+      "visual": "antarctica ice"
+    },
+    {
+      "text": "Satellites measured the snow surface there at about minus 144 degrees Fahrenheit, the coldest ever recorded on Earth.",
+      "visual": "frozen landscape"
+    },
+    {
+      "text": "Its ice holds around 70 percent of all the fresh water on the planet.",
+      "visual": "glacier ice"
+    },
+    {
+      "text": "And in places its ice sheet is almost 3 miles thick.",
+      "visual": "thick ice sheet"
+    }
+  ],
+  "cta": "Follow for more."
+}

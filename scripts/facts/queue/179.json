@@ -1,0 +1,14 @@
+{
+  "id": "179",
+  "topic": "history and forbidden places",
+  "title": "History Timelines That Will Break Your Brain",
+  "hook": "Cleopatra lived closer to the Moon landing than to the Great Pyramid's construction.",
+  "hook_text": "TIME MAKES NO SENSE",
+  "lines": [
+    {"text": "The Great Pyramid was built around 2560 BC, nearly 2,500 years before Cleopatra was born.", "visual": "egypt pyramids"},
+    {"text": "Woolly mammoths were still alive on a remote Arctic island while the pyramids were being built.", "visual": "snowy arctic island"},
+    {"text": "Oxford University was already teaching students before the Aztecs founded their capital city.", "visual": "oxford university"},
+    {"text": "And Nintendo was founded in 1889, the same year the Eiffel Tower opened.", "visual": "eiffel tower"}
+  ],
+  "cta": "Follow for more."
+}

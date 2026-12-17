@@ -1,0 +1,13 @@
+{
+  "id": "154",
+  "topic": "space, Earth and extreme nature",
+  "title": "Wild Places on Earth You're Banned From Visiting",
+  "hook": "This island in Brazil has so many venomous snakes, visitors are banned.",
+  "hook_text": "YOU CAN'T GO HERE",
+  "lines": [
+    {"text": "Snake Island off Brazil is home to golden lancehead vipers, and only approved researchers are allowed to land.", "visual": "viper snake"},
+    {"text": "Surtsey, a volcanic island near Iceland, rose out of the ocean in 1963. Only scientists may visit, so nature can grow there untouched.", "visual": "volcanic island"},
+    {"text": "France's Lascaux Cave holds paintings about 17,000 years old, but it closed to the public in 1963 to protect them.", "visual": "cave paintings"}
+  ],
+  "cta": "Follow for more."
+}

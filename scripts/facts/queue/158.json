@@ -1,0 +1,26 @@
+{
+  "id": "158",
+  "topic": "space, Earth and extreme nature",
+  "title": "Could You Survive the Hottest Place on Earth?",
+  "hook": "Death Valley once hit 134 degrees Fahrenheit, the hottest air temperature ever officially recorded.",
+  "hook_text": "134 DEGREES IN THE SHADE",
+  "lines": [
+    {
+      "text": "In summer, the ground there has reached over 200 degrees, hotter than a cup of coffee.",
+      "visual": "desert heat"
+    },
+    {
+      "text": "In heat like that, your body can lose more than a liter of sweat every hour.",
+      "visual": "desert sun"
+    },
+    {
+      "text": "Yet tiny pupfish survive in its warm desert pools.",
+      "visual": "small fish"
+    },
+    {
+      "text": "And it's also the lowest point in North America, 282 feet below sea level.",
+      "visual": "death valley"
+    }
+  ],
+  "cta": "Follow for more."
+}

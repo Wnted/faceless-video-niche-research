@@ -1,0 +1,26 @@
+{
+  "id": "124",
+  "topic": "animals and ocean",
+  "title": "This Shark Was Born Before the US Existed",
+  "hook": "There may be sharks alive today that were born before the United States existed.",
+  "hook_text": "THIS SHARK COULD BE 400",
+  "lines": [
+    {
+      "text": "In 2016, scientists dated Greenland sharks using their eyes. The oldest one was estimated at around 400 years old.",
+      "visual": "shark swimming"
+    },
+    {
+      "text": "That makes the Greenland shark the longest living animal with a backbone that we know of.",
+      "visual": "arctic ocean ice"
+    },
+    {
+      "text": "They grow about one centimeter a year. They don't even reach adulthood until they're around 150.",
+      "visual": "cold ocean underwater"
+    },
+    {
+      "text": "They also swim incredibly slowly, often less than one mile per hour.",
+      "visual": "shark deep water"
+    }
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "176",
+  "topic": "history and forbidden places",
+  "title": "The Year Summer Never Came",
+  "hook": "In 1816, it snowed in New England in June.",
+  "hook_text": "SUMMER WAS CANCELED",
+  "lines": [
+    {
+      "text": "A year earlier, Mount Tambora in Indonesia had the biggest eruption in recorded history.",
+      "visual": "volcano ash cloud"
+    },
+    {
+      "text": "Its ash and gas spread around the globe and blocked sunlight, cooling the whole planet.",
+      "visual": "dark cloudy sky"
+    },
+    {
+      "text": "Crops failed across Europe and North America, and food prices shot up.",
+      "visual": "dead crops field"
+    },
+    {
+      "text": "Stuck indoors during that gloomy summer, Mary Shelley started writing Frankenstein.",
+      "visual": "candle writing quill"
+    }
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "166",
+  "topic": "history and forbidden places",
+  "title": "Why Singapore Banned Chewing Gum",
+  "hook": "Selling chewing gum is illegal in Singapore.",
+  "hook_text": "GUM IS ILLEGAL HERE",
+  "lines": [
+    {"text": "Singapore banned the import and sale of chewing gum in 1992.", "visual": "chewing gum"},
+    {"text": "Gum stuck on train door sensors was blamed for delays on the brand new subway.", "visual": "subway train doors"},
+    {"text": "Since 2004, some medical gum, like nicotine gum, can be sold, but only through pharmacies.", "visual": "pharmacy shelves"},
+    {"text": "Chewing gum itself isn't the crime. Bringing it in to sell is what gets you fined.", "visual": "singapore skyline"}
+  ],
+  "cta": "Follow for more."
+}

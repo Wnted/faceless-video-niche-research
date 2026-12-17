@@ -1,0 +1,14 @@
+{
+  "id": "118",
+  "topic": "human body and brain",
+  "title": "There Are Zero Muscles in Your Fingers",
+  "hook": "There's not a single muscle inside your fingers.",
+  "hook_text": "ZERO MUSCLES IN FINGERS",
+  "lines": [
+    {"text": "They're moved by tendons, pulled by muscles in your palm and forearm, like strings on a puppet.", "visual": "puppet strings"},
+    {"text": "Your fingertips are so sensitive they can feel ridges far thinner than a human hair.", "visual": "fingertip touching"},
+    {"text": "Wrinkly fingers in the bath aren't just soggy skin. Your nerves cause them, and they may help you grip wet things.", "visual": "hands in water"},
+    {"text": "And more than a quarter of all your bones are in your hands.", "visual": "hand x-ray"}
+  ],
+  "cta": "Follow for more."
+}

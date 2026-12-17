@@ -1,0 +1,14 @@
+{
+  "id": "161",
+  "topic": "history and forbidden places",
+  "title": "The Island Where Just Landing Is Illegal",
+  "hook": "There's an island where just stepping onto the beach is against the law.",
+  "hook_text": "YOU CAN'T GO HERE",
+  "lines": [
+    {"text": "North Sentinel Island sits in the Bay of Bengal, and India bans anyone from going within about three miles of it.", "visual": "tropical island aerial"},
+    {"text": "The people living there have rejected almost all contact with the outside world.", "visual": "dense jungle forest"},
+    {"text": "Nobody knows what language they speak or exactly how many of them there are.", "visual": "ocean waves beach"},
+    {"text": "The ban protects them too, because common outside diseases could wipe out a group with no immunity.", "visual": "coral reef island"}
+  ],
+  "cta": "Follow for more."
+}

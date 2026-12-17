@@ -1,0 +1,26 @@
+{
+  "id": "146",
+  "topic": "space, Earth and extreme nature",
+  "title": "You're Moving Faster Than a Bullet Right Now",
+  "hook": "Right now, you are flying through space at about 67,000 miles per hour.",
+  "hook_text": "YOU'RE MOVING RIGHT NOW",
+  "lines": [
+    {
+      "text": "That's how fast Earth orbits the Sun. It's way faster than a rifle bullet.",
+      "visual": "earth from space"
+    },
+    {
+      "text": "On top of that, at the equator Earth's spin carries you around at about 1,000 miles per hour.",
+      "visual": "rotating earth"
+    },
+    {
+      "text": "You don't feel any of it, because everything around you moves at the same steady speed, even the air.",
+      "visual": "airplane window clouds"
+    },
+    {
+      "text": "And one full spin, measured against the stars, takes 23 hours and 56 minutes, not 24.",
+      "visual": "star trails night sky"
+    }
+  ],
+  "cta": "Follow for more."
+}

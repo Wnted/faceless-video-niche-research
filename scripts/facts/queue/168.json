@@ -1,0 +1,14 @@
+{
+  "id": "168",
+  "topic": "history and forbidden places",
+  "title": "Australia Went to War Against Birds and Lost",
+  "hook": "In 1932, Australia sent soldiers with machine guns to fight birds.",
+  "hook_text": "WAR ON BIRDS",
+  "lines": [
+    {"text": "Around 20,000 emus were trampling wheat crops in Western Australia.", "visual": "emu running"},
+    {"text": "Farmers asked for help, so the army sent a small team with two machine guns.", "visual": "wheat field"},
+    {"text": "The emus split into small groups, ran fast, and were incredibly hard to catch.", "visual": "emu bird"},
+    {"text": "After about a month, the army pulled out, and newspapers mocked it as a defeat.", "visual": "australian outback"}
+  ],
+  "cta": "Follow for more."
+}

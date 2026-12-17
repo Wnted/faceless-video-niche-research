@@ -1,0 +1,26 @@
+{
+  "id": "117",
+  "topic": "human body and brain",
+  "title": "The Organ That Can Grow Back",
+  "hook": "Your liver can regrow itself from as little as a quarter of its size.",
+  "hook_text": "THIS ORGAN GROWS BACK",
+  "lines": [
+    {
+      "text": "That's why a living person can donate part of their liver, and both pieces grow back.",
+      "visual": "liver anatomy"
+    },
+    {
+      "text": "Your liver does hundreds of jobs, from storing energy to cleaning toxins out of your blood.",
+      "visual": "human organs model"
+    },
+    {
+      "text": "Meanwhile, your kidneys filter about 150 quarts of blood every single day.",
+      "visual": "kidney anatomy"
+    },
+    {
+      "text": "And most people only need one healthy kidney to live a normal life.",
+      "visual": "doctor hospital"
+    }
+  ],
+  "cta": "Follow for more."
+}

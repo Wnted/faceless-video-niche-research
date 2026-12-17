@@ -1,0 +1,26 @@
+{
+  "id": "133",
+  "topic": "animals and ocean",
+  "title": "The Fastest Animal on Earth Isn't the Cheetah",
+  "hook": "What's the fastest animal on Earth? Hint, it's not the cheetah.",
+  "hook_text": "FASTER THAN A CHEETAH",
+  "lines": [
+    {
+      "text": "It's the peregrine falcon. When it dives for prey, it can pass 200 miles per hour.",
+      "visual": "falcon flying"
+    },
+    {
+      "text": "That makes it faster than many race cars on a straight track.",
+      "visual": "race car track"
+    },
+    {
+      "text": "The cheetah is still the fastest on land, hitting around 70 miles per hour in short bursts.",
+      "visual": "cheetah running"
+    },
+    {
+      "text": "But it can only keep that up for a few hundred yards before it runs out of steam. Overheating isn't the reason, studies show.",
+      "visual": "cheetah resting"
+    }
+  ],
+  "cta": "Follow for more."
+}

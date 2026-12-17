@@ -1,0 +1,26 @@
+{
+  "id": "173",
+  "topic": "history and forbidden places",
+  "title": "The Abandoned Island Next to Venice",
+  "hook": "Just off Venice sits an abandoned island you can't simply visit.",
+  "hook_text": "VENICE'S FORBIDDEN ISLAND",
+  "lines": [
+    {
+      "text": "Poveglia was once a quarantine station, where sick sailors and travelers were kept away from the city.",
+      "visual": "venice lagoon"
+    },
+    {
+      "text": "Later, it held a hospital that finally closed in 1968.",
+      "visual": "abandoned hospital"
+    },
+    {
+      "text": "Since then, its buildings have been crumbling, and visits need special permission.",
+      "visual": "abandoned building"
+    },
+    {
+      "text": "In 2014, Italy auctioned a 99 year lease on it, but the sale fell through, and now locals are turning part of it into a park.",
+      "visual": "small island boat"
+    }
+  ],
+  "cta": "Follow for more."
+}

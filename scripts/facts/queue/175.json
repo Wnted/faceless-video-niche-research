@@ -1,0 +1,14 @@
+{
+  "id": "175",
+  "topic": "history and forbidden places",
+  "title": "The Lost City the Spanish Never Found",
+  "hook": "The Spanish conquered the Inca Empire but missed its most famous city.",
+  "hook_text": "HIDDEN FOR CENTURIES",
+  "lines": [
+    {"text": "Machu Picchu was built in the 1400s, high in the Andes mountains of Peru.", "visual": "machu picchu"},
+    {"text": "It was abandoned around the time the Spanish arrived, and they seem never to have found it.", "visual": "andes mountains"},
+    {"text": "Local farmers knew it was there, but the wider world only heard about it in 1911.", "visual": "mountain ruins"},
+    {"text": "Today, the number of daily visitors is capped to protect the ancient stonework.", "visual": "tourists hiking"}
+  ],
+  "cta": "Follow for more."
+}

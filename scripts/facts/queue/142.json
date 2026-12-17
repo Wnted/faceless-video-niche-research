@@ -1,0 +1,14 @@
+{
+  "id": "142",
+  "topic": "space, Earth and extreme nature",
+  "title": "This Storm on Jupiter Is Bigger Than Earth",
+  "hook": "There's a storm on Jupiter that is wider than our entire planet.",
+  "hook_text": "A STORM BIGGER THAN EARTH",
+  "lines": [
+    {"text": "It's called the Great Red Spot, and it has been raging for well over 150 years.", "visual": "jupiter planet"},
+    {"text": "Its winds can blow faster than 250 miles per hour.", "visual": "hurricane from space"},
+    {"text": "It's slowly shrinking, and scientists still aren't sure why.", "visual": "storm clouds timelapse"},
+    {"text": "And Jupiter itself is so big that about 1,300 Earths could fit inside it.", "visual": "planets solar system"}
+  ],
+  "cta": "Follow for more."
+}

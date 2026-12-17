@@ -1,0 +1,14 @@
+{
+  "id": "120",
+  "topic": "human body and brain",
+  "title": "What Cold Water Does to Your Heart",
+  "hook": "What happens if you dunk your face in cold water? Your heart slows down.",
+  "hook_text": "COLD WATER SLOWS YOUR HEART",
+  "lines": [
+    {"text": "It's called the diving reflex. Your heart rate drops to save oxygen.", "visual": "face cold water"},
+    {"text": "Blood also shifts away from your arms and legs toward your most important organs.", "visual": "swimmer underwater"},
+    {"text": "Seals and whales have the same reflex, just far stronger.", "visual": "seal swimming"},
+    {"text": "Trained free divers use it to stay underwater for minutes on a single breath.", "visual": "free diver underwater"}
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "165",
+  "topic": "history and forbidden places",
+  "title": "The Arctic Town Where You Can't Be Buried",
+  "hook": "There's a town where the cemetery stopped taking bodies more than 70 years ago.",
+  "hook_text": "NO BURIALS ALLOWED",
+  "lines": [
+    {
+      "text": "Longyearbyen, in Norway's Svalbard islands, sits on permafrost so cold that buried bodies barely decompose.",
+      "visual": "arctic town snow"
+    },
+    {
+      "text": "In 1998, scientists even dug up flu victims buried there in 1918, hoping the frozen ground had preserved the virus.",
+      "visual": "excavation dig site"
+    },
+    {
+      "text": "So people who are seriously ill are usually flown to mainland Norway.",
+      "visual": "airplane snow"
+    },
+    {
+      "text": "And polar bears roam so close that warning signs stand at the edge of town.",
+      "visual": "polar bear"
+    }
+  ],
+  "cta": "Follow for more."
+}

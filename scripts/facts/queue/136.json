@@ -1,0 +1,26 @@
+{
+  "id": "136",
+  "topic": "animals and ocean",
+  "title": "Most Deep Sea Animals Make Their Own Light",
+  "hook": "About three out of four animals in the deep ocean make their own light.",
+  "hook_text": "THE OCEAN GLOWS DOWN THERE",
+  "lines": [
+    {
+      "text": "A 2017 study filmed sea life off California and found about 76 percent of the animals could glow.",
+      "visual": "bioluminescence ocean"
+    },
+    {
+      "text": "Some use light as bait, like the anglerfish with its glowing lure.",
+      "visual": "deep sea fish"
+    },
+    {
+      "text": "Others, like some squid, light up their bellies to match the faint sunlight above, so predators below can't see their shadow.",
+      "visual": "squid underwater"
+    },
+    {
+      "text": "Those glowing blue waves on some beaches are tiny plankton lighting up when the water moves.",
+      "visual": "glowing waves beach"
+    }
+  ],
+  "cta": "Follow for more."
+}

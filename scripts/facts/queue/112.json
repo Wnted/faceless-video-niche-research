@@ -1,0 +1,14 @@
+{
+  "id": "112",
+  "topic": "human body and brain",
+  "title": "Astronauts Come Back From Space Taller",
+  "hook": "Astronauts can come back from space up to two inches taller.",
+  "hook_text": "SPACE MAKES YOU TALLER",
+  "lines": [
+    {"text": "Without gravity squeezing them, the discs in their spine spread out. They shrink back after returning to Earth.", "visual": "astronaut floating"},
+    {"text": "Their muscles and bones weaken fast, so they exercise about two hours every single day.", "visual": "treadmill workout"},
+    {"text": "Body fluids drift up toward the head, giving astronauts puffy faces and skinny legs.", "visual": "space station interior"},
+    {"text": "Many say food tastes duller up there, so spicy sauces are a crew favorite.", "visual": "hot sauce"}
+  ],
+  "cta": "Follow for more."
+}

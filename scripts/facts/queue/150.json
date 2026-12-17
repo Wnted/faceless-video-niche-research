@@ -1,0 +1,14 @@
+{
+  "id": "150",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Sunlight on Your Face Is 8 Minutes Old",
+  "hook": "The sunlight hitting your face right now left the Sun eight minutes ago.",
+  "hook_text": "THIS LIGHT IS 8 MINUTES OLD",
+  "lines": [
+    {"text": "Light needs about 8 minutes to cross the 93 million miles between the Sun and Earth.", "visual": "sun rays"},
+    {"text": "So if the Sun suddenly vanished, you wouldn't notice for eight whole minutes.", "visual": "sunset timelapse"},
+    {"text": "About 1.3 million Earths could fit inside the Sun.", "visual": "sun surface"},
+    {"text": "And the Sun makes up about 99.8 percent of all the mass in our solar system.", "visual": "solar system"}
+  ],
+  "cta": "Follow for more."
+}

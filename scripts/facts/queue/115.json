@@ -1,0 +1,26 @@
+{
+  "id": "115",
+  "topic": "human body and brain",
+  "title": "Your Bones Make Millions of Cells Every Second",
+  "hook": "Your bones are making about two million new blood cells every second.",
+  "hook_text": "2 MILLION CELLS A SECOND",
+  "lines": [
+    {
+      "text": "It happens in your bone marrow, the soft tissue inside bones like your hips, spine, and breastbone.",
+      "visual": "bone marrow"
+    },
+    {
+      "text": "Each red blood cell lives about four months before your body recycles it.",
+      "visual": "red blood cells"
+    },
+    {
+      "text": "An average adult has about five liters of blood, roughly one and a third gallons.",
+      "visual": "blood donation bag"
+    },
+    {
+      "text": "Your veins can look blue through your skin, but your blood is always red. The color comes from iron.",
+      "visual": "veins on hand"
+    }
+  ],
+  "cta": "Follow for more."
+}

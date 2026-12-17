@@ -1,0 +1,14 @@
+{
+  "id": "137",
+  "topic": "animals and ocean",
+  "title": "Dolphins Sleep With Half Their Brain Awake",
+  "hook": "Dolphins sleep with one half of their brain awake.",
+  "hook_text": "HALF ASLEEP, HALF AWAKE",
+  "lines": [
+    {"text": "One side of the brain rests while the other stays on guard. They even keep one eye open.", "visual": "dolphins swimming"},
+    {"text": "That way they can keep breathing and watch for danger.", "visual": "dolphin surfacing"},
+    {"text": "Sperm whales nap floating straight up and down, like giant logs standing in the water.", "visual": "sperm whale"},
+    {"text": "And sea otters often hold hands or wrap themselves in kelp, so they don't drift apart while they sleep.", "visual": "sea otters floating"}
+  ],
+  "cta": "Follow for more."
+}

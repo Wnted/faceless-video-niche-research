@@ -1,0 +1,26 @@
+{
+  "id": "186",
+  "topic": "everyday objects and technology",
+  "title": "Why Airplane Windows Are Never Square",
+  "hook": "Airplane windows never have sharp corners. That rule was written after two deadly crashes.",
+  "hook_text": "WHY WINDOWS ARE ROUND",
+  "lines": [
+    {
+      "text": "In 1954, two de Havilland Comets, the world's first jet airliners, broke apart in mid air.",
+      "visual": "jet airliner"
+    },
+    {
+      "text": "Investigators found metal fatigue. Stress from cabin pressure piled up at the sharp corner of a cutout in the roof and cracked the metal.",
+      "visual": "airplane cabin"
+    },
+    {
+      "text": "Rounded corners spread that stress out evenly, so there's no weak spot.",
+      "visual": "airplane window view"
+    },
+    {
+      "text": "Every passenger jet since then has used windows with rounded corners.",
+      "visual": "passenger jet flying"
+    }
+  ],
+  "cta": "Follow for more."
+}

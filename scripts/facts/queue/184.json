@@ -1,0 +1,14 @@
+{
+  "id": "184",
+  "topic": "everyday objects and technology",
+  "title": "Post-it Notes Started as a Total Failure",
+  "hook": "The Post-it Note started as a glue that failed.",
+  "hook_text": "A FAILED GLUE",
+  "lines": [
+    {"text": "In 1968, a 3M scientist named Spencer Silver was trying to make a super strong adhesive. He made one that barely stuck.", "visual": "scientist laboratory"},
+    {"text": "It could stick to things and peel off cleanly, but nobody knew what to use it for.", "visual": "sticky notes"},
+    {"text": "Years later, his coworker Art Fry wanted bookmarks that wouldn't fall out of his church hymn book.", "visual": "open book pages"},
+    {"text": "He tried the weak glue, and Post-it Notes hit stores across the US in 1980.", "visual": "office desk"}
+  ],
+  "cta": "Follow for more."
+}

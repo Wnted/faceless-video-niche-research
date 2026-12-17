@@ -1,0 +1,26 @@
+{
+  "id": "114",
+  "topic": "human body and brain",
+  "title": "You Have Way More Than Five Senses",
+  "hook": "You've been told you have five senses. You actually have way more.",
+  "hook_text": "FIVE SENSES IS A LIE",
+  "lines": [
+    {
+      "text": "Balance is a sense, run by tiny fluid-filled tubes inside your inner ear.",
+      "visual": "tightrope walker"
+    },
+    {
+      "text": "Another sense tells you where your body parts are, even with your eyes closed. That's how you can touch your nose in the dark.",
+      "visual": "touching nose eyes closed"
+    },
+    {
+      "text": "You also sense temperature, pain, hunger, and how full your bladder is.",
+      "visual": "thermometer"
+    },
+    {
+      "text": "Depending on how you count, scientists list anywhere from about nine to over twenty senses.",
+      "visual": "human brain"
+    }
+  ],
+  "cta": "Follow for more."
+}

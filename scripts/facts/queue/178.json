@@ -1,0 +1,26 @@
+{
+  "id": "178",
+  "topic": "history and forbidden places",
+  "title": "Napoleon Wasn't Actually Short",
+  "hook": "You've been told Napoleon was tiny. He was actually about average.",
+  "hook_text": "NAPOLEON WASN'T SHORT",
+  "lines": [
+    {
+      "text": "Napoleon stood about five foot six or seven, normal or even slightly tall for a Frenchman of his time.",
+      "visual": "napoleon painting"
+    },
+    {
+      "text": "Part of the mix-up came from French inches, which were longer than English inches.",
+      "visual": "measuring tape"
+    },
+    {
+      "text": "British cartoonists also loved drawing him as a tiny, angry little man.",
+      "visual": "old cartoon drawing"
+    },
+    {
+      "text": "And his guards were picked partly for height, so he looked small standing next to them.",
+      "visual": "soldiers marching"
+    }
+  ],
+  "cta": "Follow for more."
+}

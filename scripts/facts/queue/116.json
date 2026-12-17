@@ -1,0 +1,14 @@
+{
+  "id": "116",
+  "topic": "human body and brain",
+  "title": "Your Memories Change Every Time You Remember",
+  "hook": "Every time you remember something, you change the memory a little.",
+  "hook_text": "YOUR MEMORIES ARE EDITED",
+  "lines": [
+    {"text": "Memories aren't stored like videos. Your brain rebuilds them from pieces every time you recall them.", "visual": "old photo album"},
+    {"text": "That's why people can feel totally sure about things that never happened.", "visual": "confused woman"},
+    {"text": "Sleep helps lock in new memories, which is why an all-nighter before a test often backfires.", "visual": "student studying night"},
+    {"text": "And your brain forgets on purpose, clearing out details it decides you don't need.", "visual": "brain neurons"}
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "180",
+  "topic": "history and forbidden places",
+  "title": "He Knocked Down a Wall and Found a Lost City",
+  "hook": "A man renovating his house found an entire city underground.",
+  "hook_text": "A CITY UNDERGROUND",
+  "lines": [
+    {"text": "In 1963, in Derinkuyu, Turkey, a wall in his basement opened into a hidden tunnel.", "visual": "underground tunnel"},
+    {"text": "It led to a whole city carved out of soft rock, about 280 feet deep.", "visual": "stone cave"},
+    {"text": "It could shelter around 20,000 people, along with their animals and food.", "visual": "cappadocia rocks"},
+    {"text": "Huge round stone doors could be rolled shut from the inside to keep invaders out.", "visual": "stone door"}
+  ],
+  "cta": "Follow for more."
+}

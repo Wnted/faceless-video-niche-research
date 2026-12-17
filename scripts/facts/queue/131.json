@@ -1,0 +1,26 @@
+{
+  "id": "131",
+  "topic": "animals and ocean",
+  "title": "The Electric Eel Isn't Even an Eel",
+  "hook": "You've been calling it wrong. The electric eel isn't actually an eel.",
+  "hook_text": "IT'S NOT EVEN AN EEL",
+  "lines": [
+    {
+      "text": "It's a type of knifefish, more closely related to catfish and carp than to real eels.",
+      "visual": "eel swimming"
+    },
+    {
+      "text": "In 2019, scientists found a species that can fire up to 860 volts. That's the strongest shock of any known animal.",
+      "visual": "electricity spark"
+    },
+    {
+      "text": "Some will even leap out of the water to shock a threat directly.",
+      "visual": "river water splash"
+    },
+    {
+      "text": "It also breathes air. It has to come up to the surface about every ten minutes.",
+      "visual": "amazon river"
+    }
+  ],
+  "cta": "Follow for more."
+}

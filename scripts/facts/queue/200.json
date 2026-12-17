@@ -1,0 +1,26 @@
+{
+  "id": "200",
+  "topic": "everyday objects and technology",
+  "title": "This Light Bulb Has Been On Since 1901",
+  "hook": "One light bulb in California has been glowing since 1901.",
+  "hook_text": "ON SINCE 1901",
+  "lines": [
+    {
+      "text": "It's called the Centennial Light, and it hangs in a fire station in Livermore, California.",
+      "visual": "fire station"
+    },
+    {
+      "text": "It was hand blown with a carbon filament, and today it gives off a dim glow of about four watts.",
+      "visual": "light bulb glowing"
+    },
+    {
+      "text": "Guinness World Records lists it as the longest burning light bulb.",
+      "visual": "vintage light bulb"
+    },
+    {
+      "text": "Fans watch it on a live webcam. The first webcam actually died before the bulb did.",
+      "visual": "webcam"
+    }
+  ],
+  "cta": "Follow for more."
+}

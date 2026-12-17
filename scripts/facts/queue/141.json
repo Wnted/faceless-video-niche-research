@@ -1,0 +1,26 @@
+{
+  "id": "141",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Nothing Survives on Venus",
+  "hook": "Could you survive on Venus? Not a chance.",
+  "hook_text": "COULD YOU SURVIVE VENUS?",
+  "lines": [
+    {
+      "text": "The surface is around 900 degrees Fahrenheit. That's hot enough to melt lead.",
+      "visual": "molten metal"
+    },
+    {
+      "text": "The air pressure is about 90 times stronger than on Earth, like being 3,000 feet under the ocean.",
+      "visual": "deep ocean"
+    },
+    {
+      "text": "The thick clouds above you are made of sulfuric acid.",
+      "visual": "thick yellow clouds"
+    },
+    {
+      "text": "Even the toughest Soviet lander, built like a tank, only lasted about two hours before it broke down.",
+      "visual": "space probe"
+    }
+  ],
+  "cta": "Follow for more."
+}

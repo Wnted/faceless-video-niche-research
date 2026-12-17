@@ -1,0 +1,26 @@
+{
+  "id": "145",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Volcano That Cancelled Summer",
+  "hook": "In 1815, one volcano erupted so hard it cancelled summer the next year.",
+  "hook_text": "THE YEAR WITHOUT SUMMER",
+  "lines": [
+    {
+      "text": "Mount Tambora in Indonesia blasted so much ash into the sky that 1816 became known as the Year Without a Summer.",
+      "visual": "volcano eruption"
+    },
+    {
+      "text": "It snowed in New England in June, and crops failed across Europe and North America.",
+      "visual": "snow falling"
+    },
+    {
+      "text": "The explosion was heard about 1,200 miles away.",
+      "visual": "volcano ash cloud"
+    },
+    {
+      "text": "It's still the biggest volcanic eruption in recorded history.",
+      "visual": "erupting volcano"
+    }
+  ],
+  "cta": "Follow for more."
+}
