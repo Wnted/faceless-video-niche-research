@@ -27,13 +27,13 @@ Jacob is non-technical: numbered steps, direct links, plain words. Results first
 - Weekly trigger may lack repo access.
 
 ## Next steps (Claude)
-1. Confirm Jacob's vault synced (Wnted/second-brain has his notes too).
-2. Weekly fact-script writer scheduled task (~24 scripts/week, 180–210 words, accurate, `[automation]`).
+1. ~~Confirm vault synced~~ DONE (Jacob backups 13:41/13:59 in Wnted/second-brain).
+2. ~~Weekly fact-script writer~~ DONE: cloud task `trig_01Vo6Wko91F3T9xyYsouCfJ9`, Sun 18:00 Europe/Copenhagen, Sonnet, repo attached as source, no connectors; skips if queue >= 30. Check its first run (2026-12-20) with RemoteTrigger list_runs.
 3. Long-form weekly compilation workflow (10–12 min 16:9).
 4. Later: Motivation/Stoic channel, affiliate/TikTok Shop.
 
 ## Jacob still has to
-Finish Obsidian Git (Pull, then Commit-and-sync, auto intervals 5/5, pull on startup) · rename YouTube channel to Big Brain Quiz · rename TikTok @viral.twitch.clip82, delete old videos, region US · PEXELS_API_KEY secret · Facts YouTube channel + YT_REFRESH_TOKEN_FACTS · TikTok developer app + TIKTOK_CLIENT_KEY/SECRET + run tiktok-auth · rotate Google client secret.
+rename YouTube channel to Big Brain Quiz · rename TikTok @viral.twitch.clip82, delete old videos, region US · PEXELS_API_KEY secret · Facts YouTube channel + YT_REFRESH_TOKEN_FACTS · TikTok developer app + TIKTOK_CLIENT_KEY/SECRET + run tiktok-auth · rotate Google client secret.
 
 ## Resume
 "Continue the faceless video project: read CLAUDE.md and the latest note in docs/handoff/ in Wnted/faceless-video-niche-research."
