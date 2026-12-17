@@ -45,7 +45,6 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
-      - run: python src/make_video.py --channel quiz --out out --format ${{ matrix.format }}
-      - run: python -c "import json,glob; [print(m['title'], m['duration'], m.get('questions')) for m in map(lambda p: json.load(open(p)), glob.glob('out/*.json'))]"
+      - run: python src/make_video.py --channel quiz --out out --format ${{ matrix.format }} && cat out/*.json
       - uses: actions/upload-artifact@v4
         with: {name: "smoke-quiz-${{ matrix.format }}", path: "out/*", retention-days: 5}
