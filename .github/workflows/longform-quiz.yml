@@ -45,6 +45,7 @@ jobs:
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          AFFILIATE_LINE: ${{ vars.AFFILIATE_QUIZ }}
           YT_CATEGORY: '24'
           YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
         run: python src/upload_youtube.py out/*.json

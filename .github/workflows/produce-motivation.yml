@@ -45,6 +45,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ 'motivation' == 'facts' && secrets.YT_REFRESH_TOKEN_FACTS || '' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
+          AFFILIATE_LINE: ${{ vars.AFFILIATE_MOTIVATION }}
           YT_CATEGORY: '22'
           YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
         run: python src/upload_youtube.py out/*.json
