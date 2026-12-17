@@ -64,8 +64,8 @@ def thumbnail(frame, nq, path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="out"); ap.add_argument("--min", type=int, default=10)
-    ap.add_argument("--max", type=int, default=16)
+    ap.add_argument("--out", default="out"); ap.add_argument("--min", type=int, default=8)
+    ap.add_argument("--max", type=int, default=12)
     a = ap.parse_args()
     st = json.loads(STATE.read_text()) if STATE.exists() else {"used": [], "episodes": 0}
     new = [r for r in releases() if r["tag_name"] not in st["used"]][-a.max:]

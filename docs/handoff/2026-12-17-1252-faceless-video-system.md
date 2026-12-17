@@ -29,7 +29,7 @@ Jacob is non-technical: numbered steps, direct links, plain words. Results first
 ## Next steps (Claude)
 1. ~~Confirm vault synced~~ DONE (Jacob backups 13:41/13:59 in Wnted/second-brain).
 2. ~~Weekly fact-script writer~~ DONE: cloud task `trig_01Vo6Wko91F3T9xyYsouCfJ9`, Sun 18:00 Europe/Copenhagen, Sonnet, repo attached as source, no connectors; skips if queue >= 30. Check its first run (2026-12-20) with RemoteTrigger list_runs.
-3. Long-form weekly compilation workflow (10–12 min 16:9).
+3. ~~Long-form compilation~~ DONE: `longform.yml` Sundays 16:23 UTC, `src/longform.py` stitches 8-12 new quiz Shorts (from GitHub releases) into a 16:9 video (<15 min, unverified-channel limit), chapters + thumbnail (thumbnail only sticks once channel is phone-verified), uploads to quiz channel, state/longform.json. First run 2026-12-20; check it. `src/check_scripts.py` validates fact scripts.
 4. Later: Motivation/Stoic channel, affiliate/TikTok Shop.
 
 ## Jacob still has to
