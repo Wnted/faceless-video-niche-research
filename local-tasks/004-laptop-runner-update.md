@@ -1,4 +1,5 @@
 # Switch the laptop runner to its own vault clone (laptop only)
+**Only on the laptop. If this computer is DESKTOP-AJL6KTC (Jacob's PC), skip this task: leave this file where it is and go straight to 005.**
 Why: on 2026-12-17 the desktop moved the vault out of the OneDrive Remotely Save folder and renamed that folder's `.git`. OneDrive synced that to this laptop, so the runner's vault path broke (it still does these video tasks, but not "Computer tasks" in the vault).
 
 1. In PowerShell:
