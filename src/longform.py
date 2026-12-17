@@ -2,7 +2,7 @@
 
 Long-form pays far more per view than Shorts ($2-10 vs $0.03-0.07 per 1k) and its watch hours count
 toward the YouTube Partner Program. Usage (in GitHub Actions, needs GH_TOKEN):
-  python src/longform.py --out out [--min 10] [--max 16]
+  python src/longform.py --out out [--min 3] [--min-sec 510] [--max-sec 720]
 Writes out/long-<stamp>.mp4, a thumbnail and metadata JSON for upload_youtube.py.
 """
 import argparse, datetime as dt, json, os, subprocess, sys, tempfile
@@ -65,29 +65,38 @@ def thumbnail(frame, nq, path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out"); ap.add_argument("--min", type=int, default=8)
-    ap.add_argument("--max", type=int, default=12)
+    ap.add_argument("--min-sec", type=float, default=510); ap.add_argument("--max-sec", type=float, default=720)
     a = ap.parse_args()
     st = json.loads(STATE.read_text()) if STATE.exists() else {"used": [], "episodes": 0}
-    new = [r for r in releases() if r["tag_name"] not in st["used"]][-a.max:]
-    if len(new) < a.min:
-        print(f"only {len(new)} new quiz videos (need {a.min}); skipping this week"); return
+    pool = [r for r in releases() if r["tag_name"] not in st["used"]]
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
-    nq = sum(6 if "flag" in chapter_name(r["name"]).lower() else 8 for r in new)
     tmp = Path(tempfile.mkdtemp())
+    INTRO, OUTRO = 4, 5
+    clips, t = [], INTRO + OUTRO  # (release, path, duration); oldest first until 8:30, never past 12:00
+    for i, r in enumerate(pool, 1):
+        if t >= a.min_sec: break
+        asset = next((x for x in r["assets"] if x["name"].endswith(".mp4")), None)
+        if not asset: continue
+        src = tmp / f"s{i}.mp4"
+        with open(src, "wb") as fh:
+            subprocess.run(["gh", "api", "-H", "Accept: application/octet-stream",
+                            f"repos/{REPO}/releases/assets/{asset['id']}"], check=True, stdout=fh)
+        d = duration(src)
+        if t + d > a.max_sec: src.unlink(); continue
+        clips.append((r, src, d)); t += d
+    if t < a.min_sec or len(clips) < a.min:
+        print(f"only {t:.0f} s from {len(clips)} new quiz videos (need {a.min_sec:.0f} s, {a.min}+ videos); skipping this run"); return
+    new = [r for r, _, _ in clips]
+    nq = sum(6 if "flag" in chapter_name(r["name"]).lower() else 8 for r in new)
     parts, chapters, t = [], [], 0.0
     intro = tmp / "intro.png"
     card("How many can you get right?", f"{len(new)} quizzes · {nq} questions · keep score!", intro)
     ip = tmp / "intro.mp4"
     sh("ffmpeg", "-y", "-loop", "1", "-i", str(intro), "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
-       "-t", "4", "-r", "30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(ip))
-    parts.append(ip); chapters.append((0.0, "Intro")); t += 4
-    for i, r in enumerate(new, 1):
-        asset = next(x for x in r["assets"] if x["name"].endswith(".mp4"))
-        src = tmp / f"s{i}.mp4"
-        with open(src, "wb") as fh:
-            subprocess.run(["gh", "api", "-H", "Accept: application/octet-stream",
-                            f"repos/{REPO}/releases/assets/{asset['id']}"], check=True, stdout=fh)
+       "-t", str(INTRO), "-r", "30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(ip))
+    parts.append(ip); t += INTRO
+    for i, (r, src, _) in enumerate(clips, 1):
         dst = tmp / f"p{i}.mp4"
         label = f"QUIZ {i} OF {len(new)}"
         # 16:9 frame: blurred copy as background, the Short in the middle, quiz number on the left
@@ -98,13 +107,14 @@ def main():
         sh("ffmpeg", "-y", "-i", str(src), "-filter_complex", vf, "-map", "[v]", "-map", "0:a",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-ar", "48000", "-ac", "2", str(dst))
-        chapters.append((t, f"Quiz {i}: {chapter_name(r['name'])}")); t += duration(dst); parts.append(dst)
+        label0 = f"Quiz {i}: {chapter_name(r['name'])}"
+        chapters.append((0.0, "Intro + " + label0) if i == 1 else (t, label0)); t += duration(dst); parts.append(dst)
         src.unlink()
     outro = tmp / "outro.png"
     card("What was your score?", "Comment it below & subscribe for a new quiz every day", outro)
     op = tmp / "outro.mp4"
     sh("ffmpeg", "-y", "-loop", "1", "-i", str(outro), "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
-       "-t", "5", "-r", "30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(op))
+       "-t", str(OUTRO), "-r", "30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(op))
     parts.append(op); t += 5
     lst = tmp / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
     mp4 = out / f"long-{stamp}.mp4"
@@ -116,7 +126,7 @@ def main():
     title = TITLES[(ep - 1) % len(TITLES)].format(n=len(new), q=nq, ep=ep)[:100]
     ts = lambda s: f"{int(s // 60)}:{int(s % 60):02d}"
     desc = (f"{len(new)} trivia quizzes, {nq} questions, from easy to hard. Keep score and comment "
-            "your total! New quiz every day on this channel.\n\n" + "\n".join(f"{ts(s)} {c}" for s, c in chapters) +
+            "your total! New quiz every day on this channel.\n\nChapters:\n" + "\n".join(f"{ts(s)} {c}" for s, c in chapters) +
             "\n\n#quiz #trivia #generalknowledge #brainteaser\n\n"
             "Questions from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.")
     meta = {"file": mp4.name, "thumbnail": f"long-{stamp}.jpg", "title": title, "description": desc,

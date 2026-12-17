@@ -20,6 +20,8 @@ def main(meta_path):
                         scopes=["https://www.googleapis.com/auth/youtube.upload"])
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     aff = os.environ.get("AFFILIATE_LINE", "").replace("\\n", "\n").strip()  # repo variable AFFILIATE_<CH>, set by a local task
+    if "amazon." in aff and "Amazon Associate" not in aff:  # FTC/Amazon rule: affiliate links need the disclosure
+        aff += "\nAs an Amazon Associate I earn from qualifying purchases."
     if aff and aff not in meta["description"]:
         meta["description"] = aff + "\n\n" + meta["description"]
     body = {"snippet": {"title": meta["title"], "description": meta["description"], "categoryId": os.environ.get("YT_CATEGORY", "27"),
