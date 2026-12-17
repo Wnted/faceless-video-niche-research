@@ -9,6 +9,7 @@ concurrency: {group: state}
 env:
   CHANNEL: facts
   TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+  META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN_FACTS }}   # Reels to IG + FB, see docs/meta.md
 jobs:
   gate:   # only run once Pexels + this channel's YouTube login exist (saves scripts and Actions minutes)
     runs-on: ubuntu-latest
@@ -64,6 +65,14 @@ jobs:
           jq -r .tiktok_caption "$META" > out/tiktok_caption.txt
           gh release create "$TAG" out/*.mp4 out/tiktok_caption.txt --title "$(jq -r .title "$META")" --notes-file out/tiktok_caption.txt
           gh release list --limit 200 --json tagName -q '.[40:][].tagName' | xargs -r -n1 gh release delete -y --cleanup-tag
+      - name: Post Reel to Instagram + Facebook
+        if: env.META_PAGE_TOKEN != '' && vars.META_OFF != 'true'
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID_FACTS }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID_FACTS }}
+          META_AI_LABEL: ${{ vars.META_AI_LABEL || 'true' }}
+        run: python src/meta_reels.py post out/*.json facts
       - name: Save state
         run: |
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"

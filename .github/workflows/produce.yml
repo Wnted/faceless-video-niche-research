@@ -10,6 +10,7 @@ concurrency: {group: state}
 env:
   YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
   TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+  META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN_QUIZ }}   # Reels to IG + FB, see docs/meta.md
 jobs:
   make:
     if: vars.PAUSED != 'true'          # kill switch: set repo variable PAUSED=true
@@ -51,6 +52,14 @@ jobs:
           jq -r .tiktok_caption "$META" > out/tiktok_caption.txt
           gh release create "$TAG" out/*.mp4 out/tiktok_caption.txt --title "$(jq -r .title "$META")" --notes-file out/tiktok_caption.txt
           gh release list --limit 200 --json tagName -q '.[40:][].tagName' | xargs -r -n1 gh release delete -y --cleanup-tag
+      - name: Post Reel to Instagram + Facebook
+        if: env.META_PAGE_TOKEN != '' && vars.META_OFF != 'true'
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID_QUIZ }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID_QUIZ }}
+          META_AI_LABEL: ${{ vars.META_AI_LABEL || 'true' }}
+        run: python src/meta_reels.py post out/*.json quiz
       - name: Save state
         run: |
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
