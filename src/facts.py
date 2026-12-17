@@ -13,19 +13,20 @@ from PIL import Image, ImageDraw
 import render as R
 
 ROOT = Path(__file__).resolve().parent.parent
-QUEUE, DONE = ROOT / "scripts/facts/queue", ROOT / "scripts/facts/done"
+QUEUE = ROOT / "scripts/facts/queue"  # default channel queue (kept for check_scripts.py)
 STYLES = [((255, 230, 0), (0, 0, 0)), ((0, 255, 170), (0, 0, 0)), ((255, 90, 90), (0, 0, 0))]  # highlight, stroke
 
 
-def next_script():
-    files = sorted(QUEUE.glob("*.json"))
+def next_script(channel="facts"):
+    files = sorted((ROOT / "scripts" / channel / "queue").glob("*.json"))
     if not files:
-        raise SystemExit("facts queue empty - weekly Claude writer must refill scripts/facts/queue")
+        raise SystemExit(f"{channel} queue empty - weekly Claude writer must refill scripts/{channel}/queue")
     return files[0], json.loads(files[0].read_text())
 
 
 def mark_done(path):
-    DONE.mkdir(parents=True, exist_ok=True); shutil.move(str(path), DONE / path.name)
+    done = path.parent.parent / "done"
+    done.mkdir(parents=True, exist_ok=True); shutil.move(str(path), done / path.name)
 
 
 def pexels_clip(query, dur, tmp, used, rng):
@@ -73,7 +74,7 @@ def hook_png(text, path):
     R.center_text(d, lines, f, 500, 20, (255, 255, 255), stroke=10, stroke_fill=(0, 0, 0)); im.save(path)
 
 
-def build(script, voice, style_idx, out_path, tts, seed):
+def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15"):
     rng = random.Random(seed); style = STYLES[style_idx % len(STYLES)]
     tmp = tempfile.mkdtemp()
     segs = [{"text": script["hook"], "visual": script["lines"][0]["visual"], "kind": "hook"}]
@@ -103,7 +104,7 @@ def build(script, voice, style_idx, out_path, tts, seed):
             inputs += ["-loop", "1", "-t", f"{dur:.3f}", "-i", str(bg)]
         z = 1.0 + 0.0006 * rng.choice([1, -1])
         filters.append(f"[{k}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,"
-                       f"setsar=1,eq=brightness=-0.06:saturation=1.15,trim=duration={dur:.3f},setpts=PTS-STARTPTS[v{k}]")
+                       f"setsar=1,{grade},trim=duration={dur:.3f},setpts=PTS-STARTPTS[v{k}]")
     filters.append("".join(f"[v{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[base]")
     n_in = len(segs)
     def add_png(path, x, y, a, b):
@@ -112,8 +113,8 @@ def build(script, voice, style_idx, out_path, tts, seed):
     hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp); add_png(hp, 40, 330, 0, segs[0]["start"] + segs[0]["dur"])
     nfacts = len(script["lines"])
     for s in segs:
-        if s["kind"] == "fact":
-            bp = Path(tmp) / f"b{s['n']}.png"; badge_png(f"FACT {s['n']}/{nfacts}", bp, style[0])
+        if s["kind"] == "fact" and badge:
+            bp = Path(tmp) / f"b{s['n']}.png"; badge_png(f"{badge} {s['n']}/{nfacts}", bp, style[0])
             add_png(bp, 40, 260, s["start"], s["start"] + s["dur"])
         words = s["text"].split(); chunks = [words[i:i + 3] for i in range(0, len(words), 3)]
         speak = s["dur"] - 0.25; tot = sum(len(w) + 1 for w in words); t0 = s["start"]

@@ -7,3 +7,11 @@ Latest handoff: docs/handoff/2026-12-17-1311-faceless-video-longform.md (read it
 - Commit with git, push to main. State lives in state/; per-channel files are name_<channel>.json (quiz uses plain names).
 - Prompts for scheduled runs start with [automation] (the usage-budget mod pauses them when the weekly reserve is reached).
 - When this chat gets big (chat-handoff mod warns at 120k tokens), run /handoff.
+
+## Saving tokens (Jacob: 85% of weekly usage for earning money; more once profitable)
+- Goal = most money. Rank work by expected revenue: top niches (facts, motivation) > long-form RPM > polish.
+- Anything recurring is a Python script + GitHub Actions workflow, never a chat. Cloud tasks only for writing/judgment, on Sonnet, gated (they skip when the queue is full).
+- Don't read whole files to learn state: run `python src/check_scripts.py --channel <ch>` / read the handoff. Use grep/sed ranges, not full reads.
+- Verify renders with the push-triggered smoke tests (`smoke-test.yml`, `longform-quiz.yml` on push), not by re-reading code.
+- One chat at a time on this repo (two chats on 2026-12-17 built overlapping long-form features). Always `git pull --rebase` before pushing.
+- Quota: main Google project = quiz (2/day) + long-forms + research; 2nd project (_FACTS secrets) = facts 3/day + motivation 3/day. 1 upload = 1600 of 10k units/day.

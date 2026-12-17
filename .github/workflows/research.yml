@@ -1,6 +1,6 @@
 name: research
 on:
-  schedule: [{cron: "23 6 * * 1"}]   # Mondays
+  schedule: [{cron: "23 9 * * 1"}]   # Mondays
   workflow_dispatch:
 permissions: {contents: write}
 concurrency: {group: state}

@@ -39,7 +39,7 @@ def main():
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
-    if a.channel == "facts":
+    if a.channel in ("facts", "motivation"):
         return make_facts(a, seed, rng)
     made_p = learn.sp("made")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
@@ -85,22 +85,34 @@ def main():
 
 def make_facts(a, seed, rng):
     import facts
-    made_p = learn.sp("made", "facts")
+    ch = a.channel
+    made_p = learn.sp("made", ch)
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
-    path, sc = facts.next_script()
-    arms = learn.choose({"voice": ["am_michael", "bf_emma", "am_adam"], "style": ["0", "1", "2"]}, rng, "facts")
+    path, sc = facts.next_script(ch)
+    voices = ["am_adam", "bm_george", "am_michael"] if ch == "motivation" else ["am_michael", "bf_emma", "am_adam"]
+    arms = learn.choose({"voice": voices, "style": ["0", "1", "2"]}, rng, ch)
     arms["topic"] = sc.get("topic", "general")
     out = ROOT / a.out; out.mkdir(exist_ok=True)
-    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M"); mp4 = out / f"facts-{stamp}.mp4"
-    dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed)
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M"); mp4 = out / f"{ch}-{stamp}.mp4"
     t = sc["topic"].replace(" ", "")
-    title = f"{sc['title']} (Ep {ep}) #{t}facts #facts #shorts"[:100]
-    desc = f"{sc['title']}\n\nFollow for a new fact video every day.\n\n#facts #{t} #didyouknow #learnontiktok #shorts\nVideo clips: Pexels."
+    if ch == "motivation":  # dark cinematic grade, slower deep voice, no numbered badge
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(0.95), seed, badge=None,
+                          grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
+        title = f"{sc['title']} #{t} #motivation #stoicism #shorts"[:100]
+        desc = (f"{sc['title']}\n\nFollow for daily stoic wisdom and discipline.\n\n"
+                f"#motivation #{t} #stoicism #discipline #mindset #selfimprovement #shorts\nVideo clips: Pexels.")
+        cap = f"{sc['title']} #motivation #stoicism #mindset #fyp"
+        tags = ["motivation", "stoicism", sc["topic"], "discipline", "mindset", "self improvement", "shorts"]
+    else:
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed)
+        title = f"{sc['title']} (Ep {ep}) #{t}facts #facts #shorts"[:100]
+        desc = f"{sc['title']}\n\nFollow for a new fact video every day.\n\n#facts #{t} #didyouknow #learnontiktok #shorts\nVideo clips: Pexels."
+        cap = f"{sc['title']} 🤯 #facts #{t} #didyouknow #fyp"
+        tags = ["facts", sc["topic"], "did you know", "shorts"]
     meta = {"file": mp4.name, "title": title, "description": desc, "category": sc["topic"], "seed": seed, "arms": arms,
-            "duration": round(dur, 1), "tiktok_caption": f"{sc['title']} 🤯 #facts #{t} #didyouknow #fyp",
-            "tags": ["facts", sc["topic"], "did you know", "shorts"], "script": sc["id"]}
-    (out / f"facts-{stamp}.json").write_text(json.dumps(meta, indent=2))
+            "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, "script": sc["id"]}
+    (out / f"{ch}-{stamp}.json").write_text(json.dumps(meta, indent=2))
     made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1)); facts.mark_done(path)
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))

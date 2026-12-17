@@ -1,0 +1,27 @@
+name: youtube-auth
+# Connect a YouTube channel without Python: run once with empty code (get link), then again with the localhost address.
+on:
+  workflow_dispatch:
+    inputs:
+      channel: {description: 'Which channel: facts, motivation or quiz', required: true, default: 'facts', type: choice, options: [facts, motivation, quiz]}
+      code: {description: 'Leave EMPTY the first time. Second time: paste the http://localhost/... address', required: false, default: '', type: string}
+permissions: {contents: write}
+concurrency: {group: state}
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests cryptography
+      - env:   # quiz uses the main Google project; facts + motivation use the 2nd project (_FACTS secrets)
+          YT_CLIENT_ID: ${{ inputs.channel == 'quiz' && secrets.YT_CLIENT_ID || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ inputs.channel == 'quiz' && secrets.YT_CLIENT_SECRET || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
+          CODE: ${{ inputs.code }}
+        run: python src/yt_auth.py "${{ inputs.channel }}" "$CODE"
+      - if: inputs.code != ''
+        run: |
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add state; git commit -qm "youtube: connect ${{ inputs.channel }}" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

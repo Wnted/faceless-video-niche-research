@@ -5,6 +5,8 @@ from pathlib import Path
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
+sys.path.insert(0, str(Path(__file__).parent))
+import yt_auth
 
 ROOT = Path(__file__).resolve().parent.parent
 CH = os.environ.get("CHANNEL", "quiz")
@@ -13,7 +15,7 @@ VIDS = ROOT / "state" / ("videos.json" if CH == "quiz" else f"videos_{CH}.json")
 
 def main(meta_path):
     meta = json.loads(Path(meta_path).read_text())
-    creds = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], client_id=os.environ["YT_CLIENT_ID"],
+    creds = Credentials(None, refresh_token=os.environ.get("YT_REFRESH_TOKEN") or yt_auth.load(CH, os.environ["YT_CLIENT_SECRET"]), client_id=os.environ["YT_CLIENT_ID"],
                         client_secret=os.environ["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token",
                         scopes=["https://www.googleapis.com/auth/youtube.upload"])
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)

@@ -7,12 +7,23 @@ on:
 permissions: {contents: write}
 concurrency: {group: state}
 env:
-  YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_FACTS }}
   CHANNEL: facts
   TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
 jobs:
+  gate:   # only run once Pexels + this channel's YouTube login exist (saves scripts and Actions minutes)
+    runs-on: ubuntu-latest
+    outputs: {go: "${{ steps.g.outputs.go }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: state}
+      - id: g
+        env: {P: "${{ secrets.PEXELS_API_KEY }}", T: "${{ secrets.YT_REFRESH_TOKEN_FACTS }}"}
+        run: |
+          if [ -n "$P" ] && { [ -f state/yt_facts.enc ] || { [ "facts" = facts ] && [ -n "$T" ]; }; }; then echo go=true >> $GITHUB_OUTPUT
+          else echo "Not set up yet (needs PEXELS_API_KEY + youtube-auth for facts) - skipping"; echo go=false >> $GITHUB_OUTPUT; fi
   make:
-    if: vars.PAUSED != 'true' && vars.PAUSED_FACTS != 'true'          # kill switch: set repo variable PAUSED=true
+    needs: gate
+    if: needs.gate.outputs.go == 'true' && vars.PAUSED != 'true' && vars.PAUSED_FACTS != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -29,9 +40,9 @@ jobs:
       - run: pip install -q -r requirements.txt
       - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}"}
         run: python src/make_video.py --channel facts --out out
-      - name: Upload to YouTube
-        if: env.YT_REFRESH_TOKEN != ''
+      - name: Upload to YouTube   # 2nd Google project (_FACTS secrets) carries facts + motivation quota
         env:
+          YT_REFRESH_TOKEN: ${{ 'facts' == 'facts' && secrets.YT_REFRESH_TOKEN_FACTS || '' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
           YT_CATEGORY: '27'

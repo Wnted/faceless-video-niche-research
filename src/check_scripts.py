@@ -1,13 +1,16 @@
 """Validate fact scripts in scripts/facts/queue (used by the weekly Claude writer).
 
 python src/check_scripts.py          -> checks every queued script, prints queue size, exits 1 on errors
+python src/check_scripts.py --channel motivation -> same for scripts/motivation/queue
 python src/check_scripts.py --titles -> also prints all used titles (queue + done) to avoid repeats
 """
 import json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-QUEUE, DONE = ROOT / "scripts/facts/queue", ROOT / "scripts/facts/done"
+CH = sys.argv[sys.argv.index("--channel") + 1] if "--channel" in sys.argv else "facts"
+QUEUE, DONE = ROOT / "scripts" / CH / "queue", ROOT / "scripts" / CH / "done"
+LIMITS = {"facts": ((7, 12), (150, 230)), "motivation": ((5, 9), (60, 150))}[CH]  # (lines, words)
 
 
 def words(s):
@@ -26,16 +29,16 @@ def check(path):
     if s.get("id") and s["id"] != path.stem:
         errs.append(f"id {s['id']!r} != file name {path.stem!r}")
     lines = s.get("lines", [])
-    if not 7 <= len(lines) <= 12:
-        errs.append(f"{len(lines)} lines (want 7-12)")
+    if not LIMITS[0][0] <= len(lines) <= LIMITS[0][1]:
+        errs.append(f"{len(lines)} lines (want {LIMITS[0][0]}-{LIMITS[0][1]})")
     for i, l in enumerate(lines, 1):
         if not l.get("text") or not l.get("visual"):
             errs.append(f"line {i} needs text and visual")
     if len(s.get("hook_text", "")) > 40:
         errs.append("hook_text over 40 chars")
     n = words(s)
-    if not 150 <= n <= 230:
-        errs.append(f"{n} words (want 170-210)")
+    if not LIMITS[1][0] <= n <= LIMITS[1][1]:
+        errs.append(f"{n} words (want {LIMITS[1][0]}-{LIMITS[1][1]})")
     return errs
 
 
