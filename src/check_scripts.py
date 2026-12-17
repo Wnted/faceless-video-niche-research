@@ -11,6 +11,11 @@ ROOT = Path(__file__).resolve().parent.parent
 CH = sys.argv[sys.argv.index("--channel") + 1] if "--channel" in sys.argv else "facts"
 QUEUE, DONE = ROOT / "scripts" / CH / "queue", ROOT / "scripts" / CH / "done"
 LIMITS = {"facts": ((7, 12), (150, 230)), "motivation": ((5, 9), (60, 150))}[CH]  # (lines, words)
+# Motivation scripts must vary in structure (YouTube demonetizes samey template videos):
+# quote = one public-domain quote explained, list = "Marcus Aurelius on X" with 3 points, story = the author's life + lesson.
+# Quotes must use public-domain wording only (Long/Casaubon Marcus, Gummere Seneca letters, Stewart Seneca essays,
+# Long/Carter/Higginson Epictetus). Never Hays, Robin Campbell, Holiday or other modern translations.
+FORMATS = ("quote", "list", "story")
 
 
 def words(s):
@@ -34,6 +39,8 @@ def check(path):
     for i, l in enumerate(lines, 1):
         if not l.get("text") or not l.get("visual"):
             errs.append(f"line {i} needs text and visual")
+    if CH == "motivation" and s.get("format") not in FORMATS:
+        errs.append(f"format must be one of {FORMATS}")
     if len(s.get("hook_text", "")) > 40:
         errs.append("hook_text over 40 chars")
     n = words(s)
@@ -58,6 +65,20 @@ def main():
         e = check(f)
         if e:
             bad += 1; print(f"{f.name}: " + "; ".join(e))
+    if CH == "motivation":
+        fm = []
+        for f in files:
+            try:
+                fm.append(json.loads(f.read_text(encoding="utf-8")).get("format"))
+            except Exception:
+                fm.append(None)
+        run = 1
+        for i in range(1, len(fm)):
+            run = run + 1 if fm[i] == fm[i - 1] else 1
+            if run > 3:
+                bad += 1; print(f"{files[i].name}: 4+ {fm[i]!r} scripts in a row, mix formats")
+        if len(files) >= 6 and len(set(fm) & set(FORMATS)) < 3:
+            bad += 1; print("queue needs all 3 formats (quote, list, story)")
     ids = [int(f.stem) for f in files + sorted(DONE.glob("*.json")) if f.stem.isdigit()]
     print(f"queue: {len(files)} scripts, next free id: {max(ids, default=0) + 1:03d}, errors: {bad}")
     if "--titles" in sys.argv:
