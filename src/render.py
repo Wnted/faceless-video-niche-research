@@ -185,9 +185,13 @@ def write_wav(path, x):
 
 
 # ---------------- assemble ----------------
-def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
+def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_cls=None, cd=CD,
+          closing="How many did you get?"):
+    """scene_cls/cd/closing let other quiz formats (quiz_formats.py) reuse this loop-friendly timeline.
+    A question may carry "say" (spoken question) and "say_answer" (spoken reveal)."""
     rng = np.random.default_rng(seed)
-    sc = Scene(THEMES[theme % len(THEMES)], rng); sc.n = len(questions); sc.unit = "QUESTIONS"
+    sc = (scene_cls or Scene)(THEMES[theme % len(THEMES)], rng); sc.n = len(questions); sc.unit = "QUESTIONS"
+    ticks = max(3, round(cd))
     n = len(questions)
     segs, clips, t = [], [], 0.0  # segs: (start, dur, kind, data)
 
@@ -201,15 +205,15 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
     for i, q in enumerate(questions, 1):
         if i > 1: clips.append((t, whoosh()))
         lead = hd if i == 1 else 0.25
-        ql = say(q["q"], t + lead)
+        ql = say(q.get("say", q["q"]), t + lead)
         qd = ql + lead + 0.25
         segs.append((t, qd, "q", i)); t += qd
-        for s in range(3):
-            clips.append((t + s * CD / 3, tone([1500], 0.06, 60, 0.35)))
-        segs.append((t, CD, "count", i)); t += CD
+        for s in range(ticks):
+            clips.append((t + s * cd / ticks, tone([1500], 0.06, 60, 0.35)))
+        segs.append((t, cd, "count", i)); t += cd
         clips.append((t, tone([880, 1320, 1760], 0.7, 6, 0.3)))
         last = i == n
-        al = say(f"It's {q['answer']}." + (" How many did you get?" if last else ""), t + 0.2)
+        al = say(q.get("say_answer", f"It's {q['answer']}.") + (f" {closing}" if last and closing else ""), t + 0.2)
         rd = max(1.1, al + 0.3)
         segs.append((t, rd, "reveal", i)); t += rd
     total = t
@@ -225,7 +229,7 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
         if k not in cache:
             if len(cache) > 6: cache.clear()
             q = questions[i - 1] if i else None
-            ban = hook if (kind == "q" and i == 1) else "How many did you get?" if (kind == "reveal" and i == n) else None
+            ban = hook if (kind == "q" and i == 1) else closing if (kind == "reveal" and i == n) else None
             cache[k] = sc.question(i, n, q, kind == "reveal", ban)
         return cache[k]
 
@@ -240,7 +244,7 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
         st, du, kind, i = segs[si]
         if kind == "count":
             b = base("count", i); el = ft - st
-            img = sc.timer(b, max(0, 1 - el / CD), 3 - min(2, int(el / CD * 3)))
+            img = sc.timer(b, max(0, 1 - el / cd), ticks - min(ticks - 1, int(el / cd * ticks)))
         else:
             img = base(kind, i)
         if kind == "q" and i > 1 and ft - st < 0.25 and prev is not None:  # slide-in
