@@ -1,0 +1,16 @@
+name: clip-audit
+# Prints Pixabay hit count + top 3 tags for every clip search term in the facts queues.
+on: workflow_dispatch
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - env: {PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
+        run: python src/clip_audit.py | tee audit.tsv
+      - uses: actions/upload-artifact@v4
+        with: {name: clip-audit, path: audit.tsv, retention-days: 7}
