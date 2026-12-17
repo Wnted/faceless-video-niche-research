@@ -70,7 +70,7 @@ def main():
     title = f"{n} {hook} | Compilation #{ep}"[:100]
     desc = (f"{n} facts in {len(picked)} chapters. Which one surprised you most? Tell us in the comments.\n\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
-            + "\n\nNew long fact video every week, plus daily Shorts. Subscribe so you don't miss it.\n\n"
+            + "\n\nNew long fact videos every Wednesday and Saturday, plus daily Shorts. Subscribe so you don't miss it.\n\n"
             "#facts #funfacts #didyouknow #mindblowing #learn")
     arms = {"hook": hook, "voice": voice, "format": "longform_facts"}
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title, "description": desc, "category": "Facts",

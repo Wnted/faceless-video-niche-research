@@ -9,7 +9,7 @@ https://studio.youtube.com → Customization (choose this channel):
 - Publish.
 
 ## YouTube Facts channel → Mind Blown Facts
-Picture facts_profile.png, banner facts_banner.png. Handle: @MindBlownFacts → @MindBlownFactsDaily → @TheMindBlownFacts. Description: "Facts that sound fake but are true. New fact video every day and a long compilation every Wednesday. Subscribe and learn something new every day."
+Picture facts_profile.png, banner facts_banner.png. Handle: @MindBlownFacts → @MindBlownFactsDaily → @TheMindBlownFacts. Description: "Facts that sound fake but are true. New fact video every day and long videos every Wednesday and Saturday. Subscribe and learn something new every day."
 
 ## YouTube Motivation channel → Stoic Mindset
 Picture motivation_profile.png, banner motivation_banner.png. Handle: @StoicMindset → @StoicMindsetDaily → @TheStoicMindset. Description: "Daily Stoic wisdom from Marcus Aurelius, Seneca and Epictetus. Short lessons to build discipline, calm and a stronger mind. New video every day."

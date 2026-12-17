@@ -1,8 +1,8 @@
 name: longform-facts
 # Weekly 16:9 facts compilation (~10 min, chapters) on the Facts channel. Re-cuts posted facts scripts with landscape footage.
-# Wednesday 13:47 UTC replaces that day's 13:47 facts Short, so the 2nd Google project stays under its daily upload quota.
+# Wed + Sat 13:47 UTC replace those days' 13:47 facts Short, so the 2nd Google project stays under its daily upload quota.
 on:
-  schedule: [{cron: "47 13 * * 3"}]
+  schedule: [{cron: "47 13 * * 3,6"}]
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}

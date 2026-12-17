@@ -1,6 +1,6 @@
 name: produce-facts
 on:
-  schedule: [{cron: "47 13 * * 0,1,2,4,5,6"}, {cron: "17 19 * * *"}, {cron: "7 1 * * *"}]   # ~9am, 2pm, 8pm US Eastern
+  schedule: [{cron: "47 13 * * 0,1,2,4,5"}, {cron: "17 19 * * *"}, {cron: "7 1 * * *"}]   # ~9am, 2pm, 8pm US Eastern
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
