@@ -1,0 +1,29 @@
+{
+ "id": "051",
+ "topic": "objetos",
+ "title": "Por qué los lápices son hexagonales",
+ "hook": "Tu lápiz tiene seis lados por algo.",
+ "hook_text": "TU LÁPIZ TIENE 6 LADOS POR ALGO",
+ "lines": [
+  {
+   "text": "Un lápiz redondo rueda y se cae de la mesa con facilidad.",
+   "visual": "pencil rolling",
+   "visual2": "pencils desk"
+  },
+  {
+   "text": "Con seis lados se queda quieto, incluso en una mesa un poco inclinada.",
+   "visual": "hexagonal pencil",
+   "visual2": "school desk"
+  },
+  {
+   "text": "Además, encaja natural entre el pulgar, el índice y el dedo medio.",
+   "visual": "hand writing pencil",
+   "visual2": "writing notebook"
+  },
+  {
+   "text": "Por la misma razón también existen lápices triangulares. No ruedan y se agarran fácil.",
+   "visual": "triangular pencil",
+   "visual2": "colored pencils"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "044",
+ "topic": "lugares prohibidos",
+ "title": "La cueva que se cerró porque los visitantes la estaban destruyendo",
+ "hook": "Respirar arruinó esta cueva.",
+ "hook_text": "RESPIRAR ARRUINÓ ESTA CUEVA",
+ "lines": [
+  {
+   "text": "La cueva de Lascaux, en Francia, tiene pinturas de animales de unos 17 mil años.",
+   "visual": "cave paintings",
+   "visual2": "cave interior"
+  },
+  {
+   "text": "Después de abrirla al público, llegaban más de mil visitantes al día.",
+   "visual": "tourists crowd",
+   "visual2": "france countryside"
+  },
+  {
+   "text": "Su respiración y el calor cambiaron el aire de la cueva, y aparecieron algas y moho sobre las pinturas.",
+   "visual": "mold closeup",
+   "visual2": "dark cave"
+  },
+  {
+   "text": "En 1963 la cerraron. Hoy los turistas visitan una réplica exacta construida al lado.",
+   "visual": "museum",
+   "visual2": "cave art replica"
+  }
+ ]
+}

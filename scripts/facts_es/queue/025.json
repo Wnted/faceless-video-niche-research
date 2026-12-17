@@ -1,0 +1,29 @@
+{
+ "id": "025",
+ "topic": "cuerpo humano",
+ "title": "Tu cerebro gasta una quinta parte de tu energía",
+ "hook": "Tu cerebro es un devorador de energía.",
+ "hook_text": "TU CEREBRO DEVORA ENERGÍA",
+ "lines": [
+  {
+   "text": "Pesa más o menos el dos por ciento de tu cuerpo.",
+   "visual": "human brain model",
+   "visual2": "brain illustration"
+  },
+  {
+   "text": "Pero consume cerca del veinte por ciento de toda la energía que usas en reposo.",
+   "visual": "brain scan",
+   "visual2": "food plate"
+  },
+  {
+   "text": "Y lo hace todo el tiempo, incluso mientras duermes.",
+   "visual": "person sleeping",
+   "visual2": "night bedroom"
+  },
+  {
+   "text": "Casi toda esa energía se va en mantener a miles de millones de neuronas listas para enviar señales.",
+   "visual": "neurons animation",
+   "visual2": "neural network"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "036",
+ "topic": "espacio",
+ "title": "Una cucharadita de estrella de neutrones pesa mil millones de toneladas",
+ "hook": "Una cucharadita pesaría como una montaña.",
+ "hook_text": "UNA CUCHARADA = UNA MONTAÑA",
+ "lines": [
+  {
+   "text": "Una estrella de neutrones es lo que queda cuando explota una estrella gigante.",
+   "visual": "supernova",
+   "visual2": "star explosion"
+  },
+  {
+   "text": "Tiene más masa que el Sol, pero apretada en una esfera del tamaño de una ciudad.",
+   "visual": "city aerial",
+   "visual2": "sun"
+  },
+  {
+   "text": "Por eso una sola cucharadita de su materia pesaría unos mil millones de toneladas en la Tierra.",
+   "visual": "teaspoon",
+   "visual2": "mountain"
+  },
+  {
+   "text": "Y algunas giran cientos de veces por segundo.",
+   "visual": "spinning star",
+   "visual2": "galaxy"
+  }
+ ]
+}

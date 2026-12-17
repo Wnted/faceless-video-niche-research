@@ -1,0 +1,29 @@
+{
+ "id": "052",
+ "topic": "historia",
+ "title": "La guerra más corta de la historia",
+ "hook": "Esta guerra duró menos de una hora.",
+ "hook_text": "UNA GUERRA DE MENOS DE 1 HORA",
+ "lines": [
+  {
+   "text": "El 27 de agosto de 1896, el Reino Unido y Zanzíbar entraron en guerra.",
+   "visual": "historic warship",
+   "visual2": "zanzibar coast"
+  },
+  {
+   "text": "Los barcos británicos abrieron fuego contra el palacio del sultán.",
+   "visual": "old battleship",
+   "visual2": "palace"
+  },
+  {
+   "text": "Entre 38 y 45 minutos después, la bandera del palacio cayó y la guerra terminó.",
+   "visual": "flag",
+   "visual2": "clock"
+  },
+  {
+   "text": "Es la guerra más corta que se tiene registrada.",
+   "visual": "history book",
+   "visual2": "old map africa"
+  }
+ ]
+}
