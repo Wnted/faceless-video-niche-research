@@ -9,6 +9,7 @@ permissions: {contents: write}
 concurrency: {group: state}
 env:
   YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+  TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
 jobs:
   make:
     if: vars.PAUSED != 'true'          # kill switch: set repo variable PAUSED=true
@@ -34,6 +35,13 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
         run: python src/upload_youtube.py out/*.json
+      - name: Send to TikTok inbox (tap Post in the app)
+        if: env.TIKTOK_CLIENT_KEY != '' && hashFiles('state/tiktok_main.enc') != ''
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
+        run: python src/tiktok.py post out/*.json main
       - name: Publish release (download on phone -> post to TikTok)
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
