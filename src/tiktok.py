@@ -64,7 +64,7 @@ def post(meta_path, acct="main"):
     h = {"Authorization": f"Bearer {at}", "Content-Type": "application/json; charset=UTF-8"}
     src = {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1}
     if os.environ.get("TIKTOK_MODE", "inbox") == "direct":
-        body = {"post_info": {"title": meta["tiktok_caption"][:2200], "privacy_level": "PUBLIC_TO_EVERYONE",
+        body = {"post_info": {"title": meta["tiktok_caption"][:2200], "privacy_level": os.environ.get("TIKTOK_PRIVACY") or "PUBLIC_TO_EVERYONE",
                               "disable_comment": False, "disable_duet": False, "disable_stitch": False,
                               "is_aigc": True}, "source_info": src}
         url = API + "post/publish/video/init/"
