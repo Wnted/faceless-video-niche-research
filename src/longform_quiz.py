@@ -1,0 +1,270 @@
+"""Native weekly long-form 16:9 trivia quiz: 50 questions in 5 category rounds (~10-12 min).
+
+Long-form pays far more per view than Shorts ($2-10/1k vs $0.03-0.07) and >8 min allows mid-roll ads.
+Usage: python src/longform_quiz.py [--out out] [--seed N] [--per-round 10] [--rounds 5]
+Writes out/long-<stamp>.mp4, .jpg (thumbnail) and .json (metadata for upload_youtube.py).
+"""
+import argparse, datetime as dt, json, random, subprocess, sys
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).parent))
+import questions as Q
+import render as R
+from render import font, wrap, center_text, tone, whoosh, pad, write_wav, THEMES, DIFF_COL, GREEN, SR
+
+ROOT = Path(__file__).resolve().parent.parent
+W, H, FPS = 1920, 1080, 24
+CD = 5.0  # countdown seconds (long-form viewers play along)
+VOICES = ["am_michael", "af_heart", "am_adam", "bm_george"]
+HOOKS = ["How Smart Are You?", "Only Geniuses Score 40+", "Can You Beat the Average Score?",
+         "Test Your Brain", "Are You Smarter Than Average?"]
+ROUND_POOL = ["Geography", "Science", "History", "Animals", "Movies", "Music", "Sports"]
+TIERS = [("0-19", "Keep practicing"), ("20-29", "Not bad"), ("30-39", "Smart"),
+         ("40-46", "Genius"), ("47-50", "Trivia legend")]
+
+
+def gradient(top, bottom, rng, w=W, h=H):
+    y = np.linspace(0, 1, h)[:, None, None]
+    arr = (np.array(top) * (1 - y) + np.array(bottom) * y).repeat(w, 1).astype(np.float32)
+    img = Image.fromarray(arr.clip(0, 255).astype(np.uint8))
+    glow = Image.new("L", (w, h), 0); g = ImageDraw.Draw(glow)
+    for _ in range(6):
+        x, yy, r = rng.integers(0, w), rng.integers(0, h), rng.integers(180, 420)
+        g.ellipse((x - r, yy - r, x + r, yy + r), fill=int(rng.integers(25, 55)))
+    glow = glow.filter(ImageFilter.GaussianBlur(100))
+    return Image.composite(Image.new("RGB", (w, h), (255, 255, 255)), img, glow)
+
+
+def pill(d, cx, cy, text, f, fill, txt, padx=36, h=84):
+    tw = d.textlength(text, font=f)
+    d.rounded_rectangle((cx - tw / 2 - padx, cy - h / 2, cx + tw / 2 + padx, cy + h / 2), h // 2, fill=fill)
+    d.text((cx, cy), text, font=f, fill=txt, anchor="mm")
+
+
+class Scene:
+    def __init__(self, theme, rng, n, rounds):
+        self.t, self.n, self.rounds = theme, n, rounds
+        self.bg = gradient(theme[0], theme[1], rng)
+
+    def _im(self):
+        im = self.bg.copy(); return im, ImageDraw.Draw(im)
+
+    def intro(self, hook):
+        im, d = self._im()
+        center_text(d, [f"{self.n} QUESTION", "TRIVIA QUIZ"], font("Black", 150), W // 2, 170, (255, 255, 255),
+                    gap=1.05, stroke=8, stroke_fill=(0, 0, 0))
+        pill(d, W // 2, 600, hook.upper(), font("Black", 70), self.t[3], self.t[4], 50, 120)
+        d.text((W // 2, 740), f"{len(self.rounds)} ROUNDS  •  EASY → HARD  •  {int(CD)} SECONDS EACH",
+               font=font("Bold", 52), fill=(255, 255, 255), anchor="mm")
+        d.text((W // 2, 830), "Grab a pen and keep score!", font=font("Bold", 52), fill=(255, 255, 255), anchor="mm")
+        return im
+
+    def round_card(self, r, name, first, last):
+        im, d = self._im()
+        d.text((W // 2, 300), f"ROUND {r}", font=font("Black", 110), fill=(255, 255, 255), anchor="mm",
+               stroke_width=6, stroke_fill=(0, 0, 0))
+        pill(d, W // 2, 500, name.upper(), font("Black", 120), self.t[3], self.t[4], 70, 190)
+        d.text((W // 2, 700), f"Questions {first}-{last}", font=font("Bold", 58), fill=(255, 255, 255), anchor="mm")
+        return im
+
+    def outro(self):
+        im, d = self._im()
+        d.text((W // 2, 130), "HOW MANY DID YOU GET?", font=font("Black", 104), fill=(255, 255, 255), anchor="mm",
+               stroke_width=6, stroke_fill=(0, 0, 0))
+        for k, (rng_, label) in enumerate(TIERS):
+            y = 260 + k * 112
+            d.rounded_rectangle((520, y, 1400, y + 92), 46, fill=(255, 255, 255))
+            d.text((560, y + 46), rng_, font=font("Black", 54), fill=self.t[4], anchor="lm")
+            d.text((1360, y + 46), label, font=font("Bold", 50), fill=self.t[4], anchor="rm")
+        pill(d, W // 2, 900, "Comment your score!", font("Black", 66), self.t[3], self.t[4], 50, 120)
+        d.text((W // 2, 1010), "Subscribe for a new quiz every week", font=font("Bold", 50), fill=(255, 255, 255), anchor="mm")
+        return im
+
+    def question(self, i, q, rname, reveal=False):
+        th = self.t; im, d = self._im()
+        pill(d, 300, 80, f"QUESTION {i} / {self.n}", font("Black", 50), (255, 255, 255), th[4])
+        pill(d, W // 2 + 120, 80, rname.upper(), font("Black", 46), th[3], th[4])
+        pill(d, W - 240, 80, q["difficulty"].upper(), font("Black", 46), DIFF_COL[q["difficulty"]], (255, 255, 255))
+        d.rounded_rectangle((60, 146, W - 60, 158), 6, fill=(70, 70, 95))
+        d.rounded_rectangle((60, 146, 60 + int((W - 120) * i / self.n), 158), 6, fill=th[3])
+        f, lines = wrap(d, q["q"], "Black", 68, 1560, 3, min_size=40)
+        ch = int(len(lines) * f.size * 1.2 + 90)
+        d.rounded_rectangle((120, 195, W - 120, 195 + ch), 44, fill=th[2])
+        center_text(d, lines, f, W // 2, 240, th[4], gap=1.2)
+        y0 = 195 + ch + 40
+        for k, opt in enumerate(q["options"]):
+            x, y = (120 if k % 2 == 0 else 980), y0 + (k // 2) * 150
+            correct = opt == q["answer"]
+            fill, txt, badge = th[5], th[4], th[3]
+            if reveal:
+                fill, txt, badge = (GREEN, (255, 255, 255), (255, 255, 255)) if correct else ((70, 70, 85), (170, 170, 180), R.RED_DIM)
+            d.rounded_rectangle((x, y, x + 820, y + 125), 40, fill=fill)
+            d.ellipse((x + 22, y + 20, x + 107, y + 105), fill=badge)
+            d.text((x + 64, y + 62), "ABCD"[k], font=font("Black", 50), fill=GREEN if (reveal and correct) else th[4], anchor="mm")
+            fo, ol = wrap(d, opt, "Bold", 54, 640, 1, min_size=30)
+            d.text((x + 135, y + 62), ol[0], font=fo, fill=txt, anchor="lm")
+            if reveal and correct:
+                d.line([(x + 745, y + 64), (x + 765, y + 84), (x + 792, y + 42)], fill=(255, 255, 255), width=10, joint="curve")
+        self.timer_y = min(y0 + 300 + 40, H - 110)
+        return im
+
+    def timer(self, base, frac, secs_left):
+        im = base.copy(); d = ImageDraw.Draw(im); y = self.timer_y
+        d.rounded_rectangle((300, y + 30, 1520, y + 64), 17, fill=(60, 60, 80))
+        if frac > 0:
+            col = self.t[3] if frac > 0.34 else (239, 68, 68)
+            d.rounded_rectangle((300, y + 30, 300 + max(34, int(1220 * frac)), y + 64), 17, fill=col)
+        d.ellipse((1570, y - 8, 1670, y + 92), fill=(255, 255, 255))
+        d.text((1620, y + 42), str(secs_left), font=font("Black", 64), fill=self.t[4], anchor="mm")
+        return im
+
+
+def thumbnail(path, hook, n, theme, rng):
+    w, h = 1280, 720
+    im = gradient(theme[0], theme[1], rng, w, h); d = ImageDraw.Draw(im)
+    d.text((60, 70), f"{n} QUESTIONS", font=font("Black", 150), fill=(255, 255, 255), stroke_width=9, stroke_fill=(0, 0, 0))
+    f, lines = wrap(d, hook.upper(), "Black", 96, 820, 3, min_size=60)
+    y = 300
+    for ln in lines:
+        tw = d.textlength(ln, font=f)
+        d.rounded_rectangle((50, y - 10, 50 + tw + 40, y + f.size + 20), 24, fill=theme[3])
+        d.text((70, y), ln, font=f, fill=theme[4]); y += f.size + 46
+    d.ellipse((930, 280, 1220, 570), fill=(255, 255, 255))
+    d.text((1075, 425), "?", font=font("Black", 240), fill=theme[0], anchor="mm")
+    im.save(path, quality=92)
+
+
+def build(rounds, hook, voice, out_path, tts, seed, theme_i):
+    """rounds: [(category_name, [questions])]. Returns (duration, chapters[(sec, label)])."""
+    rng = np.random.default_rng(seed)
+    qs = [(name, q) for name, qq in rounds for q in qq]
+    n = len(qs)
+    sc = Scene(THEMES[theme_i % len(THEMES)], rng, n, [r[0] for r in rounds])
+    segs, clips, chapters, t = [], [], [], 0.0
+
+    def say(text, at):
+        a = tts(text, voice); clips.append((at, a)); return len(a) / SR
+
+    d = say(f"Welcome to the {n} question trivia quiz! {hook} There are {len(rounds)} rounds, and each one gets harder. "
+            "Grab a pen, keep score, and tell me your total in the comments.", 0.3)
+    segs.append((0, d + 0.8, "intro", None)); t = d + 0.8
+    chapters.append((0, "Intro"))
+    qi = 0
+    for r, (name, qq) in enumerate(rounds, 1):
+        chapters.append((t, f"Round {r}: {name}"))
+        clips.append((t, whoosh(0.4)))
+        d = say(f"Round {r}. {name}.", t + 0.4)
+        segs.append((t, max(3.0, d + 1.2), "round", (r, name, qi + 1, qi + len(qq)))); t += max(3.0, d + 1.2)
+        for q in qq:
+            qi += 1
+            clips.append((t, whoosh()))
+            ql = say(f"Question {qi}. {q['q']}", t + 0.3)
+            qd = ql + 0.6
+            segs.append((t, qd, "q", qi)); t += qd
+            for s in range(int(CD)):
+                clips.append((t + s, tone([1500], 0.06, 60, 0.3)))
+            segs.append((t, CD, "count", qi)); t += CD
+            clips.append((t, tone([880, 1320, 1760], 0.7, 6, 0.3)))
+            al = say(f"The answer is {q['answer']}.", t + 0.25)
+            rd = max(2.0, al + 0.7)
+            segs.append((t, rd, "reveal", qi)); t += rd
+    chapters.append((t, "Final score"))
+    od = say("That's the end of the quiz! How many did you get? Comment your score below, "
+             "and subscribe for a new quiz every week.", t + 0.3)
+    segs.append((t, od + 1.5, "outro", None)); t += od + 1.5
+    total = t
+
+    audio = pad(total + 1, rng)
+    for at, a in clips:
+        s = int(at * SR); e = min(len(audio), s + len(a)); audio[s:e] += a[: e - s]
+    wav = Path(out_path).with_suffix(".wav"); write_wav(wav, audio[: int(total * SR)] * 0.9)
+
+    cache = {}
+    def base(kind, data):
+        k = (kind, data if not isinstance(data, tuple) else data[0])
+        if k not in cache:
+            if len(cache) > 6: cache.clear()
+            if kind == "intro": im = sc.intro(hook)
+            elif kind == "outro": im = sc.outro()
+            elif kind == "round": im = sc.round_card(*data)
+            else:
+                name, q = qs[data - 1]
+                im = sc.question(data, q, name, reveal=(kind == "reveal"))
+            cache[k] = (im, im.tobytes())
+        return cache[k]
+
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+           "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    prev, si, fade = None, 0, 0.2
+    for fi in range(int(total * FPS)):
+        ft = fi / FPS
+        while si + 1 < len(segs) and ft >= segs[si + 1][0]: si += 1
+        st, du, kind, data = segs[si]
+        if kind == "count":
+            img, _ = base("q", data); el = ft - st
+            p.stdin.write(sc.timer(img, max(0, 1 - el / CD), int(CD) - min(int(CD) - 1, int(el))).tobytes())
+            continue
+        img, raw = base(kind, data)
+        if kind != "reveal" and ft - st < fade and prev is not None:
+            p.stdin.write(Image.blend(prev, img, (ft - st) / fade).tobytes())
+        else:
+            p.stdin.write(raw)
+            if ft - st >= fade or prev is None: prev = img
+    p.stdin.close(); p.wait(); wav.unlink()
+    if p.returncode: raise RuntimeError("ffmpeg failed")
+    return total, chapters
+
+
+def ts(sec):
+    sec = int(sec); return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}" if sec >= 3600 else f"{sec // 60}:{sec % 60:02d}"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="out"); ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--rounds", type=int, default=5); ap.add_argument("--per-round", type=int, default=10)
+    a = ap.parse_args()
+    import learn
+    from make_video import tts_factory
+    seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
+    rng = random.Random(seed)
+    made_p = learn.sp("made", "quiz_native")
+    made = json.loads(made_p.read_text()) if made_p.exists() else []
+    ep = len(made) + 1
+    ids = {v: k for k, v in Q.CATEGORIES.items()}
+    names = ["General Knowledge"] + rng.sample(ROUND_POOL, a.rounds - 1)
+    k = a.per_round
+    plan = [("easy", round(k * 0.4)), ("medium", round(k * 0.4)), ("hard", k - 2 * round(k * 0.4))]
+    rounds = [(nm, Q.pick(ids[nm], k, rng, plan)) for nm in names]
+    hook, voice, theme = rng.choice(HOOKS), rng.choice(VOICES), rng.randrange(len(THEMES))
+    out = ROOT / a.out; out.mkdir(exist_ok=True)
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
+    mp4, jpg = out / f"longquiz-{stamp}.mp4", out / f"longquiz-{stamp}.jpg"
+    n = sum(len(q) for _, q in rounds)
+    dur, chapters = build(rounds, hook, voice, mp4, tts_factory(1.1), seed, theme)
+    thumbnail(jpg, hook, n, THEMES[theme % len(THEMES)], np.random.default_rng(seed))
+    title = f"{n} Trivia Questions - {hook} | General Knowledge Quiz #{ep}"[:100]
+    desc = (f"{n} trivia questions in {len(rounds)} rounds: {', '.join(names)}. Each question gets "
+            f"{int(CD)} seconds. Keep score and comment your total!\n\n"
+            + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
+            + "\n\nNew quiz every week. Subscribe so you don't miss it.\n\n"
+            "#quiz #trivia #generalknowledge #triviaquiz #brainteaser\n\n"
+            "Questions from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.")
+    arms = {"hook": hook, "voice": voice, "theme": str(theme), "format": "longform_native"}
+    meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title, "description": desc, "category": "Trivia",
+            "seed": seed, "arms": arms, "duration": round(dur, 1), "rounds": names,
+            "tags": ["trivia quiz", "general knowledge quiz", f"{n} trivia questions", "quiz", "trivia",
+                     "pub quiz", "brain test", "quiz with answers"] + [f"{nm.lower()} quiz" for nm in names[1:]],
+            "tiktok_caption": f"{hook} #quiz #trivia #fyp"}
+    (out / f"longquiz-{stamp}.json").write_text(json.dumps(meta, indent=2))
+    made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    made_p.write_text(json.dumps(made, indent=1))
+    print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
+
+
+if __name__ == "__main__":
+    main()

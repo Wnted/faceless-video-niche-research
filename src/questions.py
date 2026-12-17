@@ -73,10 +73,10 @@ def _fallback(cat_name: str) -> list:
     return out
 
 
-def pick(cat_id: int, n: int = 8, rng=random) -> list:
+def pick(cat_id: int, n: int = 8, rng=random, plan=None) -> list:
     """Return n unused questions ordered easy -> hard."""
     used, name = load_used(), CATEGORIES[cat_id]
-    plan = [("easy", 3), ("medium", 3), ("hard", 2)]
+    plan = plan or [("easy", 3), ("medium", 3), ("hard", 2)]
     chosen = []
     try:
         for i, (diff, k) in enumerate(plan):
