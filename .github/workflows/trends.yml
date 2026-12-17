@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push: {branches: [trend-feed], paths: [src/trends.py, .github/workflows/trends.yml]}   # TEMP test trigger
 permissions: {contents: write}
-concurrency: {group: state}
+concurrency: {group: "${{ github.ref_name == 'main' && 'state' || github.run_id }}"}   # dry branch runs don't lock state
 jobs:
   trends:
     runs-on: ubuntu-latest
