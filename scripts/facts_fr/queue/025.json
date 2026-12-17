@@ -1,0 +1,30 @@
+{
+ "id": "025",
+ "topic": "histoire",
+ "title": "Il y a des millions de squelettes sous Paris",
+ "hook": "Sous les rues de Paris, il y a des millions de squelettes.",
+ "hook_text": "DES MILLIONS DE MORTS SOUS PARIS",
+ "lines": [
+  {
+   "text": "À la fin du dix-huitième siècle, les cimetières de la ville débordent et deviennent dangereux pour la santé.",
+   "visual": "old cemetery",
+   "visual2": "paris old street"
+  },
+  {
+   "text": "Alors on déplace les ossements la nuit, dans d'anciennes carrières souterraines.",
+   "visual": "tunnel",
+   "visual2": "underground tunnel"
+  },
+  {
+   "text": "Les catacombes abritent les restes de plusieurs millions de Parisiens. On parle souvent de six millions.",
+   "visual": "skulls bones",
+   "visual2": "catacombs"
+  },
+  {
+   "text": "Les crânes et les os y sont empilés en murs décoratifs, à vingt mètres sous terre.",
+   "visual": "skull",
+   "visual2": "candle dark"
+  }
+ ],
+ "source": "https://www.catacombes.paris.fr/"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "017",
+ "topic": "corps",
+ "title": "Tes ongles de mains poussent deux fois plus vite",
+ "hook": "Tes ongles de mains poussent deux fois plus vite que ceux des pieds.",
+ "hook_text": "2 FOIS PLUS VITE",
+ "lines": [
+  {
+   "text": "Un ongle de main pousse d'environ trois millimètres et demi par mois.",
+   "visual": "fingernails",
+   "visual2": "hands closeup"
+  },
+  {
+   "text": "Un ongle de pied, à peine plus d'un millimètre et demi.",
+   "visual": "feet",
+   "visual2": "toenails"
+  },
+  {
+   "text": "Si tu perds un ongle de main, il lui faut environ six mois pour repousser entièrement.",
+   "visual": "nail clipper",
+   "visual2": "manicure"
+  },
+  {
+   "text": "Pour un ongle de pied, ça peut prendre jusqu'à un an et demi.",
+   "visual": "walking barefoot",
+   "visual2": "feet sand"
+  }
+ ],
+ "source": "https://www.health.harvard.edu/staying-healthy/nails-whats-normal-whats-not"
+}

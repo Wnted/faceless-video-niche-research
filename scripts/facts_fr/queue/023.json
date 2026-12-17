@@ -1,0 +1,30 @@
+{
+ "id": "023",
+ "topic": "espace",
+ "title": "La lumière du Soleil a 8 minutes de retard",
+ "hook": "Le Soleil que tu vois, c'est le Soleil d'il y a huit minutes.",
+ "hook_text": "TU VOIS LE PASSÉ",
+ "lines": [
+  {
+   "text": "Sa lumière met environ huit minutes et vingt secondes pour parcourir les cent cinquante millions de kilomètres jusqu'à nous.",
+   "visual": "sun",
+   "visual2": "sunlight rays"
+  },
+  {
+   "text": "Si le Soleil s'éteignait d'un coup, tu ne le saurais qu'après ce délai.",
+   "visual": "sunrise",
+   "visual2": "sun clouds"
+  },
+  {
+   "text": "Pour les étoiles, c'est encore plus fou. Leur lumière voyage parfois pendant des milliers d'années.",
+   "visual": "starry night",
+   "visual2": "milky way"
+  },
+  {
+   "text": "Quand tu regardes le ciel la nuit, tu regardes en fait le passé.",
+   "visual": "night sky",
+   "visual2": "telescope"
+  }
+ ],
+ "source": "https://science.nasa.gov/sun/facts/"
+}

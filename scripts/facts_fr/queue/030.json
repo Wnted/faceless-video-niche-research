@@ -1,0 +1,30 @@
+{
+ "id": "030",
+ "topic": "corps",
+ "title": "Ton ADN déroulé mesure deux mètres par cellule",
+ "hook": "Dans chaque cellule de ton corps, il y a deux mètres d'ADN.",
+ "hook_text": "2 MÈTRES D'ADN PAR CELLULE",
+ "lines": [
+  {
+   "text": "Si tu dépliais l'ADN d'une seule de tes cellules, il mesurerait environ deux mètres.",
+   "visual": "dna",
+   "visual2": "dna helix"
+  },
+  {
+   "text": "Et pourtant, il tient dans un noyau bien plus petit qu'un grain de poussière.",
+   "visual": "cell microscope",
+   "visual2": "microscope"
+  },
+  {
+   "text": "Il est enroulé autour de protéines comme du fil sur des bobines, puis replié encore et encore.",
+   "visual": "thread spool",
+   "visual2": "cells"
+  },
+  {
+   "text": "Ton corps contient des dizaines de milliers de milliards de cellules.",
+   "visual": "human body",
+   "visual2": "laboratory science"
+  }
+ ],
+ "source": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet"
+}

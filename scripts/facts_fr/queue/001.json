@@ -1,0 +1,30 @@
+{
+ "id": "001",
+ "topic": "histoire",
+ "title": "La Joconde est célèbre grâce à un voleur",
+ "hook": "La Joconde est devenue célèbre grâce à un vol.",
+ "hook_text": "LA JOCONDE A ÉTÉ VOLÉE",
+ "lines": [
+  {
+   "text": "Le 21 août 1911, un employé italien du Louvre, Vincenzo Peruggia, la cache sous sa blouse et sort tranquillement du musée.",
+   "visual": "mona lisa painting",
+   "visual2": "louvre museum"
+  },
+  {
+   "text": "Le tableau disparaît pendant plus de deux ans. Les journaux du monde entier publient sa photo.",
+   "visual": "old newspaper",
+   "visual2": "vintage paris street"
+  },
+  {
+   "text": "Des foules viennent au Louvre juste pour regarder le mur vide.",
+   "visual": "museum crowd",
+   "visual2": "empty wall museum"
+  },
+  {
+   "text": "Il est retrouvé à Florence en décembre 1913. Et depuis, c'est le tableau le plus connu de la planète.",
+   "visual": "florence italy",
+   "visual2": "mona lisa crowd"
+  }
+ ],
+ "source": "https://fr.wikipedia.org/wiki/Vol_de_La_Joconde"
+}

@@ -23,6 +23,7 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 - [ ] Quiz long-form in Spanish.
 
 ## Done
+- [x] 2026-12-17 French facts channel pipeline (facts-fr, `facts_fr`, voice ff_siwis): 30 fact-checked scripts (source per script), produce-facts-fr.yml gated on state/yt_facts_fr.enc, secrets YT_CLIENT_ID_FR/SECRET_FR fall back to _ES. Waiting on channel + youtube-auth (channel facts_fr)
 - [x] 2026-12-17 Facts 30-45 s, quiz loop, PD stoic (facts-short, quiz-loop, stoic-pd)
 - [x] 2026-12-17 100 fact-checked facts scripts (ids 101-200)
 - [x] 2026-12-17 Spanish facts channel pipeline (facts-es), waiting on channel + youtube-auth

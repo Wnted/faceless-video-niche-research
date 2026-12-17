@@ -1,0 +1,30 @@
+{
+ "id": "018",
+ "topic": "histoire",
+ "title": "La Belgique a battu un record sans gouvernement",
+ "hook": "La Belgique a vécu cinq cent quarante et un jours sans nouveau gouvernement.",
+ "hook_text": "541 JOURS SANS GOUVERNEMENT",
+ "lines": [
+  {
+   "text": "Après les élections de juin 2010, les partis flamands et francophones n'arrivent pas à se mettre d'accord.",
+   "visual": "brussels",
+   "visual2": "belgium flag"
+  },
+  {
+   "text": "Les négociations durent des mois. Le gouvernement sortant gère seulement les affaires courantes.",
+   "visual": "meeting table",
+   "visual2": "parliament"
+  },
+  {
+   "text": "Le pays continue pourtant de tourner. Les trains roulent, les écoles ouvrent, l'économie tient.",
+   "visual": "train station",
+   "visual2": "brussels street"
+  },
+  {
+   "text": "Il faut attendre décembre 2011 pour qu'Elio Di Rupo devienne Premier ministre. Un record mondial à l'époque.",
+   "visual": "brussels grand place",
+   "visual2": "european flags"
+  }
+ ],
+ "source": "https://fr.wikipedia.org/wiki/Crise_politique_belge_de_2010-2011"
+}
