@@ -1,0 +1,29 @@
+{
+ "id": "028",
+ "topic": "espaço",
+ "title": "Saturno flutuaria na água",
+ "hook": "Saturno flutuaria numa banheira.",
+ "hook_text": "SATURNO FLUTUARIA",
+ "lines": [
+  {
+   "text": "Ele é o único planeta do sistema solar menos denso que a água.",
+   "visual": "saturn",
+   "visual2": "saturn rings"
+  },
+  {
+   "text": "É quase todo feito de hidrogênio e hélio, os gases mais leves que existem.",
+   "visual": "gas planet",
+   "visual2": "planet clouds"
+  },
+  {
+   "text": "Claro, precisaria de uma banheira maior que o próprio planeta.",
+   "visual": "bathtub",
+   "visual2": "water floating"
+  },
+  {
+   "text": "E mesmo sendo gigante, um dia lá dura só umas 10 horas e meia.",
+   "visual": "planet rotating",
+   "visual2": "space stars"
+  }
+ ]
+}

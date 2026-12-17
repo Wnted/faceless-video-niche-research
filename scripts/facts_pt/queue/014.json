@@ -1,0 +1,29 @@
+{
+ "id": "014",
+ "topic": "animais",
+ "title": "Existem 2,5 milhões de formigas pra cada pessoa",
+ "hook": "Tem umas 20 quatrilhões de formigas na Terra.",
+ "hook_text": "20 QUATRILHÕES DE FORMIGAS",
+ "lines": [
+  {
+   "text": "Essa é a estimativa de um estudo de 2022, que juntou dados de quase 500 pesquisas.",
+   "visual": "ants",
+   "visual2": "ant colony"
+  },
+  {
+   "text": "Dá uns 2,5 milhões de formigas pra cada ser humano vivo.",
+   "visual": "crowd people",
+   "visual2": "ants walking"
+  },
+  {
+   "text": "Somadas, elas pesam mais que todas as aves e mamíferos selvagens juntos.",
+   "visual": "birds flock",
+   "visual2": "wild animals"
+  },
+  {
+   "text": "E os próprios autores dizem que o número provavelmente é maior.",
+   "visual": "ant closeup",
+   "visual2": "ant macro"
+  }
+ ]
+}

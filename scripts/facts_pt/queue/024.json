@@ -1,0 +1,29 @@
+{
+ "id": "024",
+ "topic": "geografia",
+ "title": "A França faz fronteira com o Brasil",
+ "hook": "A França faz fronteira com o Brasil.",
+ "hook_text": "A FRANÇA É VIZINHA DO BRASIL",
+ "lines": [
+  {
+   "text": "É por causa da Guiana Francesa, que fica colada no Amapá e faz parte da França.",
+   "visual": "french guiana",
+   "visual2": "jungle river"
+  },
+  {
+   "text": "Essa fronteira tem uns 730 quilômetros. É a maior fronteira terrestre que a França tem.",
+   "visual": "river border",
+   "visual2": "amazon rainforest aerial"
+  },
+  {
+   "text": "E como ela tem territórios espalhados pelo mundo, a França usa 12 fusos horários.",
+   "visual": "world map",
+   "visual2": "clock time"
+  },
+  {
+   "text": "Nenhum outro país tem tantos, nem a Rússia, nem os Estados Unidos.",
+   "visual": "paris eiffel tower",
+   "visual2": "globe"
+  }
+ ]
+}

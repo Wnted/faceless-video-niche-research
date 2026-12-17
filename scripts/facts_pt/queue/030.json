@@ -1,0 +1,29 @@
+{
+ "id": "030",
+ "topic": "espaço",
+ "title": "A Lua está fugindo da Terra",
+ "hook": "A Lua está se afastando da Terra.",
+ "hook_text": "A LUA ESTÁ FUGINDO",
+ "lines": [
+  {
+   "text": "São uns 3,8 centímetros por ano, mais ou menos o quanto sua unha cresce.",
+   "visual": "moon",
+   "visual2": "full moon"
+  },
+  {
+   "text": "Dá pra medir isso por causa de espelhos que os astronautas da Apollo deixaram lá.",
+   "visual": "astronaut moon",
+   "visual2": "laser beam"
+  },
+  {
+   "text": "Cientistas disparam lasers da Terra e calculam o tempo que a luz leva pra voltar.",
+   "visual": "observatory",
+   "visual2": "telescope night"
+  },
+  {
+   "text": "Enquanto isso, os dias aqui ficam um pouquinho mais longos, coisa de milissegundos por século.",
+   "visual": "earth from space",
+   "visual2": "sunset"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "022",
+ "topic": "animais",
+ "title": "O flamingo não nasce rosa",
+ "hook": "O flamingo nasce cinza.",
+ "hook_text": "O FLAMINGO NASCE CINZA",
+ "lines": [
+  {
+   "text": "O rosa vem da comida. Ele come algas e pequenos crustáceos cheios de pigmentos chamados carotenoides.",
+   "visual": "flamingo",
+   "visual2": "flamingo chick"
+  },
+  {
+   "text": "Esses pigmentos vão se acumulando nas penas com o tempo.",
+   "visual": "flamingo feathers",
+   "visual2": "shrimp"
+  },
+  {
+   "text": "Se a alimentação muda e esses pigmentos faltam, a cor vai desbotando aos poucos.",
+   "visual": "flamingo standing",
+   "visual2": "pale bird"
+  },
+  {
+   "text": "Por isso zoológicos colocam pigmento na ração. Sem isso, os flamingos ficariam quase brancos.",
+   "visual": "flamingo flock",
+   "visual2": "zoo birds"
+  }
+ ]
+}

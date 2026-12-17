@@ -1,0 +1,29 @@
+{
+ "id": "009",
+ "topic": "história",
+ "title": "Brasília foi construída em 41 meses",
+ "hook": "Brasília saiu do zero em 41 meses.",
+ "hook_text": "UMA CAPITAL EM 41 MESES",
+ "lines": [
+  {
+   "text": "As obras começaram em 1956, no meio do cerrado, e a cidade foi inaugurada em 21 de abril de 1960.",
+   "visual": "brasilia",
+   "visual2": "savanna landscape"
+  },
+  {
+   "text": "Foi um pedido do presidente Juscelino Kubitschek, que prometia cinquenta anos de progresso em cinco.",
+   "visual": "construction workers",
+   "visual2": "building construction"
+  },
+  {
+   "text": "O plano de Lúcio Costa tem um desenho que muita gente compara a um avião.",
+   "visual": "airplane aerial",
+   "visual2": "city aerial view"
+  },
+  {
+   "text": "E os prédios mais famosos, como o Congresso e a Catedral, são de Oscar Niemeyer.",
+   "visual": "modern architecture",
+   "visual2": "brasilia congress"
+  }
+ ]
+}

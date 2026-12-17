@@ -1,0 +1,29 @@
+{
+ "id": "004",
+ "topic": "animais",
+ "title": "A capivara é o maior roedor do mundo",
+ "hook": "A capivara é o maior roedor do planeta.",
+ "hook_text": "O MAIOR ROEDOR DO MUNDO",
+ "lines": [
+  {
+   "text": "Um adulto pode passar dos 60 quilos, mais pesado que muita gente.",
+   "visual": "capybara",
+   "visual2": "capybara walking"
+  },
+  {
+   "text": "Ela tem membranas entre os dedos e nada muito bem. Pode ficar uns cinco minutos debaixo d'água pra fugir de predadores.",
+   "visual": "capybara swimming",
+   "visual2": "capybara water"
+  },
+  {
+   "text": "Olhos, orelhas e narinas ficam no alto da cabeça, então ela respira e vigia com o corpo quase todo submerso.",
+   "visual": "capybara head",
+   "visual2": "capybara closeup"
+  },
+  {
+   "text": "E como todo roedor, os dentes da frente não param de crescer nunca.",
+   "visual": "rodent teeth",
+   "visual2": "capybara eating grass"
+  }
+ ]
+}

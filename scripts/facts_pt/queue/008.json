@@ -1,0 +1,29 @@
+{
+ "id": "008",
+ "topic": "lugares",
+ "title": "O Cristo Redentor é atingido por raios",
+ "hook": "O Cristo Redentor leva raios todo ano.",
+ "hook_text": "O CRISTO LEVA RAIOS TODO ANO",
+ "lines": [
+  {
+   "text": "Segundo especialistas do INPE, a estátua é atingida por três a cinco raios por ano.",
+   "visual": "christ the redeemer",
+   "visual2": "lightning storm"
+  },
+  {
+   "text": "Ela tem para-raios, mas mesmo assim, em janeiro de 2014, um raio danificou um dedo da mão direita.",
+   "visual": "lightning strike",
+   "visual2": "thunderstorm night"
+  },
+  {
+   "text": "Os reparos foram feitos por técnicos pendurados em cordas a dezenas de metros do chão.",
+   "visual": "rope climbing",
+   "visual2": "rio de janeiro"
+  },
+  {
+   "text": "O revestimento é de pedra-sabão, e as peças estragadas foram trocadas por pedaços novos da mesma pedra.",
+   "visual": "christ redeemer statue",
+   "visual2": "rio de janeiro aerial"
+  }
+ ]
+}
