@@ -23,6 +23,7 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 - [ ] Quiz long-form in Spanish.
 
 ## Done
+- [x] 2026-12-17 Shorts-to-long-form funnel: "Full video" line on Shorts, top comment with chapters + Amazon links, weekly description refresh (shorts-funnel). Needs re-auth (youtube-auth) per channel for the force-ssl scope; pin comments by hand.
 - [x] 2026-12-17 Facts 30-45 s, quiz loop, PD stoic (facts-short, quiz-loop, stoic-pd)
 - [x] 2026-12-17 100 fact-checked facts scripts (ids 101-200)
 - [x] 2026-12-17 Spanish facts channel pipeline (facts-es), waiting on channel + youtube-auth

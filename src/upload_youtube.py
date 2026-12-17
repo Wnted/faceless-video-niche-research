@@ -6,7 +6,7 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 sys.path.insert(0, str(Path(__file__).parent))
-import yt_auth
+import yt_auth, funnel
 
 ROOT = Path(__file__).resolve().parent.parent
 CH = os.environ.get("CHANNEL", "quiz")
@@ -24,6 +24,10 @@ def main(meta_path):
         aff += "\nAs an Amazon Associate I earn from qualifying purchases."
     if aff and aff not in meta["description"]:
         meta["description"] = aff + "\n\n" + meta["description"]
+    try:  # Shorts: first line points to the newest long-form (funnel.py)
+        meta["description"] = funnel.short_desc(meta)
+    except Exception as e:
+        print("funnel line skipped:", str(e)[:200])
     body = {"snippet": {"title": meta["title"], "description": meta["description"], "categoryId": os.environ.get("YT_CATEGORY", "27"),
                         "tags": meta.get("tags") or ["quiz", "trivia", "flags", "geography", meta["category"].lower(), "brain teaser", "shorts"],
                         "defaultLanguage": os.environ.get("YT_LANG", "en"), "defaultAudioLanguage": os.environ.get("YT_LANG", "en")},
@@ -41,6 +45,7 @@ def main(meta_path):
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
     vids.append({"id": resp["id"], "published": dt.datetime.now(dt.timezone.utc).isoformat(), "arms": meta["arms"]})
     VIDS.write_text(json.dumps(vids, indent=1))
+    funnel.after_upload(resp["id"], meta)  # long-form: remember id + top comment with chapters/Amazon links
     print("uploaded https://youtube.com/" + ("watch?v=" if meta.get("thumbnail") else "shorts/") + resp["id"])
 
 
