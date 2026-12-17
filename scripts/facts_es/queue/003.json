@@ -1,0 +1,29 @@
+{
+ "id": "003",
+ "topic": "espacio",
+ "title": "En Venus un día dura más que un año",
+ "hook": "Un día en Venus dura más que su año.",
+ "hook_text": "1 DÍA EN VENUS > 1 AÑO",
+ "lines": [
+  {
+   "text": "Venus tarda 243 días terrestres en girar sobre sí mismo, pero solo 225 en dar la vuelta al Sol.",
+   "visual": "planet venus",
+   "visual2": "planet rotating space"
+  },
+  {
+   "text": "Además gira al revés, así que allí el Sol sale por el oeste.",
+   "visual": "sunrise",
+   "visual2": "sun rising horizon"
+  },
+  {
+   "text": "Su superficie pasa de los 460 grados. Es más caliente que Mercurio, aunque está más lejos del Sol.",
+   "visual": "volcano lava",
+   "visual2": "fire flames"
+  },
+  {
+   "text": "Y la presión en su suelo es unas 90 veces la de la Tierra, como estar a casi un kilómetro bajo el mar.",
+   "visual": "deep ocean",
+   "visual2": "underwater darkness"
+  }
+ ]
+}

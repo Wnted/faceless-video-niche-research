@@ -1,0 +1,29 @@
+{
+ "id": "019",
+ "topic": "animales",
+ "title": "El colibrí no puede caminar",
+ "hook": "Los colibríes no pueden caminar.",
+ "hook_text": "LOS COLIBRÍES NO CAMINAN",
+ "lines": [
+  {
+   "text": "Sus patas son tan pequeñas que casi solo les sirven para posarse.",
+   "visual": "hummingbird",
+   "visual2": "hummingbird perched"
+  },
+  {
+   "text": "Su corazón puede latir más de mil veces por minuto.",
+   "visual": "hummingbird flying",
+   "visual2": "hummingbird wings"
+  },
+  {
+   "text": "Son las únicas aves capaces de volar hacia atrás durante un buen rato.",
+   "visual": "hummingbird hovering",
+   "visual2": "hummingbird flower"
+  },
+  {
+   "text": "Y de noche entran en un letargo, parecido a una mini hibernación, para no gastar energía.",
+   "visual": "night forest",
+   "visual2": "bird sleeping"
+  }
+ ]
+}

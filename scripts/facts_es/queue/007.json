@@ -1,0 +1,29 @@
+{
+ "id": "007",
+ "topic": "historia",
+ "title": "Cleopatra está más cerca del iPhone que de las pirámides",
+ "hook": "Cleopatra vivió más cerca del iPhone que de las pirámides.",
+ "hook_text": "CLEOPATRA, EL IPHONE Y LAS PIRÁMIDES",
+ "lines": [
+  {
+   "text": "La Gran Pirámide de Guiza se terminó alrededor del año 2560 antes de Cristo.",
+   "visual": "pyramids giza",
+   "visual2": "egypt pyramid desert"
+  },
+  {
+   "text": "Cleopatra murió en el año 30 antes de Cristo, unos 2500 años después.",
+   "visual": "ancient egypt",
+   "visual2": "egyptian statue"
+  },
+  {
+   "text": "Entre su muerte y el primer iPhone, en 2007, pasaron poco más de 2000 años.",
+   "visual": "smartphone",
+   "visual2": "iphone hand"
+  },
+  {
+   "text": "Y su familia, los Ptolomeos, no era egipcia. Venía de Macedonia, en Grecia.",
+   "visual": "greece ancient ruins",
+   "visual2": "greek columns"
+  }
+ ]
+}

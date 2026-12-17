@@ -24,7 +24,7 @@ def main(meta_path):
         meta["description"] = aff + "\n\n" + meta["description"]
     body = {"snippet": {"title": meta["title"], "description": meta["description"], "categoryId": os.environ.get("YT_CATEGORY", "27"),
                         "tags": meta.get("tags") or ["quiz", "trivia", "flags", "geography", meta["category"].lower(), "brain teaser", "shorts"],
-                        "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+                        "defaultLanguage": os.environ.get("YT_LANG", "en"), "defaultAudioLanguage": os.environ.get("YT_LANG", "en")},
             "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"), "selfDeclaredMadeForKids": False}}
     media = MediaFileUpload(str(Path(meta_path).with_name(meta["file"])), mimetype="video/mp4", resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)

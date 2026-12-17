@@ -1,0 +1,29 @@
+{
+ "id": "005",
+ "topic": "comida",
+ "title": "Por qué la miel casi nunca se echa a perder",
+ "hook": "La miel casi nunca se echa a perder.",
+ "hook_text": "LA MIEL NUNCA SE ECHA A PERDER",
+ "lines": [
+  {
+   "text": "Tiene tan poca agua y es tan ácida que las bacterias no logran sobrevivir en ella.",
+   "visual": "honey",
+   "visual2": "honey dripping"
+  },
+  {
+   "text": "Las abejas además le añaden una enzima que produce pequeñas cantidades de agua oxigenada.",
+   "visual": "bees honeycomb",
+   "visual2": "bee closeup"
+  },
+  {
+   "text": "Para hacer un solo kilo de miel, las abejas visitan millones de flores.",
+   "visual": "bee flower",
+   "visual2": "flowers field"
+  },
+  {
+   "text": "Y si se cristaliza, no está mala. Basta con calentarla un poco a baño María.",
+   "visual": "honey jar",
+   "visual2": "warm water pot"
+  }
+ ]
+}

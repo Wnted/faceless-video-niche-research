@@ -39,7 +39,7 @@ def tts_factory(speed=1.15):
     from kokoro_onnx import Kokoro
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
     def tts(text, voice):
-        s, sr = k.create(text, voice=voice, speed=speed, lang="en-gb" if voice.startswith("b") else "en-us")
+        s, sr = k.create(text, voice=voice, speed=speed, lang={"b": "en-gb", "e": "es"}.get(voice[0], "en-us"))
         return np.asarray(s, np.float32) * 0.95
     return tts
 
@@ -53,7 +53,7 @@ def main():
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
-    if a.channel in ("facts", "motivation"):
+    if a.channel in ("facts", "motivation", "facts_es"):
         return make_facts(a, seed, rng)
     made_p = learn.sp("made")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
@@ -108,7 +108,8 @@ def make_facts(a, seed, rng):
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
     path, sc = facts.next_script(ch)
-    voices = ["am_adam", "bm_george", "am_michael"] if ch == "motivation" else ["am_michael", "bf_emma", "am_adam"]
+    voices = {"motivation": ["am_adam", "bm_george", "am_michael"], "facts_es": ["ef_dora", "em_alex", "em_santa"]}.get(
+        ch, ["am_michael", "bf_emma", "am_adam"])
     arms = learn.choose({"voice": voices, "style": ["0", "1", "2"]}, rng, ch)
     arms["topic"] = sc.get("topic", "general")
     out = ROOT / a.out; out.mkdir(exist_ok=True)
@@ -122,6 +123,14 @@ def make_facts(a, seed, rng):
                 f"#motivation #{t} #stoicism #discipline #mindset #selfimprovement #shorts\n{facts.credit()}")
         cap = f"{sc['title']} #motivation #stoicism #mindset #fyp"
         tags = ["motivation", "stoicism", sc["topic"], "discipline", "mindset", "self improvement", "shorts"]
+    elif ch == "facts_es":  # Spanish facts Shorts (visual search terms stay English for Pexels/Pixabay)
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)
+        title = f"{sc['title']} #datoscuriosos #shorts"[:100]
+        cr = facts.credit().replace("Video clips:", "Clips de video:").replace(" and ", " y ")
+        desc = (f"{sc['title']}\n\nSíguenos para un dato curioso nuevo cada día.\n\n"
+                f"#datoscuriosos #sabiasque #curiosidades #{t} #shorts\n{cr}")
+        cap = f"{sc['title']} 🤯 #datoscuriosos #sabiasque #curiosidades"
+        tags = ["datos curiosos", "sabías que", "curiosidades", sc["topic"], "datos", "shorts"]
     else:
         # Shorts: no spoken CTA, no "FACT n/N" pill (long-form keeps both via longform_facts.py)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)

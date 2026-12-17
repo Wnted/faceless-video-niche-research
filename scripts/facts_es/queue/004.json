@@ -1,0 +1,29 @@
+{
+ "id": "004",
+ "topic": "océano",
+ "title": "El Everest cabe en el fondo del mar",
+ "hook": "El Everest cabría bajo el mar.",
+ "hook_text": "EL EVEREST CABE BAJO EL MAR",
+ "lines": [
+  {
+   "text": "La fosa de las Marianas, en el océano Pacífico, tiene casi 11 kilómetros de profundidad.",
+   "visual": "deep ocean",
+   "visual2": "pacific ocean aerial"
+  },
+  {
+   "text": "Si pusieras el Everest en el fondo, su cima quedaría a más de dos kilómetros bajo el agua.",
+   "visual": "mount everest",
+   "visual2": "snowy mountain peak"
+  },
+  {
+   "text": "Allí abajo la presión es más de mil veces mayor que en la superficie.",
+   "visual": "deep sea",
+   "visual2": "underwater pressure bubbles"
+  },
+  {
+   "text": "Y aun así, en 1960 dos hombres bajaron hasta el fondo en una nave llamada Trieste.",
+   "visual": "submarine",
+   "visual2": "deep sea diving"
+  }
+ ]
+}

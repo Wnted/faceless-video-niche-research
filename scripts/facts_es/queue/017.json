@@ -1,0 +1,29 @@
+{
+ "id": "017",
+ "topic": "lugares prohibidos",
+ "title": "La isla de Brasil donde nadie puede entrar",
+ "hook": "En Brasil hay una isla prohibida llena de víboras.",
+ "hook_text": "LA ISLA PROHIBIDA DE LAS VÍBORAS",
+ "lines": [
+  {
+   "text": "Se llama Queimada Grande y está frente a la costa de São Paulo.",
+   "visual": "island ocean aerial",
+   "visual2": "brazil coast"
+  },
+  {
+   "text": "Allí vive la cabeza de lanza dorada, una víbora que no existe en ningún otro lugar del mundo.",
+   "visual": "snake",
+   "visual2": "yellow snake"
+  },
+  {
+   "text": "Su veneno es muy potente, y la Marina de Brasil prohíbe desembarcar en la isla.",
+   "visual": "snake closeup",
+   "visual2": "navy ship"
+  },
+  {
+   "text": "Solo algunos científicos con permiso especial pueden visitarla.",
+   "visual": "scientist",
+   "visual2": "rocky island"
+  }
+ ]
+}

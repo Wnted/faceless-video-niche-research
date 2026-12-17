@@ -1,0 +1,29 @@
+{
+ "id": "010",
+ "topic": "animales",
+ "title": "Los tiburones son más antiguos que los árboles",
+ "hook": "Los tiburones son más antiguos que los árboles.",
+ "hook_text": "TIBURONES > ÁRBOLES",
+ "lines": [
+  {
+   "text": "Los primeros tiburones aparecieron hace más de 400 millones de años.",
+   "visual": "shark",
+   "visual2": "shark swimming"
+  },
+  {
+   "text": "Los primeros árboles llegaron decenas de millones de años después.",
+   "visual": "forest trees",
+   "visual2": "ancient forest"
+  },
+  {
+   "text": "Un tiburón puede perder y reemplazar miles de dientes a lo largo de su vida.",
+   "visual": "shark teeth",
+   "visual2": "shark mouth"
+  },
+  {
+   "text": "Y se calcula que el tiburón de Groenlandia vive al menos 270 años, quizá cerca de 400.",
+   "visual": "greenland arctic ice",
+   "visual2": "shark deep water"
+  }
+ ]
+}

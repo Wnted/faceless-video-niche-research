@@ -1,0 +1,29 @@
+{
+ "id": "016",
+ "topic": "cuerpo humano",
+ "title": "No puedes tragar y respirar a la vez",
+ "hook": "No puedes tragar y respirar a la vez.",
+ "hook_text": "NO PUEDES TRAGAR Y RESPIRAR",
+ "lines": [
+  {
+   "text": "Cuando tragas, una tapita llamada epiglotis cierra el paso hacia tus pulmones.",
+   "visual": "drinking water",
+   "visual2": "throat"
+  },
+  {
+   "text": "Los bebés pequeños pueden casi mamar y respirar al mismo tiempo, porque su laringe está más arriba.",
+   "visual": "baby",
+   "visual2": "newborn baby"
+  },
+  {
+   "text": "Tragas cientos de veces al día sin darte cuenta, incluso mientras duermes.",
+   "visual": "person sleeping",
+   "visual2": "bedroom night"
+  },
+  {
+   "text": "Y tu boca produce alrededor de un litro de saliva cada día.",
+   "visual": "glass of water",
+   "visual2": "mouth smile"
+  }
+ ]
+}

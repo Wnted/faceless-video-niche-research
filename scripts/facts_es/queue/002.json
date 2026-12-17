@@ -1,0 +1,29 @@
+{
+ "id": "002",
+ "topic": "cuerpo humano",
+ "title": "Naciste con casi 100 huesos más que ahora",
+ "hook": "Naciste con unos 300 huesos.",
+ "hook_text": "NACISTE CON 300 HUESOS",
+ "lines": [
+  {
+   "text": "Con los años, muchos se fusionan, y un adulto termina con solo 206.",
+   "visual": "newborn baby",
+   "visual2": "human skeleton"
+  },
+  {
+   "text": "El hueso más pequeño está dentro de tu oído y mide unos tres milímetros.",
+   "visual": "human ear closeup",
+   "visual2": "ear anatomy"
+  },
+  {
+   "text": "El más largo es el fémur, y equivale a casi un cuarto de tu estatura.",
+   "visual": "human leg bone",
+   "visual2": "person walking legs"
+  },
+  {
+   "text": "Y el hioides, en tu cuello, es el único hueso que no se une a ningún otro hueso.",
+   "visual": "human neck",
+   "visual2": "skeleton anatomy"
+  }
+ ]
+}
