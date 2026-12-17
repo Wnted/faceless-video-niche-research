@@ -16,7 +16,7 @@ import yt_auth
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state"
-CHANNELS = ["quiz", "facts", "motivation", "facts_es"]
+CHANNELS = ["quiz", "facts", "motivation", "facts_es", "motivation_pt"]
 HIST = STATE / "report_history.json"
 API = "https://www.googleapis.com/youtube/v3/videos"
 KEEP_DAYS = 90

@@ -9,6 +9,7 @@ CH = {  # name, icon text, tagline, bg top, bg bottom, accent
  "quiz": ("BIG BRAIN QUIZ", "BB", "NEW QUIZ EVERY DAY  ·  LONG QUIZ EVERY SATURDAY", (40, 20, 110), (120, 40, 200), (255, 220, 0)),
  "facts": ("MIND BLOWN FACTS", "?!", "NEW FACTS EVERY DAY  ·  LONG VIDEOS WED + SAT", (10, 30, 70), (0, 120, 160), (0, 255, 170)),
  "motivation": ("STOIC MINDSET", "Σ", "DAILY STOIC WISDOM  ·  MARCUS AURELIUS · SENECA · EPICTETUS", (8, 8, 10), (45, 40, 35), (212, 175, 90)),
+ "motivation_pt": ("MENTE ESTOICA", "Σ", "SABEDORIA ESTOICA TODO DIA  ·  MARCO AURÉLIO · SÊNECA · EPICTETO", (8, 8, 10), (45, 40, 35), (212, 175, 90)),
 }
 def grad(size, top, bot):
     w, h = size; im = Image.new("RGB", size); d = ImageDraw.Draw(im)
