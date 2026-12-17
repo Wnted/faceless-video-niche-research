@@ -25,15 +25,18 @@ DIFF_COL = {"easy": (34, 197, 94), "medium": (245, 158, 11), "hard": (239, 68, 6
 def font(weight, size):
     k = (weight, size)
     if k not in _font_cache:
-        _font_cache[k] = ImageFont.truetype(str(FONTS / f"Inter-{weight}.otf"), size)
+        # "JP-Black" -> Noto Sans JP (OFL) for Japanese text; everything else is Inter
+        f = f"NotoSansJP-{weight[3:]}.ttf" if weight.startswith("JP-") else f"Inter-{weight}.otf"
+        _font_cache[k] = ImageFont.truetype(str(FONTS / f), size)
     return _font_cache[k]
 
 
-def wrap(draw, text, weight, size, max_w, max_lines, min_size=34):
+def wrap(draw, text, weight, size, max_w, max_lines, min_size=34, units=None, sep=" "):
+    """units/sep: pre-split words and their joiner (Japanese passes caption units and sep="")."""
     while True:
-        f, words, lines, cur = font(weight, size), text.split(), [], ""
+        f, words, lines, cur = font(weight, size), units or text.split(), [], ""
         for w_ in words:
-            t = (cur + " " + w_).strip()
+            t = (cur + sep + w_).strip()
             if draw.textlength(t, font=f) <= max_w:
                 cur = t
             else:

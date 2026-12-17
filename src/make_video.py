@@ -39,6 +39,10 @@ def tts_factory(speed=1.15):
     from kokoro_onnx import Kokoro
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
     def tts(text, voice):
+        if voice[0] == "j":  # espeak can't read kanji: misaki G2P -> phonemes
+            import ja_g2p
+            s, sr = k.create(ja_g2p.phonemes(text), voice=voice, speed=speed, is_phonemes=True)
+            return np.asarray(s, np.float32) * 0.95
         s, sr = k.create(text, voice=voice, speed=speed, lang={"b": "en-gb", "e": "es"}.get(voice[0], "en-us"))
         return np.asarray(s, np.float32) * 0.95
     return tts
@@ -53,7 +57,7 @@ def main():
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
-    if a.channel in ("facts", "motivation", "facts_es"):
+    if a.channel in ("facts", "motivation", "facts_es", "facts_ja"):
         return make_facts(a, seed, rng)
     made_p = learn.sp("made")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
@@ -108,7 +112,8 @@ def make_facts(a, seed, rng):
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
     path, sc = facts.next_script(ch)
-    voices = {"motivation": ["am_adam", "bm_george", "am_michael"], "facts_es": ["ef_dora", "em_alex", "em_santa"]}.get(
+    voices = {"motivation": ["am_adam", "bm_george", "am_michael"], "facts_es": ["ef_dora", "em_alex", "em_santa"],
+              "facts_ja": ["jf_alpha", "jf_gongitsune", "jm_kumo"]}.get(
         ch, ["am_michael", "bf_emma", "am_adam"])
     arms = learn.choose({"voice": voices, "style": ["0", "1", "2"]}, rng, ch)
     arms["topic"] = sc.get("topic", "general")
@@ -131,6 +136,14 @@ def make_facts(a, seed, rng):
                 f"#datoscuriosos #sabiasque #curiosidades #{t} #shorts\n{cr}")
         cap = f"{sc['title']} 🤯 #datoscuriosos #sabiasque #curiosidades"
         tags = ["datos curiosos", "sabías que", "curiosidades", sc["topic"], "datos", "shorts"]
+    elif ch == "facts_ja":  # Japanese facts Shorts: Noto Sans JP captions, misaki phonemes (visual terms stay English)
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.0), seed, badge=None, cta=False, lang="ja")
+        title = f"{sc['title']} #雑学 #shorts"[:100]
+        cr = facts.credit().replace("Video clips:", "映像素材:").replace(" and ", "、")
+        desc = (f"{sc['title']}\n\n毎日ひとつ、思わず人に話したくなる雑学をお届けします。\n\n"
+                f"#雑学 #豆知識 #トリビア #{t} #shorts\n{cr}")
+        cap = f"{sc['title']} 🤯 #雑学 #豆知識 #トリビア"
+        tags = ["雑学", "豆知識", "トリビア", sc["topic"], "知らなかった", "shorts"]
     else:
         # Shorts: no spoken CTA, no "FACT n/N" pill (long-form keeps both via longform_facts.py)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)

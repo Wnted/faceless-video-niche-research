@@ -1,0 +1,29 @@
+{
+ "id": "005",
+ "topic": "人体",
+ "title": "赤ちゃんは大人より骨が多い",
+ "hook": "赤ちゃんは、大人より骨が多いんです。",
+ "hook_text": "赤ちゃんは骨が多い",
+ "lines": [
+  {
+   "text": "生まれたばかりの赤ちゃんには、270から300個ほどの骨があります。",
+   "visual": "newborn baby",
+   "visual2": "baby feet"
+  },
+  {
+   "text": "成長するにつれて、いくつもの骨がくっついて一つになっていきます。",
+   "visual": "child growing",
+   "visual2": "skeleton x-ray"
+  },
+  {
+   "text": "そして大人になると、骨の数は206個まで減るんです。",
+   "visual": "human skeleton",
+   "visual2": "adult walking"
+  },
+  {
+   "text": "ちなみに一番小さな骨は耳の奥にあるアブミ骨。長さはわずか3ミリほどです。",
+   "visual": "human ear closeup",
+   "visual2": "ear anatomy"
+  }
+ ]
+}
