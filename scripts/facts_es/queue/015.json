@@ -1,0 +1,29 @@
+{
+ "id": "015",
+ "topic": "animales",
+ "title": "Los koalas duermen casi todo el día",
+ "hook": "Los koalas duermen hasta 20 horas al día.",
+ "hook_text": "20 HORAS DE SUEÑO",
+ "lines": [
+  {
+   "text": "Comen casi solo hojas de eucalipto, que dan muy poca energía y son difíciles de digerir.",
+   "visual": "koala",
+   "visual2": "koala eating eucalyptus"
+  },
+  {
+   "text": "Por eso ahorran energía durmiendo y descansando la mayor parte del día.",
+   "visual": "koala sleeping",
+   "visual2": "koala tree"
+  },
+  {
+   "text": "Sus huellas dactilares se parecen tanto a las humanas que cuesta distinguirlas.",
+   "visual": "fingerprint",
+   "visual2": "koala paw"
+  },
+  {
+   "text": "Y aunque les digan osos, no lo son. Son marsupiales, como los canguros.",
+   "visual": "kangaroo",
+   "visual2": "koala baby"
+  }
+ ]
+}

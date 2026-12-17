@@ -1,0 +1,29 @@
+{
+ "id": "011",
+ "topic": "espacio",
+ "title": "Lo que el espacio le hace a tu cuerpo",
+ "hook": "Los astronautas crecen en el espacio.",
+ "hook_text": "LOS ASTRONAUTAS CRECEN",
+ "lines": [
+  {
+   "text": "Sin gravedad, la columna se estira y pueden ganar unos cinco centímetros de estatura.",
+   "visual": "astronaut",
+   "visual2": "space station"
+  },
+  {
+   "text": "Al volver a la Tierra, en poco tiempo recuperan su altura normal.",
+   "visual": "rocket landing",
+   "visual2": "earth from space"
+  },
+  {
+   "text": "Las lágrimas no caen. Se quedan pegadas al ojo como una pequeña bola de agua.",
+   "visual": "eye closeup",
+   "visual2": "water droplet"
+  },
+  {
+   "text": "Y pierden hueso tan rápido que deben hacer ejercicio unas dos horas al día.",
+   "visual": "astronaut training",
+   "visual2": "treadmill running"
+  }
+ ]
+}

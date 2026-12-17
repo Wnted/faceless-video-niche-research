@@ -1,0 +1,29 @@
+{
+ "id": "006",
+ "topic": "animales",
+ "title": "Los flamencos no nacen rosados",
+ "hook": "Los flamencos no nacen rosados.",
+ "hook_text": "LOS FLAMENCOS NO NACEN ROSADOS",
+ "lines": [
+  {
+   "text": "Nacen grises o blancos, y su color viene de lo que comen.",
+   "visual": "flamingo",
+   "visual2": "flamingo chick"
+  },
+  {
+   "text": "Las algas y los pequeños crustáceos que filtran del agua tienen pigmentos llamados carotenoides.",
+   "visual": "flamingo feeding",
+   "visual2": "shrimp"
+  },
+  {
+   "text": "Si un flamenco deja de comerlos, con el tiempo sus plumas nuevas salen pálidas.",
+   "visual": "flamingo feathers",
+   "visual2": "white bird"
+  },
+  {
+   "text": "Y muchas veces descansan parados en una sola pata, a veces durante horas.",
+   "visual": "flamingo standing one leg",
+   "visual2": "flamingos lake"
+  }
+ ]
+}

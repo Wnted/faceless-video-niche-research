@@ -1,0 +1,29 @@
+{
+ "id": "014",
+ "topic": "historia",
+ "title": "Oxford es más antigua que los aztecas",
+ "hook": "Oxford es más antigua que los aztecas.",
+ "hook_text": "OXFORD > LOS AZTECAS",
+ "lines": [
+  {
+   "text": "En la Universidad de Oxford ya se daban clases hacia el año 1096.",
+   "visual": "oxford university",
+   "visual2": "old library"
+  },
+  {
+   "text": "Tenochtitlan, la capital azteca, se fundó alrededor del año 1325.",
+   "visual": "aztec temple",
+   "visual2": "mexico city"
+  },
+  {
+   "text": "O sea que Oxford ya tenía más de dos siglos cuando nació la ciudad que hoy es Ciudad de México.",
+   "visual": "mexico city aerial",
+   "visual2": "old university building"
+  },
+  {
+   "text": "Y como se construyó sobre un antiguo lago, en algunas zonas la ciudad se hunde varios centímetros al año.",
+   "visual": "mexico city street",
+   "visual2": "lake water"
+  }
+ ]
+}

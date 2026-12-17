@@ -1,0 +1,29 @@
+{
+ "id": "013",
+ "topic": "comida",
+ "title": "La fresa no es una baya, pero el plátano sí",
+ "hook": "La fresa no es una baya, pero el plátano sí.",
+ "hook_text": "LA FRESA NO ES UNA BAYA",
+ "lines": [
+  {
+   "text": "Para la botánica, una baya nace de una flor con un solo ovario y guarda sus semillas por dentro.",
+   "visual": "flower blooming",
+   "visual2": "berries"
+  },
+  {
+   "text": "El plátano, el tomate y hasta la berenjena cumplen esas reglas.",
+   "visual": "banana",
+   "visual2": "tomatoes"
+  },
+  {
+   "text": "La fresa no, porque sus semillas están por fuera.",
+   "visual": "strawberry",
+   "visual2": "strawberry closeup"
+  },
+  {
+   "text": "Y esos puntitos que llamamos semillas en realidad son frutos, cada uno con su propia semilla.",
+   "visual": "strawberry macro",
+   "visual2": "strawberries"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "020",
+ "topic": "objetos",
+ "title": "Para qué sirve el agujero de la tapa del bolígrafo",
+ "hook": "El agujero de esta tapa salva vidas.",
+ "hook_text": "ESTE AGUJERO SALVA VIDAS",
+ "lines": [
+  {
+   "text": "Está en muchas tapas de bolígrafo para que, si alguien se traga una, el aire pueda seguir pasando.",
+   "visual": "pen",
+   "visual2": "writing pen"
+  },
+  {
+   "text": "El bolsillo pequeñito de los jeans se hizo para guardar relojes de bolsillo.",
+   "visual": "jeans pocket",
+   "visual2": "pocket watch"
+  },
+  {
+   "text": "Las rayitas en las teclas F y J te ayudan a ubicar los dedos sin mirar el teclado.",
+   "visual": "keyboard typing",
+   "visual2": "keyboard closeup"
+  },
+  {
+   "text": "Y las bolsitas en las cajas de zapatos tienen gel de sílice, que absorbe la humedad.",
+   "visual": "shoe box",
+   "visual2": "new shoes"
+  }
+ ]
+}

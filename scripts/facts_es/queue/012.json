@@ -1,0 +1,29 @@
+{
+ "id": "012",
+ "topic": "naturaleza",
+ "title": "Un rayo es más caliente que el Sol",
+ "hook": "Un rayo es cinco veces más caliente que el Sol.",
+ "hook_text": "UN RAYO > EL SOL",
+ "lines": [
+  {
+   "text": "Un rayo puede llegar a unos treinta mil grados. La superficie del Sol ronda los cinco mil quinientos.",
+   "visual": "lightning",
+   "visual2": "lightning storm"
+  },
+  {
+   "text": "Ese calor hace que el aire se expanda de golpe, y ese estallido es el trueno.",
+   "visual": "thunderstorm",
+   "visual2": "storm clouds"
+  },
+  {
+   "text": "En todo el planeta caen unos cuarenta rayos cada segundo.",
+   "visual": "lightning night",
+   "visual2": "earth from space"
+  },
+  {
+   "text": "Y el lago de Maracaibo, en Venezuela, es uno de los lugares con más rayos del mundo.",
+   "visual": "lake night",
+   "visual2": "lightning over water"
+  }
+ ]
+}

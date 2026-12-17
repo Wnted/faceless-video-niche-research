@@ -1,0 +1,29 @@
+{
+ "id": "008",
+ "topic": "geografía",
+ "title": "El país con más husos horarios no es Rusia",
+ "hook": "Francia tiene más husos horarios que Rusia.",
+ "hook_text": "FRANCIA > RUSIA EN HUSOS HORARIOS",
+ "lines": [
+  {
+   "text": "Gracias a sus islas y territorios por todo el mundo, Francia tiene doce husos horarios.",
+   "visual": "paris eiffel tower",
+   "visual2": "tropical island aerial"
+  },
+  {
+   "text": "China, en cambio, es casi tan ancha como Estados Unidos y usa una sola hora para todo el país.",
+   "visual": "china city",
+   "visual2": "beijing"
+  },
+  {
+   "text": "Por eso, en el oeste de China, en invierno el sol puede salir cerca de las diez de la mañana.",
+   "visual": "sunrise mountains",
+   "visual2": "desert sunrise"
+  },
+  {
+   "text": "Y Nepal va cinco horas y cuarenta y cinco minutos por delante de la hora de Greenwich.",
+   "visual": "nepal",
+   "visual2": "clock"
+  }
+ ]
+}

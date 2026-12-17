@@ -1,0 +1,29 @@
+{
+ "id": "009",
+ "topic": "cuerpo humano",
+ "title": "Tu corazón hace esto cada día sin que lo notes",
+ "hook": "Tu corazón late unas cien mil veces al día.",
+ "hook_text": "100.000 LATIDOS AL DÍA",
+ "lines": [
+  {
+   "text": "En una vida promedio, eso suma más de dos mil quinientos millones de latidos.",
+   "visual": "heart beating",
+   "visual2": "heartbeat monitor"
+  },
+  {
+   "text": "Cada minuto bombea unos cinco litros de sangre, casi toda la que tienes.",
+   "visual": "blood cells",
+   "visual2": "human heart"
+  },
+  {
+   "text": "Tiene su propio sistema eléctrico, por eso puede seguir latiendo un momento fuera del cuerpo.",
+   "visual": "electricity",
+   "visual2": "heart monitor hospital"
+  },
+  {
+   "text": "Y tu sangre tarda alrededor de un minuto en dar una vuelta completa por todo tu cuerpo.",
+   "visual": "blood vessels",
+   "visual2": "runner jogging"
+  }
+ ]
+}

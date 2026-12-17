@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CH = sys.argv[sys.argv.index("--channel") + 1] if "--channel" in sys.argv else "facts"
 QUEUE, DONE = ROOT / "scripts" / CH / "queue", ROOT / "scripts" / CH / "done"
-LIMITS = {"facts": ((3, 5), (60, 110)), "motivation": ((5, 9), (60, 150))}[CH]  # (lines, words)
+LIMITS = {"facts": ((3, 5), (60, 110)), "facts_es": ((3, 5), (55, 115)), "motivation": ((5, 9), (60, 150))}[CH]  # (lines, words)
 # Motivation scripts must vary in structure (YouTube demonetizes samey template videos):
 # quote = one public-domain quote explained, list = "Marcus Aurelius on X" with 3 points, story = the author's life + lesson.
 # Quotes must use public-domain wording only (Long/Casaubon Marcus, Gummere Seneca letters, Stewart Seneca essays,
@@ -28,7 +28,7 @@ FORMATS = ("quote", "list", "story")
 
 
 def words(s):
-    return len((s.get("hook", "") + " " + " ".join(l["text"] for l in s.get("lines", [])) + (" " + s.get("cta", "") if CH != "facts" else "")).split())
+    return len((s.get("hook", "") + " " + " ".join(l["text"] for l in s.get("lines", [])) + (" " + s.get("cta", "") if not CH.startswith("facts") else "")).split())
 
 
 def check(path):
@@ -37,7 +37,7 @@ def check(path):
         s = json.loads(path.read_text())
     except Exception as e:
         return [f"bad JSON: {e}"]
-    for k in ("id", "topic", "title", "hook", "hook_text", "lines") + (() if CH == "facts" else ("cta",)):
+    for k in ("id", "topic", "title", "hook", "hook_text", "lines") + (() if CH.startswith("facts") else ("cta",)):
         if not s.get(k):
             errs.append(f"missing {k}")
     if s.get("id") and s["id"] != path.stem:

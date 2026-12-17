@@ -1,0 +1,29 @@
+{
+ "id": "001",
+ "topic": "animales",
+ "title": "El pulpo tiene tres corazones y sangre azul",
+ "hook": "El pulpo tiene tres corazones.",
+ "hook_text": "EL PULPO TIENE 3 CORAZONES",
+ "lines": [
+  {
+   "text": "Dos bombean sangre a las branquias y el tercero la envía al resto del cuerpo.",
+   "visual": "octopus",
+   "visual2": "octopus underwater"
+  },
+  {
+   "text": "Su sangre es azul, porque usa cobre en lugar de hierro para llevar el oxígeno.",
+   "visual": "octopus closeup",
+   "visual2": "blue ocean water"
+  },
+  {
+   "text": "Cuando nada, su corazón principal se detiene. Por eso prefiere arrastrarse por el fondo.",
+   "visual": "octopus swimming",
+   "visual2": "octopus crawling seabed"
+  },
+  {
+   "text": "Y la mayoría de sus neuronas están en sus ocho brazos, que pueden reaccionar casi por su cuenta.",
+   "visual": "octopus tentacles",
+   "visual2": "octopus arms"
+  }
+ ]
+}

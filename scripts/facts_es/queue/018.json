@@ -1,0 +1,29 @@
+{
+ "id": "018",
+ "topic": "espacio",
+ "title": "Saturno flotaría en el agua",
+ "hook": "Saturno flotaría en una bañera gigante.",
+ "hook_text": "SATURNO FLOTARÍA EN EL AGUA",
+ "lines": [
+  {
+   "text": "Es el planeta menos denso del sistema solar, menos denso incluso que el agua.",
+   "visual": "saturn planet",
+   "visual2": "bathtub water"
+  },
+  {
+   "text": "Sus anillos miden más de doscientos mil kilómetros de punta a punta, pero en muchas zonas tienen apenas unos diez metros de grosor.",
+   "visual": "saturn rings",
+   "visual2": "planet rings space"
+  },
+  {
+   "text": "Están hechos sobre todo de hielo y roca, desde granos de polvo hasta trozos del tamaño de una casa.",
+   "visual": "ice",
+   "visual2": "rocks space"
+  },
+  {
+   "text": "Y un día en Saturno dura apenas unas diez horas y media.",
+   "visual": "clock",
+   "visual2": "planet rotating"
+  }
+ ]
+}
