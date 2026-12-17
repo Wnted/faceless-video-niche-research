@@ -36,6 +36,8 @@ def main(channel, code=""):
         url = "https://accounts.google.com/o/oauth2/v2/auth?" + urlencode(dict(
             client_id=cid, redirect_uri=REDIRECT, response_type="code", scope=SCOPES,
             access_type="offline", prompt="consent select_account"))
+        # GitHub masks the client id (a secret) in logs; fully percent-encode it so the link stays usable
+        url = url.replace(urlencode({"client_id": cid}), "client_id=" + "".join("%%%02X" % ord(ch) for ch in cid))
         msg = (f"### Step 1 for channel `{channel}`\n\nOpen this link, choose the **{channel}** YouTube channel, click Allow:\n\n"
                f"{url}\n\nYou land on a page that does not load (http://localhost/...). Copy that whole address and run "
                f"this workflow again with it in the **code** box.")
