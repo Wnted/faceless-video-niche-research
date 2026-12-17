@@ -14,5 +14,5 @@ Latest handoff: docs/handoff/2026-12-17-1350-faceless-video-money.md (read it fi
 - Don't read whole files to learn state: run `python src/check_scripts.py --channel <ch>` / read the handoff. Use grep/sed ranges, not full reads.
 - Verify renders with the push-triggered smoke tests (`smoke-test.yml`, `longform-quiz.yml` on push), not by re-reading code.
 - One chat at a time on this repo (two chats on 2026-12-17 built overlapping long-form features). Always `git pull --rebase` before pushing.
-- Quota: main Google project = quiz (2/day) + long-forms + research; 2nd project (_FACTS secrets) = facts 3/day + motivation 3/day. 1 upload = 1600 of 10k units/day.
+- Quota: main Google project = quiz (4/day, 3 on Mon) + long-forms + research; 2nd project (_FACTS secrets) = facts 3/day + motivation 3/day. 1 upload = 1600 of 10k units/day.
 - Anything only Jacob's laptop/browser can do (sign-ups, keys, account settings): write `local-tasks/NNN-name.md` and push; the laptop runner (Wnted/second-brain, `Claude Mods/local-runner`) opens a local Claude for it every 15 min. Never hand Jacob manual steps; check local-tasks/done/ yourself.
