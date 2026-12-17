@@ -1,0 +1,58 @@
+{
+ "id": "011",
+ "topic": "food",
+ "title": "Foods that aren't what you think",
+ "hook": "Foods that aren't what you think. Here's why.",
+ "hook_text": "FOODS AREN'T WHAT YOU THINK",
+ "lines": [
+  {
+   "text": "Bananas are technically berries, but strawberries are not.",
+   "visual": "bananas"
+  },
+  {
+   "text": "Peanuts aren't nuts. They're legumes, like beans and peas.",
+   "visual": "peanuts"
+  },
+  {
+   "text": "Honey can last for thousands of years. Edible honey has been reported in ancient Egyptian tombs.",
+   "visual": "honey"
+  },
+  {
+   "text": "White chocolate isn't really chocolate, because it contains no cocoa solids.",
+   "visual": "white chocolate"
+  },
+  {
+   "text": "Carrots used to be mostly purple or yellow. Orange carrots became popular in the Netherlands.",
+   "visual": "carrots"
+  },
+  {
+   "text": "Cashews grow on the outside of a fruit called the cashew apple.",
+   "visual": "cashews"
+  },
+  {
+   "text": "Pineapples take around two years to grow.",
+   "visual": "pineapple field"
+  },
+  {
+   "text": "Wasabi in most restaurants is actually horseradish dyed green.",
+   "visual": "sushi"
+  },
+  {
+   "text": "Ketchup was once sold in the 1830s as a medicine.",
+   "visual": "ketchup"
+  },
+  {
+   "text": "The heat of chili peppers comes from a chemical called capsaicin, and birds don't feel its burn at all.",
+   "visual": "chili peppers"
+  },
+  {
+   "text": "Most of the vanilla flavor in the world is made in a lab, because real vanilla pods have to be pollinated by hand.",
+   "visual": "vanilla"
+  },
+  {
+   "text": "And almonds are actually the seeds of a fruit closely related to peaches.",
+   "visual": "almonds"
+  }
+ ],
+ "cta": "Follow for a new mind-blowing fact video every day."
+}

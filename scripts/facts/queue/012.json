@@ -1,0 +1,50 @@
+{
+ "id": "012",
+ "topic": "nature",
+ "title": "Lightning facts that sound fake",
+ "hook": "Lightning facts that sound fake. Here's why.",
+ "hook_text": "LIGHTNING IS INSANE",
+ "lines": [
+  {
+   "text": "A bolt of lightning can be about five times hotter than the surface of the Sun.",
+   "visual": "lightning storm"
+  },
+  {
+   "text": "Lightning strikes Earth about 100 times every second.",
+   "visual": "thunderstorm"
+  },
+  {
+   "text": "Lightning can strike the same place twice. The Empire State Building gets hit around 20 times a year.",
+   "visual": "new york skyline"
+  },
+  {
+   "text": "Thunder is the sound of air expanding explosively from the heat of lightning.",
+   "visual": "dark clouds"
+  },
+  {
+   "text": "Count the seconds between flash and thunder, divide by three, and you get roughly the distance in kilometers.",
+   "visual": "storm clouds"
+  },
+  {
+   "text": "When lightning hits sand, it can form glass tubes called fulgurites.",
+   "visual": "desert sand"
+  },
+  {
+   "text": "Volcanic eruptions can create their own lightning storms.",
+   "visual": "volcano eruption"
+  },
+  {
+   "text": "Park ranger Roy Sullivan was struck by lightning seven times and survived every one.",
+   "visual": "forest"
+  },
+  {
+   "text": "Some lightning travels sideways for hundreds of kilometers. The record is over 700.",
+   "visual": "lightning sky"
+  },
+  {
+   "text": "And Lake Maracaibo in Venezuela has storms on more nights of the year than almost anywhere on Earth.",
+   "visual": "lake night"
+  }
+ ],
+ "cta": "Follow for a new mind-blowing fact video every day."
+}

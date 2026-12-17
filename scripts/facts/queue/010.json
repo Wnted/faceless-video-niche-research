@@ -1,0 +1,50 @@
+{
+ "id": "010",
+ "topic": "body",
+ "title": "Your brain is doing things you never noticed",
+ "hook": "Your brain is doing things you never noticed. Here's why.",
+ "hook_text": "YOUR BRAIN IS WILD",
+ "lines": [
+  {
+   "text": "Your brain uses about 20 percent of your body's energy, while being only about 2 percent of your weight.",
+   "visual": "brain"
+  },
+  {
+   "text": "You can't tickle yourself, because your brain predicts the feeling and dulls it.",
+   "visual": "laughing person"
+  },
+  {
+   "text": "Your nose and your brain work so closely that smells can trigger strong memories instantly.",
+   "visual": "flowers"
+  },
+  {
+   "text": "There's a blind spot in each eye, but your brain fills it in so you never see it.",
+   "visual": "eye closeup"
+  },
+  {
+   "text": "Your brain has no pain receptors, which is why some brain surgery can be done while patients are awake.",
+   "visual": "hospital"
+  },
+  {
+   "text": "Yawning may help cool your brain down.",
+   "visual": "yawning"
+  },
+  {
+   "text": "While you sleep, your brain clears out waste through a system scientists only recently described.",
+   "visual": "sleeping"
+  },
+  {
+   "text": "The feeling of déjà vu may happen when familiarity kicks in without a real memory behind it.",
+   "visual": "mirror"
+  },
+  {
+   "text": "Your brain can recognize a familiar face in a fraction of a second.",
+   "visual": "crowd of people"
+  },
+  {
+   "text": "And the brain keeps changing throughout your whole life, forming new connections as you learn.",
+   "visual": "neurons"
+  }
+ ],
+ "cta": "Follow for a new mind-blowing fact video every day."
+}

@@ -1,0 +1,50 @@
+{
+ "id": "013",
+ "topic": "ocean",
+ "title": "The deep sea is another planet",
+ "hook": "The deep sea is another planet. Here's why.",
+ "hook_text": "THE DEEP SEA IS ANOTHER PLANET",
+ "lines": [
+  {
+   "text": "Only a few dozen people have ever been to the deepest point of the ocean, Challenger Deep.",
+   "visual": "deep ocean"
+  },
+  {
+   "text": "The Mariana Trench is deeper than Mount Everest is tall.",
+   "visual": "ocean trench"
+  },
+  {
+   "text": "At the bottom, the pressure is over a thousand times what you feel at the surface.",
+   "visual": "submarine"
+  },
+  {
+   "text": "Most of the deep sea is pitch black, so many animals make their own light.",
+   "visual": "bioluminescence"
+  },
+  {
+   "text": "Anglerfish use a glowing lure on their heads to attract prey in the dark.",
+   "visual": "dark water"
+  },
+  {
+   "text": "Giant squid have the biggest eyes of any animal, about the size of a dinner plate.",
+   "visual": "squid"
+  },
+  {
+   "text": "Hydrothermal vents spew water hotter than 350 degrees Celsius, and life thrives around them.",
+   "visual": "underwater vent"
+  },
+  {
+   "text": "Some deep-sea creatures live without any sunlight at all, feeding on chemicals instead.",
+   "visual": "deep sea creature"
+  },
+  {
+   "text": "Scientists estimate that most species in the ocean haven't been discovered yet.",
+   "visual": "coral"
+  },
+  {
+   "text": "And the surface of Mars has been mapped in more detail than our own ocean floor.",
+   "visual": "ocean floor"
+  }
+ ],
+ "cta": "Follow for a new mind-blowing fact video every day."
+}

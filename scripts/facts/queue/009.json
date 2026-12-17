@@ -1,0 +1,50 @@
+{
+ "id": "009",
+ "topic": "animals",
+ "title": "Sharks are older than trees",
+ "hook": "Sharks are older than trees. Here's why.",
+ "hook_text": "SHARKS ARE OLDER THAN TREES",
+ "lines": [
+  {
+   "text": "Sharks have been around for over 400 million years, longer than trees have existed.",
+   "visual": "shark"
+  },
+  {
+   "text": "Greenland sharks can live for centuries. One was estimated to be around 400 years old.",
+   "visual": "arctic ocean"
+  },
+  {
+   "text": "Sharks don't have a single bone. Their skeletons are made of cartilage.",
+   "visual": "shark underwater"
+  },
+  {
+   "text": "Many sharks have to keep swimming to push water over their gills.",
+   "visual": "shark swimming"
+  },
+  {
+   "text": "Some sharks can sense the tiny electric fields that living animals give off.",
+   "visual": "shark closeup"
+  },
+  {
+   "text": "A shark can lose and regrow thousands of teeth in its lifetime.",
+   "visual": "shark teeth"
+  },
+  {
+   "text": "The whale shark is the biggest fish in the world, and it mostly eats tiny plankton.",
+   "visual": "whale shark"
+  },
+  {
+   "text": "Shark skin is covered in tiny tooth-like scales that help it glide through water.",
+   "visual": "blue ocean"
+  },
+  {
+   "text": "You're far more likely to be struck by lightning than bitten by a shark.",
+   "visual": "lightning"
+  },
+  {
+   "text": "And humans kill tens of millions of sharks every year, far more than sharks harm us.",
+   "visual": "fishing boat"
+  }
+ ],
+ "cta": "Follow for a new mind-blowing fact video every day."
+}
