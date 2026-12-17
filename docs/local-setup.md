@@ -1,0 +1,10 @@
+# Local setup task (run in a LOCAL Claude session on Jacob's computer, with Claude in Chrome)
+
+Jacob is non-technical. Act directly, keep tokens low, tell him in one short line only when he must act himself (CAPTCHA, phone code, Google 2-step, consent "Allow"). Never print any key, secret or auth code in chat or logs; pass secrets to `gh secret set NAME --repo Wnted/faceless-video-niche-research` via stdin only. Ask Jacob before creating/changing anything in Google Cloud. Stop and report if a step fails.
+
+1. **Pexels key**: sign in/up at https://www.pexels.com (Google sign-in if offered) → https://www.pexels.com/api/new/ (project "Faceless videos", description "Background footage for my own YouTube videos", URL https://youtube.com, accept terms) → Generate → save as secret `PEXELS_API_KEY`. Check with `gh secret list --repo Wnted/faceless-video-niche-research`.
+2. **2nd Google Cloud project** (upload quota). Existing: avian-outrider-517911-h6, quiz-shorts-517911 ("quiz-shorts"), disco-light-517911-d4 ("My Project 4368"); reuse disco-light if the quiz channel doesn't use it. Enable "YouTube Data API v3", OAuth consent screen (External, Jacob as test user), OAuth client type **Desktop app** → secrets `YT_CLIENT_ID_FACTS`, `YT_CLIENT_SECRET_FACTS`.
+3. **Two YouTube channels** on Jacob's account (https://www.youtube.com/channel_switcher → Create a channel): "Mind Blown Facts", "Stoic Mindset" (close alternative if taken). Phone verify at https://www.youtube.com/verify (Jacob enters the code).
+4. **Connect each channel**: run workflow `youtube-auth` for `facts`, then `motivation` (`gh workflow run youtube-auth.yml -f channel=<ch>` or the Actions tab; first run with empty code) → open the link in the run summary → sign in, choose the right channel → copy the http://localhost/?code=... address → run again with that code. Both must succeed.
+
+Finish: `git pull --rebase`, add one line "Local setup done: <what>" to the newest docs/handoff note, commit, push to main. (A cloud chat watches main and takes over from there.) Then tell Jacob in 3 lines what's done and what's left.
