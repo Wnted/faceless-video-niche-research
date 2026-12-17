@@ -19,6 +19,7 @@ Sandbox app "Quiz test" auth works (tiktok-auth succeeded 16:14); unaudited apps
 3. Do NOT put the production key/secret back yet (sandbox keeps working until approval). Note "review submitted" in the result line.
 
 ## C. Amazon affiliate links
+PROGRESS 2026-12-17 ~17:45: C DONE. Associates account approved-pending (US, tracking ID bigbrainqui04-20, website = Big Brain Quiz channel; add facts + stoic channel URLs in Associates Central once they exist). AFFILIATE_QUIZ/FACTS/MOTIVATION set (tagged search links; Stoic books via ISBN dp links). amazon.com is blocked for Claude in Chrome, Amazon CAPTCHA fails while the extension controls a tab (Jacob had to click Finish himself). Must get 3 sales by ~2027-06-15.
 1. Sign up at https://affiliate-program.amazon.com with Jacob's Amazon login (Jacob answers tax/payment himself; websites = the three YouTube channel URLs). Ask Jacob before submitting.
 2. SiteStripe short links: QUIZ = Trivial Pursuit + a trivia question book; FACTS = a best-selling fun-facts book; MOTIVATION = "Meditations" (Gregory Hays) + Seneca "Letters from a Stoic".
 3. `gh variable set AFFILIATE_QUIZ|AFFILIATE_FACTS|AFFILIATE_MOTIVATION -R Wnted/faceless-video-niche-research --body '<emoji line per product with link>\n(As an Amazon Associate I earn from qualifying purchases.)'`
