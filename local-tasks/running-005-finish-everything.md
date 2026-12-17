@@ -5,6 +5,7 @@ Repo: Wnted/faceless-video-niche-research (clone/pull it). Rules: local-tasks/RE
 Work in this order (most money first). If a step is blocked on Jacob, ask him, and if he doesn't answer, skip and go on.
 
 ## A. Facts + Stoic channels (biggest win: 6 more Shorts/day, all code is ready)
+PROGRESS 2026-12-17 ~17:30 (desktop chat): A1 done (PIXABAY_API_KEY set, tested 200). A2: phone already verified, but creating channels needs "advanced features": Jacob sent the 6 s video selfie, Google says up to 24 h. Then continue A3 (Chrome on DESKTOP-AJL6KTC, account has Big Brain Quiz).
 1. Pixabay key: log in at https://pixabay.com (Google sign-in ok) -> https://pixabay.com/api/docs/ shows "Your API key". `gh secret set PIXABAY_API_KEY -R Wnted/faceless-video-niche-research` (stdin).
 2. YouTube verification: https://www.youtube.com/verify. SMS to Jacob's number failed twice: try "Call me with an automated voice message" first, then another number Jacob has; last resort YouTube Studio -> Settings -> Channel -> Feature eligibility -> verify with video selfie/ID (Jacob does the camera part).
 3. Create channels at https://www.youtube.com/channel_switcher -> Create a channel: "Mind Blown Facts", "Stoic Mindset". Upload branding: assets/branding/facts_{profile,banner}.png and motivation_{profile,banner}.png; descriptions: facts = "Mind-blowing facts every day: science, history, animals and the world. Short, true and surprising.", stoic = "Daily Stoic wisdom from Marcus Aurelius, Seneca and Epictetus. Build discipline, calm and a strong mind."
