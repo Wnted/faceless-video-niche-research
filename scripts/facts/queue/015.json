@@ -2,57 +2,28 @@
  "id": "015",
  "topic": "science",
  "title": "Everyday things that are secretly science",
- "hook": "Everyday things that are secretly science. Here's why.",
- "hook_text": "EVERYDAY SCIENCE IS WILD",
+ "hook": "All of humanity fits in a sugar cube.",
+ "hook_text": "HUMANITY IN A SUGAR CUBE",
  "lines": [
   {
+   "text": "Atoms are almost entirely empty space. Squeeze it out of every human, and we would fit inside a sugar cube.",
+   "visual": "sugar cube",
+   "visual2": "crowd people"
+  },
+  {
+   "text": "Your phone's GPS has to correct for Einstein's relativity, or it would drift by kilometers every day.",
+   "visual": "phone map navigation",
+   "visual2": "satellite space"
+  },
+  {
    "text": "Hot water can sometimes freeze faster than cold water. It's called the Mpemba effect.",
-   "visual": "ice"
+   "visual": "boiling water",
+   "visual2": "ice cubes"
   },
   {
-   "text": "Glass is made by melting sand at very high temperatures.",
-   "visual": "glass"
-  },
-  {
-   "text": "A rainbow is actually a full circle. From the ground, we only see part of it.",
-   "visual": "rainbow"
-  },
-  {
-   "text": "Microwaves heat food by making water molecules vibrate.",
-   "visual": "kitchen"
-  },
-  {
-   "text": "The sky is blue because air scatters blue light more than red light.",
-   "visual": "blue sky"
-  },
-  {
-   "text": "Sunsets look red because sunlight travels through more air to reach you.",
-   "visual": "sunset"
-  },
-  {
-   "text": "Your phone's GPS has to correct for Einstein's relativity, or it would drift by kilometers each day.",
-   "visual": "satellite"
-  },
-  {
-   "text": "A teaspoon of a neutron star would weigh billions of tons.",
-   "visual": "stars"
-  },
-  {
-   "text": "Water expands when it freezes, which is why ice floats.",
-   "visual": "iceberg"
-  },
-  {
-   "text": "Lightning, auroras and neon signs all glow because of the same thing: energized gas giving off light.",
-   "visual": "neon lights"
-  },
-  {
-   "text": "If you could remove all the empty space inside the atoms of every human, all of humanity would fit inside a sugar cube.",
-   "visual": "sugar cube"
-  },
-  {
-   "text": "And every atom in your body except hydrogen was made inside stars.",
-   "visual": "galaxy"
+   "text": "And a rainbow is actually a full circle. From the ground you only see part of it.",
+   "visual": "rainbow",
+   "visual2": "rainbow sky"
   }
- ],
- "cta": "Follow for a new mind-blowing fact video every day."
+ ]
 }

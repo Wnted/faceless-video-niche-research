@@ -2,57 +2,33 @@
  "id": "014",
  "topic": "animals",
  "title": "Birds are smarter than you think",
- "hook": "Birds are smarter than you think. Here's why.",
- "hook_text": "BIRDS ARE GENIUSES",
+ "hook": "Crows remember your face for years.",
+ "hook_text": "CROWS REMEMBER YOUR FACE",
  "lines": [
   {
-   "text": "Crows can recognize human faces and remember people who treated them badly.",
-   "visual": "crow"
+   "text": "Crows recognize human faces and remember people who treated them badly. They even warn other crows.",
+   "visual": "crow",
+   "visual2": "crow closeup"
   },
   {
-   "text": "New Caledonian crows make their own tools out of twigs and leaves.",
-   "visual": "crow on branch"
+   "text": "New Caledonian crows build their own tools out of twigs and leaves.",
+   "visual": "crow on branch",
+   "visual2": "twigs"
   },
   {
-   "text": "Some parrots can learn hundreds of words.",
-   "visual": "parrot"
-  },
-  {
-   "text": "Pigeons were used to carry messages in both World Wars.",
-   "visual": "pigeons"
+   "text": "The Arctic tern flies from the Arctic to the Antarctic and back every year. That's the longest migration on Earth.",
+   "visual": "arctic tern",
+   "visual2": "seabird flying ocean"
   },
   {
    "text": "Hummingbirds are the only birds that can fly backwards.",
-   "visual": "hummingbird"
-  },
-  {
-   "text": "The Arctic tern migrates from the Arctic to the Antarctic and back every year.",
-   "visual": "seabird flying"
-  },
-  {
-   "text": "Owls can't move their eyes, so they rotate their heads up to 270 degrees.",
-   "visual": "owl"
-  },
-  {
-   "text": "Ravens have been seen planning ahead, saving tools for later use.",
-   "visual": "raven"
-  },
-  {
-   "text": "A peregrine falcon in a dive can go faster than 300 kilometers per hour.",
-   "visual": "falcon"
-  },
-  {
-   "text": "Woodpeckers hit trees up to twenty times a second, and special structures in their skulls help protect their brains.",
-   "visual": "woodpecker"
-  },
-  {
-   "text": "Some songbirds learn their songs from their parents, a bit like how human babies learn to talk.",
-   "visual": "songbird"
+   "visual": "hummingbird",
+   "visual2": "hummingbird flower"
   },
   {
    "text": "And birds are the living descendants of dinosaurs.",
-   "visual": "bird closeup"
+   "visual": "bird closeup",
+   "visual2": "dinosaur skeleton"
   }
- ],
- "cta": "Follow for a new mind-blowing fact video every day."
+ ]
 }

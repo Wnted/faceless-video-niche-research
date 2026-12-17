@@ -2,49 +2,28 @@
  "id": "003",
  "topic": "human body",
  "title": "Your body is doing crazy things right now",
- "hook": "Your body is doing crazy things right now, and you don't even notice.",
- "hook_text": "YOUR BODY IS INSANE",
+ "hook": "Your stomach acid can dissolve metal.",
+ "hook_text": "YOUR STOMACH DISSOLVES METAL",
  "lines": [
   {
-   "text": "Your stomach replaces the cells of its lining every few days, so its own acid doesn't digest you.",
-   "visual": "doctor"
+   "text": "So your stomach replaces its own lining every few days, or it would digest itself.",
+   "visual": "stomach anatomy",
+   "visual2": "doctor xray"
   },
   {
-   "text": "The smallest bone in your body is in your ear. It's about the size of a grain of rice.",
-   "visual": "ear closeup"
+   "text": "Babies are born with around 300 bones. Many fuse together, so adults end up with 206.",
+   "visual": "newborn baby",
+   "visual2": "skeleton xray"
   },
   {
-   "text": "You make around one to one and a half liters of saliva every single day.",
-   "visual": "drinking water"
+   "text": "Laid end to end, your blood vessels would stretch about one hundred thousand kilometers. That wraps around Earth twice.",
+   "visual": "blood cells",
+   "visual2": "earth from space"
   },
   {
-   "text": "One study estimated that the human nose can tell apart more than a trillion different smells.",
-   "visual": "smelling flowers"
-  },
-  {
-   "text": "Your heart beats around one hundred thousand times a day, without you ever telling it to.",
-   "visual": "running athlete"
-  },
-  {
-   "text": "Babies are born with around 300 bones, but many fuse together, leaving adults with 206.",
-   "visual": "newborn baby"
-  },
-  {
-   "text": "Laid end to end, your blood vessels would stretch around one hundred thousand kilometers, enough to wrap around Earth twice.",
-   "visual": "blood cells"
-  },
-  {
-   "text": "You're about a centimeter taller in the morning, because the discs in your spine get squeezed during the day.",
-   "visual": "morning stretch"
-  },
-  {
-   "text": "Humans are the only animals known to blush.",
-   "visual": "smiling face"
-  },
-  {
-   "text": "And your brain uses about twenty percent of your energy, while being only two percent of your weight.",
-   "visual": "thinking person"
+   "text": "And you are about one centimeter taller in the morning, because the discs in your spine get squeezed during the day.",
+   "visual": "morning stretch bed",
+   "visual2": "spine model"
   }
- ],
- "cta": "Follow for a new mind-blowing fact video every day."
+ ]
 }

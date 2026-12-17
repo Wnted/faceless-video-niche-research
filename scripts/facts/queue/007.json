@@ -2,49 +2,33 @@
  "id": "007",
  "topic": "history",
  "title": "Ancient Rome was weirder than you think",
- "hook": "Ancient Rome was weirder than you think. Here's why.",
- "hook_text": "ANCIENT ROME WAS WEIRD",
+ "hook": "Romans washed their clothes in pee.",
+ "hook_text": "ROMANS WASHED WITH PEE",
  "lines": [
   {
-   "text": "Romans used urine to clean their clothes, and Emperor Vespasian even put a tax on collecting it.",
-   "visual": "ancient rome"
+   "text": "Urine was so useful for cleaning that Emperor Vespasian put a tax on collecting it.",
+   "visual": "ancient rome ruins",
+   "visual2": "roman emperor statue"
   },
   {
-   "text": "Wealthy Romans sometimes ate dormice, fattened up in special clay jars.",
-   "visual": "roman ruins"
+   "text": "Roman public toilets had no walls. People sat side by side and chatted.",
+   "visual": "ancient stone toilets",
+   "visual2": "roman ruins"
   },
   {
-   "text": "Roman concrete is so durable that some harbor structures have survived in seawater for two thousand years.",
-   "visual": "roman harbor"
+   "text": "Rich Romans ate dormice, fattened up inside special clay jars.",
+   "visual": "dormouse",
+   "visual2": "clay pots"
   },
   {
-   "text": "The Colosseum could be covered by a giant retractable awning called the velarium.",
-   "visual": "colosseum"
+   "text": "Purple dye was so expensive that only the elite were allowed to wear it.",
+   "visual": "purple fabric",
+   "visual2": "roman toga"
   },
   {
-   "text": "Romans had public toilets where people sat side by side with no walls between them.",
-   "visual": "ancient stone"
-  },
-  {
-   "text": "Purple dye was so expensive that wearing it was restricted to the elite.",
-   "visual": "purple fabric"
-  },
-  {
-   "text": "Emperor Caligula reportedly planned to make his favorite horse a consul.",
-   "visual": "horse statue"
-  },
-  {
-   "text": "Roman soldiers were sometimes given an allowance to buy salt, which may be linked to the word salary.",
-   "visual": "salt"
-  },
-  {
-   "text": "Gladiators were often celebrities, and some had fans who scribbled graffiti about them.",
-   "visual": "gladiator"
-  },
-  {
-   "text": "And the Romans built over 400,000 kilometers of roads across their empire.",
-   "visual": "roman road"
+   "text": "And Roman concrete is so tough that some harbors have stood in seawater for two thousand years.",
+   "visual": "roman harbor",
+   "visual2": "sea waves rocks"
   }
- ],
- "cta": "Follow for a new mind-blowing fact video every day."
+ ]
 }

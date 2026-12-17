@@ -2,49 +2,33 @@
  "id": "008",
  "topic": "space",
  "title": "The Moon is stranger than you think",
- "hook": "The Moon is stranger than you think. Here's why.",
- "hook_text": "THE MOON IS STRANGE",
+ "hook": "The Moon smells like gunpowder.",
+ "hook_text": "THE MOON SMELLS LIKE GUNPOWDER",
  "lines": [
   {
-   "text": "The Moon is slowly drifting away from Earth, about 3.8 centimeters every year.",
-   "visual": "moon"
+   "text": "Apollo astronauts said moon dust smelled like spent gunpowder, and it's sharp like broken glass.",
+   "visual": "astronaut moon",
+   "visual2": "gunpowder smoke"
   },
   {
-   "text": "We always see the same side of the Moon, because it spins exactly once per orbit.",
-   "visual": "full moon"
+   "text": "The Moon drifts almost four centimeters away from Earth every single year.",
+   "visual": "moon night sky",
+   "visual2": "earth and moon"
   },
   {
-   "text": "Footprints left by astronauts could last for millions of years, because there's no wind to erase them.",
-   "visual": "moon surface"
+   "text": "One day on the Moon, sunrise to sunrise, lasts about 29 Earth days.",
+   "visual": "moonrise",
+   "visual2": "lunar landscape"
   },
   {
-   "text": "A day on the Moon, from sunrise to sunrise, lasts about 29.5 Earth days.",
-   "visual": "moonrise"
+   "text": "We always see the same side of the Moon, because it spins exactly once every orbit.",
+   "visual": "full moon",
+   "visual2": "moon phases"
   },
   {
-   "text": "Temperatures on the Moon swing from about 120 degrees Celsius in the day to minus 130 at night.",
-   "visual": "lunar landscape"
-  },
-  {
-   "text": "Moon dust is sharp and jagged, and Apollo astronauts said it smelled like spent gunpowder.",
-   "visual": "astronaut"
-  },
-  {
-   "text": "The Moon has moonquakes, some lasting much longer than earthquakes do.",
-   "visual": "crater"
-  },
-  {
-   "text": "Most scientists think the Moon formed when a Mars-sized object smashed into the early Earth.",
-   "visual": "planet earth space"
-  },
-  {
-   "text": "Twelve people have walked on the Moon, all between 1969 and 1972.",
-   "visual": "rocket launch"
-  },
-  {
-   "text": "And without the Moon, Earth's tides would be much smaller.",
-   "visual": "ocean waves"
+   "text": "And temperatures swing from 120 degrees in the day to minus 130 at night.",
+   "visual": "moon surface",
+   "visual2": "frost ice"
   }
- ],
- "cta": "Follow for a new mind-blowing fact video every day."
+ ]
 }

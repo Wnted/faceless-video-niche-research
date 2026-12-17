@@ -101,14 +101,15 @@ def make_facts(a, seed, rng):
                           grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
         title = f"{sc['title']} #{t} #motivation #stoicism #shorts"[:100]
         desc = (f"{sc['title']}\n\nFollow for daily stoic wisdom and discipline.\n\n"
-                f"#motivation #{t} #stoicism #discipline #mindset #selfimprovement #shorts\nVideo clips: Pexels.")
+                f"#motivation #{t} #stoicism #discipline #mindset #selfimprovement #shorts\n{facts.credit()}")
         cap = f"{sc['title']} #motivation #stoicism #mindset #fyp"
         tags = ["motivation", "stoicism", sc["topic"], "discipline", "mindset", "self improvement", "shorts"]
     else:
-        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed)
-        title = f"{sc['title']} (Ep {ep}) #{t}facts #facts #shorts"[:100]
-        desc = f"{sc['title']}\n\nFollow for a new fact video every day.\n\n#facts #{t} #didyouknow #learnontiktok #shorts\nVideo clips: Pexels."
-        cap = f"{sc['title']} 🤯 #facts #{t} #didyouknow #fyp"
+        # Shorts: no spoken CTA, no "FACT n/N" pill (long-form keeps both via longform_facts.py)
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)
+        title = f"{sc['title']} #{t}facts #shorts"[:100]
+        desc = f"{sc['title']}\n\nFollow for a new fact video every day.\n\n#facts #{t}facts #shorts\n{facts.credit()}"
+        cap = f"{sc['title']} 🤯 #facts #{t}facts #didyouknow"
         tags = ["facts", sc["topic"], "did you know", "shorts"]
     meta = {"file": mp4.name, "title": title, "description": desc, "category": sc["topic"], "seed": seed, "arms": arms,
             "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, "script": sc["id"]}

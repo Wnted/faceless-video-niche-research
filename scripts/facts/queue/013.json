@@ -2,49 +2,28 @@
  "id": "013",
  "topic": "ocean",
  "title": "The deep sea is another planet",
- "hook": "The deep sea is another planet. Here's why.",
- "hook_text": "THE DEEP SEA IS ANOTHER PLANET",
+ "hook": "Giant squid have eyes as big as plates.",
+ "hook_text": "EYES THE SIZE OF PLATES",
  "lines": [
   {
-   "text": "Only a few dozen people have ever been to the deepest point of the ocean, Challenger Deep.",
-   "visual": "deep ocean"
+   "text": "Their eyes are the biggest of any animal, around the size of a dinner plate.",
+   "visual": "squid",
+   "visual2": "dinner plate"
   },
   {
-   "text": "The Mariana Trench is deeper than Mount Everest is tall.",
-   "visual": "ocean trench"
+   "text": "The barreleye fish has a see-through head, and its glowing green eyes look up through it.",
+   "visual": "deep sea fish",
+   "visual2": "fish eyes closeup"
   },
   {
-   "text": "At the bottom, the pressure is over a thousand times what you feel at the surface.",
-   "visual": "submarine"
+   "text": "Vents on the sea floor spew water hotter than 350 degrees, and life still thrives around them.",
+   "visual": "underwater volcano vent",
+   "visual2": "deep sea creature"
   },
   {
-   "text": "Most of the deep sea is pitch black, so many animals make their own light.",
-   "visual": "bioluminescence"
-  },
-  {
-   "text": "Anglerfish use a glowing lure on their heads to attract prey in the dark.",
-   "visual": "dark water"
-  },
-  {
-   "text": "Giant squid have the biggest eyes of any animal, about the size of a dinner plate.",
-   "visual": "squid"
-  },
-  {
-   "text": "Hydrothermal vents spew water hotter than 350 degrees Celsius, and life thrives around them.",
-   "visual": "underwater vent"
-  },
-  {
-   "text": "Some deep-sea creatures live without any sunlight at all, feeding on chemicals instead.",
-   "visual": "deep sea creature"
-  },
-  {
-   "text": "Scientists estimate that most species in the ocean haven't been discovered yet.",
-   "visual": "coral"
-  },
-  {
-   "text": "And the surface of Mars has been mapped in more detail than our own ocean floor.",
-   "visual": "ocean floor"
+   "text": "And most of the deep sea is pitch black, so many animals make their own light.",
+   "visual": "bioluminescence",
+   "visual2": "jellyfish glowing"
   }
- ],
- "cta": "Follow for a new mind-blowing fact video every day."
+ ]
 }
