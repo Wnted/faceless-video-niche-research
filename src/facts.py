@@ -56,6 +56,10 @@ def _pixabay(query, dur, tmp, used, rng, landscape, key):
     hits = [h for h in r.get("hits", []) if ("pb", h["id"]) not in used and h.get("duration", 0) >= min(dur, 4)]
     if not hits: return None
     def portrait(h): v = h["videos"].get("large") or h["videos"]["medium"]; return v.get("height", 0) > v.get("width", 1)
+    words = {w for w in query.lower().split() if len(w) > 2}
+    def match(h): return len(words & {w for t in h.get("tags", "").lower().split(",") for w in t.split()})
+    hits.sort(key=match, reverse=True)  # QA #4: clips tagged with the query's words first, so the clip shows what the line says
+    best = match(hits[0]); hits = [h for h in hits if match(h) == best] if best else hits
     pref = [h for h in hits if portrait(h) != landscape]
     h = rng.choice((pref or hits)[:6]); used.add(("pb", h["id"]))
     for size in ("medium", "small", "large"):  # medium = 1080p; large is often 4K and ten 4K decoders OOM the runner
@@ -77,12 +81,12 @@ def pexels_clip(query, dur, tmp, used, rng, landscape=False):
     return None
 
 
-def caption_png(words, hi, style, path):
+def caption_png(words, hi, style, path, cx=500, maxw=960):
     """Caption chunk; word index `hi` highlighted."""
     im = Image.new("RGBA", (1000, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     f = R.font("Black", 92); text = [w.upper() for w in words]
-    while sum(d.textlength(w + " ", font=f) for w in text) > 960 and f.size > 50: f = R.font("Black", f.size - 6)
-    x = (1000 - sum(d.textlength(w + " ", font=f) for w in text)) / 2
+    while sum(d.textlength(w + " ", font=f) for w in text) > maxw and f.size > 44: f = R.font("Black", f.size - 6)
+    x = cx - sum(d.textlength(w + " ", font=f) for w in text) / 2
     for i, w in enumerate(text):
         d.text((x, 130), w, font=f, fill=style[0] if i == hi else (255, 255, 255), anchor="lm",
                stroke_width=9, stroke_fill=style[1])
@@ -97,10 +101,10 @@ def badge_png(text, path, color):
     d.text((500, 70), text, font=f, fill=(0, 0, 0), anchor="mm"); im.save(path)
 
 
-def hook_png(text, path):
+def hook_png(text, path, cx=500, maxw=940):
     im = Image.new("RGBA", (1000, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    f, lines = R.wrap(d, text.upper(), "Black", 104, 940, 4)
-    R.center_text(d, lines, f, 500, 20, (255, 255, 255), stroke=10, stroke_fill=(0, 0, 0)); im.save(path)
+    f, lines = R.wrap(d, text.upper(), "Black", 104, maxw, 4)
+    R.center_text(d, lines, f, cx, 20, (255, 255, 255), stroke=10, stroke_fill=(0, 0, 0)); im.save(path)
 
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
@@ -118,7 +122,9 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         a = tts(s["text"], voice); d = len(a) / R.SR
         s["start"], s["dur"] = t, d + 0.25
         audio.append((t, a)); t += s["dur"]
-    total = t + 0.4
+    tail = 0.4 if land else 0.0  # QA #5: Shorts end right after the last word so the replay loops into the hook
+    if not land: segs[-1]["dur"] -= 0.15; t -= 0.15
+    total = t + tail
     # audio: voice + quiet pad + whoosh on cuts
     mix = R.pad(total + 1, np.random.default_rng(seed)) * 0.7
     for s in segs[1:]: audio.append((s["start"] - 0.1, R.whoosh(vol=0.08)))
@@ -128,7 +134,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     # visuals: a line over ~4 s is split into 2-3 pieces (different clips), each with a slow zoom
     inputs, filters, k = [], [], 0
     for si, s in enumerate(segs):
-        dur = s["dur"] + (0.4 if si == len(segs) - 1 else 0)
+        dur = s["dur"] + (tail if si == len(segs) - 1 else 0)
         n = 1 if dur <= 4.2 else min(3, max(2, math.ceil(dur / 3.0)))
         queries = [s["visual"], s.get("visual2") or s["visual"], s["visual"]]
         for pi in range(n):
@@ -147,7 +153,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
             frames = int(pd * 30) + 1; rate = 0.0006 * rng.uniform(0.8, 1.3)
             z = f"1+{rate:.5f}*on" if rng.random() < 0.6 else f"{1 + rate * frames:.4f}-{rate:.5f}*on"  # zoom in or out
             filters.append(f"[{k}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
-                           f"setsar=1,{grade},trim=duration={pd:.3f},setpts=PTS-STARTPTS,"
+                           f"setsar=1,{grade},scale=out_range=tv,trim=duration={pd:.3f},setpts=PTS-STARTPTS,"
                            f"scale={2 * W}:{2 * H},zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps=30,"
                            f"setsar=1[v{k}]")
             k += 1
@@ -156,7 +162,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     def add_png(path, x, y, a, b):
         nonlocal n_in
         inputs.extend(["-i", str(path)]); overlays.append((n_in, x, y, a, b)); n_in += 1
-    hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp); add_png(hp, X, 140 if land else 330, 0, max(2.5, segs[0]["start"] + segs[0]["dur"]))
+    hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp, *((500, 940) if land else (460, 800))); add_png(hp, X, 140 if land else 330, 0, max(2.5, segs[0]["start"] + segs[0]["dur"]))
     nfacts = len(script["lines"])
     for s in segs:
         if s["kind"] == "fact" and badge:
@@ -167,7 +173,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         for c, ch in enumerate(chunks):
             for wi, w in enumerate(ch):
                 wd = speak * (len(w) + 1) / tot
-                p = Path(tmp) / f"c{len(overlays)}.png"; caption_png(ch, wi, style, p)
+                p = Path(tmp) / f"c{len(overlays)}.png"; caption_png(ch, wi, style, p, *((500, 960) if land else (440, 760)))
                 add_png(p, X, H - 300 if land else 1080, t0, t0 + wd); t0 += wd
     chain, last = [], "base"
     for j, (idx, x, y, a, b) in enumerate(overlays):
@@ -175,7 +181,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     fg = Path(tmp) / "graph.txt"; fg.write_text(";".join(filters + chain))
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", str(wav), "-filter_complex_script", str(fg),
            "-map", f"[{last}]", "-map", f"{n_in}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
+           "-pix_fmt", "yuv420p", "-color_range", "tv", "-af", R.LOUDNORM, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
     subprocess.run(cmd, check=True); shutil.rmtree(tmp, ignore_errors=True)
     global LAST_SOURCES
     LAST_SOURCES = {u[0] for u in used}
