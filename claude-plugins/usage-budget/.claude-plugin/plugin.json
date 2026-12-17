@@ -1,0 +1,1 @@
+{ "name": "usage-budget", "version": "0.1.0", "description": "Shows session and weekly Claude usage, keeps 4% of weekly usage per remaining day for you, and stops [automation] runs that would eat into it.", "types": "./types/index.d.ts" }

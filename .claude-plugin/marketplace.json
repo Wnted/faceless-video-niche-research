@@ -1,0 +1,4 @@
+{ "name": "wnted-tools", "owner": { "name": "Wnted" },
+  "plugins": [
+    { "name": "usage-budget", "source": "./claude-plugins/usage-budget", "description": "Session + weekly usage meter; keeps 4% of weekly usage per remaining day for you; pauses [automation] runs past that." },
+    { "name": "chat-handoff", "source": "./claude-plugins/chat-handoff", "description": "Says when a chat is big enough to start a new one; /handoff writes a note to the repo and your Obsidian vault with git." } ] }

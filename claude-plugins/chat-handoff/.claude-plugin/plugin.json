@@ -1,0 +1,1 @@
+{ "name": "chat-handoff", "version": "0.1.0", "description": "Tells you when a chat has grown big enough to start a new one, and writes a handoff note to the repo and your Obsidian vault with git.", "types": "./types/index.d.ts" }
