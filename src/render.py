@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
 W, H, FPS, SR = 1080, 1920, 30, 24000
-CD = 2.4  # countdown seconds
+CD = 2.1  # countdown seconds (was 2.4; shorter keeps 5-question Shorts near 40 s)
 _font_cache = {}
 
 THEMES = [  # bg top, bg bottom, card, accent, text, option bg
@@ -199,7 +199,7 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
         if i > 1: clips.append((t, whoosh()))
         lead = hd if i == 1 else 0.25
         ql = say(q["q"], t + lead)
-        qd = ql + lead + 0.4
+        qd = ql + lead + 0.25
         segs.append((t, qd, "q", i)); t += qd
         for s in range(3):
             clips.append((t + s * CD / 3, tone([1500], 0.06, 60, 0.35)))
@@ -207,7 +207,7 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0):
         clips.append((t, tone([880, 1320, 1760], 0.7, 6, 0.3)))
         last = i == n
         al = say(f"It's {q['answer']}." + (" How many did you get?" if last else ""), t + 0.2)
-        rd = max(1.3, al + (0.3 if last else 0.4))
+        rd = max(1.1, al + 0.3)
         segs.append((t, rd, "reveal", i)); t += rd
     total = t
 
