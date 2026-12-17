@@ -17,10 +17,10 @@ jobs:
       - uses: actions/checkout@v4
         with: {sparse-checkout: state}
       - id: g
-        env: {P: "${{ secrets.PEXELS_API_KEY }}", T: "${{ secrets.YT_REFRESH_TOKEN_FACTS }}"}
+        env: {P: "${{ secrets.PEXELS_API_KEY || secrets.PIXABAY_API_KEY }}", T: "${{ secrets.YT_REFRESH_TOKEN_FACTS }}"}
         run: |
           if [ -n "$P" ] && { [ -f state/yt_motivation.enc ] || { [ "motivation" = facts ] && [ -n "$T" ]; }; }; then echo go=true >> $GITHUB_OUTPUT
-          else echo "Not set up yet (needs PEXELS_API_KEY + youtube-auth for motivation) - skipping"; echo go=false >> $GITHUB_OUTPUT; fi
+          else echo "Not set up yet (needs PEXELS_API_KEY or PIXABAY_API_KEY + youtube-auth for motivation) - skipping"; echo go=false >> $GITHUB_OUTPUT; fi
   make:
     needs: gate
     if: needs.gate.outputs.go == 'true' && vars.PAUSED != 'true' && vars.PAUSED_MOTIVATION != 'true'
@@ -38,7 +38,7 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
-      - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}"}
+      - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: python src/make_video.py --channel motivation --out out
       - name: Upload to YouTube   # 2nd Google project (_FACTS secrets) carries facts + motivation quota
         env:

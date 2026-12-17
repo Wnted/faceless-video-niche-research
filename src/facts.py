@@ -29,23 +29,49 @@ def mark_done(path):
     done.mkdir(parents=True, exist_ok=True); shutil.move(str(path), done / path.name)
 
 
+def _download(url, tmp, used):
+    out = Path(tmp) / f"clip{len(used)}.mp4"
+    out.write_bytes(requests.get(url, timeout=60).content)
+    return out
+
+
+def _pexels(query, dur, tmp, used, rng, landscape, key):
+    r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": key}, timeout=20,
+                     params={"query": query, "orientation": "landscape" if landscape else "portrait", "size": "medium", "per_page": 15}).json()
+    vids = [v for v in r.get("videos", []) if ("px", v["id"]) not in used and v["duration"] >= min(dur, 4)]
+    if not vids: return None
+    v = rng.choice(vids[:6]); used.add(("px", v["id"]))
+    files = sorted((f for f in v["video_files"] if f.get("height") and (f["height"] >= f.get("width", 0)) != landscape),
+                   key=lambda f: abs(max(f["height"], f.get("width", 0)) - 1920))
+    return _download(files[0]["link"], tmp, used) if files else None
+
+
+def _pixabay(query, dur, tmp, used, rng, landscape, key):
+    """Pixabay videos are mostly landscape; for Shorts prefer portrait hits, else the center crop is used."""
+    r = requests.get("https://pixabay.com/api/videos/", timeout=20,
+                     params={"key": key, "q": query[:100], "per_page": 20, "safesearch": "true"}).json()
+    hits = [h for h in r.get("hits", []) if ("pb", h["id"]) not in used and h.get("duration", 0) >= min(dur, 4)]
+    if not hits: return None
+    def portrait(h): v = h["videos"].get("large") or h["videos"]["medium"]; return v.get("height", 0) > v.get("width", 1)
+    pref = [h for h in hits if portrait(h) != landscape]
+    h = rng.choice((pref or hits)[:6]); used.add(("pb", h["id"]))
+    for size in ("large", "medium", "small"):
+        v = h["videos"].get(size) or {}
+        if v.get("url"): return _download(v["url"], tmp, used)
+    return None
+
+
 def pexels_clip(query, dur, tmp, used, rng, landscape=False):
-    key = os.environ.get("PEXELS_API_KEY")
-    if not key: return None
-    try:
-        r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": key}, timeout=20,
-                         params={"query": query, "orientation": "landscape" if landscape else "portrait", "size": "medium", "per_page": 15}).json()
-        vids = [v for v in r.get("videos", []) if v["id"] not in used and v["duration"] >= min(dur, 4)]
-        if not vids: return None
-        v = rng.choice(vids[:6]); used.add(v["id"])
-        files = sorted((f for f in v["video_files"] if f.get("height") and (f["height"] >= f.get("width", 0)) != landscape),
-                       key=lambda f: abs(max(f["height"], f.get("width", 0)) - 1920))
-        if not files: return None
-        out = Path(tmp) / f"clip{len(used)}.mp4"
-        out.write_bytes(requests.get(files[0]["link"], timeout=60).content)
-        return out
-    except Exception as e:
-        print("pexels failed:", query, e); return None
+    """Stock clip for a line: Pexels (PEXELS_API_KEY) then Pixabay (PIXABAY_API_KEY). None -> gradient background."""
+    for fn, env in ((_pexels, "PEXELS_API_KEY"), (_pixabay, "PIXABAY_API_KEY")):
+        key = os.environ.get(env)
+        if not key: continue
+        try:
+            clip = fn(query, dur, tmp, used, rng, landscape, key)
+            if clip: return clip
+        except Exception as e:
+            print(env, "failed:", query, e)
+    return None
 
 
 def caption_png(words, hi, style, path):

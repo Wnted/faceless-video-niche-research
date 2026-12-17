@@ -23,7 +23,7 @@ jobs:
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
       - run: python src/check_scripts.py --channel ${{ matrix.channel }}
-      - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}"}
+      - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: python src/make_video.py --channel ${{ matrix.channel }} --out out
       - uses: actions/upload-artifact@v4
         with: {name: "smoke-${{ matrix.channel }}", path: "out/*", retention-days: 5}
