@@ -1,4 +1,6 @@
-# Handoff: faceless video system (2026-12-17, 16:40 UTC)
+# Handoff: faceless video system (2026-12-17, 16:40 UTC; updated 17:00)
+
+**17:00 update:** Jacob dropped the many local chats. 002-004 merged into ONE task `local-tasks/005-finish-everything.md` (A Facts+Stoic channels, B TikTok review submit, C Amazon affiliate, D handles, E restart Claude without admin so cloud chats can attach the laptop). Started as one local session card. TikTok sandbox auth now WORKS (tiktok-auth 16:14); unaudited app can only post privately -> needs review (005 B). Cloud check-in 21:00 UTC (trig_015E6U6VRJ6w19y1CKuwj9dv).
 
 Merges the 14:42 note (this repo) and the 15:30 TikTok-sandbox note (Wnted/second-brain, Claude Handoffs/2026-12-17-1530-faceless-video-tiktok-sandbox.md).
 
@@ -12,7 +14,7 @@ Earn AS MUCH money as possible (not just the Claude Max subscription) with facel
 - **Stock footage**: Pexels paused new API keys → `src/facts.py` now tries Pexels then **Pixabay** (PIXABAY_API_KEY). `facts.build(size=...)` supports 16:9. Vertical smoke test passed after the change.
 - **Affiliate (NEW)**: `upload_youtube.py` puts repo variable AFFILIATE_<QUIZ|FACTS|MOTIVATION> (via env AFFILIATE_LINE) on top of every description. Variables not set yet.
 - **Branding**: assets/branding/{quiz,facts,motivation}_{profile,banner}.png (tools/make_branding.py).
-- **TikTok**: renamed @bigbrainquiz82 "Big Brain Quiz", old videos deleted. Sandbox app "Quiz test" (id 7720275588631513096) saved with Login Kit + Content Posting; ToS/Privacy gists; TIKTOK_CLIENT_KEY = sandbox key. **TIKTOK_CLIENT_SECRET is wrong** (tiktok-auth run 50087805390: invalid_client) -> see 15:30 note steps 1-3 (fix secret, fresh code, demo video, submit review, then production key/secret back).
+- **TikTok**: renamed @bigbrainquiz82 "Big Brain Quiz", old videos deleted. Sandbox app "Quiz test" (id 7720275588631513096) saved with Login Kit + Content Posting; ToS/Privacy gists; TIKTOK_CLIENT_KEY = sandbox key. Sandbox auth works (fixed 16:14); next: demo video + submit review (005 B), then production key/secret back after approval.
 - **Google**: 2nd project disco-light-517911-d4 has YouTube API + Desktop OAuth client; secrets YT_CLIENT_ID_FACTS/SECRET_FACTS set. YT_CLIENT_SECRET (main) rotated, old one disabled.
 - **Scheduled cloud tasks**: weekly script writer `trig_01Vo6Wko91F3T9xyYsouCfJ9` (Sun 18:00 CET), research review `trig_01M4he2kuaU2pMa4au1pb48D` (Mon 11:12 UTC).
 
