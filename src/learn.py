@@ -39,11 +39,13 @@ def choose(options: dict, rng=random, channel="quiz") -> dict:
 
 
 def sync_channel(key, vids, channel="quiz"):
-    """Find manually uploaded videos on the channel and link them to what we made via '(Ep N)' in the title."""
+    """Find manually uploaded videos on the channel and link them to what we made via '(Ep N)' in the title,
+    or via the exact title (quiz titles no longer carry '(Ep N)')."""
     cfg = ROOT / "state/config.json"; made_p = sp("made", channel)
     if not made_p.exists(): return vids
     handle = json.loads(cfg.read_text()).get("youtube_handle") if channel == "quiz" and cfg.exists() else None
     made = {m["ep"]: m for m in json.loads(made_p.read_text())}
+    by_title = {m["title"].strip(): ep for ep, m in made.items()}
     api = "https://www.googleapis.com/youtube/v3/"
     # channel id from one of our own uploads (survives handle renames), else from the handle
     q = {"part": "contentDetails", "key": key}
@@ -64,9 +66,10 @@ def sync_channel(key, vids, channel="quiz"):
         for it in r.get("items", []):
             sn = it["snippet"]; vid = sn["resourceId"]["videoId"]
             m = re.search(r"\(Ep (\d+)\)", sn["title"])
-            if vid in known or not m or int(m.group(1)) not in made: continue
+            ep = int(m.group(1)) if m else by_title.get(sn["title"].strip())
+            if vid in known or ep not in made: continue
             vids.append({"id": vid, "published": sn["publishedAt"].replace("Z", "+00:00"),
-                         "arms": made[int(m.group(1))]["arms"], "ep": int(m.group(1))}); known.add(vid)
+                         "arms": made[ep]["arms"], "ep": ep}); known.add(vid)
         token = r.get("nextPageToken")
         if not token: break
     return vids
