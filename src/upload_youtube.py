@@ -15,7 +15,7 @@ VIDS = ROOT / "state" / ("videos.json" if CH == "quiz" else f"videos_{CH}.json")
 
 def main(meta_path):
     meta = json.loads(Path(meta_path).read_text())
-    creds = Credentials(None, refresh_token=os.environ.get("YT_REFRESH_TOKEN") or yt_auth.load(CH, os.environ["YT_CLIENT_SECRET"]), client_id=os.environ["YT_CLIENT_ID"],
+    creds = Credentials(None, refresh_token=os.environ.get("YT_REFRESH_TOKEN") or yt_auth.load(os.environ.get("YT_TOKEN_CHANNEL") or CH, os.environ["YT_CLIENT_SECRET"]), client_id=os.environ["YT_CLIENT_ID"],
                         client_secret=os.environ["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token",
                         scopes=["https://www.googleapis.com/auth/youtube.upload"])
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)

@@ -29,17 +29,17 @@ def mark_done(path):
     done.mkdir(parents=True, exist_ok=True); shutil.move(str(path), done / path.name)
 
 
-def pexels_clip(query, dur, tmp, used, rng):
+def pexels_clip(query, dur, tmp, used, rng, landscape=False):
     key = os.environ.get("PEXELS_API_KEY")
     if not key: return None
     try:
         r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": key}, timeout=20,
-                         params={"query": query, "orientation": "portrait", "size": "medium", "per_page": 15}).json()
+                         params={"query": query, "orientation": "landscape" if landscape else "portrait", "size": "medium", "per_page": 15}).json()
         vids = [v for v in r.get("videos", []) if v["id"] not in used and v["duration"] >= min(dur, 4)]
         if not vids: return None
         v = rng.choice(vids[:6]); used.add(v["id"])
-        files = sorted((f for f in v["video_files"] if f.get("height") and f["height"] >= f.get("width", 0)),
-                       key=lambda f: abs(f["height"] - 1920))
+        files = sorted((f for f in v["video_files"] if f.get("height") and (f["height"] >= f.get("width", 0)) != landscape),
+                       key=lambda f: abs(max(f["height"], f.get("width", 0)) - 1920))
         if not files: return None
         out = Path(tmp) / f"clip{len(used)}.mp4"
         out.write_bytes(requests.get(files[0]["link"], timeout=60).content)
@@ -74,7 +74,8 @@ def hook_png(text, path):
     R.center_text(d, lines, f, 500, 20, (255, 255, 255), stroke=10, stroke_fill=(0, 0, 0)); im.save(path)
 
 
-def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15"):
+def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920)):
+    W, H = size; land = W > H; X = (W - 1000) // 2  # overlays are 1000 px wide
     rng = random.Random(seed); style = STYLES[style_idx % len(STYLES)]
     tmp = tempfile.mkdtemp()
     segs = [{"text": script["hook"], "visual": script["lines"][0]["visual"], "kind": "hook"}]
@@ -96,33 +97,33 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     inputs, filters = [], []
     for k, s in enumerate(segs):
         dur = s["dur"] + (0.4 if k == len(segs) - 1 else 0)
-        clip = pexels_clip(s["visual"], dur, tmp, used, rng)
+        clip = pexels_clip(s["visual"], dur, tmp, used, rng, land)
         if clip:
             inputs += ["-stream_loop", "-1", "-t", f"{dur:.3f}", "-i", str(clip)]
         else:
             bg = Path(tmp) / f"bg{k}.png"; R.gradient((20, 20, 40), (60, 30, 90), np.random.default_rng(k)).save(bg)
             inputs += ["-loop", "1", "-t", f"{dur:.3f}", "-i", str(bg)]
         z = 1.0 + 0.0006 * rng.choice([1, -1])
-        filters.append(f"[{k}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,"
+        filters.append(f"[{k}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
                        f"setsar=1,{grade},trim=duration={dur:.3f},setpts=PTS-STARTPTS[v{k}]")
     filters.append("".join(f"[v{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[base]")
     n_in = len(segs)
     def add_png(path, x, y, a, b):
         nonlocal n_in
         inputs.extend(["-i", str(path)]); overlays.append((n_in, x, y, a, b)); n_in += 1
-    hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp); add_png(hp, 40, 330, 0, segs[0]["start"] + segs[0]["dur"])
+    hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp); add_png(hp, X, 140 if land else 330, 0, segs[0]["start"] + segs[0]["dur"])
     nfacts = len(script["lines"])
     for s in segs:
         if s["kind"] == "fact" and badge:
             bp = Path(tmp) / f"b{s['n']}.png"; badge_png(f"{badge} {s['n']}/{nfacts}", bp, style[0])
-            add_png(bp, 40, 260, s["start"], s["start"] + s["dur"])
+            add_png(bp, X, 50 if land else 260, s["start"], s["start"] + s["dur"])
         words = s["text"].split(); chunks = [words[i:i + 3] for i in range(0, len(words), 3)]
         speak = s["dur"] - 0.25; tot = sum(len(w) + 1 for w in words); t0 = s["start"]
         for c, ch in enumerate(chunks):
             for wi, w in enumerate(ch):
                 wd = speak * (len(w) + 1) / tot
                 p = Path(tmp) / f"c{len(overlays)}.png"; caption_png(ch, wi, style, p)
-                add_png(p, 40, 1080, t0, t0 + wd); t0 += wd
+                add_png(p, X, H - 300 if land else 1080, t0, t0 + wd); t0 += wd
     chain, last = [], "base"
     for j, (idx, x, y, a, b) in enumerate(overlays):
         chain.append(f"[{last}][{idx}:v]overlay={x}:{y}:enable='between(t,{a:.3f},{b:.3f})'[o{j}]"); last = f"o{j}"

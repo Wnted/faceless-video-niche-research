@@ -1,0 +1,68 @@
+name: longform-facts
+# Weekly 16:9 facts compilation (~10 min, chapters) on the Facts channel. Re-cuts posted facts scripts with landscape footage.
+# Wednesday 13:47 UTC replaces that day's 13:47 facts Short, so the 2nd Google project stays under its daily upload quota.
+on:
+  schedule: [{cron: "47 13 * * 3"}]
+  workflow_dispatch:
+    inputs:
+      privacy: {description: 'YouTube privacy for this run', default: '', type: string}
+  push:   # smoke test: 2 chapters, no upload, kept as a run artifact
+    branches: [main]
+    paths: [src/longform_facts.py, src/facts.py, .github/workflows/longform-facts.yml]
+permissions: {contents: write}
+concurrency: {group: state}
+env:
+  CHANNEL: facts_long
+  TEST: ${{ github.event_name == 'push' }}
+jobs:
+  gate:   # only run once Pexels + this channel's YouTube login exist (saves scripts and Actions minutes)
+    runs-on: ubuntu-latest
+    outputs: {go: "${{ steps.g.outputs.go }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: state}
+      - id: g
+        env: {P: "${{ secrets.PEXELS_API_KEY }}", T: "${{ secrets.YT_REFRESH_TOKEN_FACTS }}"}
+        run: |
+          if [ -n "$P" ] && { [ -f state/yt_facts.enc ] || { [ "facts" = facts ] && [ -n "$T" ]; }; }; then echo go=true >> $GITHUB_OUTPUT
+          else echo "Not set up yet (needs PEXELS_API_KEY + youtube-auth for facts) - skipping"; echo go=false >> $GITHUB_OUTPUT; fi
+  make:
+    needs: gate
+    if: (needs.gate.outputs.go == 'true' || github.event_name == 'push') && vars.PAUSED != 'true' && vars.PAUSED_FACTS != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache@v4
+        with: {path: models, key: kokoro-v1.0-int8}
+      - run: |
+          mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
+          [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
+      - run: pip install -q -r requirements.txt
+      - name: Render
+        env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}"}
+        run: python src/longform_facts.py --out out ${{ env.TEST == 'true' && '--test' || '' }}
+      - name: Keep test render
+        if: env.TEST == 'true'
+        uses: actions/upload-artifact@v4
+        with: {name: longform-facts-test, path: "out/*", retention-days: 7}
+      - name: Upload to YouTube
+        if: env.TEST != 'true' && hashFiles('out/*.json') != ''
+        env:
+          YT_TOKEN_CHANNEL: facts
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_FACTS }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
+          YT_CATEGORY: '27'
+          YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
+        run: python src/upload_youtube.py out/*.json
+      - name: Save state
+        if: env.TEST != 'true'
+        run: |
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add state; git commit -qm "state: new long-form facts video" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
