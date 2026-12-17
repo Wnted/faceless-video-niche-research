@@ -34,7 +34,7 @@ def words(s):
 def check(path):
     errs = []
     try:
-        s = json.loads(path.read_text())
+        s = json.loads(path.read_text(encoding="utf-8"))
     except Exception as e:
         return [f"bad JSON: {e}"]
     for k in ("id", "topic", "title", "hook", "hook_text", "lines") + (() if CH.startswith("facts") else ("cta",)):
