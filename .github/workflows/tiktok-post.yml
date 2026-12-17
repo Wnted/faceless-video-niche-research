@@ -8,9 +8,11 @@ on:
       privacy: {description: 'Direct mode privacy (sandbox needs SELF_ONLY)', default: 'SELF_ONLY', type: string}
       account: {description: 'Account label', default: 'main', type: string}
       status_id: {description: 'Only check this publish_id instead of posting', default: '', type: string}
-      reencode: {description: 'Re-encode audio to 48 kHz first', default: false, type: boolean}
+      reencode: {description: 'Re-encode to TikTok-safe specs first (stereo 44.1 kHz AAC, H.264 ~4 Mbps, bt709)', default: true, type: boolean}
 permissions: {contents: write}
 concurrency: {group: state}
+env:
+  TIKTOK_NO_REFRESH: ${{ github.ref_name != 'main' && '1' || '' }}  # test branches reuse the stored access token
 jobs:
   post:
     runs-on: ubuntu-latest
@@ -32,11 +34,7 @@ jobs:
           [ -n "$TAG" ] || TAG=$(gh release list --limit 1 --json tagName -q '.[0].tagName')
           mkdir -p out; gh release download "$TAG" -D out -p '*.mp4' -p 'tiktok_caption.txt'
           MP4=$(cd out && ls *.mp4 | head -1)
-          if [ "${{ inputs.reencode }}" = "true" ]; then
-            command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
-            ffmpeg -v error -i "out/$MP4" -c:v copy -c:a aac -ar 48000 -b:a 128k -movflags +faststart "out/re.mp4"
-            mv out/re.mp4 "out/$MP4"
-          fi
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
           jq -n --arg f "$MP4" --rawfile c out/tiktok_caption.txt '{file: $f, tiktok_caption: $c}' > out/post.json
           echo "posting $TAG ($MP4)"
       - name: Send to TikTok
@@ -46,6 +44,7 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_MODE: ${{ inputs.mode }}
           TIKTOK_PRIVACY: ${{ inputs.privacy }}
+          TIKTOK_REENCODE: ${{ inputs.reencode && '1' || '0' }}
         run: python src/tiktok.py post out/post.json "${{ inputs.account }}"
       - name: Save rotated tokens
         if: always()
