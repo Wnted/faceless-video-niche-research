@@ -44,5 +44,18 @@
    "format": "trivia"
   },
   "created": "2026-12-17T14:35:38.170563+00:00"
+ },
+ {
+  "ep": 5,
+  "title": "Geography Quiz: Prove you're a genius \ud83d\udd25",
+  "arms": {
+   "category": "Geography",
+   "hook": "Prove you're a genius",
+   "count": "5",
+   "voice": "am_eric",
+   "theme": "3",
+   "format": "trivia"
+  },
+  "created": "2026-12-17T19:40:07.139373+00:00"
  }
 ]
