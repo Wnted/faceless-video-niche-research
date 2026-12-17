@@ -13,7 +13,7 @@ on:
     branches: [main, longform-es]  # TEMP longform-es
     paths: [src/longform_facts.py, .github/workflows/longform-facts-es.yml]
 permissions: {contents: write}
-concurrency: {group: state}
+concurrency: {group: "${{ (github.event_name == 'push' || inputs.upload == 'false') && format('dry-{0}', github.run_id) || 'state' }}"}   # dry runs never hold or cancel the state lock
 env:
   CHANNEL: facts_es_long
   TEST: ${{ github.event_name == 'push' && github.ref_name == 'main' }}  # TEMP
