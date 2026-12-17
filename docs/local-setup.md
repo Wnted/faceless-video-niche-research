@@ -17,3 +17,12 @@ Finish: `git pull --rebase`, add one line "Local setup done: <what>" to the newe
 9. **Rotate the Google client secret** of the MAIN project (the quiz channel's OAuth client, secret `YT_CLIENT_SECRET`): Google Cloud → APIs & Services → Credentials → that OAuth client → Add secret → save the new one via stdin as `YT_CLIENT_SECRET` → run workflow `produce` once (`gh workflow run produce.yml`) and wait for success → only then disable/delete the OLD secret. If the run fails, do not delete the old secret; report.
 
 Finish Part 2 the same way: add a line "Local to-dos done: <what>, left: <what>" to the newest handoff note, commit, push.
+
+## Part 3: install the auto-runner (do this even if Part 1/2 had problems)
+So Jacob never has to start local sessions again. Ask Jacob once: "Install a small job that opens a Claude window when there's a task for your computer? (checks GitHub every 15 min)".
+- Clone the repo to `~/faceless-video-niche-research` (home folder) if it isn't there; `gh auth status` must be logged in.
+- **Windows**: `schtasks /Create /SC MINUTE /MO 15 /TN "Claude local runner" /TR "powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File %USERPROFILE%\faceless-video-niche-research\tools\local-runner.ps1" /F`
+- **Mac**: a LaunchAgent `~/Library/LaunchAgents/com.wnted.claude-local-runner.plist` running `/bin/bash ~/faceless-video-niche-research/tools/local-runner.sh` with StartInterval 900, then `launchctl load` it.
+- Check `claude --chrome --help` works (Claude in Chrome); if the flag doesn't exist, the runner falls back to plain `claude`.
+- Test: the runner must exit quietly now (local-tasks/ has no waiting task).
+Add "Local runner installed (<OS>)" to the handoff line.
