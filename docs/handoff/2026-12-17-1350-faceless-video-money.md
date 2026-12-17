@@ -13,7 +13,7 @@ Claude may click through Google Cloud / YouTube for him only with his explicit O
 - **Long-form, quiz channel** (CHANNEL=quiz_long → state/videos_quiz_long.json):
   - `longform-quiz.yml` Sat 14:00 UTC: `src/longform_quiz.py` native 1920x1080 50-question quiz (GK + 4 random rounds, 5 s timer), ~10.5 min (>8 = mid-rolls, <15 = unverified limit), chapters + thumbnail. Push to it = 6-question smoke test (passed). First real run 2026-12-19.
   - `longform.yml` Sun 16:23 UTC (other chat): `src/longform.py` stitches 8-12 unused quiz Shorts from releases into 16:9. First run 2026-12-20. Compare both after ~4 weeks; drop the weaker.
-- **Facts** `produce-facts.yml` 3/day; **Motivation/Stoic** `produce-motivation.yml` 3/day. Same engine (`facts.build`; motivation = badge=None, dark grade, voice speed 0.95). Queues: scripts/facts/queue (6), scripts/motivation/queue (21, paraphrased real Stoic sources only). **Gated**: a gate job skips unless PEXELS_API_KEY and the channel login exist (state/yt_<ch>.enc via `src/yt_auth.py`, or YT_REFRESH_TOKEN_FACTS). Upload uses the _FACTS client (2nd project).
+- **Facts** `produce-facts.yml` 3/day; **Motivation/Stoic** `produce-motivation.yml` 3/day. Same engine (`facts.build`; motivation = badge=None, dark grade, voice speed 0.95). Queues: scripts/facts/queue (16), scripts/motivation/queue (21, paraphrased real Stoic sources only). **Gated**: a gate job skips unless PEXELS_API_KEY and the channel login exist (state/yt_<ch>.enc via `src/yt_auth.py`, or YT_REFRESH_TOKEN_FACTS). Upload uses the _FACTS client (2nd project).
 - `smoke-test.yml`: renders one facts + one motivation video on push to the engines/scripts (passed, plain backgrounds without Pexels).
 - `learn.yml` daily (Thompson sampling per channel), `research.yml` **Mon 09:23 UTC** (moved for quota).
 - **TikTok**: `src/tiktok.py` inbox mode; waiting on TikTok developer app.
@@ -36,7 +36,7 @@ Shorts $0.03–0.07/1k; long-form $2–10+/1k; TikTok Creator Rewards $0.4–1/1
 
 ## Next steps (Claude)
 1. Help Jacob through the setup (step by step; he pastes secrets himself). After it: check the first facts/motivation runs and that uploads are public.
-2. If setup lands before Sunday: write ~15 more facts scripts so the queue doesn't empty.
+2. DONE 2026-12-17: facts queue now 16 (007-016 added, ~5 days).
 3. Weekly 16:9 long-form Facts compilation (biggest niche × long-form RPM) once Pexels is live.
 4. After 2026-12-20: check longform-quiz, longform, writer and review runs; quiz channel health (public? views?).
 5. Later: TikTok (after dev app), affiliate/TikTok Shop.
