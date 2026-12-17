@@ -1,0 +1,151 @@
+"""Daily channel report: YouTube stats for every video we uploaded -> state/report.md.
+
+Per channel env (set by .github/workflows/report.yml):
+  <CH>_CLIENT_ID, <CH>_CLIENT_SECRET, optional <CH>_REFRESH_TOKEN   (CH = QUIZ, FACTS, MOTIVATION, FACTS_ES)
+  The refresh token falls back to state/yt_<channel>.enc (yt_auth.py). If OAuth is missing or fails,
+  YT_API_KEY is used instead (public stats). A channel with neither, or no videos, is skipped.
+Cost: videos.list part=statistics,snippet, 50 ids per call = 1 quota unit per call.
+Writes state/report.md and state/report_history.json ({date: {channel: {video_id: views}}}).
+"""
+import datetime as dt, json, os, sys
+from pathlib import Path
+import requests
+
+sys.path.insert(0, str(Path(__file__).parent))
+import yt_auth
+
+ROOT = Path(__file__).resolve().parent.parent
+STATE = ROOT / "state"
+CHANNELS = ["quiz", "facts", "motivation", "facts_es"]
+HIST = STATE / "report_history.json"
+API = "https://www.googleapis.com/youtube/v3/videos"
+KEEP_DAYS = 90
+
+
+def vids_path(ch):
+    return STATE / ("videos.json" if ch == "quiz" else f"videos_{ch}.json")
+
+
+def access_token(ch):
+    """OAuth access token for the channel, or None."""
+    e = ch.upper()
+    cid, sec = os.environ.get(f"{e}_CLIENT_ID"), os.environ.get(f"{e}_CLIENT_SECRET")
+    if not (cid and sec): return None
+    rt = os.environ.get(f"{e}_REFRESH_TOKEN")
+    if not rt:
+        try: rt = yt_auth.load(ch, sec)
+        except Exception as ex: print(f"[{ch}] token file unreadable with this secret: {type(ex).__name__}"); return None
+    if not rt: return None
+    r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data=dict(
+        client_id=cid, client_secret=sec, refresh_token=rt, grant_type="refresh_token")).json()
+    if "access_token" not in r: print(f"[{ch}] token refresh failed: {r.get('error')}"); return None
+    return r["access_token"]
+
+
+def fetch(ids, token, key):
+    """{id: {title, views, likes, comments}}. Tries OAuth first, then the API key."""
+    out = {}
+    for i in range(0, len(ids), 50):
+        q = {"part": "statistics,snippet", "id": ",".join(ids[i:i + 50]), "maxResults": 50}
+        r = None
+        if token:
+            r = requests.get(API, params=q, headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
+            if "error" in r:
+                print("oauth videos.list failed, using API key:", r["error"].get("message", "")[:120]); r = None
+            else: out["_via"] = "oauth"
+        if r is None and key:
+            r = requests.get(API, params={**q, "key": key}, timeout=30).json()
+            if "error" in r: print("api key videos.list failed:", r["error"].get("message", "")[:120]); r = None
+            else: out.setdefault("_via", "api key")
+        if r is None: return None
+        for it in r.get("items", []):
+            s = it.get("statistics", {})
+            out[it["id"]] = {"title": it["snippet"]["title"], "views": int(s.get("viewCount", 0)),
+                             "likes": int(s.get("likeCount", 0)), "comments": int(s.get("commentCount", 0))}
+    return out
+
+
+def views_7d(ch, now_views, hist, today):
+    """Views gained since the snapshot closest to 7 days ago (or the oldest one). Returns (gain, since_date)."""
+    old = sorted(d for d in hist if d < today and ch in hist[d])
+    if not old: return None, None
+    target = (dt.date.fromisoformat(today) - dt.timedelta(days=7)).isoformat()
+    base = max([d for d in old if d <= target], default=old[0])
+    prev = hist[base][ch]
+    return sum(v - prev.get(i, 0) for i, v in now_views.items()), base
+
+
+def arm_label(arms):
+    return ", ".join(f"{k}={v}" for k, v in arms.items() if k != "voice")
+
+
+def channel_section(ch, vids, stats, hist, today):
+    rows = [{**v, **stats[v["id"]]} for v in vids if v["id"] in stats]
+    missing = len(vids) - len(rows)
+    total = sum(r["views"] for r in rows)
+    gain, since = views_7d(ch, {r["id"]: r["views"] for r in rows}, hist, today)
+    L = [f"## {ch}", "",
+         f"- Videos: {len(rows)}" + (f" ({missing} not found: deleted or private)" if missing else ""),
+         f"- Total views: {total:,} · likes {sum(r['likes'] for r in rows):,} · comments {sum(r['comments'] for r in rows):,}",
+         f"- Avg views per video: {total / len(rows):,.0f}" if rows else "- Avg views per video: 0",
+         f"- Views last 7 days: {gain:,} (since snapshot {since})" if gain is not None else "- Views last 7 days: n/a (first snapshot today)",
+         ""]
+    if not rows: return L
+    rows.sort(key=lambda r: r["views"], reverse=True)
+    def table(title, rs):
+        out = [f"**{title}**", "", "| Views | Likes | Title | Arms |", "|---:|---:|---|---|"]
+        for r in rs:
+            out.append(f"| {r['views']:,} | {r['likes']} | [{r['title'].replace('|', '/')[:70]}](https://youtube.com/shorts/{r['id']}) | {arm_label(r.get('arms', {}))} |")
+        return out + [""]
+    L += table("Best 5", rows[:5])
+    if len(rows) > 5: L += table("Worst 5", rows[::-1][:5])
+    # per-arm averages (only videos older than 48 h, young ones would drag averages down)
+    now = dt.datetime.now(dt.timezone.utc)
+    ripe = [r for r in rows if (now - dt.datetime.fromisoformat(r["published"])).total_seconds() > 48 * 3600]
+    acc = {}
+    for r in ripe:
+        for dim, opt in r.get("arms", {}).items():
+            acc.setdefault(dim, {}).setdefault(str(opt), []).append(r["views"])
+    L.append(f"**Per arm (avg views, videos older than 48 h: {len(ripe)})**")
+    L.append("")
+    if not acc: return L + ["_No video older than 48 h yet._", ""]
+    L += ["| Dimension | Option | Videos | Avg views |", "|---|---|---:|---:|"]
+    for dim in sorted(acc):
+        for opt, vs in sorted(acc[dim].items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
+            L.append(f"| {dim} | {opt.replace('|', '/')[:50]} | {len(vs)} | {sum(vs) / len(vs):,.0f} |")
+    return L + [""]
+
+
+def main():
+    key = os.environ.get("YT_API_KEY")
+    hist = json.loads(HIST.read_text()) if HIST.exists() else {}
+    today = dt.date.today().isoformat()
+    out = [f"# Channel report {today}", "",
+           "Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.", ""]
+    summary = ["| Channel | Videos | Total views | Views 7 d |", "|---|---:|---:|---:|"]
+    sections, snap = [], {}
+    for ch in CHANNELS:
+        vids = json.loads(vids_path(ch).read_text()) if vids_path(ch).exists() else []
+        if not vids: print(f"[{ch}] no videos recorded - skipped"); continue
+        token = access_token(ch)
+        if not token and not key: print(f"[{ch}] not connected (no token, no YT_API_KEY) - skipped"); continue
+        stats = fetch([v["id"] for v in vids], token, key)
+        if stats is None: print(f"[{ch}] stats unavailable - skipped"); continue
+        via = stats.pop("_via", "?")
+        snap[ch] = {i: s["views"] for i, s in stats.items()}
+        sec = channel_section(ch, vids, stats, hist, today)
+        sections += sec
+        gain, _ = views_7d(ch, snap[ch], hist, today)
+        summary.append(f"| {ch} | {len(stats)} | {sum(snap[ch].values()):,} | {'n/a' if gain is None else f'{gain:,}'} |")
+        print(f"[{ch}] {len(stats)} videos, {sum(snap[ch].values())} views (via {via})")
+    out += summary + [""] + sections if snap else ["_No connected channel with videos yet._"]
+    hist[today] = snap
+    cutoff = (dt.date.today() - dt.timedelta(days=KEEP_DAYS)).isoformat()
+    hist = {d: v for d, v in sorted(hist.items()) if d >= cutoff}
+    (STATE / "report.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    HIST.write_text(json.dumps(hist, indent=1))
+    print("\n".join(out))
+
+
+if __name__ == "__main__":
+    main()
