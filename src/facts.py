@@ -56,6 +56,10 @@ def _pixabay(query, dur, tmp, used, rng, landscape, key):
     hits = [h for h in r.get("hits", []) if ("pb", h["id"]) not in used and h.get("duration", 0) >= min(dur, 4)]
     if not hits: return None
     def portrait(h): v = h["videos"].get("large") or h["videos"]["medium"]; return v.get("height", 0) > v.get("width", 1)
+    words = {w for w in query.lower().split() if len(w) > 2}
+    def match(h): return len(words & {w for t in h.get("tags", "").lower().split(",") for w in t.split()})
+    hits.sort(key=match, reverse=True)  # QA #4: clips tagged with the query's words first, so the clip shows what the line says
+    best = match(hits[0]); hits = [h for h in hits if match(h) == best] if best else hits
     pref = [h for h in hits if portrait(h) != landscape]
     h = rng.choice((pref or hits)[:6]); used.add(("pb", h["id"]))
     for size in ("medium", "small", "large"):  # medium = 1080p; large is often 4K and ten 4K decoders OOM the runner
@@ -118,7 +122,9 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         a = tts(s["text"], voice); d = len(a) / R.SR
         s["start"], s["dur"] = t, d + 0.25
         audio.append((t, a)); t += s["dur"]
-    total = t + 0.4
+    tail = 0.4 if land else 0.0  # QA #5: Shorts end right after the last word so the replay loops into the hook
+    if not land: segs[-1]["dur"] -= 0.15; t -= 0.15
+    total = t + tail
     # audio: voice + quiet pad + whoosh on cuts
     mix = R.pad(total + 1, np.random.default_rng(seed)) * 0.7
     for s in segs[1:]: audio.append((s["start"] - 0.1, R.whoosh(vol=0.08)))
@@ -128,7 +134,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     # visuals: a line over ~4 s is split into 2-3 pieces (different clips), each with a slow zoom
     inputs, filters, k = [], [], 0
     for si, s in enumerate(segs):
-        dur = s["dur"] + (0.4 if si == len(segs) - 1 else 0)
+        dur = s["dur"] + (tail if si == len(segs) - 1 else 0)
         n = 1 if dur <= 4.2 else min(3, max(2, math.ceil(dur / 3.0)))
         queries = [s["visual"], s.get("visual2") or s["visual"], s["visual"]]
         for pi in range(n):
