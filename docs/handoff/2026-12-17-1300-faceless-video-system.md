@@ -24,7 +24,8 @@ Shorts RPM ~$0.03–0.07; TikTok Creator Rewards ~$0.4–1 per 1k (videos >60 s,
 3. Claude: weekly script-writer scheduled task (writes ~24 fact scripts/week into scripts/facts/queue, accurate facts only, 180–210 words, topics weighted by state/weights_facts.json). Prompt must start with `[automation]`.
 4. Claude: long-form compilation workflow (biggest revenue lever).
 5. Jacob: TikTok developer app → tiktok-auth.
-6. Later: Motivation/Stoic channel (reuse facts engine, deep voice), affiliate/TikTok Shop.
+6. Jacob chose: sync his Obsidian vault (currently on OneDrive) to a private GitHub repo with the Obsidian Git plugin, then `/handoff-vault owner/repo`. Guide him step by step (Windows PC, non-technical).
+7. Later: Motivation/Stoic channel (reuse facts engine, deep voice), affiliate/TikTok Shop.
 
 ## Jacob's preferences
 Results first, but minimal tokens; Python scripts for anything automatable; use git; loops not chats; step-by-step instructions with direct links (he is not technical); never paste secrets in chat; English.
