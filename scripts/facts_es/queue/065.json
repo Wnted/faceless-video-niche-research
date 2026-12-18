@@ -1,0 +1,29 @@
+{
+ "id": "065",
+ "topic": "geografía",
+ "title": "Rusia y Estados Unidos están a cuatro kilómetros",
+ "hook": "Rusia y Estados Unidos casi se tocan.",
+ "hook_text": "RUSIA Y EE. UU. A 4 KM",
+ "lines": [
+  {
+   "text": "En el estrecho de Bering hay dos islas: la Gran Diómedes, rusa, y la Pequeña Diómedes, estadounidense.",
+   "visual": "bering strait",
+   "visual2": "arctic island"
+  },
+  {
+   "text": "Las separan unos cuatro kilómetros de agua helada.",
+   "visual": "icy sea",
+   "visual2": "arctic ocean ice"
+  },
+  {
+   "text": "Entre ellas pasa la línea internacional de cambio de fecha, así que una va casi un día por delante.",
+   "visual": "world map",
+   "visual2": "calendar"
+  },
+  {
+   "text": "Por eso las llaman la isla del mañana y la isla del ayer.",
+   "visual": "arctic island cliffs",
+   "visual2": "arctic sunset"
+  }
+ ]
+}

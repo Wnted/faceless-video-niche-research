@@ -1,0 +1,29 @@
+{
+ "id": "062",
+ "topic": "historia",
+ "title": "Las pirámides no las construyeron esclavos",
+ "hook": "Las pirámides no las hicieron esclavos.",
+ "hook_text": "NO FUERON ESCLAVOS",
+ "lines": [
+  {
+   "text": "En 1990, el caballo de un turista tropezó con un muro cerca de Guiza. Era una tumba.",
+   "visual": "giza pyramids",
+   "visual2": "horse desert"
+  },
+  {
+   "text": "Ahí había un cementerio de los constructores de las pirámides.",
+   "visual": "ancient tomb excavation",
+   "visual2": "archaeologist digging"
+  },
+  {
+   "text": "Los enterraron con honores y con provisiones para la otra vida, algo impensable para esclavos.",
+   "visual": "egyptian tomb",
+   "visual2": "ancient pottery"
+  },
+  {
+   "text": "También hallaron restos de comida para alimentar a miles de obreros que trabajaban por turnos.",
+   "visual": "pyramid stones closeup",
+   "visual2": "egypt desert"
+  }
+ ]
+}

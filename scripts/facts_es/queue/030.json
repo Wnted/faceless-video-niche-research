@@ -1,0 +1,29 @@
+{
+ "id": "030",
+ "topic": "animales",
+ "title": "El tardígrado sobrevivió al vacío del espacio",
+ "hook": "Este animal sobrevivió en el espacio.",
+ "hook_text": "SOBREVIVIÓ EN EL ESPACIO",
+ "lines": [
+  {
+   "text": "Los tardígrados miden menos de un milímetro y viven en el musgo.",
+   "visual": "tardigrade",
+   "visual2": "moss closeup"
+  },
+  {
+   "text": "Cuando se secan, pueden pasar años en pausa, casi sin agua en el cuerpo.",
+   "visual": "dry moss",
+   "visual2": "microscope"
+  },
+  {
+   "text": "En 2007, científicos los enviaron al espacio en una misión europea, fuera de la nave.",
+   "visual": "rocket launch",
+   "visual2": "satellite space"
+  },
+  {
+   "text": "Varios volvieron a moverse y hasta tuvieron crías después de estar expuestos al vacío.",
+   "visual": "tardigrade microscope",
+   "visual2": "earth from space"
+  }
+ ]
+}

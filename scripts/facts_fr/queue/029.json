@@ -1,0 +1,30 @@
+{
+ "id": "029",
+ "topic": "geographie",
+ "title": "Le mont Blanc change de taille",
+ "hook": "Le mont Blanc ne fait jamais la même hauteur.",
+ "hook_text": "LE MONT BLANC CHANGE DE TAILLE",
+ "lines": [
+  {
+   "text": "Tous les deux ans, des géomètres de Haute-Savoie montent au sommet pour le mesurer.",
+   "visual": "mont blanc",
+   "visual2": "snowy mountain"
+  },
+  {
+   "text": "En 2023, il ne mesurait plus que 4805,59 mètres. Plus de deux mètres de moins qu'en 2021.",
+   "visual": "mountain summit",
+   "visual2": "climbers snow"
+  },
+  {
+   "text": "Le sommet n'est pas de la roche, mais une calotte de glace et de neige qui bouge avec le vent et les précipitations.",
+   "visual": "snow wind mountain",
+   "visual2": "ice"
+  },
+  {
+   "text": "La roche, elle, reste cachée plusieurs mètres plus bas, sous la glace.",
+   "visual": "mountain rock",
+   "visual2": "alps aerial"
+  }
+ ],
+ "source": "https://www.euronews.com/2023/10/05/mont-blanc-the-highest-peak-in-western-europe-is-shrinking"
+}

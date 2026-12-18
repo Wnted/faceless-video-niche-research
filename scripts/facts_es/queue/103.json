@@ -1,0 +1,29 @@
+{
+ "id": "103",
+ "topic": "animales",
+ "title": "Las rayas de la cebra confunden a las moscas",
+ "hook": "Las rayas de la cebra confunden moscas.",
+ "hook_text": "LAS RAYAS CONFUNDEN A LAS MOSCAS",
+ "lines": [
+  {
+   "text": "En 2019, unos científicos compararon cebras y caballos en una granja.",
+   "visual": "zebra",
+   "visual2": "zebras grazing"
+  },
+  {
+   "text": "Los tábanos se acercaban igual a los dos, pero en las cebras casi no lograban aterrizar.",
+   "visual": "horse fly",
+   "visual2": "fly closeup"
+  },
+  {
+   "text": "Llegaban demasiado rápido, no frenaban y chocaban o pasaban de largo.",
+   "visual": "zebra closeup",
+   "visual2": "zebra stripes"
+  },
+  {
+   "text": "Incluso a caballos con mantas a rayas les aterrizaban menos moscas en la parte rayada.",
+   "visual": "horse blanket",
+   "visual2": "horse field"
+  }
+ ]
+}

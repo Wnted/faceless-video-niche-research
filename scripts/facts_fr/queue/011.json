@@ -1,0 +1,30 @@
+{
+ "id": "011",
+ "topic": "objets",
+ "title": "La banane est légèrement radioactive",
+ "hook": "La banane que tu manges est radioactive.",
+ "hook_text": "TA BANANE EST RADIOACTIVE",
+ "lines": [
+  {
+   "text": "Elle contient beaucoup de potassium, et une infime partie du potassium naturel est radioactive.",
+   "visual": "banana",
+   "visual2": "bananas market"
+  },
+  {
+   "text": "Les physiciens parlent même de la dose équivalente banane pour expliquer les petites doses de radiation.",
+   "visual": "scientist lab",
+   "visual2": "geiger counter"
+  },
+  {
+   "text": "Mais pas de panique. Ton corps garde un niveau de potassium stable et élimine le surplus.",
+   "visual": "eating banana",
+   "visual2": "healthy breakfast"
+  },
+  {
+   "text": "Ton propre corps est d'ailleurs radioactif pour la même raison.",
+   "visual": "human body",
+   "visual2": "person walking"
+  }
+ ],
+ "source": "https://www.epa.gov/radtown/natural-radioactivity-food"
+}

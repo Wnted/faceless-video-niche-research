@@ -1,0 +1,29 @@
+{
+ "id": "080",
+ "topic": "objetos",
+ "title": "El velcro nació de un paseo con su perro",
+ "hook": "El velcro se copió de una planta.",
+ "hook_text": "EL VELCRO VIENE DE UNA PLANTA",
+ "lines": [
+  {
+   "text": "En 1941, el ingeniero suizo George de Mestral volvió de cazar con su perro lleno de abrojos.",
+   "visual": "dog walking field",
+   "visual2": "burdock burrs"
+  },
+  {
+   "text": "Los miró con un microscopio y vio cientos de ganchitos que se enganchaban al pelo.",
+   "visual": "microscope",
+   "visual2": "dog fur closeup"
+  },
+  {
+   "text": "Copió la idea: una tira con ganchos y otra con pequeños lazos.",
+   "visual": "velcro closeup",
+   "visual2": "velcro strap"
+  },
+  {
+   "text": "El nombre mezcla dos palabras francesas: velours, terciopelo, y crochet, gancho.",
+   "visual": "velcro shoes",
+   "visual2": "fabric texture"
+  }
+ ]
+}

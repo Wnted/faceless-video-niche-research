@@ -1,0 +1,29 @@
+{
+ "id": "059",
+ "topic": "sobrevivir",
+ "title": "Cuánto aguantarías en agua helada",
+ "hook": "¿Cuánto aguantarías en agua helada?",
+ "hook_text": "¿CUÁNTO AGUANTAS EN AGUA HELADA?",
+ "lines": [
+  {
+   "text": "Los rescatistas usan la regla uno, diez, uno.",
+   "visual": "frozen lake",
+   "visual2": "rescue boat"
+  },
+  {
+   "text": "El primer minuto, el frío te hace jadear sin control. Ahí es donde más gente se ahoga.",
+   "visual": "ice water",
+   "visual2": "person cold water"
+  },
+  {
+   "text": "En unos diez minutos, tus brazos y piernas dejan de responder y ya no puedes nadar.",
+   "visual": "swimmer",
+   "visual2": "icy sea"
+  },
+  {
+   "text": "Y la hipotermia puede tardar alrededor de una hora en dejarte inconsciente. Por eso lo clave es no ahogarse al inicio.",
+   "visual": "life jacket",
+   "visual2": "winter ocean"
+  }
+ ]
+}

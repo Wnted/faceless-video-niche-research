@@ -1,0 +1,30 @@
+{
+ "id": "016",
+ "topic": "nature",
+ "title": "La statue de la Liberté était marron",
+ "hook": "La statue de la Liberté n'a pas toujours été verte.",
+ "hook_text": "ELLE ÉTAIT COULEUR CUIVRE",
+ "lines": [
+  {
+   "text": "Elle a été offerte par la France en 1886, et elle est recouverte de fines plaques de cuivre.",
+   "visual": "statue of liberty",
+   "visual2": "new york harbor"
+  },
+  {
+   "text": "À l'origine, elle avait donc la couleur brillante d'une pièce de monnaie neuve.",
+   "visual": "copper metal",
+   "visual2": "copper coins"
+  },
+  {
+   "text": "Avec l'air et la pluie, le cuivre s'est oxydé et elle est devenue verte en une vingtaine d'années.",
+   "visual": "rain",
+   "visual2": "green patina"
+  },
+  {
+   "text": "Cette couche verte la protège. C'est pour ça qu'on ne la repeint pas.",
+   "visual": "statue of liberty closeup",
+   "visual2": "new york skyline"
+  }
+ ],
+ "source": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm"
+}

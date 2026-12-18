@@ -1,0 +1,34 @@
+{
+ "id": "076",
+ "topic": "geografía",
+ "title": "Australia es más ancha que la Luna",
+ "hook": "Australia es más ancha que la Luna.",
+ "hook_text": "AUSTRALIA ES MÁS ANCHA QUE LA LUNA",
+ "lines": [
+  {
+   "text": "De este a oeste, Australia mide unos cuatro mil kilómetros.",
+   "visual": "australia map",
+   "visual2": "australia outback"
+  },
+  {
+   "text": "La Luna tiene un diámetro de unos tres mil quinientos.",
+   "visual": "full moon",
+   "visual2": "moon closeup"
+  },
+  {
+   "text": "O sea, Australia le gana por unos quinientos kilómetros.",
+   "visual": "australian desert road",
+   "visual2": "uluru"
+  },
+  {
+   "text": "Si pusieras la Luna sobre el mapa, Australia sobresaldría por los dos lados.",
+   "visual": "australia coastline aerial",
+   "visual2": "moon rising"
+  },
+  {
+   "text": "Pero ojo: la superficie de la Luna es mucho mayor, porque es una esfera.",
+   "visual": "moon surface craters",
+   "visual2": "earth and moon"
+  }
+ ]
+}

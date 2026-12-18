@@ -1,0 +1,29 @@
+{
+ "id": "037",
+ "topic": "espacio",
+ "title": "El Sol que ves es el de hace ocho minutos",
+ "hook": "El Sol que ves ya no existe así.",
+ "hook_text": "EL SOL QUE VES ES DEL PASADO",
+ "lines": [
+  {
+   "text": "La luz del Sol tarda unos ocho minutos y veinte segundos en llegar a la Tierra.",
+   "visual": "sun",
+   "visual2": "sunlight clouds"
+  },
+  {
+   "text": "O sea, siempre ves el Sol como era hace ocho minutos.",
+   "visual": "sunset",
+   "visual2": "sunrise"
+  },
+  {
+   "text": "Con las estrellas es más extremo. Algunas que ves en la noche están a miles de años luz.",
+   "visual": "night sky stars",
+   "visual2": "milky way"
+  },
+  {
+   "text": "Su luz salió antes de que existieran muchas de las civilizaciones que estudias en historia.",
+   "visual": "ancient ruins",
+   "visual2": "starry sky"
+  }
+ ]
+}

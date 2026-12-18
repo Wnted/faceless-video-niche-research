@@ -1,0 +1,29 @@
+{
+ "id": "078",
+ "topic": "animales",
+ "title": "El búho no puede mover los ojos",
+ "hook": "El búho no puede mover los ojos.",
+ "hook_text": "NO PUEDE MOVER LOS OJOS",
+ "lines": [
+  {
+   "text": "Sus ojos tienen forma de tubo y están fijos en el cráneo.",
+   "visual": "owl",
+   "visual2": "owl eyes closeup"
+  },
+  {
+   "text": "Para mirar a los lados, gira la cabeza hasta 270 grados.",
+   "visual": "owl turning head",
+   "visual2": "owl on branch"
+  },
+  {
+   "text": "Y no se le corta la sangre gracias a unas arterias que forman pequeñas reservas.",
+   "visual": "owl night",
+   "visual2": "owl face"
+  },
+  {
+   "text": "Por eso también mueve la cabeza de arriba abajo: así calcula a qué distancia está su presa.",
+   "visual": "owl hunting",
+   "visual2": "mouse in grass"
+  }
+ ]
+}

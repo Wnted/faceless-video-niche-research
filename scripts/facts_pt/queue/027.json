@@ -1,0 +1,29 @@
+{
+ "id": "027",
+ "topic": "comida",
+ "title": "O morango não é uma fruta de verdade",
+ "hook": "Pra botânica, o morango nem é uma baga.",
+ "hook_text": "MORANGO NÃO É BAGA",
+ "lines": [
+  {
+   "text": "A parte vermelha que você come é o receptáculo da flor que inchou.",
+   "visual": "strawberry",
+   "visual2": "strawberries"
+  },
+  {
+   "text": "Os frutos de verdade são aqueles pontinhos do lado de fora. Cada um é um fruto com uma semente.",
+   "visual": "strawberry closeup",
+   "visual2": "strawberry seeds"
+  },
+  {
+   "text": "Já a banana, pela botânica, é uma baga. O tomate e o abacate também.",
+   "visual": "banana",
+   "visual2": "tomato avocado"
+  },
+  {
+   "text": "Ou seja, o nome popular e a ciência quase nunca combinam.",
+   "visual": "fruit market",
+   "visual2": "fruits"
+  }
+ ]
+}

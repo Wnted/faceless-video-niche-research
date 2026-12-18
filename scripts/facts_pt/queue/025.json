@@ -1,0 +1,29 @@
+{
+ "id": "025",
+ "topic": "animais",
+ "title": "Os tubarões são mais antigos que as árvores",
+ "hook": "Os tubarões são mais velhos que as árvores.",
+ "hook_text": "TUBARÕES > ÁRVORES",
+ "lines": [
+  {
+   "text": "Os primeiros tubarões apareceram há cerca de 450 milhões de anos.",
+   "visual": "shark",
+   "visual2": "shark swimming"
+  },
+  {
+   "text": "As primeiras árvores só surgiram uns 60 milhões de anos depois.",
+   "visual": "ancient forest",
+   "visual2": "tall trees"
+  },
+  {
+   "text": "Desde então, os tubarões sobreviveram a várias extinções em massa, inclusive a que acabou com os dinossauros.",
+   "visual": "dinosaur",
+   "visual2": "asteroid"
+  },
+  {
+   "text": "O esqueleto deles é de cartilagem, o mesmo material da sua orelha.",
+   "visual": "shark underwater",
+   "visual2": "ear closeup"
+  }
+ ]
+}

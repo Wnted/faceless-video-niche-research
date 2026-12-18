@@ -5,7 +5,7 @@ on:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
 permissions: {contents: write}
-concurrency: {group: state}
+concurrency: {group: state-produce-motivation}
 env:
   CHANNEL: motivation
   TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
@@ -77,4 +77,4 @@ jobs:
         run: |
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
           git add state scripts; git commit -qm "motivation: new video" || exit 0
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          bash scripts/push_state.sh

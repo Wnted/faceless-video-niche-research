@@ -1,0 +1,29 @@
+{
+ "id": "032",
+ "topic": "océano",
+ "title": "Todos los peces payaso nacen machos",
+ "hook": "Nemo debió convertirse en hembra.",
+ "hook_text": "NEMO DEBIÓ SER HEMBRA",
+ "lines": [
+  {
+   "text": "Los peces payaso viven en grupos con una sola hembra, la más grande.",
+   "visual": "clownfish",
+   "visual2": "sea anemone"
+  },
+  {
+   "text": "Todos los demás empiezan su vida como machos.",
+   "visual": "clownfish anemone",
+   "visual2": "coral reef"
+  },
+  {
+   "text": "Si la hembra muere, el macho dominante cambia de sexo y ocupa su lugar.",
+   "visual": "clownfish closeup",
+   "visual2": "fish swimming reef"
+  },
+  {
+   "text": "O sea, en la vida real, después de perder a la mamá, el papá de Nemo se habría convertido en hembra.",
+   "visual": "clownfish pair",
+   "visual2": "aquarium"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "018",
+ "topic": "動物",
+ "title": "地球のアリは2京匹",
+ "hook": "地球には、アリが約2京匹います。",
+ "hook_text": "アリは地球に2京匹",
+ "lines": [
+  {
+   "text": "2022年の研究で、世界中の調査データをまとめて推定された数です。",
+   "visual": "ants",
+   "visual2": "ant colony",
+   "say": "にせんにじゅうにねんの研究で、世界中の調査データをまとめて推定された数です。"
+  },
+  {
+   "text": "人間一人あたり、約250万匹のアリがいる計算になります。",
+   "visual": "crowd of people",
+   "visual2": "ants walking"
+  },
+  {
+   "text": "しかも全部のアリの重さは、野生の鳥とほ乳類を合わせたよりも重いんです。",
+   "visual": "ants closeup",
+   "visual2": "birds flying"
+  },
+  {
+   "text": "研究者は、これでも少なめに見積もった数だと話しています。",
+   "visual": "ant hill",
+   "visual2": "ants carrying leaf"
+  }
+ ]
+}

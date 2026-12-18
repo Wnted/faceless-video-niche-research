@@ -44,5 +44,42 @@
    "format": "trivia"
   },
   "created": "2026-12-17T14:35:38.170563+00:00"
+ },
+ {
+  "ep": 5,
+  "title": "Geography Quiz: Prove you're a genius \ud83d\udd25",
+  "arms": {
+   "category": "Geography",
+   "hook": "Prove you're a genius",
+   "count": "5",
+   "voice": "am_eric",
+   "theme": "3",
+   "format": "trivia"
+  },
+  "created": "2026-12-17T19:40:07.139373+00:00"
+ },
+ {
+  "ep": 6,
+  "title": "Geography Quiz: Prove you're a genius \ud83e\udde0",
+  "arms": {
+   "category": "Geography",
+   "hook": "Prove you're a genius",
+   "count": "5",
+   "voice": "af_heart",
+   "theme": "0",
+   "format": "trivia"
+  },
+  "created": "2026-12-17T22:29:22.020274+00:00"
+ },
+ {
+  "ep": 7,
+  "title": "Emoji Quiz: Can you read these emojis? \ud83d\udd25",
+  "arms": {
+   "hook": "Can you read these emojis?",
+   "voice": "af_heart",
+   "theme": "5",
+   "format": "emoji"
+  },
+  "created": "2026-12-18T01:45:11.447926+00:00"
  }
 ]

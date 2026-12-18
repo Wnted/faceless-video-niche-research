@@ -1,0 +1,34 @@
+{
+ "id": "116",
+ "topic": "océano",
+ "title": "La orca no es una ballena",
+ "hook": "La orca no es una ballena.",
+ "hook_text": "LA ORCA ES UN DELFÍN",
+ "lines": [
+  {
+   "text": "Aunque le dicen ballena asesina, la orca es el miembro más grande de la familia de los delfines.",
+   "visual": "orca",
+   "visual2": "killer whale"
+  },
+  {
+   "text": "Los machos más grandes llegan a medir casi diez metros.",
+   "visual": "orca jumping",
+   "visual2": "orca fin"
+  },
+  {
+   "text": "Pueden pesar hasta diez toneladas.",
+   "visual": "orca swimming",
+   "visual2": "orca underwater"
+  },
+  {
+   "text": "Y como todos los delfines, respira aire por un orificio en la cabeza.",
+   "visual": "orca blowhole",
+   "visual2": "orca surfacing"
+  },
+  {
+   "text": "Y no tienen depredadores naturales: están en la cima de la cadena alimenticia del océano.",
+   "visual": "orca pod",
+   "visual2": "ocean waves"
+  }
+ ]
+}

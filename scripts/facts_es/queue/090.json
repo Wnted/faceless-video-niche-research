@@ -1,0 +1,29 @@
+{
+ "id": "090",
+ "topic": "cuerpo humano",
+ "title": "No usas solo el 10% de tu cerebro",
+ "hook": "Usas casi todo tu cerebro.",
+ "hook_text": "NO USAS SOLO EL 10%",
+ "lines": [
+  {
+   "text": "El mito dice que usamos el diez por ciento, pero los escáneres muestran que hasta tareas simples activan casi todo el cerebro.",
+   "visual": "brain scan mri",
+   "visual2": "mri machine"
+  },
+  {
+   "text": "Prácticamente no hay una zona que se pueda dañar sin perder alguna capacidad.",
+   "visual": "brain model",
+   "visual2": "doctor"
+  },
+  {
+   "text": "Incluso cuando descansas, hay actividad por todo el cerebro.",
+   "visual": "sleeping person",
+   "visual2": "brain waves"
+  },
+  {
+   "text": "Como dice el neurocientífico Eric Chudler, si usáramos solo el diez por ciento, estaríamos casi muertos.",
+   "visual": "neurons",
+   "visual2": "neuroscience laboratory"
+  }
+ ]
+}

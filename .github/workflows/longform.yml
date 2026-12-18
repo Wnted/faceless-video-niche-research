@@ -1,15 +1,17 @@
 name: longform
-# Weekly 10-15 min 16:9 compilation of the week's quiz Shorts -> YouTube long-form (much higher pay per view).
+# Weekly 8:30-12:00 16:9 compilation of the week's quiz Shorts -> YouTube long-form (much higher pay per view).
 on:
   schedule: [{cron: "23 16 * * 0"}]   # Sundays ~11am US Eastern
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
       min: {description: 'minimum new quiz videos needed', default: '8', type: string}
+      upload: {description: "'false' = render only: no upload, no state save, mp4 kept as a run artifact", default: 'true', type: string}
 permissions: {contents: write}
-concurrency: {group: state}
+concurrency: {group: state-quiz}
 env:
   YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+  DRY: ${{ inputs.upload == 'false' }}
 jobs:
   make:
     if: vars.PAUSED != 'true' && vars.PAUSED_LONGFORM != 'true'
@@ -23,8 +25,12 @@ jobs:
       - run: pip install -q -r requirements.txt
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: python src/longform.py --out out --min ${{ inputs.min || '8' }}
+      - name: Keep render (dry run)
+        if: env.DRY == 'true'
+        uses: actions/upload-artifact@v4
+        with: {name: longform-dry, path: "out/*", retention-days: 7}
       - name: Upload to YouTube
-        if: env.YT_REFRESH_TOKEN != '' && hashFiles('out/*.json') != ''
+        if: env.DRY != 'true' && env.YT_REFRESH_TOKEN != '' && hashFiles('out/*.json') != ''
         env:
           CHANNEL: quiz_long
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -34,7 +40,8 @@ jobs:
           YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
         run: python src/upload_youtube.py out/*.json
       - name: Save state
+        if: env.DRY != 'true'
         run: |
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
           git add state; git commit -qm "state: long-form compilation" || exit 0
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          bash scripts/push_state.sh

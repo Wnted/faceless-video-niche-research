@@ -1,0 +1,29 @@
+{
+ "id": "120",
+ "topic": "animales",
+ "title": "Los gatos no pueden sentir lo dulce",
+ "hook": "Tu gato no siente el sabor dulce.",
+ "hook_text": "TU GATO NO SIENTE LO DULCE",
+ "lines": [
+  {
+   "text": "En 2005, unos científicos descubrieron que el gen del receptor de lo dulce está roto en los gatos.",
+   "visual": "cat",
+   "visual2": "cat eating"
+  },
+  {
+   "text": "Sin ese gen, el sensor del sabor dulce no se puede formar.",
+   "visual": "cat licking",
+   "visual2": "cat tongue"
+  },
+  {
+   "text": "Tigres y guepardos tienen exactamente el mismo defecto.",
+   "visual": "tiger",
+   "visual2": "cheetah"
+  },
+  {
+   "text": "Tiene sentido: los felinos comen casi solo carne, así que nunca necesitaron detectar el azúcar.",
+   "visual": "cat with food bowl",
+   "visual2": "cat closeup"
+  }
+ ]
+}

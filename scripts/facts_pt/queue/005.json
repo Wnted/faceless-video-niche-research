@@ -1,0 +1,29 @@
+{
+ "id": "005",
+ "topic": "animais",
+ "title": "Por que a preguiça desce da árvore",
+ "hook": "A preguiça só desce da árvore pra fazer cocô.",
+ "hook_text": "A PREGUIÇA DESCE SÓ PRA ISSO",
+ "lines": [
+  {
+   "text": "A preguiça-de-três-dedos desce mais ou menos uma vez por semana, só pra isso.",
+   "visual": "sloth",
+   "visual2": "sloth hanging tree"
+  },
+  {
+   "text": "E numa ida dessas ela pode eliminar até um terço do próprio peso.",
+   "visual": "sloth climbing",
+   "visual2": "sloth moving slowly"
+  },
+  {
+   "text": "No pelo dela crescem algas, que deixam o bicho meio esverdeado e ajudam a se esconder nas folhas.",
+   "visual": "sloth fur closeup",
+   "visual2": "green moss"
+  },
+  {
+   "text": "Também vivem mariposas ali dentro. Elas botam ovos no cocô da preguiça, e o ciclo recomeça.",
+   "visual": "moth",
+   "visual2": "rainforest canopy"
+  }
+ ]
+}
