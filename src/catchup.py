@@ -36,6 +36,8 @@ def main():
     for ch, (wf, vf) in LIVE.items():
         text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
         crons = re.findall(r'cron:\s*"([^"]+)"', text)
+        if wf == "produce-facts.yml":  # slot A/B: only one of 01:07 / 16:07 runs per day (01 on even days, 16 on odd)
+            crons = [c for c in crons if c != ("7 16 * * *" if NOW.day % 2 == 0 else "7 1 * * *")]
         due = due_today(crons, NOW - dt.timedelta(minutes=30))
         try: vids = json.loads((ROOT / "state" / vf).read_text(encoding="utf-8"))
         except Exception: vids = []
