@@ -1,0 +1,30 @@
+{
+ "id": "033",
+ "topic": "comida",
+ "title": "O açaí é quase todo caroço",
+ "hook": "O açaí que você toma é só uma casquinha em volta de um caroço enorme.",
+ "hook_text": "AÇAÍ É QUASE TODO CAROÇO",
+ "lines": [
+  {
+   "text": "Mais de 80% do fruto é caroço, e a polpa roxa é uma camada fina por fora.",
+   "visual": "acai berries",
+   "visual2": "acai seeds"
+  },
+  {
+   "text": "O açaí cresce em palmeiras altas, e o povo da Amazônia sobe nelas com uma peconha nos pés.",
+   "visual": "palm climbing",
+   "visual2": "amazon harvest"
+  },
+  {
+   "text": "Lá o açaí é comida de todo dia, e vai com peixe e farinha, não com granola.",
+   "visual": "fish farinha",
+   "visual2": "amazon meal"
+  },
+  {
+   "text": "O Pará é o estado que mais produz açaí no Brasil.",
+   "visual": "para brazil",
+   "visual2": "acai bowl"
+  }
+ ],
+ "source": "EMBRAPA: Açaí"
+}

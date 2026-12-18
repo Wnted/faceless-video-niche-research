@@ -1,0 +1,30 @@
+{
+ "id": "041",
+ "topic": "histoire",
+ "title": "La grotte de Lascaux",
+ "hook": "La grotte de Lascaux a été découverte par quatre adolescents et un chien.",
+ "hook_text": "LASCAUX ET LE CHIEN ROBOT",
+ "lines": [
+  {
+   "text": "C'était en 1940, en Dordogne, et le chien s'appelait Robot.",
+   "visual": "dordogne",
+   "visual2": "dog cave"
+  },
+  {
+   "text": "Les peintures ont environ 17 000 ans.",
+   "visual": "cave painting",
+   "visual2": "lascaux"
+  },
+  {
+   "text": "Pendant une quinzaine d'années, des milliers de visiteurs ont abîmé les peintures.",
+   "visual": "tourists cave",
+   "visual2": "cave art"
+  },
+  {
+   "text": "La grotte a fermé en 1963, et les visiteurs vont voir des répliques.",
+   "visual": "cave replica",
+   "visual2": "museum lascaux"
+  }
+ ],
+ "source": "Ministère de la Culture: Lascaux"
+}

@@ -1,0 +1,35 @@
+{
+ "id": "045",
+ "topic": "जानवर",
+ "title": "दरियाई घोड़ा तैर नहीं सकता",
+ "hook": "दरियाई घोड़ा पानी में रहता है, पर तैर नहीं सकता।",
+ "hook_text": "तैरना नहीं आता",
+ "lines": [
+  {
+   "text": "वह नदी की तली पर कूदते हुए चलता है।",
+   "visual": "hippo underwater",
+   "visual2": "hippo river"
+  },
+  {
+   "text": "उसके शरीर से निकलने वाला लाल तरल खून नहीं है।",
+   "visual": "hippo",
+   "visual2": "hippo sweat"
+  },
+  {
+   "text": "यह एक खास पदार्थ है जो धूप से और कीटाणुओं से बचाता है।",
+   "visual": "sun",
+   "visual2": "hippo skin"
+  },
+  {
+   "text": "ज़मीन पर वह करीब 30 किलोमीटर प्रति घंटे की रफ़्तार से दौड़ सकता है।",
+   "visual": "hippo running",
+   "visual2": "hippo land"
+  },
+  {
+   "text": "दिन में वह पानी में ठंडा रहता है और रात में घास चरने बाहर आता है।",
+   "visual": "hippo grass",
+   "visual2": "hippo night"
+  }
+ ],
+ "source": "Wikipedia: Hippopotamus"
+}

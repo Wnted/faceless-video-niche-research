@@ -1,0 +1,35 @@
+{
+ "id": "059",
+ "topic": "भारत",
+ "title": "ताज महल बनने में 22 साल लगे",
+ "hook": "ताज महल को बनने में 22 साल लगे थे।",
+ "hook_text": "ताज महल: 22 साल",
+ "lines": [
+  {
+   "text": "काम 1632 के आसपास शुरू हुआ और 1653 के आसपास जाकर पूरा हुआ।",
+   "visual": "taj mahal",
+   "visual2": "taj mahal agra"
+  },
+  {
+   "text": "इसमें करीब 20,000 मज़दूर और कारीगर लगे थे।",
+   "visual": "stone carving artisans",
+   "visual2": "construction workers"
+  },
+  {
+   "text": "सफ़ेद संगमरमर राजस्थान के मकराना से बैलगाड़ियों पर आया था।",
+   "visual": "white marble",
+   "visual2": "marble quarry"
+  },
+  {
+   "text": "चारों मीनारें थोड़ी बाहर की ओर झुकी हैं, ताकि गिरें तो मकबरे पर न गिरें।",
+   "visual": "minaret",
+   "visual2": "taj mahal minarets"
+  },
+  {
+   "text": "इसके चारों ओर बाग़ है और सामने नहर में परछाईं दिखती है, जिसे देखने हर साल लाखों लोग आते हैं।",
+   "visual": "taj reflection",
+   "visual2": "tourists agra"
+  }
+ ],
+ "source": "UNESCO World Heritage Centre: Taj Mahal"
+}

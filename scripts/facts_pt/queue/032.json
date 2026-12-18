@@ -1,0 +1,35 @@
+{
+ "id": "032",
+ "topic": "comida",
+ "title": "Brigadeiro tem nome de político",
+ "hook": "O brigadeiro foi batizado em homenagem a um candidato à presidência.",
+ "hook_text": "O DOCE DO CANDIDATO",
+ "lines": [
+  {
+   "text": "Ele surgiu no Rio de Janeiro, nos anos 1940.",
+   "visual": "brigadeiro",
+   "visual2": "chocolate sweet"
+  },
+  {
+   "text": "Na campanha de 1945, o candidato era o brigadeiro Eduardo Gomes.",
+   "visual": "old campaign",
+   "visual2": "politician 1940s"
+  },
+  {
+   "text": "As eleitoras vendiam o doce para arrecadar dinheiro pra campanha.",
+   "visual": "women baking",
+   "visual2": "sweets table"
+  },
+  {
+   "text": "Na época faltava leite fresco e açúcar, por isso entrou o leite condensado.",
+   "visual": "condensed milk",
+   "visual2": "chocolate pot"
+  },
+  {
+   "text": "Até hoje ele não pode faltar em festa de aniversário de criança.",
+   "visual": "birthday party sweets",
+   "visual2": "brigadeiro party"
+  }
+ ],
+ "source": "Wikipédia: Brigadeiro (doce)"
+}

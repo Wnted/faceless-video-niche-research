@@ -1,0 +1,35 @@
+{
+ "id": "036",
+ "topic": "भारत",
+ "title": "हिंदी से अंग्रेज़ी में आए शब्द",
+ "hook": "अंग्रेज़ी के कई शब्द दरअसल हिंदी से आए हैं।",
+ "hook_text": "ये शब्द हिंदी के हैं",
+ "lines": [
+  {
+   "text": "शैम्पू हिंदी के चाँपो से आया, जिसका मतलब मालिश करना है।",
+   "visual": "shampoo",
+   "visual2": "head massage"
+  },
+  {
+   "text": "जंगल, बंगला और पजामा भी भारत से अंग्रेज़ी में पहुँचे।",
+   "visual": "jungle",
+   "visual2": "house bungalow"
+  },
+  {
+   "text": "लूट शब्द भी हिंदी का है, और कॉट यानी खाट भी।",
+   "visual": "treasure",
+   "visual2": "cot bed"
+  },
+  {
+   "text": "अंग्रेज़ों ने भारत में रहते हुए ये शब्द अपनाए।",
+   "visual": "old london",
+   "visual2": "british india"
+  },
+  {
+   "text": "इनके अलावा चीता, चटनी और बाज़ार जैसे शब्द भी अंग्रेज़ी में घुल-मिल गए।",
+   "visual": "cheetah",
+   "visual2": "indian chutney"
+  }
+ ],
+ "source": "Oxford English Dictionary: etymologies"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "047",
+ "topic": "animais",
+ "title": "A sucuri é a cobra mais pesada do mundo",
+ "hook": "A sucuri é a cobra mais pesada do planeta.",
+ "hook_text": "A COBRA MAIS PESADA",
+ "lines": [
+  {
+   "text": "Ela passa dos cinco metros e pode pesar mais de 100 quilos.",
+   "visual": "anaconda",
+   "visual2": "green anaconda"
+  },
+  {
+   "text": "Passa boa parte da vida na água, só com olhos e narinas pra fora.",
+   "visual": "anaconda water",
+   "visual2": "swamp"
+  },
+  {
+   "text": "Ela não é venenosa e mata a presa apertando.",
+   "visual": "snake constrict",
+   "visual2": "anaconda prey"
+  },
+  {
+   "text": "E ainda nasce já formada, porque a fêmea não bota ovos.",
+   "visual": "baby snake",
+   "visual2": "snake birth"
+  }
+ ],
+ "source": "Wikipédia: Eunectes murinus"
+}

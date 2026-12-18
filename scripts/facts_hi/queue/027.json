@@ -1,0 +1,30 @@
+{
+ "id": "027",
+ "topic": "भारत",
+ "title": "माजुली: दुनिया का सबसे बड़ा नदी द्वीप",
+ "hook": "दुनिया का सबसे बड़ा नदी द्वीप भारत में है।",
+ "hook_text": "सबसे बड़ा नदी द्वीप",
+ "lines": [
+  {
+   "text": "नाम है माजुली, जो असम में ब्रह्मपुत्र नदी के बीच बसा है।",
+   "visual": "brahmaputra river",
+   "visual2": "river island"
+  },
+  {
+   "text": "गिनीज़ वर्ल्ड रिकॉर्ड्स ने इसे 2016 में सबसे बड़े नदी द्वीप का दर्जा दिया।",
+   "visual": "aerial island river",
+   "visual2": "assam village"
+  },
+  {
+   "text": "यहाँ सत्र नाम के वैष्णव मठ हैं, जहाँ सदियों से नृत्य और नाटक चलते आए हैं।",
+   "visual": "monastery india",
+   "visual2": "traditional dance"
+  },
+  {
+   "text": "लेकिन हर बाढ़ में कटाव से यह द्वीप सिकुड़ता जा रहा है।",
+   "visual": "flood river",
+   "visual2": "soil erosion"
+  }
+ ],
+ "source": "Guinness World Records 2016: Majuli"
+}

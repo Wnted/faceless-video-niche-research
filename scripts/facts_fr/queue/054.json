@@ -1,0 +1,30 @@
+{
+ "id": "054",
+ "topic": "nourriture",
+ "title": "La Chandeleur et la pièce",
+ "hook": "À la Chandeleur, on fait sauter les crêpes avec une pièce dans la main.",
+ "hook_text": "LA CHANDELEUR",
+ "lines": [
+  {
+   "text": "La fête a lieu le 2 février, et on mange des crêpes ce jour-là.",
+   "visual": "crepes",
+   "visual2": "pancake"
+  },
+  {
+   "text": "La tradition dit qu'il faut tenir une pièce dans la main gauche en retournant la crêpe.",
+   "visual": "flipping crepe",
+   "visual2": "coin hand"
+  },
+  {
+   "text": "Si la crêpe retombe bien dans la poêle, l'argent ne manquera pas dans l'année.",
+   "visual": "crepe pan",
+   "visual2": "coin gold"
+  },
+  {
+   "text": "À l'origine, la crêpe ronde rappelait le soleil qui revient après l'hiver.",
+   "visual": "sun",
+   "visual2": "winter spring"
+  }
+ ],
+ "source": "Wikipédia: Chandeleur"
+}

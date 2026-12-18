@@ -1,0 +1,30 @@
+{
+ "id": "055",
+ "topic": "nourriture",
+ "title": "Parmentier et la pomme de terre",
+ "hook": "En France, la pomme de terre a longtemps fait peur.",
+ "hook_text": "LA PATATE ÉTAIT INTERDITE",
+ "lines": [
+  {
+   "text": "Elle venait d'Amérique, et beaucoup pensaient qu'elle donnait la lèpre.",
+   "visual": "potato",
+   "visual2": "old market"
+  },
+  {
+   "text": "Elle a même été interdite en 1748 dans un édit du Parlement de Besançon.",
+   "visual": "parliament",
+   "visual2": "old document"
+  },
+  {
+   "text": "Antoine Parmentier, un pharmacien, a convaincu le pays de la manger.",
+   "visual": "pharmacist",
+   "visual2": "parmentier"
+  },
+  {
+   "text": "La légende dit qu'il a fait garder un champ de patates par des soldats, pour que les gens les volent.",
+   "visual": "soldiers field",
+   "visual2": "potato field"
+  }
+ ],
+ "source": "Wikipédia: Antoine Parmentier"
+}

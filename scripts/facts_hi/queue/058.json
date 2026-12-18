@@ -1,0 +1,35 @@
+{
+ "id": "058",
+ "topic": "तकनीक",
+ "title": "पहली वेबसाइट",
+ "hook": "पहली वेबसाइट आज भी देखी जा सकती है।",
+ "hook_text": "पहली वेबसाइट",
+ "lines": [
+  {
+   "text": "इसे टिम बर्नर्स-ली ने 1991 में स्विट्ज़रलैंड की संस्था सर्न में बनाया।",
+   "visual": "cern",
+   "visual2": "computer 1990s"
+  },
+  {
+   "text": "उसमें बस यह बताया गया था कि वर्ल्ड वाइड वेब क्या है।",
+   "visual": "website text",
+   "visual2": "old browser"
+  },
+  {
+   "text": "1993 में सर्न ने वेब तकनीक सबके लिए मुफ़्त कर दी।",
+   "visual": "internet",
+   "visual2": "global network"
+  },
+  {
+   "text": "अगर ऐसा न होता तो इंटरनेट आज बहुत अलग होता।",
+   "visual": "laptop",
+   "visual2": "globe"
+  },
+  {
+   "text": "वह पेज आज भी info.cern.ch पर देखा जा सकता है।",
+   "visual": "website screen",
+   "visual2": "computer browser"
+  }
+ ],
+ "source": "CERN: The birth of the Web"
+}

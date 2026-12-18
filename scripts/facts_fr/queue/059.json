@@ -1,0 +1,30 @@
+{
+ "id": "059",
+ "topic": "objets",
+ "title": "Pourquoi Bic s'écrit sans h",
+ "hook": "Le stylo Bic s'appelait presque Bich.",
+ "hook_text": "LE STYLO BIC",
+ "lines": [
+  {
+   "text": "Son inventeur, Marcel Bich, a lancé le Bic Cristal en 1950.",
+   "visual": "ballpoint pen",
+   "visual2": "bic cristal"
+  },
+  {
+   "text": "Il a retiré le h de son nom pour que ce soit plus facile à prononcer partout.",
+   "visual": "pen writing",
+   "visual2": "name logo"
+  },
+  {
+   "text": "Le Bic Cristal s'est vendu à plus de 100 milliards d'exemplaires.",
+   "visual": "pens pile",
+   "visual2": "stationery"
+  },
+  {
+   "text": "Il reste l'un des stylos les moins chers et les plus vendus au monde.",
+   "visual": "cheap pens",
+   "visual2": "school desk"
+  }
+ ],
+ "source": "Bic: histoire de l'entreprise"
+}

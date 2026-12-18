@@ -1,0 +1,30 @@
+{
+ "id": "021",
+ "topic": "भारत",
+ "title": "चंद्रयान 3 की लागत एक फ़िल्म से भी कम",
+ "hook": "चंद्रयान 3 की लागत एक हॉलीवुड फ़िल्म से भी कम थी।",
+ "hook_text": "चंद्रयान 3 की लागत",
+ "lines": [
+  {
+   "text": "23 अगस्त 2023 को विक्रम लैंडर चाँद के दक्षिणी ध्रुव के पास उतरा।",
+   "visual": "moon surface",
+   "visual2": "rocket launch india"
+  },
+  {
+   "text": "इसका खर्च करीब 615 करोड़ रुपये था, जो इंटरस्टेलर फ़िल्म के बजट से बहुत कम है।",
+   "visual": "money rupees",
+   "visual2": "movie set"
+  },
+  {
+   "text": "भारत चाँद पर सॉफ़्ट लैंडिंग करने वाला चौथा देश बना।",
+   "visual": "moon landing",
+   "visual2": "india flag"
+  },
+  {
+   "text": "और दक्षिणी ध्रुव के पास उतरने वाला दुनिया का पहला।",
+   "visual": "lunar south pole",
+   "visual2": "moon crater"
+  }
+ ],
+ "source": "ISRO: Chandrayaan-3 mission page"
+}

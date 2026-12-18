@@ -1,0 +1,30 @@
+{
+ "id": "053",
+ "topic": "तकनीक",
+ "title": "क्यूआर कोड",
+ "hook": "क्यूआर कोड कारों के पुर्ज़े गिनने के लिए बना था।",
+ "hook_text": "क्यूआर कोड की कहानी",
+ "lines": [
+  {
+   "text": "इसे 1994 में जापान की कंपनी डेंसो वेव ने बनाया।",
+   "visual": "qr code",
+   "visual2": "factory car parts"
+  },
+  {
+   "text": "इंजीनियर मासाहिरो हारा को आइडिया गो खेल के बोर्ड से मिला।",
+   "visual": "go board",
+   "visual2": "black white squares"
+  },
+  {
+   "text": "इसका कुछ हिस्सा फट जाए तो भी स्कैन हो सकता है, क्योंकि इसमें गलती सुधारने का कोड होता है।",
+   "visual": "qr scan",
+   "visual2": "phone scanning"
+  },
+  {
+   "text": "कंपनी ने इसका पेटेंट इस्तेमाल करने के लिए मुफ़्त छोड़ दिया।",
+   "visual": "smartphone",
+   "visual2": "payment qr"
+  }
+ ],
+ "source": "Denso Wave: QR code history"
+}

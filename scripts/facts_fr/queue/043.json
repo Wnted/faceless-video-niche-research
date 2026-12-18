@@ -1,0 +1,30 @@
+{
+ "id": "043",
+ "topic": "sport",
+ "title": "Pourquoi le maillot jaune est jaune",
+ "hook": "Le maillot jaune du Tour de France est jaune à cause d'un journal.",
+ "hook_text": "POURQUOI LE MAILLOT JAUNE",
+ "lines": [
+  {
+   "text": "Le Tour a été créé en 1903 par le journal L'Auto pour vendre plus de numéros.",
+   "visual": "newspaper 1903",
+   "visual2": "tour de france 1903"
+  },
+  {
+   "text": "Ce journal était imprimé sur du papier jaune.",
+   "visual": "yellow newspaper",
+   "visual2": "old press"
+  },
+  {
+   "text": "Le maillot jaune est apparu en 1919, pour reconnaître le leader dans le peloton.",
+   "visual": "yellow jersey",
+   "visual2": "peloton"
+  },
+  {
+   "text": "Le premier Tour faisait 2 428 kilomètres en six étapes avec 60 coureurs.",
+   "visual": "cyclists old",
+   "visual2": "road race"
+  }
+ ],
+ "source": "Le Tour de France: histoire du maillot jaune"
+}

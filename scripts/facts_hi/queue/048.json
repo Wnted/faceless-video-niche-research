@@ -1,0 +1,35 @@
+{
+ "id": "048",
+ "topic": "शरीर",
+ "title": "आपके शरीर में कितना पानी",
+ "hook": "आपका दिमाग़ लगभग तीन चौथाई पानी है।",
+ "hook_text": "दिमाग़ में 73% पानी",
+ "lines": [
+  {
+   "text": "वयस्क इंसान के शरीर में करीब 60 प्रतिशत पानी होता है।",
+   "visual": "human body",
+   "visual2": "water drinking"
+  },
+  {
+   "text": "दिमाग़ और दिल में यह मात्रा करीब 73 प्रतिशत है।",
+   "visual": "brain",
+   "visual2": "heart"
+  },
+  {
+   "text": "फेफड़ों में करीब 83 प्रतिशत पानी होता है।",
+   "visual": "lungs",
+   "visual2": "breathing"
+  },
+  {
+   "text": "यहाँ तक कि हड्डियों में भी करीब 31 प्रतिशत पानी है।",
+   "visual": "bones",
+   "visual2": "skeleton"
+  },
+  {
+   "text": "इसलिए डॉक्टर कहते हैं कि थोड़ी-सी कमी भी थकान और सिरदर्द ला सकती है।",
+   "visual": "headache",
+   "visual2": "tired person"
+  }
+ ],
+ "source": "USGS Water Science School: Water in you"
+}
