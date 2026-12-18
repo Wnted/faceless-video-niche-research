@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CH = sys.argv[sys.argv.index("--channel") + 1] if "--channel" in sys.argv else "facts"
 QUEUE, DONE = ROOT / "scripts" / CH / "queue", ROOT / "scripts" / CH / "done"
-LIMITS = {"facts": ((3, 5), (60, 110)), "facts_es": ((3, 5), (55, 115)), "facts_pt": ((3, 5), (55, 115)), "facts_fr": ((3, 5), (55, 115)), "motivation": ((5, 9), (60, 150))}[CH]  # (lines, words)
+LIMITS = {"facts": ((3, 5), (60, 110)), "facts_es": ((3, 5), (55, 115)), "facts_pt": ((3, 5), (55, 115)), "facts_fr": ((3, 5), (55, 115)), "facts_hi": ((3, 5), (60, 135)), "motivation": ((5, 9), (60, 150))}[CH]  # (lines, words)
 # Motivation scripts must vary in structure (YouTube demonetizes samey template videos):
 # quote = one public-domain quote explained, list = "Marcus Aurelius on X" with 3 points, story = the author's life + lesson.
 # Quotes must use public-domain wording only (Long/Casaubon Marcus, Gummere Seneca letters, Stewart Seneca essays,
