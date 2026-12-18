@@ -1,0 +1,46 @@
+name: winners
+# Daily money loop: study what wins on YouTube Shorts + TikTok right now, compare with our own numbers,
+# update the patterns every writer follows, switch toward the best-paying formats, and refill every script queue.
+# Runs Claude Code on Jacob's Max plan (secret CLAUDE_CODE_OAUTH_TOKEN). Replaces the deleted cloud script writer.
+on:
+  schedule: [{cron: "10 4 * * *"}]   # daily 05:10 Copenhagen
+  workflow_dispatch:
+concurrency: {group: winners, cancel-in-progress: false}
+permissions: {contents: write, actions: write}
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: |
+          pip install -q -r requirements.txt pytest yt-dlp
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          git config user.name "claude-winners"; git config user.email "claude-winners@users.noreply.github.com"
+      - name: Collect (fail soft)
+        env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
+        run: if [ -f src/winners.py ]; then python src/winners.py || echo "collect failed, Claude will handle it"; fi
+      - uses: anthropics/claude-code-action@v1
+        env: {GH_TOKEN: "${{ github.token }}", YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          claude_args: >-
+            --model claude-opus-5-5 --max-turns 500
+            --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch"
+          prompt: |
+            You run the daily money loop for Jacob's faceless video business (this repo). Goal: always post what earns the most money.
+            Channels and queues: scripts/<channel>/queue (facts, facts_es, facts_pt, facts_fr, facts_ja, facts_psych, motivation, motivation_es, motivation_pt), quiz banks in data/. Never Hindi.
+            Our own stats: state/videos*.json (views per video), state/report.md, state/weights.json. Earlier research: docs/research-studies-2026-12-18.md, docs/money-audit-2026-12-18.md, docs/niches.md.
+
+            1. RESEARCH (the core). If src/winners.py is missing or broken, build it: YouTube Data API (env YT_API_KEY, stay under ~3,000 quota units/day; search.list costs 100) finds the top Shorts and long-form of the last 7 days for each of our niches and 10+ neighbour niches, with views, views/hour, views/subscriber, duration, title, channel size and upload rhythm; yt-dlp pulls auto-captions of the top 20 Shorts so you can read the first 3 seconds (hook), structure, length and ending. TikTok: use public pages only (TikTok Creative Center trending hashtags/songs/videos, web search for recent breakouts), fail soft. Save raw data to state/winners/<date>.json (keep the last 30 days, delete older).
+               Then actually study the transcripts and titles: what hook types, topics, lengths, pacing, loop endings and title patterns get outsized views for small/new channels (views far above subscriber count = format works, not fame). Weight by money: RPM by niche and language (education/finance/tech/psychology English and German/French pay most; long-form pays 10-30x Shorts per view).
+            2. COMPARE with our numbers: which of our formats/topics beat our channel median (state/hits.json if present), which flop. A channel with 25+ uploads and no hit needs a different idea.
+            3. DECIDE and write it down: docs/winners.md (top: today's date, 5-10 concrete winning patterns with example titles/hooks and their numbers, what we change, which formats we stop). Update data/winning_patterns.json (per channel: hooks, topics, length_s, title_templates, avoid) and make src/check_scripts.py and the writers read it if they don't yet. Copying is not allowed: use patterns, never someone's script, title or footage (YouTube's inauthentic/reused-content rules).
+            4. REFILL: top every scripts/<channel>/queue up to 40 scripts written to today's winning patterns, fact-checked (web search anything not certain), in the channel's language, public-domain wording for Stoic quotes. Run python src/check_scripts.py (and check_quiz.py if quiz banks changed) until 0 errors.
+            5. If a clearly better niche/format shows up 2 runs in a row (>= 2x expected money), add a top backlog item in docs/backlog.md to launch it (the hourly claude-pacer builds it).
+            6. Commit to main in small commits (pull --rebase before each push, retry once). Never touch .github/workflows, secrets or repo settings. Things only Jacob can do: one line under "## Jacob" in docs/backlog.md.
+            End with a 5-line summary: top 3 patterns, what changed, queues refilled.
