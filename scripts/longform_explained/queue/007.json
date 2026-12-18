@@ -1,0 +1,408 @@
+{
+ "id": "007",
+ "title": "The Melted Candy Bar That Changed Every Kitchen",
+ "topic": "everyday objects and technology",
+ "pattern": "hidden_story",
+ "hook_text": "A WAR MACHINE IN YOUR KITCHEN",
+ "thumb_text": "The Microwave, Explained",
+ "hook": "The microwave oven in your kitchen is a piece of Second World War radar. It was discovered by accident, when a candy bar melted in an engineer's pocket. That engineer had left school at twelve. And the first model weighed about as much as a grand piano. Here is how it happened.",
+ "description": "The microwave oven began as a radar part that helped win a war. This video explains how a self taught engineer noticed his candy bar melting, why the first microwave was the size of a fridge, how the oven really heats food, why metal sparks, and how you can use leftover chocolate to measure the speed of light.",
+ "chapters": [
+  {
+   "heading": "A boy who left school at twelve",
+   "lines": [
+    {
+     "text": "Percy Spencer was born in 1894 in a small town in Maine, in the north east of the United States.",
+     "visual": "maine countryside",
+     "visual2": "old farmhouse"
+    },
+    {
+     "text": "His father died when he was a baby. He was raised by an aunt and uncle, and his uncle died when Percy was about seven.",
+     "visual": "old family photo",
+     "visual2": "vintage portrait"
+    },
+    {
+     "text": "To help support the family, he left school around the age of twelve and went to work in a mill.",
+     "visual": "old factory",
+     "visual2": "textile mill"
+    },
+    {
+     "text": "He had almost no formal education. But he was curious about one thing that was brand new at the time. Electricity.",
+     "visual": "light bulb",
+     "visual2": "electric wires"
+    },
+    {
+     "text": "When a local paper mill decided to install electric power, Spencer taught himself enough to help wire it, while still a teenager.",
+     "visual": "paper mill",
+     "visual2": "electrician"
+    },
+    {
+     "text": "Then, in 1912, news of the Titanic spread around the world. The wireless operators on board had become famous for calling for help by radio.",
+     "visual": "titanic ship",
+     "visual2": "morse code"
+    },
+    {
+     "text": "Spencer joined the US Navy and learned radio. On long watches at sea, he read textbooks and taught himself physics and mathematics.",
+     "visual": "navy ship",
+     "visual2": "old radio"
+    },
+    {
+     "text": "Colleagues later described him as a man who learned by doing. If he did not understand a machine, he took it apart until he did.",
+     "visual": "taking apart machine",
+     "visual2": "old radio parts"
+    },
+    {
+     "text": "After the navy, he joined a young electronics company near Boston. It was called Raytheon.",
+     "visual": "boston skyline",
+     "visual2": "old office building"
+    },
+    {
+     "text": "He became one of its best engineers, without a single university degree.",
+     "visual": "engineer working",
+     "visual2": "workshop tools"
+    },
+    {
+     "text": "And soon, Raytheon would be given one of the most important secrets of the Second World War. What was it?",
+     "visual": "workshop tools",
+     "visual2": "engineer working"
+    }
+   ]
+  },
+  {
+   "heading": "The secret box from Britain",
+   "lines": [
+    {
+     "text": "In 1940, Britain was fighting for its life. German bombers were attacking at night, and radar was the key to seeing them coming.",
+     "visual": "ww2 bombers",
+     "visual2": "radar screen"
+    },
+    {
+     "text": "Radar works by sending out radio waves and listening for echoes. Shorter waves give a much sharper picture.",
+     "visual": "radar dish",
+     "visual2": "radio waves"
+    },
+    {
+     "text": "At the University of Birmingham, two scientists named John Randall and Harry Boot had built a powerful new device that made very short waves.",
+     "visual": "university lab",
+     "visual2": "vacuum tube"
+    },
+    {
+     "text": "It was called the cavity magnetron. It was a small block of copper with holes drilled in it, and it produced far more power than anything before.",
+     "visual": "copper metal",
+     "visual2": "electronic component"
+    },
+    {
+     "text": "Britain could not build enough of them. So in 1940, a British mission carried a magnetron across the Atlantic to the United States.",
+     "visual": "ocean ship",
+     "visual2": "atlantic ocean"
+    },
+    {
+     "text": "Raytheon was one of the companies asked to make them. At first, they were built slowly, by hand, by skilled machinists.",
+     "visual": "factory workers",
+     "visual2": "machinist"
+    },
+    {
+     "text": "The demand was enormous. Short wave radar could spot a submarine on the surface at night, or a bomber far out over the sea.",
+     "visual": "submarine",
+     "visual2": "night sea"
+    },
+    {
+     "text": "Handmade magnetrons could not keep up. The war needed thousands, not dozens.",
+     "visual": "workshop",
+     "visual2": "handmade metal"
+    },
+    {
+     "text": "Spencer found a way to stamp the parts instead of carving them. According to company histories, output rose to about 2,600 magnetrons a day.",
+     "visual": "assembly line",
+     "visual2": "factory production"
+    },
+    {
+     "text": "His radar parts ended up in planes and ships across the war.",
+     "visual": "navy radar",
+     "visual2": "warship"
+    },
+    {
+     "text": "But the magnetron had a side effect that nobody was looking for. And Spencer was about to walk right into it.",
+     "visual": "warship",
+     "visual2": "navy radar"
+    }
+   ]
+  },
+  {
+   "heading": "The candy bar",
+   "lines": [
+    {
+     "text": "The story goes like this. Around 1945, Spencer was standing near a working magnetron in the lab.",
+     "visual": "laboratory",
+     "visual2": "old electronics"
+    },
+    {
+     "text": "He reached into his pocket and found that the candy bar he was carrying had melted into a sticky mess.",
+     "visual": "melted chocolate",
+     "visual2": "candy bar"
+    },
+    {
+     "text": "Other engineers had probably noticed odd warmth near the equipment before. Spencer did something different. He got curious.",
+     "visual": "curious man",
+     "visual2": "engineer thinking"
+    },
+    {
+     "text": "He sent someone out for a bag of popcorn kernels and held them near the magnetron. They started to pop and fly around the lab.",
+     "visual": "popcorn popping",
+     "visual2": "popcorn kernels"
+    },
+    {
+     "text": "Then, the story says, the team tried an egg. It shook, heated up from the inside, and burst, splattering a colleague who leaned in for a closer look.",
+     "visual": "egg cracking",
+     "visual2": "broken egg"
+    },
+    {
+     "text": "Wait. Think about what he had just found. Heat with no fire, no flame and no hot plate. The food itself was heating up.",
+     "visual": "stove flame",
+     "visual2": "cooking pan"
+    },
+    {
+     "text": "Spencer built a metal box, fed the microwave energy into it, and put food inside. The energy bounced around and could not escape.",
+     "visual": "metal box",
+     "visual2": "kitchen appliance"
+    },
+    {
+     "text": "Raytheon filed a patent in October 1945. It described cooking food with microwave energy.",
+     "visual": "patent document",
+     "visual2": "old paper"
+    },
+    {
+     "text": "Spencer reportedly received only a small token payment for it, like other company engineers of the time. He ended up with around 300 patents.",
+     "visual": "dollar bill",
+     "visual2": "old coins"
+    },
+    {
+     "text": "So Raytheon had a new invention. But who would buy a radar in a box?",
+     "visual": "old coins",
+     "visual2": "dollar bill"
+    }
+   ]
+  },
+  {
+   "heading": "The fridge sized oven",
+   "lines": [
+    {
+     "text": "In 1947, Raytheon sold its first microwave oven. It was called the Radarange.",
+     "visual": "vintage kitchen",
+     "visual2": "old appliance"
+    },
+    {
+     "text": "It stood nearly as tall as a person, and it weighed around 750 pounds, roughly 340 kilograms. That is about the weight of a grand piano.",
+     "visual": "grand piano",
+     "visual2": "refrigerator"
+    },
+    {
+     "text": "It needed water pipes to cool the magnetron. And it cost several thousand dollars at a time when that could buy a car.",
+     "visual": "water pipes",
+     "visual2": "vintage car"
+    },
+    {
+     "text": "It was not for homes. It went to restaurants, ships, railway dining cars and big kitchens that needed to heat food fast.",
+     "visual": "restaurant kitchen",
+     "visual2": "train dining car"
+    },
+    {
+     "text": "In 1955, an appliance maker called Tappan offered one of the first microwave ovens meant for homes. It cost about 1,300 dollars, so very few families bought one.",
+     "visual": "1950s family",
+     "visual2": "vintage advertisement"
+    },
+    {
+     "text": "Over the next twenty years, engineers made the parts smaller, cheaper and simpler.",
+     "visual": "circuit board",
+     "visual2": "electronics"
+    },
+    {
+     "text": "In 1965, Raytheon bought a company called Amana, which made home appliances.",
+     "visual": "appliance store",
+     "visual2": "kitchen showroom"
+    },
+    {
+     "text": "Two years later, in 1967, Amana released a countertop Radarange for homes. It cost 495 dollars.",
+     "visual": "vintage microwave",
+     "visual2": "1960s kitchen"
+    },
+    {
+     "text": "That was still a lot of money, but it was small enough to fit on a kitchen counter. Over the next decades, the price kept falling.",
+     "visual": "kitchen counter",
+     "visual2": "modern kitchen"
+    },
+    {
+     "text": "Today the microwave is in most homes in many countries, and it is one of the cheapest appliances you can buy.",
+     "visual": "microwave oven",
+     "visual2": "home kitchen"
+    },
+    {
+     "text": "But most people who use one every day still believe something about it that is not true. What is it?",
+     "visual": "home kitchen",
+     "visual2": "microwave oven"
+    }
+   ]
+  },
+  {
+   "heading": "How it really heats your food",
+   "lines": [
+    {
+     "text": "Many people think a microwave cooks food from the inside out. It does not.",
+     "visual": "cooking food",
+     "visual2": "reheating"
+    },
+    {
+     "text": "A home microwave uses waves that flip direction about 2.45 billion times every second.",
+     "visual": "wave animation",
+     "visual2": "sine wave"
+    },
+    {
+     "text": "Water molecules have a slightly positive end and a slightly negative end. The waves keep twisting them back and forth, and that motion becomes heat.",
+     "visual": "water molecule",
+     "visual2": "water close up"
+    },
+    {
+     "text": "The waves only reach a few centimetres into food. The middle heats up later, as heat spreads inward from the outer layer, just like in a normal oven.",
+     "visual": "cut steak",
+     "visual2": "cooked food"
+    },
+    {
+     "text": "That is why a thick dish can be boiling at the edges and cold in the middle.",
+     "visual": "boiling soup",
+     "visual2": "frozen meal"
+    },
+    {
+     "text": "Here is another surprise. Ice heats much more slowly than liquid water, because the molecules are locked in a crystal and cannot twist as easily.",
+     "visual": "ice cubes",
+     "visual2": "frozen food"
+    },
+    {
+     "text": "That is why the defrost setting pulses the power on and off, so heat can spread before the thawed parts start to cook.",
+     "visual": "defrost meat",
+     "visual2": "timer"
+    },
+    {
+     "text": "And metal sparks because the waves push electrons around on its surface. Thin points and sharp edges, like fork tines, pile up charge until it jumps through the air.",
+     "visual": "sparks",
+     "visual2": "electric spark"
+    },
+    {
+     "text": "Inside the oven, the waves also bounce off the metal walls and overlap. Where they line up, you get hot spots. Where they cancel, you get cold spots.",
+     "visual": "wave interference",
+     "visual2": "ripples water"
+    },
+    {
+     "text": "That is the real reason for the turntable. It drags your food through the hot and cold spots, so each part gets its turn.",
+     "visual": "microwave turntable",
+     "visual2": "rotating plate"
+    },
+    {
+     "text": "What about radiation? Microwaves are not the kind of radiation that damages DNA. They do not make food radioactive.",
+     "visual": "radiation symbol",
+     "visual2": "food plate"
+    },
+    {
+     "text": "The door has a metal mesh with holes much smaller than the waves, so they bounce back inside. Light is much smaller, so you can still see through.",
+     "visual": "microwave door",
+     "visual2": "metal mesh"
+    },
+    {
+     "text": "So the waves inside a microwave bounce around and create hot spots and cold spots. Could you use those spots to measure something?",
+     "visual": "metal mesh",
+     "visual2": "microwave door"
+    }
+   ]
+  },
+  {
+   "heading": "Measure the speed of light with chocolate",
+   "lines": [
+    {
+     "text": "Here is an experiment you can do at home. Take the turntable out, put a flat bar of chocolate on a plate, and heat it for a few seconds.",
+     "visual": "chocolate bar",
+     "visual2": "microwave plate"
+    },
+    {
+     "text": "Because the plate is not turning, the bar will not melt evenly. Small melted patches will appear in a line.",
+     "visual": "melting chocolate",
+     "visual2": "chocolate close up"
+    },
+    {
+     "text": "Those patches are the hot spots, where the bouncing waves add up. Measure the distance between two neighbouring patches.",
+     "visual": "ruler measuring",
+     "visual2": "tape measure"
+    },
+    {
+     "text": "In a typical oven, it is about six centimetres. That is half of one wavelength, so one full wave is about twelve centimetres long.",
+     "visual": "ruler",
+     "visual2": "measuring"
+    },
+    {
+     "text": "Now multiply that wavelength by the frequency printed on the back of the oven, usually 2,450 megahertz.",
+     "visual": "appliance label",
+     "visual2": "label close up"
+    },
+    {
+     "text": "Twelve centimetres times 2.45 billion is about 300 million metres per second. That is the speed of light.",
+     "visual": "light beam",
+     "visual2": "laser"
+    },
+    {
+     "text": "With a candy bar, a ruler and a kitchen appliance, you have measured one of the most important numbers in the universe.",
+     "visual": "science experiment",
+     "visual2": "kitchen science"
+    },
+    {
+     "text": "Your answer will not be perfect. The patches are blurry and your ruler is not a lab instrument. But getting close to the real value with chocolate is still amazing.",
+     "visual": "science class",
+     "visual2": "student experiment"
+    },
+    {
+     "text": "Physics teachers around the world use this trick in class, because it turns an abstract number into something you can see and taste.",
+     "visual": "teacher classroom",
+     "visual2": "students laughing"
+    },
+    {
+     "text": "And that is the perfect ending for Percy Spencer's story.",
+     "visual": "old portrait",
+     "visual2": "vintage photo"
+    },
+    {
+     "text": "He left school at twelve, taught himself physics on a navy ship, and noticed what others ignored.",
+     "visual": "navy sailor",
+     "visual2": "ship deck"
+    },
+    {
+     "text": "He was later honoured by the US Navy, and in 1999 he was added to the National Inventors Hall of Fame.",
+     "visual": "medal",
+     "visual2": "award ceremony"
+    },
+    {
+     "text": "Every time you reheat a cup of coffee, you are using a machine born from war radar.",
+     "visual": "coffee cup",
+     "visual2": "microwave timer"
+    },
+    {
+     "text": "And it all started with a melted candy bar that somebody decided not to ignore.",
+     "visual": "microwave timer",
+     "visual2": "coffee cup"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "Lemelson MIT Program, Percy Spencer profile",
+  "IEEE Spectrum, A Brief History of the Microwave Oven",
+  "American Physical Society, APS News, This Month in Physics History, October 1945, first patent for the microwave oven",
+  "US Food and Drug Administration, Microwave Oven Radiation",
+  "National Inventors Hall of Fame, Percy Spencer"
+ ],
+ "tags": [
+  "microwave",
+  "microwave oven",
+  "percy spencer",
+  "invention history",
+  "radar",
+  "how it works",
+  "explained"
+ ]
+}

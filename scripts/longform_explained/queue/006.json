@@ -1,0 +1,435 @@
+{
+ "id": "006",
+ "title": "Why Your Brain Remembers Things That Never Happened",
+ "topic": "psychology and memory",
+ "pattern": "why_people",
+ "hook_text": "YOUR MEMORY IS EDITING ITSELF",
+ "thumb_text": "Your Memory Is Lying",
+ "hook": "Every time you remember something, your brain rebuilds it, and it can change it a little. Scientists have planted complete childhood memories in adults with a few conversations. One witness, completely sure of what she saw, sent an innocent man to prison. So how much of what you remember actually happened?",
+ "description": "Memory does not work like a video recording. This video explains the experiments that proved it, from a single word that changed what people saw in a car crash to a fake childhood trip to a shopping mall, a real wrongful conviction, and why a memory that rewrites itself might be a feature, not a bug.",
+ "chapters": [
+  {
+   "heading": "The recording that is not a recording",
+   "lines": [
+    {
+     "text": "Think of a memory you are sure about. Your first day at school, maybe, or where you were when you heard some big piece of news.",
+     "visual": "childhood photo",
+     "visual2": "old photographs"
+    },
+    {
+     "text": "It probably feels like a video stored somewhere in your head. You press play, and the scene comes back.",
+     "visual": "video tape",
+     "visual2": "film projector"
+    },
+    {
+     "text": "That is how most people believe memory works. A camera records, the brain files the footage away, and later you watch it again.",
+     "visual": "security camera",
+     "visual2": "filing cabinet"
+    },
+    {
+     "text": "Psychologists have spent about a hundred years testing that idea. The result is uncomfortable.",
+     "visual": "psychology lab",
+     "visual2": "scientist notes"
+    },
+    {
+     "text": "Your brain does not store a video. It stores pieces. A face, a feeling, a smell, a rough idea of what happened.",
+     "visual": "puzzle pieces",
+     "visual2": "jigsaw"
+    },
+    {
+     "text": "When you remember, your brain rebuilds the scene from those pieces, filling the gaps with what probably happened.",
+     "visual": "building blocks",
+     "visual2": "construction"
+    },
+    {
+     "text": "Most of the time, the rebuild is close enough. But sometimes it is not even close. And you cannot tell the difference from the inside.",
+     "visual": "foggy road",
+     "visual2": "blurred city"
+    },
+    {
+     "text": "The first person to show this clearly was a British psychologist named Frederic Bartlett.",
+     "visual": "library books",
+     "visual2": "old university"
+    },
+    {
+     "text": "In the early twentieth century, he asked students at Cambridge to read a Native American folk tale called The War of the Ghosts, and then retell it later.",
+     "visual": "cambridge university",
+     "visual2": "old book reading"
+    },
+    {
+     "text": "The story was strange to them. It had unfamiliar names and supernatural events that did not fit English expectations.",
+     "visual": "campfire story",
+     "visual2": "native forest"
+    },
+    {
+     "text": "Each retelling drifted. The story got shorter. Odd details vanished. Canoes turned into boats. The ghostly parts faded or were explained away.",
+     "visual": "canoe river",
+     "visual2": "rowing boat"
+    },
+    {
+     "text": "The students were not lying. They were remembering a version that made more sense to them than the real one.",
+     "visual": "students talking",
+     "visual2": "classroom"
+    },
+    {
+     "text": "So Bartlett showed that memory bends toward what we expect. But could someone outside your head bend it on purpose?",
+     "visual": "classroom",
+     "visual2": "students talking"
+    }
+   ]
+  },
+  {
+   "heading": "One word changes a car crash",
+   "lines": [
+    {
+     "text": "In 1974, two researchers in the United States, Elizabeth Loftus and John Palmer, showed students short films of car accidents.",
+     "visual": "car crash",
+     "visual2": "traffic accident"
+    },
+    {
+     "text": "Afterwards they asked a simple question. About how fast were the cars going when they hit each other?",
+     "visual": "speedometer",
+     "visual2": "car driving"
+    },
+    {
+     "text": "But here is the trick. Different groups heard different verbs. Hit. Bumped. Collided. Contacted. And for some, smashed.",
+     "visual": "dictionary",
+     "visual2": "question mark"
+    },
+    {
+     "text": "The films were identical. Only the single word in the question changed.",
+     "visual": "film reel",
+     "visual2": "movie screen"
+    },
+    {
+     "text": "People who heard smashed guessed an average of about 40 miles per hour. People who heard contacted guessed under 32.",
+     "visual": "speed gauge",
+     "visual2": "highway traffic"
+    },
+    {
+     "text": "One word added roughly eight miles per hour to a crash that everyone had watched with their own eyes.",
+     "visual": "dashboard",
+     "visual2": "car speed"
+    },
+    {
+     "text": "Then came the part that made this study famous. A week later, the researchers called some of the students back.",
+     "visual": "phone ringing",
+     "visual2": "calendar"
+    },
+    {
+     "text": "They asked one more question. Did you see any broken glass?",
+     "visual": "broken glass",
+     "visual2": "shattered window"
+    },
+    {
+     "text": "There was no broken glass in the film. None at all.",
+     "visual": "windshield",
+     "visual2": "car window"
+    },
+    {
+     "text": "About one in three people from the smashed group said yes. In the hit group it was about one in seven.",
+     "visual": "survey form",
+     "visual2": "people answering"
+    },
+    {
+     "text": "The word smashed had not just changed a number. It had added an object to the scene that was never there.",
+     "visual": "glass shards",
+     "visual2": "crime scene"
+    },
+    {
+     "text": "Wait. Think about how often you get asked questions about the past, by friends, by parents, by police, by yourself.",
+     "visual": "interview",
+     "visual2": "conversation"
+    },
+    {
+     "text": "Every one of those questions is a small edit button. If one word can add broken glass, what could a whole conversation add?",
+     "visual": "conversation",
+     "visual2": "interview"
+    }
+   ]
+  },
+  {
+   "heading": "Lost in the mall",
+   "lines": [
+    {
+     "text": "In the 1990s, Loftus went further. She wanted to know if you could plant an entire event that never happened.",
+     "visual": "shopping mall",
+     "visual2": "department store"
+    },
+    {
+     "text": "With her colleague Jacqueline Pickrell, she ran a study that is now known as Lost in the Mall.",
+     "visual": "mall crowd",
+     "visual2": "escalator"
+    },
+    {
+     "text": "Participants got a short booklet with four stories from their childhood, supposedly collected from their relatives.",
+     "visual": "family photo album",
+     "visual2": "old letters"
+    },
+    {
+     "text": "Three of the stories were real. The fourth was invented. It said they had been lost in a shopping mall as a small child, were upset, and were found by an elderly stranger.",
+     "visual": "lost child",
+     "visual2": "crowd shopping"
+    },
+    {
+     "text": "Family members helped make the fake story believable, by confirming details like which mall the family used to visit.",
+     "visual": "family talking",
+     "visual2": "old mall"
+    },
+    {
+     "text": "Over a few interviews, participants were asked to write down everything they remembered about each event.",
+     "visual": "writing notes",
+     "visual2": "notebook"
+    },
+    {
+     "text": "About a quarter of the participants came to remember the fake event, either partly or fully.",
+     "visual": "person thinking",
+     "visual2": "remembering"
+    },
+    {
+     "text": "Some added details nobody gave them. The colour of a shirt. What the stranger said. How it felt to cry.",
+     "visual": "sad child",
+     "visual2": "old man"
+    },
+    {
+     "text": "Later studies pushed even further. In one, researchers showed people a doctored photo of themselves as children in a hot air balloon.",
+     "visual": "hot air balloon",
+     "visual2": "old photograph"
+    },
+    {
+     "text": "A trip that never happened. Yet about half of the participants came to remember something of it.",
+     "visual": "balloon sky",
+     "visual2": "childhood memory"
+    },
+    {
+     "text": "Pause on that. These are not people with poor memories. They are ordinary adults with ordinary brains.",
+     "visual": "ordinary people",
+     "visual2": "street crowd"
+    },
+    {
+     "text": "So if a fake memory can feel this real, what happens when one is used as evidence?",
+     "visual": "street crowd",
+     "visual2": "ordinary people"
+    }
+   ]
+  },
+  {
+   "heading": "The witness who was sure",
+   "lines": [
+    {
+     "text": "In 1984, in North Carolina, a young woman named Jennifer Thompson was attacked in her home.",
+     "visual": "police lights",
+     "visual2": "night street"
+    },
+    {
+     "text": "During the attack, she made a deliberate effort to study the man's face, so she could identify him later.",
+     "visual": "eyes close up",
+     "visual2": "face portrait"
+    },
+    {
+     "text": "Days later, police showed her photographs. She picked one man, Ronald Cotton. Then she picked him again in a lineup.",
+     "visual": "police lineup",
+     "visual2": "mugshots"
+    },
+    {
+     "text": "She was certain. Her testimony helped convict him. He was sent to prison.",
+     "visual": "courtroom",
+     "visual2": "judge gavel"
+    },
+    {
+     "text": "In prison, Cotton met another inmate named Bobby Poole, who looked a lot like him and was suspected of the crime.",
+     "visual": "prison cell",
+     "visual2": "prison corridor"
+    },
+    {
+     "text": "In 1995, DNA testing proved Cotton was innocent and pointed to Poole. Cotton had spent more than ten years locked up.",
+     "visual": "dna test",
+     "visual2": "laboratory"
+    },
+    {
+     "text": "Thompson had not lied. Every time she looked at Cotton's face, in the photos, the lineup, the courtroom, his face was blended more firmly into her memory of the attack.",
+     "visual": "face blur",
+     "visual2": "mirror reflection"
+    },
+    {
+     "text": "Her memory had been rebuilt, again and again, around the wrong man.",
+     "visual": "broken mirror",
+     "visual2": "reflection"
+    },
+    {
+     "text": "Thompson and Cotton later became friends and wrote a book together about what happened.",
+     "visual": "two people talking",
+     "visual2": "book cover"
+    },
+    {
+     "text": "Their case is not rare. The Innocence Project counted 375 DNA exonerations in the United States. About 69 percent involved an eyewitness who identified the wrong person.",
+     "visual": "justice statue",
+     "visual2": "prison bars"
+    },
+    {
+     "text": "This is why many police forces have changed how lineups work. The officer running it should not know who the suspect is, and the witness's confidence is written down right away, before it can grow.",
+     "visual": "police station",
+     "visual2": "detective desk"
+    },
+    {
+     "text": "But wait. Why would a brain this powerful be built in such a fragile way?",
+     "visual": "detective desk",
+     "visual2": "police station"
+    }
+   ]
+  },
+  {
+   "heading": "Why memory rewrites itself",
+   "lines": [
+    {
+     "text": "In 2000, a team led by Karim Nader at New York University ran an experiment with rats.",
+     "visual": "lab rat",
+     "visual2": "neuroscience lab"
+    },
+    {
+     "text": "The rats learned to fear a sound. Then, right after the memory was brought back, they got a drug that blocks the brain from making new proteins.",
+     "visual": "brain neurons",
+     "visual2": "microscope"
+    },
+    {
+     "text": "The fear memory weakened. Just bringing the memory back had made it fragile again, and it needed to be stored a second time.",
+     "visual": "neurons firing",
+     "visual2": "brain scan"
+    },
+    {
+     "text": "Scientists call this reconsolidation. Every time you recall a memory, you take it out, use it, and save it again.",
+     "visual": "computer saving",
+     "visual2": "file folder"
+    },
+    {
+     "text": "And every time you save it, whatever you feel and know right now can leak into it.",
+     "visual": "water drop",
+     "visual2": "ink spreading"
+    },
+    {
+     "text": "That explains a famous study about the space shuttle Challenger, which exploded in January 1986.",
+     "visual": "space shuttle launch",
+     "visual2": "rocket launch"
+    },
+    {
+     "text": "The day after, psychologists Ulric Neisser and Nicole Harsch asked students to write down how they heard the news.",
+     "visual": "students writing",
+     "visual2": "exam room"
+    },
+    {
+     "text": "When they asked again years later, many of the new accounts did not match what the same students had written themselves.",
+     "visual": "handwritten letter",
+     "visual2": "old note"
+    },
+    {
+     "text": "Some were shown their original notes and still felt their new version was the true one. Their confidence had stayed high while their accuracy dropped.",
+     "visual": "confused person",
+     "visual2": "thinking face"
+    },
+    {
+     "text": "So why would evolution give us a memory that edits itself? Surely a perfect recorder would be better?",
+     "visual": "thinking face",
+     "visual2": "confused person"
+    }
+   ]
+  },
+  {
+   "heading": "A feature, not a bug",
+   "lines": [
+    {
+     "text": "Here is the twist. A memory that only replayed exact footage would be close to useless for survival.",
+     "visual": "video replay",
+     "visual2": "old tv"
+    },
+    {
+     "text": "You do not need to know the exact shape of every cloud on the day it rained. You need to know that dark clouds mean rain.",
+     "visual": "dark clouds",
+     "visual2": "rain storm"
+    },
+    {
+     "text": "Memory keeps the gist and throws away the rest. That is what lets you learn rules from one experience and use them in a new one.",
+     "visual": "brain thinking",
+     "visual2": "light bulb"
+    },
+    {
+     "text": "There is an even bigger reason. Researchers Daniel Schacter and Donna Addis found that remembering the past and imagining the future use much of the same brain network.",
+     "visual": "brain mri",
+     "visual2": "brain scan"
+    },
+    {
+     "text": "To picture tomorrow's job interview, your brain borrows pieces of past rooms, past faces, past conversations, and builds a new scene.",
+     "visual": "job interview",
+     "visual2": "office meeting"
+    },
+    {
+     "text": "A memory system made of flexible pieces can be shuffled into futures you have never lived. A video tape could never do that.",
+     "visual": "puzzle building",
+     "visual2": "imagination"
+    },
+    {
+     "text": "The cost is that the same flexibility lets false details slip in. Broken glass that was never there. A mall you were never lost in.",
+     "visual": "glass shards",
+     "visual2": "empty mall"
+    },
+    {
+     "text": "This also explains the so called Mandela effect, named after the many people who were sure Nelson Mandela had died in prison in the 1980s. He was released in 1990 and became president of South Africa.",
+     "visual": "nelson mandela",
+     "visual2": "south africa"
+    },
+    {
+     "text": "When huge numbers of people share the same wrong memory, it is usually because they share the same expectations, and their brains filled the same gap in the same way.",
+     "visual": "crowd people",
+     "visual2": "city crowd"
+    },
+    {
+     "text": "So what can you actually do about it? Write important things down soon after they happen. Your notes do not reconsolidate.",
+     "visual": "journal writing",
+     "visual2": "diary"
+    },
+    {
+     "text": "Be careful with leading questions, especially to children and witnesses. Ask what happened, not whether the car smashed.",
+     "visual": "child talking",
+     "visual2": "interview"
+    },
+    {
+     "text": "And hold your own certainty a little more loosely. Feeling sure is not the same as being right.",
+     "visual": "person thinking",
+     "visual2": "calm face"
+    },
+    {
+     "text": "Now go back to that memory you picked at the start. Your first day at school, or that big piece of news.",
+     "visual": "school hallway",
+     "visual2": "old classroom"
+    },
+    {
+     "text": "It feels as clear as ever. But you have opened it and saved it again so many times, you cannot know how much of it is the original.",
+     "visual": "old photograph",
+     "visual2": "fading picture"
+    },
+    {
+     "text": "And neither can anyone else.",
+     "visual": "fading picture",
+     "visual2": "old photograph"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "Loftus, E. F. and Palmer, J. C., Reconstruction of automobile destruction, Journal of Verbal Learning and Verbal Behavior, 1974",
+  "Loftus, E. F. and Pickrell, J. E., The formation of false memories, Psychiatric Annals, 1995",
+  "Bartlett, F. C., Remembering, Cambridge University Press, 1932",
+  "Nader, K., Schafe, G. E. and LeDoux, J. E., Nature, 2000",
+  "Neisser, U. and Harsch, N., Phantom flashbulbs, 1992",
+  "Innocence Project, DNA Exonerations in the United States",
+  "Schacter, D. L. and Addis, D. R., Philosophical Transactions of the Royal Society B, 2007"
+ ],
+ "tags": [
+  "psychology",
+  "false memory",
+  "memory explained",
+  "elizabeth loftus",
+  "mandela effect",
+  "brain",
+  "how memory works"
+ ]
+}

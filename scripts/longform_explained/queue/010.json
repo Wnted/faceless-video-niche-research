@@ -1,0 +1,415 @@
+{
+ "id": "010",
+ "title": "Why Does Time Speed Up as You Get Older?",
+ "topic": "psychology and the brain",
+ "pattern": "why_question",
+ "hook_text": "YOUR SUMMERS ARE GETTING SHORTER",
+ "thumb_text": "Why Time Speeds Up",
+ "hook": "When you were eight, one summer felt like forever. Now a whole year disappears in what feels like a few months. Your clock is not lying, but your brain is keeping a second clock, and it runs on something very different from seconds. Once you know what it is, you can slow it down.",
+ "description": "Why do the years seem to fly faster as we age? This video explains the proportion theory, a fever experiment from the 1930s, a man who lived in a cave without clocks, the volunteers who were dropped from a tower to test if time slows in fear, and what really makes a year feel long or short.",
+ "chapters": [
+  {
+   "heading": "The summer that lasted forever",
+   "lines": [
+    {
+     "text": "Think back to a summer holiday when you were about eight years old.",
+     "visual": "kids summer",
+     "visual2": "children playing"
+    },
+    {
+     "text": "It felt enormous. Weeks of long days, new games, trips, and that strange feeling that school would never come back.",
+     "visual": "summer beach",
+     "visual2": "sunny park"
+    },
+    {
+     "text": "Now think about last year. For most adults, it seems to have gone by in a blur. January, then suddenly December again.",
+     "visual": "calendar flipping",
+     "visual2": "pages turning"
+    },
+    {
+     "text": "Surveys show the feeling is common. Ask people of almost any age how fast time is passing, and most of them say fast.",
+     "visual": "street interview",
+     "visual2": "people talking"
+    },
+    {
+     "text": "Clocks have not changed. A year is still 365 days. A minute is still sixty seconds.",
+     "visual": "clock ticking",
+     "visual2": "wall clock"
+    },
+    {
+     "text": "So the change must be inside us. Your brain is not just reading the clock. It is building its own sense of how long things last.",
+     "visual": "brain thinking",
+     "visual2": "brain illustration"
+    },
+    {
+     "text": "And it turns out the brain uses different tricks for the time that is passing right now, and the time you look back on.",
+     "visual": "hourglass",
+     "visual2": "looking back"
+    },
+    {
+     "text": "Scientists have spent more than a century trying to figure out which tricks matter most.",
+     "visual": "old library",
+     "visual2": "scientist reading"
+    },
+    {
+     "text": "The first popular answer is simple and very old. It comes from a French philosopher. What did he notice?",
+     "visual": "scientist reading",
+     "visual2": "old library"
+    }
+   ]
+  },
+  {
+   "heading": "The proportion theory",
+   "lines": [
+    {
+     "text": "In 1877, a French philosopher named Paul Janet suggested something that sounds almost obvious once you hear it.",
+     "visual": "paris street",
+     "visual2": "old book"
+    },
+    {
+     "text": "To a ten year old, one year is a tenth of their whole life. To a fifty year old, one year is just a fiftieth.",
+     "visual": "birthday cake",
+     "visual2": "candles"
+    },
+    {
+     "text": "So, the theory says, each new year feels smaller, because it is a smaller slice of everything you have lived.",
+     "visual": "pie chart",
+     "visual2": "cake slices"
+    },
+    {
+     "text": "It is an elegant idea, and it matches the feeling many people have.",
+     "visual": "person thinking",
+     "visual2": "window view"
+    },
+    {
+     "text": "But it has problems. If it were the whole story, an hour in a waiting room should also feel shorter for older people.",
+     "visual": "waiting room",
+     "visual2": "clock wall"
+    },
+    {
+     "text": "It does not. Older people can be just as bored in a slow queue as anyone else.",
+     "visual": "queue people",
+     "visual2": "waiting line"
+    },
+    {
+     "text": "And the theory does not explain why some weeks feel endless, while others vanish, even at the same age.",
+     "visual": "calendar week",
+     "visual2": "busy week"
+    },
+    {
+     "text": "Many people use the proportion idea to explain the feeling at parties and family dinners. It is a good story. But a good story is not the same as evidence.",
+     "visual": "family dinner",
+     "visual2": "party talking"
+    },
+    {
+     "text": "So proportion might be part of the answer. But something else is clearly going on. Could the speed of time depend on your body itself?",
+     "visual": "party talking",
+     "visual2": "family dinner"
+    }
+   ]
+  },
+  {
+   "heading": "The fever experiment",
+   "lines": [
+    {
+     "text": "In the 1930s, an American scientist named Hudson Hoagland was looking after his wife, who was sick with the flu and had a high fever.",
+     "visual": "sick in bed",
+     "visual2": "thermometer"
+    },
+    {
+     "text": "He went out briefly to get medicine. When he came back, she insisted he had been gone for a long time, although it had only been a short while.",
+     "visual": "pharmacy",
+     "visual2": "door opening"
+    },
+    {
+     "text": "Hoagland was curious. So he asked her to count to sixty, at what she felt was one count per second, and he timed her.",
+     "visual": "counting fingers",
+     "visual2": "stopwatch"
+    },
+    {
+     "text": "He repeated this as her temperature went up and down. When her fever was higher, she counted faster.",
+     "visual": "thermometer reading",
+     "visual2": "fever"
+    },
+    {
+     "text": "Her inner sense of a minute was running quicker. So real time seemed to drag, because her inner clock ticked more in the same span.",
+     "visual": "clock gears",
+     "visual2": "ticking clock"
+    },
+    {
+     "text": "Hoagland later published his results. Changes in the body, he argued, can speed up or slow down our sense of time.",
+     "visual": "research paper",
+     "visual2": "laboratory"
+    },
+    {
+     "text": "Then there is the cave. In 1962, a young French explorer named Michel Siffre lived alone deep inside a cave in the Alps for about two months.",
+     "visual": "dark cave",
+     "visual2": "cave explorer"
+    },
+    {
+     "text": "He had no clocks and no daylight. He simply phoned the team above when he woke, ate and went to bed.",
+     "visual": "underground cave",
+     "visual2": "telephone"
+    },
+    {
+     "text": "When the team told him the experiment was over, he believed it was still August. In reality it was the middle of September.",
+     "visual": "calendar",
+     "visual2": "cave exit"
+    },
+    {
+     "text": "He had lost almost a month. Without the sun and clocks, his days had been stretching out without him noticing.",
+     "visual": "sunlight",
+     "visual2": "hourglass"
+    },
+    {
+     "text": "He had also been asked to count to 120 at his own pace, at one count per second. His counts took far longer than two minutes. His inner clock had slowed right down.",
+     "visual": "counting",
+     "visual2": "old watch"
+    },
+    {
+     "text": "Wait. That means your brain on its own is a poor clock. It needs the outside world to keep track.",
+     "visual": "broken clock",
+     "visual2": "compass"
+    },
+    {
+     "text": "So does fear speed up the brain's clock too? People in accidents often say everything went into slow motion. Is that real?",
+     "visual": "compass",
+     "visual2": "broken clock"
+    }
+   ]
+  },
+  {
+   "heading": "Dropped from a tower",
+   "lines": [
+    {
+     "text": "In 2007, neuroscientist David Eagleman and his team tested that question in the most direct way they could.",
+     "visual": "neuroscience lab",
+     "visual2": "brain scan"
+    },
+    {
+     "text": "They took volunteers to an amusement park ride in Texas, a tower where you fall backwards about 31 metres into a net, with no ropes attached.",
+     "visual": "amusement park",
+     "visual2": "free fall ride"
+    },
+    {
+     "text": "The fall took about two and a half seconds. And it was terrifying.",
+     "visual": "falling person",
+     "visual2": "scream"
+    },
+    {
+     "text": "Afterwards, the volunteers estimated how long their own fall had lasted. They also estimated how long other people's falls lasted.",
+     "visual": "stopwatch",
+     "visual2": "people watching"
+    },
+    {
+     "text": "On average, they said their own fall took about 36 percent longer.",
+     "visual": "chart",
+     "visual2": "graph rising"
+    },
+    {
+     "text": "But here is the clever part. Each person wore a special display on the wrist. It flashed numbers just slightly too fast to read normally.",
+     "visual": "wrist watch",
+     "visual2": "digital display"
+    },
+    {
+     "text": "If time had truly slowed down for their brains, they should have been able to read the numbers during the fall.",
+     "visual": "numbers flashing",
+     "visual2": "digital clock"
+    },
+    {
+     "text": "They could not. Their brains were not seeing in slow motion at all.",
+     "visual": "blurred vision",
+     "visual2": "speed blur"
+    },
+    {
+     "text": "The researchers concluded that the slow motion feeling comes from memory. In fear, the brain records richer, denser memories.",
+     "visual": "brain memory",
+     "visual2": "neurons"
+    },
+    {
+     "text": "When you look back on that moment, there is so much stored that it feels like it must have lasted longer.",
+     "visual": "photo album",
+     "visual2": "memories"
+    },
+    {
+     "text": "Pause on that. The length of a moment, when you look back, depends on how much your brain wrote down.",
+     "visual": "notebook writing",
+     "visual2": "diary"
+    },
+    {
+     "text": "And that idea turns out to be the key to the whole mystery of the shrinking years. How?",
+     "visual": "diary",
+     "visual2": "notebook writing"
+    }
+   ]
+  },
+  {
+   "heading": "New things stretch time",
+   "lines": [
+    {
+     "text": "Your brain is constantly predicting what will happen next. When things go as expected, it saves very little.",
+     "visual": "brain prediction",
+     "visual2": "routine morning"
+    },
+    {
+     "text": "When something is new or surprising, it pays extra attention and saves much more detail.",
+     "visual": "surprise",
+     "visual2": "new place"
+    },
+    {
+     "text": "In one study, people watched a series of identical pictures with one different picture mixed in. The odd one out seemed to stay on screen longer, though it did not.",
+     "visual": "screen images",
+     "visual2": "pictures sequence"
+    },
+    {
+     "text": "Psychologists call it the oddball effect. Novelty stretches time, even in the moment.",
+     "visual": "odd one out",
+     "visual2": "different color"
+    },
+    {
+     "text": "Think of it as your brain's notebook. Ordinary moments get a single line. New moments get a whole page.",
+     "visual": "notebook pages",
+     "visual2": "writing pen"
+    },
+    {
+     "text": "Now think about childhood. Almost everything is new. First day at school. First time at the sea. First bike, first friend, first snow.",
+     "visual": "child bicycle",
+     "visual2": "first snow"
+    },
+    {
+     "text": "Each new experience is stored in rich detail. Looking back, a single summer is packed with memories, so it feels huge.",
+     "visual": "summer memories",
+     "visual2": "old photos"
+    },
+    {
+     "text": "Adult life is often a loop. Same commute, same desk, same routine. The brain predicts it all and saves very little.",
+     "visual": "commute traffic",
+     "visual2": "office desk"
+    },
+    {
+     "text": "At the end of the year, you reach back and find only a thin stack of distinct memories. So the year feels short.",
+     "visual": "empty notebook",
+     "visual2": "thin book"
+    },
+    {
+     "text": "The writer Claudia Hammond calls a version of this the holiday paradox. A week away flies by while you are there.",
+     "visual": "holiday travel",
+     "visual2": "beach vacation"
+    },
+    {
+     "text": "But when you look back, that same week feels long, because it is full of new memories. A normal week at home is the opposite.",
+     "visual": "travel memories",
+     "visual2": "boring week"
+    },
+    {
+     "text": "William James, one of the founders of modern psychology, made a similar point back in 1890. Empty, routine years shrink in memory.",
+     "visual": "old book",
+     "visual2": "library shelf"
+    },
+    {
+     "text": "So if routine shrinks time, is the speed of the years really about age at all?",
+     "visual": "library shelf",
+     "visual2": "old book"
+    }
+   ]
+  },
+  {
+   "heading": "How to make a year feel longer",
+   "lines": [
+    {
+     "text": "In 2005, researchers in Germany and Austria asked about 500 people, from teenagers to people over ninety, how fast time seemed to pass.",
+     "visual": "survey",
+     "visual2": "elderly person"
+    },
+    {
+     "text": "For the last week, month or year, age made surprisingly little difference. Nearly everyone said time was moving quickly.",
+     "visual": "week calendar",
+     "visual2": "busy people"
+    },
+    {
+     "text": "The clearest age effect appeared when people looked back over the last ten years. That decade felt faster to older people, up to about the age of fifty.",
+     "visual": "decade",
+     "visual2": "aging"
+    },
+    {
+     "text": "So it is not only about getting older. It is about how full or empty our memories of a stretch of time are.",
+     "visual": "memory box",
+     "visual2": "full shelf"
+    },
+    {
+     "text": "There are other ideas too. One engineer has suggested that the brain processes images more slowly as we age, so we take in fewer mental snapshots per day.",
+     "visual": "eye close up",
+     "visual2": "camera shutter"
+    },
+    {
+     "text": "It is an interesting idea, but it is still a hypothesis, and scientists are still testing it.",
+     "visual": "question mark",
+     "visual2": "research"
+    },
+    {
+     "text": "The memory explanation is the one with the most evidence. And it comes with good news. You can act on it.",
+     "visual": "good news",
+     "visual2": "sunrise"
+    },
+    {
+     "text": "Do new things on purpose. Take a different route home. Try a food you have never eaten. Learn a skill that makes you feel clumsy.",
+     "visual": "new route",
+     "visual2": "cooking new"
+    },
+    {
+     "text": "Go somewhere unfamiliar, even for a day. New places create the rich memories that stretch time when you look back.",
+     "visual": "hiking",
+     "visual2": "new city"
+    },
+    {
+     "text": "Break big routines into distinct moments. Mark them with a photo, a note in a journal, something that gives your memory a hook.",
+     "visual": "taking photo",
+     "visual2": "journal writing"
+    },
+    {
+     "text": "You cannot slow the clock on the wall. Every year will still have 365 days.",
+     "visual": "wall clock",
+     "visual2": "calendar"
+    },
+    {
+     "text": "But you can decide how many of those days your brain bothers to remember.",
+     "visual": "friends laughing",
+     "visual2": "adventure"
+    },
+    {
+     "text": "A year full of firsts will feel long when you look back. A year on repeat will vanish.",
+     "visual": "fireworks",
+     "visual2": "empty road"
+    },
+    {
+     "text": "That is why your summers at eight felt endless. Not because time was slower, but because you were living almost everything for the first time.",
+     "visual": "kids summer",
+     "visual2": "children running"
+    },
+    {
+     "text": "And the good news is that firsts do not run out. You just have to go looking for them.",
+     "visual": "open road",
+     "visual2": "sunrise"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "Stetson, C., Fiesta, M. P. and Eagleman, D. M., Does time really slow down during a frightening event?, PLoS ONE, 2007",
+  "Hoagland, H., The physiological control of judgments of duration, Journal of General Psychology, 1933",
+  "Wittmann, M. and Lehnhoff, S., Age effects in perception of time, Psychological Reports, 2005",
+  "James, W., The Principles of Psychology, 1890",
+  "Tse, P. U. et al., Attention and the subjective expansion of time, Perception and Psychophysics, 2004",
+  "Hammond, C., Time Warped, 2012",
+  "Siffre, M., Beyond Time, 1964"
+ ],
+ "tags": [
+  "psychology",
+  "time perception",
+  "why time flies",
+  "brain",
+  "memory",
+  "explained",
+  "getting older"
+ ]
+}
