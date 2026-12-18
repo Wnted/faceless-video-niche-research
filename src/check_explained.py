@@ -3,6 +3,8 @@
 Rules: 1,500-2,000 words (hook + all lines), >= 5 chapters, every line has text and visual (visual2 recommended),
 hook 25-60 words, title/topic/id present, id == file name, no duplicate titles, no dashes in spoken text.
 Facts must come from reputable sources: list them in "sources" (>= 2).
+"thumb_text": 2-4 words, the consequence or payoff (not the title), e.g. "47 FACTORIES ONE LETTER"; the words_portrait
+thumbnail shows them huge with the last long word in red or yellow. Short words fit best (max 2 lines at 55 % width).
 """
 import json, sys
 from pathlib import Path
@@ -23,6 +25,7 @@ def check(path):
     if s.get("id") and s["id"] != path.stem: errs.append(f"id {s['id']!r} != file name {path.stem!r}")
     chs = s.get("chapters", [])
     if len(chs) < 5: errs.append(f"{len(chs)} chapters (want >= 5)")
+    if s.get("thumb_text") and not 1 <= len(str(s["thumb_text"]).split()) <= 5: errs.append("thumb_text must be 1-5 words (2-4 best)")
     for i, c in enumerate(chs, 1):
         if not c.get("heading"): errs.append(f"chapter {i} needs heading")
         if not c.get("lines"): errs.append(f"chapter {i} has no lines")
