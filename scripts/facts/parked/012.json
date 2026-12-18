@@ -2,7 +2,7 @@
  "id": "012",
  "topic": "nature",
  "title": "Lightning facts that sound fake",
- "hook": "Lightning is hotter than the Sun.",
+ "hook": "Lightning is hotter than the surface of the Sun.",
  "hook_text": "LIGHTNING IS HOTTER THAN THE SUN",
  "lines": [
   {
@@ -11,7 +11,7 @@
    "visual2": "sun surface"
   },
   {
-   "text": "It hits Earth about one hundred times every second.",
+   "text": "Lightning flashes about 40 to 45 times every second worldwide.",
    "visual": "thunderstorm",
    "visual2": "lightning sky"
   },

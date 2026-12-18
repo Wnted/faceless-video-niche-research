@@ -2,7 +2,7 @@
  "id": "003",
  "topic": "human body",
  "title": "Your body is doing crazy things right now",
- "hook": "Your stomach acid can dissolve metal.",
+ "hook": "Your stomach acid can corrode some metals.",
  "hook_text": "YOUR STOMACH DISSOLVES METAL",
  "lines": [
   {
@@ -16,7 +16,7 @@
    "visual2": "skeleton xray"
   },
   {
-   "text": "Laid end to end, your blood vessels would stretch about one hundred thousand kilometers. That wraps around Earth twice.",
+   "text": "Laid end to end, your blood vessels would stretch thousands of kilometers. Estimates range from about 9,000 to 100,000.",
    "visual": "blood cells",
    "visual2": "earth from space"
   },

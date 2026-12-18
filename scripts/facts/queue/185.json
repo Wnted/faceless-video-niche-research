@@ -2,13 +2,13 @@
   "id": "185",
   "topic": "everyday objects and technology",
   "title": "Why Does Honey Never Go Bad?",
-  "hook": "Seal honey in a jar for 3,000 years and it is still safe to eat.",
+  "hook": "Sealed honey can last for thousands of years.",
   "hook_text": "3,000 YEARS, STILL EDIBLE",
   "pattern": "why_question",
   "hook_visual": "honey jar",
   "lines": [
     {
-      "text": "Archaeologists have found pots of honey in ancient Egyptian tombs, and it still hadn't spoiled.",
+      "text": "Archaeologists have found pots of honey in ancient Egyptian tombs, and its chemistry makes it extremely hard to spoil.",
       "visual": "egyptian pyramids",
       "label": "EGYPTIAN TOMBS"
     },

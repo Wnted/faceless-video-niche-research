@@ -2,11 +2,11 @@
  "id": "006",
  "topic": "food",
  "title": "Foods you've been eating wrong your whole life",
- "hook": "You can eat honey from ancient Egypt.",
+ "hook": "Honey can outlast empires.",
  "hook_text": "3000 YEAR OLD HONEY",
  "lines": [
   {
-   "text": "Honey basically never spoils. Archaeologists found jars in Egyptian tombs that were still edible.",
+   "text": "Sealed honey can last for thousands of years. Pots of it have been found in ancient Egyptian tombs.",
    "visual": "honey dripping",
    "visual2": "egypt pyramids"
   },
