@@ -11,6 +11,7 @@ CD = 2.1  # countdown seconds (was 2.4; shorter keeps 5-question Shorts near 40 
 _font_cache = {}
 FONT_OVERRIDE = None  # e.g. "NotoSansDevanagari-Black.ttf" for Hindi (needs Pillow with raqm for correct shaping)
 
+TITLE_BARS = ["hook_card", "none", "persistent"]  # quiz A/B arm, see build()
 THEMES = [  # bg top, bg bottom, card, accent, text, option bg
     ((24, 16, 64), (88, 28, 135), (255, 255, 255), (250, 204, 21), (20, 20, 35), (255, 255, 255)),
     ((8, 47, 73), (14, 116, 144), (255, 255, 255), (251, 146, 60), (15, 23, 42), (240, 249, 255)),
@@ -201,9 +202,10 @@ def write_wav(path, x):
 
 # ---------------- assemble ----------------
 def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_cls=None, cd=CD,
-          closing=None, lang="en"):
+          closing=None, lang="en", title_bar="hook_card"):
     """scene_cls/cd/closing let other quiz formats (quiz_formats.py) reuse this loop-friendly timeline.
-    A question may carry "say" (spoken question) and "say_answer" (spoken reveal). lang picks the UI strings."""
+    A question may carry "say" (spoken question) and "say_answer" (spoken reveal). lang picks the UI strings.
+    title_bar (A/B arm, trivia): "hook_card" = hook banner on Q1 (today), "none" = no banner on Q1, "persistent" = hook banner on every frame."""
     rng = np.random.default_rng(seed); ui = UI[lang]
     if closing is None: closing = ui["closing"]
     sc = (scene_cls or Scene)(THEMES[theme % len(THEMES)], rng); sc.n = len(questions); sc.unit = "QUESTIONS"; sc.ui = ui
@@ -245,7 +247,8 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_
         if k not in cache:
             if len(cache) > 6: cache.clear()
             q = questions[i - 1] if i else None
-            ban = hook if (kind == "q" and i == 1) else closing if (kind == "reveal" and i == n) else None
+            ban = (closing if (kind == "reveal" and i == n) else hook if (kind == "q" and i == 1) or title_bar == "persistent" else None)
+            if title_bar == "none" and kind == "q" and i == 1: ban = None  # A/B: no hook banner (hook still spoken)
             cache[k] = sc.question(i, n, q, kind == "reveal", ban)
         return cache[k]
 

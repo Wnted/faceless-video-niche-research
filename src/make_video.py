@@ -66,7 +66,8 @@ def guarded(ch, arms, fp_of, choices, seed):
 
 def quiz_guard(arms, fmt, hooks, seed):
     def fp_of(p):
-        return guard.fingerprint(f"{arms.get('category', fmt)} {p['hook']}", hook_layout=p["hook"], caption_look=fmt,
+        tb = arms.get("title_bar", "hook_card")
+        return guard.fingerprint(f"{arms.get('category', fmt)} {p['hook']}", hook_layout=p["hook"] if tb == "hook_card" else f"{p['hook']}|{tb}", caption_look=fmt,
                                  voice=p["voice"], theme_format=p["theme"])
     arms, _, fp = guarded("quiz", arms, fp_of, {"hook": hooks, "voice": VOICES, "theme": [str(i) for i in range(len(render.THEMES))]}, seed)
     return fp
@@ -123,7 +124,7 @@ def main():
         extra = {"rounds": [f"{r['name']} ({r['kind']})" for r in rounds]}
     else:
         names = {v: k for k, v in Q.CATEGORIES.items()}
-        arms = fresh({"category": list(names), "hook": HOOKS, "count": COUNTS, **common}, ["category", "hook"])
+        arms = fresh({"category": list(names), "hook": HOOKS, "count": COUNTS, "title_bar": render.TITLE_BARS, **common}, ["category", "hook"])
         name = Q.CATEGORIES[a.category] if a.category else arms["category"]
         arms["category"] = name
         fp = quiz_guard(arms, fmt, HOOKS, seed)
@@ -131,7 +132,7 @@ def main():
         qs = Q.pick(names[name], n, rng, PLANS[n])
         k = max(i for i, q in enumerate(qs, 1) if q["difficulty"] == max((x["difficulty"] for x in qs), key=["easy", "medium", "hard"].index))
         hook, voice, theme = arms["hook"].format(n=n, k=k), arms["voice"], int(arms["theme"])
-        dur = render.build(qs, name, hook, voice, mp4, tts_factory(), seed, theme)
+        dur = render.build(qs, name, hook, voice, mp4, tts_factory(), seed, theme, title_bar=arms["title_bar"])
         tag = TAGS[name]
         title = f"{name} Quiz: {hook} {rng.choice(EMOJI)}"[:100]
         desc = (f"{name} trivia quiz: {n} questions from easy to hard. Comment your score!\n\n"
@@ -250,11 +251,14 @@ def make_facts(a, seed, rng):
         ch, ["am_michael", "bf_emma", "am_adam"])
     arms = learn.choose({"voice": voices, "style": ["0", "1", "2"]}, rng, ch)
     arms["topic"] = sc.get("topic", "general")
+    if ch == "facts":  # A/B: hook card vs none vs persistent title (11 of 16 winners had no hook card)
+        arms["title_bar"] = learn.choose({"title_bar": facts.TITLE_BARS}, rng, ch)["title_bar"]
     if ch == "facts":  # A/B: caption size (big caps = today; small sentence case = what 7 of 10 winners use)
         arms["cap_size"] = a.cap_size or learn.choose({"cap_size": facts.CAP_SIZES}, rng, ch)["cap_size"]
     def fp_of(p):
         cap, hook = facts.looks(p["seed"])
         if arms.get("cap_size") == "small": cap = "small"
+        if arms.get("title_bar", "hook_card") != "hook_card": hook = f"{hook}|{arms['title_bar']}"
         return guard.fingerprint(sc["title"], hook_layout=hook, caption_look=cap, voice=p["voice"], theme_format=p["style"],
                                  first_clip=facts.hook_visual(sc))
     arms, seed, fp = guarded(ch, arms, fp_of, {"voice": voices, "style": ["0", "1", "2"], "seed": None}, seed)
@@ -352,7 +356,7 @@ def make_facts(a, seed, rng):
     else:
         # Shorts: no spoken CTA, no "FACT n/N" pill (long-form keeps both via longform_facts.py)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False,
-                          cap_size=arms.get("cap_size", "big"))
+                          cap_size=arms.get("cap_size", "big"), title_bar=arms.get("title_bar", "hook_card"))
         title = f"{sc['title']} #{t}facts #shorts"[:100]
         desc = f"{sc['title']}\n\nFollow for a new fact video every day.\n\n#facts #{t}facts #shorts\n{facts.credit()}"
         cap = f"{sc['title']} 🤯 #facts #{t}facts #didyouknow"

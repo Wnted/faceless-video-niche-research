@@ -166,6 +166,34 @@ def caption_png(words, hi, style, path, cx=500, maxw=960, look=0, weight="Black"
     im.save(path)
 
 
+TITLE_BARS = ["hook_card", "none", "persistent"]  # A/B arm: hook card ~2.5 s (today) / no hook card / hook card then title on top all video
+
+
+def title_png(text, path, color, cx=460, maxw=820):
+    """Persistent title (title_bar "persistent"): max 2 lines, 56 px Black, white with the last word in `color`, top-centred."""
+    im = Image.new("RGBA", (1000, 160), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    words = text.split(); size = 56
+    while True:
+        f = R.font("Black", size); lines, cur = [], []
+        for w in words:
+            if cur and d.textlength(" ".join(cur + [w]), font=f) > maxw: lines.append(cur); cur = []
+            cur.append(w)
+        lines.append(cur)
+        if len(lines) <= 2 or size <= 36: break
+        size -= 4
+    if len(lines) == 2:  # balance the two lines (no lone last word)
+        k = min(range(1, len(words)), key=lambda k: max(d.textlength(" ".join(words[:k]), font=f), d.textlength(" ".join(words[k:]), font=f)))
+        lines = [words[:k], words[k:]]
+    lines = lines[:2]
+    for li, ln in enumerate(lines):
+        y = 40 + li * f.size * 1.15; x = cx - d.textlength(" ".join(ln), font=f) / 2
+        for wi, w in enumerate(ln):
+            last = li == len(lines) - 1 and wi == len(ln) - 1
+            d.text((x, y), w, font=f, fill=color if last else (255, 255, 255), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0))
+            x += d.textlength(w + " ", font=f)
+    im.save(path)
+
+
 def badge_png(text, path, color):
     f = R.font("Black", 54); im = Image.new("RGBA", (1000, 140), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     w = d.textlength(text, font=f)
@@ -209,9 +237,10 @@ def looks(seed):
 
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
-          cta=True, lang="en", styles=None, cap_size="big"):
+          cta=True, lang="en", styles=None, cap_size="big", title_bar="hook_card"):
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts).
     lang="ja": Noto Sans JP captions chunked by characters. Optional "hook_say"/line "say" = TTS reading override.
+    title_bar: "hook_card" (default), "none" (no hook card), "persistent" (hook card, then the title on top until the end).
     cap_size="small" (portrait, non-ja): 58 px sentence-case white captions, 2-4 words per chunk, centred at 0.72 H."""
     W, H = size; land = W > H; X = (W - 1000) // 2  # overlays are 1000 px wide
     rng = random.Random(seed); styles = styles or STYLES; style = styles[style_idx % len(styles)]
@@ -269,7 +298,11 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     def add_png(path, x, y, a, b):
         nonlocal n_in
         inputs.extend(["-i", str(path)]); overlays.append((n_in, x, y, a, b)); n_in += 1
-    hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp, *((500, 940, 0) if land else (460, 800, hook_look)), lang=lang); add_png(hp, X, 140 if land else 330, 0, max(2.5, segs[0]["start"] + segs[0]["dur"]))
+    hook_end = max(2.5, segs[0]["start"] + segs[0]["dur"])
+    if land or title_bar != "none":  # title_bar "none": frame 1 = clip + first caption only
+        hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp, *((500, 940, 0) if land else (460, 800, hook_look)), lang=lang); add_png(hp, X, 140 if land else 330, 0, hook_end)
+    if title_bar == "persistent" and not land and lang != "ja" and script.get("title"):
+        tp = Path(tmp) / "title.png"; title_png(script["title"], tp, style[0]); add_png(tp, X, 150, hook_end, total + 1)
     nfacts = len(script["lines"]); small = cap_size == "small" and not land and lang != "ja"
     for s in segs:
         if s["kind"] == "fact" and badge:
