@@ -1,0 +1,29 @@
+{
+ "id": "074",
+ "topic": "espacio",
+ "title": "En Marte los atardeceres son azules",
+ "hook": "En Marte los atardeceres son azules.",
+ "hook_text": "ATARDECERES AZULES EN MARTE",
+ "lines": [
+  {
+   "text": "En 2015, el robot Curiosity fotografió una puesta de sol en Marte, y el cielo alrededor del Sol era azul.",
+   "visual": "mars surface",
+   "visual2": "mars rover"
+  },
+  {
+   "text": "En la Tierra pasa al revés: el aire dispersa la luz azul y los atardeceres se ven rojos.",
+   "visual": "red sunset",
+   "visual2": "sunset sky"
+  },
+  {
+   "text": "En Marte, el polvo muy fino deja pasar mejor la luz azul cerca del Sol.",
+   "visual": "red desert dust",
+   "visual2": "dust storm"
+  },
+  {
+   "text": "Por eso el cielo marciano se ve rojizo de día y, al atardecer, aparece un halo azul.",
+   "visual": "mars landscape",
+   "visual2": "blue sunset"
+  }
+ ]
+}

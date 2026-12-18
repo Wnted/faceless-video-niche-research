@@ -1,0 +1,29 @@
+{
+ "id": "002",
+ "topic": "natureza",
+ "title": "A onda que sobe o rio Amazonas",
+ "hook": "Tem uma onda que sobe o rio em vez de ir pro mar.",
+ "hook_text": "UMA ONDA QUE SOBE O RIO",
+ "lines": [
+  {
+   "text": "É a pororoca. Ela acontece quando a maré do Atlântico entra com força na foz de rios da Amazônia.",
+   "visual": "river wave",
+   "visual2": "tidal wave river"
+  },
+  {
+   "text": "A onda pode chegar a quatro metros e avançar por quilômetros rio adentro, arrancando árvores das margens.",
+   "visual": "muddy river",
+   "visual2": "amazon river"
+  },
+  {
+   "text": "O nome vem do tupi e lembra um estrondo, porque dá pra ouvir ela chegando de longe.",
+   "visual": "river jungle",
+   "visual2": "rainforest river"
+  },
+  {
+   "text": "Em 2003, o surfista Picuruta Salazar ficou 37 minutos em pé numa pororoca e percorreu cerca de 12 quilômetros.",
+   "visual": "surfer riding wave",
+   "visual2": "surfing"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "070",
+ "topic": "lugares prohibidos",
+ "title": "La tumba que nadie se atreve a abrir",
+ "hook": "La tumba de China que nadie abre.",
+ "hook_text": "LA TUMBA QUE NADIE ABRE",
+ "lines": [
+  {
+   "text": "Es la del primer emperador de China, Qin Shi Huang, el de los guerreros de terracota.",
+   "visual": "terracotta warriors",
+   "visual2": "terracotta army"
+  },
+  {
+   "text": "Un historiador antiguo escribió que dentro hay ríos y mares de mercurio.",
+   "visual": "liquid mercury",
+   "visual2": "ancient china"
+  },
+  {
+   "text": "Y el suelo sobre la tumba tiene niveles de mercurio mucho más altos de lo normal.",
+   "visual": "grass hill",
+   "visual2": "soil closeup"
+  },
+  {
+   "text": "Por ahora nadie la abre: los arqueólogos temen dañar lo que hay dentro.",
+   "visual": "archaeologist",
+   "visual2": "xian china"
+  }
+ ]
+}

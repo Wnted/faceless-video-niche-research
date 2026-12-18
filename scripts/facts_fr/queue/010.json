@@ -1,0 +1,30 @@
+{
+ "id": "010",
+ "topic": "espace",
+ "title": "Sur Mars le coucher de soleil est bleu",
+ "hook": "Sur Mars, le coucher de soleil est bleu.",
+ "hook_text": "COUCHER DE SOLEIL BLEU",
+ "lines": [
+  {
+   "text": "Le robot Curiosity de la NASA l'a photographié en 2015.",
+   "visual": "mars surface",
+   "visual2": "mars rover"
+  },
+  {
+   "text": "La poussière fine de l'atmosphère martienne laisse mieux passer la lumière bleue près du Soleil.",
+   "visual": "red desert dust",
+   "visual2": "dust storm"
+  },
+  {
+   "text": "Le jour, le ciel de Mars est plutôt couleur caramel.",
+   "visual": "mars landscape",
+   "visual2": "orange sky"
+  },
+  {
+   "text": "C'est l'inverse de la Terre, où le ciel est bleu le jour et le coucher de soleil rouge orangé.",
+   "visual": "sunset",
+   "visual2": "sunset ocean"
+  }
+ ],
+ "source": "https://science.nasa.gov/resource/sunset-on-mars/"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "013",
+ "topic": "comida",
+ "title": "O Brasil manda no café do mundo há quase dois séculos",
+ "hook": "O Brasil é o maior produtor de café do mundo desde o século XIX.",
+ "hook_text": "MAIOR DO CAFÉ HÁ 180 ANOS",
+ "lines": [
+  {
+   "text": "Por volta de 1840, o país já tinha virado o maior produtor do planeta.",
+   "visual": "coffee plantation",
+   "visual2": "coffee beans"
+  },
+  {
+   "text": "Nos anos 1920, quase 80% do café do mundo saía daqui.",
+   "visual": "coffee harvest",
+   "visual2": "coffee farm"
+  },
+  {
+   "text": "Hoje a fatia é menor, mas ainda passa de um terço de toda a produção mundial.",
+   "visual": "coffee cup",
+   "visual2": "espresso"
+  },
+  {
+   "text": "O Vietnã é o segundo, e mesmo assim produz bem menos que o Brasil.",
+   "visual": "coffee roasting",
+   "visual2": "coffee beans roasted"
+  }
+ ]
+}

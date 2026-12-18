@@ -1,0 +1,29 @@
+{
+ "id": "073",
+ "topic": "historia",
+ "title": "La Torre Eiffel iba a durar solo 20 años",
+ "hook": "La Torre Eiffel iba a ser temporal.",
+ "hook_text": "IBA A DURAR SOLO 20 AÑOS",
+ "lines": [
+  {
+   "text": "Se construyó para la Exposición Universal de 1889, con permiso para quedarse solo veinte años.",
+   "visual": "eiffel tower",
+   "visual2": "paris"
+  },
+  {
+   "text": "Gustave Eiffel la usó para experimentos científicos, para que pareciera útil.",
+   "visual": "eiffel tower structure",
+   "visual2": "old scientific instruments"
+  },
+  {
+   "text": "Lo que la salvó fue la radio: era la antena perfecta. En 1910 le renovaron el permiso por setenta años.",
+   "visual": "radio antenna",
+   "visual2": "eiffel tower top"
+  },
+  {
+   "text": "Y cada verano crece hasta quince centímetros, porque el hierro se dilata con el calor.",
+   "visual": "eiffel tower sunny day",
+   "visual2": "paris summer"
+  }
+ ]
+}

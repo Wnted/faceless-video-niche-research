@@ -1,0 +1,29 @@
+{
+ "id": "100",
+ "topic": "historia",
+ "title": "La Estatua de la Libertad no era verde",
+ "hook": "La Estatua de la Libertad no era verde.",
+ "hook_text": "NO SIEMPRE FUE VERDE",
+ "lines": [
+  {
+   "text": "Cuando la inauguraron en 1886, brillaba como una moneda nueva de cobre.",
+   "visual": "statue of liberty",
+   "visual2": "copper"
+  },
+  {
+   "text": "El aire, el agua salada y la contaminación oxidaron el metal poco a poco.",
+   "visual": "new york harbor",
+   "visual2": "rust metal"
+  },
+  {
+   "text": "Primero se volvió café oscuro, y hacia 1906 ya estaba completamente verde.",
+   "visual": "green patina copper",
+   "visual2": "statue of liberty torch"
+  },
+  {
+   "text": "Esa capa verde la protege: evita que el cobre se siga corroyendo.",
+   "visual": "statue of liberty closeup",
+   "visual2": "new york skyline"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "001",
+ "topic": "lugares",
+ "title": "A ilha brasileira onde ninguém pode pisar",
+ "hook": "Existe uma ilha no Brasil onde é proibido desembarcar.",
+ "hook_text": "ILHA PROIBIDA NO BRASIL",
+ "lines": [
+  {
+   "text": "É a Ilha da Queimada Grande, a uns 35 quilômetros do litoral sul de São Paulo.",
+   "visual": "island ocean aerial",
+   "visual2": "rocky island sea"
+  },
+  {
+   "text": "Ela é o único lugar do mundo onde vive a jararaca-ilhoa, uma cobra venenosa e criticamente ameaçada.",
+   "visual": "snake",
+   "visual2": "viper snake closeup"
+  },
+  {
+   "text": "Como não tem mamíferos por lá, essa cobra aprendeu a caçar aves que param na ilha durante a migração.",
+   "visual": "migratory birds flying",
+   "visual2": "bird on branch"
+  },
+  {
+   "text": "Hoje só a Marinha e pesquisadores com autorização do ICMBio podem desembarcar.",
+   "visual": "navy ship",
+   "visual2": "scientist field research"
+  }
+ ]
+}

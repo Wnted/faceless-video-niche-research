@@ -1,0 +1,29 @@
+{
+ "id": "004",
+ "topic": "動物",
+ "title": "シロナガスクジラは史上最大の動物",
+ "hook": "史上最大の動物は、今も生きています。",
+ "hook_text": "史上最大の動物は今もいる",
+ "lines": [
+  {
+   "text": "それがシロナガスクジラ。恐竜よりも大きく、全長は30メートルを超えることもあります。",
+   "visual": "blue whale",
+   "visual2": "blue whale underwater"
+  },
+  {
+   "text": "心臓の重さは約180キロ。地球上で一番大きな心臓です。",
+   "visual": "whale swimming",
+   "visual2": "heart beating"
+  },
+  {
+   "text": "舌だけで、ゾウ一頭と同じくらいの重さになることもあるそうです。",
+   "visual": "whale mouth",
+   "visual2": "elephant"
+  },
+  {
+   "text": "それなのに主な食べ物は、オキアミという数センチの小さな生き物なんです。",
+   "visual": "krill",
+   "visual2": "whale feeding"
+  }
+ ]
+}

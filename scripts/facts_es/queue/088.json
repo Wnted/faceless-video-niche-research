@@ -1,0 +1,29 @@
+{
+ "id": "088",
+ "topic": "animales",
+ "title": "El perezoso tarda un mes en digerir una hoja",
+ "hook": "Un perezoso tarda un mes en digerir.",
+ "hook_text": "UN MES PARA DIGERIR",
+ "lines": [
+  {
+   "text": "Una sola hoja puede tardar hasta 30 días en recorrer su sistema digestivo.",
+   "visual": "sloth",
+   "visual2": "sloth eating leaves"
+  },
+  {
+   "text": "Por eso baja del árbol más o menos una vez por semana, solo para ir al baño.",
+   "visual": "sloth climbing tree",
+   "visual2": "sloth hanging"
+  },
+  {
+   "text": "Es su momento más peligroso: en el suelo queda expuesto a los depredadores.",
+   "visual": "jungle floor",
+   "visual2": "rainforest"
+  },
+  {
+   "text": "Y en su pelaje viven algas y polillas que dependen de esas visitas al suelo.",
+   "visual": "sloth fur closeup",
+   "visual2": "moth"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "097",
+ "topic": "comida",
+ "title": "Las zanahorias no siempre fueron naranjas",
+ "hook": "Las primeras zanahorias eran moradas.",
+ "hook_text": "LAS ZANAHORIAS ERAN MORADAS",
+ "lines": [
+  {
+   "text": "Se domesticaron probablemente en la zona de Afganistán, y eran moradas o amarillas.",
+   "visual": "purple carrots",
+   "visual2": "carrots"
+  },
+  {
+   "text": "La zanahoria naranja surgió después, de variedades amarillas, y se desarrolló en los Países Bajos.",
+   "visual": "orange carrots",
+   "visual2": "netherlands farm"
+  },
+  {
+   "text": "Casi todas las zanahorias de hoy vienen de aquellas variedades holandesas.",
+   "visual": "carrot field",
+   "visual2": "carrot harvest"
+  },
+  {
+   "text": "Se dice que fue un homenaje a la Casa de Orange, pero los historiadores lo ven poco probable.",
+   "visual": "dutch windmill",
+   "visual2": "orange flag"
+  }
+ ]
+}

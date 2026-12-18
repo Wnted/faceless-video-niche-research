@@ -8,7 +8,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-CHANNELS = ["quiz", "facts", "motivation", "facts_es"]
+CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "quiz_es", "facts_ja", "motivation_pt"]
 
 
 def sp(name, channel="quiz"):
@@ -18,6 +18,8 @@ def sp(name, channel="quiz"):
 
 VIDS, WEIGHTS = sp("videos"), sp("weights")
 MIN_AGE_H, EXPLORE = 48, 0.15  # judge a video after 48 h; 15% pure exploration
+# quiz channel "format" arm: untested formats get 2 tries each first, then Thompson sampling + EXPLORE
+QUIZ_FORMATS = ["trivia", "flags", "emoji", "thisorthat", "genius", "fakeflag"]
 
 
 def choose(options: dict, rng=random, channel="quiz") -> dict:
@@ -83,19 +85,20 @@ def update(channel="quiz"):
     if not vids: return
     now = dt.datetime.now(dt.timezone.utc)
     ripe = [v for v in vids if (now - dt.datetime.fromisoformat(v["published"])).total_seconds() > MIN_AGE_H * 3600]
-    views = {}
+    views, raw = {}, {}
     for i in range(0, len(ripe), 50):
         ids = ",".join(v["id"] for v in ripe[i:i + 50])
         r = requests.get("https://www.googleapis.com/youtube/v3/videos",
                          params={"part": "statistics", "id": ids, "key": key}, timeout=30).json()
         for it in r.get("items", []):
             s = it["statistics"]
+            raw[it["id"]] = int(s.get("viewCount", 0))  # kept for the hit rule (>= 3x channel median) and audits
             # reward: log views, bonus for engagement (likes+comments drive the Shorts feed)
             views[it["id"]] = math.log1p(int(s.get("viewCount", 0))) + 2 * (int(s.get("likeCount", 0)) + 3 * int(s.get("commentCount", 0))) / max(1, int(s.get("viewCount", 1)))
     acc = {}
     for v in ripe:
         if v["id"] not in views: continue
-        v["reward"] = round(views[v["id"]], 3)
+        v["reward"] = round(views[v["id"]], 3); v["views"] = raw.get(v["id"], 0)
         for dim, opt in v["arms"].items():
             acc.setdefault(dim, {}).setdefault(opt, []).append(v["reward"])
     w = {d: {o: [len(r), sum(r) / len(r), (sum((x - sum(r) / len(r)) ** 2 for x in r) / (len(r) - 1)) if len(r) > 1 else 1.0]

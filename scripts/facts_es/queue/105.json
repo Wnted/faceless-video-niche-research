@@ -1,0 +1,29 @@
+{
+ "id": "105",
+ "topic": "océano",
+ "title": "La estrella de mar no tiene cerebro ni sangre",
+ "hook": "La estrella de mar no tiene cerebro.",
+ "hook_text": "NO TIENE CEREBRO NI SANGRE",
+ "lines": [
+  {
+   "text": "En lugar de cerebro, tiene una red de nervios repartida por todo el cuerpo.",
+   "visual": "starfish",
+   "visual2": "starfish closeup"
+  },
+  {
+   "text": "Tampoco tiene sangre ni corazón: hace circular agua de mar por su cuerpo.",
+   "visual": "starfish underwater",
+   "visual2": "sea water"
+  },
+  {
+   "text": "Para comer, saca el estómago por la boca y digiere a su presa afuera.",
+   "visual": "starfish eating",
+   "visual2": "mussels"
+  },
+  {
+   "text": "Y si pierde un brazo, le puede volver a crecer.",
+   "visual": "starfish tide pool",
+   "visual2": "starfish rocks"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "104",
+ "topic": "espacio",
+ "title": "La tormenta de Júpiter es más grande que la Tierra",
+ "hook": "Esta tormenta es más grande que la Tierra.",
+ "hook_text": "MÁS GRANDE QUE LA TIERRA",
+ "lines": [
+  {
+   "text": "Es la Gran Mancha Roja de Júpiter, una tormenta gigante con vientos de unos 800 kilómetros por hora.",
+   "visual": "jupiter",
+   "visual2": "great red spot"
+  },
+  {
+   "text": "Los astrónomos la miden desde hace más de cien años.",
+   "visual": "telescope night",
+   "visual2": "astronomer"
+  },
+  {
+   "text": "Pero se está encogiendo: en 1979 medía casi dos Tierras de ancho, y hoy apenas una y un tercio.",
+   "visual": "jupiter clouds",
+   "visual2": "planet storm"
+  },
+  {
+   "text": "Y nadie sabe bien por qué se achica.",
+   "visual": "jupiter rotation",
+   "visual2": "gas giant planet"
+  }
+ ]
+}

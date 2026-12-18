@@ -1,0 +1,30 @@
+{
+ "id": "015",
+ "topic": "histoire",
+ "title": "Le premier cinéma payant a ouvert à Paris",
+ "hook": "La toute première séance de cinéma payante a eu lieu à Paris.",
+ "hook_text": "LE CINÉMA EST NÉ À PARIS",
+ "lines": [
+  {
+   "text": "Le 28 décembre 1895, les frères Lumière projettent leurs films au Grand Café, boulevard des Capucines.",
+   "visual": "old film projector",
+   "visual2": "vintage cinema"
+  },
+  {
+   "text": "Ce soir-là, il n'y a que trente-trois spectateurs.",
+   "visual": "cinema audience",
+   "visual2": "movie theater seats"
+  },
+  {
+   "text": "Mais le bouche à oreille marche fort. Quelques jours plus tard, des files d'attente se forment dans la rue.",
+   "visual": "paris boulevard",
+   "visual2": "queue people"
+  },
+  {
+   "text": "Chaque film ne durait qu'environ cinquante secondes.",
+   "visual": "film reel",
+   "visual2": "black and white film"
+  }
+ ],
+ "source": "https://www.institut-lumiere.org/musee/les-freres-lumiere-et-leurs-inventions/premiere-seance.html"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "006",
+ "topic": "nourriture",
+ "title": "Le croissant n'est pas français à l'origine",
+ "hook": "Le croissant n'est pas né en France.",
+ "hook_text": "LE CROISSANT VIENT D'AUTRICHE",
+ "lines": [
+  {
+   "text": "Son ancêtre est le kipferl, un petit pain autrichien en forme de lune.",
+   "visual": "croissant",
+   "visual2": "bakery bread"
+  },
+  {
+   "text": "Vers 1838, un Autrichien, August Zang, ouvre une boulangerie viennoise à Paris. Le kipferl devient vite à la mode.",
+   "visual": "vintage bakery",
+   "visual2": "paris bakery"
+  },
+  {
+   "text": "Ce sont ensuite les boulangers français qui le transforment avec la pâte feuilletée au beurre.",
+   "visual": "butter dough",
+   "visual2": "croissant baking"
+  },
+  {
+   "text": "Voilà pourquoi on parle encore aujourd'hui de viennoiseries.",
+   "visual": "croissant breakfast",
+   "visual2": "pastry display"
+  }
+ ],
+ "source": "https://fr.wikipedia.org/wiki/Croissant_(viennoiserie)"
+}

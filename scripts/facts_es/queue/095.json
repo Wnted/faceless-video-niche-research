@@ -1,0 +1,29 @@
+{
+ "id": "095",
+ "topic": "océano",
+ "title": "La arena decide si una tortuga será macho o hembra",
+ "hook": "La arena decide el sexo de las tortugas.",
+ "hook_text": "LA ARENA DECIDE SI ES MACHO",
+ "lines": [
+  {
+   "text": "En las tortugas marinas, el sexo no lo deciden los genes, sino la temperatura del nido.",
+   "visual": "sea turtle nest",
+   "visual2": "turtle eggs sand"
+  },
+  {
+   "text": "Si la arena está más fresca, nacen más machos. Si está más caliente, más hembras.",
+   "visual": "baby sea turtles",
+   "visual2": "hatchlings beach"
+  },
+  {
+   "text": "En playas del norte de la Gran Barrera de Coral, el 99 por ciento de las tortugas jóvenes estudiadas eran hembras.",
+   "visual": "great barrier reef",
+   "visual2": "green sea turtle"
+  },
+  {
+   "text": "Por eso los científicos temen que el calor deje a las tortugas sin machos.",
+   "visual": "sea turtle swimming",
+   "visual2": "hot beach"
+  }
+ ]
+}

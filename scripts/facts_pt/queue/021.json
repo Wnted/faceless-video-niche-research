@@ -1,0 +1,29 @@
+{
+ "id": "021",
+ "topic": "comida",
+ "title": "Por que o mel quase nunca estraga",
+ "hook": "O mel quase nunca estraga.",
+ "hook_text": "O MEL QUASE NUNCA ESTRAGA",
+ "lines": [
+  {
+   "text": "Ele tem pouquíssima água, então bactérias e fungos não conseguem crescer.",
+   "visual": "honey",
+   "visual2": "honey dripping"
+  },
+  {
+   "text": "Também é ácido, e as abelhas colocam uma enzima que produz um pouco de água oxigenada.",
+   "visual": "bees",
+   "visual2": "bee hive"
+  },
+  {
+   "text": "Arqueólogos já acharam potes de mel em tumbas egípcias com milhares de anos, ainda conservados.",
+   "visual": "egypt pyramids",
+   "visual2": "ancient tomb"
+  },
+  {
+   "text": "Se ele endurecer, não estragou. É só cristalização. Banho-maria resolve.",
+   "visual": "honey jar",
+   "visual2": "honey spoon"
+  }
+ ]
+}

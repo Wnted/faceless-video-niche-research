@@ -1,0 +1,29 @@
+{
+ "id": "083",
+ "topic": "lugares prohibidos",
+ "title": "El cráter que lleva más de 50 años en llamas",
+ "hook": "Este cráter arde desde 1971.",
+ "hook_text": "ARDE DESDE 1971",
+ "lines": [
+  {
+   "text": "Está en el desierto de Turkmenistán y lo llaman la Puerta del Infierno.",
+   "visual": "desert crater fire",
+   "visual2": "burning crater night"
+  },
+  {
+   "text": "Mide más de sesenta metros de ancho y está lleno de llamas.",
+   "visual": "fire flames",
+   "visual2": "gas fire"
+  },
+  {
+   "text": "Se cree que el suelo se hundió durante una perforación soviética de gas, y le prendieron fuego para que el metano no se esparciera.",
+   "visual": "gas drilling rig",
+   "visual2": "desert night"
+  },
+  {
+   "text": "Pensaban que se apagaría en pocas semanas. Sigue ardiendo, aunque hoy con menos fuerza.",
+   "visual": "night fire glow",
+   "visual2": "stars desert"
+  }
+ ]
+}

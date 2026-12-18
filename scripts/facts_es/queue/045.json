@@ -1,0 +1,29 @@
+{
+ "id": "045",
+ "topic": "lugares prohibidos",
+ "title": "La isla que nació en 1963 y casi nadie puede pisar",
+ "hook": "Esta isla nació en 1963.",
+ "hook_text": "ESTA ISLA NACIÓ EN 1963",
+ "lines": [
+  {
+   "text": "Una erupción volcánica bajo el mar creó la isla Surtsey, al sur de Islandia.",
+   "visual": "volcanic island",
+   "visual2": "underwater volcano eruption"
+  },
+  {
+   "text": "Desde 1965, Islandia la protege para estudiar cómo llega la vida a una tierra nueva.",
+   "visual": "iceland coast",
+   "visual2": "scientist field"
+  },
+  {
+   "text": "Solo un pequeño grupo de científicos tiene permiso para desembarcar.",
+   "visual": "boat rough sea",
+   "visual2": "researcher notebook"
+  },
+  {
+   "text": "Así han podido ver llegar las primeras plantas, insectos y aves.",
+   "visual": "seabirds cliff",
+   "visual2": "moss rocks"
+  }
+ ]
+}

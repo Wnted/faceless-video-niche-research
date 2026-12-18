@@ -1,0 +1,29 @@
+{
+ "id": "001",
+ "topic": "जानवर",
+ "title": "ऑक्टोपस के तीन दिल और नीला खून",
+ "hook": "ऑक्टोपस के एक नहीं, तीन दिल होते हैं।",
+ "hook_text": "ऑक्टोपस के 3 दिल",
+ "lines": [
+  {
+   "text": "दो दिल खून को गलफड़ों तक भेजते हैं और तीसरा पूरे शरीर तक।",
+   "visual": "octopus",
+   "visual2": "octopus underwater"
+  },
+  {
+   "text": "इसका खून नीला होता है, क्योंकि ऑक्सीजन ले जाने के लिए इसमें लोहे की जगह तांबा होता है।",
+   "visual": "octopus closeup",
+   "visual2": "blue ocean water"
+  },
+  {
+   "text": "जब ऑक्टोपस तैरता है, तो इसका मुख्य दिल धड़कना बंद कर देता है। इसलिए यह तैरने से ज़्यादा रेंगना पसंद करता है।",
+   "visual": "octopus swimming",
+   "visual2": "octopus crawling seabed"
+  },
+  {
+   "text": "और इसके ज़्यादातर न्यूरॉन इसकी आठ भुजाओं में होते हैं।",
+   "visual": "octopus tentacles",
+   "visual2": "octopus arms"
+  }
+ ]
+}

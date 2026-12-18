@@ -1,0 +1,29 @@
+{
+ "id": "114",
+ "topic": "objetos",
+ "title": "El microondas se inventó por un dulce derretido",
+ "hook": "Un dulce derretido inventó el microondas.",
+ "hook_text": "UN DULCE DERRETIDO",
+ "lines": [
+  {
+   "text": "En los años cuarenta, el ingeniero Percy Spencer trabajaba con equipos de radar.",
+   "visual": "radar antenna",
+   "visual2": "engineer workshop"
+  },
+  {
+   "text": "Un día notó que el dulce que llevaba en el bolsillo se había derretido.",
+   "visual": "melted chocolate",
+   "visual2": "candy bar"
+  },
+  {
+   "text": "Probó con granos de maíz cerca del aparato, y se convirtieron en palomitas.",
+   "visual": "popcorn popping",
+   "visual2": "corn kernels"
+  },
+  {
+   "text": "Los primeros hornos de microondas pesaban cerca de 340 kilos y medían casi dos metros.",
+   "visual": "microwave oven",
+   "visual2": "kitchen"
+  }
+ ]
+}

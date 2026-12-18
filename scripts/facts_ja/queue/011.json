@@ -1,0 +1,29 @@
+{
+ "id": "011",
+ "topic": "動物",
+ "title": "コアラの指紋は人間とそっくり",
+ "hook": "コアラにも、指紋があります。",
+ "hook_text": "コアラにも指紋がある",
+ "lines": [
+  {
+   "text": "しかもその指紋は、人間の指紋と見分けがつかないほどそっくりなんです。",
+   "visual": "koala",
+   "visual2": "fingerprint"
+  },
+  {
+   "text": "顕微鏡で調べても区別するのは難しいと、研究者は話しています。",
+   "visual": "koala closeup",
+   "visual2": "microscope"
+  },
+  {
+   "text": "不思議なことに、近い仲間のカンガルーやウォンバットには指紋がありません。",
+   "visual": "kangaroo",
+   "visual2": "wombat"
+  },
+  {
+   "text": "細い枝をつかんだり、葉を選んだりするのに役立っていると考えられています。",
+   "visual": "koala eating leaves",
+   "visual2": "koala climbing tree"
+  }
+ ]
+}

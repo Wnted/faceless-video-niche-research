@@ -136,8 +136,9 @@ def thumbnail(path, hook, n, theme, rng):
     im.save(path, quality=92)
 
 
-def build(rounds, hook, voice, out_path, tts, seed, theme_i):
-    """rounds: [(category_name, [questions])]. Returns (duration, chapters[(sec, label)])."""
+def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False):
+    """rounds: [(category_name, [questions])]. Returns (duration, chapters[(sec, label)]).
+    timing_only: stop after the timeline (TTS only, no rendering) to plan the length."""
     rng = np.random.default_rng(seed)
     qs = [(name, q) for name, qq in rounds for q in qq]
     n = len(qs)
@@ -149,7 +150,7 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i):
 
     d = say(f"Welcome to the {n} question trivia quiz! {hook} There are {len(rounds)} rounds, and each one gets harder. "
             "Grab a pen, keep score, and tell me your total in the comments.", 0.3)
-    segs.append((0, d + 0.8, "intro", None)); t = d + 0.8
+    t = max(10.5, d + 0.8); segs.append((0, t, "intro", None))  # YouTube chapters must be >= 10 s
     chapters.append((0, "Intro"))
     qi = 0
     for r, (name, qq) in enumerate(rounds, 1):
@@ -173,8 +174,9 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i):
     chapters.append((t, "Final score"))
     od = say("That's the end of the quiz! How many did you get? Comment your score below, "
              "and subscribe for a new quiz every week.", t + 0.3)
-    segs.append((t, od + 1.5, "outro", None)); t += od + 1.5
+    segs.append((t, max(10.5, od + 1.5), "outro", None)); t += max(10.5, od + 1.5)
     total = t
+    if timing_only: return total, chapters
 
     audio = pad(total + 1, rng)
     for at, a in clips:
@@ -227,6 +229,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out"); ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--rounds", type=int, default=5); ap.add_argument("--per-round", type=int, default=10)
+    ap.add_argument("--min-sec", type=float, default=510); ap.add_argument("--max-sec", type=float, default=720)
     a = ap.parse_args()
     import learn
     from make_video import tts_factory
@@ -244,12 +247,26 @@ def main():
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4, jpg = out / f"longquiz-{stamp}.mp4", out / f"longquiz-{stamp}.jpg"
+    raw, memo = tts_factory(1.1), {}
+    def tts(text, v):  # cached: the length plan and the render speak each line once
+        if (text, v) not in memo: memo[(text, v)] = raw(text, v)
+        return memo[(text, v)]
+    for _ in range(12):  # fit 8:30-12:00: mid-rolls need 8:00+, longer hurts retention
+        est, _c = build(rounds, hook, voice, mp4, tts, seed, theme, timing_only=True)
+        print(f"plan: {sum(len(q) for _, q in rounds)} questions = {est:.0f} s")
+        if est > a.max_sec:
+            big = max(rounds, key=lambda r: len(r[1])); big[1].pop(len(big[1]) // 2)  # drop a mid-difficulty question
+        elif est < a.min_sec:
+            nm, qq = min(rounds, key=lambda r: len(r[1])); qq += Q.pick(ids[nm], 1, rng, [("hard", 1)])
+        else: break
+    else:
+        raise SystemExit(f"could not fit {a.min_sec}-{a.max_sec} s (last plan {est:.0f} s)")
     n = sum(len(q) for _, q in rounds)
-    dur, chapters = build(rounds, hook, voice, mp4, tts_factory(1.1), seed, theme)
+    dur, chapters = build(rounds, hook, voice, mp4, tts, seed, theme)
     thumbnail(jpg, hook, n, THEMES[theme % len(THEMES)], np.random.default_rng(seed))
     title = f"{n} Trivia Questions - {hook} | General Knowledge Quiz #{ep}"[:100]
     desc = (f"{n} trivia questions in {len(rounds)} rounds: {', '.join(names)}. Each question gets "
-            f"{int(CD)} seconds. Keep score and comment your total!\n\n"
+            f"{int(CD)} seconds. Keep score and comment your total!\n\nChapters:\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
             + "\n\nNew quiz every week. Subscribe so you don't miss it.\n\n"
             "#quiz #trivia #generalknowledge #triviaquiz #brainteaser\n\n"

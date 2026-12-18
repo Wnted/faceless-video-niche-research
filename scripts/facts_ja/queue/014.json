@@ -1,0 +1,30 @@
+{
+ "id": "014",
+ "topic": "動物",
+ "title": "ハチドリの心臓は1分に1200回",
+ "hook": "心臓が1分に1200回も打つ鳥がいます。",
+ "hook_text": "心臓が1分に1200回",
+ "hook_say": "心臓がいっぷんに1200回も打つ鳥がいます。",
+ "lines": [
+  {
+   "text": "それがハチドリ。世界で一番小さな鳥も、この仲間です。",
+   "visual": "hummingbird",
+   "visual2": "hummingbird closeup"
+  },
+  {
+   "text": "羽ばたきは種類によって、1秒間に最大80回ほど。",
+   "visual": "hummingbird slow motion",
+   "visual2": "hummingbird wings"
+  },
+  {
+   "text": "肩の関節がよく動くので、空中で止まったり、後ろ向きに飛んだりもできます。",
+   "visual": "hummingbird hovering",
+   "visual2": "hummingbird flying"
+  },
+  {
+   "text": "たくさんのエネルギーを使うため、1日に何度も花のミツを飲んでいるんです。",
+   "visual": "hummingbird flower",
+   "visual2": "hummingbird feeding"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "034",
+ "topic": "océano",
+ "title": "El camarón mantis da el golpe más rápido del mar",
+ "hook": "Este camarón golpea como una bala.",
+ "hook_text": "GOLPEA COMO UNA BALA",
+ "lines": [
+  {
+   "text": "El camarón mantis lanza sus pinzas a unos 80 kilómetros por hora, bajo el agua.",
+   "visual": "mantis shrimp",
+   "visual2": "coral reef"
+  },
+  {
+   "text": "El golpe es tan rápido que baja la presión del agua y se forman burbujas.",
+   "visual": "underwater bubbles",
+   "visual2": "mantis shrimp closeup"
+  },
+  {
+   "text": "Cuando esas burbujas colapsan, golpean a la presa por segunda vez.",
+   "visual": "crab shell",
+   "visual2": "snail shell"
+  },
+  {
+   "text": "En los acuarios hay que tener cuidado, porque pueden rajar el vidrio.",
+   "visual": "aquarium glass",
+   "visual2": "fish tank"
+  }
+ ]
+}
