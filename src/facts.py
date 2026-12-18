@@ -137,13 +137,19 @@ def _jitter(grade, rng):
     return "eq=" + ":".join(f"{k}={v}" for k, v in kv.items())
 
 
+def looks(seed):
+    """(caption look, hook layout) the video for this seed will use; same stream as build()."""
+    vr = random.Random(f"look{seed}")
+    return vr.randrange(3), vr.randrange(3)
+
+
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
           cta=True):
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts)."""
     W, H = size; land = W > H; X = (W - 1000) // 2  # overlays are 1000 px wide
     rng = random.Random(seed); style = STYLES[style_idx % len(STYLES)]
     vr = random.Random(f"look{seed}")  # separate stream: anti-template variety never shifts clip picks
-    cap_look, hook_look, cap_pos = vr.randrange(3), vr.randrange(3), vr.uniform(0.55, 0.65)
+    cap_look, hook_look = looks(seed); vr.randrange(3); vr.randrange(3); cap_pos = vr.uniform(0.55, 0.65)
     cut_len = vr.choice((2.4, 3.0, 3.6)); pan = vr.choice((0.0, 0.0, -0.15, 0.15))  # cut length (s), horizontal zoom anchor
     grade = _jitter(grade, vr)
     tmp = tempfile.mkdtemp()

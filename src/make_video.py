@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import questions as Q
 import render
 import learn
+import guard
 
 ROOT = Path(__file__).resolve().parent.parent
 VOICES = ["am_michael", "af_heart", "am_adam", "af_bella", "bm_george", "af_nicole", "am_eric"]
@@ -47,6 +48,26 @@ def tts_factory(speed=1.15):
     return tts
 
 
+def guarded(ch, arms, fp_of, choices, seed):
+    """Re-roll free choices if this upload would look like one of the channel's last 30. Never blocks.
+    Returns (arms, seed, fingerprint); arms is updated in place."""
+    hist = guard.load_history(learn.sp("made", ch), learn.sp("videos", ch))
+    cur = {**{k: arms[k] for k in choices if k in arms}, **({"seed": seed} if "seed" in choices else {})}
+    pick, fp, log = guard.reroll(lambda p: fp_of({**cur, **p}), choices, cur, hist, seed)
+    for l in log: print(f"[{ch}] {l}")
+    seed = pick.get("seed", seed)
+    arms.update({k: v for k, v in pick.items() if k != "seed"})
+    return arms, seed, fp
+
+
+def quiz_guard(arms, fmt, hooks, seed):
+    def fp_of(p):
+        return guard.fingerprint(f"{arms.get('category', fmt)} {p['hook']}", hook_layout=p["hook"], caption_look=fmt,
+                                 voice=p["voice"], theme_format=p["theme"])
+    arms, _, fp = guarded("quiz", arms, fp_of, {"hook": hooks, "voice": VOICES, "theme": [str(i) for i in range(len(render.THEMES))]}, seed)
+    return fp
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out"); ap.add_argument("--seed", type=int, default=None)
@@ -69,6 +90,7 @@ def main():
     common = {"voice": VOICES, "theme": [str(i) for i in range(len(render.THEMES))]}
     if fmt in QF.FORMATS:
         arms = learn.choose({"hook": QF.HOOKS[fmt], **common}, rng)
+        fp = quiz_guard(arms, fmt, QF.HOOKS[fmt], seed)
         dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, int(arms["theme"]), rng)
         title, desc, cap, tags = format_meta(fmt, hook, name, qs, rng)
         extra = {"questions": [q["q"] for q in qs]}
@@ -76,6 +98,7 @@ def main():
     elif fmt == "flags":
         import flags
         arms = learn.choose({"hook": FLAG_HOOKS, **common}, rng)
+        fp = quiz_guard(arms, fmt, FLAG_HOOKS, seed)
         hook, voice, theme = arms["hook"], arms["voice"], int(arms["theme"])
         dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, theme)
         title = f"{hook} Find the odd flag 🚩"[:100]
@@ -89,6 +112,7 @@ def main():
         arms = learn.choose({"category": list(names), "hook": HOOKS, "count": COUNTS, **common}, rng)
         name = Q.CATEGORIES[a.category] if a.category else arms["category"]
         arms["category"] = name
+        fp = quiz_guard(arms, fmt, HOOKS, seed)
         n = int(arms["count"])
         qs = Q.pick(names[name], n, rng, PLANS[n])
         k = max(i for i, q in enumerate(qs, 1) if q["difficulty"] == max((x["difficulty"] for x in qs), key=["easy", "medium", "hard"].index))
@@ -104,9 +128,9 @@ def main():
         extra = {"questions": [q["q"] for q in qs]}
     arms["format"] = fmt
     meta = {"file": mp4.name, "title": title, "description": desc, "category": arms.get("category", "Flags" if fmt in ("flags", "fakeflag") else fmt),
-            "seed": seed, "arms": arms, "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, **extra}
+            "seed": seed, "arms": arms, "fp": fp, "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, **extra}
     (out / f"quiz-{stamp}.json").write_text(json.dumps(meta, indent=2))
-    made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    made.append({"ep": ep, "title": title, "arms": arms, "fp": fp, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1))
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
 
@@ -151,6 +175,11 @@ def make_facts(a, seed, rng):
         ch, ["am_michael", "bf_emma", "am_adam"])
     arms = learn.choose({"voice": voices, "style": ["0", "1", "2"]}, rng, ch)
     arms["topic"] = sc.get("topic", "general")
+    def fp_of(p):
+        cap, hook = facts.looks(p["seed"])
+        return guard.fingerprint(sc["title"], hook_layout=hook, caption_look=cap, voice=p["voice"], theme_format=p["style"],
+                                 first_clip=sc["lines"][0].get("visual"))
+    arms, seed, fp = guarded(ch, arms, fp_of, {"voice": voices, "style": ["0", "1", "2"], "seed": None}, seed)
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M"); mp4 = out / f"{ch}-{stamp}.mp4"
     t = sc["topic"].replace(" ", "")
@@ -215,9 +244,9 @@ def make_facts(a, seed, rng):
         cap = f"{sc['title']} 🤯 #facts #{t}facts #didyouknow"
         tags = ["facts", sc["topic"], "did you know", "shorts"]
     meta = {"file": mp4.name, "title": title, "description": desc, "category": sc["topic"], "seed": seed, "arms": arms,
-            "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, "script": sc["id"]}
+            "fp": fp, "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, "script": sc["id"]}
     (out / f"{ch}-{stamp}.json").write_text(json.dumps(meta, indent=2))
-    made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    made.append({"ep": ep, "title": title, "arms": arms, "fp": fp, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1)); facts.mark_done(path)
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
 

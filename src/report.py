@@ -79,6 +79,15 @@ def arm_label(arms):
     return ", ".join(f"{k}={v}" for k, v in arms.items() if k != "voice")
 
 
+def diversity_line(vids):
+    """Inauthentic-content guard: distinct title patterns / hook layouts / looks among the last 30 uploads."""
+    fps = [v["fp"] for v in vids[-30:] if v.get("fp")]
+    if not fps: return "- Variety (last 30): no fingerprints recorded yet"
+    d = lambda f: len({x.get(f) for x in fps if x.get(f) is not None})
+    return (f"- Variety (last {len(fps)} with fingerprint): {d('title_pattern')} title patterns, "
+            f"{d('hook_layout')} hook layouts, {d('caption_look')} looks, {d('voice')} voices")
+
+
 def channel_section(ch, vids, stats, hist, today):
     rows = [{**v, **stats[v["id"]]} for v in vids if v["id"] in stats]
     missing = len(vids) - len(rows)
@@ -89,7 +98,7 @@ def channel_section(ch, vids, stats, hist, today):
          f"- Total views: {total:,} · likes {sum(r['likes'] for r in rows):,} · comments {sum(r['comments'] for r in rows):,}",
          f"- Avg views per video: {total / len(rows):,.0f}" if rows else "- Avg views per video: 0",
          f"- Views last 7 days: {gain:,} (since snapshot {since})" if gain is not None else "- Views last 7 days: n/a (first snapshot today)",
-         ""]
+         diversity_line(vids), ""]
     if not rows: return L
     rows.sort(key=lambda r: r["views"], reverse=True)
     def table(title, rs):
