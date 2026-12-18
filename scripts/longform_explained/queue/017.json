@@ -1,0 +1,334 @@
+{
+  "id": "017",
+  "style": "scene",
+  "topic": "the human body",
+  "title": "What Your Body Does When You're Freezing Cold",
+  "alt_title": "Why Do You Feel Hot Right Before Freezing to Death?",
+  "hook": "You are standing outside, and the wind finds every gap in your coat. Your fingers ache, your jaw starts to shake, and you did not choose any of it. Here is what your body does, step by step, to keep you alive.",
+  "hook_text": "YOU'RE FREEZING",
+  "thumb_text": "YOUR BODY FIGHTS COLD",
+  "description": "What your body does when you are freezing cold: cold receptors, narrowing blood vessels, shivering, brown fat, goosebumps, numb fingers, the stages of hypothermia, why some people undress at the end, and how to warm up safely.",
+  "tags": [
+    "cold",
+    "hypothermia",
+    "human body",
+    "shivering",
+    "body facts",
+    "science explained",
+    "biology"
+  ],
+  "sources": [
+    "Castellani & Young 2016, Comprehensive Physiology: human physiological responses to cold exposure",
+    "van Marken Lichtenbelt et al. 2009, New England Journal of Medicine: cold-activated brown adipose tissue in healthy men",
+    "Brown et al. 2012, New England Journal of Medicine: accidental hypothermia",
+    "Wilderness Medical Society 2019: clinical practice guidelines for the prevention and treatment of frostbite",
+    "Rothschild & Schneider 1995, Forensic Science International: paradoxical undressing in hypothermia"
+  ],
+  "chapters": [
+    {
+      "heading": "The first alarm",
+      "lines": [
+        {
+          "text": "Cold air touches your skin, and within a fraction of a second, something in you notices.",
+          "visual": "snowy street winter",
+          "visual2": "person shivering outside"
+        },
+        {
+          "text": "Your skin is covered in tiny temperature sensors. Some of them fire when the skin cools, and they send a signal up your spinal cord to your brain.",
+          "visual": "skin closeup",
+          "visual2": "nerve cells"
+        },
+        {
+          "text": "But the part of your brain that actually runs the response is deep and old. It is a small region called the hypothalamus, and it works like a thermostat.",
+          "visual": "brain scan",
+          "visual2": "thermostat dial"
+        },
+        {
+          "text": "Your thermostat is set to about thirty seven degrees Celsius inside your body. It does not care how cold you feel. It cares about your core, and it will do almost anything to protect it.",
+          "visual": "thermometer",
+          "visual2": "human silhouette"
+        },
+        {
+          "text": "The first thing it does is quiet and invisible. It tells the small blood vessels in your skin to narrow.",
+          "visual": "blood vessels",
+          "visual2": "pale hands"
+        },
+        {
+          "text": "This is called vasoconstriction. With less warm blood flowing near the surface, less heat leaks out into the air.",
+          "visual": "winter breath fog",
+          "visual2": "blood flow animation"
+        },
+        {
+          "text": "It is also why your skin looks pale, and why your hands and feet feel the cold first. Your body is quietly pulling blood inward, toward the organs that matter most.",
+          "visual": "pale skin",
+          "visual2": "cold hands"
+        },
+        {
+          "text": "Your nose and ears can get cold too, since they are thin and have little insulation, so they lose heat quickly.",
+          "visual": "red nose cold",
+          "visual2": "ear cold winter"
+        },
+        {
+          "text": "Then you feel it. A tightness. A sharp, uncomfortable awareness that you are cold, and a strong urge to do something about it.",
+          "visual": "person hugging arms",
+          "visual2": "winter wind"
+        },
+        {
+          "text": "That urge is not a weakness. It is your brain adding behavior to the plan, so you pull on a coat, cross your arms, and look for shelter.",
+          "visual": "putting on coat",
+          "visual2": "warm room door"
+        }
+      ]
+    },
+    {
+      "heading": "Shivering and the furnace inside",
+      "lines": [
+        {
+          "text": "If that is not enough, your brain tries something louder. It sends signals to your muscles to start shaking.",
+          "visual": "person shivering",
+          "visual2": "winter cold"
+        },
+        {
+          "text": "Shivering is not random. It is hundreds of tiny muscle contractions, firing out of sync with each other, and each contraction burns energy and releases heat.",
+          "visual": "muscle fibers",
+          "visual2": "body heat thermal camera"
+        },
+        {
+          "text": "Your jaw may start to chatter, and your arms may tremble. Your body is turning itself into a small furnace.",
+          "visual": "chattering teeth",
+          "visual2": "blanket wrapped"
+        },
+        {
+          "text": "At full effort, shivering can raise how much heat your body makes several times over. But it burns through fuel fast, mostly sugar from your blood and muscles.",
+          "visual": "burning fire",
+          "visual2": "sugar"
+        },
+        {
+          "text": "That is why a long cold day can leave you hungry and strangely exhausted. Shivering is hard work, and it cannot go on forever.",
+          "visual": "tired hiker",
+          "visual2": "eating snack outdoors"
+        },
+        {
+          "text": "Some people have another trick. Babies are born with a special fat called brown fat, packed with tiny power plants that make heat directly, without any shaking.",
+          "visual": "newborn baby",
+          "visual2": "fat cells microscope"
+        },
+        {
+          "text": "Adults keep some brown fat too, mostly around the neck and upper back, and researchers have found it switches on when we spend time in the cold.",
+          "visual": "scientist laboratory",
+          "visual2": "winter scarf neck"
+        },
+        {
+          "text": "How much you have varies from person to person, and scientists are still working out how much it matters for adults.",
+          "visual": "research data",
+          "visual2": "people walking winter"
+        },
+        {
+          "text": "Then there are the goosebumps. Tiny muscles at the base of every hair pull it upright.",
+          "visual": "goosebumps arm",
+          "visual2": "hair follicle"
+        },
+        {
+          "text": "On our ancestors, who had thick fur, this fluffed up the coat and trapped a warmer layer of air. On you, it only makes small bumps. It is a leftover of a body plan we no longer use.",
+          "visual": "furry animal winter",
+          "visual2": "bear fur snow"
+        }
+      ]
+    },
+    {
+      "heading": "Why your fingers go numb",
+      "lines": [
+        {
+          "text": "Stay out longer, and your fingers start to hurt. First a sting, then an ache, and then a strange dullness.",
+          "visual": "hands in snow",
+          "visual2": "fingers cold"
+        },
+        {
+          "text": "Nerves slow down as they cool. The signals they carry get weaker and slower, until your fingers barely tell you anything at all.",
+          "visual": "nerve signal",
+          "visual2": "cold fingers closeup"
+        },
+        {
+          "text": "Muscles slow down too. Your hands get clumsy, and buttoning a coat or turning a key can suddenly feel impossible.",
+          "visual": "struggling zipper",
+          "visual2": "cold hands keys"
+        },
+        {
+          "text": "Here is where your body makes a hard choice. To protect your core, it keeps your fingers and toes on a short supply of warm blood.",
+          "visual": "human body diagram",
+          "visual2": "feet snow"
+        },
+        {
+          "text": "But sometimes, every few minutes, the blood vessels in your fingers briefly open again, letting a rush of warm blood through. This pulse helps protect the tissue from damage.",
+          "visual": "warm water hands",
+          "visual2": "blood pulse"
+        },
+        {
+          "text": "This is called the hunting response, and it explains why cold hands sometimes burn and tingle as they come back.",
+          "visual": "tingling hands",
+          "visual2": "hand warming"
+        },
+        {
+          "text": "If the cold is severe enough, the skin itself can freeze. This is frostbite, and it most often hits fingers, toes, ears, and the nose.",
+          "visual": "frost on window",
+          "visual2": "frozen glove"
+        },
+        {
+          "text": "Early frostbite turns skin white or waxy and numb. If you see it, the right move is to get somewhere warm and seek medical help, not to rub the area.",
+          "visual": "medical help",
+          "visual2": "warm indoors"
+        },
+        {
+          "text": "Even above freezing, wet and wind speed everything up. Water pulls heat from your body far faster than air does, and wind strips away the thin warm layer around your skin.",
+          "visual": "rain wet jacket",
+          "visual2": "wind blowing snow"
+        },
+        {
+          "text": "That is why cold, wet, windy days can be more dangerous than much colder, dry, still ones.",
+          "visual": "storm wind",
+          "visual2": "calm snowy forest"
+        }
+      ]
+    },
+    {
+      "heading": "When the core starts to fall",
+      "lines": [
+        {
+          "text": "Now, for the serious part. When your core temperature drops below about thirty five degrees Celsius, doctors call it hypothermia.",
+          "visual": "hospital thermometer",
+          "visual2": "snowstorm night"
+        },
+        {
+          "text": "At first, which is mild, you shiver hard, your hands do not work well, and you may feel tired and a little confused.",
+          "visual": "cold hiker tired",
+          "visual2": "trail winter"
+        },
+        {
+          "text": "You may stumble, mumble, or make odd choices. Cold slows the brain, and it can quietly take away the very judgment you need to save yourself.",
+          "visual": "blurry vision",
+          "visual2": "person walking snow"
+        },
+        {
+          "text": "If the cold continues, the next stage arrives. Shivering can become weaker or even stop, which is a bad sign, not a good one.",
+          "visual": "exhausted person",
+          "visual2": "slow motion snow"
+        },
+        {
+          "text": "Your heart rate and breathing slow down. Speech gets slurred, your movements get stiff, and sleepiness grows.",
+          "visual": "heart monitor",
+          "visual2": "sleepy person"
+        },
+        {
+          "text": "At very low core temperatures, a person can lose consciousness, and the heart can fall into a dangerous rhythm.",
+          "visual": "hospital emergency",
+          "visual2": "ambulance lights"
+        },
+        {
+          "text": "Hypothermia is a medical emergency. If you think someone has it, call emergency services right away.",
+          "visual": "emergency call",
+          "visual2": "ambulance"
+        },
+        {
+          "text": "While you wait, move the person out of the wind and wet, remove damp clothes, and wrap them in dry layers and blankets. Handle them gently.",
+          "visual": "blanket wrapped",
+          "visual2": "dry clothes"
+        },
+        {
+          "text": "Do not rub their limbs, and do not give alcohol. If they are awake and able to swallow, warm sweet drinks can help.",
+          "visual": "warm tea",
+          "visual2": "hot drink mug"
+        },
+        {
+          "text": "Doctors have a saying about it. Nobody is dead until they are warm and dead. People have been revived after being cold for long periods, so rescuers keep trying.",
+          "visual": "rescue team",
+          "visual2": "hospital warm room"
+        }
+      ]
+    },
+    {
+      "heading": "The strange ending, and warming up",
+      "lines": [
+        {
+          "text": "Here is one of the strangest parts. In severe hypothermia, some people feel hot.",
+          "visual": "desert heat",
+          "visual2": "person sweating"
+        },
+        {
+          "text": "It is called paradoxical undressing. People have been found in the snow with their jackets and shirts off.",
+          "visual": "snowy field",
+          "visual2": "coat on snow"
+        },
+        {
+          "text": "Researchers believe the blood vessels in the skin, tired from clamping down for so long, suddenly relax and open. A flood of warm blood reaches the skin, and it feels like heat.",
+          "visual": "blood vessels relax",
+          "visual2": "skin flushed"
+        },
+        {
+          "text": "A confused brain then reads that as being too hot. It is another reason why cold danger is hard to judge from the inside.",
+          "visual": "confused person",
+          "visual2": "brain abstract"
+        },
+        {
+          "text": "Another sign is something called terminal burrowing, where people crawl into small tight spaces. It may be an old instinct, like an animal seeking a den.",
+          "visual": "animal den",
+          "visual2": "small cave"
+        },
+        {
+          "text": "So how do you warm up safely? If you are only mildly cold, move to shelter, take off wet clothes, and put on dry layers, including a hat and gloves.",
+          "visual": "cozy cabin",
+          "visual2": "dry sweater"
+        },
+        {
+          "text": "Warm drinks help, and so does food. Your shivering needs fuel, and sugar and fat give it something to burn.",
+          "visual": "hot chocolate",
+          "visual2": "bread food"
+        },
+        {
+          "text": "Light movement helps too, while hard exercise can drain you. Use a warm room, not a very hot bath, since sudden heat can be a shock on cold skin.",
+          "visual": "fireplace",
+          "visual2": "warm blanket"
+        },
+        {
+          "text": "As you warm, your fingers will sting and burn for a bit. That is the blood and the nerves waking back up.",
+          "visual": "warm hands",
+          "visual2": "hands near fire"
+        },
+        {
+          "text": "Your skin flushes, the shivering fades, and your body settles back to its thirty seven degree setting.",
+          "visual": "calm room",
+          "visual2": "sunrise window"
+        }
+      ]
+    },
+    {
+      "heading": "What to take with you",
+      "lines": [
+        {
+          "text": "Your body is quite good at handling the cold. Narrowing vessels, shivering, brown fat, even goosebumps are all parts of one plan to protect your core.",
+          "visual": "calm snowfall",
+          "visual2": "cozy home"
+        },
+        {
+          "text": "It only needs your help. Dress in layers, keep dry, cover your hands, feet, and head, and eat enough.",
+          "visual": "layered clothing",
+          "visual2": "winter hat gloves"
+        },
+        {
+          "text": "Listen to the early signs, and do not push through them. Clumsy hands, confusion, and stopping shivering are all signals to get warm now.",
+          "visual": "winter path",
+          "visual2": "warning sign"
+        },
+        {
+          "text": "And if you ever see someone in real trouble, remember that hypothermia is an emergency, and help is a phone call away.",
+          "visual": "phone call",
+          "visual2": "helping hand"
+        },
+        {
+          "text": "For now, you can let go. The room is warm, your thermostat is quietly working, and your core sits right where it should.",
+          "visual": "warm window light",
+          "visual2": "cup of tea steam"
+        }
+      ]
+    }
+  ]
+}

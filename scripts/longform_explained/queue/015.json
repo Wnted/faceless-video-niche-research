@@ -1,0 +1,349 @@
+{
+  "id": "015",
+  "style": "scene",
+  "topic": "the human body",
+  "title": "What Your Body Does When You Stop Eating",
+  "alt_title": "What Really Happens to Your Body After 24 Hours Without Food?",
+  "hook": "Your last meal was hours ago. Your stomach growls, your mind drifts toward food, and you wonder what is happening inside you. Here is every step your body takes as the hours pass, hour by hour.",
+  "hook_text": "NO FOOD FOR 24 HOURS",
+  "thumb_text": "YOUR BODY SWITCHES FUEL",
+  "description": "What your body does when you stop eating: blood sugar, insulin, glycogen running out around a day, hunger waves driven by ghrelin, ketones fueling the brain, and who should talk to a doctor first.",
+  "tags": [
+    "fasting",
+    "human body",
+    "ketones",
+    "hunger",
+    "body facts",
+    "science explained",
+    "biology"
+  ],
+  "sources": [
+    "Cahill 2006, Annual Review of Nutrition: fuel metabolism in starvation",
+    "Owen et al. 1967, Journal of Clinical Investigation: brain metabolism during fasting",
+    "Cummings et al. 2001, Diabetes: a preprandial rise in plasma ghrelin levels suggests a role in meal initiation in humans",
+    "de Cabo & Mattson 2019, New England Journal of Medicine: effects of intermittent fasting on health, aging, and disease",
+    "Mattson, Longo & Harvie 2017, Ageing Research Reviews: impact of intermittent fasting on health and disease processes"
+  ],
+  "chapters": [
+    {
+      "heading": "The first hours",
+      "lines": [
+        {
+          "text": "Your last meal is still being digested. Right now, sugar from it is flowing into your blood.",
+          "visual": "digesting food",
+          "visual2": "blood sugar test"
+        },
+        {
+          "text": "Your blood sugar rises, and your pancreas answers by releasing insulin, a hormone that tells your cells to take that sugar in.",
+          "visual": "pancreas anatomy",
+          "visual2": "insulin"
+        },
+        {
+          "text": "Insulin is a storage signal. It moves sugar into your muscles, and it packs the extra into your liver as a starchy fuel called glycogen.",
+          "visual": "liver anatomy",
+          "visual2": "glucose molecule"
+        },
+        {
+          "text": "Whatever is left over can be turned into fat. For these first few hours, your body is in building and storing mode.",
+          "visual": "fat cells",
+          "visual2": "kitchen table meal"
+        },
+        {
+          "text": "About three to five hours after eating, the meal is mostly absorbed. Scientists call this the post absorptive state.",
+          "visual": "clock ticking",
+          "visual2": "empty plate"
+        },
+        {
+          "text": "Your blood sugar drifts back down, and insulin falls with it. This is the quiet turning point where the fast truly begins.",
+          "visual": "slow motion clock",
+          "visual2": "calm morning"
+        },
+        {
+          "text": "A second hormone steps forward. It is called glucagon, and it does the opposite of insulin.",
+          "visual": "hormone illustration",
+          "visual2": "laboratory"
+        },
+        {
+          "text": "Glucagon tells your liver to open its pantry. The stored glycogen breaks back into sugar and trickles into your blood.",
+          "visual": "liver cells",
+          "visual2": "blood flow"
+        },
+        {
+          "text": "This is a careful balance. Your body works hard to keep your blood sugar in a narrow range, even when you are not eating.",
+          "visual": "balance scale",
+          "visual2": "heartbeat monitor"
+        },
+        {
+          "text": "Your brain is the reason. It is only about two percent of your weight, yet it burns around a fifth of your energy, and it likes a steady supply.",
+          "visual": "brain scan",
+          "visual2": "brain neurons"
+        }
+      ]
+    },
+    {
+      "heading": "Hunger comes in waves",
+      "lines": [
+        {
+          "text": "Somewhere in this stretch, you feel it. A rumble, a hollow feeling, a thought of food.",
+          "visual": "stomach rumble",
+          "visual2": "person hungry"
+        },
+        {
+          "text": "Most people assume hunger keeps growing until you eat. It does not. It comes in waves.",
+          "visual": "ocean waves",
+          "visual2": "waves rolling shore"
+        },
+        {
+          "text": "A hormone made in your stomach, called ghrelin, is a big part of the story. It rises before meals and tells your brain it may be time to eat.",
+          "visual": "stomach illustration",
+          "visual2": "hormone molecule"
+        },
+        {
+          "text": "In a well known study from 2001, researchers measured ghrelin in volunteers and found it climbed before meals and dropped after eating.",
+          "visual": "laboratory researcher",
+          "visual2": "blood sample"
+        },
+        {
+          "text": "Even more interesting, ghrelin follows your habits. It tends to peak around the times you usually eat, such as breakfast, lunch and dinner.",
+          "visual": "clock on wall",
+          "visual2": "dinner table"
+        },
+        {
+          "text": "That is why you can feel starving at noon, and then feel fine an hour later, even though you have eaten nothing.",
+          "visual": "office lunch hour",
+          "visual2": "person working"
+        },
+        {
+          "text": "Ghrelin rises, peaks, and then falls again, whether or not food arrives. The wave passes.",
+          "visual": "wave crest",
+          "visual2": "calm sea"
+        },
+        {
+          "text": "Hunger is also shaped by what you see and smell, by stress, and by how tired you are. It is not only a fuel gauge.",
+          "visual": "food aroma",
+          "visual2": "tired person"
+        },
+        {
+          "text": "So when a hunger wave hits, try waiting a little. Many people find it fades within a short while, though it varies.",
+          "visual": "glass of water",
+          "visual2": "person waiting"
+        },
+        {
+          "text": "Your body is still not in danger. It has plenty of stored fuel, and it knows exactly where to find it.",
+          "visual": "storage shelves",
+          "visual2": "calm person"
+        }
+      ]
+    },
+    {
+      "heading": "The first day",
+      "lines": [
+        {
+          "text": "As the hours stretch on, say twelve to eighteen hours after your last meal, your insulin is low and your liver is the main supplier of sugar.",
+          "visual": "sunset window",
+          "visual2": "clock night"
+        },
+        {
+          "text": "Your liver holds only about a hundred grams of glycogen, roughly enough to last around a day, though this depends on the person and how active they are.",
+          "visual": "liver model",
+          "visual2": "measuring scale"
+        },
+        {
+          "text": "Your muscles store far more glycogen, but they keep it for themselves. They cannot hand it back to your blood.",
+          "visual": "muscle fibers",
+          "visual2": "athlete running"
+        },
+        {
+          "text": "Meanwhile, your body starts to lean more on fat. Stored fat is broken into fatty acids and released into your blood.",
+          "visual": "fat tissue",
+          "visual2": "body fat"
+        },
+        {
+          "text": "Most of your tissues, including your heart and muscles, happily burn these fatty acids as fuel.",
+          "visual": "heart anatomy",
+          "visual2": "muscle contraction"
+        },
+        {
+          "text": "Your brain, however, cannot use fatty acids directly. It still needs sugar, or something else.",
+          "visual": "brain illustration",
+          "visual2": "neurons firing"
+        },
+        {
+          "text": "So your liver starts making new sugar from scratch, using building blocks such as amino acids and glycerol. This process is called gluconeogenesis.",
+          "visual": "chemistry lab",
+          "visual2": "molecule animation"
+        },
+        {
+          "text": "Around the end of the first day, the liver's glycogen is largely used up. That is the moment people often call the switch.",
+          "visual": "sunrise morning",
+          "visual2": "switch lever"
+        },
+        {
+          "text": "You might feel a bit tired, cold, or foggy. Your blood sugar is usually still held in a normal range, but your body is working harder to keep it there.",
+          "visual": "tired person",
+          "visual2": "cold hands blanket"
+        },
+        {
+          "text": "Your body is not panicking. It is simply moving from one fuel to another, as it has done for as long as humans have existed.",
+          "visual": "calm sunrise",
+          "visual2": "ancient landscape"
+        }
+      ]
+    },
+    {
+      "heading": "Ketones arrive",
+      "lines": [
+        {
+          "text": "Now the fat that is flooding into your liver is turned into something new. Small molecules called ketones.",
+          "visual": "molecule model",
+          "visual2": "liver cells"
+        },
+        {
+          "text": "Ketones are made from fat, and your brain can burn them. This is one of the cleverest tricks your body has.",
+          "visual": "brain energy",
+          "visual2": "glowing neurons"
+        },
+        {
+          "text": "Ketone levels climb slowly over the next day or two. After a few days of fasting, they can supply a large share of your brain's energy.",
+          "visual": "blood test",
+          "visual2": "calendar days"
+        },
+        {
+          "text": "In classic experiments in the 1960s, researchers studied people fasting for long periods and found that the brain shifted to using ketones for roughly two thirds of its fuel.",
+          "visual": "vintage laboratory",
+          "visual2": "scientist notes"
+        },
+        {
+          "text": "That shift means your brain needs much less sugar, so your body breaks down far less of its own protein.",
+          "visual": "muscle tissue",
+          "visual2": "sparing protein"
+        },
+        {
+          "text": "This is how humans survived famines and long winters. It is a designed feature, not a flaw.",
+          "visual": "winter forest",
+          "visual2": "ancient village"
+        },
+        {
+          "text": "You may also notice something odd. For many people, hunger actually eases on the second or third day, though not for everyone.",
+          "visual": "person calm morning",
+          "visual2": "tea cup"
+        },
+        {
+          "text": "Ketones may dull the hunger signals a little, and the ghrelin waves tend to become smaller, though research here is still developing.",
+          "visual": "brain chemistry",
+          "visual2": "waves graph"
+        },
+        {
+          "text": "Your breath can change too. Some people notice a faint fruity or metallic smell, which comes from a ketone called acetone.",
+          "visual": "breathing closeup",
+          "visual2": "person smelling"
+        },
+        {
+          "text": "Early on, you may also lose water and salts, which is why people often get headaches or feel lightheaded.",
+          "visual": "water glass",
+          "visual2": "headache person"
+        },
+        {
+          "text": "And here is a myth worth dropping. Short fasts do not shut down your metabolism. Over a day or two, your resting energy use stays about the same, or even rises slightly.",
+          "visual": "metabolism illustration",
+          "visual2": "treadmill"
+        }
+      ]
+    },
+    {
+      "heading": "What fasting can and cannot do",
+      "lines": [
+        {
+          "text": "Researchers have studied fasting for decades, mostly in the form of eating within a shorter window or skipping some meals each week.",
+          "visual": "research paper",
+          "visual2": "clinical lab"
+        },
+        {
+          "text": "Some studies find benefits, such as weight loss and better blood sugar control. But those results are often similar to simply eating less in a regular pattern.",
+          "visual": "weight scale",
+          "visual2": "healthy meal"
+        },
+        {
+          "text": "Your body does also begin to clear out worn parts of its cells during a fast, a process called autophagy. Much of the evidence for it comes from animals, though, and in humans it is still being worked out.",
+          "visual": "cell animation",
+          "visual2": "microscope"
+        },
+        {
+          "text": "So be wary of anyone who promises miracles. Fasting is a tool, not a cure.",
+          "visual": "question mark",
+          "visual2": "person thinking"
+        },
+        {
+          "text": "It is also not for everyone. Children, pregnant or breastfeeding women, people with diabetes, and people who have had an eating disorder should not try it without a doctor.",
+          "visual": "doctor consultation",
+          "visual2": "medical clipboard"
+        },
+        {
+          "text": "If you take medication, or you have any medical condition, please talk to a doctor before you try a fast.",
+          "visual": "doctor talking",
+          "visual2": "pharmacy"
+        },
+        {
+          "text": "Long fasts, a few days or more, should only ever happen under medical supervision. Eating again afterward needs care too, because a sudden meal after a long fast can upset your body's salts.",
+          "visual": "hospital corridor",
+          "visual2": "nurse"
+        },
+        {
+          "text": "If you ever feel faint, confused, or truly unwell, stop and eat. Nothing about this is a test of willpower.",
+          "visual": "sitting on sofa",
+          "visual2": "bowl of soup"
+        }
+      ]
+    },
+    {
+      "heading": "Eating again",
+      "lines": [
+        {
+          "text": "Now picture the end of the fast. You take the first bite, and your senses wake up.",
+          "visual": "first bite",
+          "visual2": "plate of food"
+        },
+        {
+          "text": "Within minutes, your digestive system starts to move, and your blood sugar begins to rise again.",
+          "visual": "digestion animation",
+          "visual2": "blood sugar"
+        },
+        {
+          "text": "Insulin returns, and your body flips from burning stored fuel back to building and storing, just like at the start.",
+          "visual": "insulin hormone",
+          "visual2": "cells animation"
+        },
+        {
+          "text": "Ghrelin falls, and other hormones, such as leptin, tell your brain that food has arrived.",
+          "visual": "brain signal",
+          "visual2": "hormone molecule"
+        },
+        {
+          "text": "The cycle you just followed, feast, fast, feast, is the rhythm your body has run for as long as people have been alive.",
+          "visual": "ancient hunters",
+          "visual2": "sunrise horizon"
+        },
+        {
+          "text": "Every hour of it was a handoff, from sugar to glycogen, from glycogen to fat, from fat to ketones, each one smooth and quiet.",
+          "visual": "relay race",
+          "visual2": "calm sunrise"
+        },
+        {
+          "text": "You never had to think about any of it. Your body just knew.",
+          "visual": "sleeping person",
+          "visual2": "calm sea"
+        },
+        {
+          "text": "So the next time your stomach growls, you will know what it is. A small wave, a message from an old and clever system.",
+          "visual": "stomach growl",
+          "visual2": "ocean waves"
+        },
+        {
+          "text": "Wave goes up, wave goes down. And your body, all along, is looking after you.",
+          "visual": "waves calm",
+          "visual2": "sunset beach"
+        }
+      ]
+    }
+  ]
+}

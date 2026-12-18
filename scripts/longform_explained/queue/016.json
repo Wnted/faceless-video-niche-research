@@ -1,0 +1,344 @@
+{
+  "id": "016",
+  "style": "scene",
+  "topic": "the brain",
+  "title": "What Your Brain Does When You're Scared",
+  "alt_title": "Why Does Time Slow Down When You're Scared?",
+  "hook": "You are alone in a dark hallway when something moves behind you. Before you can think, your heart is already pounding. Here is what your brain does in the next few seconds, and why it happens so fast.",
+  "hook_text": "WHEN YOU'RE SCARED",
+  "thumb_text": "YOUR BRAIN ACTS FIRST",
+  "description": "What your brain does when you're scared: the fast path to the amygdala, adrenaline and cortisol, the freeze response, why time seems to slow down, and how fear fades with exposure. Calm, science based.",
+  "tags": [
+    "fear",
+    "brain",
+    "amygdala",
+    "psychology",
+    "fight or flight",
+    "science explained",
+    "neuroscience"
+  ],
+  "sources": [
+    "LeDoux 2000, Annual Review of Neuroscience: emotion circuits in the brain",
+    "Stetson et al. 2007, PLoS ONE: does time really slow down during a frightening event?",
+    "Feinstein et al. 2011, Current Biology: the human amygdala and the induction and experience of fear",
+    "Roelofs 2017, Philosophical Transactions of the Royal Society B: freeze for action, neurobiological mechanisms in animal and human freezing",
+    "Milad & Quirk 2012, Annual Review of Psychology: fear extinction as a model for translational neuroscience"
+  ],
+  "chapters": [
+    {
+      "heading": "The first fraction of a second",
+      "lines": [
+        {
+          "text": "Something moves at the edge of your vision. Before you even know what it is, your body has already reacted.",
+          "visual": "dark hallway",
+          "visual2": "shadow moving"
+        },
+        {
+          "text": "Light enters your eyes and becomes a signal. It travels to a relay station deep in your brain called the thalamus.",
+          "visual": "eye closeup",
+          "visual2": "brain scan"
+        },
+        {
+          "text": "From there, the signal splits into two paths. This is one of the most famous discoveries in the science of emotion.",
+          "visual": "fork in road",
+          "visual2": "neurons firing"
+        },
+        {
+          "text": "The slow path goes to your cortex, the thinking part of your brain, which looks carefully and works out what the thing really is.",
+          "visual": "brain cortex",
+          "visual2": "person thinking"
+        },
+        {
+          "text": "The fast path goes straight to a small almond shaped cluster of cells called the amygdala.",
+          "visual": "amygdala brain model",
+          "visual2": "brain animation"
+        },
+        {
+          "text": "Researcher Joseph LeDoux called this the low road. It is quick and rough, and it can trigger a reaction before you are consciously aware of anything.",
+          "visual": "scientist lab",
+          "visual2": "brain scan"
+        },
+        {
+          "text": "The amygdala does not understand what it sees. It only asks one question. Could this hurt me?",
+          "visual": "alarm light",
+          "visual2": "dark forest"
+        },
+        {
+          "text": "If the answer might be yes, it sounds the alarm, and it prefers to be wrong a hundred times than to be wrong once.",
+          "visual": "warning siren",
+          "visual2": "smoke alarm"
+        },
+        {
+          "text": "That is why you jump at a curled stick that looks like a snake. A false alarm costs you a heartbeat. A missed snake could cost far more.",
+          "visual": "stick on trail",
+          "visual2": "hiking path"
+        },
+        {
+          "text": "A few moments later, the slow path arrives. Your cortex looks again and says, it is only a stick.",
+          "visual": "calm forest",
+          "visual2": "person relieved"
+        },
+        {
+          "text": "A patient known as S M, who lost both amygdalae to a rare disease, shows how important this alarm is. She has been found to feel almost no fear in situations that frighten most people.",
+          "visual": "medical research",
+          "visual2": "brain mri"
+        }
+      ]
+    },
+    {
+      "heading": "The body takes over",
+      "lines": [
+        {
+          "text": "Now the alarm spreads. The amygdala signals the hypothalamus, which acts like a command center for your whole body.",
+          "visual": "hypothalamus brain",
+          "visual2": "control room"
+        },
+        {
+          "text": "Within seconds, your sympathetic nervous system fires up, and your adrenal glands, small organs sitting on top of your kidneys, release adrenaline.",
+          "visual": "kidney anatomy",
+          "visual2": "adrenal glands"
+        },
+        {
+          "text": "Adrenaline is a chemical messenger. It travels through your blood and changes almost everything at once.",
+          "visual": "blood flow",
+          "visual2": "adrenaline molecule"
+        },
+        {
+          "text": "Your heart beats faster and harder. Your breathing speeds up, and the small airways in your lungs open wider.",
+          "visual": "heartbeat monitor",
+          "visual2": "lungs breathing"
+        },
+        {
+          "text": "Your pupils widen to let in more light, so you can see more of the scene around you.",
+          "visual": "pupil dilation",
+          "visual2": "eye closeup"
+        },
+        {
+          "text": "Blood is sent toward your large muscles, and away from jobs that can wait, such as digestion. That is why your mouth goes dry and your stomach feels strange.",
+          "visual": "running legs",
+          "visual2": "stomach"
+        },
+        {
+          "text": "Your skin may turn pale or cold, because blood vessels near the surface tighten. Your hair can stand on end, a leftover from our furry ancestors.",
+          "visual": "goosebumps",
+          "visual2": "pale skin"
+        },
+        {
+          "text": "Your liver releases sugar into your blood, so your muscles and brain have extra fuel ready to use.",
+          "visual": "liver anatomy",
+          "visual2": "glucose"
+        },
+        {
+          "text": "You may start to sweat. Your hands may shake. Your senses sharpen, and attention locks onto the source of the threat.",
+          "visual": "sweaty hands",
+          "visual2": "shaking hands"
+        },
+        {
+          "text": "People often call this fight or flight. It prepares your body for effort. It does not make you magically stronger, but it does get you ready to move.",
+          "visual": "athlete sprint",
+          "visual2": "person ready"
+        },
+        {
+          "text": "A second wave follows more slowly. Your brain also triggers the release of cortisol, a stress hormone that peaks a few tens of minutes later.",
+          "visual": "clock ticking",
+          "visual2": "hormone molecule"
+        }
+      ]
+    },
+    {
+      "heading": "Freeze",
+      "lines": [
+        {
+          "text": "But there is a third response, and it is more common than you might think. Sometimes the body does not run or fight. It freezes.",
+          "visual": "deer in headlights",
+          "visual2": "still person"
+        },
+        {
+          "text": "Animals do it all the time. A rabbit goes still in the grass, and a still animal is harder for a predator to spot.",
+          "visual": "rabbit grass",
+          "visual2": "deer forest"
+        },
+        {
+          "text": "Humans freeze too. Studies show that when people look at threatening pictures, their bodies slow down and sway less, and their heart rate dips.",
+          "visual": "person standing still",
+          "visual2": "eye tracker"
+        },
+        {
+          "text": "This is not weakness, and it is not a choice. It is a deep part of your brain, near the brainstem, putting you on pause.",
+          "visual": "brainstem",
+          "visual2": "brain model"
+        },
+        {
+          "text": "Researchers think freezing may help you pay attention, and it buys a moment to decide whether to flee or fight.",
+          "visual": "person alert",
+          "visual2": "crossroads"
+        },
+        {
+          "text": "Your heart is racing and slowing at the same time, with the two parts of your nervous system pulling in opposite directions.",
+          "visual": "heart rate graph",
+          "visual2": "tug of war"
+        },
+        {
+          "text": "Many people say afterward that they froze and felt guilty. They need not. Freezing is one of the body's standard responses to danger.",
+          "visual": "calm person",
+          "visual2": "therapist talk"
+        },
+        {
+          "text": "And just as the body can freeze, it can also snap out of it. The moment the brain decides it is safe to move, the pause ends.",
+          "visual": "person walking",
+          "visual2": "city street"
+        }
+      ]
+    },
+    {
+      "heading": "Why time seems to slow down",
+      "lines": [
+        {
+          "text": "People in car crashes, falls and other emergencies often say the same thing. Time seemed to slow down.",
+          "visual": "car dashboard",
+          "visual2": "falling leaf"
+        },
+        {
+          "text": "It feels as if your brain switched to slow motion, giving you extra time to think. A group of scientists decided to test this.",
+          "visual": "slow motion",
+          "visual2": "stopwatch"
+        },
+        {
+          "text": "In 2007, researchers had volunteers fall backward from a tall tower into a net, and measured how fast they could perceive things.",
+          "visual": "tower fall",
+          "visual2": "safety net"
+        },
+        {
+          "text": "The volunteers reported that the fall lasted about a third longer than it did when they watched someone else fall.",
+          "visual": "stopwatch",
+          "visual2": "person falling"
+        },
+        {
+          "text": "But they could not see any more detail than usual. A fast flickering display on their wrist was just as hard to read in the fall as on the ground.",
+          "visual": "wristwatch display",
+          "visual2": "flicker screen"
+        },
+        {
+          "text": "So your brain does not speed up. Your eyes do not run faster.",
+          "visual": "eyes blinking",
+          "visual2": "brain animation"
+        },
+        {
+          "text": "What changes is your memory. Fear makes your amygdala stamp the moment with extra detail, and your brain lays down a richer, denser record.",
+          "visual": "memory brain",
+          "visual2": "film strip"
+        },
+        {
+          "text": "Later, when you look back, there is so much stored that the moment seems stretched. It is a trick of memory, not of perception.",
+          "visual": "old photographs",
+          "visual2": "rewind film"
+        },
+        {
+          "text": "This also explains why fear is so unforgettable. Strong emotions help your brain remember what to avoid next time.",
+          "visual": "flashbulb",
+          "visual2": "person remembering"
+        }
+      ]
+    },
+    {
+      "heading": "How fear fades",
+      "lines": [
+        {
+          "text": "Now the threat is gone. You feel your pulse in your ears, your hands tremble, and your legs feel soft.",
+          "visual": "trembling hands",
+          "visual2": "exhale"
+        },
+        {
+          "text": "Your brain moves on to the next job, switching off the alarm. The front part of your brain, the prefrontal cortex, helps calm the amygdala down.",
+          "visual": "prefrontal cortex",
+          "visual2": "brain scan"
+        },
+        {
+          "text": "Your parasympathetic nervous system, sometimes called rest and digest, slowly slows the heart and returns your breathing to normal.",
+          "visual": "slow breathing",
+          "visual2": "calm lake"
+        },
+        {
+          "text": "Adrenaline is cleared from the blood quickly. Cortisol takes longer, which is why you may feel shaky or tired for a while afterward.",
+          "visual": "tired person",
+          "visual2": "coffee cup"
+        },
+        {
+          "text": "Your body gives you a clear signal when this ends. Often a deep sigh, a laugh, or a shiver that lets the tension go.",
+          "visual": "deep sigh",
+          "visual2": "laughing friends"
+        },
+        {
+          "text": "Even more interesting is what happens when you face a fear again and nothing bad happens.",
+          "visual": "facing fear",
+          "visual2": "bridge walking"
+        },
+        {
+          "text": "Your brain does not erase the old fear memory. Instead, it builds a new memory beside it that says, this is safe.",
+          "visual": "memory brain",
+          "visual2": "neurons connections"
+        },
+        {
+          "text": "Scientists call this extinction learning, and it is the idea behind exposure therapy, one of the best tested treatments for phobias and anxiety.",
+          "visual": "therapy session",
+          "visual2": "therapist office"
+        },
+        {
+          "text": "In exposure therapy, a person meets the feared thing in small, safe steps, and the new, calmer memory slowly gets stronger.",
+          "visual": "climbing stairs",
+          "visual2": "small steps"
+        },
+        {
+          "text": "That is also why avoiding what scares you tends to keep the fear alive. The brain never gets the chance to learn it is safe.",
+          "visual": "closed door",
+          "visual2": "person avoiding"
+        },
+        {
+          "text": "The old fear can come back under stress, which is normal. It means the new memory needs practice, not that you failed.",
+          "visual": "rainy window",
+          "visual2": "person resting"
+        }
+      ]
+    },
+    {
+      "heading": "The gentle ending",
+      "lines": [
+        {
+          "text": "Fear is not a flaw. It is one of the oldest systems you have, shared with almost every animal on Earth.",
+          "visual": "animals nature",
+          "visual2": "wildlife"
+        },
+        {
+          "text": "Every time it fired, a quiet part of you was trying to keep you alive.",
+          "visual": "sunrise",
+          "visual2": "calm eyes"
+        },
+        {
+          "text": "If fear is stopping you from living your life every day, there is real help. Talk to a doctor or a therapist, because anxiety is common and very treatable.",
+          "visual": "doctor talking",
+          "visual2": "supportive friend"
+        },
+        {
+          "text": "Most of the time, though, the alarm works exactly as intended. It rings, it passes, and you are safe.",
+          "visual": "calm morning",
+          "visual2": "sunlight window"
+        },
+        {
+          "text": "So take a slow breath in. Let it out longer than you took it in. That alone nudges your body toward calm.",
+          "visual": "slow breathing",
+          "visual2": "calm lake"
+        },
+        {
+          "text": "Your heart slows. Your shoulders drop. Your amygdala, the small and watchful guard, finally rests.",
+          "visual": "relaxing shoulders",
+          "visual2": "sunset lake"
+        },
+        {
+          "text": "You are safe, and you were safe all along. Your brain was simply looking out for you.",
+          "visual": "peaceful forest",
+          "visual2": "night sky stars"
+        }
+      ]
+    }
+  ]
+}
