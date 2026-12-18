@@ -9,17 +9,25 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 ## Now
 - [x] 2026-12-17 merged 2026-12-18 (facts-pt) **Portuguese (Brazil) facts channel** `facts_pt`: copy the facts_es pattern (kokoro pt voices pf_dora / pm_alex / pm_santa, lang pt-br), 30 scripts in natural Brazilian Portuguese, fact-checked, produce-facts-pt.yml gated on state/yt_facts_pt.enc. Secrets YT_CLIENT_ID_PT/SECRET_PT (Google project 4, not made yet) with fallback to _ES.
 - [x] 2026-12-17 (quiz-formats) **Quiz new formats**: emoji guess, "this or that", single "only geniuses get this" question, fake flag. Add as a `format` arm in learn.py so the bandit picks. Smoke-test each.
-- [ ] **Motivation queue to 60** scripts (public-domain wording only, formats quote/list/story, never 4 of one format in a row), fact-check every quote on Gutenberg/Wikisource.
-- [ ] **Spanish queue to 60** scripts, fact-checked.
-- [ ] **TikTok fix** (Jacob wants TikTok kept, 2026-12-17): find why sandbox uploads stay PROCESSING_UPLOAD (try PULL_FROM_URL from a verified domain, chunk sizes, video specs per TikTok docs, compare with working open-source posters on GitHub). Then prepare the production app review: app description, demo video plan, scopes. Write findings to docs/tiktok.md.
-- [ ] **Anti-template variation for facts**: 3 caption styles, 2-3 layouts, voice per script, random clip grading, so videos don't look mass-produced (YouTube inauthentic-content policy).
+- [x] 2026-12-17 (motivation-60) **Motivation queue to 60** scripts (public-domain wording only, formats quote/list/story, never 4 of one format in a row), fact-check every quote on Gutenberg/Wikisource.
+- [x] 2026-12-17 (facts-es-60, facts-es-120) **Spanish queue to 60** scripts, fact-checked.
+- [ ] in progress 2026-12-18 (tiktok-fix, merge queue) **TikTok fix** (Jacob wants TikTok kept, 2026-12-17): find why sandbox uploads stay PROCESSING_UPLOAD (try PULL_FROM_URL from a verified domain, chunk sizes, video specs per TikTok docs, compare with working open-source posters on GitHub). Then prepare the production app review: app description, demo video plan, scopes. Write findings to docs/tiktok.md.
+- [x] 2026-12-17 (facts-variety2) **Anti-template variation for facts**: 3 caption styles, 2-3 layouts, voice per script, random clip grading, so videos don't look mass-produced (YouTube inauthentic-content policy).
+
+- [ ] in progress 2026-12-18 (merge queue) Merge facts-ja, quiz-es, motivation-pt, link-site, meta-reels, pinterest-pins, tiktok-fix after rebasing on main + green smoke.
+- [ ] in progress 2026-12-18 (playlists) Auto topic playlists per channel (draft in fvn-playlists), never breaks uploads.
+- [ ] in progress 2026-12-18 (facts-psych) Second English facts channel (psychology facts), highest RPM language.
+- [ ] in progress 2026-12-18 (reliability-review) Audit all produce/upload workflows for silent failures, quota exhaustion, state-save races; fix + alert in report.md.
+- [ ] in progress 2026-12-18 (quiz-bank-audit) Check quiz question bank for wrong answers/duplicates (wrong answers kill trust + comments).
+- [ ] Portuguese quiz (quiz-pt, draft in worktree), German facts (facts-de, draft in worktree, Piper TTS).
+- [ ] Digital products (3 PDFs, draft in fvn-digital-products/products), sell via Payhip/Gumroad once Jacob signs up.
 
 ## Next
-- [ ] Long-form in Spanish (weekly 10 min compilation from done facts_es scripts).
+- [x] 2026-12-17 (longform-es) Long-form in Spanish (weekly 10 min compilation from done facts_es scripts).
 - [x] Trend feed (branch trend-feed): weekly research of what facts/quiz/stoic topics trend (last 30 days), write state/trends.json that the cloud writer reads for topic choice.
-- [ ] Clip relevance audit: render one facts video, extract a frame per line, check it matches the narration; tighten search terms or add a fallback list.
+- [x] 2026-12-17 (clip-audit, qa-fixes) Clip relevance audit: render one facts video, extract a frame per line, check it matches the narration; tighten search terms or add a fallback list.
 - [x] 2026-12-18 (facts-hi) Hindi facts channel `facts_hi` (huge views, low RPM) after PT works.
-- [ ] Thumbnails for long-form: bold text + cutout, A/B through learn arms.
+- [ ] in progress 2026-12-18 (longform-thumbs) Thumbnails for long-form: bold text + cutout, A/B through learn arms.
 - [ ] Quiz long-form in Spanish.
 
 ## Done
@@ -28,4 +36,5 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 - [x] 2026-12-17 Facts 30-45 s, quiz loop, PD stoic (facts-short, quiz-loop, stoic-pd)
 - [x] 2026-12-17 100 fact-checked facts scripts (ids 101-200)
 - [x] 2026-12-17 Spanish facts channel pipeline (facts-es), waiting on channel + youtube-auth
-- [ ] in progress: longform-8min, daily-report (agents running 2026-12-17)
+- [x] 2026-12-17 Long-form 8 min + daily report (longform-8min, daily-report)
+- [x] 2026-12-18 Motivation ES channel pipeline (motivation-es)
