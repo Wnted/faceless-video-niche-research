@@ -116,9 +116,34 @@ def pexels_clip(query, dur, tmp, used, rng, landscape=False):
     return None
 
 
-def caption_png(words, hi, style, path, cx=500, maxw=960, look=0, weight="Black", sep=" "):
-    """Caption chunk; word index `hi` highlighted. Japanese: weight="JP-Black", sep="" (no spaces). look 0 heavy stroke, 1 boxed highlight word, 2 two-tone with soft shadow."""
+CAP_SIZES = ["big", "small"]  # facts A/B arm: big = 92 px UPPERCASE highlight (default); small = 58 px sentence case, white, 2-4 words
+
+
+def small_chunks(words):
+    """2-4 words per caption chunk, breaking after punctuation (cap_size "small")."""
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) >= 4 or (len(cur) >= 2 and w[-1:] in ",.;:!?"):
+            out.append(cur); cur = []
+    if cur:
+        if len(cur) == 1 and out and len(out[-1]) < 4: out[-1].append(cur[0])
+        elif len(cur) == 1 and out: out.append([out[-1].pop(), cur[0]])  # never a lone last word
+        else: out.append(cur)
+    return out
+
+
+def caption_png(words, hi, style, path, cx=500, maxw=960, look=0, weight="Black", sep=" ", size="big"):
+    """Caption chunk; word index `hi` highlighted. Japanese: weight="JP-Black", sep="" (no spaces). look 0 heavy stroke, 1 boxed highlight word, 2 two-tone with soft shadow.
+    size="small": 58 px sentence case, white fill, 4 px black stroke + 3 px drop shadow, no highlight (look ignored)."""
     im = Image.new("RGBA", (1000, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if size == "small":
+        f = R.font(weight, 58)
+        while d.textlength(sep.join(words), font=f) > maxw and f.size > 36: f = R.font(weight, f.size - 4)
+        line = sep.join(words); x = cx - d.textlength(line, font=f) / 2
+        d.text((x + 3, 133), line, font=f, fill=(0, 0, 0, 210), anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0, 210))
+        d.text((x, 130), line, font=f, fill=(255, 255, 255), anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0))
+        im.save(path); return
     f = R.font(weight, 92); text = [w.upper() for w in words]
     while sum(d.textlength(w + sep, font=f) for w in text) > maxw and f.size > 44: f = R.font(weight, f.size - 6)
     x0 = cx - sum(d.textlength(w + sep, font=f) for w in text) / 2
@@ -184,9 +209,10 @@ def looks(seed):
 
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
-          cta=True, lang="en", styles=None):
+          cta=True, lang="en", styles=None, cap_size="big"):
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts).
-    lang="ja": Noto Sans JP captions chunked by characters. Optional "hook_say"/line "say" = TTS reading override."""
+    lang="ja": Noto Sans JP captions chunked by characters. Optional "hook_say"/line "say" = TTS reading override.
+    cap_size="small" (portrait, non-ja): 58 px sentence-case white captions, 2-4 words per chunk, centred at 0.72 H."""
     W, H = size; land = W > H; X = (W - 1000) // 2  # overlays are 1000 px wide
     rng = random.Random(seed); styles = styles or STYLES; style = styles[style_idx % len(styles)]
     vr = random.Random(f"look{seed}")  # separate stream: anti-template variety never shifts clip picks
@@ -244,7 +270,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         nonlocal n_in
         inputs.extend(["-i", str(path)]); overlays.append((n_in, x, y, a, b)); n_in += 1
     hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp, *((500, 940, 0) if land else (460, 800, hook_look)), lang=lang); add_png(hp, X, 140 if land else 330, 0, max(2.5, segs[0]["start"] + segs[0]["dur"]))
-    nfacts = len(script["lines"])
+    nfacts = len(script["lines"]); small = cap_size == "small" and not land and lang != "ja"
     for s in segs:
         if s["kind"] == "fact" and badge:
             bp = Path(tmp) / f"b{s['n']}.png"; badge_png(f"{badge} {s['n']}/{nfacts}", bp, style[0])
@@ -254,9 +280,14 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
             chunks = ja_g2p.chunks(ja_g2p.units(s["text"])); cw, sep = "JP-Black", ""
         else:
             words = s["text"].split(); cw, sep = "Black", " "
-            chunks = [[(w, len(w) + 1) for w in words[i:i + 3]] for i in range(0, len(words), 3)]
+            if small: chunks = [[(w, len(w) + 1) for w in c] for c in small_chunks(words)]
+            else: chunks = [[(w, len(w) + 1) for w in words[i:i + 3]] for i in range(0, len(words), 3)]
         speak = s["dur"] - 0.25; tot = sum(m for c in chunks for _, m in c); t0 = s["start"]
         for c, ch in enumerate(chunks):
+            if small:  # no highlighted word: one overlay for the whole chunk
+                wd = speak * sum(m for _, m in ch) / tot
+                p = Path(tmp) / f"c{len(overlays)}.png"; caption_png([u for u, _ in ch], -1, style, p, 440, 760, weight=cw, sep=sep, size="small")
+                add_png(p, X, int(0.72 * H) - 130, t0, t0 + wd); t0 += wd; continue
             for wi, (w, m) in enumerate(ch):
                 wd = speak * m / tot
                 p = Path(tmp) / f"c{len(overlays)}.png"; caption_png([u for u, _ in ch], wi, style, p, *((500, 960, 0) if land else (440, 760, cap_look)), weight=cw, sep=sep)
