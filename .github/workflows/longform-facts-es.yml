@@ -8,16 +8,17 @@ on:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
       min_sec: {description: 'minimum length in seconds (test only; real runs need 510)', default: '510', type: string}
+      test: {description: "'true' = smoke render (2 chapters): never uploads, never saves state", default: 'false', type: string}
       upload: {description: "'false' = render only (full length, may use queued scripts): no upload, no state save, mp4 kept as a run artifact", default: 'true', type: string}
   push:   # smoke test: 2 chapters, no upload, kept as a run artifact
     branches: [main]
     paths: [src/longform_facts.py, .github/workflows/longform-facts-es.yml]
 permissions: {contents: write}
-concurrency: {group: "${{ (github.event_name == 'push' || inputs.upload == 'false') && format('dry-{0}', github.run_id) || 'state-longform-facts-es' }}"}   # dry runs never hold or cancel the state lock
+concurrency: {group: "${{ (github.event_name == 'push' || inputs.upload == 'false' || inputs.test == 'true') && format('dry-{0}', github.run_id) || 'state-longform-facts-es' }}"}   # dry runs never hold or cancel the state lock
 env:
   CHANNEL: facts_es_long
-  TEST: ${{ github.event_name == 'push' && github.ref_name == 'main' }}  # TEMP
-  DRY: ${{ inputs.upload == 'false' || github.ref_name == 'longform-es' }}  # TEMP
+  TEST: ${{ github.event_name == 'push' || inputs.test == 'true' }}
+  DRY: ${{ inputs.upload == 'false' }}
 jobs:
   gate:   # only run once Pexels + the facts_es YouTube login exist (dry runs and push tests always run)
     runs-on: ubuntu-latest
@@ -32,7 +33,7 @@ jobs:
           else echo "Not set up yet (needs PEXELS_API_KEY or PIXABAY_API_KEY + youtube-auth for facts_es) - skipping"; echo go=false >> $GITHUB_OUTPUT; fi
   make:
     needs: gate
-    if: (needs.gate.outputs.go == 'true' || github.event_name == 'push' || inputs.upload == 'false') && vars.PAUSED != 'true' && vars.PAUSED_FACTS_ES != 'true'
+    if: (needs.gate.outputs.go == 'true' || github.event_name == 'push' || inputs.upload == 'false' || inputs.test == 'true') && vars.PAUSED != 'true' && vars.PAUSED_FACTS_ES != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

@@ -3,7 +3,7 @@
 Re-cuts enough already-posted facts scripts (scripts/facts/done) as widescreen chapters with fresh landscape footage.
 No new writing needed. State: state/longform_facts.json (script ids used). Picks scripts by real TTS length (posted first, then newest queued); exits quietly (no video) if they cannot fill 8:30.
 Writes out/longfacts-<stamp>.mp4/.jpg/.json for upload_youtube.py.  --test: short smoke render. --dry: full length, may use queued scripts, no state change.
---channel facts_es: same video in Spanish from scripts/facts_es (state/longform_facts_es.json, out/longfacts_es-*).
+--channel facts_es/facts_fr/facts_pt/facts_de/facts_psych: same video in Spanish from scripts/facts_es (state/longform_facts_es.json, out/longfacts_es-*).
 """
 import argparse, datetime as dt, json, random, subprocess, sys, tempfile
 from pathlib import Path
@@ -48,6 +48,70 @@ LANG = {
         hashtags="#datoscuriosos #sabiasque #curiosidades #datos #aprender", topic_tag="datos de {t}",
         tags=["datos curiosos", "sabías que", "curiosidades", "datos increíbles", "datos interesantes",
               "recopilación de datos curiosos", "cosas que no sabías"], caption="{hook} #datoscuriosos #sabiasque"),
+    "facts_fr": dict(
+        hooks=["Des Faits Qui Semblent Faux Mais Sont Vrais", "Des Anecdotes Que Tu Ne Connaissais Pas",
+               "Des Faits Qui Vont Changer Ta Vision du Monde", "Des Faits Incroyables Pour S'endormir"],
+        voices=["ff_siwis"], badge="FAIT", speed=1.05,
+        credit=[("Video clips:", "Vidéos :"), (" and ", " et ")],
+        intro="{hook}. Voici {n} faits en {k} chapitres, et chacun est vrai. "
+              "Installe-toi et compte combien tu en connaissais déjà.",
+        last="Reste jusqu'à la fin, car les derniers chapitres sont les plus étranges.",
+        tease="{t} On y reviendra plus tard.",
+        next="On continue.", end="Abonne-toi pour une nouvelle vidéo longue chaque semaine.",
+        title="{n} {hook} | Compilation #{ep}", chapters="Chapitres :", intro_ch="Introduction",
+        desc_top="{n} faits en {k} chapitres. Lequel t'a le plus surpris ? Dis-le-nous en commentaire.",
+        desc_end="De nouvelles vidéos longues chaque semaine, et des Shorts tous les jours. Abonne-toi pour ne rien rater.",
+        hashtags="#lesaviezvous #anecdotes #culturegenerale #faitsincroyables #apprendre", topic_tag="faits {t}",
+        tags=["le saviez-vous", "anecdotes", "culture générale", "faits incroyables", "faits intéressants",
+              "compilation de faits", "choses que tu ne savais pas"], caption="{hook} #lesaviezvous #culturegenerale"),
+    "facts_pt": dict(
+        hooks=["Fatos Que Parecem Mentira Mas São Verdade", "Curiosidades Que Você Não Sabia",
+               "Fatos Que Vão Mudar Como Você Vê o Mundo", "Curiosidades Incríveis Para Dormir"],
+        voices=["pf_dora", "pm_alex", "pm_santa"], badge="FATO", speed=1.05,
+        credit=[("Video clips:", "Clipes de vídeo:"), (" and ", " e ")],
+        intro="{hook}. Aqui estão {n} fatos em {k} capítulos, e todos são verdadeiros. "
+              "Fique à vontade e conte quantos você já conhecia.",
+        last="Fique até o final, porque os últimos capítulos são os mais estranhos.",
+        tease="{t} Vamos chegar nisso mais tarde.",
+        next="Vamos em frente.", end="Inscreva-se para receber um vídeo longo de curiosidades toda semana.",
+        title="{n} {hook} | Compilação #{ep}", chapters="Capítulos:", intro_ch="Introdução",
+        desc_top="{n} curiosidades em {k} capítulos. Qual surpreendeu você mais? Conte nos comentários.",
+        desc_end="Vídeos longos de curiosidades toda semana, e Shorts todo dia. Inscreva-se para não perder nenhum.",
+        hashtags="#curiosidades #vocesabia #fatoscuriosos #incrivel #aprender", topic_tag="curiosidades de {t}",
+        tags=["curiosidades", "você sabia", "fatos curiosos", "fatos incríveis", "fatos interessantes",
+              "compilação de curiosidades", "coisas que você não sabia"], caption="{hook} #curiosidades #vocesabia"),
+    "facts_de": dict(
+        hooks=["Fakten, Die Erfunden Klingen, Aber Wahr Sind", "Verblüffende Fakten, Die Du Noch Nicht Kanntest",
+               "Fakten, Die Deinen Blick Auf Die Welt Verändern", "Krasse Fakten Zum Einschlafen"],
+        voices=["de_DE-thorsten-high"], badge="FAKT", speed=1.08, tts="piper",
+        credit=[("Video clips:", "Videoclips:"), (" and ", " und ")], credit_extra="\nStimme: Thorsten-Voice (CC0)",
+        intro="{hook}. Hier sind {n} Fakten in {k} Kapiteln, und jeder einzelne stimmt. "
+              "Mach es dir bequem und zähl mit, wie viele du schon kanntest.",
+        last="Bleib bis zum Ende, denn die letzten Kapitel sind die seltsamsten.",
+        tease="{t} Dazu kommen wir später.",
+        next="Weiter geht's.", end="Abonniere für ein neues langes Faktenvideo jede Woche.",
+        title="{n} {hook} | Zusammenstellung #{ep}", chapters="Kapitel:", intro_ch="Einleitung",
+        desc_top="{n} Fakten in {k} Kapiteln. Welcher hat dich am meisten überrascht? Schreib es in die Kommentare.",
+        desc_end="Jede Woche neue lange Faktenvideos und jeden Tag Shorts. Abonniere, damit du keins verpasst.",
+        hashtags="#fakten #wusstestdu #wissen #interessantefakten #lernen", topic_tag="Fakten {t}",
+        tags=["fakten", "wusstest du", "wissen", "interessante fakten", "krasse fakten", "fakten zusammenstellung",
+              "dinge die du nicht wusstest"], caption="{hook} #fakten #wusstestdu"),
+    "facts_psych": dict(
+        hooks=["Psychology Facts That Explain Why You Act This Way", "Mind-Blowing Psychology Facts About Human Behavior",
+               "Psychology Facts That Sound Fake But Are Backed by Research", "Psychology Facts to Fall Asleep To"],
+        voices=["af_heart", "af_bella", "am_fenrir"], badge="PSYCH", speed=1.0,
+        build_kw=dict(grade="eq=brightness=-0.09:saturation=0.85:contrast=1.08", styles="STYLES_PSYCH"),
+        intro="{hook}. Here are {n} psychology facts in {k} chapters, and every one is based on published research. "
+              "Get comfortable and see how many you already recognize in yourself.",
+        last="Stay to the end, because the last chapters are the most unsettling.",
+        tease="{t} We'll get to that one later.",
+        next="Next up.", end="Subscribe for a new long psychology video every week.",
+        title="{n} {hook} | Compilation #{ep}", chapters="Chapters:", intro_ch="Intro",
+        desc_top="{n} psychology facts in {k} chapters, all based on published research. Which one felt most like you? Tell us in the comments.",
+        desc_end="New long psychology videos every week, plus daily Shorts. Subscribe so you don't miss it.",
+        hashtags="#psychology #psychologyfacts #humanbehavior #didyouknow #mindblowing", topic_tag="{t} psychology",
+        tags=["psychology", "psychology facts", "human behavior", "did you know", "psychology compilation",
+              "mind blowing facts", "how the mind works"], caption="{hook} #psychology #psychologyfacts"),
 }
 
 
@@ -127,7 +191,10 @@ def main():
     lo, hi = (20, 150) if a.test else (a.min_sec, a.max_sec)
     seed = random.randrange(10**9); rng = random.Random(seed)
     voice, hook = rng.choice(L["voices"]), rng.choice(L["hooks"])
-    tts = cached(tts_factory(L["speed"]))
+    if L.get("tts") == "piper":  # kokoro has no German
+        import piper_tts; tts = cached(piper_tts.factory(L["speed"]))
+    else: tts = cached(tts_factory(L["speed"]))
+    bkw = {k: (getattr(facts, v) if k == "styles" else v) for k, v in L.get("build_kw", {}).items()}
     # plan: intro + whole scripts (oldest first) until the video is >= lo, never past hi
     picked, t = [], 0.0
     intro_line = lambda n, k: L["intro"].format(hook=hook, n=n, k=k)
@@ -147,11 +214,11 @@ def main():
     n = sum(len(s["lines"]) for s in picked)
     intro = cold_open(picked, intro_line(n, len(picked)), hook, L)
     parts, chapters, t = [tmp / "intro.mp4"], [(0.0, L["intro_ch"])], 0.0
-    t += facts.build(intro, voice, 0, parts[0], tts, seed, badge=None, size=(1920, 1080), cta=False)
+    t += facts.build(intro, voice, 0, parts[0], tts, seed, badge=None, size=(1920, 1080), cta=False, **bkw)
     for i, sc in enumerate(picked):
         sc = chapterize(sc, i, i == len(picked) - 1, L)
         p = tmp / f"p{i}.mp4"
-        d = facts.build(sc, voice, i, p, tts, seed + i, badge=L["badge"], size=(1920, 1080))
+        d = facts.build(sc, voice, i, p, tts, seed + i, badge=L["badge"], size=(1920, 1080), **bkw)
         chapters.append((t, sc["title"])); parts.append(p); t += d
     lst = tmp / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
     mp4, jpg = out / f"{pre}-{stamp}.mp4", out / f"{pre}-{stamp}.jpg"
@@ -164,6 +231,8 @@ def main():
     title = L["title"].format(n=n, hook=hook, ep=ep)[:100]
     cr = facts.credit()
     if ch == "facts_es": cr = cr.replace("Video clips:", "Clips de video:").replace(" and ", " y ")
+    for old, new in L.get("credit", []): cr = cr.replace(old, new)
+    if cr: cr += L.get("credit_extra", "")
     desc = (L["desc_top"].format(n=n, k=len(picked)) + "\n\n" + L["chapters"] + "\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters) + "\n\n" + L["desc_end"] + "\n\n"
             + (cr + "\n\n" if cr else "") + L["hashtags"])
