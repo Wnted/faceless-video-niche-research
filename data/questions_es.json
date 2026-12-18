@@ -1,0 +1,4831 @@
+[
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Argentina?",
+"answer": "Buenos Aires",
+"wrong": [
+"Córdoba",
+"Rosario",
+"Mendoza"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Perú?",
+"answer": "Lima",
+"wrong": [
+"Cusco",
+"Arequipa",
+"Trujillo"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Colombia?",
+"answer": "Bogotá",
+"wrong": [
+"Medellín",
+"Cali",
+"Cartagena"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Chile?",
+"answer": "Santiago",
+"wrong": [
+"Valparaíso",
+"Concepción",
+"Antofagasta"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Venezuela?",
+"answer": "Caracas",
+"wrong": [
+"Maracaibo",
+"Valencia",
+"Mérida"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Japón?",
+"answer": "Tokio",
+"wrong": [
+"Osaka",
+"Kioto",
+"Hiroshima"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Francia?",
+"answer": "París",
+"wrong": [
+"Lyon",
+"Marsella",
+"Niza"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Italia?",
+"answer": "Roma",
+"wrong": [
+"Milán",
+"Venecia",
+"Nápoles"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es el océano más grande del mundo?",
+"answer": "Pacífico",
+"wrong": [
+"Atlántico",
+"Índico",
+"Ártico"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿En qué continente está Egipto?",
+"answer": "África",
+"wrong": [
+"Asia",
+"Europa",
+"Oceanía"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es el país más grande del mundo por superficie?",
+"answer": "Rusia",
+"wrong": [
+"Canadá",
+"China",
+"Estados Unidos"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Qué país tiene forma de bota en el mapa?",
+"answer": "Italia",
+"wrong": [
+"Grecia",
+"Portugal",
+"Croacia"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Uruguay?",
+"answer": "Montevideo",
+"wrong": [
+"Punta del Este",
+"Salto",
+"Colonia del Sacramento"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Ecuador?",
+"answer": "Quito",
+"wrong": [
+"Guayaquil",
+"Cuenca",
+"Manta"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Cuba?",
+"answer": "La Habana",
+"wrong": [
+"Santiago de Cuba",
+"Varadero",
+"Camagüey"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿En qué país está la Torre Eiffel?",
+"answer": "Francia",
+"wrong": [
+"Bélgica",
+"Suiza",
+"Italia"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Qué cordillera recorre el oeste de Sudamérica?",
+"answer": "Los Andes",
+"wrong": [
+"Los Alpes",
+"Los Pirineos",
+"El Himalaya"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿En qué país están las pirámides de Giza?",
+"answer": "Egipto",
+"wrong": [
+"México",
+"Sudán",
+"Marruecos"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es el país más poblado de Sudamérica?",
+"answer": "Brasil",
+"wrong": [
+"Argentina",
+"Colombia",
+"Perú"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Qué idioma se habla principalmente en Brasil?",
+"answer": "Portugués",
+"wrong": [
+"Español",
+"Francés",
+"Italiano"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Alemania?",
+"answer": "Berlín",
+"wrong": [
+"Múnich",
+"Hamburgo",
+"Fráncfort"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Portugal?",
+"answer": "Lisboa",
+"wrong": [
+"Oporto",
+"Coímbra",
+"Faro"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital del Reino Unido?",
+"answer": "Londres",
+"wrong": [
+"Mánchester",
+"Liverpool",
+"Edimburgo"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿En qué país está Machu Picchu?",
+"answer": "Perú",
+"wrong": [
+"Bolivia",
+"Ecuador",
+"Chile"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es el continente más grande del mundo?",
+"answer": "Asia",
+"wrong": [
+"África",
+"América",
+"Europa"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es el desierto cálido más grande del mundo?",
+"answer": "Sahara",
+"wrong": [
+"Atacama",
+"Gobi",
+"Kalahari"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de España?",
+"answer": "Madrid",
+"wrong": [
+"Barcelona",
+"Sevilla",
+"Valencia"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Qué río atraviesa Egipto?",
+"answer": "Nilo",
+"wrong": [
+"Congo",
+"Níger",
+"Zambeze"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de México?",
+"answer": "Ciudad de México",
+"wrong": [
+"Guadalajara",
+"Monterrey",
+"Puebla"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Paraguay?",
+"answer": "Asunción",
+"wrong": [
+"Ciudad del Este",
+"Encarnación",
+"Luque"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Grecia?",
+"answer": "Atenas",
+"wrong": [
+"Esparta",
+"Tesalónica",
+"Corinto"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿Cuál es la capital de Rusia?",
+"answer": "Moscú",
+"wrong": [
+"San Petersburgo",
+"Kazán",
+"Sochi"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "easy",
+"q": "¿En qué ciudad está el Cristo Redentor?",
+"answer": "Río de Janeiro",
+"wrong": [
+"São Paulo",
+"Brasilia",
+"Salvador de Bahía"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de Canadá?",
+"answer": "Ottawa",
+"wrong": [
+"Toronto",
+"Vancouver",
+"Montreal"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de Australia?",
+"answer": "Canberra",
+"wrong": [
+"Sídney",
+"Melbourne",
+"Perth"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de Honduras?",
+"answer": "Tegucigalpa",
+"wrong": [
+"San Pedro Sula",
+"La Ceiba",
+"Choluteca"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de Nicaragua?",
+"answer": "Managua",
+"wrong": [
+"León",
+"Granada",
+"Masaya"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de Costa Rica?",
+"answer": "San José",
+"wrong": [
+"Limón",
+"Alajuela",
+"Cartago"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de El Salvador?",
+"answer": "San Salvador",
+"wrong": [
+"Santa Ana",
+"San Miguel",
+"Sonsonate"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de República Dominicana?",
+"answer": "Santo Domingo",
+"wrong": [
+"Santiago de los Caballeros",
+"Punta Cana",
+"La Romana"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la montaña más alta de América?",
+"answer": "Aconcagua",
+"wrong": [
+"Chimborazo",
+"Huascarán",
+"Denali"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Entre qué dos países está el lago Titicaca?",
+"answer": "Perú y Bolivia",
+"wrong": [
+"Chile y Bolivia",
+"Perú y Ecuador",
+"Argentina y Chile"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la cascada más alta del mundo?",
+"answer": "Salto Ángel",
+"wrong": [
+"Cataratas Victoria",
+"Cataratas del Iguazú",
+"Cataratas del Niágara"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿En qué país está la mayor parte del desierto de Atacama?",
+"answer": "Chile",
+"wrong": [
+"México",
+"Colombia",
+"Uruguay"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Qué canal une el Atlántico y el Pacífico en Centroamérica?",
+"answer": "Canal de Panamá",
+"wrong": [
+"Canal de Suez",
+"Canal de Kiel",
+"Canal de Corinto"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de Turquía?",
+"answer": "Ankara",
+"wrong": [
+"Estambul",
+"Esmirna",
+"Antalya"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es el río más largo de Europa?",
+"answer": "Volga",
+"wrong": [
+"Danubio",
+"Rin",
+"Sena"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuántos países independientes hay en Sudamérica?",
+"answer": "12",
+"wrong": [
+"10",
+"14",
+"9"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "Además de Bolivia, ¿qué país sudamericano no tiene salida al mar?",
+"answer": "Paraguay",
+"wrong": [
+"Uruguay",
+"Ecuador",
+"Venezuela"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de Marruecos?",
+"answer": "Rabat",
+"wrong": [
+"Casablanca",
+"Marrakech",
+"Fez"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿En qué ciudad está la Sagrada Familia?",
+"answer": "Barcelona",
+"wrong": [
+"Madrid",
+"Valencia",
+"Sevilla"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿En qué ciudad española está la Alhambra?",
+"answer": "Granada",
+"wrong": [
+"Sevilla",
+"Córdoba",
+"Toledo"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es el país más pequeño del mundo?",
+"answer": "Vaticano",
+"wrong": [
+"Mónaco",
+"San Marino",
+"Liechtenstein"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de Egipto?",
+"answer": "El Cairo",
+"wrong": [
+"Alejandría",
+"Luxor",
+"Asuán"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la isla más grande del Caribe?",
+"answer": "Cuba",
+"wrong": [
+"La Española",
+"Jamaica",
+"Puerto Rico"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de Corea del Sur?",
+"answer": "Seúl",
+"wrong": [
+"Busan",
+"Incheon",
+"Pionyang"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Qué estrecho separa España de Marruecos?",
+"answer": "Gibraltar",
+"wrong": [
+"Magallanes",
+"Bósforo",
+"Dardanelos"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Con qué país comparte Haití la isla La Española?",
+"answer": "República Dominicana",
+"wrong": [
+"Cuba",
+"Puerto Rico",
+"Jamaica"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de la India?",
+"answer": "Nueva Delhi",
+"wrong": [
+"Bombay",
+"Calcuta",
+"Bangalore"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de China?",
+"answer": "Pekín",
+"wrong": [
+"Shanghái",
+"Hong Kong",
+"Cantón"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿En qué país están las islas Galápagos?",
+"answer": "Ecuador",
+"wrong": [
+"Perú",
+"Chile",
+"Colombia"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Qué cataratas comparten Argentina y Brasil?",
+"answer": "Cataratas del Iguazú",
+"wrong": [
+"Cataratas del Niágara",
+"Cataratas Victoria",
+"Salto Ángel"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Qué país tiene la mayor parte de la selva amazónica?",
+"answer": "Brasil",
+"wrong": [
+"Perú",
+"Colombia",
+"Venezuela"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es la capital de Nueva Zelanda?",
+"answer": "Wellington",
+"wrong": [
+"Auckland",
+"Christchurch",
+"Queenstown"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Cuál es el país más grande de África por superficie?",
+"answer": "Argelia",
+"wrong": [
+"Nigeria",
+"Egipto",
+"Sudáfrica"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "medium",
+"q": "¿Qué océano baña las costas de Argentina?",
+"answer": "Atlántico",
+"wrong": [
+"Pacífico",
+"Índico",
+"Ártico"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuál es la capital constitucional de Bolivia?",
+"answer": "Sucre",
+"wrong": [
+"La Paz",
+"Santa Cruz",
+"Cochabamba"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuál es la capital de Surinam?",
+"answer": "Paramaribo",
+"wrong": [
+"Georgetown",
+"Cayena",
+"Nieuw Nickerie"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuál es la capital de Guyana?",
+"answer": "Georgetown",
+"wrong": [
+"Paramaribo",
+"Cayena",
+"Linden"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuál es la capital de Kazajistán?",
+"answer": "Astaná",
+"wrong": [
+"Almaty",
+"Taskent",
+"Biskek"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Qué país tiene más husos horarios contando sus territorios?",
+"answer": "Francia",
+"wrong": [
+"Rusia",
+"Estados Unidos",
+"China"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Qué estrecho del sur de Chile une el Atlántico y el Pacífico?",
+"answer": "Estrecho de Magallanes",
+"wrong": [
+"Estrecho de Gibraltar",
+"Estrecho de Bering",
+"Estrecho de Ormuz"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuál es el punto más alto de España?",
+"answer": "Teide",
+"wrong": [
+"Mulhacén",
+"Aneto",
+"Veleta"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuál es el río más largo de la península ibérica?",
+"answer": "Tajo",
+"wrong": [
+"Ebro",
+"Duero",
+"Guadalquivir"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿En qué país nace el río Amazonas?",
+"answer": "Perú",
+"wrong": [
+"Brasil",
+"Colombia",
+"Venezuela"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuál es el volcán más alto del mundo?",
+"answer": "Ojos del Salado",
+"wrong": [
+"Cotopaxi",
+"Kilimanjaro",
+"Chimborazo"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuál es la sede de gobierno más alta del mundo?",
+"answer": "La Paz",
+"wrong": [
+"Quito",
+"Bogotá",
+"Ciudad de México"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Qué país abolió su ejército en 1948?",
+"answer": "Costa Rica",
+"wrong": [
+"Panamá",
+"Uruguay",
+"Islandia"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuál es la capital de Belice?",
+"answer": "Belmopán",
+"wrong": [
+"Ciudad de Belice",
+"Orange Walk",
+"Dangriga"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuántas comunidades autónomas tiene España?",
+"answer": "17",
+"wrong": [
+"15",
+"19",
+"20"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuántos estados tiene México, sin contar la capital?",
+"answer": "31",
+"wrong": [
+"32",
+"29",
+"27"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuál es la capital de Islandia?",
+"answer": "Reikiavik",
+"wrong": [
+"Oslo",
+"Helsinki",
+"Akureyri"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuál es el desierto no polar más árido del mundo?",
+"answer": "Atacama",
+"wrong": [
+"Sahara",
+"Gobi",
+"Mojave"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Cuál es la capital de Mongolia?",
+"answer": "Ulán Bator",
+"wrong": [
+"Astaná",
+"Biskek",
+"Darján"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿En qué país está el salar más grande del mundo, el de Uyuni?",
+"answer": "Bolivia",
+"wrong": [
+"Chile",
+"Argentina",
+"Perú"
+]
+},
+{
+"cat": "Geografía",
+"difficulty": "hard",
+"q": "¿Qué río forma gran parte de la frontera entre México y Estados Unidos?",
+"answer": "Río Bravo",
+"wrong": [
+"Río Colorado",
+"Misisipi",
+"Río Lerma"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿En qué año llegó Cristóbal Colón a América?",
+"answer": "1492",
+"wrong": [
+"1498",
+"1500",
+"1453"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Quién fue el primer presidente de Estados Unidos?",
+"answer": "George Washington",
+"wrong": [
+"Abraham Lincoln",
+"Thomas Jefferson",
+"John Adams"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué civilización construyó Machu Picchu?",
+"answer": "Inca",
+"wrong": [
+"Azteca",
+"Maya",
+"Olmeca"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué civilización construyó Chichén Itzá?",
+"answer": "Maya",
+"wrong": [
+"Azteca",
+"Inca",
+"Olmeca"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué pueblo fundó la ciudad de Tenochtitlan?",
+"answer": "Mexicas",
+"wrong": [
+"Incas",
+"Mayas",
+"Toltecas"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿En qué país gobernaban los faraones?",
+"answer": "Egipto",
+"wrong": [
+"Grecia",
+"Persia",
+"Roma"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué muro cayó en 1989?",
+"answer": "Muro de Berlín",
+"wrong": [
+"Gran Muralla China",
+"Muro de Adriano",
+"Muro de los Lamentos"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Quién fue el primer hombre en pisar la Luna?",
+"answer": "Neil Armstrong",
+"wrong": [
+"Buzz Aldrin",
+"Yuri Gagarin",
+"Michael Collins"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿En qué año terminó la Segunda Guerra Mundial?",
+"answer": "1945",
+"wrong": [
+"1944",
+"1939",
+"1918"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿En qué año empezó la Segunda Guerra Mundial?",
+"answer": "1939",
+"wrong": [
+"1914",
+"1941",
+"1936"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué barco se hundió en 1912 tras chocar con un iceberg?",
+"answer": "Titanic",
+"wrong": [
+"Lusitania",
+"Britannic",
+"Queen Mary"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué país lleva el nombre de Simón Bolívar?",
+"answer": "Bolivia",
+"wrong": [
+"Venezuela",
+"Colombia",
+"Ecuador"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué imperio construyó el Coliseo?",
+"answer": "Romano",
+"wrong": [
+"Griego",
+"Persa",
+"Otomano"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué país regaló la Estatua de la Libertad a Estados Unidos?",
+"answer": "Francia",
+"wrong": [
+"Reino Unido",
+"España",
+"Italia"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿En qué año empezó la Primera Guerra Mundial?",
+"answer": "1914",
+"wrong": [
+"1918",
+"1905",
+"1939"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Quién fue el primer ser humano en viajar al espacio?",
+"answer": "Yuri Gagarin",
+"wrong": [
+"Neil Armstrong",
+"Valentina Tereshkova",
+"John Glenn"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué país fue gobernado por los zares?",
+"answer": "Rusia",
+"wrong": [
+"Polonia",
+"Turquía",
+"Alemania"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué antigua civilización creó los Juegos Olímpicos?",
+"answer": "Griega",
+"wrong": [
+"Romana",
+"Egipcia",
+"Persa"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué país lanzó la primera bomba atómica en una guerra?",
+"answer": "Estados Unidos",
+"wrong": [
+"Alemania",
+"Japón",
+"Unión Soviética"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿En qué ciudad cayó la primera bomba atómica?",
+"answer": "Hiroshima",
+"wrong": [
+"Nagasaki",
+"Tokio",
+"Osaka"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué conquistador español derrotó a los aztecas?",
+"answer": "Hernán Cortés",
+"wrong": [
+"Francisco Pizarro",
+"Diego de Almagro",
+"Pedro de Valdivia"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué conquistador español derrotó a los incas?",
+"answer": "Francisco Pizarro",
+"wrong": [
+"Hernán Cortés",
+"Pedro de Alvarado",
+"Vasco Núñez de Balboa"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué reina financió el viaje de Colón?",
+"answer": "Isabel la Católica",
+"wrong": [
+"Juana la Loca",
+"Isabel I de Inglaterra",
+"María Tudor"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿En qué año llegó el ser humano a la Luna?",
+"answer": "1969",
+"wrong": [
+"1965",
+"1972",
+"1961"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿De qué país fue reina Cleopatra?",
+"answer": "Egipto",
+"wrong": [
+"Grecia",
+"Roma",
+"Persia"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué país atacó Pearl Harbor en 1941?",
+"answer": "Japón",
+"wrong": [
+"Alemania",
+"Italia",
+"Unión Soviética"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Quién era el líder de la Alemania nazi?",
+"answer": "Adolf Hitler",
+"wrong": [
+"Benito Mussolini",
+"Francisco Franco",
+"Iósif Stalin"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué imperio tenía su capital en Cusco?",
+"answer": "Inca",
+"wrong": [
+"Azteca",
+"Maya",
+"Chimú"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué país europeo colonizó Brasil?",
+"answer": "Portugal",
+"wrong": [
+"España",
+"Francia",
+"Países Bajos"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "easy",
+"q": "¿Qué guerra enfrentó al Norte y al Sur de Estados Unidos?",
+"answer": "Guerra de Secesión",
+"wrong": [
+"Guerra de Independencia",
+"Guerra de 1812",
+"Guerra de Vietnam"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿En qué año empezó la guerra de independencia de México?",
+"answer": "1810",
+"wrong": [
+"1821",
+"1808",
+"1824"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué cura dio el Grito de Dolores?",
+"answer": "Miguel Hidalgo",
+"wrong": [
+"José María Morelos",
+"Vicente Guerrero",
+"Agustín de Iturbide"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿En qué año se declaró la independencia de Argentina?",
+"answer": "1816",
+"wrong": [
+"1810",
+"1818",
+"1821"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué general cruzó los Andes para liberar Chile en 1817?",
+"answer": "José de San Martín",
+"wrong": [
+"Simón Bolívar",
+"Manuel Belgrano",
+"Antonio José de Sucre"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿En qué año cayó Constantinopla en manos otomanas?",
+"answer": "1453",
+"wrong": [
+"1492",
+"1204",
+"1517"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué tratado de 1494 repartió el Nuevo Mundo entre España y Portugal?",
+"answer": "Tratado de Tordesillas",
+"wrong": [
+"Tratado de Versalles",
+"Tratado de Utrecht",
+"Paz de Westfalia"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué revolución comenzó en 1789?",
+"answer": "Revolución francesa",
+"wrong": [
+"Revolución rusa",
+"Revolución industrial",
+"Revolución mexicana"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿En qué año comenzó la Revolución mexicana?",
+"answer": "1910",
+"wrong": [
+"1810",
+"1917",
+"1920"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué emperador inca capturó Pizarro en Cajamarca?",
+"answer": "Atahualpa",
+"wrong": [
+"Huáscar",
+"Manco Cápac",
+"Pachacútec"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué emperador mexica recibió a Hernán Cortés en Tenochtitlan?",
+"answer": "Moctezuma",
+"wrong": [
+"Cuauhtémoc",
+"Cuitláhuac",
+"Nezahualcóyotl"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿En qué año se disolvió la Unión Soviética?",
+"answer": "1991",
+"wrong": [
+"1989",
+"1985",
+"1993"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Quién gobernó España como dictador de 1939 a 1975?",
+"answer": "Francisco Franco",
+"wrong": [
+"Miguel Primo de Rivera",
+"Juan Carlos I",
+"Manuel Azaña"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿En qué año se aprobó la Constitución española actual?",
+"answer": "1978",
+"wrong": [
+"1975",
+"1982",
+"1931"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué batalla de 1815 fue la derrota final de Napoleón?",
+"answer": "Waterloo",
+"wrong": [
+"Austerlitz",
+"Trafalgar",
+"Leipzig"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿De qué navegante toma su nombre el continente americano?",
+"answer": "Américo Vespucio",
+"wrong": [
+"Cristóbal Colón",
+"Fernando de Magallanes",
+"Vasco da Gama"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué pueblo esculpió las cabezas colosales del golfo de México?",
+"answer": "Olmecas",
+"wrong": [
+"Mayas",
+"Aztecas",
+"Toltecas"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿De qué faraón es la tumba descubierta por Howard Carter en 1922?",
+"answer": "Tutankamón",
+"wrong": [
+"Ramsés II",
+"Keops",
+"Akenatón"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿En qué año cayó el Muro de Berlín?",
+"answer": "1989",
+"wrong": [
+"1991",
+"1987",
+"1961"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué ciudad romana sepultó el Vesubio en el año 79?",
+"answer": "Pompeya",
+"wrong": [
+"Roma",
+"Ostia",
+"Cartago"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Quién fue el primer emperador romano?",
+"answer": "Augusto",
+"wrong": [
+"Julio César",
+"Nerón",
+"Calígula"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿En qué año triunfó la Revolución cubana?",
+"answer": "1959",
+"wrong": [
+"1953",
+"1962",
+"1945"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿En qué isla instaló misiles la Unión Soviética en la crisis de 1962?",
+"answer": "Cuba",
+"wrong": [
+"Puerto Rico",
+"Jamaica",
+"Haití"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué país fue el primero de América Latina en independizarse?",
+"answer": "Haití",
+"wrong": [
+"México",
+"Argentina",
+"Venezuela"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué primer ministro británico prometió \"sangre, esfuerzo, lágrimas y sudor\"?",
+"answer": "Winston Churchill",
+"wrong": [
+"Neville Chamberlain",
+"Clement Attlee",
+"Margaret Thatcher"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿En qué antigua ciudad estaban los Jardines Colgantes?",
+"answer": "Babilonia",
+"wrong": [
+"Atenas",
+"Roma",
+"Alejandría"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué maravilla del mundo antiguo sigue en pie hoy?",
+"answer": "Gran Pirámide de Giza",
+"wrong": [
+"Faro de Alejandría",
+"Coloso de Rodas",
+"Templo de Artemisa"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿En qué año empezó la Guerra Civil española?",
+"answer": "1936",
+"wrong": [
+"1939",
+"1931",
+"1934"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Quién lideró la Marcha de la Sal en la India en 1930?",
+"answer": "Mahatma Gandhi",
+"wrong": [
+"Nelson Mandela",
+"Martin Luther King",
+"Dalái lama"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué líder sudafricano pasó 27 años en prisión?",
+"answer": "Nelson Mandela",
+"wrong": [
+"Desmond Tutu",
+"Thabo Mbeki",
+"Jacob Zuma"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿En qué año fue asesinado John F. Kennedy?",
+"answer": "1963",
+"wrong": [
+"1968",
+"1960",
+"1965"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué militar gobernó Chile como dictador de 1973 a 1990?",
+"answer": "Augusto Pinochet",
+"wrong": [
+"Salvador Allende",
+"Juan Domingo Perón",
+"Alfredo Stroessner"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué presidente chileno fue derrocado en el golpe de 1973?",
+"answer": "Salvador Allende",
+"wrong": [
+"Eduardo Frei",
+"Ricardo Lagos",
+"Augusto Pinochet"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Cuál era la capital del Imperio bizantino?",
+"answer": "Constantinopla",
+"wrong": [
+"Roma",
+"Atenas",
+"Alejandría"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué reyes conquistaron Granada en 1492?",
+"answer": "Los Reyes Católicos",
+"wrong": [
+"Felipe II",
+"Carlos V",
+"Alfonso X"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Contra qué país navegó la Armada Invencible en 1588?",
+"answer": "Inglaterra",
+"wrong": [
+"Francia",
+"Portugal",
+"Holanda"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué país lanzó el primer satélite artificial, el Sputnik?",
+"answer": "Unión Soviética",
+"wrong": [
+"Estados Unidos",
+"China",
+"Francia"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué joven francesa lideró tropas en la Guerra de los Cien Años?",
+"answer": "Juana de Arco",
+"wrong": [
+"María Antonieta",
+"Catalina de Médici",
+"Leonor de Aquitania"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué reina de Francia fue guillotinada en 1793?",
+"answer": "María Antonieta",
+"wrong": [
+"Catalina de Médici",
+"Juana de Arco",
+"Ana de Austria"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Qué presidente de Estados Unidos firmó la Proclamación de Emancipación?",
+"answer": "Abraham Lincoln",
+"wrong": [
+"George Washington",
+"Ulysses S. Grant",
+"Andrew Johnson"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "medium",
+"q": "¿Cuál era el barco más grande de Colón en su primer viaje?",
+"answer": "Santa María",
+"wrong": [
+"La Pinta",
+"La Niña",
+"San Juan"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Quién completó la primera vuelta al mundo tras morir Magallanes?",
+"answer": "Juan Sebastián Elcano",
+"wrong": [
+"Américo Vespucio",
+"Vasco da Gama",
+"Francis Drake"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué civilización usaba cuerdas con nudos llamadas quipus?",
+"answer": "Inca",
+"wrong": [
+"Maya",
+"Azteca",
+"Olmeca"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué batalla de 1824 selló la independencia de Sudamérica?",
+"answer": "Batalla de Ayacucho",
+"wrong": [
+"Batalla de Boyacá",
+"Batalla de Pichincha",
+"Batalla de Carabobo"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué batalla de 1819 liberó a la Nueva Granada?",
+"answer": "Batalla de Boyacá",
+"wrong": [
+"Batalla de Ayacucho",
+"Batalla de Junín",
+"Batalla de Maipú"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿En qué año se independizó Brasil de Portugal?",
+"answer": "1822",
+"wrong": [
+"1808",
+"1889",
+"1810"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Quién fue el primer emperador de Brasil?",
+"answer": "Pedro I",
+"wrong": [
+"Juan VI",
+"Pedro II",
+"Maximiliano"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué archiduque austriaco fue emperador de México en el siglo XIX?",
+"answer": "Maximiliano de Habsburgo",
+"wrong": [
+"Francisco José I",
+"Carlos V",
+"Fernando VII"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué presidente mexicano expropió el petróleo en 1938?",
+"answer": "Lázaro Cárdenas",
+"wrong": [
+"Benito Juárez",
+"Porfirio Díaz",
+"Plutarco Elías Calles"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué presidente mexicano es llamado Benemérito de las Américas?",
+"answer": "Benito Juárez",
+"wrong": [
+"Porfirio Díaz",
+"Lázaro Cárdenas",
+"Francisco I. Madero"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿En qué siglo vivió Julio César?",
+"answer": "Siglo I antes de Cristo",
+"wrong": [
+"Siglo III antes de Cristo",
+"Siglo I después de Cristo",
+"Siglo V antes de Cristo"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué rey reinaba en España durante la batalla de Lepanto?",
+"answer": "Felipe II",
+"wrong": [
+"Carlos I",
+"Felipe V",
+"Fernando VII"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué pueblo fundó la ciudad de Cartago?",
+"answer": "Fenicios",
+"wrong": [
+"Romanos",
+"Griegos",
+"Egipcios"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿En qué año cayó Tenochtitlan ante los españoles?",
+"answer": "1521",
+"wrong": [
+"1519",
+"1492",
+"1532"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué general venezolano ganó la batalla de Ayacucho?",
+"answer": "Antonio José de Sucre",
+"wrong": [
+"Simón Bolívar",
+"José Antonio Páez",
+"Francisco de Miranda"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿En qué año terminó la Guerra Civil española?",
+"answer": "1939",
+"wrong": [
+"1936",
+"1945",
+"1942"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué presidente paraguayo gobernó como dictador de 1954 a 1989?",
+"answer": "Alfredo Stroessner",
+"wrong": [
+"Augusto Pinochet",
+"Juan Domingo Perón",
+"Rafael Trujillo"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué guerra enfrentó a Paraguay contra Argentina, Brasil y Uruguay?",
+"answer": "Guerra de la Triple Alianza",
+"wrong": [
+"Guerra del Chaco",
+"Guerra del Pacífico",
+"Guerra de los Mil Días"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué país perdió su salida al mar en la Guerra del Pacífico?",
+"answer": "Bolivia",
+"wrong": [
+"Perú",
+"Paraguay",
+"Argentina"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿En qué año llegó Hernán Cortés a las costas de México?",
+"answer": "1519",
+"wrong": [
+"1492",
+"1532",
+"1540"
+]
+},
+{
+"cat": "Historia",
+"difficulty": "hard",
+"q": "¿Qué científica fue la primera mujer en ganar un Premio Nobel?",
+"answer": "Marie Curie",
+"wrong": [
+"Rosalind Franklin",
+"Ada Lovelace",
+"Lise Meitner"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Cuál es el planeta más grande del sistema solar?",
+"answer": "Júpiter",
+"wrong": [
+"Saturno",
+"Neptuno",
+"Tierra"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué planeta es conocido como el planeta rojo?",
+"answer": "Marte",
+"wrong": [
+"Venus",
+"Mercurio",
+"Júpiter"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Cuál es el planeta más cercano al Sol?",
+"answer": "Mercurio",
+"wrong": [
+"Venus",
+"Marte",
+"Tierra"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué gas necesitamos respirar para vivir?",
+"answer": "Oxígeno",
+"wrong": [
+"Nitrógeno",
+"Helio",
+"Hidrógeno"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Cuál es la fórmula química del agua?",
+"answer": "H2O",
+"wrong": [
+"CO2",
+"O2",
+"NaCl"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿A cuántos grados Celsius hierve el agua a nivel del mar?",
+"answer": "100",
+"wrong": [
+"90",
+"80",
+"120"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿A cuántos grados Celsius se congela el agua pura?",
+"answer": "0",
+"wrong": [
+"-10",
+"4",
+"10"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué órgano bombea la sangre por el cuerpo?",
+"answer": "Corazón",
+"wrong": [
+"Pulmón",
+"Hígado",
+"Riñón"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Cuántos planetas tiene el sistema solar?",
+"answer": "8",
+"wrong": [
+"9",
+"7",
+"10"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué gas absorben las plantas para hacer la fotosíntesis?",
+"answer": "Dióxido de carbono",
+"wrong": [
+"Oxígeno",
+"Nitrógeno",
+"Helio"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Quién formuló la ley de la gravitación universal?",
+"answer": "Isaac Newton",
+"wrong": [
+"Albert Einstein",
+"Galileo Galilei",
+"Nikola Tesla"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Quién desarrolló la teoría de la relatividad?",
+"answer": "Albert Einstein",
+"wrong": [
+"Isaac Newton",
+"Stephen Hawking",
+"Niels Bohr"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué parte de la planta absorbe el agua del suelo?",
+"answer": "Raíz",
+"wrong": [
+"Hoja",
+"Flor",
+"Tallo"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué vitamina produce la piel cuando le da el sol?",
+"answer": "Vitamina D",
+"wrong": [
+"Vitamina C",
+"Vitamina A",
+"Vitamina B12"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Cuál es el satélite natural de la Tierra?",
+"answer": "La Luna",
+"wrong": [
+"Fobos",
+"Europa",
+"Titán"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué fuerza nos mantiene pegados al suelo?",
+"answer": "Gravedad",
+"wrong": [
+"Magnetismo",
+"Fricción",
+"Electricidad"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué planeta tiene los anillos más visibles?",
+"answer": "Saturno",
+"wrong": [
+"Júpiter",
+"Urano",
+"Neptuno"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Con qué órganos respiramos?",
+"answer": "Pulmones",
+"wrong": [
+"Riñones",
+"Estómago",
+"Hígado"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué molécula guarda la información genética de las células?",
+"answer": "ADN",
+"wrong": [
+"Glucosa",
+"Colesterol",
+"Hemoglobina"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué científico propuso la evolución por selección natural?",
+"answer": "Charles Darwin",
+"wrong": [
+"Gregor Mendel",
+"Louis Pasteur",
+"Isaac Newton"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Cuántas cavidades tiene el corazón humano?",
+"answer": "4",
+"wrong": [
+"2",
+"3",
+"6"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué células de la sangre transportan el oxígeno?",
+"answer": "Glóbulos rojos",
+"wrong": [
+"Glóbulos blancos",
+"Plaquetas",
+"Neuronas"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Cuál es la temperatura normal del cuerpo humano?",
+"answer": "Unos 37 °C",
+"wrong": [
+"Unos 35 °C",
+"Unos 39 °C",
+"Unos 40 °C"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Cuánto tarda la Tierra en dar una vuelta al Sol?",
+"answer": "Unos 365 días",
+"wrong": [
+"Unos 30 días",
+"24 horas",
+"Unos 180 días"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Cuánto tarda la Tierra en girar sobre sí misma?",
+"answer": "Unas 24 horas",
+"wrong": [
+"Unas 12 horas",
+"Una semana",
+"Un mes"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué vitamina abunda en las naranjas?",
+"answer": "Vitamina C",
+"wrong": [
+"Vitamina D",
+"Vitamina K",
+"Vitamina B12"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Cómo se llama un grupo de estrellas que forma una figura?",
+"answer": "Constelación",
+"wrong": [
+"Galaxia",
+"Nebulosa",
+"Cometa"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Cómo se llama nuestra galaxia?",
+"answer": "Vía Láctea",
+"wrong": [
+"Andrómeda",
+"Sombrero",
+"Remolino"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué gas se usa para que los globos floten?",
+"answer": "Helio",
+"wrong": [
+"Oxígeno",
+"Dióxido de carbono",
+"Nitrógeno"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Quién descubrió la penicilina?",
+"answer": "Alexander Fleming",
+"wrong": [
+"Louis Pasteur",
+"Marie Curie",
+"Robert Koch"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuántos huesos tiene un ser humano adulto?",
+"answer": "206",
+"wrong": [
+"186",
+"212",
+"300"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuál es el órgano más grande del cuerpo humano?",
+"answer": "La piel",
+"wrong": [
+"El hígado",
+"El cerebro",
+"Los pulmones"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuál es la estrella más cercana a la Tierra?",
+"answer": "El Sol",
+"wrong": [
+"Próxima Centauri",
+"Sirio",
+"Estrella Polar"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué grupo sanguíneo es el donante universal?",
+"answer": "O negativo",
+"wrong": [
+"AB positivo",
+"A positivo",
+"B negativo"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué metal es líquido a temperatura ambiente?",
+"answer": "Mercurio",
+"wrong": [
+"Hierro",
+"Plomo",
+"Aluminio"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuál es el símbolo químico del oro?",
+"answer": "Au",
+"wrong": [
+"Ag",
+"Or",
+"Go"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuál es el símbolo químico del sodio?",
+"answer": "Na",
+"wrong": [
+"So",
+"Sd",
+"S"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuál es el símbolo químico del hierro?",
+"answer": "Fe",
+"wrong": [
+"Hi",
+"Ir",
+"F"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué partícula del átomo tiene carga negativa?",
+"answer": "Electrón",
+"wrong": [
+"Protón",
+"Neutrón",
+"Fotón"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuántos dientes tiene un adulto con las muelas del juicio?",
+"answer": "32",
+"wrong": [
+"28",
+"30",
+"36"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuál es el planeta más caliente del sistema solar?",
+"answer": "Venus",
+"wrong": [
+"Mercurio",
+"Marte",
+"Júpiter"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuántos cromosomas tiene una célula humana normal?",
+"answer": "46",
+"wrong": [
+"23",
+"44",
+"48"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Quién es considerado el padre de la genética?",
+"answer": "Gregor Mendel",
+"wrong": [
+"Charles Darwin",
+"Louis Pasteur",
+"James Watson"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Quién creó la vacuna contra la rabia?",
+"answer": "Louis Pasteur",
+"wrong": [
+"Edward Jenner",
+"Robert Koch",
+"Alexander Fleming"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Quién creó la primera vacuna, contra la viruela?",
+"answer": "Edward Jenner",
+"wrong": [
+"Louis Pasteur",
+"Alexander Fleming",
+"Robert Koch"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿A qué velocidad viaja la luz, aproximadamente?",
+"answer": "300 mil km por segundo",
+"wrong": [
+"30 mil km por segundo",
+"3 mil km por segundo",
+"Un millón de km por segundo"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué elemento químico tiene el número atómico 1?",
+"answer": "Hidrógeno",
+"wrong": [
+"Helio",
+"Oxígeno",
+"Carbono"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué gas es el más abundante en la atmósfera?",
+"answer": "Nitrógeno",
+"wrong": [
+"Oxígeno",
+"Dióxido de carbono",
+"Argón"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuál es el hueso más largo del cuerpo humano?",
+"answer": "Fémur",
+"wrong": [
+"Tibia",
+"Húmero",
+"Peroné"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué unidad mide la resistencia eléctrica?",
+"answer": "Ohmio",
+"wrong": [
+"Voltio",
+"Amperio",
+"Vatio"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿En qué unidad se mide la fuerza?",
+"answer": "Newton",
+"wrong": [
+"Julio",
+"Pascal",
+"Vatio"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuánto tarda la luz del Sol en llegar a la Tierra?",
+"answer": "Unos 8 minutos",
+"wrong": [
+"Unos 8 segundos",
+"Unas 8 horas",
+"Unos 80 minutos"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuál es el pH del agua pura a 25 °C?",
+"answer": "7",
+"wrong": [
+"0",
+"14",
+"5"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué científica ganó Premios Nobel de Física y de Química?",
+"answer": "Marie Curie",
+"wrong": [
+"Rosalind Franklin",
+"Ada Lovelace",
+"Lise Meitner"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuál es el elemento más abundante del universo?",
+"answer": "Hidrógeno",
+"wrong": [
+"Helio",
+"Oxígeno",
+"Carbono"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué mide la escala de Richter?",
+"answer": "Terremotos",
+"wrong": [
+"Huracanes",
+"Temperatura",
+"Dureza de minerales"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuál es el mineral más duro de la escala de Mohs?",
+"answer": "Diamante",
+"wrong": [
+"Cuarzo",
+"Topacio",
+"Corindón"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuántos litros de sangre tiene un adulto, aproximadamente?",
+"answer": "5",
+"wrong": [
+"2",
+"10",
+"15"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué órgano produce la insulina?",
+"answer": "Páncreas",
+"wrong": [
+"Hígado",
+"Riñón",
+"Estómago"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué parte del ojo le da su color?",
+"answer": "Iris",
+"wrong": [
+"Pupila",
+"Retina",
+"Córnea"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué capa de la atmósfera nos protege de los rayos ultravioleta?",
+"answer": "Capa de ozono",
+"wrong": [
+"Ionosfera",
+"Troposfera",
+"Magnetosfera"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Quién propuso el modelo heliocéntrico en el siglo XVI?",
+"answer": "Nicolás Copérnico",
+"wrong": [
+"Claudio Ptolomeo",
+"Aristóteles",
+"Isaac Newton"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué planeta es el más lejano del Sol?",
+"answer": "Neptuno",
+"wrong": [
+"Urano",
+"Saturno",
+"Júpiter"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Quién inventó el pararrayos?",
+"answer": "Benjamin Franklin",
+"wrong": [
+"Thomas Edison",
+"Nikola Tesla",
+"Alessandro Volta"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Quién patentó el teléfono en 1876?",
+"answer": "Alexander Graham Bell",
+"wrong": [
+"Thomas Edison",
+"Nikola Tesla",
+"Guglielmo Marconi"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué instrumento mide la presión atmosférica?",
+"answer": "Barómetro",
+"wrong": [
+"Termómetro",
+"Higrómetro",
+"Sismógrafo"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Qué orgánulo produce la energía de la célula?",
+"answer": "Mitocondria",
+"wrong": [
+"Ribosoma",
+"Núcleo",
+"Lisosoma"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuántos pares de costillas tiene el ser humano?",
+"answer": "12",
+"wrong": [
+"10",
+"14",
+"24"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuál es el planeta más pequeño del sistema solar?",
+"answer": "Mercurio",
+"wrong": [
+"Marte",
+"Venus",
+"Tierra"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Cuántas lunas tiene Marte?",
+"answer": "2",
+"wrong": [
+"1",
+"0",
+"4"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "medium",
+"q": "¿Por cuál de estos medios viaja más rápido el sonido?",
+"answer": "Acero",
+"wrong": [
+"Aire",
+"Agua",
+"Vacío"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Cuál es el hueso más pequeño del cuerpo humano?",
+"answer": "Estribo",
+"wrong": [
+"Martillo",
+"Yunque",
+"Falange"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Qué planeta gira casi tumbado, con su eje muy inclinado?",
+"answer": "Urano",
+"wrong": [
+"Neptuno",
+"Saturno",
+"Marte"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Cuál es la luna más grande del sistema solar?",
+"answer": "Ganímedes",
+"wrong": [
+"Titán",
+"Europa",
+"Ío"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Quién publicó la primera tabla periódica en 1869?",
+"answer": "Dmitri Mendeléyev",
+"wrong": [
+"Antoine Lavoisier",
+"John Dalton",
+"Niels Bohr"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Cuál es el símbolo químico de la plata?",
+"answer": "Ag",
+"wrong": [
+"Au",
+"Pt",
+"Pl"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Cuál es el símbolo químico del potasio?",
+"answer": "K",
+"wrong": [
+"P",
+"Po",
+"Pt"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Qué gas noble da la luz rojiza de los letreros luminosos?",
+"answer": "Neón",
+"wrong": [
+"Argón",
+"Helio",
+"Xenón"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Cuál es el número atómico del carbono?",
+"answer": "6",
+"wrong": [
+"12",
+"8",
+"4"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Qué galaxia espiral grande es la más cercana a la Vía Láctea?",
+"answer": "Andrómeda",
+"wrong": [
+"Sombrero",
+"Remolino",
+"Rueda de Carro"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿En qué parte de la célula está la mayor parte del ADN?",
+"answer": "Núcleo",
+"wrong": [
+"Membrana",
+"Ribosoma",
+"Aparato de Golgi"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Cómo se llaman las dos lunas de Marte?",
+"answer": "Fobos y Deimos",
+"wrong": [
+"Ío y Europa",
+"Titán y Rea",
+"Tritón y Nereida"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Qué científico descubrió el electrón en 1897?",
+"answer": "J. J. Thomson",
+"wrong": [
+"Ernest Rutherford",
+"Niels Bohr",
+"James Chadwick"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Qué partícula descubrió James Chadwick en 1932?",
+"answer": "Neutrón",
+"wrong": [
+"Electrón",
+"Protón",
+"Positrón"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "easy",
+"q": "¿Qué gas liberan las plantas en la fotosíntesis?",
+"answer": "Oxígeno",
+"wrong": [
+"Dióxido de carbono",
+"Metano",
+"Nitrógeno"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Cuántos huesos tiene el cuerpo de un bebé al nacer, aproximadamente?",
+"answer": "Unos 300",
+"wrong": [
+"Unos 206",
+"Unos 150",
+"Unos 400"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Qué científica fotografió el ADN llamada Fotografía 51?",
+"answer": "Rosalind Franklin",
+"wrong": [
+"Marie Curie",
+"Barbara McClintock",
+"Lise Meitner"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Qué tipo de estrella es el Sol?",
+"answer": "Enana amarilla",
+"wrong": [
+"Gigante roja",
+"Enana blanca",
+"Supergigante azul"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Cuál es el metal más abundante en la corteza terrestre?",
+"answer": "Aluminio",
+"wrong": [
+"Hierro",
+"Cobre",
+"Oro"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Cuánto tarda la luz de la Luna en llegar a la Tierra?",
+"answer": "Poco más de un segundo",
+"wrong": [
+"Unos 8 minutos",
+"Unos 30 segundos",
+"Una hora"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Qué nombre recibe el cambio directo de sólido a gas?",
+"answer": "Sublimación",
+"wrong": [
+"Evaporación",
+"Condensación",
+"Fusión"
+]
+},
+{
+"cat": "Ciencia",
+"difficulty": "hard",
+"q": "¿Qué elemento químico tiene el símbolo W?",
+"answer": "Wolframio",
+"wrong": [
+"Xenón",
+"Vanadio",
+"Itrio"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Cuál es el animal terrestre más rápido?",
+"answer": "Guepardo",
+"wrong": [
+"León",
+"Caballo",
+"Gacela"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Cuál es el animal más grande del mundo?",
+"answer": "Ballena azul",
+"wrong": [
+"Elefante africano",
+"Tiburón ballena",
+"Jirafa"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Cuántas patas tiene una araña?",
+"answer": "8",
+"wrong": [
+"6",
+"10",
+"12"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Cuántas patas tiene un insecto?",
+"answer": "6",
+"wrong": [
+"8",
+"4",
+"10"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué animal es conocido como el rey de la selva?",
+"answer": "León",
+"wrong": [
+"Tigre",
+"Elefante",
+"Gorila"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Cuál es el animal terrestre más alto?",
+"answer": "Jirafa",
+"wrong": [
+"Elefante",
+"Avestruz",
+"Camello"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué insecto produce la miel?",
+"answer": "Abeja",
+"wrong": [
+"Avispa",
+"Hormiga",
+"Mariposa"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué mamífero puede volar?",
+"answer": "Murciélago",
+"wrong": [
+"Pingüino",
+"Delfín",
+"Topo"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué ave no vuela y vive en la Antártida?",
+"answer": "Pingüino",
+"wrong": [
+"Gaviota",
+"Albatros",
+"Cóndor"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿De qué se alimenta principalmente el oso panda?",
+"answer": "Bambú",
+"wrong": [
+"Pescado",
+"Eucalipto",
+"Frutas"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿De qué se alimenta principalmente el koala?",
+"answer": "Hojas de eucalipto",
+"wrong": [
+"Bambú",
+"Insectos",
+"Frutas"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Cómo se llama la cría del caballo?",
+"answer": "Potro",
+"wrong": [
+"Ternero",
+"Cordero",
+"Cachorro"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Cómo se llama la cría de la oveja?",
+"answer": "Cordero",
+"wrong": [
+"Cabrito",
+"Ternero",
+"Potro"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué reptil es famoso por cambiar de color?",
+"answer": "Camaleón",
+"wrong": [
+"Tortuga",
+"Cocodrilo",
+"Serpiente"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué animal salta y es símbolo de Australia?",
+"answer": "Canguro",
+"wrong": [
+"Koala",
+"Emú",
+"Ornitorrinco"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué gran ave carroñera es símbolo de los Andes?",
+"answer": "Cóndor",
+"wrong": [
+"Águila",
+"Halcón",
+"Colibrí"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Cuántas jorobas tiene un dromedario?",
+"answer": "1",
+"wrong": [
+"2",
+"3",
+"0"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Cuál es el ave más grande del mundo?",
+"answer": "Avestruz",
+"wrong": [
+"Emú",
+"Cóndor",
+"Albatros"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué tipo de animal es la ballena?",
+"answer": "Mamífero",
+"wrong": [
+"Pez",
+"Reptil",
+"Anfibio"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué tipo de animal es la rana?",
+"answer": "Anfibio",
+"wrong": [
+"Reptil",
+"Mamífero",
+"Pez"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué tipo de animal es el tiburón?",
+"answer": "Pez",
+"wrong": [
+"Mamífero",
+"Reptil",
+"Anfibio"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Con qué respiran los peces?",
+"answer": "Branquias",
+"wrong": [
+"Pulmones",
+"Piel",
+"Tráqueas"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué animal africano tiene rayas blancas y negras?",
+"answer": "Cebra",
+"wrong": [
+"Jirafa",
+"Hipopótamo",
+"Rinoceronte"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué insecto nace de una oruga?",
+"answer": "Mariposa",
+"wrong": [
+"Abeja",
+"Hormiga",
+"Libélula"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Cómo se llama el cambio de oruga a mariposa?",
+"answer": "Metamorfosis",
+"wrong": [
+"Mutación",
+"Fotosíntesis",
+"Evolución"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué animal construye presas con troncos en los ríos?",
+"answer": "Castor",
+"wrong": [
+"Nutria",
+"Mapache",
+"Ardilla"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Cuántos brazos tiene un pulpo?",
+"answer": "8",
+"wrong": [
+"6",
+"10",
+"12"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Dónde vive el oso polar?",
+"answer": "Ártico",
+"wrong": [
+"Antártida",
+"Amazonía",
+"Sahara"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué pez de los ríos sudamericanos es famoso por sus dientes afilados?",
+"answer": "Piraña",
+"wrong": [
+"Trucha",
+"Salmón",
+"Carpa"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "easy",
+"q": "¿Qué ave es famosa por imitar la voz humana?",
+"answer": "Loro",
+"wrong": [
+"Paloma",
+"Gallina",
+"Pato"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuántos corazones tiene un pulpo?",
+"answer": "3",
+"wrong": [
+"1",
+"2",
+"4"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuántas jorobas tiene un camello bactriano?",
+"answer": "2",
+"wrong": [
+"1",
+"3",
+"4"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuál es el felino más grande del mundo?",
+"answer": "Tigre",
+"wrong": [
+"León",
+"Jaguar",
+"Leopardo"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuál es el felino más grande de América?",
+"answer": "Jaguar",
+"wrong": [
+"Puma",
+"Ocelote",
+"Lince"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuál es el ave más pequeña del mundo?",
+"answer": "Colibrí zunzún",
+"wrong": [
+"Gorrión",
+"Canario",
+"Golondrina"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué animal pone los huevos más grandes del mundo?",
+"answer": "Avestruz",
+"wrong": [
+"Gallina",
+"Cocodrilo",
+"Tortuga"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué mamífero pone huevos?",
+"answer": "Ornitorrinco",
+"wrong": [
+"Canguro",
+"Koala",
+"Castor"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué mamífero es famoso por ser el más lento del mundo?",
+"answer": "Perezoso",
+"wrong": [
+"Koala",
+"Oso hormiguero",
+"Armadillo"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuál es el pez más grande del mundo?",
+"answer": "Tiburón ballena",
+"wrong": [
+"Tiburón blanco",
+"Pez luna",
+"Mantarraya"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué ave puede volar hacia atrás?",
+"answer": "Colibrí",
+"wrong": [
+"Golondrina",
+"Águila",
+"Loro"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué animal tiene la sangre azul?",
+"answer": "Pulpo",
+"wrong": [
+"Tiburón",
+"Delfín",
+"Pingüino"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuál es el primate más grande del mundo?",
+"answer": "Gorila",
+"wrong": [
+"Chimpancé",
+"Orangután",
+"Bonobo"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿En cuántas cavidades se divide el estómago de una vaca?",
+"answer": "4",
+"wrong": [
+"1",
+"2",
+"6"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué animal africano es famoso por un sonido parecido a una risa?",
+"answer": "Hiena",
+"wrong": [
+"Chacal",
+"León",
+"Cebra"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué animal es el símbolo del WWF?",
+"answer": "Panda gigante",
+"wrong": [
+"Tigre",
+"Elefante",
+"Oso polar"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuántos años puede vivir una tortuga gigante de Galápagos?",
+"answer": "Más de 100 años",
+"wrong": [
+"Unos 20 años",
+"Unos 40 años",
+"Unos 10 años"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿En qué continente no hay hormigas nativas?",
+"answer": "Antártida",
+"wrong": [
+"Oceanía",
+"Europa",
+"Asia"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuántos brazos y tentáculos tiene en total un calamar?",
+"answer": "10",
+"wrong": [
+"8",
+"6",
+"12"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué animal sudamericano come termitas con su larga lengua?",
+"answer": "Oso hormiguero",
+"wrong": [
+"Armadillo",
+"Tapir",
+"Coatí"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuál es el roedor más grande del mundo?",
+"answer": "Capibara",
+"wrong": [
+"Castor",
+"Puercoespín",
+"Marmota"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿En qué gran río vive el delfín rosado?",
+"answer": "Amazonas",
+"wrong": [
+"Nilo",
+"Misisipi",
+"Danubio"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué ave es el animal más rápido en picado?",
+"answer": "Halcón peregrino",
+"wrong": [
+"Águila real",
+"Cóndor",
+"Avestruz"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuántas alas tiene una abeja?",
+"answer": "4",
+"wrong": [
+"2",
+"6",
+"8"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿De qué país es nativo el ajolote?",
+"answer": "México",
+"wrong": [
+"Perú",
+"Japón",
+"Brasil"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué país tiene al quetzal como ave nacional y moneda?",
+"answer": "Guatemala",
+"wrong": [
+"Honduras",
+"México",
+"Costa Rica"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuánto dura el embarazo de una elefanta?",
+"answer": "Unos 22 meses",
+"wrong": [
+"Unos 9 meses",
+"Unos 12 meses",
+"Unos 36 meses"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿De qué color es la piel del oso polar bajo su pelaje?",
+"answer": "Negra",
+"wrong": [
+"Blanca",
+"Rosada",
+"Amarilla"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Cuál es el lagarto más grande del mundo?",
+"answer": "Dragón de Komodo",
+"wrong": [
+"Iguana verde",
+"Monstruo de Gila",
+"Varano del Nilo"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué ave puede girar la cabeza unos 270 grados?",
+"answer": "Búho",
+"wrong": [
+"Águila",
+"Loro",
+"Paloma"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿A qué grupo de animales pertenecen las arañas?",
+"answer": "Arácnidos",
+"wrong": [
+"Insectos",
+"Crustáceos",
+"Reptiles"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué usan los murciélagos para orientarse en la oscuridad?",
+"answer": "Ecolocalización",
+"wrong": [
+"Olfato",
+"Magnetismo",
+"Visión térmica"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Por qué los flamencos son de color rosado?",
+"answer": "Por lo que comen",
+"wrong": [
+"Por el sol",
+"Por su sangre",
+"Por el agua salada"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué camélido andino salvaje es el antepasado de la alpaca?",
+"answer": "Vicuña",
+"wrong": [
+"Dromedario",
+"Bisonte",
+"Tapir"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "medium",
+"q": "¿Qué animal duerme durante el invierno, en hibernación?",
+"answer": "Oso",
+"wrong": [
+"Lobo",
+"Ciervo",
+"Zorro"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿En qué país vive el zunzuncito, el ave más pequeña del mundo?",
+"answer": "Cuba",
+"wrong": [
+"México",
+"Brasil",
+"Costa Rica"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Cuántas vértebras tiene el cuello de una jirafa?",
+"answer": "7",
+"wrong": [
+"14",
+"20",
+"3"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Cuál es la serpiente más larga del mundo?",
+"answer": "Pitón reticulada",
+"wrong": [
+"Anaconda verde",
+"Cobra real",
+"Mamba negra"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Cuál es la serpiente más pesada del mundo?",
+"answer": "Anaconda verde",
+"wrong": [
+"Pitón reticulada",
+"Cobra real",
+"Boa constrictor"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Cuál es la serpiente venenosa más larga del mundo?",
+"answer": "Cobra real",
+"wrong": [
+"Mamba negra",
+"Taipán",
+"Cascabel diamante"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Qué marsupial también vive en América?",
+"answer": "Zarigüeya",
+"wrong": [
+"Koala",
+"Canguro",
+"Wombat"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Qué mamífero puede vivir más de 200 años?",
+"answer": "Ballena de Groenlandia",
+"wrong": [
+"Elefante africano",
+"Orca",
+"Gorila"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Cuántos ojos tienen la mayoría de las arañas?",
+"answer": "8",
+"wrong": [
+"2",
+"4",
+"6"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Qué animal tiene huellas dactilares casi iguales a las humanas?",
+"answer": "Koala",
+"wrong": [
+"Perro",
+"Gato",
+"Delfín"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Cuál es el reptil más grande del mundo?",
+"answer": "Cocodrilo marino",
+"wrong": [
+"Dragón de Komodo",
+"Anaconda verde",
+"Tortuga laúd"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Qué animal tiene el cerebro más grande del mundo?",
+"answer": "Cachalote",
+"wrong": [
+"Elefante africano",
+"Ballena azul",
+"Delfín"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Qué ave pone sus huevos en nidos de otras aves?",
+"answer": "Cuco",
+"wrong": [
+"Gorrión",
+"Paloma",
+"Golondrina"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Cuántas cámaras principales tiene el corazón de un pez?",
+"answer": "2",
+"wrong": [
+"3",
+"4",
+"1"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Qué ave tiene la mayor envergadura de alas del mundo?",
+"answer": "Albatros viajero",
+"wrong": [
+"Cóndor andino",
+"Águila real",
+"Pelícano"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Qué animal es el mamífero terrestre más pesado de América?",
+"answer": "Bisonte americano",
+"wrong": [
+"Tapir",
+"Oso pardo",
+"Alce"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Cuántos dientes puede llegar a tener un tiburón a lo largo de su vida?",
+"answer": "Miles",
+"wrong": [
+"Unos 50",
+"Unos 100",
+"Unos 32"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Qué animal marino tiene el ojo más grande del mundo?",
+"answer": "Calamar colosal",
+"wrong": [
+"Ballena azul",
+"Tiburón ballena",
+"Pulpo gigante"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Qué animal australiano pone huevos y tiene púas?",
+"answer": "Equidna",
+"wrong": [
+"Puercoespín",
+"Erizo",
+"Wombat"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Cuántas patas tiene un cangrejo, contando sus pinzas?",
+"answer": "10",
+"wrong": [
+"8",
+"6",
+"12"
+]
+},
+{
+"cat": "Animales",
+"difficulty": "hard",
+"q": "¿Qué ave sudamericana grande no vuela y se parece al avestruz?",
+"answer": "Ñandú",
+"wrong": [
+"Emú",
+"Casuario",
+"Kiwi"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Quién escribió Don Quijote de la Mancha?",
+"answer": "Miguel de Cervantes",
+"wrong": [
+"Lope de Vega",
+"Federico García Lorca",
+"Gabriel García Márquez"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Quién pintó la Mona Lisa?",
+"answer": "Leonardo da Vinci",
+"wrong": [
+"Miguel Ángel",
+"Rafael",
+"Pablo Picasso"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Cuántos jugadores tiene un equipo de fútbol en el campo?",
+"answer": "11",
+"wrong": [
+"10",
+"9",
+"12"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Cuántos colores tiene el arcoíris tradicional?",
+"answer": "7",
+"wrong": [
+"5",
+"6",
+"8"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Cuántos días tiene un año bisiesto?",
+"answer": "366",
+"wrong": [
+"365",
+"364",
+"360"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Qué país ha ganado más Copas del Mundo de fútbol?",
+"answer": "Brasil",
+"wrong": [
+"Alemania",
+"Italia",
+"Argentina"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿En qué país nació el tango?",
+"answer": "Argentina",
+"wrong": [
+"España",
+"Cuba",
+"México"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿De qué país es típica la música de mariachi?",
+"answer": "México",
+"wrong": [
+"España",
+"Colombia",
+"Perú"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Qué instrumento tiene 88 teclas?",
+"answer": "Piano",
+"wrong": [
+"Guitarra",
+"Violín",
+"Acordeón"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Quién pintó el Guernica?",
+"answer": "Pablo Picasso",
+"wrong": [
+"Salvador Dalí",
+"Joan Miró",
+"Diego Velázquez"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Qué escritor colombiano escribió Cien años de soledad?",
+"answer": "Gabriel García Márquez",
+"wrong": [
+"Mario Vargas Llosa",
+"Julio Cortázar",
+"Pablo Neruda"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Quién escribió Romeo y Julieta?",
+"answer": "William Shakespeare",
+"wrong": [
+"Charles Dickens",
+"Miguel de Cervantes",
+"Oscar Wilde"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Cuántos lados tiene un hexágono?",
+"answer": "6",
+"wrong": [
+"5",
+"7",
+"8"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Cuánto es 7 por 8?",
+"answer": "56",
+"wrong": [
+"54",
+"48",
+"64"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Cuántos jugadores tiene un equipo de baloncesto en la cancha?",
+"answer": "5",
+"wrong": [
+"6",
+"7",
+"4"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Cada cuántos años se celebran los Juegos Olímpicos de verano?",
+"answer": "4",
+"wrong": [
+"2",
+"3",
+"5"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿En qué deporte brilló Rafael Nadal?",
+"answer": "Tenis",
+"wrong": [
+"Golf",
+"Pádel",
+"Fútbol"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿De qué país es Lionel Messi?",
+"answer": "Argentina",
+"wrong": [
+"España",
+"Uruguay",
+"Brasil"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Qué futbolista marcó el gol de \"la mano de Dios\"?",
+"answer": "Diego Maradona",
+"wrong": [
+"Lionel Messi",
+"Mario Kempes",
+"Gabriel Batistuta"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Qué letra tiene el español que no tiene el inglés?",
+"answer": "Ñ",
+"wrong": [
+"W",
+"K",
+"Q"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Cuál es la moneda de España?",
+"answer": "Euro",
+"wrong": [
+"Peseta",
+"Dólar",
+"Libra"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Cuál es la moneda de Japón?",
+"answer": "Yen",
+"wrong": [
+"Yuan",
+"Won",
+"Rupia"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Qué bebida mexicana se hace con agave azul?",
+"answer": "Tequila",
+"wrong": [
+"Pisco",
+"Ron",
+"Cachaza"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Cuál es el ingrediente principal del guacamole?",
+"answer": "Aguacate",
+"wrong": [
+"Tomate",
+"Pepino",
+"Lechuga"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Qué pintor español es famoso por sus relojes derretidos?",
+"answer": "Salvador Dalí",
+"wrong": [
+"Pablo Picasso",
+"Joan Miró",
+"Francisco de Goya"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿En qué ciudad está el Museo del Prado?",
+"answer": "Madrid",
+"wrong": [
+"Barcelona",
+"Sevilla",
+"Bilbao"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Cuántas cuerdas tiene una guitarra clásica?",
+"answer": "6",
+"wrong": [
+"4",
+"5",
+"12"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Qué juego de mesa tiene reyes, alfiles y peones?",
+"answer": "Ajedrez",
+"wrong": [
+"Damas",
+"Parchís",
+"Dominó"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Qué fiesta mexicana honra a los difuntos el 1 y 2 de noviembre?",
+"answer": "Día de Muertos",
+"wrong": [
+"Cinco de Mayo",
+"Las Posadas",
+"La Guelaguetza"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Quién escribió la saga de Harry Potter?",
+"answer": "J. K. Rowling",
+"wrong": [
+"J. R. R. Tolkien",
+"Roald Dahl",
+"C. S. Lewis"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Qué princesa de Disney pierde un zapato de cristal?",
+"answer": "Cenicienta",
+"wrong": [
+"Blancanieves",
+"Aurora",
+"Bella"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Qué superhéroe es en realidad Bruce Wayne?",
+"answer": "Batman",
+"wrong": [
+"Superman",
+"Spider-Man",
+"Iron Man"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "easy",
+"q": "¿Qué atleta jamaicano es el hombre más rápido de la historia?",
+"answer": "Usain Bolt",
+"wrong": [
+"Carl Lewis",
+"Yohan Blake",
+"Asafa Powell"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Quién pintó Las Meninas?",
+"answer": "Diego Velázquez",
+"wrong": [
+"Francisco de Goya",
+"El Greco",
+"Pablo Picasso"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué pintora mexicana es famosa por sus autorretratos?",
+"answer": "Frida Kahlo",
+"wrong": [
+"Remedios Varo",
+"Leonora Carrington",
+"Tina Modotti"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Con qué muralista estuvo casada Frida Kahlo?",
+"answer": "Diego Rivera",
+"wrong": [
+"David Alfaro Siqueiros",
+"José Clemente Orozco",
+"Rufino Tamayo"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué escritor peruano ganó el Nobel de Literatura en 2010?",
+"answer": "Mario Vargas Llosa",
+"wrong": [
+"Gabriel García Márquez",
+"Octavio Paz",
+"Pablo Neruda"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿En qué año ganó Argentina su tercer Mundial de fútbol?",
+"answer": "2022",
+"wrong": [
+"2018",
+"2014",
+"1986"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué país ganó el Mundial de fútbol de 2010?",
+"answer": "España",
+"wrong": [
+"Países Bajos",
+"Alemania",
+"Brasil"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué país organizó el primer Mundial de fútbol, en 1930?",
+"answer": "Uruguay",
+"wrong": [
+"Brasil",
+"Italia",
+"Argentina"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué club ha ganado más veces la Liga de Campeones?",
+"answer": "Real Madrid",
+"wrong": [
+"AC Milan",
+"Bayern de Múnich",
+"Liverpool"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Cuál es el idioma con más hablantes nativos del mundo?",
+"answer": "Chino mandarín",
+"wrong": [
+"Inglés",
+"Español",
+"Hindi"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Cuántas letras tiene el abecedario español según la RAE?",
+"answer": "27",
+"wrong": [
+"26",
+"28",
+"29"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿De qué región española es originaria la paella?",
+"answer": "Valencia",
+"wrong": [
+"Andalucía",
+"Galicia",
+"Cataluña"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Cuál es la moneda de Perú?",
+"answer": "Sol",
+"wrong": [
+"Peso",
+"Bolívar",
+"Real"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Cuál es la moneda de Brasil?",
+"answer": "Real",
+"wrong": [
+"Peso",
+"Cruzeiro",
+"Sol"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Cuál es la moneda de Venezuela?",
+"answer": "Bolívar",
+"wrong": [
+"Sol",
+"Peso",
+"Colón"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué sopa fría española se hace con tomate?",
+"answer": "Gazpacho",
+"wrong": [
+"Fabada",
+"Cocido",
+"Caldo gallego"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué plato colombiano lleva frijoles, arroz, chicharrón y huevo?",
+"answer": "Bandeja paisa",
+"wrong": [
+"Ajiaco",
+"Sancocho",
+"Arepa"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿En qué ciudad española está el Museo Guggenheim?",
+"answer": "Bilbao",
+"wrong": [
+"Madrid",
+"Barcelona",
+"Valencia"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Quién compuso la Novena Sinfonía con el Himno de la Alegría?",
+"answer": "Ludwig van Beethoven",
+"wrong": [
+"Wolfgang Amadeus Mozart",
+"Johann Sebastian Bach",
+"Antonio Vivaldi"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Quién compuso Las cuatro estaciones?",
+"answer": "Antonio Vivaldi",
+"wrong": [
+"Ludwig van Beethoven",
+"Johann Sebastian Bach",
+"Frédéric Chopin"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Cuántas casillas tiene un tablero de ajedrez?",
+"answer": "64",
+"wrong": [
+"36",
+"81",
+"100"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Con cuántas piezas empieza cada jugador una partida de ajedrez?",
+"answer": "16",
+"wrong": [
+"12",
+"18",
+"20"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿En qué ciudad española se celebran los Sanfermines?",
+"answer": "Pamplona",
+"wrong": [
+"Sevilla",
+"Valencia",
+"Bilbao"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿En qué ciudad española se celebran las Fallas?",
+"answer": "Valencia",
+"wrong": [
+"Pamplona",
+"Sevilla",
+"Málaga"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué escritor creó al detective Sherlock Holmes?",
+"answer": "Arthur Conan Doyle",
+"wrong": [
+"Agatha Christie",
+"Edgar Allan Poe",
+"Charles Dickens"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué número representa la L en números romanos?",
+"answer": "50",
+"wrong": [
+"100",
+"500",
+"10"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué año se escribe MMXX en números romanos?",
+"answer": "2020",
+"wrong": [
+"2002",
+"1020",
+"2200"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Cuántas horas tiene una semana?",
+"answer": "168",
+"wrong": [
+"144",
+"172",
+"120"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Quién fundó Microsoft junto a Paul Allen?",
+"answer": "Bill Gates",
+"wrong": [
+"Steve Jobs",
+"Mark Zuckerberg",
+"Larry Page"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Quién fundó Apple junto a Steve Wozniak y Ronald Wayne?",
+"answer": "Steve Jobs",
+"wrong": [
+"Bill Gates",
+"Elon Musk",
+"Jeff Bezos"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué arquitecto diseñó la Sagrada Familia de Barcelona?",
+"answer": "Antoni Gaudí",
+"wrong": [
+"Santiago Calatrava",
+"Rafael Moneo",
+"Le Corbusier"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Cuántos jugadores tiene un equipo de voleibol en la cancha?",
+"answer": "6",
+"wrong": [
+"5",
+"7",
+"9"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué tenista ganó Wimbledon 8 veces, un récord masculino?",
+"answer": "Roger Federer",
+"wrong": [
+"Novak Djokovic",
+"Pete Sampras",
+"Björn Borg"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Cuántas notas musicales tiene la escala básica do, re, mi?",
+"answer": "7",
+"wrong": [
+"5",
+"8",
+"12"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "medium",
+"q": "¿Qué escritor argentino escribió El Aleph?",
+"answer": "Jorge Luis Borges",
+"wrong": [
+"Julio Cortázar",
+"Ernesto Sabato",
+"Adolfo Bioy Casares"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Qué poeta chileno ganó el Nobel de Literatura en 1971?",
+"answer": "Pablo Neruda",
+"wrong": [
+"Gabriela Mistral",
+"Vicente Huidobro",
+"Nicanor Parra"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Quién fue la primera persona latinoamericana en ganar el Nobel de Literatura?",
+"answer": "Gabriela Mistral",
+"wrong": [
+"Pablo Neruda",
+"Octavio Paz",
+"Jorge Luis Borges"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Qué escritor mexicano ganó el Nobel de Literatura en 1990?",
+"answer": "Octavio Paz",
+"wrong": [
+"Carlos Fuentes",
+"Juan Rulfo",
+"Elena Poniatowska"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Quién escribió la novela Pedro Páramo?",
+"answer": "Juan Rulfo",
+"wrong": [
+"Octavio Paz",
+"Carlos Fuentes",
+"Juan José Arreola"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Quién escribió la novela Rayuela?",
+"answer": "Julio Cortázar",
+"wrong": [
+"Jorge Luis Borges",
+"Ernesto Sabato",
+"Mario Benedetti"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Quién escribió La casa de Bernarda Alba?",
+"answer": "Federico García Lorca",
+"wrong": [
+"Antonio Machado",
+"Miguel de Unamuno",
+"Ramón del Valle-Inclán"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Cuántos Roland Garros ganó Rafael Nadal?",
+"answer": "14",
+"wrong": [
+"12",
+"10",
+"9"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Cuál es la moneda de Costa Rica?",
+"answer": "Colón",
+"wrong": [
+"Quetzal",
+"Lempira",
+"Córdoba"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Cuál es la moneda de Honduras?",
+"answer": "Lempira",
+"wrong": [
+"Colón",
+"Quetzal",
+"Balboa"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿De qué color son en realidad las cajas negras de los aviones?",
+"answer": "Naranja",
+"wrong": [
+"Negro",
+"Rojo",
+"Amarillo"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Cuál es el récord mundial de 100 metros de Usain Bolt?",
+"answer": "9,58 segundos",
+"wrong": [
+"9,69 segundos",
+"9,72 segundos",
+"9,63 segundos"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Qué pintor griego de nacimiento pintó El entierro del conde de Orgaz?",
+"answer": "El Greco",
+"wrong": [
+"Diego Velázquez",
+"Francisco de Goya",
+"Bartolomé Murillo"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Quién pintó La persistencia de la memoria?",
+"answer": "Salvador Dalí",
+"wrong": [
+"René Magritte",
+"Joan Miró",
+"Max Ernst"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Cuántos jugadores tiene un equipo de rugby union en el campo?",
+"answer": "15",
+"wrong": [
+"11",
+"13",
+"12"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Qué escritor uruguayo escribió Las venas abiertas de América Latina?",
+"answer": "Eduardo Galeano",
+"wrong": [
+"Mario Benedetti",
+"Juan Carlos Onetti",
+"Horacio Quiroga"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Qué cantante cubana es conocida como la Reina de la Salsa?",
+"answer": "Celia Cruz",
+"wrong": [
+"Gloria Estefan",
+"La Lupe",
+"Omara Portuondo"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Qué poeta nicaragüense publicó el libro Azul en 1888?",
+"answer": "Rubén Darío",
+"wrong": [
+"José Martí",
+"Amado Nervo",
+"Leopoldo Lugones"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Qué baile tradicional es el baile nacional de Chile?",
+"answer": "La cueca",
+"wrong": [
+"La cumbia",
+"El joropo",
+"La marinera"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Qué género colombiano se toca con acordeón, caja y guacharaca?",
+"answer": "Vallenato",
+"wrong": [
+"Merengue",
+"Bachata",
+"Tango"
+]
+},
+{
+"cat": "Cultura general",
+"difficulty": "hard",
+"q": "¿Qué ritmo musical nació en República Dominicana?",
+"answer": "Merengue",
+"wrong": [
+"Cumbia",
+"Tango",
+"Cueca"
+]
+}
+]

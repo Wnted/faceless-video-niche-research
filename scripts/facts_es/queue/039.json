@@ -1,0 +1,29 @@
+{
+ "id": "039",
+ "topic": "espacio",
+ "title": "El volcán más alto del sistema solar está en Marte",
+ "hook": "En Marte hay un volcán de 20 kilómetros.",
+ "hook_text": "UN VOLCÁN DE 20 KM EN MARTE",
+ "lines": [
+  {
+   "text": "Se llama Monte Olimpo y mide más del doble que el Everest.",
+   "visual": "mars planet",
+   "visual2": "mount everest"
+  },
+  {
+   "text": "Su base es tan ancha que ocuparía casi toda Ecuador.",
+   "visual": "volcano aerial",
+   "visual2": "map"
+  },
+  {
+   "text": "Si estuvieras en su borde, no podrías ver la cima, porque la curva del planeta la escondería.",
+   "visual": "mars surface",
+   "visual2": "red desert"
+  },
+  {
+   "text": "Creció tanto porque Marte no tiene placas que se muevan, así que la lava salió en el mismo punto durante millones de años.",
+   "visual": "lava flow",
+   "visual2": "volcano eruption"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "017",
+ "topic": "भारत",
+ "title": "शतरंज भारत में पैदा हुआ",
+ "hook": "शतरंज का खेल भारत में पैदा हुआ था।",
+ "hook_text": "शतरंज भारत से आया",
+ "lines": [
+  {
+   "text": "करीब छठी सदी में इसे चतुरंग कहा जाता था, यानी सेना के चार अंग।",
+   "visual": "chess board",
+   "visual2": "chess pieces"
+  },
+  {
+   "text": "पैदल, घोड़े, हाथी और रथ, यही आज के प्यादे, घोड़े, ऊँट और हाथी बने।",
+   "visual": "chess pieces closeup",
+   "visual2": "chess game"
+  },
+  {
+   "text": "भारत से यह खेल फ़ारस गया, जहाँ इसे शतरंज नाम मिला।",
+   "visual": "ancient persia",
+   "visual2": "old palace"
+  },
+  {
+   "text": "फिर यह यूरोप पहुँचा और धीरे धीरे पूरी दुनिया का खेल बन गया।",
+   "visual": "chess tournament",
+   "visual2": "playing chess"
+  }
+ ]
+}

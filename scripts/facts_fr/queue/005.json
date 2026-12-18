@@ -1,0 +1,30 @@
+{
+ "id": "005",
+ "topic": "espace",
+ "title": "Le Soleil pèse presque tout le système solaire",
+ "hook": "Le Soleil, c'est presque tout le système solaire.",
+ "hook_text": "99,8 % DU SYSTÈME SOLAIRE",
+ "lines": [
+  {
+   "text": "Il contient environ 99,8 % de toute la masse du système solaire.",
+   "visual": "sun surface",
+   "visual2": "sun flare"
+  },
+  {
+   "text": "Les huit planètes, les lunes, les astéroïdes et les comètes se partagent les 0,2 % restants.",
+   "visual": "solar system",
+   "visual2": "planets space"
+  },
+  {
+   "text": "Et la plus grande partie de ce reste, c'est Jupiter.",
+   "visual": "jupiter planet",
+   "visual2": "gas giant"
+  },
+  {
+   "text": "On pourrait faire entrer environ un million de Terres à l'intérieur du Soleil.",
+   "visual": "earth from space",
+   "visual2": "sun space"
+  }
+ ],
+ "source": "https://science.nasa.gov/sun/facts/"
+}

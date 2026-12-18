@@ -1,0 +1,29 @@
+{
+ "id": "028",
+ "topic": "océano",
+ "title": "La lengua de la ballena azul pesa como un elefante",
+ "hook": "Su lengua pesa como un elefante.",
+ "hook_text": "SU LENGUA PESA COMO UN ELEFANTE",
+ "lines": [
+  {
+   "text": "La ballena azul es el animal más grande que ha existido, más que cualquier dinosaurio.",
+   "visual": "blue whale",
+   "visual2": "whale underwater"
+  },
+  {
+   "text": "Su lengua puede pesar varias toneladas, tanto como un elefante adulto.",
+   "visual": "elephant",
+   "visual2": "whale mouth"
+  },
+  {
+   "text": "Y su corazón pesa unos 600 kilos, más o menos lo que un auto pequeño.",
+   "visual": "small car",
+   "visual2": "whale tail ocean"
+  },
+  {
+   "text": "Aun así, se alimenta casi solo de kril, unos crustáceos diminutos.",
+   "visual": "krill",
+   "visual2": "whale feeding"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "029",
+ "topic": "objetos",
+ "title": "Pra que serve o furo na tampa da caneta",
+ "hook": "Esse furo na tampa da caneta pode salvar uma vida.",
+ "hook_text": "O FURO DA TAMPA SALVA VIDAS",
+ "lines": [
+  {
+   "text": "Ele existe pra deixar o ar passar caso alguém engula a tampa sem querer.",
+   "visual": "pen cap",
+   "visual2": "ballpoint pen"
+  },
+  {
+   "text": "Muita gente morde a tampa, principalmente criança, e às vezes ela vai parar na garganta.",
+   "visual": "child writing",
+   "visual2": "student pen"
+  },
+  {
+   "text": "Com o furo, a pessoa consegue continuar respirando enquanto recebe ajuda.",
+   "visual": "breathing",
+   "visual2": "doctor"
+  },
+  {
+   "text": "E o furinho no corpo da caneta serve pra equilibrar a pressão e a tinta sair direito.",
+   "visual": "writing pen paper",
+   "visual2": "pen ink"
+  }
+ ]
+}

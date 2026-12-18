@@ -1,0 +1,29 @@
+{
+ "id": "086",
+ "topic": "geografía",
+ "title": "El desierto más grande del mundo es de hielo",
+ "hook": "El desierto más grande es la Antártida.",
+ "hook_text": "EL DESIERTO MÁS GRANDE ES DE HIELO",
+ "lines": [
+  {
+   "text": "Un desierto no se define por la arena ni por el calor, sino por la poca lluvia o nieve que recibe.",
+   "visual": "antarctica",
+   "visual2": "ice landscape"
+  },
+  {
+   "text": "En el interior de la Antártida caen menos de cinco centímetros al año.",
+   "visual": "antarctica snow",
+   "visual2": "ice desert"
+  },
+  {
+   "text": "Con unos catorce millones de kilómetros cuadrados, es más grande que el Sahara.",
+   "visual": "sahara desert",
+   "visual2": "sand dunes"
+  },
+  {
+   "text": "El Sahara es el desierto cálido más grande. La Antártida es el más grande de todos.",
+   "visual": "penguins antarctica",
+   "visual2": "glacier"
+  }
+ ]
+}

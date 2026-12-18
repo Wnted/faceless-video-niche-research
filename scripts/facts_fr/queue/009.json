@@ -1,0 +1,30 @@
+{
+ "id": "009",
+ "topic": "histoire",
+ "title": "Napoléon n'était pas petit",
+ "hook": "Napoléon n'était pas petit.",
+ "hook_text": "NAPOLÉON N'ÉTAIT PAS PETIT",
+ "lines": [
+  {
+   "text": "Il mesurait environ un mètre soixante-neuf, un peu plus que la moyenne des Français de son époque.",
+   "visual": "napoleon statue",
+   "visual2": "old painting"
+  },
+  {
+   "text": "La légende vient d'une erreur d'unité. On notait sa taille à 5 pieds 2 pouces, en pouces français.",
+   "visual": "old ruler measuring",
+   "visual2": "vintage documents"
+  },
+  {
+   "text": "Mais les Anglais l'ont lue en pouces anglais, plus courts. Ça donnait à peine un mètre cinquante-sept.",
+   "visual": "london vintage",
+   "visual2": "british flag"
+  },
+  {
+   "text": "Les caricaturistes britanniques ont fait le reste en le dessinant tout petit.",
+   "visual": "caricature drawing",
+   "visual2": "pencil sketch"
+  }
+ ],
+ "source": "https://www.britannica.com/biography/Napoleon-I"
+}

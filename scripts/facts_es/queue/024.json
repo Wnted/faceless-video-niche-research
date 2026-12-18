@@ -1,0 +1,29 @@
+{
+ "id": "024",
+ "topic": "cuerpo humano",
+ "title": "Tu esmalte dental no se regenera nunca",
+ "hook": "Lo más duro de tu cuerpo no se repara.",
+ "hook_text": "LO MÁS DURO DE TU CUERPO",
+ "lines": [
+  {
+   "text": "El esmalte de tus dientes es el tejido más duro del cuerpo humano, más que el hueso.",
+   "visual": "teeth closeup",
+   "visual2": "white smile"
+  },
+  {
+   "text": "Pero no tiene células vivas, así que no puede repararse solo.",
+   "visual": "dentist examination",
+   "visual2": "tooth model"
+  },
+  {
+   "text": "Un hueso roto se suelda. El esmalte que pierdes por caries o ácidos se pierde para siempre.",
+   "visual": "broken bone xray",
+   "visual2": "soda drink"
+  },
+  {
+   "text": "Por eso el dentista no puede hacerlo crecer. Solo puede rellenar el hueco con otro material.",
+   "visual": "dentist tools",
+   "visual2": "dental filling"
+  }
+ ]
+}

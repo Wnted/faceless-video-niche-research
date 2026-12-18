@@ -1,0 +1,29 @@
+{
+ "id": "023",
+ "topic": "cuerpo humano",
+ "title": "Eres más alto por la mañana",
+ "hook": "Ahora mismo eres más bajo que esta mañana.",
+ "hook_text": "ERES MÁS BAJO QUE EN LA MAÑANA",
+ "lines": [
+  {
+   "text": "Entre tus vértebras hay discos blandos llenos de agua.",
+   "visual": "spine model",
+   "visual2": "x-ray spine"
+  },
+  {
+   "text": "Durante el día, el peso de tu cuerpo los aplasta y pierden un poco de líquido.",
+   "visual": "person walking street",
+   "visual2": "office worker sitting"
+  },
+  {
+   "text": "Por eso al final del día mides alrededor de un centímetro menos.",
+   "visual": "height measuring wall",
+   "visual2": "measuring tape"
+  },
+  {
+   "text": "Mientras duermes acostado, los discos se vuelven a hidratar. Y despiertas otra vez con tu altura completa.",
+   "visual": "person sleeping bed",
+   "visual2": "morning stretch"
+  }
+ ]
+}

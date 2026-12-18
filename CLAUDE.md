@@ -1,6 +1,6 @@
 # Faceless video system â€” instructions for Claude
 
-Latest handoff: Wnted/second-brain: Claude Handoffs/2026-12-17-1856-faceless-video-usage-pacer.md (read it first).
+Latest handoff: Wnted/second-brain: Claude Handoffs/2026-12-17-1917-faceless-video-final.md (read it first).
 
 - Everything heavy runs in GitHub Actions (no Claude tokens). Keep Claude usage low; prefer Python + workflows.
 - Never ask Jacob to paste secrets in chat; give step-by-step instructions with direct links.

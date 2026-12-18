@@ -1,0 +1,29 @@
+{
+ "id": "063",
+ "topic": "espacio",
+ "title": "La Luna se aleja de nosotros cada año",
+ "hook": "La Luna se aleja de nosotros.",
+ "hook_text": "LA LUNA SE ESTÁ ALEJANDO",
+ "lines": [
+  {
+   "text": "Cada año se separa casi cuatro centímetros, más o menos lo que crecen tus uñas.",
+   "visual": "moon night sky",
+   "visual2": "full moon closeup"
+  },
+  {
+   "text": "Lo sabemos porque los astronautas del Apolo dejaron espejos en su superficie.",
+   "visual": "apollo moon landing",
+   "visual2": "astronaut on moon"
+  },
+  {
+   "text": "Desde la Tierra se disparan láseres a esos espejos y se mide cuánto tarda la luz en volver.",
+   "visual": "laser beam night sky",
+   "visual2": "observatory telescope"
+  },
+  {
+   "text": "La causa son las mareas: frenan el giro de la Tierra y empujan a la Luna hacia afuera.",
+   "visual": "ocean tide waves",
+   "visual2": "earth from space"
+  }
+ ]
+}

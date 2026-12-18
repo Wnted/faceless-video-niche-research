@@ -1,0 +1,211 @@
+"""Shorts -> long-form money funnel. Shorts pay ~$0.05 per 1k views; long-form mid-rolls and Amazon links pay far more.
+
+1. After every long-form upload: store its id per channel in state/funnel.json and post a top comment with the
+   chapter list + Amazon affiliate links (commentThreads.insert, 50 units).
+   PINNING IS NOT IN THE YOUTUBE DATA API: pin the comment by hand in YouTube Studio (or the app) if wanted.
+2. Every new Short gets "Full video: https://youtu.be/<id>" as its first description line (no API cost).
+   The Shorts "related video" link is not in the API either, so it is skipped.
+3. Weekly (funnel-refresh.yml): rewrite the descriptions of the last 20 Shorts of a channel so they point at the
+   newest long-form (videos.update, 50 units each, max 20 per run = 1000 of the 10k daily units per project).
+
+Comments and description edits need the youtube.force-ssl scope. Tokens made before 2026-12-17 only have
+youtube.upload, so those calls fail quietly ("insufficient scope") until the channel is re-connected with youtube-auth.
+Usage: python src/funnel.py refresh --channel facts [--max 20]   |   python src/funnel.py selftest
+"""
+import argparse, datetime as dt, json, os, re, sys
+from pathlib import Path
+from urllib.parse import quote_plus
+
+ROOT = Path(__file__).resolve().parent.parent
+STATE = ROOT / "state" / "funnel.json"
+VDIR = ROOT / "state"
+TAG = os.environ.get("AMAZON_TAG", "bigbrainqui04-20")
+LINE = {"en": "Full video: ", "es": "Video completo: ", "pt": "Vídeo completo: ", "hi": "पूरा वीडियो: "}
+LINE_RE = re.compile(r"^(Full video|Video completo|Vídeo completo|पूरा वीडियो): https://youtu\.be/\S+\n*", re.M)
+CHAPTER_RE = re.compile(r"^\d{1,2}:\d{2}(:\d{2})? .+$", re.M)
+PRODUCTS = {  # Amazon search terms per long-form category; topic words from the video are added in front
+    "Trivia": ["trivia board game", "brain teaser puzzle book", "family quiz card game"],
+    "Facts": ["fun facts book", "did you know book for adults", "science encyclopedia"],
+}
+
+
+def channel():
+    """Token channel the video goes to: facts_long uploads with YT_TOKEN_CHANNEL=facts, quiz_long -> quiz."""
+    ch = os.environ.get("YT_TOKEN_CHANNEL") or os.environ.get("CHANNEL", "quiz")
+    return ch[:-5] if ch.endswith("_long") else ch
+
+
+def is_long(meta):
+    return os.environ.get("CHANNEL", "").endswith("_long") or meta.get("duration", 0) >= 180
+
+
+def load():
+    return json.loads(STATE.read_text()) if STATE.exists() else {}
+
+
+def save(st):
+    STATE.parent.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False))
+
+
+def line_for(vid, lang=None):
+    return LINE.get((lang or os.environ.get("YT_LANG", "en"))[:2], LINE["en"]) + "https://youtu.be/" + vid
+
+
+def with_line(desc, vid, lang=None):
+    """Description with exactly one funnel line, at the top (the only part shown before 'more')."""
+    return line_for(vid, lang) + "\n\n" + LINE_RE.sub("", desc).lstrip("\n")
+
+
+def short_desc(meta):
+    """Hook for upload_youtube.py before a Short is uploaded."""
+    if is_long(meta):
+        return meta["description"]
+    cur = load().get(channel())
+    return with_line(meta["description"], cur["id"], cur.get("lang")) if cur else meta["description"]
+
+
+def amazon(meta):
+    words = [r for r in meta.get("rounds", [])[1:3]] + \
+            [t[:-6] for t in meta.get("tags", []) if t.endswith(" facts") and t not in ("fun facts", "random facts")][:2]
+    terms = [f"{w} book" for w in words] + PRODUCTS.get(meta.get("category"), PRODUCTS["Facts"])
+    seen, out = set(), []
+    for t in terms:
+        if t.lower() not in seen:
+            seen.add(t.lower()); out.append(f"{t.title()}: https://www.amazon.com/s?k={quote_plus(t)}&tag={TAG}")
+    return out[:4]
+
+
+def comment_text(meta):
+    ch = [m.group(0) for m in CHAPTER_RE.finditer(meta.get("description", ""))]
+    parts = []
+    if ch:
+        parts.append("Chapters\n" + "\n".join(ch))
+    if meta.get("category") == "Trivia":
+        parts.append("What was your score? Reply with it!")
+    parts.append("Things we like for game night and curious minds:\n" + "\n".join(amazon(meta)))
+    parts.append("As an Amazon Associate I earn from qualifying purchases.")
+    return "\n\n".join(parts)[:9500]
+
+
+def client():
+    """YouTube client with ALL scopes the token has (scopes=None), so an upload-only token still uploads."""
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    sys.path.insert(0, str(Path(__file__).parent))
+    import yt_auth
+    sec = os.environ["YT_CLIENT_SECRET"]
+    tok = yt_auth.load(channel(), sec) or os.environ.get("YT_REFRESH_TOKEN")  # newer .enc first: it may have more scopes
+    creds = Credentials(None, refresh_token=tok, client_id=os.environ["YT_CLIENT_ID"], client_secret=sec,
+                        token_uri="https://oauth2.googleapis.com/token")
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def post_comment(yt, vid, text):
+    try:
+        yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": vid, "topLevelComment": {
+            "snippet": {"textOriginal": text}}}}).execute()
+        print("funnel: top comment posted (pin it by hand in YouTube Studio; pinning is not in the API)")
+        return True
+    except Exception as e:
+        print("funnel: comment not posted:", str(e)[:200])
+        return False
+
+
+def after_upload(vid, meta, yt=None):
+    """Hook for upload_youtube.py after any upload. Never raises."""
+    if not is_long(meta):
+        return
+    try:
+        st = load()
+        st[channel()] = {"id": vid, "title": meta.get("title", ""), "lang": os.environ.get("YT_LANG", "en"),
+                         "at": dt.datetime.now(dt.timezone.utc).isoformat(), "comment": comment_text(meta), "commented": False}
+        save(st)
+        st[channel()]["commented"] = post_comment(yt or client(), vid, st[channel()]["comment"])
+        save(st)
+    except Exception as e:
+        print("funnel: skipped:", str(e)[:200])
+
+
+def videos_file(ch):
+    return VDIR / ("videos.json" if ch == "quiz" else f"videos_{ch}.json")
+
+
+def refresh(ch, max_updates=20, yt=None):
+    """Point the last `max_updates` Shorts of a channel at its newest long-form. Returns number updated."""
+    cur = load().get(ch)
+    if not cur:
+        print(f"funnel: no long-form yet for {ch}; nothing to do"); return 0
+    yt = yt or client()
+    if not cur.get("commented"):  # retry a comment that failed at upload time (e.g. before re-auth)
+        st = load(); st[ch]["commented"] = post_comment(yt, cur["id"], cur.get("comment", "")); save(st)
+    vf = videos_file(ch)
+    ids = [v["id"] for v in (json.loads(vf.read_text()) if vf.exists() else []) if v["id"] != cur["id"]][-max_updates:]
+    done = 0
+    for i in range(0, len(ids), 50):
+        for it in yt.videos().list(part="snippet", id=",".join(ids[i:i + 50])).execute().get("items", []):
+            sn = it["snippet"]
+            new = with_line(sn.get("description", ""), cur["id"], cur.get("lang"))
+            if new == sn.get("description", ""):
+                continue
+            body = {"id": it["id"], "snippet": {k: sn[k] for k in ("title", "categoryId", "tags", "defaultLanguage",
+                                                                    "defaultAudioLanguage") if k in sn}}
+            body["snippet"]["description"] = new[:5000]
+            try:
+                yt.videos().update(part="snippet", body=body).execute(); done += 1
+            except Exception as e:
+                print(f"funnel: {it['id']} not updated:", str(e)[:200])
+                if "insufficient" in str(e).lower() or "forbidden" in str(e).lower():
+                    break
+    print(f"funnel: {done} Shorts on {ch} now point to https://youtu.be/{cur['id']}")
+    return done
+
+
+def selftest():
+    import tempfile
+    global STATE, VDIR
+    VDIR = Path(tempfile.mkdtemp()); STATE = VDIR / "funnel.json"
+
+    class Req:
+        def __init__(s, f): s.f = f
+        def execute(s): return s.f()
+
+    class Fake:
+        def __init__(s): s.comments, s.updates, s.store = [], [], {}
+        def commentThreads(s): return s
+        def videos(s): return s
+        def insert(s, part, body): return Req(lambda: s.comments.append(body))
+        def list(s, part, id): return Req(lambda: {"items": [{"id": i, "snippet": {"title": "t", "categoryId": "27",
+                                         "description": s.store.get(i, "Old Short desc #shorts")}} for i in id.split(",")]})
+        def update(s, part, body): return Req(lambda: (s.updates.append(body), s.store.__setitem__(body["id"], body["snippet"]["description"])))
+
+    os.environ.update(CHANNEL="quiz_long", YT_LANG="en"); os.environ.pop("YT_TOKEN_CHANNEL", None)
+    meta = {"title": "50 Trivia Questions", "category": "Trivia", "duration": 600, "rounds": ["Mixed", "History", "Science"],
+            "description": "Intro text\n\n0:00 Intro + Round 1\n1:23 Round 2: History\n12:05 Round 3: Science\n\n#quiz"}
+    fake = Fake()
+    after_upload("LONG1", meta, fake)
+    st = load()
+    assert st["quiz"]["id"] == "LONG1" and st["quiz"]["commented"], st
+    txt = fake.comments[0]["snippet"]["topLevelComment"]["snippet"]["textOriginal"]
+    assert "1:23 Round 2: History" in txt and "tag=bigbrainqui04-20" in txt and "History Book" in txt, txt
+    os.environ["CHANNEL"] = "quiz"
+    d = short_desc({"description": "Can you name it? #shorts", "duration": 30})
+    assert d.startswith("Full video: https://youtu.be/LONG1\n\n"), d
+    assert short_desc({"description": "x", "duration": 600}) == "x"
+    assert with_line(d, "LONG2").count("youtu.be") == 1 and "LONG2" in with_line(d, "LONG2")
+    videos_file("quiz").write_text(json.dumps([{"id": f"S{i}"} for i in range(25)] + [{"id": "LONG1"}]))
+    assert refresh("quiz", 20, fake) == 20 and len(fake.updates) == 20
+    assert refresh("quiz", 20, fake) == 0  # already pointing: no quota spent
+    assert fake.updates[0]["snippet"]["description"].startswith("Full video: https://youtu.be/LONG1")
+    print("funnel selftest OK\n--- comment preview ---\n" + txt)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["refresh", "selftest"])
+    ap.add_argument("--channel", default=None); ap.add_argument("--max", type=int, default=20)
+    a = ap.parse_args()
+    if a.cmd == "selftest":
+        selftest()
+    else:
+        refresh(a.channel or channel(), a.max)

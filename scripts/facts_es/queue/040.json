@@ -1,0 +1,29 @@
+{
+ "id": "040",
+ "topic": "espacio",
+ "title": "Urano gira acostado",
+ "hook": "Este planeta gira acostado.",
+ "hook_text": "ESTE PLANETA GIRA ACOSTADO",
+ "lines": [
+  {
+   "text": "Urano tiene su eje inclinado unos 98 grados. Rueda alrededor del Sol como una pelota.",
+   "visual": "uranus planet",
+   "visual2": "ball rolling"
+  },
+  {
+   "text": "Tarda 84 años en dar una vuelta completa.",
+   "visual": "solar system",
+   "visual2": "planets orbit"
+  },
+  {
+   "text": "Por eso cada polo vive unos 42 años de luz seguidos y luego 42 años de oscuridad.",
+   "visual": "polar night",
+   "visual2": "sunlight"
+  },
+  {
+   "text": "Lo más probable es que un choque gigante lo haya tumbado hace miles de millones de años.",
+   "visual": "asteroid impact",
+   "visual2": "planet collision"
+  }
+ ]
+}

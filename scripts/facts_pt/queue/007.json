@@ -1,0 +1,29 @@
+{
+ "id": "007",
+ "topic": "animais",
+ "title": "O boto-cor-de-rosa consegue virar o pescoço",
+ "hook": "O boto-cor-de-rosa consegue virar a cabeça.",
+ "hook_text": "O GOLFINHO QUE VIRA A CABEÇA",
+ "lines": [
+  {
+   "text": "Ao contrário dos golfinhos do mar, as vértebras do pescoço dele não são fundidas.",
+   "visual": "pink river dolphin",
+   "visual2": "dolphin swimming"
+  },
+  {
+   "text": "Isso deixa ele girar a cabeça e manobrar entre os troncos da floresta alagada.",
+   "visual": "flooded forest",
+   "visual2": "amazon flooded trees"
+  },
+  {
+   "text": "E ele não nasce rosa. O filhote é cinza e vai ficando rosado com a idade.",
+   "visual": "dolphin underwater",
+   "visual2": "grey dolphin"
+  },
+  {
+   "text": "É o maior golfinho de rio do mundo, e a espécie está ameaçada de extinção.",
+   "visual": "amazon river",
+   "visual2": "river dolphin"
+  }
+ ]
+}

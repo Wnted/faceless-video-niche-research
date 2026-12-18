@@ -1,0 +1,29 @@
+{
+ "id": "050",
+ "topic": "objetos",
+ "title": "La flecha junto al ícono de gasolina",
+ "hook": "Tu auto te dice dónde está el tanque.",
+ "hook_text": "TU AUTO TE LO DICE",
+ "lines": [
+  {
+   "text": "Mira el ícono de la gasolina en el tablero.",
+   "visual": "car dashboard",
+   "visual2": "fuel gauge"
+  },
+  {
+   "text": "En muchos autos, al lado hay una pequeña flecha.",
+   "visual": "dashboard closeup",
+   "visual2": "car interior"
+  },
+  {
+   "text": "Esa flecha apunta hacia el lado donde está la tapa del tanque.",
+   "visual": "fuel cap car",
+   "visual2": "gas station"
+  },
+  {
+   "text": "Así no tienes que bajarte a revisar cuando llegas a la gasolinera con un auto prestado o rentado.",
+   "visual": "gas pump",
+   "visual2": "driving car"
+  }
+ ]
+}

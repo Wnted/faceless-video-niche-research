@@ -1,0 +1,29 @@
+{
+ "id": "115",
+ "topic": "espacio",
+ "title": "Neptuno se descubrió con matemáticas",
+ "hook": "Neptuno se encontró con matemáticas.",
+ "hook_text": "DESCUBIERTO CON MATEMÁTICAS",
+ "lines": [
+  {
+   "text": "Urano no se movía como debía, y el matemático francés Urbain Le Verrier calculó que otro planeta lo estaba atrayendo.",
+   "visual": "uranus planet",
+   "visual2": "math equations"
+  },
+  {
+   "text": "Envió su predicción a un observatorio en Berlín.",
+   "visual": "observatory",
+   "visual2": "old telescope"
+  },
+  {
+   "text": "En 1846, la primera noche que lo buscaron, lo encontraron a menos de un grado de donde decían los cálculos.",
+   "visual": "night sky stars",
+   "visual2": "telescope night"
+  },
+  {
+   "text": "Hoy sabemos que sus vientos superan los dos mil kilómetros por hora.",
+   "visual": "neptune planet",
+   "visual2": "blue planet"
+  }
+ ]
+}

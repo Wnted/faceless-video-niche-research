@@ -1,0 +1,29 @@
+{
+ "id": "026",
+ "topic": "ciência",
+ "title": "Um raio é mais quente que o Sol",
+ "hook": "Um raio é mais quente que a superfície do Sol.",
+ "hook_text": "UM RAIO É MAIS QUENTE QUE O SOL",
+ "lines": [
+  {
+   "text": "Ele pode passar de 27 mil graus Celsius. A superfície do Sol fica em uns 5.500.",
+   "visual": "lightning",
+   "visual2": "lightning strike"
+  },
+  {
+   "text": "Esse calor faz o ar explodir de tão rápido que se expande. Esse estouro é o trovão.",
+   "visual": "thunderstorm",
+   "visual2": "storm clouds"
+  },
+  {
+   "text": "Tudo isso acontece em uma fração de segundo.",
+   "visual": "lightning night sky",
+   "visual2": "storm night"
+  },
+  {
+   "text": "E o Brasil é um dos países com mais raios do mundo.",
+   "visual": "rio de janeiro storm",
+   "visual2": "tropical storm"
+  }
+ ]
+}

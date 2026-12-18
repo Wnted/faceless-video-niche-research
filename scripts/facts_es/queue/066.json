@@ -1,0 +1,29 @@
+{
+ "id": "066",
+ "topic": "comida",
+ "title": "El chicle salió de un árbol de México",
+ "hook": "El chicle nació de un árbol.",
+ "hook_text": "EL CHICLE SALE DE UN ÁRBOL",
+ "lines": [
+  {
+   "text": "Es la savia del chicozapote, un árbol de la selva de México y Centroamérica.",
+   "visual": "tropical tree",
+   "visual2": "rainforest"
+  },
+  {
+   "text": "Los mayas ya la masticaban, y la palabra chicle viene del náhuatl.",
+   "visual": "maya ruins",
+   "visual2": "chewing gum"
+  },
+  {
+   "text": "En el siglo diecinueve, Santa Anna, expresidente de México, la llevó a Nueva York para venderla como sustituto del caucho.",
+   "visual": "old new york street",
+   "visual2": "rubber"
+  },
+  {
+   "text": "No funcionó. Pero un inventor llamado Thomas Adams la convirtió en goma de mascar y se hizo rico.",
+   "visual": "bubble gum",
+   "visual2": "chewing gum pieces"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "028",
+ "topic": "animaux",
+ "title": "Une abeille fait un douzième de cuillère de miel dans sa vie",
+ "hook": "Une abeille produit à peine quelques gouttes de miel dans sa vie.",
+ "hook_text": "UNE VIE POUR QUELQUES GOUTTES",
+ "lines": [
+  {
+   "text": "Une ouvrière fabrique environ un douzième de cuillère à café de miel dans toute sa vie.",
+   "visual": "honey bee",
+   "visual2": "bee flower"
+  },
+  {
+   "text": "En été, elle ne vit que cinq à six semaines environ.",
+   "visual": "bees hive",
+   "visual2": "beehive"
+  },
+  {
+   "text": "Pour un seul pot de miel, il faut donc le travail de centaines d'abeilles.",
+   "visual": "honey jar",
+   "visual2": "honey dripping"
+  },
+  {
+   "text": "Et des millions de visites de fleurs.",
+   "visual": "flowers field",
+   "visual2": "bee pollen"
+  }
+ ],
+ "source": "https://honey.com/newsroom/press-kits/honey-bees"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "055",
+ "topic": "historia",
+ "title": "Los mamuts vivían cuando ya existían las pirámides",
+ "hook": "Las pirámides se construyeron con mamuts vivos.",
+ "hook_text": "PIRÁMIDES Y MAMUTS A LA VEZ",
+ "lines": [
+  {
+   "text": "La Gran Pirámide de Guiza se terminó alrededor del año 2560 antes de Cristo.",
+   "visual": "pyramids giza",
+   "visual2": "egypt desert"
+  },
+  {
+   "text": "En ese momento, todavía había mamuts lanudos vivos.",
+   "visual": "woolly mammoth",
+   "visual2": "mammoth illustration"
+  },
+  {
+   "text": "Sobrevivían en la isla de Wrangel, en el Ártico, frente a Siberia.",
+   "visual": "arctic island",
+   "visual2": "siberia tundra"
+  },
+  {
+   "text": "Los últimos desaparecieron hace unos cuatro mil años, cuando las pirámides ya llevaban siglos en pie.",
+   "visual": "mammoth skeleton",
+   "visual2": "museum fossil"
+  }
+ ]
+}

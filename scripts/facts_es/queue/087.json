@@ -1,0 +1,29 @@
+{
+ "id": "087",
+ "topic": "comida",
+ "title": "Por qué el chile pica, pero no a los pájaros",
+ "hook": "Los pájaros casi no sienten el picante.",
+ "hook_text": "LOS PÁJAROS NO SIENTEN EL PICANTE",
+ "lines": [
+  {
+   "text": "El picor viene de la capsaicina, que activa en tu boca los mismos sensores que detectan el calor.",
+   "visual": "chili peppers",
+   "visual2": "red hot chili"
+  },
+  {
+   "text": "Por eso sientes que te quema, aunque no haya ninguna quemadura.",
+   "visual": "person eating spicy food",
+   "visual2": "spicy food"
+  },
+  {
+   "text": "Los receptores de los pájaros son mucho menos sensibles, así que comen chiles sin problema.",
+   "visual": "bird eating berries",
+   "visual2": "bird"
+  },
+  {
+   "text": "Y eso le conviene a la planta: los mamíferos destruyen las semillas al masticar, pero los pájaros las esparcen enteras.",
+   "visual": "chili plant",
+   "visual2": "bird flying"
+  }
+ ]
+}

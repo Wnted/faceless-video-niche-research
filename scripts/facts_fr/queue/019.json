@@ -1,0 +1,30 @@
+{
+ "id": "019",
+ "topic": "nourriture",
+ "title": "Le vol de sirop d'érable à 18 millions",
+ "hook": "Au Québec, des voleurs ont volé pour dix-huit millions de dollars de sirop d'érable.",
+ "hook_text": "LE CASSE DU SIROP D'ÉRABLE",
+ "lines": [
+  {
+   "text": "Entre 2011 et 2012, ils vident en secret un entrepôt de la réserve stratégique de sirop du Québec.",
+   "visual": "maple syrup",
+   "visual2": "warehouse barrels"
+  },
+  {
+   "text": "Ils remplacent le sirop par de l'eau dans des milliers de barils, pour que personne ne remarque rien.",
+   "visual": "barrels",
+   "visual2": "pouring water"
+  },
+  {
+   "text": "Le vol est découvert lors d'un inventaire de routine. Plus de neuf mille cinq cents barils avaient été touchés.",
+   "visual": "inventory warehouse",
+   "visual2": "forklift"
+  },
+  {
+   "text": "Le chef de la bande a été condamné à près de huit ans de prison.",
+   "visual": "maple trees",
+   "visual2": "pancakes syrup"
+  }
+ ],
+ "source": "https://www.thecanadianencyclopedia.ca/en/article/great-canadian-maple-syrup-heist"
+}
