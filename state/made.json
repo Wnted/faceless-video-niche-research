@@ -70,5 +70,16 @@
    "format": "trivia"
   },
   "created": "2026-12-17T22:29:22.020274+00:00"
+ },
+ {
+  "ep": 7,
+  "title": "Emoji Quiz: Can you read these emojis? \ud83d\udd25",
+  "arms": {
+   "hook": "Can you read these emojis?",
+   "voice": "af_heart",
+   "theme": "5",
+   "format": "emoji"
+  },
+  "created": "2026-12-18T01:45:11.447926+00:00"
  }
 ]

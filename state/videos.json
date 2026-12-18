@@ -64,5 +64,15 @@
    "theme": "0",
    "format": "trivia"
   }
+ },
+ {
+  "id": "DFP5PsXXqvY",
+  "published": "2026-12-18T01:45:14.228806+00:00",
+  "arms": {
+   "hook": "Can you read these emojis?",
+   "voice": "af_heart",
+   "theme": "5",
+   "format": "emoji"
+  }
  }
 ]
