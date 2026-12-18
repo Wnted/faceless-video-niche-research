@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import yt_auth, funnel, playlists
 
 ROOT = Path(__file__).resolve().parent.parent
-CH = os.environ.get("CHANNEL", "quiz")
+# longform-explained.yml sets only YT_TOKEN_CHANNEL=facts: record it as facts_long, never in quiz's state/videos.json
+CH = os.environ.get("CHANNEL") or (os.environ["YT_TOKEN_CHANNEL"] + "_long" if os.environ.get("YT_TOKEN_CHANNEL") else "quiz")
 VIDS = ROOT / "state" / ("videos.json" if CH == "quiz" else f"videos_{CH}.json")
 
 
