@@ -3,8 +3,8 @@ name: report
 on:
   schedule: [{cron: "0 6 * * *"}]
   workflow_dispatch:
-permissions: {contents: write}
-concurrency: {group: state}
+permissions: {contents: write, actions: read}
+concurrency: {group: state-report}
 jobs:
   report:
     runs-on: ubuntu-latest
@@ -14,6 +14,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -q requests cryptography
       - env:   # same Google projects as the produce workflows: quiz = main, facts + motivation = _FACTS, facts_es + motivation_es = _ES (fallback _FACTS)
+          GITHUB_TOKEN: ${{ github.token }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           QUIZ_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           QUIZ_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -37,4 +38,4 @@ jobs:
         run: |
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
           git add state/report.md state/report_history.json; git commit -qm "report: daily stats" || exit 0
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          bash scripts/push_state.sh

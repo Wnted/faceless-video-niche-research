@@ -139,6 +139,9 @@ def main():
         summary.append(f"| {ch} | {len(stats)} | {sum(snap[ch].values()):,} | {'n/a' if gain is None else f'{gain:,}'} |")
         print(f"[{ch}] {len(stats)} videos, {sum(snap[ch].values())} views (via {via})")
     out += summary + [""] + sections if snap else ["_No connected channel with videos yet._"]
+    try:
+        import health; out += health.section()
+    except Exception as e: print("health section skipped:", str(e)[:150])
     hist[today] = snap
     cutoff = (dt.date.today() - dt.timedelta(days=KEEP_DAYS)).isoformat()
     hist = {d: v for d, v in sorted(hist.items()) if d >= cutoff}
