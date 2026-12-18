@@ -11,6 +11,9 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 - [ ] Fact book #2 (products/fact_book.py): a different topic from book 1 (e.g. "Hidden Story" on science/history only, 100+ facts, own cover colours), so KDP sees no near-duplicate. Launch is 2027-07-11 (no parents), so build it for the stockpile now.
 - [ ] Quiz pack price/variant test (products/quiz_pack.py): add a "Kids & Family" 8-round pack at $3.99 next to the $4.99 adult pack, to compare units on Payhip.
 
+## LAUNCH DAY 2027-07-11 (Jacob turns 18; AdSense, KDP, Redbubble all need 18, no parents)
+Everything converges on that day. Channel goal: be YPP-eligible by then (from 2027-02-01: 8,000 long-form watch hours or 20M Shorts views in 90 d, plus 1,000 subs), so long-form watch time beats Shorts volume. Product goal: a tested stockpile ready to upload that day.
+
 ## MAXED-OUT RULE (Jacob 2026-12-18, overrides everything below)
 Live channels today: Big Brain Quiz (quiz) and Facts (facts). Every other channel is code only.
 - No new channel (no new language, niche or account) until a live channel is MAXED OUT: it posts at its daily upload cap for 14+ days in a row AND its 14-day views stopped growing (last 14 d <= previous 14 d x 1.1), or it is monetized and stable.
