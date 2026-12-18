@@ -81,6 +81,44 @@ def interior(groups):
     return n, len(pdf.pages)
 
 
+def illustration(im, cx, cy, r, font):
+    """Bold central icon for the front cover (v2): glowing lightbulb with a '?' plus a ringed planet and stars,
+    drawn with Pillow only (no third-party art, no license questions). Reads at a 160 px wide thumbnail."""
+    import math
+    Y, NAVY = (255, 196, 0), (18, 22, 38)
+    glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
+    for k in range(10, 0, -1):  # soft halo
+        rr = r * (0.55 + 0.07 * k)
+        g.ellipse([cx - rr, cy - 0.25 * r - rr, cx + rr, cy - 0.25 * r + rr], fill=(255, 196, 0, 10))
+    im.paste(glow, (0, 0), glow)
+    d = ImageDraw.Draw(im)
+    bx, by, br = cx, cy - 0.25 * r, 0.62 * r  # glass
+    for a in range(0, 360, 30):  # rays
+        t = math.radians(a)
+        if 60 < a < 120:
+            continue  # no rays behind the screw base
+        d.line([bx + math.cos(t) * br * 1.35, by + math.sin(t) * br * 1.35,
+                bx + math.cos(t) * br * 1.75, by + math.sin(t) * br * 1.75], fill=Y, width=int(r * 0.07))
+    d.polygon([(bx - br * 0.78, by + br * 0.62), (bx + br * 0.78, by + br * 0.62),
+               (bx + br * 0.42, by + br * 1.25), (bx - br * 0.42, by + br * 1.25)], fill=Y)
+    d.ellipse([bx - br, by - br, bx + br, by + br], fill=Y)
+    for i in range(3):  # screw base
+        y0 = by + br * (1.27 + 0.2 * i)
+        d.rounded_rectangle([bx - br * 0.45, y0, bx + br * 0.45, y0 + br * 0.16], radius=int(br * 0.06), fill=(205, 210, 222))
+    d.pieslice([bx - br * 0.2, by + br * 1.8, bx + br * 0.2, by + br * 2.1], 0, 180, fill=(205, 210, 222))
+    d.text((bx, by + br * 0.05), "?", font=font, fill=NAVY, anchor="mm")
+    # ringed planet (left) and stars (right)
+    px, py, pr = cx - 1.45 * r, cy - 0.85 * r, 0.24 * r
+    d.ellipse([px - pr, py - pr, px + pr, py + pr], fill=(70, 200, 210))
+    d.arc([px - pr * 1.9, py - pr * 0.55, px + pr * 1.9, py + pr * 0.55], 160, 380, fill=(235, 235, 235), width=int(r * 0.04))
+
+    def star(x, y, s):
+        pts = [(x + math.cos(math.radians(-90 + 36 * k)) * (s if k % 2 == 0 else s * 0.42),
+                y + math.sin(math.radians(-90 + 36 * k)) * (s if k % 2 == 0 else s * 0.42)) for k in range(10)]
+        d.polygon(pts, fill=(255, 255, 255))
+    star(cx + 1.4 * r, cy - 0.9 * r, 0.16 * r); star(cx + 1.15 * r, cy + 0.55 * r, 0.1 * r); star(cx - 1.25 * r, cy + 0.6 * r, 0.09 * r)
+
+
 def cover(n, pages):
     dpi, bleed, spine = 300, 0.125, pages * 0.002252
     W, H = int((2 * 6 + spine + 2 * bleed) * dpi), int((9 + 2 * bleed) * dpi)
@@ -104,8 +142,13 @@ def cover(n, pages):
         return y
 
     d.rectangle([front_x, int(1.0 * dpi), W, int(1.08 * dpi)], fill=(255, 196, 0))
-    y = centered(TITLE.upper(), int(1.9 * dpi), f("Black", 150), (255, 255, 255))
-    y = centered(SUB.format(n=n), y + 90, f("SemiBold", 62), (255, 196, 0), 4.6)
+    y = centered(TITLE.upper(), int(1.55 * dpi), f("Black", 175), (255, 255, 255), 5.4)
+    y = centered(SUB.format(n=n), y + 70, f("SemiBold", 62), (255, 196, 0), 4.6)
+    try:  # v2: big central illustration between subtitle and author; text-only cover if anything fails
+        illustration(im, cx, (y + int(7.9 * dpi)) // 2 + 40, int(1.15 * dpi), f("Black", 330))
+        d = ImageDraw.Draw(im)
+    except Exception as e:
+        print("cover illustration skipped:", e)
     d.text((cx, int(8.2 * dpi)), AUTHOR, font=f("Bold", 70), fill=(255, 255, 255), anchor="ma")
     # back cover blurb
     bx = int((bleed + 3) * dpi)
@@ -128,6 +171,8 @@ def cover(n, pages):
         im.paste(sp.rotate(-90, expand=True), (int((bleed + 6) * dpi), int(bleed * dpi)))
     im.save(D / "cover.pdf", resolution=dpi)
     im.resize((W // 6, H // 6)).save(D / "cover-preview.png")
+    fr = im.crop((front_x, 0, W, H))  # Amazon search-result size check (160 px wide front)
+    fr.resize((160, round(160 * fr.height / fr.width)), Image.LANCZOS).save(D / "cover-thumb160.png")
     return W, H
 
 
