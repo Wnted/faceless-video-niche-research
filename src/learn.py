@@ -19,7 +19,7 @@ def sp(name, channel="quiz"):
 VIDS, WEIGHTS = sp("videos"), sp("weights")
 MIN_AGE_H, EXPLORE = 48, 0.15  # judge a video after 48 h; 15% pure exploration
 # quiz channel "format" arm: untested formats get 2 tries each first, then Thompson sampling + EXPLORE
-QUIZ_FORMATS = ["trivia", "flags", "emoji", "thisorthat", "genius", "fakeflag"]
+QUIZ_FORMATS = ["trivia", "flags", "emoji", "thisorthat", "genius", "fakeflag", "listfill"]
 
 
 def choose(options: dict, rng=random, channel="quiz") -> dict:

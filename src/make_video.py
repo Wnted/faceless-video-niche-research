@@ -106,11 +106,16 @@ def main():
     if fmt in QF.FORMATS:
         arms = fresh({"hook": QF.HOOKS[fmt], **common}, ["hook"])
         fp = quiz_guard(arms, fmt, QF.HOOKS[fmt], seed)
-        dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, int(arms["theme"]), rng)
-        title, desc, cap, tags = format_meta(fmt, hook, name, qs, rng)
-        extra = {"questions": [q["q"] for q in qs]}
-        if fmt == "genius": arms["category"] = name
-    elif fmt == "flags":
+        try:
+            dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, int(arms["theme"]), rng)
+            title, desc, cap, tags = format_meta(fmt, hook, name, qs, rng)
+            extra = {"questions": [q["q"] for q in qs]}
+            if fmt == "genius": arms["category"] = name
+        except Exception as e:
+            if fmt != "listfill": raise
+            print("listfill failed, making a trivia quiz instead:", repr(e))  # a new format must never block the upload
+            fmt = "trivia"
+    if fmt == "flags":
         import flags
         arms = fresh({"hook": FLAG_HOOKS, **common}, ["hook"])
         fp = quiz_guard(arms, fmt, FLAG_HOOKS, seed)
@@ -122,7 +127,7 @@ def main():
         cap = f"{hook} How many did you find? 👇 #flags #geography #fyp"
         tags = ["flags", "flag quiz", "geography", "spot the difference", "puzzle", "brain teaser", "shorts"]
         extra = {"rounds": [f"{r['name']} ({r['kind']})" for r in rounds]}
-    else:
+    elif fmt not in QF.FORMATS:  # trivia (also the fallback when listfill fails)
         names = {v: k for k, v in Q.CATEGORIES.items()}
         arms = fresh({"category": list(names), "hook": HOOKS, "count": COUNTS, "title_bar": render.TITLE_BARS, **common}, ["category", "hook"])
         name = Q.CATEGORIES[a.category] if a.category else arms["category"]
@@ -163,6 +168,12 @@ def format_meta(fmt, hook, name, qs, rng):
                 "Pick one before the timer runs out. Every answer is fact-checked. Comment your score!\n\n#thisorthat #facts #quiz #shorts",
                 f"{hook} Comment your score 👇 #thisorthat #quiz #fyp",
                 ["this or that", "which is bigger", "facts", "quiz", "trivia", "would you guess", "shorts"])
+    if fmt == "listfill":
+        thing = qs[0]["thing"]
+        return (f"Guess the {len(qs)} {thing.title()}: {hook} {rng.choice(EMOJI)}"[:100],
+                f"Fill all {len(qs)} {thing} before the timer runs out, easy to hard. Comment your score!\n\n#quiz #{thing.replace(' ', '')} #shorts",
+                f"{hook} Comment your score 👇 #quiz #{thing.replace(' ', '')} #fyp",
+                ["quiz", f"{thing} quiz", "guess the answer", "trivia", "brain teaser", "general knowledge", "shorts"])
     if fmt == "fakeflag":
         return (f"{hook} 🚩 Flag Quiz"[:100],
                 "One flag in every round is fake. Can you spot it? Comment your score!\n\n#flags #geography #shorts",
