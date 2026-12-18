@@ -59,6 +59,17 @@ def iso_dur(s):
     return d * 86400 + h * 3600 + mi * 60 + se
 
 
+def thumb_url(sn):
+    t = sn.get("thumbnails") or {}
+    for k in ("maxres", "standard", "high", "medium", "default"):
+        if t.get(k, {}).get("url"): return t[k]["url"]
+    return ""
+
+
+def chapters(desc):
+    return [l.strip()[:80] for l in desc.splitlines() if re.match(r"\s*\(?\d{1,2}:\d{2}", l)][:20]
+
+
 def get(path, **params):
     r = requests.get(YT + path, params=params, timeout=30)
     j = r.json()
@@ -112,7 +123,9 @@ def collect(key, specs, short, now, units):
                              "channel": ch.get("name", ""), "subs": subs, "channel_videos": ch.get("videos"),
                              "channel_age_days": ch.get("age_days"), "uploads_per_day": ch.get("per_day"),
                              "lang": v["snippet"].get("defaultAudioLanguage") or lang,
-                             "desc": (v["snippet"].get("description") or "")[:300]})
+                             "desc": (v["snippet"].get("description") or "")[:300],
+                             "chapters": chapters(v["snippet"].get("description") or ""),
+                             "thumb": thumb_url(v["snippet"])})
             rows.sort(key=lambda r: -r["views"])
             views = [r["views"] for r in rows]
             small = [r for r in rows if r["subs"] < 100_000]
@@ -183,6 +196,173 @@ def outliers(shorts, n=CAPTIONS):
     return pick
 
 
+# ---------------------------------------------------------------- watch (frames, transcript, cuts) ----
+RPM = {"en": 1.0, "de": 0.8, "ja": 0.8, "fr": 0.6, "es": 0.3, "pt": 0.3, "hi": 0.05}
+WATCH = ROOT / "watch"
+_whisper = []
+
+
+def money_score(v, long=False):
+    rpm = RPM.get((v.get("lang") or "en")[:2], 0.5)
+    return round(v.get("views", 0) * rpm * (10 if long else 1) * min(v.get("views_per_sub", 0), 50) / 50)
+
+
+def run(cmd, timeout=120):
+    return subprocess.run(cmd, timeout=timeout, capture_output=True, text=True)
+
+
+def transcribe(path):
+    if not _whisper:
+        from faster_whisper import WhisperModel
+        _whisper.append(WhisperModel("tiny", device="cpu", compute_type="int8"))
+    segs, _ = _whisper[0].transcribe(str(path), vad_filter=True)
+    return " ".join(s.text.strip() for s in segs).strip()
+
+
+def frame_diff(a, b):
+    from PIL import Image, ImageChops
+    x, y = Image.open(a).convert("L").resize((64, 64)), Image.open(b).convert("L").resize((64, 64))
+    d = ImageChops.difference(x, y)
+    return round(sum(d.getdata()) / (64 * 64 * 255), 3)
+
+
+def analyse(vid, d, src, long=False, audio_only=False):
+    """frames + transcript + cuts for one downloaded file. Each part fails soft."""
+    r = {}
+    try:
+        dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)]).stdout.strip() or 0)
+    except Exception:
+        dur = 0
+    r["duration"] = round(dur, 1)
+    if not audio_only:
+        try:
+            run(["ffmpeg", "-y", "-v", "error", "-t", "3", "-i", str(src), "-vf", "fps=4,scale=360:-2", "-start_number", "1", str(d / "f%02d.jpg")])
+            run(["ffmpeg", "-y", "-v", "error", "-ss", "3", "-i", str(src), "-vf", "fps=1/2,scale=360:-2", "-start_number", "13", str(d / "f%02d.jpg")])
+            frames = sorted(d.glob("f*.jpg"))
+            if len(frames) >= 2 and not long:
+                r["loop_end"] = frame_diff(frames[0], frames[-1])  # 0 = identical, small = seamless loop
+        except Exception as e:
+            r["frames_error"] = str(e)[:80]
+        try:
+            o = run(["ffmpeg", "-i", str(src), "-vf", "select='gt(scene,0.3)',showinfo", "-an", "-f", "null", "-"], 180).stderr
+            cuts = o.count("pts_time:")
+            r["cuts"] = cuts
+            r["cuts_per_10s"] = round(cuts / max(dur, 1) * 10, 1)
+        except Exception:
+            pass
+    try:
+        r["transcript"] = transcribe(src)[:3000]
+    except Exception as e:
+        r["transcript_error"] = str(e)[:80]
+    return r
+
+
+def dl(url, dest, long=False, audio=False):
+    """plain yt-dlp, no cookies/proxies/client tricks. Returns file path or error string."""
+    base = str(dest / "video.%(ext)s")
+    cmd = ["yt-dlp", "--quiet", "--no-warnings", "--no-playlist", "-o", base,
+           "-f", "bestaudio" if audio else "bv*[height<=480]+ba/b[height<=480]/worst"]
+    if long: cmd += ["--download-sections", "*0-300" if audio else "*0-60", "--force-keyframes-at-cuts"]
+    cmd.append(url)
+    p = run(cmd, 240)
+    f = next((x for x in dest.glob("video.*") if x.suffix not in (".part", ".ytdl")), None)
+    return (f, "") if f else (None, (p.stderr or "no file").strip().splitlines()[-1][:160] if (p.stderr or "").strip() else "no file")
+
+
+def save_thumb(url, d):
+    if not url: return False
+    try:
+        b = requests.get(url, timeout=20)
+        if b.status_code != 200 or len(b.content) < 500: return False
+        (d / "thumb.jpg").write_bytes(b.content); return True
+    except Exception:
+        return False
+
+
+def pick_long(long, n=5):
+    rows = [dict(r, niche=k) for k, v in long.items() for r in v.get("videos", [])]
+    rows.sort(key=lambda r: -money_score(r, True)); seen, pick = set(), []
+    for r in rows:
+        if r["channel"] in seen: continue
+        seen.add(r["channel"]); pick.append(r)
+        if len(pick) >= n: break
+    return pick
+
+
+STRATEGY_Q = ["faceless youtube channel income", "youtube shorts monetization revenue rpm"]
+
+
+def strategy(key, units, now):
+    """1-2 recent creator videos about faceless channels / YouTube revenue (transcript only)."""
+    out = []
+    if not key or units[0] > 2700: return out
+    after = (now - dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for q in STRATEGY_Q:
+        try:
+            units[0] += 100
+            s = get("search", part="snippet", q=q, type="video", order="viewCount", publishedAfter=after,
+                    maxResults=3, relevanceLanguage="en", key=key)
+            for i in s.get("items", [])[:1]:
+                sn = i["snippet"]
+                out.append({"id": i["id"]["videoId"], "title": sn["title"], "channel": sn["channelTitle"], "thumb": thumb_url(sn),
+                            "desc": (sn.get("description") or "")[:300], "views": 0, "lang": "en", "views_per_sub": 0})
+        except Exception:
+            pass
+    return out[:2]
+
+
+def watch(data, tt=None):
+    """Fail soft. Returns {id: result}. Never raises."""
+    res = {}
+    try:
+        today = data["date"]
+        base = WATCH / today
+        items = []  # (video dict, kind)
+        items += [(v, "short") for v in data.get("outliers", [])[:20]]
+        items += [(v, "long") for v in pick_long(data.get("long", {}))]
+        items += [(v, "strategy") for v in data.get("strategy", [])]
+        for t in ((tt or {}).get("videos") or [])[:5]:
+            if t.get("url"): items.append((dict(t, id="tt" + str(t.get("id") or abs(hash(t["url"])) % 10**9)), "tiktok"))
+        for v, kind in items:
+            vid = v["id"]
+            try:
+                d = base / vid; d.mkdir(parents=True, exist_ok=True)
+                long = kind == "long"
+                r = {"dir": f"watch/{today}/{vid}", "kind": kind, "title": v.get("title", ""), "downloaded": False,
+                     "thumbnail": save_thumb(v.get("thumb", ""), d), "money_score": money_score(v, long),
+                     "views": v.get("views"), "channel": v.get("channel")}
+                if v.get("chapters"): r["chapters"] = v["chapters"]
+                url = v.get("url") or (f"https://www.youtube.com/shorts/{vid}" if kind == "short" else f"https://www.youtube.com/watch?v={vid}")
+                f, err = dl(url, d, long=long or kind == "strategy", audio=kind == "strategy")
+                if f:
+                    r["downloaded"] = True
+                    r.update(analyse(vid, d, f, long=long, audio_only=kind == "strategy"))
+                    try: f.unlink()  # keep only frames/thumbs
+                    except Exception: pass
+                else:
+                    r["error"] = err
+                res[vid] = r
+            except Exception as e:
+                res[vid] = {"downloaded": False, "error": str(e)[:120]}
+    except Exception as e:
+        res["_error"] = {"error": str(e)[:200]}
+    return res
+
+
+def watch_summary(w):
+    items = {k: v for k, v in w.items() if not k.startswith("_")}
+    for kind in ("short", "long", "strategy", "tiktok"):
+        xs = [v for v in items.values() if v.get("kind") == kind]
+        if xs:
+            print(f"watch {kind}: downloads ok {sum(v.get('downloaded', False) for v in xs)}/{len(xs)}, "
+                  f"thumbnails ok {sum(bool(v.get('thumbnail')) for v in xs)}/{len(xs)}, "
+                  f"transcripts ok {sum(bool(v.get('transcript')) for v in xs)}/{len(xs)}")
+    errs = {}
+    for v in items.values():
+        if v.get("error"): errs[v["error"][:90]] = errs.get(v["error"][:90], 0) + 1
+    for e, n in list(errs.items())[:5]: print(f"  blocked/err x{n}: {e}")
+
+
 def prune():
     cut = dt.date.today() - dt.timedelta(days=KEEP_DAYS)
     for f in OUT.glob("*.json"):
@@ -222,6 +402,13 @@ def main():
     data["outliers"] = outliers(data["shorts"]) if key else []
     data["captions"] = captions(data["outliers"]) if "--no-captions" not in sys.argv else []
     data["tiktok"] = tiktok() if "--no-tiktok" not in sys.argv else {"skipped": True}
+    if "--no-watch" not in sys.argv:
+        try:
+            data["strategy"] = strategy(key, units, now); data["quota_units"] = units[0]
+            data["watched"] = watch(data, data["tiktok"] if isinstance(data.get("tiktok"), dict) else None)
+            watch_summary(data["watched"])
+        except Exception as e:
+            data["watched"] = {"_error": {"error": str(e)[:200]}}
     (OUT / f"{today}.json").write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
     prune()
     summary(data)
