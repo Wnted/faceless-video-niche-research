@@ -64,10 +64,20 @@ def guarded(ch, arms, fp_of, choices, seed):
     return arms, seed, fp
 
 
+def quiz_question(qs):
+    """Quiz comment-question ending: the two hardest questions' answers as A / B pills ("Question k" if an answer is long)."""
+    order = sorted(range(len(qs)), key=lambda i: (["easy", "medium", "hard"].index(qs[i].get("difficulty", "easy")), i))[-2:]
+    a, b = sorted(order)
+    pill = lambda i: str(qs[i]["answer"]) if 0 < len(str(qs[i]["answer"])) <= 18 else f"Question {i + 1}"
+    if pill(a).lower() == pill(b).lower(): return None
+    return {"text": "Which one got you?", "a": pill(a), "b": pill(b)}
+
+
 def quiz_guard(arms, fmt, hooks, seed):
     def fp_of(p):
-        tb = arms.get("title_bar", "hook_card")
-        return guard.fingerprint(f"{arms.get('category', fmt)} {p['hook']}", hook_layout=p["hook"] if tb == "hook_card" else f"{p['hook']}|{tb}", caption_look=fmt,
+        tb = arms.get("title_bar", "hook_card"); hl = p["hook"] if tb == "hook_card" else f"{p['hook']}|{tb}"
+        if arms.get("ending") == "comment_q": hl = f"{hl}|cq"
+        return guard.fingerprint(f"{arms.get('category', fmt)} {p['hook']}", hook_layout=hl, caption_look=fmt,
                                  voice=p["voice"], theme_format=p["theme"])
     arms, _, fp = guarded("quiz", arms, fp_of, {"hook": hooks, "voice": VOICES, "theme": [str(i) for i in range(len(render.THEMES))]}, seed)
     return fp
@@ -79,7 +89,7 @@ def main():
     ap.add_argument("--category", type=int, default=None)
     ap.add_argument("--format", choices=learn.QUIZ_FORMATS, default=None)
     ap.add_argument("--channel", default="quiz")
-    ap.add_argument("--ending", choices=["loop", "comment_q"], default=None, help="facts: force the ending arm (smoke test)")
+    ap.add_argument("--ending", choices=["loop", "comment_q"], default=None, help="facts + quiz trivia: force the ending arm (smoke test)")
     ap.add_argument("--cap-size", choices=["big", "small"], default=None, help="facts: force the cap_size arm (smoke test)")
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
@@ -130,7 +140,9 @@ def main():
         extra = {"rounds": [f"{r['name']} ({r['kind']})" for r in rounds]}
     elif fmt not in QF.FORMATS:  # trivia (also the fallback when listfill fails)
         names = {v: k for k, v in Q.CATEGORIES.items()}
-        arms = fresh({"category": list(names), "hook": HOOKS, "count": COUNTS, "title_bar": render.TITLE_BARS, **common}, ["category", "hook"])
+        arms = fresh({"category": list(names), "hook": HOOKS, "count": COUNTS, "title_bar": render.TITLE_BARS,
+                      "ending": ["loop", "comment_q"], **common}, ["category", "hook"])
+        if a.ending: arms["ending"] = a.ending
         name = Q.CATEGORIES[a.category] if a.category else arms["category"]
         arms["category"] = name
         fp = quiz_guard(arms, fmt, HOOKS, seed)
@@ -138,7 +150,14 @@ def main():
         qs = Q.pick(names[name], n, rng, PLANS[n])
         k = max(i for i, q in enumerate(qs, 1) if q["difficulty"] == max((x["difficulty"] for x in qs), key=["easy", "medium", "hard"].index))
         hook, voice, theme = arms["hook"].format(n=n, k=k), arms["voice"], int(arms["theme"])
-        dur = render.build(qs, name, hook, voice, mp4, tts_factory(), seed, theme, title_bar=arms["title_bar"])
+        cq = quiz_question(qs) if arms.get("ending") == "comment_q" else None
+        try:
+            dur = render.build(qs, name, hook, voice, mp4, tts_factory(), seed, theme, title_bar=arms["title_bar"], ending=cq)
+        except Exception as e:  # fail soft: comment-question ending broke -> today's loop ending
+            if not cq: raise
+            print("quiz ending comment_q failed, using loop:", str(e)[:160]); arms["ending"] = "loop"
+            dur = render.build(qs, name, hook, voice, mp4, tts_factory(), seed, theme, title_bar=arms["title_bar"])
+        if arms.get("ending") == "comment_q" and not cq: arms["ending"] = "loop"
         tag = TAGS[name]
         title = f"{name} Quiz: {hook} {rng.choice(EMOJI)}"[:100]
         desc = (f"{name} trivia quiz: {n} questions from easy to hard. Comment your score!\n\n"
