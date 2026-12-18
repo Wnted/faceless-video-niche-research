@@ -11,7 +11,7 @@ Build locally or in CI (`pip install fpdf2 pillow`), outputs go to `products/out
 
 Rules
 - Paid products use only original content: `scripts/facts/*` and `src/quiz_bank.py`. Never Open Trivia DB (CC BY-SA).
-- Owner is 17 until 2027-07-11: accounts and payouts sit with a parent until then.
+- No parents (Jacob 2026-12-18). Owner is 17 until 2027-07-11, and KDP, Redbubble and payouts need 18, so: build a stockpile now, upload everything in Jacob's own name on 2027-07-11.
 - Loop: `money-research.yml` (Sundays) reads `docs/money-log.md`, researches, rewrites `docs/money-research.md`, queues max 2 items in the backlog.
 - Kill rule: no sale after 60 days live = no more work on that product.
 - Uploading needs the account's browser session, so it is done by a chat on Jacob's PC via Chrome, never by CI.

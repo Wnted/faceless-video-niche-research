@@ -7,7 +7,7 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 - Add new valuable ideas at the right priority. Delete ideas that turned out useless.
 
 ## Products
-- [ ] Fact book #2 (products/fact_book.py): a different topic from book 1 (e.g. "Hidden Story" on science/history only, 100+ facts, own cover colours), so KDP sees no near-duplicate. Only worth building once book 1 has a sale or 30 days live.
+- [ ] Fact book #2 (products/fact_book.py): a different topic from book 1 (e.g. "Hidden Story" on science/history only, 100+ facts, own cover colours), so KDP sees no near-duplicate. Launch is 2027-07-11 (no parents), so build it for the stockpile now.
 - [ ] Quiz pack price/variant test (products/quiz_pack.py): add a "Kids & Family" 8-round pack at $3.99 next to the $4.99 adult pack, to compare units on Payhip.
 
 ## MAXED-OUT RULE (Jacob 2026-12-18, overrides everything below)
