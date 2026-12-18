@@ -56,7 +56,7 @@ def main():
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
-    if a.channel in ("facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es"):
+    if a.channel in ("facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "facts_psych", "motivation_es"):
         return make_facts(a, seed, rng)
     made_p = learn.sp("made")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
@@ -146,6 +146,7 @@ def make_facts(a, seed, rng):
     voices = {"motivation": ["am_adam", "bm_george", "am_michael"], "facts_es": ["ef_dora", "em_alex", "em_santa"],
               "facts_pt": ["pf_dora", "pm_alex", "pm_santa"],
               "facts_fr": ["ff_siwis"],
+              "facts_psych": ["af_heart", "af_bella", "am_fenrir"],
               "facts_hi": ["hf_alpha", "hf_beta", "hm_omega", "hm_psi"],
               "motivation_es": ["em_alex", "em_santa"]}.get(
         ch, ["am_michael", "bf_emma", "am_adam"])
@@ -196,6 +197,15 @@ def make_facts(a, seed, rng):
                 f"#lesaviezvous #culturegenerale #anecdote #{t} #shorts\n{cr}")
         cap = f"{sc['title']} 🤯 #lesaviezvous #culturegenerale #anecdote"
         tags = ["le saviez-vous", "anecdotes", "culture générale", sc["topic"], "faits", "shorts"]
+    elif ch == "facts_psych":  # psychology facts: own voices, violet/cyan caption palette, moodier grade, source in description
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.0), seed, badge=None, cta=False,
+                          grade="eq=brightness=-0.09:saturation=0.85:contrast=1.08", styles=facts.STYLES_PSYCH)
+        title = f"{sc['title']} #psychology #shorts"[:100]
+        src = f"\n\nSource: {sc['source']}" if sc.get("source") else ""
+        desc = (f"{sc['title']}\n\nFollow for a new psychology fact every day. Every video is based on published research.{src}\n\n"
+                f"#psychology #psychologyfacts #{t} #humanbehavior #shorts\n{facts.credit()}")
+        cap = f"{sc['title']} 🧠 #psychology #psychologyfacts #didyouknow"
+        tags = ["psychology", "psychology facts", sc["topic"], "human behavior", "did you know", "shorts"]
     elif ch == "facts_hi":  # Hindi facts Shorts: Devanagari font for captions + hook (Inter has no Hindi glyphs)
         from PIL import features
         if not features.check("raqm"): print("WARNING: Pillow has no raqm, Hindi text may render wrong")

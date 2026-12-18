@@ -3,7 +3,7 @@ name: youtube-auth
 on:
   workflow_dispatch:
     inputs:
-      channel: {description: 'Which channel: facts, facts_es, facts_pt, facts_fr, facts_hi, motivation, motivation_es or quiz', required: true, default: 'facts', type: choice, options: [facts, facts_es, facts_pt, facts_fr, facts_hi, motivation, motivation_es, quiz]}
+      channel: {description: 'Which channel: facts, facts_es, facts_pt, facts_fr, facts_hi, facts_psych, motivation, motivation_es or quiz', required: true, default: 'facts', type: choice, options: [facts, facts_es, facts_pt, facts_fr, facts_hi, facts_psych, motivation, motivation_es, quiz]}
       code: {description: 'Leave EMPTY the first time. Second time: paste the http://localhost/... address', required: false, default: '', type: string}
 permissions: {contents: write}
 concurrency: {group: state}
@@ -16,8 +16,8 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -q requests cryptography
       - env:   # quiz uses the main Google project; facts + motivation use the 2nd project (_FACTS secrets)
-          YT_CLIENT_ID: ${{ inputs.channel == 'quiz' && secrets.YT_CLIENT_ID || inputs.channel == 'facts_pt' && (secrets.YT_CLIENT_ID_PT || secrets.YT_CLIENT_ID_ES) || inputs.channel == 'facts_fr' && (secrets.YT_CLIENT_ID_FR || secrets.YT_CLIENT_ID_ES) || inputs.channel == 'facts_hi' && (secrets.YT_CLIENT_ID_HI || secrets.YT_CLIENT_ID_ES) || (inputs.channel == 'facts_es' || inputs.channel == 'motivation_es') && secrets.YT_CLIENT_ID_ES || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ inputs.channel == 'quiz' && secrets.YT_CLIENT_SECRET || inputs.channel == 'facts_pt' && (secrets.YT_CLIENT_SECRET_PT || secrets.YT_CLIENT_SECRET_ES) || inputs.channel == 'facts_fr' && (secrets.YT_CLIENT_SECRET_FR || secrets.YT_CLIENT_SECRET_ES) || inputs.channel == 'facts_hi' && (secrets.YT_CLIENT_SECRET_HI || secrets.YT_CLIENT_SECRET_ES) || (inputs.channel == 'facts_es' || inputs.channel == 'motivation_es') && secrets.YT_CLIENT_SECRET_ES || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
+          YT_CLIENT_ID: ${{ inputs.channel == 'quiz' && secrets.YT_CLIENT_ID || inputs.channel == 'facts_pt' && (secrets.YT_CLIENT_ID_PT || secrets.YT_CLIENT_ID_ES) || inputs.channel == 'facts_psych' && secrets.YT_CLIENT_ID_PSYCH || inputs.channel == 'facts_fr' && (secrets.YT_CLIENT_ID_FR || secrets.YT_CLIENT_ID_ES) || inputs.channel == 'facts_hi' && (secrets.YT_CLIENT_ID_HI || secrets.YT_CLIENT_ID_ES) || (inputs.channel == 'facts_es' || inputs.channel == 'motivation_es') && secrets.YT_CLIENT_ID_ES || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ inputs.channel == 'quiz' && secrets.YT_CLIENT_SECRET || inputs.channel == 'facts_pt' && (secrets.YT_CLIENT_SECRET_PT || secrets.YT_CLIENT_SECRET_ES) || inputs.channel == 'facts_psych' && secrets.YT_CLIENT_SECRET_PSYCH || inputs.channel == 'facts_fr' && (secrets.YT_CLIENT_SECRET_FR || secrets.YT_CLIENT_SECRET_ES) || inputs.channel == 'facts_hi' && (secrets.YT_CLIENT_SECRET_HI || secrets.YT_CLIENT_SECRET_ES) || (inputs.channel == 'facts_es' || inputs.channel == 'motivation_es') && secrets.YT_CLIENT_SECRET_ES || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
           CODE: ${{ inputs.code }}
         run: python src/yt_auth.py "${{ inputs.channel }}" "$CODE"
       - if: inputs.code != ''

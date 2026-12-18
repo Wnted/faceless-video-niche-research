@@ -18,6 +18,7 @@ import render as R
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "scripts/facts/queue"  # default channel queue (kept for check_scripts.py)
 STYLES = [((255, 230, 0), (0, 0, 0)), ((0, 255, 170), (0, 0, 0)), ((255, 90, 90), (0, 0, 0))]  # highlight, stroke
+STYLES_PSYCH = [((190, 130, 255), (20, 0, 40)), ((0, 220, 255), (0, 15, 35)), ((255, 90, 200), (35, 0, 30))]  # facts_psych: violet / cyan / magenta
 
 
 def next_script(channel="facts"):
@@ -138,10 +139,10 @@ def _jitter(grade, rng):
 
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
-          cta=True):
+          cta=True, styles=None):
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts)."""
     W, H = size; land = W > H; X = (W - 1000) // 2  # overlays are 1000 px wide
-    rng = random.Random(seed); style = STYLES[style_idx % len(STYLES)]
+    rng = random.Random(seed); styles = styles or STYLES; style = styles[style_idx % len(styles)]
     vr = random.Random(f"look{seed}")  # separate stream: anti-template variety never shifts clip picks
     cap_look, hook_look, cap_pos = vr.randrange(3), vr.randrange(3), vr.uniform(0.55, 0.65)
     cut_len = vr.choice((2.4, 3.0, 3.6)); pan = vr.choice((0.0, 0.0, -0.15, 0.15))  # cut length (s), horizontal zoom anchor

@@ -1,0 +1,30 @@
+{
+ "id": "021",
+ "topic": "social psychology",
+ "title": "Rejection really hurts",
+ "hook": "Rejection hurts like physical pain.",
+ "hook_text": "REJECTION REALLY HURTS",
+ "lines": [
+  {
+   "text": "In a 2003 study, people played a simple online ball toss game, then got left out by the other players.",
+   "visual": "computer game",
+   "visual2": "lonely person"
+  },
+  {
+   "text": "Brain scans showed activity in areas that also respond to physical pain.",
+   "visual": "brain scan",
+   "visual2": "mri machine"
+  },
+  {
+   "text": "In a 2010 study, people taking a daily painkiller for three weeks reported fewer hurt feelings than people on placebo.",
+   "visual": "pills",
+   "visual2": "calendar"
+  },
+  {
+   "text": "Scientists still debate how close social pain and physical pain really are.",
+   "visual": "sad woman alone",
+   "visual2": "friends leaving"
+  }
+ ],
+ "source": "Eisenberger et al. 2003 Science; DeWall et al. 2010 Psychological Science"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "015",
+ "topic": "mind",
+ "title": "Expensive placebos work better",
+ "hook": "Expensive fake pills worked better.",
+ "hook_text": "PRICIER PLACEBO, LESS PAIN",
+ "lines": [
+  {
+   "text": "In a 2008 study, volunteers got mild electric shocks before and after taking a new painkiller.",
+   "visual": "pills in hand",
+   "visual2": "laboratory"
+  },
+  {
+   "text": "The pill was a placebo. Half were told it cost 2.50 dollars a dose. The other half, that it was marked down to 10 cents.",
+   "visual": "price tag",
+   "visual2": "pharmacy shelf"
+  },
+  {
+   "text": "85 percent of the full price group reported less pain, versus 61 percent with the cheap pill.",
+   "visual": "relieved man",
+   "visual2": "doctor"
+  },
+  {
+   "text": "Same sugar pill. Only the price changed.",
+   "visual": "sugar pills",
+   "visual2": "white pills"
+  }
+ ],
+ "source": "Waber, Shiv, Carmon & Ariely 2008 JAMA"
+}
