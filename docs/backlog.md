@@ -26,16 +26,16 @@ Long-form earns ~10-30x per view vs Shorts (AIR: Shorts RPM 3-14% of long-form; 
 - [x] **Idea switch flag:** (done: hits.py + report.py) a channel with 25+ Shorts and no hit (3x median) gets flagged in state/report.md with "change the idea, not the posting time".
 - [x] 2026-12-18 (pacer/longform-queue-fallback) **Long-form facts EN was starving:** 2/week x ~14 scripts vs ~19 Shorts scripts/week, only 2 posted, so every run skipped. Now falls back to the newest queued scripts (hit follow-ups stay for Shorts).
 - [x] 2026-12-18 (pacer/longform-cold-open) **Long-form cold open (retention):** long-form facts intro opens with the strangest fact from a later chapter as a teaser (open loop) before the "grab a drink" line; first 30 s decide long-form retention.
-- [ ] **Long-form FR + PT facts** (LANG entries in longform_facts.py, weekly, gated on the channel token). Python part only; the workflow file needs Jacob (bot token can't push workflows).
+- [ ] in progress 2026-12-18 (longform-intl, PC chat) **Long-form FR + PT facts** (LANG entries in longform_facts.py, weekly, gated on the channel token). Python part only; the workflow file needs Jacob (bot token can't push workflows).
 - [ ] **Long-form priority:** from 2027-02-01 Shorts ads need 10M views/90 days for existing YPP channels (20M to join); long-form has no such bar. Put long-form quality (thumbnails, retention, weekly cadence on every live channel) ahead of new Shorts languages.
 - [x] 2026-12-18 (tiktok-fix) **TikTok fix** (Jacob wants TikTok kept, 2026-12-17): find why sandbox uploads stay PROCESSING_UPLOAD (try PULL_FROM_URL from a verified domain, chunk sizes, video specs per TikTok docs, compare with working open-source posters on GitHub). Then prepare the production app review: app description, demo video plan, scopes. Write findings to docs/tiktok.md.
 - [x] 2026-12-17 (facts-variety2) **Anti-template variation for facts**: 3 caption styles, 2-3 layouts, voice per script, random clip grading, so videos don't look mass-produced (YouTube inauthentic-content policy).
 
 - [x] 2026-12-18 (facts-ja, quiz-es, motivation-pt, link-site, meta-reels, pinterest-pins, tiktok-fix; plus reliability-review, quiz-bank-audit, facts-psych, playlists) Merge facts-ja, quiz-es, motivation-pt, link-site, meta-reels, pinterest-pins, tiktok-fix after rebasing on main + green smoke.
-- [ ] in progress 2026-12-18 (playlists) Auto topic playlists per channel (draft in fvn-playlists), never breaks uploads.
-- [ ] in progress 2026-12-18 (facts-psych) Second English facts channel (psychology facts), highest RPM language.
-- [ ] in progress 2026-12-18 (reliability-review) Audit all produce/upload workflows for silent failures, quota exhaustion, state-save races; fix + alert in report.md.
-- [ ] in progress 2026-12-18 (quiz-bank-audit) Check quiz question bank for wrong answers/duplicates (wrong answers kill trust + comments).
+- [x] (merged 2026-12-18) (playlists) Auto topic playlists per channel (draft in fvn-playlists), never breaks uploads.
+- [x] (merged 2026-12-18) (facts-psych) Second English facts channel (psychology facts), highest RPM language.
+- [x] (merged 2026-12-18) (reliability-review) Audit all produce/upload workflows for silent failures, quota exhaustion, state-save races; fix + alert in report.md.
+- [x] (merged 2026-12-18) (quiz-bank-audit) Check quiz question bank for wrong answers/duplicates (wrong answers kill trust + comments).
 - [x] 2026-12-18 (quiz-pt) Portuguese quiz
 - [x] 2026-12-18 merged (facts-de) **German facts channel** `facts_de`: Piper de_DE-thorsten-high (kokoro has no German), 46 scripts, gated produce-facts-de.yml (needs YT_REFRESH_TOKEN_FACTS_DE or state/yt_facts_de.enc). Left: Jacob creates the channel + youtube-auth facts_de.
 - [ ] Digital products (3 PDFs, draft in fvn-digital-products/products), sell via Payhip/Gumroad once Jacob signs up.
