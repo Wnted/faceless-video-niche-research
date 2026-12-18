@@ -100,5 +100,24 @@
    "first_clip": null
   },
   "created": "2026-12-18T13:41:38.190473+00:00"
+ },
+ {
+  "ep": 9,
+  "title": "Your eyes will hate round 6. Find the odd flag \ud83d\udea9",
+  "arms": {
+   "hook": "Your eyes will hate round 6.",
+   "voice": "af_nicole",
+   "theme": "4",
+   "format": "flags"
+  },
+  "fp": {
+   "title_pattern": "flags your eyes|L1",
+   "hook_layout": "Your eyes will hate round 6.",
+   "caption_look": "flags",
+   "voice": "af_nicole",
+   "theme_format": "4",
+   "first_clip": null
+  },
+  "created": "2026-12-18T19:22:06.964664+00:00"
  }
 ]
