@@ -23,6 +23,9 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
 import json, sys
 from pathlib import Path
 
+if "--kind" in sys.argv and sys.argv[sys.argv.index("--kind") + 1] == "explained":  # one-topic long-form scripts
+    import check_explained; check_explained.main()
+
 ROOT = Path(__file__).resolve().parent.parent
 CH = sys.argv[sys.argv.index("--channel") + 1] if "--channel" in sys.argv else "facts"
 QUEUE, DONE = ROOT / "scripts" / CH / "queue", ROOT / "scripts" / CH / "done"

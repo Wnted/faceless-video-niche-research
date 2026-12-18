@@ -1,0 +1,74 @@
+name: longform-explained
+# One-topic explained 16:9 video (9-12 min, 5+ chapters) on the Facts channel, from scripts/longform_explained/queue.
+# Weekly Sunday 14:17 UTC. Dry run: Actions > longform-explained > Run workflow with upload=false (mp4 kept as artifact).
+# TEMP: the push trigger below exists only so the branch can be dry-run before this file is on main; remove it after merge.
+on:
+  schedule: [{cron: "17 14 * * 0"}]
+  workflow_dispatch:
+    inputs:
+      privacy: {description: 'YouTube privacy for this run', default: '', type: string}
+      upload: {description: "'false' = render only: no upload, no state save, mp4 kept as a run artifact", default: 'true', type: string}
+      test: {description: "'true' = only the first 2 chapters (quick smoke test, never uploads)", default: 'false', type: string}
+  push:   # TEMP dry run from the feature branch
+    branches: [longform-explained]
+    paths: [.github/workflows/longform-explained.yml]
+permissions: {contents: write}
+concurrency: {group: state}
+env:
+  TEST: ${{ inputs.test == 'true' }}
+  DRY: ${{ inputs.upload == 'false' || github.event_name == 'push' }}
+jobs:
+  gate:   # only run once a stock clip key + the Facts channel's YouTube login exist
+    runs-on: ubuntu-latest
+    outputs: {go: "${{ steps.g.outputs.go }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: state}
+      - id: g
+        env: {P: "${{ secrets.PEXELS_API_KEY || secrets.PIXABAY_API_KEY }}", T: "${{ secrets.YT_REFRESH_TOKEN_FACTS }}"}
+        run: |
+          if [ -n "$P" ] && { [ -f state/yt_facts.enc ] || [ -n "$T" ]; }; then echo go=true >> $GITHUB_OUTPUT
+          else echo "Not set up yet (needs PEXELS_API_KEY or PIXABAY_API_KEY + youtube-auth for facts) - skipping"; echo go=false >> $GITHUB_OUTPUT; fi
+  make:
+    needs: gate
+    if: (needs.gate.outputs.go == 'true' || github.event_name == 'push' || inputs.upload == 'false') && vars.PAUSED != 'true' && vars.PAUSED_FACTS != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache@v4
+        with: {path: models, key: kokoro-v1.0-int8}
+      - run: |
+          mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
+          [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
+      - run: pip install -q -r requirements.txt
+      - name: Check scripts
+        run: python src/check_scripts.py --kind explained
+      - name: Render
+        env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
+        run: python src/longform_explained.py --out out ${{ env.TEST == 'true' && '--test' || '' }} ${{ env.DRY == 'true' && '--dry' || '' }}
+      - name: Keep test render
+        if: env.TEST == 'true' || env.DRY == 'true'
+        uses: actions/upload-artifact@v4
+        with: {name: longform-explained-test, path: "out/*", retention-days: 7}
+      - name: Upload to YouTube
+        if: env.TEST != 'true' && env.DRY != 'true' && hashFiles('out/*.json') != ''
+        env:
+          YT_TOKEN_CHANNEL: facts
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_FACTS }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
+          AFFILIATE_LINE: ${{ vars.AFFILIATE_FACTS }}
+          YT_CATEGORY: '27'
+          YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
+        run: python src/upload_youtube.py out/*.json
+      - name: Save state
+        if: env.TEST != 'true' && env.DRY != 'true'
+        run: |
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add state; git commit -qm "state: new explained long-form video" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
