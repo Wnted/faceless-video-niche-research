@@ -10,7 +10,7 @@ on:
       status_id: {description: 'Only check this publish_id instead of posting', default: '', type: string}
       reencode: {description: 'Re-encode audio to 48 kHz first', default: false, type: boolean}
 permissions: {contents: write}
-concurrency: {group: state}
+concurrency: {group: state-tiktok-post}
 jobs:
   post:
     runs-on: ubuntu-latest
@@ -52,4 +52,4 @@ jobs:
         run: |
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
           git add state; git commit -qm "tiktok: refresh tokens" || exit 0
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          bash scripts/push_state.sh

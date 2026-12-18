@@ -8,7 +8,7 @@ on:
       min: {description: 'minimum new quiz videos needed', default: '8', type: string}
       upload: {description: "'false' = render only: no upload, no state save, mp4 kept as a run artifact", default: 'true', type: string}
 permissions: {contents: write}
-concurrency: {group: state}
+concurrency: {group: state-quiz}
 env:
   YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
   DRY: ${{ inputs.upload == 'false' }}
@@ -44,4 +44,4 @@ jobs:
         run: |
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
           git add state; git commit -qm "state: long-form compilation" || exit 0
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          bash scripts/push_state.sh
