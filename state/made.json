@@ -119,5 +119,24 @@
    "first_clip": null
   },
   "created": "2026-12-18T19:22:06.964664+00:00"
+ },
+ {
+  "ep": 10,
+  "title": "Guess the 10 Baby Animals: Number 8 is the real test \u2705",
+  "arms": {
+   "hook": "Number {k} is the real test",
+   "voice": "af_bella",
+   "theme": "1",
+   "format": "listfill"
+  },
+  "fp": {
+   "title_pattern": "listfill number k|L1",
+   "hook_layout": "Number {k} is the real test",
+   "caption_look": "listfill",
+   "voice": "af_bella",
+   "theme_format": "1",
+   "first_clip": null
+  },
+  "created": "2026-12-18T22:26:41.763825+00:00"
  }
 ]

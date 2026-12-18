@@ -112,5 +112,24 @@
    "first_clip": null
   },
   "title": "Your eyes will hate round 6. Find the odd flag \ud83d\udea9"
+ },
+ {
+  "id": "g_MNhEGSu_o",
+  "published": "2026-12-18T22:26:44.253972+00:00",
+  "arms": {
+   "hook": "Number {k} is the real test",
+   "voice": "af_bella",
+   "theme": "1",
+   "format": "listfill"
+  },
+  "fp": {
+   "title_pattern": "listfill number k|L1",
+   "hook_layout": "Number {k} is the real test",
+   "caption_look": "listfill",
+   "voice": "af_bella",
+   "theme_format": "1",
+   "first_clip": null
+  },
+  "title": "Guess the 10 Baby Animals: Number 8 is the real test \u2705"
  }
 ]
