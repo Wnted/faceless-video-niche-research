@@ -1,0 +1,30 @@
+{
+ "id": "020",
+ "topic": "körper",
+ "pattern": "what_if",
+ "title": "Was passiert, wenn du drei Tage nichts trinkst?",
+ "hook": "Nach etwa drei Tagen ohne Wasser wird es lebensgefährlich.",
+ "hook_text": "3 TAGE OHNE WASSER",
+ "lines": [
+  {
+   "text": "Dein Körper besteht zu etwa 60 Prozent aus Wasser, und du verlierst es ständig durch Atmen, Schwitzen und Toilette.",
+   "visual": "water glass",
+   "visual2": "thirsty man"
+  },
+  {
+   "text": "Schon nach wenigen Stunden bekommst du Kopfschmerzen und kannst dich schlechter konzentrieren.",
+   "visual": "headache",
+   "visual2": "dry mouth"
+  },
+  {
+   "text": "Dein Blut wird dicker, der Kreislauf muss schwerer arbeiten, und die Nieren stellen irgendwann ihre Arbeit ein.",
+   "visual": "kidney",
+   "visual2": "heart beat"
+  },
+  {
+   "text": "Deshalb gilt die Faustregel: Drei Tage ohne Wasser, drei Wochen ohne Essen. Nimm dir also immer eine Flasche mit.",
+   "visual": "water bottle",
+   "visual2": "pouring water"
+  }
+ ]
+}

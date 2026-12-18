@@ -32,6 +32,8 @@ jobs:
           FACTS_PSYCH_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_PSYCH || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
           FACTS_PSYCH_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_PSYCH || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
           FACTS_FR_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_FR || secrets.YT_CLIENT_ID_ES || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
+          FACTS_DE_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_DE || secrets.YT_CLIENT_ID_ES || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
+          FACTS_DE_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_DE || secrets.YT_CLIENT_SECRET_ES || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
           FACTS_FR_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_FR || secrets.YT_CLIENT_SECRET_ES || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
           MOTIVATION_ES_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_ES || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
           MOTIVATION_ES_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_ES || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}

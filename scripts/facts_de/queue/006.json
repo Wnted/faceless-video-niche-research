@@ -1,0 +1,30 @@
+{
+ "id": "006",
+ "topic": "körper",
+ "pattern": "what_if",
+ "title": "Was passiert, wenn du drei Tage nicht schläfst?",
+ "hook": "Nach 72 Stunden ohne Schlaf siehst du Dinge, die nicht da sind.",
+ "hook_text": "3 TAGE OHNE SCHLAF",
+ "lines": [
+  {
+   "text": "Schon nach einer durchwachten Nacht sinkt deine Reaktionszeit, ungefähr so, als hättest du Alkohol getrunken.",
+   "visual": "tired man",
+   "visual2": "alarm clock"
+  },
+  {
+   "text": "Nach zwei Tagen schläft dein Gehirn in kurzen Mikroschlafen von ein paar Sekunden ein, auch mit offenen Augen.",
+   "visual": "yawning",
+   "visual2": "driving at night"
+  },
+  {
+   "text": "Nach drei Tagen kommen Halluzinationen und Wahnvorstellungen dazu.",
+   "visual": "dark room",
+   "visual2": "sleepless eyes"
+  },
+  {
+   "text": "Der Schüler Randy Gardner blieb 1964 elf Tage wach und schlief danach etwa 14 Stunden am Stück.",
+   "visual": "sleeping person",
+   "visual2": "bedroom night"
+  }
+ ]
+}

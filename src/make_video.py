@@ -81,7 +81,7 @@ def main():
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
-    if a.channel in ("facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "facts_ja", "motivation_pt", "facts_psych"):
+    if a.channel in ("facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_de", "facts_hi", "motivation_es", "facts_ja", "motivation_pt", "facts_psych"):
         return make_facts(a, seed, rng)
     if a.channel in ("quiz_es", "quiz_pt"):
         return make_quiz_lang(a, seed, rng)
@@ -240,6 +240,7 @@ def make_facts(a, seed, rng):
     voices = {"motivation": ["am_adam", "bm_george", "am_michael"], "facts_es": ["ef_dora", "em_alex", "em_santa"],
               "facts_pt": ["pf_dora", "pm_alex", "pm_santa"],
               "facts_fr": ["ff_siwis"],
+              "facts_de": ["de_DE-thorsten-high"],  # Piper (kokoro has no German)
               "facts_psych": ["af_heart", "af_bella", "am_fenrir"],
               "facts_hi": ["hf_alpha", "hf_beta", "hm_omega", "hm_psi"],
               "motivation_es": ["em_alex", "em_santa"],
@@ -307,6 +308,15 @@ def make_facts(a, seed, rng):
                 f"#lesaviezvous #culturegenerale #anecdote #{t} #shorts\n{cr}")
         cap = f"{sc['title']} 🤯 #lesaviezvous #culturegenerale #anecdote"
         tags = ["le saviez-vous", "anecdotes", "culture générale", sc["topic"], "faits", "shorts"]
+    elif ch == "facts_de":  # German facts Shorts: Piper voice (kokoro has no German), visual search terms stay English
+        import piper_tts
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, piper_tts.factory(1.08), seed, badge=None, cta=False)
+        title = f"{sc['title']} #fakten #shorts"[:100]
+        cr = facts.credit().replace("Video clips:", "Videoclips:").replace(" and ", " und ") + "\nStimme: Thorsten-Voice (CC0)"
+        desc = (f"{sc['title']}\n\nFolge für jeden Tag einen neuen Fakt.\n\n"
+                f"#fakten #wusstestdu #wissen #{t} #shorts\n{cr}")
+        cap = f"{sc['title']} 🤯 #fakten #wusstestdu #wissen"
+        tags = ["fakten", "wusstest du", "wissen", "interessante fakten", sc["topic"], "shorts"]
     elif ch == "facts_psych":  # psychology facts: own voices, violet/cyan caption palette, moodier grade, source in description
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.0), seed, badge=None, cta=False,
                           grade="eq=brightness=-0.09:saturation=0.85:contrast=1.08", styles=facts.STYLES_PSYCH)

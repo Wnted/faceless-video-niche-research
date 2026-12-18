@@ -306,5 +306,36 @@
    "{Topic} Quiz: Can You Get 10/10?"
   ],
   "avoid": []
+ },
+ "facts_de": {
+  "patterns": {
+   "why_question": "Warum {Ding} {seltsame Sache}? Titel = eine Frage zu EINEM Alltagsding, Hook = die Antwort zuerst",
+   "what_if": "Was passiert, wenn du ...? Du-Szenario, echte Wissenschaft",
+   "hidden_story": "Wozu {Alltagsding} {Detail}? Hook = die Enthüllung"
+  },
+  "hooks": [
+   "Antwort zuerst, 5-9 Wörter",
+   "Szenario in der 2. Person"
+  ],
+  "topics": [
+   "Alltagsdinge",
+   "Körper",
+   "Essen",
+   "Technik",
+   "Natur"
+  ],
+  "length_s": [
+   25,
+   45
+  ],
+  "title_templates": [
+   "Warum {Ding} {Sache}?",
+   "Was passiert, wenn du {X}?",
+   "Wozu hat {Ding} {Detail}?"
+  ],
+  "avoid": [
+   "wusstest du nicht",
+   "unglaubliche fakten"
+  ]
  }
 }

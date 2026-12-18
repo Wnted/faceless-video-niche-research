@@ -1,0 +1,30 @@
+{
+ "id": "015",
+ "topic": "natur",
+ "pattern": "why_question",
+ "title": "Warum ist der Himmel blau?",
+ "hook": "Der Himmel ist nicht blau, sondern wird nur blau gestreut.",
+ "hook_text": "WARUM IST DER HIMMEL BLAU?",
+ "lines": [
+  {
+   "text": "Sonnenlicht enthält alle Farben. In der Luft trifft es auf Moleküle, die kurzwelliges Licht viel stärker streuen.",
+   "visual": "blue sky",
+   "visual2": "sun rays"
+  },
+  {
+   "text": "Blaues Licht fliegt dadurch in alle Richtungen und erreicht dich von überall am Himmel.",
+   "visual": "sky clouds",
+   "visual2": "light prism"
+  },
+  {
+   "text": "Violettes Licht wird sogar noch stärker gestreut, aber die Sonne sendet davon wenig, und unsere Augen sehen es schlecht.",
+   "visual": "prism light",
+   "visual2": "eye closeup"
+  },
+  {
+   "text": "Am Abend ist der Weg des Lichts durch die Luft länger, das Blau ist weg, und der Himmel wird rot.",
+   "visual": "sunset",
+   "visual2": "red sky"
+  }
+ ]
+}

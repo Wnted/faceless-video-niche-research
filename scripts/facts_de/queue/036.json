@@ -1,0 +1,30 @@
+{
+ "id": "036",
+ "topic": "essen",
+ "pattern": "why_question",
+ "title": "Warum brennt Chili im Mund?",
+ "hook": "Chili täuscht dein Gehirn, dass du dich verbrennst.",
+ "hook_text": "CHILI: ALARM FÜR DEIN GEHIRN",
+ "lines": [
+  {
+   "text": "Der Scharfstoff heißt Capsaicin und bindet an einen Rezeptor in deiner Zunge.",
+   "visual": "chili peppers",
+   "visual2": "chili closeup"
+  },
+  {
+   "text": "Dieser Rezeptor schlägt normalerweise bei Temperaturen ab etwa 43 Grad Alarm, also bei Hitze.",
+   "visual": "thermometer",
+   "visual2": "hot sauce"
+  },
+  {
+   "text": "Dein Gehirn meldet Verbrennung, obwohl nichts brennt, und dir rinnt die Nase.",
+   "visual": "man eating spicy",
+   "visual2": "sweating"
+  },
+  {
+   "text": "Gegen die Schärfe hilft Milch, weil das Eiweiß Casein den Scharfstoff bindet. Wasser hilft kaum.",
+   "visual": "milk glass",
+   "visual2": "pouring milk"
+  }
+ ]
+}

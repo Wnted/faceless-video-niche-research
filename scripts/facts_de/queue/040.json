@@ -1,0 +1,30 @@
+{
+ "id": "040",
+ "topic": "alltag",
+ "pattern": "hidden_story",
+ "title": "Warum haben Münzen einen geriffelten Rand?",
+ "hook": "Der Rand schützte früher das Geld vor Dieben.",
+ "hook_text": "DER RAND MACHT MÜNZEN SICHER",
+ "lines": [
+  {
+   "text": "Früher bestanden Münzen aus echtem Gold und Silber. Und manche Betrüger feilten ein bisschen vom Rand ab.",
+   "visual": "old coins",
+   "visual2": "gold coins"
+  },
+  {
+   "text": "Sie sammelten das Edelmetall, gaben die Münze weiter, und niemand merkte es sofort.",
+   "visual": "coin clipping",
+   "visual2": "silver"
+  },
+  {
+   "text": "Ein geriffelter Rand verhindert das, denn Feilspuren fallen sofort auf.",
+   "visual": "coin edge closeup",
+   "visual2": "coins pile"
+  },
+  {
+   "text": "Heute ist das Metall der Münzen kaum etwas wert, aber der Rand bleibt als Tradition.",
+   "visual": "euro coin",
+   "visual2": "coin edge"
+  }
+ ]
+}

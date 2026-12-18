@@ -1,0 +1,30 @@
+{
+ "id": "027",
+ "topic": "physik",
+ "pattern": "why_question",
+ "title": "Warum vertauscht ein Spiegel links und rechts, aber nicht oben und unten?",
+ "hook": "Ein Spiegel vertauscht gar nicht links und rechts.",
+ "hook_text": "DER SPIEGEL TÄUSCHT DICH",
+ "lines": [
+  {
+   "text": "Der Spiegel dreht die Richtung von vorn nach hinten um. Dein Spiegelbild schaut dich an.",
+   "visual": "mirror reflection",
+   "visual2": "bathroom mirror"
+  },
+  {
+   "text": "Deine rechte Hand ist im Spiegel immer noch auf der rechten Seite des Raums, aber das Bild schaut in die Gegenrichtung.",
+   "visual": "hand mirror",
+   "visual2": "man mirror"
+  },
+  {
+   "text": "Wir denken nur, dass links und rechts getauscht sind, weil wir uns gedanklich umdrehen und uns dem Bild gegenüberstellen.",
+   "visual": "person turning",
+   "visual2": "mirror"
+  },
+  {
+   "text": "Würdest du dich auf den Kopf stellen, würde das Spiegelbild trotzdem nicht oben und unten tauschen.",
+   "visual": "handstand",
+   "visual2": "mirror reflection"
+  }
+ ]
+}

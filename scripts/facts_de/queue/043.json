@@ -1,0 +1,30 @@
+{
+ "id": "043",
+ "topic": "natur",
+ "pattern": "what_if",
+ "title": "Was wäre, wenn du auf den Grund des Marianengrabens tauchst?",
+ "hook": "Dort drückt mehr als das Tausendfache vom normalen Luftdruck auf dich.",
+ "hook_text": "TIEFER ALS DER EVEREST HOCH IST",
+ "lines": [
+  {
+   "text": "Der Marianengraben ist knapp 11 Kilometer tief, tiefer als der Mount Everest hoch ist.",
+   "visual": "deep ocean",
+   "visual2": "ocean depth"
+  },
+  {
+   "text": "Am Grund herrscht ein Druck von mehr als tausend Bar. Das ist etwa eine Tonne auf jedem Quadratzentimeter deiner Haut.",
+   "visual": "pressure",
+   "visual2": "submarine"
+  },
+  {
+   "text": "Ohne ein Spezial-U-Boot würde dich der Druck sofort zerdrücken.",
+   "visual": "submarine",
+   "visual2": "ocean dark"
+  },
+  {
+   "text": "Trotzdem leben dort Tiere wie Flohkrebse und winzige Fische, die genau an diesen Druck angepasst sind.",
+   "visual": "deep sea creatures",
+   "visual2": "sea creature"
+  }
+ ]
+}

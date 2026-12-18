@@ -1,0 +1,30 @@
+{
+ "id": "009",
+ "topic": "alltag",
+ "pattern": "why_question",
+ "title": "Warum sind Kanaldeckel rund?",
+ "hook": "Ein runder Deckel kann nie in sein Loch fallen.",
+ "hook_text": "WARUM IST DER DECKEL RUND?",
+ "lines": [
+  {
+   "text": "Ein Kreis hat in jeder Richtung die gleiche Breite. Ein Quadrat ist an der Diagonale länger als an der Seite.",
+   "visual": "manhole cover",
+   "visual2": "circle shape"
+  },
+  {
+   "text": "Ein quadratischer Deckel könnte also schräg gedreht in die Öffnung rutschen und in die Tiefe fallen.",
+   "visual": "square manhole",
+   "visual2": "falling down"
+  },
+  {
+   "text": "Dazu kommt, dass ein runder Deckel leicht zu rollen ist, und er muss nicht in eine bestimmte Richtung passen.",
+   "visual": "worker rolling cover",
+   "visual2": "street repair"
+  },
+  {
+   "text": "Deshalb ist der Kanaldeckel auf der Straße fast überall auf der Welt rund.",
+   "visual": "street manhole",
+   "visual2": "city road"
+  }
+ ]
+}

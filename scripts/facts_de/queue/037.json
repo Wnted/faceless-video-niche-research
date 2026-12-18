@@ -1,0 +1,30 @@
+{
+ "id": "037",
+ "topic": "essen",
+ "pattern": "why_question",
+ "title": "Warum sind Brezeln braun und glänzend?",
+ "hook": "Die Brezel wird vor dem Backen in Lauge getaucht.",
+ "hook_text": "BREZEL: BAD IN LAUGE",
+ "lines": [
+  {
+   "text": "Der Teig kommt kurz in verdünnte Natronlauge, bevor er in den Ofen geht.",
+   "visual": "pretzel",
+   "visual2": "pretzel dough"
+  },
+  {
+   "text": "Die Lauge verändert die Oberfläche, und beim Backen läuft die Bräunungsreaktion viel schneller und stärker ab.",
+   "visual": "bakery oven",
+   "visual2": "baking"
+  },
+  {
+   "text": "Dadurch bekommt die Brezel ihre dunkle Farbe, den Glanz und den besonderen Geschmack.",
+   "visual": "pretzel closeup",
+   "visual2": "bavarian pretzel"
+  },
+  {
+   "text": "Beim Backen reagiert die Lauge ab, und die Brezel ist völlig unbedenklich.",
+   "visual": "oktoberfest",
+   "visual2": "pretzel salt"
+  }
+ ]
+}

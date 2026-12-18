@@ -1,0 +1,30 @@
+{
+ "id": "017",
+ "topic": "essen",
+ "pattern": "why_question",
+ "title": "Warum wird Honig nie schlecht?",
+ "hook": "Honig verdirbt nicht, weil Bakterien darin austrocknen.",
+ "hook_text": "HONIG VERDIRBT NIE",
+ "lines": [
+  {
+   "text": "Honig enthält sehr wenig Wasser, und Bakterien brauchen Wasser zum Wachsen.",
+   "visual": "honey dripping",
+   "visual2": "honey jar"
+  },
+  {
+   "text": "Dazu ist er ziemlich sauer, und durch ein Enzym der Bienen entsteht in kleinen Mengen Wasserstoffperoxid, das Keime abtötet.",
+   "visual": "honey bee",
+   "visual2": "honeycomb"
+  },
+  {
+   "text": "Deshalb soll Honig in ägyptischen Gräbern nach Jahrtausenden noch essbar gewesen sein.",
+   "visual": "egypt tomb",
+   "visual2": "old jar"
+  },
+  {
+   "text": "Nur Feuchtigkeit kann ihn verderben, also schließ das Glas, damit der Honig trocken bleibt.",
+   "visual": "honey spoon",
+   "visual2": "honey jar closed"
+  }
+ ]
+}

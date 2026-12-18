@@ -1,0 +1,30 @@
+{
+ "id": "045",
+ "topic": "körper",
+ "pattern": "what_if",
+ "title": "Was wäre, wenn du nie wieder deine Fingernägel schneidest?",
+ "hook": "Der Weltrekord liegt bei über neun Metern, nur an einer Hand.",
+ "hook_text": "NIE WIEDER NÄGEL SCHNEIDEN",
+ "lines": [
+  {
+   "text": "Fingernägel wachsen ungefähr drei Millimeter pro Monat, im Sommer etwas schneller als im Winter.",
+   "visual": "fingernails",
+   "visual2": "hand closeup"
+  },
+  {
+   "text": "Ohne Schneiden würden sie irgendwann abbrechen oder sich einrollen und das Greifen schwer machen.",
+   "visual": "long nails",
+   "visual2": "curling nail"
+  },
+  {
+   "text": "Der Inder Shridhar Chillal ließ seine Nägel über 60 Jahre wachsen, die fünf Nägel an der linken Hand maßen zusammen über neun Meter.",
+   "visual": "world record",
+   "visual2": "long fingernails"
+  },
+  {
+   "text": "Er schnitt sie erst 2018 ab. Deine Nägel wachsen dagegen nur ein paar Millimeter im Monat.",
+   "visual": "scissors",
+   "visual2": "hand"
+  }
+ ]
+}

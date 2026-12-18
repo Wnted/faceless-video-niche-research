@@ -1,0 +1,30 @@
+{
+ "id": "005",
+ "topic": "physik",
+ "pattern": "what_if",
+ "title": "Was passiert, wenn du eine Münze vom Empire State Building wirfst?",
+ "hook": "Die Münze tötet niemanden, sie tut höchstens weh.",
+ "hook_text": "MÜNZE AUS 380 METERN",
+ "lines": [
+  {
+   "text": "Eine Münze ist klein und flach. Sie taumelt beim Fallen und die Luft bremst sie stark.",
+   "visual": "coin falling",
+   "visual2": "empire state building"
+  },
+  {
+   "text": "Ab einer gewissen Geschwindigkeit bremst der Luftwiderstand genauso stark, wie die Schwerkraft zieht.",
+   "visual": "skyscraper view down",
+   "visual2": "air resistance"
+  },
+  {
+   "text": "Das ist bei einer Münze etwa bei 50 bis 80 Kilometern pro Stunde, ungefähr so schnell wie ein schneller Radfahrer.",
+   "visual": "cyclist fast",
+   "visual2": "spinning coin"
+  },
+  {
+   "text": "Das kann einen Fleck oder einen Schreck geben, aber der Mythos vom tödlichen Cent ist falsch.",
+   "visual": "coin closeup",
+   "visual2": "new york street"
+  }
+ ]
+}

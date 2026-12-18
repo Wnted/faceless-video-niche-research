@@ -1,0 +1,30 @@
+{
+ "id": "019",
+ "topic": "körper",
+ "pattern": "what_if",
+ "title": "Was passiert, wenn du nur noch Karotten isst?",
+ "hook": "Deine Haut würde leicht orange werden.",
+ "hook_text": "NUR KAROTTEN: ORANGE HAUT",
+ "lines": [
+  {
+   "text": "In Karotten steckt Beta-Carotin, das dein Körper zu Vitamin A umbaut. Der Rest lagert sich im Fettgewebe unter der Haut ein.",
+   "visual": "carrots",
+   "visual2": "carrot closeup"
+  },
+  {
+   "text": "Nach einigen Wochen bekommen Handflächen, Fußsohlen und Gesicht einen gelblich orangen Ton.",
+   "visual": "orange hand",
+   "visual2": "hand palm"
+  },
+  {
+   "text": "Das nennt man Karotinämie und ist harmlos. Es verschwindet, wenn du wieder abwechslungsreich isst.",
+   "visual": "doctor",
+   "visual2": "colorful vegetables"
+  },
+  {
+   "text": "Aber der Mangel an Eiweiß und Fett wäre auf Dauer das echte Problem, und Karotten allein reichen nicht.",
+   "visual": "carrot field",
+   "visual2": "carrot soup"
+  }
+ ]
+}

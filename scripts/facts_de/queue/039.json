@@ -1,0 +1,30 @@
+{
+ "id": "039",
+ "topic": "alltag",
+ "pattern": "hidden_story",
+ "title": "Wozu ist die kleine Tasche in der Jeans?",
+ "hook": "Die kleine Tasche war früher für eine Taschenuhr.",
+ "hook_text": "DIE KLEINE JEANSTASCHE",
+ "lines": [
+  {
+   "text": "Sie sitzt in der Jeans über der rechten Hosentasche und ist viel zu klein für ein Handy.",
+   "visual": "jeans pocket",
+   "visual2": "small pocket"
+  },
+  {
+   "text": "Als Levi's die Hose 1873 erfand, trugen Arbeiter noch Taschenuhren, und die brauchten Schutz.",
+   "visual": "pocket watch",
+   "visual2": "old workers"
+  },
+  {
+   "text": "In der kleinen Tasche lag die Uhr sicher, ohne bei der Arbeit zu stören.",
+   "visual": "watch pocket",
+   "visual2": "vintage jeans"
+  },
+  {
+   "text": "Heute nutzen die meisten sie für Münzen, Schlüssel oder Ohrstöpsel.",
+   "visual": "coins",
+   "visual2": "earbuds"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "046",
+ "topic": "alltag",
+ "pattern": "what_if",
+ "title": "Was passiert, wenn du einen Löffel Zimt isst?",
+ "hook": "Ein Löffel Zimtpulver kann deine Lunge ernsthaft verletzen.",
+ "hook_text": "ZIMT-CHALLENGE: GEFÄHRLICH",
+ "lines": [
+  {
+   "text": "Zimtpulver ist extrem trocken und saugt den Speichel im Mund sofort auf, du kannst nicht schlucken.",
+   "visual": "cinnamon powder",
+   "visual2": "cinnamon sticks"
+  },
+  {
+   "text": "Du hustest, und das Pulver gelangt als feiner Staub in die Atemwege und reizt die Schleimhaut.",
+   "visual": "coughing",
+   "visual2": "cinnamon"
+  },
+  {
+   "text": "Der Stoff Zimtaldehyd kann die Lunge entzünden. In den USA landeten nach der Challenge Jugendliche im Krankenhaus.",
+   "visual": "hospital",
+   "visual2": "ambulance"
+  },
+  {
+   "text": "Zimt im Essen ist völlig in Ordnung, aber ein ganzer Löffel pur gehört nicht in den Mund.",
+   "visual": "cinnamon roll",
+   "visual2": "spoon cinnamon"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "018",
+ "topic": "alltag",
+ "pattern": "why_question",
+ "title": "Warum streut man im Winter Salz auf die Straße?",
+ "hook": "Salz lässt Eis schmelzen, aber nur bis etwa minus zehn Grad.",
+ "hook_text": "WARUM SALZ AUF EIS?",
+ "lines": [
+  {
+   "text": "Salz senkt den Gefrierpunkt von Wasser. Salzwasser gefriert also erst bei deutlich unter null Grad.",
+   "visual": "salt spreader truck",
+   "visual2": "icy road"
+  },
+  {
+   "text": "Auf dem Eis löst das Salz eine dünne Schicht an, und daraus wird Salzwasser. So ist die Straße nass statt glatt.",
+   "visual": "salt crystals",
+   "visual2": "melting ice"
+  },
+  {
+   "text": "Bei etwa minus zehn Grad wirkt das Streusalz kaum noch, und dann nimmt man Sand oder Splitt.",
+   "visual": "snow road",
+   "visual2": "sand gritting"
+  },
+  {
+   "text": "Dafür schadet Salz Autos und Bäumen, und deshalb ist es in vielen Städten für Privatleute verboten.",
+   "visual": "rusty car",
+   "visual2": "winter street"
+  }
+ ]
+}

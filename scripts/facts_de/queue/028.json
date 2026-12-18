@@ -1,0 +1,30 @@
+{
+ "id": "028",
+ "topic": "weltall",
+ "pattern": "why_question",
+ "title": "Warum sehen wir immer dieselbe Seite vom Mond?",
+ "hook": "Der Mond dreht sich, aber genau einmal pro Umlauf.",
+ "hook_text": "DIE RÜCKSEITE DES MONDES",
+ "lines": [
+  {
+   "text": "Der Mond braucht rund 27 Tage für eine Runde um die Erde, und für eine Drehung um sich selbst ebenfalls.",
+   "visual": "moon",
+   "visual2": "moon orbit"
+  },
+  {
+   "text": "Deshalb zeigt er uns immer dieselbe Seite. Fachleute nennen das gebundene Rotation.",
+   "visual": "moon surface",
+   "visual2": "full moon night"
+  },
+  {
+   "text": "Verursacht haben das die Gezeitenkräfte der Erde, die den Mond über Milliarden von Jahren abgebremst haben.",
+   "visual": "ocean tides",
+   "visual2": "earth moon"
+  },
+  {
+   "text": "Gleichzeitig entfernt er sich jedes Jahr um etwa vier Zentimeter, aber die Vorderseite bleibt gleich.",
+   "visual": "moon landscape",
+   "visual2": "moon rising"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "011",
+ "topic": "essen",
+ "pattern": "why_question",
+ "title": "Warum kommt der Ketchup nicht aus der Flasche?",
+ "hook": "Ketchup wird dünnflüssig, wenn du ihn schüttelst.",
+ "hook_text": "KETCHUP IST EIN SONDERFALL",
+ "lines": [
+  {
+   "text": "Ketchup ist keine normale Flüssigkeit. Im Ruhezustand ist er fast fest, wie ein Gel.",
+   "visual": "ketchup bottle",
+   "visual2": "ketchup"
+  },
+  {
+   "text": "Erst wenn Kraft auf ihn wirkt, brechen die Verbindungen zwischen seinen Teilchen auf, und er fließt.",
+   "visual": "shaking bottle",
+   "visual2": "ketchup pouring"
+  },
+  {
+   "text": "Deshalb hilft es, auf den Flaschenhals zu klopfen, statt einfach nur zu kippen.",
+   "visual": "tapping bottle",
+   "visual2": "ketchup fries"
+  },
+  {
+   "text": "Nach dem Klopfen kommt dann alles auf einmal, und deine Pommes schwimmen im Ketchup.",
+   "visual": "french fries",
+   "visual2": "ketchup splash"
+  }
+ ]
+}

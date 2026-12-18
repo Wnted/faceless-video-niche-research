@@ -1,0 +1,30 @@
+{
+ "id": "032",
+ "topic": "natur",
+ "pattern": "why_question",
+ "title": "Warum geht man im Toten Meer nicht unter?",
+ "hook": "Das Tote Meer ist zehnmal so salzig wie der Ozean.",
+ "hook_text": "WARUM GEHT MAN NICHT UNTER?",
+ "lines": [
+  {
+   "text": "Der Salzgehalt liegt bei etwa 34 Prozent, im Ozean sind es nur rund 3,5 Prozent.",
+   "visual": "dead sea",
+   "visual2": "salt water"
+  },
+  {
+   "text": "Dadurch ist das Wasser deutlich dichter als dein Körper, und du schwimmst automatisch oben.",
+   "visual": "man floating",
+   "visual2": "dead sea float"
+  },
+  {
+   "text": "Man kann dort sogar auf dem Rücken liegen und Zeitung lesen.",
+   "visual": "reading newspaper floating",
+   "visual2": "salt crystals"
+  },
+  {
+   "text": "Aber Vorsicht, das Salz brennt in jedem Kratzer und in den Augen, also lieber nicht untertauchen.",
+   "visual": "salt beach",
+   "visual2": "dead sea shore"
+  }
+ ]
+}

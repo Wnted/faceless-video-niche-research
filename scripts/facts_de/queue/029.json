@@ -1,0 +1,30 @@
+{
+ "id": "029",
+ "topic": "sport",
+ "pattern": "hidden_story",
+ "title": "Warum hat ein Fußball so viele Flicken?",
+ "hook": "Ein klassischer Fußball besteht aus 32 Flächen.",
+ "hook_text": "WARUM 32 FLICKEN?",
+ "lines": [
+  {
+   "text": "Es sind 12 Fünfecke und 20 Sechsecke, und sie ergeben zusammen eine fast runde Kugel.",
+   "visual": "soccer ball",
+   "visual2": "soccer ball closeup"
+  },
+  {
+   "text": "Diese Form kommt aus der Geometrie. Mit Fünf- und Sechsecken lässt sich eine Kugel gut annähern, ohne dass das Leder Falten wirft.",
+   "visual": "geometry shapes",
+   "visual2": "leather panels"
+  },
+  {
+   "text": "Bei der Weltmeisterschaft 1970 in Mexiko kam der Ball in Schwarz und Weiß, weil man ihn so im Fernsehen gut sah.",
+   "visual": "stadium",
+   "visual2": "football match"
+  },
+  {
+   "text": "Heute werden moderne Bälle meist verklebt, aber der Ball im Kopf der Leute sieht immer noch so aus.",
+   "visual": "soccer player",
+   "visual2": "football grass"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "044",
+ "topic": "körper",
+ "pattern": "what_if",
+ "title": "Was passiert, wenn du Kaugummi verschluckst?",
+ "hook": "Der Kaugummi bleibt nicht sieben Jahre im Bauch.",
+ "hook_text": "KAUGUMMI VERSCHLUCKT",
+ "lines": [
+  {
+   "text": "Der Mythos sagt, dass der Kaugummi sieben Jahre lang im Magen bleibt. Das stimmt nicht.",
+   "visual": "chewing gum",
+   "visual2": "gum bubble"
+  },
+  {
+   "text": "Dein Körper kann die Gummibasis nicht verdauen, aber er schiebt sie mit dem restlichen Essen weiter.",
+   "visual": "stomach",
+   "visual2": "digestive system"
+  },
+  {
+   "text": "Nach ein paar Tagen kommt der Kaugummi ganz normal wieder heraus.",
+   "visual": "toilet sign",
+   "visual2": "calendar"
+  },
+  {
+   "text": "Gefährlich wird es nur, wenn ein Kind sehr viele Kaugummis hintereinander verschluckt.",
+   "visual": "child",
+   "visual2": "gum pack"
+  }
+ ]
+}

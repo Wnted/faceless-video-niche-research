@@ -1,0 +1,30 @@
+{
+ "id": "021",
+ "topic": "physik",
+ "pattern": "what_if",
+ "title": "Was wäre, wenn alle Menschen gleichzeitig springen?",
+ "hook": "Die Erde würde sich nicht einmal messbar bewegen.",
+ "hook_text": "ALLE SPRINGEN GLEICHZEITIG",
+ "lines": [
+  {
+   "text": "Acht Milliarden Menschen wiegen zusammen rund 500 Millionen Tonnen. Das klingt nach sehr viel.",
+   "visual": "crowd people",
+   "visual2": "earth from space"
+  },
+  {
+   "text": "Aber die Erde wiegt etwa sechs Trilliarden Tonnen, und im Vergleich sind wir nur ein Staubkorn.",
+   "visual": "dust particle",
+   "visual2": "earth planet"
+  },
+  {
+   "text": "Wenn alle springen, bewegt sich die Erde nur um einen winzigen Bruchteil eines Atoms, den kein Gerät messen kann.",
+   "visual": "atom animation",
+   "visual2": "people jumping"
+  },
+  {
+   "text": "Und nach dem Sprung landen wir alle wieder, und die Erde macht einfach weiter.",
+   "visual": "earth rotation",
+   "visual2": "people landing"
+  }
+ ]
+}

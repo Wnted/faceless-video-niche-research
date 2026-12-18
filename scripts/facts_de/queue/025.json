@@ -1,0 +1,30 @@
+{
+ "id": "025",
+ "topic": "körper",
+ "pattern": "why_question",
+ "title": "Warum kribbelt der Fuß, wenn er eingeschlafen ist?",
+ "hook": "Dein Fuß schläft nicht, sondern der Nerv ist eingeklemmt.",
+ "hook_text": "EINGESCHLAFENER FUSS",
+ "lines": [
+  {
+   "text": "Wenn du lange im Schneidersitz sitzt, drückt dein Gewicht auf einen Nerv im Bein.",
+   "visual": "sitting crossed legs",
+   "visual2": "foot"
+  },
+  {
+   "text": "Der Nerv kann dann seine Signale nicht mehr richtig weiterleiten, und dein Fuß fühlt sich taub an.",
+   "visual": "nerve",
+   "visual2": "numb leg"
+  },
+  {
+   "text": "Sobald du aufstehst, arbeitet der Nerv wieder, und die Signale kommen plötzlich alle durcheinander. Das ist das Kribbeln.",
+   "visual": "walking feet",
+   "visual2": "tingling"
+  },
+  {
+   "text": "Es ist harmlos, und nach einer Minute Bewegung ist der Fuß wieder wach.",
+   "visual": "foot stretch",
+   "visual2": "feet walking"
+  }
+ ]
+}
