@@ -3,7 +3,8 @@
 Re-cuts enough already-posted facts scripts (scripts/facts/done) as widescreen chapters with fresh landscape footage.
 No new writing needed. State: state/longform_facts.json (script ids used). Picks scripts by real TTS length (posted first, then newest queued); exits quietly (no video) if they cannot fill 8:30.
 Writes out/longfacts-<stamp>.mp4/.jpg/.json for upload_youtube.py.  --test: short smoke render. --dry: full length, may use queued scripts, no state change.
---channel facts_es: same video in Spanish from scripts/facts_es (state/longform_facts_es.json, out/longfacts_es-*).
+--channel facts_es|facts_fr|facts_pt: same video in that language from scripts/<channel> (state/longform_<channel>.json, out/longfacts_<lang>-*).
+Workflow for FR/PT: docs/pending-workflows/longform-facts-fr-pt.yml (the bot token can't push workflow files).
 """
 import argparse, datetime as dt, json, random, subprocess, sys, tempfile
 from pathlib import Path
@@ -47,7 +48,40 @@ LANG = {
         desc_end="Videos largos de datos curiosos cada semana, y Shorts todos los días. Suscríbete para no perderte ninguno.",
         hashtags="#datoscuriosos #sabiasque #curiosidades #datos #aprender", topic_tag="datos de {t}",
         tags=["datos curiosos", "sabías que", "curiosidades", "datos increíbles", "datos interesantes",
-              "recopilación de datos curiosos", "cosas que no sabías"], caption="{hook} #datoscuriosos #sabiasque"),
+              "recopilación de datos curiosos", "cosas que no sabías"], caption="{hook} #datoscuriosos #sabiasque",
+        credit=("Clips de video:", " y ")),
+    "facts_fr": dict(
+        hooks=["Des Anecdotes Qui Semblent Fausses Mais Sont Vraies", "Des Faits Fascinants Que Tu Ne Connaissais Pas",
+               "Des Faits Qui Vont Changer Ta Vision du Monde", "Des Anecdotes Incroyables Pour S'endormir"],
+        voices=["ff_siwis"], badge="FAIT", speed=1.0,
+        intro="{hook}. Voici {n} anecdotes en {k} chapitres, et elles sont toutes vraies. "
+              "Installe-toi confortablement et compte combien tu en connaissais déjà.",
+        last="Reste jusqu'à la fin, parce que les derniers chapitres sont les plus étranges.",
+        tease="{t} On y reviendra plus tard.",
+        next="On continue.", end="Abonne-toi pour une nouvelle longue vidéo d'anecdotes chaque semaine.",
+        title="{n} {hook} | Compilation n°{ep}", chapters="Chapitres :", intro_ch="Introduction",
+        desc_top="{n} anecdotes en {k} chapitres. Laquelle t'a le plus surpris ? Dis-le-nous en commentaire.",
+        desc_end="Une longue vidéo d'anecdotes chaque semaine, et des Shorts tous les jours. Abonne-toi pour ne rien manquer.",
+        hashtags="#lesaviezvous #culturegenerale #anecdotes #apprendre", topic_tag="anecdotes {t}",
+        tags=["le saviez-vous", "anecdotes", "culture générale", "faits insolites", "faits incroyables",
+              "compilation d'anecdotes", "choses que tu ne savais pas"], caption="{hook} #lesaviezvous #culturegenerale",
+        credit=("Vidéos :", " et ")),
+    "facts_pt": dict(
+        hooks=["Curiosidades Que Parecem Falsas Mas São Verdade", "Fatos Incríveis Que Você Não Sabia",
+               "Fatos Que Vão Mudar Como Você Vê o Mundo", "Curiosidades Incríveis Para Dormir"],
+        voices=["pf_dora", "pm_alex", "pm_santa"], badge="FATO", speed=1.0,
+        intro="{hook}. Aqui estão {n} curiosidades em {k} capítulos, e todas são verdade. "
+              "Fique à vontade e conte quantas você já sabia.",
+        last="Fique até o final, porque os últimos capítulos são os mais estranhos.",
+        tease="{t} Já, já a gente chega nessa.",
+        next="Vamos para a próxima.", end="Se inscreva para um vídeo longo de curiosidades toda semana.",
+        title="{n} {hook} | Compilação #{ep}", chapters="Capítulos:", intro_ch="Introdução",
+        desc_top="{n} curiosidades em {k} capítulos. Qual te surpreendeu mais? Conta pra gente nos comentários.",
+        desc_end="Vídeos longos de curiosidades toda semana, e Shorts todos os dias. Se inscreva para não perder nenhum.",
+        hashtags="#curiosidades #vocesabia #fatoscuriosos #aprender", topic_tag="curiosidades de {t}",
+        tags=["curiosidades", "você sabia", "fatos curiosos", "fatos incríveis", "fatos interessantes",
+              "compilação de curiosidades", "coisas que você não sabia"], caption="{hook} #curiosidades #vocesabia",
+        credit=("Clipes de vídeo:", " e ")),
 }
 
 
@@ -163,7 +197,7 @@ def main():
     ep = len(used["made"]) + 1
     title = L["title"].format(n=n, hook=hook, ep=ep)[:100]
     cr = facts.credit()
-    if ch == "facts_es": cr = cr.replace("Video clips:", "Clips de video:").replace(" and ", " y ")
+    if L.get("credit"): cr = cr.replace("Video clips:", L["credit"][0]).replace(" and ", L["credit"][1])
     desc = (L["desc_top"].format(n=n, k=len(picked)) + "\n\n" + L["chapters"] + "\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters) + "\n\n" + L["desc_end"] + "\n\n"
             + (cr + "\n\n" if cr else "") + L["hashtags"])

@@ -28,3 +28,11 @@ def test_cold_open_teases_last_chapter_and_falls_back():
     assert lf.facts.hook_visual(o) == "honey jar" and [l["text"] for l in o["lines"]] == ["Intro.", L["last"]]
     assert lf.cold_open([a], "Intro.", "Hook", L)["hook"] == "Intro."
     assert all("tease" in v for v in lf.LANG.values())
+
+
+def test_every_language_formats():
+    for ch, L in lf.LANG.items():
+        assert L["intro"].format(hook="H", n=40, k=10) and L["tease"].format(t="T.")
+        assert L["title"].format(n=40, hook="H", ep=1) and L["desc_top"].format(n=40, k=10)
+        assert L["topic_tag"].format(t="x") and L["caption"].format(hook="H") and L["voices"]
+        assert ch == "facts" or len(L.get("credit", ())) == 2
