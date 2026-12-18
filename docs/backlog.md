@@ -43,7 +43,7 @@ Long-form earns ~10-30x per view vs Shorts (AIR: Shorts RPM 3-14% of long-form; 
 - [x] 2026-12-17 (clip-audit, qa-fixes) Clip relevance audit: render one facts video, extract a frame per line, check it matches the narration; tighten search terms or add a fallback list.
 - [x] 2026-12-18 (facts-hi) Hindi facts channel `facts_hi` (huge views, low RPM) after PT works.
 - [x] 2026-12-18 (longform-thumbs) Thumbnails for long-form: bold text + cutout, A/B through learn arms.
-- [ ] Quiz long-form in Spanish.
+- [ ] in progress 2026-12-18 (longform-quiz-es, PC chat) Quiz long-form in Spanish.
 
 ## Done
 - [x] 2026-12-17 Shorts-to-long-form funnel: "Full video" line on Shorts, top comment with chapters + Amazon links, weekly description refresh (shorts-funnel). Needs re-auth (youtube-auth) per channel for the force-ssl scope; pin comments by hand.
