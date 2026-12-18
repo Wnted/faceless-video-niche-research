@@ -61,5 +61,21 @@ def main():
             print(msg, "-> dispatch failed:", e)
 
 
+def pacer():
+    """GitHub also drops the pacer's hourly cron (none fired 14:20-15:20 UTC on 2026-12-18): start it if no run for 70 min."""
+    try:
+        runs = api("actions/workflows/claude-pacer.yml/runs?per_page=3").get("workflow_runs", [])
+        if any(r.get("status") in ("queued", "in_progress", "waiting", "pending") for r in runs):
+            print("[pacer] running -> ok"); return
+        last = max((dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) for r in runs), default=None)
+        if last and (NOW - last).total_seconds() < 70 * 60:
+            print(f"[pacer] last run {(NOW - last).total_seconds() / 60:.0f} min ago -> ok"); return
+        api("actions/workflows/claude-pacer.yml/dispatches", {"ref": "main", "inputs": {"paced": "true"}})
+        print("[pacer] no run for 70+ min -> dispatched")
+    except Exception as e:
+        print("[pacer] dispatch failed:", e)
+
+
 if __name__ == "__main__":
     main()
+    pacer()

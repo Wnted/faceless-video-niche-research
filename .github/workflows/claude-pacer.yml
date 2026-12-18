@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       task: {description: "Optional: a specific task instead of the next backlog item", required: false}
+      paced: {description: "'true' = behave like the hourly cron (catchup.yml uses it when GitHub drops the cron)", required: false, default: 'false'}
 concurrency: {group: claude-pacer, cancel-in-progress: false}
 permissions: {contents: write, pull-requests: write, actions: write, issues: write, id-token: write}
 jobs:
@@ -22,7 +23,7 @@ jobs:
       - name: Pace (weekly usage vs 85% line)
         id: pace
         if: steps.tok.outputs.ok
-        env: {T: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", FORCE: "${{ github.event_name == 'workflow_dispatch' }}"}
+        env: {T: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", FORCE: "${{ github.event_name == 'workflow_dispatch' && inputs.paced != 'true' }}"}
         run: |
           curl -sS -m 20 https://api.anthropic.com/api/oauth/usage -H "Authorization: Bearer $T" -H "anthropic-beta: oauth-2025-04-20" -o u.json || true
           # fallback: a 1-token Haiku call returns the subscription's unified rate-limit headers (7d/5h utilization + reset)
