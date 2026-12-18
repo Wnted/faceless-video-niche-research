@@ -6,6 +6,7 @@ python src/check_scripts.py --titles -> also prints all used titles (queue + don
 
 Facts writer rules (Shorts are 25-45 s, retention decides reach):
 - 3-5 lines, 60-110 words in total (hook + lines). No cta needed for facts (it is not spoken in Shorts).
+  Exception: pattern "fix_chain" (EN facts / facts_psych) = 4-8 lines, aim 150-220 words (45-90 s, like the 4.8-6.8M winners; 85 is the hard minimum).
 - Hook = the single most shocking concrete claim, under 1.5 s of speech (about 4-7 words), e.g. "An octopus has three hearts."
   Never "X facts that sound fake. Here's why." Then the strongest remaining facts, best first.
 - Every line has "visual" (and optionally "visual2"): concrete stock clip search terms that show exactly what the line says
@@ -49,6 +50,8 @@ HOOK_MAX = 16 if CH == "facts_ja" else 40  # on-screen hook_text characters
 # Quotes must use public-domain wording only (Long/Casaubon Marcus, Gummere Seneca letters, Stewart Seneca essays,
 # Long/Carter/Higginson Epictetus). Never Hays, Robin Campbell, Holiday or other modern translations.
 FORMATS = ("quote", "list", "story")
+# EN fix_chain Shorts run 45-90 s (biggest watched winners), so they get their own (lines, words) range.
+PATTERN_LIMITS = {"fix_chain": ((3, 8), (85, 220))}
 # Daily winners loop (src/winners.py -> docs/winners.md) writes per-channel patterns; writers follow them.
 _WP = ROOT / "data" / "winning_patterns.json"
 PATTERNS = (json.loads(_WP.read_text(encoding="utf-8")).get(CH, {}) if _WP.exists() else {})
@@ -72,8 +75,9 @@ def check(path):
     if s.get("id") and s["id"] != path.stem:
         errs.append(f"id {s['id']!r} != file name {path.stem!r}")
     lines = s.get("lines", [])
-    if not LIMITS[0][0] <= len(lines) <= LIMITS[0][1]:
-        errs.append(f"{len(lines)} lines (want {LIMITS[0][0]}-{LIMITS[0][1]})")
+    lim = PATTERN_LIMITS.get(s.get("pattern"), LIMITS) if CH in ("facts", "facts_psych") else LIMITS
+    if not lim[0][0] <= len(lines) <= lim[0][1]:
+        errs.append(f"{len(lines)} lines (want {lim[0][0]}-{lim[0][1]})")
     for i, l in enumerate(lines, 1):
         if not l.get("text") or not l.get("visual"):
             errs.append(f"line {i} needs text and visual")
@@ -98,8 +102,8 @@ def check(path):
     if len(s.get("hook_text", "")) > HOOK_MAX:
         errs.append(f"hook_text over {HOOK_MAX} chars")
     n = words(s)
-    if not LIMITS[1][0] <= n <= LIMITS[1][1]:
-        errs.append(f"{n} words (want {LIMITS[1][0]}-{LIMITS[1][1]})")
+    if not lim[1][0] <= n <= lim[1][1]:
+        errs.append(f"{n} words (want {lim[1][0]}-{lim[1][1]})")
     return errs
 
 
