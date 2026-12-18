@@ -59,5 +59,27 @@
   },
   "script": "011",
   "created": "2026-12-18T18:25:38.205550+00:00"
+ },
+ {
+  "ep": 5,
+  "title": "Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shorts",
+  "arms": {
+   "voice": "am_adam",
+   "style": "2",
+   "topic": "everyday objects and technology",
+   "title_bar": "none",
+   "labels": "off",
+   "cap_size": "big"
+  },
+  "fp": {
+   "title_pattern": "why are manhole|L1",
+   "hook_layout": "0|none",
+   "caption_look": "0",
+   "voice": "am_adam",
+   "theme_format": "2",
+   "first_clip": "manhole cover"
+  },
+  "script": "181",
+  "created": "2026-12-18T20:27:00.584469+00:00"
  }
 ]

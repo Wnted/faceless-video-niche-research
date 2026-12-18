@@ -57,5 +57,27 @@
   },
   "script": "011",
   "title": "Foods that aren't what you think #foodfacts #shorts"
+ },
+ {
+  "id": "turWI9JCyeM",
+  "published": "2026-12-18T20:27:03.371609+00:00",
+  "arms": {
+   "voice": "am_adam",
+   "style": "2",
+   "topic": "everyday objects and technology",
+   "title_bar": "none",
+   "labels": "off",
+   "cap_size": "big"
+  },
+  "fp": {
+   "title_pattern": "why are manhole|L1",
+   "hook_layout": "0|none",
+   "caption_look": "0",
+   "voice": "am_adam",
+   "theme_format": "2",
+   "first_clip": "manhole cover"
+  },
+  "script": "181",
+  "title": "Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shorts"
  }
 ]
