@@ -1,0 +1,30 @@
+{
+ "id": "021",
+ "topic": "animaux",
+ "title": "Chez l'hippocampe c'est le mâle qui accouche",
+ "hook": "Chez l'hippocampe, c'est le papa qui est enceint.",
+ "hook_text": "LE MÂLE ACCOUCHE",
+ "lines": [
+  {
+   "text": "La femelle dépose ses œufs dans une poche sur le ventre du mâle.",
+   "visual": "seahorse",
+   "visual2": "seahorse underwater"
+  },
+  {
+   "text": "Il les féconde et les porte pendant plusieurs semaines, en contrôlant même le niveau de sel dans sa poche.",
+   "visual": "seahorse closeup",
+   "visual2": "coral reef"
+  },
+  {
+   "text": "Puis il les expulse par contractions.",
+   "visual": "baby seahorses",
+   "visual2": "small fish"
+  },
+  {
+   "text": "Selon l'espèce, il peut en sortir de quelques dizaines à plus d'un millier d'un coup.",
+   "visual": "seahorses group",
+   "visual2": "ocean plants"
+  }
+ ],
+ "source": "https://www.nationalgeographic.com/animals/fish/facts/seahorses"
+}

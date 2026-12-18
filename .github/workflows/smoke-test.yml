@@ -3,13 +3,13 @@ name: smoke-test
 on:
   push:
     branches: [main]
-    paths: [src/facts.py, src/make_video.py, src/render.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/check_scripts.py, "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", .github/workflows/smoke-test.yml]
+    paths: [src/facts.py, src/make_video.py, src/render.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/check_scripts.py, "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", .github/workflows/smoke-test.yml]
   workflow_dispatch:
 jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: {matrix: {channel: [facts, facts_es, facts_pt, motivation, quiz]}}
+    strategy: {matrix: {channel: [facts, facts_es, facts_pt, facts_fr, motivation, quiz]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

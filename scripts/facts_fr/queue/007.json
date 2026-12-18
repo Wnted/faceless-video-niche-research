@@ -1,0 +1,30 @@
+{
+ "id": "007",
+ "topic": "nature",
+ "title": "Un nuage pèse autant que cent éléphants",
+ "hook": "Un petit nuage pèse environ cinq cents tonnes.",
+ "hook_text": "UN NUAGE PÈSE 500 TONNES",
+ "lines": [
+  {
+   "text": "C'est le calcul du service géologique américain pour un cumulus d'un kilomètre de côté.",
+   "visual": "cumulus clouds",
+   "visual2": "blue sky clouds"
+  },
+  {
+   "text": "Ce poids, c'est toute l'eau contenue dans ses minuscules gouttelettes. Autant que cent éléphants.",
+   "visual": "water droplets",
+   "visual2": "elephants herd"
+  },
+  {
+   "text": "Alors pourquoi il ne tombe pas ? Parce que ces gouttes sont si petites que l'air qui monte suffit à les porter.",
+   "visual": "clouds timelapse",
+   "visual2": "sky clouds moving"
+  },
+  {
+   "text": "Quand elles grossissent trop, elles tombent. Et ça, c'est la pluie.",
+   "visual": "rain falling",
+   "visual2": "rain window"
+  }
+ ],
+ "source": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh"
+}

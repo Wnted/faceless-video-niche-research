@@ -1,0 +1,30 @@
+{
+ "id": "002",
+ "topic": "animaux",
+ "title": "Le wombat fait des crottes en forme de cube",
+ "hook": "Cet animal fait des crottes carrées.",
+ "hook_text": "DES CROTTES EN FORME DE CUBE",
+ "lines": [
+  {
+   "text": "Le wombat, un marsupial d'Australie, est le seul animal connu à produire des crottes cubiques.",
+   "visual": "wombat",
+   "visual2": "australia bush"
+  },
+  {
+   "text": "Le secret se trouve dans son intestin. Ses parois ont des zones plus rigides et d'autres plus souples, qui sculptent des faces et des angles.",
+   "visual": "wombat walking",
+   "visual2": "wombat closeup"
+  },
+  {
+   "text": "Les cubes ne roulent pas. Le wombat les dépose sur des rochers pour marquer son territoire.",
+   "visual": "rocks forest",
+   "visual2": "wombat grass"
+  },
+  {
+   "text": "Une seule nuit peut en produire près d'une centaine.",
+   "visual": "wombat night",
+   "visual2": "australian wildlife"
+  }
+ ],
+ "source": "https://pubs.rsc.org/en/content/articlelanding/2021/sm/d0sm01230k"
+}
