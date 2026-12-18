@@ -1,6 +1,6 @@
 name: produce-facts
 on:
-  schedule: [{cron: "47 13 * * 0,1,2,4,5"}, {cron: "17 19 * * *"}, {cron: "7 1 * * *"}]   # ~9am, 2pm, 8pm US Eastern
+  schedule: [{cron: "47 13 * * 0,1,2,4,5"}, {cron: "17 19 * * *"}, {cron: "7 1 * * *"}, {cron: "7 16 * * *"}]   # ~9am, 2pm, 8pm US Eastern; slot A/B: 01:07 runs on even days, 16:07 on odd days (one of the two per day)
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
@@ -20,6 +20,9 @@ jobs:
       - id: g
         env: {P: "${{ secrets.PEXELS_API_KEY || secrets.PIXABAY_API_KEY }}", T: "${{ secrets.YT_REFRESH_TOKEN_FACTS }}"}
         run: |
+          H=$(date -u +%H); D=$(( 10#$(date -u +%d) % 2 ))   # slot A/B (docs/winners.md): 01 UTC on even days, 16 UTC on odd days
+          if [ "${{ github.event_name }}" = schedule ] && { { [ "$H" = 01 ] && [ $D = 1 ]; } || { [ "$H" = 16 ] && [ $D = 0 ]; }; }; then
+            echo "slot A/B: not this slot's day - skipping"; echo go=false >> $GITHUB_OUTPUT; exit 0; fi
           if [ -n "$P" ] && { [ -f state/yt_facts.enc ] || { [ "facts" = facts ] && [ -n "$T" ]; }; }; then echo go=true >> $GITHUB_OUTPUT
           else echo "Not set up yet (needs PEXELS_API_KEY or PIXABAY_API_KEY + youtube-auth for facts) - skipping"; echo go=false >> $GITHUB_OUTPUT; fi
   make:
