@@ -18,5 +18,24 @@
    "topic": "space"
   },
   "created": "2026-12-17T22:49:22.775364+00:00"
+ },
+ {
+  "ep": 3,
+  "title": "Foods you've been eating wrong your whole life #foodfacts #shorts",
+  "arms": {
+   "voice": "am_michael",
+   "style": "2",
+   "topic": "food"
+  },
+  "fp": {
+   "title_pattern": "foods you've been|L2",
+   "hook_layout": "1",
+   "caption_look": "0",
+   "voice": "am_michael",
+   "theme_format": "2",
+   "first_clip": "honey dripping"
+  },
+  "script": "006",
+  "created": "2026-12-18T13:48:25.778963+00:00"
  }
 ]
