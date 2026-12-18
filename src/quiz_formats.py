@@ -5,6 +5,7 @@ with the hook in the banner, last reveal ends on the same layout with the closin
   thisorthat two options, which is older / bigger / faster ... (fact-checked bank, spoken explanation)
   genius     one hard OpenTDB question, ~15-20 s, longer countdown
   fakeflag   four labelled flags, one is altered (mirrored, flipped, colors swapped ...)
+  listfill   "GUESS THE 10 {THING}": one screen, 10 numbered slots, each answer fills its slot in green (easy -> hard)
 """
 import json, random
 from pathlib import Path
@@ -15,7 +16,7 @@ import render as R
 import questions as Q
 import quiz_bank as B
 
-FORMATS = ["emoji", "thisorthat", "genius", "fakeflag"]
+FORMATS = ["emoji", "thisorthat", "genius", "fakeflag", "listfill"]
 HOOKS = {  # honest: each one describes exactly what the video contains
     "emoji": ["Guess it from the emojis", "Can you read these emojis?", "Emoji quiz: {n} rounds",
               "Can you get all {n} from emojis?"],
@@ -25,11 +26,13 @@ HOOKS = {  # honest: each one describes exactly what the video contains
                "This one is rated HARD"],
     "fakeflag": ["One of these flags is fake", "Spot the fake flag", "Can you find the fake flag?",
                  "{n} rounds: find the fake flag"],
+    "listfill": ["Number {k} is the real test", "Only geniuses get number {k}", "Can you fill all {n}?",
+                 "Most people stop at number {k}"],
 }
 CLOSING = {"emoji": "How many did you get?", "thisorthat": "How many did you get?",
-           "genius": "Did you get it?", "fakeflag": "How many did you spot?"}
-COUNTDOWN = {"emoji": 3.0, "thisorthat": 3.0, "genius": 5.0, "fakeflag": 4.0}
-ROUNDS = {"emoji": 5, "thisorthat": 4, "genius": 1, "fakeflag": 4}
+           "genius": "Did you get it?", "fakeflag": "How many did you spot?", "listfill": "Comment your score!"}
+COUNTDOWN = {"emoji": 3.0, "thisorthat": 3.0, "genius": 5.0, "fakeflag": 4.0, "listfill": 3.0}
+ROUNDS = {"emoji": 5, "thisorthat": 4, "genius": 1, "fakeflag": 4, "listfill": 10}
 GENIUS_CATS = [9, 17, 22, 23]  # general, science, geography, history: hard but answerable
 ACCENT_RED = (239, 68, 68)
 
@@ -176,6 +179,48 @@ class FakeFlagScene(R.Scene):
         return im
 
 
+class ListFillScene(R.Scene):
+    """Permanent red header, current prompt card, timer, 10 numbered slots; answers stay filled in green."""
+    SLOT_Y, SLOT_H = 640, 84
+
+    def question(self, i, n, q, reveal=False, banner=None):
+        th = self.t; im = self.bg.copy(); d = ImageDraw.Draw(im)
+        if banner: self.banner(im, banner)
+        head = f"GUESS THE {n} {q['thing'].upper()}"; fh = R.font("Black", 58)
+        while d.textlength(head, font=fh) > 780 and fh.size > 34: fh = R.font("Black", fh.size - 4)
+        d.rounded_rectangle((70, 290, 890, 390), 30, fill=ACCENT_RED)
+        d.text((480, 340), head, font=fh, fill=(255, 255, 255), anchor="mm")
+        d.rounded_rectangle((70, 410, 890, 540), 36, fill=th[2])
+        fq, ql = R.wrap(d, f"{i}. {q['q']}", "Black", 60, 780, 1, min_size=34)
+        d.text((480, 475), ql[0], font=fq, fill=th[4], anchor="mm")
+        for k in range(1, n + 1):
+            y = self.SLOT_Y + (k - 1) * self.SLOT_H; filled = k < i or (k == i and reveal)
+            fill = R.GREEN if filled else (255, 255, 255) if k == i else (40, 40, 60)
+            d.rounded_rectangle((70, y, 890, y + self.SLOT_H - 12), 24, fill=fill,
+                                outline=th[3] if k == i and not reveal else None, width=6)
+            d.text((125, y + (self.SLOT_H - 12) // 2), str(k), font=R.font("Black", 46),
+                   fill=(255, 255, 255) if filled else th[4] if k == i else (150, 150, 170), anchor="mm")
+            ans = self.answers[k - 1] if filled else "?" if k == i else ""
+            if ans:
+                fa, al = R.wrap(d, ans.upper(), "Black", 46, 640, 1, min_size=28)
+                d.text((190, y + (self.SLOT_H - 12) // 2), al[0], font=fa, fill=(255, 255, 255) if filled else th[4], anchor="lm")
+        self.timer_y = 568
+        return im
+
+
+def listfill_questions(n, rng):
+    """n prompts from one LISTFILL bank, easy -> hard (4/3/3 for 10). Returns (questions, thing, k = a hard slot)."""
+    thing = rng.choice(sorted(B.LISTFILL)); tq, ts, items = B.LISTFILL[thing]
+    plan = [("easy", n - 2 * (n * 3 // 10)), ("medium", n * 3 // 10), ("hard", n * 3 // 10)]
+    chosen = []
+    for diff, k in plan:
+        if k: chosen += Q.pick_bank([x for x in items if x[2] == diff], lambda x, t=thing: f"lf:{t}:{x[0]}", k, rng)
+    qs = [{"q": tq.format(p=p), "say": ts.format(p=p), "answer": a, "options": [a], "say_answer": f"{a}.",
+           "difficulty": d_, "thing": thing} for p, a, d_ in chosen]
+    hard = [i for i, q in enumerate(qs, 1) if q["difficulty"] == "hard"] or [len(qs)]
+    return qs, thing, rng.choice(hard)
+
+
 # ---------------- content ----------------
 def emoji_questions(n, rng):
     bank = [x for x in B.EMOJI if emoji_ok(x[1])]
@@ -252,8 +297,11 @@ def make(fmt, hook_tpl, voice, out_path, tts, seed, theme, rng):
     if fmt == "emoji": qs, scene = emoji_questions(n, rng), EmojiScene
     elif fmt == "thisorthat": qs, scene = thisorthat_questions(n, rng), ThisOrThatScene
     elif fmt == "fakeflag": qs, scene = fakeflag_questions(n, rng), FakeFlagScene
+    elif fmt == "listfill":
+        qs, category, k = listfill_questions(n, rng); answers = [q["answer"] for q in qs]
+        scene = type("LF", (ListFillScene,), {"answers": answers}); category = category.title()
     else: (qs, category), scene = genius_question(rng), None
-    hook = hook_tpl.format(n=len(qs))
+    hook = hook_tpl.format(n=len(qs), k=k if fmt == "listfill" else len(qs))
     dur = R.build(qs, category, hook, voice, out_path, tts, seed, theme, scene_cls=scene,
                   cd=COUNTDOWN[fmt], closing=CLOSING[fmt])
     return dur, qs, category, hook

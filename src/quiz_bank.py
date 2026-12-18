@@ -94,3 +94,45 @@ THIS_OR_THAT = [
     ("On Venus, which is longer?", "A day", "A year", "a",
      "Venus takes about 243 Earth days to spin once, but only 225 to orbit the Sun."),
 ]
+
+
+# "listfill" format: one screen, 10 numbered slots filled one by one (easy -> hard).
+# {thing: (question template, spoken template, [(prompt, answer, difficulty)])}. Answers short (<= 18 chars).
+# Only textbook answers: one clear, standard answer per prompt (no either/or capitals, no fuzzy opposites).
+LISTFILL = {
+    "opposites": ("Opposite of {p}?", "The opposite of {p}?", [
+        ("hot", "Cold", "easy"), ("up", "Down", "easy"), ("happy", "Sad", "easy"), ("fast", "Slow", "easy"),
+        ("full", "Empty", "easy"), ("wet", "Dry", "easy"), ("push", "Pull", "easy"), ("win", "Lose", "easy"),
+        ("day", "Night", "easy"), ("early", "Late", "easy"), ("first", "Last", "easy"), ("asleep", "Awake", "easy"),
+        ("maximum", "Minimum", "medium"), ("ascend", "Descend", "medium"), ("include", "Exclude", "medium"),
+        ("import", "Export", "medium"), ("increase", "Decrease", "medium"), ("interior", "Exterior", "medium"),
+        ("optimist", "Pessimist", "medium"), ("synonym", "Antonym", "medium"), ("visible", "Invisible", "medium"),
+        ("majority", "Minority", "medium"), ("horizontal", "Vertical", "medium"), ("introvert", "Extrovert", "medium"),
+        ("transparent", "Opaque", "hard"), ("benevolent", "Malevolent", "hard"), ("zenith", "Nadir", "hard"),
+        ("convex", "Concave", "hard"), ("acquit", "Convict", "hard"), ("sympathy", "Antipathy", "hard"),
+        ("verbose", "Concise", "hard"), ("frugal", "Extravagant", "hard"), ("novice", "Expert", "hard"),
+    ]),
+    "capitals": ("Capital of {p}?", "The capital of {p}?", [
+        ("France", "Paris", "easy"), ("Japan", "Tokyo", "easy"), ("Italy", "Rome", "easy"), ("Spain", "Madrid", "easy"),
+        ("Germany", "Berlin", "easy"), ("the UK", "London", "easy"), ("Russia", "Moscow", "easy"), ("Egypt", "Cairo", "easy"),
+        ("Greece", "Athens", "easy"), ("China", "Beijing", "easy"),
+        ("Canada", "Ottawa", "medium"), ("Australia", "Canberra", "medium"), ("Brazil", "Brasília", "medium"),
+        ("Turkey", "Ankara", "medium"), ("Argentina", "Buenos Aires", "medium"), ("Sweden", "Stockholm", "medium"),
+        ("Norway", "Oslo", "medium"), ("Portugal", "Lisbon", "medium"), ("Ireland", "Dublin", "medium"),
+        ("South Korea", "Seoul", "medium"), ("Thailand", "Bangkok", "medium"), ("Kenya", "Nairobi", "medium"),
+        ("Peru", "Lima", "medium"), ("Finland", "Helsinki", "medium"),
+        ("New Zealand", "Wellington", "hard"), ("Switzerland", "Bern", "hard"), ("Morocco", "Rabat", "hard"),
+        ("Vietnam", "Hanoi", "hard"), ("Nigeria", "Abuja", "hard"), ("Pakistan", "Islamabad", "hard"),
+        ("Mongolia", "Ulaanbaatar", "hard"), ("Iceland", "Reykjavík", "hard"), ("Ecuador", "Quito", "hard"),
+        ("Myanmar", "Naypyidaw", "hard"),
+    ]),
+    "baby animals": ("Baby {p}?", "What is a baby {p} called?", [
+        ("dog", "Puppy", "easy"), ("cat", "Kitten", "easy"), ("cow", "Calf", "easy"), ("sheep", "Lamb", "easy"),
+        ("horse", "Foal", "easy"), ("duck", "Duckling", "easy"), ("pig", "Piglet", "easy"), ("frog", "Tadpole", "easy"),
+        ("bear", "Cub", "easy"), ("goat", "Kid", "easy"),
+        ("kangaroo", "Joey", "medium"), ("swan", "Cygnet", "medium"), ("owl", "Owlet", "medium"), ("deer", "Fawn", "medium"),
+        ("goose", "Gosling", "medium"), ("seal", "Pup", "medium"), ("eagle", "Eaglet", "medium"),
+        ("eel", "Elver", "hard"), ("pigeon", "Squab", "hard"), ("hare", "Leveret", "hard"), ("turkey", "Poult", "hard"),
+        ("platypus", "Puggle", "hard"), ("oyster", "Spat", "hard"), ("hawk", "Eyas", "hard"),
+    ]),
+}

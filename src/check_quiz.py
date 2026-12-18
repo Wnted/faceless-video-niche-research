@@ -40,6 +40,15 @@ for q, a, b, right, why in B.THIS_OR_THAT:
     if p in pairs: bad(f"this-or-that same pair twice: {a} / {b}")
     pairs.add(p)
 
+for thing, (tq, ts, items) in B.LISTFILL.items():
+    ps = [norm(x[0]) for x in items]
+    if len(ps) != len(set(ps)): bad(f"listfill {thing}: duplicate prompt")
+    for p_, a_, d_ in items:
+        if d_ not in ("easy", "medium", "hard"): bad(f"listfill {thing}: bad difficulty {d_!r}")
+        if not a_ or len(a_) > 18: bad(f"listfill {thing}: answer {a_!r} empty or over 18 chars")
+    for d_, k_ in (("easy", 4), ("medium", 3), ("hard", 3)):
+        if sum(1 for x in items if x[2] == d_) < k_ * 2: bad(f"listfill {thing}: needs {k_ * 2}+ {d_} items")
+
 names = json.loads((ROOT / "assets" / "flags" / "names.json").read_text(encoding="utf-8"))
 if len(set(names.values())) != len(names): bad("flags: duplicate country name in names.json")
 for c in names:
@@ -49,6 +58,6 @@ look = ast.literal_eval(re.search(r"LOOKALIKE = (\[.*?\])\n", src, re.S).group(1
 for a, b in look:
     if a not in names or b not in names: bad(f"flags: lookalike pair {a},{b} missing from names.json")
 
-print(f"emoji: {len(B.EMOJI)}, this-or-that: {len(B.THIS_OR_THAT)}, flags: {len(names)}, lookalikes: {len(look)}, errors: {len(errs)}")
+print(f"emoji: {len(B.EMOJI)}, this-or-that: {len(B.THIS_OR_THAT)}, listfill: {sum(len(v[2]) for v in B.LISTFILL.values())}, flags: {len(names)}, lookalikes: {len(look)}, errors: {len(errs)}")
 for e in errs: print(" -", e)
 sys.exit(1 if errs else 0)
