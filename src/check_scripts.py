@@ -17,6 +17,10 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
   Title pattern varies, idea stays the same. topic = "everyday objects and technology". Test runs 30 Shorts, judged
   by the hit rule (>= 3x the channel's median views). Old mixed-topic scripts wait in scripts/facts/parked.
   facts_es and other languages keep the old mixed angles for now.
+- HIT STREAK: if state/hits.json lists a recent hit (last 14 days) for this channel, the next 5 new scripts must follow
+  that hit's format and kind of idea with a new twist; name the hit in a `follows` field (the hit's script_id or
+  title). Run `python src/check_scripts.py --channel facts` to see the current hits. The producer posts `follows`
+  scripts first. After a flop the streak does not apply; keep the normal mix of ideas.
 - The hook's first visual must show the object itself, so the frame reads with the sound off.
 - Prefer topics from state/trends.json (weekly trend feed, key = channel) when they fit the channel; never force a bad fit.
 """
@@ -72,7 +76,18 @@ def check(path):
     return errs
 
 
+def print_hits():
+    p = ROOT / "state" / "hits.json"
+    h = json.loads(p.read_text()).get(CH) if p.exists() else None
+    if not h: print("hits: none recorded"); return
+    print(f"hits: baseline {h.get('baseline')} views, judged {h.get('ripe')} ripe")
+    for x in h.get("hits", []):
+        print(f"  HIT {x['x']}x  script {x.get('script_id')}  '{x.get('title')}'  ({x['views']} views, {x.get('published', '')[:10]})")
+    if h.get("idea_switch"): print("  IDEA SWITCH: 25+ Shorts and no hit, change the idea")
+
+
 def main():
+    print_hits()
     files = sorted(QUEUE.glob("*.json"))
     bad = 0
     titles = {}

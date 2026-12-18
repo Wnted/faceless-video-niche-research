@@ -326,7 +326,7 @@ def make_facts(a, seed, rng):
     meta = {"file": mp4.name, "title": title, "description": desc, "category": sc["topic"], "seed": seed, "arms": arms,
             "fp": fp, "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, "script": sc["id"]}
     (out / f"{ch}-{stamp}.json").write_text(json.dumps(meta, indent=2))
-    made.append({"ep": ep, "title": title, "arms": arms, "fp": fp, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    made.append({"ep": ep, "title": title, "arms": arms, "fp": fp, "script": sc["id"], "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1)); facts.mark_done(path)
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
 

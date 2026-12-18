@@ -125,6 +125,20 @@ def channel_section(ch, vids, stats, hist, today):
     return L + [""]
 
 
+def hits_section():
+    """Hits, flops, baseline per channel from state/hits.json (written by learn.py via hits.py)."""
+    p = STATE / "hits.json"
+    h = json.loads(p.read_text()) if p.exists() else {}
+    if not h: return []
+    L = ["## Hit streak", "", "Hit = a Short with at least 3x its channel's median views (last 20 ripe). After a hit, the next 5 Shorts follow its format.", ""]
+    for ch, d in h.items():
+        L.append(f"- **{ch}**: baseline {d.get('baseline', 0):,.0f} views, {d.get('ripe', 0)} ripe, {len(d.get('hits', []))} hits, {len(d.get('flops', []))} flops" + (" (needs 8 ripe Shorts before judging)" if not d.get("judged") else ""))
+        for x in d.get("hits", [])[-5:]: L.append(f"  - HIT {x['x']}x ({x['views']:,}): {x.get('title', x['id'])}")
+        for x in d.get("flops", [])[-3:]: L.append(f"  - flop {x['x']}x ({x['views']:,}): {x.get('title', x['id'])}")
+        if d.get("idea_switch"): L.append(f"  - IDEA SWITCH: {d['ripe']} ripe Shorts and zero hits. Change the idea, not the posting time.")
+    return L + [""]
+
+
 def main():
     key = os.environ.get("YT_API_KEY")
     hist = json.loads(HIST.read_text()) if HIST.exists() else {}
@@ -147,7 +161,7 @@ def main():
         gain, _ = views_7d(ch, snap[ch], hist, today)
         summary.append(f"| {ch} | {len(stats)} | {sum(snap[ch].values()):,} | {'n/a' if gain is None else f'{gain:,}'} |")
         print(f"[{ch}] {len(stats)} videos, {sum(snap[ch].values())} views (via {via})")
-    out += summary + [""] + sections if snap else ["_No connected channel with videos yet._"]
+    out += summary + [""] + hits_section() + sections if snap else ["_No connected channel with videos yet._"]
     try:
         import health; out += health.section()
     except Exception as e: print("health section skipped:", str(e)[:150])

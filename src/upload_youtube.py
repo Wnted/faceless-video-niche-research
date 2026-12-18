@@ -42,7 +42,8 @@ def main(meta_path):
         except Exception as e:
             print("thumbnail not set:", str(e)[:200])
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
-    vids.append({"id": resp["id"], "published": dt.datetime.now(dt.timezone.utc).isoformat(), "arms": meta["arms"], "fp": meta.get("fp")})
+    vids.append({"id": resp["id"], "published": dt.datetime.now(dt.timezone.utc).isoformat(), "arms": meta["arms"], "fp": meta.get("fp"),
+                 **({"script": meta["script"]} if meta.get("script") else {}), "title": meta["title"]})
     VIDS.write_text(json.dumps(vids, indent=1))
     funnel.after_upload(resp["id"], meta)  # long-form: remember id + top comment with chapters/Amazon links
     playlists.add(yt, creds, resp["id"], CH, meta)  # topic playlist; never raises, no-op without the youtube scope
