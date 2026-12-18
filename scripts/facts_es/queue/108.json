@@ -1,0 +1,29 @@
+{
+ "id": "108",
+ "topic": "historia",
+ "title": "Los moáis de la isla de Pascua tienen cuerpo",
+ "hook": "Los moáis no son solo cabezas.",
+ "hook_text": "NO SON SOLO CABEZAS",
+ "lines": [
+  {
+   "text": "En la isla de Pascua, en Chile, muchos moáis parecen cabezas gigantes saliendo del suelo.",
+   "visual": "easter island moai",
+   "visual2": "moai statues"
+  },
+  {
+   "text": "Pero en la cantera de Rano Raraku están enterrados hasta el pecho o más abajo.",
+   "visual": "moai heads hillside",
+   "visual2": "easter island hill"
+  },
+  {
+   "text": "Las excavaciones mostraron torsos completos, tallados con el mismo cuidado que las caras.",
+   "visual": "archaeology excavation",
+   "visual2": "stone carving"
+  },
+  {
+   "text": "Con el tiempo, la tierra de la ladera los fue cubriendo. En la isla hay cerca de mil.",
+   "visual": "moai sunset",
+   "visual2": "easter island coast"
+  }
+ ]
+}

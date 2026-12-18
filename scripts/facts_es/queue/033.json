@@ -1,0 +1,29 @@
+{
+ "id": "033",
+ "topic": "animales",
+ "title": "El wombat hace popó en forma de cubo",
+ "hook": "Este animal hace popó en cubos.",
+ "hook_text": "ESTE ANIMAL HACE POPÓ EN CUBOS",
+ "lines": [
+  {
+   "text": "El wombat vive en Australia y produce excrementos casi cuadrados.",
+   "visual": "wombat",
+   "visual2": "australia bush"
+  },
+  {
+   "text": "Los usa para marcar territorio, y se cree que los cubos ruedan menos.",
+   "visual": "wombat walking",
+   "visual2": "rocks"
+  },
+  {
+   "text": "En 2018, investigadores descubrieron que la forma se crea dentro de su intestino.",
+   "visual": "scientist research",
+   "visual2": "laboratory"
+  },
+  {
+   "text": "Las paredes tienen zonas rígidas y zonas elásticas que moldean la popó en bloques.",
+   "visual": "wombat closeup",
+   "visual2": "dice cubes"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "072",
+ "topic": "animales",
+ "title": "Los caballos no pueden vomitar",
+ "hook": "Los caballos no pueden vomitar.",
+ "hook_text": "LOS CABALLOS NO PUEDEN VOMITAR",
+ "lines": [
+  {
+   "text": "Tienen un músculo muy fuerte a la entrada del estómago que funciona como una válvula de un solo sentido.",
+   "visual": "horse",
+   "visual2": "horse grazing"
+  },
+  {
+   "text": "Cuando el estómago se llena, la presión cierra esa válvula todavía más.",
+   "visual": "horse eating hay",
+   "visual2": "horse field"
+  },
+  {
+   "text": "Además, su esófago no puede empujar la comida hacia arriba, y su reflejo de vómito es muy débil.",
+   "visual": "horse closeup",
+   "visual2": "horse head"
+  },
+  {
+   "text": "Por eso un cólico puede ser mortal: si el estómago se llena de gas, puede llegar a romperse.",
+   "visual": "veterinarian horse",
+   "visual2": "horse stable"
+  }
+ ]
+}

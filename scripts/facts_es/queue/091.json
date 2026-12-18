@@ -1,0 +1,29 @@
+{
+ "id": "091",
+ "topic": "objetos",
+ "title": "Por qué las bolsas de papas vienen infladas",
+ "hook": "Tu bolsa de papas no tiene aire.",
+ "hook_text": "NO ES AIRE, ES NITRÓGENO",
+ "lines": [
+  {
+   "text": "Está llena de nitrógeno, un gas que no reacciona con el aceite de las papas.",
+   "visual": "potato chips bag",
+   "visual2": "chips closeup"
+  },
+  {
+   "text": "El oxígeno del aire las volvería rancias y blandas mucho más rápido.",
+   "visual": "potato chips",
+   "visual2": "stale food"
+  },
+  {
+   "text": "Además, el gas funciona como un cojín para que no lleguen hechas polvo.",
+   "visual": "chips bag shelf",
+   "visual2": "supermarket snacks"
+  },
+  {
+   "text": "Y no es peligroso: el aire que respiras ya es casi un ochenta por ciento nitrógeno.",
+   "visual": "breathing fresh air",
+   "visual2": "blue sky"
+  }
+ ]
+}

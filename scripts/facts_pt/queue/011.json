@@ -1,0 +1,29 @@
+{
+ "id": "011",
+ "topic": "lugares",
+ "title": "O deserto brasileiro que fica cheio de lagoas",
+ "hook": "Os Lençóis Maranhenses parecem deserto, mas não são.",
+ "hook_text": "PARECE DESERTO MAS NÃO É",
+ "lines": [
+  {
+   "text": "Chove muito ali, bem mais do que em qualquer deserto de verdade.",
+   "visual": "sand dunes",
+   "visual2": "white sand dunes"
+  },
+  {
+   "text": "A água da chuva se acumula entre as dunas e forma milhares de lagoas azuis e verdes.",
+   "visual": "lagoon dunes",
+   "visual2": "blue lagoon"
+  },
+  {
+   "text": "O lençol de água fica tão perto da superfície que ela não some na areia logo.",
+   "visual": "water sand",
+   "visual2": "sand lake"
+  },
+  {
+   "text": "Em 2024, o parque virou Patrimônio Mundial da Unesco.",
+   "visual": "dunes aerial",
+   "visual2": "desert lagoon aerial"
+  }
+ ]
+}

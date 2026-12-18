@@ -1,0 +1,29 @@
+{
+ "id": "010",
+ "topic": "animais",
+ "title": "A ararinha do filme Rio voltou pra natureza",
+ "hook": "A arara do filme Rio sumiu da natureza.",
+ "hook_text": "A ARARA DO FILME RIO SUMIU",
+ "lines": [
+  {
+   "text": "O Blu é uma ararinha-azul, ave que só existia na caatinga do norte da Bahia.",
+   "visual": "blue macaw",
+   "visual2": "macaw parrot"
+  },
+  {
+   "text": "O último exemplar selvagem desapareceu por volta do ano 2000. Sobraram só aves em cativeiro.",
+   "visual": "parrot cage",
+   "visual2": "dry landscape"
+  },
+  {
+   "text": "Em 2022, ararinhas criadas na Alemanha foram soltas em Curaçá, na Bahia.",
+   "visual": "parrot flying",
+   "visual2": "bird release"
+  },
+  {
+   "text": "Foi a primeira vez em mais de vinte anos que a espécie voou livre no Brasil.",
+   "visual": "macaw flying",
+   "visual2": "blue bird flying"
+  }
+ ]
+}

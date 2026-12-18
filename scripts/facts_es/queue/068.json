@@ -1,0 +1,29 @@
+{
+ "id": "068",
+ "topic": "objetos",
+ "title": "Por qué las pelotas de golf tienen hoyuelos",
+ "hook": "Una pelota de golf lisa volaría la mitad.",
+ "hook_text": "SIN HOYUELOS VOLARÍA LA MITAD",
+ "lines": [
+  {
+   "text": "Los hoyuelos crean una capa fina de aire turbulento pegada a la pelota.",
+   "visual": "golf ball closeup",
+   "visual2": "golf ball dimples"
+  },
+  {
+   "text": "Ese aire rodea mejor la pelota y deja detrás una estela más pequeña.",
+   "visual": "golf swing slow motion",
+   "visual2": "golf ball flying"
+  },
+  {
+   "text": "Menos estela significa menos resistencia: más o menos la mitad que una pelota lisa.",
+   "visual": "golf course",
+   "visual2": "golfer"
+  },
+  {
+   "text": "Por eso una pelota con hoyuelos llega casi el doble de lejos.",
+   "visual": "golf ball rolling green",
+   "visual2": "golf drive"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "026",
+ "topic": "nature",
+ "title": "La tour Eiffel grandit en été",
+ "hook": "La tour Eiffel grandit quand il fait chaud.",
+ "hook_text": "LA TOUR EIFFEL GRANDIT L'ÉTÉ",
+ "lines": [
+  {
+   "text": "Elle est faite de fer, et le fer se dilate avec la chaleur.",
+   "visual": "eiffel tower",
+   "visual2": "eiffel tower summer"
+  },
+  {
+   "text": "Entre un hiver glacial et une canicule, sa hauteur peut varier de plusieurs centimètres.",
+   "visual": "paris heat",
+   "visual2": "winter paris"
+  },
+  {
+   "text": "Et comme un côté chauffe au soleil plus vite que l'autre, son sommet s'incline légèrement pendant la journée.",
+   "visual": "eiffel tower top",
+   "visual2": "sun sky"
+  },
+  {
+   "text": "Elle n'est pas fragile pour autant. Elle a été conçue pour ça.",
+   "visual": "eiffel tower structure",
+   "visual2": "paris skyline"
+  }
+ ],
+ "source": "https://www.futura-sciences.com/planete/questions-reponses/monuments-tour-eiffel-change-t-elle-taille-12124/"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "003",
+ "topic": "geographie",
+ "title": "Le pays avec le plus de fuseaux horaires est la France",
+ "hook": "Le pays qui a le plus de fuseaux horaires, c'est la France.",
+ "hook_text": "12 FUSEAUX HORAIRES",
+ "lines": [
+  {
+   "text": "Pas la Russie, pas les États-Unis. La France en compte douze, et même treize avec la Terre Adélie en Antarctique.",
+   "visual": "world map",
+   "visual2": "globe spinning"
+  },
+  {
+   "text": "C'est grâce à ses territoires d'outre-mer, de la Polynésie française jusqu'à la Nouvelle-Calédonie.",
+   "visual": "tahiti beach",
+   "visual2": "tropical island"
+  },
+  {
+   "text": "Quand il est midi à Paris, il est déjà vingt-deux heures à Nouméa.",
+   "visual": "paris eiffel tower day",
+   "visual2": "night city lights"
+  },
+  {
+   "text": "Et à Tahiti, il n'est qu'une heure du matin.",
+   "visual": "tahiti night",
+   "visual2": "polynesia lagoon"
+  }
+ ],
+ "source": "https://fr.wikipedia.org/wiki/Fuseau_horaire#France"
+}

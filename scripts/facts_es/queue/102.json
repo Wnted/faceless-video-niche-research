@@ -1,0 +1,29 @@
+{
+ "id": "102",
+ "topic": "objetos",
+ "title": "La lata se inventó casi 50 años antes que el abrelatas",
+ "hook": "La lata existió antes que el abrelatas.",
+ "hook_text": "LA LATA LLEGÓ ANTES QUE EL ABRELATAS",
+ "lines": [
+  {
+   "text": "La lata para conservar comida se patentó en 1810.",
+   "visual": "tin cans",
+   "visual2": "canned food"
+  },
+  {
+   "text": "Durante décadas, la gente las abría con martillo y cincel, o hasta con la bayoneta.",
+   "visual": "hammer chisel",
+   "visual2": "old soldier"
+  },
+  {
+   "text": "El primer abrelatas de Estados Unidos se patentó en 1858, y el de rueda llegó recién en 1870.",
+   "visual": "can opener",
+   "visual2": "opening can"
+  },
+  {
+   "text": "O sea, casi medio siglo abriendo la comida a golpes.",
+   "visual": "hammer",
+   "visual2": "food can kitchen"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "024",
+ "topic": "histoire",
+ "title": "Les pyramides de Gizeh étaient blanches et brillantes",
+ "hook": "Les pyramides d'Égypte étaient blanches.",
+ "hook_text": "ELLES ÉTAIENT BLANCHES",
+ "lines": [
+  {
+   "text": "À l'origine, elles étaient recouvertes de blocs de calcaire blanc très fin, poli avec soin.",
+   "visual": "pyramids giza",
+   "visual2": "egypt desert"
+  },
+  {
+   "text": "Sous le soleil égyptien, elles brillaient de loin.",
+   "visual": "desert sun",
+   "visual2": "sun glare"
+  },
+  {
+   "text": "Au fil des siècles, ce revêtement a été arraché, notamment pour construire des bâtiments au Caire.",
+   "visual": "cairo old city",
+   "visual2": "stone blocks"
+  },
+  {
+   "text": "Il en reste encore un peu au sommet de la pyramide de Khéphren.",
+   "visual": "pyramid top",
+   "visual2": "pyramid closeup"
+  }
+ ],
+ "source": "https://www.britannica.com/topic/Pyramids-of-Giza"
+}

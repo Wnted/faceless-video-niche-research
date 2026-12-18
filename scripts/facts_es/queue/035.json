@@ -1,0 +1,29 @@
+{
+ "id": "035",
+ "topic": "océano",
+ "title": "El tiburón de Groenlandia vive siglos",
+ "hook": "Este tiburón puede vivir siglos.",
+ "hook_text": "ESTE TIBURÓN VIVE SIGLOS",
+ "lines": [
+  {
+   "text": "El tiburón de Groenlandia nada lento en las aguas heladas del Ártico.",
+   "visual": "greenland shark",
+   "visual2": "arctic ice ocean"
+  },
+  {
+   "text": "En 2016, científicos calcularon su edad usando el núcleo de sus ojos.",
+   "visual": "shark eye",
+   "visual2": "scientist research"
+  },
+  {
+   "text": "La hembra más grande tenía entre 272 y 512 años.",
+   "visual": "shark swimming",
+   "visual2": "deep ocean"
+  },
+  {
+   "text": "Y no empiezan a reproducirse hasta pasar más o menos los 150 años. Por eso la pesca los afecta tanto.",
+   "visual": "shark underwater",
+   "visual2": "dark ocean"
+  }
+ ]
+}

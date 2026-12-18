@@ -39,8 +39,15 @@ def tts_factory(speed=1.15):
     from kokoro_onnx import Kokoro
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
     def tts(text, voice):
-        s, sr = k.create(text, voice=voice, speed=speed, lang={"b": "en-gb", "e": "es", "p": "pt-br"}.get(voice[0], "en-us"))
-        return np.asarray(s, np.float32) * 0.95
+        if voice[0] == "j":  # espeak can't read kanji: misaki G2P -> phonemes
+            import ja_g2p
+            s, sr = k.create(ja_g2p.phonemes(text), voice=voice, speed=speed, is_phonemes=True)
+        else:
+            s, sr = k.create(text, voice=voice, speed=speed, lang={"b": "en-gb", "e": "es", "p": "pt-br", "f": "fr-fr", "h": "hi"}.get(voice[0], "en-us"))
+        s = np.asarray(s, np.float32)
+        loud = np.flatnonzero(np.abs(s) > 0.01)  # QA: Kokoro adds ~0.4 s of leading silence; trim to 30 ms
+        if loud.size: s = s[max(0, loud[0] - int(0.03 * sr)): loud[-1] + int(0.03 * sr)]
+        return s * 0.95
     return tts
 
 
@@ -48,22 +55,31 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out"); ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--category", type=int, default=None)
-    ap.add_argument("--format", choices=["trivia", "flags"], default=None)
+    ap.add_argument("--format", choices=learn.QUIZ_FORMATS, default=None)
     ap.add_argument("--channel", default="quiz")
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
-    if a.channel in ("facts", "motivation", "facts_es", "motivation_pt"):
+    if a.channel in ("facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "facts_ja", "motivation_pt"):
         return make_facts(a, seed, rng)
+    if a.channel == "quiz_es":
+        return make_quiz_es(a, seed, rng)
     made_p = learn.sp("made")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
-    fmt = a.format or learn.choose({"format": ["trivia", "flags"]}, rng)["format"]
+    import quiz_formats as QF
+    fmt = a.format or learn.choose({"format": [f for f in learn.QUIZ_FORMATS if QF.available(f)]}, rng)["format"]
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4 = out / f"quiz-{stamp}.mp4"
     common = {"voice": VOICES, "theme": [str(i) for i in range(len(render.THEMES))]}
-    if fmt == "flags":
+    if fmt in QF.FORMATS:
+        arms = learn.choose({"hook": QF.HOOKS[fmt], **common}, rng)
+        dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, int(arms["theme"]), rng)
+        title, desc, cap, tags = format_meta(fmt, hook, name, qs, rng)
+        extra = {"questions": [q["q"] for q in qs]}
+        if fmt == "genius": arms["category"] = name
+    elif fmt == "flags":
         import flags
         arms = learn.choose({"hook": FLAG_HOOKS, **common}, rng)
         hook, voice, theme = arms["hook"], arms["voice"], int(arms["theme"])
@@ -93,9 +109,72 @@ def main():
         tags = quiz_tags(name)
         extra = {"questions": [q["q"] for q in qs]}
     arms["format"] = fmt
-    meta = {"file": mp4.name, "title": title, "description": desc, "category": arms.get("category", "Flags"),
+    meta = {"file": mp4.name, "title": title, "description": desc, "category": arms.get("category", "Flags" if fmt in ("flags", "fakeflag") else fmt),
             "seed": seed, "arms": arms, "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, **extra}
     (out / f"quiz-{stamp}.json").write_text(json.dumps(meta, indent=2))
+    made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    made_p.write_text(json.dumps(made, indent=1))
+    print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
+
+
+def format_meta(fmt, hook, name, qs, rng):
+    """title, description, TikTok caption, tags for the quiz_formats.py formats."""
+    if fmt == "emoji":
+        cats = sorted({q["cat"] for q in qs})
+        return (f"Emoji Quiz: {hook} {rng.choice(EMOJI)}"[:100],
+                f"Guess the {' / '.join(cats)} from the emojis. Comment your score!\n\n#emojiquiz #quiz #shorts",
+                f"{hook} Comment your score 👇 #emojiquiz #quiz #fyp",
+                ["emoji quiz", "guess the movie", "emoji challenge", "quiz", "trivia", "brain teaser", "shorts"])
+    if fmt == "thisorthat":
+        return (f"This or That: {hook} 🤔"[:100],
+                "Pick one before the timer runs out. Every answer is fact-checked. Comment your score!\n\n#thisorthat #facts #quiz #shorts",
+                f"{hook} Comment your score 👇 #thisorthat #quiz #fyp",
+                ["this or that", "which is bigger", "facts", "quiz", "trivia", "would you guess", "shorts"])
+    if fmt == "fakeflag":
+        return (f"{hook} 🚩 Flag Quiz"[:100],
+                "One flag in every round is fake. Can you spot it? Comment your score!\n\n#flags #geography #shorts",
+                f"{hook} How many did you spot? 👇 #flags #geography #fyp",
+                ["flags", "fake flag", "flag quiz", "geography", "spot the difference", "brain teaser", "shorts"])
+    tag = TAGS.get(name, "trivia")
+    return (f"{hook} {name} 🧠"[:100],
+            f"One hard {name} question, 5 seconds on the clock. Comment your answer!\n\n#quiz #{tag} #shorts\n\n"
+            "Question from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.",
+            f"{hook} Comment your answer 👇 #quiz #{tag} #fyp", quiz_tags(name))
+
+
+# Spanish trivia (quiz_es): questions from the verified local bank data/questions_es.json, Spanish voice + UI
+ES_CATS = {"Geografía": ["geografia", "paises", "capitales"], "Historia": ["historia", "historiauniversal"],
+           "Ciencia": ["ciencia", "fisica", "quimica", "biologia"], "Animales": ["animales", "naturaleza"],
+           "Cultura general": ["culturageneral", "preguntas"]}
+ES_HOOKS = ["¿Puedes acertar {n} de {n}?", "¿Puedes ganarle a este quiz?", "La pregunta {k} es la difícil",
+            "¿Eres más listo que el promedio?", "Demuestra que eres un genio", "Apuesto a que fallas la {k}",
+            "Solo los genios aciertan las {n}", "¿Qué tan listo eres en realidad?"]
+
+
+def make_quiz_es(a, seed, rng):
+    ch = "quiz_es"
+    made_p = learn.sp("made", ch)
+    made = json.loads(made_p.read_text()) if made_p.exists() else []
+    ep = len(made) + 1
+    out = ROOT / a.out; out.mkdir(exist_ok=True)
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M"); mp4 = out / f"{ch}-{stamp}.mp4"
+    arms = learn.choose({"category": list(ES_CATS), "hook": ES_HOOKS, "count": COUNTS,
+                         "voice": ["ef_dora", "em_alex", "em_santa"], "theme": [str(i) for i in range(len(render.THEMES))]}, rng, ch)
+    name, n = arms["category"], int(arms["count"])
+    qs = Q.pick_file("es", name, n, rng, PLANS[n])
+    k = max(i for i, q in enumerate(qs, 1) if q["difficulty"] == max((x["difficulty"] for x in qs), key=["easy", "medium", "hard"].index))
+    hook = arms["hook"].format(n=n, k=k)
+    dur = render.build(qs, name, hook, arms["voice"], mp4, tts_factory(1.05), seed, int(arms["theme"]), lang="es")
+    tag = ES_CATS[name][0]
+    title = f"Quiz de {name.lower()}: {hook} {rng.choice(EMOJI)}"[:100]
+    desc = (f"Quiz de {name.lower()}: {n} preguntas de fácil a difícil. ¡Comenta cuántas acertaste!\n\n"
+            f"Síguenos para un quiz nuevo cada día.\n\n#quiz #trivia #{tag} #preguntasyrespuestas #shorts")
+    cap = f"{hook} ¡Comenta cuántas acertaste! 👇 #quiz #trivia #{tag}"
+    tags = [f"quiz de {name.lower()}", "quiz", "trivia", "preguntas y respuestas", "cultura general", *ES_CATS[name], "shorts"]
+    arms["format"] = "trivia"
+    meta = {"file": mp4.name, "title": title, "description": desc, "category": name, "seed": seed, "arms": arms,
+            "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, "questions": [q["q"] for q in qs]}
+    (out / f"{ch}-{stamp}.json").write_text(json.dumps(meta, indent=2))
     made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1))
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
@@ -109,6 +188,11 @@ def make_facts(a, seed, rng):
     ep = len(made) + 1
     path, sc = facts.next_script(ch)
     voices = {"motivation": ["am_adam", "bm_george", "am_michael"], "facts_es": ["ef_dora", "em_alex", "em_santa"],
+              "facts_pt": ["pf_dora", "pm_alex", "pm_santa"],
+              "facts_fr": ["ff_siwis"],
+              "facts_hi": ["hf_alpha", "hf_beta", "hm_omega", "hm_psi"],
+              "motivation_es": ["em_alex", "em_santa"],
+              "facts_ja": ["jf_alpha", "jf_gongitsune", "jm_kumo"],
               "motivation_pt": ["pm_alex", "pm_santa"]}.get(
         ch, ["am_michael", "bf_emma", "am_adam"])
     arms = learn.choose({"voice": voices, "style": ["0", "1", "2"]}, rng, ch)
@@ -119,11 +203,12 @@ def make_facts(a, seed, rng):
     if ch == "motivation":  # dark cinematic grade, slower deep voice, no numbered badge
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(0.95), seed, badge=None,
                           grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
-        title = f"{sc['title']} #{t} #motivation #stoicism #shorts"[:100]
+        title = f"{sc['title']} " + " ".join(dict.fromkeys(f"#{x}" for x in (t, "motivation", "stoicism", "shorts")))
+        title = title[:100]
         desc = (f"{sc['title']}\n\nFollow for daily stoic wisdom and discipline.\n\n"
-                f"#motivation #{t} #stoicism #discipline #mindset #selfimprovement #shorts\n{facts.credit()}")
+                " ".join(dict.fromkeys(f"#{x}" for x in ("motivation", t, "stoicism", "discipline", "mindset", "selfimprovement", "shorts"))) + f"\n{facts.credit()}")
         cap = f"{sc['title']} #motivation #stoicism #mindset #fyp"
-        tags = ["motivation", "stoicism", sc["topic"], "discipline", "mindset", "self improvement", "shorts"]
+        tags = list(dict.fromkeys(["motivation", "stoicism", sc["topic"], "discipline", "mindset", "self improvement", "shorts"]))
     elif ch == "motivation_pt":  # Brazilian Portuguese stoicism: same dark grade + slow deep voice, Portuguese metadata
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(0.95), seed, badge=None,
                           grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
@@ -133,6 +218,15 @@ def make_facts(a, seed, rng):
                 f"#estoicismo #{t} #motivacao #disciplina #mentalidade #shorts\n{cr}")
         cap = f"{sc['title']} #estoicismo #motivacao #disciplina #fyp"
         tags = ["estoicismo", "motivação", sc["topic"], "disciplina", "mentalidade", "filosofia", "marco aurélio", "shorts"]
+    elif ch == "motivation_es":  # Spanish stoic Shorts: same dark grade + spoken cta as motivation, deep es voices
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(0.95), seed, badge=None,
+                          grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
+        title = f"{sc['title']} #estoicismo #motivacion #shorts"[:100]
+        cr = facts.credit().replace("Video clips:", "Clips de video:").replace(" and ", " y ")
+        desc = (f"{sc['title']}\n\nSíguenos para sabiduría estoica cada día.\nFuente: {sc.get('source', 'estoicos clásicos')}\n\n"
+                f"#estoicismo #{t} #motivacion #disciplina #mentalidad #superacionpersonal #shorts\n{cr}")
+        cap = f"{sc['title']} #estoicismo #motivacion #disciplina #mentalidad"
+        tags = ["estoicismo", "motivación", sc["topic"], "disciplina", "mentalidad", "Marco Aurelio", "Séneca", "shorts"]
     elif ch == "facts_es":  # Spanish facts Shorts (visual search terms stay English for Pexels/Pixabay)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)
         title = f"{sc['title']} #datoscuriosos #shorts"[:100]
@@ -141,6 +235,41 @@ def make_facts(a, seed, rng):
                 f"#datoscuriosos #sabiasque #curiosidades #{t} #shorts\n{cr}")
         cap = f"{sc['title']} 🤯 #datoscuriosos #sabiasque #curiosidades"
         tags = ["datos curiosos", "sabías que", "curiosidades", sc["topic"], "datos", "shorts"]
+    elif ch == "facts_pt":  # Brazilian Portuguese facts Shorts (visual search terms stay English)
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)
+        title = f"{sc['title']} #curiosidades #shorts"[:100]
+        cr = facts.credit().replace("Video clips:", "Clipes de vídeo:").replace(" and ", " e ")
+        desc = (f"{sc['title']}\n\nSiga para uma curiosidade nova todo dia.\n\n"
+                f"#curiosidades #vocesabia #fatoscuriosos #{t} #shorts\n{cr}")
+        cap = f"{sc['title']} 🤯 #curiosidades #vocesabia #fatoscuriosos"
+        tags = ["curiosidades", "você sabia", "fatos curiosos", sc["topic"], "fatos", "shorts"]
+    elif ch == "facts_fr":  # French facts Shorts (France/Canada/Belgium; visual search terms stay English)
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)
+        title = f"{sc['title']} #lesaviezvous #shorts"[:100]
+        cr = facts.credit().replace("Video clips:", "Vidéos :").replace(" and ", " et ")
+        desc = (f"{sc['title']}\n\nAbonne-toi pour une nouvelle anecdote chaque jour.\n\n"
+                f"#lesaviezvous #culturegenerale #anecdote #{t} #shorts\n{cr}")
+        cap = f"{sc['title']} 🤯 #lesaviezvous #culturegenerale #anecdote"
+        tags = ["le saviez-vous", "anecdotes", "culture générale", sc["topic"], "faits", "shorts"]
+    elif ch == "facts_hi":  # Hindi facts Shorts: Devanagari font for captions + hook (Inter has no Hindi glyphs)
+        from PIL import features
+        if not features.check("raqm"): print("WARNING: Pillow has no raqm, Hindi text may render wrong")
+        render.FONT_OVERRIDE = "NotoSansDevanagari-Black.ttf"
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.0), seed, badge=None, cta=False)
+        title = f"{sc['title']} #facts #hindi #shorts"[:100]
+        cr = facts.credit()
+        desc = (f"{sc['title']}\n\nरोज़ एक नया रोचक तथ्य देखने के लिए फ़ॉलो करें।\n\n"
+                f"#facts #hindifacts #रोचकतथ्य #amazingfacts #{t} #shorts\n{cr}")
+        cap = f"{sc['title']} 🤯 #facts #hindifacts #रोचकतथ्य"
+        tags = ["hindi facts", "रोचक तथ्य", "amazing facts", "facts in hindi", sc["topic"], "shorts"]
+    elif ch == "facts_ja":  # Japanese facts Shorts: Noto Sans JP captions, misaki phonemes (visual terms stay English)
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.0), seed, badge=None, cta=False, lang="ja")
+        title = f"{sc['title']} #雑学 #shorts"[:100]
+        cr = facts.credit().replace("Video clips:", "映像素材:").replace(" and ", "、")
+        desc = (f"{sc['title']}\n\n毎日ひとつ、思わず人に話したくなる雑学をお届けします。\n\n"
+                f"#雑学 #豆知識 #トリビア #{t} #shorts\n{cr}")
+        cap = f"{sc['title']} 🤯 #雑学 #豆知識 #トリビア"
+        tags = ["雑学", "豆知識", "トリビア", sc["topic"], "知らなかった", "shorts"]
     else:
         # Shorts: no spoken CTA, no "FACT n/N" pill (long-form keeps both via longform_facts.py)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)

@@ -1,0 +1,31 @@
+{
+ "id": "009",
+ "topic": "人体",
+ "title": "心臓は1日に約10万回動く",
+ "hook": "心臓は、1日に約10万回動いています。",
+ "hook_text": "心臓は1日10万回動く",
+ "lines": [
+  {
+   "text": "1分間に60から100回。休むことなく、一生動き続けます。",
+   "visual": "heart beating",
+   "visual2": "heartbeat monitor",
+   "say": "いっぷんかんに60からひゃっかい。休むことなく、一生動き続けます。"
+  },
+  {
+   "text": "1日に送り出す血液は、7000リットルを超えます。",
+   "visual": "blood cells",
+   "visual2": "blood flow"
+  },
+  {
+   "text": "家のお風呂に換算すると、なんと30杯分以上です。",
+   "visual": "bathtub water",
+   "visual2": "filling bathtub",
+   "say": "家のお風呂に換算すると、なんとさんじゅっぱいぶん以上です。"
+  },
+  {
+   "text": "一生のうちに打つ回数は、およそ25億回とも言われています。",
+   "visual": "heart anatomy",
+   "visual2": "elderly couple walking"
+  }
+ ]
+}

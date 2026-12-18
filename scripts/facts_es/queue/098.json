@@ -1,0 +1,29 @@
+{
+ "id": "098",
+ "topic": "animales",
+ "title": "El oso polar tiene la piel negra",
+ "hook": "El oso polar tiene la piel negra.",
+ "hook_text": "SU PIEL ES NEGRA",
+ "lines": [
+  {
+   "text": "El pelo del oso polar en realidad no es blanco: cada pelo es transparente.",
+   "visual": "polar bear",
+   "visual2": "polar bear walking"
+  },
+  {
+   "text": "Los pelos de afuera son huecos, y el aire de adentro dispersa la luz. Por eso se ve blanco, como la nieve.",
+   "visual": "polar bear fur closeup",
+   "visual2": "snow"
+  },
+  {
+   "text": "La piel negra absorbe mejor el calor del sol.",
+   "visual": "polar bear sun",
+   "visual2": "arctic ice"
+  },
+  {
+   "text": "En algunos zoológicos crecen algas dentro de esos pelos huecos, y los osos se ven verdes.",
+   "visual": "polar bear zoo",
+   "visual2": "green algae"
+  }
+ ]
+}

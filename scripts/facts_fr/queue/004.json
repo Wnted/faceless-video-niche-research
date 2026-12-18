@@ -1,0 +1,30 @@
+{
+ "id": "004",
+ "topic": "corps",
+ "title": "Plus de la moitié de tes os sont dans tes mains et tes pieds",
+ "hook": "Plus de la moitié de tes os sont dans tes mains et tes pieds.",
+ "hook_text": "LA MOITIÉ DE TES OS EST ICI",
+ "lines": [
+  {
+   "text": "Un adulte a deux cent six os. Chaque main en compte vingt-sept, et chaque pied vingt-six.",
+   "visual": "human skeleton",
+   "visual2": "hand x ray"
+  },
+  {
+   "text": "Au total, ça fait cent six os rien que pour les mains et les pieds.",
+   "visual": "hands closeup",
+   "visual2": "feet walking"
+  },
+  {
+   "text": "C'est ce qui permet à tes doigts d'écrire, de jouer du piano ou d'enfiler une aiguille.",
+   "visual": "piano hands",
+   "visual2": "writing hand"
+  },
+  {
+   "text": "Et à tes pieds d'encaisser tout ton poids à chaque pas.",
+   "visual": "running feet",
+   "visual2": "barefoot walking"
+  }
+ ],
+ "source": "https://www.britannica.com/science/human-skeleton"
+}

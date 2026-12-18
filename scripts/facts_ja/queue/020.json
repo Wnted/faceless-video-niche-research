@@ -1,0 +1,30 @@
+{
+ "id": "020",
+ "topic": "人体",
+ "title": "脳は体重の2パーセントでエネルギーの20パーセントを使う",
+ "hook": "脳は、すごく大食いです。",
+ "hook_text": "脳はすごく大食い",
+ "lines": [
+  {
+   "text": "重さは体重のわずか2パーセントほどなのに、安静時のエネルギーの約20パーセントを使っています。",
+   "visual": "human brain",
+   "visual2": "brain animation"
+  },
+  {
+   "text": "その中には、約860億個の神経細胞があります。",
+   "visual": "neurons",
+   "visual2": "brain neurons"
+  },
+  {
+   "text": "昔は1000億個と言われていましたが、実際に数えた研究で約860億個だとわかりました。",
+   "visual": "scientist laboratory",
+   "visual2": "microscope"
+  },
+  {
+   "text": "何も考えていないときでも、脳は休まずエネルギーを使い続けているんです。",
+   "visual": "person resting",
+   "visual2": "sleeping person",
+   "say": "なにも考えていないときでも、脳は休まずエネルギーを使い続けているんです。"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "106",
+ "topic": "geografía",
+ "title": "Ningún puente cruza el río Amazonas",
+ "hook": "Ningún puente cruza el Amazonas.",
+ "hook_text": "NINGÚN PUENTE CRUZA EL AMAZONAS",
+ "lines": [
+  {
+   "text": "Es uno de los ríos más largos del mundo, y aun así no tiene ni un puente sobre su cauce principal.",
+   "visual": "amazon river aerial",
+   "visual2": "wide river"
+  },
+  {
+   "text": "La mayor parte de su recorrido pasa por selva con muy pocos caminos que conectar.",
+   "visual": "rainforest aerial",
+   "visual2": "jungle"
+  },
+  {
+   "text": "Sus orillas son de suelo blando, y el río se desborda y cambia de forma con las lluvias.",
+   "visual": "flooded forest",
+   "visual2": "river bank"
+  },
+  {
+   "text": "Así que la gente lo cruza en barcos y ferris.",
+   "visual": "river boat amazon",
+   "visual2": "ferry river"
+  }
+ ]
+}

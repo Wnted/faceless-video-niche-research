@@ -1,0 +1,29 @@
+{
+ "id": "047",
+ "topic": "objetos",
+ "title": "Para qué es el bolsillo pequeño de los jeans",
+ "hook": "Ese bolsillo diminuto tiene una razón.",
+ "hook_text": "ESE BOLSILLO DIMINUTO",
+ "lines": [
+  {
+   "text": "El bolsillo pequeño de tus jeans no es para monedas.",
+   "visual": "jeans pocket",
+   "visual2": "denim closeup"
+  },
+  {
+   "text": "Según Levi's, se pensó para guardar relojes de bolsillo, que eran muy comunes en esa época.",
+   "visual": "pocket watch",
+   "visual2": "vintage watch"
+  },
+  {
+   "text": "A finales del siglo diecinueve, los usaban mineros, granjeros y obreros.",
+   "visual": "miners vintage",
+   "visual2": "farmer"
+  },
+  {
+   "text": "Y los remaches de cobre se patentaron en 1873 porque los trabajadores rompían los bolsillos.",
+   "visual": "jeans rivets",
+   "visual2": "denim jeans"
+  }
+ ]
+}

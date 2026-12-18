@@ -98,3 +98,73 @@ def pick(cat_id: int, n: int = 8, rng=random, plan=None) -> list:
         used.add(_key(c["q"]))
     save_used(used)
     return chosen[:n]
+
+
+def pick_bank(items, keyf, n, rng=random):
+    """n unused items from a hand-written bank (quiz_bank.py); the bank recycles once it runs dry."""
+    used = load_used()
+    pool = [x for x in items if _key(keyf(x)) not in used]
+    if len(pool) < n:  # bank exhausted: forget this bank's history, keep everything else
+        used -= {_key(keyf(x)) for x in items}; pool = list(items)
+    chosen = rng.sample(pool, n)
+    used |= {_key(keyf(x)) for x in chosen}
+    save_used(used)
+    return chosen
+
+
+# ---- local, pre-verified question banks (data/questions_<lang>.json), e.g. the Spanish quiz_es channel ----
+DATA = STATE.parent.parent / "data"
+BAD_ES = re.compile(r"\b(todas las anteriores|ninguna de las anteriores|ambas|siguientes|imagen|foto)\b|_{3,}", re.I)
+
+
+def load_bank(lang: str) -> list:
+    """[{cat, difficulty, q, answer, wrong:[3]}] -> renderer format {q, answer, options, difficulty, cat}."""
+    out = []
+    for it in json.loads((DATA / f"questions_{lang}.json").read_text(encoding="utf-8")):
+        out.append({"q": it["q"], "answer": it["answer"], "options": [it["answer"], *it["wrong"]],
+                    "difficulty": it["difficulty"], "cat": it["cat"]})
+    return out
+
+
+def check_bank(lang: str) -> list:
+    """Problems that would break rendering or make a bad question (empty list = OK)."""
+    bank, seen, errs = load_bank(lang), set(), []
+    for x in bank:
+        k = _key(x["q"])
+        if k in seen: errs.append("duplicate: " + x["q"])
+        seen.add(k)
+        if not _ok(x["q"], x["options"]) or BAD_ES.search(x["q"] + " " + " ".join(x["options"])):
+            errs.append("format: " + x["q"])
+        if x["difficulty"] not in ("easy", "medium", "hard"): errs.append("difficulty: " + x["q"])
+    return errs
+
+
+def pick_file(lang: str, cat: str, n: int, rng=random, plan=None) -> list:
+    """n unused questions of category cat from the local bank, ordered easy -> hard.
+    When a category runs dry its used list is reset (oldest repeats beat a failed upload)."""
+    st = STATE.with_name(f"used_questions_{lang}.json")
+    used = set(json.loads(st.read_text())) if st.exists() else set()
+    bank = [x for x in load_bank(lang) if x["cat"] == cat]
+    plan = plan or [("easy", 2), ("medium", 2), ("hard", 1)]
+    def fresh(d): return [x for x in bank if x["difficulty"] == d and _key(x["q"]) not in used]
+    if any(len(fresh(d)) < k for d, k in plan):
+        print(f"[{lang}] {cat}: bank exhausted, recycling questions - add more to data/questions_{lang}.json")
+        used -= {_key(x["q"]) for x in bank}
+    chosen = []
+    for d, k in plan:
+        pool = fresh(d); rng.shuffle(pool); chosen += pool[:k]
+    if len(chosen) < n:
+        raise RuntimeError(f"only {len(chosen)} questions for {cat} in questions_{lang}.json")
+    for c in chosen:
+        rng.shuffle(c["options"]); used.add(_key(c["q"]))
+    st.write_text(json.dumps(sorted(used)))
+    return chosen[:n]
+
+
+if __name__ == "__main__":  # python src/questions.py es  -> validate data/questions_es.json
+    import sys, collections
+    lang = sys.argv[1] if len(sys.argv) > 1 else "es"
+    errs = check_bank(lang)
+    print("\n".join(errs) or "ok")
+    print(collections.Counter((x["cat"], x["difficulty"]) for x in load_bank(lang)))
+    sys.exit(1 if errs else 0)

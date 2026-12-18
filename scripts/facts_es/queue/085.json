@@ -1,0 +1,29 @@
+{
+ "id": "085",
+ "topic": "océano",
+ "title": "El calamar colosal tiene los ojos más grandes del mundo",
+ "hook": "Sus ojos son del tamaño de un balón.",
+ "hook_text": "OJOS DEL TAMAÑO DE UN BALÓN",
+ "lines": [
+  {
+   "text": "El calamar colosal vive en las aguas heladas cerca de la Antártida.",
+   "visual": "giant squid",
+   "visual2": "deep sea"
+  },
+  {
+   "text": "Sus ojos miden unos 27 centímetros de diámetro, como un balón de fútbol.",
+   "visual": "squid eye closeup",
+   "visual2": "soccer ball"
+  },
+  {
+   "text": "Son los ojos más grandes de cualquier animal vivo.",
+   "visual": "deep ocean dark",
+   "visual2": "squid underwater"
+  },
+  {
+   "text": "Se cree que le sirven para ver a tiempo, en la oscuridad, a su gran depredador: el cachalote.",
+   "visual": "sperm whale",
+   "visual2": "whale underwater"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "101",
+ "topic": "cuerpo humano",
+ "title": "Las uñas de tus manos crecen el doble de rápido",
+ "hook": "Las uñas de las manos crecen más rápido.",
+ "hook_text": "TUS UÑAS CRECEN A DOS VELOCIDADES",
+ "lines": [
+  {
+   "text": "Las de las manos crecen unos tres milímetros y medio al mes.",
+   "visual": "fingernails",
+   "visual2": "hands closeup"
+  },
+  {
+   "text": "Las de los pies, menos de la mitad.",
+   "visual": "feet toes",
+   "visual2": "bare feet"
+  },
+  {
+   "text": "Algunos estudios dicen que las de tu mano dominante crecen un poco más rápido, aunque no todos lo confirman.",
+   "visual": "writing hand",
+   "visual2": "hand typing"
+  },
+  {
+   "text": "Y con la edad, las uñas crecen cada vez más despacio.",
+   "visual": "elderly hands",
+   "visual2": "old man hands"
+  }
+ ]
+}

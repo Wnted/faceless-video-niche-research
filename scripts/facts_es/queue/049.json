@@ -1,0 +1,29 @@
+{
+ "id": "049",
+ "topic": "objetos",
+ "title": "Por qué las ventanas de los aviones son redondas",
+ "hook": "Las ventanas cuadradas hicieron caer aviones.",
+ "hook_text": "VENTANAS CUADRADAS, AVIONES CAÍDOS",
+ "lines": [
+  {
+   "text": "El de Havilland Comet fue el primer avión comercial a reacción, y tenía ventanas casi cuadradas.",
+   "visual": "vintage airplane",
+   "visual2": "jet airliner"
+  },
+  {
+   "text": "En 1954, dos de ellos se rompieron en pleno vuelo.",
+   "visual": "airplane sky",
+   "visual2": "airplane crash investigation"
+  },
+  {
+   "text": "Los investigadores encontraron grietas por fatiga del metal que nacían en esquinas del fuselaje.",
+   "visual": "metal crack",
+   "visual2": "airplane fuselage"
+  },
+  {
+   "text": "Las esquinas concentran la tensión. Las curvas la reparten. Por eso hoy todas las ventanas son redondeadas.",
+   "visual": "airplane window",
+   "visual2": "view from airplane window"
+  }
+ ]
+}
