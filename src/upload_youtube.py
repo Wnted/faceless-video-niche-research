@@ -6,7 +6,7 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 sys.path.insert(0, str(Path(__file__).parent))
-import yt_auth, funnel
+import yt_auth, funnel, playlists
 
 ROOT = Path(__file__).resolve().parent.parent
 CH = os.environ.get("CHANNEL", "quiz")
@@ -16,8 +16,7 @@ VIDS = ROOT / "state" / ("videos.json" if CH == "quiz" else f"videos_{CH}.json")
 def main(meta_path):
     meta = json.loads(Path(meta_path).read_text())
     creds = Credentials(None, refresh_token=os.environ.get("YT_REFRESH_TOKEN") or yt_auth.load(os.environ.get("YT_TOKEN_CHANNEL") or CH, os.environ["YT_CLIENT_SECRET"]), client_id=os.environ["YT_CLIENT_ID"],
-                        client_secret=os.environ["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token",
-                        scopes=["https://www.googleapis.com/auth/youtube.upload"])
+                        client_secret=os.environ["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token")  # no scopes arg: refresh returns every scope the token was granted (playlists need youtube)
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     aff = os.environ.get("AFFILIATE_LINE", "").replace("\\n", "\n").strip()  # repo variable AFFILIATE_<CH>, set by a local task
     if "amazon." in aff and "Amazon Associate" not in aff:  # FTC/Amazon rule: affiliate links need the disclosure
@@ -43,10 +42,11 @@ def main(meta_path):
         except Exception as e:
             print("thumbnail not set:", str(e)[:200])
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
-    vids.append({"id": resp["id"], "published": dt.datetime.now(dt.timezone.utc).isoformat(), "arms": meta["arms"],
+    vids.append({"id": resp["id"], "published": dt.datetime.now(dt.timezone.utc).isoformat(), "arms": meta["arms"], "fp": meta.get("fp"),
                  **({"script": meta["script"]} if meta.get("script") else {}), "title": meta["title"]})
     VIDS.write_text(json.dumps(vids, indent=1))
     funnel.after_upload(resp["id"], meta)  # long-form: remember id + top comment with chapters/Amazon links
+    playlists.add(yt, creds, resp["id"], CH, meta)  # topic playlist; never raises, no-op without the youtube scope
     print("uploaded https://youtube.com/" + ("watch?v=" if meta.get("thumbnail") else "shorts/") + resp["id"])
 
 

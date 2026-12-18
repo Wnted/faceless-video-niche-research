@@ -1,6 +1,6 @@
 """Learning loop: real YouTube views -> Thompson-sampling weights for each creative choice.
 
-state/videos.json  : [{id, published, arms:{category,hook,voice,theme}}]  (written by upload_youtube.py)
+state/videos.json  : [{id, published, arms:{category,hook,voice,theme,thumb_style}}]  (written by upload_youtube.py)
 state/weights.json : {dimension: {option: [n, mean_log_views, var]}}       (written here, read by choose())
 """
 import datetime as dt, json, math, os, random, re
@@ -8,7 +8,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es"]
+CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "quiz_es", "facts_ja", "motivation_pt", "facts_psych"]
 
 
 def sp(name, channel="quiz"):

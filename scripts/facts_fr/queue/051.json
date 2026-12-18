@@ -1,0 +1,30 @@
+{
+ "id": "051",
+ "topic": "animaux",
+ "title": "Le loup est revenu en France",
+ "hook": "Le loup a disparu de France puis il est revenu tout seul.",
+ "hook_text": "LE LOUP EST DE RETOUR",
+ "lines": [
+  {
+   "text": "Il avait été chassé jusqu'à disparaître vers les années 1930.",
+   "visual": "wolf hunting",
+   "visual2": "old forest"
+  },
+  {
+   "text": "En 1992, des loups venus d'Italie sont revenus dans le parc du Mercantour.",
+   "visual": "wolf alps",
+   "visual2": "mercantour mountain"
+  },
+  {
+   "text": "Aujourd'hui, on compte plus de mille loups dans le pays.",
+   "visual": "wolf pack",
+   "visual2": "wolf snow"
+  },
+  {
+   "text": "Ça crée des tensions avec les éleveurs, qui perdent des brebis.",
+   "visual": "sheep flock",
+   "visual2": "shepherd"
+  }
+ ],
+ "source": "Office français de la biodiversité: suivi du loup"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "046",
+ "topic": "animais",
+ "title": "A piranha não é o monstro do filme",
+ "hook": "A piranha é bem menos perigosa do que os filmes mostram.",
+ "hook_text": "O MITO DA PIRANHA",
+ "lines": [
+  {
+   "text": "A maioria das espécies come peixe, insetos, frutas e sementes.",
+   "visual": "piranha",
+   "visual2": "piranha river"
+  },
+  {
+   "text": "Ataques a gente existem, mas são raros e quase sempre pequenos.",
+   "visual": "river amazon",
+   "visual2": "fisherman river"
+  },
+  {
+   "text": "Os dentes são afiados e se encaixam como uma tesoura.",
+   "visual": "piranha teeth",
+   "visual2": "fish teeth"
+  },
+  {
+   "text": "O mito foi alimentado por uma viagem do presidente Roosevelt à Amazônia em 1913.",
+   "visual": "roosevelt expedition",
+   "visual2": "amazon river old"
+  }
+ ],
+ "source": "Smithsonian Magazine: Piranhas"
+}

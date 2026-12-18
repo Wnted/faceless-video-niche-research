@@ -1,0 +1,30 @@
+{
+ "id": "038",
+ "topic": "tecnologia",
+ "title": "O Brasil vota em urna eletrônica desde 2000",
+ "hook": "Desde o ano 2000 o Brasil inteiro vota sem papel.",
+ "hook_text": "VOTO ELETRÔNICO NO BRASIL",
+ "lines": [
+  {
+   "text": "Em 2000, pela primeira vez, todas as cidades brasileiras usaram a urna eletrônica.",
+   "visual": "voting machine",
+   "visual2": "election brazil"
+  },
+  {
+   "text": "Antes, os votos eram em papel e contados à mão, o que levava dias.",
+   "visual": "paper ballots",
+   "visual2": "counting votes"
+  },
+  {
+   "text": "Hoje o resultado de uma eleição presidencial sai em poucas horas.",
+   "visual": "election night",
+   "visual2": "tv results"
+  },
+  {
+   "text": "Outros países, como a Índia, também usam máquinas de votar.",
+   "visual": "india election",
+   "visual2": "voting line"
+  }
+ ],
+ "source": "Tribunal Superior Eleitoral: Urna eletrônica"
+}

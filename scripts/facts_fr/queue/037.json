@@ -1,0 +1,35 @@
+{
+ "id": "037",
+ "topic": "langue",
+ "title": "L'anglais est plein de mots français",
+ "hook": "Une grande partie des mots anglais viennent du français.",
+ "hook_text": "L'ANGLAIS PARLE FRANÇAIS",
+ "lines": [
+  {
+   "text": "En 1066, Guillaume le Conquérant, venu de Normandie, prend l'Angleterre.",
+   "visual": "norman conquest",
+   "visual2": "william the conqueror"
+  },
+  {
+   "text": "Pendant des siècles, la cour et les nobles parlaient français.",
+   "visual": "medieval court",
+   "visual2": "king england"
+  },
+  {
+   "text": "Des mots comme restaurant, menu, ballet ou souvenir sont restés tels quels.",
+   "visual": "restaurant menu",
+   "visual2": "souvenir"
+  },
+  {
+   "text": "Selon certaines estimations, près de 30 % des mots anglais viennent du français.",
+   "visual": "dictionary",
+   "visual2": "english words"
+  },
+  {
+   "text": "C'est pour ça que l'anglais a tant de mots qui ressemblent aux nôtres.",
+   "visual": "english french words",
+   "visual2": "language books"
+  }
+ ],
+ "source": "Oxford English Dictionary: Norman French"
+}

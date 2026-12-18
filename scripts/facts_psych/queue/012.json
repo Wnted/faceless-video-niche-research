@@ -1,0 +1,30 @@
+{
+ "id": "012",
+ "topic": "cognitive bias",
+ "title": "Why losing hurts more than winning",
+ "hook": "Losing hurts about twice as much.",
+ "hook_text": "LOSING HURTS 2X MORE",
+ "lines": [
+  {
+   "text": "Losing 100 dollars feels worse than winning 100 dollars feels good.",
+   "visual": "money dollars",
+   "visual2": "sad man"
+  },
+  {
+   "text": "A 2024 analysis of 607 estimates from 150 papers put a loss at about twice the weight of an equal gain.",
+   "visual": "graph chart",
+   "visual2": "research papers"
+  },
+  {
+   "text": "That's why many people turn down a coin flip to win 150 or lose 100, even though the odds favor them.",
+   "visual": "coin flip",
+   "visual2": "casino"
+  },
+  {
+   "text": "Psychologists call it loss aversion.",
+   "visual": "stock market",
+   "visual2": "worried woman"
+  }
+ ],
+ "source": "Brown, Imai, Vieider & Camerer 2024 Journal of Economic Literature"
+}

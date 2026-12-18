@@ -1,0 +1,378 @@
+{
+ "topic": "everyday objects and technology",
+ "chapters": [
+  {
+   "heading": "A square made for car parts",
+   "lines": [
+    {
+     "text": "You have almost certainly scanned one this week. A menu, a train ticket, a payment, a login. The little square has quietly become part of daily life.",
+     "visual": "qr code scanning",
+     "visual2": "phone scanning qr"
+    },
+    {
+     "text": "But it was not made for any of that. It was made for a factory, by a company that built parts for cars.",
+     "visual": "restaurant menu",
+     "visual2": "payment phone"
+    },
+    {
+     "text": "The company was Denso, a Japanese automotive supplier in the Toyota group. The year was 1994, and the problem was tracking parts.",
+     "visual": "car factory",
+     "visual2": "auto assembly line"
+    },
+    {
+     "text": "Toyota ran on a just in time system, called kanban. Parts arrived exactly when they were needed, and that meant every box had to be tracked closely.",
+     "visual": "warehouse boxes",
+     "visual2": "factory warehouse"
+    },
+    {
+     "text": "At the time, the tool for that job was the ordinary barcode. And the ordinary barcode had a real limit.",
+     "visual": "barcode scanner",
+     "visual2": "barcode label"
+    },
+    {
+     "text": "A standard retail barcode, the UPC, holds only twelve digits. That is enough for a candy bar. It is not enough for a box of engine parts with its own history.",
+     "visual": "supermarket checkout",
+     "visual2": "barcode scan"
+    },
+    {
+     "text": "So workers had to scan several barcodes on a single box, one after another. It was slow, and it wasted time on the line.",
+     "visual": "barcode labels",
+     "visual2": "worker scanning"
+    }
+   ]
+  },
+  {
+   "heading": "Masahiro Hara and the board game",
+   "lines": [
+    {
+     "text": "A Denso engineer named Masahiro Hara led the team that set out to fix it. He wanted one label that could carry far more data and be read quickly.",
+     "visual": "engineer portrait",
+     "visual2": "japanese engineer"
+    },
+    {
+     "text": "The work began around 1992, and the code was introduced in 1994. That is two years of research for a square of dots.",
+     "visual": "engineer thinking",
+     "visual2": "office japan"
+    },
+    {
+     "text": "The breakthrough came from an unexpected place. Hara drew on the board game Go, with its black and white stones on a grid.",
+     "visual": "go board",
+     "visual2": "go game stones"
+    },
+    {
+     "text": "In Go, you can still tell which stone is which, even when a piece sits slightly off its intersection. The pattern survives small mistakes.",
+     "visual": "go stones closeup",
+     "visual2": "board game"
+    },
+    {
+     "text": "Hara took that idea into the code. He doubled up parts of the pixel pattern so that the undamaged sections could compensate for the damaged ones.",
+     "visual": "pixel grid",
+     "visual2": "black white squares"
+    },
+    {
+     "text": "It was a way of designing the symbol so that damage does not destroy the message. And that idea would turn out to matter a lot.",
+     "visual": "engineer notebook",
+     "visual2": "testing lab"
+    }
+   ]
+  },
+  {
+   "heading": "The three big squares",
+   "lines": [
+    {
+     "text": "Look at any QR code. In three of its corners there is a large square inside a square. Those are called finder patterns.",
+     "visual": "qr code closeup",
+     "visual2": "qr code corner"
+    },
+    {
+     "text": "They have one job. They tell a scanner where the code is, which way it is turned, and how big it is, all in a fraction of a second.",
+     "visual": "square pattern",
+     "visual2": "qr finder pattern"
+    },
+    {
+     "text": "The trick is the ratio. If a scanner draws a line through the middle of one of those squares, it crosses black, white, black, white, black, in a ratio of one to one to three to one to one.",
+     "visual": "camera focus",
+     "visual2": "scanner laser"
+    },
+    {
+     "text": "Hara found that ratio after about three months of testing. It is rare in printed matter, so it is rarely mistaken for something else.",
+     "visual": "measuring ruler",
+     "visual2": "ratio diagram"
+    },
+    {
+     "text": "That matters because printed pages are full of lines and shapes. A scanner needs a pattern that almost never turns up by accident.",
+     "visual": "printed text",
+     "visual2": "newspaper"
+    },
+    {
+     "text": "And because the pattern looks the same from every direction, the code can be read at an angle, upside down, or sideways.",
+     "visual": "camera scanning",
+     "visual2": "scanner reading"
+    },
+    {
+     "text": "A smaller square near the fourth corner helps the scanner straighten the image, even if the code is on a curved bottle or a crumpled sheet.",
+     "visual": "small square",
+     "visual2": "code alignment"
+    }
+   ]
+  },
+  {
+   "heading": "How it survives damage",
+   "lines": [
+    {
+     "text": "Now the best part. A QR code can be dirty, scratched, or partly covered, and it will often still work.",
+     "visual": "damaged qr code",
+     "visual2": "dirty label"
+    },
+    {
+     "text": "According to Hara, the code can be read accurately even if thirty percent of its area is soiled or damaged.",
+     "visual": "torn paper",
+     "visual2": "scratched surface"
+    },
+    {
+     "text": "The secret is a kind of math called Reed Solomon error correction. It adds extra data to the code, so that the missing parts can be rebuilt.",
+     "visual": "math equations",
+     "visual2": "chalkboard math"
+    },
+    {
+     "text": "There are four levels. The lowest, called L, can restore about seven percent. The next, M, about fifteen. Then Q at about twenty five, and H at about thirty.",
+     "visual": "digital data",
+     "visual2": "computer code"
+    },
+    {
+     "text": "That is how some brands put a logo in the middle of their code and it still scans. The logo is just damage that the math can fix.",
+     "visual": "logo qr",
+     "visual2": "designer computer"
+    },
+    {
+     "text": "There is a trade off. The more repair data you add, the less room you have for your actual message, or the bigger the code has to be.",
+     "visual": "trade off",
+     "visual2": "balance scale"
+    }
+   ]
+  },
+  {
+   "heading": "How much can a square hold",
+   "lines": [
+    {
+     "text": "The next question is size. How much can one of these squares really store?",
+     "visual": "large qr code",
+     "visual2": "qr code poster"
+    },
+    {
+     "text": "QR codes come in versions, numbered from one to forty. Version one is a grid of twenty one by twenty one tiny squares.",
+     "visual": "small qr",
+     "visual2": "qr grid"
+    },
+    {
+     "text": "Each version adds four squares to every side, all the way up to version forty, which is a grid of one hundred seventy seven by one hundred seventy seven.",
+     "visual": "big grid",
+     "visual2": "pixel art"
+    },
+    {
+     "text": "At the top size, with the lowest error correction, one code can hold more than seven thousand digits. A standard barcode holds twelve.",
+     "visual": "numbers digits",
+     "visual2": "digital numbers"
+    },
+    {
+     "text": "It can also hold text. About four thousand characters of letters and numbers, or nearly three thousand bytes of binary data.",
+     "visual": "text document",
+     "visual2": "typed text"
+    },
+    {
+     "text": "And since it came from Japan, it has a special mode for kanji, the characters used in Japanese writing. That mode can fit about eighteen hundred kanji.",
+     "visual": "japanese text",
+     "visual2": "kanji characters"
+    },
+    {
+     "text": "Most codes you see today hold something short, like a web address, and are far smaller than the maximum.",
+     "visual": "link web",
+     "visual2": "website address"
+    },
+    {
+     "text": "That is why a short link makes a code with fewer squares, which is easier to scan from far away. Less data means bigger squares.",
+     "visual": "small code",
+     "visual2": "simple code"
+    }
+   ]
+  },
+  {
+   "heading": "The patent they decided not to enforce",
+   "lines": [
+    {
+     "text": "Here is the part that surprises people. Denso held the patent, and it could have charged everyone who used the code.",
+     "visual": "patent documents",
+     "visual2": "legal papers"
+    },
+    {
+     "text": "Instead, Denso Wave announced that it would not exercise its patent rights for the standardized code. Anyone could make and read QR codes for free.",
+     "visual": "business handshake",
+     "visual2": "contract signing"
+    },
+    {
+     "text": "The code was also published as an open standard. It was set out in specifications in 1997 and 1999, and later in an international standard, ISO 18004.",
+     "visual": "technology standard",
+     "visual2": "iso document"
+    },
+    {
+     "text": "The company kept the trademark, QR Code, as a registered name. But the technology itself was open.",
+     "visual": "free access",
+     "visual2": "open door"
+    },
+    {
+     "text": "Denso received its American patent in 1998, a Japanese one in 1999, and a European one in 2000, so the protection was real. It just was not used to charge people.",
+     "visual": "patent office",
+     "visual2": "legal paper"
+    },
+    {
+     "text": "The main patents expired later anyway. The Japanese one ran out in March 2014, and the American one in March 2015.",
+     "visual": "calendar years",
+     "visual2": "clock calendar"
+    },
+    {
+     "text": "Hara later won the European Inventor Award's Popular Prize in 2014, and the QR code was named an IEEE Milestone.",
+     "visual": "award ceremony",
+     "visual2": "trophy award"
+    }
+   ]
+  },
+  {
+   "heading": "What happens when you scan",
+   "lines": [
+    {
+     "text": "Here is what your phone does in the blink of an eye. It takes a picture, and looks for the three finder patterns.",
+     "visual": "phone camera",
+     "visual2": "hand phone"
+    },
+    {
+     "text": "Once it finds them, it knows the corners, the angle, and the size. It straightens the picture, even if you held the phone at a tilt.",
+     "visual": "camera app",
+     "visual2": "phone screen"
+    },
+    {
+     "text": "Then it reads a strip of format information that tells it how much repair data is built in, and how the pattern was scrambled.",
+     "visual": "black white pattern",
+     "visual2": "checkerboard"
+    },
+    {
+     "text": "That scrambling is deliberate. The code applies one of eight mask patterns so that it never has big blocks of plain black or white, which would confuse a scanner.",
+     "visual": "mask pattern",
+     "visual2": "pixel pattern"
+    },
+    {
+     "text": "Finally it reads the data squares, uses the repair data to fill any gaps, and hands you the result. All of this happens before you can blink.",
+     "visual": "digital data",
+     "visual2": "computer screen"
+    }
+   ]
+  },
+  {
+   "heading": "The QR family",
+   "lines": [
+    {
+     "text": "The original is not the only one. A smaller cousin, called Micro QR, was made for tiny spaces where a full code will not fit.",
+     "visual": "small qr",
+     "visual2": "tiny label"
+    },
+    {
+     "text": "In 2022 a rectangular version, called rMQR, was standardized for narrow spaces like cables and small packages.",
+     "visual": "rectangle code",
+     "visual2": "small device"
+    },
+    {
+     "text": "And the main standard itself was updated again. A new edition of ISO 18004 was published in August 2024.",
+     "visual": "standards document",
+     "visual2": "iso paper"
+    },
+    {
+     "text": "Even the name has a story. QR Code is a registered trademark of Denso Wave, but South Korea refused the trademark in 2012, ruling that the term had become generic.",
+     "visual": "legal word",
+     "visual2": "trademark sign"
+    },
+    {
+     "text": "In June 2011, an estimated fourteen million American mobile users scanned a QR code or a barcode in a single month.",
+     "visual": "smartphone usage",
+     "visual2": "people scanning"
+    }
+   ]
+  },
+  {
+   "heading": "From car parts to everywhere",
+   "lines": [
+    {
+     "text": "Inside factories, the code caught on first. It did the job it was made for, and a single label replaced a stack of barcodes on a box.",
+     "visual": "factory floor",
+     "visual2": "auto parts"
+    },
+    {
+     "text": "The real explosion came when phones got cameras. A camera plus a free standard meant anyone could read a code with no special hardware.",
+     "visual": "mobile phone",
+     "visual2": "japan phone"
+    },
+    {
+     "text": "In 2011, the Chinese payment app Alipay introduced QR payments. By 2018, about eighty three percent of payments in China were made by mobile.",
+     "visual": "alipay china",
+     "visual2": "china payment"
+    },
+    {
+     "text": "Today both Android and iPhone can read a QR code directly with the camera. Apple added it to iOS 11.",
+     "visual": "smartphone camera",
+     "visual2": "ios phone"
+    },
+    {
+     "text": "Then in 2020 came the pandemic. Restaurants needed menus that nobody had to touch, and the QR code was already there.",
+     "visual": "empty restaurant",
+     "visual2": "restaurant tables"
+    },
+    {
+     "text": "Australia used codes for contact tracing. Canada and the European Union put QR codes on vaccination certificates.",
+     "visual": "covid test",
+     "visual2": "vaccination certificate"
+    },
+    {
+     "text": "In 2022, an estimated eighty nine million Americans scanned a QR code with a mobile device. That was up twenty six percent from 2020.",
+     "visual": "mobile scanning",
+     "visual2": "people phone"
+    }
+   ]
+  },
+  {
+   "heading": "What the QR code teaches us",
+   "lines": [
+    {
+     "text": "The QR code is a lesson in two things. First, good design can come from anywhere, even a board game.",
+     "visual": "board game",
+     "visual2": "go board"
+    },
+    {
+     "text": "Second, giving something away can make it huge. A square built for car parts became the way the world pays, eats, and travels.",
+     "visual": "open source",
+     "visual2": "open door"
+    },
+    {
+     "text": "Next time you scan one, remember it was built to survive dirt, scratches, and bad angles. That is why it works almost every time.",
+     "visual": "qr code scanning",
+     "visual2": "phone scanning qr"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "IEEE Spectrum, How a Board Game and Skyscrapers Inspired the QR Code",
+  "European Patent Office, European Inventor Award 2014, Masahiro Hara",
+  "Denso Wave, QR Code development story and patent policy",
+  "Wikipedia, QR code (cross-checked against the sources above)"
+ ],
+ "tags": [
+  "QR code",
+  "QR code history",
+  "Masahiro Hara",
+  "Denso Wave"
+ ],
+ "id": "002",
+ "title": "The Hidden History of the QR Code, Explained",
+ "hook_text": "THE QR CODE'S SECRET",
+ "thumb_text": "The QR Code, Explained",
+ "hook": "That black and white square on every menu and boat ticket was not made for you. It was built in Japan in the 1990s to track car parts. Its designer found the key pattern while thinking about a board game, and then the company gave away the right to charge for it.",
+ "description": "The QR code was invented to track car parts at a Toyota supplier. This video explains why a board game shaped its design, how it survives damage, why it holds so much, and why its owners chose not to cash in."
+}

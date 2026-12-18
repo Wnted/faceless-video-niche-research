@@ -1,0 +1,35 @@
+{
+ "id": "049",
+ "topic": "transports",
+ "title": "Le Concorde s'allongeait en vol",
+ "hook": "Le Concorde devenait plus long en plein vol.",
+ "hook_text": "LE CONCORDE S'ALLONGEAIT",
+ "lines": [
+  {
+   "text": "À Mach 2, la friction de l'air chauffait la carlingue à plus de 100 degrés.",
+   "visual": "concorde",
+   "visual2": "supersonic jet"
+  },
+  {
+   "text": "Le métal se dilatait, et l'avion gagnait une vingtaine de centimètres.",
+   "visual": "metal expand",
+   "visual2": "concorde cockpit"
+  },
+  {
+   "text": "Il traversait l'Atlantique en environ trois heures et demie.",
+   "visual": "atlantic ocean",
+   "visual2": "concorde flying"
+  },
+  {
+   "text": "Le dernier vol commercial a eu lieu en 2003.",
+   "visual": "concorde landing",
+   "visual2": "airport"
+  },
+  {
+   "text": "Le Concorde volait à plus de 2 000 kilomètres par heure.",
+   "visual": "fast jet",
+   "visual2": "concorde speed"
+  }
+ ],
+ "source": "Air France / British Airways: Concorde"
+}

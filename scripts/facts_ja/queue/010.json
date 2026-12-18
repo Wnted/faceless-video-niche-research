@@ -1,0 +1,29 @@
+{
+ "id": "010",
+ "topic": "自然",
+ "title": "雷は太陽の表面より熱い",
+ "hook": "雷は、太陽の表面より熱いんです。",
+ "hook_text": "雷は太陽の表面より熱い",
+ "lines": [
+  {
+   "text": "雷が通る空気は、一瞬で約3万度まで熱くなります。",
+   "visual": "lightning strike",
+   "visual2": "lightning storm"
+  },
+  {
+   "text": "太陽の表面は約6000度なので、その5倍ほどの熱さです。",
+   "visual": "sun surface",
+   "visual2": "sun closeup"
+  },
+  {
+   "text": "この熱で空気が一気にふくらみ、その衝撃がゴロゴロという雷鳴になります。",
+   "visual": "thunderstorm",
+   "visual2": "lightning slow motion"
+  },
+  {
+   "text": "そして地球全体では、1秒間に約40回も雷が光っているんです。",
+   "visual": "lightning night",
+   "visual2": "storm clouds"
+  }
+ ]
+}

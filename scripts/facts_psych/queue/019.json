@@ -1,0 +1,30 @@
+{
+ "id": "019",
+ "topic": "social psychology",
+ "title": "The bystander effect has a twist",
+ "hook": "Alone, you are more likely to help.",
+ "hook_text": "ALONE YOU HELP MORE",
+ "lines": [
+  {
+   "text": "In a 1968 study, students heard someone over an intercom having what sounded like a seizure.",
+   "visual": "intercom speaker",
+   "visual2": "student headphones"
+  },
+  {
+   "text": "When they thought they were alone, 85 percent went for help before it ended.",
+   "visual": "running for help",
+   "visual2": "hallway"
+  },
+  {
+   "text": "When they thought four others could hear too, only 31 percent did.",
+   "visual": "group of people",
+   "visual2": "people ignoring"
+  },
+  {
+   "text": "But real life is kinder. In CCTV of 219 street conflicts, someone stepped in about 9 times out of 10.",
+   "visual": "security camera",
+   "visual2": "people arguing street"
+  }
+ ],
+ "source": "Darley & Latane 1968; Philpot et al. 2020 American Psychologist"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "031",
+ "topic": "natureza",
+ "title": "O maior alagado do planeta fica no Brasil",
+ "hook": "O Pantanal é a maior planície alagável do mundo.",
+ "hook_text": "PANTANAL, O MAIOR ALAGADO",
+ "lines": [
+  {
+   "text": "Ele ocupa partes de Mato Grosso, Mato Grosso do Sul e também Bolívia e Paraguai.",
+   "visual": "pantanal aerial",
+   "visual2": "wetland river"
+  },
+  {
+   "text": "Na época das chuvas, boa parte da região fica debaixo d'água.",
+   "visual": "flooded plain",
+   "visual2": "rain flood"
+  },
+  {
+   "text": "Quando a água baixa, a terra vira pasto, e os pantaneiros tocam o gado a cavalo.",
+   "visual": "cattle horse",
+   "visual2": "cowboy"
+  },
+  {
+   "text": "É também o lugar onde é mais fácil ver uma onça-pintada em liberdade.",
+   "visual": "jaguar",
+   "visual2": "jaguar river"
+  }
+ ],
+ "source": "UNESCO: Pantanal Conservation Area"
+}

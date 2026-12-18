@@ -1,0 +1,30 @@
+{
+ "id": "057",
+ "topic": "géographie",
+ "title": "Le président français est prince d'Andorre",
+ "hook": "Le président de la République française est aussi prince d'Andorre.",
+ "hook_text": "PRINCE D'ANDORRE",
+ "lines": [
+  {
+   "text": "Depuis le XIIIe siècle, Andorre a deux coprinces.",
+   "visual": "andorra",
+   "visual2": "pyrenees village"
+  },
+  {
+   "text": "L'un est l'évêque d'Urgell, en Espagne, et l'autre est le président français.",
+   "visual": "bishop",
+   "visual2": "president macron"
+  },
+  {
+   "text": "Ce sont des rôles surtout symboliques, et un gouvernement local dirige le pays.",
+   "visual": "andorra parliament",
+   "visual2": "andorra mountains"
+  },
+  {
+   "text": "Andorre est un petit pays des Pyrénées, entre la France et l'Espagne.",
+   "visual": "pyrenees",
+   "visual2": "andorra town"
+  }
+ ],
+ "source": "Wikipédia: Coprince d'Andorre"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "034",
+ "topic": "natureza",
+ "title": "Guaraná tem mais cafeína que café",
+ "hook": "A semente do guaraná tem mais cafeína que o grão de café.",
+ "hook_text": "GUARANÁ TEM MAIS CAFEÍNA",
+ "lines": [
+  {
+   "text": "O guaraná é uma planta nativa da Amazônia.",
+   "visual": "guarana fruit",
+   "visual2": "amazon plant"
+  },
+  {
+   "text": "Os povos indígenas, como os Sateré-Mawé, usam a semente há séculos.",
+   "visual": "indigenous amazon",
+   "visual2": "guarana seeds"
+  },
+  {
+   "text": "Ela chega a ter duas a três vezes mais cafeína que o café.",
+   "visual": "coffee beans",
+   "visual2": "energy"
+  },
+  {
+   "text": "Por isso virou ingrediente de refrigerante e energético no país inteiro.",
+   "visual": "soda can",
+   "visual2": "guarana soda"
+  }
+ ],
+ "source": "Wikipédia: Guaraná (Paullinia cupana)"
+}

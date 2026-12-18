@@ -1,0 +1,30 @@
+{
+ "id": "044",
+ "topic": "nourriture",
+ "title": "Le guide Michelin a commencé avec des pneus",
+ "hook": "Le guide Michelin a été créé par un fabricant de pneus.",
+ "hook_text": "LE GUIDE MICHELIN",
+ "lines": [
+  {
+   "text": "En 1900, il était gratuit et donnait des conseils aux automobilistes.",
+   "visual": "michelin guide",
+   "visual2": "early cars"
+  },
+  {
+   "text": "Il listait les garages, les stations et les hôtels.",
+   "visual": "old garage",
+   "visual2": "road map"
+  },
+  {
+   "text": "Les étoiles sont arrivées en 1926, et la hiérarchie à trois étoiles en 1931.",
+   "visual": "michelin stars",
+   "visual2": "restaurant dish"
+  },
+  {
+   "text": "Le but était de donner envie de rouler plus, donc d'user plus de pneus.",
+   "visual": "car tires",
+   "visual2": "road trip"
+  }
+ ],
+ "source": "Michelin: histoire du guide"
+}

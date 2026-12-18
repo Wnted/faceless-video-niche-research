@@ -1,0 +1,30 @@
+{
+ "id": "047",
+ "topic": "science",
+ "title": "Les cahiers radioactifs de Marie Curie",
+ "hook": "Les cahiers de Marie Curie sont encore radioactifs aujourd'hui.",
+ "hook_text": "LES CAHIERS DE MARIE CURIE",
+ "lines": [
+  {
+   "text": "Ils sont conservés dans des boîtes en plomb à la Bibliothèque nationale à Paris.",
+   "visual": "lead box",
+   "visual2": "library paris"
+  },
+  {
+   "text": "Il faut signer une décharge pour les consulter.",
+   "visual": "documents",
+   "visual2": "old notebook"
+  },
+  {
+   "text": "Elle est la seule personne à avoir reçu un Nobel en physique et un en chimie.",
+   "visual": "nobel prize",
+   "visual2": "marie curie"
+  },
+  {
+   "text": "Le radium qu'elle a étudié met plus de 1 600 ans à perdre la moitié de sa radioactivité.",
+   "visual": "radium",
+   "visual2": "geiger counter"
+  }
+ ],
+ "source": "Wikipédia: Marie Curie; Bibliothèque nationale de France"
+}

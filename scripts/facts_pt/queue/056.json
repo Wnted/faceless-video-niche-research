@@ -1,0 +1,35 @@
+{
+ "id": "056",
+ "topic": "tecnologia",
+ "title": "O Orkut e os brasileiros",
+ "hook": "O Orkut foi uma rede social dominada por brasileiros.",
+ "hook_text": "O ORKUT BRASILEIRO",
+ "lines": [
+  {
+   "text": "Ele foi criado em 2004 por Orkut Büyükkökten, um engenheiro do Google.",
+   "visual": "orkut",
+   "visual2": "social network 2004"
+  },
+  {
+   "text": "Era pra ser global, mas virou a rede preferida do Brasil.",
+   "visual": "old computer",
+   "visual2": "brazil internet"
+  },
+  {
+   "text": "Em alguns anos, perto de metade dos usuários era brasileira.",
+   "visual": "crowd computer",
+   "visual2": "teenagers computer"
+  },
+  {
+   "text": "O Google fechou a rede em 2014, quando o Facebook já mandava.",
+   "visual": "facebook",
+   "visual2": "shutdown"
+  },
+  {
+   "text": "Muita gente até hoje tem saudade das comunidades e dos recados nos scraps.",
+   "visual": "nostalgia internet",
+   "visual2": "old social media"
+  }
+ ],
+ "source": "Wikipédia: Orkut"
+}

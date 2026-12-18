@@ -1,0 +1,35 @@
+{
+ "id": "051",
+ "topic": "lugares",
+ "title": "O primeiro bondinho do Brasil",
+ "hook": "O bondinho do Pão de Açúcar foi o primeiro do Brasil.",
+ "hook_text": "PÃO DE AÇÚCAR DE 1912",
+ "lines": [
+  {
+   "text": "Ele foi inaugurado em 1912, no Rio de Janeiro.",
+   "visual": "sugarloaf cable car",
+   "visual2": "rio de janeiro"
+  },
+  {
+   "text": "Na época era o terceiro teleférico do mundo.",
+   "visual": "old cable car",
+   "visual2": "cable car 1912"
+  },
+  {
+   "text": "A subida tem dois trechos, com parada no Morro da Urca.",
+   "visual": "mountain cable",
+   "visual2": "rio view"
+  },
+  {
+   "text": "Dali você vê a Baía de Guanabara e o Cristo ao longe.",
+   "visual": "guanabara bay",
+   "visual2": "corcovado view"
+  },
+  {
+   "text": "Vale a pena subir no fim da tarde, quando a cidade acende as luzes.",
+   "visual": "sunset rio",
+   "visual2": "city lights rio"
+  }
+ ],
+ "source": "Parque Bondinho Pão de Açúcar: história"
+}

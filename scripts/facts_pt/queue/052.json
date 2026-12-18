@@ -1,0 +1,30 @@
+{
+ "id": "052",
+ "topic": "natureza",
+ "title": "O Encontro das Águas",
+ "hook": "Perto de Manaus dois rios correm lado a lado sem se misturar.",
+ "hook_text": "RIOS QUE NÃO SE MISTURAM",
+ "lines": [
+  {
+   "text": "O Rio Negro tem água escura, e o Solimões é barrento e claro.",
+   "visual": "rio negro",
+   "visual2": "solimoes river"
+  },
+  {
+   "text": "Por uns seis quilômetros, as duas cores seguem lado a lado.",
+   "visual": "rivers meeting",
+   "visual2": "river aerial"
+  },
+  {
+   "text": "Isso acontece porque as águas têm temperatura, velocidade e densidade diferentes.",
+   "visual": "water temperature",
+   "visual2": "river current"
+  },
+  {
+   "text": "Depois disso elas se misturam e formam o Rio Amazonas.",
+   "visual": "amazon river",
+   "visual2": "river merge"
+  }
+ ],
+ "source": "IBGE / Wikipédia: Encontro das Águas"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "014",
+ "topic": "perception",
+ "title": "Did you see the gorilla",
+ "hook": "Half missed a gorilla in plain sight.",
+ "hook_text": "DID YOU SEE THE GORILLA?",
+ "lines": [
+  {
+   "text": "People watched a video and counted how many times players in white passed a basketball.",
+   "visual": "basketball passing",
+   "visual2": "people watching screen"
+  },
+  {
+   "text": "Halfway through, a person in a gorilla suit walked into the middle, beat its chest and walked off.",
+   "visual": "gorilla",
+   "visual2": "gorilla costume"
+  },
+  {
+   "text": "About half of the viewers never saw it.",
+   "visual": "surprised face",
+   "visual2": "focused eyes"
+  },
+  {
+   "text": "When you focus hard on one thing, you can miss something obvious. It's called inattentional blindness.",
+   "visual": "concentration",
+   "visual2": "crowd walking"
+  }
+ ],
+ "source": "Simons & Chabris 1999 Perception"
+}

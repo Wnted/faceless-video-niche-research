@@ -1,0 +1,35 @@
+{
+ "id": "038",
+ "topic": "nourriture",
+ "title": "Le roquefort, premier fromage à AOC",
+ "hook": "Le roquefort est le premier fromage à avoir reçu une appellation d'origine.",
+ "hook_text": "LE ROQUEFORT",
+ "lines": [
+  {
+   "text": "Il a été protégé dès 1925.",
+   "visual": "roquefort cheese",
+   "visual2": "blue cheese"
+  },
+  {
+   "text": "Il est fait avec du lait de brebis de la race Lacaune.",
+   "visual": "sheep milk",
+   "visual2": "lacaune sheep"
+  },
+  {
+   "text": "Il vieillit dans des caves naturelles à Roquefort-sur-Soulzon, dans l'Aveyron.",
+   "visual": "cheese cave",
+   "visual2": "aveyron village"
+  },
+  {
+   "text": "Ses veines bleues viennent d'une moisissure, le Penicillium roqueforti.",
+   "visual": "blue mold",
+   "visual2": "cheese closeup"
+  },
+  {
+   "text": "Chaque année, des milliers de tonnes de roquefort sont fabriquées.",
+   "visual": "cheese factory",
+   "visual2": "cheese wheel"
+  }
+ ],
+ "source": "INAO: Roquefort AOP"
+}

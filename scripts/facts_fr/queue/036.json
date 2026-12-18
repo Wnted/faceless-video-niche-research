@@ -1,0 +1,35 @@
+{
+ "id": "036",
+ "topic": "histoire",
+ "title": "La dernière guillotine",
+ "hook": "La guillotine a servi en France jusqu'en 1977.",
+ "hook_text": "LA DERNIÈRE GUILLOTINE",
+ "lines": [
+  {
+   "text": "C'est l'année où la France a exécuté quelqu'un pour la dernière fois.",
+   "visual": "guillotine",
+   "visual2": "old prison"
+  },
+  {
+   "text": "Il s'agit d'Hamida Djandoubi, le 10 septembre 1977, à Marseille.",
+   "visual": "marseille",
+   "visual2": "court"
+  },
+  {
+   "text": "À cette époque, le Concorde volait déjà depuis un an.",
+   "visual": "concorde",
+   "visual2": "supersonic jet"
+  },
+  {
+   "text": "La peine de mort n'a été abolie qu'en 1981, grâce à Robert Badinter.",
+   "visual": "badinter",
+   "visual2": "abolition"
+  },
+  {
+   "text": "La France a été le dernier pays d'Europe de l'Ouest à exécuter quelqu'un.",
+   "visual": "europe map",
+   "visual2": "courthouse"
+  }
+ ],
+ "source": "Wikipédia: Guillotine; Ministère de la Justice"
+}

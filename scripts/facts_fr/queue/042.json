@@ -1,0 +1,35 @@
+{
+ "id": "042",
+ "topic": "histoire",
+ "title": "La galerie des Glaces",
+ "hook": "La galerie des Glaces de Versailles compte 357 miroirs.",
+ "hook_text": "LA GALERIE DES GLACES",
+ "lines": [
+  {
+   "text": "Elle mesure 73 mètres de long, avec 17 grandes arcades de miroirs.",
+   "visual": "hall of mirrors",
+   "visual2": "versailles interior"
+  },
+  {
+   "text": "À l'époque de Louis XIV, un miroir de cette taille valait une fortune.",
+   "visual": "louis xiv",
+   "visual2": "mirror luxury"
+  },
+  {
+   "text": "En 1871, l'empire allemand y a été proclamé.",
+   "visual": "german empire 1871",
+   "visual2": "versailles 1871"
+  },
+  {
+   "text": "En 1919, le traité de Versailles y a été signé.",
+   "visual": "treaty versailles",
+   "visual2": "signing 1919"
+  },
+  {
+   "text": "Aujourd'hui, ce sont des millions de visiteurs qui défilent dans la galerie chaque année.",
+   "visual": "versailles tourists",
+   "visual2": "palace crowd"
+  }
+ ],
+ "source": "Château de Versailles: galerie des Glaces"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "049",
+ "topic": "natureza",
+ "title": "Rios voadores da Amazônia",
+ "hook": "A floresta amazônica faz chover até em outras regiões do país.",
+ "hook_text": "OS RIOS VOADORES",
+ "lines": [
+  {
+   "text": "As árvores puxam água do solo e soltam vapor pelas folhas.",
+   "visual": "trees leaves",
+   "visual2": "rainforest mist"
+  },
+  {
+   "text": "Esse vapor forma massas de ar úmido, que os cientistas chamam de rios voadores.",
+   "visual": "clouds",
+   "visual2": "flying rivers"
+  },
+  {
+   "text": "Os ventos levam essa umidade até o Centro-Oeste, o Sudeste e o Sul.",
+   "visual": "wind clouds",
+   "visual2": "weather map"
+  },
+  {
+   "text": "Por isso desmatar a Amazônia pode afetar a chuva longe dali.",
+   "visual": "deforestation amazon",
+   "visual2": "farm drought"
+  }
+ ],
+ "source": "Instituto Nacional de Pesquisas da Amazônia (INPA)"
+}
