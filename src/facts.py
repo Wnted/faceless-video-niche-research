@@ -41,10 +41,27 @@ def mark_done(path):
     done.mkdir(parents=True, exist_ok=True); shutil.move(str(path), done / path.name)
 
 
+def _probe_ok(path):
+    """True if ffprobe finds a decodable video stream with a duration (corrupt/truncated downloads made ffmpeg fail with "Invalid data found")."""
+    import subprocess
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_name,width:format=duration",
+                            "-of", "csv=p=0", str(path)], capture_output=True, text=True, timeout=30)
+        return r.returncode == 0 and not r.stderr.strip() and "," in r.stdout and float(r.stdout.split()[-1].split(",")[-1] or 0) > 0.5
+    except Exception:
+        return False
+
+
 def _download(url, tmp, used):
     out = Path(tmp) / f"clip{len(used)}.mp4"
-    out.write_bytes(requests.get(url, timeout=60).content)
-    return out
+    for _ in range(2):  # one refetch, then give up on this file
+        r = requests.get(url, timeout=60)
+        if r.ok and len(r.content) > 20000:
+            out.write_bytes(r.content)
+            if _probe_ok(out): return out
+    print("bad clip skipped:", url[:80])
+    out.unlink(missing_ok=True)
+    return None
 
 
 def _pexels(query, dur, tmp, used, rng, landscape, key):
@@ -73,7 +90,9 @@ def _pixabay(query, dur, tmp, used, rng, landscape, key):
     h = rng.choice((pref or hits)[:6]); used.add(("pb", h["id"]))
     for size in ("medium", "small", "large"):  # medium = 1080p; large is often 4K and ten 4K decoders OOM the runner
         v = h["videos"].get(size) or {}
-        if v.get("url"): return _download(v["url"], tmp, used)
+        if v.get("url"):
+            clip = _download(v["url"], tmp, used)
+            if clip: return clip
     return None
 
 
@@ -82,11 +101,13 @@ def pexels_clip(query, dur, tmp, used, rng, landscape=False):
     for fn, env in ((_pexels, "PEXELS_API_KEY"), (_pixabay, "PIXABAY_API_KEY")):
         key = os.environ.get(env)
         if not key: continue
-        try:
-            clip = fn(query, dur, tmp, used, rng, landscape, key)
-            if clip: return clip
-        except Exception as e:
-            print(env, "failed:", query, e)
+        for _ in range(3):  # a bad download marks that id used, so the retry picks another clip
+            try:
+                n = len(used); clip = fn(query, dur, tmp, used, rng, landscape, key)
+                if clip: return clip
+                if len(used) == n: break  # no hits at all: no point asking again
+            except Exception as e:
+                print(env, "failed:", query, e); break
     return None
 
 
