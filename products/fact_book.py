@@ -1,0 +1,141 @@
+"""KDP paperback: fact book (6x9 in interior PDF + full wrap cover PDF) from the facts scripts.
+
+Run: python products/fact_book.py   ->  products/out/fact-book/interior.pdf, cover.pdf, info.json
+KDP rules used: 6x9 trim, no bleed inside, margins >= 0.375 in (we use 0.75), white paper,
+spine = pages * 0.002252 in, cover bleed 0.125 in, 300 dpi.
+"""
+import json
+from fpdf import FPDF
+from PIL import Image, ImageDraw, ImageFont
+from common import OUT, FONTS, load_facts
+
+TITLE = "The Hidden Story Behind Everything"
+SUB = "{n} Mind-Blowing Facts About the Things You Use, Eat and See Every Day"
+AUTHOR = "Big Brain Facts"
+D = OUT / "fact-book"
+
+
+class Book(FPDF):
+    def footer(self):
+        if self.page_no() > 4:
+            self.set_y(-0.55)
+            self.set_font("inter", "", 8)
+            self.set_text_color(120)
+            self.cell(0, 0.2, str(self.page_no()), align="C")
+
+
+def interior(groups):
+    n = sum(len(v) for v in groups.values())
+    pdf = Book(unit="in", format=(6, 9))
+    pdf.set_margins(0.75, 0.75, 0.75)
+    pdf.set_auto_page_break(True, 0.8)
+    pdf.add_font("inter", "", str(FONTS / "Inter-SemiBold.otf"))
+    pdf.add_font("inter", "B", str(FONTS / "Inter-Black.otf"))
+
+    def blank():
+        pdf.add_page()
+
+    # 1 title page, 2 copyright, 3 contents, 4 blank
+    pdf.add_page(); pdf.set_y(2.6)
+    pdf.set_font("inter", "B", 24); pdf.multi_cell(0, 0.42, TITLE, align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(0.2); pdf.set_font("inter", "", 11); pdf.multi_cell(0, 0.22, SUB.format(n=n, new_x="LMARGIN", new_y="NEXT"), align="C")
+    pdf.set_y(7.4); pdf.multi_cell(0, 0.2, AUTHOR, align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.add_page(); pdf.set_y(6.6); pdf.set_font("inter", "", 7.5); pdf.set_text_color(90)
+    pdf.multi_cell(0, 0.16, f"{TITLE}\nCopyright 2026 {AUTHOR}. All rights reserved.\n"
+                   "No part of this book may be reproduced without permission, except short quotes in reviews.\n"
+                   "Facts are checked against public sources at the time of writing. Numbers are rounded.", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_text_color(0)
+    pdf.add_page(); pdf.set_font("inter", "B", 16); pdf.cell(0, 0.4, "Contents", new_x="LMARGIN", new_y="NEXT")
+    toc_y = pdf.get_y()
+    blank()
+
+    starts = {}
+    for chap, facts in groups.items():
+        if not facts:
+            continue
+        if pdf.page_no() % 2 == 0:  # chapters start on a right-hand page
+            blank()
+        pdf.add_page(); starts[chap] = pdf.page_no()
+        pdf.set_y(3.4); pdf.set_font("inter", "B", 22); pdf.multi_cell(0, 0.4, chap, align="C", new_x="LMARGIN", new_y="NEXT")
+        pdf.set_font("inter", "", 10); pdf.multi_cell(0, 0.25, f"{len(facts)} facts", align="C", new_x="LMARGIN", new_y="NEXT")
+        pdf.add_page()
+        for i, f in enumerate(facts):
+            if pdf.get_y() > 6.2:
+                pdf.add_page()
+            elif i:
+                pdf.ln(0.25)
+            pdf.set_font("inter", "B", 13); pdf.multi_cell(0, 0.24, f["title"], new_x="LMARGIN", new_y="NEXT")
+            pdf.ln(0.06); pdf.set_font("inter", "B", 10); pdf.multi_cell(0, 0.2, f["hook"], new_x="LMARGIN", new_y="NEXT")
+            pdf.ln(0.06); pdf.set_font("inter", "", 10)
+            for line in f["body"]:
+                pdf.multi_cell(0, 0.2, line, new_x="LMARGIN", new_y="NEXT"); pdf.ln(0.05)
+    while pdf.page_no() % 2:  # even page count, and KDP needs at least 24
+        blank()
+    # contents page filled in last (page numbers known now)
+    pdf.page = 3; pdf.set_y(toc_y); pdf.set_font("inter", "", 11)
+    for chap, p in starts.items():
+        pdf.cell(4.0, 0.32, chap); pdf.cell(0.5, 0.32, str(p), align="R", new_x="LMARGIN", new_y="NEXT")
+    pdf.page = pdf.pages.__len__()
+    D.mkdir(parents=True, exist_ok=True)
+    pdf.output(str(D / "interior.pdf"))
+    return n, len(pdf.pages)
+
+
+def cover(n, pages):
+    dpi, bleed, spine = 300, 0.125, pages * 0.002252
+    W, H = int((2 * 6 + spine + 2 * bleed) * dpi), int((9 + 2 * bleed) * dpi)
+    im = Image.new("RGB", (W, H), (18, 22, 38))
+    d = ImageDraw.Draw(im)
+    f = lambda w, s: ImageFont.truetype(str(FONTS / f"Inter-{w}.otf"), s)
+    front_x = int((bleed + 6 + spine) * dpi)
+    cx = front_x + 3 * dpi
+
+    def centered(text, y, font, fill, width_in=5.0):
+        words, lines, cur = text.split(), [], ""
+        for w in words:
+            t = (cur + " " + w).strip()
+            if d.textlength(t, font=font) > width_in * dpi and cur:
+                lines.append(cur); cur = w
+            else:
+                cur = t
+        lines.append(cur)
+        for ln in lines:
+            d.text((cx, y), ln, font=font, fill=fill, anchor="ma"); y += int(font.size * 1.2)
+        return y
+
+    d.rectangle([front_x, int(1.0 * dpi), W, int(1.08 * dpi)], fill=(255, 196, 0))
+    y = centered(TITLE.upper(), int(1.9 * dpi), f("Black", 150), (255, 255, 255))
+    y = centered(SUB.format(n=n), y + 90, f("SemiBold", 62), (255, 196, 0), 4.6)
+    d.text((cx, int(8.2 * dpi)), AUTHOR, font=f("Bold", 70), fill=(255, 255, 255), anchor="ma")
+    # back cover blurb
+    bx = int((bleed + 3) * dpi)
+    blurb = (f"Why is blood blue in an octopus? Who invented the microwave by accident? "
+             f"{n} short, true stories behind the things you see every day. "
+             "Perfect for curious minds, long trips and the bathroom shelf.")
+    words, line, y = blurb.split(), "", int(2.2 * dpi)
+    fb = f("SemiBold", 56)
+    for w in words + [""]:
+        t = (line + " " + w).strip()
+        if not w or d.textlength(t, font=fb) > 4.4 * dpi:
+            d.text((bx, y), line, font=fb, fill=(235, 235, 235), anchor="ma"); y += 80; line = w
+        else:
+            line = t
+    # spine text only when KDP allows it (>= 79 pages)
+    if pages >= 79:
+        sp = Image.new("RGB", (int(9 * dpi), int(spine * dpi)), (18, 22, 38))
+        ImageDraw.Draw(sp).text((sp.width // 2, sp.height // 2), TITLE.upper(), font=f("Bold", int(spine * dpi * 0.45)),
+                                fill=(255, 255, 255), anchor="mm")
+        im.paste(sp.rotate(-90, expand=True), (int((bleed + 6) * dpi), int(bleed * dpi)))
+    im.save(D / "cover.pdf", resolution=dpi)
+    im.resize((W // 6, H // 6)).save(D / "cover-preview.png")
+    return W, H
+
+
+if __name__ == "__main__":
+    groups = load_facts()
+    n, pages = interior(groups)
+    w, h = cover(n, pages)
+    info = {"title": TITLE, "subtitle": SUB.format(n=n), "author": AUTHOR, "facts": n, "pages": pages,
+            "trim": "6x9", "paper": "white", "cover_px": [w, h], "price_usd": 9.99}
+    (D / "info.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
+    print(info)

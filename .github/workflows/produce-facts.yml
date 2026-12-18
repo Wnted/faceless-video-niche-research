@@ -1,6 +1,6 @@
 name: produce-facts
 on:
-  schedule: [{cron: "47 13 * * 0,1,2,4,5"}, {cron: "17 19 * * *"}, {cron: "7 1 * * *"}, {cron: "7 16 * * *"}]   # ~9am, 2pm, 8pm US Eastern; slot A/B: 01:07 runs on even days, 16:07 on odd days (one of the two per day)
+  schedule: [{cron: "17 19 * * *"}, {cron: "7 1 * * *"}, {cron: "7 16 * * *"}]   # ~2pm US Eastern + one A/B slot (cut from 3/day 2026-12-18, inauthentic-content risk); slot A/B: 01:07 runs on even days, 16:07 on odd days (one of the two per day)
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}

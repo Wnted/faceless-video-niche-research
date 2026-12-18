@@ -1,6 +1,6 @@
 name: produce
 on:
-  schedule: [{cron: "7 15 * * *"}, {cron: "37 22 * * *"}, {cron: "13 2 * * *"}, {cron: "41 18 * * 0,2,3,4,5,6"}]   # ~10am, ~1:40pm (not Mon: research quota), ~5:30pm, ~9pm US Eastern
+  schedule: [{cron: "7 15 * * *"}, {cron: "37 22 * * *"}]   # ~10am + ~5:30pm US Eastern. Cut from 4/day 2026-12-18: YouTube 2026 inauthentic-content rules hit high-volume templated Shorts; effort goes to long-form
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
