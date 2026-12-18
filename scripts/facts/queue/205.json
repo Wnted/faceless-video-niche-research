@@ -1,0 +1,32 @@
+{
+  "id": "205",
+  "topic": "everyday objects and technology",
+  "title": "Why Do Safety Matches Only Light on the Box?",
+  "hook": "A safety match only lights on its own box, on purpose.",
+  "hook_text": "ONLY LIGHTS ON THE BOX",
+  "pattern": "fix_chain",
+  "hook_visual": "striking match on box",
+  "lines": [
+    {
+      "text": "The first strike anywhere matches used white phosphorus. They lit on any rough surface, sometimes inside pockets.",
+      "visual": "match igniting"
+    },
+    {
+      "text": "Worse, the fumes rotted the jawbones of the workers who made them. Doctors called it phossy jaw.",
+      "visual": "old factory workers"
+    },
+    {
+      "text": "So in the 1850s, Swedish inventor Johan Lundström split the chemicals in two and used safer red phosphorus.",
+      "visual": "matchbox"
+    },
+    {
+      "text": "The match head holds one half. The red phosphorus sits on the strip on the side of the box.",
+      "visual": "matchbox striking strip"
+    },
+    {
+      "text": "Neither half burns alone, so the match only lights when it meets its box.",
+      "visual": "lighting a match"
+    }
+  ],
+  "cta": "Follow for more."
+}

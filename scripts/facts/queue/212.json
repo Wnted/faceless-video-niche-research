@@ -1,0 +1,32 @@
+{
+  "id": "212",
+  "topic": "everyday objects and technology",
+  "title": "Why Do Bike Tires Come Off the Rim?",
+  "hook": "The first air filled bike tires were glued to the wheel.",
+  "hook_text": "GLUED ON TIRES",
+  "pattern": "fix_chain",
+  "hook_visual": "bicycle on cobblestones",
+  "lines": [
+    {
+      "text": "Early bicycles rolled on solid rubber. Riders felt every cobblestone.",
+      "visual": "old bicycle"
+    },
+    {
+      "text": "In 1888, John Dunlop wrapped his son's tricycle wheels in air filled rubber tubes. The ride turned smooth.",
+      "visual": "tricycle"
+    },
+    {
+      "text": "But those tires were glued to the rim. Fixing one puncture took hours.",
+      "visual": "flat bike tire"
+    },
+    {
+      "text": "In 1891, the Michelin brothers patented a detachable tire you could swap quickly.",
+      "visual": "changing bike tire"
+    },
+    {
+      "text": "Charles Terront won the 1,200 kilometer Paris Brest Paris race on them. Every bike tire since comes off the rim.",
+      "visual": "cycling race"
+    }
+  ],
+  "cta": "Follow for more."
+}

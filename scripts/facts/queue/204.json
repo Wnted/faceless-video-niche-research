@@ -1,0 +1,32 @@
+{
+  "id": "204",
+  "topic": "everyday objects and technology",
+  "title": "Why Did Early Fridges Kill People?",
+  "hook": "The first home fridges could poison you in your sleep.",
+  "hook_text": "FRIDGES THAT KILLED",
+  "pattern": "fix_chain",
+  "hook_visual": "vintage refrigerator",
+  "lines": [
+    {
+      "text": "Before fridges, people cooled food with ice blocks cut from frozen lakes, and the ice melted every summer.",
+      "visual": "ice block"
+    },
+    {
+      "text": "Electric fridges fixed that, but they pumped toxic gases like methyl chloride. In 1929, leaking fridges killed a family in Chicago.",
+      "visual": "old kitchen"
+    },
+    {
+      "text": "So Thomas Midgley made Freon. In 1930 he breathed it in and blew out a candle to prove it was safe.",
+      "visual": "blowing out candle"
+    },
+    {
+      "text": "But decades later, scientists found Freon drifting up and eating the ozone layer. It was phased out worldwide.",
+      "visual": "earth atmosphere"
+    },
+    {
+      "text": "Many fridges now run on isobutane, used in tiny sealed amounts, keeping your milk cold.",
+      "visual": "modern refrigerator"
+    }
+  ],
+  "cta": "Follow for more."
+}

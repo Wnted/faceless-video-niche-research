@@ -1,0 +1,32 @@
+{
+  "id": "207",
+  "topic": "everyday objects and technology",
+  "title": "How Is Window Glass So Perfectly Flat?",
+  "hook": "Window glass is made by floating it on molten metal.",
+  "hook_text": "GLASS FLOATS ON METAL",
+  "pattern": "fix_chain",
+  "hook_visual": "wavy old glass window",
+  "lines": [
+    {
+      "text": "Old window glass was blown into a bubble and spun into a disc. It came out wavy, with a lump in the middle.",
+      "visual": "glass blowing"
+    },
+    {
+      "text": "So factories cast glass in plates and ground both sides flat. It worked, but wasted glass and took giant machines.",
+      "visual": "glass factory"
+    },
+    {
+      "text": "In the 1950s, Alastair Pilkington tried something strange. He poured molten glass onto a bath of molten tin.",
+      "visual": "molten glass"
+    },
+    {
+      "text": "Tin is heavier, so the glass floats. Gravity spreads it perfectly flat on both sides, no polishing needed.",
+      "visual": "liquid metal"
+    },
+    {
+      "text": "Float glass went on sale in 1959. Nearly every window you look through is made this way.",
+      "visual": "glass skyscraper windows"
+    }
+  ],
+  "cta": "Follow for more."
+}

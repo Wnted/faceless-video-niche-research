@@ -1,0 +1,32 @@
+{
+  "id": "214",
+  "topic": "everyday objects and technology",
+  "title": "Why Did Building the Brooklyn Bridge Paralyze Its Engineer?",
+  "hook": "Building the Brooklyn Bridge left its chief engineer paralyzed.",
+  "hook_text": "BRIDGE PARALYZED HIM",
+  "pattern": "fix_chain",
+  "hook_visual": "river bridge construction",
+  "lines": [
+    {
+      "text": "To build the towers, workers had to dig down through the riverbed, underwater.",
+      "visual": "river water"
+    },
+    {
+      "text": "So engineers sank giant wooden boxes called caissons, open at the bottom, and pumped in compressed air to keep the river out.",
+      "visual": "underwater construction"
+    },
+    {
+      "text": "But workers who came up too fast got crippling pain and paralysis, and some died. They called it caisson disease.",
+      "visual": "worker in pain"
+    },
+    {
+      "text": "Washington Roebling got it too, and his wife Emily carried his orders to the site.",
+      "visual": "Brooklyn Bridge"
+    },
+    {
+      "text": "The fix was rising slowly so the body releases its nitrogen. Divers still do it, and the bridge opened in 1883.",
+      "visual": "scuba diver ascending"
+    }
+  ],
+  "cta": "Follow for more."
+}

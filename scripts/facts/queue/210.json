@@ -1,0 +1,32 @@
+{
+  "id": "210",
+  "topic": "everyday objects and technology",
+  "title": "Why Did James Watt Add a Second Chamber to the Steam Engine?",
+  "hook": "James Watt fixed the steam engine by adding one cold chamber.",
+  "hook_text": "ONE COLD CHAMBER",
+  "pattern": "fix_chain",
+  "hook_visual": "flooded mine",
+  "lines": [
+    {
+      "text": "Deep coal mines kept flooding, and horse powered pumps couldn't keep up.",
+      "visual": "coal mine"
+    },
+    {
+      "text": "In 1712, Thomas Newcomen built a steam pump. Steam filled a cylinder, cold water sprayed in, and the vacuum pulled the pump.",
+      "visual": "steam engine"
+    },
+    {
+      "text": "But every stroke chilled the cylinder, and fresh steam wasted its heat warming it again. It burned mountains of coal.",
+      "visual": "burning coal"
+    },
+    {
+      "text": "In 1765, while repairing a model Newcomen engine, Watt had his idea. Condense the steam in a separate chamber.",
+      "visual": "antique machine"
+    },
+    {
+      "text": "The cylinder stayed hot, the chamber stayed cold, and the engine used far less coal.",
+      "visual": "steam locomotive"
+    }
+  ],
+  "cta": "Follow for more."
+}

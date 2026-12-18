@@ -1,0 +1,32 @@
+{
+  "id": "209",
+  "topic": "everyday objects and technology",
+  "title": "Why Do Builders Stretch Steel Inside Concrete?",
+  "hook": "Engineers stretch steel cables tight before pouring concrete around them.",
+  "hook_text": "STRETCHED STEEL INSIDE",
+  "pattern": "fix_chain",
+  "hook_visual": "cracked concrete beam",
+  "lines": [
+    {
+      "text": "Concrete can hold huge weight, but bend it and it cracks easily.",
+      "visual": "concrete crack"
+    },
+    {
+      "text": "In 1867, gardener Joseph Monier patented flowerpots with iron mesh inside. Soon steel bars held concrete beams together.",
+      "visual": "rebar concrete"
+    },
+    {
+      "text": "But steel stretches under heavy loads, so the concrete around it still cracks and lets in water that rusts the steel.",
+      "visual": "rusty rebar"
+    },
+    {
+      "text": "In 1928, Eugene Freyssinet patented prestressing. Cables are pulled tight, concrete is poured, then the cables are released.",
+      "visual": "steel cables construction"
+    },
+    {
+      "text": "The cables squeeze the concrete before any load arrives, so bridges carry far more without cracking.",
+      "visual": "concrete bridge"
+    }
+  ],
+  "cta": "Follow for more."
+}

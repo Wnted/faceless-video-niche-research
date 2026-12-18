@@ -1,0 +1,32 @@
+{
+  "id": "215",
+  "topic": "everyday objects and technology",
+  "title": "Why Did Skyscrapers Need a Safer Elevator?",
+  "hook": "Elisha Otis had his own elevator's rope cut in front of a crowd.",
+  "hook_text": "HE CUT THE ROPE",
+  "pattern": "fix_chain",
+  "hook_visual": "elevator shaft",
+  "lines": [
+    {
+      "text": "In the 1800s, buildings stopped around six floors. Nobody wanted to climb more stairs.",
+      "visual": "climbing stairs"
+    },
+    {
+      "text": "Elevators existed, but ropes could snap. So in 1854, Otis rode one up at a New York fair and had the rope cut.",
+      "visual": "elevator cable"
+    },
+    {
+      "text": "A spring jammed teeth into the guide rails, and he stopped safe. Tall buildings became possible.",
+      "visual": "elevator"
+    },
+    {
+      "text": "But tall brick buildings needed huge walls. Chicago's Monadnock Building has walls six feet thick at the base.",
+      "visual": "brick building"
+    },
+    {
+      "text": "So builders hung the walls on a steel skeleton. That frame holds up every skyscraper today.",
+      "visual": "skyscraper steel frame"
+    }
+  ],
+  "cta": "Follow for more."
+}

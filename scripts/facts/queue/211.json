@@ -1,0 +1,32 @@
+{
+  "id": "211",
+  "topic": "everyday objects and technology",
+  "title": "Why Was the Can Opener Invented 48 Years After the Can?",
+  "hook": "Canned food existed for 48 years before the can opener.",
+  "hook_text": "CANS BEFORE OPENERS",
+  "pattern": "fix_chain",
+  "hook_visual": "hammer and chisel",
+  "lines": [
+    {
+      "text": "Napoleon's France offered a prize for food that wouldn't rot. Nicolas Appert boiled food in sealed glass jars, but jars break.",
+      "visual": "glass jars food"
+    },
+    {
+      "text": "In 1810, Peter Durand patented food in tin coated iron cans. Unbreakable, but thick and heavy.",
+      "visual": "tin can"
+    },
+    {
+      "text": "Soldiers opened them with bayonets and knives. Some cans said to use a hammer and chisel.",
+      "visual": "soldier knife"
+    },
+    {
+      "text": "Once cans got thinner, a simple tool made sense. In 1858, Ezra Warner patented a can opener.",
+      "visual": "can opener"
+    },
+    {
+      "text": "In 1870 came the rolling wheel opener, the design you still twist today.",
+      "visual": "opening a can"
+    }
+  ],
+  "cta": "Follow for more."
+}

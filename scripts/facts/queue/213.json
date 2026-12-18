@@ -1,0 +1,32 @@
+{
+  "id": "213",
+  "topic": "everyday objects and technology",
+  "title": "Why Are Lighthouse Lenses Covered in Rings?",
+  "hook": "A lighthouse lens is a giant magnifying glass cut into rings.",
+  "hook_text": "A LENS CUT INTO RINGS",
+  "pattern": "fix_chain",
+  "hook_visual": "lighthouse lens",
+  "lines": [
+    {
+      "text": "Early lighthouses burned fires and lamps, and their light faded within a few miles.",
+      "visual": "lighthouse at night"
+    },
+    {
+      "text": "Mirrors helped but tarnished. One big glass lens could focus the light, but it would be far too thick and heavy.",
+      "visual": "magnifying glass"
+    },
+    {
+      "text": "In 1822, French physicist Augustin Fresnel saw that only the curved surface bends light. The glass inside does nothing.",
+      "visual": "light through glass"
+    },
+    {
+      "text": "So he cut the lens into thin rings, each keeping just its curved surface, stacked around the lamp.",
+      "visual": "fresnel lens"
+    },
+    {
+      "text": "It was far lighter and brighter, and lighthouses with it could be seen over 20 miles out.",
+      "visual": "lighthouse beam"
+    }
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "208",
+  "topic": "everyday objects and technology",
+  "title": "Why Is There a Giant Ball Inside Taipei 101?",
+  "hook": "A 660 tonne steel ball hangs inside Taipei 101.",
+  "hook_text": "660 TONNE BALL",
+  "pattern": "fix_chain",
+  "hook_visual": "skyscraper in storm",
+  "lines": [
+    {
+      "text": "Taipei gets typhoons and earthquakes. Strong winds make a tall tower sway, and people inside feel sick.",
+      "visual": "typhoon wind"
+    },
+    {
+      "text": "Making the tower stiff enough to stop that would take huge amounts of extra steel.",
+      "visual": "steel beams construction"
+    },
+    {
+      "text": "So engineers hung a giant pendulum near the top. When the building leans one way, the ball swings the other.",
+      "visual": "pendulum swinging"
+    },
+    {
+      "text": "Hydraulic pistons under the ball soak up the motion and turn the sway into heat.",
+      "visual": "hydraulic piston"
+    },
+    {
+      "text": "In a 2015 typhoon, the ball swung a full meter, and Taipei 101 stood steady.",
+      "visual": "Taipei 101 tower"
+    }
+  ],
+  "cta": "Follow for more."
+}

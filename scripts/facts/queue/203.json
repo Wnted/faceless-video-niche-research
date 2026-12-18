@@ -1,0 +1,32 @@
+{
+  "id": "203",
+  "topic": "everyday objects and technology",
+  "title": "Why Does Your Soda Can Tab Stay On?",
+  "hook": "The tab on your soda can stays attached on purpose.",
+  "hook_text": "WHY THE TAB STAYS ON",
+  "pattern": "fix_chain",
+  "hook_visual": "opening soda can",
+  "lines": [
+    {
+      "text": "Early drink cans had flat steel lids. You needed a separate tool called a church key to punch holes in them.",
+      "visual": "old beer can"
+    },
+    {
+      "text": "After forgetting his opener at a picnic, Ermal Fraze designed a ring you pull to rip the lid open.",
+      "visual": "picnic table"
+    },
+    {
+      "text": "But people tossed the sharp rings everywhere. They cut bare feet on beaches, and some got swallowed.",
+      "visual": "litter on beach"
+    },
+    {
+      "text": "So in 1975, Daniel Cudzik designed a lever that pushes a scored flap into the can instead of tearing it off.",
+      "visual": "soda can closeup"
+    },
+    {
+      "text": "Nothing leaves the can, which is why that little tab is on every soda you open.",
+      "visual": "cracking open soda"
+    }
+  ],
+  "cta": "Follow for more."
+}

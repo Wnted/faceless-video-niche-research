@@ -1,0 +1,32 @@
+{
+  "id": "206",
+  "topic": "everyday objects and technology",
+  "title": "Why Doesn't a Windshield Shatter Into Shards?",
+  "hook": "Your car's windshield is secretly a plastic sandwich.",
+  "hook_text": "A PLASTIC SANDWICH",
+  "pattern": "fix_chain",
+  "hook_visual": "cracked windshield",
+  "lines": [
+    {
+      "text": "Early cars had plain glass windshields. In a crash they burst into knife sharp shards.",
+      "visual": "shattered glass"
+    },
+    {
+      "text": "In 1903, French chemist Edouard Benedictus dropped a flask coated inside with dried plastic. It cracked but held together.",
+      "visual": "glass flask laboratory"
+    },
+    {
+      "text": "He glued celluloid between two panes and patented safety glass. But the celluloid yellowed with age.",
+      "visual": "old car windshield"
+    },
+    {
+      "text": "In the 1930s, chemists swapped in a clear, tough plastic called PVB that doesn't discolor.",
+      "visual": "clear plastic sheet"
+    },
+    {
+      "text": "Now a rock cracks the glass into a spiderweb, and the plastic keeps it in one piece.",
+      "visual": "windshield crack"
+    }
+  ],
+  "cta": "Follow for more."
+}

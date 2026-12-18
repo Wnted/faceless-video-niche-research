@@ -1,0 +1,32 @@
+{
+  "id": "201",
+  "topic": "everyday objects and technology",
+  "title": "Why Do Railroads Stretch Their Rails?",
+  "hook": "Railroads stretch steel rails before they clamp them down.",
+  "hook_text": "THEY STRETCH THE RAILS",
+  "pattern": "fix_chain",
+  "hook_visual": "buckled railway track",
+  "lines": [
+    {
+      "text": "Old tracks were short rails bolted together. Every joint went clickety clack and wore out wheels and rails.",
+      "visual": "train wheels on rails"
+    },
+    {
+      "text": "So railways welded rails into one piece, hundreds of meters long. But steel grows in summer heat.",
+      "visual": "rail welding"
+    },
+    {
+      "text": "With no gaps to grow into, the track bends sideways. Crews call it a sun kink.",
+      "visual": "bent railway track"
+    },
+    {
+      "text": "So before clamping it, crews heat the rail or pull it with hydraulic jacks until it's as long as on a hot day.",
+      "visual": "railway maintenance workers"
+    },
+    {
+      "text": "Locked at that length, the seamless track stays straight on all but the hottest days.",
+      "visual": "train on straight track"
+    }
+  ],
+  "cta": "Follow for more."
+}
