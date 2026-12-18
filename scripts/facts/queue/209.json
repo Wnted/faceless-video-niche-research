@@ -28,5 +28,10 @@
       "visual": "concrete bridge"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which fix was smarter?",
+    "a": "Steel bars",
+    "b": "Stretched cables"
+  }
 }

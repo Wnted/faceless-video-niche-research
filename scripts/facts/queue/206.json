@@ -28,5 +28,10 @@
       "visual": "windshield crack"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Lucky accident or genius?",
+    "a": "Lucky accident",
+    "b": "Pure genius"
+  }
 }

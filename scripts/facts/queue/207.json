@@ -28,5 +28,10 @@
       "visual": "glass skyscraper windows"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which fix was stranger?",
+    "a": "Grinding glass",
+    "b": "Floating on tin"
+  }
 }

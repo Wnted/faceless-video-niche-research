@@ -28,5 +28,10 @@
       "visual": "skyscraper steel frame"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which fix mattered more?",
+    "a": "Safety brake",
+    "b": "Steel skeleton"
+  }
 }

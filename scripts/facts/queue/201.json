@@ -28,5 +28,10 @@
       "visual": "train on straight track"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which fix was smarter?",
+    "a": "Welded rails",
+    "b": "Heated rails"
+  }
 }
