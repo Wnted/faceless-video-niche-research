@@ -1,0 +1,30 @@
+{
+ "id": "027",
+ "topic": "animaux",
+ "title": "Les koalas ont des empreintes digitales comme nous",
+ "hook": "Les koalas ont des empreintes digitales presque comme les nôtres.",
+ "hook_text": "DES EMPREINTES COMME LES NÔTRES",
+ "lines": [
+  {
+   "text": "Même au microscope, il est très difficile de les distinguer des empreintes humaines.",
+   "visual": "koala",
+   "visual2": "koala tree"
+  },
+  {
+   "text": "Pourtant, le koala et l'humain ne sont pas proches dans l'évolution.",
+   "visual": "koala closeup",
+   "visual2": "eucalyptus"
+  },
+  {
+   "text": "Les deux ont développé ce détail chacun de leur côté, sans doute pour mieux attraper ce qu'ils tiennent.",
+   "visual": "koala climbing",
+   "visual2": "fingerprint"
+  },
+  {
+   "text": "Les primates comme les gorilles et les chimpanzés en ont aussi.",
+   "visual": "gorilla",
+   "visual2": "chimpanzee"
+  }
+ ],
+ "source": "https://australian.museum/learn/animals/mammals/koala/"
+}

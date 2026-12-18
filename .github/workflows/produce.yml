@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
-      format: {description: 'trivia or flags (blank = learning loop picks)', default: '', type: string}
+      format: {description: 'trivia, flags, emoji, thisorthat, genius or fakeflag (blank = learning loop picks)', default: '', type: string}
 permissions: {contents: write}
 concurrency: {group: state}
 env:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
       - uses: actions/cache@v4
         with: {path: models, key: kokoro-v1.0-int8}
       - run: |

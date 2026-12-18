@@ -1,0 +1,29 @@
+{
+ "id": "041",
+ "topic": "espacio",
+ "title": "Los astronautas ven 16 amaneceres al día",
+ "hook": "Los astronautas ven 16 amaneceres al día.",
+ "hook_text": "16 AMANECERES AL DÍA",
+ "lines": [
+  {
+   "text": "La Estación Espacial Internacional viaja a unos 28 mil kilómetros por hora.",
+   "visual": "international space station",
+   "visual2": "earth from space"
+  },
+  {
+   "text": "A esa velocidad, le da una vuelta a la Tierra en unos 90 minutos.",
+   "visual": "earth orbit",
+   "visual2": "earth rotating"
+  },
+  {
+   "text": "Así que cada día pasa unas 16 veces del lado de la noche al lado del día.",
+   "visual": "sunrise from space",
+   "visual2": "earth night lights"
+  },
+  {
+   "text": "Por eso organizan su día con la hora universal, la de Greenwich, y no con el Sol.",
+   "visual": "astronaut sleeping",
+   "visual2": "clock"
+  }
+ ]
+}

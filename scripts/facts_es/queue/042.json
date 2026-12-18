@@ -1,0 +1,29 @@
+{
+ "id": "042",
+ "topic": "lugares prohibidos",
+ "title": "La isla donde acercarte es ilegal",
+ "hook": "Acercarte a esta isla es ilegal.",
+ "hook_text": "ACERCARTE A ESTA ISLA ES ILEGAL",
+ "lines": [
+  {
+   "text": "La isla Sentinel del Norte está en el océano Índico y pertenece a la India.",
+   "visual": "tropical island aerial",
+   "visual2": "indian ocean"
+  },
+  {
+   "text": "Ahí vive un pueblo que rechaza todo contacto con el mundo exterior.",
+   "visual": "jungle island",
+   "visual2": "beach forest"
+  },
+  {
+   "text": "La ley india prohíbe acercarse, en parte porque nuestras enfermedades comunes podrían matarlos.",
+   "visual": "boat ocean",
+   "visual2": "coast guard boat"
+  },
+  {
+   "text": "En 2018, un estadounidense llegó de forma ilegal a la isla y murió.",
+   "visual": "remote beach",
+   "visual2": "ocean waves"
+  }
+ ]
+}

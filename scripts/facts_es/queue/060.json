@@ -1,0 +1,29 @@
+{
+ "id": "060",
+ "topic": "sobrevivir",
+ "title": "Casi todos sobreviven a un rayo",
+ "hook": "¿Sobrevivirías si te cae un rayo?",
+ "hook_text": "¿SOBREVIVES A UN RAYO?",
+ "lines": [
+  {
+   "text": "Probablemente sí. Cerca del noventa por ciento de las personas alcanzadas por un rayo sobreviven.",
+   "visual": "lightning strike",
+   "visual2": "thunderstorm"
+  },
+  {
+   "text": "La descarga dura una fracción de segundo, así que muchas veces la corriente recorre la superficie de la piel.",
+   "visual": "lightning slow motion",
+   "visual2": "storm clouds"
+  },
+  {
+   "text": "Pero muchos sobrevivientes quedan con daños en nervios, audición o memoria.",
+   "visual": "doctor patient",
+   "visual2": "hospital"
+  },
+  {
+   "text": "Si escuchas un trueno, estás lo bastante cerca para que te alcance. Busca refugio.",
+   "visual": "dark clouds",
+   "visual2": "house storm"
+  }
+ ]
+}

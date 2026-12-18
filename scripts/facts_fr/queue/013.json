@@ -1,0 +1,30 @@
+{
+ "id": "013",
+ "topic": "geographie",
+ "title": "Le Canada a plus de la moitié des grands lacs du monde",
+ "hook": "Plus de la moitié des lacs du monde sont au Canada.",
+ "hook_text": "62 % DES LACS SONT ICI",
+ "lines": [
+  {
+   "text": "Une équipe de McGill a cartographié tous les lacs de plus de dix hectares sur la planète.",
+   "visual": "canada lake",
+   "visual2": "lake aerial"
+  },
+  {
+   "text": "Résultat, environ soixante-deux pour cent d'entre eux se trouvent au Canada.",
+   "visual": "canada forest lake",
+   "visual2": "canoe lake"
+  },
+  {
+   "text": "Ça fait près de neuf cent mille lacs, laissés en grande partie par les glaciers de la dernière ère glaciaire.",
+   "visual": "glacier",
+   "visual2": "frozen lake"
+  },
+  {
+   "text": "Aucun autre pays n'en a autant.",
+   "visual": "canada aerial",
+   "visual2": "mountain lake"
+  }
+ ],
+ "source": "https://www.mcgill.ca/newsroom/channels/news/hydrolakes-database-maps-world-lakes-262130"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "079",
+ "topic": "cuerpo humano",
+ "title": "Por qué no puedes hacerte cosquillas",
+ "hook": "No puedes hacerte cosquillas a ti mismo.",
+ "hook_text": "NO PUEDES HACERTE COSQUILLAS",
+ "lines": [
+  {
+   "text": "Tu cerebro predice lo que vas a sentir cada vez que te mueves.",
+   "visual": "brain scan",
+   "visual2": "hand moving"
+  },
+  {
+   "text": "El cerebelo avisa de antemano, y la sensación de tu propio toque se apaga.",
+   "visual": "brain illustration",
+   "visual2": "person thinking"
+  },
+  {
+   "text": "En un experimento, un robot repetía el movimiento de la persona con un pequeño retraso.",
+   "visual": "robot arm",
+   "visual2": "laboratory"
+  },
+  {
+   "text": "Con ese retraso, las cosquillas volvían. El cerebro ya no podía predecirlas.",
+   "visual": "laughing person",
+   "visual2": "tickling feet"
+  }
+ ]
+}

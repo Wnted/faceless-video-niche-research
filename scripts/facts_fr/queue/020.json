@@ -1,0 +1,30 @@
+{
+ "id": "020",
+ "topic": "animaux",
+ "title": "Les chats ne sentent pas le sucré",
+ "hook": "Ton chat ne peut pas sentir le goût du sucre.",
+ "hook_text": "LES CHATS IGNORENT LE SUCRÉ",
+ "lines": [
+  {
+   "text": "En 2005, des chercheurs ont découvert que le gène du récepteur du goût sucré ne fonctionne pas chez le chat.",
+   "visual": "cat",
+   "visual2": "cat eating"
+  },
+  {
+   "text": "Il manque une partie du gène, donc le récepteur ne se forme jamais.",
+   "visual": "dna",
+   "visual2": "laboratory"
+  },
+  {
+   "text": "C'est logique pour un carnivore strict, qui ne mange presque que de la viande.",
+   "visual": "cat hunting",
+   "visual2": "raw meat"
+  },
+  {
+   "text": "Le lion et le tigre ont la même particularité.",
+   "visual": "lion",
+   "visual2": "tiger"
+  }
+ ],
+ "source": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.0010003"
+}

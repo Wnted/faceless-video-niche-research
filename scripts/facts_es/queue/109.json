@@ -1,0 +1,34 @@
+{
+ "id": "109",
+ "topic": "animales",
+ "title": "El guepardo no puede rugir",
+ "hook": "El guepardo no puede rugir.",
+ "hook_text": "NO PUEDE RUGIR",
+ "lines": [
+  {
+   "text": "A diferencia del león o el tigre, el guepardo ronronea como un gato.",
+   "visual": "cheetah",
+   "visual2": "cheetah resting"
+  },
+  {
+   "text": "También hace chirridos agudos, parecidos a los de un pájaro.",
+   "visual": "cheetah closeup",
+   "visual2": "cheetah cubs"
+  },
+  {
+   "text": "Eso sí, es el animal terrestre más rápido: puede superar los cien kilómetros por hora.",
+   "visual": "cheetah running",
+   "visual2": "cheetah chase"
+  },
+  {
+   "text": "Puede pasar de cero a más de setenta kilómetros por hora en dos segundos y medio.",
+   "visual": "cheetah sprint",
+   "visual2": "cheetah hunting"
+  },
+  {
+   "text": "Pero solo aguanta esa velocidad unos veinte o treinta segundos.",
+   "visual": "cheetah savanna",
+   "visual2": "cheetah panting"
+  }
+ ]
+}

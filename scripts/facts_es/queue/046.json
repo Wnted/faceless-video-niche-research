@@ -1,0 +1,29 @@
+{
+ "id": "046",
+ "topic": "lugares prohibidos",
+ "title": "El gobierno negó el Área 51 durante décadas",
+ "hook": "Durante décadas, oficialmente no existía.",
+ "hook_text": "OFICIALMENTE NO EXISTÍA",
+ "lines": [
+  {
+   "text": "El Área 51 es una base militar en el desierto de Nevada.",
+   "visual": "nevada desert",
+   "visual2": "military base"
+  },
+  {
+   "text": "Allí se probaron aviones espía secretos, como el U-2, en los años 50.",
+   "visual": "spy plane",
+   "visual2": "jet aircraft"
+  },
+  {
+   "text": "Muchos avistamientos de ovnis de esa época eran, en realidad, esos aviones volando muy alto.",
+   "visual": "ufo night sky",
+   "visual2": "airplane night"
+  },
+  {
+   "text": "La CIA reconoció su existencia en documentos públicos recién en 2013.",
+   "visual": "classified documents",
+   "visual2": "desert road sign"
+  }
+ ]
+}

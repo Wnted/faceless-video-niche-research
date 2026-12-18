@@ -1,0 +1,29 @@
+{
+ "id": "026",
+ "topic": "cuerpo humano",
+ "title": "El hueso más pequeño de tu cuerpo está en tu oído",
+ "hook": "Tu hueso más pequeño mide tres milímetros.",
+ "hook_text": "TU HUESO MÁS PEQUEÑO: 3 MM",
+ "lines": [
+  {
+   "text": "Se llama estribo y está dentro de tu oído medio.",
+   "visual": "human ear",
+   "visual2": "ear anatomy model"
+  },
+  {
+   "text": "Junto con el martillo y el yunque, forma una cadena que transmite el sonido.",
+   "visual": "sound waves",
+   "visual2": "music speaker"
+  },
+  {
+   "text": "Cuando el tímpano vibra, estos tres huesitos pasan la vibración hacia el oído interno.",
+   "visual": "eardrum illustration",
+   "visual2": "headphones"
+  },
+  {
+   "text": "Y a diferencia de casi todos tus huesos, ya tienen casi su tamaño adulto cuando naces.",
+   "visual": "newborn baby",
+   "visual2": "baby ear"
+  }
+ ]
+}

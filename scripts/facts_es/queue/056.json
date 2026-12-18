@@ -1,0 +1,29 @@
+{
+ "id": "056",
+ "topic": "historia",
+ "title": "Australia le declaró la guerra a los emúes y perdió",
+ "hook": "Australia perdió una guerra contra aves.",
+ "hook_text": "PERDIÓ UNA GUERRA CONTRA AVES",
+ "lines": [
+  {
+   "text": "En 1932, unos veinte mil emúes estaban destruyendo cultivos de trigo en el oeste de Australia.",
+   "visual": "emu",
+   "visual2": "wheat field"
+  },
+  {
+   "text": "El gobierno envió soldados con ametralladoras para controlarlos.",
+   "visual": "vintage soldiers",
+   "visual2": "old machine gun"
+  },
+  {
+   "text": "Los emúes se separaban en grupos pequeños y corrían a casi 50 kilómetros por hora.",
+   "visual": "emu running",
+   "visual2": "australia outback"
+  },
+  {
+   "text": "Después de semanas y miles de balas, el ejército se retiró. Los emúes ganaron.",
+   "visual": "emu group",
+   "visual2": "dry field"
+  }
+ ]
+}

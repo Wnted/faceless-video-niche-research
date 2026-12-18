@@ -1,0 +1,29 @@
+{
+ "id": "089",
+ "topic": "historia",
+ "title": "El cacao se usaba como dinero",
+ "hook": "En México, el cacao era dinero.",
+ "hook_text": "EL CACAO ERA DINERO",
+ "lines": [
+  {
+   "text": "Los pueblos de Mesoamérica, como los mexicas, pagaban con granos de cacao.",
+   "visual": "cacao beans",
+   "visual2": "cocoa pods"
+  },
+  {
+   "text": "Una lista de precios de 1545 en Tlaxcala dice que un buen pavo costaba cien granos.",
+   "visual": "turkey",
+   "visual2": "market stall"
+  },
+  {
+   "text": "Un huevo de pavo valía unos tres granos, y un tomate, uno.",
+   "visual": "tomatoes market",
+   "visual2": "eggs basket"
+  },
+  {
+   "text": "Y como era dinero, había falsificadores: vaciaban los granos y los rellenaban con tierra.",
+   "visual": "cacao beans closeup",
+   "visual2": "chocolate"
+  }
+ ]
+}

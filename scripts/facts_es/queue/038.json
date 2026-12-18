@@ -1,0 +1,29 @@
+{
+ "id": "038",
+ "topic": "espacio",
+ "title": "Las huellas de la Luna pueden durar millones de años",
+ "hook": "Las huellas de la Luna siguen ahí.",
+ "hook_text": "LAS HUELLAS SIGUEN AHÍ",
+ "lines": [
+  {
+   "text": "Doce astronautas caminaron sobre la Luna entre 1969 y 1972.",
+   "visual": "moon landing",
+   "visual2": "astronaut moon"
+  },
+  {
+   "text": "En la Luna no hay viento ni lluvia que borre nada.",
+   "visual": "moon surface",
+   "visual2": "moon craters"
+  },
+  {
+   "text": "Por eso la NASA calcula que sus huellas podrían durar millones de años.",
+   "visual": "footprint moon",
+   "visual2": "moon dust"
+  },
+  {
+   "text": "Lo único que las desgasta, muy despacio, es la lluvia constante de pequeños meteoritos.",
+   "visual": "meteor",
+   "visual2": "full moon"
+  }
+ ]
+}

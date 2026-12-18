@@ -1,0 +1,29 @@
+{
+ "id": "119",
+ "topic": "historia",
+ "title": "El tiranosaurio está más cerca de ti que del estegosaurio",
+ "hook": "El estegosaurio era antiguo para el tiranosaurio.",
+ "hook_text": "NUNCA SE CONOCIERON",
+ "lines": [
+  {
+   "text": "El estegosaurio vivió hace unos 150 millones de años, en el Jurásico.",
+   "visual": "stegosaurus",
+   "visual2": "dinosaur"
+  },
+  {
+   "text": "El tiranosaurio apareció mucho después, al final del Cretácico, hace menos de 70 millones de años.",
+   "visual": "t rex",
+   "visual2": "tyrannosaurus"
+  },
+  {
+   "text": "Entre los dos hay unos 80 millones de años de diferencia.",
+   "visual": "dinosaur fossil",
+   "visual2": "fossil bones"
+  },
+  {
+   "text": "Y entre el tiranosaurio y tú, unos 66. Estás más cerca de él que él del estegosaurio.",
+   "visual": "dinosaur skeleton museum",
+   "visual2": "museum visitors"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "058",
+ "topic": "sobrevivir",
+ "title": "Cuánto tiempo puedes estar sin dormir",
+ "hook": "¿Cuántos días aguantarías sin dormir?",
+ "hook_text": "¿CUÁNTO AGUANTAS SIN DORMIR?",
+ "lines": [
+  {
+   "text": "En 1964, un estudiante de 17 años llamado Randy Gardner estuvo despierto once días seguidos.",
+   "visual": "tired teenager",
+   "visual2": "alarm clock"
+  },
+  {
+   "text": "Con los días le costaba enfocar la vista, hablar y recordar. Hasta tuvo alucinaciones.",
+   "visual": "dizzy person",
+   "visual2": "blurry vision"
+  },
+  {
+   "text": "Hoy Guinness ya no acepta ese tipo de récord, porque es peligroso.",
+   "visual": "hospital",
+   "visual2": "doctor"
+  },
+  {
+   "text": "Y basta una sola noche sin dormir para que tus reflejos se parezcan a los de alguien que bebió alcohol.",
+   "visual": "driving at night",
+   "visual2": "coffee cup"
+  }
+ ]
+}

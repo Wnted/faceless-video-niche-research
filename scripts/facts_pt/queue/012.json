@@ -1,0 +1,29 @@
+{
+ "id": "012",
+ "topic": "lugares",
+ "title": "As Cataratas do Iguaçu têm 275 quedas",
+ "hook": "As Cataratas do Iguaçu não são uma cachoeira só.",
+ "hook_text": "275 QUEDAS NUM LUGAR SÓ",
+ "lines": [
+  {
+   "text": "São cerca de 275 quedas espalhadas por quase três quilômetros de rio.",
+   "visual": "iguazu falls",
+   "visual2": "waterfall"
+  },
+  {
+   "text": "A maior delas, a Garganta do Diabo, tem uns 80 metros de altura.",
+   "visual": "huge waterfall",
+   "visual2": "waterfall mist"
+  },
+  {
+   "text": "As quedas ficam na divisa do Brasil com a Argentina, e a maior parte está do lado argentino.",
+   "visual": "waterfall aerial",
+   "visual2": "river border"
+  },
+  {
+   "text": "O número muda conforme a vazão do rio. Na cheia, algumas quedas se juntam.",
+   "visual": "waterfall rainbow",
+   "visual2": "powerful waterfall"
+  }
+ ]
+}

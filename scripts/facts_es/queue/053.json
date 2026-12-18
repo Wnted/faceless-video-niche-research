@@ -1,0 +1,29 @@
+{
+ "id": "053",
+ "topic": "historia",
+ "title": "Napoleón no era bajo",
+ "hook": "Napoleón no era bajito.",
+ "hook_text": "NAPOLEÓN NO ERA BAJITO",
+ "lines": [
+  {
+   "text": "Medía cerca de un metro sesenta y nueve, un poco más que el francés promedio de su época.",
+   "visual": "napoleon painting",
+   "visual2": "measuring height"
+  },
+  {
+   "text": "El problema fue una confusión con las pulgadas francesas, que eran más largas que las inglesas.",
+   "visual": "old ruler",
+   "visual2": "old documents"
+  },
+  {
+   "text": "Además, los caricaturistas británicos lo dibujaban diminuto para burlarse de él.",
+   "visual": "political cartoon",
+   "visual2": "vintage illustration"
+  },
+  {
+   "text": "Y como siempre estaba rodeado de su guardia, elegida entre soldados altos, parecía aún más pequeño.",
+   "visual": "soldiers uniform",
+   "visual2": "historical reenactment"
+  }
+ ]
+}

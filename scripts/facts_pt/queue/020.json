@@ -1,0 +1,29 @@
+{
+ "id": "020",
+ "topic": "espaço",
+ "title": "Em Vênus o dia é mais longo que o ano",
+ "hook": "Em Vênus, um dia dura mais que um ano.",
+ "hook_text": "EM VÊNUS 1 DIA > 1 ANO",
+ "lines": [
+  {
+   "text": "Ele leva 243 dias terrestres pra dar uma volta em torno de si mesmo.",
+   "visual": "venus planet",
+   "visual2": "planet rotating"
+  },
+  {
+   "text": "Mas dá a volta no Sol em só 225.",
+   "visual": "solar system",
+   "visual2": "sun space"
+  },
+  {
+   "text": "E gira ao contrário da maioria dos planetas, então lá o Sol nasce no oeste.",
+   "visual": "sunrise",
+   "visual2": "sunset sky"
+  },
+  {
+   "text": "Mesmo sendo mais longe do Sol que Mercúrio, é o planeta mais quente do sistema solar, por causa da atmosfera densa.",
+   "visual": "volcano lava",
+   "visual2": "clouds thick"
+  }
+ ]
+}

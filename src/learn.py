@@ -8,7 +8,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-CHANNELS = ["quiz", "facts", "motivation", "facts_es", "quiz_es"]
+CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "quiz_es"]
 
 
 def sp(name, channel="quiz"):
@@ -18,6 +18,8 @@ def sp(name, channel="quiz"):
 
 VIDS, WEIGHTS = sp("videos"), sp("weights")
 MIN_AGE_H, EXPLORE = 48, 0.15  # judge a video after 48 h; 15% pure exploration
+# quiz channel "format" arm: untested formats get 2 tries each first, then Thompson sampling + EXPLORE
+QUIZ_FORMATS = ["trivia", "flags", "emoji", "thisorthat", "genius", "fakeflag"]
 
 
 def choose(options: dict, rng=random, channel="quiz") -> dict:

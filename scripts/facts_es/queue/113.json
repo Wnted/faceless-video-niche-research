@@ -1,0 +1,29 @@
+{
+ "id": "113",
+ "topic": "cuerpo humano",
+ "title": "Tu cuerpo brilla, pero no lo puedes ver",
+ "hook": "Tu cuerpo emite luz visible.",
+ "hook_text": "TU CUERPO BRILLA",
+ "lines": [
+  {
+   "text": "En 2009, científicos japoneses lo captaron con cámaras ultrasensibles en total oscuridad.",
+   "visual": "dark room",
+   "visual2": "camera"
+  },
+  {
+   "text": "Esa luz es mil veces más débil de lo que tu ojo puede detectar.",
+   "visual": "human face dark",
+   "visual2": "silhouette"
+  },
+  {
+   "text": "Brilla más la cara, sobre todo las mejillas, y la luz es más intensa a media tarde.",
+   "visual": "face closeup",
+   "visual2": "afternoon sun"
+  },
+  {
+   "text": "No viene del calor del cuerpo: se cree que sale de reacciones químicas del metabolismo.",
+   "visual": "cells microscope",
+   "visual2": "human body"
+  }
+ ]
+}
