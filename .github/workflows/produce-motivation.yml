@@ -5,10 +5,11 @@ on:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
 permissions: {contents: write}
-concurrency: {group: state}
+concurrency: {group: state-produce-motivation}
 env:
   CHANNEL: motivation
   TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+  META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN_MOTIVATION }}   # Reels to IG + FB, see docs/meta.md
 jobs:
   gate:   # only run once Pexels + this channel's YouTube login exist (saves scripts and Actions minutes)
     runs-on: ubuntu-latest
@@ -64,8 +65,16 @@ jobs:
           jq -r .tiktok_caption "$META" > out/tiktok_caption.txt
           gh release create "$TAG" out/*.mp4 out/tiktok_caption.txt --title "$(jq -r .title "$META")" --notes-file out/tiktok_caption.txt
           gh release list --limit 200 --json tagName -q '.[40:][].tagName' | xargs -r -n1 gh release delete -y --cleanup-tag
+      - name: Post Reel to Instagram + Facebook
+        if: env.META_PAGE_TOKEN != '' && vars.META_OFF != 'true'
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID_MOTIVATION }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID_MOTIVATION }}
+          META_AI_LABEL: ${{ vars.META_AI_LABEL || 'true' }}
+        run: python src/meta_reels.py post out/*.json motivation
       - name: Save state
         run: |
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
           git add state scripts; git commit -qm "motivation: new video" || exit 0
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          bash scripts/push_state.sh
