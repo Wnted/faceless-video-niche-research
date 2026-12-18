@@ -22,7 +22,7 @@ KEEP_DAYS, CAPTIONS = 30, 20
 # (niche, query, regionCode, relevanceLanguage). Our channels first, then neighbours.
 SHORTS = [
     ("facts", "facts you didn't know", "US", "en"),
-    ("everyday objects", "why is it made this way", "US", "en"),
+    ("everyday objects", "why do everyday objects have", "US", "en"),
     ("psychology facts", "psychology facts", "US", "en"),
     ("motivation", "motivation speech", "US", "en"),
     ("stoic quotes", "stoicism marcus aurelius", "US", "en"),
