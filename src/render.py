@@ -21,6 +21,11 @@ THEMES = [  # bg top, bg bottom, card, accent, text, option bg
 ]
 GREEN, RED_DIM = (34, 197, 94), (120, 120, 130)
 DIFF_COL = {"easy": (34, 197, 94), "medium": (245, 158, 11), "hard": (239, 68, 68)}
+# on-screen / spoken text per language (quiz_es passes lang="es"); difficulty keys stay English internally
+UI = {"en": {"question": "QUESTION", "easy": "EASY", "medium": "MEDIUM", "hard": "HARD",
+             "closing": "How many did you get?", "answer": "It's {a}."},
+      "es": {"question": "PREGUNTA", "easy": "FÁCIL", "medium": "MEDIA", "hard": "DIFÍCIL",
+             "closing": "¿Cuántas acertaste?", "answer": "Es {a}."}}
 
 
 def font(weight, size):
@@ -70,7 +75,7 @@ def gradient(top, bottom, rng):
 
 class Scene:
     def __init__(self, theme, rng):
-        self.t, self.rng = theme, rng
+        self.t, self.rng, self.ui = theme, rng, UI["en"]
         self.bg = gradient(theme[0], theme[1], rng)
 
     def intro(self, hook, category):
@@ -107,10 +112,10 @@ class Scene:
         if banner: self.banner(im, banner)
         # header: progress + difficulty
         d.rounded_rectangle((80, 290, 520, 380), 45, fill=(255, 255, 255))
-        d.text((300, 335), f"QUESTION {i}/{n}", font=font("Black", 48), fill=th[4], anchor="mm")
+        d.text((300, 335), f"{self.ui['question']} {i}/{n}", font=font("Black", 48), fill=th[4], anchor="mm")
         dc = DIFF_COL[q["difficulty"]]
         d.rounded_rectangle((560, 290, 860, 380), 45, fill=dc)
-        d.text((710, 335), q["difficulty"].upper(), font=font("Black", 46), fill=(255, 255, 255), anchor="mm")
+        d.text((710, 335), self.ui[q["difficulty"]], font=font("Black", 46), fill=(255, 255, 255), anchor="mm")
         # progress dots
         for k in range(n):
             x = 100 + k * 74
@@ -191,11 +196,12 @@ def write_wav(path, x):
 
 # ---------------- assemble ----------------
 def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_cls=None, cd=CD,
-          closing="How many did you get?"):
+          closing=None, lang="en"):
     """scene_cls/cd/closing let other quiz formats (quiz_formats.py) reuse this loop-friendly timeline.
-    A question may carry "say" (spoken question) and "say_answer" (spoken reveal)."""
-    rng = np.random.default_rng(seed)
-    sc = (scene_cls or Scene)(THEMES[theme % len(THEMES)], rng); sc.n = len(questions); sc.unit = "QUESTIONS"
+    A question may carry "say" (spoken question) and "say_answer" (spoken reveal). lang picks the UI strings."""
+    rng = np.random.default_rng(seed); ui = UI[lang]
+    if closing is None: closing = ui["closing"]
+    sc = (scene_cls or Scene)(THEMES[theme % len(THEMES)], rng); sc.n = len(questions); sc.unit = "QUESTIONS"; sc.ui = ui
     ticks = max(3, round(cd))
     n = len(questions)
     segs, clips, t = [], [], 0.0  # segs: (start, dur, kind, data)
@@ -218,7 +224,7 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_
         segs.append((t, cd, "count", i)); t += cd
         clips.append((t, tone([880, 1320, 1760], 0.7, 6, 0.3)))
         last = i == n
-        al = say(q.get("say_answer", f"It's {q['answer']}.") + (f" {closing}" if last and closing else ""), t + 0.2)
+        al = say(q.get("say_answer", ui["answer"].format(a=q["answer"])) + (f" {closing}" if last and closing else ""), t + 0.2)
         rd = max(1.1, al + 0.3)
         segs.append((t, rd, "reveal", i)); t += rd
     total = t
