@@ -1,0 +1,29 @@
+{
+ "id": "002",
+ "topic": "宇宙",
+ "title": "金星では1日が1年より長い",
+ "hook": "金星では、1日が1年より長いんです。",
+ "hook_text": "金星の1日は1年より長い",
+ "lines": [
+  {
+   "text": "金星が一回自転するのにかかるのは、地球の日数で約243日。",
+   "visual": "planet venus",
+   "visual2": "venus planet space"
+  },
+  {
+   "text": "ところが太陽の周りを一周するのは、約225日しかかかりません。",
+   "visual": "solar system planets orbit",
+   "visual2": "sun space"
+  },
+  {
+   "text": "しかも金星は、ほかの多くの惑星とは逆向きに回っています。",
+   "visual": "rotating planet",
+   "visual2": "planet rotation space"
+  },
+  {
+   "text": "だから金星では、太陽が西から昇って東に沈むんです。",
+   "visual": "sunrise timelapse",
+   "visual2": "sunset timelapse"
+  }
+ ]
+}

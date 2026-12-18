@@ -1,0 +1,30 @@
+{
+ "id": "009",
+ "topic": "body language",
+ "title": "A face can predict an election",
+ "hook": "One second of a face picks winners.",
+ "hook_text": "A FACE PREDICTS ELECTIONS",
+ "lines": [
+  {
+   "text": "Princeton researchers showed people photos of two election candidates for about one second.",
+   "visual": "politician portrait",
+   "visual2": "voting booth"
+  },
+  {
+   "text": "They didn't ask who would win. They only asked which face looked more competent.",
+   "visual": "face closeup",
+   "visual2": "man in suit"
+  },
+  {
+   "text": "Those snap judgments matched the winner in about 7 out of 10 US Senate races.",
+   "visual": "election results",
+   "visual2": "ballot box"
+  },
+  {
+   "text": "Faces people recognized were thrown out, so it wasn't name knowledge. It was the face.",
+   "visual": "faces portraits",
+   "visual2": "us capitol"
+  }
+ ],
+ "source": "Todorov et al. 2005 Science"
+}

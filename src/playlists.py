@@ -1,0 +1,117 @@
+"""Add each uploaded video to a playlist for its channel + topic/format (more session watch time).
+
+Never raises: every problem is logged and the upload carries on.
+Needs the `youtube` (or `youtube.force-ssl`) scope. Tokens from before 2026-12-17 only have
+youtube.upload + youtube.readonly, so this is a logged no-op until youtube-auth is re-run (docs/playlists.md).
+Quota: playlists.list 1 unit (only before a create), playlists.insert 50 (max one per run), playlistItems.insert 50.
+Cache: state/playlists_<account>.json = {"playlists": {title: id}}.
+"""
+import json, os
+from pathlib import Path
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+WRITE_SCOPES = {"https://www.googleapis.com/auth/youtube", "https://www.googleapis.com/auth/youtube.force-ssl"}
+_created = False  # max one playlists.insert per process/run
+
+FACTS = [(("space", "earth", "nature", "science", "geograph"), "Space & Nature Facts"),
+         (("body", "brain"), "Human Body Facts"),
+         (("history", "forbidden"), "History Facts"),
+         (("animal", "ocean"), "Animal & Ocean Facts"),
+         (("object", "techn", "food"), "Everyday Things Facts")]
+FACTS_ES = [(("espacio", "naturaleza", "ciencia", "geograf"), "Datos curiosos del espacio y la naturaleza"),
+            (("cuerpo",), "Datos curiosos del cuerpo humano"),
+            (("historia", "lugares"), "Datos curiosos de historia"),
+            (("animal", "océano", "oceano"), "Datos curiosos de animales y el océano"),
+            (("objeto", "comida", "tecno"), "Datos curiosos de cosas cotidianas")]
+MOTIVATION = [(("stoic",), "Stoic Wisdom"), (("mindset",), "Mindset Motivation"), (("disciplin",), "Discipline Motivation")]
+DESC = {"facts": "Short, surprising facts. New ones every day. Subscribe for more.",
+        "facts_es": "Datos curiosos cortos y sorprendentes. Nuevos cada día. Suscríbete para más.",
+        "motivation": "Short daily motivation and timeless wisdom. Subscribe for more.",
+        "quiz": "Quick quizzes to test your knowledge. How many can you get right? Subscribe for more."}
+
+
+def _match(table, topic, default):
+    t = (topic or "").lower()
+    return next((title for keys, title in table if any(k in t for k in keys)), default)
+
+
+def playlist_for(channel, meta):
+    """-> (base channel, playlist title, playlist description)."""
+    fmt = (meta.get("arms") or {}).get("format", "")
+    topic = meta.get("category") or ""
+    base = channel.replace("_long", "")
+    if base == "quiz":
+        if channel.endswith("_long") or fmt.startswith("longform"):
+            title = "Trivia Quiz Compilations"
+        elif fmt == "flags":
+            title = "Flag Quiz"
+        else:
+            title = f"{topic or 'Trivia'} Quiz"
+    elif base == "facts_es":
+        title = _match(FACTS_ES, topic, "Datos curiosos")
+    elif base == "facts":
+        title = "Facts Compilations" if channel.endswith("_long") or fmt.startswith("longform") else _match(FACTS, topic, "Fun Facts")
+    elif base == "motivation":
+        title = _match(MOTIVATION, topic, "Daily Motivation")
+    else:
+        title = f"{topic or base.title()} Videos"
+    return base, title, DESC.get(base, "Subscribe for more.")
+
+
+def has_write_scope(creds):
+    try:
+        r = requests.get("https://oauth2.googleapis.com/tokeninfo", params={"access_token": creds.token}, timeout=10).json()
+        return bool(WRITE_SCOPES & set(r.get("scope", "").split()))
+    except Exception as e:
+        print("playlist: scope check failed:", str(e)[:150])
+        return False
+
+
+def _cache(account):
+    p = ROOT / "state" / f"playlists_{account}.json"
+    try:
+        return p, json.loads(p.read_text()) if p.exists() else {"playlists": {}}
+    except Exception:
+        return p, {"playlists": {}}
+
+
+def add(yt, creds, video_id, channel, meta):
+    """Put video_id in its playlist. Returns the playlist id or None. Never raises."""
+    global _created
+    try:
+        _, title, desc = playlist_for(channel, meta)
+        account = os.environ.get("YT_TOKEN_CHANNEL") or channel.replace("_long", "")
+        if not has_write_scope(creds):
+            print(f"playlist: skipped '{title}', token lacks the youtube scope (re-run youtube-auth for {account}, see docs/playlists.md)")
+            return None
+        path, st = _cache(account)
+        pid = st["playlists"].get(title)
+        if not pid:
+            for it in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []):  # 1 unit; avoids duplicates if state was lost
+                if it["snippet"]["title"] == title:
+                    pid = it["id"]
+            if not pid:
+                if _created:
+                    print(f"playlist: '{title}' waits for the next run (max one create per run)")
+                    return None
+                pid = yt.playlists().insert(part="snippet,status", body={
+                    "snippet": {"title": title, "description": desc, "defaultLanguage": os.environ.get("YT_LANG", "en")},
+                    "status": {"privacyStatus": "public"}}).execute()["id"]
+                _created = True
+                print(f"playlist: created '{title}' {pid}")
+            st["playlists"][title] = pid
+            path.write_text(json.dumps(st, indent=1, ensure_ascii=False))
+        try:
+            yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": pid,
+                                      "resourceId": {"kind": "youtube#video", "videoId": video_id}}}).execute()
+        except Exception as e:
+            if "playlistNotFound" in str(e) or "404" in str(e)[:40]:  # deleted by hand: forget it, recreate next run
+                st["playlists"].pop(title, None)
+                path.write_text(json.dumps(st, indent=1, ensure_ascii=False))
+            raise
+        print(f"playlist: added {video_id} to '{title}'")
+        return pid
+    except Exception as e:
+        print("playlist: skipped,", str(e)[:200])
+        return None

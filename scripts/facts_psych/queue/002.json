@@ -1,0 +1,30 @@
+{
+ "id": "002",
+ "topic": "mind",
+ "title": "Why you hate photos of yourself",
+ "hook": "You prefer your face mirror flipped.",
+ "hook_text": "YOUR MIRROR FACE ISN'T REAL",
+ "lines": [
+  {
+   "text": "In a 1977 study, people saw two photos of their own face. One normal, one mirror reversed.",
+   "visual": "woman looking in mirror",
+   "visual2": "printed photos"
+  },
+  {
+   "text": "Most liked the mirror version better.",
+   "visual": "smiling woman mirror",
+   "visual2": "bathroom mirror"
+  },
+  {
+   "text": "Their close friends picked the opposite: the true photo.",
+   "visual": "friends laughing together",
+   "visual2": "friends taking photo"
+  },
+  {
+   "text": "It's the mere exposure effect. We like what we see most, and you mostly see yourself in a mirror. That may be why photos of you look off.",
+   "visual": "man looking at phone photo",
+   "visual2": "selfie"
+  }
+ ],
+ "source": "Mita, Dermer & Knight 1977 Journal of Personality and Social Psychology"
+}
