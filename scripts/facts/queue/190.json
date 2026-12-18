@@ -1,10 +1,11 @@
 {
   "id": "190",
   "topic": "everyday objects and technology",
-  "title": "Non-Stick Pans Came From a Lab Accident",
-  "hook": "Non-stick pans exist because of a failed refrigerator experiment.",
-  "hook_text": "AN ACCIDENT IN 1938",
-  "hook_visual": "frying pan",
+  "title": "How Was Teflon Found by Accident?",
+  "hook": "Teflon was found inside a gas tank that looked empty.",
+  "hook_text": "FOUND IN AN EMPTY TANK",
+  "pattern": "hidden_story",
+  "hook_visual": "non stick pan",
   "lines": [
     {"text": "In 1938, chemist Roy Plunkett opened a tank of gas he was testing for refrigerators. Nothing came out.", "visual": "chemistry lab"},
     {"text": "He cut the tank open and found a slippery white powder inside. The gas had turned into a solid.", "visual": "white powder"},

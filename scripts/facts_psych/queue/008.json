@@ -1,9 +1,10 @@
 {
  "id": "008",
  "topic": "cognitive bias",
- "title": "The Dunning Kruger effect explained",
- "hook": "The worst scorers thought they were above average.",
+ "title": "Why Do the Least Skilled Feel the Most Sure?",
+ "hook": "Score in the bottom quarter and you will probably think you are above average.",
  "hook_text": "WORST SCORERS FELT ABOVE AVERAGE",
+ "pattern": "why_people",
  "lines": [
   {
    "text": "In 1999, Cornell psychologists tested students on logic, grammar and humor.",

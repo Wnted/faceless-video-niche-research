@@ -1,9 +1,10 @@
 {
  "id": "005",
  "topic": "memory",
- "title": "The Mandela effect is real science",
- "hook": "Pikachu's tail was never black.",
+ "title": "Why Do You Remember Pikachu's Tail Wrong?",
+ "hook": "Pikachu's tail never had a black tip, yet most people remember one.",
  "hook_text": "PIKACHU'S TAIL ISN'T BLACK",
+ "pattern": "why_people",
  "lines": [
   {
    "text": "In 2022, University of Chicago researchers showed people famous logos and characters.",

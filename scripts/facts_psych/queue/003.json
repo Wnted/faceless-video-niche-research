@@ -1,9 +1,10 @@
 {
  "id": "003",
  "topic": "sleep",
- "title": "Being tired is like being drunk",
- "hook": "Staying awake works like being drunk.",
- "hook_text": "TIRED = DRUNK",
+ "title": "Is Staying Up Late Like Being Drunk?",
+ "hook": "Stay awake 17 hours and your brain tests like it had a drink.",
+ "hook_text": "17 HOURS AWAKE = TIPSY",
+ "pattern": "myth_flip",
  "lines": [
   {
    "text": "Australian researchers compared people kept awake with people given alcohol.",

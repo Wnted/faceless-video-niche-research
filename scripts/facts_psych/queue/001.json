@@ -1,9 +1,10 @@
 {
  "id": "001",
  "topic": "social psychology",
- "title": "The obedience experiment nobody forgets",
- "hook": "65 percent went all the way to 450 volts.",
+ "title": "Would You Shock a Stranger If Told To?",
+ "hook": "Two out of three people kept shocking a stranger because a man in a lab coat said so.",
  "hook_text": "65% WENT TO 450 VOLTS",
+ "pattern": "study_story",
  "lines": [
   {
    "text": "In Stanley Milgram's best known experiment, volunteers were told to shock a learner for every wrong answer.",

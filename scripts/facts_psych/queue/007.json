@@ -1,9 +1,10 @@
 {
  "id": "007",
  "topic": "dreams",
- "title": "How people born blind dream",
- "hook": "People born blind dream without pictures.",
- "hook_text": "HOW BLIND PEOPLE DREAM",
+ "title": "What Do People Born Blind See in Dreams?",
+ "hook": "People born blind dream in sound, touch and smell, not pictures.",
+ "hook_text": "DREAMS WITHOUT PICTURES",
+ "pattern": "study_story",
  "lines": [
   {
    "text": "A Danish study collected dream diaries from people who had been blind since birth.",

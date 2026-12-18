@@ -1,5 +1,47 @@
 # Winners (daily money loop)
 
+## 2026-12-18 watched pass (frames + transcripts)
+Watched on Jacob's PC (yt-dlp <=480p, ffmpeg frames 4 fps first 3 s + every 2 s + last frame, faster-whisper base, scene cuts >0.3). Patterns only, no one's script, title or footage copied.
+- **YouTube Shorts: 25** (20 from `state/winners/2026-12-18.json` picked by views x RPM x views/subs, 1 failed with 403; + 5 recent from the biggest faceless competitors: Zack D. Films x2, Amazing Mind Facts, Psychology Insight, Daily Stoic). Four "EN" picks turned out to have Hindi/Urdu audio (name psychology, Marcus chaos, mango pickle, helmets): used for visuals only.
+- **Long-form: 4 first-75-s + full transcript of 2** (Carl Jung explained 66k on 495 subs, Jung "Rubedo" 57k on 801 subs, Every Type of Jacket Explained 1.9M, psychology "intimidating" 51k on 217 subs) + **9 long-form thumbnails**.
+- **TikTok: 6.** Discovery is blocked: yt-dlp tag/discover pages fail ("No working app info"), Creative Center blocked (also in the json). Took the top videos of reachable niche accounts (facts, psychology, philosophy text), so these are evergreen winners, not today's trend.
+- **Strategy videos: 5 transcripts** (vidIQ Shorts pay, vidIQ fastest-growing faceless, Shorts vs long-form, two automation channels). Only claims with numbers kept.
+
+### Top money findings (ranked by expected money for us)
+1. **Second-person "scene" psychology at 7-8 min = long-form RPM with Shorts-level effort.** Amazing Mind Facts: 638k on 6.3k subs (100x subs), 449 s, ONE blurred still background, a rounded dark text box with the sentence, calm voice 2.4 words/s, title is a state the viewer is in ("When someone is on your mind all the time"). Psychology Insight: 190k on 43k, 408 s, 2D cartoon, "It's 12:47 am and you're wide awake" opener, karaoke yellow word. Jung long-forms (33-44 min) open the same way ("There is a strange thing that happens when someone hurts you deeply", "You are not here by accident") with 0-1 cuts/10 s over one archival portrait. Cheapest high-RPM format we saw. For live channels: run it on **facts** long-form as "What your brain does when ..." (body/brain explained) before any facts_psych launch (MAXED-OUT rule).
+2. **"Fix chain" Shorts (problem, so, but, so) are the biggest EN/DE/JA winners.** Pipe fitters 6.8M (47 s, 3.3 w/s, 3.4 cuts/10 s), Zack D seal-gut parka 4.8M (26 s), deer "what if you built" 6.1M (91 s), DE speed camera 71k on 123 subs (60 s), JA dome stadium 427k (81 s). First sentence is an instruction or condition that shows the problem ("Bend an empty steel pipe and it caves in"; "Stell einen Blitzer an die Straße ..."). Every next line = one fix and the new problem it makes. Ends on the finished object (loop). New facts pattern `fix_chain`.
+3. **Captions are small, not shouty.** 7 of 10 EN/DE fact winners use 2-4 word sentence-case white captions with a thin outline at 68-78 % height; only 3 use one big word. None use our 92 px UPPERCASE with heavy stroke. Biggest visual gap to test.
+4. **Long-form RPM math (strategy transcripts):** vidIQ's own 160 Shorts averaged **$0.13 per 1k** (range $0.05-0.75; same channel's Shorts differ 4-6x by topic, money/business topics pay most); 10M Shorts views paid $1,105; a 4.5M Short paid $158. A faceless long-form channel: 594k views = $2,800 (~$4.70 per 1k, ~36x Shorts) and kept earning with no uploads for a month. Watch hours: 4,000 h needs 24k full views of a 10-min video but 2k of a 2-h one; a 700k-sub channel posts 2.5-h videos. Format consistency beats ideas: a 30-video channel with one fixed format makes ~$9k/month.
+5. **Comment-question endings drive the long Shorts.** Sparta story (1.07M on 2.2k) ends "brave to say no, or foolish to fight alone?" with BRAVE / FOOLISH pills on screen; men-comfort psych (594k on 1.4k) ends "are you like this too?"; quiz winners end "comment your score". Short facts (<45 s) instead loop back to the object (pipe, fingers, cat claw, seal parka).
+
+### New per-channel notes (not in run 1)
+- **facts:** fix_chain scripts can run 45-90 s (longer = more ad slots, still held by the chain). Label chips beat plain captions for numbers ("35 MPH" vs "27 MPH", "PIG TEETH", "NERVES"): 5 of 18 Shorts.
+- **quiz:** two 1.6M/275k quizzes put the whole quiz on ONE screen (Bible: 7 questions on paper, pen ticks answers, stopwatch; opposites: 10 blank numbered slots fill in green, "Number eight is the real test" hook). Flags (149k x2 on 2.5k): permanent top header "ONE FLAG IS WRONG" + difficulty pill + shrinking time bar + "That's Romania's flag!" reveal + LIKE & SUBSCRIBE end card.
+- **motivation (stoic):** the 324k anecdote keeps the title in serif caps at the top for the whole video, oil-painting AI stills, 2.2 w/s, and ends on a 3-line serif moral card over a dark frame. Persistent top label also on "Stoic Emperor" and "Luckyless Letter".
+- **facts_de:** both DE winners are animated (low-poly 3D town, AI cat stills), 1-2 word sentence-case captions, fix-chain story or numbered list ("Erstens ... Sechstens").
+- **facts_ja:** two-line black text on a white top band with the key word in red, one AI still per sentence, structure "X is not Y. Then what is it?" (reveal).
+- **TikTok:** biggest reachable facts TikToks are participation tests ("I doubt you will pass this lung capacity test", 11.3M, breathing circle timer) and listy "random facts" (8.3M); philosophy text (653k) uses one serif word at a time over anime stills in a rounded card. Participation test = candidate quiz/TikTok format.
+- **Posting:** outlier Shorts come from channels posting 0.48/day vs 0.50/day for the rest: frequency is not the driver. 54 % of the 112 EN/DE/JA/FR outliers were published 11-18 UTC; facts' 01:07 UTC slot is outside that.
+
+### Production aspects: winners vs us (counts = videos watched with that trait)
+| Aspect | Top performers do | We do now | Change (A/B arm) |
+|---|---|---|---|
+| Caption style | 2-4 words, sentence case, white, thin black outline or shadow, 68-78 % height (7/10 EN/DE facts); 1 big word centre (3/10); karaoke yellow box or yellow word in psych long-form (2/2) | facts.py caption_png: 3 words, UPPERCASE, Black 92 px, stroke 9, highlight colour, 55-65 % height | `cap_size`: big (now) vs small (58 px sentence case, stroke 4 + shadow, no colour highlight, y 0.72 H) |
+| Hook card / on-screen text | No separate hook card in 11/16 Shorts (spoken line + caption + visual do it); persistent top title/series label all video in 5/16 (stoic, quiz x3, psych letters) | hook_png 88-104 px UPPERCASE for first ~2.5 s, then nothing on top | `title_bar`: hook_card (now) vs none vs persistent (title in 2 lines, 56 px, top 8-15 %, whole video) |
+| Labels / callouts | Pill or chip naming the thing or number on 5/18 | none (FACT badge only in long-form) | `labels`: off vs on (script line `label`, <=3 words, pill at 0.30 H during the line) |
+| Colour grade | Bright, saturated AI/3D/cartoon in 12/18; never darkened | eq brightness -0.06 sat 1.15 on stock (motivation -0.12) | `grade`: dark (now) vs bright (brightness +0.02 sat 1.2) for facts; keep dark for stoic |
+| Visual type | AI/3D renders 8, 2D cartoon/map 4, real process footage 2, stock 0 of 18 | Pexels/Pixabay stock clips | Gap, no cheap fix yet: keep stock, pick literal process clips (fix_chain lines name the exact action) |
+| Cuts per 10 s, motion | Facts 1.8-3.4, DE 1.6-5.9; psych/stoic 0.2-1 (one image per sentence, slow push-in); long-form 0-1 | cut every 2.4-3.6 s + zoom + whoosh | Keep for facts; long-form psych/scene format: 1 image per 20-60 s |
+| Safe zones | Captions 68-78 %, labels/titles 8-15 % top, nothing in right 15 % | captions 55-65 %, hook at y 330 | Covered by `cap_size` small (0.72 H) |
+| Voice | AI narrators in nearly all; EN facts 2.9-3.6 w/s; psych/stoic 2.2-2.7 w/s; calm male for Jung | kokoro speed 1.15 facts, 0.95 motivation | Long-form scene format at speed 0.9; Shorts unchanged |
+| Music / SFX, loudness | Not measured (whisper only); stoic/psych use soft piano/ambient | quiet pad + whoosh, loudnorm -14 LUFS | No change |
+| Length | Facts 26-47 s; fix_chain/what-if 60-91 s; stories 105-135 s; quiz 19 s or 69-77 s; psych scene 7-8 min | facts 25-45 s | Allowed via `pattern` fix_chain (45-90 s) |
+| Loop / ending | Object loop 4, comment question 4, moral card 1, subscribe card 2 | loop, no CTA in Shorts | `ending`: loop vs comment_q (2-option question + two pills, last 2 s) |
+| Long-form thumbnails | 2-4 huge words in 7/9, one red or yellow word 6/9, a face/portrait 5/9, text = consequence not title 5/9 | thumbs.py frame/split: video frame + bold text + number badge | `thumb_style` add words_portrait |
+| Long-form titles / opener | Second-person state or "Signs you've ...", "X explained"; opener = scene the viewer lives, direct address ("pay attention to this next sentence") inside 15 s; chapters in 2/4 | explained format with chapters | Writer rule for long-form: first sentence puts the viewer in a scene, no intro |
+| Posting | 0.48 uploads/day median for outliers (same as rest); 54 % published 11-18 UTC | facts 13:47, 19:17, 01:07 UTC | `slot`: test moving 01:07 to 16:07 UTC |
+
+
 ## 2026-12-18 (run 1)
 Data: `state/winners/2026-12-18.json` (src/winners.py: 22 Shorts searches + 4 long-form, last 7 days, ~2,650 quota units).
 Outlier = views far above the channel's subscriber count (small channels, so the format works, not fame).

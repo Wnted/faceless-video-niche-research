@@ -1,9 +1,11 @@
 {
   "id": "189",
   "topic": "everyday objects and technology",
-  "title": "The Secret Jobs of Tiny Holes in Everyday Things",
-  "hook": "That tiny hole in your pen cap is there on purpose.",
-  "hook_text": "THE HOLE HAS A JOB",
+  "title": "Why Do Pen Caps Have a Hole?",
+  "hook": "Swallow a pen cap and that tiny hole can keep you breathing.",
+  "hook_text": "THE HOLE SAVES LIVES",
+  "pattern": "why_question",
+  "hook_visual": "pen cap",
   "lines": [
     {"text": "Many pen caps have a hole at the top so air can still pass through if a kid accidentally swallows one.", "visual": "pen cap"},
     {"text": "Airplane windows have a tiny hole too. It balances air pressure, so the outer pane takes the load.", "visual": "airplane window"},

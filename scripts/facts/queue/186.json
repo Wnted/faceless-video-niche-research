@@ -1,9 +1,10 @@
 {
   "id": "186",
   "topic": "everyday objects and technology",
-  "title": "Why Airplane Windows Are Never Square",
-  "hook": "Airplane windows never have sharp corners. That rule was written after two deadly crashes.",
-  "hook_text": "WHY WINDOWS ARE ROUND",
+  "title": "Why Are Airplane Windows Never Square?",
+  "hook": "Put square windows in a jet and the corners crack. Two airliners proved it.",
+  "hook_text": "SQUARE WINDOWS CRACKED",
+  "pattern": "why_question",
   "hook_visual": "airplane window",
   "lines": [
     {

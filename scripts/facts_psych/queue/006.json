@@ -1,9 +1,10 @@
 {
  "id": "006",
  "topic": "social psychology",
- "title": "Would you deny your own eyes",
- "hook": "Most people will deny what they see.",
- "hook_text": "YOU'D DENY YOUR OWN EYES",
+ "title": "Would You Deny Your Own Eyes to Fit In?",
+ "hook": "Three in four people gave an answer they could see was wrong, just to match the room.",
+ "hook_text": "3 IN 4 WENT ALONG",
+ "pattern": "study_story",
  "lines": [
   {
    "text": "In the 1950s, Solomon Asch asked people which of three lines matched another. The answer was obvious.",

@@ -1,9 +1,11 @@
 {
   "id": "187",
   "topic": "everyday objects and technology",
-  "title": "Onions Make a Chemical Weapon When You Cut Them",
-  "hook": "Onions build a chemical weapon the second your knife hits them.",
-  "hook_text": "ONIONS FIGHT BACK",
+  "title": "Why Do Onions Make You Cry?",
+  "hook": "Cut an onion and it fires a gas straight at your eyes.",
+  "hook_text": "IT FIRES GAS AT YOU",
+  "pattern": "why_question",
+  "hook_visual": "cutting onion",
   "lines": [
     {"text": "When you cut an onion, you break open its cells. That mixes chemicals that were kept apart.", "visual": "cutting onion"},
     {"text": "An enzyme turns them into a gas that floats up and stings your eyes.", "visual": "chopping onions kitchen"},

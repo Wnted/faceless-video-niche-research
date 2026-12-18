@@ -1,9 +1,10 @@
 {
  "id": "010",
  "topic": "memory",
- "title": "One word can change your memory",
- "hook": "One word can rewrite your memory.",
- "hook_text": "ONE WORD CHANGES MEMORY",
+ "title": "Can One Word Change Your Memory?",
+ "hook": "Change one word in a question and people remember glass that was never there.",
+ "hook_text": "ONE WORD ADDS FAKE GLASS",
+ "pattern": "study_story",
  "lines": [
   {
    "text": "In 1974, people watched a film of a car crash, then were asked how fast the cars were going.",

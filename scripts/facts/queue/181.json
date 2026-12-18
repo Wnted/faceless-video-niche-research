@@ -1,9 +1,11 @@
 {
   "id": "181",
   "topic": "everyday objects and technology",
-  "title": "Why Are Manhole Covers Always Round?",
-  "hook": "Ever wonder why manhole covers are almost always round?",
-  "hook_text": "WHY ARE THESE ROUND?",
+  "title": "Why Are Manhole Covers Round?",
+  "hook": "Make a manhole cover square and it can drop right through its own hole.",
+  "hook_text": "SQUARE ONES FALL IN",
+  "pattern": "why_question",
+  "hook_visual": "manhole cover",
   "lines": [
     {"text": "A round cover can never fall through its own hole. Turn it any way you want, and it's still wider than the opening.", "visual": "manhole cover street"},
     {"text": "A square cover is different. Tilt it on the diagonal, and it can slip right in.", "visual": "metal plate"},

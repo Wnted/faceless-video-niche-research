@@ -1,9 +1,10 @@
 {
   "id": "182",
   "topic": "everyday objects and technology",
-  "title": "The Microwave Was Invented by a Melted Candy Bar",
-  "hook": "The microwave oven was invented because a candy bar melted.",
+  "title": "How Did a Candy Bar Invent the Microwave?",
+  "hook": "A melted candy bar in an engineer's pocket gave us the microwave.",
   "hook_text": "A CANDY BAR DID THIS",
+  "pattern": "hidden_story",
   "hook_visual": "microwave oven",
   "lines": [
     {"text": "In 1945, engineer Percy Spencer was working on radar equipment when the candy bar in his pocket suddenly melted.", "visual": "melted chocolate"},

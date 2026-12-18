@@ -1,9 +1,10 @@
 {
  "id": "002",
  "topic": "mind",
- "title": "Why you hate photos of yourself",
- "hook": "You prefer your face mirror flipped.",
- "hook_text": "YOUR MIRROR FACE ISN'T REAL",
+ "title": "Why Do You Hate Photos of Yourself?",
+ "hook": "You hate your photos because you only know your mirror face.",
+ "hook_text": "YOU KNOW YOUR MIRROR FACE",
+ "pattern": "why_people",
  "lines": [
   {
    "text": "In a 1977 study, people saw two photos of their own face. One normal, one mirror reversed.",

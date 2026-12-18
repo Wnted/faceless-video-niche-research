@@ -1,9 +1,10 @@
 {
  "id": "004",
  "topic": "body language",
- "title": "Can you really spot a liar",
- "hook": "You can't really tell when people lie.",
- "hook_text": "YOU CAN'T SPOT A LIAR",
+ "title": "Can You Really Tell When Someone Lies?",
+ "hook": "You catch a lie about as often as a coin flip does.",
+ "hook_text": "54% = A COIN FLIP",
+ "pattern": "myth_flip",
  "lines": [
   {
    "text": "A review of 206 studies with over 24,000 judges found people catch lies about 54 percent of the time.",
