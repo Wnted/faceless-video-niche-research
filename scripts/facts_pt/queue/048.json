@@ -1,0 +1,30 @@
+{
+ "id": "048",
+ "topic": "espaço",
+ "title": "A base de lançamento mais perto do Equador",
+ "hook": "O Brasil tem uma das bases de foguete mais bem localizadas do mundo.",
+ "hook_text": "FOGUETE ECONOMIZA COMBUSTÍVEL",
+ "lines": [
+  {
+   "text": "É o Centro de Lançamento de Alcântara, no Maranhão.",
+   "visual": "rocket launch",
+   "visual2": "alcantara maranhao"
+  },
+  {
+   "text": "Ele fica a apenas 2 graus ao sul da linha do Equador.",
+   "visual": "equator line",
+   "visual2": "globe equator"
+  },
+  {
+   "text": "Lá a Terra gira mais rápido, o que dá um empurrão grátis ao foguete.",
+   "visual": "earth rotation",
+   "visual2": "rocket space"
+  },
+  {
+   "text": "Dá pra economizar até cerca de 30% de combustível.",
+   "visual": "fuel tank",
+   "visual2": "rocket engine"
+  }
+ ],
+ "source": "Agência Espacial Brasileira: Alcântara"
+}

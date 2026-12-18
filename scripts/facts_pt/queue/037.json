@@ -1,0 +1,30 @@
+{
+ "id": "037",
+ "topic": "tecnologia",
+ "title": "O Pix cresceu mais que o cartão",
+ "hook": "O Pix foi lançado em 2020 e mudou o jeito de pagar no Brasil.",
+ "hook_text": "O PIX MUDOU TUDO",
+ "lines": [
+  {
+   "text": "A transferência cai na hora, a qualquer hora do dia ou da noite.",
+   "visual": "phone payment",
+   "visual2": "pix qr code"
+  },
+  {
+   "text": "Para pessoas, ela é gratuita, o que ajudou muito os pequenos comerciantes.",
+   "visual": "street vendor",
+   "visual2": "small shop"
+  },
+  {
+   "text": "Em pouco tempo, mais de 150 milhões de brasileiros passaram a usar.",
+   "visual": "crowd brazil",
+   "visual2": "people phone"
+  },
+  {
+   "text": "Hoje ele aparece até em feira, em carrinho de pipoca e em banca de rua.",
+   "visual": "street market",
+   "visual2": "popcorn cart"
+  }
+ ],
+ "source": "Banco Central do Brasil: Pix"
+}

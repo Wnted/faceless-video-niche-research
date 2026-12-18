@@ -1,0 +1,30 @@
+{
+ "id": "016",
+ "topic": "動物",
+ "title": "400年近く生きるサメ",
+ "hook": "400年近く生きるサメがいます。",
+ "hook_text": "400年近く生きるサメ",
+ "lines": [
+  {
+   "text": "それがニシオンデンザメ。北大西洋や北極海の冷たい海に住んでいます。",
+   "visual": "greenland shark",
+   "visual2": "arctic ocean ice"
+  },
+  {
+   "text": "目のレンズを調べた研究では、一番大きな個体は272歳から512歳と推定されました。",
+   "visual": "shark underwater",
+   "visual2": "shark eye",
+   "say": "目のレンズを調べた研究では、一番大きな個体はにひゃくななじゅうにさいから、ごひゃくじゅうにさいと推定されました。"
+  },
+  {
+   "text": "大人になるまでに、およそ150年かかると考えられています。",
+   "visual": "shark swimming",
+   "visual2": "deep cold ocean"
+  },
+  {
+   "text": "ちなみにサメの仲間は約4億5000万年前から地球にいて、木よりも古いんです。",
+   "visual": "shark",
+   "visual2": "ancient forest"
+  }
+ ]
+}

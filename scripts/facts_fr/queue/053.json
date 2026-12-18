@@ -1,0 +1,30 @@
+{
+ "id": "053",
+ "topic": "nourriture",
+ "title": "Le classement des vins de 1855",
+ "hook": "Le classement des vins de Bordeaux de 1855 n'a presque jamais changé.",
+ "hook_text": "LE CLASSEMENT DE 1855",
+ "lines": [
+  {
+   "text": "Napoléon III l'a demandé pour l'Exposition universelle de Paris.",
+   "visual": "exposition 1855",
+   "visual2": "napoleon iii"
+  },
+  {
+   "text": "Les courtiers ont classé les vins selon leur prix, pas leur goût.",
+   "visual": "wine merchants",
+   "visual2": "wine cellar"
+  },
+  {
+   "text": "Un seul changement a eu lieu en plus de 160 ans, en 1973, pour Château Mouton Rothschild.",
+   "visual": "wine bottle",
+   "visual2": "chateau mouton"
+  },
+  {
+   "text": "Il est passé de deuxième à premier cru.",
+   "visual": "vineyard",
+   "visual2": "wine glass"
+  }
+ ],
+ "source": "Conseil des Vins de Bordeaux: classement de 1855"
+}

@@ -1,0 +1,378 @@
+{
+ "topic": "everyday objects and technology",
+ "chapters": [
+  {
+   "heading": "The zipper nobody wanted",
+   "lines": [
+    {
+     "text": "Look at your jacket, your jeans, or your backpack. There is a good chance a zipper is holding something shut within arm's reach right now.",
+     "visual": "zipper closing",
+     "visual2": "jeans zipper"
+    },
+    {
+     "text": "It feels like the most ordinary thing in the world. Yet the story of how it got here is full of failed launches, near misses, and one lucky war.",
+     "visual": "clothes closet",
+     "visual2": "zipper teeth macro"
+    },
+    {
+     "text": "And the strange part is how long it took. The idea was patented decades before anyone actually wanted to wear it.",
+     "visual": "zipper pull",
+     "visual2": "person zipping jacket"
+    },
+    {
+     "text": "It starts in 1851. Elias Howe, the man famous for the sewing machine, received a patent for a way to fasten clothing with a sliding closure.",
+     "visual": "sewing machine",
+     "visual2": "old patent drawing"
+    },
+    {
+     "text": "But Howe never really tried to sell it. He was busy with the sewing machine, and the fastener was left on the shelf.",
+     "visual": "old sewing",
+     "visual2": "tailor workshop"
+    },
+    {
+     "text": "So for the next forty years, people kept doing up buttons and hooks. If you wore tall boots in the 1890s, you spent a long time with a button hook.",
+     "visual": "old buttons",
+     "visual2": "vintage shoes"
+    },
+    {
+     "text": "Then came 1893, and an engineer from Chicago named Whitcomb Judson. He was not trying to change fashion. He was trying to make boots easier.",
+     "visual": "chicago 1890s",
+     "visual2": "world fair"
+    }
+   ]
+  },
+  {
+   "heading": "Whitcomb Judson and the clasp locker",
+   "lines": [
+    {
+     "text": "Judson was a prolific inventor. By the end of the nineteenth century he held around a dozen patents, covering things like motor improvements and railroad braking.",
+     "visual": "old boots",
+     "visual2": "boot buttons"
+    },
+    {
+     "text": "On August 29, 1893, he received a patent for what he called the clasp locker. It was a row of hooks and eyes, closed by a sliding guide.",
+     "visual": "blueprint drawing",
+     "visual2": "machinery gears"
+    },
+    {
+     "text": "He showed it at the 1893 World's Fair in Chicago. Visitors walked past. The public largely ignored it.",
+     "visual": "world fair crowd",
+     "visual2": "vintage exhibition"
+    },
+    {
+     "text": "The problem was simple. The prototype worked, but it was clumsy and it jammed. Judson and his business partner, Lewis Walker, even sewed it into their own boots to prove it.",
+     "visual": "old shoe",
+     "visual2": "boot lacing"
+    },
+    {
+     "text": "In 1894, the two men started a company to make it. It was called the Universal Fastener Company, and it never really succeeded at selling the device.",
+     "visual": "old factory",
+     "visual2": "vintage office"
+    },
+    {
+     "text": "Early fasteners still had sharp hooks, they tore the fabric, and they popped open at the worst moments. Nobody wanted that on a pair of trousers.",
+     "visual": "sharp metal hooks",
+     "visual2": "metal hooks closeup"
+    },
+    {
+     "text": "By 1904 the company had patented an improved design and a catchy slogan. The slogan was, A Pull and It's Done. But the sales still did not come.",
+     "visual": "old calendar",
+     "visual2": "vintage clock"
+    }
+   ]
+  },
+  {
+   "heading": "Gideon Sundback fixes it",
+   "lines": [
+    {
+     "text": "In 1906 the company hired a young Swedish American engineer named Gideon Sundback. He is the person most people credit with the modern zipper.",
+     "visual": "swedish flag",
+     "visual2": "sweden landscape"
+    },
+    {
+     "text": "Sundback saw the weakness in Judson's design. The hooks and eyes were the problem. They caught, they bent, and they let go.",
+     "visual": "engineer drawing",
+     "visual2": "engineer working"
+    },
+    {
+     "text": "So he rebuilt it around a different idea. Instead of hooks, he used small interlocking teeth, each one a tiny cup and bump.",
+     "visual": "metal teeth",
+     "visual2": "zipper teeth"
+    },
+    {
+     "text": "He also packed far more of them into the same space. Where the old design had about four fastening elements per inch, his version had ten or eleven.",
+     "visual": "zipper macro",
+     "visual2": "interlocking teeth"
+    },
+    {
+     "text": "The more teeth, the smoother the line, and the harder it was for the fastener to gape open when you moved.",
+     "visual": "slider zipper",
+     "visual2": "zipper slider"
+    },
+    {
+     "text": "Sundback sold a version in 1913, and in 1917 his separable fastener patent was issued. This is the design the modern zipper grew from.",
+     "visual": "metal machine",
+     "visual2": "factory machine"
+    },
+    {
+     "text": "It was cleaner, stronger, and much harder to snag. But there was still a catch. It was a new product with no obvious buyer.",
+     "visual": "patent paper",
+     "visual2": "old documents"
+    }
+   ]
+  },
+  {
+   "heading": "How a zipper works",
+   "lines": [
+    {
+     "text": "Let us look inside one. Here is the clever bit, and it is worth slowing down for. A zipper has two rows of teeth, and a small slider with a Y shaped channel that moves along them.",
+     "visual": "zipper closing macro",
+     "visual2": "zipper opening"
+    },
+    {
+     "text": "When you pull the slider up, the two arms of the Y squeeze the teeth together so they mesh. When you pull it down, the wedge in the middle pushes them apart.",
+     "visual": "slider channel",
+     "visual2": "metal slider"
+    },
+    {
+     "text": "The teeth do not hold by tension, like a drawstring. They lock because each tooth is slightly springy, and it snaps around its neighbor.",
+     "visual": "teeth interlocking",
+     "visual2": "zipper detail"
+    },
+    {
+     "text": "That lock is stable under normal forces. Your jacket pulls sideways all day, yet the teeth stay put, because the pull does not push them apart.",
+     "visual": "fabric tape",
+     "visual2": "zipper tape"
+    },
+    {
+     "text": "Small stops at the top and the bottom keep the slider from running off the end. Only the slider can open it, because only the slider forces the rows apart in the right direction.",
+     "visual": "zipper bottom",
+     "visual2": "zipper stop"
+    },
+    {
+     "text": "It is a surprisingly elegant machine. Dozens of tiny teeth, all working together, in something you pull with one finger.",
+     "visual": "engineering mechanism",
+     "visual2": "gears turning"
+    }
+   ]
+  },
+  {
+   "heading": "Money belts, sailors, and a war",
+   "lines": [
+    {
+     "text": "The zipper finally found a customer in 1917. That year, a New York tailor named Robert Ewig began putting the fasteners into money belts.",
+     "visual": "world war one",
+     "visual2": "navy sailors"
+    },
+    {
+     "text": "Sailors liked them. Their uniforms had no pockets, so a belt with a secure, hidden pouch was exactly what they needed.",
+     "visual": "sailor uniform",
+     "visual2": "navy ship"
+    },
+    {
+     "text": "Of the company's twenty four thousand sales in 1917, almost all were money belts. That is not a fashion story. It is a pocket story.",
+     "visual": "money belt",
+     "visual2": "cash money"
+    },
+    {
+     "text": "Then in 1918, the United States Navy ordered fasteners for ten thousand flying suits. Pilots needed to get in and out of heavy gear in a hurry.",
+     "visual": "military aircraft",
+     "visual2": "world war one aircraft"
+    },
+    {
+     "text": "The zipper was a hit with people who could not afford to fumble. It was a tool first, and clothing second.",
+     "visual": "military uniform",
+     "visual2": "army"
+    },
+    {
+     "text": "The company was reorganized in 1917 as the Hookless Fastener Company, with Lewis Walker as its president.",
+     "visual": "factory production",
+     "visual2": "sewing factory"
+    }
+   ]
+  },
+  {
+   "heading": "How it got its name",
+   "lines": [
+    {
+     "text": "The name came six years later. In 1923, the B.F. Goodrich company used the fastener on a line of rubber boots, called galoshes.",
+     "visual": "rubber boots",
+     "visual2": "galoshes"
+    },
+    {
+     "text": "Goodrich called the model Zipper Boots, and trademarked the name. The word fit the sound it made, and it stuck.",
+     "visual": "winter boots",
+     "visual2": "snow boots"
+    },
+    {
+     "text": "That same year, Sundback patented a machine that made the fasteners with no wasted material, which helped drive the cost down.",
+     "visual": "patent machine",
+     "visual2": "factory worker"
+    },
+    {
+     "text": "In 1925, a New York company called Schott began putting zippers on leather jackets. It is often described as the first use of zippers in clothing.",
+     "visual": "leather jacket",
+     "visual2": "motorcycle jacket"
+    },
+    {
+     "text": "In the 1930s, ads for children's clothes promoted zippers as a way for kids to dress themselves. Parents liked that a lot.",
+     "visual": "children playing",
+     "visual2": "kids clothes"
+    }
+   ]
+  },
+  {
+   "heading": "The battle of the fly",
+   "lines": [
+    {
+     "text": "The last holdout was men's trousers. For years, a row of buttons was seen as more proper, and zippers were seen as risky.",
+     "visual": "men's trousers",
+     "visual2": "man suit trousers"
+    },
+    {
+     "text": "But French designers praised zippers in men's trousers, and American ads followed. One ad for the Talon brand called it the newest tailoring idea for men.",
+     "visual": "fashion designer",
+     "visual2": "paris fashion"
+    },
+    {
+     "text": "Writers have called this the battle of the fly. By the end of the decade, the zipper had beaten the button.",
+     "visual": "suit tailor",
+     "visual2": "clothes store"
+    }
+   ]
+  },
+  {
+   "heading": "How the zipper took over the world",
+   "lines": [
+    {
+     "text": "In 1934, in Japan, a man named Tadao Yoshida founded a company that would later become YKK. It went on to dominate the industry.",
+     "visual": "japan factory",
+     "visual2": "japanese city"
+    },
+    {
+     "text": "By the 1980s, YKK held around forty five percent of the world market, according to a Forbes report cited by Wikipedia.",
+     "visual": "zipper factory",
+     "visual2": "zipper production"
+    },
+    {
+     "text": "In 1958, YKK developed a special aluminum alloy for metal zippers, one of the many small steps that made them cheaper and more reliable.",
+     "visual": "aluminum metal",
+     "visual2": "metal alloy"
+    },
+    {
+     "text": "NASA also developed airtight zippers, first for high altitude pressure suits and later for space suits.",
+     "visual": "astronaut",
+     "visual2": "space suit"
+    },
+    {
+     "text": "In 2017, the company Talon showed a zipper more than three miles long at Los Angeles Fashion Week.",
+     "visual": "fashion show",
+     "visual2": "runway"
+    },
+    {
+     "text": "By the 1970s, the world was making more than two billion zippers a year.",
+     "visual": "global trade",
+     "visual2": "container ship"
+    },
+    {
+     "text": "The zipper never got famous. It never had a face or a brand people loved. It just kept getting closer to perfect.",
+     "visual": "zipper closing",
+     "visual2": "zipper macro"
+    }
+   ]
+  },
+  {
+   "heading": "Who really invented it",
+   "lines": [
+    {
+     "text": "So who gets the credit? Ask three historians and you may get three answers. CBC News has pointed out that the debate is still open.",
+     "visual": "patent office",
+     "visual2": "patent documents"
+    },
+    {
+     "text": "Some name Elias Howe, because his 1851 patent came first. But his version was closer to a drawstring than a true slide fastener, and he never sold it.",
+     "visual": "elias howe",
+     "visual2": "old sewing machine"
+    },
+    {
+     "text": "Others name Whitcomb Judson, who built the first working slide fastener and showed it to the world in 1893. But it jammed, and it was never used in clothing.",
+     "visual": "whitcomb judson",
+     "visual2": "vintage inventor"
+    },
+    {
+     "text": "Most name Gideon Sundback, who turned a clumsy hook and eye gadget into the modern zipper. He did the engineering that made it work.",
+     "visual": "gideon sundback",
+     "visual2": "swedish engineer"
+    },
+    {
+     "text": "The honest answer is that it took all three. One had the idea, one had the first machine, and one had the design that finally worked.",
+     "visual": "teamwork",
+     "visual2": "business meeting"
+    },
+    {
+     "text": "That is how most everyday things are invented. Not in one flash, but in a long chain of people who each fixed what the last one got wrong.",
+     "visual": "invention history",
+     "visual2": "old workshop"
+    }
+   ]
+  },
+  {
+   "heading": "Why it took so long",
+   "lines": [
+    {
+     "text": "There is one more reason the zipper was slow. A fastener is only useful if the clothes are made for it, and nobody had made those clothes yet.",
+     "visual": "slow motion",
+     "visual2": "time lapse"
+    },
+    {
+     "text": "Tailors had to learn to sew it in. Factories had to buy the machines. Customers had to trust that it would not break in public.",
+     "visual": "clothing factory",
+     "visual2": "garment workers"
+    },
+    {
+     "text": "Every one of those steps took time, and each depended on the one before it. This is the unglamorous side of invention.",
+     "visual": "clothing store",
+     "visual2": "retail shop"
+    }
+   ]
+  },
+  {
+   "heading": "What the zipper teaches us",
+   "lines": [
+    {
+     "text": "The zipper teaches a simple lesson. A good idea can fail for twenty years, if the first version is clumsy and nobody needs it yet.",
+     "visual": "failure lesson",
+     "visual2": "light bulb"
+    },
+    {
+     "text": "It took one engineer, Gideon Sundback, to fix the hooks. It took sailors, pilots, and a boot company to make it matter.",
+     "visual": "engineer",
+     "visual2": "inventor"
+    },
+    {
+     "text": "The next time you close a jacket, listen for that small rip of sound. It is a twenty year story, ending in a single pull.",
+     "visual": "zipper pull",
+     "visual2": "jeans zipper"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "Lemelson-MIT, Whitcomb Judson profile",
+  "JSTOR Daily, How WWI Made the Zipper a Success",
+  "Smithsonian Libraries blog on the zipper",
+  "Wikipedia, Zipper (cross-checked against the sources above)"
+ ],
+ "tags": [
+  "zipper",
+  "zipper history",
+  "who invented the zipper",
+  "Gideon Sundback"
+ ],
+ "id": "001",
+ "title": "The Hidden History of the Zipper, Explained",
+ "hook_text": "THE ZIPPER'S SECRET",
+ "thumb_text": "The Zipper, Explained",
+ "hook": "You use a zipper almost every day, and for about twenty years after it was invented, nobody wanted it. The first version jammed and tore cloth. It flopped at a World's Fair. What finally saved it was money belts, sailors, and a boot company that gave it its name.",
+ "description": "Nobody wanted the zipper at first. This video explains where it came from, why the first version failed, who fixed it, how the name was born, and how it finally beat the button."
+}

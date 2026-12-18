@@ -1,0 +1,30 @@
+{
+ "id": "035",
+ "topic": "esporte",
+ "title": "O Brasil jogou todas as Copas do Mundo",
+ "hook": "Só o Brasil jogou todas as Copas do Mundo da história.",
+ "hook_text": "O ÚNICO EM TODAS AS COPAS",
+ "lines": [
+  {
+   "text": "Desde a primeira, em 1930, nenhuma seleção esteve em todas, a não ser a brasileira.",
+   "visual": "world cup trophy",
+   "visual2": "stadium crowd"
+  },
+  {
+   "text": "O Brasil também é o único pentacampeão, com cinco títulos.",
+   "visual": "trophy celebration",
+   "visual2": "football team"
+  },
+  {
+   "text": "Em 1958, Pelé tinha 17 anos e marcou na final contra a Suécia.",
+   "visual": "pele 1958",
+   "visual2": "young footballer"
+  },
+  {
+   "text": "Ele ganhou três Copas, e nenhum outro jogador conseguiu isso.",
+   "visual": "pele",
+   "visual2": "world cup 1970"
+  }
+ ],
+ "source": "FIFA: Brazil World Cup record"
+}

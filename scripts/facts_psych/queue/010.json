@@ -1,0 +1,30 @@
+{
+ "id": "010",
+ "topic": "memory",
+ "title": "One word can change your memory",
+ "hook": "One word can rewrite your memory.",
+ "hook_text": "ONE WORD CHANGES MEMORY",
+ "lines": [
+  {
+   "text": "In 1974, people watched a film of a car crash, then were asked how fast the cars were going.",
+   "visual": "car crash",
+   "visual2": "film projector"
+  },
+  {
+   "text": "Asked how fast the cars smashed, they guessed almost 41 miles per hour. Asked how fast they contacted, about 32.",
+   "visual": "speedometer",
+   "visual2": "car collision"
+  },
+  {
+   "text": "A week later, about a third of the smashed group remembered seeing broken glass.",
+   "visual": "broken glass",
+   "visual2": "shattered windshield"
+  },
+  {
+   "text": "There was no broken glass in the film.",
+   "visual": "car accident",
+   "visual2": "witness"
+  }
+ ],
+ "source": "Loftus & Palmer 1974"
+}

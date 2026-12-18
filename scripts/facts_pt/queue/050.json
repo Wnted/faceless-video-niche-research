@@ -1,0 +1,30 @@
+{
+ "id": "050",
+ "topic": "comida",
+ "title": "A castanha-do-pará precisa de um bicho pra abrir",
+ "hook": "A castanha-do-pará só nasce na natureza com a ajuda de um roedor.",
+ "hook_text": "A CASTANHA E A CUTIA",
+ "lines": [
+  {
+   "text": "A árvore passa dos 40 metros de altura e vive por centenas de anos.",
+   "visual": "brazil nut tree",
+   "visual2": "tall rainforest tree"
+  },
+  {
+   "text": "A castanha vem dentro de um ouriço duro como um coco.",
+   "visual": "brazil nut pod",
+   "visual2": "nut shell"
+  },
+  {
+   "text": "Só a cutia, um roedor de dentes fortes, consegue abrir esse ouriço.",
+   "visual": "agouti",
+   "visual2": "rodent eating"
+  },
+  {
+   "text": "Ela enterra algumas sementes e esquece onde guardou, e assim nascem novas árvores.",
+   "visual": "seed burying",
+   "visual2": "forest floor"
+  }
+ ],
+ "source": "Wikipédia: Bertholletia excelsa"
+}

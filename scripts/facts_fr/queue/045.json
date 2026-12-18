@@ -1,0 +1,30 @@
+{
+ "id": "045",
+ "topic": "histoire",
+ "title": "Louis Braille a inventé son alphabet à 15 ans",
+ "hook": "Louis Braille a inventé son alphabet à seulement quinze ans.",
+ "hook_text": "BRAILLE À 15 ANS",
+ "lines": [
+  {
+   "text": "Il est devenu aveugle à trois ans après un accident dans l'atelier de son père.",
+   "visual": "workshop tools",
+   "visual2": "boy workshop"
+  },
+  {
+   "text": "Il s'est inspiré d'un code militaire fait de points, créé pour lire dans le noir.",
+   "visual": "braille dots",
+   "visual2": "old code"
+  },
+  {
+   "text": "Son système utilise six points, qui donnent soixante-quatre combinaisons.",
+   "visual": "braille",
+   "visual2": "fingers reading"
+  },
+  {
+   "text": "Il est encore utilisé dans le monde entier.",
+   "visual": "blind reading",
+   "visual2": "braille book"
+  }
+ ],
+ "source": "Musée Louis Braille de Coupvray"
+}

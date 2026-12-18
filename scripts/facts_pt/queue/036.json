@@ -1,0 +1,30 @@
+{
+ "id": "036",
+ "topic": "história",
+ "title": "Santos-Dumont e o relógio de pulso",
+ "hook": "O primeiro relógio de pulso moderno foi feito pra um brasileiro.",
+ "hook_text": "O RELÓGIO DE SANTOS-DUMONT",
+ "lines": [
+  {
+   "text": "Alberto Santos-Dumont reclamava que tirar o relógio do bolso atrapalhava no voo.",
+   "visual": "pocket watch",
+   "visual2": "early aviation"
+  },
+  {
+   "text": "Por volta de 1904, o amigo Louis Cartier criou um relógio pra ele usar no pulso.",
+   "visual": "wristwatch",
+   "visual2": "cartier watch"
+  },
+  {
+   "text": "Em 1906, em Paris, o 14-Bis levantou voo diante de uma plateia.",
+   "visual": "14 bis plane",
+   "visual2": "old airplane"
+  },
+  {
+   "text": "Em novembro daquele ano ele voou 220 metros em 21 segundos, e o feito foi homologado pelo Aeroclube da França.",
+   "visual": "early flight",
+   "visual2": "paris 1906"
+  }
+ ],
+ "source": "Cartier: Santos-Dumont; Aéro-Club de France"
+}

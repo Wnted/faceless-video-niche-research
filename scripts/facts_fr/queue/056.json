@@ -1,0 +1,30 @@
+{
+ "id": "056",
+ "topic": "science",
+ "title": "Le mètre est né en France",
+ "hook": "Le mètre a été inventé en France après la Révolution.",
+ "hook_text": "LE MÈTRE EST FRANÇAIS",
+ "lines": [
+  {
+   "text": "Il devait valoir un dix millionième de la distance entre le pôle Nord et l'équateur.",
+   "visual": "globe meridian",
+   "visual2": "pole equator"
+  },
+  {
+   "text": "Deux astronomes, Delambre et Méchain, ont mesuré la distance entre Dunkerque et Barcelone.",
+   "visual": "surveying",
+   "visual2": "old instruments"
+  },
+  {
+   "text": "L'expédition a duré presque sept ans, entre 1792 et 1799.",
+   "visual": "map old",
+   "visual2": "expedition"
+  },
+  {
+   "text": "En fait, il y avait une petite erreur, et le mètre était trop court d'environ deux dixièmes de millimètre.",
+   "visual": "ruler",
+   "visual2": "measuring"
+  }
+ ],
+ "source": "BIPM: histoire du mètre"
+}

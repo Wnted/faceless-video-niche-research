@@ -1,0 +1,30 @@
+{
+ "id": "032",
+ "topic": "histoire",
+ "title": "La pyramide du Louvre et ses 673 vitres",
+ "hook": "La pyramide du Louvre est faite de 673 pièces de verre.",
+ "hook_text": "LA PYRAMIDE DU LOUVRE",
+ "lines": [
+  {
+   "text": "Elle compte 603 losanges et 70 triangles de verre.",
+   "visual": "louvre pyramid",
+   "visual2": "glass pyramid"
+  },
+  {
+   "text": "Elle a été inaugurée en 1989 et conçue par l'architecte Ieoh Ming Pei.",
+   "visual": "architect",
+   "visual2": "louvre 1989"
+  },
+  {
+   "text": "Dessous, il y a l'entrée principale du musée, le plus visité du monde.",
+   "visual": "louvre entrance",
+   "visual2": "crowd museum"
+  },
+  {
+   "text": "Et au sous-sol, on peut encore voir les fossés de la forteresse médiévale de Philippe Auguste.",
+   "visual": "medieval stone",
+   "visual2": "castle moat"
+  }
+ ],
+ "source": "Musée du Louvre: histoire de la pyramide"
+}

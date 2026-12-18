@@ -1,0 +1,30 @@
+{
+ "id": "048",
+ "topic": "transports",
+ "title": "Le record de vitesse du TGV",
+ "hook": "Le TGV a atteint 574,8 kilomètres par heure en 2007.",
+ "hook_text": "LE RECORD DU TGV",
+ "lines": [
+  {
+   "text": "C'est le record du monde de vitesse sur rail avec roues classiques.",
+   "visual": "tgv",
+   "visual2": "high speed train"
+  },
+  {
+   "text": "Il a eu lieu le 3 avril 2007 entre Paris et Strasbourg.",
+   "visual": "french railway",
+   "visual2": "tgv record"
+  },
+  {
+   "text": "Les passagers, eux, voyagent à environ 320 kilomètres par heure en service normal.",
+   "visual": "train passengers",
+   "visual2": "train interior"
+  },
+  {
+   "text": "La première ligne, Paris Lyon, a ouvert en 1981.",
+   "visual": "train 1981",
+   "visual2": "paris lyon"
+  }
+ ],
+ "source": "SNCF: record du monde de vitesse sur rail 2007"
+}

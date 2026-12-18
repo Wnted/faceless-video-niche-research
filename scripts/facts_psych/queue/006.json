@@ -1,0 +1,30 @@
+{
+ "id": "006",
+ "topic": "social psychology",
+ "title": "Would you deny your own eyes",
+ "hook": "Most people will deny what they see.",
+ "hook_text": "YOU'D DENY YOUR OWN EYES",
+ "lines": [
+  {
+   "text": "In the 1950s, Solomon Asch asked people which of three lines matched another. The answer was obvious.",
+   "visual": "lines drawn on paper",
+   "visual2": "students in classroom"
+  },
+  {
+   "text": "But everyone else in the room was an actor, and they all gave the same wrong answer.",
+   "visual": "group of people at table",
+   "visual2": "people nodding"
+  },
+  {
+   "text": "About three in four real participants went along with the group at least once.",
+   "visual": "man confused face",
+   "visual2": "crowd of people"
+  },
+  {
+   "text": "Then Asch added one actor who told the truth. Conformity dropped to about 5 percent.",
+   "visual": "person standing out in crowd",
+   "visual2": "handshake"
+  }
+ ],
+ "source": "Asch 1951/1956"
+}

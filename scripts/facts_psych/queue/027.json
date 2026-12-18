@@ -1,0 +1,30 @@
+{
+ "id": "027",
+ "topic": "cognitive bias",
+ "title": "People chose more pain on purpose",
+ "hook": "People chose more pain on purpose.",
+ "hook_text": "THEY CHOSE MORE PAIN",
+ "lines": [
+  {
+   "text": "In a 1993 study, people held one hand in painfully cold water for 60 seconds.",
+   "visual": "ice water",
+   "visual2": "hand in water"
+  },
+  {
+   "text": "Another time, they did 60 seconds, then 30 more as the water warmed slightly.",
+   "visual": "thermometer",
+   "visual2": "water bowl"
+  },
+  {
+   "text": "Asked which to repeat, about 7 in 10 chose the longer one.",
+   "visual": "choice",
+   "visual2": "man thinking"
+  },
+  {
+   "text": "We judge experiences by their worst moment and how they end, not how long they last. It's the peak end rule.",
+   "visual": "roller coaster",
+   "visual2": "ending"
+  }
+ ],
+ "source": "Kahneman, Fredrickson, Schreiber & Redelmeier 1993 Psychological Science"
+}

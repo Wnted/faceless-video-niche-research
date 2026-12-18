@@ -1,0 +1,30 @@
+{
+ "id": "018",
+ "topic": "sleep",
+ "title": "Short sleep makes you sick",
+ "hook": "Short sleepers caught four times more colds.",
+ "hook_text": "LESS SLEEP, MORE COLDS",
+ "lines": [
+  {
+   "text": "In 2015, scientists tracked the sleep of 164 healthy adults for a week.",
+   "visual": "sleep tracker wrist",
+   "visual2": "bedroom"
+  },
+  {
+   "text": "Then they gave them a cold virus in nose drops and kept them in a hotel to watch.",
+   "visual": "nasal spray",
+   "visual2": "hotel room"
+  },
+  {
+   "text": "People who slept under six hours were about 4.2 times more likely to get sick than those who slept over seven.",
+   "visual": "sick person tissues",
+   "visual2": "sneezing"
+  },
+  {
+   "text": "Sleep length still predicted who got sick after the researchers adjusted for age, stress and smoking.",
+   "visual": "sleeping peacefully",
+   "visual2": "alarm clock"
+  }
+ ],
+ "source": "Prather et al. 2015 Sleep"
+}
