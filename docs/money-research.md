@@ -14,6 +14,7 @@
 - Tax: personfradrag 2026 is 54,100 DKK (also under 18), no AM-bidrag before the year he turns 18, moms from 50,000 DKK/year.
 
 ## Tried and killed / not allowed
+- Under-18 own payout, no parents (checked 2026-12-18): none proven. NOT OK [verified]: Gumroad (legal contract age, 18 in DK), Payhip (needs PayPal/Stripe), Lemon Squeezy (closes 2027-03-31), itch.io, Draft2Digital, Envato, Adobe Stock, Stripe, Wise, Revolut. UNCLEAR (pages blocked): Ko-fi, Spreadshirt, Buy Me a Coffee, Sellfy, Zazzle, TeePublic, Displate, Creative Fabrica, Lulu, Google Play Books, Saxo. Lunar has a 15-17 bank account, but no payout rail takes it.
 - Not allowed by owner: PT/coaching as income, Fiverr, cold calls, local Facebook groups, websites for local businesses, new job, trading/crypto/betting.
 - Skipped: Etsy (rules above), Adobe Stock AI, niche SEO sites (Google 2026 spam updates), newsletters (need 1,000+ subs).
 
