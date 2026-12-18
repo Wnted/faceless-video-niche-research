@@ -6,6 +6,10 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 - Things only Jacob can do (sign-in, identity, payment) go to "Jacob still has to do" in the vault note Faceless Video Business/Overview.md. Never block on them: skip to the next item.
 - Add new valuable ideas at the right priority. Delete ideas that turned out useless.
 
+## Products
+- [ ] Fact book #2 (products/fact_book.py): a different topic from book 1 (e.g. "Hidden Story" on science/history only, 100+ facts, own cover colours), so KDP sees no near-duplicate. Only worth building once book 1 has a sale or 30 days live.
+- [ ] Quiz pack price/variant test (products/quiz_pack.py): add a "Kids & Family" 8-round pack at $3.99 next to the $4.99 adult pack, to compare units on Payhip.
+
 ## MAXED-OUT RULE (Jacob 2026-12-18, overrides everything below)
 Live channels today: Big Brain Quiz (quiz) and Facts (facts). Every other channel is code only.
 - No new channel (no new language, niche or account) until a live channel is MAXED OUT: it posts at its daily upload cap for 14+ days in a row AND its 14-day views stopped growing (last 14 d <= previous 14 d x 1.1), or it is monetized and stable.
