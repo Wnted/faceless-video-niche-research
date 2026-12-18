@@ -81,5 +81,24 @@
    "format": "emoji"
   },
   "created": "2026-12-18T01:45:11.447926+00:00"
+ },
+ {
+  "ep": 8,
+  "title": "Emoji Quiz: Guess it from the emojis \ud83c\udfaf",
+  "arms": {
+   "hook": "Guess it from the emojis",
+   "voice": "bm_george",
+   "theme": "2",
+   "format": "emoji"
+  },
+  "fp": {
+   "title_pattern": "emoji guess it|L1",
+   "hook_layout": "Guess it from the emojis",
+   "caption_look": "emoji",
+   "voice": "bm_george",
+   "theme_format": "2",
+   "first_clip": null
+  },
+  "created": "2026-12-18T13:41:38.190473+00:00"
  }
 ]
