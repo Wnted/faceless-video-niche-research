@@ -83,8 +83,8 @@ def main():
     rng = random.Random(seed)
     if a.channel in ("facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "facts_ja", "motivation_pt", "facts_psych"):
         return make_facts(a, seed, rng)
-    if a.channel == "quiz_es":
-        return make_quiz_es(a, seed, rng)
+    if a.channel in ("quiz_es", "quiz_pt"):
+        return make_quiz_lang(a, seed, rng)
     made_p = learn.sp("made")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
@@ -173,42 +173,61 @@ def format_meta(fmt, hook, name, qs, rng):
             f"{hook} Comment your answer 👇 #quiz #{tag} #fyp", quiz_tags(name))
 
 
-# Spanish trivia (quiz_es): questions from the verified local bank data/questions_es.json, Spanish voice + UI
+# Spanish / Brazilian Portuguese trivia (quiz_es, quiz_pt): questions from the verified local bank data/questions_<lang>.json
 ES_CATS = {"Geografía": ["geografia", "paises", "capitales"], "Historia": ["historia", "historiauniversal"],
            "Ciencia": ["ciencia", "fisica", "quimica", "biologia"], "Animales": ["animales", "naturaleza"],
            "Cultura general": ["culturageneral", "preguntas"]}
 ES_HOOKS = ["¿Puedes acertar {n} de {n}?", "¿Puedes ganarle a este quiz?", "La pregunta {k} es la difícil",
             "¿Eres más listo que el promedio?", "Demuestra que eres un genio", "Apuesto a que fallas la {k}",
             "Solo los genios aciertan las {n}", "¿Qué tan listo eres en realidad?"]
+PT_CATS = {"Geografia": ["geografia", "paises", "capitais"], "História": ["historia", "historiadobrasil"],
+           "Ciência": ["ciencia", "fisica", "quimica", "biologia"], "Animais": ["animais", "natureza"],
+           "Conhecimentos Gerais": ["conhecimentosgerais", "perguntas"]}
+PT_HOOKS = ["Você acerta {n} de {n}?", "Duvido você gabaritar esse quiz", "A pergunta {k} é a mais difícil",
+            "Você é mais esperto que a média?", "Prove que você é um gênio", "Aposto que você erra a {k}",
+            "Só gênios acertam as {n}", "Quanto você sabe de verdade?"]
+QUIZ_LANGS = {
+    "quiz_es": dict(lang="es", cats=ES_CATS, hooks=ES_HOOKS, voices=["ef_dora", "em_alex", "em_santa"],
+                    title="Quiz de {c}: {hook} {e}", extra="cultura general",
+                    desc=("Quiz de {c}: {n} preguntas de fácil a difícil. ¡Comenta cuántas acertaste!\n\n"
+                          "Síguenos para un quiz nuevo cada día.\n\n#quiz #trivia #{tag} #preguntasyrespuestas #shorts"),
+                    cap="{hook} ¡Comenta cuántas acertaste! 👇 #quiz #trivia #{tag}",
+                    tags=["quiz de {c}", "quiz", "trivia", "preguntas y respuestas", "cultura general"]),
+    "quiz_pt": dict(lang="pt", cats=PT_CATS, hooks=PT_HOOKS, voices=["pf_dora", "pm_alex", "pm_santa"],
+                    title="Quiz de {c}: {hook} {e}",
+                    desc=("Quiz de {c}: {n} perguntas, da fácil à difícil. Comenta quantas você acertou!\n\n"
+                          "Siga para um quiz novo todo dia.\n\n#quiz #trivia #{tag} #perguntaserespostas #shorts"),
+                    cap="{hook} Comenta quantas você acertou 👇 #quiz #trivia #{tag}",
+                    tags=["quiz de {c}", "quiz", "trivia", "perguntas e respostas", "quiz em português", "conhecimentos gerais"]),
+}
 
 
-def make_quiz_es(a, seed, rng):
-    ch = "quiz_es"
+def make_quiz_lang(a, seed, rng):
+    ch = a.channel; cf = QUIZ_LANGS[ch]; cats = cf["cats"]
     made_p = learn.sp("made", ch)
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M"); mp4 = out / f"{ch}-{stamp}.mp4"
-    arms = learn.choose({"category": list(ES_CATS), "hook": ES_HOOKS, "count": COUNTS,
-                         "voice": ["ef_dora", "em_alex", "em_santa"], "theme": [str(i) for i in range(len(render.THEMES))]}, rng, ch)
+    arms = learn.choose({"category": list(cats), "hook": cf["hooks"], "count": COUNTS,
+                         "voice": cf["voices"], "theme": [str(i) for i in range(len(render.THEMES))]}, rng, ch)
     name, n = arms["category"], int(arms["count"])
-    qs = Q.pick_file("es", name, n, rng, PLANS[n])
+    qs = Q.pick_file(cf["lang"], name, n, rng, PLANS[n])
     k = max(i for i, q in enumerate(qs, 1) if q["difficulty"] == max((x["difficulty"] for x in qs), key=["easy", "medium", "hard"].index))
     hook = arms["hook"].format(n=n, k=k)
-    dur = render.build(qs, name, hook, arms["voice"], mp4, tts_factory(1.05), seed, int(arms["theme"]), lang="es")
-    tag = ES_CATS[name][0]
-    title = f"Quiz de {name.lower()}: {hook} {rng.choice(EMOJI)}"[:100]
-    desc = (f"Quiz de {name.lower()}: {n} preguntas de fácil a difícil. ¡Comenta cuántas acertaste!\n\n"
-            f"Síguenos para un quiz nuevo cada día.\n\n#quiz #trivia #{tag} #preguntasyrespuestas #shorts")
-    cap = f"{hook} ¡Comenta cuántas acertaste! 👇 #quiz #trivia #{tag}"
-    tags = [f"quiz de {name.lower()}", "quiz", "trivia", "preguntas y respuestas", "cultura general", *ES_CATS[name], "shorts"]
+    dur = render.build(qs, name, hook, arms["voice"], mp4, tts_factory(1.05), seed, int(arms["theme"]), lang=cf["lang"])
+    tag = cats[name][0]
+    title = cf["title"].format(c=name.lower(), hook=hook, e=rng.choice(EMOJI))[:100]
+    desc = cf["desc"].format(c=name.lower(), n=n, tag=tag)
+    cap = cf["cap"].format(hook=hook, tag=tag)
+    tags = [t.format(c=name.lower()) for t in cf["tags"]] + cats[name] + ["shorts"]
     arms["format"] = "trivia"
     meta = {"file": mp4.name, "title": title, "description": desc, "category": name, "seed": seed, "arms": arms,
             "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, "questions": [q["q"] for q in qs]}
-    (out / f"{ch}-{stamp}.json").write_text(json.dumps(meta, indent=2))
+    (out / f"{ch}-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
-    made_p.write_text(json.dumps(made, indent=1))
-    print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
+    made_p.write_text(json.dumps(made, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}, ensure_ascii=False))
 
 
 def make_facts(a, seed, rng):

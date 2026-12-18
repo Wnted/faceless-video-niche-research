@@ -25,7 +25,9 @@ DIFF_COL = {"easy": (34, 197, 94), "medium": (245, 158, 11), "hard": (239, 68, 6
 UI = {"en": {"question": "QUESTION", "easy": "EASY", "medium": "MEDIUM", "hard": "HARD",
              "closing": "How many did you get?", "answer": "It's {a}."},
       "es": {"question": "PREGUNTA", "easy": "FÁCIL", "medium": "MEDIA", "hard": "DIFÍCIL",
-             "closing": "¿Cuántas acertaste?", "answer": "Es {a}."}}
+             "closing": "¿Cuántas acertaste?", "answer": "Es {a}."},
+      "pt": {"question": "PERGUNTA", "easy": "FÁCIL", "medium": "MÉDIA", "hard": "DIFÍCIL",
+             "closing": "Quantas você acertou?", "answer": "É {a}."}}
 
 
 def font(weight, size):

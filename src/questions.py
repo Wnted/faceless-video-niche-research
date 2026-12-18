@@ -115,6 +115,7 @@ def pick_bank(items, keyf, n, rng=random):
 # ---- local, pre-verified question banks (data/questions_<lang>.json), e.g. the Spanish quiz_es channel ----
 DATA = STATE.parent.parent / "data"
 BAD_ES = re.compile(r"\b(todas las anteriores|ninguna de las anteriores|ambas|siguientes|imagen|foto)\b|_{3,}", re.I)
+BAD_PT = re.compile(r"\b(todas as (anteriores|alternativas)|nenhuma das (anteriores|alternativas)|ambas|seguintes|imagem|foto)\b|_{3,}", re.I)
 
 
 def load_bank(lang: str) -> list:
@@ -133,7 +134,7 @@ def check_bank(lang: str) -> list:
         k = _key(x["q"])
         if k in seen: errs.append("duplicate: " + x["q"])
         seen.add(k)
-        if not _ok(x["q"], x["options"]) or BAD_ES.search(x["q"] + " " + " ".join(x["options"])):
+        if not _ok(x["q"], x["options"]) or (BAD_PT if lang == "pt" else BAD_ES).search(x["q"] + " " + " ".join(x["options"])):
             errs.append("format: " + x["q"])
         if x["difficulty"] not in ("easy", "medium", "hard"): errs.append("difficulty: " + x["q"])
     return errs
@@ -161,7 +162,7 @@ def pick_file(lang: str, cat: str, n: int, rng=random, plan=None) -> list:
     return chosen[:n]
 
 
-if __name__ == "__main__":  # python src/questions.py es  -> validate data/questions_es.json
+if __name__ == "__main__":  # python src/questions.py es|pt  -> validate data/questions_es.json
     import sys, collections
     lang = sys.argv[1] if len(sys.argv) > 1 else "es"
     errs = check_bank(lang)
