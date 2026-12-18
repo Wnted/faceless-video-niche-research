@@ -25,13 +25,34 @@ jobs:
         env: {T: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", FORCE: "${{ github.event_name == 'workflow_dispatch' }}"}
         run: |
           curl -sS -m 20 https://api.anthropic.com/api/oauth/usage -H "Authorization: Bearer $T" -H "anthropic-beta: oauth-2025-04-20" -o u.json || true
+          # fallback: a 1-token Haiku call returns the subscription's unified rate-limit headers (7d/5h utilization + reset)
+          curl -sS -m 30 https://api.anthropic.com/v1/messages -D h.txt -o m.json -H "Authorization: Bearer $T" \
+            -H "anthropic-beta: oauth-2025-04-20" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" \
+            -d '{"model":"claude-haiku-4-5","max_tokens":1,"system":"You are Claude Code, Anthropic'\''s official CLI for Claude.","messages":[{"role":"user","content":"hi"}]}' || true
           python - <<'PY'
           import json, os, datetime as d
           out = open(os.environ["GITHUB_OUTPUT"], "a")
           try:
-              u = json.load(open("u.json")); w = u["seven_day"]; f = u.get("five_hour") or {}
-              used, five = float(w["utilization"]), float(f.get("utilization") or 0)
-              reset = d.datetime.fromisoformat(w["resets_at"].replace("Z", "+00:00"))
+              def safe(x):  # shape only, never values that could be secret
+                  return {k: (safe(v) if isinstance(v, dict) else type(v).__name__ if k not in ("type", "message", "error") else str(v)[:120]) for k, v in x.items()} if isinstance(x, dict) else type(x).__name__
+              try: u = json.load(open("u.json"))
+              except Exception: u = {}
+              w = u.get("seven_day") if isinstance(u, dict) else None
+              if w and w.get("utilization") is not None:
+                  f = u.get("five_hour") or {}
+                  used, five = float(w["utilization"]), float(f.get("utilization") or 0)
+                  reset = d.datetime.fromisoformat(w["resets_at"].replace("Z", "+00:00"))
+              else:
+                  print("usage endpoint shape:", safe(u))
+                  h = {}
+                  for line in open("h.txt", encoding="utf-8", errors="ignore"):
+                      k, _, v = line.partition(":")
+                      if k.lower().startswith("anthropic-ratelimit-unified"): h[k.strip().lower()] = v.strip()
+                  print("ratelimit headers:", sorted(h))
+                  pre = "anthropic-ratelimit-unified-"
+                  used = float(h[pre + "7d-utilization"]) * 100
+                  five = float(h.get(pre + "5h-utilization") or 0) * 100
+                  reset = d.datetime.fromtimestamp(int(float(h[pre + "7d-reset"])), d.timezone.utc)
               now = d.datetime.now(d.timezone.utc)
               elapsed = 1 - (reset - now).total_seconds() / (7 * 86400)
               target = 85 * min(max(elapsed, 0), 1)
