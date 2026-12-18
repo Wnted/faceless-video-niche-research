@@ -1,7 +1,7 @@
 """Weekly 16:9 long-form facts video for the Facts channel (8:30-12:00, chapters, thumbnail).
 
 Re-cuts enough already-posted facts scripts (scripts/facts/done) as widescreen chapters with fresh landscape footage.
-No new writing needed. State: state/longform_facts.json (script ids used). Picks scripts by real TTS length; exits quietly (no video) if they cannot fill 8:30.
+No new writing needed. State: state/longform_facts.json (script ids used). Picks scripts by real TTS length (posted first, then newest queued); exits quietly (no video) if they cannot fill 8:30.
 Writes out/longfacts-<stamp>.mp4/.jpg/.json for upload_youtube.py.  --test: short smoke render. --dry: full length, may use queued scripts, no state change.
 --channel facts_es: same video in Spanish from scripts/facts_es (state/longform_facts_es.json, out/longfacts_es-*).
 """
@@ -75,6 +75,21 @@ def seg_dur(sc, tts, voice):
     return sum(len(tts(t, voice)) / R.SR + 0.25 for t in texts) + 0.4
 
 
+def candidates(ch, used, everything=False):
+    """Scripts for this video: posted ones (done, oldest first), then queued ones newest first.
+    Shorts post the oldest queue script first, so long-form takes from the other end; hit follow-ups stay for Shorts.
+    Without this fallback the EN video (2/week, ~14 scripts each) starves: Shorts only finish ~19 scripts a week."""
+    load = lambda ps: [json.loads(p.read_text()) for p in ps]
+    done = load(sorted((ROOT / f"scripts/{ch}/done").glob("*.json")))
+    queue = load(sorted((ROOT / f"scripts/{ch}/queue").glob("*.json")))
+    if everything: return done + queue
+    queue = [s for s in reversed(queue) if not str(s.get("follows", "")).strip()]
+    seen, out = set(used["used"]), []
+    for s in done + queue:
+        if s["id"] not in seen: seen.add(s["id"]); out.append(s)
+    return out
+
+
 def chapterize(sc, i, last, L=LANG["facts"]):
     return {**sc, "hook": sc["title"] + ".", "hook_text": sc["title"].upper(), "cta": L["end"] if last else L["next"]}
 
@@ -89,10 +104,7 @@ def main():
     STATE = ROOT / ("state/longform_facts.json" if ch == "facts" else f"state/longform_{ch}.json")
     pre = "longfacts" if ch == "facts" else f"longfacts_{ch.split('_', 1)[1]}"
     used = json.loads(STATE.read_text()) if STATE.exists() else {"used": [], "made": []}
-    src = sorted((ROOT / f"scripts/{ch}/done").glob("*.json"))
-    if a.test or a.dry: src = src + sorted((ROOT / f"scripts/{ch}/queue").glob("*.json"))
-    scripts = [json.loads(p.read_text()) for p in src]
-    scripts = [s for s in scripts if a.test or a.dry or s["id"] not in used["used"]]
+    scripts = candidates(ch, used, a.test or a.dry)
     lo, hi = (20, 150) if a.test else (a.min_sec, a.max_sec)
     seed = random.randrange(10**9); rng = random.Random(seed)
     voice, hook = rng.choice(L["voices"]), rng.choice(L["hooks"])
@@ -108,7 +120,7 @@ def main():
         picked.append(sc); t += d
         if t_intro + t >= lo + 15: break  # small margin for the last chapter's longer CTA
     if t_intro + t < lo or len(picked) < (2 if a.test else 3):
-        print(f"only {t_intro + t:.0f} s from {len(picked)} unused facts scripts ({len(scripts)} available), "
+        print(f"only {t_intro + t:.0f} s from {len(picked)} unused facts scripts incl. queue ({len(scripts)} available), "
               f"need {lo:.0f} s ({ch}) - skipping this run"); return
     out = ROOT / a.out; out.mkdir(exist_ok=True); tmp = Path(tempfile.mkdtemp())
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
