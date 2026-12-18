@@ -8,24 +8,41 @@
   "hook_visual": "river bridge construction",
   "lines": [
     {
-      "text": "To build the towers, workers had to dig down through the riverbed, underwater.",
+      "text": "The designer, John Roebling, never saw it built. A ferry crushed his foot in 1869, and he died weeks later.",
+      "visual": "ferry boat",
+      "label": "1869"
+    },
+    {
+      "text": "His son Washington took over. To build the towers, workers had to dig down through the riverbed, underwater.",
       "visual": "river water"
     },
     {
       "text": "So engineers sank giant wooden boxes called caissons, open at the bottom, and pumped in compressed air to keep the river out.",
-      "visual": "underwater construction"
+      "visual": "underwater construction",
+      "label": "CAISSON"
+    },
+    {
+      "text": "The New York caisson went down 78 feet below the water.",
+      "visual": "deep excavation",
+      "label": "78 FEET"
     },
     {
       "text": "But workers who came up too fast got crippling pain and paralysis, and some died. They called it caisson disease.",
       "visual": "worker in pain"
     },
     {
-      "text": "Washington Roebling got it too, and his wife Emily carried his orders to the site.",
-      "visual": "Brooklyn Bridge"
+      "text": "Washington Roebling got it too. He watched the work through a telescope from his window.",
+      "visual": "telescope window"
+    },
+    {
+      "text": "His wife Emily learned the engineering and carried his orders to the site.",
+      "visual": "Brooklyn Bridge",
+      "label": "EMILY"
     },
     {
       "text": "The fix was rising slowly so the body releases its nitrogen. Divers still do it, and the bridge opened in 1883.",
-      "visual": "scuba diver ascending"
+      "visual": "scuba diver ascending",
+      "label": "1883"
     }
   ],
   "cta": "Follow for more.",

@@ -75,6 +75,17 @@ def views_7d(ch, now_views, hist, today):
     return sum(v - prev.get(i, 0) for i, v in now_views.items()), base
 
 
+def script_pattern(ch, sid):
+    """Writer pattern of a facts script (fix_chain / hidden_story / why_question ...), '-' if unknown. Fails soft."""
+    if not sid: return "-"
+    for sub in ("done", "queue", "parked"):
+        try:
+            return json.loads((ROOT / "scripts" / ch / sub / f"{sid}.json").read_text()).get("pattern") or "-"
+        except Exception:
+            continue
+    return "-"
+
+
 def arm_label(arms):
     return ", ".join(f"{k}={v}" for k, v in arms.items() if k != "voice")
 
@@ -115,6 +126,8 @@ def channel_section(ch, vids, stats, hist, today):
     for r in ripe:
         for dim, opt in r.get("arms", {}).items():
             acc.setdefault(dim, {}).setdefault(str(opt), []).append(r["views"])
+        if r.get("script") and not ch.startswith("quiz"):  # writer pattern (fix_chain 45-90 s vs 35 s hidden_story ...)
+            acc.setdefault("pattern", {}).setdefault(script_pattern(ch, r["script"]), []).append(r["views"])
     L.append(f"**Per arm (avg views, videos older than 48 h: {len(ripe)})**")
     L.append("")
     if not acc: return L + ["_No video older than 48 h yet._", ""]

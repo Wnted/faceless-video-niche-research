@@ -8,24 +8,37 @@
   "hook_visual": "hammer and chisel",
   "lines": [
     {
-      "text": "Napoleon's France offered a prize for food that wouldn't rot. Nicolas Appert boiled food in sealed glass jars, but jars break.",
-      "visual": "glass jars food"
+      "text": "Napoleon's France offered a prize for food that wouldn't rot. Nicolas Appert boiled food in sealed glass jars and won 12,000 francs.",
+      "visual": "glass jars food",
+      "label": "12,000 FRANCS"
     },
     {
-      "text": "In 1810, Peter Durand patented food in tin coated iron cans. Unbreakable, but thick and heavy.",
-      "visual": "tin can"
+      "text": "But glass jars break. In 1810, Peter Durand patented food in tin coated iron cans. Unbreakable, but thick and heavy.",
+      "visual": "tin can",
+      "label": "1810"
     },
     {
-      "text": "Soldiers opened them with bayonets and knives. Some cans said to use a hammer and chisel.",
+      "text": "Soldiers opened them with bayonets and knives. Some cans said to use a hammer and chisel. Opening dinner could take longer than eating it.",
       "visual": "soldier knife"
     },
     {
       "text": "Once cans got thinner, a simple tool made sense. In 1858, Ezra Warner patented a can opener.",
-      "visual": "can opener"
+      "visual": "can opener",
+      "label": "1858"
     },
     {
-      "text": "In 1870 came the rolling wheel opener, the design you still twist today.",
-      "visual": "opening a can"
+      "text": "But it was a curved blade you stabbed in and sawed around the rim. Shops often opened the cans for customers.",
+      "visual": "old grocery store"
+    },
+    {
+      "text": "So in 1870, William Lyman patented a wheel that rolls around the rim and cuts as it turns.",
+      "visual": "opening a can",
+      "label": "1870"
+    },
+    {
+      "text": "Add a gripping gear in 1925, and that's the can opener you still twist today.",
+      "visual": "can opener closeup",
+      "label": "1925"
     }
   ],
   "cta": "Follow for more.",

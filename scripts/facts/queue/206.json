@@ -13,18 +13,33 @@
     },
     {
       "text": "In 1903, French chemist Edouard Benedictus dropped a flask coated inside with dried plastic. It cracked but held together.",
-      "visual": "glass flask laboratory"
+      "visual": "glass flask laboratory",
+      "label": "1903"
     },
     {
-      "text": "He glued celluloid between two panes and patented safety glass. But the celluloid yellowed with age.",
+      "text": "Years later he read about drivers cut by flying glass, and he remembered the flask.",
+      "visual": "vintage car"
+    },
+    {
+      "text": "He glued celluloid between two panes and patented safety glass. Its first big job was gas mask lenses in World War One.",
+      "visual": "old gas mask",
+      "label": "WW1"
+    },
+    {
+      "text": "But the celluloid turned yellow and cloudy with age. Drivers could barely see out.",
       "visual": "old car windshield"
     },
     {
       "text": "In the 1930s, chemists swapped in a clear, tough plastic called PVB that doesn't discolor.",
-      "visual": "clear plastic sheet"
+      "visual": "clear plastic sheet",
+      "label": "PVB"
     },
     {
-      "text": "Now a rock cracks the glass into a spiderweb, and the plastic keeps it in one piece.",
+      "text": "Laws followed, and now car windshields are built as a glass and plastic sandwich. Side windows are usually tempered instead, so they crumble into blunt cubes.",
+      "visual": "car windshield"
+    },
+    {
+      "text": "So a rock cracks the glass into a spiderweb, and the plastic keeps it in one piece.",
       "visual": "windshield crack"
     }
   ],

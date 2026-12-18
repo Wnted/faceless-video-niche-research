@@ -12,20 +12,36 @@
       "visual": "lighthouse at night"
     },
     {
-      "text": "Mirrors helped but tarnished. One big glass lens could focus the light, but it would be far too thick and heavy.",
+      "text": "Mirrors helped but tarnished. One big glass lens could focus the light, but it would be far too thick and heavy. Ships kept wrecking on the coast.",
       "visual": "magnifying glass"
     },
     {
       "text": "In 1822, French physicist Augustin Fresnel saw that only the curved surface bends light. The glass inside does nothing.",
-      "visual": "light through glass"
+      "visual": "light through glass",
+      "label": "1822"
     },
     {
       "text": "So he cut the lens into thin rings, each keeping just its curved surface, stacked around the lamp.",
-      "visual": "fresnel lens"
+      "visual": "fresnel lens",
+      "label": "FRESNEL"
+    },
+    {
+      "text": "The first one lit up in 1823 at Cordouan lighthouse in France.",
+      "visual": "old lighthouse",
+      "label": "1823"
     },
     {
       "text": "It was far lighter and brighter, and lighthouses with it could be seen over 20 miles out.",
-      "visual": "lighthouse beam"
+      "visual": "lighthouse beam",
+      "label": "20+ MILES"
+    },
+    {
+      "text": "The same ring trick is in car lights, traffic lights and flat plastic magnifiers. Some are thin enough to fit in your wallet.",
+      "visual": "traffic light"
+    },
+    {
+      "text": "And the biggest lighthouse lenses stand taller than a grown man.",
+      "visual": "lighthouse lens"
     }
   ],
   "cta": "Follow for more.",

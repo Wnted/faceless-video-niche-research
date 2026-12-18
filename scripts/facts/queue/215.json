@@ -8,23 +8,35 @@
   "hook_visual": "elevator shaft",
   "lines": [
     {
-      "text": "In the 1800s, buildings stopped around six floors. Nobody wanted to climb more stairs.",
+      "text": "In the 1800s, buildings stopped around six floors. Nobody wanted to climb more stairs. Upper floors were the cheapest rooms.",
       "visual": "climbing stairs"
     },
     {
       "text": "Elevators existed, but ropes could snap. So in 1854, Otis rode one up at a New York fair and had the rope cut.",
-      "visual": "elevator cable"
+      "visual": "elevator cable",
+      "label": "1854"
     },
     {
-      "text": "A spring jammed teeth into the guide rails, and he stopped safe. Tall buildings became possible.",
+      "text": "A spring jammed teeth into the guide rails, and he stopped safe. All safe, gentlemen, he told the crowd.",
       "visual": "elevator"
     },
     {
-      "text": "But tall brick buildings needed huge walls. Chicago's Monadnock Building has walls six feet thick at the base.",
-      "visual": "brick building"
+      "text": "In 1857, a New York store put in the first passenger safety elevator. Tall buildings became possible.",
+      "visual": "old department store",
+      "label": "1857"
     },
     {
-      "text": "So builders hung the walls on a steel skeleton. That frame holds up every skyscraper today.",
+      "text": "But tall brick buildings needed huge walls. Chicago's Monadnock Building has walls six feet thick at the base. The walls ate the ground floor.",
+      "visual": "brick building",
+      "label": "6 FEET"
+    },
+    {
+      "text": "So in 1885, Chicago's Home Insurance Building hung its walls on a metal frame instead.",
+      "visual": "chicago old building",
+      "label": "1885"
+    },
+    {
+      "text": "That steel skeleton holds up every skyscraper today.",
       "visual": "skyscraper steel frame"
     }
   ],
