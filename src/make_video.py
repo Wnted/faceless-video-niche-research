@@ -69,15 +69,22 @@ def main():
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4 = out / f"quiz-{stamp}.mp4"
     common = {"voice": VOICES, "theme": [str(i) for i in range(len(render.THEMES))]}
+    recent = [m.get("arms", {}) for m in made[-15:]]
+    def fresh(spec, keys):
+        """Same title twice in a row got 0 views (2026-12-17): re-pick hook/category combos used in the last 15 uploads."""
+        for _ in range(12):
+            arms = learn.choose(spec, rng)
+            if not any(all(r.get(k) == arms.get(k) for k in keys) for r in recent): return arms
+        return arms
     if fmt in QF.FORMATS:
-        arms = learn.choose({"hook": QF.HOOKS[fmt], **common}, rng)
+        arms = fresh({"hook": QF.HOOKS[fmt], **common}, ["hook"])
         dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, int(arms["theme"]), rng)
         title, desc, cap, tags = format_meta(fmt, hook, name, qs, rng)
         extra = {"questions": [q["q"] for q in qs]}
         if fmt == "genius": arms["category"] = name
     elif fmt == "flags":
         import flags
-        arms = learn.choose({"hook": FLAG_HOOKS, **common}, rng)
+        arms = fresh({"hook": FLAG_HOOKS, **common}, ["hook"])
         hook, voice, theme = arms["hook"], arms["voice"], int(arms["theme"])
         dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, theme)
         title = f"{hook} Find the odd flag 🚩"[:100]
@@ -88,7 +95,7 @@ def main():
         extra = {"rounds": [f"{r['name']} ({r['kind']})" for r in rounds]}
     else:
         names = {v: k for k, v in Q.CATEGORIES.items()}
-        arms = learn.choose({"category": list(names), "hook": HOOKS, "count": COUNTS, **common}, rng)
+        arms = fresh({"category": list(names), "hook": HOOKS, "count": COUNTS, **common}, ["category", "hook"])
         name = Q.CATEGORIES[a.category] if a.category else arms["category"]
         arms["category"] = name
         n = int(arms["count"])
