@@ -4,6 +4,9 @@ Reads scripts/longform_explained/queue/<id>.json (see check_scripts.py --kind ex
 facts.build (Kokoro voice, landscape stock clips, a cut every 3-5 s, chapter title card) and the parts are concatenated.
 State: state/longform_explained.json (ids already uploaded). Writes out/explained-<id>-<stamp>.mp4/.jpg/.json for upload_youtube.py.
 --test: first 2 chapters only, no state change.  --dry: whole video, no state change (may re-use used scripts).  --id 001: pick one.
+"style": "scene" scripts (second-person "What your brain does when ..." videos, 7-9 min) render with scene.py: one blurred
+still per ~30 s, sentence box with a yellow karaoke word, voice speed 0.9; a chapter that fails falls back to facts.build.
+The picker alternates styles: the next unused script of the other style than the last upload, else the first unused one.
 Thumbnail: thumbs.py style picked by the "thumb_style" arm (words_portrait uses the script's thumb_text); the title card below is the fallback.
 """
 import argparse, datetime as dt, json, random, subprocess, sys, tempfile
@@ -56,17 +59,29 @@ def main():
     elif not (a.test or a.dry): scripts = [s for s in scripts if s["id"] not in used["used"]]
     if not scripts:
         print("no unused explained scripts - skipping this run"); return
-    sc = scripts[0]
+    last = used["made"][-1].get("style", "explained") if used.get("made") else "scene"  # explained goes first
+    sc = next((x for x in scripts if x.get("style", "explained") != last), scripts[0]) if not (a.id or a.test) else scripts[0]
+    if a.test and not a.id: sc = next((x for x in scripts if x.get("style") == "scene"), scripts[0])  # smoke the new renderer
+    is_scene = sc.get("style") == "scene"
     chs = sc["chapters"][:2] if a.test else sc["chapters"]
     seed = random.randrange(10**9); rng = random.Random(seed); voice = rng.choice(VOICES)
-    tts = tts_factory(1.0)
+    tts = tts_factory(0.9 if is_scene else 1.0)
     out = ROOT / a.out; out.mkdir(exist_ok=True); tmp = Path(tempfile.mkdtemp())
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     parts, chapters, t, clean = [], [], 0.0, None
     for i, ch in enumerate(chs):
         p = tmp / f"p{i}.mp4"
-        d = facts.build(chapter_script(sc, i, ch), voice, i, p, tts, seed + i, badge=None, grade=GRADE, size=(1920, 1080), cta=False)
-        if i == 0: clean = getattr(facts, "LAST_FRAME", None)  # hook clip still without captions, for the thumbnail
+        d = None
+        if is_scene:
+            try:
+                import scene
+                d = scene.build(chapter_script(sc, i, ch), voice, p, tts, seed + i, heading=ch["heading"] if i else None)
+                if i == 0: clean = scene.LAST_FRAME
+            except Exception as e:
+                print(f"scene chapter {i} failed, normal render instead:", str(e)[:200])
+        if d is None:
+            d = facts.build(chapter_script(sc, i, ch), voice, i, p, tts, seed + i, badge=None, grade=GRADE, size=(1920, 1080), cta=False)
+            if i == 0: clean = getattr(facts, "LAST_FRAME", None)  # hook clip still without captions, for the thumbnail
         chapters.append((t, ch["heading"])); parts.append(p); t += d
     lst = tmp / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
     base = f"explained-{sc['id']}-{stamp}"
@@ -88,13 +103,13 @@ def main():
             + ("Sources: " + "; ".join(sc["sources"]) + "\n\n" if sc.get("sources") else "") + (cr + "\n\n" if cr else "")
             + "#explained #history #didyouknow #education")
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": sc["title"][:100], "description": desc, "category": "Education",
-            "seed": seed, "arms": {"voice": voice, "format": "longform_explained", "script": sc["id"], **({"thumb_style": thumb_style} if thumb_style else {})}, "duration": round(t, 1),
+            "seed": seed, "arms": {"voice": voice, "format": "longform_scene" if is_scene else "longform_explained", "script": sc["id"], **({"thumb_style": thumb_style} if thumb_style else {})}, "duration": round(t, 1),
             "chapters": [[round(s, 1), h] for s, h in chapters], "tags": TAGS + sc.get("tags", []),
             "tiktok_caption": sc["title"] + " #explained #didyouknow"}
     (out / f"{base}.json").write_text(json.dumps(meta, indent=2))
     if not (a.test or a.dry):
         used["used"].append(sc["id"])
-        used["made"].append({"id": sc["id"], "title": sc["title"], "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+        used["made"].append({"id": sc["id"], "title": sc["title"], "style": sc.get("style", "explained"), "created": dt.datetime.now(dt.timezone.utc).isoformat()})
         STATE.write_text(json.dumps(used, indent=1))
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "chapters": len(chapters), "title": sc["title"]}))
 
