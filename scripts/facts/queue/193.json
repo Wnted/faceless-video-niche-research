@@ -4,6 +4,7 @@
   "title": "You've Been Storing Bread Wrong",
   "hook": "You've been storing bread wrong. The fridge makes it stale faster.",
   "hook_text": "STOP DOING THIS",
+  "hook_visual": "bread loaf",
   "lines": [
     {"text": "Bread in the fridge goes stale much faster than bread left on the counter.", "visual": "refrigerator open"},
     {"text": "Stale bread isn't just dried out. The starch inside slowly crystallizes and turns hard.", "visual": "bread loaf"},

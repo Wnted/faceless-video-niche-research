@@ -4,6 +4,7 @@
   "title": "That Tiny Jeans Pocket Was Never for Coins",
   "hook": "That tiny pocket on your jeans was never meant for coins.",
   "hook_text": "IT'S NOT FOR COINS",
+  "hook_visual": "jeans small pocket",
   "lines": [
     {"text": "It was made for pocket watches. Back in the 1800s, workers carried watches on chains, and this pocket kept them safe.", "visual": "pocket watch"},
     {"text": "Those little copper rivets have a job too. They stop the pockets from ripping under heavy loads.", "visual": "denim jeans"},

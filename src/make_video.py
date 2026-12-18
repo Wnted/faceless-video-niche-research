@@ -251,7 +251,7 @@ def make_facts(a, seed, rng):
     def fp_of(p):
         cap, hook = facts.looks(p["seed"])
         return guard.fingerprint(sc["title"], hook_layout=hook, caption_look=cap, voice=p["voice"], theme_format=p["style"],
-                                 first_clip=sc["lines"][0].get("visual"))
+                                 first_clip=facts.hook_visual(sc))
     arms, seed, fp = guarded(ch, arms, fp_of, {"voice": voices, "style": ["0", "1", "2"], "seed": None}, seed)
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M"); mp4 = out / f"{ch}-{stamp}.mp4"

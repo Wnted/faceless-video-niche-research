@@ -4,6 +4,7 @@
   "title": "Everyday Things You Never Knew Had Names",
   "hook": "You touch these things every day, and you don't know their names.",
   "hook_text": "THESE HAVE NAMES?",
+  "hook_visual": "shoelace closeup",
   "lines": [
     {"text": "The plastic tip on a shoelace is called an aglet. It stops the lace from fraying.", "visual": "tying shoelaces"},
     {"text": "The metal band that holds the eraser onto a pencil is called a ferrule.", "visual": "pencil writing"},

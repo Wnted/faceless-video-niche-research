@@ -4,6 +4,7 @@
   "title": "3 Sweeteners Found by Accidentally Tasting Chemicals",
   "hook": "Three famous sweeteners were found by scientists accidentally tasting lab chemicals.",
   "hook_text": "FOUND BY ACCIDENT",
+  "hook_visual": "sugar spoon",
   "lines": [
     {"text": "In 1879, chemist Constantin Fahlberg ate dinner without washing his hands, and his bread tasted sweet. That was saccharin.", "visual": "chemist laboratory"},
     {"text": "In 1965, James Schlatter licked his finger to turn a page and tasted something sweet. That was aspartame.", "visual": "turning book pages"},
