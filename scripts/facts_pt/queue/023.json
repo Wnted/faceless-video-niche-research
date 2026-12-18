@@ -1,0 +1,29 @@
+{
+ "id": "023",
+ "topic": "história",
+ "title": "Cleópatra está mais perto de nós que das pirâmides",
+ "hook": "Cleópatra viveu mais perto da chegada à Lua do que das pirâmides.",
+ "hook_text": "CLEÓPATRA, A LUA E AS PIRÂMIDES",
+ "lines": [
+  {
+   "text": "A Grande Pirâmide de Gizé foi construída por volta de 2560 antes de Cristo.",
+   "visual": "great pyramid",
+   "visual2": "pyramids desert"
+  },
+  {
+   "text": "Cleópatra morreu no ano 30 antes de Cristo, uns 2.500 anos depois.",
+   "visual": "ancient egypt",
+   "visual2": "egyptian statue"
+  },
+  {
+   "text": "Já o homem pisou na Lua em 1969, menos de 2.000 anos depois dela.",
+   "visual": "moon landing",
+   "visual2": "astronaut moon"
+  },
+  {
+   "text": "Pra Cleópatra, as pirâmides já eram ruínas antiquíssimas.",
+   "visual": "pyramids",
+   "visual2": "ancient ruins"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "003",
+ "topic": "geografia",
+ "title": "O rio Amazonas não tem nenhuma ponte",
+ "hook": "O rio Amazonas não tem uma única ponte.",
+ "hook_text": "AMAZONAS: ZERO PONTES",
+ "lines": [
+  {
+   "text": "São milhares de quilômetros de rio, e nenhuma ponte atravessa o leito principal.",
+   "visual": "amazon river aerial",
+   "visual2": "river aerial view"
+  },
+  {
+   "text": "Parte do motivo é que quase não existem estradas para ligar uma margem à outra. Quem precisa cruzar vai de barco.",
+   "visual": "boat river",
+   "visual2": "ferry boat river"
+  },
+  {
+   "text": "Ele despeja no mar quase um quinto de toda a água doce que os rios do mundo levam ao oceano.",
+   "visual": "river mouth ocean",
+   "visual2": "waterfall water flow"
+  },
+  {
+   "text": "E na foz dele fica a Ilha de Marajó, quase do tamanho da Suíça.",
+   "visual": "island aerial",
+   "visual2": "green island river"
+  }
+ ]
+}

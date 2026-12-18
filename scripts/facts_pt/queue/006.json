@@ -1,0 +1,29 @@
+{
+ "id": "006",
+ "topic": "natureza",
+ "title": "A folha gigante da vitória-régia",
+ "hook": "A folha da vitória-régia passa de dois metros.",
+ "hook_text": "FOLHA DE MAIS DE 2 METROS",
+ "lines": [
+  {
+   "text": "Ela flutua nos rios da Amazônia, e as nervuras por baixo espalham o peso como uma estrutura de engenharia.",
+   "visual": "giant water lily",
+   "visual2": "water lily leaves"
+  },
+  {
+   "text": "Com o peso bem distribuído, uma folha grande aguenta uns 30 quilos ou mais. E a parte de baixo é cheia de espinhos.",
+   "visual": "lily pad",
+   "visual2": "water lily underside"
+  },
+  {
+   "text": "A flor abre branca à noite, cheirosa, e prende besouros lá dentro.",
+   "visual": "white water lily flower",
+   "visual2": "flower blooming night"
+  },
+  {
+   "text": "Na noite seguinte ela já está rosa e solta os besouros cobertos de pólen.",
+   "visual": "pink water lily",
+   "visual2": "beetle flower"
+  }
+ ]
+}

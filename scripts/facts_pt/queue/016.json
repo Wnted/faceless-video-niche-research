@@ -1,0 +1,29 @@
+{
+ "id": "016",
+ "topic": "espaço",
+ "title": "Uma colher dessa estrela pesa um bilhão de toneladas",
+ "hook": "Uma colher dessa estrela pesaria uma montanha.",
+ "hook_text": "UMA COLHER = UMA MONTANHA",
+ "lines": [
+  {
+   "text": "É a estrela de nêutrons, o que sobra quando uma estrela gigante explode.",
+   "visual": "supernova",
+   "visual2": "star explosion"
+  },
+  {
+   "text": "Ela guarda mais massa que o Sol num espaço de uns 20 quilômetros, o tamanho de uma cidade.",
+   "visual": "neutron star",
+   "visual2": "city aerial night"
+  },
+  {
+   "text": "Por isso uma colherzinha desse material pesaria por volta de um bilhão de toneladas aqui na Terra.",
+   "visual": "teaspoon",
+   "visual2": "mountain"
+  },
+  {
+   "text": "E algumas giram centenas de vezes por segundo.",
+   "visual": "pulsar",
+   "visual2": "spinning galaxy"
+  }
+ ]
+}

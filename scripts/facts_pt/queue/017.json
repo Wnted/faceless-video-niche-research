@@ -1,0 +1,29 @@
+{
+ "id": "017",
+ "topic": "animais",
+ "title": "O coração do beija-flor é absurdo",
+ "hook": "O coração do beija-flor bate até 1.200 vezes por minuto.",
+ "hook_text": "1.200 BATIDAS POR MINUTO",
+ "lines": [
+  {
+   "text": "O nosso, em repouso, bate umas 70 vezes.",
+   "visual": "hummingbird",
+   "visual2": "heart beat"
+  },
+  {
+   "text": "As asas das espécies menores batem até 80 vezes por segundo. É por isso que ele consegue parar no ar.",
+   "visual": "hummingbird flying",
+   "visual2": "hummingbird hovering"
+  },
+  {
+   "text": "Ele também voa de ré, coisa que quase nenhuma ave faz.",
+   "visual": "hummingbird flower",
+   "visual2": "hummingbird nectar"
+  },
+  {
+   "text": "À noite ele entra num estado parecido com hibernação, e o coração cai pra umas 50 batidas por minuto.",
+   "visual": "bird sleeping",
+   "visual2": "night forest"
+  }
+ ]
+}
