@@ -106,7 +106,7 @@ def main():
     meta = {"file": mp4.name, "title": title, "description": desc, "category": arms.get("category", "Flags" if fmt in ("flags", "fakeflag") else fmt),
             "seed": seed, "arms": arms, "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, **extra}
     (out / f"quiz-{stamp}.json").write_text(json.dumps(meta, indent=2))
-    made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    made.append({"ep": ep, "title": title, "arms": arms, "script": sc["id"], "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1))
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
 

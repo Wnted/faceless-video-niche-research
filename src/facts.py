@@ -24,7 +24,15 @@ def next_script(channel="facts"):
     files = sorted((ROOT / "scripts" / channel / "queue").glob("*.json"))
     if not files:
         raise SystemExit(f"{channel} queue empty - weekly Claude writer must refill scripts/{channel}/queue")
-    return files[0], json.loads(files[0].read_text())
+    scripts = [(f, json.loads(f.read_text())) for f in files]
+    try:
+        import hits
+        recent = hits.recent_hit_keys(channel)
+    except Exception:
+        recent = set()
+    if recent:  # hit streak: follow-ups of a recent hit post first (stable, keeps file order otherwise)
+        scripts.sort(key=lambda fs: 0 if str(fs[1].get("follows", "")).strip().lower() in recent else 1)
+    return scripts[0]
 
 
 def mark_done(path):

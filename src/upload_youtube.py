@@ -43,7 +43,8 @@ def main(meta_path):
         except Exception as e:
             print("thumbnail not set:", str(e)[:200])
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
-    vids.append({"id": resp["id"], "published": dt.datetime.now(dt.timezone.utc).isoformat(), "arms": meta["arms"]})
+    vids.append({"id": resp["id"], "published": dt.datetime.now(dt.timezone.utc).isoformat(), "arms": meta["arms"],
+                 **({"script": meta["script"]} if meta.get("script") else {}), "title": meta["title"]})
     VIDS.write_text(json.dumps(vids, indent=1))
     funnel.after_upload(resp["id"], meta)  # long-form: remember id + top comment with chapters/Amazon links
     print("uploaded https://youtube.com/" + ("watch?v=" if meta.get("thumbnail") else "shorts/") + resp["id"])
