@@ -1,0 +1,8 @@
+"""Build every product in one go (no Claude, no tokens). Prints a one-line summary per product."""
+import runpy, sys
+from pathlib import Path
+here = Path(__file__).parent
+sys.path.insert(0, str(here))
+for name, argv in [("fact_book", []), ("quiz_pack", []), ("designs", ["40"])]:
+    sys.argv = [name, *argv]
+    runpy.run_path(str(here / f"{name}.py"), run_name="__main__")

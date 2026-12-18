@@ -1,0 +1,19 @@
+name: products
+# Builds all products with plain Python (no Claude usage) whenever content or builders change, plus monthly.
+on:
+  push:
+    branches: [main]
+    paths: ["products/**", "scripts/facts/**", "src/quiz_bank.py"]
+  schedule: [{cron: "5 4 1 * *"}]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q fpdf2 pillow
+      - run: python products/build_all.py | tee -a $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with: {name: products, path: products/out, retention-days: 90}
