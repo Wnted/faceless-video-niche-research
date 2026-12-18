@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CH = sys.argv[sys.argv.index("--channel") + 1] if "--channel" in sys.argv else "facts"
 QUEUE, DONE = ROOT / "scripts" / CH / "queue", ROOT / "scripts" / CH / "done"
 # (lines, words); facts_ja counts characters (no spaces in Japanese; ~6-7 chars per second at speed 1.0)
-LIMITS = {"facts": ((3, 5), (60, 110)), "facts_es": ((3, 5), (55, 115)), "facts_pt": ((3, 5), (55, 115)), "facts_fr": ((3, 5), (55, 115)), "facts_hi": ((3, 5), (60, 135)), "facts_ja": ((3, 5), (110, 290)), "motivation": ((5, 9), (60, 150)), "motivation_es": ((5, 9), (60, 150))}[CH]  # (lines, words)
+LIMITS = {"facts": ((3, 5), (60, 110)), "facts_es": ((3, 5), (55, 115)), "facts_pt": ((3, 5), (55, 115)), "facts_fr": ((3, 5), (55, 115)), "facts_hi": ((3, 5), (60, 135)), "facts_ja": ((3, 5), (110, 290)), "motivation": ((5, 9), (60, 150)), "motivation_es": ((5, 9), (60, 150)), "motivation_pt": ((5, 9), (60, 150))}[CH]  # (lines, words)
 HOOK_MAX = 16 if CH == "facts_ja" else 40  # on-screen hook_text characters
 # Motivation scripts must vary in structure (YouTube demonetizes samey template videos):
 # quote = one public-domain quote explained, list = "Marcus Aurelius on X" with 3 points, story = the author's life + lesson.

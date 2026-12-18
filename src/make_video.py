@@ -60,7 +60,7 @@ def main():
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
-    if a.channel in ("facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "facts_ja"):
+    if a.channel in ("facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "facts_ja", "motivation_pt"):
         return make_facts(a, seed, rng)
     if a.channel == "quiz_es":
         return make_quiz_es(a, seed, rng)
@@ -192,7 +192,8 @@ def make_facts(a, seed, rng):
               "facts_fr": ["ff_siwis"],
               "facts_hi": ["hf_alpha", "hf_beta", "hm_omega", "hm_psi"],
               "motivation_es": ["em_alex", "em_santa"],
-              "facts_ja": ["jf_alpha", "jf_gongitsune", "jm_kumo"]}.get(
+              "facts_ja": ["jf_alpha", "jf_gongitsune", "jm_kumo"],
+              "motivation_pt": ["pm_alex", "pm_santa"]}.get(
         ch, ["am_michael", "bf_emma", "am_adam"])
     arms = learn.choose({"voice": voices, "style": ["0", "1", "2"]}, rng, ch)
     arms["topic"] = sc.get("topic", "general")
@@ -208,6 +209,15 @@ def make_facts(a, seed, rng):
                 " ".join(dict.fromkeys(f"#{x}" for x in ("motivation", t, "stoicism", "discipline", "mindset", "selfimprovement", "shorts"))) + f"\n{facts.credit()}")
         cap = f"{sc['title']} #motivation #stoicism #mindset #fyp"
         tags = list(dict.fromkeys(["motivation", "stoicism", sc["topic"], "discipline", "mindset", "self improvement", "shorts"]))
+    elif ch == "motivation_pt":  # Brazilian Portuguese stoicism: same dark grade + slow deep voice, Portuguese metadata
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(0.95), seed, badge=None,
+                          grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
+        title = f"{sc['title']} #estoicismo #shorts"[:100]
+        cr = facts.credit().replace("Video clips:", "Clipes de vídeo:").replace(" and ", " e ")
+        desc = (f"{sc['title']}\n\nSiga para receber sabedoria estoica todos os dias.\n\n"
+                f"#estoicismo #{t} #motivacao #disciplina #mentalidade #shorts\n{cr}")
+        cap = f"{sc['title']} #estoicismo #motivacao #disciplina #fyp"
+        tags = ["estoicismo", "motivação", sc["topic"], "disciplina", "mentalidade", "filosofia", "marco aurélio", "shorts"]
     elif ch == "motivation_es":  # Spanish stoic Shorts: same dark grade + spoken cta as motivation, deep es voices
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(0.95), seed, badge=None,
                           grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
