@@ -1,0 +1,5 @@
+misaki==0.9.4
+fugashi
+jaconv
+mojimoji
+unidic-lite

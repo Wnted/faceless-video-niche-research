@@ -81,15 +81,15 @@ def pexels_clip(query, dur, tmp, used, rng, landscape=False):
     return None
 
 
-def caption_png(words, hi, style, path, cx=500, maxw=960, look=0):
-    """Caption chunk; word index `hi` highlighted. look 0 heavy stroke, 1 boxed highlight word, 2 two-tone with soft shadow."""
+def caption_png(words, hi, style, path, cx=500, maxw=960, look=0, weight="Black", sep=" "):
+    """Caption chunk; word index `hi` highlighted. Japanese: weight="JP-Black", sep="" (no spaces). look 0 heavy stroke, 1 boxed highlight word, 2 two-tone with soft shadow."""
     im = Image.new("RGBA", (1000, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    f = R.font("Black", 92); text = [w.upper() for w in words]
-    while sum(d.textlength(w + " ", font=f) for w in text) > maxw and f.size > 44: f = R.font("Black", f.size - 6)
-    x0 = cx - sum(d.textlength(w + " ", font=f) for w in text) / 2
+    f = R.font(weight, 92); text = [w.upper() for w in words]
+    while sum(d.textlength(w + sep, font=f) for w in text) > maxw and f.size > 44: f = R.font(weight, f.size - 6)
+    x0 = cx - sum(d.textlength(w + sep, font=f) for w in text) / 2
     if look == 2:  # soft blurred shadow under the text
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh); x = x0
-        for w in text: sd.text((x + 4, 138), w, font=f, fill=(0, 0, 0, 200), anchor="lm"); x += sd.textlength(w + " ", font=f)
+        for w in text: sd.text((x + 4, 138), w, font=f, fill=(0, 0, 0, 200), anchor="lm"); x += sd.textlength(w + sep, font=f)
         im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6))); d = ImageDraw.Draw(im)
     x = x0
     for i, w in enumerate(text):
@@ -102,7 +102,7 @@ def caption_png(words, hi, style, path, cx=500, maxw=960, look=0):
             d.text((x, 130), w, font=f, fill=style[0] if i == hi else (235, 235, 235), anchor="lm", stroke_width=2, stroke_fill=(0, 0, 0))
         else:
             d.text((x, 130), w, font=f, fill=style[0] if i == hi else (255, 255, 255), anchor="lm", stroke_width=9, stroke_fill=style[1])
-        x += d.textlength(w + " ", font=f)
+        x += d.textlength(w + sep, font=f)
     im.save(path)
 
 
@@ -113,10 +113,15 @@ def badge_png(text, path, color):
     d.text((500, 70), text, font=f, fill=(0, 0, 0), anchor="mm"); im.save(path)
 
 
-def hook_png(text, path, cx=500, maxw=940, layout=0):
+def hook_png(text, path, cx=500, maxw=940, layout=0, lang="en"):
     """layout 0 centered, 1 left aligned, 2 boxed banner."""
     im = Image.new("RGBA", (1000, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    f, lines = R.wrap(d, text.upper(), "Black", 104 if layout == 0 else 88, maxw if layout != 2 else maxw - 60, 4)
+    mw = maxw if layout != 2 else maxw - 60
+    if lang == "ja":
+        import ja_g2p
+        f, lines = R.wrap(d, text, "JP-Black", 112 if layout == 0 else 96, mw, 3, units=[u for u, _ in ja_g2p.units(text)], sep="")
+    else:
+        f, lines = R.wrap(d, text.upper(), "Black", 104 if layout == 0 else 88, mw, 4)
     if layout == 0:
         R.center_text(d, lines, f, cx, 20, (255, 255, 255), stroke=10, stroke_fill=(0, 0, 0))
     elif layout == 1:
@@ -138,8 +143,9 @@ def _jitter(grade, rng):
 
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
-          cta=True):
-    """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts)."""
+          cta=True, lang="en"):
+    """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts).
+    lang="ja": Noto Sans JP captions chunked by characters. Optional "hook_say"/line "say" = TTS reading override."""
     W, H = size; land = W > H; X = (W - 1000) // 2  # overlays are 1000 px wide
     rng = random.Random(seed); style = STYLES[style_idx % len(STYLES)]
     vr = random.Random(f"look{seed}")  # separate stream: anti-template variety never shifts clip picks
@@ -147,13 +153,13 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     cut_len = vr.choice((2.4, 3.0, 3.6)); pan = vr.choice((0.0, 0.0, -0.15, 0.15))  # cut length (s), horizontal zoom anchor
     grade = _jitter(grade, vr)
     tmp = tempfile.mkdtemp()
-    segs = [{"text": script["hook"], "visual": script["lines"][0]["visual"], "kind": "hook"}]
+    segs = [{"text": script["hook"], "say": script.get("hook_say"), "visual": script["lines"][0]["visual"], "kind": "hook"}]
     segs += [{**l, "kind": "fact", "n": i} for i, l in enumerate(script["lines"], 1)]
     if cta and script.get("cta"):
         segs.append({"text": script["cta"], "visual": script["lines"][-1]["visual"], "kind": "cta"})
     audio, t, used, overlays = [], 0.0, set(), []
     for s in segs:
-        a = tts(s["text"], voice); d = len(a) / R.SR
+        a = tts(s.get("say") or s["text"], voice); d = len(a) / R.SR
         s["start"], s["dur"] = t, d + 0.25
         audio.append((t, a)); t += s["dur"]
     tail = 0.4 if land else 0.0  # QA #5: Shorts end right after the last word so the replay loops into the hook
@@ -196,18 +202,23 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     def add_png(path, x, y, a, b):
         nonlocal n_in
         inputs.extend(["-i", str(path)]); overlays.append((n_in, x, y, a, b)); n_in += 1
-    hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp, *((500, 940, 0) if land else (460, 800, hook_look))); add_png(hp, X, 140 if land else 330, 0, max(2.5, segs[0]["start"] + segs[0]["dur"]))
+    hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp, *((500, 940, 0) if land else (460, 800, hook_look)), lang=lang); add_png(hp, X, 140 if land else 330, 0, max(2.5, segs[0]["start"] + segs[0]["dur"]))
     nfacts = len(script["lines"])
     for s in segs:
         if s["kind"] == "fact" and badge:
             bp = Path(tmp) / f"b{s['n']}.png"; badge_png(f"{badge} {s['n']}/{nfacts}", bp, style[0])
             add_png(bp, X, 50 if land else 260, s["start"], s["start"] + s["dur"])
-        words = s["text"].split(); chunks = [words[i:i + 3] for i in range(0, len(words), 3)]
-        speak = s["dur"] - 0.25; tot = sum(len(w) + 1 for w in words); t0 = s["start"]
+        if lang == "ja":  # no spaces: rough bunsetsu units, <= 8 characters per caption, timed by kana length
+            import ja_g2p
+            chunks = ja_g2p.chunks(ja_g2p.units(s["text"])); cw, sep = "JP-Black", ""
+        else:
+            words = s["text"].split(); cw, sep = "Black", " "
+            chunks = [[(w, len(w) + 1) for w in words[i:i + 3]] for i in range(0, len(words), 3)]
+        speak = s["dur"] - 0.25; tot = sum(m for c in chunks for _, m in c); t0 = s["start"]
         for c, ch in enumerate(chunks):
-            for wi, w in enumerate(ch):
-                wd = speak * (len(w) + 1) / tot
-                p = Path(tmp) / f"c{len(overlays)}.png"; caption_png(ch, wi, style, p, *((500, 960, 0) if land else (440, 760, cap_look)))
+            for wi, (w, m) in enumerate(ch):
+                wd = speak * m / tot
+                p = Path(tmp) / f"c{len(overlays)}.png"; caption_png([u for u, _ in ch], wi, style, p, *((500, 960, 0) if land else (440, 760, cap_look)), weight=cw, sep=sep)
                 add_png(p, X, H - 300 if land else int(cap_pos * H) - 130, t0, t0 + wd); t0 += wd
     chain, last = [], "base"
     for j, (idx, x, y, a, b) in enumerate(overlays):

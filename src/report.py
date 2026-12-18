@@ -1,7 +1,7 @@
 """Daily channel report: YouTube stats for every video we uploaded -> state/report.md.
 
 Per channel env (set by .github/workflows/report.yml):
-  <CH>_CLIENT_ID, <CH>_CLIENT_SECRET, optional <CH>_REFRESH_TOKEN   (CH = QUIZ, FACTS, MOTIVATION, FACTS_ES, FACTS_FR)
+  <CH>_CLIENT_ID, <CH>_CLIENT_SECRET, optional <CH>_REFRESH_TOKEN   (CH = QUIZ, FACTS, MOTIVATION, FACTS_ES, FACTS_FR, QUIZ_ES, FACTS_JA)
   The refresh token falls back to state/yt_<channel>.enc (yt_auth.py). If OAuth is missing or fails,
   YT_API_KEY is used instead (public stats). A channel with neither, or no videos, is skipped.
 Cost: videos.list part=statistics,snippet, 50 ids per call = 1 quota unit per call.
@@ -16,7 +16,7 @@ import yt_auth
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state"
-CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_fr", "motivation_es"]
+CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_fr", "motivation_es", "quiz_es", "facts_ja", "motivation_pt"]
 HIST = STATE / "report_history.json"
 API = "https://www.googleapis.com/youtube/v3/videos"
 KEEP_DAYS = 90
@@ -139,6 +139,9 @@ def main():
         summary.append(f"| {ch} | {len(stats)} | {sum(snap[ch].values()):,} | {'n/a' if gain is None else f'{gain:,}'} |")
         print(f"[{ch}] {len(stats)} videos, {sum(snap[ch].values())} views (via {via})")
     out += summary + [""] + sections if snap else ["_No connected channel with videos yet._"]
+    try:
+        import health; out += health.section()
+    except Exception as e: print("health section skipped:", str(e)[:150])
     hist[today] = snap
     cutoff = (dt.date.today() - dt.timedelta(days=KEEP_DAYS)).isoformat()
     hist = {d: v for d, v in sorted(hist.items()) if d >= cutoff}
