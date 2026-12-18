@@ -1,0 +1,29 @@
+{
+ "id": "013",
+ "topic": "動物",
+ "title": "キリンの首の骨は人間と同じ7個",
+ "hook": "キリンの首の骨は、たった7個です。",
+ "hook_text": "キリンの首の骨は7個",
+ "lines": [
+  {
+   "text": "実はこれ、人間と同じ数。ほとんどのほ乳類は、首の骨が7個なんです。",
+   "visual": "giraffe",
+   "visual2": "giraffe neck"
+  },
+  {
+   "text": "キリンは一つ一つの骨が長く、25センチを超えることもあります。",
+   "visual": "giraffe closeup",
+   "visual2": "giraffes savanna"
+  },
+  {
+   "text": "高い頭まで血を送るため、心臓の重さは約11キロもあります。",
+   "visual": "giraffe walking",
+   "visual2": "heart beating"
+  },
+  {
+   "text": "さらに舌の長さは約50センチ。トゲのある木の葉も器用に食べます。",
+   "visual": "giraffe tongue",
+   "visual2": "giraffe eating acacia"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "060",
+ "topic": "littérature",
+ "title": "Saint-Exupéry et le Petit Prince",
+ "hook": "Le Petit Prince a été écrit à New York, loin de la France.",
+ "hook_text": "LE PETIT PRINCE",
+ "lines": [
+  {
+   "text": "Antoine de Saint-Exupéry l'a écrit en 1942, quand il était en exil pendant la guerre.",
+   "visual": "new york 1942",
+   "visual2": "author writing"
+  },
+  {
+   "text": "C'est l'un des livres les plus traduits au monde, dans plus de 500 langues et dialectes.",
+   "visual": "little prince book",
+   "visual2": "translated books"
+  },
+  {
+   "text": "Il a été vendu à des dizaines de millions d'exemplaires.",
+   "visual": "bookstore",
+   "visual2": "books stack"
+  },
+  {
+   "text": "Saint-Exupéry a disparu en 1944 en mission aérienne en Méditerranée.",
+   "visual": "pilot plane",
+   "visual2": "mediterranean sea"
+  }
+ ],
+ "source": "Wikipédia: Le Petit Prince"
+}

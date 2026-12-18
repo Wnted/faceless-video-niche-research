@@ -1,0 +1,30 @@
+{
+ "id": "043",
+ "topic": "animais",
+ "title": "A mordida mais forte do Brasil",
+ "hook": "A onça-pintada tem uma mordida capaz de furar casco de tartaruga.",
+ "hook_text": "A MORDIDA DA ONÇA",
+ "lines": [
+  {
+   "text": "Pro tamanho do corpo, ela tem a mordida mais forte entre os grandes felinos.",
+   "visual": "jaguar",
+   "visual2": "jaguar closeup"
+  },
+  {
+   "text": "Em vez de sufocar a presa, ela costuma morder a cabeça ou o crânio.",
+   "visual": "jaguar hunting",
+   "visual2": "jungle cat"
+  },
+  {
+   "text": "Diferente de muito gato, ela gosta de água e caça jacaré no rio.",
+   "visual": "jaguar swimming",
+   "visual2": "caiman river"
+  },
+  {
+   "text": "O nome vem do tupi e quer dizer a que mata com um salto.",
+   "visual": "jungle",
+   "visual2": "jaguar jumping"
+  }
+ ],
+ "source": "Panthera: Jaguar"
+}

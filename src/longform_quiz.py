@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).parent))
 import questions as Q
+import thumbs
 import render as R
 from render import font, wrap, center_text, tone, whoosh, pad, write_wav, THEMES, DIFF_COL, GREEN, SR
 
@@ -263,7 +264,9 @@ def main():
         raise SystemExit(f"could not fit {a.min_sec}-{a.max_sec} s (last plan {est:.0f} s)")
     n = sum(len(q) for _, q in rounds)
     dur, chapters = build(rounds, hook, voice, mp4, tts, seed, theme)
-    thumbnail(jpg, hook, n, THEMES[theme % len(THEMES)], np.random.default_rng(seed))
+    thumb_style = thumbs.pick_style(rng, "quiz")  # arm: CTR decides the style over time
+    if not thumbs.safe_make(jpg, hook, thumb_style, mp4, n, seed):
+        thumbnail(jpg, hook, n, THEMES[theme % len(THEMES)], np.random.default_rng(seed))  # old thumbnail as fallback
     title = f"{n} Trivia Questions - {hook} | General Knowledge Quiz #{ep}"[:100]
     desc = (f"{n} trivia questions in {len(rounds)} rounds: {', '.join(names)}. Each question gets "
             f"{int(CD)} seconds. Keep score and comment your total!\n\nChapters:\n"
@@ -271,7 +274,7 @@ def main():
             + "\n\nNew quiz every week. Subscribe so you don't miss it.\n\n"
             "#quiz #trivia #generalknowledge #triviaquiz #brainteaser\n\n"
             "Questions from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.")
-    arms = {"hook": hook, "voice": voice, "theme": str(theme), "format": "longform_native"}
+    arms = {"hook": hook, "voice": voice, "theme": str(theme), "format": "longform_native", "thumb_style": thumb_style}
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title, "description": desc, "category": "Trivia",
             "seed": seed, "arms": arms, "duration": round(dur, 1), "rounds": names,
             "tags": ["trivia quiz", "general knowledge quiz", f"{n} trivia questions", "quiz", "trivia",

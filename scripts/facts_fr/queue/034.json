@@ -1,0 +1,30 @@
+{
+ "id": "034",
+ "topic": "histoire",
+ "title": "Pourquoi un coq pour la France",
+ "hook": "Le coq est devenu un symbole de la France à cause d'un jeu de mots.",
+ "hook_text": "LE COQ ET LA FRANCE",
+ "lines": [
+  {
+   "text": "En latin, gallus veut dire à la fois coq et gaulois.",
+   "visual": "rooster",
+   "visual2": "latin text"
+  },
+  {
+   "text": "Les Romains se moquaient des Gaulois en les appelant coqs.",
+   "visual": "roman soldier",
+   "visual2": "ancient rome"
+  },
+  {
+   "text": "Plus tard, les Français ont adopté l'animal avec fierté.",
+   "visual": "rooster proud",
+   "visual2": "french flag"
+  },
+  {
+   "text": "Aujourd'hui, le coq est sur les maillots des équipes de France.",
+   "visual": "french football jersey",
+   "visual2": "rooster logo"
+  }
+ ],
+ "source": "Wikipédia: Coq gaulois"
+}

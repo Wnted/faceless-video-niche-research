@@ -1,0 +1,30 @@
+{
+ "id": "045",
+ "topic": "animais",
+ "title": "O mico-leão-dourado voltou do quase fim",
+ "hook": "O mico-leão-dourado quase sumiu, e o Brasil conseguiu salvar.",
+ "hook_text": "O MICO QUE VOLTOU",
+ "lines": [
+  {
+   "text": "Ele só vive na Mata Atlântica do estado do Rio de Janeiro.",
+   "visual": "golden lion tamarin",
+   "visual2": "monkey rainforest"
+  },
+  {
+   "text": "Nos anos 1970, restavam só algumas centenas na natureza.",
+   "visual": "forest destroyed",
+   "visual2": "monkey cage"
+  },
+  {
+   "text": "Com reprodução em cativeiro e corredores de mata, a população voltou a crescer.",
+   "visual": "forest corridor",
+   "visual2": "conservation team"
+  },
+  {
+   "text": "Hoje são mais de 3 mil, a maioria nascida de animais soltos de novo.",
+   "visual": "monkeys wild",
+   "visual2": "tamarin family"
+  }
+ ],
+ "source": "Associação Mico-Leão-Dourado"
+}

@@ -1,0 +1,35 @@
+{
+ "id": "039",
+ "topic": "cultura",
+ "title": "Palavras que o português pegou do tupi",
+ "hook": "Muita palavra que você fala todo dia veio do tupi.",
+ "hook_text": "PALAVRAS QUE VIERAM DO TUPI",
+ "lines": [
+  {
+   "text": "Abacaxi vem do tupi e quer dizer fruto cheiroso.",
+   "visual": "pineapple",
+   "visual2": "abacaxi"
+  },
+  {
+   "text": "Jacaré e tatu também são palavras indígenas.",
+   "visual": "alligator",
+   "visual2": "armadillo"
+  },
+  {
+   "text": "Pipoca vem de uma expressão tupi que significa pele que estoura.",
+   "visual": "popcorn",
+   "visual2": "corn kernels"
+  },
+  {
+   "text": "Mandioca, capim e até Ipanema são nomes que vieram do tupi.",
+   "visual": "cassava",
+   "visual2": "beach ipanema"
+  },
+  {
+   "text": "Tem até nome de bicho e de rio que o português herdou direto dos indígenas.",
+   "visual": "river brazil",
+   "visual2": "indigenous people"
+  }
+ ],
+ "source": "Houaiss / Wikipédia: Tupi antigo"
+}

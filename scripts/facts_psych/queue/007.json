@@ -1,0 +1,30 @@
+{
+ "id": "007",
+ "topic": "dreams",
+ "title": "How people born blind dream",
+ "hook": "People born blind dream without pictures.",
+ "hook_text": "HOW BLIND PEOPLE DREAM",
+ "lines": [
+  {
+   "text": "A Danish study collected dream diaries from people who had been blind since birth.",
+   "visual": "braille reading",
+   "visual2": "person sleeping"
+  },
+  {
+   "text": "None of them reported seeing images in their dreams.",
+   "visual": "dark room",
+   "visual2": "closed eyes"
+  },
+  {
+   "text": "Instead, their dreams were full of sound, touch, smell and taste, the senses they use every day.",
+   "visual": "hands touching texture",
+   "visual2": "listening ear"
+  },
+  {
+   "text": "They also had far more nightmares: about one in four dreams, compared with about 6 percent for sighted people.",
+   "visual": "nightmare dark",
+   "visual2": "woman waking up scared"
+  }
+ ],
+ "source": "Meaidi et al. 2014 Sleep Medicine"
+}

@@ -1,0 +1,35 @@
+{
+ "id": "042",
+ "topic": "natureza",
+ "title": "Quase todo brasileiro mora na Mata Atlântica",
+ "hook": "A Mata Atlântica já cobriu o litoral inteiro, e hoje sobrou pouco.",
+ "hook_text": "A MATA ATLÂNTICA QUASE SUMIU",
+ "lines": [
+  {
+   "text": "Mais de 70% dos brasileiros vivem na região onde ela existia.",
+   "visual": "brazil city",
+   "visual2": "sao paulo"
+  },
+  {
+   "text": "Hoje restam apenas cerca de 12% da mata original.",
+   "visual": "atlantic forest",
+   "visual2": "forest aerial"
+  },
+  {
+   "text": "Mesmo assim, ela abriga milhares de espécies que só existem aqui.",
+   "visual": "tropical bird",
+   "visual2": "rainforest animals"
+  },
+  {
+   "text": "Entre elas está o mico-leão-dourado.",
+   "visual": "golden lion tamarin",
+   "visual2": "monkey tree"
+  },
+  {
+   "text": "Por isso cuidar dos poucos pedaços que sobraram é uma corrida contra o tempo.",
+   "visual": "forest remnant",
+   "visual2": "tree planting"
+  }
+ ],
+ "source": "SOS Mata Atlântica"
+}

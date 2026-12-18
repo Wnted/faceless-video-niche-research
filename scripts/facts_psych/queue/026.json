@@ -1,0 +1,30 @@
+{
+ "id": "026",
+ "topic": "perception",
+ "title": "Does time really slow down",
+ "hook": "Time doesn't really slow when you're scared.",
+ "hook_text": "DOES TIME SLOW DOWN?",
+ "lines": [
+  {
+   "text": "Neuroscientist David Eagleman dropped volunteers backwards 31 meters into a net.",
+   "visual": "free fall",
+   "visual2": "safety net"
+  },
+  {
+   "text": "Afterwards, they guessed their own fall lasted about 36 percent longer than falls they watched others take.",
+   "visual": "stopwatch",
+   "visual2": "falling person"
+  },
+  {
+   "text": "During the fall, they wore a wrist display flashing numbers too fast to read.",
+   "visual": "wrist watch",
+   "visual2": "digital numbers"
+  },
+  {
+   "text": "They couldn't read them any better. Time didn't slow. Scary moments just leave richer memories.",
+   "visual": "scared face",
+   "visual2": "memory"
+  }
+ ],
+ "source": "Stetson, Fiesta & Eagleman 2007 PLoS ONE"
+}

@@ -1,0 +1,49 @@
+"""Hit streak: a Short with >= 3x its channel's median views is a hit; the next 5 should follow its format.
+Stdlib only. state/hits.json: {channel: {baseline, ripe, judged, hits:[{id,title,script_id,views,x,published}], flops, idea_switch, last_updated}}
+"""
+import datetime as dt, json, statistics
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HITS = ROOT / "state" / "hits.json"
+WINDOW, MIN_RIPE, HIT_X, FLOP_X, SWITCH_AT, RECENT_DAYS = 20, 8, 3.0, 0.5, 25, 14
+
+
+def analyse(vids, now=None):
+    """vids: videos with views, published (ripe only). Baseline = median of the last 20 ripe uploads."""
+    vids = sorted((v for v in vids if v.get("views") is not None), key=lambda v: v["published"])
+    out = {"baseline": 0, "ripe": len(vids), "judged": False, "hits": [], "flops": [], "idea_switch": False}
+    if len(vids) < MIN_RIPE: return out
+    base = statistics.median(v["views"] for v in vids[-WINDOW:])
+    out.update(baseline=base, judged=True)
+    if base <= 0: return out
+    for v in vids:
+        x = round(v["views"] / base, 1)
+        row = {"id": v["id"], "title": v.get("title", ""), "script_id": v.get("script"), "views": v["views"], "x": x, "published": v["published"]}
+        if v["views"] >= HIT_X * base: out["hits"].append(row)
+        elif v["views"] <= FLOP_X * base: out["flops"].append(row)
+    out["idea_switch"] = len(vids) >= SWITCH_AT and not out["hits"]
+    return out
+
+
+def update(channel, vids, now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    res = analyse([v for v in vids if "views" in v])
+    res["last_updated"] = now.isoformat()
+    data = json.loads(HITS.read_text()) if HITS.exists() else {}
+    data[channel] = res
+    HITS.write_text(json.dumps(data, indent=1))
+    print(f"[{channel}] hits: baseline {res['baseline']}, {len(res['hits'])} hits, {len(res['flops'])} flops" + (", IDEA SWITCH" if res["idea_switch"] else ""))
+    return res
+
+
+def recent_hit_keys(channel, now=None, days=RECENT_DAYS):
+    """Lowercase script ids and titles of hits from the last `days` days (what a `follows` field may name)."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    h = (json.loads(HITS.read_text()) if HITS.exists() else {}).get(channel, {})
+    keys = set()
+    for x in h.get("hits", []):
+        if (now - dt.datetime.fromisoformat(x["published"])).days <= days:
+            keys |= {str(x.get("script_id") or "").lower(), str(x.get("title") or "").strip().lower(), x["id"].lower()}
+    keys.discard("")
+    return keys

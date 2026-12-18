@@ -1,0 +1,35 @@
+{
+ "id": "040",
+ "topic": "esporte",
+ "title": "O Maracanã e 1950",
+ "hook": "Em 1950 o Maracanã recebeu quase 175 mil pagantes numa só partida.",
+ "hook_text": "O MARACANÃ DE 1950",
+ "lines": [
+  {
+   "text": "Era a última partida da Copa do Mundo, entre Brasil e Uruguai.",
+   "visual": "maracana stadium",
+   "visual2": "football 1950"
+  },
+  {
+   "text": "Bastava ao Brasil um empate pra ser campeão.",
+   "visual": "scoreboard",
+   "visual2": "crowd stadium"
+  },
+  {
+   "text": "O Uruguai virou o jogo e venceu por 2 a 1.",
+   "visual": "uruguay football",
+   "visual2": "goal"
+  },
+  {
+   "text": "Essa derrota ficou conhecida no Brasil como o Maracanazo.",
+   "visual": "sad fans",
+   "visual2": "maracana old"
+  },
+  {
+   "text": "Mesmo assim, o Maracanã continua sendo palco de grandes finais até hoje.",
+   "visual": "maracana modern",
+   "visual2": "stadium night"
+  }
+ ],
+ "source": "FIFA: 1950 World Cup final round"
+}

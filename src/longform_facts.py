@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
-import facts, render as R
+import facts, thumbs, render as R
 from make_video import tts_factory
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -127,7 +127,9 @@ def main():
     mp4, jpg = out / f"{pre}-{stamp}.mp4", out / f"{pre}-{stamp}.jpg"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     "-movflags", "+faststart", str(mp4)], check=True)
-    thumbnail(jpg, n, hook, np.random.default_rng(seed))
+    thumb_style = thumbs.pick_style(rng, ch)  # arm: CTR decides the style over time
+    if not thumbs.safe_make(jpg, hook, thumb_style, mp4, f"{n} FACTS", seed, tmp):
+        thumbnail(jpg, n, hook, np.random.default_rng(seed))  # old gradient thumbnail as fallback
     ep = len(used["made"]) + 1
     title = L["title"].format(n=n, hook=hook, ep=ep)[:100]
     cr = facts.credit()
@@ -135,7 +137,7 @@ def main():
     desc = (L["desc_top"].format(n=n, k=len(picked)) + "\n\n" + L["chapters"] + "\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters) + "\n\n" + L["desc_end"] + "\n\n"
             + (cr + "\n\n" if cr else "") + L["hashtags"])
-    arms = {"hook": hook, "voice": voice, "format": "longform_" + ch}
+    arms = {"hook": hook, "voice": voice, "format": "longform_" + ch, "thumb_style": thumb_style}
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title, "description": desc, "category": "Facts",
             "seed": seed, "arms": arms, "duration": round(t, 1), "chapters": [[round(s, 1), l] for s, l in chapters],
             "tags": L["tags"] + sorted({L["topic_tag"].format(t=s.get("topic", "general")) for s in picked}),

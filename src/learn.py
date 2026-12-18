@@ -1,6 +1,6 @@
 """Learning loop: real YouTube views -> Thompson-sampling weights for each creative choice.
 
-state/videos.json  : [{id, published, arms:{category,hook,voice,theme}}]  (written by upload_youtube.py)
+state/videos.json  : [{id, published, arms:{category,hook,voice,theme,thumb_style}}]  (written by upload_youtube.py)
 state/weights.json : {dimension: {option: [n, mean_log_views, var]}}       (written here, read by choose())
 """
 import datetime as dt, json, math, os, random, re
@@ -8,7 +8,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "quiz_es", "quiz_pt"]
+CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "quiz_es", "facts_ja", "motivation_pt", "facts_psych", "quiz_pt"]
 
 
 def sp(name, channel="quiz"):
@@ -104,6 +104,9 @@ def update(channel="quiz"):
     w = {d: {o: [len(r), sum(r) / len(r), (sum((x - sum(r) / len(r)) ** 2 for x in r) / (len(r) - 1)) if len(r) > 1 else 1.0]
              for o, r in opts.items()} for d, opts in acc.items()}
     WEIGHTS.write_text(json.dumps(w, indent=1)); VIDS.write_text(json.dumps(vids, indent=1))
+    try:
+        import hits; hits.update(channel, vids, now)
+    except Exception as e: print(f"[{channel}] hits update failed: {e}")
     for d, opts in w.items():
         best = max(opts.items(), key=lambda kv: kv[1][1])
         print(f"{d:9} best={best[0]!r} (n={best[1][0]}, score={best[1][1]:.2f})")

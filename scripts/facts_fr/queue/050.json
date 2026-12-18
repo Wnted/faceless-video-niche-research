@@ -1,0 +1,35 @@
+{
+ "id": "050",
+ "topic": "littérature",
+ "title": "Jules Verne avait prédit la Lune",
+ "hook": "Jules Verne avait prédit un voyage vers la Lune un siècle avant Apollo.",
+ "hook_text": "JULES VERNE ET LA LUNE",
+ "lines": [
+  {
+   "text": "Dans son roman de 1865, trois hommes partent vers la Lune.",
+   "visual": "moon",
+   "visual2": "old book"
+  },
+  {
+   "text": "Ils décollent de Floride, comme le feront les fusées Apollo.",
+   "visual": "florida launch",
+   "visual2": "cape canaveral"
+  },
+  {
+   "text": "À leur retour, ils tombent dans l'océan Pacifique, comme les astronautes d'Apollo.",
+   "visual": "pacific ocean",
+   "visual2": "capsule splashdown"
+  },
+  {
+   "text": "Pourtant, Verne les envoyait avec un énorme canon.",
+   "visual": "cannon",
+   "visual2": "jules verne"
+  },
+  {
+   "text": "Il s'appuyait sur les découvertes scientifiques de son époque pour imaginer ses voyages.",
+   "visual": "library 1860s",
+   "visual2": "jules verne desk"
+  }
+ ],
+ "source": "Wikipédia: De la Terre à la Lune"
+}

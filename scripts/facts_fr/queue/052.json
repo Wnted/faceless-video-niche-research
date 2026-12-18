@@ -1,0 +1,30 @@
+{
+ "id": "052",
+ "topic": "animaux",
+ "title": "Les chevaux de Camargue naissent noirs",
+ "hook": "Les chevaux blancs de Camargue ne naissent pas blancs.",
+ "hook_text": "LES CHEVAUX DE CAMARGUE",
+ "lines": [
+  {
+   "text": "Les poulains sont noirs ou bruns à la naissance.",
+   "visual": "foal",
+   "visual2": "black foal"
+  },
+  {
+   "text": "Leur robe s'éclaircit peu à peu, et ils sont gris clair vers quatre ou six ans.",
+   "visual": "white horse",
+   "visual2": "horse herd"
+  },
+  {
+   "text": "Ils vivent à moitié sauvages dans les marais du delta du Rhône.",
+   "visual": "camargue marsh",
+   "visual2": "wild horses water"
+  },
+  {
+   "text": "Ils sont élevés pour garder les taureaux, et c'est une des plus anciennes races de chevaux.",
+   "visual": "bulls camargue",
+   "visual2": "horse bulls"
+  }
+ ],
+ "source": "Wikipédia: Camargue (cheval)"
+}

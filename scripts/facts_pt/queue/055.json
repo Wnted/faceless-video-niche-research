@@ -1,0 +1,35 @@
+{
+ "id": "055",
+ "topic": "espaço",
+ "title": "Um dia em Marte",
+ "hook": "Um dia em Marte é quase igual ao dia na Terra.",
+ "hook_text": "UM DIA EM MARTE",
+ "lines": [
+  {
+   "text": "Ele dura umas 24 horas e 40 minutos.",
+   "visual": "mars",
+   "visual2": "mars surface"
+  },
+  {
+   "text": "Já o ano marciano tem 687 dias.",
+   "visual": "planet orbit",
+   "visual2": "solar system"
+  },
+  {
+   "text": "Marte tem duas luas pequenas, Fobos e Deimos.",
+   "visual": "phobos",
+   "visual2": "mars moons"
+  },
+  {
+   "text": "Fobos está chegando perto e pode se desfazer daqui a algumas dezenas de milhões de anos.",
+   "visual": "moon breaking",
+   "visual2": "asteroid"
+  },
+  {
+   "text": "A gravidade lá é bem menor, cerca de 38% da da Terra.",
+   "visual": "astronaut mars",
+   "visual2": "low gravity"
+  }
+ ],
+ "source": "NASA: Mars Facts"
+}

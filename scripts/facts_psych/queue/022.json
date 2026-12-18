@@ -1,0 +1,30 @@
+{
+ "id": "022",
+ "topic": "cognitive bias",
+ "title": "Why horoscopes feel so accurate",
+ "hook": "Everyone thought this was about them.",
+ "hook_text": "WHY HOROSCOPES FEEL TRUE",
+ "lines": [
+  {
+   "text": "In 1948, psychologist Bertram Forer gave his students a personality test.",
+   "visual": "personality test",
+   "visual2": "students"
+  },
+  {
+   "text": "Each student got what looked like a personal result. In fact, they all got the same text, much of it from a horoscope book.",
+   "visual": "horoscope",
+   "visual2": "reading paper"
+  },
+  {
+   "text": "On a scale of 0 to 5, they rated how well it fit them at 4.26 on average.",
+   "visual": "rating stars",
+   "visual2": "surprised student"
+  },
+  {
+   "text": "Vague, flattering lines feel personal. It's called the Barnum effect.",
+   "visual": "zodiac signs",
+   "visual2": "fortune teller"
+  }
+ ],
+ "source": "Forer 1949 Journal of Abnormal and Social Psychology"
+}

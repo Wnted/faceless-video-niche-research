@@ -3,13 +3,13 @@ name: smoke-test
 on:
   push:
     branches: [main]
-    paths: [src/facts.py, src/make_video.py, src/render.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/check_scripts.py, "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", data/questions_es.json, data/questions_pt.json, .github/workflows/smoke-test.yml]
+    paths: [src/facts.py, src/make_video.py, src/render.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/check_scripts.py, src/check_quiz.py, "scripts/facts_psych/queue/**", "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", "scripts/facts_ja/queue/**", src/ja_g2p.py, "scripts/motivation_pt/queue/**", data/questions_es.json, data/questions_pt.json, .github/workflows/smoke-test.yml]
   workflow_dispatch:
 jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: {matrix: {channel: [facts, facts_es, facts_pt, facts_fr, facts_hi, motivation, motivation_es, quiz, quiz_es, quiz_pt]}}
+    strategy: {matrix: {channel: [facts, facts_es, facts_pt, facts_fr, facts_hi, facts_ja, facts_psych, motivation, motivation_es, motivation_pt, quiz, quiz_es, quiz_pt]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,6 +22,11 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
+      - name: Language extras (requirements-<lang>.txt for facts_<lang>, if any)
+        run: L=${CH#facts_}; if [ "$L" != "$CH" ] && [ -f requirements-$L.txt ]; then pip install -q -r requirements-$L.txt; fi
+        env: {CH: "${{ matrix.channel }}"}
+      - if: matrix.channel == 'quiz'
+        run: python src/check_quiz.py
       - if: matrix.channel == 'quiz_es'
         run: python src/questions.py es
       - if: matrix.channel == 'quiz_pt'
@@ -52,3 +57,21 @@ jobs:
       - run: python src/make_video.py --channel quiz --out out --format ${{ matrix.format }} && cat out/*.json
       - uses: actions/upload-artifact@v4
         with: {name: "smoke-quiz-${{ matrix.format }}", path: "out/*", retention-days: 5}
+  thumbs:
+    # both thumbnail styles (the thumb_style arm) render 1280x720 under 2 MB, with and without a video frame
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - run: |
+          for s in frame split; do python src/thumbs.py out-$s.jpg "How smart are you really today" --style $s --n 50; done
+          python -c "
+          from PIL import Image; import os
+          for s in ('frame','split'):
+              f='out-%s.jpg'%s; im=Image.open(f); assert im.size==(1280,720) and os.path.getsize(f)<2_000_000, f
+          print('thumbs ok')"
+      - uses: actions/upload-artifact@v4
+        with: {name: smoke-thumbs, path: "out-*.jpg", retention-days: 5}
