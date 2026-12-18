@@ -37,5 +37,27 @@
   },
   "script": "006",
   "created": "2026-12-18T13:48:25.778963+00:00"
+ },
+ {
+  "ep": 4,
+  "title": "Foods that aren't what you think #foodfacts #shorts",
+  "arms": {
+   "voice": "bf_emma",
+   "style": "2",
+   "topic": "food",
+   "title_bar": "none",
+   "labels": "on",
+   "cap_size": "small"
+  },
+  "fp": {
+   "title_pattern": "foods that aren't|L1",
+   "hook_layout": "0|none",
+   "caption_look": "small+labels",
+   "voice": "bf_emma",
+   "theme_format": "2",
+   "first_clip": "sushi wasabi"
+  },
+  "script": "011",
+  "created": "2026-12-18T18:25:38.205550+00:00"
  }
 ]
