@@ -1,0 +1,29 @@
+{
+ "id": "003",
+ "topic": "食べ物",
+ "title": "はちみつがほとんど腐らない理由",
+ "hook": "はちみつは、ほとんど腐りません。",
+ "hook_text": "はちみつはほぼ腐らない",
+ "lines": [
+  {
+   "text": "理由の一つは水分の少なさ。糖分が多く、菌が生きるための水を奪ってしまいます。",
+   "visual": "honey dripping",
+   "visual2": "honey jar"
+  },
+  {
+   "text": "さらに、はちみつは酸性なので、多くの菌が増えることができません。",
+   "visual": "honey spoon",
+   "visual2": "bacteria microscope"
+  },
+  {
+   "text": "そしてミツバチが加える酵素から、菌を抑える過酸化水素が作られます。",
+   "visual": "bees honeycomb",
+   "visual2": "bee closeup"
+  },
+  {
+   "text": "ただし、ふたを開けたまま湿気を吸うと傷むこともあるので、しっかり閉めて保存しましょう。",
+   "visual": "honey jar closed",
+   "visual2": "kitchen shelf jars"
+  }
+ ]
+}

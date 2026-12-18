@@ -39,7 +39,11 @@ def tts_factory(speed=1.15):
     from kokoro_onnx import Kokoro
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
     def tts(text, voice):
-        s, sr = k.create(text, voice=voice, speed=speed, lang={"b": "en-gb", "e": "es", "p": "pt-br", "f": "fr-fr", "h": "hi"}.get(voice[0], "en-us"))
+        if voice[0] == "j":  # espeak can't read kanji: misaki G2P -> phonemes
+            import ja_g2p
+            s, sr = k.create(ja_g2p.phonemes(text), voice=voice, speed=speed, is_phonemes=True)
+        else:
+            s, sr = k.create(text, voice=voice, speed=speed, lang={"b": "en-gb", "e": "es", "p": "pt-br", "f": "fr-fr", "h": "hi"}.get(voice[0], "en-us"))
         s = np.asarray(s, np.float32)
         loud = np.flatnonzero(np.abs(s) > 0.01)  # QA: Kokoro adds ~0.4 s of leading silence; trim to 30 ms
         if loud.size: s = s[max(0, loud[0] - int(0.03 * sr)): loud[-1] + int(0.03 * sr)]
@@ -56,7 +60,7 @@ def main():
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
-    if a.channel in ("facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es"):
+    if a.channel in ("facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "facts_ja", "motivation_pt", "facts_psych"):
         return make_facts(a, seed, rng)
     if a.channel == "quiz_es":
         return make_quiz_es(a, seed, rng)
@@ -186,8 +190,11 @@ def make_facts(a, seed, rng):
     voices = {"motivation": ["am_adam", "bm_george", "am_michael"], "facts_es": ["ef_dora", "em_alex", "em_santa"],
               "facts_pt": ["pf_dora", "pm_alex", "pm_santa"],
               "facts_fr": ["ff_siwis"],
+              "facts_psych": ["af_heart", "af_bella", "am_fenrir"],
               "facts_hi": ["hf_alpha", "hf_beta", "hm_omega", "hm_psi"],
-              "motivation_es": ["em_alex", "em_santa"]}.get(
+              "motivation_es": ["em_alex", "em_santa"],
+              "facts_ja": ["jf_alpha", "jf_gongitsune", "jm_kumo"],
+              "motivation_pt": ["pm_alex", "pm_santa"]}.get(
         ch, ["am_michael", "bf_emma", "am_adam"])
     arms = learn.choose({"voice": voices, "style": ["0", "1", "2"]}, rng, ch)
     arms["topic"] = sc.get("topic", "general")
@@ -203,6 +210,15 @@ def make_facts(a, seed, rng):
                 " ".join(dict.fromkeys(f"#{x}" for x in ("motivation", t, "stoicism", "discipline", "mindset", "selfimprovement", "shorts"))) + f"\n{facts.credit()}")
         cap = f"{sc['title']} #motivation #stoicism #mindset #fyp"
         tags = list(dict.fromkeys(["motivation", "stoicism", sc["topic"], "discipline", "mindset", "self improvement", "shorts"]))
+    elif ch == "motivation_pt":  # Brazilian Portuguese stoicism: same dark grade + slow deep voice, Portuguese metadata
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(0.95), seed, badge=None,
+                          grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
+        title = f"{sc['title']} #estoicismo #shorts"[:100]
+        cr = facts.credit().replace("Video clips:", "Clipes de vídeo:").replace(" and ", " e ")
+        desc = (f"{sc['title']}\n\nSiga para receber sabedoria estoica todos os dias.\n\n"
+                f"#estoicismo #{t} #motivacao #disciplina #mentalidade #shorts\n{cr}")
+        cap = f"{sc['title']} #estoicismo #motivacao #disciplina #fyp"
+        tags = ["estoicismo", "motivação", sc["topic"], "disciplina", "mentalidade", "filosofia", "marco aurélio", "shorts"]
     elif ch == "motivation_es":  # Spanish stoic Shorts: same dark grade + spoken cta as motivation, deep es voices
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(0.95), seed, badge=None,
                           grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
@@ -236,6 +252,15 @@ def make_facts(a, seed, rng):
                 f"#lesaviezvous #culturegenerale #anecdote #{t} #shorts\n{cr}")
         cap = f"{sc['title']} 🤯 #lesaviezvous #culturegenerale #anecdote"
         tags = ["le saviez-vous", "anecdotes", "culture générale", sc["topic"], "faits", "shorts"]
+    elif ch == "facts_psych":  # psychology facts: own voices, violet/cyan caption palette, moodier grade, source in description
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.0), seed, badge=None, cta=False,
+                          grade="eq=brightness=-0.09:saturation=0.85:contrast=1.08", styles=facts.STYLES_PSYCH)
+        title = f"{sc['title']} #psychology #shorts"[:100]
+        src = f"\n\nSource: {sc['source']}" if sc.get("source") else ""
+        desc = (f"{sc['title']}\n\nFollow for a new psychology fact every day. Every video is based on published research.{src}\n\n"
+                f"#psychology #psychologyfacts #{t} #humanbehavior #shorts\n{facts.credit()}")
+        cap = f"{sc['title']} 🧠 #psychology #psychologyfacts #didyouknow"
+        tags = ["psychology", "psychology facts", sc["topic"], "human behavior", "did you know", "shorts"]
     elif ch == "facts_hi":  # Hindi facts Shorts: Devanagari font for captions + hook (Inter has no Hindi glyphs)
         from PIL import features
         if not features.check("raqm"): print("WARNING: Pillow has no raqm, Hindi text may render wrong")
@@ -247,6 +272,14 @@ def make_facts(a, seed, rng):
                 f"#facts #hindifacts #रोचकतथ्य #amazingfacts #{t} #shorts\n{cr}")
         cap = f"{sc['title']} 🤯 #facts #hindifacts #रोचकतथ्य"
         tags = ["hindi facts", "रोचक तथ्य", "amazing facts", "facts in hindi", sc["topic"], "shorts"]
+    elif ch == "facts_ja":  # Japanese facts Shorts: Noto Sans JP captions, misaki phonemes (visual terms stay English)
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.0), seed, badge=None, cta=False, lang="ja")
+        title = f"{sc['title']} #雑学 #shorts"[:100]
+        cr = facts.credit().replace("Video clips:", "映像素材:").replace(" and ", "、")
+        desc = (f"{sc['title']}\n\n毎日ひとつ、思わず人に話したくなる雑学をお届けします。\n\n"
+                f"#雑学 #豆知識 #トリビア #{t} #shorts\n{cr}")
+        cap = f"{sc['title']} 🤯 #雑学 #豆知識 #トリビア"
+        tags = ["雑学", "豆知識", "トリビア", sc["topic"], "知らなかった", "shorts"]
     else:
         # Shorts: no spoken CTA, no "FACT n/N" pill (long-form keeps both via longform_facts.py)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)

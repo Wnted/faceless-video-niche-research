@@ -1,0 +1,30 @@
+{
+ "id": "028",
+ "topic": "memory",
+ "title": "Stop rereading your notes",
+ "hook": "Rereading notes is a weak way to learn.",
+ "hook_text": "STOP REREADING YOUR NOTES",
+ "lines": [
+  {
+   "text": "In a 2006 study, students learned a short text by rereading it or by testing themselves.",
+   "visual": "student studying",
+   "visual2": "notebook"
+  },
+  {
+   "text": "Five minutes later, the rereaders did a bit better.",
+   "visual": "exam",
+   "visual2": "clock"
+  },
+  {
+   "text": "One week later it flipped. The self test group remembered 61 percent. The rereaders, 40.",
+   "visual": "calendar week",
+   "visual2": "test paper"
+  },
+  {
+   "text": "The rereaders also felt more confident. Testing yourself feels harder, but it sticks.",
+   "visual": "flash cards",
+   "visual2": "studying"
+  }
+ ],
+ "source": "Roediger & Karpicke 2006 Psychological Science"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "001",
+ "topic": "動物",
+ "title": "タコの心臓は3つ、血は青い",
+ "hook": "タコには心臓が三つあります。",
+ "hook_text": "タコの心臓は3つ",
+ "lines": [
+  {
+   "text": "二つはエラに血を送り、残りの一つが全身に血を送っています。",
+   "visual": "octopus",
+   "visual2": "octopus underwater"
+  },
+  {
+   "text": "しかも血の色は青。酸素を運ぶのに、鉄ではなく銅を使っているからです。",
+   "visual": "octopus closeup",
+   "visual2": "blue ocean water"
+  },
+  {
+   "text": "泳ぐと全身に血を送る心臓が止まってしまうので、タコは泳ぐより海底をはうのが好きなんです。",
+   "visual": "octopus swimming",
+   "visual2": "octopus crawling seabed"
+  },
+  {
+   "text": "さらに神経細胞の約3分の2は、脳ではなく腕にあります。",
+   "visual": "octopus tentacles",
+   "visual2": "octopus arms"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "016",
+ "topic": "social psychology",
+ "title": "The Stanford prison experiment problem",
+ "hook": "The Stanford prison guards were coached.",
+ "hook_text": "THE PRISON STUDY WAS COACHED",
+ "lines": [
+  {
+   "text": "In 1971, Philip Zimbardo turned a Stanford basement into a fake prison with student guards and prisoners.",
+   "visual": "prison bars",
+   "visual2": "prison cell"
+  },
+  {
+   "text": "It became famous as proof that ordinary people turn cruel when given power.",
+   "visual": "prison guard",
+   "visual2": "sunglasses"
+  },
+  {
+   "text": "But archive recordings and interviews later showed the guards were encouraged to be tough.",
+   "visual": "old tape recorder",
+   "visual2": "archive documents"
+  },
+  {
+   "text": "Many guards were never cruel at all, and some sided with the prisoners.",
+   "visual": "prison corridor",
+   "visual2": "jail"
+  }
+ ],
+ "source": "Le Texier 2019 American Psychologist; Haslam, Reicher & Van Bavel 2019"
+}

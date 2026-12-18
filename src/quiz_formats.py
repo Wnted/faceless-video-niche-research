@@ -218,6 +218,7 @@ def fakeflag_questions(n, rng):
         if img is None: continue
         diff = F._diff(F.load(fake, img.size), img)
         if diff < (0.05 if kind == "shade" else 0.035): continue  # change must be visible at tile size
+        if any(F._diff(F.load(c, img.size), img) < 0.03 for c in codes[1:]): continue  # fake looks like another real tile (e.g. Mali mirrored = Guinea)
         used.update(codes)
         rng.shuffle(codes)
         rounds.append({"codes": codes, "fake": fake, "img": img, "kind": kind, "diff": diff})

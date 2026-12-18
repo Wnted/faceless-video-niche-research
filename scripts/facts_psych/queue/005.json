@@ -1,0 +1,30 @@
+{
+ "id": "005",
+ "topic": "memory",
+ "title": "The Mandela effect is real science",
+ "hook": "Pikachu's tail was never black.",
+ "hook_text": "PIKACHU'S TAIL ISN'T BLACK",
+ "lines": [
+  {
+   "text": "In 2022, University of Chicago researchers showed people famous logos and characters.",
+   "visual": "logos on screen",
+   "visual2": "cartoon characters"
+  },
+  {
+   "text": "Many confidently picked a wrong version, and they picked the same wrong one.",
+   "visual": "confused woman",
+   "visual2": "multiple choice"
+  },
+  {
+   "text": "Most chose Pikachu with a black tip on its tail. The real one has none.",
+   "visual": "yellow toy",
+   "visual2": "pokemon"
+  },
+  {
+   "text": "Many also remember the Monopoly man with a monocle. He never had one. It's called the visual Mandela effect.",
+   "visual": "monopoly board game",
+   "visual2": "monocle"
+  }
+ ],
+ "source": "Prasad & Bainbridge 2022 Psychological Science"
+}

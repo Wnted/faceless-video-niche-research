@@ -1,0 +1,30 @@
+{
+ "id": "025",
+ "topic": "persuasion",
+ "title": "Why you keep saying yes",
+ "hook": "Saying yes once makes you say yes again.",
+ "hook_text": "WHY YOU KEEP SAYING YES",
+ "lines": [
+  {
+   "text": "In 1966, researchers asked homeowners to put a huge, ugly Drive Carefully sign in their front yard.",
+   "visual": "yard sign",
+   "visual2": "suburban house"
+  },
+  {
+   "text": "Only about 17 percent agreed.",
+   "visual": "man shaking head",
+   "visual2": "front door"
+  },
+  {
+   "text": "But homeowners who had first agreed to a tiny safe driving sign in their window said yes 76 percent of the time.",
+   "visual": "window sticker",
+   "visual2": "homeowner nodding"
+  },
+  {
+   "text": "It's called the foot in the door effect. Spot it when a small ask is setting up a big one.",
+   "visual": "salesman",
+   "visual2": "door"
+  }
+ ],
+ "source": "Freedman & Fraser 1966 Journal of Personality and Social Psychology"
+}
