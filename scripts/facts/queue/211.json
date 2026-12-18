@@ -28,5 +28,10 @@
       "visual": "opening a can"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "How would you open it?",
+    "a": "Bayonet",
+    "b": "Hammer and chisel"
+  }
 }

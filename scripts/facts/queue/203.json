@@ -28,5 +28,10 @@
       "visual": "cracking open soda"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which tab would you want?",
+    "a": "Pull ring",
+    "b": "Stay-on tab"
+  }
 }

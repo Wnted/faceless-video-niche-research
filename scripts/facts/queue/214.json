@@ -28,5 +28,10 @@
       "visual": "scuba diver ascending"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Who deserves the credit?",
+    "a": "Washington",
+    "b": "Emily"
+  }
 }

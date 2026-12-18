@@ -28,5 +28,10 @@
       "visual": "Taipei 101 tower"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which would you build?",
+    "a": "Stiffer tower",
+    "b": "Giant ball"
+  }
 }

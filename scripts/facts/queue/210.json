@@ -28,5 +28,10 @@
       "visual": "steam locomotive"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Who was the real genius?",
+    "a": "Newcomen",
+    "b": "Watt"
+  }
 }

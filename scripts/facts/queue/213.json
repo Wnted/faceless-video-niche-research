@@ -28,5 +28,10 @@
       "visual": "lighthouse beam"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which fix was smarter?",
+    "a": "Mirrors",
+    "b": "Ring lens"
+  }
 }

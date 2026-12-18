@@ -28,5 +28,10 @@
       "visual": "cycling race"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which tire would you ride?",
+    "a": "Solid rubber",
+    "b": "Glued tube"
+  }
 }

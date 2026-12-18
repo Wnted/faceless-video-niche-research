@@ -28,5 +28,10 @@
       "visual": "modern refrigerator"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Who caused more harm?",
+    "a": "Toxic gas fridge",
+    "b": "Freon"
+  }
 }

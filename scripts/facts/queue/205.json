@@ -28,5 +28,10 @@
       "visual": "lighting a match"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which fix was smarter?",
+    "a": "Split the match",
+    "b": "Red phosphorus"
+  }
 }

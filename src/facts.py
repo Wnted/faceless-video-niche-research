@@ -203,6 +203,45 @@ def label_png(text, path, scale=1.0):
     im.save(path)
 
 
+ENDINGS = ["loop", "comment_q"]  # A/B arm: loop back into the hook (today) / spoken A-or-B question + two pills at 0.45 H
+LONG_PATTERNS = ("fix_chain", "story", "stories")
+
+
+def question(script):
+    """Valid writer field "question" {"text"?, "a", "b"} (pills max 18 chars each) or None."""
+    q = script.get("question")
+    if not isinstance(q, dict): return None
+    a, b = str(q.get("a", "")).strip(), str(q.get("b", "")).strip()
+    if not a or not b or len(a) > 18 or len(b) > 18: return None
+    return {"text": str(q.get("text") or "Which one would you pick?").strip(), "a": a, "b": b}
+
+
+def ending_ok(script):
+    """The ending arm only runs on long-shape scripts (fix_chain / stories, or 90+ words) that carry a question."""
+    if not question(script): return False
+    n = len(script.get("hook", "").split()) + sum(len(l.get("text", "").split()) for l in script.get("lines", []))
+    return script.get("pattern") in LONG_PATTERNS or n >= 90
+
+
+def choice_png(text, tag, path, color):
+    """One A/B pill (ending "comment_q"): 470 px wide, dark fill, coloured letter badge, white 50 px Black text."""
+    im = Image.new("RGBA", (480, 200), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((5, 20, 475, 180), 40, fill=(15, 15, 20, 235), outline=color, width=6)
+    d.ellipse((25, 60, 105, 140), fill=color); d.text((65, 100), tag, font=R.font("Black", 52), fill=(255, 255, 255), anchor="mm")
+    words, lines, size = text.upper().split(), [], 50
+    while size >= 30:
+        f = R.font("Black", size); lines, cur = [], ""
+        for w in words:
+            t = f"{cur} {w}".strip()
+            if d.textlength(t, font=f) <= 320 or not cur: cur = t
+            else: lines.append(cur); cur = w
+        lines.append(cur)
+        if len(lines) <= 2 and max(d.textlength(l, font=f) for l in lines) <= 320: break
+        size -= 4
+    d.multiline_text((290, 100), "\n".join(lines), font=f, fill=(255, 255, 255), anchor="mm", align="center", spacing=4)
+    im.save(path)
+
+
 def labeled(script):
     """Number of lines with a "label" chip; the labels arm only runs on scripts with 2+."""
     return sum(1 for l in script.get("lines", []) if str(l.get("label", "")).strip())
@@ -252,10 +291,11 @@ def looks(seed):
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
           cta=True, lang="en", styles=None, cap_size="big", title_bar="hook_card", labels="off",
-          captions=True, whoosh=True):
+          captions=True, whoosh=True, ending="loop"):
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts).
     lang="ja": Noto Sans JP captions chunked by characters. Optional "hook_say"/line "say" = TTS reading override.
     captions=False / whoosh=False: no word captions / no cut whoosh (sleep compilations).
+    ending="comment_q" (portrait, needs a valid "question"): spoken A-or-B question last, two pills at 0.45 H, no captions.
     labels="on": a line's "label" (<= 3 words) shows as a white pill at 0.30 H for that line (portrait only).
     title_bar: "hook_card" (default), "none" (no hook card), "persistent" (hook card, then the title on top until the end).
     cap_size="small" (portrait, non-ja): 58 px sentence-case white captions, 2-4 words per chunk, centred at 0.72 H."""
@@ -270,6 +310,9 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     segs += [{**l, "kind": "fact", "n": i} for i, l in enumerate(script["lines"], 1)]
     if cta and script.get("cta"):
         segs.append({"text": script["cta"], "visual": script["lines"][-1]["visual"], "kind": "cta"})
+    cq = question(script) if ending == "comment_q" and not land else None
+    if cq:  # comment-question ending: "{text} A, {a}. Or B, {b}?" over the last line's clip
+        segs.append({"text": f"{cq['text']} A, {cq['a']}. Or B, {cq['b']}?", "visual": script["lines"][-1].get("visual2") or script["lines"][-1]["visual"], "kind": "question"})
     audio, t, used, overlays = [], 0.0, set(), []
     for s in segs:
         a = tts(s.get("say") or s["text"], voice); d = len(a) / R.SR
@@ -333,6 +376,12 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
                 lp = Path(tmp) / f"l{s['n']}_{j}.png"; label_png(str(s["label"]).strip(), lp, sc_)
                 a_ = s["start"] + j * 0.05; b_ = s["start"] + (j + 1) * 0.05 if j < len(steps) - 1 else s["start"] + s["dur"]
                 add_png(lp, X, int(0.30 * H) - 70, a_, b_)
+        if s["kind"] == "question":  # pills A / B side by side at 0.45 H, at least the last 2 s
+            a_ = max(s["start"], total - max(2.0, s["dur"]))
+            for j, (tag, txt, col) in enumerate((("A", cq["a"], (40, 120, 255)), ("B", cq["b"], (255, 60, 60)))):
+                cp = Path(tmp) / f"q{tag}.png"; choice_png(txt, tag, cp, col)
+                add_png(cp, (W // 2 - 490) + j * 500, int(0.45 * H) - 100, a_, total + 1)
+            continue
         if not captions: continue  # sleep compilations: no on-screen words
         if lang == "ja":  # no spaces: rough bunsetsu units, <= 8 characters per caption, timed by kana length
             import ja_g2p

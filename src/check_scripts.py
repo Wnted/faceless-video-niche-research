@@ -26,6 +26,8 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
   Without it the first line's visual is used. Hook = the craziest moment first; explain it later.
 - LABELS: give a short "label" (<= 3 words or a number, e.g. "35 MPH", "SAND = SUPPORT", "1853") to 2+ lines that carry
   a number or a name; it shows as an on-screen chip while that line is spoken (A/B arm "labels"). Max 18 characters.
+- QUESTION (fix_chain / story scripts): add "question": {"text": "Which fix was smarter?", "a": "<= 18 chars",
+  "b": "<= 18 chars"}, two real options from the script. A/B arm "ending" may close the Short with it spoken + two pills.
 - Prefer topics from state/trends.json (weekly trend feed, key = channel) when they fit the channel; never force a bad fit.
 """
 import json, sys
@@ -77,6 +79,12 @@ def check(path):
             errs.append(f"line {i} needs text and visual")
         if "label" in l and not (str(l["label"]).strip() and len(str(l["label"]).split()) <= 3 and len(str(l["label"])) <= 18):
             errs.append(f"line {i} label must be 1-3 words, max 18 chars")
+    if "question" in s:
+        q = s["question"] if isinstance(s["question"], dict) else {}
+        if not all(str(q.get(k, "")).strip() and len(str(q[k])) <= 18 for k in ("a", "b")):
+            errs.append("question needs a and b, each 1-18 chars")
+        if len(str(q.get("text", ""))) > 60:
+            errs.append("question text over 60 chars")
     if CH.startswith("motivation") and s.get("format") not in FORMATS:
         errs.append(f"format must be one of {FORMATS}")
     if "hook_visual" in s and not str(s["hook_visual"]).strip():

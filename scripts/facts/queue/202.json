@@ -28,5 +28,10 @@
       "visual": "tall sailing ship"
     }
   ],
-  "cta": "Follow for more."
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which fix was smarter?",
+    "a": "Copper sheets",
+    "b": "Copper bolts"
+  }
 }

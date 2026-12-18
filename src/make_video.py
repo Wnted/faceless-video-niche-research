@@ -79,6 +79,7 @@ def main():
     ap.add_argument("--category", type=int, default=None)
     ap.add_argument("--format", choices=learn.QUIZ_FORMATS, default=None)
     ap.add_argument("--channel", default="quiz")
+    ap.add_argument("--ending", choices=["loop", "comment_q"], default=None, help="facts: force the ending arm (smoke test)")
     ap.add_argument("--cap-size", choices=["big", "small"], default=None, help="facts: force the cap_size arm (smoke test)")
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
@@ -266,6 +267,8 @@ def make_facts(a, seed, rng):
         arms["title_bar"] = learn.choose({"title_bar": facts.TITLE_BARS}, rng, ch)["title_bar"]
     if ch == "facts" and facts.labeled(sc) >= 2:  # A/B: on-screen number/name chips (only scripts that have labels)
         arms["labels"] = learn.choose({"labels": ["off", "on"]}, rng, ch)["labels"]
+    if ch == "facts" and facts.ending_ok(sc):  # A/B: loop ending vs spoken A-or-B comment question (long-shape scripts only)
+        arms["ending"] = a.ending or learn.choose({"ending": facts.ENDINGS}, rng, ch)["ending"]
     if ch == "facts":  # A/B: caption size (big caps = today; small sentence case = what 7 of 10 winners use)
         arms["cap_size"] = a.cap_size or learn.choose({"cap_size": facts.CAP_SIZES}, rng, ch)["cap_size"]
     def fp_of(p):
@@ -273,6 +276,7 @@ def make_facts(a, seed, rng):
         if arms.get("cap_size") == "small": cap = "small"
         if arms.get("labels") == "on": cap = f"{cap}+labels"
         if arms.get("title_bar", "hook_card") != "hook_card": hook = f"{hook}|{arms['title_bar']}"
+        if arms.get("ending") == "comment_q": hook = f"{hook}|cq"
         return guard.fingerprint(sc["title"], hook_layout=hook, caption_look=cap, voice=p["voice"], theme_format=p["style"],
                                  first_clip=facts.hook_visual(sc))
     arms, seed, fp = guarded(ch, arms, fp_of, {"voice": voices, "style": ["0", "1", "2"], "seed": None}, seed)
@@ -369,9 +373,14 @@ def make_facts(a, seed, rng):
         tags = ["雑学", "豆知識", "トリビア", sc["topic"], "知らなかった", "shorts"]
     else:
         # Shorts: no spoken CTA, no "FACT n/N" pill (long-form keeps both via longform_facts.py)
-        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False,
-                          cap_size=arms.get("cap_size", "big"), title_bar=arms.get("title_bar", "hook_card"),
-                          labels=arms.get("labels", "off"))
+        kw = dict(badge=None, cta=False, cap_size=arms.get("cap_size", "big"), title_bar=arms.get("title_bar", "hook_card"),
+                  labels=arms.get("labels", "off"))
+        try:
+            dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, ending=arms.get("ending", "loop"), **kw)
+        except Exception as e:  # fail soft: a broken comment-question ending falls back to today's loop ending
+            if arms.get("ending") != "comment_q": raise
+            print("ending comment_q failed, using loop:", str(e)[:160]); arms["ending"] = "loop"
+            dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, **kw)
         title = f"{sc['title']} #{t}facts #shorts"[:100]
         desc = f"{sc['title']}\n\nFollow for a new fact video every day.\n\n#facts #{t}facts #shorts\n{facts.credit()}"
         cap = f"{sc['title']} 🤯 #facts #{t}facts #didyouknow"
