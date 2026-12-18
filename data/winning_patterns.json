@@ -1,0 +1,310 @@
+{
+ "_meta": {
+  "updated": "2026-12-18",
+  "source": "state/winners/2026-12-18.json + docs/winners.md",
+  "rule": "Patterns, never someone's script, title or footage. New scripts set \"pattern\" to one of the channel's pattern keys; check_scripts.py rejects titles/hooks matching avoid."
+ },
+ "facts": {
+  "patterns": {
+   "why_question": "Title = one curiosity question about ONE everyday thing (Why/How/What). Hook = the surprising answer as a concrete claim, first 1.5 s. Lines explain how/why, last line loops back to the object.",
+   "what_if": "Title = 'What If You ...' physical scenario about an everyday thing or the body. Hook = the most extreme consequence. Real science only.",
+   "hidden_story": "Title = what an everyday object secretly is or was made for. Hook = the reveal."
+  },
+  "hooks": [
+   "Answer-first: 'Pipe fitters pour sand into pipes on purpose.'",
+   "Consequence-first: 'You would be cooked in 30 seconds.'",
+   "Object + strange fact in 5-7 words"
+  ],
+  "topics": [
+   "everyday objects",
+   "tools and trades tricks",
+   "food",
+   "the human body",
+   "household tech"
+  ],
+  "length_s": [
+   25,
+   45
+  ],
+  "title_templates": [
+   "Why Do {things} {do odd thing}?",
+   "Why {workers} {do odd thing}",
+   "What If You {did X to Y}?",
+   "How Does {object} {do impressive thing}?",
+   "Do {things} Really {claim}?"
+  ],
+  "ending": "Last line returns to the object in the hook so the loop restarts naturally.",
+  "avoid": [
+   "you didn't know",
+   "sound fake",
+   "facts that",
+   "mind-blowing facts",
+   "random facts"
+  ]
+ },
+ "facts_psych": {
+  "patterns": {
+   "why_people": "Title = 'Why do people/you {relatable behaviour}?' Hook = the counterintuitive reason (study-backed). 40-60 s.",
+   "myth_flip": "Title = 'Does {belief} mean {fear}? Psychology says the opposite.' Hook = the flip.",
+   "study_story": "One famous study told as a story with the twist result first."
+  },
+  "hooks": [
+   "Reason-first: 'Your brain treats a phone buzz like a reward.'",
+   "Flip-first: 'Bad grades don't mean you're dumb.'"
+  ],
+  "topics": [
+   "everyday behaviour",
+   "relationships and comfort",
+   "school and work",
+   "memory",
+   "sleep",
+   "habits"
+  ],
+  "length_s": [
+   35,
+   60
+  ],
+  "title_templates": [
+   "Why Do You {behaviour}?",
+   "Why Do People {behaviour}?",
+   "Does {thing} Mean You're {fear}?",
+   "The {behaviour} Trick Your Brain Plays"
+  ],
+  "ending": "End on the one-line takeaway the viewer can try today.",
+  "avoid": [
+   "dark psychology",
+   "manipulat",
+   "psychology facts you",
+   "shocking psychology"
+  ]
+ },
+ "facts_es": {
+  "patterns": {
+   "why_question": "¿Por qué...? about one concrete thing",
+   "banned_list": "'{Org} PROHIBIÓ estas N cosas...' only with real, verifiable bans",
+   "what_if": "¿Qué pasaría si...?"
+  },
+  "hooks": [
+   "Respuesta primero, 5-8 palabras"
+  ],
+  "topics": [
+   "objetos cotidianos",
+   "aviones y transporte",
+   "deporte",
+   "historia",
+   "cuerpo humano"
+  ],
+  "length_s": [
+   25,
+   50
+  ],
+  "title_templates": [
+   "¿Por qué {cosa} {hecho raro}?",
+   "¿Qué pasaría si {escenario}?",
+   "{Org} prohibió {cosa} por ser peligrosa"
+  ],
+  "avoid": [
+   "datos que no sabías",
+   "parecen falsos"
+  ]
+ },
+ "facts_pt": {
+  "patterns": {
+   "voce_scenario": "Second-person scenario: 'Você {acorda/cai/é engolido}... Dá pra sobreviver?' answered with real science",
+   "why_question": "Por que {coisa} {fato estranho}?"
+  },
+  "hooks": [
+   "Cena em 2a pessoa em 1 frase",
+   "Resposta primeiro"
+  ],
+  "topics": [
+   "sobrevivência e corpo",
+   "objetos do dia a dia",
+   "animais de estimação",
+   "história"
+  ],
+  "length_s": [
+   30,
+   60
+  ],
+  "title_templates": [
+   "Você {situação}. Dá pra sair vivo?",
+   "Por que {coisa} {fato}?",
+   "E se {cenário}?"
+  ],
+  "avoid": [
+   "fatos que parecem falsos",
+   "você não sabia"
+  ]
+ },
+ "facts_fr": {
+  "patterns": {
+   "why_question": "Pourquoi {chose} {fait étrange} ?",
+   "what_if": "Et si {scénario} ?"
+  },
+  "hooks": [
+   "Réponse d'abord, 5-8 mots"
+  ],
+  "topics": [
+   "objets du quotidien",
+   "métiers et astuces",
+   "langues",
+   "corps humain"
+  ],
+  "length_s": [
+   25,
+   45
+  ],
+  "title_templates": [
+   "Pourquoi {chose} {fait} ?",
+   "Et si {scénario} ?"
+  ],
+  "avoid": [
+   "faits incroyables",
+   "tu ne savais pas"
+  ]
+ },
+ "facts_ja": {
+  "patterns": {
+   "naze": "Title = 「{身近なもの}、なぜ{不思議}？」 one everyday thing or pet, answer-first hook",
+   "kinshi": "{X}だけ「禁止」の{Y} type: a surprising rule/restriction, explained"
+  },
+  "hooks": [
+   "答えを先に、短く"
+  ],
+  "topics": [
+   "猫・ペット",
+   "飛行機・鉄道",
+   "日用品",
+   "体"
+  ],
+  "length_s": [
+   25,
+   45
+  ],
+  "title_templates": [
+   "{もの}、なぜ{不思議}？",
+   "{X}だけ{禁止/できない}理由"
+  ],
+  "avoid": [
+   "驚きの雑学5選"
+  ]
+ },
+ "motivation": {
+  "patterns": {
+   "story": "story format: one true episode from the philosopher's life (Cassius Dio, Historia Augusta, Diogenes Laertius, Seneca's letters), lesson at the end. beats quote cards ~10x in this week's data.",
+   "quote": "one public-domain quote explained in plain words",
+   "list": "3 rules from one author"
+  },
+  "hooks": [
+   "Action-first: 'He burned the letters without reading them.'"
+  ],
+  "topics": [
+   "anger",
+   "betrayal",
+   "fear",
+   "discipline",
+   "loss"
+  ],
+  "length_s": [
+   40,
+   60
+  ],
+  "title_templates": [
+   "{Emperor/philosopher} {did surprising thing}. Here's why",
+   "{Author}'s rule for {problem}"
+  ],
+  "avoid": [
+   "NEET",
+   "hustle",
+   "alpha",
+   "she will come back",
+   "no contact"
+  ],
+  "note": "pattern key = format field (story/quote/list). Prefer story: 2 of every 4 scripts."
+ },
+ "motivation_es": {
+  "patterns": {
+   "story": "historia real de un estoico, lección al final",
+   "quote": "una cita de dominio público explicada como 'decía un sabio'",
+   "list": "3 reglas"
+  },
+  "hooks": [
+   "Frase corta tipo 'Un sabio decía...'",
+   "Acción primero"
+  ],
+  "topics": [
+   "calma",
+   "amor propio",
+   "pérdida",
+   "disciplina"
+  ],
+  "length_s": [
+   20,
+   45
+  ],
+  "title_templates": [
+   "Como decía {autor}...",
+   "{Autor} y {problema}"
+  ],
+  "avoid": [
+   "Allah",
+   "oración"
+  ],
+  "note": "pattern key = format field (story/quote/list). Prefer story: 2 of every 4 scripts."
+ },
+ "motivation_pt": {
+  "patterns": {
+   "story": "história real de um estoico",
+   "quote": "frase de domínio público explicada ('Não esqueça disso')",
+   "list": "3 regras"
+  },
+  "hooks": [
+   "'Não esqueça disso:' + frase",
+   "Ação primeiro"
+  ],
+  "topics": [
+   "calma",
+   "disciplina",
+   "perda",
+   "medo"
+  ],
+  "length_s": [
+   20,
+   45
+  ],
+  "title_templates": [
+   "Não esqueça disso: {lição}",
+   "{Autor} sobre {problema}"
+  ],
+  "avoid": [],
+  "note": "pattern key = format field (story/quote/list). Prefer story: 2 of every 4 scripts."
+ },
+ "quiz": {
+  "patterns": {
+   "spot_wrong": "One flag/answer is wrong... only 1% find all 3 (short, 20 s)",
+   "ten_q": "Can you get 10/10? themed 10-question quiz (70-100 s)",
+   "opposites": "Guess the opposite of these 10 words"
+  },
+  "hooks": [
+   "Only 1% find all 3",
+   "Can you get 10/10?"
+  ],
+  "topics": [
+   "flags",
+   "countries",
+   "words",
+   "Bible (big audience, low competition)"
+  ],
+  "length_s": [
+   20,
+   100
+  ],
+  "title_templates": [
+   "Only 1% Can Spot the Wrong {thing}!",
+   "Can You Guess These 10 {things}?",
+   "{Topic} Quiz: Can You Get 10/10?"
+  ],
+  "avoid": []
+ }
+}

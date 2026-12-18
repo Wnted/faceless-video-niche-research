@@ -43,6 +43,9 @@ HOOK_MAX = 16 if CH == "facts_ja" else 40  # on-screen hook_text characters
 # Quotes must use public-domain wording only (Long/Casaubon Marcus, Gummere Seneca letters, Stewart Seneca essays,
 # Long/Carter/Higginson Epictetus). Never Hays, Robin Campbell, Holiday or other modern translations.
 FORMATS = ("quote", "list", "story")
+# Daily winners loop (src/winners.py -> docs/winners.md) writes per-channel patterns; writers follow them.
+_WP = ROOT / "data" / "winning_patterns.json"
+PATTERNS = (json.loads(_WP.read_text(encoding="utf-8")).get(CH, {}) if _WP.exists() else {})
 
 
 def words(s):
@@ -72,6 +75,12 @@ def check(path):
         errs.append(f"format must be one of {FORMATS}")
     if "hook_visual" in s and not str(s["hook_visual"]).strip():
         errs.append("hook_visual is empty (drop it or give a clip search showing the hook)")
+    if s.get("pattern") and PATTERNS.get("patterns") and s["pattern"] not in PATTERNS["patterns"]:
+        errs.append(f"pattern {s['pattern']!r} not in {sorted(PATTERNS['patterns'])}")
+    th = (s.get("title", "") + " | " + s.get("hook", "")).lower()
+    for a in PATTERNS.get("avoid", []):
+        if a.lower() in th:
+            errs.append(f"title/hook uses avoided pattern {a!r} (data/winning_patterns.json)")
     if len(s.get("hook_text", "")) > HOOK_MAX:
         errs.append(f"hook_text over {HOOK_MAX} chars")
     n = words(s)
@@ -90,8 +99,18 @@ def print_hits():
     if h.get("idea_switch"): print("  IDEA SWITCH: 25+ Shorts and no hit, change the idea")
 
 
+def print_patterns():
+    if not PATTERNS: return
+    print(f"winning patterns ({CH}, data/winning_patterns.json; new scripts set \"pattern\"):")
+    for k, v in PATTERNS.get("patterns", {}).items(): print(f"  {k}: {v}")
+    if PATTERNS.get("length_s"): print(f"  length_s: {PATTERNS['length_s']}")
+    if PATTERNS.get("title_templates"): print("  titles: " + " / ".join(PATTERNS["title_templates"]))
+    if PATTERNS.get("avoid"): print("  avoid: " + ", ".join(PATTERNS["avoid"]))
+
+
 def main():
     print_hits()
+    print_patterns()
     files = sorted(QUEUE.glob("*.json"))
     bad = 0
     titles = {}
