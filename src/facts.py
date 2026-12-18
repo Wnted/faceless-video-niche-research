@@ -251,9 +251,11 @@ def looks(seed):
 
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
-          cta=True, lang="en", styles=None, cap_size="big", title_bar="hook_card", labels="off"):
+          cta=True, lang="en", styles=None, cap_size="big", title_bar="hook_card", labels="off",
+          captions=True, whoosh=True):
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts).
     lang="ja": Noto Sans JP captions chunked by characters. Optional "hook_say"/line "say" = TTS reading override.
+    captions=False / whoosh=False: no word captions / no cut whoosh (sleep compilations).
     labels="on": a line's "label" (<= 3 words) shows as a white pill at 0.30 H for that line (portrait only).
     title_bar: "hook_card" (default), "none" (no hook card), "persistent" (hook card, then the title on top until the end).
     cap_size="small" (portrait, non-ja): 58 px sentence-case white captions, 2-4 words per chunk, centred at 0.72 H."""
@@ -278,7 +280,8 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     total = t + tail
     # audio: voice + quiet pad + whoosh on cuts
     mix = R.pad(total + 1, np.random.default_rng(seed)) * 0.7
-    for s in segs[1:]: audio.append((s["start"] - 0.1, R.whoosh(vol=0.08)))
+    if whoosh:
+        for s in segs[1:]: audio.append((s["start"] - 0.1, R.whoosh(vol=0.08)))
     for at, a in audio:
         i = int(max(0, at) * R.SR); e = min(len(mix), i + len(a)); mix[i:e] += a[: e - i]
     wav = Path(tmp) / "a.wav"; R.write_wav(wav, mix[: int(total * R.SR)])
@@ -330,6 +333,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
                 lp = Path(tmp) / f"l{s['n']}_{j}.png"; label_png(str(s["label"]).strip(), lp, sc_)
                 a_ = s["start"] + j * 0.05; b_ = s["start"] + (j + 1) * 0.05 if j < len(steps) - 1 else s["start"] + s["dur"]
                 add_png(lp, X, int(0.30 * H) - 70, a_, b_)
+        if not captions: continue  # sleep compilations: no on-screen words
         if lang == "ja":  # no spaces: rough bunsetsu units, <= 8 characters per caption, timed by kana length
             import ja_g2p
             chunks = ja_g2p.chunks(ja_g2p.units(s["text"])); cw, sep = "JP-Black", ""
