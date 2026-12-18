@@ -72,7 +72,7 @@ class Scene:
     def intro(self, hook):
         im, d = self._im()
         es = self.es
-        center_text(d, [es["intro1"].format(n=self.n), es["intro2"]] if es else [f"{self.n} QUESTION", "TRIVIA QUIZ"], font("Black", 150), W // 2, 170, (255, 255, 255),
+        center_text(d, [es["intro1"].format(n=self.n), es["intro2"]] if es else [f"{self.n} QUESTION", "TRIVIA QUIZ"], font("Black", 112 if es else 150), W // 2, 170, (255, 255, 255),
                     gap=1.05, stroke=8, stroke_fill=(0, 0, 0))
         pill(d, W // 2, 600, hook.upper(), font("Black", 70), self.t[3], self.t[4], 50, 120)
         d.text((W // 2, 740), es["meta"].format(r=len(self.rounds), c=int(CD)) if es else f"{len(self.rounds)} ROUNDS  •  EASY → HARD  •  {int(CD)} SECONDS EACH",
