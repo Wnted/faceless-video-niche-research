@@ -1,0 +1,29 @@
+{
+ "id": "008",
+ "topic": "動物",
+ "title": "カラスは人の顔を何年も覚える",
+ "hook": "カラスは、人の顔を覚えます。",
+ "hook_text": "カラスは顔を覚える",
+ "lines": [
+  {
+   "text": "アメリカのワシントン大学の研究者が、お面をかぶってカラスを捕まえ、足に目印をつけました。",
+   "visual": "crow",
+   "visual2": "crow closeup"
+  },
+  {
+   "text": "その後、同じお面で歩くと、カラスたちは大声で鳴きながら集まってきたんです。",
+   "visual": "crows flying",
+   "visual2": "crows cawing"
+  },
+  {
+   "text": "別のお面をかぶったときは、ほとんど気にしませんでした。",
+   "visual": "mask face",
+   "visual2": "crow on branch"
+  },
+  {
+   "text": "しかも何年たっても反応は続き、捕まったことのないカラスまで騒ぐようになりました。",
+   "visual": "flock of crows",
+   "visual2": "crows in tree"
+  }
+ ]
+}

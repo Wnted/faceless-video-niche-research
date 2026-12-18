@@ -3,13 +3,13 @@ name: smoke-test
 on:
   push:
     branches: [main]
-    paths: [src/facts.py, src/make_video.py, src/render.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/check_scripts.py, "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_psych/queue/**", "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", .github/workflows/smoke-test.yml]
+    paths: [src/facts.py, src/make_video.py, src/render.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/check_scripts.py, src/check_quiz.py, "scripts/facts_psych/queue/**", "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", "scripts/facts_ja/queue/**", src/ja_g2p.py, "scripts/motivation_pt/queue/**", data/questions_es.json, .github/workflows/smoke-test.yml]
   workflow_dispatch:
 jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: {matrix: {channel: [facts, facts_es, facts_pt, facts_fr, facts_hi, facts_psych, motivation, motivation_es, quiz]}}
+    strategy: {matrix: {channel: [facts, facts_es, facts_pt, facts_fr, facts_hi, facts_ja, facts_psych, motivation, motivation_es, motivation_pt, quiz, quiz_es]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +22,14 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
-      - if: matrix.channel != 'quiz'
+      - name: Language extras (requirements-<lang>.txt for facts_<lang>, if any)
+        run: L=${CH#facts_}; if [ "$L" != "$CH" ] && [ -f requirements-$L.txt ]; then pip install -q -r requirements-$L.txt; fi
+        env: {CH: "${{ matrix.channel }}"}
+      - if: matrix.channel == 'quiz'
+        run: python src/check_quiz.py
+      - if: matrix.channel == 'quiz_es'
+        run: python src/questions.py es
+      - if: matrix.channel != 'quiz' && matrix.channel != 'quiz_es'
         run: python src/check_scripts.py --channel ${{ matrix.channel }}
       - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: python src/make_video.py --channel ${{ matrix.channel }} --out out ${{ matrix.channel == 'quiz' && '--format trivia' || '' }}

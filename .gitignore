@@ -3,3 +3,4 @@ out/
 __pycache__/
 *.wav
 client_secret*.json
+_site/
