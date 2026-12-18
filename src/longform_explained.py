@@ -5,7 +5,7 @@ facts.build (Kokoro voice, landscape stock clips, a cut every 3-5 s, chapter tit
 State: state/longform_explained.json (ids already uploaded). Writes out/explained-<id>-<stamp>.mp4/.jpg/.json for upload_youtube.py.
 --test: first 2 chapters only, no state change.  --dry: whole video, no state change (may re-use used scripts).  --id 001: pick one.
 "style": "scene" scripts (second-person "What your brain does when ..." videos, 7-9 min) render with scene.py: one blurred
-still per ~30 s, sentence box with a yellow karaoke word, voice speed 0.9; a chapter that fails falls back to facts.build.
+still per ~30 s, sentence box with a yellow karaoke word, voice speed 0.8; a chapter that fails falls back to facts.build.
 The picker alternates styles: the next unused script of the other style than the last upload, else the first unused one.
 Thumbnail: thumbs.py style picked by the "thumb_style" arm (words_portrait uses the script's thumb_text); the title card below is the fallback.
 """
@@ -65,7 +65,7 @@ def main():
     is_scene = sc.get("style") == "scene"
     chs = sc["chapters"][:2] if a.test else sc["chapters"]
     seed = random.randrange(10**9); rng = random.Random(seed); voice = rng.choice(VOICES)
-    tts = tts_factory(0.9 if is_scene else 1.0)
+    tts = tts_factory(0.8 if is_scene else 1.0)
     out = ROOT / a.out; out.mkdir(exist_ok=True); tmp = Path(tempfile.mkdtemp())
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     parts, chapters, t, clean = [], [], 0.0, None

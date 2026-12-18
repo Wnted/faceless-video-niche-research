@@ -50,6 +50,11 @@
           "visual2": "heavy eyelids"
         },
         {
+          "text": "Your body has a second force pushing you toward sleep at night, your clock, and we will get to it next. When the pressure and the clock line up, sleep comes easily.",
+          "visual": "night sky stars",
+          "visual2": "clock at night"
+        },
+        {
           "text": "By bedtime, that pressure should be strong enough to pull you under in about ten to twenty minutes.",
           "visual": "person lying in bed",
           "visual2": "dim bedroom"
@@ -73,6 +78,11 @@
           "text": "So a coffee at four in the afternoon can still be blocking a part of your sleep pressure right now, while you lie here wondering why you are not tired.",
           "visual": "night clock",
           "visual2": "person awake in bed"
+        },
+        {
+          "text": "Alcohol plays a similar trick. It can make you drowsy at first, but as your body breaks it down later in the night, your sleep often turns lighter and more broken.",
+          "visual": "glass of wine",
+          "visual2": "restless sleep"
         }
       ]
     },
@@ -105,6 +115,11 @@
           "visual2": "moon night sky"
         },
         {
+          "text": "This is also why jet lag feels so strange. Your clock is still running on the old time zone, and it only shifts by about an hour or so each day.",
+          "visual": "airplane window",
+          "visual2": "airport night"
+        },
+        {
           "text": "Now picture the last hour before you got into bed. Where was your face?",
           "visual": "phone screen at night",
           "visual2": "person scrolling phone in bed"
@@ -123,6 +138,11 @@
           "text": "Your eyes told your clock it was still daytime. And your clock believed them.",
           "visual": "bright screen dark room",
           "visual2": "city lights night"
+        },
+        {
+          "text": "And the strongest reset of all is morning daylight. A few minutes outside after waking tells your clock that the day has begun.",
+          "visual": "morning walk sunlight",
+          "visual2": "sunrise park"
         }
       ]
     },
@@ -155,6 +175,11 @@
           "visual2": "pillow"
         },
         {
+          "text": "Scientists who study insomnia call this hyperarousal. Many people who sleep badly run a little faster and more alert, even during the day.",
+          "visual": "busy mind",
+          "visual2": "person stressed desk"
+        },
+        {
           "text": "Some people feel it as a heavy chest. Others just feel strangely awake, as if someone switched the lights back on inside them.",
           "visual": "person awake at night",
           "visual2": "chest breathing"
@@ -168,6 +193,11 @@
           "text": "But sleep is one of the few things that gets harder the more effort you put in. Trying hard is a form of being alert.",
           "visual": "clock hands moving",
           "visual2": "staring at ceiling"
+        },
+        {
+          "text": "And the more nights this happens, the more your brain links your bed with being awake. Just walking into the bedroom can start to switch on the alarm.",
+          "visual": "bedroom door",
+          "visual2": "dark hallway"
         },
         {
           "text": "And if you do lose the night, the next day your brain's alarm center reacts more strongly. In one study, it was about sixty percent more reactive after a night without sleep.",
@@ -198,6 +228,11 @@
           "text": "Almost everyone wakes up briefly between cycles. Most of the time, you fall back asleep so fast that you never remember it.",
           "visual": "night bedroom",
           "visual2": "sleeping peacefully"
+        },
+        {
+          "text": "Your deepest sleep comes mostly in the first half of the night. Later cycles hold more dreaming sleep, which is lighter and easier to wake from.",
+          "visual": "deep sleep",
+          "visual2": "dreaming abstract"
         },
         {
           "text": "The trouble starts when you check the time, do the math on how many hours are left, and start to worry.",
@@ -255,6 +290,11 @@
           "visual2": "bedside table"
         },
         {
+          "text": "Keep your phone out of reach, or at least out of sight. Not only because of the light, but because it is an endless supply of things to think about.",
+          "visual": "phone on nightstand",
+          "visual2": "phone face down"
+        },
+        {
           "text": "If you have been lying awake for what feels like twenty minutes, sleep doctors say get up. Sit somewhere dim and do something calm until you feel sleepy again.",
           "visual": "dim lamp reading",
           "visual2": "armchair at night"
@@ -273,6 +313,11 @@
           "text": "And remember what is happening right now. Your sleep pressure is still building. Your clock still knows it is night. Your body is ready to sleep the moment you stop trying to make it.",
           "visual": "starry night sky",
           "visual2": "person sleeping peacefully"
+        },
+        {
+          "text": "And after a bad night, do not try to win it back with a long nap or a very late morning. If you nap, keep it short and early in the afternoon.",
+          "visual": "afternoon nap",
+          "visual2": "couch nap"
         }
       ]
     }

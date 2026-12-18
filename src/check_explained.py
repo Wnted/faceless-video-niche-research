@@ -2,7 +2,7 @@
 
 Rules: 1,500-2,000 words (hook + all lines), >= 5 chapters, every line has text and visual (visual2 recommended),
 hook 25-60 words, title/topic/id present, id == file name, no duplicate titles, no dashes in spoken text.
-"style": "scene" (second-person body/brain videos, scene.py, 7-9 min at voice 0.9): 1,000-1,400 words, >= 4 chapters,
+"style": "scene" (second-person body/brain videos, scene.py, voice 0.8, ~2.6 words/s): 1,250-1,650 words = 8-10 min (8+ min allows mid-roll ads), >= 4 chapters,
 title = a state the viewer is in ("What Your Brain Does When You Can't Sleep"), hook puts the viewer in that scene
 ("It's 2 am and you're wide awake."), no intro; write to "you"; one calm sentence at a time.
 Facts must come from reputable sources: list them in "sources" (>= 2).
@@ -28,7 +28,7 @@ def check(path):
     if s.get("id") and s["id"] != path.stem: errs.append(f"id {s['id']!r} != file name {path.stem!r}")
     chs = s.get("chapters", [])
     scene = s.get("style") == "scene"
-    lo, hi, min_ch = (1000, 1400, 4) if scene else (1500, 2000, 5)
+    lo, hi, min_ch = (1250, 1650, 4) if scene else (1500, 2000, 5)
     if s.get("style") not in (None, "explained", "scene"): errs.append("style must be explained or scene")
     if len(chs) < min_ch: errs.append(f"{len(chs)} chapters (want >= {min_ch})")
     if s.get("thumb_text") and not 1 <= len(str(s["thumb_text"]).split()) <= 5: errs.append("thumb_text must be 1-5 words (2-4 best)")

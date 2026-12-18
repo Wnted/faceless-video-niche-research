@@ -1,7 +1,7 @@
 """The "scene" long-form chapter renderer (docs/winners.md 2026-12-18 #1: second-person psychology/body videos, 7-9 min).
 
 One blurred still per 20-60 s (a frame of the line's stock clip), the spoken sentence in a rounded dark box, the word
-being spoken in yellow (karaoke, timing estimated from word length), calm voice (tts at speed 0.9), no whoosh, no cuts.
+being spoken in yellow (karaoke, timing estimated from word length), calm voice (tts at speed 0.8, 0.6 s between sentences, ~2.6 words/s), no whoosh, no cuts.
 build(...) returns the chapter duration; output matches facts.build's encode (1920x1080, 30 fps, h264, aac 48 kHz) so
 longform_explained.py can concat scene and normal chapters with -c copy. Any failure -> caller falls back to facts.build.
 """
@@ -15,7 +15,7 @@ import facts, render as R
 W, H = 1920, 1080
 YELLOW, WHITE = (255, 214, 0), (255, 255, 255)
 STILL_S = 30.0   # a new background still after about this many seconds (at a line break)
-GAP = 0.35       # silence between sentences
+GAP = 0.6        # silence between sentences (calm pace: ~2.6 words/s with tts speed 0.8)
 
 
 def sentences(text):
