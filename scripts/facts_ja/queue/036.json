@@ -1,0 +1,30 @@
+{
+ "id": "036",
+ "topic": "飛行機・鉄道",
+ "pattern": "kinshi",
+ "title": "離着陸のときだけ、窓のシェードを開ける理由",
+ "hook": "飛行機は、離陸と着陸のときだけ、窓のシェードを開けるよう言われます。",
+ "hook_text": "離着陸は窓を開ける",
+ "lines": [
+  {
+   "text": "事故が起きやすいのは、離陸と着陸のときで、緊急脱出が必要になる可能性が一番高いからです。",
+   "visual": "airplane takeoff",
+   "visual2": "airplane landing"
+  },
+  {
+   "text": "窓が開いていれば、外で火が出ていないか、脱出口を使えるかを、客室乗務員がすぐ確認できます。",
+   "visual": "flight attendant",
+   "visual2": "airplane window"
+  },
+  {
+   "text": "また、明るさに目を慣らしておくと、暗い機内から急に外に出ても、まぶしくありません。",
+   "visual": "airplane cabin dark",
+   "visual2": "bright sunlight"
+  },
+  {
+   "text": "だから離着陸のときだけは、窓のシェードを上げるのが、ルールなんです。",
+   "visual": "airplane window shade",
+   "visual2": "airplane passenger window"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "032",
+ "topic": "体",
+ "pattern": "naze",
+ "title": "鳥肌、なぜ寒いと立つ？",
+ "hook": "鳥肌は、昔の毛深かった体の名残です。",
+ "hook_text": "鳥肌は毛の名残",
+ "lines": [
+  {
+   "text": "寒いと、皮膚の下の小さな筋肉が縮んで、毛をぐっと立たせます。",
+   "visual": "goosebumps",
+   "visual2": "skin goosebumps"
+  },
+  {
+   "text": "毛が立つと、毛と毛のあいだに空気が閉じこめられて、体の熱が逃げにくくなります。",
+   "visual": "animal fur",
+   "visual2": "fluffy cat"
+  },
+  {
+   "text": "人間は毛が少ないので、あまり意味がありませんが、体は今も同じ反応をします。",
+   "visual": "cold winter",
+   "visual2": "person shivering"
+  },
+  {
+   "text": "怖いときや、感動したときにも、鳥肌が立つのは、同じ仕組みだからです。",
+   "visual": "music concert",
+   "visual2": "emotional face"
+  }
+ ]
+}

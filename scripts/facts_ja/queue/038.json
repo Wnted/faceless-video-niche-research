@@ -1,0 +1,30 @@
+{
+ "id": "038",
+ "topic": "飛行機・鉄道",
+ "pattern": "kinshi",
+ "title": "新幹線の窓だけ、開かない理由",
+ "hook": "新幹線の窓は、開けようとしても開きません。",
+ "hook_text": "新幹線の窓は開かない",
+ "lines": [
+  {
+   "text": "新幹線は時速約300キロで走り、トンネルに入ると、車内の気圧が急に変わります。",
+   "visual": "shinkansen interior",
+   "visual2": "shinkansen window"
+  },
+  {
+   "text": "窓が開くと、空気が一気に出入りして、乗客の耳や体に、大きな負担がかかります。",
+   "visual": "train passenger",
+   "visual2": "passenger ear"
+  },
+  {
+   "text": "そのため、窓は固定されていて、車内は気密にして、気圧の変化をやわらげています。",
+   "visual": "shinkansen",
+   "visual2": "bullet train speed"
+  },
+  {
+   "text": "開かない窓は、速くて静かな旅を守るための、大事な仕組みなんです。",
+   "visual": "train window view",
+   "visual2": "japan countryside train"
+  }
+ ]
+}

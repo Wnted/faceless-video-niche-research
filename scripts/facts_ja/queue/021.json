@@ -1,0 +1,30 @@
+{
+ "id": "021",
+ "topic": "動物",
+ "pattern": "naze",
+ "title": "猫のひげ、なぜあんなに長い？",
+ "hook": "猫のひげの長さは、体の幅とほぼ同じです。",
+ "hook_text": "ひげは体の幅と同じ",
+ "lines": [
+  {
+   "text": "ひげの先は、通ろうとする隙間に触れるだけで、体が入るかを測る定規になります。",
+   "visual": "cat whiskers",
+   "visual2": "cat face closeup"
+  },
+  {
+   "text": "根元には神経がびっしり集まっていて、空気の小さな流れまで感じ取れます。",
+   "visual": "cat nose",
+   "visual2": "cat whiskers macro"
+  },
+  {
+   "text": "暗い場所でも、ひげのおかげで壁や家具にぶつかりません。",
+   "visual": "cat dark room",
+   "visual2": "cat walking night"
+  },
+  {
+   "text": "だから猫のひげを切ると、距離感がわからなくなって困ってしまいます。",
+   "visual": "cat confused",
+   "visual2": "cat sitting"
+  }
+ ]
+}

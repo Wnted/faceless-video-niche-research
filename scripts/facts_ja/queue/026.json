@@ -1,0 +1,30 @@
+{
+ "id": "026",
+ "topic": "飛行機・鉄道",
+ "pattern": "naze",
+ "title": "新幹線の先頭、なぜあんなに長い？",
+ "hook": "新幹線の先頭が長いのは、かっこよさのためだけではありません。",
+ "hook_text": "先頭が長い理由",
+ "lines": [
+  {
+   "text": "新幹線がトンネルに高速で入ると、中の空気が押されて、出口でドンという音が出ます。",
+   "visual": "shinkansen train",
+   "visual2": "shinkansen tunnel"
+  },
+  {
+   "text": "この音は微気圧波と呼ばれ、近くの家の窓をゆらすこともあります。",
+   "visual": "tunnel exit",
+   "visual2": "train tunnel"
+  },
+  {
+   "text": "先頭を細く長くすると、空気を少しずつ押しのけるので、音をずっと小さくできます。",
+   "visual": "shinkansen nose",
+   "visual2": "bullet train closeup"
+  },
+  {
+   "text": "だから新型の車両ほど、先頭がどんどん長くなっているんです。",
+   "visual": "bullet train",
+   "visual2": "high speed train"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "028",
+ "topic": "日用品",
+ "pattern": "naze",
+ "title": "ペットボトルの底、なぜ花びらの形？",
+ "hook": "炭酸飲料のペットボトルの底は、花びらのような形です。",
+ "hook_text": "底が花びら型の理由",
+ "lines": [
+  {
+   "text": "炭酸のボトルは、中から強い力で押されていて、平らな底だと丸くふくらんで立てなくなります。",
+   "visual": "plastic bottle",
+   "visual2": "soda bottle"
+  },
+  {
+   "text": "底を五つの足に分けると、力が均等に分かれて、ふくらまずに立ちます。",
+   "visual": "bottle bottom",
+   "visual2": "bottle factory"
+  },
+  {
+   "text": "一方、お茶やお水のボトルは、中の圧力が弱いので、底が平らに近い形でも大丈夫です。",
+   "visual": "water bottle",
+   "visual2": "tea bottle"
+  },
+  {
+   "text": "手に持つボトルの形には、ちゃんと理由があるんです。",
+   "visual": "bottle in hand",
+   "visual2": "bottle shelf"
+  }
+ ]
+}

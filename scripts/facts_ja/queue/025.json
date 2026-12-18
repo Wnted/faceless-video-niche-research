@@ -1,0 +1,30 @@
+{
+ "id": "025",
+ "topic": "飛行機・鉄道",
+ "pattern": "naze",
+ "title": "機内食、なぜ味が薄く感じる？",
+ "hook": "飛行機の中では、味を感じる力が落ちます。",
+ "hook_text": "機内では味が鈍る",
+ "lines": [
+  {
+   "text": "上空では気圧が低く、空気がとても乾燥していて、鼻も舌も働きが鈍くなります。",
+   "visual": "airplane meal",
+   "visual2": "airplane food tray"
+  },
+  {
+   "text": "研究では、塩味や甘味を感じる力が、地上より約3割も下がると報告されています。",
+   "visual": "airplane interior",
+   "visual2": "salt shaker"
+  },
+  {
+   "text": "そこで航空会社は、機内食をわざと濃いめの味付けにしています。",
+   "visual": "chef cooking",
+   "visual2": "kitchen cooking"
+  },
+  {
+   "text": "機内でトマトジュースを頼む人が多いのも、うま味は鈍りにくいからと言われています。",
+   "visual": "tomato juice",
+   "visual2": "airplane passenger"
+  }
+ ]
+}
