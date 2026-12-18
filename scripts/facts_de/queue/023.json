@@ -1,0 +1,30 @@
+{
+ "id": "023",
+ "topic": "essen",
+ "pattern": "why_question",
+ "title": "Warum musst du beim Zwiebelschneiden weinen?",
+ "hook": "Die Zwiebel setzt beim Schneiden ein Reizgas frei.",
+ "hook_text": "ZWIEBELN LASSEN DICH WEINEN",
+ "lines": [
+  {
+   "text": "In der Zwiebel liegen zwei Stoffe getrennt voneinander. Das Messer zerstört die Zellen, und sie vermischen sich.",
+   "visual": "cutting onion",
+   "visual2": "onion slices"
+  },
+  {
+   "text": "Ein Enzym baut daraus ein Gas, das in der Luft zu deinen Augen schwebt und dort reizt.",
+   "visual": "eye closeup",
+   "visual2": "onion"
+  },
+  {
+   "text": "Deine Augen reagieren mit Tränen, um das Gas wieder auszuspülen.",
+   "visual": "tears",
+   "visual2": "crying eye"
+  },
+  {
+   "text": "Ein scharfes Messer und eine gekühlte Zwiebel helfen, weil dann weniger Zellen zerdrückt werden und das Gas langsamer entsteht.",
+   "visual": "sharp knife",
+   "visual2": "chopping onion kitchen"
+  }
+ ]
+}

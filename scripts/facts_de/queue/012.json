@@ -1,0 +1,30 @@
+{
+ "id": "012",
+ "topic": "natur",
+ "pattern": "why_question",
+ "title": "Warum riecht es nach Regen?",
+ "hook": "Den Regengeruch machen Bakterien im Boden.",
+ "hook_text": "WARUM ROCHT REGEN SO?",
+ "lines": [
+  {
+   "text": "Der Geruch heißt Petrichor. Das Wort haben zwei australische Forscher 1964 erfunden.",
+   "visual": "rain on soil",
+   "visual2": "rain drops"
+  },
+  {
+   "text": "Dahinter steckt unter anderem Geosmin, ein Stoff, den Bodenbakterien abgeben.",
+   "visual": "soil closeup",
+   "visual2": "bacteria"
+  },
+  {
+   "text": "Der Regen schleudert winzige Tröpfchen mit diesem Stoff in die Luft, und der Wind trägt sie zu dir.",
+   "visual": "rain slow motion",
+   "visual2": "raindrop splash"
+  },
+  {
+   "text": "Und deine Nase ist dafür extrem empfindlich, sie riecht Geosmin schon in winzigen Mengen.",
+   "visual": "nose smelling",
+   "visual2": "after rain"
+  }
+ ]
+}

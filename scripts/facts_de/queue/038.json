@@ -1,0 +1,30 @@
+{
+ "id": "038",
+ "topic": "alltag",
+ "pattern": "hidden_story",
+ "title": "Wozu hat jede Kugelschreiberkappe ein Loch?",
+ "hook": "Das Loch in der Kappe soll Menschen vor dem Ersticken schützen.",
+ "hook_text": "LOCH IN DER KAPPE: SICHERHEIT",
+ "lines": [
+  {
+   "text": "Kinder stecken Dinge gern in den Mund und verschlucken sie, und eine Kappe kann die Luftröhre verschließen.",
+   "visual": "pen cap",
+   "visual2": "ballpoint pen"
+  },
+  {
+   "text": "Deshalb gibt es das Loch, durch das auch bei einer verschluckten Kappe noch Luft strömen kann.",
+   "visual": "pen cap closeup",
+   "visual2": "pen"
+  },
+  {
+   "text": "Dafür gibt es sogar eine internationale Norm, die einen Mindestluftstrom vorschreibt.",
+   "visual": "document",
+   "visual2": "standard"
+  },
+  {
+   "text": "Also hat auch die Kappe, auf der du beim Nachdenken kaust, dieses winzige Loch.",
+   "visual": "chewing pen",
+   "visual2": "pen cap"
+  }
+ ]
+}

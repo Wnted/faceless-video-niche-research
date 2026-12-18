@@ -1,0 +1,30 @@
+{
+ "id": "002",
+ "topic": "technik",
+ "pattern": "why_question",
+ "title": "Warum liegen Gleise auf Schotter?",
+ "hook": "Der Schotter hält den Zug fest, nicht die Schienen.",
+ "hook_text": "WARUM LIEGEN GLEISE AUF STEINEN?",
+ "lines": [
+  {
+   "text": "Ein Zug wiegt viele hundert Tonnen. Die kantigen Steine verteilen dieses Gewicht auf den Boden darunter.",
+   "visual": "train tracks",
+   "visual2": "gravel railway"
+  },
+  {
+   "text": "Weil die Steine ineinander verhaken, verrutschen die Schwellen nicht, wenn der Zug bremst oder in die Kurve fährt.",
+   "visual": "railway sleepers",
+   "visual2": "train curve"
+  },
+  {
+   "text": "Dazu läuft Regenwasser zwischen den Steinen ab, und Unkraut hat es schwer, dort zu wachsen.",
+   "visual": "rain on tracks",
+   "visual2": "weeds railway"
+  },
+  {
+   "text": "Es sieht nach einfachem Kies aus, aber ohne diese Steine würden die Gleise nach kurzer Zeit schief liegen.",
+   "visual": "railway track closeup",
+   "visual2": "train passing"
+  }
+ ]
+}

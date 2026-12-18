@@ -1,0 +1,30 @@
+{
+ "id": "001",
+ "topic": "körper",
+ "pattern": "why_question",
+ "title": "Warum werden deine Finger in der Badewanne schrumpelig?",
+ "hook": "Das ist keine aufgeweichte Haut, sondern deine Nerven.",
+ "hook_text": "SCHRUMPELFINGER: DIE NERVEN",
+ "lines": [
+  {
+   "text": "Im Wasser verengen sich die Blutgefäße in den Fingerspitzen. Dadurch zieht sich die Haut zusammen und wirft Falten.",
+   "visual": "wrinkled fingers",
+   "visual2": "hands in bathtub"
+  },
+  {
+   "text": "Wer einen geschädigten Nerv im Finger hat, bekommt keine Falten. Das Gehirn steuert das also aktiv.",
+   "visual": "nerve hand",
+   "visual2": "finger closeup"
+  },
+  {
+   "text": "Forscher vermuten, dass die Rillen wie Profil bei Reifen wirken und nasse Gegenstände besser greifen.",
+   "visual": "tire tread",
+   "visual2": "holding wet object"
+  },
+  {
+   "text": "Das passiert nach ein paar Minuten im Wasser, und die Falten sind wieder weg, sobald du aus der Wanne kommst.",
+   "visual": "bath water",
+   "visual2": "drying hands"
+  }
+ ]
+}

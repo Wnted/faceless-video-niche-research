@@ -1,0 +1,30 @@
+{
+ "id": "035",
+ "topic": "essen",
+ "pattern": "why_question",
+ "title": "Warum riecht dein Urin nach Spargel?",
+ "hook": "Nach Spargel riecht dein Urin schon nach etwa 15 Minuten.",
+ "hook_text": "SPARGEL IM URIN",
+ "lines": [
+  {
+   "text": "Spargel enthält Asparagusinsäure, die dein Körper in schwefelhaltige Stoffe zerlegt.",
+   "visual": "asparagus",
+   "visual2": "white asparagus"
+  },
+  {
+   "text": "Diese Stoffe sind flüchtig und riechen deshalb stark, sobald sie in den Urin gelangen.",
+   "visual": "kitchen",
+   "visual2": "chemistry"
+  },
+  {
+   "text": "Und nicht jeder riecht es. Manche Menschen können den Geruch wegen ihrer Gene gar nicht wahrnehmen.",
+   "visual": "nose",
+   "visual2": "dna"
+  },
+  {
+   "text": "Es ist harmlos, und wer weißen Spargel liebt, kann in der Saison ruhig weiteressen.",
+   "visual": "asparagus plate",
+   "visual2": "asparagus dinner"
+  }
+ ]
+}

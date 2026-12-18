@@ -1,0 +1,30 @@
+{
+ "id": "007",
+ "topic": "technik",
+ "pattern": "why_question",
+ "title": "Warum sind Flugzeugfenster rund?",
+ "hook": "Eckige Fenster haben Flugzeuge früher abstürzen lassen.",
+ "hook_text": "RUNDE FENSTER RETTEN LEBEN",
+ "lines": [
+  {
+   "text": "Im Flug ist der Druck in der Kabine höher als draußen. Der Rumpf wird dadurch wie ein Ballon leicht aufgeblasen.",
+   "visual": "airplane cabin",
+   "visual2": "airplane window"
+  },
+  {
+   "text": "An Ecken sammelt sich die Spannung in einem winzigen Punkt, und dort entstehen Risse im Metall.",
+   "visual": "metal crack",
+   "visual2": "airplane fuselage"
+  },
+  {
+   "text": "Bei den ersten Düsenpassagierflugzeugen, den Comet, führte das 1954 zu mehreren Abstürzen.",
+   "visual": "vintage airplane",
+   "visual2": "airliner takeoff"
+  },
+  {
+   "text": "Seitdem haben Flugzeugfenster abgerundete Ränder, weil eine runde Form die Kraft gleichmäßig verteilt.",
+   "visual": "round window",
+   "visual2": "airplane wing view"
+  }
+ ]
+}

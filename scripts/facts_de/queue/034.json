@@ -1,0 +1,30 @@
+{
+ "id": "034",
+ "topic": "physik",
+ "pattern": "why_question",
+ "title": "Warum zeigt der Kompass nach Norden?",
+ "hook": "Die Erde ist ein riesiger Magnet.",
+ "hook_text": "DEIN KOMPASS FOLGT DER ERDE",
+ "lines": [
+  {
+   "text": "Tief im Inneren fließt flüssiges Eisen im Erdkern und erzeugt ein Magnetfeld, das bis ins Weltall reicht.",
+   "visual": "earth core",
+   "visual2": "magnetic field"
+  },
+  {
+   "text": "Die Kompassnadel ist selbst ein kleiner Magnet und richtet sich an diesem Feld aus.",
+   "visual": "compass",
+   "visual2": "compass needle"
+  },
+  {
+   "text": "Allerdings wandert der magnetische Nordpol, und zwar mehrere Dutzend Kilometer pro Jahr.",
+   "visual": "arctic",
+   "visual2": "north pole"
+  },
+  {
+   "text": "Deshalb müssen Karten und Navigationsgeräte ihre Daten regelmäßig anpassen.",
+   "visual": "map",
+   "visual2": "hiking compass"
+  }
+ ]
+}

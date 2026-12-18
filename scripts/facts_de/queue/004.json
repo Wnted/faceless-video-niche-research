@@ -1,0 +1,30 @@
+{
+ "id": "004",
+ "topic": "physik",
+ "pattern": "what_if",
+ "title": "Was wäre, wenn du ein Loch durch die ganze Erde gräbst?",
+ "hook": "Du würdest etwa 40 Minuten lang fallen.",
+ "hook_text": "EIN LOCH DURCH DIE ERDE",
+ "lines": [
+  {
+   "text": "Stell dir einen Tunnel von Pol zu Pol vor, ohne Luft darin. Du springst hinein und fällst immer schneller.",
+   "visual": "earth globe",
+   "visual2": "deep hole"
+  },
+  {
+   "text": "In der Mitte der Erde bist du am schnellsten, mit mehreren Kilometern pro Sekunde. Dort zieht dich die Schwerkraft von allen Seiten gleich.",
+   "visual": "earth core animation",
+   "visual2": "falling"
+  },
+  {
+   "text": "Danach wirst du auf der anderen Seite langsamer und bleibst genau an der Oberfläche kurz stehen.",
+   "visual": "earth cross section",
+   "visual2": "slow motion"
+  },
+  {
+   "text": "Wenn du dich dann nicht festhältst, fällst du wieder zurück, und das Ganze beginnt von vorn.",
+   "visual": "pendulum",
+   "visual2": "earth rotation"
+  }
+ ]
+}

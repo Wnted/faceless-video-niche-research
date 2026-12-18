@@ -1,0 +1,30 @@
+{
+ "id": "026",
+ "topic": "technik",
+ "pattern": "why_question",
+ "title": "Warum wird das Essen in der Mikrowelle nicht überall heiß?",
+ "hook": "Eine Mikrowelle erhitzt nur ganz bestimmte Stellen.",
+ "hook_text": "WARUM KALTE STELLEN?",
+ "lines": [
+  {
+   "text": "Die Wellen in der Mikrowelle schwingen mit 2,45 Gigahertz und bringen Wassermoleküle zum Zittern. Das erzeugt Wärme.",
+   "visual": "microwave oven",
+   "visual2": "food microwave"
+  },
+  {
+   "text": "In der Kammer bilden die Wellen ein Muster mit heißen und kalten Stellen, wie bei einer stehenden Welle.",
+   "visual": "wave animation",
+   "visual2": "microwave inside"
+  },
+  {
+   "text": "Außerdem dringen sie nur ein paar Zentimeter tief ein, den Rest erwärmt die Hitze von außen.",
+   "visual": "food heating",
+   "visual2": "lasagna"
+  },
+  {
+   "text": "Deshalb gibt es den Drehteller, und deshalb solltest du das Essen zwischendurch umrühren.",
+   "visual": "rotating plate",
+   "visual2": "stirring food"
+  }
+ ]
+}

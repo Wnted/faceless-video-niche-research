@@ -1,0 +1,30 @@
+{
+ "id": "042",
+ "topic": "weltall",
+ "pattern": "what_if",
+ "title": "Was wäre, wenn die Sonne plötzlich verschwindet?",
+ "hook": "Du würdest es acht Minuten lang nicht merken.",
+ "hook_text": "DIE SONNE IST WEG",
+ "lines": [
+  {
+   "text": "Das Licht der Sonne braucht rund acht Minuten und 20 Sekunden bis zur Erde.",
+   "visual": "sun",
+   "visual2": "sunlight"
+  },
+  {
+   "text": "Auch die Schwerkraft breitet sich nicht schneller aus, die Erde würde also noch acht Minuten ihre Bahn halten.",
+   "visual": "earth orbit",
+   "visual2": "gravity"
+  },
+  {
+   "text": "Dann wird es dunkel, und die Erde fliegt geradeaus ins All, statt weiter um die Sonne zu kreisen.",
+   "visual": "dark sky",
+   "visual2": "earth space"
+  },
+  {
+   "text": "Nach etwa einer Woche wäre es überall unter null Grad, und bald gäbe es kaum noch Leben an der Oberfläche.",
+   "visual": "frozen landscape",
+   "visual2": "night sky stars"
+  }
+ ]
+}

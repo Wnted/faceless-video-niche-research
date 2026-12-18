@@ -1,0 +1,30 @@
+{
+ "id": "041",
+ "topic": "körper",
+ "pattern": "what_if",
+ "title": "Was passiert, wenn du die Luft so lange anhältst, bis es nicht mehr geht?",
+ "hook": "Dein Körper zwingt dich zum Atmen, bevor du erstickst.",
+ "hook_text": "LUFT ANHALTEN BIS ZUM LIMIT",
+ "lines": [
+  {
+   "text": "Der Drang zum Atmen kommt nicht vom fehlenden Sauerstoff, sondern vom steigenden Kohlendioxid im Blut.",
+   "visual": "swimmer underwater",
+   "visual2": "holding breath"
+  },
+  {
+   "text": "Nach etwa ein bis zwei Minuten wird der Drang unerträglich, und dein Zwerchfell zuckt.",
+   "visual": "stopwatch",
+   "visual2": "man holding breath"
+  },
+  {
+   "text": "Wenn du es trotzdem aushältst, kannst du bewusstlos werden, dann fängt dein Körper meist von allein wieder an zu atmen.",
+   "visual": "diver",
+   "visual2": "pool underwater"
+  },
+  {
+   "text": "Der Weltrekord liegt über 24 Minuten, aber nur mit reinem Sauerstoff vorab und jahrelangem Training.",
+   "visual": "freediver",
+   "visual2": "underwater pool"
+  }
+ ]
+}

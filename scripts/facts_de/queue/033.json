@@ -1,0 +1,30 @@
+{
+ "id": "033",
+ "topic": "alltag",
+ "pattern": "why_question",
+ "title": "Warum sprudelt Cola mit Mentos?",
+ "hook": "Mentos erzeugt in Cola einen Springbrunnen, aber nicht durch Chemie.",
+ "hook_text": "COLA UND MENTOS",
+ "lines": [
+  {
+   "text": "In der Cola ist Kohlendioxid gelöst, das eigentlich raus will, aber keinen Startpunkt findet.",
+   "visual": "cola bottle",
+   "visual2": "bubbles"
+  },
+  {
+   "text": "Die Oberfläche von Mentos ist von winzigen Löchern übersät. Dort bilden sich sofort unzählige Gasblasen.",
+   "visual": "mentos candy",
+   "visual2": "candy closeup"
+  },
+  {
+   "text": "Dazu sinken die Bonbons und reißen das Gas nach unten, bis alles nach oben gedrückt wird.",
+   "visual": "cola fountain",
+   "visual2": "geyser"
+  },
+  {
+   "text": "Es ist eine rein körperliche Reaktion, und kein Stoff in der Cola ist gefährlich.",
+   "visual": "cola bottle",
+   "visual2": "cola splash"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "016",
+ "topic": "natur",
+ "pattern": "why_question",
+ "title": "Warum sind Bananen krumm?",
+ "hook": "Bananen wachsen erst nach unten und biegen sich dann nach oben.",
+ "hook_text": "BANANEN SUCHEN DAS LICHT",
+ "lines": [
+  {
+   "text": "Eine junge Banane hängt zuerst gerade nach unten am Strauch, wie eine Gurke.",
+   "visual": "banana plant",
+   "visual2": "banana tree"
+  },
+  {
+   "text": "Dann beginnt sie, sich zum Licht zu strecken. Fachleute nennen das negativen Geotropismus.",
+   "visual": "banana growing",
+   "visual2": "sunlight leaves"
+  },
+  {
+   "text": "Dadurch krümmt sich die Frucht nach oben, und so entsteht die typische Bananenform.",
+   "visual": "banana bunch",
+   "visual2": "banana hands"
+  },
+  {
+   "text": "Deshalb hängen Bananen im Laden in Büscheln, bei denen die Spitzen alle nach oben zeigen.",
+   "visual": "banana",
+   "visual2": "banana plantation"
+  }
+ ]
+}

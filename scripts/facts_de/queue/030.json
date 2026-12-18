@@ -1,0 +1,30 @@
+{
+ "id": "030",
+ "topic": "technik",
+ "pattern": "why_question",
+ "title": "Warum sind Autoreifen schwarz?",
+ "hook": "Reifen sind nur schwarz, weil sie mit Ruß verstärkt werden.",
+ "hook_text": "REIFEN: SCHWARZ DURCH RUSS",
+ "lines": [
+  {
+   "text": "Reiner Gummi ist hell und weich. Er würde schnell abgenutzt werden.",
+   "visual": "tire",
+   "visual2": "car tire closeup"
+  },
+  {
+   "text": "Deshalb mischen Hersteller Ruß hinein, feine Kohlenstoffpartikel, die den Gummi viel haltbarer machen.",
+   "visual": "carbon black",
+   "visual2": "rubber"
+  },
+  {
+   "text": "Der Ruß schützt außerdem vor UV-Licht, das Gummi sonst spröde macht.",
+   "visual": "sun tire",
+   "visual2": "road tire"
+  },
+  {
+   "text": "Ein Reifen hält damit viele zehntausend Kilometer, und das verdankt er dem schwarzen Pulver.",
+   "visual": "highway",
+   "visual2": "car driving"
+  }
+ ]
+}

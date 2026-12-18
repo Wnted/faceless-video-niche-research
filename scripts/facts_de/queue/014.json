@@ -1,0 +1,30 @@
+{
+ "id": "014",
+ "topic": "körper",
+ "pattern": "why_question",
+ "title": "Warum bekommen wir Gänsehaut?",
+ "hook": "Gänsehaut ist ein Überbleibsel aus der Zeit mit Fell.",
+ "hook_text": "GÄNSEHAUT: RESTE VOM FELL",
+ "lines": [
+  {
+   "text": "An jedem Haar sitzt ein winziger Muskel. Bei Kälte oder Schreck zieht er sich zusammen und stellt das Haar auf.",
+   "visual": "goosebumps arm",
+   "visual2": "skin closeup"
+  },
+  {
+   "text": "Bei unseren Vorfahren mit dichtem Fell hielt das mehr Luft fest und wärmte besser.",
+   "visual": "monkey fur",
+   "visual2": "fur closeup"
+  },
+  {
+   "text": "Bei Gefahr ließ es sie zusätzlich größer wirken, so wie bei einer Katze, die buckelt.",
+   "visual": "cat fur bristled",
+   "visual2": "angry cat"
+  },
+  {
+   "text": "Bei dir bringt es nichts mehr, weil dir das Fell fehlt, und deshalb bleibt nur noch die Gänsehaut.",
+   "visual": "goosebumps",
+   "visual2": "cold winter"
+  }
+ ]
+}

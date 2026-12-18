@@ -1,0 +1,75 @@
+name: produce-facts-de
+on:
+  schedule: [{cron: "17 11 * * *"}, {cron: "23 17 * * *"}]   # ~12:17 + 18:23 Berlin in winter (13:17 + 19:23 summer): lunch break + evening
+  workflow_dispatch:
+    inputs:
+      privacy: {description: 'YouTube privacy for this run', default: '', type: string}
+permissions: {contents: write}
+concurrency: {group: state-produce-facts-de}
+env:
+  CHANNEL: facts_de
+  TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+jobs:
+  gate:   # only run once Pexels + this channel's YouTube login exist (saves scripts and Actions minutes)
+    runs-on: ubuntu-latest
+    outputs: {go: "${{ steps.g.outputs.go }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: state}
+      - id: g
+        env: {P: "${{ secrets.PEXELS_API_KEY || secrets.PIXABAY_API_KEY }}", T: "${{ secrets.YT_REFRESH_TOKEN_FACTS_DE }}"}
+        run: |
+          if [ -n "$P" ] && { [ -f state/yt_facts_de.enc ] || [ -n "$T" ]; }; then echo go=true >> $GITHUB_OUTPUT
+          else echo "Not set up yet (needs PEXELS_API_KEY or PIXABAY_API_KEY + youtube-auth for facts_de) - skipping"; echo go=false >> $GITHUB_OUTPUT; fi
+  make:
+    needs: gate
+    if: needs.gate.outputs.go == 'true' && vars.PAUSED != 'true' && vars.PAUSED_FACTS_DE != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache@v4
+        with: {path: models, key: kokoro-v1.0-int8}
+      - run: |
+          mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
+          [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with: {path: models/piper, key: piper-de_DE-thorsten-high}
+      - run: python src/piper_tts.py --download de_DE-thorsten-high
+      - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
+        run: python src/make_video.py --channel facts_de --out out
+      - name: Upload to YouTube   # _DE secrets if set (own quota), else _ES, else the 2nd Google project (_FACTS)
+        env:
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_FACTS_DE }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_DE || secrets.YT_CLIENT_ID_ES || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_DE || secrets.YT_CLIENT_SECRET_ES || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
+          AFFILIATE_LINE: ${{ vars.AFFILIATE_FACTS_DE }}
+          YT_LANG: de
+          YT_CATEGORY: '27'
+          YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
+        run: python src/upload_youtube.py out/*.json
+      - name: Send to TikTok inbox (tap Post in the app)
+        if: env.TIKTOK_CLIENT_KEY != '' && hashFiles('state/tiktok_facts_de.enc') != ''
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
+        run: python src/tiktok.py post out/*.json facts_de
+      - name: Publish release (download on phone -> post to TikTok)
+        continue-on-error: true   # a failed release must never skip Save state (would re-upload the same script)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          META=$(ls out/*.json); TAG=$(basename "$META" .json)
+          jq -r .tiktok_caption "$META" > out/tiktok_caption.txt
+          gh release create "$TAG" out/*.mp4 out/tiktok_caption.txt --title "$(jq -r .title "$META")" --notes-file out/tiktok_caption.txt
+          gh release list --limit 200 --json tagName -q '.[40:][].tagName' | xargs -r -n1 gh release delete -y --cleanup-tag
+      - name: Save state
+        run: |
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add state scripts; git commit -qm "facts_de: new video" || exit 0
+          bash scripts/push_state.sh

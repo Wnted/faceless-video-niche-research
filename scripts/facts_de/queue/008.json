@@ -1,0 +1,30 @@
+{
+ "id": "008",
+ "topic": "technik",
+ "pattern": "hidden_story",
+ "title": "Wozu ist das kleine Loch im Flugzeugfenster?",
+ "hook": "Das Loch im Fenster ist eine eingebaute Sicherung.",
+ "hook_text": "DAS WINZIGE LOCH IM FENSTER",
+ "lines": [
+  {
+   "text": "Ein Flugzeugfenster besteht aus mehreren Scheiben. Das Loch sitzt in der mittleren Scheibe.",
+   "visual": "airplane window",
+   "visual2": "window closeup"
+  },
+  {
+   "text": "Es gleicht den Druck zwischen Kabine und Außenscheibe aus, damit die innere Scheibe den Druck trägt und die äußere nicht belastet wird.",
+   "visual": "airplane cabin",
+   "visual2": "sky clouds window"
+  },
+  {
+   "text": "Außerdem sorgt es dafür, dass Feuchtigkeit entweicht und das Fenster nicht dauernd beschlägt.",
+   "visual": "foggy window",
+   "visual2": "condensation"
+  },
+  {
+   "text": "Und falls eine Scheibe doch einmal bricht, hält die nächste den Druck, das Loch macht dann nichts aus.",
+   "visual": "airplane view",
+   "visual2": "passenger window"
+  }
+ ]
+}

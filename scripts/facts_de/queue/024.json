@@ -1,0 +1,30 @@
+{
+ "id": "024",
+ "topic": "körper",
+ "pattern": "why_question",
+ "title": "Warum bekommst du Muskelkater?",
+ "hook": "Schuld ist nicht die Milchsäure, wie es alle behaupten.",
+ "hook_text": "MUSKELKATER: DER MYTHOS",
+ "lines": [
+  {
+   "text": "Die Milchsäure aus dem Training ist spätestens nach einer Stunde wieder abgebaut, lange vor dem Kater.",
+   "visual": "gym workout",
+   "visual2": "lifting weights"
+  },
+  {
+   "text": "Der Muskelkater entsteht erst Stunden später, und zwar durch winzige Verletzungen in den Muskelfasern.",
+   "visual": "muscle fibers",
+   "visual2": "sore legs"
+  },
+  {
+   "text": "Vor allem passiert das bei Bewegungen, bei denen der Muskel bremst, wie beim Runtergehen einer Treppe.",
+   "visual": "downhill running",
+   "visual2": "stairs"
+  },
+  {
+   "text": "Der Körper repariert die Fasern und baut sie stärker wieder auf, und genau so wächst dein Muskel.",
+   "visual": "bicep",
+   "visual2": "athlete stretching"
+  }
+ ]
+}

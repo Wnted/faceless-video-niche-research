@@ -1,0 +1,30 @@
+{
+ "id": "031",
+ "topic": "weltall",
+ "pattern": "what_if",
+ "title": "Was passiert, wenn du ohne Raumanzug im Weltall bist?",
+ "hook": "Du explodierst nicht, du wirst nur bewusstlos.",
+ "hook_text": "OHNE RAUMANZUG INS WELTALL",
+ "lines": [
+  {
+   "text": "Im Vakuum fehlt der Druck, aber deine Haut ist fest genug, um dich zusammenzuhalten.",
+   "visual": "astronaut space",
+   "visual2": "space"
+  },
+  {
+   "text": "Der Sauerstoff in deinem Blut reicht für etwa 10 bis 15 Sekunden, dann wirst du bewusstlos.",
+   "visual": "stopwatch",
+   "visual2": "man gasping"
+  },
+  {
+   "text": "Ein Techniker der NASA verlor 1965 bei einem Druckverlust nach etwa 14 Sekunden das Bewusstsein und überlebte.",
+   "visual": "vacuum chamber",
+   "visual2": "nasa lab"
+  },
+  {
+   "text": "Dein Körper schwillt an, aber platzt nicht. Mit schneller Rettung kann man etwa eine Minute überleben.",
+   "visual": "astronaut rescue",
+   "visual2": "space station"
+  }
+ ]
+}

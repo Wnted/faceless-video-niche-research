@@ -1,0 +1,30 @@
+{
+ "id": "022",
+ "topic": "physik",
+ "pattern": "why_question",
+ "title": "Warum schwimmt Eis oben im Wasser?",
+ "hook": "Eis ist leichter als Wasser, und das ist ungewöhnlich.",
+ "hook_text": "EIS SCHWIMMT OBEN",
+ "lines": [
+  {
+   "text": "Bei fast allen Stoffen ist die feste Form dichter als die flüssige. Bei Wasser ist es andersherum.",
+   "visual": "ice cubes in water",
+   "visual2": "ice floating"
+  },
+  {
+   "text": "Beim Gefrieren ordnen sich die Wassermoleküle zu einem offenen Gitter, und Eis dehnt sich um etwa neun Prozent aus.",
+   "visual": "ice crystals",
+   "visual2": "frozen water"
+  },
+  {
+   "text": "Dadurch frieren Seen von oben zu, und unter der Eisschicht bleibt flüssiges Wasser, in dem Fische überwintern.",
+   "visual": "frozen lake",
+   "visual2": "fish under ice"
+  },
+  {
+   "text": "Das ist auch der Grund, warum eine volle Flasche im Gefrierfach platzen kann.",
+   "visual": "bottle freezer",
+   "visual2": "ice cube"
+  }
+ ]
+}

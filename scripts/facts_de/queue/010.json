@@ -1,0 +1,30 @@
+{
+ "id": "010",
+ "topic": "alltag",
+ "pattern": "hidden_story",
+ "title": "Wozu haben Jeans kleine Metallnieten?",
+ "hook": "Die Nieten an der Jeans waren für Goldgräber gedacht.",
+ "hook_text": "WOZU SIND DIE NIETEN?",
+ "lines": [
+  {
+   "text": "1873 ließen sich der Schneider Jacob Davis und Levi Strauss die Hose mit Nieten patentieren.",
+   "visual": "denim jeans",
+   "visual2": "old west miners"
+  },
+  {
+   "text": "Goldgräber füllten ihre Taschen mit Werkzeug und Gesteinsbrocken, und die Nähte rissen ständig auf.",
+   "visual": "gold mining",
+   "visual2": "tools pocket"
+  },
+  {
+   "text": "Mit einem Niet an den Stellen, an denen es zieht, hielt die Tasche plötzlich viel mehr aus.",
+   "visual": "jeans pocket closeup",
+   "visual2": "rivets"
+  },
+  {
+   "text": "Heute sind die Nieten oft Dekoration, aber sie waren mal die Verstärkung, die die Jeans berühmt gemacht hat.",
+   "visual": "blue jeans",
+   "visual2": "denim texture"
+  }
+ ]
+}

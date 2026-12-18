@@ -33,7 +33,7 @@ jobs:
             --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch"
           prompt: |
             You run the daily money loop for Jacob's faceless video business (this repo). Goal: always post what earns the most money.
-            Channels and queues: scripts/<channel>/queue (facts, facts_es, facts_pt, facts_fr, facts_ja, facts_psych, motivation, motivation_es, motivation_pt), quiz banks in data/. Never Hindi.
+            Channels and queues: scripts/<channel>/queue (facts, facts_es, facts_pt, facts_fr, facts_de, facts_ja, facts_psych, motivation, motivation_es, motivation_pt), quiz banks in data/. Never Hindi.
             Our own stats: state/videos*.json (views per video), state/report.md, state/weights.json. Earlier research: docs/research-studies-2026-12-18.md, docs/money-audit-2026-12-18.md, docs/niches.md.
 
             1. RESEARCH (the core). If src/winners.py is missing or broken, build it: YouTube Data API (env YT_API_KEY, stay under ~3,000 quota units/day; search.list costs 100) finds the top Shorts and long-form of the last 7 days for each of our niches and 10+ neighbour niches, with views, views/hour, views/subscriber, duration, title, channel size and upload rhythm; yt-dlp pulls auto-captions of the top 20 Shorts so you can read the first 3 seconds (hook), structure, length and ending. TikTok: use public pages only (TikTok Creative Center trending hashtags/songs/videos, web search for recent breakouts), fail soft. Save raw data to state/winners/<date>.json (keep the last 30 days, delete older).

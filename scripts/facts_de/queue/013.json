@@ -1,0 +1,30 @@
+{
+ "id": "013",
+ "topic": "körper",
+ "pattern": "why_question",
+ "title": "Warum knackt es, wenn du deine Finger durchdrückst?",
+ "hook": "Das Knacken ist eine Gasblase, die in deinem Gelenk entsteht.",
+ "hook_text": "WAS KNACKT DA EIGENTLICH?",
+ "lines": [
+  {
+   "text": "Jedes Gelenk ist von Flüssigkeit umgeben, in der Gas gelöst ist.",
+   "visual": "knuckles cracking",
+   "visual2": "hands closeup"
+  },
+  {
+   "text": "Wenn du das Gelenk dehnst, sinkt der Druck, und im Inneren bildet sich plötzlich eine kleine Gasblase.",
+   "visual": "x-ray hand",
+   "visual2": "bubbles liquid"
+  },
+  {
+   "text": "Diese Blase erzeugt das Geräusch, und danach dauert es etwa zwanzig Minuten, bis du wieder knacken kannst.",
+   "visual": "stopwatch",
+   "visual2": "man cracking fingers"
+  },
+  {
+   "text": "Dass das die Gelenke kaputtmacht, konnte bisher keine Studie zeigen. Du kannst weiter knacken.",
+   "visual": "doctor",
+   "visual2": "hand stretch"
+  }
+ ]
+}

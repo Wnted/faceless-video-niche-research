@@ -1,0 +1,30 @@
+{
+ "id": "003",
+ "topic": "sport",
+ "pattern": "why_question",
+ "title": "Warum hat ein Golfball lauter Dellen?",
+ "hook": "Ein glatter Golfball würde nur halb so weit fliegen.",
+ "hook_text": "DELLEN MACHEN DEN BALL SCHNELLER",
+ "lines": [
+  {
+   "text": "Ein Golfball hat etwa 300 bis 500 kleine Dellen. Sie verwirbeln die Luft direkt an seiner Oberfläche.",
+   "visual": "golf ball",
+   "visual2": "golf ball closeup"
+  },
+  {
+   "text": "Dadurch löst sich die Luftströmung später vom Ball ab, und hinter ihm entsteht weniger Sog, der ihn bremst.",
+   "visual": "golf swing slow motion",
+   "visual2": "wind tunnel smoke"
+  },
+  {
+   "text": "Dazu kommt der Rückwärtsdrall vom Schlag, der dem Ball zusätzlich Auftrieb gibt.",
+   "visual": "golf shot",
+   "visual2": "golf ball flight"
+  },
+  {
+   "text": "Genau deshalb fliegt ein Golfball mit Dellen ungefähr doppelt so weit wie ein glatter.",
+   "visual": "golf course",
+   "visual2": "golf ball tee"
+  }
+ ]
+}
