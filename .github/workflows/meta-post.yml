@@ -1,0 +1,55 @@
+name: meta-post
+# Posts an existing release video as a Reel to Instagram + the Facebook Page of a channel.
+# Skips cleanly until META_PAGE_TOKEN_<CH> exists. Setup: docs/meta.md. Already-posted tags are skipped (state/meta_posted.json).
+on:
+  workflow_dispatch:
+    inputs:
+      channel: {description: 'quiz, facts, facts_es or motivation', default: 'facts', type: string}
+      tag: {description: 'Release tag (blank = newest of this channel)', default: '', type: string}
+      where: {description: 'both, ig or fb', default: 'both', type: string}
+      check_only: {description: 'Only check token/page/IG account, post nothing', default: false, type: boolean}
+permissions: {contents: write}
+concurrency: {group: state}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CH: ${{ inputs.channel }}
+      META_PAGE_TOKEN: ${{ secrets[format('META_PAGE_TOKEN_{0}', inputs.channel)] }}
+      FB_PAGE_ID: ${{ secrets[format('FB_PAGE_ID_{0}', inputs.channel)] }}
+      IG_USER_ID: ${{ secrets[format('IG_USER_ID_{0}', inputs.channel)] }}
+      META_AI_LABEL: ${{ vars.META_AI_LABEL || 'true' }}
+    steps:
+      - name: Skip if not set up
+        if: env.META_PAGE_TOKEN == ''
+        run: echo "::notice::META_PAGE_TOKEN_${CH^^} not set - see docs/meta.md. Nothing posted."
+      - uses: actions/checkout@v4
+        if: env.META_PAGE_TOKEN != ''
+      - uses: actions/setup-python@v5
+        if: env.META_PAGE_TOKEN != ''
+        with: {python-version: "3.12"}
+      - if: env.META_PAGE_TOKEN != ''
+        run: pip install -q requests && (command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg))
+      - name: Check account
+        if: env.META_PAGE_TOKEN != '' && inputs.check_only
+        run: python src/meta_reels.py check "$CH"
+      - name: Get video
+        if: env.META_PAGE_TOKEN != '' && !inputs.check_only
+        env: {GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.tag }}"}
+        run: |
+          [ -n "$TAG" ] || TAG=$(gh release list --limit 100 --json tagName -q "[.[] | select(.tagName | startswith(\"$CH-\"))][0].tagName")
+          [ -n "$TAG" ] && [ "$TAG" != null ] || { echo "no release for $CH"; exit 1; }
+          mkdir -p out; gh release download "$TAG" -D out -p '*.mp4' -p 'tiktok_caption.txt'
+          MP4=$(cd out && ls *.mp4 | head -1)
+          jq -n --arg f "$MP4" --rawfile c out/tiktok_caption.txt '{file: $f, tiktok_caption: $c}' > out/post.json
+          echo "posting $TAG ($MP4)"
+      - name: Post Reel
+        if: env.META_PAGE_TOKEN != '' && !inputs.check_only
+        run: python src/meta_reels.py post out/post.json "$CH" "${{ inputs.where }}"
+      - name: Save posted log
+        if: always() && env.META_PAGE_TOKEN != '' && !inputs.check_only
+        run: |
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add state; git commit -qm "meta: posted reel" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
