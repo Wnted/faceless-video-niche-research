@@ -11,7 +11,7 @@ on:
       test: {description: "'true' = smoke render (2 chapters, ~1 min): never uploads, never saves state, mp4 kept as a run artifact", default: 'false', type: string}
       upload: {description: "'false' = render only (full length, may use queued scripts): no upload, no state save, mp4 kept as a run artifact", default: 'true', type: string}
   push:   # smoke test: 2 chapters, no upload, kept as a run artifact
-    branches: [main, longform-intl]   # TEMP-intl
+    branches: [main]
     paths: [src/longform_facts.py, .github/workflows/longform-facts-de.yml]
 permissions: {contents: write}
 concurrency: {group: "${{ (github.event_name == 'push' || inputs.upload == 'false' || inputs.test == 'true') && format('dry-{0}', github.run_id) || 'state-longform-facts-de' }}"}   # dry runs never hold or cancel the state lock
