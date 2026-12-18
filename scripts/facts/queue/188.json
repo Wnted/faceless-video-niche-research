@@ -4,6 +4,7 @@
   "title": "Velcro Was Invented Because of a Dog Walk",
   "hook": "Velcro was invented by a man who went for a walk with his dog.",
   "hook_text": "A DOG WALK DID THIS",
+  "hook_visual": "velcro strap",
   "lines": [
     {"text": "In 1941, Swiss engineer George de Mestral came home from a hike and found burrs stuck all over his dog.", "visual": "dog hiking"},
     {"text": "Under a microscope, he saw each burr was covered in tiny hooks that grabbed onto loops of fur.", "visual": "microscope closeup"},

@@ -2,7 +2,7 @@
 
 Script JSON (written weekly by Claude into scripts/facts/queue/; rules in src/check_scripts.py):
  {"id": "...", "topic": "animals", "title": "...", "hook": "spoken first line",
-  "hook_text": "ON-SCREEN HOOK", "lines": [{"text": "...", "visual": "clip search", "visual2": "optional 2nd search"}],
+  "hook_text": "ON-SCREEN HOOK", "hook_visual": "optional clip search for the first frame (the hook's claim)", "lines": [{"text": "...", "visual": "clip search", "visual2": "optional 2nd search"}],
   "cta": "optional, only spoken when build(cta=True)"}
 Lines longer than ~4 s get 2-3 different clips (a cut every 2-3 s); every clip has a slow zoom in or out.
 """
@@ -19,6 +19,11 @@ ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "scripts/facts/queue"  # default channel queue (kept for check_scripts.py)
 STYLES = [((255, 230, 0), (0, 0, 0)), ((0, 255, 170), (0, 0, 0)), ((255, 90, 90), (0, 0, 0))]  # highlight, stroke
 STYLES_PSYCH = [((190, 130, 255), (20, 0, 40)), ((0, 220, 255), (0, 15, 35)), ((255, 90, 200), (35, 0, 30))]  # facts_psych: violet / cyan / magenta
+
+
+def hook_visual(script):
+    """Sound-off first frame: the hook clip shows the hook's claim (hook_visual), else the first line's visual."""
+    return (script.get("hook_visual") or "").strip() or script["lines"][0]["visual"]
 
 
 def next_script(channel="facts"):
@@ -168,7 +173,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     cut_len = vr.choice((2.4, 3.0, 3.6)); pan = vr.choice((0.0, 0.0, -0.15, 0.15))  # cut length (s), horizontal zoom anchor
     grade = _jitter(grade, vr)
     tmp = tempfile.mkdtemp()
-    segs = [{"text": script["hook"], "say": script.get("hook_say"), "visual": script["lines"][0]["visual"], "kind": "hook"}]
+    segs = [{"text": script["hook"], "say": script.get("hook_say"), "visual": hook_visual(script), "kind": "hook"}]
     segs += [{**l, "kind": "fact", "n": i} for i, l in enumerate(script["lines"], 1)]
     if cta and script.get("cta"):
         segs.append({"text": script["cta"], "visual": script["lines"][-1]["visual"], "kind": "cta"})

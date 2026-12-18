@@ -8,6 +8,7 @@ def terms(globs):
     for g in globs:
         for f in sorted(glob.glob(g)):
             s = json.load(open(f, encoding="utf-8"))
+            if s.get("hook_visual"): seen.setdefault(s["hook_visual"], s.get("topic", ""))  # first frame
             for l in s["lines"]:
                 for k in ("visual", "visual2"):
                     if l.get(k): seen.setdefault(l[k], s.get("topic", ""))

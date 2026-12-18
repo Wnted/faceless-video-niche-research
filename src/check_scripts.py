@@ -21,7 +21,9 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
   that hit's format and kind of idea with a new twist; name the hit in a `follows` field (the hit's script_id or
   title). Run `python src/check_scripts.py --channel facts` to see the current hits. The producer posts `follows`
   scripts first. After a flop the streak does not apply; keep the normal mix of ideas.
-- The hook's first visual must show the object itself, so the frame reads with the sound off.
+- SOUND-OFF FIRST FRAME: set "hook_visual" = a concrete clip search that literally shows the hook's strange claim
+  (e.g. hook "Bubble wrap was first meant to be wallpaper." -> "bubble wrap"), so frame 1 reads with the sound off.
+  Without it the first line's visual is used. Hook = the craziest moment first; explain it later.
 - Prefer topics from state/trends.json (weekly trend feed, key = channel) when they fit the channel; never force a bad fit.
 """
 import json, sys
@@ -68,6 +70,8 @@ def check(path):
             errs.append(f"line {i} needs text and visual")
     if CH.startswith("motivation") and s.get("format") not in FORMATS:
         errs.append(f"format must be one of {FORMATS}")
+    if "hook_visual" in s and not str(s["hook_visual"]).strip():
+        errs.append("hook_visual is empty (drop it or give a clip search showing the hook)")
     if len(s.get("hook_text", "")) > HOOK_MAX:
         errs.append(f"hook_text over {HOOK_MAX} chars")
     n = words(s)

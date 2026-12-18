@@ -4,6 +4,7 @@
   "title": "The Microwave Was Invented by a Melted Candy Bar",
   "hook": "The microwave oven was invented because a candy bar melted.",
   "hook_text": "A CANDY BAR DID THIS",
+  "hook_visual": "microwave oven",
   "lines": [
     {"text": "In 1945, engineer Percy Spencer was working on radar equipment when the candy bar in his pocket suddenly melted.", "visual": "melted chocolate"},
     {"text": "Curious, he held popcorn kernels near the machine. They started popping all over the lab.", "visual": "popcorn popping"},

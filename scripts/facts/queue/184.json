@@ -4,6 +4,7 @@
   "title": "Post-it Notes Started as a Total Failure",
   "hook": "The Post-it Note started as a glue that failed.",
   "hook_text": "A FAILED GLUE",
+  "hook_visual": "sticky notes",
   "lines": [
     {"text": "In 1968, a 3M scientist named Spencer Silver was trying to make a super strong adhesive. He made one that barely stuck.", "visual": "scientist laboratory"},
     {"text": "It could stick to things and peel off cleanly, but nobody knew what to use it for.", "visual": "sticky notes"},

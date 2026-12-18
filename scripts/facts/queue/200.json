@@ -4,6 +4,7 @@
   "title": "This Light Bulb Has Been On Since 1901",
   "hook": "One light bulb in California has been glowing since 1901.",
   "hook_text": "ON SINCE 1901",
+  "hook_visual": "old light bulb",
   "lines": [
     {
       "text": "It's called the Centennial Light, and it hangs in a fire station in Livermore, California.",
