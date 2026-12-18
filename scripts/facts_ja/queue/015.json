@@ -1,0 +1,30 @@
+{
+ "id": "015",
+ "topic": "宇宙",
+ "title": "角砂糖ひとつで10億トンの星",
+ "hook": "角砂糖ひとつ分で、10億トンの星があります。",
+ "hook_text": "角砂糖1個で10億トン",
+ "lines": [
+  {
+   "text": "それが中性子星。大きな星が爆発したあとに残る、とても小さな芯です。",
+   "visual": "neutron star",
+   "visual2": "supernova"
+  },
+  {
+   "text": "太陽より重いのに、直径はわずか20キロほどしかありません。",
+   "visual": "sun space",
+   "visual2": "galaxy stars"
+  },
+  {
+   "text": "角砂糖ひとつ分の大きさで、地球では約10億トン。山一つ分の重さです。",
+   "visual": "sugar cube",
+   "visual2": "mountain"
+  },
+  {
+   "text": "しかも1秒間に700回以上も回転するものが見つかっています。",
+   "visual": "pulsar",
+   "visual2": "spinning star space",
+   "say": "しかも1秒間にななひゃっかい以上も回転するものが見つかっています。"
+  }
+ ]
+}

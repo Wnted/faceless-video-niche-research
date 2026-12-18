@@ -1,0 +1,30 @@
+{
+ "id": "017",
+ "topic": "cognitive bias",
+ "title": "Dice changed prison sentences",
+ "hook": "Dice changed judges' prison sentences.",
+ "hook_text": "DICE CHANGED THE SENTENCE",
+ "lines": [
+  {
+   "text": "German judges read a shoplifting case, then rolled dice to decide the prosecutor's demand.",
+   "visual": "judge gavel",
+   "visual2": "dice rolling"
+  },
+  {
+   "text": "The dice were loaded. For some judges they always landed high, for others low.",
+   "visual": "dice",
+   "visual2": "courtroom"
+  },
+  {
+   "text": "Judges who rolled high gave almost 8 months. Those who rolled low gave about 5.",
+   "visual": "prison",
+   "visual2": "calendar months"
+  },
+  {
+   "text": "Even experienced judges fell for it. Random numbers still pulled their sentences. It's called the anchoring effect.",
+   "visual": "judge",
+   "visual2": "law books"
+  }
+ ],
+ "source": "Englich, Mussweiler & Strack 2006 Personality and Social Psychology Bulletin"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "003",
+ "topic": "sleep",
+ "title": "Being tired is like being drunk",
+ "hook": "Staying awake works like being drunk.",
+ "hook_text": "TIRED = DRUNK",
+ "lines": [
+  {
+   "text": "Australian researchers compared people kept awake with people given alcohol.",
+   "visual": "tired man at night",
+   "visual2": "beer glass"
+  },
+  {
+   "text": "After 17 to 19 hours awake, many tests showed performance as bad as a blood alcohol level of 0.05 percent.",
+   "visual": "clock at night",
+   "visual2": "driving at night"
+  },
+  {
+   "text": "That's the drink driving limit in Australia and much of Europe.",
+   "visual": "police breathalyzer",
+   "visual2": "car headlights night"
+  },
+  {
+   "text": "Wake up at 7 in the morning, and by midnight you could already be there.",
+   "visual": "alarm clock morning",
+   "visual2": "yawning man"
+  }
+ ],
+ "source": "Williamson & Feyer 2000 Occupational and Environmental Medicine"
+}

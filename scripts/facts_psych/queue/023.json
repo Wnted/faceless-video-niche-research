@@ -1,0 +1,30 @@
+{
+ "id": "023",
+ "topic": "social psychology",
+ "title": "The scary bridge experiment",
+ "hook": "Fear can feel like attraction.",
+ "hook_text": "SCARY BRIDGE, MORE CRUSHES",
+ "lines": [
+  {
+   "text": "In 1974, a woman interviewed men on a high, wobbly suspension bridge in Canada, and on a low, solid one.",
+   "visual": "suspension bridge",
+   "visual2": "wooden bridge"
+  },
+  {
+   "text": "She gave each man her phone number in case he had questions about the study.",
+   "visual": "phone number paper",
+   "visual2": "woman smiling"
+  },
+  {
+   "text": "About half the men from the scary bridge called her. From the safe bridge, about one in eight.",
+   "visual": "man on phone",
+   "visual2": "phone ringing"
+  },
+  {
+   "text": "The researchers said the men mistook a racing heart for attraction. Later critics say the study had flaws.",
+   "visual": "heartbeat",
+   "visual2": "couple"
+  }
+ ],
+ "source": "Dutton & Aron 1974 Journal of Personality and Social Psychology"
+}

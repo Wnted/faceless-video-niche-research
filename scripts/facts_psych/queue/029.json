@@ -1,0 +1,35 @@
+{
+ "id": "029",
+ "topic": "cognitive bias",
+ "title": "Why you are always late",
+ "hook": "You always underestimate how long things take.",
+ "hook_text": "WHY YOU'RE ALWAYS LATE",
+ "lines": [
+  {
+   "text": "In a 1994 study, psychology students predicted when they would finish their senior thesis.",
+   "visual": "student writing",
+   "visual2": "university library"
+  },
+  {
+   "text": "On average, they guessed about 34 days.",
+   "visual": "calendar",
+   "visual2": "laptop typing"
+  },
+  {
+   "text": "It actually took them about 55 days.",
+   "visual": "tired student",
+   "visual2": "clock"
+  },
+  {
+   "text": "Only about 30 percent finished by their own prediction.",
+   "visual": "deadline",
+   "visual2": "stressed student"
+  },
+  {
+   "text": "Even their worst case guesses, if everything went wrong, were too short on average. It's called the planning fallacy.",
+   "visual": "messy desk",
+   "visual2": "clock ticking"
+  }
+ ],
+ "source": "Buehler, Griffin & Ross 1994 Journal of Personality and Social Psychology"
+}

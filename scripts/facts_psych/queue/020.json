@@ -1,0 +1,30 @@
+{
+ "id": "020",
+ "topic": "mind",
+ "title": "Your mind wanders half the day",
+ "hook": "Your mind wanders half your day.",
+ "hook_text": "YOUR MIND WANDERS 47% OF THE TIME",
+ "lines": [
+  {
+   "text": "Harvard researchers pinged about 2,250 people on their phones at random moments.",
+   "visual": "phone notification",
+   "visual2": "people on phones"
+  },
+  {
+   "text": "Nearly 47 percent of the time, people were thinking about something other than what they were doing.",
+   "visual": "daydreaming",
+   "visual2": "staring out window"
+  },
+  {
+   "text": "And they were less happy while their mind wandered. Even pleasant daydreams didn't beat staying focused.",
+   "visual": "sad face",
+   "visual2": "woman thinking"
+  },
+  {
+   "text": "Where their mind was predicted happiness better than what they were doing.",
+   "visual": "happy person",
+   "visual2": "focused work"
+  }
+ ],
+ "source": "Killingsworth & Gilbert 2010 Science"
+}

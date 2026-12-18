@@ -1,0 +1,30 @@
+{
+ "id": "024",
+ "topic": "sleep",
+ "title": "Your brain without sleep",
+ "hook": "No sleep makes your brain overreact.",
+ "hook_text": "NO SLEEP: 60% MORE REACTIVE",
+ "lines": [
+  {
+   "text": "At UC Berkeley, people stayed awake for about 35 hours, then looked at upsetting images in a brain scanner.",
+   "visual": "brain scan",
+   "visual2": "tired woman"
+  },
+  {
+   "text": "The amygdala, the brain's alarm center, reacted over 60 percent more than in rested people.",
+   "visual": "brain",
+   "visual2": "alarm"
+  },
+  {
+   "text": "Its link to the calming front part of the brain had weakened.",
+   "visual": "forehead",
+   "visual2": "brain model"
+  },
+  {
+   "text": "That may be why small problems feel huge when you're exhausted.",
+   "visual": "stressed person",
+   "visual2": "angry man"
+  }
+ ],
+ "source": "Yoo, Gujar, Hu, Jolesz & Walker 2007 Current Biology"
+}

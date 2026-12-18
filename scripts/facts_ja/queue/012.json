@@ -1,0 +1,30 @@
+{
+ "id": "012",
+ "topic": "地球",
+ "title": "マリアナ海溝にエベレストを沈めると",
+ "hook": "エベレストを沈めても、まだ届きません。",
+ "hook_text": "エベレストが沈む海",
+ "lines": [
+  {
+   "text": "太平洋のマリアナ海溝で一番深いチャレンジャー海淵は、深さ約1万900メートル。",
+   "visual": "deep ocean",
+   "visual2": "ocean abyss",
+   "say": "太平洋のマリアナ海溝で一番深いチャレンジャーかいえんは、深さ約1万900メートル。"
+  },
+  {
+   "text": "エベレストの高さは約8849メートルなので、沈めても山頂の上に2000メートル以上の水が残ります。",
+   "visual": "mount everest",
+   "visual2": "everest summit"
+  },
+  {
+   "text": "一番深いところの水圧は、地上の1000倍以上にもなります。",
+   "visual": "deep sea",
+   "visual2": "underwater darkness"
+  },
+  {
+   "text": "それでもこの深さで、小さなエビのような生き物が見つかっています。",
+   "visual": "deep sea creature",
+   "visual2": "amphipod"
+  }
+ ]
+}

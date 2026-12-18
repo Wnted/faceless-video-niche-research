@@ -1,0 +1,30 @@
+{
+ "id": "030",
+ "topic": "mind",
+ "title": "Placebos work even when you know",
+ "hook": "Placebos worked even when patients knew.",
+ "hook_text": "THEY KNEW IT WAS FAKE",
+ "lines": [
+  {
+   "text": "Harvard researchers gave people with irritable bowel syndrome a bottle of pills labeled placebo.",
+   "visual": "pill bottle",
+   "visual2": "doctor patient"
+  },
+  {
+   "text": "Patients were told straight up: these are sugar pills with nothing active in them.",
+   "visual": "sugar pills",
+   "visual2": "doctor talking"
+  },
+  {
+   "text": "After three weeks, 59 percent reported adequate relief, versus 35 percent with no pills.",
+   "visual": "relieved woman",
+   "visual2": "stomach"
+  },
+  {
+   "text": "The trial was small, but it suggests the ritual of treatment matters, not just the drug.",
+   "visual": "pharmacy",
+   "visual2": "medicine"
+  }
+ ],
+ "source": "Kaptchuk et al. 2010 PLoS ONE"
+}
