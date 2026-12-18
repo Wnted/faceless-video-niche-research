@@ -15,12 +15,12 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 Long-form earns ~10-30x per view vs Shorts (AIR: Shorts RPM 3-14% of long-form; education long-form RPM highest). From 2027-02-01 joining YPP = 1k subs + 8,000 long-form watch hours or 20M Shorts views/90 d; Shorts ad share needs 10M views/90 d. So: long-form is the money, Shorts are the funnel. English first. Build in this order:
 - [ ] **Long-form thumbnails** (bold 3-5 word text + object cutout, 2 variants A/B via learn arms) on every long-form upload. Biggest CTR lever for long-form.
 - [ ] **Long-form as "explained" education:** one topic per video (e.g. "The hidden history of everyday things, explained"), chapters, calm narration; not a pile of recycled Shorts. Write new long scripts (1,500-2,000 words) via the cloud writer; fact-checked. Target watch hours, not views.
-- [ ] **Hit streak follower** (views are now stored per video in state/videos*.json as `views`).
+- [x] 2026-12-18 (hit-streak) **Hit streak follower** (views are now stored per video in state/videos*.json as `views`).
 - [ ] **Sound-off first frame** for facts + quiz.
-- [ ] **Inauthentic-content guard:** YouTube judges about the last 30 uploads; add a check that no two of the last 30 videos on a channel share title pattern + hook layout + caption look + first clip.
+- [x] 2026-12-18 (inauthentic-guard) **Inauthentic-content guard:** YouTube judges about the last 30 uploads; add a check that no two of the last 30 videos on a channel share title pattern + hook layout + caption look + first clip.
 - [ ] **Language launch order** (only after the English long-form route works): French, then Spanish, then Portuguese. Never launch Hindi (Shorts RPM ~$0.003-0.05). Stoic channels parked (weakest market median, ~10k).
 
-- [ ] **Hit streak follower (TOP, from 3,098-Shorts study 2026-12-18):** per channel, median views of the last 20 uploads = baseline; a Short with >= 3x baseline is a hit. After a hit, the next 5 scripts for that channel must be the same format + same kind of idea with a new twist (writer reads state/hits.json; learn.py writes it). Daily report lists hits per channel.
+- [x] 2026-12-18 (hit-streak) **Hit streak follower (TOP, from 3,098-Shorts study 2026-12-18):** per channel, median views of the last 20 uploads = baseline; a Short with >= 3x baseline is a hit. After a hit, the next 5 scripts for that channel must be the same format + same kind of idea with a new twist (writer reads state/hits.json; learn.py writes it). Daily report lists hits per channel.
 - [x] 2026-12-18 **One-second format for facts:** stop random topic mixing. Pick one repeatable format (start: "the hidden story behind something you use every day"), keep it for 30 Shorts, judged by the hit rule. Update check_scripts.py writer rules + the cloud writer prompt.
 - [ ] **Sound-off first frame:** the first clip must literally show the hook's strange claim (visual0 field picked for the hook, checked by clip-audit), hook = the craziest moment first, explained later. Same for quiz: Q1 visual must read without sound.
 - [ ] **Idea switch flag:** a channel with 25+ Shorts and no hit (3x median) gets flagged in state/report.md with "change the idea, not the posting time".
@@ -33,7 +33,7 @@ Long-form earns ~10-30x per view vs Shorts (AIR: Shorts RPM 3-14% of long-form; 
 - [ ] in progress 2026-12-18 (facts-psych) Second English facts channel (psychology facts), highest RPM language.
 - [ ] in progress 2026-12-18 (reliability-review) Audit all produce/upload workflows for silent failures, quota exhaustion, state-save races; fix + alert in report.md.
 - [ ] in progress 2026-12-18 (quiz-bank-audit) Check quiz question bank for wrong answers/duplicates (wrong answers kill trust + comments).
-- [ ] Portuguese quiz (quiz-pt, draft in worktree), German facts (facts-de, draft in worktree, Piper TTS).
+- [x] 2026-12-18 (quiz-pt) Portuguese quiz (quiz-pt, draft in worktree), German facts (facts-de, draft in worktree, Piper TTS).
 - [ ] Digital products (3 PDFs, draft in fvn-digital-products/products), sell via Payhip/Gumroad once Jacob signs up.
 
 ## Next
