@@ -202,12 +202,16 @@ def write_wav(path, x):
 
 # ---------------- assemble ----------------
 def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_cls=None, cd=CD,
-          closing=None, lang="en", title_bar="hook_card"):
+          closing=None, lang="en", title_bar="hook_card", ending=None):
     """scene_cls/cd/closing let other quiz formats (quiz_formats.py) reuse this loop-friendly timeline.
     A question may carry "say" (spoken question) and "say_answer" (spoken reveal). lang picks the UI strings.
+    ending (A/B arm "comment_q", trivia): {"text", "a", "b"} = spoken comment question instead of the closing line,
+    two A / B pills at 0.76 H (below the options) on the last reveal (from the question until the end, at least 2 s). None = loop (today).
     title_bar (A/B arm, trivia): "hook_card" = hook banner on Q1 (today), "none" = no banner on Q1, "persistent" = hook banner on every frame."""
     rng = np.random.default_rng(seed); ui = UI[lang]
     if closing is None: closing = ui["closing"]
+    if ending: closing = ending["text"]
+    pills_at = None
     sc = (scene_cls or Scene)(THEMES[theme % len(THEMES)], rng); sc.n = len(questions); sc.unit = "QUESTIONS"; sc.ui = ui
     ticks = max(3, round(cd))
     n = len(questions)
@@ -231,10 +235,23 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_
         segs.append((t, cd, "count", i)); t += cd
         clips.append((t, tone([880, 1320, 1760], 0.7, 6, 0.3)))
         last = i == n
-        al = say(q.get("say_answer", ui["answer"].format(a=q["answer"])) + (f" {closing}" if last and closing else ""), t + 0.2)
+        if last and ending:  # answer, then the comment question as its own clip so the pills start with it
+            ad = say(q.get("say_answer", ui["answer"].format(a=q["answer"])), t + 0.2)
+            qtext = f"{ending['text']} A, {ending['a']}. Or B, {ending['b']}?"
+            pills_at = t + 0.2 + ad + 0.15; al = ad + 0.15 + say(qtext, pills_at)
+        else:
+            al = say(q.get("say_answer", ui["answer"].format(a=q["answer"])) + (f" {closing}" if last and closing else ""), t + 0.2)
         rd = max(1.1, al + 0.3)
         segs.append((t, rd, "reveal", i)); t += rd
     total = t
+    if pills_at is not None: pills_at = min(pills_at, total - 2.0)
+    pills = None
+    if pills_at is not None:  # one RGBA layer with both pills, pasted on the last reveal frames
+        import facts, tempfile
+        pills = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        for j, (tag, txt, col) in enumerate((("A", ending["a"], (40, 120, 255)), ("B", ending["b"], (255, 60, 60)))):
+            pp = Path(tempfile.gettempdir()) / f"quizpill{tag}{seed}.png"; facts.choice_png(txt, tag, pp, col)
+            pi = Image.open(pp).convert("RGBA"); pills.alpha_composite(pi, (W // 2 - 490 + j * 500, int(0.76 * H) - 100))  # below the 4 options
 
     audio = pad(total + 1, rng)
     for at, a in clips:
@@ -273,6 +290,9 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_
         else:
             img_out = img
             if kind != "count": prev = img
+        if pills is not None and kind == "reveal" and i == n and ft >= pills_at:
+            if "pills" not in cache: cache["pills"] = Image.alpha_composite(img.convert("RGBA"), pills).convert("RGB")
+            img_out = cache["pills"]
         p.stdin.write(img_out.tobytes())
     p.stdin.close(); p.wait(); wav.unlink()
     if p.returncode: raise RuntimeError("ffmpeg failed")
