@@ -87,7 +87,7 @@ def main():
             + "\n\nNew explained videos every week, plus daily Shorts. Subscribe so you don't miss one.\n\n"
             + ("Sources: " + "; ".join(sc["sources"]) + "\n\n" if sc.get("sources") else "") + (cr + "\n\n" if cr else "")
             + "#explained #history #didyouknow #education")
-    meta = {"file": mp4.name, "thumbnail": jpg.name, "title": sc["title"][:100], "description": desc, "category": "Education",
+    meta = {"file": mp4.name, "thumbnail": jpg.name, "title": sc["title"][:100], "alt_title": sc.get("alt_title", ""), "description": desc, "category": "Education",
             "seed": seed, "arms": {"voice": voice, "format": "longform_explained", "script": sc["id"], **({"thumb_style": thumb_style} if thumb_style else {})}, "duration": round(t, 1),
             "chapters": [[round(s, 1), h] for s, h in chapters], "tags": TAGS + sc.get("tags", []),
             "tiktok_caption": sc["title"] + " #explained #didyouknow"}

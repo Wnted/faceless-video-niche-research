@@ -310,7 +310,8 @@ def main():
     arms = {"hook": hook, "voice": voice, "theme": str(theme), "format": "longform_native", "thumb_style": thumb_style}
     tags = (["quiz de cultura general", "preguntas de cultura general", f"{n} preguntas", "quiz", "trivia",
              "preguntas y respuestas", "test de cultura general", "quiz con respuestas"] + [f"quiz de {nm.lower()}" for nm in names[1:]]) if es else None
-    meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title, "description": desc, "category": "Trivia",
+    alt = "" if es else f"How Many of These {n} Questions Can You Answer? | General Knowledge Quiz #{ep}"[:100]
+    meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title, "alt_title": alt, "description": desc, "category": "Trivia",
             "seed": seed, "arms": arms, "duration": round(dur, 1), "rounds": names,
             "tags": tags or ["trivia quiz", "general knowledge quiz", f"{n} trivia questions", "quiz", "trivia",
                      "pub quiz", "brain test", "quiz with answers"] + [f"{nm.lower()} quiz" for nm in names[1:]],

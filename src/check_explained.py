@@ -2,6 +2,8 @@
 
 Rules: 1,500-2,000 words (hook + all lines), >= 5 chapters, every line has text and visual (visual2 recommended),
 hook 25-60 words, title/topic/id present, id == file name, no duplicate titles, no dashes in spoken text.
+"alt_title" (recommended): a second title with a different angle (curiosity question vs payoff), used once by funnel.py
+if the video has fewer views than the channel's long-form median after 6 days.
 Facts must come from reputable sources: list them in "sources" (>= 2).
 "thumb_text": 2-4 words, the consequence or payoff (not the title), e.g. "47 FACTORIES ONE LETTER"; the words_portrait
 thumbnail shows them huge with the last long word in red or yellow. Short words fit best (max 2 lines at 55 % width).
