@@ -4,7 +4,7 @@ name: claude-pacer
 # Pace: change the cron below (more runs = more usage). Pause: Actions > claude-pacer > ... > Disable workflow.
 on:
   schedule:
-    - cron: "20 */2 * * *"   # every 2 hours
+    - cron: "20 * * * *"   # hourly; the pace step decides whether to work
   workflow_dispatch:
     inputs:
       task: {description: "Optional: a specific task instead of the next backlog item", required: false}
@@ -13,37 +13,62 @@ permissions: {contents: write, pull-requests: write, actions: write, issues: wri
 jobs:
   work:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - name: Skip if no token
         id: tok
         run: if [ -n "$T" ]; then echo ok=1 >> $GITHUB_OUTPUT; else echo "No CLAUDE_CODE_OAUTH_TOKEN secret, skipping."; fi
         env: {T: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}"}
-      - if: steps.tok.outputs.ok
+      - name: Pace (weekly usage vs 85% line)
+        id: pace
+        if: steps.tok.outputs.ok
+        env: {T: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", FORCE: "${{ github.event_name == 'workflow_dispatch' }}"}
+        run: |
+          curl -sS -m 20 https://api.anthropic.com/api/oauth/usage -H "Authorization: Bearer $T" -H "anthropic-beta: oauth-2025-04-20" -o u.json || true
+          python - <<'PY'
+          import json, os, datetime as d
+          out = open(os.environ["GITHUB_OUTPUT"], "a")
+          try:
+              u = json.load(open("u.json")); w = u["seven_day"]; f = u.get("five_hour") or {}
+              used, five = float(w["utilization"]), float(f.get("utilization") or 0)
+              reset = d.datetime.fromisoformat(w["resets_at"].replace("Z", "+00:00"))
+              now = d.datetime.now(d.timezone.utc)
+              elapsed = 1 - (reset - now).total_seconds() / (7 * 86400)
+              target = 85 * min(max(elapsed, 0), 1)
+              gap = target - used
+              night = 23 <= now.hour or now.hour < 7   # 00-08 Copenhagen
+              items = 0 if gap <= 0 or (five >= 90 and not night) else min(6, max(1, round(gap / 1.5)))
+              print(f"weekly {used}% target {target:.1f}% gap {gap:.1f} 5h {five}% -> items {items}")
+          except Exception as e:
+              print("usage unknown:", e); items = 1
+          if os.environ.get("FORCE") == "true": items = max(items, 1)
+          out.write(f"items={items}\n"); out.write(f"work={'1' if items else ''}\n")
+          PY
+      - if: steps.pace.outputs.work
         uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - if: steps.tok.outputs.ok
+      - if: steps.pace.outputs.work
         uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - if: steps.tok.outputs.ok
+      - if: steps.pace.outputs.work
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libfribidi0 libraqm0
           pip install -q -r requirements.txt pytest
           git config user.name "claude-pacer"; git config user.email "claude-pacer@users.noreply.github.com"
-      - if: steps.tok.outputs.ok
+      - if: steps.pace.outputs.work
         uses: anthropics/claude-code-action@v1
         env: {GH_TOKEN: "${{ github.token }}"}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
           claude_args: >-
-            --model claude-sonnet-5-5 --max-turns 120
+            --model claude-opus-5-5 --max-turns 400
             --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch"
           prompt: |
             You work on Jacob's faceless video business (this repo: GitHub Actions makes and uploads YouTube Shorts and long-form). Goal: the most money.
             Task for this run: ${{ inputs.task || 'the top open item in docs/backlog.md' }}.
             Rules:
-            1. Read docs/backlog.md. Pick the highest open `[ ]` item that is not "in progress" and needs no sign-in, payment or identity from Jacob. Skip Hindi (never launch Hindi). Do exactly one item.
+            1. Read docs/backlog.md. Pick the highest open `[ ]` item that is not "in progress" and needs no sign-in, payment or identity from Jacob. Skip Hindi (never launch Hindi). Do up to ${{ steps.pace.outputs.items }} items, one after another, each through steps 2-5 before starting the next. Prefer items that earn the most money soonest (long-form, retention, hits, new high-RPM channels). If the backlog has fewer open items, add valuable new ones first (research docs/research-studies-2026-12-18.md and docs/money-audit-2026-12-18.md).
             2. Make branch pacer/<short-slug> from origin/main. Implement it. Never break uploads: new steps must fail soft.
             3. Check locally: python -m py_compile on changed .py files, python src/check_scripts.py, python -m pytest -q if tests exist.
             4. Commit, `git push origin HEAD`, then `gh workflow run smoke-test.yml --ref <branch>`, find the run id with `gh run list -w smoke-test.yml -b <branch> -L 1`, and `gh run watch <id> --exit-status`.
