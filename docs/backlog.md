@@ -37,7 +37,7 @@ Long-form earns ~10-30x per view vs Shorts (AIR: Shorts RPM 3-14% of long-form; 
 - [ ] in progress 2026-12-18 (reliability-review) Audit all produce/upload workflows for silent failures, quota exhaustion, state-save races; fix + alert in report.md.
 - [ ] in progress 2026-12-18 (quiz-bank-audit) Check quiz question bank for wrong answers/duplicates (wrong answers kill trust + comments).
 - [x] 2026-12-18 (quiz-pt) Portuguese quiz
-- [ ] in progress 2026-12-18 (facts-de, PC chat) German facts (facts-de, draft in worktree, Piper TTS).
+- [x] 2026-12-18 merged (facts-de) **German facts channel** `facts_de`: Piper de_DE-thorsten-high (kokoro has no German), 46 scripts, gated produce-facts-de.yml (needs YT_REFRESH_TOKEN_FACTS_DE or state/yt_facts_de.enc). Left: Jacob creates the channel + youtube-auth facts_de.
 - [ ] Digital products (3 PDFs, draft in fvn-digital-products/products), sell via Payhip/Gumroad once Jacob signs up.
 
 ## Next
