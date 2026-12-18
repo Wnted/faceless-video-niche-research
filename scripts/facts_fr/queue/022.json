@@ -1,0 +1,30 @@
+{
+ "id": "022",
+ "topic": "nature",
+ "title": "Le plus grand désert du monde est froid",
+ "hook": "Le plus grand désert du monde n'est pas le Sahara.",
+ "hook_text": "CE N'EST PAS LE SAHARA",
+ "lines": [
+  {
+   "text": "C'est l'Antarctique. Un désert se définit par le peu de précipitations, pas par la chaleur.",
+   "visual": "antarctica",
+   "visual2": "ice desert"
+  },
+  {
+   "text": "Il y tombe très peu de neige chaque année, beaucoup moins qu'à Paris en pluie.",
+   "visual": "snow landscape",
+   "visual2": "snowfall"
+  },
+  {
+   "text": "Avec environ quatorze millions de kilomètres carrés, il est bien plus grand que le Sahara.",
+   "visual": "sahara desert",
+   "visual2": "sand dunes"
+  },
+  {
+   "text": "Certaines vallées sèches de l'Antarctique n'ont pas vu de pluie depuis des milliers d'années.",
+   "visual": "dry valley",
+   "visual2": "rocky landscape"
+  }
+ ],
+ "source": "https://www.britannica.com/science/desert"
+}

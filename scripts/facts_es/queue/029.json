@@ -1,0 +1,29 @@
+{
+ "id": "029",
+ "topic": "océano",
+ "title": "La medusa que puede volver a ser joven",
+ "hook": "Existe una medusa que rejuvenece.",
+ "hook_text": "UNA MEDUSA QUE REJUVENECE",
+ "lines": [
+  {
+   "text": "Se llama Turritopsis dohrnii y mide menos de un centímetro.",
+   "visual": "jellyfish",
+   "visual2": "small jellyfish"
+  },
+  {
+   "text": "Cuando está herida, enferma o pasa hambre, puede transformarse otra vez en pólipo, su etapa juvenil.",
+   "visual": "jellyfish underwater",
+   "visual2": "polyp coral"
+  },
+  {
+   "text": "Es como si una mariposa volviera a ser oruga.",
+   "visual": "butterfly",
+   "visual2": "caterpillar"
+  },
+  {
+   "text": "Por eso la llaman la medusa inmortal, aunque todavía puede morir comida por otros animales.",
+   "visual": "jellyfish glowing",
+   "visual2": "fish ocean"
+  }
+ ]
+}

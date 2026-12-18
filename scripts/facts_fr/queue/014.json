@@ -1,0 +1,30 @@
+{
+ "id": "014",
+ "topic": "animaux",
+ "title": "Un requin qui peut vivre plus de 270 ans",
+ "hook": "Ce requin était peut-être déjà vivant avant la Révolution française.",
+ "hook_text": "IL A PLUS DE 270 ANS",
+ "lines": [
+  {
+   "text": "C'est le requin du Groenland. Il vit dans les eaux glacées de l'Atlantique Nord et de l'Arctique.",
+   "visual": "greenland shark",
+   "visual2": "arctic ocean"
+  },
+  {
+   "text": "En 2016, des chercheurs ont daté le cristallin de ses yeux. Le plus vieux avait au moins deux cent soixante-douze ans.",
+   "visual": "shark underwater",
+   "visual2": "deep sea"
+  },
+  {
+   "text": "C'est le vertébré qui vit le plus longtemps connu à ce jour.",
+   "visual": "ice underwater",
+   "visual2": "shark swimming"
+  },
+  {
+   "text": "Il grandit d'environ un centimètre par an, et il n'est adulte qu'après plus d'un siècle.",
+   "visual": "shark closeup",
+   "visual2": "dark ocean"
+  }
+ ],
+ "source": "https://www.science.org/doi/10.1126/science.aaf1703"
+}

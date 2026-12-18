@@ -1,0 +1,29 @@
+{
+ "id": "027",
+ "topic": "animales",
+ "title": "El ajolote puede regenerar casi todo su cuerpo",
+ "hook": "Este animal se regenera a sí mismo.",
+ "hook_text": "ESTE ANIMAL SE REGENERA",
+ "lines": [
+  {
+   "text": "El ajolote es una salamandra que solo vive en estado salvaje cerca de la Ciudad de México.",
+   "visual": "axolotl",
+   "visual2": "mexico city canals"
+  },
+  {
+   "text": "Si pierde una pata, le vuelve a crecer completa, con huesos, músculos y nervios.",
+   "visual": "axolotl closeup",
+   "visual2": "salamander"
+  },
+  {
+   "text": "También puede reparar partes de su médula espinal, de su corazón y hasta de su cerebro.",
+   "visual": "axolotl aquarium",
+   "visual2": "scientist lab"
+  },
+  {
+   "text": "Pero en la naturaleza está en peligro crítico de extinción.",
+   "visual": "xochimilco boats",
+   "visual2": "axolotl swimming"
+  }
+ ]
+}

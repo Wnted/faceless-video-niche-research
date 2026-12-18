@@ -1,0 +1,30 @@
+{
+ "id": "008",
+ "topic": "animaux",
+ "title": "Les loutres de mer se tiennent la main pour dormir",
+ "hook": "Les loutres de mer se tiennent par la main pour dormir.",
+ "hook_text": "ELLES DORMENT MAIN DANS LA MAIN",
+ "lines": [
+  {
+   "text": "Elles dorment en flottant sur le dos, à la surface de l'eau.",
+   "visual": "sea otter",
+   "visual2": "otter floating"
+  },
+  {
+   "text": "Pour ne pas dériver avec le courant, elles s'enroulent dans les algues ou se tiennent les pattes.",
+   "visual": "sea otters holding hands",
+   "visual2": "kelp forest"
+  },
+  {
+   "text": "Les groupes de loutres qui flottent ensemble s'appellent des radeaux, et certains réunissent des dizaines d'animaux.",
+   "visual": "otters group water",
+   "visual2": "ocean waves"
+  },
+  {
+   "text": "Et elles ont une poche sous le bras pour garder leur caillou préféré, qui leur sert à casser les coquillages.",
+   "visual": "sea otter eating",
+   "visual2": "otter closeup"
+  }
+ ],
+ "source": "https://www.montereybayaquarium.org/animals/animals-a-to-z/sea-otter"
+}

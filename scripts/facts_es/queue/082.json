@@ -1,0 +1,34 @@
+{
+ "id": "082",
+ "topic": "animales",
+ "title": "Los delfines duermen con medio cerebro",
+ "hook": "Los delfines duermen con medio cerebro.",
+ "hook_text": "DUERMEN CON MEDIO CEREBRO",
+ "lines": [
+  {
+   "text": "Una mitad del cerebro descansa mientras la otra se queda despierta.",
+   "visual": "dolphin",
+   "visual2": "dolphins swimming"
+  },
+  {
+   "text": "El ojo del lado despierto permanece abierto para vigilar.",
+   "visual": "dolphin eye closeup",
+   "visual2": "dolphin underwater"
+  },
+  {
+   "text": "La mitad despierta se encarga de nadar y de subir a respirar.",
+   "visual": "dolphin surfacing",
+   "visual2": "dolphin breathing"
+  },
+  {
+   "text": "Después cambian de lado, y así cada mitad duerme unas cuatro horas al día.",
+   "visual": "dolphin pod",
+   "visual2": "dolphins ocean"
+  },
+  {
+   "text": "Lo comprobaron midiendo la actividad eléctrica de su cerebro mientras dormían.",
+   "visual": "aquarium dolphins",
+   "visual2": "dolphin jumping"
+  }
+ ]
+}

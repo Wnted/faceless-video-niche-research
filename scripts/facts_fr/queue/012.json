@@ -1,0 +1,30 @@
+{
+ "id": "012",
+ "topic": "corps",
+ "title": "Ton cerveau consomme 20 % de ton énergie",
+ "hook": "Ton cerveau mange un cinquième de ton énergie.",
+ "hook_text": "TON CERVEAU BRÛLE 20 %",
+ "lines": [
+  {
+   "text": "Il ne pèse qu'environ deux pour cent de ton poids.",
+   "visual": "human brain",
+   "visual2": "brain model"
+  },
+  {
+   "text": "Pourtant, il utilise à peu près vingt pour cent de l'énergie de ton corps au repos.",
+   "visual": "brain neurons",
+   "visual2": "neural network"
+  },
+  {
+   "text": "Même quand tu dors ou que tu ne fais rien, il reste très actif.",
+   "visual": "person sleeping",
+   "visual2": "relaxing couch"
+  },
+  {
+   "text": "Et son carburant préféré, c'est le glucose apporté par le sang.",
+   "visual": "blood cells",
+   "visual2": "sugar cubes"
+  }
+ ],
+ "source": "https://www.scientificamerican.com/article/thinking-hard-calories/"
+}

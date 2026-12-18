@@ -1,0 +1,34 @@
+{
+ "id": "061",
+ "topic": "animales",
+ "title": "El ornitorrinco brilla bajo luz ultravioleta",
+ "hook": "El ornitorrinco brilla bajo luz ultravioleta.",
+ "hook_text": "EL ORNITORRINCO BRILLA",
+ "lines": [
+  {
+   "text": "Su pelaje se ve café, pero bajo luz ultravioleta se vuelve verde azulado.",
+   "visual": "platypus",
+   "visual2": "ultraviolet light glow"
+  },
+  {
+   "text": "Lo descubrieron en 2020 con ejemplares de museo en Chicago.",
+   "visual": "natural history museum",
+   "visual2": "museum specimen"
+  },
+  {
+   "text": "Y no es lo único raro: es un mamífero que pone huevos.",
+   "visual": "platypus swimming",
+   "visual2": "eggs nest"
+  },
+  {
+   "text": "Los machos además tienen un espolón venenoso en las patas traseras.",
+   "visual": "platypus closeup",
+   "visual2": "platypus river"
+  },
+  {
+   "text": "Nadie sabe todavía para qué le sirve ese brillo.",
+   "visual": "river at night",
+   "visual2": "dark forest night"
+  }
+ ]
+}

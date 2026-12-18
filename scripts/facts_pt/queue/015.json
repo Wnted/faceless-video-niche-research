@@ -1,0 +1,29 @@
+{
+ "id": "015",
+ "topic": "animais",
+ "title": "A água-viva que volta a ser jovem",
+ "hook": "Existe uma água-viva que rejuvenesce.",
+ "hook_text": "A ÁGUA-VIVA QUE NÃO ENVELHECE",
+ "lines": [
+  {
+   "text": "Ela se chama Turritopsis dohrnii e tem só alguns milímetros.",
+   "visual": "jellyfish",
+   "visual2": "small jellyfish"
+  },
+  {
+   "text": "Quando se machuca, passa fome ou fica velha, ela volta pra fase de pólipo, como se fosse bebê de novo.",
+   "visual": "jellyfish underwater",
+   "visual2": "polyp coral"
+  },
+  {
+   "text": "Desse pólipo nascem águas-vivas novas, com o mesmo DNA da original.",
+   "visual": "jellyfish glowing",
+   "visual2": "jellyfish swimming"
+  },
+  {
+   "text": "Por isso chamam ela de imortal. Na natureza, quase sempre morre antes, comida por algum predador.",
+   "visual": "ocean deep",
+   "visual2": "fish eating"
+  }
+ ]
+}

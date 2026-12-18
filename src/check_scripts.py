@@ -10,8 +10,15 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
   Never "X facts that sound fake. Here's why." Then the strongest remaining facts, best first.
 - Every line has "visual" (and optionally "visual2"): concrete stock clip search terms that show exactly what the line says
   (e.g. "shark teeth", not "ocean"). Long lines are cut into 2 clips, so visual2 should show a different matching shot.
-- Topic angles to rotate in: human body, everyday objects explained, forbidden/banned places, "could you survive...",
-  plus animals, space, ocean, history, food, geography.
+- ONE FORMAT ONLY for channel facts (Jacob's decision 2026-12-18, from a 3,098-Shorts study: 77% of views come from
+  a format viewers get in one second, repeated with a new idea each time): "the hidden story behind something you use
+  every day". Every script is about one everyday object, food, habit or piece of tech (zipper, QR code, bubble wrap,
+  ketchup, Wi-Fi, the snooze button...) and reveals what it secretly is, why it was made, or what it hides.
+  Title pattern varies, idea stays the same. topic = "everyday objects and technology". Test runs 30 Shorts, judged
+  by the hit rule (>= 3x the channel's median views). Old mixed-topic scripts wait in scripts/facts/parked.
+  facts_es and other languages keep the old mixed angles for now.
+- The hook's first visual must show the object itself, so the frame reads with the sound off.
+- Prefer topics from state/trends.json (weekly trend feed, key = channel) when they fit the channel; never force a bad fit.
 """
 import json, sys
 from pathlib import Path
@@ -20,8 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CH = sys.argv[sys.argv.index("--channel") + 1] if "--channel" in sys.argv else "facts"
 QUEUE, DONE = ROOT / "scripts" / CH / "queue", ROOT / "scripts" / CH / "done"
 # (lines, words); facts_ja counts characters (no spaces in Japanese; ~6-7 chars per second at speed 1.0)
-LIMITS = {"facts": ((3, 5), (60, 110)), "facts_es": ((3, 5), (55, 115)), "facts_ja": ((3, 5), (110, 290)),
-          "motivation": ((5, 9), (60, 150))}[CH]
+LIMITS = {"facts": ((3, 5), (60, 110)), "facts_es": ((3, 5), (55, 115)), "facts_pt": ((3, 5), (55, 115)), "facts_fr": ((3, 5), (55, 115)), "facts_hi": ((3, 5), (60, 135)), "facts_ja": ((3, 5), (110, 290)), "motivation": ((5, 9), (60, 150)), "motivation_es": ((5, 9), (60, 150))}[CH]  # (lines, words)
 HOOK_MAX = 16 if CH == "facts_ja" else 40  # on-screen hook_text characters
 # Motivation scripts must vary in structure (YouTube demonetizes samey template videos):
 # quote = one public-domain quote explained, list = "Marcus Aurelius on X" with 3 points, story = the author's life + lesson.
@@ -53,7 +59,7 @@ def check(path):
     for i, l in enumerate(lines, 1):
         if not l.get("text") or not l.get("visual"):
             errs.append(f"line {i} needs text and visual")
-    if CH == "motivation" and s.get("format") not in FORMATS:
+    if CH.startswith("motivation") and s.get("format") not in FORMATS:
         errs.append(f"format must be one of {FORMATS}")
     if len(s.get("hook_text", "")) > HOOK_MAX:
         errs.append(f"hook_text over {HOOK_MAX} chars")
@@ -79,7 +85,7 @@ def main():
         e = check(f)
         if e:
             bad += 1; print(f"{f.name}: " + "; ".join(e))
-    if CH == "motivation":
+    if CH.startswith("motivation"):
         fm = []
         for f in files:
             try:

@@ -1,0 +1,29 @@
+{
+ "id": "107",
+ "topic": "comida",
+ "title": "La piña también te come a ti",
+ "hook": "La piña también te come a ti.",
+ "hook_text": "LA PIÑA TE COME A TI",
+ "lines": [
+  {
+   "text": "Tiene bromelina, una mezcla de enzimas que descomponen proteínas.",
+   "visual": "pineapple",
+   "visual2": "pineapple slice"
+  },
+  {
+   "text": "Cuando la comes, ataca las proteínas de tu lengua y tus mejillas. Por eso arde.",
+   "visual": "eating pineapple",
+   "visual2": "tongue"
+  },
+  {
+   "text": "Por la misma razón, se usa para ablandar la carne.",
+   "visual": "marinating meat",
+   "visual2": "raw steak"
+  },
+  {
+   "text": "Tranquilo: tu lengua regenera esas células. Y si la cocinas, el calor desactiva la enzima.",
+   "visual": "grilled pineapple",
+   "visual2": "pineapple field"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "019",
+ "topic": "corpo humano",
+ "title": "Você nasceu com uns 100 ossos a mais",
+ "hook": "Você nasceu com uns 300 ossos.",
+ "hook_text": "VOCÊ NASCEU COM 300 OSSOS",
+ "lines": [
+  {
+   "text": "Um adulto tem 206. O resto não sumiu: foi se juntando com o tempo.",
+   "visual": "baby",
+   "visual2": "skeleton"
+  },
+  {
+   "text": "O crânio do bebê, por exemplo, tem partes separadas e moles. É a famosa moleira.",
+   "visual": "newborn baby",
+   "visual2": "baby head"
+  },
+  {
+   "text": "Isso ajuda na hora do parto e dá espaço pro cérebro crescer.",
+   "visual": "pregnant woman",
+   "visual2": "baby sleeping"
+  },
+  {
+   "text": "Os ossos vão se fundindo durante a infância e a adolescência, e alguns só terminam depois dos 20 anos.",
+   "visual": "x-ray bones",
+   "visual2": "teenager"
+  }
+ ]
+}

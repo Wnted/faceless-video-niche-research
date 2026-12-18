@@ -1,0 +1,29 @@
+{
+ "id": "118",
+ "topic": "comida",
+ "title": "La vainilla es una orquídea mexicana",
+ "hook": "La vainilla viene de una orquídea.",
+ "hook_text": "LA VAINILLA ES UNA ORQUÍDEA",
+ "lines": [
+  {
+   "text": "Es originaria de México, y los totonacas ya la cultivaban mucho antes de que llegaran los europeos.",
+   "visual": "vanilla orchid",
+   "visual2": "vanilla plant"
+  },
+  {
+   "text": "Fuera de México, la planta florecía pero casi no daba frutos, porque faltaban sus polinizadores naturales.",
+   "visual": "orchid flower",
+   "visual2": "greenhouse"
+  },
+  {
+   "text": "En 1841, Edmond Albius, un niño esclavizado de doce años en la isla de la Reunión, descubrió cómo polinizarla a mano.",
+   "visual": "vanilla flower",
+   "visual2": "tropical island"
+  },
+  {
+   "text": "Hoy casi toda la vainilla del mundo se sigue polinizando así, flor por flor.",
+   "visual": "vanilla pods",
+   "visual2": "vanilla beans"
+  }
+ ]
+}

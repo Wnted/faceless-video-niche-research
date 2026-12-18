@@ -1,0 +1,34 @@
+{
+ "id": "099",
+ "topic": "lugares prohibidos",
+ "title": "La cueva de cristales gigantes de México",
+ "hook": "Esta cueva mexicana esconde cristales gigantes.",
+ "hook_text": "CRISTALES GIGANTES EN MÉXICO",
+ "lines": [
+  {
+   "text": "Está a unos 300 metros bajo tierra, en una mina de Naica, Chihuahua.",
+   "visual": "crystal cave",
+   "visual2": "giant crystals"
+  },
+  {
+   "text": "Sus cristales de yeso llegan a medir once metros, casi como un autobús.",
+   "visual": "gypsum crystals",
+   "visual2": "cave"
+  },
+  {
+   "text": "Pero adentro la temperatura llega a 58 grados, con una humedad casi total.",
+   "visual": "cave explorers",
+   "visual2": "hot steam"
+  },
+  {
+   "text": "Los científicos solo podían entrar por pocos minutos y con trajes especiales.",
+   "visual": "protective suit",
+   "visual2": "cave headlamp"
+  },
+  {
+   "text": "En 2015 la mina dejó de bombear agua y la cueva volvió a inundarse.",
+   "visual": "flooded cave",
+   "visual2": "underground water"
+  }
+ ]
+}

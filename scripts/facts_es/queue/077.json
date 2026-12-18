@@ -1,0 +1,29 @@
+{
+ "id": "077",
+ "topic": "comida",
+ "title": "El kétchup se vendía como medicina",
+ "hook": "El kétchup se vendía como medicina.",
+ "hook_text": "EL KÉTCHUP ERA MEDICINA",
+ "lines": [
+  {
+   "text": "En la década de 1830, un médico de Ohio aseguró que el tomate curaba la diarrea y la indigestión.",
+   "visual": "tomatoes",
+   "visual2": "old pharmacy"
+  },
+  {
+   "text": "Pronto aparecieron las píldoras de tomate, vendidas como remedio para casi todo.",
+   "visual": "pills bottle",
+   "visual2": "vintage medicine bottle"
+  },
+  {
+   "text": "Algunas ni siquiera tenían tomate: eran simples laxantes.",
+   "visual": "pills closeup",
+   "visual2": "medicine"
+  },
+  {
+   "text": "La moda se acabó hacia 1850, y el kétchup terminó donde está hoy: junto a las papas fritas.",
+   "visual": "ketchup bottle",
+   "visual2": "french fries ketchup"
+  }
+ ]
+}

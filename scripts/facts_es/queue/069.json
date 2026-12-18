@@ -1,0 +1,29 @@
+{
+ "id": "069",
+ "topic": "animales",
+ "title": "Los cuervos recuerdan tu cara durante años",
+ "hook": "Los cuervos recuerdan tu cara.",
+ "hook_text": "LOS CUERVOS RECUERDAN TU CARA",
+ "lines": [
+  {
+   "text": "En Seattle, unos científicos atraparon cuervos usando una máscara.",
+   "visual": "crow",
+   "visual2": "scary mask"
+  },
+  {
+   "text": "Después, cada vez que alguien usaba esa máscara, los cuervos le graznaban y lo perseguían.",
+   "visual": "crows flying",
+   "visual2": "crow cawing"
+  },
+  {
+   "text": "Lo más raro: cuervos que nunca fueron atrapados también reaccionaban. Lo aprendieron de los otros.",
+   "visual": "flock of crows",
+   "visual2": "crow on branch"
+  },
+  {
+   "text": "Ese rencor duró al menos cinco años y pasó a cuervos que ni habían nacido.",
+   "visual": "crow closeup",
+   "visual2": "crow eye"
+  }
+ ]
+}

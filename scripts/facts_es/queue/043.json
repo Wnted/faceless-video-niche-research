@@ -1,0 +1,29 @@
+{
+ "id": "043",
+ "topic": "lugares prohibidos",
+ "title": "La bóveda que guarda semillas para el fin del mundo",
+ "hook": "Existe una bóveda para el fin del mundo.",
+ "hook_text": "LA BÓVEDA DEL FIN DEL MUNDO",
+ "lines": [
+  {
+   "text": "Está enterrada en una montaña de Svalbard, en el Ártico de Noruega.",
+   "visual": "svalbard",
+   "visual2": "arctic mountain snow"
+  },
+  {
+   "text": "Guarda más de un millón trescientas mil muestras de semillas de casi todo el planeta.",
+   "visual": "seeds",
+   "visual2": "seed bank"
+  },
+  {
+   "text": "Si una guerra o un desastre destruye un banco de semillas, los países pueden recuperar sus cultivos desde ahí.",
+   "visual": "wheat field",
+   "visual2": "farm crops"
+  },
+  {
+   "text": "Y no se puede visitar. Se abre solo unas pocas veces al año para recibir nuevas semillas.",
+   "visual": "steel door",
+   "visual2": "arctic snow"
+  }
+ ]
+}
