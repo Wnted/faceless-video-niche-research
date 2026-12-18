@@ -13,8 +13,8 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 - [x] 2026-12-17 (facts-es-60, facts-es-120) **Spanish queue to 60** scripts, fact-checked.
 ## Money plan 2026-12-18 (from docs/research-studies-2026-12-18.md + docs/money-audit-2026-12-18.md)
 Long-form earns ~10-30x per view vs Shorts (AIR: Shorts RPM 3-14% of long-form; education long-form RPM highest). From 2027-02-01 joining YPP = 1k subs + 8,000 long-form watch hours or 20M Shorts views/90 d; Shorts ad share needs 10M views/90 d. So: long-form is the money, Shorts are the funnel. English first. Build in this order:
-- [ ] **Long-form thumbnails** (bold 3-5 word text + object cutout, 2 variants A/B via learn arms) on every long-form upload. Biggest CTR lever for long-form.
-- [ ] **Long-form as "explained" education:** one topic per video (e.g. "The hidden history of everyday things, explained"), chapters, calm narration; not a pile of recycled Shorts. Write new long scripts (1,500-2,000 words) via the cloud writer; fact-checked. Target watch hours, not views.
+- [x] 2026-12-18 (longform-thumbs) **Long-form thumbnails** (bold 3-5 word text + object cutout, 2 variants A/B via learn arms) on every long-form upload. Biggest CTR lever for long-form.
+- [x] 2026-12-18 (longform-explained, 4 scripts queued; cloud writer to add more) **Long-form as "explained" education:** one topic per video (e.g. "The hidden history of everyday things, explained"), chapters, calm narration; not a pile of recycled Shorts. Write new long scripts (1,500-2,000 words) via the cloud writer; fact-checked. Target watch hours, not views.
 - [x] 2026-12-18 (hit-streak) **Hit streak follower** (views are now stored per video in state/videos*.json as `views`).
 - [ ] **Sound-off first frame** for facts + quiz.
 - [x] 2026-12-18 (inauthentic-guard) **Inauthentic-content guard:** YouTube judges about the last 30 uploads; add a check that no two of the last 30 videos on a channel share title pattern + hook layout + caption look + first clip.
@@ -42,7 +42,7 @@ Long-form earns ~10-30x per view vs Shorts (AIR: Shorts RPM 3-14% of long-form; 
 - [x] Trend feed (branch trend-feed): weekly research of what facts/quiz/stoic topics trend (last 30 days), write state/trends.json that the cloud writer reads for topic choice.
 - [x] 2026-12-17 (clip-audit, qa-fixes) Clip relevance audit: render one facts video, extract a frame per line, check it matches the narration; tighten search terms or add a fallback list.
 - [x] 2026-12-18 (facts-hi) Hindi facts channel `facts_hi` (huge views, low RPM) after PT works.
-- [ ] in progress 2026-12-18 (longform-thumbs) Thumbnails for long-form: bold text + cutout, A/B through learn arms.
+- [x] 2026-12-18 (longform-thumbs) Thumbnails for long-form: bold text + cutout, A/B through learn arms.
 - [ ] Quiz long-form in Spanish.
 
 ## Done
