@@ -25,6 +25,7 @@ LANG = {
         intro="{hook}. Here are {n} facts in {k} chapters, and every one of them is true. "
               "Grab a drink, get comfortable, and see how many you already knew.",
         last="Stay to the end, because the last chapters are the strangest.",
+        tease="{t} We'll get to that one later.",
         next="Next up.", end="Subscribe for a new long fact video every week.",
         title="{n} {hook} | Compilation #{ep}", chapters="Chapters:", intro_ch="Intro",
         desc_top="{n} facts in {k} chapters. Which one surprised you most? Tell us in the comments.",
@@ -39,6 +40,7 @@ LANG = {
         intro="{hook}. Aquí tienes {n} datos en {k} capítulos, y todos son reales. "
               "Ponte cómodo y cuenta cuántos ya conocías.",
         last="Quédate hasta el final, porque los últimos capítulos son los más extraños.",
+        tease="{t} Llegaremos a eso más adelante.",
         next="Sigamos.", end="Suscríbete para un video largo de datos curiosos cada semana.",
         title="{n} {hook} | Recopilación #{ep}", chapters="Capítulos:", intro_ch="Introducción",
         desc_top="{n} datos curiosos en {k} capítulos. ¿Cuál te sorprendió más? Cuéntanos en los comentarios.",
@@ -90,6 +92,23 @@ def candidates(ch, used, everything=False):
     return out
 
 
+def cold_open(picked, intro_text, hook, L):
+    """Intro that opens on the strangest claim from the LAST chapter (open loop: the payoff is at the end),
+    with that claim on screen + its clip from frame 0 (sound-off), then the usual intro. Plain intro if anything is off."""
+    plain = {"hook": intro_text, "hook_text": hook.upper(),
+             "lines": [{"text": L["last"], "visual": picked[0]["lines"][0]["visual"]}]}
+    try:
+        tsc = picked[-1]; claim = str(tsc.get("hook", "")).strip()
+        if claim and claim[-1] not in ".!?": claim += "."
+        if len(picked) < 2 or not claim or "tease" not in L: return plain
+        return {"hook": L["tease"].format(t=claim), "hook_text": (tsc.get("hook_text") or hook).upper(),
+                "hook_visual": facts.hook_visual(tsc),
+                "lines": [{"text": intro_text, "visual": picked[0]["lines"][0]["visual"]},
+                          {"text": L["last"], "visual": picked[0]["lines"][-1]["visual"]}]}
+    except Exception as e:
+        print("cold open skipped:", e); return plain
+
+
 def chapterize(sc, i, last, L=LANG["facts"]):
     return {**sc, "hook": sc["title"] + ".", "hook_text": sc["title"].upper(), "cta": L["end"] if last else L["next"]}
 
@@ -113,7 +132,8 @@ def main():
     picked, t = [], 0.0
     intro_line = lambda n, k: L["intro"].format(hook=hook, n=n, k=k)
     LAST = L["last"]
-    t_intro = sum(len(tts(x, voice)) / R.SR + 0.25 for x in (intro_line(40, 10), LAST)) + 0.4  # +-1 s vs the real counts
+    TEASE_SEC = 5.0  # allowance for the cold-open teaser (one hook sentence), spoken before the intro
+    t_intro = sum(len(tts(x, voice)) / R.SR + 0.25 for x in (intro_line(40, 10), LAST)) + 0.4 + TEASE_SEC  # +-1 s vs the real counts
     for sc in scripts:
         d = seg_dur(chapterize(sc, len(picked), False, L), tts, voice)
         if t_intro + t + d > hi: continue
@@ -125,9 +145,7 @@ def main():
     out = ROOT / a.out; out.mkdir(exist_ok=True); tmp = Path(tempfile.mkdtemp())
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     n = sum(len(s["lines"]) for s in picked)
-    intro = {"hook": intro_line(n, len(picked)), "hook_text": hook.upper(),
-             "lines": [{"text": LAST,
-                        "visual": picked[0]["lines"][0]["visual"]}]}
+    intro = cold_open(picked, intro_line(n, len(picked)), hook, L)
     parts, chapters, t = [tmp / "intro.mp4"], [(0.0, L["intro_ch"])], 0.0
     t += facts.build(intro, voice, 0, parts[0], tts, seed, badge=None, size=(1920, 1080), cta=False)
     for i, sc in enumerate(picked):
