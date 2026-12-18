@@ -3,12 +3,16 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'src/dashboard.py', '.github/workflows/pages.yml']
   schedule:
-    - cron: '23 7 * * *'
+    - cron: '23 */3 * * *'   # stats dashboard (/stats/) stays fresh even if a trigger is missed
+  workflow_run:   # rebuild the stats dashboard after every upload / learn / report run (live channels)
+    workflows: [produce, produce-facts, longform-quiz, longform-facts, longform-explained, longform, learn, report]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -32,6 +36,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python site/build.py --out _site
+      - name: Stats dashboard (/stats/)
+        env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}", GH_TOKEN: "${{ github.token }}"}
+        run: python src/dashboard.py --out _site/stats
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

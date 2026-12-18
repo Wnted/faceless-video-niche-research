@@ -1,0 +1,30 @@
+{
+ "id": "029",
+ "topic": "日用品",
+ "pattern": "naze",
+ "title": "ビール瓶の王冠、ギザギザはいくつ？",
+ "hook": "ビール瓶の王冠のギザギザは、21個と決まっています。",
+ "hook_text": "王冠のギザギザは21個",
+ "lines": [
+  {
+   "text": "王冠は1892年に、アメリカのウィリアム・ペインターが発明しました。最初は24個でしたが、今の規格は21個です。",
+   "visual": "beer bottle cap",
+   "visual2": "bottle cap closeup"
+  },
+  {
+   "text": "21個は、瓶の口をしっかり閉じつつ、栓抜きで開けやすい数として、落ち着いた数字です。",
+   "visual": "bottle opener",
+   "visual2": "opening beer bottle"
+  },
+  {
+   "text": "少なすぎると隙間ができて、泡が抜け、多すぎると固くて開けにくくなります。",
+   "visual": "beer foam",
+   "visual2": "beer bottles"
+  },
+  {
+   "text": "今も世界の多くの王冠が、この21個のギザギザで作られています。",
+   "visual": "crown caps",
+   "visual2": "bottle caps pile"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "040",
+ "topic": "動物",
+ "pattern": "naze",
+ "title": "猫のゴロゴロ、なぜ鳴らす？",
+ "hook": "猫のゴロゴロは、うれしいときだけの音ではありません。",
+ "hook_text": "ゴロゴロの本当の意味",
+ "lines": [
+  {
+   "text": "猫は、なでられて気持ちいいときだけでなく、不安なときや、痛いときにも喉を鳴らします。",
+   "visual": "cat purring",
+   "visual2": "cat sleeping"
+  },
+  {
+   "text": "音の高さは、1秒間に約25回から150回の振動で、喉の筋肉が素早く動いて出しています。",
+   "visual": "cat throat",
+   "visual2": "cat closeup"
+  },
+  {
+   "text": "子猫は生まれて数日から、この音で母猫に、自分はここにいると伝えます。",
+   "visual": "kitten mother cat",
+   "visual2": "kittens"
+  },
+  {
+   "text": "だから猫のゴロゴロは、気持ちを落ち着けるための、猫なりの安心の合図なんです。",
+   "visual": "cat lap",
+   "visual2": "cat relaxed"
+  }
+ ]
+}

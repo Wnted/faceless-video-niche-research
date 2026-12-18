@@ -1,0 +1,30 @@
+{
+ "id": "031",
+ "topic": "体",
+ "pattern": "naze",
+ "title": "爪、なぜ指によって伸びる速さが違う？",
+ "hook": "爪が一番速く伸びるのは、中指です。",
+ "hook_text": "いちばん速い指は？",
+ "lines": [
+  {
+   "text": "手の爪は、ひと月に約3ミリ伸びて、足の爪より、3倍から4倍の速さです。",
+   "visual": "fingernails",
+   "visual2": "hands closeup"
+  },
+  {
+   "text": "指ごとに差があり、長い指ほど速く、短い親指や小指は、少しゆっくりです。",
+   "visual": "hand fingers",
+   "visual2": "long fingers"
+  },
+  {
+   "text": "夏は冬より少し速く、利き手の爪も、反対の手より少し速く伸びます。",
+   "visual": "summer hand",
+   "visual2": "writing hand"
+  },
+  {
+   "text": "伸びきった爪は、指の先を守って、細かいものをつまむのを助けています。",
+   "visual": "picking small object",
+   "visual2": "fingertips"
+  }
+ ]
+}

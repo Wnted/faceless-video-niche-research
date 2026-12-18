@@ -1,0 +1,418 @@
+{
+ "id": "008",
+ "title": "The Beach Drawing Hidden on Everything You Buy",
+ "topic": "everyday objects and technology",
+ "pattern": "hidden_story",
+ "hook_text": "IT STARTED AS LINES IN THE SAND",
+ "thumb_text": "The Barcode, Explained",
+ "hook": "The barcode on almost everything you buy began as four fingers dragged through the sand on a Miami beach. The man who drew it got the idea from Morse code. It then took twenty five years, a laser and a pack of chewing gum before a shop scanned one for real. Here is the story.",
+ "description": "The barcode started as lines drawn in beach sand by a young engineer who knew Morse code. This video explains the bullseye patent that came decades too early, the failed railway version, how a 12 digit code catches its own mistakes, the 666 rumour, and the pack of gum that became the first product ever scanned.",
+ "chapters": [
+  {
+   "heading": "The question in the hallway",
+   "lines": [
+    {
+     "text": "In 1948, a graduate student named Bernard Silver was walking through a hallway at the Drexel Institute of Technology in Philadelphia.",
+     "visual": "university hallway",
+     "visual2": "old college"
+    },
+    {
+     "text": "He overheard a supermarket executive talking to one of the deans. The man had a problem, and he wanted the university to solve it.",
+     "visual": "businessman talking",
+     "visual2": "meeting"
+    },
+    {
+     "text": "Checkout lines were slow. Every price had to be read and typed in by hand, and mistakes were common.",
+     "visual": "cash register",
+     "visual2": "supermarket checkout"
+    },
+    {
+     "text": "Shops also had no easy way to know what they had sold, so keeping shelves stocked was mostly guesswork.",
+     "visual": "supermarket shelves",
+     "visual2": "grocery store"
+    },
+    {
+     "text": "He wanted a way to capture product information automatically at the checkout.",
+     "visual": "shopping cart",
+     "visual2": "grocery bags"
+    },
+    {
+     "text": "Think about what that meant in the 1940s. No computers in shops, no lasers, no scanners. Just a person, a price tag and a cash register with mechanical keys.",
+     "visual": "vintage cash register",
+     "visual2": "old shop"
+    },
+    {
+     "text": "The dean said no. It was not the kind of research the school did.",
+     "visual": "closed door",
+     "visual2": "office desk"
+    },
+    {
+     "text": "But Silver could not stop thinking about it. He told his friend Joseph Woodland, a young teacher at the school.",
+     "visual": "two men talking",
+     "visual2": "old photograph"
+    },
+    {
+     "text": "Woodland was gripped. He left his job and moved to his grandparents' apartment in Miami Beach to work on the problem full time.",
+     "visual": "miami beach",
+     "visual2": "palm trees"
+    },
+    {
+     "text": "He had one important skill from his childhood. As a Boy Scout, he had learned Morse code.",
+     "visual": "morse code",
+     "visual2": "telegraph key"
+    },
+    {
+     "text": "And that skill was about to turn into one of the most used inventions on earth. But how do you turn dots and dashes into a picture?",
+     "visual": "telegraph key",
+     "visual2": "morse code"
+    }
+   ]
+  },
+  {
+   "heading": "Four fingers in the sand",
+   "lines": [
+    {
+     "text": "The story Woodland told years later goes like this. He was sitting on the beach, thinking about how to put information onto a product.",
+     "visual": "beach sand",
+     "visual2": "sitting on beach"
+    },
+    {
+     "text": "Morse code was already a way to turn information into simple marks. Dots and dashes.",
+     "visual": "morse code tape",
+     "visual2": "telegraph"
+    },
+    {
+     "text": "Without thinking, he pushed four fingers into the sand and pulled them toward himself.",
+     "visual": "hand in sand",
+     "visual2": "fingers sand"
+    },
+    {
+     "text": "He looked down and saw four lines. Then the idea hit.",
+     "visual": "lines in sand",
+     "visual2": "sand pattern"
+    },
+    {
+     "text": "What if the dots and dashes were stretched downward into thin lines and thick lines?",
+     "visual": "black lines",
+     "visual2": "striped pattern"
+    },
+    {
+     "text": "A scanner would not need to read letters. It would only need to see the difference between dark and light, and thin and thick.",
+     "visual": "black and white",
+     "visual2": "light and shadow"
+    },
+    {
+     "text": "Wait. That is the whole barcode. Born in a few seconds on a beach, from a scout's code and some sand.",
+     "visual": "beach waves",
+     "visual2": "sand closeup"
+    },
+    {
+     "text": "Woodland then made one big change. He bent the lines into circles, like a target.",
+     "visual": "target bullseye",
+     "visual2": "circles"
+    },
+    {
+     "text": "A round code looks the same from every direction, so a scanner could read it no matter how a product was turned.",
+     "visual": "spinning disc",
+     "visual2": "circular pattern"
+    },
+    {
+     "text": "Picture a target on a can of soup. You could put the can down any way you liked, and the pattern would still face the reader.",
+     "visual": "soup can",
+     "visual2": "target circles"
+    },
+    {
+     "text": "Woodland and Silver filed a patent in 1949. It was granted in October 1952.",
+     "visual": "patent document",
+     "visual2": "old paper"
+    },
+    {
+     "text": "So they had a working idea and a patent. Why did it take more than twenty years before a shop actually used it?",
+     "visual": "old paper",
+     "visual2": "patent document"
+    }
+   ]
+  },
+  {
+   "heading": "An invention born too early",
+   "lines": [
+    {
+     "text": "The problem was the reader. To scan a code, you need a bright, narrow light and a fast way to make sense of what bounces back.",
+     "visual": "light beam",
+     "visual2": "flashlight"
+    },
+    {
+     "text": "Woodland and Silver built an early reader using a very powerful light bulb, about 500 watts.",
+     "visual": "light bulb",
+     "visual2": "bright lamp"
+    },
+    {
+     "text": "It worked, but barely. The light was so intense it could char the paper it was reading.",
+     "visual": "burning paper",
+     "visual2": "smoke"
+    },
+    {
+     "text": "And the electronics to decode the signal were huge and expensive. Computers in the 1950s filled entire rooms.",
+     "visual": "old computer",
+     "visual2": "vintage computer room"
+    },
+    {
+     "text": "Woodland went to work at IBM. The pair sold their patent to the electronics company Philco for 15,000 dollars.",
+     "visual": "old office",
+     "visual2": "money cash"
+    },
+    {
+     "text": "In 1963, Bernard Silver died young, at just 38, before he could see his idea in a single shop.",
+     "visual": "old grave",
+     "visual2": "memorial"
+    },
+    {
+     "text": "For years, the barcode was an answer waiting for a world that could use it. The patent even ran out before any shop put it to work.",
+     "visual": "calendar pages",
+     "visual2": "hourglass"
+    },
+    {
+     "text": "Meanwhile, the railways tried something similar. In the late 1960s, freight cars across North America got coloured striped labels, so trackside scanners could identify them.",
+     "visual": "freight train",
+     "visual2": "railway cars"
+    },
+    {
+     "text": "It was a mess. Dirt, rain and grime covered the labels, and the scanners kept misreading them. The system was dropped.",
+     "visual": "dirty train",
+     "visual2": "muddy wheels"
+    },
+    {
+     "text": "But two new technologies were arriving. Lasers, and small cheap computer chips.",
+     "visual": "laser beam",
+     "visual2": "computer chip"
+    },
+    {
+     "text": "And with them, the grocery industry finally decided to act. So which design would win?",
+     "visual": "computer chip",
+     "visual2": "laser beam"
+    }
+   ]
+  },
+  {
+   "heading": "The battle of the codes",
+   "lines": [
+    {
+     "text": "In 1972, a Kroger supermarket in Cincinnati tested a bullseye code, similar to Woodland's original design, built by the company RCA.",
+     "visual": "supermarket 1970s",
+     "visual2": "vintage grocery"
+    },
+    {
+     "text": "But the bullseye had a weakness. When printing presses ran fast, the ink smeared in the direction the paper moved, and the circles blurred.",
+     "visual": "printing press",
+     "visual2": "ink smudge"
+    },
+    {
+     "text": "Meanwhile, the American grocery industry had formed a committee to choose a single standard code for all products.",
+     "visual": "boardroom",
+     "visual2": "business meeting"
+    },
+    {
+     "text": "Several companies sent proposals. At IBM, an engineer named George Laurer was asked to design one.",
+     "visual": "engineer desk",
+     "visual2": "drafting"
+    },
+    {
+     "text": "Laurer moved away from circles. He used straight rectangular bars, which print cleanly even when the ink smears along the lines.",
+     "visual": "barcode closeup",
+     "visual2": "printed label"
+    },
+    {
+     "text": "In April 1973, the committee chose IBM's design. It became the Universal Product Code, or UPC.",
+     "visual": "barcode scan",
+     "visual2": "product label"
+    },
+    {
+     "text": "Woodland, who was working at IBM at the time, was involved in the effort. The beach idea had come home.",
+     "visual": "beach sunset",
+     "visual2": "sand lines"
+    },
+    {
+     "text": "Every product would get its own 12 digit number. And the bars would encode that number in a way a laser could read in a fraction of a second.",
+     "visual": "numbers",
+     "visual2": "laser scanner"
+    },
+    {
+     "text": "But a scanner can misread. A smudge, a crease, a bad angle. So how does a barcode know when it has been read wrong?",
+     "visual": "laser scanner",
+     "visual2": "numbers"
+    }
+   ]
+  },
+  {
+   "heading": "The secret math in the bars",
+   "lines": [
+    {
+     "text": "Look at a normal UPC barcode and you will see 12 digits underneath. The last one is special. It is called the check digit.",
+     "visual": "barcode numbers",
+     "visual2": "product box"
+    },
+    {
+     "text": "It is calculated from the other 11. Add up the digits in the odd positions and multiply by three. Then add the digits in the even positions.",
+     "visual": "calculator",
+     "visual2": "math numbers"
+    },
+    {
+     "text": "The check digit is whatever number brings that total up to the next multiple of ten.",
+     "visual": "math equation",
+     "visual2": "chalkboard"
+    },
+    {
+     "text": "When a scanner reads a code, it runs the same calculation. If the numbers do not fit, it rejects the scan, and the cashier hears no beep.",
+     "visual": "scanner beep",
+     "visual2": "checkout counter"
+    },
+    {
+     "text": "Try it on a product with a 12 digit code. Grab a cereal box, do the sum with the first 11 digits, and see if you land on the last one.",
+     "visual": "cereal box",
+     "visual2": "kitchen pantry"
+    },
+    {
+     "text": "It is a tiny piece of maths that runs millions of times an hour without anyone noticing.",
+     "visual": "numbers flowing",
+     "visual2": "data stream"
+    },
+    {
+     "text": "A single misread digit will always break the check, so it is caught.",
+     "visual": "error message",
+     "visual2": "red light"
+    },
+    {
+     "text": "There is a second trick. Each digit is drawn with two bars and two spaces. The digits on the left half are drawn as mirror images of those on the right.",
+     "visual": "mirror image",
+     "visual2": "reflection"
+    },
+    {
+     "text": "That lets the scanner tell which half it is reading, so you can swipe the product upside down or backwards and it still works.",
+     "visual": "upside down",
+     "visual2": "grocery scanning"
+    },
+    {
+     "text": "Now, a strange rumour. Some people claim every barcode hides the number 666, because the tall guard bars at the start, middle and end look like the code for six.",
+     "visual": "dark symbol",
+     "visual2": "mysterious"
+    },
+    {
+     "text": "Laurer himself answered this. The guard bars look similar to a six, but they are not digits. They are only there to tell the scanner where the code starts, stops and splits.",
+     "visual": "old engineer",
+     "visual2": "interview"
+    },
+    {
+     "text": "So the code was ready, the math was ready, and the scanners were ready. What would be the very first thing scanned?",
+     "visual": "interview",
+     "visual2": "old engineer"
+    }
+   ]
+  },
+  {
+   "heading": "A pack of gum makes history",
+   "lines": [
+    {
+     "text": "On June 26, 1974, at a Marsh supermarket in the small town of Troy, Ohio, a shopper put a pack of chewing gum on the counter.",
+     "visual": "small town ohio",
+     "visual2": "supermarket"
+    },
+    {
+     "text": "It was a 10 pack of Wrigley's Juicy Fruit, and it cost 67 cents.",
+     "visual": "chewing gum",
+     "visual2": "gum pack"
+    },
+    {
+     "text": "The shopper was Clyde Dawson, the head of research at Marsh. The cashier was Sharon Buchanan.",
+     "visual": "cashier",
+     "visual2": "checkout"
+    },
+    {
+     "text": "Just after eight in the morning, the gum slid across the new scanner, and the register beeped.",
+     "visual": "scanner beep",
+     "visual2": "laser scanner"
+    },
+    {
+     "text": "That pack of gum is now kept by the Smithsonian's National Museum of American History.",
+     "visual": "museum exhibit",
+     "visual2": "smithsonian"
+    },
+    {
+     "text": "Why gum? It is often said that Marsh wanted to prove a scanner could read even a small product with a curved, crinkly wrapper.",
+     "visual": "gum wrapper",
+     "visual2": "small package"
+    },
+    {
+     "text": "At first, shops were slow to follow. Scanners were expensive, and products needed codes printed on them first.",
+     "visual": "empty store",
+     "visual2": "old shop"
+    },
+    {
+     "text": "But as more manufacturers added barcodes, the system snowballed. Checkout lines sped up, and shops could suddenly track every sale.",
+     "visual": "busy supermarket",
+     "visual2": "checkout line"
+    },
+    {
+     "text": "That data changed retail. Stores learned exactly what sold, when and where. Warehouses, airlines, hospitals and parcel companies adopted barcodes too.",
+     "visual": "warehouse",
+     "visual2": "airport luggage"
+    },
+    {
+     "text": "In 1992, Joseph Woodland received the National Medal of Technology from the President of the United States.",
+     "visual": "medal ceremony",
+     "visual2": "white house"
+    },
+    {
+     "text": "Hospitals use them to match the right medicine to the right patient. Airlines use them to follow your suitcase from one country to another.",
+     "visual": "hospital wristband",
+     "visual2": "luggage tag"
+    },
+    {
+     "text": "The codes even show up in nature research. Scientists have glued tiny barcodes onto bees to follow them as they fly in and out of the hive.",
+     "visual": "bees hive",
+     "visual2": "honey bee"
+    },
+    {
+     "text": "Today, barcodes are scanned billions of times every single day around the world.",
+     "visual": "barcode scanning",
+     "visual2": "store shelves"
+    },
+    {
+     "text": "Newer codes, like the square QR code, carry far more information. But the basic idea is still the one from the beach.",
+     "visual": "qr code",
+     "visual2": "phone scanning"
+    },
+    {
+     "text": "Dark and light. Thick and thin. A pattern a machine can read faster than a human can blink.",
+     "visual": "black white stripes",
+     "visual2": "eye blink"
+    },
+    {
+     "text": "So the next time you hear that little beep at the checkout, picture a young man sitting on Miami Beach in 1949.",
+     "visual": "miami beach",
+     "visual2": "beach sunset"
+    },
+    {
+     "text": "He drags four fingers through the sand, looks down, and sees the future in the lines.",
+     "visual": "hand in sand",
+     "visual2": "sand lines"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "Smithsonian Magazine, The History of the Bar Code, 2015",
+  "GS1, Marsh holds place of honor in history of GS1 barcode, and press release on the first barcode scan, 2014",
+  "IBM, The Universal Product Code (IBM history)",
+  "US Patent 2,612,994, Classifying apparatus and method, Woodland and Silver, 1952",
+  "HISTORY, June 26 1974, first barcode scan"
+ ],
+ "tags": [
+  "barcode",
+  "upc",
+  "barcode history",
+  "joseph woodland",
+  "invention history",
+  "everyday objects",
+  "explained"
+ ]
+}

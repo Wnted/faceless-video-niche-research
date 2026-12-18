@@ -1,0 +1,30 @@
+{
+ "id": "034",
+ "topic": "動物",
+ "pattern": "naze",
+ "title": "犬、なぜ口を開けてハアハアする？",
+ "hook": "犬は、人間のように汗をかいて体を冷やせません。",
+ "hook_text": "犬は汗で冷やせない",
+ "lines": [
+  {
+   "text": "犬が汗をかけるのは、主に肉球だけで、体全体の熱は、汗では逃げません。",
+   "visual": "dog paw",
+   "visual2": "dog paws"
+  },
+  {
+   "text": "そこで、口を開けて速く息をして、舌と口の中の水分を蒸発させ、体を冷やします。",
+   "visual": "dog panting",
+   "visual2": "dog tongue"
+  },
+  {
+   "text": "これはパンティングと呼ばれ、1分間に300回から400回も息をすることもあります。",
+   "visual": "dog running",
+   "visual2": "dog summer"
+  },
+  {
+   "text": "だから夏は、車の中に犬を残すと、とても危険なんです。",
+   "visual": "hot car",
+   "visual2": "dog water bowl"
+  }
+ ]
+}

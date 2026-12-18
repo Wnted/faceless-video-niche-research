@@ -1,0 +1,30 @@
+{
+ "id": "027",
+ "topic": "飛行機・鉄道",
+ "pattern": "naze",
+ "title": "電車、なぜカーブを曲がれる？",
+ "hook": "電車の車輪は、じつは少し斜めの形をしています。",
+ "hook_text": "車輪は円すい形",
+ "lines": [
+  {
+   "text": "車輪の踏面は、円すいのような形で、外側が細く、内側が太くなっています。",
+   "visual": "train wheel",
+   "visual2": "train wheels track"
+  },
+  {
+   "text": "カーブでは車体が外側に寄るので、外側の車輪が太い部分に乗り、内側の車輪は細い部分に乗ります。",
+   "visual": "train curve",
+   "visual2": "railway curve"
+  },
+  {
+   "text": "すると外側の車輪の方が、一回転で長く進み、自然にカーブを曲がれます。",
+   "visual": "railway track",
+   "visual2": "train turning"
+  },
+  {
+   "text": "ハンドルもなく、小さな傾きだけで電車は曲がっているんです。",
+   "visual": "train driving",
+   "visual2": "train station"
+  }
+ ]
+}

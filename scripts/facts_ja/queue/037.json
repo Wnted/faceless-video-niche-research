@@ -1,0 +1,30 @@
+{
+ "id": "037",
+ "topic": "日用品",
+ "pattern": "kinshi",
+ "title": "1円玉だけ、水に浮く理由",
+ "hook": "日本の硬貨で、水に浮くのは1円玉だけです。",
+ "hook_text": "1円玉は水に浮く",
+ "lines": [
+  {
+   "text": "1円玉は、アルミでできていて、重さはちょうど1グラムです。",
+   "visual": "one yen coin",
+   "visual2": "japanese coin"
+  },
+  {
+   "text": "アルミは軽いので、水の表面張力で、そっと置けば、沈まずに浮かべます。",
+   "visual": "coin on water",
+   "visual2": "water surface"
+  },
+  {
+   "text": "5円玉や10円玉は、銅が入っていて、重すぎるので、水に入れるとすぐ沈みます。",
+   "visual": "coins sinking",
+   "visual2": "copper coin"
+  },
+  {
+   "text": "じつは1円玉を作るのには、1円以上のお金がかかっているんです。",
+   "visual": "japanese yen",
+   "visual2": "coin factory"
+  }
+ ]
+}

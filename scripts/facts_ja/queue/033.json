@@ -1,0 +1,30 @@
+{
+ "id": "033",
+ "topic": "動物",
+ "pattern": "naze",
+ "title": "猫、なぜ甘いものを感じない？",
+ "hook": "猫は、甘味をまったく感じません。",
+ "hook_text": "猫は甘味を感じない",
+ "lines": [
+  {
+   "text": "甘味を感じるのに必要な遺伝子が、猫では壊れていて、働かないからです。",
+   "visual": "cat eating",
+   "visual2": "cat food bowl"
+  },
+  {
+   "text": "猫は肉を食べて生きる動物で、甘い果物や糖を探す必要が、あまりありませんでした。",
+   "visual": "cat hunting",
+   "visual2": "cat mouse"
+  },
+  {
+   "text": "だから猫がアイスを舐めても、甘いからではなく、脂肪やミルクの味が好きなだけです。",
+   "visual": "cat licking",
+   "visual2": "cat milk"
+  },
+  {
+   "text": "なお、犬は甘味を感じるので、お菓子には要注意です。",
+   "visual": "dog sweets",
+   "visual2": "dog eating"
+  }
+ ]
+}

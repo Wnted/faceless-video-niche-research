@@ -1,0 +1,30 @@
+{
+ "id": "035",
+ "topic": "日用品",
+ "pattern": "naze",
+ "title": "電子レンジ、なぜ偶然から生まれた？",
+ "hook": "電子レンジは、ポケットのチョコが溶けたことから生まれました。",
+ "hook_text": "チョコが溶けた",
+ "lines": [
+  {
+   "text": "1945年、アメリカの技術者パーシー・スペンサーは、レーダー用の装置のそばで作業していました。",
+   "visual": "microwave oven",
+   "visual2": "engineer radar"
+  },
+  {
+   "text": "すると、ポケットに入れていたチョコバーが、ドロドロに溶けているのに気づきます。",
+   "visual": "chocolate melting",
+   "visual2": "chocolate bar"
+  },
+  {
+   "text": "次にポップコーンの粒を置くと、はじけ、卵を置くと、破裂しました。",
+   "visual": "popcorn",
+   "visual2": "popcorn kernels"
+  },
+  {
+   "text": "これが電子レンジのはじまりで、最初の製品は、冷蔵庫ほどの大きさでした。",
+   "visual": "old microwave",
+   "visual2": "microwave kitchen"
+  }
+ ]
+}

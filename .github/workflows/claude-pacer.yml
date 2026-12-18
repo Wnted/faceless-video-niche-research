@@ -89,6 +89,7 @@ jobs:
             You work on Jacob's faceless video business (this repo: GitHub Actions makes and uploads YouTube Shorts and long-form). Goal: the most money.
             Task for this run: ${{ inputs.task || 'the top open item in docs/backlog.md' }}.
             Rules:
+            MAXED-OUT RULE (Jacob 2026-12-18): only quiz and facts are live. Never start work for a new channel/language until a live channel is maxed out (docs/backlog.md top). Put all work into making quiz + facts earn more.
             1. Read docs/backlog.md. Pick the highest open `[ ]` item that is not "in progress" and needs no sign-in, payment or identity from Jacob. Skip Hindi (never launch Hindi). Do up to ${{ steps.pace.outputs.items }} items, one after another, each through steps 2-5 before starting the next. Prefer items that earn the most money soonest (long-form, retention, hits, new high-RPM channels). If the backlog has fewer open items, add valuable new ones first (research docs/research-studies-2026-12-18.md and docs/money-audit-2026-12-18.md).
             2. Make branch pacer/<short-slug> from origin/main. Implement it. Never break uploads: new steps must fail soft.
             3. Check locally: python -m py_compile on changed .py files, python src/check_scripts.py, python -m pytest -q if tests exist.

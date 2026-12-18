@@ -1,0 +1,30 @@
+{
+ "id": "024",
+ "topic": "飛行機・鉄道",
+ "pattern": "naze",
+ "title": "飛行機の窓、なぜ小さな穴がある？",
+ "hook": "飛行機の窓の下の方に、小さな穴があります。",
+ "hook_text": "窓の小さな穴",
+ "lines": [
+  {
+   "text": "この穴は、水抜き穴と呼ばれていて、窓が三重になっている構造の一部です。",
+   "visual": "airplane window",
+   "visual2": "airplane window view"
+  },
+  {
+   "text": "外側と中の窓のあいだの空気を、気圧の低い外へゆっくり逃がしています。",
+   "visual": "airplane cabin",
+   "visual2": "airplane wing"
+  },
+  {
+   "text": "おかげで、気圧の差が、いちばん外側の厚い窓だけにかかるようになります。",
+   "visual": "airplane sky",
+   "visual2": "airplane clouds"
+  },
+  {
+   "text": "さらに、窓の内側が曇ったり、霜がついたりするのも、この穴が防いでいます。",
+   "visual": "frost window",
+   "visual2": "airplane window clouds"
+  }
+ ]
+}

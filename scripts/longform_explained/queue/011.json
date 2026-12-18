@@ -1,0 +1,404 @@
+{
+ "id": "011",
+ "title": "Why Is the Sky Blue, and Why Isn't It Violet?",
+ "topic": "science and nature",
+ "pattern": "why_question",
+ "hook_text": "THE SKY SHOULD BE VIOLET",
+ "thumb_text": "Why the Sky Is Blue",
+ "hook": "By the physics, the sky should look violet, not blue. Air scatters violet light even more strongly than blue. And on Mars the colours flip completely, with a butterscotch sky by day and blue sunsets. The real reason we see blue is part physics and part a trick in your own eyes. Here it is.",
+ "description": "Why is the sky blue, and not violet? This video explains how sunlight is split, how a Victorian physicist found the rule behind the blue sky, why sunsets turn red, how a volcano made people call the fire brigade, why clouds are white, why Mars has blue sunsets, and the surprising part your own eyes play.",
+ "chapters": [
+  {
+   "heading": "A question children ask",
+   "lines": [
+    {
+     "text": "It is one of the first science questions almost every child asks. Why is the sky blue?",
+     "visual": "blue sky",
+     "visual2": "child looking up"
+    },
+    {
+     "text": "Most adults cannot answer it. And the ones who can often stop at half the answer.",
+     "visual": "parent child",
+     "visual2": "family outdoors"
+    },
+    {
+     "text": "Because the full answer leads somewhere unexpected. The sky, by the physics, should look violet.",
+     "visual": "violet sky",
+     "visual2": "purple light"
+    },
+    {
+     "text": "To understand why, we need to start with sunlight itself.",
+     "visual": "sunlight",
+     "visual2": "sun rays"
+    },
+    {
+     "text": "Sunlight looks white. But it is not one colour. It is a mix of all the colours of the rainbow.",
+     "visual": "white light",
+     "visual2": "rainbow"
+    },
+    {
+     "text": "In the 1660s, Isaac Newton showed this with a glass prism. He let a thin beam of sunlight into a dark room and split it into a band of colours.",
+     "visual": "glass prism",
+     "visual2": "light spectrum"
+    },
+    {
+     "text": "Then he used a second prism to mix the colours back into white light. White, he showed, is all of them together.",
+     "visual": "prism rainbow",
+     "visual2": "light beam"
+    },
+    {
+     "text": "It sounds simple now. In Newton's time, many people believed colours were added to light by the glass. His second prism proved that the colours were there all along.",
+     "visual": "old laboratory",
+     "visual2": "candle light"
+    },
+    {
+     "text": "Each colour is a wave of light with a different length. Red waves are the longest we can see. Blue and violet waves are the shortest.",
+     "visual": "light waves",
+     "visual2": "wave animation"
+    },
+    {
+     "text": "So when that white mix travels through the air, something happens to some of the colours and not the others. What is it?",
+     "visual": "wave animation",
+     "visual2": "light waves"
+    }
+   ]
+  },
+  {
+   "heading": "The rule behind the blue",
+   "lines": [
+    {
+     "text": "In the 1800s, the Irish physicist John Tyndall shone light through tubes filled with a very fine mist.",
+     "visual": "science experiment",
+     "visual2": "glass tube"
+    },
+    {
+     "text": "Seen from the side, the mist glowed a delicate blue. The light coming straight through the tube looked more orange.",
+     "visual": "blue light",
+     "visual2": "glowing glass"
+    },
+    {
+     "text": "Tyndall thought the blue sky came from tiny particles of dust and water in the air. He was close, but not quite right.",
+     "visual": "dust in light",
+     "visual2": "floating particles"
+    },
+    {
+     "text": "In 1871, the British physicist Lord Rayleigh worked out the maths. When light hits particles much smaller than its wavelength, it scatters in all directions.",
+     "visual": "mathematics",
+     "visual2": "old scientist"
+    },
+    {
+     "text": "And the shorter the wave, the stronger the scattering. Much stronger.",
+     "visual": "waves hitting",
+     "visual2": "ocean ripples"
+    },
+    {
+     "text": "Blue light, at around 450 nanometres, is scattered about six times more than red light, at around 700.",
+     "visual": "color spectrum",
+     "visual2": "blue red"
+    },
+    {
+     "text": "Think of it like throwing balls of different sizes at a forest of thin poles. The small fast ones ping off in every direction. The big ones mostly roll straight through.",
+     "visual": "forest trees",
+     "visual2": "bouncing balls"
+    },
+    {
+     "text": "Later, Rayleigh and other scientists, including Albert Einstein, showed that the air molecules themselves do this. Not just dust. Nitrogen and oxygen.",
+     "visual": "albert einstein",
+     "visual2": "molecules"
+    },
+    {
+     "text": "So when sunlight crosses the air, the blue part gets bounced around the whole sky. The red, orange and yellow parts mostly go straight through.",
+     "visual": "sun rays sky",
+     "visual2": "clear sky"
+    },
+    {
+     "text": "When you look at any patch of sky away from the sun, you see the blue light that was knocked sideways toward you.",
+     "visual": "person looking sky",
+     "visual2": "blue sky clouds"
+    },
+    {
+     "text": "Wait. If shorter waves scatter more, violet should scatter even more than blue. So why is the sky not violet?",
+     "visual": "blue sky clouds",
+     "visual2": "person looking sky"
+    }
+   ]
+  },
+  {
+   "heading": "The violet problem",
+   "lines": [
+    {
+     "text": "There are three reasons, and the last one is the most surprising.",
+     "visual": "question mark",
+     "visual2": "violet light"
+    },
+    {
+     "text": "First, the sun gives off less violet light than blue light to begin with. Its light is strongest in the middle of the rainbow.",
+     "visual": "sun spectrum",
+     "visual2": "bright sun"
+    },
+    {
+     "text": "Second, some of the shortest waves are absorbed high in the atmosphere before they ever reach you.",
+     "visual": "upper atmosphere",
+     "visual2": "earth atmosphere"
+    },
+    {
+     "text": "The third reason is you. Your eyes have three kinds of colour sensors, called cones. They are tuned roughly to red, green and blue light.",
+     "visual": "human eye",
+     "visual2": "eye close up"
+    },
+    {
+     "text": "Your eyes are much less sensitive to violet. The violet in the sky is there, but it barely registers.",
+     "visual": "eye iris",
+     "visual2": "retina"
+    },
+    {
+     "text": "Your brain mixes the signals from all three cones. The result of all that scattered light, violet and blue and a little green, lands on the colour we call sky blue.",
+     "visual": "brain colors",
+     "visual2": "colour mixing"
+    },
+    {
+     "text": "So in a way, the sky really is violet and blue. Your eyes just round it off.",
+     "visual": "purple sunset",
+     "visual2": "blue horizon"
+    },
+    {
+     "text": "Pause on that. The colour of the sky is not just a property of the air. It is a meeting point between physics and your own biology.",
+     "visual": "eye reflection",
+     "visual2": "sky reflection"
+    },
+    {
+     "text": "An animal with different eyes might see a different sky entirely. Bees, for example, can see ultraviolet light, which is invisible to us.",
+     "visual": "honey bee",
+     "visual2": "flower bee"
+    },
+    {
+     "text": "Scattered sunlight is also polarized, which means its waves line up in a particular direction. Bees and some other insects can sense that pattern and use it to find their way, even when the sun is behind a cloud.",
+     "visual": "bee flying",
+     "visual2": "polarized light"
+    },
+    {
+     "text": "So if the sky is blue because blue scatters most, why does it turn red and orange every evening?",
+     "visual": "polarized light",
+     "visual2": "bee flying"
+    }
+   ]
+  },
+  {
+   "heading": "Why sunsets are red",
+   "lines": [
+    {
+     "text": "At noon, sunlight comes down from high above and crosses a fairly thin layer of air.",
+     "visual": "noon sun",
+     "visual2": "bright day"
+    },
+    {
+     "text": "At sunset, the light reaches you almost sideways. It travels through dozens of times more air before it gets to your eyes.",
+     "visual": "sunset horizon",
+     "visual2": "evening sky"
+    },
+    {
+     "text": "Along that long path, most of the blue gets scattered away to the sides long before the light arrives.",
+     "visual": "light path",
+     "visual2": "dusk"
+    },
+    {
+     "text": "What is left is the light that scatters least. Orange and red.",
+     "visual": "orange sunset",
+     "visual2": "red sky"
+    },
+    {
+     "text": "That is also why the sun itself looks orange or red when it is low, and white or yellow when it is high.",
+     "visual": "setting sun",
+     "visual2": "sun close up"
+    },
+    {
+     "text": "Look straight up at sunset and the sky above you is often still blue. The light up there did not travel as far through the low, thick air near the ground.",
+     "visual": "looking up sky",
+     "visual2": "twilight"
+    },
+    {
+     "text": "Dust, smoke and tiny droplets in the air can make sunsets even more intense.",
+     "visual": "wildfire smoke",
+     "visual2": "hazy sunset"
+    },
+    {
+     "text": "In August 1883, the volcano Krakatoa in Indonesia exploded. It threw huge amounts of ash and gas high into the atmosphere.",
+     "visual": "volcano eruption",
+     "visual2": "ash cloud"
+    },
+    {
+     "text": "For months afterwards, people around the world saw blazing red skies at sunset.",
+     "visual": "red sky",
+     "visual2": "dramatic sunset"
+    },
+    {
+     "text": "In late 1883, in New York State and in Connecticut, people saw the glowing evening sky and thought a big fire was burning in the distance. Fire engines were called out.",
+     "visual": "fire engine",
+     "visual2": "old fire truck"
+    },
+    {
+     "text": "Some researchers have even suggested that a sky like this inspired the blood red sky in Edvard Munch's famous painting The Scream. It is an idea, not a proven fact.",
+     "visual": "the scream painting",
+     "visual2": "art museum"
+    },
+    {
+     "text": "So small particles make the sky blue. But clouds are made of particles too. So why are clouds white?",
+     "visual": "art museum",
+     "visual2": "the scream painting"
+    }
+   ]
+  },
+  {
+   "heading": "Why clouds are white, and Mars is upside down",
+   "lines": [
+    {
+     "text": "Cloud droplets are much bigger than air molecules. They are about the same size as the waves of light, or larger.",
+     "visual": "clouds close up",
+     "visual2": "water droplets"
+    },
+    {
+     "text": "Particles that big scatter all colours about equally. When every colour is scattered together, you get white again.",
+     "visual": "white clouds",
+     "visual2": "fluffy clouds"
+    },
+    {
+     "text": "When a cloud is very thick, less light gets through it, so its base looks grey. That is a rain cloud.",
+     "visual": "storm clouds",
+     "visual2": "grey sky"
+    },
+    {
+     "text": "Milk is white for a similar reason. Tiny droplets of fat and protein scatter all colours of light back toward your eyes.",
+     "visual": "glass of milk",
+     "visual2": "milk pour"
+    },
+    {
+     "text": "The same idea explains why the sky near the horizon looks paler than the sky straight above. Light from there passes through so much air that it is scattered many times over, and the colours mix back toward white.",
+     "visual": "horizon",
+     "visual2": "pale sky"
+    },
+    {
+     "text": "Now leave Earth. On Mars, the air is very thin, but it is full of fine reddish dust.",
+     "visual": "mars surface",
+     "visual2": "red planet"
+    },
+    {
+     "text": "The dust soaks up blue light and scatters the warmer colours. So during the day, the Martian sky looks pale butterscotch, a dusty tan.",
+     "visual": "mars landscape",
+     "visual2": "desert dust"
+    },
+    {
+     "text": "But at sunset, everything flips. The dust grains scatter blue light forward, close to the direction of the sun.",
+     "visual": "mars sunset",
+     "visual2": "rover"
+    },
+    {
+     "text": "In 2015, NASA's Curiosity rover photographed a sunset in Gale Crater. The glow around the setting sun was a cold, pale blue.",
+     "visual": "curiosity rover",
+     "visual2": "nasa rover"
+    },
+    {
+     "text": "Wait. Think about that. Red skies by day and blue sunsets. On Mars, our colours are upside down.",
+     "visual": "planet mars",
+     "visual2": "space"
+    },
+    {
+     "text": "And on the Moon, with no air at all, the sky is black even in full sunlight. No air, no scattering, no colour.",
+     "visual": "moon surface",
+     "visual2": "astronaut moon"
+    },
+    {
+     "text": "So the colour of a sky tells you what that sky is made of. But here is a final twist. Did people always see our sky as blue?",
+     "visual": "astronaut moon",
+     "visual2": "moon surface"
+    }
+   ]
+  },
+  {
+   "heading": "The colour without a name",
+   "lines": [
+    {
+     "text": "In the 1850s, the British scholar William Gladstone, who later became prime minister, studied the colour words in Homer's ancient Greek poems.",
+     "visual": "ancient greece",
+     "visual2": "old manuscript"
+    },
+    {
+     "text": "He noticed something odd. Homer described the sea as wine dark. And in all those long poems, there was no clear word for blue.",
+     "visual": "dark sea",
+     "visual2": "wine glass"
+    },
+    {
+     "text": "A German scholar called Lazarus Geiger later found the same pattern in other ancient texts. Blue tended to show up late in many languages.",
+     "visual": "old books",
+     "visual2": "ancient text"
+    },
+    {
+     "text": "Ancient Egyptians were an exception. They had a word for blue, and they made one of the first artificial blue pigments, now called Egyptian blue.",
+     "visual": "egyptian art",
+     "visual2": "ancient painting"
+    },
+    {
+     "text": "Nobody serious thinks ancient people could not see blue. Their eyes were the same as ours.",
+     "visual": "ancient statue",
+     "visual2": "human eye"
+    },
+    {
+     "text": "The point is subtler. Blue is rare in nature as a solid thing you can hold. Few plants, few animals, very few minerals.",
+     "visual": "blue flower",
+     "visual2": "blue butterfly"
+    },
+    {
+     "text": "The sky is everywhere and always there, so for a long time it may simply not have needed a name of its own.",
+     "visual": "open sky",
+     "visual2": "field sky"
+    },
+    {
+     "text": "Today we know exactly what that colour is. It is sunlight that took a detour.",
+     "visual": "sunlight clouds",
+     "visual2": "sun beams"
+    },
+    {
+     "text": "Every bit of blue you see above you is light that was heading somewhere else, hit a molecule of air, and was bounced toward your eyes.",
+     "visual": "sky detail",
+     "visual2": "air molecules"
+    },
+    {
+     "text": "At sunset, you see the light that was not bounced away. The blue that was taken from it is lighting the sky somewhere along its path.",
+     "visual": "sunset silhouette",
+     "visual2": "golden hour"
+    },
+    {
+     "text": "So the next time a child asks you why the sky is blue, you can give them the full answer.",
+     "visual": "parent child",
+     "visual2": "kids outdoors"
+    },
+    {
+     "text": "It is blue because air scatters short waves, because the sun sends us less violet, and because your eyes are built the way they are.",
+     "visual": "blue sky",
+     "visual2": "eye close up"
+    },
+    {
+     "text": "The sky is not just up there. Part of it is happening inside you.",
+     "visual": "eye close up",
+     "visual2": "blue sky"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "NASA Space Place, Why is the sky blue?",
+  "Strutt, J. W. (Lord Rayleigh), On the light from the sky, its polarization and colour, Philosophical Magazine, 1871",
+  "Royal Society, Krakatoa Committee report, The Eruption of Krakatoa and Subsequent Phenomena, 1888",
+  "NASA Jet Propulsion Laboratory, Curiosity rover sunset at Gale Crater, 2015",
+  "Met Office, Why is the sky blue?",
+  "Deutscher, G., Through the Language Glass, 2010"
+ ],
+ "tags": [
+  "why is the sky blue",
+  "sky",
+  "sunset",
+  "rayleigh scattering",
+  "science explained",
+  "physics",
+  "mars sunset"
+ ]
+}

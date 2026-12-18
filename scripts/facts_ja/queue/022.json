@@ -1,0 +1,30 @@
+{
+ "id": "022",
+ "topic": "動物",
+ "pattern": "naze",
+ "title": "猫が高いところから落ちても平気な理由",
+ "hook": "猫は落ちている途中で体をひねります。",
+ "hook_text": "空中で体をひねる",
+ "lines": [
+  {
+   "text": "耳の奥でバランスを感じ取り、頭、背中、後ろ足の順に体を回して向きを直します。",
+   "visual": "cat falling",
+   "visual2": "cat jumping"
+  },
+  {
+   "text": "これは立ち直り反射と呼ばれ、生まれて数週間から使えるようになります。",
+   "visual": "kitten",
+   "visual2": "kitten playing"
+  },
+  {
+   "text": "背骨がとても柔らかく、鎖骨が体に固定されていないのも、ひねりやすい理由です。",
+   "visual": "cat stretching",
+   "visual2": "cat spine"
+  },
+  {
+   "text": "着地のときは足を広げて衝撃を逃がし、うまく四本足で降りられます。",
+   "visual": "cat landing",
+   "visual2": "cat jump slow motion"
+  }
+ ]
+}

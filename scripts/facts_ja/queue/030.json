@@ -1,0 +1,30 @@
+{
+ "id": "030",
+ "topic": "体",
+ "pattern": "naze",
+ "title": "しゃっくり、なぜ急に出る？",
+ "hook": "しゃっくりの正体は、横隔膜のけいれんです。",
+ "hook_text": "しゃっくりの正体",
+ "lines": [
+  {
+   "text": "胸とお腹を分けている横隔膜が、急にぎゅっと縮み、同時に声の入り口が閉じて、ヒックと音が出ます。",
+   "visual": "human body",
+   "visual2": "diaphragm"
+  },
+  {
+   "text": "食べすぎ、飲みすぎ、熱いものや冷たいもの、急な笑いなどが、きっかけになります。",
+   "visual": "eating fast",
+   "visual2": "laughing"
+  },
+  {
+   "text": "息を止めたり、水を飲んだりすると止まることがありますが、確実に止まる方法は、まだ見つかっていません。",
+   "visual": "drinking water",
+   "visual2": "holding breath"
+  },
+  {
+   "text": "ほとんどは数分で止まりますが、48時間以上続くときは、病院で相談した方がいいです。",
+   "visual": "doctor",
+   "visual2": "hospital"
+  }
+ ]
+}

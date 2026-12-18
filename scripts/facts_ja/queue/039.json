@@ -1,0 +1,30 @@
+{
+ "id": "039",
+ "topic": "体",
+ "pattern": "naze",
+ "title": "まばたき、なぜ1日に何万回もする？",
+ "hook": "人は、起きているあいだに、1日で約1万5千回もまばたきをします。",
+ "hook_text": "まばたきは1日1万5千回",
+ "lines": [
+  {
+   "text": "まばたきのたびに、まぶたが涙を目の表面に広げて、乾かないように守っています。",
+   "visual": "human eye",
+   "visual2": "eye blinking"
+  },
+  {
+   "text": "さらにほこりやごみを洗い流して、目の表面を、きれいで見やすい状態に保っています。",
+   "visual": "eye closeup",
+   "visual2": "eyelashes"
+  },
+  {
+   "text": "スマホやパソコンを集中して見ていると、まばたきの回数が、半分近くまで減るとも言われます。",
+   "visual": "phone screen",
+   "visual2": "computer eyes"
+  },
+  {
+   "text": "目が疲れたら、わざと意識して、まばたきをするのがおすすめです。",
+   "visual": "tired eyes",
+   "visual2": "eye drops"
+  }
+ ]
+}

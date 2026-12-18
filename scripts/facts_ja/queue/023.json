@@ -1,0 +1,30 @@
+{
+ "id": "023",
+ "topic": "動物",
+ "pattern": "naze",
+ "title": "犬の鼻、なぜ一頭ずつ違う？",
+ "hook": "犬の鼻には、人間の指紋と同じような模様があります。",
+ "hook_text": "犬の鼻は指紋と同じ",
+ "lines": [
+  {
+   "text": "鼻の表面のしわやくぼみの形は、一頭ずつ違っていて、同じ犬は二頭といません。",
+   "visual": "dog nose",
+   "visual2": "dog nose closeup"
+  },
+  {
+   "text": "この鼻紋は、犬の身元をはっきりさせる方法として、登録に使われる国もあります。",
+   "visual": "dog portrait",
+   "visual2": "dog owner"
+  },
+  {
+   "text": "鼻が湿っているのは、においの粒をくっつけて、風向きを感じ取るためです。",
+   "visual": "dog sniffing",
+   "visual2": "wet dog nose"
+  },
+  {
+   "text": "人間の何万倍も敏感な犬の鼻には、ちゃんと理由のある形があるんです。",
+   "visual": "dog sniffing grass",
+   "visual2": "dog park"
+  }
+ ]
+}
