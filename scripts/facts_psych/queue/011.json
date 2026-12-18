@@ -1,0 +1,30 @@
+{
+ "id": "011",
+ "topic": "social psychology",
+ "title": "Nobody is watching you that closely",
+ "hook": "Almost nobody noticed the embarrassing shirt.",
+ "hook_text": "NOBODY NOTICED THE SHIRT",
+ "lines": [
+  {
+   "text": "Cornell students had to walk into a room of peers wearing a Barry Manilow T-shirt.",
+   "visual": "t-shirt",
+   "visual2": "students in room"
+  },
+  {
+   "text": "They guessed about half the room would notice the shirt.",
+   "visual": "nervous student",
+   "visual2": "embarrassed man"
+  },
+  {
+   "text": "In reality, only about one in four could say who was on it.",
+   "visual": "people chatting",
+   "visual2": "crowd walking"
+  },
+  {
+   "text": "Psychologists call it the spotlight effect. Everyone is busy worrying about themselves, so they notice you far less than you think.",
+   "visual": "spotlight stage",
+   "visual2": "people walking street"
+  }
+ ],
+ "source": "Gilovich, Medvec & Savitsky 2000 Journal of Personality and Social Psychology"
+}

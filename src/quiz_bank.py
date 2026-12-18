@@ -11,7 +11,7 @@ EMOJI = [
     ("movie", "🕷🕸👦", "Spider-Man"), ("movie", "❄👸", "Frozen"), ("movie", "🧸🤠🚀", "Toy Story"),
     ("movie", "🦈🏖", "Jaws"), ("movie", "🍫🏭", "Charlie and the Chocolate Factory"), ("movie", "👽📞🏠", "E.T."),
     ("movie", "🏠🎈👴", "Up"), ("movie", "🤖🌱", "WALL-E"), ("movie", "🐼🥋", "Kung Fu Panda"),
-    ("movie", "🦇👨", "Batman"), ("movie", "🧜🐠", "The Little Mermaid"), ("movie", "🐝🎬", "Bee Movie"),
+    ("movie", "🦇👨", "Batman"), ("movie", "🧜🦀", "The Little Mermaid"), ("movie", "🐝🎬", "Bee Movie"),
     ("movie", "⭐⚔", "Star Wars"), ("movie", "🎈🤡", "It"), ("movie", "🚗⚡", "Cars"),
     ("movie", "👸🐸", "The Princess and the Frog"), ("movie", "🐘✈", "Dumbo"), ("movie", "🦍🏙", "King Kong"),
     ("movie", "🌪👠🦁", "The Wizard of Oz"), ("movie", "🧞🪔", "Aladdin"), ("movie", "🧛🏨", "Hotel Transylvania"),
@@ -19,7 +19,7 @@ EMOJI = [
     ("country", "🍕🍝🛵", "Italy"), ("country", "🗼🥐🍷", "France"), ("country", "🍣🌸🗻", "Japan"),
     ("country", "🌮🌵", "Mexico"), ("country", "🦘🐨", "Australia"), ("country", "🍁🏒", "Canada"),
     ("country", "🐼🥟🧧", "China"), ("country", "🍺🥨🚗", "Germany"), ("country", "🐪🔺", "Egypt"),
-    ("country", "🍀🍺", "Ireland"), ("country", "🧀🍫⌚", "Switzerland"), ("country", "🌷🚲🧀", "Netherlands"),
+    ("country", "☘🍀", "Ireland"), ("country", "🍫⌚⛰", "Switzerland"), ("country", "🌷🚲", "Netherlands"),
     ("country", "⚽🏖🦜", "Brazil"), ("country", "🥘💃🐂", "Spain"), ("country", "🍔🗽🦅", "USA"),
     ("country", "💂☕👑", "United Kingdom"), ("country", "🐘🍛🏏", "India"),
     ("word", "☀🌻", "Sunflower"), ("word", "🔥🪰", "Firefly"), ("word", "⭐🐟", "Starfish"),
@@ -31,7 +31,7 @@ EMOJI = [
 ]
 
 # (question, option A, option B, correct "a"/"b", spoken explanation). Sources: standard references
-# (Britannica / Wikipedia / NASA); figures rounded conservatively. Checked 2026-12-17.
+# (Britannica / Wikipedia / NASA); figures rounded conservatively. Checked 2026-12-17, audited 2026-12-18 (docs/quiz-audit.md).
 THIS_OR_THAT = [
     ("Which is older?", "Oxford University", "The Aztec Empire", "a",
      "Oxford was teaching by 1096. The Aztec capital was founded in 1325."),
@@ -75,7 +75,7 @@ THIS_OR_THAT = [
      "Earth has about 3 trillion trees. The Milky Way has about 100 to 400 billion stars."),
     ("Which is hotter?", "Lightning", "The Sun's surface", "a",
      "Lightning can reach about 30,000 kelvin, around five times hotter than the Sun's surface."),
-    ("Which is faster?", "A cheetah", "A diving falcon", "b",
+    ("Which is faster at top speed?", "A cheetah", "A diving falcon", "b",
      "A diving peregrine falcon passes 300 kilometers per hour. A cheetah tops out around 110."),
     ("Which has more countries?", "Africa", "Europe", "a",
      "Africa has 54 countries. Europe has about 44."),
@@ -86,13 +86,11 @@ THIS_OR_THAT = [
     ("Which has more time zones?", "France", "Russia", "a",
      "France has 12 time zones, counting its overseas territories. Russia has 11."),
     ("Which has more known moons?", "Saturn", "Jupiter", "a",
-     "Saturn has over 270 known moons. Jupiter has under 100."),
+     "Saturn has over 270 known moons, more than any other planet. Jupiter has fewer."),
     ("Which is longer?", "The Great Wall of China", "Earth's diameter", "a",
      "All the wall's sections add up to about 21,000 kilometers. Earth is about 12,700 kilometers across."),
     ("Which weighs more in total?", "All ants", "All wild birds and mammals", "a",
      "A 2022 study estimated all ants outweigh all wild birds and wild mammals combined."),
     ("On Venus, which is longer?", "A day", "A year", "a",
      "Venus takes about 243 Earth days to spin once, but only 225 to orbit the Sun."),
-    ("Which has more lakes?", "Canada", "The rest of the world", "a",
-     "Canada has about 60 percent of the world's larger lakes."),
 ]

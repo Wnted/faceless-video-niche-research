@@ -1,0 +1,30 @@
+{
+ "id": "008",
+ "topic": "cognitive bias",
+ "title": "The Dunning Kruger effect explained",
+ "hook": "The worst scorers thought they were above average.",
+ "hook_text": "WORST SCORERS FELT ABOVE AVERAGE",
+ "lines": [
+  {
+   "text": "In 1999, Cornell psychologists tested students on logic, grammar and humor.",
+   "visual": "students taking exam",
+   "visual2": "university campus"
+  },
+  {
+   "text": "Students in the bottom quarter scored around the 12th percentile.",
+   "visual": "bad test score",
+   "visual2": "red pen paper"
+  },
+  {
+   "text": "But they guessed they ranked around the 62nd percentile.",
+   "visual": "confident man",
+   "visual2": "thumbs up"
+  },
+  {
+   "text": "Once they were trained in logic, they got better at spotting their own mistakes. That gap between skill and confidence is the Dunning Kruger effect.",
+   "visual": "studying books",
+   "visual2": "teacher explaining"
+  }
+ ],
+ "source": "Kruger & Dunning 1999 Journal of Personality and Social Psychology"
+}

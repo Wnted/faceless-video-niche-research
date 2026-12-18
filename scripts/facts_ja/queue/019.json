@@ -1,0 +1,30 @@
+{
+ "id": "019",
+ "topic": "宇宙",
+ "title": "月は毎年3.8センチ遠ざかっている",
+ "hook": "月は、毎年少しずつ遠ざかっています。",
+ "hook_text": "月は毎年遠ざかっている",
+ "lines": [
+  {
+   "text": "その距離は1年に約3.8センチ。爪が伸びるのと同じくらいの速さです。",
+   "visual": "moon",
+   "visual2": "full moon",
+   "say": "その距離は1年に約3点8センチ。爪が伸びるのと同じくらいの速さです。"
+  },
+  {
+   "text": "アポロの宇宙飛行士が月に置いた鏡に、地球からレーザーを当てて測っています。",
+   "visual": "moon surface",
+   "visual2": "laser beam"
+  },
+  {
+   "text": "光が往復する時間から、距離をミリ単位の精度で計算できるんです。",
+   "visual": "observatory telescope",
+   "visual2": "moon night sky"
+  },
+  {
+   "text": "月が遠ざかる原因は、地球と月の間で起きる潮の満ち引きの力です。",
+   "visual": "ocean tide",
+   "visual2": "moon over ocean"
+  }
+ ]
+}

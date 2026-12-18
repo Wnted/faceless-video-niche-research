@@ -1,0 +1,30 @@
+{
+ "id": "001",
+ "topic": "social psychology",
+ "title": "The obedience experiment nobody forgets",
+ "hook": "65 percent went all the way to 450 volts.",
+ "hook_text": "65% WENT TO 450 VOLTS",
+ "lines": [
+  {
+   "text": "In Stanley Milgram's best known experiment, volunteers were told to shock a learner for every wrong answer.",
+   "visual": "electric switch panel",
+   "visual2": "laboratory scientist"
+  },
+  {
+   "text": "The shocks were fake, but the volunteers did not know that. 26 of 40 kept going to the highest switch.",
+   "visual": "man sweating nervous",
+   "visual2": "finger pressing button"
+  },
+  {
+   "text": "When the experimenter gave orders by phone from another room, obedience dropped to about one in five.",
+   "visual": "old telephone",
+   "visual2": "empty office room"
+  },
+  {
+   "text": "The closer the authority stood, the more people obeyed.",
+   "visual": "man in suit",
+   "visual2": "office door closing"
+  }
+ ],
+ "source": "Milgram 1963/1974"
+}
