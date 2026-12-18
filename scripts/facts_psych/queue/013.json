@@ -1,0 +1,35 @@
+{
+ "id": "013",
+ "topic": "dark psychology",
+ "title": "A few people tell most of the lies",
+ "hook": "A few people tell most lies.",
+ "hook_text": "5% TELL HALF THE LIES",
+ "lines": [
+  {
+   "text": "A 2010 study asked 1,000 Americans how many lies they told in the past 24 hours.",
+   "visual": "survey form",
+   "visual2": "people city"
+  },
+  {
+   "text": "The average was 1.65 lies a day.",
+   "visual": "calendar",
+   "visual2": "two people talking"
+  },
+  {
+   "text": "But 60 percent said they told no lies at all.",
+   "visual": "honest handshake",
+   "visual2": "smiling people"
+  },
+  {
+   "text": "Almost half of all the lies came from just 5 percent of people.",
+   "visual": "man whispering",
+   "visual2": "crossed fingers"
+  },
+  {
+   "text": "Most people are mostly honest. A small group does most of the lying.",
+   "visual": "crowd of people",
+   "visual2": "man smirking"
+  }
+ ],
+ "source": "Serota, Levine & Boster 2010 Human Communication Research"
+}

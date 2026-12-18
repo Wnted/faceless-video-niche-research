@@ -8,7 +8,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "quiz_es", "facts_ja", "motivation_pt"]
+CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_hi", "motivation_es", "quiz_es", "facts_ja", "motivation_pt", "facts_psych"]
 
 
 def sp(name, channel="quiz"):

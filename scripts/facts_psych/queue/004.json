@@ -1,0 +1,30 @@
+{
+ "id": "004",
+ "topic": "body language",
+ "title": "Can you really spot a liar",
+ "hook": "You can't really tell when people lie.",
+ "hook_text": "YOU CAN'T SPOT A LIAR",
+ "lines": [
+  {
+   "text": "A review of 206 studies with over 24,000 judges found people catch lies about 54 percent of the time.",
+   "visual": "two people talking",
+   "visual2": "job interview"
+  },
+  {
+   "text": "Flipping a coin gets you 50.",
+   "visual": "coin flip",
+   "visual2": "coin spinning"
+  },
+  {
+   "text": "Police, judges and other professionals who judge lies for a living did no better than ordinary people.",
+   "visual": "police officer",
+   "visual2": "courtroom"
+  },
+  {
+   "text": "And looking away is not a reliable sign of lying. There is no Pinocchio's nose.",
+   "visual": "eyes looking away",
+   "visual2": "eye contact closeup"
+  }
+ ],
+ "source": "Bond & DePaulo 2006 Personality and Social Psychology Review; DePaulo et al. 2003"
+}
