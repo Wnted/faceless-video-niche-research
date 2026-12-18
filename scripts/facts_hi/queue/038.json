@@ -1,0 +1,35 @@
+{
+ "id": "038",
+ "topic": "भारत",
+ "title": "समोसा भारत का नहीं है",
+ "hook": "समोसा भारत में पैदा नहीं हुआ।",
+ "hook_text": "समोसे की असली कहानी",
+ "lines": [
+  {
+   "text": "इसकी जड़ें मध्य एशिया और ईरान तक जाती हैं, जहाँ इसे संबोसग कहते थे।",
+   "visual": "samosa",
+   "visual2": "fried pastry"
+  },
+  {
+   "text": "व्यापारी इसे करीब 13वीं सदी में भारत लाए।",
+   "visual": "trade caravan",
+   "visual2": "spice market"
+  },
+  {
+   "text": "तब इसमें मांस और सूखे मेवे भरे जाते थे।",
+   "visual": "meat filling",
+   "visual2": "dry fruits"
+  },
+  {
+   "text": "आलू तो बहुत बाद में आया, पुर्तगालियों के साथ।",
+   "visual": "potato",
+   "visual2": "potato frying"
+  },
+  {
+   "text": "आज यह भारत की गली-गली में बिकने वाला सबसे लोकप्रिय नाश्ता बन चुका है।",
+   "visual": "street food india",
+   "visual2": "samosa chai"
+  }
+ ],
+ "source": "Wikipedia: Samosa"
+}

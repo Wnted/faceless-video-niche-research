@@ -1,0 +1,35 @@
+{
+ "id": "056",
+ "topic": "तकनीक",
+ "title": "बारकोड",
+ "hook": "पहला बारकोड च्युइंग गम के पैकेट पर स्कैन हुआ था।",
+ "hook_text": "पहला बारकोड स्कैन",
+ "lines": [
+  {
+   "text": "यह 26 जून 1974 को अमेरिका के ओहायो राज्य की एक दुकान में हुआ।",
+   "visual": "supermarket",
+   "visual2": "checkout scanner"
+  },
+  {
+   "text": "पैकेट रिग्ली की जूसी फ्रूट गम का था।",
+   "visual": "chewing gum",
+   "visual2": "gum pack"
+  },
+  {
+   "text": "बारकोड का आइडिया एक छात्र को रेत पर उँगलियाँ चलाते हुए आया था।",
+   "visual": "beach sand",
+   "visual2": "fingers sand"
+  },
+  {
+   "text": "उसने मोर्स कोड की बिंदियों और लकीरों को लंबी पट्टियों में बदल दिया।",
+   "visual": "barcode",
+   "visual2": "morse code"
+  },
+  {
+   "text": "आज दुनिया में रोज़ अरबों बारकोड स्कैन होते हैं।",
+   "visual": "scanning products",
+   "visual2": "store barcode"
+  }
+ ],
+ "source": "GS1 US: history of the barcode"
+}

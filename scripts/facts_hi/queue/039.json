@@ -1,0 +1,35 @@
+{
+ "id": "039",
+ "topic": "भारत",
+ "title": "भाषाओं का देश",
+ "hook": "भारत के संविधान में 22 भाषाओं को जगह मिली है।",
+ "hook_text": "22 भाषाएँ",
+ "lines": [
+  {
+   "text": "यह संविधान की आठवीं अनुसूची में दर्ज हैं।",
+   "visual": "indian constitution",
+   "visual2": "parliament india"
+  },
+  {
+   "text": "2011 की जनगणना में लोगों ने करीब 19,500 मातृभाषाएँ बताईं।",
+   "visual": "crowd india",
+   "visual2": "people india"
+  },
+  {
+   "text": "उन्हें छाँटने पर 121 भाषाएँ निकलीं, जिन्हें दस हज़ार से ज़्यादा लोग बोलते हैं।",
+   "visual": "india map",
+   "visual2": "census"
+  },
+  {
+   "text": "कई भाषाओं की लिपि भी अलग है।",
+   "visual": "devanagari script",
+   "visual2": "tamil script"
+  },
+  {
+   "text": "देश में लोग रोज़ कई भाषाओं के बीच अदला-बदली करते हैं, कई बार एक ही वाक्य में।",
+   "visual": "people talking",
+   "visual2": "market india"
+  }
+ ],
+ "source": "Census of India 2011: Language"
+}

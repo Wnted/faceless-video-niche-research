@@ -1,0 +1,30 @@
+{
+ "id": "054",
+ "topic": "ciência",
+ "title": "O eclipse que provou Einstein",
+ "hook": "Um eclipse no Ceará ajudou a provar a teoria de Einstein.",
+ "hook_text": "ECLIPSE EM SOBRAL",
+ "lines": [
+  {
+   "text": "Em 29 de maio de 1919, houve um eclipse total do Sol visto em Sobral, no Ceará.",
+   "visual": "solar eclipse",
+   "visual2": "sobral ceara"
+  },
+  {
+   "text": "Cientistas britânicos foram lá medir a posição das estrelas perto do Sol.",
+   "visual": "astronomers telescope",
+   "visual2": "star field"
+  },
+  {
+   "text": "Eles viram que a luz se curvava, como a relatividade geral de Einstein previa.",
+   "visual": "light bending",
+   "visual2": "einstein"
+  },
+  {
+   "text": "A notícia fez Einstein ficar famoso no mundo todo.",
+   "visual": "einstein",
+   "visual2": "newspaper 1919"
+  }
+ ],
+ "source": "Royal Society: 1919 eclipse; Observatório Nacional"
+}

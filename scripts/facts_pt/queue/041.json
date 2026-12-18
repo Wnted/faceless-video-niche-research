@@ -1,0 +1,30 @@
+{
+ "id": "041",
+ "topic": "natureza",
+ "title": "O Cerrado é o berço das águas",
+ "hook": "O Cerrado é chamado de berço das águas do Brasil.",
+ "hook_text": "O CERRADO, BERÇO DAS ÁGUAS",
+ "lines": [
+  {
+   "text": "Nele nascem rios que alimentam várias das grandes bacias do país.",
+   "visual": "river source",
+   "visual2": "brazil river"
+  },
+  {
+   "text": "Ele é considerado a savana com mais espécies de plantas e animais do mundo.",
+   "visual": "savanna",
+   "visual2": "cerrado landscape"
+  },
+  {
+   "text": "As árvores têm raízes muito fundas, por isso o Cerrado é chamado de floresta de cabeça pra baixo.",
+   "visual": "tree roots",
+   "visual2": "cerrado tree"
+  },
+  {
+   "text": "Mesmo assim, uma grande parte já foi desmatada pra virar lavoura e pasto.",
+   "visual": "deforestation",
+   "visual2": "farmland"
+  }
+ ],
+ "source": "WWF Brasil: Cerrado"
+}

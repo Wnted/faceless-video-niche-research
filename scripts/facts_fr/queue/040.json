@@ -1,0 +1,30 @@
+{
+ "id": "040",
+ "topic": "lieux",
+ "title": "Le Mont-Saint-Michel et la marée",
+ "hook": "Autour du Mont-Saint-Michel, la mer monte et descend de plus de dix mètres.",
+ "hook_text": "LES MARÉES DU MONT",
+ "lines": [
+  {
+   "text": "Ses marées comptent parmi les plus fortes d'Europe, avec jusqu'à 14 mètres d'écart.",
+   "visual": "mont saint michel",
+   "visual2": "tide bay"
+  },
+  {
+   "text": "À marée basse, la mer s'éloigne sur des kilomètres, et la baie devient un grand désert de sable.",
+   "visual": "low tide sand",
+   "visual2": "bay sand"
+  },
+  {
+   "text": "À marée haute, le Mont redevient une île.",
+   "visual": "mont saint michel island",
+   "visual2": "high tide"
+  },
+  {
+   "text": "Il y a une abbaye sur la roche et une poignée d'habitants à l'année.",
+   "visual": "abbey",
+   "visual2": "normandy village"
+  }
+ ],
+ "source": "UNESCO: Mont-Saint-Michel et sa baie"
+}

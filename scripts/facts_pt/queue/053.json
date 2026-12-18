@@ -1,0 +1,35 @@
+{
+ "id": "053",
+ "topic": "energia",
+ "title": "Itaipu e os estádios de concreto",
+ "hook": "A usina de Itaipu usou concreto pra construir uns 210 estádios do Maracanã.",
+ "hook_text": "A GIGANTE ITAIPU",
+ "lines": [
+  {
+   "text": "Ela fica no Rio Paraná, na divisa do Brasil com o Paraguai.",
+   "visual": "itaipu dam",
+   "visual2": "parana river"
+  },
+  {
+   "text": "Começou a funcionar em 1984 e é uma das maiores hidrelétricas do mundo.",
+   "visual": "hydroelectric",
+   "visual2": "dam turbines"
+  },
+  {
+   "text": "Responde por quase toda a energia do Paraguai.",
+   "visual": "power lines",
+   "visual2": "electricity"
+  },
+  {
+   "text": "E tem uma fatia importante no Brasil também.",
+   "visual": "city lights",
+   "visual2": "high voltage"
+  },
+  {
+   "text": "A barragem tem quase oito quilômetros de comprimento.",
+   "visual": "dam aerial",
+   "visual2": "dam spillway"
+  }
+ ],
+ "source": "Itaipu Binacional: Usina"
+}

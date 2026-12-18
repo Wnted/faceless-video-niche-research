@@ -1,0 +1,35 @@
+{
+ "id": "026",
+ "topic": "भारत",
+ "title": "भारत में दुनिया के 75 प्रतिशत बाघ",
+ "hook": "दुनिया के हर चार में से तीन जंगली बाघ भारत में हैं।",
+ "hook_text": "75% बाघ भारत में",
+ "lines": [
+  {
+   "text": "2022 की गिनती में भारत में 3,682 बाघ मिले।",
+   "visual": "tiger",
+   "visual2": "tiger forest"
+  },
+  {
+   "text": "2006 में यह संख्या सिर्फ़ करीब 1,400 थी।",
+   "visual": "tiger cub",
+   "visual2": "tiger walking"
+  },
+  {
+   "text": "1973 में शुरू हुए प्रोजेक्ट टाइगर ने इसमें बड़ी भूमिका निभाई।",
+   "visual": "national park india",
+   "visual2": "forest ranger"
+  },
+  {
+   "text": "हर बाघ की धारियाँ इंसान की उँगलियों के निशान की तरह अलग होती हैं।",
+   "visual": "tiger stripes",
+   "visual2": "tiger face"
+  },
+  {
+   "text": "इस बीच आसपास के गाँवों में लोग और शेर एक ही इलाके को साझा करते हैं।",
+   "visual": "village india",
+   "visual2": "lion village"
+  }
+ ],
+ "source": "National Tiger Conservation Authority: Status of Tigers 2022"
+}

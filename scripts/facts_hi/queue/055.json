@@ -1,0 +1,35 @@
+{
+ "id": "055",
+ "topic": "तकनीक",
+ "title": "इमोजी",
+ "hook": "इमोजी का इमोशन से कोई लेना-देना नहीं।",
+ "hook_text": "इमोजी का सच",
+ "lines": [
+  {
+   "text": "जापानी में इसका मतलब है तस्वीर वाला अक्षर।",
+   "visual": "emoji",
+   "visual2": "smartphone emoji"
+  },
+  {
+   "text": "पहले इमोजी 1999 में शिगेताका कुरीता ने जापानी कंपनी एनटीटी डोकोमो के लिए बनाए।",
+   "visual": "japan phone",
+   "visual2": "designer"
+  },
+  {
+   "text": "कुल 176 इमोजी थे और हर एक सिर्फ़ 12 गुणा 12 पिक्सल का था।",
+   "visual": "pixel art",
+   "visual2": "tiny pixels"
+  },
+  {
+   "text": "आज इनका मूल सेट न्यूयॉर्क के म्यूज़ियम ऑफ़ मॉडर्न आर्ट में रखा है।",
+   "visual": "museum",
+   "visual2": "art museum"
+  },
+  {
+   "text": "आज दुनिया भर में हर दिन अरबों संदेशों में इमोजी भेजे जाते हैं।",
+   "visual": "emoji keyboard",
+   "visual2": "chat emoji"
+  }
+ ],
+ "source": "MoMA: Original NTT DoCoMo emoji set"
+}

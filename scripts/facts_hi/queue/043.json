@@ -1,0 +1,35 @@
+{
+ "id": "043",
+ "topic": "जानवर",
+ "title": "एम्परर पेंगुइन",
+ "hook": "एम्परर पेंगुइन के पापा दो महीने भूखे रहकर अंडा सेते हैं।",
+ "hook_text": "पापा पेंगुइन का त्याग",
+ "lines": [
+  {
+   "text": "मादा अंडा देकर खाने के लिए समुद्र की ओर चली जाती है।",
+   "visual": "emperor penguin",
+   "visual2": "penguins walking"
+  },
+  {
+   "text": "नर अंडे को अपने पैरों पर रखकर पेट की खाल से ढक लेता है।",
+   "visual": "penguin egg",
+   "visual2": "penguin chick"
+  },
+  {
+   "text": "बाहर तापमान माइनस 40 डिग्री तक गिर जाता है।",
+   "visual": "antarctica blizzard",
+   "visual2": "snow storm"
+  },
+  {
+   "text": "गर्मी के लिए सैकड़ों नर पास-पास सिमटकर घेरा बना लेते हैं।",
+   "visual": "penguins huddle",
+   "visual2": "penguin colony"
+  },
+  {
+   "text": "जब मादा लौटती है, तो अंडा सावधानी से उसके पैरों पर पहुँचाया जाता है।",
+   "visual": "penguin pair",
+   "visual2": "penguin parents"
+  }
+ ],
+ "source": "British Antarctic Survey: Emperor penguin"
+}

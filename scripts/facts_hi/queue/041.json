@@ -1,0 +1,30 @@
+{
+ "id": "041",
+ "topic": "जानवर",
+ "title": "घोंघे के दाँत स्टील जैसे मज़बूत",
+ "hook": "एक समुद्री घोंघे के दाँत मकड़ी के रेशम से भी मज़बूत हैं।",
+ "hook_text": "घोंघे के दाँत",
+ "lines": [
+  {
+   "text": "इसे लिंपेट कहते हैं, जो चट्टानों पर चिपका रहता है।",
+   "visual": "limpet",
+   "visual2": "sea snail rocks"
+  },
+  {
+   "text": "यह अपनी जीभ पर लगे दाँतों से चट्टान से शैवाल खुरचता है।",
+   "visual": "algae rocks",
+   "visual2": "tide pool"
+  },
+  {
+   "text": "2015 के एक शोध में इन दाँतों को अब तक मिला सबसे मज़बूत जैविक पदार्थ बताया गया।",
+   "visual": "scientist lab",
+   "visual2": "microscope"
+  },
+  {
+   "text": "इंजीनियर इनसे सीखकर नई मज़बूत सामग्री बनाना चाहते हैं।",
+   "visual": "engineering",
+   "visual2": "carbon fiber"
+  }
+ ],
+ "source": "Royal Society Interface 2015: limpet teeth"
+}

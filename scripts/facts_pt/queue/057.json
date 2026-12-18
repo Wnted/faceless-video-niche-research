@@ -1,0 +1,30 @@
+{
+ "id": "057",
+ "topic": "objetos",
+ "title": "A Havaianas nasceu de um chinelo japonês",
+ "hook": "A Havaianas se inspirou num calçado japonês.",
+ "hook_text": "A HAVAIANAS",
+ "lines": [
+  {
+   "text": "O modelo vem do zori, uma sandália japonesa de palha.",
+   "visual": "zori sandals",
+   "visual2": "japanese sandals"
+  },
+  {
+   "text": "A marca foi lançada em 1962 com a famosa sola de borracha.",
+   "visual": "rubber sandals",
+   "visual2": "havaianas"
+  },
+  {
+   "text": "Por muito tempo foi chinelo de trabalhador e de obra.",
+   "visual": "worker",
+   "visual2": "construction"
+  },
+  {
+   "text": "Hoje a empresa vende mais de 200 milhões de pares por ano, em mais de cem países.",
+   "visual": "flip flops",
+   "visual2": "beach sandals"
+  }
+ ],
+ "source": "Alpargatas: história das Havaianas"
+}

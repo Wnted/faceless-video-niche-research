@@ -1,0 +1,30 @@
+{
+ "id": "058",
+ "topic": "technologie",
+ "title": "Le Minitel",
+ "hook": "La France avait un internet avant l'internet.",
+ "hook_text": "LE MINITEL",
+ "lines": [
+  {
+   "text": "Le Minitel est lancé en 1982 et c'est un petit écran avec un clavier branché sur le téléphone.",
+   "visual": "minitel",
+   "visual2": "old computer"
+  },
+  {
+   "text": "On pouvait consulter l'annuaire, réserver un train ou discuter.",
+   "visual": "phone book",
+   "visual2": "train ticket"
+  },
+  {
+   "text": "Il y a eu des millions de terminaux dans les foyers français.",
+   "visual": "french home 1980s",
+   "visual2": "retro tech"
+  },
+  {
+   "text": "Il a été arrêté le 30 juin 2012, trente ans après son lancement.",
+   "visual": "shutdown",
+   "visual2": "old screen"
+  }
+ ],
+ "source": "Wikipédia: Minitel; France Télécom"
+}

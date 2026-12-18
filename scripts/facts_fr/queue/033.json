@@ -1,0 +1,30 @@
+{
+ "id": "033",
+ "topic": "transports",
+ "title": "Les stations fantômes du métro de Paris",
+ "hook": "Il existe des stations de métro à Paris où plus aucun train ne s'arrête.",
+ "hook_text": "LES STATIONS FANTÔMES",
+ "lines": [
+  {
+   "text": "Le métro a ouvert en 1900, juste pour l'Exposition universelle.",
+   "visual": "paris metro",
+   "visual2": "metro 1900"
+  },
+  {
+   "text": "Certaines stations ont fermé à la guerre de 39 ou parce qu'elles étaient trop peu fréquentées.",
+   "visual": "empty station",
+   "visual2": "metro platform"
+  },
+  {
+   "text": "Arsenal, par exemple, a fermé en 1939 et n'a jamais rouvert.",
+   "visual": "abandoned station",
+   "visual2": "dark tunnel"
+  },
+  {
+   "text": "Les trains passent toujours devant, sans s'arrêter, et on les aperçoit parfois par la vitre.",
+   "visual": "metro train",
+   "visual2": "train window"
+  }
+ ],
+ "source": "RATP: histoire du métro de Paris"
+}

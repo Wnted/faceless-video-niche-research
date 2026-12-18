@@ -1,0 +1,30 @@
+{
+ "id": "059",
+ "topic": "lugares",
+ "title": "O ponto mais alto do Brasil",
+ "hook": "O ponto mais alto do Brasil só foi descoberto nos anos 1960.",
+ "hook_text": "O PICO MAIS ALTO DO BRASIL",
+ "lines": [
+  {
+   "text": "Durante muito tempo, todo mundo achava que o mais alto era o Pico da Bandeira.",
+   "visual": "pico da bandeira",
+   "visual2": "mountain brazil"
+  },
+  {
+   "text": "Mas em 1965 as medições mostraram que o Pico da Neblina era mais alto.",
+   "visual": "surveyors mountain",
+   "visual2": "mountain clouds"
+  },
+  {
+   "text": "Ele tem uns 2.995 metros e fica no Amazonas, na divisa com a Venezuela.",
+   "visual": "pico da neblina",
+   "visual2": "amazon mountain"
+  },
+  {
+   "text": "A neblina quase sempre esconde o topo, e foi por isso que demorou tanto pra ele ser mapeado.",
+   "visual": "fog mountain",
+   "visual2": "cloud forest"
+  }
+ ],
+ "source": "IBGE: Pico da Neblina"
+}

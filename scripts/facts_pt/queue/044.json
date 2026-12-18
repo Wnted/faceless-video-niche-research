@@ -1,0 +1,30 @@
+{
+ "id": "044",
+ "topic": "animais",
+ "title": "O tamanduá-bandeira não tem dente",
+ "hook": "O tamanduá-bandeira come milhares de formigas por dia e não tem um dente.",
+ "hook_text": "TAMANDUÁ SEM DENTES",
+ "lines": [
+  {
+   "text": "A língua dele chega a uns 60 centímetros e entra e sai mais de 150 vezes por minuto.",
+   "visual": "giant anteater",
+   "visual2": "anteater tongue"
+  },
+  {
+   "text": "Ele pode comer até 30 mil formigas e cupins num dia.",
+   "visual": "ants",
+   "visual2": "termite mound"
+  },
+  {
+   "text": "A pata dele tem garras grandes, e ele anda apoiado nos nós dos dedos.",
+   "visual": "anteater claws",
+   "visual2": "anteater walking"
+  },
+  {
+   "text": "A cauda peluda serve como cobertor quando ele dorme.",
+   "visual": "anteater tail",
+   "visual2": "anteater sleeping"
+  }
+ ],
+ "source": "Zoológico de San Diego: Giant anteater"
+}

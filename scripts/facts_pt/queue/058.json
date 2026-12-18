@@ -1,0 +1,35 @@
+{
+ "id": "058",
+ "topic": "cultura",
+ "title": "A capoeira era disfarçada de dança",
+ "hook": "A capoeira nasceu como luta, mas parecia dança pra enganar.",
+ "hook_text": "CAPOEIRA ESCONDIDA",
+ "lines": [
+  {
+   "text": "Ela foi criada por africanos escravizados no Brasil.",
+   "visual": "capoeira",
+   "visual2": "roda capoeira"
+  },
+  {
+   "text": "Eles disfarçavam os golpes com música e movimento pra não serem punidos.",
+   "visual": "berimbau",
+   "visual2": "capoeira music"
+  },
+  {
+   "text": "Por muito tempo a capoeira foi proibida por lei.",
+   "visual": "old brazil",
+   "visual2": "police"
+  },
+  {
+   "text": "Em 2014 a roda de capoeira virou Patrimônio Cultural Imaterial da Humanidade pela UNESCO.",
+   "visual": "unesco",
+   "visual2": "capoeira roda"
+  },
+  {
+   "text": "Hoje a capoeira é ensinada em dezenas de países, ao som do berimbau.",
+   "visual": "capoeira class",
+   "visual2": "berimbau"
+  }
+ ],
+ "source": "UNESCO: Capoeira Circle"
+}

@@ -1,0 +1,35 @@
+{
+ "id": "035",
+ "topic": "histoire",
+ "title": "La Marseillaise ne vient pas de Marseille",
+ "hook": "La Marseillaise n'a pas été écrite à Marseille.",
+ "hook_text": "LA MARSEILLAISE",
+ "lines": [
+  {
+   "text": "Elle a été composée en 1792 à Strasbourg par Rouget de Lisle.",
+   "visual": "strasbourg",
+   "visual2": "rouget de lisle"
+  },
+  {
+   "text": "À l'origine, elle s'appelait Chant de guerre pour l'armée du Rhin.",
+   "visual": "old score",
+   "visual2": "soldiers 1792"
+  },
+  {
+   "text": "Ce sont des volontaires de Marseille qui l'ont chantée en entrant dans Paris.",
+   "visual": "marching soldiers",
+   "visual2": "paris 1792"
+  },
+  {
+   "text": "Elle est devenue l'hymne national en 1795.",
+   "visual": "french flag",
+   "visual2": "national anthem"
+  },
+  {
+   "text": "Elle a été adoptée comme hymne officiel en 1795, puis de nouveau en 1879.",
+   "visual": "parliament france",
+   "visual2": "national anthem"
+  }
+ ],
+ "source": "Wikipédia: La Marseillaise"
+}

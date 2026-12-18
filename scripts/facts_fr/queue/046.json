@@ -1,0 +1,30 @@
+{
+ "id": "046",
+ "topic": "science",
+ "title": "Pasteur et le premier vaccin contre la rage",
+ "hook": "En 1885, Louis Pasteur a sauvé un enfant mordu par un chien enragé.",
+ "hook_text": "PASTEUR ET LA RAGE",
+ "lines": [
+  {
+   "text": "L'enfant s'appelait Joseph Meister et avait neuf ans.",
+   "visual": "boy 1885",
+   "visual2": "old hospital"
+  },
+  {
+   "text": "Le vaccin n'avait jamais été testé sur un humain auparavant.",
+   "visual": "laboratory old",
+   "visual2": "vaccine syringe"
+  },
+  {
+   "text": "Joseph a survécu, et des gens du monde entier ont envoyé des dons pour fonder l'Institut Pasteur.",
+   "visual": "pasteur institute",
+   "visual2": "scientist"
+  },
+  {
+   "text": "Plus tard, Joseph Meister est devenu gardien de l'Institut.",
+   "visual": "institute building",
+   "visual2": "guard"
+  }
+ ],
+ "source": "Institut Pasteur: histoire du vaccin antirabique"
+}

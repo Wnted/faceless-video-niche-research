@@ -1,0 +1,35 @@
+{
+ "id": "037",
+ "topic": "भारत",
+ "title": "मिर्च भारत की नहीं है",
+ "hook": "तीखी हरी मिर्च भारत की नहीं है।",
+ "hook_text": "मिर्च बाहर से आई",
+ "lines": [
+  {
+   "text": "मिर्च का मूल घर अमेरिका महाद्वीप है।",
+   "visual": "chili pepper",
+   "visual2": "green chilies"
+  },
+  {
+   "text": "पुर्तगाली व्यापारी इसे सोलहवीं सदी में भारत लाए।",
+   "visual": "portuguese ship",
+   "visual2": "old ship sea"
+  },
+  {
+   "text": "उससे पहले भारतीय खाने में तीखापन काली मिर्च और पिप्पली से आता था।",
+   "visual": "black pepper",
+   "visual2": "spices"
+  },
+  {
+   "text": "आज भारत दुनिया में सबसे ज़्यादा मिर्च उगाने वाले देशों में है।",
+   "visual": "chili farm",
+   "visual2": "red chili drying"
+  },
+  {
+   "text": "आज भारत की रसोई में मिर्च के बिना खाने की कल्पना करना भी मुश्किल है, खासकर आंध्र प्रदेश और राजस्थान में।",
+   "visual": "spicy curry",
+   "visual2": "andhra food"
+  }
+ ],
+ "source": "Wikipedia: Chili pepper"
+}

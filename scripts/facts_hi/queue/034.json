@@ -1,0 +1,35 @@
+{
+ "id": "034",
+ "topic": "भारत",
+ "title": "मुंबई के डब्बावाले",
+ "hook": "मुंबई के डब्बावाले रोज़ दो लाख टिफ़िन पहुँचाते हैं।",
+ "hook_text": "रोज़ दो लाख टिफ़िन",
+ "lines": [
+  {
+   "text": "यह सिस्टम 1890 के आसपास शुरू हुआ।",
+   "visual": "mumbai",
+   "visual2": "dabbawala"
+  },
+  {
+   "text": "डब्बे पर रंगों और कोड से पता चलता है कि उसे कहाँ पहुँचना है।",
+   "visual": "lunch boxes",
+   "visual2": "colour codes"
+  },
+  {
+   "text": "ज़्यादातर डब्बावाले कम पढ़े-लिखे हैं और कंप्यूटर इस्तेमाल नहीं करते।",
+   "visual": "mumbai train",
+   "visual2": "bicycle delivery"
+  },
+  {
+   "text": "फिर भी इस सिस्टम पर हार्वर्ड जैसी जगहों में पढ़ाई हो चुकी है।",
+   "visual": "harvard university",
+   "visual2": "business meeting"
+  },
+  {
+   "text": "हर टिफ़िन घर से दफ़्तर और फिर शाम को वापस घर तक पहुँचता है।",
+   "visual": "office lunch",
+   "visual2": "mumbai street"
+  }
+ ],
+ "source": "Wikipedia: Mumbai Dabbawalas"
+}

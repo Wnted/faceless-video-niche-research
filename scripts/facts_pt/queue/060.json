@@ -1,0 +1,30 @@
+{
+ "id": "060",
+ "topic": "natureza",
+ "title": "Fernando de Noronha",
+ "hook": "O arquipélago de Fernando de Noronha tem uma baía onde golfinhos se reúnem toda manhã.",
+ "hook_text": "OS GOLFINHOS DE NORONHA",
+ "lines": [
+  {
+   "text": "É a Baía dos Golfinhos, onde os golfinhos-rotadores descansam depois da noite de caça.",
+   "visual": "spinner dolphins",
+   "visual2": "dolphin bay"
+  },
+  {
+   "text": "Eles ganham esse nome porque giram no ar em saltos.",
+   "visual": "dolphin jumping",
+   "visual2": "dolphin spin"
+  },
+  {
+   "text": "Noronha tem 21 ilhas e foi reconhecida pela UNESCO em 2001.",
+   "visual": "island aerial",
+   "visual2": "noronha beach"
+  },
+  {
+   "text": "A visita é controlada, e os turistas pagam uma taxa pra proteger o meio ambiente.",
+   "visual": "tourists island",
+   "visual2": "sea turtle"
+  }
+ ],
+ "source": "UNESCO: Brazilian Atlantic Islands"
+}

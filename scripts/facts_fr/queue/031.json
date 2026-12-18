@@ -1,0 +1,30 @@
+{
+ "id": "031",
+ "topic": "nourriture",
+ "title": "La baguette est classée par l'UNESCO",
+ "hook": "La baguette est inscrite au patrimoine de l'UNESCO depuis 2022.",
+ "hook_text": "LA BAGUETTE À L'UNESCO",
+ "lines": [
+  {
+   "text": "Ce n'est pas la forme qui est protégée, mais le savoir-faire du boulanger.",
+   "visual": "baguette bakery",
+   "visual2": "baker hands"
+  },
+  {
+   "text": "Le décret de 1993 impose une baguette dite de tradition faite avec farine, eau, sel et levain ou levure, rien d'autre.",
+   "visual": "baguette dough",
+   "visual2": "bread flour"
+  },
+  {
+   "text": "Elle ne doit être ni surgelée ni contenir d'additifs.",
+   "visual": "bakery oven",
+   "visual2": "fresh bread"
+  },
+  {
+   "text": "Les Français en mangent des milliards chaque année, et la baguette est encore le pain le plus vendu du pays.",
+   "visual": "french bakery",
+   "visual2": "paris street baguette"
+  }
+ ],
+ "source": "UNESCO: savoir-faire artisanal de la baguette (2022)"
+}

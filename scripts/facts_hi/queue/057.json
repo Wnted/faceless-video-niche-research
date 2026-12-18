@@ -1,0 +1,35 @@
+{
+ "id": "057",
+ "topic": "तकनीक",
+ "title": "पहली मोबाइल कॉल",
+ "hook": "पहली मोबाइल फ़ोन कॉल का फ़ोन एक किलो से भारी था।",
+ "hook_text": "पहली मोबाइल कॉल",
+ "lines": [
+  {
+   "text": "यह कॉल 3 अप्रैल 1973 को न्यूयॉर्क की सड़क से की गई।",
+   "visual": "new york street",
+   "visual2": "old phone"
+  },
+  {
+   "text": "करने वाले मोटोरोला के इंजीनियर मार्टिन कूपर थे।",
+   "visual": "engineer",
+   "visual2": "motorola"
+  },
+  {
+   "text": "कूपर ने कॉल अपने प्रतिद्वंद्वी कंपनी के इंजीनियर को लगाई थी।",
+   "visual": "phone call",
+   "visual2": "competitor"
+  },
+  {
+   "text": "उस फ़ोन की बैटरी दस घंटे चार्ज होने पर सिर्फ़ करीब 30 मिनट चलती थी।",
+   "visual": "battery charging",
+   "visual2": "vintage phone"
+  },
+  {
+   "text": "आज के स्मार्टफ़ोन उस पहले फ़ोन से कई गुना हल्के और तेज़ हैं।",
+   "visual": "smartphone",
+   "visual2": "modern phone"
+  }
+ ],
+ "source": "Motorola: Martin Cooper and the DynaTAC"
+}

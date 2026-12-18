@@ -1,0 +1,35 @@
+{
+ "id": "039",
+ "topic": "nourriture",
+ "title": "Le champagne est sous haute pression",
+ "hook": "Une bouteille de champagne est sous environ six fois la pression atmosphérique.",
+ "hook_text": "CHAMPAGNE SOUS PRESSION",
+ "lines": [
+  {
+   "text": "C'est à peu près trois fois la pression d'un pneu de voiture.",
+   "visual": "car tire",
+   "visual2": "pressure gauge"
+  },
+  {
+   "text": "Le bouchon peut partir à plus de 50 kilomètres par heure.",
+   "visual": "champagne cork",
+   "visual2": "popping champagne"
+  },
+  {
+   "text": "Dom Pérignon n'a pas inventé le champagne, c'est une légende.",
+   "visual": "monk cellar",
+   "visual2": "old wine cellar"
+  },
+  {
+   "text": "Les bulles viennent d'une deuxième fermentation dans la bouteille.",
+   "visual": "champagne bubbles",
+   "visual2": "wine bottles"
+  },
+  {
+   "text": "C'est pour ça qu'on ouvre la bouteille avec précaution.",
+   "visual": "opening bottle",
+   "visual2": "champagne glasses"
+  }
+ ],
+ "source": "Comité Champagne (CIVC): la prise de mousse"
+}

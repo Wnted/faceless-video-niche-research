@@ -1,0 +1,35 @@
+{
+ "id": "023",
+ "topic": "भारत",
+ "title": "आपके पिन कोड का हर अंक कुछ बताता है",
+ "hook": "आपके पिन कोड का हर अंक कुछ बताता है।",
+ "hook_text": "पिन कोड का राज़",
+ "lines": [
+  {
+   "text": "भारत में पिन कोड 1972 में शुरू हुआ था।",
+   "visual": "post office india",
+   "visual2": "letters mail"
+  },
+  {
+   "text": "पहला अंक बताता है कि आप देश के किस इलाके में हैं।",
+   "visual": "india map",
+   "visual2": "map regions"
+  },
+  {
+   "text": "दूसरा अंक उप इलाका बताता है, और तीसरा छँटाई वाला ज़िला।",
+   "visual": "sorting letters",
+   "visual2": "postman"
+  },
+  {
+   "text": "आखिरी तीन अंक सीधे आपके डाकघर को पहचानते हैं।",
+   "visual": "postbox",
+   "visual2": "post office counter"
+  },
+  {
+   "text": "यानी अगर आप चिट्ठी पर पूरा पता लिखें, तो पिन कोड अकेला ही उसे सही जगह तक पहुँचा सकता है।",
+   "visual": "postal letter",
+   "visual2": "mail sorting"
+  }
+ ],
+ "source": "India Post: PIN code system"
+}

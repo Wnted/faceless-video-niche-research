@@ -1,0 +1,35 @@
+{
+ "id": "030",
+ "topic": "भारत",
+ "title": "दिल्ली का लौह स्तंभ",
+ "hook": "दिल्ली में एक लोहे का खंभा 1,600 साल से जंग नहीं खाया।",
+ "hook_text": "जंग नहीं लगता",
+ "lines": [
+  {
+   "text": "यह क़ुतुब परिसर में खड़ा है और करीब सात मीटर ऊँचा है।",
+   "visual": "iron pillar delhi",
+   "visual2": "qutub minar"
+  },
+  {
+   "text": "इसका वज़न करीब छह टन है।",
+   "visual": "heavy iron",
+   "visual2": "iron metal"
+  },
+  {
+   "text": "इसमें फ़ॉस्फ़ोरस ज़्यादा है, जिससे सतह पर एक सुरक्षा परत बन गई।",
+   "visual": "metal rust",
+   "visual2": "iron closeup"
+  },
+  {
+   "text": "वैज्ञानिक आज भी उस परत का अध्ययन करते हैं।",
+   "visual": "scientist lab",
+   "visual2": "microscope"
+  },
+  {
+   "text": "इसे गुप्त काल का माना जाता है और इस पर संस्कृत में लेख खुदा है।",
+   "visual": "sanskrit inscription",
+   "visual2": "ancient pillar"
+  }
+ ],
+ "source": "IIT Kanpur, R. Balasubramaniam: Delhi iron pillar studies"
+}
