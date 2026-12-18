@@ -16,3 +16,15 @@ def test_done_first_then_newest_queue_skipping_used_and_followups(tmp_path, monk
     got = [s["id"] for s in lf.candidates("facts", {"used": ["002", "004"], "made": []})]
     assert got == ["001", "005", "003"]
     assert len(lf.candidates("facts", {"used": ["001"], "made": []}, everything=True)) == 6
+
+
+def test_cold_open_teases_last_chapter_and_falls_back():
+    L = lf.LANG["facts"]
+    a = {"id": "1", "hook": "x", "lines": [{"text": "a", "visual": "cat"}, {"text": "b", "visual": "dog"}]}
+    b = {"id": "2", "hook": "You can eat honey from ancient Egypt", "hook_text": "3000 year old honey",
+         "hook_visual": "honey jar", "lines": [{"text": "c", "visual": "bee"}]}
+    o = lf.cold_open([a, b], "Intro.", "Hook", L)
+    assert o["hook"].startswith("You can eat honey from ancient Egypt. ") and o["hook_text"] == "3000 YEAR OLD HONEY"
+    assert lf.facts.hook_visual(o) == "honey jar" and [l["text"] for l in o["lines"]] == ["Intro.", L["last"]]
+    assert lf.cold_open([a], "Intro.", "Hook", L)["hook"] == "Intro."
+    assert all("tease" in v for v in lf.LANG.values())
