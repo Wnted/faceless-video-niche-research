@@ -12,20 +12,36 @@
       "visual": "glass blowing"
     },
     {
+      "text": "That lump, the bullseye, went into the cheapest windows. You still see it in old pubs.",
+      "visual": "bullseye glass window",
+      "label": "BULLSEYE"
+    },
+    {
       "text": "So factories cast glass in plates and ground both sides flat. It worked, but wasted glass and took giant machines.",
       "visual": "glass factory"
     },
     {
       "text": "In the 1950s, Alastair Pilkington tried something strange. He poured molten glass onto a bath of molten tin.",
-      "visual": "molten glass"
+      "visual": "molten glass",
+      "label": "MOLTEN TIN"
     },
     {
       "text": "Tin is heavier, so the glass floats. Gravity spreads it perfectly flat on both sides, no polishing needed.",
       "visual": "liquid metal"
     },
     {
+      "text": "But hot tin reacts with air, so the bath is sealed under nitrogen and hydrogen gas.",
+      "visual": "glass production line"
+    },
+    {
+      "text": "It still took about seven years of failed glass before the process worked.",
+      "visual": "glass factory worker",
+      "label": "7 YEARS"
+    },
+    {
       "text": "Float glass went on sale in 1959. Nearly every window you look through is made this way.",
-      "visual": "glass skyscraper windows"
+      "visual": "glass skyscraper windows",
+      "label": "1959"
     }
   ],
   "cta": "Follow for more.",

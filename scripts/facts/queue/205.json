@@ -8,20 +8,32 @@
   "hook_visual": "striking match on box",
   "lines": [
     {
-      "text": "The first strike anywhere matches used white phosphorus. They lit on any rough surface, sometimes inside pockets.",
+      "text": "The first strike anywhere matches used white phosphorus. They lit on any rough surface, sometimes inside pockets. Some caught fire on their own.",
       "visual": "match igniting"
     },
     {
-      "text": "Worse, the fumes rotted the jawbones of the workers who made them. Doctors called it phossy jaw.",
-      "visual": "old factory workers"
+      "text": "Worse, the fumes rotted the jawbones of the workers who made them. Doctors called it phossy jaw. Many lost their jaws.",
+      "visual": "old factory workers",
+      "label": "PHOSSY JAW"
+    },
+    {
+      "text": "In 1888, London's matchgirls walked out on strike, and phossy jaw was one of their complaints.",
+      "visual": "victorian london street",
+      "label": "1888"
     },
     {
       "text": "So in the 1850s, Swedish inventor Johan Lundström split the chemicals in two and used safer red phosphorus.",
-      "visual": "matchbox"
+      "visual": "matchbox",
+      "label": "SWEDEN"
     },
     {
       "text": "The match head holds one half. The red phosphorus sits on the strip on the side of the box.",
       "visual": "matchbox striking strip"
+    },
+    {
+      "text": "Countries signed a treaty in 1906 to ban white phosphorus matches for good. Safety matches took over.",
+      "visual": "signing document",
+      "label": "1906"
     },
     {
       "text": "Neither half burns alone, so the match only lights when it meets its box.",

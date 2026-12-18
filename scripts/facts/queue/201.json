@@ -8,7 +8,7 @@
   "hook_visual": "buckled railway track",
   "lines": [
     {
-      "text": "Old tracks were short rails bolted together. Every joint went clickety clack and wore out wheels and rails.",
+      "text": "Old tracks were short rails bolted together. Every joint went clickety clack and wore out wheels and rails. Crews spent their days fixing joints.",
       "visual": "train wheels on rails"
     },
     {
@@ -17,11 +17,21 @@
     },
     {
       "text": "With no gaps to grow into, the track bends sideways. Crews call it a sun kink.",
-      "visual": "bent railway track"
+      "visual": "bent railway track",
+      "label": "SUN KINK"
     },
     {
       "text": "So before clamping it, crews heat the rail or pull it with hydraulic jacks until it's as long as on a hot day.",
       "visual": "railway maintenance workers"
+    },
+    {
+      "text": "But now winter cold pulls the rail tight like a guitar string, and a weak weld can snap with a bang.",
+      "visual": "snow on railway tracks"
+    },
+    {
+      "text": "So crews pick a middle temperature to lock it at. In Britain it's 27 degrees Celsius, warmer than most summer days.",
+      "visual": "railway in summer",
+      "label": "27°C"
     },
     {
       "text": "Locked at that length, the seamless track stays straight on all but the hottest days.",

@@ -9,19 +9,30 @@
   "lines": [
     {
       "text": "Early drink cans had flat steel lids. You needed a separate tool called a church key to punch holes in them.",
-      "visual": "old beer can"
+      "visual": "old beer can",
+      "label": "CHURCH KEY"
     },
     {
-      "text": "After forgetting his opener at a picnic, Ermal Fraze designed a ring you pull to rip the lid open.",
-      "visual": "picnic table"
+      "text": "After forgetting his opener at a picnic in 1959, Ermal Fraze designed a ring you pull to rip the lid open.",
+      "visual": "picnic table",
+      "label": "1959"
     },
     {
-      "text": "But people tossed the sharp rings everywhere. They cut bare feet on beaches, and some got swallowed.",
+      "text": "Brewers loved it. Within a few years, most American beer cans had a pull ring.",
+      "visual": "beer cans"
+    },
+    {
+      "text": "But people tossed the sharp rings everywhere. They cut bare feet on beaches, and some got swallowed. Beaches were covered in them.",
       "visual": "litter on beach"
     },
     {
-      "text": "So in 1975, Daniel Cudzik designed a lever that pushes a scored flap into the can instead of tearing it off.",
-      "visual": "soda can closeup"
+      "text": "So in 1975, Daniel Cudzik at Reynolds Metals designed a lever that pushes a scored flap into the can instead of tearing it off.",
+      "visual": "soda can closeup",
+      "label": "1975"
+    },
+    {
+      "text": "Lift one end of the tab and the other end presses the flap down, like a tiny seesaw.",
+      "visual": "opening soda can"
     },
     {
       "text": "Nothing leaves the can, which is why that little tab is on every soda you open.",

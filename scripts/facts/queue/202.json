@@ -8,24 +8,31 @@
   "hook_visual": "rotten ship wood",
   "lines": [
     {
-      "text": "Wooden hulls had a pest. Shipworms bored tunnels through the planks, and barnacles slowed the ships down.",
+      "text": "Wooden hulls had a pest. Shipworms bored tunnels through the planks, and barnacles slowed the ships down. Some worms grew as long as your arm.",
       "visual": "barnacles on hull"
     },
     {
-      "text": "So in the 1760s the navy nailed thin copper sheets over the hull. Worms and weeds stayed off.",
-      "visual": "copper sheets"
+      "text": "So in 1761 the navy nailed thin copper sheets over one frigate, HMS Alarm. Worms and weeds stayed off.",
+      "visual": "copper sheets",
+      "label": "HMS ALARM"
     },
     {
-      "text": "But copper touching iron in salt water makes a weak battery, and the iron bolts holding the ship together dissolved.",
+      "text": "It worked so well that by 1781 the navy had coppered its entire fleet. Ships stayed fast for years without scraping.",
+      "visual": "fleet of sailing ships",
+      "label": "1781"
+    },
+    {
+      "text": "But copper touching iron in salt water makes a weak battery, and the iron bolts holding the ship together dissolved. Seawater did the rest.",
       "visual": "rusty iron bolt"
     },
     {
-      "text": "Bolts thicker than a thumb wasted away to the width of a quill.",
+      "text": "Bolts thicker than a thumb wasted away to the width of a quill. Ships were held together by rot.",
       "visual": "corroded metal"
     },
     {
       "text": "So in 1786 the navy rebolted its whole fleet with copper and zinc alloy. That's where copper bottomed, meaning totally reliable, comes from.",
-      "visual": "tall sailing ship"
+      "visual": "tall sailing ship",
+      "label": "1786"
     }
   ],
   "cta": "Follow for more.",

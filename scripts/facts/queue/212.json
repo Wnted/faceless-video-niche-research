@@ -8,24 +8,41 @@
   "hook_visual": "bicycle on cobblestones",
   "lines": [
     {
-      "text": "Early bicycles rolled on solid rubber. Riders felt every cobblestone.",
+      "text": "Early bicycles rolled on solid rubber. Riders felt every cobblestone. They were called boneshakers for a reason.",
       "visual": "old bicycle"
     },
     {
       "text": "In 1888, John Dunlop wrapped his son's tricycle wheels in air filled rubber tubes. The ride turned smooth.",
-      "visual": "tricycle"
+      "visual": "tricycle",
+      "label": "1888"
     },
     {
-      "text": "But those tires were glued to the rim. Fixing one puncture took hours.",
-      "visual": "flat bike tire"
+      "text": "Funny thing, Robert Thomson had patented air tires in 1845, and the world forgot.",
+      "visual": "vintage carriage wheel",
+      "label": "1845"
     },
     {
-      "text": "In 1891, the Michelin brothers patented a detachable tire you could swap quickly.",
+      "text": "But Dunlop's tires were glued to the rim. In 1891, a cyclist brought a flat one to the Michelin brothers.",
+      "visual": "flat bike tire",
+      "label": "MICHELIN"
+    },
+    {
+      "text": "Fixing it took three hours, plus a night for the glue to dry.",
+      "visual": "bike repair",
+      "label": "3 HOURS"
+    },
+    {
+      "text": "So the brothers patented a detachable tire you could swap in minutes.",
       "visual": "changing bike tire"
     },
     {
-      "text": "Charles Terront won the 1,200 kilometer Paris Brest Paris race on them. Every bike tire since comes off the rim.",
-      "visual": "cycling race"
+      "text": "Charles Terront won the 1,200 kilometer Paris Brest Paris race on them, about eight hours ahead.",
+      "visual": "cycling race",
+      "label": "1,200 KM"
+    },
+    {
+      "text": "Every bike tire since comes off the rim. Thank a three hour repair for that.",
+      "visual": "bike wheel"
     }
   ],
   "cta": "Follow for more.",
