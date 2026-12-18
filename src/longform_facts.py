@@ -205,7 +205,7 @@ def main():
         d = seg_dur(chapterize(sc, len(picked), False, L), tts, voice)
         if t_intro + t + d > hi: continue
         picked.append(sc); t += d
-        if t_intro + t >= lo + 15: break  # small margin for the last chapter's longer CTA
+        if t_intro + t >= lo + 15 and (not a.test or len(picked) >= 2): break  # small margin for the last chapter's longer CTA
     if t_intro + t < lo or len(picked) < (2 if a.test else 3):
         print(f"only {t_intro + t:.0f} s from {len(picked)} unused facts scripts incl. queue ({len(scripts)} available), "
               f"need {lo:.0f} s ({ch}) - skipping this run"); return
