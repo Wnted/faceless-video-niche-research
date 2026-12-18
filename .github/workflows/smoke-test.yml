@@ -3,7 +3,7 @@ name: smoke-test
 on:
   push:
     branches: [main]
-    paths: [src/facts.py, src/make_video.py, src/render.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/check_scripts.py, "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", "scripts/facts_ja/queue/**", src/ja_g2p.py, "scripts/motivation_pt/queue/**", data/questions_es.json, .github/workflows/smoke-test.yml]
+    paths: [src/facts.py, src/make_video.py, src/render.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/check_scripts.py, src/check_quiz.py, "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", "scripts/facts_ja/queue/**", src/ja_g2p.py, "scripts/motivation_pt/queue/**", data/questions_es.json, .github/workflows/smoke-test.yml]
   workflow_dispatch:
 jobs:
   render:
@@ -25,6 +25,8 @@ jobs:
       - name: Language extras (requirements-<lang>.txt for facts_<lang>, if any)
         run: L=${CH#facts_}; if [ "$L" != "$CH" ] && [ -f requirements-$L.txt ]; then pip install -q -r requirements-$L.txt; fi
         env: {CH: "${{ matrix.channel }}"}
+      - if: matrix.channel == 'quiz'
+        run: python src/check_quiz.py
       - if: matrix.channel == 'quiz_es'
         run: python src/questions.py es
       - if: matrix.channel != 'quiz' && matrix.channel != 'quiz_es'
