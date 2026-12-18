@@ -283,7 +283,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         i = int(max(0, at) * R.SR); e = min(len(mix), i + len(a)); mix[i:e] += a[: e - i]
     wav = Path(tmp) / "a.wav"; R.write_wav(wav, mix[: int(total * R.SR)])
     # visuals: a line over ~4 s is split into 2-3 pieces (different clips), each with a slow zoom
-    inputs, filters, k = [], [], 0
+    inputs, filters, k, first_clip = [], [], 0, None
     for si, s in enumerate(segs):
         dur = s["dur"] + (tail if si == len(segs) - 1 else 0)
         n = 1 if dur <= 4.2 else min(3, max(2, math.ceil(dur / cut_len)))
@@ -298,6 +298,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
                 clip = pexels_clip(q, pd, tmp, used, rng, land)
             if clip:
                 inputs += ["-stream_loop", "-1", "-t", f"{pd:.3f}", "-i", str(clip)]
+                if first_clip is None: first_clip = clip
             else:
                 bg = Path(tmp) / f"bg{k}.png"; R.gradient((20, 20, 40), (60, 30, 90), np.random.default_rng(k)).save(bg)
                 inputs += ["-loop", "1", "-t", f"{pd:.3f}", "-i", str(bg)]
@@ -353,13 +354,23 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", str(wav), "-filter_complex_script", str(fg),
            "-map", f"[{last}]", "-map", f"{n_in}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
            "-pix_fmt", "yuv420p", "-color_range", "tv", "-af", R.LOUDNORM, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
-    subprocess.run(cmd, check=True); shutil.rmtree(tmp, ignore_errors=True)
-    global LAST_SOURCES
+    subprocess.run(cmd, check=True)
+    global LAST_SOURCES, LAST_FRAME
+    LAST_FRAME = None
+    if first_clip:  # clean stock frame (no captions/hook card) of the hook clip, for long-form thumbnails
+        try:
+            fp = Path(tempfile.gettempdir()) / f"clean-{seed}.jpg"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(first_clip), "-frames:v", "1", str(fp)], check=True, timeout=60)
+            LAST_FRAME = fp if fp.exists() else None
+        except Exception as e:
+            print("clean frame skipped:", str(e)[:120])
+    shutil.rmtree(tmp, ignore_errors=True)
     LAST_SOURCES = {u[0] for u in used}
     return total
 
 
 LAST_SOURCES = set()  # clip sources ("px" Pexels, "pb" Pixabay) used by the last build()
+LAST_FRAME = None  # clean frame (jpg) of the last build()'s first stock clip, or None
 
 
 def credit():

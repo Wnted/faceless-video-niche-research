@@ -215,6 +215,7 @@ def main():
     intro = cold_open(picked, intro_line(n, len(picked)), hook, L)
     parts, chapters, t = [tmp / "intro.mp4"], [(0.0, L["intro_ch"])], 0.0
     t += facts.build(intro, voice, 0, parts[0], tts, seed, badge=None, size=(1920, 1080), cta=False, **bkw)
+    clean = getattr(facts, "LAST_FRAME", None)  # caption-free still of the intro's first clip, for the thumbnail
     for i, sc in enumerate(picked):
         sc = chapterize(sc, i, i == len(picked) - 1, L)
         p = tmp / f"p{i}.mp4"
@@ -225,7 +226,7 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     "-movflags", "+faststart", str(mp4)], check=True)
     thumb_style = thumbs.pick_style(rng, ch)  # arm: CTR decides the style over time
-    if not thumbs.safe_make(jpg, hook, thumb_style, mp4, f"{n} FACTS", seed, tmp):
+    if not thumbs.safe_make(jpg, hook, thumb_style, mp4, f"{n} FACTS", seed, tmp, frame=clean):
         thumbnail(jpg, n, hook, np.random.default_rng(seed))  # old gradient thumbnail as fallback
     ep = len(used["made"]) + 1
     title = L["title"].format(n=n, hook=hook, ep=ep)[:100]

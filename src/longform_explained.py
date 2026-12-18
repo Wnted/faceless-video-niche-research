@@ -4,7 +4,7 @@ Reads scripts/longform_explained/queue/<id>.json (see check_scripts.py --kind ex
 facts.build (Kokoro voice, landscape stock clips, a cut every 3-5 s, chapter title card) and the parts are concatenated.
 State: state/longform_explained.json (ids already uploaded). Writes out/explained-<id>-<stamp>.mp4/.jpg/.json for upload_youtube.py.
 --test: first 2 chapters only, no state change.  --dry: whole video, no state change (may re-use used scripts).  --id 001: pick one.
-No src/thumbs.py exists yet, so the thumbnail is a simple title card made here.
+Thumbnail: thumbs.py style picked by the "thumb_style" arm (words_portrait uses the script's thumb_text); the title card below is the fallback.
 """
 import argparse, datetime as dt, json, random, subprocess, sys, tempfile
 from pathlib import Path
@@ -62,24 +62,33 @@ def main():
     tts = tts_factory(1.0)
     out = ROOT / a.out; out.mkdir(exist_ok=True); tmp = Path(tempfile.mkdtemp())
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
-    parts, chapters, t = [], [], 0.0
+    parts, chapters, t, clean = [], [], 0.0, None
     for i, ch in enumerate(chs):
         p = tmp / f"p{i}.mp4"
         d = facts.build(chapter_script(sc, i, ch), voice, i, p, tts, seed + i, badge=None, grade=GRADE, size=(1920, 1080), cta=False)
+        if i == 0: clean = getattr(facts, "LAST_FRAME", None)  # hook clip still without captions, for the thumbnail
         chapters.append((t, ch["heading"])); parts.append(p); t += d
     lst = tmp / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
     base = f"explained-{sc['id']}-{stamp}"
     mp4, jpg = out / f"{base}.mp4", out / f"{base}.jpg"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     "-movflags", "+faststart", str(mp4)], check=True)
-    thumbnail(jpg, sc.get("thumb_text") or sc["title"], np.random.default_rng(seed))
+    thumb_style = None
+    try:
+        import thumbs
+        thumb_style = thumbs.pick_style(rng, "facts")  # arm: CTR decides the style over time
+        if not thumbs.safe_make(jpg, sc.get("thumb_text") or sc["title"], thumb_style, mp4, None, seed, tmp, thumb_text=sc.get("thumb_text"), frame=clean):
+            thumb_style = None
+    except Exception as e:
+        print("thumbs.py failed:", str(e)[:200]); thumb_style = None
+    if not thumb_style: thumbnail(jpg, sc.get("thumb_text") or sc["title"], np.random.default_rng(seed))
     cr = facts.credit()
     desc = (sc.get("description", sc["hook"]) + "\n\nChapters:\n" + "\n".join(f"{ts(s)} {h}" for s, h in chapters)
             + "\n\nNew explained videos every week, plus daily Shorts. Subscribe so you don't miss one.\n\n"
             + ("Sources: " + "; ".join(sc["sources"]) + "\n\n" if sc.get("sources") else "") + (cr + "\n\n" if cr else "")
             + "#explained #history #didyouknow #education")
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": sc["title"][:100], "description": desc, "category": "Education",
-            "seed": seed, "arms": {"voice": voice, "format": "longform_explained", "script": sc["id"]}, "duration": round(t, 1),
+            "seed": seed, "arms": {"voice": voice, "format": "longform_explained", "script": sc["id"], **({"thumb_style": thumb_style} if thumb_style else {})}, "duration": round(t, 1),
             "chapters": [[round(s, 1), h] for s, h in chapters], "tags": TAGS + sc.get("tags", []),
             "tiktok_caption": sc["title"] + " #explained #didyouknow"}
     (out / f"{base}.json").write_text(json.dumps(meta, indent=2))
