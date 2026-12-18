@@ -3,7 +3,7 @@ name: smoke-test
 on:
   push:
     branches: [main]
-    paths: [src/facts.py, src/make_video.py, src/render.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/check_scripts.py, "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", .github/workflows/smoke-test.yml]
+    paths: [src/facts.py, src/make_video.py, src/render.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/check_scripts.py, src/check_quiz.py, "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", .github/workflows/smoke-test.yml]
   workflow_dispatch:
 jobs:
   render:
@@ -22,6 +22,8 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
+      - if: matrix.channel == 'quiz'
+        run: python src/check_quiz.py
       - if: matrix.channel != 'quiz'
         run: python src/check_scripts.py --channel ${{ matrix.channel }}
       - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
