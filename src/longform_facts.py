@@ -237,7 +237,7 @@ def main():
     desc = (L["desc_top"].format(n=n, k=len(picked)) + "\n\n" + L["chapters"] + "\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters) + "\n\n" + L["desc_end"] + "\n\n"
             + (cr + "\n\n" if cr else "") + L["hashtags"])
-    arms = {"hook": hook, "voice": voice, "format": "longform_" + ch, "thumb_style": thumb_style}
+    arms = {"hook": hook, "voice": voice, "format": "longform_" + ch, "thumb_style": thumb_style, "lf_len": "std"}
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title, "description": desc, "category": "Facts",
             "seed": seed, "arms": arms, "duration": round(t, 1), "chapters": [[round(s, 1), l] for s, l in chapters],
             "tags": L["tags"] + sorted({L["topic_tag"].format(t=s.get("topic", "general")) for s in picked}),
