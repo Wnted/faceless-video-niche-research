@@ -25,7 +25,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: >-
-            --model claude-sonnet-5-5 --max-turns 80
+            --model claude-sonnet-5-5 --max-turns 150
             --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch"
           prompt: |
             You run the weekly money research loop. Goal: the most money from products that cost 0 kr and need no work
@@ -37,9 +37,13 @@ jobs:
             2. Research first (web search, standard first) only what changes a decision: bestsellers and gaps in trivia/fact books
                on Amazon, printable quiz packs on Payhip/Etsy, fact/nerd shirts on Redbubble, and rule changes on KDP
                (AI disclosure, upload caps), Payhip, Redbubble. Distrust income claims from people selling courses or tools.
+               Minimum 8 searches; open and read official pages (platform help, terms) over blogs; mark every finding
+               [verified] (official page read) or [unverified]. A shallow pass is a failed pass.
             3. Learn: hold the research against our real sales (what sold, what did not, per product and platform) and decide what to change. If there is no sales data yet, say so.
             4. Rewrite docs/money-research.md: dated status on top, max ~60 lines, replace stale lines, sources as URLs.
                Keep a short "Tried and killed" list so ideas are never recycled.
+               End the status with a self-check line: searches run, pages read, verified vs unverified count,
+               and what this pass could NOT find out.
             5. Add at most 2 concrete, buildable items under "## Products" at the top of docs/backlog.md (new book
                topic, better cover, new pack, price test...). Only things code can do. Kill rule: a product with no sale
                after 60 days live gets no more work.
