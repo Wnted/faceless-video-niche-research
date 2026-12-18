@@ -1,0 +1,33 @@
+{
+ "id": "007",
+ "topic": "日本",
+ "title": "富士山の山頂は神社の土地",
+ "hook": "富士山の山頂は、神社の土地です。",
+ "hook_text": "富士山頂は神社の土地",
+ "hook_say": "ふじさんの山頂は、神社の土地です。",
+ "lines": [
+  {
+   "text": "8合目より上は、静岡県にある富士山本宮浅間大社の境内なんです。",
+   "visual": "mount fuji",
+   "visual2": "japanese shrine",
+   "say": "8合目より上は、静岡県にあるふじさんほんぐうせんげんたいしゃの境内なんです。"
+  },
+  {
+   "text": "明治時代に国のものになりましたが、裁判を経て2004年に神社へ返されました。",
+   "visual": "mount fuji summit",
+   "visual2": "torii gate"
+  },
+  {
+   "text": "また富士山は今も活火山です。最後の噴火は1707年の宝永噴火でした。",
+   "visual": "mount fuji crater",
+   "visual2": "volcano smoke",
+   "say": "またふじさんは今も活火山です。最後の噴火は1707年の宝永噴火でした。"
+  },
+  {
+   "text": "それから300年以上、富士山は一度も噴火していません。",
+   "visual": "mount fuji sunrise",
+   "visual2": "mount fuji clouds",
+   "say": "それから300年以上、ふじさんは一度も噴火していません。"
+  }
+ ]
+}

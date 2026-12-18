@@ -1,0 +1,31 @@
+{
+ "id": "006",
+ "topic": "宇宙",
+ "title": "宇宙ステーションでは1日に16回日が昇る",
+ "hook": "1日に16回、朝が来る場所があります。",
+ "hook_text": "1日に16回朝が来る",
+ "lines": [
+  {
+   "text": "それが国際宇宙ステーション。地上から約400キロの高さを回っています。",
+   "visual": "international space station",
+   "visual2": "space station orbit"
+  },
+  {
+   "text": "スピードは時速およそ2万8000キロ。地球を約90分で一周します。",
+   "visual": "earth from space",
+   "visual2": "earth orbit night",
+   "say": "スピードは時速およそ2万8000キロ。地球を約きゅうじゅっぷんで一周します。"
+  },
+  {
+   "text": "そのため宇宙飛行士は、1日に平均16回も日の出と日の入りを見るんです。",
+   "visual": "sunrise from space",
+   "visual2": "astronaut window"
+  },
+  {
+   "text": "地上では1日に1回の朝が、宇宙では90分ごとにやって来ます。",
+   "visual": "sunrise over earth",
+   "visual2": "sunrise timelapse",
+   "say": "地上では1日にいっかいの朝が、宇宙ではきゅうじゅっぷんごとにやって来ます。"
+  }
+ ]
+}

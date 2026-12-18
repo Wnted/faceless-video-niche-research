@@ -1,0 +1,29 @@
+{
+ "id": "017",
+ "topic": "動物",
+ "title": "ラッコは手をつないで眠る",
+ "hook": "ラッコは、手をつないで眠ることがあります。",
+ "hook_text": "ラッコは手をつなぐ",
+ "lines": [
+  {
+   "text": "波に流されて離ればなれにならないように、仲間と前足をつなぐんです。",
+   "visual": "sea otters",
+   "visual2": "sea otter floating"
+  },
+  {
+   "text": "また、ラッコの毛はとても密度が高く、動物の中で一番とも言われています。",
+   "visual": "sea otter closeup",
+   "visual2": "sea otter fur"
+  },
+  {
+   "text": "体に厚い脂肪がないため、この毛で冷たい海から体を守っています。",
+   "visual": "sea otter swimming",
+   "visual2": "cold ocean"
+  },
+  {
+   "text": "さらにわきの下のたるんだ皮をポケットのように使い、お気に入りの石をしまっておきます。",
+   "visual": "sea otter eating",
+   "visual2": "sea otter rock"
+  }
+ ]
+}

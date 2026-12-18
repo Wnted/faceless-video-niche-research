@@ -1,7 +1,7 @@
 """Daily channel report: YouTube stats for every video we uploaded -> state/report.md.
 
 Per channel env (set by .github/workflows/report.yml):
-  <CH>_CLIENT_ID, <CH>_CLIENT_SECRET, optional <CH>_REFRESH_TOKEN   (CH = QUIZ, FACTS, MOTIVATION, FACTS_ES, FACTS_FR, QUIZ_ES)
+  <CH>_CLIENT_ID, <CH>_CLIENT_SECRET, optional <CH>_REFRESH_TOKEN   (CH = QUIZ, FACTS, MOTIVATION, FACTS_ES, FACTS_FR, QUIZ_ES, FACTS_JA)
   The refresh token falls back to state/yt_<channel>.enc (yt_auth.py). If OAuth is missing or fails,
   YT_API_KEY is used instead (public stats). A channel with neither, or no videos, is skipped.
 Cost: videos.list part=statistics,snippet, 50 ids per call = 1 quota unit per call.
@@ -16,7 +16,7 @@ import yt_auth
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state"
-CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_fr", "motivation_es", "quiz_es"]
+CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_fr", "motivation_es", "quiz_es", "facts_ja"]
 HIST = STATE / "report_history.json"
 API = "https://www.googleapis.com/youtube/v3/videos"
 KEEP_DAYS = 90

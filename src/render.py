@@ -31,7 +31,9 @@ UI = {"en": {"question": "QUESTION", "easy": "EASY", "medium": "MEDIUM", "hard":
 def font(weight, size):
     k = (weight, size, FONT_OVERRIDE)
     if k not in _font_cache:
-        if FONT_OVERRIDE:
+        if weight.startswith("JP-"):  # Noto Sans JP (OFL) for Japanese text
+            _font_cache[k] = ImageFont.truetype(str(FONTS / f"NotoSansJP-{weight[3:]}.ttf"), size)
+        elif FONT_OVERRIDE:
             eng = ImageFont.Layout.RAQM if features.check("raqm") else ImageFont.Layout.BASIC
             _font_cache[k] = ImageFont.truetype(str(FONTS / FONT_OVERRIDE), size, layout_engine=eng)
         else:
@@ -39,11 +41,12 @@ def font(weight, size):
     return _font_cache[k]
 
 
-def wrap(draw, text, weight, size, max_w, max_lines, min_size=34):
+def wrap(draw, text, weight, size, max_w, max_lines, min_size=34, units=None, sep=" "):
+    """units/sep: pre-split words and their joiner (Japanese passes caption units and sep="")."""
     while True:
-        f, words, lines, cur = font(weight, size), text.split(), [], ""
+        f, words, lines, cur = font(weight, size), units or text.split(), [], ""
         for w_ in words:
-            t = (cur + " " + w_).strip()
+            t = (cur + sep + w_).strip()
             if draw.textlength(t, font=f) <= max_w:
                 cur = t
             else:

@@ -3,13 +3,13 @@ name: smoke-test
 on:
   push:
     branches: [main]
-    paths: [src/facts.py, src/make_video.py, src/render.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/check_scripts.py, "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", data/questions_es.json, .github/workflows/smoke-test.yml]
+    paths: [src/facts.py, src/make_video.py, src/render.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/check_scripts.py, "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", "scripts/facts_ja/queue/**", src/ja_g2p.py, data/questions_es.json, .github/workflows/smoke-test.yml]
   workflow_dispatch:
 jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: {matrix: {channel: [facts, facts_es, facts_pt, facts_fr, facts_hi, motivation, motivation_es, quiz, quiz_es]}}
+    strategy: {matrix: {channel: [facts, facts_es, facts_pt, facts_fr, facts_hi, facts_ja, motivation, motivation_es, quiz, quiz_es]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,6 +22,9 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
+      - name: Language extras (requirements-<lang>.txt for facts_<lang>, if any)
+        run: L=${CH#facts_}; if [ "$L" != "$CH" ] && [ -f requirements-$L.txt ]; then pip install -q -r requirements-$L.txt; fi
+        env: {CH: "${{ matrix.channel }}"}
       - if: matrix.channel == 'quiz_es'
         run: python src/questions.py es
       - if: matrix.channel != 'quiz' && matrix.channel != 'quiz_es'
