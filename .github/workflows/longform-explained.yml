@@ -3,7 +3,7 @@ name: longform-explained
 # Weekly Sunday 14:17 UTC. Dry run: Actions > longform-explained > Run workflow with upload=false (mp4 kept as artifact).
 # TEMP: the push trigger below exists only so the branch can be dry-run before this file is on main; remove it after merge.
 on:
-  schedule: [{cron: "17 14 * * 0"}]
+  schedule: [{cron: "17 14 * * 0"}, {cron: "17 14 * * 4"}]   # Sun + Thu (live facts channel: long-form = most money)
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
