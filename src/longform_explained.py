@@ -62,10 +62,11 @@ def main():
     tts = tts_factory(1.0)
     out = ROOT / a.out; out.mkdir(exist_ok=True); tmp = Path(tempfile.mkdtemp())
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
-    parts, chapters, t = [], [], 0.0
+    parts, chapters, t, clean = [], [], 0.0, None
     for i, ch in enumerate(chs):
         p = tmp / f"p{i}.mp4"
         d = facts.build(chapter_script(sc, i, ch), voice, i, p, tts, seed + i, badge=None, grade=GRADE, size=(1920, 1080), cta=False)
+        if i == 0: clean = getattr(facts, "LAST_FRAME", None)  # hook clip still without captions, for the thumbnail
         chapters.append((t, ch["heading"])); parts.append(p); t += d
     lst = tmp / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
     base = f"explained-{sc['id']}-{stamp}"
@@ -76,7 +77,7 @@ def main():
     try:
         import thumbs
         thumb_style = thumbs.pick_style(rng, "facts")  # arm: CTR decides the style over time
-        if not thumbs.safe_make(jpg, sc.get("thumb_text") or sc["title"], thumb_style, mp4, None, seed, tmp, thumb_text=sc.get("thumb_text")):
+        if not thumbs.safe_make(jpg, sc.get("thumb_text") or sc["title"], thumb_style, mp4, None, seed, tmp, thumb_text=sc.get("thumb_text"), frame=clean):
             thumb_style = None
     except Exception as e:
         print("thumbs.py failed:", str(e)[:200]); thumb_style = None

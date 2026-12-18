@@ -162,11 +162,10 @@ def make(path, text, style="frame", frame=None, n=None, seed=0, cutout=None, thu
     return path
 
 
-def safe_make(path, text, style, video=None, n=None, seed=0, tmp=None, thumb_text=None):
+def safe_make(path, text, style, video=None, n=None, seed=0, tmp=None, thumb_text=None, frame=None):
     """Used by the long-form builders: never raises, returns True if a thumbnail exists afterwards.
-    A failing style falls back to "frame"."""
-    frame = None
-    try: frame = video_frame(video, Path(tmp or Path(path).parent) / "thumb-frame.jpg") if video else None
+    frame = a clean still (no captions) to use instead of grabbing one from `video`. A failing style falls back to "frame"."""
+    try: frame = frame if frame and Path(frame).exists() else video_frame(video, Path(tmp or Path(path).parent) / "thumb-frame.jpg") if video else None
     except Exception as e: print("thumb frame failed:", str(e)[:200])
     for st in dict.fromkeys((style, "frame")):
         try:
