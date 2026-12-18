@@ -10,8 +10,14 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
   Never "X facts that sound fake. Here's why." Then the strongest remaining facts, best first.
 - Every line has "visual" (and optionally "visual2"): concrete stock clip search terms that show exactly what the line says
   (e.g. "shark teeth", not "ocean"). Long lines are cut into 2 clips, so visual2 should show a different matching shot.
-- Topic angles to rotate in: human body, everyday objects explained, forbidden/banned places, "could you survive...",
-  plus animals, space, ocean, history, food, geography.
+- ONE FORMAT ONLY for channel facts (Jacob's decision 2026-12-18, from a 3,098-Shorts study: 77% of views come from
+  a format viewers get in one second, repeated with a new idea each time): "the hidden story behind something you use
+  every day". Every script is about one everyday object, food, habit or piece of tech (zipper, QR code, bubble wrap,
+  ketchup, Wi-Fi, the snooze button...) and reveals what it secretly is, why it was made, or what it hides.
+  Title pattern varies, idea stays the same. topic = "everyday objects and technology". Test runs 30 Shorts, judged
+  by the hit rule (>= 3x the channel's median views). Old mixed-topic scripts wait in scripts/facts/parked.
+  facts_es and other languages keep the old mixed angles for now.
+- The hook's first visual must show the object itself, so the frame reads with the sound off.
 - Prefer topics from state/trends.json (weekly trend feed, key = channel) when they fit the channel; never force a bad fit.
 """
 import json, sys
