@@ -1,0 +1,325 @@
+{
+  "id": "013",
+  "style": "scene",
+  "topic": "sleep and the brain",
+  "title": "What Your Brain Does When You Can't Sleep",
+  "hook": "It's late. The house is quiet, your body is tired, and you are lying in the dark, wide awake. Here is exactly what is happening inside your head right now, and why it is not your fault.",
+  "hook_text": "WHY YOU CAN'T SLEEP",
+  "thumb_text": "YOUR BRAIN AT 3 AM",
+  "description": "What your brain does when you can't sleep: sleep pressure, your body clock, racing thoughts, 3 am wake-ups, and what actually helps. Calm, science based, no fluff.",
+  "tags": [
+    "sleep",
+    "insomnia",
+    "brain",
+    "psychology",
+    "can't sleep",
+    "sleep science",
+    "circadian rhythm"
+  ],
+  "sources": [
+    "Porkka-Heiskanen et al. 1997, Science: adenosine as a sleep factor",
+    "Chang et al. 2015, PNAS: evening use of light-emitting eReaders",
+    "Yoo et al. 2007, Current Biology: amygdala reactivity after sleep deprivation",
+    "Ekirch 2001, American Historical Review: Sleep We Have Lost",
+    "Haghayegh et al. 2019, Sleep Medicine Reviews: warm bathing before bedtime",
+    "American Academy of Sleep Medicine: stimulus control for insomnia",
+    "Scullin et al. 2018, Journal of Experimental Psychology: General: writing a to-do list before bed"
+  ],
+  "chapters": [
+    {
+      "heading": "The pressure that should knock you out",
+      "lines": [
+        {
+          "text": "From the moment you woke up this morning, a chemical called adenosine has been piling up in your brain.",
+          "visual": "morning sunrise window",
+          "visual2": "brain neurons"
+        },
+        {
+          "text": "Every hour you stay awake, there is a little more of it. It is the leftover of your brain cells burning energy all day.",
+          "visual": "busy city day",
+          "visual2": "clock ticking"
+        },
+        {
+          "text": "Scientists first showed this in cats. Keep them awake for hours, and adenosine rises in the part of the brain that keeps you alert.",
+          "visual": "cat sleeping",
+          "visual2": "laboratory"
+        },
+        {
+          "text": "Adenosine is what sleep scientists call sleep pressure. The more of it there is, the heavier your eyelids feel.",
+          "visual": "tired person yawning",
+          "visual2": "heavy eyelids"
+        },
+        {
+          "text": "Your body has a second force pushing you toward sleep at night, your clock, and we will get to it next. When the pressure and the clock line up, sleep comes easily.",
+          "visual": "night sky stars",
+          "visual2": "clock at night"
+        },
+        {
+          "text": "By bedtime, that pressure should be strong enough to pull you under in about ten to twenty minutes.",
+          "visual": "person lying in bed",
+          "visual2": "dim bedroom"
+        },
+        {
+          "text": "But think back to your afternoon. That coffee, that tea, that can of cola.",
+          "visual": "pouring coffee",
+          "visual2": "cup of tea"
+        },
+        {
+          "text": "Caffeine works by sitting in the exact spots where adenosine is supposed to land. It does not remove your tiredness. It hides it.",
+          "visual": "coffee beans",
+          "visual2": "espresso shot"
+        },
+        {
+          "text": "And caffeine leaves slowly. For most adults, about half of it is still in your blood five hours later.",
+          "visual": "afternoon coffee cup",
+          "visual2": "wall clock"
+        },
+        {
+          "text": "So a coffee at four in the afternoon can still be blocking a part of your sleep pressure right now, while you lie here wondering why you are not tired.",
+          "visual": "night clock",
+          "visual2": "person awake in bed"
+        },
+        {
+          "text": "Alcohol plays a similar trick. It can make you drowsy at first, but as your body breaks it down later in the night, your sleep often turns lighter and more broken.",
+          "visual": "glass of wine",
+          "visual2": "restless sleep"
+        }
+      ]
+    },
+    {
+      "heading": "The clock behind your eyes",
+      "lines": [
+        {
+          "text": "Deep in your brain, just above the place where your optic nerves cross, sits a tiny cluster of about twenty thousand nerve cells.",
+          "visual": "human eye closeup",
+          "visual2": "brain scan"
+        },
+        {
+          "text": "It is your master clock. It runs on a cycle of roughly twenty four hours, and it sets the timing for almost everything your body does.",
+          "visual": "old clock gears",
+          "visual2": "sunset timelapse"
+        },
+        {
+          "text": "It learns the time of day from special cells in your eyes that do not help you see at all. Their only job is to measure light, especially bluish light.",
+          "visual": "blue light",
+          "visual2": "eye macro"
+        },
+        {
+          "text": "When the light fades in the evening, the clock tells a small gland in the middle of your brain to release melatonin.",
+          "visual": "evening sky",
+          "visual2": "dark room lamp"
+        },
+        {
+          "text": "Melatonin does not knock you out. It is more like a message that says night has started, get ready.",
+          "visual": "candle in dark",
+          "visual2": "moon night sky"
+        },
+        {
+          "text": "This is also why jet lag feels so strange. Your clock is still running on the old time zone, and it only shifts by about an hour or so each day.",
+          "visual": "airplane window",
+          "visual2": "airport night"
+        },
+        {
+          "text": "Now picture the last hour before you got into bed. Where was your face?",
+          "visual": "phone screen at night",
+          "visual2": "person scrolling phone in bed"
+        },
+        {
+          "text": "Even a dim lamp can do it. Your clock is far more sensitive to light at night than in the middle of the day.",
+          "visual": "lamp at night",
+          "visual2": "bedside lamp"
+        },
+        {
+          "text": "In one study, people who read on a glowing tablet before bed released melatonin later and took longer to fall asleep than people who read a paper book.",
+          "visual": "reading tablet in bed",
+          "visual2": "reading paper book"
+        },
+        {
+          "text": "Your eyes told your clock it was still daytime. And your clock believed them.",
+          "visual": "bright screen dark room",
+          "visual2": "city lights night"
+        },
+        {
+          "text": "And the strongest reset of all is morning daylight. A few minutes outside after waking tells your clock that the day has begun.",
+          "visual": "morning walk sunlight",
+          "visual2": "sunrise park"
+        }
+      ]
+    },
+    {
+      "heading": "Why your mind starts racing",
+      "lines": [
+        {
+          "text": "The moment the room goes quiet, the thoughts arrive. The thing you said at work. The bill you forgot. Something from ten years ago.",
+          "visual": "dark ceiling",
+          "visual2": "person thinking in bed"
+        },
+        {
+          "text": "All day, noise and tasks kept your brain busy. In the dark, there is nothing left to compete with your worries.",
+          "visual": "quiet bedroom night",
+          "visual2": "rain on window"
+        },
+        {
+          "text": "And to the oldest parts of your brain, a worry looks a lot like a threat.",
+          "visual": "storm clouds",
+          "visual2": "lightning"
+        },
+        {
+          "text": "So your body does what it always does with threats. It releases stress hormones like cortisol and adrenaline, your heart beats a little faster, and your muscles tighten.",
+          "visual": "heartbeat monitor",
+          "visual2": "tense hands"
+        },
+        {
+          "text": "That is the opposite of what sleep needs. Your body cannot fully relax and stay on guard at the same time.",
+          "visual": "person tossing in bed",
+          "visual2": "pillow"
+        },
+        {
+          "text": "Scientists who study insomnia call this hyperarousal. Many people who sleep badly run a little faster and more alert, even during the day.",
+          "visual": "busy mind",
+          "visual2": "person stressed desk"
+        },
+        {
+          "text": "Some people feel it as a heavy chest. Others just feel strangely awake, as if someone switched the lights back on inside them.",
+          "visual": "person awake at night",
+          "visual2": "chest breathing"
+        },
+        {
+          "text": "Then comes the cruel part. You notice you are awake, and you start trying to sleep.",
+          "visual": "alarm clock night",
+          "visual2": "person checking clock"
+        },
+        {
+          "text": "But sleep is one of the few things that gets harder the more effort you put in. Trying hard is a form of being alert.",
+          "visual": "clock hands moving",
+          "visual2": "staring at ceiling"
+        },
+        {
+          "text": "And the more nights this happens, the more your brain links your bed with being awake. Just walking into the bedroom can start to switch on the alarm.",
+          "visual": "bedroom door",
+          "visual2": "dark hallway"
+        },
+        {
+          "text": "And if you do lose the night, the next day your brain's alarm center reacts more strongly. In one study, it was about sixty percent more reactive after a night without sleep.",
+          "visual": "stressed person morning",
+          "visual2": "coffee tired morning"
+        }
+      ]
+    },
+    {
+      "heading": "Why you wake up at 3 am",
+      "lines": [
+        {
+          "text": "Maybe you did fall asleep. And then, for no reason at all, your eyes snap open in the middle of the night.",
+          "visual": "eyes opening dark",
+          "visual2": "digital clock 3 am"
+        },
+        {
+          "text": "Here is something most people never hear. Sleep is not one long dive. It comes in cycles of roughly ninety minutes.",
+          "visual": "ocean waves night",
+          "visual2": "sleep cycle"
+        },
+        {
+          "text": "A night is usually four to six of those cycles, and between them, your brain rises close to the surface.",
+          "visual": "person sleeping",
+          "visual2": "underwater light"
+        },
+        {
+          "text": "Almost everyone wakes up briefly between cycles. Most of the time, you fall back asleep so fast that you never remember it.",
+          "visual": "night bedroom",
+          "visual2": "sleeping peacefully"
+        },
+        {
+          "text": "Your deepest sleep comes mostly in the first half of the night. Later cycles hold more dreaming sleep, which is lighter and easier to wake from.",
+          "visual": "deep sleep",
+          "visual2": "dreaming abstract"
+        },
+        {
+          "text": "The trouble starts when you check the time, do the math on how many hours are left, and start to worry.",
+          "visual": "phone clock at night",
+          "visual2": "calculator"
+        },
+        {
+          "text": "Historian Roger Ekirch found hundreds of old records that talk about a first sleep and a second sleep, with a quiet hour of waking in between.",
+          "visual": "old books library",
+          "visual2": "candle light old house"
+        },
+        {
+          "text": "People prayed, talked, or simply lay there and rested. Nobody treated it as a disaster.",
+          "visual": "candle flame",
+          "visual2": "old village night"
+        },
+        {
+          "text": "And the hours before dawn are when your body temperature is at its lowest, so you may feel cold, small, and a little more anxious than you would in daylight.",
+          "visual": "dawn sky",
+          "visual2": "blanket"
+        },
+        {
+          "text": "So waking in the night is not proof that something is broken. Often it is just your brain coming up for air.",
+          "visual": "moonlight window",
+          "visual2": "calm night sky"
+        }
+      ]
+    },
+    {
+      "heading": "What actually helps",
+      "lines": [
+        {
+          "text": "To fall asleep, your core body temperature needs to drop by about one degree Celsius. Your hands and feet release that heat.",
+          "visual": "thermometer",
+          "visual2": "bare feet bed"
+        },
+        {
+          "text": "That is why a cool room helps. Sleep experts often suggest somewhere around eighteen degrees Celsius.",
+          "visual": "bedroom window open",
+          "visual2": "air conditioner"
+        },
+        {
+          "text": "Strangely, a warm bath or shower one to two hours before bed helps too. It sends blood to your skin, and afterwards your body cools down faster.",
+          "visual": "bath tub",
+          "visual2": "shower water"
+        },
+        {
+          "text": "If tomorrow keeps circling in your head, write a short to do list before bed. In one study, people who did that fell asleep faster than people who wrote about what they had already done.",
+          "visual": "writing in notebook",
+          "visual2": "pen and paper"
+        },
+        {
+          "text": "Turn the clock away from you. Every glance at it restarts the countdown in your head.",
+          "visual": "alarm clock turned",
+          "visual2": "bedside table"
+        },
+        {
+          "text": "Keep your phone out of reach, or at least out of sight. Not only because of the light, but because it is an endless supply of things to think about.",
+          "visual": "phone on nightstand",
+          "visual2": "phone face down"
+        },
+        {
+          "text": "If you have been lying awake for what feels like twenty minutes, sleep doctors say get up. Sit somewhere dim and do something calm until you feel sleepy again.",
+          "visual": "dim lamp reading",
+          "visual2": "armchair at night"
+        },
+        {
+          "text": "This teaches your brain that your bed is a place for sleep, not a place for wrestling with your thoughts.",
+          "visual": "made bed",
+          "visual2": "cozy bedroom"
+        },
+        {
+          "text": "Keep the same wake up time every morning, even after a bad night. It is one of the strongest signals your master clock gets.",
+          "visual": "morning sunlight",
+          "visual2": "sunrise window"
+        },
+        {
+          "text": "And remember what is happening right now. Your sleep pressure is still building. Your clock still knows it is night. Your body is ready to sleep the moment you stop trying to make it.",
+          "visual": "starry night sky",
+          "visual2": "person sleeping peacefully"
+        },
+        {
+          "text": "And after a bad night, do not try to win it back with a long nap or a very late morning. If you nap, keep it short and early in the afternoon.",
+          "visual": "afternoon nap",
+          "visual2": "couch nap"
+        }
+      ]
+    }
+  ]
+}
