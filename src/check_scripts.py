@@ -24,6 +24,8 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
 - SOUND-OFF FIRST FRAME: set "hook_visual" = a concrete clip search that literally shows the hook's strange claim
   (e.g. hook "Bubble wrap was first meant to be wallpaper." -> "bubble wrap"), so frame 1 reads with the sound off.
   Without it the first line's visual is used. Hook = the craziest moment first; explain it later.
+- LABELS: give a short "label" (<= 3 words or a number, e.g. "35 MPH", "SAND = SUPPORT", "1853") to 2+ lines that carry
+  a number or a name; it shows as an on-screen chip while that line is spoken (A/B arm "labels"). Max 18 characters.
 - Prefer topics from state/trends.json (weekly trend feed, key = channel) when they fit the channel; never force a bad fit.
 """
 import json, sys
@@ -73,6 +75,8 @@ def check(path):
     for i, l in enumerate(lines, 1):
         if not l.get("text") or not l.get("visual"):
             errs.append(f"line {i} needs text and visual")
+        if "label" in l and not (str(l["label"]).strip() and len(str(l["label"]).split()) <= 3 and len(str(l["label"])) <= 18):
+            errs.append(f"line {i} label must be 1-3 words, max 18 chars")
     if CH.startswith("motivation") and s.get("format") not in FORMATS:
         errs.append(f"format must be one of {FORMATS}")
     if "hook_visual" in s and not str(s["hook_visual"]).strip():

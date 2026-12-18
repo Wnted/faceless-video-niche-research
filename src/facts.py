@@ -194,6 +194,20 @@ def title_png(text, path, color, cx=460, maxw=820):
     im.save(path)
 
 
+def label_png(text, path, scale=1.0):
+    """On-screen fact chip (labels arm "on"): white rounded pill, 48 px Black, black text; scale for the 0.15 s pop-in."""
+    f = R.font("Black", max(20, round(48 * scale))); im = Image.new("RGBA", (1000, 140), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    text = text.upper(); w = d.textlength(text, font=f); px, ph = 34 * scale, 44 * scale
+    d.rounded_rectangle((460 - w / 2 - px, 70 - ph, 460 + w / 2 + px, 70 + ph), int(ph), fill=(255, 255, 255))
+    d.text((460, 70), text, font=f, fill=(0, 0, 0), anchor="mm")
+    im.save(path)
+
+
+def labeled(script):
+    """Number of lines with a "label" chip; the labels arm only runs on scripts with 2+."""
+    return sum(1 for l in script.get("lines", []) if str(l.get("label", "")).strip())
+
+
 def badge_png(text, path, color):
     f = R.font("Black", 54); im = Image.new("RGBA", (1000, 140), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     w = d.textlength(text, font=f)
@@ -237,9 +251,10 @@ def looks(seed):
 
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
-          cta=True, lang="en", styles=None, cap_size="big", title_bar="hook_card"):
+          cta=True, lang="en", styles=None, cap_size="big", title_bar="hook_card", labels="off"):
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts).
     lang="ja": Noto Sans JP captions chunked by characters. Optional "hook_say"/line "say" = TTS reading override.
+    labels="on": a line's "label" (<= 3 words) shows as a white pill at 0.30 H for that line (portrait only).
     title_bar: "hook_card" (default), "none" (no hook card), "persistent" (hook card, then the title on top until the end).
     cap_size="small" (portrait, non-ja): 58 px sentence-case white captions, 2-4 words per chunk, centred at 0.72 H."""
     W, H = size; land = W > H; X = (W - 1000) // 2  # overlays are 1000 px wide
@@ -308,6 +323,12 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         if s["kind"] == "fact" and badge:
             bp = Path(tmp) / f"b{s['n']}.png"; badge_png(f"{badge} {s['n']}/{nfacts}", bp, style[0])
             add_png(bp, X, 50 if land else 260, s["start"], s["start"] + s["dur"])
+        if labels == "on" and s["kind"] == "fact" and not land and str(s.get("label", "")).strip():
+            steps = (0.8, 0.87, 0.94, 1.0)  # pop-in 0.8 -> 1 over 0.15 s
+            for j, sc_ in enumerate(steps):
+                lp = Path(tmp) / f"l{s['n']}_{j}.png"; label_png(str(s["label"]).strip(), lp, sc_)
+                a_ = s["start"] + j * 0.05; b_ = s["start"] + (j + 1) * 0.05 if j < len(steps) - 1 else s["start"] + s["dur"]
+                add_png(lp, X, int(0.30 * H) - 70, a_, b_)
         if lang == "ja":  # no spaces: rough bunsetsu units, <= 8 characters per caption, timed by kana length
             import ja_g2p
             chunks = ja_g2p.chunks(ja_g2p.units(s["text"])); cw, sep = "JP-Black", ""

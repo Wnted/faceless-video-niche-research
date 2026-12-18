@@ -7,11 +7,28 @@
   "pattern": "why_question",
   "hook_visual": "cutting onion",
   "lines": [
-    {"text": "When you cut an onion, you break open its cells. That mixes chemicals that were kept apart.", "visual": "cutting onion"},
-    {"text": "An enzyme turns them into a gas that floats up and stings your eyes.", "visual": "chopping onions kitchen"},
-    {"text": "Your eyes make tears to wash it away.", "visual": "eye closeup"},
-    {"text": "It's a defense system. It helps keep animals from eating the onion.", "visual": "onion field"},
-    {"text": "Chilling the onion first slows the reaction, so you cry less.", "visual": "refrigerator food"}
+    {
+      "text": "When you cut an onion, you break open its cells. That mixes chemicals that were kept apart.",
+      "visual": "cutting onion"
+    },
+    {
+      "text": "An enzyme turns them into a gas that floats up and stings your eyes.",
+      "visual": "chopping onions kitchen",
+      "label": "ENZYME → GAS"
+    },
+    {
+      "text": "Your eyes make tears to wash it away.",
+      "visual": "eye closeup"
+    },
+    {
+      "text": "It's a defense system. It helps keep animals from eating the onion.",
+      "visual": "onion field"
+    },
+    {
+      "text": "Chilling the onion first slows the reaction, so you cry less.",
+      "visual": "refrigerator food",
+      "label": "CHILL IT FIRST"
+    }
   ],
   "cta": "Follow for more."
 }

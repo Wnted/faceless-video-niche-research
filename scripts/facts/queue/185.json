@@ -7,10 +7,25 @@
   "pattern": "why_question",
   "hook_visual": "honey jar",
   "lines": [
-    {"text": "Archaeologists have found pots of honey in ancient Egyptian tombs, and it still hadn't spoiled.", "visual": "egyptian pyramids"},
-    {"text": "Honey has so little water that bacteria trying to grow in it get dried out and die.", "visual": "honey dripping"},
-    {"text": "It's also acidic, which makes it even harder for germs to survive.", "visual": "honey jar"},
-    {"text": "And bees add an enzyme that slowly releases tiny amounts of hydrogen peroxide, a natural germ killer.", "visual": "bees honeycomb"}
+    {
+      "text": "Archaeologists have found pots of honey in ancient Egyptian tombs, and it still hadn't spoiled.",
+      "visual": "egyptian pyramids",
+      "label": "EGYPTIAN TOMBS"
+    },
+    {
+      "text": "Honey has so little water that bacteria trying to grow in it get dried out and die.",
+      "visual": "honey dripping",
+      "label": "TOO LITTLE WATER"
+    },
+    {
+      "text": "It's also acidic, which makes it even harder for germs to survive.",
+      "visual": "honey jar"
+    },
+    {
+      "text": "And bees add an enzyme that slowly releases tiny amounts of hydrogen peroxide, a natural germ killer.",
+      "visual": "bees honeycomb",
+      "label": "HYDROGEN PEROXIDE"
+    }
   ],
   "cta": "Follow for more."
 }

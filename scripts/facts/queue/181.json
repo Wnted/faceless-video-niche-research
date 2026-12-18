@@ -7,10 +7,25 @@
   "pattern": "why_question",
   "hook_visual": "manhole cover",
   "lines": [
-    {"text": "A round cover can never fall through its own hole. Turn it any way you want, and it's still wider than the opening.", "visual": "manhole cover street"},
-    {"text": "A square cover is different. Tilt it on the diagonal, and it can slip right in.", "visual": "metal plate"},
-    {"text": "Round covers also don't need to be lined up. Just drop one in, and it fits.", "visual": "city street traffic"},
-    {"text": "And since they can weigh over 100 pounds, workers can roll them instead of carrying them.", "visual": "road workers"}
+    {
+      "text": "A round cover can never fall through its own hole. Turn it any way you want, and it's still wider than the opening.",
+      "visual": "manhole cover street",
+      "label": "ROUND = SAFE"
+    },
+    {
+      "text": "A square cover is different. Tilt it on the diagonal, and it can slip right in.",
+      "visual": "metal plate",
+      "label": "SQUARE FALLS IN"
+    },
+    {
+      "text": "Round covers also don't need to be lined up. Just drop one in, and it fits.",
+      "visual": "city street traffic"
+    },
+    {
+      "text": "And since they can weigh over 100 pounds, workers can roll them instead of carrying them.",
+      "visual": "road workers",
+      "label": "100+ POUNDS"
+    }
   ],
   "cta": "Follow for more."
 }
