@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q requests cryptography
-      - env:   # same Google projects as the produce workflows: quiz = main, facts + motivation = _FACTS, facts_es = _ES (fallback _FACTS)
+      - env:   # same Google projects as the produce workflows: quiz = main, facts + motivation = _FACTS, facts_es + motivation_es = _ES (fallback _FACTS)
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           QUIZ_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           QUIZ_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -27,6 +27,8 @@ jobs:
           FACTS_ES_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_ES || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
           FACTS_FR_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_FR || secrets.YT_CLIENT_ID_ES || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
           FACTS_FR_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_FR || secrets.YT_CLIENT_SECRET_ES || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
+          MOTIVATION_ES_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_ES || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
+          MOTIVATION_ES_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_ES || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
         run: python src/report.py | tee -a $GITHUB_STEP_SUMMARY
       - name: Save report (main only)
         if: github.ref == 'refs/heads/main'
