@@ -56,3 +56,6 @@ Long-form earns ~10-30x per view vs Shorts (AIR: Shorts RPM 3-14% of long-form; 
 - [x] 2026-12-17 Spanish facts channel pipeline (facts-es), waiting on channel + youtube-auth
 - [x] 2026-12-17 Long-form 8 min + daily report (longform-8min, daily-report)
 - [x] 2026-12-18 Motivation ES channel pipeline (motivation-es)
+
+## Jacob
+- The pacer bot (claude[bot]) cannot push files in .github/workflows/ (GitHub App lacks the `workflows` permission), so workflow changes must come from a chat on the PC. Granting it is optional: GitHub, Settings, Applications, Claude, add "Workflows: read and write".
