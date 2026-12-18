@@ -8,12 +8,14 @@
   {
    "text": "Most restaurant wasabi is horseradish, mustard and green dye. Real wasabi is rare and expensive.",
    "visual": "sushi wasabi",
-   "visual2": "horseradish"
+   "visual2": "horseradish",
+   "label": "FAKE WASABI"
   },
   {
    "text": "Birds can't feel the burn of chili peppers at all. Capsaicin only hurts mammals.",
    "visual": "chili peppers",
-   "visual2": "bird eating"
+   "visual2": "bird eating",
+   "label": "MAMMALS ONLY"
   },
   {
    "text": "Real vanilla flowers have to be pollinated by hand, so almost all vanilla flavor is made in a lab.",
@@ -23,7 +25,8 @@
   {
    "text": "Ketchup was sold in the 1830s as a medicine for indigestion.",
    "visual": "ketchup",
-   "visual2": "old medicine bottles"
+   "visual2": "old medicine bottles",
+   "label": "1830s MEDICINE"
   },
   {
    "text": "And cashews grow on the outside of a fruit called the cashew apple.",

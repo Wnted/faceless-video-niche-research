@@ -7,10 +7,25 @@
   "pattern": "hidden_story",
   "hook_visual": "jeans small pocket",
   "lines": [
-    {"text": "It was made for pocket watches. Back in the 1800s, workers carried watches on chains, and this pocket kept them safe.", "visual": "pocket watch"},
-    {"text": "Those little copper rivets have a job too. They stop the pockets from ripping under heavy loads.", "visual": "denim jeans"},
-    {"text": "A tailor named Jacob Davis came up with the rivets, and Levi Strauss helped him patent them in 1873.", "visual": "sewing machine"},
-    {"text": "Even the word jeans comes from Genoa, Italy, where a tough cotton cloth was made centuries ago.", "visual": "genoa italy"}
+    {
+      "text": "It was made for pocket watches. Back in the 1800s, workers carried watches on chains, and this pocket kept them safe.",
+      "visual": "pocket watch",
+      "label": "WATCH POCKET"
+    },
+    {
+      "text": "Those little copper rivets have a job too. They stop the pockets from ripping under heavy loads.",
+      "visual": "denim jeans"
+    },
+    {
+      "text": "A tailor named Jacob Davis came up with the rivets, and Levi Strauss helped him patent them in 1873.",
+      "visual": "sewing machine",
+      "label": "PATENT 1873"
+    },
+    {
+      "text": "Even the word jeans comes from Genoa, Italy, where a tough cotton cloth was made centuries ago.",
+      "visual": "genoa italy",
+      "label": "GENOA, ITALY"
+    }
   ],
   "cta": "Follow for more."
 }

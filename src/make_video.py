@@ -253,11 +253,14 @@ def make_facts(a, seed, rng):
     arms["topic"] = sc.get("topic", "general")
     if ch == "facts":  # A/B: hook card vs none vs persistent title (11 of 16 winners had no hook card)
         arms["title_bar"] = learn.choose({"title_bar": facts.TITLE_BARS}, rng, ch)["title_bar"]
+    if ch == "facts" and facts.labeled(sc) >= 2:  # A/B: on-screen number/name chips (only scripts that have labels)
+        arms["labels"] = learn.choose({"labels": ["off", "on"]}, rng, ch)["labels"]
     if ch == "facts":  # A/B: caption size (big caps = today; small sentence case = what 7 of 10 winners use)
         arms["cap_size"] = a.cap_size or learn.choose({"cap_size": facts.CAP_SIZES}, rng, ch)["cap_size"]
     def fp_of(p):
         cap, hook = facts.looks(p["seed"])
         if arms.get("cap_size") == "small": cap = "small"
+        if arms.get("labels") == "on": cap = f"{cap}+labels"
         if arms.get("title_bar", "hook_card") != "hook_card": hook = f"{hook}|{arms['title_bar']}"
         return guard.fingerprint(sc["title"], hook_layout=hook, caption_look=cap, voice=p["voice"], theme_format=p["style"],
                                  first_clip=facts.hook_visual(sc))
@@ -356,7 +359,8 @@ def make_facts(a, seed, rng):
     else:
         # Shorts: no spoken CTA, no "FACT n/N" pill (long-form keeps both via longform_facts.py)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False,
-                          cap_size=arms.get("cap_size", "big"), title_bar=arms.get("title_bar", "hook_card"))
+                          cap_size=arms.get("cap_size", "big"), title_bar=arms.get("title_bar", "hook_card"),
+                          labels=arms.get("labels", "off"))
         title = f"{sc['title']} #{t}facts #shorts"[:100]
         desc = f"{sc['title']}\n\nFollow for a new fact video every day.\n\n#facts #{t}facts #shorts\n{facts.credit()}"
         cap = f"{sc['title']} 🤯 #facts #{t}facts #didyouknow"

@@ -7,10 +7,24 @@
   "pattern": "hidden_story",
   "hook_visual": "microwave oven",
   "lines": [
-    {"text": "In 1945, engineer Percy Spencer was working on radar equipment when the candy bar in his pocket suddenly melted.", "visual": "melted chocolate"},
-    {"text": "Curious, he held popcorn kernels near the machine. They started popping all over the lab.", "visual": "popcorn popping"},
-    {"text": "His company built the first microwave oven in 1947. It was almost six feet tall and weighed about 750 pounds.", "visual": "microwave oven"},
-    {"text": "Today, a microwave sits in almost every American kitchen.", "visual": "kitchen microwave"}
+    {
+      "text": "In 1945, engineer Percy Spencer was working on radar equipment when the candy bar in his pocket suddenly melted.",
+      "visual": "melted chocolate",
+      "label": "1945"
+    },
+    {
+      "text": "Curious, he held popcorn kernels near the machine. They started popping all over the lab.",
+      "visual": "popcorn popping"
+    },
+    {
+      "text": "His company built the first microwave oven in 1947. It was almost six feet tall and weighed about 750 pounds.",
+      "visual": "microwave oven",
+      "label": "750 POUNDS"
+    },
+    {
+      "text": "Today, a microwave sits in almost every American kitchen.",
+      "visual": "kitchen microwave"
+    }
   ],
   "cta": "Follow for more."
 }

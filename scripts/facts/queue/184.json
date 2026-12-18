@@ -7,10 +7,24 @@
   "pattern": "why_question",
   "hook_visual": "sticky notes",
   "lines": [
-    {"text": "In 1968, a 3M scientist named Spencer Silver was trying to make a super strong adhesive. He made one that barely stuck.", "visual": "scientist laboratory"},
-    {"text": "It could stick to things and peel off cleanly, but nobody knew what to use it for.", "visual": "sticky notes"},
-    {"text": "Years later, his coworker Art Fry wanted bookmarks that wouldn't fall out of his church hymn book.", "visual": "open book pages"},
-    {"text": "He tried the weak glue, and Post-it Notes hit stores across the US in 1980.", "visual": "office desk"}
+    {
+      "text": "In 1968, a 3M scientist named Spencer Silver was trying to make a super strong adhesive. He made one that barely stuck.",
+      "visual": "scientist laboratory",
+      "label": "1968"
+    },
+    {
+      "text": "It could stick to things and peel off cleanly, but nobody knew what to use it for.",
+      "visual": "sticky notes"
+    },
+    {
+      "text": "Years later, his coworker Art Fry wanted bookmarks that wouldn't fall out of his church hymn book.",
+      "visual": "open book pages"
+    },
+    {
+      "text": "He tried the weak glue, and Post-it Notes hit stores across the US in 1980.",
+      "visual": "office desk",
+      "label": "1980"
+    }
   ],
   "cta": "Follow for more."
 }
