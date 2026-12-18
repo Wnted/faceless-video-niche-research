@@ -9,7 +9,7 @@ on:
       where: {description: 'both, ig or fb', default: 'both', type: string}
       check_only: {description: 'Only check token/page/IG account, post nothing', default: false, type: boolean}
 permissions: {contents: write}
-concurrency: {group: state}
+concurrency: {group: state-meta-post}
 jobs:
   post:
     runs-on: ubuntu-latest
@@ -52,4 +52,4 @@ jobs:
         run: |
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
           git add state; git commit -qm "meta: posted reel" || exit 0
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          bash scripts/push_state.sh
