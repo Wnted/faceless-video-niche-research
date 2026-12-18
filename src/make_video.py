@@ -78,6 +78,7 @@ def main():
     ap.add_argument("--category", type=int, default=None)
     ap.add_argument("--format", choices=learn.QUIZ_FORMATS, default=None)
     ap.add_argument("--channel", default="quiz")
+    ap.add_argument("--cap-size", choices=["big", "small"], default=None, help="facts: force the cap_size arm (smoke test)")
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
@@ -249,8 +250,11 @@ def make_facts(a, seed, rng):
         ch, ["am_michael", "bf_emma", "am_adam"])
     arms = learn.choose({"voice": voices, "style": ["0", "1", "2"]}, rng, ch)
     arms["topic"] = sc.get("topic", "general")
+    if ch == "facts":  # A/B: caption size (big caps = today; small sentence case = what 7 of 10 winners use)
+        arms["cap_size"] = a.cap_size or learn.choose({"cap_size": facts.CAP_SIZES}, rng, ch)["cap_size"]
     def fp_of(p):
         cap, hook = facts.looks(p["seed"])
+        if arms.get("cap_size") == "small": cap = "small"
         return guard.fingerprint(sc["title"], hook_layout=hook, caption_look=cap, voice=p["voice"], theme_format=p["style"],
                                  first_clip=facts.hook_visual(sc))
     arms, seed, fp = guarded(ch, arms, fp_of, {"voice": voices, "style": ["0", "1", "2"], "seed": None}, seed)
@@ -347,7 +351,8 @@ def make_facts(a, seed, rng):
         tags = ["雑学", "豆知識", "トリビア", sc["topic"], "知らなかった", "shorts"]
     else:
         # Shorts: no spoken CTA, no "FACT n/N" pill (long-form keeps both via longform_facts.py)
-        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)
+        dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False,
+                          cap_size=arms.get("cap_size", "big"))
         title = f"{sc['title']} #{t}facts #shorts"[:100]
         desc = f"{sc['title']}\n\nFollow for a new fact video every day.\n\n#facts #{t}facts #shorts\n{facts.credit()}"
         cap = f"{sc['title']} 🤯 #facts #{t}facts #didyouknow"
