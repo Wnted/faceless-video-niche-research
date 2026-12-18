@@ -8,6 +8,10 @@
 3. Weekly (funnel-refresh.yml): rewrite the descriptions of the last 20 Shorts of a channel so they point at the
    newest long-form (videos.update, 50 units each, max 20 per run = 1000 of the 10k daily units per project).
 
+4. Weekly too (same run): long-form title swap. A long-form 6+ days old with fewer views than its channel's long-form
+   median (or < 300 views while fewer than 3 are ripe) gets the writer's `alt_title` once (videos.update, 50 units).
+   Stored on the video in state/videos_<ch>_long.json as "retitled" {at, views_before, old_title} so learn/report can judge.
+
 Comments and description edits need the youtube.force-ssl scope. Tokens made before 2026-12-17 only have
 youtube.upload, so those calls fail quietly ("insufficient scope") until the channel is re-connected with youtube-auth.
 Usage: python src/funnel.py refresh --channel facts [--max 20]   |   python src/funnel.py selftest
@@ -161,6 +165,44 @@ def refresh(ch, max_updates=20, yt=None):
     return done
 
 
+def retitle(ch, yt=None, min_age_days=6, now=None):
+    """Swap the title of under-performing long-forms of `ch` to their alt_title, once each. Returns swaps. Never raises."""
+    try:
+        vf = videos_file(ch + "_long")
+        vids = json.loads(vf.read_text()) if vf.exists() else []
+        now = now or dt.datetime.now(dt.timezone.utc)
+        ripe = [v for v in vids if (now - dt.datetime.fromisoformat(v["published"])).days >= min_age_days]
+        if not any(v.get("alt_title") and not v.get("retitled") for v in ripe):
+            return 0
+        yt = yt or client(); stats = {}
+        ids = [v["id"] for v in ripe]
+        for i in range(0, len(ids), 50):
+            for it in yt.videos().list(part="snippet,statistics", id=",".join(ids[i:i + 50])).execute().get("items", []):
+                stats[it["id"]] = it
+        views = sorted(int(it.get("statistics", {}).get("viewCount", 0)) for it in stats.values())
+        bar = views[len(views) // 2] if len(views) >= 3 else 300
+        done = 0
+        for v in ripe:
+            it = stats.get(v["id"])
+            if not it or not v.get("alt_title") or v.get("retitled"): continue
+            n, sn = int(it.get("statistics", {}).get("viewCount", 0)), it["snippet"]
+            if n >= bar or sn.get("title") == v["alt_title"]: continue
+            body = {"id": v["id"], "snippet": {k: sn[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage",
+                                                                  "defaultAudioLanguage") if k in sn}}
+            body["snippet"]["title"] = v["alt_title"][:100]
+            try:
+                yt.videos().update(part="snippet", body=body).execute()
+            except Exception as e:
+                print(f"retitle: {v['id']} not updated:", str(e)[:200]); break
+            v["retitled"] = {"at": now.isoformat(), "views_before": n, "old_title": sn.get("title", "")}
+            done += 1; print(f"retitle: {v['id']} ({n} views < {bar}) -> {v['alt_title']!r}")
+        if done: vf.write_text(json.dumps(vids, indent=1))
+        print(f"retitle: {done} long-form titles swapped on {ch}")
+        return done
+    except Exception as e:
+        print("retitle skipped:", str(e)[:200]); return 0
+
+
 def selftest():
     import tempfile
     global STATE, VDIR
@@ -175,9 +217,12 @@ def selftest():
         def commentThreads(s): return s
         def videos(s): return s
         def insert(s, part, body): return Req(lambda: s.comments.append(body))
-        def list(s, part, id): return Req(lambda: {"items": [{"id": i, "snippet": {"title": "t", "categoryId": "27",
-                                         "description": s.store.get(i, "Old Short desc #shorts")}} for i in id.split(",")]})
-        def update(s, part, body): return Req(lambda: (s.updates.append(body), s.store.__setitem__(body["id"], body["snippet"]["description"])))
+        def list(s, part, id): return Req(lambda: {"items": [{"id": i, "snippet": {"title": s.titles.get(i, "t"), "categoryId": "27",
+                                         "description": s.store.get(i, "Old Short desc #shorts")},
+                                         "statistics": {"viewCount": str(s.views.get(i, 0))}} for i in id.split(",")]})
+        def update(s, part, body): return Req(lambda: (s.updates.append(body), s.store.__setitem__(body["id"], body["snippet"]["description"]),
+                                                        s.titles.__setitem__(body["id"], body["snippet"]["title"])))
+        titles, views = {}, {}
 
     os.environ.update(CHANNEL="quiz_long", YT_LANG="en"); os.environ.pop("YT_TOKEN_CHANNEL", None)
     meta = {"title": "50 Trivia Questions", "category": "Trivia", "duration": 600, "rounds": ["Mixed", "History", "Science"],
@@ -197,6 +242,15 @@ def selftest():
     assert refresh("quiz", 20, fake) == 20 and len(fake.updates) == 20
     assert refresh("quiz", 20, fake) == 0  # already pointing: no quota spent
     assert fake.updates[0]["snippet"]["description"].startswith("Full video: https://youtu.be/LONG1")
+    old = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=10)).isoformat()
+    new = dt.datetime.now(dt.timezone.utc).isoformat()
+    videos_file("quiz_long").write_text(json.dumps([
+        {"id": "L1", "published": old, "title": "a", "alt_title": "A2"}, {"id": "L2", "published": old, "title": "b", "alt_title": "B2"},
+        {"id": "L3", "published": old, "title": "c"}, {"id": "L4", "published": new, "title": "d", "alt_title": "D2"}]))
+    fake.views.update(L1=50, L2=900, L3=400, L4=0); n0 = len(fake.updates)
+    assert retitle("quiz", fake) == 1 and fake.titles["L1"] == "A2" and len(fake.updates) == n0 + 1  # only the flop, not the young one
+    assert retitle("quiz", fake) == 0  # once per video
+    assert json.loads(videos_file("quiz_long").read_text())[0]["retitled"]["views_before"] == 50
     print("funnel selftest OK\n--- comment preview ---\n" + txt)
 
 
@@ -209,3 +263,4 @@ if __name__ == "__main__":
         selftest()
     else:
         refresh(a.channel or channel(), a.max)
+        retitle(a.channel or channel())
