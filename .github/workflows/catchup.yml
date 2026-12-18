@@ -1,0 +1,17 @@
+name: catchup
+# GitHub drops scheduled runs sometimes; a dropped produce run = a missed post. Hourly check (several crons, in case one is dropped too):
+# if a live channel (quiz, facts) is behind its schedule today, dispatch its produce workflow once. See src/catchup.py.
+on:
+  schedule: [{cron: "29 * * * *"}, {cron: "52 */2 * * *"}]
+  workflow_dispatch:
+permissions: {contents: read, actions: write}
+concurrency: {group: catchup}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "state\nsrc\n.github/workflows", sparse-checkout-cone-mode: false}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: python src/catchup.py | tee -a $GITHUB_STEP_SUMMARY
