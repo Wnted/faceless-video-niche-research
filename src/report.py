@@ -12,7 +12,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-import yt_auth
+import yt_auth, watchtime
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state"
@@ -32,10 +32,10 @@ def access_token(ch):
     e = ch.upper()
     cid, sec = os.environ.get(f"{e}_CLIENT_ID"), os.environ.get(f"{e}_CLIENT_SECRET")
     if not (cid and sec): return None
-    rt = os.environ.get(f"{e}_REFRESH_TOKEN")
-    if not rt:
-        try: rt = yt_auth.load(ch, sec)
-        except Exception as ex: print(f"[{ch}] token file unreadable with this secret: {type(ex).__name__}"); return None
+    rt = None
+    try: rt = yt_auth.load(ch, sec)  # newer .enc first: it may have more scopes (yt-analytics.readonly)
+    except Exception as ex: print(f"[{ch}] token file unreadable with this secret: {type(ex).__name__}")
+    rt = rt or os.environ.get(f"{e}_REFRESH_TOKEN")
     if not rt: return None
     r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data=dict(
         client_id=cid, client_secret=sec, refresh_token=rt, grant_type="refresh_token")).json()
@@ -100,8 +100,9 @@ def diversity_line(vids):
             f"{d('hook_layout')} hook layouts, {d('caption_look')} looks, {d('voice')} voices")
 
 
-def channel_section(ch, vids, stats, hist, today):
-    rows = [{**v, **stats[v["id"]]} for v in vids if v["id"] in stats]
+def channel_section(ch, vids, stats, hist, today, watch=None):
+    watch = watch or {}
+    rows = [{**v, **stats[v["id"]], **watch.get(v["id"], {})} for v in vids if v["id"] in stats]
     missing = len(vids) - len(rows)
     total = sum(r["views"] for r in rows)
     gain, since = views_7d(ch, {r["id"]: r["views"] for r in rows}, hist, today)
@@ -110,7 +111,11 @@ def channel_section(ch, vids, stats, hist, today):
          f"- Total views: {total:,} · likes {sum(r['likes'] for r in rows):,} · comments {sum(r['comments'] for r in rows):,}",
          f"- Avg views per video: {total / len(rows):,.0f}" if rows else "- Avg views per video: 0",
          f"- Views last 7 days: {gain:,} (since snapshot {since})" if gain is not None else "- Views last 7 days: n/a (first snapshot today)",
-         diversity_line(vids), ""]
+         diversity_line(vids)]
+    if watch:
+        mins = sum(r.get("minutes", 0) for r in rows)
+        L.append(f"- Watch time: {mins / 60:,.1f} h across these videos (YouTube Analytics, ~2 days behind)")
+    L.append("")
     if not rows: return L
     rows.sort(key=lambda r: r["views"], reverse=True)
     def table(title, rs):
@@ -126,17 +131,23 @@ def channel_section(ch, vids, stats, hist, today):
     acc = {}
     for r in ripe:
         for dim, opt in r.get("arms", {}).items():
-            acc.setdefault(dim, {}).setdefault(str(opt), []).append(r["views"])
+            acc.setdefault(dim, {}).setdefault(str(opt), []).append((r["views"], r.get("minutes")))
         if r.get("script") and not ch.startswith("quiz"):  # writer pattern (fix_chain 45-90 s vs 35 s hidden_story ...)
-            acc.setdefault("pattern", {}).setdefault(script_pattern(ch, r["script"]), []).append(r["views"])
+            acc.setdefault("pattern", {}).setdefault(script_pattern(ch, r["script"]), []).append((r["views"], r.get("minutes")))
     L.append(f"**Per arm (avg views, videos older than 48 h: {len(ripe)})**")
     L.append("")
     if not acc: return L + ["_No video older than 48 h yet._", ""]
-    L += ["| Dimension | Option | Videos | Avg views |", "|---|---|---:|---:|"]
+    L += ["| Dimension | Option | Videos | Avg views | Avg watch min |", "|---|---|---:|---:|---:|"]
     for dim in sorted(acc):
-        for opt, vs in sorted(acc[dim].items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
-            L.append(f"| {dim} | {opt.replace('|', '/')[:50]} | {len(vs)} | {sum(vs) / len(vs):,.0f} |")
-    return L + [""]
+        for opt, vs in sorted(acc[dim].items(), key=lambda kv: -sum(v for v, _ in kv[1]) / len(kv[1])):
+            m = [x for _, x in vs if x is not None]
+            L.append(f"| {dim} | {opt.replace('|', '/')[:50]} | {len(vs)} | {sum(v for v, _ in vs) / len(vs):,.0f} | "
+                     f"{f'{sum(m) / len(m):,.0f}' if m else '-'} |")
+    L.append("")
+    if ch == "quiz_long":
+        try: L += watchtime.format_verdict(rows)
+        except Exception as e: print("format verdict skipped:", str(e)[:150])
+    return L
 
 
 def hits_section():
@@ -160,7 +171,7 @@ def main():
     out = [f"# Channel report {today}", "",
            "Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.", ""]
     summary = ["| Channel | Videos | Total views | Views 7 d |", "|---|---:|---:|---:|"]
-    sections, snap = [], {}
+    sections, snap, ypp = [], {}, []
     for ch in CHANNELS:
         vids = json.loads(vids_path(ch).read_text()) if vids_path(ch).exists() else []
         if not vids: print(f"[{ch}] no videos recorded - skipped"); continue
@@ -170,12 +181,19 @@ def main():
         if stats is None: print(f"[{ch}] stats unavailable - skipped"); continue
         via = stats.pop("_via", "?")
         snap[ch] = {i: s["views"] for i, s in stats.items()}
-        sec = channel_section(ch, vids, stats, hist, today)
+        watch = {}
+        if ch.endswith("_long") and token:  # watch time is the long-form goal; fails soft to {} without the scope
+            watch = watchtime.per_video([v["id"] for v in vids], token)
+        if ch in ("quiz", "facts") and token:
+            hrs = watchtime.longform_hours(token)
+            if hrs is not None: ypp.append(f"- **{ch}**: {hrs:,.1f} of {watchtime.YPP_HOURS:,} long-form watch hours (last 365 days, {hrs / watchtime.YPP_HOURS:.1%})")
+        sec = channel_section(ch, vids, stats, hist, today, watch)
         sections += sec
         gain, _ = views_7d(ch, snap[ch], hist, today)
         summary.append(f"| {ch} | {len(stats)} | {sum(snap[ch].values()):,} | {'n/a' if gain is None else f'{gain:,}'} |")
         print(f"[{ch}] {len(stats)} videos, {sum(snap[ch].values())} views (via {via})")
-    out += summary + [""] + hits_section() + sections if snap else ["_No connected channel with videos yet._"]
+    ypp = ["## YPP watch hours", ""] + ypp + [""] if ypp else []
+    out += summary + [""] + ypp + hits_section() + sections if snap else ["_No connected channel with videos yet._"]
     try:
         import health; out += health.section()
     except Exception as e: print("health section skipped:", str(e)[:150])
