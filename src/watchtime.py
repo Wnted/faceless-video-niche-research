@@ -36,10 +36,10 @@ def per_video(ids, token, start="2026-01-01"):
     return out
 
 
-def longform_hours(token):
-    """Long-form (non-Shorts) watch hours in the last 365 days, the YPP counter. None if unavailable."""
+def longform_hours(token, days=365):
+    """Long-form (non-Shorts) watch hours in the last `days` days (365 = the YPP counter). None if unavailable."""
     if not token: return None
-    end = dt.date.today(); start = end - dt.timedelta(days=365)
+    end = dt.date.today(); start = end - dt.timedelta(days=days)
     try:
         r = _get(token, startDate=start.isoformat(), endDate=end.isoformat(),
                  dimensions="creatorContentType", metrics="estimatedMinutesWatched")
@@ -48,6 +48,29 @@ def longform_hours(token):
     except Exception as e:
         print("long-form watch hours unavailable:", str(e)[:150])
         return None
+
+
+def subscribers(token=None, key=None, video_id=None):
+    """Channel subscriberCount via channels.list (OAuth mine=true, else API key via a video's channelId). None if unknown."""
+    data = "https://www.googleapis.com/youtube/v3/"
+    try:
+        if token:
+            r = requests.get(data + "channels", params={"part": "statistics", "mine": "true"},
+                             headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
+            for it in r.get("items", []):
+                s = it.get("statistics", {})
+                if not s.get("hiddenSubscriberCount"): return int(s.get("subscriberCount", 0))
+        if key and video_id:
+            r = requests.get(data + "videos", params={"part": "snippet", "id": video_id, "key": key}, timeout=30).json()
+            cid = next((it["snippet"]["channelId"] for it in r.get("items", [])), None)
+            if cid:
+                r = requests.get(data + "channels", params={"part": "statistics", "id": cid, "key": key}, timeout=30).json()
+                for it in r.get("items", []):
+                    s = it.get("statistics", {})
+                    if not s.get("hiddenSubscriberCount"): return int(s.get("subscriberCount", 0))
+    except Exception as e:
+        print("subscriber count unavailable:", type(e).__name__)  # never echo the URL (it holds the key)
+    return None
 
 
 def format_verdict(rows, now=None):

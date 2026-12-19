@@ -8,7 +8,7 @@ Cost: videos.list part=statistics,snippet, 50 ids per call = 1 quota unit per ca
 Writes state/report.md and state/report_history.json ({date: {channel: {video_id: views}}}; long-form watch minutes
 under "_watch_<ch>_long": {video_id: minutes}, which learn.py uses as the long-form reward).
 """
-import datetime as dt, json, os, sys
+import datetime as dt, json, os, re, sys
 from pathlib import Path
 import requests
 
@@ -165,37 +165,323 @@ def hits_section():
     return L + [""]
 
 
+# ---------------------------------------------------------------- YPP pace, long-form cadence, queue runway, duds
+LAUNCH = dt.date(2027, 7, 11)          # owner turns 18: AdSense can switch on from here
+YPP_SUBS, OFF_TRACK_RATIO = 1000, 0.7
+LIVE = ("quiz", "facts")
+PLAN_WEEK = {"quiz": 3, "facts": 4}    # long-form uploads per week
+LONG_WF = {"longform-quiz.yml": "quiz", "longform.yml": "quiz", "longform-facts.yml": "facts",
+           "longform-explained.yml": "facts", "longform-sleep.yml": "facts"}
+FORMAT_WF = {"longform": "longform.yml", "longform_native": "longform-quiz.yml", "longform_explained": "longform-explained.yml",
+             "longform_scene": "longform-explained.yml", "longform_sleep": "longform-sleep.yml"}
+WF_DIR = ROOT / ".github" / "workflows"
+SHORTS_PER_DAY = {"facts": 2}          # facts Shorts draw one script each from scripts/facts/queue
+DUD_VIEWS, DUD_AGE_H, RUNWAY_LOW_D = 20, 12, 14
+
+
+def load_json(p, default):
+    try: return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception: return default
+
+
+def pub_dt(v):
+    try:
+        t = dt.datetime.fromisoformat(str(v.get("published", "")).replace("Z", "+00:00"))
+        return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+    except Exception: return None
+
+
+def projected_date(remaining, per_day, today):
+    """Date the remaining amount is reached at per_day, or None when the rate is zero/unknown."""
+    if remaining <= 0: return today
+    if not per_day or per_day <= 0: return None
+    return today + dt.timedelta(days=int(-(-remaining // per_day)))
+
+
+def subs_rate(hist, ch, today, subs_now):
+    """Subscribers gained per day since the '_ypp_<ch>' snapshot closest to 28 days ago. (rate, days) or (None, 0)."""
+    if subs_now is None: return None, 0
+    t = dt.date.fromisoformat(today) if isinstance(today, str) else today
+    old = sorted(d for d in hist if d < t.isoformat() and (hist[d].get("_ypp_" + ch) or {}).get("subs") is not None)
+    if not old: return None, 0
+    target = (t - dt.timedelta(days=28)).isoformat()
+    base = max([d for d in old if d <= target], default=old[0])
+    days = (t - dt.date.fromisoformat(base)).days
+    return ((subs_now - hist[base]["_ypp_" + ch]["subs"]) / days, days) if days > 0 else (None, 0)
+
+
+def ypp_pace(h365, h28, subs, today, long_vids=(), now=None):
+    """Pure pace math. Returns dict: req_per_day, rate, projected (date|None), waiting, off_track, status."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    days_left = max(1, (LAUNCH - today).days)
+    req = (watchtime.YPP_HOURS - (h365 or 0)) / days_left
+    rate = None if h28 is None else h28 / 28
+    aged = any((now - t).days >= 28 for t in (pub_dt(v) for v in long_vids) if t)
+    waiting = not (h365 or 0) and not (h28 or 0) and not aged
+    proj = projected_date(watchtime.YPP_HOURS - (h365 or 0), rate, today) if h365 is not None else None
+    if h365 is None: status = "pace: no Analytics data yet"
+    elif waiting: status = "pace: waiting for data"
+    elif rate is None: status = "pace: no 28-day data yet"
+    elif rate < OFF_TRACK_RATIO * req: status = "OFF TRACK"
+    else: status = "on track"
+    if h365 is None or waiting: ptxt = "no data yet"
+    elif proj is None or proj > LAUNCH: ptxt = "not reached by launch" + (f" ({proj})" if proj else "")
+    else: ptxt = proj.isoformat()
+    return {"req_per_day": round(req, 2), "rate": rate, "projected": proj, "projected_txt": ptxt, "waiting": waiting,
+            "off_track": status == "OFF TRACK", "status": status, "days_left": days_left}
+
+
+def arm_watch_lines(long_vids, minutes):
+    """Long-form watch hours by arm (format, lq_len, lf_len, compilation vs native) from per-video watch minutes."""
+    rows = [(v.get("arms") or {}, minutes[v["id"]]) for v in long_vids if v.get("id") in minutes]
+    if not rows: return ["- Watch hours by long-form arm: no per-video watch minutes yet"]
+    L = ["- Watch hours by long-form arm:"]
+    for dim in ("kind", "format", "lq_len", "lf_len"):
+        g = {}
+        for arms, m in rows:
+            opt = ("compilation" if arms.get("format") == "longform" else "native") if dim == "kind" else arms.get(dim)
+            if opt is None: continue
+            g.setdefault(str(opt), []).append(m)
+        if g:
+            L.append(f"  - {dim}: " + ", ".join(f"{o} {sum(ms) / 60:,.1f} h ({len(ms)} videos)"
+                                                 for o, ms in sorted(g.items(), key=lambda kv: -sum(kv[1]))))
+    return L
+
+
+def latest_watch(hist, ch, today_watch=None):
+    if today_watch: return {i: w["minutes"] for i, w in today_watch.items()}
+    for d in sorted(hist, reverse=True):
+        if hist[d].get("_watch_" + ch): return hist[d]["_watch_" + ch]
+    return {}
+
+
+def ypp_block(ch, data, hist, today, long_vids, minutes, now=None):
+    """Markdown lines + header summary + history record for one live channel."""
+    t = dt.date.fromisoformat(today)
+    h365, h28, subs = data.get("h365"), data.get("h28"), data.get("subs")
+    p = ypp_pace(h365, h28, subs, t, long_vids, now)
+    sr, sdays = subs_rate(hist, ch, t, subs)
+    subs_req = (YPP_SUBS - subs) / p["days_left"] if subs is not None else None
+    if subs is None: stxt = "unknown (no API key / token)"
+    else:
+        sp = projected_date(YPP_SUBS - subs, sr, t)
+        stxt = (f"{subs:,} of {YPP_SUBS:,}, needs {max(subs_req, 0):.1f}/day; "
+                + (f"pace {sr:+.1f}/day over {sdays} d, projected " + (sp.isoformat() if sp and sp <= LAUNCH else "not reached by launch")
+                   if sr is not None else "pace needs a second daily snapshot"))
+    fmt = lambda x: "n/a" if x is None else f"{x:,.1f}"
+    L = [f"**YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch {LAUNCH}, {p['days_left']} days left)", "",
+         f"- Subscribers: {stxt}",
+         f"- Long-form watch hours: last 365 d {fmt(h365)} of {watchtime.YPP_HOURS:,} · last 28 d {fmt(h28)}"
+         + (f" ({p['rate']:.2f} h/day)" if p["rate"] is not None else ""),
+         f"- Required: {p['req_per_day']:.2f} h/day from today to reach 8,000 h by launch",
+         f"- Projected YPP date at the 28-day rate: {p['projected_txt']}",
+         f"- Status: {p['status']}" + (f" ({p['rate']:.2f} h/day, needs {p['req_per_day']:.2f} h/day)" if p["off_track"] else "")]
+    L += arm_watch_lines(long_vids, minutes) + [""]
+    if p["off_track"]: head = f"OFF TRACK: {ch} at {p['rate']:.2f} h/day, needs {p['req_per_day']:.2f} h/day"
+    else: head = f"{ch}: {fmt(h365)} of 8,000 h, {'?' if subs is None else f'{subs:,}'} of 1,000 subs, {p['status'] if p['status'] != 'on track' else 'on track, projected ' + p['projected_txt']}"
+    rec = {"subs": subs, "h365": h365, "h28": h28, "req_per_day": p["req_per_day"]}
+    return L, head, rec
+
+
+def workflow_crons(path):
+    try: txt = Path(path).read_text(encoding="utf-8")
+    except Exception: return []
+    txt = "\n".join(l for l in txt.splitlines() if not l.lstrip().startswith("#"))
+    return re.findall(r'cron:\s*"([^"]+)"', txt) + re.findall(r"cron:\s*'([^']+)'", txt)
+
+
+def cron_fires(expr, start, end):
+    import dashboard
+    n, t = 0, start
+    while n < 10000:
+        t = dashboard.cron_next(expr, t)
+        if t is None or t > end: break
+        n += 1
+    return n
+
+
+def long_wf(v, ch):
+    """Long-form workflow that made this upload (arms.format), or None."""
+    fmt = (v.get("arms") or {}).get("format") or ""
+    if fmt in FORMAT_WF: return FORMAT_WF[fmt]
+    if ch == "facts" and fmt.startswith("longform_"): return "longform-facts.yml"
+    return None
+
+
+def gh_last_run(wf):
+    """'<conclusion> <date>' of the newest run of a workflow, or '-' (no token / error). Stdlib only."""
+    import urllib.request
+    tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not tok: return "-"
+    repo = os.environ.get("GITHUB_REPOSITORY", "Wnted/faceless-video-niche-research")
+    try:
+        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?per_page=1",
+                                     headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})
+        runs = json.loads(urllib.request.urlopen(req, timeout=20).read()).get("workflow_runs", [])
+        if not runs: return "no runs"
+        r = runs[0]
+        return f"{r.get('conclusion') or r.get('status') or '?'} {str(r.get('created_at', ''))[:10]}"
+    except Exception as e:
+        return f"- ({type(e).__name__})"
+
+
+def cadence_section(now=None, wf_dir=None, long_files=None, last_run=gh_last_run):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    wf_dir = Path(wf_dir or WF_DIR)
+    long_files = long_files or {c: vids_path(c + "_long") for c in LIVE}
+    start = now - dt.timedelta(days=7)
+    recent = {c: [v for v in load_json(p, []) if (pub_dt(v) or start) > start] for c, p in long_files.items()}
+    L = ["## Long-form cadence (last 7 days)", "", "| Workflow | Channel | Scheduled 7 d | Uploads 7 d | Last run |", "|---|---|---:|---:|---|"]
+    sched, attributed = {}, {c: 0 for c in recent}
+    for wf, ch in LONG_WF.items():
+        n_s = sum(cron_fires(c, start, now) for c in workflow_crons(wf_dir / wf))
+        n_u = sum(1 for v in recent.get(ch, []) if long_wf(v, ch) == wf)
+        attributed[ch] = attributed.get(ch, 0) + n_u
+        sched[ch] = sched.get(ch, 0) + n_s
+        L.append(f"| {wf} | {ch} | {n_s} | {n_u} | {last_run(wf)} |")
+    for ch, vs in recent.items():
+        if len(vs) > attributed.get(ch, 0):
+            L.append(f"| (unattributed) | {ch} | - | {len(vs) - attributed[ch]} | - |")
+    L.append("")
+    for ch in LIVE:
+        up = len(recent.get(ch, []))
+        flag = " SHORT" if up < PLAN_WEEK[ch] else ""
+        L.append(f"- Plan {ch}: {PLAN_WEEK[ch]}/week · scheduled {sched.get(ch, 0)} · uploaded {up}{flag}")
+    return L + [""]
+
+
+def runway(scripts_dir=None, wf_dir=None):
+    """[(label, count, days or None)] and the markdown line. Facts queue drains at SHORTS_PER_DAY, explained at its cron rate."""
+    sd = Path(scripts_dir or ROOT / "scripts")
+    cnt = lambda p: len(list(p.glob("*.json"))) if p.is_dir() else 0
+    fq, fp, eq = cnt(sd / "facts" / "queue"), cnt(sd / "facts" / "parked"), cnt(sd / "longform_explained" / "queue")
+    per_week = len(workflow_crons(Path(wf_dir or WF_DIR) / "longform-explained.yml")) or 2  # one fire per cron per week (weekday crons)
+    items = [("facts queue", fq, fq / SHORTS_PER_DAY["facts"], f"{SHORTS_PER_DAY['facts']} Shorts/day"),
+             ("explained queue", eq, eq / per_week * 7, f"{per_week}/week")]
+    parts, low = [], []
+    for name, n, days, rate in items:
+        tag = " LOW" if days < RUNWAY_LOW_D else ""
+        if tag: low.append(f"LOW: {name} {n} scripts = {days:.0f} days")
+        parts.append(f"{name} {n} ({days:.0f} days at {rate}){tag}")
+    parts.insert(1, f"facts parked {fp}")
+    return ["- Queue runway: " + ", ".join(parts), ""], low
+
+
+def find_duds(vids, views, now, max_views=DUD_VIEWS, min_age_h=DUD_AGE_H):
+    """Shorts at least min_age_h old with fewer than max_views views (views_24h when stored, else current views)."""
+    out = []
+    for v in vids:
+        t = pub_dt(v)
+        if not t or (now - t).total_seconds() < min_age_h * 3600: continue
+        n = v.get("views_24h") if v.get("views_24h") is not None else views.get(v.get("id"))
+        if n is None: continue
+        if n < max_views: out.append({**v, "_views": n, "_age_h": (now - t).total_seconds() / 3600})
+    return out
+
+
+def dud_rate(vids, views, now, lo_d, hi_d):
+    """(duds, eligible) among Shorts published between hi_d and lo_d days ago (and old enough to judge)."""
+    win = [v for v in vids if (t := pub_dt(v)) and lo_d * 86400 <= (now - t).total_seconds() < hi_d * 86400]
+    elig = [v for v in win if (now - pub_dt(v)).total_seconds() >= DUD_AGE_H * 3600
+            and (v.get("views_24h") is not None or v.get("id") in views)]
+    return len(find_duds(elig, views, now)), len(elig)
+
+
+def latest_views(hist, ch, today_stats=None):
+    if today_stats: return dict(today_stats)
+    for d in sorted(hist, reverse=True):
+        if isinstance(hist[d].get(ch), dict) and hist[d][ch]: return hist[d][ch]
+    return {}
+
+
+def duds_section(chans, now=None):
+    """chans: {ch: (vids, views)}."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    L = [f"## Duds (Shorts at least {DUD_AGE_H} h old with fewer than {DUD_VIEWS} views)", "",
+         "A dud is a distribution failure (not shown to anyone), not a format verdict: check upload time, title, first frame, audio.", ""]
+    pct = lambda a, b: f"{a}/{b} ({a / b:.0%})" if b else "0/0"
+    for ch, (vids, views) in chans.items():
+        d = sorted(find_duds(vids, views, now), key=lambda x: -(pub_dt(x).timestamp()))
+        tw, lw = dud_rate(vids, views, now, 0, 7), dud_rate(vids, views, now, 7, 14)
+        L.append(f"**{ch}**: {len(d)} dud{'' if len(d) == 1 else 's'} · dud rate this week {pct(*tw)} vs last week {pct(*lw)}")
+        L.append("")
+        if not d: continue
+        L += ["| Id | Views | Age | Title | title_pattern | hook_layout | voice | format | length |", "|---|---:|---:|---|---|---|---|---|---|"]
+        for v in d[:25]:
+            fp, arms = v.get("fp") or {}, v.get("arms") or {}
+            g = lambda k: str(fp.get(k) or arms.get(k) or "-").replace("|", "/")[:40]
+            age = f"{v['_age_h']:.0f} h" if v["_age_h"] < 48 else f"{v['_age_h'] / 24:.0f} d"
+            L.append(f"| [{v['id']}](https://youtube.com/shorts/{v['id']}) | {v['_views']} | {age} | {str(v.get('title', '')).replace('|', '/')[:60]} | "
+                     f"{g('title_pattern')} | {g('hook_layout')} | {g('voice')} | {g('format')} | {g('length')} |")
+        L.append("")
+    return L
+
+
 def main():
     key = os.environ.get("YT_API_KEY")
     hist = json.loads(HIST.read_text()) if HIST.exists() else {}
     today = dt.date.today().isoformat()
+    now = dt.datetime.now(dt.timezone.utc)
     out = [f"# Channel report {today}", "",
            "Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.", ""]
     summary = ["| Channel | Videos | Total views | Views 7 d |", "|---|---:|---:|---:|"]
-    sections, snap, ypp = [], {}, []
+    sections, snap, ypp_data, watch_by, stats_by, vids_by, titles_by = {}, {}, {}, {}, {}, {}, {}
     for ch in CHANNELS:
         vids = json.loads(vids_path(ch).read_text()) if vids_path(ch).exists() else []
+        vids_by[ch] = vids
         if not vids: print(f"[{ch}] no videos recorded - skipped"); continue
         token = access_token(ch)
+        if ch in LIVE:  # YPP numbers: subs via channels.list, long-form watch hours via Analytics (fail soft)
+            try:
+                ypp_data[ch] = {"h365": watchtime.longform_hours(token), "h28": watchtime.longform_hours(token, 28),
+                                "subs": watchtime.subscribers(token, key, vids[-1].get("id"))}
+            except Exception as e: print(f"[{ch}] YPP numbers unavailable: {type(e).__name__}")
         if not token and not key: print(f"[{ch}] not connected (no token, no YT_API_KEY) - skipped"); continue
         stats = fetch([v["id"] for v in vids], token, key)
         if stats is None: print(f"[{ch}] stats unavailable - skipped"); continue
         via = stats.pop("_via", "?")
         snap[ch] = {i: s["views"] for i, s in stats.items()}
+        stats_by[ch] = snap[ch]
+        titles_by[ch] = {i: x.get("title") for i, x in stats.items()}
         watch = {}
         if ch.endswith("_long") and token:  # watch time is the long-form goal; fails soft to {} without the scope
             watch = watchtime.per_video([v["id"] for v in vids], token)
             if watch: snap["_watch_" + ch] = {i: round(w["minutes"], 1) for i, w in watch.items()}  # learn.py reward
-        if ch in ("quiz", "facts") and token:
-            hrs = watchtime.longform_hours(token)
-            if hrs is not None: ypp.append(f"- **{ch}**: {hrs:,.1f} of {watchtime.YPP_HOURS:,} long-form watch hours (last 365 days, {hrs / watchtime.YPP_HOURS:.1%})")
-        sec = channel_section(ch, vids, stats, hist, today, watch)
-        sections += sec
+        watch_by[ch] = watch
+        sections[ch] = channel_section(ch, vids, stats, hist, today, watch)
         gain, _ = views_7d(ch, snap[ch], hist, today)
         summary.append(f"| {ch} | {len(stats)} | {sum(snap[ch].values()):,} | {'n/a' if gain is None else f'{gain:,}'} |")
         print(f"[{ch}] {len(stats)} videos, {sum(snap[ch].values())} views (via {via})")
-    ypp = ["## YPP watch hours", ""] + ypp + [""] if ypp else []
-    out += summary + [""] + ypp + hits_section() + sections if snap else ["_No connected channel with videos yet._"]
+    # YPP pace per live channel: header line + block at the top of the channel's section
+    heads, orphan = [], []
+    for ch in LIVE:
+        try:
+            lv = vids_by.get(ch + "_long") or load_json(vids_path(ch + "_long"), [])
+            blk, head, rec = ypp_block(ch, ypp_data.get(ch, {}), hist, today, lv,
+                                       latest_watch(hist, ch + "_long", watch_by.get(ch + "_long")), now)
+            heads.append(head)
+            snap["_ypp_" + ch] = rec
+            if ch in sections: sections[ch] = sections[ch][:2] + blk + sections[ch][2:]
+            else: orphan += [f"### {ch}", ""] + blk
+        except Exception as e: print(f"[{ch}] YPP pace skipped: {type(e).__name__}: {str(e)[:120]}")
+    extra, low = [], []
+    try: extra += cadence_section(now)
+    except Exception as e: print("cadence section skipped:", type(e).__name__, str(e)[:120])
+    try:
+        rl, low = runway()
+        extra += ["## Queue runway", ""] + rl
+    except Exception as e: print("runway skipped:", type(e).__name__, str(e)[:120])
+    try:
+        tv = lambda ch: [{**v, "title": v.get("title") or titles_by.get(ch, {}).get(v.get("id")) or ""} for v in vids_by.get(ch, [])]
+        extra += duds_section({ch: (tv(ch), latest_views(hist, ch, stats_by.get(ch))) for ch in LIVE})
+    except Exception as e: print("duds section skipped:", type(e).__name__, str(e)[:120])
+    head = ["**YPP:** " + " · ".join(h for h in heads if not h.startswith("OFF TRACK"))] if heads else ["**YPP:** pace: waiting for data"]
+    head += [f"**{h}**" for h in heads if h.startswith("OFF TRACK")] + [f"**{x}**" for x in low]
+    out += [f"- {h}" for h in head] + [""]
+    orphan = ["## YPP pace", ""] + orphan if orphan else []
+    stats_any = any(not k.startswith("_") for k in snap)
+    body = [l for ch in CHANNELS for l in sections.get(ch, [])]
+    out += (summary + [""] + orphan + extra + hits_section() + body) if stats_any else (["_No connected channel with videos yet._", ""] + orphan + extra)
     try:
         import health; out += health.section()
     except Exception as e: print("health section skipped:", str(e)[:150])
@@ -205,7 +491,6 @@ def main():
     (STATE / "report.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     HIST.write_text(json.dumps(hist, indent=1))
     print("\n".join(out))
-
 
 if __name__ == "__main__":
     main()
