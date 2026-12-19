@@ -76,11 +76,13 @@ def longform():
             except Exception: vids = []
             if any(v.get("published") and _ts(v["published"]) > t and _counts(v, kind) for v in vids):
                 print(msg, "-> uploaded after it, ok"); continue
-            runs = api(f"actions/workflows/{wf}/runs?per_page=10").get("workflow_runs", [])
+            # only main-branch runs count: feature-branch dry runs (other agents' tests) never upload
+            on_main = lambda rs: [r for r in rs if r.get("head_branch", "main") == "main"]
+            runs = on_main(api(f"actions/workflows/{wf}/runs?per_page=10&branch=main").get("workflow_runs", []))
             if any(r.get("status") in ACTIVE for r in runs):
                 print(msg, "-> a run is going"); continue
-            since = api(f"actions/workflows/{wf}/runs?per_page=20&created=%3E{t:%Y-%m-%dT%H:%M:%SZ}").get("workflow_runs", [])
-            since = [r for r in since if r.get("event") != "push" and r.get("created_at") and _ts(r["created_at"]) > t]
+            since = api(f"actions/workflows/{wf}/runs?per_page=20&branch=main&created=%3E{t:%Y-%m-%dT%H:%M:%SZ}").get("workflow_runs", [])
+            since = [r for r in on_main(since) if r.get("event") != "push" and r.get("created_at") and _ts(r["created_at"]) > t]
             if since:  # it ran (maybe skipped quietly, e.g. a starved script queue): never loop on that
                 r = since[0]
                 print(msg, f"-> ran after it ({r.get('event')}, {r.get('conclusion') or r.get('status')}) but no upload: check run {r.get('id')}"); continue
