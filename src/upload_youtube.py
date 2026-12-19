@@ -14,6 +14,12 @@ CH = os.environ.get("CHANNEL") or (os.environ["YT_TOKEN_CHANNEL"] + "_long" if o
 VIDS = ROOT / "state" / ("videos.json" if CH == "quiz" else f"videos_{CH}.json")
 
 
+def slot_bucket(t):
+    """UTC upload-hour bucket for the 'slot' arm (same as learn.slot_bucket, kept here so uploads never import learn)."""
+    lo = (t.astimezone(dt.timezone.utc).hour // 6) * 6
+    return f"{lo:02d}-{lo + 5:02d}"
+
+
 def main(meta_path):
     meta = json.loads(Path(meta_path).read_text())
     creds = Credentials(None, refresh_token=os.environ.get("YT_REFRESH_TOKEN") or yt_auth.load(os.environ.get("YT_TOKEN_CHANNEL") or CH, os.environ["YT_CLIENT_SECRET"]), client_id=os.environ["YT_CLIENT_ID"],
@@ -47,7 +53,11 @@ def main(meta_path):
         except Exception as e:
             print("thumbnail not set:", str(e)[:200])
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
-    vids.append({"id": resp["id"], "published": dt.datetime.now(dt.timezone.utc).isoformat(), "arms": meta["arms"], "fp": meta.get("fp"),
+    now = dt.datetime.now(dt.timezone.utc)
+    arms = dict(meta["arms"])  # the stored record gets the real publish slot; meta (and guard's fingerprint) do not
+    try: arms["slot"] = slot_bucket(now)
+    except Exception as e: print("slot arm skipped:", str(e)[:100])
+    vids.append({"id": resp["id"], "published": now.isoformat(), "arms": arms, "fp": meta.get("fp"),
                  **({"script": meta["script"]} if meta.get("script") else {}), "title": meta["title"],
                  **({"alt_title": meta["alt_title"][:100]} if meta.get("alt_title") else {})})  # funnel.retitle swaps to it if the video flops
     VIDS.write_text(json.dumps(vids, indent=1))
