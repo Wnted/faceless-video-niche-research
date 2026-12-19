@@ -5,7 +5,7 @@ with the hook in the banner, last reveal ends on the same layout with the closin
   thisorthat two options, which is older / bigger / faster ... (fact-checked bank, spoken explanation)
   genius     one hard OpenTDB question, ~15-20 s, longer countdown
   fakeflag   four labelled flags, one is altered (mirrored, flipped, colors swapped ...)
-  listfill   "GUESS THE 10 {THING}": one screen, 10 numbered slots, each answer fills its slot in green (easy -> hard)
+  listfill   "GUESS THE 6 {THING}": one screen, 6 numbered slots, each answer fills its slot in green (easy -> hard)
 """
 import json, random
 from pathlib import Path
@@ -18,21 +18,21 @@ import quiz_bank as B
 
 FORMATS = ["emoji", "thisorthat", "genius", "fakeflag", "listfill"]
 HOOKS = {  # honest: each one describes exactly what the video contains
-    "emoji": ["Guess it from the emojis", "Can you read these emojis?", "Emoji quiz: {n} rounds",
+    "emoji": ["Guess it from the emojis", "Can you read these emojis?", "The last one is the hardest",
               "Can you get all {n} from emojis?"],
-    "thisorthat": ["This or that? Pick fast", "Which one is it? {n} rounds", "These answers surprise people",
-                   "Trust your gut: {n} rounds"],
+    "thisorthat": ["This or that? Pick fast", "Which one is it? Pick fast", "These answers surprise people",
+                   "Trust your gut on these"],
     "genius": ["One hard question. 5 seconds.", "Can you get this hard one?", "Genius level question",
                "This one is rated HARD"],
     "fakeflag": ["One of these flags is fake", "Spot the fake flag", "Can you find the fake flag?",
-                 "{n} rounds: find the fake flag"],
-    "listfill": ["Number {k} is the real test", "Only geniuses get number {k}", "Can you fill all {n}?",
+                 "The last fake is the sneakiest"],
+    "listfill": ["Number {k} is the real test", "Only geniuses get number {k}", "Can you get number {k}?",
                  "Most people stop at number {k}"],
 }
 CLOSING = {"emoji": "How many did you get?", "thisorthat": "How many did you get?",
            "genius": "Did you get it?", "fakeflag": "How many did you spot?", "listfill": "Comment your score!"}
-COUNTDOWN = {"emoji": 3.0, "thisorthat": 3.0, "genius": 5.0, "fakeflag": 4.0, "listfill": 3.0}
-ROUNDS = {"emoji": 5, "thisorthat": 4, "genius": 1, "fakeflag": 4, "listfill": 10}
+COUNTDOWN = {"emoji": 3.0, "thisorthat": 3.0, "genius": 5.0, "fakeflag": 3.5, "listfill": 3.0}  # spec section 3
+ROUNDS = {"emoji": 5, "thisorthat": 4, "genius": 1, "fakeflag": 4, "listfill": 6}  # default; the count arm (4|6) overrides
 GENIUS_CATS = [9, 17, 22, 23]  # general, science, geography, history: hard but answerable
 ACCENT_RED = (239, 68, 68)
 
@@ -84,153 +84,277 @@ def available(fmt):
     return fmt != "emoji" or emoji_font() is not None
 
 
-# ---------------- shared drawing ----------------
-def header(sc, d, i, n, pill, pill_col):
-    d.rounded_rectangle((80, 290, 520, 380), 45, fill=(255, 255, 255))
-    d.text((300, 335), f"{'ROUND' if n > 1 else 'QUESTION'} {i}/{n}", font=R.font("Black", 48), fill=sc.t[4], anchor="mm")
-    f = R.font("Black", 46)
-    while d.textlength(pill, font=f) > 260 and f.size > 28: f = R.font("Black", f.size - 4)
-    d.rounded_rectangle((560, 290, 860, 380), 45, fill=pill_col)
-    d.text((710, 335), pill, font=f, fill=(255, 255, 255), anchor="mm")
-
-
-def options(sc, d, q, y, reveal):
-    th = sc.t
-    for k, opt in enumerate(q["options"]):
-        correct = opt == q["answer"]
-        fill, txt, badge = th[5], th[4], th[3]
-        if reveal:
-            fill, txt, badge = (R.GREEN, (255, 255, 255), (255, 255, 255)) if correct else ((70, 70, 85), (170, 170, 180), R.RED_DIM)
-        d.rounded_rectangle((90, y, 990, y + 120), 40, fill=fill)
-        d.ellipse((115, y + 18, 199, y + 102), fill=badge)
-        d.text((157, y + 60), "ABCD"[k], font=R.font("Black", 48), fill=R.GREEN if reveal and correct else th[4], anchor="mm")
-        fo, ol = R.wrap(d, opt, "Bold", 50, 700, 1, min_size=28)
-        d.text((230, y + 60), ol[0], font=fo, fill=txt, anchor="lm")
-        if reveal and correct:
-            d.line([(925, y + 63), (945, y + 83), (972, y + 40)], fill=(255, 255, 255), width=10, joint="curve")
-        y += 138
-    return y
+# ---------------- scenes (layer API, docs/quiz-design.md section 3) ----------------
+import math
+import anim as A
 
 
 class EmojiScene(R.Scene):
-    def question(self, i, n, q, reveal=False, banner=None):
-        im = self.bg.copy(); d = ImageDraw.Draw(im)
-        if banner: self.banner(im, banner)
-        header(self, d, i, n, f"{q['cat'].upper()}", self.t[3])
-        d.rounded_rectangle((70, 420, 1010, 800), 48, fill=self.t[2])
-        d.text((R.W // 2, 475), f"GUESS THE {q['cat'].upper()}", font=R.font("Black", 56), fill=self.t[4], anchor="mm")
-        ems = [emoji_img(ch, 190 if len(q["emoji"]) <= 3 else 150) for ch in q["emoji"]]
-        gap = 40; tw = sum(e.width for e in ems) + gap * (len(ems) - 1); x = (R.W - tw) // 2
-        for e in ems:
-            im.paste(e, (x, 530 + (230 - e.height) // 2), e); x += e.width + gap
-        self.timer_y = options(self, d, q, 840, reveal) + 20
+    """Card 340-720: category pill + emoji row (each emoji pops in, 0.1 s stagger) before the 4 option tiles."""
+    fmt, karaoke = "emoji", False
+
+    CARD_H, TILE_H, TILE_GAP, OPT0 = 420, 128, 20, 800  # card 340-760, tiles 800-1372, ring 1375-1585
+
+    def make_layers(self, i, n, q):
+        L = super().make_layers(i, n, q)
+        card = R.panel(960, self.CARD_H, (255, 255, 255), radius=44, grad=False, outline=None, shadow=0.55, sdy=12)
+        lab = R.pill(f"GUESS THE {q['cat'].upper()}", 48, self.acc, R.INK)
+        card.alpha_composite(lab, (int(card.width / 2 - lab.width / 2), 20 + 16))
+        L["card"] = card
+        k = len(q["emoji"]); size = min(270, int((840 - 24 * (k - 1)) / max(k, 1)))  # panel: emojis must be huge
+        L["emojis"] = [emoji_img(ch, size) for ch in q["emoji"]]
+        L["tiles"] = [self.option_tile(j, o, h=self.TILE_H) for j, o in enumerate(q["options"])]
+        L["tiles_ok"] = [self.option_tile(j, o, R.GREEN, h=self.TILE_H) for j, o in enumerate(q["options"])]
+        L["glow"] = [R.glow(t, R.GREEN, 26) for t in L["tiles_ok"]]
+        return L
+
+    def tile_y(self, k): return self.OPT0 + self.TILE_H / 2 + k * (self.TILE_H + self.TILE_GAP)
+
+    def extra_sfx(self, q, lead, i):  # every round: the emoji row pops in as the round starts (never an empty card)
+        return [(0.02 + k * 0.08, f"pop{1 + k % 4}") for k in range(len(q["emoji"]))]
+
+    def body(self, p, L):
+        cy = R.CARD_Y[0] + self.CARD_H / 2; card = self.card_sprite(p, L, cy)
+        out = [card]; ems = L["emojis"]; gap = 24
+        tw = sum(e.width for e in ems) + gap * (len(ems) - 1); x = R.W / 2 - tw / 2
+        for k, e in enumerate(ems):
+            s = 1.0 if p.kind != "q" else A.lerp(1.06, 1.0, A.ease_out_back(A.prog(p.lt, 0.02 + k * 0.08, 0.22), 2.0))
+            out.append(A.Sprite(e, x + e.width / 2, cy + 40, s * card.scale)); x += e.width + gap
+        return out + self.option_sprites(p, L)
+
+
+def _big_tile(text, col, w=880, h=330):
+    """Option tile for this-or-that: a big picture (emoji, B.TOT_EMOJI) on the left, the text on the right."""
+    def make():
+        im = R.panel(w, h, col, radius=48)
+        em = B.TOT_EMOJI.get(text); em = emoji_img(em, min(230, h - 70)) if em else None
+        x0 = 20 + 40 + (em.width + 30 if em else 0); x1 = 20 + w - 120  # 120 px right: room for the check
+        if em:
+            disc = Image.new("RGBA", (em.width + 40, em.width + 40), (0, 0, 0, 0))
+            disc.paste(Image.new("RGBA", disc.size, (255, 255, 255, 60)), (0, 0), R.circle_mask(disc.width))
+            im.alpha_composite(disc, (20 + 20, int(im.height / 2 - disc.height / 2)))
+            im.alpha_composite(em, (20 + 40, int(im.height / 2 - em.height / 2)))
+        d = ImageDraw.Draw(im); f, lines = R.wrap(d, text, "Black", 86, x1 - x0, 2, min_size=52)
+        lh = f.size * 1.12; y0 = im.height / 2 - lh * len(lines) / 2 + lh / 2
+        for k, l in enumerate(lines): R.text_layer(im, ((x0 + x1) / 2, y0 + k * lh), l, f, (255, 255, 255), shadow=4)
         return im
+    return R.cached(("big", text, col, w, h), make)
 
 
 class ThisOrThatScene(R.Scene):
-    def question(self, i, n, q, reveal=False, banner=None):
-        th = self.t; im = self.bg.copy(); d = ImageDraw.Draw(im)
-        if banner: self.banner(im, banner)
-        header(self, d, i, n, "THIS OR THAT", th[3])
-        f, lines = R.wrap(d, q["q"].upper(), "Black", 70, 920, 2, min_size=44)
-        R.center_text(d, lines, f, R.W // 2, 420, (255, 255, 255), stroke=5, stroke_fill=(0, 0, 0))
-        for k, (opt, y) in enumerate(zip(q["options"], (590, 930))):
-            correct = opt == q["answer"]
-            fill, txt = th[5], th[4]
-            if reveal: fill, txt = (R.GREEN, (255, 255, 255)) if correct else ((70, 70, 85), (170, 170, 180))
-            d.rounded_rectangle((90, y, 990, y + 280), 50, fill=fill)
-            fo, ol = R.wrap(d, opt, "Black", 86, 800, 2, min_size=48)
-            R.center_text(d, ol, fo, R.W // 2, y + 140 - len(ol) * fo.size * 0.6, txt, gap=1.15)
-        d.ellipse((R.W / 2 - 75, 820, R.W / 2 + 75, 970), fill=th[3], outline=(255, 255, 255), width=8)
-        d.text((R.W / 2, 895), "OR", font=R.font("Black", 64), fill=th[4], anchor="mm")
-        if reveal:
-            fw, wl = R.wrap(d, q["why"], "Bold", 46, 900, 4, min_size=34)
-            R.center_text(d, wl, fw, R.W // 2, 1250, (255, 255, 255), stroke=3, stroke_fill=(0, 0, 0))
-        self.timer_y = 1260
+    """Question card on top, option A / B as two big tiles with a VS badge between them, fact card under them."""
+    fmt, karaoke, min_after = "thisorthat", False, 1.2  # 2 options: reveal sooner (panel: ~7 s think was too long)
+    TILE_H, VS_GAP = 340, 70
+
+    def make_layers(self, i, n, q):
+        L = {"chip": R.pill(f"Q{i}/{n}", 44, self.acc), "card": self.card(q["q"], -1, size=80, min_size=60)}
+        L["tiles"] = [_big_tile(o, R.OPT_COLS[k], h=self.TILE_H) for k, o in enumerate(q["options"])]
+        L["tiles_ok"] = [_big_tile(o, R.GREEN, h=self.TILE_H) for o in q["options"]]
+        L["glow"] = [R.glow(t, R.GREEN, 30) for t in L["tiles_ok"]]
+        def vs():
+            im = Image.new("RGBA", (170, 170), (0, 0, 0, 0)); sh = Image.new("RGBA", (160, 160), (0, 0, 0, 150))
+            im.paste(sh, (5, 10), R.circle_mask(160)); im.paste(Image.new("RGBA", (160, 160), (255, 255, 255, 255)), (5, 2), R.circle_mask(160))
+            im.paste(Image.new("RGBA", (144, 144), self.acc + (255,)), (13, 10), R.circle_mask(144))
+            return R.text_layer(im, (85, 82), "VS", R.font("Black", 64), R.INK)
+        L["vs"] = R.cached(("vs", self.acc), vs)
+        cb = R.CARD_Y[0] + L["card"].height - 40  # card bottom (card canvas has 20 px padding each side)
+        ya = cb + 36 + self.TILE_H / 2; yb = ya + self.TILE_H + self.VS_GAP
+        L["ys"], L["vs_y"], L["bottom"] = [ya, yb], (ya + yb) / 2, yb + self.TILE_H / 2
+        if q.get("why"): L["explain"] = R.explain_img(q["why"], self.acc)
+        return L
+
+    def body(self, p, L):
+        card = self.card_sprite(p, L, R.CARD_Y[0] + L["card"].height / 2 - 20)
+        out = [card] + self.option_sprites(p, L, ys=L["ys"])
+        e = 1.0 if p.kind != "q" or p.opts_at <= 0 else A.ease_out_back(A.prog(p.lt, p.opts_at + 0.1, 0.25), 2.0)
+        if e > 0: out.append(A.Sprite(L["vs"], R.OPT_CX, L["vs_y"], e))
+        return out
+
+    def reveal_extra(self, p, L):
+        if p.kind != "reveal" or "explain" not in L: return []
+        k = A.ease_out_back(A.prog(p.lt, 0.4, 0.25))
+        if k <= 0: return []
+        img = L["explain"]; y = min(L["bottom"] + 24 + img.height / 2, 1590 - img.height / 2)
+        return [A.Sprite(img, R.OPT_CX, y, A.lerp(0.8, 1, k), min(1, k * 2))]
+
+
+def _flag_tile(name, img, k, w=400, h=267, border=(255, 255, 255), label=True):
+    """Flag with a white frame, letter badge and its name (52 px) underneath; one sprite so it pops / dims as a unit."""
+    def make():
+        fr = 10; im = Image.new("RGBA", (w + 2 * fr + 40, h + 2 * fr + 40 + (80 if label else 0)), (0, 0, 0, 0))
+        pan = R.panel(w + 2 * fr, h + 2 * fr, border, radius=22, grad=False, outline=None, shadow=0.55)
+        im.alpha_composite(pan, (0, 0))
+        im.paste(img.resize((w, h), Image.LANCZOS), (20 + fr, 20 + fr), R.rr_mask(w, h, 12))
+        b = R.pill("ABCD"[k], 40, (20, 22, 40), (255, 255, 255), padx=18, h=66)
+        im.alpha_composite(b, (6, 6))
+        if label:
+            t = R.text_img(name.upper(), "Black", 60, max_w=w + 20, max_lines=1, min_size=36, stroke=7)
+            im.alpha_composite(t, (int(im.width / 2 - t.width / 2), h + 2 * fr + 40))
         return im
+    return R.cached(("flag", name, id(img), k, w, h, border, label), make)
 
 
 class FakeFlagScene(R.Scene):
-    def question(self, i, n, q, reveal=False, banner=None):
-        th = self.t; im = self.bg.copy(); d = ImageDraw.Draw(im)
-        if banner: self.banner(im, banner)
-        header(self, d, i, n, q["difficulty"].upper(), R.DIFF_COL[q["difficulty"]])
-        R.center_text(d, ["WHICH FLAG IS FAKE?"], R.font("Black", 70), R.W // 2, 420, (255, 255, 255), stroke=5, stroke_fill=(0, 0, 0))
-        fw, fh = 390, 260
-        for k, (name, img) in enumerate(q["flags"]):
-            cx, y = (300, 780)[k % 2], (560, 930)[k // 2]
-            x = cx - fw // 2; fake = name == q["answer"]
-            tile = img.resize((fw, fh), Image.LANCZOS)
-            if reveal and not fake: tile = Image.blend(tile, Image.new("RGB", tile.size, (0, 0, 0)), 0.4)
-            d.rounded_rectangle((x - 10, y - 10, x + fw + 10, y + fh + 10), 16,
-                                fill=ACCENT_RED if reveal and fake else (255, 255, 255))
-            im.paste(tile, (x, y))
-            d.ellipse((x - 26, y - 26, x + 40, y + 40), fill=th[3])
-            d.text((x + 7, y + 7), "ABCD"[k], font=R.font("Black", 40), fill=th[4], anchor="mm")
-            fo, ol = R.wrap(d, name.upper(), "Black", 40, fw + 20, 1, min_size=24)
-            d.text((cx, y + fh + 42), ol[0], font=fo, fill=(255, 255, 255), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
-            if reveal and fake:
-                d.rounded_rectangle((cx - 110, y + fh // 2 - 45, cx + 110, y + fh // 2 + 45), 20, fill=ACCENT_RED)
-                d.text((cx, y + fh // 2), "FAKE", font=R.font("Black", 60), fill=(255, 255, 255), anchor="mm")
-        if reveal:
-            fw_, wl = R.wrap(d, q["why"], "Black", 54, 920, 2, min_size=36)
-            R.center_text(d, wl, fw_, R.W // 2, 1300, (255, 255, 255), stroke=4, stroke_fill=(0, 0, 0))
-        self.timer_y = 1290
-        return im
+    """2x2 grid of big labelled flags under a one-line question card; reveal stamps FAKE on the altered one."""
+    fmt, karaoke = "fakeflag", False
+    POS = [(290, 723), (750, 723), (290, 1113), (750, 1113)]  # canvas centres (frame 40 px above); 40 px gutters
+
+    def make_layers(self, i, n, q):
+        L = {"chip": R.pill(f"Q{i}/{n}", 44, self.acc), "card": self.card("Which flag is fake?", -1, size=84)}
+        L["tiles"] = [_flag_tile(nm, im, k) for k, (nm, im) in enumerate(q["flags"])]
+        fake = [k for k, (nm, _) in enumerate(q["flags"]) if nm == q["answer"]][0]
+        L["fake"] = fake
+        L["tile_red"] = _flag_tile(q["flags"][fake][0], q["flags"][fake][1], fake, border=R.RED)
+        L["glow"] = R.glow(L["tile_red"], R.RED, 26)
+        L["stamp"] = R.cached(("stamp",), lambda: R.pill("FAKE", 84, R.RED, (255, 255, 255), padx=34).rotate(12, expand=True, resample=Image.BICUBIC))
+        if q.get("why"): L["explain"] = R.explain_img(q["why"], self.acc)
+        return L
+
+    def body(self, p, L):
+        card = self.card_sprite(p, L, R.CARD_Y[0] + L["card"].height / 2 - 20); out = [card]
+        for k, (t, (x, y)) in enumerate(zip(L["tiles"], self.POS)):
+            fake = k == L["fake"]
+            if p.kind == "q":
+                s = A.lerp(1.04, 1.0, A.ease_out_cubic(A.prog(p.lt, k * 0.05, 0.2))) if p.i == 1 else 1.0
+                out.append(A.Sprite(t, x, y, s)); continue  # all four on screen from the first frame (no ghost tile)
+            if p.kind == "count" or p.lt < 0.15: out.append(A.Sprite(t, x, y)); continue
+            lt = p.lt - 0.15
+            if not fake:
+                out.append(A.Sprite(t, x, y, 1, A.lerp(1, 0.35, A.prog(lt, 0, 0.15)))); continue
+            s = 1 + 0.12 * A.ease_out_cubic(A.prog(lt, 0, 0.12)) - 0.06 * A.ease_out_cubic(A.prog(lt, 0.12, 0.13))
+            out.append(A.Sprite(L["glow"], x, y, s, 0.6 + 0.25 * math.sin(p.T * 5)))
+            out.append(A.Sprite(L["tile_red"], x, y, s))
+            cs = A.lerp(2.2, 1.0, A.ease_out_cubic(A.prog(lt, 0.05, 0.15)))
+            out.append(A.Sprite(L["stamp"], x, y - 40, cs, min(1, A.prog(lt, 0.05, 0.05) * 2)))
+            out += R.confetti(lt, x, y - 40, seed=p.i * 11)
+        return out
+
+    def reveal_extra(self, p, L):
+        if p.kind != "reveal" or "explain" not in L: return []
+        k = A.ease_out_back(A.prog(p.lt, 0.4, 0.25))
+        if k <= 0: return []
+        img = L["explain"]
+        return [A.Sprite(img, R.OPT_CX, self.explain_y(img), A.lerp(0.8, 1, k), min(1, k * 2))]
 
 
 class ListFillScene(R.Scene):
-    """Permanent red header, current prompt card, timer, 10 numbered slots; answers stay filled in green."""
-    SLOT_Y, SLOT_H = 640, 84
+    """One screen: prompt card + numbered list that fills in green (easy -> hard). The list does not slide between rounds."""
+    fmt, karaoke, opts_after_audio, slide_between = "listfill", False, False, False
+    ROW0, ROW_H, ROW_GAP = 668, 102, 12  # card 340-~650 (with picture), rows 668-1352, ring 1375-1585
 
-    def question(self, i, n, q, reveal=False, banner=None):
-        th = self.t; im = self.bg.copy(); d = ImageDraw.Draw(im)
-        if banner: self.banner(im, banner)
-        head = f"GUESS THE {n} {q['thing'].upper()}"; fh = R.font("Black", 58)
-        while d.textlength(head, font=fh) > 780 and fh.size > 34: fh = R.font("Black", fh.size - 4)
-        d.rounded_rectangle((70, 290, 890, 390), 30, fill=ACCENT_RED)
-        d.text((480, 340), head, font=fh, fill=(255, 255, 255), anchor="mm")
-        d.rounded_rectangle((70, 410, 890, 540), 36, fill=th[2])
-        fq, ql = R.wrap(d, f"{i}. {q['q']}", "Black", 60, 780, 1, min_size=34)
-        d.text((480, 475), ql[0], font=fq, fill=th[4], anchor="mm")
-        for k in range(1, n + 1):
-            y = self.SLOT_Y + (k - 1) * self.SLOT_H; filled = k < i or (k == i and reveal)
-            fill = R.GREEN if filled else (255, 255, 255) if k == i else (40, 40, 60)
-            d.rounded_rectangle((70, y, 890, y + self.SLOT_H - 12), 24, fill=fill,
-                                outline=th[3] if k == i and not reveal else None, width=6)
-            d.text((125, y + (self.SLOT_H - 12) // 2), str(k), font=R.font("Black", 46),
-                   fill=(255, 255, 255) if filled else th[4] if k == i else (150, 150, 170), anchor="mm")
-            ans = self.answers[k - 1] if filled else "?" if k == i else ""
-            if ans:
-                fa, al = R.wrap(d, ans.upper(), "Black", 46, 640, 1, min_size=28)
-                d.text((190, y + (self.SLOT_H - 12) // 2), al[0], font=fa, fill=(255, 255, 255) if filled else th[4], anchor="lm")
-        self.timer_y = 568
-        return im
+    def make_layers(self, i, n, q):
+        L = {"chip": R.pill(f"{i}/{n}", 44, self.acc)}
+        def card():
+            w = 960; d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+            head = f"GUESS THE {n} {q['thing'].upper()}"; fh = R.font("Black", 44)
+            while d.textlength(head, font=fh) > w - 80 and fh.size > 30: fh = R.font("Black", fh.size - 2)
+            vis = listfill_visual(q, 200)  # picture of what is asked (parent animal / the country's flag)
+            tx0 = 40 + (vis.width + 30 if vis is not None else 0)
+            fq, ql = R.wrap(d, q["q"], "Black", 84, w - tx0 - 40, 1, min_size=52)
+            body_h = max(int(fq.size * 1.15), vis.height if vis is not None else 0)
+            h = 26 + fh.size + 16 + body_h + 30
+            im = R.panel(w, h, (255, 255, 255), radius=40, grad=False, outline=None, shadow=0.55, sdy=12)
+            R.text_layer(im, (im.width / 2, 20 + 26 + fh.size / 2), head, fh, (70, 76, 110))
+            by = 20 + 26 + fh.size + 16 + body_h / 2
+            if vis is not None: im.alpha_composite(vis, (20 + 40, int(by - vis.height / 2)))
+            R.text_layer(im, (20 + (tx0 + w - 40) / 2, by), ql[0], fq, R.INK)
+            return im
+        L["card"] = R.cached(("lfcard", q["q"], q["thing"], n), card)
+        return L
+
+    def row(self, k, state, ans=""):
+        def make():
+            col = {"done": R.GREEN, "now": (255, 255, 255), "next": (34, 38, 70)}[state]
+            im = R.panel(880, self.ROW_H, col, radius=30, grad=state != "next",
+                         outline=(self.acc + (255,)) if state == "now" else (255, 255, 255, 40), ow=6 if state == "now" else 3)
+            fg = R.INK if state == "now" else (255, 255, 255) if state == "done" else (150, 155, 185)
+            R.text_layer(im, (20 + 64, im.height / 2), str(k), R.font("Black", 56), fg)
+            txt = ans.upper() if state == "done" else "?" if state == "now" else ""
+            if txt:
+                d = ImageDraw.Draw(im); f, l = R.wrap(d, txt, "Black", 60, 880 - 170, 1, min_size=36)
+                R.text_layer(im, (20 + 140, im.height / 2), l[0], f, fg, anchor="lm", shadow=3 if state == "done" else 0)
+            return im
+        return R.cached(("lfrow", k, state, ans, self.acc), make)
+
+    def body(self, p, L):
+        cs = 1.0
+        if p.kind == "q": cs = A.lerp(0.9 if p.i > 1 else 1.08, 1.0, A.ease_out_back(A.prog(p.lt, 0, 0.22)))
+        elif p.kind == "count": cs = 1.0 + 0.0075 * (1 - math.cos(2 * math.pi * p.T / 1.6))
+        out = [A.Sprite(L["card"], R.W / 2, R.CARD_Y[0] + L["card"].height / 2 - 20, cs)]
+        for k in range(1, p.n + 1):
+            y = self.ROW0 + (k - 1) * (self.ROW_H + self.ROW_GAP) + self.ROW_H / 2
+            if k < p.i: out.append(A.Sprite(self.row(k, "done", self.answers[k - 1]), R.OPT_CX, y)); continue
+            if k > p.i: out.append(A.Sprite(self.row(k, "next"), R.OPT_CX, y)); continue
+            if p.kind == "reveal" and p.lt >= 0.15:
+                lt = p.lt - 0.15
+                s = 1 + 0.08 * A.ease_out_cubic(A.prog(lt, 0, 0.12)) - 0.08 * A.ease_out_cubic(A.prog(lt, 0.12, 0.15))
+                img = self.row(k, "done", self.answers[k - 1])
+                out.append(A.Sprite(R.glow(img, R.GREEN, 22), R.OPT_CX, y, s, 0.6))
+                out.append(A.Sprite(img, R.OPT_CX, y, s))
+                out.append(A.Sprite(R.check_icon(90), R.OPT_CX + 440 * s - 70, y, A.lerp(2, 1, A.ease_out_cubic(A.prog(lt, 0, 0.15)))))
+                out += R.confetti(lt, R.OPT_CX, y, seed=k * 5, n=26, dur=0.9)
+            else:
+                pulse = 1.0 + (0.02 * math.sin(p.T * 6) if p.kind == "count" else 0)
+                out.append(A.Sprite(self.row(k, "now"), R.OPT_CX, y, pulse))
+        return out
+
+    def reveal_extra(self, p, L): return []
+
+
+def listfill_visual(q, size):
+    """RGBA picture for a listfill prompt, or None: emoji of the animal (baby animals), the country's flag (capitals)."""
+    thing, p = q.get("thing"), q.get("prompt")
+    if thing == "baby animals" and p in B.LISTFILL_EMOJI: return emoji_img(B.LISTFILL_EMOJI[p], size)
+    if thing == "capitals" and p:
+        import flags as F
+        code = {v.lower(): c for c, v in F.NAMES.items()}.get(p.lower().replace("the uk", "united kingdom"))
+        if code:
+            fw, fh = size * 3 // 2, size
+            im = Image.new("RGBA", (fw + 12, fh + 12), (0, 0, 0, 0))
+            im.paste(Image.new("RGBA", im.size, (30, 30, 40, 255)), (0, 0), R.rr_mask(im.width, im.height, 14))
+            im.paste(F.load(code, (fw, fh)), (6, 6), R.rr_mask(fw, fh, 10)); return im
+    return None
+
+
+def medium_first(items, diff=lambda x: x.get("difficulty")):
+    """Order for every quiz: open on a medium item (the opener must make people think, never the giveaway),
+    then the rest easy -> hard so the hardest is always last (hooks like "number {k} is the real test" stay true)."""
+    order = ["easy", "medium", "hard"]
+    items = sorted(items, key=lambda x: order.index(diff(x)) if diff(x) in order else 1)
+    meds = [k for k, x in enumerate(items) if diff(x) == "medium"]
+    if meds and len(items) > 2 and meds[0] != len(items) - 1: items.insert(0, items.pop(meds[0]))
+    return items
 
 
 def listfill_questions(n, rng):
-    """n prompts from one LISTFILL bank, easy -> hard (4/3/3 for 10). Returns (questions, thing, k = a hard slot)."""
+    """n prompts from one LISTFILL bank, easy -> hard (2/2/2 for 6, 4/3/3 for 10). Returns (questions, thing, k = the
+    last slot: the hardest one, so "Number {k} is the real test" stays honest)."""
     thing = rng.choice(sorted(B.LISTFILL)); tq, ts, items = B.LISTFILL[thing]
-    plan = [("easy", n - 2 * (n * 3 // 10)), ("medium", n * 3 // 10), ("hard", n * 3 // 10)]
+    # v2.2: no "easy" items (panel: puppy / cub = zero challenge, gone by item 3): medium then hard, hardest last
+    h = n // 2; plan = [("medium", n - h), ("hard", h)]
     chosen = []
     for diff, k in plan:
         if k: chosen += Q.pick_bank([x for x in items if x[2] == diff], lambda x, t=thing: f"lf:{t}:{x[0]}", k, rng)
     qs = [{"q": tq.format(p=p), "say": ts.format(p=p), "answer": a, "options": [a], "say_answer": f"{a}.",
-           "difficulty": d_, "thing": thing} for p, a, d_ in chosen]
-    hard = [i for i, q in enumerate(qs, 1) if q["difficulty"] == "hard"] or [len(qs)]
-    return qs, thing, rng.choice(hard)
+           "difficulty": d_, "thing": thing, "prompt": p} for p, a, d_ in chosen]
+    return medium_first(qs), thing, len(qs)
 
 
 # ---------------- content ----------------
 def emoji_questions(n, rng):
     bank = [x for x in B.EMOJI if emoji_ok(x[1])]
-    chosen = Q.pick_bank(bank, lambda x: "emoji:" + x[2], n, rng)
+    hard = [x for x in bank if x[2] in B.EMOJI_HARD]; rest = [x for x in bank if x[2] not in B.EMOJI_HARD]
+    nh = max(1, round(n / 3)) if hard else 0  # ~1/3 hard, always the last rounds
+    chosen = Q.pick_bank(rest, lambda x: "emoji:" + x[2], n - nh, rng)
+    chosen.sort(key=lambda x: x[2] in B.EMOJI_EASY)  # opener: a not-instant one; easy ones in the middle
+    if nh: chosen += Q.pick_bank(hard, lambda x: "emoji:" + x[2], nh, rng)
     out = []
     for cat, em, ans in chosen:
-        wrong = rng.sample([a for c, _, a in bank if c == cat and a != ans], 3)
+        taken = {x[2] for x in chosen}  # never offer another round's answer as a distractor (it gives that round away)
+        wrong = rng.sample([a for c, _, a in bank if c == cat and a not in taken], 3)
         opts = [ans] + wrong; rng.shuffle(opts)
-        out.append({"q": f"Guess the {cat}: {em}", "say": f"Guess the {cat}.", "emoji": em, "cat": cat,
-                    "answer": ans, "options": opts, "difficulty": "medium"})
+        out.append({"q": f"Guess the {cat}: {em}", "say": f"Guess the {cat}.", "emoji": em, "cat": cat, "answer": ans,
+                    "options": opts, "difficulty": "hard" if ans in B.EMOJI_HARD else "easy" if ans in B.EMOJI_EASY else "medium"})
     return out
 
 
@@ -240,7 +364,7 @@ def thisorthat_questions(n, rng):
     for q, a, b, right, why in chosen:
         ans = a if right == "a" else b
         out.append({"q": q, "say": f"{q} {a}, or {b}?", "options": [a, b], "answer": ans, "why": why,
-                    "say_answer": f"{ans}. {why}", "difficulty": "medium"})
+                    "say_answer": f"{ans}!", "difficulty": "medium"})  # the why is on the fact card, not read out
     return out
 
 
@@ -252,33 +376,38 @@ def fakeflag_questions(n, rng):
     import flags as F
     recent = json.loads(F.RECENT.read_text()) if F.RECENT.exists() else []
     pool = [c for c in F.NAMES if c not in recent[-40:]] or list(F.NAMES)
-    rounds, used = [], set()
+    rounds, used, kinds_used = [], set(), []
+    small = {c: np.asarray(F.load(c, (60, 40)), np.int16) for c in F.NAMES}  # every real flag, for the "fake = real" check
     for _ in range(400):
-        if len(rounds) == n * 2: break
+        if len(rounds) == n: break  # (was n * 2 then a random n: repeated the same trick)
         avail = [c for c in pool if c not in used]
         if len(avail) < 4: break
         codes = rng.sample(avail, 4)
-        fake = codes[0]; kind = rng.choice(list(FAKE_KINDS))
-        img, _ = F.alter(fake, kind, rng)
+        fake = codes[0]
+        fresh = [k for k in FAKE_KINDS if kinds_used.count(k) < 1] or list(FAKE_KINDS)  # panel: "every fake is swapped"
+        kind = rng.choice(fresh)
+        img, detail = F.alter(fake, kind, rng)
         if img is None: continue
         diff = F._diff(F.load(fake, img.size), img)
         if diff < (0.05 if kind == "shade" else 0.035): continue  # change must be visible at tile size
-        if any(F._diff(F.load(c, img.size), img) < 0.03 for c in codes[1:]): continue  # fake looks like another real tile (e.g. Mali mirrored = Guinea)
-        used.update(codes)
+        sm = np.asarray(img.resize((60, 40), Image.LANCZOS), np.int16)
+        if any(np.abs(sm - v).mean() / 255 < 0.04 for c, v in small.items() if c != fake): continue  # fake = a real flag (Guinea swapped = Mali)
+        used.update(codes); kinds_used.append(kind)
         rng.shuffle(codes)
-        rounds.append({"codes": codes, "fake": fake, "img": img, "kind": kind, "diff": diff})
+        rounds.append({"codes": codes, "fake": fake, "img": img, "kind": kind, "diff": diff, "detail": detail})
     rng.shuffle(rounds)
     rounds = sorted(rounds[:n], key=lambda r: -r["diff"])  # obvious -> subtle
+    if len(rounds) > 2: rounds.insert(0, rounds.pop(1))  # open on the 2nd-most-obvious (not the giveaway), end subtlest
     F.RECENT.parent.mkdir(exist_ok=True)
     F.RECENT.write_text(json.dumps((recent + [c for r in rounds for c in r["codes"]])[-60:]))
-    diffs = ["easy", "easy", "medium", "hard"] + ["hard"] * n
+    diffs = ["medium", "easy", "medium", "hard"] + ["hard"] * n
     out = []
     for i, r in enumerate(rounds):
         names = [F.NAMES[c] for c in r["codes"]]; fname = F.NAMES[r["fake"]]
         fl = [(F.NAMES[c], r["img"] if c == r["fake"] else F.load(c, r["img"].size)) for c in r["codes"]]
         out.append({"q": f"Which flag is fake? {', '.join(names)}", "say": "Which flag is fake?", "options": names,
-                    "answer": fname, "flags": fl, "why": f"{fname}: {FAKE_KINDS[r['kind']]}",
-                    "say_answer": f"{fname} is fake. {FAKE_KINDS[r['kind']]}", "difficulty": diffs[i], "kind": r["kind"]})
+                    "answer": fname, "flags": fl, "why": f"{fname}: {r['detail'] or FAKE_KINDS[r['kind']]}",
+                    "say_answer": f"{fname} is fake. {r['detail'] or FAKE_KINDS[r['kind']]}", "difficulty": diffs[i], "kind": r["kind"]})
     return out
 
 
@@ -291,17 +420,19 @@ def genius_question(rng):
     raise RuntimeError("no hard question available")
 
 
-def make(fmt, hook_tpl, voice, out_path, tts, seed, theme, rng):
-    """Build one video of a new format. Returns (duration, questions, category, hook)."""
-    n = ROUNDS[fmt]; category = {"emoji": "Emoji", "thisorthat": "This or That", "fakeflag": "Flags"}.get(fmt)
+def make(fmt, hook_tpl, voice, out_path, tts, seed, theme, rng, n=None, music="bed", hook_style="challenge"):
+    """Build one video of a new format. Returns (duration, questions, category, hook).
+    theme: ignored (the look is fixed per format, render.FORMAT_THEME). n: rounds (count arm), default ROUNDS[fmt]."""
+    n = ROUNDS[fmt] if fmt in ("genius", "listfill") or not n else int(n)
+    category = {"emoji": "Emoji", "thisorthat": "This or That", "fakeflag": "Flags"}.get(fmt)
     if fmt == "emoji": qs, scene = emoji_questions(n, rng), EmojiScene
     elif fmt == "thisorthat": qs, scene = thisorthat_questions(n, rng), ThisOrThatScene
     elif fmt == "fakeflag": qs, scene = fakeflag_questions(n, rng), FakeFlagScene
     elif fmt == "listfill":
         qs, category, k = listfill_questions(n, rng); answers = [q["answer"] for q in qs]
         scene = type("LF", (ListFillScene,), {"answers": answers}); category = category.title()
-    else: (qs, category), scene = genius_question(rng), None
+    else: (qs, category), scene = genius_question(rng), type("Genius", (R.Scene,), {"fmt": "genius"})
     hook = hook_tpl.format(n=len(qs), k=k if fmt == "listfill" else len(qs))
-    dur = R.build(qs, category, hook, voice, out_path, tts, seed, theme, scene_cls=scene,
-                  cd=COUNTDOWN[fmt], closing=CLOSING[fmt])
+    dur = R.build(qs, category, hook, voice, out_path, tts, seed, scene_cls=scene, cd=COUNTDOWN[fmt],
+                  closing=CLOSING[fmt], fmt=fmt, music=music, hook_style=hook_style)
     return dur, qs, category, hook
