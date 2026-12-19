@@ -58,6 +58,14 @@ def test_push_smoke_run_after_cron_does_not_count(env, monkeypatch):
     assert len(env["dispatches"]()) == 1
 
 
+def test_feature_branch_runs_do_not_count(env, monkeypatch):
+    at(monkeypatch, SAT_14 + dt.timedelta(hours=7), ["longform-quiz.yml"])
+    env["since"] = [{"id": 4, "event": "workflow_dispatch", "head_branch": "ws/x", "status": "completed", "created_at": "2026-12-19T15:00:00Z"}]
+    env["runs"] = [{"id": 5, "event": "workflow_dispatch", "head_branch": "ws/x", "status": "in_progress", "created_at": "2026-12-19T19:00:00Z"}]
+    catchup.longform()
+    assert len(env["dispatches"]()) == 1
+
+
 def test_running_run_blocks_dispatch(env, monkeypatch):
     at(monkeypatch, SAT_14 + dt.timedelta(hours=7), ["longform-quiz.yml"])
     env["runs"] = [{"id": 3, "event": "workflow_dispatch", "status": "in_progress", "created_at": "2026-12-19T13:00:00Z"}]
