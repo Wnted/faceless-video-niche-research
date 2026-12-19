@@ -155,13 +155,24 @@ def thumbnail(path, hook, n, theme, rng, label="{n} QUESTIONS"):
     im.save(path, quality=92)
 
 
+def scale_tiers(tiers, n):
+    """Score bands scaled to the real question count (bands were written for 50; the fit changes n)."""
+    cuts = [0, round(n * 0.4), round(n * 0.6), round(n * 0.8), round(n * 0.94), n + 1]
+    return [(f"{cuts[i]}-{cuts[i + 1] - 1}", lbl) for i, (_, lbl) in enumerate(tiers)]
+
+
+# lq_len arm (watch hours): "std" = 50 questions 8:30-12:00; "long" = ~100 questions, 19-25 min.
+LENGTHS = {"std": dict(rounds=5, per_round=10, min_sec=510, max_sec=720),
+           "long": dict(rounds=8, per_round=12, min_sec=1140, max_sec=1500)}
+
+
 def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, es=None):
     """rounds: [(category_name, [questions])]. Returns (duration, chapters[(sec, label)]).
     timing_only: stop after the timeline (TTS only, no rendering) to plan the length."""
     rng = np.random.default_rng(seed)
     qs = [(name, q) for name, qq in rounds for q in qq]
     n = len(qs)
-    sc = Scene(THEMES[theme_i % len(THEMES)], rng, n, [r[0] for r in rounds], es, es["tiers"] if es else TIERS)
+    sc = Scene(THEMES[theme_i % len(THEMES)], rng, n, [r[0] for r in rounds], es, scale_tiers(es["tiers"] if es else TIERS, n))
     segs, clips, chapters, t = [], [], [], 0.0
 
     def say(text, at):
@@ -248,10 +259,12 @@ def ts(sec):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out"); ap.add_argument("--seed", type=int, default=None)
-    ap.add_argument("--rounds", type=int, default=5); ap.add_argument("--per-round", type=int, default=10)
+    ap.add_argument("--rounds", type=int, default=None); ap.add_argument("--per-round", type=int, default=None)
+    ap.add_argument("--len", dest="length", default="auto", choices=["auto", "std", "long"],
+                    help="lq_len arm; auto = EN alternates std/long by episode (explicit --rounds etc. win)")
     ap.add_argument("--lang", "--channel", dest="lang", default="en", choices=["en", "es", "quiz_es"],
                     help="en (default) or es / quiz_es: Spanish quiz from data/questions_es.json")
-    ap.add_argument("--min-sec", type=float, default=510); ap.add_argument("--max-sec", type=float, default=720)
+    ap.add_argument("--min-sec", type=float, default=None); ap.add_argument("--max-sec", type=float, default=None)
     a = ap.parse_args()
     import learn
     from make_video import tts_factory
@@ -261,6 +274,11 @@ def main():
     made_p = learn.sp("made", "quiz_native_es" if es else "quiz_native")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
+    custom = any(v is not None for v in (a.rounds, a.per_round, a.min_sec, a.max_sec))
+    length = a.length if a.length != "auto" else ("long" if lang == "en" and not custom and ep % 2 == 0 else "std")
+    for key, v in LENGTHS[length].items():  # explicit flags (test renders) override the arm's numbers
+        if getattr(a, key) is None: setattr(a, key, v)
+    print(f"lq_len: {length}")
     k = a.per_round
     plan = [("easy", round(k * 0.4)), ("medium", round(k * 0.4)), ("hard", k - 2 * round(k * 0.4))]
     if es:  # local verified bank; pick_file skips questions the quiz_es Shorts / earlier long-forms already used
@@ -269,10 +287,18 @@ def main():
         pick_extra = lambda nm: Q.pick_file("es", nm, 1, rng, [("hard", 1)])
     else:
         ids = {v: k_ for k_, v in Q.CATEGORIES.items()}
-        names = ["General Knowledge"] + rng.sample(ROUND_POOL, a.rounds - 1)
-        rounds = [(nm, Q.pick(ids[nm], k, rng, plan)) for nm in names]
+        names = ["General Knowledge"] + rng.sample(ROUND_POOL, min(a.rounds - 1, len(ROUND_POOL)))
+        try:
+            rounds = [(nm, Q.pick(ids[nm], k, rng, plan)) for nm in names]
+        except RuntimeError as e:  # fail soft: the long arm needs more fresh questions; never lose the week's upload
+            if length != "long": raise
+            print("lq_len long -> std:", e); length = "std"
+            for key, v in LENGTHS["std"].items(): setattr(a, key, v)
+            k = a.per_round; plan = [("easy", 4), ("medium", 4), ("hard", 2)]
+            names = names[:a.rounds]
+            rounds = [(nm, Q.pick(ids[nm], k, rng, plan)) for nm in names]
         pick_extra = lambda nm: Q.pick(ids[nm], 1, rng, [("hard", 1)])
-    hook, voice, theme = rng.choice(es["hooks"] if es else HOOKS), rng.choice(es["voices"] if es else VOICES), rng.randrange(len(THEMES))
+    hook, voice, theme = rng.choice(es["hooks"] if es else [h.replace("40+", "80+") if length == "long" else h for h in HOOKS]), rng.choice(es["voices"] if es else VOICES), rng.randrange(len(THEMES))
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4, jpg = out / f"longquiz-{stamp}.mp4", out / f"longquiz-{stamp}.jpg"
@@ -280,7 +306,7 @@ def main():
     def tts(text, v):  # cached: the length plan and the render speak each line once
         if (text, v) not in memo: memo[(text, v)] = raw(text, v)
         return memo[(text, v)]
-    for _ in range(12):  # fit 8:30-12:00: mid-rolls need 8:00+, longer hurts retention
+    for _ in range(40 if length == "long" else 12):  # fit 8:30-12:00: mid-rolls need 8:00+, longer hurts retention
         est, _c = build(rounds, hook, voice, mp4, tts, seed, theme, timing_only=True, es=es)
         print(f"plan: {sum(len(q) for _, q in rounds)} questions = {est:.0f} s")
         if est > a.max_sec:
@@ -289,7 +315,8 @@ def main():
             nm, qq = min(rounds, key=lambda r: len(r[1])); qq += pick_extra(nm)
         else: break
     else:
-        raise SystemExit(f"could not fit {a.min_sec}-{a.max_sec} s (last plan {est:.0f} s)")
+        if not (length == "long" and est >= 510):  # a long plan that misses its window still has mid-rolls: keep it
+            raise SystemExit(f"could not fit {a.min_sec}-{a.max_sec} s (last plan {est:.0f} s)")
     n = sum(len(q) for _, q in rounds)
     dur, chapters = build(rounds, hook, voice, mp4, tts, seed, theme, es=es)
     thumb_style = thumbs.pick_style(rng, "quiz")  # arm: CTR decides the style over time
@@ -307,7 +334,7 @@ def main():
             + "\n\nNew quiz every week. Subscribe so you don't miss it.\n\n"
             "#quiz #trivia #generalknowledge #triviaquiz #brainteaser\n\n"
             "Questions from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.")
-    arms = {"hook": hook, "voice": voice, "theme": str(theme), "format": "longform_native", "thumb_style": thumb_style}
+    arms = {"hook": hook, "voice": voice, "theme": str(theme), "format": "longform_native", "thumb_style": thumb_style, "lq_len": length}
     tags = (["quiz de cultura general", "preguntas de cultura general", f"{n} preguntas", "quiz", "trivia",
              "preguntas y respuestas", "test de cultura general", "quiz con respuestas"] + [f"quiz de {nm.lower()}" for nm in names[1:]]) if es else None
     alt = "" if es else f"How Many of These {n} Questions Can You Answer? | General Knowledge Quiz #{ep}"[:100]
