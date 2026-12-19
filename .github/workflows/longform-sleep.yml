@@ -1,7 +1,7 @@
 name: longform-sleep
 # Monthly 60-90 min "facts to fall asleep to" compilation on the Facts channel (src/longform_sleep.py; exits 0 until done + parked scripts fill 60 min).
 on:
-  schedule: [{cron: "23 15 2 * *"}]
+  schedule: [{cron: "23 15 * * 5"}]   # weekly Fri: 6 written ~64-min episodes queued, then the Shorts mix
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
