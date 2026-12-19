@@ -103,5 +103,27 @@
   },
   "script": "182",
   "created": "2026-12-19T06:05:59.762500+00:00"
+ },
+ {
+  "ep": 7,
+  "title": "What Is the Tiny Pocket on Your Jeans For? #everydayobjectsfacts #shorts",
+  "arms": {
+   "voice": "am_michael",
+   "style": "0",
+   "topic": "everyday objects and technology",
+   "title_bar": "hook_card",
+   "labels": "on",
+   "cap_size": "big"
+  },
+  "fp": {
+   "title_pattern": "what is the|L2",
+   "hook_layout": "2",
+   "caption_look": "2+labels",
+   "voice": "am_michael",
+   "theme_format": "0",
+   "first_clip": "jeans small pocket"
+  },
+  "script": "183",
+  "created": "2026-12-19T19:40:06.639160+00:00"
  }
 ]

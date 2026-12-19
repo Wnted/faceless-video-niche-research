@@ -101,5 +101,28 @@
   },
   "script": "182",
   "title": "How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts"
+ },
+ {
+  "id": "dekamDzoWmk",
+  "published": "2026-12-19T19:40:09.173247+00:00",
+  "arms": {
+   "voice": "am_michael",
+   "style": "0",
+   "topic": "everyday objects and technology",
+   "title_bar": "hook_card",
+   "labels": "on",
+   "cap_size": "big",
+   "slot": "18-23"
+  },
+  "fp": {
+   "title_pattern": "what is the|L2",
+   "hook_layout": "2",
+   "caption_look": "2+labels",
+   "voice": "am_michael",
+   "theme_format": "0",
+   "first_clip": "jeans small pocket"
+  },
+  "script": "183",
+  "title": "What Is the Tiny Pocket on Your Jeans For? #everydayobjectsfacts #shorts"
  }
 ]
