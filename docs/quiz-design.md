@@ -4,6 +4,14 @@ One design for every quiz format. Built from 4 research passes: top quiz Shorts 
 Evidence is mostly vendor blogs plus a few large datasets; nothing is a controlled quiz-Shorts study. Lines marked **(guess)** are judgment calls: A/B test them, don't treat them as fact.
 KPI for every change: YouTube Studio "Viewed vs swiped away" (target 70%+ viewed) and average % viewed, compared against our own channel baseline (~575 views/Short today).
 
+## 0. Evidence from real top quiz Shorts (2026-12-19, research/quiz-study/, OVERRIDES blog-based parts below)
+24 top English quiz Shorts of the last 30 days (8 searches, by views and by views/subscriber, tools/quiz_study.py pick):
+- Breakouts on tiny channels are 60-90 s, not 20-35 s: "Only True 2000s Kids Can Pass This Nostalgia Quiz" 5.6M on 6.2k subs (75 s), "Only 1% Can Pass This USA Quiz" 950k on 1.4k (74 s), Bible quiz 2.2M on 5.4k (78 s), "Real or Fake? famous flags" 1.9M on 8.4k (70 s), "Name these 10 countries by their flag" 681k on 4.8k (67 s), "Opposite of these 10 words" 562k on 3.9k (70 s). ~7 s per question, 10 questions.
+- Themed promise titles ("Only true 2000s kids / Only 1% can pass this <topic> quiz"), not generic "trivia".
+- Look (thumbnail grid): (1) the WHOLE quiz on one screen, numbered 1-10, answers fill in one by one (progress keeps people to 10); (2) physical/tactile: paper worksheet with a hand + pen circling answers, foam pointer hand, matching columns with images. None look like a Kahoot-style app UI with one slide per question.
+- Consequence: main format = "worksheet": 10 numbered questions visible at once (or 5 per page, 2 pages), current one highlighted, pen/pointer moves to it, ~5 s think + tick, answer written/circled in, running score; themed packs; 60-90 s. Keep the slide-per-question redesign as the A/B challenger.
+- Pending: research/quiz-study/<id>.jpg contact sheets + cuts/s, LUFS, words/s, transcripts from Jacob's PC (local task 009) for pacing, voice and music.
+
 ## 1. What is wrong now (audit, ranked by retention impact)
 1. **No motion or sound in the first second.** Frame 0 is a finished static slide and 0-0.35 s is digital silence (Kokoro leading silence + AAC priming). Flags shows a title card until ~4.5 s (`flags.build`, `segs.append((0, d+0.3, "intro", None))`).
 2. **Slideshow, not video.** Frames at 0/0.5/1/2/3 s are pixel-identical in trivia, emoji, thisorthat, genius and fakeflag. Only motion: a 0.25 s wipe between questions (`render.build`, only `i > 1`) and a thin timer bar. `gradient()` runs once in `Scene.__init__`.

@@ -9,6 +9,10 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 ## URGENT 2026-12-19 (do first)
 - [x] 2026-12-19 (state/videos_facts_long.json + longform_facts.json (17 scripts, ep 1) + funnel.json facts rebuilt from run log; voice/thumb_style not logged so left out; scripts/merge_state.py 3-way JSON merge in push_state.sh, replayed the add/add case locally) **Facts long-form state lost + funnel.json race:** run 50502770629 uploaded facts long-form https://youtu.be/TazmYvCIlg4 but "Save state" failed: quiz long-form (50502767759) finished at the same time and both created state/funnel.json (add/add conflict), push_state.sh gave up after 8 tries. Fix: (1) add the missing record by hand to state/videos_facts_long.json (id TazmYvCIlg4, title from the run log, arms from the log if printed) and the facts entry in state/funnel.json so catchup does not re-upload and learn.py scores it; (2) make push_state.sh / funnel.py merge JSON on conflict (re-read remote file, re-apply this run's key, retry) instead of failing, with a test.
 
+## Quiz: be the best (Jacob 2026-12-19, TOP)
+- [ ] **Worksheet quiz format (main):** per docs/quiz-design.md section 0: 10 numbered questions on one screen (paper look, pointer/pen moves, answers fill in, running score), themed packs with "Only X% / only true Y can pass" titles, 60-90 s. Build on branch quiz-redesign's anim/sfx/master. A/B vs slide format via learn arms. Fake-viewer panel once, then smoke test, merge.
+- [ ] **Quiz study pacing/voice/music:** when local task 009 has pushed research/quiz-study/*.jpg + numbers, one reader adds pacing, voice and music findings to section 0.
+
 ## Render speed 2026-12-19 (Jacob: renders take too long)
 - [ ] **Faster sleep/long-form renders:** a 60-min sleep episode takes 2 h+ on the runner. In facts.build for landscape sleep parts: zoompan at 1x instead of upscaling to 2x first (the 4K zoompan is most of the cost), libx264 -preset veryfast instead of medium, longer cuts (one clip per 8-10 s line instead of 2-3). Target: under 1x realtime. Measure with a test=true run before/after. Costs no Claude tokens at runtime, only GitHub minutes.
 
