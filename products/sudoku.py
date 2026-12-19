@@ -274,6 +274,6 @@ if __name__ == "__main__":
     clues = {name: round(sum(sum(1 for v in g if v) for nm, g, _ in ps if nm == name) / cnt, 1) for name, cnt, _ in SECTIONS}
     info = {"title": TITLE, "subtitle": SUB.format(n=len(ps)), "author": AUTHOR, "puzzles": len(ps), "pages": pages,
             "avg_clues": clues, "sections": starts, "trim": "8.5x11", "paper": "white", "cover_px": [w, h],
-            "price_usd": 8.99}
+            "price_usd": 9.99}
     (D / "info.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
     print(info)
