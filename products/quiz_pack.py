@@ -1,6 +1,6 @@
 """Payhip/Gumroad product: printable quiz night pack (US Letter PDF) from src/quiz_bank.py.
 
-Run: python products/quiz_pack.py  ->  products/out/quiz-pack/quiz-night.pdf (+ quiz-night-kids.pdf), info.json
+Run: python products/quiz_pack.py  ->  products/out/quiz-pack/quiz-night.pdf (+ kids, movies-tv, sports), info.json
 Two variants for a Payhip price test: adult pack ($4.99, all bank rounds) and "Kids & Family" (8 rounds, $3.99:
 4 rounds only in this pack from kids_bank.py + 4 easy rounds from the bank).
 Rounds of 10, one page per round, a blank answer sheet, answer key with short explanations at the back.
@@ -10,6 +10,7 @@ from fpdf import FPDF
 from common import OUT, FONTS
 import quiz_bank as B
 from kids_bank import KIDS_ROUNDS
+from theme_bank import MOVIE_ROUNDS, SPORTS_ROUNDS
 
 TITLE = "Big Brain Quiz Night"
 D = OUT / "quiz-pack"
@@ -101,5 +102,12 @@ if __name__ == "__main__":
         info = {**info, "variants": [dict(info), kids]}
     except Exception as e:
         print("kids pack skipped:", e)
+    for rs, t, f, blurb in [  # quiz pack #2: themed packs, original questions (theme_bank.py)
+            (MOVIE_ROUNDS, "Movie & TV Quiz Night", "quiz-night-movies-tv.pdf", "Films, shows, quotes and cartoons."),
+            (SPORTS_ROUNDS, "Sports Quiz Night", "quiz-night-sports.pdf", "Football, Olympics, legends and rules.")]:
+        try:
+            info.setdefault("variants", [dict(info)]).append(build(list(rs), t, f, 4.99, blurb))
+        except Exception as e:
+            print(t, "skipped:", e)
     (D / "info.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
     print(info)
