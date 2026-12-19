@@ -116,6 +116,9 @@ def channel_section(ch, vids, stats, hist, today, watch=None):
     if watch:
         mins = sum(r.get("minutes", 0) for r in rows)
         L.append(f"- Watch time: {mins / 60:,.1f} h across these videos (YouTube Analytics, ~2 days behind)")
+        if any("subs" in r for r in rows):
+            sv = [r for r in rows if "subs" in r]; sub = sum(r["subs"] for r in sv)
+            L.append(f"- Subscribers gained from these videos: {sub:,} ({sub * 1000 / max(1, sum(r['views'] for r in sv)):.1f} per 1k views)")
     L.append("")
     if not rows: return L
     rows.sort(key=lambda r: r["views"], reverse=True)
@@ -132,18 +135,20 @@ def channel_section(ch, vids, stats, hist, today, watch=None):
     acc = {}
     for r in ripe:
         for dim, opt in r.get("arms", {}).items():
-            acc.setdefault(dim, {}).setdefault(str(opt), []).append((r["views"], r.get("minutes")))
+            acc.setdefault(dim, {}).setdefault(str(opt), []).append((r["views"], r.get("minutes"), r.get("subs")))
         if r.get("script") and not ch.startswith("quiz"):  # writer pattern (fix_chain 45-90 s vs 35 s hidden_story ...)
-            acc.setdefault("pattern", {}).setdefault(script_pattern(ch, r["script"]), []).append((r["views"], r.get("minutes")))
+            acc.setdefault("pattern", {}).setdefault(script_pattern(ch, r["script"]), []).append((r["views"], r.get("minutes"), r.get("subs")))
     L.append(f"**Per arm (avg views, videos older than 48 h: {len(ripe)})**")
     L.append("")
     if not acc: return L + ["_No video older than 48 h yet._", ""]
-    L += ["| Dimension | Option | Videos | Avg views | Avg watch min |", "|---|---|---:|---:|---:|"]
+    L += ["| Dimension | Option | Videos | Avg views | Avg watch min | Subs per 1k views |", "|---|---|---:|---:|---:|---:|"]
     for dim in sorted(acc):
-        for opt, vs in sorted(acc[dim].items(), key=lambda kv: -sum(v for v, _ in kv[1]) / len(kv[1])):
-            m = [x for _, x in vs if x is not None]
-            L.append(f"| {dim} | {opt.replace('|', '/')[:50]} | {len(vs)} | {sum(v for v, _ in vs) / len(vs):,.0f} | "
-                     f"{f'{sum(m) / len(m):,.0f}' if m else '-'} |")
+        for opt, vs in sorted(acc[dim].items(), key=lambda kv: -sum(v[0] for v in kv[1]) / len(kv[1])):
+            m = [x for _, x, _ in vs if x is not None]
+            sv = [(v, s) for v, _, s in vs if s is not None]
+            spk = f"{sum(s for _, s in sv) * 1000 / max(1, sum(v for v, _ in sv)):.1f}" if sv else "-"
+            L.append(f"| {dim} | {opt.replace('|', '/')[:50]} | {len(vs)} | {sum(v[0] for v in vs) / len(vs):,.0f} | "
+                     f"{f'{sum(m) / len(m):,.0f}' if m else '-'} | {spk} |")
     L.append("")
     if ch == "quiz_long":
         try: L += watchtime.format_verdict(rows)
@@ -444,7 +449,7 @@ def main():
         stats_by[ch] = snap[ch]
         titles_by[ch] = {i: x.get("title") for i, x in stats.items()}
         watch = {}
-        if ch.endswith("_long") and token:  # watch time is the long-form goal; fails soft to {} without the scope
+        if token:  # watch time (long-form goal) + subs gained per video (Shorts too); fails soft to {} without the scope
             watch = watchtime.per_video([v["id"] for v in vids], token)
             if watch: snap["_watch_" + ch] = {i: round(w["minutes"], 1) for i, w in watch.items()}  # learn.py reward
         watch_by[ch] = watch
