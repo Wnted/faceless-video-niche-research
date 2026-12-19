@@ -9,7 +9,7 @@ on:
     inputs:
       task: {description: "Optional: a specific task instead of the next backlog item", required: false}
       paced: {description: "'true' = behave like the hourly cron (catchup.yml uses it when GitHub drops the cron)", required: false, default: 'false'}
-concurrency: {group: claude-pacer, cancel-in-progress: false}
+concurrency: {group: "${{ inputs.task && format('claude-pacer-{0}', github.run_id) || 'claude-pacer' }}", cancel-in-progress: false}   # a run with a named task runs in parallel; tools/claim.py stops double work
 permissions: {contents: write, pull-requests: write, actions: write, issues: write, id-token: write}
 jobs:
   work:
