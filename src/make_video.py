@@ -10,16 +10,18 @@ import learn
 import guard
 
 ROOT = Path(__file__).resolve().parent.parent
-VOICES = ["am_michael", "af_heart", "am_adam", "af_bella", "bm_george", "af_nicole", "am_eric"]
+VOICES = ["af_bella", "af_heart"]  # house voice + challenger (docs/quiz-design.md 2.10); "none" is the third voice arm
 # {n} = number of questions, {k} = position of the hardest question. Filled per video so the hook
 # never promises something the video doesn't have (no made-up stats, no "question 6" in a 5-question quiz).
 HOOKS = ["Can you get {n} out of {n}?", "Can you beat this quiz?", "Question {k} is the hard one",
          "Are you smarter than average?", "Prove you're a genius", "Bet you miss question {k}",
          "Only geniuses get all {n}", "How smart are you really?"]
-FLAG_HOOKS = ["Can you find the wrong flag?", "Can you find all 6?", "Find the fake flag!",
-              "Your eyes will hate round 6.", "Spot the odd flag out!"]
-COUNTS = ["5", "5", "6"]  # learnable arm, listed twice to bias toward 5 (~40 s, better retention than 8)
-PLANS = {5: [("easy", 2), ("medium", 2), ("hard", 1)], 6: [("easy", 2), ("medium", 2), ("hard", 2)]}
+FLAG_HOOKS = ["Can you find the wrong flag?", "Can you find all {n}?", "Find the odd flag!",
+              "Your eyes will hate round {n}.", "Spot the odd flag out!"]
+COUNTS = ["4", "6"]  # count arm (learn.QUIZ_ARMS): 4 vs 6 rounds tests the 11-30 s length data
+COUNT_FORMATS = ("trivia", "emoji")  # short rounds; the others keep their spec round count (quiz_formats.ROUNDS, flags 4)
+PLANS = {4: [("easy", 1), ("medium", 2), ("hard", 1)], 5: [("easy", 2), ("medium", 2), ("hard", 1)],
+         6: [("easy", 2), ("medium", 2), ("hard", 2)]}
 EMOJI = ["🧠", "🤔", "🔥", "🎯", "✅"]
 TAGS = {"General Knowledge": "generalknowledge", "Science": "science", "Geography": "geography",
         "History": "history", "Animals": "animals", "Movies": "movies", "Music": "music",
@@ -53,7 +55,7 @@ def fit_title(base, tags, limit=100):
     return out
 
 
-def tts_factory(speed=1.15):
+def tts_factory(speed=1.15):  # v2.1: ~172 wpm (1.08 measured 162 wpm); spec range 150-180
     from kokoro_onnx import Kokoro
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
     def tts(text, voice):
@@ -63,7 +65,7 @@ def tts_factory(speed=1.15):
         else:
             s, sr = k.create(text, voice=voice, speed=speed, lang={"b": "en-gb", "e": "es", "p": "pt-br", "f": "fr-fr", "h": "hi"}.get(voice[0], "en-us"))
         s = np.asarray(s, np.float32)
-        loud = np.flatnonzero(np.abs(s) > 0.01)  # QA: Kokoro adds ~0.4 s of leading silence; trim to 30 ms
+        loud = np.flatnonzero(np.abs(s) > 0.01)  # -40 dBFS: Kokoro adds ~0.4 s of leading silence; trim to 30 ms
         if loud.size: s = s[max(0, loud[0] - int(0.03 * sr)): loud[-1] + int(0.03 * sr)]
         return s * 0.95
     return tts
@@ -85,7 +87,7 @@ def quiz_question(qs):
     """Quiz comment-question ending: the two hardest questions' answers as A / B pills ("Question k" if an answer is long)."""
     order = sorted(range(len(qs)), key=lambda i: (["easy", "medium", "hard"].index(qs[i].get("difficulty", "easy")), i))[-2:]
     a, b = sorted(order)
-    pill = lambda i: str(qs[i]["answer"]) if 0 < len(str(qs[i]["answer"])) <= 18 else f"Question {i + 1}"
+    pill = lambda i: f"Question {i + 1}"  # panel: answer words ("CELS / MACK") on the end card made no sense
     if pill(a).lower() == pill(b).lower(): return None
     return {"text": "Which one got you?", "a": pill(a), "b": pill(b)}
 
@@ -99,13 +101,14 @@ def unused_hooks(hooks, arms, recent):
 
 
 def quiz_guard(arms, fmt, hooks, seed, recent=()):
+    """Only the title hook is re-rolled: voice / count / music / hook_style are A/B arms and must stay unbiased."""
     hooks = unused_hooks(hooks, arms, recent)
     def fp_of(p):
-        tb = arms.get("title_bar", "hook_card"); hl = p["hook"] if tb == "hook_card" else f"{p['hook']}|{tb}"
+        hl = f"{p['hook']}|{arms.get('hook_style', 'challenge')}"
         if arms.get("ending") == "comment_q": hl = f"{hl}|cq"
         return guard.fingerprint(f"{arms.get('category', fmt)} {p['hook']}", hook_layout=hl, caption_look=fmt,
-                                 voice=p["voice"], theme_format=p["theme"])
-    arms, _, fp = guarded("quiz", arms, fp_of, {"hook": hooks, "voice": VOICES, "theme": [str(i) for i in range(len(render.THEMES))]}, seed)
+                                 voice=arms.get("voice", ""), theme_format=render.FORMAT_THEME.get(fmt, fmt))
+    arms, _, fp = guarded("quiz", arms, fp_of, {"hook": hooks}, seed)
     return fp
 
 
@@ -117,6 +120,8 @@ def main():
     ap.add_argument("--channel", default="quiz")
     ap.add_argument("--ending", choices=["loop", "comment_q"], default=None, help="facts + quiz trivia: force the ending arm (smoke test)")
     ap.add_argument("--cap-size", choices=["big", "small"], default=None, help="facts: force the cap_size arm (smoke test)")
+    ap.add_argument("--arm", action="append", default=[], metavar="DIM=VALUE",
+                    help="quiz: force an A/B arm, e.g. --arm voice=af_bella --arm count=4 (smoke tests / reviews)")
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
@@ -134,19 +139,41 @@ def main():
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4 = out / f"quiz-{stamp}.mp4"
-    common = {"voice": VOICES, "theme": [str(i) for i in range(len(render.THEMES))]}
     recent = [m.get("arms", {}) for m in made[-15:]]
+    forced = dict(x.split("=", 1) for x in a.arm)
+    def ab_arms(arms, counted=True):
+        """The four quiz A/B arms (learn.QUIZ_ARMS, docs/quiz-design.md section 4), --arm overrides last."""
+        arms.update(learn.quiz_arms(rng))
+        if not counted: arms.pop("count", None)
+        arms.update({k: v for k, v in forced.items() if k in learn.QUIZ_ARMS and (counted or k != "count")})
+        return arms
     def fresh(spec, keys):
         """Same title twice in a row got 0 views (2026-12-17): re-pick hook/category combos used in the last 15 uploads."""
         for _ in range(12):
             arms = learn.choose(spec, rng)
             if not any(all(r.get(k) == arms.get(k) for k in keys) for r in recent): return arms
         return arms
+    if fmt == "worksheet":  # docs/quiz-design.md section 0: 10 questions on one paper worksheet, themed pack, 60-90 s
+        try:
+            import worksheet as WS
+            pack = WS.choose_pack(rng, recent)
+            arms = ab_arms({"category": pack["name"]}, False)
+            arms["hook"] = rng.choice(pack["titles"])
+            fp = quiz_guard(arms, fmt, pack["titles"], seed, recent)
+            qs = WS.pick_questions(pack, rng)
+            dur = WS.build(arms["hook"], qs, arms["voice"], mp4, tts_factory(), seed, music=arms["music"],
+                           hook_style=arms["hook_style"])
+            title, desc, cap, tags = WS.meta(pack, arms["hook"], qs)
+            extra = {"questions": [q["q"] for q in qs], "answers": [q["a"] for q in qs]}
+        except Exception as e:  # a new format must never block the upload
+            if a.format == "worksheet": raise  # smoke test: show the real error
+            print("worksheet failed, making a trivia quiz instead:", repr(e)); fmt = "trivia"
     if fmt in QF.FORMATS:
-        arms = fresh({"hook": QF.HOOKS[fmt], **common}, ["hook"])
+        arms = ab_arms(fresh({"hook": QF.HOOKS[fmt]}, ["hook"]), fmt in COUNT_FORMATS)
         fp = quiz_guard(arms, fmt, QF.HOOKS[fmt], seed, recent)
         try:
-            dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, int(arms["theme"]), rng)
+            dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, 0, rng,
+                                          n=arms.get("count"), music=arms["music"], hook_style=arms["hook_style"])
             title, desc, cap, tags = format_meta(fmt, hook, name, qs, rng)
             extra = {"questions": [q["q"] for q in qs]}
             if fmt == "genius": arms["category"] = name
@@ -156,35 +183,36 @@ def main():
             fmt = "trivia"
     if fmt == "flags":
         import flags
-        arms = fresh({"hook": FLAG_HOOKS, **common}, ["hook"])
+        arms = ab_arms(fresh({"hook": FLAG_HOOKS}, ["hook"]), False)
         fp = quiz_guard(arms, fmt, FLAG_HOOKS, seed, recent)
-        hook, voice, theme = arms["hook"], arms["voice"], int(arms["theme"])
-        dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, theme)
+        n = 4; hook, voice = arms["hook"].format(n=n), arms["voice"]
+        dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, n=n, music=arms["music"], hook_style=arms["hook_style"])
         title = f"{hook} Find the odd flag 🚩"[:100]
         desc = ("Find the odd flag out in every round. Each round gets harder. Comment your score!\n\n"
                 "#flags #geography #shorts")
         cap = f"{hook} How many did you find? 👇 #flags #geography #fyp"
         tags = ["flags", "flag quiz", "geography", "spot the difference", "puzzle", "brain teaser", "shorts"]
         extra = {"rounds": [f"{r['name']} ({r['kind']})" for r in rounds]}
-    elif fmt not in QF.FORMATS:  # trivia (also the fallback when listfill fails)
+    elif fmt not in QF.FORMATS and fmt != "worksheet":  # trivia (also the fallback when listfill fails)
         names = {v: k for k, v in Q.CATEGORIES.items()}
-        arms = fresh({"category": list(names), "hook": HOOKS, "count": COUNTS, "title_bar": render.TITLE_BARS,
-                      "ending": ["loop", "comment_q"], **common}, ["category", "hook"])
+        arms = ab_arms(fresh({"category": list(names), "hook": HOOKS, "ending": ["loop", "comment_q"]}, ["category", "hook"]))
         if a.ending: arms["ending"] = a.ending
         name = Q.CATEGORIES[a.category] if a.category else arms["category"]
         arms["category"] = name
         fp = quiz_guard(arms, fmt, HOOKS, seed, recent)
         n = int(arms["count"])
-        qs = Q.pick(names[name], n, rng, PLANS[n])
+        import quiz_formats as QF2
+        qs = QF2.medium_first(Q.pick(names[name], n, rng, PLANS[n]))  # open medium, hardest last
         k = max(i for i, q in enumerate(qs, 1) if q["difficulty"] == max((x["difficulty"] for x in qs), key=["easy", "medium", "hard"].index))
-        hook, voice, theme = arms["hook"].format(n=n, k=k), arms["voice"], int(arms["theme"])
+        hook, voice = arms["hook"].format(n=n, k=k), arms["voice"]
         cq = quiz_question(qs) if arms.get("ending") == "comment_q" else None
+        kw = dict(fmt="trivia", music=arms["music"], hook_style=arms["hook_style"])
         try:
-            dur = render.build(qs, name, hook, voice, mp4, tts_factory(), seed, theme, title_bar=arms["title_bar"], ending=cq)
+            dur = render.build(qs, name, hook, voice, mp4, tts_factory(), seed, ending=cq, **kw)
         except Exception as e:  # fail soft: comment-question ending broke -> today's loop ending
             if not cq: raise
             print("quiz ending comment_q failed, using loop:", str(e)[:160]); arms["ending"] = "loop"
-            dur = render.build(qs, name, hook, voice, mp4, tts_factory(), seed, theme, title_bar=arms["title_bar"])
+            dur = render.build(qs, name, hook, voice, mp4, tts_factory(), seed, **kw)
         if arms.get("ending") == "comment_q" and not cq: arms["ending"] = "loop"
         tag = TAGS[name]
         title = f"{name} Quiz: {hook} {rng.choice(EMOJI)}"[:100]
@@ -196,7 +224,8 @@ def main():
         extra = {"questions": [q["q"] for q in qs]}
     arms["format"] = fmt
     meta = {"file": mp4.name, "title": title, "description": desc, "category": arms.get("category", "Flags" if fmt in ("flags", "fakeflag") else fmt),
-            "seed": seed, "arms": arms, "fp": fp, "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, **extra}
+            "seed": seed, "arms": arms, "fp": fp, "duration": round(dur, 1), "render_s": render.build.last_render_s,
+            "tiktok_caption": cap, "tags": tags, **extra}
     (out / f"quiz-{stamp}.json").write_text(json.dumps(meta, indent=2))
     made.append({"ep": ep, "title": title, "arms": arms, "fp": fp, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1))
@@ -271,12 +300,12 @@ def make_quiz_lang(a, seed, rng):
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M"); mp4 = out / f"{ch}-{stamp}.mp4"
     arms = learn.choose({"category": list(cats), "hook": cf["hooks"], "count": COUNTS,
-                         "voice": cf["voices"], "theme": [str(i) for i in range(len(render.THEMES))]}, rng, ch)
+                         "voice": cf["voices"]}, rng, ch)
     name, n = arms["category"], int(arms["count"])
     qs = Q.pick_file(cf["lang"], name, n, rng, PLANS[n])
     k = max(i for i, q in enumerate(qs, 1) if q["difficulty"] == max((x["difficulty"] for x in qs), key=["easy", "medium", "hard"].index))
     hook = arms["hook"].format(n=n, k=k)
-    dur = render.build(qs, name, hook, arms["voice"], mp4, tts_factory(1.05), seed, int(arms["theme"]), lang=cf["lang"])
+    dur = render.build(qs, name, hook, arms["voice"], mp4, tts_factory(1.05), seed, lang=cf["lang"], fmt="trivia")
     tag = cats[name][0]
     title = cf["title"].format(c=name.lower(), hook=hook, e=rng.choice(EMOJI))[:100]
     desc = cf["desc"].format(c=name.lower(), n=n, tag=tag)

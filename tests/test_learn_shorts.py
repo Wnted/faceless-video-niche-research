@@ -88,8 +88,9 @@ def test_format_prior_mix(monkeypatch, tmp_path, capsys):
     rng = random.Random(7)
     picks = [learn.choose({"format": learn.QUIZ_FORMATS}, rng, prior={"format": learn.FORMAT_PRIOR})["format"] for _ in range(1000)]
     share = lambda *f: sum(p in f for p in picks) / len(picks)
-    assert share("emoji", "flags") >= 0.70 and 0.10 <= share("trivia") <= 0.20
-    assert "format prior active: emoji 0.40 flags 0.40 trivia 0.15 listfill 0.05" in capsys.readouterr().out
+    # worksheet (docs/quiz-design.md section 0) is A/B-tested against the slide formats at ~44%
+    assert 0.36 <= share("worksheet") <= 0.50 and share("emoji", "flags") >= 0.32 and 0.04 <= share("trivia") <= 0.13
+    assert "format prior active: worksheet 0.44 emoji 0.22 flags 0.22 trivia 0.08 listfill 0.03" in capsys.readouterr().out
     # renormalised over what is available: without emoji, flags carries most of the weight
     picks = [learn.choose({"format": ["trivia", "flags"]}, rng, prior={"format": learn.FORMAT_PRIOR})["format"] for _ in range(500)]
     assert sum(p == "flags" for p in picks) / 500 > 0.6

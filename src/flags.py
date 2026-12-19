@@ -1,10 +1,11 @@
 """'Find the wrong flag' puzzle video: grid of one flag, one tile is subtly different.
-6 rounds, bigger grids + subtler changes each round."""
-import json, random, subprocess
+4 rounds (spec section 3), bigger grids + subtler changes each round; rendered by render.build (layer API)."""
+import json, math, random
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+import anim as A
 import render as R
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,11 +15,11 @@ RECENT = ROOT / "state" / "recent_flags.json"
 LOOKALIKE = [("td", "ro"), ("id", "mc"), ("no", "is"), ("nl", "lu"), ("au", "nz"), ("ie", "ci"),
              ("sn", "ml"), ("co", "ec"), ("si", "sk"), ("it", "mx"), ("gn", "ml"), ("qa", "bh"),
              ("ru", "rs"), ("ve", "ec"), ("id", "pl"), ("ro", "md")]
-GRIDS = [(4, 6), (5, 7), (5, 8), (6, 8), (6, 9), (7, 10)]
+GRIDS = [(4, 5), (4, 5), (5, 6), (5, 6)]  # (cols, rows): v2.1 fewer, bigger tiles (~208 / ~163 px wide, 16 px gaps)
 SAY = {"lookalike": "That one is actually {other}!", "mirror": "It's mirrored!", "vflip": "It's upside down!",
        "swap": "The colors are swapped!", "shade": "One color is slightly off!", "missing": "A detail is missing!"}
 TW, TH = 150, 100  # base tile
-CD = 6.0  # seconds to search
+CD = 3.5  # seconds to search (was 6.0: the long search is where viewers swiped)
 
 
 def load(code, size):
@@ -29,7 +30,17 @@ def _diff(a, b):
     return float(np.abs(np.asarray(a, np.int16) - np.asarray(b, np.int16)).mean() / 255)
 
 
+COLOR_NAMES = {"red": (200, 16, 46), "orange": (255, 130, 0), "yellow": (252, 209, 22), "green": (0, 135, 70),
+               "blue": (0, 56, 168), "light blue": (90, 170, 230), "white": (250, 250, 250), "black": (10, 10, 10)}
+
+
+def color_name(rgb):
+    return min(COLOR_NAMES, key=lambda k: sum((int(a) - b) ** 2 for a, b in zip(rgb, COLOR_NAMES[k])))
+
+
 def alter(code, kind, rng):
+    """Returns (altered image, detail): detail is the lookalike country's name, or for swap / shade / missing a
+    specific one-line reason ("The yellow detail is missing.") so the reveal says WHAT changed (panel)."""
     img = load(code, (TW * 2, TH * 2))
     if kind == "lookalike":
         other = next(b if a == code else a for a, b in LOOKALIKE if code in (a, b))
@@ -43,21 +54,23 @@ def alter(code, kind, rng):
     idx = [i for c, i in counts if c > 0.01 * img.width * img.height]
     p = np.array(pal, np.int16).reshape(-1, 3)
     if kind == "swap" and len(idx) >= 2:
-        a, b = rng.sample(idx[:3], 2); p[[a, b]] = p[[b, a]]
+        a, b = rng.sample(idx[:3], 2); ca, cb = color_name(p[a]), color_name(p[b])
+        detail = f"The {ca} and {cb} are swapped." if ca != cb else "Two colors are swapped."
+        p[[a, b]] = p[[b, a]]
     elif kind == "shade":
-        i = rng.choice(idx[:3]); shift = rng.choice([-1, 1]) * rng.randint(45, 70)
+        i = rng.choice(idx[:3]); detail = f"The {color_name(p[i])} is the wrong shade."; shift = rng.choice([-1, 1]) * rng.randint(45, 70)
         p[i] = np.clip(p[i] + np.array([shift, -shift // 2, shift // 3]), 0, 255)
     elif kind == "missing" and len(idx) >= 3:
-        small = idx[-1]; arr = np.array(q)
+        small = idx[-1]; arr = np.array(q); detail = f"The {color_name(p[small])} detail is missing."
         if (arr == small).mean() > 0.25: return None, None
         arr[arr == small] = idx[0]; q = Image.fromarray(arr, "P"); q.putpalette(pal)
     else:
         return None, None
     q.putpalette([int(x) for x in p.flatten()] + q.getpalette()[24:])
-    return q.convert("RGB"), None
+    return q.convert("RGB"), detail
 
 
-def make_rounds(rng, n=6):
+def make_rounds(rng, n=4):
     recent = json.loads(RECENT.read_text()) if RECENT.exists() else []
     pool = [c for c in NAMES if c not in recent[-40:]] or list(NAMES)
     rounds = []
@@ -74,104 +87,86 @@ def make_rounds(rng, n=6):
         rounds.append({"code": code, "name": NAMES[code], "kind": kind, "odd": odd, "other": other, "diff": d})
     rng.shuffle(rounds)
     rounds = sorted(rounds[:n], key=lambda r: -r["diff"])  # obvious -> subtle
+    if len(rounds) > 2: rounds.insert(0, rounds.pop(1))  # open on the 2nd-most-obvious (not the giveaway), end subtlest
     RECENT.parent.mkdir(exist_ok=True)
     RECENT.write_text(json.dumps((recent + [r["code"] for r in rounds])[-60:]))
     return rounds
 
 
 class FlagScene(R.Scene):
-    def round(self, i, n, r, cols, rows, odd_pos, reveal=False):
-        th = self.t; im = self.bg.copy(); d = ImageDraw.Draw(im)
-        d.rounded_rectangle((80, 230, 470, 320), 45, fill=(255, 255, 255))
-        d.text((275, 275), f"ROUND {i}/{n}", font=R.font("Black", 50), fill=th[4], anchor="mm")
-        d.rounded_rectangle((500, 230, 1000, 320), 45, fill=th[3])
-        d.text((750, 275), "FIND THE ODD ONE", font=R.font("Black", 42), fill=th[4], anchor="mm")
-        d.text((R.W // 2, 400), r["name"].upper(), font=R.font("Black", 70), fill=(255, 255, 255), anchor="mm",
-               stroke_width=5, stroke_fill=(0, 0, 0))
-        gap = 12; tw = min((940 - gap * (cols - 1)) // cols, int((960 - gap * (rows - 1)) / rows * 1.5)); tht = int(tw / 1.5)
-        gw, gh = cols * tw + (cols - 1) * gap, rows * tht + (rows - 1) * gap
-        x0, y0 = (R.W - gw) // 2, 520 + (960 - gh) // 2
-        base, odd = load(r["code"], (tw, tht)), r["odd"].resize((tw, tht), Image.LANCZOS)
-        if reveal:
-            dim = Image.new("RGB", (tw, tht), (0, 0, 0))
-            base = Image.blend(base, dim, 0.65)
-        for k in range(cols * rows):
-            x, y = x0 + (k % cols) * (tw + gap), y0 + (k // cols) * (tht + gap)
-            im.paste(odd if k == odd_pos else base, (x, y))
-            if k == odd_pos and reveal:
-                pad = 14
-                d.rounded_rectangle((x - pad, y - pad, x + tw + pad, y + tht + pad), 18, outline=th[3], width=10)
-        self.timer_y = 455
-        return im
+    """Card 'Find the odd {name} flag' + grid (zone y ~480-1290). Reveal: grid dims, the odd tile zooms out with an
+    accent outline and the reason ('It's mirrored!') pops in as a fact card."""
+    fmt, karaoke, opts_after_audio = "flags", False, False
+    ZONE = (480, 1360)
 
-    def timer(self, base, frac, secs_left):
-        im = base.copy(); d = ImageDraw.Draw(im); y = self.timer_y
-        d.rounded_rectangle((140, y, 940, y + 26), 13, fill=(60, 60, 80))
-        if frac > 0:
-            col = self.t[3] if frac > 0.34 else (239, 68, 68)
-            d.rounded_rectangle((140, y, 140 + max(26, int(800 * frac)), y + 26), 13, fill=col)
-        d.text((R.W // 2, 1540), f"{secs_left}", font=R.font("Black", 90), fill=(255, 255, 255), anchor="mm",
-               stroke_width=5, stroke_fill=(0, 0, 0))
-        return im
+    def make_layers(self, i, n, q):
+        r = q["round"]; cols, rows = r["grid"]
+        L = {"chip": R.pill(f"ROUND {i}/{n}", 44, self.acc), "card": self.card(q["q"], -1, size=76, min_size=44, max_lines=1)}
+        top = R.CARD_Y[0] + L["card"].height - 40 + 28; L["zone"] = (top, self.ZONE[1])
+        gap = 16; zh = self.ZONE[1] - top  # 16 px gutters: with 10 the grid read as one "barcode" of stripes
+        tw = min((880 - gap * (cols - 1)) // cols, int((zh - gap * (rows - 1)) / rows * 1.5)); th = int(tw / 1.5)
+        gw, gh = cols * tw + (cols - 1) * gap, rows * th + (rows - 1) * gap
+        base, odd = load(r["code"], (tw, th)), r["odd"].resize((tw, th), Image.LANCZOS)
+        m = R.rr_mask(tw, th, 8)
+        def grid(dim):
+            im = Image.new("RGBA", (gw + 20, gh + 30), (0, 0, 0, 0))
+            b = Image.blend(base, Image.new("RGB", base.size, (0, 0, 0)), 0.65) if dim else base
+            sh = Image.new("RGBA", (tw, th), (0, 0, 0, 120))
+            for k in range(cols * rows):
+                x, y = 10 + (k % cols) * (tw + gap), 10 + (k // cols) * (th + gap)
+                im.paste(sh, (x, y + 5), m)
+                if k != r["pos"] or not dim: im.paste(odd if k == r["pos"] else b, (x, y), m)
+            return im
+        L["grid"], L["grid_dim"] = grid(False), grid(True)
+        k = r["pos"]; L["odd_off"] = (10 + (k % cols) * (tw + gap) + tw / 2 - L["grid"].width / 2,
+                                      10 + (k // cols) * (th + gap) + th / 2 - L["grid"].height / 2)
+        pad = 12; zo = Image.new("RGBA", (tw + 2 * pad, th + 2 * pad), (0, 0, 0, 0))
+        zo.paste(Image.new("RGB", zo.size, self.acc), (0, 0), R.rr_mask(zo.width, zo.height, 14))
+        zo.paste(odd, (pad, pad), m); L["odd"] = zo; L["odd_glow"] = R.glow(zo, self.acc, 24)
+        def ring():  # red circle drawn around the zoomed odd tile ("found it" moment)
+            ss, rw, rh = 2, int(zo.width * 2.2 * 1.12) + 20, int(zo.height * 2.2 * 1.25) + 20
+            im = Image.new("RGBA", (rw * ss, rh * ss), (0, 0, 0, 0))
+            ImageDraw.Draw(im).ellipse((6 * ss, 6 * ss, (rw - 6) * ss, (rh - 6) * ss), outline=R.RED + (255,), width=12 * ss)
+            return im.resize((rw, rh), Image.LANCZOS)
+        L["ring"] = ring()
+        L["explain"] = R.explain_img(q["why"], self.acc)
+        return L
+
+    def body(self, p, L):
+        card = self.card_sprite(p, L, R.CARD_Y[0] + L["card"].height / 2 - 20)
+        gcy = (L["zone"][0] + L["zone"][1]) / 2
+        if p.kind != "reveal" or p.lt < 0.15:
+            gs = 1.0 if p.kind != "count" else 1.0 + 0.004 * (1 - math.cos(2 * math.pi * p.T / 1.6))
+            return [card, A.Sprite(L["grid"], R.OPT_CX, gcy, gs)]
+        lt = p.lt - 0.15; ox, oy = L["odd_off"]; k = A.ease_out_back(A.prog(lt, 0, 0.3), 1.6)
+        s = A.lerp(1.0, 2.2, k); zw, zh = L["odd"].width * 2.2, L["odd"].height * 2.2
+        x0, y0 = R.OPT_CX + ox, gcy + oy  # zoom towards a spot that keeps the whole zoomed tile on screen
+        x = A.lerp(x0, min(max(x0, 70 + zw / 2), 970 - zw / 2), min(1, k)); y = A.lerp(y0, min(max(y0, L["zone"][0] + zh / 2), self.ZONE[1] - zh / 2), min(1, k))
+        rk = A.ease_out_back(A.prog(lt, 0.2, 0.2), 2.0)
+        out = [card, A.Sprite(L["grid_dim"], R.OPT_CX, gcy), A.Sprite(L["odd_glow"], x, y, s, 0.8), A.Sprite(L["odd"], x, y, s)]
+        if rk > 0: out.append(A.Sprite(L["ring"], x, y, A.lerp(1.5, 1.0, rk), min(1, rk * 2)))
+        return out + R.confetti(lt - 0.2, x, y, seed=p.i * 13)
+
+    def reveal_extra(self, p, L):
+        if p.kind != "reveal": return []
+        k = A.ease_out_back(A.prog(p.lt, 0.4, 0.25))
+        if k <= 0: return []
+        img = L["explain"]
+        return [A.Sprite(img, R.OPT_CX, self.explain_y(img), A.lerp(0.8, 1, k), min(1, k * 2))]
 
 
-def build(hook, voice, out_path, tts, seed, theme=0):
-    rng = random.Random(seed); nrng = np.random.default_rng(seed)
-    rounds = make_rounds(rng)
-    sc = FlagScene(R.THEMES[theme % len(R.THEMES)], nrng); n = len(rounds); sc.n = n; sc.unit = "ROUNDS"
-    segs, clips = [], []
-
-    def say(text, at):
-        a = tts(text, voice); clips.append((at, a)); return len(a) / R.SR
-
-    d = say(f"{hook} {n} rounds, each one harder.", 0.15)
-    segs.append((0, d + 0.3, "intro", None)); t = d + 0.3
+def build(hook, voice, out_path, tts, seed, theme=0, n=4, music="bed", hook_style="challenge"):
+    """Returns (duration, rounds). theme: ignored (fixed Ocean look for flags)."""
+    rng = random.Random(seed)
+    rounds = make_rounds(rng, n)
+    qs = []
     for i, r in enumerate(rounds, 1):
         cols, rows = GRIDS[min(i - 1, len(GRIDS) - 1)]
         r["grid"], r["pos"] = (cols, rows), rng.randrange(cols * rows)
-        clips.append((t, R.whoosh()))
-        ql = say(f"Find the odd {r['name']} flag.", t + 0.2)
-        segs.append((t, ql + 0.3, "q", i)); t += ql + 0.3
-        for s in range(int(CD)):
-            clips.append((t + s, R.tone([1500], 0.06, 60, 0.3)))
-        segs.append((t, CD, "count", i)); t += CD
-        clips.append((t, R.tone([880, 1320, 1760], 0.7, 6, 0.3)))
-        al = say(SAY[r["kind"]].format(other=r["other"]), t + 0.25)
-        rd = max(1.8, al + 0.6); segs.append((t, rd, "reveal", i)); t += rd
-    od = say("How many did you find? Comment your score!", t + 0.2)
-    segs.append((t, od + 0.8, "outro", None)); t += od + 0.8
-    total = t
-
-    audio = R.pad(total + 1, nrng)
-    for at, a in clips:
-        s = int(at * R.SR); e = min(len(audio), s + len(a)); audio[s:e] += a[: e - s]
-    wav = Path(out_path).with_suffix(".wav"); R.write_wav(wav, audio[: int(total * R.SR)] * 0.9)
-
-    cache = {}
-    def base(kind, i):
-        k = (kind, i)
-        if k not in cache:
-            if len(cache) > 4: cache.clear()
-            if kind == "intro": cache[k] = sc.intro(hook, "Flags")
-            elif kind == "outro": cache[k] = sc.outro("flag puzzle")
-            else:
-                r = rounds[i - 1]
-                cache[k] = sc.round(i, n, r, *r["grid"], r["pos"], kind == "reveal")
-        return cache[k]
-
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{R.W}x{R.H}",
-           "-r", str(R.FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-crf", "20",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
-    p = subprocess.Popen(cmd, stdin=subprocess.PIPE); si = 0
-    for fi in range(int(total * R.FPS)):
-        ft = fi / R.FPS
-        while si + 1 < len(segs) and ft >= segs[si + 1][0]: si += 1
-        st, du, kind, i = segs[si]
-        if kind == "count":
-            el = ft - st; img = sc.timer(base("q", i), max(0, 1 - el / CD), int(CD - el) or 1)
-        else:
-            img = base(kind, i or 0)
-        p.stdin.write(img.tobytes())
-    p.stdin.close(); p.wait(); wav.unlink()
-    if p.returncode: raise RuntimeError("ffmpeg failed")
+        line = SAY[r["kind"]].format(other=r["other"]) if r["kind"] in ("lookalike", "mirror", "vflip") or not r["other"] \
+            else r["other"]
+        qs.append({"q": f"Find the odd {r['name']} flag", "say": f"Find the odd {r['name']} flag.", "answer": r["name"],
+                   "options": [], "say_answer": line, "why": line, "round": r, "difficulty": "hard" if i == len(rounds) else "medium"})
+    total = R.build(qs, "Flags", hook, voice, out_path, tts, seed, scene_cls=FlagScene, cd=CD,
+                    closing="How many did you find? Comment your score!", fmt="flags", music=music, hook_style=hook_style)
     return total, rounds

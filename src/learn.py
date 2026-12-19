@@ -25,9 +25,17 @@ CAPTURE_MAX_H = 54  # views_24h is only taken from a first sighting in [24, 54) 
 DUD_VIEWS, DUD_SHARE = 20, 3  # a Short under 20 views at ripeness is a dud; duds count for an option only once 3+ share it
 PRIOR_N = 4  # a dim prior steers picks until every prior option has this many ripe samples
 # quiz "format" prior from real results: every flags/emoji Short (min 785 views) beat every trivia Short (max 492), p ~ 1/252
-FORMAT_PRIOR = {"emoji": 0.40, "flags": 0.40, "trivia": 0.15, "listfill": 0.05}
+FORMAT_PRIOR = {"worksheet": 0.80, "emoji": 0.40, "flags": 0.40, "trivia": 0.15, "listfill": 0.05}  # worksheet ~44%: A/B vs the slide formats (quiz-design.md 0)
 # quiz channel "format" arm: untested formats get 2 tries each first, then Thompson sampling + EXPLORE
-QUIZ_FORMATS = ["trivia", "flags", "emoji", "thisorthat", "genius", "fakeflag", "listfill"]
+QUIZ_FORMATS = ["trivia", "flags", "emoji", "thisorthat", "genius", "fakeflag", "listfill", "worksheet"]
+# quiz A/B arms (docs/quiz-design.md section 4), replacing the old voice x7 / theme x6 / title_bar x3 arms.
+# Old weights for removed options stay in weights.json and are simply never offered again.
+QUIZ_ARMS = {"voice": ["af_bella", "af_heart", "none"],           # house voice vs challenger vs no voice
+             "count": ["4", "6"],                                 # rounds per Short
+             "music": ["bed", "none"],                            # synthesised bed vs SFX only
+             "hook_style": ["question_first", "challenge"]}       # Q1 is the hook vs spoken "Can you get all 5?"
+QUIZ_DEFAULTS = {"voice": "af_bella", "count": "4", "music": "bed", "hook_style": "challenge"}
+GATES = {"music": (("voice", "count"), 20)}  # music waits until every voice + count option has ~20 ripe uploads
 
 
 def min_age_h(channel):
@@ -59,15 +67,37 @@ def _prior_pick(dim, opts, prior, stats, rng):
     return list(pw)[-1]
 
 
+def gate_open(dim, w):
+    """GATES: an arm only starts once the arms it waits for have `need` ripe samples per option."""
+    if dim not in GATES: return True
+    deps, need = GATES[dim]
+    try: return all(w.get(d, {}).get(o, [0])[0] >= need for d in deps for o in QUIZ_ARMS[d])
+    except Exception: return False
+
+
+def quiz_arms(rng=random, channel="quiz"):
+    """Pick the quiz A/B arms; gated arms get their default until their gate opens. Never raises."""
+    try: w = json.loads(sp("weights", channel).read_text()) if sp("weights", channel).exists() else {}
+    except Exception: w = {}
+    open_ = {d: o for d, o in QUIZ_ARMS.items() if gate_open(d, w)}
+    try: pick = choose(open_, rng, channel)
+    except Exception as e:
+        print("quiz arms fell back to defaults:", str(e)[:100]); pick = {}
+    return {d: pick.get(d, QUIZ_DEFAULTS[d]) for d in QUIZ_ARMS}
+
+
 def choose(options: dict, rng=random, channel="quiz", prior=None) -> dict:
     """Pick one option per dimension. Untested options are tried first, then Thompson sampling.
     prior = {dim: {option: weight}}: for that dim, pick by weight (renormalised over the available options, EXPLORE
     stays uniform) until every available prior option has PRIOR_N ripe samples, then the normal code takes over."""
     W = sp("weights", channel)
-    w = json.loads(W.read_text()) if W.exists() else {}
+    try: w = json.loads(W.read_text()) if W.exists() else {}
+    except Exception as e: print("weights unreadable, picking at random:", str(e)[:100]); w = {}
     pick = {}
     for dim, opts in options.items():
         stats = w.get(dim, {})
+        if not isinstance(stats, dict): stats = {}
+        stats = {o: v for o, v in stats.items() if isinstance(v, (list, tuple)) and len(v) >= 3}  # fail soft on junk
         if prior and dim in prior:
             try:
                 o = _prior_pick(dim, opts, prior[dim], stats, rng)
@@ -78,10 +108,11 @@ def choose(options: dict, rng=random, channel="quiz", prior=None) -> dict:
         untested = [o for o in opts if stats.get(o, [0])[0] < 2]
         if untested or rng.random() < EXPLORE:
             pick[dim] = rng.choice(untested or opts); continue
-        prior = sum(s[1] for s in stats.values()) / len(stats)
+        known = [stats[o] for o in opts if o in stats]  # only options still on offer (old arms are ignored)
+        base = sum(s[1] for s in known) / len(known)  # was `prior`, which clobbered the prior= argument for later dims
         def draw(o):
-            n, mean, var = stats[o]
-            return rng.gauss((mean * n + prior) / (n + 1), math.sqrt((var or 1.0) / (n + 1)))
+            n, mean, var = stats[o][:3]
+            return rng.gauss((mean * n + base) / (n + 1), math.sqrt((var or 1.0) / (n + 1)))
         pick[dim] = max(opts, key=draw)
     return pick
 

@@ -1,0 +1,444 @@
+"""Worksheet quiz Short (docs/quiz-design.md section 0): the WHOLE quiz on one paper worksheet, 10 numbered
+questions visible from frame 0, a pen moves to each one, ring timer, the answer is hand-written in, a red tick,
+running score circled at the top. Themed packs (data/worksheet_packs.json) with "Only true X can pass" titles, 60-90 s.
+
+Cheap to render: the page (paper, questions, highlight version) is drawn once; the answered rows are baked into
+11 cached base pages; per frame only the current row's highlight, the writing, the ring, the score and the pen are
+pasted. Audio reuses render.master_audio (voice chain, sidechain-ducked bed, 2-pass loudnorm).
+"""
+import json, math, random, subprocess, tempfile, time
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+import anim as A
+import render as R
+
+ROOT = Path(__file__).resolve().parent.parent
+PACKS = ROOT / "data" / "worksheet_packs.json"
+W, H, FPS, SR = R.W, R.H, R.FPS, R.SR
+N_Q = 10
+PAPER = (40, 112, 1040, 1588)  # x0, y0, x1, y1; nothing sharp below y=1600 (platform UI zone, QA check d)
+ROW_Y0, ROW_H = 352, 123
+PAPER_COL, INK, BLUE_INK, RED_INK = (253, 251, 245), (22, 27, 52), (28, 70, 190), (214, 36, 36)
+RULE, MARGIN, HILITE = (186, 208, 236), (240, 150, 150), (255, 233, 64)
+NUM_X, Q_X, Q_MAXW, ANS_X, TICK_X = 92, 140, 740, 172, 972  # question text ends by x 880 (ring / tick column)
+# v1.1 (fake-viewer panel): think time by difficulty (easy rows go fast, the slow part is where it is hard)
+THINK = {"easy": 3.6, "medium": 4.4, "hard": 5.4}      # minimum think time from the question's first frame
+MIN_AFTER = {"easy": 1.8, "medium": 2.2, "hard": 2.8}  # at least this much countdown after the voice
+DIFF_TAG = {"easy": ("EASY", (22, 163, 74)), "medium": ("MED", (217, 119, 6)), "hard": ("HARD", RED_INK)}
+MOVE = 0.35          # pen glide to the next row
+LOOP_FADE = 0.3
+CLOSING = "How many did you get? Comment your score!"
+TIERS = "0-4 Rookie · 5-7 Smart · 8-9 Brainiac · 10 Genius"
+
+
+def hand_font(size):
+    k = ("hand", size)
+    if k not in R._font_cache:
+        f = ImageFont.truetype(str(R.FONTS / "Caveat-Variable.ttf"), size)
+        try: f.set_variation_by_name("Bold")
+        except Exception: pass
+        R._font_cache[k] = f
+    return R._font_cache[k]
+
+
+def fit_font(d, text, weight, size, max_w, min_size=30):
+    while size > min_size and d.textlength(text, font=R.font(weight, size)) > max_w: size -= 2
+    return R.font(weight, size)
+
+
+def spoken(text):
+    """What the voice reads: math symbols as words, no "= ?" tail."""
+    t = str(text).replace("= ?", "").replace("=?", "")
+    for a, b in (("×", " times "), ("÷", " divided by "), ("−", " minus "), ("+", " plus "), ("%", " percent"), ("=", " equals ")):
+        t = t.replace(a, b)
+    return " ".join(t.split())
+
+
+def row_y(j): return ROW_Y0 + j * ROW_H  # top of row j (0-based)
+
+
+# ---------------- static art ----------------
+def desk():
+    """Warm wooden desk: smooth vertical gradient + soft blurred grain (no sharp edges in the UI zone)."""
+    y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+    top, bot = np.array((132, 88, 54), np.float32), np.array((92, 58, 34), np.float32)
+    arr = np.repeat(top * (1 - y) + bot * y, W, axis=1)
+    rng = np.random.default_rng(7)
+    grain = rng.standard_normal((H // 8, W // 32)).astype(np.float32)
+    g = Image.fromarray(((grain * 18) + 128).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)
+    g = np.asarray(g.filter(ImageFilter.GaussianBlur(6)), np.float32)[..., None] - 128
+    arr = arr + g * 0.5
+    return Image.fromarray(arr.clip(0, 255).astype(np.uint8))
+
+
+def page(title, qs, highlight=False):  # sets page.title_bottom (y) for the hook underline
+    """The paper worksheet with title and the 10 printed questions. highlight=True draws every row highlighted
+    (cropped per row at runtime), the marker under the text like a real highlighter."""
+    im = desk()
+    x0, y0, x1, y1 = PAPER
+    sh = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh).rounded_rectangle((x0 + 10, y0 + 16, x1 + 10, y1 + 16), 22, fill=120)
+    sh = sh.filter(ImageFilter.GaussianBlur(18))
+    im.paste((30, 18, 10), (0, 0), sh)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle(PAPER, 20, fill=PAPER_COL)
+    if highlight:
+        for j in range(len(qs)):
+            y = row_y(j)
+            d.rounded_rectangle((x0 + 22, y + 6, x1 - 22, y + ROW_H - 6), 14, fill=HILITE)
+    for j in range(len(qs) + 1):  # ruled lines
+        d.line((x0 + 20, row_y(j) - 1, x1 - 20, row_y(j) - 1), fill=RULE, width=3)
+    d.line((x0 + 92, y0 + 22, x0 + 92, y1 - 22), fill=MARGIN, width=3)
+    # title (2 lines max, left of the score circle)
+    f, lines = R.wrap(d, title.upper(), "Black", 62, 760, 2, min_size=44)
+    ty = 232 - (len(lines) - 1) * f.size * 0.58
+    for k, ln in enumerate(lines):
+        d.text((458, ty + k * f.size * 1.12), ln, font=f, fill=INK, anchor="mm")
+    page.title_bottom = int(ty + (len(lines) - 1) * f.size * 1.12 + f.size * 0.5)
+    if len(lines) == 1:
+        d.text((88, 318), "Name:", font=R.font("Bold", 30), fill=(110, 116, 140), anchor="lm")
+        d.line((180, 330, 560, 330), fill=(170, 176, 196), width=3)
+    d.text((835, 318), "SCORE:", font=R.font("Black", 26), fill=(110, 116, 140), anchor="rm")
+    d.line((845, 330, 930, 330), fill=(170, 176, 196), width=3)
+    d.text((938, 318), "/10", font=R.font("Black", 26), fill=(110, 116, 140), anchor="lm")
+    for j, q in enumerate(qs):
+        y = row_y(j)
+        d.text((NUM_X, y + 36), f"{j + 1}.", font=R.font("Black", 44), fill=RED_INK if j == len(qs) - 1 else INK, anchor="mm")
+        tag, col = DIFF_TAG.get(q.get("difficulty"), DIFF_TAG["medium"])
+        d.text((NUM_X - 4, y + 86), tag, font=R.font("Black", 22), fill=col, anchor="mm")
+        fq = fit_font(d, q["q"], "Bold", 46, Q_MAXW, 32)
+        d.text((Q_X, y + 36), q["q"], font=fq, fill=INK, anchor="lm")
+        for x in range(ANS_X - 8, 820, 22):  # dotted answer line
+            d.line((x, y + 108, x + 11, y + 108), fill=(150, 156, 178), width=3)
+    return im
+
+
+def answer_img(text):
+    f = hand_font(84)
+    tmp = ImageDraw.Draw(Image.new("L", (1, 1)))
+    w = int(tmp.textlength(text, font=f)) + 24
+    im = Image.new("RGBA", (max(40, min(w, 800)), 96), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((10, 50), text, font=f, fill=BLUE_INK + (255,), anchor="lm")
+    if w > 800: im = im.resize((800, int(96 * 800 / w)), Image.LANCZOS)
+    return im
+
+
+def tick_img(size=96):
+    """Hand-drawn red tick (supersampled)."""
+    s = 3; im = Image.new("RGBA", (size * s, size * s), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    pts = [(0.10, 0.55), (0.38, 0.82), (0.92, 0.12)]
+    d.line([(x * size * s, y * size * s) for x, y in pts], fill=RED_INK + (255,), width=13 * s, joint="curve")
+    for x, y in pts[::2]:
+        r = 6.5 * s; d.ellipse((x * size * s - r, y * size * s - r, x * size * s + r, y * size * s + r), fill=RED_INK + (255,))
+    return im.resize((size, size), Image.LANCZOS)
+
+
+def score_img(k, n=N_Q):  # k: "Q3" style counter text or "?"
+    def make():
+        im = Image.new("RGBA", (220, 190), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.ellipse((14, 20, 206, 176), outline=RED_INK + (255,), width=7)
+        d.arc((6, 14, 200, 172), 200, 330, fill=RED_INK + (255,), width=5)  # second loose stroke: hand-drawn look
+        d.text((110, 96), f"{k}/{n}", font=hand_font({1: 84, 2: 64}.get(len(str(k)), 56)), fill=RED_INK + (255,), anchor="mm")
+        return im
+    return R.cached(("ws_score", k, n), make)
+
+
+def ring(frac, secs=None, d=124):
+    """Countdown ring with the seconds left inside: blue, orange in the last 2 s, red in the last second."""
+    frac = round(frac * 48) / 48
+    col = (37, 99, 235) if secs is None or secs > 2 else (234, 88, 12) if secs > 1 else RED_INK
+    red = col
+    def make():
+        s = 3; im = Image.new("RGBA", (d * s, d * s), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+        dr.ellipse((0, 0, d * s - 1, d * s - 1), fill=(255, 255, 255, 235))
+        dr.ellipse((8 * s, 8 * s, (d - 8) * s, (d - 8) * s), outline=(214, 218, 230, 255), width=13 * s)
+        if frac > 0:
+            dr.arc((8 * s, 8 * s, (d - 8) * s, (d - 8) * s), -90, -90 + 360 * frac, fill=col + (255,), width=13 * s)
+        if secs is not None:
+            dr.text((d * s / 2, d * s / 2 + 2 * s), str(secs), font=R.font("Black", 58 * s), fill=col + (255,), anchor="mm")
+        return im.resize((d, d), Image.LANCZOS)
+    return R.cached(("ws_ring", frac, secs, d), make)
+
+
+def pen():
+    """Pen sprite pointing down-left; returns (img, tip_x, tip_y) in sprite pixels, plus a soft shadow image."""
+    L, wid, ang = 430, 40, math.radians(58)
+    ux, uy = math.cos(ang), -math.sin(ang); nx, ny = -uy, ux
+    pad = 30; tx, ty = pad, pad + L * math.sin(ang)
+    cw, ch = int(L * math.cos(ang) + 2 * pad + wid), int(L * math.sin(ang) + 2 * pad + wid)
+    s = 3; im = Image.new("RGBA", (cw * s, ch * s), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+
+    def P(a, off): return ((tx + ux * a + nx * off) * s, (ty + uy * a + ny * off) * s)
+    d.polygon([P(0, 0), P(46, -wid * 0.32), P(46, wid * 0.32)], fill=(40, 40, 48, 255))            # metal tip
+    d.polygon([P(40, -wid * 0.36), P(70, -wid / 2), P(70, wid / 2), P(40, wid * 0.36)], fill=(200, 205, 215, 255))  # grip cone
+    d.polygon([P(70, -wid / 2), P(L - 40, -wid / 2), P(L - 40, wid / 2), P(70, wid / 2)], fill=(29, 78, 216, 255))  # body
+    d.polygon([P(70, -wid / 2), P(L - 40, -wid / 2), P(L - 40, -wid / 6), P(70, -wid / 6)], fill=(96, 140, 245, 255))  # shine
+    d.polygon([P(L - 40, -wid / 2), P(L, -wid / 2), P(L, wid / 2), P(L - 40, wid / 2)], fill=(17, 24, 39, 255))  # cap
+    d.polygon([P(L - 150, wid / 2), P(L - 30, wid / 2), P(L - 30, wid / 2 + 9), P(L - 150, wid / 2 + 9)], fill=(160, 166, 180, 255))  # clip
+    im = im.resize((cw, ch), Image.LANCZOS)
+    a = im.getchannel("A").filter(ImageFilter.GaussianBlur(7)).point(lambda v: int(v * 0.35))
+    shadow = Image.new("RGBA", im.size, (20, 12, 6, 0)); shadow.putalpha(a)
+    return im, shadow, tx, ty
+
+
+def sticky(text, sub=TIERS, w=800, h=236):
+    """Yellow sticky note (end card) that lands over the title block, so all 10 answers stay visible."""
+    def make():
+        im = Image.new("RGBA", (w + 50, h + 50), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        sh = Image.new("L", im.size, 0); ImageDraw.Draw(sh).rectangle((26, 30, w + 26, h + 26), fill=110)
+        im.paste((0, 0, 0, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(10)))
+        d.rectangle((14, 14, w + 14, h + 14), fill=(255, 224, 70, 255))
+        f, lines = R.wrap(d, text, "Black", 56, w - 60, 2, min_size=40)
+        y = 14 + 70 - (len(lines) - 1) * f.size * 0.58
+        for k, ln in enumerate(lines): d.text((w / 2 + 14, y + k * f.size * 1.12), ln, font=f, fill=INK, anchor="mm")
+        fs = fit_font(d, sub, "Bold", 30, w - 50, 22)
+        d.text((w / 2 + 14, h - 18), sub, font=fs, fill=RED_INK, anchor="mm")
+        return im.rotate(-3, resample=Image.BICUBIC, expand=True)
+    return R.cached(("ws_sticky", text, sub), make)
+
+
+def scribble(dur, seed):
+    """Pen-on-paper sound: band-passed noise, amplitude-modulated at ~11 strokes/s (48 kHz, peak ~-14 dBFS)."""
+    import sfx as SFX
+    n = int(SFX.SR * dur); t = np.arange(n) / SFX.SR
+    x = SFX.band(SFX.noise(dur, seed), 1800, 7000)
+    env = (0.55 + 0.45 * np.sin(2 * math.pi * 11 * t + seed) ** 2) * np.minimum(1, np.minimum(t, dur - t) / 0.03).clip(0, 1)
+    x = x * env
+    return (x / (np.abs(x).max() + 1e-9) * 0.2).astype(np.float32)
+
+
+# ---------------- timeline + render ----------------
+def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challenge", hook_say=None):
+    """Render one worksheet Short. qs: [{"q", "a"}] (10). Returns the duration in seconds."""
+    t_start = time.time()
+    rng = np.random.default_rng(seed); prng = random.Random(seed)
+    n = len(qs); no_voice = voice in (None, "none")
+    vclips, sfx, extra, segs = [], [], [], []
+
+    def say(text, at):
+        if no_voice: return R.est_say(text)
+        a = tts(text, voice)
+        r = R._rms_db(a) if len(a) else -99
+        if r > -60: a = a * 10 ** ((R.VOICE_RMS_DB - r) / 20)
+        vclips.append((at, a)); return len(a) / SR
+
+    def fx(name, at): sfx.append((at, name))
+
+    fx("impact", 0.0)
+    t = 0.0
+    # v1.1 (panel): no separate intro. Row 1 is highlighted and its ring runs from frame 0; the title underline
+    # draws itself meanwhile and the hook (arm "challenge") is spoken before question 1.
+    hook_end = 0.0
+    if hook_style != "question_first":
+        hl = say(hook_say or title, 0.1); hook_end = 0.1 + hl + 0.1
+    for i, q in enumerate(qs):
+        lead = 0.25 if i else max(0.25, hook_end)
+        fx("pop1" if i % 2 == 0 else "pop2", t + 0.02)
+        if i == n - 1: fx("stamp", t + 0.05)
+        ql = say(q.get("say") or spoken(q["q"]), t + lead)
+        dif = q.get("difficulty") if q.get("difficulty") in THINK else "medium"
+        cdur = round(max(MIN_AFTER[dif], THINK[dif] + (lead - 0.25) - (lead + ql)), 2); think = lead + ql + cdur
+        k = think - 2.0
+        while k > lead + ql - 1e-6:
+            fx("tick", t + k); k -= 1.0
+        fx("tick_hi", t + think - 1.0); fx("tick_hi", t + think - 0.5)
+        segs.append(dict(kind="q", i=i, start=t, dur=think, lead=lead, cd_from=lead + ql)); t += think
+        wd = min(0.9, 0.3 + 0.045 * len(q["a"]))
+        extra.append((t, scribble(wd, i)))
+        al = say(q.get("say_answer") or spoken(q["a"]) + ".", t + 0.12)
+        fx("correct", t + wd + 0.02); fx("pop3", t + wd + 0.05)
+        rd = max(1.3, wd + 0.7, 0.12 + al + 0.3)
+        segs.append(dict(kind="reveal", i=i, start=t, dur=rd, wd=wd)); t += rd
+    cl = say(CLOSING, t + 0.25)
+    end = max(1.8, 0.25 + cl + 0.3) + LOOP_FADE
+    fx("riser", t); fx("stamp", t + 0.35)
+    segs.append(dict(kind="end", start=t, dur=end)); t += end
+    total = t
+    print(f"worksheet timeline: hook {hook_end:.1f} (over Q1) | " + " ".join(f"Q{s['i'] + 1} {s['dur']:.1f}" for s in segs if s["kind"] == "q")
+          + f" | end {end:.1f} = {total:.1f} s")
+
+    # ---- audio ----
+    import sfx as SFX
+    tmp = Path(tempfile.mkdtemp(prefix="ws"))
+    voice_tr = np.zeros(int(SR * (total + 1)), np.float32)
+    for at, a in vclips:
+        s = int(at * SR); e = min(len(voice_tr), s + len(a)); voice_tr[s:e] += a[: e - s]
+    sfx_tr = np.zeros(int(R.SR_MIX * (total + 1)), np.float32)
+    for at, name in sfx:
+        a = SFX.load(name) * 10 ** (R.SFX_DB.get(name, -18) / 20)
+        s = int(at * R.SR_MIX); e = min(len(sfx_tr), s + len(a)); sfx_tr[s:e] += a[: e - s]
+    for at, a in extra:
+        s = int(at * R.SR_MIX); e = min(len(sfx_tr), s + len(a)); sfx_tr[s:e] += a[: e - s]
+    if music == "none":
+        mus = np.zeros_like(sfx_tr)
+    else:
+        mus = SFX.music("focus", total + 1, seed)
+        mus = mus * 10 ** ((R.MUSIC_RMS_DB - R._rms_db(mus)) / 20)
+        fo = int(0.25 * R.SR_MIX); e = int(total * R.SR_MIX); mus[e - fo:e] *= np.linspace(1, 0.4, fo)
+    wav = tmp / "final.wav"
+    R.master_audio(voice_tr[: int(total * SR)], sfx_tr[: int(total * R.SR_MIX)], mus[: int(total * R.SR_MIX)], wav, tmp)
+
+    # ---- art ----
+    base0, hi = page(title, qs), page(title, qs, highlight=True)
+    uy = min(page.title_bottom + 4, ROW_Y0 - 44)
+    answers = [answer_img(q["a"]) for q in qs]
+    tick = tick_img()
+    bases = [base0]  # bases[k]: rows < k answered and ticked
+    for j in range(n):
+        b = bases[-1].copy()
+        b.paste(answers[j], (ANS_X, row_y(j) + 84 - answers[j].height // 2), answers[j])
+        b.paste(tick, (TICK_X - tick.width // 2, row_y(j) + 62 - tick.height // 2), tick)
+        bases.append(b)
+    pen_im, pen_sh, ptx, pty = pen()
+    ul = Image.new("RGBA", (700, 30), (0, 0, 0, 0))  # title underline, draws itself in the first 0.6 s
+    ImageDraw.Draw(ul).line([(6, 18), (250, 12), (500, 16), (694, 10)], fill=RED_INK + (255,), width=8, joint="curve")
+    q_seg = {sg["i"]: sg for sg in segs if sg["kind"] == "q"}
+
+    # v1.1 (panel): while the viewer thinks, the pen waits at the right paper edge (barrel off-screen), so it never
+    # covers the question, ring, ticks or score; it only comes in to write.
+    def pen_rest(j): return (1052, row_y(j) + 116)
+    def write_tip(j, k): return (ANS_X + 10 + k * answers[j].width * 0.92, row_y(j) + 92)
+
+    def pen_at(sg, lt, T):
+        """(x, y, lifted 0..1) of the pen tip."""
+        if sg["kind"] == "q":
+            j = sg["i"]; px, py = pen_rest(j)
+            if j == 0:  # flies in from the bottom right on frame 0
+                m = A.ease_out_cubic(A.prog(lt, 0, 0.5))
+                return A.lerp(1250, px, m), A.lerp(1500, py, m), 1.0
+            if lt < MOVE:
+                fx_, fy = pen_rest(j - 1); m = A.ease_out_cubic(A.prog(lt, 0, MOVE))
+                return fx_, A.lerp(fy, py, m), 1.0
+            return px + 4 * math.sin(T * 2.1), py + 6 * math.sin(T * 3.3), 1.0
+        if sg["kind"] == "reveal":
+            j, wd = sg["i"], sg["wd"]
+            if lt < 0.12:
+                m = A.ease_out_cubic(A.prog(lt, 0, 0.12)); px, py = pen_rest(j); wx, wy = write_tip(j, 0)
+                return A.lerp(px, wx, m), A.lerp(py, wy, m), 1 - m
+            if lt < wd + 0.12:
+                k = A.prog(lt, 0.12, wd); wx, wy = write_tip(j, k)
+                return wx, wy + 9 * math.sin(lt * 70) - 6 * math.sin(lt * 23), 0.0
+            k = A.ease_out_cubic(A.prog(lt, wd + 0.12, 0.3)); wx, wy = write_tip(j, 1); px, py = pen_rest(j)
+            return A.lerp(wx, px, k), A.lerp(wy, py, k) - 30 * math.sin(math.pi * k), k
+        k = A.ease_out_cubic(A.prog(lt, 0, 0.4)); px, py = pen_rest(n - 1)
+        return px, A.lerp(py, 1500, k), 1.0
+
+    def frame(sg, lt, T):
+        kind = sg["kind"]
+        if kind in ("q", "reveal"):
+            j = sg["i"]; img = bases[j].copy(); y0 = row_y(j)
+            sw = A.ease_out_cubic(A.prog(lt, 0, 0.3)) if kind == "q" else 1.0
+            x0, x1 = PAPER[0] + 20, PAPER[2] - 20
+            cw = int((x1 - x0) * sw)
+            if cw > 2: img.paste(hi.crop((x0, y0 + 2, x0 + cw, y0 + ROW_H - 2)), (x0, y0 + 2))  # highlighter sweep
+        else:
+            img = bases[n].copy()
+        if T < 0.9:  # title underline draws itself on the first question
+            cw = int(ul.width * A.ease_out_cubic(A.prog(T, 0.15, 0.6)))
+            if cw > 2: c = ul.crop((0, 0, cw, ul.height)); img.paste(c, (108, uy), c)
+        else:
+            img.paste(ul, (108, uy), ul)
+        top = []
+        if kind == "reveal":
+            j, wd = sg["i"], sg["wd"]; a = answers[j]
+            cw = int(a.width * A.prog(lt, 0.12, wd))
+            if cw > 2: c = a.crop((0, 0, cw, a.height)); img.paste(c, (ANS_X, row_y(j) + 84 - a.height // 2), c)
+            tk = A.prog(lt, wd + 0.14, 0.18)
+            if tk > 0:
+                c = tick.crop((0, 0, max(2, int(tick.width * tk)), tick.height))
+                img.paste(c, (TICK_X - tick.width // 2, row_y(j) + 62 - tick.height // 2), c)
+            if lt < 0.25:  # the ring shrinks away as the pen comes in
+                top.append(A.Sprite(ring(0.0, None), TICK_X, row_y(j) + 62, scale=max(0.05, 1 - lt / 0.25)))
+        if kind == "q":
+            j = sg["i"]; frac = 1 - A.prog(lt, 0, sg["dur"]); left = sg["dur"] - lt
+            secs = max(1, math.ceil(left - 1e-6))
+            pop = A.ease_out_back(A.prog(lt, 0.05, 0.25))
+            beat = left % 1.0  # pulse on every tick (ticks land on whole seconds before the reveal)
+            pulse = 1 + 0.12 * max(0.0, 1 - (1 - beat) / 0.15) if lt >= sg["cd_from"] and left < 3.2 else 1.0
+            top.append(A.Sprite(ring(frac, secs), TICK_X + (A.shake(lt, 3, 14) if left < 1.0 else 0), row_y(j) + 62,
+                                scale=max(0.05, pop * pulse)))
+        # red circle: question counter, "?/10" at the end (the viewer's own score)
+        cur = f"Q{sg['i'] + 1}" if kind in ("q", "reveal") else "?"
+        sc_pop = 1.0
+        if kind == "q": sc_pop = 1 + 0.2 * (1 - A.ease_out_cubic(A.prog(lt, 0, 0.3)))
+        if kind == "end": sc_pop = 1 + 0.25 * math.sin(math.pi * A.prog(lt, 0.0, 0.5))
+        sprites = [A.Sprite(score_img(cur, n), 930, 212, scale=sc_pop)]
+        x, y, lift = pen_at(sg, lt, T)
+        off = 10 + 22 * lift
+        sprites.append(A.Sprite(pen_sh, x - ptx + pen_sh.width / 2 + off, y - pty + pen_sh.height / 2 + off * 1.2, key="pensh"))
+        sprites.append(A.Sprite(pen_im, x - ptx + pen_im.width / 2, y - pty + pen_im.height / 2, key="pen"))
+        if kind == "end":
+            s_ = A.ease_out_back(A.prog(lt, 0.15, 0.3))
+            if s_ > 0.02: sprites.append(A.Sprite(sticky(CLOSING), 455, 228, scale=s_))
+        return A.compose(img, sprites + top)
+
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+           "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast", "-tune", "animation",
+           "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
+           "-movflags", "+faststart", str(out_path)]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    frame0, si = None, 0
+    try:
+        for fi in range(int(round(total * FPS))):
+            T = fi / FPS
+            while si + 1 < len(segs) and T >= segs[si + 1]["start"]: si += 1
+            sg = segs[si]; lt = T - sg["start"]
+            img = frame(sg, lt, T)
+            if fi == 0: frame0 = img
+            if T > total - LOOP_FADE and frame0 is not None:
+                img = Image.blend(img, frame0, A.prog(T, total - LOOP_FADE, LOOP_FADE))
+            p.stdin.write(img.tobytes())
+        p.stdin.close(); p.wait()
+    finally:
+        for f in tmp.glob("*"): f.unlink()
+        tmp.rmdir()
+    if p.returncode: raise RuntimeError("ffmpeg failed")
+    R.build.last_render_s = round(time.time() - t_start, 1)
+    print(f"render: {total:.1f} s video in {R.build.last_render_s} s ({R.build.last_render_s / total:.2f}x realtime)")
+    return total
+
+
+# ---------------- content ----------------
+def load_packs():
+    return json.loads(PACKS.read_text())["packs"]
+
+
+def pick_questions(pack, rng, n=N_Q):
+    """10 questions easy -> hard: 3 easy, 4 medium, 3 hard (fewer of a level = filled from the neighbours)."""
+    by = {d: [q for q in pack["questions"] if q.get("difficulty") == d] for d in ("easy", "medium", "hard")}
+    for v in by.values(): rng.shuffle(v)
+    want = {"easy": 3, "medium": 4, "hard": 3}
+    out = []
+    for d in ("easy", "medium", "hard"):
+        out += by[d][: want[d]]
+    rest = [q for d in ("easy", "medium", "hard") for q in by[d] if q not in out]
+    out += rest[: n - len(out)]
+    order = {"easy": 0, "medium": 1, "hard": 2}
+    out = sorted(out[:n], key=lambda q: order.get(q.get("difficulty"), 1))
+    return out
+
+
+def choose_pack(rng, recent=()):
+    """A pack not used in the recent uploads (category = pack name), else any."""
+    packs = [p for p in load_packs() if len(p["questions"]) >= N_Q]
+    used = {r.get("category") for r in recent}
+    fresh = [p for p in packs if p["name"] not in used]
+    return rng.choice(fresh or packs)
+
+
+def meta(pack, title, qs):
+    tag = "".join(ch for ch in pack["name"].lower() if ch.isalnum()) or "trivia"
+    desc = (f"{title}: 10 {pack['name']} questions, easy to hard, the whole worksheet on one screen. "
+            "Pause, write your answers, then check them. Comment your score!\n\n"
+            f"#quiz #{tag} #trivia #shorts")
+    cap = f"{title} Comment your score 👇 #quiz #{tag} #fyp"
+    tags = ["quiz", f"{pack['name'].lower()} quiz", "trivia", "only 1% can pass", "general knowledge", "test yourself", "shorts"]
+    return f"{title} 📝"[:100], desc, cap, tags
+
+
+if __name__ == "__main__":  # local preview without TTS: python src/worksheet.py out/ws.mp4
+    import sys
+    rng = random.Random(1); pk = choose_pack(rng); qs = pick_questions(pk, rng)
+    build(rng.choice(pk["titles"]), qs, "none", sys.argv[1] if len(sys.argv) > 1 else "ws.mp4", None, 1)

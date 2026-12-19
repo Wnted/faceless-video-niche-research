@@ -160,3 +160,32 @@ Read with "Viewed vs swiped away" + avg % viewed, not just views. Don't start ar
 - TikTok rewards (>60 s): ttcalculator.net/learn/creator-rewards-program, manychat.com/blog/tiktok-creator-rewards-program.
 - Voice: huggingface.co/hexgrad/Kokoro-82M VOICES.md (grades), raw.githubusercontent.com/kyutai-labs/pocket-tts README, raw.githubusercontent.com/resemble-ai/chatterbox README + LICENSE, huggingface.co/SWivid/F5-TTS/discussions/7 (non-commercial weights), syllaby.io pacing (150-180 wpm).
 - Our own audit: contact sheets + ebur128/silencedetect on 7 sample renders (19 December 2026).
+
+## 7. v2.1 changes after the fake-viewer panel (19 December 2026)
+A 3-persona panel (scroller, trivia fan, designer) scored v2 at 4.5-5/10. Changed:
+- Whole puzzle on screen from the first frame of every question (options no longer wait for the voice); no empty transition frames (emoji row, fakeflag tiles, this-or-that options ride in with the slide).
+- Hook text always on screen for the first ~2.2 s in the accent colour, fitted to the strip; the `hook` arm now only decides whether it is also spoken.
+- No white flash on frame 0, no red full-screen pulse in the last second, Q1 punch 1.04 (1.12 bled off the edges).
+- Layout fills 150-1600: tiles 150 px / 70 px Black text, ring at y 1480; emoji card 420 px with 270 px emojis; listfill and this-or-that get pictures (emoji / country flag); flag grids 4x5 and 5x6 with 16 px gutters; fakeflag 40 px gutters.
+- Background: bright saturated gradient + slowly rotating soft sunburst + drifting blobs (replaces the dark scrolling stripes; still always moving). Costs ~11 ms/frame (upscale).
+- Reveal: answer stamps in big where the timer was (formats without a fact card), confetti burst, 0.3 s screen shake, red circle + zoom (kept on screen) on the odd flag.
+- Content order: open on a medium item, rest easy -> hard, hardest last (trivia, listfill, flags, fakeflag); emoji: last third from a new hard set, opener never an instant one, distractors never another round's answer; fakeflag: a different trick every round and no fake that equals a real flag (Guinea swapped = Mali).
+- Audio: bed -2 dB, reveal/impact SFX +2 dB; TTS speed 1.15 (1.08 measured 162 wpm; 1.15 ~172, inside 150-180); no karaoke highlight when voice is "none".
+- comment_q end card asks "Question 3 or Question 4" instead of answer words.
+Not changed (see the commit): made-up stats ("2% get this"), forcing a voice (the `voice=none` arm stays), hiding fakeflag labels, photos.
+
+## 8. v2.2 changes after the second panel (19 December 2026)
+- Timer ring is on screen from frame 0 of every question and drains over the whole think window (voice + countdown). `cd` is now the minimum think time from the question's first frame; at least `Scene.min_after` s (2.0, this-or-that 1.2) of countdown after the voice. Ticks only after the voice. Overrides 2.6 "no voice during the countdown" for the ring only.
+- Hook stays on screen for all of Q1 and shrinks into the chip at the Q1 reveal. Final question gets a red `Qn/n HARD` (or `LAST`) chip plus a sting. Mid-video "Keeping score? Comment it!" beat on the reveal of question n/2 (n >= 4). No round counts in hooks.
+- Confetti drawn behind everything. Check mark 35 px further from the right rail; option text stops before it. Hook strip max width 940 (60 px margins).
+- Karaoke highlight off (estimated word times hit the wrong words).
+- Fact cards: first sentence only, 62 px Black, max 2 lines; reveal hold timed to that sentence. Fake / odd flag reasons name the colour ("The blue and red are swapped.", "The yellow detail is missing.").
+- Content: listfill uses only medium + hard items; Brazil and New Zealand emoji are easy (not openers or final); trivia / genius reject estimate stats (`questions.STAT`).
+
+## 9. Worksheet format v1.1 (src/worksheet.py, 19 December 2026)
+Main format per section 0, A/B-tested against the slide formats through the `format` arm (learn.FORMAT_PRIOR worksheet 0.80 ≈ 44% of quiz Shorts until every prior format has 4 ripe uploads). voice / music / hook_style arms apply; count does not (always 10).
+- Paper worksheet on a desk, themed title (data/worksheet_packs.json: 23 packs, 414 original fact-checked questions, 4 titles each), 10 numbered rows visible from frame 0 with EASY / MED / HARD tags, 3 easy + 4 medium + 3 hard sorted easy -> hard.
+- Per row: highlighter sweep, 124 px ring with the seconds inside (blue, orange <= 2 s, red last second, pulse per tick), think 3.6 / 4.4 / 5.4 s by difficulty, pen writes the answer in blue handwriting (Caveat, OFL) with a scribble sound, red tick. Red circle = question counter "Q3/10"; end: "?/10" + sticky note over the title ("How many did you get? Comment your score!" + tier key 0-4 Rookie ... 10 Genius), all answers stay visible, loop fade.
+- Fake-viewer panel (3 personas) on v1 scored 5, 6, 6/10. v1.1 fixed: pen parks at the right paper edge while you think (never covers text / ring / score), row 1 + ring from frame 0 with the hook spoken over it, bigger ring with a digit, difficulty pacing (~63 s instead of 69), question text stops at x 880, end card no longer covers answers, counter instead of a self-graded 10/10.
+- Not done yet (backlog): fake-out row (pen writes the common wrong answer, red scribble, rewrites) at Q5-6 for a mid-video pattern break; needs a `wrong` field in the packs.
+- Render ~0.4x realtime on the dev box (cached base pages, only the current row is redrawn).

@@ -11,6 +11,8 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 
 ## Quiz: be the best (Jacob 2026-12-19, TOP)
 - [ ] **Worksheet quiz format (main):** per docs/quiz-design.md section 0: 10 numbered questions on one screen (paper look, pointer/pen moves, answers fill in, running score), themed packs with "Only X% / only true Y can pass" titles, 60-90 s. Build on branch quiz-redesign's anim/sfx/master. A/B vs slide format via learn arms. Fake-viewer panel once, then smoke test, merge.
+- [ ] **Worksheet fake-out row:** add a `wrong` field (the common wrong answer, e.g. Sydney for Australia's capital) to data/worksheet_packs.json questions; in src/worksheet.py on one row around Q5-6 the pen writes the wrong answer, a red scribble crosses it out after 0.4 s, then writes the right one (panel: mid-video pattern break + comment bait). Smoke-test --format worksheet.
+- [ ] **More worksheet packs:** 23 packs repeat every ~3 weeks at ~2 worksheet Shorts/day. Once state/weights.json shows worksheet vs slide results, if worksheet wins add 20+ packs (top breakout themes first: nostalgia by decade, US states, Bible, flags-in-words, "opposites", "spell it") via a writer + fact-check pass.
 - [ ] **Quiz study pacing/voice/music:** when local task 009 has pushed research/quiz-study/*.jpg + numbers, one reader adds pacing, voice and music findings to section 0.
 
 ## Render speed 2026-12-19 (Jacob: renders take too long)
