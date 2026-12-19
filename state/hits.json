@@ -1,12 +1,12 @@
 {
  "quiz": {
   "baseline": 0,
-  "ripe": 0,
+  "ripe": 3,
   "judged": false,
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-18T13:41:08.134990+00:00"
+  "last_updated": "2026-12-19T10:48:07.796784+00:00"
  },
  "facts": {
   "baseline": 0,
@@ -15,6 +15,6 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-18T13:41:08.547380+00:00"
+  "last_updated": "2026-12-19T10:48:08.283012+00:00"
  }
 }

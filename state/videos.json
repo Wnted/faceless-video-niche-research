@@ -7,7 +7,9 @@
    "voice": "am_michael",
    "theme": "3",
    "format": "flags"
-  }
+  },
+  "views": 1155,
+  "reward": 7.063
  },
  {
   "id": "Fz84t1vnk9E",
@@ -17,7 +19,9 @@
    "voice": "af_heart",
    "theme": "0",
    "format": "flags"
-  }
+  },
+  "views": 785,
+  "reward": 6.682
  },
  {
   "id": "EsW7CZozwt0",
@@ -28,7 +32,9 @@
    "voice": "am_michael",
    "theme": "3",
    "format": "trivia"
-  }
+  },
+  "views": 490,
+  "reward": 6.233
  },
  {
   "id": "tdbiuF8O4LA",
