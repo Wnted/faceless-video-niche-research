@@ -125,6 +125,35 @@ def answer_img(text):
     return im
 
 
+def strike_img(w, h=70):
+    """Red scribble that crosses out a wrong answer (3 zigzag passes)."""
+    s = 2; im = Image.new("RGBA", (w * s, h * s), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    pts, n = [], max(4, w // 34)
+    for k in range(n + 1):
+        pts.append((k * w / n * s, (h * 0.32 if k % 2 else h * 0.68) * s))
+    d.line(pts, fill=RED_INK + (255,), width=7 * s, joint="curve")
+    d.line([(0, h * 0.52 * s), (w * s, h * 0.46 * s)], fill=RED_INK + (255,), width=8 * s)
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def fit_pair(wrong, right, max_w=720, gap=40):
+    """Wrong + right answer images on one line: scaled down together if they don't fit."""
+    tot = wrong.width + gap + right.width
+    if tot <= max_w: return wrong, right
+    k = max_w / tot
+    return (wrong.resize((int(wrong.width * k), int(wrong.height * k)), Image.LANCZOS),
+            right.resize((int(right.width * k), int(right.height * k)), Image.LANCZOS))
+
+
+def fake_row(qs):
+    """The one row (around Q5-6) where the pen first writes the common wrong answer, crosses it out and corrects it
+    (fake-viewer panel: mid-video pattern break). None if no question there has a "wrong" field."""
+    for j in (4, 5, 3, 6):
+        if j < len(qs) and str(qs[j].get("wrong") or "").strip() and qs[j]["wrong"].strip().lower() != qs[j]["a"].lower():
+            return j
+    return None
+
+
 def tick_img(size=96):
     """Hand-drawn red tick (supersampled)."""
     s = 3; im = Image.new("RGBA", (size * s, size * s), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -228,6 +257,7 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
 
     fx("impact", 0.0)
     t = 0.0
+    fj = fake_row(qs)
     # v1.1 (panel): no separate intro. Row 1 is highlighted and its ring runs from frame 0; the title underline
     # draws itself meanwhile and the hook (arm "challenge") is spoken before question 1.
     hook_end = 0.0
@@ -246,11 +276,21 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
         fx("tick_hi", t + think - 1.0); fx("tick_hi", t + think - 0.5)
         segs.append(dict(kind="q", i=i, start=t, dur=think, lead=lead, cd_from=lead + ql)); t += think
         wd = min(0.9, 0.3 + 0.045 * len(q["a"]))
-        extra.append((t, scribble(wd, i)))
-        al = say(q.get("say_answer") or spoken(q["a"]) + ".", t + 0.12)
-        fx("correct", t + wd + 0.02); fx("pop3", t + wd + 0.05)
-        rd = max(1.3, wd + 0.7, 0.12 + al + 0.3)
-        segs.append(dict(kind="reveal", i=i, start=t, dur=rd, wd=wd)); t += rd
+        if i == fj:  # fake-out: wrong answer, pause, red scribble, then the right one next to it
+            ww = min(0.9, 0.3 + 0.045 * len(q["wrong"]))
+            st0 = 0.12 + ww + 0.45; r0 = st0 + 0.3 + 0.15
+            strokes = [dict(what="wrong", t0=0.12, dur=ww), dict(what="strike", t0=st0, dur=0.3), dict(what="right", t0=r0, dur=wd)]
+            extra += [(t + 0.12, scribble(ww, i)), (t + st0, scribble(0.3, i + 50) * 1.4), (t + r0, scribble(wd, i + 99))]
+            fx("whoosh", t + st0)
+            al = r0 + say(q.get("say_answer") or "Nope! " + spoken(q["a"]) + ".", t + st0)
+        else:
+            strokes = [dict(what="right", t0=0.12, dur=wd)]
+            extra.append((t + 0.12, scribble(wd, i)))
+            al = 0.12 + say(q.get("say_answer") or spoken(q["a"]) + ".", t + 0.12)
+        done_at = strokes[-1]["t0"] + strokes[-1]["dur"]
+        fx("correct", t + done_at + 0.02); fx("pop3", t + done_at + 0.05)
+        rd = max(1.3, done_at + 0.6, al + 0.3)
+        segs.append(dict(kind="reveal", i=i, start=t, dur=rd, strokes=strokes, tick_at=done_at + 0.02)); t += rd
     cl = say(CLOSING, t + 0.25)
     end = max(1.8, 0.25 + cl + 0.3) + LOOP_FADE
     fx("riser", t); fx("stamp", t + 0.35)
@@ -283,12 +323,23 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
     # ---- art ----
     base0, hi = page(title, qs), page(title, qs, highlight=True)
     uy = min(page.title_bottom + 4, ROW_Y0 - 44)
-    answers = [answer_img(q["a"]) for q in qs]
     tick = tick_img()
+    pieces = {}  # row -> {what: (img, x)}: hand-written parts of that row's reveal
+    for j, q in enumerate(qs):
+        a = answer_img(q["a"])
+        if j == fj:
+            wi, a = fit_pair(answer_img(q["wrong"]), a)
+            pieces[j] = {"wrong": (wi, ANS_X), "strike": (strike_img(wi.width + 16), ANS_X - 8), "right": (a, ANS_X + wi.width + 40)}
+        else:
+            pieces[j] = {"right": (a, ANS_X)}
+    def paste_piece(img, j, what, frac=1.0):
+        im, x = pieces[j][what]
+        cw = int(im.width * frac)
+        if cw > 2: c = im.crop((0, 0, cw, im.height)) if cw < im.width else im; img.paste(c, (x, row_y(j) + 84 - im.height // 2), c)
     bases = [base0]  # bases[k]: rows < k answered and ticked
     for j in range(n):
         b = bases[-1].copy()
-        b.paste(answers[j], (ANS_X, row_y(j) + 84 - answers[j].height // 2), answers[j])
+        for what in pieces[j]: paste_piece(b, j, what)
         b.paste(tick, (TICK_X - tick.width // 2, row_y(j) + 62 - tick.height // 2), tick)
         bases.append(b)
     pen_im, pen_sh, ptx, pty = pen()
@@ -299,7 +350,9 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
     # v1.1 (panel): while the viewer thinks, the pen waits at the right paper edge (barrel off-screen), so it never
     # covers the question, ring, ticks or score; it only comes in to write.
     def pen_rest(j): return (1052, row_y(j) + 116)
-    def write_tip(j, k): return (ANS_X + 10 + k * answers[j].width * 0.92, row_y(j) + 92)
+    def write_tip(j, what, k):
+        im, x = pieces[j][what]
+        return (x + 10 + k * im.width * 0.92, row_y(j) + (84 if what == "strike" else 92))
 
     def pen_at(sg, lt, T):
         """(x, y, lifted 0..1) of the pen tip."""
@@ -313,15 +366,19 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
                 return fx_, A.lerp(fy, py, m), 1.0
             return px + 4 * math.sin(T * 2.1), py + 6 * math.sin(T * 3.3), 1.0
         if sg["kind"] == "reveal":
-            j, wd = sg["i"], sg["wd"]
-            if lt < 0.12:
-                m = A.ease_out_cubic(A.prog(lt, 0, 0.12)); px, py = pen_rest(j); wx, wy = write_tip(j, 0)
-                return A.lerp(px, wx, m), A.lerp(py, wy, m), 1 - m
-            if lt < wd + 0.12:
-                k = A.prog(lt, 0.12, wd); wx, wy = write_tip(j, k)
-                return wx, wy + 9 * math.sin(lt * 70) - 6 * math.sin(lt * 23), 0.0
-            k = A.ease_out_cubic(A.prog(lt, wd + 0.12, 0.3)); wx, wy = write_tip(j, 1); px, py = pen_rest(j)
-            return A.lerp(wx, px, k), A.lerp(wy, py, k) - 30 * math.sin(math.pi * k), k
+            j = sg["i"]; prev, prev_t = pen_rest(j), 0.0
+            for st in sg["strokes"]:
+                if lt < st["t0"]:  # travelling (lifted) to the start of this stroke
+                    m = A.ease_out_cubic(A.prog(lt, prev_t, max(0.05, min(0.12, st["t0"] - prev_t))))
+                    sx, sy = write_tip(j, st["what"], 0)
+                    return A.lerp(prev[0], sx, m), A.lerp(prev[1], sy, m) - 20 * math.sin(math.pi * m), 1 - m
+                if lt < st["t0"] + st["dur"]:
+                    k = A.prog(lt, st["t0"], st["dur"]); wx, wy = write_tip(j, st["what"], k)
+                    if st["what"] == "strike": return wx, wy + 22 * math.sin(lt * 95), 0.0
+                    return wx, wy + 9 * math.sin(lt * 70) - 6 * math.sin(lt * 23), 0.0
+                prev, prev_t = write_tip(j, st["what"], 1), st["t0"] + st["dur"]
+            k = A.ease_out_cubic(A.prog(lt, prev_t, 0.3)); px, py = pen_rest(j)
+            return A.lerp(prev[0], px, k), A.lerp(prev[1], py, k) - 30 * math.sin(math.pi * k), k
         k = A.ease_out_cubic(A.prog(lt, 0, 0.4)); px, py = pen_rest(n - 1)
         return px, A.lerp(py, 1500, k), 1.0
 
@@ -342,10 +399,10 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
             img.paste(ul, (108, uy), ul)
         top = []
         if kind == "reveal":
-            j, wd = sg["i"], sg["wd"]; a = answers[j]
-            cw = int(a.width * A.prog(lt, 0.12, wd))
-            if cw > 2: c = a.crop((0, 0, cw, a.height)); img.paste(c, (ANS_X, row_y(j) + 84 - a.height // 2), c)
-            tk = A.prog(lt, wd + 0.14, 0.18)
+            j = sg["i"]
+            for st in sg["strokes"]:
+                if lt > st["t0"]: paste_piece(img, j, st["what"], A.prog(lt, st["t0"], st["dur"]))
+            tk = A.prog(lt, sg["tick_at"], 0.18)
             if tk > 0:
                 c = tick.crop((0, 0, max(2, int(tick.width * tk)), tick.height))
                 img.paste(c, (TICK_X - tick.width // 2, row_y(j) + 62 - tick.height // 2), c)
