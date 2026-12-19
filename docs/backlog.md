@@ -33,7 +33,7 @@ Live channels today: Big Brain Quiz (quiz) and Facts (facts). Every other channe
 
 ## Report-driven fixes 2026-12-19 (from state/report.md: 5 duds of 16 Shorts)
 - [x] 2026-12-19 (pacer/title-tags; make_video.topic_tag + fit_title, tests/test_title_tags.py) **Facts titles cut off mid-hashtag:** topic.replace(" ", "") made "#everydayobjectsandtechnologyfacts" and "#space,Earthandextremenature" (comma ends the tag), so titles ended "#shor". Now a short first-part topic tag and only whole hashtags in the 100 chars.
-- [ ] **Quiz guard undoes the title dedupe:** make_video.fresh() skips hook+category combos from the last 15 uploads, but quiz_guard's re-roll picks any hook again, so "Geography Quiz: Prove you're a genius" can still repeat (twice in 3 h on 12-17, 0 and 1 views). Pass only hooks not used with this category in the last 15 to the guard.
+- [x] 2026-12-19 (pacer/quiz-guard-dedupe; make_video.unused_hooks, tested) **Quiz guard undoes the title dedupe:** make_video.fresh() skips hook+category combos from the last 15 uploads, but quiz_guard's re-roll picks any hook again, so "Geography Quiz: Prove you're a genius" can still repeat (twice in 3 h on 12-17, 0 and 1 views). Pass only hooks not used with this category in the last 15 to the guard.
 - [ ] **Subscribers per video (YPP needs 1,000, have 3, need 4.9/day):** add subscribersGained to the per-video Analytics call in watchtime.py, store `subs` next to `views`, show subs per 1k views per arm in report.py. Lets the bandit/report find which format converts viewers to subscribers. Fail soft until local-tasks/008 is done.
 
 ## Watched pass 2026-12-18: A/B arms (TOP, from docs/winners.md "2026-12-18 watched pass" aspect table)
