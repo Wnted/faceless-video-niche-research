@@ -26,6 +26,8 @@ INTRO = "Get comfortable and relax. Here are {k} calm stories about the world ar
 
 SLEEP_DIR = ROOT / "scripts" / "sleep"
 GAP = 1.4  # seconds of quiet after each line in a sleep episode
+EP_MIN = 2400  # a written episode under 40 min is skipped (falls back to the mix)
+PART = 6  # lines per ffmpeg render: facts.build opens every clip at once, so a 30-line chapter in one call runs out of memory
 
 
 def load_episode(path):
@@ -96,6 +98,18 @@ def as_chapter(sc):
     return {k: v for k, v in sc.items() if k != "_ready"} if sc.get("_ready") else chapter(sc)
 
 
+def parts_of(ch):
+    """Split a chapter into render parts of <= PART lines: the first keeps the chapter title card, the rest are plain
+    continuations (their first line is spoken as the 'hook' seg, with no card). Yields (script, hook_card)."""
+    groups = [ch["lines"][i:i + PART] for i in range(0, len(ch["lines"]), PART)]
+    if len(groups) > 1 and len(groups[-1]) < 2:
+        groups[-2] += groups.pop()
+    yield dict(ch, lines=groups[0]), True
+    for g in groups[1:]:
+        yield {"topic": ch.get("topic"), "hook": g[0]["text"], "hook_visual": g[0]["visual"], "hook_text": "",
+               "lines": g[1:]}, False
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out"); ap.add_argument("--test", action="store_true")
     ap.add_argument("--min-sec", type=float, default=MIN_SEC); ap.add_argument("--max-sec", type=float, default=MAX_SEC)
@@ -110,9 +124,13 @@ def main():
         chs = ep["chapters"][:2] if a.test else ep["chapters"]
         picked = [dict(c, _ready=True) for c in chs]
         t += sum(est(c, tts, voice, GAP) for c in picked)
-        lo = 0 if a.test else min(lo, 2400)
         print(f"sleep episode {ep['id']}: {len(picked)} chapters, ~{t / 60:.0f} min")
-    else:
+        lo = 0  # an episode's length was planned when it was written; EP_MIN is its only floor
+        if not a.test and t < EP_MIN:  # too short to be worth a sleep upload: never stall the monthly run on it
+            print(f"sleep episode {ep['id']} is only {t / 60:.0f} min (< {EP_MIN / 60:.0f}), using the Shorts mix instead")
+            ep, picked, t, lo = None, [], 8.0, a.min_sec
+            tts = cached(tts_factory(0.9))
+    if not ep:
         scripts = pool(); rng.shuffle(scripts)  # different order every month
         for sc in scripts:
             d = est(chapter(sc), tts, voice)
@@ -120,7 +138,7 @@ def main():
             picked.append(sc); t += d
             if (a.test and len(picked) >= 2) or t >= hi - 60: break
     if t < lo:
-        print(f"sleep compilation: only {t / 60:.0f} min from {len(scripts)} done + parked facts scripts, need {lo / 60:.0f} - skipping"); return
+        print(f"sleep compilation: only {t / 60:.0f} min from {len(pool())} done + parked facts scripts, need {lo / 60:.0f} - skipping"); return
     out = ROOT / a.out; out.mkdir(exist_ok=True); tmp = Path(tempfile.mkdtemp())
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     kw = dict(badge=None, grade=GRADE, size=(1920, 1080), cta=False, captions=False, whoosh=False, gap=GAP if ep else 0.25)
@@ -132,12 +150,16 @@ def main():
     t += facts.build(intro, voice, 0, parts[0], tts, seed, **kw)
     clean = getattr(facts, "LAST_FRAME", None)
     for i, sc in enumerate(picked):
-        p = tmp / f"p{i}.mp4"
-        try:
-            d = facts.build(as_chapter(sc), voice, i, p, tts, seed + i + 1, **kw)
-        except Exception as e:  # one bad chapter never kills a 2-hour render
-            print("chapter skipped:", sc.get("id"), str(e)[:150]); continue
-        chapters.append((t, sc["title"])); parts.append(p); t += d
+        start, done = t, []
+        for j, (part, card) in enumerate(parts_of(as_chapter(sc))):
+            p = tmp / f"p{i}_{j}.mp4"
+            try:
+                t += facts.build(part, voice, i, p, tts, seed + 1000 * i + j + 1, hook_card=card, **kw); done.append(p)
+            except Exception as e:  # one bad part never kills a 2-hour render
+                print("part skipped:", sc.get("id") or sc["title"], j, str(e)[:150])
+        if done:
+            chapters.append((start, sc["title"])); parts += done
+        print(f"chapter {i + 1}/{len(picked)} done, {t / 60:.1f} min so far", flush=True)
     lst = tmp / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
     mp4, jpg = out / f"sleep-{stamp}.mp4", out / f"sleep-{stamp}.jpg"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",

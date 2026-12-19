@@ -291,10 +291,11 @@ def looks(seed):
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
           cta=True, lang="en", styles=None, cap_size="big", title_bar="hook_card", labels="off",
-          captions=True, whoosh=True, ending="loop", gap=0.25):
+          captions=True, whoosh=True, ending="loop", gap=0.25, hook_card=True):
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts).
     lang="ja": Noto Sans JP captions chunked by characters. Optional "hook_say"/line "say" = TTS reading override.
     captions=False / whoosh=False: no word captions / no cut whoosh (sleep compilations). gap = silence after each line (s).
+    hook_card=False: no hook/title card at all, also in landscape (continuation parts of a long sleep chapter).
     ending="comment_q" (portrait, needs a valid "question"): spoken A-or-B question last, two pills at 0.45 H, no captions.
     labels="on": a line's "label" (<= 3 words) shows as a white pill at 0.30 H for that line (portrait only).
     title_bar: "hook_card" (default), "none" (no hook card), "persistent" (hook card, then the title on top until the end).
@@ -361,7 +362,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         nonlocal n_in
         inputs.extend(["-i", str(path)]); overlays.append((n_in, x, y, a, b)); n_in += 1
     hook_end = max(2.5, segs[0]["start"] + segs[0]["dur"])
-    if land or title_bar != "none":  # title_bar "none": frame 1 = clip + first caption only
+    if hook_card and (land or title_bar != "none"):  # title_bar "none": frame 1 = clip + first caption only
         hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp, *((500, 940, 0) if land else (460, 800, hook_look)), lang=lang); add_png(hp, X, 140 if land else 330, 0, hook_end)
     if title_bar == "persistent" and not land and lang != "ja" and script.get("title"):
         tp = Path(tmp) / "title.png"; title_png(script["title"], tp, style[0]); add_png(tp, X, 150, hook_end, total + 1)
