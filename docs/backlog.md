@@ -23,7 +23,7 @@ Live channels today: Big Brain Quiz (quiz) and Facts (facts). Every other channe
 - Dashboard: https://wnted.github.io/faceless-video-niche-research/stats/ (src/dashboard.py).
 
 ## Watch hours 2026-12-19 (YPP from 2027-02-01: 8,000 long-form watch hours; quiz + facts only)
-- [ ] **`lq_len` arm (quiz long-form, EN):** alternate weekly by episode: `std` (today, 50 questions, 8:30-12:00) and `long`: ~100 questions in 8 rounds, 19-25 min ("100 Trivia Questions" is the biggest quiz long-form genre). 1 viewer of a 22-min quiz = 2x the watch hours of the 11-min one. Store in arms, judge by watch time later.
+- [x] 2026-12-19 (pacer/quiz-100; auto alternates by episode, long = 8 rounds x 12, 1140-1500 s, falls back to std if the bank runs short; score tiers now scale to n; fake-TTS plan 96 q = 23 min) **`lq_len` arm (quiz long-form, EN):** alternate weekly by episode: `std` (today, 50 questions, 8:30-12:00) and `long`: ~100 questions in 8 rounds, 19-25 min ("100 Trivia Questions" is the biggest quiz long-form genre). 1 viewer of a 22-min quiz = 2x the watch hours of the 11-min one. Store in arms, judge by watch time later.
 - [ ] **"Watch next" in long-form descriptions (quiz + facts):** upload_youtube.py adds "Watch next: <title> <url>" for the channel's most-viewed earlier long-form (state/videos_<ch>_long.json / videos_quiz_long.json) above the chapters. Session time + views for back-catalogue. Fail soft (no line when none).
 
 ## Watched pass 2026-12-18: A/B arms (TOP, from docs/winners.md "2026-12-18 watched pass" aspect table)
