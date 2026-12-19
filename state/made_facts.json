@@ -81,5 +81,27 @@
   },
   "script": "181",
   "created": "2026-12-18T20:27:00.584469+00:00"
+ },
+ {
+  "ep": 6,
+  "title": "How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts",
+  "arms": {
+   "voice": "am_adam",
+   "style": "2",
+   "topic": "everyday objects and technology",
+   "title_bar": "hook_card",
+   "labels": "off",
+   "cap_size": "big"
+  },
+  "fp": {
+   "title_pattern": "how did a|L2",
+   "hook_layout": "0",
+   "caption_look": "2",
+   "voice": "am_adam",
+   "theme_format": "2",
+   "first_clip": "microwave oven"
+  },
+  "script": "182",
+  "created": "2026-12-19T06:05:59.762500+00:00"
  }
 ]
