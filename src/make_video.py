@@ -90,7 +90,16 @@ def quiz_question(qs):
     return {"text": "Which one got you?", "a": pill(a), "b": pill(b)}
 
 
-def quiz_guard(arms, fmt, hooks, seed):
+def unused_hooks(hooks, arms, recent):
+    """Hooks not used with this category (None for formats without one) in the recent uploads; all hooks if none left.
+    The guard's re-roll may only pick from these, so it can't bring back a title from the last 15 uploads."""
+    used = {r.get("hook") for r in recent if r.get("category") == arms.get("category")}
+    left = [h for h in hooks if h not in used or h == arms.get("hook")]
+    return left or list(hooks)
+
+
+def quiz_guard(arms, fmt, hooks, seed, recent=()):
+    hooks = unused_hooks(hooks, arms, recent)
     def fp_of(p):
         tb = arms.get("title_bar", "hook_card"); hl = p["hook"] if tb == "hook_card" else f"{p['hook']}|{tb}"
         if arms.get("ending") == "comment_q": hl = f"{hl}|cq"
@@ -135,7 +144,7 @@ def main():
         return arms
     if fmt in QF.FORMATS:
         arms = fresh({"hook": QF.HOOKS[fmt], **common}, ["hook"])
-        fp = quiz_guard(arms, fmt, QF.HOOKS[fmt], seed)
+        fp = quiz_guard(arms, fmt, QF.HOOKS[fmt], seed, recent)
         try:
             dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, int(arms["theme"]), rng)
             title, desc, cap, tags = format_meta(fmt, hook, name, qs, rng)
@@ -148,7 +157,7 @@ def main():
     if fmt == "flags":
         import flags
         arms = fresh({"hook": FLAG_HOOKS, **common}, ["hook"])
-        fp = quiz_guard(arms, fmt, FLAG_HOOKS, seed)
+        fp = quiz_guard(arms, fmt, FLAG_HOOKS, seed, recent)
         hook, voice, theme = arms["hook"], arms["voice"], int(arms["theme"])
         dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, theme)
         title = f"{hook} Find the odd flag 🚩"[:100]
@@ -164,7 +173,7 @@ def main():
         if a.ending: arms["ending"] = a.ending
         name = Q.CATEGORIES[a.category] if a.category else arms["category"]
         arms["category"] = name
-        fp = quiz_guard(arms, fmt, HOOKS, seed)
+        fp = quiz_guard(arms, fmt, HOOKS, seed, recent)
         n = int(arms["count"])
         qs = Q.pick(names[name], n, rng, PLANS[n])
         k = max(i for i, q in enumerate(qs, 1) if q["difficulty"] == max((x["difficulty"] for x in qs), key=["easy", "medium", "hard"].index))
