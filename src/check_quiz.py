@@ -58,6 +58,35 @@ look = ast.literal_eval(re.search(r"LOOKALIKE = (\[.*?\])\n", src, re.S).group(1
 for a, b in look:
     if a not in names or b not in names: bad(f"flags: lookalike pair {a},{b} missing from names.json")
 
+# worksheet packs (src/worksheet.py): 10+ questions, short enough for one row, unique, titles <= 60 chars
+wp = ROOT / "data" / "worksheet_packs.json"
+packs = json.loads(wp.read_text(encoding="utf-8"))["packs"] if wp.exists() else []
+if not packs: bad("worksheet: no packs in data/worksheet_packs.json")
+try:
+    from PIL import Image, ImageDraw
+    import render as _R
+    _d = ImageDraw.Draw(Image.new("L", (1, 1))); _f = _R.font("Bold", 36)
+except Exception: _d = None
+ids = set()
+for p in packs:
+    pid = p.get("id"); qs = p.get("questions", [])
+    if pid in ids: bad(f"worksheet: duplicate pack id {pid}")
+    ids.add(pid)
+    if not p.get("name") or not p.get("titles"): bad(f"worksheet {pid}: needs name + titles")
+    for t in p.get("titles", []):
+        if len(t) > 60: bad(f"worksheet {pid}: title too long {t!r}")
+    if len(qs) < 10: bad(f"worksheet {pid}: {len(qs)} questions, needs 10+")
+    seen_q = set()
+    for q in qs:
+        if not q.get("q") or not q.get("a"): bad(f"worksheet {pid}: empty question/answer {q}"); continue
+        if norm(q["q"]) in seen_q: bad(f"worksheet {pid}: duplicate {q['q']!r}")
+        seen_q.add(norm(q["q"]))
+        if len(q["q"]) > 40: bad(f"worksheet {pid}: question too long {q['q']!r}")
+        if len(q["a"]) > 16: bad(f"worksheet {pid}: answer too long {q['a']!r}")
+        if q.get("difficulty") not in ("easy", "medium", "hard"): bad(f"worksheet {pid}: bad difficulty {q}")
+        if _d is not None and _d.textlength(q["q"], font=_f) > 760: bad(f"worksheet {pid}: question too wide {q['q']!r}")
+print(f"worksheet: {len(packs)} packs, {sum(len(p.get('questions', [])) for p in packs)} questions")
+
 print(f"emoji: {len(B.EMOJI)}, this-or-that: {len(B.THIS_OR_THAT)}, listfill: {sum(len(v[2]) for v in B.LISTFILL.values())}, flags: {len(names)}, lookalikes: {len(look)}, errors: {len(errs)}")
 for e in errs: print(" -", e)
 sys.exit(1 if errs else 0)

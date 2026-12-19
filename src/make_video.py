@@ -153,6 +153,21 @@ def main():
             arms = learn.choose(spec, rng)
             if not any(all(r.get(k) == arms.get(k) for k in keys) for r in recent): return arms
         return arms
+    if fmt == "worksheet":  # docs/quiz-design.md section 0: 10 questions on one paper worksheet, themed pack, 60-90 s
+        try:
+            import worksheet as WS
+            pack = WS.choose_pack(rng, recent)
+            arms = ab_arms({"category": pack["name"]}, False)
+            arms["hook"] = rng.choice(pack["titles"])
+            fp = quiz_guard(arms, fmt, pack["titles"], seed, recent)
+            qs = WS.pick_questions(pack, rng)
+            dur = WS.build(arms["hook"], qs, arms["voice"], mp4, tts_factory(), seed, music=arms["music"],
+                           hook_style=arms["hook_style"])
+            title, desc, cap, tags = WS.meta(pack, arms["hook"], qs)
+            extra = {"questions": [q["q"] for q in qs], "answers": [q["a"] for q in qs]}
+        except Exception as e:  # a new format must never block the upload
+            if a.format == "worksheet": raise  # smoke test: show the real error
+            print("worksheet failed, making a trivia quiz instead:", repr(e)); fmt = "trivia"
     if fmt in QF.FORMATS:
         arms = ab_arms(fresh({"hook": QF.HOOKS[fmt]}, ["hook"]), fmt in COUNT_FORMATS)
         fp = quiz_guard(arms, fmt, QF.HOOKS[fmt], seed, recent)
@@ -178,7 +193,7 @@ def main():
         cap = f"{hook} How many did you find? 👇 #flags #geography #fyp"
         tags = ["flags", "flag quiz", "geography", "spot the difference", "puzzle", "brain teaser", "shorts"]
         extra = {"rounds": [f"{r['name']} ({r['kind']})" for r in rounds]}
-    elif fmt not in QF.FORMATS:  # trivia (also the fallback when listfill fails)
+    elif fmt not in QF.FORMATS and fmt != "worksheet":  # trivia (also the fallback when listfill fails)
         names = {v: k for k, v in Q.CATEGORIES.items()}
         arms = ab_arms(fresh({"category": list(names), "hook": HOOKS, "ending": ["loop", "comment_q"]}, ["category", "hook"]))
         if a.ending: arms["ending"] = a.ending

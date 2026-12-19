@@ -181,3 +181,11 @@ Not changed (see the commit): made-up stats ("2% get this"), forcing a voice (th
 - Karaoke highlight off (estimated word times hit the wrong words).
 - Fact cards: first sentence only, 62 px Black, max 2 lines; reveal hold timed to that sentence. Fake / odd flag reasons name the colour ("The blue and red are swapped.", "The yellow detail is missing.").
 - Content: listfill uses only medium + hard items; Brazil and New Zealand emoji are easy (not openers or final); trivia / genius reject estimate stats (`questions.STAT`).
+
+## 9. Worksheet format v1.1 (src/worksheet.py, 19 December 2026)
+Main format per section 0, A/B-tested against the slide formats through the `format` arm (learn.FORMAT_PRIOR worksheet 0.80 ≈ 44% of quiz Shorts until every prior format has 4 ripe uploads). voice / music / hook_style arms apply; count does not (always 10).
+- Paper worksheet on a desk, themed title (data/worksheet_packs.json: 23 packs, 414 original fact-checked questions, 4 titles each), 10 numbered rows visible from frame 0 with EASY / MED / HARD tags, 3 easy + 4 medium + 3 hard sorted easy -> hard.
+- Per row: highlighter sweep, 124 px ring with the seconds inside (blue, orange <= 2 s, red last second, pulse per tick), think 3.6 / 4.4 / 5.4 s by difficulty, pen writes the answer in blue handwriting (Caveat, OFL) with a scribble sound, red tick. Red circle = question counter "Q3/10"; end: "?/10" + sticky note over the title ("How many did you get? Comment your score!" + tier key 0-4 Rookie ... 10 Genius), all answers stay visible, loop fade.
+- Fake-viewer panel (3 personas) on v1 scored 5, 6, 6/10. v1.1 fixed: pen parks at the right paper edge while you think (never covers text / ring / score), row 1 + ring from frame 0 with the hook spoken over it, bigger ring with a digit, difficulty pacing (~63 s instead of 69), question text stops at x 880, end card no longer covers answers, counter instead of a self-graded 10/10.
+- Not done yet (backlog): fake-out row (pen writes the common wrong answer, red scribble, rewrites) at Q5-6 for a mid-video pattern break; needs a `wrong` field in the packs.
+- Render ~0.4x realtime on the dev box (cached base pages, only the current row is redrawn).

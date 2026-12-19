@@ -1,0 +1,2351 @@
+{
+ "_note": "Worksheet quiz packs (src/worksheet.py). Original questions, written + adversarially fact-checked 2026-12-19. q <= 40 chars, a <= 16.",
+ "packs": [
+  {
+   "id": "usa",
+   "name": "USA",
+   "titles": [
+    "Only 1% Can Pass This USA Quiz",
+    "Can You Get 10/10 On This USA Quiz?",
+    "Only True Americans Pass This Quiz",
+    "How Well Do You Really Know the USA?"
+   ],
+   "questions": [
+    {
+     "q": "Capital of the USA?",
+     "a": "Washington, DC",
+     "difficulty": "easy"
+    },
+    {
+     "q": "First US president?",
+     "a": "Washington",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Largest US state by area?",
+     "a": "Alaska",
+     "difficulty": "easy"
+    },
+    {
+     "q": "State shaped like a mitten?",
+     "a": "Michigan",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How many US states?",
+     "a": "50",
+     "difficulty": "easy"
+    },
+    {
+     "q": "City of the Golden Gate Bridge?",
+     "a": "San Francisco",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Capital of Texas?",
+     "a": "Austin",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Mount Rushmore's state?",
+     "a": "South Dakota",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Smallest US state by area?",
+     "a": "Rhode Island",
+     "difficulty": "medium"
+    },
+    {
+     "q": "The Aloha State?",
+     "a": "Hawaii",
+     "difficulty": "medium"
+    },
+    {
+     "q": "President on the $5 bill?",
+     "a": "Lincoln",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Statue of Liberty's city?",
+     "a": "New York City",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Capital of California?",
+     "a": "Sacramento",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Nicknamed 'The First State'?",
+     "a": "Delaware",
+     "difficulty": "hard"
+    },
+    {
+     "q": "President on the $50 bill?",
+     "a": "Ulysses Grant",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Capital of Vermont?",
+     "a": "Montpelier",
+     "difficulty": "hard"
+    },
+    {
+     "q": "The Grand Canyon State?",
+     "a": "Arizona",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Third US president?",
+     "a": "Jefferson",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "only_true_2000s_kids",
+   "name": "2000s Kids",
+   "titles": [
+    "Only True 2000s Kids Can Pass This Quiz",
+    "Only 1% of 2000s Kids Get 10/10",
+    "2000s Kids Will Ace This Nostalgia Quiz",
+    "Can You Pass This 2000s Kids Quiz?"
+   ],
+   "questions": [
+    {
+     "q": "SpongeBob's pet snail?",
+     "a": "Gary",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Apple's music player of 2001?",
+     "a": "iPod",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Ogre who lives in a swamp?",
+     "a": "Shrek",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Phineas's stepbrother?",
+     "a": "Ferb",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Hannah Montana's real first name?",
+     "a": "Miley",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Dora's monkey friend?",
+     "a": "Boots",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Sony's 2006 console?",
+     "a": "PlayStation 3",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Kim Possible's sidekick?",
+     "a": "Ron Stoppable",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Pet site with Neopoints?",
+     "a": "Neopets",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Dolls with a passion for fashion?",
+     "a": "Bratz",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Lizzie McGuire's little brother?",
+     "a": "Matt",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Site where Tom was your friend?",
+     "a": "MySpace",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Halo's armored hero?",
+     "a": "Master Chief",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Fairly OddParents' kid?",
+     "a": "Timmy Turner",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Zack and Cody's hotel?",
+     "a": "Tipton",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Jimmy Neutron's robot dog?",
+     "a": "Goddard",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Year the first iPhone came out?",
+     "a": "2007",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Napoleon Dynamite's brother?",
+     "a": "Kip",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "only_true_90s_kids",
+   "name": "90s Kids",
+   "titles": [
+    "Only True 90s Kids Can Pass This Quiz",
+    "Only 1% of 90s Kids Get 10/10",
+    "Can You Pass This 90s Nostalgia Quiz?",
+    "90s Kids Will Ace This Quiz"
+   ],
+   "questions": [
+    {
+     "q": "Furry talking toy of 1998?",
+     "a": "Furby",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Ross and Rachel's sitcom?",
+     "a": "Friends",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Disney lion movie of 1994?",
+     "a": "The Lion King",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Ninja Turtle with nunchucks?",
+     "a": "Michelangelo",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Mario's brother in green?",
+     "a": "Luigi",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Keychain pet you had to feed?",
+     "a": "Tamagotchi",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Fresh Prince's first name?",
+     "a": "Will",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Doug Funnie's best friend?",
+     "a": "Skeeter",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Rugrats' bossy 3-year-old?",
+     "a": "Angelica",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Baby Spice's first name?",
+     "a": "Emma",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Pokedex entry #1?",
+     "a": "Bulbasaur",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Sega's blue hedgehog?",
+     "a": "Sonic",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Played Jack in Titanic (1997)?",
+     "a": "DiCaprio",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Boy Meets World's main boy?",
+     "a": "Cory",
+     "difficulty": "hard"
+    },
+    {
+     "q": "90s TV dog who loved books?",
+     "a": "Wishbone",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Toy Story's toy-wrecking kid?",
+     "a": "Sid",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Toys with heart-shaped tags?",
+     "a": "Beanie Babies",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Year the N64 launched in the US?",
+     "a": "1996",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "bible",
+   "name": "Bible",
+   "titles": [
+    "Only 1% Can Pass This Bible Quiz",
+    "Can You Get 10/10 On This Bible Quiz?",
+    "Only True Bible Readers Pass This",
+    "How Well Do You Know the Bible?"
+   ],
+   "questions": [
+    {
+     "q": "First man God created?",
+     "a": "Adam",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Who built the ark?",
+     "a": "Noah",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Who defeated Goliath?",
+     "a": "David",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Town where Jesus was born?",
+     "a": "Bethlehem",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Mother of Jesus?",
+     "a": "Mary",
+     "difficulty": "easy"
+    },
+    {
+     "q": "First book of the Bible?",
+     "a": "Genesis",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Swallowed by a great fish?",
+     "a": "Jonah",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Led Israel out of Egypt?",
+     "a": "Moses",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Strongman with long hair?",
+     "a": "Samson",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Adam's son who killed Abel?",
+     "a": "Cain",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Apostle who betrayed Jesus?",
+     "a": "Judas",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Number of plagues of Egypt?",
+     "a": "10",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Thrown into the lions' den?",
+     "a": "Daniel",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Last book of the Bible?",
+     "a": "Revelation",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Oldest man in the Bible?",
+     "a": "Methuselah",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Mother of Isaac?",
+     "a": "Sarah",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Moses's older brother?",
+     "a": "Aaron",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Ruth's mother-in-law?",
+     "a": "Naomi",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "world_capitals",
+   "name": "Capitals",
+   "titles": [
+    "Only 1% Can Name These 10 Capitals",
+    "Can You Get 10/10 On This Capitals Quiz?",
+    "Only Geography Geniuses Pass This",
+    "Name the Capital: How Many Can You Get?"
+   ],
+   "questions": [
+    {
+     "q": "Capital of France?",
+     "a": "Paris",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Capital of Japan?",
+     "a": "Tokyo",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Capital of Italy?",
+     "a": "Rome",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Capital of England?",
+     "a": "London",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Capital of Egypt?",
+     "a": "Cairo",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Capital of Spain?",
+     "a": "Madrid",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Capital of Canada?",
+     "a": "Ottawa",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Capital of Australia?",
+     "a": "Canberra",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Capital of Brazil?",
+     "a": "Brasilia",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Capital of Turkey?",
+     "a": "Ankara",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Capital of Argentina?",
+     "a": "Buenos Aires",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Capital of Norway?",
+     "a": "Oslo",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Capital of Kenya?",
+     "a": "Nairobi",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Capital of Nigeria?",
+     "a": "Abuja",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Capital of Mongolia?",
+     "a": "Ulaanbaatar",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Capital of Morocco?",
+     "a": "Rabat",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Capital of Iceland?",
+     "a": "Reykjavik",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Capital of New Zealand?",
+     "a": "Wellington",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "opposites",
+   "name": "Opposites",
+   "titles": [
+    "Name the Opposite of These 10 Words",
+    "Only 1% Get All 10 Opposites Right",
+    "Can You Name All 10 Opposites?",
+    "Only Word Geniuses Pass This Quiz"
+   ],
+   "questions": [
+    {
+     "q": "Opposite of 'hot'?",
+     "a": "Cold",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Opposite of 'up'?",
+     "a": "Down",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Opposite of 'day'?",
+     "a": "Night",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Opposite of 'north'?",
+     "a": "South",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Opposite of 'full'?",
+     "a": "Empty",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Opposite of 'win'?",
+     "a": "Lose",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Opposite of 'maximum'?",
+     "a": "Minimum",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Opposite of 'inhale'?",
+     "a": "Exhale",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Opposite of 'ascend'?",
+     "a": "Descend",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Opposite of 'exterior'?",
+     "a": "Interior",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Opposite of 'import'?",
+     "a": "Export",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Opposite of 'majority'?",
+     "a": "Minority",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Opposite of 'include'?",
+     "a": "Exclude",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Opposite of 'optimist'?",
+     "a": "Pessimist",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Opposite of 'synonym'?",
+     "a": "Antonym",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Opposite of 'convex'?",
+     "a": "Concave",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Opposite of 'zenith'?",
+     "a": "Nadir",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Opposite of 'benevolent'?",
+     "a": "Malevolent",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "name": "Animals",
+   "titles": [
+    "Only 1% Can Pass This Animal Quiz",
+    "Can You Get 10/10 On This Animal Quiz?",
+    "Only Animal Experts Pass This Quiz",
+    "How Well Do You Know Animals?"
+   ],
+   "questions": [
+    {
+     "q": "Largest animal alive today?",
+     "a": "Blue whale",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Fastest land animal?",
+     "a": "Cheetah",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Baby dog?",
+     "a": "Puppy",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Animal with a trunk?",
+     "a": "Elephant",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Tallest living animal?",
+     "a": "Giraffe",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Called the king of the jungle?",
+     "a": "Lion",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Baby kangaroo?",
+     "a": "Joey",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Group of lions?",
+     "a": "Pride",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Only mammal that truly flies?",
+     "a": "Bat",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Bird that can fly backward?",
+     "a": "Hummingbird",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How many legs does a spider have?",
+     "a": "8",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Bear that mostly eats bamboo?",
+     "a": "Panda",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Largest living bird?",
+     "a": "Ostrich",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Group of crows?",
+     "a": "Murder",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Hearts in an octopus?",
+     "a": "3",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Baby swan?",
+     "a": "Cygnet",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Baby owl?",
+     "a": "Owlet",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Male honeybee?",
+     "a": "Drone",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "space_planets",
+   "name": "Space",
+   "titles": [
+    "Only Geniuses Get 10/10 On This Space Quiz",
+    "Can You Pass This Space Quiz?",
+    "Only 1% Can Pass This Planets Quiz",
+    "Think You Know Space? Prove It"
+   ],
+   "questions": [
+    {
+     "q": "Closest planet to the Sun?",
+     "a": "Mercury",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Which is the Red Planet?",
+     "a": "Mars",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Largest planet?",
+     "a": "Jupiter",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Star at our solar system's center?",
+     "a": "Sun",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Planet most famous for rings?",
+     "a": "Saturn",
+     "difficulty": "easy"
+    },
+    {
+     "q": "First man to walk on the Moon?",
+     "a": "Neil Armstrong",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Hottest planet?",
+     "a": "Venus",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Our galaxy's name?",
+     "a": "Milky Way",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Planet that spins on its side?",
+     "a": "Uranus",
+     "difficulty": "medium"
+    },
+    {
+     "q": "US space agency?",
+     "a": "NASA",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Pluto is now called a...?",
+     "a": "Dwarf planet",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Year of the first Moon landing?",
+     "a": "1969",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Farthest planet from the Sun?",
+     "a": "Neptune",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Largest moon of Jupiter?",
+     "a": "Ganymede",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Largest moon of Saturn?",
+     "a": "Titan",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Giant volcano on Mars?",
+     "a": "Olympus Mons",
+     "difficulty": "hard"
+    },
+    {
+     "q": "First human in space?",
+     "a": "Yuri Gagarin",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Mars's moons: Phobos and...?",
+     "a": "Deimos",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "human_body",
+   "name": "Human Body",
+   "titles": [
+    "Can You Get 10/10 On This Human Body Quiz?",
+    "Only 1% Know These Human Body Facts",
+    "Doctors Pass This Quiz. Can You?",
+    "How Well Do You Know Your Own Body?"
+   ],
+   "questions": [
+    {
+     "q": "Organ that pumps blood?",
+     "a": "Heart",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Largest organ of the body?",
+     "a": "Skin",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How many lungs do you have?",
+     "a": "2",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Bone that protects the brain?",
+     "a": "Skull",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Organ you think with?",
+     "a": "Brain",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Body part you hear with?",
+     "a": "Ear",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Longest bone in the body?",
+     "a": "Femur",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Bones in an adult body?",
+     "a": "206",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Universal donor blood type?",
+     "a": "O negative",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Organs that make urine?",
+     "a": "Kidneys",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Colored part of the eye?",
+     "a": "Iris",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Teeth in a full adult set?",
+     "a": "32",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Tube from mouth to stomach?",
+     "a": "Esophagus",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Smallest bone in the body?",
+     "a": "Stapes",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Largest artery in the body?",
+     "a": "Aorta",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Medical name for kneecap?",
+     "a": "Patella",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Organ that makes insulin?",
+     "a": "Pancreas",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Protein that carries oxygen?",
+     "a": "Hemoglobin",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "world_food",
+   "name": "World Food",
+   "titles": [
+    "Only True Foodies Can Pass This Quiz",
+    "Can You Get 10/10 On This World Food Quiz?",
+    "Only 1% Can Pass This Food Quiz",
+    "Name The Country Behind These Foods"
+   ],
+   "questions": [
+    {
+     "q": "Sushi comes from which country?",
+     "a": "Japan",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Main ingredient in guacamole?",
+     "a": "Avocado",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Tacos come from which country?",
+     "a": "Mexico",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Pizza Margherita's country?",
+     "a": "Italy",
+     "difficulty": "easy"
+    },
+    {
+     "q": "French fries are made from?",
+     "a": "Potatoes",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Pad thai's home country?",
+     "a": "Thailand",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Paella comes from which country?",
+     "a": "Spain",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Kimchi comes from which country?",
+     "a": "Korea",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Main grain in risotto?",
+     "a": "Rice",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Tofu is made from?",
+     "a": "Soybeans",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Feta cheese comes from?",
+     "a": "Greece",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Main herb in pesto?",
+     "a": "Basil",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Hummus is made from?",
+     "a": "Chickpeas",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Poutine comes from which country?",
+     "a": "Canada",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Borscht's main vegetable?",
+     "a": "Beets",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Grain used to make injera?",
+     "a": "Teff",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Tzatziki's main vegetable?",
+     "a": "Cucumber",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Haggis is from which country?",
+     "a": "Scotland",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "disney_pixar",
+   "name": "Disney",
+   "titles": [
+    "Only True Disney Fans Can Pass This Quiz",
+    "Can You Get 10/10 On This Disney Quiz?",
+    "Only 1% Can Pass This Pixar Quiz",
+    "Grew Up On Disney? Prove It"
+   ],
+   "questions": [
+    {
+     "q": "Frozen's snowman?",
+     "a": "Olaf",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Simba's dad in The Lion King?",
+     "a": "Mufasa",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Toy Story's cowboy?",
+     "a": "Woody",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Lost clownfish in Pixar film?",
+     "a": "Nemo",
+     "difficulty": "easy"
+    },
+    {
+     "q": "The Little Mermaid's name?",
+     "a": "Ariel",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Mickey's girlfriend?",
+     "a": "Minnie",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Toy Story's space ranger?",
+     "a": "Buzz Lightyear",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Rat chef in Ratatouille?",
+     "a": "Remy",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Elsa's sister?",
+     "a": "Anna",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Aladdin's monkey?",
+     "a": "Abu",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Demigod in Moana?",
+     "a": "Maui",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Robot that WALL-E falls for?",
+     "a": "EVE",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Lightning McQueen's number?",
+     "a": "95",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Talking dog in Up?",
+     "a": "Dug",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Ariel's crab friend?",
+     "a": "Sebastian",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Belle's father?",
+     "a": "Maurice",
+     "difficulty": "hard"
+    },
+    {
+     "q": "First Pixar feature film?",
+     "a": "Toy Story",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Jasmine's pet tiger?",
+     "a": "Rajah",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "science_basics",
+   "name": "Science",
+   "titles": [
+    "Are You Smarter Than A 5th Grader?",
+    "Can You Pass This 5th Grade Science Quiz?",
+    "Only 1% Can Pass This Science Quiz",
+    "Most Adults Fail This Science Quiz"
+   ],
+   "questions": [
+    {
+     "q": "Water freezes at how many °F?",
+     "a": "32",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Formula H2O is what?",
+     "a": "Water",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Force that pulls things down?",
+     "a": "Gravity",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Water boils at how many °C?",
+     "a": "100",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Opposite of a magnet's north?",
+     "a": "South",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Gas we need to breathe?",
+     "a": "Oxygen",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Solid turning to liquid is called?",
+     "a": "Melting",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Animal that eats only plants?",
+     "a": "Herbivore",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Center of an atom?",
+     "a": "Nucleus",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Gas plants use to make food?",
+     "a": "Carbon dioxide",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Gas turning to liquid is called?",
+     "a": "Condensation",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How plants make their food?",
+     "a": "Photosynthesis",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Hardest natural mineral?",
+     "a": "Diamond",
+     "difficulty": "medium"
+    },
+    {
+     "q": "SI unit of force?",
+     "a": "Newton",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Chemical symbol for gold?",
+     "a": "Au",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Na is the symbol for?",
+     "a": "Sodium",
+     "difficulty": "hard"
+    },
+    {
+     "q": "pH of pure water?",
+     "a": "7",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Animal with a backbone is a...?",
+     "a": "Vertebrate",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "mental_math",
+   "name": "Mental Math",
+   "titles": [
+    "Can You Do This Math Without A Calculator?",
+    "Only 1% Can Pass This Mental Math Quiz",
+    "Only Geniuses Get 10/10 On This Math Quiz",
+    "Solve These 10 In Your Head"
+   ],
+   "questions": [
+    {
+     "q": "7 × 8 = ?",
+     "a": "56",
+     "difficulty": "easy"
+    },
+    {
+     "q": "15 + 27 = ?",
+     "a": "42",
+     "difficulty": "easy"
+    },
+    {
+     "q": "100 − 37 = ?",
+     "a": "63",
+     "difficulty": "easy"
+    },
+    {
+     "q": "9 × 9 = ?",
+     "a": "81",
+     "difficulty": "easy"
+    },
+    {
+     "q": "60 ÷ 4 = ?",
+     "a": "15",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Half of 90 = ?",
+     "a": "45",
+     "difficulty": "easy"
+    },
+    {
+     "q": "12 × 12 = ?",
+     "a": "144",
+     "difficulty": "medium"
+    },
+    {
+     "q": "25% of 200 = ?",
+     "a": "50",
+     "difficulty": "medium"
+    },
+    {
+     "q": "13 × 7 = ?",
+     "a": "91",
+     "difficulty": "medium"
+    },
+    {
+     "q": "3 cubed = ?",
+     "a": "27",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Square root of 169 = ?",
+     "a": "13",
+     "difficulty": "medium"
+    },
+    {
+     "q": "1000 − 387 = ?",
+     "a": "613",
+     "difficulty": "medium"
+    },
+    {
+     "q": "15 × 15 = ?",
+     "a": "225",
+     "difficulty": "medium"
+    },
+    {
+     "q": "17 × 23 = ?",
+     "a": "391",
+     "difficulty": "hard"
+    },
+    {
+     "q": "2 to the 10th power = ?",
+     "a": "1024",
+     "difficulty": "hard"
+    },
+    {
+     "q": "48 × 25 = ?",
+     "a": "1200",
+     "difficulty": "hard"
+    },
+    {
+     "q": "999 + 999 + 999 = ?",
+     "a": "2997",
+     "difficulty": "hard"
+    },
+    {
+     "q": "1/8 as a percent = ?",
+     "a": "12.5%",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "inventors",
+   "name": "Inventors",
+   "titles": [
+    "Can You Name These Famous Inventors?",
+    "Only 1% Can Pass This Inventors Quiz",
+    "Can You Get 10/10 On This Inventions Quiz?",
+    "Only Geniuses Know Who Invented These"
+   ],
+   "questions": [
+    {
+     "q": "Wright brothers invented the?",
+     "a": "Airplane",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Steve Jobs co-founded what?",
+     "a": "Apple",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Microsoft co-founder Bill...?",
+     "a": "Gates",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Who wrote E = mc²?",
+     "a": "Einstein",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Model T car maker Henry...?",
+     "a": "Ford",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Alexander Graham Bell's device?",
+     "a": "Telephone",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Gutenberg invented the?",
+     "a": "Printing press",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Who discovered penicillin?",
+     "a": "Fleming",
+     "difficulty": "medium"
+    },
+    {
+     "q": "AC power pioneer Nikola...?",
+     "a": "Tesla",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Dynamite inventor Alfred...?",
+     "a": "Nobel",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Laws of motion scientist?",
+     "a": "Newton",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Dot-dash code inventor Samuel?",
+     "a": "Morse",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Facebook founder Mark...?",
+     "a": "Zuckerberg",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Edison's sound-recording device?",
+     "a": "Phonograph",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Inventor of the web, Tim...?",
+     "a": "Berners-Lee",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Inventor of the cotton gin?",
+     "a": "Eli Whitney",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Edison was the Wizard of...?",
+     "a": "Menlo Park",
+     "difficulty": "hard"
+    },
+    {
+     "q": "First polio vaccine maker?",
+     "a": "Jonas Salk",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "geography",
+   "name": "Geography",
+   "titles": [
+    "Only 1% Can Pass This Geography Quiz",
+    "Can You Get 10/10 On This Geography Quiz?",
+    "Only Geniuses Pass This World Quiz",
+    "Think You Know The World? Prove It"
+   ],
+   "questions": [
+    {
+     "q": "Largest ocean on Earth?",
+     "a": "Pacific",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Capital of France?",
+     "a": "Paris",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Highest mountain above sea level?",
+     "a": "Everest",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Country shaped like a boot?",
+     "a": "Italy",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Largest country by area?",
+     "a": "Russia",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Continent where Egypt is?",
+     "a": "Africa",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Capital of Canada?",
+     "a": "Ottawa",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Capital of Australia?",
+     "a": "Canberra",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Longest river in Europe?",
+     "a": "Volga",
+     "difficulty": "medium"
+    },
+    {
+     "q": "River that flows through London?",
+     "a": "Thames",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Largest hot desert?",
+     "a": "Sahara",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Smallest country in the world?",
+     "a": "Vatican City",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Mountain range with Everest?",
+     "a": "Himalayas",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Capital of Mongolia?",
+     "a": "Ulaanbaatar",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Lake Titicaca: Peru and...?",
+     "a": "Bolivia",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Deepest ocean trench?",
+     "a": "Mariana Trench",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Tallest waterfall on land?",
+     "a": "Angel Falls",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Capital of New Zealand?",
+     "a": "Wellington",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "name": "Sports",
+   "titles": [
+    "Only True Sports Fans Get 10/10 On This Quiz",
+    "Can You Pass This Sports Quiz?",
+    "Only 1% Can Pass This Sports Quiz",
+    "Think You Know Sports? Prove It"
+   ],
+   "questions": [
+    {
+     "q": "Soccer players per team on field?",
+     "a": "11",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Points for a touchdown?",
+     "a": "6",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Michael Jordan's sport?",
+     "a": "Basketball",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Holes in a standard golf round?",
+     "a": "18",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Sport played at Wimbledon?",
+     "a": "Tennis",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Usain Bolt's home country?",
+     "a": "Jamaica",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Rings on the Olympic flag?",
+     "a": "5",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Baseball fielders per team?",
+     "a": "9",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Sport using a shuttlecock?",
+     "a": "Badminton",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Pele's home country?",
+     "a": "Brazil",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Basketball free throw points?",
+     "a": "1",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Marathon length in miles?",
+     "a": "26.2",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Strikes for a baseball strikeout?",
+     "a": "3",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Perfect score in bowling?",
+     "a": "300",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Points for a rugby union try?",
+     "a": "5",
+     "difficulty": "hard"
+    },
+    {
+     "q": "City of the first modern Olympics?",
+     "a": "Athens",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Rugby union players per side?",
+     "a": "15",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Top score with 3 darts?",
+     "a": "180",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "name": "History",
+   "titles": [
+    "Only History Buffs Get 10/10 On This Quiz",
+    "Can You Pass This History Quiz?",
+    "Only 1% Can Pass This History Quiz",
+    "Did You Pay Attention In History Class?"
+   ],
+   "questions": [
+    {
+     "q": "First US president?",
+     "a": "Washington",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Columbus reached America in?",
+     "a": "1492",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Country of the Giza pyramids?",
+     "a": "Egypt",
+     "difficulty": "easy"
+    },
+    {
+     "q": "First man on the Moon?",
+     "a": "Armstrong",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Year of US independence?",
+     "a": "1776",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Lincoln was president number?",
+     "a": "16",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Queen Elizabeth I's father?",
+     "a": "Henry VIII",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Who painted the Mona Lisa?",
+     "a": "Da Vinci",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Year the Berlin Wall fell?",
+     "a": "1989",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Emperor exiled to Elba?",
+     "a": "Napoleon",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Year of the first Moon landing?",
+     "a": "1969",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Pilgrims' ship in 1620?",
+     "a": "Mayflower",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Year the Wright brothers flew?",
+     "a": "1903",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Year Magna Carta was sealed?",
+     "a": "1215",
+     "difficulty": "hard"
+    },
+    {
+     "q": "First emperor of Rome?",
+     "a": "Augustus",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Who wrote the 95 Theses?",
+     "a": "Martin Luther",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Battle of Hastings year?",
+     "a": "1066",
+     "difficulty": "hard"
+    },
+    {
+     "q": "City of the Colosseum?",
+     "a": "Rome",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "music_legends",
+   "name": "Music Legends",
+   "titles": [
+    "Only True Music Fans Get 10/10 On This Quiz",
+    "Can You Name These Music Legends?",
+    "Only 1% Can Pass This Music Quiz",
+    "Real Music Lovers Ace This Quiz"
+   ],
+   "questions": [
+    {
+     "q": "King of Pop's last name?",
+     "a": "Jackson",
+     "difficulty": "easy"
+    },
+    {
+     "q": "The 'King of Rock and Roll'?",
+     "a": "Elvis",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Ringo Starr's famous band?",
+     "a": "The Beatles",
+     "difficulty": "easy"
+    },
+    {
+     "q": "'Single Ladies' singer?",
+     "a": "Beyonce",
+     "difficulty": "easy"
+    },
+    {
+     "q": "'Purple Rain' singer?",
+     "a": "Prince",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Queen singer Freddie ___?",
+     "a": "Mercury",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Year 'Thriller' came out?",
+     "a": "1982",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Rolling Stones lead singer?",
+     "a": "Mick Jagger",
+     "difficulty": "medium"
+    },
+    {
+     "q": "'Like a Prayer' singer?",
+     "a": "Madonna",
+     "difficulty": "medium"
+    },
+    {
+     "q": "'Bohemian Rhapsody' band?",
+     "a": "Queen",
+     "difficulty": "medium"
+    },
+    {
+     "q": "'Rolling in the Deep' singer?",
+     "a": "Adele",
+     "difficulty": "medium"
+    },
+    {
+     "q": "'Smells Like Teen Spirit' band?",
+     "a": "Nirvana",
+     "difficulty": "medium"
+    },
+    {
+     "q": "'Hotel California' band?",
+     "a": "Eagles",
+     "difficulty": "medium"
+    },
+    {
+     "q": "'Stairway to Heaven' band?",
+     "a": "Led Zeppelin",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Elvis's Memphis mansion?",
+     "a": "Graceland",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Beatles' home city?",
+     "a": "Liverpool",
+     "difficulty": "hard"
+    },
+    {
+     "q": "ABBA's home country?",
+     "a": "Sweden",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Queen of Soul's first name?",
+     "a": "Aretha",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "car_logos",
+   "name": "Car Logos",
+   "titles": [
+    "Only Car Lovers Get 10/10 On This Logo Quiz",
+    "Can You Name These Car Brands?",
+    "Only 1% Can Pass This Car Logo Quiz",
+    "Guess The Car Brand From Its Logo"
+   ],
+   "questions": [
+    {
+     "q": "Brand with a four rings logo?",
+     "a": "Audi",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Brand with a blue oval logo?",
+     "a": "Ford",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Italian brand, prancing horse?",
+     "a": "Ferrari",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Brand with a three-point star?",
+     "a": "Mercedes-Benz",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Company behind the Model 3?",
+     "a": "Tesla",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Brand of the classic Beetle?",
+     "a": "Volkswagen",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Brand with a raging bull logo?",
+     "a": "Lamborghini",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Brand with a bowtie logo?",
+     "a": "Chevrolet",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Brand with a leaping cat logo?",
+     "a": "Jaguar",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Brand with a trident logo?",
+     "a": "Maserati",
+     "difficulty": "medium"
+    },
+    {
+     "q": "French brand with a lion logo?",
+     "a": "Peugeot",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Brand with six stars logo?",
+     "a": "Subaru",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Maker of the 911 sports car?",
+     "a": "Porsche",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Brand with a three-diamond logo?",
+     "a": "Mitsubishi",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Brand with a winged 'B' logo?",
+     "a": "Bentley",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Brand with a cross and serpent?",
+     "a": "Alfa Romeo",
+     "difficulty": "hard"
+    },
+    {
+     "q": "French brand, diamond logo?",
+     "a": "Renault",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Spirit of Ecstasy brand?",
+     "a": "Rolls-Royce",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "christmas",
+   "name": "Christmas",
+   "titles": [
+    "Only True Christmas Fans Get 10/10",
+    "Can You Pass This Christmas Quiz?",
+    "Only 1% Can Pass This Christmas Quiz",
+    "How Well Do You Know Christmas?"
+   ],
+   "questions": [
+    {
+     "q": "Santa's red-nosed reindeer?",
+     "a": "Rudolph",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Date of Christmas Day?",
+     "a": "December 25",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Frosty is a what?",
+     "a": "Snowman",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Where does Santa live?",
+     "a": "North Pole",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Green grump who stole Christmas?",
+     "a": "The Grinch",
+     "difficulty": "easy"
+    },
+    {
+     "q": "The night before Christmas?",
+     "a": "Christmas Eve",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Reindeer count with Rudolph?",
+     "a": "9",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Tree in '12 Days of Christmas'?",
+     "a": "Pear tree",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Scrooge's first name?",
+     "a": "Ebenezer",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Festival with 8 nights of candles?",
+     "a": "Hanukkah",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Christmas plant you kiss under?",
+     "a": "Mistletoe",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Jingle Bells sleigh: one-___?",
+     "a": "Horse",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Author of 'A Christmas Carol'?",
+     "a": "Dickens",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Tiny Tim's last name?",
+     "a": "Cratchit",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Poinsettia's native country?",
+     "a": "Mexico",
+     "difficulty": "hard"
+    },
+    {
+     "q": "The Grinch's dog?",
+     "a": "Max",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Lords a-leaping in the song?",
+     "a": "Ten",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Reindeer named for lightning?",
+     "a": "Blitzen",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "kids_cartoons",
+   "name": "Cartoons",
+   "titles": [
+    "Only True Cartoon Fans Get 10/10",
+    "Can You Pass This Cartoon Quiz?",
+    "Only 1% Can Pass This Cartoon Quiz",
+    "Did You Watch These Cartoons As A Kid?"
+   ],
+   "questions": [
+    {
+     "q": "SpongeBob's starfish friend?",
+     "a": "Patrick",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Mickey Mouse's dog?",
+     "a": "Pluto",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Bugs Bunny's favorite snack?",
+     "a": "Carrot",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Homer Simpson's wife?",
+     "a": "Marge",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Dora's monkey friend?",
+     "a": "Boots",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Fred Flintstone's wife?",
+     "a": "Wilma",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Charlie Brown's dog?",
+     "a": "Snoopy",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Peppa Pig's little brother?",
+     "a": "George",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Shaggy's Great Dane?",
+     "a": "Scooby-Doo",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Popeye's power food?",
+     "a": "Spinach",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Color of the Smurfs?",
+     "a": "Blue",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Road Runner's chaser?",
+     "a": "Wile E. Coyote",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Pooh's gloomy donkey friend?",
+     "a": "Eeyore",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Flintstones' hometown?",
+     "a": "Bedrock",
+     "difficulty": "hard"
+    },
+    {
+     "q": "SpongeBob's pet snail?",
+     "a": "Gary",
+     "difficulty": "hard"
+    },
+    {
+     "q": "The Jetsons' family dog?",
+     "a": "Astro",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Plankton's restaurant?",
+     "a": "Chum Bucket",
+     "difficulty": "hard"
+    },
+    {
+     "q": "The Smurfs' evil wizard?",
+     "a": "Gargamel",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "words_grammar",
+   "name": "Grammar",
+   "titles": [
+    "Only Grammar Geniuses Get 10/10",
+    "Can You Pass This English Quiz?",
+    "Only 1% Can Pass This Grammar Quiz",
+    "Smarter Than A 5th Grader? Prove It"
+   ],
+   "questions": [
+    {
+     "q": "Plural of 'mouse'?",
+     "a": "Mice",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Opposite of 'always'?",
+     "a": "Never",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Plural of 'child'?",
+     "a": "Children",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Past tense of 'go'?",
+     "a": "Went",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Letters in the English alphabet?",
+     "a": "26",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Plural of 'tooth'?",
+     "a": "Teeth",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Plural of 'goose'?",
+     "a": "Geese",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Past tense of 'swim'?",
+     "a": "Swam",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Plural of 'sheep'?",
+     "a": "Sheep",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Past tense of 'catch'?",
+     "a": "Caught",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Opposite of 'maximum'?",
+     "a": "Minimum",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Plural of 'ox'?",
+     "a": "Oxen",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Silent letter in 'knife'?",
+     "a": "K",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Plural of 'crisis'?",
+     "a": "Crises",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Plural of 'phenomenon'?",
+     "a": "Phenomena",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Past tense of 'seek'?",
+     "a": "Sought",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Opposite of 'synonym'?",
+     "a": "Antonym",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Plural of 'criterion'?",
+     "a": "Criteria",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "ocean_life",
+   "name": "Ocean",
+   "titles": [
+    "Only Ocean Lovers Get 10/10 On This Quiz",
+    "Can You Pass This Ocean Quiz?",
+    "Only 1% Can Pass This Sea Life Quiz",
+    "How Much Do You Know About The Ocean?"
+   ],
+   "questions": [
+    {
+     "q": "Largest ocean on Earth?",
+     "a": "Pacific",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Largest animal alive today?",
+     "a": "Blue whale",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Arms on an octopus?",
+     "a": "8",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Nemo is what kind of fish?",
+     "a": "Clownfish",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Ocean between US and Europe?",
+     "a": "Atlantic",
+     "difficulty": "easy"
+    },
+    {
+     "q": "The shark in 'Jaws'?",
+     "a": "Great white",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Smallest ocean?",
+     "a": "Arctic",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Hearts in an octopus?",
+     "a": "3",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Dory's fish species?",
+     "a": "Blue tang",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Biggest fish in the sea?",
+     "a": "Whale shark",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Largest reef: Great ___ Reef?",
+     "a": "Barrier",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Deepest ocean trench?",
+     "a": "Mariana Trench",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Seahorse parent that gives birth?",
+     "a": "The father",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Ocean around Antarctica?",
+     "a": "Southern",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Color of octopus blood?",
+     "a": "Blue",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Baby whale is called a?",
+     "a": "Calf",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Sea with no coastline?",
+     "a": "Sargasso Sea",
+     "difficulty": "hard"
+    },
+    {
+     "q": "A narwhal's tusk is a?",
+     "a": "Tooth",
+     "difficulty": "hard"
+    }
+   ]
+  }
+ ]
+}

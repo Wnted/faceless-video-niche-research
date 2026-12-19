@@ -25,9 +25,9 @@ CAPTURE_MAX_H = 54  # views_24h is only taken from a first sighting in [24, 54) 
 DUD_VIEWS, DUD_SHARE = 20, 3  # a Short under 20 views at ripeness is a dud; duds count for an option only once 3+ share it
 PRIOR_N = 4  # a dim prior steers picks until every prior option has this many ripe samples
 # quiz "format" prior from real results: every flags/emoji Short (min 785 views) beat every trivia Short (max 492), p ~ 1/252
-FORMAT_PRIOR = {"emoji": 0.40, "flags": 0.40, "trivia": 0.15, "listfill": 0.05}
+FORMAT_PRIOR = {"worksheet": 0.80, "emoji": 0.40, "flags": 0.40, "trivia": 0.15, "listfill": 0.05}  # worksheet ~44%: A/B vs the slide formats (quiz-design.md 0)
 # quiz channel "format" arm: untested formats get 2 tries each first, then Thompson sampling + EXPLORE
-QUIZ_FORMATS = ["trivia", "flags", "emoji", "thisorthat", "genius", "fakeflag", "listfill"]
+QUIZ_FORMATS = ["trivia", "flags", "emoji", "thisorthat", "genius", "fakeflag", "listfill", "worksheet"]
 # quiz A/B arms (docs/quiz-design.md section 4), replacing the old voice x7 / theme x6 / title_bar x3 arms.
 # Old weights for removed options stay in weights.json and are simply never offered again.
 QUIZ_ARMS = {"voice": ["af_bella", "af_heart", "none"],           # house voice vs challenger vs no voice
