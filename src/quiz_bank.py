@@ -135,4 +135,22 @@ LISTFILL = {
         ("eel", "Elver", "hard"), ("pigeon", "Squab", "hard"), ("hare", "Leveret", "hard"), ("turkey", "Poult", "hard"),
         ("platypus", "Puggle", "hard"), ("oyster", "Spat", "hard"), ("hawk", "Eyas", "hard"),
     ]),
+    # Bible quiz on paper: 2.0M on 5k subs (2026-12-19), quiz niche #1 two days running. Textbook answers only.
+    "bible answers": ("{p}", "{p}", [
+        ("Who built the ark?", "Noah", "easy"), ("Who was the first man?", "Adam", "easy"),
+        ("Who killed Goliath?", "David", "easy"), ("Who was swallowed by a big fish?", "Jonah", "easy"),
+        ("Who led Israel out of Egypt?", "Moses", "easy"), ("Who was thrown to the lions?", "Daniel", "easy"),
+        ("Where was Jesus born?", "Bethlehem", "easy"), ("Who betrayed Jesus?", "Judas", "easy"),
+        ("First book of the Bible?", "Genesis", "easy"), ("Whose strength was in his hair?", "Samson", "easy"),
+        ("Who denied Jesus three times?", "Peter", "easy"), ("The first garden?", "Eden", "easy"),
+        ("Who was Abraham's wife?", "Sarah", "medium"), ("Who was sold by his brothers?", "Joseph", "medium"),
+        ("The wisest king?", "Solomon", "medium"), ("Last book of the Bible?", "Revelation", "medium"),
+        ("Who killed Abel?", "Cain", "medium"), ("Who baptized Jesus?", "John the Baptist", "medium"),
+        ("Who was Moses' brother?", "Aaron", "medium"), ("Whose walls fell to trumpets?", "Jericho", "medium"),
+        ("Oldest man in the Bible?", "Methuselah", "hard"), ("Who sold his birthright for stew?", "Esau", "hard"),
+        ("Who was Ruth's mother-in-law?", "Naomi", "hard"), ("Which queen saved her people in Persia?", "Esther", "hard"),
+        ("First king of Israel?", "Saul", "hard"), ("Jacob's favorite wife?", "Rachel", "hard"),
+        ("Who went up in a chariot of fire?", "Elijah", "hard"), ("Who climbed a tree to see Jesus?", "Zacchaeus", "hard"),
+        ("Who was Moses' sister?", "Miriam", "hard"), ("Which book comes after Acts?", "Romans", "hard"),
+    ]),
 }
