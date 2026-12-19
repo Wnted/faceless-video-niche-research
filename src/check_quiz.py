@@ -84,6 +84,8 @@ for p in packs:
         if len(q["q"]) > 40: bad(f"worksheet {pid}: question too long {q['q']!r}")
         if len(q["a"]) > 16: bad(f"worksheet {pid}: answer too long {q['a']!r}")
         if q.get("difficulty") not in ("easy", "medium", "hard"): bad(f"worksheet {pid}: bad difficulty {q}")
+        if "wrong" in q and (not str(q["wrong"]).strip() or norm(q["wrong"]) == norm(q["a"]) or len(q["wrong"]) > 16):
+            bad(f"worksheet {pid}: bad fake-out wrong answer {q}")
         if _d is not None and _d.textlength(q["q"], font=_f) > 760: bad(f"worksheet {pid}: question too wide {q['q']!r}")
 print(f"worksheet: {len(packs)} packs, {sum(len(p.get('questions', [])) for p in packs)} questions")
 
