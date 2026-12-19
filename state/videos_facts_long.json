@@ -12,5 +12,20 @@
   "fp": null,
   "title": "97 Facts That Sound Fake But Are True | Compilation #1",
   "repaired": "2026-12-19: state push lost in run 50502770629; rebuilt from the run log"
+ },
+ {
+  "id": "ZEbYhM6pZ-0",
+  "published": "2026-12-19T18:09:13.313290+00:00",
+  "arms": {
+   "hook": "Facts That Will Change How You See the World",
+   "voice": "am_adam",
+   "format": "longform_facts",
+   "thumb_style": "split",
+   "lf_len": "std",
+   "lt_title": "std",
+   "slot": "18-23"
+  },
+  "fp": null,
+  "title": "78 Facts That Will Change How You See the World | Compilation #2"
  }
 ]
