@@ -1,428 +1,430 @@
 {
- "_meta": {
-  "updated": "2026-12-18 (watched pass)",
-  "source": "state/winners/2026-12-18.json + docs/winners.md + docs/winners.md \"2026-12-18 watched pass\" (frames + transcripts of 25 YT Shorts, 4 long-form, 6 TikToks)",
-  "rule": "Patterns, never someone's script, title or footage. New scripts set \"pattern\" to one of the channel's pattern keys; check_scripts.py rejects titles/hooks matching avoid."
- },
- "facts": {
-  "patterns": {
-   "why_question": "Title = one curiosity question about ONE everyday thing (Why/How/What). Hook = the surprising answer as a concrete claim, first 1.5 s. Lines explain how/why, last line loops back to the object.",
-   "what_if": "Title = 'What If You ...' physical scenario about an everyday thing or the body. Hook = the most extreme consequence. Real science only.",
-   "hidden_story": "Title = what an everyday object secretly is or was made for. Hook = the reveal.",
-   "fix_chain": "Title = 'Why/How {workers/object} {odd thing}?'. Hook = an instruction or condition that shows the problem ('Bend an empty pipe and it caves in'). Each line = one fix and the new problem it causes (so... but... so...). Last line = the finished object (loop). 45-90 s."
+  "_meta": {
+    "updated": "2026-12-19",
+    "source": "state/winners/2026-12-18.json + docs/winners.md + docs/winners.md \"2026-12-18 watched pass\" (frames + transcripts of 25 YT Shorts, 4 long-form, 6 TikToks)",
+    "rule": "Patterns, never someone's script, title or footage. New scripts set \"pattern\" to one of the channel's pattern keys; check_scripts.py rejects titles/hooks matching avoid."
   },
-  "hooks": [
-   "Answer-first: 'Pipe fitters pour sand into pipes on purpose.'",
-   "Consequence-first: 'You would be cooked in 30 seconds.'",
-   "Object + strange fact in 5-7 words",
-   "Instruction-first problem: 'Do X to {object} and {it fails}.'",
-   "Condition-first: 'If you {build/teach X}, {first failure}.'"
-  ],
-  "topics": [
-   "everyday objects",
-   "tools and trades tricks",
-   "food",
-   "the human body",
-   "household tech"
-  ],
-  "length_s": [
-   25,
-   90
-  ],
-  "title_templates": [
-   "Why Do {things} {do odd thing}?",
-   "Why {workers} {do odd thing}",
-   "What If You {did X to Y}?",
-   "How Does {object} {do impressive thing}?",
-   "Do {things} Really {claim}?",
-   "How Do {workers} {do hard thing} Without {failure}?"
-  ],
-  "ending": "Last line returns to the object in the hook so the loop restarts naturally.",
-  "avoid": [
-   "you didn't know",
-   "sound fake",
-   "facts that",
-   "mind-blowing facts",
-   "random facts"
-  ],
-  "on_screen_text": "2-4 word sentence-case white captions, thin black outline, 68-78% height; numbers/names as label pills near the top; no separate hook card needed when frame 1 shows the claim",
-  "pacing_cuts_per_10s": [
-   2,
-   3.5
-  ],
-  "loop_end": "short (<45 s): last line returns to the hook object; fix_chain: end on the finished object; story >80 s: a two-option comment question"
- },
- "facts_psych": {
-  "patterns": {
-   "why_people": "Title = 'Why do people/you {relatable behaviour}?' Hook = the counterintuitive reason (study-backed). 40-60 s.",
-   "myth_flip": "Title = 'Does {belief} mean {fear}? Psychology says the opposite.' Hook = the flip.",
-   "study_story": "One famous study told as a story with the twist result first.",
-   "scene_you": "Title = a state the viewer is in ('When someone is on your mind all the time', 'Why you can't sleep after a fight'). Hook = put the viewer inside the scene in second person, with a time or detail ('It's 12:47 am and you're wide awake'). Calm, 2.4-2.7 words/s. Shorts 45-60 s; long-form 7-9 min."
+  "facts": {
+    "patterns": {
+      "why_question": "Title = one curiosity question about ONE everyday thing (Why/How/What). Hook = the surprising answer as a concrete claim, first 1.5 s. Lines explain how/why, last line loops back to the object.",
+      "what_if": "Title = 'What If You ...' physical scenario about an everyday thing or the body. Hook = the most extreme consequence as a concrete claim. One number per line as a label pill (depth, time, record). 30-60 s, 3-7 lines, 60-150 words. Real science only; end on the everyday object/body part again. 2026-12-19: deer 6.9M (92 s), lizard 5.2M (71 s), dig-hole 1.3M on 2k subs (30 s, depth label '22 MI' + arrow), cookie-magnets 0.94M on 776 subs (33 s, persistent top title box).",
+      "hidden_story": "Title = what an everyday object secretly is or was made for. Hook = the reveal.",
+      "fix_chain": "Title = 'Why/How {workers/object} {odd thing}?'. Hook = an instruction or condition that shows the problem ('Bend an empty pipe and it caves in'). Each line = one fix and the new problem it causes (so... but... so...). Last line = the finished object (loop). 45-90 s."
+    },
+    "hooks": [
+      "Answer-first: 'Pipe fitters pour sand into pipes on purpose.'",
+      "Consequence-first: 'You would be cooked in 30 seconds.'",
+      "Object + strange fact in 5-7 words",
+      "Instruction-first problem: 'Do X to {object} and {it fails}.'",
+      "Condition-first: 'If you {build/teach X}, {first failure}.'"
+    ],
+    "topics": [
+      "everyday objects",
+      "tools and trades tricks",
+      "food",
+      "the human body",
+      "household tech"
+    ],
+    "length_s": [
+      25,
+      90
+    ],
+    "title_templates": [
+      "Why Do {things} {do odd thing}?",
+      "Why {workers} {do odd thing}",
+      "What If You {did X to Y}?",
+      "How Does {object} {do impressive thing}?",
+      "Do {things} Really {claim}?",
+      "How Do {workers} {do hard thing} Without {failure}?",
+      "What If You {did X}? (body/everyday, one number per line)"
+    ],
+    "ending": "Last line returns to the object in the hook so the loop restarts naturally.",
+    "avoid": [
+      "you didn't know",
+      "sound fake",
+      "facts that",
+      "mind-blowing facts",
+      "random facts"
+    ],
+    "on_screen_text": "2-4 word sentence-case white captions, thin black outline, 68-78% height; numbers/names as label pills near the top; no separate hook card needed when frame 1 shows the claim",
+    "pacing_cuts_per_10s": [
+      2,
+      3.5
+    ],
+    "loop_end": "short (<45 s): last line returns to the hook object; fix_chain: end on the finished object; story >80 s: a two-option comment question"
   },
-  "hooks": [
-   "Reason-first: 'Your brain treats a phone buzz like a reward.'",
-   "Flip-first: 'Bad grades don't mean you're dumb.'",
-   "Scene-first: 'It's 12:47 am and you're wide awake.'",
-   "Direct address: 'If this keeps happening to you, here is why.'"
-  ],
-  "topics": [
-   "everyday behaviour",
-   "relationships and comfort",
-   "school and work",
-   "memory",
-   "sleep",
-   "habits"
-  ],
-  "length_s": [
-   35,
-   60
-  ],
-  "title_templates": [
-   "Why Do You {behaviour}?",
-   "Why Do People {behaviour}?",
-   "Does {thing} Mean You're {fear}?",
-   "The {behaviour} Trick Your Brain Plays",
-   "When {situation}, {N} Things Happen in Your Brain",
-   "Psychology of People Who {habit}",
-   "What It Means When You {behaviour}"
-  ],
-  "ending": "End on the one-line takeaway the viewer can try today.",
-  "avoid": [
-   "dark psychology",
-   "manipulat",
-   "psychology facts you",
-   "shocking psychology"
-  ],
-  "on_screen_text": "sentence in a rounded dark box or 1 big word centre; one image per sentence; karaoke yellow word allowed",
-  "pacing_cuts_per_10s": [
-   0.2,
-   1.5
-  ],
-  "loop_end": "end on a question to the viewer ('Are you like this too?')"
- },
- "facts_es": {
-  "patterns": {
-   "why_question": "¿Por qué...? about one concrete thing",
-   "banned_list": "'{Org} PROHIBIÓ estas N cosas...' only with real, verifiable bans",
-   "what_if": "¿Qué pasaría si...?"
+  "facts_psych": {
+    "patterns": {
+      "why_people": "Title = 'Why do people/you {relatable behaviour}?' Hook = the counterintuitive reason (study-backed). 40-60 s.",
+      "myth_flip": "Title = 'Does {belief} mean {fear}? Psychology says the opposite.' Hook = the flip.",
+      "study_story": "One famous study told as a story with the twist result first.",
+      "scene_you": "Title = a state the viewer is in ('When someone is on your mind all the time', 'Why you can't sleep after a fight'). Hook = put the viewer inside the scene in second person, with a time or detail ('It's 12:47 am and you're wide awake'). Calm, 2.4-2.7 words/s. Shorts 45-60 s; long-form 7-9 min."
+    },
+    "hooks": [
+      "Reason-first: 'Your brain treats a phone buzz like a reward.'",
+      "Flip-first: 'Bad grades don't mean you're dumb.'",
+      "Scene-first: 'It's 12:47 am and you're wide awake.'",
+      "Direct address: 'If this keeps happening to you, here is why.'"
+    ],
+    "topics": [
+      "everyday behaviour",
+      "relationships and comfort",
+      "school and work",
+      "memory",
+      "sleep",
+      "habits"
+    ],
+    "length_s": [
+      35,
+      60
+    ],
+    "title_templates": [
+      "Why Do You {behaviour}?",
+      "Why Do People {behaviour}?",
+      "Does {thing} Mean You're {fear}?",
+      "The {behaviour} Trick Your Brain Plays",
+      "When {situation}, {N} Things Happen in Your Brain",
+      "Psychology of People Who {habit}",
+      "What It Means When You {behaviour}"
+    ],
+    "ending": "End on the one-line takeaway the viewer can try today.",
+    "avoid": [
+      "dark psychology",
+      "manipulat",
+      "psychology facts you",
+      "shocking psychology"
+    ],
+    "on_screen_text": "sentence in a rounded dark box or 1 big word centre; one image per sentence; karaoke yellow word allowed",
+    "pacing_cuts_per_10s": [
+      0.2,
+      1.5
+    ],
+    "loop_end": "end on a question to the viewer ('Are you like this too?')"
   },
-  "hooks": [
-   "Respuesta primero, 5-8 palabras"
-  ],
-  "topics": [
-   "objetos cotidianos",
-   "aviones y transporte",
-   "deporte",
-   "historia",
-   "cuerpo humano"
-  ],
-  "length_s": [
-   25,
-   50
-  ],
-  "title_templates": [
-   "¿Por qué {cosa} {hecho raro}?",
-   "¿Qué pasaría si {escenario}?",
-   "{Org} prohibió {cosa} por ser peligrosa"
-  ],
-  "avoid": [
-   "datos que no sabías",
-   "parecen falsos"
-  ],
-  "on_screen_text": "2-4 word sentence-case white captions, thin black outline, 68-78% height; numbers/names as label pills near the top",
-  "pacing_cuts_per_10s": [
-   2,
-   3.5
-  ],
-  "loop_end": "return to the object of the hook"
- },
- "facts_pt": {
-  "patterns": {
-   "voce_scenario": "Second-person scenario: 'Você {acorda/cai/é engolido}... Dá pra sobreviver?' answered with real science",
-   "why_question": "Por que {coisa} {fato estranho}?"
+  "facts_es": {
+    "patterns": {
+      "why_question": "¿Por qué...? about one concrete thing",
+      "banned_list": "'{Org} PROHIBIÓ estas N cosas...' only with real, verifiable bans",
+      "what_if": "¿Qué pasaría si...?"
+    },
+    "hooks": [
+      "Respuesta primero, 5-8 palabras"
+    ],
+    "topics": [
+      "objetos cotidianos",
+      "aviones y transporte",
+      "deporte",
+      "historia",
+      "cuerpo humano"
+    ],
+    "length_s": [
+      25,
+      50
+    ],
+    "title_templates": [
+      "¿Por qué {cosa} {hecho raro}?",
+      "¿Qué pasaría si {escenario}?",
+      "{Org} prohibió {cosa} por ser peligrosa"
+    ],
+    "avoid": [
+      "datos que no sabías",
+      "parecen falsos"
+    ],
+    "on_screen_text": "2-4 word sentence-case white captions, thin black outline, 68-78% height; numbers/names as label pills near the top",
+    "pacing_cuts_per_10s": [
+      2,
+      3.5
+    ],
+    "loop_end": "return to the object of the hook"
   },
-  "hooks": [
-   "Cena em 2a pessoa em 1 frase",
-   "Resposta primeiro"
-  ],
-  "topics": [
-   "sobrevivência e corpo",
-   "objetos do dia a dia",
-   "animais de estimação",
-   "história"
-  ],
-  "length_s": [
-   30,
-   60
-  ],
-  "title_templates": [
-   "Você {situação}. Dá pra sair vivo?",
-   "Por que {coisa} {fato}?",
-   "E se {cenário}?"
-  ],
-  "avoid": [
-   "fatos que parecem falsos",
-   "você não sabia"
-  ],
-  "on_screen_text": "2-4 word sentence-case white captions, thin black outline, 68-78% height; numbers/names as label pills near the top",
-  "pacing_cuts_per_10s": [
-   2,
-   3.5
-  ],
-  "loop_end": "return to the object of the hook"
- },
- "facts_fr": {
-  "patterns": {
-   "why_question": "Pourquoi {chose} {fait étrange} ?",
-   "what_if": "Et si {scénario} ?"
+  "facts_pt": {
+    "patterns": {
+      "voce_scenario": "Second-person scenario: 'Você {acorda/cai/é engolido}... Dá pra sobreviver?' answered with real science",
+      "why_question": "Por que {coisa} {fato estranho}?"
+    },
+    "hooks": [
+      "Cena em 2a pessoa em 1 frase",
+      "Resposta primeiro"
+    ],
+    "topics": [
+      "sobrevivência e corpo",
+      "objetos do dia a dia",
+      "animais de estimação",
+      "história"
+    ],
+    "length_s": [
+      30,
+      60
+    ],
+    "title_templates": [
+      "Você {situação}. Dá pra sair vivo?",
+      "Por que {coisa} {fato}?",
+      "E se {cenário}?"
+    ],
+    "avoid": [
+      "fatos que parecem falsos",
+      "você não sabia"
+    ],
+    "on_screen_text": "2-4 word sentence-case white captions, thin black outline, 68-78% height; numbers/names as label pills near the top",
+    "pacing_cuts_per_10s": [
+      2,
+      3.5
+    ],
+    "loop_end": "return to the object of the hook"
   },
-  "hooks": [
-   "Réponse d'abord, 5-8 mots"
-  ],
-  "topics": [
-   "objets du quotidien",
-   "métiers et astuces",
-   "langues",
-   "corps humain"
-  ],
-  "length_s": [
-   25,
-   45
-  ],
-  "title_templates": [
-   "Pourquoi {chose} {fait} ?",
-   "Et si {scénario} ?"
-  ],
-  "avoid": [
-   "faits incroyables",
-   "tu ne savais pas"
-  ],
-  "on_screen_text": "2-4 word sentence-case white captions, thin black outline, 68-78% height; numbers/names as label pills near the top",
-  "pacing_cuts_per_10s": [
-   2,
-   3.5
-  ],
-  "loop_end": "return to the object of the hook"
- },
- "facts_ja": {
-  "patterns": {
-   "naze": "Title = 「{身近なもの}、なぜ{不思議}？」 one everyday thing or pet, answer-first hook",
-   "kinshi": "{X}だけ「禁止」の{Y} type: a surprising rule/restriction, explained",
-   "hitei": "「{X}は{Y}ではない」で始め「では何なのか」と問い、仕組みを1文ずつ説明 (reveal). 25-45 s."
+  "facts_fr": {
+    "patterns": {
+      "why_question": "Pourquoi {chose} {fait étrange} ?",
+      "what_if": "Et si {scénario} ?"
+    },
+    "hooks": [
+      "Réponse d'abord, 5-8 mots"
+    ],
+    "topics": [
+      "objets du quotidien",
+      "métiers et astuces",
+      "langues",
+      "corps humain"
+    ],
+    "length_s": [
+      25,
+      45
+    ],
+    "title_templates": [
+      "Pourquoi {chose} {fait} ?",
+      "Et si {scénario} ?"
+    ],
+    "avoid": [
+      "faits incroyables",
+      "tu ne savais pas"
+    ],
+    "on_screen_text": "2-4 word sentence-case white captions, thin black outline, 68-78% height; numbers/names as label pills near the top",
+    "pacing_cuts_per_10s": [
+      2,
+      3.5
+    ],
+    "loop_end": "return to the object of the hook"
   },
-  "hooks": [
-   "答えを先に、短く",
-   "否定から: 「部屋に落ちている猫の爪は、抜けた爪ではない」"
-  ],
-  "topics": [
-   "猫・ペット",
-   "飛行機・鉄道",
-   "日用品",
-   "体"
-  ],
-  "length_s": [
-   25,
-   45
-  ],
-  "title_templates": [
-   "{もの}、なぜ{不思議}？",
-   "{X}だけ{禁止/できない}理由"
-  ],
-  "avoid": [
-   "驚きの雑学5選"
-  ],
-  "on_screen_text": "2-line black text on a white top band, key word in red; one AI still per sentence",
-  "pacing_cuts_per_10s": [
-   1,
-   2.5
-  ],
-  "loop_end": "最後に冒頭のものへ戻る"
- },
- "motivation": {
-  "patterns": {
-   "story": "story format: one true episode from the philosopher's life (Cassius Dio, Historia Augusta, Diogenes Laertius, Seneca's letters), lesson at the end. beats quote cards ~10x in this week's data.",
-   "quote": "one public-domain quote explained in plain words",
-   "list": "3 rules from one author"
+  "facts_ja": {
+    "patterns": {
+      "naze": "Title = 「{身近なもの}、なぜ{不思議}？」 one everyday thing or pet, answer-first hook",
+      "kinshi": "{X}だけ「禁止」の{Y} type: a surprising rule/restriction, explained",
+      "hitei": "「{X}は{Y}ではない」で始め「では何なのか」と問い、仕組みを1文ずつ説明 (reveal). 25-45 s."
+    },
+    "hooks": [
+      "答えを先に、短く",
+      "否定から: 「部屋に落ちている猫の爪は、抜けた爪ではない」"
+    ],
+    "topics": [
+      "猫・ペット",
+      "飛行機・鉄道",
+      "日用品",
+      "体"
+    ],
+    "length_s": [
+      25,
+      45
+    ],
+    "title_templates": [
+      "{もの}、なぜ{不思議}？",
+      "{X}だけ{禁止/できない}理由"
+    ],
+    "avoid": [
+      "驚きの雑学5選"
+    ],
+    "on_screen_text": "2-line black text on a white top band, key word in red; one AI still per sentence",
+    "pacing_cuts_per_10s": [
+      1,
+      2.5
+    ],
+    "loop_end": "最後に冒頭のものへ戻る"
   },
-  "hooks": [
-   "Action-first: 'He burned the letters without reading them.'",
-   "Deed-first, past tense, 5-8 words: 'He was handed the names. He burned them.'"
-  ],
-  "topics": [
-   "anger",
-   "betrayal",
-   "fear",
-   "discipline",
-   "loss"
-  ],
-  "length_s": [
-   40,
-   60
-  ],
-  "title_templates": [
-   "{Emperor/philosopher} {did surprising thing}. Here's why",
-   "{Author}'s rule for {problem}"
-  ],
-  "avoid": [
-   "NEET",
-   "hustle",
-   "alpha",
-   "she will come back",
-   "no contact"
-  ],
-  "note": "pattern key = format field (story/quote/list). Prefer story: 2 of every 4 scripts.",
-  "on_screen_text": "title in serif caps at the top for the whole video; painting-style stills; final 3-line serif moral card",
-  "pacing_cuts_per_10s": [
-   0.5,
-   1.5
-  ],
-  "loop_end": "3-line moral card over the darkened last frame"
- },
- "motivation_es": {
-  "patterns": {
-   "story": "historia real de un estoico, lección al final",
-   "quote": "una cita de dominio público explicada como 'decía un sabio'",
-   "list": "3 reglas"
+  "motivation": {
+    "patterns": {
+      "story": "story format: one true episode from the philosopher's life (Cassius Dio, Historia Augusta, Diogenes Laertius, Seneca's letters), lesson at the end. beats quote cards ~10x in this week's data.",
+      "quote": "one public-domain quote explained in plain words",
+      "list": "3 rules from one author"
+    },
+    "hooks": [
+      "Action-first: 'He burned the letters without reading them.'",
+      "Deed-first, past tense, 5-8 words: 'He was handed the names. He burned them.'"
+    ],
+    "topics": [
+      "anger",
+      "betrayal",
+      "fear",
+      "discipline",
+      "loss"
+    ],
+    "length_s": [
+      40,
+      60
+    ],
+    "title_templates": [
+      "{Emperor/philosopher} {did surprising thing}. Here's why",
+      "{Author}'s rule for {problem}"
+    ],
+    "avoid": [
+      "NEET",
+      "hustle",
+      "alpha",
+      "she will come back",
+      "no contact"
+    ],
+    "note": "pattern key = format field (story/quote/list). Prefer story: 2 of every 4 scripts.",
+    "on_screen_text": "title in serif caps at the top for the whole video; painting-style stills; final 3-line serif moral card",
+    "pacing_cuts_per_10s": [
+      0.5,
+      1.5
+    ],
+    "loop_end": "3-line moral card over the darkened last frame"
   },
-  "hooks": [
-   "Frase corta tipo 'Un sabio decía...'",
-   "Acción primero"
-  ],
-  "topics": [
-   "calma",
-   "amor propio",
-   "pérdida",
-   "disciplina"
-  ],
-  "length_s": [
-   20,
-   45
-  ],
-  "title_templates": [
-   "Como decía {autor}...",
-   "{Autor} y {problema}"
-  ],
-  "avoid": [
-   "Allah",
-   "oración"
-  ],
-  "note": "pattern key = format field (story/quote/list). Prefer story: 2 of every 4 scripts.",
-  "on_screen_text": "title in serif caps at the top for the whole video; painting-style stills; final 3-line serif moral card",
-  "pacing_cuts_per_10s": [
-   0.5,
-   1.5
-  ],
-  "loop_end": "3-line moral card over the darkened last frame"
- },
- "motivation_pt": {
-  "patterns": {
-   "story": "história real de um estoico",
-   "quote": "frase de domínio público explicada ('Não esqueça disso')",
-   "list": "3 regras"
+  "motivation_es": {
+    "patterns": {
+      "story": "historia real de un estoico, lección al final",
+      "quote": "una cita de dominio público explicada como 'decía un sabio'",
+      "list": "3 reglas"
+    },
+    "hooks": [
+      "Frase corta tipo 'Un sabio decía...'",
+      "Acción primero"
+    ],
+    "topics": [
+      "calma",
+      "amor propio",
+      "pérdida",
+      "disciplina"
+    ],
+    "length_s": [
+      20,
+      45
+    ],
+    "title_templates": [
+      "Como decía {autor}...",
+      "{Autor} y {problema}"
+    ],
+    "avoid": [
+      "Allah",
+      "oración"
+    ],
+    "note": "pattern key = format field (story/quote/list). Prefer story: 2 of every 4 scripts.",
+    "on_screen_text": "title in serif caps at the top for the whole video; painting-style stills; final 3-line serif moral card",
+    "pacing_cuts_per_10s": [
+      0.5,
+      1.5
+    ],
+    "loop_end": "3-line moral card over the darkened last frame"
   },
-  "hooks": [
-   "'Não esqueça disso:' + frase",
-   "Ação primeiro"
-  ],
-  "topics": [
-   "calma",
-   "disciplina",
-   "perda",
-   "medo"
-  ],
-  "length_s": [
-   20,
-   45
-  ],
-  "title_templates": [
-   "Não esqueça disso: {lição}",
-   "{Autor} sobre {problema}"
-  ],
-  "avoid": [],
-  "note": "pattern key = format field (story/quote/list). Prefer story: 2 of every 4 scripts.",
-  "on_screen_text": "title in serif caps at the top for the whole video; painting-style stills; final 3-line serif moral card",
-  "pacing_cuts_per_10s": [
-   0.5,
-   1.5
-  ],
-  "loop_end": "3-line moral card over the darkened last frame"
- },
- "quiz": {
-  "patterns": {
-   "spot_wrong": "One flag/answer is wrong... only 1% find all 3 (short, 20 s)",
-   "ten_q": "Can you get 10/10? themed 10-question quiz (70-100 s)",
-   "opposites": "Guess the opposite of these 10 words",
-   "listfill": "All 10 slots on one screen, numbered and blank; each answer fills in green; hook 'Number {k} is the real test'. 65-75 s.",
-   "participation": "Do-it-now test (hold your breath, find it in 4 seconds) with a visible timer; ask which step they reached in the comments."
+  "motivation_pt": {
+    "patterns": {
+      "story": "história real de um estoico",
+      "quote": "frase de domínio público explicada ('Não esqueça disso')",
+      "list": "3 regras"
+    },
+    "hooks": [
+      "'Não esqueça disso:' + frase",
+      "Ação primeiro"
+    ],
+    "topics": [
+      "calma",
+      "disciplina",
+      "perda",
+      "medo"
+    ],
+    "length_s": [
+      20,
+      45
+    ],
+    "title_templates": [
+      "Não esqueça disso: {lição}",
+      "{Autor} sobre {problema}"
+    ],
+    "avoid": [],
+    "note": "pattern key = format field (story/quote/list). Prefer story: 2 of every 4 scripts.",
+    "on_screen_text": "title in serif caps at the top for the whole video; painting-style stills; final 3-line serif moral card",
+    "pacing_cuts_per_10s": [
+      0.5,
+      1.5
+    ],
+    "loop_end": "3-line moral card over the darkened last frame"
   },
-  "hooks": [
-   "Only 1% find all 3",
-   "Can you get 10/10?",
-   "Number {k} is the real test",
-   "Find it in 4 seconds"
-  ],
-  "topics": [
-   "flags",
-   "countries",
-   "words",
-   "Bible (big audience, low competition)"
-  ],
-  "length_s": [
-   20,
-   100
-  ],
-  "title_templates": [
-   "Only 1% Can Spot the Wrong {thing}!",
-   "Can You Guess These 10 {things}?",
-   "{Topic} Quiz: Can You Get 10/10?",
-   "Guess the Opposite of These 10 Words",
-   "Only 1% Can Spot the Wrong {thing} in {region}!"
-  ],
-  "avoid": [],
-  "on_screen_text": "permanent top header with the quiz name + difficulty pill + shrinking time bar; reveal names the right answer ('That's X!')",
-  "pacing_cuts_per_10s": [
-   0,
-   1
-  ],
-  "loop_end": "'comment your score' card; flags: last frame = the start layout"
- },
- "facts_de": {
-  "patterns": {
-   "why_question": "Warum {Ding} {seltsame Sache}? Titel = eine Frage zu EINEM Alltagsding, Hook = die Antwort zuerst",
-   "what_if": "Was passiert, wenn du ...? Du-Szenario, echte Wissenschaft",
-   "hidden_story": "Wozu {Alltagsding} {Detail}? Hook = die Enthüllung",
-   "fix_chain": "Stell/Mach {X} ... und {Problem}. Jede Zeile = eine Lösung und das neue Problem (also ... aber ... also). Endet beim fertigen Ding. 45-70 s."
+  "quiz": {
+    "patterns": {
+      "spot_wrong": "One flag/answer is wrong... only 1% find all 3 (short, 20 s)",
+      "ten_q": "Can you get 10/10? themed 10-question quiz (70-100 s)",
+      "opposites": "Guess the opposite of these 10 words",
+      "listfill": "All 10 slots on one screen, numbered and blank; each answer fills in green; hook 'Number {k} is the real test'. 65-75 s.",
+      "participation": "Do-it-now test (hold your breath, find it in 4 seconds) with a visible timer; ask which step they reached in the comments.",
+      "bible_paper": "Bible quiz with all questions on one paper sheet, a pen ticks answers (2.0M on 5k subs 2026-12-19, #1 quiz Short 2 days). We run it as listfill 'bible answers' (quiz_bank.LISTFILL)."
+    },
+    "hooks": [
+      "Only 1% find all 3",
+      "Can you get 10/10?",
+      "Number {k} is the real test",
+      "Find it in 4 seconds"
+    ],
+    "topics": [
+      "flags",
+      "countries",
+      "words",
+      "Bible (big audience, low competition)"
+    ],
+    "length_s": [
+      20,
+      100
+    ],
+    "title_templates": [
+      "Only 1% Can Spot the Wrong {thing}!",
+      "Can You Guess These 10 {things}?",
+      "{Topic} Quiz: Can You Get 10/10?",
+      "Guess the Opposite of These 10 Words",
+      "Only 1% Can Spot the Wrong {thing} in {region}!"
+    ],
+    "avoid": [],
+    "on_screen_text": "permanent top header with the quiz name + difficulty pill + shrinking time bar; reveal names the right answer ('That's X!')",
+    "pacing_cuts_per_10s": [
+      0,
+      1
+    ],
+    "loop_end": "'comment your score' card; flags: last frame = the start layout"
   },
-  "hooks": [
-   "Antwort zuerst, 5-9 Wörter",
-   "Szenario in der 2. Person",
-   "Anweisung zuerst: 'Stell einen {Ding} an die Straße, und ...'"
-  ],
-  "topics": [
-   "Alltagsdinge",
-   "Körper",
-   "Essen",
-   "Technik",
-   "Natur"
-  ],
-  "length_s": [
-   25,
-   45
-  ],
-  "title_templates": [
-   "Warum {Ding} {Sache}?",
-   "Was passiert, wenn du {X}?",
-   "Wozu hat {Ding} {Detail}?"
-  ],
-  "avoid": [
-   "wusstest du nicht",
-   "unglaubliche fakten"
-  ],
-  "on_screen_text": "1-2 word sentence-case captions, white, lower middle; animated or AI visuals win",
-  "pacing_cuts_per_10s": [
-   1.5,
-   6
-  ],
-  "loop_end": "Pointe, die zum Hook zurückführt"
- }
+  "facts_de": {
+    "patterns": {
+      "why_question": "Warum {Ding} {seltsame Sache}? Titel = eine Frage zu EINEM Alltagsding, Hook = die Antwort zuerst",
+      "what_if": "Was passiert, wenn du ...? Du-Szenario, echte Wissenschaft",
+      "hidden_story": "Wozu {Alltagsding} {Detail}? Hook = die Enthüllung",
+      "fix_chain": "Stell/Mach {X} ... und {Problem}. Jede Zeile = eine Lösung und das neue Problem (also ... aber ... also). Endet beim fertigen Ding. 45-70 s."
+    },
+    "hooks": [
+      "Antwort zuerst, 5-9 Wörter",
+      "Szenario in der 2. Person",
+      "Anweisung zuerst: 'Stell einen {Ding} an die Straße, und ...'"
+    ],
+    "topics": [
+      "Alltagsdinge",
+      "Körper",
+      "Essen",
+      "Technik",
+      "Natur"
+    ],
+    "length_s": [
+      25,
+      45
+    ],
+    "title_templates": [
+      "Warum {Ding} {Sache}?",
+      "Was passiert, wenn du {X}?",
+      "Wozu hat {Ding} {Detail}?"
+    ],
+    "avoid": [
+      "wusstest du nicht",
+      "unglaubliche fakten"
+    ],
+    "on_screen_text": "1-2 word sentence-case captions, white, lower middle; animated or AI visuals win",
+    "pacing_cuts_per_10s": [
+      1.5,
+      6
+    ],
+    "loop_end": "Pointe, die zum Hook zurückführt"
+  }
 }

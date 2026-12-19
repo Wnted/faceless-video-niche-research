@@ -1,5 +1,22 @@
 # Winners (daily money loop)
 
+## 2026-12-19
+Data: state/winners/2026-12-19.json (2,852 quota units, 22 Shorts niches + 4 long-form niches). **Nothing downloaded and 0/20 captions** (yt-dlp blocked on the runner), TikTok blocked, so this is titles + thumbnails only. 12 of the 20 outliers were Hindi/Indian videos tagged "en" by the API. Fixed: `winners.guess_lang` marks Indic script / Hinglish words as `hi` and `outliers()` drops them (never Hindi).
+
+### Top patterns today (numbers = views on channel subs)
+1. **What If You ... (physical scenario) is the biggest EN Shorts genre this week.** "What If You Built a Deer That Hunts Humans" 6.9M/71k (92 s), "...Lizard That Breathes Blue Fire" 5.2M/45k (71 s), dig a hole through Earth 1.3M/2.1k (30 s), cookie eats speaker magnets 0.94M/776 (33 s), Pangaea comes back 0.43M/813 (33 s). Thumbs: one big literal object in the centre, a depth/number label with an arrow ("22 MI"), or a boxed persistent top title. **Change:** 10 `what_if` facts scripts (216-225, body/everyday science, one label per line); check_scripts lets `what_if` run 3-7 lines / 60-150 words.
+2. **Bible quiz on paper: 2.0M on 5k subs (78 s)**, quiz niche #1 for two days (1.6M yesterday). One sheet, pen ticks answers. **Change:** listfill bank `bible answers` (34 textbook questions, 12/10/12 easy/medium/hard) so the bandit can draw it.
+3. **Dated sky events:** "The Moon Will Break 3 Records This Christmas Eve" 1.8M/4.2k (78 s, "RECORD 1" red label pill above the moon, one-word captions), meteor peak date 2.3M/3.1k. Timely, so only worth it if a script goes out within 2-3 days of writing; our queue is 14 days deep, so not now.
+4. **Label pills confirmed again:** moon "RECORD 1", dig-hole "22 MI", list "1." badge in the top right corner (10 weird things 4.1M/22k). Labels already in the facts writer (`label`).
+5. **Long-form thumbnails (confirmed):** Jung "IT RETURNS TO THEM" (75k on 535 subs, 33 min) = 2-4 huge words, second line red, portrait on the right, inset scene box; "Forget Stoicism. Try Rocky." 412k on 52k = split face (statue | boxer), no text. Matches the `thumb_style` words_portrait arm.
+
+### Our numbers
+quiz: 7 Shorts, 3,567 views (emoji 1,028 and flags 914/785 beat trivia 482/358). facts: 2 Shorts, 1,829. hits.json has not judged anything yet (0 ripe). Too early to stop a format; emoji/flags lead.
+
+### Stop / keep
+- Keep fix_chain (15 queued) and add what_if; no new "random facts" / "you didn't know" titles (avoid list).
+- Strategy videos today were income-bait ("$1,000/day", "10 days usa shorts challenge"): no numbers worth keeping.
+
 ## 2026-12-18 watched pass (frames + transcripts)
 Watched on Jacob's PC (yt-dlp <=480p, ffmpeg frames 4 fps first 3 s + every 2 s + last frame, faster-whisper base, scene cuts >0.3). Patterns only, no one's script, title or footage copied.
 - **YouTube Shorts: 25** (20 from `state/winners/2026-12-18.json` picked by views x RPM x views/subs, 1 failed with 403; + 5 recent from the biggest faceless competitors: Zack D. Films x2, Amazing Mind Facts, Psychology Insight, Daily Stoic). Four "EN" picks turned out to have Hindi/Urdu audio (name psychology, Marcus chaos, mango pickle, helmets): used for visuals only.
