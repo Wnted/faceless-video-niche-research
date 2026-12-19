@@ -7,6 +7,11 @@ Views from the YouTube Data API for every video in state/videos*.json. Written d
 | quiz | 11 | 6,324 | 2,757 |
 | facts | 6 | 3,384 | 1,555 |
 
+## YPP watch hours
+
+- **quiz**: 0.0 of 8,000 long-form watch hours (last 365 days, 0.0%)
+- **facts**: 0.0 of 8,000 long-form watch hours (last 365 days, 0.0%)
+
 ## Hit streak
 
 Hit = a Short with at least 3x its channel's median views (last 20 ripe). After a hit, the next 5 Shorts follow its format.
