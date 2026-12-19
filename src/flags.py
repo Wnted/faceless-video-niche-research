@@ -30,7 +30,17 @@ def _diff(a, b):
     return float(np.abs(np.asarray(a, np.int16) - np.asarray(b, np.int16)).mean() / 255)
 
 
+COLOR_NAMES = {"red": (200, 16, 46), "orange": (255, 130, 0), "yellow": (252, 209, 22), "green": (0, 135, 70),
+               "blue": (0, 56, 168), "light blue": (90, 170, 230), "white": (250, 250, 250), "black": (10, 10, 10)}
+
+
+def color_name(rgb):
+    return min(COLOR_NAMES, key=lambda k: sum((int(a) - b) ** 2 for a, b in zip(rgb, COLOR_NAMES[k])))
+
+
 def alter(code, kind, rng):
+    """Returns (altered image, detail): detail is the lookalike country's name, or for swap / shade / missing a
+    specific one-line reason ("The yellow detail is missing.") so the reveal says WHAT changed (panel)."""
     img = load(code, (TW * 2, TH * 2))
     if kind == "lookalike":
         other = next(b if a == code else a for a, b in LOOKALIKE if code in (a, b))
@@ -44,18 +54,20 @@ def alter(code, kind, rng):
     idx = [i for c, i in counts if c > 0.01 * img.width * img.height]
     p = np.array(pal, np.int16).reshape(-1, 3)
     if kind == "swap" and len(idx) >= 2:
-        a, b = rng.sample(idx[:3], 2); p[[a, b]] = p[[b, a]]
+        a, b = rng.sample(idx[:3], 2); ca, cb = color_name(p[a]), color_name(p[b])
+        detail = f"The {ca} and {cb} are swapped." if ca != cb else "Two colors are swapped."
+        p[[a, b]] = p[[b, a]]
     elif kind == "shade":
-        i = rng.choice(idx[:3]); shift = rng.choice([-1, 1]) * rng.randint(45, 70)
+        i = rng.choice(idx[:3]); detail = f"The {color_name(p[i])} is the wrong shade."; shift = rng.choice([-1, 1]) * rng.randint(45, 70)
         p[i] = np.clip(p[i] + np.array([shift, -shift // 2, shift // 3]), 0, 255)
     elif kind == "missing" and len(idx) >= 3:
-        small = idx[-1]; arr = np.array(q)
+        small = idx[-1]; arr = np.array(q); detail = f"The {color_name(p[small])} detail is missing."
         if (arr == small).mean() > 0.25: return None, None
         arr[arr == small] = idx[0]; q = Image.fromarray(arr, "P"); q.putpalette(pal)
     else:
         return None, None
     q.putpalette([int(x) for x in p.flatten()] + q.getpalette()[24:])
-    return q.convert("RGB"), None
+    return q.convert("RGB"), detail
 
 
 def make_rounds(rng, n=4):
@@ -151,9 +163,10 @@ def build(hook, voice, out_path, tts, seed, theme=0, n=4, music="bed", hook_styl
     for i, r in enumerate(rounds, 1):
         cols, rows = GRIDS[min(i - 1, len(GRIDS) - 1)]
         r["grid"], r["pos"] = (cols, rows), rng.randrange(cols * rows)
-        line = SAY[r["kind"]].format(other=r["other"])
+        line = SAY[r["kind"]].format(other=r["other"]) if r["kind"] in ("lookalike", "mirror", "vflip") or not r["other"] \
+            else r["other"]
         qs.append({"q": f"Find the odd {r['name']} flag", "say": f"Find the odd {r['name']} flag.", "answer": r["name"],
-                   "options": [], "say_answer": line, "why": line, "round": r, "difficulty": "medium"})
+                   "options": [], "say_answer": line, "why": line, "round": r, "difficulty": "hard" if i == len(rounds) else "medium"})
     total = R.build(qs, "Flags", hook, voice, out_path, tts, seed, scene_cls=FlagScene, cd=CD,
                     closing="How many did you find? Comment your score!", fmt="flags", music=music, hook_style=hook_style)
     return total, rounds

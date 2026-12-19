@@ -165,3 +165,11 @@ A 3-persona panel (scroller, trivia fan, designer) scored v2 at 4.5-5/10. Change
 - Audio: bed -2 dB, reveal/impact SFX +2 dB; TTS speed 1.15 (1.08 measured 162 wpm; 1.15 ~172, inside 150-180); no karaoke highlight when voice is "none".
 - comment_q end card asks "Question 3 or Question 4" instead of answer words.
 Not changed (see the commit): made-up stats ("2% get this"), forcing a voice (the `voice=none` arm stays), hiding fakeflag labels, photos.
+
+## 8. v2.2 changes after the second panel (19 December 2026)
+- Timer ring is on screen from frame 0 of every question and drains over the whole think window (voice + countdown). `cd` is now the minimum think time from the question's first frame; at least `Scene.min_after` s (2.0, this-or-that 1.2) of countdown after the voice. Ticks only after the voice. Overrides 2.6 "no voice during the countdown" for the ring only.
+- Hook stays on screen for all of Q1 and shrinks into the chip at the Q1 reveal. Final question gets a red `Qn/n HARD` (or `LAST`) chip plus a sting. Mid-video "Keeping score? Comment it!" beat on the reveal of question n/2 (n >= 4). No round counts in hooks.
+- Confetti drawn behind everything. Check mark 35 px further from the right rail; option text stops before it. Hook strip max width 940 (60 px margins).
+- Karaoke highlight off (estimated word times hit the wrong words).
+- Fact cards: first sentence only, 62 px Black, max 2 lines; reveal hold timed to that sentence. Fake / odd flag reasons name the colour ("The blue and red are swapped.", "The yellow detail is missing.").
+- Content: listfill uses only medium + hard items; Brazil and New Zealand emoji are easy (not openers or final); trivia / genius reject estimate stats (`questions.STAT`).

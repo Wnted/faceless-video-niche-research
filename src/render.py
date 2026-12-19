@@ -56,14 +56,17 @@ LOOP_FADE = 0.3
 
 # on-screen / spoken text per language (quiz_es passes lang="es"); difficulty keys stay English internally
 UI = {"en": {"question": "QUESTION", "easy": "EASY", "medium": "MEDIUM", "hard": "HARD",
-             "closing": "How many did you get?", "comment": "Comment your score!",
+             "closing": "How many did you get?", "comment": "Comment your score!", "mid": "Keeping score? Comment it!",
+             "last": "LAST",
              "answer": ["It's {a}!", "{a}! Did you get it?", "Yep, {a}.", "The answer is {a}!", "{a}!",
                         "It's {a}. Got it?", "Correct answer: {a}!", "{a}. Easy, right?"]},
       "es": {"question": "PREGUNTA", "easy": "FÁCIL", "medium": "MEDIA", "hard": "DIFÍCIL",
-             "closing": "¿Cuántas acertaste?", "comment": "¡Comenta tu puntuación!",
+             "closing": "¿Cuántas acertaste?", "comment": "¡Comenta tu puntuación!", "mid": "¿Llevas la cuenta? ¡Coméntala!",
+             "last": "ÚLTIMA",
              "answer": ["¡Es {a}!", "¡{a}! ¿Acertaste?", "Sí, {a}.", "¡La respuesta es {a}!"]},
       "pt": {"question": "PERGUNTA", "easy": "FÁCIL", "medium": "MÉDIA", "hard": "DIFÍCIL",
-             "closing": "Quantas você acertou?", "comment": "Comenta sua pontuação!",
+             "closing": "Quantas você acertou?", "comment": "Comenta sua pontuação!", "mid": "Contando os pontos? Comenta!",
+             "last": "ÚLTIMA",
              "answer": ["É {a}!", "{a}! Acertou?", "Isso, {a}.", "A resposta é {a}!"]}}
 
 
@@ -244,11 +247,19 @@ def ring_img(frac, color, track=(255, 255, 255, 50)):
     return cached(("ring", q, color), make)
 
 
+def short_fact(text):
+    """First sentence of a fact (a full stop followed by a capital), so the card stays 1-2 lines."""
+    m = re.match(r"(.+?[.!?])\s+[A-Z]", str(text))
+    return m.group(1) if m else str(text)
+
+
 def explain_img(text, accent, w=920):
-    """Fact card under the options at the reveal: dark panel, accent outline, 56 px text (max 3 lines)."""
+    """Fact card under the options at the reveal: dark panel, accent outline, 62 px Black text (max 2 lines).
+    v2.2: only the first sentence (panel: nobody reads a 3-line paragraph in a Short)."""
+    text = short_fact(text)
     def make():
         d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
-        f, lines = wrap(d, text, "Bold", 56, w - 70, 3, min_size=46)
+        f, lines = wrap(d, text, "Black", 62, w - 70, 2, min_size=48)
         lh = int(f.size * 1.15); h = lh * len(lines) + 56
         im = panel(w, h, (14, 16, 34), radius=34, grad=False, outline=accent + (255,), ow=5)
         for k, l in enumerate(lines):
@@ -322,6 +333,10 @@ def vignette(color=RED, alpha=0.15):
 CONFETTI_COLS = [(255, 212, 0), (34, 197, 94), (0, 229, 255), (255, 107, 154), (255, 255, 255), (249, 115, 22)]
 
 
+def _conf_img(col, w, h, rot):
+    im = Image.new("RGBA", (w, h), col + (255,)).rotate(rot, expand=True); im.info["behind"] = True; return im
+
+
 def confetti(lt, cx, cy, seed=0, n=34, dur=1.0):
     """Reveal burst: n small rotated rectangles shot out of (cx, cy), falling with gravity, fading over `dur` s."""
     if lt < 0 or lt > dur: return []
@@ -329,7 +344,7 @@ def confetti(lt, cx, cy, seed=0, n=34, dur=1.0):
     for k in range(n):
         ang = r.uniform(0, 2 * math.pi); v = r.uniform(500, 1100); col = CONFETTI_COLS[k % len(CONFETTI_COLS)]
         w, h, rot = r.randint(12, 22), r.randint(22, 36), r.randint(0, 5) * 30
-        img = cached(("conf", col, w, h, rot), lambda: Image.new("RGBA", (w, h), col + (255,)).rotate(rot, expand=True))
+        img = cached(("conf", col, w, h, rot), lambda: _conf_img(col, w, h, rot))
         x = cx + math.cos(ang) * v * lt; y = cy + math.sin(ang) * v * lt * 0.8 + 900 * lt * lt
         if y > DEAD_Y - 30: continue  # keep the platform UI zone clean
         out.append(A.Sprite(img, x, y, 1.0, 1 - A.prog(lt, dur * 0.55, dur * 0.45)))
@@ -361,7 +376,8 @@ def word_times(text, start, dur):
 class Scene:
     """Default 4-option quiz layout (trivia / genius). Formats subclass and override layers()/body()."""
     fmt = "trivia"
-    karaoke = True       # highlight the spoken word in the question card
+    karaoke = False      # v2.2: off (estimated word times highlighted the wrong words; spec 2.5 marked it a guess)
+    min_after = 2.0      # v2.2: seconds of countdown left after the voice stops (2-option formats use less)
     opts_after_audio = True
     has_options = True
 
@@ -423,7 +439,7 @@ class Scene:
             im.alpha_composite(badge, (int(cx - 42), int(cy - 42)))
             text_layer(im, (cx, cy), "ABCD"[k % 4], font("Black", 50), (255, 255, 255))
             d = ImageDraw.Draw(im)
-            f, lines = wrap(d, text, "Black", 70, w - 190, 1, min_size=44)
+            f, lines = wrap(d, text, "Black", 70, w - 260, 1, min_size=44)  # text stops before the reveal check mark
             text_layer(im, (20 + 140, cy), lines[0] if len(lines) == 1 else text, f, (255, 255, 255), anchor="lm", shadow=3)
             return im
         return cached(("opt", k, text, col, w, h), make)
@@ -445,11 +461,25 @@ class Scene:
     # ---- frame ----
     def frame(self, p):
         L = self.layers(p.i, p.n, p.q)
-        return self.strip(p, L) + self.body(p, L) + self.timer_sprites(p) + self.reveal_extra(p, L)
+        sp = self.strip(p, L) + self.body(p, L) + self.timer_sprites(p) + self.reveal_extra(p, L)
+        # v2.2: confetti / sparkles behind everything else, never over the answer text
+        return [s for s in sp if s.img.info.get("behind")] + [s for s in sp if not s.img.info.get("behind")]
 
     def strip(self, p, L):
         """Hook strip: Q1 hook punch-in then shrink into the chip; chip on later questions; closing on the last reveal."""
-        out = []; chip = L["chip"]; ccx = CHIP_X + chip.width / 2
+        out = []; chip = L["chip"]
+        if p.n > 1 and p.i == p.n:  # final question: red chip ("pays off" hooks like "Question 4 is the hard one")
+            hard = p.q.get("difficulty") == "hard" or "hard" in str(p.hook or "").lower()
+            word = self.ui.get("hard" if hard else "last", "LAST")
+            chip = cached(("chipfinal", p.i, p.n, word), lambda: pill(f"Q{p.i}/{p.n} {word}", 44, RED, (255, 255, 255)))
+        ccx = CHIP_X + chip.width / 2
+        if p.kind == "reveal" and p.n >= 4 and p.i == p.n // 2 and not p.last:  # mid-video comment beat
+            k = A.ease_out_back(A.prog(p.lt, 0.35, 0.22))
+            if k > 0:
+                out.append(A.Sprite(self.strip_text(self.ui.get("mid", "Keeping score? Comment it!")), W / 2,
+                                    (HOOK_Y[0] + HOOK_Y[1]) / 2 - 8, A.lerp(1.4, 1.0, k), min(1, k * 1.5)))
+            if p.lt < 0.4: out.append(A.Sprite(chip, ccx, CHIP_CY, 1, 1 - A.prog(p.lt, 0.2, 0.2)))
+            return out
         if p.kind == "reveal" and p.last and p.closing_text:
             k = A.ease_out_back(A.prog(p.lt, 0.35, 0.22))
             if k > 0:
@@ -457,12 +487,14 @@ class Scene:
                 out.append(A.Sprite(img, W / 2, (HOOK_Y[0] + HOOK_Y[1]) / 2 - 8, A.lerp(1.4, 1.0, k), min(1, k * 1.5)))
             if p.lt < 0.4: out.append(A.Sprite(chip, ccx, CHIP_CY, 1, 1 - A.prog(p.lt, 0.2, 0.2)))
             return out
-        if p.i == 1 and p.kind == "q" and p.hook:
+        if p.i == 1 and p.kind in ("q", "count") and p.hook:  # v2.2: hook stays up for the whole first question
             img = self.strip_text(p.hook); hcy = (HOOK_Y[0] + HOOK_Y[1]) / 2 - 8
-            if p.lt < p.hook_until:
-                s = A.lerp(min(1.18, 1060 / img.width), 1.0, A.ease_out_back(A.prog(p.lt, 0, 0.25), 2.0))
-                out.append(A.Sprite(img, W / 2, hcy, s, 1.0)); return out
-            k = A.ease_out_cubic(A.prog(p.lt, p.hook_until, 0.25))
+            lt = p.lt if p.kind == "q" else 9.0
+            s = A.lerp(min(1.12, 1000 / img.width), 1.0, A.ease_out_back(A.prog(lt, 0, 0.25), 2.0))
+            out.append(A.Sprite(img, W / 2, hcy, s, 1.0)); return out
+        if p.i == 1 and p.kind == "reveal" and p.hook:
+            img = self.strip_text(p.hook); hcy = (HOOK_Y[0] + HOOK_Y[1]) / 2 - 8
+            k = A.ease_out_cubic(A.prog(p.lt, 0.5, 0.25))
             if k < 1:
                 out.append(A.Sprite(img, A.lerp(W / 2, ccx, k), A.lerp(hcy, CHIP_CY, k),
                                     A.lerp(1.0, chip.height / img.height, k), 1 - k))
@@ -472,7 +504,7 @@ class Scene:
     def strip_text(self, text):
         """Hook / closing line in the accent colour, sized to fit the 150-325 strip (2 lines never touch the card)."""
         def make():
-            img = text_img(text.upper(), "Black", 92, fill=self.acc, stroke=7, max_w=1000, min_size=60)
+            img = text_img(text.upper(), "Black", 92, fill=self.acc, stroke=7, max_w=940, min_size=56)  # 60 px side margins
             s = min(1.0, 170 / img.height); return img if s >= 1 else A.scaled(img, s)
         return cached(("strip", text, self.acc), make)
 
@@ -515,7 +547,7 @@ class Scene:
                 out.append(A.Sprite(g, cx, y, s, 0.55 + 0.25 * math.sin(p.T * 5)))
                 out.append(A.Sprite(L["tiles_ok"][k], cx, y, s))
                 cs = A.lerp(2.0, 1.0, A.ease_out_cubic(A.prog(lt, 0, 0.15)))
-                out.append(A.Sprite(check_icon(), cx + t.width / 2 * s - 90, y, cs, min(1, A.prog(lt, 0, 0.06) * 2)))
+                out.append(A.Sprite(check_icon(), cx + t.width / 2 * s - 125, y, cs, min(1, A.prog(lt, 0, 0.06) * 2)))
                 out += confetti(lt, cx, y, seed=p.i * 7 + k)
             else:
                 a = A.lerp(1, 0.35, A.prog(lt, 0, 0.15))
@@ -527,16 +559,20 @@ class Scene:
         return [self.card_sprite(p, L)] + self.option_sprites(p, L)
 
     def timer_sprites(self, p):
-        if p.kind != "count": return []
-        el = p.lt; last = el >= p.cd - 1.0; col = RED if last else self.acc
-        frac = max(0.0, 1 - el / p.cd); secs = max(1, min(int(p.cd), math.ceil(p.cd - el - 1e-6)))
+        if p.kind not in ("q", "count"): return []
+        # v2.2: the ring is up from the first frame of every question and drains over the whole think window
+        # (voice + countdown); the panel saw a frozen frame until the old post-voice countdown popped in at ~2 s.
+        tot = getattr(p, "think", p.cd); el = p.lt if p.kind == "q" else getattr(p, "qd", 0.0) + p.lt
+        last = el >= tot - 1.0; col = RED if last else self.acc
+        frac = max(0.0, 1 - el / tot); secs = max(1, math.ceil(tot - el - 1e-6))
         dx = A.shake(el, 6, 12) if last else 0
         pop = A.ease_out_back(A.prog(el, 0, 0.18))
-        ring = A.Sprite(ring_img(frac, col), TIMER_CX, TIMER_CY, A.lerp(0.6, 1, pop), min(1, pop * 2), dx=dx)
-        since = (p.cd - el) - (secs - 1)  # 1 -> 0 within the current number
+        # visible from the very first frame (frame 0 is the thumbnail / first impression): pop 0.85 -> 1, never invisible
+        ring = A.Sprite(ring_img(frac, col), TIMER_CX, TIMER_CY, A.lerp(0.85, 1, pop), min(1, 0.6 + pop), dx=dx)
+        since = (tot - el) - (secs - 1)  # 1 -> 0 within the current number
         ns = A.lerp(1.25, 1.0, A.ease_out_cubic(A.prog(1 - since, 0, 0.15)))
         num = text_img(str(secs), "Black", 130, fill=(255, 255, 255) if not last else (255, 235, 235), stroke=6)
-        return [ring, A.Sprite(num, TIMER_CX, TIMER_CY + 6, ns * A.lerp(0.6, 1, pop), min(1, pop * 2), dx=dx)]
+        return [ring, A.Sprite(num, TIMER_CX, TIMER_CY + 6, ns * A.lerp(0.85, 1, pop), min(1, 0.6 + pop), dx=dx)]
 
     def explain_y(self, img, top=None):
         """Fact card under the content, inside the timer zone (1370-1600); canvas has 20 px padding."""
@@ -559,7 +595,8 @@ class Scene:
     def question(self, i, n, q, reveal=False, banner=None):
         """Static frame: the question with options shown (count start), or its settled reveal."""
         p = P(kind="reveal" if reveal else "count", i=i, n=n, q=q, lt=1.5 if reveal else 0.0, T=0.0, cd=CD, hook=None,
-              hook_until=0, words=[], opts_at=0, lead=0, last=False, closing_text=banner if reveal else None)
+              hook_until=0, words=[], opts_at=0, lead=0, last=False, closing_text=banner if reveal else None,
+              think=CD, qd=0.0)
         return A.compose(self.bg.frame(0), self.frame(p))
 
     def timer(self, base, frac, secs_left):
@@ -661,7 +698,7 @@ def est_say(text):
 
 def read_time(text):
     """Seconds a fact card needs on screen (~4 words/s plus a beat), capped so the reveal never drags."""
-    return min(3.5, 0.8 + len(str(text or "").split()) / 4.0) if text else 0.0
+    return min(3.5, 0.8 + len(short_fact(text).split()) / 4.0) if text else 0.0  # the card shows the first sentence
 
 
 def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_cls=None, cd=CD,
@@ -715,14 +752,18 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_
         for at_, name in getattr(sc, "extra_sfx", lambda q, lead, i: [])(q, lead, i): fx(name, t + at_)
         qd = max(oa + sc.pop_span(q) + 0.1, lead + ql + 0.1)
         words = word_times(q["q"], lead, ql) if sc.karaoke and not no_voice and q.get("say", q["q"]) == q["q"] else []
-        segs.append(dict(start=t, dur=qd, kind="q", i=i, opts_at=oa, words=words, lead=lead)); t += qd
-        k = 0.0
-        while k < cd - 1.0 - 1e-6:
-            fx("tick", t + k); k += 1.0
-        fx("tick_hi", t + cd - 1.0); fx("tick_hi", t + cd - 0.5)
+        # v2.2: cd = minimum think time from the first frame of the question (ring drains from there);
+        # after the voice there is always at least sc.min_after s of countdown.
+        cdur = round(max(sc.min_after, cd - qd), 2); think = qd + cdur
+        if i == n and n > 1: fx("stamp", t + 0.05)  # sting on the final (hard) question
+        segs.append(dict(start=t, dur=qd, kind="q", i=i, opts_at=oa, words=words, lead=lead, think=think, qd=qd)); t += qd
+        k = cdur - 2.0
+        while k > -1e-6:
+            fx("tick", t + k); k -= 1.0
+        fx("tick_hi", t + cdur - 1.0); fx("tick_hi", t + cdur - 0.5)
         if cd >= 4.5:  # genius: heartbeat under the ticks
-            for b in np.arange(0, cd - 0.3, 1.0): fx("heartbeat", t + b)
-        segs.append(dict(start=t, dur=cd, kind="count", i=i)); t += cd
+            for b in np.arange(0, cdur - 0.3, 1.0): fx("heartbeat", t + b)
+        segs.append(dict(start=t, dur=cdur, kind="count", i=i, think=think, qd=qd)); t += cdur
         last = i == n
         fx("correct", t + 0.15)
         line = q.get("say_answer") or answer_line(ui, q["answer"], prng)
@@ -782,6 +823,7 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_
         q = questions[sg["i"] - 1]
         return P(kind=sg["kind"], i=sg["i"], n=n, q=q, lt=lt, T=T, dur=sg["dur"], cd=cd, hook=show_hook,
                  hook_until=hook_until, words=sg.get("words", []), opts_at=sg.get("opts_at", 0), lead=sg.get("lead", 0),
+                 think=sg.get("think", cd), qd=sg.get("qd", 0.0),
                  last=sg["i"] == n, closing_text=ending["text"] if ending else (ui["comment"] if n > 1 else closing))
     seg_q = {(s["kind"], s["i"]): s for s in segs}
     try:

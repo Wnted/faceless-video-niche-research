@@ -40,13 +40,13 @@ EMOJI = [
     ("word", "👂💍", "Earring"), ("word", "🧈🥛", "Buttermilk"), ("word", "🌧🌲", "Rainforest"),
 ]
 EMOJI_HARD = {"Back to the Future", "Inside Out", "Cast Away", "Interstellar", "The Matrix", "Forrest Gump", "Narnia",
-              "How to Train Your Dragon", "School of Rock", "Charlotte's Web", "Cinderella", "New Zealand", "Sri Lanka",
+              "How to Train Your Dragon", "School of Rock", "Charlotte's Web", "Cinderella", "Sri Lanka",
               "Iceland", "Peru", "Russia", "Indonesia", "Turkey", "Finland", "Honeymoon", "Cowboy", "Seahorse",
               "Eggplant", "Earring", "Buttermilk", "Rainforest"}
 # instantly solved at a glance: never the opening round (the opener must make people think for a second)
 EMOJI_EASY = {"Frozen", "Jaws", "Spider-Man", "Batman", "Cars", "Finding Nemo", "The Lion King", "Titanic", "Toy Story",
               "Italy", "France", "Japan", "Mexico", "Australia", "Canada", "USA", "Sunflower", "Starfish", "Snowman",
-              "Football", "Catfish", "Sunglasses", "Rainbow", "Butterfly", "Pancake", "Doghouse", "Handbag"}
+              "Football", "Catfish", "Brazil", "New Zealand", "Sunglasses", "Rainbow", "Butterfly", "Pancake", "Doghouse", "Handbag"}
 # picture for each this-or-that option (one codepoint each; options without one get a text-only tile)
 TOT_EMOJI = {"A cheetah": "🐆", "A day": "🌅", "A diving falcon": "🦅", "A newborn baby": "👶", "A year": "📅",
              "Africa": "🌍", "Air": "💨", "Alaska": "🐻", "All ants": "🐜", "All wild birds and mammals": "🦁",

@@ -39,8 +39,12 @@ def save_used(used: set) -> None:
 MAX_Q_CHARS, MAX_Q_WORDS = 70, 12  # docs/quiz-design.md 2.2: big type needs short questions (was 115 chars)
 
 
+# v2.2 (panel): unverifiable estimate stats ("approximately how many pencils are sold") and running-time trivia
+STAT = re.compile(r"\b(approximately|roughly|estimated|on average|annually|per year|how long (was|is|did))\b", re.I)
+
+
 def _ok(q, answers, max_chars=MAX_Q_CHARS, max_words=MAX_Q_WORDS) -> bool:
-    return (len(q) <= max_chars and len(q.split()) <= max_words and not BAD.search(q + " " + " ".join(answers))
+    return (not STAT.search(q) and len(q) <= max_chars and len(q.split()) <= max_words and not BAD.search(q + " " + " ".join(answers))
             and all(0 < len(a) <= 30 for a in answers) and len(set(a.lower() for a in answers)) == 4)
 
 

@@ -18,15 +18,15 @@ import quiz_bank as B
 
 FORMATS = ["emoji", "thisorthat", "genius", "fakeflag", "listfill"]
 HOOKS = {  # honest: each one describes exactly what the video contains
-    "emoji": ["Guess it from the emojis", "Can you read these emojis?", "Emoji quiz: {n} rounds",
+    "emoji": ["Guess it from the emojis", "Can you read these emojis?", "The last one is the hardest",
               "Can you get all {n} from emojis?"],
-    "thisorthat": ["This or that? Pick fast", "Which one is it? {n} rounds", "These answers surprise people",
-                   "Trust your gut: {n} rounds"],
+    "thisorthat": ["This or that? Pick fast", "Which one is it? Pick fast", "These answers surprise people",
+                   "Trust your gut on these"],
     "genius": ["One hard question. 5 seconds.", "Can you get this hard one?", "Genius level question",
                "This one is rated HARD"],
     "fakeflag": ["One of these flags is fake", "Spot the fake flag", "Can you find the fake flag?",
-                 "{n} rounds: find the fake flag"],
-    "listfill": ["Number {k} is the real test", "Only geniuses get number {k}", "Can you fill all {n}?",
+                 "The last fake is the sneakiest"],
+    "listfill": ["Number {k} is the real test", "Only geniuses get number {k}", "Can you get number {k}?",
                  "Most people stop at number {k}"],
 }
 CLOSING = {"emoji": "How many did you get?", "thisorthat": "How many did you get?",
@@ -143,7 +143,7 @@ def _big_tile(text, col, w=880, h=330):
 
 class ThisOrThatScene(R.Scene):
     """Question card on top, option A / B as two big tiles with a VS badge between them, fact card under them."""
-    fmt, karaoke = "thisorthat", False
+    fmt, karaoke, min_after = "thisorthat", False, 1.2  # 2 options: reveal sooner (panel: ~7 s think was too long)
     TILE_H, VS_GAP = 340, 70
 
     def make_layers(self, i, n, q):
@@ -188,7 +188,7 @@ def _flag_tile(name, img, k, w=400, h=267, border=(255, 255, 255), label=True):
         b = R.pill("ABCD"[k], 40, (20, 22, 40), (255, 255, 255), padx=18, h=66)
         im.alpha_composite(b, (6, 6))
         if label:
-            t = R.text_img(name.upper(), "Black", 52, max_w=w + 20, max_lines=1, min_size=32, stroke=5)
+            t = R.text_img(name.upper(), "Black", 60, max_w=w + 20, max_lines=1, min_size=36, stroke=7)
             im.alpha_composite(t, (int(im.width / 2 - t.width / 2), h + 2 * fr + 40))
         return im
     return R.cached(("flag", name, id(img), k, w, h, border, label), make)
@@ -330,7 +330,8 @@ def listfill_questions(n, rng):
     """n prompts from one LISTFILL bank, easy -> hard (2/2/2 for 6, 4/3/3 for 10). Returns (questions, thing, k = the
     last slot: the hardest one, so "Number {k} is the real test" stays honest)."""
     thing = rng.choice(sorted(B.LISTFILL)); tq, ts, items = B.LISTFILL[thing]
-    h = round(n * 0.3); plan = [("easy", n - 2 * h), ("medium", h), ("hard", h)]
+    # v2.2: no "easy" items (panel: puppy / cub = zero challenge, gone by item 3): medium then hard, hardest last
+    h = n // 2; plan = [("medium", n - h), ("hard", h)]
     chosen = []
     for diff, k in plan:
         if k: chosen += Q.pick_bank([x for x in items if x[2] == diff], lambda x, t=thing: f"lf:{t}:{x[0]}", k, rng)
@@ -385,7 +386,7 @@ def fakeflag_questions(n, rng):
         fake = codes[0]
         fresh = [k for k in FAKE_KINDS if kinds_used.count(k) < 1] or list(FAKE_KINDS)  # panel: "every fake is swapped"
         kind = rng.choice(fresh)
-        img, _ = F.alter(fake, kind, rng)
+        img, detail = F.alter(fake, kind, rng)
         if img is None: continue
         diff = F._diff(F.load(fake, img.size), img)
         if diff < (0.05 if kind == "shade" else 0.035): continue  # change must be visible at tile size
@@ -393,7 +394,7 @@ def fakeflag_questions(n, rng):
         if any(np.abs(sm - v).mean() / 255 < 0.04 for c, v in small.items() if c != fake): continue  # fake = a real flag (Guinea swapped = Mali)
         used.update(codes); kinds_used.append(kind)
         rng.shuffle(codes)
-        rounds.append({"codes": codes, "fake": fake, "img": img, "kind": kind, "diff": diff})
+        rounds.append({"codes": codes, "fake": fake, "img": img, "kind": kind, "diff": diff, "detail": detail})
     rng.shuffle(rounds)
     rounds = sorted(rounds[:n], key=lambda r: -r["diff"])  # obvious -> subtle
     if len(rounds) > 2: rounds.insert(0, rounds.pop(1))  # open on the 2nd-most-obvious (not the giveaway), end subtlest
@@ -405,8 +406,8 @@ def fakeflag_questions(n, rng):
         names = [F.NAMES[c] for c in r["codes"]]; fname = F.NAMES[r["fake"]]
         fl = [(F.NAMES[c], r["img"] if c == r["fake"] else F.load(c, r["img"].size)) for c in r["codes"]]
         out.append({"q": f"Which flag is fake? {', '.join(names)}", "say": "Which flag is fake?", "options": names,
-                    "answer": fname, "flags": fl, "why": f"{fname}: {FAKE_KINDS[r['kind']]}",
-                    "say_answer": f"{fname} is fake. {FAKE_KINDS[r['kind']]}", "difficulty": diffs[i], "kind": r["kind"]})
+                    "answer": fname, "flags": fl, "why": f"{fname}: {r['detail'] or FAKE_KINDS[r['kind']]}",
+                    "say_answer": f"{fname} is fake. {r['detail'] or FAKE_KINDS[r['kind']]}", "difficulty": diffs[i], "kind": r["kind"]})
     return out
 
 
