@@ -1,0 +1,75 @@
+"""Watch time from the YouTube Analytics API (the YPP goal: 8,000 long-form watch hours in 12 months).
+
+Needs the yt-analytics.readonly scope (yt_auth.SCOPES since 2026-12-19; older tokens lack it) and the
+"YouTube Analytics API" enabled in the token's Google Cloud project. Every call fails soft: returns {} / None.
+Analytics data lags ~2-3 days. Cost: Analytics API has its own quota, not the 10k Data API units.
+"""
+import datetime as dt
+import requests
+
+API = "https://youtubeanalytics.googleapis.com/v2/reports"
+YPP_HOURS = 8000
+VERDICT_N, VERDICT_AGE_D = 4, 7  # compilation vs native: judge once 4 of each are 7+ days old
+
+
+def _get(token, **params):
+    r = requests.get(API, params={"ids": "channel==MINE", **params},
+                     headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
+    if "error" in r:
+        raise RuntimeError(r["error"].get("message", "")[:150])
+    return r
+
+
+def per_video(ids, token, start="2026-01-01"):
+    """{video_id: {"minutes": estimatedMinutesWatched, "avg_s": averageViewDuration, "avg_pct": averageViewPercentage}}."""
+    if not (ids and token): return {}
+    out, end = {}, dt.date.today().isoformat()
+    try:
+        for i in range(0, len(ids), 200):
+            r = _get(token, startDate=start, endDate=end, dimensions="video", filters="video==" + ",".join(ids[i:i + 200]),
+                     metrics="estimatedMinutesWatched,averageViewDuration,averageViewPercentage", maxResults=200)
+            for vid, mins, avg_s, pct in r.get("rows", []):
+                out[vid] = {"minutes": float(mins), "avg_s": float(avg_s), "avg_pct": float(pct)}
+    except Exception as e:
+        print("watch time per video unavailable (needs yt-analytics.readonly, re-run youtube-auth):", str(e)[:150])
+        return {}
+    return out
+
+
+def longform_hours(token):
+    """Long-form (non-Shorts) watch hours in the last 365 days, the YPP counter. None if unavailable."""
+    if not token: return None
+    end = dt.date.today(); start = end - dt.timedelta(days=365)
+    try:
+        r = _get(token, startDate=start.isoformat(), endDate=end.isoformat(),
+                 dimensions="creatorContentType", metrics="estimatedMinutesWatched")
+        mins = sum(float(m) for t, m in r.get("rows", []) if str(t).upper() not in ("SHORTS", "STORY"))
+        return round(mins / 60, 1)
+    except Exception as e:
+        print("long-form watch hours unavailable:", str(e)[:150])
+        return None
+
+
+def format_verdict(rows, now=None):
+    """Compilation (format=longform, recut Shorts) vs native (format=longform_native) on quiz_long.
+    rows: dicts with published, arms, views and optional minutes. Returns markdown lines."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    old = [r for r in rows if (now - dt.datetime.fromisoformat(r["published"])).days >= VERDICT_AGE_D]
+    g = {k: [r for r in old if r.get("arms", {}).get("format") == k] for k in ("longform", "longform_native")}
+    def stat(rs):
+        if not rs: return "0 videos"
+        v = sum(r.get("views", 0) for r in rs) / len(rs)
+        m = [r["minutes"] for r in rs if r.get("minutes") is not None]
+        return f"{len(rs)} videos, avg {v:,.0f} views" + (f", avg {sum(m) / len(m):,.0f} watch min" if m else "")
+    L = ["**Compilation vs native (7+ days old)**", "",
+         f"- compilation (longform.yml, recut Shorts): {stat(g['longform'])}",
+         f"- native (longform-quiz.yml): {stat(g['longform_native'])}"]
+    a, b = g["longform"], g["longform_native"]
+    if len(a) < VERDICT_N or len(b) < VERDICT_N:
+        return L + [f"- Verdict: waiting ({VERDICT_N} of each needed)", ""]
+    use_min = all(r.get("minutes") is not None for r in a + b)  # watch time when known for all, else views
+    unit, key = ("watch min", "minutes") if use_min else ("views", "views")
+    sa, sb = (sum(r.get(key) or 0 for r in rs) / len(rs) for rs in (a, b))
+    win = "NATIVE" if sb >= sa else "COMPILATION"
+    act = " -> pause longform.yml (recut Shorts risk the reused-content demonetization)" if win == "NATIVE" else " -> keep both"
+    return L + [f"- Verdict ({unit}): {win} wins{act}", ""]
