@@ -1,18 +1,27 @@
-"""Render a vertical 1080x1920 trivia quiz video (frames via Pillow -> ffmpeg)."""
-import math, subprocess, wave
+"""Render a vertical 1080x1920 quiz Short (frames via Pillow -> ffmpeg). Design spec: docs/quiz-design.md.
+
+Every frame is built from cached sprites (src/anim.py) over a live background, so something always moves:
+hook punch-in + flash at frame 0, karaoke question, staggered option pops, breathing card, ring countdown,
+3-beat reveal, slide transitions between questions, cross-fade back into frame 0 at the end (loop).
+Audio: Kokoro voice (own track) + synthesised SFX + music bed (src/sfx.py), sidechain-ducked and 2-pass
+loudness-normalised to -14 LUFS / -1 dBTP in ffmpeg.
+"""
+import json, math, random, re, subprocess, tempfile, time, wave
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
+import anim as A
+
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
 W, H, FPS, SR = 1080, 1920, 30, 24000
-CD = 2.1  # countdown seconds (was 2.4; shorter keeps 5-question Shorts near 40 s)
+CD = 3.0  # countdown seconds for rapid formats (spec 2.6); genius uses 5.0
 _font_cache = {}
 FONT_OVERRIDE = None  # e.g. "NotoSansDevanagari-Black.ttf" for Hindi (needs Pillow with raqm for correct shaping)
 
-TITLE_BARS = ["hook_card", "none", "persistent"]  # quiz A/B arm, see build()
-THEMES = [  # bg top, bg bottom, card, accent, text, option bg
+TITLE_BARS = ["hook_card", "none", "persistent"]  # legacy facts/quiz arm values (quiz no longer uses it)
+THEMES = [  # legacy 6-tuples (bg top, bg bottom, card, accent, text, option bg): longform_quiz + thumbnails use these
     ((24, 16, 64), (88, 28, 135), (255, 255, 255), (250, 204, 21), (20, 20, 35), (255, 255, 255)),
     ((8, 47, 73), (14, 116, 144), (255, 255, 255), (251, 146, 60), (15, 23, 42), (240, 249, 255)),
     ((17, 24, 39), (55, 65, 81), (250, 250, 250), (52, 211, 153), (17, 24, 39), (255, 255, 255)),
@@ -20,15 +29,46 @@ THEMES = [  # bg top, bg bottom, card, accent, text, option bg
     ((6, 78, 59), (16, 185, 129), (255, 255, 255), (253, 186, 116), (6, 40, 30), (236, 253, 245)),
     ((30, 27, 75), (67, 56, 202), (255, 255, 255), (244, 114, 182), (20, 18, 50), (238, 242, 255)),
 ]
-GREEN, RED_DIM = (34, 197, 94), (120, 120, 130)
+GREEN, RED_DIM, RED = (34, 197, 94), (120, 120, 130), (239, 68, 68)
 DIFF_COL = {"easy": (34, 197, 94), "medium": (245, 158, 11), "hard": (239, 68, 68)}
+
+# ---------------- design v2 constants (spec 2.1-2.3) ----------------
+QTHEMES = {  # bg top, bg bottom, accent (accent only for timer, active highlight and reveal)
+    "midnight": dict(top=(11, 16, 38), bottom=(27, 31, 94), accent=(255, 212, 0)),
+    "grape": dict(top=(26, 11, 46), bottom=(74, 21, 114), accent=(0, 229, 255)),
+    "ocean": dict(top=(3, 27, 46), bottom=(11, 79, 108), accent=(255, 107, 154)),
+    "ember": dict(top=(26, 10, 10), bottom=(90, 16, 16), accent=(255, 193, 7)),
+}
+FORMAT_THEME = {"trivia": "midnight", "genius": "midnight", "emoji": "grape", "listfill": "grape",
+                "flags": "ocean", "fakeflag": "ocean", "thisorthat": "ember"}
+FORMAT_MUSIC = {"trivia": "focus", "genius": "focus", "emoji": "bounce", "listfill": "bounce",
+                "thisorthat": "bounce", "flags": "drift", "fakeflag": "drift"}
+OPT_COLS = [(37, 99, 235), (219, 39, 119), (217, 119, 6), (124, 58, 237)]  # A blue, B magenta, C amber, D violet
+INK = (17, 20, 39)  # dark text on white / accent
+HOOK_Y = (150, 330); CARD_Y = (340, 720); OPTS_Y = (750, 1290); TIMER_Y = (1320, 1560); DEAD_Y = 1600
+OPT_X = (80, 960); OPT_CX = 520; OPT_H, OPT_GAP = 120, 20
+TIMER_CX, TIMER_CY, RING_D, RING_W = 520, 1440, 220, 18
+CHIP_X, CHIP_CY = 60, 240
+TRANS = 0.3  # slide transition between questions
+LOOP_FADE = 0.3
+
 # on-screen / spoken text per language (quiz_es passes lang="es"); difficulty keys stay English internally
 UI = {"en": {"question": "QUESTION", "easy": "EASY", "medium": "MEDIUM", "hard": "HARD",
-             "closing": "How many did you get?", "answer": "It's {a}."},
+             "closing": "How many did you get?", "comment": "Comment your score!",
+             "answer": ["It's {a}!", "{a}! Did you get it?", "Yep, {a}.", "The answer is {a}!", "{a}!",
+                        "It's {a}. Got it?", "Correct answer: {a}!", "{a}. Easy, right?"]},
       "es": {"question": "PREGUNTA", "easy": "FÁCIL", "medium": "MEDIA", "hard": "DIFÍCIL",
-             "closing": "¿Cuántas acertaste?", "answer": "Es {a}."},
+             "closing": "¿Cuántas acertaste?", "comment": "¡Comenta tu puntuación!",
+             "answer": ["¡Es {a}!", "¡{a}! ¿Acertaste?", "Sí, {a}.", "¡La respuesta es {a}!"]},
       "pt": {"question": "PERGUNTA", "easy": "FÁCIL", "medium": "MÉDIA", "hard": "DIFÍCIL",
-             "closing": "Quantas você acertou?", "answer": "É {a}."}}
+             "closing": "Quantas você acertou?", "comment": "Comenta sua pontuação!",
+             "answer": ["É {a}!", "{a}! Acertou?", "Isso, {a}.", "A resposta é {a}!"]}}
+
+
+def answer_line(ui, a, rng=random):
+    """A varied reveal line (spec 2.7). ui["answer"] is a pool (a plain string still works)."""
+    pool = ui["answer"]
+    return (pool if isinstance(pool, str) else rng.choice(pool)).format(a=a)
 
 
 def font(weight, size):
@@ -67,100 +107,429 @@ def center_text(d, lines, f, cx, y, fill, gap=1.18, stroke=0, stroke_fill=None):
     return y + len(lines) * lh
 
 
-def gradient(top, bottom, rng):
-    y = np.linspace(0, 1, H)[:, None, None]
-    arr = (np.array(top) * (1 - y) + np.array(bottom) * y).repeat(W, 1).astype(np.float32)
+def gradient(top, bottom, rng, w=W, h=H):
+    y = np.linspace(0, 1, h)[:, None, None]
+    arr = (np.array(top) * (1 - y) + np.array(bottom) * y).repeat(w, 1).astype(np.float32)
     img = Image.fromarray(arr.clip(0, 255).astype(np.uint8))
-    glow = Image.new("L", (W, H), 0); g = ImageDraw.Draw(glow)
+    glow = Image.new("L", (w, h), 0); g = ImageDraw.Draw(glow)
     for _ in range(5):  # soft bokeh blobs
-        x, yy, r = rng.integers(0, W), rng.integers(0, H), rng.integers(150, 380)
+        x, yy, r = rng.integers(0, w), rng.integers(0, h), rng.integers(150, 380)
         g.ellipse((x - r, yy - r, x + r, yy + r), fill=int(rng.integers(25, 60)))
     glow = glow.filter(ImageFilter.GaussianBlur(90))
-    return Image.composite(Image.new("RGB", (W, H), (255, 255, 255)), img, glow)
+    return Image.composite(Image.new("RGB", (w, h), (255, 255, 255)), img, glow)
+
+
+# ---------------- drawing helpers (v2) ----------------
+_img_cache = {}
+
+
+def cached(key, make):
+    if key not in _img_cache:
+        if len(_img_cache) > 2500: _img_cache.clear()
+        _img_cache[key] = make()
+    return _img_cache[key]
+
+
+def lighten(c, k): return tuple(int(min(255, v + (255 - v) * k)) for v in c)
+def darken(c, k): return tuple(int(v * (1 - k)) for v in c)
+
+
+def rr_mask(w, h, r, ss=2):
+    """Anti-aliased rounded-rect mask (drawn at 2x, downsampled)."""
+    def make():
+        m = Image.new("L", (w * ss, h * ss), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, w * ss - 1, h * ss - 1), r * ss, fill=255)
+        return m.resize((w, h), Image.LANCZOS)
+    return cached(("rr", w, h, r), make)
+
+
+def circle_mask(d, ss=3):
+    def make():
+        m = Image.new("L", (d * ss, d * ss), 0); ImageDraw.Draw(m).ellipse((0, 0, d * ss - 1, d * ss - 1), fill=255)
+        return m.resize((d, d), Image.LANCZOS)
+    return cached(("circ", d), make)
+
+
+def vgrad(w, h, top, bottom):
+    y = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
+    arr = np.array(top, np.float32) * (1 - y) + np.array(bottom, np.float32) * y
+    return Image.fromarray(np.broadcast_to(arr, (h, w, 3)).astype(np.uint8))
+
+
+def panel(w, h, color, radius=36, grad=True, outline=(255, 255, 255, 64), ow=6, shadow=0.6, sdy=10):
+    """Button-like tile (spec 2.3): 2-stop vertical gradient (top 12% lighter), 6 px white outline at 25% alpha,
+    hard drop shadow (0, +10 px, black 60%). Canvas is padded symmetrically (20 px) so the centre is the tile centre."""
+    pad = 20; im = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+    m = rr_mask(w, h, radius)
+    if shadow:
+        sh = Image.new("RGBA", (w, h), (0, 0, 0, int(255 * shadow))); im.paste(sh, (pad, pad + sdy), m)
+    fill = vgrad(w, h, lighten(color, 0.12), color) if grad else Image.new("RGB", (w, h), color)
+    im.paste(fill, (pad, pad), m)
+    if outline and ow:
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(lay).rounded_rectangle((pad, pad, pad + w - 1, pad + h - 1), radius, outline=outline, width=ow)
+        im.alpha_composite(lay)
+    return im
+
+
+def text_layer(im, xy, text, f, fill, anchor="mm", stroke=0, stroke_fill=(0, 0, 0), shadow=0):
+    """Draw text onto an RGBA image through its own layer (so strokes/shadows blend instead of punching holes)."""
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    if shadow:
+        d.text((xy[0], xy[1] + shadow), text, font=f, fill=(0, 0, 0, 110), anchor=anchor, stroke_width=stroke,
+               stroke_fill=(0, 0, 0, 110))
+    d.text(xy, text, font=f, fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=stroke_fill)
+    im.alpha_composite(lay)
+    return im
+
+
+def text_img(text, weight, size, fill=(255, 255, 255), stroke=6, stroke_fill=(0, 0, 0), max_w=960, max_lines=2,
+             min_size=44, gap=1.08):
+    """Tight RGBA image of centred, wrapped, stroked text."""
+    def make():
+        d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+        f, lines = wrap(d, text, weight, size, max_w, max_lines, min_size=min_size)
+        lh = int(f.size * gap); w = int(max(d.textlength(l, font=f) for l in lines)) + 2 * stroke + 8
+        im = Image.new("RGBA", (w, lh * len(lines) + 2 * stroke + int(f.size * 0.3)), (0, 0, 0, 0))
+        dd = ImageDraw.Draw(im)
+        for k, l in enumerate(lines):
+            dd.text((w / 2, stroke + 2 + k * lh), l, font=f, fill=fill, anchor="ma", stroke_width=stroke, stroke_fill=stroke_fill)
+        return im.crop(im.getbbox() or (0, 0, 1, 1))
+    return cached(("txt", text, weight, size, fill, stroke, stroke_fill, max_w, max_lines, min_size, gap), make)
+
+
+def pill(text, size, bg, fg=INK, padx=28, h=None):
+    def make():
+        f = font("Black", size); d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+        w = int(d.textlength(text, font=f)) + 2 * padx; hh = h or int(size * 1.6)
+        im = panel(w, hh, bg, radius=hh // 2, grad=False, outline=None, shadow=0.5, sdy=6)
+        return text_layer(im, (im.width / 2, im.height / 2), text, f, fg)
+    return cached(("pill", text, size, bg, fg, padx, h), make)
+
+
+def check_icon(d=110, color=GREEN):
+    def make():
+        ss = 3; im = Image.new("RGBA", (d * ss, d * ss), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+        dr.ellipse((0, 0, d * ss - 1, d * ss - 1), fill=(255, 255, 255))
+        dr.ellipse((8 * ss, 8 * ss, (d - 8) * ss, (d - 8) * ss), fill=color)
+        dr.line([(0.27 * d * ss, 0.52 * d * ss), (0.44 * d * ss, 0.69 * d * ss), (0.75 * d * ss, 0.34 * d * ss)],
+                fill=(255, 255, 255), width=int(0.11 * d * ss), joint="curve")
+        return im.resize((d, d), Image.LANCZOS)
+    return cached(("check", d, color), make)
+
+
+def glow(im, color, blur=30, grow=1.0):
+    """Blurred, coloured silhouette of `im` (for the reveal glow), padded by 2*blur."""
+    def make():
+        pad = blur * 2; a = im.getchannel("A")
+        base = Image.new("L", (im.width + 2 * pad, im.height + 2 * pad), 0); base.paste(a, (pad, pad))
+        base = base.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: min(255, int(v * 1.6 * grow)))
+        g = Image.new("RGBA", base.size, color + (0,)); g.putalpha(base); return g
+    return cached(("glow", id(im), color, blur, grow), make)
+
+
+def ring_img(frac, color, track=(255, 255, 255, 50)):
+    """Countdown ring: dark disc, faint track, accent arc for the time left (drains clockwise from 12 o'clock)."""
+    q = round(frac * 180) / 180
+    def make():
+        ss, d = 2, RING_D + 40; im = Image.new("RGBA", (d * ss, d * ss), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+        o = 20 * ss; box = (o, o, (d - 20) * ss, (d - 20) * ss)
+        dr.ellipse((o - 6 * ss, o - 6 * ss, (d - 20 + 6) * ss, (d - 20 + 6) * ss), fill=(8, 10, 24, 170))
+        dr.ellipse(box, outline=track, width=RING_W * ss)
+        if q > 0:
+            dr.arc(box, -90 + (1 - q) * 360, 270, fill=color, width=RING_W * ss)
+        return im.resize((d, d), Image.LANCZOS)
+    return cached(("ring", q, color), make)
+
+
+def explain_img(text, accent, w=880):
+    """Fact card under the options at the reveal: dark panel, accent outline, 56 px text (max 3 lines)."""
+    def make():
+        d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+        f, lines = wrap(d, text, "Bold", 56, w - 80, 3, min_size=40)
+        lh = int(f.size * 1.15); h = lh * len(lines) + 56
+        im = panel(w, h, (14, 16, 34), radius=34, grad=False, outline=accent + (255,), ow=5)
+        for k, l in enumerate(lines):
+            text_layer(im, (im.width / 2, 20 + 28 + k * lh + lh / 2), l, f, (255, 255, 255))
+        return im
+    return cached(("explain", text, accent, w), make)
+
+
+# ---------------- live background (spec 2.4) ----------------
+class LiveBg:
+    """Theme gradient + diagonal 4% white stripes scrolling 40 px/s + 3 soft blobs drifting on 8-12 s sine paths.
+    The stripe phases are precomputed (20 phases, 4 px apart), blobs are pasted per frame through a soft mask."""
+    PHASES, PERIOD = 20, 80
+
+    def __init__(self, top, bottom, accent, rng):
+        y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+        grad = np.array(top, np.float32) * (1 - y) + np.array(bottom, np.float32) * y  # (H,1,3)
+        yy, xx = np.mgrid[0:H + self.PERIOD, 0:W].astype(np.float32)
+        s = 0.5 + 0.5 * np.sin(2 * np.pi * (xx + yy) / self.PERIOD)
+        stripe = (np.clip((s - 0.5) * 6 + 0.5, 0, 1) * 0.04)[..., None]  # soft-edged band, 4% alpha
+        self.frames = []
+        for p in range(self.PHASES):
+            off = int(p * self.PERIOD / self.PHASES)
+            st = stripe[off:off + H]
+            arr = grad * (1 - st) + 255 * st
+            self.frames.append(Image.fromarray(arr.astype(np.uint8)))
+        self.blobs = []
+        cols = [lighten(accent, 0.2), lighten(bottom, 0.45), lighten(top, 0.5)]
+        for k in range(3):
+            r = int(rng.integers(300, 420)); m = Image.new("L", (2 * r, 2 * r), 0)
+            ImageDraw.Draw(m).ellipse((r * 0.35, r * 0.35, r * 1.65, r * 1.65), fill=int(rng.integers(40, 60) if k else 34))
+            m = m.filter(ImageFilter.GaussianBlur(r * 0.28))
+            self.blobs.append(dict(mask=m, col=Image.new("RGB", m.size, cols[k]), r=r,
+                                   x0=float(rng.uniform(150, W - 150)), y0=float(rng.uniform(250, H - 450)),
+                                   ax=float(rng.uniform(120, 220)), ay=float(rng.uniform(160, 300)),
+                                   px=float(rng.uniform(8, 12)), py=float(rng.uniform(8, 12)), ph=float(rng.uniform(0, 6.28))))
+
+    def frame(self, t):
+        p = int(t * 40 / (self.PERIOD / self.PHASES)) % self.PHASES
+        im = self.frames[p].copy()
+        for b in self.blobs:
+            x = b["x0"] + b["ax"] * math.sin(2 * math.pi * t / b["px"] + b["ph"])
+            y = b["y0"] + b["ay"] * math.sin(2 * math.pi * t / b["py"] + b["ph"] * 1.7)
+            im.paste(b["col"], (int(x - b["r"]), int(y - b["r"])), b["mask"])
+        return im
+
+
+def resolve_theme(theme, fmt="trivia"):
+    """Theme name / dict / legacy 6-tuple / int arm -> v2 theme dict. Ints map to the format's fixed theme."""
+    if isinstance(theme, dict): return theme
+    if isinstance(theme, str) and theme in QTHEMES: return QTHEMES[theme]
+    if isinstance(theme, (tuple, list)) and len(theme) >= 4 and isinstance(theme[0], (tuple, list)):
+        return dict(top=tuple(theme[0]), bottom=tuple(theme[1]), accent=tuple(theme[3]))
+    return QTHEMES[FORMAT_THEME.get(fmt, "midnight")]
+
+
+def vignette(color=RED, alpha=0.15):
+    def make():
+        yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32)
+        dx = np.abs(xx / (W / 4) - 0.5) * 2; dy = np.abs(yy / (H / 4) - 0.5) * 2
+        e = np.clip(np.maximum(dx, dy) ** 3, 0, 1)
+        a = Image.fromarray((e * 255 * alpha * 2.2).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)
+        im = Image.new("RGBA", (W, H), color + (0,)); im.putalpha(a); return im
+    return cached(("vig", color, alpha), make)
+
+
+# ---------------- phase info handed to Scene.frame ----------------
+class P:
+    """Where we are on the timeline: kind in q / count / reveal, i (1-based), lt = seconds into the phase."""
+    def __init__(self, **kw): self.__dict__.update(kw)
+
+    def at(self, **kw):
+        d = dict(self.__dict__); d.update(kw); return P(**d)
+
+
+def word_times(text, start, dur):
+    """Karaoke: estimated (start, end) per word from character counts over the spoken clip (no Whisper needed)."""
+    words = text.split(); w = [len(x) + 2 for x in words]; tot = sum(w) or 1; out, t = [], start
+    for x in w:
+        d = dur * x / tot; out.append((t, t + d)); t += d
+    return out
 
 
 class Scene:
+    """Default 4-option quiz layout (trivia / genius). Formats subclass and override layers()/body()."""
+    fmt = "trivia"
+    karaoke = True       # highlight the spoken word in the question card
+    opts_after_audio = True
+    has_options = True
+
     def __init__(self, theme, rng):
-        self.t, self.rng, self.ui = theme, rng, UI["en"]
-        self.bg = gradient(theme[0], theme[1], rng)
+        self.th = resolve_theme(theme, self.fmt); self.acc = self.th["accent"]
+        self.t = (self.th["top"], self.th["bottom"], (255, 255, 255), self.acc, INK, (255, 255, 255))  # legacy tuple
+        self.rng, self.ui = rng, UI["en"]
+        self.bg = LiveBg(self.th["top"], self.th["bottom"], self.acc, rng)
+        self.n, self.unit = 0, "QUESTIONS"
+        self._L = {}
 
-    def intro(self, hook, category):
-        im = self.bg.copy(); d = ImageDraw.Draw(im)
-        f, lines = wrap(d, hook.upper(), "Black", 120, 900, 4)
-        y = center_text(d, lines, f, W // 2, 520, (255, 255, 255), stroke=6, stroke_fill=(0, 0, 0))
-        tag = f"{category.upper()} QUIZ"; ft = font("Black", 64)
-        tw = d.textlength(tag, font=ft)
-        d.rounded_rectangle((W / 2 - tw / 2 - 40, y + 60, W / 2 + tw / 2 + 40, y + 170), 55, fill=self.t[3])
-        d.text((W / 2, y + 115), tag, font=ft, fill=self.t[4], anchor="mm")
-        d.text((W / 2, y + 260), f"{self.n} {self.unit}  •  EASY → HARD", font=font("Bold", 44), fill=(255, 255, 255), anchor="mm")
-        return im
+    # ---- cached layers per question ----
+    def layers(self, i, n, q):
+        k = ("L", i)
+        if k not in self._L:
+            if len(self._L) > 8: self._L.clear()
+            self._L[k] = self.make_layers(i, n, q)
+        return self._L[k]
 
-    def outro(self, category):
-        im = self.bg.copy(); d = ImageDraw.Draw(im)
-        center_text(d, ["HOW MANY", "DID YOU GET?"], font("Black", 118), W // 2, 560, (255, 255, 255), stroke=6, stroke_fill=(0, 0, 0))
-        d.rounded_rectangle((140, 900, 940, 1040), 70, fill=self.t[3])
-        d.text((W / 2, 970), "Comment your score!", font=font("Black", 62), fill=self.t[4], anchor="mm")
-        d.text((W / 2, 1150), f"Follow for a new {category} quiz", font=font("Bold", 50), fill=(255, 255, 255), anchor="mm")
-        d.text((W / 2, 1220), "every day", font=font("Bold", 50), fill=(255, 255, 255), anchor="mm")
-        return im
+    def make_layers(self, i, n, q):
+        L = {"chip": pill(f"Q{i}/{n}" if n > 1 else "1 QUESTION", 44, self.acc)}
+        L["card"], L["card_words"] = self.card(q["q"], -1), q["q"].split()
+        opts = q.get("options", [])
+        L["tiles"] = [self.option_tile(k, o) for k, o in enumerate(opts)]
+        L["tiles_ok"] = [self.option_tile(k, o, GREEN) for k, o in enumerate(opts)]
+        L["glow"] = [glow(t, GREEN, 26) for t in L["tiles_ok"]]
+        why = q.get("why")
+        if why: L["explain"] = explain_img(why, self.acc)
+        return L
 
-    def banner(self, im, text):
-        """Hook / closing line in the strip above the question header (same spot at start and end, so the loop is seamless)."""
-        d = ImageDraw.Draw(im)
-        f, lines = wrap(d, text.upper(), "Black", 76, 960, 2, min_size=50)
-        y = 250 - len(lines) * f.size * 1.12
-        center_text(d, lines, f, W // 2, y, (255, 255, 255), gap=1.12, stroke=5, stroke_fill=(0, 0, 0))
-        return im
+    def card(self, text, hi=-1, w=960, size=84, min_size=68, max_lines=2):
+        """White question card hugging the text; word `hi` gets an accent highlighter box (karaoke).
+        84 px on 2 lines, down to 68; longer questions get 3 lines (72 -> 56 px) rather than tiny text."""
+        def make():
+            d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+            f, lines = wrap(d, text, "Black", size, w - 70, max_lines, min_size=min_size)
+            if len(lines) > max_lines and max_lines > 1: f, lines = wrap(d, text, "Black", 72, w - 70, 3, min_size=52)
+            if max_lines == 1 and len(lines) > 1: lines = [" ".join(lines)]  # one-line card at min size: let it run (rare)
+            lh = int(f.size * 1.16); h = lh * len(lines) + 70
+            im = panel(w, h, (255, 255, 255), radius=40, grad=False, outline=None, shadow=0.55, sdy=12)
+            lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); idx = 0
+            for k, l in enumerate(lines):
+                ws = l.split(); x = im.width / 2 - d.textlength(l, font=f) / 2; y = 20 + 35 + k * lh
+                for wd in ws:
+                    tw = d.textlength(wd, font=f)
+                    if idx == hi:
+                        dl.rounded_rectangle((x - 10, y - 4, x + tw + 10, y + f.size * 1.08), 14, fill=self.acc)
+                    dl.text((x, y), wd, font=f, fill=INK, anchor="la")
+                    x += tw + d.textlength(" ", font=f); idx += 1
+            im.alpha_composite(lay); return im
+        return cached(("card", text, hi, w, size, min_size, max_lines, self.acc), make)
 
+    def option_tile(self, k, text, color=None, w=880, h=OPT_H):
+        col = color or OPT_COLS[k % 4]
+        def make():
+            im = panel(w, h, col, radius=34)
+            cx, cy = 20 + 62, im.height / 2
+            badge = Image.new("RGBA", (84, 84), (0, 0, 0, 0)); badge.paste(Image.new("RGBA", (84, 84), (0, 0, 0, 70)), (0, 0), circle_mask(84))
+            im.alpha_composite(badge, (int(cx - 42), int(cy - 42)))
+            text_layer(im, (cx, cy), "ABCD"[k % 4], font("Black", 50), (255, 255, 255))
+            d = ImageDraw.Draw(im)
+            f, lines = wrap(d, text, "Bold", 62, w - 190, 1, min_size=40)
+            text_layer(im, (20 + 140, cy), lines[0] if len(lines) == 1 else text, f, (255, 255, 255), anchor="lm", shadow=3)
+            return im
+        return cached(("opt", k, text, col, w, h), make)
+
+    # ---- timing hooks used by build() ----
+    def opts_at(self, q, lead, ql):
+        """Seconds into the q phase when the answer tiles start popping in."""
+        return lead + ql + 0.05 if self.opts_after_audio else lead
+
+    def pop_times(self, q, opts_at):
+        if not self.opts_after_audio or (getattr(self, "cur_i", 1) == 1 and opts_at <= 0): return []
+        return [opts_at + k * 0.08 for k in range(len(q.get("options", [])))]
+
+    def pop_span(self, q):
+        n = len(q.get("options", [])); return (0.08 * (n - 1) + 0.18) if (n and self.opts_after_audio) else 0.0
+
+    # ---- frame ----
+    def frame(self, p):
+        L = self.layers(p.i, p.n, p.q)
+        return self.strip(p, L) + self.body(p, L) + self.timer_sprites(p) + self.reveal_extra(p, L)
+
+    def strip(self, p, L):
+        """Hook strip: Q1 hook punch-in then shrink into the chip; chip on later questions; closing on the last reveal."""
+        out = []; chip = L["chip"]; ccx = CHIP_X + chip.width / 2
+        if p.kind == "reveal" and p.last and p.closing_text:
+            k = A.ease_out_back(A.prog(p.lt, 0.35, 0.22))
+            if k > 0:
+                img = text_img(p.closing_text.upper(), "Black", 96, max_w=960, min_size=64)
+                out.append(A.Sprite(img, W / 2, (HOOK_Y[0] + HOOK_Y[1]) / 2, A.lerp(1.4, 1.0, k), min(1, k * 1.5)))
+            if p.lt < 0.4: out.append(A.Sprite(chip, ccx, CHIP_CY, 1, 1 - A.prog(p.lt, 0.2, 0.2)))
+            return out
+        if p.i == 1 and p.kind == "q" and p.hook:
+            img = text_img(p.hook.upper(), "Black", 96, max_w=960, min_size=64)
+            hcy = (HOOK_Y[0] + HOOK_Y[1]) / 2
+            if p.lt < p.hook_until:
+                s = A.lerp(min(1.35, 1060 / img.width), 1.0, A.ease_out_cubic(A.prog(p.lt, 0, 0.2)))
+                out.append(A.Sprite(img, W / 2, hcy, s, 1.0)); return out
+            k = A.ease_out_cubic(A.prog(p.lt, p.hook_until, 0.25))
+            if k < 1:
+                out.append(A.Sprite(img, A.lerp(W / 2, ccx, k), A.lerp(hcy, CHIP_CY, k),
+                                    A.lerp(1.0, chip.height / img.height, k), 1 - k))
+            out.append(A.Sprite(chip, ccx, CHIP_CY, A.lerp(0.6, 1, k), k)); return out
+        out.append(A.Sprite(chip, ccx, CHIP_CY)); return out
+
+    def card_sprite(self, p, L, cy=None, punch=True):
+        hi = -1
+        if self.karaoke and p.kind == "q" and p.words:
+            for k, (a, b) in enumerate(p.words):
+                if a <= p.lt < b: hi = k; break
+        img = self.card(p.q["q"], hi) if hi >= 0 else L["card"]
+        cy = cy if cy is not None else (CARD_Y[0] + CARD_Y[1]) / 2
+        s = 1.0
+        if p.kind == "q" and p.i == 1 and not p.hook and punch:  # question_first: the card itself punches in
+            s = A.lerp(1.12, 1.0, A.ease_out_cubic(A.prog(p.lt, 0, 0.2)))
+        elif self.idle(p): s = 1.0 + 0.0075 * (1 - math.cos(2 * math.pi * p.T / 1.6))
+        return A.Sprite(img, W / 2, cy, s)
+
+    def idle(self, p):
+        """Breathing is on while nothing else animates (countdown, after the reveal pop)."""
+        return p.kind == "count" or (p.kind == "reveal" and p.lt > 0.6)
+
+    def tile_y(self, k): return OPTS_Y[0] + OPT_H / 2 + 10 + k * (OPT_H + OPT_GAP)
+
+    def option_sprites(self, p, L, ys=None, cx=OPT_CX):
+        out, q = [], p.q; ys = ys or [self.tile_y(k) for k in range(len(L["tiles"]))]
+        for k, (t, y) in enumerate(zip(L["tiles"], ys)):
+            correct = q["options"][k] == q["answer"]
+            if p.kind == "q":
+                if p.i == 1 and p.opts_at <= 0:  # visible in frame 0: punch instead of a pop
+                    out.append(A.Sprite(t, cx, y, A.lerp(1.08, 1.0, A.ease_out_cubic(A.prog(p.lt, k * 0.05, 0.2))))); continue
+                e = A.ease_out_cubic(A.prog(p.lt, p.opts_at + k * 0.08, 0.18))
+                if e > 0: out.append(A.Sprite(t, cx, y + 60 * (1 - e), 1, e))
+                continue
+            if p.kind == "count" or p.lt < 0.15:
+                out.append(A.Sprite(t, cx, y)); continue
+            lt = p.lt - 0.15
+            if correct:
+                s = 1 + 0.10 * A.ease_out_cubic(A.prog(lt, 0, 0.12)) - 0.05 * A.ease_out_cubic(A.prog(lt, 0.12, 0.13))
+                g = L["glow"][k]
+                out.append(A.Sprite(g, cx, y, s, 0.55 + 0.25 * math.sin(p.T * 5)))
+                out.append(A.Sprite(L["tiles_ok"][k], cx, y, s))
+                cs = A.lerp(2.0, 1.0, A.ease_out_cubic(A.prog(lt, 0, 0.15)))
+                out.append(A.Sprite(check_icon(), cx + 440 * s - 70, y, cs, min(1, A.prog(lt, 0, 0.06) * 2)))
+            else:
+                a = A.lerp(1, 0.35, A.prog(lt, 0, 0.15))
+                dx = 8 * math.sin(2 * math.pi * lt / 0.1) * (1 - A.prog(lt, 0, 0.2)) if lt < 0.2 else 0
+                out.append(A.Sprite(t, cx, y, 1, a, dx=dx))
+        return out
+
+    def body(self, p, L):
+        return [self.card_sprite(p, L)] + self.option_sprites(p, L)
+
+    def timer_sprites(self, p):
+        if p.kind != "count": return []
+        el = p.lt; last = el >= p.cd - 1.0; col = RED if last else self.acc
+        frac = max(0.0, 1 - el / p.cd); secs = max(1, min(int(p.cd), math.ceil(p.cd - el - 1e-6)))
+        dx = A.shake(el, 6, 12) if last else 0
+        pop = A.ease_out_back(A.prog(el, 0, 0.18))
+        ring = A.Sprite(ring_img(frac, col), TIMER_CX, TIMER_CY, A.lerp(0.6, 1, pop), min(1, pop * 2), dx=dx)
+        since = (p.cd - el) - (secs - 1)  # 1 -> 0 within the current number
+        ns = A.lerp(1.25, 1.0, A.ease_out_cubic(A.prog(1 - since, 0, 0.15)))
+        num = text_img(str(secs), "Black", 130, fill=(255, 255, 255) if not last else (255, 235, 235), stroke=6)
+        return [ring, A.Sprite(num, TIMER_CX, TIMER_CY + 6, ns * A.lerp(0.6, 1, pop), min(1, pop * 2), dx=dx)]
+
+    def reveal_extra(self, p, L):
+        if p.kind != "reveal" or "explain" not in L: return []
+        k = A.ease_out_back(A.prog(p.lt, 0.4, 0.25))
+        if k <= 0: return []
+        img = L["explain"]
+        return [A.Sprite(img, OPT_CX, min(1500 - img.height / 2 + 20, 1310 + img.height / 2), A.lerp(0.8, 1, k), min(1, k * 2))]
+
+    # ---- legacy static API (thumbnails / QA) ----
     def question(self, i, n, q, reveal=False, banner=None):
-        th = self.t
-        im = self.bg.copy(); d = ImageDraw.Draw(im)
-        if banner: self.banner(im, banner)
-        # header: progress + difficulty
-        d.rounded_rectangle((80, 290, 520, 380), 45, fill=(255, 255, 255))
-        d.text((300, 335), f"{self.ui['question']} {i}/{n}", font=font("Black", 48), fill=th[4], anchor="mm")
-        dc = DIFF_COL[q["difficulty"]]
-        d.rounded_rectangle((560, 290, 860, 380), 45, fill=dc)
-        d.text((710, 335), self.ui[q["difficulty"]], font=font("Black", 46), fill=(255, 255, 255), anchor="mm")
-        # progress dots
-        for k in range(n):
-            x = 100 + k * 74
-            d.ellipse((x, 410, x + 34, 444), fill=th[3] if k < i else (255, 255, 255, 90) if False else (255, 255, 255) if k == i - 1 else (90, 90, 110))
-        # question card
-        f, lines = wrap(d, q["q"], "Black", 60, 760, 3)  # QA: keep clear of the Shorts UI (x > 918, y > 1440)
-        ch = int(len(lines) * f.size * 1.2 + 80)
-        d.rounded_rectangle((60, 470, 900, 470 + ch), 44, fill=th[2])
-        center_text(d, lines, f, 480, 510, th[4], gap=1.2)
-        # options
-        y = 470 + ch + 24
-        for k, opt in enumerate(q["options"]):
-            correct = opt == q["answer"]
-            fill, txt, badge = th[5], th[4], th[3]
-            if reveal:
-                fill, txt, badge = (GREEN, (255, 255, 255), (255, 255, 255)) if correct else ((70, 70, 85), (170, 170, 180), RED_DIM)
-            d.rounded_rectangle((70, y, 890, y + 120), 38, fill=fill)
-            d.ellipse((92, y + 19, 174, y + 101), fill=badge)
-            d.text((133, y + 60), "ABCD"[k], font=font("Black", 50), fill=th[4] if not (reveal and correct) else GREEN, anchor="mm")
-            fo, ol = wrap(d, opt, "Bold", 50, 590, 1, min_size=30)
-            d.text((200, y + 60), ol[0], font=fo, fill=txt, anchor="lm")
-            if reveal and correct:
-                d.line([(820, y + 63), (840, y + 83), (867, y + 40)], fill=(255, 255, 255), width=10, joint="curve")
-            y += 136
-        self.timer_y = min(y - 16 + 28, 1420 - 57)
-        return im
+        """Static frame: the question with options shown (count start), or its settled reveal."""
+        p = P(kind="reveal" if reveal else "count", i=i, n=n, q=q, lt=1.5 if reveal else 0.0, T=0.0, cd=CD, hook=None,
+              hook_until=0, words=[], opts_at=0, lead=0, last=False, closing_text=banner if reveal else None)
+        return A.compose(self.bg.frame(0), self.frame(p))
 
     def timer(self, base, frac, secs_left):
-        im = base.copy(); d = ImageDraw.Draw(im); y = self.timer_y
-        d.rounded_rectangle((80, y, 760, y + 34), 17, fill=(60, 60, 80))
-        if frac > 0:
-            col = self.t[3] if frac > 0.34 else (239, 68, 68)
-            d.rounded_rectangle((80, y, 80 + max(34, int(680 * frac)), y + 34), 17, fill=col)
-        d.ellipse((790, y - 23, 870, y + 57), fill=(255, 255, 255))
-        d.text((830, y + 17), str(secs_left), font=font("Black", 56), fill=self.t[4], anchor="mm")
+        im = base.copy(); r = ring_img(frac, self.acc if secs_left > 1 else RED)
+        im.paste(r, (int(TIMER_CX - r.width / 2), int(TIMER_CY - r.height / 2)), r)
+        n = text_img(str(secs_left), "Black", 130); im.paste(n, (int(TIMER_CX - n.width / 2), int(TIMER_CY - n.height / 2)), n)
         return im
 
+    def intro(self, hook, category):
+        im = self.bg.frame(0); t = text_img(hook.upper(), "Black", 120, max_lines=4, max_w=900)
+        im.paste(t, (int(W / 2 - t.width / 2), 520), t); return im
 
-# ---------------- audio ----------------
+    def outro(self, category):
+        im = self.bg.frame(0); t = text_img("HOW MANY DID YOU GET?", "Black", 118, max_lines=2, max_w=900)
+        im.paste(t, (int(W / 2 - t.width / 2), 560), t); return im
+
+
+# ---------------- audio (legacy synth, still used by facts / longform / scene) ----------------
 def tone(freqs, dur, decay, vol):
     t = np.arange(int(SR * dur)) / SR
     s = sum(np.sin(2 * math.pi * f * t) for f in freqs) / len(freqs)
@@ -190,110 +559,219 @@ def pad(total, rng):
     return out
 
 
-LOUDNORM = "loudnorm=I=-14:TP=-1.5:LRA=11"  # QA: Shorts plays at about -14 LUFS
+LOUDNORM = "loudnorm=I=-14:TP=-1.5:LRA=11"  # QA: Shorts plays at about -14 LUFS (facts / longform single pass)
+VOICE_CHAIN = "highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,equalizer=f=3000:t=q:w=1:g=2"
+SR_MIX = 48000
+# mix levels (spec 2.9): SFX files are peak-normalised to -1 dBFS, so gain = target peak + 1 dB
+SFX_DB = {"tick": -19, "tick_hi": -17, "pop1": -17, "pop2": -17, "pop3": -17, "pop4": -17, "whoosh": -17,
+          "correct": -11, "stamp": -14, "impact": -9, "heartbeat": -13, "riser": -20}
+VOICE_RMS_DB, MUSIC_RMS_DB = -19.0, -25.0
 
 
-def write_wav(path, x):
+def write_wav(path, x, sr=SR):
     x = np.clip(x, -1, 1)
     with wave.open(str(path), "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
         w.writeframes((x * 32767).astype(np.int16).tobytes())
 
 
+def _ff(args):
+    r = subprocess.run(["ffmpeg", "-y", "-hide_banner", "-nostats"] + args, capture_output=True, text=True)
+    if r.returncode: raise RuntimeError("ffmpeg failed: " + r.stderr[-800:])
+    return r.stderr
+
+
+def master_audio(voice, sfx_track, music_track, out_wav, tmp):
+    """voice (24 kHz) + sfx + music (48 kHz) -> voice chain, music sidechain-ducked under the voice (10 dB,
+    20/250 ms), 2-pass loudnorm to -14 LUFS / -1 dBTP, alimiter -1 dBFS. Writes 48 kHz stereo out_wav."""
+    vw, sw, mw = tmp / "v.wav", tmp / "s.wav", tmp / "m.wav"
+    write_wav(vw, voice, SR); write_wav(sw, sfx_track, SR_MIX); write_wav(mw, music_track, SR_MIX)
+    mix = tmp / "mix.wav"
+    _ff(["-i", str(vw), "-i", str(mw), "-i", str(sw), "-filter_complex",
+         f"[0:a]aresample={SR_MIX},{VOICE_CHAIN},asplit=2[v][key];"
+         "[1:a][key]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=250[m];"
+         "[v][m][2:a]amix=inputs=3:normalize=0:duration=longest[mix]",
+         "-map", "[mix]", "-ar", str(SR_MIX), "-c:a", "pcm_s16le", str(mix)])
+    ln = "loudnorm=I=-14:TP=-1:LRA=11"
+    st = _ff(["-i", str(mix), "-af", ln + ":print_format=json", "-f", "null", "-"])
+    m = json.loads(st[st.rindex("{"): st.rindex("}") + 1])
+    ln2 = (f"{ln}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+           f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    _ff(["-i", str(mix), "-af", f"{ln2},aresample={SR_MIX},alimiter=limit=0.89:level=false", "-ar", str(SR_MIX),
+         "-ac", "2", "-c:a", "pcm_s16le", str(out_wav)])
+
+
+def _rms_db(x): return 20 * math.log10(float(np.sqrt(np.mean(x.astype(np.float64) ** 2))) + 1e-9)
+
+
 # ---------------- assemble ----------------
+def est_say(text):
+    """Reading time for the no-voice arm (text still drives pacing; ~3.8 words/s silent reading)."""
+    return 0.2 + len(str(text).split()) / 3.8
+
+
+def read_time(text):
+    """Seconds a fact card needs on screen (~4 words/s plus a beat), capped so the reveal never drags."""
+    return min(3.5, 0.8 + len(str(text or "").split()) / 4.0) if text else 0.0
+
+
 def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_cls=None, cd=CD,
-          closing=None, lang="en", title_bar="hook_card", ending=None):
-    """scene_cls/cd/closing let other quiz formats (quiz_formats.py) reuse this loop-friendly timeline.
-    A question may carry "say" (spoken question) and "say_answer" (spoken reveal). lang picks the UI strings.
-    ending (A/B arm "comment_q", trivia): {"text", "a", "b"} = spoken comment question instead of the closing line,
-    two A / B pills at 0.76 H (below the options) on the last reveal (from the question until the end, at least 2 s). None = loop (today).
-    title_bar (A/B arm, trivia): "hook_card" = hook banner on Q1 (today), "none" = no banner on Q1, "persistent" = hook banner on every frame."""
-    rng = np.random.default_rng(seed); ui = UI[lang]
+          closing=None, lang="en", title_bar="hook_card", ending=None, *, fmt=None, music="bed",
+          hook_style="challenge", reveal_min=1.6):
+    """Render one quiz Short. Returns its duration in seconds.
+    scene_cls/cd/closing let other quiz formats (quiz_formats.py, flags.py) reuse this timeline.
+    A question may carry "say" (spoken question), "say_answer" (spoken reveal) and "why" (fact card at the reveal).
+    voice "none" (A/B arm) = no voice: pacing from text length, music + SFX + text only.
+    music "bed" | "none"; hook_style "challenge" (hook spoken + shown over Q1) | "question_first" (Q1 is the hook).
+    ending (trivia comment_q arm): {"text", "a", "b"} spoken comment question + A / B pills at y 1320-1520.
+    theme: legacy int arm / name / dict; the look is fixed per format (FORMAT_THEME). title_bar: ignored (legacy)."""
+    t_start = time.time()
+    rng = np.random.default_rng(seed); prng = random.Random(seed); ui = UI[lang]
+    fmt = fmt or getattr(scene_cls, "fmt", "trivia")
     if closing is None: closing = ui["closing"]
     if ending: closing = ending["text"]
-    pills_at = None
-    sc = (scene_cls or Scene)(THEMES[theme % len(THEMES)], rng); sc.n = len(questions); sc.unit = "QUESTIONS"; sc.ui = ui
-    ticks = max(3, round(cd))
-    n = len(questions)
-    segs, clips, t = [], [], 0.0  # segs: (start, dur, kind, data)
+    sc = (scene_cls or Scene)(QTHEMES[FORMAT_THEME.get(fmt, "midnight")], rng)
+    sc.n = n = len(questions); sc.ui = ui
+    no_voice = voice in (None, "none")
+    show_hook = hook if hook_style != "question_first" else None
+    vclips, sfx, segs, t = [], [], [], 0.0  # vclips: (at, samples 24k); sfx: (at, name)
 
     def say(text, at):
-        a = tts(text, voice); clips.append((at, a)); return len(a) / SR
+        if no_voice: return est_say(text)
+        a = tts(text, voice)
+        r = _rms_db(a) if len(a) else -99
+        if r > -60: a = a * 10 ** ((VOICE_RMS_DB - r) / 20)
+        vclips.append((at, a)); return len(a) / SR
 
-    # no intro card: Q1 is on screen from frame 0 with the hook overlaid, and the last reveal ends
-    # on the same layout (closing line in the hook's spot) so the Short loops straight back into Q1.
-    hd = say(hook, 0.05) + 0.15
-    t = 0.0
+    def fx(name, at): sfx.append((at, name))
+
+    fx("impact", 0.0)
+    hook_until = 0.0
     for i, q in enumerate(questions, 1):
-        if i > 1: clips.append((t, whoosh()))
-        lead = hd if i == 1 else 0.25
-        ql = say(q.get("say", q["q"]), t + lead)
-        qd = ql + lead + 0.25
-        segs.append((t, qd, "q", i)); t += qd
-        for s in range(ticks):
-            clips.append((t + s * cd / ticks, tone([1500], 0.06, 60, 0.35)))
-        segs.append((t, cd, "count", i)); t += cd
-        clips.append((t, tone([880, 1320, 1760], 0.7, 6, 0.3)))
+        q_start = t
+        if i == 1:
+            lead = 0.12
+            if show_hook:
+                hl = say(hook, 0.12); hook_until = max(1.2, min(2.5, 0.12 + hl + 0.15)); lead = 0.12 + hl + 0.12
+        else:
+            lead = 0.3 if getattr(sc, "slide_between", True) else 0.15
+            fx("whoosh" if getattr(sc, "slide_between", True) else "pop1", t)
+        qtext = q.get("say", q["q"]); sc.cur_i = i
+        ql = say(qtext, t + lead)
+        oa = sc.opts_at(q, lead, ql)
+        for pt in sc.pop_times(q, oa): fx(f"pop{1 + int(round((pt - oa) / 0.08)) % 4}", t + pt)
+        for at_, name in getattr(sc, "extra_sfx", lambda q, lead, i: [])(q, lead, i): fx(name, t + at_)
+        qd = max(oa + sc.pop_span(q) + 0.1, lead + ql + 0.1)
+        words = word_times(q["q"], lead, ql) if sc.karaoke and q.get("say", q["q"]) == q["q"] else []
+        segs.append(dict(start=t, dur=qd, kind="q", i=i, opts_at=oa, words=words, lead=lead)); t += qd
+        k = 0.0
+        while k < cd - 1.0 - 1e-6:
+            fx("tick", t + k); k += 1.0
+        fx("tick_hi", t + cd - 1.0); fx("tick_hi", t + cd - 0.5)
+        if cd >= 4.5:  # genius: heartbeat under the ticks
+            for b in np.arange(0, cd - 0.3, 1.0): fx("heartbeat", t + b)
+        segs.append(dict(start=t, dur=cd, kind="count", i=i)); t += cd
         last = i == n
-        if last and ending:  # answer, then the comment question as its own clip so the pills start with it
-            ad = say(q.get("say_answer", ui["answer"].format(a=q["answer"])), t + 0.2)
-            qtext = f"{ending['text']} A, {ending['a']}. Or B, {ending['b']}?"
-            pills_at = t + 0.2 + ad + 0.15; al = ad + 0.15 + say(qtext, pills_at)
+        fx("correct", t + 0.15)
+        line = q.get("say_answer") or answer_line(ui, q["answer"], prng)
+        pills_at = None
+        if last and ending:
+            ad = say(line, t + 0.4)
+            pills_at = t + 0.4 + ad + 0.15
+            al = ad + 0.15 + say(f"{ending['text']} A, {ending['a']}. Or B, {ending['b']}?", pills_at)
         else:
-            al = say(q.get("say_answer", ui["answer"].format(a=q["answer"])) + (f" {closing}" if last and closing else ""), t + 0.2)
-        rd = max(1.1, al + 0.3)
-        segs.append((t, rd, "reveal", i)); t += rd
+            al = say(line + (f" {closing}" if last and closing else ""), t + 0.4)
+        rd = max(reveal_min, 0.4 + al + 0.35, 0.65 + read_time(q.get("why"))) + (LOOP_FADE if last else 0.0)
+        segs.append(dict(start=t, dur=rd, kind="reveal", i=i, pills_at=pills_at)); t += rd
     total = t
+    print("timeline: " + " | ".join(f"Q{segs[k]['i']} {segs[k]['dur']:.1f}+{segs[k + 1]['dur']:.1f}+{segs[k + 2]['dur']:.1f}"
+                                     for k in range(0, len(segs), 3)) + f" = {total:.1f} s")
+    pills_at = segs[-1].get("pills_at")
     if pills_at is not None: pills_at = min(pills_at, total - 2.0)
+
+    # ---- audio ----
+    tmp = Path(tempfile.mkdtemp(prefix="quiz"))
+    voice_tr = np.zeros(int(SR * (total + 1)), np.float32)
+    for at, a in vclips:
+        s = int(at * SR); e = min(len(voice_tr), s + len(a)); voice_tr[s:e] += a[: e - s]
+    import sfx as SFX
+    sfx_tr = np.zeros(int(SR_MIX * (total + 1)), np.float32)
+    for at, name in sfx:
+        a = SFX.load(name) * 10 ** (SFX_DB.get(name, -18) / 20)
+        s = int(at * SR_MIX); e = min(len(sfx_tr), s + len(a)); sfx_tr[s:e] += a[: e - s]
+    if music == "none":
+        mus = np.zeros_like(sfx_tr)
+    else:
+        mus = SFX.music(FORMAT_MUSIC.get(fmt, "focus"), total + 1, seed)
+        mus = mus * 10 ** ((MUSIC_RMS_DB - _rms_db(mus)) / 20)
+        fo = int(0.25 * SR_MIX); end = int(total * SR_MIX); mus[end - fo:end] *= np.linspace(1, 0.4, fo)
+    wav = tmp / "final.wav"
+    master_audio(voice_tr[: int(total * SR)], sfx_tr[: int(total * SR_MIX)], mus[: int(total * SR_MIX)], wav, tmp)
+
+    # ---- pills (comment_q ending) ----
     pills = None
-    if pills_at is not None:  # one RGBA layer with both pills, pasted on the last reveal frames
-        import facts, tempfile
-        pills = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if pills_at is not None:
+        import facts
+        pills = []
         for j, (tag, txt, col) in enumerate((("A", ending["a"], (40, 120, 255)), ("B", ending["b"], (255, 60, 60)))):
-            pp = Path(tempfile.gettempdir()) / f"quizpill{tag}{seed}.png"; facts.choice_png(txt, tag, pp, col)
-            pi = Image.open(pp).convert("RGBA"); pills.alpha_composite(pi, (W // 2 - 490 + j * 500, int(0.76 * H) - 100))  # below the 4 options
+            pp = tmp / f"pill{tag}.png"; facts.choice_png(txt, tag, pp, col)
+            pills.append(Image.open(pp).convert("RGBA").resize((422, 176), Image.LANCZOS))
 
-    audio = pad(total + 1, rng)
-    for at, a in clips:
-        s = int(at * SR); e = min(len(audio), s + len(a)); audio[s:e] += a[: e - s]
-    wav = Path(out_path).with_suffix(".wav"); write_wav(wav, audio[: int(total * SR)] * 0.9)  # loudness fixed in ffmpeg (-14 LUFS)
-
-    cache = {}
-    def base(kind, i):
-        k = (kind, i)
-        if k not in cache:
-            if len(cache) > 6: cache.clear()
-            q = questions[i - 1] if i else None
-            ban = (closing if (kind == "reveal" and i == n) else hook if (kind == "q" and i == 1) or title_bar == "persistent" else None)
-            if title_bar == "none" and kind == "q" and i == 1: ban = None  # A/B: no hook banner (hook still spoken)
-            cache[k] = sc.question(i, n, q, kind == "reveal", ban)
-        return cache[k]
-
+    # ---- video ----
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-           "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-crf", "20",
-           "-pix_fmt", "yuv420p", "-af", LOUDNORM, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
+           "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast", "-tune", "animation",
+           "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
+           "-movflags", "+faststart", str(out_path)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    prev, si = None, 0
-    for fi in range(int(total * FPS)):
-        ft = fi / FPS
-        while si + 1 < len(segs) and ft >= segs[si + 1][0]: si += 1
-        st, du, kind, i = segs[si]
-        if kind == "count":
-            b = base("count", i); el = ft - st
-            img = sc.timer(b, max(0, 1 - el / cd), ticks - min(ticks - 1, int(el / cd * ticks)))
-        else:
-            img = base(kind, i)
-        if kind == "q" and i > 1 and ft - st < 0.25 and prev is not None:  # slide-in
-            e = (ft - st) / 0.25; e = 1 - (1 - e) ** 3
-            fr = prev.copy(); fr.paste(img.crop((0, 0, int(W * e) or 1, H)), (W - (int(W * e) or 1), 0))
-            img_out = fr
-        else:
-            img_out = img
-            if kind != "count": prev = img
-        if pills is not None and kind == "reveal" and i == n and ft >= pills_at:
-            if "pills" not in cache: cache["pills"] = Image.alpha_composite(img.convert("RGBA"), pills).convert("RGB")
-            img_out = cache["pills"]
-        p.stdin.write(img_out.tobytes())
-    p.stdin.close(); p.wait(); wav.unlink()
+    frame0, si, trans_cache = None, 0, {}
+    nframes = int(round(total * FPS))
+
+    def ctx(sg, lt, T):
+        q = questions[sg["i"] - 1]
+        return P(kind=sg["kind"], i=sg["i"], n=n, q=q, lt=lt, T=T, dur=sg["dur"], cd=cd, hook=show_hook,
+                 hook_until=hook_until, words=sg.get("words", []), opts_at=sg.get("opts_at", 0), lead=sg.get("lead", 0),
+                 last=sg["i"] == n, closing_text=ending["text"] if ending else (ui["comment"] if n > 1 else closing))
+    seg_q = {(s["kind"], s["i"]): s for s in segs}
+    try:
+        for fi in range(nframes):
+            T = fi / FPS
+            while si + 1 < len(segs) and T >= segs[si + 1]["start"]: si += 1
+            sg = segs[si]; lt = T - sg["start"]
+            pc = ctx(sg, lt, T)
+            sprites = sc.frame(pc)
+            if sg["kind"] == "q" and sg["i"] > 1 and lt < TRANS and getattr(sc, "slide_between", True):  # slide out previous layout, slide in the new one
+                pk = sg["i"] - 1
+                if pk not in trans_cache:
+                    trans_cache.clear(); pr = seg_q[("reveal", pk)]
+                    trans_cache[pk] = sc.frame(ctx(pr, pr["dur"], pr["start"] + pr["dur"]))
+                out_dx = -W * A.ease_in_cubic(A.prog(lt, 0, 0.18)) * 1.05
+                in_dx = W * (1 - A.ease_out_cubic(A.prog(lt, 0.08, 0.22)))
+                sprites = [s.moved(out_dx) for s in trans_cache[pk]] + [s.moved(in_dx) for s in sprites]
+            img = A.compose(sc.bg.frame(T), sprites)
+            if pills is not None and sg["kind"] == "reveal" and sg["i"] == n and T >= pills_at:
+                k = A.ease_out_back(A.prog(T, pills_at, 0.25))
+                for j, pi in enumerate(pills):
+                    s = A.lerp(0.7, 1, k); im = A.scaled(pi, s)
+                    img.paste(im, (int(OPT_CX - 230 + j * 460 - im.width / 2), int(1420 - im.height / 2)), im)
+            if sg["kind"] == "count" and lt >= cd - 1.0:  # last second: red edge pulse
+                v = vignette(); a = 0.5 + 0.5 * math.sin(2 * math.pi * (lt - cd + 1.0) * 2)
+                im = A.faded(v, a); img.paste(im, (0, 0), im)
+            if fi == 0 or (T < 0.15):
+                img = A.flash(img, 0.15 * (1 - A.prog(T, 0, 0.15)))  # spec says 40%; at 40% frame 0 reads washed-out grey
+            if sg["kind"] == "reveal" and lt < 0.15:
+                img = A.flash(img, 0.3 * (1 - A.prog(lt, 0, 0.15)))
+            if fi == 0: frame0 = img
+            if T > total - LOOP_FADE and frame0 is not None:  # loop: cross-fade into frame 0
+                img = Image.blend(img, frame0, A.prog(T, total - LOOP_FADE, LOOP_FADE))
+            p.stdin.write(img.tobytes())
+        p.stdin.close(); p.wait()
+    finally:
+        for f in tmp.glob("*"): f.unlink()
+        tmp.rmdir()
     if p.returncode: raise RuntimeError("ffmpeg failed")
+    build.last_render_s = round(time.time() - t_start, 1)
+    print(f"render: {total:.1f} s video in {build.last_render_s} s ({build.last_render_s / total:.2f}x realtime)")
     return total
+
+
+build.last_render_s = None

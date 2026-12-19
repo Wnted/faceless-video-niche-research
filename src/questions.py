@@ -36,9 +36,18 @@ def save_used(used: set) -> None:
     STATE.write_text(json.dumps(sorted(used)))
 
 
-def _ok(q, answers) -> bool:
-    return (len(q) <= 115 and not BAD.search(q + " " + " ".join(answers)) and all(0 < len(a) <= 30 for a in answers)
-            and len(set(a.lower() for a in answers)) == 4)
+MAX_Q_CHARS, MAX_Q_WORDS = 70, 12  # docs/quiz-design.md 2.2: big type needs short questions (was 115 chars)
+
+
+def _ok(q, answers, max_chars=MAX_Q_CHARS, max_words=MAX_Q_WORDS) -> bool:
+    return (len(q) <= max_chars and len(q.split()) <= max_words and not BAD.search(q + " " + " ".join(answers))
+            and all(0 < len(a) <= 30 for a in answers) and len(set(a.lower() for a in answers)) == 4)
+
+
+def easy_to_hard(qs):
+    """Order easy -> hard: difficulty first, then question + answer length as a proxy inside one difficulty."""
+    rank = {"easy": 0, "medium": 1, "hard": 2}
+    return sorted(qs, key=lambda x: (rank.get(x.get("difficulty"), 1), len(x["q"]) + len(str(x.get("answer", "")))))
 
 
 def _opentdb(cat_id: int, difficulty: str, n: int) -> list:
@@ -97,7 +106,7 @@ def pick(cat_id: int, n: int = 8, rng=random, plan=None) -> list:
         rng.shuffle(c["options"])
         used.add(_key(c["q"]))
     save_used(used)
-    return chosen[:n]
+    return easy_to_hard(chosen[:n])
 
 
 def pick_bank(items, keyf, n, rng=random):
@@ -134,7 +143,7 @@ def check_bank(lang: str) -> list:
         k = _key(x["q"])
         if k in seen: errs.append("duplicate: " + x["q"])
         seen.add(k)
-        if not _ok(x["q"], x["options"]) or (BAD_PT if lang == "pt" else BAD_ES).search(x["q"] + " " + " ".join(x["options"])):
+        if not _ok(x["q"], x["options"], 115, 99) or (BAD_PT if lang == "pt" else BAD_ES).search(x["q"] + " " + " ".join(x["options"])):
             errs.append("format: " + x["q"])
         if x["difficulty"] not in ("easy", "medium", "hard"): errs.append("difficulty: " + x["q"])
     return errs
@@ -159,7 +168,7 @@ def pick_file(lang: str, cat: str, n: int, rng=random, plan=None) -> list:
     for c in chosen:
         rng.shuffle(c["options"]); used.add(_key(c["q"]))
     st.write_text(json.dumps(sorted(used)))
-    return chosen[:n]
+    return easy_to_hard(chosen[:n])
 
 
 if __name__ == "__main__":  # python src/questions.py es|pt  -> validate data/questions_es.json
