@@ -291,11 +291,13 @@ def looks(seed):
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
           cta=True, lang="en", styles=None, cap_size="big", title_bar="hook_card", labels="off",
-          captions=True, whoosh=True, ending="loop", gap=0.25, hook_card=True):
+          captions=True, whoosh=True, ending="loop", gap=0.25, hook_card=True, fast=False):
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts).
     lang="ja": Noto Sans JP captions chunked by characters. Optional "hook_say"/line "say" = TTS reading override.
     captions=False / whoosh=False: no word captions / no cut whoosh (sleep compilations). gap = silence after each line (s).
     hook_card=False: no hook/title card at all, also in landscape (continuation parts of a long sleep chapter).
+    fast=True (sleep long-form): one clip per line up to ~10 s (longer lines get 10 s cuts), zoompan at 1x instead of
+    on a 2x upscale (the 4K zoompan was most of the render time), x264 veryfast. ~3-4x faster; slow calm zooms only.
     ending="comment_q" (portrait, needs a valid "question"): spoken A-or-B question last, two pills at 0.45 H, no captions.
     labels="on": a line's "label" (<= 3 words) shows as a white pill at 0.30 H for that line (portrait only).
     title_bar: "hook_card" (default), "none" (no hook card), "persistent" (hook card, then the title on top until the end).
@@ -333,8 +335,10 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     inputs, filters, k, first_clip = [], [], 0, None
     for si, s in enumerate(segs):
         dur = s["dur"] + (tail if si == len(segs) - 1 else 0)
-        n = 1 if dur <= 4.2 else min(3, max(2, math.ceil(dur / cut_len)))
+        if fast: n = max(1, math.ceil(dur / 10.0))
+        else: n = 1 if dur <= 4.2 else min(3, max(2, math.ceil(dur / cut_len)))
         queries = [s["visual"], s.get("visual2") or s["visual"], s["visual"]]
+        queries += [s["visual"]] * max(0, n - len(queries))
         for pi in range(n):
             pd = dur / n
             clip = pexels_clip(queries[pi], pd, tmp, used, rng, land)
@@ -350,10 +354,12 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
                 bg = Path(tmp) / f"bg{k}.png"; R.gradient((20, 20, 40), (60, 30, 90), np.random.default_rng(k)).save(bg)
                 inputs += ["-loop", "1", "-t", f"{pd:.3f}", "-i", str(bg)]
             frames = int(pd * 30) + 1; rate = 0.0006 * rng.uniform(0.8, 1.3)
+            if fast: rate *= 0.5  # longer cuts: same total drift, calmer
             z = f"1+{rate:.5f}*on" if rng.random() < 0.6 else f"{1 + rate * frames:.4f}-{rate:.5f}*on"  # zoom in or out
             filters.append(f"[{k}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
                            f"setsar=1,{grade},scale=out_range=tv,trim=duration={pd:.3f},setpts=PTS-STARTPTS,"
-                           f"scale={2 * W}:{2 * H},zoompan=z='{z}':x='iw/2-iw/zoom/2+{pan}*iw*(1-1/zoom)':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps=30,"
+                           + ("" if fast else f"scale={2 * W}:{2 * H},")
+                           + f"zoompan=z='{z}':x='iw/2-iw/zoom/2+{pan}*iw*(1-1/zoom)':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps=30,"
                            f"setsar=1[v{k}]")
             k += 1
     filters.append("".join(f"[v{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0[base]")
@@ -406,7 +412,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         chain.append(f"[{last}][{idx}:v]overlay={x}:{y}:enable='between(t,{a:.3f},{b:.3f})'[o{j}]"); last = f"o{j}"
     fg = Path(tmp) / "graph.txt"; fg.write_text(";".join(filters + chain))
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", str(wav), "-filter_complex_script", str(fg),
-           "-map", f"[{last}]", "-map", f"{n_in}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+           "-map", f"[{last}]", "-map", f"{n_in}:a", "-c:v", "libx264", "-preset", "veryfast" if fast else "medium", "-crf", "21",
            "-pix_fmt", "yuv420p", "-color_range", "tv", "-af", R.LOUDNORM, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
     subprocess.run(cmd, check=True)
     global LAST_SOURCES, LAST_FRAME
