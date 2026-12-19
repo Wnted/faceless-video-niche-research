@@ -79,6 +79,16 @@ def sync_channel(key, vids, channel="quiz"):
     return vids
 
 
+def watch_minutes(channel):
+    """Latest long-form watch minutes per video from report.py (state/report_history.json "_watch_<ch>"), or {}."""
+    try:
+        h = json.loads((ROOT / "state" / "report_history.json").read_text())
+        for d in sorted(h, reverse=True):
+            if h[d].get("_watch_" + channel): return h[d]["_watch_" + channel]
+    except Exception as e: print(f"[{channel}] watch minutes unavailable: {str(e)[:100]}")
+    return {}
+
+
 def update(channel="quiz"):
     key = os.environ["YT_API_KEY"]; VIDS, WEIGHTS = sp("videos", channel), sp("weights", channel)
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
@@ -97,10 +107,17 @@ def update(channel="quiz"):
             raw[it["id"]] = int(s.get("viewCount", 0))  # kept for the hit rule (>= 3x channel median) and audits
             # reward: log views, bonus for engagement (likes+comments drive the Shorts feed)
             views[it["id"]] = math.log1p(int(s.get("viewCount", 0))) + 2 * (int(s.get("likeCount", 0)) + 3 * int(s.get("commentCount", 0))) / max(1, int(s.get("viewCount", 1)))
+    # long-form: reward = log watch minutes (the YPP goal) once report.py has them; videos without minutes yet are skipped
+    watch = watch_minutes(channel) if channel.endswith("_long") else {}
+    if watch: print(f"[{channel}] reward = log watch minutes ({len(watch)} videos)")
     acc = {}
     for v in ripe:
         if v["id"] not in views: continue
-        v["reward"] = round(views[v["id"]], 3); v["views"] = raw.get(v["id"], 0)
+        v["views"] = raw.get(v["id"], 0)
+        if watch:
+            if v["id"] not in watch: continue
+            v["watch_min"] = watch[v["id"]]; v["reward"] = round(math.log1p(watch[v["id"]]), 3)
+        else: v["reward"] = round(views[v["id"]], 3)
         for dim, opt in v["arms"].items():
             acc.setdefault(dim, {}).setdefault(opt, []).append(v["reward"])
     w = {d: {o: [len(r), sum(r) / len(r), (sum((x - sum(r) / len(r)) ** 2 for x in r) / (len(r) - 1)) if len(r) > 1 else 1.0]

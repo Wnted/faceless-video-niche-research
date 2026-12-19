@@ -5,7 +5,8 @@ Per channel env (set by .github/workflows/report.yml):
   The refresh token falls back to state/yt_<channel>.enc (yt_auth.py). If OAuth is missing or fails,
   YT_API_KEY is used instead (public stats). A channel with neither, or no videos, is skipped.
 Cost: videos.list part=statistics,snippet, 50 ids per call = 1 quota unit per call.
-Writes state/report.md and state/report_history.json ({date: {channel: {video_id: views}}}).
+Writes state/report.md and state/report_history.json ({date: {channel: {video_id: views}}}; long-form watch minutes
+under "_watch_<ch>_long": {video_id: minutes}, which learn.py uses as the long-form reward).
 """
 import datetime as dt, json, os, sys
 from pathlib import Path
@@ -184,6 +185,7 @@ def main():
         watch = {}
         if ch.endswith("_long") and token:  # watch time is the long-form goal; fails soft to {} without the scope
             watch = watchtime.per_video([v["id"] for v in vids], token)
+            if watch: snap["_watch_" + ch] = {i: round(w["minutes"], 1) for i, w in watch.items()}  # learn.py reward
         if ch in ("quiz", "facts") and token:
             hrs = watchtime.longform_hours(token)
             if hrs is not None: ypp.append(f"- **{ch}**: {hrs:,.1f} of {watchtime.YPP_HOURS:,} long-form watch hours (last 365 days, {hrs / watchtime.YPP_HOURS:.1%})")
