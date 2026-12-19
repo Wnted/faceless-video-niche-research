@@ -78,6 +78,18 @@ def get(path, **params):
     return j
 
 
+_INDIC = re.compile(r"[\u0900-\u0DFF]")  # Devanagari .. Sinhala (Hindi, Bengali, Telugu, Tamil, ...)
+_HINGLISH = re.compile(r"(?i)\b(hindi|hindishorts|kya|hai|nahi|kaise|kyun|aap|jaante|dekhiye|haathi|samundar|neet|upsc|india|indian|rbi|khan sir|divyakirti|bollywood|duniya|sabse|wale|jaanwar|bhai|kaise|pehle|nikalne)\b")
+
+
+def guess_lang(title, desc, lang):
+    """Audio language from the API is often missing; Hindi/Indian videos tagged 'en' polluted the outliers (2026-12-19)."""
+    t = (title or "") + " " + (desc or "")
+    if _INDIC.search(t) or len(_HINGLISH.findall(t)) >= 1:
+        return "hi"
+    return lang
+
+
 def collect(key, specs, short, now, units):
     after = (now - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out, chan_cache = {}, {}
@@ -122,7 +134,8 @@ def collect(key, specs, short, now, units):
                              "duration_s": dur, "published": v["snippet"]["publishedAt"],
                              "channel": ch.get("name", ""), "subs": subs, "channel_videos": ch.get("videos"),
                              "channel_age_days": ch.get("age_days"), "uploads_per_day": ch.get("per_day"),
-                             "lang": v["snippet"].get("defaultAudioLanguage") or lang,
+                             "lang": guess_lang(v["snippet"]["title"], v["snippet"].get("description"),
+                                                v["snippet"].get("defaultAudioLanguage") or lang),
                              "desc": (v["snippet"].get("description") or "")[:300],
                              "chapters": chapters(v["snippet"].get("description") or ""),
                              "thumb": thumb_url(v["snippet"])})
@@ -186,7 +199,8 @@ def tiktok():
 
 def outliers(shorts, n=CAPTIONS):
     """Small/new channels with views far above their subscriber count (= the format works, not fame)."""
-    rows = [dict(r, niche=k) for k, v in shorts.items() for r in v.get("videos", []) if r["views"] >= 20_000]
+    rows = [dict(r, niche=k) for k, v in shorts.items() for r in v.get("videos", [])
+            if r["views"] >= 20_000 and not (r.get("lang") or "").startswith("hi")]  # never Hindi
     rows.sort(key=lambda r: -(min(r["views_per_sub"], 500) * (r["views"] ** 0.5)))
     seen, pick = set(), []
     for r in rows:
