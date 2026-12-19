@@ -1,0 +1,42 @@
+{
+  "id": "219",
+  "topic": "the human body and everyday science",
+  "title": "What If You Ate Carrots Every Day?",
+  "hook": "Eat enough carrots and your skin can actually turn orange.",
+  "hook_text": "ORANGE SKIN",
+  "pattern": "what_if",
+  "hook_visual": "pile of carrots",
+  "lines": [
+    {
+      "text": "Carrots are full of beta carotene, the pigment that makes them orange.",
+      "visual": "sliced carrots",
+      "label": "BETA CAROTENE"
+    },
+    {
+      "text": "Your body turns some of it into vitamin A and stores the rest in fat under your skin.",
+      "visual": "skin close up"
+    },
+    {
+      "text": "Eat a lot, and the pigment shows. Palms, soles and the nose turn yellow orange first.",
+      "visual": "hands palms"
+    },
+    {
+      "text": "Doctors call it carotenemia. It mostly happens to people eating several carrots a day for weeks.",
+      "visual": "carrot juice"
+    },
+    {
+      "text": "It is harmless. Unlike jaundice, the whites of your eyes stay white.",
+      "visual": "eye close up"
+    },
+    {
+      "text": "Stop eating so many, and the color fades over a few months.",
+      "visual": "carrots on table"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Would you try it?",
+    "a": "Yes",
+    "b": "No"
+  }
+}

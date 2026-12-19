@@ -1,0 +1,42 @@
+{
+  "id": "224",
+  "topic": "the human body and everyday science",
+  "title": "What If You Stopped Blinking?",
+  "hook": "If you stopped blinking, your eyes would start to sting in seconds.",
+  "hook_text": "STINGING EYES",
+  "pattern": "what_if",
+  "hook_visual": "eye close up",
+  "lines": [
+    {
+      "text": "You blink about 15 to 20 times a minute without thinking about it.",
+      "visual": "eye blinking",
+      "label": "15-20/MIN"
+    },
+    {
+      "text": "Each blink spreads a thin film of tears over your eye. It keeps the surface wet and clean.",
+      "visual": "tear film"
+    },
+    {
+      "text": "Stop, and the film breaks up in seconds. Your eyes sting and your vision gets blurry.",
+      "visual": "blurry vision"
+    },
+    {
+      "text": "Staring at a screen does something similar. People blink much less when they focus.",
+      "visual": "person staring at screen"
+    },
+    {
+      "text": "That's one reason your eyes feel dry and tired after hours on your phone.",
+      "visual": "phone at night"
+    },
+    {
+      "text": "So if you noticed you are not blinking right now, go ahead. Blink.",
+      "visual": "eye blinking"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Did you just blink?",
+    "a": "Yes",
+    "b": "No"
+  }
+}

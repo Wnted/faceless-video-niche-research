@@ -1,0 +1,43 @@
+{
+  "id": "223",
+  "topic": "the human body and everyday science",
+  "title": "What If You Drank Too Much Water?",
+  "hook": "Yes, you can drink so much water that it becomes dangerous.",
+  "hook_text": "TOO MUCH WATER",
+  "pattern": "what_if",
+  "hook_visual": "glass of water",
+  "lines": [
+    {
+      "text": "Your kidneys can only get rid of about one liter of water per hour.",
+      "visual": "kidneys diagram",
+      "label": "1 LITER/HOUR"
+    },
+    {
+      "text": "Drink a lot more than that, fast, and the extra water dilutes the salt in your blood.",
+      "visual": "pouring water"
+    },
+    {
+      "text": "Doctors call low blood salt hyponatremia.",
+      "visual": "blood cells",
+      "label": "HYPONATREMIA"
+    },
+    {
+      "text": "Water then moves into your cells, and they swell. In the skull, the brain has no room to grow.",
+      "visual": "brain"
+    },
+    {
+      "text": "It causes headache, confusion and, in extreme cases, seizures. Marathon runners and water drinking contests have seen it.",
+      "visual": "marathon runners"
+    },
+    {
+      "text": "For normal days, just drink when you are thirsty. Your body keeps the balance.",
+      "visual": "drinking water"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "How much water do you drink?",
+    "a": "A lot",
+    "b": "Not enough"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "217",
+  "topic": "the human body and everyday science",
+  "title": "What If You Swallowed Your Gum?",
+  "hook": "Swallowed gum does not stay in your stomach for seven years.",
+  "hook_text": "NOT 7 YEARS",
+  "pattern": "what_if",
+  "hook_visual": "chewing gum",
+  "lines": [
+    {
+      "text": "Gum base is made to resist chewing, and your stomach can't break it down either.",
+      "visual": "gum base"
+    },
+    {
+      "text": "But your gut does not need to digest something to move it.",
+      "visual": "stomach diagram"
+    },
+    {
+      "text": "Muscles in your intestines squeeze everything forward, digestible or not.",
+      "visual": "intestines animation"
+    },
+    {
+      "text": "So a swallowed piece of gum usually leaves your body in a few days, mostly unchanged.",
+      "visual": "calendar pages",
+      "label": "A FEW DAYS"
+    },
+    {
+      "text": "Doctors have seen problems only in rare cases, mostly kids who swallowed lots of gum every day.",
+      "visual": "doctor with child"
+    },
+    {
+      "text": "So one piece is fine. The seven year myth was never true.",
+      "visual": "chewing gum"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Did you believe the 7 year myth?",
+    "a": "Yes",
+    "b": "Never"
+  }
+}

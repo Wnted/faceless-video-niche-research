@@ -1,0 +1,47 @@
+{
+  "id": "220",
+  "topic": "the human body and everyday science",
+  "title": "What If You Stood on Mars Without a Suit?",
+  "hook": "On Mars, the water on your tongue would start to boil.",
+  "hook_text": "YOUR SPIT BOILS",
+  "pattern": "what_if",
+  "hook_visual": "mars surface",
+  "lines": [
+    {
+      "text": "The air on Mars is less than one percent as thick as on Earth.",
+      "visual": "mars atmosphere",
+      "label": "1 %"
+    },
+    {
+      "text": "At that low pressure, water boils at body temperature. Your saliva and tears would bubble away.",
+      "visual": "boiling water"
+    },
+    {
+      "text": "And it is mostly carbon dioxide, so there is almost nothing to breathe.",
+      "visual": "mars dust"
+    },
+    {
+      "text": "Your skin would swell, but it is strong enough not to burst.",
+      "visual": "astronaut glove"
+    },
+    {
+      "text": "You would pass out in about 15 seconds as the oxygen leaves your blood.",
+      "visual": "astronaut helmet",
+      "label": "15 SECONDS"
+    },
+    {
+      "text": "Without a rescue, you would die within a couple of minutes.",
+      "visual": "mars landscape"
+    },
+    {
+      "text": "So the first thing every Mars traveler needs is not food. It is pressure.",
+      "visual": "astronaut on mars"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Would you go to Mars?",
+    "a": "Yes",
+    "b": "Never"
+  }
+}

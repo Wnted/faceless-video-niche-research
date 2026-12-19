@@ -6,6 +6,7 @@ python src/check_scripts.py --titles -> also prints all used titles (queue + don
 
 Facts writer rules (Shorts are 25-45 s, retention decides reach):
 - 3-5 lines, 60-110 words in total (hook + lines). No cta needed for facts (it is not spoken in Shorts).
+  Exception: pattern "what_if" = 3-7 lines, 60-150 words (30-60 s).
   Exception: pattern "fix_chain" (EN facts / facts_psych) = 4-8 lines, aim 150-220 words (45-90 s, like the 4.8-6.8M winners; 85 is the hard minimum).
 - Hook = the single most shocking concrete claim, under 1.5 s of speech (about 4-7 words), e.g. "An octopus has three hearts."
   Never "X facts that sound fake. Here's why." Then the strongest remaining facts, best first.
@@ -51,7 +52,8 @@ HOOK_MAX = 16 if CH == "facts_ja" else 40  # on-screen hook_text characters
 # Long/Carter/Higginson Epictetus). Never Hays, Robin Campbell, Holiday or other modern translations.
 FORMATS = ("quote", "list", "story")
 # EN fix_chain Shorts run 45-90 s (biggest watched winners), so they get their own (lines, words) range.
-PATTERN_LIMITS = {"fix_chain": ((3, 8), (85, 220))}
+# what_if: 2026-12-19 winners ran 30-92 s (deer 6.9M at 92 s, lizard 5.2M at 71 s), so it may run 30-60 s.
+PATTERN_LIMITS = {"fix_chain": ((3, 8), (85, 220)), "what_if": ((3, 7), (60, 150))}
 # Daily winners loop (src/winners.py -> docs/winners.md) writes per-channel patterns; writers follow them.
 _WP = ROOT / "data" / "winning_patterns.json"
 PATTERNS = (json.loads(_WP.read_text(encoding="utf-8")).get(CH, {}) if _WP.exists() else {})

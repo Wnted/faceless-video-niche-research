@@ -1,0 +1,42 @@
+{
+  "id": "221",
+  "topic": "the human body and everyday science",
+  "title": "What If You Put a Wet Phone in Rice?",
+  "hook": "Putting a wet phone in rice barely helps. Apple even tells you not to do it.",
+  "hook_text": "DON'T USE RICE",
+  "pattern": "what_if",
+  "hook_visual": "phone in bowl of rice",
+  "lines": [
+    {
+      "text": "Rice does soak up some water, but open air dries a phone about as well.",
+      "visual": "bowl of rice"
+    },
+    {
+      "text": "And tiny bits of rice dust and starch can get into the charging port.",
+      "visual": "phone charging port"
+    },
+    {
+      "text": "Apple's support page says to tap the phone gently with the port down to get water out.",
+      "visual": "phone drying"
+    },
+    {
+      "text": "Then leave it in a dry place with some airflow, and wait before charging it.",
+      "visual": "phone on table"
+    },
+    {
+      "text": "The real danger is charging it wet. Electricity and water can corrode the contacts.",
+      "visual": "phone charger",
+      "label": "DON'T CHARGE"
+    },
+    {
+      "text": "So skip the rice. Turn the phone off, let it air dry, and be patient.",
+      "visual": "phone on table"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Have you ever used rice?",
+    "a": "Yes",
+    "b": "No"
+  }
+}

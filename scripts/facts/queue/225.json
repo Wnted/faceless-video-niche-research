@@ -1,0 +1,47 @@
+{
+  "id": "225",
+  "topic": "the human body and everyday science",
+  "title": "What If You Lived in Space for a Year?",
+  "hook": "After nearly a year in space, an astronaut came back about two inches taller.",
+  "hook_text": "2 INCHES TALLER",
+  "pattern": "what_if",
+  "hook_visual": "astronaut in space station",
+  "lines": [
+    {
+      "text": "In 2015, Scott Kelly flew to the space station for 340 days, while his twin brother Mark stayed on Earth.",
+      "visual": "space station",
+      "label": "340 DAYS"
+    },
+    {
+      "text": "Without gravity pressing down, the discs in his spine spread apart, so he grew.",
+      "visual": "spine"
+    },
+    {
+      "text": "His muscles and bones weakened, so astronauts exercise about two hours a day up there.",
+      "visual": "astronaut exercising",
+      "label": "2 H/DAY"
+    },
+    {
+      "text": "Fluid moved up into his head. That can press on the eyes and change vision.",
+      "visual": "astronaut face"
+    },
+    {
+      "text": "After landing, his height went back to normal within days.",
+      "visual": "astronaut landing"
+    },
+    {
+      "text": "Doctors found most changes went back to normal within months.",
+      "visual": "doctor"
+    },
+    {
+      "text": "So space makes you taller, but only until gravity takes it back.",
+      "visual": "earth from space"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Would you spend a year in space?",
+    "a": "Yes",
+    "b": "No way"
+  }
+}

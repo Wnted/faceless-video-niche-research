@@ -1,0 +1,43 @@
+{
+  "id": "222",
+  "topic": "the human body and everyday science",
+  "title": "What If You Cracked Your Knuckles Every Day for 60 Years?",
+  "hook": "One doctor cracked the knuckles on one hand for 60 years to test his mother.",
+  "hook_text": "60 YEARS",
+  "pattern": "what_if",
+  "hook_visual": "hands cracking knuckles",
+  "lines": [
+    {
+      "text": "His mother told him cracking his knuckles would give him arthritis.",
+      "visual": "old woman scolding"
+    },
+    {
+      "text": "So Dr. Donald Unger cracked the knuckles of his left hand at least twice a day. Never the right.",
+      "visual": "left hand",
+      "label": "LEFT HAND ONLY"
+    },
+    {
+      "text": "After about 60 years, he compared his hands. Neither had arthritis.",
+      "visual": "old hands"
+    },
+    {
+      "text": "The pop is gas bubbles forming in the fluid inside your joint.",
+      "visual": "joint x-ray",
+      "label": "GAS BUBBLE"
+    },
+    {
+      "text": "He won an Ig Nobel Prize for it in 2009. Larger studies found no link to arthritis either.",
+      "visual": "award"
+    },
+    {
+      "text": "So go ahead and crack. Your hands are fine.",
+      "visual": "hands"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Do you crack your knuckles?",
+    "a": "All the time",
+    "b": "Never"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "218",
+  "topic": "the human body and everyday science",
+  "title": "What If You Held Your Breath as Long as You Could?",
+  "hook": "You cannot hold your breath until you die. Your body will not let you.",
+  "hook_text": "YOUR BODY WINS",
+  "pattern": "what_if",
+  "hook_visual": "man holding breath underwater",
+  "lines": [
+    {
+      "text": "The urge to breathe is not caused by low oxygen. It comes from carbon dioxide building up in your blood.",
+      "visual": "bubbles underwater",
+      "label": "CO2"
+    },
+    {
+      "text": "Most people give up after one or two minutes. Their chest starts to burn and the diaphragm twitches.",
+      "visual": "man gasping"
+    },
+    {
+      "text": "If you keep fighting, oxygen drops until you pass out.",
+      "visual": "fainting"
+    },
+    {
+      "text": "Then your brainstem takes over and starts breathing again on its own. On land, you wake up gasping.",
+      "visual": "brain stem"
+    },
+    {
+      "text": "That is why freedivers never train alone. Under water, that automatic breath pulls in water.",
+      "visual": "freediver"
+    },
+    {
+      "text": "Free divers train for years. The record, set after breathing pure oxygen, is 29 minutes.",
+      "visual": "freediver underwater",
+      "label": "29 MIN"
+    },
+    {
+      "text": "So on land, your body wins every time. Your next breath is not your choice.",
+      "visual": "man breathing deeply"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "How long can you hold it?",
+    "a": "Under 1 minute",
+    "b": "Over 1 minute"
+  }
+}

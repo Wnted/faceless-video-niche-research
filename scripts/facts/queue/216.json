@@ -1,0 +1,48 @@
+{
+  "id": "216",
+  "topic": "the human body and everyday science",
+  "title": "What If You Never Slept Again?",
+  "hook": "After 24 hours awake, your brain works about as badly as a drunk one.",
+  "hook_text": "LIKE BEING DRUNK",
+  "pattern": "what_if",
+  "hook_visual": "tired man at night",
+  "lines": [
+    {
+      "text": "In 1964, a 17-year-old named Randy Gardner stayed awake for 264 hours. That is eleven days.",
+      "visual": "teenager awake",
+      "label": "264 HOURS"
+    },
+    {
+      "text": "By day two, his brain started taking microsleeps. Tiny naps of a few seconds, even with his eyes open.",
+      "visual": "sleepy eyes"
+    },
+    {
+      "text": "By day four, he was seeing things. He thought a street sign was a person.",
+      "visual": "street sign at night"
+    },
+    {
+      "text": "Studies show 24 hours without sleep slows your reactions as much as a blood alcohol level of 0.10 percent.",
+      "visual": "driving at night",
+      "label": "0.10 %"
+    },
+    {
+      "text": "Your body cleans waste out of the brain mostly while you sleep. Skip it, and the waste builds up.",
+      "visual": "brain scan"
+    },
+    {
+      "text": "Randy recovered after sleeping about 14 hours. But scientists no longer allow this kind of record.",
+      "visual": "sleeping teenager",
+      "label": "14 HOURS"
+    },
+    {
+      "text": "So you could not really never sleep. Your brain would switch itself off first.",
+      "visual": "man asleep at desk"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Would you last one day?",
+    "a": "Yes, easy",
+    "b": "No way"
+  }
+}
