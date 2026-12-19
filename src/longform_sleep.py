@@ -141,7 +141,7 @@ def main():
         print(f"sleep compilation: only {t / 60:.0f} min from {len(pool())} done + parked facts scripts, need {lo / 60:.0f} - skipping"); return
     out = ROOT / a.out; out.mkdir(exist_ok=True); tmp = Path(tempfile.mkdtemp())
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
-    kw = dict(badge=None, grade=GRADE, size=(1920, 1080), cta=False, captions=False, whoosh=False, gap=GAP if ep else 0.25)
+    kw = dict(badge=None, grade=GRADE, size=(1920, 1080), cta=False, captions=False, whoosh=False, gap=GAP if ep else 0.25, fast=True)  # fast: 1x zoompan, 10 s cuts, veryfast (backlog: renders took 1.5x realtime)
     hook = (f"Get comfortable and relax. Tonight: {ep['title'].lower()}, in {len(picked)} calm chapters. "
             "Close your eyes whenever you like.") if ep else INTRO.format(k=len(picked))
     intro = {"topic": "calm", "hook": hook, "hook_text": "FACTS TO FALL ASLEEP TO",
