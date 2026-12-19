@@ -17,3 +17,11 @@ def test_fit_title_never_cuts_a_tag():
     t = mv.fit_title("x" * 90, "#everydayobjectsfacts #shorts")
     assert t == "x" * 90 + " #shorts" and len(t) <= 100
     assert mv.fit_title("Short", "#a #b #a") == "Short #a #b"
+
+
+def test_unused_hooks_skips_recent_title():
+    hooks = ["A", "B", "C"]
+    recent = [{"category": "Geography", "hook": "B"}, {"category": "Music", "hook": "C"}]
+    assert mv.unused_hooks(hooks, {"category": "Geography", "hook": "A"}, recent) == ["A", "C"]
+    assert mv.unused_hooks(hooks, {"category": "Geography", "hook": "B"}, recent) == ["A", "B", "C"]  # current stays
+    assert mv.unused_hooks(["A", "B"], {"category": "X", "hook": "A"}, [{"category": "X", "hook": "B"}]) == ["A"]  # only the current one left
