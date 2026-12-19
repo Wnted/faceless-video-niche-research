@@ -18,7 +18,7 @@ EXPLAINED_FORMATS = ("longform_explained", "longform_scene")
 LONG = {"longform-quiz.yml": ("videos_quiz_long.json", None),
         "longform-facts.yml": ("videos_facts_long.json", "compilation"),
         "longform-explained.yml": ("videos_facts_long.json", "explained")}
-LONG_GRACE_H, LONG_WINDOW_H = 6, 24
+LONG_GRACE_H, LONG_WINDOW_H = 2, 24  # 2026-12-19: long-form crons have never fired once, so catchup is the real trigger; a late cron only adds one more episode
 ACTIVE = ("queued", "in_progress", "waiting", "pending", "requested")
 NOW = dt.datetime.now(dt.timezone.utc)
 REPO = os.environ.get("GITHUB_REPOSITORY", "Wnted/faceless-video-niche-research")
