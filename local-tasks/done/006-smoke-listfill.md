@@ -11,3 +11,4 @@ Repo: Wnted/faceless-video-niche-research. No Jacob steps needed.
    ```
 3. Commit, `git pull --rebase`, push to main. The push triggers smoke-test.yml; check `gh run list -w smoke-test.yml -L 1` turns green.
 4. `git mv` this file to local-tasks/done/, commit, push.
+Result 2026-12-19 (laptop chat): listfill in quiz-formats matrix, facts --cap-size small render added.

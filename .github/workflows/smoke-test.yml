@@ -40,13 +40,16 @@ jobs:
         run: python src/check_scripts.py --channel ${{ matrix.channel }}
       - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: python src/make_video.py --channel ${{ matrix.channel }} --out out ${{ matrix.channel == 'quiz' && '--format trivia' || '' }}
+      - if: matrix.channel == 'facts'
+        env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
+        run: python src/make_video.py --channel facts --out out --cap-size small
       - uses: actions/upload-artifact@v4
         with: {name: "smoke-${{ matrix.channel }}", path: "out/*", retention-days: 5}
   quiz-formats:
     # one render per quiz format (src/quiz_formats.py + flags), so every arm the bandit can pick is known to work
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: {fail-fast: false, matrix: {format: [flags, emoji, thisorthat, genius, fakeflag]}}
+    strategy: {fail-fast: false, matrix: {format: [flags, emoji, thisorthat, genius, fakeflag, listfill]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

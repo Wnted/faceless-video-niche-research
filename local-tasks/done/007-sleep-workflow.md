@@ -10,3 +10,4 @@ Repo: Wnted/faceless-video-niche-research. No Jacob steps needed. Code is on mai
    - concurrency group `state-longform-sleep`; keep the same gate, secrets, upload step (same Facts channel tokens).
 2. Commit, `git pull --rebase`, push. Then `gh workflow run longform-sleep.yml -f test=true` and check it goes green.
 3. `git mv` this file to local-tasks/done/, commit, push.
+Result 2026-12-19 (laptop chat): longform-sleep.yml added (2nd of month 15:23 UTC, timeout 330); test run dispatched.
