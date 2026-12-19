@@ -11,8 +11,8 @@ class Resp:
 
 
 def test_per_video_and_fail_soft(monkeypatch):
-    monkeypatch.setattr(watchtime.requests, "get", lambda *a, **k: Resp({"rows": [["A", 120, 300, 40.5]]}))
-    assert watchtime.per_video(["A"], "tok") == {"A": {"minutes": 120.0, "avg_s": 300.0, "avg_pct": 40.5}}
+    monkeypatch.setattr(watchtime.requests, "get", lambda *a, **k: Resp({"rows": [["A", 120, 300, 40.5, 3]]}))
+    assert watchtime.per_video(["A"], "tok") == {"A": {"minutes": 120.0, "avg_s": 300.0, "avg_pct": 40.5, "subs": 3}}
     monkeypatch.setattr(watchtime.requests, "get", lambda *a, **k: Resp({"error": {"message": "Insufficient Permission"}}))
     assert watchtime.per_video(["A"], "tok") == {} and watchtime.longform_hours("tok") is None
     monkeypatch.setattr(watchtime.requests, "get", lambda *a, **k: Resp({"rows": [["SHORTS", 6000], ["VIDEO_ON_DEMAND", 600]]}))
@@ -38,9 +38,9 @@ def test_report_section_with_watch():
     pub = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=9)).isoformat()
     vids = [{"id": f"V{i}", "published": pub, "arms": {"format": f}} for i, f in enumerate(["longform"] * 4 + ["longform_native"] * 4)]
     stats = {v["id"]: {"title": "t", "views": 10, "likes": 0, "comments": 0} for v in vids}
-    watch = {v["id"]: {"minutes": 30.0 if i < 4 else 90.0} for i, v in enumerate(vids)}
+    watch = {v["id"]: {"minutes": 30.0 if i < 4 else 90.0, "subs": 0 if i < 4 else 1} for i, v in enumerate(vids)}
     out = "\n".join(report.channel_section("quiz_long", vids, stats, {}, dt.date.today().isoformat(), watch))
-    assert "Avg watch min" in out and "| format | longform_native | 4 | 10 | 90 |" in out and "NATIVE wins" in out
-    assert "Watch time: 8.0 h" in out
+    assert "Avg watch min" in out and "| format | longform_native | 4 | 10 | 90 | 100.0 |" in out and "NATIVE wins" in out
+    assert "Watch time: 8.0 h" in out and "Subscribers gained from these videos: 4 (50.0 per 1k views)" in out
     out = "\n".join(report.channel_section("facts", vids, stats, {}, dt.date.today().isoformat()))
-    assert "| 10 | - |" in out and "Compilation" not in out
+    assert "| 10 | - | - |" in out and "Compilation" not in out

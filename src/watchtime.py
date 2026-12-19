@@ -21,15 +21,18 @@ def _get(token, **params):
 
 
 def per_video(ids, token, start="2026-01-01"):
-    """{video_id: {"minutes": estimatedMinutesWatched, "avg_s": averageViewDuration, "avg_pct": averageViewPercentage}}."""
+    """{video_id: {"minutes": estimatedMinutesWatched, "avg_s": averageViewDuration, "avg_pct": averageViewPercentage,
+    "subs": subscribersGained}} (subs: YPP needs 1,000; shows which format turns viewers into subscribers)."""
     if not (ids and token): return {}
     out, end = {}, dt.date.today().isoformat()
     try:
         for i in range(0, len(ids), 200):
             r = _get(token, startDate=start, endDate=end, dimensions="video", filters="video==" + ",".join(ids[i:i + 200]),
-                     metrics="estimatedMinutesWatched,averageViewDuration,averageViewPercentage", maxResults=200)
-            for vid, mins, avg_s, pct in r.get("rows", []):
+                     metrics="estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained", maxResults=200)
+            for row in r.get("rows", []):
+                vid, mins, avg_s, pct = row[:4]
                 out[vid] = {"minutes": float(mins), "avg_s": float(avg_s), "avg_pct": float(pct)}
+                if len(row) > 4: out[vid]["subs"] = int(row[4] or 0)
     except Exception as e:
         print("watch time per video unavailable (needs yt-analytics.readonly, re-run youtube-auth):", str(e)[:150])
         return {}
