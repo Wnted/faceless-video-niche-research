@@ -1,0 +1,116 @@
+"""catchup: long-form re-dispatch rules (6 h grace, once, a run after the cron counts as ran) + Shorts behaviour unchanged. No network."""
+import sys, json, shutil, datetime as dt
+from pathlib import Path
+import pytest
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "src"))
+import catchup
+
+SAT_14 = dt.datetime(2026, 12, 19, 14, 0, tzinfo=dt.timezone.utc)  # longform-quiz cron (Sat 14:00)
+
+
+@pytest.fixture
+def env(tmp_path, monkeypatch):
+    wf = tmp_path / ".github" / "workflows"; wf.mkdir(parents=True); (tmp_path / "state").mkdir()
+    for f in ("longform-quiz.yml", "longform-facts.yml", "longform-explained.yml", "produce.yml", "produce-facts.yml"):
+        shutil.copy(REPO / ".github" / "workflows" / f, wf / f)
+    monkeypatch.setattr(catchup, "ROOT", tmp_path)
+    st = {"runs": [], "since": [], "calls": []}
+
+    def api(path, data=None):
+        st["calls"].append((path, data))
+        if data is not None: return {}
+        if "created=" in path: return {"workflow_runs": st["since"]}
+        return {"workflow_runs": st["runs"]}
+    monkeypatch.setattr(catchup, "api", api)
+    st["root"] = tmp_path
+    st["dispatches"] = lambda: [(p, d) for p, d in st["calls"] if p.endswith("/dispatches")]
+    return st
+
+
+def at(monkeypatch, t, only=None):
+    monkeypatch.setattr(catchup, "NOW", t)
+    if only: monkeypatch.setattr(catchup, "LONG", {k: v for k, v in catchup.LONG.items() if k in only})
+
+
+def videos(st, name, recs):
+    (st["root"] / "state" / name).write_text(json.dumps(recs), encoding="utf-8")
+
+
+def test_quiz_cron_7h_ago_no_record_no_run_dispatches_once(env, monkeypatch, capsys):
+    at(monkeypatch, SAT_14 + dt.timedelta(hours=7), ["longform-quiz.yml"])
+    catchup.longform()
+    assert env["dispatches"]() == [("actions/workflows/longform-quiz.yml/dispatches", {"ref": "main", "inputs": {"upload": "true"}})]
+    assert "dispatched" in capsys.readouterr().out
+
+
+def test_run_created_after_cron_counts_as_ran(env, monkeypatch, capsys):
+    at(monkeypatch, SAT_14 + dt.timedelta(hours=7), ["longform-quiz.yml"])
+    env["since"] = [{"id": 1, "event": "schedule", "status": "completed", "conclusion": "success", "created_at": "2026-12-19T18:40:00Z"}]
+    catchup.longform()
+    assert env["dispatches"]() == [] and "ran after it" in capsys.readouterr().out
+
+
+def test_push_smoke_run_after_cron_does_not_count(env, monkeypatch):
+    at(monkeypatch, SAT_14 + dt.timedelta(hours=7), ["longform-quiz.yml"])
+    env["since"] = [{"id": 2, "event": "push", "status": "completed", "created_at": "2026-12-19T15:00:00Z"}]
+    catchup.longform()
+    assert len(env["dispatches"]()) == 1
+
+
+def test_running_run_blocks_dispatch(env, monkeypatch):
+    at(monkeypatch, SAT_14 + dt.timedelta(hours=7), ["longform-quiz.yml"])
+    env["runs"] = [{"id": 3, "event": "workflow_dispatch", "status": "in_progress", "created_at": "2026-12-19T13:00:00Z"}]
+    catchup.longform()
+    assert env["dispatches"]() == []
+
+
+def test_record_after_cron_no_dispatch(env, monkeypatch, capsys):
+    at(monkeypatch, SAT_14 + dt.timedelta(hours=7), ["longform-quiz.yml"])
+    videos(env, "videos_quiz_long.json", [{"id": "x", "published": "2026-12-19T15:20:00+00:00", "arms": {"format": "longform_native"}}])
+    catchup.longform()
+    assert env["dispatches"]() == [] and "uploaded after it" in capsys.readouterr().out
+    assert not any("runs" in p for p, _ in env["calls"])  # no API call needed
+
+
+def test_only_3h_past_cron_no_dispatch(env, monkeypatch):
+    at(monkeypatch, SAT_14 + dt.timedelta(hours=3), ["longform-quiz.yml"])
+    catchup.longform()
+    assert env["dispatches"]() == []
+
+
+def test_wednesday_quiz_slot_is_checked(env, monkeypatch):
+    at(monkeypatch, dt.datetime(2026, 12, 23, 21, 0, tzinfo=dt.timezone.utc), ["longform-quiz.yml"])  # Wed 14:00 + 7 h
+    catchup.longform()
+    assert len(env["dispatches"]()) == 1
+
+
+def test_facts_explained_record_does_not_satisfy_compilation(env, monkeypatch):
+    at(monkeypatch, dt.datetime(2026, 12, 19, 20, 47, tzinfo=dt.timezone.utc), ["longform-facts.yml"])  # Sat 13:47 + 7 h
+    videos(env, "videos_facts_long.json", [{"id": "e", "published": "2026-12-19T15:00:00+00:00", "arms": {"format": "longform_explained"}}])
+    catchup.longform()
+    assert [p for p, _ in env["dispatches"]()] == ["actions/workflows/longform-facts.yml/dispatches"]
+    env["calls"].clear()
+    videos(env, "videos_facts_long.json", [{"id": "c", "published": "2026-12-19T15:00:00+00:00", "arms": {"format": "longform_facts"}}])
+    catchup.longform()
+    assert env["dispatches"]() == []
+    videos(env, "videos_facts_long.json", [{"id": "n", "published": "2026-12-19T15:00:00+00:00"}])  # no format: counts
+    catchup.longform()
+    assert env["dispatches"]() == []
+
+
+def test_api_error_fails_soft_per_workflow(env, monkeypatch, capsys):
+    at(monkeypatch, dt.datetime(2026, 12, 19, 21, 0, tzinfo=dt.timezone.utc))
+    def boom(path, data=None): raise OSError("HTTP 500")
+    monkeypatch.setattr(catchup, "api", boom)
+    catchup.longform()
+    out = capsys.readouterr().out
+    assert out.count("check failed") == 2 and "longform-explained.yml" in out  # quiz + facts fail, explained has no slot
+
+
+def test_shorts_behaviour_unchanged(env, monkeypatch, capsys):
+    at(monkeypatch, dt.datetime(2026, 12, 19, 23, 0, tzinfo=dt.timezone.utc))
+    monkeypatch.setattr(catchup, "LIVE", {"quiz": ("produce.yml", "videos.json")})
+    catchup.main()
+    assert env["dispatches"]() == [("actions/workflows/produce.yml/dispatches", {"ref": "main"})]
+    assert "BEHIND" in capsys.readouterr().out

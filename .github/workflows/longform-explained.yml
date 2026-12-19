@@ -1,6 +1,6 @@
 name: longform-explained
 # One-topic explained 16:9 video (9-12 min, 5+ chapters) on the Facts channel, from scripts/longform_explained/queue.
-# Weekly Sunday 14:17 UTC. Dry run: Actions > longform-explained > Run workflow with upload=false (mp4 kept as artifact).
+# Sun + Thu 14:17 UTC; a dropped run is re-dispatched by catchup.yml 6+ h later. Dry run: Actions > longform-explained > Run workflow with upload=false (mp4 kept as artifact).
 # TEMP: the push trigger below exists only so the branch can be dry-run before this file is on main; remove it after merge.
 on:
   schedule: [{cron: "17 14 * * 0"}, {cron: "17 14 * * 4"}]   # Sun + Thu (live facts channel: long-form = most money)
@@ -13,7 +13,8 @@ on:
     branches: [longform-explained]
     paths: [.github/workflows/longform-explained.yml]
 permissions: {contents: write}
-concurrency: {group: state}
+# Own group (was 'state', shared with produce-quiz-pt and its own dry runs, which cancelled a run). Dry/test runs get a unique group.
+concurrency: {group: "${{ (github.event_name == 'push' || inputs.upload == 'false' || inputs.test == 'true') && format('dry-{0}', github.run_id) || 'state-longform-explained' }}"}
 env:
   TEST: ${{ inputs.test == 'true' }}
   DRY: ${{ inputs.upload == 'false' || github.event_name == 'push' }}
@@ -71,4 +72,4 @@ jobs:
         run: |
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
           git add state; git commit -qm "state: new explained long-form video" || exit 0
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          bash scripts/push_state.sh   # pull --rebase + retry: longform-facts.yml also writes state/videos_facts_long.json
