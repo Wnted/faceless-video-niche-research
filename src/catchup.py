@@ -1,6 +1,8 @@
 """Catch-up for live channels: GitHub drops scheduled runs (e.g. produce-facts 13:47 on 2026-12-18), which means a missed post.
 Hourly: if a live channel has fewer uploads today (UTC) than its crons should have fired by now (minus 30 min grace),
 and its produce workflow is not running and the last upload is 2+ h old, dispatch it once. Never above the daily cap.
+Long-form (longform()): a dropped weekly long-form costs a full week of watch hours, so for each long-form cron time in
+the last 24 h that is 6+ h old with no upload after it and no run created after it, dispatch the workflow once (upload=true).
 Env: GH_TOKEN, GITHUB_REPOSITORY. Stdlib only."""
 import datetime as dt, json, os, re, sys, urllib.request
 from pathlib import Path
@@ -10,6 +12,14 @@ from dashboard import cron_next  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LIVE = {"quiz": ("produce.yml", "videos.json"), "facts": ("produce-facts.yml", "videos_facts.json")}
+# live long-form workflows -> (videos file, which records count). Not longform.yml (Shorts recut compilation) and not
+# parked channels. Both facts workflows write videos_facts_long.json: arms.format tells them apart.
+EXPLAINED_FORMATS = ("longform_explained", "longform_scene")
+LONG = {"longform-quiz.yml": ("videos_quiz_long.json", None),
+        "longform-facts.yml": ("videos_facts_long.json", "compilation"),
+        "longform-explained.yml": ("videos_facts_long.json", "explained")}
+LONG_GRACE_H, LONG_WINDOW_H = 6, 24
+ACTIVE = ("queued", "in_progress", "waiting", "pending", "requested")
 NOW = dt.datetime.now(dt.timezone.utc)
 REPO = os.environ.get("GITHUB_REPOSITORY", "Wnted/faceless-video-niche-research")
 H = {"Authorization": f"Bearer {os.environ.get('GH_TOKEN', '')}", "Accept": "application/vnd.github+json"}
@@ -32,10 +42,57 @@ def due_today(crons, until):
     return n
 
 
+def crons_of(wf):
+    text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
+    return re.findall(r'cron:\s*"([^"]+)"', text) + re.findall(r"cron:\s*'([^']+)'", text)
+
+
+def _ts(s):
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def _counts(rec, kind):
+    """Does this videos-file record belong to the workflow? Records without a format count for any facts workflow."""
+    fmt = (rec.get("arms") or {}).get("format") or (rec.get("meta") or {}).get("format")
+    if not fmt or kind is None: return True
+    return (fmt in EXPLAINED_FORMATS) == (kind == "explained")
+
+
+def longform():
+    for wf, (vf, kind) in LONG.items():
+        tag = f"[long {wf}]"
+        try:
+            start, until = NOW - dt.timedelta(hours=LONG_WINDOW_H), NOW - dt.timedelta(hours=LONG_GRACE_H)
+            due = []
+            for c in crons_of(wf):
+                t = cron_next(c, start)
+                while t and t <= until:
+                    due.append(t); t = cron_next(c, t)
+            if not due:
+                print(tag, f"no cron time {LONG_GRACE_H}-{LONG_WINDOW_H} h ago -> ok"); continue
+            t = max(due)  # newest slot only: at most one dispatch per workflow per check
+            msg = f"{tag} cron {t:%a %H:%M} UTC ({(NOW - t).total_seconds() / 3600:.1f} h ago)"
+            try: vids = json.loads((ROOT / "state" / vf).read_text(encoding="utf-8"))
+            except Exception: vids = []
+            if any(v.get("published") and _ts(v["published"]) > t and _counts(v, kind) for v in vids):
+                print(msg, "-> uploaded after it, ok"); continue
+            runs = api(f"actions/workflows/{wf}/runs?per_page=10").get("workflow_runs", [])
+            if any(r.get("status") in ACTIVE for r in runs):
+                print(msg, "-> a run is going"); continue
+            since = api(f"actions/workflows/{wf}/runs?per_page=20&created=%3E{t:%Y-%m-%dT%H:%M:%SZ}").get("workflow_runs", [])
+            since = [r for r in since if r.get("event") != "push" and r.get("created_at") and _ts(r["created_at"]) > t]
+            if since:  # it ran (maybe skipped quietly, e.g. a starved script queue): never loop on that
+                r = since[0]
+                print(msg, f"-> ran after it ({r.get('event')}, {r.get('conclusion') or r.get('status')}) but no upload: check run {r.get('id')}"); continue
+            api(f"actions/workflows/{wf}/dispatches", {"ref": "main", "inputs": {"upload": "true"}})
+            print(msg, "-> MISSED (no run, no upload), dispatched", wf, "upload=true")
+        except Exception as e:
+            print(tag, "-> check failed:", e)
+
+
 def main():
     for ch, (wf, vf) in LIVE.items():
-        text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
-        crons = re.findall(r'cron:\s*"([^"]+)"', text)
+        crons = crons_of(wf)
         if wf == "produce-facts.yml":  # slot A/B: only one of 01:07 / 16:07 runs per day (01 on even days, 16 on odd)
             crons = [c for c in crons if c != ("7 16 * * *" if NOW.day % 2 == 0 else "7 1 * * *")]
         due = due_today(crons, NOW - dt.timedelta(minutes=30))
@@ -77,5 +134,6 @@ def pacer():
 
 
 if __name__ == "__main__":
-    main()
-    pacer()
+    for step in (main, longform, pacer):  # fail soft: one broken check never blocks the others
+        try: step()
+        except Exception as e: print(f"[{step.__name__}] failed:", e)

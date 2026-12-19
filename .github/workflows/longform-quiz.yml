@@ -1,8 +1,10 @@
 name: longform-quiz
-# Native weekly 16:9 trivia quiz (the Sunday longform.yml is the Shorts compilation) (~50 questions, fitted to 8:30-12:00) on the quiz channel.
+# Native 16:9 trivia quiz, Wed + Sat (the Sunday longform.yml is the Shorts compilation) (~50 questions, fitted to 8:30-12:00) on the quiz channel.
 # Long-form RPM is ~50-100x Shorts and >8 min allows mid-roll ads.
 on:
-  schedule: [{cron: "0 14 * * 6"}]   # Saturday ~9am US Eastern (weekend long-form viewing peak)
+  schedule: [{cron: "0 14 * * 3,6"}]   # Wed + Sat ~9am US Eastern (Sat = weekend long-form peak; Wed = +50% quiz long-form, OpenTDB runway is years)
+  # longform_quiz.py alternates the lq_len arm by episode count (state/made_quiz_native.json), not weekday, so 2 runs/week still alternate std/long.
+  # A dropped run is re-dispatched by catchup.yml (src/catchup.py longform()) 6+ h after the cron time.
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
