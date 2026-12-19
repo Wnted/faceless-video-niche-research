@@ -291,10 +291,10 @@ def looks(seed):
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
           cta=True, lang="en", styles=None, cap_size="big", title_bar="hook_card", labels="off",
-          captions=True, whoosh=True, ending="loop"):
+          captions=True, whoosh=True, ending="loop", gap=0.25):
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts).
     lang="ja": Noto Sans JP captions chunked by characters. Optional "hook_say"/line "say" = TTS reading override.
-    captions=False / whoosh=False: no word captions / no cut whoosh (sleep compilations).
+    captions=False / whoosh=False: no word captions / no cut whoosh (sleep compilations). gap = silence after each line (s).
     ending="comment_q" (portrait, needs a valid "question"): spoken A-or-B question last, two pills at 0.45 H, no captions.
     labels="on": a line's "label" (<= 3 words) shows as a white pill at 0.30 H for that line (portrait only).
     title_bar: "hook_card" (default), "none" (no hook card), "persistent" (hook card, then the title on top until the end).
@@ -316,7 +316,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     audio, t, used, overlays = [], 0.0, set(), []
     for s in segs:
         a = tts(s.get("say") or s["text"], voice); d = len(a) / R.SR
-        s["start"], s["dur"] = t, d + 0.25
+        s["start"], s["dur"] = t, d + gap
         audio.append((t, a)); t += s["dur"]
     tail = 0.4 if land else 0.0  # QA #5: Shorts end right after the last word so the replay loops into the hook
     if not land: segs[-1]["dur"] -= 0.15; t -= 0.15
