@@ -27,6 +27,7 @@ TAG = os.environ.get("AMAZON_TAG", "bigbrainqui04-20")
 LINE = {"en": "Full video: ", "es": "Video completo: ", "pt": "Vídeo completo: ", "hi": "पूरा वीडियो: "}
 LINE_RE = re.compile(r"^(Full video|Video completo|Vídeo completo|पूरा वीडियो): https://youtu\.be/\S+\n*", re.M)
 CHAPTER_RE = re.compile(r"^\d{1,2}:\d{2}(:\d{2})? .+$", re.M)
+NEXT = {"en": "Watch next: ", "es": "Mira también: ", "pt": "Assista também: ", "fr": "À voir aussi : ", "de": "Als Nächstes: "}
 PRODUCTS = {  # Amazon search terms per long-form category; topic words from the video are added in front
     "Trivia": ["trivia board game", "brain teaser puzzle book", "family quiz card game"],
     "Facts": ["fun facts book", "did you know book for adults", "science encyclopedia"],
@@ -67,6 +68,25 @@ def short_desc(meta):
         return meta["description"]
     cur = load().get(channel())
     return with_line(meta["description"], cur["id"], cur.get("lang")) if cur else meta["description"]
+
+
+def watch_next(meta, vids_path):
+    """Long-form: add 'Watch next: <title> https://youtu.be/<id>' for the channel's most-viewed earlier long-form
+    (newest when no views are stored yet), above the chapters. Session time + views for the back catalogue."""
+    desc = meta["description"]
+    if not is_long(meta) or not Path(vids_path).exists():
+        return desc
+    vids = [v for v in json.loads(Path(vids_path).read_text()) if v.get("id") and v.get("title")]
+    if not vids:
+        return desc
+    best = max(vids, key=lambda v: (v.get("views") or 0, v.get("published", "")))
+    line = NEXT.get(os.environ.get("YT_LANG", "en")[:2], NEXT["en"]) + f"{best['title']} https://youtu.be/{best['id']}"
+    if f"youtu.be/{best['id']}" in desc or len(desc) + len(line) > 4900:
+        return desc
+    blocks = desc.split("\n\n")
+    at = next((i for i, b in enumerate(blocks) if CHAPTER_RE.search(b)), max(len(blocks) - 1, 1))
+    blocks.insert(min(at, len(blocks)), line)
+    return "\n\n".join(blocks)
 
 
 def amazon(meta):
@@ -251,6 +271,16 @@ def selftest():
     assert retitle("quiz", fake) == 1 and fake.titles["L1"] == "A2" and len(fake.updates) == n0 + 1  # only the flop, not the young one
     assert retitle("quiz", fake) == 0  # once per video
     assert json.loads(videos_file("quiz_long").read_text())[0]["retitled"]["views_before"] == 50
+    os.environ["CHANNEL"] = "quiz_long"
+    m2 = {"duration": 900, "description": "Intro\n\nChapters:\n0:00 Intro\n1:00 R1\n\n#quiz"}
+    wn = watch_next(m2, videos_file("quiz_long"))
+    assert "Watch next: d https://youtu.be/L4\n\nChapters:" in wn and wn.startswith("Intro\n\n"), wn  # no views stored: newest
+    lv = json.loads(videos_file("quiz_long").read_text()); lv[1]["views"] = 900
+    videos_file("quiz_long").write_text(json.dumps(lv))
+    assert "Watch next: b https://youtu.be/L2" in watch_next(m2, videos_file("quiz_long"))  # most viewed wins
+    os.environ["CHANNEL"] = "quiz"
+    assert watch_next({"duration": 30, "description": "s"}, videos_file("quiz_long")) == "s"  # Shorts untouched
+    assert watch_next(m2, VDIR / "none.json") == m2["description"]
     print("funnel selftest OK\n--- comment preview ---\n" + txt)
 
 

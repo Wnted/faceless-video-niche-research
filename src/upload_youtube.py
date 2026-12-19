@@ -28,6 +28,10 @@ def main(meta_path):
         meta["description"] = funnel.short_desc(meta)
     except Exception as e:
         print("funnel line skipped:", str(e)[:200])
+    try:  # long-form: "Watch next" = the channel's most-viewed earlier long-form (funnel.py)
+        meta["description"] = funnel.watch_next(meta, VIDS)
+    except Exception as e:
+        print("watch-next line skipped:", str(e)[:200])
     body = {"snippet": {"title": meta["title"], "description": meta["description"], "categoryId": os.environ.get("YT_CATEGORY", "27"),
                         "tags": meta.get("tags") or ["quiz", "trivia", "flags", "geography", meta["category"].lower(), "brain teaser", "shorts"],
                         "defaultLanguage": os.environ.get("YT_LANG", "en"), "defaultAudioLanguage": os.environ.get("YT_LANG", "en")},
