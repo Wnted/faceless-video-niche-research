@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, str(Path(__file__).parent))
 import questions as Q
 import thumbs
+import titles
 import render as R
 from render import font, wrap, center_text, tone, whoosh, pad, write_wav, THEMES, DIFF_COL, GREEN, SR
 
@@ -323,7 +324,9 @@ def main():
     if not thumbs.safe_make(jpg, hook, thumb_style, mp4, es["thumb_n"].format(n=n) if es else n, seed):
         thumbnail(jpg, hook, n, THEMES[theme % len(THEMES)], np.random.default_rng(seed),
                   es["thumb_n"] if es else "{n} QUESTIONS")  # old thumbnail as fallback
-    title = f"{n} Preguntas de Cultura General - {hook} | Quiz #{ep}"[:100] if es else f"{n} Trivia Questions - {hook} | General Knowledge Quiz #{ep}"[:100]
+    lt = None
+    if es: title = f"{n} Preguntas de Cultura General - {hook} | Quiz #{ep}"[:100]
+    else: lt, title = titles.pick(titles.QUIZ, rng, "quiz_long", n=n, hook=hook, ep=ep)
     desc = (f"{n} preguntas de cultura general en {len(rounds)} rondas: {', '.join(names)}. Cada pregunta tiene "
             f"{int(CD)} segundos. ¡Lleva la cuenta y comenta tu puntaje!\n\nCapítulos:\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
@@ -335,6 +338,7 @@ def main():
             "#quiz #trivia #generalknowledge #triviaquiz #brainteaser\n\n"
             "Questions from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.")
     arms = {"hook": hook, "voice": voice, "theme": str(theme), "format": "longform_native", "thumb_style": thumb_style, "lq_len": length}
+    if lt: arms["lt_title"] = lt
     tags = (["quiz de cultura general", "preguntas de cultura general", f"{n} preguntas", "quiz", "trivia",
              "preguntas y respuestas", "test de cultura general", "quiz con respuestas"] + [f"quiz de {nm.lower()}" for nm in names[1:]]) if es else None
     alt = "" if es else f"How Many of These {n} Questions Can You Answer? | General Knowledge Quiz #{ep}"[:100]

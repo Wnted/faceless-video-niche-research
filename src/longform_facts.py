@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
-import facts, thumbs, render as R
+import facts, thumbs, titles, render as R
 from make_video import tts_factory
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -229,7 +229,9 @@ def main():
     if not thumbs.safe_make(jpg, hook, thumb_style, mp4, f"{n} FACTS", seed, tmp, frame=clean):
         thumbnail(jpg, n, hook, np.random.default_rng(seed))  # old gradient thumbnail as fallback
     ep = len(used["made"]) + 1
-    title = L["title"].format(n=n, hook=hook, ep=ep)[:100]
+    lt = None
+    if ch == "facts": lt, title = titles.pick(titles.FACTS, rng, "facts_long", n=n, hook=hook, ep=ep, mins=int(t // 60))
+    else: title = L["title"].format(n=n, hook=hook, ep=ep)[:100]
     cr = facts.credit()
     if ch == "facts_es": cr = cr.replace("Video clips:", "Clips de video:").replace(" and ", " y ")
     for old, new in L.get("credit", []): cr = cr.replace(old, new)
@@ -238,6 +240,7 @@ def main():
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters) + "\n\n" + L["desc_end"] + "\n\n"
             + (cr + "\n\n" if cr else "") + L["hashtags"])
     arms = {"hook": hook, "voice": voice, "format": "longform_" + ch, "thumb_style": thumb_style, "lf_len": "std"}
+    if lt: arms["lt_title"] = lt
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title, "description": desc, "category": "Facts",
             "seed": seed, "arms": arms, "duration": round(t, 1), "chapters": [[round(s, 1), l] for s, l in chapters],
             "tags": L["tags"] + sorted({L["topic_tag"].format(t=s.get("topic", "general")) for s in picked}),
