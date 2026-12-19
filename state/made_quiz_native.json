@@ -1,0 +1,15 @@
+[
+ {
+  "ep": 1,
+  "title": "49 Trivia Questions - Can You Beat the Average Score? | General Knowledge Quiz #1",
+  "arms": {
+   "hook": "Can You Beat the Average Score?",
+   "voice": "bm_george",
+   "theme": "2",
+   "format": "longform_native",
+   "thumb_style": "frame",
+   "lq_len": "std"
+  },
+  "created": "2026-12-19T15:15:54.642840+00:00"
+ }
+]
