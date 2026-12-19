@@ -138,5 +138,28 @@
    "first_clip": null
   },
   "created": "2026-12-18T22:26:41.763825+00:00"
+ },
+ {
+  "ep": 11,
+  "title": "General Knowledge Quiz: Only geniuses get all 5 \ud83d\udd25",
+  "arms": {
+   "category": "General Knowledge",
+   "hook": "Only geniuses get all {n}",
+   "count": "5",
+   "title_bar": "hook_card",
+   "ending": "loop",
+   "voice": "af_heart",
+   "theme": "2",
+   "format": "trivia"
+  },
+  "fp": {
+   "title_pattern": "general knowledge only|L2",
+   "hook_layout": "Only geniuses get all {n}",
+   "caption_look": "trivia",
+   "voice": "af_heart",
+   "theme_format": "2",
+   "first_clip": null
+  },
+  "created": "2026-12-19T01:40:26.778200+00:00"
  }
 ]

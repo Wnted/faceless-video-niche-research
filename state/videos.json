@@ -131,5 +131,28 @@
    "first_clip": null
   },
   "title": "Guess the 10 Baby Animals: Number 8 is the real test \u2705"
+ },
+ {
+  "id": "4NCWcaFcOm4",
+  "published": "2026-12-19T01:40:28.885779+00:00",
+  "arms": {
+   "category": "General Knowledge",
+   "hook": "Only geniuses get all {n}",
+   "count": "5",
+   "title_bar": "hook_card",
+   "ending": "loop",
+   "voice": "af_heart",
+   "theme": "2",
+   "format": "trivia"
+  },
+  "fp": {
+   "title_pattern": "general knowledge only|L2",
+   "hook_layout": "Only geniuses get all {n}",
+   "caption_look": "trivia",
+   "voice": "af_heart",
+   "theme_format": "2",
+   "first_clip": null
+  },
+  "title": "General Knowledge Quiz: Only geniuses get all 5 \ud83d\udd25"
  }
 ]
