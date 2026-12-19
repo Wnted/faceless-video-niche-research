@@ -13,6 +13,7 @@ TITLE = "The Hidden Story Behind Everything"
 SUB = "{n} Mind-Blowing Facts About the Things You Use, Eat and See Every Day"
 AUTHOR = "Big Brain Facts"
 D = OUT / "fact-book"
+BG, ACCENT, BLURB = (18, 22, 38), (255, 196, 0), None  # fact_book2.py swaps these for its own look
 
 
 class Book(FPDF):
@@ -53,7 +54,7 @@ def interior(groups):
     for chap, facts in groups.items():
         if not facts:
             continue
-        if pdf.page_no() % 2 == 0:  # chapters start on a right-hand page
+        if pdf.page_no() % 2:  # chapters start on a right-hand (odd) page
             blank()
         pdf.add_page(); starts[chap] = pdf.page_no()
         pdf.set_y(3.4); pdf.set_font("inter", "B", 22); pdf.multi_cell(0, 0.4, chap, align="C", new_x="LMARGIN", new_y="NEXT")
@@ -85,11 +86,11 @@ def illustration(im, cx, cy, r, font):
     """Bold central icon for the front cover (v2): glowing lightbulb with a '?' plus a ringed planet and stars,
     drawn with Pillow only (no third-party art, no license questions). Reads at a 160 px wide thumbnail."""
     import math
-    Y, NAVY = (255, 196, 0), (18, 22, 38)
+    Y, NAVY = ACCENT, BG
     glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
     for k in range(10, 0, -1):  # soft halo
         rr = r * (0.55 + 0.07 * k)
-        g.ellipse([cx - rr, cy - 0.25 * r - rr, cx + rr, cy - 0.25 * r + rr], fill=(255, 196, 0, 10))
+        g.ellipse([cx - rr, cy - 0.25 * r - rr, cx + rr, cy - 0.25 * r + rr], fill=(*ACCENT, 10))
     im.paste(glow, (0, 0), glow)
     d = ImageDraw.Draw(im)
     bx, by, br = cx, cy - 0.25 * r, 0.62 * r  # glass
@@ -122,7 +123,7 @@ def illustration(im, cx, cy, r, font):
 def cover(n, pages):
     dpi, bleed, spine = 300, 0.125, pages * 0.002252
     W, H = int((2 * 6 + spine + 2 * bleed) * dpi), int((9 + 2 * bleed) * dpi)
-    im = Image.new("RGB", (W, H), (18, 22, 38))
+    im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     f = lambda w, s: ImageFont.truetype(str(FONTS / f"Inter-{w}.otf"), s)
     front_x = int((bleed + 6 + spine) * dpi)
@@ -141,9 +142,9 @@ def cover(n, pages):
             d.text((cx, y), ln, font=font, fill=fill, anchor="ma"); y += int(font.size * 1.2)
         return y
 
-    d.rectangle([front_x, int(1.0 * dpi), W, int(1.08 * dpi)], fill=(255, 196, 0))
+    d.rectangle([front_x, int(1.0 * dpi), W, int(1.08 * dpi)], fill=ACCENT)
     y = centered(TITLE.upper(), int(1.55 * dpi), f("Black", 175), (255, 255, 255), 5.4)
-    y = centered(SUB.format(n=n), y + 70, f("SemiBold", 62), (255, 196, 0), 4.6)
+    y = centered(SUB.format(n=n), y + 70, f("SemiBold", 62), ACCENT, 4.6)
     try:  # v2: big central illustration between subtitle and author; text-only cover if anything fails
         illustration(im, cx, (y + int(7.9 * dpi)) // 2 + 40, int(1.15 * dpi), f("Black", 330))
         d = ImageDraw.Draw(im)
@@ -152,7 +153,7 @@ def cover(n, pages):
     d.text((cx, int(8.2 * dpi)), AUTHOR, font=f("Bold", 70), fill=(255, 255, 255), anchor="ma")
     # back cover blurb
     bx = int((bleed + 3) * dpi)
-    blurb = (f"Why is blood blue in an octopus? Who invented the microwave by accident? "
+    blurb = BLURB.format(n=n) if BLURB else (f"Why is blood blue in an octopus? Who invented the microwave by accident? "
              f"{n} short, true stories behind the things you see every day. "
              "Perfect for curious minds, long trips and the bathroom shelf.")
     words, line, y = blurb.split(), "", int(2.2 * dpi)
@@ -165,7 +166,7 @@ def cover(n, pages):
             line = t
     # spine text only when KDP allows it (>= 79 pages)
     if pages >= 79:
-        sp = Image.new("RGB", (int(9 * dpi), int(spine * dpi)), (18, 22, 38))
+        sp = Image.new("RGB", (int(9 * dpi), int(spine * dpi)), BG)
         ImageDraw.Draw(sp).text((sp.width // 2, sp.height // 2), TITLE.upper(), font=f("Bold", int(spine * dpi * 0.45)),
                                 fill=(255, 255, 255), anchor="mm")
         im.paste(sp.rotate(-90, expand=True), (int((bleed + 6) * dpi), int(bleed * dpi)))
