@@ -1,5 +1,5 @@
 """Make one quiz video + metadata. Usage: python src/make_video.py [--out out] [--seed N]"""
-import argparse, datetime as dt, json, random, sys
+import argparse, datetime as dt, json, random, re, sys
 from pathlib import Path
 import numpy as np
 
@@ -34,6 +34,23 @@ EXTRA_TAGS = {"General Knowledge": ["general knowledge", "pub quiz"], "Science":
 def quiz_tags(name):
     n = name.lower()
     return [f"{n} quiz", f"{n} trivia", *EXTRA_TAGS.get(name, [n]), "quiz", "trivia", "brain teaser", "shorts"]
+
+
+def topic_tag(topic):
+    """Short hashtag word for a script topic: "space, Earth and extreme nature" -> "space", "the human body and
+    everyday science" -> "humanbody". The old topic.replace(" ", "") gave "#space,Earthandextremenature" (the comma
+    ends the hashtag) and "#everydayobjectsandtechnologyfacts", which cut the title off mid-tag."""
+    head = re.split(r",| and | y | e | et | und |&", str(topic or "").strip(), maxsplit=1)[0]
+    words = [w for w in re.findall(r"\w+", head.lower()) if w not in ("the", "la", "el", "le", "les", "die", "der", "das", "o", "a", "os", "as")]
+    return "".join(words)[:18] or "facts"
+
+
+def fit_title(base, tags, limit=100):
+    """Title + whole hashtags only while they fit in `limit` chars (never a cut-off tag like "#shor")."""
+    out = str(base).strip()[:limit]
+    for t in dict.fromkeys(str(tags).split()):
+        if len(out) + 1 + len(t) <= limit: out += " " + t
+    return out
 
 
 def tts_factory(speed=1.15):
@@ -303,12 +320,11 @@ def make_facts(a, seed, rng):
     arms, seed, fp = guarded(ch, arms, fp_of, {"voice": voices, "style": ["0", "1", "2"], "seed": None}, seed)
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M"); mp4 = out / f"{ch}-{stamp}.mp4"
-    t = sc["topic"].replace(" ", "")
+    t = topic_tag(sc["topic"])
     if ch == "motivation":  # dark cinematic grade, slower deep voice, no numbered badge
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(0.95), seed, badge=None,
                           grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
-        title = f"{sc['title']} " + " ".join(dict.fromkeys(f"#{x}" for x in (t, "motivation", "stoicism", "shorts")))
-        title = title[:100]
+        title = fit_title(sc["title"], " ".join(f"#{x}" for x in (t, "motivation", "stoicism", "shorts")))
         desc = (f"{sc['title']}\n\nFollow for daily stoic wisdom and discipline.\n\n"
                 " ".join(dict.fromkeys(f"#{x}" for x in ("motivation", t, "stoicism", "discipline", "mindset", "selfimprovement", "shorts"))) + f"\n{facts.credit()}")
         cap = f"{sc['title']} #motivation #stoicism #mindset #fyp"
@@ -316,7 +332,7 @@ def make_facts(a, seed, rng):
     elif ch == "motivation_pt":  # Brazilian Portuguese stoicism: same dark grade + slow deep voice, Portuguese metadata
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(0.95), seed, badge=None,
                           grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
-        title = f"{sc['title']} #estoicismo #shorts"[:100]
+        title = fit_title(sc["title"], f"#estoicismo #shorts")
         cr = facts.credit().replace("Video clips:", "Clipes de vídeo:").replace(" and ", " e ")
         desc = (f"{sc['title']}\n\nSiga para receber sabedoria estoica todos os dias.\n\n"
                 f"#estoicismo #{t} #motivacao #disciplina #mentalidade #shorts\n{cr}")
@@ -325,7 +341,7 @@ def make_facts(a, seed, rng):
     elif ch == "motivation_es":  # Spanish stoic Shorts: same dark grade + spoken cta as motivation, deep es voices
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(0.95), seed, badge=None,
                           grade="eq=brightness=-0.12:saturation=0.75:contrast=1.1")
-        title = f"{sc['title']} #estoicismo #motivacion #shorts"[:100]
+        title = fit_title(sc["title"], f"#estoicismo #motivacion #shorts")
         cr = facts.credit().replace("Video clips:", "Clips de video:").replace(" and ", " y ")
         desc = (f"{sc['title']}\n\nSíguenos para sabiduría estoica cada día.\nFuente: {sc.get('source', 'estoicos clásicos')}\n\n"
                 f"#estoicismo #{t} #motivacion #disciplina #mentalidad #superacionpersonal #shorts\n{cr}")
@@ -333,7 +349,7 @@ def make_facts(a, seed, rng):
         tags = ["estoicismo", "motivación", sc["topic"], "disciplina", "mentalidad", "Marco Aurelio", "Séneca", "shorts"]
     elif ch == "facts_es":  # Spanish facts Shorts (visual search terms stay English for Pexels/Pixabay)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)
-        title = f"{sc['title']} #datoscuriosos #shorts"[:100]
+        title = fit_title(sc["title"], f"#datoscuriosos #shorts")
         cr = facts.credit().replace("Video clips:", "Clips de video:").replace(" and ", " y ")
         desc = (f"{sc['title']}\n\nSíguenos para un dato curioso nuevo cada día.\n\n"
                 f"#datoscuriosos #sabiasque #curiosidades #{t} #shorts\n{cr}")
@@ -341,7 +357,7 @@ def make_facts(a, seed, rng):
         tags = ["datos curiosos", "sabías que", "curiosidades", sc["topic"], "datos", "shorts"]
     elif ch == "facts_pt":  # Brazilian Portuguese facts Shorts (visual search terms stay English)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)
-        title = f"{sc['title']} #curiosidades #shorts"[:100]
+        title = fit_title(sc["title"], f"#curiosidades #shorts")
         cr = facts.credit().replace("Video clips:", "Clipes de vídeo:").replace(" and ", " e ")
         desc = (f"{sc['title']}\n\nSiga para uma curiosidade nova todo dia.\n\n"
                 f"#curiosidades #vocesabia #fatoscuriosos #{t} #shorts\n{cr}")
@@ -349,7 +365,7 @@ def make_facts(a, seed, rng):
         tags = ["curiosidades", "você sabia", "fatos curiosos", sc["topic"], "fatos", "shorts"]
     elif ch == "facts_fr":  # French facts Shorts (France/Canada/Belgium; visual search terms stay English)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, badge=None, cta=False)
-        title = f"{sc['title']} #lesaviezvous #shorts"[:100]
+        title = fit_title(sc["title"], f"#lesaviezvous #shorts")
         cr = facts.credit().replace("Video clips:", "Vidéos :").replace(" and ", " et ")
         desc = (f"{sc['title']}\n\nAbonne-toi pour une nouvelle anecdote chaque jour.\n\n"
                 f"#lesaviezvous #culturegenerale #anecdote #{t} #shorts\n{cr}")
@@ -358,7 +374,7 @@ def make_facts(a, seed, rng):
     elif ch == "facts_de":  # German facts Shorts: Piper voice (kokoro has no German), visual search terms stay English
         import piper_tts
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, piper_tts.factory(1.08), seed, badge=None, cta=False)
-        title = f"{sc['title']} #fakten #shorts"[:100]
+        title = fit_title(sc["title"], f"#fakten #shorts")
         cr = facts.credit().replace("Video clips:", "Videoclips:").replace(" and ", " und ") + "\nStimme: Thorsten-Voice (CC0)"
         desc = (f"{sc['title']}\n\nFolge für jeden Tag einen neuen Fakt.\n\n"
                 f"#fakten #wusstestdu #wissen #{t} #shorts\n{cr}")
@@ -367,7 +383,7 @@ def make_facts(a, seed, rng):
     elif ch == "facts_psych":  # psychology facts: own voices, violet/cyan caption palette, moodier grade, source in description
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.0), seed, badge=None, cta=False,
                           grade="eq=brightness=-0.09:saturation=0.85:contrast=1.08", styles=facts.STYLES_PSYCH)
-        title = f"{sc['title']} #psychology #shorts"[:100]
+        title = fit_title(sc["title"], f"#psychology #shorts")
         src = f"\n\nSource: {sc['source']}" if sc.get("source") else ""
         desc = (f"{sc['title']}\n\nFollow for a new psychology fact every day. Every video is based on published research.{src}\n\n"
                 f"#psychology #psychologyfacts #{t} #humanbehavior #shorts\n{facts.credit()}")
@@ -378,7 +394,7 @@ def make_facts(a, seed, rng):
         if not features.check("raqm"): print("WARNING: Pillow has no raqm, Hindi text may render wrong")
         render.FONT_OVERRIDE = "NotoSansDevanagari-Black.ttf"
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.0), seed, badge=None, cta=False)
-        title = f"{sc['title']} #facts #hindi #shorts"[:100]
+        title = fit_title(sc["title"], f"#facts #hindi #shorts")
         cr = facts.credit()
         desc = (f"{sc['title']}\n\nरोज़ एक नया रोचक तथ्य देखने के लिए फ़ॉलो करें।\n\n"
                 f"#facts #hindifacts #रोचकतथ्य #amazingfacts #{t} #shorts\n{cr}")
@@ -386,7 +402,7 @@ def make_facts(a, seed, rng):
         tags = ["hindi facts", "रोचक तथ्य", "amazing facts", "facts in hindi", sc["topic"], "shorts"]
     elif ch == "facts_ja":  # Japanese facts Shorts: Noto Sans JP captions, misaki phonemes (visual terms stay English)
         dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.0), seed, badge=None, cta=False, lang="ja")
-        title = f"{sc['title']} #雑学 #shorts"[:100]
+        title = fit_title(sc["title"], f"#雑学 #shorts")
         cr = facts.credit().replace("Video clips:", "映像素材:").replace(" and ", "、")
         desc = (f"{sc['title']}\n\n毎日ひとつ、思わず人に話したくなる雑学をお届けします。\n\n"
                 f"#雑学 #豆知識 #トリビア #{t} #shorts\n{cr}")
@@ -402,7 +418,7 @@ def make_facts(a, seed, rng):
             if arms.get("ending") != "comment_q": raise
             print("ending comment_q failed, using loop:", str(e)[:160]); arms["ending"] = "loop"
             dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, **kw)
-        title = f"{sc['title']} #{t}facts #shorts"[:100]
+        title = fit_title(sc["title"], f"#{t}facts #shorts")
         desc = f"{sc['title']}\n\nFollow for a new fact video every day.\n\n#facts #{t}facts #shorts\n{facts.credit()}"
         cap = f"{sc['title']} 🤯 #facts #{t}facts #didyouknow"
         tags = ["facts", sc["topic"], "did you know", "shorts"]
