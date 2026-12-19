@@ -565,7 +565,7 @@ SR_MIX = 48000
 # mix levels (spec 2.9): SFX files are peak-normalised to -1 dBFS, so gain = target peak + 1 dB
 SFX_DB = {"tick": -19, "tick_hi": -17, "pop1": -17, "pop2": -17, "pop3": -17, "pop4": -17, "whoosh": -17,
           "correct": -11, "stamp": -14, "impact": -9, "heartbeat": -13, "riser": -20}
-VOICE_RMS_DB, MUSIC_RMS_DB = -19.0, -25.0
+VOICE_RMS_DB, MUSIC_RMS_DB = -19.0, -23.0  # music ~6-8 dB under the voice in the countdown, ducked ~10 dB more under speech
 
 
 def write_wav(path, x, sr=SR):
