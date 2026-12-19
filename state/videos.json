@@ -160,5 +160,25 @@
    "first_clip": null
   },
   "title": "General Knowledge Quiz: Only geniuses get all 5 \ud83d\udd25"
+ },
+ {
+  "id": "XBEu9Z4FaJs",
+  "published": "2026-12-19T19:03:55.597323+00:00",
+  "arms": {
+   "hook": "Can you get all {n} from emojis?",
+   "voice": "bm_george",
+   "theme": "0",
+   "format": "emoji",
+   "slot": "18-23"
+  },
+  "fp": {
+   "title_pattern": "emoji can you|L1",
+   "hook_layout": "Can you get all {n} from emojis?",
+   "caption_look": "emoji",
+   "voice": "bm_george",
+   "theme_format": "0",
+   "first_clip": null
+  },
+  "title": "Emoji Quiz: Can you get all 5 from emojis? \ud83d\udd25"
  }
 ]

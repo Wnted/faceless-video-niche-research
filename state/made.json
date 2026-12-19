@@ -161,5 +161,24 @@
    "first_clip": null
   },
   "created": "2026-12-19T01:40:26.778200+00:00"
+ },
+ {
+  "ep": 12,
+  "title": "Emoji Quiz: Can you get all 5 from emojis? \ud83d\udd25",
+  "arms": {
+   "hook": "Can you get all {n} from emojis?",
+   "voice": "bm_george",
+   "theme": "0",
+   "format": "emoji"
+  },
+  "fp": {
+   "title_pattern": "emoji can you|L1",
+   "hook_layout": "Can you get all {n} from emojis?",
+   "caption_look": "emoji",
+   "voice": "bm_george",
+   "theme_format": "0",
+   "first_clip": null
+  },
+  "created": "2026-12-19T19:03:53.527654+00:00"
  }
 ]
