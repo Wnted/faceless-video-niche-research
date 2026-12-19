@@ -926,7 +926,7 @@
     "Only True Foodies Can Pass This Quiz",
     "Can You Get 10/10 On This World Food Quiz?",
     "Only 1% Can Pass This Food Quiz",
-    "Name The Country Behind These Foods"
+    "Think You Know Food? Prove It"
    ],
    "questions": [
     {
@@ -1127,7 +1127,7 @@
    "id": "science_basics",
    "name": "Science",
    "titles": [
-    "Are You Smarter Than A 5th Grader?",
+    "Can You Pass A 5th Grade Science Test?",
     "Can You Pass This 5th Grade Science Quiz?",
     "Only 1% Can Pass This Science Quiz",
     "Most Adults Fail This Science Quiz"
@@ -1844,7 +1844,7 @@
     "Only Car Lovers Get 10/10 On This Logo Quiz",
     "Can You Name These Car Brands?",
     "Only 1% Can Pass This Car Logo Quiz",
-    "Guess The Car Brand From Its Logo"
+    "Name The Car Brand From The Clue"
    ],
    "questions": [
     {
@@ -2150,7 +2150,7 @@
     "Only Grammar Geniuses Get 10/10",
     "Can You Pass This English Quiz?",
     "Only 1% Can Pass This Grammar Quiz",
-    "Smarter Than A 5th Grader? Prove It"
+    "Can You Pass 5th Grade English?"
    ],
    "questions": [
     {
