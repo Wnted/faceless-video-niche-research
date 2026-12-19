@@ -125,5 +125,27 @@
   },
   "script": "183",
   "created": "2026-12-19T19:40:06.639160+00:00"
+ },
+ {
+  "ep": 8,
+  "title": "Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts",
+  "arms": {
+   "voice": "am_adam",
+   "style": "0",
+   "topic": "everyday objects and technology",
+   "title_bar": "none",
+   "labels": "on",
+   "cap_size": "big"
+  },
+  "fp": {
+   "title_pattern": "why do post|L2",
+   "hook_layout": "2|none",
+   "caption_look": "1+labels",
+   "voice": "am_adam",
+   "theme_format": "0",
+   "first_clip": "sticky notes"
+  },
+  "script": "184",
+  "created": "2026-12-19T22:06:52.420993+00:00"
  }
 ]
