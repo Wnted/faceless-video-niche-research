@@ -16,7 +16,7 @@ import yt_auth
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state"
-CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_fr", "facts_de", "motivation_es", "quiz_es", "facts_ja", "motivation_pt", "facts_psych", "quiz_pt"]
+CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_fr", "facts_de", "motivation_es", "quiz_es", "facts_ja", "motivation_pt", "facts_psych", "quiz_pt", "quiz_long", "facts_long"]
 HIST = STATE / "report_history.json"
 API = "https://www.googleapis.com/youtube/v3/videos"
 KEEP_DAYS = 90
@@ -27,7 +27,8 @@ def vids_path(ch):
 
 
 def access_token(ch):
-    """OAuth access token for the channel, or None."""
+    """OAuth access token for the channel, or None. Long-form (<ch>_long) uses its channel's token."""
+    ch = ch[:-5] if ch.endswith("_long") else ch
     e = ch.upper()
     cid, sec = os.environ.get(f"{e}_CLIENT_ID"), os.environ.get(f"{e}_CLIENT_SECRET")
     if not (cid and sec): return None

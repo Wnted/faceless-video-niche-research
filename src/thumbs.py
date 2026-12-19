@@ -177,9 +177,10 @@ def safe_make(path, text, style, video=None, n=None, seed=0, tmp=None, thumb_tex
 
 
 def pick_style(rng, channel):
-    """bandit arm 'thumb_style' (learn.choose); falls back to random."""
+    """bandit arm 'thumb_style' (learn.choose) on the channel's long-form weights; falls back to random."""
     try:
         import learn
+        channel = channel if channel.endswith("_long") else channel + "_long"
         return learn.choose({"thumb_style": STYLES}, rng, channel)["thumb_style"]
     except Exception as e:
         print("thumb_style fallback:", str(e)[:150]); return rng.choice(STYLES)
