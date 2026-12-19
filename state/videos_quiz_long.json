@@ -14,5 +14,22 @@
   "fp": null,
   "title": "49 Trivia Questions - Can You Beat the Average Score? | General Knowledge Quiz #1",
   "alt_title": "How Many of These 49 Questions Can You Answer? | General Knowledge Quiz #1"
+ },
+ {
+  "id": "9BgcRsURKWA",
+  "published": "2026-12-19T18:10:58.219351+00:00",
+  "arms": {
+   "hook": "Test Your Brain",
+   "voice": "am_adam",
+   "theme": "5",
+   "format": "longform_native",
+   "thumb_style": "frame",
+   "lq_len": "long",
+   "lt_title": "num",
+   "slot": "18-23"
+  },
+  "fp": null,
+  "title": "96 Trivia Questions - Test Your Brain | General Knowledge Quiz #2",
+  "alt_title": "How Many of These 96 Questions Can You Answer? | General Knowledge Quiz #2"
  }
 ]
