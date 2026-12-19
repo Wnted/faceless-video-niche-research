@@ -1,4 +1,4 @@
-"""catchup: long-form re-dispatch rules (6 h grace, once, a run after the cron counts as ran) + Shorts behaviour unchanged. No network."""
+"""catchup: long-form re-dispatch rules (2 h grace, once, a run after the cron counts as ran) + Shorts behaviour unchanged. No network."""
 import sys, json, shutil, datetime as dt
 from pathlib import Path
 import pytest
@@ -81,8 +81,8 @@ def test_record_after_cron_no_dispatch(env, monkeypatch, capsys):
     assert not any("runs" in p for p, _ in env["calls"])  # no API call needed
 
 
-def test_only_3h_past_cron_no_dispatch(env, monkeypatch):
-    at(monkeypatch, SAT_14 + dt.timedelta(hours=3), ["longform-quiz.yml"])
+def test_only_1h_past_cron_no_dispatch(env, monkeypatch):
+    at(monkeypatch, SAT_14 + dt.timedelta(hours=1), ["longform-quiz.yml"])
     catchup.longform()
     assert env["dispatches"]() == []
 
