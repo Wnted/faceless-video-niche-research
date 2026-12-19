@@ -9,6 +9,8 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_pt", "facts_fr", "facts_de", "facts_hi", "motivation_es", "quiz_es", "facts_ja", "motivation_pt", "facts_psych", "quiz_pt"]
+# long-form lives in state/videos_<ch>_long.json: score it too, so its arms (thumb_style, lq_len, lf_len, format) learn
+LONG = ["quiz_long", "facts_long"]
 
 
 def sp(name, channel="quiz"):
@@ -115,3 +117,6 @@ def update(channel="quiz"):
 if __name__ == "__main__":
     for ch in CHANNELS:
         update(ch)
+    for ch in LONG:
+        try: update(ch)  # fail soft: never block the Shorts weights
+        except Exception as e: print(f"[{ch}] long-form update failed: {e}")
