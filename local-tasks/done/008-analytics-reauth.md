@@ -13,3 +13,5 @@ and the compilation-vs-native verdict, but tokens lack the `yt-analytics.readonl
 4. Check: `gh workflow run report.yml`, then the run log must NOT say "watch time per video unavailable" / "long-form watch hours unavailable"
    for quiz/facts and state/report.md has a "## YPP watch hours" section.
 5. `git mv` this file to local-tasks/done/, add a result line, commit, push.
+
+Result 2026-12-19 (laptop): Analytics API on in all 4 projects; quiz Web client got http://localhost redirect (was Playground only); quiz + facts reconnected (runs 50482276278, 50482087984); report 50482361521 shows "## YPP watch hours", no "unavailable".
