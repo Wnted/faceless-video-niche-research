@@ -102,7 +102,9 @@ def main():
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
     import quiz_formats as QF
-    fmt = a.format or learn.choose({"format": [f for f in learn.QUIZ_FORMATS if QF.available(f)]}, rng)["format"]
+    # format prior (learn.FORMAT_PRIOR): emoji/flags beat trivia on every upload so far; only when --format is not given
+    fmt = a.format or learn.choose({"format": [f for f in learn.QUIZ_FORMATS if QF.available(f)]}, rng,
+                                   prior={"format": learn.FORMAT_PRIOR})["format"]
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4 = out / f"quiz-{stamp}.mp4"

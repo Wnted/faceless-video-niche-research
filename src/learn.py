@@ -19,18 +19,62 @@ def sp(name, channel="quiz"):
 
 
 VIDS, WEIGHTS = sp("videos"), sp("weights")
-MIN_AGE_H, EXPLORE = 48, 0.15  # judge a video after 48 h; 15% pure exploration
+MIN_AGE_H, EXPLORE = 48, 0.15  # long-form judged after 48 h (see min_age_h); 15% pure exploration
+SHORT_AGE_H = 24  # Shorts are judged at 24 h: the Shorts feed decides by then, and the bandit learns twice as fast
+CAPTURE_MAX_H = 54  # views_24h is only taken from a first sighting in [24, 54) h (daily learn run + cron slack); older = no backfill
+DUD_VIEWS, DUD_SHARE = 20, 3  # a Short under 20 views at ripeness is a dud; duds count for an option only once 3+ share it
+PRIOR_N = 4  # a dim prior steers picks until every prior option has this many ripe samples
+# quiz "format" prior from real results: every flags/emoji Short (min 785 views) beat every trivia Short (max 492), p ~ 1/252
+FORMAT_PRIOR = {"emoji": 0.40, "flags": 0.40, "trivia": 0.15, "listfill": 0.05}
 # quiz channel "format" arm: untested formats get 2 tries each first, then Thompson sampling + EXPLORE
 QUIZ_FORMATS = ["trivia", "flags", "emoji", "thisorthat", "genius", "fakeflag", "listfill"]
 
 
-def choose(options: dict, rng=random, channel="quiz") -> dict:
-    """Pick one option per dimension. Untested options are tried first, then Thompson sampling."""
+def min_age_h(channel):
+    """Hours before a video is judged: 24 for Shorts channels, 48 for long-form (<ch>_long)."""
+    return MIN_AGE_H if channel.endswith("_long") else SHORT_AGE_H
+
+
+def slot_bucket(t=None):
+    """UTC publish-hour bucket for the 'slot' arm: '00-05', '06-11', '12-17', '18-23'. t = datetime or hour int."""
+    h = t if isinstance(t, int) else (t or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).hour
+    lo = (h // 6) * 6
+    return f"{lo:02d}-{lo + 5:02d}"
+
+
+def _prior_pick(dim, opts, prior, stats, rng):
+    """Weighted pick from a dim prior while any available prior option has < PRIOR_N ripe samples, else None."""
+    pw = {o: float(wt) for o, wt in prior.items() if o in opts and float(wt) > 0}  # prior order, available only
+    if not pw: return None
+    ns = {o: stats.get(o, [0])[0] for o in pw}
+    if all(n >= PRIOR_N for n in ns.values()): return None
+    tot = sum(pw.values())
+    print(f"{dim} prior active: " + " ".join(f"{o} {pw[o] / tot:.2f}" for o in pw)
+          + " (ripe n: " + ", ".join(f"{o}={n}" for o, n in ns.items()) + ")")
+    if rng.random() < EXPLORE: return rng.choice(list(opts))
+    x, acc = rng.random() * tot, 0.0
+    for o, wt in pw.items():
+        acc += wt
+        if x < acc: return o
+    return list(pw)[-1]
+
+
+def choose(options: dict, rng=random, channel="quiz", prior=None) -> dict:
+    """Pick one option per dimension. Untested options are tried first, then Thompson sampling.
+    prior = {dim: {option: weight}}: for that dim, pick by weight (renormalised over the available options, EXPLORE
+    stays uniform) until every available prior option has PRIOR_N ripe samples, then the normal code takes over."""
     W = sp("weights", channel)
     w = json.loads(W.read_text()) if W.exists() else {}
     pick = {}
     for dim, opts in options.items():
         stats = w.get(dim, {})
+        if prior and dim in prior:
+            try:
+                o = _prior_pick(dim, opts, prior[dim], stats, rng)
+            except Exception as e:  # fail soft: a bad prior must never block a render
+                print(f"{dim} prior skipped: {str(e)[:100]}"); o = None
+            if o is not None:
+                pick[dim] = o; continue
         untested = [o for o in opts if stats.get(o, [0])[0] < 2]
         if untested or rng.random() < EXPLORE:
             pick[dim] = rng.choice(untested or opts); continue
@@ -72,8 +116,9 @@ def sync_channel(key, vids, channel="quiz"):
             m = re.search(r"\(Ep (\d+)\)", sn["title"])
             ep = int(m.group(1)) if m else by_title.get(sn["title"].strip())
             if vid in known or ep not in made: continue
-            vids.append({"id": vid, "published": sn["publishedAt"].replace("Z", "+00:00"),
-                         "arms": made[ep]["arms"], "ep": ep}); known.add(vid)
+            pub = sn["publishedAt"].replace("Z", "+00:00")
+            vids.append({"id": vid, "published": pub, "ep": ep,
+                         "arms": {**made[ep]["arms"], "slot": slot_bucket(dt.datetime.fromisoformat(pub))}}); known.add(vid)
         token = r.get("nextPageToken")
         if not token: break
     return vids
@@ -89,6 +134,11 @@ def watch_minutes(channel):
     return {}
 
 
+def reward(views, likes=0, comments=0):
+    """Shorts reward: log views, bonus for engagement (likes+comments drive the Shorts feed)."""
+    return math.log1p(views) + 2 * (likes + 3 * comments) / max(1, views)
+
+
 def update(channel="quiz"):
     key = os.environ["YT_API_KEY"]; VIDS, WEIGHTS = sp("videos", channel), sp("weights", channel)
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
@@ -96,8 +146,10 @@ def update(channel="quiz"):
     print(f"[{channel}] tracked videos:", len(vids))
     if not vids: return
     now = dt.datetime.now(dt.timezone.utc)
-    ripe = [v for v in vids if (now - dt.datetime.fromisoformat(v["published"])).total_seconds() > MIN_AGE_H * 3600]
-    views, raw = {}, {}
+    age = {v["id"]: (now - dt.datetime.fromisoformat(v["published"])).total_seconds() / 3600 for v in vids}
+    short = not channel.endswith("_long")
+    ripe = [v for v in vids if age[v["id"]] > min_age_h(channel)]
+    views, raw, eng = {}, {}, {}
     for i in range(0, len(ripe), 50):
         ids = ",".join(v["id"] for v in ripe[i:i + 50])
         r = requests.get("https://www.googleapis.com/youtube/v3/videos",
@@ -105,20 +157,40 @@ def update(channel="quiz"):
         for it in r.get("items", []):
             s = it["statistics"]
             raw[it["id"]] = int(s.get("viewCount", 0))  # kept for the hit rule (>= 3x channel median) and audits
-            # reward: log views, bonus for engagement (likes+comments drive the Shorts feed)
-            views[it["id"]] = math.log1p(int(s.get("viewCount", 0))) + 2 * (int(s.get("likeCount", 0)) + 3 * int(s.get("commentCount", 0))) / max(1, int(s.get("viewCount", 1)))
+            eng[it["id"]] = [int(s.get("likeCount", 0)), int(s.get("commentCount", 0))]
+            views[it["id"]] = reward(raw[it["id"]], *eng[it["id"]])
     # long-form: reward = log watch minutes (the YPP goal) once report.py has them; videos without minutes yet are skipped
     watch = watch_minutes(channel) if channel.endswith("_long") else {}
     if watch: print(f"[{channel}] reward = log watch minutes ({len(watch)} videos)")
-    acc = {}
+    scored = []
     for v in ripe:
         if v["id"] not in views: continue
         v["views"] = raw.get(v["id"], 0)
         if watch:
             if v["id"] not in watch: continue
             v["watch_min"] = watch[v["id"]]; v["reward"] = round(math.log1p(watch[v["id"]]), 3)
+        elif short:
+            # Shorts: judge at 24 h. First sighting in [24, CAPTURE_MAX_H) h stores the 24 h numbers once, never overwritten;
+            # older videos (seen first after that) keep using current views, no backfill guess
+            if "views_24h" not in v and age[v["id"]] < CAPTURE_MAX_H:
+                v["views_24h"] = raw[v["id"]]; v["eng_24h"] = eng[v["id"]]; v["age_24h"] = round(age[v["id"]], 1)
+            if "views_24h" in v:
+                lk, cm = (v.get("eng_24h") or [0, 0])[:2]
+                v["reward"] = round(reward(v["views_24h"], lk, cm), 3)
+            else: v["reward"] = round(views[v["id"]], 3)
+            if v.get("views_24h", v["views"]) < DUD_VIEWS: v["dud"] = True
+            else: v.pop("dud", None)  # derived flag: a no-24h video that later passes 20 views is no longer a dud
         else: v["reward"] = round(views[v["id"]], 3)
+        scored.append(v)
+    duds = [v for v in scored if v.get("dud")]
+    if short: print(f"[{channel}] duds: {len(duds)}" + (f" ({', '.join(v['id'] for v in duds)})" if duds else ""))
+    dud_n = {}  # (dim, option) -> number of duds sharing it
+    for v in duds:
+        for dim, opt in v["arms"].items(): dud_n[(dim, opt)] = dud_n.get((dim, opt), 0) + 1
+    acc = {}
+    for v in scored:
         for dim, opt in v["arms"].items():
+            if v.get("dud") and dud_n.get((dim, opt), 0) < DUD_SHARE: continue  # one 0-view upload must not kill an arm
             acc.setdefault(dim, {}).setdefault(opt, []).append(v["reward"])
     w = {d: {o: [len(r), sum(r) / len(r), (sum((x - sum(r) / len(r)) ** 2 for x in r) / (len(r) - 1)) if len(r) > 1 else 1.0]
              for o, r in opts.items()} for d, opts in acc.items()}
