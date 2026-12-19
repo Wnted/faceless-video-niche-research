@@ -152,3 +152,16 @@ Read with "Viewed vs swiped away" + avg % viewed, not just views. Don't start ar
 - TikTok rewards (>60 s): ttcalculator.net/learn/creator-rewards-program, manychat.com/blog/tiktok-creator-rewards-program.
 - Voice: huggingface.co/hexgrad/Kokoro-82M VOICES.md (grades), raw.githubusercontent.com/kyutai-labs/pocket-tts README, raw.githubusercontent.com/resemble-ai/chatterbox README + LICENSE, huggingface.co/SWivid/F5-TTS/discussions/7 (non-commercial weights), syllaby.io pacing (150-180 wpm).
 - Our own audit: contact sheets + ebur128/silencedetect on 7 sample renders (19 December 2026).
+
+## 7. v2.1 changes after the fake-viewer panel (19 December 2026)
+A 3-persona panel (scroller, trivia fan, designer) scored v2 at 4.5-5/10. Changed:
+- Whole puzzle on screen from the first frame of every question (options no longer wait for the voice); no empty transition frames (emoji row, fakeflag tiles, this-or-that options ride in with the slide).
+- Hook text always on screen for the first ~2.2 s in the accent colour, fitted to the strip; the `hook` arm now only decides whether it is also spoken.
+- No white flash on frame 0, no red full-screen pulse in the last second, Q1 punch 1.04 (1.12 bled off the edges).
+- Layout fills 150-1600: tiles 150 px / 70 px Black text, ring at y 1480; emoji card 420 px with 270 px emojis; listfill and this-or-that get pictures (emoji / country flag); flag grids 4x5 and 5x6 with 16 px gutters; fakeflag 40 px gutters.
+- Background: bright saturated gradient + slowly rotating soft sunburst + drifting blobs (replaces the dark scrolling stripes; still always moving). Costs ~11 ms/frame (upscale).
+- Reveal: answer stamps in big where the timer was (formats without a fact card), confetti burst, 0.3 s screen shake, red circle + zoom (kept on screen) on the odd flag.
+- Content order: open on a medium item, rest easy -> hard, hardest last (trivia, listfill, flags, fakeflag); emoji: last third from a new hard set, opener never an instant one, distractors never another round's answer; fakeflag: a different trick every round and no fake that equals a real flag (Guinea swapped = Mali).
+- Audio: bed -2 dB, reveal/impact SFX +2 dB; TTS speed 1.15 (1.08 measured 162 wpm; 1.15 ~172, inside 150-180); no karaoke highlight when voice is "none".
+- comment_q end card asks "Question 3 or Question 4" instead of answer words.
+Not changed (see the commit): made-up stats ("2% get this"), forcing a voice (the `voice=none` arm stays), hiding fakeflag labels, photos.

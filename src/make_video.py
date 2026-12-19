@@ -55,7 +55,7 @@ def fit_title(base, tags, limit=100):
     return out
 
 
-def tts_factory(speed=1.08):
+def tts_factory(speed=1.15):  # v2.1: ~172 wpm (1.08 measured 162 wpm); spec range 150-180
     from kokoro_onnx import Kokoro
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
     def tts(text, voice):
@@ -87,7 +87,7 @@ def quiz_question(qs):
     """Quiz comment-question ending: the two hardest questions' answers as A / B pills ("Question k" if an answer is long)."""
     order = sorted(range(len(qs)), key=lambda i: (["easy", "medium", "hard"].index(qs[i].get("difficulty", "easy")), i))[-2:]
     a, b = sorted(order)
-    pill = lambda i: str(qs[i]["answer"]) if 0 < len(str(qs[i]["answer"])) <= 18 else f"Question {i + 1}"
+    pill = lambda i: f"Question {i + 1}"  # panel: answer words ("CELS / MACK") on the end card made no sense
     if pill(a).lower() == pill(b).lower(): return None
     return {"text": "Which one got you?", "a": pill(a), "b": pill(b)}
 
@@ -186,7 +186,8 @@ def main():
         arms["category"] = name
         fp = quiz_guard(arms, fmt, HOOKS, seed, recent)
         n = int(arms["count"])
-        qs = Q.pick(names[name], n, rng, PLANS[n])
+        import quiz_formats as QF2
+        qs = QF2.medium_first(Q.pick(names[name], n, rng, PLANS[n]))  # open medium, hardest last
         k = max(i for i, q in enumerate(qs, 1) if q["difficulty"] == max((x["difficulty"] for x in qs), key=["easy", "medium", "hard"].index))
         hook, voice = arms["hook"].format(n=n, k=k), arms["voice"]
         cq = quiz_question(qs) if arms.get("ending") == "comment_q" else None

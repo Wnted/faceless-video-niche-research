@@ -28,7 +28,41 @@ EMOJI = [
     ("word", "🔑🕳", "Keyhole"), ("word", "🌙💡", "Moonlight"), ("word", "🐶🏠", "Doghouse"),
     ("word", "❄👨", "Snowman"), ("word", "🌧🧥", "Raincoat"), ("word", "🐱🐟", "Catfish"),
     ("word", "✋👜", "Handbag"), ("word", "🥜🧈", "Peanut butter"),
+    # harder ones (v2.1, panel: "Frozen / Jaws are instant"): the last round of every emoji video comes from EMOJI_HARD
+    ("movie", "🕰🔙🚗", "Back to the Future"), ("movie", "🧠😢😡😱", "Inside Out"), ("movie", "👨🏝🏐", "Cast Away"),
+    ("movie", "🌌🕳⏳", "Interstellar"), ("movie", "💊🐇🕶", "The Matrix"), ("movie", "🏃🍫📦", "Forrest Gump"),
+    ("movie", "🦁🧙🚪", "Narnia"), ("movie", "🐉👦🔥", "How to Train Your Dragon"), ("movie", "🎸🏫", "School of Rock"),
+    ("movie", "🐷🕸", "Charlotte's Web"), ("movie", "👠🏰🎃", "Cinderella"),
+    ("country", "🐑🏉🥝", "New Zealand"), ("country", "🍵🐘🏏", "Sri Lanka"), ("country", "🌋🧊♨", "Iceland"),
+    ("country", "🦙⛰", "Peru"), ("country", "🐻🪆", "Russia"), ("country", "🦎🏝🌋", "Indonesia"),
+    ("country", "🧿☕🎈", "Turkey"), ("country", "🌲🧖🦌", "Finland"),
+    ("word", "🍯🌙", "Honeymoon"), ("word", "🐄👦", "Cowboy"), ("word", "🌊🐴", "Seahorse"), ("word", "🥚🌱", "Eggplant"),
+    ("word", "👂💍", "Earring"), ("word", "🧈🥛", "Buttermilk"), ("word", "🌧🌲", "Rainforest"),
 ]
+EMOJI_HARD = {"Back to the Future", "Inside Out", "Cast Away", "Interstellar", "The Matrix", "Forrest Gump", "Narnia",
+              "How to Train Your Dragon", "School of Rock", "Charlotte's Web", "Cinderella", "New Zealand", "Sri Lanka",
+              "Iceland", "Peru", "Russia", "Indonesia", "Turkey", "Finland", "Honeymoon", "Cowboy", "Seahorse",
+              "Eggplant", "Earring", "Buttermilk", "Rainforest"}
+# instantly solved at a glance: never the opening round (the opener must make people think for a second)
+EMOJI_EASY = {"Frozen", "Jaws", "Spider-Man", "Batman", "Cars", "Finding Nemo", "The Lion King", "Titanic", "Toy Story",
+              "Italy", "France", "Japan", "Mexico", "Australia", "Canada", "USA", "Sunflower", "Starfish", "Snowman",
+              "Football", "Catfish", "Sunglasses", "Rainbow", "Butterfly", "Pancake", "Doghouse", "Handbag"}
+# picture for each this-or-that option (one codepoint each; options without one get a text-only tile)
+TOT_EMOJI = {"A cheetah": "🐆", "A day": "🌅", "A diving falcon": "🦅", "A newborn baby": "👶", "A year": "📅",
+             "Africa": "🌍", "Air": "💨", "Alaska": "🐻", "All ants": "🐜", "All wild birds and mammals": "🦁",
+             "An adult": "🧑", "An ostrich's brain": "🧠", "An ostrich's eye": "👁", "Australia": "🦘",
+             "Betty White": "👵", "Calculus": "🧮", "Central Park": "🏞", "Earth's diameter": "🌎", "Europe": "🏰",
+             "Ford": "🚗", "France": "🥖", "Greenland": "🧊", "Harvard University": "🎓", "Lightning": "⚡",
+             "Mauna Kea": "🌋", "Monaco": "🎰", "Mount Everest": "🏔", "Nintendo": "🎮", "Oxford University": "📚",
+             "Russia": "🪆", "Saturn": "🪐", "Sharks": "🦈", "Sliced bread": "🍞", "Stars in the Milky Way": "🌌",
+             "Stegosaurus": "🦕", "Texas": "🤠", "The Great Pyramid": "🔺", "The Great Wall of China": "🧱",
+             "The Moon": "🌙", "The Sun's surface": "☀", "The fax machine": "📠", "The last woolly mammoth": "🦣",
+             "The telephone": "☎", "Trees": "🌲", "Trees on Earth": "🌳", "Vatican City": "⛪", "Water": "💧", "You": "🙋"}
+# listfill: picture of the thing being asked about (baby animals: the parent animal)
+LISTFILL_EMOJI = {"dog": "🐕", "cat": "🐈", "cow": "🐄", "sheep": "🐑", "horse": "🐎", "duck": "🦆", "pig": "🐖",
+                  "frog": "🐸", "bear": "🐻", "goat": "🐐", "kangaroo": "🦘", "swan": "🦢", "owl": "🦉", "deer": "🦌",
+                  "goose": "🪿", "seal": "🦭", "eagle": "🦅", "pigeon": "🕊", "hare": "🐇", "turkey": "🦃",
+                  "oyster": "🦪", "hawk": "🦅"}
 
 # (question, option A, option B, correct "a"/"b", spoken explanation). Sources: standard references
 # (Britannica / Wikipedia / NASA); figures rounded conservatively. Checked 2026-12-17, audited 2026-12-18 (docs/quiz-audit.md).
