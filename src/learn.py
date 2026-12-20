@@ -179,7 +179,7 @@ def update(channel="quiz"):
     now = dt.datetime.now(dt.timezone.utc)
     age = {v["id"]: (now - dt.datetime.fromisoformat(v["published"])).total_seconds() / 3600 for v in vids}
     short = not channel.endswith("_long")
-    ripe = [v for v in vids if age[v["id"]] > min_age_h(channel)]
+    ripe = [v for v in vids if age[v["id"]] > min_age_h(channel) and not v.get("dead")]  # dead = deleted/rejected long-form (funnel.py)
     views, raw, eng = {}, {}, {}
     for i in range(0, len(ripe), 50):
         ids = ",".join(v["id"] for v in ripe[i:i + 50])

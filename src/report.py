@@ -446,6 +446,19 @@ def duds_section(chans, now=None):
     return L
 
 
+def mark_dead_long(items):
+    """'not returned' long-form -> "dead": true in state/videos_<ch>_long.json (funnel/learn/retitle skip it). Never raises."""
+    for ch in {c for c, _, _, _ in items if c.endswith("_long")}:
+        try:
+            gone = {i for c, i, _, st in items if c == ch and st is None}
+            p = vids_path(ch); vids = load_json(p, [])
+            hit = [v for v in vids if v.get("id") in gone and not v.get("dead")]
+            for v in hit: v["dead"] = True
+            if hit:
+                p.write_text(json.dumps(vids, indent=1)); print(f"[{ch}] marked dead:", ", ".join(v["id"] for v in hit))
+        except Exception as e: print(f"[{ch}] dead marking skipped:", str(e)[:120])
+
+
 def upload_problems_section(items):
     """items: [(ch, id, title, stats or None)] for every long-form upload and every dud. Lists the ones YouTube has not
     processed (uploadStatus + rejectionReason/failureReason) or did not return at all."""
@@ -524,6 +537,7 @@ def main():
         items += [(ch, d["id"], d.get("title"), full_by[ch].get(d["id"])) for ch in LIVE if ch in full_by
                   for d in find_duds(vids_by.get(ch, []), stats_by.get(ch, {}), now)]
         extra += upload_problems_section(items)
+        mark_dead_long(items)
     except Exception as e: print("upload problems skipped:", type(e).__name__, str(e)[:120])
     head = ["**YPP:** " + " · ".join(h for h in heads if not h.startswith("OFF TRACK"))] if heads else ["**YPP:** pace: waiting for data"]
     head += [f"**{h}**" for h in heads if h.startswith("OFF TRACK")] + [f"**{x}**" for x in low]
