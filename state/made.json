@@ -201,5 +201,25 @@
    "first_clip": null
   },
   "created": "2026-12-20T01:25:57.941773+00:00"
+ },
+ {
+  "ep": 14,
+  "title": "Your eyes will hate round 4. Find the odd flag \ud83d\udea9",
+  "arms": {
+   "hook": "Your eyes will hate round {n}.",
+   "voice": "none",
+   "music": "bed",
+   "hook_style": "challenge",
+   "format": "flags"
+  },
+  "fp": {
+   "title_pattern": "flags your eyes|L1",
+   "hook_layout": "Your eyes will hate round {n}.|challenge",
+   "caption_look": "flags",
+   "voice": "none",
+   "theme_format": "ocean",
+   "first_clip": null
+  },
+  "created": "2026-12-20T19:15:06.250963+00:00"
  }
 ]
