@@ -67,6 +67,22 @@ BOOKS = [
                     "plus the famous psychology studies that changed how we see ourselves.</p><ul><li>18 everyday "
                     "mysteries explained step by step</li><li>30 real experiments, told as stories</li><li>No jargon, "
                     "each chapter readable in 5 minutes</li></ul><p>A great gift for curious teens and adults.</p>"},
+    {"key": "quiz-book", "default_pages": 60, "large": False, "usd": 9.99, "eur": 9.99, "gbp": 8.99,
+     "title": "Only 1% Can Pass",
+     "subtitle": "396 Trivia Questions in 22 Tests, From Easy to Genius. How Many Can You Pass?",
+     "keywords": ["trivia quiz book for adults", "general knowledge quiz questions and answers", "only 1 percent can pass",
+                  "brain teaser trivia tests", "road trip games for adults and teens", "pub quiz book",
+                  "trivia gift for men and women"],
+     "categories": ["Books > Humor & Entertainment > Trivia & Fun Facts",
+                    "Books > Humor & Entertainment > Puzzles & Games > Trivia",
+                    "Books > Reference > Questions & Answers"],
+     "description": "<p><b>Think you are smart? Prove it.</b></p><p>22 trivia tests, 18 questions each, every one "
+                    "going from easy to genius. Write your answers in the book, check them at the back and score "
+                    "yourself: Rookie, Smart, Brainiac, Genius or Top 1%.</p><ul><li>USA, history, geography and "
+                    "capitals</li><li>Space, science, the human body, animals and the ocean</li><li>Music legends, "
+                    "Disney, cartoons, sport and car logos</li><li>90s kids, 2000s kids, the Bible, food and mental "
+                    "math</li></ul><p>Great for road trips, game nights, waiting rooms and as a gift for anyone who "
+                    "loves a challenge.</p>"},
     {"key": "sudoku", "default_pages": 144, "large": True, "usd": 9.99, "eur": 9.99, "gbp": 8.99,
      "title": "Large Print Sudoku",
      "subtitle": "200 Easy to Expert Puzzles for Adults and Seniors, One Solution Each, Solutions Included",
