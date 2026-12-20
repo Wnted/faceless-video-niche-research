@@ -26,3 +26,20 @@ def test_picture_rows_fit_left_of_tick():
             assert pic.width <= WL.IMG_MAXW and pic.height <= WL.IMG_MAXH
             assert WL.pic_left(j % 10, q) + pic.width < WL.tick_xy(j % 10)[0] - 30
             assert WL.ans_maxw(j % 10, q) > 150
+
+
+def test_picture_episode_sheets_distinct_and_alternating():
+    sh = WL.pick_picture_sheets(random.Random(2), 8)
+    assert 4 <= len(sh) <= 8
+    assert all(q.get("img") for _, qs in sh for q in qs)
+    seen = [(q["q"], repr(q["img"])) for _, qs in sh for q in qs]
+    assert len(seen) == len(set(seen))  # no question twice in one episode
+    base = [t.rsplit(" ", 1)[0] if t[-1].isdigit() else t for t, _ in sh]
+    for i in range(1, len(base)):  # a pack repeats back to back only once every other pack has run out
+        if base[i] == base[i - 1]: assert set(base[i:]) == {base[i]}
+
+
+def test_picture_episode_schedule():
+    src = (Path(__file__).resolve().parents[1] / "src" / "longform_quiz.py").read_text()
+    assert '"picture" if lang == "en" and not custom and ep % 6 == 4' in src
+    assert [e for e in range(1, 20) if e % 3 and e % 6 == 4] == [4, 10, 16]

@@ -429,14 +429,20 @@ def make_christmas(a, seed, rng, ep, made, made_p, out, now):
     return meta
 
 
-def make_worksheet(a, seed, rng, ep, made, made_p, out):
-    """lq_len arm "worksheet": 10 themed paper worksheets x 10 questions (src/worksheet_long.py), ~12-14 min."""
+def make_worksheet(a, seed, rng, ep, made, made_p, out, picture=False):
+    """lq_len arm "worksheet": 10 themed paper worksheets x 10 questions (src/worksheet_long.py), ~12-14 min.
+    picture=True: lq_len "picture", up to 8 flag / real-or-fake flag / emoji sheets (flags + emoji Shorts get ~2x the
+    views of text trivia), ~10-12 min."""
     import worksheet_long as WL
     from make_video import tts_factory
-    sheets = WL.pick_sheets(rng, a.sheets, a.per_sheet)
+    if picture:
+        sheets = WL.pick_picture_sheets(rng, min(a.sheets, 8), a.per_sheet, min_sheets=1 if a.sheets < 4 else None)
+    else:
+        sheets = WL.pick_sheets(rng, a.sheets, a.per_sheet)
+    kind = "picture" if picture else "worksheet"
     n, names = sum(len(q) for _, q in sheets), [t for t, _ in sheets]
-    hook_t = rng.choice(WL.HOOKS); hook = WL.hook_text(hook_t, n); voice = rng.choice(WL.VOICES)
-    print(f"lq_len: worksheet ({len(sheets)} sheets, {n} questions, hook {hook!r})")
+    hook_t = rng.choice(WL.PICTURE_HOOKS if picture else WL.HOOKS); hook = WL.hook_text(hook_t, n); voice = rng.choice(WL.VOICES)
+    print(f"lq_len: {kind} ({len(sheets)} sheets, {n} questions, hook {hook!r})")
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4, jpg = out / f"longquiz-{stamp}.mp4", out / f"longquiz-{stamp}.jpg"
     raw, memo = tts_factory(1.1), {}
@@ -452,20 +458,27 @@ def make_worksheet(a, seed, rng, ep, made, made_p, out):
     still.unlink(missing_ok=True)
     if not ok:
         WL.thumbnail(jpg, hook, n, seed)
-    title = rng.choice([f"{hook} | {n} Question Worksheet Quiz #{ep}",
+    if picture:
+        title = rng.choice([f"{hook} | Guess the Flag & Emoji Quiz #{ep}",
+                            f"Guess the Flag & Emoji Quiz - {n} Questions | Quiz #{ep}",
+                            f"{hook}? Flags, Fake Flags & Emoji Movies | Quiz #{ep}".replace("??", "?")])[:100]
+    else: title = rng.choice([f"{hook} | {n} Question Worksheet Quiz #{ep}",
                         f"{n} Question Worksheet Quiz - {hook} | Quiz #{ep}",
                         f"{hook}? {len(sheets)} Worksheets, {n} Questions | Quiz #{ep}".replace("??", "?")])[:100]
     desc = (f"{n} trivia questions on {len(sheets)} paper worksheets: {', '.join(names)}. Every sheet goes from easy to hard. "
             "Grab a pen, write your answers before the pen does, keep score and comment your total!\n\nChapters:\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
-            + "\n\nNew quiz every week. Subscribe so you don't miss it.\n\n#quiz #trivia #worksheet #generalknowledge #triviaquiz")
-    arms = {"hook": hook_t, "voice": voice, "theme": "worksheet", "format": "longform_native", "thumb_style": thumb_style,
-            "lq_len": "worksheet"}
+            + "\n\nNew quiz every week. Subscribe so you don't miss it.\n\n#quiz #trivia #worksheet #generalknowledge #triviaquiz"
+            + (" #flagquiz #emojiquiz #guesstheflag" if picture else ""))
+    arms = {"hook": hook_t, "voice": voice, "theme": kind, "format": "longform_native", "thumb_style": thumb_style,
+            "lq_len": kind}
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title,
             "alt_title": f"How Many of These {n} Questions Can You Answer? | Worksheet Quiz #{ep}"[:100],
             "description": desc, "category": "Trivia", "seed": seed, "arms": arms, "duration": round(dur, 1), "rounds": names,
             "tags": ["trivia quiz", "worksheet quiz", "general knowledge quiz", f"{n} trivia questions", "quiz", "trivia",
-                     "only 1% can pass", "quiz with answers"] + [f"{nm.lower()} quiz" for nm in names[:6]],
+                     "only 1% can pass", "quiz with answers"]
+                    + (["flag quiz", "guess the flag", "emoji quiz", "real or fake flags"] if picture else [])
+                    + [f"{nm.lower()} quiz" for nm in names[:6]],
             "tiktok_caption": f"{hook} #quiz #trivia #fyp"}
     (out / f"longquiz-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
@@ -477,8 +490,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out"); ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--rounds", type=int, default=None); ap.add_argument("--per-round", type=int, default=None)
-    ap.add_argument("--len", dest="length", default="auto", choices=["auto", "std", "long", "worksheet"],
-                    help="lq_len arm; auto = EN: every 3rd episode worksheet, else alternates std/long (explicit --rounds etc. win)")
+    ap.add_argument("--len", dest="length", default="auto", choices=["auto", "std", "long", "worksheet", "picture"],
+                    help="lq_len arm; auto = EN: every 3rd episode worksheet, episodes 4, 10, 16, ... picture, "
+                         "else alternates std/long (explicit --rounds etc. win)")
     ap.add_argument("--sheets", type=int, default=10, help="worksheet arm: number of 10-question sheets (test: 2)")
     ap.add_argument("--per-sheet", type=int, default=10, help="worksheet arm: questions per sheet (test: 3)")
     ap.add_argument("--lang", "--channel", dest="lang", default="en", choices=["en", "es", "quiz_es"],
@@ -514,7 +528,9 @@ def main():
         ep = len(made) + 1
     custom = any(v is not None for v in (a.rounds, a.per_round, a.min_sec, a.max_sec))
     length = a.length if a.length != "auto" else (
-        "worksheet" if lang == "en" and not custom and ep % 3 == 0 else "long" if lang == "en" and not custom and ep % 2 == 0 else "std")
+        "worksheet" if lang == "en" and not custom and ep % 3 == 0 else
+        "picture" if lang == "en" and not custom and ep % 6 == 4 else  # 84 picture questions: every 6th, not 4th
+        "long" if lang == "en" and not custom and ep % 2 == 0 else "std")
     if length == "long" and a.length == "auto":
         try:
             import long_uploads
@@ -522,14 +538,14 @@ def main():
                 print("lq_len long -> std: channel cannot upload > 15 min yet (state/long_uploads.json)"); length = "std"
         except Exception as e: print("long upload status skipped:", str(e)[:200])
     out = ROOT / a.out; out.mkdir(exist_ok=True)
-    if length == "worksheet":
+    if length in ("worksheet", "picture"):
         if lang == "en":
             try:
-                return make_worksheet(a, seed, rng, ep, made, made_p, out)
+                return make_worksheet(a, seed, rng, ep, made, made_p, out, picture=length == "picture")
             except Exception as e:  # fail soft: never lose the week's upload (smoke tests fail loudly)
                 import os, traceback; traceback.print_exc()
                 if os.environ.get("TEST") == "true": raise
-                print("lq_len worksheet -> std:", str(e)[:300])
+                print(f"lq_len {length} -> std:", str(e)[:300])
                 for f in out.glob("longquiz-*"): f.unlink()
         length = "std"
     for key, v in LENGTHS[length].items():  # explicit flags (test renders) override the arm's numbers
@@ -611,6 +627,10 @@ def main():
         import time; time.sleep(61)  # new minute = new file stamp
         a.sheets, a.per_sheet = 2, 4
         make_worksheet(a, seed, rng, ep + 1, made, made_p, out)
+    if os.environ.get("TEST") == "true" and length != "picture":  # and the picture arm (2 flag / emoji sheets x 4 q)
+        import time; time.sleep(61)
+        a.sheets, a.per_sheet = 2, 4
+        make_worksheet(a, seed, rng, ep + 2, made, made_p, out, picture=True)
 
 
 if __name__ == "__main__":
