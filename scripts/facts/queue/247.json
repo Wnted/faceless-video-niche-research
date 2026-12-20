@@ -1,0 +1,34 @@
+{
+  "id": "247",
+  "topic": "everyday objects and technology",
+  "title": "Why Are School Buses Yellow?",
+  "hook": "One meeting in 1939 made school buses yellow.",
+  "hook_text": "ONE 1939 MEETING",
+  "pattern": "why_question",
+  "hook_visual": "yellow school bus",
+  "lines": [
+    {
+      "text": "Back then, school buses in America came in all kinds of colors and designs.",
+      "visual": "vintage bus"
+    },
+    {
+      "text": "So professor Frank Cyr gathered transport officials at Columbia University's Teachers College to agree on national rules.",
+      "visual": "old meeting room",
+      "label": "1939"
+    },
+    {
+      "text": "They looked at dozens of paint colors and picked a yellow orange shade, because it is so easy to spot, even early in the morning.",
+      "visual": "paint color samples"
+    },
+    {
+      "text": "It became known as National School Bus Chrome.",
+      "visual": "school bus close up",
+      "label": "SCHOOL BUS CHROME"
+    },
+    {
+      "text": "So that yellow bus is a color chosen by committee to be impossible to miss.",
+      "visual": "school bus on road"
+    }
+  ],
+  "cta": "Follow for more."
+}

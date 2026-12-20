@@ -1,0 +1,49 @@
+{
+  "id": "232",
+  "topic": "everyday objects and technology",
+  "title": "Why Do Bottle Caps Have Crimped Edges?",
+  "hook": "A bottle cap gave us the throwaway razor blade.",
+  "hook_text": "CAP = RAZOR",
+  "pattern": "fix_chain",
+  "hook_visual": "bottle cap close up",
+  "lines": [
+    {
+      "text": "Old soda and beer bottles were sealed with corks, wires and stoppers, and they often leaked or went flat.",
+      "visual": "old glass bottles cork"
+    },
+    {
+      "text": "In 1892, William Painter patented a cheap metal cap with a crimped edge and a thin cork lining.",
+      "visual": "bottle caps",
+      "label": "1892"
+    },
+    {
+      "text": "It sealed tight, and it was so cheap you could throw it away after one use.",
+      "visual": "bottle caps pile",
+      "label": "USE ONCE"
+    },
+    {
+      "text": "But now people needed a way to get it off. So two years later, he patented a bottle opener too.",
+      "visual": "bottle opener",
+      "label": "OPENER"
+    },
+    {
+      "text": "One of his salesmen was King Gillette. Painter told him to invent something people use once, throw away and buy again.",
+      "visual": "salesman vintage"
+    },
+    {
+      "text": "Years later, Gillette did it, with a razor that used cheap throwaway blades.",
+      "visual": "razor blade",
+      "label": "GILLETTE"
+    },
+    {
+      "text": "So that crimped little cap on your bottle inspired the disposable razor.",
+      "visual": "opening bottle"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which invention won?",
+    "a": "Bottle cap",
+    "b": "Razor blade"
+  }
+}

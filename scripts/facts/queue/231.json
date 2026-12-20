@@ -1,0 +1,48 @@
+{
+  "id": "231",
+  "topic": "everyday objects and technology",
+  "title": "Why Was the Band-Aid Invented?",
+  "hook": "The Band-Aid was made for one woman who kept cutting herself.",
+  "hook_text": "MADE FOR ONE WIFE",
+  "pattern": "fix_chain",
+  "hook_visual": "adhesive bandage on finger",
+  "lines": [
+    {
+      "text": "Around 1920, Josephine Dickson kept cutting her fingers while cooking.",
+      "visual": "cutting vegetables kitchen",
+      "label": "1920"
+    },
+    {
+      "text": "Gauze and tape were hard to put on with one hand, and the bandage often fell off.",
+      "visual": "gauze bandage roll"
+    },
+    {
+      "text": "Her husband Earle worked for Johnson and Johnson. So he stuck small squares of gauze onto a strip of surgical tape.",
+      "visual": "surgical tape",
+      "label": "GAUZE + TAPE"
+    },
+    {
+      "text": "To stop the tape sticking to itself, he covered it with fabric. Now she could cut off a piece whenever she needed one.",
+      "visual": "scissors cutting bandage"
+    },
+    {
+      "text": "His bosses liked it, and in 1921 the company started selling Band-Aids.",
+      "visual": "vintage pharmacy",
+      "label": "1921"
+    },
+    {
+      "text": "They were made by hand and sold poorly at first. But they caught on, and the name became the word for any small bandage.",
+      "visual": "box of bandages"
+    },
+    {
+      "text": "So the bandage on your cut started in one kitchen.",
+      "visual": "putting on bandage"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Who deserves the credit?",
+    "a": "Earle",
+    "b": "Josephine"
+  }
+}

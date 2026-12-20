@@ -1,0 +1,48 @@
+{
+  "id": "235",
+  "topic": "everyday objects and technology",
+  "title": "Why Do Jeans Have Tiny Metal Rivets?",
+  "hook": "Those metal dots on your jeans fixed ripped pockets.",
+  "hook_text": "RIPPED POCKETS",
+  "pattern": "fix_chain",
+  "hook_visual": "jeans rivet close up",
+  "lines": [
+    {
+      "text": "In 1871, a woman in Reno asked tailor Jacob Davis to make pants for her husband, and to make them strong.",
+      "visual": "old tailor sewing",
+      "label": "1871"
+    },
+    {
+      "text": "Work pants kept tearing at the pocket corners, where the strain was worst.",
+      "visual": "torn jeans pocket"
+    },
+    {
+      "text": "So Davis hammered small copper rivets into those weak spots, and the pants held.",
+      "visual": "copper rivets",
+      "label": "COPPER RIVETS"
+    },
+    {
+      "text": "Soon everyone wanted a pair. But he could not afford the patent paperwork.",
+      "visual": "workers vintage photo"
+    },
+    {
+      "text": "So he wrote to the man who sold him his cloth, Levi Strauss, and offered to share the idea.",
+      "visual": "denim fabric roll"
+    },
+    {
+      "text": "On May 20, 1873, they got the patent. That day is often called the birthday of blue jeans.",
+      "visual": "blue jeans",
+      "label": "MAY 20, 1873"
+    },
+    {
+      "text": "So those little metal dots are still holding your pockets together.",
+      "visual": "jeans pocket"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Who made jeans?",
+    "a": "Jacob Davis",
+    "b": "Levi Strauss"
+  }
+}

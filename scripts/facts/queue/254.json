@@ -1,0 +1,35 @@
+{
+  "id": "254",
+  "topic": "everyday objects and technology",
+  "title": "Why Was Super Glue a Failure at First?",
+  "hook": "Super Glue was rejected for being too sticky.",
+  "hook_text": "TOO STICKY",
+  "pattern": "hidden_story",
+  "hook_visual": "super glue tube",
+  "lines": [
+    {
+      "text": "In 1942, chemist Harry Coover was trying to make clear plastic gun sights.",
+      "visual": "rifle scope",
+      "label": "1942"
+    },
+    {
+      "text": "One chemical stuck to everything it touched, so it was set aside as useless.",
+      "visual": "chemist lab"
+    },
+    {
+      "text": "In 1951, at Eastman Kodak, his team tested it again and saw what it really was, a glue.",
+      "visual": "lab glassware",
+      "label": "1951"
+    },
+    {
+      "text": "It bonds in seconds with no heat or clamps, just a trace of moisture. It went on sale in 1958.",
+      "visual": "gluing pieces",
+      "label": "1958"
+    },
+    {
+      "text": "So the glue that sticks your fingers together was once too sticky to use.",
+      "visual": "glue on fingers"
+    }
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "250",
+  "topic": "everyday objects and technology",
+  "title": "Why Is There Iodine in Your Salt?",
+  "hook": "Iodized salt was made to stop swollen necks.",
+  "hook_text": "STOP SWOLLEN NECKS",
+  "pattern": "why_question",
+  "hook_visual": "salt shaker",
+  "lines": [
+    {
+      "text": "Your thyroid needs iodine. Without enough, it can swell into a lump on the neck called a goiter.",
+      "visual": "thyroid gland",
+      "label": "GOITER"
+    },
+    {
+      "text": "Around the Great Lakes, the soil had so little iodine that the region was called the goiter belt.",
+      "visual": "great lakes map",
+      "label": "GOITER BELT"
+    },
+    {
+      "text": "So in May 1924, iodized salt went on sale in Michigan. By that fall, Morton was selling it nationwide.",
+      "visual": "vintage grocery",
+      "label": "1924"
+    },
+    {
+      "text": "Goiters in Michigan dropped sharply. Economists later found it also raised IQ scores where iodine had been scarce.",
+      "visual": "students test"
+    },
+    {
+      "text": "So the word iodized on your salt is a health fix you sprinkle on dinner.",
+      "visual": "salting food"
+    }
+  ],
+  "cta": "Follow for more."
+}

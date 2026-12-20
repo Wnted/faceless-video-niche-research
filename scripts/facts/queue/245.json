@@ -1,0 +1,34 @@
+{
+  "id": "245",
+  "topic": "everyday objects and technology",
+  "title": "Why Are Car Tires Black?",
+  "hook": "Car tires used to be white.",
+  "hook_text": "TIRES WERE WHITE",
+  "pattern": "why_question",
+  "hook_visual": "vintage car white tires",
+  "lines": [
+    {
+      "text": "Natural rubber is pale, and early tires were strengthened with zinc oxide, a white powder.",
+      "visual": "white powder",
+      "label": "ZINC OXIDE"
+    },
+    {
+      "text": "Then World War One made zinc scarce, because armies needed it for ammunition. So tire makers switched to carbon black, a kind of soot.",
+      "visual": "black soot powder",
+      "label": "CARBON BLACK"
+    },
+    {
+      "text": "Carbon black made the rubber much tougher. It blocks the UV light that cracks rubber and pulls heat away from the tread.",
+      "visual": "tire tread close up"
+    },
+    {
+      "text": "The tires lasted far longer, and they happened to turn black.",
+      "visual": "stack of tires"
+    },
+    {
+      "text": "So the black on your tires is basically reinforced soot.",
+      "visual": "car tire"
+    }
+  ],
+  "cta": "Follow for more."
+}

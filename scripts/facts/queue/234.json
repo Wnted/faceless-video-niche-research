@@ -1,0 +1,48 @@
+{
+  "id": "234",
+  "topic": "everyday objects and technology",
+  "title": "Why Do Seat Belts Cross Your Chest?",
+  "hook": "Volvo gave away its best invention for free.",
+  "hook_text": "GIVEN AWAY FREE",
+  "pattern": "fix_chain",
+  "hook_visual": "fastening seat belt",
+  "lines": [
+    {
+      "text": "Early car seat belts only went across your lap.",
+      "visual": "lap belt"
+    },
+    {
+      "text": "But in a hard crash, your upper body still flew forward, and the belt itself could hurt your stomach.",
+      "visual": "crash test dummy"
+    },
+    {
+      "text": "So Volvo engineer Nils Bohlin, who had worked on ejector seats for fighter jets, joined a chest strap and a lap strap into one belt.",
+      "visual": "fighter jet cockpit",
+      "label": "3 POINTS"
+    },
+    {
+      "text": "It held both the chest and the hips, and you could buckle it at your side with one hand.",
+      "visual": "buckling seat belt"
+    },
+    {
+      "text": "Volvo put it in its cars in 1959, then let every carmaker use the patent for free.",
+      "visual": "classic volvo",
+      "label": "1959"
+    },
+    {
+      "text": "Volvo estimates it has saved more than a million lives.",
+      "visual": "busy highway",
+      "label": "1,000,000+"
+    },
+    {
+      "text": "So every time you click that belt, you are using a gift.",
+      "visual": "seat belt click"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Should Volvo have sold it?",
+    "a": "Yes, sell it",
+    "b": "No, share it"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "239",
+  "topic": "the human body and everyday science",
+  "title": "What If You Drank Coffee All Day?",
+  "hook": "Coffee six hours before bed still steals your sleep.",
+  "hook_text": "6 HOURS LATER",
+  "pattern": "what_if",
+  "hook_visual": "cup of coffee",
+  "lines": [
+    {
+      "text": "The FDA says about 400 milligrams of caffeine a day is usually fine for healthy adults. That is roughly four or five cups of coffee.",
+      "visual": "coffee cups",
+      "label": "400 MG"
+    },
+    {
+      "text": "Caffeine blocks adenosine, the chemical that builds up during the day and makes you sleepy.",
+      "visual": "tired person yawning"
+    },
+    {
+      "text": "But your body clears it slowly. Hours after your cup, much of that caffeine is still in your blood.",
+      "visual": "clock ticking"
+    },
+    {
+      "text": "In one study, a big dose taken six hours before bed still cut people's sleep.",
+      "visual": "person awake in bed",
+      "label": "6 HOURS"
+    },
+    {
+      "text": "Take a huge amount fast, and the FDA warns of seizures. That risk comes mostly from pure caffeine powders.",
+      "visual": "white powder"
+    },
+    {
+      "text": "So your afternoon coffee may be why you feel tired the next morning.",
+      "visual": "coffee mug morning"
+    }
+  ],
+  "cta": "Follow for more."
+}

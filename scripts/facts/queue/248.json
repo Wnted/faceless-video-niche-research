@@ -1,0 +1,34 @@
+{
+  "id": "248",
+  "topic": "everyday objects and technology",
+  "title": "Why Are Bags of Chips Half Full of Air?",
+  "hook": "The air in your chip bag is not air.",
+  "hook_text": "IT'S NOT AIR",
+  "pattern": "why_question",
+  "hook_visual": "bag of chips",
+  "lines": [
+    {
+      "text": "Chip makers fill the bag with nitrogen gas.",
+      "visual": "nitrogen tank",
+      "label": "NITROGEN"
+    },
+    {
+      "text": "Oxygen reacts with the oil in chips and makes them go stale and rancid. Nitrogen does not react, so it keeps them fresh.",
+      "visual": "potato chips"
+    },
+    {
+      "text": "The gas also works like a cushion, so the chips are not crushed into crumbs on the truck.",
+      "visual": "delivery truck",
+      "label": "CUSHION"
+    },
+    {
+      "text": "The extra space also keeps chips out of the seal when the machine closes the bag.",
+      "visual": "packaging machine"
+    },
+    {
+      "text": "So that puff of gas when you open the bag is why your chips still crunch.",
+      "visual": "opening chip bag"
+    }
+  ],
+  "cta": "Follow for more."
+}

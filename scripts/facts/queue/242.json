@@ -1,0 +1,39 @@
+{
+  "id": "242",
+  "topic": "everyday objects and technology",
+  "title": "What If You Microwaved a Grape?",
+  "hook": "Two grapes in a microwave can make glowing plasma.",
+  "hook_text": "GRAPE PLASMA",
+  "pattern": "what_if",
+  "hook_visual": "grapes in microwave",
+  "lines": [
+    {
+      "text": "Cut a grape almost in half, leave a thin strip of skin, and microwave it. A bright flash of plasma bursts out.",
+      "visual": "grape cut in half"
+    },
+    {
+      "text": "For years, people guessed the skin strip worked like an antenna.",
+      "visual": "antenna"
+    },
+    {
+      "text": "But in 2019, physicists showed you do not need the skin. Two whole grapes touching do it too.",
+      "visual": "two grapes",
+      "label": "2019"
+    },
+    {
+      "text": "Each grape is mostly water and traps the microwaves inside. Where two touch, the energy squeezes into one tiny hot spot.",
+      "visual": "water droplet",
+      "label": "HOT SPOT"
+    },
+    {
+      "text": "That spot gets so intense it pulls electrons off sodium and potassium in the fruit, and they glow.",
+      "visual": "purple plasma glow",
+      "label": "SODIUM + POTASSIUM"
+    },
+    {
+      "text": "Please do not try it. It can damage your microwave. So a fruit snack can become a tiny lightning show.",
+      "visual": "microwave oven"
+    }
+  ],
+  "cta": "Follow for more."
+}

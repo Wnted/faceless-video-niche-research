@@ -1,0 +1,39 @@
+{
+  "id": "244",
+  "topic": "the human body and everyday science",
+  "title": "What If You Ate a Spoonful of Nutmeg?",
+  "hook": "Two tablespoons of nutmeg can make you hallucinate.",
+  "hook_text": "2 TABLESPOONS",
+  "pattern": "what_if",
+  "hook_visual": "ground nutmeg spoon",
+  "lines": [
+    {
+      "text": "Nutmeg contains myristicin, a chemical that affects your brain in large doses.",
+      "visual": "whole nutmeg",
+      "label": "MYRISTICIN"
+    },
+    {
+      "text": "Around two to three tablespoons of ground nutmeg can be enough to poison you.",
+      "visual": "tablespoon spice",
+      "label": "2-3 TBSP"
+    },
+    {
+      "text": "Nothing happens at first. Symptoms can take three to eight hours to start.",
+      "visual": "clock",
+      "label": "3-8 HOURS"
+    },
+    {
+      "text": "Then come nausea, a racing heart and anxiety, and in bad cases hallucinations that can last for hours or even days.",
+      "visual": "dizzy person"
+    },
+    {
+      "text": "A pinch in your eggnog is fine. Recipes use far less than that.",
+      "visual": "eggnog nutmeg"
+    },
+    {
+      "text": "So keep the nutmeg for the pie.",
+      "visual": "pumpkin pie"
+    }
+  ],
+  "cta": "Follow for more."
+}

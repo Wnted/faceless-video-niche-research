@@ -1,0 +1,48 @@
+{
+  "id": "233",
+  "topic": "everyday objects and technology",
+  "title": "Why Did a Grocer Pay Models to Push Shopping Carts?",
+  "hook": "The first shopping carts were made from folding chairs.",
+  "hook_text": "FOLDING CHAIRS",
+  "pattern": "fix_chain",
+  "hook_visual": "folding chair",
+  "lines": [
+    {
+      "text": "In the 1930s, shoppers carried baskets, and they stopped buying once the basket got heavy.",
+      "visual": "shopping basket"
+    },
+    {
+      "text": "So Oklahoma grocer Sylvan Goldman put wheels on folding chairs and set baskets on top.",
+      "visual": "wheels on chair",
+      "label": "SYLVAN GOLDMAN"
+    },
+    {
+      "text": "In 1937, he rolled them out in his Humpty Dumpty stores.",
+      "visual": "vintage grocery store",
+      "label": "1937"
+    },
+    {
+      "text": "But shoppers avoided them. Men felt silly pushing one, and women said they looked like baby carriages.",
+      "visual": "baby carriage vintage"
+    },
+    {
+      "text": "So Goldman paid models to push the carts around the store, and a greeter to hand them out at the door.",
+      "visual": "people shopping supermarket",
+      "label": "PAID MODELS"
+    },
+    {
+      "text": "It worked. Shoppers copied the models, and soon other grocers were lining up to buy his carts.",
+      "visual": "row of shopping carts"
+    },
+    {
+      "text": "So the cart you grab without thinking needed actors to make it normal.",
+      "visual": "pushing shopping cart"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Would you have used one?",
+    "a": "Yes",
+    "b": "No way"
+  }
+}

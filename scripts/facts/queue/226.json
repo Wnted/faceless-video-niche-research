@@ -1,0 +1,47 @@
+{
+  "id": "226",
+  "topic": "everyday objects and technology",
+  "title": "Why Is There No Lead in Your Pencil?",
+  "hook": "Your pencil has never had any lead in it.",
+  "hook_text": "ZERO LEAD",
+  "pattern": "fix_chain",
+  "hook_visual": "pencil tip close up",
+  "lines": [
+    {
+      "text": "In England, people dug up a block of pure graphite. It left dark marks, so they thought it was a kind of lead.",
+      "visual": "graphite rock",
+      "label": "GRAPHITE"
+    },
+    {
+      "text": "But graphite is soft and dirties your fingers. So people wrapped the sticks in string, and later in wood.",
+      "visual": "wooden pencils",
+      "visual2": "string wrapped stick"
+    },
+    {
+      "text": "But the best graphite came from one English mine. When Britain and France went to war, France was cut off.",
+      "visual": "old sailing warships",
+      "label": "CUT OFF"
+    },
+    {
+      "text": "So in 1795, Nicolas Jacques Conté ground weaker graphite into powder, mixed it with clay, and baked it in a kiln.",
+      "visual": "pottery kiln fire",
+      "visual2": "graphite powder",
+      "label": "1795"
+    },
+    {
+      "text": "More clay made a harder, lighter line. Less clay made it softer and darker. That is why pencils have grades like HB.",
+      "visual": "pencil grades set",
+      "label": "CLAY = HARD"
+    },
+    {
+      "text": "And that baked rod of graphite and clay is still inside every pencil you sharpen today.",
+      "visual": "sharpening pencil"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which fix mattered most?",
+    "a": "Wood wrapping",
+    "b": "Clay mixing"
+  }
+}

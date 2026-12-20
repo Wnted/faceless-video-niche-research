@@ -1,0 +1,34 @@
+{
+  "id": "251",
+  "topic": "everyday objects and technology",
+  "title": "Who Is Buried in a Pringles Can?",
+  "hook": "The man who designed the Pringles can is buried in one.",
+  "hook_text": "BURIED IN A CAN",
+  "pattern": "hidden_story",
+  "hook_visual": "pringles can",
+  "lines": [
+    {
+      "text": "In 1966, chemist Fredric Baur at Procter and Gamble came up with a way to stack chips neatly in a tube.",
+      "visual": "chemist lab vintage",
+      "label": "1966"
+    },
+    {
+      "text": "Every chip has the same saddle shape, so they nest on top of each other instead of breaking in a bag.",
+      "visual": "stacked chips"
+    },
+    {
+      "text": "He was so proud of his can that he asked to be buried in one.",
+      "visual": "old man portrait"
+    },
+    {
+      "text": "When he died in 2008, his children put part of his ashes in a Pringles can and buried it in his grave near Cincinnati.",
+      "visual": "cemetery",
+      "label": "2008"
+    },
+    {
+      "text": "So one snack tube became its inventor's final resting place.",
+      "visual": "pringles can"
+    }
+  ],
+  "cta": "Follow for more."
+}

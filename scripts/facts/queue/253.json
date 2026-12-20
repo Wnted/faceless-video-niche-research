@@ -1,0 +1,34 @@
+{
+  "id": "253",
+  "topic": "everyday objects and technology",
+  "title": "What Was Kleenex Made For?",
+  "hook": "Kleenex started as a war material for gas masks.",
+  "hook_text": "MADE FOR WAR",
+  "pattern": "hidden_story",
+  "hook_visual": "tissue box",
+  "lines": [
+    {
+      "text": "During World War One, cotton ran short, so Kimberly-Clark made a soft paper substitute called Cellucotton.",
+      "visual": "cotton field",
+      "label": "CELLUCOTTON"
+    },
+    {
+      "text": "It was used in bandages and as filters in gas masks.",
+      "visual": "gas mask"
+    },
+    {
+      "text": "After the war, warehouses were full of it. So in 1924, a thinner version went on sale as Kleenex, a tissue for wiping off cold cream.",
+      "visual": "makeup removal",
+      "label": "1924"
+    },
+    {
+      "text": "But people kept using it to blow their noses. So the company started selling it as a throwaway handkerchief.",
+      "visual": "blowing nose tissue"
+    },
+    {
+      "text": "So the tissue you sneeze into was first sold for makeup.",
+      "visual": "tissue box"
+    }
+  ],
+  "cta": "Follow for more."
+}

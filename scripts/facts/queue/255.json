@@ -1,0 +1,34 @@
+{
+  "id": "255",
+  "topic": "everyday objects and technology",
+  "title": "What Was Play-Doh Originally For?",
+  "hook": "Play-Doh was invented to clean soot off walls.",
+  "hook_text": "A WALL CLEANER",
+  "pattern": "hidden_story",
+  "hook_visual": "play dough",
+  "lines": [
+    {
+      "text": "Coal heat left a black film of soot on wallpaper, and a Cincinnati company called Kutol sold a soft putty that rubbed it off.",
+      "visual": "coal fire",
+      "label": "SOOT CLEANER"
+    },
+    {
+      "text": "But homes switched to oil and gas heat, then washable vinyl wallpaper arrived, and sales collapsed.",
+      "visual": "wallpaper"
+    },
+    {
+      "text": "Then nursery school teacher Kay Zufall had her class use the putty as modeling clay.",
+      "visual": "kids playing clay"
+    },
+    {
+      "text": "She told her brother in law Joe McVicker and helped name it Play-Doh. It went on sale as a toy in 1956.",
+      "visual": "colorful play dough",
+      "label": "1956"
+    },
+    {
+      "text": "So the clay kids squish today began as a cleaning product.",
+      "visual": "child molding clay"
+    }
+  ],
+  "cta": "Follow for more."
+}

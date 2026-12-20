@@ -1,0 +1,38 @@
+{
+  "id": "236",
+  "topic": "the human body and everyday science",
+  "title": "What If You Drank Only Seawater?",
+  "hook": "Drinking seawater makes you thirstier, not less.",
+  "hook_text": "MORE THIRSTY",
+  "pattern": "what_if",
+  "hook_visual": "ocean waves",
+  "lines": [
+    {
+      "text": "Seawater is several times saltier than your blood.",
+      "visual": "glass of salt water",
+      "label": "SALTIER THAN BLOOD"
+    },
+    {
+      "text": "Your kidneys must flush that salt out in urine. But they can only make urine that is less salty than seawater.",
+      "visual": "kidney anatomy",
+      "label": "KIDNEY LIMIT"
+    },
+    {
+      "text": "So to get rid of the salt from one glass, you have to pee out more water than you drank.",
+      "visual": "pouring water glass"
+    },
+    {
+      "text": "Every glass leaves you drier, so you get thirstier and thirstier.",
+      "visual": "thirsty man"
+    },
+    {
+      "text": "Keep going, and you would die of dehydration while surrounded by water.",
+      "visual": "lifeboat at sea"
+    },
+    {
+      "text": "So a glass of ocean water takes more water from you than it gives.",
+      "visual": "ocean waves"
+    }
+  ],
+  "cta": "Follow for more."
+}
