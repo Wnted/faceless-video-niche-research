@@ -3776,6 +3776,267 @@
      }
     }
    ]
+  },
+  {
+   "id": "emoji_words",
+   "name": "Emoji Words",
+   "titles": [
+    "Guess the Word From 2 Emojis",
+    "Only 1% Solve All 10 Emoji Words",
+    "Emoji Word Puzzles: Can You Get 10/10?"
+   ],
+   "questions": [
+    {
+     "q": "Which word?",
+     "a": "Sunflower",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "☀️🌸"
+     }
+    },
+    {
+     "q": "Name the word.",
+     "a": "Starfish",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⭐🐟"
+     }
+    },
+    {
+     "q": "Guess the word.",
+     "a": "Snowman",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "❄️👨"
+     }
+    },
+    {
+     "q": "Which word?",
+     "a": "Doghouse",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐶🏠"
+     }
+    },
+    {
+     "q": "Name the word.",
+     "a": "Toothbrush",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🦷🖌️"
+     }
+    },
+    {
+     "q": "Guess the word.",
+     "a": "Cowboy",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐄👦"
+     }
+    },
+    {
+     "q": "Which word?",
+     "a": "Catfish",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐱🐟"
+     }
+    },
+    {
+     "q": "Name the word.",
+     "a": "Handbag",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "✋👜"
+     }
+    },
+    {
+     "q": "Guess the word.",
+     "a": "Seahorse",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🌊🐴"
+     }
+    },
+    {
+     "q": "Which word?",
+     "a": "Rainbow",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🌧️🏹"
+     }
+    },
+    {
+     "q": "Name the word.",
+     "a": "Cupcake",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "☕🎂"
+     },
+     "wrong": "Teacake"
+    },
+    {
+     "q": "Guess the word.",
+     "a": "Pancake",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🍳🎂"
+     },
+     "wrong": "Cheesecake"
+    },
+    {
+     "q": "Which word?",
+     "a": "Butterfly",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧈🪰"
+     },
+     "wrong": "Housefly"
+    },
+    {
+     "q": "Name the word.",
+     "a": "Popcorn",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💥🌽"
+     },
+     "wrong": "Corn dog"
+    },
+    {
+     "q": "Guess the word.",
+     "a": "Watermelon",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💧🍈"
+     },
+     "wrong": "Honeydew"
+    },
+    {
+     "q": "Which word?",
+     "a": "Bookworm",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "📖🪱"
+     },
+     "wrong": "Bookmark"
+    },
+    {
+     "q": "Name the word.",
+     "a": "Goldfish",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🥇🐟"
+     },
+     "wrong": "Swordfish"
+    },
+    {
+     "q": "Guess the word.",
+     "a": "Lighthouse",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💡🏠"
+     },
+     "wrong": "Lamp post"
+    },
+    {
+     "q": "Which word?",
+     "a": "Horseshoe",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐴👟"
+     },
+     "wrong": "Saddle"
+    },
+    {
+     "q": "Name the word.",
+     "a": "Earring",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "👂💍"
+     },
+     "wrong": "Ear plug"
+    },
+    {
+     "q": "Guess the word.",
+     "a": "Pineapple",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🌲🍎"
+     }
+    },
+    {
+     "q": "Which word?",
+     "a": "Brainstorm",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🧠⛈️"
+     }
+    },
+    {
+     "q": "Name the word.",
+     "a": "Carpet",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🚗🐶"
+     }
+    },
+    {
+     "q": "Guess the word.",
+     "a": "Kingfisher",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👑🎣"
+     }
+    },
+    {
+     "q": "Which word?",
+     "a": "Fingerprint",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👆🖨️"
+     }
+    },
+    {
+     "q": "Name the word.",
+     "a": "Honeymoon",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🍯🌙"
+     }
+    },
+    {
+     "q": "Guess the word.",
+     "a": "Firefighter",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🔥🥊"
+     }
+    },
+    {
+     "q": "Which word?",
+     "a": "Dragonfly",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐉🪰"
+     }
+    },
+    {
+     "q": "Name the word.",
+     "a": "Hot dog",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🔥🐶"
+     }
+    },
+    {
+     "q": "Guess the word.",
+     "a": "Ladybug",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👩🐛"
+     }
+    }
+   ]
   }
  ]
 }
