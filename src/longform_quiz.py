@@ -1,4 +1,5 @@
 """Native weekly long-form 16:9 trivia quiz: 50 questions in 5 category rounds (~10-12 min).
+Dec 1-24: one seasonal Christmas episode per year instead (data/christmas_trivia.json, --special christmas|none).
 
 Long-form pays far more per view than Shorts ($2-10/1k vs $0.03-0.07) and >8 min allows mid-roll ads.
 Usage: python src/longform_quiz.py [--out out] [--seed N] [--per-round 10] [--rounds 5]
@@ -123,7 +124,7 @@ class Scene:
             d.rounded_rectangle((x, y, x + 820, y + 125), 40, fill=fill)
             d.ellipse((x + 22, y + 20, x + 107, y + 105), fill=badge)
             d.text((x + 64, y + 62), "ABCD"[k], font=font("Black", 50), fill=GREEN if (reveal and correct) else th[4], anchor="mm")
-            fo, ol = wrap(d, opt, "Bold", 54, 640, 1, min_size=30)
+            fo, ol = wrap(d, opt, "Bold", 54, 600 if th == XMAS_THEME else 640, 1, min_size=30)  # xmas: clear of the reveal tick
             d.text((x + 135, y + 62), ol[0], font=fo, fill=txt, anchor="lm")
             if reveal and correct:
                 d.line([(x + 745, y + 64), (x + 765, y + 84), (x + 792, y + 42)], fill=(255, 255, 255), width=10, joint="curve")
@@ -173,7 +174,9 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, 
     rng = np.random.default_rng(seed)
     qs = [(name, q) for name, qq in rounds for q in qq]
     n = len(qs)
-    sc = Scene(THEMES[theme_i % len(THEMES)], rng, n, [r[0] for r in rounds], es, scale_tiers(es["tiers"] if es else TIERS, n))
+    th = theme_i if isinstance(theme_i, tuple) else THEMES[theme_i % len(THEMES)]
+    sc = Scene(th, rng, n, [r[0] for r in rounds], es, scale_tiers(es["tiers"] if es else TIERS, n))
+    if th == XMAS_THEME: sc.bg = garland(snow(sc.bg, rng))
     segs, clips, chapters, t = [], [], [], 0.0
 
     def say(text, at):
@@ -257,6 +260,173 @@ def ts(sec):
     sec = int(sec); return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}" if sec >= 3600 else f"{sec // 60}:{sec % 60:02d}"
 
 
+# --- Seasonal Christmas episode (2026-12-20): "christmas trivia" is a big December search; families play it on TV.
+# Dec 1-24 (UTC), once per year: the run makes data/christmas_trivia.json (10 rounds x 10) instead of the normal episode.
+XMAS_BANK = ROOT / "data" / "christmas_trivia.json"
+XMAS_THEME = ((150, 18, 34), (58, 6, 16), (255, 248, 235), (240, 190, 60), (70, 14, 22), (255, 255, 255))  # deep red (a red -> green blend turns brown), gold; green = garland
+XMAS_LIMIT = 870  # 14:30: the quiz channel cannot upload > 15 min (9BgcRsURKWA, 20.5 min, was rejected)
+XMAS_DROP = ["Christmas Science & Numbers", "Toys & Gifts", "Christmas History", "Christmas Words & Stories"]  # trimmed first
+XMAS = dict(
+    hooks=["Family Christmas Quiz", "Can You Beat Your Family?", "Who's the Christmas Champion?"],
+    tiers=[("0-19", "Lump of coal"), ("20-29", "Elf in training"), ("30-39", "Santa's helper"),
+           ("40-46", "Christmas genius"), ("47-50", "Christmas legend")],
+    intro1="{n} CHRISTMAS", intro2="TRIVIA QUESTIONS",
+    meta="{r} ROUNDS  •  EASY → HARD  •  {c} SECONDS EACH", pen="Play with your family and keep score!",
+    round="ROUND {r}", qrange="Questions {a}-{b}", howmany="HOW MANY DID YOU GET?", comment="Comment your score!",
+    sub="Merry Christmas! Subscribe for a new quiz every week", question="QUESTION {i} / {n}",
+    diff={"easy": "EASY", "medium": "MEDIUM", "hard": "HARD"},
+    say_intro="Welcome to the {n} question Christmas trivia quiz! {hook} There are {r} rounds, and every round gets harder. "
+              "Grab a pen, play with your family, and tell me your score in the comments.",
+    say_round="Round {r}. {name}.", say_q="Question {i}. {q}", say_a="The answer is {a}.",
+    say_out="That's the end of the Christmas quiz! How many did you get? Comment your score below, "
+            "subscribe for a new quiz every week, and Merry Christmas!",
+    chap_intro="Intro", chap_round="Round {r}: {name}", chap_final="Final score")
+
+
+def christmas_due(now, made, special="auto", lang="en"):
+    """True when this run makes the Christmas episode: --special christmas forces it, none disables it,
+    auto = English quiz, Dec 1-24 UTC and no Christmas episode for this year in state/made_quiz_native.json yet."""
+    if special in ("christmas", "none"): return special == "christmas"
+    if lang != "en" or now.month != 12 or not 1 <= now.day <= 24: return False
+    tag = f"christmas-{now.year}"
+    return not any(m.get("special") == tag or (m.get("arms") or {}).get("special") == tag for m in made)
+
+
+def christmas_rounds(rng, n_rounds=None, per_round=None, bank=None):
+    """[(round name, [question])] from the bank, easy -> hard, options shuffled. n_rounds keeps the bank order and
+    drops XMAS_DROP first; per_round takes evenly spaced questions (keeps the easy -> hard spread)."""
+    bank = bank or json.loads(XMAS_BANK.read_text(encoding="utf-8"))
+    names = [r["name"] for r in bank]
+    if n_rounds is not None and n_rounds < len(names):
+        drop = [d for d in XMAS_DROP if d in names] + [nm for nm in reversed(names[1:-1]) if nm not in XMAS_DROP]
+        names = [nm for nm in names if nm not in drop[: len(names) - max(1, n_rounds)]]
+    out = []
+    for r in bank:
+        if r["name"] not in names: continue
+        qq = r["questions"]
+        if per_round is not None and per_round < len(qq):
+            k = max(1, per_round)
+            qq = [qq[round(i * (len(qq) - 1) / max(1, k - 1))] for i in range(k)] if k > 1 else qq[:1]
+        qs = []
+        for q in qq:
+            opts = list(q["options"]); rng.shuffle(opts)
+            qs.append({"q": q["q"], "answer": q["answer"], "options": opts, "difficulty": q["difficulty"]})
+        out.append((r["name"], qs))
+    return out
+
+
+def snow(img, rng, n=170):
+    """Static snow sparkle over a background (drawn once per scene, so it costs nothing per frame)."""
+    w, h = img.size
+    layer = Image.new("L", (w, h), 0); d = ImageDraw.Draw(layer)
+    for _ in range(n):
+        x, y, r = int(rng.integers(0, w)), int(rng.integers(0, h)), float(rng.choice([1.5, 2, 2.5, 3, 4, 5]))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=int(rng.integers(90, 200)))
+    soft = layer.filter(ImageFilter.GaussianBlur(1.2))
+    return Image.composite(Image.new("RGB", (w, h), (255, 255, 255)), img, soft)
+
+
+def garland(img):
+    """Green pine garland with red / gold / white lights along the top edge (above the question pills)."""
+    d = ImageDraw.Draw(img); w = img.size[0]
+    for x in range(-20, w + 40, 34):
+        d.ellipse((x - 26, -30, x + 26, 22), fill=(16, 96, 50))
+    for x in range(0, w + 40, 34):
+        d.ellipse((x - 18, -24, x + 18, 12), fill=(28, 128, 66))
+    for k, x in enumerate(range(40, w, 96)):
+        col = [(235, 45, 55), (245, 195, 60), (255, 255, 255)][k % 3]
+        d.ellipse((x - 9, 14, x + 9, 32), fill=col)
+    return img
+
+
+def _star(d, cx, cy, r, fill):
+    import math
+    pts = [(cx + (r if k % 2 == 0 else r * 0.42) * math.cos(math.pi / 2 + k * math.pi / 5),
+            cy - (r if k % 2 == 0 else r * 0.42) * math.sin(math.pi / 2 + k * math.pi / 5)) for k in range(10)]
+    d.polygon(pts, fill=fill)
+
+
+def christmas_thumbnail(path, n, seed):
+    """1280x720: big "100 CHRISTMAS TRIVIA" in red / green / gold with a tree and snow."""
+    w, h = 1280, 720
+    rng = np.random.default_rng(seed)
+    im = snow(gradient(XMAS_THEME[0], XMAS_THEME[1], rng, w, h), rng, 120); d = ImageDraw.Draw(im)
+    gold, dark = XMAS_THEME[3], XMAS_THEME[4]
+    d.text((60, 40), str(n), font=font("Black", 250), fill=gold, stroke_width=10, stroke_fill=(0, 0, 0))
+    d.text((60, 330), "CHRISTMAS", font=font("Black", 128), fill=(255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0))
+    f = font("Black", 104); tw = d.textlength("TRIVIA", font=f)
+    d.rounded_rectangle((55, 500, 55 + tw + 50, 500 + 132), 30, fill=gold)
+    d.text((80, 566), "TRIVIA", font=f, fill=dark, anchor="lm")
+    cx, base = 1065, 650  # tree: three green tiers, trunk, gold star, baubles
+    d.rectangle((cx - 28, base - 40, cx + 28, base + 30), fill=(110, 60, 30))
+    for k, (half, top, bot) in enumerate([(200, 330, 610), (165, 210, 450), (125, 110, 320)]):
+        d.polygon([(cx, top), (cx - half, bot), (cx + half, bot)], fill=(22, 120, 60), outline=(10, 70, 35), width=4)
+    _star(d, cx, 105, 62, gold)
+    for bx, by, col in [(1005, 300, (230, 40, 50)), (1120, 270, gold), (1040, 420, gold), (1135, 400, (230, 40, 50)),
+                        (975, 545, (230, 40, 50)), (1080, 520, (255, 255, 255)), (1170, 560, gold)]:
+        d.ellipse((bx - 17, by - 17, bx + 17, by + 17), fill=col, outline=(0, 0, 0), width=2)
+    im.save(path, quality=92)
+
+
+def make_christmas(a, seed, rng, ep, made, made_p, out, now):
+    """The seasonal episode: 10 rounds x 10 from data/christmas_trivia.json, fixed title, Christmas theme.
+    Kept <= XMAS_LIMIT (whole rounds trimmed) unless the channel's stored longUploadsStatus is "allowed"."""
+    from make_video import tts_factory
+    year, tag = now.year, f"christmas-{now.year}"
+    rounds = christmas_rounds(rng, a.rounds, a.per_round)
+    hook, voice = rng.choice(XMAS["hooks"]), rng.choice(VOICES)
+    max_sec = a.max_sec
+    if max_sec is None:
+        try:
+            import long_uploads
+            st = long_uploads.status("quiz")
+        except Exception as e:
+            print("long upload status skipped:", str(e)[:200]); st = None
+        max_sec = 10 ** 6 if st == "allowed" else XMAS_LIMIT  # unknown counts as blocked: the 20.5 min episode was rejected
+        print(f"christmas: longUploadsStatus={st} -> max {max_sec if max_sec < 10 ** 6 else 'none'} s")
+    stamp = now.strftime("%Y%m%d-%H%M")
+    mp4, jpg = out / f"longquiz-xmas-{stamp}.mp4", out / f"longquiz-xmas-{stamp}.jpg"
+    raw, memo = tts_factory(1.1), {}
+    def tts(text, v):
+        if (text, v) not in memo: memo[(text, v)] = raw(text, v)
+        return memo[(text, v)]
+    for _ in range(60):
+        est, _c = build(rounds, hook, voice, mp4, tts, seed, XMAS_THEME, timing_only=True, es=XMAS)
+        print(f"christmas plan: {len(rounds)} rounds, {sum(len(q) for _, q in rounds)} questions = {est:.0f} s")
+        if est <= max_sec: break
+        if len(rounds) > 4:  # whole rounds first (a round of 10 reads better than 10 rounds of 6)
+            nm = next((d for d in XMAS_DROP if d in [r[0] for r in rounds]), rounds[-2][0])
+            rounds = [r for r in rounds if r[0] != nm]
+        else:
+            big = max(rounds, key=lambda r: len(r[1])); big[1].pop(len(big[1]) // 2)
+    n = sum(len(q) for _, q in rounds); names = [r[0] for r in rounds]
+    dur, chapters = build(rounds, hook, voice, mp4, tts, seed, XMAS_THEME, es=XMAS)
+    christmas_thumbnail(jpg, n, seed)
+    tn = titles.clean_count(n)
+    title = f"{tn} Christmas Trivia Questions | Family Christmas Quiz {year}"[:100]
+    desc = (f"Christmas trivia quiz: {n} Christmas questions and answers for family game night! {len(rounds)} rounds "
+            f"from easy to hard: {', '.join(names)}. Each question gets {int(CD)} seconds, then the answer. "
+            "Put it on the TV, grab a pen, keep score and comment your total!\n\nChapters:\n"
+            + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
+            + "\n\nMerry Christmas! New quiz every week. Subscribe so you don't miss it.\n\n"
+            "#christmastrivia #christmasquiz #familygamenight #trivia #quiz")
+    arms = {"special": tag, "lq_len": "christmas", "format": "longform_native", "theme": "christmas",
+            "voice": voice, "thumb_style": "christmas"}  # own lq_len / thumb_style values: never mixed into std/long
+    meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title,
+            "alt_title": f"Christmas Quiz {year}: {tn} Christmas Trivia Questions and Answers"[:100],
+            "description": desc, "category": "Trivia", "seed": seed, "arms": arms, "duration": round(dur, 1), "rounds": names,
+            "special": tag,
+            "tags": ["christmas trivia", "christmas quiz", f"christmas trivia {year}", f"christmas quiz {year}",
+                     "christmas trivia questions and answers", "family christmas quiz", "family game night",
+                     "christmas games", "christmas movie trivia", "christmas quiz with answers", "trivia quiz", "quiz"],
+            "tiktok_caption": f"{title} #christmas #quiz #trivia #fyp"}
+    (out / f"longquiz-xmas-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    made.append({"ep": ep, "title": title, "arms": arms, "special": tag, "created": now.isoformat()})
+    made_p.write_text(json.dumps(made, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title, "special": tag}, ensure_ascii=False))
+    return meta
+
+
 def make_worksheet(a, seed, rng, ep, made, made_p, out):
     """lq_len arm "worksheet": 10 themed paper worksheets x 10 questions (src/worksheet_long.py), ~12-14 min."""
     import worksheet_long as WL
@@ -312,6 +482,8 @@ def main():
     ap.add_argument("--lang", "--channel", dest="lang", default="en", choices=["en", "es", "quiz_es"],
                     help="en (default) or es / quiz_es: Spanish quiz from data/questions_es.json")
     ap.add_argument("--min-sec", type=float, default=None); ap.add_argument("--max-sec", type=float, default=None)
+    ap.add_argument("--special", default="auto", choices=["auto", "christmas", "none"],
+                    help="auto = Christmas episode once per year on Dec 1-24 (UTC); christmas = force it; none = never")
     a = ap.parse_args()
     import learn
     from make_video import tts_factory
@@ -321,6 +493,23 @@ def main():
     made_p = learn.sp("made", "quiz_native_es" if es else "quiz_native")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
+    now = dt.datetime.now(dt.timezone.utc)
+    if christmas_due(now, made, a.special, lang):
+        import os
+        test = os.environ.get("TEST") == "true"
+        print(f"special: christmas-{now.year} (--special {a.special}, {now:%Y-%m-%d} UTC)")
+        try:
+            (ROOT / a.out).mkdir(exist_ok=True)
+            make_christmas(a, seed, rng, ep, made, made_p, ROOT / a.out, now)
+            if not test: return
+            print("TEST: also smoke the normal episode")
+            import time; time.sleep(61)  # new minute = new file stamp
+        except Exception as e:  # fail soft: never lose the week's upload (smoke tests fail loudly)
+            import traceback; traceback.print_exc()
+            if test: raise
+            print("christmas -> normal episode:", str(e)[:300])
+            for f in (ROOT / a.out).glob("longquiz-xmas-*"): f.unlink()
+        ep = len(made) + 1
     custom = any(v is not None for v in (a.rounds, a.per_round, a.min_sec, a.max_sec))
     length = a.length if a.length != "auto" else (
         "worksheet" if lang == "en" and not custom and ep % 3 == 0 else "long" if lang == "en" and not custom and ep % 2 == 0 else "std")

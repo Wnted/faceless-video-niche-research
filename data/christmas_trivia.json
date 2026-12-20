@@ -1,0 +1,1252 @@
+[
+ {
+  "name": "Christmas Movies",
+  "questions": [
+   {
+    "q": "In Home Alone, what is the name of the boy left at home?",
+    "answer": "Kevin",
+    "options": [
+     "Kevin",
+     "Buzz",
+     "Fuller",
+     "Marv"
+    ],
+    "difficulty": "easy",
+    "source": "Home Alone (1990), main character Kevin McCallister; IMDb"
+   },
+   {
+    "q": "What is the name of Will Ferrell's character in Elf?",
+    "answer": "Buddy",
+    "options": [
+     "Jingle",
+     "Buddy",
+     "Max",
+     "Walter"
+    ],
+    "difficulty": "easy",
+    "source": "Elf (2003), IMDb cast list"
+   },
+   {
+    "q": "Which film stars Jack Skellington, the Pumpkin King?",
+    "answer": "The Nightmare Before Christmas",
+    "options": [
+     "Coraline",
+     "Corpse Bride",
+     "The Nightmare Before Christmas",
+     "Frankenweenie"
+    ],
+    "difficulty": "easy",
+    "source": "The Nightmare Before Christmas (1993), IMDb"
+   },
+   {
+    "q": "Who plays Scott Calvin in The Santa Clause (1994)?",
+    "answer": "Tim Allen",
+    "options": [
+     "Steve Martin",
+     "Tim Allen",
+     "Robin Williams",
+     "Chevy Chase"
+    ],
+    "difficulty": "medium",
+    "source": "The Santa Clause (1994), IMDb cast list"
+   },
+   {
+    "q": "Who voices the conductor in The Polar Express (2004)?",
+    "answer": "Tom Hanks",
+    "options": [
+     "Tom Hanks",
+     "Morgan Freeman",
+     "Jim Carrey",
+     "Danny DeVito"
+    ],
+    "difficulty": "medium",
+    "source": "The Polar Express (2004), IMDb cast list"
+   },
+   {
+    "q": "Who plays Scrooge in The Muppet Christmas Carol (1992)?",
+    "answer": "Michael Caine",
+    "options": [
+     "Patrick Stewart",
+     "Michael Caine",
+     "Jim Carrey",
+     "Bill Murray"
+    ],
+    "difficulty": "medium",
+    "source": "The Muppet Christmas Carol (1992), IMDb cast list"
+   },
+   {
+    "q": "In It's a Wonderful Life, what is the name of the angel trying to earn his wings?",
+    "answer": "Clarence",
+    "options": [
+     "Gabriel",
+     "Clarence",
+     "Harold",
+     "Michael"
+    ],
+    "difficulty": "medium",
+    "source": "It's a Wonderful Life (1946), Clarence Odbody, angel second class; Wikipedia 'Clarence Odbody'"
+   },
+   {
+    "q": "In Miracle on 34th Street (1947), Kris works at which store?",
+    "answer": "Macy's",
+    "options": [
+     "Gimbels",
+     "Macy's",
+     "Bloomingdale's",
+     "Saks"
+    ],
+    "difficulty": "hard",
+    "source": "Miracle on 34th Street (1947) plot, Wikipedia / IMDb"
+   },
+   {
+    "q": "What town does George Bailey live in, in It's a Wonderful Life?",
+    "answer": "Bedford Falls",
+    "options": [
+     "Bedford Falls",
+     "Grover's Corners",
+     "Seneca Falls",
+     "Hill Valley"
+    ],
+    "difficulty": "hard",
+    "source": "It's a Wonderful Life (1946) plot, Wikipedia / IMDb"
+   },
+   {
+    "q": "In which 1942 film does Bing Crosby sing White Christmas?",
+    "answer": "Holiday Inn",
+    "options": [
+     "White Christmas",
+     "Holiday Inn",
+     "Going My Way",
+     "Christmas Eve"
+    ],
+    "difficulty": "hard",
+    "source": "Holiday Inn (released Aug 1942); White Christmas (1954) came later. Song premiered on Crosby's radio show 25 Dec 1941. Wikipedia 'White Christmas (song)'"
+   }
+  ]
+ },
+ {
+  "name": "Songs & Carols",
+  "questions": [
+   {
+    "q": "In Deck the Halls, the halls are decked with boughs of what?",
+    "answer": "Holly",
+    "options": [
+     "Pine",
+     "Holly",
+     "Ivy",
+     "Mistletoe"
+    ],
+    "difficulty": "easy",
+    "source": "Deck the Halls lyrics: 'Deck the halls with boughs of holly'"
+   },
+   {
+    "q": "Who sang the 1994 hit All I Want for Christmas Is You?",
+    "answer": "Mariah Carey",
+    "options": [
+     "Whitney Houston",
+     "Celine Dion",
+     "Mariah Carey",
+     "Madonna"
+    ],
+    "difficulty": "easy",
+    "source": "Mariah Carey, Merry Christmas album (1994); Wikipedia"
+   },
+   {
+    "q": "In the song Frosty the Snowman, what kind of nose does Frosty have?",
+    "answer": "A button nose",
+    "options": [
+     "A carrot nose",
+     "A button nose",
+     "A coal nose",
+     "A pebble nose"
+    ],
+    "difficulty": "easy",
+    "source": "Frosty the Snowman (Rollins/Nelson, 1950): 'a corncob pipe and a button nose'; the coal is his eyes; Wikipedia"
+   },
+   {
+    "q": "Which pop duo released Last Christmas in 1984?",
+    "answer": "Wham!",
+    "options": [
+     "Wham!",
+     "Tears for Fears",
+     "Pet Shop Boys",
+     "Eurythmics"
+    ],
+    "difficulty": "medium",
+    "source": "Wham!, Last Christmas (1984); Official Charts / Wikipedia"
+   },
+   {
+    "q": "In The Twelve Days of Christmas, what is given on day five?",
+    "answer": "Five gold rings",
+    "options": [
+     "Five gold rings",
+     "Five geese a-laying",
+     "Five swans",
+     "Five maids a-milking"
+    ],
+    "difficulty": "medium",
+    "source": "Twelve Days of Christmas: day 5 gold (golden) rings, day 6 geese a-laying, day 7 swans, day 8 maids; Wikipedia"
+   },
+   {
+    "q": "Who wrote and sang Feliz Navidad (1970)?",
+    "answer": "José Feliciano",
+    "options": [
+     "Ricky Martin",
+     "José Feliciano",
+     "Julio Iglesias",
+     "Carlos Santana"
+    ],
+    "difficulty": "medium",
+    "source": "Written and first recorded by José Feliciano, RCA single 9 November 1970; Wikipedia / NPR"
+   },
+   {
+    "q": "Do They Know It's Christmas? (1984) was by which charity supergroup?",
+    "answer": "Band Aid",
+    "options": [
+     "Live Aid",
+     "Band Aid",
+     "USA for Africa",
+     "The Traveling Wilburys"
+    ],
+    "difficulty": "medium",
+    "source": "Band Aid, Do They Know It's Christmas? (1984); Live Aid was the 1985 concert; Wikipedia"
+   },
+   {
+    "q": "Silent Night was first written in which language?",
+    "answer": "German",
+    "options": [
+     "Latin",
+     "French",
+     "German",
+     "Italian"
+    ],
+    "difficulty": "hard",
+    "source": "Stille Nacht, Joseph Mohr and Franz Xaver Gruber, Austria 1818; Wikipedia"
+   },
+   {
+    "q": "Which band sang Fairytale of New York with Kirsty MacColl?",
+    "answer": "The Pogues",
+    "options": [
+     "The Pogues",
+     "The Clash",
+     "U2",
+     "The Cranberries"
+    ],
+    "difficulty": "hard",
+    "source": "The Pogues feat. Kirsty MacColl (1987); Official Charts / Wikipedia"
+   },
+   {
+    "q": "In the carol, Good King Wenceslas looked out on the Feast of which saint?",
+    "answer": "Stephen",
+    "options": [
+     "Nicholas",
+     "Stephen",
+     "Andrew",
+     "George"
+    ],
+    "difficulty": "hard",
+    "source": "Good King Wenceslas lyrics (J. M. Neale, 1853): 'on the Feast of Stephen' (26 December)"
+   }
+  ]
+ },
+ {
+  "name": "Traditions Around the World",
+  "questions": [
+   {
+    "q": "In Australia, Christmas falls in which season?",
+    "answer": "Summer",
+    "options": [
+     "Winter",
+     "Summer",
+     "Spring",
+     "Autumn"
+    ],
+    "difficulty": "easy",
+    "source": "Southern Hemisphere seasons; Australian Government / Tourism Australia"
+   },
+   {
+    "q": "In the UK, what is the day after Christmas Day called?",
+    "answer": "Boxing Day",
+    "options": [
+     "Boxing Day",
+     "Twelfth Night",
+     "Bank Day",
+     "Gift Day"
+    ],
+    "difficulty": "easy",
+    "source": "UK public holidays list, gov.uk/bank-holidays"
+   },
+   {
+    "q": "Which country sends London a Trafalgar Square tree every year?",
+    "answer": "Norway",
+    "options": [
+     "Sweden",
+     "Canada",
+     "Norway",
+     "Finland"
+    ],
+    "difficulty": "easy",
+    "source": "Westminster City Council / Visit London; gift from Oslo since 1947"
+   },
+   {
+    "q": "In Ukraine, what creature's web inspires a classic tree decoration?",
+    "answer": "Spider",
+    "options": [
+     "Spider",
+     "Silkworm",
+     "Bee",
+     "Butterfly"
+    ],
+    "difficulty": "medium",
+    "source": "Ukrainian spider-web ornament tradition (pavuchky); Britannica / Ukrainian cultural sites"
+   },
+   {
+    "q": "Which Mexican tradition re-enacts Mary and Joseph seeking shelter?",
+    "answer": "Las Posadas",
+    "options": [
+     "Día de Muertos",
+     "Las Posadas",
+     "Cinco de Mayo",
+     "La Quinceañera"
+    ],
+    "difficulty": "medium",
+    "source": "Britannica, 'Las Posadas'"
+   },
+   {
+    "q": "On what date is St Lucia's Day celebrated in Sweden?",
+    "answer": "13 December",
+    "options": [
+     "1 December",
+     "13 December",
+     "24 December",
+     "6 January"
+    ],
+    "difficulty": "medium",
+    "source": "sweden.se, 'Lucia'"
+   },
+   {
+    "q": "What are the star-shaped Christmas lanterns of the Philippines called?",
+    "answer": "Parol",
+    "options": [
+     "Parol",
+     "Piñata",
+     "Diya",
+     "Kandil"
+    ],
+    "difficulty": "medium",
+    "source": "Britannica / Philippine Department of Tourism; San Fernando Giant Lantern Festival"
+   },
+   {
+    "q": "Iceland's tradition of giving books on Christmas Eve is called what?",
+    "answer": "Jólabókaflóð",
+    "options": [
+     "Hygge",
+     "Jólabókaflóð",
+     "Fika",
+     "Julebord"
+    ],
+    "difficulty": "hard",
+    "source": "Visit Iceland, 'Book flood'; Wikipedia, 'Icelandic Christmas book flood'"
+   },
+   {
+    "q": "Which Catalan log is 'fed' then tapped with sticks to give treats?",
+    "answer": "Caga Tió",
+    "options": [
+     "Olentzero",
+     "Caga Tió",
+     "Tomte",
+     "Befana"
+    ],
+    "difficulty": "hard",
+    "source": "Catalan Tió de Nadal tradition; Catalan government culture pages / Britannica"
+   },
+   {
+    "q": "Which Finnish city declares 'Christmas Peace' every 24 December?",
+    "answer": "Turku",
+    "options": [
+     "Helsinki",
+     "Tampere",
+     "Turku",
+     "Oulu"
+    ],
+    "difficulty": "hard",
+    "source": "City of Turku, turku.fi/en/christmas-city; University of Turku, 'Declaration of Christmas Peace'"
+   }
+  ]
+ },
+ {
+  "name": "Christmas History",
+  "questions": [
+   {
+    "q": "The famous 1914 'Christmas Truce' happened during which war?",
+    "answer": "World War I",
+    "options": [
+     "World War I",
+     "World War II",
+     "Crimean War",
+     "Boer War"
+    ],
+    "difficulty": "easy",
+    "source": "Imperial War Museums, 'The Christmas Truce'"
+   },
+   {
+    "q": "Which royal helped make Christmas trees popular in Victorian Britain?",
+    "answer": "Prince Albert",
+    "options": [
+     "Prince Albert",
+     "Henry VIII",
+     "Edward VII",
+     "Prince Philip"
+    ],
+    "difficulty": "medium",
+    "source": "Royal Collection Trust; 1848 Illustrated London News engraving"
+   },
+   {
+    "q": "Which space mission broadcast from Moon orbit on Christmas Eve 1968?",
+    "answer": "Apollo 8",
+    "options": [
+     "Apollo 11",
+     "Apollo 8",
+     "Gemini 7",
+     "Apollo 13"
+    ],
+    "difficulty": "medium",
+    "source": "NASA, 'Apollo 8: Christmas at the Moon'"
+   },
+   {
+    "q": "Which king gave the first royal Christmas broadcast in 1932?",
+    "answer": "George V",
+    "options": [
+     "George V",
+     "George VI",
+     "Edward VII",
+     "Edward VIII"
+    ],
+    "difficulty": "medium",
+    "source": "royal.uk, history of the Christmas Broadcast"
+   },
+   {
+    "q": "Which US president lit the first National Christmas Tree in 1923?",
+    "answer": "Calvin Coolidge",
+    "options": [
+     "Woodrow Wilson",
+     "Calvin Coolidge",
+     "Herbert Hoover",
+     "Franklin Roosevelt"
+    ],
+    "difficulty": "medium",
+    "source": "National Park Service, National Christmas Tree history"
+   },
+   {
+    "q": "Who commissioned the first commercial Christmas card in 1843?",
+    "answer": "Henry Cole",
+    "options": [
+     "Charles Dickens",
+     "Henry Cole",
+     "Rowland Hill",
+     "Robert Peel"
+    ],
+    "difficulty": "hard",
+    "source": "Victoria and Albert Museum, 'The first Christmas card'"
+   },
+   {
+    "q": "Which London sweet-maker is traditionally credited with inventing the Christmas cracker?",
+    "answer": "Tom Smith",
+    "options": [
+     "Tom Smith",
+     "John Cadbury",
+     "Joseph Fry",
+     "Henry Tate"
+    ],
+    "difficulty": "hard",
+    "source": "V&A 'The Christmas cracker'; Historic England; National Archives (Tom Smith, Clerkenwell, c.1847)"
+   },
+   {
+    "q": "In 1882, an Edison partner lit the first electric Christmas tree. Who?",
+    "answer": "Edward H. Johnson",
+    "options": [
+     "Nikola Tesla",
+     "Edward H. Johnson",
+     "George Westinghouse",
+     "Alexander G. Bell"
+    ],
+    "difficulty": "hard",
+    "source": "Library of Congress blog; Guinness World Records (22 Dec 1882, 80 bulbs, New York)"
+   },
+   {
+    "q": "Which American colony banned Christmas celebrations from 1659 to 1681?",
+    "answer": "Massachusetts Bay",
+    "options": [
+     "Virginia",
+     "Massachusetts Bay",
+     "New York",
+     "Pennsylvania"
+    ],
+    "difficulty": "hard",
+    "source": "History.com; Mass Moments (5-shilling fine, repealed 1681)"
+   },
+   {
+    "q": "In which year did a US federal law first make Christmas a holiday?",
+    "answer": "1870",
+    "options": [
+     "1776",
+     "1836",
+     "1870",
+     "1901"
+    ],
+    "difficulty": "hard",
+    "source": "CRS 'Federal Holidays: Evolution and Application'; act signed by President Grant, 28 June 1870"
+   }
+  ]
+ },
+ {
+  "name": "Food & Treats",
+  "questions": [
+   {
+    "q": "What two colors are on a classic candy cane?",
+    "answer": "Red and white",
+    "options": [
+     "Red and white",
+     "Green and gold",
+     "Blue and silver",
+     "Pink and purple"
+    ],
+    "difficulty": "easy",
+    "source": "Britannica / any candy cane history article"
+   },
+   {
+    "q": "Gingerbread men get their flavor mainly from which spice?",
+    "answer": "Ginger",
+    "options": [
+     "Ginger",
+     "Cumin",
+     "Paprika",
+     "Saffron"
+    ],
+    "difficulty": "easy",
+    "source": "Britannica: gingerbread"
+   },
+   {
+    "q": "Eggnog is made with milk, sugar and which other ingredient?",
+    "answer": "Eggs",
+    "options": [
+     "Eggs",
+     "Oranges",
+     "Peanuts",
+     "Rice"
+    ],
+    "difficulty": "easy",
+    "source": "Britannica: eggnog"
+   },
+   {
+    "q": "Today's sweet mince pies are filled mostly with what?",
+    "answer": "Dried fruit and spices",
+    "options": [
+     "Dried fruit and spices",
+     "Chocolate",
+     "Custard",
+     "Cheese"
+    ],
+    "difficulty": "medium",
+    "source": "Britannica / BBC Good Food: mincemeat"
+   },
+   {
+    "q": "Marzipan is made mainly from sugar and which ground nut?",
+    "answer": "Almonds",
+    "options": [
+     "Almonds",
+     "Peanuts",
+     "Walnuts",
+     "Cashews"
+    ],
+    "difficulty": "medium",
+    "source": "Britannica: marzipan"
+   },
+   {
+    "q": "What is traditionally warmed, poured over a Christmas pudding and set alight?",
+    "answer": "Brandy",
+    "options": [
+     "Brandy",
+     "Vinegar",
+     "Lemonade",
+     "Olive oil"
+    ],
+    "difficulty": "medium",
+    "source": "delicious. magazine / Tesco Real Food flaming guides; brandy is the classic choice (rum/whisky also used, but not among options)"
+   },
+   {
+    "q": "Stollen, a sugar-dusted fruit bread, comes from which country?",
+    "answer": "Germany",
+    "options": [
+     "Germany",
+     "Spain",
+     "Greece",
+     "Brazil"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia / EU PGI 'Dresdner Christstollen' (Dresden, Germany)"
+   },
+   {
+    "q": "Panettone, a tall sweet Christmas bread, comes from which country?",
+    "answer": "Italy",
+    "options": [
+     "Italy",
+     "Norway",
+     "Mexico",
+     "Japan"
+    ],
+    "difficulty": "medium",
+    "source": "Smithsonian Magazine / Wikipedia: panettone (Milan, Italy)"
+   },
+   {
+    "q": "What is the French name for a Christmas Yule log cake?",
+    "answer": "Bûche de Noël",
+    "options": [
+     "Bûche de Noël",
+     "Crème brûlée",
+     "Croque monsieur",
+     "Pain au chocolat"
+    ],
+    "difficulty": "hard",
+    "source": "Britannica / Larousse: bûche de Noël"
+   },
+   {
+    "q": "In which country is KFC a popular Christmas dinner?",
+    "answer": "Japan",
+    "options": [
+     "Japan",
+     "Canada",
+     "Ireland",
+     "Australia"
+    ],
+    "difficulty": "hard",
+    "source": "Smithsonian Magazine; KFC Global 'Kentucky for Christmas' campaign began 1974"
+   }
+  ]
+ },
+ {
+  "name": "Santa, Elves & Reindeer",
+  "questions": [
+   {
+    "q": "What color is Santa's suit usually shown as?",
+    "answer": "Red",
+    "options": [
+     "Red",
+     "Purple",
+     "Orange",
+     "Yellow"
+    ],
+    "difficulty": "easy",
+    "source": "Britannica: Santa Claus"
+   },
+   {
+    "q": "Where is Santa said to live?",
+    "answer": "The North Pole",
+    "options": [
+     "The North Pole",
+     "The Moon",
+     "The Sahara",
+     "Hawaii"
+    ],
+    "difficulty": "easy",
+    "source": "Britannica: Santa Claus"
+   },
+   {
+    "q": "Which reindeer has a shiny red nose?",
+    "answer": "Rudolph",
+    "options": [
+     "Rudolph",
+     "Comet",
+     "Dasher",
+     "Cupid"
+    ],
+    "difficulty": "easy",
+    "source": "Britannica / Smithsonian: Rudolph the Red-Nosed Reindeer"
+   },
+   {
+    "q": "What is Santa's wife usually called?",
+    "answer": "Mrs. Claus",
+    "options": [
+     "Mrs. Claus",
+     "Mrs. Frost",
+     "Mrs. Snow",
+     "Mrs. Holly"
+    ],
+    "difficulty": "easy",
+    "source": "Britannica: Santa Claus; Mrs. Claus in popular culture"
+   },
+   {
+    "q": "What is Santa often called in the UK?",
+    "answer": "Father Christmas",
+    "options": [
+     "Father Christmas",
+     "Uncle Winter",
+     "Grandpa Frost",
+     "Mister Snow"
+    ],
+    "difficulty": "medium",
+    "source": "Britannica: Father Christmas"
+   },
+   {
+    "q": "By legend, what do naughty kids get in their stocking?",
+    "answer": "Coal",
+    "options": [
+     "Coal",
+     "Sand",
+     "Socks",
+     "Glitter"
+    ],
+    "difficulty": "medium",
+    "source": "Britannica / Smithsonian: coal in the stocking tradition"
+   },
+   {
+    "q": "Which of these is one of Santa's reindeer?",
+    "answer": "Vixen",
+    "options": [
+     "Vixen",
+     "Sparkle",
+     "Snowball",
+     "Twinkle"
+    ],
+    "difficulty": "medium",
+    "source": "'A Visit from St. Nicholas' (1823), poets.org: Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donder, Blitzen"
+   },
+   {
+    "q": "How many reindeer pull Santa's sleigh in the poem 'Twas the Night Before Christmas' ('A Visit from St. Nicholas')?",
+    "answer": "Eight",
+    "options": [
+     "Eight",
+     "Four",
+     "Six",
+     "Twelve"
+    ],
+    "difficulty": "medium",
+    "source": "'A Visit from St. Nicholas' (1823) text, poets.org ('eight tiny reindeer')"
+   },
+   {
+    "q": "In real reindeer, which ones grow antlers?",
+    "answer": "Both males and females",
+    "options": [
+     "Both males and females",
+     "Only males",
+     "Only females",
+     "Neither"
+    ],
+    "difficulty": "hard",
+    "source": "PBS Nature reindeer fact sheet; Smithsonian National Zoo; FDA reindeer facts"
+   },
+   {
+    "q": "Rudolph first appeared in a 1939 booklet for which US store?",
+    "answer": "Montgomery Ward",
+    "options": [
+     "Montgomery Ward",
+     "Macy's",
+     "Walmart",
+     "Target"
+    ],
+    "difficulty": "hard",
+    "source": "Smithsonian: 1939 Montgomery Ward booklet by copywriter Robert L. May"
+   }
+  ]
+ },
+ {
+  "name": "Christmas Science & Numbers",
+  "questions": [
+   {
+    "q": "How many points (arms) does a typical snowflake have?",
+    "answer": "6",
+    "options": [
+     "4",
+     "6",
+     "8",
+     "12"
+    ],
+    "difficulty": "easy",
+    "source": "Ice crystals are hexagonal, so snowflakes have six-fold symmetry: Kenneth Libbrecht, Caltech (snowcrystals.com); NOAA"
+   },
+   {
+    "q": "Which gas do fir trees soak up to make food from sunlight?",
+    "answer": "Carbon dioxide",
+    "options": [
+     "Oxygen",
+     "Helium",
+     "Carbon dioxide",
+     "Nitrogen"
+    ],
+    "difficulty": "easy",
+    "source": "Photosynthesis takes in CO2 and gives off oxygen: Britannica 'photosynthesis'"
+   },
+   {
+    "q": "Mistletoe is a plant that grows on what?",
+    "answer": "Other trees",
+    "options": [
+     "Other trees",
+     "The ocean floor",
+     "Desert sand",
+     "Glaciers"
+    ],
+    "difficulty": "easy",
+    "source": "Mistletoe is a hemiparasite living on the branches of host trees: Britannica 'mistletoe'"
+   },
+   {
+    "q": "In the Northern Hemisphere, the shortest day falls around which date?",
+    "answer": "December 21",
+    "options": [
+     "November 21",
+     "December 21",
+     "December 25",
+     "January 1"
+    ],
+    "difficulty": "medium",
+    "source": "Winter solstice falls on December 21 or 22: NOAA / Royal Museums Greenwich"
+   },
+   {
+    "q": "The poinsettia plant is native to which country?",
+    "answer": "Mexico",
+    "options": [
+     "Brazil",
+     "India",
+     "Mexico",
+     "Egypt"
+    ],
+    "difficulty": "medium",
+    "source": "Euphorbia pulcherrima native range Mexico to Guatemala (none of the distractors): Kew Plants of the World Online; National Geographic"
+   },
+   {
+    "q": "Pine, fir and spruce trees belong to which plant group?",
+    "answer": "Conifers",
+    "options": [
+     "Ferns",
+     "Conifers",
+     "Mosses",
+     "Cacti"
+    ],
+    "difficulty": "medium",
+    "source": "Pinaceae are conifers: Britannica 'conifer'"
+   },
+   {
+    "q": "Australia's Christmas Island is famous for a yearly migration of millions of what?",
+    "answer": "Red crabs",
+    "options": [
+     "Penguins",
+     "Sea turtles",
+     "Red crabs",
+     "Frogs"
+    ],
+    "difficulty": "medium",
+    "source": "Annual red crab migration, over 100 million crabs (Nov 2026): Parks Australia / christmasislandnationalpark.gov.au"
+   },
+   {
+    "q": "What causes the Northern Lights seen in Lapland?",
+    "answer": "Particles from the Sun",
+    "options": [
+     "Particles from the Sun",
+     "Moonlight on ice",
+     "Volcanic gas",
+     "City lights"
+    ],
+    "difficulty": "medium",
+    "source": "Aurora borealis: charged solar-wind particles hitting the upper atmosphere; NOAA Space Weather Prediction Center. Replaces a duplicate of the History round's Apollo 8 question."
+   },
+   {
+    "q": "Which scientist was born on Christmas Day 1642 (old calendar)?",
+    "answer": "Isaac Newton",
+    "options": [
+     "Galileo Galilei",
+     "Isaac Newton",
+     "Charles Darwin",
+     "Albert Einstein"
+    ],
+    "difficulty": "hard",
+    "source": "Newton born 25 Dec 1642 (Julian calendar): Britannica 'Isaac Newton'"
+   },
+   {
+    "q": "Kepler linked the Star of Bethlehem to a 7 BC conjunction of Saturn and which planet?",
+    "answer": "Jupiter",
+    "options": [
+     "Mars",
+     "Venus",
+     "Jupiter",
+     "Mercury"
+    ],
+    "difficulty": "hard",
+    "source": "Johannes Kepler (1614) proposed the 7 BC Jupiter-Saturn triple conjunction; Britannica 'Star of Bethlehem'. Replaces a near-duplicate of the History round's 1882 electric tree question."
+   }
+  ]
+ },
+ {
+  "name": "Toys & Gifts",
+  "questions": [
+   {
+    "q": "Which US president is the teddy bear named after?",
+    "answer": "Theodore Roosevelt",
+    "options": [
+     "Abraham Lincoln",
+     "George Washington",
+     "Theodore Roosevelt",
+     "John F. Kennedy"
+    ],
+    "difficulty": "easy",
+    "source": "Named for Theodore 'Teddy' Roosevelt, 1902: Library of Congress; National Park Service"
+   },
+   {
+    "q": "How many colors are on a classic Rubik's Cube?",
+    "answer": "6",
+    "options": [
+     "4",
+     "5",
+     "6",
+     "8"
+    ],
+    "difficulty": "easy",
+    "source": "Six faces, six colors: rubiks.com; Britannica 'Rubik's Cube'"
+   },
+   {
+    "q": "The Etch A Sketch toy has how many knobs?",
+    "answer": "2",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "difficulty": "easy",
+    "source": "Two knobs (horizontal and vertical): Spin Master/Ohio Art product info; National Toy Hall of Fame"
+   },
+   {
+    "q": "Which company made the Game Boy?",
+    "answer": "Nintendo",
+    "options": [
+     "Sega",
+     "Sony",
+     "Nintendo",
+     "Atari"
+    ],
+    "difficulty": "easy",
+    "source": "Nintendo Game Boy, released 1989: Nintendo; Britannica"
+   },
+   {
+    "q": "Which toy company makes Hot Wheels cars?",
+    "answer": "Mattel",
+    "options": [
+     "Hasbro",
+     "Mattel",
+     "LEGO",
+     "Kenner"
+    ],
+    "difficulty": "medium",
+    "source": "Hot Wheels launched by Mattel in 1968: mattel.com; National Toy Hall of Fame. Fisher-Price distractor replaced with Kenner because Fisher-Price is a Mattel subsidiary."
+   },
+   {
+    "q": "Play-Doh was first sold as a cleaner for what?",
+    "answer": "Wallpaper",
+    "options": [
+     "Windows",
+     "Carpets",
+     "Wallpaper",
+     "Cars"
+    ],
+    "difficulty": "medium",
+    "source": "Kutol Products wallpaper cleaner, relaunched as a toy by Rainbow Crafts in 1956: Smithsonian Magazine; Strong Museum of Play"
+   },
+   {
+    "q": "Tamagotchi digital pets first came from which country?",
+    "answer": "Japan",
+    "options": [
+     "Japan",
+     "South Korea",
+     "USA",
+     "China"
+    ],
+    "difficulty": "medium",
+    "source": "Released by Bandai in Japan, 23 November 1996: nippon.com; Mental Floss"
+   },
+   {
+    "q": "In which year was the first Barbie doll launched?",
+    "answer": "1959",
+    "options": [
+     "1939",
+     "1959",
+     "1969",
+     "1979"
+    ],
+    "difficulty": "hard",
+    "source": "Debuted at the American Toy Fair, New York, 9 March 1959: History.com; CBS News"
+   },
+   {
+    "q": "In English Scrabble, how many points is the letter Q worth?",
+    "answer": "10",
+    "options": [
+     "5",
+     "8",
+     "10",
+     "12"
+    ],
+    "difficulty": "hard",
+    "source": "Standard English tile values (Q = 10, same as Z): Hasbro/Mattel Scrabble rules"
+   },
+   {
+    "q": "The name LEGO comes from Danish words meaning what?",
+    "answer": "Play well",
+    "options": [
+     "Build big",
+     "Play well",
+     "Little bricks",
+     "Have fun"
+    ],
+    "difficulty": "hard",
+    "source": "From Danish 'leg godt' = play well: lego.com 'A 90 year history of the LEGO name'"
+   }
+  ]
+ },
+ {
+  "name": "Christmas Words & Stories",
+  "questions": [
+   {
+    "q": "Who wrote the 1843 story A Christmas Carol?",
+    "answer": "Charles Dickens",
+    "options": [
+     "Charles Dickens",
+     "Mark Twain",
+     "Lewis Carroll",
+     "Jane Austen"
+    ],
+    "difficulty": "easy",
+    "source": "Britannica: A Christmas Carol (published December 1843)"
+   },
+   {
+    "q": "In the Dr. Seuss book, who tries to steal Christmas?",
+    "answer": "The Grinch",
+    "options": [
+     "The Lorax",
+     "The Grinch",
+     "The Cat in the Hat",
+     "Sam-I-Am"
+    ],
+    "difficulty": "easy",
+    "source": "How the Grinch Stole Christmas! (Dr. Seuss, 1957)"
+   },
+   {
+    "q": "What is Scrooge's first name in A Christmas Carol?",
+    "answer": "Ebenezer",
+    "options": [
+     "Jacob",
+     "Bob",
+     "Ebenezer",
+     "Fred"
+    ],
+    "difficulty": "easy",
+    "source": "Text of A Christmas Carol, Project Gutenberg"
+   },
+   {
+    "q": "'Not a creature was stirring, not even a...' what?",
+    "answer": "Mouse",
+    "options": [
+     "Cat",
+     "Mouse",
+     "Bird",
+     "Dog"
+    ],
+    "difficulty": "easy",
+    "source": "'A Visit from St. Nicholas' (1823), Poetry Foundation"
+   },
+   {
+    "q": "Not counting Marley, how many spirits visit Scrooge?",
+    "answer": "Three",
+    "options": [
+     "Two",
+     "Three",
+     "Four",
+     "Seven"
+    ],
+    "difficulty": "medium",
+    "source": "A Christmas Carol: Ghosts of Christmas Past, Present, Yet to Come; Project Gutenberg"
+   },
+   {
+    "q": "What is the name of Bob Cratchit's sickly little son who walks with a crutch?",
+    "answer": "Tiny Tim",
+    "options": [
+     "Little Jack",
+     "Tiny Tim",
+     "Small Sam",
+     "Young Tom"
+    ],
+    "difficulty": "medium",
+    "source": "A Christmas Carol, Stave Three; Wikipedia: Bob Cratchit (text also has two unnamed 'smaller Cratchits', so 'youngest' was dropped)"
+   },
+   {
+    "q": "In the Grinch book, what is the name of the Grinch's dog?",
+    "answer": "Max",
+    "options": [
+     "Max",
+     "Spot",
+     "Buddy",
+     "Rex"
+    ],
+    "difficulty": "medium",
+    "source": "How the Grinch Stole Christmas! (Dr. Seuss, 1957)"
+   },
+   {
+    "q": "Which author wrote the short story The Gift of the Magi?",
+    "answer": "O. Henry",
+    "options": [
+     "Edgar Allan Poe",
+     "Jack London",
+     "O. Henry",
+     "Herman Melville"
+    ],
+    "difficulty": "hard",
+    "source": "First published in New York Sunday World, 10 December 1905; History.com, Wikipedia"
+   },
+   {
+    "q": "The word 'Noel' comes from Latin natalis, meaning 'of or relating to' what?",
+    "answer": "Birth",
+    "options": [
+     "Snow",
+     "Birth",
+     "Star",
+     "Joy"
+    ],
+    "difficulty": "hard",
+    "source": "Merriam-Webster / Etymonline: noel, from Old French noel, from Latin natalis (dies), 'birthday'"
+   },
+   {
+    "q": "In 'Xmas', the X comes from which Greek letter?",
+    "answer": "Chi",
+    "options": [
+     "Chi",
+     "Xi",
+     "Sigma",
+     "Omega"
+    ],
+    "difficulty": "hard",
+    "source": "Merriam-Webster: 'Xmas' usage note (X = chi, first letter of Christos)"
+   }
+  ]
+ },
+ {
+  "name": "Hard Mode: Only Experts",
+  "questions": [
+   {
+    "q": "Who composed the music for The Nutcracker ballet?",
+    "answer": "Tchaikovsky",
+    "options": [
+     "Mozart",
+     "Tchaikovsky",
+     "Beethoven",
+     "Chopin"
+    ],
+    "difficulty": "easy",
+    "source": "Pyotr Ilyich Tchaikovsky, The Nutcracker (1892); Britannica 'The Nutcracker'. Replaces a duplicate of the Traditions round's Trafalgar tree question."
+   },
+   {
+    "q": "What is the first name of Scrooge's cheerful nephew?",
+    "answer": "Fred",
+    "options": [
+     "Fred",
+     "Peter",
+     "Martin",
+     "Dick"
+    ],
+    "difficulty": "medium",
+    "source": "A Christmas Carol, Project Gutenberg"
+   },
+   {
+    "q": "In The Gift of the Magi, what does Jim sell to buy a gift?",
+    "answer": "His gold watch",
+    "options": [
+     "His coat",
+     "His gold watch",
+     "His books",
+     "His violin"
+    ],
+    "difficulty": "medium",
+    "source": "The Gift of the Magi text, Project Gutenberg"
+   },
+   {
+    "q": "'Twas the Night Before Christmas is the popular name of which poem?",
+    "answer": "A Visit from St. Nicholas",
+    "options": [
+     "A Visit from St. Nicholas",
+     "The Christmas Eve Poem",
+     "Santa's Night Ride",
+     "The Sleigh Bells"
+    ],
+    "difficulty": "medium",
+    "source": "Troy Sentinel, 23 Dec 1823 (printed as 'Account of a Visit from St. Nicholas'); Wikipedia / Poetry Foundation"
+   },
+   {
+    "q": "In which year did the famous WWI Christmas Truce happen?",
+    "answer": "1914",
+    "options": [
+     "1914",
+     "1916",
+     "1918",
+     "1940"
+    ],
+    "difficulty": "medium",
+    "source": "Imperial War Museums: The Christmas Truce 1914"
+   },
+   {
+    "q": "In which year was A Christmas Carol first published?",
+    "answer": "1843",
+    "options": [
+     "1812",
+     "1843",
+     "1870",
+     "1901"
+    ],
+    "difficulty": "hard",
+    "source": "British Library: published 19 December 1843"
+   },
+   {
+    "q": "Who wrote the story The Nutcracker and the Mouse King?",
+    "answer": "E.T.A. Hoffmann",
+    "options": [
+     "Hans C. Andersen",
+     "Brothers Grimm",
+     "E.T.A. Hoffmann",
+     "Charles Perrault"
+    ],
+    "difficulty": "hard",
+    "source": "Britannica: E.T.A. Hoffmann (1816)"
+   },
+   {
+    "q": "Which paper printed 'Yes, Virginia, there is a Santa Claus'?",
+    "answer": "The New York Sun",
+    "options": [
+     "The New York Times",
+     "The New York Sun",
+     "The Boston Globe",
+     "Chicago Tribune"
+    ],
+    "difficulty": "hard",
+    "source": "Britannica: New York Sun editorial by Francis Church, 1897"
+   },
+   {
+    "q": "How many gifts in total are given in The Twelve Days of Christmas?",
+    "answer": "364",
+    "options": [
+     "78",
+     "144",
+     "364",
+     "365"
+    ],
+    "difficulty": "hard",
+    "source": "Sum of 1+3+6+...+78 (cumulative gifts over 12 days) = 364; Wikipedia 'The Twelve Days of Christmas (song)'. Replaces a duplicate of the History round's Henry Cole question."
+   },
+   {
+    "q": "In which year was How the Grinch Stole Christmas! published?",
+    "answer": "1957",
+    "options": [
+     "1937",
+     "1957",
+     "1966",
+     "1975"
+    ],
+    "difficulty": "hard",
+    "source": "Random House, 1957 (Wikipedia, HathiTrust catalog)"
+   }
+  ]
+ }
+]
