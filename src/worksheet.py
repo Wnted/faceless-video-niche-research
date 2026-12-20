@@ -31,6 +31,14 @@ MOVE = 0.35          # pen glide to the next row
 LOOP_FADE = 0.3
 CLOSING = "How many did you get? Comment your score!"
 TIERS = "0-4 Rookie · 5-7 Smart · 8-9 Brainiac · 10 Genius"
+# ws_loop arm (worksheet only): "real_test" = open loop from frame 0. Row 10 (the hardest) carries a red rubber stamp
+# instead of its HARD tag, and the hook slot says REAL_TEST_SAY. Avg view time was 3.4-15.7 s on 30-65 s Shorts.
+WS_LOOPS = ["off", "real_test"]
+REAL_TEST_SAY = "Number ten is the real test."
+REAL_TEST_MAX_S = 1.2
+STAMP_TEXT = "THE REAL TEST"
+STAMP_CX, STAMP_DY, STAMP_ROT = 716, 84, 8   # stamp centre (x, y below the row top), degrees counter-clockwise
+STAMP_PULSE = (0.05, 0.3)                      # starts with the row-10 fx("stamp"), 1 -> 1.15 -> 1
 
 
 def hand_font(size):
@@ -73,7 +81,7 @@ def desk():
     return Image.fromarray(arr.clip(0, 255).astype(np.uint8))
 
 
-def page(title, qs, highlight=False):  # sets page.title_bottom (y) for the hook underline
+def page(title, qs, highlight=False, loop="off"):  # sets page.title_bottom (y) for the hook underline
     """The paper worksheet with title and the 10 printed questions. highlight=True draws every row highlighted
     (cropped per row at runtime), the marker under the text like a real highlighter."""
     im = desk()
@@ -106,9 +114,11 @@ def page(title, qs, highlight=False):  # sets page.title_bottom (y) for the hook
     for j, q in enumerate(qs):
         y = row_y(j)
         d.text((NUM_X, y + 36), f"{j + 1}.", font=R.font("Black", 44), fill=RED_INK if j == len(qs) - 1 else INK, anchor="mm")
-        tag, col = DIFF_TAG.get(q.get("difficulty"), DIFF_TAG["medium"])
-        d.text((NUM_X - 4, y + 86), tag, font=R.font("Black", 22), fill=col, anchor="mm")
-        fq = fit_font(d, q["q"], "Bold", 46, Q_MAXW, 32)
+        stamped = loop == "real_test" and j == len(qs) - 1
+        if not stamped:  # real_test: the stamp sprite replaces row 10's HARD tag
+            tag, col = DIFF_TAG.get(q.get("difficulty"), DIFF_TAG["medium"])
+            d.text((NUM_X - 4, y + 86), tag, font=R.font("Black", 22), fill=col, anchor="mm")
+        fq = fit_font(d, q["q"], "Bold", 46, stamp_qmax() if stamped else Q_MAXW, 32)
         d.text((Q_X, y + 36), q["q"], font=fq, fill=INK, anchor="lm")
         for x in range(ANS_X - 8, 820, 22):  # dotted answer line
             d.line((x, y + 108, x + 11, y + 108), fill=(150, 156, 178), width=3)
@@ -162,6 +172,48 @@ def tick_img(size=96):
     for x, y in pts[::2]:
         r = 6.5 * s; d.ellipse((x * size * s - r, y * size * s - r, x * size * s + r, y * size * s + r), fill=RED_INK + (255,))
     return im.resize((size, size), Image.LANCZOS)
+
+
+def stamp_img(text=STAMP_TEXT, size=42):
+    """Red rubber stamp: heavy caps in a rounded border, ink texture (blotchy, speckled alpha), ~92% opacity, tilted."""
+    def make():
+        f = R.font("Black", size)
+        tmp = ImageDraw.Draw(Image.new("L", (1, 1)))
+        tw = int(tmp.textlength(text, font=f)); pw, ph = 18, 9
+        w, h = tw + 2 * pw, size + 2 * ph
+        s = 2; m = Image.new("L", (w * s, h * s), 0); d = ImageDraw.Draw(m)
+        d.rounded_rectangle((2 * s, 2 * s, (w - 2) * s, (h - 2) * s), 8 * s, outline=255, width=5 * s)
+        d.text((w * s / 2, h * s / 2 + s), text, font=R.font("Black", size * s), fill=255, anchor="mm")
+        m = m.resize((w, h), Image.LANCZOS)
+        rng = np.random.default_rng(10)  # ink texture: blotchy coverage + a few bare specks
+        blot = Image.fromarray((rng.random((h // 6 + 1, w // 6 + 1)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+        tex = 0.8 + 0.2 * np.asarray(blot, np.float32) / 255
+        tex = tex * (rng.random((h, w)) > 0.05)
+        a = (np.asarray(m, np.float32) * tex * 0.92).clip(0, 255).astype(np.uint8)
+        im = Image.new("RGBA", (w, h), RED_INK + (0,)); im.putalpha(Image.fromarray(a))
+        return im.rotate(STAMP_ROT, resample=Image.BICUBIC, expand=True)
+    return R.cached(("ws_stamp", text, size), make)
+
+
+def stamp_box(row):
+    """(x0, y0, x1, y1) of the stamp sprite on the page at scale 1 (its rotated bounding box)."""
+    im = stamp_img(); cy = row_y(row) + STAMP_DY
+    return (STAMP_CX - im.width // 2, cy - im.height // 2, STAMP_CX - im.width // 2 + im.width, cy - im.height // 2 + im.height)
+
+
+def stamp_ans_max():
+    """Widest the row-10 answer may be written so it ends left of the stamp (also at the 1.15 pulse)."""
+    return int(STAMP_CX - stamp_img().width * 1.15 / 2 - 14 - ANS_X)
+
+
+def stamp_qmax(text_bottom=60, k=1.0):
+    """Row-10 question width so the printed text (glyphs end ~y+60 in the row) clears the stamp's raised right end,
+    at rest (the 0.3 s pulse may graze it): the first stamp column (scaled by k about its centre) whose ink rises above that line."""
+    im = stamp_img(); a = np.asarray(im.getchannel("A")) > 20
+    for x in np.flatnonzero(a.any(0)):
+        if STAMP_DY + (np.flatnonzero(a[:, x])[0] - im.height / 2) * k < text_bottom:
+            return int(STAMP_CX + (x - im.width / 2) * k - 10 - Q_X)
+    return Q_MAXW
 
 
 def score_img(k, n=N_Q):  # k: "Q3" style counter text or "?"
@@ -239,16 +291,27 @@ def scribble(dur, seed):
 
 
 # ---------------- timeline + render ----------------
-def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challenge", hook_say=None):
-    """Render one worksheet Short. qs: [{"q", "a"}] (10). Returns the duration in seconds."""
-    t_start = time.time()
-    rng = np.random.default_rng(seed); prng = random.Random(seed)
-    n = len(qs); no_voice = voice in (None, "none")
-    vclips, sfx, extra, segs = [], [], [], []
+def hook_line(tts, voice, text, max_s=REAL_TEST_MAX_S):
+    """The real_test spoken hook at the house speed, sped up (Kokoro speed, pitch kept) only if it runs past max_s."""
+    a = tts(text, voice)
+    for sp in (1.3, 1.45, 1.55):
+        if len(a) / SR <= max_s: break
+        try: a = tts(text, voice, speed=sp)
+        except TypeError: break  # a tts without a speed knob: keep the house-speed read
+    return a
 
-    def say(text, at):
+
+def timeline(title, qs, voice, tts, hook_style="challenge", hook_say=None, ws_loop="off"):
+    """The frame plan: segments, voice clips, SFX, scribbles. ws_loop="real_test" speaks REAL_TEST_SAY in the hook
+    slot (instead of the title read) and marks row 10 with the stamp; "off" is the plain worksheet."""
+    n = len(qs); no_voice = voice in (None, "none")
+    vclips, sfx, extra, segs, said = [], [], [], [], []
+    real = ws_loop == "real_test"
+
+    def say(text, at, hook=False):
+        said.append((round(at, 3), text))
         if no_voice: return R.est_say(text)
-        a = tts(text, voice)
+        a = hook_line(tts, voice, text) if hook else tts(text, voice)
         r = R._rms_db(a) if len(a) else -99
         if r > -60: a = a * 10 ** ((R.VOICE_RMS_DB - r) / 20)
         vclips.append((at, a)); return len(a) / SR
@@ -260,8 +323,12 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
     fj = fake_row(qs)
     # v1.1 (panel): no separate intro. Row 1 is highlighted and its ring runs from frame 0; the title underline
     # draws itself meanwhile and the hook (arm "challenge") is spoken before question 1.
+    # ws_loop real_test: "Number ten is the real test." takes that slot (also with hook_style question_first,
+    # so the open loop is always set up by voice + stamp together).
     hook_end = 0.0
-    if hook_style != "question_first":
+    if real:
+        hl = say(REAL_TEST_SAY, 0.1, hook=True); hook_end = 0.1 + hl + 0.1
+    elif hook_style != "question_first":
         hl = say(hook_say or title, 0.1); hook_end = 0.1 + hl + 0.1
     for i, q in enumerate(qs):
         lead = 0.25 if i else max(0.25, hook_end)
@@ -296,8 +363,19 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
     fx("riser", t); fx("stamp", t + 0.35)
     segs.append(dict(kind="end", start=t, dur=end)); t += end
     total = t
+    return dict(segs=segs, vclips=vclips, sfx=sfx, extra=extra, total=total, hook_end=hook_end, said=said, fj=fj,
+                stamp_row=n - 1 if real else None)
+
+
+def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challenge", hook_say=None, ws_loop="off"):
+    """Render one worksheet Short. qs: [{"q", "a"}] (10). Returns the duration in seconds."""
+    t_start = time.time()
+    n = len(qs)
+    tl = timeline(title, qs, voice, tts, hook_style, hook_say, ws_loop)
+    segs, vclips, sfx, extra, total, hook_end, fj = (tl[k] for k in ("segs", "vclips", "sfx", "extra", "total", "hook_end", "fj"))
+    end = segs[-1]["dur"]
     print(f"worksheet timeline: hook {hook_end:.1f} (over Q1) | " + " ".join(f"Q{s['i'] + 1} {s['dur']:.1f}" for s in segs if s["kind"] == "q")
-          + f" | end {end:.1f} = {total:.1f} s")
+          + f" | end {end:.1f} = {total:.1f} s | row 10 at {segs[-3]['start']:.2f} s | ws_loop {ws_loop}")
 
     # ---- audio ----
     import sfx as SFX
@@ -321,12 +399,15 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
     R.master_audio(voice_tr[: int(total * SR)], sfx_tr[: int(total * R.SR_MIX)], mus[: int(total * R.SR_MIX)], wav, tmp)
 
     # ---- art ----
-    base0, hi = page(title, qs), page(title, qs, highlight=True)
+    srow = tl["stamp_row"]
+    base0, hi = page(title, qs, loop=ws_loop), page(title, qs, highlight=True, loop=ws_loop)
     uy = min(page.title_bottom + 4, ROW_Y0 - 44)
     tick = tick_img()
     pieces = {}  # row -> {what: (img, x)}: hand-written parts of that row's reveal
     for j, q in enumerate(qs):
         a = answer_img(q["a"])
+        if j == srow and a.width > stamp_ans_max():  # never write under the stamp
+            k = stamp_ans_max() / a.width; a = a.resize((stamp_ans_max(), int(a.height * k)), Image.LANCZOS)
         if j == fj:
             wi, a = fit_pair(answer_img(q["wrong"]), a)
             pieces[j] = {"wrong": (wi, ANS_X), "strike": (strike_img(wi.width + 16), ANS_X - 8), "right": (a, ANS_X + wi.width + 40)}
@@ -422,6 +503,10 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
         if kind == "q": sc_pop = 1 + 0.2 * (1 - A.ease_out_cubic(A.prog(lt, 0, 0.3)))
         if kind == "end": sc_pop = 1 + 0.25 * math.sin(math.pi * A.prog(lt, 0.0, 0.5))
         sprites = [A.Sprite(score_img(cur, n), 930, 212, scale=sc_pop)]
+        if srow is not None:  # real_test stamp, pulses as the pen arrives on row 10
+            sp = 1.0
+            if kind == "q" and sg["i"] == srow: sp = 1 + 0.15 * math.sin(math.pi * A.prog(lt, *STAMP_PULSE))
+            sprites.insert(0, A.Sprite(stamp_img(), STAMP_CX, row_y(srow) + STAMP_DY, scale=sp, key="ws_stamp"))
         x, y, lift = pen_at(sg, lt, T)
         off = 10 + 22 * lift
         sprites.append(A.Sprite(pen_sh, x - ptx + pen_sh.width / 2 + off, y - pty + pen_sh.height / 2 + off * 1.2, key="pensh"))
