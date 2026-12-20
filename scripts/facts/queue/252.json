@@ -1,0 +1,35 @@
+{
+  "id": "252",
+  "topic": "everyday objects and technology",
+  "title": "What Does the 40 in WD-40 Mean?",
+  "hook": "WD-40 is named after 39 failed tries.",
+  "hook_text": "39 FAILED TRIES",
+  "pattern": "hidden_story",
+  "hook_visual": "spray can lubricant",
+  "lines": [
+    {
+      "text": "In 1953, a small San Diego company called Rocket Chemical set out to stop rust.",
+      "visual": "rusty metal",
+      "label": "1953"
+    },
+    {
+      "text": "They wanted a spray that pushed water off metal. WD stands for water displacement.",
+      "visual": "water on metal",
+      "label": "WATER DISPLACEMENT"
+    },
+    {
+      "text": "The formula that finally worked was attempt number 40 in the lab book.",
+      "visual": "lab notebook",
+      "label": "ATTEMPT 40"
+    },
+    {
+      "text": "Its first big job was protecting the outer skin of Atlas missiles from rust.",
+      "visual": "rocket launch"
+    },
+    {
+      "text": "The formula was never patented. It is still a trade secret.",
+      "visual": "spraying squeaky hinge"
+    }
+  ],
+  "cta": "Follow for more."
+}

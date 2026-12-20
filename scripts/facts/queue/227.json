@@ -1,0 +1,51 @@
+{
+  "id": "227",
+  "topic": "everyday objects and technology",
+  "title": "Why Did a Rich Woman Invent the Dishwasher?",
+  "hook": "The dishwasher was invented to protect fancy plates.",
+  "hook_text": "TO SAVE HER CHINA",
+  "pattern": "fix_chain",
+  "hook_visual": "fine china plates",
+  "lines": [
+    {
+      "text": "Josephine Cochrane threw dinner parties, and her expensive china kept getting chipped when it was washed by hand.",
+      "visual": "washing dishes by hand",
+      "visual2": "chipped plate"
+    },
+    {
+      "text": "So she set out to build a machine that washed dishes faster than a person, without breaking them.",
+      "visual": "vintage kitchen"
+    },
+    {
+      "text": "Earlier machines tried to scrub the plates. Hers held each dish in a wire rack and sprayed hot soapy water at it instead.",
+      "visual": "dishwasher rack",
+      "visual2": "water spraying dishes",
+      "label": "WATER, NOT BRUSHES"
+    },
+    {
+      "text": "She got her patent in 1886.",
+      "visual": "old patent document",
+      "label": "1886"
+    },
+    {
+      "text": "At the 1893 Chicago World's Fair, her machine won the top award.",
+      "visual": "world fair 1893",
+      "label": "1893"
+    },
+    {
+      "text": "Her company was later bought by Hobart, which went on to sell dishwashers under a new name, KitchenAid.",
+      "visual": "modern dishwasher",
+      "label": "KITCHENAID"
+    },
+    {
+      "text": "So the machine in your kitchen started with one woman who was tired of broken plates.",
+      "visual": "loading dishwasher"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "How do you wash dishes?",
+    "a": "By hand",
+    "b": "Dishwasher"
+  }
+}

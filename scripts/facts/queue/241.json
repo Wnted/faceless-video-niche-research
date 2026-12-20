@@ -1,0 +1,35 @@
+{
+  "id": "241",
+  "topic": "the human body and everyday science",
+  "title": "What If You Ate Raw Kidney Beans?",
+  "hook": "Just four or five raw kidney beans can make you sick.",
+  "hook_text": "4 RAW BEANS",
+  "pattern": "what_if",
+  "hook_visual": "raw kidney beans",
+  "lines": [
+    {
+      "text": "Red kidney beans contain a natural toxin called phytohaemagglutinin.",
+      "visual": "red kidney beans",
+      "label": "TOXIN: PHA"
+    },
+    {
+      "text": "Eat as few as four or five raw or undercooked beans, and within one to three hours you can be hit with severe vomiting.",
+      "visual": "stomach ache",
+      "label": "1-3 HOURS"
+    },
+    {
+      "text": "Raw beans carry about a hundred times more of the toxin than fully cooked ones.",
+      "visual": "dry beans",
+      "label": "100X MORE"
+    },
+    {
+      "text": "A slow cooker can be risky, because low heat may not destroy it.",
+      "visual": "slow cooker"
+    },
+    {
+      "text": "Proper boiling breaks the toxin down, so canned beans and well cooked chili are safe.",
+      "visual": "boiling pot beans"
+    }
+  ],
+  "cta": "Follow for more."
+}

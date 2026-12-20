@@ -1,0 +1,44 @@
+{
+  "id": "230",
+  "topic": "everyday objects and technology",
+  "title": "Why Do Traffic Lights Have a Yellow Light?",
+  "hook": "The first traffic light exploded and injured a policeman.",
+  "hook_text": "IT EXPLODED",
+  "pattern": "fix_chain",
+  "hook_visual": "traffic light",
+  "lines": [
+    {
+      "text": "In 1868, London put a signal outside Parliament to control horse carriages. At night it used gas lamps, red and green.",
+      "visual": "horse carriage london",
+      "label": "1868"
+    },
+    {
+      "text": "But a few weeks later, a gas leak made it explode, injuring the policeman who ran it. London gave up on traffic lights for decades.",
+      "visual": "gas lamp flame"
+    },
+    {
+      "text": "Then cars took over American streets, and electric red and green lights arrived. But drivers got no warning before red.",
+      "visual": "vintage cars street"
+    },
+    {
+      "text": "So in 1920, Detroit police officer William Potts borrowed an idea from railroads and added a third color, amber.",
+      "visual": "railroad signal light",
+      "label": "1920"
+    },
+    {
+      "text": "His light faced four directions, so every driver at the crossing could see it.",
+      "visual": "intersection traffic light",
+      "label": "4 DIRECTIONS"
+    },
+    {
+      "text": "So the yellow light people speed up for was invented to slow them down.",
+      "visual": "yellow traffic light"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Yellow light means?",
+    "a": "Slow down",
+    "b": "Speed up"
+  }
+}

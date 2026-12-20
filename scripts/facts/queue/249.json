@@ -1,0 +1,34 @@
+{
+  "id": "249",
+  "topic": "everyday objects and technology",
+  "title": "Why Does Spilled Coffee Dry Into a Ring?",
+  "hook": "A coffee drop dries dark at the edge, not the middle.",
+  "hook_text": "DARK EDGE",
+  "pattern": "why_question",
+  "hook_visual": "coffee stain ring",
+  "lines": [
+    {
+      "text": "In 1997, physicists at the University of Chicago figured out why.",
+      "visual": "physics lab",
+      "label": "1997"
+    },
+    {
+      "text": "The edge of the drop sticks to the table, so the drop cannot shrink inward as it dries.",
+      "visual": "water droplet surface",
+      "label": "STUCK EDGE"
+    },
+    {
+      "text": "Water evaporates fastest at the thin edge, so more water flows outward to replace it.",
+      "visual": "evaporation"
+    },
+    {
+      "text": "That flow carries the tiny coffee grains to the edge and leaves them there as a dark ring.",
+      "visual": "coffee spill table"
+    },
+    {
+      "text": "So every ring stain on your desk is a tiny river that flowed outward.",
+      "visual": "coffee mug on desk"
+    }
+  ],
+  "cta": "Follow for more."
+}

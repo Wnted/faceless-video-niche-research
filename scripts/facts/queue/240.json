@@ -1,0 +1,39 @@
+{
+  "id": "240",
+  "topic": "the human body and everyday science",
+  "title": "What If You Swallowed a Button Battery?",
+  "hook": "A swallowed coin battery can burn your throat in hours.",
+  "hook_text": "BURNS IN 2 HOURS",
+  "pattern": "what_if",
+  "hook_visual": "button battery",
+  "lines": [
+    {
+      "text": "Coin batteries are the flat round ones inside remotes, car keys and kitchen scales.",
+      "visual": "coin battery remote"
+    },
+    {
+      "text": "If one gets stuck in the throat, it touches wet tissue and sends a current through it.",
+      "visual": "throat anatomy"
+    },
+    {
+      "text": "That current makes a strong alkali, like drain cleaner, right against the throat.",
+      "visual": "drain cleaner",
+      "label": "LIKE DRAIN CLEANER"
+    },
+    {
+      "text": "Serious burns can happen within two hours, so it is always an emergency.",
+      "visual": "ambulance",
+      "label": "2 HOURS"
+    },
+    {
+      "text": "Poison experts even tell parents of some kids over one year old to give spoonfuls of honey on the way to the hospital. It slows the burn.",
+      "visual": "spoon of honey",
+      "label": "HONEY"
+    },
+    {
+      "text": "So keep those tiny batteries locked away from small kids.",
+      "visual": "button batteries"
+    }
+  ],
+  "cta": "Follow for more."
+}

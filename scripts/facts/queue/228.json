@@ -1,0 +1,45 @@
+{
+  "id": "228",
+  "topic": "everyday objects and technology",
+  "title": "Why Does Your Toaster Pop Up?",
+  "hook": "The pop up toaster was invented because of burnt toast.",
+  "hook_text": "BURNT TOAST",
+  "pattern": "fix_chain",
+  "hook_visual": "burnt toast",
+  "lines": [
+    {
+      "text": "Early electric toasters had no timer. Someone had to stand there, watch the bread, and pull it out in time.",
+      "visual": "vintage toaster"
+    },
+    {
+      "text": "At a Minnesota factory cafeteria, the cooks were busy, and the toast kept burning.",
+      "visual": "busy kitchen cook",
+      "visual2": "burnt toast smoke"
+    },
+    {
+      "text": "So mechanic Charles Strite added a timer and springs. When time ran out, the heat shut off and the toast popped up.",
+      "visual": "toaster spring mechanism",
+      "label": "TIMER + SPRINGS"
+    },
+    {
+      "text": "He got his patent in 1921, and his company sold the toasters to restaurants first.",
+      "visual": "diner kitchen",
+      "label": "1921"
+    },
+    {
+      "text": "In 1926, a version for homes called the Toastmaster reached stores.",
+      "visual": "retro chrome toaster",
+      "label": "TOASTMASTER"
+    },
+    {
+      "text": "So that little jump your toast makes every morning was a fix for busy cooks.",
+      "visual": "toast popping up"
+    }
+  ],
+  "cta": "Follow for more.",
+  "question": {
+    "text": "Which makes better toast?",
+    "a": "Pop up toaster",
+    "b": "Toaster oven"
+  }
+}

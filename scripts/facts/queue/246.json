@@ -1,0 +1,34 @@
+{
+  "id": "246",
+  "topic": "everyday objects and technology",
+  "title": "Why Does Swiss Cheese Have Holes?",
+  "hook": "The holes in Swiss cheese start with tiny bits of hay.",
+  "hook_text": "HAY MAKES HOLES",
+  "pattern": "why_question",
+  "hook_visual": "swiss cheese holes",
+  "lines": [
+    {
+      "text": "As the cheese ripens, bacteria make carbon dioxide gas, and the gas needs a weak spot to gather in.",
+      "visual": "cheese wheels aging"
+    },
+    {
+      "text": "In 2015, Swiss scientists watched cheese ripen with CT scans.",
+      "visual": "ct scanner",
+      "label": "2015"
+    },
+    {
+      "text": "They found tiny hay particles in the milk give the gas those starting points.",
+      "visual": "hay"
+    },
+    {
+      "text": "Modern milking is so clean that little hay gets in, so some Swiss cheeses got fewer holes.",
+      "visual": "milking machine"
+    },
+    {
+      "text": "Just 5 to 10 milligrams of hay per 1,000 kilograms of milk is enough.",
+      "visual": "milk tank",
+      "label": "5-10 MG"
+    }
+  ],
+  "cta": "Follow for more."
+}

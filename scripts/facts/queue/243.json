@@ -1,0 +1,39 @@
+{
+  "id": "243",
+  "topic": "everyday objects and technology",
+  "title": "What If You Dropped Mentos in Diet Coke?",
+  "hook": "The Mentos geyser is not a chemical reaction.",
+  "hook_text": "NOT A REACTION",
+  "pattern": "what_if",
+  "hook_visual": "soda geyser",
+  "lines": [
+    {
+      "text": "Soda is packed with dissolved carbon dioxide, just waiting for a place to form bubbles.",
+      "visual": "soda bubbles"
+    },
+    {
+      "text": "A Mentos looks smooth, but its surface is covered in tiny pits. Each one is a spot where bubbles form fast.",
+      "visual": "mint candy close up",
+      "label": "TINY PITS"
+    },
+    {
+      "text": "In 2008, a physics professor and her students tested it. The acidity of the soda did not change.",
+      "visual": "science lab students",
+      "label": "2008"
+    },
+    {
+      "text": "Diet Coke works best, because sweeteners like aspartame lower the surface tension, so bubbles form even more easily.",
+      "visual": "diet soda bottle",
+      "label": "ASPARTAME"
+    },
+    {
+      "text": "The candy also sinks fast, so bubbles form all the way down the bottle and shove the soda out the top.",
+      "visual": "candy dropping in bottle"
+    },
+    {
+      "text": "So the geyser is just bubbles in a hurry.",
+      "visual": "soda geyser"
+    }
+  ],
+  "cta": "Follow for more."
+}
