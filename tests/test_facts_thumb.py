@@ -19,3 +19,10 @@ def test_fallback_thumbnail_renders(tmp_path):
     import numpy as np
     p = tmp_path / "t.jpg"; lf.thumbnail(p, "THE TONGUE MAP IS FAKE", np.random.default_rng(1))
     assert p.stat().st_size > 1000
+
+
+def test_intro_and_description_never_state_the_line_count():
+    for ch, L in lf.LANG.items():
+        for key in ("intro", "desc_top"):
+            txt = L[key].format(hook="H", n=97, k=5)
+            assert "97" not in txt and "5" in txt, (ch, key, txt)
