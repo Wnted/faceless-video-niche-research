@@ -180,5 +180,27 @@
    "first_clip": null
   },
   "title": "Emoji Quiz: Can you get all 5 from emojis? \ud83d\udd25"
+ },
+ {
+  "id": "3SVl8zCNFC4",
+  "published": "2026-12-20T01:26:00.271635+00:00",
+  "arms": {
+   "category": "Bible",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "Only True Bible Readers Pass This",
+   "format": "worksheet",
+   "slot": "00-05"
+  },
+  "fp": {
+   "title_pattern": "bible only true|L1",
+   "hook_layout": "Only True Bible Readers Pass This|question_first",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "title": "Only True Bible Readers Pass This \ud83d\udcdd"
  }
 ]

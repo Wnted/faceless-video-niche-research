@@ -180,5 +180,26 @@
    "first_clip": null
   },
   "created": "2026-12-19T19:03:53.527654+00:00"
+ },
+ {
+  "ep": 13,
+  "title": "Only True Bible Readers Pass This \ud83d\udcdd",
+  "arms": {
+   "category": "Bible",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "Only True Bible Readers Pass This",
+   "format": "worksheet"
+  },
+  "fp": {
+   "title_pattern": "bible only true|L1",
+   "hook_layout": "Only True Bible Readers Pass This|question_first",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "created": "2026-12-20T01:25:57.941773+00:00"
  }
 ]
