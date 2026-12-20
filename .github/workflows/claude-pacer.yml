@@ -88,6 +88,7 @@ jobs:
           claude_args: >-
             --model claude-opus-5-5 --max-turns 400
             --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch"
+            --disallowedTools "Workflow,Agent,Task"
           prompt: |
             You work on Jacob's faceless video business (this repo: GitHub Actions makes and uploads YouTube Shorts and long-form). Goal: the most money.
             Task for this run: ${{ inputs.task || 'the top open item in docs/backlog.md' }}.

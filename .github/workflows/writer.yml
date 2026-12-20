@@ -40,6 +40,7 @@ jobs:
           claude_args: >-
             --model claude-opus-5-5 --max-turns 400
             --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch"
+            --disallowedTools "Workflow,Agent,Task"
           prompt: |
             You are the script writer for Jacob's faceless Facts channel (this repo; GitHub Actions turns the JSON scripts into YouTube Shorts and long-form videos). Goal: the most watch time and money, with only true facts.
             Read first: docs/winners.md, data/winning_patterns.json (key "facts"), the docstring of src/check_scripts.py (facts writer rules: hook, hook_visual, label, question, pattern, word and line limits) and the docstring of src/check_explained.py (explained and scene long-form rules).
@@ -51,6 +52,7 @@ jobs:
             Writing rules for all text: no em dashes and no en dashes anywhere (use commas or periods), short spoken sentences, concrete clip searches in "visual".
             3. CHECK: run python src/check_scripts.py --channel facts and python src/check_explained.py. Fix or delete any NEW file that fails until both print 0 errors. Never edit, move or delete existing files, and never touch anything outside those two queue folders.
             Do not run git commit, git push or any gh command: a later workflow step checks, commits and merges your new files.
+            Do every step yourself in this session, in the foreground: never start background work, agents or workflows, because the job ends the moment you stop.
             Never print secrets. End with a 3-line summary: how many facts and explained scripts you added, and which claims you dropped.
       - name: Keep only new queue scripts, then check them
         if: steps.tok.outputs.ok
