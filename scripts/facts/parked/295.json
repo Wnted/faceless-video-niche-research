@@ -1,0 +1,29 @@
+{
+  "id": "295",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Sun Isn't Actually Yellow",
+  "hook": "The Sun is not yellow. It is white.",
+  "hook_text": "THE SUN IS WHITE",
+  "hook_visual": "sun sky",
+  "lines": [
+    {
+      "text": "The Sun gives off all colors of visible light, and together they look white.",
+      "visual": "sunlight rays",
+      "label": "ALL COLORS"
+    },
+    {
+      "text": "From space, astronauts see it as a brilliant white star.",
+      "visual": "astronaut spacewalk"
+    },
+    {
+      "text": "Down here, our air scatters away more of the blue light, which is also why the sky looks blue.",
+      "visual": "blue sky clouds"
+    },
+    {
+      "text": "That shift makes the Sun look yellow. At sunset its light passes through even more air, so it turns orange or red.",
+      "visual": "sunset ocean",
+      "label": "SUNSET RED"
+    }
+  ],
+  "cta": "Follow for more."
+}

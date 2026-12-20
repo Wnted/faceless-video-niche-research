@@ -1,0 +1,29 @@
+{
+  "id": "299",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Asteroid That Ended the Dinosaurs Was Tiny",
+  "hook": "The asteroid that wiped out the dinosaurs was only about six miles wide.",
+  "hook_text": "6 MILES WIDE",
+  "hook_visual": "asteroid space",
+  "lines": [
+    {
+      "text": "About 66 million years ago, it slammed into what is now Mexico's Yucatan Peninsula.",
+      "visual": "mexico coastline aerial",
+      "label": "66 MILLION YEARS"
+    },
+    {
+      "text": "It hit so hard it carved a crater roughly 110 miles across, now buried under rock and sea.",
+      "visual": "crater aerial",
+      "label": "110 MILE CRATER"
+    },
+    {
+      "text": "Dust and soot blocked sunlight around the world, and temperatures dropped for years.",
+      "visual": "dark storm clouds"
+    },
+    {
+      "text": "About three quarters of all plant and animal species on Earth disappeared.",
+      "visual": "dinosaur skeleton museum"
+    }
+  ],
+  "cta": "Follow for more."
+}

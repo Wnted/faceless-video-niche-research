@@ -1,0 +1,33 @@
+{
+  "id": "278",
+  "topic": "space, Earth and extreme nature",
+  "title": "Neptune's Moon Is Orbiting the Wrong Way",
+  "hook": "Neptune's biggest moon, Triton, orbits its planet backwards.",
+  "hook_text": "ORBITING BACKWARDS",
+  "hook_visual": "moon orbit space",
+  "lines": [
+    {
+      "text": "It's the only large moon in the solar system that circles opposite to its planet's spin.",
+      "visual": "planet moon orbit",
+      "label": "ONLY ONE"
+    },
+    {
+      "text": "That's why scientists think Neptune captured it from the icy region beyond.",
+      "visual": "icy surface"
+    },
+    {
+      "text": "Triton is one of the coldest places we've measured, about minus 235 degrees Celsius.",
+      "visual": "frozen ice",
+      "label": "-235 °C"
+    },
+    {
+      "text": "And it's slowly spiraling inward, so one day Neptune's gravity should tear it apart.",
+      "visual": "planet rings space"
+    },
+    {
+      "text": "Voyager 2 also saw geysers there, shooting dark plumes about 8 kilometers high.",
+      "visual": "geyser eruption"
+    }
+  ],
+  "cta": "Follow for more."
+}

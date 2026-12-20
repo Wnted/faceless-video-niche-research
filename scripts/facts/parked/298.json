@@ -1,0 +1,30 @@
+{
+  "id": "298",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Farthest Thing Humans Ever Built",
+  "hook": "A spacecraft launched in 1977 is now more than 15 billion miles from Earth.",
+  "hook_text": "15 BILLION MILES",
+  "hook_visual": "night sky stars",
+  "lines": [
+    {
+      "text": "Voyager 1 left Earth almost fifty years ago and has never stopped flying outward.",
+      "visual": "rocket launch night",
+      "label": "LAUNCHED 1977"
+    },
+    {
+      "text": "In 2012 it became the first human-made object to reach interstellar space.",
+      "visual": "galaxy stars space",
+      "label": "INTERSTELLAR"
+    },
+    {
+      "text": "Its radio signal now takes about a full day to reach us, even at the speed of light.",
+      "visual": "radio telescope dish",
+      "label": "ALMOST 1 DAY"
+    },
+    {
+      "text": "And on board is a golden record with music, greetings and sounds of Earth, in case anyone ever finds it.",
+      "visual": "vinyl record spinning"
+    }
+  ],
+  "cta": "Follow for more."
+}

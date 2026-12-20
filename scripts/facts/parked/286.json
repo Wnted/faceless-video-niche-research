@@ -1,0 +1,29 @@
+{
+  "id": "286",
+  "topic": "space, Earth and extreme nature",
+  "title": "A Sugar Cube of This Star Weighs a Billion Tons",
+  "hook": "A sugar cube of neutron star would weigh about a billion tons.",
+  "hook_text": "BILLION-TON CUBE",
+  "hook_visual": "neutron star",
+  "lines": [
+    {
+      "text": "A neutron star is the crushed core left behind when a giant star explodes.",
+      "visual": "supernova explosion"
+    },
+    {
+      "text": "It packs more mass than our Sun into a ball about the size of a city.",
+      "visual": "city aerial night",
+      "label": "CITY-SIZED"
+    },
+    {
+      "text": "Gravity squeezes it so hard that atoms collapse into neutrons packed tight together.",
+      "visual": "atoms animation"
+    },
+    {
+      "text": "So a piece the size of a sugar cube would weigh around a billion tons, about as much as a small mountain.",
+      "visual": "sugar cube",
+      "label": "1 BILLION TONS"
+    }
+  ],
+  "cta": "Follow for more."
+}

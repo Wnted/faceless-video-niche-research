@@ -1,0 +1,33 @@
+{
+  "id": "280",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Moon With Hundreds of Erupting Volcanoes",
+  "hook": "Jupiter's moon Io is the most volcanic place in the solar system.",
+  "hook_text": "MOST VOLCANIC WORLD",
+  "hook_visual": "volcano eruption",
+  "lines": [
+    {
+      "text": "It has about 400 active volcanoes, some blasting plumes hundreds of kilometers into space.",
+      "visual": "volcano eruption plume",
+      "label": "400 VOLCANOES"
+    },
+    {
+      "text": "The heat comes from Jupiter's gravity, which squeezes and stretches Io as it orbits.",
+      "visual": "jupiter planet"
+    },
+    {
+      "text": "Its solid ground bulges up and down by as much as 100 meters.",
+      "visual": "lava flow",
+      "label": "100 M TIDES"
+    },
+    {
+      "text": "So Io is constantly being repaved with fresh lava.",
+      "visual": "molten lava"
+    },
+    {
+      "text": "Some of its lava may be hotter than any erupting on Earth today.",
+      "visual": "volcano lava night"
+    }
+  ],
+  "cta": "Follow for more."
+}

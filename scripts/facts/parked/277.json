@@ -1,0 +1,34 @@
+{
+  "id": "277",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Windiest Planet Is the Farthest One",
+  "hook": "The fastest winds in the solar system blow on Neptune.",
+  "hook_text": "FASTEST WINDS",
+  "hook_visual": "neptune planet",
+  "lines": [
+    {
+      "text": "They can reach about 2,000 kilometers per hour, faster than the speed of sound on Earth.",
+      "visual": "storm clouds timelapse",
+      "label": "2,000 KM/H"
+    },
+    {
+      "text": "That's strange, because Neptune is about 30 times farther from the Sun than we are.",
+      "visual": "sun in space",
+      "label": "30X FARTHER"
+    },
+    {
+      "text": "It gets very little sunlight to drive its weather, yet its storms are wilder than ours.",
+      "visual": "hurricane satellite view"
+    },
+    {
+      "text": "In 1989, Voyager 2 even spotted a dark storm there about as wide as Earth.",
+      "visual": "space probe"
+    },
+    {
+      "text": "And one year on Neptune lasts about 165 Earth years.",
+      "visual": "night sky stars",
+      "label": "165-YEAR YEAR"
+    }
+  ],
+  "cta": "Follow for more."
+}

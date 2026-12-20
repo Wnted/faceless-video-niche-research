@@ -1,0 +1,30 @@
+{
+  "id": "301",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Coldest Temperature Ever Measured on Earth",
+  "hook": "The coldest air temperature ever measured on Earth was minus 89 degrees Celsius.",
+  "hook_text": "-89°C",
+  "hook_visual": "antarctica ice",
+  "lines": [
+    {
+      "text": "It was recorded on July 21, 1983, at Russia's Vostok Station in Antarctica.",
+      "visual": "antarctica snow storm",
+      "label": "VOSTOK STATION"
+    },
+    {
+      "text": "That is about minus 128 degrees Fahrenheit, even colder than dry ice.",
+      "visual": "frozen ice"
+    },
+    {
+      "text": "Satellites later spotted snow surfaces on the East Antarctic plateau that got even colder, near minus 98.",
+      "visual": "antarctica aerial",
+      "label": "-98°C"
+    },
+    {
+      "text": "And under Vostok, beneath about two and a half miles of ice, lies a huge liquid lake.",
+      "visual": "ice glacier",
+      "label": "HIDDEN LAKE"
+    }
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "285",
+  "topic": "space, Earth and extreme nature",
+  "title": "Pluto Has a Giant Heart Made of Ice",
+  "hook": "Pluto has a giant heart on its surface.",
+  "hook_text": "PLUTO'S HEART",
+  "hook_visual": "frozen ice",
+  "lines": [
+    {
+      "text": "NASA's New Horizons probe photographed it during its flyby in 2015.",
+      "visual": "space probe",
+      "label": "NEW HORIZONS"
+    },
+    {
+      "text": "One lobe of the heart is a huge basin of nitrogen ice, about 1,000 kilometers wide.",
+      "visual": "ice glacier",
+      "label": "1,000 KM WIDE"
+    },
+    {
+      "text": "That ice slowly churns and flows, like a glacier.",
+      "visual": "glacier aerial"
+    },
+    {
+      "text": "Pluto also has mountains of water ice and a thin, blue, hazy sky.",
+      "visual": "snowy mountains"
+    },
+    {
+      "text": "All of this on a world only about half as wide as the United States.",
+      "visual": "earth from space"
+    }
+  ],
+  "cta": "Follow for more."
+}

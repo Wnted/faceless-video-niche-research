@@ -1,0 +1,33 @@
+{
+  "id": "279",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Biggest Volcano in the Solar System",
+  "hook": "The biggest volcano in the solar system is on Mars.",
+  "hook_text": "BIGGEST VOLCANO",
+  "hook_visual": "volcano aerial",
+  "lines": [
+    {
+      "text": "It's called Olympus Mons, and it rises about 22 kilometers high.",
+      "visual": "mars surface",
+      "label": "OLYMPUS MONS"
+    },
+    {
+      "text": "That's about two and a half times taller than Mount Everest.",
+      "visual": "mount everest",
+      "label": "2.5X EVEREST"
+    },
+    {
+      "text": "It's also about 600 kilometers wide, roughly the size of Arizona.",
+      "visual": "desert landscape aerial"
+    },
+    {
+      "text": "Its slopes are so gentle that standing on them, the summit would be hidden past the horizon.",
+      "visual": "mountain slope horizon"
+    },
+    {
+      "text": "Mars has the tallest volcano because it has no moving plates, so one hot spot kept piling up lava for ages.",
+      "visual": "lava flow"
+    }
+  ],
+  "cta": "Follow for more."
+}

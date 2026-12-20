@@ -1,0 +1,34 @@
+{
+  "id": "296",
+  "topic": "space, Earth and extreme nature",
+  "title": "Astronauts Lose Bone Mass Every Month in Space",
+  "hook": "In space, astronauts can lose about one percent of their hip bone mass every single month.",
+  "hook_text": "BONES SHRINK",
+  "hook_visual": "astronaut space station",
+  "lines": [
+    {
+      "text": "Your bones stay strong because they carry your weight every time you stand or walk.",
+      "visual": "person walking street"
+    },
+    {
+      "text": "In weightlessness that load disappears, so the body starts breaking bone down faster than it rebuilds it.",
+      "visual": "astronaut floating",
+      "label": "NO WEIGHT"
+    },
+    {
+      "text": "The worst losses hit the hips, spine and legs, the bones that work hardest on Earth.",
+      "visual": "skeleton x-ray",
+      "label": "HIPS AND SPINE"
+    },
+    {
+      "text": "That is why astronauts on the space station exercise about two hours every day.",
+      "visual": "treadmill running",
+      "label": "2 HRS DAILY"
+    },
+    {
+      "text": "Even then, some bone can take years to come back after they land.",
+      "visual": "astronaut landing capsule"
+    }
+  ],
+  "cta": "Follow for more."
+}

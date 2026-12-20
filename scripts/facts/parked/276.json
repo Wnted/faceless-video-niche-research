@@ -1,0 +1,35 @@
+{
+  "id": "276",
+  "topic": "space, Earth and extreme nature",
+  "title": "Uranus Is a Planet Tipped Over on Its Side",
+  "hook": "Uranus spins on its side, tipped over like a rolling ball.",
+  "hook_text": "PLANET ON ITS SIDE",
+  "hook_visual": "uranus planet",
+  "lines": [
+    {
+      "text": "Its axis is tilted about 98 degrees, so its poles point almost straight at the Sun.",
+      "visual": "planet rotating space",
+      "label": "98° TILT"
+    },
+    {
+      "text": "One year on Uranus lasts about 84 Earth years.",
+      "visual": "night sky stars",
+      "label": "84-YEAR YEAR"
+    },
+    {
+      "text": "So each pole gets about 42 years of sunlight, then about 42 years of darkness.",
+      "visual": "polar night darkness",
+      "label": "42 YEARS DARK"
+    },
+    {
+      "text": "Scientists think a giant collision long ago knocked the whole planet over.",
+      "visual": "asteroid impact"
+    },
+    {
+      "text": "Only one spacecraft has ever visited it: Voyager 2, in 1986.",
+      "visual": "space probe",
+      "label": "VOYAGER 2"
+    }
+  ],
+  "cta": "Follow for more."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "294",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Star That Hit Earth From Across the Galaxy",
+  "hook": "In 2004, a dead star tens of thousands of light-years away blasted Earth with energy.",
+  "hook_text": "2004 STAR BLAST",
+  "hook_visual": "neutron star",
+  "lines": [
+    {
+      "text": "It was a magnetar, a neutron star with the strongest magnetic field known in the universe.",
+      "visual": "magnetic field",
+      "label": "MAGNETAR"
+    },
+    {
+      "text": "In a fraction of a second, it gave off about as much energy as the Sun does in 100,000 years.",
+      "visual": "solar flare",
+      "label": "100,000 YEARS"
+    },
+    {
+      "text": "The flash was so strong it briefly disturbed Earth's upper atmosphere from across the galaxy.",
+      "visual": "earth from space"
+    },
+    {
+      "text": "If it had been a few light-years away, it could have stripped away much of our ozone layer.",
+      "visual": "earth atmosphere"
+    }
+  ],
+  "cta": "Follow for more."
+}

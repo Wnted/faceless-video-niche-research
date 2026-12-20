@@ -1,0 +1,33 @@
+{
+  "id": "282",
+  "topic": "space, Earth and extreme nature",
+  "title": "A Moon Bigger Than a Planet",
+  "hook": "Jupiter's moon Ganymede is bigger than the planet Mercury.",
+  "hook_text": "BIGGER THAN MERCURY",
+  "hook_visual": "moon surface",
+  "lines": [
+    {
+      "text": "It's the largest moon in the solar system, about 5,270 kilometers across.",
+      "visual": "full moon",
+      "label": "5,270 KM"
+    },
+    {
+      "text": "It's the only moon known to make its own magnetic field.",
+      "visual": "aurora borealis",
+      "label": "OWN MAGNETIC FIELD"
+    },
+    {
+      "text": "That field gives Ganymede glowing auroras near its poles.",
+      "visual": "northern lights"
+    },
+    {
+      "text": "And under its icy crust, scientists think there's a deep, salty ocean.",
+      "visual": "ice surface"
+    },
+    {
+      "text": "Ganymede is bigger, but it has less than half of Mercury's mass, because so much of it is ice.",
+      "visual": "planet in space"
+    }
+  ],
+  "cta": "Follow for more."
+}

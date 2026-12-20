@@ -1,0 +1,33 @@
+{
+  "id": "303",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why There Are Two High Tides Every Day",
+  "hook": "The Moon's gravity pulls the oceans into two bulges at once, not just one.",
+  "hook_text": "TWO BULGES",
+  "hook_visual": "ocean waves beach",
+  "lines": [
+    {
+      "text": "One bulge faces the Moon, and another forms on the opposite side of Earth.",
+      "visual": "moon over ocean"
+    },
+    {
+      "text": "As Earth spins through both, most coasts get two high tides about every 24 hours and 50 minutes.",
+      "visual": "tide coming in",
+      "label": "2 HIGH TIDES"
+    },
+    {
+      "text": "The Sun pulls on the oceans too, but only about half as strongly as the Moon.",
+      "visual": "sunset ocean"
+    },
+    {
+      "text": "In Canada's Bay of Fundy, the water can rise and fall by about 50 feet.",
+      "visual": "low tide boats",
+      "label": "50 FEET"
+    },
+    {
+      "text": "Even the solid ground under your feet rises and falls a little with the tides.",
+      "visual": "rocky coast"
+    }
+  ],
+  "cta": "Follow for more."
+}

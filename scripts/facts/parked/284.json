@@ -1,0 +1,33 @@
+{
+  "id": "284",
+  "topic": "space, Earth and extreme nature",
+  "title": "Mercury Has Ice Despite Being Closest to the Sun",
+  "hook": "Mercury is the closest planet to the Sun, yet it has ice.",
+  "hook_text": "ICE ON MERCURY",
+  "hook_visual": "mercury planet",
+  "lines": [
+    {
+      "text": "In the daytime its surface reaches about 430 degrees Celsius, hot enough to melt lead.",
+      "visual": "sun surface",
+      "label": "430 °C DAY"
+    },
+    {
+      "text": "With almost no air to hold heat, nights drop to about minus 180 degrees.",
+      "visual": "frozen night",
+      "label": "-180 °C NIGHT"
+    },
+    {
+      "text": "Near its poles, some craters are in permanent shadow and never see sunlight.",
+      "visual": "crater surface"
+    },
+    {
+      "text": "NASA's MESSENGER spacecraft found strong evidence of water ice inside them.",
+      "visual": "ice crystals"
+    },
+    {
+      "text": "That ice seems to sit under a dark layer that helps keep it from vanishing into space.",
+      "visual": "dark crater"
+    }
+  ],
+  "cta": "Follow for more."
+}

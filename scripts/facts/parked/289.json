@@ -1,0 +1,29 @@
+{
+  "id": "289",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Sun Hasn't Finished One Lap Since Dinosaurs",
+  "hook": "The last time the Sun was here, the first dinosaurs were just appearing.",
+  "hook_text": "ONE GALACTIC LAP",
+  "hook_visual": "milky way timelapse",
+  "lines": [
+    {
+      "text": "The Sun is racing around the center of the Milky Way at about 500,000 miles per hour.",
+      "visual": "sun space",
+      "label": "500,000 MPH"
+    },
+    {
+      "text": "Even at that speed, one full lap takes about 230 million years.",
+      "visual": "milky way galaxy",
+      "label": "230 MILLION YEARS"
+    },
+    {
+      "text": "One lap ago, the first dinosaurs were just showing up on Earth.",
+      "visual": "dinosaur fossil"
+    },
+    {
+      "text": "Since then, dinosaurs rose and died out, humans appeared, and our solar system still has not finished its next trip around the galaxy.",
+      "visual": "solar system planets"
+    }
+  ],
+  "cta": "Follow for more."
+}

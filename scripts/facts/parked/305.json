@@ -1,0 +1,30 @@
+{
+  "id": "305",
+  "topic": "space, Earth and extreme nature",
+  "title": "Earth Has a Solid Metal Ball at Its Center",
+  "hook": "Deep inside Earth sits a solid ball of iron and nickel about 1,500 miles wide.",
+  "hook_text": "SOLID METAL",
+  "hook_visual": "earth planet space",
+  "lines": [
+    {
+      "text": "That is roughly 70 percent as wide as the Moon, buried under more than 3,000 miles of rock and liquid metal.",
+      "visual": "moon in space",
+      "label": "70% MOON WIDTH"
+    },
+    {
+      "text": "It is incredibly hot, yet it stays solid because the pressure there is crushing.",
+      "visual": "molten metal",
+      "label": "CRUSHING PRESSURE"
+    },
+    {
+      "text": "Around it swirls an outer core of liquid metal, and that flowing metal helps make Earth's magnetic field.",
+      "visual": "lava flow"
+    },
+    {
+      "text": "Nobody has ever seen it: a Danish scientist named Inge Lehmann discovered it in 1936 from earthquake waves.",
+      "visual": "earthquake seismograph",
+      "label": "FOUND IN 1936"
+    }
+  ],
+  "cta": "Follow for more."
+}

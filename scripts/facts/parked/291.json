@@ -1,0 +1,28 @@
+{
+  "id": "291",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Universe Is Bigger Than Its Age Allows",
+  "hook": "The universe is about 13.8 billion years old, but we can see much farther than 13.8 billion light-years.",
+  "hook_text": "13.8 BILLION YEARS",
+  "hook_visual": "deep space galaxies",
+  "lines": [
+    {
+      "text": "The observable universe is about 93 billion light-years across.",
+      "visual": "universe stars",
+      "label": "93 BILLION LY"
+    },
+    {
+      "text": "That sounds impossible, because nothing can travel faster than light.",
+      "visual": "light beam"
+    },
+    {
+      "text": "But space itself has been stretching the whole time that light was traveling.",
+      "visual": "galaxies space"
+    },
+    {
+      "text": "So the galaxies that sent that ancient light are now much farther away than when it left. The edge we see keeps growing every second.",
+      "visual": "hubble deep field"
+    }
+  ],
+  "cta": "Follow for more."
+}

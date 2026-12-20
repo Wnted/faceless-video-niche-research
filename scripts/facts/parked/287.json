@@ -1,0 +1,33 @@
+{
+  "id": "287",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Oldest Light You Can See With Your Eyes",
+  "hook": "On a dark night, you can see light that is 2.5 million years old.",
+  "hook_text": "2.5 MILLION YEARS",
+  "hook_visual": "andromeda galaxy",
+  "lines": [
+    {
+      "text": "That faint smudge in the sky is the Andromeda Galaxy, our nearest big neighbor.",
+      "visual": "night sky stars",
+      "label": "ANDROMEDA"
+    },
+    {
+      "text": "It sits about 2.5 million light-years away from Earth.",
+      "visual": "galaxy spiral",
+      "label": "2.5M LIGHT-YEARS"
+    },
+    {
+      "text": "So the light hitting your eye left it before modern humans even existed.",
+      "visual": "prehistoric cave"
+    },
+    {
+      "text": "You are not seeing Andromeda as it is. You are seeing a picture from deep in the past.",
+      "visual": "stargazing telescope"
+    },
+    {
+      "text": "It is the most distant thing most people can see without a telescope.",
+      "visual": "person looking sky"
+    }
+  ],
+  "cta": "Follow for more."
+}

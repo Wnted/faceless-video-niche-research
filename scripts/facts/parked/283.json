@@ -1,0 +1,34 @@
+{
+  "id": "283",
+  "topic": "space, Earth and extreme nature",
+  "title": "On Titan It Rains Methane",
+  "hook": "On Saturn's moon Titan, it rains, but not water.",
+  "hook_text": "IT RAINS METHANE",
+  "hook_visual": "rain drops",
+  "lines": [
+    {
+      "text": "Titan is so cold, about minus 179 degrees Celsius, that methane falls as liquid rain.",
+      "visual": "rain clouds",
+      "label": "-179 °C"
+    },
+    {
+      "text": "That rain fills rivers, lakes and seas, the only stable surface liquids we know of beyond Earth.",
+      "visual": "lake aerial view"
+    },
+    {
+      "text": "Its air is thicker than ours, with about 1.5 times Earth's surface pressure.",
+      "visual": "fog clouds",
+      "label": "1.5X PRESSURE"
+    },
+    {
+      "text": "In 2005, the Huygens probe landed there, the farthest landing ever made.",
+      "visual": "space probe",
+      "label": "HUYGENS 2005"
+    },
+    {
+      "text": "Its rivers and seas carved shorelines that look surprisingly like Earth's.",
+      "visual": "river aerial"
+    }
+  ],
+  "cta": "Follow for more."
+}

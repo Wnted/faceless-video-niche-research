@@ -1,0 +1,29 @@
+{
+  "id": "300",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Space Rock That Flattened 80 Million Trees",
+  "hook": "In 1908, an explosion over Siberia knocked down about 80 million trees, and nobody found a crater.",
+  "hook_text": "80 MILLION TREES",
+  "hook_visual": "siberia forest",
+  "lines": [
+    {
+      "text": "A space rock likely burst apart in the air several miles above the ground.",
+      "visual": "meteor night sky",
+      "label": "AIRBURST"
+    },
+    {
+      "text": "The blast flattened forest across about 830 square miles, bigger than New York City.",
+      "visual": "fallen trees forest",
+      "label": "830 SQ MILES"
+    },
+    {
+      "text": "Because it exploded before hitting the ground, it left no big crater behind.",
+      "visual": "forest aerial"
+    },
+    {
+      "text": "It is called the Tunguska event, the largest impact event in recorded history.",
+      "visual": "siberia landscape"
+    }
+  ],
+  "cta": "Follow for more."
+}

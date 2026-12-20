@@ -1,0 +1,29 @@
+{
+  "id": "297",
+  "topic": "space, Earth and extreme nature",
+  "title": "Apollo Astronauts Left 96 Bags of Poop on the Moon",
+  "hook": "The Apollo astronauts left behind 96 bags of human waste on the Moon.",
+  "hook_text": "96 BAGS",
+  "hook_visual": "moon surface",
+  "lines": [
+    {
+      "text": "Every gram mattered for the trip home, so the crews dumped anything they no longer needed.",
+      "visual": "apollo rocket launch",
+      "label": "EVERY GRAM"
+    },
+    {
+      "text": "That meant urine, feces and vomit, sealed in bags and left at the landing sites.",
+      "visual": "moon landing"
+    },
+    {
+      "text": "Next to them sit boots, cameras, tools and even two golf balls Alan Shepard hit in 1971.",
+      "visual": "golf ball swing",
+      "label": "MOON GOLF"
+    },
+    {
+      "text": "Scientists now want to study those bags, to see if any microbes survived decades on the Moon.",
+      "visual": "scientist microscope lab"
+    }
+  ],
+  "cta": "Follow for more."
+}

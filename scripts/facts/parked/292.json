@@ -1,0 +1,29 @@
+{
+  "id": "292",
+  "topic": "space, Earth and extreme nature",
+  "title": "This Star Would Swallow Mars If It Replaced the Sun",
+  "hook": "There is a star so big it would swallow Mars if it replaced our Sun.",
+  "hook_text": "BIGGER THAN MARS ORBIT",
+  "hook_visual": "red giant star",
+  "lines": [
+    {
+      "text": "It is called Betelgeuse, the bright red star in the shoulder of Orion.",
+      "visual": "orion constellation",
+      "label": "BETELGEUSE"
+    },
+    {
+      "text": "It is a red supergiant, hundreds of times wider than the Sun, even though it is only millions of years old, a baby compared to our Sun.",
+      "visual": "red star"
+    },
+    {
+      "text": "And it is near the end of its life. One day it will explode as a supernova.",
+      "visual": "supernova explosion",
+      "label": "SUPERNOVA"
+    },
+    {
+      "text": "When it does, it could shine bright enough to see during the day.",
+      "visual": "daytime sky"
+    }
+  ],
+  "cta": "Follow for more."
+}

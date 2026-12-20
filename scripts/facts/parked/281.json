@@ -1,0 +1,33 @@
+{
+  "id": "281",
+  "topic": "space, Earth and extreme nature",
+  "title": "This Moon Hides More Water Than Earth",
+  "hook": "Jupiter's moon Europa may hold twice as much water as all of Earth's oceans.",
+  "hook_text": "2X EARTH'S OCEANS",
+  "hook_visual": "frozen ice",
+  "lines": [
+    {
+      "text": "It's hidden in a salty ocean under a shell of ice many kilometers thick.",
+      "visual": "ice cracks",
+      "label": "SALTY OCEAN"
+    },
+    {
+      "text": "Jupiter's gravity flexes the moon, which helps keep that water from freezing.",
+      "visual": "jupiter planet"
+    },
+    {
+      "text": "That makes Europa one of the best places to look for life beyond Earth.",
+      "visual": "underwater ocean"
+    },
+    {
+      "text": "NASA's Europa Clipper spacecraft launched in 2024 to study it up close.",
+      "visual": "rocket launch",
+      "label": "EUROPA CLIPPER"
+    },
+    {
+      "text": "Its icy surface is crisscrossed by long cracks and ridges.",
+      "visual": "ice cracks closeup"
+    }
+  ],
+  "cta": "Follow for more."
+}

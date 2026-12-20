@@ -1,0 +1,30 @@
+{
+  "id": "290",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Monster Hiding at the Center of Our Galaxy",
+  "hook": "At the center of our galaxy sits a black hole four million times heavier than the Sun.",
+  "hook_text": "4 MILLION SUNS",
+  "hook_visual": "black hole",
+  "lines": [
+    {
+      "text": "It is called Sagittarius A star, and it lies about 27,000 light-years away from us.",
+      "visual": "galaxy center",
+      "label": "SAGITTARIUS A*"
+    },
+    {
+      "text": "Astronomers proved it was there by watching stars whip around an invisible object at incredible speeds.",
+      "visual": "stars night sky"
+    },
+    {
+      "text": "That work won the Nobel Prize in Physics in 2020.",
+      "visual": "nobel prize medal",
+      "label": "NOBEL 2020"
+    },
+    {
+      "text": "And in 2022, a network of radio telescopes working together like one dish the size of Earth finally took its picture.",
+      "visual": "radio telescope",
+      "label": "2022"
+    }
+  ],
+  "cta": "Follow for more."
+}

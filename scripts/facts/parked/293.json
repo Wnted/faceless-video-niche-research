@@ -1,0 +1,29 @@
+{
+  "id": "293",
+  "topic": "space, Earth and extreme nature",
+  "title": "How Long to Reach the Nearest Star?",
+  "hook": "Our most distant spacecraft would need over 70,000 years to reach the nearest star.",
+  "hook_text": "70,000 YEARS",
+  "hook_visual": "spacecraft space",
+  "lines": [
+    {
+      "text": "The closest star to the Sun is Proxima Centauri, about 4.2 light-years away.",
+      "visual": "star field",
+      "label": "4.2 LIGHT-YEARS"
+    },
+    {
+      "text": "That is roughly 25 trillion miles, so far that even light needs years to cross it.",
+      "visual": "outer space"
+    },
+    {
+      "text": "Voyager 1 has been flying away from us since 1977.",
+      "visual": "rocket launch",
+      "label": "VOYAGER 1"
+    },
+    {
+      "text": "At its speed of about 38,000 miles per hour, it would still need more than 70,000 years. Light makes the same trip in just over four.",
+      "visual": "beam of light"
+    }
+  ],
+  "cta": "Follow for more."
+}

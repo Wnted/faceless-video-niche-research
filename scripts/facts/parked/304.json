@@ -1,0 +1,29 @@
+{
+  "id": "304",
+  "topic": "space, Earth and extreme nature",
+  "title": "Astronauts Drink Their Own Recycled Pee",
+  "hook": "On the space station, yesterday's urine becomes today's drinking water.",
+  "hook_text": "PEE TO WATER",
+  "hook_visual": "international space station",
+  "lines": [
+    {
+      "text": "The station has no tap and no river, so it has to recycle almost every drop of water on board.",
+      "visual": "rocket launch"
+    },
+    {
+      "text": "Special machines clean urine, sweat and even the moisture from astronauts' breath.",
+      "visual": "water purification",
+      "label": "SWEAT AND BREATH"
+    },
+    {
+      "text": "In 2023, NASA said the system recovers about 98 percent of the water.",
+      "visual": "water glass pouring",
+      "label": "98 PERCENT"
+    },
+    {
+      "text": "It tastes like ordinary water, and NASA engineers say it is cleaner than a lot of tap water on Earth.",
+      "visual": "astronaut drinking water"
+    }
+  ],
+  "cta": "Follow for more."
+}

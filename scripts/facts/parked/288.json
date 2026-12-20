@@ -1,0 +1,29 @@
+{
+  "id": "288",
+  "topic": "space, Earth and extreme nature",
+  "title": "Our Galaxy Is on a Collision Course",
+  "hook": "Our galaxy is going to crash into another galaxy.",
+  "hook_text": "GALAXY CRASH",
+  "hook_visual": "galaxy collision",
+  "lines": [
+    {
+      "text": "The Andromeda Galaxy is heading toward the Milky Way at about 250,000 miles per hour.",
+      "visual": "andromeda galaxy",
+      "label": "250,000 MPH"
+    },
+    {
+      "text": "Astronomers estimate they could start merging in about 4 to 5 billion years, though newer studies say it is not a sure thing.",
+      "visual": "milky way night",
+      "label": "4-5 BILLION YEARS"
+    },
+    {
+      "text": "But stars are so far apart that almost none of them will actually hit each other.",
+      "visual": "star field"
+    },
+    {
+      "text": "Instead, the two spiral galaxies would slowly blend into one giant ball of stars, and the night sky would be filled with new lights.",
+      "visual": "spiral galaxy"
+    }
+  ],
+  "cta": "Follow for more."
+}

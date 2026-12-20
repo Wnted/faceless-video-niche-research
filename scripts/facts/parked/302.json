@@ -1,0 +1,34 @@
+{
+  "id": "302",
+  "topic": "space, Earth and extreme nature",
+  "title": "What the Colors of the Northern Lights Mean",
+  "hook": "The green of the northern lights comes from oxygen being hit by particles from the Sun.",
+  "hook_text": "GREEN = OXYGEN",
+  "hook_visual": "northern lights",
+  "lines": [
+    {
+      "text": "The Sun constantly blows out charged particles called the solar wind.",
+      "visual": "sun solar flare",
+      "label": "SOLAR WIND"
+    },
+    {
+      "text": "Earth's magnetic field steers some of them toward the poles, where they crash into the air.",
+      "visual": "aurora borealis"
+    },
+    {
+      "text": "Oxygen glows green lower down, and red very high up, more than about 150 miles above you.",
+      "visual": "red aurora sky",
+      "label": "RED UP HIGH"
+    },
+    {
+      "text": "Nitrogen can add blue and purple edges to the lights.",
+      "visual": "purple aurora"
+    },
+    {
+      "text": "And Earth is not alone: Jupiter has auroras bigger than our whole planet.",
+      "visual": "jupiter planet",
+      "label": "JUPITER TOO"
+    }
+  ],
+  "cta": "Follow for more."
+}
