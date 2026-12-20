@@ -343,6 +343,8 @@ def main():
     if space and sum(map(is_space, picked)) < SPACE_SHARE * len(picked):
         print("space-first: too few space chapters, normal hook"); space, hook = False, plain_hook
     elif space: print("space-first episode:", hook)
+    if space:  # Blender 3D space shots (landscape), 1 per chapter, <= 10 min of Blender per episode; fail soft to stock
+        bkw["visual_3d"] = "on"; facts.B3D_LAND_LEFT = 600
     park_ids = {sc["id"] for sc in parked(ch)}
     print(f"plan: {ts(t_intro + t)} ({t_intro + t:.0f} s) from {len(picked)} scripts: "
           + ", ".join(f"{sc['id']}{'(parked)' if sc['id'] in park_ids else ''}" for sc in picked))

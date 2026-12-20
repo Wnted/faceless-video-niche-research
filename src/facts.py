@@ -363,8 +363,9 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     for at, a in audio:
         i = int(max(0, at) * R.SR); e = min(len(mix), i + len(a)); mix[i:e] += a[: e - i]
     wav = Path(tmp) / "a.wav"; R.write_wav(wav, mix[: int(total * R.SR)])
-    global LAST_3D
-    LAST_3D = plan_3d(segs) if visual_3d == "on" and not land else {}
+    global LAST_3D, B3D_LAND_LEFT
+    # landscape (long-form chapters): 1 shot per chapter, from the episode-wide B3D_LAND_LEFT budget
+    LAST_3D = plan_3d(segs, 1 if land else B3D_MAX) if visual_3d == "on" and (not land or B3D_LAND_LEFT > 30) else {}
     b3d_spent = 0.0  # Blender render seconds this video (B3D_BUDGET)
     # visuals: a line over ~4 s is split into 2-3 pieces (different clips), each with a slow zoom
     inputs, filters, k, first_clip = [], [], 0, None
@@ -378,12 +379,14 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         for pi in range(n):
             pd = dur / n; clip = None
             if pi == 0 and si in LAST_3D:
-                if b3d_spent < B3D_BUDGET:
+                cap = min(B3D_BUDGET, B3D_LAND_LEFT) if land else B3D_BUDGET
+                if b3d_spent < cap:
                     import blender3d
                     t3 = time.time()
                     clip = blender3d.render(LAST_3D[si], math.ceil(pd * 2) / 2, Path(tmp) / f"b3d{k}.mp4", seed=seed + si,
-                                            timeout=B3D_BUDGET - b3d_spent)  # hard cap: B3D_BUDGET s of Blender per video
+                                            timeout=cap - b3d_spent, landscape=land)  # hard cap: B3D_BUDGET s of Blender per video
                     b3d_spent += time.time() - t3
+                    if land: B3D_LAND_LEFT -= time.time() - t3
                 if not clip: LAST_3D[si] = None  # fell back to stock
             if not clip: clip = pexels_clip(queries[pi], pd, tmp, used, rng, land)
             if not clip and pi: clip = pexels_clip(s["visual"] + " closeup", pd, tmp, used, rng, land)
@@ -477,6 +480,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
 LAST_SOURCES = set()  # clip sources ("px" Pexels, "pb" Pixabay) used by the last build()
 LAST_3D = {}  # segment index -> Blender scene spec actually used by the last build() (visual_3d "on")
 B3D_MAX, B3D_BUDGET = 3, 300  # visual_3d: hook + 2 lines at most; <= 5 min of Blender (install + renders) per video
+B3D_LAND_LEFT = 600  # landscape (long-form): Blender seconds left for the whole episode (longform_facts resets it)
 
 
 def has_3d(script):
@@ -490,7 +494,7 @@ def has_3d(script):
         return False
 
 
-def plan_3d(segs):
+def plan_3d(segs, max_shots=None):
     """{segment index: scene spec} for visual_3d "on": the hook if it matches, then lines, B3D_MAX in all, distinct scenes first."""
     try:
         import blender3d
@@ -506,7 +510,7 @@ def plan_3d(segs):
         if seen.get(key_, 0) >= (2 if spec["scene"] == "planet_spin" else 1): continue  # the same 3D shot twice looks cheap
         if seen.get(key_): spec["shot"] = "close"  # 2nd shot of a planet: close pass over the limb instead of the whole planet
         picks[si] = spec; seen[key_] = seen.get(key_, 0) + 1; visuals.add(vis)
-        if len(picks) >= B3D_MAX: break
+        if len(picks) >= (max_shots or B3D_MAX): break
     return picks
 LAST_FRAME = None  # clean frame (jpg) of the last build()'s first stock clip, or None
 

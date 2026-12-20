@@ -72,8 +72,8 @@ def _version():
     except Exception: return "0"
 
 
-def cache_key(spec, seconds, seed):
-    return hashlib.sha1(json.dumps([spec, round(float(seconds), 2), int(seed), _version(), SCALE, FPS],
+def cache_key(spec, seconds, seed, landscape=False):
+    return hashlib.sha1(json.dumps([spec, round(float(seconds), 2), int(seed), _version(), SCALE, FPS] + (["land"] if landscape else []),
                                    sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -92,30 +92,31 @@ def blender_bin():
     return shutil.which("blender")
 
 
-def _ok(path, seconds):
+def _ok(path, seconds, landscape=False):
     try:
         r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=width,height", "-of", "json", str(path)],
                            capture_output=True, text=True, timeout=30)
         j = json.loads(r.stdout or "{}")
         st = (j.get("streams") or [{}])[0]
-        return float(j.get("format", {}).get("duration", 0)) >= seconds - 0.15 and st.get("width") == 1080 and st.get("height") == 1920
+        return float(j.get("format", {}).get("duration", 0)) >= seconds - 0.15 and (st.get("width"), st.get("height")) == ((1920, 1080) if landscape else (1080, 1920))
     except Exception:
         return False
 
 
-def _run(b, spec, seconds, out, seed, engine, timeout=TIMEOUT):
+def _run(b, spec, seconds, out, seed, engine, timeout=TIMEOUT, landscape=False):
     scale, fps = SLOW.get(spec["scene"], (SCALE, FPS))
     cmd = [b, "-b", "--factory-startup", "-noaudio", "-P", str(SCRIPT), "--", "--scene", spec["scene"], "--seconds", f"{seconds:.2f}",
            "--out", str(out), "--seed", str(int(seed)), "--scale", str(scale), "--engine", engine]
     if fps: cmd += ["--fps", str(fps)]
+    if landscape: cmd += ["--landscape"]
     if spec.get("planet"): cmd += ["--planet", spec["planet"]]
     if spec.get("shot"): cmd += ["--shot", spec["shot"]]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     return r.returncode, (r.stdout or "")[-3000:] + (r.stderr or "")[-1000:]
 
 
-def render(spec, seconds, out, seed=0, timeout=None):
-    """Render (or fetch from cache) a 1080x1920 30 fps clip of `spec` lasting >= seconds. Returns out (Path) or None.
+def render(spec, seconds, out, seed=0, timeout=None, landscape=False):
+    """Render (or fetch from cache) a 1080x1920 (landscape: 1920x1080) 30 fps clip of `spec` lasting >= seconds. Returns out (Path) or None.
     timeout = hard wall-clock cap in s for this call incl. a CI install (default TIMEOUT); too little left -> None."""
     t_start = time.time()
     try:
@@ -123,8 +124,8 @@ def render(spec, seconds, out, seed=0, timeout=None):
         seconds = max(1.0, min(12.0, float(seconds)))
         out = Path(out)
         CACHE.mkdir(parents=True, exist_ok=True)
-        cached = CACHE / f"{spec['scene']}-{spec.get('planet', 'x')}{'-' + spec['shot'] if spec.get('shot') else ''}-{cache_key(spec, seconds, seed)}.mp4"
-        if cached.exists() and _ok(cached, seconds):
+        cached = CACHE / f"{spec['scene']}-{spec.get('planet', 'x')}{'-' + spec['shot'] if spec.get('shot') else ''}{'-land' if landscape else ''}-{cache_key(spec, seconds, seed, landscape)}.mp4"
+        if cached.exists() and _ok(cached, seconds, landscape):
             shutil.copyfile(cached, out); STATS["cached"] += 1; return out
         b = blender_bin()
         if not b: return None
@@ -134,9 +135,9 @@ def render(spec, seconds, out, seed=0, timeout=None):
         t0 = time.time()
         tmp = Path(tempfile.mkdtemp(prefix="b3d")) / "clip.mp4"
         # Eevee only: Cycles on CPU without a denoiser (Ubuntu's build has none) takes ~25 s per frame, far over budget
-        code, log = _run(b, spec, seconds, tmp, seed, "eevee", timeout=left)
+        code, log = _run(b, spec, seconds, tmp, seed, "eevee", timeout=left, landscape=landscape)
         took = time.time() - t0; STATS["seconds"] += took
-        if code != 0 or not _ok(tmp, seconds):
+        if code != 0 or not _ok(tmp, seconds, landscape):
             STATS["failed"] += 1
             print(f"blender3d: {spec} failed ({code}) after {took:.0f}s:", " | ".join(l for l in log.splitlines() if "rror" in l or "BLENDER_SCENES" in l)[-300:])
             return None
