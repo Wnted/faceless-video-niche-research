@@ -168,7 +168,7 @@ def watch_minutes(channel):
 
 
 def retention(channel):
-    """Latest avg_s / avg_pct per video from report.py (report_history "_ret_<ch>"), or {}. Info only, not the reward."""
+    """Latest avg_s / avg_pct per video from report.py (report_history "_ret_<ch>"), or {}. Scales the Shorts reward (ret_factor)."""
     try:
         h = json.loads((ROOT / "state" / "report_history.json").read_text())
         for d in sorted(h, reverse=True):
@@ -177,9 +177,28 @@ def retention(channel):
     return {}
 
 
-def reward(views, likes=0, comments=0):
-    """Shorts reward: log views, bonus for engagement (likes+comments drive the Shorts feed)."""
-    return math.log1p(views) + 2 * (likes + 3 * comments) / max(1, views)
+def reward(views, likes=0, comments=0, ret=1.0):
+    """Shorts reward: log views x retention factor (ret_factor, 1.0 = unknown/median), bonus for engagement
+    (likes+comments drive the Shorts feed)."""
+    return math.log1p(views) * ret + 2 * (likes + 3 * comments) / max(1, views)
+
+
+def ret_median(ret):
+    """Channel median avg % viewed (0-150) over videos with retention, or None."""
+    xs = sorted(min(150.0, max(0.0, float(r["avg_pct"]))) for r in (ret or {}).values()
+                if isinstance(r, dict) and isinstance(r.get("avg_pct"), (int, float)))
+    if not xs: return None
+    n = len(xs); return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def ret_factor(pct, med):
+    """Shorts retention multiplier on log views: (0.5 + pct) / (0.5 + channel median pct), pct as a fraction, capped at 150 %
+    (Shorts loop). Missing data -> 1.0 (neutral), so videos without retention are neither helped nor hurt."""
+    try:
+        if pct is None or med is None: return 1.0
+        p = min(1.5, max(0.0, float(pct) / 100)); m = min(1.5, max(0.0, float(med) / 100))
+        return (0.5 + p) / (0.5 + m)
+    except (TypeError, ValueError): return 1.0
 
 
 def update(channel="quiz"):
@@ -206,7 +225,9 @@ def update(channel="quiz"):
     watch = watch_minutes(channel) if channel.endswith("_long") else {}
     if watch: print(f"[{channel}] reward = log watch minutes ({len(watch)} videos)")
     ret = retention(channel)
-    for v in vids:  # copy retention onto records for format decisions; never touches the reward
+    med = ret_median(ret) if short else None  # Shorts reward = log views x retention factor (arms that hold viewers win)
+    if med is not None: print(f"[{channel}] reward x retention (median {med:.1f}% viewed, {len(ret)} videos)")
+    for v in vids:  # copy retention onto records (Shorts: also scales the reward below via ret_factor)
         r = ret.get(v["id"])
         if isinstance(r, dict):
             for k in ("avg_s", "avg_pct"):
@@ -225,8 +246,10 @@ def update(channel="quiz"):
                 v["views_24h"] = raw[v["id"]]; v["eng_24h"] = eng[v["id"]]; v["age_24h"] = round(age[v["id"]], 1)
             if "views_24h" in v:
                 lk, cm = (v.get("eng_24h") or [0, 0])[:2]
-                v["reward"] = round(reward(v["views_24h"], lk, cm), 3)
-            else: v["reward"] = round(views[v["id"]], 3)
+                vw = v["views_24h"]
+            else: vw, (lk, cm) = raw[v["id"]], eng[v["id"]]
+            f = ret_factor(v.get("avg_pct") if v["id"] in ret else None, med)
+            v["reward"] = round(reward(vw, lk, cm, f), 3)
             if v.get("views_24h", v["views"]) < DUD_VIEWS: v["dud"] = True
             else: v.pop("dud", None)  # derived flag: a no-24h video that later passes 20 views is no longer a dud
         else: v["reward"] = round(views[v["id"]], 3)

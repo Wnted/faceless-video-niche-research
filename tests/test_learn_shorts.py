@@ -148,7 +148,7 @@ def test_slot_bucket():
         assert ns["slot_bucket"](dt.datetime(2026, 12, 19, h, 0, tzinfo=dt.timezone.utc)) == b
 
 
-def test_retention_copied_not_in_reward(monkeypatch, tmp_path):
+def test_retention_copied_and_scales_reward(monkeypatch, tmp_path):
     vids = [{"id": "A", "published": ago(30), "arms": {"format": "emoji"}}, {"id": "Y", "published": ago(10), "arms": {"format": "emoji"}}]
     setup(monkeypatch, tmp_path, vids, {"A": 500, "Y": 50})
     learn.update("quiz")
@@ -159,7 +159,40 @@ def test_retention_copied_not_in_reward(monkeypatch, tmp_path):
     learn.update("quiz")
     got = {v["id"]: v for v in load(tmp_path, "videos.json")}
     assert got["A"]["avg_s"] == 12.5 and got["A"]["avg_pct"] == 83.0 and got["Y"]["avg_pct"] == 70.0
-    assert got["A"]["reward"] == r0  # retention is info only, not part of the reward
-    (tmp_path / "state" / "report_history.json").write_text("not json")  # fail soft
+    assert got["A"]["reward"] > r0  # 83 % vs channel median 76.5 %: holds viewers better -> higher reward
+    (tmp_path / "state" / "report_history.json").write_text("not json")  # fail soft: back to views only
     learn.update("quiz")
-    assert load(tmp_path, "videos.json")[0]["avg_s"] == 12.5
+    got = load(tmp_path, "videos.json")[0]
+    assert got["avg_s"] == 12.5 and got["reward"] == r0
+
+
+def test_ret_factor_and_median():
+    assert learn.ret_factor(None, 50) == 1.0 and learn.ret_factor(80, None) == 1.0 and learn.ret_factor("x", 50) == 1.0
+    assert learn.ret_factor(50, 50) == 1.0
+    assert learn.ret_factor(100, 50) > 1.0 > learn.ret_factor(20, 50)
+    assert learn.ret_factor(400, 50) == learn.ret_factor(150, 50)  # loops capped at 150 %
+    assert learn.ret_median({}) is None and learn.ret_median({"a": {"avg_s": 3}}) is None
+    assert learn.ret_median({"a": {"avg_pct": 40}, "b": {"avg_pct": 60}, "c": {"avg_pct": 90}}) == 60
+    assert learn.ret_median({"a": {"avg_pct": 40}, "b": {"avg_pct": 60}}) == 50
+
+
+def test_retention_scales_shorts_reward(monkeypatch, tmp_path):
+    vids = [{"id": "H", "published": ago(30), "arms": {"format": "emoji"}},    # holds viewers
+            {"id": "L", "published": ago(30), "arms": {"format": "trivia"}},   # same views, viewers swipe away
+            {"id": "N", "published": ago(30), "arms": {"format": "listfill"}}]  # no retention data: neutral
+    setup(monkeypatch, tmp_path, vids, {"H": 1000, "L": 1000, "N": 1000})
+    (tmp_path / "state" / "report_history.json").write_text(json.dumps(
+        {"2026-12-20": {"_ret_quiz": {"H": {"avg_s": 30, "avg_pct": 90}, "L": {"avg_s": 10, "avg_pct": 30}}}}))
+    learn.update("quiz")
+    got = {v["id"]: v for v in load(tmp_path, "videos.json")}
+    assert got["H"]["avg_pct"] == 90 and got["H"]["reward"] > got["N"]["reward"] > got["L"]["reward"]
+    assert got["N"]["reward"] == round(learn.reward(1000), 3)
+    w = load(tmp_path, "weights.json")["format"]
+    assert w["emoji"][1] > w["trivia"][1]
+
+
+def test_no_retention_history_is_views_only(monkeypatch, tmp_path):
+    vids = [{"id": "A", "published": ago(30), "arms": {"format": "emoji"}}]
+    setup(monkeypatch, tmp_path, vids, {"A": (500, 10, 2)})
+    learn.update("quiz")
+    assert load(tmp_path, "videos.json")[0]["reward"] == round(learn.reward(500, 10, 2), 3)
