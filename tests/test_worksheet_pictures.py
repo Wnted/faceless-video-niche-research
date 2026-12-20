@@ -90,4 +90,64 @@ def test_new_packs_shape():
         assert [q["difficulty"] for q in WS.pick_questions(pk, random.Random(3))] == ["easy"] * 3 + ["medium"] * 4 + ["hard"] * 3
         assert all(q.get("wrong") for q in pk["questions"] if q["difficulty"] == "medium")
     rof = WS.find_pack("real_or_fake_flags")["questions"]
-    assert sum(1 for q in rof if q["img"].get("fake")) == 5 and sum(1 for q in rof if not q["img"].get("fake")) == 5
+    nf = sum(1 for q in rof if q["img"].get("fake"))
+    assert abs(nf - (len(rof) - nf)) <= 2  # about half real, half fake
+
+
+@pytest.mark.parametrize("pid", PICTURE_PACKS)
+def test_picture_packs_big_enough(pid):
+    """24-30 rows so videos from one pack don't all show the same 10, enough of every level for 3 / 4 / 3,
+    no country / movie twice (two rows could land on one page)."""
+    qs = WS.find_pack(pid)["questions"]
+    assert 24 <= len(qs) <= 30
+    by = {d: sum(q["difficulty"] == d for q in qs) for d in ("easy", "medium", "hard")}
+    assert by["easy"] >= 5 and by["medium"] >= 7 and by["hard"] >= 5
+    keys = [q["img"].get("flag") or q["a"] for q in qs]
+    assert len(keys) == len(set(keys))
+    seen = {tuple(sorted(q["a"] for q in WS.pick_questions(WS.find_pack(pid), random.Random(s)))) for s in range(40)}
+    assert len(seen) >= 30  # different pages per seed
+
+
+def test_real_or_fake_balance():
+    pk = WS.find_pack("real_or_fake_flags")
+    assert pk["balance"] == "fake"
+    for s in range(400):
+        qs = WS.pick_questions(pk, random.Random(s))
+        real = sum(1 for q in qs if not q["img"].get("fake"))
+        assert 4 <= real <= 6, (s, real)
+        assert [q["difficulty"] for q in qs] == ["easy"] * 3 + ["medium"] * 4 + ["hard"] * 3
+        assert len({q["img"]["flag"] for q in qs}) == 10
+
+
+def test_balance_swaps_to_range():
+    """A pack picking 9 fakes ends at 6 (same levels), one with 0 fakes at 4."""
+    qs = [{"q": f"{d}{i}", "a": "x", "difficulty": d, "img": {"flag": "jp", "fake": "swap" if i < 6 else None}}
+          for d in ("easy", "medium", "hard") for i in range(10)]
+    pk = {"balance": "fake", "questions": qs}
+    for s in range(50):
+        out = WS.pick_questions(pk, random.Random(s))
+        assert 4 <= sum(1 for q in out if q["img"]["fake"]) <= 6
+
+
+def _pick_before_balance(pack, rng, n=10):
+    """pick_questions as it was on main before "balance" (48aff7e), frozen here: text packs must not change."""
+    by = {d: [q for q in pack["questions"] if q.get("difficulty") == d] for d in ("easy", "medium", "hard")}
+    for v in by.values(): rng.shuffle(v)
+    want = {"easy": 3, "medium": 4, "hard": 3}
+    out = []
+    for d in ("easy", "medium", "hard"):
+        out += by[d][: want[d]]
+    rest = [q for d in ("easy", "medium", "hard") for q in by[d] if q not in out]
+    out += rest[: n - len(out)]
+    order = {"easy": 0, "medium": 1, "hard": 2}
+    return sorted(out[:n], key=lambda q: order.get(q.get("difficulty"), 1))
+
+
+@pytest.mark.parametrize("pid", ["usa", "bible", "opposites", "flags_by_sight", "emoji_movies"])
+def test_unbalanced_packs_pick_same_as_before(pid):
+    pk = WS.find_pack(pid)
+    assert "balance" not in pk
+    for s in range(60):
+        a, b = random.Random(s), random.Random(s)
+        assert WS.pick_questions(pk, a) == _pick_before_balance(pk, b)
+        assert a.random() == b.random()  # same rng state after, so the rest of the video (title etc.) is unchanged

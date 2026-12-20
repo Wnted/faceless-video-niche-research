@@ -669,8 +669,30 @@ def pick_questions(pack, rng, n=N_Q):
         out += by[d][: want[d]]
     rest = [q for d in ("easy", "medium", "hard") for q in by[d] if q not in out]
     out += rest[: n - len(out)]
+    out = out[:n]
+    if pack.get("balance"): out = _balance(pack, out, rng)
     order = {"easy": 0, "medium": 1, "hard": 2}
-    out = sorted(out[:n], key=lambda q: order.get(q.get("difficulty"), 1))
+    out = sorted(out, key=lambda q: order.get(q.get("difficulty"), 1))
+    return out
+
+
+def _balance(pack, out, rng, lo=0.4, hi=0.6):
+    """Pack "balance": "<img key>" (real_or_fake_flags: "fake"): keep the picked rows with that key set between 40% and
+    60% (4-6 of 10 FAKE), swapping a row of the majority side for an unpicked one of the same difficulty. Only packs
+    with "balance" call this, so every other pack keeps the exact same questions per seed."""
+    key = pack["balance"]
+    has = lambda q: bool((q.get("img") or {}).get(key))
+    n = len(out); lo_n, hi_n = math.ceil(lo * n), math.floor(hi * n)
+    out = list(out)
+    for _ in range(n):
+        k = sum(map(has, out))
+        if lo_n <= k <= hi_n: break
+        want = k < lo_n  # True: need more rows with the key
+        swaps = [(i, q) for i, q in enumerate(out) if has(q) != want
+                 for q in [r for r in pack["questions"] if has(r) == want and r not in out
+                           and r.get("difficulty") == out[i].get("difficulty")]]
+        if not swaps: break
+        i, q = rng.choice(swaps); out[i] = q
     return out
 
 
