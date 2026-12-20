@@ -175,7 +175,7 @@ def hits_section():
 LAUNCH = dt.date(2027, 7, 11)          # owner turns 18: AdSense can switch on from here
 YPP_SUBS, OFF_TRACK_RATIO = 1000, 0.7
 LIVE = ("quiz", "facts")
-PLAN_WEEK = {"quiz": 3, "facts": 4}    # long-form uploads per week
+PLAN_WEEK = {"quiz": 2, "facts": 4}    # long-form uploads per week (quiz: native Wed+Sat; Sunday recut compilation paused 2026-12-20)
 LONG_WF = {"longform-quiz.yml": "quiz", "longform.yml": "quiz", "longform-facts.yml": "facts",
            "longform-explained.yml": "facts", "longform-sleep.yml": "facts"}
 FORMAT_WF = {"longform": "longform.yml", "longform_native": "longform-quiz.yml", "longform_explained": "longform-explained.yml",

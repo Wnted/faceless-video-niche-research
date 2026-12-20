@@ -4,6 +4,7 @@ Long-form pays far more per view than Shorts ($2-10 vs $0.03-0.07 per 1k) and it
 toward the YouTube Partner Program. Usage (in GitHub Actions, needs GH_TOKEN):
   python src/longform.py --out out [--min 3] [--min-sec 510] [--max-sec 720]
 Writes out/long-<stamp>.mp4, a thumbnail and metadata JSON for upload_youtube.py.
+Paused 2026-12-20 (recut Shorts = YouTube "reused content" risk at YPP review): exits 0 unless FORCE_COMPILATION=1.
 """
 import argparse, datetime as dt, json, os, subprocess, sys, tempfile
 from pathlib import Path
@@ -63,6 +64,9 @@ def thumbnail(frame, nq, path):
 
 
 def main():
+    if os.environ.get("FORCE_COMPILATION") != "1":  # before anything else: no render, no upload
+        print("paused: compilation of recut Shorts is off (reused-content risk); set FORCE_COMPILATION=1 to run")
+        return 0
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out"); ap.add_argument("--min", type=int, default=8)
     ap.add_argument("--min-sec", type=float, default=510); ap.add_argument("--max-sec", type=float, default=720)
