@@ -38,7 +38,36 @@ def next_script(channel="facts"):
         recent = set()
     if recent:  # hit streak: follow-ups of a recent hit post first (stable, keeps file order otherwise)
         scripts.sort(key=lambda fs: 0 if str(fs[1].get("follows", "")).strip().lower() in recent else 1)
+    elif channel in TOPIC_MIX:
+        scripts = _alternate_topic(channel, scripts)
     return scripts[0]
+
+
+# Jacob 2026-12-20: mix topics on facts (only facts Short >1k views was space, 1,926; everyday objects avg ~300).
+# The next Short takes a different topic than the last upload when the queue has one, so topics alternate 1:1
+# and the per-arm "topic" row in report.md compares them.
+TOPIC_MIX = {"facts"}
+
+
+def _last_topic(channel):
+    try:
+        v = json.loads((ROOT / "state" / f"videos_{channel}.json").read_text())
+        v = v if isinstance(v, list) else list(v.values())
+        v = [r for r in v if isinstance(r, dict) and (r.get("arms") or {}).get("topic")]
+        v.sort(key=lambda r: str(r.get("published") or ""))
+        return v[-1]["arms"]["topic"] if v else None
+    except Exception:
+        return None
+
+
+def _alternate_topic(channel, scripts):
+    last = _last_topic(channel)
+    if not last:
+        return scripts
+    other = [fs for fs in scripts if fs[1].get("topic") and fs[1].get("topic") != last]
+    if not other:
+        return scripts
+    return [other[0]] + [fs for fs in scripts if fs is not other[0]]
 
 
 def mark_done(path):
