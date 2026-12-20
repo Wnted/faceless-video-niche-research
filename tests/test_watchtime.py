@@ -44,3 +44,19 @@ def test_report_section_with_watch():
     assert "Watch time: 8.0 h" in out and "Subscribers gained from these videos: 4 (50.0 per 1k views)" in out
     out = "\n".join(report.channel_section("facts", vids, stats, {}, dt.date.today().isoformat()))
     assert "| 10 | - | - |" in out and "Compilation" not in out
+
+
+def test_retention_columns_and_snap():
+    pub = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=3)).isoformat()
+    vids = [{"id": f"S{i}", "published": pub, "arms": {"voice": "a" if i < 3 else "b"}} for i in range(6)]
+    stats = {v["id"]: {"title": "t", "views": 100 * (i + 1), "likes": 1, "comments": 0} for i, v in enumerate(vids)}
+    # fake Analytics rows as watchtime.per_video returns them; S5 has no retention fields (fails soft to "-")
+    watch = {v["id"]: {"minutes": 5.0, "avg_s": 10.0 + i, "avg_pct": 50.0 + 10 * i, "subs": 0} for i, v in enumerate(vids[:5])}
+    watch["S5"] = {"minutes": 5.0}
+    out = "\n".join(report.channel_section("facts", vids, stats, {}, dt.date.today().isoformat(), watch))
+    assert "| Views | Likes | Avg % viewed | Avg s | Title | Arms |" in out
+    assert "| 500 | 1 | 90% | 14 |" in out and "| 600 | 1 | - | - |" in out  # Best 5 rows
+    assert "Avg % viewed | Avg s |" in out.split("Per arm")[1]
+    assert "| voice | a | 3 | 200 | 5 | 0.0 | 60% | 11 |" in out and "| voice | b | 3 | 500 | 5 | 0.0 | 85% | 14 |" in out
+    assert report.retention_snap(watch) == {f"S{i}": {"avg_s": 10.0 + i, "avg_pct": 50.0 + 10 * i} for i in range(5)}
+    assert report.retention_snap(None) == {}

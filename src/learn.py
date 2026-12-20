@@ -167,6 +167,16 @@ def watch_minutes(channel):
     return {}
 
 
+def retention(channel):
+    """Latest avg_s / avg_pct per video from report.py (report_history "_ret_<ch>"), or {}. Info only, not the reward."""
+    try:
+        h = json.loads((ROOT / "state" / "report_history.json").read_text())
+        for d in sorted(h, reverse=True):
+            if h[d].get("_ret_" + channel): return h[d]["_ret_" + channel]
+    except Exception as e: print(f"[{channel}] retention unavailable: {str(e)[:100]}")
+    return {}
+
+
 def reward(views, likes=0, comments=0):
     """Shorts reward: log views, bonus for engagement (likes+comments drive the Shorts feed)."""
     return math.log1p(views) + 2 * (likes + 3 * comments) / max(1, views)
@@ -195,6 +205,12 @@ def update(channel="quiz"):
     # long-form: reward = log watch minutes (the YPP goal) once report.py has them; videos without minutes yet are skipped
     watch = watch_minutes(channel) if channel.endswith("_long") else {}
     if watch: print(f"[{channel}] reward = log watch minutes ({len(watch)} videos)")
+    ret = retention(channel)
+    for v in vids:  # copy retention onto records for format decisions; never touches the reward
+        r = ret.get(v["id"])
+        if isinstance(r, dict):
+            for k in ("avg_s", "avg_pct"):
+                if r.get(k) is not None: v[k] = r[k]
     scored = []
     for v in ripe:
         if v["id"] not in views: continue

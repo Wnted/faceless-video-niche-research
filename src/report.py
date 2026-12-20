@@ -6,7 +6,8 @@ Per channel env (set by .github/workflows/report.yml):
   YT_API_KEY is used instead (public stats). A channel with neither, or no videos, is skipped.
 Cost: videos.list part=statistics,snippet,status,contentDetails, 50 ids per call = 1 quota unit per call.
 Writes state/report.md and state/report_history.json ({date: {channel: {video_id: views}}}; long-form watch minutes
-under "_watch_<ch>_long": {video_id: minutes}, which learn.py uses as the long-form reward).
+under "_watch_<ch>_long": {video_id: minutes}, which learn.py uses as the long-form reward; retention per video under
+"_ret_<ch>": {video_id: {"avg_s", "avg_pct"}}, which learn.py copies onto state/videos*.json records, not into the reward).
 """
 import datetime as dt, json, os, re, sys
 from pathlib import Path
@@ -102,6 +103,20 @@ def diversity_line(vids):
             f"{d('hook_layout')} hook layouts, {d('caption_look')} looks, {d('voice')} voices")
 
 
+def retention_snap(watch):
+    """{id: {"avg_s", "avg_pct"}} from watchtime.per_video rows (report_history "_ret_<ch>"); rows without them are skipped."""
+    out = {}
+    for i, w in (watch or {}).items():
+        try: out[i] = {"avg_s": round(float(w["avg_s"]), 1), "avg_pct": round(float(w["avg_pct"]), 1)}
+        except (KeyError, TypeError, ValueError): pass
+    return out
+
+
+def _avg(xs, fmt):
+    xs = [x for x in xs if x is not None]
+    return fmt.format(sum(xs) / len(xs)) if xs else "-"
+
+
 def channel_section(ch, vids, stats, hist, today, watch=None):
     watch = watch or {}
     rows = [{**v, **stats[v["id"]], **watch.get(v["id"], {})} for v in vids if v["id"] in stats]
@@ -124,9 +139,9 @@ def channel_section(ch, vids, stats, hist, today, watch=None):
     if not rows: return L
     rows.sort(key=lambda r: r["views"], reverse=True)
     def table(title, rs):
-        out = [f"**{title}**", "", "| Views | Likes | Title | Arms |", "|---:|---:|---|---|"]
+        out = [f"**{title}**", "", "| Views | Likes | Avg % viewed | Avg s | Title | Arms |", "|---:|---:|---:|---:|---|---|"]
         for r in rs:
-            out.append(f"| {r['views']:,} | {r['likes']} | [{r['title'].replace('|', '/')[:70]}](https://youtube.com/shorts/{r['id']}) | {arm_label(r.get('arms', {}))} |")
+            out.append(f"| {r['views']:,} | {r['likes']} | {_avg([r.get('avg_pct')], '{:.0f}%')} | {_avg([r.get('avg_s')], '{:.0f}')} | [{r['title'].replace('|', '/')[:70]}](https://youtube.com/shorts/{r['id']}) | {arm_label(r.get('arms', {}))} |")
         return out + [""]
     L += table("Best 5", rows[:5])
     if len(rows) > 5: L += table("Worst 5", rows[::-1][:5])
@@ -136,20 +151,21 @@ def channel_section(ch, vids, stats, hist, today, watch=None):
     acc = {}
     for r in ripe:
         for dim, opt in r.get("arms", {}).items():
-            acc.setdefault(dim, {}).setdefault(str(opt), []).append((r["views"], r.get("minutes"), r.get("subs")))
+            acc.setdefault(dim, {}).setdefault(str(opt), []).append((r["views"], r.get("minutes"), r.get("subs"), r.get("avg_pct"), r.get("avg_s")))
         if r.get("script") and not ch.startswith("quiz"):  # writer pattern (fix_chain 45-90 s vs 35 s hidden_story ...)
-            acc.setdefault("pattern", {}).setdefault(script_pattern(ch, r["script"]), []).append((r["views"], r.get("minutes"), r.get("subs")))
+            acc.setdefault("pattern", {}).setdefault(script_pattern(ch, r["script"]), []).append((r["views"], r.get("minutes"), r.get("subs"), r.get("avg_pct"), r.get("avg_s")))
     L.append(f"**Per arm (avg views, videos older than 48 h: {len(ripe)})**")
     L.append("")
     if not acc: return L + ["_No video older than 48 h yet._", ""]
-    L += ["| Dimension | Option | Videos | Avg views | Avg watch min | Subs per 1k views |", "|---|---|---:|---:|---:|---:|"]
+    L += ["| Dimension | Option | Videos | Avg views | Avg watch min | Subs per 1k views | Avg % viewed | Avg s |",
+          "|---|---|---:|---:|---:|---:|---:|---:|"]
     for dim in sorted(acc):
         for opt, vs in sorted(acc[dim].items(), key=lambda kv: -sum(v[0] for v in kv[1]) / len(kv[1])):
-            m = [x for _, x, _ in vs if x is not None]
-            sv = [(v, s) for v, _, s in vs if s is not None]
+            m = [x[1] for x in vs if x[1] is not None]
+            sv = [(x[0], x[2]) for x in vs if x[2] is not None]
             spk = f"{sum(s for _, s in sv) * 1000 / max(1, sum(v for v, _ in sv)):.1f}" if sv else "-"
             L.append(f"| {dim} | {opt.replace('|', '/')[:50]} | {len(vs)} | {sum(v[0] for v in vs) / len(vs):,.0f} | "
-                     f"{f'{sum(m) / len(m):,.0f}' if m else '-'} | {spk} |")
+                     f"{f'{sum(m) / len(m):,.0f}' if m else '-'} | {spk} | {_avg([x[3] for x in vs], '{:.0f}%')} | {_avg([x[4] for x in vs], '{:.0f}')} |")
     L.append("")
     if ch == "quiz_long":
         try: L += watchtime.format_verdict(rows)
@@ -503,6 +519,8 @@ def main():
         if token:  # watch time (long-form goal) + subs gained per video (Shorts too); fails soft to {} without the scope
             watch = watchtime.per_video([v["id"] for v in vids], token)
             if watch: snap["_watch_" + ch] = {i: round(w["minutes"], 1) for i, w in watch.items()}  # learn.py reward
+            ret = retention_snap(watch)
+            if ret: snap["_ret_" + ch] = ret  # learn.py copies onto video records (not the reward)
         watch_by[ch] = watch
         sections[ch] = channel_section(ch, vids, stats, hist, today, watch)
         gain, _ = views_7d(ch, snap[ch], hist, today)
