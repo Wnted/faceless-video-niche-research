@@ -1,7 +1,7 @@
 """Weekly 16:9 long-form facts video for the Facts channel (8:30-12:00, chapters, thumbnail).
 
-Re-cuts enough already-posted facts scripts (scripts/facts/done) as widescreen chapters with fresh landscape footage.
-No new writing needed. State: state/longform_facts.json (script ids used). Picks scripts by real TTS length (posted first, then newest queued); exits quietly (no video) if they cannot fill 8:30.
+Cuts facts scripts as widescreen chapters with fresh landscape footage: EN takes never-posted parked scripts first
+(grouped by topic, title names the topic), then newest queued, then already-posted ones. No new writing needed. State: state/longform_facts.json (script ids used). Picks scripts by real TTS length in candidates() order; exits quietly (no video) if they cannot fill 8:30.
 Writes out/longfacts-<stamp>.mp4/.jpg/.json for upload_youtube.py.  --test: short smoke render. --dry: full length, may use queued scripts, no state change.
 --channel facts_es/facts_fr/facts_pt/facts_de/facts_psych: same video in Spanish from scripts/facts_es (state/longform_facts_es.json, out/longfacts_es-*).
 """
@@ -152,19 +152,92 @@ def seg_dur(sc, tts, voice):
     return sum(len(tts(t, voice)) / R.SR + 0.25 for t in texts) + 0.4
 
 
+# Parked facts scripts (scripts/facts/parked, never posted) are grouped by topic so one long-form stays on one theme.
+# The script's own "topic" field decides; this keyword map folds the many small topic names into a few groups.
+TOPIC_GROUPS = [  # (group key, title label, keywords matched against the topic field, then title + hook)
+    ("body", "Human Body", ("body", "brain", "health", "medicine", "sleep")),
+    ("animals", "Animal and Ocean", ("animal", "ocean", "sea", "shark", "bird", "insect", "octopus", "wildlife")),
+    ("space", "Space and Nature", ("space", "earth", "nature", "planet", "geography", "volcano", "weather", "science")),
+    ("history", "History", ("history", "forbidden", "ancient", "war", "empire")),
+]
+GROUP_LABEL = {k: lbl for k, lbl, _ in TOPIC_GROUPS}
+SHORTS_ONLY = ("title/hook uses avoided pattern", "pattern ")  # check_scripts rules about Shorts titles/formats
+
+
+def topic_group(sc):
+    """Group key for a script: from its topic field first, else a keyword match on title + hook, else 'other'."""
+    for text in (str(sc.get("topic", "")), f"{sc.get('title', '')} {sc.get('hook', '')}"):
+        t = text.lower()
+        for key, _, kws in TOPIC_GROUPS:
+            if any(k in t for k in kws): return key
+    return "other"
+
+
+def _structural(sc):
+    """Fallback checks when check_scripts cannot be used: hook, title, 3-8 lines with text + visual, 60-220 words."""
+    lines = sc.get("lines") or []
+    n = len((str(sc.get("hook", "")) + " " + " ".join(str(l.get("text", "")) for l in lines)).split())
+    ok = (sc.get("id") and sc.get("title") and sc.get("hook") and 3 <= len(lines) <= 8 and 60 <= n <= 220
+          and all(l.get("text") and l.get("visual") for l in lines))
+    return [] if ok else ["structural check failed"]
+
+
+def parked_ok(path, sc):
+    """Same validation src/check_scripts.py applies to kind facts (hook, hook_text, lines with text + visual,
+    line/word counts, labels, question). Rules meant only for Shorts titles (avoided title patterns, the
+    winning-pattern key) are ignored: a long-form chapter is not a Short. If the checker cannot be imported
+    (or was loaded for another channel), the structural checks in _structural() apply instead."""
+    try:
+        if "check_scripts" not in sys.modules:
+            argv = sys.argv; sys.argv = [argv[0]]  # check_scripts reads --channel/--kind from argv at import
+            try: import check_scripts  # noqa: F401
+            finally: sys.argv = argv
+        cs = sys.modules["check_scripts"]
+        if cs.CH != "facts": return not _structural(sc)
+        return not [e for e in cs.check(path) if not e.startswith(SHORTS_ONLY)]
+    except Exception as e:
+        print("parked check fallback:", e); return not _structural(sc)
+
+
+def parked(ch, skip=()):
+    """Valid never-posted parked scripts (facts only) minus ids in skip, largest remaining topic group first
+    (so the next video fills from one topic), id order inside a group, ties by group name."""
+    if ch != "facts": return []
+    groups = {}
+    for p in sorted((ROOT / f"scripts/{ch}/parked").glob("*.json")):
+        try: sc = json.loads(p.read_text(encoding="utf-8"))
+        except Exception: continue
+        if sc.get("id") and sc["id"] not in skip and parked_ok(p, sc): groups.setdefault(topic_group(sc), []).append(sc)
+    order = sorted(groups, key=lambda k: (k == "other", -len(groups[k]), k))
+    return [sc for k in order for sc in groups[k]]
+
+
 def candidates(ch, used, everything=False):
-    """Scripts for this video: posted ones (done, oldest first), then queued ones newest first.
+    """Scripts for this video. facts: parked never-posted scripts first (original material, grouped by topic, largest
+    group first), then queued ones newest first, then posted ones (done) last. Other languages (no parked dir):
+    posted ones oldest first, then queued newest first.
     Shorts post the oldest queue script first, so long-form takes from the other end; hit follow-ups stay for Shorts.
-    Without this fallback the EN video (2/week, ~14 scripts each) starves: Shorts only finish ~19 scripts a week."""
-    load = lambda ps: [json.loads(p.read_text()) for p in ps]
+    Without this the EN video starves: Shorts and the compilation drain the queue faster than it is written."""
+    load = lambda ps: [json.loads(p.read_text(encoding="utf-8")) for p in ps]
     done = load(sorted((ROOT / f"scripts/{ch}/done").glob("*.json")))
     queue = load(sorted((ROOT / f"scripts/{ch}/queue").glob("*.json")))
-    if everything: return done + queue
+    if everything: return parked(ch) + done + queue
+    park = parked(ch, set(used["used"]))
     queue = [s for s in reversed(queue) if not str(s.get("follows", "")).strip()]
+    order = park + queue + done if ch == "facts" else done + queue
     seen, out = set(used["used"]), []
-    for s in done + queue:
+    for s in order:
         if s["id"] not in seen: seen.add(s["id"]); out.append(s)
     return out
+
+
+def topical_hook(hook, picked, ch):
+    """'Mind-Blowing Facts ...' -> 'Mind-Blowing Human Body Facts ...' when every chapter shares one topic group
+    (facts only). Anything else keeps today's hook."""
+    if ch != "facts" or not picked: return hook
+    g = {topic_group(s) for s in picked}
+    lbl = GROUP_LABEL.get(next(iter(g))) if len(g) == 1 else None
+    return hook.replace("Facts", f"{lbl} Facts", 1) if lbl and "Facts" in hook else hook
 
 
 def cold_open(picked, intro_text, hook, L):
@@ -230,6 +303,9 @@ def main():
     if t_intro + t < lo or len(picked) < (2 if a.test else 3):
         print(f"only {t_intro + t:.0f} s from {len(picked)} unused facts scripts incl. queue ({len(scripts)} available), "
               f"need {lo:.0f} s ({ch}) - skipping this run"); return
+    park_ids = {sc["id"] for sc in parked(ch)}
+    print(f"plan: {ts(t_intro + t)} ({t_intro + t:.0f} s) from {len(picked)} scripts: "
+          + ", ".join(f"{sc['id']}{'(parked)' if sc['id'] in park_ids else ''}" for sc in picked))
     out = ROOT / a.out; out.mkdir(exist_ok=True); tmp = Path(tempfile.mkdtemp())
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     n = sum(len(s["lines"]) for s in picked)
@@ -252,7 +328,7 @@ def main():
         thumbnail(jpg, headline, np.random.default_rng(seed))  # old gradient thumbnail as fallback
     ep = len(used["made"]) + 1
     lt = None
-    if ch == "facts": lt, title = facts_title(picked, hook, ep, t, rng)
+    if ch == "facts": lt, title = facts_title(picked, topical_hook(hook, picked, ch), ep, t, rng)
     else: title = L["title"].format(hook=hook, ep=ep)[:100]  # no {n}: script lines are not a fact count
     cr = facts.credit()
     if ch == "facts_es": cr = cr.replace("Video clips:", "Clips de video:").replace(" and ", " y ")

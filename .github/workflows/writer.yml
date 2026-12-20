@@ -1,0 +1,82 @@
+name: writer
+# Keeps the facts Shorts queue (>= 70) and the explained long-form queue (>= 10) topped up with fact-checked scripts,
+# so Shorts (14/week) and the facts long-forms never run dry before launch. Claude writes the files only; the shell
+# steps below re-run both checkers, commit only new queue scripts on writer/<UTC date> and merge that into main.
+# Needs repo secret CLAUDE_CODE_OAUTH_TOKEN (same as claude-pacer). Without it every run skips green.
+on:
+  schedule:
+    - cron: "23 9 * * 1,4"   # Mon + Thu 09:23 UTC
+  workflow_dispatch:
+concurrency: {group: writer, cancel-in-progress: false}
+permissions: {contents: write, pull-requests: write, actions: write, issues: write, id-token: write}
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Skip if no token
+        id: tok
+        run: if [ -n "$T" ]; then echo ok=1 >> $GITHUB_OUTPUT; else echo "No CLAUDE_CODE_OAUTH_TOKEN secret, skipping."; fi
+        env: {T: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}"}
+      - if: steps.tok.outputs.ok
+        uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - if: steps.tok.outputs.ok
+        uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - if: steps.tok.outputs.ok
+        id: base
+        run: |
+          git config user.name "claude-writer"; git config user.email "claude-writer@users.noreply.github.com"
+          echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+          echo "facts queue: $(ls scripts/facts/queue/*.json 2>/dev/null | wc -l), explained queue: $(ls scripts/longform_explained/queue/*.json 2>/dev/null | wc -l)"
+      - if: steps.tok.outputs.ok
+        uses: anthropics/claude-code-action@v1
+        continue-on-error: true   # whatever passes the checks below still ships if Claude stops early
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          claude_args: >-
+            --model claude-opus-5-5 --max-turns 400
+            --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch"
+          prompt: |
+            You are the script writer for Jacob's faceless Facts channel (this repo; GitHub Actions turns the JSON scripts into YouTube Shorts and long-form videos). Goal: the most watch time and money, with only true facts.
+            Read first: docs/winners.md, data/winning_patterns.json (key "facts"), the docstring of src/check_scripts.py (facts writer rules: hook, hook_visual, label, question, pattern, word and line limits) and the docstring of src/check_explained.py (explained and scene long-form rules).
+            Count the files in scripts/facts/queue and scripts/longform_explained/queue.
+            1. FACTS SHORTS: write new scripts into scripts/facts/queue until it holds at least 70 files. Use the formats and patterns from docs/winners.md and data/winning_patterns.json (for example fix_chain, hidden_story, what_if, why_question), set "pattern" to one of those keys, give 2+ lines a "label" and fix_chain/story scripts a "question" object exactly as the checker docstring asks, and set "hook_visual". Topic stays inside the channel's one format (everyday objects, food, habits and tech) unless winners.md says otherwise.
+            2. EXPLAINED LONG-FORM: write new scripts into scripts/longform_explained/queue until it holds at least 10 files (style explained or scene, 1,250 to 2,000 words within the checker's range for that style, chapters with headings, every line with text and visual, "sources" with at least 2 reputable sources, "alt_title", and a "thumb_text" of 2 to 4 words that states the payoff, not the title). Copy the field layout of an existing file in that queue.
+            Ids and duplicates: a new file's id is a zero-padded number equal to its file name; take the next number above the highest numeric id in that channel's queue, done AND parked folders (scripts/facts/parked too). Never repeat a topic or title already in scripts/facts/queue, scripts/facts/done, scripts/facts/parked or scripts/longform_explained (queue and done); grep titles and hooks before writing each one.
+            Fact-check every claim with web search (at least one reputable source per claim, two for numbers and records). Drop any claim you cannot confirm, and drop the whole script if its hook cannot be confirmed. Patterns only: never copy someone else's script, title or wording.
+            Writing rules for all text: no em dashes and no en dashes anywhere (use commas or periods), short spoken sentences, concrete clip searches in "visual".
+            3. CHECK: run python src/check_scripts.py --channel facts and python src/check_explained.py. Fix or delete any NEW file that fails until both print 0 errors. Never edit, move or delete existing files, and never touch anything outside those two queue folders.
+            Do not run git commit, git push or any gh command: a later workflow step checks, commits and merges your new files.
+            Never print secrets. End with a 3-line summary: how many facts and explained scripts you added, and which claims you dropped.
+      - name: Keep only new queue scripts, then check them
+        if: steps.tok.outputs.ok
+        id: check
+        env: {BASE: "${{ steps.base.outputs.sha }}"}
+        run: |
+          # undo any commit Claude made and restore every tracked file; only new files in the two queues survive
+          git reset -q --soft "$BASE"; git reset -q; git checkout -- .
+          NEW=$(git ls-files --others --exclude-standard -- scripts/facts/queue scripts/longform_explained/queue | grep '\.json$' || true)
+          echo "new scripts:"; echo "${NEW:-none}"
+          if grep -l $'\u2014' $NEW /dev/null 2>/dev/null; then echo "em dash found in the files above"; exit 1; fi
+          python src/check_scripts.py --channel facts
+          python src/check_explained.py
+          echo "n=$(echo "$NEW" | grep -c . || true)" >> $GITHUB_OUTPUT
+      - name: Commit on writer/<date> and merge into main
+        if: steps.tok.outputs.ok && steps.check.outputs.n != '0'
+        run: |
+          B="writer/$(date -u +%Y-%m-%d)"
+          if git ls-remote --exit-code --heads origin "$B" >/dev/null; then B="$B-$GITHUB_RUN_ID"; fi
+          git checkout -q -b "$B"
+          git ls-files --others --exclude-standard -- scripts/facts/queue scripts/longform_explained/queue | grep '\.json$' | xargs git add --
+          F=$(git diff --cached --name-only -- scripts/facts/queue | wc -l); E=$(git diff --cached --name-only -- scripts/longform_explained/queue | wc -l)
+          git commit -q -m "writer: $F facts + $E explained scripts (fact-checked, checkers green)"
+          git push -q origin "$B"
+          for i in 1 2 3; do
+            git fetch -q origin main && git checkout -q -B main origin/main
+            if git merge --no-ff -m "Merge $B: $F facts + $E explained scripts" "$B" && git push -q origin main; then echo "merged $B into main"; exit 0; fi
+            git merge --abort 2>/dev/null || true; sleep 10
+          done
+          echo "could not merge $B into main"; exit 1
