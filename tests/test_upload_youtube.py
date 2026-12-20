@@ -107,3 +107,20 @@ def test_thumbnail_failure_drops_thumb_style_arm(env, monkeypatch, tmp_path, cap
     rec = json.loads((tmp_path / "videos.json").read_text())[0]
     assert rec["id"] == "vid1" and "thumb_style" not in rec["arms"] and rec["arms"]["format"] == "longform_facts"
     assert "::warning::thumbnail not set" in capsys.readouterr().out
+
+
+def test_long_video_skipped_when_channel_cannot_upload_long(env, monkeypatch, tmp_path):
+    """> 15 min + longUploadsStatus eligible: no videos.insert (YouTube would reject it), status stored for the builders."""
+    import long_uploads
+    monkeypatch.setattr(long_uploads, "STATE", tmp_path / "lu.json")
+    monkeypatch.setattr(long_uploads, "duration", lambda p: 20.5 * 60)
+    monkeypatch.setattr(up, "credentials", lambda: None)
+    yt = mock.MagicMock()
+    yt.channels.return_value.list.return_value.execute.return_value = {"items": [{"status": {"longUploadsStatus": "eligible"}}]}
+    monkeypatch.setattr(up, "build", lambda *a, **k: yt)
+    monkeypatch.setattr(up, "MediaFileUpload", lambda *a, **k: None)
+    meta = tmp_path / "v.json"
+    meta.write_text(json.dumps({"file": "v.mp4", "title": "t", "description": "d", "category": "x", "arms": {}, "thumbnail": "v.jpg"}))
+    up.main(str(meta))
+    assert not yt.videos.return_value.insert.called
+    assert not long_uploads.allowed("quiz_long")
