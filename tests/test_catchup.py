@@ -1,4 +1,4 @@
-"""catchup: long-form re-dispatch rules (2 h grace, once, a run after the cron counts as ran) + Shorts behaviour unchanged. No network."""
+"""catchup: long-form re-dispatch rules (6 h grace, once, a run after the cron counts as ran) + Shorts behaviour unchanged. No network."""
 import sys, json, shutil, datetime as dt
 from pathlib import Path
 import pytest
@@ -145,7 +145,7 @@ def test_sleep_upload_does_not_satisfy_compilation(env, monkeypatch):
 
 
 def test_sleep_workflow_checked(env, monkeypatch):
-    at(monkeypatch, FRI_SLEEP + dt.timedelta(hours=5), ["longform-sleep.yml"])
+    at(monkeypatch, FRI_SLEEP + dt.timedelta(hours=7), ["longform-sleep.yml"])
     videos(env, "videos_facts_long.json", [{"id": "c", "published": "2026-12-18T17:00:00+00:00", "arms": {"format": "longform_facts"}}])
     catchup.longform()  # a compilation after the sleep slot is not a sleep upload
     assert env["dispatches"]() == [("actions/workflows/longform-sleep.yml/dispatches", {"ref": "main", "inputs": {"upload": "true"}})]
@@ -227,3 +227,31 @@ def test_recent_cli_prints_only_the_output_line(tmp_path):
     f.write_text(json.dumps([{"published": "2000-01-01T00:00:00+00:00"}]))
     r = subprocess.run([sys.executable, str(REPO / "src" / "catchup.py"), "recent", str(f)], capture_output=True, text=True, timeout=30)
     assert r.returncode == 0 and r.stdout == "skip=false\n"
+
+
+def test_recent_kind_filter(tmp_path, monkeypatch):
+    """Late-cron guard for long-forms: only records of the workflow's own kind count (shared videos_facts_long.json)."""
+    now = catchup.NOW
+    f = tmp_path / "v.json"
+    f.write_text(json.dumps([{"id": "c", "published": (now - dt.timedelta(hours=3)).isoformat(), "arms": {"format": "longform_facts"}},
+                             {"id": "e", "published": (now - dt.timedelta(hours=30)).isoformat(), "arms": {"format": "longform_explained"}}]))
+    assert catchup.recent(str(f), 20, "compilation") == "skip=true"
+    assert catchup.recent(str(f), 20, "explained") == "skip=false"
+    assert catchup.recent(str(f), 20, "sleep") == "skip=false"
+    assert catchup.recent(str(f), 2) == "skip=false"
+    assert catchup.recent(str(tmp_path / "missing.json"), 20, "sleep") == "skip=false"  # fails open
+
+
+def test_late_cron_guard(tmp_path, monkeypatch):
+    """Late cron skips only if its kind posted after the slot (minus 1 h); a special the evening before never blocks it."""
+    monkeypatch.setattr(catchup, "NOW", SAT_14 + dt.timedelta(hours=4))
+    monkeypatch.setattr(catchup, "crons_of", lambda wf: ["0 14 * * 3,6"])
+    f = tmp_path / "v.json"
+    rec = lambda h, fmt="longform_facts": {"id": "x", "published": (SAT_14 + dt.timedelta(hours=h)).isoformat(), "arms": {"format": fmt}}
+    f.write_text(json.dumps([rec(1.2)]))
+    assert catchup.late_cron(str(f), "longform-facts.yml", "compilation") == "skip=true"   # 12-19: manual at +1.2 h, cron at +4 h
+    f.write_text(json.dumps([rec(-16)]))
+    assert catchup.late_cron(str(f), "longform-facts.yml", "compilation") == "skip=false"  # special the evening before
+    f.write_text(json.dumps([rec(1.2, "longform_explained")]))
+    assert catchup.late_cron(str(f), "longform-facts.yml", "compilation") == "skip=false"  # other kind
+    assert catchup.late_cron(str(tmp_path / "missing.json"), "longform-facts.yml") == "skip=false"  # fails open

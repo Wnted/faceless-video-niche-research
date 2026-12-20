@@ -4,7 +4,7 @@ name: longform-quiz
 on:
   schedule: [{cron: "0 14 * * 3,6"}]   # Wed + Sat ~9am US Eastern (Sat = weekend long-form peak; Wed = +50% quiz long-form, OpenTDB runway is years)
   # longform_quiz.py alternates the lq_len arm by episode count (state/made_quiz_native.json), not weekday, so 2 runs/week still alternate std/long.
-  # A dropped run is re-dispatched by catchup.yml (src/catchup.py longform()) 6+ h after the cron time.
+  # A dropped run is re-dispatched by catchup.yml (src/catchup.py longform()) 6+ h after the cron time; a late cron after that skips itself (gate job).
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
@@ -14,15 +14,29 @@ on:
     branches: [main]
     paths: [src/longform_quiz.py, .github/workflows/longform-quiz.yml]
 permissions: {contents: write}
-concurrency: {group: state-quiz}
+concurrency: {group: "${{ (github.event_name == 'push' || inputs.test == 'true' || inputs.upload == 'false') && format('dry-{0}', github.run_id) || 'state-quiz' }}"}   # test/dry runs never hold or cancel the state lock
 env:
   YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
   CHANNEL: quiz_long
   TEST: ${{ github.event_name == 'push' || inputs.test == 'true' }}
   DRY: ${{ inputs.upload == 'false' }}
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs: {recent: "${{ steps.r.outputs.skip }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "state\nsrc\n.github"}
+      - name: Skip a late cron if this kind already posted since the slot time (catchup or manual dispatch + late cron = double post)
+        id: r
+        if: github.event_name == 'schedule'
+        continue-on-error: true   # fail open
+        run: |
+          git fetch -q --depth=1 origin main && git show origin/main:state/videos_quiz_long.json > "$RUNNER_TEMP/v.json" || cp state/videos_quiz_long.json "$RUNNER_TEMP/v.json" || echo '[]' > "$RUNNER_TEMP/v.json"
+          python3 src/catchup.py late "$RUNNER_TEMP/v.json" longform-quiz.yml >> $GITHUB_OUTPUT
   make:
-    if: vars.PAUSED != 'true' && vars.PAUSED_LONGFORM_QUIZ != 'true'
+    needs: gate
+    if: needs.gate.outputs.recent != 'true' && vars.PAUSED != 'true' && vars.PAUSED_LONGFORM_QUIZ != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

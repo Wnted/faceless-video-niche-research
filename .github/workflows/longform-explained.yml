@@ -1,6 +1,6 @@
 name: longform-explained
 # One-topic explained 16:9 video (9-12 min, 5+ chapters) on the Facts channel, from scripts/longform_explained/queue.
-# Sun + Thu 14:17 UTC; a dropped run is re-dispatched by catchup.yml 6+ h later. Dry run: Actions > longform-explained > Run workflow with upload=false (mp4 kept as artifact).
+# Sun + Thu 14:17 UTC; a dropped run is re-dispatched by catchup.yml 6+ h later (a late cron after that skips itself). Dry run: Actions > longform-explained > Run workflow with upload=false (mp4 kept as artifact).
 # TEMP: the push trigger below exists only so the branch can be dry-run before this file is on main; remove it after merge.
 on:
   schedule: [{cron: "17 14 * * 0"}, {cron: "17 14 * * 4"}]   # Sun + Thu (live facts channel: long-form = most money)
@@ -21,10 +21,17 @@ env:
 jobs:
   gate:   # only run once a stock clip key + the Facts channel's YouTube login exist
     runs-on: ubuntu-latest
-    outputs: {go: "${{ steps.g.outputs.go }}"}
+    outputs: {go: "${{ steps.g.outputs.go }}", recent: "${{ steps.r.outputs.skip }}"}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: state}
+        with: {sparse-checkout: "state\nsrc\n.github"}
+      - name: Skip a late cron if this kind already posted since the slot time (catchup or manual dispatch + late cron = double post)
+        id: r
+        if: github.event_name == 'schedule'
+        continue-on-error: true   # fail open
+        run: |
+          git fetch -q --depth=1 origin main && git show origin/main:state/videos_facts_long.json > "$RUNNER_TEMP/v.json" || cp state/videos_facts_long.json "$RUNNER_TEMP/v.json" || echo '[]' > "$RUNNER_TEMP/v.json"
+          python3 src/catchup.py late "$RUNNER_TEMP/v.json" longform-explained.yml explained >> $GITHUB_OUTPUT
       - id: g
         env: {P: "${{ secrets.PEXELS_API_KEY || secrets.PIXABAY_API_KEY }}", T: "${{ secrets.YT_REFRESH_TOKEN_FACTS }}"}
         run: |
@@ -32,7 +39,7 @@ jobs:
           else echo "Not set up yet (needs PEXELS_API_KEY or PIXABAY_API_KEY + youtube-auth for facts) - skipping"; echo go=false >> $GITHUB_OUTPUT; fi
   make:
     needs: gate
-    if: (needs.gate.outputs.go == 'true' || github.event_name == 'push' || inputs.upload == 'false') && vars.PAUSED != 'true' && vars.PAUSED_FACTS != 'true'
+    if: (needs.gate.outputs.go == 'true' || github.event_name == 'push' || inputs.upload == 'false') && needs.gate.outputs.recent != 'true' && vars.PAUSED != 'true' && vars.PAUSED_FACTS != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
