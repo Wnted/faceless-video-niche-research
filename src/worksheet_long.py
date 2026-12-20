@@ -1,0 +1,399 @@
+"""Worksheet long-form (quiz_long, native 16:9): 10 themed worksheets x 10 questions = "Only 1% get 100/100", ~12-14 min.
+
+The Shorts worksheet (src/worksheet.py) on one wide paper sheet: two columns of 5 rows, all 10 questions visible,
+row highlight, countdown ring, the pen flies in and hand-writes the answer, red tick, one fake-out row per sheet.
+Each sheet is a YouTube chapter. Native content (not recut Shorts), so no reused-content risk.
+Called by longform_quiz.py (lq_len arm "worksheet"); `python src/worksheet_long.py out/x.mp4 --sheets 2` = local preview.
+"""
+import math, random, subprocess, tempfile, time
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+import anim as A
+import render as R
+import worksheet as WS
+
+W, H, FPS, SR = 1920, 1080, 24, R.SR
+PAPER = (70, 34, 1850, 1046)
+COL_W = (PAPER[2] - PAPER[0]) // 2  # 890: questions 1-5 left, 6-10 right
+ROW_Y0, ROW_H, ROWS = 228, 162, 5
+INK, RED_INK, BLUE_INK, RULE, MARGIN, HILITE = WS.INK, WS.RED_INK, WS.BLUE_INK, WS.RULE, WS.MARGIN, WS.HILITE
+Q_MAXW, ANS_MAXW = 640, 600
+# long-form viewers play along at home: ~1 s more think time than the Shorts (WS.THINK)
+THINK = {"easy": 4.6, "medium": 5.4, "hard": 6.4}
+MIN_AFTER = {"easy": 2.2, "medium": 2.6, "hard": 3.2}
+TRAVEL = 0.28  # pen flight from its rest corner to the answer line
+REST = (1868, 1060)  # pen rests in the bottom-right corner (tip only, barrel off-screen): never covers a question
+VOICES = ["am_michael", "af_heart", "am_adam", "bm_george"]
+TIERS100 = "0-49 Rookie · 50-69 Smart · 70-89 Brainiac · 90-99 Genius · 100 Legend"
+HOOKS = ["Only 1% Get {n}/{n}", "Can You Score {n}/{n}?", "Only Geniuses Get {g}+", "Can You Beat the Average Score?"]
+
+
+def hook_text(h, n): return h.format(n=n, g=round(n * 0.9))
+
+
+def col_x(j): return PAPER[0] + (j // ROWS) * COL_W
+def row_y(j): return ROW_Y0 + (j % ROWS) * ROW_H
+def tick_xy(j): return col_x(j) + 818, row_y(j) + 74
+def ans_x(j): return col_x(j) + 128
+
+
+def desk():
+    def make():
+        y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+        top, bot = np.array((132, 88, 54), np.float32), np.array((92, 58, 34), np.float32)
+        arr = np.repeat(top * (1 - y) + bot * y, W, axis=1)
+        grain = np.random.default_rng(7).standard_normal((H // 8, W // 32)).astype(np.float32)
+        g = Image.fromarray(((grain * 18) + 128).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)
+        arr = arr + (np.asarray(g.filter(ImageFilter.GaussianBlur(6)), np.float32)[..., None] - 128) * 0.5
+        return Image.fromarray(arr.clip(0, 255).astype(np.uint8))
+    return R.cached(("wsl_desk",), make)
+
+
+def page(title, qs, sheet, sheets, highlight=False):
+    """The wide worksheet: header (sheet number, title, name/score lines) + 10 printed questions in 2 columns."""
+    im = desk().copy()
+    x0, y0, x1, y1 = PAPER
+    sh = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh).rounded_rectangle((x0 + 10, y0 + 14, x1 + 10, y1 + 14), 22, fill=120)
+    im.paste((30, 18, 10), (0, 0), sh.filter(ImageFilter.GaussianBlur(16)))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle(PAPER, 20, fill=WS.PAPER_COL)
+    if highlight:
+        for j in range(len(qs)):
+            d.rounded_rectangle((col_x(j) + 18, row_y(j) + 6, col_x(j) + COL_W - 18, row_y(j) + ROW_H - 6), 14, fill=HILITE)
+    for c in range(2):
+        cx = x0 + c * COL_W
+        for r in range(ROWS + 1):
+            y = ROW_Y0 + r * ROW_H - 1
+            d.line((cx + 18, y, cx + COL_W - 18, y), fill=RULE, width=3)
+        d.line((cx + 88, ROW_Y0 - 8, cx + 88, y1 - 14), fill=MARGIN, width=3)
+    d.line((x0 + COL_W, ROW_Y0 - 8, x0 + COL_W, y1 - 14), fill=(200, 205, 220), width=2)
+    d.text((x0 + 48, 92), f"WORKSHEET {sheet}/{sheets}", font=R.font("Black", 34), fill=RED_INK, anchor="lm")
+    f = WS.fit_font(d, title.upper(), "Black", 64, 1000, 40)
+    d.text((W // 2, 92), title.upper(), font=f, fill=INK, anchor="mm")
+    page.title_w = int(d.textlength(title.upper(), font=f))
+    d.text((x0 + 48, 178), "Name:", font=R.font("Bold", 30), fill=(110, 116, 140), anchor="lm")
+    d.line((x0 + 140, 190, x0 + 520, 190), fill=(170, 176, 196), width=3)
+    d.text((1280, 178), "SCORE:", font=R.font("Black", 28), fill=(110, 116, 140), anchor="rm")
+    d.line((1292, 190, 1380, 190), fill=(170, 176, 196), width=3)
+    d.text((1388, 178), "/10", font=R.font("Black", 28), fill=(110, 116, 140), anchor="lm")
+    for j, q in enumerate(qs):
+        cx, y = col_x(j), row_y(j)
+        d.text((cx + 46, y + 46), f"{j + 1}.", font=R.font("Black", 44), fill=RED_INK if j == len(qs) - 1 else INK, anchor="mm")
+        tag, col = WS.DIFF_TAG.get(q.get("difficulty"), WS.DIFF_TAG["medium"])
+        d.text((cx + 44, y + 100), tag, font=R.font("Black", 22), fill=col, anchor="mm")
+        fq = WS.fit_font(d, q["q"], "Bold", 44, Q_MAXW, 30)
+        d.text((cx + 104, y + 46), q["q"], font=fq, fill=INK, anchor="lm")
+        for x in range(cx + 120, cx + 740, 22):  # dotted answer line
+            d.line((x, y + 136, x + 11, y + 136), fill=(150, 156, 178), width=3)
+    return im
+
+
+def fit_w(im, max_w):
+    if im.width <= max_w: return im
+    return im.resize((max_w, max(1, int(im.height * max_w / im.width))), Image.LANCZOS)
+
+
+def score_img(k, n=10):  # smaller hand-drawn red circle (header height)
+    def make():
+        im = Image.new("RGBA", (200, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.ellipse((12, 12, 188, 138), outline=RED_INK + (255,), width=6)
+        d.arc((4, 6, 184, 134), 200, 330, fill=RED_INK + (255,), width=4)
+        d.text((100, 76), f"{k}/{n}", font=WS.hand_font({1: 70, 2: 56}.get(len(str(k)), 46)), fill=RED_INK + (255,), anchor="mm")
+        return im
+    return R.cached(("wsl_score", k, n), make)
+
+
+def sticky(text, sub, w=1100, h=300):
+    def make():
+        im = Image.new("RGBA", (w + 50, h + 50), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        sh = Image.new("L", im.size, 0); ImageDraw.Draw(sh).rectangle((26, 30, w + 26, h + 26), fill=110)
+        im.paste((0, 0, 0, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(10)))
+        d.rectangle((14, 14, w + 14, h + 14), fill=(255, 224, 70, 255))
+        f, lines = R.wrap(d, text, "Black", 68, w - 80, 2, min_size=44)
+        y = 14 + h * 0.36 - (len(lines) - 1) * f.size * 0.58
+        for k, ln in enumerate(lines): d.text((w / 2 + 14, y + k * f.size * 1.12), ln, font=f, fill=INK, anchor="mm")
+        if sub:
+            fs = WS.fit_font(d, sub, "Bold", 36, w - 60, 22)
+            d.text((w / 2 + 14, h - 30), sub, font=fs, fill=RED_INK, anchor="mm")
+        return im.rotate(-2.5, resample=Image.BICUBIC, expand=True)
+    return R.cached(("wsl_sticky", text, sub), make)
+
+
+# ---------------- timeline ----------------
+def build(sheets, hook, voice, out_path, tts, seed, timing_only=False):
+    """sheets: [(title, [10 questions])]. Returns (duration, chapters [(sec, label)])."""
+    t_start = time.time()
+    n_sh, n_q = len(sheets), sum(len(q) for _, q in sheets)
+    no_voice = voice in (None, "none")
+    vclips, sfx, extra, segs, chapters = [], [], [], [], []
+
+    def say(text, at):
+        if no_voice: return R.est_say(text)
+        a = tts(text, voice)
+        if timing_only: return len(a) / SR
+        r = R._rms_db(a) if len(a) else -99
+        if r > -60: a = a * 10 ** ((R.VOICE_RMS_DB - r) / 20)
+        vclips.append((at, a)); return len(a) / SR
+
+    def fx(name, at): sfx.append((at, name))
+
+    fx("impact", 0.0)
+    d = say(f"{hook}! {n_sh} worksheets, {n_q} questions, and each sheet goes from easy to hard. "
+            f"Grab a pen and paper, keep score, and tell me your total out of {n_q} in the comments.", 0.4)
+    t = max(10.5, d + 1.0)  # YouTube chapters must be >= 10 s
+    segs.append(dict(kind="intro", s=0, start=0.0, dur=t)); chapters.append((0, "Intro"))
+    for s, (title, qs) in enumerate(sheets):
+        chapters.append((t, f"Worksheet {s + 1}: {title}"))
+        fx("whoosh", t); fx("stamp", t + 0.45)
+        d = say(f"Worksheet {s + 1}. {title}.", t + 0.5)
+        dur = max(2.6, 0.5 + d + 0.5)
+        segs.append(dict(kind="title", s=s, start=t, dur=dur)); t += dur
+        fj = WS.fake_row(qs)
+        for i, q in enumerate(qs):
+            lead = 0.25
+            fx("pop1" if i % 2 == 0 else "pop2", t + 0.02)
+            if i == len(qs) - 1: fx("stamp", t + 0.05)
+            ql = say(q.get("say") or WS.spoken(q["q"]), t + lead)
+            dif = q.get("difficulty") if q.get("difficulty") in THINK else "medium"
+            think = lead + ql + round(max(MIN_AFTER[dif], THINK[dif] - lead - ql), 2)
+            k = think - 2.0
+            while k > lead + ql - 1e-6:
+                fx("tick", t + k); k -= 1.0
+            fx("tick_hi", t + think - 1.0); fx("tick_hi", t + think - 0.5)
+            segs.append(dict(kind="q", s=s, i=i, start=t, dur=think, cd_from=lead + ql)); t += think
+            t0 = TRAVEL + 0.04
+            wd = min(0.9, 0.3 + 0.045 * len(q["a"]))
+            if i == fj:  # fake-out: common wrong answer, red scribble, then the right one
+                ww = min(0.9, 0.3 + 0.045 * len(q["wrong"]))
+                st0 = t0 + ww + 0.45; r0 = st0 + 0.45
+                strokes = [dict(what="wrong", t0=t0, dur=ww), dict(what="strike", t0=st0, dur=0.3), dict(what="right", t0=r0, dur=wd)]
+                extra += [(t + t0, WS.scribble(ww, i)), (t + st0, WS.scribble(0.3, i + 50) * 1.4), (t + r0, WS.scribble(wd, i + 99))]
+                fx("whoosh", t + st0)
+                al = r0 + say(q.get("say_answer") or "Nope! " + WS.spoken(q["a"]) + ".", t + st0)
+            else:
+                strokes = [dict(what="right", t0=t0, dur=wd)]
+                extra.append((t + t0, WS.scribble(wd, i)))
+                al = t0 + say(q.get("say_answer") or WS.spoken(q["a"]) + ".", t + t0)
+            done_at = strokes[-1]["t0"] + strokes[-1]["dur"]
+            fx("correct", t + done_at + 0.02); fx("pop3", t + done_at + 0.05)
+            rd = max(1.6, done_at + 0.7, al + 0.35)
+            segs.append(dict(kind="reveal", s=s, i=i, start=t, dur=rd, strokes=strokes, tick_at=done_at + 0.02)); t += rd
+        last = s == n_sh - 1
+        if not last:
+            d = say(rng_line(s), t + 0.25)
+            dur = max(2.2, 0.25 + d + 0.5)
+            fx("riser", t)
+            segs.append(dict(kind="score", s=s, start=t, dur=dur)); t += dur
+    chapters.append((t, "Final score"))
+    fx("riser", t); fx("stamp", t + 0.4)
+    d = say(f"That's all {n_q} questions! Add up your scores. How many did you get out of {n_q}? "
+            "Comment your total, and subscribe for a new worksheet quiz every week.", t + 0.4)
+    dur = max(10.5, 0.4 + d + 1.5)
+    segs.append(dict(kind="end", s=n_sh - 1, start=t, dur=dur)); t += dur
+    total = t
+    if timing_only: return total, chapters
+    print(f"worksheet long: {n_sh} sheets, {n_q} questions = {total:.0f} s")
+
+    # ---- audio ----
+    import sfx as SFX
+    tmp = Path(tempfile.mkdtemp(prefix="wsl"))
+    voice_tr = np.zeros(int(SR * (total + 1)), np.float32)
+    for at, a in vclips:
+        s_ = int(at * SR); e = min(len(voice_tr), s_ + len(a)); voice_tr[s_:e] += a[: e - s_]
+    sfx_tr = np.zeros(int(R.SR_MIX * (total + 1)), np.float32)
+    for at, name in sfx:
+        a = SFX.load(name) * 10 ** (R.SFX_DB.get(name, -18) / 20)
+        s_ = int(at * R.SR_MIX); e = min(len(sfx_tr), s_ + len(a)); sfx_tr[s_:e] += a[: e - s_]
+    for at, a in extra:
+        s_ = int(at * R.SR_MIX); e = min(len(sfx_tr), s_ + len(a)); sfx_tr[s_:e] += a[: e - s_]
+    mus = SFX.music("focus", total + 1, seed)
+    mus = mus * 10 ** ((R.MUSIC_RMS_DB - 2 - R._rms_db(mus)) / 20)  # 2 dB quieter than Shorts: 13 min of bed
+    fo = int(2.0 * R.SR_MIX); e = int(total * R.SR_MIX); mus[e - fo:e] *= np.linspace(1, 0, fo)
+    wav = tmp / "final.wav"
+    R.master_audio(voice_tr[: int(total * SR)], sfx_tr[: int(total * R.SR_MIX)], mus[: int(total * R.SR_MIX)], wav, tmp)
+
+    # ---- art (one sheet in memory at a time) ----
+    tick = WS.tick_img(88)
+    pen_im, pen_sh, ptx, pty = WS.pen()
+    ul = Image.new("RGBA", (1040, 30), (0, 0, 0, 0))
+    ImageDraw.Draw(ul).line([(6, 18), (340, 12), (700, 16), (1034, 10)], fill=RED_INK + (255,), width=8, joint="curve")
+    cur = {}
+
+    def sheet(s):
+        if cur.get("s") == s: return cur
+        title, qs = sheets[s]
+        base0, hi = page(title, qs, s + 1, n_sh), page(title, qs, s + 1, n_sh, highlight=True)
+        tw = min(ul.width, page.title_w + 40)
+        fj = WS.fake_row(qs); pieces = {}
+        for j, q in enumerate(qs):
+            a = WS.answer_img(q["a"])
+            if j == fj:
+                wi, a = WS.fit_pair(WS.answer_img(q["wrong"]), a, ANS_MAXW)
+                pieces[j] = {"wrong": (wi, ans_x(j)), "strike": (WS.strike_img(wi.width + 16), ans_x(j) - 8),
+                             "right": (a, ans_x(j) + wi.width + 40)}
+            else:
+                pieces[j] = {"right": (fit_w(a, ANS_MAXW), ans_x(j))}
+        cur.clear(); cur.update(s=s, qs=qs, hi=hi, pieces=pieces, ul=ul.crop((0, 0, tw, ul.height)), hl={})
+        bases = [base0]
+        for j in range(len(qs)):
+            b = bases[-1].copy()
+            for what in pieces[j]: paste_piece(b, j, what)
+            tx, ty = tick_xy(j); b.paste(tick, (tx - tick.width // 2, ty - tick.height // 2), tick)
+            bases.append(b)
+        for b in bases: b.paste(cur["ul"], (W // 2 - tw // 2, 126), cur["ul"])
+        cur["bases"] = bases
+        return cur
+
+    def paste_piece(img, j, what, frac=1.0):
+        im, x = cur["pieces"][j][what] if "pieces" in cur and cur["pieces"].get(j, {}).get(what) else (None, 0)
+        if im is None: return
+        cw = int(im.width * frac)
+        if cw > 2:
+            c = im.crop((0, 0, cw, im.height)) if cw < im.width else im
+            img.paste(c, (x, row_y(j) + 104 - im.height // 2), c)
+
+    def highlighted(j, sw):
+        """bases[j] with row j highlighted (sw = sweep 0..1); the full sweep is cached."""
+        if sw >= 1 and j in cur["hl"]: return cur["hl"][j]
+        img = cur["bases"][j].copy()
+        x0, y0 = col_x(j) + 16, row_y(j) + 2
+        cw = int((COL_W - 32) * sw)
+        if cw > 2: img.paste(cur["hi"].crop((x0, y0, x0 + cw, y0 + ROW_H - 4)), (x0, y0))
+        if sw >= 1: cur["hl"] = {j: img}
+        return img
+
+    def write_tip(j, what, k):
+        im, x = cur["pieces"][j][what]
+        return x + 10 + k * im.width * 0.92, row_y(j) + (104 if what == "strike" else 112)
+
+    def pen_at(sg, lt, T):
+        if sg["kind"] == "reveal":
+            j = sg["i"]; prev, prev_t = REST, 0.0
+            for st in sg["strokes"]:
+                if lt < st["t0"]:
+                    m = A.ease_out_cubic(A.prog(lt, prev_t, max(0.05, st["t0"] - prev_t - 0.04)))
+                    sx, sy = write_tip(j, st["what"], 0)
+                    return A.lerp(prev[0], sx, m), A.lerp(prev[1], sy, m) - 24 * math.sin(math.pi * m), 1 - m
+                if lt < st["t0"] + st["dur"]:
+                    k = A.prog(lt, st["t0"], st["dur"]); wx, wy = write_tip(j, st["what"], k)
+                    if st["what"] == "strike": return wx, wy + 22 * math.sin(lt * 95), 0.0
+                    return wx, wy + 9 * math.sin(lt * 70) - 6 * math.sin(lt * 23), 0.0
+                prev, prev_t = write_tip(j, st["what"], 1), st["t0"] + st["dur"]
+            k = A.ease_out_cubic(A.prog(lt, prev_t, 0.35))
+            return A.lerp(prev[0], REST[0], k), A.lerp(prev[1], REST[1], k) - 40 * math.sin(math.pi * k), k
+        return REST[0] + 4 * math.sin(T * 2.1), REST[1] + 5 * math.sin(T * 3.3), 1.0
+
+    def frame(sg, lt, T):
+        kind = sg["kind"]; c = sheet(sg["s"]); n = len(c["qs"])
+        top, sprites = [], []
+        if kind in ("q", "reveal"):
+            j = sg["i"]
+            img = highlighted(j, A.ease_out_cubic(A.prog(lt, 0, 0.3)) if kind == "q" else 1.0)
+            tx, ty = tick_xy(j)
+            if kind == "reveal":
+                img = img.copy()
+                for st in sg["strokes"]:
+                    if lt > st["t0"]: paste_piece(img, j, st["what"], A.prog(lt, st["t0"], st["dur"]))
+                tk = A.prog(lt, sg["tick_at"], 0.18)
+                if tk > 0:
+                    cp = tick.crop((0, 0, max(2, int(tick.width * tk)), tick.height))
+                    img.paste(cp, (tx - tick.width // 2, ty - tick.height // 2), cp)
+                if lt < 0.25: top.append(A.Sprite(WS.ring(0.0, None, 112), tx, ty, scale=max(0.05, 1 - lt / 0.25)))
+            else:
+                frac = 1 - A.prog(lt, 0, sg["dur"]); left = sg["dur"] - lt
+                secs = max(1, math.ceil(left - 1e-6))
+                pop = A.ease_out_back(A.prog(lt, 0.05, 0.25)); beat = left % 1.0
+                pulse = 1 + 0.12 * max(0.0, 1 - (1 - beat) / 0.15) if lt >= sg["cd_from"] and left < 3.2 else 1.0
+                top.append(A.Sprite(WS.ring(frac, secs, 112), tx + (A.shake(lt, 3, 14) if left < 1.0 else 0), ty,
+                                    scale=max(0.05, pop * pulse)))
+            label = f"Q{j + 1}"
+        else:
+            img = c["bases"][n] if kind in ("score", "end") else c["bases"][0]
+            label = "?" if kind in ("score", "end") else "Q1"
+        pop = 1.0
+        if kind == "q": pop = 1 + 0.2 * (1 - A.ease_out_cubic(A.prog(lt, 0, 0.3)))
+        if kind in ("score", "end"): pop = 1 + 0.25 * math.sin(math.pi * A.prog(lt, 0.0, 0.5))
+        sprites.append(A.Sprite(score_img(label, n), 1690, 120, scale=pop))
+        x, y, lift = pen_at(sg, lt, T) if kind in ("q", "reveal") else (REST[0], REST[1], 1.0)
+        off = 10 + 22 * lift
+        sprites.append(A.Sprite(pen_sh, x - ptx + pen_sh.width / 2 + off, y - pty + pen_sh.height / 2 + off * 1.2, key="wslpensh"))
+        sprites.append(A.Sprite(pen_im, x - ptx + pen_im.width / 2, y - pty + pen_im.height / 2, key="wslpen"))
+        if kind == "intro":
+            s_ = A.ease_out_back(A.prog(lt, 0.3, 0.35))
+            if s_ > 0.02: sprites.append(A.Sprite(sticky(f"{hook.upper()}", f"{n_sh} WORKSHEETS · {n_q} QUESTIONS · EASY → HARD · KEEP SCORE"), W // 2, 560, scale=s_))
+        if kind == "title":
+            s_ = A.ease_out_back(A.prog(lt, 0.4, 0.3)) * (1 - A.ease_in_cubic(A.prog(lt, sg["dur"] - 0.35, 0.35)))
+            if s_ > 0.02: sprites.append(A.Sprite(sticky(f"WORKSHEET {sg['s'] + 1}", sheets[sg["s"]][0].upper(), 760, 220), W // 2, 600, scale=s_))
+        if kind == "score":
+            s_ = A.ease_out_back(A.prog(lt, 0.15, 0.3))
+            if s_ > 0.02: sprites.append(A.Sprite(sticky("SCORE?/10 · ADD IT TO YOUR TOTAL", f"Next: worksheet {sg['s'] + 2} of {n_sh}", 900, 230), W // 2, 560, scale=s_))
+        if kind == "end":
+            s_ = A.ease_out_back(A.prog(lt, 0.2, 0.35))
+            if s_ > 0.02: sprites.append(A.Sprite(sticky(f"HOW MANY DID YOU GET OUT OF {n_q}?", TIERS100), W // 2, 560, scale=s_))
+        return A.compose(img, sprites + top)
+
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+           "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast", "-tune", "animation",
+           "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
+           "-movflags", "+faststart", str(out_path)]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    si, prev_img, fade = 0, None, 0.35
+    try:
+        for fi in range(int(round(total * FPS))):
+            T = fi / FPS
+            while si + 1 < len(segs) and T >= segs[si + 1]["start"]: si += 1
+            sg = segs[si]; lt = T - sg["start"]
+            img = frame(sg, lt, T)
+            if sg["kind"] == "title" and lt < fade and prev_img is not None:  # page change: cross-fade
+                img = Image.blend(prev_img, img, lt / fade)
+            elif sg["kind"] != "title":
+                prev_img = img if sg["kind"] in ("score", "intro") else prev_img
+            p.stdin.write(img.tobytes())
+        p.stdin.close(); p.wait()
+    finally:
+        for f in tmp.glob("*"): f.unlink()
+        tmp.rmdir()
+    if p.returncode: raise RuntimeError("ffmpeg failed")
+    print(f"render: {total:.0f} s video in {time.time() - t_start:.0f} s")
+    return total, chapters
+
+
+def rng_line(s):
+    lines = ["Write down your score, and add it to your total.", "Score that sheet out of ten. Next worksheet!",
+             "How many did you get? Keep a running total.", "Mark your score. The next sheet is coming up."]
+    return lines[s % len(lines)]
+
+
+# ---------------- content ----------------
+def pick_sheets(rng, n_sheets=10, per=WS.N_Q):
+    """n_sheets different packs, each easy -> hard; easier-feeling themes first is not needed, order is random."""
+    packs = [p for p in WS.load_packs() if len(p["questions"]) >= per]
+    chosen = rng.sample(packs, min(n_sheets, len(packs)))
+    return [(p["name"], WS.pick_questions(p, rng, per)) for p in chosen]
+
+
+def thumbnail(path, hook, n, seed):
+    """Fallback thumbnail: the worksheet on the desk, big hook."""
+    rng = random.Random(seed)
+    title, qs = pick_sheets(rng, 1)[0]
+    im = page(title, qs, 1, 10).resize((1280, 720), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((60, 220, 1220, 520), 30, fill=(255, 224, 70))
+    f = WS.fit_font(d, hook.upper(), "Black", 130, 1080, 60)
+    d.text((640, 330), hook.upper(), font=f, fill=INK, anchor="mm")
+    d.text((640, 455), f"{n} QUESTIONS", font=R.font("Black", 70), fill=RED_INK, anchor="mm")
+    im.convert("RGB").save(path, quality=90)
+
+
+if __name__ == "__main__":  # local preview without TTS: python src/worksheet_long.py out/wsl.mp4 --sheets 2
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("out", nargs="?", default="wsl.mp4")
+    ap.add_argument("--sheets", type=int, default=2); ap.add_argument("--per", type=int, default=WS.N_Q)
+    a = ap.parse_args()
+    rng = random.Random(1)
+    sh = pick_sheets(rng, a.sheets, a.per)
+    dur, ch = build(sh, hook_text(HOOKS[0], sum(len(q) for _, q in sh)), "none", a.out, None, 1)
+    print(dur, ch)
