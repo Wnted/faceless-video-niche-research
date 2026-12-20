@@ -115,11 +115,22 @@ LANG = {
 }
 
 
-def thumbnail(path, n, hook, rng):
+def thumbnail(path, headline, rng):
+    """Fallback gradient thumbnail: the topic headline only (no fake fact count)."""
     im = R.gradient((15, 15, 35), (70, 20, 90), rng).resize((1280, 720)).convert("RGB"); d = ImageDraw.Draw(im)
-    d.text((640, 250), str(n), font=R.font("Black", 260), fill=(255, 230, 0), anchor="mm", stroke_width=14, stroke_fill=(0, 0, 0))
-    f, lines = R.wrap(d, hook.upper(), "Black", 84, 1180, 2)
-    R.center_text(d, lines, f, 640, 430, (255, 255, 255), stroke=8, stroke_fill=(0, 0, 0)); im.save(path, quality=92)
+    f, lines = R.wrap(d, headline.upper(), "Black", 130, 1180, 3)
+    R.center_text(d, lines, f, 640, 360 - len(lines) * f.size * 0.55, (255, 230, 0), stroke=10, stroke_fill=(0, 0, 0)); im.save(path, quality=92)
+
+
+def thumb_headline(picked, hook):
+    """Topic headline for the thumbnail: the first chapter's short on-screen hook (2-5 words, from its Short),
+    else its title when short, else the generic series hook. Replaces the old "{n} FACTS" badge, where n was
+    the number of script lines, not a real fact count."""
+    for sc in picked:
+        for k, most in (("hook_text", 5), ("title", 6)):
+            t = " ".join(str(sc.get(k) or "").replace("?", "").split())
+            if 2 <= len(t.split()) <= most: return t
+    return hook
 
 
 def ts(sec):
@@ -236,8 +247,9 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     "-movflags", "+faststart", str(mp4)], check=True)
     thumb_style = thumbs.pick_style(rng, ch)  # arm: CTR decides the style over time
-    if not thumbs.safe_make(jpg, hook, thumb_style, mp4, f"{n} FACTS", seed, tmp, frame=clean):
-        thumbnail(jpg, n, hook, np.random.default_rng(seed))  # old gradient thumbnail as fallback
+    headline = thumb_headline(picked, hook)  # topic, not a fake "{n} FACTS" count
+    if not thumbs.safe_make(jpg, headline, thumb_style, mp4, None, seed, tmp, thumb_text=headline, frame=clean):
+        thumbnail(jpg, headline, np.random.default_rng(seed))  # old gradient thumbnail as fallback
     ep = len(used["made"]) + 1
     lt = None
     if ch == "facts": lt, title = facts_title(picked, hook, ep, t, rng)
