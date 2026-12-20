@@ -18,6 +18,9 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
   ketchup, Wi-Fi, the snooze button...) and reveals what it secretly is, why it was made, or what it hides.
   Title pattern varies, idea stays the same. topic = "everyday objects and technology". Test runs 30 Shorts, judged
   by the hit rule (>= 3x the channel's median views). Old mixed-topic scripts wait in scripts/facts/parked.
+  UPDATE (Jacob 2026-12-20): mix topics. The only facts Short over 1k views was a space listicle (1,926 vs ~300 avg
+  for everyday objects), so facts.next_script now alternates topics 1:1 and space scripts are back in the queue.
+  Writers: keep about half of new scripts on topic = "space, Earth and extreme nature", half everyday objects.
   facts_es and other languages keep the old mixed angles for now.
 - HIT STREAK: if state/hits.json lists a recent hit (last 14 days) for this channel, the next 5 new scripts must follow
   that hit's format and kind of idea with a new twist; name the hit in a `follows` field (the hit's script_id or
