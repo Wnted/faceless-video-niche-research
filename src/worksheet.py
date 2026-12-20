@@ -477,12 +477,37 @@ def pick_questions(pack, rng, n=N_Q):
     return out
 
 
-def choose_pack(rng, recent=()):
-    """A pack not used in the recent uploads (category = pack name), else any."""
+# Prior weights per pack id: breakout themes from docs/quiz-design.md section 0
+# (2000s kids 5.6M, Bible 2.2M, USA 950k, opposites 562k views on tiny channels).
+PACK_PRIOR = {"bible": 0.8, "only_true_2000s_kids": 0.8, "only_true_90s_kids": 0.6, "usa": 0.6, "opposites": 0.5}
+PRIOR_OTHER = 0.2
+CHRISTMAS_W = 1.5   # Dec 1-26 only; 0 (never picked) the rest of the year
+UNIFORM_P = 0.25    # share of picks that ignore the prior (still in-season + not recent)
+
+
+def _in_season(pack, today):
+    return pack.get("id") != "christmas" or (today.month == 12 and today.day <= 26)
+
+
+def _weight(pack):
+    return CHRISTMAS_W if pack.get("id") == "christmas" else PACK_PRIOR.get(pack.get("id"), PRIOR_OTHER)
+
+
+def choose_pack(rng, recent=(), today=None):
+    """Weighted pick over packs not used in the recent uploads (category = pack name).
+    75% by PACK_PRIOR, 25% uniform; christmas only Dec 1-26. Falls back to any pack."""
+    import datetime as _dt
+    today = today or _dt.date.today()
     packs = [p for p in load_packs() if len(p["questions"]) >= N_Q]
     used = {r.get("category") for r in recent}
-    fresh = [p for p in packs if p["name"] not in used]
-    return rng.choice(fresh or packs)
+    seasonal = [p for p in packs if _in_season(p, today)] or packs
+    pool = [p for p in seasonal if p["name"] not in used] or seasonal
+    if rng.random() < UNIFORM_P:
+        return rng.choice(pool)
+    try:
+        return rng.choices(pool, weights=[_weight(p) for p in pool])[0]
+    except Exception:  # fail soft (e.g. all weights 0)
+        return rng.choice(pool)
 
 
 def meta(pack, title, qs):
