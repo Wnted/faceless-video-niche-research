@@ -488,6 +488,46 @@ def upload_problems_section(items):
     return L + ["| Channel | Id | uploadStatus | Reason | Title |", "|---|---|---|---|---|"] + bad + [""]
 
 
+# ---------------------------------------------------------------- long-form auto-thumbnails (custom thumbs need a verified channel)
+THUMB_DIR = STATE / "autothumbs"
+THUMB_KINDS = {"hq": "hqdefault", "1": "1", "2": "2", "3": "3"}  # hqdefault = what YouTube shows; 1/2/3 = its candidate frames
+
+
+def _get_thumb(url):
+    r = requests.get(url, timeout=20)
+    r.raise_for_status()
+    return r.content
+
+
+def autothumbs_section(ch, vids, out_dir=None, get=_get_thumb):
+    """Downloads i.ytimg.com/vi/<id>/{hqdefault,1,2,3}.jpg once per id to state/autothumbs/<id>-<kind>.jpg (skip if
+    present) and returns report lines that show them. Fails soft per file: a failed download is just left out."""
+    out_dir = Path(out_dir or THUMB_DIR)
+    L = [f"**Auto-thumbnails YouTube shows ({ch})**", "",
+         "hqdefault is the live thumbnail, 1/2/3 are YouTube's auto frames. Local copies in state/autothumbs/.", ""]
+    rows = 0
+    for v in reversed(vids):  # newest first
+        i = v.get("id")
+        if not i: continue
+        cells = []
+        for k, name in THUMB_KINDS.items():
+            url = f"https://i.ytimg.com/vi/{i}/{name}.jpg"
+            f = out_dir / f"{i}-{k}.jpg"
+            if not f.exists():
+                try:
+                    data = get(url)
+                    if data:
+                        out_dir.mkdir(parents=True, exist_ok=True)
+                        f.write_bytes(data)
+                except Exception as e: print(f"[{ch}] autothumb {i}-{k} skipped: {type(e).__name__}")
+            cells.append(f"![{k}]({url})")
+        title = str(v.get("title") or "").replace("|", "/")[:50]
+        if not rows: L += ["| Video | hqdefault | 1 | 2 | 3 |", "|---|---|---|---|---|"]
+        L.append(f"| [{title or i}](https://youtube.com/watch?v={i}) | " + " | ".join(cells) + " |")
+        rows += 1
+    return L + [""] if rows else []
+
+
 def main():
     key = os.environ.get("YT_API_KEY")
     hist = json.loads(HIST.read_text()) if HIST.exists() else {}
@@ -523,6 +563,9 @@ def main():
             if ret: snap["_ret_" + ch] = ret  # learn.py copies onto video records (not the reward)
         watch_by[ch] = watch
         sections[ch] = channel_section(ch, vids, stats, hist, today, watch)
+        if ch.endswith("_long"):
+            try: sections[ch] += autothumbs_section(ch, vids)
+            except Exception as e: print(f"[{ch}] autothumbs skipped: {type(e).__name__}: {str(e)[:120]}")
         gain, _ = views_7d(ch, snap[ch], hist, today)
         summary.append(f"| {ch} | {len(stats)} | {sum(snap[ch].values()):,} | {'n/a' if gain is None else f'{gain:,}'} |")
         print(f"[{ch}] {len(stats)} videos, {sum(snap[ch].values())} views (via {via})")
