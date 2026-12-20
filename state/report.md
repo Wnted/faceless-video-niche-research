@@ -1,49 +1,53 @@
-# Channel report 2026-12-19
+# Channel report 2026-12-20
+
+Generated 2026-12-20 08:47 UTC
 
 Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.
 
-- **YPP:** quiz: 0.0 of 8,000 h, 3 of 1,000 subs, pace: waiting for data · facts: 0.0 of 8,000 h, 3 of 1,000 subs, pace: waiting for data
+- **YPP:** quiz: 0.0 of 8,000 h, 8 of 1,000 subs, pace: waiting for data · facts: 0.0 of 8,000 h, 4 of 1,000 subs, pace: waiting for data
 
 | Channel | Videos | Total views | Views 7 d |
 |---|---:|---:|---:|
-| quiz | 11 | 6,327 | 2,760 |
-| facts | 6 | 3,554 | 1,725 |
+| quiz | 13 | 10,367 | 6,800 |
+| facts | 9 | 3,941 | 2,112 |
+| quiz_long | 1 | 12 | n/a |
+| facts_long | 2 | 1 | n/a |
 
 ## Long-form cadence (last 7 days)
 
-| Workflow | Channel | Scheduled 7 d | Uploads 7 d | Last run |
-|---|---|---:|---:|---|
-| longform-quiz.yml | quiz | 1 | 0 | success 2026-12-19 |
-| longform.yml | quiz | 1 | 0 | no runs |
-| longform-facts.yml | facts | 2 | 0 | in_progress 2026-12-19 |
-| longform-explained.yml | facts | 2 | 0 | success 2026-12-18 |
-| longform-sleep.yml | facts | 0 | 0 | success 2026-12-19 |
+| Workflow | Channel | Scheduled 7 d | Uploads 7 d | Last run | Last upload |
+|---|---|---:|---:|---|---|
+| longform-quiz.yml | quiz | 1 | 2 | success 2026-12-19 | 2026-12-19 |
+| longform.yml | quiz | 0 | 0 | no runs | - |
+| longform-facts.yml | facts | 1 | 2 | success 2026-12-19 | 2026-12-19 |
+| longform-explained.yml | facts | 0 | 0 | success 2026-12-18 | - |
+| longform-sleep.yml | facts | 0 | 0 | success 2026-12-19 | - |
 
-- Plan quiz: 3/week · scheduled 2 · uploaded 0 SHORT
-- Plan facts: 4/week · scheduled 4 · uploaded 0 SHORT
+- Plan quiz: 2/week · scheduled 1 · uploaded 2
+- Plan facts: 4/week · scheduled 1 · uploaded 2 SHORT
 
 ## Queue runway
 
-- Queue runway: facts queue 43 (22 days at 2 Shorts/day), facts parked 92, explained queue 18 (63 days at 2/week)
+- Queue runway: facts queue 40 (20 days at 2 Shorts/day), facts parked 92, explained queue 18 (63 days at 2/week)
 
 ## Duds (Shorts at least 12 h old with fewer than 20 views)
 
 A dud is a distribution failure (not shown to anyone), not a format verdict: check upload time, title, first frame, audio.
 
-**quiz**: 3 duds · dud rate this week 3/10 (30%) vs last week 0/0
+**quiz**: 0 duds · dud rate this week 0/12 (0%) vs last week 0/0
+
+**facts**: 2 duds · dud rate this week 2/7 (29%) vs last week 0/0
 
 | Id | Views | Age | Title | title_pattern | hook_layout | voice | format | length |
 |---|---:|---:|---|---|---|---|---|---|
-| [g_MNhEGSu_o](https://youtube.com/shorts/g_MNhEGSu_o) | 4 | 15 h | Guess the 10 Baby Animals: Number 8 is the real test ✅ | listfill number k/L1 | Number {k} is the real test | af_bella | listfill | - |
-| [7ll8h5_pm9A](https://youtube.com/shorts/7ll8h5_pm9A) | 1 | 39 h | Geography Quiz: Prove you're a genius 🧠 | - | - | af_heart | trivia | - |
-| [Cco8qaiD3_s](https://youtube.com/shorts/Cco8qaiD3_s) | 0 | 42 h | Geography Quiz: Prove you're a genius 🔥 | - | - | am_eric | trivia | - |
+| [RR4PVyz_5YA](https://youtube.com/shorts/RR4PVyz_5YA) | 3 | 43 h | Foods you've been eating wrong your whole life #foodfacts #s | foods you've been/L2 | 1 | am_michael | - | - |
+| [j9si4cJnF1s](https://youtube.com/shorts/j9si4cJnF1s) | 2 | 3 d | Octopuses are basically aliens (Ep 1) #animalsfacts #facts # | - | - | am_adam | - | - |
 
-**facts**: 2 duds · dud rate this week 2/5 (40%) vs last week 0/0
+## Upload problems
 
-| Id | Views | Age | Title | title_pattern | hook_layout | voice | format | length |
-|---|---:|---:|---|---|---|---|---|---|
-| [RR4PVyz_5YA](https://youtube.com/shorts/RR4PVyz_5YA) | 2 | 23 h | Foods you've been eating wrong your whole life #foodfacts #s | foods you've been/L2 | 1 | am_michael | - | - |
-| [j9si4cJnF1s](https://youtube.com/shorts/j9si4cJnF1s) | 2 | 43 h | Octopuses are basically aliens (Ep 1) #animalsfacts #facts # | - | - | am_adam | - | - |
+| Channel | Id | uploadStatus | Reason | Title |
+|---|---|---|---|---|
+| quiz_long | [9BgcRsURKWA](https://youtube.com/watch?v=9BgcRsURKWA) | not returned (deleted or private) | - | 96 Trivia Questions - Test Your Brain / General Knowledge Qu |
 
 ## Hit streak
 
@@ -54,92 +58,148 @@ Hit = a Short with at least 3x its channel's median views (last 20 ripe). After 
 
 ## quiz
 
-**YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 204 days left)
+**YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 203 days left)
 
-- Subscribers: 3 of 1,000, needs 4.9/day; pace needs a second daily snapshot
+- Subscribers: 8 of 1,000, needs 4.9/day; pace +5.0/day over 1 d, projected 2027-07-07
 - Long-form watch hours: last 365 d 0.0 of 8,000 · last 28 d 0.0 (0.00 h/day)
-- Required: 39.22 h/day from today to reach 8,000 h by launch
+- Required: 39.41 h/day from today to reach 8,000 h by launch
 - Projected YPP date at the 28-day rate: no data yet
 - Status: pace: waiting for data
 - Watch hours by long-form arm: no per-video watch minutes yet
 
-- Videos: 11
-- Total views: 6,327 · likes 52 · comments 6
-- Avg views per video: 575
-- Views last 7 days: 2,760 (since snapshot 2026-12-18)
-- Variety (last 4 with fingerprint): 4 title patterns, 4 hook layouts, 4 looks, 4 voices
+- Videos: 13
+- Total views: 10,367 · likes 109 · comments 9
+- Avg views per video: 797
+- Views last 7 days: 6,800 (since snapshot 2026-12-18)
+- Variety (last 6 with fingerprint): 6 title patterns, 6 hook layouts, 5 looks, 4 voices
+- Watch time: 10.6 h across these videos (YouTube Analytics, ~2 days behind)
+- Subscribers gained from these videos: 2 (0.5 per 1k views)
 
 **Best 5**
 
 | Views | Likes | Title | Arms |
 |---:|---:|---|---|
-| 1,155 | 6 | [Only 1% find all 6. 🚩 Find the odd flag (Ep 1) #flags #geography #shor](https://youtube.com/shorts/i0cu8xBcM98) | hook=Only 1% find all 6., theme=3, format=flags |
-| 1,102 | 10 | [Emoji Quiz: Guess it from the emojis 🎯](https://youtube.com/shorts/5pOYhs0fPl8) | hook=Guess it from the emojis, theme=2, format=emoji |
-| 1,064 | 11 | [Emoji Quiz: Can you read these emojis? 🔥](https://youtube.com/shorts/DFP5PsXXqvY) | hook=Can you read these emojis?, theme=5, format=emoji |
-| 885 | 6 | [Your eyes will hate round 6. Find the odd flag 🚩](https://youtube.com/shorts/1-Y3vxkx9_0) | hook=Your eyes will hate round 6., theme=4, format=flags |
-| 785 | 6 | [Find the fake flag! 🚩 Find the odd flag (Ep 2) #flags #geography #shor](https://youtube.com/shorts/Fz84t1vnk9E) | hook=Find the fake flag!, theme=0, format=flags |
+| 1,142 | 6 | [Only 1% find all 6. 🚩 Find the odd flag (Ep 1) #flags #geography #shor](https://youtube.com/shorts/i0cu8xBcM98) | hook=Only 1% find all 6., theme=3, format=flags |
+| 1,107 | 13 | [Emoji Quiz: Guess it from the emojis 🎯](https://youtube.com/shorts/5pOYhs0fPl8) | hook=Guess it from the emojis, theme=2, format=emoji |
+| 1,071 | 11 | [Emoji Quiz: Can you read these emojis? 🔥](https://youtube.com/shorts/DFP5PsXXqvY) | hook=Can you read these emojis?, theme=5, format=emoji |
+| 973 | 5 | [Guess the 10 Baby Animals: Number 8 is the real test ✅](https://youtube.com/shorts/g_MNhEGSu_o) | hook=Number {k} is the real test, theme=1, format=listfill |
+| 969 | 11 | [Emoji Quiz: Can you get all 5 from emojis? 🔥](https://youtube.com/shorts/XBEu9Z4FaJs) | hook=Can you get all {n} from emojis?, theme=0, format=emoji, slot=18-23 |
 
 **Worst 5**
 
 | Views | Likes | Title | Arms |
 |---:|---:|---|---|
-| 0 | 0 | [Geography Quiz: Prove you're a genius 🔥](https://youtube.com/shorts/Cco8qaiD3_s) | category=Geography, hook=Prove you're a genius, count=5, theme=3, format=trivia |
-| 1 | 0 | [Geography Quiz: Prove you're a genius 🧠](https://youtube.com/shorts/7ll8h5_pm9A) | category=Geography, hook=Prove you're a genius, count=5, theme=0, format=trivia |
-| 4 | 0 | [Guess the 10 Baby Animals: Number 8 is the real test ✅](https://youtube.com/shorts/g_MNhEGSu_o) | hook=Number {k} is the real test, theme=1, format=listfill |
-| 354 | 0 | [Can you beat this quiz? / Music Quiz (Ep 4) 🧠 #musicquiz #shorts](https://youtube.com/shorts/tdbiuF8O4LA) | category=Music, hook=Can you beat this quiz?, theme=4, format=trivia |
-| 487 | 4 | [General Knowledge Quiz: Only geniuses get all 5 🔥](https://youtube.com/shorts/4NCWcaFcOm4) | category=General Knowledge, hook=Only geniuses get all {n}, count=5, title_bar=hook_card, ending=loop, theme=2, format=trivia |
+| 355 | 0 | [Can you beat this quiz? / Music Quiz (Ep 4) 🧠 #musicquiz #shorts](https://youtube.com/shorts/tdbiuF8O4LA) | category=Music, hook=Can you beat this quiz?, theme=4, format=trivia |
+| 437 | 10 | [Geography Quiz: Prove you're a genius 🧠](https://youtube.com/shorts/7ll8h5_pm9A) | category=Geography, hook=Prove you're a genius, count=5, theme=0, format=trivia |
+| 490 | 9 | [Are you smarter than average? / Geography Quiz (Ep 3) 🧠 #geographyquiz](https://youtube.com/shorts/EsW7CZozwt0) | category=Geography, hook=Are you smarter than average?, theme=3, format=trivia |
+| 513 | 7 | [Geography Quiz: Prove you're a genius 🔥](https://youtube.com/shorts/Cco8qaiD3_s) | category=Geography, hook=Prove you're a genius, count=5, theme=3, format=trivia |
+| 688 | 10 | [General Knowledge Quiz: Only geniuses get all 5 🔥](https://youtube.com/shorts/4NCWcaFcOm4) | category=General Knowledge, hook=Only geniuses get all {n}, count=5, title_bar=hook_card, ending=loop, theme=2, format=trivia |
 
-**Per arm (avg views, videos older than 48 h: 3)**
+**Per arm (avg views, videos older than 48 h: 7)**
 
-| Dimension | Option | Videos | Avg views | Avg watch min |
-|---|---|---:|---:|---:|
-| category | Geography | 1 | 490 | - |
-| format | flags | 2 | 970 | - |
-| format | trivia | 1 | 490 | - |
-| hook | Only 1% find all 6. | 1 | 1,155 | - |
-| hook | Find the fake flag! | 1 | 785 | - |
-| hook | Are you smarter than average? | 1 | 490 | - |
-| theme | 3 | 2 | 822 | - |
-| theme | 0 | 1 | 785 | - |
-| voice | am_michael | 2 | 822 | - |
-| voice | af_heart | 1 | 785 | - |
+| Dimension | Option | Videos | Avg views | Avg watch min | Subs per 1k views |
+|---|---|---:|---:|---:|---:|
+| category | Geography | 3 | 480 | 128 | 2.0 |
+| category | Music | 1 | 355 | 20 | 0.0 |
+| count | 5 | 2 | 475 | - | - |
+| format | emoji | 1 | 1,071 | 213 | 0.0 |
+| format | flags | 2 | 964 | 136 | 0.5 |
+| format | trivia | 4 | 449 | 74 | 1.2 |
+| hook | Only 1% find all 6. | 1 | 1,142 | 151 | 0.0 |
+| hook | Can you read these emojis? | 1 | 1,071 | 213 | 0.0 |
+| hook | Find the fake flag! | 1 | 787 | 121 | 1.3 |
+| hook | Are you smarter than average? | 1 | 490 | 128 | 2.0 |
+| hook | Prove you're a genius | 2 | 475 | - | - |
+| hook | Can you beat this quiz? | 1 | 355 | 20 | 0.0 |
+| theme | 5 | 1 | 1,071 | 213 | 0.0 |
+| theme | 3 | 3 | 715 | 140 | 0.6 |
+| theme | 0 | 2 | 612 | 121 | 1.3 |
+| theme | 4 | 1 | 355 | 20 | 0.0 |
+| voice | af_heart | 3 | 765 | 167 | 0.5 |
+| voice | am_michael | 3 | 662 | 100 | 0.5 |
+| voice | am_eric | 1 | 513 | - | - |
 
 ## facts
 
-**YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 204 days left)
+**YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 203 days left)
 
-- Subscribers: 3 of 1,000, needs 4.9/day; pace needs a second daily snapshot
+- Subscribers: 4 of 1,000, needs 4.9/day; pace +1.0/day over 1 d, projected not reached by launch
 - Long-form watch hours: last 365 d 0.0 of 8,000 · last 28 d 0.0 (0.00 h/day)
-- Required: 39.22 h/day from today to reach 8,000 h by launch
+- Required: 39.41 h/day from today to reach 8,000 h by launch
 - Projected YPP date at the 28-day rate: no data yet
 - Status: pace: waiting for data
 - Watch hours by long-form arm: no per-video watch minutes yet
 
-- Videos: 6
-- Total views: 3,554 · likes 36 · comments 0
-- Avg views per video: 592
-- Views last 7 days: 1,725 (since snapshot 2026-12-18)
-- Variety (last 4 with fingerprint): 4 title patterns, 3 hook layouts, 3 looks, 3 voices
+- Videos: 9
+- Total views: 3,941 · likes 57 · comments 0
+- Avg views per video: 438
+- Views last 7 days: 2,112 (since snapshot 2026-12-18)
+- Variety (last 7 with fingerprint): 7 title patterns, 5 hook layouts, 5 looks, 3 voices
+- Watch time: 5.0 h across these videos (YouTube Analytics, ~2 days behind)
+- Subscribers gained from these videos: 2 (1.0 per 1k views)
 
 **Best 5**
 
 | Views | Likes | Title | Arms |
 |---:|---:|---|---|
-| 1,889 | 29 | [Space facts that sound fake #spacefacts #shorts](https://youtube.com/shorts/lSIYnTpoFvk) | style=0, topic=space |
-| 844 | 3 | [How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnolog](https://youtube.com/shorts/a2tj1Spg3x8) | style=2, topic=everyday objects and technology, title_bar=hook_card, labels=off, cap_size=big |
-| 519 | 4 | [Foods that aren't what you think #foodfacts #shorts](https://youtube.com/shorts/uH-rK_eFiC4) | style=2, topic=food, title_bar=none, labels=on, cap_size=small |
-| 298 | 0 | [Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shor](https://youtube.com/shorts/turWI9JCyeM) | style=2, topic=everyday objects and technology, title_bar=none, labels=off, cap_size=big |
-| 2 | 0 | [Octopuses are basically aliens (Ep 1) #animalsfacts #facts #shorts](https://youtube.com/shorts/j9si4cJnF1s) | style=0, topic=animals |
+| 1,926 | 29 | [Space facts that sound fake #spacefacts #shorts](https://youtube.com/shorts/lSIYnTpoFvk) | style=0, topic=space |
+| 860 | 6 | [How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnolog](https://youtube.com/shorts/a2tj1Spg3x8) | style=2, topic=everyday objects and technology, title_bar=hook_card, labels=off, cap_size=big |
+| 513 | 4 | [Foods that aren't what you think #foodfacts #shorts](https://youtube.com/shorts/uH-rK_eFiC4) | style=2, topic=food, title_bar=none, labels=on, cap_size=small |
+| 237 | 0 | [Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shor](https://youtube.com/shorts/turWI9JCyeM) | style=2, topic=everyday objects and technology, title_bar=none, labels=off, cap_size=big |
+| 160 | 4 | [What Is the Tiny Pocket on Your Jeans For? #everydayobjectsfacts #shor](https://youtube.com/shorts/dekamDzoWmk) | style=0, topic=everyday objects and technology, title_bar=hook_card, labels=on, cap_size=big, slot=18-23 |
 
 **Worst 5**
 
 | Views | Likes | Title | Arms |
 |---:|---:|---|---|
-| 2 | 0 | [Foods you've been eating wrong your whole life #foodfacts #shorts](https://youtube.com/shorts/RR4PVyz_5YA) | style=2, topic=food |
 | 2 | 0 | [Octopuses are basically aliens (Ep 1) #animalsfacts #facts #shorts](https://youtube.com/shorts/j9si4cJnF1s) | style=0, topic=animals |
-| 298 | 0 | [Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shor](https://youtube.com/shorts/turWI9JCyeM) | style=2, topic=everyday objects and technology, title_bar=none, labels=off, cap_size=big |
-| 519 | 4 | [Foods that aren't what you think #foodfacts #shorts](https://youtube.com/shorts/uH-rK_eFiC4) | style=2, topic=food, title_bar=none, labels=on, cap_size=small |
-| 844 | 3 | [How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnolog](https://youtube.com/shorts/a2tj1Spg3x8) | style=2, topic=everyday objects and technology, title_bar=hook_card, labels=off, cap_size=big |
+| 3 | 0 | [Foods you've been eating wrong your whole life #foodfacts #shorts](https://youtube.com/shorts/RR4PVyz_5YA) | style=2, topic=food |
+| 103 | 8 | [Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts](https://youtube.com/shorts/B0ApEDx5-Ts) | style=0, topic=everyday objects and technology, title_bar=none, labels=on, cap_size=big, slot=18-23 |
+| 137 | 6 | [Why Does Honey Never Go Bad? #everydayobjectsfacts #shorts](https://youtube.com/shorts/JJqHo7KHKxQ) | style=1, topic=everyday objects and technology, title_bar=none, labels=on, cap_size=small, slot=06-11 |
+| 160 | 4 | [What Is the Tiny Pocket on Your Jeans For? #everydayobjectsfacts #shor](https://youtube.com/shorts/dekamDzoWmk) | style=0, topic=everyday objects and technology, title_bar=hook_card, labels=on, cap_size=big, slot=18-23 |
+
+**Per arm (avg views, videos older than 48 h: 2)**
+
+| Dimension | Option | Videos | Avg views | Avg watch min | Subs per 1k views |
+|---|---|---:|---:|---:|---:|
+| style | 0 | 2 | 964 | 150 | 1.0 |
+| topic | space | 1 | 1,926 | 301 | 1.0 |
+| topic | animals | 1 | 2 | 0 | 0.0 |
+| voice | bf_emma | 1 | 1,926 | 301 | 1.0 |
+| voice | am_adam | 1 | 2 | 0 | 0.0 |
+
+## quiz_long
+
+- Videos: 1 (1 not found: deleted or private)
+- Total views: 12 · likes 0 · comments 1
+- Avg views per video: 12
+- Views last 7 days: n/a (first snapshot today)
+- Variety (last 30): no fingerprints recorded yet
+
+**Best 5**
+
+| Views | Likes | Title | Arms |
+|---:|---:|---|---|
+| 12 | 0 | [49 Trivia Questions - Can You Beat the Average Score? / General Knowle](https://youtube.com/shorts/bQq_ktoKkbQ) | hook=Can You Beat the Average Score?, theme=2, format=longform_native, thumb_style=frame, lq_len=std, slot=12-17 |
+
+**Per arm (avg views, videos older than 48 h: 0)**
+
+_No video older than 48 h yet._
+
+## facts_long
+
+- Videos: 2
+- Total views: 1 · likes 0 · comments 2
+- Avg views per video: 0
+- Views last 7 days: n/a (first snapshot today)
+- Variety (last 30): no fingerprints recorded yet
+
+**Best 5**
+
+| Views | Likes | Title | Arms |
+|---:|---:|---|---|
+| 1 | 0 | [97 Facts That Sound Fake But Are True / Compilation #1](https://youtube.com/shorts/TazmYvCIlg4) | hook=Facts That Sound Fake But Are True, format=longform_facts, lf_len=std, lt_title=std, slot=12-17 |
+| 0 | 0 | [78 Facts That Will Change How You See the World / Compilation #2](https://youtube.com/shorts/ZEbYhM6pZ-0) | hook=Facts That Will Change How You See the World, format=longform_facts, thumb_style=split, lf_len=std, lt_title=std, slot=18-23 |
 
 **Per arm (avg views, videos older than 48 h: 0)**
 
@@ -148,11 +208,10 @@ _No video older than 48 h yet._
 
 ## Health
 
-100 runs in the last 24 h, **4 failed**, 0 scheduled runs cancelled (a skipped upload).
-- FAILED claude-pacer (workflow_dispatch) 2026-12-19T12:49:59Z https://github.com/Wnted/faceless-video-niche-research/actions/runs/50489440825
-- FAILED claude-pacer (workflow_dispatch) 2026-12-19T05:47:05Z https://github.com/Wnted/faceless-video-niche-research/actions/runs/50450700344
-- FAILED produce-facts (schedule) 2026-12-18T22:44:51Z https://github.com/Wnted/faceless-video-niche-research/actions/runs/50404242410
-- FAILED produce (schedule) 2026-12-18T19:37:57Z https://github.com/Wnted/faceless-video-niche-research/actions/runs/50373384405
+100 runs in the last 24 h, **3 failed**, 0 scheduled runs cancelled (a skipped upload).
+- FAILED claude-pacer (workflow_dispatch) 2026-12-19T21:45:29Z https://github.com/Wnted/faceless-video-niche-research/actions/runs/50543651670
+- FAILED claude-pacer (workflow_dispatch) 2026-12-19T17:23:29Z https://github.com/Wnted/faceless-video-niche-research/actions/runs/50516897035
+- FAILED longform-sleep (workflow_dispatch) 2026-12-19T15:35:51Z https://github.com/Wnted/faceless-video-niche-research/actions/runs/50505753171
 
 | Channel | Scripts queued | Uploads/day | Days left |
 |---|---:|---:|---:|
@@ -162,7 +221,7 @@ _No video older than 48 h yet._
 | facts_ja | 40 | 2 | 20 |
 | facts_psych | 30 | 3 | 10 |
 | facts_pt | 60 | 2 | 30 |
-| facts | 43 | 3 | 14 |
+| facts | 40 | 3 | 13 |
 | motivation_es | 40 | 2 | 20 |
 | motivation_pt | 40 | 2 | 20 |
 | motivation | 60 | 3 | 20 |
