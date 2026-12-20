@@ -169,5 +169,26 @@
   },
   "script": "185",
   "created": "2026-12-20T06:07:13.814593+00:00"
+ },
+ {
+  "ep": 10,
+  "title": "You're Moving Faster Than a Bullet Right Now #spacefacts #shorts",
+  "arms": {
+   "voice": "am_michael",
+   "style": "0",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "hook_card",
+   "cap_size": "small"
+  },
+  "fp": {
+   "title_pattern": "you're moving faster|L2",
+   "hook_layout": "2",
+   "caption_look": "small",
+   "voice": "am_michael",
+   "theme_format": "0",
+   "first_clip": "earth from space"
+  },
+  "script": "146",
+  "created": "2026-12-20T20:23:11.600283+00:00"
  }
 ]
