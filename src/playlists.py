@@ -6,12 +6,13 @@ youtube.upload + youtube.readonly, so this is a logged no-op until youtube-auth 
 Quota: playlists.list 1 unit (only before a create), playlists.insert 50 (max one per run), playlistItems.insert 50.
 Cache: state/playlists_<account>.json = {"playlists": {title: id}}.
 """
-import json, os
+import json, os, time
 from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 WRITE_SCOPES = {"https://www.googleapis.com/auth/youtube", "https://www.googleapis.com/auth/youtube.force-ssl"}
+RETRY_S = (10, 30)  # waits between playlistItems.insert retries after a 409
 _created = False  # max one playlists.insert per process/run
 
 FACTS = [(("space", "earth", "nature", "science", "geograph"), "Space & Nature Facts"),
@@ -76,6 +77,15 @@ def _cache(account):
         return p, {"playlists": {}}
 
 
+def _in_playlist(yt, pid, video_id):
+    """True if video_id is in playlist pid (playlistItems.list with videoId, 1 unit). False on any error."""
+    try:
+        return bool(yt.playlistItems().list(part="id", playlistId=pid, videoId=video_id, maxResults=1).execute().get("items"))
+    except Exception as e:
+        print("playlist: membership check failed:", str(e)[:150])
+        return False
+
+
 def add(yt, creds, video_id, channel, meta):
     """Put video_id in its playlist. Returns the playlist id or None. Never raises."""
     global _created
@@ -102,14 +112,25 @@ def add(yt, creds, video_id, channel, meta):
                 print(f"playlist: created '{title}' {pid}")
             st["playlists"][title] = pid
             path.write_text(json.dumps(st, indent=1, ensure_ascii=False))
-        try:
-            yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": pid,
-                                      "resourceId": {"kind": "youtube#video", "videoId": video_id}}}).execute()
-        except Exception as e:
-            if "playlistNotFound" in str(e) or "404" in str(e)[:40]:  # deleted by hand: forget it, recreate next run
-                st["playlists"].pop(title, None)
-                path.write_text(json.dumps(st, indent=1, ensure_ascii=False))
-            raise
+        body = {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": video_id}}}
+        for attempt in range(3):
+            try:
+                yt.playlistItems().insert(part="snippet", body=body).execute()
+                break
+            except Exception as e:
+                if "playlistNotFound" in str(e) or "404" in str(e)[:40]:  # deleted by hand: forget it, recreate next run
+                    st["playlists"].pop(title, None)
+                    path.write_text(json.dumps(st, indent=1, ensure_ascii=False))
+                    raise
+                # 409 "Requested entity already exists" right after an upload/create (seen 12-20 on a brand-new
+                # video, so not a real duplicate): YouTube is not consistent yet. Check membership, then retry.
+                if "409" not in str(e)[:40] or attempt == 2:
+                    raise
+                if _in_playlist(yt, pid, video_id):
+                    print(f"playlist: {video_id} already in '{title}' (after 409)")
+                    return pid
+                print(f"playlist: 409 on insert, retry {attempt + 1} in {RETRY_S[attempt]} s")
+                time.sleep(RETRY_S[attempt])
         print(f"playlist: added {video_id} to '{title}'")
         return pid
     except Exception as e:
