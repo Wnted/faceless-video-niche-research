@@ -381,7 +381,8 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
                 if b3d_spent < B3D_BUDGET:
                     import blender3d
                     t3 = time.time()
-                    clip = blender3d.render(LAST_3D[si], math.ceil(pd * 2) / 2, Path(tmp) / f"b3d{k}.mp4", seed=seed + si)
+                    clip = blender3d.render(LAST_3D[si], math.ceil(pd * 2) / 2, Path(tmp) / f"b3d{k}.mp4", seed=seed + si,
+                                            timeout=B3D_BUDGET - b3d_spent)  # hard cap: B3D_BUDGET s of Blender per video
                     b3d_spent += time.time() - t3
                 if not clip: LAST_3D[si] = None  # fell back to stock
             if not clip: clip = pexels_clip(queries[pi], pd, tmp, used, rng, land)
@@ -475,7 +476,18 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
 
 LAST_SOURCES = set()  # clip sources ("px" Pexels, "pb" Pixabay) used by the last build()
 LAST_3D = {}  # segment index -> Blender scene spec actually used by the last build() (visual_3d "on")
-B3D_MAX, B3D_BUDGET = 3, 300  # visual_3d: hook + 2 lines at most; stop starting Blender renders after 5 min
+B3D_MAX, B3D_BUDGET = 3, 300  # visual_3d: hook + 2 lines at most; <= 5 min of Blender (install + renders) per video
+
+
+def has_3d(script):
+    """True if visual_3d "on" would put at least one Blender shot in this script (the arm is only offered then, so
+    "on" and "off" Shorts come from the same pool of scripts)."""
+    try:
+        segs = [{"text": script.get("hook", ""), "visual": hook_visual(script), "kind": "hook"}]
+        segs += [{**l, "kind": "fact"} for l in script.get("lines", [])]
+        return bool(plan_3d(segs))
+    except Exception:
+        return False
 
 
 def plan_3d(segs):

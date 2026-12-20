@@ -87,3 +87,20 @@ def test_plan_3d_second_planet_shot_is_close():
             {"kind": "fact", "visual": "planet rings space"}]
     p = facts.plan_3d(segs)
     assert list(p) == [0, 2] and "shot" not in p[0] and p[2]["shot"] == "close"
+
+
+def test_has_3d_gates_the_arm():
+    assert facts.has_3d({"hook": "Saturn would float", "lines": [{"text": "x", "visual": "saturn rings"}]})
+    assert not facts.has_3d({"hook": "Clouds are heavy", "lines": [{"text": "x", "visual": "storm clouds"}]})
+    assert not facts.has_3d({})
+
+
+def test_render_respects_remaining_budget(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(B.shutil, "which", lambda name: "/usr/bin/blender")
+    monkeypatch.setattr(B, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(B, "_run", lambda *a, **k: seen.append(k.get("timeout")) or (1, ""))
+    assert B.render({"scene": "comet"}, 3, tmp_path / "x.mp4", timeout=5) is None and seen == []  # < 20 s left: no start
+    assert B.render({"scene": "comet"}, 3, tmp_path / "x.mp4", timeout=100) is None
+    assert seen and seen[0] <= 100
+    assert B.render({"scene": "comet"}, 3, tmp_path / "x.mp4") is None and seen[1] <= B.TIMEOUT

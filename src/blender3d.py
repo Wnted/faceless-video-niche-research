@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = Path(__file__).resolve().parent / "blender_scenes.py"
 CACHE = Path(os.environ.get("BLENDER3D_CACHE", ROOT / ".cache" / "blender3d"))
 TIMEOUT = 240  # s per clip; a hung render must never stall a video
+INSTALL_TIMEOUT = 240  # s for the one CI apt install (measured ~30 s on ubuntu-26.04 runners)
 SCALE, FPS = 0.5, 0  # render 540x960; fps 0 = the scene script picks 12 (Blender 4.0) or 8 (Blender 5, slower EEVEE Next)
 SLOW = {}  # per-scene (scale, fps) overrides if a scene gets slower than the budget
 _install_tried = False
@@ -83,7 +84,7 @@ def blender_bin():
     try:
         print("blender3d: installing blender (apt)")
         subprocess.run("sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq blender libegl1 libegl-mesa0",
-                       shell=True, timeout=600, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                       shell=True, timeout=INSTALL_TIMEOUT, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except Exception as e:
         print("blender3d: install failed:", str(e)[:120])
     return shutil.which("blender")
@@ -100,19 +101,21 @@ def _ok(path, seconds):
         return False
 
 
-def _run(b, spec, seconds, out, seed, engine):
+def _run(b, spec, seconds, out, seed, engine, timeout=TIMEOUT):
     scale, fps = SLOW.get(spec["scene"], (SCALE, FPS))
     cmd = [b, "-b", "--factory-startup", "-noaudio", "-P", str(SCRIPT), "--", "--scene", spec["scene"], "--seconds", f"{seconds:.2f}",
            "--out", str(out), "--seed", str(int(seed)), "--scale", str(scale), "--engine", engine]
     if fps: cmd += ["--fps", str(fps)]
     if spec.get("planet"): cmd += ["--planet", spec["planet"]]
     if spec.get("shot"): cmd += ["--shot", spec["shot"]]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT)
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     return r.returncode, (r.stdout or "")[-3000:] + (r.stderr or "")[-1000:]
 
 
-def render(spec, seconds, out, seed=0):
-    """Render (or fetch from cache) a 1080x1920 30 fps clip of `spec` lasting >= seconds. Returns out (Path) or None."""
+def render(spec, seconds, out, seed=0, timeout=None):
+    """Render (or fetch from cache) a 1080x1920 30 fps clip of `spec` lasting >= seconds. Returns out (Path) or None.
+    timeout = hard wall-clock cap in s for this call incl. a CI install (default TIMEOUT); too little left -> None."""
+    t_start = time.time()
     try:
         if not spec or not spec.get("scene"): return None
         seconds = max(1.0, min(12.0, float(seconds)))
@@ -123,10 +126,13 @@ def render(spec, seconds, out, seed=0):
             shutil.copyfile(cached, out); STATS["cached"] += 1; return out
         b = blender_bin()
         if not b: return None
+        left = min(TIMEOUT, float(timeout) if timeout is not None else TIMEOUT) - (time.time() - t_start)
+        if left < 20:
+            print(f"blender3d: {spec} skipped, only {left:.0f}s of the Blender budget left"); return None
         t0 = time.time()
         tmp = Path(tempfile.mkdtemp(prefix="b3d")) / "clip.mp4"
         # Eevee only: Cycles on CPU without a denoiser (Ubuntu's build has none) takes ~25 s per frame, far over budget
-        code, log = _run(b, spec, seconds, tmp, seed, "eevee")
+        code, log = _run(b, spec, seconds, tmp, seed, "eevee", timeout=left)
         took = time.time() - t0; STATS["seconds"] += took
         if code != 0 or not _ok(tmp, seconds):
             STATS["failed"] += 1
