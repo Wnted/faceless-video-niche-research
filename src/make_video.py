@@ -58,7 +58,7 @@ def fit_title(base, tags, limit=100):
 def tts_factory(speed=1.15):  # v2.1: ~172 wpm (1.08 measured 162 wpm); spec range 150-180
     from kokoro_onnx import Kokoro
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
-    def tts(text, voice):
+    def tts(text, voice, speed=speed):  # speed: per-call override (worksheet real_test hook must fit 1.2 s)
         if voice[0] == "j":  # espeak can't read kanji: misaki G2P -> phonemes
             import ja_g2p
             s, sr = k.create(ja_g2p.phonemes(text), voice=voice, speed=speed, is_phonemes=True)
@@ -106,6 +106,7 @@ def quiz_guard(arms, fmt, hooks, seed, recent=()):
     def fp_of(p):
         hl = f"{p['hook']}|{arms.get('hook_style', 'challenge')}"
         if arms.get("ending") == "comment_q": hl = f"{hl}|cq"
+        if arms.get("ws_loop", "off") != "off": hl = f"{hl}|{arms['ws_loop']}"
         return guard.fingerprint(f"{arms.get('category', fmt)} {p['hook']}", hook_layout=hl, caption_look=fmt,
                                  voice=arms.get("voice", ""), theme_format=render.FORMAT_THEME.get(fmt, fmt))
     arms, _, fp = guarded("quiz", arms, fp_of, {"hook": hooks}, seed)
@@ -160,10 +161,13 @@ def main():
             pack = WS.choose_pack(rng, recent)
             arms = ab_arms({"category": pack["name"]}, False)
             arms["hook"] = rng.choice(pack["titles"])
+            # ws_loop arm (worksheet only, docs/quiz-design.md section 0): "real_test" = row 10 stamp + spoken open loop
+            arms["ws_loop"] = forced.get("ws_loop") if forced.get("ws_loop") in WS.WS_LOOPS else \
+                learn.choose({"ws_loop": WS.WS_LOOPS}, rng)["ws_loop"]
             fp = quiz_guard(arms, fmt, pack["titles"], seed, recent)
             qs = WS.pick_questions(pack, rng)
             dur = WS.build(arms["hook"], qs, arms["voice"], mp4, tts_factory(), seed, music=arms["music"],
-                           hook_style=arms["hook_style"])
+                           hook_style=arms["hook_style"], ws_loop=arms["ws_loop"])
             title, desc, cap, tags = WS.meta(pack, arms["hook"], qs)
             extra = {"questions": [q["q"] for q in qs], "answers": [q["a"] for q in qs]}
         except Exception as e:  # a new format must never block the upload
