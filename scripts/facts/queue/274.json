@@ -1,0 +1,28 @@
+{
+  "id": "274",
+  "topic": "space, Earth and extreme nature",
+  "title": "There's a Lake That Turns Animals to Stone",
+  "hook": "In Tanzania, there's a lake that seems to turn birds into stone.",
+  "hook_text": "TURNS BIRDS TO STONE",
+  "hook_visual": "lake natron red",
+  "lines": [
+    {
+      "text": "Lake Natron is so salty and alkaline it can burn the skin of animals that aren't adapted to it.",
+      "visual": "red salt lake aerial",
+      "label": "PH ~10"
+    },
+    {
+      "text": "When birds die there, the soda in the water dries them out and coats them in a hard crust.",
+      "visual": "salt crust"
+    },
+    {
+      "text": "Photographer Nick Brandt posed the stiff bodies and they looked like stone statues.",
+      "visual": "dead bird statue"
+    },
+    {
+      "text": "Yet most of the world's lesser flamingos breed there, because almost no predator can reach them.",
+      "visual": "flamingos flock lake",
+      "label": "FLAMINGOS"
+    }
+  ]
+}

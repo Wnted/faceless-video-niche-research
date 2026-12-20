@@ -1,0 +1,30 @@
+{
+  "id": "263",
+  "topic": "space, Earth and extreme nature",
+  "title": "Pluto Hasn't Finished One Orbit Since We Found It",
+  "hook": "Since we discovered Pluto, it hasn't even finished one trip around the Sun.",
+  "hook_text": "NOT ONE FULL ORBIT",
+  "hook_visual": "pluto dwarf planet",
+  "lines": [
+    {
+      "text": "Clyde Tombaugh spotted Pluto in 1930.",
+      "visual": "telescope observatory night",
+      "label": "1930"
+    },
+    {
+      "text": "But one Pluto year lasts about 248 Earth years.",
+      "visual": "pluto orbit solar system",
+      "label": "248 YEARS"
+    },
+    {
+      "text": "So it won't finish its first orbit since discovery until the 2170s.",
+      "visual": "night sky stars timelapse",
+      "label": "2170s"
+    },
+    {
+      "text": "Neptune, found in 1846, only finished its first lap since discovery in 2011, after 165 years. Pluto's wait is even longer.",
+      "visual": "planet neptune",
+      "label": "165 YEARS"
+    }
+  ]
+}

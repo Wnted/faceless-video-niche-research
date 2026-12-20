@@ -1,0 +1,28 @@
+{
+  "id": "262",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Loudest Sound in Recorded History",
+  "hook": "In 1883, a volcano made a sound heard nearly 3,000 miles away.",
+  "hook_text": "HEARD 3,000 MILES AWAY",
+  "hook_visual": "volcano eruption",
+  "lines": [
+    {
+      "text": "The Krakatoa volcano in Indonesia blew itself apart in a series of giant explosions.",
+      "visual": "volcano island eruption",
+      "label": "1883"
+    },
+    {
+      "text": "People on Rodrigues Island in the Indian Ocean heard it and thought it was distant cannon fire.",
+      "visual": "island indian ocean",
+      "label": "~3,000 MILES"
+    },
+    {
+      "text": "The pressure wave circled the whole planet several times and showed up on weather instruments around the world.",
+      "visual": "barometer"
+    },
+    {
+      "text": "Ash in the sky turned sunsets red for months, even in Europe and America.",
+      "visual": "red sunset sky"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "275",
+  "topic": "space, Earth and extreme nature",
+  "title": "How Hot Is the Sun's Core?",
+  "hook": "The center of the Sun is about 15 million degrees Celsius.",
+  "hook_text": "15 MILLION °C",
+  "hook_visual": "sun surface flares",
+  "lines": [
+    {
+      "text": "Down there, the Sun squeezes hydrogen so hard that it fuses into helium.",
+      "visual": "sun core fusion",
+      "label": "H → HELIUM"
+    },
+    {
+      "text": "Every second it turns about 4 million tons of its own mass into energy.",
+      "visual": "solar flare",
+      "label": "4M TONS/SEC"
+    },
+    {
+      "text": "That energy can take many thousands of years to work its way out to the surface.",
+      "visual": "plasma glowing"
+    },
+    {
+      "text": "And it has enough hydrogen left to keep shining for about five billion more years.",
+      "visual": "sun shining sky",
+      "label": "5 BILLION YEARS"
+    }
+  ]
+}

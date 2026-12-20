@@ -1,0 +1,27 @@
+{
+  "id": "265",
+  "topic": "space, Earth and extreme nature",
+  "title": "A Moon That Shoots Water Into Space",
+  "hook": "One of Saturn's moons sprays water into space.",
+  "hook_text": "MOON SPRAYS WATER",
+  "hook_visual": "geyser eruption",
+  "lines": [
+    {
+      "text": "The moon Enceladus is covered in bright ice, one of the most reflective objects in the solar system.",
+      "visual": "icy moon surface",
+      "label": "ENCELADUS"
+    },
+    {
+      "text": "Near its south pole, giant cracks blast jets of water vapor and ice hundreds of miles into space.",
+      "visual": "geyser steam jet"
+    },
+    {
+      "text": "NASA's Cassini spacecraft flew straight through the spray and tasted it: it's salty.",
+      "visual": "cassini spacecraft"
+    },
+    {
+      "text": "That means a liquid ocean is hiding under the ice, one of the best places to look for life.",
+      "visual": "ocean under ice"
+    }
+  ]
+}

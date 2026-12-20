@@ -1,0 +1,28 @@
+{
+  "id": "268",
+  "topic": "space, Earth and extreme nature",
+  "title": "Earth Used to Spin Faster",
+  "hook": "When dinosaurs lived, a day on Earth was about half an hour shorter.",
+  "hook_text": "DAYS WERE SHORTER",
+  "hook_visual": "dinosaur",
+  "lines": [
+    {
+      "text": "Earth's spin is slowly braking, mostly because of the tides the Moon raises.",
+      "visual": "ocean tide waves"
+    },
+    {
+      "text": "A 70 million year old fossil shell shows growth rings for about 372 days in one year.",
+      "visual": "fossil shell",
+      "label": "372 DAYS"
+    },
+    {
+      "text": "Since a year lasts the same, each day back then was only about 23 and a half hours.",
+      "visual": "clock timelapse",
+      "label": "23.5 HOURS"
+    },
+    {
+      "text": "Go back far enough and a day was shorter still, so every day you live is one of the longest ever.",
+      "visual": "earth spinning space"
+    }
+  ]
+}

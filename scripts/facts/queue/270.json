@@ -1,0 +1,32 @@
+{
+  "id": "270",
+  "topic": "space, Earth and extreme nature",
+  "title": "Earth's Deepest Hole Was Hotter Than an Oven",
+  "hook": "The deepest hole ever dug hit 180 degrees Celsius.",
+  "hook_text": "180°C UNDERGROUND",
+  "hook_visual": "drilling rig",
+  "lines": [
+    {
+      "text": "Soviet scientists drilled the Kola Superdeep Borehole for about 20 years.",
+      "visual": "drilling rig snow",
+      "label": "KOLA, RUSSIA"
+    },
+    {
+      "text": "They reached about 7.6 miles down, still the deepest artificial point on Earth.",
+      "visual": "deep hole",
+      "label": "7.6 MILES"
+    },
+    {
+      "text": "That's only about a third of the way through the crust there.",
+      "visual": "earth layers diagram"
+    },
+    {
+      "text": "The rock was so hot that it acted almost like plastic, and they had to stop.",
+      "visual": "hot glowing rock"
+    },
+    {
+      "text": "Today the hole is sealed with a small, rusty metal cap.",
+      "visual": "rusty metal cap"
+    }
+  ]
+}

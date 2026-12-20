@@ -1,0 +1,28 @@
+{
+  "id": "258",
+  "topic": "space, Earth and extreme nature",
+  "title": "Sunsets on Mars Are Blue",
+  "hook": "On Mars, the sunset is blue.",
+  "hook_text": "MARS SUNSETS ARE BLUE",
+  "hook_visual": "blue sunset mars",
+  "lines": [
+    {
+      "text": "NASA rovers have photographed it: the sky glows blue around the setting Sun.",
+      "visual": "mars rover"
+    },
+    {
+      "text": "Fine Martian dust scatters blue light forward, close to the Sun, while the rest of the sky looks butterscotch.",
+      "visual": "red dust storm desert",
+      "label": "BLUE AT DUSK"
+    },
+    {
+      "text": "Mars also has Olympus Mons, a volcano about two and a half times taller than Mount Everest.",
+      "visual": "olympus mons volcano",
+      "label": "~22 KM TALL"
+    },
+    {
+      "text": "And its canyon Valles Marineris would stretch across the entire United States.",
+      "visual": "giant canyon aerial"
+    }
+  ]
+}
