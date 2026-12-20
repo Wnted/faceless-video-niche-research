@@ -119,6 +119,7 @@ def main():
     ap.add_argument("--category", type=int, default=None)
     ap.add_argument("--format", choices=learn.QUIZ_FORMATS, default=None)
     ap.add_argument("--channel", default="quiz")
+    ap.add_argument("--pack", default=None, help="worksheet: force a pack id from data/worksheet_packs.json (local preview / smoke)")
     ap.add_argument("--ending", choices=["loop", "comment_q"], default=None, help="facts + quiz trivia: force the ending arm (smoke test)")
     ap.add_argument("--cap-size", choices=["big", "small"], default=None, help="facts: force the cap_size arm (smoke test)")
     ap.add_argument("--visual-3d", choices=["off", "on"], default=None, help="facts: force the visual_3d arm (Blender space clips)")
@@ -158,7 +159,7 @@ def main():
     if fmt == "worksheet":  # docs/quiz-design.md section 0: 10 questions on one paper worksheet, themed pack, 60-90 s
         try:
             import worksheet as WS
-            pack = WS.choose_pack(rng, recent)
+            pack = WS.find_pack(a.pack) if a.pack else WS.choose_pack(rng, recent)
             arms = ab_arms({"category": pack["name"]}, False)
             arms["hook"] = rng.choice(pack["titles"])
             # ws_loop arm (worksheet only, docs/quiz-design.md section 0): "real_test" = row 10 stamp + spoken open loop.

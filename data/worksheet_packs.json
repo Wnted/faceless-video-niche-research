@@ -2498,6 +2498,296 @@
      "difficulty": "hard"
     }
    ]
+  },
+  {
+   "id": "flags_by_sight",
+   "name": "Flags",
+   "titles": [
+    "Only 1% Can Name All 10 Flags",
+    "Name These 10 Countries By Their Flag",
+    "Can You Get 10/10 On This Flag Quiz?"
+   ],
+   "questions": [
+    {
+     "q": "Which country?",
+     "a": "United States",
+     "difficulty": "easy",
+     "img": {
+      "flag": "us"
+     }
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "United Kingdom",
+     "difficulty": "easy",
+     "img": {
+      "flag": "gb"
+     }
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Canada",
+     "difficulty": "easy",
+     "img": {
+      "flag": "ca"
+     }
+    },
+    {
+     "q": "Which country?",
+     "a": "Germany",
+     "difficulty": "medium",
+     "img": {
+      "flag": "de"
+     },
+     "wrong": "Belgium"
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Sweden",
+     "difficulty": "medium",
+     "img": {
+      "flag": "se"
+     },
+     "wrong": "Norway"
+    },
+    {
+     "q": "Name this flag.",
+     "a": "South Korea",
+     "difficulty": "medium",
+     "img": {
+      "flag": "kr"
+     },
+     "wrong": "Japan"
+    },
+    {
+     "q": "Which country is it?",
+     "a": "Argentina",
+     "difficulty": "medium",
+     "img": {
+      "flag": "ar"
+     },
+     "wrong": "Uruguay"
+    },
+    {
+     "q": "Which country?",
+     "a": "Ivory Coast",
+     "difficulty": "hard",
+     "img": {
+      "flag": "ci"
+     }
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Bangladesh",
+     "difficulty": "hard",
+     "img": {
+      "flag": "bd"
+     }
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Senegal",
+     "difficulty": "hard",
+     "img": {
+      "flag": "sn"
+     }
+    }
+   ]
+  },
+  {
+   "id": "real_or_fake_flags",
+   "name": "Real or Fake Flags",
+   "titles": [
+    "Only 1% Can Spot Every Fake Flag",
+    "Real or Fake? Only 1% Get 10/10",
+    "Can You Spot the 5 Fake Flags?"
+   ],
+   "questions": [
+    {
+     "q": "Japan: real or fake?",
+     "a": "REAL - Japan",
+     "difficulty": "easy",
+     "img": {
+      "flag": "jp"
+     }
+    },
+    {
+     "q": "Canada: real or fake?",
+     "a": "FAKE - Canada",
+     "difficulty": "easy",
+     "img": {
+      "flag": "ca",
+      "fake": "swap"
+     }
+    },
+    {
+     "q": "Brazil: real or fake?",
+     "a": "REAL - Brazil",
+     "difficulty": "easy",
+     "img": {
+      "flag": "br"
+     }
+    },
+    {
+     "q": "Ukraine: real or fake?",
+     "a": "FAKE - Ukraine",
+     "difficulty": "medium",
+     "img": {
+      "flag": "ua",
+      "fake": "vflip"
+     },
+     "wrong": "REAL"
+    },
+    {
+     "q": "Norway: real or fake?",
+     "a": "REAL - Norway",
+     "difficulty": "medium",
+     "img": {
+      "flag": "no"
+     },
+     "wrong": "FAKE"
+    },
+    {
+     "q": "Italy: real or fake?",
+     "a": "FAKE - Italy",
+     "difficulty": "medium",
+     "img": {
+      "flag": "it",
+      "fake": "mirror"
+     },
+     "wrong": "REAL"
+    },
+    {
+     "q": "Germany: real or fake?",
+     "a": "FAKE - Germany",
+     "difficulty": "medium",
+     "img": {
+      "flag": "de",
+      "fake": "vflip"
+     },
+     "wrong": "REAL"
+    },
+    {
+     "q": "Turkey: real or fake?",
+     "a": "FAKE - Turkey",
+     "difficulty": "hard",
+     "img": {
+      "flag": "tr",
+      "fake": "mirror"
+     }
+    },
+    {
+     "q": "Chad: real or fake?",
+     "a": "REAL - Chad",
+     "difficulty": "hard",
+     "img": {
+      "flag": "td"
+     }
+    },
+    {
+     "q": "Monaco: real or fake?",
+     "a": "REAL - Monaco",
+     "difficulty": "hard",
+     "img": {
+      "flag": "mc"
+     }
+    }
+   ]
+  },
+  {
+   "id": "emoji_movies",
+   "name": "Emoji Movies",
+   "titles": [
+    "Only 1% Get All 10 Emoji Movies",
+    "Guess the Movie From the Emojis",
+    "Only True Movie Fans Get 10/10"
+   ],
+   "questions": [
+    {
+     "q": "Which movie?",
+     "a": "The Lion King",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🦁👑"
+     }
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Titanic",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🚢🧊💔"
+     }
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Jaws",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🦈🏊"
+     }
+    },
+    {
+     "q": "Which movie?",
+     "a": "Finding Nemo",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐠🔍"
+     },
+     "wrong": "Shark Tale"
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Kung Fu Panda",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐼🥋"
+     },
+     "wrong": "Karate Kid"
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Up",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🏠🎈👴"
+     },
+     "wrong": "Home Alone"
+    },
+    {
+     "q": "Which Pixar movie?",
+     "a": "WALL-E",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🤖🌱"
+     },
+     "wrong": "Robots"
+    },
+    {
+     "q": "Which movie?",
+     "a": "Inside Out",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🧠😀😢"
+     }
+    },
+    {
+     "q": "Name the movie.",
+     "a": "E.T.",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👽🚲🌕"
+     }
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Ratatouille",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐀🍲"
+     }
+    }
+   ]
   }
  ]
 }

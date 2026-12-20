@@ -39,6 +39,15 @@ REAL_TEST_MAX_S = 1.2
 STAMP_TEXT = "THE REAL TEST"
 STAMP_CX, STAMP_DY, STAMP_ROT = 716, 84, 8   # stamp centre (x, y below the row top), degrees counter-clockwise
 STAMP_PULSE = (0.05, 0.3)                      # starts with the row-10 fx("stamp"), 1 -> 1.15 -> 1
+# Picture rows (docs/quiz-design.md section 0: emoji 969-1,107 / flags 787-1,142 avg views vs trivia 497): a pack
+# question may carry "img": {"emoji": "🦁👑"} | {"flag": "ro"} | {"flag": "ro", "fake": "<kind>"}. The picture sits
+# right-aligned in the row (ends at IMG_RIGHT, left of the ring), the short text and the hand-written answer go left of it.
+IMG_RIGHT = 900
+STAMP_IMG_SIZE, STAMP_IMG_DY, STAMP_IMG_ROT = 34, 90, 3   # real_test stamp on a picture row 10 (on the answer line until the reveal)
+FLAG_BOX = (170, 100)        # max flag size (native aspect kept: Switzerland is square, the USA is 1.9:1)
+EMOJI_PX, EMOJI_MAXW = 104, 400
+FAKE_KINDS = ("mirror", "vflip", "swap", "shade", "missing")  # flags.alter kinds that make a fake (lookalike = a real flag)
+FAKE_MIN_DIFF, FAKE_MIN_OTHER = 0.04, 0.06   # fake must differ from its real flag and from every other real flag
 
 
 def hand_font(size):
@@ -65,6 +74,93 @@ def spoken(text):
 
 
 def row_y(j): return ROW_Y0 + j * ROW_H  # top of row j (0-based)
+
+
+# ---------------- picture rows ----------------
+def flag_img(code, fake=None):
+    """Flag picture (RGB, native aspect, fits FLAG_BOX). fake: a flags.alter kind, deterministic per (code, kind) so
+    the pack's REAL / FAKE answer is right whatever the video seed. Returns (img, reason) for fakes, (img, None) else."""
+    import flags as F
+    def make():
+        nat = Image.open(F.FL / f"{code}.png").size
+        k = min(FLAG_BOX[0] / nat[0], FLAG_BOX[1] / nat[1]); size = (round(nat[0] * k), round(nat[1] * k))
+        if not fake: return F.load(code, size), None
+        alt, detail = F.alter(code, fake, random.Random(f"ws:{code}:{fake}"))
+        if alt is None: raise ValueError(f"flags.alter cannot make a {fake} fake of {code}")
+        reason = F.SAY[fake] if fake in ("mirror", "vflip") else detail
+        return alt.resize(size, Image.LANCZOS), reason
+    return R.cached(("ws_flag", code, fake), make)
+
+
+def fake_check(code, kind):
+    """None if (code, kind) makes a usable fake, else why not: alter fails, the change is invisible, or the result
+    looks like another real flag (Ireland mirrored = Ivory Coast, Poland upside down = Monaco)."""
+    import flags as F
+    if kind not in FAKE_KINDS: return f"fake kind {kind!r} not in {FAKE_KINDS}"
+    try: alt, _ = flag_img(code, kind)
+    except ValueError as e: return str(e)
+    alt = alt.resize((300, 200), Image.LANCZOS)
+    if F._diff(F.load(code, (300, 200)), alt) < FAKE_MIN_DIFF: return f"{kind} {code}: change too small to see"
+    for c in F.NAMES:
+        if c != code and F._diff(F.load(c, (300, 200)), alt) < FAKE_MIN_OTHER: return f"{kind} {code} looks like the real {c} flag"
+    return None
+
+
+def emoji_row(text):
+    """The emoji clue as one RGBA strip (colour glyphs from quiz_formats.emoji_img), None if a glyph is missing."""
+    import quiz_formats as QF
+    def make():
+        ims = [QF.emoji_img(ch, EMOJI_PX) for ch in text if ch not in "\ufe0f\u200d"]
+        if not ims or any(i is None for i in ims): return None
+        gap = 14; w = sum(i.width for i in ims) + gap * (len(ims) - 1)
+        out = Image.new("RGBA", (w, EMOJI_PX), (0, 0, 0, 0)); x = 0
+        for i in ims: out.paste(i, (x, (EMOJI_PX - i.height) // 2), i); x += i.width + gap
+        if w > EMOJI_MAXW: out = out.resize((EMOJI_MAXW, round(EMOJI_PX * EMOJI_MAXW / w)), Image.LANCZOS)
+        return out
+    return R.cached(("ws_emoji", text), make)
+
+
+def row_img(q):
+    """The row's picture as RGBA (flags get a thin dark border), or None for a text row."""
+    spec = q.get("img")
+    if not spec: return None
+    if spec.get("emoji"):
+        im = emoji_row(spec["emoji"])
+        if im is None: raise ValueError(f"no colour emoji font / glyph for {spec['emoji']!r}")
+        return im
+    def make():
+        fl, _ = flag_img(spec["flag"], spec.get("fake"))
+        im = Image.new("RGBA", (fl.width + 6, fl.height + 6), (0, 0, 0, 0))
+        ImageDraw.Draw(im).rectangle((0, 0, im.width - 1, im.height - 1), fill=(60, 64, 84, 255))
+        im.paste(fl, (3, 3)); return im
+    return R.cached(("ws_rowimg", spec["flag"], spec.get("fake")), make)
+
+
+def img_x(pic): return IMG_RIGHT - pic.width
+
+
+def q_maxw(q):
+    """Widest the printed question may be: Q_MAXW, or up to the picture (18 px gap)."""
+    pic = row_img(q)
+    return Q_MAXW if pic is None else min(Q_MAXW, img_x(pic) - 18 - Q_X)
+
+
+def ans_maxw(q):
+    """Widest the hand-written answer may be: 800, or up to the picture (24 px gap)."""
+    pic = row_img(q)
+    return 800 if pic is None else img_x(pic) - 24 - ANS_X
+
+
+def say_answer(q):
+    """Spoken reveal for picture rows: real/fake rows say why ("Fake! It's mirrored!"), else the pack's own."""
+    if q.get("say_answer"): return q["say_answer"]
+    spec = q.get("img") or {}
+    if spec.get("flag") and str(q["a"]).upper().startswith(("REAL", "FAKE")):
+        import flags as F
+        name = F.NAMES.get(spec["flag"], spec["flag"].upper())
+        if not spec.get("fake"): return f"Real! That is the {name} flag."
+        return f"Fake! {flag_img(spec['flag'], spec['fake'])[1]}"
+    return None
 
 
 # ---------------- static art ----------------
@@ -118,9 +214,12 @@ def page(title, qs, highlight=False, loop="off"):  # sets page.title_bottom (y) 
         if not stamped:  # real_test: the stamp sprite replaces row 10's HARD tag
             tag, col = DIFF_TAG.get(q.get("difficulty"), DIFF_TAG["medium"])
             d.text((NUM_X - 4, y + 86), tag, font=R.font("Black", 22), fill=col, anchor="mm")
-        fq = fit_font(d, q["q"], "Bold", 46, stamp_qmax() if stamped else Q_MAXW, 32)
+        pic = row_img(q)
+        if pic is not None:
+            im.paste(pic, (img_x(pic), y + (ROW_H - pic.height) // 2), pic)
+        fq = fit_font(d, q["q"], "Bold", 46, stamp_qmax() if stamped and pic is None else q_maxw(q), 32)
         d.text((Q_X, y + 36), q["q"], font=fq, fill=INK, anchor="lm")
-        for x in range(ANS_X - 8, 820, 22):  # dotted answer line
+        for x in range(ANS_X - 8, 820 if pic is None else img_x(pic) - 30, 22):  # dotted answer line
             d.line((x, y + 108, x + 11, y + 108), fill=(150, 156, 178), width=3)
     return im
 
@@ -174,7 +273,7 @@ def tick_img(size=96):
     return im.resize((size, size), Image.LANCZOS)
 
 
-def stamp_img(text=STAMP_TEXT, size=42):
+def stamp_img(text=STAMP_TEXT, size=42, rot=STAMP_ROT):
     """Red rubber stamp: heavy caps in a rounded border, ink texture (blotchy, speckled alpha), ~92% opacity, tilted."""
     def make():
         f = R.font("Black", size)
@@ -191,8 +290,16 @@ def stamp_img(text=STAMP_TEXT, size=42):
         tex = tex * (rng.random((h, w)) > 0.05)
         a = (np.asarray(m, np.float32) * tex * 0.92).clip(0, 255).astype(np.uint8)
         im = Image.new("RGBA", (w, h), RED_INK + (0,)); im.putalpha(Image.fromarray(a))
-        return im.rotate(STAMP_ROT, resample=Image.BICUBIC, expand=True)
-    return R.cached(("ws_stamp", text, size), make)
+        return im.rotate(rot, resample=Image.BICUBIC, expand=True)
+    return R.cached(("ws_stamp", text, size, rot), make)
+
+
+def stamp_place(q, row):
+    """(stamp image, centre x, centre y). Picture rows have no room right of the text (the picture is there), so a
+    smaller stamp sits on the empty answer line and lifts off as row 10's answer is written (frame())."""
+    if row_img(q) is None: return stamp_img(), STAMP_CX, row_y(row) + STAMP_DY
+    im = stamp_img(size=STAMP_IMG_SIZE, rot=STAMP_IMG_ROT)
+    return im, ANS_X + im.width // 2 - 4, row_y(row) + STAMP_IMG_DY
 
 
 def stamp_box(row):
@@ -349,11 +456,11 @@ def timeline(title, qs, voice, tts, hook_style="challenge", hook_say=None, ws_lo
             strokes = [dict(what="wrong", t0=0.12, dur=ww), dict(what="strike", t0=st0, dur=0.3), dict(what="right", t0=r0, dur=wd)]
             extra += [(t + 0.12, scribble(ww, i)), (t + st0, scribble(0.3, i + 50) * 1.4), (t + r0, scribble(wd, i + 99))]
             fx("whoosh", t + st0)
-            al = r0 + say(q.get("say_answer") or "Nope! " + spoken(q["a"]) + ".", t + st0)
+            al = r0 + say(say_answer(q) or "Nope! " + spoken(q["a"]) + ".", t + st0)
         else:
             strokes = [dict(what="right", t0=0.12, dur=wd)]
             extra.append((t + 0.12, scribble(wd, i)))
-            al = 0.12 + say(q.get("say_answer") or spoken(q["a"]) + ".", t + 0.12)
+            al = 0.12 + say(say_answer(q) or spoken(q["a"]) + ".", t + 0.12)
         done_at = strokes[-1]["t0"] + strokes[-1]["dur"]
         fx("correct", t + done_at + 0.02); fx("pop3", t + done_at + 0.05)
         rd = max(1.3, done_at + 0.6, al + 0.3)
@@ -406,10 +513,11 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
     pieces = {}  # row -> {what: (img, x)}: hand-written parts of that row's reveal
     for j, q in enumerate(qs):
         a = answer_img(q["a"])
-        if j == srow and a.width > stamp_ans_max():  # never write under the stamp
-            k = stamp_ans_max() / a.width; a = a.resize((stamp_ans_max(), int(a.height * k)), Image.LANCZOS)
+        amax = min(ans_maxw(q), stamp_ans_max()) if j == srow and row_img(q) is None else ans_maxw(q)
+        if a.width > amax:  # never write under the stamp / over the picture
+            k = amax / a.width; a = a.resize((amax, int(a.height * k)), Image.LANCZOS)
         if j == fj:
-            wi, a = fit_pair(answer_img(q["wrong"]), a)
+            wi, a = fit_pair(answer_img(q["wrong"]), answer_img(q["a"]), min(720, ans_maxw(q)))
             pieces[j] = {"wrong": (wi, ANS_X), "strike": (strike_img(wi.width + 16), ANS_X - 8), "right": (a, ANS_X + wi.width + 40)}
         else:
             pieces[j] = {"right": (a, ANS_X)}
@@ -427,6 +535,8 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
     ul = Image.new("RGBA", (700, 30), (0, 0, 0, 0))  # title underline, draws itself in the first 0.6 s
     ImageDraw.Draw(ul).line([(6, 18), (250, 12), (500, 16), (694, 10)], fill=RED_INK + (255,), width=8, joint="curve")
     q_seg = {sg["i"]: sg for sg in segs if sg["kind"] == "q"}
+    if srow is not None:
+        st_im, st_x, st_y = stamp_place(qs[srow], srow); st_lifts = row_img(qs[srow]) is not None
 
     # v1.1 (panel): while the viewer thinks, the pen waits at the right paper edge (barrel off-screen), so it never
     # covers the question, ring, ticks or score; it only comes in to write.
@@ -506,7 +616,9 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
         if srow is not None:  # real_test stamp, pulses as the pen arrives on row 10
             sp = 1.0
             if kind == "q" and sg["i"] == srow: sp = 1 + 0.15 * math.sin(math.pi * A.prog(lt, *STAMP_PULSE))
-            sprites.insert(0, A.Sprite(stamp_img(), STAMP_CX, row_y(srow) + STAMP_DY, scale=sp, key="ws_stamp"))
+            if st_lifts and (kind == "end" or (kind == "reveal" and sg["i"] == srow)):  # picture row: clear the answer line
+                sp = 0.0 if kind == "end" else 1 - A.prog(lt, 0.0, 0.12)
+            if sp > 0.02: sprites.insert(0, A.Sprite(st_im, st_x, st_y, scale=sp, key=("ws_stamp", st_im.size)))
         x, y, lift = pen_at(sg, lt, T)
         off = 10 + 22 * lift
         sprites.append(A.Sprite(pen_sh, x - ptx + pen_sh.width / 2 + off, y - pty + pen_sh.height / 2 + off * 1.2, key="pensh"))
@@ -564,10 +676,24 @@ def pick_questions(pack, rng, n=N_Q):
 
 # Prior weights per pack id: breakout themes from docs/quiz-design.md section 0
 # (2000s kids 5.6M, Bible 2.2M, USA 950k, opposites 562k views on tiny channels).
-PACK_PRIOR = {"bible": 0.8, "only_true_2000s_kids": 0.8, "only_true_90s_kids": 0.6, "usa": 0.6, "opposites": 0.5}
+# Picture packs 0.6: picture formats get ~2x the views of text trivia (emoji / flags vs trivia avg 497), breakouts
+# "Real or Fake? famous flags" 1.9M on 8.4k subs, "Name these 10 countries by their flag" 681k on 4.8k.
+PACK_PRIOR = {"bible": 0.8, "only_true_2000s_kids": 0.8, "only_true_90s_kids": 0.6, "usa": 0.6, "opposites": 0.5,
+              "flags_by_sight": 0.6, "real_or_fake_flags": 0.6, "emoji_movies": 0.6}
 PRIOR_OTHER = 0.2
 CHRISTMAS_W = 1.5   # Dec 1-26 only; 0 (never picked) the rest of the year
 UNIFORM_P = 0.25    # share of picks that ignore the prior (still in-season + not recent)
+
+
+def is_picture_pack(pack):
+    return any(q.get("img") for q in pack["questions"])
+
+
+def _renderable(pack):
+    """Emoji packs need a colour emoji font (fonts-noto-color-emoji); without one they are skipped, not tofu."""
+    if not any((q.get("img") or {}).get("emoji") for q in pack["questions"]): return True
+    import quiz_formats as QF
+    return QF.emoji_font() is not None
 
 
 def _in_season(pack, today):
@@ -578,12 +704,19 @@ def _weight(pack):
     return CHRISTMAS_W if pack.get("id") == "christmas" else PACK_PRIOR.get(pack.get("id"), PRIOR_OTHER)
 
 
+def find_pack(pid):
+    """Pack by id (make_video --pack)."""
+    for p in load_packs():
+        if p["id"] == pid: return p
+    raise KeyError(f"no worksheet pack {pid!r}; have {[p['id'] for p in load_packs()]}")
+
+
 def choose_pack(rng, recent=(), today=None):
     """Weighted pick over packs not used in the recent uploads (category = pack name).
     75% by PACK_PRIOR, 25% uniform; christmas only Dec 1-26. Falls back to any pack."""
     import datetime as _dt
     today = today or _dt.date.today()
-    packs = [p for p in load_packs() if len(p["questions"]) >= N_Q]
+    packs = [p for p in load_packs() if len(p["questions"]) >= N_Q and _renderable(p)]
     used = {r.get("category") for r in recent}
     seasonal = [p for p in packs if _in_season(p, today)] or packs
     pool = [p for p in seasonal if p["name"] not in used] or seasonal
