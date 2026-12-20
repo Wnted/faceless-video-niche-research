@@ -6,3 +6,4 @@ client_secret*.json
 _site/
 watch/
 !assets/audio/*.wav
+.cache/

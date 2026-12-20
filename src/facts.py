@@ -7,7 +7,7 @@ Script JSON (written weekly by Claude into scripts/facts/queue/; rules in src/ch
 Lines longer than ~4 s get 2-3 different clips (a cut every 2-3 s); every clip has a slow zoom in or out.
 """
 import math
-import json, os, random, shutil, subprocess, tempfile
+import json, os, random, shutil, subprocess, tempfile, time
 from pathlib import Path
 import numpy as np
 import requests
@@ -320,7 +320,7 @@ def looks(seed):
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
           cta=True, lang="en", styles=None, cap_size="big", title_bar="hook_card", labels="off",
-          captions=True, whoosh=True, ending="loop", gap=0.25, hook_card=True, fast=False):
+          captions=True, whoosh=True, ending="loop", gap=0.25, hook_card=True, fast=False, visual_3d="off"):
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts).
     lang="ja": Noto Sans JP captions chunked by characters. Optional "hook_say"/line "say" = TTS reading override.
     captions=False / whoosh=False: no word captions / no cut whoosh (sleep compilations). gap = silence after each line (s).
@@ -330,7 +330,10 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     ending="comment_q" (portrait, needs a valid "question"): spoken A-or-B question last, two pills at 0.45 H, no captions.
     labels="on": a line's "label" (<= 3 words) shows as a white pill at 0.30 H for that line (portrait only).
     title_bar: "hook_card" (default), "none" (no hook card), "persistent" (hook card, then the title on top until the end).
-    cap_size="small" (portrait, non-ja): 58 px sentence-case white captions, 2-4 words per chunk, centred at 0.72 H."""
+    cap_size="small" (portrait, non-ja): 58 px sentence-case white captions, 2-4 words per chunk, centred at 0.72 H.
+    visual_3d="on" (portrait): segments whose visual matches a Blender scene (src/blender3d.py: black hole, Saturn, Earth's
+    core, ...) open with a rendered 3D clip instead of a stock clip: the hook + at most 2 lines, <= B3D_BUDGET s of rendering.
+    The hook keeps a stock clip after the 3D one when it is > 3 s. Any Blender failure falls back to the stock clip."""
     W, H = size; land = W > H; X = (W - 1000) // 2  # overlays are 1000 px wide
     rng = random.Random(seed); styles = styles or STYLES; style = styles[style_idx % len(styles)]
     vr = random.Random(f"look{seed}")  # separate stream: anti-template variety never shifts clip picks
@@ -360,17 +363,28 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     for at, a in audio:
         i = int(max(0, at) * R.SR); e = min(len(mix), i + len(a)); mix[i:e] += a[: e - i]
     wav = Path(tmp) / "a.wav"; R.write_wav(wav, mix[: int(total * R.SR)])
+    global LAST_3D
+    LAST_3D = plan_3d(segs) if visual_3d == "on" and not land else {}
+    b3d_spent = 0.0  # Blender render seconds this video (B3D_BUDGET)
     # visuals: a line over ~4 s is split into 2-3 pieces (different clips), each with a slow zoom
     inputs, filters, k, first_clip = [], [], 0, None
     for si, s in enumerate(segs):
         dur = s["dur"] + (tail if si == len(segs) - 1 else 0)
         if fast: n = max(1, math.ceil(dur / 10.0))
         else: n = 1 if dur <= 4.2 else min(3, max(2, math.ceil(dur / cut_len)))
+        if si in LAST_3D and s["kind"] == "hook" and dur > 3.0: n = max(n, 2)  # hook: 3D shot first, then the stock clip
         queries = [s["visual"], s.get("visual2") or s["visual"], s["visual"]]
         queries += [s["visual"]] * max(0, n - len(queries))
         for pi in range(n):
-            pd = dur / n
-            clip = pexels_clip(queries[pi], pd, tmp, used, rng, land)
+            pd = dur / n; clip = None
+            if pi == 0 and si in LAST_3D:
+                if b3d_spent < B3D_BUDGET:
+                    import blender3d
+                    t3 = time.time()
+                    clip = blender3d.render(LAST_3D[si], math.ceil(pd * 2) / 2, Path(tmp) / f"b3d{k}.mp4", seed=seed + si)
+                    b3d_spent += time.time() - t3
+                if not clip: LAST_3D[si] = None  # fell back to stock
+            if not clip: clip = pexels_clip(queries[pi], pd, tmp, used, rng, land)
             if not clip and pi: clip = pexels_clip(s["visual"] + " closeup", pd, tmp, used, rng, land)
             # no hits: retry with the term's last word, then the script topic, before the gradient
             for q in (queries[pi].split()[-1], script.get("topic")):
@@ -455,10 +469,33 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
             print("clean frame skipped:", str(e)[:120])
     shutil.rmtree(tmp, ignore_errors=True)
     LAST_SOURCES = {u[0] for u in used}
+    LAST_3D = {i: sp for i, sp in LAST_3D.items() if sp}
     return total
 
 
 LAST_SOURCES = set()  # clip sources ("px" Pexels, "pb" Pixabay) used by the last build()
+LAST_3D = {}  # segment index -> Blender scene spec actually used by the last build() (visual_3d "on")
+B3D_MAX, B3D_BUDGET = 3, 300  # visual_3d: hook + 2 lines at most; stop starting Blender renders after 5 min
+
+
+def plan_3d(segs):
+    """{segment index: scene spec} for visual_3d "on": the hook if it matches, then lines, B3D_MAX in all, distinct scenes first."""
+    try:
+        import blender3d
+    except Exception:
+        return {}
+    picks, seen, visuals = {}, {}, set()
+    for si, s in enumerate(segs):
+        if s["kind"] not in ("hook", "fact"): continue
+        spec = blender3d.match(s.get("visual"), s.get("text", ""))
+        vis = str(s.get("visual", "")).strip().lower()
+        if not spec or vis in visuals: continue  # same search as an earlier 3D shot (line 1 often repeats the hook's)
+        key_ = (spec["scene"], spec.get("planet"))
+        if seen.get(key_, 0) >= (2 if spec["scene"] == "planet_spin" else 1): continue  # the same 3D shot twice looks cheap
+        if seen.get(key_): spec["shot"] = "close"  # 2nd shot of a planet: close pass over the limb instead of the whole planet
+        picks[si] = spec; seen[key_] = seen.get(key_, 0) + 1; visuals.add(vis)
+        if len(picks) >= B3D_MAX: break
+    return picks
 LAST_FRAME = None  # clean frame (jpg) of the last build()'s first stock clip, or None
 
 
