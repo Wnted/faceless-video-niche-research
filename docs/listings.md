@@ -5,9 +5,9 @@ Upload day 2027-07-11. Files: run `python products/build_all.py`, outputs in pro
 ## KDP paperbacks
 
 ### The Hidden Story Behind Everything
-- Subtitle: 140 Mind-Blowing Facts About the Things You Use, Eat and See Every Day
+- Subtitle: 170 Mind-Blowing Facts About the Things You Use, Eat and See Every Day
 - Author: Big Brain Facts
-- Files: products/out/fact-book/interior.pdf + cover.pdf; trim 6x9, white paper, black ink, no bleed; 70 pages
+- Files: products/out/fact-book/interior.pdf + cover.pdf; trim 6x9, white paper, black ink, no bleed; 86 pages
 - Price: $9.99 / EUR 9.99 / GBP 8.99
 - Royalty (Amazon.com): 60% x $9.99 - $2.3 print = **$3.69 per copy**
 - Keywords (one per box):
@@ -122,10 +122,16 @@ Upload day 2027-07-11. Files: run `python products/build_all.py`, outputs in pro
 - Price: $4.99 (net about $4.3 after 5% + card fee)
 - Description: 10 rounds on football, the Olympics, basketball, tennis, motor racing, legends and the rules of the game. 100 original questions, answer sheet and key. Great for game day and pub quizzes.
 
-## Redbubble (19 designs, products/out/designs/, upload the -dark and -light PNG of each)
+### Picture Round Quiz Night: Printable Flag & Emoji Trivia (90 Questions)
+- File: ../picture-pack/picture-round-quiz.pdf
+- Price: $3.99 (net about $3.37 after 5% + card fee)
+- Description: 9 picture rounds that every quiz night needs: name the flag (warm-up to expert), spot the fake flag (mirrored, upside down or recoloured) and guess the movie from emojis. 90 full-colour picture questions, answer sheet and an answer key that says why each fake is fake. US Letter PDF, print at home or show on a TV.
+
+## Redbubble (28 designs, products/out/designs/, upload the -dark and -light PNG of each)
 
 - **Honey can outlast empires - Fun Fact Shirt** (file honey-can-outlast-empires): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, foods, been, eating, wrong, your, whole, geek, curious
 - **You can't tickle yourself - Fun Fact Shirt** (file you-can-t-tickle-yourself): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, your, brain, doing, things, never, noticed, geek, curious
+- **Car tires used to be white - Fun Fact Shirt** (file car-tires-used-to-be-white): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, tires, black, geek, curious, smart, teacher, funny, knowledge
 - **An octopus has three hearts - Fun Fact Shirt** (file an-octopus-has-three-hearts): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, octopuses, basically, aliens, geek, curious, smart, teacher, funny
 - **Sharks are older than trees - Fun Fact Shirt** (file sharks-are-older-than-trees): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, sharks, older, than, trees, geek, curious, smart, teacher
 - **Your wasabi is probably fake - Fun Fact Shirt** (file your-wasabi-is-probably-fake): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, foods, that, aren, what, think, geek, curious, smart
@@ -133,13 +139,21 @@ Upload day 2027-07-11. Files: run `python products/build_all.py`, outputs in pro
 - **Australia is wider than the Moon - Fun Fact Shirt** (file australia-is-wider-than-the-moon): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, countries, with, crazy, geek, curious, smart, teacher, funny
 - **Crows remember your face for years - Fun Fact Shirt** (file crows-remember-your-face-for-years): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, birds, smarter, than, think, geek, curious, smart, teacher
 - **Romans washed their clothes in pee - Fun Fact Shirt** (file romans-washed-their-clothes-in-pee): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, ancient, rome, weirder, than, think, geek, curious, smart
+- **The air in your chip bag is not air - Fun Fact Shirt** (file the-air-in-your-chip-bag-is-not-air): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, bags, chips, half, full, geek, curious, smart, teacher
 - **All of humanity fits in a sugar cube - Fun Fact Shirt** (file all-of-humanity-fits-in-a-sugar-cube): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, everyday, things, that, secretly, geek, curious, smart, teacher
+- **WD-40 is named after 39 failed tries - Fun Fact Shirt** (file wd-40-is-named-after-39-failed-tries): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, what, does, mean, geek, curious, smart, teacher, funny
 - **Giant squid have eyes as big as plates - Fun Fact Shirt** (file giant-squid-have-eyes-as-big-as-plates): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, deep, another, planet, geek, curious, smart, teacher, funny
 - **A day on Venus is longer than its year - Fun Fact Shirt** (file a-day-on-venus-is-longer-than-its-year): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, space, that, sound, fake, geek, curious, smart, teacher
 - **Mount Everest would vanish in the ocean - Fun Fact Shirt** (file mount-everest-would-vanish-in-the-ocean): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, ocean, terrifying, geek, curious, smart, teacher, funny, knowledge
+- **Your pencil has never had any lead in it - Fun Fact Shirt** (file your-pencil-has-never-had-any-lead-in-it): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, there, lead, your, pencil, geek, curious, smart, teacher
 - **Your stomach acid can corrode some metals - Fun Fact Shirt** (file your-stomach-acid-can-corrode-some-metals): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, your, body, doing, crazy, things, right, geek, curious
 - **In 1816, it snowed in New England in June - Fun Fact Shirt** (file in-1816-it-snowed-in-new-england-in-june): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, year, summer, never, came, geek, curious, smart, teacher
 - **In the 1830s, ketchup was sold as medicine - Fun Fact Shirt** (file in-the-1830s-ketchup-was-sold-as-medicine): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, ketchup, used, sold, medicine, geek, curious, smart, teacher
 - **Bubble wrap was first meant to be wallpaper - Fun Fact Shirt** (file bubble-wrap-was-first-meant-to-be-wallpaper): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, bubble, wrap, supposed, wallpaper, geek, curious, smart, teacher
+- **Volvo gave away its best invention for free - Fun Fact Shirt** (file volvo-gave-away-its-best-invention-for-free): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, seat, belts, cross, your, chest, geek, curious, smart
+- **Iodized salt was made to stop swollen necks - Fun Fact Shirt** (file iodized-salt-was-made-to-stop-swollen-necks): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, there, iodine, your, salt, geek, curious, smart, teacher
 - **Selling chewing gum is illegal in Singapore - Fun Fact Shirt** (file selling-chewing-gum-is-illegal-in-singapore): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, singapore, banned, chewing, geek, curious, smart, teacher, funny
 - **Sealed honey can last for thousands of years - Fun Fact Shirt** (file sealed-honey-can-last-for-thousands-of-years): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, does, honey, never, geek, curious, smart, teacher, funny
+- **The Mentos geyser is not a chemical reaction - Fun Fact Shirt** (file the-mentos-geyser-is-not-a-chemical-reaction): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, what, dropped, mentos, diet, coke, geek, curious, smart
+- **One meeting in 1939 made school buses yellow - Fun Fact Shirt** (file one-meeting-in-1939-made-school-buses-yellow): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, school, buses, yellow, geek, curious, smart, teacher, funny
+- **Super Glue was rejected for being too sticky - Fun Fact Shirt** (file super-glue-was-rejected-for-being-too-sticky): tags: fun fact, nerd, trivia, science, gift for nerds, did you know, facts, super, glue, failure, first, geek, curious, smart, teacher
