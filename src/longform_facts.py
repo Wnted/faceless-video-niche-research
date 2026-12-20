@@ -5,7 +5,7 @@ Cuts facts scripts as widescreen chapters with fresh landscape footage: EN takes
 Writes out/longfacts-<stamp>.mp4/.jpg/.json for upload_youtube.py.  --test: short smoke render. --dry: full length, may use queued scripts, no state change.
 --channel facts_es/facts_fr/facts_pt/facts_de/facts_psych: same video in Spanish from scripts/facts_es (state/longform_facts_es.json, out/longfacts_es-*).
 """
-import argparse, datetime as dt, json, random, subprocess, sys, tempfile
+import argparse, datetime as dt, json, random, re, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
@@ -212,6 +212,39 @@ def parked(ch, skip=()):
     return [sc for k in order for sc in groups[k]]
 
 
+# Space-first episodes (EN facts): the only facts Short over 1k views is space (1,926 views, 82% viewed, report
+# 2026-12-20) vs ~300 for everyday objects. Every other episode leads with the "space" topic group and gets a space
+# hook ("sound fake" stays out: titles.AVOID). Fail soft: too few space chapters = today's hook and order.
+SPACE_HOOKS = ["Space and Earth Mysteries Finally Explained", "Strange Questions About Space and Our Planet",
+               "The Strangest Places in Space and on Earth"]
+SPACE_SHARE = 0.7  # at least this share of chapters from the space group, else the episode keeps a normal hook
+
+
+def space_turn(ch, used):
+    """True when this EN facts episode should be space-first: alternates with the last made episode."""
+    if ch != "facts": return False
+    made = used.get("made") or []
+    return not (made and made[-1].get("space"))
+
+
+SPACE_WORDS = ("space", "planet", "moon", "sun", "mars", "venus", "jupiter", "saturn", "black hole", "star", "galax",
+               "earth", "volcano", "asteroid", "comet", "orbit", "astronaut")
+
+
+def is_space(sc):
+    """Space / extreme-Earth chapter: a space word in its topic or title (the broad "space" group also holds
+    geography and science, which a space title would oversell)."""
+    t = f"{sc.get('topic', '')} {sc.get('title', '')}".lower()
+    return any(re.search(r"\b" + w + (r"s?\b" if w == "star" else ""), t) for w in SPACE_WORDS)
+
+
+def space_first(scripts):
+    """Stable sort: topic "space..." first, then other space chapters (title words), then the rest; inside a tier the
+    candidates() order (parked before queued) stays."""
+    tier = lambda s: 0 if "space" in str(s.get("topic", "")).lower() else 1 if is_space(s) else 2
+    return sorted(scripts, key=tier)
+
+
 def candidates(ch, used, everything=False):
     """Scripts for this video. facts: parked never-posted scripts first (original material, grouped by topic, largest
     group first), then queued ones newest first, then posted ones (done) last. Other languages (no parked dir):
@@ -282,9 +315,13 @@ def main():
     pre = "longfacts" if ch == "facts" else f"longfacts_{ch.split('_', 1)[1]}"
     used = json.loads(STATE.read_text()) if STATE.exists() else {"used": [], "made": []}
     scripts = candidates(ch, used, a.test or a.dry)
+    space = space_turn(ch, used)
+    if space: scripts = space_first(scripts)
     lo, hi = (20, 150) if a.test else (a.min_sec, a.max_sec)
     seed = random.randrange(10**9); rng = random.Random(seed)
     voice, hook = rng.choice(L["voices"]), rng.choice(L["hooks"])
+    plain_hook = hook
+    if space: hook = rng.choice(SPACE_HOOKS)
     if L.get("tts") == "piper":  # kokoro has no German
         import piper_tts; tts = cached(piper_tts.factory(L["speed"]))
     else: tts = cached(tts_factory(L["speed"]))
@@ -303,6 +340,9 @@ def main():
     if t_intro + t < lo or len(picked) < (2 if a.test else 3):
         print(f"only {t_intro + t:.0f} s from {len(picked)} unused facts scripts incl. queue ({len(scripts)} available), "
               f"need {lo:.0f} s ({ch}) - skipping this run"); return
+    if space and sum(map(is_space, picked)) < SPACE_SHARE * len(picked):
+        print("space-first: too few space chapters, normal hook"); space, hook = False, plain_hook
+    elif space: print("space-first episode:", hook)
     park_ids = {sc["id"] for sc in parked(ch)}
     print(f"plan: {ts(t_intro + t)} ({t_intro + t:.0f} s) from {len(picked)} scripts: "
           + ", ".join(f"{sc['id']}{'(parked)' if sc['id'] in park_ids else ''}" for sc in picked))
@@ -337,7 +377,8 @@ def main():
     desc = (L["desc_top"].format(n=n, k=len(picked)) + "\n\n" + L["chapters"] + "\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters) + "\n\n" + L["desc_end"] + "\n\n"
             + (cr + "\n\n" if cr else "") + L["hashtags"])
-    arms = {"hook": hook, "voice": voice, "format": "longform_" + ch, "thumb_style": thumb_style, "lf_len": "std"}
+    arms = {"hook": hook, "voice": voice, "format": "longform_" + ch, "thumb_style": thumb_style, "lf_len": "std",
+            "lf_topic": "space" if space else "mixed"}
     if lt: arms["lt_title"] = lt
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title, "description": desc, "category": "Facts",
             "seed": seed, "arms": arms, "duration": round(t, 1), "chapters": [[round(s, 1), l] for s, l in chapters],
@@ -346,7 +387,7 @@ def main():
     (out / f"{pre}-{stamp}.json").write_text(json.dumps(meta, indent=2))
     if not (a.test or a.dry):
         used["used"] += [s["id"] for s in picked]
-        used["made"].append({"ep": ep, "title": title, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+        used["made"].append({"ep": ep, "title": title, "space": space, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
         STATE.write_text(json.dumps(used, indent=1))
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "chapters": len(chapters), "title": title}))
 

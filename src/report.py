@@ -258,7 +258,7 @@ def arm_watch_lines(long_vids, minutes):
     rows = [(v.get("arms") or {}, minutes[v["id"]]) for v in long_vids if v.get("id") in minutes]
     if not rows: return ["- Watch hours by long-form arm: no per-video watch minutes yet"]
     L = ["- Watch hours by long-form arm:"]
-    for dim in ("kind", "format", "lq_len", "lf_len"):
+    for dim in ("kind", "format", "lq_len", "lf_len", "lf_topic"):
         g = {}
         for arms, m in rows:
             opt = ("compilation" if arms.get("format") == "longform" else "native") if dim == "kind" else arms.get(dim)

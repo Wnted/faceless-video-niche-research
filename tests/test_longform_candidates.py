@@ -76,3 +76,19 @@ def test_other_languages_keep_done_then_queue_and_ignore_parked(tmp_path, monkey
     _tree(tmp_path, "facts_es", spec)
     monkeypatch.setattr(lf, "ROOT", tmp_path)
     assert [s["id"] for s in lf.candidates("facts_es", {"used": ["302"], "made": []})] == ["301", "202", "201"]
+
+
+def test_space_first_alternates_and_partitions():
+    assert lf.space_turn("facts", {"used": [], "made": []})
+    assert lf.space_turn("facts", {"used": [], "made": [{"ep": 1}]})  # old records have no flag
+    assert not lf.space_turn("facts", {"used": [], "made": [{"ep": 3, "space": True}]})
+    assert lf.space_turn("facts", {"used": [], "made": [{"ep": 3, "space": True}, {"ep": 4, "space": False}]})
+    assert not lf.space_turn("facts_es", {"used": [], "made": []})
+    s = [_script("1", "animals"), _script("2", "space"), _script("3", "body"), _script("4", "space, Earth and extreme nature"), _script("5", "geography", title="Countries with crazy facts"), _script("6", "animals", title="Starfish are weird"), _script("7", "body", title="Astronauts grow taller")]
+    assert [x["id"] for x in lf.space_first(s)] == ["2", "4", "7", "1", "3", "5", "6"]
+    assert all(titles_ok(h) for h in lf.SPACE_HOOKS)
+
+
+def titles_ok(h):
+    import titles
+    return titles.avoid_free(h) and len(h) < 60
