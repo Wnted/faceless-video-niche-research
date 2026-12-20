@@ -370,7 +370,7 @@ def rng_line(s):
 # ---------------- content ----------------
 def pick_sheets(rng, n_sheets=10, per=WS.N_Q):
     """n_sheets different packs, each easy -> hard; easier-feeling themes first is not needed, order is random."""
-    packs = [p for p in WS.load_packs() if len(p["questions"]) >= per]
+    packs = [p for p in WS.load_packs() if len(p["questions"]) >= per and not WS.is_picture_pack(p)]  # long-form page has no picture rows
     chosen = rng.sample(packs, min(n_sheets, len(packs)))
     return [(p["name"], WS.pick_questions(p, rng, per)) for p in chosen]
 
