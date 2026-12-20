@@ -1,0 +1,30 @@
+{
+  "id": "256",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why a Day on Mercury Lasts Two Years",
+  "hook": "On Mercury, one day lasts two years.",
+  "hook_text": "1 DAY = 2 YEARS",
+  "pattern": "why_question",
+  "hook_visual": "planet mercury",
+  "lines": [
+    {
+      "text": "Mercury races around the Sun in just 88 Earth days, the shortest year of any planet.",
+      "visual": "planet mercury orbit sun",
+      "label": "88 DAYS"
+    },
+    {
+      "text": "But it spins so slowly that one sunrise to the next takes 176 Earth days.",
+      "visual": "slow sunrise planet",
+      "label": "176 DAYS"
+    },
+    {
+      "text": "So between one sunrise and the next, two whole Mercury years go by.",
+      "visual": "sun rising over planet horizon"
+    },
+    {
+      "text": "Daytime there reaches about 430 degrees Celsius, and the long night drops to about minus 180.",
+      "visual": "scorched rocky planet surface",
+      "label": "430°C"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "264",
+  "topic": "space, Earth and extreme nature",
+  "title": "Saturn's Rings Are Thinner Than a Building",
+  "hook": "Saturn's rings are mostly just 30 feet thick.",
+  "hook_text": "ONLY 30 FEET THICK",
+  "hook_visual": "saturn rings",
+  "lines": [
+    {
+      "text": "The ring system reaches up to 175,000 miles out from the planet.",
+      "visual": "saturn planet rings",
+      "label": "175,000 MILES"
+    },
+    {
+      "text": "But in most places they're only about 30 feet thick, about the height of a three story house.",
+      "visual": "three story house",
+      "label": "~30 FEET"
+    },
+    {
+      "text": "They're made of chunks of ice and rock, from grains of dust to boulders as big as houses.",
+      "visual": "ice chunks floating"
+    },
+    {
+      "text": "Scientists think the rings are slowly raining down onto Saturn and could be gone within a few hundred million years.",
+      "visual": "ice particles falling"
+    }
+  ]
+}

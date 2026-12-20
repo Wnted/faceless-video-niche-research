@@ -1,0 +1,33 @@
+{
+  "id": "261",
+  "topic": "space, Earth and extreme nature",
+  "title": "What If You Jumped on the Moon?",
+  "hook": "On the Moon, you could jump about six times higher.",
+  "hook_text": "JUMP 6X HIGHER",
+  "pattern": "what_if",
+  "hook_visual": "astronaut jumping on moon",
+  "lines": [
+    {
+      "text": "The Moon's gravity is only about one sixth of Earth's.",
+      "visual": "moon surface",
+      "label": "1/6 GRAVITY"
+    },
+    {
+      "text": "So a jump that lifts you half a meter here could lift you about three meters there.",
+      "visual": "person jumping high",
+      "label": "~3 METERS"
+    },
+    {
+      "text": "You'd also stay in the air about six times longer, drifting down in slow motion.",
+      "visual": "slow motion jump"
+    },
+    {
+      "text": "Apollo astronauts found it easier to hop like kangaroos than to walk.",
+      "visual": "apollo astronaut moon walk"
+    },
+    {
+      "text": "But land wrong, and your stiff spacesuit makes it very hard to get back up.",
+      "visual": "astronaut falling moon"
+    }
+  ]
+}

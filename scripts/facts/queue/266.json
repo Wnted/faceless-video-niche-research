@@ -1,0 +1,28 @@
+{
+  "id": "266",
+  "topic": "space, Earth and extreme nature",
+  "title": "A Spinning Star Faster Than a Blender",
+  "hook": "One dead star spins 716 times every second.",
+  "hook_text": "716 SPINS A SECOND",
+  "hook_visual": "neutron star pulsar",
+  "lines": [
+    {
+      "text": "It's a neutron star, the crushed core left behind when a giant star explodes.",
+      "visual": "supernova explosion"
+    },
+    {
+      "text": "It packs more mass than our Sun into a ball about the size of a city.",
+      "visual": "city aerial view",
+      "label": "CITY-SIZED"
+    },
+    {
+      "text": "The fastest one we know of turns 716 times every second.",
+      "visual": "pulsar beams spinning",
+      "label": "716 PER SEC"
+    },
+    {
+      "text": "A kitchen blender manages a few hundred. A spot on this star's equator moves at about a quarter of the speed of light.",
+      "visual": "kitchen blender spinning"
+    }
+  ]
+}

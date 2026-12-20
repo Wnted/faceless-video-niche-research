@@ -1,0 +1,28 @@
+{
+  "id": "257",
+  "topic": "space, Earth and extreme nature",
+  "title": "On Venus the Sun Rises in the West",
+  "hook": "On Venus, the Sun rises in the west.",
+  "hook_text": "SUN RISES IN THE WEST",
+  "hook_visual": "planet venus",
+  "lines": [
+    {
+      "text": "Venus spins backwards compared to almost every other planet, including Earth.",
+      "visual": "planet venus rotating"
+    },
+    {
+      "text": "So if you could stand there, the Sun would creep up in the west and set in the east.",
+      "visual": "sunrise timelapse"
+    },
+    {
+      "text": "Uranus is even stranger. It is tipped on its side, so it rolls around the Sun like a ball.",
+      "visual": "planet uranus",
+      "label": "TIPPED 98°"
+    },
+    {
+      "text": "That means each of its poles gets about 42 years of sunlight, then 42 years of darkness.",
+      "visual": "polar night darkness",
+      "label": "42 YEARS"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "260",
+  "topic": "space, Earth and extreme nature",
+  "title": "Astronauts See 16 Sunrises Every Day",
+  "hook": "Astronauts on the space station see about 16 sunrises every day.",
+  "hook_text": "16 SUNRISES A DAY",
+  "hook_visual": "sunrise from space station",
+  "lines": [
+    {
+      "text": "The International Space Station circles Earth about every 90 minutes.",
+      "visual": "international space station orbit",
+      "label": "90 MINUTES"
+    },
+    {
+      "text": "To stay up there, it travels at about 17,500 miles per hour.",
+      "visual": "earth from space station window",
+      "label": "17,500 MPH"
+    },
+    {
+      "text": "So the crew flies from day into night and back again 16 times in 24 hours.",
+      "visual": "earth day night terminator"
+    },
+    {
+      "text": "They live on Greenwich Mean Time and cover the windows so they can sleep.",
+      "visual": "astronaut sleeping bag station"
+    }
+  ]
+}

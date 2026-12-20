@@ -1,0 +1,27 @@
+{
+  "id": "269",
+  "topic": "space, Earth and extreme nature",
+  "title": "The Sahara Used to Be Green",
+  "hook": "The Sahara Desert used to be green and full of hippos.",
+  "hook_text": "SAHARA WAS GREEN",
+  "hook_visual": "sahara desert dunes",
+  "lines": [
+    {
+      "text": "About 10,000 to 5,000 years ago, stronger summer monsoons brought heavy rain to North Africa.",
+      "visual": "monsoon rain"
+    },
+    {
+      "text": "The desert turned into grassland with lakes, rivers, giraffes, elephants and hippos.",
+      "visual": "hippos in river",
+      "label": "LAKES + HIPPOS"
+    },
+    {
+      "text": "People there left rock paintings of swimmers and cattle that are still visible today.",
+      "visual": "ancient rock painting"
+    },
+    {
+      "text": "A slow wobble in Earth's orbit shifted the rains, and the green land dried into the desert we know.",
+      "visual": "earth orbit sun"
+    }
+  ]
+}
