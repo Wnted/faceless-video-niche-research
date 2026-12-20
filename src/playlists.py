@@ -86,7 +86,7 @@ def _in_playlist(yt, pid, video_id):
         return False
 
 
-def add(yt, creds, video_id, channel, meta):
+def add(yt, creds, video_id, channel, meta, skip_if_member=False):
     """Put video_id in its playlist. Returns the playlist id or None. Never raises."""
     global _created
     try:
@@ -112,6 +112,9 @@ def add(yt, creds, video_id, channel, meta):
                 print(f"playlist: created '{title}' {pid}")
             st["playlists"][title] = pid
             path.write_text(json.dumps(st, indent=1, ensure_ascii=False))
+        if skip_if_member and _in_playlist(yt, pid, video_id):  # backfill: never add a duplicate
+            print(f"playlist: {video_id} already in '{title}'")
+            return pid
         body = {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": video_id}}}
         for attempt in range(3):
             try:

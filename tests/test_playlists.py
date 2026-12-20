@@ -72,3 +72,22 @@ def test_404_forgets_playlist(monkeypatch, tmp_path):
     yt = FakeYT([Exception("<HttpError 404 playlistNotFound>")])
     assert playlists.add(yt, None, "vid", "quiz", META) is None
     assert json.loads((tmp_path / "state" / "playlists_quiz.json").read_text())["playlists"] == {}
+
+
+def test_skip_if_member_never_inserts(monkeypatch, tmp_path):
+    setup(monkeypatch, tmp_path)
+    yt = FakeYT([], member=True)
+    assert playlists.add(yt, None, "vid", "quiz", META, skip_if_member=True) == "PL1"
+    assert yt.inserts == 0
+
+
+def test_backfill_skips_dead_and_member(monkeypatch, tmp_path):
+    import playlist_backfill as pb
+    setup(monkeypatch, tmp_path)
+    monkeypatch.setattr(pb, "ROOT", tmp_path)
+    (tmp_path / "state" / "videos.json").write_text(json.dumps([{"id": "a", "arms": {"format": "flags"}}, {"id": "9BgcRsURKWA"}]))
+    calls = []
+    monkeypatch.setattr(playlists, "add", lambda yt, c, vid, ch, meta, skip_if_member=False: calls.append((vid, ch, skip_if_member)) or "PL1")
+    out = pb.run("quiz", yt=object())
+    assert calls == [("a", "quiz", True)] and out == [("a", "PL1")]
+    assert pb.run("quiz", dry=True) == [("a", "Flag Quiz")]
