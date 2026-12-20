@@ -19,15 +19,15 @@ MIN_SEC, MAX_SEC = 510, 720  # 8:30+ unlocks mid-roll ads with margin; 12:00 cap
 # Per-channel text. Add a language by adding an entry (scripts live in scripts/<channel>/done|queue).
 LANG = {
     "facts": dict(
-        hooks=["Facts That Sound Fake But Are True", "Mind-Blowing Facts You Didn't Know",
-               "Facts That Will Change How You See the World", "Insane Facts to Fall Asleep To"],
+        hooks=["Everyday Mysteries Finally Explained", "Curious Questions With Surprising Answers",
+               "Strange Questions About Everyday Things", "Curious Questions to Fall Asleep To"],
         voices=["am_michael", "bf_emma", "am_adam"], badge="FACT", speed=1.0,
         intro="{hook}. Here are {n} facts in {k} chapters, and every one of them is true. "
               "Grab a drink, get comfortable, and see how many you already knew.",
         last="Stay to the end, because the last chapters are the strangest.",
         tease="{t} We'll get to that one later.",
         next="Next up.", end="Subscribe for a new long fact video every week.",
-        title="{n} {hook} | Compilation #{ep}", chapters="Chapters:", intro_ch="Intro",
+        title="{hook} | Compilation #{ep}", chapters="Chapters:", intro_ch="Intro",
         desc_top="{n} facts in {k} chapters. Which one surprised you most? Tell us in the comments.",
         desc_end="New long fact videos every week, plus daily Shorts. Subscribe so you don't miss it.",
         hashtags="#facts #funfacts #didyouknow #mindblowing #learn", topic_tag="{t} facts",
@@ -42,7 +42,7 @@ LANG = {
         last="Quédate hasta el final, porque los últimos capítulos son los más extraños.",
         tease="{t} Llegaremos a eso más adelante.",
         next="Sigamos.", end="Suscríbete para un video largo de datos curiosos cada semana.",
-        title="{n} {hook} | Recopilación #{ep}", chapters="Capítulos:", intro_ch="Introducción",
+        title="{hook} | Recopilación #{ep}", chapters="Capítulos:", intro_ch="Introducción",
         desc_top="{n} datos curiosos en {k} capítulos. ¿Cuál te sorprendió más? Cuéntanos en los comentarios.",
         desc_end="Videos largos de datos curiosos cada semana, y Shorts todos los días. Suscríbete para no perderte ninguno.",
         hashtags="#datoscuriosos #sabiasque #curiosidades #datos #aprender", topic_tag="datos de {t}",
@@ -58,7 +58,7 @@ LANG = {
         last="Reste jusqu'à la fin, car les derniers chapitres sont les plus étranges.",
         tease="{t} On y reviendra plus tard.",
         next="On continue.", end="Abonne-toi pour une nouvelle vidéo longue chaque semaine.",
-        title="{n} {hook} | Compilation #{ep}", chapters="Chapitres :", intro_ch="Introduction",
+        title="{hook} | Compilation #{ep}", chapters="Chapitres :", intro_ch="Introduction",
         desc_top="{n} faits en {k} chapitres. Lequel t'a le plus surpris ? Dis-le-nous en commentaire.",
         desc_end="De nouvelles vidéos longues chaque semaine, et des Shorts tous les jours. Abonne-toi pour ne rien rater.",
         hashtags="#lesaviezvous #anecdotes #culturegenerale #faitsincroyables #apprendre", topic_tag="faits {t}",
@@ -74,7 +74,7 @@ LANG = {
         last="Fique até o final, porque os últimos capítulos são os mais estranhos.",
         tease="{t} Vamos chegar nisso mais tarde.",
         next="Vamos em frente.", end="Inscreva-se para receber um vídeo longo de curiosidades toda semana.",
-        title="{n} {hook} | Compilação #{ep}", chapters="Capítulos:", intro_ch="Introdução",
+        title="{hook} | Compilação #{ep}", chapters="Capítulos:", intro_ch="Introdução",
         desc_top="{n} curiosidades em {k} capítulos. Qual surpreendeu você mais? Conte nos comentários.",
         desc_end="Vídeos longos de curiosidades toda semana, e Shorts todo dia. Inscreva-se para não perder nenhum.",
         hashtags="#curiosidades #vocesabia #fatoscuriosos #incrivel #aprender", topic_tag="curiosidades de {t}",
@@ -90,7 +90,7 @@ LANG = {
         last="Bleib bis zum Ende, denn die letzten Kapitel sind die seltsamsten.",
         tease="{t} Dazu kommen wir später.",
         next="Weiter geht's.", end="Abonniere für ein neues langes Faktenvideo jede Woche.",
-        title="{n} {hook} | Zusammenstellung #{ep}", chapters="Kapitel:", intro_ch="Einleitung",
+        title="{hook} | Zusammenstellung #{ep}", chapters="Kapitel:", intro_ch="Einleitung",
         desc_top="{n} Fakten in {k} Kapiteln. Welcher hat dich am meisten überrascht? Schreib es in die Kommentare.",
         desc_end="Jede Woche neue lange Faktenvideos und jeden Tag Shorts. Abonniere, damit du keins verpasst.",
         hashtags="#fakten #wusstestdu #wissen #interessantefakten #lernen", topic_tag="Fakten {t}",
@@ -98,7 +98,7 @@ LANG = {
               "dinge die du nicht wusstest"], caption="{hook} #fakten #wusstestdu"),
     "facts_psych": dict(
         hooks=["Psychology Facts That Explain Why You Act This Way", "Mind-Blowing Psychology Facts About Human Behavior",
-               "Psychology Facts That Sound Fake But Are Backed by Research", "Psychology Facts to Fall Asleep To"],
+               "Psychology Questions Answered by Real Research", "Psychology Facts to Fall Asleep To"],
         voices=["af_heart", "af_bella", "am_fenrir"], badge="PSYCH", speed=1.0,
         build_kw=dict(grade="eq=brightness=-0.09:saturation=0.85:contrast=1.08", styles="STYLES_PSYCH"),
         intro="{hook}. Here are {n} psychology facts in {k} chapters, and every one is based on published research. "
@@ -106,7 +106,7 @@ LANG = {
         last="Stay to the end, because the last chapters are the most unsettling.",
         tease="{t} We'll get to that one later.",
         next="Next up.", end="Subscribe for a new long psychology video every week.",
-        title="{n} {hook} | Compilation #{ep}", chapters="Chapters:", intro_ch="Intro",
+        title="{hook} | Compilation #{ep}", chapters="Chapters:", intro_ch="Intro",
         desc_top="{n} psychology facts in {k} chapters, all based on published research. Which one felt most like you? Tell us in the comments.",
         desc_end="New long psychology videos every week, plus daily Shorts. Subscribe so you don't miss it.",
         hashtags="#psychology #psychologyfacts #humanbehavior #didyouknow #mindblowing", topic_tag="{t} psychology",
@@ -177,6 +177,15 @@ def chapterize(sc, i, last, L=LANG["facts"]):
     return {**sc, "hook": sc["title"] + ".", "hook_text": sc["title"].upper(), "cta": L["end"] if last else L["next"]}
 
 
+def facts_title(picked, hook, ep, secs, rng):
+    """(lt_title arm, title) for EN facts: lead with a chapter's question title when one exists (docs/winners.md)."""
+    qs = [str(s.get("title", "")).strip() for s in picked]
+    qs = [q for q in qs if q.endswith("?") and titles.avoid_free(q) and len(q) <= 60]
+    tpl = dict(titles.FACTS) if qs else {k: v for k, v in titles.FACTS.items() if "{q}" not in v}
+    return titles.pick(tpl, rng, "facts_long", q=qs[0] if qs else "", more=len(picked) - 1, k=len(picked),
+                       hook=hook, ep=ep, mins=int(secs // 60))
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out"); ap.add_argument("--test", action="store_true")
     ap.add_argument("--dry", action="store_true", help="full-length render that may also use queued scripts; no state change")
@@ -230,8 +239,8 @@ def main():
         thumbnail(jpg, n, hook, np.random.default_rng(seed))  # old gradient thumbnail as fallback
     ep = len(used["made"]) + 1
     lt = None
-    if ch == "facts": lt, title = titles.pick(titles.FACTS, rng, "facts_long", n=n, hook=hook, ep=ep, mins=int(t // 60))
-    else: title = L["title"].format(n=n, hook=hook, ep=ep)[:100]
+    if ch == "facts": lt, title = facts_title(picked, hook, ep, t, rng)
+    else: title = L["title"].format(hook=hook, ep=ep)[:100]  # no {n}: script lines are not a fact count
     cr = facts.credit()
     if ch == "facts_es": cr = cr.replace("Video clips:", "Clips de video:").replace(" and ", " y ")
     for old, new in L.get("credit", []): cr = cr.replace(old, new)

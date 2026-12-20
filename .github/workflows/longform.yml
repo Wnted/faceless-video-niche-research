@@ -23,7 +23,7 @@ jobs:
         with: {python-version: "3.12", cache: pip}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q -r requirements.txt
-      - env: {GH_TOKEN: "${{ github.token }}"}
+      - env: {GH_TOKEN: "${{ github.token }}", FORCE_COMPILATION: "${{ vars.FORCE_COMPILATION }}"}  # paused unless 1 (reused content)
         run: python src/longform.py --out out --min ${{ inputs.min || '8' }}
       - name: Keep render (dry run)
         if: env.DRY == 'true'

@@ -382,8 +382,9 @@ def main():
         thumbnail(jpg, hook, n, THEMES[theme % len(THEMES)], np.random.default_rng(seed),
                   es["thumb_n"] if es else "{n} QUESTIONS")  # old thumbnail as fallback
     lt = None
-    if es: title = f"{n} Preguntas de Cultura General - {hook} | Quiz #{ep}"[:100]
-    else: lt, title = titles.pick(titles.QUIZ, rng, "quiz_long", n=n, hook=hook, ep=ep)
+    tn = titles.clean_count(n)  # clean number, never above the real count (96 -> "90+")
+    if es: title = f"{tn} Preguntas de Cultura General - {hook} | Quiz #{ep}"[:100]
+    else: lt, title = titles.pick(titles.QUIZ, rng, "quiz_long", n=tn, hook=hook, ep=ep)
     desc = (f"{n} preguntas de cultura general en {len(rounds)} rondas: {', '.join(names)}. Cada pregunta tiene "
             f"{int(CD)} segundos. ¡Lleva la cuenta y comenta tu puntaje!\n\nCapítulos:\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
