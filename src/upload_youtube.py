@@ -7,7 +7,7 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 sys.path.insert(0, str(Path(__file__).parent))
-import yt_auth, funnel, playlists
+import yt_auth, funnel, playlists, long_uploads
 
 ROOT = Path(__file__).resolve().parent.parent
 # longform-explained.yml sets only YT_TOKEN_CHANNEL=facts: record it as facts_long, never in quiz's state/videos.json
@@ -102,6 +102,19 @@ def main(meta_path):
                         "tags": meta.get("tags") or ["quiz", "trivia", "flags", "geography", meta["category"].lower(), "brain teaser", "shorts"],
                         "defaultLanguage": os.environ.get("YT_LANG", "en"), "defaultAudioLanguage": os.environ.get("YT_LANG", "en")},
             "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"), "selfDeclaredMadeForKids": False}}
+    try:  # long-upload guard: > 15 min on a channel without long uploads = a rejected video + 1600 units for nothing
+        secs = long_uploads.duration(Path(meta_path).with_name(meta["file"]))
+        if secs and secs > long_uploads.LIMIT_SEC:
+            st = long_uploads.check(yt, CH)
+            print(f"long upload ({secs / 60:.1f} min): longUploadsStatus = {st}")
+            if st in long_uploads.BLOCKED:
+                print(f"::warning::{CH}: {secs / 60:.1f} min video NOT uploaded: channel longUploadsStatus={st} (needs youtube.com/verify). "
+                      "state/long_uploads.json now keeps the long arms under 15 min until it is allowed.")
+                return
+        elif long_uploads.status(CH) in long_uploads.BLOCKED:  # re-check on every short upload (1 unit) so verification is noticed next day
+            print("longUploadsStatus re-check:", long_uploads.check(yt, CH))
+    except Exception as e:
+        print("long upload check skipped:", str(e)[:200])
     media = MediaFileUpload(str(Path(meta_path).with_name(meta["file"])), mimetype="video/mp4", resumable=True)
     resp = upload(yt, body, media)
     thumb_ok = True

@@ -114,6 +114,11 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out"); ap.add_argument("--test", action="store_true")
     ap.add_argument("--min-sec", type=float, default=MIN_SEC); ap.add_argument("--max-sec", type=float, default=MAX_SEC)
     a = ap.parse_args()
+    try:
+        import long_uploads
+        if not a.test and not long_uploads.allowed("facts"):  # a 60+ min upload would be rejected: skip before a 1-hour render
+            print("sleep: facts channel cannot upload > 15 min yet (state/long_uploads.json:", long_uploads.status("facts"), ") - skipping"); return
+    except Exception as e: print("long upload status skipped:", str(e)[:200])
     from make_video import tts_factory
     seed = random.randrange(10**9); rng = random.Random(seed); voice = rng.choice(VOICES)
     ep = next_episode()

@@ -324,6 +324,12 @@ def main():
     custom = any(v is not None for v in (a.rounds, a.per_round, a.min_sec, a.max_sec))
     length = a.length if a.length != "auto" else (
         "worksheet" if lang == "en" and not custom and ep % 3 == 0 else "long" if lang == "en" and not custom and ep % 2 == 0 else "std")
+    if length == "long" and a.length == "auto":
+        try:
+            import long_uploads
+            if not long_uploads.allowed("quiz_es" if es else "quiz"):  # 19-25 min would be rejected (state/long_uploads.json)
+                print("lq_len long -> std: channel cannot upload > 15 min yet (state/long_uploads.json)"); length = "std"
+        except Exception as e: print("long upload status skipped:", str(e)[:200])
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     if length == "worksheet":
         if lang == "en":
