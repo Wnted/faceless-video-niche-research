@@ -88,12 +88,42 @@ def test_format_prior_mix(monkeypatch, tmp_path, capsys):
     rng = random.Random(7)
     picks = [learn.choose({"format": learn.QUIZ_FORMATS}, rng, prior={"format": learn.FORMAT_PRIOR})["format"] for _ in range(1000)]
     share = lambda *f: sum(p in f for p in picks) / len(picks)
-    # worksheet (docs/quiz-design.md section 0) is A/B-tested against the slide formats at ~44%
-    assert 0.36 <= share("worksheet") <= 0.50 and share("emoji", "flags") >= 0.32 and 0.04 <= share("trivia") <= 0.13
-    assert "format prior active: worksheet 0.44 emoji 0.22 flags 0.22 trivia 0.08 listfill 0.03" in capsys.readouterr().out
+    # worksheet (docs/quiz-design.md section 0) is A/B-tested against the slide formats at ~39%
+    assert 0.30 <= share("worksheet") <= 0.45 and share("emoji", "flags") >= 0.32 and share("trivia") <= 0.04
+    assert "format prior active: worksheet 0.39 emoji 0.22 flags 0.22 listfill 0.17 (ripe n:" in capsys.readouterr().out
     # renormalised over what is available: without emoji, flags carries most of the weight
     picks = [learn.choose({"format": ["trivia", "flags"]}, rng, prior={"format": learn.FORMAT_PRIOR})["format"] for _ in range(500)]
     assert sum(p == "flags" for p in picks) / 500 > 0.6
+
+
+
+def test_format_prior_sim_10k(monkeypatch, tmp_path, capsys):
+    """10,000 seeded picks while the prior is active: trivia (weight 0) only via EXPLORE, listfill ~15%."""
+    (tmp_path / "state").mkdir()
+    monkeypatch.setattr(learn, "ROOT", tmp_path)
+    (tmp_path / "state" / "weights.json").write_text(json.dumps({"format": {"trivia": [5, 6.2, 0.1], "listfill": [1, 6.9, 0.1]}}))
+    rng = random.Random(2026)
+    picks = [learn.choose({"format": learn.QUIZ_FORMATS}, rng, prior={"format": learn.FORMAT_PRIOR})["format"] for _ in range(10000)]
+    share = lambda f: picks.count(f) / len(picks)
+    # expected: trivia = EXPLORE/8 ~1.9%; listfill = .85*.35/2.05 + EXPLORE/8 ~16.4% (prior share alone 14.5%)
+    assert share("trivia") < 0.03 and 0.12 <= share("listfill") <= 0.175
+    for f in ("thisorthat", "genius", "fakeflag"): assert 0.01 <= share(f) < 0.03  # EXPLORE still reaches them
+    capsys.readouterr()
+
+
+def test_zero_weight_prior_does_not_block_release(monkeypatch, tmp_path, capsys):
+    """trivia has weight 0: it is not a prior option, so unripe trivia neither gets prior picks nor holds the release."""
+    (tmp_path / "state").mkdir()
+    monkeypatch.setattr(learn, "ROOT", tmp_path)
+    w = {o: [4, 5.0, 0.01] for o in learn.QUIZ_FORMATS}; w["trivia"] = [0, 0.0, 1.0]
+    (tmp_path / "state" / "weights.json").write_text(json.dumps({"format": w}))
+    rng = random.Random(5)
+    picks = [learn.choose({"format": learn.QUIZ_FORMATS}, rng, prior={"format": learn.FORMAT_PRIOR})["format"] for _ in range(50)]
+    assert "prior active" not in capsys.readouterr().out
+    assert set(picks) == {"trivia"}  # released: untested-first logic takes over (trivia n=0 < 2)
+    # only zero weights available -> no prior, no crash (no zero-total division / random.choices)
+    assert learn._prior_pick("format", ["trivia"], learn.FORMAT_PRIOR, {}, rng) is None
+    assert learn._prior_pick("format", ["trivia", "flags"], {"trivia": 0, "flags": 0}, {}, rng) is None
 
 
 def test_prior_ignored_once_ripe(monkeypatch, tmp_path, capsys):
