@@ -116,3 +116,20 @@ def test_slot_bucket():
     ns = {"dt": dt}; exec(src[src.index("def slot_bucket"):src.index("def main")], ns)  # upload copy, without google imports
     for h, b in want.items():
         assert ns["slot_bucket"](dt.datetime(2026, 12, 19, h, 0, tzinfo=dt.timezone.utc)) == b
+
+
+def test_retention_copied_not_in_reward(monkeypatch, tmp_path):
+    vids = [{"id": "A", "published": ago(30), "arms": {"format": "emoji"}}, {"id": "Y", "published": ago(10), "arms": {"format": "emoji"}}]
+    setup(monkeypatch, tmp_path, vids, {"A": 500, "Y": 50})
+    learn.update("quiz")
+    r0 = {v["id"]: v for v in load(tmp_path, "videos.json")}["A"]["reward"]
+    (tmp_path / "state" / "report_history.json").write_text(json.dumps({
+        "2026-12-18": {"_ret_quiz": {"A": {"avg_s": 1.0, "avg_pct": 1.0}}},
+        "2026-12-19": {"_ret_quiz": {"A": {"avg_s": 12.5, "avg_pct": 83.0}, "Y": {"avg_s": 9.0, "avg_pct": 70.0}}}}))
+    learn.update("quiz")
+    got = {v["id"]: v for v in load(tmp_path, "videos.json")}
+    assert got["A"]["avg_s"] == 12.5 and got["A"]["avg_pct"] == 83.0 and got["Y"]["avg_pct"] == 70.0
+    assert got["A"]["reward"] == r0  # retention is info only, not part of the reward
+    (tmp_path / "state" / "report_history.json").write_text("not json")  # fail soft
+    learn.update("quiz")
+    assert load(tmp_path, "videos.json")[0]["avg_s"] == 12.5
