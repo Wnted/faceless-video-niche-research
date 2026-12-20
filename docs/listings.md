@@ -52,6 +52,30 @@ Upload day 2027-07-11. Files: run `python products/build_all.py`, outputs in pro
 <p><b>Why does time speed up as you get older? Can your brain remember something that never happened?</b></p><p>Clear, true answers to the questions you have always wondered about, plus the famous psychology studies that changed how we see ourselves.</p><ul><li>18 everyday mysteries explained step by step</li><li>30 real experiments, told as stories</li><li>No jargon, each chapter readable in 5 minutes</li></ul><p>A great gift for curious teens and adults.</p>
 ```
 
+### Only 1% Can Pass
+- Subtitle: 396 Trivia Questions in 22 Tests, From Easy to Genius. How Many Can You Pass?
+- Author: Big Brain Facts
+- Files: products/out/quiz-book/interior.pdf + cover.pdf; trim 6x9, white paper, black ink, no bleed; 60 pages
+- Price: $9.99 / EUR 9.99 / GBP 8.99
+- Royalty (Amazon.com): 60% x $9.99 - $2.3 print = **$3.69 per copy**
+- Keywords (one per box):
+  1. trivia quiz book for adults
+  2. general knowledge quiz questions and answers
+  3. only 1 percent can pass
+  4. brain teaser trivia tests
+  5. road trip games for adults and teens
+  6. pub quiz book
+  7. trivia gift for men and women
+- Categories:
+  - Books > Humor & Entertainment > Trivia & Fun Facts
+  - Books > Humor & Entertainment > Puzzles & Games > Trivia
+  - Books > Reference > Questions & Answers
+- Description (paste in the HTML field):
+
+```html
+<p><b>Think you are smart? Prove it.</b></p><p>22 trivia tests, 18 questions each, every one going from easy to genius. Write your answers in the book, check them at the back and score yourself: Rookie, Smart, Brainiac, Genius or Top 1%.</p><ul><li>USA, history, geography and capitals</li><li>Space, science, the human body, animals and the ocean</li><li>Music legends, Disney, cartoons, sport and car logos</li><li>90s kids, 2000s kids, the Bible, food and mental math</li></ul><p>Great for road trips, game nights, waiting rooms and as a gift for anyone who loves a challenge.</p>
+```
+
 ### Large Print Sudoku
 - Subtitle: 200 Easy to Expert Puzzles for Adults and Seniors, One Solution Each, Solutions Included
 - Author: Big Brain Puzzles
