@@ -86,7 +86,9 @@ class Scene:
         im, d = self._im()
         d.text((W // 2, 300), self.es["round"].format(r=r) if self.es else f"ROUND {r}", font=font("Black", 110), fill=(255, 255, 255), anchor="mm",
                stroke_width=6, stroke_fill=(0, 0, 0))
-        pill(d, W // 2, 500, name.upper(), font("Black", 120), self.t[3], self.t[4], 70, 190)
+        size = 120  # shrink long names (e.g. "TRADITIONS AROUND THE WORLD") to fit the frame; normal round names never shrink
+        while size > 60 and d.textlength(name.upper(), font=font("Black", size)) + 140 > W - 100: size -= 4
+        pill(d, W // 2, 500, name.upper(), font("Black", size), self.t[3], self.t[4], 70, 190)
         d.text((W // 2, 700), self.es["qrange"].format(a=first, b=last) if self.es else f"Questions {first}-{last}", font=font("Bold", 58), fill=(255, 255, 255), anchor="mm")
         return im
 

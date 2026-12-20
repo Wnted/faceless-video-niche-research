@@ -96,3 +96,14 @@ def test_in_season_main_makes_christmas(monkeypatch, tmp_path):
     monkeypatch.setattr(learn, "sp", lambda name, ch="quiz": tmp_path / f"{name}.json")
     monkeypatch.setattr(make_video, "tts_factory", lambda *a, **k: None)
     assert L.main() is None and got == [(1, 23)]
+
+
+def test_bank_never_gives_away_a_later_answer():
+    """Rounds air in bank order (trimming keeps it): no question may name the answer of a question asked after it."""
+    import re
+    bank = json.loads(L.XMAS_BANK.read_text(encoding="utf-8"))
+    qs = [q for r in bank for q in r["questions"]]
+    norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower())
+    bad = [(qs[j]["answer"], qs[i]["q"]) for j in range(len(qs)) for i in range(j)
+           if len(norm(qs[j]["answer"])) >= 4 and re.search(r"\b" + re.escape(norm(qs[j]["answer"])) + r"\b", norm(qs[i]["q"]))]
+    assert not bad, bad

@@ -378,7 +378,7 @@
   "name": "Christmas History",
   "questions": [
    {
-    "q": "The famous 1914 'Christmas Truce' happened during which war?",
+    "q": "The famous 'Christmas Truce' between British and German soldiers happened during which war?",
     "answer": "World War I",
     "options": [
      "World War I",
@@ -438,7 +438,7 @@
     "source": "National Park Service, National Christmas Tree history"
    },
    {
-    "q": "Who commissioned the first commercial Christmas card in 1843?",
+    "q": "Who commissioned the world's first commercial Christmas card?",
     "answer": "Henry Cole",
     "options": [
      "Charles Dickens",
@@ -712,7 +712,7 @@
     "source": "'A Visit from St. Nicholas' (1823), poets.org: Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donder, Blitzen"
    },
    {
-    "q": "How many reindeer pull Santa's sleigh in the poem 'Twas the Night Before Christmas' ('A Visit from St. Nicholas')?",
+    "q": "How many reindeer pull Santa's sleigh in the poem 'Twas the Night Before Christmas?",
     "answer": "Eight",
     "options": [
      "Eight",
@@ -1003,7 +1003,7 @@
   "name": "Christmas Words & Stories",
   "questions": [
    {
-    "q": "Who wrote the 1843 story A Christmas Carol?",
+    "q": "Who wrote the story A Christmas Carol?",
     "answer": "Charles Dickens",
     "options": [
      "Charles Dickens",
