@@ -431,6 +431,34 @@ def pick_sheets(rng, n_sheets=10, per=WS.N_Q, pictures=True):
     return out
 
 
+PICTURE_HOOKS = ["Guess {n} Flags and Emojis", "Only 1% Get {n}/{n}", "Can You Score {n}/{n}?"]
+
+
+def pick_picture_sheets(rng, n_sheets=8, per=WS.N_Q, min_sheets=None):
+    """lq_len "picture": every sheet a picture pack (flags / real-or-fake flags / emoji). Each pack is split into as many
+    sheets as it has questions for, no question twice; packs alternate (round robin) so two sheets of one pack never
+    follow each other when avoidable. Raises if fewer than min_sheets (default: n_sheets // 2, >= 1) render."""
+    pics = [p for p in WS.load_packs() if WS.is_picture_pack(p) and WS._renderable(p)]
+    rng.shuffle(pics)
+    per_pack = []
+    for p in pics:
+        left, sheets = list(p["questions"]), []
+        while len(left) >= per:
+            qs = WS.pick_questions({**p, "questions": left}, rng, per)
+            if not picture_ok(qs): break
+            sheets.append(qs); left = [q for q in left if q not in qs]
+        per_pack.append((p["name"], sheets))
+    out, k = [], 0
+    while len(out) < n_sheets and any(len(sh) > k for _, sh in per_pack):
+        for name, sh in per_pack:
+            if len(sh) > k and len(out) < n_sheets:
+                out.append((name if len(sh) == 1 else f"{name} {k + 1}", sh[k]))
+        k += 1
+    need = max(1, n_sheets // 2) if min_sheets is None else min_sheets
+    if len(out) < need: raise ValueError(f"only {len(out)} picture sheets render (need {need})")
+    return out
+
+
 def _in_season(pack):
     try:
         import datetime as dt
