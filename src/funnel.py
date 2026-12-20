@@ -70,11 +70,11 @@ def with_line(desc, vid, lang=None):
 DEAD_UPLOAD = {"rejected", "failed", "deleted"}
 
 
-def check(yt, ids):
-    """{id: 'live' | 'pending' | 'dead'} with one videos.list part=status per 50 ids (1 unit each). Not returned,
-    rejected, failed or deleted = dead; processed + public = live; anything else (processing, private, scheduled) =
-    pending. Raises on API errors or an odd reply, so callers fall back to old behaviour instead of killing a good id."""
-    out = {i: "dead" for i in ids}
+def check(yt, ids, missing="dead"):
+    """{id: 'live' | 'pending' | 'dead'} with one videos.list part=status per 50 ids (1 unit each). Not returned
+    (= `missing`), rejected, failed or deleted = dead; processed + public = live; anything else (processing, private,
+    scheduled) = pending. Raises on API errors or an odd reply, so callers fall back to old behaviour instead of killing a good id."""
+    out = {i: missing for i in ids}
     for i in range(0, len(ids), 50):
         r = yt.videos().list(part="status", id=",".join(ids[i:i + 50])).execute()
         if not isinstance(r, dict) or not isinstance(r.get("items"), list):
@@ -226,10 +226,12 @@ def after_upload(vid, meta, yt=None):
     if not is_long(meta):
         return
     try:
-        try:  # only store a long-form YouTube kept (right after upload it is usually still processing = fine)
+        try:  # only store a long-form YouTube kept (right after upload it is usually still processing = fine).
+            # Not returned this soon may just be lag: store it anyway, current() falls back later if it really is gone
+            # (skipping a good upload would keep the funnel + affiliate comment off it until the next long-form).
             yt = yt or client()
-            if check(yt, [vid])[vid] == "dead":
-                print(f"funnel: {vid} not returned/rejected right after upload; funnel.json unchanged"); return
+            if check(yt, [vid], missing="pending")[vid] == "dead":
+                print(f"funnel: {vid} rejected/failed right after upload; funnel.json unchanged"); return
         except Exception as e:
             print("funnel: status check skipped:", str(e)[:200])
         st = load()
@@ -389,9 +391,9 @@ def selftest():
     os.environ["CHANNEL"] = "quiz_long"
     wn = watch_next(m2, videos_file("quiz_long"), fake)
     assert "youtu.be/bQq_ktoKkbQ" in wn and "9BgcRsURKWA" not in wn, wn  # dead record skipped
-    fake.missing.add("NEWDEAD"); n = load()["quiz"]["id"]
+    fake.upload["NEWDEAD"] = "rejected"; n = load()["quiz"]["id"]
     after_upload("NEWDEAD", meta, fake)
-    assert load()["quiz"]["id"] == n  # a long-form YouTube did not return is never stored
+    assert load()["quiz"]["id"] == n  # a long-form YouTube rejected is never stored
     os.environ["CHANNEL"] = "quiz"
     fake.upload["bQq_ktoKkbQ"] = "rejected"
     assert short_desc({"description": "s", "duration": 30}, fake) == "s" and "quiz" not in load()  # nothing live: no line

@@ -76,8 +76,15 @@ def test_refresh_uses_live_fallback(tmp_path, monkeypatch):
 
 def test_after_upload_skips_dead(tmp_path, monkeypatch):
     setup(tmp_path, monkeypatch, cur="bQq_ktoKkbQ"); monkeypatch.setenv("CHANNEL", "quiz_long")
-    funnel.after_upload("GONE", {"duration": 900, "description": "x"}, YT(missing={"GONE"}))
+    funnel.after_upload("GONE", {"duration": 900, "description": "x"}, YT(upload={"GONE": "rejected"}))
     assert funnel.load()["quiz"]["id"] == "bQq_ktoKkbQ"
+    # not returned right after upload may be API lag: stored, and current() falls back if it stays gone
+    funnel.after_upload("LAG", {"duration": 900, "description": "x"}, YT(missing={"LAG"}))
+    assert funnel.load()["quiz"]["id"] == "LAG"
+    monkeypatch.setenv("CHANNEL", "quiz")
+    d = funnel.short_desc({"description": "Q", "duration": 30}, YT(missing={"LAG", "9BgcRsURKWA"}))
+    assert d.startswith("Full video: https://youtu.be/bQq_ktoKkbQ") and funnel.load()["quiz"]["replaced"] == "LAG"
+    monkeypatch.setenv("CHANNEL", "quiz_long")
     funnel.after_upload("NEW", {"duration": 900, "description": "x"}, YT(upload={"NEW": "uploaded"}))
     assert funnel.load()["quiz"]["id"] == "NEW"
 
