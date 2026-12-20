@@ -2534,6 +2534,54 @@
     },
     {
      "q": "Which country?",
+     "a": "Japan",
+     "difficulty": "easy",
+     "img": {
+      "flag": "jp"
+     }
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Mexico",
+     "difficulty": "easy",
+     "img": {
+      "flag": "mx"
+     }
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Brazil",
+     "difficulty": "easy",
+     "img": {
+      "flag": "br"
+     }
+    },
+    {
+     "q": "Which country?",
+     "a": "France",
+     "difficulty": "easy",
+     "img": {
+      "flag": "fr"
+     }
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Italy",
+     "difficulty": "easy",
+     "img": {
+      "flag": "it"
+     }
+    },
+    {
+     "q": "Name this flag.",
+     "a": "China",
+     "difficulty": "easy",
+     "img": {
+      "flag": "cn"
+     }
+    },
+    {
+     "q": "Whose flag is this?",
      "a": "Germany",
      "difficulty": "medium",
      "img": {
@@ -2542,7 +2590,7 @@
      "wrong": "Belgium"
     },
     {
-     "q": "Whose flag is this?",
+     "q": "Name this flag.",
      "a": "Sweden",
      "difficulty": "medium",
      "img": {
@@ -2551,7 +2599,7 @@
      "wrong": "Norway"
     },
     {
-     "q": "Name this flag.",
+     "q": "Which country is it?",
      "a": "South Korea",
      "difficulty": "medium",
      "img": {
@@ -2560,13 +2608,85 @@
      "wrong": "Japan"
     },
     {
-     "q": "Which country is it?",
+     "q": "Which country?",
      "a": "Argentina",
      "difficulty": "medium",
      "img": {
       "flag": "ar"
      },
      "wrong": "Uruguay"
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Ireland",
+     "difficulty": "medium",
+     "img": {
+      "flag": "ie"
+     },
+     "wrong": "Italy"
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Spain",
+     "difficulty": "medium",
+     "img": {
+      "flag": "es"
+     },
+     "wrong": "Portugal"
+    },
+    {
+     "q": "Which country is it?",
+     "a": "India",
+     "difficulty": "medium",
+     "img": {
+      "flag": "in"
+     },
+     "wrong": "Niger"
+    },
+    {
+     "q": "Which country?",
+     "a": "Australia",
+     "difficulty": "medium",
+     "img": {
+      "flag": "au"
+     },
+     "wrong": "New Zealand"
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Greece",
+     "difficulty": "medium",
+     "img": {
+      "flag": "gr"
+     },
+     "wrong": "Finland"
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Switzerland",
+     "difficulty": "medium",
+     "img": {
+      "flag": "ch"
+     },
+     "wrong": "Denmark"
+    },
+    {
+     "q": "Which country is it?",
+     "a": "Turkey",
+     "difficulty": "medium",
+     "img": {
+      "flag": "tr"
+     },
+     "wrong": "Tunisia"
+    },
+    {
+     "q": "Which country?",
+     "a": "Netherlands",
+     "difficulty": "medium",
+     "img": {
+      "flag": "nl"
+     },
+     "wrong": "Luxembourg"
     },
     {
      "q": "Which country?",
@@ -2591,6 +2711,54 @@
      "img": {
       "flag": "sn"
      }
+    },
+    {
+     "q": "Which country?",
+     "a": "Nigeria",
+     "difficulty": "hard",
+     "img": {
+      "flag": "ng"
+     }
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Ghana",
+     "difficulty": "hard",
+     "img": {
+      "flag": "gh"
+     }
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Kenya",
+     "difficulty": "hard",
+     "img": {
+      "flag": "ke"
+     }
+    },
+    {
+     "q": "Which country?",
+     "a": "Jamaica",
+     "difficulty": "hard",
+     "img": {
+      "flag": "jm"
+     }
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Vietnam",
+     "difficulty": "hard",
+     "img": {
+      "flag": "vn"
+     }
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Peru",
+     "difficulty": "hard",
+     "img": {
+      "flag": "pe"
+     }
     }
    ]
   },
@@ -2612,6 +2780,22 @@
      }
     },
     {
+     "q": "Brazil: real or fake?",
+     "a": "REAL - Brazil",
+     "difficulty": "easy",
+     "img": {
+      "flag": "br"
+     }
+    },
+    {
+     "q": "Mexico: real or fake?",
+     "a": "REAL - Mexico",
+     "difficulty": "easy",
+     "img": {
+      "flag": "mx"
+     }
+    },
+    {
      "q": "Canada: real or fake?",
      "a": "FAKE - Canada",
      "difficulty": "easy",
@@ -2621,12 +2805,67 @@
      }
     },
     {
-     "q": "Brazil: real or fake?",
-     "a": "REAL - Brazil",
+     "q": "China: real or fake?",
+     "a": "FAKE - China",
      "difficulty": "easy",
      "img": {
-      "flag": "br"
+      "flag": "cn",
+      "fake": "swap"
      }
+    },
+    {
+     "q": "France: real or fake?",
+     "a": "FAKE - France",
+     "difficulty": "easy",
+     "img": {
+      "flag": "fr",
+      "fake": "mirror"
+     }
+    },
+    {
+     "q": "Norway: real or fake?",
+     "a": "REAL - Norway",
+     "difficulty": "medium",
+     "img": {
+      "flag": "no"
+     },
+     "wrong": "FAKE"
+    },
+    {
+     "q": "Spain: real or fake?",
+     "a": "REAL - Spain",
+     "difficulty": "medium",
+     "img": {
+      "flag": "es"
+     },
+     "wrong": "FAKE"
+    },
+    {
+     "q": "Ireland: real or fake?",
+     "a": "REAL - Ireland",
+     "difficulty": "medium",
+     "img": {
+      "flag": "ie"
+     },
+     "wrong": "FAKE"
+    },
+    {
+     "q": "Greece: real or fake?",
+     "a": "REAL - Greece",
+     "difficulty": "medium",
+     "img": {
+      "flag": "gr"
+     },
+     "wrong": "FAKE"
+    },
+    {
+     "q": "Australia: real or fake?",
+     "a": "REAL - Australia",
+     "difficulty": "medium",
+     "img": {
+      "flag": "au"
+     },
+     "wrong": "FAKE"
     },
     {
      "q": "Ukraine: real or fake?",
@@ -2637,15 +2876,6 @@
       "fake": "vflip"
      },
      "wrong": "REAL"
-    },
-    {
-     "q": "Norway: real or fake?",
-     "a": "REAL - Norway",
-     "difficulty": "medium",
-     "img": {
-      "flag": "no"
-     },
-     "wrong": "FAKE"
     },
     {
      "q": "Italy: real or fake?",
@@ -2668,11 +2898,31 @@
      "wrong": "REAL"
     },
     {
-     "q": "Turkey: real or fake?",
-     "a": "FAKE - Turkey",
+     "q": "India: real or fake?",
+     "a": "FAKE - India",
+     "difficulty": "medium",
+     "img": {
+      "flag": "in",
+      "fake": "vflip"
+     },
+     "wrong": "REAL"
+    },
+    {
+     "q": "Sweden: real or fake?",
+     "a": "FAKE - Sweden",
+     "difficulty": "medium",
+     "img": {
+      "flag": "se",
+      "fake": "mirror"
+     },
+     "wrong": "REAL"
+    },
+    {
+     "q": "Portugal: real or fake?",
+     "a": "FAKE - Portugal",
      "difficulty": "hard",
      "img": {
-      "flag": "tr",
+      "flag": "pt",
       "fake": "mirror"
      }
     },
@@ -2691,8 +2941,70 @@
      "img": {
       "flag": "mc"
      }
+    },
+    {
+     "q": "Indonesia: real or fake?",
+     "a": "REAL - Indonesia",
+     "difficulty": "hard",
+     "img": {
+      "flag": "id"
+     }
+    },
+    {
+     "q": "Romania: real or fake?",
+     "a": "REAL - Romania",
+     "difficulty": "hard",
+     "img": {
+      "flag": "ro"
+     }
+    },
+    {
+     "q": "Jamaica: real or fake?",
+     "a": "REAL - Jamaica",
+     "difficulty": "hard",
+     "img": {
+      "flag": "jm"
+     }
+    },
+    {
+     "q": "Turkey: real or fake?",
+     "a": "FAKE - Turkey",
+     "difficulty": "hard",
+     "img": {
+      "flag": "tr",
+      "fake": "mirror"
+     }
+    },
+    {
+     "q": "Pakistan: real or fake?",
+     "a": "FAKE - Pakistan",
+     "difficulty": "hard",
+     "img": {
+      "flag": "pk",
+      "fake": "mirror"
+     }
+    },
+    {
+     "q": "Iceland: real or fake?",
+     "a": "FAKE - Iceland",
+     "difficulty": "hard",
+     "img": {
+      "flag": "is",
+      "fake": "mirror"
+     }
+    },
+    {
+     "q": "Argentina: real or fake?",
+     "a": "FAKE - Argentina",
+     "difficulty": "medium",
+     "img": {
+      "flag": "ar",
+      "fake": "shade"
+     },
+     "wrong": "REAL"
     }
-   ]
+   ],
+   "balance": "fake"
   },
   {
    "id": "emoji_movies",
@@ -2725,6 +3037,54 @@
      "difficulty": "easy",
      "img": {
       "emoji": "🦈🏊"
+     }
+    },
+    {
+     "q": "Which movie?",
+     "a": "Frozen",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⛄❄️👸"
+     }
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Harry Potter",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⚡👓🧙"
+     }
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Toy Story",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🤠🚀🧸"
+     }
+    },
+    {
+     "q": "Which movie?",
+     "a": "Jurassic Park",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🦖🌴🚙"
+     }
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Spider-Man",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🕷️🕸️👨"
+     }
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Shrek",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "👹🐴👸"
      }
     },
     {
@@ -2764,7 +3124,70 @@
      "wrong": "Robots"
     },
     {
+     "q": "Name the movie.",
+     "a": "Cars",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🏎️🏁"
+     },
+     "wrong": "Planes"
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Aladdin",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧞🪔"
+     },
+     "wrong": "Moana"
+    },
+    {
      "q": "Which movie?",
+     "a": "Cinderella",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "👠🎃🕛"
+     },
+     "wrong": "Snow White"
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Snow White",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🍎👸💤"
+     },
+     "wrong": "Cinderella"
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Moana",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🌊🛶🐓"
+     },
+     "wrong": "Brave"
+    },
+    {
+     "q": "Which movie?",
+     "a": "Batman",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🦇🃏"
+     },
+     "wrong": "Spider-Man"
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Ghostbusters",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "👻🚫🔫"
+     },
+     "wrong": "Hocus Pocus"
+    },
+    {
+     "q": "Guess the film.",
      "a": "Inside Out",
      "difficulty": "hard",
      "img": {
@@ -2772,7 +3195,7 @@
      }
     },
     {
-     "q": "Name the movie.",
+     "q": "Which movie?",
      "a": "E.T.",
      "difficulty": "hard",
      "img": {
@@ -2780,11 +3203,51 @@
      }
     },
     {
-     "q": "Guess the film.",
+     "q": "Name the movie.",
      "a": "Ratatouille",
      "difficulty": "hard",
      "img": {
       "emoji": "🐀🍲"
+     }
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Coco",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "💀🎸👦"
+     }
+    },
+    {
+     "q": "Which movie?",
+     "a": "The Matrix",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "💊🕶️🤖"
+     }
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Zootopia",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐰🦊👮"
+     }
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Twister",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🌪️🐄"
+     }
+    },
+    {
+     "q": "Which movie?",
+     "a": "Psycho",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🚿🔪"
      }
     }
    ]
