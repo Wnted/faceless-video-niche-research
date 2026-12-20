@@ -12,6 +12,11 @@
    median (or < 300 views while fewer than 3 are ripe) gets the writer's `alt_title` once (videos.update, 50 units).
    Stored on the video in state/videos_<ch>_long.json as "retitled" {at, views_before, old_title} so learn/report can judge.
 
+5. Dead long-form guard: a long-form YouTube deleted/rejected (or never returned) must not be linked. short_desc, refresh
+   and watch_next check status first (videos.list part=status, 1 unit per 50 ids; live = processed + public), mark dead
+   records "dead": true in state/videos_<ch>_long.json and fall back to the newest live one (funnel.json is rewritten).
+   API errors never block an upload: the stored id is used as before.
+
 Comments and description edits need the youtube.force-ssl scope. Tokens made before 2026-12-17 only have
 youtube.upload, so those calls fail quietly ("insufficient scope") until the channel is re-connected with youtube-auth.
 Usage: python src/funnel.py refresh --channel facts [--max 20]   |   python src/funnel.py selftest
@@ -62,23 +67,103 @@ def with_line(desc, vid, lang=None):
     return line_for(vid, lang) + "\n\n" + LINE_RE.sub("", desc).lstrip("\n")
 
 
-def short_desc(meta):
+DEAD_UPLOAD = {"rejected", "failed", "deleted"}
+
+
+def check(yt, ids, missing="dead"):
+    """{id: 'live' | 'pending' | 'dead'} with one videos.list part=status per 50 ids (1 unit each). Not returned
+    (= `missing`), rejected, failed or deleted = dead; processed + public = live; anything else (processing, private,
+    scheduled) = pending. Raises on API errors or an odd reply, so callers fall back to old behaviour instead of killing a good id."""
+    out = {i: missing for i in ids}
+    for i in range(0, len(ids), 50):
+        r = yt.videos().list(part="status", id=",".join(ids[i:i + 50])).execute()
+        if not isinstance(r, dict) or not isinstance(r.get("items"), list):
+            raise ValueError("videos.list reply without items")
+        for it in r["items"]:
+            st = it.get("status") or {}
+            up = st.get("uploadStatus")
+            out[it["id"]] = "dead" if up in DEAD_UPLOAD else \
+                "live" if up == "processed" and st.get("privacyStatus") == "public" else "pending"
+    return out
+
+
+def live(yt, vid):
+    """True when the video is processed and public (1 unit)."""
+    return check(yt, [vid]).get(vid) == "live"
+
+
+def mark_dead(path, ids):
+    """Set "dead": true on these records in a videos_<ch>_long.json, so watch_next/retitle/learn skip them."""
+    path, ids = Path(path), set(ids)
+    if not ids or not path.exists():
+        return
+    vids = json.loads(path.read_text())
+    hit = [v for v in vids if v.get("id") in ids and not v.get("dead")]
+    for v in hit:
+        v["dead"] = True
+    if hit:
+        path.write_text(json.dumps(vids, indent=1))
+        print("funnel: marked dead (deleted/rejected/not returned):", ", ".join(v["id"] for v in hit))
+
+
+def current(ch, yt=None):
+    """funnel.json entry for `ch`, status-checked. Dead (deleted/rejected/not returned) -> the newest live long-form
+    record of the channel replaces it in funnel.json (or the entry is dropped when none is live). Still processing or
+    private -> a live record is linked meanwhile, funnel.json unchanged. Never raises; on API errors returns the stored one."""
+    st = load(); cur = st.get(ch)
+    if not cur:
+        return None
+    try:
+        vf = videos_file(ch + "_long")
+        recs = json.loads(vf.read_text()) if vf.exists() else []
+        cands = sorted((v for v in recs if v.get("id") and not v.get("dead") and v["id"] != cur["id"]),
+                       key=lambda v: v.get("published", ""), reverse=True)[:49]
+        ids = [cur["id"]] + [v["id"] for v in cands]
+        s = check(yt or client(), ids)
+    except Exception as e:
+        print("funnel: status check skipped:", str(e)[:200]); return cur
+    if s[cur["id"]] == "live":
+        return cur
+    mark_dead(vf, [i for i in ids if s[i] == "dead"])
+    alt = next((v for v in cands if s[v["id"]] == "live"), None)
+    rec = alt and {"id": alt["id"], "title": alt.get("title", ""), "lang": cur.get("lang", "en"),
+                   "at": dt.datetime.now(dt.timezone.utc).isoformat(), "comment": "", "commented": True}
+    if s[cur["id"]] == "pending":
+        return rec or cur
+    if rec:
+        rec["replaced"] = cur["id"]; st[ch] = rec
+        print(f"funnel: {cur['id']} is dead; {ch} now points to newest live long-form {rec['id']}")
+    else:
+        st.pop(ch); print(f"funnel: {cur['id']} is dead and no live long-form is left on {ch}; funnel line off")
+    save(st)
+    return rec
+
+
+def short_desc(meta, yt=None):
     """Hook for upload_youtube.py before a Short is uploaded."""
     if is_long(meta):
         return meta["description"]
-    cur = load().get(channel())
+    cur = current(channel(), yt)
     return with_line(meta["description"], cur["id"], cur.get("lang")) if cur else meta["description"]
 
 
-def watch_next(meta, vids_path):
+def watch_next(meta, vids_path, yt=None):
     """Long-form: add 'Watch next: <title> https://youtu.be/<id>' for the channel's most-viewed earlier long-form
     (newest when no views are stored yet), above the chapters. Session time + views for the back catalogue."""
     desc = meta["description"]
     if not is_long(meta) or not Path(vids_path).exists():
         return desc
-    vids = [v for v in json.loads(Path(vids_path).read_text()) if v.get("id") and v.get("title")]
+    vids = [v for v in json.loads(Path(vids_path).read_text()) if v.get("id") and v.get("title") and not v.get("dead")]
     if not vids:
         return desc
+    try:  # only link a live long-form (1 unit); on API errors keep the old pick
+        s = check(yt or client(), [v["id"] for v in vids][-50:])
+        mark_dead(vids_path, [i for i, x in s.items() if x == "dead"])
+        vids = [v for v in vids if s.get(v["id"]) == "live"]
+        if not vids:
+            return desc
+    except Exception as e:
+        print("watch-next: status check skipped:", str(e)[:200])
     best = max(vids, key=lambda v: (v.get("views") or 0, v.get("published", "")))
     line = NEXT.get(os.environ.get("YT_LANG", "en")[:2], NEXT["en"]) + f"{best['title']} https://youtu.be/{best['id']}"
     if f"youtu.be/{best['id']}" in desc or len(desc) + len(line) > 4900:
@@ -141,6 +226,14 @@ def after_upload(vid, meta, yt=None):
     if not is_long(meta):
         return
     try:
+        try:  # only store a long-form YouTube kept (right after upload it is usually still processing = fine).
+            # Not returned this soon may just be lag: store it anyway, current() falls back later if it really is gone
+            # (skipping a good upload would keep the funnel + affiliate comment off it until the next long-form).
+            yt = yt or client()
+            if check(yt, [vid], missing="pending")[vid] == "dead":
+                print(f"funnel: {vid} rejected/failed right after upload; funnel.json unchanged"); return
+        except Exception as e:
+            print("funnel: status check skipped:", str(e)[:200])
         st = load()
         st[channel()] = {"id": vid, "title": meta.get("title", ""), "lang": os.environ.get("YT_LANG", "en"),
                          "at": dt.datetime.now(dt.timezone.utc).isoformat(), "comment": comment_text(meta), "commented": False}
@@ -157,11 +250,13 @@ def videos_file(ch):
 
 def refresh(ch, max_updates=20, yt=None):
     """Point the last `max_updates` Shorts of a channel at its newest long-form. Returns number updated."""
-    cur = load().get(ch)
-    if not cur:
+    if not load().get(ch):
         print(f"funnel: no long-form yet for {ch}; nothing to do"); return 0
     yt = yt or client()
-    if not cur.get("commented"):  # retry a comment that failed at upload time (e.g. before re-auth)
+    cur = current(ch, yt)
+    if not cur:
+        print(f"funnel: no live long-form on {ch}; nothing to do"); return 0
+    if not cur.get("commented") and load().get(ch, {}).get("id") == cur["id"]:  # retry a comment that failed at upload time (e.g. before re-auth)
         st = load(); st[ch]["commented"] = post_comment(yt, cur["id"], cur.get("comment", "")); save(st)
     vf = videos_file(ch)
     ids = [v["id"] for v in (json.loads(vf.read_text()) if vf.exists() else []) if v["id"] != cur["id"]][-max_updates:]
@@ -191,7 +286,7 @@ def retitle(ch, yt=None, min_age_days=6, now=None):
         vf = videos_file(ch + "_long")
         vids = json.loads(vf.read_text()) if vf.exists() else []
         now = now or dt.datetime.now(dt.timezone.utc)
-        ripe = [v for v in vids if (now - dt.datetime.fromisoformat(v["published"])).days >= min_age_days]
+        ripe = [v for v in vids if not v.get("dead") and (now - dt.datetime.fromisoformat(v["published"])).days >= min_age_days]
         if not any(v.get("alt_title") and not v.get("retitled") for v in ripe):
             return 0
         yt = yt or client(); stats = {}
@@ -239,10 +334,12 @@ def selftest():
         def insert(s, part, body): return Req(lambda: s.comments.append(body))
         def list(s, part, id): return Req(lambda: {"items": [{"id": i, "snippet": {"title": s.titles.get(i, "t"), "categoryId": "27",
                                          "description": s.store.get(i, "Old Short desc #shorts")},
-                                         "statistics": {"viewCount": str(s.views.get(i, 0))}} for i in id.split(",")]})
+                                         "statistics": {"viewCount": str(s.views.get(i, 0))},
+                                         "status": {"uploadStatus": s.upload.get(i, "processed"), "privacyStatus": "public"}}
+                                        for i in id.split(",") if i not in s.missing]})
         def update(s, part, body): return Req(lambda: (s.updates.append(body), s.store.__setitem__(body["id"], body["snippet"]["description"]),
                                                         s.titles.__setitem__(body["id"], body["snippet"]["title"])))
-        titles, views = {}, {}
+        titles, views, upload, missing = {}, {}, {}, set()
 
     os.environ.update(CHANNEL="quiz_long", YT_LANG="en"); os.environ.pop("YT_TOKEN_CHANNEL", None)
     meta = {"title": "50 Trivia Questions", "category": "Trivia", "duration": 600, "rounds": ["Mixed", "History", "Science"],
@@ -254,7 +351,7 @@ def selftest():
     txt = fake.comments[0]["snippet"]["topLevelComment"]["snippet"]["textOriginal"]
     assert "1:23 Round 2: History" in txt and "tag=bigbrainqui04-20" in txt and "History Book" in txt, txt
     os.environ["CHANNEL"] = "quiz"
-    d = short_desc({"description": "Can you name it? #shorts", "duration": 30})
+    d = short_desc({"description": "Can you name it? #shorts", "duration": 30}, fake)
     assert d.startswith("Full video: https://youtu.be/LONG1\n\n"), d
     assert short_desc({"description": "x", "duration": 600}) == "x"
     assert with_line(d, "LONG2").count("youtu.be") == 1 and "LONG2" in with_line(d, "LONG2")
@@ -273,14 +370,33 @@ def selftest():
     assert json.loads(videos_file("quiz_long").read_text())[0]["retitled"]["views_before"] == 50
     os.environ["CHANNEL"] = "quiz_long"
     m2 = {"duration": 900, "description": "Intro\n\nChapters:\n0:00 Intro\n1:00 R1\n\n#quiz"}
-    wn = watch_next(m2, videos_file("quiz_long"))
+    wn = watch_next(m2, videos_file("quiz_long"), fake)
     assert "Watch next: d https://youtu.be/L4\n\nChapters:" in wn and wn.startswith("Intro\n\n"), wn  # no views stored: newest
     lv = json.loads(videos_file("quiz_long").read_text()); lv[1]["views"] = 900
     videos_file("quiz_long").write_text(json.dumps(lv))
-    assert "Watch next: b https://youtu.be/L2" in watch_next(m2, videos_file("quiz_long"))  # most viewed wins
+    assert "Watch next: b https://youtu.be/L2" in watch_next(m2, videos_file("quiz_long"), fake)  # most viewed wins
     os.environ["CHANNEL"] = "quiz"
     assert watch_next({"duration": 30, "description": "s"}, videos_file("quiz_long")) == "s"  # Shorts untouched
     assert watch_next(m2, VDIR / "none.json") == m2["description"]
+    # dead long-form (9BgcRsURKWA case, 2026-12-19): YouTube returns no item for the stored id
+    pub = lambda h: (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=h)).isoformat()
+    videos_file("quiz_long").write_text(json.dumps([{"id": "bQq_ktoKkbQ", "published": pub(30), "title": "49 Trivia"},
+                                                    {"id": "9BgcRsURKWA", "published": pub(27), "title": "96 Trivia"}]))
+    save({"quiz": {"id": "9BgcRsURKWA", "title": "96 Trivia", "lang": "en", "comment": "c", "commented": True}})
+    fake.missing.add("9BgcRsURKWA")
+    d = short_desc({"description": "Short #shorts", "duration": 30}, fake)
+    assert d.startswith("Full video: https://youtu.be/bQq_ktoKkbQ\n\n"), d
+    assert load()["quiz"]["id"] == "bQq_ktoKkbQ" and load()["quiz"]["replaced"] == "9BgcRsURKWA"
+    assert [v.get("dead") for v in json.loads(videos_file("quiz_long").read_text())] == [None, True]
+    os.environ["CHANNEL"] = "quiz_long"
+    wn = watch_next(m2, videos_file("quiz_long"), fake)
+    assert "youtu.be/bQq_ktoKkbQ" in wn and "9BgcRsURKWA" not in wn, wn  # dead record skipped
+    fake.upload["NEWDEAD"] = "rejected"; n = load()["quiz"]["id"]
+    after_upload("NEWDEAD", meta, fake)
+    assert load()["quiz"]["id"] == n  # a long-form YouTube rejected is never stored
+    os.environ["CHANNEL"] = "quiz"
+    fake.upload["bQq_ktoKkbQ"] = "rejected"
+    assert short_desc({"description": "s", "duration": 30}, fake) == "s" and "quiz" not in load()  # nothing live: no line
     print("funnel selftest OK\n--- comment preview ---\n" + txt)
 
 

@@ -91,11 +91,11 @@ def main(meta_path):
     if aff and aff not in meta["description"]:
         meta["description"] = aff + "\n\n" + meta["description"]
     try:  # Shorts: first line points to the newest long-form (funnel.py)
-        meta["description"] = funnel.short_desc(meta)
+        meta["description"] = funnel.short_desc(meta, yt)
     except Exception as e:
         print("funnel line skipped:", str(e)[:200])
     try:  # long-form: "Watch next" = the channel's most-viewed earlier long-form (funnel.py)
-        meta["description"] = funnel.watch_next(meta, VIDS)
+        meta["description"] = funnel.watch_next(meta, VIDS, yt)
     except Exception as e:
         print("watch-next line skipped:", str(e)[:200])
     body = {"snippet": {"title": meta["title"], "description": meta["description"], "categoryId": os.environ.get("YT_CATEGORY", "27"),
@@ -135,7 +135,7 @@ def main(meta_path):
                  **({"script": meta["script"]} if meta.get("script") else {}), "title": meta["title"],
                  **({"alt_title": meta["alt_title"][:100]} if meta.get("alt_title") else {})})  # funnel.retitle swaps to it if the video flops
     VIDS.write_text(json.dumps(vids, indent=1))
-    funnel.after_upload(resp["id"], meta)  # long-form: remember id + top comment with chapters/Amazon links
+    funnel.after_upload(resp["id"], meta, yt)  # long-form: remember id + top comment with chapters/Amazon links
     playlists.add(yt, creds, resp["id"], CH, meta)  # topic playlist; never raises, no-op without the youtube scope
     print("uploaded https://youtube.com/" + ("watch?v=" if meta.get("thumbnail") else "shorts/") + resp["id"])
 

@@ -101,7 +101,7 @@ def test_thumbnail_failure_drops_thumb_style_arm(env, monkeypatch, tmp_path, cap
     monkeypatch.setattr(up, "build", lambda *a, **k: yt)
     monkeypatch.setattr(up, "MediaFileUpload", lambda *a, **k: "media")
     monkeypatch.setattr(up.funnel, "after_upload", lambda *a, **k: None)
-    monkeypatch.setattr(up.funnel, "watch_next", lambda m, v: m["description"])
+    monkeypatch.setattr(up.funnel, "watch_next", lambda m, v, *a: m["description"])
     monkeypatch.setattr(up.playlists, "add", lambda *a, **k: None)
     up.main(str(mp))
     rec = json.loads((tmp_path / "videos.json").read_text())[0]
