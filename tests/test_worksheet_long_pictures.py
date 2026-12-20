@@ -41,5 +41,5 @@ def test_picture_episode_sheets_distinct_and_alternating():
 
 def test_picture_episode_schedule():
     src = (Path(__file__).resolve().parents[1] / "src" / "longform_quiz.py").read_text()
-    assert '"picture" if lang == "en" and not custom and ep % 6 == 4' in src
-    assert [e for e in range(1, 20) if e % 3 and e % 6 == 4] == [4, 10, 16]
+    assert '"picture" if lang == "en" and not custom and (ep % 6 == 4 or ep % 12 == 7)' in src
+    assert [e for e in range(1, 25) if e % 3 and (e % 6 == 4 or e % 12 == 7)] == [4, 7, 10, 16, 19, 22]

@@ -701,7 +701,7 @@ def _balance(pack, out, rng, lo=0.4, hi=0.6):
 # Picture packs 0.6: picture formats get ~2x the views of text trivia (emoji / flags vs trivia avg 497), breakouts
 # "Real or Fake? famous flags" 1.9M on 8.4k subs, "Name these 10 countries by their flag" 681k on 4.8k.
 PACK_PRIOR = {"bible": 0.8, "only_true_2000s_kids": 0.8, "only_true_90s_kids": 0.6, "usa": 0.6, "opposites": 0.5,
-              "flags_by_sight": 0.6, "real_or_fake_flags": 0.6, "emoji_movies": 0.6}
+              "flags_by_sight": 0.6, "real_or_fake_flags": 0.6, "emoji_movies": 0.6, "flags_world": 0.6}
 PRIOR_OTHER = 0.2
 CHRISTMAS_W = 1.5   # Dec 1-26 only; 0 (never picked) the rest of the year
 UNIFORM_P = 0.25    # share of picks that ignore the prior (still in-season + not recent)

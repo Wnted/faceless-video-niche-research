@@ -491,7 +491,7 @@ def main():
     ap.add_argument("--out", default="out"); ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--rounds", type=int, default=None); ap.add_argument("--per-round", type=int, default=None)
     ap.add_argument("--len", dest="length", default="auto", choices=["auto", "std", "long", "worksheet", "picture"],
-                    help="lq_len arm; auto = EN: every 3rd episode worksheet, episodes 4, 10, 16, ... picture, "
+                    help="lq_len arm; auto = EN: every 3rd episode worksheet, episodes 4, 7, 10, 16, 19, 22, ... picture, "
                          "else alternates std/long (explicit --rounds etc. win)")
     ap.add_argument("--sheets", type=int, default=10, help="worksheet arm: number of 10-question sheets (test: 2)")
     ap.add_argument("--per-sheet", type=int, default=10, help="worksheet arm: questions per sheet (test: 3)")
@@ -529,7 +529,7 @@ def main():
     custom = any(v is not None for v in (a.rounds, a.per_round, a.min_sec, a.max_sec))
     length = a.length if a.length != "auto" else (
         "worksheet" if lang == "en" and not custom and ep % 3 == 0 else
-        "picture" if lang == "en" and not custom and ep % 6 == 4 else  # 84 picture questions: every 6th, not 4th
+        "picture" if lang == "en" and not custom and (ep % 6 == 4 or ep % 12 == 7) else  # 114 picture q (flags_world): 3 in 12
         "long" if lang == "en" and not custom and ep % 2 == 0 else "std")
     if length == "long" and a.length == "auto":
         try:
