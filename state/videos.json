@@ -8,8 +8,8 @@
    "theme": "3",
    "format": "flags"
   },
-  "views": 1155,
-  "reward": 7.063
+  "views": 1142,
+  "reward": 7.052
  },
  {
   "id": "Fz84t1vnk9E",
@@ -20,8 +20,8 @@
    "theme": "0",
    "format": "flags"
   },
-  "views": 785,
-  "reward": 6.682
+  "views": 787,
+  "reward": 6.685
  },
  {
   "id": "EsW7CZozwt0",
@@ -45,7 +45,9 @@
    "voice": "am_michael",
    "theme": "4",
    "format": "trivia"
-  }
+  },
+  "views": 355,
+  "reward": 5.875
  },
  {
   "id": "Cco8qaiD3_s",
@@ -57,7 +59,9 @@
    "voice": "am_eric",
    "theme": "3",
    "format": "trivia"
-  }
+  },
+  "views": 513,
+  "reward": 6.27
  },
  {
   "id": "7ll8h5_pm9A",
@@ -69,7 +73,9 @@
    "voice": "af_heart",
    "theme": "0",
    "format": "trivia"
-  }
+  },
+  "views": 437,
+  "reward": 6.128
  },
  {
   "id": "DFP5PsXXqvY",
@@ -79,7 +85,9 @@
    "voice": "af_heart",
    "theme": "5",
    "format": "emoji"
-  }
+  },
+  "views": 1071,
+  "reward": 6.998
  },
  {
   "id": "5pOYhs0fPl8",
@@ -98,7 +106,15 @@
    "theme_format": "2",
    "first_clip": null
   },
-  "title": "Emoji Quiz: Guess it from the emojis \ud83c\udfaf"
+  "title": "Emoji Quiz: Guess it from the emojis \ud83c\udfaf",
+  "views": 1106,
+  "views_24h": 1106,
+  "eng_24h": [
+   13,
+   2
+  ],
+  "age_24h": 43.1,
+  "reward": 7.044
  },
  {
   "id": "1-Y3vxkx9_0",
@@ -117,7 +133,15 @@
    "theme_format": "4",
    "first_clip": null
   },
-  "title": "Your eyes will hate round 6. Find the odd flag \ud83d\udea9"
+  "title": "Your eyes will hate round 6. Find the odd flag \ud83d\udea9",
+  "views": 887,
+  "views_24h": 887,
+  "eng_24h": [
+   9,
+   4
+  ],
+  "age_24h": 37.4,
+  "reward": 6.836
  },
  {
   "id": "g_MNhEGSu_o",
@@ -136,7 +160,15 @@
    "theme_format": "1",
    "first_clip": null
   },
-  "title": "Guess the 10 Baby Animals: Number 8 is the real test \u2705"
+  "title": "Guess the 10 Baby Animals: Number 8 is the real test \u2705",
+  "views": 973,
+  "views_24h": 973,
+  "eng_24h": [
+   5,
+   0
+  ],
+  "age_24h": 34.3,
+  "reward": 6.892
  },
  {
   "id": "4NCWcaFcOm4",
@@ -159,7 +191,15 @@
    "theme_format": "2",
    "first_clip": null
   },
-  "title": "General Knowledge Quiz: Only geniuses get all 5 \ud83d\udd25"
+  "title": "General Knowledge Quiz: Only geniuses get all 5 \ud83d\udd25",
+  "views": 718,
+  "views_24h": 718,
+  "eng_24h": [
+   10,
+   0
+  ],
+  "age_24h": 31.1,
+  "reward": 6.606
  },
  {
   "id": "XBEu9Z4FaJs",

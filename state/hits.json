@@ -1,20 +1,47 @@
 {
  "quiz": {
+  "baseline": 787,
+  "ripe": 11,
+  "judged": true,
+  "hits": [],
+  "flops": [
+   {
+    "id": "tdbiuF8O4LA",
+    "title": "",
+    "script_id": null,
+    "views": 355,
+    "x": 0.5,
+    "published": "2026-12-17T14:35:40.526910+00:00"
+   }
+  ],
+  "idea_switch": false,
+  "last_updated": "2026-12-20T08:47:19.436597+00:00"
+ },
+ "facts": {
   "baseline": 0,
-  "ripe": 3,
+  "ripe": 6,
   "judged": false,
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-19T10:48:07.796784+00:00"
+  "last_updated": "2026-12-20T08:47:19.890975+00:00"
  },
- "facts": {
+ "quiz_long": {
   "baseline": 0,
   "ripe": 0,
   "judged": false,
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-19T10:48:08.283012+00:00"
+  "last_updated": "2026-12-20T08:47:19.967440+00:00"
+ },
+ "facts_long": {
+  "baseline": 0,
+  "ripe": 0,
+  "judged": false,
+  "hits": [],
+  "flops": [],
+  "idea_switch": false,
+  "last_updated": "2026-12-20T08:47:19.968187+00:00"
  }
 }

@@ -6,7 +6,10 @@
    "voice": "am_adam",
    "style": "0",
    "topic": "animals"
-  }
+  },
+  "views": 2,
+  "reward": 1.099,
+  "dud": true
  },
  {
   "id": "lSIYnTpoFvk",
@@ -15,7 +18,9 @@
    "voice": "bf_emma",
    "style": "0",
    "topic": "space"
-  }
+  },
+  "views": 1926,
+  "reward": 7.594
  },
  {
   "id": "RR4PVyz_5YA",
@@ -34,7 +39,16 @@
    "first_clip": "honey dripping"
   },
   "script": "006",
-  "title": "Foods you've been eating wrong your whole life #foodfacts #shorts"
+  "title": "Foods you've been eating wrong your whole life #foodfacts #shorts",
+  "views": 3,
+  "views_24h": 3,
+  "eng_24h": [
+   0,
+   0
+  ],
+  "age_24h": 43.0,
+  "reward": 1.386,
+  "dud": true
  },
  {
   "id": "uH-rK_eFiC4",
@@ -56,7 +70,15 @@
    "first_clip": "sushi wasabi"
   },
   "script": "011",
-  "title": "Foods that aren't what you think #foodfacts #shorts"
+  "title": "Foods that aren't what you think #foodfacts #shorts",
+  "views": 513,
+  "views_24h": 513,
+  "eng_24h": [
+   4,
+   0
+  ],
+  "age_24h": 38.4,
+  "reward": 6.258
  },
  {
   "id": "turWI9JCyeM",
@@ -78,7 +100,15 @@
    "first_clip": "manhole cover"
   },
   "script": "181",
-  "title": "Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shorts"
+  "title": "Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shorts",
+  "views": 237,
+  "views_24h": 237,
+  "eng_24h": [
+   0,
+   0
+  ],
+  "age_24h": 36.3,
+  "reward": 5.472
  },
  {
   "id": "a2tj1Spg3x8",
@@ -100,7 +130,15 @@
    "first_clip": "microwave oven"
   },
   "script": "182",
-  "title": "How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts"
+  "title": "How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts",
+  "views": 860,
+  "views_24h": 860,
+  "eng_24h": [
+   6,
+   0
+  ],
+  "age_24h": 26.7,
+  "reward": 6.772
  },
  {
   "id": "dekamDzoWmk",
