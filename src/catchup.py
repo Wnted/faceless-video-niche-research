@@ -2,7 +2,8 @@
 Hourly: if a live channel has fewer uploads today (UTC) than its crons should have fired by now (minus 30 min grace),
 and its produce workflow is not running and the last upload is 2+ h old, dispatch it once. Never above the daily cap.
 Long-form (longform()): a dropped weekly long-form costs a full week of watch hours, so for each long-form cron time in
-the last 24 h that is 6+ h old with no upload after it and no run created after it, dispatch the workflow once (upload=true).
+the last 24 h that is 2+ h old with no upload of that kind after it and no run created after it, dispatch the workflow once (upload=true).
+Daily (daily()): from 08:00 UTC, if report.yml / learn.yml has no main-branch run created since today's cron time, dispatch it once.
 Env: GH_TOKEN, GITHUB_REPOSITORY. Stdlib only."""
 import datetime as dt, json, os, re, sys, urllib.request
 from pathlib import Path
@@ -13,12 +14,16 @@ from dashboard import cron_next  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 LIVE = {"quiz": ("produce.yml", "videos.json"), "facts": ("produce-facts.yml", "videos_facts.json")}
 # live long-form workflows -> (videos file, which records count). Not longform.yml (Shorts recut compilation) and not
-# parked channels. Both facts workflows write videos_facts_long.json: arms.format tells them apart.
-EXPLAINED_FORMATS = ("longform_explained", "longform_scene")
+# parked channels. All facts workflows write videos_facts_long.json: arms.format tells them apart (longform_facts.py writes
+# longform_<ch> = compilation, longform_explained.py longform_explained/longform_scene, longform_sleep.py longform_sleep).
+KIND_FORMATS = {"explained": ("longform_explained", "longform_scene"), "sleep": ("longform_sleep",)}
 LONG = {"longform-quiz.yml": ("videos_quiz_long.json", None),
         "longform-facts.yml": ("videos_facts_long.json", "compilation"),
-        "longform-explained.yml": ("videos_facts_long.json", "explained")}
-LONG_GRACE_H, LONG_WINDOW_H = 2, 24  # 2026-12-19: long-form crons have never fired once, so catchup is the real trigger; a late cron only adds one more episode
+        "longform-explained.yml": ("videos_facts_long.json", "explained"),
+        "longform-sleep.yml": ("videos_facts_long.json", "sleep")}
+LONG_GRACE_H, LONG_WINDOW_H = 2, 24  # long-form crons do fire, but late (12-19: hours behind), so 2 h grace; a late cron only adds one more episode
+DAILY = ("report.yml", "learn.yml")  # once-a-day workflows: GitHub drops these crons too
+DAILY_FROM_H, DAILY_DEFAULT_H = 8, 6  # check from 08:00 UTC; window start when a workflow has no readable cron
 ACTIVE = ("queued", "in_progress", "waiting", "pending", "requested")
 NOW = dt.datetime.now(dt.timezone.utc)
 REPO = os.environ.get("GITHUB_REPOSITORY", "Wnted/faceless-video-niche-research")
@@ -51,11 +56,16 @@ def _ts(s):
     return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
+def _kind(fmt):
+    """compilation / explained / sleep for a long-form arms.format."""
+    return next((k for k, fs in KIND_FORMATS.items() if fmt in fs), "compilation")
+
+
 def _counts(rec, kind):
     """Does this videos-file record belong to the workflow? Records without a format count for any facts workflow."""
     fmt = (rec.get("arms") or {}).get("format") or (rec.get("meta") or {}).get("format")
     if not fmt or kind is None: return True
-    return (fmt in EXPLAINED_FORMATS) == (kind == "explained")
+    return _kind(fmt) == kind
 
 
 def longform():
@@ -120,6 +130,43 @@ def main():
             print(msg, "-> dispatch failed:", e)
 
 
+def daily_since(wf):
+    """Today's first cron time of a daily workflow (report 06:00, learn 05:17), else DAILY_DEFAULT_H:00."""
+    day = NOW.replace(hour=0, minute=0, second=0, microsecond=0)
+    try: ts = [t for t in (cron_next(c, day - dt.timedelta(minutes=1)) for c in crons_of(wf)) if t and t.date() == day.date()]
+    except Exception: ts = []
+    return min(ts, default=day.replace(hour=DAILY_DEFAULT_H))
+
+
+def daily_due(runs, since):
+    """'' when a dispatch is needed, else why not. runs: newest main-branch runs of the workflow."""
+    if NOW.hour < DAILY_FROM_H: return f"before {DAILY_FROM_H:02d}:00 UTC"
+    runs = [r for r in runs if r.get("head_branch", "main") == "main" and r.get("event") != "push"]
+    if any(r.get("status") in ACTIVE for r in runs): return "a run is going"
+    ran = [r for r in runs if r.get("created_at") and _ts(r["created_at"]) >= since]
+    if ran: return f"ran {ran[0]['created_at']} ({ran[0].get('event')}, {ran[0].get('conclusion') or ran[0].get('status')})"
+    return ""
+
+
+def daily():
+    """report.yml + learn.yml once a day: GitHub drops their crons too (no report on some days)."""
+    for wf in DAILY:
+        tag = f"[daily {wf}]"
+        try:
+            if not (ROOT / ".github" / "workflows" / wf).exists():
+                print(tag, "no such workflow -> skip"); continue
+            since = daily_since(wf)
+            if NOW.hour < DAILY_FROM_H:
+                print(tag, f"before {DAILY_FROM_H:02d}:00 UTC -> ok"); continue
+            why = daily_due(api(f"actions/workflows/{wf}/runs?per_page=20&branch=main").get("workflow_runs", []), since)
+            if why:
+                print(tag, f"since {since:%H:%M} UTC:", why, "-> ok"); continue
+            api(f"actions/workflows/{wf}/dispatches", {"ref": "main"})
+            print(tag, f"no run since {since:%H:%M} UTC -> MISSED, dispatched", wf)
+        except Exception as e:
+            print(tag, "-> check failed:", e)
+
+
 def pacer():
     """GitHub also drops the pacer's hourly cron (none fired 14:20-15:20 UTC on 2026-12-18): start it if no run for 70 min."""
     try:
@@ -136,6 +183,6 @@ def pacer():
 
 
 if __name__ == "__main__":
-    for step in (main, longform, pacer):  # fail soft: one broken check never blocks the others
+    for step in (main, longform, daily, pacer):  # fail soft: one broken check never blocks the others
         try: step()
         except Exception as e: print(f"[{step.__name__}] failed:", e)
