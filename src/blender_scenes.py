@@ -26,6 +26,8 @@ def parse(argv):
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--scale", type=float, default=0.5, help="render size as a share of 1080x1920")
+    ap.add_argument("--landscape", action="store_true", help="1920x1080 (long-form). The camera sensor fits the wider side, so the\n"
+                    "narrow side keeps the portrait framing of the subject and the shot just gets wider")
     ap.add_argument("--fps", type=int, default=0, help="rendered frames per second (ffmpeg blends up to 30); 0 = 12 on Eevee "
                                                          "legacy (Blender 4.0/4.1), 8 on EEVEE Next (4.2+/5.x, ~2x slower per frame)")
     ap.add_argument("--engine", choices=["eevee", "cycles"], default="eevee")
@@ -196,7 +198,8 @@ def reset(a):
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
-    sc.render.resolution_x = int(round(1080 * a.scale / 2) * 2); sc.render.resolution_y = int(round(1920 * a.scale / 2) * 2)
+    W, H = (1920, 1080) if getattr(a, "landscape", False) else (1080, 1920)
+    sc.render.resolution_x = int(round(W * a.scale / 2) * 2); sc.render.resolution_y = int(round(H * a.scale / 2) * 2)
     sc.render.resolution_percentage = 100
     sc.render.fps = a.fps; sc.frame_start = 1; sc.frame_end = max(2, int(round(a.seconds * a.fps)) + 1)
     sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGB"
@@ -784,9 +787,9 @@ def scene_nebula(a, rng):
 
 
 # ---------------------------------------------------------------- render + encode
-def encode(frames_dir, fps, seconds, out):
-    """PNG frames at `fps` -> 1080x1920 30 fps H.264: lanczos upscale, frame blending, light sharpen + grain against banding."""
-    vf = ("scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,noise=alls=3:allf=t,"
+def encode(frames_dir, fps, seconds, out, landscape=False):
+    """PNG frames at `fps` -> 1080x1920 (1920x1080 landscape) 30 fps H.264: lanczos upscale, frame blending, light sharpen + grain against banding."""
+    vf = (("scale=1920:1080" if landscape else "scale=1080:1920") + ":flags=lanczos,unsharp=5:5:0.5,noise=alls=3:allf=t,"
           + (f"framerate=fps=30:interp_start=0:interp_end=255:scene=100" if fps < 30 else "fps=30")
           + f",trim=duration={seconds:.3f},format=yuv420p")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", os.path.join(frames_dir, "f%04d.png"),
@@ -817,7 +820,7 @@ def main(argv):
         bpy.ops.render.render(animation=True)
         # blender names frames f0001.png ...
         t2 = time.time()
-        encode(tmp, a.fps, a.seconds, a.out)
+        encode(tmp, a.fps, a.seconds, a.out, a.landscape)
         print(f"BLENDER_SCENES ok {a.scene} frames {sc.frame_end} build {t1 - t0:.1f}s render {t2 - t1:.1f}s encode {time.time() - t2:.1f}s")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

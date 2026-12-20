@@ -62,7 +62,7 @@ def test_render_uses_cache(tmp_path, monkeypatch):
     (tmp_path / "cache").mkdir()
     hit = tmp_path / "cache" / f"planet_spin-saturn-{B.cache_key(spec, 3, 5)}.mp4"
     hit.write_bytes(b"fake")
-    monkeypatch.setattr(B, "_ok", lambda p, s: True)
+    monkeypatch.setattr(B, "_ok", lambda p, s, landscape=False: True)
     monkeypatch.setattr(B.shutil, "which", lambda name: (_ for _ in ()).throw(AssertionError("no blender needed")))
     out = B.render(spec, 3, tmp_path / "o.mp4", seed=5)
     assert out and Path(out).read_bytes() == b"fake"
@@ -107,3 +107,28 @@ def test_render_respects_remaining_budget(tmp_path, monkeypatch):
     assert B.render({"scene": "comet"}, 3, tmp_path / "x.mp4", timeout=100) is None
     assert seen and seen[0] <= 100
     assert B.render({"scene": "comet"}, 3, tmp_path / "x.mp4") is None and seen[1] <= B.TIMEOUT
+
+
+def test_landscape_render_has_own_cache_and_flag(tmp_path, monkeypatch):
+    spec = {"scene": "planet_spin", "planet": "mars"}
+    assert B.cache_key(spec, 3, 5) != B.cache_key(spec, 3, 5, landscape=True)
+    monkeypatch.setattr(B, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(B, "blender_bin", lambda: "blender")
+    seen = []
+    monkeypatch.setattr(B, "_run", lambda *a, **k: seen.append(k.get("landscape")) or (1, ""))
+    assert B.render(spec, 3, tmp_path / "o.mp4", landscape=True) is None  # render failed -> stock clip
+    assert seen == [True]
+
+
+def test_plan_3d_max_shots():
+    segs = [{"kind": "hook", "visual": "saturn rings"}, {"kind": "fact", "visual": "black hole"}, {"kind": "fact", "visual": "comet"}]
+    assert list(facts.plan_3d(segs, 1)) == [0]
+    assert len(facts.plan_3d(segs)) == 3
+
+
+def test_blender_scenes_landscape_arg():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bs", Path(__file__).resolve().parents[1] / "src" / "blender_scenes.py")
+    bs = importlib.util.module_from_spec(spec); spec.loader.exec_module(bs)
+    a = bs.parse(["--scene", "comet", "--out", "x.mp4", "--landscape"])
+    assert a.landscape and not bs.parse(["--scene", "comet", "--out", "x.mp4"]).landscape
