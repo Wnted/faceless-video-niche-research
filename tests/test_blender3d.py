@@ -10,9 +10,12 @@ def test_match_space_keywords():
              "earth core lava": ("earth_core_cutaway", None), "moon orbit earth": ("moon_orbit", None),
              "full moon craters": ("planet_spin", "moon"), "sun surface solar flare": ("sun_surface", None),
              "jupiter great red spot": ("planet_spin", "jupiter"), "mars red planet": ("planet_spin", "mars"),
-             "comet tail": ("comet", None), "spiral galaxy": ("nebula", None), "orion nebula": ("nebula", None),
-             "light years stars": ("starfield_fly", None), "planet earth from space": ("planet_spin", "earth"),
+             "comet tail": ("comet", None), 
+             "light years stars": ("starfield_fly", None),
              "glass rain exoplanet": ("planet_spin", "blue"), "neptune diamond rain": ("planet_spin", "neptune")}
+    for t in ("spiral galaxy", "orion nebula", "planet earth from space", "earth rotating"):
+        assert B.match(t) is None, t
+    assert B.match("earth layers")["scene"] == "earth_core_cutaway"
     for text, (scene, planet) in cases.items():
         s = B.match(text)
         assert s and s["scene"] == scene and s.get("planet") == planet, (text, s)

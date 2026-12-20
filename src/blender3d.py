@@ -21,6 +21,8 @@ STATS = {"renders": 0, "cached": 0, "failed": 0, "seconds": 0.0}
 
 # (pattern, spec): first hit wins, so specific phrases come before broad ones. Matched on the lower-cased visual text.
 RULES = [
+    # Cut 2026-12-20 by review: nebula (4/10, tiling artifacts; real galaxy stock is better) and planet_spin earth
+    # (5/10, made-up continents; real Earth-from-space stock is plentiful). Earth only appears in core_cutaway/moon_orbit.
     (r"black ?holes?|event horizon|singularity|spaghettif|accretion", {"scene": "black_hole"}),
     (r"earth'?s? (inner |outer )?core|inner core|outer core|\bmantle\b|cent(er|re) of (the )?earth|core of (the )?earth|inside (the )?earth|earth layers|cutaway",
      {"scene": "earth_core_cutaway"}),
@@ -34,12 +36,9 @@ RULES = [
     (r"\bmoon\b|lunar", {"scene": "planet_spin", "planet": "moon"}),
     (r"\bsun\b|\bsuns\b|solar|sunspot|\bcorona\b|our star|\bthe star\b", {"scene": "sun_surface"}),
     (r"\bcomets?\b|halley|asteroid|meteor", {"scene": "comet"}),
-    (r"nebula|galaxy|galaxies|milky way|cosmos|deep space|universe|big bang", {"scene": "nebula"}),
-    (r"earth from (outer )?space|planet earth|earth (rotating|spinning)|\bglobe\b", {"scene": "planet_spin", "planet": "earth"}),
     (r"\bstars\b|starfield|star field|light ?years?|speed of light|light travel|warp|space travel|hyperspace|outer space|\bspace\b",
      {"scene": "starfield_fly"}),
-    (r"\bearth\b", {"scene": "planet_spin", "planet": "earth"}),
-    (r"\bplanets?\b|solar system|orbit", {"scene": "planet_spin", "planet": "earth"}),
+    (r"\bplanets?\b|solar system|orbit", {"scene": "planet_spin", "planet": "saturn"}),
 ]
 
 
@@ -55,6 +54,9 @@ def match(visual_text, spoken=""):
     t = str(visual_text or "").lower()
     if not t.strip(): return None
     ground = bool(GROUND.search(t))
+    if re.search(r"nebula|galaxy|galaxies|milky way|cosmos|big bang|\bearth\b|\bglobe\b", t) and not re.search(
+            r"black ?hole|core|mantle|cutaway|layers|inside (the )?earth|\bmoon\b|saturn|jupiter|mars|venus|neptune|\bsun\b|comet", t):
+        return None  # real stock beats our nebula / Earth (cut 2026-12-20)
     for pat, spec in RULES:
         if re.search(pat, t):
             broad = spec["scene"] in BROAD or (spec.get("planet") == "earth" and spec["scene"] == "planet_spin")
