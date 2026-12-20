@@ -2,6 +2,7 @@
 
 The Shorts worksheet (src/worksheet.py) on one wide paper sheet: two columns of 5 rows, all 10 questions visible,
 row highlight, countdown ring, the pen flies in and hand-writes the answer, red tick, one fake-out row per sheet.
+Sheets 2, 5, 8 are picture packs (flags, real-or-fake flags, emoji movies) when they render.
 Each sheet is a YouTube chapter. Native content (not recut Shorts), so no reused-content risk.
 Called by longform_quiz.py (lq_len arm "worksheet"); `python src/worksheet_long.py out/x.mp4 --sheets 2` = local preview.
 """
@@ -20,6 +21,10 @@ COL_W = (PAPER[2] - PAPER[0]) // 2  # 890: questions 1-5 left, 6-10 right
 ROW_Y0, ROW_H, ROWS = 228, 162, 5
 INK, RED_INK, BLUE_INK, RULE, MARGIN, HILITE = WS.INK, WS.RED_INK, WS.BLUE_INK, WS.RULE, WS.MARGIN, WS.HILITE
 Q_MAXW, ANS_MAXW = 640, 600
+# Picture rows (flag / fake flag / emoji, WS.row_img): right-aligned in the row, ending IMG_RIGHT px into the column
+# (left of the tick at 818); the question text and the hand-written answer stay left of it.
+IMG_RIGHT, IMG_MAXW, IMG_MAXH = 770, 300, ROW_H - 40
+PICTURE_EVERY = 3  # sheets 2, 5, 8 of 10 are picture sheets (flags / emoji Shorts get ~2x the views of text trivia)
 # long-form viewers play along at home: ~1 s more think time than the Shorts (WS.THINK)
 THINK = {"easy": 4.6, "medium": 5.4, "hard": 6.4}
 MIN_AFTER = {"easy": 2.2, "medium": 2.6, "hard": 3.2}
@@ -37,6 +42,32 @@ def col_x(j): return PAPER[0] + (j // ROWS) * COL_W
 def row_y(j): return ROW_Y0 + (j % ROWS) * ROW_H
 def tick_xy(j): return col_x(j) + 818, row_y(j) + 74
 def ans_x(j): return col_x(j) + 128
+
+
+def row_pic(q):
+    """The row's picture (RGBA, fits IMG_MAXW x IMG_MAXH) or None for a text row."""
+    if not q.get("img"): return None
+    def make():
+        im = WS.row_img(q)
+        k = min(1.0, IMG_MAXW / im.width, IMG_MAXH / im.height)
+        return im if k >= 1 else im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+    return R.cached(("wsl_pic", repr(q["img"])), make)
+
+
+def pic_left(j, q):
+    """x where row j's picture starts (absolute), or None."""
+    pic = row_pic(q)
+    return None if pic is None else col_x(j) + IMG_RIGHT - pic.width
+
+
+def q_maxw(j, q):
+    pl = pic_left(j, q)
+    return Q_MAXW if pl is None else min(Q_MAXW, pl - 18 - (col_x(j) + 104))
+
+
+def ans_maxw(j, q):
+    pl = pic_left(j, q)
+    return ANS_MAXW if pl is None else min(ANS_MAXW, pl - 24 - ans_x(j))
 
 
 def desk():
@@ -84,9 +115,12 @@ def page(title, qs, sheet, sheets, highlight=False):
         d.text((cx + 46, y + 46), f"{j + 1}.", font=R.font("Black", 44), fill=RED_INK if j == len(qs) - 1 else INK, anchor="mm")
         tag, col = WS.DIFF_TAG.get(q.get("difficulty"), WS.DIFF_TAG["medium"])
         d.text((cx + 44, y + 100), tag, font=R.font("Black", 22), fill=col, anchor="mm")
-        fq = WS.fit_font(d, q["q"], "Bold", 44, Q_MAXW, 30)
+        fq = WS.fit_font(d, q["q"], "Bold", 44, q_maxw(j, q), 30)
         d.text((cx + 104, y + 46), q["q"], font=fq, fill=INK, anchor="lm")
-        for x in range(cx + 120, cx + 740, 22):  # dotted answer line
+        pic, pl = row_pic(q), pic_left(j, q)
+        if pic is not None:
+            im.paste(pic, (pl, y + (ROW_H - pic.height) // 2), pic)
+        for x in range(cx + 120, cx + 740 if pl is None else pl - 30, 22):  # dotted answer line
             d.line((x, y + 136, x + 11, y + 136), fill=(150, 156, 178), width=3)
     return im
 
@@ -172,11 +206,11 @@ def build(sheets, hook, voice, out_path, tts, seed, timing_only=False):
                 strokes = [dict(what="wrong", t0=t0, dur=ww), dict(what="strike", t0=st0, dur=0.3), dict(what="right", t0=r0, dur=wd)]
                 extra += [(t + t0, WS.scribble(ww, i)), (t + st0, WS.scribble(0.3, i + 50) * 1.4), (t + r0, WS.scribble(wd, i + 99))]
                 fx("whoosh", t + st0)
-                al = r0 + say(q.get("say_answer") or "Nope! " + WS.spoken(q["a"]) + ".", t + st0)
+                al = r0 + say(WS.say_answer(q) or "Nope! " + WS.spoken(q["a"]) + ".", t + st0)
             else:
                 strokes = [dict(what="right", t0=t0, dur=wd)]
                 extra.append((t + t0, WS.scribble(wd, i)))
-                al = t0 + say(q.get("say_answer") or WS.spoken(q["a"]) + ".", t + t0)
+                al = t0 + say(WS.say_answer(q) or WS.spoken(q["a"]) + ".", t + t0)
             done_at = strokes[-1]["t0"] + strokes[-1]["dur"]
             fx("correct", t + done_at + 0.02); fx("pop3", t + done_at + 0.05)
             rd = max(1.6, done_at + 0.7, al + 0.35)
@@ -231,11 +265,11 @@ def build(sheets, hook, voice, out_path, tts, seed, timing_only=False):
         for j, q in enumerate(qs):
             a = WS.answer_img(q["a"])
             if j == fj:
-                wi, a = WS.fit_pair(WS.answer_img(q["wrong"]), a, ANS_MAXW)
+                wi, a = WS.fit_pair(WS.answer_img(q["wrong"]), a, ans_maxw(j, q))
                 pieces[j] = {"wrong": (wi, ans_x(j)), "strike": (WS.strike_img(wi.width + 16), ans_x(j) - 8),
                              "right": (a, ans_x(j) + wi.width + 40)}
             else:
-                pieces[j] = {"right": (fit_w(a, ANS_MAXW), ans_x(j))}
+                pieces[j] = {"right": (fit_w(a, ans_maxw(j, q)), ans_x(j))}
         cur.clear(); cur.update(s=s, qs=qs, hi=hi, pieces=pieces, ul=ul.crop((0, 0, tw, ul.height)), hl={})
         bases = [base0]
         for j in range(len(qs)):
@@ -368,11 +402,41 @@ def rng_line(s):
 
 
 # ---------------- content ----------------
-def pick_sheets(rng, n_sheets=10, per=WS.N_Q):
-    """n_sheets different packs, each easy -> hard; easier-feeling themes first is not needed, order is random."""
-    packs = [p for p in WS.load_packs() if len(p["questions"]) >= per and not WS.is_picture_pack(p)]  # long-form page has no picture rows
-    chosen = rng.sample(packs, min(n_sheets, len(packs)))
-    return [(p["name"], WS.pick_questions(p, rng, per)) for p in chosen]
+def picture_ok(qs):
+    """True if every picture row of a sheet renders (flag files, fakes, colour emoji font); fail soft = text sheet."""
+    try:
+        for q in qs: row_pic(q)
+        return True
+    except Exception as e:
+        print("worksheet long: picture sheet skipped:", str(e)[:200]); return False
+
+
+def pick_sheets(rng, n_sheets=10, per=WS.N_Q, pictures=True):
+    """n_sheets different packs, each easy -> hard, order random. With pictures, sheets 2, 5, 8 (every PICTURE_EVERY-th,
+    from the 2nd) are picture packs (flags / real-or-fake flags / emoji) when they render; else text packs."""
+    packs = [p for p in WS.load_packs() if len(p["questions"]) >= per and _in_season(p)]
+    text = [p for p in packs if not WS.is_picture_pack(p)]
+    pics = [p for p in packs if WS.is_picture_pack(p) and WS._renderable(p)] if pictures else []
+    rng.shuffle(pics)
+    slots = [i for i in range(1, n_sheets, PICTURE_EVERY)][: len(pics)]
+    chosen = rng.sample(text, min(n_sheets - len(slots), len(text)))
+    out = [(p["name"], WS.pick_questions(p, rng, per)) for p in chosen]
+    for i, p in zip(slots, pics):
+        qs = WS.pick_questions(p, rng, per)
+        if picture_ok(qs):
+            out.insert(min(i, len(out)), (p["name"], qs))
+        elif len(text) > len(chosen):  # keep the sheet count: one more text pack
+            extra = rng.choice([t for t in text if t not in chosen]); chosen.append(extra)
+            out.insert(min(i, len(out)), (extra["name"], WS.pick_questions(extra, rng, per)))
+    return out
+
+
+def _in_season(pack):
+    try:
+        import datetime as dt
+        return WS._in_season(pack, dt.date.today())
+    except Exception:
+        return True
 
 
 def thumbnail(path, hook, n, seed):
