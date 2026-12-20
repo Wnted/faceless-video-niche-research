@@ -1,0 +1,12 @@
+{
+ "ca:swap": "The red and white are swapped.",
+ "cn:swap": "The red and yellow are swapped.",
+ "de:vflip": "it is upside down",
+ "fr:mirror": "it is mirrored",
+ "in:vflip": "it is upside down",
+ "it:mirror": "it is mirrored",
+ "pt:mirror": "it is mirrored",
+ "se:mirror": "it is mirrored",
+ "tr:mirror": "it is mirrored",
+ "ua:vflip": "it is upside down"
+}
