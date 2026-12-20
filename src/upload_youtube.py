@@ -28,7 +28,7 @@ def credentials():
     mk = lambda tok: Credentials(None, refresh_token=tok, client_id=os.environ["YT_CLIENT_ID"], client_secret=sec,
                                  token_uri="https://oauth2.googleapis.com/token")  # no scopes arg: refresh returns every scope the token was granted
     try:
-        enc = yt_auth.load(os.environ.get("YT_TOKEN_CHANNEL") or CH, sec)
+        enc = yt_auth.load(funnel.channel(), sec)  # token channel: quiz_long -> quiz, so long-form gets yt_quiz.enc too
     except Exception as e:
         print("::warning::.enc token not readable, using YT_REFRESH_TOKEN:", str(e)[:200]); enc = None
     if enc:

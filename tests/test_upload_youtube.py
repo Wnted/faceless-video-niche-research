@@ -20,6 +20,19 @@ def test_enc_token_preferred_over_secret(env, monkeypatch):
     assert c.refresh_token == "enc-token" and ref.called
 
 
+@pytest.mark.parametrize("envs,want", [({"CHANNEL": "quiz_long"}, "quiz"), ({"CHANNEL": "quiz"}, "quiz"),
+                                       ({"YT_TOKEN_CHANNEL": "facts", "CHANNEL": ""}, "facts"), ({"CHANNEL": "facts_fr"}, "facts_fr")])
+def test_enc_token_channel_strips_long(env, monkeypatch, envs, want):
+    """longform.yml / longform-quiz.yml run with CHANNEL=quiz_long: the .enc to read is state/yt_quiz.enc, not yt_quiz_long.enc."""
+    monkeypatch.delenv("YT_TOKEN_CHANNEL", raising=False)
+    for k, v in envs.items():
+        monkeypatch.setenv(k, v)
+    seen = []
+    monkeypatch.setattr(up.yt_auth, "load", lambda ch, sec: seen.append(ch) or None)
+    up.credentials()
+    assert seen == [want]
+
+
 def test_secret_fallback_when_enc_missing_or_refresh_fails(env, monkeypatch):
     monkeypatch.setattr(up.yt_auth, "load", lambda ch, sec: None)
     assert up.credentials().refresh_token == "secret-token"
