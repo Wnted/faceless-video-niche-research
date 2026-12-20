@@ -2,7 +2,7 @@
 Hourly: if a live channel has fewer uploads today (UTC) than its crons should have fired by now (minus 30 min grace),
 and its produce workflow is not running and the last upload is 2+ h old, dispatch it once. Never above the daily cap.
 Long-form (longform()): a dropped weekly long-form costs a full week of watch hours, so for each long-form cron time in
-the last 24 h that is 2+ h old with no upload of that kind after it and no run created after it, dispatch the workflow once (upload=true).
+the last 24 h that is 6+ h old with no upload of that kind after it and no run created after it, dispatch the workflow once (upload=true).
 Daily (daily()): from 08:00 UTC, if report.yml / learn.yml has no main-branch run created since today's cron time, dispatch it once.
 Env: GH_TOKEN, GITHUB_REPOSITORY. Stdlib only."""
 import datetime as dt, json, os, re, sys, urllib.request
@@ -21,7 +21,7 @@ LONG = {"longform-quiz.yml": ("videos_quiz_long.json", None),
         "longform-facts.yml": ("videos_facts_long.json", "compilation"),
         "longform-explained.yml": ("videos_facts_long.json", "explained"),
         "longform-sleep.yml": ("videos_facts_long.json", "sleep")}
-LONG_GRACE_H, LONG_WINDOW_H = 2, 24  # long-form crons do fire, but late (12-19: hours behind), so 2 h grace; a late cron only adds one more episode
+LONG_GRACE_H, LONG_WINDOW_H = 6, 24  # long-form crons fire 3-4 h late here (12-19), so wait 6 h; the late cron also skips itself via `recent` (no double post)
 DAILY = ("report.yml", "learn.yml")  # once-a-day workflows: GitHub drops these crons too
 DAILY_FROM_H, DAILY_DEFAULT_H = 8, 6  # check from 08:00 UTC; window start when a workflow has no readable cron
 ACTIVE = ("queued", "in_progress", "waiting", "pending", "requested")
@@ -167,11 +167,13 @@ def daily():
             print(tag, "-> check failed:", e)
 
 
-def recent(path, hours=2.0):
-    """produce.yml / produce-facts.yml, scheduled runs only: 'skip=true' if the newest record in this videos file was
-    published/uploaded under `hours` ago (catchup dispatched it, then the late cron fired too = double post). Fails open."""
+def recent(path, hours=2.0, kind=None):
+    """Scheduled runs only: 'skip=true' if the newest record in this videos file was published/uploaded under `hours` ago
+    (catchup or a manual dispatch posted it, then the late cron fired too = double post). kind: long-form workflows sharing
+    videos_facts_long.json (compilation / explained / sleep), see _counts. Fails open."""
     try:
         vids = json.loads(Path(path).read_text(encoding="utf-8"))
+        if kind: vids = [v for v in vids if isinstance(v, dict) and _counts(v, kind)]
         ts = [dt.datetime.fromisoformat(str(v.get("published") or v.get("uploaded")).replace("Z", "+00:00"))
               for v in vids if isinstance(v, dict) and (v.get("published") or v.get("uploaded"))]
         ts = [t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc) for t in ts]
@@ -198,8 +200,9 @@ def pacer():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["recent"]:  # python src/catchup.py recent state/videos.json >> $GITHUB_OUTPUT
-        print(recent(sys.argv[2])); sys.exit(0)
+    if sys.argv[1:2] == ["recent"]:  # python src/catchup.py recent state/videos.json [hours] [kind] >> $GITHUB_OUTPUT
+        a = sys.argv[2:]
+        print(recent(a[0], float(a[1]) if len(a) > 1 else 2.0, a[2] if len(a) > 2 else None)); sys.exit(0)
     for step in (main, longform, daily, pacer):  # fail soft: one broken check never blocks the others
         try: step()
         except Exception as e: print(f"[{step.__name__}] failed:", e)
