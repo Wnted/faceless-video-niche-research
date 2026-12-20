@@ -4037,6 +4037,267 @@
      }
     }
    ]
+  },
+  {
+   "id": "emoji_odd_one_out",
+   "name": "Odd One Out",
+   "titles": [
+    "Find the Odd One Out in All 10",
+    "Only 1% Spot Every Odd One Out",
+    "Which One Doesn't Belong? 10 Rounds"
+   ],
+   "questions": [
+    {
+     "q": "Odd one out?",
+     "a": "Carrot",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🍎🍌🥕🍇"
+     }
+    },
+    {
+     "q": "Which is odd?",
+     "a": "Car",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐶🐱🐭🚗"
+     }
+    },
+    {
+     "q": "Odd one?",
+     "a": "Pizza",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⚽🏀🎾🍕"
+     }
+    },
+    {
+     "q": "Odd one out?",
+     "a": "Burger",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🚗🚌🚲🍔"
+     }
+    },
+    {
+     "q": "Which is odd?",
+     "a": "Balloon",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "☀️🌙⭐🎈"
+     }
+    },
+    {
+     "q": "Odd one?",
+     "a": "Elephant",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐟🐬🐳🐘"
+     }
+    },
+    {
+     "q": "Odd one out?",
+     "a": "Donut",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🎸🎹🥁🍩"
+     }
+    },
+    {
+     "q": "Which is odd?",
+     "a": "Palm tree",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "❄️⛄🧤🌴"
+     }
+    },
+    {
+     "q": "Odd one?",
+     "a": "Broccoli",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🍦🍰🍪🥦"
+     }
+    },
+    {
+     "q": "Odd one out?",
+     "a": "Train",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "✈️🚁🚀🚂"
+     }
+    },
+    {
+     "q": "Which is odd?",
+     "a": "Bird",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐝🦋🐞🐦"
+     },
+     "wrong": "Butterfly"
+    },
+    {
+     "q": "Odd one?",
+     "a": "Strawberry",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🥕🥔🧅🍓"
+     },
+     "wrong": "Onion"
+    },
+    {
+     "q": "Odd one out?",
+     "a": "Cactus",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🌹🌻🌷🌵"
+     },
+     "wrong": "Rose"
+    },
+    {
+     "q": "Which is odd?",
+     "a": "Salad",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🍕🍔🌭🥗"
+     },
+     "wrong": "Hot dog"
+    },
+    {
+     "q": "Odd one?",
+     "a": "Bread",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🥛🧃☕🍞"
+     },
+     "wrong": "Juice"
+    },
+    {
+     "q": "Odd one out?",
+     "a": "Lion",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐄🐖🐑🦁"
+     },
+     "wrong": "Sheep"
+    },
+    {
+     "q": "Which is odd?",
+     "a": "Christmas tree",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🎃👻🦇🎄"
+     },
+     "wrong": "Bat"
+    },
+    {
+     "q": "Odd one?",
+     "a": "Peanut",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🍎🍐🍒🥜"
+     },
+     "wrong": "Cherry"
+    },
+    {
+     "q": "Odd one out?",
+     "a": "Fire",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧊❄️⛄🔥"
+     },
+     "wrong": "Ice"
+    },
+    {
+     "q": "Which is odd?",
+     "a": "Rice",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🥐🥖🍞🍚"
+     },
+     "wrong": "Baguette"
+    },
+    {
+     "q": "Odd one?",
+     "a": "Bat",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐧🦅🦜🦇"
+     }
+    },
+    {
+     "q": "Odd one out?",
+     "a": "Shark",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐬🐳🦭🦈"
+     }
+    },
+    {
+     "q": "Which is odd?",
+     "a": "Spider",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🕷️🐜🐝🦋"
+     }
+    },
+    {
+     "q": "Odd one?",
+     "a": "Frog",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐢🐍🦎🐸"
+     }
+    },
+    {
+     "q": "Odd one out?",
+     "a": "Crocodile",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐋🐘🦒🐊"
+     }
+    },
+    {
+     "q": "Which is odd?",
+     "a": "Potato",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🍅🥑🫑🥔"
+     }
+    },
+    {
+     "q": "Odd one?",
+     "a": "Rooster",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🦉🦇🦝🐓"
+     }
+    },
+    {
+     "q": "Odd one out?",
+     "a": "Fish",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐙🦑🦀🐟"
+     }
+    },
+    {
+     "q": "Which is odd?",
+     "a": "Star",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "♠️♥️♦️⭐"
+     }
+    },
+    {
+     "q": "Odd one?",
+     "a": "Penguin",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🦅🦜🕊️🐧"
+     }
+    }
+   ]
   }
  ]
 }

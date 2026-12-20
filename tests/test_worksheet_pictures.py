@@ -9,7 +9,8 @@ import check_quiz as C
 import quiz_formats as QF
 
 NAMES = json.loads((Path(WS.ROOT) / "assets" / "flags" / "names.json").read_text())
-PICTURE_PACKS = ("flags_by_sight", "real_or_fake_flags", "emoji_movies", "emoji_cartoons_songs", "emoji_words")
+PICTURE_PACKS = ("flags_by_sight", "real_or_fake_flags", "emoji_movies", "emoji_cartoons_songs", "emoji_words",
+                 "emoji_odd_one_out")
 
 
 def _qs(pid, seed=1):
