@@ -120,6 +120,7 @@ def main():
     ap.add_argument("--channel", default="quiz")
     ap.add_argument("--ending", choices=["loop", "comment_q"], default=None, help="facts + quiz trivia: force the ending arm (smoke test)")
     ap.add_argument("--cap-size", choices=["big", "small"], default=None, help="facts: force the cap_size arm (smoke test)")
+    ap.add_argument("--visual-3d", choices=["off", "on"], default=None, help="facts: force the visual_3d arm (Blender space clips)")
     ap.add_argument("--arm", action="append", default=[], metavar="DIM=VALUE",
                     help="quiz: force an A/B arm, e.g. --arm voice=af_bella --arm count=4 (smoke tests / reviews)")
     a = ap.parse_args()
@@ -347,6 +348,8 @@ def make_facts(a, seed, rng):
         arms["ending"] = a.ending or learn.choose({"ending": facts.ENDINGS}, rng, ch)["ending"]
     if ch == "facts":  # A/B: caption size (big caps = today; small sentence case = what 7 of 10 winners use)
         arms["cap_size"] = a.cap_size or learn.choose({"cap_size": facts.CAP_SIZES}, rng, ch)["cap_size"]
+    if ch == "facts" and "space" in str(sc.get("topic", "")).lower() and facts.has_3d(sc):  # A/B: Blender 3D space shots vs stock only
+        arms["visual_3d"] = getattr(a, "visual_3d", None) or learn.choose({"visual_3d": ["off", "on"]}, rng, ch)["visual_3d"]
     def fp_of(p):
         cap, hook = facts.looks(p["seed"])
         if arms.get("cap_size") == "small": cap = "small"
@@ -449,19 +452,22 @@ def make_facts(a, seed, rng):
     else:
         # Shorts: no spoken CTA, no "FACT n/N" pill (long-form keeps both via longform_facts.py)
         kw = dict(badge=None, cta=False, cap_size=arms.get("cap_size", "big"), title_bar=arms.get("title_bar", "hook_card"),
-                  labels=arms.get("labels", "off"))
+                  labels=arms.get("labels", "off"), visual_3d=arms.get("visual_3d", "off"))
         try:
             dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, ending=arms.get("ending", "loop"), **kw)
         except Exception as e:  # fail soft: a broken comment-question ending falls back to today's loop ending
             if arms.get("ending") != "comment_q": raise
             print("ending comment_q failed, using loop:", str(e)[:160]); arms["ending"] = "loop"
             dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, **kw)
+        if arms.get("visual_3d") == "on" and not facts.LAST_3D:  # Blender missing/failed: the viewer saw stock only
+            print("visual_3d on but no 3D clip was used: recording the arm as off"); arms["visual_3d"] = "off"
         title = fit_title(sc["title"], f"#{t}facts #shorts")
         desc = f"{sc['title']}\n\nFollow for a new fact video every day.\n\n#facts #{t}facts #shorts\n{facts.credit()}"
         cap = f"{sc['title']} 🤯 #facts #{t}facts #didyouknow"
         tags = ["facts", sc["topic"], "did you know", "shorts"]
     meta = {"file": mp4.name, "title": title, "description": desc, "category": sc["topic"], "seed": seed, "arms": arms,
             "fp": fp, "duration": round(dur, 1), "tiktok_caption": cap, "tags": tags, "script": sc["id"]}
+    if ch == "facts" and getattr(facts, "LAST_3D", None): meta["scenes_3d"] = sorted({f"{v['scene']}:{v.get('planet', '')}".rstrip(":") for v in facts.LAST_3D.values()})
     (out / f"{ch}-{stamp}.json").write_text(json.dumps(meta, indent=2))
     made.append({"ep": ep, "title": title, "arms": arms, "fp": fp, "script": sc["id"], "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1)); facts.mark_done(path)
