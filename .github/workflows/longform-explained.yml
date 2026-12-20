@@ -24,14 +24,14 @@ jobs:
     outputs: {go: "${{ steps.g.outputs.go }}", recent: "${{ steps.r.outputs.skip }}"}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: "state\nsrc"}
-      - name: Skip a late cron if this kind already posted in the last 20 h (catchup or manual dispatch + late cron = double post)
+        with: {sparse-checkout: "state\nsrc\n.github"}
+      - name: Skip a late cron if this kind already posted since the slot time (catchup or manual dispatch + late cron = double post)
         id: r
         if: github.event_name == 'schedule'
         continue-on-error: true   # fail open
         run: |
           git fetch -q --depth=1 origin main && git show origin/main:state/videos_facts_long.json > "$RUNNER_TEMP/v.json" || cp state/videos_facts_long.json "$RUNNER_TEMP/v.json" || echo '[]' > "$RUNNER_TEMP/v.json"
-          python3 src/catchup.py recent "$RUNNER_TEMP/v.json" 20 explained >> $GITHUB_OUTPUT
+          python3 src/catchup.py late "$RUNNER_TEMP/v.json" longform-explained.yml explained >> $GITHUB_OUTPUT
       - id: g
         env: {P: "${{ secrets.PEXELS_API_KEY || secrets.PIXABAY_API_KEY }}", T: "${{ secrets.YT_REFRESH_TOKEN_FACTS }}"}
         run: |

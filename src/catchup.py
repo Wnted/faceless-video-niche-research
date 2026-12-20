@@ -184,6 +184,29 @@ def recent(path, hours=2.0, kind=None):
     return f"skip={'true' if age < hours else 'false'}"
 
 
+def late_cron(path, wf, kind=None, slack_h=1.0):
+    """Long-form workflows, scheduled runs only: 'skip=true' if a record of this kind was published after this cron's
+    newest slot (minus slack_h): catchup or a manual dispatch already covered the slot, and this is the late cron (= double
+    post, 12-19). Uploads before the slot (a special the evening before) never block it. Fails open."""
+    try:
+        start = NOW - dt.timedelta(hours=LONG_WINDOW_H)
+        due = []
+        for c in crons_of(wf):
+            t = cron_next(c, start)
+            while t and t <= NOW:
+                due.append(t); t = cron_next(c, t)
+        if not due:
+            print(f"no {wf} slot in the last {LONG_WINDOW_H} h", file=sys.stderr); return "skip=false"
+        slot = max(due)
+        vids = json.loads(Path(path).read_text(encoding="utf-8"))
+        hit = [v for v in vids if isinstance(v, dict) and v.get("published") and _counts(v, kind)
+               and _ts(v["published"]) > slot - dt.timedelta(hours=slack_h)]
+    except Exception as e:
+        print("late-cron check failed:", e, file=sys.stderr); return "skip=false"
+    print(f"slot {slot:%a %H:%M} UTC: {len(hit)} upload(s) of this kind since", file=sys.stderr)
+    return f"skip={'true' if hit else 'false'}"
+
+
 def pacer():
     """GitHub also drops the pacer's hourly cron (none fired 14:20-15:20 UTC on 2026-12-18): start it if no run for 70 min."""
     try:
@@ -200,6 +223,9 @@ def pacer():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["late"]:  # python src/catchup.py late VIDEOS_FILE WORKFLOW [kind] >> $GITHUB_OUTPUT
+        a = sys.argv[2:]
+        print(late_cron(a[0], a[1], a[2] if len(a) > 2 else None)); sys.exit(0)
     if sys.argv[1:2] == ["recent"]:  # python src/catchup.py recent state/videos.json [hours] [kind] >> $GITHUB_OUTPUT
         a = sys.argv[2:]
         print(recent(a[0], float(a[1]) if len(a) > 1 else 2.0, a[2] if len(a) > 2 else None)); sys.exit(0)
