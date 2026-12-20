@@ -257,12 +257,53 @@ def ts(sec):
     sec = int(sec); return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}" if sec >= 3600 else f"{sec // 60}:{sec % 60:02d}"
 
 
+def make_worksheet(a, seed, rng, ep, made, made_p, out):
+    """lq_len arm "worksheet": 10 themed paper worksheets x 10 questions (src/worksheet_long.py), ~12-14 min."""
+    import worksheet_long as WL
+    from make_video import tts_factory
+    sheets = WL.pick_sheets(rng, a.sheets, a.per_sheet)
+    n, names = sum(len(q) for _, q in sheets), [t for t, _ in sheets]
+    hook_t = rng.choice(WL.HOOKS); hook = WL.hook_text(hook_t, n); voice = rng.choice(WL.VOICES)
+    print(f"lq_len: worksheet ({len(sheets)} sheets, {n} questions, hook {hook!r})")
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
+    mp4, jpg = out / f"longquiz-{stamp}.mp4", out / f"longquiz-{stamp}.jpg"
+    raw, memo = tts_factory(1.1), {}
+    def tts(text, v):
+        if (text, v) not in memo: memo[(text, v)] = raw(text, v)
+        return memo[(text, v)]
+    dur, chapters = WL.build(sheets, hook, voice, mp4, tts, seed)
+    thumb_style = thumbs.pick_style(rng, "quiz")
+    if not thumbs.safe_make(jpg, hook, thumb_style, mp4, n, seed):
+        WL.thumbnail(jpg, hook, n, seed)
+    title = rng.choice([f"{hook} | {n} Question Worksheet Quiz #{ep}",
+                        f"{n} Question Worksheet Quiz - {hook} | Quiz #{ep}",
+                        f"{hook}? {len(sheets)} Worksheets, {n} Questions | Quiz #{ep}".replace("??", "?")])[:100]
+    desc = (f"{n} trivia questions on {len(sheets)} paper worksheets: {', '.join(names)}. Every sheet goes from easy to hard. "
+            "Grab a pen, write your answers before the pen does, keep score and comment your total!\n\nChapters:\n"
+            + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
+            + "\n\nNew quiz every week. Subscribe so you don't miss it.\n\n#quiz #trivia #worksheet #generalknowledge #triviaquiz")
+    arms = {"hook": hook_t, "voice": voice, "theme": "worksheet", "format": "longform_native", "thumb_style": thumb_style,
+            "lq_len": "worksheet"}
+    meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title,
+            "alt_title": f"How Many of These {n} Questions Can You Answer? | Worksheet Quiz #{ep}"[:100],
+            "description": desc, "category": "Trivia", "seed": seed, "arms": arms, "duration": round(dur, 1), "rounds": names,
+            "tags": ["trivia quiz", "worksheet quiz", "general knowledge quiz", f"{n} trivia questions", "quiz", "trivia",
+                     "only 1% can pass", "quiz with answers"] + [f"{nm.lower()} quiz" for nm in names[:6]],
+            "tiktok_caption": f"{hook} #quiz #trivia #fyp"}
+    (out / f"longquiz-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    made_p.write_text(json.dumps(made, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}, ensure_ascii=False))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out"); ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--rounds", type=int, default=None); ap.add_argument("--per-round", type=int, default=None)
-    ap.add_argument("--len", dest="length", default="auto", choices=["auto", "std", "long"],
-                    help="lq_len arm; auto = EN alternates std/long by episode (explicit --rounds etc. win)")
+    ap.add_argument("--len", dest="length", default="auto", choices=["auto", "std", "long", "worksheet"],
+                    help="lq_len arm; auto = EN: every 3rd episode worksheet, else alternates std/long (explicit --rounds etc. win)")
+    ap.add_argument("--sheets", type=int, default=10, help="worksheet arm: number of 10-question sheets (test: 2)")
+    ap.add_argument("--per-sheet", type=int, default=10, help="worksheet arm: questions per sheet (test: 3)")
     ap.add_argument("--lang", "--channel", dest="lang", default="en", choices=["en", "es", "quiz_es"],
                     help="en (default) or es / quiz_es: Spanish quiz from data/questions_es.json")
     ap.add_argument("--min-sec", type=float, default=None); ap.add_argument("--max-sec", type=float, default=None)
@@ -276,7 +317,19 @@ def main():
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
     custom = any(v is not None for v in (a.rounds, a.per_round, a.min_sec, a.max_sec))
-    length = a.length if a.length != "auto" else ("long" if lang == "en" and not custom and ep % 2 == 0 else "std")
+    length = a.length if a.length != "auto" else (
+        "worksheet" if lang == "en" and not custom and ep % 3 == 0 else "long" if lang == "en" and not custom and ep % 2 == 0 else "std")
+    out = ROOT / a.out; out.mkdir(exist_ok=True)
+    if length == "worksheet":
+        if lang == "en":
+            try:
+                return make_worksheet(a, seed, rng, ep, made, made_p, out)
+            except Exception as e:  # fail soft: never lose the week's upload (smoke tests fail loudly)
+                import os, traceback; traceback.print_exc()
+                if os.environ.get("TEST") == "true": raise
+                print("lq_len worksheet -> std:", str(e)[:300])
+                for f in out.glob("longquiz-*"): f.unlink()
+        length = "std"
     for key, v in LENGTHS[length].items():  # explicit flags (test renders) override the arm's numbers
         if getattr(a, key) is None: setattr(a, key, v)
     print(f"lq_len: {length}")
@@ -300,7 +353,6 @@ def main():
             rounds = [(nm, Q.pick(ids[nm], k, rng, plan)) for nm in names]
         pick_extra = lambda nm: Q.pick(ids[nm], 1, rng, [("hard", 1)])
     hook, voice, theme = rng.choice(es["hooks"] if es else [h.replace("40+", "80+") if length == "long" else h for h in HOOKS]), rng.choice(es["voices"] if es else VOICES), rng.randrange(len(THEMES))
-    out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4, jpg = out / f"longquiz-{stamp}.mp4", out / f"longquiz-{stamp}.jpg"
     raw, memo = tts_factory(1.05 if es else 1.1), {}
@@ -351,6 +403,11 @@ def main():
     made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}, ensure_ascii=False))
+    import os
+    if os.environ.get("TEST") == "true" and length != "worksheet":  # smoke the worksheet arm too (2 sheets x 4 q)
+        import time; time.sleep(61)  # new minute = new file stamp
+        a.sheets, a.per_sheet = 2, 4
+        make_worksheet(a, seed, rng, ep + 1, made, made_p, out)
 
 
 if __name__ == "__main__":
