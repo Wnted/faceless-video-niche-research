@@ -4,7 +4,7 @@ Per channel env (set by .github/workflows/report.yml):
   <CH>_CLIENT_ID, <CH>_CLIENT_SECRET, optional <CH>_REFRESH_TOKEN   (CH = QUIZ, FACTS, MOTIVATION, FACTS_ES, FACTS_FR, QUIZ_ES, FACTS_JA, FACTS_PSYCH, QUIZ_PT)
   The refresh token falls back to state/yt_<channel>.enc (yt_auth.py). If OAuth is missing or fails,
   YT_API_KEY is used instead (public stats). A channel with neither, or no videos, is skipped.
-Cost: videos.list part=statistics,snippet, 50 ids per call = 1 quota unit per call.
+Cost: videos.list part=statistics,snippet,status,contentDetails, 50 ids per call = 1 quota unit per call.
 Writes state/report.md and state/report_history.json ({date: {channel: {video_id: views}}}; long-form watch minutes
 under "_watch_<ch>_long": {video_id: minutes}, which learn.py uses as the long-form reward).
 """
@@ -45,10 +45,10 @@ def access_token(ch):
 
 
 def fetch(ids, token, key):
-    """{id: {title, views, likes, comments}}. Tries OAuth first, then the API key."""
+    """{id: {title, views, likes, comments, upload, reason}}. Tries OAuth first, then the API key."""
     out = {}
     for i in range(0, len(ids), 50):
-        q = {"part": "statistics,snippet", "id": ",".join(ids[i:i + 50]), "maxResults": 50}
+        q = {"part": "statistics,snippet,status,contentDetails", "id": ",".join(ids[i:i + 50]), "maxResults": 50}
         r = None
         if token:
             r = requests.get(API, params=q, headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
@@ -61,9 +61,10 @@ def fetch(ids, token, key):
             else: out.setdefault("_via", "api key")
         if r is None: return None
         for it in r.get("items", []):
-            s = it.get("statistics", {})
+            s, st = it.get("statistics", {}), it.get("status", {})
             out[it["id"]] = {"title": it["snippet"]["title"], "views": int(s.get("viewCount", 0)),
-                             "likes": int(s.get("likeCount", 0)), "comments": int(s.get("commentCount", 0))}
+                             "likes": int(s.get("likeCount", 0)), "comments": int(s.get("commentCount", 0)),
+                             "upload": st.get("uploadStatus"), "reason": st.get("rejectionReason") or st.get("failureReason")}
     return out
 
 
@@ -313,40 +314,63 @@ def long_wf(v, ch):
     return None
 
 
-def gh_last_run(wf):
-    """'<conclusion> <date>' of the newest run of a workflow, or '-' (no token / error). Stdlib only."""
+def gh_api(path):
+    """GET https://api.github.com/repos/<repo>/<path> as JSON. Raises without a token. Stdlib only."""
     import urllib.request
     tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if not tok: return "-"
+    if not tok: raise RuntimeError("no GH_TOKEN")
     repo = os.environ.get("GITHUB_REPOSITORY", "Wnted/faceless-video-niche-research")
-    try:
-        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?per_page=1",
-                                     headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})
-        runs = json.loads(urllib.request.urlopen(req, timeout=20).read()).get("workflow_runs", [])
-        if not runs: return "no runs"
-        r = runs[0]
-        return f"{r.get('conclusion') or r.get('status') or '?'} {str(r.get('created_at', ''))[:10]}"
-    except Exception as e:
-        return f"- ({type(e).__name__})"
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/{path}",
+                                 headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})
+    return json.loads(urllib.request.urlopen(req, timeout=20).read())
 
 
-def cadence_section(now=None, wf_dir=None, long_files=None, last_run=gh_last_run):
+def last_real_run(runs):
+    """'<conclusion> <date>' of the newest main-branch run that is not a push smoke run, or 'no runs'."""
+    real = [r for r in runs if r.get("event") != "push" and r.get("head_branch", "main") == "main"]
+    if not real: return "no runs"
+    r = max(real, key=lambda r: str(r.get("created_at", "")))
+    return f"{r.get('conclusion') or r.get('status') or '?'} {str(r.get('created_at', ''))[:10]}"
+
+
+def gh_last_run(wf):
+    """Newest real (non-push, main) run of a workflow, or '-' (no token / error)."""
+    if not (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")): return "-"
+    try: return last_real_run(gh_api(f"actions/workflows/{wf}/runs?branch=main&per_page=20").get("workflow_runs", []))
+    except Exception as e: return f"- ({type(e).__name__})"
+
+
+def gh_wf_created(wf):
+    """When the workflow file was first registered on GitHub (created_at), or None (no token / error)."""
+    try: return pub_dt({"published": gh_api(f"actions/workflows/{wf}").get("created_at")})
+    except Exception: return None
+
+
+def cadence_section(now=None, wf_dir=None, long_files=None, last_run=gh_last_run, created=gh_wf_created):
+    """Scheduled vs uploaded per long-form workflow. A workflow younger than 7 days only counts crons since created_at
+    (fail soft: no clamp when the API is unavailable); future-dated records never count."""
     now = now or dt.datetime.now(dt.timezone.utc)
     wf_dir = Path(wf_dir or WF_DIR)
     long_files = long_files or {c: vids_path(c + "_long") for c in LIVE}
     start = now - dt.timedelta(days=7)
-    recent = {c: [v for v in load_json(p, []) if (pub_dt(v) or start) > start] for c, p in long_files.items()}
-    L = ["## Long-form cadence (last 7 days)", "", "| Workflow | Channel | Scheduled 7 d | Uploads 7 d | Last run |", "|---|---|---:|---:|---|"]
+    alls = {c: load_json(p, []) for c, p in long_files.items()}
+    recent = {c: [v for v in vs if (t := pub_dt(v)) and start < t <= now] for c, vs in alls.items()}
+    L = ["## Long-form cadence (last 7 days)", "", "| Workflow | Channel | Scheduled 7 d | Uploads 7 d | Last run | Last upload |",
+         "|---|---|---:|---:|---|---|"]
     sched, attributed = {}, {c: 0 for c in recent}
     for wf, ch in LONG_WF.items():
-        n_s = sum(cron_fires(c, start, now) for c in workflow_crons(wf_dir / wf))
+        try: born = created(wf)
+        except Exception: born = None
+        ws = max(start, born) if born else start
+        n_s = sum(cron_fires(c, ws, now) for c in workflow_crons(wf_dir / wf))
         n_u = sum(1 for v in recent.get(ch, []) if long_wf(v, ch) == wf)
         attributed[ch] = attributed.get(ch, 0) + n_u
         sched[ch] = sched.get(ch, 0) + n_s
-        L.append(f"| {wf} | {ch} | {n_s} | {n_u} | {last_run(wf)} |")
+        last_up = max((t for v in alls.get(ch, []) if long_wf(v, ch) == wf and (t := pub_dt(v)) and t <= now), default=None)
+        L.append(f"| {wf} | {ch} | {n_s} | {n_u} | {last_run(wf)} | {f'{last_up:%Y-%m-%d}' if last_up else '-'} |")
     for ch, vs in recent.items():
         if len(vs) > attributed.get(ch, 0):
-            L.append(f"| (unattributed) | {ch} | - | {len(vs) - attributed[ch]} | - |")
+            L.append(f"| (unattributed) | {ch} | - | {len(vs) - attributed[ch]} | - | - |")
     L.append("")
     for ch in LIVE:
         up = len(recent.get(ch, []))
@@ -422,15 +446,28 @@ def duds_section(chans, now=None):
     return L
 
 
+def upload_problems_section(items):
+    """items: [(ch, id, title, stats or None)] for every long-form upload and every dud. Lists the ones YouTube has not
+    processed (uploadStatus + rejectionReason/failureReason) or did not return at all."""
+    L = ["## Upload problems", ""]
+    bad = []
+    for ch, i, title, st in items:
+        if st is None: bad.append(f"| {ch} | [{i}](https://youtube.com/watch?v={i}) | not returned (deleted or private) | - | {str(title or '').replace('|', '/')[:60]} |")
+        elif st.get("upload") and st["upload"] != "processed":
+            bad.append(f"| {ch} | [{i}](https://youtube.com/watch?v={i}) | {st['upload']} | {st.get('reason') or '-'} | {str(st.get('title') or title or '').replace('|', '/')[:60]} |")
+    if not bad: return L + [f"- All {len(items)} long-form uploads and duds are processed.", ""]
+    return L + ["| Channel | Id | uploadStatus | Reason | Title |", "|---|---|---|---|---|"] + bad + [""]
+
+
 def main():
     key = os.environ.get("YT_API_KEY")
     hist = json.loads(HIST.read_text()) if HIST.exists() else {}
     today = dt.date.today().isoformat()
     now = dt.datetime.now(dt.timezone.utc)
-    out = [f"# Channel report {today}", "",
+    out = [f"# Channel report {today}", "", f"Generated {now:%Y-%m-%d %H:%M} UTC", "",
            "Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.", ""]
     summary = ["| Channel | Videos | Total views | Views 7 d |", "|---|---:|---:|---:|"]
-    sections, snap, ypp_data, watch_by, stats_by, vids_by, titles_by = {}, {}, {}, {}, {}, {}, {}
+    sections, snap, ypp_data, watch_by, stats_by, vids_by, titles_by, full_by = {}, {}, {}, {}, {}, {}, {}, {}
     for ch in CHANNELS:
         vids = json.loads(vids_path(ch).read_text()) if vids_path(ch).exists() else []
         vids_by[ch] = vids
@@ -445,6 +482,7 @@ def main():
         stats = fetch([v["id"] for v in vids], token, key)
         if stats is None: print(f"[{ch}] stats unavailable - skipped"); continue
         via = stats.pop("_via", "?")
+        full_by[ch] = stats
         snap[ch] = {i: s["views"] for i, s in stats.items()}
         stats_by[ch] = snap[ch]
         titles_by[ch] = {i: x.get("title") for i, x in stats.items()}
@@ -480,6 +518,13 @@ def main():
         tv = lambda ch: [{**v, "title": v.get("title") or titles_by.get(ch, {}).get(v.get("id")) or ""} for v in vids_by.get(ch, [])]
         extra += duds_section({ch: (tv(ch), latest_views(hist, ch, stats_by.get(ch))) for ch in LIVE})
     except Exception as e: print("duds section skipped:", type(e).__name__, str(e)[:120])
+    try:  # long-form uploads + duds that YouTube rejected / never processed (only channels whose stats came back)
+        items = [(ch, v["id"], v.get("title"), full_by[ch].get(v["id"])) for ch in CHANNELS if ch.endswith("_long") and ch in full_by
+                 for v in vids_by.get(ch, []) if v.get("id")]
+        items += [(ch, d["id"], d.get("title"), full_by[ch].get(d["id"])) for ch in LIVE if ch in full_by
+                  for d in find_duds(vids_by.get(ch, []), stats_by.get(ch, {}), now)]
+        extra += upload_problems_section(items)
+    except Exception as e: print("upload problems skipped:", type(e).__name__, str(e)[:120])
     head = ["**YPP:** " + " · ".join(h for h in heads if not h.startswith("OFF TRACK"))] if heads else ["**YPP:** pace: waiting for data"]
     head += [f"**{h}**" for h in heads if h.startswith("OFF TRACK")] + [f"**{x}**" for x in low]
     out += [f"- {h}" for h in head] + [""]

@@ -76,16 +76,66 @@ def test_cadence_counts(tmp_path):
                              vid("Q3", 9, arms={"format": "longform_native"})]))
     f.write_text(json.dumps([vid("F1", 1, arms={"format": "longform_explained"}), vid("F2", 2, arms={"format": "longform_facts"}),
                              vid("F3", 4)]))
-    out = "\n".join(report.cadence_section(NOW, wf, {"quiz": q, "facts": f}, last_run=lambda w: "-"))
-    assert "| longform-quiz.yml | quiz | 2 | 1 | - |" in out
-    assert "| longform.yml | quiz | 1 | 1 | - |" in out
-    assert "| longform-facts.yml | facts | 2 | 1 | - |" in out
-    assert "| longform-explained.yml | facts | 2 | 1 | - |" in out
-    assert "| longform-sleep.yml | facts | 0 | 0 | - |" in out
-    assert "| (unattributed) | facts | - | 1 | - |" in out
+    out = "\n".join(report.cadence_section(NOW, wf, {"quiz": q, "facts": f}, last_run=lambda w: "-", created=lambda w: None))
+    assert "| longform-quiz.yml | quiz | 2 | 1 | - | 2026-12-17 |" in out
+    assert "| longform.yml | quiz | 1 | 1 | - | 2026-12-16 |" in out
+    assert "| longform-facts.yml | facts | 2 | 1 | - | 2026-12-17 |" in out
+    assert "| longform-explained.yml | facts | 2 | 1 | - | 2026-12-18 |" in out
+    assert "| longform-sleep.yml | facts | 0 | 0 | - | - |" in out
+    assert "| (unattributed) | facts | - | 1 | - | - |" in out
     assert "Plan quiz: 3/week · scheduled 3 · uploaded 2 SHORT" in out
     assert "Plan facts: 4/week · scheduled 4 · uploaded 3 SHORT" in out
     assert report.cron_fires("0 14 * * 6", NOW - dt.timedelta(days=7), NOW) == 1
+
+
+def test_cadence_clamps_to_workflow_created_and_ignores_future(tmp_path):
+    wf = tmp_path / "wf"; wf.mkdir()
+    (wf / "longform-facts.yml").write_text("on:\n  schedule: [{cron: '47 13 * * 3,6'}]\n")  # Sat 12-12 + Wed 12-16 in the window
+    (wf / "longform-sleep.yml").write_text('on:\n  schedule: [{cron: "23 15 * * 5"}]\n')  # Fri 12-18
+    f = tmp_path / "f.json"
+    f.write_text(json.dumps([vid("F1", 2, arms={"format": "longform_facts"}), vid("FUT", -1, arms={"format": "longform_facts"}),
+                             vid("S0", 20, arms={"format": "longform_sleep"})]))
+    born = {"longform-facts.yml": NOW - dt.timedelta(days=4), "longform-sleep.yml": NOW - dt.timedelta(days=40)}
+    out = "\n".join(report.cadence_section(NOW, wf, {"quiz": tmp_path / "none.json", "facts": f},
+                                           last_run=lambda w: "-", created=lambda w: born.get(w)))
+    assert "| longform-facts.yml | facts | 1 | 1 | - | 2026-12-17 |" in out  # only Wed 12-16 is after created_at; FUT not counted
+    assert "| longform-sleep.yml | facts | 1 | 0 | - | 2026-11-29 |" in out
+    def boom(w): raise OSError("api down")
+    out = "\n".join(report.cadence_section(NOW, wf, {"facts": f}, last_run=lambda w: "-", created=boom))
+    assert "| longform-facts.yml | facts | 2 | 1 |" in out  # fail soft: no clamp
+
+
+def test_last_real_run_skips_push_and_branches():
+    runs = [{"event": "push", "conclusion": "success", "created_at": "2026-12-20T09:00:00Z", "head_branch": "main"},
+            {"event": "schedule", "conclusion": "failure", "created_at": "2026-12-19T13:00:00Z", "head_branch": "main"},
+            {"event": "workflow_dispatch", "conclusion": "success", "created_at": "2026-12-19T18:00:00Z", "head_branch": "main"},
+            {"event": "workflow_dispatch", "conclusion": "success", "created_at": "2026-12-20T10:00:00Z", "head_branch": "ws/x"}]
+    assert report.last_real_run(runs) == "success 2026-12-19"
+    assert report.last_real_run(runs[:1]) == "no runs"
+
+
+def test_upload_problems_section():
+    items = [("quiz_long", "A", "ok", {"upload": "processed", "title": "ok"}),
+             ("facts_long", "B", "x", {"upload": "rejected", "reason": "duplicate", "title": "Dup"}),
+             ("quiz", "C", "gone", None), ("facts", "D", "?", {"upload": None})]
+    out = "\n".join(report.upload_problems_section(items))
+    assert "## Upload problems" in out and "| facts_long | [B](https://youtube.com/watch?v=B) | rejected | duplicate | Dup |" in out
+    assert "| quiz | [C](https://youtube.com/watch?v=C) | not returned (deleted or private) |" in out
+    assert "[A]" not in out and "[D]" not in out
+    assert "All 1 long-form uploads and duds are processed" in "\n".join(report.upload_problems_section(items[:1]))
+
+
+def test_fetch_requests_status_and_keeps_reason(monkeypatch):
+    seen = {}
+    class R:
+        def json(self):
+            return {"items": [{"id": "A", "snippet": {"title": "T"}, "statistics": {"viewCount": "5"},
+                               "status": {"uploadStatus": "rejected", "rejectionReason": "copyright"}}]}
+    def get(url, params=None, headers=None, timeout=None): seen.update(params); return R()
+    monkeypatch.setattr(report.requests, "get", get)
+    out = report.fetch(["A"], None, "k")
+    assert seen["part"] == "statistics,snippet,status,contentDetails"
+    assert out["A"]["upload"] == "rejected" and out["A"]["reason"] == "copyright" and out["A"]["views"] == 5
 
 
 def test_runway(tmp_path):

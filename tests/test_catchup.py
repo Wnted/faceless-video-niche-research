@@ -12,7 +12,8 @@ SAT_14 = dt.datetime(2026, 12, 19, 14, 0, tzinfo=dt.timezone.utc)  # longform-qu
 @pytest.fixture
 def env(tmp_path, monkeypatch):
     wf = tmp_path / ".github" / "workflows"; wf.mkdir(parents=True); (tmp_path / "state").mkdir()
-    for f in ("longform-quiz.yml", "longform-facts.yml", "longform-explained.yml", "produce.yml", "produce-facts.yml"):
+    for f in ("longform-quiz.yml", "longform-facts.yml", "longform-explained.yml", "longform-sleep.yml", "produce.yml",
+              "produce-facts.yml", "report.yml", "learn.yml"):
         shutil.copy(REPO / ".github" / "workflows" / f, wf / f)
     monkeypatch.setattr(catchup, "ROOT", tmp_path)
     st = {"runs": [], "since": [], "calls": []}
@@ -122,3 +123,74 @@ def test_shorts_behaviour_unchanged(env, monkeypatch, capsys):
     catchup.main()
     assert env["dispatches"]() == [("actions/workflows/produce.yml/dispatches", {"ref": "main"})]
     assert "BEHIND" in capsys.readouterr().out
+
+
+FRI_SLEEP = dt.datetime(2026, 12, 18, 15, 23, tzinfo=dt.timezone.utc)  # longform-sleep cron (Fri 15:23)
+
+
+def test_kind_matching_is_exact():
+    rec = lambda f: {"arms": {"format": f}}
+    assert catchup._counts(rec("longform_facts"), "compilation") and not catchup._counts(rec("longform_facts"), "sleep")
+    assert catchup._counts(rec("longform_sleep"), "sleep") and not catchup._counts(rec("longform_sleep"), "compilation")
+    assert not catchup._counts(rec("longform_sleep"), "explained")
+    assert catchup._counts(rec("longform_scene"), "explained") and not catchup._counts(rec("longform_scene"), "compilation")
+    assert catchup._counts({"meta": {"format": "longform_sleep"}}, "sleep") and catchup._counts({}, "sleep")
+
+
+def test_sleep_upload_does_not_satisfy_compilation(env, monkeypatch):
+    at(monkeypatch, dt.datetime(2026, 12, 19, 20, 47, tzinfo=dt.timezone.utc), ["longform-facts.yml"])  # Sat 13:47 + 7 h
+    videos(env, "videos_facts_long.json", [{"id": "s", "published": "2026-12-19T15:00:00+00:00", "arms": {"format": "longform_sleep"}}])
+    catchup.longform()
+    assert [p for p, _ in env["dispatches"]()] == ["actions/workflows/longform-facts.yml/dispatches"]
+
+
+def test_sleep_workflow_checked(env, monkeypatch):
+    at(monkeypatch, FRI_SLEEP + dt.timedelta(hours=5), ["longform-sleep.yml"])
+    videos(env, "videos_facts_long.json", [{"id": "c", "published": "2026-12-18T17:00:00+00:00", "arms": {"format": "longform_facts"}}])
+    catchup.longform()  # a compilation after the sleep slot is not a sleep upload
+    assert env["dispatches"]() == [("actions/workflows/longform-sleep.yml/dispatches", {"ref": "main", "inputs": {"upload": "true"}})]
+    env["calls"].clear()
+    videos(env, "videos_facts_long.json", [{"id": "s", "published": "2026-12-18T17:00:00+00:00", "arms": {"format": "longform_sleep"}}])
+    catchup.longform()
+    assert env["dispatches"]() == []
+
+
+def run(created, event="schedule", branch="main", status="completed"):
+    return {"id": 9, "event": event, "head_branch": branch, "status": status, "conclusion": "success", "created_at": created}
+
+
+def test_daily_due_decision(monkeypatch):
+    since = dt.datetime(2026, 12, 20, 6, 0, tzinfo=dt.timezone.utc)
+    monkeypatch.setattr(catchup, "NOW", dt.datetime(2026, 12, 20, 9, 29, tzinfo=dt.timezone.utc))
+    assert catchup.daily_due([], since) == ""
+    assert catchup.daily_due([run("2026-12-19T06:12:00Z")], since) == ""  # yesterday's run only
+    assert catchup.daily_due([run("2026-12-20T06:40:00Z")], since).startswith("ran 2026-12-20T06:40")
+    assert catchup.daily_due([run("2026-12-20T07:00:00Z", event="push")], since) == ""
+    assert catchup.daily_due([run("2026-12-20T07:00:00Z", branch="ws/x")], since) == ""
+    assert catchup.daily_due([run("2026-12-19T06:12:00Z", status="queued")], since) == "a run is going"
+    monkeypatch.setattr(catchup, "NOW", dt.datetime(2026, 12, 20, 7, 59, tzinfo=dt.timezone.utc))
+    assert catchup.daily_due([], since).startswith("before 08:00")
+
+
+def test_daily_dispatches_report_and_learn_once(env, monkeypatch, capsys):
+    at(monkeypatch, dt.datetime(2026, 12, 20, 9, 29, tzinfo=dt.timezone.utc))
+    assert catchup.daily_since("report.yml").strftime("%H:%M") == "06:00" and catchup.daily_since("learn.yml").strftime("%H:%M") == "05:17"
+    env["runs"] = [run("2026-12-19T06:05:00Z")]
+    catchup.daily()
+    assert env["dispatches"]() == [("actions/workflows/report.yml/dispatches", {"ref": "main"}),
+                                   ("actions/workflows/learn.yml/dispatches", {"ref": "main"})]
+    env["calls"].clear()
+    env["runs"] = [run("2026-12-20T05:20:00Z")]  # learn ran on time (05:17 cron), report did not (06:00)
+    catchup.daily()
+    assert env["dispatches"]() == [("actions/workflows/report.yml/dispatches", {"ref": "main"})]
+    env["calls"].clear()
+    (env["root"] / ".github" / "workflows" / "learn.yml").unlink()
+    env["runs"] = [run("2026-12-20T09:30:00Z", event="workflow_dispatch")]  # our own dispatch: never twice
+    catchup.daily()
+    assert env["dispatches"]() == [] and "no such workflow" in capsys.readouterr().out
+
+
+def test_daily_before_8_does_nothing(env, monkeypatch):
+    at(monkeypatch, dt.datetime(2026, 12, 20, 7, 29, tzinfo=dt.timezone.utc))
+    catchup.daily()
+    assert env["calls"] == []
