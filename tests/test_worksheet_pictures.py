@@ -9,7 +9,7 @@ import check_quiz as C
 import quiz_formats as QF
 
 NAMES = json.loads((Path(WS.ROOT) / "assets" / "flags" / "names.json").read_text())
-PICTURE_PACKS = ("flags_by_sight", "real_or_fake_flags", "emoji_movies")
+PICTURE_PACKS = ("flags_by_sight", "real_or_fake_flags", "emoji_movies", "emoji_cartoons_songs")
 
 
 def _qs(pid, seed=1):
@@ -19,7 +19,7 @@ def _qs(pid, seed=1):
 
 @pytest.mark.parametrize("pid", PICTURE_PACKS)
 def test_picture_pages_render(pid):
-    if pid == "emoji_movies" and QF.emoji_font() is None: pytest.skip("no colour emoji font")
+    if pid.startswith("emoji_") and QF.emoji_font() is None: pytest.skip("no colour emoji font")
     title, qs = _qs(pid)
     assert len(qs) == WS.N_Q and all(q.get("img") for q in qs)
     for loop in ("off", "real_test"):

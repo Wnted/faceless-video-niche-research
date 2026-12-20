@@ -3514,6 +3514,268 @@
      }
     }
    ]
+  },
+  {
+   "id": "emoji_cartoons_songs",
+   "name": "Emoji Cartoons, Shows & Songs",
+   "titles": [
+    "Guess the Cartoon, Show or Song From Emojis",
+    "Only 1% Get All 10 Emoji Riddles",
+    "Can You Decode These 10 Emoji Puzzles?"
+   ],
+   "questions": [
+    {
+     "q": "Which cartoon?",
+     "a": "Ice Age",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🦣🐿️🌰"
+     }
+    },
+    {
+     "q": "Which TV show?",
+     "a": "SpongeBob",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🧽🍍🌊"
+     }
+    },
+    {
+     "q": "Which song?",
+     "a": "Baby Shark",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "👶🦈🎵"
+     }
+    },
+    {
+     "q": "Which cartoon?",
+     "a": "Dumbo",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐘👂🎪"
+     }
+    },
+    {
+     "q": "Which TV show?",
+     "a": "Peppa Pig",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐷☔👢"
+     }
+    },
+    {
+     "q": "Which song?",
+     "a": "Ice Ice Baby",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🧊🧊👶"
+     }
+    },
+    {
+     "q": "Which cartoon?",
+     "a": "Madagascar",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🦁🦓🦒🦛"
+     }
+    },
+    {
+     "q": "Which cartoon?",
+     "a": "Pinocchio",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🤥🐳"
+     }
+    },
+    {
+     "q": "Which song?",
+     "a": "Jingle Bells",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🔔🔔🛷"
+     }
+    },
+    {
+     "q": "Which TV show?",
+     "a": "Squid Game",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🦑🔴🟢"
+     }
+    },
+    {
+     "q": "Which cartoon?",
+     "a": "Little Mermaid",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧜🐚🦀"
+     },
+     "wrong": "Moana"
+    },
+    {
+     "q": "Which cartoon?",
+     "a": "Monsters, Inc.",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "👁️🚪👧"
+     },
+     "wrong": "Toy Story"
+    },
+    {
+     "q": "Which cartoon?",
+     "a": "Tangled",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🏰💇🍳"
+     },
+     "wrong": "Frozen"
+    },
+    {
+     "q": "Which cartoon?",
+     "a": "Peter Pan",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧚⏰🐊"
+     },
+     "wrong": "Tarzan"
+    },
+    {
+     "q": "Which cartoon?",
+     "a": "Chicken Run",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐔🏃🥧"
+     },
+     "wrong": "Barnyard"
+    },
+    {
+     "q": "Which cartoon?",
+     "a": "The Incredibles",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🦸👪💪"
+     },
+     "wrong": "Big Hero 6"
+    },
+    {
+     "q": "Which TV show?",
+     "a": "The Simpsons",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🍩💛☢️"
+     },
+     "wrong": "Family Guy"
+    },
+    {
+     "q": "Which TV show?",
+     "a": "Friends",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "☕🛋️👫"
+     },
+     "wrong": "Seinfeld"
+    },
+    {
+     "q": "Which song?",
+     "a": "Purple Rain",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💜🌧️"
+     },
+     "wrong": "Purple Haze"
+    },
+    {
+     "q": "Which song?",
+     "a": "Rocket Man",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🚀👨"
+     },
+     "wrong": "Space Oddity"
+    },
+    {
+     "q": "Which song?",
+     "a": "Hotel California",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🏨🌴"
+     },
+     "wrong": "Heartbreak Hotel"
+    },
+    {
+     "q": "Which cartoon?",
+     "a": "Encanto",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏠🕯️🦋"
+     }
+    },
+    {
+     "q": "Which cartoon?",
+     "a": "Bee Movie",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐝🍯⚖️"
+     }
+    },
+    {
+     "q": "Which cartoon?",
+     "a": "Wreck-It Ralph",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🎮👊🍭"
+     }
+    },
+    {
+     "q": "Which TV show?",
+     "a": "Stranger Things",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🧇🚲👾"
+     }
+    },
+    {
+     "q": "Which TV show?",
+     "a": "Breaking Bad",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🧪💰🚐"
+     }
+    },
+    {
+     "q": "Which TV show?",
+     "a": "Game of Thrones",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👑⚔️🐉❄️"
+     }
+    },
+    {
+     "q": "Which song?",
+     "a": "Thriller",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🧟🌙💃"
+     }
+    },
+    {
+     "q": "Which song?",
+     "a": "Eye of the Tiger",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👁️🐯🥊"
+     }
+    },
+    {
+     "q": "Which song?",
+     "a": "Blue Suede Shoes",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "💙👞🎸"
+     }
+    }
+   ]
   }
  ]
 }
