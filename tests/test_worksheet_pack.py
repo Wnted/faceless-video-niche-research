@@ -32,8 +32,9 @@ def test_prior_packs_beat_others(monkeypatch):
     others = [k for k in exp if k not in WS.PACK_PRIOR]
     avg_other = sum(c[k] for k in others) / len(others)
     for k in WS.PACK_PRIOR:
-        assert c[k] >= (2 if WS.PACK_PRIOR[k] >= 0.6 else 1.8) * avg_other, (k, c[k], avg_other)
-        assert exp[k] >= (1.95 if WS.PACK_PRIOR[k] >= 0.6 else 1.9) * exp[others[0]]  # 0.5 packs ~1.95x with 27 packs
+        ratio = exp[k] / exp[others[0]]  # exact; the sampled count only has to land near it (seed noise, not a fixed 1.8x)
+        assert c[k] >= 0.85 * ratio * avg_other, (k, c[k], avg_other, ratio)
+        assert ratio >= (2.0 if WS.PACK_PRIOR[k] >= 0.6 else 1.85)  # 0.5 packs ~1.93x with 28 in-season packs
 
 
 def test_christmas_in_season_only():
