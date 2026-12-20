@@ -180,7 +180,8 @@ def chapterize(sc, i, last, L=LANG["facts"]):
 def facts_title(picked, hook, ep, secs, rng):
     """(lt_title arm, title) for EN facts: lead with a chapter's question title when one exists (docs/winners.md)."""
     qs = [str(s.get("title", "")).strip() for s in picked]
-    qs = [q for q in qs if q.endswith("?") and titles.avoid_free(q) and len(q) <= 60]
+    lead = lambda q: titles.FACTS["lead"].format(q=q, more=len(picked) - 1, ep=ep)
+    qs = [q for q in qs if q.endswith("?") and titles.avoid_free(q) and len(lead(q)) <= 100]  # never cut "| #ep" off
     tpl = dict(titles.FACTS) if qs else {k: v for k, v in titles.FACTS.items() if "{q}" not in v}
     return titles.pick(tpl, rng, "facts_long", q=qs[0] if qs else "", more=len(picked) - 1, k=len(picked),
                        hook=hook, ep=ep, mins=int(secs // 60))

@@ -48,3 +48,19 @@ def test_facts_titles_avoid_phrases(seed, monkeypatch):
     if arm == "lead": assert title.startswith("Why Are Manhole Covers Round? + ") and f"+ {len(picked) - 1} More" in title
     psych = lfacts.LANG["facts_psych"]
     assert titles.avoid_free(psych["title"].format(hook=rng.choice(psych["hooks"]), ep=2))
+
+
+def test_quiz_titles_read_with_rounded_counts():
+    for key, tpl in titles.QUIZ.items():
+        t = tpl.format(n=titles.clean_count(96), hook="Test Your Brain", ep=7)
+        assert "90+" in t and "All 90+" not in t and "100" not in t and len(t) <= 100, (key, t)
+
+
+def test_facts_lead_never_truncates_episode(monkeypatch):
+    lfacts = pytest.importorskip("longform_facts")
+    monkeypatch.setattr(titles.learn, "choose", lambda opts, rng, channel=None: {"lt_title": "lead"} if "lead" in opts["lt_title"] else {"lt_title": opts["lt_title"][0]})
+    long_q = "Why Did James Watt Add a Second Chamber to the Steam Engine Anyway?"  # 66 chars
+    for q, want in ((long_q, "topic"), ("Why Are Manhole Covers Round?", "lead")):  # 66 + 44 > 100: no lead
+        picked = [{"title": q}] + [{"title": f"Chapter {i}"} for i in range(11)]
+        arm, title = lfacts.facts_title(picked, "Everyday Mysteries Finally Explained", 123, 640, rng=random.Random(1))
+        assert arm == want and title.endswith("| #123") and len(title) <= 100, title

@@ -3,7 +3,7 @@ minutes) learns which title template earns the most. English quiz + facts only; 
 import learn
 
 QUIZ = {"num": "{n} Trivia Questions - {hook} | General Knowledge Quiz #{ep}",  # the old title = default
-        "challenge": "Can You Get All {n} Right? General Knowledge Quiz #{ep}",
+        "challenge": "{n} Questions: Can You Get Them All Right? General Knowledge Quiz #{ep}",  # {n} may be "90+"
         "test": "How Smart Are You? {n} Question General Knowledge Test #{ep}"}
 # Facts (2026-12-20, docs/winners.md): curiosity question about one concrete thing / topic titles, no "sound fake" or
 # "you didn't know" hooks, no fact count (the old {n} was just script lines). {k} = chapters = questions answered.
