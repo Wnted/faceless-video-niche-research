@@ -5,8 +5,9 @@ Run inside Blender:
 Writes a 1080x1920 30 fps H.264 clip (no audio). Everything is procedural (no downloads, no third-party assets).
 
 Speed (4 CPUs, no GPU): Eevee on Mesa llvmpipe (needs libEGL: apt libegl1 libegl-mesa0), rendered at --scale of
-1080x1920 and --fps frames per second, then ffmpeg upscales (lanczos) and frame-blends to 30 fps. Measured on 4 CPUs:
-30-55 s wall per 5 s clip (scale 0.5, 12 fps, 4 TAA samples). --engine cycles works but is far too slow without a
+1080x1920 and --fps frames per second, then ffmpeg upscales (lanczos) and frame-blends to 30 fps. Measured on 4 CPUs,
+5 s clip: Blender 4.0 (Ubuntu 24.04, legacy Eevee, 12 fps, 4 TAA samples) 29-52 s; Blender 5.0 (Ubuntu 26.04 = GitHub
+ubuntu-latest, EEVEE Next, scene shadows off, 8 fps, 2 samples) ~53 s for the heaviest scene (Earth). --engine cycles works but is far too slow without a
 denoiser (~25 s per frame), so it's for manual use only. The wrapper src/blender3d.py picks the defaults.
 """
 import math, os, random, shutil, subprocess, sys, tempfile, time
@@ -25,7 +26,8 @@ def parse(argv):
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--scale", type=float, default=0.5, help="render size as a share of 1080x1920")
-    ap.add_argument("--fps", type=int, default=12, help="rendered frames per second (ffmpeg blends up to 30)")
+    ap.add_argument("--fps", type=int, default=0, help="rendered frames per second (ffmpeg blends up to 30); 0 = 12 on Eevee "
+                                                         "legacy (Blender 4.0/4.1), 8 on EEVEE Next (4.2+/5.x, ~2x slower per frame)")
     ap.add_argument("--engine", choices=["eevee", "cycles"], default="eevee")
     ap.add_argument("--samples", type=int, default=0, help="0 = engine default")
     ap.add_argument("--frame", type=float, default=None, help="render only this point (0-1) of the clip to --out as PNG")
@@ -98,10 +100,8 @@ def mat(name, blend=None, cull=False):
     import bpy
     m = bpy.data.materials.new(name)
     if blend:
-        m.blend_method = blend
-        if hasattr(m, "shadow_method"): m.shadow_method = "NONE"
-        m.show_transparent_back = True
-        m.use_backface_culling = cull
+        sset(m, blend_method=blend, surface_render_method="BLENDED", shadow_method="NONE", use_transparent_shadow=True,
+             show_transparent_back=True, use_transparency_overlap=True, use_backface_culling=cull)
     return m
 
 
@@ -127,6 +127,71 @@ def light_fac(nt, sun_dir):
 
 
 # ---------------------------------------------------------------- scene helpers
+def sset(obj, **kw):
+    """setattr that skips settings this Blender version doesn't have (4.0 legacy Eevee vs 4.2+/5.x EEVEE Next)."""
+    for k, v in kw.items():
+        try: setattr(obj, k, v)
+        except Exception: pass
+
+
+def legacy_eevee():
+    import bpy
+    return hasattr(bpy.types.SceneEEVEE, "bl_rna") and "use_bloom" in bpy.types.SceneEEVEE.bl_rna.properties
+
+
+def view(sc, transform, look):
+    for t, lk in ((transform, look), ("AgX", "AgX - Punchy"), ("AgX", "Punchy"), ("Filmic", "High Contrast"), ("Standard", "None")):
+        try:
+            sc.view_settings.view_transform = t
+            try: sc.view_settings.look = lk
+            except Exception: pass
+            return
+        except Exception:
+            continue
+
+
+def bloom(sc, intensity=0.12, threshold=0.9, radius=6.5):
+    """Glow around bright pixels: legacy Eevee bloom (Blender 4.0/4.1), else a compositor Glare node (4.2+ / 5.x)."""
+    import bpy
+    if legacy_eevee() and sc.render.engine == "BLENDER_EEVEE":
+        sset(sc.eevee, use_bloom=True, bloom_threshold=threshold, bloom_intensity=intensity, bloom_radius=radius, bloom_knee=0.6)
+        return
+    try:
+        if hasattr(sc, "compositing_node_group"):  # Blender 5: the compositor is a node group with a Group Output
+            ng = sc.compositing_node_group or bpy.data.node_groups.new("comp", "CompositorNodeTree")
+            sc.compositing_node_group = ng
+            for n in list(ng.nodes): ng.nodes.remove(n)
+            if not any(getattr(it, "in_out", "") == "OUTPUT" for it in ng.interface.items_tree):
+                ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+            out = ng.nodes.new("NodeGroupOutput")
+        else:
+            sc.use_nodes = True; ng = sc.node_tree
+            for n in list(ng.nodes): ng.nodes.remove(n)
+            out = ng.nodes.new("CompositorNodeComposite")
+        rl = ng.nodes.new("CompositorNodeRLayers"); gl = ng.nodes.new("CompositorNodeGlare")
+        sset(gl, glare_type="BLOOM"); sset(gl, quality="MEDIUM")
+        if getattr(gl, "glare_type", "BLOOM") != "BLOOM": sset(gl, glare_type="FOG_GLOW")
+        for name, v in (("Type", "Bloom"), ("Quality", "Medium")):  # Blender 5: menu sockets
+            if name in gl.inputs:
+                try: gl.inputs[name].default_value = v
+                except Exception: pass
+        sset(gl, threshold=threshold, size=8, mix=0.0)
+        for name, v in (("Threshold", threshold), ("Strength", min(1.0, intensity * 4)), ("Size", 0.75), ("Smoothness", 0.6), ("Saturation", 1.0)):
+            if name in gl.inputs:
+                try: gl.inputs[name].default_value = v
+                except Exception: pass
+        ng.links.new(rl.outputs[0], gl.inputs[0]); ng.links.new(gl.outputs[0], out.inputs[0])
+    except Exception as e:
+        print("BLENDER_SCENES bloom skipped:", e)
+
+
+def motion_blur(sc, shutter):
+    if legacy_eevee() and sc.render.engine == "BLENDER_EEVEE":
+        sset(sc.eevee, use_motion_blur=True, motion_blur_shutter=shutter, motion_blur_steps=1)
+    else:
+        sset(sc.render, use_motion_blur=True, motion_blur_shutter=shutter); sset(sc.eevee, motion_blur_steps=1)
+
+
 def reset(a):
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -135,18 +200,17 @@ def reset(a):
     sc.render.resolution_percentage = 100
     sc.render.fps = a.fps; sc.frame_start = 1; sc.frame_end = max(2, int(round(a.seconds * a.fps)) + 1)
     sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGB"
-    try:
-        sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Punchy"
-    except Exception:
-        sc.view_settings.view_transform = "Filmic"; sc.view_settings.look = "High Contrast"
+    view(sc, "AgX", "AgX - Punchy")
     if a.engine == "eevee":
-        sc.render.engine = "BLENDER_EEVEE"
+        engines = [it.identifier for it in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
+        sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
         e = sc.eevee
-        e.taa_render_samples = a.samples or 4
-        e.use_bloom = True; e.bloom_threshold = 0.9; e.bloom_intensity = 0.12; e.bloom_radius = 6.5; e.bloom_knee = 0.6
-        e.use_gtao = False; e.use_ssr = False; e.use_soft_shadows = False
-        e.shadow_cube_size = "512"; e.shadow_cascade_size = "1024"
-        e.volumetric_tile_size = "8"; e.volumetric_samples = 32; e.use_volumetric_shadows = False
+        e.taa_render_samples = a.samples or (4 if legacy_eevee() else 2)
+        sset(e, use_gtao=False, use_ssr=False, use_soft_shadows=False, shadow_cube_size="512", shadow_cascade_size="1024",
+             volumetric_tile_size="8", volumetric_samples=32, use_volumetric_shadows=False,
+             use_raytracing=False, use_fast_gi=False)
+        if not legacy_eevee():  # EEVEE Next on llvmpipe: the shadow pipeline doubles the frame time; planets light fine without
+            sset(e, use_shadows=False)
     else:
         sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
         sc.cycles.samples = a.samples or 24
@@ -156,12 +220,7 @@ def reset(a):
         if sc.cycles.use_denoising:
             try: sc.cycles.denoiser = "OPENIMAGEDENOISE"
             except Exception: sc.cycles.use_denoising = False
-        # bloom-ish glare for cycles via compositor
-        sc.use_nodes = True; ct = sc.node_tree
-        for n in list(ct.nodes): ct.nodes.remove(n)
-        rl = ct.nodes.new("CompositorNodeRLayers"); gl = ct.nodes.new("CompositorNodeGlare"); co = ct.nodes.new("CompositorNodeComposite")
-        gl.glare_type = "FOG_GLOW"; gl.quality = "MEDIUM"; gl.threshold = 0.9; gl.size = 8; gl.mix = -0.6
-        ct.links.new(rl.outputs[0], gl.inputs[0]); ct.links.new(gl.outputs[0], co.inputs[0])
+    bloom(sc)
     return sc
 
 
@@ -224,24 +283,29 @@ def camera(loc, target=(0, 0, 0), lens=50):
 
 
 def key(obj, path, frames_values, linear=False):
-    for f, v in frames_values:
-        setattr(obj, path, v)
-        obj.keyframe_insert(path, frame=f)
-    ad = obj.animation_data
-    if ad and ad.action:
-        for fc in ad.action.fcurves:
-            for kp in fc.keyframe_points:
-                kp.interpolation = "LINEAR" if linear else "BEZIER"
-                if not linear: kp.easing = "EASE_IN_OUT"
+    """Keyframes; linear or the default auto-clamped bezier (eases in and out). Interpolation is set through the
+    preference for new keys, which works with 4.0 actions and 5.x slotted actions alike."""
+    import bpy
+    ed = bpy.context.preferences.edit; old = ed.keyframe_new_interpolation_type
+    ed.keyframe_new_interpolation_type = "LINEAR" if linear else "BEZIER"
+    try:
+        for f, v in frames_values:
+            setattr(obj, path, v)
+            obj.keyframe_insert(path, frame=f)
+    finally:
+        ed.keyframe_new_interpolation_type = old
 
 
 def key_node(sock, frames_values, data):
     """Keyframe a node input default_value (linear)."""
-    for f, v in frames_values:
-        sock.default_value = v; sock.keyframe_insert("default_value", frame=f)
-    if data.animation_data and data.animation_data.action:
-        for fc in data.animation_data.action.fcurves:
-            for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
+    import bpy
+    ed = bpy.context.preferences.edit; old = ed.keyframe_new_interpolation_type
+    ed.keyframe_new_interpolation_type = "LINEAR"
+    try:
+        for f, v in frames_values:
+            sock.default_value = v; sock.keyframe_insert("default_value", frame=f)
+    finally:
+        ed.keyframe_new_interpolation_type = old
 
 
 # ---------------------------------------------------------------- planet materials
@@ -326,7 +390,7 @@ def atmosphere(r, color, sun_dir=SUN_DIR, strength=4.0, power=3.0):
     e = N(nt, "ShaderNodeEmission", Color=color, Strength=1.0); L(nt, s, e.inputs["Strength"])
     t = N(nt, "ShaderNodeBsdfTransparent")
     out_mat(nt, N(nt, "ShaderNodeAddShader", _0=t.outputs[0], _1=e.outputs[0]).outputs[0])
-    o.data.materials.append(m)
+    o.data.materials.append(m); sset(o, visible_shadow=False)
     return o
 
 
@@ -339,7 +403,7 @@ def clouds(r, seed):
     b = N(nt, "ShaderNodeBsdfDiffuse", Color=(0.95, 0.95, 0.97))
     t = N(nt, "ShaderNodeBsdfTransparent")
     mx = N(nt, "ShaderNodeMixShader", _1=t.outputs[0], _2=b.outputs[0]); L(nt, a, mx.inputs[0])
-    out_mat(nt, mx.outputs[0]); o.data.materials.append(m)
+    out_mat(nt, mx.outputs[0]); o.data.materials.append(m); sset(o, visible_shadow=False)
     return o
 
 
@@ -362,7 +426,7 @@ def rings(planet_r, seed):
     a = N(nt, "ShaderNodeSeparateColor", Color=alpha).outputs[0]
     mx = N(nt, "ShaderNodeMixShader", _1=t.outputs[0], _2=b.outputs[0]); L(nt, math_(nt, "MULTIPLY", a, 0.92), mx.inputs[0])
     out_mat(nt, mx.outputs[0]); o.data.materials.append(m)
-    m.shadow_method = "HASHED" if hasattr(m, "shadow_method") else None
+    sset(m, shadow_method="HASHED", use_transparent_shadow=True)
     return o
 
 
@@ -441,12 +505,9 @@ def scene_starfield_fly(a, rng):
     cam, tgt = camera((0, -4, 0), (0, 50, 0), lens=24)
     cam.constraints.clear(); cam.rotation_euler = (math.radians(90), 0, 0)
     key(cam, "location", [(1, (0, -4, 0)), (f1, (0, -4 + speed * 2.2, 0))], linear=True)
-    key(cam, "rotation_euler", [(1, (math.radians(90), math.radians(-6), 0)), (f1, (math.radians(90), math.radians(10), 0))], linear=True)
+    cam.rotation_euler = (math.radians(90), math.radians(rng.uniform(-8, 8)), 0)  # fixed roll: rolling blurred stars into crosses
     sc = bpy.context.scene
-    if a.engine == "eevee":
-        sc.eevee.use_motion_blur = True; sc.eevee.motion_blur_shutter = 1.2; sc.eevee.motion_blur_steps = 1
-    else:
-        sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 1.2
+    motion_blur(sc, 0.9)
 
 
 def scene_black_hole(a, rng):
@@ -454,7 +515,7 @@ def scene_black_hole(a, rng):
     world_stars(a.seed, density=1.1, nebula=0.12, tint=(0.4, 0.15, 0.05), tint2=(0.1, 0.05, 0.3))
     f1 = bpy.context.scene.frame_end
     sc = bpy.context.scene
-    if a.engine == "eevee": sc.eevee.bloom_intensity = 0.05; sc.eevee.bloom_radius = 5.0; sc.eevee.bloom_threshold = 1.2
+    bloom(sc, 0.05, 1.2, 5.0)
     hole = sphere("horizon", 1.0, seg=64)
     hm = mat("black"); hnt = nodes(hm); out_mat(hnt, N(hnt, "ShaderNodeEmission", Color=(0, 0, 0, 1), Strength=0).outputs[0]); hole.data.materials.append(hm)
 
@@ -500,8 +561,8 @@ def scene_sun_surface(a, rng):
     world_stars(a.seed, density=0.8)
     f1 = bpy.context.scene.frame_end
     sc = bpy.context.scene
-    if a.engine == "eevee": sc.eevee.bloom_intensity = 0.06; sc.eevee.bloom_threshold = 1.5
-    sc.view_settings.view_transform = "Filmic"; sc.view_settings.look = "Medium High Contrast"  # AgX turns the orange to salmon
+    bloom(sc, 0.06, 1.5)
+    view(sc, "Filmic", "Medium High Contrast")  # AgX turns the orange to salmon
     R = 4.0
     s = sphere("sun", R, seg=128)
     m = mat("sun"); nt = nodes(m)
@@ -716,7 +777,7 @@ def scene_nebula(a, rng):
         sm = mat(f"s{i}"); snt = nodes(sm); out_mat(snt, N(snt, "ShaderNodeEmission", Color=(0.85, 0.92, 1.0, 1), Strength=70.0).outputs[0])
         s.data.materials.append(sm)
     sc = bpy.context.scene
-    if a.engine == "eevee": sc.eevee.volumetric_start = 0.1; sc.eevee.volumetric_end = 40; sc.eevee.bloom_intensity = 0.15
+    sset(sc.eevee, volumetric_start=0.1, volumetric_end=40); bloom(sc, 0.15)
     cam, tgt = camera((0, -16, 0), (0, 0, 0), lens=32)
     key(cam, "location", [(1, (-0.8, -16, -0.6)), (f1, (0.8, -12.5, 0.6))])
     key(tgt, "location", [(1, (0, 0, 0)), (f1, (0.3, 0, 0.4))])
@@ -735,7 +796,8 @@ def encode(frames_dir, fps, seconds, out):
 
 def main(argv):
     import bpy
-    a = parse(argv)
+    a = parse(argv); a.out = os.path.abspath(a.out)
+    if not a.fps: a.fps = 12 if a.engine == "cycles" or legacy_eevee() else 8
     rng = random.Random(f"{a.scene}|{a.planet}|{a.seed}")
     t0 = time.time()
     reset(a)

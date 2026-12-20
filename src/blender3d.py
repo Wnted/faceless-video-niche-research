@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = Path(__file__).resolve().parent / "blender_scenes.py"
 CACHE = Path(os.environ.get("BLENDER3D_CACHE", ROOT / ".cache" / "blender3d"))
 TIMEOUT = 240  # s per clip; a hung render must never stall a video
-SCALE, FPS = 0.5, 12  # render 540x960 at 12 fps; ffmpeg upscales + blends to 1080x1920 30 fps (<= ~55 s per 5 s clip on 4 CPUs)
+SCALE, FPS = 0.5, 0  # render 540x960; fps 0 = the scene script picks 12 (Blender 4.0) or 8 (Blender 5, slower EEVEE Next)
 SLOW = {}  # per-scene (scale, fps) overrides if a scene gets slower than the budget
 _install_tried = False
 STATS = {"renders": 0, "cached": 0, "failed": 0, "seconds": 0.0}
@@ -103,7 +103,8 @@ def _ok(path, seconds):
 def _run(b, spec, seconds, out, seed, engine):
     scale, fps = SLOW.get(spec["scene"], (SCALE, FPS))
     cmd = [b, "-b", "--factory-startup", "-noaudio", "-P", str(SCRIPT), "--", "--scene", spec["scene"], "--seconds", f"{seconds:.2f}",
-           "--out", str(out), "--seed", str(int(seed)), "--scale", str(scale), "--fps", str(fps), "--engine", engine]
+           "--out", str(out), "--seed", str(int(seed)), "--scale", str(scale), "--engine", engine]
+    if fps: cmd += ["--fps", str(fps)]
     if spec.get("planet"): cmd += ["--planet", spec["planet"]]
     if spec.get("shot"): cmd += ["--shot", spec["shot"]]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT)
