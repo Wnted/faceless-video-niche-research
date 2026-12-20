@@ -167,6 +167,21 @@ def daily():
             print(tag, "-> check failed:", e)
 
 
+def recent(path, hours=2.0):
+    """produce.yml / produce-facts.yml, scheduled runs only: 'skip=true' if the newest record in this videos file was
+    published/uploaded under `hours` ago (catchup dispatched it, then the late cron fired too = double post). Fails open."""
+    try:
+        vids = json.loads(Path(path).read_text(encoding="utf-8"))
+        ts = [dt.datetime.fromisoformat(str(v.get("published") or v.get("uploaded")).replace("Z", "+00:00"))
+              for v in vids if isinstance(v, dict) and (v.get("published") or v.get("uploaded"))]
+        ts = [t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc) for t in ts]
+        age = (NOW - max(ts)).total_seconds() / 3600 if ts else 99
+    except Exception as e:
+        print("recent check failed:", e, file=sys.stderr); return "skip=false"
+    print(f"newest upload {age:.1f} h ago", file=sys.stderr)
+    return f"skip={'true' if age < hours else 'false'}"
+
+
 def pacer():
     """GitHub also drops the pacer's hourly cron (none fired 14:20-15:20 UTC on 2026-12-18): start it if no run for 70 min."""
     try:
@@ -183,6 +198,8 @@ def pacer():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["recent"]:  # python src/catchup.py recent state/videos.json >> $GITHUB_OUTPUT
+        print(recent(sys.argv[2])); sys.exit(0)
     for step in (main, longform, daily, pacer):  # fail soft: one broken check never blocks the others
         try: step()
         except Exception as e: print(f"[{step.__name__}] failed:", e)

@@ -194,3 +194,36 @@ def test_daily_before_8_does_nothing(env, monkeypatch):
     at(monkeypatch, dt.datetime(2026, 12, 20, 7, 29, tzinfo=dt.timezone.utc))
     catchup.daily()
     assert env["calls"] == []
+
+
+def test_recent_skips_late_cron_only_when_newest_upload_under_2h(tmp_path, monkeypatch):
+    monkeypatch.setattr(catchup, "NOW", SAT_14)
+    f = tmp_path / "v.json"
+    f.write_text(json.dumps([{"published": "2026-12-19T08:00:00+00:00"}, {"published": "2026-12-19T12:30:00+00:00"}]))
+    assert catchup.recent(f) == "skip=true"  # catchup posted 1.5 h ago, the late cron must not post again
+    f.write_text(json.dumps([{"published": "2026-12-19T11:30:00Z"}]))
+    assert catchup.recent(f) == "skip=false"
+    f.write_text(json.dumps([{"uploaded": "2026-12-19T13:00:00"}]))  # naive timestamp = UTC, 'uploaded' field also counts
+    assert catchup.recent(f) == "skip=true"
+    f.write_text("[]")
+    assert catchup.recent(f) == "skip=false"
+    assert catchup.recent(tmp_path / "missing.json") == "skip=false"  # fails open: never blocks a post
+
+
+def test_produce_workflows_gate_every_step_after_the_recent_check():
+    import yaml
+    for wf, job in (("produce.yml", "make"), ("produce-facts.yml", "make")):
+        steps = yaml.safe_load((REPO / ".github" / "workflows" / wf).read_text(encoding="utf-8"))["jobs"][job]["steps"]
+        i = next(k for k, s in enumerate(steps) if s.get("id") == "recent")
+        assert "schedule" in steps[i]["if"] and steps[i].get("continue-on-error")
+        for s in steps[i + 1:]:
+            assert "steps.recent.outputs.skip != 'true'" in s.get("if", ""), (wf, s.get("name") or s.get("run") or s.get("uses"))
+
+
+def test_recent_cli_prints_only_the_output_line(tmp_path):
+    # the workflow appends stdout to $GITHUB_OUTPUT: any extra stdout line breaks the step and silently disables the guard
+    import subprocess, sys
+    f = tmp_path / "v.json"
+    f.write_text(json.dumps([{"published": "2000-01-01T00:00:00+00:00"}]))
+    r = subprocess.run([sys.executable, str(REPO / "src" / "catchup.py"), "recent", str(f)], capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0 and r.stdout == "skip=false\n"

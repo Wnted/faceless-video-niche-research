@@ -12,3 +12,5 @@ Steps (no Jacob needed, all git):
 3. The push triggers smoke-test.yml. `gh run list -w smoke-test.yml -L 1`, `gh run watch <id> --exit-status`.
    If a quiz-formats cell is red, note the failing format + last log lines in the result line below (do not fix code).
 4. `git mv` this file to local-tasks/done/, add a result line, push.
+
+Result 2026-12-20 (cloud, branch fix/workflows): copied into .github/workflows/smoke-test.yml (diff vs main = only the planned changes, actionlint clean). Not pushed/run from this branch yet: smoke run still to watch after merge.

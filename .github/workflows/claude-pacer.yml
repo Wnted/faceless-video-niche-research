@@ -83,6 +83,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
+          allowed_bots: "github-actions"   # catchup.yml dispatches as github-actions[bot]; without this every catchup run fails "non-human actor"
+          show_full_output: ${{ vars.PACER_FULL_OUTPUT == 'true' }}   # public repo: full output can leak tool results into public logs, so opt-in via repo variable
           claude_args: >-
             --model claude-opus-5-5 --max-turns 400
             --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch"
@@ -92,6 +94,7 @@ jobs:
             Rules:
             MAXED-OUT RULE (Jacob 2026-12-18): only quiz and facts are live. Never start work for a new channel/language until a live channel is maxed out (docs/backlog.md top). Put all work into making quiz + facts earn more.
             1. Read docs/backlog.md. Pick the highest open `[ ]` item that is not "in progress" and needs no sign-in, payment or identity from Jacob. Skip Hindi (never launch Hindi). Do up to ${{ steps.pace.outputs.items }} items, one after another, each through steps 2-5 before starting the next. Prefer items that earn the most money soonest (long-form, retention, hits, new high-RPM channels). If the backlog has fewer open items, add valuable new ones first (research docs/research-studies-2026-12-18.md and docs/money-audit-2026-12-18.md).
+            If no open backlog item can be done without Jacob or without waiting for data, first add 2-3 new ungated money items to docs/backlog.md (watch hours, long-form, retention), then do the top one.
             CLAIMS (no double work with Jacob's laptop/PC chats): `python tools/claim.py next` lists open items nobody holds, with their slug. Before starting an item run `python tools/claim.py take <slug>`; exit 1 = another chat has it, pick the next one. Run `python tools/claim.py beat <slug>` after each step below; exit 2 = you lost it, drop that branch and stop the item. Right after finishing (merged, blocked or skipped) run `python tools/claim.py done <slug>`.
             2. Make branch pacer/<short-slug> from origin/main. Implement it. Never break uploads: new steps must fail soft.
             3. Check locally: python -m py_compile on changed .py files, python src/check_scripts.py, python -m pytest -q if tests exist.
