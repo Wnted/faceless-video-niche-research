@@ -3007,6 +3007,269 @@
    "balance": "fake"
   },
   {
+   "id": "flags_world",
+   "name": "World Flags",
+   "titles": [
+    "Only 1% Can Name These 10 Flags",
+    "Name These World Flags: Easy to Expert",
+    "Can You Get 10/10 On These Hard Flags?"
+   ],
+   "questions": [
+    {
+     "q": "Which country?",
+     "a": "New Zealand",
+     "difficulty": "easy",
+     "img": {
+      "flag": "nz"
+     },
+     "wrong": "Australia"
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Portugal",
+     "difficulty": "easy",
+     "img": {
+      "flag": "pt"
+     }
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Norway",
+     "difficulty": "easy",
+     "img": {
+      "flag": "no"
+     }
+    },
+    {
+     "q": "Which country is it?",
+     "a": "Denmark",
+     "difficulty": "easy",
+     "img": {
+      "flag": "dk"
+     }
+    },
+    {
+     "q": "Which country?",
+     "a": "Poland",
+     "difficulty": "easy",
+     "img": {
+      "flag": "pl"
+     }
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Russia",
+     "difficulty": "easy",
+     "img": {
+      "flag": "ru"
+     }
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Ukraine",
+     "difficulty": "easy",
+     "img": {
+      "flag": "ua"
+     }
+    },
+    {
+     "q": "Which country is it?",
+     "a": "South Africa",
+     "difficulty": "easy",
+     "img": {
+      "flag": "za"
+     }
+    },
+    {
+     "q": "Which country?",
+     "a": "Israel",
+     "difficulty": "easy",
+     "img": {
+      "flag": "il"
+     }
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Saudi Arabia",
+     "difficulty": "easy",
+     "img": {
+      "flag": "sa"
+     }
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Austria",
+     "difficulty": "medium",
+     "img": {
+      "flag": "at"
+     }
+    },
+    {
+     "q": "Which country is it?",
+     "a": "Finland",
+     "difficulty": "medium",
+     "img": {
+      "flag": "fi"
+     }
+    },
+    {
+     "q": "Which country?",
+     "a": "Belgium",
+     "difficulty": "medium",
+     "img": {
+      "flag": "be"
+     },
+     "wrong": "Germany"
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Croatia",
+     "difficulty": "medium",
+     "img": {
+      "flag": "hr"
+     }
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Cuba",
+     "difficulty": "medium",
+     "img": {
+      "flag": "cu"
+     }
+    },
+    {
+     "q": "Which country is it?",
+     "a": "Colombia",
+     "difficulty": "medium",
+     "img": {
+      "flag": "co"
+     },
+     "wrong": "Ecuador"
+    },
+    {
+     "q": "Which country?",
+     "a": "Chile",
+     "difficulty": "medium",
+     "img": {
+      "flag": "cl"
+     }
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Thailand",
+     "difficulty": "medium",
+     "img": {
+      "flag": "th"
+     }
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Philippines",
+     "difficulty": "medium",
+     "img": {
+      "flag": "ph"
+     }
+    },
+    {
+     "q": "Which country is it?",
+     "a": "Egypt",
+     "difficulty": "medium",
+     "img": {
+      "flag": "eg"
+     }
+    },
+    {
+     "q": "Which country?",
+     "a": "Iceland",
+     "difficulty": "hard",
+     "img": {
+      "flag": "is"
+     },
+     "wrong": "Norway"
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Romania",
+     "difficulty": "hard",
+     "img": {
+      "flag": "ro"
+     },
+     "wrong": "Chad"
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Monaco",
+     "difficulty": "hard",
+     "img": {
+      "flag": "mc"
+     },
+     "wrong": "Indonesia"
+    },
+    {
+     "q": "Which country is it?",
+     "a": "Slovakia",
+     "difficulty": "hard",
+     "img": {
+      "flag": "sk"
+     },
+     "wrong": "Slovenia"
+    },
+    {
+     "q": "Which country?",
+     "a": "Luxembourg",
+     "difficulty": "hard",
+     "img": {
+      "flag": "lu"
+     },
+     "wrong": "Netherlands"
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Qatar",
+     "difficulty": "hard",
+     "img": {
+      "flag": "qa"
+     },
+     "wrong": "Bahrain"
+    },
+    {
+     "q": "Name this flag.",
+     "a": "Venezuela",
+     "difficulty": "hard",
+     "img": {
+      "flag": "ve"
+     },
+     "wrong": "Ecuador"
+    },
+    {
+     "q": "Which country is it?",
+     "a": "Moldova",
+     "difficulty": "hard",
+     "img": {
+      "flag": "md"
+     },
+     "wrong": "Romania"
+    },
+    {
+     "q": "Which country?",
+     "a": "Mali",
+     "difficulty": "hard",
+     "img": {
+      "flag": "ml"
+     },
+     "wrong": "Guinea"
+    },
+    {
+     "q": "Whose flag is this?",
+     "a": "Ethiopia",
+     "difficulty": "hard",
+     "img": {
+      "flag": "et"
+     }
+    }
+   ]
+  },
+  {
    "id": "emoji_movies",
    "name": "Emoji Movies",
    "titles": [
