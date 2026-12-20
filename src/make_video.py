@@ -161,9 +161,10 @@ def main():
             pack = WS.choose_pack(rng, recent)
             arms = ab_arms({"category": pack["name"]}, False)
             arms["hook"] = rng.choice(pack["titles"])
-            # ws_loop arm (worksheet only, docs/quiz-design.md section 0): "real_test" = row 10 stamp + spoken open loop
+            # ws_loop arm (worksheet only, docs/quiz-design.md section 0): "real_test" = row 10 stamp + spoken open loop.
+            # Own rng: the shared one must not move, so ws_loop=off picks the same questions as before the arm existed.
             arms["ws_loop"] = forced.get("ws_loop") if forced.get("ws_loop") in WS.WS_LOOPS else \
-                learn.choose({"ws_loop": WS.WS_LOOPS}, rng)["ws_loop"]
+                learn.choose({"ws_loop": WS.WS_LOOPS}, random.Random(f"ws_loop:{seed}"))["ws_loop"]
             fp = quiz_guard(arms, fmt, pack["titles"], seed, recent)
             qs = WS.pick_questions(pack, rng)
             dur = WS.build(arms["hook"], qs, arms["voice"], mp4, tts_factory(), seed, music=arms["music"],
