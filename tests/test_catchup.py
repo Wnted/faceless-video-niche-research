@@ -255,3 +255,14 @@ def test_late_cron_guard(tmp_path, monkeypatch):
     f.write_text(json.dumps([rec(1.2, "longform_explained")]))
     assert catchup.late_cron(str(f), "longform-facts.yml", "compilation") == "skip=false"  # other kind
     assert catchup.late_cron(str(tmp_path / "missing.json"), "longform-facts.yml") == "skip=false"  # fails open
+
+
+def test_shorts_wait_for_late_cron(env, monkeypatch, capsys):
+    # 12-20: facts 19:17 cron had not fired at 20:21; it fires 3-4 h late, so catchup must not dispatch yet
+    monkeypatch.setattr(catchup, "LIVE", {"quiz": ("produce.yml", "videos.json")})
+    at(monkeypatch, dt.datetime(2026, 12, 19, 19, 0, tzinfo=dt.timezone.utc))  # 15:07 + 3.9 h
+    catchup.main()
+    assert env["dispatches"]() == []
+    at(monkeypatch, dt.datetime(2026, 12, 19, 20, 30, tzinfo=dt.timezone.utc))  # 15:07 + 5.4 h: really dropped
+    catchup.main()
+    assert env["dispatches"]() == [("actions/workflows/produce.yml/dispatches", {"ref": "main"})]

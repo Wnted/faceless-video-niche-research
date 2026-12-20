@@ -1,5 +1,5 @@
 """Catch-up for live channels: GitHub drops scheduled runs (e.g. produce-facts 13:47 on 2026-12-18), which means a missed post.
-Hourly: if a live channel has fewer uploads today (UTC) than its crons should have fired by now (minus 30 min grace),
+Hourly: if a live channel has fewer uploads today (UTC) than its crons should have fired by now (minus SHORT_GRACE_H),
 and its produce workflow is not running and the last upload is 2+ h old, dispatch it once. Never above the daily cap.
 Long-form (longform()): a dropped weekly long-form costs a full week of watch hours, so for each long-form cron time in
 the last 24 h that is 6+ h old with no upload of that kind after it and no run created after it, dispatch the workflow once (upload=true).
@@ -22,6 +22,8 @@ LONG = {"longform-quiz.yml": ("videos_quiz_long.json", None),
         "longform-explained.yml": ("videos_facts_long.json", "explained"),
         "longform-sleep.yml": ("videos_facts_long.json", "sleep")}
 LONG_GRACE_H, LONG_WINDOW_H = 6, 24  # long-form crons fire 3-4 h late here (12-19), so wait 6 h; the late cron also skips itself via `recent` (no double post)
+SHORT_GRACE_H = 5  # Shorts crons fire 3-4 h late too (12-20: 15:07 -> 19:13, 16:07 -> 19:52); 30 min grace dispatched the 19:17
+# facts slot at 20:21 and the late cron then posted again (the 2 h `recent` gate is shorter than the lateness)
 DAILY = ("report.yml", "learn.yml")  # once-a-day workflows: GitHub drops these crons too
 DAILY_FROM_H, DAILY_DEFAULT_H = 8, 6  # check from 08:00 UTC; window start when a workflow has no readable cron
 ACTIVE = ("queued", "in_progress", "waiting", "pending", "requested")
@@ -107,7 +109,7 @@ def main():
         crons = crons_of(wf)
         if wf == "produce-facts.yml":  # slot A/B: only one of 01:07 / 16:07 runs per day (01 on even days, 16 on odd)
             crons = [c for c in crons if c != ("7 16 * * *" if NOW.day % 2 == 0 else "7 1 * * *")]
-        due = due_today(crons, NOW - dt.timedelta(minutes=30))
+        due = due_today(crons, NOW - dt.timedelta(hours=SHORT_GRACE_H))
         try: vids = json.loads((ROOT / "state" / vf).read_text(encoding="utf-8"))
         except Exception: vids = []
         pub = [dt.datetime.fromisoformat(v["published"].replace("Z", "+00:00")) for v in vids if v.get("published")]
