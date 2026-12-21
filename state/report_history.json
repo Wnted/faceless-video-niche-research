@@ -138,5 +138,161 @@
    "h28": 0.0,
    "req_per_day": 39.41
   }
+ },
+ "2026-12-21": {
+  "quiz": {
+   "i0cu8xBcM98": 1141,
+   "Fz84t1vnk9E": 787,
+   "EsW7CZozwt0": 490,
+   "tdbiuF8O4LA": 353,
+   "Cco8qaiD3_s": 518,
+   "7ll8h5_pm9A": 436,
+   "DFP5PsXXqvY": 1073,
+   "5pOYhs0fPl8": 1390,
+   "1-Y3vxkx9_0": 1136,
+   "g_MNhEGSu_o": 978,
+   "4NCWcaFcOm4": 821,
+   "XBEu9Z4FaJs": 1028,
+   "3SVl8zCNFC4": 1102,
+   "v7fDnK94-A0": 964,
+   "4OeKxOHX0Kw": 1041
+  },
+  "_watch_quiz": {
+   "1-Y3vxkx9_0": 181.0,
+   "4NCWcaFcOm4": 83.0,
+   "5pOYhs0fPl8": 263.0,
+   "7ll8h5_pm9A": 0.0,
+   "DFP5PsXXqvY": 223.0,
+   "EsW7CZozwt0": 132.0,
+   "Fz84t1vnk9E": 121.0,
+   "g_MNhEGSu_o": 0.0,
+   "i0cu8xBcM98": 191.0,
+   "tdbiuF8O4LA": 20.0
+  },
+  "_ret_quiz": {
+   "1-Y3vxkx9_0": {
+    "avg_s": 38.0,
+    "avg_pct": 53.8
+   },
+   "4NCWcaFcOm4": {
+    "avg_s": 23.0,
+    "avg_pct": 54.5
+   },
+   "5pOYhs0fPl8": {
+    "avg_s": 26.0,
+    "avg_pct": 80.5
+   },
+   "7ll8h5_pm9A": {
+    "avg_s": 0.0,
+    "avg_pct": 0.0
+   },
+   "DFP5PsXXqvY": {
+    "avg_s": 22.0,
+    "avg_pct": 76.5
+   },
+   "EsW7CZozwt0": {
+    "avg_s": 41.0,
+    "avg_pct": 58.1
+   },
+   "Fz84t1vnk9E": {
+    "avg_s": 35.0,
+    "avg_pct": 54.4
+   },
+   "g_MNhEGSu_o": {
+    "avg_s": 7.0,
+    "avg_pct": 12.0
+   },
+   "i0cu8xBcM98": {
+    "avg_s": 40.0,
+    "avg_pct": 57.4
+   },
+   "tdbiuF8O4LA": {
+    "avg_s": 19.0,
+    "avg_pct": 25.0
+   }
+  },
+  "facts": {
+   "j9si4cJnF1s": 2,
+   "lSIYnTpoFvk": 1978,
+   "RR4PVyz_5YA": 3,
+   "uH-rK_eFiC4": 584,
+   "turWI9JCyeM": 237,
+   "a2tj1Spg3x8": 1108,
+   "dekamDzoWmk": 394,
+   "B0ApEDx5-Ts": 223,
+   "JJqHo7KHKxQ": 473,
+   "ZUzYZ5g9kM0": 902
+  },
+  "_watch_facts": {
+   "RR4PVyz_5YA": 0.0,
+   "a2tj1Spg3x8": 66.0,
+   "j9si4cJnF1s": 0.0,
+   "lSIYnTpoFvk": 315.0,
+   "turWI9JCyeM": 20.0,
+   "uH-rK_eFiC4": 31.0
+  },
+  "_ret_facts": {
+   "RR4PVyz_5YA": {
+    "avg_s": 0.0,
+    "avg_pct": 0.0
+   },
+   "a2tj1Spg3x8": {
+    "avg_s": 12.0,
+    "avg_pct": 41.8
+   },
+   "j9si4cJnF1s": {
+    "avg_s": 29.0,
+    "avg_pct": 44.8
+   },
+   "lSIYnTpoFvk": {
+    "avg_s": 18.0,
+    "avg_pct": 80.8
+   },
+   "turWI9JCyeM": {
+    "avg_s": 15.0,
+    "avg_pct": 63.9
+   },
+   "uH-rK_eFiC4": {
+    "avg_s": 12.0,
+    "avg_pct": 46.4
+   }
+  },
+  "quiz_long": {
+   "bQq_ktoKkbQ": 15,
+   "alTppdOlvhk": 3
+  },
+  "_src_quiz_long": {
+   "start": "2026-11-23",
+   "end": "2026-12-21",
+   "channel": {},
+   "channel_level": false,
+   "videos": {},
+   "detail": {}
+  },
+  "facts_long": {
+   "TazmYvCIlg4": 1,
+   "ZEbYhM6pZ-0": 0,
+   "_s57BpzHYS0": 1
+  },
+  "_src_facts_long": {
+   "start": "2026-11-23",
+   "end": "2026-12-21",
+   "channel": {},
+   "channel_level": false,
+   "videos": {},
+   "detail": {}
+  },
+  "_ypp_quiz": {
+   "subs": 10,
+   "h365": 0.0,
+   "h28": 0.0,
+   "req_per_day": 39.6
+  },
+  "_ypp_facts": {
+   "subs": 5,
+   "h365": 0.2,
+   "h28": 0.2,
+   "req_per_day": 39.6
+  }
  }
 }
