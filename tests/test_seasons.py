@@ -84,3 +84,49 @@ def test_dec_23_main_makes_newyear_after_christmas(monkeypatch, tmp_path):
     monkeypatch.setattr(learn, "sp", lambda name, ch="quiz": tmp_path / f"{name}.json")
     monkeypatch.setattr(make_video, "tts_factory", lambda *a, **k: None)
     assert L.main() is None and got == [("ny", 2, 23)]
+
+
+@pytest.mark.parametrize("day,made,kind", [(d(1, 9, 2027), [], None), (d(1, 10, 2027), [], "valentines"),
+                                           (d(1, 13, 2027), [], "valentines"), (d(2, 14, 2027), [], "valentines"),
+                                           (d(2, 15, 2027), [], None),
+                                           (d(1, 13, 2027), mk("valentines-2027"), None)])
+def test_valentines_window(day, made, kind):
+    assert L.season_due(day, made) == kind
+
+
+def test_valentines_forced_flag():
+    assert L.season_due(d(7, 1), [], "valentines") == "valentines"
+    assert not L.newyear_due(d(12, 27), [], "valentines") and not L.christmas_due(d(12, 10), [], "valentines")
+
+
+def test_valentines_bank_same_validator_as_newyear():
+    import json, re
+    bank = json.loads(L.VAL_BANK.read_text(encoding="utf-8"))
+    names = [r["name"] for r in bank]
+    assert len(bank) == 6 and len(set(names)) == 6 and set(L.VAL_DROP) <= set(names)
+    rank = {"easy": 0, "medium": 1, "hard": 2}
+    seen = set()
+    for r in bank:
+        qs = r["questions"]
+        assert len(qs) == 10, r["name"]
+        assert [rank[q["difficulty"]] for q in qs] == sorted(rank[q["difficulty"]] for q in qs), r["name"]
+        for q in qs:
+            assert q["answer"] in q["options"] and len(set(q["options"])) == 4 and q["source"].startswith("https://"), q["q"]
+            assert q["q"] not in seen; seen.add(q["q"])
+    qs = [q for r in bank for q in r["questions"]]
+    norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower())
+    bad = [(qs[j]["answer"], qs[i]["q"]) for j in range(len(qs)) for i in range(j)
+           if len(norm(qs[j]["answer"])) >= 4 and re.search(r"\b" + re.escape(norm(qs[j]["answer"])) + r"\b", norm(qs[i]["q"]))]
+    assert not bad, bad
+
+
+def test_valentines_spec_and_thumbnail(tmp_path):
+    sp = L.SEASON_SPECS["valentines"]
+    assert sp["title"].format(n=60, y=2027) == "60 Valentine's Day Trivia Questions | Couples & Family Quiz 2027"
+    assert [t.format(y=2027) for t in sp["tags"]] == ["valentines day trivia", "valentines quiz 2027", "couples quiz",
+                                                      "valentines day quiz for kids", "family trivia"]
+    assert "subscribe" in sp["es"]["say_out"].lower()
+    p = tmp_path / "v.jpg"
+    L.valentines_thumbnail(p, 60, 3, 2027)
+    from PIL import Image
+    assert Image.open(p).size == (1280, 720)
