@@ -1,6 +1,6 @@
 """Native weekly long-form 16:9 trivia quiz: 50 questions in 5 category rounds (~10-12 min).
-Dec 1-24: one seasonal Christmas episode per year instead (data/christmas_trivia.json, --special christmas|none).
-Dec 25-Jan 1: one New Year's Eve episode per season (data/newyear_trivia.json, --special newyear).
+Seasons (SEASONS, UTC, once each): Christmas Nov 15-Dec 24 (data/christmas_trivia.json), New Year's Eve Dec 21-Jan 1
+after Christmas is made (data/newyear_trivia.json); --special <season>|none forces / disables.
 
 Long-form pays far more per view than Shorts ($2-10/1k vs $0.03-0.07) and >8 min allows mid-roll ads.
 Usage: python src/longform_quiz.py [--out out] [--seed N] [--per-round 10] [--rounds 5]
@@ -265,7 +265,7 @@ def ts(sec):
 
 
 # --- Seasonal Christmas episode (2026-12-20): "christmas trivia" is a big December search; families play it on TV.
-# Dec 1-24 (UTC), once per year: the run makes data/christmas_trivia.json (10 rounds x 10) instead of the normal episode.
+# Nov 15-Dec 24 (UTC, SEASONS), once per year: the run makes data/christmas_trivia.json (10 rounds x 10) instead of the normal episode.
 XMAS_BANK = ROOT / "data" / "christmas_trivia.json"
 XMAS_THEME = ((150, 18, 34), (58, 6, 16), (255, 248, 235), (240, 190, 60), (70, 14, 22), (255, 255, 255))  # deep red (a red -> green blend turns brown), gold; green = garland
 XMAS_LIMIT = 870  # 14:30: the quiz channel cannot upload > 15 min (9BgcRsURKWA, 20.5 min, was rejected)
@@ -288,12 +288,9 @@ XMAS = dict(
 
 
 def christmas_due(now, made, special="auto", lang="en"):
-    """True when this run makes the Christmas episode: --special christmas forces it, none disables it,
-    auto = English quiz, Dec 1-24 UTC and no Christmas episode for this year in state/made_quiz_native.json yet."""
-    if special in ("christmas", "none"): return special == "christmas"
-    if lang != "en" or now.month != 12 or not 1 <= now.day <= 24: return False
-    tag = f"christmas-{now.year}"
-    return not any(m.get("special") == tag or (m.get("arms") or {}).get("special") == tag for m in made)
+    """True when this run makes the Christmas episode (thin wrapper over season_due): --special christmas forces it,
+    any other forced value disables it, auto = English quiz, Nov 15-Dec 24 UTC, no christmas-<year> episode yet."""
+    return season_due(now, made, special, lang) == "christmas"
 
 
 def christmas_rounds(rng, n_rounds=None, per_round=None, bank=None):
@@ -455,7 +452,7 @@ XMAS_SPEC = dict(
 
 
 # --- Seasonal New Year's Eve episode (2026-12-21): "new years eve trivia" / "new year quiz" peak Dec 26-31, families
-# and parties put a quiz on the TV while waiting for midnight. Dec 25-Jan 1 (UTC), once per season (tag newyear-<year>).
+# and parties put a quiz on the TV while waiting for midnight. Dec 21-Jan 1 (UTC, SEASONS), once per season (tag newyear-<year>).
 NY_BANK = ROOT / "data" / "newyear_trivia.json"
 NY_THEME = ((24, 34, 92), (6, 8, 32), (255, 248, 235), (240, 190, 60), (16, 20, 56), (255, 255, 255))  # midnight blue + gold
 NY_DROP = ["Calendars & Time", "Fireworks & Party Science"]  # trimmed first
@@ -477,12 +474,10 @@ def newyear_year(now):
 
 
 def newyear_due(now, made, special="auto", lang="en"):
-    """True when this run makes the New Year's Eve episode: --special newyear forces it, christmas / none disable it,
-    auto = English quiz, Dec 25-Jan 1 UTC and no newyear-<year> episode in state/made_quiz_native.json yet."""
-    if special != "auto": return special == "newyear"
-    if lang != "en" or not ((now.month == 12 and now.day >= 25) or (now.month == 1 and now.day == 1)): return False
-    tag = f"newyear-{newyear_year(now)}"
-    return not any(m.get("special") == tag or (m.get("arms") or {}).get("special") == tag for m in made)
+    """True when this run makes the New Year's Eve episode (thin wrapper over season_due): --special newyear forces it,
+    any other forced value disables it, auto = English quiz, Dec 21-Jan 1 UTC once Christmas is made (or over),
+    no newyear-<year> episode yet. Dec 21 open: the Wed Dec 23 slot gets NYE instead of Sat Dec 26 (peak Dec 26-31)."""
+    return season_due(now, made, special, lang) == "newyear"
 
 
 def _burst(d, cx, cy, r, col, rays=16):
@@ -527,6 +522,35 @@ NY_SPEC = dict(
           "new years eve trivia questions and answers", "new years eve games", "family game night",
           "new years eve party games", "new year trivia for families", "trivia quiz with answers", "trivia quiz", "quiz"],
     tiktok="#newyear #newyearseve #quiz #trivia #fyp")
+
+
+# --- Seasons (2026-12-21), in priority order: (kind, spec, tag_fn, open (month, day), close (month, day)), UTC.
+# Windows may cross the year end. An earlier season whose window holds `now` and is not made yet goes first, so
+# Christmas wins Dec 21-24 until christmas-<year> is made; then the Wed Dec 23 slot makes the NYE episode.
+SEASONS = [
+    ("christmas", XMAS_SPEC, XMAS_SPEC["tag"], (11, 15), (12, 24)),
+    ("newyear", NY_SPEC, NY_SPEC["tag"], (12, 21), (1, 1)),
+]
+SEASON_SPECS = {k: sp for k, sp, *_ in SEASONS}
+# looked up at call time (module globals) so tests can monkeypatch make_christmas / make_newyear
+SEASON_MAKERS = {"christmas": lambda *a: make_christmas(*a), "newyear": lambda *a: make_newyear(*a)}
+_has = lambda made, tag: any(m.get("special") == tag or (m.get("arms") or {}).get("special") == tag for m in made)
+
+
+def _in_window(now, start, end):
+    md = (now.month, now.day)
+    return start <= md <= end if start <= end else (md >= start or md <= end)
+
+
+def season_due(now, made, special="auto", lang="en"):
+    """The seasonal kind this run makes, or None. --special <kind> forces it, none disables all, auto = English quiz,
+    the first season (SEASONS order) whose window holds now and whose tag is not in made_quiz_native.json yet."""
+    if special != "auto": return special if special in SEASON_SPECS else None
+    if lang != "en": return None
+    for kind, _sp, tag_fn, start, end in SEASONS:
+        if not _in_window(now, start, end): continue
+        if not _has(made, tag_fn(now)): return kind
+    return None
 
 
 def make_worksheet(a, seed, rng, ep, made, made_p, out, picture=False):
@@ -598,9 +622,9 @@ def main():
     ap.add_argument("--lang", "--channel", dest="lang", default="en", choices=["en", "es", "quiz_es"],
                     help="en (default) or es / quiz_es: Spanish quiz from data/questions_es.json")
     ap.add_argument("--min-sec", type=float, default=None); ap.add_argument("--max-sec", type=float, default=None)
-    ap.add_argument("--special", default="auto", choices=["auto", "christmas", "newyear", "none"],
-                    help="auto = Christmas episode once per year on Dec 1-24 (UTC), New Year's Eve episode on Dec 25-Jan 1; "
-                         "christmas / newyear = force it; none = never")
+    ap.add_argument("--special", default="auto", choices=["auto", "none"] + [k for k, *_ in SEASONS],
+                    help="auto = one episode per season (SEASONS, UTC): Christmas Nov 15-Dec 24, New Year's Eve Dec 21-Jan 1 "
+                         "(after Christmas); a season name = force it; none = never")
     a = ap.parse_args()
     import learn
     from make_video import tts_factory
@@ -611,16 +635,15 @@ def main():
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
     now = dt.datetime.now(dt.timezone.utc)
-    kind = ("christmas" if christmas_due(now, made, a.special, lang) else
-            "newyear" if newyear_due(now, made, a.special, lang) else None)
+    kind = season_due(now, made, a.special, lang)
     if kind:
         import os
         test = os.environ.get("TEST") == "true"
-        sp = XMAS_SPEC if kind == "christmas" else NY_SPEC
+        sp = SEASON_SPECS[kind]
         print(f"special: {sp['tag'](now)} (--special {a.special}, {now:%Y-%m-%d} UTC)")
         try:
             (ROOT / a.out).mkdir(exist_ok=True)
-            (make_christmas if kind == "christmas" else make_newyear)(a, seed, rng, ep, made, made_p, ROOT / a.out, now)
+            SEASON_MAKERS[kind](a, seed, rng, ep, made, made_p, ROOT / a.out, now)
             if not test: return
             print("TEST: also smoke the normal episode")
             import time; time.sleep(61)  # new minute = new file stamp
