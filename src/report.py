@@ -122,7 +122,8 @@ def video_url(ch, v):
 
 SRC_NAMES = {"YT_SEARCH": "YouTube search", "RELATED_VIDEO": "Suggested videos", "SHORTS": "Shorts feed", "EXT_URL": "External (site/Pinterest)",
              "YT_CHANNEL": "Channel pages", "SUBSCRIBER": "Subscribers/home", "BROWSE": "Browse features", "YT_OTHER_PAGE": "Other YouTube",
-             "NO_LINK_OTHER": "Direct/unknown", "PLAYLIST": "Playlists", "END_SCREEN": "End screens", "NOTIFICATION": "Notifications"}
+             "NO_LINK_OTHER": "Direct/unknown", "PLAYLIST": "Playlists", "END_SCREEN": "End screens", "NOTIFICATION": "Notifications",
+             "SHORTS_CONTENT_LINKS": "Links in Shorts"}
 
 
 def all_titles():
@@ -148,10 +149,10 @@ def traffic_section(ch, src, titles=None):
     agg = lambda types: sorted(((d, n) for k in types for d, n in _sum_detail(src, k).items()), key=lambda kv: -kv[1])
     terms = agg(["YT_SEARCH"])
     L += ["**Top YouTube search terms**", ""] + ([f"- {d.replace('|', '/')[:80]}: {n:,} views" for d, n in terms[:10]] or ["- none yet"]) + [""]
-    refs = agg(["RELATED_VIDEO", "SHORTS"])
+    refs = agg(["RELATED_VIDEO", *watchtime.SHORTS_TYPES])
     L += ["**Videos that sent viewers**", ""]
     L += [f"- [{str(titles.get(d) or d).replace('|', '/')[:70]}](https://youtube.com/watch?v={d}): {n:,} views" for d, n in refs[:10]] or ["- none yet"]
-    L += ["", f"Shorts -> long-form: {chan.get('SHORTS', {}).get('views', 0):,} views; external (site/Pinterest): {chan.get('EXT_URL', {}).get('views', 0):,} views", ""]
+    L += ["", f"Shorts -> long-form: {sum(chan.get(t, {}).get('views', 0) for t in watchtime.SHORTS_TYPES):,} views; external (site/Pinterest): {chan.get('EXT_URL', {}).get('views', 0):,} views", ""]
     return L
 
 
@@ -615,7 +616,8 @@ def main():
         sections[ch] = channel_section(ch, vids, stats, hist, today, watch)
         if ch.endswith("_long") and token:  # where long-form views come from (fails soft to no section)
             try:
-                src = watchtime.sources([v["id"] for v in vids if v.get("id") and not v.get("dead")], token)
+                live = sorted((v for v in vids if v.get("id") and not v.get("dead")), key=lambda v: str(v.get("published") or ""))
+                src = watchtime.sources([v["id"] for v in live], token)  # oldest -> newest: sources() keeps the newest 10
                 if src:
                     snap["_src_" + ch] = src  # learn.py copies the type mix onto the records as "src"
                     sections[ch] += traffic_section(ch, src, {**all_titles(), **{i: t for c in titles_by.values() for i, t in c.items() if t}})
