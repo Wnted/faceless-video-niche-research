@@ -37,6 +37,46 @@ def _match(table, topic, default):
     return next((title for keys, title in table if any(k in t for k in keys)), default)
 
 
+QUIZ_CANON = ("Flag Quiz", "Emoji Quiz", "Worksheet Quiz", "Trivia Quiz", "Trivia Quiz Compilations")
+FLAG_PACKS = {"flags_by_sight", "real_or_fake_flags", "flags_world"}  # worksheet packs that are picture flag quizzes
+_pack_ids = None
+
+
+def _cap(s):
+    return s[:1].upper() + s[1:]
+
+
+def _pack_id(name):
+    """Worksheet pack id for a pack name (arms.category holds the name). '' if unknown."""
+    global _pack_ids
+    if _pack_ids is None:
+        try:
+            _pack_ids = {p["name"]: p["id"] for p in json.loads((ROOT / "data" / "worksheet_packs.json").read_text())["packs"]}
+        except Exception as e:
+            print("playlist: worksheet packs unreadable:", str(e)[:100])
+            _pack_ids = {}
+    return _pack_ids.get(name, "")
+
+
+def quiz_short_playlist(meta):
+    """Fixed playlist per quiz Shorts format. Never from meta['category'] (for worksheets that is the pack name,
+    which made one public playlist per pack)."""
+    arms = meta.get("arms") or {}
+    fmt = (arms.get("format") or "").lower()
+    if fmt == "flags":
+        return "Flag Quiz"
+    if fmt == "emoji" or fmt.startswith("emoji_"):
+        return "Emoji Quiz"
+    if fmt == "worksheet":
+        pid = arms.get("pack") or _pack_id(arms.get("category") or meta.get("category") or "")
+        if pid in FLAG_PACKS:
+            return "Flag Quiz"
+        if pid.startswith("emoji_"):
+            return "Emoji Quiz"
+        return "Worksheet Quiz"
+    return "Trivia Quiz"  # trivia, listfill and every other slide format
+
+
 def playlist_for(channel, meta):
     """-> (base channel, playlist title, playlist description)."""
     fmt = (meta.get("arms") or {}).get("format", "")
@@ -45,10 +85,8 @@ def playlist_for(channel, meta):
     if base == "quiz":
         if channel.endswith("_long") or fmt.startswith("longform"):
             title = "Trivia Quiz Compilations"
-        elif fmt == "flags":
-            title = "Flag Quiz"
         else:
-            title = f"{topic or 'Trivia'} Quiz"
+            title = quiz_short_playlist(meta)
     elif base == "facts_es":
         title = _match(FACTS_ES, topic, "Datos curiosos")
     elif base == "facts":
@@ -56,7 +94,7 @@ def playlist_for(channel, meta):
     elif base == "motivation":
         title = _match(MOTIVATION, topic, "Daily Motivation")
     else:
-        title = f"{topic or base.title()} Videos"
+        title = _cap(f"{topic or base.title()} Videos")
     return base, title, DESC.get(base, "Subscribe for more.")
 
 
