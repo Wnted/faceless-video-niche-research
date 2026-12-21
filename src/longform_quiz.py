@@ -532,7 +532,7 @@ VAL_BANK = ROOT / "data" / "valentines_trivia.json"
 VAL_THEME = ((206, 38, 96), (92, 8, 40), (255, 244, 248), (255, 200, 220), (110, 10, 48), (255, 255, 255))  # pink -> deep red
 VAL_DROP = ["Hearts & Biology", "Chocolate & Flowers"]  # trimmed first
 VAL = dict(XMAS,
-    hooks=["Valentine's Day Couples Quiz", "Who Knows Love Best: You or Your Valentine?", "Can You Beat Your Valentine?"],
+    hooks=["Valentine's Day Couples Quiz", "Who Knows Love Best?", "Can You Beat Your Valentine?"],
     tiers=[("0-19", "Heartbreaker"), ("20-29", "Sweetheart"), ("30-39", "Cupid's helper"),
            ("40-46", "Love genius"), ("47-50", "Valentine legend")],
     intro1="{n} VALENTINE'S", intro2="TRIVIA QUESTIONS", pen="Play as a couple or with your family!",
@@ -544,11 +544,14 @@ VAL = dict(XMAS,
 
 
 def _heart(d, cx, cy, r, fill):
-    """Heart of half-width r centred on (cx, cy): two circles + a point."""
-    q = r / 2
-    d.ellipse((cx - r, cy - q * 1.6, cx, cy + q * 0.4), fill=fill)
-    d.ellipse((cx, cy - q * 1.6, cx + r, cy + q * 0.4), fill=fill)
-    d.polygon([(cx - r * 0.97, cy - q * 0.3), (cx + r * 0.97, cy - q * 0.3), (cx, cy + r * 1.15)], fill=fill)
+    """Heart of half-width r centred on (cx, cy): two lobes of radius r/2 + a point. The polygon also covers the
+    cleft below the lobes' touching point (else an outline drawn underneath shows through as a dark sliver)."""
+    import math
+    a, y0, th = r / 2, cy - r * 0.3, math.radians(40)
+    d.ellipse((cx - r, y0 - a, cx, y0 + a), fill=fill)
+    d.ellipse((cx, y0 - a, cx + r, y0 + a), fill=fill)
+    sx, sy = a + a * math.cos(th), y0 + a * math.sin(th)
+    d.polygon([(cx - r, y0), (cx - sx, sy), (cx, cy + r * 1.15), (cx + sx, sy), (cx + r, y0), (cx, y0)], fill=fill)
 
 
 def hearts(img, rng, n=60):
@@ -579,13 +582,18 @@ def valentines_thumbnail(path, n, seed, year):
     im.save(path, quality=92)
 
 
+def valentines_year(now):
+    """The Feb 14 being played for: Jan 10-Feb 14 2027 -> 2027; a forced run in Mar-Dec 2026 -> 2027 (never a past one)."""
+    return now.year + 1 if now.month > 2 else now.year
+
+
 def make_valentines(a, seed, rng, ep, made, made_p, out, now):
     return make_special(a, seed, rng, ep, made, made_p, out, now, VAL_SPEC)
 
 
 VAL_SPEC = dict(
     kind="valentines", prefix="valentines", bank=VAL_BANK, theme=VAL_THEME, es=VAL, drop=VAL_DROP,
-    tag=lambda now: f"valentines-{now.year}", year=lambda now: now.year, thumb=valentines_thumbnail,
+    tag=lambda now: f"valentines-{valentines_year(now)}", year=valentines_year, thumb=valentines_thumbnail,
     title="{n} Valentine's Day Trivia Questions | Couples & Family Quiz {y}",
     alt_title="Valentine's Day Quiz {y}: {n} Trivia Questions and Answers for Couples",
     desc_top="Valentine's Day trivia quiz: {n} questions and answers for couples, friends and family game night! "
