@@ -9,7 +9,7 @@ on:
       channel: {description: 'Only this channel (empty = by weekday)', default: '', type: string}
   push:   # self-test with a fake YouTube client, no API calls
     branches: [main, shorts-funnel]
-    paths: [src/funnel.py, src/upload_youtube.py, .github/workflows/funnel-refresh.yml]
+    paths: [src/funnel.py, src/channel_layout.py, src/upload_youtube.py, .github/workflows/funnel-refresh.yml]
 permissions: {contents: write}
 jobs:
   selftest:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q google-api-python-client google-auth cryptography requests
-      - run: python src/funnel.py selftest && python -c "import sys; sys.path.insert(0,'src'); import upload_youtube"
+      - run: python src/funnel.py selftest && python src/channel_layout.py selftest && python -c "import sys; sys.path.insert(0,'src'); import upload_youtube"
   refresh:
     needs: selftest
     if: github.event_name != 'push' && vars.PAUSED != 'true'
