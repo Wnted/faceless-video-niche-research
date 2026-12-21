@@ -356,6 +356,14 @@ def answer_stamp(text, accent):
     return text_img(str(text).upper(), "Black", 104, fill=accent, stroke=8, max_w=900, max_lines=1, min_size=56)
 
 
+# end_cta arm (quiz Shorts, English only): "on" = a spoken + on-screen pointer to the channel's long-form quizzes after the
+# closing line (Shorts description links are not clickable; quiz_long had 12 views vs ~800 per Short). learn.py scores it
+# like any arm, so the retention part of the reward guards against the ~2 s it adds to the end.
+END_CTAS = ["off", "on"]
+CTA_SAY = "Want more? Full-length quizzes are on our channel."
+CTA_TEXT = "Full-length quizzes on our channel!"
+
+
 # ---------------- phase info handed to Scene.frame ----------------
 class P:
     """Where we are on the timeline: kind in q / count / reveal, i (1-based), lt = seconds into the phase."""
@@ -481,9 +489,11 @@ class Scene:
             if p.lt < 0.4: out.append(A.Sprite(chip, ccx, CHIP_CY, 1, 1 - A.prog(p.lt, 0.2, 0.2)))
             return out
         if p.kind == "reveal" and p.last and p.closing_text:
-            k = A.ease_out_back(A.prog(p.lt, 0.35, 0.22))
+            cta_at = getattr(p, "cta_at", None)  # end_cta "on": the closing line pops out, the channel pointer pops in
+            cta = cta_at is not None and p.lt >= cta_at
+            k = A.ease_out_back(A.prog(p.lt, cta_at if cta else 0.35, 0.22))
             if k > 0:
-                img = self.strip_text(p.closing_text)
+                img = self.strip_text(CTA_TEXT if cta else p.closing_text)
                 out.append(A.Sprite(img, W / 2, (HOOK_Y[0] + HOOK_Y[1]) / 2 - 8, A.lerp(1.4, 1.0, k), min(1, k * 1.5)))
             if p.lt < 0.4: out.append(A.Sprite(chip, ccx, CHIP_CY, 1, 1 - A.prog(p.lt, 0.2, 0.2)))
             return out
@@ -703,14 +713,15 @@ def read_time(text):
 
 def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_cls=None, cd=CD,
           closing=None, lang="en", title_bar="hook_card", ending=None, *, fmt=None, music="bed",
-          hook_style="challenge", reveal_min=1.6):
+          hook_style="challenge", reveal_min=1.6, end_cta="off"):
     """Render one quiz Short. Returns its duration in seconds.
     scene_cls/cd/closing let other quiz formats (quiz_formats.py, flags.py) reuse this timeline.
     A question may carry "say" (spoken question), "say_answer" (spoken reveal) and "why" (fact card at the reveal).
     voice "none" (A/B arm) = no voice: pacing from text length, music + SFX + text only.
     music "bed" | "none"; hook_style "challenge" (hook spoken + shown over Q1) | "question_first" (Q1 is the hook).
     ending (trivia comment_q arm): {"text", "a", "b"} spoken comment question + A / B pills at y 1320-1520.
-    theme: legacy int arm / name / dict; the look is fixed per format (FORMAT_THEME). title_bar: ignored (legacy)."""
+    theme: legacy int arm / name / dict; the look is fixed per format (FORMAT_THEME). title_bar: ignored (legacy).
+    end_cta "on" (English, not with `ending`): CTA_SAY after the closing line + CTA_TEXT in the strip (END_CTAS)."""
     t_start = time.time()
     rng = np.random.default_rng(seed); prng = random.Random(seed); ui = UI[lang]
     fmt = fmt or getattr(scene_cls, "fmt", "trivia")
@@ -767,15 +778,21 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_
         last = i == n
         fx("correct", t + 0.15)
         line = q.get("say_answer") or answer_line(ui, q["answer"], prng)
-        pills_at = None
+        pills_at = cta_at = None
         if last and ending:
             ad = say(line, t + 0.4)
             pills_at = t + max(1.6, 0.4 + ad + 0.15)
             al = ad + 0.15 + say(f"{ending['text']} A, {ending['a']}. Or B, {ending['b']}?", pills_at)
         else:
             al = say(line + (f" {closing}" if last and closing else ""), t + 0.4)
+            if last and end_cta == "on" and lang == "en":
+                try:  # fail soft: a TTS error here just leaves today's ending
+                    cta_at = max(1.6, 0.4 + al + 0.2, 0.65 + read_time(q.get("why")))
+                    al = cta_at - 0.4 + say(CTA_SAY, t + cta_at)
+                except Exception as e:
+                    print("end_cta skipped:", str(e)[:120]); cta_at = None
         rd = max(reveal_min, 0.4 + al + 0.35, 0.65 + read_time(q.get("why"))) + (LOOP_FADE if last else 0.0)
-        segs.append(dict(start=t, dur=rd, kind="reveal", i=i, pills_at=pills_at)); t += rd
+        segs.append(dict(start=t, dur=rd, kind="reveal", i=i, pills_at=pills_at, cta_at=cta_at)); t += rd
     total = t
     print("timeline: " + " | ".join(f"Q{segs[k]['i']} {segs[k]['dur']:.1f}+{segs[k + 1]['dur']:.1f}+{segs[k + 2]['dur']:.1f}"
                                      for k in range(0, len(segs), 3)) + f" = {total:.1f} s")
@@ -824,7 +841,8 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_
         return P(kind=sg["kind"], i=sg["i"], n=n, q=q, lt=lt, T=T, dur=sg["dur"], cd=cd, hook=show_hook,
                  hook_until=hook_until, words=sg.get("words", []), opts_at=sg.get("opts_at", 0), lead=sg.get("lead", 0),
                  think=sg.get("think", cd), qd=sg.get("qd", 0.0),
-                 last=sg["i"] == n, closing_text=ending["text"] if ending else (ui["comment"] if n > 1 else closing))
+                 last=sg["i"] == n, closing_text=ending["text"] if ending else (ui["comment"] if n > 1 else closing),
+                 cta_at=sg.get("cta_at"))
     seg_q = {(s["kind"], s["i"]): s for s in segs}
     try:
         for fi in range(nframes):
