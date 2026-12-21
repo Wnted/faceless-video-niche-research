@@ -64,7 +64,7 @@ def quiz_short_playlist(meta):
     which made one public playlist per pack)."""
     arms = meta.get("arms") or {}
     fmt = (arms.get("format") or "").lower()
-    if fmt == "flags":
+    if fmt in ("flags", "fakeflag"):
         return "Flag Quiz"
     if fmt == "emoji" or fmt.startswith("emoji_"):
         return "Emoji Quiz"

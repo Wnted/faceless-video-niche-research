@@ -38,13 +38,24 @@ PITCH = {
 }
 
 
+# Same windows as longform_quiz.SEASONS (not imported: it pulls numpy/PIL, funnel-refresh installs only the Google libs).
+def season_tags(now):
+    """Tags of seasonal episodes whose window is open now, latest season first (NYE beats Christmas on Dec 21-24)."""
+    m, d, y = now.month, now.day, now.year
+    tags = []
+    if (m == 1 and 10 <= d) or (m == 2 and d <= 14):
+        tags.append(f"valentines-{y}")
+    if (m == 12 and d >= 21) or (m == 1 and d == 1):
+        tags.append(f"newyear-{y + 1 if m == 12 else y}")
+    if (m == 11 and d >= 15) or (m == 12 and d <= 24):
+        tags.append(f"christmas-{y}")
+    return tags
+
+
 def season_tag(now):
-    """Seasonal episode tag whose window is open now (mirrors longform_quiz christmas_due / newyear_due), else None."""
-    if now.month == 12 and 1 <= now.day <= 24:
-        return f"christmas-{now.year}"
-    if (now.month == 12 and now.day >= 25) or (now.month == 1 and now.day == 1):
-        return f"newyear-{now.year + 1 if now.month == 12 else now.year}"
-    return None
+    """Latest open seasonal tag, else None."""
+    t = season_tags(now)
+    return t[0] if t else None
 
 
 def long_records(ch):
@@ -61,11 +72,11 @@ def pick_trailer(ch, yt, now=None):
     recs = sorted(long_records(ch), key=lambda v: v.get("published", ""), reverse=True)
     special = {v["id"]: v.get("special") or (v.get("arms") or {}).get("special") for v in recs}
     cands = []
-    tag = season_tag(now)
-    if tag:
+    tags = season_tags(now) if season_tag(now) else []
+    for tag in tags:
         cands += [v["id"] for v in recs if special[v["id"]] == tag][:1]
     cur = funnel.current(ch, yt)
-    if cur and special.get(cur["id"]) and special.get(cur["id"]) != tag:
+    if cur and special.get(cur["id"]) and special.get(cur["id"]) not in tags:
         # out-of-season special (the Christmas quiz in January): the newest regular episode first, the special as fallback
         cands += [v["id"] for v in recs if not special[v["id"]] and v["id"] not in cands][:1]
     if cur and cur.get("id") not in cands:
