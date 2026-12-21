@@ -111,7 +111,7 @@ def main(meta_path):
                 print(f"::warning::{CH}: {secs / 60:.1f} min video NOT uploaded: channel longUploadsStatus={st} (needs youtube.com/verify). "
                       "state/long_uploads.json now keeps the long arms under 15 min until it is allowed.")
                 return
-        elif long_uploads.status(CH) in long_uploads.BLOCKED:  # re-check on every short upload (1 unit) so verification is noticed next day
+        elif long_uploads.status(CH) != "allowed":  # blocked, unknown or stale: re-check (1 unit) so specials keep their full length
             print("longUploadsStatus re-check:", long_uploads.check(yt, CH))
     except Exception as e:
         print("long upload check skipped:", str(e)[:200])
