@@ -652,16 +652,16 @@
     "source": "https://en.wikipedia.org/wiki/Lambeau_Field"
    },
    {
-    "q": "The NFL team called the Chiefs plays in which city?",
-    "answer": "Kansas City",
+    "q": "Minnesota's NFL team is named after which Norse seafarers?",
+    "answer": "Vikings",
     "options": [
-     "Kansas City",
-     "Denver",
-     "Phoenix",
-     "Oklahoma City"
+     "Vikings",
+     "Pirates",
+     "Knights",
+     "Spartans"
     ],
     "difficulty": "easy",
-    "source": "https://en.wikipedia.org/wiki/Kansas_City_Chiefs"
+    "source": "https://www.ebsco.com/research-starters/sports-and-leisure/minnesota-vikings"
    },
    {
     "q": "Which NFL team is nicknamed 'America's Team'?",
