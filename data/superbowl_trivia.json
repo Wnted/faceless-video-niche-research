@@ -1,0 +1,752 @@
+[
+ {
+  "name": "Football Basics",
+  "questions": [
+   {
+    "q": "How many points is a touchdown worth in American football?",
+    "answer": "6",
+    "options": [
+     "6",
+     "7",
+     "3",
+     "5"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Touchdown"
+   },
+   {
+    "q": "How many points does a team get for kicking a field goal?",
+    "answer": "3",
+    "options": [
+     "3",
+     "2",
+     "1",
+     "4"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Field_goal"
+   },
+   {
+    "q": "How many players does each team have on the field at the same time?",
+    "answer": "11",
+    "options": [
+     "11",
+     "9",
+     "12",
+     "10"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/American_football"
+   },
+   {
+    "q": "What is it called when the passer is tackled behind the line of scrimmage before he can throw?",
+    "answer": "A sack",
+    "options": [
+     "A sack",
+     "A safety",
+     "A punt",
+     "A fumble"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Quarterback_sack"
+   },
+   {
+    "q": "How many tries, called downs, does the offense get to gain 10 yards?",
+    "answer": "4",
+    "options": [
+     "4",
+     "3",
+     "5",
+     "6"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Down_(gridiron_football)"
+   },
+   {
+    "q": "What is it called when the defense tackles the ball carrier in his own end zone, worth 2 points?",
+    "answer": "Safety",
+    "options": [
+     "Safety",
+     "Touchback",
+     "Interception",
+     "Blitz"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Safety_(gridiron_football_score)"
+   },
+   {
+    "q": "How long is the playing time of a regular NFL game, not counting overtime?",
+    "answer": "60 minutes",
+    "options": [
+     "60 minutes",
+     "48 minutes",
+     "90 minutes",
+     "80 minutes"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/American_football_rules"
+   },
+   {
+    "q": "Since 2015, from which yard line is an NFL extra-point kick snapped?",
+    "answer": "The 15-yard line",
+    "options": [
+     "The 15-yard line",
+     "The 2-yard line",
+     "The 10-yard line",
+     "The 20-yard line"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.nfl.com/news/nfl-moves-extra-point-to-15-yard-line-for-2015-season-0ap3000000493347"
+   },
+   {
+    "q": "How many yards does a team lose for a false start penalty?",
+    "answer": "5 yards",
+    "options": [
+     "5 yards",
+     "10 yards",
+     "15 yards",
+     "2 yards"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.nfl.com/news/2025-rulebook-part-2"
+   },
+   {
+    "q": "How many timeouts does each NFL team get in each half?",
+    "answer": "3",
+    "options": [
+     "3",
+     "2",
+     "4",
+     "5"
+    ],
+    "difficulty": "hard",
+    "source": "https://operations.nfl.com/learn-the-game/nfl-basics/terms-glossary/glossary-terms-list/timeout"
+   }
+  ]
+ },
+ {
+  "name": "Super Bowl History",
+  "questions": [
+   {
+    "q": "What is the name of the trophy given to the Super Bowl winner?",
+    "answer": "Vince Lombardi Trophy",
+    "options": [
+     "Vince Lombardi Trophy",
+     "Stanley Cup",
+     "Larry O'Brien Trophy",
+     "Heisman Trophy"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Vince_Lombardi_Trophy"
+   },
+   {
+    "q": "What kind of numbers are usually used to name each Super Bowl, like LX?",
+    "answer": "Roman numerals",
+    "options": [
+     "Roman numerals",
+     "Greek letters",
+     "Binary numbers",
+     "Chinese numerals"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl"
+   },
+   {
+    "q": "In which month is the Super Bowl played today?",
+    "answer": "February",
+    "options": [
+     "February",
+     "January",
+     "March",
+     "December"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl_LX"
+   },
+   {
+    "q": "Which player has won the most Super Bowls, with seven rings?",
+    "answer": "Tom Brady",
+    "options": [
+     "Tom Brady",
+     "Joe Montana",
+     "Peyton Manning",
+     "Terry Bradshaw"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Tom_Brady"
+   },
+   {
+    "q": "Which team won the very first Super Bowl in January 1967?",
+    "answer": "Green Bay Packers",
+    "options": [
+     "Green Bay Packers",
+     "Kansas City Chiefs",
+     "Dallas Cowboys",
+     "New York Jets"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl_I"
+   },
+   {
+    "q": "Which Super Bowl was the first to use a regular number instead of Roman numerals?",
+    "answer": "Super Bowl 50",
+    "options": [
+     "Super Bowl 50",
+     "Super Bowl 40",
+     "Super Bowl 25",
+     "Super Bowl 55"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl_50"
+   },
+   {
+    "q": "Which team finished the 1972 season undefeated by winning Super Bowl VII?",
+    "answer": "Miami Dolphins",
+    "options": [
+     "Miami Dolphins",
+     "Pittsburgh Steelers",
+     "Chicago Bears",
+     "Oakland Raiders"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/1972_Miami_Dolphins_season"
+   },
+   {
+    "q": "Joe Namath famously guaranteed a win in Super Bowl III. Which team did he play for?",
+    "answer": "New York Jets",
+    "options": [
+     "New York Jets",
+     "Baltimore Colts",
+     "Buffalo Bills",
+     "New York Giants"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl_III"
+   },
+   {
+    "q": "Which team won Super Bowl LI, the first Super Bowl decided in overtime?",
+    "answer": "New England Patriots",
+    "options": [
+     "New England Patriots",
+     "Atlanta Falcons",
+     "Denver Broncos",
+     "Philadelphia Eagles"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl_LI"
+   },
+   {
+    "q": "Which team won Super Bowl LX in February 2026?",
+    "answer": "Seattle Seahawks",
+    "options": [
+     "Seattle Seahawks",
+     "Kansas City Chiefs",
+     "Philadelphia Eagles",
+     "Buffalo Bills"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.npr.org/2026/02/08/g-s1-109268/seahawks-super-bowl-title"
+   }
+  ]
+ },
+ {
+  "name": "Famous Plays & MVPs",
+  "questions": [
+   {
+    "q": "Which position has won the Super Bowl MVP award most often?",
+    "answer": "Quarterback",
+    "options": [
+     "Quarterback",
+     "Wide receiver",
+     "Running back",
+     "Kicker"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl_Most_Valuable_Player_Award"
+   },
+   {
+    "q": "Which 49ers star won four Super Bowls and three Super Bowl MVP awards?",
+    "answer": "Joe Montana",
+    "options": [
+     "Joe Montana",
+     "Steve Young",
+     "Dan Marino",
+     "John Elway"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Joe_Montana"
+   },
+   {
+    "q": "In Super Bowl XLII, Giants receiver David Tyree trapped the ball against what to make a famous catch?",
+    "answer": "His helmet",
+    "options": [
+     "His helmet",
+     "His knee",
+     "The goalpost",
+     "A teammate's back"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Helmet_Catch"
+   },
+   {
+    "q": "How many Super Bowl MVP awards did Tom Brady win?",
+    "answer": "5",
+    "options": [
+     "5",
+     "3",
+     "4",
+     "7"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl_Most_Valuable_Player_Award"
+   },
+   {
+    "q": "Which Packers player was named MVP of the first two Super Bowls?",
+    "answer": "Bart Starr",
+    "options": [
+     "Bart Starr",
+     "Vince Lombardi",
+     "Paul Hornung",
+     "Ray Nitschke"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Bart_Starr"
+   },
+   {
+    "q": "Which undrafted rookie cornerback made a goal-line interception to win Super Bowl XLIX?",
+    "answer": "Malcolm Butler",
+    "options": [
+     "Malcolm Butler",
+     "Richard Sherman",
+     "Darrelle Revis",
+     "Ty Law"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Malcolm_Butler"
+   },
+   {
+    "q": "Which wide receiver holds the Super Bowl career record for receiving yards?",
+    "answer": "Jerry Rice",
+    "options": [
+     "Jerry Rice",
+     "Lynn Swann",
+     "Randy Moss",
+     "Michael Irvin"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.guinnessworldrecords.com/world-records/75403-most-yards-receiving-in-a-super-bowl-career-amf"
+   },
+   {
+    "q": "Which Steelers receiver caught a toe-tap touchdown in the corner to win Super Bowl XLIII?",
+    "answer": "Santonio Holmes",
+    "options": [
+     "Santonio Holmes",
+     "Hines Ward",
+     "Antonio Brown",
+     "Lynn Swann"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Santonio_Holmes"
+   },
+   {
+    "q": "Which Dallas linebacker is the only Super Bowl MVP from the losing team?",
+    "answer": "Chuck Howley",
+    "options": [
+     "Chuck Howley",
+     "Lee Roy Jordan",
+     "Bob Lilly",
+     "Randy White"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Chuck_Howley"
+   },
+   {
+    "q": "Which running back was named MVP of Super Bowl LX in February 2026?",
+    "answer": "Kenneth Walker III",
+    "options": [
+     "Kenneth Walker III",
+     "Derrick Henry",
+     "Saquon Barkley",
+     "Christian McCaffrey"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.npr.org/2026/02/08/g-s1-109268/seahawks-super-bowl-title"
+   }
+  ]
+ },
+ {
+  "name": "Halftime Shows",
+  "questions": [
+   {
+    "q": "Which pop star's halftime show in 2015 made a dancing 'Left Shark' go viral?",
+    "answer": "Katy Perry",
+    "options": [
+     "Katy Perry",
+     "Taylor Swift",
+     "Lady Gaga",
+     "Beyonce"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl_XLIX_halftime_show"
+   },
+   {
+    "q": "Which 'King of Pop' headlined the Super Bowl XXVII halftime show in 1993?",
+    "answer": "Michael Jackson",
+    "options": [
+     "Michael Jackson",
+     "Elvis Presley",
+     "Prince",
+     "Stevie Wonder"
+    ],
+    "difficulty": "easy",
+    "source": "https://www.si.com/nfl/year-by-year-list-of-super-bowl-halftime-show-performers"
+   },
+   {
+    "q": "Which singer revealed she was pregnant during her Super Bowl halftime show in 2023?",
+    "answer": "Rihanna",
+    "options": [
+     "Rihanna",
+     "Beyonce",
+     "Adele",
+     "Pink"
+    ],
+    "difficulty": "easy",
+    "source": "https://www.axios.com/2023/02/13/rihanna-pregnant-super-bowl-halftime-show"
+   },
+   {
+    "q": "Which singer played 'Purple Rain' in a real rainstorm at the Super Bowl XLI halftime show?",
+    "answer": "Prince",
+    "options": [
+     "Prince",
+     "Bruno Mars",
+     "Bon Jovi",
+     "Whitney Houston"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl_XLI_halftime_show"
+   },
+   {
+    "q": "Which two singers shared the Super Bowl LIV halftime show in Miami in 2020?",
+    "answer": "Shakira and Jennifer Lopez",
+    "options": [
+     "Shakira and Jennifer Lopez",
+     "Lady Gaga and Madonna",
+     "Beyonce and Rihanna",
+     "Katy Perry and Pink"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.si.com/nfl/year-by-year-list-of-super-bowl-halftime-show-performers"
+   },
+   {
+    "q": "Which R&B singer headlined the Super Bowl LVIII halftime show in Las Vegas?",
+    "answer": "Usher",
+    "options": [
+     "Usher",
+     "The Weeknd",
+     "Bruno Mars",
+     "Chris Brown"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.npr.org/2024/02/11/1229431357/usher-super-bowl-halftime"
+   },
+   {
+    "q": "Which rapper headlined the Super Bowl LIX halftime show in New Orleans in 2025?",
+    "answer": "Kendrick Lamar",
+    "options": [
+     "Kendrick Lamar",
+     "Drake",
+     "Eminem",
+     "Snoop Dogg"
+    ],
+    "difficulty": "medium",
+    "source": "https://africa.espn.com/nfl/story/_/id/41193697/who-performed-super-bowl-half-show-all-list"
+   },
+   {
+    "q": "Which former Beatle headlined the Super Bowl XXXIX halftime show in 2005?",
+    "answer": "Paul McCartney",
+    "options": [
+     "Paul McCartney",
+     "Ringo Starr",
+     "Elton John",
+     "Mick Jagger"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.si.com/nfl/year-by-year-list-of-super-bowl-halftime-show-performers"
+   },
+   {
+    "q": "Which band headlined the Super Bowl LIII halftime show in Atlanta in 2019?",
+    "answer": "Maroon 5",
+    "options": [
+     "Maroon 5",
+     "Coldplay",
+     "Imagine Dragons",
+     "Red Hot Chili Peppers"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.si.com/nfl/year-by-year-list-of-super-bowl-halftime-show-performers"
+   },
+   {
+    "q": "Who headlined the Super Bowl LX halftime show in February 2026, singing in Spanish?",
+    "answer": "Bad Bunny",
+    "options": [
+     "Bad Bunny",
+     "J Balvin",
+     "Ricky Martin",
+     "Daddy Yankee"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.nbcnewyork.com/super-bowl/super-bowl-halftime-show-performers-history-bad-bunny/6454590/"
+   }
+  ]
+ },
+ {
+  "name": "Commercials & Game Day Food",
+  "questions": [
+   {
+    "q": "Americans eat more than a billion of which chicken snack on Super Bowl Sunday?",
+    "answer": "Chicken wings",
+    "options": [
+     "Chicken wings",
+     "Chicken nuggets",
+     "Chicken tenders",
+     "Chicken sandwiches"
+    ],
+    "difficulty": "easy",
+    "source": "https://www.thepoultrysite.com/news/2026/01/super-bowl-wing-consumption-seen-rising-to-1-48-billion"
+   },
+   {
+    "q": "Guacamole, a favorite game day dip, is made mostly from which fruit?",
+    "answer": "Avocado",
+    "options": [
+     "Avocado",
+     "Lime",
+     "Green apple",
+     "Kiwi"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Guacamole"
+   },
+   {
+    "q": "Which brand's Super Bowl ads are famous for their big Clydesdale horses?",
+    "answer": "Budweiser",
+    "options": [
+     "Budweiser",
+     "Pepsi",
+     "Doritos",
+     "Coca-Cola"
+    ],
+    "difficulty": "easy",
+    "source": "https://www.mentalfloss.com/food/beer/budweiser-clydesdales-history"
+   },
+   {
+    "q": "Super Bowl Sunday is often called America's second-biggest food day after which holiday?",
+    "answer": "Thanksgiving",
+    "options": [
+     "Thanksgiving",
+     "Christmas",
+     "Fourth of July",
+     "Halloween"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl_Sunday"
+   },
+   {
+    "q": "Which country grows most of the avocados Americans eat for the Super Bowl?",
+    "answer": "Mexico",
+    "options": [
+     "Mexico",
+     "Brazil",
+     "Spain",
+     "Canada"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.smithsonianmag.com/arts-culture/how-did-avocados-become-the-official-super-bowl-food-8332793/"
+   },
+   {
+    "q": "Which company showed its famous '1984' ad during Super Bowl XVIII to launch the Macintosh?",
+    "answer": "Apple",
+    "options": [
+     "Apple",
+     "IBM",
+     "Microsoft",
+     "Atari"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/1984_(advertisement)"
+   },
+   {
+    "q": "In a classic Super Bowl ad, 'Mean' Joe Greene tossed his jersey to a boy who gave him which drink?",
+    "answer": "Coca-Cola",
+    "options": [
+     "Coca-Cola",
+     "Pepsi",
+     "Gatorade",
+     "Milk"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Hey_Kid,_Catch!"
+   },
+   {
+    "q": "Which car company's 2011 Super Bowl ad showed a kid in a Darth Vader costume 'using the Force'?",
+    "answer": "Volkswagen",
+    "options": [
+     "Volkswagen",
+     "Toyota",
+     "Chevrolet",
+     "Honda"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.thedrum.com/news/2016/03/31/2011-volkswagen-helps-pint-sized-darth-vader-feel-the-force"
+   },
+   {
+    "q": "Who made the commercials in Doritos' 'Crash the Super Bowl' contest?",
+    "answer": "Fans",
+    "options": [
+     "Fans",
+     "Hollywood directors",
+     "NFL players",
+     "Pixar animators"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Crash_the_Super_Bowl"
+   },
+   {
+    "q": "During the 2013 Super Bowl blackout, which cookie brand tweeted 'You can still dunk in the dark'?",
+    "answer": "Oreo",
+    "options": [
+     "Oreo",
+     "Chips Ahoy!",
+     "Nutter Butter",
+     "Girl Scout Cookies"
+    ],
+    "difficulty": "hard",
+    "source": "https://digiday.com/marketing/oral-history-oreo-tweet/"
+   }
+  ]
+ },
+ {
+  "name": "Teams & Stadiums",
+  "questions": [
+   {
+    "q": "SoFi Stadium, host of Super Bowl LXI, is in which US state?",
+    "answer": "California",
+    "options": [
+     "California",
+     "Texas",
+     "Florida",
+     "Arizona"
+    ],
+    "difficulty": "easy",
+    "source": "https://www.nfl.com/news/super-bowl-lxi-event-info-overview"
+   },
+   {
+    "q": "Lambeau Field, home of the Packers, is in which US state?",
+    "answer": "Wisconsin",
+    "options": [
+     "Wisconsin",
+     "Minnesota",
+     "Michigan",
+     "Illinois"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Lambeau_Field"
+   },
+   {
+    "q": "The NFL team called the Chiefs plays in which city?",
+    "answer": "Kansas City",
+    "options": [
+     "Kansas City",
+     "Denver",
+     "Phoenix",
+     "Oklahoma City"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Kansas_City_Chiefs"
+   },
+   {
+    "q": "Which NFL team is nicknamed 'America's Team'?",
+    "answer": "Dallas Cowboys",
+    "options": [
+     "Dallas Cowboys",
+     "New York Giants",
+     "Chicago Bears",
+     "Washington Commanders"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/America%27s_Team"
+   },
+   {
+    "q": "Which team was the first to play and win a Super Bowl in its own home stadium?",
+    "answer": "Tampa Bay Buccaneers",
+    "options": [
+     "Tampa Bay Buccaneers",
+     "Los Angeles Rams",
+     "Miami Dolphins",
+     "New Orleans Saints"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.buccaneers.com/news/bucs-win-super-bowl-55-chiefs-31-9-final-score-champions"
+   },
+   {
+    "q": "Which team won Super Bowl LVI in 2022 at SoFi Stadium, its regular home field?",
+    "answer": "Los Angeles Rams",
+    "options": [
+     "Los Angeles Rams",
+     "Cincinnati Bengals",
+     "Los Angeles Chargers",
+     "Las Vegas Raiders"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl_LVI"
+   },
+   {
+    "q": "Levi's Stadium in Santa Clara, host of Super Bowl 50, is the home of which team?",
+    "answer": "San Francisco 49ers",
+    "options": [
+     "San Francisco 49ers",
+     "Oakland Raiders",
+     "Los Angeles Rams",
+     "Seattle Seahawks"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Levi%27s_Stadium"
+   },
+   {
+    "q": "Which stadium hosted Super Bowl LVIII in Las Vegas?",
+    "answer": "Allegiant Stadium",
+    "options": [
+     "Allegiant Stadium",
+     "Caesars Superdome",
+     "State Farm Stadium",
+     "Mercedes-Benz Stadium"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Super_Bowl_LVIII"
+   },
+   {
+    "q": "Which team's fans wave yellow 'Terrible Towels' at games?",
+    "answer": "Pittsburgh Steelers",
+    "options": [
+     "Pittsburgh Steelers",
+     "Green Bay Packers",
+     "Cleveland Browns",
+     "Baltimore Ravens"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Terrible_Towel"
+   },
+   {
+    "q": "The Buffalo Bills reached and lost how many Super Bowls in a row in the early 1990s?",
+    "answer": "4",
+    "options": [
+     "4",
+     "2",
+     "3",
+     "5"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Buffalo_Bills"
+   }
+  ]
+ }
+]
