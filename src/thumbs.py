@@ -22,8 +22,21 @@ MAX_BYTES = 1_900_000
 PALETTES = [((255, 60, 60), (120, 0, 40)), ((255, 170, 0), (140, 40, 0)), ((40, 120, 255), (10, 20, 100)), ((160, 60, 255), (50, 10, 100))]
 
 
-def short_text(text, max_words=5):
-    return " ".join(text.upper().split()[:max_words])
+WEAK = {"A", "AN", "AND", "ARE", "BUT", "CAN", "FOR", "HOW", "IN", "IS", "OF", "ON", "OR", "THAT", "THE", "TO", "WILL",
+        "WITH", "YOU", "YOUR"}
+
+
+def short_text(text, max_words=5, whole=0):
+    """Upper-case, at most max_words words. A text of up to `whole` words is kept whole (the style's wrap shrinks the
+    font), so a 6-7 word hook is never cut mid-phrase ("CAN YOU BEAT THE AVERAGE" lost "SCORE?"). A cut text drops
+    dangling small words at the end ("FACTS THAT SOUND FAKE BUT" -> "FACTS THAT SOUND FAKE")."""
+    words = text.upper().split()
+    if len(words) <= max(max_words, whole):
+        return " ".join(words)
+    words = words[:max_words]
+    while len(words) > 2 and words[-1].strip(",.:;!?-") in WEAK:
+        words.pop()
+    return " ".join(words)
 
 
 def video_frame(video, path, at=8.0):
@@ -154,7 +167,8 @@ FN = {"frame": style_frame, "split": style_split, "words_portrait": style_words_
 def make(path, text, style="frame", frame=None, n=None, seed=0, cutout=None, thumb_text=None):
     """Render the thumbnail to `path` (JPG, <2 MB). Returns the path. thumb_text (writer field) feeds words_portrait."""
     rng = np.random.default_rng(seed)
-    words = (short_text(thumb_text, 5) if thumb_text else short_text(text, 4)) if style == "words_portrait" else short_text(text)
+    words = ((short_text(thumb_text, 5) if thumb_text else short_text(text, 4)) if style == "words_portrait"
+             else short_text(text, 5, whole=9 if style == "split" else 7))  # split has 4 lines, frame 2
     im = FN.get(style, style_frame)(words, frame, n, rng, cutout).convert("RGB")
     for q in (92, 85, 78, 70, 60):
         im.save(path, "JPEG", quality=q, optimize=True)
