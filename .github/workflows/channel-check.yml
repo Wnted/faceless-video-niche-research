@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       channel: {description: 'quiz or facts', default: quiz, type: choice, options: [quiz, facts]}
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -19,3 +19,7 @@ jobs:
           YT_CLIENT_ID: ${{ inputs.channel == 'quiz' && secrets.YT_CLIENT_ID || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ inputs.channel == 'quiz' && secrets.YT_CLIENT_SECRET || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
         run: python src/channel_layout.py check
+      - run: |
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add channel-kits; git commit -qm "channel-kits: ${{ inputs.channel }} YouTube avatar" || exit 0
+          git pull -q --rebase && git push -q

@@ -282,7 +282,14 @@ if __name__ == "__main__":
         c = (_branding(yt)[1].get("channel") or {})
         sn = (yt.channels().list(part="snippet", mine=True).execute().get("items") or [{}])[0].get("snippet") or {}
         print("title:", sn.get("title"), "| handle:", sn.get("customUrl"))
-        print("avatar:", ((sn.get("thumbnails") or {}).get("high") or {}).get("url"))
+        av = ((sn.get("thumbnails") or {}).get("high") or {}).get("url")
+        print("avatar:", av)
+        if av:  # keep a copy for other platforms' profiles (TikTok kit)
+            import requests
+            r = requests.get(av.split("=")[0] + "=s800-c-k-c0x00ffffff-no-rj", timeout=30)
+            if r.ok:
+                out = Path(__file__).resolve().parent.parent / "channel-kits" / funnel.channel() / "youtube_avatar.jpg"
+                out.parent.mkdir(parents=True, exist_ok=True); out.write_bytes(r.content); print("avatar saved:", out, len(r.content))
         print("trailer:", c.get("unsubscribedTrailer"))
         st = (yt.channels().list(part="status", mine=True).execute().get("items") or [{}])[0].get("status") or {}
         print("longUploadsStatus:", st.get("longUploadsStatus"), "| madeForKids:", st.get("madeForKids"))
