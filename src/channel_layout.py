@@ -280,6 +280,9 @@ if __name__ == "__main__":
     elif sys.argv[1:2] == ["check"]:  # read-only: what the channel page really holds (2 units)
         yt = funnel.client()
         c = (_branding(yt)[1].get("channel") or {})
+        sn = (yt.channels().list(part="snippet", mine=True).execute().get("items") or [{}])[0].get("snippet") or {}
+        print("title:", sn.get("title"), "| handle:", sn.get("customUrl"))
+        print("avatar:", ((sn.get("thumbnails") or {}).get("high") or {}).get("url"))
         print("trailer:", c.get("unsubscribedTrailer"))
         st = (yt.channels().list(part="status", mine=True).execute().get("items") or [{}])[0].get("status") or {}
         print("longUploadsStatus:", st.get("longUploadsStatus"), "| madeForKids:", st.get("madeForKids"))
