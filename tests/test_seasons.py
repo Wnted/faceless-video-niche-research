@@ -157,8 +157,8 @@ def test_heart_has_no_cleft_gap():
     assert all(im.getpixel((200, y)) == (255, 255, 255) for y in range(200 - int(142 * 0.3) + 2, 200 + int(142 * 1.1)))
 
 
-# --- Super Bowl (LXI Sun Feb 14 2027): Jan 10-Feb 14, before Valentine's in SEASONS
-@pytest.mark.parametrize("day,made,kind", [(d(1, 9, 2027), [], None), (d(1, 10, 2027), [], "superbowl"),
+# --- Super Bowl (LXI Sun Feb 14 2027): Jan 6-Feb 14, before Valentine's in SEASONS
+@pytest.mark.parametrize("day,made,kind", [(d(1, 5, 2027), [], None), (d(1, 6, 2027), [], "superbowl"), (d(1, 9, 2027), [], "superbowl"),
                                            (d(1, 13, 2027), [], "superbowl"), (d(2, 14, 2027), [], "superbowl"),
                                            (d(2, 15, 2027), [], None),
                                            (d(1, 13, 2027), mk("superbowl-2027"), "valentines"),

@@ -529,7 +529,7 @@ NY_SPEC = dict(
 
 
 # --- Seasonal Valentine's Day episode (2026-12-21): "valentines day trivia" / "valentines quiz" for couples and families.
-# Jan 10-Feb 14 (UTC, SEASONS), once per year (tag valentines-<year>). data/valentines_trivia.json, 6 rounds x 10.
+# Jan 6-Feb 14 (UTC, SEASONS), once per year (tag valentines-<year>). data/valentines_trivia.json, 6 rounds x 10.
 VAL_BANK = ROOT / "data" / "valentines_trivia.json"
 VAL_THEME = ((206, 38, 96), (92, 8, 40), (255, 244, 248), (255, 200, 220), (110, 10, 48), (255, 255, 255))  # pink -> deep red
 VAL_DROP = ["Hearts & Biology", "Chocolate & Flowers"]  # trimmed first
@@ -609,12 +609,12 @@ VAL_SPEC = dict(
 
 # --- Seasonal Super Bowl episode (2026-12-21): "super bowl trivia" / "football quiz" for game day parties.
 # Super Bowl LXI is Sunday Feb 14 2027 at SoFi Stadium (nfl.com event page). Window = 5 weeks before -> game day:
-# Jan 10-Feb 14 (UTC, SEASONS), once per season (tag superbowl-<game year>). Update SB_OPEN / SB_CLOSE when the
+# Jan 6-Feb 14 (UTC, SEASONS), once per season (tag superbowl-<game year>). Update SB_OPEN / SB_CLOSE when the
 # next game date is set (LXII, Feb 2028). Drawn shapes only: no NFL / team logos, no trophy image.
 SB_BANK = ROOT / "data" / "superbowl_trivia.json"
 SB_THEME = ((40, 128, 58), (10, 62, 26), (255, 250, 240), (232, 196, 150), (92, 50, 22), (255, 255, 255))  # field green + leather
 SB_DROP = ["Teams & Stadiums", "Famous Plays & MVPs"]  # trimmed first
-SB_OPEN, SB_CLOSE = (1, 10), (2, 14)
+SB_OPEN, SB_CLOSE = (1, 6), (2, 14)  # opens on a Wed slot ~5.5 weeks out (Jacob 12-21: lead time for search)
 SB = dict(XMAS,
     hooks=["Game Day Football Quiz", "Are You a Super Bowl Expert?", "Can You Beat Your Friends?"],
     tiers=[("0-19", "Rookie"), ("20-29", "Starter"), ("30-39", "Pro Bowler"),

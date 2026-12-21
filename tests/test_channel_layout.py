@@ -177,8 +177,10 @@ def test_seasonal_episode_preferred_in_its_window(tmp_path, monkeypatch):
     assert channel_layout.season_tag(dt.datetime(2027, 1, 13)) == "valentines-2027"
     assert channel_layout.season_tag(dt.datetime(2027, 2, 15)) is None
     assert channel_layout.season_tags(dt.datetime(2027, 1, 13)) == ["valentines-2027", "superbowl-2027"]
+    assert channel_layout.season_tags(dt.datetime(2027, 1, 6)) == ["superbowl-2027"]
+    assert channel_layout.season_tags(dt.datetime(2027, 1, 5)) == []
     assert channel_layout.season_tags(dt.datetime(2027, 2, 14)) == ["valentines-2027", "superbowl-2027"]
-    assert channel_layout.season_tags(dt.datetime(2027, 1, 9)) == []
+    assert channel_layout.season_tags(dt.datetime(2027, 1, 9)) == ["superbowl-2027"]
 
 
 def test_refresh_calls_layout_and_survives_failure(tmp_path, monkeypatch):

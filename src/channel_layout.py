@@ -45,6 +45,8 @@ def season_tags(now):
     tags = []
     if (m == 1 and 10 <= d) or (m == 2 and d <= 14):  # Valentine's + Super Bowl (game Feb 14 2027) share the window;
         tags += [f"valentines-{y}", f"superbowl-{y}"]  # Valentine's is made second (newer), so it leads
+    elif m == 1 and 6 <= d:  # Super Bowl opens Jan 6, Valentine's Jan 10
+        tags.append(f"superbowl-{y}")
     if (m == 12 and d >= 21) or (m == 1 and d == 1):
         tags.append(f"newyear-{y + 1 if m == 12 else y}")
     if (m == 11 and d >= 15) or (m == 12 and d <= 24):
