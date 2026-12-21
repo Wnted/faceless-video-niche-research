@@ -7,7 +7,8 @@ Per channel env (set by .github/workflows/report.yml):
 Cost: videos.list part=statistics,snippet,status,contentDetails, 50 ids per call = 1 quota unit per call.
 Writes state/report.md and state/report_history.json ({date: {channel: {video_id: views}}}; long-form watch minutes
 under "_watch_<ch>_long": {video_id: minutes}, which learn.py uses as the long-form reward; retention per video under
-"_ret_<ch>": {video_id: {"avg_s", "avg_pct"}}, which learn.py copies onto state/videos*.json records, not into the reward).
+"_ret_<ch>": {video_id: {"avg_s", "avg_pct"}}, which learn.py copies onto state/videos*.json records, not into the reward;
+long-form traffic sources under "_src_<ch>_long" (watchtime.sources), which learn.py copies onto the records as "src").
 """
 import datetime as dt, json, os, re, sys
 from pathlib import Path
@@ -112,6 +113,55 @@ def retention_snap(watch):
     return out
 
 
+def video_url(ch, v):
+    """Long-form (records from *_long files, or format longform*) -> watch?v=; Shorts keep /shorts/."""
+    fmt = str(((v or {}).get("arms") or {}).get("format") or "")
+    if str(ch or "").endswith("_long") or fmt.startswith("longform"): return f"https://youtube.com/watch?v={v['id']}"
+    return f"https://youtube.com/shorts/{v['id']}"
+
+
+SRC_NAMES = {"YT_SEARCH": "YouTube search", "RELATED_VIDEO": "Suggested videos", "SHORTS": "Shorts feed", "EXT_URL": "External (site/Pinterest)",
+             "YT_CHANNEL": "Channel pages", "SUBSCRIBER": "Subscribers/home", "BROWSE": "Browse features", "YT_OTHER_PAGE": "Other YouTube",
+             "NO_LINK_OTHER": "Direct/unknown", "PLAYLIST": "Playlists", "END_SCREEN": "End screens", "NOTIFICATION": "Notifications"}
+
+
+def all_titles():
+    """{video_id: title} from every state/videos*.json (Shorts + long-form)."""
+    t = {}
+    for p in sorted(STATE.glob("videos*.json")):
+        for v in load_json(p, []):
+            if isinstance(v, dict) and v.get("id") and v.get("title"): t[v["id"]] = v["title"]
+    return t
+
+
+def traffic_section(ch, src, titles=None):
+    """'Long-form traffic (28 d)' from watchtime.sources (report_history "_src_<ch>"). [] when there is no data."""
+    chan = (src or {}).get("channel") or {}
+    if not chan: return []
+    titles = titles or {}
+    tot_v = sum(x.get("views", 0) for x in chan.values())
+    L = ["**Long-form traffic (28 d)**" + ("" if src.get("channel_level") else " (summed over the last 10 long-forms)"), "",
+         "| Source | Views | Watch min | Share |", "|---|---:|---:|---:|"]
+    for t, x in sorted(chan.items(), key=lambda kv: -kv[1].get("views", 0)):
+        L.append(f"| {SRC_NAMES.get(t, t)} | {x.get('views', 0):,} | {x.get('minutes', 0):,.0f} | {x.get('views', 0) / max(1, tot_v):.0%} |")
+    L.append("")
+    agg = lambda types: sorted(((d, n) for k in types for d, n in _sum_detail(src, k).items()), key=lambda kv: -kv[1])
+    terms = agg(["YT_SEARCH"])
+    L += ["**Top YouTube search terms**", ""] + ([f"- {d.replace('|', '/')[:80]}: {n:,} views" for d, n in terms[:10]] or ["- none yet"]) + [""]
+    refs = agg(["RELATED_VIDEO", "SHORTS"])
+    L += ["**Videos that sent viewers**", ""]
+    L += [f"- [{str(titles.get(d) or d).replace('|', '/')[:70]}](https://youtube.com/watch?v={d}): {n:,} views" for d, n in refs[:10]] or ["- none yet"]
+    L += ["", f"Shorts -> long-form: {chan.get('SHORTS', {}).get('views', 0):,} views; external (site/Pinterest): {chan.get('EXT_URL', {}).get('views', 0):,} views", ""]
+    return L
+
+
+def _sum_detail(src, t):
+    acc = {}
+    for per in ((src or {}).get("detail") or {}).values():
+        for d, n in per.get(t, []): acc[d] = acc.get(d, 0) + int(n or 0)
+    return acc
+
+
 def _avg(xs, fmt):
     xs = [x for x in xs if x is not None]
     return fmt.format(sum(xs) / len(xs)) if xs else "-"
@@ -141,7 +191,7 @@ def channel_section(ch, vids, stats, hist, today, watch=None):
     def table(title, rs):
         out = [f"**{title}**", "", "| Views | Likes | Avg % viewed | Avg s | Title | Arms |", "|---:|---:|---:|---:|---|---|"]
         for r in rs:
-            out.append(f"| {r['views']:,} | {r['likes']} | {_avg([r.get('avg_pct')], '{:.0f}%')} | {_avg([r.get('avg_s')], '{:.0f}')} | [{r['title'].replace('|', '/')[:70]}](https://youtube.com/shorts/{r['id']}) | {arm_label(r.get('arms', {}))} |")
+            out.append(f"| {r['views']:,} | {r['likes']} | {_avg([r.get('avg_pct')], '{:.0f}%')} | {_avg([r.get('avg_s')], '{:.0f}')} | [{r['title'].replace('|', '/')[:70]}]({video_url(ch, r)}) | {arm_label(r.get('arms', {}))} |")
         return out + [""]
     L += table("Best 5", rows[:5])
     if len(rows) > 5: L += table("Worst 5", rows[::-1][:5])
@@ -456,7 +506,7 @@ def duds_section(chans, now=None):
             fp, arms = v.get("fp") or {}, v.get("arms") or {}
             g = lambda k: str(fp.get(k) or arms.get(k) or "-").replace("|", "/")[:40]
             age = f"{v['_age_h']:.0f} h" if v["_age_h"] < 48 else f"{v['_age_h'] / 24:.0f} d"
-            L.append(f"| [{v['id']}](https://youtube.com/shorts/{v['id']}) | {v['_views']} | {age} | {str(v.get('title', '')).replace('|', '/')[:60]} | "
+            L.append(f"| [{v['id']}]({video_url(ch, v)}) | {v['_views']} | {age} | {str(v.get('title', '')).replace('|', '/')[:60]} | "
                      f"{g('title_pattern')} | {g('hook_layout')} | {g('voice')} | {g('format')} | {g('length')} |")
         L.append("")
     return L
@@ -563,6 +613,13 @@ def main():
             if ret: snap["_ret_" + ch] = ret  # learn.py copies onto video records (not the reward)
         watch_by[ch] = watch
         sections[ch] = channel_section(ch, vids, stats, hist, today, watch)
+        if ch.endswith("_long") and token:  # where long-form views come from (fails soft to no section)
+            try:
+                src = watchtime.sources([v["id"] for v in vids if v.get("id") and not v.get("dead")], token)
+                if src:
+                    snap["_src_" + ch] = src  # learn.py copies the type mix onto the records as "src"
+                    sections[ch] += traffic_section(ch, src, {**all_titles(), **{i: t for c in titles_by.values() for i, t in c.items() if t}})
+            except Exception as e: print(f"[{ch}] traffic sources skipped: {type(e).__name__}: {str(e)[:120]}")
         if ch.endswith("_long"):
             try: sections[ch] += autothumbs_section(ch, vids)
             except Exception as e: print(f"[{ch}] autothumbs skipped: {type(e).__name__}: {str(e)[:120]}")
