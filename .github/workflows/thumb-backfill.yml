@@ -9,6 +9,7 @@ on:
     inputs:
       channel: {description: 'quiz or facts', required: true, default: 'quiz', type: choice, options: [quiz, facts]}
       dry: {description: "'plan' = render only (artifact); 'false' = set thumbnails + save state", default: 'plan', type: choice, options: [plan, 'false']}
+      before: {description: 'Only videos published before this ISO date (later uploads already got their own thumbnail)', default: '2026-12-21', type: string}
   push:   # smoke test: always dry=plan for both channels (renders, never writes)
     branches: [main, pacer/thumb-backfill]
     paths: [tools/thumb_backfill.py, src/thumbs.py, .github/workflows/thumb-backfill.yml]
@@ -16,6 +17,7 @@ permissions: {contents: write}
 concurrency: {group: "${{ github.event_name == 'workflow_dispatch' && inputs.dry == 'false' && 'state-thumb-backfill' || format('dry-{0}', github.run_id) }}"}
 env:
   DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || 'plan' }}
+  BEFORE: ${{ github.event_name == 'workflow_dispatch' && inputs.before || '2026-12-21' }}
 jobs:
   backfill:
     runs-on: ubuntu-latest
@@ -33,10 +35,11 @@ jobs:
       - name: Render (and set when dry=false)
         env:
           CHANNEL: ${{ matrix.channel }}
-          YT_REFRESH_TOKEN: ${{ matrix.channel == 'quiz' && secrets.YT_REFRESH_TOKEN || matrix.channel == 'facts' && secrets.YT_REFRESH_TOKEN_FACTS || '' }}
-          YT_CLIENT_ID: ${{ matrix.channel == 'quiz' && secrets.YT_CLIENT_ID || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ matrix.channel == 'quiz' && secrets.YT_CLIENT_SECRET || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
-        run: python tools/thumb_backfill.py ${{ matrix.channel }} --dry ${{ env.DRY }} --out out/thumb-backfill
+          # secrets only reach the step on a write run: a plan run has no way to build a YouTube client
+          YT_REFRESH_TOKEN: ${{ env.DRY == 'false' && (matrix.channel == 'quiz' && secrets.YT_REFRESH_TOKEN || matrix.channel == 'facts' && secrets.YT_REFRESH_TOKEN_FACTS || '') || '' }}
+          YT_CLIENT_ID: ${{ env.DRY == 'false' && (matrix.channel == 'quiz' && secrets.YT_CLIENT_ID || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID) || '' }}
+          YT_CLIENT_SECRET: ${{ env.DRY == 'false' && (matrix.channel == 'quiz' && secrets.YT_CLIENT_SECRET || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET) || '' }}
+        run: python tools/thumb_backfill.py ${{ matrix.channel }} --dry "$DRY" --before "$BEFORE" --out out/thumb-backfill
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "thumb-backfill-${{ matrix.channel }}-${{ env.DRY }}", path: "out/thumb-backfill/**/*.jpg", retention-days: 14, if-no-files-found: warn}

@@ -24,14 +24,19 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 STATE = ROOT / "state"
 MAX_BYTES = 2_000_000
+VERIFIED = "2026-12-21"  # both channels verified: uploads from here on set their own custom thumbnail at upload time
 
 
 def state_path(ch):
     return STATE / f"videos_{ch}_long.json"
 
 
-def todo(records):
-    return [r for r in records if r.get("id") and not r.get("dead") and "thumb_set" not in r]
+def todo(records, before=VERIFIED):
+    """Live records without "thumb_set" published before `before`. The cutoff matters: a video uploaded after the
+    verification already has its real custom thumbnail (upload_youtube.py does not mark thumb_set), and its
+    maxresdefault IS that thumbnail, so re-rendering it would stack new text on the old thumbnail."""
+    return [r for r in records if r.get("id") and not r.get("dead") and "thumb_set" not in r
+            and str(r.get("published") or "9999") < before]
 
 
 def seed_of(vid):
@@ -39,8 +44,12 @@ def seed_of(vid):
 
 
 def count_from_title(title):
-    m = re.match(r"\s*(\d+)", title or "")
-    return int(m.group(1)) if m else None
+    """Question count from the title: "49 Trivia Questions", "Guess the Flag & Emoji Quiz - 80 Questions",
+    "Only 1% Get 100/100 | 100 Question Worksheet Quiz #3", "How Smart Are You? 90+ Question ... Test #2"."""
+    for pat in (r"(\d+)\+?\s+(?:[A-Za-z&]+\s+){0,2}Questions?\b", r"^\s*(\d+)", r"(\d+)/\1\b", r"(?<![#\d])(\d+)(?![\d%])"):
+        m = re.search(pat, title or "", re.I)
+        if m: return int(m.group(1))
+    return None
 
 
 def yt_frame(vid, path, fetch=None):
@@ -134,15 +143,18 @@ def set_thumb(yt, vid, jpg):
     yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(jpg), mimetype="image/jpeg")).execute()
 
 
-def run(ch, dry="plan", out="out/thumb-backfill", yt=None, path=None, frame_fn=yt_frame, setter=set_thumb, today=None):
+def run(ch, dry="plan", out="out/thumb-backfill", yt=None, path=None, frame_fn=yt_frame, setter=set_thumb, today=None,
+        before=VERIFIED):
     """Returns {"rendered": [...], "set": [...], "failed": [...]}."""
     path = Path(path or state_path(ch))
     out = Path(out) / ch; out.mkdir(parents=True, exist_ok=True)
     records = json.loads(path.read_text(encoding="utf-8"))
     res = {"rendered": [], "set": [], "failed": []}
-    items = todo(records)
-    print(f"thumb_backfill {ch}: {len(items)} of {len(records)} records need a custom thumbnail (dry={dry})")
-    if dry != "plan" and items and yt is None:
+    if dry not in ("plan", "false"):
+        raise SystemExit(f"--dry must be plan or false, not {dry!r}")
+    items = todo(records, before)
+    print(f"thumb_backfill {ch}: {len(items)} of {len(records)} records need a custom thumbnail (dry={dry}, published < {before})")
+    if dry == "false" and items and yt is None:
         import os
         os.environ.setdefault("CHANNEL", ch)
         import funnel
@@ -155,7 +167,7 @@ def run(ch, dry="plan", out="out/thumb-backfill", yt=None, path=None, frame_fn=y
             print(f"rendered {vid} kind={kind_of(ch, rec)} style={style} bytes={Path(jpg).stat().st_size} -> {jpg}")
         except Exception as e:
             print(f"::warning::thumb_backfill {ch} {vid}: render failed: {str(e)[:200]}"); res["failed"].append(vid); continue
-        if dry == "plan":
+        if dry != "false":
             continue
         try:
             setter(yt, vid, jpg)
@@ -176,8 +188,9 @@ def main():
     ap.add_argument("channel", choices=["quiz", "facts"])
     ap.add_argument("--dry", default="plan", choices=["plan", "false"])
     ap.add_argument("--out", default=str(ROOT / "out" / "thumb-backfill"))
+    ap.add_argument("--before", default=VERIFIED, help="only videos published before this ISO date/time (default: verification day)")
     a = ap.parse_args()
-    run(a.channel, a.dry, a.out)
+    run(a.channel, a.dry, a.out, before=a.before)
 
 
 if __name__ == "__main__":
