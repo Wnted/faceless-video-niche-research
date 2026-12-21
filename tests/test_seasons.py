@@ -130,3 +130,25 @@ def test_valentines_spec_and_thumbnail(tmp_path):
     L.valentines_thumbnail(p, 60, 3, 2027)
     from PIL import Image
     assert Image.open(p).size == (1280, 720)
+
+
+def test_valentines_year_never_past():
+    tag = L.SEASON_SPECS["valentines"]["tag"]
+    assert tag(d(1, 13, 2027)) == tag(d(2, 14, 2027)) == "valentines-2027"
+    assert tag(d(12, 21)) == "valentines-2027"  # a forced December run plays for the coming Feb 14, not 2026's
+
+
+def test_every_special_hook_fits_the_intro_pill():
+    from PIL import Image, ImageDraw
+    dr = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    for k, sp, *_ in L.SEASONS:
+        for h in sp["es"]["hooks"]:  # pill(..., font Black 70, padx 50) must stay inside the 1920 frame (30 px margin)
+            assert dr.textlength(h.upper(), font=L.font("Black", 70)) + 2 * 50 <= L.W - 60, (k, h)
+
+
+def test_heart_has_no_cleft_gap():
+    from PIL import Image, ImageDraw
+    im = Image.new("RGB", (400, 400)); dr = ImageDraw.Draw(im)
+    L._heart(dr, 200, 200, 150, (0, 0, 255)); L._heart(dr, 200, 200, 142, (255, 255, 255))
+    # the inner heart's centre column, from just below the lobes' touching point to above the tip, is all white
+    assert all(im.getpixel((200, y)) == (255, 255, 255) for y in range(200 - int(142 * 0.3) + 2, 200 + int(142 * 1.1)))
