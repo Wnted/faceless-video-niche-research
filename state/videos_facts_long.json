@@ -7,11 +7,13 @@
    "format": "longform_facts",
    "lf_len": "std",
    "lt_title": "std",
-   "slot": "12-17"
+   "slot": "12-17",
+   "thumb_style": "frame"
   },
   "fp": null,
   "title": "97 Facts That Sound Fake But Are True | Compilation #1",
-  "repaired": "2026-12-19: state push lost in run 50502770629; rebuilt from the run log"
+  "repaired": "2026-12-19: state push lost in run 50502770629; rebuilt from the run log",
+  "thumb_set": "2026-12-21"
  },
  {
   "id": "ZEbYhM6pZ-0",
@@ -26,7 +28,8 @@
    "slot": "18-23"
   },
   "fp": null,
-  "title": "78 Facts That Will Change How You See the World | Compilation #2"
+  "title": "78 Facts That Will Change How You See the World | Compilation #2",
+  "thumb_set": "2026-12-21"
  },
  {
   "id": "_s57BpzHYS0",
@@ -35,10 +38,12 @@
    "voice": "am_adam",
    "format": "longform_explained",
    "script": "001",
-   "slot": "18-23"
+   "slot": "18-23",
+   "thumb_style": "words_portrait"
   },
   "fp": null,
   "title": "The Hidden History of the Zipper, Explained",
-  "alt_title": "Nobody Wanted the Zipper for 20 Years. Here's What Saved It"
+  "alt_title": "Nobody Wanted the Zipper for 20 Years. Here's What Saved It",
+  "thumb_set": "2026-12-21"
  }
 ]
