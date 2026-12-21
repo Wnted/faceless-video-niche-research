@@ -266,5 +266,29 @@
   },
   "script": "146",
   "title": "You're Moving Faster Than a Bullet Right Now #spacefacts #shorts"
+ },
+ {
+  "id": "OXtD_lvlfoE",
+  "published": "2026-12-21T22:55:46.209639+00:00",
+  "arms": {
+   "voice": "am_michael",
+   "style": "1",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "persistent",
+   "labels": "off",
+   "cap_size": "small",
+   "visual_3d": "off",
+   "slot": "18-23"
+  },
+  "fp": {
+   "title_pattern": "why this christmas|L2",
+   "hook_layout": "2|persistent",
+   "caption_look": "small",
+   "voice": "am_michael",
+   "theme_format": "1",
+   "first_clip": "full moon rising"
+  },
+  "script": "149",
+  "title": "Why This Christmas Eve Moon Looks Bigger #spacefacts #shorts"
  }
 ]
