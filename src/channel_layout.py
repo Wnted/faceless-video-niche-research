@@ -281,6 +281,8 @@ if __name__ == "__main__":
         yt = funnel.client()
         c = (_branding(yt)[1].get("channel") or {})
         print("trailer:", c.get("unsubscribedTrailer"))
+        st = (yt.channels().list(part="status", mine=True).execute().get("items") or [{}])[0].get("status") or {}
+        print("longUploadsStatus:", st.get("longUploadsStatus"), "| madeForKids:", st.get("madeForKids"))
         print("keywords:", (c.get("keywords") or "")[:200])
         print("description:", (c.get("description") or "").replace("\n", " | ")[:400])
         for x in yt.channelSections().list(part="snippet,contentDetails", mine=True).execute().get("items") or []:
