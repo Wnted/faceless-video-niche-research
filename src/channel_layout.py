@@ -58,12 +58,16 @@ def long_records(ch):
 def pick_trailer(ch, yt, now=None):
     """Live long-form id for the unsubscribed trailer, or None (= leave the trailer alone)."""
     now = now or dt.datetime.now(dt.timezone.utc)
+    recs = sorted(long_records(ch), key=lambda v: v.get("published", ""), reverse=True)
+    special = {v["id"]: v.get("special") or (v.get("arms") or {}).get("special") for v in recs}
     cands = []
     tag = season_tag(now)
     if tag:
-        cands += [v["id"] for v in sorted(long_records(ch), key=lambda v: v.get("published", ""), reverse=True)
-                  if v.get("special") == tag or (v.get("arms") or {}).get("special") == tag][:1]
+        cands += [v["id"] for v in recs if special[v["id"]] == tag][:1]
     cur = funnel.current(ch, yt)
+    if cur and special.get(cur["id"]) and special.get(cur["id"]) != tag:
+        # out-of-season special (the Christmas quiz in January): the newest regular episode first, the special as fallback
+        cands += [v["id"] for v in recs if not special[v["id"]] and v["id"] not in cands][:1]
     if cur and cur.get("id") not in cands:
         cands.append(cur["id"])
     if not cands:
@@ -72,15 +76,16 @@ def pick_trailer(ch, yt, now=None):
     return next((i for i in cands if s.get(i) == "live"), None)
 
 
+# Dedicated long-form playlist per channel (playlists.playlist_for(<ch>_long)). Channels without one (facts_es puts
+# long-forms in its topic playlists, which are mostly Shorts) get no section and no description link.
+LONG_PLAYLIST = {"quiz": "Trivia Quiz Compilations", "facts": "Facts Compilations"}
+
+
 def playlist_id(ch):
-    try:
-        import playlists
-        title = playlists.playlist_for(ch + "_long", {})[1]
-    except Exception:
-        title = "Trivia Quiz Compilations" if ch == "quiz" else "Facts Compilations"
+    title = LONG_PLAYLIST.get(ch)
     p = ROOT / "state" / f"playlists_{ch}.json"
     try:
-        return json.loads(p.read_text()).get("playlists", {}).get(title) if p.exists() else None
+        return json.loads(p.read_text()).get("playlists", {}).get(title) if title and p.exists() else None
     except Exception:
         return None
 
@@ -111,7 +116,9 @@ def keywords(ch, yt):
     top = sorted(cnt, key=lambda t: (-cnt[t], first[t]))[:10]
     out = ""
     for t in top:
-        t = t.replace('"', "")
+        t = t.replace('"', "").replace("<", "").replace(">", "")  # YouTube rejects < > in channel keywords
+        if not t.strip():
+            continue
         w = f'"{t}"' if " " in t else t
         if len(out) + len(w) + 1 > 500:
             break
