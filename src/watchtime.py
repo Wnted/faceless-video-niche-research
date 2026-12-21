@@ -99,3 +99,50 @@ def format_verdict(rows, now=None):
     win = "NATIVE" if sb >= sa else "COMPILATION"
     act = " -> pause longform.yml (recut Shorts risk the reused-content demonetization)" if win == "NATIVE" else " -> keep both"
     return L + [f"- Verdict ({unit}): {win} wins{act}", ""]
+
+
+# ---------------------------------------------------------------- where long-form views come from (report.py "_src_<ch>_long")
+SRC_DETAIL = ("YT_SEARCH", "RELATED_VIDEO", "YT_CHANNEL", "EXT_URL", "SHORTS")  # types worth a detail query (search terms, ids, sites)
+SRC_MAX_VIDEOS, SRC_DAYS = 10, 28
+
+
+def sources(ids, token, start=None):
+    """Traffic sources for up to 10 long-form videos (last 28 d unless `start`). Returns {} without a token or on any
+    error of the per-video query (403 = token lacks yt-analytics.readonly). Shape:
+      {"start", "end", "channel": {type: {"views", "minutes"}}, "channel_level": bool (False = summed per-video rows),
+       "videos": {id: {type: {"views", "minutes"}}}, "detail": {id: {type: [[detail, views], ...]}}}
+    Detail = search term (YT_SEARCH), video id (RELATED_VIDEO / SHORTS / YT_CHANNEL) or site (EXT_URL)."""
+    ids = [i for i in (ids or []) if i][-SRC_MAX_VIDEOS:]
+    if not (ids and token): return {}
+    end = dt.date.today(); start = start or (end - dt.timedelta(days=SRC_DAYS)).isoformat()
+    span = {"startDate": start, "endDate": end.isoformat()}
+    out = {"start": start, "end": end.isoformat(), "channel": {}, "channel_level": False, "videos": {}, "detail": {}}
+    try:
+        for vid in ids:
+            r = _get(token, **span, dimensions="insightTrafficSourceType", filters=f"video=={vid}",
+                     metrics="views,estimatedMinutesWatched")
+            mix = {str(t): {"views": int(v or 0), "minutes": round(float(m or 0), 1)} for t, v, m in (row[:3] for row in r.get("rows", []))}
+            if mix: out["videos"][vid] = mix
+    except Exception as e:
+        print("long-form traffic sources unavailable (needs yt-analytics.readonly, re-run youtube-auth):", str(e)[:150])
+        return {}
+    for vid, mix in out["videos"].items():  # second query: what's behind the top source types
+        for t in sorted((t for t in SRC_DETAIL if mix.get(t, {}).get("views", 0) > 0), key=lambda t: -mix[t]["views"]):
+            try:
+                r = _get(token, **span, dimensions="insightTrafficSourceDetail", filters=f"video=={vid};insightTrafficSourceType=={t}",
+                         metrics="views", sort="-views", maxResults=10)
+                rows = [[str(d), int(v or 0)] for d, v in (row[:2] for row in r.get("rows", []))]
+                if rows: out["detail"].setdefault(vid, {})[t] = rows
+            except Exception as e: print(f"traffic detail {t} for {vid} skipped:", str(e)[:120])
+    try:  # channel-level mix of all long-form (not only the 10 above); rejected -> sum the per-video rows
+        r = _get(token, **span, dimensions="insightTrafficSourceType", filters="creatorContentType==LONG_FORM",
+                 metrics="views,estimatedMinutesWatched")
+        ch = {str(t): {"views": int(v or 0), "minutes": round(float(m or 0), 1)} for t, v, m in (row[:3] for row in r.get("rows", []))}
+        if ch: out["channel"], out["channel_level"] = ch, True
+    except Exception as e: print("channel-level long-form traffic rejected, summing per-video rows:", str(e)[:120])
+    if not out["channel_level"]:
+        for mix in out["videos"].values():
+            for t, x in mix.items():
+                a = out["channel"].setdefault(t, {"views": 0, "minutes": 0.0})
+                a["views"] += x["views"]; a["minutes"] = round(a["minutes"] + x["minutes"], 1)
+    return out

@@ -177,6 +177,18 @@ def retention(channel):
     return {}
 
 
+def traffic(channel):
+    """Latest long-form traffic-source mix per video {id: {type: views}} from report.py (report_history "_src_<ch>"), or {}.
+    Copied onto the records as "src" (not in the reward)."""
+    try:
+        h = json.loads((ROOT / "state" / "report_history.json").read_text())
+        for d in sorted(h, reverse=True):
+            vids = (h[d].get("_src_" + channel) or {}).get("videos")
+            if vids: return {i: {t: int((x or {}).get("views", 0)) for t, x in mix.items()} for i, mix in vids.items()}
+    except Exception as e: print(f"[{channel}] traffic sources unavailable: {str(e)[:100]}")
+    return {}
+
+
 def reward(views, likes=0, comments=0, ret=1.0):
     """Shorts reward: log views x retention factor (ret_factor, 1.0 = unknown/median), bonus for engagement
     (likes+comments drive the Shorts feed)."""
@@ -232,6 +244,10 @@ def update(channel="quiz"):
         if isinstance(r, dict):
             for k in ("avg_s", "avg_pct"):
                 if r.get(k) is not None: v[k] = r[k]
+    if not short:  # long-form: where the views came from (search, suggested, Shorts, external), for judging levers
+        src = traffic(channel)
+        for v in vids:
+            if v["id"] in src: v["src"] = src[v["id"]]
     scored = []
     for v in ripe:
         if v["id"] not in views: continue
