@@ -52,3 +52,19 @@ def test_recency_respected_and_fallback():
     everything = [{"category": p["name"]} for p in packs]
     c = _draws(DEC20, everything, n=200)
     assert sum(c.values()) == 200 and c["christmas"] > 0
+
+
+def test_new_year_in_season_only():
+    for day in (dt.date(2026, 12, 26), dt.date(2026, 12, 31), dt.date(2027, 1, 2)):
+        c = _draws(day)
+        assert c.most_common(1)[0][0] in ("new_year", "christmas") and c["new_year"] > 60, (day, c.most_common(3))
+    for day in (DEC20, dt.date(2026, 12, 25), dt.date(2027, 1, 3), dt.date(2027, 6, 1)):
+        assert _draws(day)["new_year"] == 0, day
+
+
+def test_new_year_pack_shape():
+    p = WS.find_pack("new_year")
+    qs = p["questions"]
+    assert len(qs) >= 20 and all(len(q["q"]) <= 40 and len(q["a"]) <= 16 for q in qs)
+    assert sum(1 for q in qs if q.get("wrong")) >= 6 and all(q["difficulty"] == "medium" for q in qs if q.get("wrong"))
+    assert len(WS.pick_questions(p, random.Random(3))) == WS.N_Q
