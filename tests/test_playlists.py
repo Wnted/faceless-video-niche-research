@@ -104,7 +104,7 @@ def qtitle(meta, ch="quiz"):
 
 
 def test_every_quiz_format_has_a_fixed_playlist():
-    want = {"flags": "Flag Quiz", "emoji": "Emoji Quiz", "worksheet": "Worksheet Quiz"}
+    want = {"flags": "Flag Quiz", "fakeflag": "Flag Quiz", "emoji": "Emoji Quiz", "worksheet": "Worksheet Quiz"}
     for fmt in learn.QUIZ_FORMATS:
         t = qtitle({"arms": {"format": fmt}, "category": "some pack name"})
         assert t == want.get(fmt, "Trivia Quiz"), (fmt, t)
