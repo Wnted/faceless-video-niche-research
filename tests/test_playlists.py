@@ -215,6 +215,7 @@ def test_backfill_remap_renames_once_and_is_idempotent(monkeypatch, tmp_path):
     import playlist_backfill as pb
     setup(monkeypatch, tmp_path)
     monkeypatch.setattr(pb, "ROOT", tmp_path)
+    monkeypatch.setattr(playlists, "_pack_ids", None)  # pack table must load from the repo even with ROOT patched
     cache = {"Trivia Quiz Compilations": "PLc", "Flag Quiz": "PLf", "Trivia Quiz": "PLt", "emoji Quiz": "PLe", "Bible Quiz": "PLb"}
     (tmp_path / "state" / "playlists_quiz.json").write_text(json.dumps({"playlists": cache}))
     w = World({"PLc": {"title": "Trivia Quiz Compilations", "desc": "d", "privacy": "public", "items": [("i1", "L1")]},
