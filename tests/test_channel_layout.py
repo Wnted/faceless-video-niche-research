@@ -190,3 +190,32 @@ def test_selftest():
         channel_layout.selftest()
     finally:
         funnel.VDIR, funnel.STATE = old
+
+
+def test_out_of_season_special_is_not_the_trailer(tmp_path, monkeypatch):
+    # funnel.current() still points at the Christmas quiz in January: the newest regular episode is featured instead
+    recs = [{"id": "LF1", "published": "2026-12-10T14:00:00+00:00"},
+            {"id": "XMAS", "published": "2026-12-20T14:00:00+00:00", "arms": {"special": "christmas-2026"}}]
+    setup(tmp_path, monkeypatch, cur="XMAS", recs=recs)
+    jan = dt.datetime(2027, 1, 11, tzinfo=dt.timezone.utc)
+    assert channel_layout.pick_trailer("quiz", YT(), jan) == "LF1"
+    assert channel_layout.pick_trailer("quiz", YT(missing={"LF1"}), jan) == "XMAS"  # nothing regular live: special stays
+    assert channel_layout.pick_trailer("quiz", YT(), dt.datetime(2026, 12, 21, tzinfo=dt.timezone.utc)) == "XMAS"
+
+
+def test_channel_without_long_playlist_gets_no_section(tmp_path, monkeypatch):
+    # facts_es long-forms land in topic playlists (mostly Shorts): never feature one of those as "the long-form"
+    setup(tmp_path, monkeypatch)
+    (tmp_path / "state" / "playlists_facts_es.json").write_text(json.dumps({"playlists": {"Datos curiosos": "PLshorts"}}))
+    (tmp_path / "videos_facts_es_long.json").write_text(json.dumps([{"id": "LF2", "published": "2026-11-25"}]))
+    funnel.save({"facts_es": {"id": "LF2", "title": "b", "lang": "es", "commented": True}})
+    y = YT()
+    r = channel_layout.apply("facts_es", y)
+    assert r["section"] == "no_playlist" and y.inserts == []
+    assert "PLshorts" not in json.dumps(y.updates)
+
+
+def test_keywords_strip_angle_brackets(tmp_path, monkeypatch):
+    setup(tmp_path, monkeypatch)
+    y = YT(tags={"LF1": ["<b>quiz</b>", "fun"], "LF2": ["fun", "<>"]})
+    assert channel_layout.keywords("quiz", y) == "fun bquiz/b"
