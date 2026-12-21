@@ -10,9 +10,9 @@ UTC = dt.timezone.utc
 d = lambda m, day, y=2026: dt.datetime(y, m, day, 14, tzinfo=UTC)
 
 
-@pytest.mark.parametrize("day,due", [(d(11, 30), False), (d(12, 1), True), (d(12, 20), True), (d(12, 24), True),
+@pytest.mark.parametrize("day,due", [(d(11, 14), False), (d(11, 15), True), (d(11, 30), True), (d(12, 1), True), (d(12, 20), True), (d(12, 24), True),
                                      (d(12, 25), False), (d(12, 31), False), (d(1, 5), False), (d(7, 1), False)])
-def test_window_dec_1_to_24(day, due):
+def test_window_nov_15_to_dec_24(day, due):
     assert L.christmas_due(day, []) is due
 
 
