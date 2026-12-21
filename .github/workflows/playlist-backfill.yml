@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       account: {description: "quiz or facts", default: quiz, type: choice, options: [quiz, facts]}
-      dry: {description: "'true' = print the plan, call no YouTube API", default: 'false', type: string}
+      dry: {description: "'true' = print targets, call no YouTube API; 'plan' = read YouTube, print every write remap would do, write nothing", default: 'false', type: string}
 permissions: {contents: write}
 concurrency: {group: "playlist-backfill-${{ inputs.account }}"}
 jobs:
@@ -23,9 +23,9 @@ jobs:
           YT_REFRESH_TOKEN: ${{ inputs.account == 'facts' && secrets.YT_REFRESH_TOKEN_FACTS || secrets.YT_REFRESH_TOKEN }}
           YT_CLIENT_ID: ${{ inputs.account == 'facts' && (secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID) || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ inputs.account == 'facts' && (secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET) || secrets.YT_CLIENT_SECRET }}
-        run: python src/playlist_backfill.py ${{ inputs.account }} ${{ inputs.dry == 'true' && '--dry' || '' }} | tee -a $GITHUB_STEP_SUMMARY
+        run: python src/playlist_backfill.py ${{ inputs.account }} ${{ inputs.dry == 'true' && '--dry' || inputs.dry == 'plan' && '--plan' || '' }} | tee -a $GITHUB_STEP_SUMMARY
       - name: Save state (playlist ids)
-        if: inputs.dry != 'true'
+        if: inputs.dry != 'true' && inputs.dry != 'plan'
         run: |
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
           git add state/playlists_*.json; git commit -qm "state: playlist backfill ${{ inputs.account }}" || exit 0

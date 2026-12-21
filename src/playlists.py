@@ -39,6 +39,7 @@ def _match(table, topic, default):
 
 QUIZ_CANON = ("Flag Quiz", "Emoji Quiz", "Worksheet Quiz", "Trivia Quiz", "Trivia Quiz Compilations")
 FLAG_PACKS = {"flags_by_sight", "real_or_fake_flags", "flags_world"}  # worksheet packs that are picture flag quizzes
+PACKS_FILE = Path(__file__).resolve().parent.parent / "data" / "worksheet_packs.json"  # code data, not state: not under ROOT
 _pack_ids = None
 
 
@@ -51,10 +52,10 @@ def _pack_id(name):
     global _pack_ids
     if _pack_ids is None:
         try:
-            _pack_ids = {p["name"]: p["id"] for p in json.loads((ROOT / "data" / "worksheet_packs.json").read_text())["packs"]}
-        except Exception as e:
+            _pack_ids = {p["name"]: p["id"] for p in json.loads(PACKS_FILE.read_text())["packs"]}
+        except Exception as e:  # not cached: the next call tries again
             print("playlist: worksheet packs unreadable:", str(e)[:100])
-            _pack_ids = {}
+            return ""
     return _pack_ids.get(name, "")
 
 

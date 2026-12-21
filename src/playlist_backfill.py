@@ -1,6 +1,6 @@
 """One-off: put already-uploaded videos into their playlists (videos from before playlists worked, or that hit the
 12-20 409 bug). Skips videos already in their playlist (playlistItems.list, 1 unit) so re-runs never add duplicates.
-Usage: python src/playlist_backfill.py quiz|facts [--dry]   (env as upload_youtube.py; YT_TOKEN_CHANNEL picks the token)
+Usage: python src/playlist_backfill.py quiz|facts [--dry | --plan]   (env as upload_youtube.py; YT_TOKEN_CHANNEL picks the token)
 Quota: ~51 units per video added, 1 per skipped. Never raises per video.
 quiz (2026-12-21): first remap() fixes the old per-category quiz playlists: renames 'emoji Quiz' to 'Emoji Quiz', moves
 every uploaded quiz video into playlists.playlist_for's playlist, removes it from other playlists the bot made
@@ -61,8 +61,9 @@ def rename(yt, st, old, new, dry=False):
     writes = []
     if sn.get("title") != new:
         snippet = {"title": new, "description": sn.get("description") or playlists.DESC["quiz"]}
-        if sn.get("defaultLanguage"):
-            snippet["defaultLanguage"] = sn["defaultLanguage"]
+        for k in ("defaultLanguage", "tags"):  # update drops any snippet field it is not sent
+            if sn.get(k):
+                snippet[k] = sn[k]
         body = {"id": pid, "snippet": snippet, "status": {"privacyStatus": stat.get("privacyStatus", "public")}}
         writes.append(("rename", old, new))
         print(f"remap: rename '{old}' -> '{new}' {pid}")
@@ -157,7 +158,8 @@ def run(account, yt=None, creds=None, dry=False):
 
 
 if __name__ == "__main__":
-    account, dry = sys.argv[1], "--dry" in sys.argv
+    # --plan (quiz): log in and read the playlists, print every rename/add/remove/delete remap would do, write nothing
+    account, dry, plan = sys.argv[1], "--dry" in sys.argv, "--plan" in sys.argv
     yt = creds = None
     if not dry:
         import os
@@ -166,5 +168,5 @@ if __name__ == "__main__":
         import upload_youtube
         creds = upload_youtube.credentials()
         yt = build("youtube", "v3", credentials=creds)
-    res = run(account, yt, creds, dry)
+    res = run(account, yt, creds, dry or plan)
     print(f"{len(res)} videos processed, {sum(1 for _, p in res if p)} in a playlist")
