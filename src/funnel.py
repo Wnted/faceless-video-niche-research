@@ -17,6 +17,9 @@
    records "dead": true in state/videos_<ch>_long.json and fall back to the newest live one (funnel.json is rewritten).
    API errors never block an upload: the stored id is used as before.
 
+6. Same weekly run: the channel page becomes a funnel too (src/channel_layout.py): unsubscribed trailer = the live
+   long-form, long-form playlist section first, channel description + keywords. Logged in funnel.json["layout"][ch].
+
 Comments and description edits need the youtube.force-ssl scope. Tokens made before 2026-12-17 only have
 youtube.upload, so those calls fail quietly ("insufficient scope") until the channel is re-connected with youtube-auth.
 Usage: python src/funnel.py refresh --channel facts [--max 20]   |   python src/funnel.py selftest
@@ -277,6 +280,11 @@ def refresh(ch, max_updates=20, yt=None):
                 if "insufficient" in str(e).lower() or "forbidden" in str(e).lower():
                     break
     print(f"funnel: {done} Shorts on {ch} now point to https://youtu.be/{cur['id']}")
+    try:  # channel page: unsubscribed trailer + long-form playlist section + description (src/channel_layout.py)
+        import channel_layout
+        channel_layout.apply(ch, yt)
+    except Exception as e:
+        print("::warning::channel layout skipped:", str(e)[:200].replace("\n", " "))
     return done
 
 
@@ -401,6 +409,7 @@ def selftest():
 
 
 if __name__ == "__main__":
+    sys.modules.setdefault("funnel", sys.modules[__name__])  # channel_layout's `import funnel` = this module (same STATE)
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["refresh", "selftest"])
     ap.add_argument("--channel", default=None); ap.add_argument("--max", type=int, default=20)
