@@ -1,5 +1,6 @@
 """Native weekly long-form 16:9 trivia quiz: 50 questions in 5 category rounds (~10-12 min).
 Dec 1-24: one seasonal Christmas episode per year instead (data/christmas_trivia.json, --special christmas|none).
+Dec 25-Jan 1: one New Year's Eve episode per season (data/newyear_trivia.json, --special newyear).
 
 Long-form pays far more per view than Shorts ($2-10/1k vs $0.03-0.07) and >8 min allows mid-roll ads.
 Usage: python src/longform_quiz.py [--out out] [--seed N] [--per-round 10] [--rounds 5]
@@ -126,7 +127,7 @@ class Scene:
             d.rounded_rectangle((x, y, x + 820, y + 125), 40, fill=fill)
             d.ellipse((x + 22, y + 20, x + 107, y + 105), fill=badge)
             d.text((x + 64, y + 62), "ABCD"[k], font=font("Black", 50), fill=GREEN if (reveal and correct) else th[4], anchor="mm")
-            fo, ol = wrap(d, opt, "Bold", 54, 600 if th == XMAS_THEME else 640, 1, min_size=30)  # xmas: clear of the reveal tick
+            fo, ol = wrap(d, opt, "Bold", 54, 600 if th in (XMAS_THEME, NY_THEME) else 640, 1, min_size=30)  # xmas: clear of the reveal tick
             d.text((x + 135, y + 62), ol[0], font=fo, fill=txt, anchor="lm")
             if reveal and correct:
                 d.line([(x + 745, y + 64), (x + 765, y + 84), (x + 792, y + 42)], fill=(255, 255, 255), width=10, joint="curve")
@@ -179,6 +180,7 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, 
     th = theme_i if isinstance(theme_i, tuple) else THEMES[theme_i % len(THEMES)]
     sc = Scene(th, rng, n, [r[0] for r in rounds], es, scale_tiers(es["tiers"] if es else TIERS, n))
     if th == XMAS_THEME: sc.bg = garland(snow(sc.bg, rng))
+    elif th == NY_THEME: sc.bg = snow(sc.bg, rng, 140)  # star sparkle on midnight blue
     segs, clips, chapters, t = [], [], [], 0.0
 
     def say(text, at):
@@ -295,12 +297,16 @@ def christmas_due(now, made, special="auto", lang="en"):
 
 
 def christmas_rounds(rng, n_rounds=None, per_round=None, bank=None):
+    return special_rounds(rng, n_rounds, per_round, bank, XMAS_DROP)
+
+
+def special_rounds(rng, n_rounds=None, per_round=None, bank=None, drop=XMAS_DROP):
     """[(round name, [question])] from the bank, easy -> hard, options shuffled. n_rounds keeps the bank order and
-    drops XMAS_DROP first; per_round takes evenly spaced questions (keeps the easy -> hard spread)."""
+    drops `drop` first; per_round takes evenly spaced questions (keeps the easy -> hard spread)."""
     bank = bank or json.loads(XMAS_BANK.read_text(encoding="utf-8"))
     names = [r["name"] for r in bank]
     if n_rounds is not None and n_rounds < len(names):
-        drop = [d for d in XMAS_DROP if d in names] + [nm for nm in reversed(names[1:-1]) if nm not in XMAS_DROP]
+        drop = [d for d in drop if d in names] + [nm for nm in reversed(names[1:-1]) if nm not in drop]
         names = [nm for nm in names if nm not in drop[: len(names) - max(1, n_rounds)]]
     out = []
     for r in bank:
@@ -371,12 +377,20 @@ def christmas_thumbnail(path, n, seed):
 
 
 def make_christmas(a, seed, rng, ep, made, made_p, out, now):
-    """The seasonal episode: 10 rounds x 10 from data/christmas_trivia.json, fixed title, Christmas theme.
+    return make_special(a, seed, rng, ep, made, made_p, out, now, XMAS_SPEC)
+
+
+def make_newyear(a, seed, rng, ep, made, made_p, out, now):
+    return make_special(a, seed, rng, ep, made, made_p, out, now, NY_SPEC)
+
+
+def make_special(a, seed, rng, ep, made, made_p, out, now, sp):
+    """A seasonal episode (Christmas / New Year): rounds x 10 from the spec's bank, fixed title, own theme.
     Kept <= XMAS_LIMIT (whole rounds trimmed) unless the channel's stored longUploadsStatus is "allowed"."""
     from make_video import tts_factory
-    year, tag = now.year, f"christmas-{now.year}"
-    rounds = christmas_rounds(rng, a.rounds, a.per_round)
-    hook, voice = rng.choice(XMAS["hooks"]), rng.choice(VOICES)
+    tag, kind, year = sp["tag"](now), sp["kind"], sp["year"](now)
+    rounds = special_rounds(rng, a.rounds, a.per_round, bank=json.loads(sp["bank"].read_text(encoding="utf-8")), drop=sp["drop"])
+    hook, voice = rng.choice(sp["es"]["hooks"]), rng.choice(VOICES)
     max_sec = a.max_sec
     if max_sec is None:
         try:
@@ -385,48 +399,134 @@ def make_christmas(a, seed, rng, ep, made, made_p, out, now):
         except Exception as e:
             print("long upload status skipped:", str(e)[:200]); st = None
         max_sec = 10 ** 6 if st == "allowed" else XMAS_LIMIT  # unknown counts as blocked: the 20.5 min episode was rejected
-        print(f"christmas: longUploadsStatus={st} -> max {max_sec if max_sec < 10 ** 6 else 'none'} s")
+        print(f"{kind}: longUploadsStatus={st} -> max {max_sec if max_sec < 10 ** 6 else 'none'} s")
     stamp = now.strftime("%Y%m%d-%H%M")
-    mp4, jpg = out / f"longquiz-xmas-{stamp}.mp4", out / f"longquiz-xmas-{stamp}.jpg"
+    pre = f"longquiz-{sp['prefix']}-{stamp}"
+    mp4, jpg = out / f"{pre}.mp4", out / f"{pre}.jpg"
     raw, memo = tts_factory(1.1), {}
     def tts(text, v):
         if (text, v) not in memo: memo[(text, v)] = raw(text, v)
         return memo[(text, v)]
     for _ in range(60):
-        est, _c = build(rounds, hook, voice, mp4, tts, seed, XMAS_THEME, timing_only=True, es=XMAS)
-        print(f"christmas plan: {len(rounds)} rounds, {sum(len(q) for _, q in rounds)} questions = {est:.0f} s")
+        est, _c = build(rounds, hook, voice, mp4, tts, seed, sp["theme"], timing_only=True, es=sp["es"])
+        print(f"{kind} plan: {len(rounds)} rounds, {sum(len(q) for _, q in rounds)} questions = {est:.0f} s")
         if est <= max_sec: break
         if len(rounds) > 4:  # whole rounds first (a round of 10 reads better than 10 rounds of 6)
-            nm = next((d for d in XMAS_DROP if d in [r[0] for r in rounds]), rounds[-2][0])
+            nm = next((d for d in sp["drop"] if d in [r[0] for r in rounds]), rounds[-2][0])
             rounds = [r for r in rounds if r[0] != nm]
         else:
             big = max(rounds, key=lambda r: len(r[1])); big[1].pop(len(big[1]) // 2)
     n = sum(len(q) for _, q in rounds); names = [r[0] for r in rounds]
-    dur, chapters = build(rounds, hook, voice, mp4, tts, seed, XMAS_THEME, es=XMAS)
-    christmas_thumbnail(jpg, n, seed)
+    dur, chapters = build(rounds, hook, voice, mp4, tts, seed, sp["theme"], es=sp["es"])
+    sp["thumb"](jpg, n, seed, year)
     tn = titles.clean_count(n)
-    title = f"{tn} Christmas Trivia Questions | Family Christmas Quiz {year}"[:100]
-    desc = (f"Christmas trivia quiz: {n} Christmas questions and answers for family game night! {len(rounds)} rounds "
-            f"from easy to hard: {', '.join(names)}. Each question gets {int(CD)} seconds, then the answer. "
-            "Put it on the TV, grab a pen, keep score and comment your total!\n\nChapters:\n"
-            + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
-            + "\n\nMerry Christmas! New quiz every week. Subscribe so you don't miss it.\n\n"
-            "#christmastrivia #christmasquiz #familygamenight #trivia #quiz")
-    arms = {"special": tag, "lq_len": "christmas", "format": "longform_native", "theme": "christmas",
-            "voice": voice, "thumb_style": "christmas"}  # own lq_len / thumb_style values: never mixed into std/long
+    title = sp["title"].format(n=tn, y=year)[:100]
+    desc = (sp["desc_top"].format(n=n, r=len(rounds), names=", ".join(names), cd=int(CD)) + "\n\nChapters:\n"
+            + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters) + sp["desc_end"])
+    arms = {"special": tag, "lq_len": kind, "format": "longform_native", "theme": kind,
+            "voice": voice, "thumb_style": kind}  # own lq_len / thumb_style values: never mixed into std/long
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title,
-            "alt_title": f"Christmas Quiz {year}: {tn} Christmas Trivia Questions and Answers"[:100],
+            "alt_title": sp["alt_title"].format(n=tn, y=year)[:100],
             "description": desc, "category": "Trivia", "seed": seed, "arms": arms, "duration": round(dur, 1), "rounds": names,
-            "special": tag,
-            "tags": ["christmas trivia", "christmas quiz", f"christmas trivia {year}", f"christmas quiz {year}",
-                     "christmas trivia questions and answers", "family christmas quiz", "family game night",
-                     "christmas games", "christmas movie trivia", "christmas quiz with answers", "trivia quiz", "quiz"],
-            "tiktok_caption": f"{title} #christmas #quiz #trivia #fyp"}
-    (out / f"longquiz-xmas-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+            "special": tag, "tags": [t.format(y=year) for t in sp["tags"]],
+            "tiktok_caption": f"{title} {sp['tiktok']}"}
+    (out / f"{pre}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     made.append({"ep": ep, "title": title, "arms": arms, "special": tag, "created": now.isoformat()})
     made_p.write_text(json.dumps(made, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title, "special": tag}, ensure_ascii=False))
     return meta
+
+
+XMAS_SPEC = dict(
+    kind="christmas", prefix="xmas", bank=XMAS_BANK, theme=XMAS_THEME, es=XMAS, drop=XMAS_DROP,
+    tag=lambda now: f"christmas-{now.year}", year=lambda now: now.year,
+    thumb=lambda path, n, seed, year: christmas_thumbnail(path, n, seed),
+    title="{n} Christmas Trivia Questions | Family Christmas Quiz {y}",
+    alt_title="Christmas Quiz {y}: {n} Christmas Trivia Questions and Answers",
+    desc_top="Christmas trivia quiz: {n} Christmas questions and answers for family game night! {r} rounds "
+             "from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
+             "Put it on the TV, grab a pen, keep score and comment your total!",
+    desc_end="\n\nMerry Christmas! New quiz every week. Subscribe so you don't miss it.\n\n"
+             "#christmastrivia #christmasquiz #familygamenight #trivia #quiz",
+    tags=["christmas trivia", "christmas quiz", "christmas trivia {y}", "christmas quiz {y}",
+          "christmas trivia questions and answers", "family christmas quiz", "family game night",
+          "christmas games", "christmas movie trivia", "christmas quiz with answers", "trivia quiz", "quiz"],
+    tiktok="#christmas #quiz #trivia #fyp")
+
+
+# --- Seasonal New Year's Eve episode (2026-12-21): "new years eve trivia" / "new year quiz" peak Dec 26-31, families
+# and parties put a quiz on the TV while waiting for midnight. Dec 25-Jan 1 (UTC), once per season (tag newyear-<year>).
+NY_BANK = ROOT / "data" / "newyear_trivia.json"
+NY_THEME = ((24, 34, 92), (6, 8, 32), (255, 248, 235), (240, 190, 60), (16, 20, 56), (255, 255, 255))  # midnight blue + gold
+NY_DROP = ["Calendars & Time", "Fireworks & Party Science"]  # trimmed first
+NY = dict(XMAS,
+    hooks=["New Year's Eve Party Quiz", "Can You Beat Your Family Before Midnight?", "Who's the New Year Champion?"],
+    tiers=[("0-19", "Still asleep"), ("20-29", "Party starter"), ("30-39", "Countdown pro"),
+           ("40-46", "New Year genius"), ("47-50", "New Year legend")],
+    intro1="{n} NEW YEAR'S", intro2="TRIVIA QUESTIONS", pen="Play with your family and keep score!",
+    sub="Happy New Year! Subscribe for a new quiz every week",
+    say_intro="Welcome to the {n} question New Year's Eve trivia quiz! {hook} There are {r} rounds, and every round gets "
+              "harder. Grab a pen, play with your family or friends, and tell me your score in the comments.",
+    say_out="That's the end of the New Year's quiz! How many did you get? Comment your score below, "
+            "subscribe for a new quiz every week, and Happy New Year!")
+
+
+def newyear_year(now):
+    """The year being welcomed: Dec 2026 -> 2027, Jan 1 2027 -> 2027."""
+    return now.year + 1 if now.month == 12 else now.year
+
+
+def newyear_due(now, made, special="auto", lang="en"):
+    """True when this run makes the New Year's Eve episode: --special newyear forces it, christmas / none disable it,
+    auto = English quiz, Dec 25-Jan 1 UTC and no newyear-<year> episode in state/made_quiz_native.json yet."""
+    if special != "auto": return special == "newyear"
+    if lang != "en" or not ((now.month == 12 and now.day >= 25) or (now.month == 1 and now.day == 1)): return False
+    tag = f"newyear-{newyear_year(now)}"
+    return not any(m.get("special") == tag or (m.get("arms") or {}).get("special") == tag for m in made)
+
+
+def _burst(d, cx, cy, r, col, rays=16):
+    import math
+    for k in range(rays):
+        ang = 2 * math.pi * k / rays
+        x0, y0 = cx + r * 0.25 * math.cos(ang), cy + r * 0.25 * math.sin(ang)
+        x1, y1 = cx + r * math.cos(ang), cy + r * math.sin(ang)
+        d.line([(x0, y0), (x1, y1)], fill=col, width=6)
+        d.ellipse((x1 - 7, y1 - 7, x1 + 7, y1 + 7), fill=col)
+
+
+def newyear_thumbnail(path, n, seed, year):
+    """1280x720: big "60 NEW YEAR'S TRIVIA" in gold / white on midnight blue with fireworks and the new year."""
+    w, h = 1280, 720
+    rng = np.random.default_rng(seed)
+    im = snow(gradient(NY_THEME[0], NY_THEME[1], rng, w, h), rng, 110); d = ImageDraw.Draw(im)
+    gold, dark = NY_THEME[3], NY_THEME[4]
+    for cx, cy, r, col in [(1010, 170, 150, gold), (1180, 330, 95, (235, 70, 120)), (880, 380, 85, (90, 200, 255)),
+                           (1150, 90, 60, (255, 255, 255))]:
+        _burst(d, cx, cy, r, col)
+    d.text((60, 40), str(n), font=font("Black", 250), fill=gold, stroke_width=10, stroke_fill=(0, 0, 0))
+    d.text((60, 330), "NEW YEAR'S", font=font("Black", 120), fill=(255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0))
+    f = font("Black", 104); tw = d.textlength("TRIVIA", font=f)
+    d.rounded_rectangle((55, 500, 55 + tw + 50, 500 + 132), 30, fill=gold)
+    d.text((80, 566), "TRIVIA", font=f, fill=dark, anchor="lm")
+    d.text((1230, 600), str(year), font=font("Black", 150), fill=gold, stroke_width=8, stroke_fill=(0, 0, 0), anchor="rm")
+    im.save(path, quality=92)
+
+
+NY_SPEC = dict(
+    kind="newyear", prefix="newyear", bank=NY_BANK, theme=NY_THEME, es=NY, drop=NY_DROP,
+    tag=lambda now: f"newyear-{newyear_year(now)}", year=newyear_year, thumb=newyear_thumbnail,
+    title="{n} New Year's Eve Trivia Questions | Family New Year Quiz {y}",
+    alt_title="New Year's Quiz {y}: {n} New Year's Eve Trivia Questions and Answers",
+    desc_top="New Year's Eve trivia quiz: {n} questions and answers for your New Year's party or family game night! "
+             "{r} rounds from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
+             "Put it on the TV before the countdown, grab a pen, keep score and comment your total!",
+    desc_end="\n\nHappy New Year! New quiz every week. Subscribe so you don't miss it.\n\n"
+             "#newyearseve #newyeartrivia #newyearquiz #familygamenight #trivia #quiz",
+    tags=["new years eve trivia", "new year quiz", "new years trivia {y}", "new year quiz {y}",
+          "new years eve trivia questions and answers", "new years eve games", "family game night",
+          "new years eve party games", "new year trivia for families", "trivia quiz with answers", "trivia quiz", "quiz"],
+    tiktok="#newyear #newyearseve #quiz #trivia #fyp")
 
 
 def make_worksheet(a, seed, rng, ep, made, made_p, out, picture=False):
@@ -498,8 +598,9 @@ def main():
     ap.add_argument("--lang", "--channel", dest="lang", default="en", choices=["en", "es", "quiz_es"],
                     help="en (default) or es / quiz_es: Spanish quiz from data/questions_es.json")
     ap.add_argument("--min-sec", type=float, default=None); ap.add_argument("--max-sec", type=float, default=None)
-    ap.add_argument("--special", default="auto", choices=["auto", "christmas", "none"],
-                    help="auto = Christmas episode once per year on Dec 1-24 (UTC); christmas = force it; none = never")
+    ap.add_argument("--special", default="auto", choices=["auto", "christmas", "newyear", "none"],
+                    help="auto = Christmas episode once per year on Dec 1-24 (UTC), New Year's Eve episode on Dec 25-Jan 1; "
+                         "christmas / newyear = force it; none = never")
     a = ap.parse_args()
     import learn
     from make_video import tts_factory
@@ -510,21 +611,24 @@ def main():
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
     now = dt.datetime.now(dt.timezone.utc)
-    if christmas_due(now, made, a.special, lang):
+    kind = ("christmas" if christmas_due(now, made, a.special, lang) else
+            "newyear" if newyear_due(now, made, a.special, lang) else None)
+    if kind:
         import os
         test = os.environ.get("TEST") == "true"
-        print(f"special: christmas-{now.year} (--special {a.special}, {now:%Y-%m-%d} UTC)")
+        sp = XMAS_SPEC if kind == "christmas" else NY_SPEC
+        print(f"special: {sp['tag'](now)} (--special {a.special}, {now:%Y-%m-%d} UTC)")
         try:
             (ROOT / a.out).mkdir(exist_ok=True)
-            make_christmas(a, seed, rng, ep, made, made_p, ROOT / a.out, now)
+            (make_christmas if kind == "christmas" else make_newyear)(a, seed, rng, ep, made, made_p, ROOT / a.out, now)
             if not test: return
             print("TEST: also smoke the normal episode")
             import time; time.sleep(61)  # new minute = new file stamp
         except Exception as e:  # fail soft: never lose the week's upload (smoke tests fail loudly)
             import traceback; traceback.print_exc()
             if test: raise
-            print("christmas -> normal episode:", str(e)[:300])
-            for f in (ROOT / a.out).glob("longquiz-xmas-*"): f.unlink()
+            print(f"{kind} -> normal episode:", str(e)[:300])
+            for f in (ROOT / a.out).glob(f"longquiz-{sp['prefix']}-*"): f.unlink()
         ep = len(made) + 1
     custom = any(v is not None for v in (a.rounds, a.per_round, a.min_sec, a.max_sec))
     length = a.length if a.length != "auto" else (
