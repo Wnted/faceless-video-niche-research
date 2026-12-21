@@ -2173,6 +2173,169 @@
    ]
   },
   {
+   "id": "new_year",
+   "name": "New Year",
+   "titles": [
+    "Only True Party People Get 10/10 on New Year's",
+    "Can You Pass This New Year's Eve Quiz?",
+    "Only 1% Can Pass This New Year Quiz",
+    "How Well Do You Know New Year's Eve?"
+   ],
+   "questions": [
+    {
+     "q": "Grapes eaten at midnight in Spain?",
+     "a": "12",
+     "difficulty": "easy"
+    },
+    {
+     "q": "City of the famous ball drop?",
+     "a": "New York City",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Song sung at midnight?",
+     "a": "Auld Lang Syne",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Days in a leap year?",
+     "a": "366",
+     "difficulty": "easy"
+    },
+    {
+     "q": "About how many weeks in a year?",
+     "a": "52",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Which country invented fireworks?",
+     "a": "China",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Gas that makes party balloons float?",
+     "a": "Helium",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Big Ben chimes in which city?",
+     "a": "London",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Dry January: give up what?",
+     "a": "Alcohol",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Scotland's name for New Year's Eve?",
+     "a": "Hogmanay",
+     "difficulty": "medium",
+     "wrong": "Burns Night"
+    },
+    {
+     "q": "Brazil's lucky New Year color to wear?",
+     "a": "White",
+     "difficulty": "medium",
+     "wrong": "Gold"
+    },
+    {
+     "q": "Italy's lucky underwear color?",
+     "a": "Red",
+     "difficulty": "medium",
+     "wrong": "Gold"
+    },
+    {
+     "q": "Ball drop happens in which borough?",
+     "a": "Manhattan",
+     "difficulty": "medium",
+     "wrong": "Brooklyn"
+    },
+    {
+     "q": "Times Square is named after a what?",
+     "a": "Newspaper",
+     "difficulty": "medium",
+     "wrong": "Clock"
+    },
+    {
+     "q": "Element for red fireworks?",
+     "a": "Strontium",
+     "difficulty": "medium",
+     "wrong": "Iron"
+    },
+    {
+     "q": "Element for green fireworks?",
+     "a": "Barium",
+     "difficulty": "medium",
+     "wrong": "Copper"
+    },
+    {
+     "q": "Seconds in one hour?",
+     "a": "3,600",
+     "difficulty": "medium",
+     "wrong": "360"
+    },
+    {
+     "q": "Rio's famous New Year beach?",
+     "a": "Copacabana",
+     "difficulty": "medium",
+     "wrong": "Ipanema"
+    },
+    {
+     "q": "Last US state to hit midnight?",
+     "a": "Hawaii",
+     "difficulty": "medium",
+     "wrong": "Alaska"
+    },
+    {
+     "q": "Poet who wrote down Auld Lang Syne?",
+     "a": "Robert Burns",
+     "difficulty": "medium",
+     "wrong": "Shakespeare"
+    },
+    {
+     "q": "Bells rung in Japan at New Year?",
+     "a": "108",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Year of the first Times Square ball?",
+     "a": "1907",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Year the Gregorian calendar began?",
+     "a": "1582",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Days Britain skipped in 1752?",
+     "a": "11",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Element for blue fireworks?",
+     "a": "Copper",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Opening bubbly with a sword is called?",
+     "a": "Sabrage",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Taiwan tower with New Year fireworks?",
+     "a": "Taipei 101",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Times Square's name before 1904?",
+     "a": "Longacre Square",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
    "id": "kids_cartoons",
    "name": "Cartoons",
    "titles": [

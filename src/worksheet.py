@@ -706,6 +706,8 @@ PACK_PRIOR = {"bible": 0.8, "only_true_2000s_kids": 0.8, "only_true_90s_kids": 0
               "flags_world": 0.6}
 PRIOR_OTHER = 0.2
 CHRISTMAS_W = 1.5   # Dec 1-26 only; 0 (never picked) the rest of the year
+NEW_YEAR_W = 1.5    # Dec 26-Jan 2 only ("new years eve trivia" search peak); never picked the rest of the year
+SEASONAL_W = {"christmas": CHRISTMAS_W, "new_year": NEW_YEAR_W}
 UNIFORM_P = 0.25    # share of picks that ignore the prior (still in-season + not recent)
 
 
@@ -721,11 +723,14 @@ def _renderable(pack):
 
 
 def _in_season(pack, today):
-    return pack.get("id") != "christmas" or (today.month == 12 and today.day <= 26)
+    pid = pack.get("id")
+    if pid == "christmas": return today.month == 12 and today.day <= 26
+    if pid == "new_year": return (today.month == 12 and today.day >= 26) or (today.month == 1 and today.day <= 2)
+    return True
 
 
 def _weight(pack):
-    return CHRISTMAS_W if pack.get("id") == "christmas" else PACK_PRIOR.get(pack.get("id"), PRIOR_OTHER)
+    return SEASONAL_W.get(pack.get("id")) or PACK_PRIOR.get(pack.get("id"), PRIOR_OTHER)
 
 
 def find_pack(pid):
@@ -737,7 +742,7 @@ def find_pack(pid):
 
 def choose_pack(rng, recent=(), today=None):
     """Weighted pick over packs not used in the recent uploads (category = pack name).
-    75% by PACK_PRIOR, 25% uniform; christmas only Dec 1-26. Falls back to any pack."""
+    75% by PACK_PRIOR, 25% uniform; christmas only Dec 1-26, new_year only Dec 26-Jan 2. Falls back to any pack."""
     import datetime as _dt
     today = today or _dt.date.today()
     packs = [p for p in load_packs() if len(p["questions"]) >= N_Q and _renderable(p)]
