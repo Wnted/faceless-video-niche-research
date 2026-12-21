@@ -1,0 +1,752 @@
+[
+ {
+  "name": "Traditions Around the World",
+  "questions": [
+   {
+    "q": "In Spain, how many grapes do people eat at midnight on New Year's Eve?",
+    "answer": "12",
+    "options": [
+     "7",
+     "10",
+     "12",
+     "20"
+    ],
+    "difficulty": "easy",
+    "source": "Twelve Grapes (uvas de la suerte), one per clock chime; Wikipedia 'Twelve Grapes'"
+   },
+   {
+    "q": "In which city is the famous Times Square ball drop?",
+    "answer": "New York City",
+    "options": [
+     "Chicago",
+     "Los Angeles",
+     "New York City",
+     "Boston"
+    ],
+    "difficulty": "easy",
+    "source": "Times Square Ball, Manhattan, New York City; Wikipedia 'Times Square Ball'"
+   },
+   {
+    "q": "Which old song is sung at midnight in many English-speaking countries?",
+    "answer": "Auld Lang Syne",
+    "options": [
+     "Jingle Bells",
+     "Auld Lang Syne",
+     "Silent Night",
+     "Danny Boy"
+    ],
+    "difficulty": "easy",
+    "source": "Wikipedia 'Auld Lang Syne': traditionally sung at the stroke of midnight on New Year's Eve"
+   },
+   {
+    "q": "What do people in Scotland call New Year's Eve?",
+    "answer": "Hogmanay",
+    "options": [
+     "Hogmanay",
+     "Burns Night",
+     "Samhain",
+     "Beltane"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Hogmanay': Scots word for the last day of the year"
+   },
+   {
+    "q": "In Brazil, what color do most people wear on New Year's Eve for peace and luck?",
+    "answer": "White",
+    "options": [
+     "White",
+     "Black",
+     "Purple",
+     "Brown"
+    ],
+    "difficulty": "medium",
+    "source": "Brazilian Reveillon: white clothes for peace, Copacabana; Wikipedia 'New Year's Eve' (Brazil)"
+   },
+   {
+    "q": "In Italy, wearing what color underwear on New Year's Eve is said to bring luck?",
+    "answer": "Red",
+    "options": [
+     "Red",
+     "Green",
+     "Blue",
+     "Black"
+    ],
+    "difficulty": "medium",
+    "source": "Italian tradition of red underwear (mutande rosse) at Capodanno; Wikipedia 'New Year's Eve' (Italy)"
+   },
+   {
+    "q": "In Denmark, what do people throw at friends' front doors on New Year's Eve?",
+    "answer": "Old plates",
+    "options": [
+     "Old plates",
+     "Eggs",
+     "Snowballs",
+     "Coins"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'New Year's Eve' (Denmark): throwing old plates and cutlery against friends' doors"
+   },
+   {
+    "q": "In Japan, how many times do Buddhist temple bells ring around midnight on New Year's Eve?",
+    "answer": "108",
+    "options": [
+     "12",
+     "100",
+     "108",
+     "365"
+    ],
+    "difficulty": "hard",
+    "source": "Joya no Kane, 108 strikes for the 108 earthly desires; Wikipedia 'Joya no Kane'"
+   },
+   {
+    "q": "Greek Vasilopita, a New Year's cake, has what hidden inside it?",
+    "answer": "A coin",
+    "options": [
+     "A coin",
+     "A ring",
+     "A bean",
+     "A key"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Vasilopita': a coin is baked inside, the finder has luck for the year"
+   },
+   {
+    "q": "In the Scottish first-footing tradition, what does the first guest after midnight often bring?",
+    "answer": "A lump of coal",
+    "options": [
+     "A lump of coal",
+     "A candle",
+     "An egg",
+     "A bell"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'First-foot': gifts such as coal, shortbread, salt, black bun, whisky"
+   }
+  ]
+ },
+ {
+  "name": "Times Square & the Ball Drop",
+  "questions": [
+   {
+    "q": "What do crowds shout together at the stroke of midnight on New Year's Eve?",
+    "answer": "Happy New Year",
+    "options": [
+     "Happy New Year",
+     "Merry Christmas",
+     "Trick or treat",
+     "Surprise"
+    ],
+    "difficulty": "easy",
+    "source": "Common knowledge: the midnight cheer"
+   },
+   {
+    "q": "The Times Square ball drops for how long before midnight?",
+    "answer": "60 seconds",
+    "options": [
+     "10 seconds",
+     "30 seconds",
+     "60 seconds",
+     "5 minutes"
+    ],
+    "difficulty": "easy",
+    "source": "Wikipedia 'Times Square Ball': lowered 141 ft over 60 seconds, starting 11:59 p.m."
+   },
+   {
+    "q": "Times Square is in which New York City borough?",
+    "answer": "Manhattan",
+    "options": [
+     "Brooklyn",
+     "Queens",
+     "Manhattan",
+     "The Bronx"
+    ],
+    "difficulty": "easy",
+    "source": "Wikipedia 'Times Square', Midtown Manhattan"
+   },
+   {
+    "q": "Times Square is named after which newspaper?",
+    "answer": "The New York Times",
+    "options": [
+     "The New York Times",
+     "The Times of London",
+     "The Wall Street Journal",
+     "The Washington Post"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Times Square': renamed in 1904 after The New York Times moved there"
+   },
+   {
+    "q": "Time balls, the idea behind the ball drop, first helped whom set their clocks?",
+    "answer": "Sailors",
+    "options": [
+     "Sailors",
+     "Farmers",
+     "Train drivers",
+     "Bakers"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Time ball': Greenwich 1833, ships' navigators set marine chronometers"
+   },
+   {
+    "q": "During which war was the Times Square ball drop paused for two years?",
+    "answer": "World War II",
+    "options": [
+     "World War I",
+     "World War II",
+     "The Korean War",
+     "The Vietnam War"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Times Square Ball': not lowered in 1942 and 1943 because of wartime blackouts (moment of silence and chimes instead)"
+   },
+   {
+    "q": "The Times Square ball is covered in crystal panels from which company?",
+    "answer": "Waterford",
+    "options": [
+     "Swarovski",
+     "Waterford",
+     "Tiffany",
+     "Baccarat"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Times Square Ball': Waterford Crystal triangles since 2000 (2008 LED ball 2,688 panels)"
+   },
+   {
+    "q": "What was Times Square called before 1904?",
+    "answer": "Longacre Square",
+    "options": [
+     "Longacre Square",
+     "Herald Square",
+     "Union Square",
+     "Madison Square"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Times Square': formerly Longacre Square, renamed April 1904"
+   },
+   {
+    "q": "In which year was a ball first lowered in Times Square on New Year's Eve?",
+    "answer": "1907",
+    "options": [
+     "1899",
+     "1907",
+     "1925",
+     "1955"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Times Square Ball': first drop on December 31, 1907 (welcoming 1908)"
+   },
+   {
+    "q": "The very first Times Square ball was made of iron and wood and lit with how many light bulbs?",
+    "answer": "100",
+    "options": [
+     "25",
+     "100",
+     "500",
+     "1,000"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Times Square Ball': iron and wood, one hundred 25-watt bulbs"
+   }
+  ]
+ },
+ {
+  "name": "Calendars & Time",
+  "questions": [
+   {
+    "q": "January is named after Janus, the Roman god of what?",
+    "answer": "Doors and beginnings",
+    "options": [
+     "Doors and beginnings",
+     "War",
+     "The sea",
+     "The harvest"
+    ],
+    "difficulty": "easy",
+    "source": "Wikipedia 'January' / 'Janus': god of beginnings, gates, doorways"
+   },
+   {
+    "q": "How many days are in a leap year?",
+    "answer": "366",
+    "options": [
+     "364",
+     "365",
+     "366",
+     "367"
+    ],
+    "difficulty": "easy",
+    "source": "Wikipedia 'Leap year'"
+   },
+   {
+    "q": "About how many weeks are in one year?",
+    "answer": "52",
+    "options": [
+     "48",
+     "50",
+     "52",
+     "54"
+    ],
+    "difficulty": "easy",
+    "source": "365 / 7 = 52.1 weeks"
+   },
+   {
+    "q": "Which calendar do most countries in the world use today?",
+    "answer": "Gregorian",
+    "options": [
+     "Julian",
+     "Gregorian",
+     "Mayan",
+     "Hebrew"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Gregorian calendar': most widely used civil calendar"
+   },
+   {
+    "q": "The Julian calendar is named after which Roman?",
+    "answer": "Julius Caesar",
+    "options": [
+     "Julius Caesar",
+     "Augustus",
+     "Nero",
+     "Constantine"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Julian calendar': proposed by Julius Caesar in 46 BC"
+   },
+   {
+    "q": "How many seconds are there in one hour?",
+    "answer": "3,600",
+    "options": [
+     "360",
+     "1,000",
+     "3,600",
+     "6,000"
+    ],
+    "difficulty": "medium",
+    "source": "60 x 60 = 3,600"
+   },
+   {
+    "q": "Which country is the first to welcome the New Year, in the UTC+14 time zone?",
+    "answer": "Kiribati",
+    "options": [
+     "Kiribati",
+     "Japan",
+     "Australia",
+     "Chile"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'UTC+14:00': Line Islands, Kiribati (Kiritimati) are first"
+   },
+   {
+    "q": "Which pope introduced the Gregorian calendar?",
+    "answer": "Pope Gregory XIII",
+    "options": [
+     "Pope Gregory I",
+     "Pope Gregory XIII",
+     "Pope Pius IX",
+     "Pope Leo X"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Gregorian calendar': papal bull Inter gravissimas, Gregory XIII"
+   },
+   {
+    "q": "In which year was the Gregorian calendar introduced?",
+    "answer": "1582",
+    "options": [
+     "1492",
+     "1582",
+     "1700",
+     "1066"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Gregorian calendar': October 1582"
+   },
+   {
+    "q": "When Britain switched calendars in 1752, how many days were skipped?",
+    "answer": "11",
+    "options": [
+     "3",
+     "7",
+     "11",
+     "14"
+    ],
+    "difficulty": "hard",
+    "source": "Calendar (New Style) Act 1750: Wednesday 2 September 1752 was followed by Thursday 14 September"
+   }
+  ]
+ },
+ {
+  "name": "Fireworks & Party Science",
+  "questions": [
+   {
+    "q": "Which country invented fireworks?",
+    "answer": "China",
+    "options": [
+     "China",
+     "Italy",
+     "India",
+     "England"
+    ],
+    "difficulty": "easy",
+    "source": "Wikipedia 'Fireworks': invented in ancient China"
+   },
+   {
+    "q": "Which gas makes party balloons float?",
+    "answer": "Helium",
+    "options": [
+     "Helium",
+     "Oxygen",
+     "Carbon dioxide",
+     "Nitrogen"
+    ],
+    "difficulty": "easy",
+    "source": "Helium is lighter than air; Wikipedia 'Helium'"
+   },
+   {
+    "q": "Which French sparkling wine is popped at many New Year's parties?",
+    "answer": "Champagne",
+    "options": [
+     "Champagne",
+     "Merlot",
+     "Sherry",
+     "Port"
+    ],
+    "difficulty": "easy",
+    "source": "Wikipedia 'Champagne'"
+   },
+   {
+    "q": "Which element gives fireworks a bright red color?",
+    "answer": "Strontium",
+    "options": [
+     "Strontium",
+     "Copper",
+     "Sodium",
+     "Barium"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Pyrotechnic colorant': strontium salts = red"
+   },
+   {
+    "q": "Which element gives fireworks a green color?",
+    "answer": "Barium",
+    "options": [
+     "Barium",
+     "Strontium",
+     "Sodium",
+     "Calcium"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Pyrotechnic colorant': barium compounds = green"
+   },
+   {
+    "q": "The bubbles in sparkling wine are made of which gas?",
+    "answer": "Carbon dioxide",
+    "options": [
+     "Oxygen",
+     "Carbon dioxide",
+     "Nitrogen",
+     "Helium"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Sparkling wine': CO2 from fermentation"
+   },
+   {
+    "q": "Why do you see a firework burst before you hear the bang?",
+    "answer": "Light travels faster than sound",
+    "options": [
+     "Light travels faster than sound",
+     "Sound is blocked by smoke",
+     "Ears react slower than eyes",
+     "The bang comes later"
+    ],
+    "difficulty": "medium",
+    "source": "Light ~300,000 km/s vs sound ~343 m/s in air"
+   },
+   {
+    "q": "Which element is used to make blue fireworks?",
+    "answer": "Copper",
+    "options": [
+     "Copper",
+     "Iron",
+     "Sodium",
+     "Gold"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Pyrotechnic colorant': copper compounds = blue"
+   },
+   {
+    "q": "Gunpowder is made of saltpeter, charcoal and which yellow element?",
+    "answer": "Sulfur",
+    "options": [
+     "Sulfur",
+     "Phosphorus",
+     "Iodine",
+     "Gold"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Gunpowder': sulfur, charcoal, potassium nitrate"
+   },
+   {
+    "q": "What is it called when you open a bottle of bubbly with a sword?",
+    "answer": "Sabrage",
+    "options": [
+     "Sabrage",
+     "Flambé",
+     "Decanting",
+     "Fencing"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Sabrage'"
+   }
+  ]
+ },
+ {
+  "name": "Resolutions, Songs & TV",
+  "questions": [
+   {
+    "q": "A promise to change a habit in the new year is called a New Year's what?",
+    "answer": "Resolution",
+    "options": [
+     "Resolution",
+     "Wish",
+     "Toast",
+     "Pledge card"
+    ],
+    "difficulty": "easy",
+    "source": "Wikipedia 'New Year's resolution'"
+   },
+   {
+    "q": "In the Dry January challenge, people give up what for a month?",
+    "answer": "Alcohol",
+    "options": [
+     "Sugar",
+     "Alcohol",
+     "Coffee",
+     "Meat"
+    ],
+    "difficulty": "easy",
+    "source": "Wikipedia 'Dry January'"
+   },
+   {
+    "q": "Which Swedish band sang the song Happy New Year?",
+    "answer": "ABBA",
+    "options": [
+     "ABBA",
+     "Roxette",
+     "Ace of Base",
+     "Europe"
+    ],
+    "difficulty": "easy",
+    "source": "ABBA, 'Happy New Year' (Super Trouper, 1980); Wikipedia"
+   },
+   {
+    "q": "Which ancient people are said to have made the first New Year's promises to their gods?",
+    "answer": "The Babylonians",
+    "options": [
+     "The Babylonians",
+     "The Vikings",
+     "The Aztecs",
+     "The Celts"
+    ],
+    "difficulty": "medium",
+    "source": "History.com / Wikipedia 'New Year's resolution': Babylonians promised to repay debts at Akitu"
+   },
+   {
+    "q": "Which Scottish poet wrote down the words of Auld Lang Syne?",
+    "answer": "Robert Burns",
+    "options": [
+     "Robert Burns",
+     "Walter Scott",
+     "Lord Byron",
+     "John Keats"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Auld Lang Syne': Robert Burns, 1788"
+   },
+   {
+    "q": "In what language is the song Auld Lang Syne written?",
+    "answer": "Scots",
+    "options": [
+     "Scots",
+     "Irish",
+     "Welsh",
+     "Old English"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Auld Lang Syne': a Scots-language poem"
+   },
+   {
+    "q": "Which TV host was the face of New Year's Rockin' Eve for decades?",
+    "answer": "Dick Clark",
+    "options": [
+     "Dick Clark",
+     "Johnny Carson",
+     "Jay Leno",
+     "David Letterman"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Dick Clark's New Year's Rockin' Eve'"
+   },
+   {
+    "q": "Which bandleader made Auld Lang Syne the New Year's song on American radio and TV?",
+    "answer": "Guy Lombardo",
+    "options": [
+     "Guy Lombardo",
+     "Glenn Miller",
+     "Duke Ellington",
+     "Benny Goodman"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Guy Lombardo': his Royal Canadians' New Year's Eve broadcasts from 1929 popularized it"
+   },
+   {
+    "q": "In which year did New Year's Rockin' Eve first air?",
+    "answer": "1972",
+    "options": [
+     "1962",
+     "1972",
+     "1985",
+     "1999"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Dick Clark's New Year's Rockin' Eve': premiered December 31, 1972 on NBC"
+   },
+   {
+    "q": "Auld lang syne roughly means what in English?",
+    "answer": "Old times gone by",
+    "options": [
+     "Old times gone by",
+     "Happy new year",
+     "Raise your glass",
+     "Good luck to all"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Auld Lang Syne': 'old long since', days long ago"
+   }
+  ]
+ },
+ {
+  "name": "Midnight Around the World",
+  "questions": [
+   {
+    "q": "Which Australian city's Harbour Bridge fireworks are one of the first big shows each year?",
+    "answer": "Sydney",
+    "options": [
+     "Sydney",
+     "Perth",
+     "Darwin",
+     "Adelaide"
+    ],
+    "difficulty": "easy",
+    "source": "Sydney New Year's Eve, Sydney Harbour Bridge; Wikipedia"
+   },
+   {
+    "q": "Which famous London bell chimes in the New Year on TV?",
+    "answer": "Big Ben",
+    "options": [
+     "Big Ben",
+     "Tower Bridge",
+     "London Eye",
+     "St Paul's"
+    ],
+    "difficulty": "easy",
+    "source": "Big Ben (Great Bell, Elizabeth Tower) chimes at midnight, BBC coverage; Wikipedia"
+   },
+   {
+    "q": "Which Dubai skyscraper, the world's tallest, hosts a giant fireworks show?",
+    "answer": "Burj Khalifa",
+    "options": [
+     "Burj Khalifa",
+     "Eiffel Tower",
+     "CN Tower",
+     "Taipei 101"
+    ],
+    "difficulty": "easy",
+    "source": "Wikipedia 'Burj Khalifa': New Year's Eve fireworks"
+   },
+   {
+    "q": "Which Rio de Janeiro beach hosts one of the biggest New Year's parties on Earth?",
+    "answer": "Copacabana",
+    "options": [
+     "Copacabana",
+     "Ipanema",
+     "Bondi",
+     "Waikiki"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Reveillon at Copacabana'"
+   },
+   {
+    "q": "At which landmark is Berlin's huge New Year's Eve party held?",
+    "answer": "Brandenburg Gate",
+    "options": [
+     "Brandenburg Gate",
+     "Checkpoint Charlie",
+     "Reichstag dome",
+     "Alexanderplatz TV tower"
+    ],
+    "difficulty": "medium",
+    "source": "Wikipedia 'Brandenburg Gate': Silvester party mile"
+   },
+   {
+    "q": "Which is the first major city to see midnight each year?",
+    "answer": "Auckland",
+    "options": [
+     "Auckland",
+     "Sydney",
+     "Tokyo",
+     "Honolulu"
+    ],
+    "difficulty": "medium",
+    "source": "New Zealand is UTC+13 in summer, ahead of Sydney (UTC+11) and Tokyo (UTC+9)"
+   },
+   {
+    "q": "Which U.S. state is the last to welcome the New Year?",
+    "answer": "Hawaii",
+    "options": [
+     "Alaska",
+     "Hawaii",
+     "California",
+     "Washington"
+    ],
+    "difficulty": "medium",
+    "source": "Hawaii UTC-10, Alaska UTC-9 (territories like American Samoa are later but are not states)"
+   },
+   {
+    "q": "Which skyscraper in Taiwan is famous for New Year's fireworks?",
+    "answer": "Taipei 101",
+    "options": [
+     "Taipei 101",
+     "Petronas Towers",
+     "Shanghai Tower",
+     "Lotte World Tower"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Taipei 101': New Year's Eve fireworks"
+   },
+   {
+    "q": "About how many hours pass between the first and last places on Earth reaching midnight?",
+    "answer": "26 hours",
+    "options": [
+     "12 hours",
+     "24 hours",
+     "26 hours",
+     "48 hours"
+    ],
+    "difficulty": "hard",
+    "source": "Time zones run from UTC+14 (Kiribati) to UTC-12 (Baker Island) = 26 hours"
+   },
+   {
+    "q": "In Russia, who brings children gifts on New Year's Eve?",
+    "answer": "Grandfather Frost",
+    "options": [
+     "Grandfather Frost",
+     "Saint Nicholas",
+     "La Befana",
+     "Krampus"
+    ],
+    "difficulty": "hard",
+    "source": "Wikipedia 'Ded Moroz': brings gifts on New Year's Eve"
+   }
+  ]
+ }
+]

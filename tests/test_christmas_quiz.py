@@ -63,12 +63,13 @@ def test_title_count_never_overclaims():
 
 
 def test_off_season_main_unchanged(monkeypatch, tmp_path):
-    """Dec 26: christmas_due is never asked to make the episode; main goes straight to the normal path."""
+    """Jan 5: no special is made; main goes straight to the normal path."""
     called = []
     monkeypatch.setattr(L, "make_christmas", lambda *a, **k: called.append(1))
+    monkeypatch.setattr(L, "make_newyear", lambda *a, **k: called.append(2))
     class FakeDT(dt.datetime):
         @classmethod
-        def now(cls, tz=None): return d(12, 26)
+        def now(cls, tz=None): return d(1, 5, 2027)
     monkeypatch.setattr(L.dt, "datetime", FakeDT)
     monkeypatch.setattr(sys, "argv", ["longform_quiz.py", "--out", str(tmp_path), "--rounds", "2", "--per-round", "3"])
     import learn
