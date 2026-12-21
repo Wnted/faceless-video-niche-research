@@ -1,6 +1,7 @@
 """Native weekly long-form 16:9 trivia quiz: 50 questions in 5 category rounds (~10-12 min).
 Seasons (SEASONS, UTC, once each): Christmas Nov 15-Dec 24 (data/christmas_trivia.json), New Year's Eve Dec 21-Jan 1
-after Christmas is made (data/newyear_trivia.json), Valentine's Jan 10-Feb 14 (data/valentines_trivia.json);
+after Christmas is made (data/newyear_trivia.json), Super Bowl Jan 10-Feb 14 (data/superbowl_trivia.json), then
+Valentine's Jan 10-Feb 14 (data/valentines_trivia.json);
 --special <season>|none forces / disables.
 
 Long-form pays far more per view than Shorts ($2-10/1k vs $0.03-0.07) and >8 min allows mid-roll ads.
@@ -128,7 +129,7 @@ class Scene:
             d.rounded_rectangle((x, y, x + 820, y + 125), 40, fill=fill)
             d.ellipse((x + 22, y + 20, x + 107, y + 105), fill=badge)
             d.text((x + 64, y + 62), "ABCD"[k], font=font("Black", 50), fill=GREEN if (reveal and correct) else th[4], anchor="mm")
-            fo, ol = wrap(d, opt, "Bold", 54, 600 if th in (XMAS_THEME, NY_THEME, VAL_THEME) else 640, 1, min_size=30)  # xmas: clear of the reveal tick
+            fo, ol = wrap(d, opt, "Bold", 54, 600 if th in (XMAS_THEME, NY_THEME, VAL_THEME, SB_THEME) else 640, 1, min_size=30)  # xmas: clear of the reveal tick
             d.text((x + 135, y + 62), ol[0], font=fo, fill=txt, anchor="lm")
             if reveal and correct:
                 d.line([(x + 745, y + 64), (x + 765, y + 84), (x + 792, y + 42)], fill=(255, 255, 255), width=10, joint="curve")
@@ -183,6 +184,7 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, 
     if th == XMAS_THEME: sc.bg = garland(snow(sc.bg, rng))
     elif th == NY_THEME: sc.bg = snow(sc.bg, rng, 140)  # star sparkle on midnight blue
     elif th == VAL_THEME: sc.bg = hearts(sc.bg, rng)
+    elif th == SB_THEME: sc.bg = yard_lines(sc.bg)
     segs, clips, chapters, t = [], [], [], 0.0
 
     def say(text, at):
@@ -605,18 +607,113 @@ VAL_SPEC = dict(
     tiktok="#valentinesday #quiz #trivia #fyp")
 
 
+# --- Seasonal Super Bowl episode (2026-12-21): "super bowl trivia" / "football quiz" for game day parties.
+# Super Bowl LXI is Sunday Feb 14 2027 at SoFi Stadium (nfl.com event page). Window = 5 weeks before -> game day:
+# Jan 10-Feb 14 (UTC, SEASONS), once per season (tag superbowl-<game year>). Update SB_OPEN / SB_CLOSE when the
+# next game date is set (LXII, Feb 2028). Drawn shapes only: no NFL / team logos, no trophy image.
+SB_BANK = ROOT / "data" / "superbowl_trivia.json"
+SB_THEME = ((40, 128, 58), (10, 62, 26), (255, 250, 240), (232, 196, 150), (92, 50, 22), (255, 255, 255))  # field green + leather
+SB_DROP = ["Teams & Stadiums", "Famous Plays & MVPs"]  # trimmed first
+SB_OPEN, SB_CLOSE = (1, 10), (2, 14)
+SB = dict(XMAS,
+    hooks=["Game Day Football Quiz", "Are You a Super Bowl Expert?", "Can You Beat Your Friends?"],
+    tiers=[("0-19", "Rookie"), ("20-29", "Starter"), ("30-39", "Pro Bowler"),
+           ("40-46", "Super Bowl MVP"), ("47-50", "Hall of Famer")],
+    intro1="{n} SUPER BOWL", intro2="TRIVIA QUESTIONS", pen="Play with friends and family before kickoff!",
+    sub="Enjoy the big game! Subscribe for a new quiz every week",
+    say_intro="Welcome to the {n} question Super Bowl trivia quiz! {hook} There are {r} rounds, and every round gets "
+              "harder. Grab a pen, play with your friends and family before kickoff, and tell me your score in the comments.",
+    say_out="That's the end of the Super Bowl quiz! How many did you get? Comment your score below, "
+            "subscribe for a new quiz every week, and enjoy the big game!")
+
+
+def yard_lines(img, every=10, alpha=38):
+    """Faint white yard lines + hash marks over the background (the Super Bowl version of snow())."""
+    im = img.convert("RGBA"); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    w, h = im.size; step = w / every; lw = max(2, w // 480)
+    for i in range(every + 1):
+        x = round(i * step)
+        d.line([(x, 0), (x, h)], fill=(255, 255, 255, alpha), width=lw)
+        for y in (h // 3, 2 * h // 3):
+            for k in range(1, 5):
+                xx = round(x + k * step / 5)
+                d.line([(xx, y - h // 60), (xx, y + h // 60)], fill=(255, 255, 255, alpha), width=lw)
+    return Image.alpha_composite(im, lay).convert("RGB")
+
+
+def _football(img, cx, cy, length, angle=-25):
+    """Paste a drawn brown leather football (ellipse, white stripes and laces), rotated by angle degrees, centred on (cx, cy)."""
+    L, Hh = int(length), int(length * 0.58)
+    lay = Image.new("RGBA", (L + 20, Hh + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.ellipse((4, 4, L + 16, Hh + 16), fill=(0, 0, 0, 255))
+    d.ellipse((10, 10, L + 10, Hh + 10), fill=(139, 69, 19, 255))
+    d.ellipse((10 + L * 0.06, 10 + Hh * 0.12, 10 + L * 0.94, 10 + Hh * 0.5), fill=(160, 85, 32, 255))  # shine
+    my, s = 10 + Hh / 2, max(3, L // 40)
+    for fx in (0.2, 0.8):  # stripes near the tips
+        x = 10 + L * fx
+        d.line([(x, my - Hh * 0.34), (x, my + Hh * 0.34)], fill=(255, 255, 255, 255), width=s * 2)
+    x0, x1 = 10 + L * 0.34, 10 + L * 0.66
+    d.line([(x0, my), (x1, my)], fill=(255, 255, 255, 255), width=s)
+    for i in range(6):
+        x = x0 + (x1 - x0) * (i + 0.5) / 6
+        d.line([(x, my - Hh * 0.09), (x, my + Hh * 0.09)], fill=(255, 255, 255, 255), width=s)
+    lay = lay.rotate(angle, expand=True, resample=Image.BICUBIC)
+    img.paste(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2)), lay)
+
+
+def superbowl_thumbnail(path, n, seed, year):
+    """1280x720: big "60 SUPER BOWL TRIVIA" on a green field with yard lines, a drawn football and the year."""
+    w, h = 1280, 720
+    rng = np.random.default_rng(seed)
+    im = yard_lines(gradient(SB_THEME[0], SB_THEME[1], rng, w, h), 8, 70)
+    _football(im, 1010, 250, 430)
+    d = ImageDraw.Draw(im)
+    tan, dark = SB_THEME[3], SB_THEME[4]
+    d.text((60, 40), str(n), font=font("Black", 250), fill=(255, 255, 255), stroke_width=10, stroke_fill=(0, 0, 0))
+    d.text((60, 340), "SUPER BOWL", font=font("Black", 112), fill=tan, stroke_width=8, stroke_fill=(0, 0, 0))
+    f = font("Black", 104); tw = d.textlength("TRIVIA", font=f)
+    d.rounded_rectangle((55, 500, 55 + tw + 50, 500 + 132), 30, fill=(255, 255, 255))
+    d.text((80, 566), "TRIVIA", font=f, fill=dark, anchor="lm")
+    d.text((1230, 600), str(year), font=font("Black", 150), fill=(255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0), anchor="rm")
+    im.save(path, quality=92)
+
+
+def superbowl_year(now):
+    """The game being played for: Jan 10-Feb 14 2027 -> 2027; a forced run in Mar-Dec 2026 -> 2027 (never a past one)."""
+    return now.year + 1 if now.month > 2 else now.year
+
+
+def make_superbowl(a, seed, rng, ep, made, made_p, out, now):
+    return make_special(a, seed, rng, ep, made, made_p, out, now, SB_SPEC)
+
+
+SB_SPEC = dict(
+    kind="superbowl", prefix="superbowl", bank=SB_BANK, theme=SB_THEME, es=SB, drop=SB_DROP,
+    tag=lambda now: f"superbowl-{superbowl_year(now)}", year=superbowl_year, thumb=superbowl_thumbnail,
+    title="{n} Super Bowl Trivia Questions | Football Quiz for Game Day {y}",
+    alt_title="Super Bowl Quiz {y}: {n} Football Trivia Questions and Answers",
+    desc_top="Super Bowl trivia quiz: {n} football questions and answers for your game day party! "
+             "{r} rounds from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
+             "Put it on the TV before kickoff, play with friends and family, keep score and comment your total!",
+    desc_end="\n\nEnjoy the big game! New quiz every week. Subscribe so you don't miss the next one.\n\n"
+             "#superbowl #footballtrivia #superbowlquiz #trivia #quiz",
+    tags=["super bowl trivia", "super bowl quiz {y}", "football trivia", "nfl trivia questions", "game day quiz"],
+    tiktok="#superbowl #football #quiz #trivia #fyp")
+
+
 # --- Seasons (2026-12-21), in priority order: (kind, spec, tag_fn, open (month, day), close (month, day)), UTC.
 # Windows may cross the year end. An earlier season whose window holds `now` and is not made yet goes first, so
 # Christmas wins Dec 21-24 until christmas-<year> is made; then the Wed Dec 23 slot makes the NYE episode.
 SEASONS = [
     ("christmas", XMAS_SPEC, XMAS_SPEC["tag"], (11, 15), (12, 24)),
     ("newyear", NY_SPEC, NY_SPEC["tag"], (12, 21), (1, 1)),
+    ("superbowl", SB_SPEC, SB_SPEC["tag"], SB_OPEN, SB_CLOSE),  # before Valentine's: same window, the game is the bigger draw
     ("valentines", VAL_SPEC, VAL_SPEC["tag"], (1, 10), (2, 14)),
 ]
 SEASON_SPECS = {k: sp for k, sp, *_ in SEASONS}
 # looked up at call time (module globals) so tests can monkeypatch make_christmas / make_newyear
 SEASON_MAKERS = {"christmas": lambda *a: make_christmas(*a), "newyear": lambda *a: make_newyear(*a),
-                 "valentines": lambda *a: make_valentines(*a)}
+                 "valentines": lambda *a: make_valentines(*a), "superbowl": lambda *a: make_superbowl(*a)}
 _has = lambda made, tag: any(m.get("special") == tag or (m.get("arms") or {}).get("special") == tag for m in made)
 
 
@@ -707,7 +804,7 @@ def main():
     ap.add_argument("--min-sec", type=float, default=None); ap.add_argument("--max-sec", type=float, default=None)
     ap.add_argument("--special", default="auto", choices=["auto", "none"] + [k for k, *_ in SEASONS],
                     help="auto = one episode per season (SEASONS, UTC): Christmas Nov 15-Dec 24, New Year's Eve Dec 21-Jan 1 "
-                         "(after Christmas), Valentine's Jan 10-Feb 14; a season name = force it; none = never")
+                         "(after Christmas), Super Bowl then Valentine's Jan 10-Feb 14; a season name = force it; none = never")
     a = ap.parse_args()
     import learn
     from make_video import tts_factory

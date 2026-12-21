@@ -86,10 +86,13 @@ def test_dec_23_main_makes_newyear_after_christmas(monkeypatch, tmp_path):
     assert L.main() is None and got == [("ny", 2, 23)]
 
 
-@pytest.mark.parametrize("day,made,kind", [(d(1, 9, 2027), [], None), (d(1, 10, 2027), [], "valentines"),
-                                           (d(1, 13, 2027), [], "valentines"), (d(2, 14, 2027), [], "valentines"),
-                                           (d(2, 15, 2027), [], None),
-                                           (d(1, 13, 2027), mk("valentines-2027"), None)])
+SB27 = mk("superbowl-2027")  # the Super Bowl comes first in the shared window (tests further down)
+
+
+@pytest.mark.parametrize("day,made,kind", [(d(1, 9, 2027), SB27, None), (d(1, 10, 2027), SB27, "valentines"),
+                                           (d(1, 13, 2027), SB27, "valentines"), (d(2, 14, 2027), SB27, "valentines"),
+                                           (d(2, 15, 2027), SB27, None),
+                                           (d(1, 13, 2027), mk("superbowl-2027", "valentines-2027"), None)])
 def test_valentines_window(day, made, kind):
     assert L.season_due(day, made) == kind
 
@@ -152,3 +155,59 @@ def test_heart_has_no_cleft_gap():
     L._heart(dr, 200, 200, 150, (0, 0, 255)); L._heart(dr, 200, 200, 142, (255, 255, 255))
     # the inner heart's centre column, from just below the lobes' touching point to above the tip, is all white
     assert all(im.getpixel((200, y)) == (255, 255, 255) for y in range(200 - int(142 * 0.3) + 2, 200 + int(142 * 1.1)))
+
+
+# --- Super Bowl (LXI Sun Feb 14 2027): Jan 10-Feb 14, before Valentine's in SEASONS
+@pytest.mark.parametrize("day,made,kind", [(d(1, 9, 2027), [], None), (d(1, 10, 2027), [], "superbowl"),
+                                           (d(1, 13, 2027), [], "superbowl"), (d(2, 14, 2027), [], "superbowl"),
+                                           (d(2, 15, 2027), [], None),
+                                           (d(1, 13, 2027), mk("superbowl-2027"), "valentines"),
+                                           (d(1, 13, 2027), mk("valentines-2027"), "superbowl"),
+                                           (d(1, 13, 2027), mk("superbowl-2027", "valentines-2027"), None)])
+def test_superbowl_window_and_order(day, made, kind):
+    assert L.season_due(day, made) == kind
+
+
+def test_superbowl_before_valentines_in_seasons():
+    kinds = [k for k, *_ in L.SEASONS]
+    assert kinds.index("superbowl") < kinds.index("valentines")
+
+
+def test_superbowl_then_valentines_once_per_cycle():
+    made = []
+    for day in [d(1, 13, 2027), d(1, 16, 2027), d(1, 20, 2027), d(2, 13, 2027), d(2, 14, 2027)]:
+        k = L.season_due(day, made)
+        if k: made.append({"special": L.SEASON_SPECS[k]["tag"](day)})
+    assert [m["special"] for m in made] == ["superbowl-2027", "valentines-2027"]
+    assert L.season_due(d(1, 13, 2028), made) == "superbowl"  # next cycle
+
+
+def test_superbowl_forced_flag_and_year():
+    assert L.season_due(d(7, 1), [], "superbowl") == "superbowl"
+    tag = L.SEASON_SPECS["superbowl"]["tag"]
+    assert tag(d(1, 13, 2027)) == tag(d(2, 14, 2027)) == tag(d(12, 21)) == "superbowl-2027"
+
+
+def test_superbowl_bank_same_validator_as_valentines(monkeypatch):
+    monkeypatch.setattr(L, "VAL_BANK", L.SB_BANK)
+    monkeypatch.setattr(L, "VAL_DROP", L.SB_DROP)
+    test_valentines_bank_same_validator_as_newyear()
+
+
+def test_superbowl_spec_and_thumbnail(tmp_path):
+    sp = L.SEASON_SPECS["superbowl"]
+    assert sp["title"].format(n=60, y=2027) == "60 Super Bowl Trivia Questions | Football Quiz for Game Day 2027"
+    assert [t.format(y=2027) for t in sp["tags"]] == ["super bowl trivia", "super bowl quiz 2027", "football trivia",
+                                                      "nfl trivia questions", "game day quiz"]
+    assert "Put it on the TV before kickoff" in sp["desc_top"] and "subscribe" in sp["es"]["say_out"].lower()
+    p = tmp_path / "sb.jpg"
+    L.superbowl_thumbnail(p, 60, 3, 2027)
+    from PIL import Image
+    assert Image.open(p).size == (1280, 720)
+
+
+def test_superbowl_rounds_trim_drop_first():
+    import json, numpy as np
+    bank = json.loads(L.SB_BANK.read_text(encoding="utf-8"))
+    names = [r[0] for r in L.special_rounds(np.random.default_rng(1), 4, None, bank=bank, drop=L.SB_DROP)]
+    assert len(names) == 4 and not set(L.SB_DROP) & set(names)

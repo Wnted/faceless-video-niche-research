@@ -10,7 +10,7 @@ on:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
       upload: {description: "'false' = render only: no upload, no state save, mp4 kept as a run artifact", default: 'true', type: string}
       test: {description: "'true' = short smoke render (2 rounds x 3 questions): never uploads or saves state", default: 'false', type: string}
-      special: {description: "seasonal episode: auto (by date) | christmas | newyear | valentines | none", default: 'auto', type: string}
+      special: {description: "seasonal episode: auto (by date) | christmas | newyear | superbowl | valentines | none", default: 'auto', type: string}
   push:   # smoke test: short render, no upload, video kept as a run artifact
     branches: [main]
     paths: [src/longform_quiz.py, .github/workflows/longform-quiz.yml]
