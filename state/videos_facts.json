@@ -7,9 +7,11 @@
    "style": "0",
    "topic": "animals"
   },
-  "views": 2,
-  "reward": 1.099,
-  "dud": true
+  "views": 5,
+  "reward": 1.777,
+  "dud": true,
+  "avg_s": 29.0,
+  "avg_pct": 44.8
  },
  {
   "id": "lSIYnTpoFvk",
@@ -19,8 +21,10 @@
    "style": "0",
    "topic": "space"
   },
-  "views": 1926,
-  "reward": 7.594
+  "views": 1982,
+  "reward": 10.417,
+  "avg_s": 18.0,
+  "avg_pct": 80.8
  },
  {
   "id": "RR4PVyz_5YA",
@@ -40,15 +44,17 @@
   },
   "script": "006",
   "title": "Foods you've been eating wrong your whole life #foodfacts #shorts",
-  "views": 3,
+  "views": 5,
   "views_24h": 3,
   "eng_24h": [
    0,
    0
   ],
   "age_24h": 43.0,
-  "reward": 1.386,
-  "dud": true
+  "reward": 0.725,
+  "dud": true,
+  "avg_s": 0.0,
+  "avg_pct": 0.0
  },
  {
   "id": "uH-rK_eFiC4",
@@ -71,14 +77,16 @@
   },
   "script": "011",
   "title": "Foods that aren't what you think #foodfacts #shorts",
-  "views": 513,
+  "views": 584,
   "views_24h": 513,
   "eng_24h": [
    4,
    0
   ],
   "age_24h": 38.4,
-  "reward": 6.258
+  "reward": 6.31,
+  "avg_s": 12.0,
+  "avg_pct": 46.4
  },
  {
   "id": "turWI9JCyeM",
@@ -108,7 +116,9 @@
    0
   ],
   "age_24h": 36.3,
-  "reward": 5.472
+  "reward": 6.52,
+  "avg_s": 15.0,
+  "avg_pct": 63.9
  },
  {
   "id": "a2tj1Spg3x8",
@@ -131,14 +141,16 @@
   },
   "script": "182",
   "title": "How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts",
-  "views": 860,
+  "views": 1108,
   "views_24h": 860,
   "eng_24h": [
    6,
    0
   ],
   "age_24h": 26.7,
-  "reward": 6.772
+  "reward": 6.503,
+  "avg_s": 12.0,
+  "avg_pct": 41.8
  },
  {
   "id": "dekamDzoWmk",
@@ -161,7 +173,15 @@
    "first_clip": "jeans small pocket"
   },
   "script": "183",
-  "title": "What Is the Tiny Pocket on Your Jeans For? #everydayobjectsfacts #shorts"
+  "title": "What Is the Tiny Pocket on Your Jeans For? #everydayobjectsfacts #shorts",
+  "views": 394,
+  "views_24h": 394,
+  "eng_24h": [
+   7,
+   0
+  ],
+  "age_24h": 37.8,
+  "reward": 6.014
  },
  {
   "id": "B0ApEDx5-Ts",
@@ -184,7 +204,15 @@
    "first_clip": "sticky notes"
   },
   "script": "184",
-  "title": "Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts"
+  "title": "Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts",
+  "views": 224,
+  "views_24h": 224,
+  "eng_24h": [
+   8,
+   0
+  ],
+  "age_24h": 35.3,
+  "reward": 5.488
  },
  {
   "id": "JJqHo7KHKxQ",
@@ -207,7 +235,15 @@
    "first_clip": "honey jar"
   },
   "script": "185",
-  "title": "Why Does Honey Never Go Bad? #everydayobjectsfacts #shorts"
+  "title": "Why Does Honey Never Go Bad? #everydayobjectsfacts #shorts",
+  "views": 477,
+  "views_24h": 477,
+  "eng_24h": [
+   10,
+   0
+  ],
+  "age_24h": 27.3,
+  "reward": 6.212
  },
  {
   "id": "ZUzYZ5g9kM0",

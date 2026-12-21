@@ -8,8 +8,10 @@
    "theme": "3",
    "format": "flags"
   },
-  "views": 1142,
-  "reward": 7.052
+  "views": 1141,
+  "reward": 7.25,
+  "avg_s": 40.0,
+  "avg_pct": 57.4
  },
  {
   "id": "Fz84t1vnk9E",
@@ -21,7 +23,9 @@
    "format": "flags"
   },
   "views": 787,
-  "reward": 6.685
+  "reward": 6.682,
+  "avg_s": 35.0,
+  "avg_pct": 54.4
  },
  {
   "id": "EsW7CZozwt0",
@@ -34,7 +38,9 @@
    "format": "trivia"
   },
   "views": 490,
-  "reward": 6.233
+  "reward": 6.45,
+  "avg_s": 41.0,
+  "avg_pct": 58.1
  },
  {
   "id": "tdbiuF8O4LA",
@@ -46,8 +52,10 @@
    "theme": "4",
    "format": "trivia"
   },
-  "views": 355,
-  "reward": 5.875
+  "views": 353,
+  "reward": 4.214,
+  "avg_s": 19.0,
+  "avg_pct": 25.0
  },
  {
   "id": "Cco8qaiD3_s",
@@ -60,8 +68,8 @@
    "theme": "3",
    "format": "trivia"
   },
-  "views": 514,
-  "reward": 6.275
+  "views": 518,
+  "reward": 6.283
  },
  {
   "id": "7ll8h5_pm9A",
@@ -74,8 +82,10 @@
    "theme": "0",
    "format": "trivia"
   },
-  "views": 438,
-  "reward": 6.13
+  "views": 436,
+  "reward": 2.956,
+  "avg_s": 0.0,
+  "avg_pct": 0.0
  },
  {
   "id": "DFP5PsXXqvY",
@@ -86,8 +96,10 @@
    "theme": "5",
    "format": "emoji"
   },
-  "views": 1071,
-  "reward": 6.998
+  "views": 1074,
+  "reward": 8.474,
+  "avg_s": 22.0,
+  "avg_pct": 76.5
  },
  {
   "id": "5pOYhs0fPl8",
@@ -107,14 +119,16 @@
    "first_clip": null
   },
   "title": "Emoji Quiz: Guess it from the emojis \ud83c\udfaf",
-  "views": 1119,
+  "views": 1390,
   "views_24h": 1106,
   "eng_24h": [
    13,
    2
   ],
   "age_24h": 43.1,
-  "reward": 7.044
+  "reward": 8.792,
+  "avg_s": 26.0,
+  "avg_pct": 80.5
  },
  {
   "id": "1-Y3vxkx9_0",
@@ -134,14 +148,16 @@
    "first_clip": null
   },
   "title": "Your eyes will hate round 6. Find the odd flag \ud83d\udea9",
-  "views": 1004,
+  "views": 1136,
   "views_24h": 887,
   "eng_24h": [
    9,
    4
   ],
   "age_24h": 37.4,
-  "reward": 6.836
+  "reward": 6.794,
+  "avg_s": 38.0,
+  "avg_pct": 53.8
  },
  {
   "id": "g_MNhEGSu_o",
@@ -161,14 +177,16 @@
    "first_clip": null
   },
   "title": "Guess the 10 Baby Animals: Number 8 is the real test \u2705",
-  "views": 975,
+  "views": 978,
   "views_24h": 973,
   "eng_24h": [
    5,
    0
   ],
   "age_24h": 34.3,
-  "reward": 6.892
+  "reward": 4.095,
+  "avg_s": 7.0,
+  "avg_pct": 12.0
  },
  {
   "id": "4NCWcaFcOm4",
@@ -192,14 +210,16 @@
    "first_clip": null
   },
   "title": "General Knowledge Quiz: Only geniuses get all 5 \ud83d\udd25",
-  "views": 722,
+  "views": 821,
   "views_24h": 718,
   "eng_24h": [
    10,
    0
   ],
   "age_24h": 31.1,
-  "reward": 6.606
+  "reward": 6.609,
+  "avg_s": 23.0,
+  "avg_pct": 54.5
  },
  {
   "id": "XBEu9Z4FaJs",
@@ -219,7 +239,15 @@
    "theme_format": "0",
    "first_clip": null
   },
-  "title": "Emoji Quiz: Can you get all 5 from emojis? \ud83d\udd25"
+  "title": "Emoji Quiz: Can you get all 5 from emojis? \ud83d\udd25",
+  "views": 1031,
+  "views_24h": 1031,
+  "eng_24h": [
+   11,
+   3
+  ],
+  "age_24h": 38.4,
+  "reward": 6.978
  },
  {
   "id": "3SVl8zCNFC4",
@@ -241,7 +269,15 @@
    "theme_format": "worksheet",
    "first_clip": null
   },
-  "title": "Only True Bible Readers Pass This \ud83d\udcdd"
+  "title": "Only True Bible Readers Pass This \ud83d\udcdd",
+  "views": 1100,
+  "views_24h": 1100,
+  "eng_24h": [
+   12,
+   0
+  ],
+  "age_24h": 32.0,
+  "reward": 7.026
  },
  {
   "id": "v7fDnK94-A0",

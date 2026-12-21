@@ -1,7 +1,7 @@
 {
  "quiz": {
-  "baseline": 787,
-  "ripe": 11,
+  "baseline": 978,
+  "ripe": 13,
   "judged": true,
   "hits": [],
   "flops": [
@@ -9,22 +9,56 @@
     "id": "tdbiuF8O4LA",
     "title": "",
     "script_id": null,
-    "views": 355,
-    "x": 0.5,
+    "views": 353,
+    "x": 0.4,
     "published": "2026-12-17T14:35:40.526910+00:00"
+   },
+   {
+    "id": "7ll8h5_pm9A",
+    "title": "",
+    "script_id": null,
+    "views": 436,
+    "x": 0.4,
+    "published": "2026-12-17T22:29:24.451134+00:00"
    }
   ],
   "idea_switch": false,
-  "last_updated": "2026-12-20T10:52:16.815555+00:00"
+  "last_updated": "2026-12-21T09:26:06.191212+00:00"
  },
  "facts": {
-  "baseline": 0,
-  "ripe": 6,
-  "judged": false,
-  "hits": [],
-  "flops": [],
+  "baseline": 394,
+  "ripe": 9,
+  "judged": true,
+  "hits": [
+   {
+    "id": "lSIYnTpoFvk",
+    "title": "",
+    "script_id": null,
+    "views": 1982,
+    "x": 5.0,
+    "published": "2026-12-17T22:49:24.801274+00:00"
+   }
+  ],
+  "flops": [
+   {
+    "id": "j9si4cJnF1s",
+    "title": "",
+    "script_id": null,
+    "views": 5,
+    "x": 0.0,
+    "published": "2026-12-17T18:19:04.765901+00:00"
+   },
+   {
+    "id": "RR4PVyz_5YA",
+    "title": "Foods you've been eating wrong your whole life #foodfacts #shorts",
+    "script_id": "006",
+    "views": 5,
+    "x": 0.0,
+    "published": "2026-12-18T13:48:27.856597+00:00"
+   }
+  ],
   "idea_switch": false,
-  "last_updated": "2026-12-20T10:52:17.205685+00:00"
+  "last_updated": "2026-12-21T09:26:06.606035+00:00"
  },
  "quiz_long": {
   "baseline": 0,
@@ -33,7 +67,7 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-20T10:52:17.268786+00:00"
+  "last_updated": "2026-12-21T09:26:06.687762+00:00"
  },
  "facts_long": {
   "baseline": 0,
@@ -42,6 +76,6 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-20T10:52:17.269209+00:00"
+  "last_updated": "2026-12-21T09:26:06.688954+00:00"
  }
 }
