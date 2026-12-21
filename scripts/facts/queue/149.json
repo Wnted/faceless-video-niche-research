@@ -1,0 +1,35 @@
+{
+  "id": "149",
+  "topic": "space, Earth and extreme nature",
+  "pattern": "why_question",
+  "timely": "2026-12-23",
+  "title": "Why This Christmas Eve Moon Looks Bigger",
+  "hook": "This week's full moon is the closest since 2018.",
+  "hook_text": "CLOSEST SINCE 2018",
+  "hook_visual": "full moon rising",
+  "lines": [
+    {
+      "text": "The Moon's orbit is an oval, so its distance from us changes every month.",
+      "visual": "moon orbit earth"
+    },
+    {
+      "text": "On Christmas Eve it reaches its closest point just hours after it turns full.",
+      "visual": "full moon night sky",
+      "label": "DEC 24"
+    },
+    {
+      "text": "It will be about 221,700 miles away, the nearest full moon in almost nine years.",
+      "visual": "moon close up",
+      "label": "221,700 MI"
+    },
+    {
+      "text": "A supermoon like this looks up to 14 percent bigger and 30 percent brighter than the smallest full moon.",
+      "visual": "bright moon clouds",
+      "label": "+30% BRIGHTER"
+    },
+    {
+      "text": "Look east just after sunset on December 23 or 24 and watch it rise.",
+      "visual": "moonrise horizon"
+    }
+  ]
+}
