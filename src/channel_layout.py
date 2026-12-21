@@ -274,5 +274,14 @@ def selftest():
 if __name__ == "__main__":
     if sys.argv[1:] == ["selftest"]:
         selftest()
+    elif sys.argv[1:2] == ["check"]:  # read-only: what the channel page really holds (2 units)
+        yt = funnel.client()
+        c = (_branding(yt)[1].get("channel") or {})
+        print("trailer:", c.get("unsubscribedTrailer"))
+        print("keywords:", (c.get("keywords") or "")[:200])
+        print("description:", (c.get("description") or "").replace("\n", " | ")[:400])
+        for x in yt.channelSections().list(part="snippet,contentDetails", mine=True).execute().get("items") or []:
+            print("section:", (x.get("snippet") or {}).get("type"), (x.get("snippet") or {}).get("position"),
+                  (x.get("contentDetails") or {}).get("playlists"))
     else:
         print(__doc__)
