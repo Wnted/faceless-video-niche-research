@@ -175,12 +175,22 @@ def test_seasonal_episode_preferred_in_its_window(tmp_path, monkeypatch):
     assert channel_layout.season_tag(dt.datetime(2026, 11, 30)) == "christmas-2026"
     assert channel_layout.season_tags(dt.datetime(2026, 12, 23)) == ["newyear-2027", "christmas-2026"]
     assert channel_layout.season_tag(dt.datetime(2027, 1, 13)) == "valentines-2027"
-    assert channel_layout.season_tag(dt.datetime(2027, 2, 15)) is None
+    assert channel_layout.season_tag(dt.datetime(2027, 2, 15)) == "stpatricks-2027"  # opens the day after Valentine's
     assert channel_layout.season_tags(dt.datetime(2027, 1, 13)) == ["valentines-2027", "superbowl-2027"]
     assert channel_layout.season_tags(dt.datetime(2027, 1, 6)) == ["superbowl-2027"]
     assert channel_layout.season_tags(dt.datetime(2027, 1, 5)) == []
     assert channel_layout.season_tags(dt.datetime(2027, 2, 14)) == ["valentines-2027", "superbowl-2027"]
     assert channel_layout.season_tags(dt.datetime(2027, 1, 9)) == ["superbowl-2027"]
+    # St. Patrick's Feb 15-Mar 17; Easter (Mar 28 2027) Mar 1-Mar 28, newest event first where they overlap
+    assert channel_layout.season_tags(dt.datetime(2027, 2, 28)) == ["stpatricks-2027"]
+    assert channel_layout.season_tags(dt.datetime(2027, 3, 1)) == ["easter-2027", "stpatricks-2027"]
+    assert channel_layout.season_tags(dt.datetime(2027, 3, 17)) == ["easter-2027", "stpatricks-2027"]
+    assert channel_layout.season_tags(dt.datetime(2027, 3, 18)) == ["easter-2027"]
+    assert channel_layout.season_tags(dt.datetime(2027, 3, 28)) == ["easter-2027"]
+    assert channel_layout.season_tags(dt.datetime(2027, 3, 29)) == []
+    assert channel_layout.season_tags(dt.datetime(2028, 4, 16)) == ["easter-2028"]  # Easter 2028 = Apr 16
+    assert channel_layout.season_tags(dt.datetime(2028, 3, 19)) == []  # 2028: St. Patrick's closed, Easter opens Mar 20
+    assert channel_layout.season_tags(dt.datetime(2028, 3, 20)) == ["easter-2028"]
 
 
 def test_refresh_calls_layout_and_survives_failure(tmp_path, monkeypatch):

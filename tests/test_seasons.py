@@ -91,7 +91,7 @@ SB27 = mk("superbowl-2027")  # the Super Bowl comes first in the shared window (
 
 @pytest.mark.parametrize("day,made,kind", [(d(1, 9, 2027), SB27, None), (d(1, 10, 2027), SB27, "valentines"),
                                            (d(1, 13, 2027), SB27, "valentines"), (d(2, 14, 2027), SB27, "valentines"),
-                                           (d(2, 15, 2027), SB27, None),
+                                           (d(2, 15, 2027), SB27, "stpatricks"),  # Valentine's closed, St. Patrick's opens
                                            (d(1, 13, 2027), mk("superbowl-2027", "valentines-2027"), None)])
 def test_valentines_window(day, made, kind):
     assert L.season_due(day, made) == kind
@@ -160,7 +160,7 @@ def test_heart_has_no_cleft_gap():
 # --- Super Bowl (LXI Sun Feb 14 2027): Jan 6-Feb 14, before Valentine's in SEASONS
 @pytest.mark.parametrize("day,made,kind", [(d(1, 5, 2027), [], None), (d(1, 6, 2027), [], "superbowl"), (d(1, 9, 2027), [], "superbowl"),
                                            (d(1, 13, 2027), [], "superbowl"), (d(2, 14, 2027), [], "superbowl"),
-                                           (d(2, 15, 2027), [], None),
+                                           (d(2, 15, 2027), [], "stpatricks"),  # Super Bowl closed, St. Patrick's opens
                                            (d(1, 13, 2027), mk("superbowl-2027"), "valentines"),
                                            (d(1, 13, 2027), mk("valentines-2027"), "superbowl"),
                                            (d(1, 13, 2027), mk("superbowl-2027", "valentines-2027"), None)])
@@ -211,3 +211,99 @@ def test_superbowl_rounds_trim_drop_first():
     bank = json.loads(L.SB_BANK.read_text(encoding="utf-8"))
     names = [r[0] for r in L.special_rounds(np.random.default_rng(1), 4, None, bank=bank, drop=L.SB_DROP)]
     assert len(names) == 4 and not set(L.SB_DROP) & set(names)
+
+
+# --- St. Patrick's Day (Wed Mar 17 2027): Feb 15-Mar 17. Easter (Sun Mar 28 2027): 27 days before -> Easter Sunday,
+# computed per year. Both after Valentine's in SEASONS, St. Patrick's before Easter (earlier event).
+@pytest.mark.parametrize("year,date", [(2027, (3, 28)), (2028, (4, 16)), (2029, (4, 1)), (2026, (4, 5)), (2025, (4, 20))])
+def test_easter_date(year, date):
+    assert L.easter_date(year) == dt.date(year, *date)
+    import channel_layout
+    assert channel_layout._easter(year) == L.easter_date(year)
+
+
+def test_easter_window_derived_from_date():
+    assert L.easter_open(2027) == (3, 1) and L.easter_close(2027) == (3, 28)
+    assert L.easter_open(2028) == (3, 20) and L.easter_close(2028) == (4, 16)
+    assert L.easter_open(2029) == (3, 5) and L.easter_close(2029) == (4, 1)
+
+
+@pytest.mark.parametrize("day,made,kind", [(d(2, 14, 2027), mk("superbowl-2027", "valentines-2027"), None),
+                                           (d(2, 15, 2027), mk("superbowl-2027", "valentines-2027"), "stpatricks"),
+                                           (d(2, 15, 2027), [], "stpatricks"),  # Valentine's window closed: no late one
+                                           (d(3, 17, 2027), [], "stpatricks"),
+                                           (d(3, 18, 2027), mk("stpatricks-2027"), "easter"),
+                                           (d(3, 18, 2027), mk("easter-2027"), None)])  # St. Patrick's closed
+def test_stpatricks_window(day, made, kind):
+    assert L.season_due(day, made) == kind
+
+
+@pytest.mark.parametrize("day,made,kind", [(d(2, 28, 2027), mk("stpatricks-2027"), None), (d(3, 1, 2027), mk("stpatricks-2027"), "easter"),
+                                           (d(3, 28, 2027), [], "easter"), (d(3, 29, 2027), [], None),
+                                           (d(3, 19, 2028), mk("stpatricks-2028"), None), (d(3, 20, 2028), mk("stpatricks-2028"), "easter"),
+                                           (d(4, 16, 2028), [], "easter"), (d(4, 17, 2028), [], None),
+                                           (d(3, 4, 2029), mk("stpatricks-2029"), None), (d(4, 1, 2029), [], "easter")])
+def test_easter_window(day, made, kind):
+    assert L.season_due(day, made) == kind
+
+
+def test_mar_10_2027_stpatricks_first_then_easter():
+    assert L.season_due(d(3, 10, 2027), []) == "stpatricks"
+    assert L.season_due(d(3, 10, 2027), mk("stpatricks-2027")) == "easter"
+    assert L.season_due(d(3, 10, 2027), mk("easter-2027")) == "stpatricks"
+    assert L.season_due(d(3, 10, 2027), mk("stpatricks-2027", "easter-2027")) is None
+    kinds = [k for k, *_ in L.SEASONS]
+    assert kinds.index("valentines") < kinds.index("stpatricks") < kinds.index("easter")
+
+
+def test_spring_specials_once_per_cycle():
+    made = []
+    for day in [d(2, 17, 2027), d(2, 20, 2027), d(3, 3, 2027), d(3, 6, 2027), d(3, 10, 2027), d(3, 17, 2027), d(3, 27, 2027)]:
+        k = L.season_due(day, made)
+        if k: made.append({"special": L.SEASON_SPECS[k]["tag"](day)})
+    assert [m["special"] for m in made] == ["stpatricks-2027", "easter-2027"]
+    assert L.season_due(d(2, 17, 2028), made) == "stpatricks"  # next cycle
+    assert L.season_due(d(3, 22, 2028), made + [{"special": "stpatricks-2028"}]) == "easter"
+
+
+def test_spring_forced_flags_and_years():
+    assert L.season_due(d(7, 1), [], "stpatricks") == "stpatricks" and L.season_due(d(7, 1), [], "easter") == "easter"
+    sp, ea = L.SEASON_SPECS["stpatricks"]["tag"], L.SEASON_SPECS["easter"]["tag"]
+    assert sp(d(2, 15, 2027)) == sp(d(3, 17, 2027)) == sp(d(12, 21)) == "stpatricks-2027"
+    assert sp(d(3, 18, 2027)) == "stpatricks-2028"
+    assert ea(d(3, 1, 2027)) == ea(d(3, 28, 2027)) == ea(d(12, 21)) == "easter-2027"
+    assert ea(d(3, 29, 2027)) == "easter-2028" and ea(d(4, 10, 2028)) == "easter-2028"
+
+
+@pytest.mark.parametrize("kind", ["stpatricks", "easter"])
+def test_spring_bank_same_validator_as_valentines(monkeypatch, kind):
+    sp = L.SEASON_SPECS[kind]
+    monkeypatch.setattr(L, "VAL_BANK", sp["bank"])
+    monkeypatch.setattr(L, "VAL_DROP", sp["drop"])
+    test_valentines_bank_same_validator_as_newyear()
+
+
+@pytest.mark.parametrize("kind,title,tags,thumb", [
+    ("stpatricks", "60 St. Patrick's Day Trivia Questions | Irish Quiz for the Whole Family 2027",
+     ["st patricks day trivia", "st patricks day quiz 2027", "irish trivia", "st patricks day trivia for kids", "ireland quiz",
+      "family trivia"], "stpatricks_thumbnail"),
+    ("easter", "60 Easter Trivia Questions | Family Easter Quiz 2027",
+     ["easter trivia", "easter quiz 2027", "easter trivia for kids", "easter games for family", "family trivia"], "easter_thumbnail")])
+def test_spring_spec_and_thumbnail(tmp_path, kind, title, tags, thumb):
+    sp = L.SEASON_SPECS[kind]
+    assert sp["title"].format(n=60, y=2027) == title and len(title) <= 100
+    assert [t.format(y=2027) for t in sp["tags"]] == tags
+    assert "subscribe" in sp["es"]["say_out"].lower() and "Subscribe" in sp["desc_end"]
+    p = tmp_path / f"{kind}.jpg"
+    getattr(L, thumb)(p, 60, 3, 2027)
+    from PIL import Image
+    assert Image.open(p).size == (1280, 720)
+
+
+@pytest.mark.parametrize("kind", ["stpatricks", "easter"])
+def test_spring_rounds_trim_drop_first(kind):
+    import json, numpy as np
+    sp = L.SEASON_SPECS[kind]
+    bank = json.loads(sp["bank"].read_text(encoding="utf-8"))
+    names = [r[0] for r in L.special_rounds(np.random.default_rng(1), 4, None, bank=bank, drop=sp["drop"])]
+    assert len(names) == 4 and not set(sp["drop"]) & set(names)
