@@ -22,7 +22,7 @@ def fake_get(calls, channel_ok=True):
             return Resp({"rows": [["SHORTS", 5, 20.5], ["YT_SEARCH", 3, 12], ["EXT_URL", 2, 8], ["SUBSCRIBER", 0, 0]]})
         if params["dimensions"] == "insightTrafficSourceDetail":
             return Resp({"rows": DETAIL.get(f.split("insightTrafficSourceType==")[1], [])})
-        if f == "creatorContentType==LONG_FORM":
+        if f == "creatorContentType==VIDEO_ON_DEMAND":
             return Resp({"rows": [["SHORTS", 5, 20.5], ["YT_SEARCH", 3, 12], ["EXT_URL", 2, 8]]} if channel_ok
                         else {"error": {"code": 400, "message": "The query is not supported."}})
         raise AssertionError(params)
@@ -105,3 +105,15 @@ def test_report_main_403_and_no_token(monkeypatch):
     monkeypatch.setenv("YT_API_KEY", "k")
     _, md, hist = run_main(monkeypatch, forbid, token=None)
     assert "Long-form traffic" not in md
+
+
+def test_channel_filter_and_shorts_links(monkeypatch):
+    calls = []
+    monkeypatch.setattr(watchtime.requests, "get", fake_get(calls))
+    watchtime.sources(["L1"], "tok")
+    chq = [c for c in calls if "creatorContentType" in c.get("filters", "")]
+    assert [c["filters"] for c in chq] == ["creatorContentType==VIDEO_ON_DEMAND"]  # the API has no LONG_FORM value
+    src = {"channel": {"SHORTS": {"views": 5, "minutes": 1}, "SHORTS_CONTENT_LINKS": {"views": 4, "minutes": 1}},
+           "channel_level": True, "detail": {"L1": {"SHORTS_CONTENT_LINKS": [["S9", 4]]}}}
+    out = "\n".join(report.traffic_section("quiz_long", src, {"S9": "Teaser"}))
+    assert "Shorts -> long-form: 9 views" in out and "| Links in Shorts | 4 |" in out and "[Teaser](https://youtube.com/watch?v=S9): 4 views" in out

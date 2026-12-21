@@ -102,7 +102,8 @@ def format_verdict(rows, now=None):
 
 
 # ---------------------------------------------------------------- where long-form views come from (report.py "_src_<ch>_long")
-SRC_DETAIL = ("YT_SEARCH", "RELATED_VIDEO", "YT_CHANNEL", "EXT_URL", "SHORTS")  # types worth a detail query (search terms, ids, sites)
+SRC_DETAIL = ("YT_SEARCH", "RELATED_VIDEO", "YT_CHANNEL", "EXT_URL", "SHORTS", "SHORTS_CONTENT_LINKS")  # types worth a detail query
+SHORTS_TYPES = ("SHORTS", "SHORTS_CONTENT_LINKS")  # Shorts feed + links from a Short (related video) -> long-form
 SRC_MAX_VIDEOS, SRC_DAYS = 10, 28
 
 
@@ -111,7 +112,7 @@ def sources(ids, token, start=None):
     error of the per-video query (403 = token lacks yt-analytics.readonly). Shape:
       {"start", "end", "channel": {type: {"views", "minutes"}}, "channel_level": bool (False = summed per-video rows),
        "videos": {id: {type: {"views", "minutes"}}}, "detail": {id: {type: [[detail, views], ...]}}}
-    Detail = search term (YT_SEARCH), video id (RELATED_VIDEO / SHORTS / YT_CHANNEL) or site (EXT_URL)."""
+    Detail = search term (YT_SEARCH), video id (RELATED_VIDEO / SHORTS / SHORTS_CONTENT_LINKS / YT_CHANNEL) or site (EXT_URL)."""
     ids = [i for i in (ids or []) if i][-SRC_MAX_VIDEOS:]
     if not (ids and token): return {}
     end = dt.date.today(); start = start or (end - dt.timedelta(days=SRC_DAYS)).isoformat()
@@ -135,7 +136,8 @@ def sources(ids, token, start=None):
                 if rows: out["detail"].setdefault(vid, {})[t] = rows
             except Exception as e: print(f"traffic detail {t} for {vid} skipped:", str(e)[:120])
     try:  # channel-level mix of all long-form (not only the 10 above); rejected -> sum the per-video rows
-        r = _get(token, **span, dimensions="insightTrafficSourceType", filters="creatorContentType==LONG_FORM",
+        # creatorContentType values are SHORTS / VIDEO_ON_DEMAND / LIVE_STREAM / STORY (no LONG_FORM; see test_watchtime)
+        r = _get(token, **span, dimensions="insightTrafficSourceType", filters="creatorContentType==VIDEO_ON_DEMAND",
                  metrics="views,estimatedMinutesWatched")
         ch = {str(t): {"views": int(v or 0), "minutes": round(float(m or 0), 1)} for t, v, m in (row[:3] for row in r.get("rows", []))}
         if ch: out["channel"], out["channel_level"] = ch, True
