@@ -321,5 +321,29 @@
    "first_clip": null
   },
   "title": "Emoji Quiz: The last one is the hardest \ud83e\udd14"
+ },
+ {
+  "id": "gn997ZO9p8g",
+  "published": "2026-12-21T22:29:43.411045+00:00",
+  "arms": {
+   "category": "Animals",
+   "voice": "none",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "Can You Get 10/10 On This Animal Quiz?",
+   "ws_loop": "off",
+   "end_cta": "off",
+   "format": "worksheet",
+   "slot": "18-23"
+  },
+  "fp": {
+   "title_pattern": "animals can you|L2",
+   "hook_layout": "Can You Get 10/10 On This Animal Quiz?|question_first",
+   "caption_look": "worksheet",
+   "voice": "none",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "title": "Can You Get 10/10 On This Animal Quiz? \ud83d\udcdd"
  }
 ]
