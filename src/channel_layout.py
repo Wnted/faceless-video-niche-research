@@ -16,7 +16,7 @@ New visitors land on the channel page, and until now it featured no long-form at
 Every step is wrapped: a failure prints ::warning:: and never fails the refresh.
 Usage: python src/channel_layout.py selftest
 """
-import copy, datetime as dt, json, sys
+import copy, datetime as dt, json, sys, time
 from collections import Counter
 from pathlib import Path
 
@@ -195,7 +195,7 @@ def apply(ch, yt):
     if pid:
         try:
             def has(items):
-                return any((s.get("snippet") or {}).get("type") == "singlePlaylist"
+                return any(((s.get("snippet") or {}).get("type") or "").lower() == "singleplaylist"  # API returns "singleplaylist"
                            and pid in ((s.get("contentDetails") or {}).get("playlists") or []) for s in items)
             secs = yt.channelSections().list(part="snippet,contentDetails", mine=True).execute().get("items") or []
             if has(secs):
@@ -204,7 +204,10 @@ def apply(ch, yt):
                 yt.channelSections().insert(part="snippet,contentDetails", body={
                     "snippet": {"type": "singlePlaylist", "position": 0},
                     "contentDetails": {"playlists": [pid]}}).execute()
-                back = yt.channelSections().list(part="snippet,contentDetails", mine=True).execute().get("items") or []
+                for _ in range(4):  # the channel page shows writes a few seconds late
+                    time.sleep(5)
+                    back = yt.channelSections().list(part="snippet,contentDetails", mine=True).execute().get("items") or []
+                    if has(back): break
                 res["section"] = "inserted" if has(back) else "insert_not_visible"
                 if not has(back):
                     ok = False; errs.append("section: read-back missing")

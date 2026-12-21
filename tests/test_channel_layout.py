@@ -3,6 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import funnel, channel_layout
+channel_layout.time.sleep = lambda s: None  # skip the read-back waits in tests
 
 
 class Req:
@@ -223,3 +224,12 @@ def test_keywords_strip_angle_brackets(tmp_path, monkeypatch):
     setup(tmp_path, monkeypatch)
     y = YT(tags={"LF1": ["<b>quiz</b>", "fun"], "LF2": ["fun", "<>"]})
     assert channel_layout.keywords("quiz", y) == "fun bquiz/b"
+
+
+
+def test_lowercase_section_type_is_not_duplicated(tmp_path, monkeypatch):
+    # the live API returns "singleplaylist" (seen 2026-12-21 on the quiz channel)
+    setup(tmp_path, monkeypatch)
+    y = YT(sections=[{"id": "X", "snippet": {"type": "singleplaylist", "position": 0},
+                      "contentDetails": {"playlists": ["PLlongform"]}}])
+    assert channel_layout.apply("quiz", y)["section"] == "exists" and y.inserts == []
