@@ -263,5 +263,27 @@
    "first_clip": null
   },
   "title": "Your eyes will hate round 4. Find the odd flag \ud83d\udea9"
+ },
+ {
+  "id": "4OeKxOHX0Kw",
+  "published": "2026-12-21T01:33:42.990316+00:00",
+  "arms": {
+   "hook": "The last one is the hardest",
+   "voice": "af_bella",
+   "count": "6",
+   "music": "bed",
+   "hook_style": "question_first",
+   "format": "emoji",
+   "slot": "00-05"
+  },
+  "fp": {
+   "title_pattern": "emoji the last|L1",
+   "hook_layout": "The last one is the hardest|question_first",
+   "caption_look": "emoji",
+   "voice": "af_bella",
+   "theme_format": "grape",
+   "first_clip": null
+  },
+  "title": "Emoji Quiz: The last one is the hardest \ud83e\udd14"
  }
 ]

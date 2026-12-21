@@ -221,5 +221,26 @@
    "first_clip": null
   },
   "created": "2026-12-20T19:15:06.250963+00:00"
+ },
+ {
+  "ep": 15,
+  "title": "Emoji Quiz: The last one is the hardest \ud83e\udd14",
+  "arms": {
+   "hook": "The last one is the hardest",
+   "voice": "af_bella",
+   "count": "6",
+   "music": "bed",
+   "hook_style": "question_first",
+   "format": "emoji"
+  },
+  "fp": {
+   "title_pattern": "emoji the last|L1",
+   "hook_layout": "The last one is the hardest|question_first",
+   "caption_look": "emoji",
+   "voice": "af_bella",
+   "theme_format": "grape",
+   "first_clip": null
+  },
+  "created": "2026-12-21T01:33:40.871154+00:00"
  }
 ]
