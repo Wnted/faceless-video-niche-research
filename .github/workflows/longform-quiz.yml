@@ -10,6 +10,7 @@ on:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
       upload: {description: "'false' = render only: no upload, no state save, mp4 kept as a run artifact", default: 'true', type: string}
       test: {description: "'true' = short smoke render (2 rounds x 3 questions): never uploads or saves state", default: 'false', type: string}
+      special: {description: "seasonal episode: auto (by date) | christmas | newyear | valentines | none", default: 'auto', type: string}
   push:   # smoke test: short render, no upload, video kept as a run artifact
     branches: [main]
     paths: [src/longform_quiz.py, .github/workflows/longform-quiz.yml]
@@ -52,9 +53,10 @@ jobs:
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
       - name: Render
+        env: {SPECIAL: "${{ inputs.special || 'auto' }}"}
         run: |
-          if [ "$TEST" = "true" ]; then python src/longform_quiz.py --out out --rounds 2 --per-round 3 --min-sec 0
-          else python src/longform_quiz.py --out out; fi
+          if [ "$TEST" = "true" ]; then python src/longform_quiz.py --out out --rounds 2 --per-round 3 --min-sec 0 --special "$SPECIAL"
+          else python src/longform_quiz.py --out out --special "$SPECIAL"; fi
       - name: Keep test render
         if: env.TEST == 'true' || env.DRY == 'true'
         uses: actions/upload-artifact@v4

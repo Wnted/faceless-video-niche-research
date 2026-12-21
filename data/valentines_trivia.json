@@ -1,0 +1,752 @@
+[
+ {
+  "name": "Valentine's Day History",
+  "questions": [
+   {
+    "q": "On what date is Valentine's Day celebrated?",
+    "answer": "February 14",
+    "options": [
+     "February 14",
+     "March 14",
+     "January 14",
+     "February 28"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Valentine%27s_Day"
+   },
+   {
+    "q": "Which Roman god of love is usually shown with a bow and arrows?",
+    "answer": "Cupid",
+    "options": [
+     "Cupid",
+     "Mars",
+     "Apollo",
+     "Neptune"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Cupid"
+   },
+   {
+    "q": "When people sign a card with XOXO, what does it usually mean?",
+    "answer": "Hugs and kisses",
+    "options": [
+     "Hugs and kisses",
+     "Best wishes",
+     "See you soon",
+     "Thank you"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Hugs_and_kisses"
+   },
+   {
+    "q": "What is the Greek name of the god of love that the Romans called Cupid?",
+    "answer": "Eros",
+    "options": [
+     "Eros",
+     "Zeus",
+     "Hermes",
+     "Ares"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Eros"
+   },
+   {
+    "q": "Which ancient Roman festival, held on February 15, is often linked to Valentine's Day?",
+    "answer": "Lupercalia",
+    "options": [
+     "Lupercalia",
+     "Saturnalia",
+     "Floralia",
+     "Vestalia"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Lupercalia"
+   },
+   {
+    "q": "In which ancient city is Saint Valentine said to have been martyred?",
+    "answer": "Rome",
+    "options": [
+     "Rome",
+     "Athens",
+     "Alexandria",
+     "Carthage"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Saint_Valentine"
+   },
+   {
+    "q": "Which English poet first linked Valentine's Day with romantic love, in 'Parlement of Foules'?",
+    "answer": "Geoffrey Chaucer",
+    "options": [
+     "Geoffrey Chaucer",
+     "William Shakespeare",
+     "John Milton",
+     "Lord Byron"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Parlement_of_Foules"
+   },
+   {
+    "q": "Which American woman is called the 'Mother of the American Valentine' for selling lace valentines in the 1840s?",
+    "answer": "Esther Howland",
+    "options": [
+     "Esther Howland",
+     "Louisa May Alcott",
+     "Betsy Ross",
+     "Clara Barton"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Esther_Howland"
+   },
+   {
+    "q": "The oldest known valentine letter in English, from 1477, was written by Margery Brews to whom?",
+    "answer": "John Paston",
+    "options": [
+     "John Paston",
+     "Thomas More",
+     "Henry Tudor",
+     "Richard Neville"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Margery_Brews"
+   },
+   {
+    "q": "In which Dublin church are relics of Saint Valentine kept?",
+    "answer": "Whitefriar Street Church",
+    "options": [
+     "Whitefriar Street Church",
+     "St Patrick's Cathedral",
+     "Christ Church Cathedral",
+     "St Michan's Church"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Whitefriar_Street_Carmelite_Church"
+   }
+  ]
+ },
+ {
+  "name": "Chocolate & Flowers",
+  "questions": [
+   {
+    "q": "What color of rose traditionally means romantic love?",
+    "answer": "Red",
+    "options": [
+     "Red",
+     "White",
+     "Yellow",
+     "Blue"
+    ],
+    "difficulty": "easy",
+    "source": "https://www.nybg.org/?p=67310"
+   },
+   {
+    "q": "Chocolate is made from the beans of which tree?",
+    "answer": "Cacao",
+    "options": [
+     "Cacao",
+     "Coffee",
+     "Vanilla",
+     "Carob"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Theobroma_cacao"
+   },
+   {
+    "q": "What are the small chalky Valentine candies printed with messages like 'BE MINE' called?",
+    "answer": "Sweethearts",
+    "options": [
+     "Sweethearts",
+     "Skittles",
+     "Smarties",
+     "Jelly Beans"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Sweethearts_(candy)"
+   },
+   {
+    "q": "In which country was the triangular Toblerone bar created?",
+    "answer": "Switzerland",
+    "options": [
+     "Switzerland",
+     "Belgium",
+     "Austria",
+     "Germany"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Toblerone"
+   },
+   {
+    "q": "In flower language, what does a yellow rose usually stand for?",
+    "answer": "Friendship",
+    "options": [
+     "Friendship",
+     "Jealousy",
+     "Sadness",
+     "Danger"
+    ],
+    "difficulty": "medium",
+    "source": "https://hgic.clemson.edu/the-secret-language-of-flowers-for-valentines-day/"
+   },
+   {
+    "q": "Which ancient people drank bitter chocolate and used cacao beans as money?",
+    "answer": "The Aztecs",
+    "options": [
+     "The Aztecs",
+     "The Romans",
+     "The Vikings",
+     "The Egyptians"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.worldhistory.org/Chocolate_in_Mesoamerica/"
+   },
+   {
+    "q": "Which British chocolate company is credited with the first heart-shaped box of chocolates, in 1868?",
+    "answer": "Cadbury",
+    "options": [
+     "Cadbury",
+     "Rowntree's",
+     "Fry's",
+     "Thorntons"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.guinnessworldrecords.com/world-records/100099-earliest-box-of-valentine%E2%80%99s-day-chocolates"
+   },
+   {
+    "q": "Which country grows the most cocoa beans in the world?",
+    "answer": "Ivory Coast",
+    "options": [
+     "Ivory Coast",
+     "Brazil",
+     "Mexico",
+     "Ecuador"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_by_cocoa_production"
+   },
+   {
+    "q": "Which country exports more cut flowers than any other?",
+    "answer": "Netherlands",
+    "options": [
+     "Netherlands",
+     "Kenya",
+     "Colombia",
+     "Ecuador"
+    ],
+    "difficulty": "hard",
+    "source": "https://oec.world/en/profile/bilateral-product/cut-flowers/reporter/nld"
+   },
+   {
+    "q": "In what year were Hershey's Kisses first made?",
+    "answer": "1907",
+    "options": [
+     "1907",
+     "1925",
+     "1938",
+     "1952"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Hershey%27s_Kisses"
+   }
+  ]
+ },
+ {
+  "name": "Famous Couples",
+  "questions": [
+   {
+    "q": "In Shakespeare's famous play, who does Romeo fall in love with?",
+    "answer": "Juliet",
+    "options": [
+     "Juliet",
+     "Ophelia",
+     "Desdemona",
+     "Cordelia"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Romeo_and_Juliet"
+   },
+   {
+    "q": "In 'Lady and the Tramp', what food do the two dogs share in the famous kiss scene?",
+    "answer": "Spaghetti",
+    "options": [
+     "Spaghetti",
+     "Pizza",
+     "Hot dogs",
+     "Meatloaf"
+    ],
+    "difficulty": "easy",
+    "source": "https://cinema.cornell.edu/lady-and-tramp"
+   },
+   {
+    "q": "In the 'Shrek' films, which princess does Shrek marry?",
+    "answer": "Fiona",
+    "options": [
+     "Fiona",
+     "Aurora",
+     "Jasmine",
+     "Ariel"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Princess_Fiona"
+   },
+   {
+    "q": "In Disney's 'Tangled', who does Rapunzel fall in love with?",
+    "answer": "Flynn Rider",
+    "options": [
+     "Flynn Rider",
+     "Prince Eric",
+     "Kristoff",
+     "Aladdin"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Tangled"
+   },
+   {
+    "q": "In 'The Lion King', who is Simba's childhood friend who later becomes his queen?",
+    "answer": "Nala",
+    "options": [
+     "Nala",
+     "Sarabi",
+     "Kiara",
+     "Shenzi"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Nala_(The_Lion_King)"
+   },
+   {
+    "q": "In Pixar's 'Up', what is the name of Carl's wife?",
+    "answer": "Ellie",
+    "options": [
+     "Ellie",
+     "Emma",
+     "Elsa",
+     "Edna"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Up_(2009_film)"
+   },
+   {
+    "q": "Which Jane Austen novel tells the love story of Elizabeth Bennet and Mr Darcy?",
+    "answer": "Pride and Prejudice",
+    "options": [
+     "Pride and Prejudice",
+     "Emma",
+     "Persuasion",
+     "Sense and Sensibility"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Pride_and_Prejudice"
+   },
+   {
+    "q": "In which Italian city is Shakespeare's 'Romeo and Juliet' set?",
+    "answer": "Verona",
+    "options": [
+     "Verona",
+     "Venice",
+     "Florence",
+     "Milan"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.sparknotes.com/shakespeare/romeojuliet/setting/"
+   },
+   {
+    "q": "In 'Wuthering Heights', who is Catherine Earnshaw's great love?",
+    "answer": "Heathcliff",
+    "options": [
+     "Heathcliff",
+     "Mr Rochester",
+     "Edgar Linton",
+     "Mr Knightley"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Wuthering_Heights"
+   },
+   {
+    "q": "In 'The Princess Bride', what does Westley say to Buttercup that really means 'I love you'?",
+    "answer": "As you wish",
+    "options": [
+     "As you wish",
+     "Inconceivable",
+     "Have fun storming the castle",
+     "Never give up"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikiquote.org/wiki/The_Princess_Bride"
+   }
+  ]
+ },
+ {
+  "name": "Love Songs",
+  "questions": [
+   {
+    "q": "Who sang 'My Heart Will Go On' from the film 'Titanic'?",
+    "answer": "Celine Dion",
+    "options": [
+     "Celine Dion",
+     "Mariah Carey",
+     "Whitney Houston",
+     "Adele"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/My_Heart_Will_Go_On"
+   },
+   {
+    "q": "Which Disney film features the love song 'Tale as Old as Time'?",
+    "answer": "Beauty and the Beast",
+    "options": [
+     "Beauty and the Beast",
+     "Cinderella",
+     "The Little Mermaid",
+     "Sleeping Beauty"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_song)"
+   },
+   {
+    "q": "Which singer released the wedding favourite 'Perfect' in 2017?",
+    "answer": "Ed Sheeran",
+    "options": [
+     "Ed Sheeran",
+     "Bruno Mars",
+     "Shawn Mendes",
+     "Harry Styles"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Perfect_(Ed_Sheeran_song)"
+   },
+   {
+    "q": "Which Elvis Presley love song from 1961 begins 'Wise men say'?",
+    "answer": "Can't Help Falling in Love",
+    "options": [
+     "Can't Help Falling in Love",
+     "Love Me Tender",
+     "Suspicious Minds",
+     "Always on My Mind"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Can%27t_Help_Falling_in_Love"
+   },
+   {
+    "q": "Which singer's 2008 hit 'Love Story' retells Romeo and Juliet with a happy ending?",
+    "answer": "Taylor Swift",
+    "options": [
+     "Taylor Swift",
+     "Katy Perry",
+     "Miley Cyrus",
+     "Carrie Underwood"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Love_Story_(Taylor_Swift_song)"
+   },
+   {
+    "q": "Which singer wrote and first recorded 'I Will Always Love You', later a huge hit for Whitney Houston?",
+    "answer": "Dolly Parton",
+    "options": [
+     "Dolly Parton",
+     "Tina Turner",
+     "Cher",
+     "Barbra Streisand"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/I_Will_Always_Love_You"
+   },
+   {
+    "q": "In 'Frozen', which duet do Anna and Prince Hans sing when they first meet?",
+    "answer": "Love Is an Open Door",
+    "options": [
+     "Love Is an Open Door",
+     "Let It Go",
+     "For the First Time in Forever",
+     "Do You Want to Build a Snowman?"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Love_Is_an_Open_Door"
+   },
+   {
+    "q": "Which famous love song did Etta James record for her 1960 debut album?",
+    "answer": "At Last",
+    "options": [
+     "At Last",
+     "Stand by Me",
+     "Unforgettable",
+     "Fever"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/At_Last"
+   },
+   {
+    "q": "Which Righteous Brothers song was named the most-played song on US radio and TV of the 20th century?",
+    "answer": "You've Lost That Lovin' Feelin'",
+    "options": [
+     "You've Lost That Lovin' Feelin'",
+     "Yesterday",
+     "Stand by Me",
+     "Unchained Melody"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.bmi.com/news/entry/19991214_bmi_announces_top_100_songs_of_the_century"
+   },
+   {
+    "q": "'Unchained Melody' plays during the pottery wheel scene of which 1990 film?",
+    "answer": "Ghost",
+    "options": [
+     "Ghost",
+     "Pretty Woman",
+     "Dirty Dancing",
+     "The Notebook"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Ghost_(1990_film)"
+   }
+  ]
+ },
+ {
+  "name": "Hearts & Biology",
+  "questions": [
+   {
+    "q": "How many chambers does the human heart have?",
+    "answer": "4",
+    "options": [
+     "2",
+     "3",
+     "4",
+     "6"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Heart"
+   },
+   {
+    "q": "Which graceful birds usually stay with one partner for life and can form a heart shape with their necks?",
+    "answer": "Swans",
+    "options": [
+     "Swans",
+     "Pigeons",
+     "Flamingos",
+     "Seagulls"
+    ],
+    "difficulty": "easy",
+    "source": "https://community.rspb.org.uk/ourwork/b/scotland/posts/five-facts-you-need-to-know-about-mute-swans"
+   },
+   {
+    "q": "What is a normal resting heart rate for an adult, in beats per minute?",
+    "answer": "60 to 100",
+    "options": [
+     "20 to 40",
+     "60 to 100",
+     "120 to 150",
+     "180 to 200"
+    ],
+    "difficulty": "easy",
+    "source": "https://www.healthlinkbc.ca/healthwise/heart-and-its-electrical-system"
+   },
+   {
+    "q": "Which hormone is nicknamed the 'love hormone' and is released when we hug?",
+    "answer": "Oxytocin",
+    "options": [
+     "Oxytocin",
+     "Adrenaline",
+     "Insulin",
+     "Melatonin"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.health.harvard.edu/mind-and-mood/oxytocin-the-love-hormone"
+   },
+   {
+    "q": "Which sea creature has three hearts?",
+    "answer": "Octopus",
+    "options": [
+     "Octopus",
+     "Dolphin",
+     "Shark",
+     "Starfish"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.livescience.com/how-many-hearts-does-an-octopus-have"
+   },
+   {
+    "q": "What is the biggest artery in the body, which carries blood out of the heart?",
+    "answer": "Aorta",
+    "options": [
+     "Aorta",
+     "Vena cava",
+     "Carotid artery",
+     "Femoral artery"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Aorta"
+   },
+   {
+    "q": "Which animal has the largest heart of any animal on Earth?",
+    "answer": "Blue whale",
+    "options": [
+     "Blue whale",
+     "Elephant",
+     "Giraffe",
+     "Hippo"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.livescience.com/49795-strange-animal-hearts.html"
+   },
+   {
+    "q": "Which penguins are known for giving pebbles to a mate to help build the nest?",
+    "answer": "Gentoo penguins",
+    "options": [
+     "Gentoo penguins",
+     "Emperor penguins",
+     "King penguins",
+     "Little blue penguins"
+    ],
+    "difficulty": "hard",
+    "source": "https://oceana.org/marine-life/gentoo-penguin/"
+   },
+   {
+    "q": "What is the name of the heart's natural pacemaker?",
+    "answer": "Sinoatrial node",
+    "options": [
+     "Sinoatrial node",
+     "Pituitary gland",
+     "Thyroid",
+     "Cerebellum"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Sinoatrial_node"
+   },
+   {
+    "q": "The heart symbol may come from the seed pod of which ancient plant, shown on coins from Cyrene?",
+    "answer": "Silphium",
+    "options": [
+     "Silphium",
+     "Papyrus",
+     "Lotus",
+     "Laurel"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Silphium"
+   }
+  ]
+ },
+ {
+  "name": "Valentine's Around the World",
+  "questions": [
+   {
+    "q": "In Finland, February 14 is 'Ystävänpäivä', a day to celebrate whom?",
+    "answer": "Friends",
+    "options": [
+     "Friends",
+     "Grandparents",
+     "Teachers",
+     "Pets"
+    ],
+    "difficulty": "easy",
+    "source": "https://finland.fi/life-society/treasure-friendship/"
+   },
+   {
+    "q": "Until 2015, couples in Paris attached what to the Pont des Arts bridge?",
+    "answer": "Padlocks",
+    "options": [
+     "Padlocks",
+     "Ribbons",
+     "Roses",
+     "Photos"
+    ],
+    "difficulty": "easy",
+    "source": "https://www.guinnessworldrecords.com/world-records/723230-most-love-locks-removed-from-a-bridge"
+   },
+   {
+    "q": "In Japan, women give chocolates on February 14. What happens on 'White Day', March 14?",
+    "answer": "Men return gifts",
+    "options": [
+     "Men return gifts",
+     "Everyone wears white",
+     "Couples get married",
+     "Children get sweets"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/White_Day"
+   },
+   {
+    "q": "Brazil's Valentine's Day, 'Dia dos Namorados', is on which date?",
+    "answer": "June 12",
+    "options": [
+     "June 12",
+     "February 14",
+     "April 21",
+     "October 12"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Dia_dos_Namorados"
+   },
+   {
+    "q": "In Wales, lovers celebrate St Dwynwen's Day on which date?",
+    "answer": "January 25",
+    "options": [
+     "January 25",
+     "March 1",
+     "February 2",
+     "May 1"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Dwynwen"
+   },
+   {
+    "q": "In Denmark, friends and sweethearts send pressed white flowers called what?",
+    "answer": "Snowdrops",
+    "options": [
+     "Snowdrops",
+     "Daisies",
+     "Lilies",
+     "Tulips"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.grunge.com/752625/how-denmark-celebrates-valentines-day"
+   },
+   {
+    "q": "Which US state is home to Loveland, the 'Sweetheart City' that re-mails valentines with a special postmark?",
+    "answer": "Colorado",
+    "options": [
+     "Colorado",
+     "Texas",
+     "Ohio",
+     "Oregon"
+    ],
+    "difficulty": "medium",
+    "source": "https://about.usps.com/news/state-releases/co/2015/co_2015_0202.htm"
+   },
+   {
+    "q": "In South Korea, single people eat black bean noodles on 'Black Day'. What is the dish called?",
+    "answer": "Jajangmyeon",
+    "options": [
+     "Jajangmyeon",
+     "Bibimbap",
+     "Kimchi",
+     "Bulgogi"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Black_Day_(South_Korea)"
+   },
+   {
+    "q": "When is 'Black Day' in South Korea?",
+    "answer": "April 14",
+    "options": [
+     "April 14",
+     "March 14",
+     "May 14",
+     "June 14"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Black_Day_(South_Korea)"
+   },
+   {
+    "q": "Valentine's Day became popular in Denmark in the 1990s. Which country did the custom come from?",
+    "answer": "United States",
+    "options": [
+     "United States",
+     "France",
+     "Germany",
+     "Italy"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.kb.dk/en/inspiration/valentines-day"
+   }
+  ]
+ }
+]

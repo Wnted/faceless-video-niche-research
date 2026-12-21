@@ -1,6 +1,7 @@
 """Native weekly long-form 16:9 trivia quiz: 50 questions in 5 category rounds (~10-12 min).
 Seasons (SEASONS, UTC, once each): Christmas Nov 15-Dec 24 (data/christmas_trivia.json), New Year's Eve Dec 21-Jan 1
-after Christmas is made (data/newyear_trivia.json); --special <season>|none forces / disables.
+after Christmas is made (data/newyear_trivia.json), Valentine's Jan 10-Feb 14 (data/valentines_trivia.json);
+--special <season>|none forces / disables.
 
 Long-form pays far more per view than Shorts ($2-10/1k vs $0.03-0.07) and >8 min allows mid-roll ads.
 Usage: python src/longform_quiz.py [--out out] [--seed N] [--per-round 10] [--rounds 5]
@@ -127,7 +128,7 @@ class Scene:
             d.rounded_rectangle((x, y, x + 820, y + 125), 40, fill=fill)
             d.ellipse((x + 22, y + 20, x + 107, y + 105), fill=badge)
             d.text((x + 64, y + 62), "ABCD"[k], font=font("Black", 50), fill=GREEN if (reveal and correct) else th[4], anchor="mm")
-            fo, ol = wrap(d, opt, "Bold", 54, 600 if th in (XMAS_THEME, NY_THEME) else 640, 1, min_size=30)  # xmas: clear of the reveal tick
+            fo, ol = wrap(d, opt, "Bold", 54, 600 if th in (XMAS_THEME, NY_THEME, VAL_THEME) else 640, 1, min_size=30)  # xmas: clear of the reveal tick
             d.text((x + 135, y + 62), ol[0], font=fo, fill=txt, anchor="lm")
             if reveal and correct:
                 d.line([(x + 745, y + 64), (x + 765, y + 84), (x + 792, y + 42)], fill=(255, 255, 255), width=10, joint="curve")
@@ -181,6 +182,7 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, 
     sc = Scene(th, rng, n, [r[0] for r in rounds], es, scale_tiers(es["tiers"] if es else TIERS, n))
     if th == XMAS_THEME: sc.bg = garland(snow(sc.bg, rng))
     elif th == NY_THEME: sc.bg = snow(sc.bg, rng, 140)  # star sparkle on midnight blue
+    elif th == VAL_THEME: sc.bg = hearts(sc.bg, rng)
     segs, clips, chapters, t = [], [], [], 0.0
 
     def say(text, at):
@@ -524,16 +526,89 @@ NY_SPEC = dict(
     tiktok="#newyear #newyearseve #quiz #trivia #fyp")
 
 
+# --- Seasonal Valentine's Day episode (2026-12-21): "valentines day trivia" / "valentines quiz" for couples and families.
+# Jan 10-Feb 14 (UTC, SEASONS), once per year (tag valentines-<year>). data/valentines_trivia.json, 6 rounds x 10.
+VAL_BANK = ROOT / "data" / "valentines_trivia.json"
+VAL_THEME = ((206, 38, 96), (92, 8, 40), (255, 244, 248), (255, 200, 220), (110, 10, 48), (255, 255, 255))  # pink -> deep red
+VAL_DROP = ["Hearts & Biology", "Chocolate & Flowers"]  # trimmed first
+VAL = dict(XMAS,
+    hooks=["Valentine's Day Couples Quiz", "Who Knows Love Best: You or Your Valentine?", "Can You Beat Your Valentine?"],
+    tiers=[("0-19", "Heartbreaker"), ("20-29", "Sweetheart"), ("30-39", "Cupid's helper"),
+           ("40-46", "Love genius"), ("47-50", "Valentine legend")],
+    intro1="{n} VALENTINE'S", intro2="TRIVIA QUESTIONS", pen="Play as a couple or with your family!",
+    sub="Happy Valentine's Day! Subscribe for a new quiz every week",
+    say_intro="Welcome to the {n} question Valentine's Day trivia quiz! {hook} There are {r} rounds, and every round gets "
+              "harder. Grab a pen, play with your partner, friends or family, and tell me your score in the comments.",
+    say_out="That's the end of the Valentine's Day quiz! How many did you get? Comment your score below, "
+            "subscribe for a new quiz every week, and Happy Valentine's Day!")
+
+
+def _heart(d, cx, cy, r, fill):
+    """Heart of half-width r centred on (cx, cy): two circles + a point."""
+    q = r / 2
+    d.ellipse((cx - r, cy - q * 1.6, cx, cy + q * 0.4), fill=fill)
+    d.ellipse((cx, cy - q * 1.6, cx + r, cy + q * 0.4), fill=fill)
+    d.polygon([(cx - r * 0.97, cy - q * 0.3), (cx + r * 0.97, cy - q * 0.3), (cx, cy + r * 1.15)], fill=fill)
+
+
+def hearts(img, rng, n=60):
+    """Scatter soft pink hearts over the background (the Valentine's version of snow())."""
+    im = img.convert("RGBA"); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    w, h = im.size
+    for _ in range(n):
+        r = int(rng.integers(8, 26)); a = int(rng.integers(40, 110))
+        _heart(d, int(rng.integers(0, w)), int(rng.integers(0, h)), r, (255, 190, 215, a))
+    return Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(1))).convert("RGB")
+
+
+def valentines_thumbnail(path, n, seed, year):
+    """1280x720: big "60 VALENTINE'S TRIVIA" in white / pink on pink-red with big hearts and the year."""
+    w, h = 1280, 720
+    rng = np.random.default_rng(seed)
+    im = hearts(gradient(VAL_THEME[0], VAL_THEME[1], rng, w, h), rng, 40); d = ImageDraw.Draw(im)
+    pink, dark = VAL_THEME[3], VAL_THEME[4]
+    for cx, cy, r, col in [(1040, 190, 150, (255, 255, 255)), (1190, 360, 85, (255, 60, 110)), (880, 380, 75, pink),
+                           (770, 120, 45, (255, 120, 160))]:
+        _heart(d, cx, cy, r + 8, (0, 0, 0)); _heart(d, cx, cy, r, col)
+    d.text((60, 40), str(n), font=font("Black", 250), fill=(255, 255, 255), stroke_width=10, stroke_fill=(0, 0, 0))
+    d.text((60, 340), "VALENTINE'S", font=font("Black", 104), fill=pink, stroke_width=8, stroke_fill=(0, 0, 0))
+    f = font("Black", 104); tw = d.textlength("TRIVIA", font=f)
+    d.rounded_rectangle((55, 500, 55 + tw + 50, 500 + 132), 30, fill=(255, 255, 255))
+    d.text((80, 566), "TRIVIA", font=f, fill=dark, anchor="lm")
+    d.text((1230, 600), str(year), font=font("Black", 150), fill=(255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0), anchor="rm")
+    im.save(path, quality=92)
+
+
+def make_valentines(a, seed, rng, ep, made, made_p, out, now):
+    return make_special(a, seed, rng, ep, made, made_p, out, now, VAL_SPEC)
+
+
+VAL_SPEC = dict(
+    kind="valentines", prefix="valentines", bank=VAL_BANK, theme=VAL_THEME, es=VAL, drop=VAL_DROP,
+    tag=lambda now: f"valentines-{now.year}", year=lambda now: now.year, thumb=valentines_thumbnail,
+    title="{n} Valentine's Day Trivia Questions | Couples & Family Quiz {y}",
+    alt_title="Valentine's Day Quiz {y}: {n} Trivia Questions and Answers for Couples",
+    desc_top="Valentine's Day trivia quiz: {n} questions and answers for couples, friends and family game night! "
+             "{r} rounds from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
+             "Put it on the TV, play against your Valentine, keep score and comment your total!",
+    desc_end="\n\nHappy Valentine's Day! New quiz every week. Subscribe so you don't miss the next one.\n\n"
+             "#valentinesday #valentinesquiz #couplesquiz #trivia #quiz",
+    tags=["valentines day trivia", "valentines quiz {y}", "couples quiz", "valentines day quiz for kids", "family trivia"],
+    tiktok="#valentinesday #quiz #trivia #fyp")
+
+
 # --- Seasons (2026-12-21), in priority order: (kind, spec, tag_fn, open (month, day), close (month, day)), UTC.
 # Windows may cross the year end. An earlier season whose window holds `now` and is not made yet goes first, so
 # Christmas wins Dec 21-24 until christmas-<year> is made; then the Wed Dec 23 slot makes the NYE episode.
 SEASONS = [
     ("christmas", XMAS_SPEC, XMAS_SPEC["tag"], (11, 15), (12, 24)),
     ("newyear", NY_SPEC, NY_SPEC["tag"], (12, 21), (1, 1)),
+    ("valentines", VAL_SPEC, VAL_SPEC["tag"], (1, 10), (2, 14)),
 ]
 SEASON_SPECS = {k: sp for k, sp, *_ in SEASONS}
 # looked up at call time (module globals) so tests can monkeypatch make_christmas / make_newyear
-SEASON_MAKERS = {"christmas": lambda *a: make_christmas(*a), "newyear": lambda *a: make_newyear(*a)}
+SEASON_MAKERS = {"christmas": lambda *a: make_christmas(*a), "newyear": lambda *a: make_newyear(*a),
+                 "valentines": lambda *a: make_valentines(*a)}
 _has = lambda made, tag: any(m.get("special") == tag or (m.get("arms") or {}).get("special") == tag for m in made)
 
 
@@ -624,7 +699,7 @@ def main():
     ap.add_argument("--min-sec", type=float, default=None); ap.add_argument("--max-sec", type=float, default=None)
     ap.add_argument("--special", default="auto", choices=["auto", "none"] + [k for k, *_ in SEASONS],
                     help="auto = one episode per season (SEASONS, UTC): Christmas Nov 15-Dec 24, New Year's Eve Dec 21-Jan 1 "
-                         "(after Christmas); a season name = force it; none = never")
+                         "(after Christmas), Valentine's Jan 10-Feb 14; a season name = force it; none = never")
     a = ap.parse_args()
     import learn
     from make_video import tts_factory
