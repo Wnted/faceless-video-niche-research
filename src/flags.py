@@ -155,7 +155,7 @@ class FlagScene(R.Scene):
         return [A.Sprite(img, R.OPT_CX, self.explain_y(img), A.lerp(0.8, 1, k), min(1, k * 2))]
 
 
-def build(hook, voice, out_path, tts, seed, theme=0, n=4, music="bed", hook_style="challenge"):
+def build(hook, voice, out_path, tts, seed, theme=0, n=4, music="bed", hook_style="challenge", end_cta="off"):
     """Returns (duration, rounds). theme: ignored (fixed Ocean look for flags)."""
     rng = random.Random(seed)
     rounds = make_rounds(rng, n)
@@ -168,5 +168,6 @@ def build(hook, voice, out_path, tts, seed, theme=0, n=4, music="bed", hook_styl
         qs.append({"q": f"Find the odd {r['name']} flag", "say": f"Find the odd {r['name']} flag.", "answer": r["name"],
                    "options": [], "say_answer": line, "why": line, "round": r, "difficulty": "hard" if i == len(rounds) else "medium"})
     total = R.build(qs, "Flags", hook, voice, out_path, tts, seed, scene_cls=FlagScene, cd=CD,
-                    closing="How many did you find? Comment your score!", fmt="flags", music=music, hook_style=hook_style)
+                    closing="How many did you find? Comment your score!", fmt="flags", music=music, hook_style=hook_style,
+                    end_cta=end_cta)
     return total, rounds

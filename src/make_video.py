@@ -150,6 +150,12 @@ def main():
         if not counted: arms.pop("count", None)
         arms.update({k: v for k, v in forced.items() if k in learn.QUIZ_ARMS and (counted or k != "count")})
         return arms
+    def end_cta():
+        """end_cta arm (render.END_CTAS): spoken + on-screen pointer to the long-form quizzes. Own rng so the shared one
+        does not move (off = the same video as before the arm existed). Fail soft to off."""
+        if forced.get("end_cta") in render.END_CTAS: return forced["end_cta"]
+        try: return learn.choose({"end_cta": render.END_CTAS}, random.Random(f"end_cta:{seed}"))["end_cta"]
+        except Exception as e: print("end_cta arm fell back to off:", str(e)[:100]); return "off"
     def fresh(spec, keys):
         """Same title twice in a row got 0 views (2026-12-17): re-pick hook/category combos used in the last 15 uploads."""
         for _ in range(12):
@@ -166,10 +172,11 @@ def main():
             # Own rng: the shared one must not move, so ws_loop=off picks the same questions as before the arm existed.
             arms["ws_loop"] = forced.get("ws_loop") if forced.get("ws_loop") in WS.WS_LOOPS else \
                 learn.choose({"ws_loop": WS.WS_LOOPS}, random.Random(f"ws_loop:{seed}"))["ws_loop"]
+            arms["end_cta"] = end_cta()
             fp = quiz_guard(arms, fmt, pack["titles"], seed, recent)
             qs = WS.pick_questions(pack, rng)
             dur = WS.build(arms["hook"], qs, arms["voice"], mp4, tts_factory(), seed, music=arms["music"],
-                           hook_style=arms["hook_style"], ws_loop=arms["ws_loop"])
+                           hook_style=arms["hook_style"], ws_loop=arms["ws_loop"], end_cta=arms["end_cta"])
             title, desc, cap, tags = WS.meta(pack, arms["hook"], qs)
             extra = {"questions": [q["q"] for q in qs], "answers": [q["a"] for q in qs]}
         except Exception as e:  # a new format must never block the upload
@@ -177,10 +184,12 @@ def main():
             print("worksheet failed, making a trivia quiz instead:", repr(e)); fmt = "trivia"
     if fmt in QF.FORMATS:
         arms = ab_arms(fresh({"hook": QF.HOOKS[fmt]}, ["hook"]), fmt in COUNT_FORMATS)
+        arms["end_cta"] = end_cta()
         fp = quiz_guard(arms, fmt, QF.HOOKS[fmt], seed, recent)
         try:
             dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, 0, rng,
-                                          n=arms.get("count"), music=arms["music"], hook_style=arms["hook_style"])
+                                          n=arms.get("count"), music=arms["music"], hook_style=arms["hook_style"],
+                                          end_cta=arms["end_cta"])
             title, desc, cap, tags = format_meta(fmt, hook, name, qs, rng)
             extra = {"questions": [q["q"] for q in qs]}
             if fmt == "genius": arms["category"] = name
@@ -191,9 +200,11 @@ def main():
     if fmt == "flags":
         import flags
         arms = ab_arms(fresh({"hook": FLAG_HOOKS}, ["hook"]), False)
+        arms["end_cta"] = end_cta()
         fp = quiz_guard(arms, fmt, FLAG_HOOKS, seed, recent)
         n = 4; hook, voice = arms["hook"].format(n=n), arms["voice"]
-        dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, n=n, music=arms["music"], hook_style=arms["hook_style"])
+        dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, n=n, music=arms["music"], hook_style=arms["hook_style"],
+                                  end_cta=arms["end_cta"])
         title = f"{hook} Find the odd flag 🚩"[:100]
         desc = ("Find the odd flag out in every round. Each round gets harder. Comment your score!\n\n"
                 "#flags #geography #shorts")
@@ -213,7 +224,8 @@ def main():
         k = max(i for i, q in enumerate(qs, 1) if q["difficulty"] == max((x["difficulty"] for x in qs), key=["easy", "medium", "hard"].index))
         hook, voice = arms["hook"].format(n=n, k=k), arms["voice"]
         cq = quiz_question(qs) if arms.get("ending") == "comment_q" else None
-        kw = dict(fmt="trivia", music=arms["music"], hook_style=arms["hook_style"])
+        arms["end_cta"] = "off" if cq else end_cta()  # the comment-question ending owns the last line
+        kw = dict(fmt="trivia", music=arms["music"], hook_style=arms["hook_style"], end_cta=arms["end_cta"])
         try:
             dur = render.build(qs, name, hook, voice, mp4, tts_factory(), seed, ending=cq, **kw)
         except Exception as e:  # fail soft: comment-question ending broke -> today's loop ending

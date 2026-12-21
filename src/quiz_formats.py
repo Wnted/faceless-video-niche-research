@@ -420,7 +420,7 @@ def genius_question(rng):
     raise RuntimeError("no hard question available")
 
 
-def make(fmt, hook_tpl, voice, out_path, tts, seed, theme, rng, n=None, music="bed", hook_style="challenge"):
+def make(fmt, hook_tpl, voice, out_path, tts, seed, theme, rng, n=None, music="bed", hook_style="challenge", end_cta="off"):
     """Build one video of a new format. Returns (duration, questions, category, hook).
     theme: ignored (the look is fixed per format, render.FORMAT_THEME). n: rounds (count arm), default ROUNDS[fmt]."""
     n = ROUNDS[fmt] if fmt in ("genius", "listfill") or not n else int(n)
@@ -434,5 +434,5 @@ def make(fmt, hook_tpl, voice, out_path, tts, seed, theme, rng, n=None, music="b
     else: (qs, category), scene = genius_question(rng), type("Genius", (R.Scene,), {"fmt": "genius"})
     hook = hook_tpl.format(n=len(qs), k=k if fmt == "listfill" else len(qs))
     dur = R.build(qs, category, hook, voice, out_path, tts, seed, scene_cls=scene, cd=COUNTDOWN[fmt],
-                  closing=CLOSING[fmt], fmt=fmt, music=music, hook_style=hook_style)
+                  closing=CLOSING[fmt], fmt=fmt, music=music, hook_style=hook_style, end_cta=end_cta)
     return dur, qs, category, hook

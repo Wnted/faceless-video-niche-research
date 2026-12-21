@@ -30,6 +30,7 @@ DIFF_TAG = {"easy": ("EASY", (22, 163, 74)), "medium": ("MED", (217, 119, 6)), "
 MOVE = 0.35          # pen glide to the next row
 LOOP_FADE = 0.3
 CLOSING = "How many did you get? Comment your score!"
+CTA_SUB = "Tap our channel name"  # end_cta "on": sticky note sub-line under render.CTA_TEXT
 TIERS = "0-4 Rookie · 5-7 Smart · 8-9 Brainiac · 10 Genius"
 # ws_loop arm (worksheet only): "real_test" = open loop from frame 0. Row 10 (the hardest) carries a red rubber stamp
 # instead of its HARD tag, and the hook slot says REAL_TEST_SAY. Avg view time was 3.4-15.7 s on 30-65 s Shorts.
@@ -408,7 +409,7 @@ def hook_line(tts, voice, text, max_s=REAL_TEST_MAX_S):
     return a
 
 
-def timeline(title, qs, voice, tts, hook_style="challenge", hook_say=None, ws_loop="off"):
+def timeline(title, qs, voice, tts, hook_style="challenge", hook_say=None, ws_loop="off", end_cta="off"):
     """The frame plan: segments, voice clips, SFX, scribbles. ws_loop="real_test" speaks REAL_TEST_SAY in the hook
     slot (instead of the title read) and marks row 10 with the stamp; "off" is the plain worksheet."""
     n = len(qs); no_voice = voice in (None, "none")
@@ -466,19 +467,28 @@ def timeline(title, qs, voice, tts, hook_style="challenge", hook_say=None, ws_lo
         rd = max(1.3, done_at + 0.6, al + 0.3)
         segs.append(dict(kind="reveal", i=i, start=t, dur=rd, strokes=strokes, tick_at=done_at + 0.02)); t += rd
     cl = say(CLOSING, t + 0.25)
+    cta_at = None
+    if end_cta == "on":  # render.END_CTAS arm: the sticky note flips to the long-form pointer, spoken after the closing
+        try:
+            cta_at = max(1.2, 0.25 + cl + 0.2)
+            cl = cta_at - 0.25 + say(R.CTA_SAY, t + cta_at)
+            fx("pop3", t + cta_at)
+        except Exception as e:  # fail soft: today's ending
+            print("end_cta skipped:", str(e)[:120]); cta_at = None
     end = max(1.8, 0.25 + cl + 0.3) + LOOP_FADE
     fx("riser", t); fx("stamp", t + 0.35)
-    segs.append(dict(kind="end", start=t, dur=end)); t += end
+    segs.append(dict(kind="end", start=t, dur=end, cta_at=cta_at)); t += end
     total = t
     return dict(segs=segs, vclips=vclips, sfx=sfx, extra=extra, total=total, hook_end=hook_end, said=said, fj=fj,
                 stamp_row=n - 1 if real else None)
 
 
-def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challenge", hook_say=None, ws_loop="off"):
+def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challenge", hook_say=None, ws_loop="off",
+          end_cta="off"):
     """Render one worksheet Short. qs: [{"q", "a"}] (10). Returns the duration in seconds."""
     t_start = time.time()
     n = len(qs)
-    tl = timeline(title, qs, voice, tts, hook_style, hook_say, ws_loop)
+    tl = timeline(title, qs, voice, tts, hook_style, hook_say, ws_loop, end_cta)
     segs, vclips, sfx, extra, total, hook_end, fj = (tl[k] for k in ("segs", "vclips", "sfx", "extra", "total", "hook_end", "fj"))
     end = segs[-1]["dur"]
     print(f"worksheet timeline: hook {hook_end:.1f} (over Q1) | " + " ".join(f"Q{s['i'] + 1} {s['dur']:.1f}" for s in segs if s["kind"] == "q")
@@ -624,8 +634,13 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
         sprites.append(A.Sprite(pen_sh, x - ptx + pen_sh.width / 2 + off, y - pty + pen_sh.height / 2 + off * 1.2, key="pensh"))
         sprites.append(A.Sprite(pen_im, x - ptx + pen_im.width / 2, y - pty + pen_im.height / 2, key="pen"))
         if kind == "end":
-            s_ = A.ease_out_back(A.prog(lt, 0.15, 0.3))
-            if s_ > 0.02: sprites.append(A.Sprite(sticky(CLOSING), 455, 228, scale=s_))
+            cta_at = sg.get("cta_at")
+            if cta_at is not None and lt >= cta_at:
+                s_ = A.ease_out_back(A.prog(lt, cta_at, 0.3))
+                if s_ > 0.02: sprites.append(A.Sprite(sticky(R.CTA_TEXT, sub=CTA_SUB), 455, 228, scale=s_))
+            else:
+                s_ = A.ease_out_back(A.prog(lt, 0.15, 0.3))
+                if s_ > 0.02: sprites.append(A.Sprite(sticky(CLOSING), 455, 228, scale=s_))
         return A.compose(img, sprites + top)
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
