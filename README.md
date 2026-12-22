@@ -8,7 +8,8 @@ timer, reveal, neural voice), uploads to YouTube, and publishes each video as a 
 |---|---|---|---|
 | `produce` | 2×/day | new quiz → YouTube upload → Release (TikTok file + caption) | never reuses a question (`state/used_questions.json`); kill switch: repo variable `PAUSED=true` |
 | `learn` | daily | reads real views/likes/comments of videos ≥48 h old → Thompson-sampling weights for category, hook, voice, theme | 15% exploration, untested options tried first |
-| `research` | Mondays | live YouTube API stats (top Shorts, last 7 days, 30 niches, small-channel wins) + TikTok Creative Center trending hashtags | writes `research/data-*.json`; Claude's weekly review applies the pivot rule (switch only if clearly better 2 weeks running) |
+| `research` | Mondays | live YouTube API stats (top Shorts, last 7 days, 30 niches, small-channel wins) + TikTok Creative Center trending hashtags | writes `research/data-*.json` |
+| `winners` | daily, Claude at most once a week | plain Python saves the most viewed videos per niche and `state/winners_digest.md`; Claude writes a dated entry in `docs/winners.md` and applies the pivot rule (switch only if clearly better 2 weeks running) | run turns red without that entry; `state/report.md` warns when data is 3+ days or the write-up 10+ days old |
 
 ## One-time setup (you)
 1. **Google Cloud** (console.cloud.google.com): new project → enable *YouTube Data API v3*.
