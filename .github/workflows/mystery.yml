@@ -10,9 +10,6 @@ on:
       ids: {description: "case ids, comma separated (empty = the default set; needs kind long or short)", default: '', type: string}
       upload: {description: "'true' posts to the quiz channel (1600 quota units per video)", default: 'false', type: string}
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
-  push:   # TEMP: dry render from the feature branch, remove before merge
-    branches: [sprint/mystery-15-cases]
-    paths: [src/mystery_video.py, data/mysteries.json, .github/workflows/mystery.yml]
 permissions: {contents: write}
 concurrency: {group: "${{ inputs.upload == 'true' && 'state-quiz' || format('dry-{0}', github.run_id) }}"}
 jobs:

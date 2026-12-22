@@ -2212,7 +2212,7 @@
    "exhibit": "The bell that keeps ringing",
    "statements": false,
    "corridor": false,
-   "story": "The little bell in the physics case has not stopped since the museum opened. It is so faint that you have to hold your breath to hear it. On Tuesday night Hugo the night guard held his breath and heard nothing at all. Somebody had slipped a thick wool sock over the bell, and it was still warm. Iris the clock keeper removed it with tongs. Felix the carpenter checked his own feet. Greta the gardener said that a sock is a perfectly good plant pot, which helped nobody. Hugo noted down where all four of them, himself included, had been that night: two rooms with stone floors and two with carpet.",
+   "story": "The little bell in the physics case has not stopped since the museum opened. It is so faint that you have to hold your breath to hear it. On Tuesday night Hugo the night guard held his breath and heard nothing at all. Somebody had slipped a thick wool sock over the bell, and it was still warm. Iris the clock keeper removed it with tongs. Felix the carpenter checked his own feet. Greta the gardener said that a sock is a perfectly good plant pot, which helped nobody. Hugo noted down where all four of them, himself included, had been just before the bell stopped, and what they were holding. Two of the rooms have stone floors and two have carpet.",
    "short_story": "The little bell in the physics case never stops. On Tuesday night it went silent. Somebody had slipped a wool sock over it, and the sock was still warm.",
    "question": "Who silenced the bell? Find everybody's room and item, then name the culprit.",
    "suspects": [
@@ -2361,7 +2361,7 @@
      ]
     },
     {
-     "text": "Felix read a book in the Study.",
+     "text": "Felix was sitting by the fire in the Study.",
      "expr": [
       "same",
       "felix",

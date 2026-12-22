@@ -107,7 +107,7 @@ def test_frames_have_the_right_size_and_shorts_keep_the_bottom_clear():
 
 def test_workflow_is_manual_and_dry_by_default():
     y = (ROOT / ".github/workflows/mystery.yml").read_text()
-    assert not re.search(r"^\s+schedule:", y, re.M) and "upload: {description" in y and "default: 'false'" in y
+    assert not re.search(r"^\s+(schedule|push):", y, re.M) and "upload: {description" in y and "default: 'false'" in y
 
 
 def test_a_whole_short_renders_with_sound(tmp_path, monkeypatch):
