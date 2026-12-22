@@ -50,8 +50,9 @@ jobs:
           AFFILIATE_LINE: ${{ vars.AFFILIATE_QUIZ }}
           YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
         run: python src/upload_youtube.py out/*.json
+      # Off since 2026-12-22: tools/tiktok_pc posts the release from the PC. Set repo variable TIKTOK_MODE=inbox to bring drafts back.
       - name: Send to TikTok inbox (tap Post in the app)
-        if: steps.recent.outputs.skip != 'true' && env.TIKTOK_CLIENT_KEY != '' && hashFiles('state/tiktok_main.enc') != ''
+        if: steps.recent.outputs.skip != 'true' && vars.TIKTOK_MODE != '' && env.TIKTOK_CLIENT_KEY != '' && hashFiles('state/tiktok_main.enc') != ''
         continue-on-error: true
         env:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
