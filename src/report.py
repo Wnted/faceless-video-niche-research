@@ -239,7 +239,7 @@ def hits_section():
 
 
 # ---------------------------------------------------------------- YPP pace, long-form cadence, queue runway, duds
-LAUNCH = dt.date(2027, 7, 11)          # owner turns 18: AdSense can switch on from here
+LAUNCH = dt.date(2027, 7, 11)          # launch day: AdSense can switch on from here
 YPP_SUBS, OFF_TRACK_RATIO = 1000, 0.7
 LIVE = ("quiz", "facts")
 PLAN_WEEK = {"quiz": 2, "facts": 4}    # long-form uploads per week (quiz: native Wed+Sat; Sunday recut compilation paused 2026-12-20)

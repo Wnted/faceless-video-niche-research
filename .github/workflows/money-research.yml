@@ -27,14 +27,15 @@ jobs:
           claude_args: >-
             --model claude-sonnet-5-5 --max-turns 150
             --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch"
+            --disallowedTools "Workflow,Agent,Task"
           prompt: |
             You run the weekly money research loop. Goal: the most money from products that cost 0 kr and need no work
-            from the owner (17, Denmark, 18 on 2027-07-11): KDP paperbacks/ebooks, Payhip printables, Redbubble/TeePublic
+            from the owner: KDP paperbacks/ebooks, Payhip printables, Redbubble/TeePublic
             designs, all built from this repo's own quiz and fact content (products/*.py, see docs/products.md).
-            No parents involved: nothing goes live before 2027-07-11, so until then the job is a stockpile of the
-            best products to launch that day, chosen by research. Each pass before 2027-07-11, also recheck 2 UNCLEAR platforms from the under-18 line in
-            docs/money-research.md (official terms only): any that lets a 17-year-old in Denmark be paid without a parent
-            goes live early.
+            Nothing goes live before the launch date in docs/products.md, so until then the job is a stockpile of the
+            best products to launch that day, chosen by research. Each pass before then, also recheck 2 UNCLEAR platforms from the "Early payout" line in
+            docs/money-research.md (official terms only): any that clearly lets the owner be paid earlier
+            goes live early. This repo is public: never write the owner's age, country or birthday in it.
             1. Read docs/money-log.md (real sales per product) and docs/money-research.md (last findings).
             2. Research first (web search, standard first) only what changes a decision: bestsellers and gaps in trivia/fact books
                on Amazon, printable quiz packs on Payhip/Etsy, fact/nerd shirts on Redbubble, and rule changes on KDP

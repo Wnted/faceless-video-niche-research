@@ -1,6 +1,6 @@
 # Niche research: which extra channels earn most per upload (2026-12-17)
 
-**Corrections 2026-12-22** (research/report-2026-12-22.md): the pivot rule does not trigger, so no new channel. Sleep pay per view is unknown: claims run from $0.30 to $12.60 per 1,000 views, all from vendors. New channels reportedly need 8,000 long-form hours or 20M Shorts views in 90 days from 1 February 2027 (unverified), so nothing below pays before that.
+**Corrections 2026-12-22** (research/report-2026-12-22.md): the pivot rule cannot be judged yet, so no new channel. Sleep pay per view is unknown: claims run from $0.30 to $12.60 per 1,000 views, all from vendors. New channels reportedly need 8,000 long-form hours or 20M Shorts views in 90 days from 1 February 2027 (unverified), so nothing below pays before that.
 
 Research only. Engine fixed: kokoro-onnx narration (en/es/pt/hi/fr/it/ja/zh, **no German voice**), Pixabay stock clips, captions, quiz renderer, long-form compilations.
 
