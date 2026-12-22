@@ -344,14 +344,26 @@
   "q": "Who was the Band-Aid invented to help?"
  },
  "inventions-33": {
-  "pick": "Architecture",
+  "pick": "Architecture or design",
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "Sometimes described as design or interior design, but no other option fits.",
-  "hash": "7ce764991798",
+  "note": "Taught architecture and design in Budapest in 1974. [fix pass, separate Claude process that saw only the blind print]",
+  "hash": "70ffe6190110",
   "date": "2026-12-22",
-  "q": "What did Erno Rubik teach when he invented his cube?"
+  "q": "What did Erno Rubik teach when he invented his cube?",
+  "history": [
+   {
+    "pick": "Architecture",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "Sometimes described as design or interior design, but no other option fits.",
+    "hash": "7ce764991798",
+    "date": "2026-12-22",
+    "q": "What did Erno Rubik teach when he invented his cube?"
+   }
+  ]
  },
  "inventions-34": {
   "pick": "Newspaper ink",

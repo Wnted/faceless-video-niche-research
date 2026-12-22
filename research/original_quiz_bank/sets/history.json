@@ -114,7 +114,7 @@
   "answer": "The Berlin Wall opened",
   "difficulty": 1,
   "why": "He had barely read his note about new travel rules, and crowds rushed to the border.",
-  "source": "https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html",
+  "source": "https://en.wikipedia.org/wiki/G%C3%BCnter_Schabowski",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -250,7 +250,7 @@
   "answer": "Pigeons",
   "difficulty": 1,
   "why": "Cher Ami, badly wounded in service, received a French medal and is kept at the Smithsonian.",
-  "source": "https://www.si.edu/object/nmah_425415",
+  "source": "https://www.si.edu/object/cher-ami:nmah_425415",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -625,7 +625,7 @@
   "answer": "His horse",
   "difficulty": 2,
   "why": "The favorite already had a marble stall, an ivory manger and slaves of its own.",
-  "source": "https://www.history.com/articles/did-caligula-really-make-his-horse-a-consul",
+  "source": "https://en.wikipedia.org/wiki/Incitatus",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -677,7 +677,7 @@
   "answer": "Teaching at Oxford",
   "difficulty": 3,
   "why": "Lessons there date back to at least 1096, more than two centuries before Tenochtitlan was founded.",
-  "source": "https://www.smithsonianmag.com/smart-news/oxford-university-is-older-than-the-aztecs-1529607/",
+  "source": "https://www.smithsonianmag.com/smart-news/university-oxford-older-than-aztec-empire-other-facts-will-change-your-perspective-history-1529607/",
   "checked": "2026-12-22",
   "hard_to_guess": true,
   "common_wrong": "The Aztec capital"
@@ -712,7 +712,7 @@
   "answer": "In a car",
   "difficulty": 3,
   "why": "The official winner was hardly cleaner, since his trainers gave him strychnine and brandy.",
-  "source": "https://www.smithsonianmag.com/history/the-1904-olympic-marathon-may-have-been-the-strangest-ever-14910747/",
+  "source": "https://www.smithsonianmag.com/history/how-the-1904-marathon-became-one-of-the-weirdest-olympic-events-of-all-time-14910747/",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -728,10 +728,11 @@
   ],
   "answer": "Bird droppings",
   "difficulty": 3,
-  "why": "The stuff was prized as farm fertilizer, and several tiny Pacific islands became American this way.",
-  "source": "https://en.wikipedia.org/wiki/Guano_Islands_Act",
+  "why": "The stuff was prized as farm fertilizer, and the US claimed about 100 islands and reefs this way.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13557087/",
   "checked": "2026-12-22",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5512146/"
  },
  {
   "id": "history-44",
@@ -746,7 +747,7 @@
   "answer": "Indonesia",
   "difficulty": 3,
   "why": "The gloomy weather kept Mary Shelley indoors by Lake Geneva, where she dreamed up Frankenstein.",
-  "source": "https://scied.ucar.edu/shortcontent/mount-tambora-and-year-without-summer",
+  "source": "https://scied.ucar.edu/learning-zone/how-climate-works/mount-tambora-and-year-without-summer",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -762,7 +763,7 @@
   ],
   "answer": "A fake Paris",
   "difficulty": 3,
-  "why": "The air raids ended before the lights and canvas were ready, so it was quietly torn down.",
+  "why": "The war ended before its lights and painted canvas were finished, so the trick never got tested.",
   "source": "https://historynet.com/faux-paris-1918/",
   "checked": "2026-12-22",
   "hard_to_guess": false
@@ -780,7 +781,7 @@
   "answer": "Radar",
   "difficulty": 3,
   "why": "Pilot John Cunningham became famous as Cat's Eyes while the new gadget on his plane stayed secret.",
-  "source": "https://www.smithsonianmag.com/history/a-wwii-propaganda-campaign-popularized-the-myth-that-carrots-help-you-see-in-the-dark-28812484/",
+  "source": "https://www.smithsonianmag.com/history/carrots-cant-help-you-see-in-the-dark-heres-how-world-war-ii-propaganda-campaign-popularized-the-myth-28812484/",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },

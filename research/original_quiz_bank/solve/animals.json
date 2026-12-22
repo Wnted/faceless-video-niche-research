@@ -436,12 +436,12 @@
   "q": "Which master of color disguise is color blind?"
  },
  "animals-41": {
-  "pick": "Its web",
+  "pick": "Their web",
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "Orb-weavers have been shown to detect airborne sound through their webs.",
-  "hash": "3076f5f72a84",
+  "note": "Orb weavers use webs as an extended eardrum. [fix pass, separate Claude process that saw only the blind print]",
+  "hash": "70e197d50953",
   "date": "2026-12-22",
   "q": "What do some spiders use as a giant ear?",
   "history": [
@@ -454,6 +454,16 @@
     "hash": "e0d5c4f71a45",
     "date": "2026-12-22",
     "q": "What does an orb-weaving spider use as a giant ear?"
+   },
+   {
+    "pick": "Its web",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "Orb-weavers have been shown to detect airborne sound through their webs.",
+    "hash": "3076f5f72a84",
+    "date": "2026-12-22",
+    "q": "What do some spiders use as a giant ear?"
    }
   ]
  },

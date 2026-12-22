@@ -76,10 +76,22 @@
   "level": "search_excerpt",
   "url": "https://en.wikipedia.org/wiki/G%C3%BCnter_Schabowski",
   "evidence": "Schabowski had received the note on the new travel regulations just before the press conference and had not read it carefully; he said they applied immediately, and people gathered in huge numbers at the Wall.",
-  "note": "The given berlin.de URL (8482274-style page number, listed as 8482283 in the source) never appeared in results; a page with the same title appeared at https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html, so check the source link. The replacement URL is Wikipedia; the search summary combined several pages, so the exact page for each detail is not certain.",
-  "hash": "587c3232c1e9",
+  "note": "The given berlin.de URL (8482274-style page number, listed as 8482283 in the source) never appeared in results; a page with the same title appeared at https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html, so check the source link. The replacement URL is Wikipedia; the search summary combined several pages, so the exact page for each detail is not certain. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "148a84f78250",
   "date": "2026-12-22",
-  "q": "What happened after a spokesman's press conference mix-up in 1989?"
+  "q": "What happened after a spokesman's press conference mix-up in 1989?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/G%C3%BCnter_Schabowski",
+    "evidence": "Schabowski had received the note on the new travel regulations just before the press conference and had not read it carefully; he said they applied immediately, and people gathered in huge numbers at the Wall.",
+    "note": "The given berlin.de URL (8482274-style page number, listed as 8482283 in the source) never appeared in results; a page with the same title appeared at https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html, so check the source link. The replacement URL is Wikipedia; the search summary combined several pages, so the exact page for each detail is not certain.",
+    "hash": "587c3232c1e9",
+    "date": "2026-12-22",
+    "q": "What happened after a spokesman's press conference mix-up in 1989?"
+   }
+  ]
  },
  "history-08": {
   "verdict": "ok",
@@ -156,10 +168,22 @@
   "level": "search_excerpt",
   "url": "https://www.si.edu/object/cher-ami:nmah_425415",
   "evidence": "The French government awarded Cher Ami the Croix de Guerre with palm; the bird returned with a mangled right leg and wounded chest, and is displayed at the National Museum of American History.",
-  "note": "The URL is the form returned by search for the same Smithsonian object record as the given source. The Smithsonian says records cannot confirm which pigeon carried the Lost Battalion message, but the why line does not claim that.",
-  "hash": "918f26d71126",
+  "note": "The URL is the form returned by search for the same Smithsonian object record as the given source. The Smithsonian says records cannot confirm which pigeon carried the Lost Battalion message, but the why line does not claim that. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "3e7ee8b4de46",
   "date": "2026-12-22",
-  "q": "Which birds carried army messages in World War One?"
+  "q": "Which birds carried army messages in World War One?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.si.edu/object/cher-ami:nmah_425415",
+    "evidence": "The French government awarded Cher Ami the Croix de Guerre with palm; the bird returned with a mangled right leg and wounded chest, and is displayed at the National Museum of American History.",
+    "note": "The URL is the form returned by search for the same Smithsonian object record as the given source. The Smithsonian says records cannot confirm which pigeon carried the Lost Battalion message, but the why line does not claim that.",
+    "hash": "918f26d71126",
+    "date": "2026-12-22",
+    "q": "Which birds carried army messages in World War One?"
+   }
+  ]
  },
  "history-16": {
   "verdict": "ok",
@@ -185,11 +209,23 @@
   "verdict": "ok",
   "level": "search_excerpt",
   "url": "https://www.history.com/articles/what-was-the-dancing-plague-of-1518",
-  "evidence": "A stage was constructed and professional dancers were brought in; the town even hired a band to provide backing music.",
-  "note": "Unverified by the search summaries: that leaders thought more dancing was the cure. I know this to be the standard account, and one summary says authorities hoped the dance would exhaust itself.",
+  "evidence": "City leaders decided the best course was to keep the dancers dancing, cleared the grain market, built a stage and hired musicians; victims 'would only recover their minds, said the authorities, if they persisted'.",
+  "note": "The belief that more dancing was the cure, unverified before, is now supported by a second search (Discover, Public Domain Review, History.com among the results). Page not opened.",
   "hash": "b92ef7789256",
   "date": "2026-12-22",
-  "q": "What did crowds in Strasbourg do for weeks in 1518?"
+  "q": "What did crowds in Strasbourg do for weeks in 1518?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.history.com/articles/what-was-the-dancing-plague-of-1518",
+    "evidence": "A stage was constructed and professional dancers were brought in; the town even hired a band to provide backing music.",
+    "note": "Unverified by the search summaries: that leaders thought more dancing was the cure. I know this to be the standard account, and one summary says authorities hoped the dance would exhaust itself.",
+    "hash": "b92ef7789256",
+    "date": "2026-12-22",
+    "q": "What did crowds in Strasbourg do for weeks in 1518?"
+   }
+  ]
  },
  "history-19": {
   "verdict": "ok",
@@ -226,12 +262,24 @@
  "history-21": {
   "verdict": "ok",
   "level": "search_excerpt",
-  "url": "https://en.wikipedia.com/wiki/Jenkins%27_Ear",
+  "url": "https://en.wikipedia.org/wiki/War_of_Jenkins%27_Ear",
   "evidence": "The name refers to Robert Jenkins, a British captain whose ear was reportedly cut off by Spanish coast guards in 1731; Thomas Carlyle is credited with coining it in his History of Friedrich II (1858).",
-  "note": "The search limited to the given source (en.wikipedia.org) confirmed the 1731 ear story but did not show the 1858 date. The Carlyle/1858 claim came from a second search that returned this Wikipedia copy. One result gave 1733 for the ship's seizure, but most say 1731.",
+  "note": "The search limited to the given source (en.wikipedia.org) confirmed the 1731 ear story but did not show the 1858 date. The Carlyle/1858 claim came from a second search that returned this Wikipedia copy. One result gave 1733 for the ship's seizure, but most say 1731. [Fix pass: the .com copy is the same Wikipedia article, so the normal address is logged. Not opened.]",
   "hash": "8f93d9c7fca9",
   "date": "2026-12-22",
-  "q": "Which body part gave a 1739 British war with Spain its name?"
+  "q": "Which body part gave a 1739 British war with Spain its name?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.com/wiki/Jenkins%27_Ear",
+    "evidence": "The name refers to Robert Jenkins, a British captain whose ear was reportedly cut off by Spanish coast guards in 1731; Thomas Carlyle is credited with coining it in his History of Friedrich II (1858).",
+    "note": "The search limited to the given source (en.wikipedia.org) confirmed the 1731 ear story but did not show the 1858 date. The Carlyle/1858 claim came from a second search that returned this Wikipedia copy. One result gave 1733 for the ship's seizure, but most say 1731.",
+    "hash": "8f93d9c7fca9",
+    "date": "2026-12-22",
+    "q": "Which body part gave a 1739 British war with Spain its name?"
+   }
+  ]
  },
  "history-22": {
   "verdict": "ok",
@@ -388,10 +436,22 @@
   "level": "search_excerpt",
   "url": "https://en.wikipedia.org/wiki/Incitatus",
   "evidence": "According to Suetonius, Incitatus had a marble stall, an ivory manger and a 'troop of slaves'; the ancient sources say only that Caligula planned or promised to make him consul.",
-  "note": "URL changed because the History.com excerpts support the stall, manger and consul story but do not mention slaves. The exact page behind the 'troop of slaves' sentence was not labelled in the search summary, which also attributes that wording to the Rolfe translation of Suetonius, Caligula 55.",
-  "hash": "a63c64125a9a",
+  "note": "URL changed because the History.com excerpts support the stall, manger and consul story but do not mention slaves. The exact page behind the 'troop of slaves' sentence was not labelled in the search summary, which also attributes that wording to the Rolfe translation of Suetonius, Caligula 55. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "5fb30b7f3772",
   "date": "2026-12-22",
-  "q": "What did Emperor Caligula reportedly want to make a consul?"
+  "q": "What did Emperor Caligula reportedly want to make a consul?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/Incitatus",
+    "evidence": "According to Suetonius, Incitatus had a marble stall, an ivory manger and a 'troop of slaves'; the ancient sources say only that Caligula planned or promised to make him consul.",
+    "note": "URL changed because the History.com excerpts support the stall, manger and consul story but do not mention slaves. The exact page behind the 'troop of slaves' sentence was not labelled in the search summary, which also attributes that wording to the Rolfe translation of Suetonius, Caligula 55.",
+    "hash": "a63c64125a9a",
+    "date": "2026-12-22",
+    "q": "What did Emperor Caligula reportedly want to make a consul?"
+   }
+  ]
  },
  "history-38": {
   "verdict": "ok",
@@ -418,10 +478,22 @@
   "level": "search_excerpt",
   "url": "https://www.smithsonianmag.com/smart-news/university-oxford-older-than-aztec-empire-other-facts-will-change-your-perspective-history-1529607/",
   "evidence": "Teaching in Oxford began no later than 1096, and Tenochtitlán, the Aztec capital, was founded in 1325, a gap of 229 years.",
-  "note": "Same Smithsonian article as the given source, listed in results under a different URL slug. The dates ruling out the Ming dynasty (1368) and Machu Picchu (15th century) are known but were not covered by the search.",
-  "hash": "50b0a1b80a74",
+  "note": "Same Smithsonian article as the given source, listed in results under a different URL slug. The dates ruling out the Ming dynasty (1368) and Machu Picchu (15th century) are known but were not covered by the search. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "df6d2e894d5a",
   "date": "2026-12-22",
-  "q": "Which of these already existed in the year 1100?"
+  "q": "Which of these already existed in the year 1100?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.smithsonianmag.com/smart-news/university-oxford-older-than-aztec-empire-other-facts-will-change-your-perspective-history-1529607/",
+    "evidence": "Teaching in Oxford began no later than 1096, and Tenochtitlán, the Aztec capital, was founded in 1325, a gap of 229 years.",
+    "note": "Same Smithsonian article as the given source, listed in results under a different URL slug. The dates ruling out the Ming dynasty (1368) and Machu Picchu (15th century) are known but were not covered by the search.",
+    "hash": "50b0a1b80a74",
+    "date": "2026-12-22",
+    "q": "Which of these already existed in the year 1100?"
+   }
+  ]
  },
  "history-41": {
   "verdict": "ok",
@@ -438,50 +510,110 @@
   "level": "search_excerpt",
   "url": "https://www.smithsonianmag.com/history/how-the-1904-marathon-became-one-of-the-weirdest-olympic-events-of-all-time-14910747/",
   "evidence": "Cramping, Lorz decided to hitch a ride in one of the accompanying automobiles; Hicks's trainers gave him strychnine and egg whites, later with some brandy, and he was declared the winner.",
-  "note": "The search returned the same Smithsonian article under a different URL from the given source, so the new URL is used here.",
-  "hash": "21fef5ef2263",
+  "note": "The search returned the same Smithsonian article under a different URL from the given source, so the new URL is used here. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "01d9c93c39d6",
   "date": "2026-12-22",
-  "q": "How did Fred Lorz cover part of the 1904 Olympic marathon?"
+  "q": "How did Fred Lorz cover part of the 1904 Olympic marathon?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.smithsonianmag.com/history/how-the-1904-marathon-became-one-of-the-weirdest-olympic-events-of-all-time-14910747/",
+    "evidence": "Cramping, Lorz decided to hitch a ride in one of the accompanying automobiles; Hicks's trainers gave him strychnine and egg whites, later with some brandy, and he was declared the winner.",
+    "note": "The search returned the same Smithsonian article under a different URL from the given source, so the new URL is used here.",
+    "hash": "21fef5ef2263",
+    "date": "2026-12-22",
+    "q": "How did Fred Lorz cover part of the 1904 Olympic marathon?"
+   }
+  ]
  },
  "history-43": {
   "verdict": "ok",
-  "level": "search_excerpt",
-  "url": "https://en.wikipedia.org/wiki/Guano_Islands_Act",
-  "evidence": "The 1856 act let U.S. citizens take possession of unclaimed islands with guano deposits; Baker, Howland and Jarvis in the Pacific were among the islands claimed.",
-  "note": "Other results in the searches support the fertilizer purpose and say the U.S. acquired title to these Pacific islands under the act. Guano can also mean bat droppings, but no other option fits.",
-  "hash": "a50d99cc05c6",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13557087/",
+  "evidence": "'In 1856, the US Congress passed the Guano Islands Act, under which the United States claimed 103 islands, rocks, and cays in the Pacific and Caribbean for guano extraction.' Source2: birds' manure 'known as guano' is a high-quality fertilizer.",
+  "note": "[both texts read through NCBI E-utilities]",
+  "hash": "9a52fa00189f",
   "date": "2026-12-22",
-  "q": "What could Americans claim islands for under an 1856 law?"
+  "q": "What could Americans claim islands for under an 1856 law?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/Guano_Islands_Act",
+    "evidence": "The 1856 act let U.S. citizens take possession of unclaimed islands with guano deposits; Baker, Howland and Jarvis in the Pacific were among the islands claimed.",
+    "note": "Other results in the searches support the fertilizer purpose and say the U.S. acquired title to these Pacific islands under the act. Guano can also mean bat droppings, but no other option fits.",
+    "hash": "a50d99cc05c6",
+    "date": "2026-12-22",
+    "q": "What could Americans claim islands for under an 1856 law?"
+   }
+  ]
  },
  "history-44": {
   "verdict": "ok",
   "level": "search_excerpt",
   "url": "https://scied.ucar.edu/learning-zone/how-climate-works/mount-tambora-and-year-without-summer",
   "evidence": "Tambora's 1815 eruption cooled the summer of 1816; Mary Shelley was on holiday at Lake Geneva, where constant rain kept the group indoors and she wrote Frankenstein.",
-  "note": "The search returned the UCAR page under a different URL from the given source. The excerpt does not itself state that Tambora is in Indonesia, but that is well established (Sumbawa island).",
-  "hash": "d9e7f01ecc9c",
+  "note": "The search returned the UCAR page under a different URL from the given source. The excerpt does not itself state that Tambora is in Indonesia, but that is well established (Sumbawa island). [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "f641a8967d58",
   "date": "2026-12-22",
-  "q": "Where was the volcano behind 1816's \"year without a summer\"?"
+  "q": "Where was the volcano behind 1816's \"year without a summer\"?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://scied.ucar.edu/learning-zone/how-climate-works/mount-tambora-and-year-without-summer",
+    "evidence": "Tambora's 1815 eruption cooled the summer of 1816; Mary Shelley was on holiday at Lake Geneva, where constant rain kept the group indoors and she wrote Frankenstein.",
+    "note": "The search returned the UCAR page under a different URL from the given source. The excerpt does not itself state that Tambora is in Indonesia, but that is well established (Sumbawa island).",
+    "hash": "d9e7f01ecc9c",
+    "date": "2026-12-22",
+    "q": "Where was the volcano behind 1816's \"year without a summer\"?"
+   }
+  ]
  },
  "history-45": {
   "verdict": "ok",
   "level": "search_excerpt",
   "url": "https://historynet.com/faux-paris-1918/",
   "evidence": "The decoy Paris, using wood, painted canvas and electric lighting to fool German airmen, was still unfinished at the November 1918 armistice and was then quickly destroyed by the French authorities.",
-  "note": "The timing of the raids comes from other pages: the last German raid on Paris was in September 1918. Sources differ on whether the built section was finished after that raid or never finished, but both versions fit the why line. 'Quietly' is only indirectly supported, by reports that the project stayed secret until 1920.",
-  "hash": "4739da8a06ee",
+  "note": "Summaries agree it was unfinished at the armistice and differ on the rest, so the line now claims only that. Page not opened.",
+  "hash": "ffd03045a81f",
   "date": "2026-12-22",
-  "q": "What did France start building in 1918 to fool German bombers?"
+  "q": "What did France start building in 1918 to fool German bombers?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://historynet.com/faux-paris-1918/",
+    "evidence": "The decoy Paris, using wood, painted canvas and electric lighting to fool German airmen, was still unfinished at the November 1918 armistice and was then quickly destroyed by the French authorities.",
+    "note": "The timing of the raids comes from other pages: the last German raid on Paris was in September 1918. Sources differ on whether the built section was finished after that raid or never finished, but both versions fit the why line. 'Quietly' is only indirectly supported, by reports that the project stayed secret until 1920.",
+    "hash": "4739da8a06ee",
+    "date": "2026-12-22",
+    "q": "What did France start building in 1918 to fool German bombers?"
+   }
+  ]
  },
  "history-46": {
   "verdict": "ok",
   "level": "search_excerpt",
   "url": "https://www.smithsonianmag.com/history/carrots-cant-help-you-see-in-the-dark-heres-how-world-war-ii-propaganda-campaign-popularized-the-myth-28812484/",
   "evidence": "John Cunningham, nicknamed 'Cat's Eyes', was the first British pilot to shoot down an enemy plane with airborne radar; the carrot story helped hide that technology.",
-  "note": "The search returned the same Smithsonian article under a different URL from the given source. How deliberate the carrot campaign was is debated, but the why line does not depend on that.",
-  "hash": "0df47902d6dd",
+  "note": "The search returned the same Smithsonian article under a different URL from the given source. How deliberate the carrot campaign was is debated, but the why line does not depend on that. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "95931ee1027b",
   "date": "2026-12-22",
-  "q": "WWII pilots' night hits were credited to carrots. What really helped?"
+  "q": "WWII pilots' night hits were credited to carrots. What really helped?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.smithsonianmag.com/history/carrots-cant-help-you-see-in-the-dark-heres-how-world-war-ii-propaganda-campaign-popularized-the-myth-28812484/",
+    "evidence": "John Cunningham, nicknamed 'Cat's Eyes', was the first British pilot to shoot down an enemy plane with airborne radar; the carrot story helped hide that technology.",
+    "note": "The search returned the same Smithsonian article under a different URL from the given source. How deliberate the carrot campaign was is debated, but the why line does not depend on that.",
+    "hash": "0df47902d6dd",
+    "date": "2026-12-22",
+    "q": "WWII pilots' night hits were credited to carrots. What really helped?"
+   }
+  ]
  },
  "history-47": {
   "verdict": "ok",

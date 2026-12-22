@@ -486,7 +486,7 @@
   },
   "za": {
    "name": "South Africa",
-   "hint": "A green shape like a Y on its side runs through six different colors.",
+   "hint": "A green shape like a Y on its side runs between five other colors.",
    "lookalikes": [],
    "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json",
    "checked": "2026-12-22"

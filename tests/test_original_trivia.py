@@ -107,6 +107,43 @@ def test_check_log_needs_opened_sources():
     assert C.record("check", "space", [hard], {"space-01": {**row, "evidence": ""}})[1]
 
 
+def test_checker_page_must_be_a_shipped_source():
+    row = {"verdict": "ok", "level": "opened", "url": "https://example.org/other", "evidence": "Page says its axis is tilted 98 degrees"}
+    log, _ = C.record("check", "space", [ITEM], {"space-01": row})
+    assert any("not the question's source" in m for m in C.check_log_errors([ITEM], log))
+    two = {**ITEM, "source2": "https://www.example.org/other/"}
+    log, _ = C.record("check", "space", [two], {"space-01": row})
+    assert C.item_errors(two)[0] == [] and C.check_log_errors([two], log) == []
+    assert C.full_hash(two) != C.full_hash(ITEM)
+    assert any("same page" in m for m in C.item_errors({**ITEM, "source2": ITEM["source"]})[0])
+
+
+def test_gate_holds_back_a_set_until_its_sources_are_opened(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(C, "WORK", tmp_path); monkeypatch.setattr(C, "BANK", tmp_path / "bank.json"); monkeypatch.setattr(C, "ROOT", tmp_path)
+    monkeypatch.setattr(C, "worksheet_overlap", lambda *a: []); monkeypatch.setattr(C, "used_database_errors", lambda *a: [])
+    for s in C.THEMES:
+        items = fake_set(s); C.save(tmp_path / "sets" / f"{s}.json", items)
+        log = lambda kind, row: C.record(kind, s, items, {it["id"]: row(it) for it in items})[0]
+        C.save(tmp_path / "solve" / f"{s}.json", log("solve", lambda it: {"pick": it["answer"]}))
+        C.save(tmp_path / "check" / f"{s}.json", log("check", lambda it: {"verdict": "ok", "url": it["source"], "evidence": "The page says exactly this fact",
+                                                                      "level": "search_excerpt" if s == "space" else "opened"}))
+    assert C.main(["merge"]) == 0 and "HELD BACK space" in capsys.readouterr().out
+    bank = C.load(tmp_path / "bank.json")
+    assert len(bank) == 250 and not any(it["id"].startswith("space") for it in bank) and C.shipped_errors(bank) == []
+    sneaked = C.arrange([it for s in C.THEMES for it in fake_set(s)])
+    assert any("space: in the bank but" in m for m in C.shipped_errors(sneaked))
+    swapped = copy.deepcopy(bank); swapped[0]["answer"] = next(o for o in swapped[0]["options"] if o != swapped[0]["answer"])
+    assert any("differs from the set files" in m for m in C.shipped_errors(swapped))
+    monkeypatch.setattr(C, "WAIVED", {"space": "owner, 2026-12-22"})
+    assert C.main(["merge"]) == 0 and len(C.load(tmp_path / "bank.json")) == 300
+
+
+@pytest.mark.parametrize("opts", [[1, 2, 3, 4], [{"a": 1}, "Mars", "Venus", "Saturn"], None])
+def test_odd_types_are_reported_not_crashed_on(opts):
+    items = fake_set(); items[0]["options"] = opts
+    assert any("options must be 4 texts" in m for m in C.set_errors("space", items)[0])
+
+
 def test_blind_print_has_no_key(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(C, "WORK", tmp_path); C.save(tmp_path / "sets" / "space.json", [ITEM])
     C.main(["blind", "space"])
@@ -123,7 +160,8 @@ def test_flag_hint_rules():
 
 @pytest.mark.skipif(not C.BANK.exists(), reason="bank not merged yet")
 def test_shipped_bank_is_clean():
-    assert C.bank_errors(C.load(C.BANK))[0] == []
+    """The gate: only sets with a clean blind solve and opened sources may be in the published file."""
+    assert C.shipped_errors(C.load(C.BANK)) == []
 
 
 @pytest.mark.skipif(not C.HINTS.exists(), reason="flag hints not written yet")

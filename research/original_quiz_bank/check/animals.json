@@ -34,10 +34,22 @@
   "level": "opened",
   "url": "https://pubmed.ncbi.nlm.nih.gov/1351443/",
   "evidence": "'Up to 100% of an African elephant's heat loss needs can be met by movement of its pinnae and by vasodilation.'",
-  "note": "The 100% figure is a modeled upper limit for African elephants, not a measured value; 'can' in the why line keeps it acceptable. [source text read through NCBI E-utilities]",
-  "hash": "ca936b08b03d",
+  "note": "The 100% figure is a modeled upper limit for African elephants, so the line now says \"in theory\". [source text read again through NCBI E-utilities]",
+  "hash": "f7683c961847",
   "date": "2026-12-22",
-  "q": "What do an elephant's huge ears do besides hearing?"
+  "q": "What do an elephant's huge ears do besides hearing?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1351443/",
+    "evidence": "'Up to 100% of an African elephant's heat loss needs can be met by movement of its pinnae and by vasodilation.'",
+    "note": "The 100% figure is a modeled upper limit for African elephants, not a measured value; 'can' in the why line keeps it acceptable. [source text read through NCBI E-utilities]",
+    "hash": "ca936b08b03d",
+    "date": "2026-12-22",
+    "q": "What do an elephant's huge ears do besides hearing?"
+   }
+  ]
  },
  "animals-05": {
   "verdict": "ok",
@@ -428,10 +440,22 @@
   "level": "opened",
   "url": "https://pubmed.ncbi.nlm.nih.gov/35349337/",
   "evidence": "The sense of hearing in all known animals relies on auditory organs made up of cellular tissues and constrained by body sizes; hearing in the orb-weaving spider is outsourced to its self-manufactured web.",
-  "note": "[source text read through NCBI E-utilities]",
-  "hash": "62f37d888d5f",
+  "note": "[source text read through NCBI E-utilities] [Fix pass: options changed to plural to match the question; source text read again.]",
+  "hash": "20f117b0167c",
   "date": "2026-12-22",
-  "q": "What do some spiders use as a giant ear?"
+  "q": "What do some spiders use as a giant ear?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35349337/",
+    "evidence": "The sense of hearing in all known animals relies on auditory organs made up of cellular tissues and constrained by body sizes; hearing in the orb-weaving spider is outsourced to its self-manufactured web.",
+    "note": "[source text read through NCBI E-utilities]",
+    "hash": "62f37d888d5f",
+    "date": "2026-12-22",
+    "q": "What do some spiders use as a giant ear?"
+   }
+  ]
  },
  "animals-42": {
   "verdict": "ok",

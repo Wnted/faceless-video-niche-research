@@ -54,8 +54,8 @@
   "level": "search_excerpt",
   "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/",
   "evidence": "NASA excerpts: when meteoroids enter Earth's atmosphere at high speed and burn up they are called meteors, also referred to as 'shooting stars'; 'That bright streak is not actually the rock, but rather the glowing hot air'; meteoroids are 'typically pebble-sized, but could be a little smaller or a little larger'.",
-  "note": "The search summary combined several NASA pages without tying each quote to a URL. The given source (asteroid-or-meteor) did not appear in the results, so the NASA meteor facts page is given for the answer. The size and glowing-air claims are supported by the NASA-restricted results, but the exact page is not confirmed. A passing comet, a dying star and a falling satellite are not defensible as the usual cause.",
-  "hash": "542561fc71af",
+  "note": "The search summary combined several NASA pages without tying each quote to a URL. The given source (asteroid-or-meteor) did not appear in the results, so the NASA meteor facts page is given for the answer. The size and glowing-air claims are supported by the NASA-restricted results, but the exact page is not confirmed. A passing comet, a dying star and a falling satellite are not defensible as the usual cause. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "01bf3e7ac64a",
   "date": "2026-12-22",
   "q": "What is a shooting star usually?",
   "history": [
@@ -66,6 +66,16 @@
     "evidence": "That bright streak is not actually the rock, but rather the glowing hot air as the hot rock zips through the atmosphere.",
     "note": "The pebble size was not shown for the given source. A separate general search says most meteors are between a grain of sand and a small pebble, so 'pebble' is at the upper end; 'pebble-sized or smaller' would be safer. Other sources say vaporized rock also contributes to the glow, a harmless simplification here.",
     "hash": "78e2d31c24c6",
+    "date": "2026-12-22",
+    "q": "What is a shooting star usually?"
+   },
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/",
+    "evidence": "NASA excerpts: when meteoroids enter Earth's atmosphere at high speed and burn up they are called meteors, also referred to as 'shooting stars'; 'That bright streak is not actually the rock, but rather the glowing hot air'; meteoroids are 'typically pebble-sized, but could be a little smaller or a little larger'.",
+    "note": "The search summary combined several NASA pages without tying each quote to a URL. The given source (asteroid-or-meteor) did not appear in the results, so the NASA meteor facts page is given for the answer. The size and glowing-air claims are supported by the NASA-restricted results, but the exact page is not confirmed. A passing comet, a dying star and a falling satellite are not defensible as the usual cause.",
+    "hash": "542561fc71af",
     "date": "2026-12-22",
     "q": "What is a shooting star usually?"
    }
@@ -148,10 +158,22 @@
   "level": "search_excerpt",
   "url": "https://science.nasa.gov/universe/stories/quick-reads/discovering-the-universe-through-the-constellation-orion/",
   "evidence": "NASA's article on the constellation Orion gives the belt stars' distances as about 800 (Alnitak), 1,300 (Alnilam) and 900 (Mintaka) light-years.",
-  "note": "URL changed. The given StarChild page supports Orion as a constellation whose stars are at \"VERY different distances from Earth\", but the search showed no belt star distances there. Published distances vary, but the sources that compare all three put Alnilam hundreds of light-years farther away.",
-  "hash": "134ebcfea909",
+  "note": "URL changed. The given StarChild page supports Orion as a constellation whose stars are at \"VERY different distances from Earth\", but the search showed no belt star distances there. Published distances vary, but the sources that compare all three put Alnilam hundreds of light-years farther away. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "be83222b7a3d",
   "date": "2026-12-22",
-  "q": "What is Orion in the night sky?"
+  "q": "What is Orion in the night sky?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://science.nasa.gov/universe/stories/quick-reads/discovering-the-universe-through-the-constellation-orion/",
+    "evidence": "NASA's article on the constellation Orion gives the belt stars' distances as about 800 (Alnitak), 1,300 (Alnilam) and 900 (Mintaka) light-years.",
+    "note": "URL changed. The given StarChild page supports Orion as a constellation whose stars are at \"VERY different distances from Earth\", but the search showed no belt star distances there. Published distances vary, but the sources that compare all three put Alnilam hundreds of light-years farther away.",
+    "hash": "134ebcfea909",
+    "date": "2026-12-22",
+    "q": "What is Orion in the night sky?"
+   }
+  ]
  },
  "space-14": {
   "verdict": "ok",
@@ -240,10 +262,22 @@
   "level": "search_excerpt",
   "url": "https://solar-center.stanford.edu/sid/activities/GreenSun.html",
   "evidence": "The Sun is essentially all colors mixed together, which appear to our eyes as white; photos from orbit show a white Sun.",
-  "note": "The search summary did not attribute text to individual pages. The given NASA GSFC page was also returned, but the all-colors wording matches the Stanford Solar Center page best.",
-  "hash": "358692bfbdbd",
+  "note": "The search summary did not attribute text to individual pages. The given NASA GSFC page was also returned, but the all-colors wording matches the Stanford Solar Center page best. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "c73fc84887e6",
   "date": "2026-12-22",
-  "q": "What color does the Sun look from space?"
+  "q": "What color does the Sun look from space?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://solar-center.stanford.edu/sid/activities/GreenSun.html",
+    "evidence": "The Sun is essentially all colors mixed together, which appear to our eyes as white; photos from orbit show a white Sun.",
+    "note": "The search summary did not attribute text to individual pages. The given NASA GSFC page was also returned, but the all-colors wording matches the Stanford Solar Center page best.",
+    "hash": "358692bfbdbd",
+    "date": "2026-12-22",
+    "q": "What color does the Sun look from space?"
+   }
+  ]
  },
  "space-22": {
   "verdict": "ok",
@@ -471,23 +505,47 @@
  },
  "space-42": {
   "verdict": "ok",
-  "level": "search_excerpt",
-  "url": "https://science.nasa.gov/neptune/moons/triton/",
-  "evidence": "Triton is the largest of Neptune's moons and the only large moon that circles its planet against the planet's rotation; it is thought to be a captured Kuiper Belt Object with many similarities to Pluto.",
-  "note": "",
-  "hash": "326f75e2c419",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13644477/",
+  "evidence": "'Triton, Neptune's largest moon, is the only known large satellite in the Solar System with a retrograde orbit, strongly indicating its origin as a captured Kuiper Belt object'; it 'shares key attributes with Pluto'.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "b3f40ef0c0f1",
   "date": "2026-12-22",
-  "q": "Which planet's largest moon orbits backward?"
+  "q": "Which planet's largest moon orbits backward?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://science.nasa.gov/neptune/moons/triton/",
+    "evidence": "Triton is the largest of Neptune's moons and the only large moon that circles its planet against the planet's rotation; it is thought to be a captured Kuiper Belt Object with many similarities to Pluto.",
+    "note": "",
+    "hash": "326f75e2c419",
+    "date": "2026-12-22",
+    "q": "Which planet's largest moon orbits backward?"
+   }
+  ]
  },
  "space-43": {
   "verdict": "ok",
   "level": "search_excerpt",
   "url": "https://science.nasa.gov/uranus/moons/facts/",
   "evidence": "Uranus's moons are called the \"literary moons\" because they are named for Shakespearean characters, along with a couple named for characters from the works of Alexander Pope; Belinda is listed among the Pope names.",
-  "note": "The given source (uranus/facts) did not appear in the results, so this related NASA page is cited instead. Puck, Juliet and Ophelia were confirmed as Shakespearean in the same search.",
-  "hash": "ba37c98ad5db",
+  "note": "The given source (uranus/facts) did not appear in the results, so this related NASA page is cited instead. Puck, Juliet and Ophelia were confirmed as Shakespearean in the same search. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "620d839e4234",
   "date": "2026-12-22",
-  "q": "Whose characters gave most of Uranus's moons their names?"
+  "q": "Whose characters gave most of Uranus's moons their names?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://science.nasa.gov/uranus/moons/facts/",
+    "evidence": "Uranus's moons are called the \"literary moons\" because they are named for Shakespearean characters, along with a couple named for characters from the works of Alexander Pope; Belinda is listed among the Pope names.",
+    "note": "The given source (uranus/facts) did not appear in the results, so this related NASA page is cited instead. Puck, Juliet and Ophelia were confirmed as Shakespearean in the same search.",
+    "hash": "ba37c98ad5db",
+    "date": "2026-12-22",
+    "q": "Whose characters gave most of Uranus's moons their names?"
+   }
+  ]
  },
  "space-44": {
   "verdict": "ok",
@@ -531,13 +589,25 @@
  },
  "space-48": {
   "verdict": "ok",
-  "level": "search_excerpt",
-  "url": "https://science.nasa.gov/mission/cassini/grand-finale/overview/",
-  "evidence": "Cassini was disposed of in Saturn's atmosphere to keep any viable Earth microbes aboard from contaminating the moons, mainly Enceladus, which may contain habitable or prebiotic environments.",
-  "note": "The excerpts did not explicitly mention Enceladus's hidden subsurface ocean; that detail is unverified here but known to be true. Titan was also being protected, which does not conflict with the answer.",
-  "hash": "340a4a2e90bf",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13194380/",
+  "evidence": "Cassini 'was steered into Saturn's atmosphere to avoid contamination of Saturn's moons'; Enceladus has 'plumes emanating from a subsurface ocean'.",
+  "note": "The paper says contamination; that this means microbes from Earth rests on NASA's page (source2, search summary only). [source text read through NCBI E-utilities]",
+  "hash": "02f57faa6a8b",
   "date": "2026-12-22",
-  "q": "Why did NASA crash its Cassini probe into Saturn in 2017?"
+  "q": "Why did NASA crash its Cassini probe into Saturn in 2017?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://science.nasa.gov/mission/cassini/grand-finale/overview/",
+    "evidence": "Cassini was disposed of in Saturn's atmosphere to keep any viable Earth microbes aboard from contaminating the moons, mainly Enceladus, which may contain habitable or prebiotic environments.",
+    "note": "The excerpts did not explicitly mention Enceladus's hidden subsurface ocean; that detail is unverified here but known to be true. Titan was also being protected, which does not conflict with the answer.",
+    "hash": "340a4a2e90bf",
+    "date": "2026-12-22",
+    "q": "Why did NASA crash its Cassini probe into Saturn in 2017?"
+   }
+  ]
  },
  "space-49": {
   "verdict": "ok",

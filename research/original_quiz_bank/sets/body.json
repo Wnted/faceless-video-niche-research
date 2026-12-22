@@ -46,9 +46,10 @@
   "answer": "4",
   "difficulty": 1,
   "why": "Before birth, a small opening between two of them lets blood skip the lungs, which are still unused.",
-  "source": "https://pubmed.ncbi.nlm.nih.gov/29262022/",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31424787/",
   "checked": "2026-12-22",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://pubmed.ncbi.nlm.nih.gov/29262022/"
  },
  {
   "id": "body-04",
@@ -97,9 +98,10 @@
   "answer": "Bone marrow",
   "difficulty": 1,
   "why": "The daily quota is around 280 billion new ones, which works out at about three million every second.",
-  "source": "https://pubmed.ncbi.nlm.nih.gov/31194329/",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/39878938/",
   "checked": "2026-12-22",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://pubmed.ncbi.nlm.nih.gov/31194329/"
  },
  {
   "id": "body-07",
@@ -301,9 +303,10 @@
   "answer": "Inner ear",
   "difficulty": 1,
   "why": "Fluid in there keeps moving after you stop spinning, so the world still seems to turn.",
-  "source": "https://pubmed.ncbi.nlm.nih.gov/30855919/",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12094828/",
   "checked": "2026-12-22",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://pubmed.ncbi.nlm.nih.gov/30855919/"
  },
  {
   "id": "body-19",
@@ -389,9 +392,10 @@
   "answer": "Starch",
   "difficulty": 2,
   "why": "That is why plain rice or bread starts to taste slightly sweet if you keep chewing it.",
-  "source": "https://pubmed.ncbi.nlm.nih.gov/30855909/",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11999649/",
   "checked": "2026-12-22",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://pubmed.ncbi.nlm.nih.gov/30855909/"
  },
  {
   "id": "body-24",
@@ -457,9 +461,10 @@
   "answer": "20",
   "difficulty": 2,
   "why": "They start forming only six to eight weeks into pregnancy, long before the first one shows.",
-  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10808204/",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5445702/",
   "checked": "2026-12-22",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10808204/"
  },
  {
   "id": "body-28",
@@ -508,9 +513,10 @@
   "answer": "Heart",
   "difficulty": 2,
   "why": "The left one also has only two lobes instead of three, plus a notch in its front edge.",
-  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222489/",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11210724/",
   "checked": "2026-12-22",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222489/"
  },
  {
   "id": "body-31",
@@ -542,9 +548,10 @@
   "answer": "Buttock (gluteus maximus)",
   "difficulty": 2,
   "why": "It mostly rests during a gentle walk and only really fires up when you run.",
-  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670060/",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16709916/",
   "checked": "2026-12-22",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670060/"
  },
  {
   "id": "body-33",
@@ -611,9 +618,10 @@
   "answer": "A gas bubble",
   "difficulty": 2,
   "why": "One doctor cracked only his left hand every day for fifty years, and neither hand got arthritis.",
-  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549/",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725032/",
   "checked": "2026-12-22",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549/"
  },
  {
   "id": "body-37",
@@ -765,7 +773,7 @@
   ],
   "answer": "On your fingers",
   "difficulty": 3,
-  "why": "On the palm side, each square centimeter can hold about 530, while an armpit has around 90.",
+  "why": "On the palm side, a square centimeter holds 350 to 530, against around 90 in an armpit.",
   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3710196/",
   "checked": "2026-12-22",
   "hard_to_guess": true,

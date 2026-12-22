@@ -64,7 +64,7 @@
   ],
   "answer": "Cool it down",
   "difficulty": 1,
-  "why": "Flapping them and widening their blood vessels can shed all the spare heat an elephant makes.",
+  "why": "In theory, flapping them and widening their blood vessels can shed all the spare heat an elephant makes.",
   "source": "https://pubmed.ncbi.nlm.nih.gov/1351443/",
   "checked": "2026-12-22",
   "hard_to_guess": false,
@@ -724,12 +724,12 @@
   "theme": "Animals",
   "q": "What do some spiders use as a giant ear?",
   "options": [
-   "Its web",
-   "Its belly",
-   "Its egg sac",
-   "A curled leaf"
+   "Their belly",
+   "A curled leaf",
+   "Their web",
+   "Their egg sac"
   ],
-  "answer": "Its web",
+  "answer": "Their web",
   "difficulty": 3,
   "why": "Every other known animal hears with body parts, which limits how big its ears can be.",
   "source": "https://pubmed.ncbi.nlm.nih.gov/35349337/",

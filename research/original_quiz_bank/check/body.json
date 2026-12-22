@@ -24,10 +24,22 @@
   "level": "opened",
   "url": "https://pubmed.ncbi.nlm.nih.gov/31424787/",
   "evidence": "The foramen ovale lets blood flow from the right atrium to the left atrium during fetal development, shunted away from the pulmonic circulation \"as the lungs are collapsed and not functioning\".",
-  "note": "The four-chamber count was read in the other file, PubMed 29262022 (\"It consists of four chambers\"). The shunt diverts much of the blood, not all of it; harmless simplification. [source text read through NCBI E-utilities]",
-  "hash": "8eda92352d4c",
+  "note": "The four-chamber count was read in the other file, PubMed 29262022 (\"It consists of four chambers\"). The shunt diverts much of the blood, not all of it; harmless simplification. [source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "fe49c157b3af",
   "date": "2026-12-22",
-  "q": "How many chambers does the human heart have?"
+  "q": "How many chambers does the human heart have?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31424787/",
+    "evidence": "The foramen ovale lets blood flow from the right atrium to the left atrium during fetal development, shunted away from the pulmonic circulation \"as the lungs are collapsed and not functioning\".",
+    "note": "The four-chamber count was read in the other file, PubMed 29262022 (\"It consists of four chambers\"). The shunt diverts much of the blood, not all of it; harmless simplification. [source text read through NCBI E-utilities]",
+    "hash": "8eda92352d4c",
+    "date": "2026-12-22",
+    "q": "How many chambers does the human heart have?"
+   }
+  ]
  },
  "body-04": {
   "verdict": "ok",
@@ -54,10 +66,22 @@
   "level": "opened",
   "url": "https://pubmed.ncbi.nlm.nih.gov/39878938/",
   "evidence": "Erythropoiesis generates \"the daily quota of red blood cells (approximately 280 ± 20 billion cells per day)\".",
-  "note": "The per-second figure is not in the source but the arithmetic holds: 280 billion / 86,400 s is about 3.24 million. Bone marrow production was read in the other file, PubMed 31194329 (reticulocytes are \"produced in the bone marrow\"). [source text read through NCBI E-utilities]",
-  "hash": "65a126dbbc56",
+  "note": "The per-second figure is not in the source but the arithmetic holds: 280 billion / 86,400 s is about 3.24 million. Bone marrow production was read in the other file, PubMed 31194329 (reticulocytes are \"produced in the bone marrow\"). [source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "95bffd67f007",
   "date": "2026-12-22",
-  "q": "Where do adults make their red blood cells?"
+  "q": "Where do adults make their red blood cells?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39878938/",
+    "evidence": "Erythropoiesis generates \"the daily quota of red blood cells (approximately 280 ± 20 billion cells per day)\".",
+    "note": "The per-second figure is not in the source but the arithmetic holds: 280 billion / 86,400 s is about 3.24 million. Bone marrow production was read in the other file, PubMed 31194329 (reticulocytes are \"produced in the bone marrow\"). [source text read through NCBI E-utilities]",
+    "hash": "65a126dbbc56",
+    "date": "2026-12-22",
+    "q": "Where do adults make their red blood cells?"
+   }
+  ]
  },
  "body-07": {
   "verdict": "ok",
@@ -174,10 +198,22 @@
   "level": "opened",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12094828/",
   "evidence": "\"After rotation stops, the endolymph continues to move briefly due to inertia, producing the illusion of continued rotation.\" The other file (PubMed 30855919) says the inner ear \"perceives sound and maintains balance and spatial orientation\".",
-  "note": "[source text read through NCBI E-utilities]",
-  "hash": "9c2c2c945d74",
+  "note": "[source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "54f28bbdf942",
   "date": "2026-12-22",
-  "q": "Which body part holds the sensors that keep you balanced?"
+  "q": "Which body part holds the sensors that keep you balanced?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12094828/",
+    "evidence": "\"After rotation stops, the endolymph continues to move briefly due to inertia, producing the illusion of continued rotation.\" The other file (PubMed 30855919) says the inner ear \"perceives sound and maintains balance and spatial orientation\".",
+    "note": "[source text read through NCBI E-utilities]",
+    "hash": "9c2c2c945d74",
+    "date": "2026-12-22",
+    "q": "Which body part holds the sensors that keep you balanced?"
+   }
+  ]
  },
  "body-19": {
   "verdict": "ok",
@@ -224,10 +260,22 @@
   "level": "opened",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11999649/",
   "evidence": "Salivary α-amylase hydrolyzes exposed starch into maltose and dextrins; perceived sweetness of rice increased linearly during 0–18 s of chewing, and bread sweetness also rose significantly.",
-  "note": "[source text read through NCBI E-utilities]",
-  "hash": "b4ebb66a475f",
+  "note": "[source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "f51ce71cd00c",
   "date": "2026-12-22",
-  "q": "What does the enzyme amylase in your saliva break down?"
+  "q": "What does the enzyme amylase in your saliva break down?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11999649/",
+    "evidence": "Salivary α-amylase hydrolyzes exposed starch into maltose and dextrins; perceived sweetness of rice increased linearly during 0–18 s of chewing, and bread sweetness also rose significantly.",
+    "note": "[source text read through NCBI E-utilities]",
+    "hash": "b4ebb66a475f",
+    "date": "2026-12-22",
+    "q": "What does the enzyme amylase in your saliva break down?"
+   }
+  ]
  },
  "body-24": {
   "verdict": "ok",
@@ -264,10 +312,22 @@
   "level": "opened",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5445702/",
   "evidence": "Primary (baby) teeth start to form in utero between the sixth and eighth weeks.",
-  "note": "The count of 20 is confirmed by the other file, PMC10808204: 'all 20 primary teeth had erupted'. [source text read through NCBI E-utilities]",
-  "hash": "dc3963847b76",
+  "note": "The count of 20 is confirmed by the other file, PMC10808204: 'all 20 primary teeth had erupted'. [source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "75f5929fc39a",
   "date": "2026-12-22",
-  "q": "How many teeth are in a full set of baby teeth?"
+  "q": "How many teeth are in a full set of baby teeth?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5445702/",
+    "evidence": "Primary (baby) teeth start to form in utero between the sixth and eighth weeks.",
+    "note": "The count of 20 is confirmed by the other file, PMC10808204: 'all 20 primary teeth had erupted'. [source text read through NCBI E-utilities]",
+    "hash": "dc3963847b76",
+    "date": "2026-12-22",
+    "q": "How many teeth are in a full set of baby teeth?"
+   }
+  ]
  },
  "body-28": {
   "verdict": "ok",
@@ -294,10 +354,22 @@
   "level": "opened",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11210724/",
   "evidence": "There are three lobes on the right and two on the left; the left lung is narrower and smaller than the right lung and has a cardiac notch on its anterior border.",
-  "note": "The heart's role is supported by the other file, PMC13222489: the left lung is smaller than the right, and the position of the heart influences lung width. [source text read through NCBI E-utilities]",
-  "hash": "28d68b026edd",
+  "note": "The heart's role is supported by the other file, PMC13222489: the left lung is smaller than the right, and the position of the heart influences lung width. [source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "6e6ea9c080a4",
   "date": "2026-12-22",
-  "q": "Which organ makes your left lung smaller than your right?"
+  "q": "Which organ makes your left lung smaller than your right?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11210724/",
+    "evidence": "There are three lobes on the right and two on the left; the left lung is narrower and smaller than the right lung and has a cardiac notch on its anterior border.",
+    "note": "The heart's role is supported by the other file, PMC13222489: the left lung is smaller than the right, and the position of the heart influences lung width. [source text read through NCBI E-utilities]",
+    "hash": "28d68b026edd",
+    "date": "2026-12-22",
+    "q": "Which organ makes your left lung smaller than your right?"
+   }
+  ]
  },
  "body-31": {
   "verdict": "ok",
@@ -314,10 +386,22 @@
   "level": "opened",
   "url": "https://pubmed.ncbi.nlm.nih.gov/16709916/",
   "evidence": "The gluteus maximus is 'mostly quiescent with low levels of activity during level and uphill walking, but increases substantially in activity' during running. The other file, PMC6670060, says it 'is the largest and most powerful in the human body'.",
-  "note": "'Only really fires up when you run' is a simplification: the muscle also works hard in other efforts such as climbing or rising from a squat (not covered in the passages read). It is fair as a walk versus run contrast. [source text read through NCBI E-utilities]",
-  "hash": "82b893484d8f",
+  "note": "'Only really fires up when you run' is a simplification: the muscle also works hard in other efforts such as climbing or rising from a squat (not covered in the passages read). It is fair as a walk versus run contrast. [source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "e6ce853b92f5",
   "date": "2026-12-22",
-  "q": "Which is the largest single muscle in your body?"
+  "q": "Which is the largest single muscle in your body?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16709916/",
+    "evidence": "The gluteus maximus is 'mostly quiescent with low levels of activity during level and uphill walking, but increases substantially in activity' during running. The other file, PMC6670060, says it 'is the largest and most powerful in the human body'.",
+    "note": "'Only really fires up when you run' is a simplification: the muscle also works hard in other efforts such as climbing or rising from a squat (not covered in the passages read). It is fair as a walk versus run contrast. [source text read through NCBI E-utilities]",
+    "hash": "82b893484d8f",
+    "date": "2026-12-22",
+    "q": "Which is the largest single muscle in your body?"
+   }
+  ]
  },
  "body-33": {
   "verdict": "ok",
@@ -366,10 +450,22 @@
   "level": "opened",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725032/",
   "evidence": "Unger cracked his left-hand knuckles daily while never cracking his right; after 50 years he 'had not developed arthritis in either hand'. The other file, PMC4398549, links cracking to rapid cavity inception, 'creating sustained gas cavities'.",
-  "note": "The MRI paper calls it a gas cavity, described by some as a bubble; no other option is defensible. [source text read through NCBI E-utilities]",
-  "hash": "ae5995e8eb49",
+  "note": "The MRI paper calls it a gas cavity, described by some as a bubble; no other option is defensible. [source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "61bdd41c1337",
   "date": "2026-12-22",
-  "q": "What forms inside a knuckle when it cracks?"
+  "q": "What forms inside a knuckle when it cracks?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725032/",
+    "evidence": "Unger cracked his left-hand knuckles daily while never cracking his right; after 50 years he 'had not developed arthritis in either hand'. The other file, PMC4398549, links cracking to rapid cavity inception, 'creating sustained gas cavities'.",
+    "note": "The MRI paper calls it a gas cavity, described by some as a bubble; no other option is defensible. [source text read through NCBI E-utilities]",
+    "hash": "ae5995e8eb49",
+    "date": "2026-12-22",
+    "q": "What forms inside a knuckle when it cracks?"
+   }
+  ]
  },
  "body-37": {
   "verdict": "ok",
@@ -456,8 +552,8 @@
   "level": "opened",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3710196/",
   "evidence": "\"the highest density on the volar surfaces of the fingers (530 glands.cm −2)\"; the table of eccrine gland densities lists Axilla 93 (22), Chest (non-specific) 91 and Back (scapula) 106.",
-  "note": "The same review's table gives a lower mean of 350 per cm2 for the volar fingertip (distal phalanx), so 530 is the high figure, consistent with 'can hold about 530'. Fingers still rank above armpit, chest and back either way. The figures cover eccrine glands only. [source text read through NCBI E-utilities]",
-  "hash": "816ef645664d",
+  "note": "The review text gives 530 for the volar fingers and its table averages 350 for the fingertip; the line now gives that range against the axilla mean of 93. Eccrine glands only. [source text read again through NCBI E-utilities]",
+  "hash": "afdfd723bc8b",
   "date": "2026-12-22",
   "q": "Where are your sweat glands packed most tightly?",
   "history": [
@@ -468,6 +564,16 @@
     "evidence": "'the highest density on the volar surfaces of the fingers (530 glands.cm-2)'; Table 1 lists axilla 93, chest (non-specific) 91 and back (scapula) 106 glands per square cm.",
     "note": "The 530 figure applies only to the volar (palm-side) surface of the fingers; the dorsal finger sites are listed at 126 to 261. The counts are for eccrine glands. The answer is unaffected. [source text read through NCBI E-utilities]",
     "hash": "4bb1b1a443af",
+    "date": "2026-12-22",
+    "q": "Where are your sweat glands packed most tightly?"
+   },
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3710196/",
+    "evidence": "\"the highest density on the volar surfaces of the fingers (530 glands.cm −2)\"; the table of eccrine gland densities lists Axilla 93 (22), Chest (non-specific) 91 and Back (scapula) 106.",
+    "note": "The same review's table gives a lower mean of 350 per cm2 for the volar fingertip (distal phalanx), so 530 is the high figure, consistent with 'can hold about 530'. Fingers still rank above armpit, chest and back either way. The figures cover eccrine glands only. [source text read through NCBI E-utilities]",
+    "hash": "816ef645664d",
     "date": "2026-12-22",
     "q": "Where are your sweat glands packed most tightly?"
    }

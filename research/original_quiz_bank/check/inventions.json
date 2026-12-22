@@ -88,8 +88,8 @@
   "level": "search_excerpt",
   "url": "https://en.wikipedia.org/wiki/Microwave_oven",
   "evidence": "Spencer noticed microwaves from an active radar set melting a candy bar in his pocket. The Radarange was almost 1.8 metres (5 ft 11 in) tall and weighed 340 kilograms (750 lb).",
-  "note": "URL changed from the given Percy Spencer page: the size and weight excerpt matches Wikipedia's Microwave oven article. Polish Wikipedia gives a height of about 150 cm, but most sources say about six feet.",
-  "hash": "2f9b842c725b",
+  "note": "URL changed from the given Percy Spencer page: the size and weight excerpt matches Wikipedia's Microwave oven article. Polish Wikipedia gives a height of about 150 cm, but most sources say about six feet. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "a35ff50fc2aa",
   "date": "2026-12-22",
   "q": "What reportedly melted in a pocket and inspired the microwave?",
   "history": [
@@ -102,6 +102,16 @@
     "hash": "a523cc6d8edf",
     "date": "2026-12-22",
     "q": "What melted in Percy Spencer's pocket and inspired the microwave oven?"
+   },
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/Microwave_oven",
+    "evidence": "Spencer noticed microwaves from an active radar set melting a candy bar in his pocket. The Radarange was almost 1.8 metres (5 ft 11 in) tall and weighed 340 kilograms (750 lb).",
+    "note": "URL changed from the given Percy Spencer page: the size and weight excerpt matches Wikipedia's Microwave oven article. Polish Wikipedia gives a height of about 150 cm, but most sources say about six feet.",
+    "hash": "2f9b842c725b",
+    "date": "2026-12-22",
+    "q": "What reportedly melted in a pocket and inspired the microwave?"
    }
   ]
  },
@@ -182,10 +192,22 @@
   "level": "search_excerpt",
   "url": "https://en.wikipedia.org/wiki/Push-bike",
   "evidence": "Wikipedia results describe Drais's 1817 machine as having no pedals; the rider sat on a frame between two in-line wheels, pushed along with the feet and steered the front wheel.",
-  "note": "The given Karl_Drais page did not appear in the search results; this URL is Wikipedia's Bicycle article. The machine had a seat and steering, which rules out those options. Whether its wheels had spokes was not covered by the excerpts, though surviving examples are known to have wooden spoked wheels.",
-  "hash": "f0fda411aca7",
+  "note": "The given Karl_Drais page did not appear in the search results; this URL is Wikipedia's Bicycle article. The machine had a seat and steering, which rules out those options. Whether its wheels had spokes was not covered by the excerpts, though surviving examples are known to have wooden spoked wheels. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "7ab4790c3b07",
   "date": "2026-12-22",
-  "q": "What were the first two-wheeled bikes of 1817 missing?"
+  "q": "What were the first two-wheeled bikes of 1817 missing?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/Push-bike",
+    "evidence": "Wikipedia results describe Drais's 1817 machine as having no pedals; the rider sat on a frame between two in-line wheels, pushed along with the feet and steered the front wheel.",
+    "note": "The given Karl_Drais page did not appear in the search results; this URL is Wikipedia's Bicycle article. The machine had a seat and steering, which rules out those options. Whether its wheels had spokes was not covered by the excerpts, though surviving examples are known to have wooden spoked wheels.",
+    "hash": "f0fda411aca7",
+    "date": "2026-12-22",
+    "q": "What were the first two-wheeled bikes of 1817 missing?"
+   }
+  ]
  },
  "inventions-15": {
   "verdict": "ok",
@@ -340,10 +362,22 @@
   "level": "search_excerpt",
   "url": "https://www.pbs.org/video/when-men-wore-high-heels-zgvmob",
   "evidence": "PBS on Persian riders: the heel helped the rider secure his stance in the stirrups so that he could shoot his bow and arrow more effectively.",
-  "note": "The given Google Arts & Culture source came up in search and related Bata Shoe Museum pages support the riding and stirrup link, but the archery detail was found on PBS, so that url is given. The stirrup explanation is mainly curator Elizabeth Semmelhack's interpretation, and a note on 99% Invisible questions the general claim that heels help riders stay in stirrups.",
-  "hash": "f9ba206d7912",
+  "note": "The given Google Arts & Culture source came up in search and related Bata Shoe Museum pages support the riding and stirrup link, but the archery detail was found on PBS, so that url is given. The stirrup explanation is mainly curator Elizabeth Semmelhack's interpretation, and a note on 99% Invisible questions the general claim that heels help riders stay in stirrups. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "fcf1e3583191",
   "date": "2026-12-22",
-  "q": "Why did Persian men wear high heels centuries ago?"
+  "q": "Why did Persian men wear high heels centuries ago?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.pbs.org/video/when-men-wore-high-heels-zgvmob",
+    "evidence": "PBS on Persian riders: the heel helped the rider secure his stance in the stirrups so that he could shoot his bow and arrow more effectively.",
+    "note": "The given Google Arts & Culture source came up in search and related Bata Shoe Museum pages support the riding and stirrup link, but the archery detail was found on PBS, so that url is given. The stirrup explanation is mainly curator Elizabeth Semmelhack's interpretation, and a note on 99% Invisible questions the general claim that heels help riders stay in stirrups.",
+    "hash": "f9ba206d7912",
+    "date": "2026-12-22",
+    "q": "Why did Persian men wear high heels centuries ago?"
+   }
+  ]
  },
  "inventions-26": {
   "verdict": "ok",
@@ -432,10 +466,22 @@
   "level": "search_excerpt",
   "url": "https://en.wikipedia.org/wiki/Ern%C5%91_Rubik",
   "evidence": "From 1971 to 1979, Rubik was a professor of architecture at the Budapest College of Applied Arts; the cube dates to 1974.",
-  "note": "URL changed: the search summary of Smithsonian pages describes him in 1974 as an interior design instructor, and other sources say he taught 3D design or interior design. Architecture is still widely stated and no other option fits. The month-long solve is supported by the Smithsonian results ('it took him an entire month'), not by the Wikipedia excerpt.",
-  "hash": "e7ec2b0ecc13",
+  "note": "Sources disagree on his post: professor of architecture (Wikipedia, Guinness) or teacher of interior or 3D design. The answer now covers both. The month-long solve comes from the Smithsonian summary (source2). Pages not opened.",
+  "hash": "c0e87c079cd7",
   "date": "2026-12-22",
-  "q": "What did Erno Rubik teach when he invented his cube?"
+  "q": "What did Erno Rubik teach when he invented his cube?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/Ern%C5%91_Rubik",
+    "evidence": "From 1971 to 1979, Rubik was a professor of architecture at the Budapest College of Applied Arts; the cube dates to 1974.",
+    "note": "URL changed: the search summary of Smithsonian pages describes him in 1974 as an interior design instructor, and other sources say he taught 3D design or interior design. Architecture is still widely stated and no other option fits. The month-long solve is supported by the Smithsonian results ('it took him an entire month'), not by the Wikipedia excerpt.",
+    "hash": "e7ec2b0ecc13",
+    "date": "2026-12-22",
+    "q": "What did Erno Rubik teach when he invented his cube?"
+   }
+  ]
  },
  "inventions-34": {
   "verdict": "ok",
@@ -531,21 +577,33 @@
  },
  "inventions-42": {
   "verdict": "ok",
-  "level": "search_excerpt",
-  "url": "https://lemelson.mit.edu/resources/rene-laennec",
-  "evidence": "In 1816 at the Hôpital Necker, placing his ear on female patients' chests was considered improper; the first version was a cylinder of rolled paper, and the final design was a wooden tube.",
-  "note": "Carved wood was the later, final version, so it is not a second correct answer.",
-  "hash": "71d6dc2db70c",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5336737/",
+  "evidence": "In 1816 Laennec, a French physician, considered it improper to place his head on a woman's chest and 'rolled up a sheet of paper into a tube'.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "598f20cfb075",
   "date": "2026-12-22",
-  "q": "What was the first stethoscope made of in 1816?"
+  "q": "What was the first stethoscope made of in 1816?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://lemelson.mit.edu/resources/rene-laennec",
+    "evidence": "In 1816 at the Hôpital Necker, placing his ear on female patients' chests was considered improper; the first version was a cylinder of rolled paper, and the final design was a wooden tube.",
+    "note": "Carved wood was the later, final version, so it is not a second correct answer.",
+    "hash": "71d6dc2db70c",
+    "date": "2026-12-22",
+    "q": "What was the first stethoscope made of in 1816?"
+   }
+  ]
  },
  "inventions-43": {
   "verdict": "ok",
   "level": "search_excerpt",
   "url": "https://aoghs.org/products/petroleum-product-nylon-fiber/",
   "evidence": "Search summary (page among the results): on February 24, 1938, the Weco Products Company of Chicago began selling 'Dr. West's Miracle-Tuft', the earliest toothbrush to use synthetic DuPont nylon bristles. The first public sale of nylon stockings came on October 24, 1939, in Wilmington, Delaware.",
-  "note": "URL changed: the search excerpt for the given LOC source supports the why line (DuPont nylon bristles introduced in 1938, replacing boar bristles; early bristles were stiff, coarse hairs from the back of a hog's neck), but it does not say the toothbrush was the first nylon product. The search summary, drawn from several pages, says the first commercial nylon product appears to be toothbrush bristles; it does not tie each statement to one page. No evidence was found of an earlier sale of nylon stockings, parachutes or fishing nets. Fishing line, netting and parachutes are listed only as undated early uses. No unverified claims in the why line.",
-  "hash": "7fef96f7677b",
+  "note": "URL changed: the search excerpt for the given LOC source supports the why line (DuPont nylon bristles introduced in 1938, replacing boar bristles; early bristles were stiff, coarse hairs from the back of a hog's neck), but it does not say the toothbrush was the first nylon product. The search summary, drawn from several pages, says the first commercial nylon product appears to be toothbrush bristles; it does not tie each statement to one page. No evidence was found of an earlier sale of nylon stockings, parachutes or fishing nets. Fishing line, netting and parachutes are listed only as undated early uses. No unverified claims in the why line. [Fix pass: source backs the bristles line, source2 the first-product claim. Not opened.]",
+  "hash": "87dc6736e9d9",
   "date": "2026-12-22",
   "q": "What was the first product sold with nylon in it?",
   "history": [
@@ -566,6 +624,16 @@
     "evidence": "The Library of Congress says early bristles were stiff, coarse hairs taken from the back of a hog's neck, and that boar bristles were used until 1938, when DuPont introduced nylon bristles.",
     "note": "Unverified claim: that hairs came from the 'backs and necks' of hogs. The source says 'the back of a hog's neck', so matching that wording would be safer. The 'first product' claim is not in the Library of Congress excerpt. Other search results say nylon's first commercial use was toothbrush bristles (Dr. West's Miracle-Tuft, February 24, 1938), with stockings following in 1940.",
     "hash": "b697ddb57bd4",
+    "date": "2026-12-22",
+    "q": "What was the first product sold with nylon in it?"
+   },
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://aoghs.org/products/petroleum-product-nylon-fiber/",
+    "evidence": "Search summary (page among the results): on February 24, 1938, the Weco Products Company of Chicago began selling 'Dr. West's Miracle-Tuft', the earliest toothbrush to use synthetic DuPont nylon bristles. The first public sale of nylon stockings came on October 24, 1939, in Wilmington, Delaware.",
+    "note": "URL changed: the search excerpt for the given LOC source supports the why line (DuPont nylon bristles introduced in 1938, replacing boar bristles; early bristles were stiff, coarse hairs from the back of a hog's neck), but it does not say the toothbrush was the first nylon product. The search summary, drawn from several pages, says the first commercial nylon product appears to be toothbrush bristles; it does not tie each statement to one page. No evidence was found of an earlier sale of nylon stockings, parachutes or fishing nets. Fishing line, netting and parachutes are listed only as undated early uses. No unverified claims in the why line.",
+    "hash": "7fef96f7677b",
     "date": "2026-12-22",
     "q": "What was the first product sold with nylon in it?"
    }
@@ -607,9 +675,9 @@
   "verdict": "ok",
   "level": "search_excerpt",
   "url": "https://www.npr.org/2025/03/29/nx-s1-5340722/the-history-of-the-shopping-cart",
-  "evidence": "Men thought that the carts were effeminate; women said that once the baby was out of the stroller they did not want to push a cart around anymore; so Goldman hired models to walk around his stores with the carts.",
-  "note": "Unverified claim: the specific 'pushed enough baby buggies' wording did not appear in the search excerpts, only the same meaning (women weary of pushing baby strollers). 'Unmanly' is a fair paraphrase of 'effeminate'. No result supported Goldman hiding the hand baskets, giving away free food or naming the carts; other results, including Wikipedia, also say he hired models.",
-  "hash": "f84a21c51e27",
+  "evidence": "Men thought that the carts were effeminate; women said that once the baby was out of the stroller they did not want to push a cart around anymore; so Goldman hired models to walk around his stores with the carts. History.com summary: men found it emasculating, women balked at pushing what they likened to another baby carriage.",
+  "note": "The baby buggies quote was never found, so the line now uses the baby carriage comparison. The hired models come from the NPR summary. Pages not opened.",
+  "hash": "41a827f6b5e7",
   "date": "2026-12-22",
   "q": "How did Sylvan Goldman get people to use his new shopping carts?",
   "history": [
@@ -620,6 +688,16 @@
     "evidence": "Customers were largely uninterested at first, partly because some men saw the carts as effeminate; Goldman recruited attractive models to push the carts through his stores.",
     "note": "The women's objection was not in the NPR excerpt. A second search, whose results included history.com and Smithsonian articles, supports it with the oft-cited line 'I've pushed my last baby buggy', which is anecdotal and says buggy rather than stroller.",
     "hash": "ab1351e3978b",
+    "date": "2026-12-22",
+    "q": "How did Sylvan Goldman get people to use his new shopping carts?"
+   },
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.npr.org/2025/03/29/nx-s1-5340722/the-history-of-the-shopping-cart",
+    "evidence": "Men thought that the carts were effeminate; women said that once the baby was out of the stroller they did not want to push a cart around anymore; so Goldman hired models to walk around his stores with the carts.",
+    "note": "Unverified claim: the specific 'pushed enough baby buggies' wording did not appear in the search excerpts, only the same meaning (women weary of pushing baby strollers). 'Unmanly' is a fair paraphrase of 'effeminate'. No result supported Goldman hiding the hand baskets, giving away free food or naming the carts; other results, including Wikipedia, also say he hired models.",
+    "hash": "f84a21c51e27",
     "date": "2026-12-22",
     "q": "How did Sylvan Goldman get people to use his new shopping carts?"
    }
@@ -640,10 +718,22 @@
   "level": "search_excerpt",
   "url": "https://www.worldwidewords.org/tw-zip1.html",
   "evidence": "Bertram Work, president of B F Goodrich, reportedly said 'what we need is an action word', so the company called its range of boots fitted with the new fasteners Zippers.",
-  "note": "The naming story is an anecdote, and other sources credit Mr. Goodrich and the 'z-z-zip' sound; the word 'reportedly' covers this. The source calls them galoshes. The link to closing speed is not in the World Wide Words excerpt, though another search result suggests the name evoked 'zip' as slang for speed.",
-  "hash": "8ca5ed6ac553",
+  "note": "Who coined the name is contested (Bertram Work, Mr. Goodrich or an employee), so the line now says so. Page not opened.",
+  "hash": "afa0ec834a51",
   "date": "2026-12-22",
-  "q": "What was sold in 1923 under the brand name \"Zipper\"?"
+  "q": "What was sold in 1923 under the brand name \"Zipper\"?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.worldwidewords.org/tw-zip1.html",
+    "evidence": "Bertram Work, president of B F Goodrich, reportedly said 'what we need is an action word', so the company called its range of boots fitted with the new fasteners Zippers.",
+    "note": "The naming story is an anecdote, and other sources credit Mr. Goodrich and the 'z-z-zip' sound; the word 'reportedly' covers this. The source calls them galoshes. The link to closing speed is not in the World Wide Words excerpt, though another search result suggests the name evoked 'zip' as slang for speed.",
+    "hash": "8ca5ed6ac553",
+    "date": "2026-12-22",
+    "q": "What was sold in 1923 under the brand name \"Zipper\"?"
+   }
+  ]
  },
  "inventions-49": {
   "verdict": "ok",

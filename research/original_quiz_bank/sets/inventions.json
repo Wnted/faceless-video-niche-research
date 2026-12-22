@@ -114,7 +114,7 @@
   "answer": "A candy bar",
   "difficulty": 1,
   "why": "The first model sold was about six feet tall and weighed roughly 750 pounds.",
-  "source": "https://en.wikipedia.org/wiki/Percy_Spencer",
+  "source": "https://en.wikipedia.org/wiki/Microwave_oven",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -234,7 +234,7 @@
   "answer": "Pedals",
   "difficulty": 1,
   "why": "Riders pushed along the ground with their feet, like a toddler on a balance bike.",
-  "source": "https://en.wikipedia.org/wiki/Karl_Drais",
+  "source": "https://en.wikipedia.org/wiki/Push-bike",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -421,7 +421,7 @@
   "answer": "For riding horses",
   "difficulty": 2,
   "why": "They kept feet steady in the stirrups, so a soldier could stand up and shoot arrows.",
-  "source": "https://artsandculture.google.com/story/standing-tall-the-curious-history-of-men-in-heels-bata-shoe-museum/AgVRZR_j5AhtLA",
+  "source": "https://www.pbs.org/video/when-men-wore-high-heels-zgvmob",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -551,18 +551,19 @@
   "theme": "Everyday Inventions",
   "q": "What did Erno Rubik teach when he invented his cube?",
   "options": [
-   "Architecture",
-   "Chemistry",
-   "Mathematics",
-   "Physics"
+   "Architecture or design",
+   "Math or statistics",
+   "Physics or chemistry",
+   "Music or theater"
   ],
-  "answer": "Architecture",
+  "answer": "Architecture or design",
   "difficulty": 2,
   "why": "Once he had scrambled the colors, he needed about a month to solve his own puzzle.",
-  "source": "https://www.smithsonianmag.com/innovation/brief-history-rubiks-cube-180975911/",
+  "source": "https://en.wikipedia.org/wiki/Ern%C5%91_Rubik",
   "checked": "2026-12-22",
   "hard_to_guess": true,
-  "common_wrong": "Mathematics"
+  "common_wrong": "Math or statistics",
+  "source2": "https://www.smithsonianmag.com/innovation/brief-history-rubiks-cube-180975911/"
  },
  {
   "id": "inventions-34",
@@ -717,7 +718,7 @@
   "answer": "Rolled-up paper",
   "difficulty": 3,
   "why": "A French doctor improvised it so he would not have to press his ear to a woman's chest.",
-  "source": "https://lemelson.mit.edu/resources/rene-laennec",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5336737/",
   "checked": "2026-12-22",
   "hard_to_guess": true,
   "common_wrong": "Carved wood"
@@ -738,7 +739,8 @@
   "source": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-the-toothbrush-and-when-was-it-invented/",
   "checked": "2026-12-22",
   "hard_to_guess": true,
-  "common_wrong": "A pair of stockings"
+  "common_wrong": "A pair of stockings",
+  "source2": "https://aoghs.org/products/petroleum-product-nylon-fiber/"
  },
  {
   "id": "inventions-44",
@@ -787,10 +789,11 @@
   ],
   "answer": "He paid models to push them",
   "difficulty": 3,
-  "why": "Men thought the carts were unmanly, and women said they had pushed enough baby buggies.",
+  "why": "Men thought the carts were unmanly, and women said it felt like pushing another baby carriage.",
   "source": "https://www.npr.org/2025/03/29/nx-s1-5340722/the-history-of-the-shopping-cart",
   "checked": "2026-12-22",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://www.history.com/articles/shopping-cart-inventor-sylvan-goldman-supermarkets"
  },
  {
   "id": "inventions-47",
@@ -821,7 +824,7 @@
   ],
   "answer": "Rubber boots",
   "difficulty": 3,
-  "why": "The company president reportedly wanted an action word for how fast the fastener closed.",
+  "why": "Stories differ on who thought of it, but the company wanted a name full of action.",
   "source": "https://www.worldwidewords.org/tw-zip1.html",
   "checked": "2026-12-22",
   "hard_to_guess": false

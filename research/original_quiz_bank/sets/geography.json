@@ -64,7 +64,7 @@
   "answer": "Alaska",
   "difficulty": 1,
   "why": "Two islands there, one on each side of the border, sit less than three miles apart.",
-  "source": "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/",
+  "source": "https://earthobservatory.nasa.gov/images/91638/yesterday-and-tomorrow-islands",
   "checked": "2026-12-22",
   "hard_to_guess": false,
   "image_key": "flag:us"
@@ -237,7 +237,7 @@
   "answer": "Canada",
   "difficulty": 1,
   "why": "In 1969 engineers shut off the American side for months to study the bare rock.",
-  "source": "https://www.dvidshub.net/news/printable/326866",
+  "source": "https://www.dvidshub.net/news/326866/buffalo-district-recalls-dewatering-american-falls",
   "checked": "2026-12-22",
   "hard_to_guess": false,
   "image_key": "flag:us"
@@ -779,7 +779,7 @@
  {
   "id": "geography-45",
   "theme": "World Geography",
-  "q": "Which country gained a land border with Canada in 2022?",
+  "q": "Besides the US, which country has a land border with Canada?",
   "options": [
    "Denmark",
    "Norway",
@@ -788,12 +788,13 @@
   ],
   "answer": "Denmark",
   "difficulty": 3,
-  "why": "For decades the two sides took turns leaving flags and bottles of liquor on one tiny island.",
-  "source": "https://blogs.loc.gov/law/2022/06/the-hans-island-peace-agreement-between-canada-denmark-and-greenland/",
+  "why": "The line is only 1.3 kilometers long, and it exists because Greenland belongs to the Danish kingdom.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
   "checked": "2026-12-22",
   "hard_to_guess": true,
   "common_wrong": "Russia",
-  "image_key": "flag:ca"
+  "image_key": "flag:ca",
+  "source2": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/gl.json"
  },
  {
   "id": "geography-46",
@@ -859,8 +860,8 @@
   ],
   "answer": "Mali",
   "difficulty": 3,
-  "why": "Starting in 2012, librarians hid ancient manuscripts from extremists and smuggled them out by car and boat.",
-  "source": "https://www.nationalgeographic.com/history/article/badass-librarians-joshua-hammer-timbuktu-manuscript-al-qaeda",
+  "why": "Under the Songhai Empire it was a big trading city, known for its scholars and religious teaching.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ml.json",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },

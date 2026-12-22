@@ -1,4 +1,8 @@
-"""Build and check the original quiz bank: data/original_trivia.json (300 questions) and data/flag_hints.json.
+"""Build and check the original quiz bank: data/original_trivia.json and data/flag_hints.json.
+
+PUBLISH GATE: data/original_trivia.json holds only the sets that pass the full rule (blind solve + source check with
+opened pages). A set that fails stays in research/original_quiz_bank/sets and `merge` leaves it out, so nothing that
+reads the bank can publish it. To accept a set on search summaries alone, the owner's decision goes in WAIVED below.
 
 Work files, one per set so people can work in parallel (R = research/original_quiz_bank):
   R/sets/<set>.json    writer    list of items (schema below), sorted easy to hard: 18 x 1, 20 x 2, 12 x 3
@@ -10,6 +14,7 @@ Item: id "<set>-01".."<set>-50" | theme (exact name in THEMES) | q | options [4]
   difficulty 1-3 | why (ONE spoken sentence, 8-18 words, a surprising reason that adds something new) |
   source (URL of the exact page) | checked "YYYY-MM-DD" | hard_to_guess true/false |
   common_wrong (the option people wrongly pick; required if hard_to_guess) |
+  source2 (optional: second page, when one page backs the answer and another the why line) |
   image_key (optional: "flag:jp", "emoji:X", or a src/clip_source.py spec such as "nasa:<id>"; never hints the answer)
 Never add other keys. Option order in the set files does not matter: `merge` balances the answer positions.
 
@@ -20,9 +25,9 @@ Commands (python src/check_original_trivia.py ...):
   check-record <set> <file>    file: {id: {"verdict": "ok" | "disputed", "level": "opened" | "search_excerpt" | "none",
                                "url", "evidence": what the page says, "note"}}
   status                       what each set still needs
-  merge                        all six sets -> data/original_trivia.json
-  check                        the merged bank only: schema, sizes, balance, duplicates, overlap
-  final [--allow-excerpts]     check + solve and check logs + flag hints = the acceptance test
+  merge                        every set that passes the full rule -> data/original_trivia.json, lists the ones held back
+  check                        all six set files together + the shipped bank: schema, sizes, balance, duplicates, overlap
+  final [--allow-excerpts]     check + solve and check logs of all six sets + flag hints = the acceptance test
   flags                        check data/flag_hints.json; flags --todo prints a skeleton of the flags that need a line
   sample [seed]                30 random why lines for a person-style read
 A log entry stores a hash of the question, so any edit makes it stale and that question must be solved / checked again.
@@ -30,7 +35,7 @@ A log entry stores a hash of the question, so any edit makes it stale and that q
 """
 import datetime as dt, functools, hashlib, json, random, re, sys, unicodedata
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -44,7 +49,8 @@ SET_SIZE = sum(PLAN.values())
 MAX_Q_CHARS, MAX_Q_WORDS, MAX_OPT = 70, 12, 30  # same limits as questions.py: the long-form renderer needs them
 WHY_WORDS = (8, 18)
 REQUIRED = {"id", "theme", "q", "options", "answer", "difficulty", "why", "source", "checked", "hard_to_guess"}
-OPTIONAL = {"image_key", "common_wrong"}
+OPTIONAL = {"image_key", "common_wrong", "source2"}
+WAIVED = {}  # {"space": "who accepted search summaries instead of opened sources, and when"}: only on the owner's word
 PICTURES = {"flag", "emoji", "px", "pb", "nasa", "blender", "card", "map"}
 BAD = re.compile(r"\b(all of (these|the above)|none of (these|the above)|both|following|pictured|this (image|picture)|not|except)\b|_{3,}", re.I)
 STAT = re.compile(r"\b(approximately|roughly|estimated|on average|annually|per year|how long (was|is|did))\b", re.I)
@@ -91,8 +97,13 @@ def blind_hash(it):
 
 
 def full_hash(it):
-    return hashlib.sha1(json.dumps([it["q"], sorted(it["options"]), it["answer"], it["why"], it["source"]],
-                                   ensure_ascii=False).encode()).hexdigest()[:12]
+    parts = [it["q"], sorted(it["options"]), it["answer"], it["why"], it["source"]] + ([it["source2"]] if "source2" in it else [])
+    return hashlib.sha1(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def same_url(a, b):
+    f = lambda u: re.sub(r"^https?://(www\.)?", "", unquote(str(u))).rstrip("/")
+    return f(a) == f(b)
 
 
 def flag_names():
@@ -188,8 +199,9 @@ def item_errors(it, slug=None):
     if len(new) < 4: e.append("why only repeats the question and answer")
     if STALE.search(why) and not YEAR.search(why): w.append(f"why can go stale ({STALE.search(why)[0]!r})")
     if re.search("[\u2013\u2014]", " ".join([q, why] + opts)): e.append("no en or em dashes")
-    for x in (url_error(it["source"]), date_error(it["checked"])):
+    for x in (url_error(it["source"]), url_error(it["source2"]) if "source2" in it else None, date_error(it["checked"])):
         if x: e.append(x)
+    if "source2" in it and same_url(it["source"], it["source2"]): e.append("source2 is the same page as source")
     if type(it["hard_to_guess"]) is not bool: e.append("hard_to_guess must be true or false")
     elif it["hard_to_guess"] and "common_wrong" not in it: e.append("hard_to_guess needs common_wrong")
     if "common_wrong" in it and (it["common_wrong"] not in opts or it["common_wrong"] == a): e.append("common_wrong must be a wrong option")
@@ -204,7 +216,9 @@ def _rows(items, slug=None):
         ie, iw = item_errors(it, slug)
         tag = it.get("id", f"item {i + 1}") if isinstance(it, dict) else f"item {i + 1}"
         e += [f"{tag}: {m}" for m in ie]; w += [f"{tag}: {m}" for m in iw]
-        if isinstance(it, dict) and REQUIRED <= set(it) and isinstance(it["options"], list) and len(it["options"]) == 4: good.append(it)
+        if (isinstance(it, dict) and REQUIRED <= set(it) and isinstance(it["options"], list) and len(it["options"]) == 4
+                and all(isinstance(x, str) for x in [*it["options"], *(it[k] for k in ("id", "q", "answer", "why", "source"))])):
+            good.append(it)
     return e, w, good
 
 
@@ -278,15 +292,16 @@ def arrange(items):
     return out
 
 
-def bank_errors(items):
-    """(errors, warnings) for the merged bank."""
+def bank_errors(items, sets=None):
+    """(errors, warnings) for a merged list that should hold exactly these sets (default: all six)."""
     e, w = [], []
     if not isinstance(items, list): return ["the bank must be a list"], []
-    if len(items) != SET_SIZE * len(THEMES): e.append(f"{len(items)} questions in total, needs {SET_SIZE * len(THEMES)}")
-    for slug, theme in THEMES.items():
+    want = {s: THEMES[s] for s in (THEMES if sets is None else sets)}
+    if len(items) != SET_SIZE * len(want): e.append(f"{len(items)} questions in total, needs {SET_SIZE * len(want)}")
+    for slug, theme in want.items():
         se, sw = set_errors(slug, [it for it in items if isinstance(it, dict) and it.get("theme") == theme])
         e += [m if m.startswith(slug + "-") else f"{slug}: {m}" for m in se]; w += [m if m.startswith(slug + "-") else f"{slug}: {m}" for m in sw]
-    if any(not isinstance(it, dict) or it.get("theme") not in THEMES.values() for it in items): e.append("items with an unknown theme")
+    if any(not isinstance(it, dict) or it.get("theme") not in want.values() for it in items): e.append("items with an unknown or held-back theme")
     good = _rows(items)[2]
     e += [m for m in dup_errors(good) if m not in e]
     ov = worksheet_overlap(good)
@@ -327,6 +342,8 @@ def check_log_errors(items, log, allow_excerpts=False):
         r = (log or {}).get(it["id"])
         if not r: e.append(f"{it['id']}: not checked"); continue
         if r["hash"] != full_hash(it): e.append(f"{it['id']}: changed after the check, check again"); continue
+        if r["level"] != "none" and not any(same_url(r["url"], it[k]) for k in ("source", "source2") if k in it):
+            e.append(f"{it['id']}: the checker read {r['url']}, which is not the question's source or source2")
         if r["verdict"] != "ok": e.append(f"{it['id']}: open dispute: {r.get('note')}")
         if r["level"] in ok: n += it["difficulty"] != 3
         elif it["difficulty"] == 3: e.append(f"{it['id']}: hard question, source not opened (level {r['level']})")
@@ -356,6 +373,24 @@ def record(kind, slug, items, new, old=None, today=None):
         if prev: row["history"] = prev.get("history", []) + [{k: v for k, v in prev.items() if k != "history"}]
         log[i] = row
     return {k: log[k] for k in sorted(log)}, e
+
+
+def set_blockers(slug, items):
+    """Why this set may not be published yet ([] = ready). This is the gate used by `merge` and the tests."""
+    return (set_errors(slug, items)[0] + solve_errors(items, load(WORK / "solve" / f"{slug}.json"))
+            + check_log_errors(items, load(WORK / "check" / f"{slug}.json"), allow_excerpts=slug in WAIVED))
+
+
+def shipped_errors(bank):
+    """The shipped bank must be exactly the ready sets, unchanged."""
+    if not isinstance(bank, list): return ["the bank must be a list"]
+    sets = {s: load(WORK / "sets" / f"{s}.json", []) for s in THEMES}
+    ready = [s for s in THEMES if not set_blockers(s, sets[s])]
+    have = {it.get("id", "").split("-")[0] for it in bank if isinstance(it, dict)}
+    e = [f"{s}: in the bank but its set does not pass the full rule" for s in THEMES if s in have and s not in ready]
+    e += [f"{s}: passes the full rule but is not in the bank, run merge" for s in ready if s not in have]
+    if not e and bank != arrange([it for s in ready for it in sets[s]]): e.append("the bank differs from the set files, run merge")
+    return e + [m for m in bank_errors(bank, [s for s in THEMES if s in have])[0] if m not in e]
 
 
 # ---- flag hints ----
@@ -436,9 +471,14 @@ def main(argv):
         print(f"flag hints: {len(flag_errors(load(HINTS, {})))} errors")
         return 0
     if cmd == "merge":
-        items = arrange([it for s in THEMES for it in get_set(s)]); e, w = bank_errors(items)
-        if show("merge", e, w): return 1
-        save(BANK, items); print("wrote", BANK.relative_to(ROOT)); return 0
+        sets = {s: get_set(s) for s in THEMES}
+        if show("all six sets", *bank_errors(arrange([it for s in THEMES for it in sets[s]]))): return 1
+        held = {s: b for s in THEMES if (b := set_blockers(s, sets[s]))}
+        for s, b in held.items(): print(f"HELD BACK {s}: {len(b)} open, first: {b[0]}")
+        ready = [s for s in THEMES if s not in held]
+        items = arrange([it for s in ready for it in sets[s]])
+        if show("merge", *bank_errors(items, ready)): return 1
+        save(BANK, items); print(f"wrote {BANK.relative_to(ROOT)}: {len(items)} questions, sets: {' '.join(ready) or 'none'}"); return 0
     if cmd == "flags":
         if "--todo" in args:
             names, look = flag_names(), lookalikes(); have = load(HINTS, {}).get("flags", {})
@@ -451,14 +491,14 @@ def main(argv):
         return 0
     if cmd in ("check", "final"):
         if not BANK.exists(): print(f"missing {BANK}"); return 1
-        items = load(BANK); rc = show("bank", *bank_errors(items))
+        sets = {s: get_set(s) for s in THEMES}
+        rc = show("all six sets", *bank_errors(arrange([it for s in THEMES for it in sets[s]])))
+        rc |= show("shipped bank", shipped_errors(load(BANK)))
         if cmd == "check": return rc
         ex = "--allow-excerpts" in args
         for s in THEMES:
-            part = [it for it in items if it["id"].startswith(s + "-")]
-            if arrange(load(WORK / "sets" / f"{s}.json", [])) != part: rc |= show(s, ["the set file differs from the bank, run merge"])
-            rc |= show(f"{s} blind solve", solve_errors(part, load(WORK / "solve" / f"{s}.json")))
-            rc |= show(f"{s} source check", check_log_errors(part, load(WORK / "check" / f"{s}.json"), ex))
+            rc |= show(f"{s} blind solve", solve_errors(sets[s], load(WORK / "solve" / f"{s}.json")))
+            rc |= show(f"{s} source check", check_log_errors(sets[s], load(WORK / "check" / f"{s}.json"), ex))
         rc |= show("flag hints", flag_errors(load(HINTS, {})))
         if ex: print("NOTE: --allow-excerpts counts search summaries as sources. The plan asks for OPENED sources, so say so in the report.")
         return rc
