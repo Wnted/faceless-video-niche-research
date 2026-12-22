@@ -402,7 +402,7 @@ There is something companionable in all of this. We think of the Sun as a thing 
 
 It has been ringing like that ever since it settled down. It rang over the first seas. It rang while the ferns grew, and while they turned slowly into coal. Nobody strikes the bell. It is kept going by the rush of its own heat, coming up from below and turning over at the top.
 
-If you want a sound to fall asleep to, you could do worse than imagine it. It would be one very deep note, softer than anything. It would swell for a minute or so, and sink for a minute or so, and then it would swell again, all the way around that great bright ball, with nobody near enough to hear.
+If you want a sound to fall asleep to, you could do worse than imagine it. It would be one very deep note, softer than anything. It would swell for a couple of minutes, and sink for a couple of minutes, and then it would swell again, all the way around that great bright ball, with nobody near enough to hear.
 
 ## The Pale Crown
 visuals: Total solar eclipse 2017 corona NASA, Diamond ring eclipse photograph, Baily's beads 2024 eclipse, Jules Janssen portrait, Eugene Parker with Parker Solar Probe, Parker Solar Probe illustration, Coronal streamers Parker WISPR image, Mariner 2 spacecraft illustration, Helium spectrum tube
