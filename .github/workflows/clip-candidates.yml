@@ -1,0 +1,57 @@
+name: clip-candidates
+# Look at stock clips before using them (tools/clip_candidates.py). Never uploads a video, never changes the queue.
+#   mode sheets: numbered sheets of preview stills per script + candidates.json, on a DRAFT release clip-candidates-<run id>
+#   mode render: dry render of Shorts by id (optionally with a pins file from the repo) + contact sheet + pick log, same place
+# Get the files:  gh release download clip-candidates-<run id> -D <dir>     Delete the draft when done.
+on:
+  workflow_dispatch:
+    inputs:
+      ids: {description: 'Script ids, comma separated (153,257 / 013 / 002)', required: true, type: string}
+      kind: {description: 'Which scripts', default: shorts, type: choice, options: [shorts, explained, sleep]}
+      channel: {description: 'Channel folder for shorts', default: facts, type: string}
+      mode: {description: 'sheets = candidate clips, render = dry render', default: sheets, type: choice, options: [sheets, render]}
+      pins: {description: 'render: pins file in the repo (empty = the clips already in the scripts)', default: '', type: string}
+  push: {branches: [sprint/visual-source-layer], paths: [.github/clip-request.env]}   # TEMP
+permissions: {contents: write}
+concurrency: {group: clip-candidates}   # one at a time: they share the hourly Pexels allowance
+env:
+  IDS: ${{ inputs.ids }}
+  KIND: ${{ inputs.kind }}
+  CHANNEL: ${{ inputs.channel }}
+  MODE: ${{ inputs.mode }}
+  PINS: ${{ inputs.pins }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - {if: github.event_name == 'push', run: cat .github/clip-request.env >> $GITHUB_ENV}   # TEMP
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache/restore@v4   # earlier searches: a run that hit the hourly limit is finished by running it again
+        with: {path: .cache/clips, key: "clip-searches-${{ github.run_id }}", restore-keys: clip-searches-}
+      - name: Candidate sheets
+        if: env.MODE == 'sheets'
+        env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
+        run: python tools/clip_candidates.py sheets --kind "$KIND" --channel "$CHANNEL" --ids "$IDS" --out out
+      - uses: actions/cache/save@v4
+        if: always() && env.MODE == 'sheets'
+        with: {path: .cache/clips, key: "clip-searches-${{ github.run_id }}-${{ github.run_attempt }}"}
+      - if: env.MODE == 'render'
+        uses: actions/cache@v4
+        with: {path: models, key: kokoro-v1.0-int8}
+      - name: Dry render
+        if: env.MODE == 'render'
+        env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
+        run: |
+          mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
+          [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
+          python tools/clip_candidates.py render --channel "$CHANNEL" --ids "$IDS" --pins "$PINS" --out out
+      - name: Save to a draft release
+        if: always() && hashFiles('out/*') != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "clip-candidates-$GITHUB_RUN_ID" out/* --draft --target "$GITHUB_SHA" --title "Clip $MODE $KIND $IDS" --notes "$MODE $KIND $IDS ($CHANNEL). Draft for review, delete when done."

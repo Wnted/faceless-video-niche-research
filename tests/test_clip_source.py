@@ -27,7 +27,7 @@ class Web:
 
     def video(s, i):
         return {"id": i, "url": f"https://www.pexels.com/video/{s.tags.get(i, 'a nice clip').replace(' ', '-')}-{i}/", "duration": 9, "user": {"name": f"maker{i}"},
-                "video_files": [{"height": 1920, "width": 1080, "link": f"file:{i}"}]}
+                "video_files": [{"height": 1920, "width": 1080, "link": f"file:{i}"}, {"height": 1080, "width": 1920, "link": f"file:{i}"}]}
 
     def get(s, url, params=None, headers=None, timeout=None):
         s.calls.append(url if url.startswith("file:") else (url, (params or {}).get("query")))
@@ -268,3 +268,66 @@ def test_scene_still_uses_pin_then_search(world):
     assert CS.spec_of(scene.LAST_PICK[0]) == "px:2" and scene.LAST_PICK[1] == "searched"
     scene.still("dog", world.tmp, {("px", 2)}, random.Random(1), 2)
     assert scene.LAST_PICK == (None, "gradient")
+
+
+# ---------- tools/clip_candidates.py ----------
+
+sys.path.insert(0, str(CS.ROOT / "tools"))
+import argparse
+import clip_candidates as CC
+
+
+def cand(tmp, get, **kw):
+    t = [1e9]
+    def sleep(s): t[0] += s
+    return CC.Search(tmp / "cache.json", get=get, now=lambda: t[0], sleep=sleep, **kw), t
+
+
+def test_candidates_cache_and_limit(world, monkeypatch):
+    w = world(search=[1, 2]); S, t = cand(world.tmp, w.get, per_hour=2, max_wait=1)
+    assert [i["spec"] for i in S.top("px", "moon", False)] == ["px:1", "px:2"]
+    n = len(w.calls); S.top("px", "Moon ", False); assert len(w.calls) == n        # cached
+    S.top("px", "sun", False)
+    with pytest.raises(CC.Limit): S.top("px", "mars", False)                        # allowance used, may not wait an hour
+    S2 = CC.Search(world.tmp / "cache.json", per_hour=2, max_wait=1, get=w.get, now=lambda: t[0], sleep=lambda s: None)
+    n = len(w.calls); S2.top("px", "sun", False); assert len(w.calls) == n          # a later run resumes from the cache
+    S3, t3 = cand(world.tmp, w.get, per_hour=2, max_wait=70); S3.top("px", "mars", False)  # allowed to wait: it does
+    assert t3[0] > 1e9 + 3500
+    assert S.top("pb", "moon", False) == []                                          # no Pixabay key
+
+
+def test_candidates_429_waits(world):
+    w = world(search=[1]); left = [2]
+    def get(url, **k):
+        if left[0]: left[0] -= 1; return Resp(code=429)
+        return w.get(url, **k)
+    S, t = cand(world.tmp, get); assert len(S.top("px", "a", True)) == 1 and t[0] == 1e9 + 1200
+
+
+def test_candidate_rows_all_kinds():
+    p = sorted((CS.ROOT / "scripts/facts/queue").glob("*.json"))[0]
+    t, r = CC.rows_of("shorts", p); assert t and r[0]["where"] == "HOOK" and len(r) >= 4 and all(x["queries"] for x in r)
+    p = sorted((CS.ROOT / "scripts/longform_explained/queue").glob("*.json"))[0]
+    t, r = CC.rows_of("explained", p); assert len(r) > 15 and r[0]["where"] == "ch1 line 1"
+    p = sorted((CS.ROOT / "scripts/sleep").glob("*.md"))[0]
+    t, r = CC.rows_of("sleep", p); assert len(r) > 15 and r[0]["where"].startswith("ch1 ") and len(r[0]["queries"]) == 1
+    assert CC.cuts("four little words here") == 1 and CC.cuts("word " * 20) == 3
+
+
+def test_sheets_files(world, monkeypatch):
+    w = world(search=[1, 2, 3], tags={3: "ai generated moon"}); S, _ = cand(world.tmp, w.get)
+    p = world.tmp / "7.json"; p.write_text(json.dumps(script(visual2="wolf")))
+    monkeypatch.setattr(CC, "find", lambda *a: p)
+    a = argparse.Namespace(kind="shorts", channel="facts", ids=["7"], out=str(world.tmp / "o"))
+    done, missing = CC.sheets(a, S, lambda url: Image.new("RGB", (400, 225), (5, 5, 5)))
+    j = json.loads((world.tmp / "o" / "candidates.json").read_text())["scripts"]["7"]
+    items = [i for r in j["rows"] for s in r["strips"] for i in s["items"]]
+    assert not missing and [i["n"] for i in items] == list(range(1, len(items) + 1)) and {i["spec"] for i in items} == {"px:1", "px:2"}
+    assert items[0]["luma"] < CS.DARK and Image.open(world.tmp / "o" / j["sheets"][0]).width == 1600
+
+
+def test_with_pins():
+    s = CC.with_pins(script(), {"hook": ["px:3"], "lines": [["px:1", "pb:2"], []]})
+    assert s["hook_clips"] == ["px:3"] and s["lines"][0]["clips"] == ["px:1", "pb:2"] and "clips" not in s["lines"][1]
+    for bad in ({"lines": [["moon"]]}, {"lines": [[], [], []]}):
+        with pytest.raises(SystemExit): CC.with_pins(script(), bad)
