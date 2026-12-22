@@ -19,12 +19,12 @@ E = lambda s: html.escape(str(s or ""), quote=True)
 
 T = {
     "en": dict(latest="Latest videos", sub="Subscribe on YouTube", tiktok="Follow on TikTok", shop="Shop",
-               soon="Coming soon", get="Get it", picks="Recommended", disclosure="As an Amazon Associate I earn from qualifying purchases.",
+               get="Get it", picks="Recommended", disclosure="As an Amazon Associate I earn from qualifying purchases.",
                picks_note="Amazon links are affiliate links. Buying through them costs you nothing extra and keeps the videos coming.",
                none="The first videos are on the way. Subscribe so you don't miss them.", privacy="Privacy policy",
                all="All channels", more="More videos", today="today", ago="{n}d ago", views="{v} views", play="Play"),
     "es": dict(latest="Últimos vídeos", sub="Suscríbete en YouTube", tiktok="Síguenos en TikTok", shop="Tienda",
-               soon="Muy pronto", get="Consíguelo", picks="Recomendados",
+               get="Consíguelo", picks="Recomendados",
                disclosure="Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos. (As an Amazon Associate I earn from qualifying purchases.)",
                picks_note="Los enlaces de Amazon son de afiliado. No te cuestan nada extra y ayudan al canal.",
                none="Los primeros vídeos están en camino. Suscríbete para no perderte nada.", privacy="Privacidad",
@@ -48,8 +48,8 @@ def resolve_id(handle):
     return m.group(1) if m else ""
 
 
-def read_feed(cid):
-    t = fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}")
+def read_feed(cid, query="channel_id"):
+    t = fetch(f"https://www.youtube.com/feeds/videos.xml?{query}={cid}")
     if t is None:
         return None
     out = []
@@ -60,6 +60,13 @@ def read_feed(cid):
         out.append({"id": vid, "title": e.findtext("a:title", "", NS), "published": e.findtext("a:published", "", NS),
                     "short": "/shorts/" in link, "views": int(st.get("views", 0)) if st is not None else 0})
     return out
+
+
+def long_first(videos):
+    """The newest long-form video first (it earns the most), everything else in feed order (newest first)."""
+    longs = [v for v in videos if not v["short"]]
+    top = max(longs, key=lambda v: v["published"], default=None)
+    return ([top] if top else []) + [v for v in videos if v is not top]
 
 
 def amazon(cfg, p):
@@ -107,7 +114,7 @@ display:grid;place-items:center;backdrop-filter:blur(4px)}.v .pl:after{content:"
 background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:background .15s,transform .15s}
 a.card:hover{background:rgba(255,255,255,.11);transform:translateY(-1px)}.card b{display:block}.card small{display:block;opacity:.75;font-size:.85rem}
 .card .go{margin-left:auto;flex:none;font-size:.8rem;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--a);color:#111;white-space:nowrap}
-.card.off{opacity:.6}.card.off .go{background:rgba(255,255,255,.15);color:inherit}.card img{width:52px;height:52px;border-radius:50%;flex:none}
+.card img{width:52px;height:52px;border-radius:50%;flex:none}
 .note{font-size:.8rem;opacity:.7;margin-top:10px}.empty{padding:22px;border-radius:14px;text-align:center;background:rgba(255,255,255,.05);opacity:.85}
 footer{max-width:720px;margin:0 auto;padding:24px 16px 40px;font-size:.8rem;opacity:.7;text-align:center}footer nav{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-bottom:10px}
 .prose h2{margin-top:26px}.prose p,.prose li{opacity:.9;margin:8px 0}.prose ul{padding-left:20px}
@@ -148,7 +155,7 @@ def channel_page(cfg, ch, videos):
     if ch.get("tiktok"):
         btns.append(f'<a class="btn" href="{E(ch["tiktok"])}" rel="noopener">{TT}{E(t["tiktok"])}</a>')
     vids = []
-    for v in videos[:n]:
+    for v in long_first(videos)[:n]:
         meta = " · ".join(x for x in (t["views"].format(v=short_num(v["views"])) if v["views"] else "", age(v["published"], t)) if x)
         vids.append(f'<div class="v{"" if v["short"] else " w"}"><a href="https://www.youtube.com/{"shorts/" + v["id"] if v["short"] else "watch?v=" + v["id"]}" '
                     f'data-v="{E(v["id"])}" data-t="{E(v["title"])}" aria-label="{E(t["play"])}: {E(v["title"])}">'
@@ -157,13 +164,8 @@ def channel_page(cfg, ch, videos):
     vid_html = f'<div class="grid">{"".join(vids)}</div>' if vids else f'<p class="empty">{E(t["none"])}</p>'
     if vids and yt:
         vid_html += f'<div class="btns"><a class="btn" href="{E(yt)}/shorts" rel="noopener">{E(t["more"])}</a></div>'
-    prods = []
-    for p in ch.get("products", []):
-        if p.get("url"):
-            prods.append(f'<a class="card" href="{E(p["url"])}" rel="noopener"><span><b>{E(p["title"])}</b><small>{E(p["desc"])}</small></span>'
-                         f'<span class="go">{E(p.get("price") or t["get"])}</span></a>')
-        else:
-            prods.append(f'<div class="card off"><span><b>{E(p["title"])}</b><small>{E(p["desc"])}</small></span><span class="go">{E(t["soon"])}</span></div>')
+    prods = [f'<a class="card" href="{E(p["url"])}" rel="noopener"><span><b>{E(p["title"])}</b><small>{E(p["desc"])}</small></span>'
+             f'<span class="go">{E(p.get("price") or t["get"])}</span></a>' for p in ch.get("products", []) if p.get("url")]
     picks = "".join(f'<a class="card" href="{E(amazon(cfg, p))}" rel="sponsored noopener"><span><b>{E(p["title"])}</b><small>{E(p["desc"])}</small></span>'
                     f'<span class="go">Amazon</span></a>' for p in ch.get("picks", []))
     body = (f'<main><header class="hero"><img class="av" src="{up}img/{E(ch["avatar"])}" alt="" width="96" height="96">'
@@ -183,10 +185,10 @@ def hub_page(cfg, feeds):
                     f'<span><b>{E(c["name"])}</b><small>{E(c["tagline"])}</small></span><span class="go">{"Watch" if feeds.get(c["slug"]) else "New"}</span></a>' for c in cfg["channels"])
     tt = f'<div class="btns"><a class="btn" href="{E(cfg["tiktok"])}" rel="noopener">{TT}{E(t["tiktok"])}</a></div>' if cfg.get("tiktok") else ""
     body = (f'<main><header class="hero"><img class="av" src="img/quiz.webp" alt="" width="96" height="96"><h1>{E(cfg["site_name"])}</h1>'
-            f'<p class="tag">Trivia, facts and Stoic wisdom in under a minute. Pick a channel.</p>{tt}</header>'
+            f'<p class="tag">Trivia and true stories, short and long. Pick a channel.</p>{tt}</header>'
             f'<section><h2>Channels</h2><div class="cards">{cards}</div></section></main>'
             f'<footer><nav><a href="privacy/">{E(t["privacy"])}</a></nav><p>{E(t["disclosure"])}</p><p>© {datetime.now().year} {E(cfg["site_name"])}</p></footer>')
-    return page(cfg, lang="en", title=cfg["site_name"], desc="Daily trivia, facts and Stoic Shorts. Latest videos, picks and downloads.",
+    return page(cfg, lang="en", title=cfg["site_name"], desc="Daily trivia and facts. Latest videos and recommendations.",
                 accent="#FFC83D", bg="#16112a", body=body, path="", image="img/quiz.webp")
 
 
@@ -198,10 +200,8 @@ def privacy_page(cfg):
 <h2>Hosting</h2><p>The site is hosted on GitHub Pages. GitHub may log technical data such as your IP address for security, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
 <h2>YouTube videos</h2><p>Video thumbnails load from YouTube's image servers (i.ytimg.com). A video player only loads when you press play, and it uses YouTube's privacy-enhanced mode (youtube-nocookie.com). Once it plays, <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> applies.</p>
 <h2>Amazon affiliate links</h2><p>{E(T["en"]["disclosure"])} When you click an Amazon link, Amazon may set cookies to know the visit came from us. That costs you nothing. See the <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ">Amazon Privacy Notice</a>.</p>
-<h2>Digital products</h2><p>Downloads are sold through third-party stores such as Gumroad or Payhip. They handle payment and delivery under their own privacy policies. We never see your card details.</p>
 <h2>Children</h2><p>The site does not knowingly collect any data from anyone, including children under 13.</p>
-<h2>Contact</h2><p>Message any of our channels on YouTube or TikTok.</p>
-<h2>Español</h2><p>Este sitio no usa cookies propias, analíticas ni formularios y no recoge ningún dato personal. Los vídeos usan el modo de privacidad mejorada de YouTube y solo se cargan al pulsar reproducir. Los enlaces de Amazon son de afiliado.</p></main>
+<h2>Contact</h2><p>Message any of our channels on YouTube or TikTok.</p></main>
 <footer><nav><a href="../">All channels</a></nav></footer>"""
     return page(cfg, lang="en", title=f'Privacy policy | {cfg["site_name"]}', desc="Privacy policy: no cookies, no tracking, no email collection.",
                 accent="#FFC83D", bg="#16112a", body=body, path="privacy/")
@@ -228,6 +228,9 @@ def main():
         if not ch["channel_id"] and ch.get("handle") and not a.offline:
             ch["channel_id"] = resolve_id(ch["handle"])
         got = read_feed(ch["channel_id"]) if ch["channel_id"] and not a.offline else None
+        if got and all(v["short"] for v in got):   # the feed holds 15 videos: a week of Shorts pushes the long-forms out
+            longs = read_feed("UULF" + ch["channel_id"][2:], "playlist_id") or []   # YouTube's own list of long-forms
+            got = got + [dict(v, short=False) for v in longs[:1]]
         feeds[ch["slug"]] = got if got is not None else old.get(ch["slug"], [])
         print(f'{ch["slug"]}: id={ch["channel_id"] or "-"} videos={len(feeds[ch["slug"]])}{" (cached)" if got is None and ch["channel_id"] else ""}')
         (out / ch["slug"]).mkdir()

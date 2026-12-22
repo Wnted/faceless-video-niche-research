@@ -24,8 +24,7 @@ TITLE = "Why Does That Happen?"
 SUB = "{n} True Stories About Your Brain, Your Body and the Things You Use Every Day"
 AUTHOR = fb.AUTHOR
 D = OUT / "fact-book-2"
-BLURB = ("Can you remember something that never happened? Why does the tab stay on a soda can? What would you pass "
-         "if you fell through the Earth?\n{n} true stories, from the failed wallpaper that became Bubble Wrap to the "
+BLURB = ("Can you remember something that never happened? How long would it take to fall through the Earth?\n{n} true stories, from the failed wallpaper that became Bubble Wrap to the "
          "experiments that shaped psychology, including the ones that did not hold up.\n"
          "With {d} diagrams, an index, and the sources listed after every story.")
 PRICE = 9.99   # the lowest list price that still earns the 60% royalty; a 100-page book does not carry more
@@ -350,7 +349,7 @@ def interior(parts):
             pdf.heading(s["title"], 21, 0.35, 0, 0.12, 1.2, head)
             start = pdf.page_no(); toc.append((s["title"], start, False))
             waiting, fresh, blocks, pdf.after = [], True, s["blocks"], ""
-            tail = 0.18 + sum(len(pdf.breaks(t, TW - 0.22, 9)[3]) for t, _ in s["refs"]) * 0.155 - REF_FOOT
+            tail = 0.2 + max(2, sum(len(pdf.breaks(t, TW - 0.22, 9)[3]) for t, _ in s["refs"])) * 0.155 - REF_FOOT
             for bi, (kind, t) in enumerate(blocks):
                 if kind == "p":
                     pdf.para(t, head, indent=0 if fresh else 0.2, tail=min(tail, 2.5) if bi == len(blocks) - 1 else 0); fresh = False
@@ -477,12 +476,16 @@ def art_tunnel(im, box):
         d.ellipse([cx - r * k, cy - r * k, cx + r * k, cy + r * k], fill=col)
     tw = int(w * 0.085)
     d.rectangle([cx - tw, cy - r - 8, cx + tw, y1 + 400], fill=(17, 24, 48))
-    # the falling figure
-    s, fx, fy = w * 0.062, cx, cy - r * 0.66
-    white, lw = (255, 255, 255), int(w * 0.017)
-    d.ellipse([fx - s * 0.42, fy + s * 0.9, fx + s * 0.42, fy + s * 1.74], fill=white)
-    for pts in ([(fx, fy + s), (fx, fy - s * 0.3)], [(fx, fy + s * 0.7), (fx - s * 0.95, fy + s * 0.1)], [(fx, fy + s * 0.7), (fx + s * 0.95, fy + s * 0.1)],
-                [(fx, fy - s * 0.3), (fx - s * 0.6, fy - s * 1.5)], [(fx, fy - s * 0.3), (fx + s * 0.6, fy - s * 1.5)]):
+    # the falling figure: arms and legs dragged upward by the fall
+    s, fx, fy, tilt = w * 0.049, cx, cy - r * 0.6, 0.28
+    white, lw = (255, 255, 255), int(w * 0.018)
+    import math
+    at = lambda x, y: (fx + s * (x * math.cos(tilt) - y * math.sin(tilt)), fy + s * (x * math.sin(tilt) + y * math.cos(tilt)))
+    hx, hy = at(0, -1.55)
+    d.ellipse([hx - s * 0.46, hy - s * 0.46, hx + s * 0.46, hy + s * 0.46], fill=white)
+    for limb in ([(0, -0.9), (0, 0.55)], [(0, -0.7), (-0.75, -0.95), (-0.95, -1.8)], [(0, -0.7), (0.75, -0.95), (0.95, -1.8)],
+                 [(0, 0.55), (-0.75, 0.85), (-1.15, 0.2)], [(0, 0.55), (0.6, 1.15), (1.15, 0.75)]):
+        pts = [at(*q) for q in limb]
         d.line(pts, fill=white, width=lw)
         for px, py in pts:
             d.ellipse([px - lw / 2, py - lw / 2, px + lw / 2, py + lw / 2], fill=white)
@@ -544,7 +547,7 @@ def cover(name, n, pages):
     big = sans("Black", 278) if name == "cover" else serif(350)
     lead = 285 if name == "cover" else 318
     y = int((0.62 if name == "cover" else 0.36) * dpi)
-    art_top = y + lead * 3 + (30 if name == "cover" else 330)
+    art_top = y + lead * 3 + (30 if name == "cover" else 400)
     front = Image.new("RGB", (6 * dpi + int(bleed * dpi), H), bg)
     art(front, (0, art_top, 6 * dpi, H - int(bleed * dpi)))
     if name == "cover-b":
@@ -558,12 +561,12 @@ def cover(name, n, pages):
         d.rectangle([fx, H - int((bleed + 0.62) * dpi), W, H], fill=bg)
         d.text((cx, H - int((bleed + 0.34) * dpi)), AUTHOR, font=sans("Bold", 64), fill=(255, 255, 255), anchor="mm")
     else:
-        d.text((cx, y + 110), f"{n} true stories about your brain,", font=serif(98), fill=accent, anchor="mm")
-        d.text((cx, y + 212), "your body and the things you use every day", font=serif(80), fill=accent, anchor="mm")
+        d.text((cx, y + 175), f"{n} true stories about your brain,", font=serif(98), fill=accent, anchor="mm")
+        d.text((cx, y + 278), "your body and the things you use every day", font=serif(80), fill=accent, anchor="mm")
         d.text((fx + int(5.55 * dpi), H - int((bleed + 0.5) * dpi)), AUTHOR, font=serif(84), fill=ink, anchor="rm")
     # back cover
     bx, y = int((bleed + 0.7) * dpi), int(1.5 * dpi)
-    d.text((bx, y), "Some questions stay with you.", font=serif(104), fill=ink, anchor="ls"); y += 130
+    d.text((bx, y), "Why does the tab stay on the can?", font=serif(100), fill=ink, anchor="ls"); y += 130
     fb_ = serif(66, "Regular")
     for para in BLURB.format(n=n, d=len(FIGS)).split("\n"):
         line = ""
@@ -607,7 +610,8 @@ def main():
             "words": sum(words(s) for p in parts for s in p["stories"]), "diagrams": len(FIGS), "references": len(refs),
             "references_opened": sum(st == "o" for _, st in refs), "index_terms": terms,
             "parts": {p["title"]: len(p["stories"]) for p in parts}, "pages": pages, "trim": "6x9", "paper": "white",
-            "spine_in": round(pages * fb.SPINE_IN_PER_PAGE, 4), "cover_px": [w, h], "price_usd": PRICE}
+            "spine_in": round(pages * fb.SPINE_IN_PER_PAGE, 4), "cover_px": [w, h], "price_usd": PRICE,
+            "blurb": BLURB.format(n=n, d=len(FIGS))}
     (D / "info.json").write_text(json.dumps(info, indent=1, ensure_ascii=False), encoding="utf-8")
     print(info)
 

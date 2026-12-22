@@ -294,7 +294,7 @@ def fresnel(d):
             right += [(x1 + 0.07 + _lens_curve(R, h, y) - base, cy + sgn * y) for y in seg]
     d.poly((x1, cy - h), *right, (x1, cy + h), fill=LIGHT)
     d.text(x1 + 0.12, 0.08, "Fresnel lens", 9.5, "c")
-    for lx, out, front in ((x0, x0 + 1.55, 1), (x1, x1 + 1.6, 1)):
+    for lx, out, front in ((x0, x0 + 1.2, 1), (x1, x1 + 1.6, 1)):
         src = (lx - 0.6, cy)
         d.circle(*src, 0.05, fill=0, w=0)
         for y in (-0.58, -0.3, 0, 0.3, 0.58):
@@ -520,9 +520,9 @@ def peakend(d):
 
 
 FIGS = {
-    "zipper": (2.65, "Inside the slider. The same Y-shaped channel closes the teeth on the way up and parts them on the way down.", zipper),
+    "zipper": (2.65, "Inside the slider. One Y-shaped channel closes the teeth going up and parts them going down.", zipper),
     "postit": (1.52, "Why tape grips and a sticky note lets go, seen from the side and much enlarged.", postit),
-    "qr": (2.1, "How a scanner finds a QR code. (The pattern is only an example and does not lead anywhere.)", qr),
+    "qr": (2.1, "How a scanner finds a QR code. (The pattern is made up and leads nowhere.)", qr),
     "microwave": (2.05, "Waves trapped between the walls make hot spots half a wavelength apart.", microwave),
     "barcode": (2.0, "An American product code, with the last digit worked out from the other eleven.", barcode),
     "sodatab": (1.62, "The tab is a lever. Lifting the long end drives the short end down on the flap.", sodatab),
@@ -536,7 +536,7 @@ FIGS = {
     "sunset": (2.05, "At sunset the light has crossed far more air. (The thickness of the air is exaggerated.)", sunset),
     "moontides": (1.52, "The Moon stretches the oceans into two bulges.", moontides),
     "memoryloop": (2.12, "The idea in short: a memory that has been used has to be stored again.", memoryloop),
-    "sleep": (1.8, "The two systems over one day and night. Sleep comes most easily when both are high. (A sketch, not data.)", sleep),
+    "sleep": (1.8, "The two systems over one day and night. Sleep comes easily when both are high. (A sketch.)", sleep),
     "fear": (1.48, "LeDoux’s two roads. How much the low road matters in people is disputed.", fear),
     "thirst": (1.95, "Two answers to the same signal. Both lead back to normal.", thirst),
     "peakend": (1.95, "The long trial holds more pain and has a milder ending.", peakend),

@@ -55,14 +55,19 @@ def cover(title, sub, out, bg, accent, blurb, pages):
     cx = front_x + 3 * dpi
 
     def centered(text, y, font, fill, width_in=5.0):
-        lines, cur = [], ""
-        for w in text.split():
-            t = (cur + " " + w).strip()
-            if d.textlength(t, font=font) > width_in * dpi and cur:
-                lines.append(cur); cur = w
-            else:
-                cur = t
-        for ln in lines + [cur]:
+        def wrap(width):
+            lines, cur = [], ""
+            for w in text.split():
+                t = (cur + " " + w).strip()
+                if d.textlength(t, font=font) > width * dpi and cur:
+                    lines.append(cur); cur = w
+                else:
+                    cur = t
+            return lines + [cur]
+        n = len(wrap(width_in))
+        while len(wrap(width_in - 0.1)) == n and width_in > 1:   # lines of similar length, no lonely last word
+            width_in -= 0.1
+        for ln in wrap(width_in):
             d.text((cx, y), ln, font=font, fill=fill, anchor="ma"); y += int(font.size * 1.2)
         return y
 
