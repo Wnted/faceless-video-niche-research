@@ -661,6 +661,9 @@ def main():
     except Exception as e: print("upload problems skipped:", type(e).__name__, str(e)[:120])
     head = ["**YPP:** " + " · ".join(h for h in heads if not h.startswith("OFF TRACK"))] if heads else ["**YPP:** pace: waiting for data"]
     head += [f"**{h}**" for h in heads if h.startswith("OFF TRACK")] + [f"**{x}**" for x in low]
+    try:  # research must be read, not only collected (2026-12-20 to 22: three green runs, nothing written up)
+        import winners_digest; head = winners_digest.freshness(now.date()) + head
+    except Exception as e: head.insert(0, f"**WARNING, research freshness check failed: {type(e).__name__}**")
     out += [f"- {h}" for h in head] + [""]
     orphan = ["## YPP pace", ""] + orphan if orphan else []
     stats_any = any(not k.startswith("_") for k in snap)
