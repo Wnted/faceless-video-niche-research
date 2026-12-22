@@ -6,9 +6,9 @@
   },
   "facts": {
     "patterns": {
-      "why_question": "Title = one curiosity question about ONE everyday thing (Why/How/What). Hook = the surprising answer as a concrete claim, first 1.5 s. Lines explain how/why, last line loops back to the object.",
-      "what_if": "Title = 'What If You ...' physical scenario about an everyday thing or the body. Hook = the most extreme consequence as a concrete claim. One number per line as a label pill (depth, time, record). 30-60 s, 3-7 lines, 60-150 words. Real science only; end on the everyday object/body part again. 2026-12-19: deer 6.9M (92 s), lizard 5.2M (71 s), dig-hole 1.3M on 2k subs (30 s, depth label '22 MI' + arrow), cookie-magnets 0.94M on 776 subs (33 s, persistent top title box).",
-      "hidden_story": "Title = what an everyday object secretly is or was made for. Hook = the reveal.",
+      "why_question": "Title = one curiosity question about ONE thing (Why/How/What) in space, the body or on the map. Hook = the surprising answer as a concrete claim, first 1.5 s. Lines explain how/why, last line loops back to the object.",
+      "what_if": "Title = 'What If You ...' physical scenario about the body, Earth or space. Hook = the most extreme consequence as a concrete claim. One number per line as a label pill (depth, time, record). 30-60 s, 3-7 lines, 60-150 words. Real science only; end on the body part or place again. 2026-12-19: deer 6.9M (92 s), lizard 5.2M (71 s), dig-hole 1.3M on 2k subs (30 s, depth label '22 MI' + arrow), cookie-magnets 0.94M on 776 subs (33 s, persistent top title box).",
+      "hidden_story": "Title = what a place, planet, body part or thing secretly is or was made for. Hook = the reveal.",
       "fix_chain": "Title = 'Why/How {workers/object} {odd thing}?'. Hook = an instruction or condition that shows the problem ('Bend an empty pipe and it caves in'). Each line = one fix and the new problem it causes (so... but... so...). Last line = the finished object (loop). 45-90 s."
     },
     "hooks": [
@@ -19,11 +19,10 @@
       "Condition-first: 'If you {build/teach X}, {first failure}.'"
     ],
     "topics": [
-      "everyday objects",
-      "tools and trades tricks",
-      "food",
-      "the human body",
-      "household tech"
+      "space, Earth and extreme nature (about half)",
+      "the human body and what-if scenarios (about a third)",
+      "maps and places, once map scripts can be rendered",
+      "one fix-chain story behind a building or invention now and then (at most 15%)"
     ],
     "length_s": [
       25,
@@ -36,7 +35,7 @@
       "How Does {object} {do impressive thing}?",
       "Do {things} Really {claim}?",
       "How Do {workers} {do hard thing} Without {failure}?",
-      "What If You {did X}? (body/everyday, one number per line)"
+      "What If You {did X}? (body or space, one number per line)"
     ],
     "ending": "Last line returns to the object in the hook so the loop restarts naturally.",
     "avoid": [

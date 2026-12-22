@@ -91,7 +91,7 @@ Everything converges on that day. Channel goal: be YPP-eligible by then (from 20
 
 ## MAXED-OUT RULE (Jacob 2026-12-18, overrides everything below)
 Live channels today: Big Brain Quiz (quiz) and Facts (facts). Every other channel is code only.
-- No new channel (no new language, niche or account) until a live channel is MAXED OUT: it posts at its daily upload cap for 14+ days in a row AND its 14-day views stopped growing (last 14 d <= previous 14 d x 1.1), or it is monetized and stable.
+- No new channel (no new language, niche or account) until a live channel is MAXED OUT: it posts at its daily upload cap for 14+ days in a row AND its 14-day views stopped growing (last 14 d <= previous 14 d x 1.1), or it is monetized and stable, and one English channel approved for monetization and stable for 60 days.
 - Until then, new-channel work is PARKED: keep what is merged, start nothing new for it (no new language queues, workflows or channel launches). All effort goes to making the live channels earn more: winning formats from docs/winners.md (aspect table), long-form on quiz + facts, retention, titles, thumbnails, posting times.
 - When a live channel maxes out: the next channel is the one with the highest expected money (RPM x market size, see channel-kits/ and docs/winners.md). Only then ask Jacob for its creation step (one step, exact buttons).
 - Dashboard: https://wnted.github.io/faceless-video-niche-research/stats/ (src/dashboard.py).
