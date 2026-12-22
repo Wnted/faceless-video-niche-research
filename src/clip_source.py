@@ -51,7 +51,7 @@ PEAK = 100.0         # ... the brightest 3% below this = dark. The 9 unreadable 
                      # which reads fine, has a mean of only 13-17 but a peak of 139-183
 SAME = 7.0           # mean difference (0-255) of two 24x24 grey pictures. Closest pair of DIFFERENT clips: 11.3
 MAX_REPICK = 2       # extra searches per cut
-REPICK_BUDGET = 6    # extra searches per build(): keeps the render time down
+REPICK_BUDGET = 2    # extra searches per build(): each costs ~2 s, a Short may take at most 25% longer than before
 
 NOTES = {}     # spec -> {"creator", "url", "title", "source"}
 PATHS = {}     # str(path) -> spec
