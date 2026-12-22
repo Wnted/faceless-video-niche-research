@@ -173,9 +173,10 @@ class Clips:
     def credit(self):
         ids = [x["id"] for x in self.log if x["id"]]
         stock = [n for k, n in (("px:", "Pexels"), ("pb:", "Pixabay")) if any(i.startswith(k) for i in ids)]
-        by = list(dict.fromkeys(self.clips[i].get("by", "") for i in ids if i.startswith("nasa:")))
+        by = sorted({self.clips[i].get("by", "") for i in ids if i.startswith("nasa:")} - {""})
         return "\n".join(([f"Stock video: {' and '.join(stock)}."] if stock else []) +
-                         (["Space images: " + "; ".join(b for b in by if b) + ". Their use here does not imply endorsement."] if by else []))
+                         (["Space images from NASA's image library. Some are artist's concepts, not photographs. No endorsement implied. "
+                           "Credits: " + "; ".join(by) + "."] if by else []))
 
 
 def stamp_of(sec):
@@ -186,12 +187,14 @@ def stamp_of(sec):
 
 def describe(ep, chapters, credit=""):
     """Description of a written episode: opening, chapters, sources, how it was made, footage credit."""
-    src = "\n".join(f"- {s}" for s in ep["sources"])
-    return "\n\n".join(x for x in (
+    src, tags = "\n".join(f"- {s}" for s in ep["sources"]), "#sleep #documentary"
+    text = "\n\n".join(x for x in (
         ep["intro"], "Chapters:\n" + "\n".join(f"{stamp_of(s)} {h}" for s, h in chapters),
-        "Main sources:\n" + src if src else "",
-        "The narration is an AI voice. The script was researched and fact-checked before recording. Spotted a mistake? Tell us in the comments.",
-        credit, "#sleep #documentary") if x)[:4900]
+        "Sources and further reading:\n" + src if src else "",
+        "The narration is an AI voice. The script was researched and checked before recording. Spotted a mistake? Tell us in the comments.") if x)
+    room = 4900 - len((text + tags).encode()) - 4  # YouTube allows 5,000 bytes: shorten the credits, never the chapters or sources
+    if len(credit.encode()) > room: credit = credit.encode()[:max(room - 20, 0)].decode("utf-8", "ignore").rsplit(";", 1)[0] + " and others."
+    return "\n\n".join(x for x in (text, credit, tags) if x)
 
 
 def pool():

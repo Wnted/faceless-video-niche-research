@@ -98,8 +98,11 @@ def test_description(box):
     ep = L.load_episode(write(box, "010-d", "intro: Hello there. Bye.\nsources:\n- NASA: https://nasa.gov/x"))
     d = L.describe(ep, [(0.0, "Intro"), (20.4, "One"), (3700, "Two")], "Stock video: Pixabay.")
     assert "0:00 Intro\n0:20 One\n1:01:40 Two" in d and "- NASA: https://nasa.gov/x" in d
-    assert "AI voice" in d and "researched and fact-checked" in d and "#asmr" not in d and "Stock video: Pixabay." in d
-    assert "Main sources" not in L.describe(dict(ep, sources=[]), [(0, "Intro")])
+    assert "AI voice" in d and "researched and checked" in d and "#asmr" not in d and "Stock video: Pixabay." in d
+    assert "Sources and" not in L.describe(dict(ep, sources=[]), [(0, "Intro")])
+
+    long = L.describe(ep, [(0, "Intro")], "Credits: " + "; ".join(f"Somebody number {i}" for i in range(400)))
+    assert len(long.encode()) <= 4900 and long.endswith("and others.\n\n#sleep #documentary") and "- NASA:" in long
 
 
 def clips(box, monkeypatch, data, dead=()):
