@@ -8,10 +8,10 @@
    "topic": "animals"
   },
   "views": 5,
-  "reward": 1.777,
+  "reward": 1.454,
   "dud": true,
-  "avg_s": 29.0,
-  "avg_pct": 44.8
+  "avg_s": 18.0,
+  "avg_pct": 29.1
  },
  {
   "id": "lSIYnTpoFvk",
@@ -21,10 +21,10 @@
    "style": "0",
    "topic": "space"
   },
-  "views": 1982,
-  "reward": 10.417,
+  "views": 1989,
+  "reward": 10.18,
   "avg_s": 18.0,
-  "avg_pct": 80.8
+  "avg_pct": 80.3
  },
  {
   "id": "RR4PVyz_5YA",
@@ -51,10 +51,10 @@
    0
   ],
   "age_24h": 43.0,
-  "reward": 0.725,
+  "reward": 0.964,
   "dud": true,
-  "avg_s": 0.0,
-  "avg_pct": 0.0
+  "avg_s": 5.0,
+  "avg_pct": 17.8
  },
  {
   "id": "uH-rK_eFiC4",
@@ -84,9 +84,9 @@
    0
   ],
   "age_24h": 38.4,
-  "reward": 6.31,
-  "avg_s": 12.0,
-  "avg_pct": 46.4
+  "reward": 6.207,
+  "avg_s": 13.0,
+  "avg_pct": 46.7
  },
  {
   "id": "turWI9JCyeM",
@@ -116,7 +116,7 @@
    0
   ],
   "age_24h": 36.3,
-  "reward": 6.52,
+  "reward": 6.393,
   "avg_s": 15.0,
   "avg_pct": 63.9
  },
@@ -141,16 +141,16 @@
   },
   "script": "182",
   "title": "How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts",
-  "views": 1108,
+  "views": 1109,
   "views_24h": 860,
   "eng_24h": [
    6,
    0
   ],
   "age_24h": 26.7,
-  "reward": 6.503,
-  "avg_s": 12.0,
-  "avg_pct": 41.8
+  "reward": 7.022,
+  "avg_s": 14.0,
+  "avg_pct": 51.1
  },
  {
   "id": "dekamDzoWmk",
@@ -174,14 +174,16 @@
   },
   "script": "183",
   "title": "What Is the Tiny Pocket on Your Jeans For? #everydayobjectsfacts #shorts",
-  "views": 394,
+  "views": 459,
   "views_24h": 394,
   "eng_24h": [
    7,
    0
   ],
   "age_24h": 37.8,
-  "reward": 6.014
+  "reward": 5.745,
+  "avg_s": 14.0,
+  "avg_pct": 43.1
  },
  {
   "id": "B0ApEDx5-Ts",
@@ -205,14 +207,16 @@
   },
   "script": "184",
   "title": "Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts",
-  "views": 224,
+  "views": 243,
   "views_24h": 224,
   "eng_24h": [
    8,
    0
   ],
   "age_24h": 35.3,
-  "reward": 5.488
+  "reward": 5.488,
+  "avg_s": 12.0,
+  "avg_pct": 47.5
  },
  {
   "id": "JJqHo7KHKxQ",
@@ -236,14 +240,16 @@
   },
   "script": "185",
   "title": "Why Does Honey Never Go Bad? #everydayobjectsfacts #shorts",
-  "views": 477,
+  "views": 574,
   "views_24h": 477,
   "eng_24h": [
    10,
    0
   ],
   "age_24h": 27.3,
-  "reward": 6.212
+  "reward": 7.256,
+  "avg_s": 15.0,
+  "avg_pct": 64.0
  },
  {
   "id": "ZUzYZ5g9kM0",
@@ -265,6 +271,84 @@
    "first_clip": "earth from space"
   },
   "script": "146",
-  "title": "You're Moving Faster Than a Bullet Right Now #spacefacts #shorts"
+  "title": "You're Moving Faster Than a Bullet Right Now #spacefacts #shorts",
+  "views": 997,
+  "views_24h": 997,
+  "eng_24h": [
+   22,
+   1
+  ],
+  "age_24h": 36.9,
+  "reward": 6.956
+ },
+ {
+  "id": "OXtD_lvlfoE",
+  "published": "2026-12-21T22:55:46.209639+00:00",
+  "arms": {
+   "voice": "am_michael",
+   "style": "1",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "persistent",
+   "labels": "off",
+   "cap_size": "small",
+   "visual_3d": "off",
+   "slot": "18-23"
+  },
+  "fp": {
+   "title_pattern": "why this christmas|L2",
+   "hook_layout": "2|persistent",
+   "caption_look": "small",
+   "voice": "am_michael",
+   "theme_format": "1",
+   "first_clip": "full moon rising"
+  },
+  "script": "149",
+  "title": "Why This Christmas Eve Moon Looks Bigger #spacefacts #shorts"
+ },
+ {
+  "id": "69IToXxRiC0",
+  "published": "2026-12-22T01:24:05.344523+00:00",
+  "arms": {
+   "voice": "am_michael",
+   "style": "1",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "persistent",
+   "cap_size": "small",
+   "visual_3d": "off",
+   "slot": "00-05"
+  },
+  "fp": {
+   "title_pattern": "the sunlight on|L2",
+   "hook_layout": "0|persistent",
+   "caption_look": "small",
+   "voice": "am_michael",
+   "theme_format": "1",
+   "first_clip": "sun rays"
+  },
+  "script": "150",
+  "title": "The Sunlight on Your Face Is 8 Minutes Old #spacefacts #shorts"
+ },
+ {
+  "id": "WpOcK3sbS44",
+  "published": "2026-12-22T07:32:28.967044+00:00",
+  "arms": {
+   "voice": "am_michael",
+   "style": "1",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "persistent",
+   "cap_size": "big",
+   "visual_3d": "on",
+   "slot": "06-11"
+  },
+  "fp": {
+   "title_pattern": "on this planet|L1",
+   "hook_layout": "2|persistent",
+   "caption_look": "0",
+   "voice": "am_michael",
+   "theme_format": "1",
+   "first_clip": "blue planet space"
+  },
+  "script": "152",
+  "title": "On This Planet It Rains Glass Sideways #spacefacts #shorts"
  }
 ]

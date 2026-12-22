@@ -7,3 +7,5 @@ _site/
 watch/
 !assets/audio/*.wav
 .cache/
+tools/tiktok_pc/data/
+tools/tiktok_pc/.venv/

@@ -17,20 +17,20 @@
  },
  "layout": {
   "quiz": {
-   "trailer": null,
-   "section": "insert_not_visible",
-   "desc_changed": true,
-   "ok": false,
-   "error": "branding: read-back differs; section: read-back missing",
-   "at": "2026-12-21T08:10:03.268917+00:00"
+   "trailer": "alTppdOlvhk",
+   "section": "exists",
+   "desc_changed": false,
+   "ok": true,
+   "error": null,
+   "at": "2026-12-21T13:21:07.923042+00:00"
   },
   "facts": {
-   "trailer": null,
-   "section": "inserted",
-   "desc_changed": true,
-   "ok": false,
-   "error": "branding: read-back differs",
-   "at": "2026-12-21T08:18:17.880962+00:00"
+   "trailer": "_s57BpzHYS0",
+   "section": "exists",
+   "desc_changed": false,
+   "ok": true,
+   "error": null,
+   "at": "2026-12-21T13:21:30.400026+00:00"
   }
  }
 }
