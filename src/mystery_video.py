@@ -46,7 +46,7 @@ RULES = {  # spoken before the clues: everything on the board that the clues rel
     "moth": "Three people, three rooms, three things. The tweezers and the flashlight are metal.",
     "bulb": "Three people, three rooms, three things. The pliers and the bucket are metal."}
 THINK_SAY = ["Twenty seconds. Pause if you want longer.", "Your turn. Two hints are coming.", "The clock is running. Trust the corridor.",
-             "Think about the neighbours.", "Over to you.", "Find the mistaken witness first."]
+             "Think about the neighbors.", "Over to you.", "Find the mistaken witness first."]
 SOLVE_SAY = ["Here is how it falls into place.", "Time. Let us walk the corridor.", "Right, pencils down.", "Let us see how you did.", "Time is up.", "And here is the way through."]
 INTRO = ["Welcome to the Museum of True Oddities.", "The staff are invented. The exhibits are inspired by real things.",
          "Six small mysteries, from easy to hard. Can you name the culprit before I do?"]
@@ -548,8 +548,8 @@ def audio(say, total, wav, tmp, seed):
 
 def render(cases, kind, path, tts, seed=0):
     t0 = time.time(); k = Look(kind); segs, marks, say, total = plan(cases, k, tts); prepare(segs); tmp = Path(tempfile.mkdtemp())
-    audio(say, total, tmp / "mix.wav", tmp, seed); P = Painter(k, len(cases))
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{k.W}x{k.H}", "-r", str(FPS), "-i", "-", "-i", str(tmp / "mix.wav"),
+    audio(say, total, tmp / "final.wav", tmp, seed); P = Painter(k, len(cases))
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{k.W}x{k.H}", "-r", str(FPS), "-i", "-", "-i", str(tmp / "final.wav"),
                           "-c:v", "libx264", "-preset", "veryfast", "-tune", "animation", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(path)], stdin=subprocess.PIPE)
     si, prev, last = 0, None, None
     for fi in range(int(round(total * FPS))):
@@ -589,9 +589,10 @@ def meta(cases, kind, mp4, total, marks, jpg=None):
 
 
 def sheet(mp4, out, every, cols=6, w=480):
-    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-vf", f"fps=1/{every},scale={w}:-1,tile={cols}x99", "-frames:v", "1", "-q:v", "4", str(out)])
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)], capture_output=True, text=True).stdout)
+    rows = max(1, math.ceil(math.ceil(dur / every) / cols))
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-vf", f"fps=1/{every},scale={w}:-2,tile={cols}x{rows}", "-frames:v", "1", "-q:v", "4", str(out)])
     if r.returncode: raise RuntimeError("contact sheet failed")
-    im = Image.open(out).convert("RGB"); a = np.asarray(im).max(axis=(1, 2)); im.crop((0, 0, im.width, int(np.flatnonzero(a > 16)[-1]) + 1)).save(out, quality=85)
 
 
 def stills(cases, kind, d):

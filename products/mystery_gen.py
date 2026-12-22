@@ -266,7 +266,7 @@ def printed(case):
          ("ROOMS, in corridor order from left to right: " if case.get("corridor") else "ROOMS: ") + "; ".join(x["name"] + tag(x) for x in case["rooms"]),
          "THINGS: " + "; ".join(x["name"] + tag(x) for x in case["objects"]),
          "RULES: Each person was in a different room with a different thing. One person is the culprit."
-         + (" Every statement below is true except one: exactly one of the speakers is mistaken. Being mistaken does not make someone the culprit." if case.get("statements") else ""), "", "CLUES"]
+         + (" Clues that quote a person are true except one: exactly one of the speakers is mistaken. All other clues are true. Being mistaken does not make someone the culprit." if case.get("statements") else ""), "", "CLUES"]
     L += [f"{i}. {c['text']}" for i, c in enumerate(case["clues"], 1)]
     return "\n".join(L + ["", "QUESTION: " + case["question"]])
 

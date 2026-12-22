@@ -108,3 +108,17 @@ def test_frames_have_the_right_size_and_shorts_keep_the_bottom_clear():
 def test_workflow_is_manual_and_dry_by_default():
     y = (ROOT / ".github/workflows/mystery.yml").read_text()
     assert not re.search(r"^\s+schedule:", y, re.M) and "upload: {description" in y and "default: 'false'" in y
+
+
+def test_a_whole_short_renders_with_sound(tmp_path, monkeypatch):
+    """End to end with a stand-in voice (beeps) at 2 fps: the real audio master, frames, meta and contact sheet."""
+    import shutil, subprocess
+    import numpy as np
+    if not shutil.which("ffmpeg"): pytest.skip("no ffmpeg")
+    monkeypatch.setattr(V, "FPS", 2); c = next(c for c in CASES if c["id"] == "owney"); mp4 = tmp_path / "s.mp4"
+    beep = lambda text, voice: (0.2 * np.sin(np.arange(int(V.SR * 0.2 * len(text.split()))) * 0.06)).astype(np.float32)
+    total, marks = V.render([c], "short", mp4, beep)
+    streams = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", str(mp4)], capture_output=True, text=True).stdout.split()
+    assert sorted(streams) == ["audio", "video"] and total > 20
+    V.sheet(mp4, tmp_path / "s.jpg", 10); assert (tmp_path / "s.jpg").stat().st_size > 5000
+    m = V.meta([c], "short", mp4, total, marks); assert c["source"]["url"] in m["description"] and len(m["title"]) <= 100

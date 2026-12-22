@@ -245,7 +245,7 @@
     ]
    },
    "reveal": "It was Tess, in the Map Room, with the ladder. She thought the best dog in the building deserved a promotion.",
-   "fact": "The real Owney was a stray who settled into the post office in Albany, New York, in 1888. Railway mail clerks made him their unofficial mascot and fastened tags to his collar to mark his trips. In 1895 he travelled around the world.",
+   "fact": "The real Owney was a stray who settled into the post office in Albany, New York, in 1888. Railway mail clerks made him their unofficial mascot and fastened tags to his collar to mark his trips. In 1895 he traveled around the world.",
    "short_fact": "The real Owney rode America's mail trains, and clerks hung tags on his collar. In 1895 he went around the world.",
    "source": {
     "title": "Smithsonian National Postal Museum: Owney, Mascot of the Railway Mail Service",
@@ -742,7 +742,7 @@
      "flask"
     ]
    },
-   "reveal": "Nora emptied it into the steel flask and hid in the Glasshouse. Her defence was that the rule says pot, not flask.",
+   "reveal": "Nora emptied it into the steel flask and hid in the Glasshouse. Her defense was that the rule says pot, not flask.",
    "fact": "In 1991 computer scientists in Cambridge, England, pointed a camera at the lab's coffee pot so they could see from their desks if it was empty. It became famous as the first webcam. The camera was switched off on 22 August 2001.",
    "short_fact": "The first webcam watched a coffee pot in Cambridge, England, so scientists could see if it was empty.",
    "source": {
@@ -759,7 +759,7 @@
    "exhibit": "Wombat cubes",
    "statements": false,
    "corridor": true,
-   "story": "Six plaster cubes sit in the wombat case, painted brown and labelled very politely. On Saturday morning there were five. The sixth came back an hour later in the post tray, scrubbed clean, with dots drawn on every side. Somebody had been playing dice with it. Tess the intern laughed so hard that she had to sit down. Hugo the night guard did not see what was funny, and Omar the cook wanted to know how clean was clean. While the cube was missing, the three of them were spread along the back corridor, one to a room. Its three rooms run in a straight line, and every person had one thing with them.",
+   "story": "Six plaster cubes sit in the wombat case, painted brown and labeled very politely. On Saturday morning there were five. The sixth came back an hour later in the post tray, scrubbed clean, with dots drawn on every side. Somebody had been playing dice with it. Tess the intern laughed so hard that she had to sit down. Hugo the night guard did not see what was funny, and Omar the cook wanted to know how clean was clean. While the cube was missing, the three of them were spread along the back corridor, one to a room. Its three rooms run in a straight line, and every person had one thing with them.",
    "short_story": "Six plaster wombat cubes sit in our case. One vanished, then came back with dots drawn on it. Someone had been playing dice.",
    "question": "Who borrowed the cube, in which room were they, and what were they holding?",
    "suspects": [
@@ -1393,7 +1393,7 @@
     }
    ],
    "hints": [
-    "The jar needs a neighbour on both sides, so it was not at either end.",
+    "The jar needs a neighbor on both sides, so it was not at either end.",
     "Once the whistle is in the last room, the jar, the umbrella and the feather share the first three rooms. The jar takes the middle one."
    ],
    "steps": [
@@ -1419,7 +1419,7 @@
        "jar"
       ]
      ],
-     "text": "Clue 4 wants a neighbour on each side of the jar. With the last room taken, the jar can only be in the Pond Room, between the other two."
+     "text": "Clue 4 wants a neighbor on each side of the jar. With the last room taken, the jar can only be in the Pond Room, between the other two."
     },
     {
      "uses": [
@@ -1876,7 +1876,7 @@
     ]
    },
    "reveal": "Omar wrote it, in the Bindery, with the pencil. To a cook, every mystery is about soup.",
-   "fact": "The Voynich manuscript at Yale is written in a script nobody has convincingly read. Yale's catalogue says that, despite several claims, the text for the most part remains an unsolved puzzle. Carbon dating puts its pages in the early fourteen hundreds.",
+   "fact": "The Voynich manuscript at Yale is written in a script nobody has convincingly read. Yale's catalog says that, despite several claims, the text for the most part remains an unsolved puzzle. Carbon dating puts its pages in the early fourteen hundreds.",
    "source": {
     "title": "Yale University, Beinecke Library: Cipher manuscript (MS 408)",
     "url": "https://collections.library.yale.edu/catalog/2002046",
@@ -2096,7 +2096,7 @@
        "funnel"
       ]
      ],
-     "text": "Clue 2 describes three neighbours: cloth, funnel, cloth. Cloth in the Clock Room means the funnel was in the Laboratory and the other cloth was on the Porch. The hammer goes in the Tar Room."
+     "text": "Clue 2 describes three neighbors: cloth, funnel, cloth. Cloth in the Clock Room means the funnel was in the Laboratory and the other cloth was on the Porch. The hammer goes in the Tar Room."
     },
     {
      "uses": [
@@ -2543,7 +2543,7 @@
    "exhibit": "The island that was not there",
    "statements": false,
    "corridor": true,
-   "story": "The wall map in the sea gallery is two metres wide and, until Thursday, it was accurate. On Friday a school class found an island in the middle of the ocean that no atlas has ever shown. It was cut from green felt, it was shaped like a potato, and it was called Lunch. The glue was still wet. Nora the archivist, Victor the tour guide, Tess the intern and Hugo the night guard had been working along the harbour corridor that evening. The corridor has four rooms in a row and there was one person in each. Every one of the four had borrowed something from the map drawer, and only one of those things makes an island stick.",
+   "story": "The wall map in the sea gallery is two meters wide and, until Thursday, it was accurate. On Friday a school class found an island in the middle of the ocean that no atlas has ever shown. It was cut from green felt, it was shaped like a potato, and it was called Lunch. The glue was still wet. Nora the archivist, Victor the tour guide, Tess the intern and Hugo the night guard had been working along the harbor corridor that evening. The corridor has four rooms in a row and there was one person in each. Every one of the four had borrowed something from the map drawer, and only one of those things makes an island stick.",
    "short_story": "Our sea map was accurate until Thursday. On Friday it had a new island, cut from green felt, shaped like a potato and named Lunch. The glue was still wet.",
    "question": "Who glued the island to the map? Place everybody first.",
    "suspects": [
@@ -2698,7 +2698,7 @@
    ],
    "hints": [
     "If one item is in the last room, the other three fill the first three rooms in a known order.",
-    "Nora has two neighbours, so she is not at an end. And if Tess is to her right, which room must Tess be in?"
+    "Nora has two neighbors, so she is not at an end. And if Tess is to her right, which room must Tess be in?"
    ],
    "steps": [
     {
@@ -2829,7 +2829,7 @@
     ]
    },
    "reveal": "It was Nora, in the Sail Loft, with the pot of glue. She wanted to see how long a wrong map lasts. The answer was one school class.",
-   "fact": "Sandy Island appeared on sea maps, and even on Google Earth, between Australia and New Caledonia. In 2012 an Australian research ship sailed to the spot and found open ocean. The ship's own charts showed water about 1,400 metres deep.",
+   "fact": "Sandy Island appeared on sea maps, and even on Google Earth, between Australia and New Caledonia. In 2012 an Australian research ship sailed to the spot and found open ocean. The ship's own charts showed water about 1,400 meters deep.",
    "source": {
     "title": "CSIRO: How can you un-discover something?",
     "url": "https://blog.csiro.au/?p=4680",
@@ -3658,7 +3658,7 @@
     }
    ],
    "hints": [
-    "The trowel has a neighbour on each side, so the wax must be at one end. Which end is allowed?",
+    "The trowel has a neighbor on each side, so the wax must be at one end. Which end is allowed?",
     "Greta is next to Omar, and Omar is to the right of Hugo. So who can be in the first two rooms?"
    ],
    "steps": [
@@ -4156,7 +4156,7 @@
    "exhibit": "The molasses flood",
    "statements": true,
    "corridor": true,
-   "story": "Somebody knocked over a jug of molasses in the harbour wing, and somebody walked through it. The footprints go once around the ship model, stop at the biscuit tin and then fade away. Whoever made them was wearing rubber boots. Molasses is slow, heavy and very hard to get out of a carpet, so Greta the gardener has asked for names. Hers is on the list too, next to Omar the cook, Nora the archivist and Tess the intern. When the jug fell, the four of them were in the four rooms along the harbour corridor, one in each, with one item each. Here is what they remember. Three of them remember it correctly.",
+   "story": "Somebody knocked over a jug of molasses in the harbor wing, and somebody walked through it. The footprints go once around the ship model, stop at the biscuit tin and then fade away. Whoever made them was wearing rubber boots. Molasses is slow, heavy and very hard to get out of a carpet, so Greta the gardener has asked for names. Hers is on the list too, next to Omar the cook, Nora the archivist and Tess the intern. When the jug fell, the four of them were in the four rooms along the harbor corridor, one in each, with one item each. Here is what they remember. Three of them remember it correctly.",
    "short_story": "Somebody knocked over a jug of molasses, and somebody walked through it in rubber boots. The footprints go around the ship model and stop at the biscuit tin.",
    "question": "Who left the sticky footprints? One witness is mistaken, and all four people need a room and an item.",
    "suspects": [
