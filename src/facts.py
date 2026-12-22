@@ -111,7 +111,7 @@ def _download(url, tmp, used):
 def _pexels(query, dur, tmp, used, rng, landscape, key):
     r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": key}, timeout=20,
                      params={"query": query, "orientation": "landscape" if landscape else "portrait", "size": "medium", "per_page": 30}).json()
-    vids = [v for v in r.get("videos", []) if ("px", v["id"]) not in used and v["duration"] >= min(dur, 4) and not CS.ai_tagged(CS.slug_title(v.get("url")))]
+    vids = [v for v in r.get("videos", []) if ("px", v["id"]) not in used and v["duration"] >= min(dur, 4) and not CS.unfit(CS.slug_title(v.get("url")))]
     v = CS.choose(vids, lambda v: f"px:{v['id']}", rng)  # skips banned ids and the channel's last 60 videos
     if not v: return None
     used.add(("px", v["id"])); CS.note_px(v)
@@ -126,7 +126,7 @@ def _pixabay(query, dur, tmp, used, rng, landscape, key):
     r = requests.get("https://pixabay.com/api/videos/", timeout=20,
                      params={"key": key, "q": query[:100], "per_page": 30, "safesearch": "true"}).json()
     hits = [h for h in r.get("hits", []) if ("pb", h["id"]) not in used and h.get("duration", 0) >= min(dur, 4)
-            and not CS.ai_tagged(h.get("tags"), h.get("isAiGenerated")) and f"pb:{h['id']}" not in CS.bans()]
+            and not CS.unfit(h.get("tags"), h.get("isAiGenerated")) and f"pb:{h['id']}" not in CS.bans()]
     if not hits: return None
     seen = CS.recent(); hits = [h for h in hits if f"pb:{h['id']}" not in seen] or hits
     def portrait(h): v = h["videos"].get("large") or h["videos"]["medium"]; return v.get("height", 0) > v.get("width", 1)
@@ -421,9 +421,9 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
                     if clip: break
                 if clip:
                     how = "searched"  # near-black or same as the clip before: search again, at most twice, never blocks
-                    clip, lk, warn = CS.vet(clip, prev, lambda: pexels_clip(query, pd, tmp, used, rng, land), budget)
+                    clip, lk, warn = CS.vet(clip, prev, lambda: pexels_clip(query, pd, tmp, used, rng, land), budget, land)
             if clip:
-                if how != "searched": lk = CS.look(clip); warn = CS.fault(lk, prev)  # a pinned clip is only reported
+                if how != "searched": lk = CS.look(clip, land); warn = CS.fault(lk, prev)  # a pinned clip is only reported
                 prev = lk or prev
                 inputs += ["-stream_loop", "-1", "-t", f"{pd:.3f}", "-i", str(clip)]
                 if first_clip is None: first_clip = clip

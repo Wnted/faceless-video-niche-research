@@ -45,8 +45,9 @@ BANS = ROOT / "data" / "clip_bans.json"
 MODULES = {"nasa": "nasa_media", "blender": "blender_library", "card": "fact_cards", "map": "map_scenes"}
 RECENT = 60          # a searched clip is not repeated within this many videos of a channel
 FULL, KEEP = 12, 90  # videos logged in full / in all
-DARK = 26.0          # mean brightness (0-255) of a clip before grading; below this it is near-black on a phone
-SAME = 7.0           # mean difference (0-255) of two 24x24 grey frames; below this two clips look the same
+# Both limits were checked by eye on 184 real candidate stills for 5 space scripts (2026-12-22), over the part a Short shows:
+DARK = 14.5          # mean brightness (0-255). Unreadable clips: 0.2-14.3. Dark but readable ones (Saturn on black): 13.1 and up
+SAME = 7.0           # mean difference (0-255) of two 24x24 grey pictures. Closest pair of DIFFERENT clips: 11.3
 MAX_REPICK = 2       # extra searches per cut
 REPICK_BUDGET = 6    # extra searches per build(): keeps the render time down
 
@@ -189,6 +190,14 @@ AI = re.compile(r"\bai[\s_-]*(generated|generative|created|made|art|artwork|imag
                 r"|\bmidjourney\b|\bstable diffusion\b", re.I)
 
 
+KEYED = re.compile(r"\b(green|blue)[\s_-]?screen\b|\bchroma[\s_-]?key", re.I)
+
+
+def unfit(text, ai_flag=None):
+    """A search may not use it: tagged as AI-generated, or shot on a green/blue key background."""
+    return ai_tagged(text, ai_flag) or bool(KEYED.search(str(text or "")))
+
+
 def ai_tagged(text, flag=None):
     return flag is True or bool(AI.search(str(text or "").replace("-", " ")))
 
@@ -214,10 +223,11 @@ def choose(items, spec_fn, rng, top=6):
 
 # ---------- picture checks (warnings only) ----------
 
-def look(path):
-    """(mean brightness 0-255, 24x24 grey picture) over the first ~3 s, or None if it cannot be read."""
+def look(path, landscape=False):
+    """(mean brightness 0-255, 24x24 grey picture) of the part that will be on screen, over the first ~3 s. None if unreadable."""
+    crop = "crop='min(iw,ih*16/9)':'min(ih,iw*9/16)'" if landscape else "crop='min(iw,ih*9/16)':'min(ih,iw*16/9)'"
     try:
-        r = subprocess.run(["ffmpeg", "-v", "error", "-t", "3", "-i", str(path), "-an", "-vf", "fps=1,scale=24:24:flags=area,format=gray",
+        r = subprocess.run(["ffmpeg", "-v", "error", "-t", "3", "-i", str(path), "-an", "-vf", f"fps=1,{crop},scale=24:24:flags=area,format=gray",
                             "-frames:v", "3", "-f", "rawvideo", "-"], capture_output=True, timeout=30)
         a = np.frombuffer(r.stdout, np.uint8); n = len(a) // 576
         if not n: return None
@@ -235,15 +245,15 @@ def fault(lk, prev):
     return None
 
 
-def vet(clip, prev, search, budget):
+def vet(clip, prev, search, budget, landscape=False):
     """Re-pick a searched clip that is near-black or looks like the previous one. budget = [searches left in this build].
     Keeps the best try, so a cut is never lost. Returns (clip, look, warning or None)."""
-    lk = look(clip); bad = fault(lk, prev); best = (clip, lk, bad)
+    lk = look(clip, landscape); bad = fault(lk, prev); best = (clip, lk, bad)
     for _ in range(MAX_REPICK):
         if not bad or budget[0] <= 0: break
         budget[0] -= 1; c2 = search()
         if not c2: break
-        l2 = look(c2); bad = fault(l2, prev)
+        l2 = look(c2, landscape); bad = fault(l2, prev)
         print(f"clip re-picked ({best[2]}): {spec_of(best[0])} -> {spec_of(c2)}{' still ' + bad if bad else ''}")
         rank = lambda x: (x[2] is None, x[1][0] if x[1] else 0)
         best = max(best, (c2, l2, bad), key=rank)

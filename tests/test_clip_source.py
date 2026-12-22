@@ -186,7 +186,7 @@ def test_only_dark_clips_still_renders_with_warning(world):
 
 def test_fault_thresholds():
     flat = lambda v: (float(v), np.full((24, 24), v, np.float32))
-    assert CS.fault(flat(10), None) == "dark" and CS.fault(flat(90), None) is None
+    assert CS.fault(flat(10), None) == "dark" and CS.fault(flat(17), None) is None and CS.fault(flat(90), None) is None
     assert CS.fault(flat(90), flat(92)) == "same" and CS.fault(flat(90), flat(140)) is None and CS.fault(None, flat(1)) is None
 
 
@@ -232,6 +232,7 @@ def test_ai_tagged_skipped(world):
     world(search=[1, 2], tags={1: "ai generated planet"})
     assert {CS.spec_of(find(random.Random(i))) for i in range(8)} == {"px:2"}
     assert CS.ai_tagged("moon, ai generated, space") and CS.ai_tagged("made with AI") and CS.ai_tagged("x", True)
+    assert CS.unfit("Venus, planet, green-screen, chroma-key") and CS.unfit("oil rig blue screen") and not CS.unfit("green forest, screen door")
     assert not CS.ai_tagged("thailand, rain, artificial intelligence, robot, maid art")
 
 

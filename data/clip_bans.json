@@ -1,4 +1,15 @@
 {
  "_about": "Stock clips a search must never pick: \"px:<id>\" or \"pb:<id>\" -> why. Pinned clips are not checked against this list. Read by src/clip_source.py bans().",
- "bans": {}
+ "bans": {
+  "pb:182631": "oil rig cartoon on a plain blue key background",
+  "pb:16591": "has the word 'Venus' burned in",
+  "pb:147238": "tagged mars, shows an Earth-like blue planet",
+  "pb:147237": "tagged mars, shows an Earth-like blue planet",
+  "pb:206143": "black disc on black: nothing to see on a phone",
+  "pb:223487": "black disc on black: nothing to see on a phone",
+  "pb:223486": "black disc on black: nothing to see on a phone",
+  "pb:236652": "near-black Earth at night: nothing to see on a phone",
+  "pb:139919": "black frame with a few snowflakes",
+  "pb:220115": "black frame with a few snowflakes"
+ }
 }

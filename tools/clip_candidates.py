@@ -14,6 +14,7 @@ Pexels allows 200 searches an hour, shared with the live renders, so this stops 
 minutes, then saves what it has. Searches are cached in --cache: run it again and only the missing ones are asked.
 """
 import argparse, io, json, os, sys, time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFont
@@ -66,6 +67,9 @@ def rows_of(kind, path):
 
 # ---------- searching ----------
 
+def has_key(prov): return bool(os.environ.get({"px": "PEXELS_API_KEY", "pb": "PIXABAY_API_KEY"}[prov]))
+
+
 class Limit(Exception):
     """The hourly Pexels allowance is used up and waiting longer is not allowed."""
 
@@ -108,29 +112,29 @@ class Search:
         return [pb_item(h) for h in r.json().get("hits", [])]
 
     def top(self, prov, query, landscape):
-        """Top results as small dicts, without clips a search may not use (banned, tagged AI). [] when the provider has no key."""
+        """Top results as small dicts, without clips a search may not use (banned, tagged AI, green screen). [] when the provider has no key."""
         import clip_source as CS
-        if not os.environ.get({"px": "PEXELS_API_KEY", "pb": "PIXABAY_API_KEY"}[prov]): return []
-        k = f"{prov}|{'land' if landscape else 'port'}|{query.strip().lower()}"
+        if not has_key(prov): return []
+        k = f"v2|{prov}|{'land' if landscape else 'port'}|{query.strip().lower()}"
         if k not in self.q:
             self.q[k] = {"at": self.now(), "items": self._ask(prov, query, landscape)}; self.asked += 1
             if self.asked % 10 == 0: self.save()
         ban = CS.bans()
-        return [i for i in self.q[k]["items"] if i["spec"] not in ban and not i["ai"] and i["duration"] >= 3][:TOP]
+        return [i for i in self.q[k]["items"] if i["spec"] not in ban and not i["unfit"] and i["duration"] >= 3][:TOP]
 
 
 def px_item(v):
     import clip_source as CS
     t = CS.slug_title(v.get("url"))
     return {"spec": f"px:{v['id']}", "title": t, "url": v.get("url", ""), "creator": (v.get("user") or {}).get("name", ""), "duration": v.get("duration", 0),
-            "w": v.get("width", 0), "h": v.get("height", 0), "thumb": v.get("image", ""), "ai": CS.ai_tagged(t)}
+            "w": v.get("width", 0), "h": v.get("height", 0), "thumb": v.get("image", ""), "unfit": CS.unfit(t)}
 
 
 def pb_item(h):
     import clip_source as CS
     v = h["videos"].get("medium") or next(iter(h["videos"].values()))
     return {"spec": f"pb:{h['id']}", "title": h.get("tags", ""), "url": h.get("pageURL", ""), "creator": h.get("user", ""), "duration": h.get("duration", 0),
-            "w": v.get("width", 0), "h": v.get("height", 0), "thumb": v.get("thumbnail", ""), "ai": CS.ai_tagged(h.get("tags"), h.get("isAiGenerated"))}
+            "w": v.get("width", 0), "h": v.get("height", 0), "thumb": v.get("thumbnail", ""), "unfit": CS.unfit(h.get("tags"), h.get("isAiGenerated"))}
 
 
 # ---------- sheets ----------
@@ -152,7 +156,7 @@ def still(url, get=requests.get):
 def draw(out, title, rows, landscape, fetch=still):
     """rows = [{"where","text","cuts","strips":[{"query","prov","items"}]}] -> pages of numbered stills. Adds "luma" to items."""
     import clip_source as CS
-    W, cw, ch_ = 1600, 196, 112 if landscape else 200
+    W, cw, ch_ = 1600, 196, 200
     f, fb, fs = font(17), font(19, True), font(13); probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     def wrap(t):
         o, c = [], ""
@@ -160,7 +164,14 @@ def draw(out, title, rows, landscape, fetch=still):
             if probe.textlength(f"{c} {w}", font=f) > W - 30: o.append(c); c = w
             else: c = f"{c} {w}".strip()
         return (o + [c])[:3]
-    def height(r): return 34 + 22 * len(wrap(r["text"])) + sum(22 + (ch_ + 40 if s["items"] else 4) for s in r["strips"]) + 14
+    pics = {}
+    with ThreadPoolExecutor(8) as ex:
+        urls = list(dict.fromkeys(i["thumb"] for r in rows for s in r["strips"] for i in s["items"]))
+        pics = dict(zip(urls, ex.map(fetch, urls)))
+    for t in pics.values():
+        if t: t.thumbnail((cw, ch_))
+    def tall(s): return max([pics[i["thumb"]].height for i in s["items"] if pics[i["thumb"]]] + [60])
+    def height(r): return 34 + 22 * len(wrap(r["text"])) + sum(22 + (tall(s) + 40 if s["items"] else 4) for s in r["strips"]) + 14
     pages, cur, y = [], [], 50
     for r in rows:
         if cur and y + height(r) > 2100: pages.append((cur, y)); cur, y = [], 50
@@ -177,11 +188,14 @@ def draw(out, title, rows, landscape, fetch=still):
             for s in r["strips"]:
                 d.text((14, y), f"{'Pexels' if s['prov'] == 'px' else 'Pixabay'}: {s['query']}" + ("" if s["items"] else s.get("why", "   no results")), font=font(15), fill=(150, 190, 255)); y += 22
                 if not s["items"]: y += 4; continue
+                ch_ = tall(s)
                 for i, it in enumerate(s["items"]):
-                    x = 6 + i * (cw + 3); t = fetch(it["thumb"])
+                    x = 6 + i * (cw + 3); t = pics[it["thumb"]]
                     if t:
-                        it["luma"] = round(sum(k * v for k, v in enumerate(t.convert("L").resize((48, 48)).histogram())) / 2304, 1)
-                        t.thumbnail((cw, ch_)); ox, oy = x + (cw - t.width) // 2, y + (ch_ - t.height) // 2; im.paste(t, (ox, oy))
+                        cx, cy = min(t.width, t.height * (16 / 9 if landscape else 9 / 16)) / 2, min(t.height, t.width * (9 / 16 if landscape else 16 / 9)) / 2
+                        seen = t.convert("L").crop((int(t.width / 2 - cx), int(t.height / 2 - cy), int(t.width / 2 + cx), int(t.height / 2 + cy)))
+                        it["luma"] = round(sum(k * v for k, v in enumerate(seen.histogram())) / (seen.width * seen.height), 1)
+                        ox, oy = x + (cw - t.width) // 2, y + (ch_ - t.height) // 2; im.paste(t, (ox, oy))
                         if not landscape and t.width > t.height:  # what is left of a wide clip in a Short
                             m = t.height * 9 / 16 / 2; mid = ox + t.width / 2
                             for xx in (mid - m, mid + m): d.line((xx, oy, xx, oy + t.height), fill=(255, 0, 90), width=2)
@@ -211,12 +225,14 @@ def sheets(a, search=None, fetch=still):
                     except Exception as e: print(f"{prov} {q!r} failed: {type(e).__name__}"); items = []; missing.append([id_, prov, q])
                     if stop and prov == "px": missing.append([id_, prov, q])
                     for it in items: n += 1; it["n"] = n
-                    r["strips"].append({"query": q, "prov": prov, "items": items})
+                    r["strips"].append({"query": q, "prov": prov, "items": items, **({} if has_key(prov) else {"why": "   not searched: this repo has no key for it"})})
         names = draw(out / f"{a.kind}-{path.stem}", f"{path.stem}  {title}", rows, land, fetch)
         done[path.stem] = {"kind": a.kind, "title": title, "sheets": names, "rows": rows}
         print(f"{a.kind} {path.stem}: {len(rows)} lines, {n} candidates, {len(names)} sheet(s)", flush=True)
         (out / "candidates.json").write_text(json.dumps({"scripts": done, "missing": missing}, indent=1, ensure_ascii=False), encoding="utf-8")
         search.save()
+    for prov, name in (("px", "Pexels"), ("pb", "Pixabay")):
+        if not has_key(prov): print(f"::warning::{name} was not searched: no API key")
     print(f"searches asked: {search.asked}, missing: {len(missing)}" + (" - run again to finish (cached searches are not asked twice)" if missing else ""))
     return done, missing
 
