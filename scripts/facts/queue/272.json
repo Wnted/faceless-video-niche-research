@@ -1,27 +1,86 @@
 {
-  "id": "272",
-  "topic": "space, Earth and extreme nature",
-  "title": "Most of Your Body Was Made Inside Stars",
-  "hook": "Most of your body was made inside stars.",
-  "hook_text": "MADE INSIDE STARS",
-  "hook_visual": "star explosion nebula",
-  "lines": [
-    {
-      "text": "Right after the Big Bang, the universe had almost only hydrogen and helium.",
-      "visual": "galaxy deep space"
-    },
-    {
-      "text": "The oxygen and carbon that make up most of your weight were forged in the cores of stars.",
-      "visual": "star core fusion"
-    },
-    {
-      "text": "When those stars died, they spread those elements into space, and new stars and planets formed from them.",
-      "visual": "supernova remnant nebula"
-    },
-    {
-      "text": "Your hydrogen is about as old as the universe itself, around 13.8 billion years.",
-      "visual": "universe big bang",
-      "label": "13.8 BILLION"
-    }
+ "id": "272",
+ "topic": "space, Earth and extreme nature",
+ "title": "Most of Your Body Was Made Inside Stars",
+ "hook": "Most of your body was made inside stars.",
+ "hook_text": "MADE INSIDE STARS",
+ "hook_visual": "star explosion nebula",
+ "claim": "About 90 percent of your body weight was made inside stars",
+ "lines": [
+  {
+   "text": "Right after the Big Bang, the universe was almost only hydrogen and helium.",
+   "visual": "galaxy deep space"
+  },
+  {
+   "text": "The oxygen and carbon in you were forged later, by fusion inside stars.",
+   "visual": "star core fusion",
+   "label": "OXYGEN + CARBON"
+  },
+  {
+   "text": "When those stars died, they threw it all into space, and new stars and planets formed from it.",
+   "visual": "supernova remnant nebula"
+  },
+  {
+   "text": "Only your hydrogen is older. It dates from the Big Bang itself, about 13.8 billion years ago.",
+   "visual": "universe big bang",
+   "label": "13.8 BILLION"
+  },
+  {
+   "text": "So in a person of 70 kilos, about 63 kilos came from stars, and 7 kilos from the Big Bang.",
+   "visual": "person standing on scale",
+   "label": "63 KG STARS"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "Hydrogen is about 10% of body weight: 70 kg x 0.10 = 7 kg. The rest, 70 - 7 = 63 kg, is oxygen (65%), carbon (18.5%) and heavier elements."
+ },
+ "sources": [
+  {
+   "name": "NASA APOD, Where your elements came from",
+   "url": "https://apod.nasa.gov/rjn/apod/ap171024.html",
+   "lines": [
+    0,
+    2,
+    4
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, Are we really made of star stuff?",
+   "url": "https://science.nasa.gov/astrobiology/learning-resources/alp/are-we-really-made-of-star-stuff/",
+   "lines": [
+    0,
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA StarChild, Is my body made of star stuff?",
+   "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question57.html",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Live Science, The most common elements in the human body",
+   "url": "https://www.livescience.com/common-elements-in-human-body",
+   "lines": [
+    5
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "share by weight calculated instead of 'most of your weight'"
   ]
+ }
 }

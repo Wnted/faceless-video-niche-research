@@ -1,53 +1,102 @@
 {
-  "id": "208",
-  "topic": "everyday objects and technology",
-  "title": "Why Is There a Giant Ball Inside Taipei 101?",
-  "hook": "A 660 tonne steel ball hangs inside Taipei 101.",
-  "hook_text": "660 TONNE BALL",
-  "pattern": "fix_chain",
-  "hook_visual": "skyscraper in storm",
-  "lines": [
-    {
-      "text": "At 508 meters, Taipei 101 was the world's tallest building when it opened in 2004.",
-      "visual": "Taipei 101 tower",
-      "label": "508 M"
-    },
-    {
-      "text": "But Taipei gets typhoons and earthquakes. Strong winds make a tall tower sway, and people inside feel sick.",
-      "visual": "typhoon wind"
-    },
-    {
-      "text": "Making the tower stiff enough to stop that would take huge amounts of extra steel. And a stiffer tower costs far more.",
-      "visual": "steel beams construction"
-    },
-    {
-      "text": "So engineers hung a giant pendulum near the top. When the building leans one way, the ball swings the other.",
-      "visual": "pendulum swinging",
-      "label": "660 TONNES"
-    },
-    {
-      "text": "It's 41 steel plates stacked into a ball 5.5 meters wide, hanging from the 92nd floor to the 87th.",
-      "visual": "giant steel ball",
-      "label": "41 PLATES"
-    },
-    {
-      "text": "Hydraulic pistons under the ball soak up the motion and turn the sway into heat.",
-      "visual": "hydraulic piston"
-    },
-    {
-      "text": "Visitors can see it, and it even has its own cartoon mascots, the Damper Babies.",
-      "visual": "tourists observation deck"
-    },
-    {
-      "text": "In a 2015 typhoon, the ball swung a full meter, and Taipei 101 stood steady.",
-      "visual": "Taipei 101 tower",
-      "label": "1 METER"
-    }
-  ],
-  "cta": "Follow for more.",
-  "question": {
-    "text": "Which would you build?",
-    "a": "Stiffer tower",
-    "b": "Giant ball"
+ "id": "208",
+ "topic": "everyday objects and technology",
+ "title": "Why Is There a Giant Ball Inside Taipei 101?",
+ "hook": "A 660 tonne steel ball hangs inside Taipei 101.",
+ "hook_text": "660 TONNE BALL",
+ "pattern": "fix_chain",
+ "hook_visual": "skyscraper in storm",
+ "claim": "Taipei 101 hangs a 660 tonne steel ball near its top to stop swaying",
+ "lines": [
+  {
+   "text": "At 508 meters, Taipei 101 was the world's tallest building when it opened in 2004.",
+   "visual": "Taipei 101 tower",
+   "label": "508 M"
+  },
+  {
+   "text": "But Taipei gets typhoons and earthquakes, and strong winds make a tall tower sway.",
+   "visual": "typhoon wind"
+  },
+  {
+   "text": "So engineers hung a giant pendulum between the 92nd and 87th floors. When the building leans one way, the ball swings the other.",
+   "visual": "pendulum swinging",
+   "label": "660 TONNES"
+  },
+  {
+   "text": "Pistons under it push oil through small holes and turn that motion into heat.",
+   "visual": "hydraulic piston"
+  },
+  {
+   "text": "It's 41 layers of steel plate, 5.5 meters wide.",
+   "visual": "giant steel ball",
+   "label": "41 PLATES"
+  },
+  {
+   "text": "Is it hollow? We did the math. A solid steel ball that wide weighs about 680 tonnes. So it's steel almost all the way through.",
+   "visual": "steel ball bearing close up",
+   "label": "SOLID STEEL"
+  },
+  {
+   "text": "It can cut the building's movement by up to 40 percent.",
+   "visual": "Taipei 101 tower",
+   "label": "UP TO 40%"
   }
+ ],
+ "insight": {
+  "line": 6,
+  "math": "4/3 x pi x 2.75^3 m = 87.1 m3. 87.1 x 7,850 kg = 684 tonnes, against the 660 listed."
+ },
+ "question": {
+  "text": "Which would you build?",
+  "a": "Stiffer tower",
+  "b": "Giant ball"
+ },
+ "sources": [
+  {
+   "name": "Guinness World Records, Largest tuned mass damper",
+   "url": "https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper",
+   "lines": [
+    0,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "CTBUH Skyscraper Center, Taipei 101",
+   "url": "https://www.skyscrapercenter.com/building/taipei-101/117",
+   "lines": [
+    1
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Business Insider, This 660-ton pendulum protects Taiwan's tallest skyscraper",
+   "url": "https://ca.news.yahoo.com/660-ton-pendulum-protects-taiwans-180430672.html",
+   "lines": [
+    0,
+    2,
+    5,
+    7
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "University of Cambridge, Taipei 101 damper",
+   "url": "https://www.phase-trans.msm.cam.ac.uk/2005/t101/t101.html",
+   "lines": [
+    0,
+    3,
+    4,
+    5
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "'swung a full meter in 2015', cost claims and mascots dropped, not confirmed"
+  ]
+ }
 }

@@ -1,28 +1,62 @@
 {
-  "id": "257",
-  "topic": "space, Earth and extreme nature",
-  "title": "On Venus the Sun Rises in the West",
-  "hook": "On Venus, the Sun rises in the west.",
-  "hook_text": "SUN RISES IN THE WEST",
-  "hook_visual": "planet venus",
-  "lines": [
-    {
-      "text": "Venus spins backwards compared to almost every other planet, including Earth.",
-      "visual": "planet venus rotating"
-    },
-    {
-      "text": "So if you could stand there, the Sun would creep up in the west and set in the east.",
-      "visual": "sunrise timelapse"
-    },
-    {
-      "text": "Uranus is even stranger. It is tipped on its side, so it rolls around the Sun like a ball.",
-      "visual": "planet uranus",
-      "label": "TIPPED 98°"
-    },
-    {
-      "text": "That means each of its poles gets about 42 years of sunlight, then 42 years of darkness.",
-      "visual": "polar night darkness",
-      "label": "42 YEARS"
-    }
+ "id": "257",
+ "topic": "space, Earth and extreme nature",
+ "title": "On Venus the Sun Rises in the West",
+ "hook": "On Venus, the Sun rises in the west.",
+ "hook_text": "SUN RISES IN THE WEST",
+ "hook_visual": "planet venus",
+ "claim": "On Venus the Sun rises in the west and sets in the east",
+ "lines": [
+  {
+   "text": "Venus spins backwards compared to Earth and most other planets.",
+   "visual": "planet venus rotating"
+  },
+  {
+   "text": "So if you could stand there, the Sun would come up in the west and set in the east.",
+   "visual": "sunrise timelapse"
+  },
+  {
+   "text": "And it would take its time. From one sunrise to the next is about 117 Earth days.",
+   "visual": "planet venus",
+   "label": "117 DAYS"
+  },
+  {
+   "text": "That's so slow that on the equator, a cyclist could keep up with the Sun and never see it set.",
+   "visual": "cyclist riding at sunset",
+   "label": "13.5 KM/H"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Circumference 2 x pi x 6,052 km = 38,025 km; 38,025 / (117 x 24 h) = 13.5 km/h, an easy cycling speed."
+ },
+ "sources": [
+  {
+   "name": "NASA, Venus lithograph (117-day solar day)",
+   "url": "https://www.nasa.gov/wp-content/uploads/2009/12/venus_lithograph.pdf",
+   "lines": [
+    1,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, Venus in depth",
+   "url": "https://solarsystem.nasa.gov/planets/venus/in-depth.amp",
+   "lines": [
+    0,
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "Uranus lines cut so the video keeps one subject",
+   "day length added"
   ]
+ }
 }

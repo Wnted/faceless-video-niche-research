@@ -1,42 +1,87 @@
 {
-  "id": "224",
-  "topic": "the human body and everyday science",
-  "title": "What If You Stopped Blinking?",
-  "hook": "If you stopped blinking, your eyes would start to sting in seconds.",
-  "hook_text": "STINGING EYES",
-  "pattern": "what_if",
-  "hook_visual": "eye close up",
-  "lines": [
-    {
-      "text": "You blink about 15 to 20 times a minute without thinking about it.",
-      "visual": "eye blinking",
-      "label": "15-20/MIN"
-    },
-    {
-      "text": "Each blink spreads a thin film of tears over your eye. It keeps the surface wet and clean.",
-      "visual": "tear film"
-    },
-    {
-      "text": "Stop, and the film breaks up in seconds. Your eyes sting and your vision gets blurry.",
-      "visual": "blurry vision"
-    },
-    {
-      "text": "Staring at a screen does something similar. People blink much less when they focus.",
-      "visual": "person staring at screen"
-    },
-    {
-      "text": "That's one reason your eyes feel dry and tired after hours on your phone.",
-      "visual": "phone at night"
-    },
-    {
-      "text": "So if you noticed you are not blinking right now, go ahead. Blink.",
-      "visual": "eye blinking"
-    }
-  ],
-  "cta": "Follow for more.",
-  "question": {
-    "text": "Did you just blink?",
-    "a": "Yes",
-    "b": "No"
+ "id": "224",
+ "topic": "the human body and everyday science",
+ "title": "What If You Stopped Blinking?",
+ "hook": "If you stopped blinking, your eyes would soon start to sting.",
+ "hook_text": "STINGING EYES",
+ "pattern": "what_if",
+ "hook_visual": "eye close up",
+ "claim": "If you stopped blinking your eyes would soon sting because the tear film breaks up",
+ "lines": [
+  {
+   "text": "You blink about 15 to 20 times a minute without thinking about it.",
+   "visual": "eye blinking",
+   "label": "15-20/MIN"
+  },
+  {
+   "text": "Each blink spreads fresh tears over your eye and keeps the surface wet.",
+   "visual": "eye close up"
+  },
+  {
+   "text": "Researchers even measure how long people can go without a blink before it gets uncomfortable.",
+   "visual": "person staring at camera"
+  },
+  {
+   "text": "At a computer, studies see it drop to about 4 to 6 blinks a minute.",
+   "visual": "person staring at screen",
+   "label": "4-6/MIN"
+  },
+  {
+   "text": "So an eight hour day at a screen can skip about 4,800 blinks.",
+   "visual": "tired eyes at computer",
+   "label": "4,800 BLINKS"
+  },
+  {
+   "text": "That's one reason your eyes feel dry at night. So go ahead. Blink.",
+   "visual": "rubbing eyes"
   }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "15 - 5 = 10 fewer blinks a minute. 10 x 60 min x 8 h = 4,800."
+ },
+ "question": {
+  "text": "Did you just blink?",
+  "a": "Yes",
+  "b": "No"
+ },
+ "sources": [
+  {
+   "name": "Real-time blink detection and computer vision syndrome, 2023",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10001854/",
+   "lines": [
+    1,
+    2,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Tsubota 1998: tear dynamics and dry eye",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9777650/",
+   "lines": [
+    0,
+    2,
+    6
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Nakamori et al. 1997: blinking is controlled by ocular surface conditions",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9222228/",
+   "lines": [
+    0,
+    3
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "'in seconds' dropped, no opened source gave a number",
+   "screen effect now has numbers"
+  ]
+ }
 }

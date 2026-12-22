@@ -1,42 +1,104 @@
 {
-  "id": "217",
-  "topic": "the human body and everyday science",
-  "title": "What If You Swallowed Your Gum?",
-  "hook": "Swallowed gum does not stay in your stomach for seven years.",
-  "hook_text": "NOT 7 YEARS",
-  "pattern": "what_if",
-  "hook_visual": "chewing gum",
-  "lines": [
-    {
-      "text": "Gum base is made to resist chewing, and your stomach can't break it down either.",
-      "visual": "gum base"
-    },
-    {
-      "text": "But your gut does not need to digest something to move it.",
-      "visual": "stomach diagram"
-    },
-    {
-      "text": "Muscles in your intestines squeeze everything forward, digestible or not.",
-      "visual": "intestines animation"
-    },
-    {
-      "text": "So a swallowed piece of gum usually leaves your body in a few days, mostly unchanged.",
-      "visual": "calendar pages",
-      "label": "A FEW DAYS"
-    },
-    {
-      "text": "Doctors have seen problems only in rare cases, mostly kids who swallowed lots of gum every day.",
-      "visual": "doctor with child"
-    },
-    {
-      "text": "So one piece is fine. The seven year myth was never true.",
-      "visual": "chewing gum"
-    }
-  ],
-  "cta": "Follow for more.",
-  "question": {
-    "text": "Did you believe the 7 year myth?",
-    "a": "Yes",
-    "b": "Never"
+ "id": "217",
+ "topic": "the human body and everyday science",
+ "title": "What If You Swallowed Your Gum?",
+ "hook": "Swallowed gum does not stay in your stomach for seven years.",
+ "hook_text": "NOT 7 YEARS",
+ "pattern": "what_if",
+ "hook_visual": "chewing gum",
+ "claim": "Swallowed gum passes through in days, not seven years",
+ "lines": [
+  {
+   "text": "Your stomach can't break down the gum base. That part of the myth is true.",
+   "visual": "chewing gum close up"
+  },
+  {
+   "text": "But your gut doesn't need to digest something to move it.",
+   "visual": "stomach diagram"
+  },
+  {
+   "text": "Muscles squeeze it along the same path as your food, and it leaves in a few days.",
+   "visual": "intestines animation",
+   "label": "A FEW DAYS"
+  },
+  {
+   "text": "Seven years is over 2,500 days. So the myth is wrong by a factor of about 850.",
+   "visual": "calendar pages",
+   "label": "WRONG 850X"
+  },
+  {
+   "text": "Doctors have seen real blockages, but mostly in kids who swallowed a lot of gum.",
+   "visual": "doctor with child"
+  },
+  {
+   "text": "So one piece is fine. Just don't make it a habit.",
+   "visual": "chewing gum"
   }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "7 x 365 = 2,555 days. 2,555 / 3 days = 852."
+ },
+ "question": {
+  "text": "Did you believe the 7 year myth?",
+  "a": "Yes",
+  "b": "Never"
+ },
+ "sources": [
+  {
+   "name": "Mayo Clinic News Network, Swallowing gum",
+   "url": "https://newsnetwork.mayoclinic.org/?p=214461",
+   "lines": [
+    0,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Duke Health, Myth or fact: it takes seven years to digest gum",
+   "url": "https://www.dukehealth.org/blog/myth-or-fact-it-takes-seven-years-digest-chewing-gum",
+   "lines": [
+    0,
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Cleveland Clinic, What happens when you swallow gum",
+   "url": "https://health.clevelandclinic.org/what-happens-when-you-swallow-gum/",
+   "lines": [
+    1,
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Milov et al. 1998, Pediatrics: chewing gum bezoars",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9685468/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Scientific American, Fact or fiction: gum takes seven years to digest",
+   "url": "https://www.scientificamerican.com/article/fact-or-fiction-chewing-gum-takes-seven-years-to-digest/",
+   "lines": [
+    0,
+    3,
+    5,
+    6
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "confirmed, factor calculated"
+  ]
+ }
 }

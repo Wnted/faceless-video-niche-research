@@ -1,48 +1,122 @@
 {
-  "id": "216",
-  "topic": "the human body and everyday science",
-  "title": "What If You Never Slept Again?",
-  "hook": "After 24 hours awake, your brain works about as badly as a drunk one.",
-  "hook_text": "LIKE BEING DRUNK",
-  "pattern": "what_if",
-  "hook_visual": "tired man at night",
-  "lines": [
-    {
-      "text": "In 1964, a 17-year-old named Randy Gardner stayed awake for 264 hours. That is eleven days.",
-      "visual": "teenager awake",
-      "label": "264 HOURS"
-    },
-    {
-      "text": "By day two, his brain started taking microsleeps. Tiny naps of a few seconds, even with his eyes open.",
-      "visual": "sleepy eyes"
-    },
-    {
-      "text": "By day four, he was seeing things. He thought a street sign was a person.",
-      "visual": "street sign at night"
-    },
-    {
-      "text": "Studies show 24 hours without sleep slows your reactions as much as a blood alcohol level of 0.10 percent.",
-      "visual": "driving at night",
-      "label": "0.10 %"
-    },
-    {
-      "text": "Your body cleans waste out of the brain mostly while you sleep. Skip it, and the waste builds up.",
-      "visual": "brain scan"
-    },
-    {
-      "text": "Randy recovered after sleeping about 14 hours. But scientists no longer allow this kind of record.",
-      "visual": "sleeping teenager",
-      "label": "14 HOURS"
-    },
-    {
-      "text": "So you could not really never sleep. Your brain would switch itself off first.",
-      "visual": "man asleep at desk"
-    }
-  ],
-  "cta": "Follow for more.",
-  "question": {
-    "text": "Would you last one day?",
-    "a": "Yes, easy",
-    "b": "No way"
+ "id": "216",
+ "topic": "the human body and everyday science",
+ "title": "What If You Never Slept Again?",
+ "hook": "After 24 hours awake, your brain works about as badly as a drunk one.",
+ "hook_text": "LIKE BEING DRUNK",
+ "pattern": "what_if",
+ "hook_visual": "tired man at night",
+ "claim": "After 24 hours awake your performance drops to the level of a 0.10 percent blood alcohol",
+ "lines": [
+  {
+   "text": "In 1964, a 17-year-old named Randy Gardner stayed awake for 264 hours. That is eleven days.",
+   "visual": "teenager awake at night",
+   "label": "264 HOURS"
+  },
+  {
+   "text": "He got more and more irritable, struggled to remember things, and even hallucinated.",
+   "visual": "blurry street lights at night"
+  },
+  {
+   "text": "One day is enough to hurt you. After 24 hours awake, people perform like someone with a blood alcohol level of 0.10 percent.",
+   "visual": "driving at night",
+   "label": "0.10%"
+  },
+  {
+   "text": "In mice, sleep opens up space between brain cells and washes waste out faster.",
+   "visual": "brain scan",
+   "label": "IN MICE"
+  },
+  {
+   "text": "Randy missed about 88 hours of sleep. The first night, he slept less than 15.",
+   "visual": "sleeping teenager",
+   "label": "88 HOURS LOST"
+  },
+  {
+   "text": "So your body never pays back every hour. And today, Guinness no longer accepts this record. It's too dangerous.",
+   "visual": "man asleep at desk"
   }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "11 nights x 8 h = 88 h missed. First recovery sleep 14 h 40 min = 14.7 h, 17% of what he missed.",
+  "also": [
+   6
+  ]
+ },
+ "question": {
+  "text": "Would you last one day?",
+  "a": "Yes, easy",
+  "b": "No way"
+ },
+ "sources": [
+  {
+   "name": "CDC NIOSH, Impairment from lack of sleep compared with alcohol",
+   "url": "https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod3/08.html",
+   "lines": [
+    0,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NPR, The 60th anniversary of Randy Gardner's world record",
+   "url": "https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Gulevich, Dement, Johnson 1966: a case of 264 hours of wakefulness",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/5939071/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The Birth of the Mammalian Sleep, 2022 (Gardner's recovery sleep)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9138988/",
+   "lines": [
+    1,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The Disputable Costs of Sleeping, 2025 (Gardner's hallucinations)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12024767/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Xie et al. 2013, Science: sleep and brain waste clearance in mice",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3880190/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Guinness World Records, Why we don't monitor the sleepless record",
+   "url": "https://www.guinnessworldrecords.com/news/2023/1/whats-the-limit-to-how-long-a-human-can-stay-awake-733188",
+   "lines": [
+    6
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "street sign story and day-by-day details dropped, not confirmed",
+   "brain washing was shown in mice: now said",
+   "'your brain would switch itself off first' dropped"
+  ]
+ }
 }

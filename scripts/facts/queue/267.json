@@ -1,29 +1,78 @@
 {
-  "id": "267",
-  "topic": "space, Earth and extreme nature",
-  "title": "You Could Fly on Titan With Wings",
-  "hook": "On Saturn's moon Titan, you could fly by flapping wings strapped to your arms.",
-  "hook_text": "HUMANS COULD FLY HERE",
-  "hook_visual": "person with wings flying",
-  "lines": [
-    {
-      "text": "Titan's air is about four times denser than Earth's.",
-      "visual": "thick hazy atmosphere",
-      "label": "4X DENSER AIR"
-    },
-    {
-      "text": "And its gravity is only about one seventh of ours.",
-      "visual": "astronaut floating",
-      "label": "1/7 GRAVITY"
-    },
-    {
-      "text": "Thick air and weak gravity together mean a person's own muscles could lift them, like a bird.",
-      "visual": "bird flapping wings slow motion"
-    },
-    {
-      "text": "You'd still need a heated suit and oxygen, because it's about minus 180 degrees Celsius.",
-      "visual": "frozen icy landscape",
-      "label": "-180°C"
-    }
+ "id": "267",
+ "topic": "space, Earth and extreme nature",
+ "title": "On Titan You Could Take Off by Running",
+ "hook": "On Saturn's moon Titan, you could take off just by running with wings.",
+ "hook_text": "HUMANS COULD FLY HERE",
+ "hook_visual": "wingsuit flying",
+ "claim": "On Titan a person in a wingsuit could take off by running",
+ "lines": [
+  {
+   "text": "Titan's air is about four times denser than ours, because it's so cold and thick.",
+   "visual": "thick hazy atmosphere",
+   "label": "4X DENSER AIR"
+  },
+  {
+   "text": "And its gravity is only about one seventh of Earth's.",
+   "visual": "astronaut floating",
+   "label": "1/7 GRAVITY"
+  },
+  {
+   "text": "Put those together, and the same wings need less than a fifth of the takeoff speed they need here.",
+   "visual": "bird taking off slow motion",
+   "label": "1/5 THE SPEED"
+  },
+  {
+   "text": "Physics students in England worked out that with large enough wings, a normal run would do it.",
+   "visual": "wingsuit flying"
+  },
+  {
+   "text": "Just dress warm. It's about minus 180 degrees Celsius.",
+   "visual": "frozen icy landscape",
+   "label": "-180°C"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "Air density at 1,467 hPa and 93.65 K (Huygens probe), nitrogen: 146,700 / (296.8 x 93.65) = 5.3 kg/m3, against 1.2 on Earth = 4.4 times. Takeoff speed scales with sqrt(gravity / density) = sqrt((1.35 / 9.81) / 4.4) = 0.18.",
+  "also": [
+   1
   ]
+ },
+ "sources": [
+  {
+   "name": "Fulchignoni et al. 2005, Nature: Huygens probe measurements on Titan",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16319827/",
+   "lines": [
+    1,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA NTRS, Titan submarine study (surface gravity 1.35 m/s2)",
+   "url": "https://ntrs.nasa.gov/api/citations/20150014581/downloads/20150014581.pdf",
+   "lines": [
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Lerman, Hicks, Irwin 2013, You can fly (University of Leicester student journal)",
+   "url": "https://journals.le.ac.uk/index.php/pst/article/view/2127",
+   "lines": [
+    0,
+    4
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "'flap your arms like a bird' has no solid source: replaced by the wingsuit study, named as student work",
+   "density is calculated from the probe's own readings"
+  ]
+ }
 }

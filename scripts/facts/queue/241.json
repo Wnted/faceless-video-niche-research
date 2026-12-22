@@ -1,35 +1,88 @@
 {
-  "id": "241",
-  "topic": "the human body and everyday science",
-  "title": "What If You Ate Raw Kidney Beans?",
-  "hook": "Just four or five raw kidney beans can make you sick.",
-  "hook_text": "4 RAW BEANS",
-  "pattern": "what_if",
-  "hook_visual": "raw kidney beans",
-  "lines": [
-    {
-      "text": "Red kidney beans contain a natural toxin called phytohaemagglutinin.",
-      "visual": "red kidney beans",
-      "label": "TOXIN: PHA"
-    },
-    {
-      "text": "Eat as few as four or five raw or undercooked beans, and within one to three hours you can be hit with severe vomiting.",
-      "visual": "stomach ache",
-      "label": "1-3 HOURS"
-    },
-    {
-      "text": "Raw beans carry about a hundred times more of the toxin than fully cooked ones.",
-      "visual": "dry beans",
-      "label": "100X MORE"
-    },
-    {
-      "text": "A slow cooker can be risky, because low heat may not destroy it.",
-      "visual": "slow cooker"
-    },
-    {
-      "text": "Proper boiling breaks the toxin down, so canned beans and well cooked chili are safe.",
-      "visual": "boiling pot beans"
-    }
-  ],
-  "cta": "Follow for more."
+ "id": "241",
+ "topic": "the human body and everyday science",
+ "title": "What If You Ate Raw Kidney Beans?",
+ "hook": "Just four or five raw kidney beans can make you sick.",
+ "hook_text": "4 RAW BEANS",
+ "pattern": "what_if",
+ "hook_visual": "raw kidney beans",
+ "claim": "As few as four or five raw red kidney beans can make you sick",
+ "lines": [
+  {
+   "text": "Red kidney beans contain a natural toxin called phytohaemagglutinin.",
+   "visual": "red kidney beans",
+   "label": "TOXIN: PHA"
+  },
+  {
+   "text": "Eat as few as four or five raw ones, and within one to three hours you can be hit by severe vomiting.",
+   "visual": "stomach ache",
+   "label": "1-3 HOURS"
+  },
+  {
+   "text": "Raw beans carry at least 100 times more of it than fully cooked ones.",
+   "visual": "dry beans",
+   "label": "100X MORE"
+  },
+  {
+   "text": "So by toxin, four raw beans count like about 400 cooked ones.",
+   "visual": "bowl of cooked beans",
+   "label": "4 = 400"
+  },
+  {
+   "text": "A slow cooker can make it worse. Beans that only get warm can be more toxic than raw ones.",
+   "visual": "slow cooker",
+   "label": "SLOW COOKER"
+  },
+  {
+   "text": "Boil them hard for at least 10 minutes, and the toxin breaks down.",
+   "visual": "boiling pot beans",
+   "label": "BOIL 10 MIN"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "FDA figures: raw 20,000 to 70,000 units, fully cooked 200 to 400. 20,000 / 200 = 100 and 70,000 / 400 = 175. 4 beans x 100 = 400."
+ },
+ "sources": [
+  {
+   "name": "FDA, Bad Bug Book chapter on phytohaemagglutinin (archived)",
+   "url": "https://webarchive.library.unt.edu/web/20080916015134/http:/vm.cfsan.fda.gov/~mow/chap43.html",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Noah et al. 1980, BMJ: food poisoning from raw red kidney beans",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7407532/",
+   "lines": [
+    0,
+    1,
+    6
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "From foodborne outbreak to investigation: Brittany 2018",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10467087/",
+   "lines": [
+    1,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "added: undercooked beans can be more toxic than raw",
+   "boiling time added"
+  ]
+ }
 }

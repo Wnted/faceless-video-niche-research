@@ -1,39 +1,96 @@
 {
-  "id": "240",
-  "topic": "the human body and everyday science",
-  "title": "What If You Swallowed a Button Battery?",
-  "hook": "A swallowed coin battery can burn your throat in hours.",
-  "hook_text": "BURNS IN 2 HOURS",
-  "pattern": "what_if",
-  "hook_visual": "button battery",
-  "lines": [
-    {
-      "text": "Coin batteries are the flat round ones inside remotes, car keys and kitchen scales.",
-      "visual": "coin battery remote"
-    },
-    {
-      "text": "If one gets stuck in the throat, it touches wet tissue and sends a current through it.",
-      "visual": "throat anatomy"
-    },
-    {
-      "text": "That current makes a strong alkali, like drain cleaner, right against the throat.",
-      "visual": "drain cleaner",
-      "label": "LIKE DRAIN CLEANER"
-    },
-    {
-      "text": "Serious burns can happen within two hours, so it is always an emergency.",
-      "visual": "ambulance",
-      "label": "2 HOURS"
-    },
-    {
-      "text": "Poison experts even tell parents of some kids over one year old to give spoonfuls of honey on the way to the hospital. It slows the burn.",
-      "visual": "spoon of honey",
-      "label": "HONEY"
-    },
-    {
-      "text": "So keep those tiny batteries locked away from small kids.",
-      "visual": "button batteries"
-    }
-  ],
-  "cta": "Follow for more."
+ "id": "240",
+ "topic": "the human body and everyday science",
+ "title": "What If You Swallowed a Button Battery?",
+ "hook": "A swallowed button battery can burn your throat in two hours.",
+ "hook_text": "BURNS IN 2 HOURS",
+ "pattern": "what_if",
+ "hook_visual": "button battery",
+ "claim": "A swallowed button battery can burn the throat within two hours",
+ "lines": [
+  {
+   "text": "Button batteries are the flat round ones inside remotes, car keys and kitchen scales.",
+   "visual": "coin battery remote"
+  },
+  {
+   "text": "If one gets stuck in the throat, it sends a current through the wet tissue and starts splitting water.",
+   "visual": "throat anatomy",
+   "label": "IT SPLITS WATER"
+  },
+  {
+   "text": "Splitting water takes about 1.2 volts. A lithium coin cell has three.",
+   "visual": "button battery",
+   "label": "3 VOLTS"
+  },
+  {
+   "text": "That leaves a strong alkali against the skin of the throat. Serious damage can happen within two hours.",
+   "visual": "ambulance",
+   "label": "2 HOURS"
+  },
+  {
+   "text": "It's always an emergency. For kids over one, poison experts say honey on the way to the hospital can slow the burn.",
+   "visual": "spoon of honey",
+   "label": "HONEY"
+  },
+  {
+   "text": "But honey is not a cure. Never wait. And keep those batteries locked away.",
+   "visual": "button batteries"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "Splitting water needs 1.23 V. A CR2032 coin cell gives 3 V. 3 / 1.23 = 2.4 times more than needed."
+ },
+ "sources": [
+  {
+   "name": "Button battery ingestion in children is potentially fatal, 2026",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13121042/",
+   "lines": [
+    0,
+    2,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Anfang et al. 2019: honey and button battery injury, tested with 3 V cells",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29889306/",
+   "lines": [
+    2,
+    3,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "National Capital Poison Center, Button battery guideline",
+   "url": "https://www.poison.org/battery/guideline",
+   "lines": [
+    0,
+    4,
+    5,
+    6
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "CPSC, Button cell and coin battery information center",
+   "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Button-Cell-Coin-Battery-Information-Center",
+   "lines": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "'like drain cleaner' dropped",
+   "added: honey is no cure and must not delay the hospital"
+  ]
+ }
 }

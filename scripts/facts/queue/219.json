@@ -1,42 +1,90 @@
 {
-  "id": "219",
-  "topic": "the human body and everyday science",
-  "title": "What If You Ate Carrots Every Day?",
-  "hook": "Eat enough carrots and your skin can actually turn orange.",
-  "hook_text": "ORANGE SKIN",
-  "pattern": "what_if",
-  "hook_visual": "pile of carrots",
-  "lines": [
-    {
-      "text": "Carrots are full of beta carotene, the pigment that makes them orange.",
-      "visual": "sliced carrots",
-      "label": "BETA CAROTENE"
-    },
-    {
-      "text": "Your body turns some of it into vitamin A and stores the rest in fat under your skin.",
-      "visual": "skin close up"
-    },
-    {
-      "text": "Eat a lot, and the pigment shows. Palms, soles and the nose turn yellow orange first.",
-      "visual": "hands palms"
-    },
-    {
-      "text": "Doctors call it carotenemia. It mostly happens to people eating several carrots a day for weeks.",
-      "visual": "carrot juice"
-    },
-    {
-      "text": "It is harmless. Unlike jaundice, the whites of your eyes stay white.",
-      "visual": "eye close up"
-    },
-    {
-      "text": "Stop eating so many, and the color fades over a few months.",
-      "visual": "carrots on table"
-    }
-  ],
-  "cta": "Follow for more.",
-  "question": {
-    "text": "Would you try it?",
-    "a": "Yes",
-    "b": "No"
+ "id": "219",
+ "topic": "the human body and everyday science",
+ "title": "What If You Ate Carrots Every Day?",
+ "hook": "Eat enough carrots and your skin can actually turn orange.",
+ "hook_text": "ORANGE SKIN",
+ "pattern": "what_if",
+ "hook_visual": "pile of carrots",
+ "claim": "Eating a lot of carrots can turn your skin orange",
+ "lines": [
+  {
+   "text": "Carrots are full of beta carotene, the pigment that makes them orange.",
+   "visual": "sliced carrots",
+   "label": "BETA CAROTENE"
+  },
+  {
+   "text": "Eat a lot, and it shows up where your skin is thickest. Palms, soles, and the folds around your nose.",
+   "visual": "palms of hands",
+   "label": "PALMS FIRST"
+  },
+  {
+   "text": "Doctors call it carotenemia. A review puts the line at more than 20 milligrams a day, for weeks or months.",
+   "visual": "carrot juice",
+   "label": "20 MG DAILY"
+  },
+  {
+   "text": "That's only about three medium carrots, every single day.",
+   "visual": "three carrots",
+   "label": "3 CARROTS"
+  },
+  {
+   "text": "It's harmless. And unlike jaundice, the whites of your eyes stay white.",
+   "visual": "eye close up"
+  },
+  {
+   "text": "Cut back on the carrots, and the color fades.",
+   "visual": "carrots on table"
   }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Carrots hold 10 to 12 mg beta carotene per 100 g. 20 mg / 11 mg x 100 g = 182 g. A medium carrot is about 60 g: 182 / 60 = 3."
+ },
+ "question": {
+  "text": "Would you try it?",
+  "a": "Yes",
+  "b": "No"
+ },
+ "sources": [
+  {
+   "name": "Decoding Hypercarotenemia, 2025 review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612610/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Carotenemia: a case report, 2019",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6758952/",
+   "lines": [
+    0,
+    2,
+    5,
+    6
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Carotenemia: a review, 1981",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7449242/",
+   "lines": [
+    0,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "'several carrots a day' replaced by the review's threshold and our own carrot count",
+   "storage 'in fat under the skin' dropped"
+  ]
+ }
 }

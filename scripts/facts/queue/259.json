@@ -1,28 +1,63 @@
 {
-  "id": "259",
-  "topic": "space, Earth and extreme nature",
-  "title": "Why Space Is Completely Silent",
-  "hook": "If a star exploded next to you in space, you would hear nothing.",
-  "hook_text": "TOTAL SILENCE",
-  "pattern": "why_question",
-  "hook_visual": "supernova explosion",
-  "lines": [
-    {
-      "text": "Sound is a vibration that needs something to travel through, like air or water.",
-      "visual": "sound waves speaker"
-    },
-    {
-      "text": "Space is almost a perfect vacuum, so there is nothing to carry the sound to your ears.",
-      "visual": "dark outer space stars"
-    },
-    {
-      "text": "Astronauts on spacewalks talk to each other by radio, because radio waves don't need air.",
-      "visual": "astronaut spacewalk",
-      "label": "RADIO ONLY"
-    },
-    {
-      "text": "So every roaring spaceship in a movie is pure Hollywood.",
-      "visual": "spaceship movie scene"
-    }
+ "id": "259",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Space Is Completely Silent",
+ "hook": "If a star exploded near you in space, you would hear nothing.",
+ "hook_text": "TOTAL SILENCE",
+ "pattern": "why_question",
+ "hook_visual": "supernova explosion",
+ "claim": "Space is silent because sound needs something to travel through",
+ "lines": [
+  {
+   "text": "Sound is a vibration that needs something to travel through, like air or water.",
+   "visual": "sound waves speaker"
+  },
+  {
+   "text": "Space is almost a perfect vacuum, so there is nothing to carry the sound to your ears.",
+   "visual": "dark outer space stars",
+   "label": "NO AIR"
+  },
+  {
+   "text": "Astronauts on spacewalks talk to each other by radio, because radio waves don't need air.",
+   "visual": "astronaut spacewalk",
+   "label": "RADIO ONLY"
+  },
+  {
+   "text": "And if air did fill the gap? Sound is so slow that the Sun's roar would take about 14 years to reach us.",
+   "visual": "sun surface flares",
+   "label": "14 YEARS"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "150 million km / 343 m/s = 437 million s = 13.9 years. Light covers the same distance in about 8 minutes."
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Anatomy of an electromagnetic wave",
+   "url": "https://science.nasa.gov/ems/02_anatomy/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, Depending on others (spacewalk radio)",
+   "url": "https://www.nasa.gov/wp-content/uploads/2017/05/esfl_es_depending_on_others.pdf",
+   "lines": [
+    3
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "movie line replaced with a calculation"
   ]
+ }
 }

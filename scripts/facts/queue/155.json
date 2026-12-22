@@ -1,14 +1,78 @@
 {
-  "id": "155",
-  "topic": "space, Earth and extreme nature",
-  "title": "What Happens If You Fall Into a Black Hole",
-  "hook": "Fall into a black hole feet first, and you'd get stretched like spaghetti.",
-  "hook_text": "STRETCHED LIKE SPAGHETTI",
-  "lines": [
-    {"text": "Gravity pulls much harder on your feet than your head. Scientists really call it spaghettification.", "visual": "black hole"},
-    {"text": "Once anything crosses the edge, called the event horizon, nothing can escape. Not even light.", "visual": "galaxy space"},
-    {"text": "Time also runs slower near a black hole compared to someone far away.", "visual": "clock ticking"},
-    {"text": "The one at the center of our galaxy is about 4 million times the mass of the Sun.", "visual": "milky way"}
-  ],
-  "cta": "Follow for more."
+ "id": "155",
+ "topic": "space, Earth and extreme nature",
+ "title": "What Happens If You Fall Into a Black Hole",
+ "hook": "Fall feet first into a small black hole, and you'd get stretched like spaghetti.",
+ "hook_text": "STRETCHED LIKE SPAGHETTI",
+ "claim": "Tides near a small black hole stretch you like spaghetti",
+ "lines": [
+  {
+   "text": "Gravity pulls much harder on your feet than on your head. Scientists really call it spaghettification.",
+   "visual": "black hole"
+  },
+  {
+   "text": "Cross the edge, called the event horizon, and nothing gets out. Not even light.",
+   "visual": "black hole event horizon"
+  },
+  {
+   "text": "To someone watching from far away, your clock would run slower and slower.",
+   "visual": "clock ticking close up"
+  },
+  {
+   "text": "But size changes everything. At a black hole of ten Suns, the stretch at the edge is about 20 million times Earth's gravity.",
+   "visual": "black hole accretion disk",
+   "label": "20 MILLION G"
+  },
+  {
+   "text": "At the giant one in our galaxy, it's about one ten thousandth. You'd cross that edge in one piece.",
+   "visual": "milky way center",
+   "label": "4 MILLION SUNS"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "Tidal pull over a 2 m body at the horizon = 2GM x 2 / r^3 with r = 2GM/c^2. 10 Suns: r = 29.5 km, 2.1e8 m/s2 = 21 million g. 4.3 million Suns: r = 12.7 million km, 0.0011 m/s2 = 0.0001 g.",
+  "also": [
+   4
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA, The Anatomy of Black Holes",
+   "url": "https://imagine.gsfc.nasa.gov/educators/blackholes/imagine/page8.html",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, Black hole visualization takes viewers beyond the brink",
+   "url": "https://science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/",
+   "lines": [
+    0,
+    1,
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Amorim et al. 2019, Physical Review Letters: Sagittarius A* is about 4 million Suns",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30932663/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "hook was true only for small black holes: now says 'small'",
+   "galaxy-center fact is now part of the calculation"
+  ]
+ }
 }

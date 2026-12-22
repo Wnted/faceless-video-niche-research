@@ -1,28 +1,65 @@
 {
-  "id": "258",
-  "topic": "space, Earth and extreme nature",
-  "title": "Sunsets on Mars Are Blue",
-  "hook": "On Mars, the sunset is blue.",
-  "hook_text": "MARS SUNSETS ARE BLUE",
-  "hook_visual": "blue sunset mars",
-  "lines": [
-    {
-      "text": "NASA rovers have photographed it: the sky glows blue around the setting Sun.",
-      "visual": "mars rover"
-    },
-    {
-      "text": "Fine Martian dust scatters blue light forward, close to the Sun, while the rest of the sky looks butterscotch.",
-      "visual": "red dust storm desert",
-      "label": "BLUE AT DUSK"
-    },
-    {
-      "text": "Mars also has Olympus Mons, a volcano about two and a half times taller than Mount Everest.",
-      "visual": "olympus mons volcano",
-      "label": "~22 KM TALL"
-    },
-    {
-      "text": "And its canyon Valles Marineris would stretch across the entire United States.",
-      "visual": "giant canyon aerial"
-    }
+ "id": "258",
+ "topic": "space, Earth and extreme nature",
+ "title": "Sunsets on Mars Are Blue",
+ "hook": "On Mars, the sunset is blue.",
+ "hook_text": "MARS SUNSETS ARE BLUE",
+ "hook_visual": "blue sunset mars",
+ "claim": "Sunsets on Mars are blue",
+ "lines": [
+  {
+   "text": "NASA's Curiosity rover photographed it in color in 2015. The sky glows blue around the setting Sun.",
+   "visual": "mars rover",
+   "label": "2015"
+  },
+  {
+   "text": "The fine Martian dust is just the right size to let blue light through, and keep it close to the Sun.",
+   "visual": "red dust storm desert",
+   "label": "FINE DUST"
+  },
+  {
+   "text": "The rest of the sky turns yellow and orange. That's the opposite of a sunset on Earth.",
+   "visual": "orange sky desert"
+  },
+  {
+   "text": "And the Sun itself looks smaller. Mars is about one and a half times farther out, so the Sun is only two thirds as wide.",
+   "visual": "small sun hazy sky",
+   "label": "2/3 AS WIDE"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Mars orbits at 1.52 times Earth's distance from the Sun. Apparent width = 1 / 1.52 = 0.66, about two thirds. NASA's light times agree: 13 min / 8.3 min = 1.6 at its rounding."
+ },
+ "sources": [
+  {
+   "name": "NASA JPL, Curiosity views serene sundown on Mars",
+   "url": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, What do sunrises and sunsets look like on Mars?",
+   "url": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/",
+   "lines": [
+    0,
+    1,
+    3
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "volcano and canyon lines cut (NASA pages give conflicting heights for Olympus Mons)",
+   "insight added"
   ]
+ }
 }

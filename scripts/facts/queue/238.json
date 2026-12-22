@@ -1,39 +1,69 @@
 {
-  "id": "238",
-  "topic": "the human body and everyday science",
-  "title": "What If You Never Cut Your Nails?",
-  "hook": "Your fingernails grow about 4 centimeters a year.",
-  "hook_text": "4 CM A YEAR",
-  "pattern": "what_if",
-  "hook_visual": "fingernails close up",
-  "lines": [
-    {
-      "text": "A study of young adults found fingernails grow about 3.5 millimeters a month.",
-      "visual": "fingernails",
-      "label": "3.5 MM/MONTH"
-    },
-    {
-      "text": "Toenails are slower, about 1.6 millimeters a month, less than half as fast.",
-      "visual": "toenails",
-      "label": "1.6 MM/MONTH"
-    },
-    {
-      "text": "Your little fingernail grows the slowest, and your big toenail is the fastest toenail.",
-      "visual": "hand close up"
-    },
-    {
-      "text": "Never cut them, and in ten years your fingernails could pass 40 centimeters, if they did not break first.",
-      "visual": "very long nails",
-      "label": "40 CM+"
-    },
-    {
-      "text": "Clipping never hurts, because the part you cut is dead keratin with no nerves.",
-      "visual": "nail clipper"
-    },
-    {
-      "text": "So every time you trim them, you cut off a few weeks of growth.",
-      "visual": "trimming nails"
-    }
-  ],
-  "cta": "Follow for more."
+ "id": "238",
+ "topic": "the human body and everyday science",
+ "title": "What If You Never Cut Your Nails?",
+ "hook": "Your fingernails grow about 4 centimeters a year.",
+ "hook_text": "4 CM A YEAR",
+ "pattern": "what_if",
+ "hook_visual": "fingernails close up",
+ "claim": "Fingernails grow about four centimeters a year",
+ "lines": [
+  {
+   "text": "In one study, 22 young adults filed a mark on their nails and measured how far it moved.",
+   "visual": "fingernails close up",
+   "label": "22 PEOPLE"
+  },
+  {
+   "text": "Fingernails grew about three and a half millimeters a month.",
+   "visual": "measuring with ruler",
+   "label": "3.5 MM/MONTH"
+  },
+  {
+   "text": "Toenails took their time. Only about 1.6 millimeters, less than half as fast.",
+   "visual": "toenails",
+   "label": "1.6 MM/MONTH"
+  },
+  {
+   "text": "Your little finger is the slowest finger.",
+   "visual": "hand close up"
+  },
+  {
+   "text": "So if you never cut them and they never broke, in 70 years each fingernail would be almost three meters long.",
+   "visual": "very long nails",
+   "label": "3 METERS"
+  },
+  {
+   "text": "Luckily, they break. Or you own a nail clipper.",
+   "visual": "nail clipper"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "3.47 mm x 12 = 41.6 mm a year. 41.6 mm x 70 years = 2.9 m per finger.",
+  "also": [
+   6
+  ]
+ },
+ "sources": [
+  {
+   "name": "Yaemsiri et al. 2010: growth rate of human fingernails and toenails",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19744178/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "'clipping never hurts, dead keratin' dropped, not checked",
+   "study size now said"
+  ]
+ }
 }

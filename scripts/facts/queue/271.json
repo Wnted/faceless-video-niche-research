@@ -1,33 +1,84 @@
 {
-  "id": "271",
-  "topic": "space, Earth and extreme nature",
-  "title": "What If You Fell Into Jupiter?",
-  "hook": "If you fell into Jupiter, you would never hit the ground.",
-  "hook_text": "THERE IS NO GROUND",
-  "pattern": "what_if",
-  "hook_visual": "planet jupiter",
-  "lines": [
-    {
-      "text": "Jupiter is a gas giant, mostly hydrogen and helium, with no solid surface to land on.",
-      "visual": "jupiter clouds"
-    },
-    {
-      "text": "Its gravity is about two and a half times Earth's, so you'd fall faster and faster.",
-      "visual": "skydiver falling",
-      "label": "2.5X GRAVITY"
-    },
-    {
-      "text": "As you sank, the pressure would crush you like the deepest ocean, only far worse.",
-      "visual": "deep ocean dark"
-    },
-    {
-      "text": "Deeper down, hydrogen is squeezed so hard it turns into a liquid metal.",
-      "visual": "liquid metal mercury",
-      "label": "LIQUID METAL"
-    },
-    {
-      "text": "And the heat would keep rising, past the surface of the Sun.",
-      "visual": "glowing hot plasma"
-    }
+ "id": "271",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If You Fell Into Jupiter?",
+ "hook": "If you fell into Jupiter, you would never hit the ground.",
+ "hook_text": "THERE IS NO GROUND",
+ "pattern": "what_if",
+ "hook_visual": "planet jupiter",
+ "claim": "Jupiter has no solid ground to land on",
+ "lines": [
+  {
+   "text": "Jupiter is a gas giant, mostly hydrogen and helium, with no true surface.",
+   "visual": "jupiter clouds",
+   "label": "NO SURFACE"
+  },
+  {
+   "text": "As you sank, the pressure would crush you like the deepest ocean, only far worse.",
+   "visual": "deep ocean dark"
+  },
+  {
+   "text": "Deeper down, hydrogen gets squeezed so hard it turns into a liquid metal.",
+   "visual": "liquid metal mercury",
+   "label": "LIQUID METAL"
+  },
+  {
+   "text": "In 1995 NASA's Galileo probe fell about 80 miles into the clouds before it died.",
+   "visual": "space probe entering atmosphere",
+   "label": "80 MILES"
+  },
+  {
+   "text": "That's about one five hundredth of the way to the center.",
+   "visual": "planet jupiter",
+   "label": "1/500"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "Probe depth about 130 km. Jupiter's radius about 70,000 km. 130 / 70,000 = 0.19%, about 1 in 540."
+ },
+ "sources": [
+  {
+   "name": "NASA, Jupiter facts",
+   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA JPL, Jupiter's interior (Galileo project)",
+   "url": "https://www2.jpl.nasa.gov/galileo/jupiter/interior.html",
+   "lines": [
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, Sixty-five amazing Galileo facts",
+   "url": "https://science.nasa.gov/missions/galileo/sixty-five-amazing-galileo-facts/",
+   "lines": [
+    4
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA JPL, Galileo probe suggests planetary science reappraisal",
+   "url": "https://www.jpl.nasa.gov/news/galileo-probe-suggests-planetary-science-reappraisal/",
+   "lines": [
+    4
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "gravity number and 'hotter than the Sun's surface' cut to make room for the probe"
   ]
+ }
 }

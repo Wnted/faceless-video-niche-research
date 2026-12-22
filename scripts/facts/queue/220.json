@@ -1,47 +1,81 @@
 {
-  "id": "220",
-  "topic": "the human body and everyday science",
-  "title": "What If You Stood on Mars Without a Suit?",
-  "hook": "On Mars, the water on your tongue would start to boil.",
-  "hook_text": "YOUR SPIT BOILS",
-  "pattern": "what_if",
-  "hook_visual": "mars surface",
-  "lines": [
-    {
-      "text": "The air on Mars is less than one percent as thick as on Earth.",
-      "visual": "mars atmosphere",
-      "label": "1 %"
-    },
-    {
-      "text": "At that low pressure, water boils at body temperature. Your saliva and tears would bubble away.",
-      "visual": "boiling water"
-    },
-    {
-      "text": "And it is mostly carbon dioxide, so there is almost nothing to breathe.",
-      "visual": "mars dust"
-    },
-    {
-      "text": "Your skin would swell, but it is strong enough not to burst.",
-      "visual": "astronaut glove"
-    },
-    {
-      "text": "You would pass out in about 15 seconds as the oxygen leaves your blood.",
-      "visual": "astronaut helmet",
-      "label": "15 SECONDS"
-    },
-    {
-      "text": "Without a rescue, you would die within a couple of minutes.",
-      "visual": "mars landscape"
-    },
-    {
-      "text": "So the first thing every Mars traveler needs is not food. It is pressure.",
-      "visual": "astronaut on mars"
-    }
-  ],
-  "cta": "Follow for more.",
-  "question": {
-    "text": "Would you go to Mars?",
-    "a": "Yes",
-    "b": "Never"
+ "id": "220",
+ "topic": "the human body and everyday science",
+ "title": "What If You Stood on Mars Without a Suit?",
+ "hook": "On Mars, the water on your tongue would start to boil.",
+ "hook_text": "YOUR SPIT BOILS",
+ "pattern": "what_if",
+ "hook_visual": "mars surface",
+ "claim": "On Mars the water on your tongue would boil because the air is too thin",
+ "lines": [
+  {
+   "text": "The air on Mars is less than one percent as thick as on Earth.",
+   "visual": "mars surface dust",
+   "label": "UNDER 1%"
+  },
+  {
+   "text": "At body temperature, water boils when the pressure drops below about 63 millibars. Mars has about six.",
+   "visual": "boiling water",
+   "label": "10X TOO THIN"
+  },
+  {
+   "text": "It happened to a NASA suit tester in 1966. In a vacuum chamber, he felt the spit on his tongue start to bubble.",
+   "visual": "vacuum chamber",
+   "label": "1966"
+  },
+  {
+   "text": "He passed out after about 15 seconds. They let the air back in, and he was fine.",
+   "visual": "astronaut helmet",
+   "label": "15 SECONDS"
+  },
+  {
+   "text": "And there's nothing to breathe. Martian air is about 95 percent carbon dioxide.",
+   "visual": "mars landscape",
+   "label": "95% CO2"
+  },
+  {
+   "text": "So the first thing every Mars traveler needs is not food. It's pressure.",
+   "visual": "astronaut on mars"
   }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "Water vapor pressure at 37 C = 47 mmHg = 63 millibars. Mars surface about 6.4 millibars. 63 / 6.4 = 10. Mars / Earth = 6.4 / 1,013 = 0.6%."
+ },
+ "question": {
+  "text": "Would you go to Mars?",
+  "a": "Yes",
+  "b": "Never"
+ },
+ "sources": [
+  {
+   "name": "Increase of radiative forcing..., 2022 (Mars: 95.1% CO2, 6.36 mbar)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9125687/",
+   "lines": [
+    0,
+    1,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Guinness World Records, Highest equivalent altitude exposure survived (Jim LeBlanc)",
+   "url": "https://guinnessworldrecords.com/world-records/447311-highest-equivalent-altitude-exposure-survived",
+   "lines": [
+    0,
+    3,
+    4,
+    6
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "swelling skin and 'die within minutes' dropped, no source opened",
+   "real 1966 case added"
+  ]
+ }
 }

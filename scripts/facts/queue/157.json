@@ -1,14 +1,72 @@
 {
-  "id": "157",
-  "topic": "space, Earth and extreme nature",
-  "title": "The Moon Is Slowly Running Away From Us",
-  "hook": "Every year, the Moon drifts about an inch and a half farther from Earth.",
-  "hook_text": "THE MOON IS LEAVING",
-  "lines": [
-    {"text": "Scientists measure it by bouncing lasers off mirrors that Apollo astronauts left on the surface.", "visual": "full moon"},
-    {"text": "The Moon's pull is also slowly making Earth's days a tiny bit longer.", "visual": "moon rising"},
-    {"text": "We always see the same side of the Moon, because it spins exactly once each time it circles us.", "visual": "moon surface"},
-    {"text": "And astronaut footprints up there could last for millions of years, since there's no wind to erase them.", "visual": "astronaut moon"}
-  ],
-  "cta": "Follow for more."
+ "id": "157",
+ "topic": "space, Earth and extreme nature",
+ "title": "The Moon Is Slowly Running Away From Us",
+ "hook": "Every year, the Moon drifts about an inch and a half farther from Earth.",
+ "hook_text": "THE MOON IS LEAVING",
+ "claim": "The Moon drifts about 1.5 inches (3.8 cm) farther from Earth every year",
+ "lines": [
+  {
+   "text": "Scientists measure it by bouncing lasers off reflectors that Apollo astronauts left on the surface.",
+   "visual": "laser beam observatory night sky"
+  },
+  {
+   "text": "Since Apollo 11 landed in 1969, it has moved about seven feet farther away.",
+   "visual": "moon orbit earth",
+   "label": "7 FEET"
+  },
+  {
+   "text": "The tides cause it. They slow Earth's spin and push the Moon outward.",
+   "visual": "ocean tide waves"
+  },
+  {
+   "text": "That makes our days longer too, by about two thousandths of a second every century.",
+   "visual": "clock close up"
+  },
+  {
+   "text": "The footprints are still up there. With no wind, they could last millions of years.",
+   "visual": "astronaut footprint moon"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "3.8 cm per year x 57 years (1969 to 2026) = 217 cm = 7.1 feet."
+ },
+ "sources": [
+  {
+   "name": "NASA, Accuracy of eclipse predictions (lunar laser ranging)",
+   "url": "https://eclipse.gsfc.nasa.gov/SEhelp/ApolloLaser.html",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, Eclipse predictions and Earth's rotation",
+   "url": "https://eclipse.gsfc.nasa.gov/SEhelp/rotation.html",
+   "lines": [
+    3,
+    4
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA NSSDC, 30th anniversary of Apollo 11",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_11_30th.html",
+   "lines": [
+    5
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "'mirrors' -> reflectors",
+   "day lengthening now has a number (2.3 ms per century)",
+   "same-side line cut"
+  ]
+ }
 }

@@ -1,28 +1,64 @@
 {
-  "id": "264",
-  "topic": "space, Earth and extreme nature",
-  "title": "Saturn's Rings Are Thinner Than a Building",
-  "hook": "Saturn's rings are mostly just 30 feet thick.",
-  "hook_text": "ONLY 30 FEET THICK",
-  "hook_visual": "saturn rings",
-  "lines": [
-    {
-      "text": "The ring system reaches up to 175,000 miles out from the planet.",
-      "visual": "saturn planet rings",
-      "label": "175,000 MILES"
-    },
-    {
-      "text": "But in most places they're only about 30 feet thick, about the height of a three story house.",
-      "visual": "three story house",
-      "label": "~30 FEET"
-    },
-    {
-      "text": "They're made of chunks of ice and rock, from grains of dust to boulders as big as houses.",
-      "visual": "ice chunks floating"
-    },
-    {
-      "text": "Scientists think the rings are slowly raining down onto Saturn and could be gone within a few hundred million years.",
-      "visual": "ice particles falling"
-    }
+ "id": "264",
+ "topic": "space, Earth and extreme nature",
+ "title": "Saturn's Rings Are Thinner Than a Building",
+ "hook": "Saturn's main rings are only about 30 feet thick.",
+ "hook_text": "ONLY 30 FEET THICK",
+ "hook_visual": "saturn rings",
+ "claim": "Saturn's main rings are only about 30 feet thick",
+ "lines": [
+  {
+   "text": "The ring system reaches up to 175,000 miles out from the planet.",
+   "visual": "saturn planet rings",
+   "label": "175,000 MILES"
+  },
+  {
+   "text": "But the main rings are typically only about 30 feet thick, about the height of a three story house.",
+   "visual": "three story house",
+   "label": "30 FEET"
+  },
+  {
+   "text": "They're made of chunks of ice and rock, from grains of dust to pieces as big as houses.",
+   "visual": "ice chunks floating"
+  },
+  {
+   "text": "A sheet of paper with the same shape would be about three and a half miles wide.",
+   "visual": "sheet of white paper",
+   "label": "3.5 MILE PAPER"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Ring system width 2 x 282,000 km = 564,000 km; thickness 10 m; ratio 56 million to 1. Paper 0.1 mm x 56 million = 5.6 km = 3.5 miles."
+ },
+ "sources": [
+  {
+   "name": "NASA, Saturn facts",
+   "url": "https://science.nasa.gov/saturn/facts/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, Cassini FAQ (main rings about 10 meters thick or less)",
+   "url": "https://science.nasa.gov/mission/cassini/faq/",
+   "lines": [
+    0,
+    2
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "'mostly' -> 'typically' and 'main rings' as NASA words it",
+   "ring loss moved to script 159"
   ]
+ }
 }

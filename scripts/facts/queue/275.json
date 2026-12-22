@@ -1,29 +1,69 @@
 {
-  "id": "275",
-  "topic": "space, Earth and extreme nature",
-  "title": "How Hot Is the Sun's Core?",
-  "hook": "The center of the Sun is about 15 million degrees Celsius.",
-  "hook_text": "15 MILLION °C",
-  "hook_visual": "sun surface flares",
-  "lines": [
-    {
-      "text": "Down there, the Sun squeezes hydrogen so hard that it fuses into helium.",
-      "visual": "sun core fusion",
-      "label": "H → HELIUM"
-    },
-    {
-      "text": "Every second it turns about 4 million tons of its own mass into energy.",
-      "visual": "solar flare",
-      "label": "4M TONS/SEC"
-    },
-    {
-      "text": "That energy can take many thousands of years to work its way out to the surface.",
-      "visual": "plasma glowing"
-    },
-    {
-      "text": "And it has enough hydrogen left to keep shining for about five billion more years.",
-      "visual": "sun shining sky",
-      "label": "5 BILLION YEARS"
-    }
+ "id": "275",
+ "topic": "space, Earth and extreme nature",
+ "title": "How Hot Is the Sun's Core?",
+ "hook": "The center of the Sun is about 15 million degrees Celsius.",
+ "hook_text": "15 MILLION °C",
+ "hook_visual": "sun surface flares",
+ "claim": "The center of the Sun is about 15 million degrees Celsius",
+ "lines": [
+  {
+   "text": "Down there, the Sun squeezes hydrogen so hard that it fuses into helium.",
+   "visual": "sun core fusion",
+   "label": "H → HELIUM"
+  },
+  {
+   "text": "Every second it turns about 4 million tons of its own mass into energy.",
+   "visual": "solar flare",
+   "label": "4M TONS/SEC"
+  },
+  {
+   "text": "NASA says that energy can take about 170,000 years just to climb out through the inner layers.",
+   "visual": "plasma glowing",
+   "label": "170,000 YEARS"
+  },
+  {
+   "text": "And the Sun should keep shining for about five billion more years.",
+   "visual": "sun shining sky",
+   "label": "5 BILLION YEARS"
+  },
+  {
+   "text": "Even after all that, it will have burned off only about 0.03 percent of its weight.",
+   "visual": "sun surface",
+   "label": "0.03%"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "4 billion kg per second x 31.6 million s per year x 5 billion years = 6.3e26 kg. Sun = 2.0e30 kg. 6.3e26 / 2.0e30 = 0.03%."
+ },
+ "sources": [
+  {
+   "name": "NASA, Sun facts",
+   "url": "https://science.nasa.gov/sun/facts/",
+   "lines": [
+    0,
+    1,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, Basics of space flight, chapter 1",
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/",
+   "lines": [
+    1,
+    2,
+    4
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "'many thousands of years' -> NASA's 170,000 years"
   ]
+ }
 }

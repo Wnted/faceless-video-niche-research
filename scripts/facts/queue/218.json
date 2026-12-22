@@ -1,47 +1,88 @@
 {
-  "id": "218",
-  "topic": "the human body and everyday science",
-  "title": "What If You Held Your Breath as Long as You Could?",
-  "hook": "You cannot hold your breath until you die. Your body will not let you.",
-  "hook_text": "YOUR BODY WINS",
-  "pattern": "what_if",
-  "hook_visual": "man holding breath underwater",
-  "lines": [
-    {
-      "text": "The urge to breathe is not caused by low oxygen. It comes from carbon dioxide building up in your blood.",
-      "visual": "bubbles underwater",
-      "label": "CO2"
-    },
-    {
-      "text": "Most people give up after one or two minutes. Their chest starts to burn and the diaphragm twitches.",
-      "visual": "man gasping"
-    },
-    {
-      "text": "If you keep fighting, oxygen drops until you pass out.",
-      "visual": "fainting"
-    },
-    {
-      "text": "Then your brainstem takes over and starts breathing again on its own. On land, you wake up gasping.",
-      "visual": "brain stem"
-    },
-    {
-      "text": "That is why freedivers never train alone. Under water, that automatic breath pulls in water.",
-      "visual": "freediver"
-    },
-    {
-      "text": "Free divers train for years. The record, set after breathing pure oxygen, is 29 minutes.",
-      "visual": "freediver underwater",
-      "label": "29 MIN"
-    },
-    {
-      "text": "So on land, your body wins every time. Your next breath is not your choice.",
-      "visual": "man breathing deeply"
-    }
-  ],
-  "cta": "Follow for more.",
-  "question": {
-    "text": "How long can you hold it?",
-    "a": "Under 1 minute",
-    "b": "Over 1 minute"
+ "id": "218",
+ "topic": "the human body and everyday science",
+ "title": "What If You Held Your Breath as Long as You Could?",
+ "hook": "You can't hold your breath until you die. Your body won't let you.",
+ "hook_text": "YOUR BODY WINS",
+ "pattern": "what_if",
+ "hook_visual": "man holding breath underwater",
+ "claim": "Your body forces a breath before you can hold it to unconsciousness",
+ "lines": [
+  {
+   "text": "The urge to breathe isn't just about running out of oxygen. Rising carbon dioxide in your blood does a lot of the pushing.",
+   "visual": "man holding breath underwater",
+   "label": "CO2"
+  },
+  {
+   "text": "Studies find that normal people can't even hold it until they pass out. A reflex takes over and forces a breath first.",
+   "visual": "man gasping",
+   "label": "REFLEX"
+  },
+  {
+   "text": "Trained freedivers can push past that, and it's dangerous. Black out underwater without help, and you will likely drown.",
+   "visual": "freediver",
+   "label": "NEVER ALONE"
+  },
+  {
+   "text": "The record is 29 minutes, set in 2025 after breathing pure oxygen.",
+   "visual": "freediver underwater",
+   "label": "29 MINUTES"
+  },
+  {
+   "text": "At a normal 15 breaths a minute, he skipped about 435 breaths in a row.",
+   "visual": "stopwatch",
+   "label": "435 BREATHS"
+  },
+  {
+   "text": "On land, your body wins. Your next breath is not your choice.",
+   "visual": "man breathing deeply"
   }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "29 min 3 s x 15 breaths per minute = 436 breaths, said as about 435. Resting adults breathe roughly 12 to 20 times a minute."
+ },
+ "question": {
+  "text": "How long can you hold it?",
+  "a": "Under 1 minute",
+  "b": "Over 1 minute"
+ },
+ "sources": [
+  {
+   "name": "Parkes 2006, Experimental Physiology: Breath-holding and its breakpoint",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16272264/",
+   "lines": [
+    0,
+    1,
+    2,
+    6
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Mulder et al. 2023: risk of hypoxic blackout in freediving",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10615935/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Guinness World Records, Longest breath hold with oxygen",
+   "url": "https://www.guinnessworldrecords.com/news/2025/9/freediver-holds-breath-underwater-for-almost-half-an-hour-to-smash-iconic-record",
+   "lines": [
+    4
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "wrong for most people: 'keep fighting and you pass out'. Review says the reflex breath comes first",
+   "'the urge is not caused by low oxygen' softened",
+   "'one or two minutes' dropped, no source"
+  ]
+ }
 }
