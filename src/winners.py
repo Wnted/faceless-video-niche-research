@@ -56,11 +56,11 @@ LONG = [
     ("quiz long", "trivia quiz long", "US", "en"),
 ]
 TOP25 = "median of the 25 most viewed"  # NOT a normal result: the search is sorted by views
-# titles/tags that only look on-topic: game maps, battle simulations, find-it puzzles, quiz books, button games
+# titles that only look on-topic: game maps, battle simulations, find-it puzzles, quiz books, button games
 _GAMES = r"\b(gta|minecraft|roblox|fortnite|pubg|bgmi|free ?fire|call of duty|cod|warzone|valorant|brawl stars|clash|among us|gaming|gameplay|gamer|esports)\b"
-_SIMS = r"\bround \d+|\bfights? (for|over|against)\b|\bbattle|\bmarbles?\b|country ?balls?|\bsimulat(ion|or)\b"
+_SIMS = r"\bround \d+|\bfights? (for|over|against)\b|\bbattle|\bmarbles?\b|\bsimulat(ion|or)\b"
 _FIND = r"\bfind (all|the|this|it|\d)|\bodd (one|emoji)|\bspot the\b|\bfind\b.*\bamong\b|emoj[iy] ?find"
-# cohort: (name, query, videoDuration, seconds min/max, on-topic words in title/description/tags, off-topic words in title/tags, views bar)
+# cohort: (name, query, videoDuration, seconds min/max, on-topic words in title/description/tags, off-topic words in title, views bar)
 COHORT_SUBS, COHORT_EVERY_D = 10_000, 7
 COHORT = [
     ("sleep/space long-form", "space documentary for sleep", "long", (1200, 10**6), r"sleep|space|universe|planet|galax|cosmos|astronom|solar system|black hole", _GAMES, 500),
@@ -180,7 +180,7 @@ def is_english(sn):
     title, declared = sn.get("title", ""), sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or ""
     letters = [c for c in title if c.isalpha()]
     if letters and sum(ord(c) > 0x24F for c in letters) / len(letters) > 0.1: return False
-    if guess_lang(title, sn.get("description"), "en") == "hi" or re.search(r"(?i)telugu|tamil|malayalam|kannada|bangla|urdu|español|deutsch", title): return False
+    if guess_lang(title, sn.get("description"), "en") == "hi" or re.search(r"(?i)hindi|telugu|tamil|malayalam|kannada|bangla|urdu|español|deutsch", title): return False
     if declared and declared != "zxx": return declared.lower().startswith("en")
     return len(_FOREIGN.findall(title)) < 2
 
@@ -219,8 +219,7 @@ def cohort(key, now, units):
                     sn, c = v["snippet"], chans.get(v["snippet"]["channelId"], {})
                     dur, subs, life = iso_dur(v["contentDetails"].get("duration")), int(c.get("subscriberCount") or 0), int(c.get("viewCount") or 0)
                     text = " ".join([sn.get("title", ""), (sn.get("description") or "")[:300], " ".join(sn.get("tags") or [])])
-                    head = " ".join([sn.get("title", ""), " ".join(sn.get("tags") or [])])
-                    why = "length" if not lo <= dur <= hi else "language" if not is_english(sn) else "off_topic" if not re.search(topic, text, re.I | re.S) or re.search(off, head, re.I) \
+                    why = "length" if not lo <= dur <= hi else "language" if not is_english(sn) else "off_topic" if not re.search(topic, text, re.I | re.S) or re.search(off, sn.get("title", ""), re.I) \
                         else "channel_size" if not c or c.get("hiddenSubscriberCount") or subs >= COHORT_SUBS or "viewCount" not in v["statistics"] else ""
                     if why:
                         drop[why] += 1

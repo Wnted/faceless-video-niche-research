@@ -25,14 +25,14 @@ class Api:
 def test_filters_and_stats(monkeypatch):
     ok = [v(f"A{i}", "Amazing space facts", n) for i, n in enumerate([10, 100, 1000, 3000])]
     api = Api(ok + [v("LEN", "space facts", 9, "PT10M"), v("OFF", "my cat video", 9), v("BIG", "space facts", 9, ch="BIG"), v("HID", "space facts", 9, ch="HID"),
-                    v("ES", "Datos del espacio space", 9, defaultAudioLanguage="es"), v("HI", "अंतरिक्ष space facts", 9), v("TE", "venus #space #telugu", 9)],
+                    v("ES", "Datos del espacio space", 9, defaultAudioLanguage="es"), v("HI", "अंतरिक्ष space facts", 9), v("TE", "venus #space #telugu", 9), v("HS", "#Earth #HindiScience #SpaceFacts", 9), v("GAME", "Minecraft space facts", 9), v("TAG", "space facts", 1000, tags=["minecraft"])],
               {"BIG": {"subscriberCount": "10000"}, "HID": {"hiddenSubscriberCount": True}})
     monkeypatch.setattr(winners, "get", api.get)
     units = [0]; c = winners.cohort("k", NOW, units)
     assert units[0] == api.units == 5 * 102 and len(c) == 5
     s = c["space Shorts"]
-    assert (s["n"], s["median"], s["p75"], s["share_above_bar"]) == (4, 550, 1500, 0.25)  # 1000 itself is not above 1,000
-    assert s["dropped"] == {"length": 1, "language": 3, "off_topic": 1, "channel_size": 2} and s["found"] == 11
+    assert (s["n"], s["median"], s["p75"], s["share_above_bar"]) == (5, 1000, 1000, 0.2)  # 1000 itself is not above 1,000
+    assert s["dropped"] == {"length": 1, "language": 4, "off_topic": 2, "channel_size": 2} and s["found"] == 14 and s["off_topic_titles"] == ["my cat video", "Minecraft space facts"]
     assert s["median_channel_videos"] == 20 and s["median_subs_per_1k_lifetime_views"] == 2.0
     q = api.searches[0]
     assert q["order"] == "date" and q["publishedAfter"] == "2026-12-09T04:00:00Z" and q["publishedBefore"] == "2026-12-16T04:00:00Z"
@@ -46,7 +46,7 @@ def test_topic_filter():
     for t in ("GTA 8 Map Concept Is Crazy #shorts", "Germany Lost Again? Every Country Fights For Europe - Round 26 #shorts", "Minecraft map build",
               "Capital One credit card trick", "Find South Korea Among 5,000 Flags | Part 8 #geography #flags"): assert not keeps("map Shorts", t), t
     for t in ("France's Longest Border Is With Brazil?! #geography #maps #shorts", "Can Antarctica Cover All 44 Capitals in Europe?",
-              "How Big Is Australia Really? #shorts #geography #maps #australia", "Islands BIGGER Than Whole Countries #geography"): assert keeps("map Shorts", t), t
+              "How many Italys fit inside Brazil #geography #countryballs", "How Big Is Australia Really? #shorts #geography #maps #australia", "Islands BIGGER Than Whole Countries #geography"): assert keeps("map Shorts", t), t
     for t in ("Find all 4 turtles in 5s Pt. 48 #shorts #emoji #puzzle #emojyfind #games #challenge", "Only 1% Find the Odd Emoji challenge", "Emoji Challenge: Find the X"):
         assert not keeps("emoji/flag quiz Shorts", t), t
     for t in ("Only 1% Can Guess All 3 Gulf Countries From Emojis", "Emoji Quiz: 3 Words, 5 Seconds Each!"): assert keeps("emoji/flag quiz Shorts", t), t
