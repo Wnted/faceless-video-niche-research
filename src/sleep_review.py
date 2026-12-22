@@ -7,12 +7,12 @@ python src/sleep_review.py review out/sleep-X.mp4
     From a finished render: contact-NN.jpg (one frame every 20 s, timestamped), a 720p copy small enough for a GitHub
     release (sleep-X-720p.mp4) and review.json (duration, loudness per chapter and its spread).
 Stdlib + requests + Pillow + ffmpeg. No state, no upload."""
-import argparse, io, json, math, os, re, subprocess, sys
+import argparse, io, json, math, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 sys.path.insert(0, str(Path(__file__).parent))
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,19 +66,21 @@ def nasa(q, n):
     return out
 
 
-def candidates(episode, out, n=8, only=None):
+def candidates(episode, out, n=10, only=""):
     import longform_sleep as L
     ep = L.load_episode(next(L.SLEEP_DIR.glob(f"{episode}*.md")))
     qs = [ep["intro_visual"]] + [l["visual"] for c in ep["chapters"] for l in c["lines"]]
-    qs = [q for q in dict.fromkeys(qs) if not only or re.search(only, q)]
+    if only.startswith("="): qs = [q.strip() for q in only[1:].split(";")]  # explicit terms, in the episode or not
+    qs = [q for q in dict.fromkeys(qs) if not only or only[0] == "=" or re.search(only, q)]
     out.mkdir(parents=True, exist_ok=True); res = {}
     for q in qs:
         res[q] = []
         for fn in (pexels, pixabay, nasa):
+            if fn is pixabay: time.sleep(0.7)  # 100 requests a minute
             try: res[q] += fn(q, n)
             except Exception as e: print(f"{fn.__name__} failed for {q!r}: {type(e).__name__} {str(e)[:80].split('key=')[0]}", flush=True)
     (out / "candidates.json").write_text(json.dumps(res, indent=1))
-    tw, th_, per = 200, 113, 6
+    tw, th_, per = 160, 90, 8
 
     def load(c):
         try: return Image.open(io.BytesIO(requests.get(c["thumb"], timeout=30).content)).convert("RGB")
@@ -86,15 +88,17 @@ def candidates(episode, out, n=8, only=None):
     for s in range(0, len(qs), per):
         rows = []
         for q in qs[s:s + per]:
-            for src in ("px", "pb", "nasa"):
-                rows.append((q, [c for c in res[q] if c["id"].startswith(src + ":")]))
+            for src, name in (("px", "Pexels"), ("pb", "Pixabay"), ("nasa", "NASA")):
+                cs = [c for c in res[q] if c["id"].startswith(src + ":")]
+                if cs: rows.append((f"{q}  [{name}]", cs))
+        if not rows: continue
         im = Image.new("RGB", (tw * n, len(rows) * (th_ + 34)), (30, 30, 30)); d = ImageDraw.Draw(im)
         for r, (q, cs) in enumerate(rows):
-            y = r * (th_ + 34); d.text((4, y), f"{q}  [{('Pexels', 'Pixabay', 'NASA')[r % 3]}]", fill=(255, 220, 0), font=_font(14))
+            y = r * (th_ + 34); d.text((4, y), q, fill=(255, 220, 0), font=_font(14))
             with ThreadPoolExecutor(8) as ex:
                 for i, (c, p) in enumerate(zip(cs, ex.map(load, cs))):
-                    if p: im.paste(Image.composite(p.resize((tw - 2, th_)), Image.new("RGB", (tw - 2, th_)), Image.new("L", (tw - 2, th_), 255)), (i * tw, y + 17))
-                    d.text((i * tw + 3, y + 17 + th_), f"{c['id'][:24]} {c['sec']}s", fill=(200, 255, 200), font=_font(11))
+                    if p: im.paste(ImageOps.fit(p, (tw - 2, th_)), (i * tw, y + 17))
+                    d.text((i * tw + 3, y + 17 + th_), f"{i + 1}  {c['id'][:20]} {c['sec'] or ''}", fill=(200, 255, 200), font=_font(11))
         im.save(out / f"cand-{s // per:02d}.jpg", quality=80)
     print(len(qs), "search terms,", sum(map(len, res.values())), "candidates")
 
