@@ -1,0 +1,270 @@
+"""Exact clips per line (src/clip_source.py) and their use in facts.build / scene.still. No network: HTTP is faked."""
+import json, random, subprocess, sys
+from pathlib import Path
+import numpy as np
+import pytest
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+import clip_source as CS, facts, scene, render as R
+
+
+def make_clip(path, color="0x808080", size="320x568", dur=2, pattern=None):
+    src = pattern or f"color=c={color}:s={size}:d={dur}:r=30"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", src, "-t", str(dur), "-pix_fmt", "yuv420p", str(path)], check=True)
+    return path
+
+
+class Resp:
+    def __init__(s, js=None, content=b"", code=200): s.js, s.content, s.status_code, s.ok = js, content, code, code < 400
+    def json(s): return s.js
+
+
+class Web:
+    """Fake Pexels + Pixabay. clips: {id: file bytes}; deleted ids answer 404."""
+    def __init__(s, clips, search=(), deleted=(), tags=None, dark=()):
+        s.clips, s.search, s.deleted, s.tags, s.calls = clips, list(search), set(deleted), tags or {}, []
+
+    def video(s, i):
+        return {"id": i, "url": f"https://www.pexels.com/video/{s.tags.get(i, 'a nice clip').replace(' ', '-')}-{i}/", "duration": 9, "user": {"name": f"maker{i}"},
+                "video_files": [{"height": 1920, "width": 1080, "link": f"file:{i}"}]}
+
+    def get(s, url, params=None, headers=None, timeout=None):
+        s.calls.append(url if url.startswith("file:") else (url, (params or {}).get("query")))
+        if url.startswith("file:"): return Resp(content=s.clips[int(url[5:])])
+        if "pixabay" in url: return Resp({"hits": []})
+        if url.endswith("/search"): return Resp({"videos": [s.video(i) for i in s.search]})
+        i = int(url.rsplit("/", 1)[1])
+        return Resp(code=404) if i in s.deleted or i not in s.clips else Resp(s.video(i))
+
+
+@pytest.fixture(scope="module")
+def stock(tmp_path_factory):
+    """Noisy test patterns: different from each other, bright, > 20 kB; 9 is near-black."""
+    d = tmp_path_factory.mktemp("stock"); z = "s=640x1136:r=30"
+    pats = {1: f"testsrc2={z}", 2: f"mandelbrot={z}", 3: f"rgbtestsrc={z},noise=alls=40", 4: f"smptebars={z},noise=alls=40", 9: f"color=c=0x040404:{z},noise=alls=12"}
+    return {i: make_clip(d / f"s{i}.mp4", pattern=p).read_bytes() for i, p in pats.items()}
+
+
+@pytest.fixture
+def world(tmp_path, monkeypatch, stock):
+    monkeypatch.setattr(CS, "STATE", tmp_path / "state"); monkeypatch.setattr(CS, "BANS", tmp_path / "bans.json")
+    for d in ("NOTES", "PATHS"): monkeypatch.setattr(CS, d, {})
+    monkeypatch.setattr(CS, "SOURCES", []); monkeypatch.setattr(CS, "_run", {})
+    monkeypatch.setattr(sys, "argv", ["make_video.py", "--channel", "facts"]); monkeypatch.delenv("CLIP_CHANNEL", raising=False)
+    monkeypatch.setenv("PEXELS_API_KEY", "k"); monkeypatch.delenv("PIXABAY_API_KEY", raising=False)
+    def web(**kw):
+        w = Web(stock, **kw); monkeypatch.setattr(CS.requests, "get", w.get); return w
+    web.tmp = tmp_path
+    return web
+
+
+def tts(text, voice): return np.zeros(int(R.SR * 1.6), np.float32) + 0.01
+
+
+def script(**line):
+    return {"id": "t1", "topic": "cats", "title": "T", "hook": "Hook line here", "hook_text": "HOOK", "hook_visual": "cat",
+            "lines": [{"text": "First spoken line", "visual": "dog", **line}, {"text": "Second one", "visual": "bird"}]}
+
+
+def build(world, sc, name="v.mp4", **kw):
+    out = world.tmp / name
+    d = facts.build(sc, "x", 0, out, tts, 5, badge=None, size=(270, 480), cta=False, **kw)
+    assert out.exists() and d > 3
+    return out, CS.load("facts")
+
+
+# ---------- specs and resolve ----------
+
+def test_specs_clean():
+    assert CS.specs("px:1") == ["px:1"] and CS.specs(["px:1", "moon", 3, " map:a "]) == ["px:1", "map:a"] and CS.specs(None) == []
+    assert not CS.is_spec("dog: a video") and not CS.is_spec("px:")
+
+
+def test_resolve_pexels_notes_creator(world):
+    world()
+    p = CS.resolve("px:1", 3, world.tmp, False)
+    assert p and Path(p).exists() and CS.spec_of(p) == "px:1"
+    assert CS.NOTES["px:1"]["creator"] == "maker1" and CS.NOTES["px:1"]["url"].endswith("-1/")
+
+
+def test_resolve_pixabay(world, monkeypatch):
+    w = world(); monkeypatch.setenv("PIXABAY_API_KEY", "secret")
+    def get(url, params=None, **k):
+        if url.startswith("file:"): return w.get(url)
+        assert params["id"] == "77"
+        return Resp({"hits": [{"id": 77, "user": "ann", "pageURL": "https://pixabay.com/videos/id-77/", "tags": "moon", "videos": {"medium": {"url": "file:2"}}}]})
+    monkeypatch.setattr(CS.requests, "get", get)
+    assert CS.resolve("pb:77", 3, world.tmp, True) and CS.NOTES["pb:77"]["creator"] == "ann"
+
+
+def test_unknown_or_missing_provider_is_none(world):
+    world()
+    assert CS.resolve("zz:1", 3, world.tmp, False) is None and CS.resolve("nonsense", 3, world.tmp, False) is None
+    monkey = dict(CS.MODULES, nasa="no_such_module_here"); old = CS.MODULES; CS.MODULES = monkey
+    try: assert CS.resolve("nasa:PIA1", 3, world.tmp, False) is None
+    finally: CS.MODULES = old
+
+
+def test_lazy_provider_module_and_credit(world, monkeypatch):
+    world()
+    import types
+    m = types.ModuleType("nasa_fake")
+    def fetch(name, seconds, tmp, landscape):
+        CS.note(f"nasa:{name}", creator="NASA/JPL", url="https://x", source="NASA/JPL")
+        return make_clip(Path(tmp) / "n.mp4")
+    m.fetch = fetch
+    monkeypatch.setitem(sys.modules, "nasa_fake", m); monkeypatch.setitem(CS.MODULES, "nasa", "nasa_fake")
+    p = CS.resolve("nasa:PIA1", 3, world.tmp, False); assert p
+    CS.row(p, "pinned", "a line", 0)
+    monkeypatch.setattr(facts, "LAST_SOURCES", {"px", "nasa"})
+    assert facts.credit() == "Video clips: Pexels and NASA/JPL."
+
+
+def test_provider_error_never_leaks_key(world, monkeypatch, capsys):
+    world(); monkeypatch.setenv("PIXABAY_API_KEY", "SECRET")
+    def boom(*a, **k): raise RuntimeError("url /api/videos/?key=SECRET&id=3 failed")
+    monkeypatch.setattr(CS.requests, "get", boom)
+    assert CS.resolve("pb:3", 3, world.tmp, False) is None and "SECRET" not in capsys.readouterr().out
+
+
+# ---------- build ----------
+
+def test_pinned_id_is_used_and_logged(world):
+    w = world(search=[2, 3, 4])
+    out, log = build(world, script(clips=["px:1"]))
+    c = log[-1]["clips"]; line1 = [x for x in c if x["line"].startswith("First")]
+    assert [x["spec"] for x in line1] == ["px:1"] and line1[0]["how"] == "pinned" and line1[0]["creator"] == "maker1"
+    assert {x["how"] for x in c if not x["line"].startswith("First")} == {"searched"}
+    assert ("https://api.pexels.com/videos/search", "dog") not in w.calls  # never searched for the pinned line
+    assert log[-1]["script"] == "t1" and log[-1]["id"] == "v" and log[-1]["first"] == c[0]["spec"]
+    assert (world.tmp / "v-sheet.jpg").exists() and Image.open(world.tmp / "v-sheet.jpg").width > 300
+
+
+def test_deleted_id_falls_back_to_next_spec_then_search(world):
+    world(search=[2, 3], deleted=[1])
+    _, log = build(world, script(clips=["px:1", "px:4"]))
+    assert [x["spec"] for x in log[-1]["clips"] if x["line"].startswith("First")] == ["px:4"]
+    world(search=[2, 3], deleted=[1])
+    _, log = build(world, script(clips=["px:1"]), "w.mp4")
+    r = [x for x in log[-1]["clips"] if x["line"].startswith("First")][0]
+    assert r["how"] == "searched" and r["query"] == "dog" and r["spec"] in ("px:2", "px:3")
+
+
+def test_hook_pins(world):
+    world(search=[4])
+    sc = script(); sc["hook_clips"] = ["px:3"]
+    assert facts.hook_visual(sc) == "cat" and facts.hook_visual(sc).spec == "px:3"
+    _, log = build(world, sc); assert log[-1]["first"] == "px:3" and log[-1]["clips"][0]["how"] == "pinned"
+    sc = script(hook_clips=["px:2"]); assert CS.hook_clips(sc) == ["px:2"]            # explained chapters pass lines only
+    sc = script(clips=["px:1"]); assert CS.hook_clips(sc) == []                        # own hook search wins
+    del sc["hook_visual"]; assert CS.hook_clips(sc) == ["px:1"]
+    _, log = build(world, sc, "x.mp4")                                                # line 1 repeats it rather than searching
+    assert [x["spec"] for x in log[-1]["clips"]][:2] == ["px:1", "px:1"] and log[-1]["clips"][1]["warn"] == "same"
+
+
+def test_build_without_keys(world, monkeypatch):
+    w = world(); monkeypatch.delenv("PEXELS_API_KEY")
+    _, log = build(world, script(clips=["px:1", "nasa:x"]))
+    assert {x["how"] for x in log[-1]["clips"]} == {"gradient"} and not w.calls and facts.credit() == ""
+
+
+def test_dark_clip_repicked(world, monkeypatch):
+    world(search=[9, 2, 3]); monkeypatch.setattr(CS, "RECENT", 0)
+    class First(random.Random):
+        def choice(self, x): return x[0]
+    monkeypatch.setattr(facts.random, "Random", First)
+    _, log = build(world, script()); specs = [x["spec"] for x in log[-1]["clips"]]
+    assert "px:9" not in specs[:1] and specs[0] == "px:2" and "warn" not in log[-1]["clips"][0]
+
+
+def test_only_dark_clips_still_renders_with_warning(world):
+    world(search=[9])
+    _, log = build(world, script()); assert log[-1]["clips"][0]["spec"] == "px:9" and log[-1]["clips"][0]["warn"] == "dark"
+
+
+def test_fault_thresholds():
+    flat = lambda v: (float(v), np.full((24, 24), v, np.float32))
+    assert CS.fault(flat(10), None) == "dark" and CS.fault(flat(90), None) is None
+    assert CS.fault(flat(90), flat(92)) == "same" and CS.fault(flat(90), flat(140)) is None and CS.fault(None, flat(1)) is None
+
+
+def test_pins_beat_3d(world, monkeypatch):
+    world(search=[2, 3, 4]); got = []
+    monkeypatch.setattr(facts, "plan_3d", lambda segs, m=None: got.extend(s["kind"] for s in segs) or {})
+    build(world, script(clips=["px:1"]), visual_3d="on"); assert got == ["hook", "pinned", "fact"]
+
+
+# ---------- what a search may use ----------
+
+def history(n_videos, ids_, old=0):
+    CS.STATE.mkdir(parents=True, exist_ok=True)
+    e = [{"id": f"o{i}", "ids": ids_} for i in range(old)] + [{"id": f"n{i}", "ids": ["px:777"]} for i in range(n_videos)]
+    CS.log_path("facts").write_text(json.dumps(e))
+
+
+def find(rng=None): return facts.pexels_clip("q", 2, CS.STATE.parent, set(), rng or random.Random(1))
+
+
+def test_60_video_skip(world):
+    world(search=[1, 2])
+    history(CS.RECENT - 1, ["px:1"], old=1)                                             # used 60 videos ago: still skipped
+    assert {CS.spec_of(find(random.Random(i))) for i in range(8)} == {"px:2"}
+    history(CS.RECENT, ["px:1"], old=1)                                                 # 61 videos ago: free again
+    assert {CS.spec_of(find(random.Random(i))) for i in range(12)} == {"px:1", "px:2"}
+
+
+def test_all_used_recently_takes_the_oldest(world):
+    world(search=[1, 2]); CS.STATE.mkdir()
+    CS.log_path("facts").write_text(json.dumps([{"id": "a", "ids": ["px:2"]}, {"id": "b", "ids": ["px:1"]}]))
+    assert CS.spec_of(find()) == "px:2"
+
+
+def test_ban_list(world):
+    world(search=[1, 2]); CS.BANS.write_text(json.dumps({"bans": {"px:1": "wrong planet"}}))
+    assert {CS.spec_of(find(random.Random(i))) for i in range(8)} == {"px:2"}
+    CS.BANS.write_text(json.dumps(["px:1", "px:2"])); assert find() is None
+    assert CS.resolve("px:1", 2, world.tmp, False)                                      # a human's pin is not a search
+
+
+def test_ai_tagged_skipped(world):
+    world(search=[1, 2], tags={1: "ai generated planet"})
+    assert {CS.spec_of(find(random.Random(i))) for i in range(8)} == {"px:2"}
+    assert CS.ai_tagged("moon, ai generated, space") and CS.ai_tagged("made with AI") and CS.ai_tagged("x", True)
+    assert not CS.ai_tagged("thailand, rain, artificial intelligence, robot, maid art")
+
+
+def test_repo_ban_file_is_valid():
+    b = json.loads((CS.ROOT / "data" / "clip_bans.json").read_text())["bans"]
+    assert all(k.split(":")[0] in ("px", "pb") and v for k, v in b.items())
+
+
+# ---------- log ----------
+
+def test_log_one_entry_per_longform_and_compacts(world, monkeypatch, tmp_path):
+    monkeypatch.setattr(sys, "argv", ["src/longform_explained.py", "--out", "out"])
+    r = lambda s: {"spec": s, "how": "pinned", "line": "x", "t": 0}
+    CS.save(tmp_path / "p0.mp4", {}, [r("px:1")]); CS.save(tmp_path / "p1.mp4", {}, [r("px:2")]); CS.save(tmp_path / "p1.mp4", {}, [r("px:3")])
+    e = CS.load("facts"); assert len(e) == 1 and CS.ids(e[0]) == ["px:1", "px:3"] and e[0]["id"].startswith("longform_explained-")
+    monkeypatch.setattr(sys, "argv", ["make_video.py", "--channel", "facts_es"])
+    for i in range(CS.KEEP + 5): CS.save(tmp_path / f"s{i}.mp4", {"id": i}, [r(f"px:{i}")])
+    e = CS.load(); assert len(e) == CS.KEEP and "clips" in e[-1] and "clips" not in e[0] and e[0]["ids"] == ["px:5"] and e[0]["first"] == "px:5"
+    assert len(CS.recent()) == CS.RECENT and len(CS.load("facts")) == 1
+
+
+def test_space_grade():
+    g = CS.space_grade("eq=brightness=-0.06:saturation=1.15", "space, Earth and extreme nature")
+    assert "brightness=0.000" in g and "gamma=1.2" in g and "saturation=1.15" in g
+    assert CS.space_grade("eq=brightness=-0.06", "food") == "eq=brightness=-0.06" and "gamma=1.2" in facts._jitter(g, random.Random(1))
+
+
+# ---------- scene ----------
+
+def test_scene_still_uses_pin_then_search(world):
+    world(search=[2], deleted=[4]); used = set()
+    im, fp = scene.still("dog", world.tmp, used, random.Random(1), 0, ["px:3"])
+    assert im.size == (1920, 1080) and fp and CS.spec_of(scene.LAST_PICK[0]) == "px:3" and scene.LAST_PICK[1] == "pinned"
+    scene.still("dog", world.tmp, used, random.Random(1), 1, ["px:4"])
+    assert CS.spec_of(scene.LAST_PICK[0]) == "px:2" and scene.LAST_PICK[1] == "searched"
+    scene.still("dog", world.tmp, {("px", 2)}, random.Random(1), 2)
+    assert scene.LAST_PICK == (None, "gradient")

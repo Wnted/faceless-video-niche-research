@@ -36,6 +36,54 @@ def sheet(mp4, out, times, width=270, cols=6):
     return info
 
 
+def _wrap(dr, text, font, width, lines):
+    out, cur = [], ""; text = str(text)
+    sep = "" if re.search(r"[\u3040-\u30ff]", text) else " "  # Japanese has no spaces: wrap by character
+    for w in (text if not sep else text.split()):
+        t = f"{cur}{sep}{w}".strip()
+        if dr.textlength(t, font=font) <= width or not cur: cur = t
+        else: out.append(cur); cur = w
+    out.append(cur)
+    return out if len(out) <= lines else out[:lines - 1] + [out[lines - 1] + " ..."]
+
+
+def _font(size, text=""):
+    """Inter for Latin text; the Noto fonts when the spoken line is Japanese or Hindi."""
+    f = "NotoSansJP-Black.ttf" if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", text) else "NotoSansDevanagari-Black.ttf" if re.search(r"[\u0900-\u097f]", text) else "Inter-Bold.otf"
+    try: return ImageFont.truetype(str(Path(__file__).resolve().parent.parent / "assets/fonts" / f), size)
+    except Exception: return ImageFont.load_default(size)
+
+
+
+def clip_sheet(mp4, out, rows, title="", cols=5):
+    """One tile per clip of a finished render: the frame a viewer sees in the middle of the cut, its time, the clip id,
+    how it was chosen (green PINNED, orange SEARCHED) and the sentence spoken over it. rows = facts.LAST_CLIPS."""
+    info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration",
+                                      "-of", "json", str(mp4)], capture_output=True, text=True).stdout)
+    W, H, dur = info["streams"][0]["width"], info["streams"][0]["height"], float(info["format"]["duration"])
+    w = 300 if H > W else 420; h = round(w * H / W); th = 128; f, fb = _font(15), _font(17)
+    cols = min(cols if H > W else 4, len(rows)); n = -(-len(rows) // cols)
+    sheet_ = Image.new("RGB", (cols * (w + 8) + 8, 40 + n * (h + th + 8)), (24, 24, 28)); d = ImageDraw.Draw(sheet_)
+    d.text((10, 9), f"{title}  |  {Path(mp4).name}  |  {len(rows)} clips, {dur:.0f} s", font=_font(20, title), fill=(255, 255, 255))
+    tmp = Path(tempfile.mkdtemp())
+    for i, r in enumerate(rows):
+        end = rows[i + 1]["t"] if i + 1 < len(rows) else dur
+        t = min((r["t"] + end) / 2, max(0.0, dur - 0.1)); fp = tmp / f"{i}.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1", "-vf", f"scale={w}:{h}", str(fp)], check=False)
+        x, y = 8 + (i % cols) * (w + 8), 40 + (i // cols) * (h + th + 8)
+        if fp.exists(): sheet_.paste(Image.open(fp).convert("RGB"), (x, y))
+        d.rectangle([x, y, x + 88, y + 24], fill=(0, 0, 0)); d.text((x + 4, y + 3), f"{i + 1}  {t:.1f}s", font=fb, fill=(255, 255, 0))
+        col = {"pinned": (90, 230, 120), "3d": (120, 180, 255)}.get(r["how"], (255, 170, 60))
+        d.text((x + 2, y + h + 3), f"{r['how'].upper()} {r.get('spec') or ''}", font=fb, fill=col)
+        yy = y + h + 25
+        fl = _font(15, r["line"])
+        for ln in _wrap(d, r["line"], fl, w - 4, 3): d.text((x + 2, yy), ln, font=fl, fill=(255, 255, 255)); yy += 18
+        foot = (f"WARNING {r['warn']}  " if r.get("warn") else "") + (f"search: {r['query']}" if r.get("query") else r.get("shows", ""))
+        for ln in _wrap(d, foot, f, w - 4, 2): d.text((x + 2, yy), ln, font=f, fill=(255, 110, 110) if r.get("warn") else (165, 165, 175)); yy += 18
+    sheet_.save(out, quality=84)
+    return out
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("video"); ap.add_argument("out")
     ap.add_argument("--times", default="0,0.5,1,2,3,5,8,12,16,20,25,30"); ap.add_argument("--width", type=int, default=270)

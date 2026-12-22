@@ -1,0 +1,4 @@
+{
+ "_about": "Stock clips a search must never pick: \"px:<id>\" or \"pb:<id>\" -> why. Pinned clips are not checked against this list. Read by src/clip_source.py bans().",
+ "bans": {}
+}

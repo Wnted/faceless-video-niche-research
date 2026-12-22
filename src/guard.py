@@ -17,7 +17,14 @@ def title_pattern(title):
 
 def fingerprint(title, hook_layout=None, caption_look=None, voice=None, theme_format=None, first_clip=None):
     return {"title_pattern": title_pattern(title), "hook_layout": _s(hook_layout), "caption_look": _s(caption_look),
-            "voice": _s(voice), "theme_format": _s(theme_format), "first_clip": _s(first_clip).lower() if first_clip else None}
+            "voice": _s(voice), "theme_format": _s(theme_format), "first_clip": clip_id(first_clip)}
+
+
+def clip_id(x):
+    """The real clip id of a first clip ("px:123"): x itself, or the clip pinned for a search text (facts.hook_visual).
+    A bare search text is not an id: two different words can show the same clip, so it counts as unknown."""
+    x = getattr(x, "spec", None) or x
+    return str(x).strip().lower() if x and re.match(r"^[a-z0-9]+:\S+$", str(x).strip(), re.I) else None
 
 
 def _s(x): return None if x is None else str(x)
@@ -62,10 +69,14 @@ def _diff(a, b): return ", ".join(f"{k} {a.get(k)}->{b[k]}" for k in b if a.get(
 
 
 def load_history(made_path, videos_path):
-    """Fingerprints of the channel's last uploads: state/made*.json first, state/videos*.json as fallback."""
+    """Fingerprints of the channel's last uploads: state/made*.json first, state/videos*.json as fallback.
+    first_clip = the clip that was really on screen, from state/clips_<channel>.json (older records only hold search words)."""
+    try: shown = {str(e["script"]): e.get("first") for e in json.loads(made_path.with_name(made_path.name.replace("made", "clips", 1)).read_text()) if e.get("script")}
+    except Exception: shown = {}
     for p in (made_path, videos_path):
         try: items = json.loads(p.read_text())
         except Exception: continue
-        h = [x["fp"] for x in items if isinstance(x, dict) and x.get("fp")]
+        h = [{**x["fp"], "first_clip": clip_id(shown.get(str(x.get("script"))) or x["fp"].get("first_clip"))}
+             for x in items if isinstance(x, dict) and x.get("fp")]
         if h: return h[-WINDOW:]
     return []
