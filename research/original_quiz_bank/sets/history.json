@@ -1,0 +1,855 @@
+[
+ {
+  "id": "history-01",
+  "theme": "History's Strange Moments",
+  "q": "What did Australia's army fight with machine guns in 1932?",
+  "options": [
+   "Dingoes",
+   "Emus",
+   "Kangaroos",
+   "Rabbits"
+  ],
+  "answer": "Emus",
+  "difficulty": 1,
+  "why": "The birds dodged the gunfire so well that the embarrassed soldiers were soon withdrawn.",
+  "source": "https://en.wikipedia.org/wiki/Emu_War",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-02",
+  "theme": "History's Strange Moments",
+  "q": "What buried the Roman city of Pompeii in the year 79?",
+  "options": [
+   "A desert sandstorm",
+   "A giant landslide",
+   "A huge flood",
+   "A volcanic eruption"
+  ],
+  "answer": "A volcanic eruption",
+  "difficulty": 1,
+  "why": "Plaster poured into hollows in the hardened ash revealed how victims lay when they died.",
+  "source": "https://archaeology.org/issues/online/features/pompeiis-dead-reimagined/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-03",
+  "theme": "History's Strange Moments",
+  "q": "What was hidden inside the legendary Trojan Horse?",
+  "options": [
+   "Greek soldiers",
+   "Hungry lions",
+   "Poisoned food",
+   "Stolen gold"
+  ],
+  "answer": "Greek soldiers",
+  "difficulty": 1,
+  "why": "Homer's Iliad never tells this famous part, because the poem ends before the city falls.",
+  "source": "https://en.wikipedia.org/wiki/Trojan_Horse",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-04",
+  "theme": "History's Strange Moments",
+  "q": "What did angry colonists dump into Boston Harbor in 1773?",
+  "options": [
+   "Coffee",
+   "Rum",
+   "Sugar",
+   "Tea"
+  ],
+  "answer": "Tea",
+  "difficulty": 1,
+  "why": "The cargo belonged to a British company but was grown in China, and some was green.",
+  "source": "https://www.bostonteapartyship.com/tea-blog/types-of-teas-destroyed",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-05",
+  "theme": "History's Strange Moments",
+  "q": "What did ancient Romans use to help wash their clothes?",
+  "options": [
+   "Olive oil",
+   "Red wine",
+   "Sour milk",
+   "Stale urine"
+  ],
+  "answer": "Stale urine",
+  "difficulty": 1,
+  "why": "It breaks down into ammonia, which cuts through grease, and Emperor Vespasian even taxed it.",
+  "source": "https://www.thecollector.com/human-urine-valuable-historical-commodity/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-06",
+  "theme": "History's Strange Moments",
+  "q": "What sticky liquid flooded a Boston neighborhood in 1919?",
+  "options": [
+   "Honey",
+   "Maple syrup",
+   "Melted chocolate",
+   "Molasses"
+  ],
+  "answer": "Molasses",
+  "difficulty": 1,
+  "why": "A storage tank burst, and the first wave may have moved at 35 miles per hour.",
+  "source": "https://en.wikipedia.org/wiki/Great_Molasses_Flood",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-07",
+  "theme": "History's Strange Moments",
+  "q": "What happened after a spokesman's press conference mix-up in 1989?",
+  "options": [
+   "Nelson Mandela was freed",
+   "The Berlin Wall opened",
+   "The Gulf War began",
+   "The Soviet Union collapsed"
+  ],
+  "answer": "The Berlin Wall opened",
+  "difficulty": 1,
+  "why": "He had barely read his note about new travel rules, and crowds rushed to the border.",
+  "source": "https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-08",
+  "theme": "History's Strange Moments",
+  "q": "What did plague doctors stuff into their beaked masks?",
+  "options": [
+   "Animal bones",
+   "Dried herbs",
+   "Live leeches",
+   "Silver coins"
+  ],
+  "answer": "Dried herbs",
+  "difficulty": 1,
+  "why": "They blamed disease on foul air, so pleasant scents seemed like sensible protection.",
+  "source": "https://www.nationalgeographic.com/history/article/plague-doctors-beaked-masks-coronavirus",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-09",
+  "theme": "History's Strange Moments",
+  "q": "Which animals were mummified for the Egyptian goddess Bastet?",
+  "options": [
+   "Baboons",
+   "Cats",
+   "Crocodiles",
+   "Falcons"
+  ],
+  "answer": "Cats",
+  "difficulty": 1,
+  "why": "Worshippers bought them as temple offerings, so priests killed some just to supply the trade.",
+  "source": "https://museums.bristol.gov.uk/narratives.php?irn=11314",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-10",
+  "theme": "History's Strange Moments",
+  "q": "Which landmark did a con man \"sell\" for scrap in 1925?",
+  "options": [
+   "Big Ben",
+   "The Brooklyn Bridge",
+   "The Colosseum",
+   "The Eiffel Tower"
+  ],
+  "answer": "The Eiffel Tower",
+  "difficulty": 1,
+  "why": "Victor Lustig got away with it, then returned to try the same trick on new buyers.",
+  "source": "https://www.smithsonianmag.com/history/man-who-sold-eiffel-tower-twice-180958370/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-11",
+  "theme": "History's Strange Moments",
+  "q": "Which famous painting was stolen from the Louvre in 1911?",
+  "options": [
+   "Mona Lisa",
+   "The Night Watch",
+   "The Scream",
+   "The Starry Night"
+  ],
+  "answer": "Mona Lisa",
+  "difficulty": 1,
+  "why": "Police even questioned Pablo Picasso, but the thief was a handyman who had worked there.",
+  "source": "https://www.history.com/articles/the-heist-that-made-the-mona-lisa-famous",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-12",
+  "theme": "History's Strange Moments",
+  "q": "What did athletes usually wear at the ancient Greek Olympics?",
+  "options": [
+   "Leather armor",
+   "Linen tunics",
+   "Nothing at all",
+   "Woolen robes"
+  ],
+  "answer": "Nothing at all",
+  "difficulty": 1,
+  "why": "Our word gymnasium comes from the Greek word gymnos, which means naked.",
+  "source": "https://www.open.edu/openlearn/history-the-arts/the-ancient-olympics-bridging-past-and-present/content-section-4",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-13",
+  "theme": "History's Strange Moments",
+  "q": "Which of these did real Vikings probably never use?",
+  "options": [
+   "Battle axes",
+   "Horned helmets",
+   "Longships",
+   "Wooden shields"
+  ],
+  "answer": "Horned helmets",
+  "difficulty": 1,
+  "why": "Costumes made for a Wagner opera in 1876 helped plant that picture in our heads.",
+  "source": "https://www.history.com/articles/did-vikings-really-wear-horned-helmets",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-14",
+  "theme": "History's Strange Moments",
+  "q": "Which flower bulbs sold for wild prices in 1630s Holland?",
+  "options": [
+   "Daffodils",
+   "Lilies",
+   "Roses",
+   "Tulips"
+  ],
+  "answer": "Tulips",
+  "difficulty": 1,
+  "why": "The most prized striped petals were caused by a virus that slowly weakened the plant.",
+  "source": "https://en.wikipedia.org/wiki/Tulip_breaking_virus",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-15",
+  "theme": "History's Strange Moments",
+  "q": "Which birds carried army messages in World War One?",
+  "options": [
+   "Owls",
+   "Parrots",
+   "Pigeons",
+   "Seagulls"
+  ],
+  "answer": "Pigeons",
+  "difficulty": 1,
+  "why": "Cher Ami, badly wounded in service, received a French medal and is kept at the Smithsonian.",
+  "source": "https://en.wikipedia.org/wiki/Cher_Ami",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-16",
+  "theme": "History's Strange Moments",
+  "q": "Where did the Great Fire of London start in 1666?",
+  "options": [
+   "A bakery",
+   "A candle shop",
+   "A church",
+   "A theater"
+  ],
+  "answer": "A bakery",
+  "difficulty": 1,
+  "why": "The Lord Mayor was woken within an hour but scoffed that it was nothing serious.",
+  "source": "https://www.thegazette.co.uk/all-notices/content/103806",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-17",
+  "theme": "History's Strange Moments",
+  "q": "What did the United States ban nationwide in 1920?",
+  "options": [
+   "Alcohol sales",
+   "Card games",
+   "Coffee sales",
+   "Tobacco sales"
+  ],
+  "answer": "Alcohol sales",
+  "difficulty": 1,
+  "why": "Doctors could still legally prescribe whiskey, and about 15,000 applied for permits within six months.",
+  "source": "https://www.smithsonianmag.com/history/during-prohibition-your-doctor-could-write-you-prescription-booze-180947940/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-18",
+  "theme": "History's Strange Moments",
+  "q": "What did crowds in Strasbourg do for weeks in 1518?",
+  "options": [
+   "Dance",
+   "Laugh",
+   "Sing",
+   "Sleep"
+  ],
+  "answer": "Dance",
+  "difficulty": 1,
+  "why": "City leaders thought more of it was the cure, so they hired musicians and built a stage.",
+  "source": "https://www.history.com/articles/what-was-the-dancing-plague-of-1518",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-19",
+  "theme": "History's Strange Moments",
+  "q": "Which fruit did people in 1700s Britain rent for dinner parties?",
+  "options": [
+   "Banana",
+   "Mango",
+   "Orange",
+   "Pineapple"
+  ],
+  "answer": "Pineapple",
+  "difficulty": 2,
+  "why": "The same one was sent back the next day and hired out again until it finally rotted.",
+  "source": "https://www.ianvisits.co.uk/articles/when-lononders-would-rent-pineapples-instead-of-eating-them-36529",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-20",
+  "theme": "History's Strange Moments",
+  "q": "Which country fought an 1896 war with Zanzibar lasting under an hour?",
+  "options": [
+   "Britain",
+   "France",
+   "Germany",
+   "Portugal"
+  ],
+  "answer": "Britain",
+  "difficulty": 2,
+  "why": "Zanzibar had about 500 people killed or wounded, while the winners had one injured sailor.",
+  "source": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-21",
+  "theme": "History's Strange Moments",
+  "q": "Which body part gave a 1739 British war with Spain its name?",
+  "options": [
+   "Ear",
+   "Nose",
+   "Thumb",
+   "Tooth"
+  ],
+  "answer": "Ear",
+  "difficulty": 2,
+  "why": "Captain Jenkins lost his in 1731, but a historian only coined the war's name in 1858.",
+  "source": "https://en.wikipedia.org/wiki/War_of_Jenkins%27_Ear",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-22",
+  "theme": "History's Strange Moments",
+  "q": "Which animal did the CIA wire for sound in the 1960s?",
+  "options": [
+   "Cat",
+   "Monkey",
+   "Parrot",
+   "Squirrel"
+  ],
+  "answer": "Cat",
+  "difficulty": 2,
+  "why": "The microphone went in its ear canal, but the agency decided the idea was impractical.",
+  "source": "https://en.wikipedia.org/wiki/Acoustic_Kitty",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-23",
+  "theme": "History's Strange Moments",
+  "q": "What was the US Secret Service first created to do in 1865?",
+  "options": [
+   "Catch foreign spies",
+   "Guard the gold reserves",
+   "Protect the president",
+   "Stop counterfeit money"
+  ],
+  "answer": "Stop counterfeit money",
+  "difficulty": 2,
+  "why": "Up to a third of the cash in circulation was fake, and bodyguard duty came decades later.",
+  "source": "https://www.secretservice.gov/about/history",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Protect the president"
+ },
+ {
+  "id": "history-24",
+  "theme": "History's Strange Moments",
+  "q": "Which soft drink was invented in Nazi Germany?",
+  "options": [
+   "Dr Pepper",
+   "Fanta",
+   "Pepsi",
+   "Sprite"
+  ],
+  "answer": "Fanta",
+  "difficulty": 2,
+  "why": "Cut off from cola syrup, its makers used leftovers such as whey and apple pulp.",
+  "source": "https://en.wikipedia.org/wiki/Fanta",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-25",
+  "theme": "History's Strange Moments",
+  "q": "What did Pope Stephen VI put on trial in 897?",
+  "options": [
+   "A corpse",
+   "A horse",
+   "A painting",
+   "A statue"
+  ],
+  "answer": "A corpse",
+  "difficulty": 2,
+  "why": "It was the body of an earlier pope, dressed in robes and propped up on a throne.",
+  "source": "https://en.wikipedia.org/wiki/Cadaver_Synod",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-26",
+  "theme": "History's Strange Moments",
+  "q": "Which animal was tried and hanged in Falaise, France, in 1386?",
+  "options": [
+   "A bull",
+   "A dog",
+   "A pig",
+   "A wolf"
+  ],
+  "answer": "A pig",
+  "difficulty": 2,
+  "why": "Accounts say it wore human clothes, and a receipt for the executioner's fee was recorded.",
+  "source": "https://en.wikipedia.org/wiki/Animal_trial",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-27",
+  "theme": "History's Strange Moments",
+  "q": "Which country's prime minister vanished while swimming in 1967?",
+  "options": [
+   "Australia",
+   "Canada",
+   "Ireland",
+   "New Zealand"
+  ],
+  "answer": "Australia",
+  "difficulty": 2,
+  "why": "Harold Holt was never found, and a Melbourne swimming pool was later named in his memory.",
+  "source": "https://www.naa.gov.au/explore-collection/australias-prime-ministers/harold-holt/after-office",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-28",
+  "theme": "History's Strange Moments",
+  "q": "Which country jumped from September 2 to September 14 in 1752?",
+  "options": [
+   "Britain",
+   "France",
+   "Italy",
+   "Spain"
+  ],
+  "answer": "Britain",
+  "difficulty": 2,
+  "why": "Tales of mobs rioting to get their lost days back are now considered mostly a myth.",
+  "source": "https://www.historic-uk.com/HistoryUK/HistoryofBritain/Give-us-our-eleven-days/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-29",
+  "theme": "History's Strange Moments",
+  "q": "Which animal at Edinburgh Zoo did Norway knight in 2008?",
+  "options": [
+   "A penguin",
+   "A polar bear",
+   "A reindeer",
+   "A sea lion"
+  ],
+  "answer": "A penguin",
+  "difficulty": 2,
+  "why": "The name Nils Olav passes from bird to bird, and in 2023 its holder became a general.",
+  "source": "https://en.wikipedia.org/wiki/Nils_Olav",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-30",
+  "theme": "History's Strange Moments",
+  "q": "Which animal did Polish soldiers enlist in World War Two?",
+  "options": [
+   "A bear",
+   "A camel",
+   "A lion",
+   "An elephant"
+  ],
+  "answer": "A bear",
+  "difficulty": 2,
+  "why": "Wojtek got a paybook and serial number to get around rules against taking animals along.",
+  "source": "https://en.wikipedia.org/wiki/Wojtek_(bear)",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-31",
+  "theme": "History's Strange Moments",
+  "q": "What pushed Britain's Parliament to fix the Thames in 1858?",
+  "options": [
+   "A deadly flood",
+   "A deadly smog",
+   "A great fire",
+   "A terrible stink"
+  ],
+  "answer": "A terrible stink",
+  "difficulty": 2,
+  "why": "Curtains were soaked in chemicals to hide it, and London soon got a giant sewer network.",
+  "source": "https://www.londonmuseum.org.uk/collections/london-stories/great-stink-of-1858/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-32",
+  "theme": "History's Strange Moments",
+  "q": "What flooded a London neighborhood and killed eight in 1814?",
+  "options": [
+   "Beer",
+   "Hot tar",
+   "Milk",
+   "Olive oil"
+  ],
+  "answer": "Beer",
+  "difficulty": 2,
+  "why": "The disaster was ruled an act of God, so the brewery paid the victims' families nothing.",
+  "source": "https://www.history.com/articles/london-beer-flood",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-33",
+  "theme": "History's Strange Moments",
+  "q": "Which animals did the US test as firebomb carriers in the 1940s?",
+  "options": [
+   "Bats",
+   "Foxes",
+   "Rats",
+   "Squirrels"
+  ],
+  "answer": "Bats",
+  "difficulty": 2,
+  "why": "Some armed ones escaped in 1943 and burned part of a brand new American airfield.",
+  "source": "https://en.wikipedia.org/wiki/Bat_bomb",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-34",
+  "theme": "History's Strange Moments",
+  "q": "What were Britain's \"knocker-ups\" paid to do?",
+  "options": [
+   "Collect unpaid rent",
+   "Fight in boxing rings",
+   "Repair front doors",
+   "Wake people for work"
+  ],
+  "answer": "Wake people for work",
+  "difficulty": 2,
+  "why": "Most tapped windows with long poles, but Mary Smith shot dried peas through a tube.",
+  "source": "https://en.wikipedia.org/wiki/Knocker-up",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-35",
+  "theme": "History's Strange Moments",
+  "q": "Which Victorian dress color came from mixing copper and arsenic?",
+  "options": [
+   "Black",
+   "Green",
+   "Purple",
+   "Yellow"
+  ],
+  "answer": "Green",
+  "difficulty": 2,
+  "why": "Matilda Scheurer, who dusted fake leaves with the same powder, died of poisoning at 19.",
+  "source": "https://www.theparisreview.org/blog/2018/05/02/scheeles-green-the-color-of-fake-foliage-and-death/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-36",
+  "theme": "History's Strange Moments",
+  "q": "What was ground up to make a brown paint for Victorian artists?",
+  "options": [
+   "Burnt coffee beans",
+   "Dinosaur bones",
+   "Dried leeches",
+   "Egyptian mummies"
+  ],
+  "answer": "Egyptian mummies",
+  "difficulty": 2,
+  "why": "Painter Edward Burne-Jones reportedly held a garden funeral for his tube when he found out.",
+  "source": "https://en.wikipedia.org/wiki/Mummy_brown",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-37",
+  "theme": "History's Strange Moments",
+  "q": "What did Emperor Caligula reportedly want to make a consul?",
+  "options": [
+   "His barber",
+   "His chef",
+   "His horse",
+   "His pet lion"
+  ],
+  "answer": "His horse",
+  "difficulty": 2,
+  "why": "The favorite already had a marble stall, an ivory manger and slaves of its own.",
+  "source": "https://www.history.com/articles/did-caligula-really-make-his-horse-a-consul",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-38",
+  "theme": "History's Strange Moments",
+  "q": "How did Julius Caesar react to the ransom his kidnappers set?",
+  "options": [
+   "He offered them his ship",
+   "He refused to be ransomed",
+   "He said it was too high",
+   "He said it was too low"
+  ],
+  "answer": "He said it was too low",
+  "difficulty": 2,
+  "why": "The pirates wanted 20 talents, he promised 50, and he later had them crucified.",
+  "source": "https://www.livius.org/sources/content/plutarch/plutarchs-caesar/caesar-and-the-pirates/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-39",
+  "theme": "History's Strange Moments",
+  "q": "Which event was closest in time to Cleopatra's life?",
+  "options": [
+   "Building the Great Pyramid",
+   "The first Moon landing",
+   "The invention of writing",
+   "The unification of Egypt"
+  ],
+  "answer": "The first Moon landing",
+  "difficulty": 3,
+  "why": "Giza's biggest monument was already about 2,500 years old when she died in 30 BC.",
+  "source": "https://www.iflscience.com/cleopatra-lived-closer-in-time-to-the-artemis-ii-launch-than-to-the-construction-of-the-pyramids-83380",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Building the Great Pyramid"
+ },
+ {
+  "id": "history-40",
+  "theme": "History's Strange Moments",
+  "q": "Which of these already existed in the year 1100?",
+  "options": [
+   "China's Ming dynasty",
+   "Machu Picchu",
+   "Teaching at Oxford",
+   "The Aztec capital"
+  ],
+  "answer": "Teaching at Oxford",
+  "difficulty": 3,
+  "why": "Lessons there date back to at least 1096, more than two centuries before Tenochtitlan was founded.",
+  "source": "https://www.smithsonianmag.com/smart-news/oxford-university-is-older-than-the-aztecs-1529607/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "The Aztec capital"
+ },
+ {
+  "id": "history-41",
+  "theme": "History's Strange Moments",
+  "q": "Which food strengthened the mortar in parts of the Great Wall?",
+  "options": [
+   "Boiled noodles",
+   "Soybeans",
+   "Sticky rice",
+   "Wild honey"
+  ],
+  "answer": "Sticky rice",
+  "difficulty": 3,
+  "why": "Its starch keeps the lime crystals small, which makes the joints stronger and more water resistant.",
+  "source": "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-42",
+  "theme": "History's Strange Moments",
+  "q": "How did Fred Lorz cover part of the 1904 Olympic marathon?",
+  "options": [
+   "In a car",
+   "On a bicycle",
+   "On a horse",
+   "On a train"
+  ],
+  "answer": "In a car",
+  "difficulty": 3,
+  "why": "The official winner was hardly cleaner, since his trainers gave him strychnine and brandy.",
+  "source": "https://www.smithsonianmag.com/history/the-1904-olympic-marathon-may-have-been-the-strangest-ever-14910747/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-43",
+  "theme": "History's Strange Moments",
+  "q": "What could Americans claim islands for under an 1856 law?",
+  "options": [
+   "Bird droppings",
+   "Gold",
+   "Pearls",
+   "Whale oil"
+  ],
+  "answer": "Bird droppings",
+  "difficulty": 3,
+  "why": "The stuff was prized as farm fertilizer, and several tiny Pacific islands became American this way.",
+  "source": "https://en.wikipedia.org/wiki/Guano_Islands_Act",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-44",
+  "theme": "History's Strange Moments",
+  "q": "Where was the volcano behind 1816's \"year without a summer\"?",
+  "options": [
+   "Iceland",
+   "Indonesia",
+   "Italy",
+   "Japan"
+  ],
+  "answer": "Indonesia",
+  "difficulty": 3,
+  "why": "The gloomy weather kept Mary Shelley indoors by Lake Geneva, where she dreamed up Frankenstein.",
+  "source": "https://scied.ucar.edu/shortcontent/mount-tambora-and-year-without-summer",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-45",
+  "theme": "History's Strange Moments",
+  "q": "What did France start building in 1918 to fool German bombers?",
+  "options": [
+   "A cardboard navy",
+   "A fake Paris",
+   "A painted river",
+   "An inflatable army"
+  ],
+  "answer": "A fake Paris",
+  "difficulty": 3,
+  "why": "The air raids ended before the lights and canvas were ready, so it was quietly torn down.",
+  "source": "https://historynet.com/faux-paris-1918/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-46",
+  "theme": "History's Strange Moments",
+  "q": "WWII pilots' night hits were credited to carrots. What really helped?",
+  "options": [
+   "Captured maps",
+   "Night goggles",
+   "Radar",
+   "Stronger coffee"
+  ],
+  "answer": "Radar",
+  "difficulty": 3,
+  "why": "Pilot John Cunningham became famous as Cat's Eyes while the new gadget on his plane stayed secret.",
+  "source": "https://www.smithsonianmag.com/history/a-wwii-propaganda-campaign-popularized-the-myth-that-carrots-help-you-see-in-the-dark-28812484/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-47",
+  "theme": "History's Strange Moments",
+  "q": "Which country fought Honduras in the 1969 \"Football War\"?",
+  "options": [
+   "Costa Rica",
+   "El Salvador",
+   "Guatemala",
+   "Nicaragua"
+  ],
+  "answer": "El Salvador",
+  "difficulty": 3,
+  "why": "Heated qualifying matches lit the fuse, but the real quarrel was over land and migrants.",
+  "source": "https://en.wikipedia.org/wiki/Football_War",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-48",
+  "theme": "History's Strange Moments",
+  "q": "What did a Soviet warning system mistake for missiles in 1983?",
+  "options": [
+   "A flock of geese",
+   "A weather balloon",
+   "Sunlight on clouds",
+   "The rising Moon"
+  ],
+  "answer": "Sunlight on clouds",
+  "difficulty": 3,
+  "why": "Officer Stanislav Petrov doubted the alarm because nobody starts a nuclear war with only five missiles.",
+  "source": "https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-49",
+  "theme": "History's Strange Moments",
+  "q": "What was left in Giza pyramid builders' tombs for the afterlife?",
+  "options": [
+   "Beer and bread",
+   "Gold and silver",
+   "Milk and honey",
+   "Wine and figs"
+  ],
+  "answer": "Beer and bread",
+  "difficulty": 3,
+  "why": "Burials this respectful helped convince archaeologists that the builders were paid workers, not slaves.",
+  "source": "https://www.cbc.ca/technology/story/2010/01/11/tech-egypt-pyramid.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-50",
+  "theme": "History's Strange Moments",
+  "q": "What giant food did President Andrew Jackson serve guests in 1837?",
+  "options": [
+   "A fruitcake",
+   "A smoked ham",
+   "A wheel of cheese",
+   "An apple pie"
+  ],
+  "answer": "A wheel of cheese",
+  "difficulty": 3,
+  "why": "All 1,400 pounds vanished in about two hours, but the smell hung around for much longer.",
+  "source": "https://www.whitehousehistory.org/photos/the-great-cheese-by-peter-waddell",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ }
+]
