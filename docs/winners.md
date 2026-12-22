@@ -1,4 +1,13 @@
-# Winners (daily money loop)
+# Winners (weekly write-up)
+
+## 2026-12-22
+Full report with n and caveats: research/report-2026-12-22.md. Data: 18-22 Dec, titles and counts only, nothing watched. Lists are the most viewed results: ceilings, not what we should expect.
+- **Pivot rule: not triggered.** The 7 niches at 2x quiz are mostly skits, music clips and Indian-language videos. Judge again from 28 Dec on the cleaned lists in state/winners_digest.md.
+- **Money:** long-form hours first (space sleep, one 20-25 min space explainer, one rebuilt quiz). Shorts are for reach and testing topics, they pay cents.
+- **Facts Shorts:** big what-if premises first (small-channel median 1.26M, n=15, but only 113k-806k for space and body, n=5), then space, body and maps. No new everyday-object scripts (2k, n=46; the search wording is part of that) and no "facts you didn't know" lists. Two or three dated sky Shorts for January, dates checked with NASA.
+- **Quiz Shorts:** no trivia slides (about half the views of our other formats, n=5 against 12). Test unscramble-the-country, guess the country from clues, and Bible with a named theme, 8 of each. Do not rank emoji against flags yet.
+- **Corrections to the entries below:** Bible at 2.0M is one outlier (the other three got 289k-386k). "Only 1%" titles show no benefit (n=2) and are untrue, so stop using them. The "big caption", posting-time and thumbnail patterns come from winners only, so they are ideas, not proof.
+- **Not known:** what a normal upload gets, why our long-forms get 0-15 views, whether one-hour sleep videos work.
 
 ## 2026-12-19
 Data: state/winners/2026-12-19.json (2,852 quota units, 22 Shorts niches + 4 long-form niches). **Nothing downloaded and 0/20 captions** (yt-dlp blocked on the runner), TikTok blocked, so this is titles + thumbnails only. 12 of the 20 outliers were Hindi/Indian videos tagged "en" by the API. Fixed: `winners.guess_lang` marks Indic script / Hinglish words as `hi` and `outliers()` drops them (never Hindi).
