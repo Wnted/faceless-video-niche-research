@@ -1,4 +1,15 @@
 # A Quiet Day in Ancient Rome
+order: 90
+title: What an Ordinary Day in Ancient Rome Was Like | {length} History Documentary for Sleep
+alt_title: Ancient Rome, Hour by Hour | {length} History Documentary for Sleep
+thumb_text: A DAY IN ROME
+intro: Nearly two thousand years ago, a million people woke up in Rome and went about their day. We will walk beside them from the first light to the last lamp. Nothing important has to happen.
+intro_visual: rome skyline morning
+tags: ancient rome, roman daily life, roman empire, history documentary, roman baths, aqueducts, history for sleep
+sources:
+- World History Encyclopedia, Roman daily life: https://www.worldhistory.org/article/637/roman-daily-life/
+- Frontinus, On the Water Supply of Rome: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html
+- Platner and Ashby, Monte Testaccio: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Testaceus_Mons.html
 
 ## Before dawn
 visuals: ancient rome ruins dawn, roman street stone, old city sunrise, rome skyline morning, cobblestone street

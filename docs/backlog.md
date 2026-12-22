@@ -8,6 +8,7 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 
 ## Usage sprint 2026-12-22 to 24 (claim usage-sprint-1222)
 17 ranked items with full specs in docs/sprint-1222.json (queue[].slug). Branches are sprint/<slug>. Do not start these from another chat or the pacer while the claim is held.
+- [ ] **Sleep documentary gate** (sprint/sleep-launch; uploads Tue + Fri 15:23 UTC from 2026-12-25, order 002, 001, 006, then 010-019, history 003-005 last). Judge 14 days after the 6th sleep upload, from state/videos_facts_long.json (arms.format longform_sleep, arms.episode) and Analytics. CONTINUE if any episode has 300+ views, or average view duration is 12+ min on 50+ total views. PAUSE if all six have under 50 views (remove the schedule line in longform-sleep.yml). Anything between: 4 more uploads, then judge again. A pause is provisional, not proof that the format fails. When no unused episode is left the workflow skips, it no longer falls back to the Shorts mix.
 
 ## Money levers 2026-12-21 (cloud chat: 4 analysts + skeptic, 13 ideas, 4 built; merged by claim money-check-1221)
 - [x] 2026-12-21 (pacer/seasonal-longform-lead-time) **Seasonal long-forms earlier:** SEASONS table in longform_quiz.py (Christmas Nov 15-Dec 24, NYE Dec 21-Jan 1, Valentine's Jan 10-Feb 14; tag once per cycle). Wed Dec 23 cron makes the NYE episode (was Sat Dec 26). data/valentines_trivia.json 60 q fact-checked, VAL_SPEC pink/hearts. Next: Super Bowl / Easter / Halloween / Thanksgiving specs ~5 weeks before each peak.

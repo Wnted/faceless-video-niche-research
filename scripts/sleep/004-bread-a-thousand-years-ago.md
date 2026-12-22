@@ -1,4 +1,15 @@
 # How Bread Was Made a Thousand Years Ago
+order: 91
+title: How Bread Was Made 1,000 Years Ago | {length} History Documentary for Sleep
+alt_title: From Field to Loaf in a Medieval Village | {length} History Documentary for Sleep
+thumb_text: MEDIEVAL BREAD
+intro: A loaf of bread once took a whole village and most of a year. This is the story of that loaf, told at walking pace, from the plough to the oven.
+intro_visual: countryside dawn
+tags: medieval life, history of bread, middle ages, medieval village, watermill, history documentary, history for sleep
+sources:
+- Mills Archive, early medieval mills and milling: https://new.millsarchive.org/from-quern-to-computer-the-history-of-flour-milling/6
+- Mills Archive, medieval mills and milling: https://new.millsarchive.org/from-quern-to-computer-the-history-of-flour-milling/7
+- Hodgen, Domesday Water Mills (Antiquity, 1939): https://www.cambridge.org/core/product/1541D152E3E09BAC03BAFC70F50D2DF2
 
 ## A village before dawn
 visuals: misty village morning, thatched cottage, rooster farm sunrise, wooden fence fog, countryside dawn

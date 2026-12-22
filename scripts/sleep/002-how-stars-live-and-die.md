@@ -1,4 +1,20 @@
 # How Stars Are Born, Live and Die
+order: 2
+title: How Stars Are Born, Live and Die | {length} Space Documentary for Sleep
+alt_title: What Happens When a Star Dies | {length} Space Documentary for Sleep
+thumb_text: HOW STARS DIE
+intro: Every star in the night sky had a beginning, and every one of them will have an end. Tonight we follow a single life like that, from a cold cloud of dust to a small, fading ember. It takes billions of years, so there is no need to hurry.
+intro_visual: opening nebula
+tags: stars, life of a star, astronomy, space documentary, nebula, white dwarf, supernova, black holes, space for sleep
+sources:
+- NASA, star types: https://science.nasa.gov/universe/stars/types/
+- NASA, Sun facts: https://science.nasa.gov/sun/facts/
+- ESA/Webb, Pillars of Creation: https://esawebb.org/news/weic2216/
+- ESO, rings around the young star HL Tauri (ALMA): https://www.eso.org/public/news/eso1436/
+- ESA, the Gaia star-mapping mission: https://www.cosmos.esa.int/web/gaia/end-of-observations
+- NASA, Crab Nebula and the guest star of 1054: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/
+- ESO, why Betelgeuse dimmed: https://www.eso.org/public/news/eso2109/
+- ESO, first image of the black hole Sagittarius A*: https://www.eso.org/public/news/eso2208-eht-mw/
 
 ## A clear night
 visuals: starry sky over field, person looking at stars, night sky stars
@@ -43,7 +59,7 @@ Sometimes the process is helped along by something from outside. A shock wave fr
 
 ## Pillars and dark clouds
 visuals: pillars of creation, eagle nebula
-Some of the most quiet and lovely shapes in the sky are made of dust. In the Eagle Nebula, about six to seven thousand light years away, there are tall, dark columns of gas and dust rising out of a glowing cloud. In 1995, the Hubble Space Telescope took a picture of them, and they became known as the Pillars of Creation. The tallest of them is about four light years from base to tip.
+Some of the most quiet and lovely shapes in the sky are made of dust. In the Eagle Nebula, about six to seven thousand light years away, there are tall, dark columns of gas and dust rising out of a glowing cloud. In 1995, the Hubble Space Telescope took a picture of them, and they became known as the Pillars of Creation. The tallest of them is several light years from base to tip.
 
 visuals: eagle nebula, desert rock pillars
 These pillars are slowly being worn away. Nearby, a group of young, very hot stars pours out strong light and a steady wind of particles. This light and wind gently erode the cloud, the way wind and rain carve tall rocks in a desert. The thickest parts of the cloud resist the longest, and so they are left standing as columns, while the thinner gas around them is blown away.
