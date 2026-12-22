@@ -31,6 +31,9 @@ WARNING = re.compile(r"account (?:has been |is |was )?(?:temporarily |permanentl
 CAPTCHA = "#captcha-verify-container-main-page, .captcha-verify-container, #captcha-verify-image, .captcha_verify_container"
 
 
+FAILKEY = "v3:"   # raise after a fix, so a video that failed on the old code gets new tries
+
+
 class NeedsLogin(Exception): pass
 class Warned(Exception): pass
 
@@ -131,11 +134,19 @@ def login():
     """A plain Chrome window first (TikTok's own login, nothing automated). If its login is not visible to the
     poster afterwards, log in once in the poster's own window instead."""
     from playwright.sync_api import sync_playwright
+    if PROFILE.exists():   # a second setup run must not ask again
+        with sync_playwright() as pw:
+            ctx, _ = open_browser(pw)
+            ok = logged_in(ctx)
+            ctx.close()
+        if ok:
+            report("LOGIN OK (already logged in)")
+            return True
     report("WAITING FOR LOGIN: Chrome is open on the PC. Log in to TikTok, then close that window")
     PROFILE.mkdir(parents=True, exist_ok=True)
     try:
         subprocess.run([chrome(), f"--user-data-dir={PROFILE}", "--no-first-run", "--no-default-browser-check",
-                        "--new-window", BASE + "/login"], timeout=1800)
+                        "--disable-background-mode", "--new-window", BASE + "/login"], timeout=1800)
     except subprocess.TimeoutExpired:
         report("LOGIN NOT DONE: window was open 30 min")
         return False
@@ -168,22 +179,55 @@ def check(page):
         raise Warned(m.group(0))
 
 
+MODAL = '.TUXModal, .common-modal, [role="dialog"], .TUXModal-overlay'
+
+
+def modal_text(page):
+    try:
+        return " / ".join(re.sub(r"\s+", " ", t).strip()[:200] for t in page.locator(MODAL).locator("visible=true").all_inner_texts() if t.strip())[:300]
+    except Exception:
+        return ""
+
+
+def press(loc):
+    for i in range(loc.count()):
+        try:
+            if loc.nth(i).is_visible():
+                loc.nth(i).evaluate("e => e.click()")   # works even while the box is sliding in
+                time.sleep(0.7)
+                return True
+        except Exception:
+            pass
+    return False
+
+
 def dismiss(page):
-    """Close tours and the 'automatic content checks' offer. Never touches Post, Discard or Leave."""
-    for name in ("Got it", "Not now", "Cancel"):
-        b = page.get_by_role("button", name=name, exact=True)
-        for i in range(b.count()):
-            try:
-                if b.nth(i).is_visible():
-                    b.nth(i).click(timeout=2000)
-                    time.sleep(0.5)
-            except Exception:
-                pass
+    """Close tips and the 'automatic content checks' offer. The page has its own Cancel (= stop the upload), so
+    Cancel is only pressed inside a box about content checks, and a box asking to stop or leave gets No."""
+    press(page.get_by_role("button", name="Got it", exact=True))
+    txt = modal_text(page)
+    box = page.locator(MODAL)
+    if re.search(r"content check|automatic(?:ally)? check|copyright check", txt, re.I):
+        press(box.get_by_role("button", name=re.compile(r"^(Cancel|Not now|No)$")))
+    elif re.search(r"cancel|discard|leave|exit|stop", txt, re.I):
+        press(box.get_by_role("button", name="No", exact=True))
+
+
+def click(page, loc, tries=6):
+    """Click, closing any tip box that slid over the page first."""
+    for i in range(tries):
+        dismiss(page)
+        try:
+            return loc.click(timeout=5000)
+        except Exception:
+            if i == tries - 1:
+                raise
+            check(page)
 
 
 def write_caption(page, desc, tags):
     box = page.locator('div[contenteditable="true"]').first
-    box.click()
+    click(page, box)
     page.keyboard.press("Control+A")
     page.keyboard.press("Backspace")
     page.keyboard.type(desc + " ", delay=25)
@@ -227,7 +271,7 @@ def upload(video, desc, tags, press_post=True):
             dismiss(page)
             if not press_post:
                 return True
-            btn.click()
+            click(page, btn)
             end = time.time() + 120
             while time.time() < end:
                 if "/tiktokstudio/content" in page.url:
@@ -241,12 +285,14 @@ def upload(video, desc, tags, press_post=True):
         except (NeedsLogin, Warned, Unconfirmed):
             raise
         except Exception as e:
+            cover = " ".join(x.strip()[:160] for x in str(e).splitlines() if "intercepts pointer" in x)[:200]
+            box = modal_text(page)
             try:
                 names = page.locator("button:visible").all_inner_texts()[:25]
                 page.screenshot(path=str(DATA / "last_error.png"))
             except Exception:
                 names = []
-            raise RuntimeError(f"{type(e).__name__}: {str(e).splitlines()[0][:200]} | page {page.url.split('?')[0]} | buttons {names}")
+            raise RuntimeError(f"{type(e).__name__}: {str(e).splitlines()[0][:120]} {cover} | page {page.url.split('?')[0]} | box '{box}' | buttons {names}")
         finally:
             ctx.close()
 
@@ -293,7 +339,7 @@ def main():
         save_state(state)
         log(f"{tag}: no mp4, skipped")
         return 0
-    if state.get("fails", {}).get(tag, 0) >= 3:
+    if state.get("fails", {}).get(FAILKEY + tag, 0) >= 3:
         log(f"{tag}: failed 3 times, waiting for the next video")
         return 1
     path = DATA / vid["name"]
@@ -314,7 +360,7 @@ def main():
     except Unconfirmed:
         result = "PROBABLY POSTED (TikTok did not confirm)"
     except Exception as e:
-        state.setdefault("fails", {})[tag] = state.get("fails", {}).get(tag, 0) + 1
+        state.setdefault("fails", {})[FAILKEY + tag] = state.get("fails", {}).get(FAILKEY + tag, 0) + 1
         save_state(state)
         report(f"{tag}: FAILED {str(e)[:600]}")
         return 1
