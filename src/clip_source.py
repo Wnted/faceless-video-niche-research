@@ -46,7 +46,9 @@ MODULES = {"nasa": "nasa_media", "blender": "blender_library", "card": "fact_car
 RECENT = 60          # a searched clip is not repeated within this many videos of a channel
 FULL, KEEP = 12, 90  # videos logged in full / in all
 # Both limits were checked by eye on 184 real candidate stills for 5 space scripts (2026-12-22), over the part a Short shows:
-DARK = 14.5          # mean brightness (0-255). Unreadable clips: 0.2-14.3. Dark but readable ones (Saturn on black): 13.1 and up
+DARK = 14.5          # mean brightness (0-255) below this AND ...
+PEAK = 100.0         # ... the brightest 3% below this = dark. The 9 unreadable stills had 0.2-14.3 and 2-89; Saturn on black,
+                     # which reads fine, has a mean of only 13-17 but a peak of 139-183
 SAME = 7.0           # mean difference (0-255) of two 24x24 grey pictures. Closest pair of DIFFERENT clips: 11.3
 MAX_REPICK = 2       # extra searches per cut
 REPICK_BUDGET = 6    # extra searches per build(): keeps the render time down
@@ -166,13 +168,20 @@ def resolve(spec, seconds, tmp, landscape):
         return None
 
 
+def reserve(script):
+    """Keys of every clip pinned anywhere in a script: a search must not take a clip that a later line has pinned."""
+    all_ = specs(script.get("hook_clips"))
+    for l in script.get("lines", []): all_ += specs(l.get("clips")) + specs(l.get("hook_clips"))
+    return {key(s) for s in all_}
+
+
 def pinned(clips, seconds, tmp, used, landscape, reuse=False):
     """First spec of `clips` not used yet in this video that resolves. reuse=True (first cut of a line): when every
     clip of the line was already shown (by the hook), show one again rather than searching for a random one."""
-    clips = specs(clips); left = [c for c in clips if key(c) not in used]
+    clips = specs(clips); left = [c for c in clips if ("pin", c) not in used]
     for c in left + ([c for c in clips if c not in left] if reuse else []):
         out = resolve(c, seconds, tmp, landscape)
-        if out: used.add(key(c)); return out
+        if out: used.update((("pin", c), key(c))); return out
         print("pinned clip not available:", c)
     return None
 
@@ -224,23 +233,30 @@ def choose(items, spec_fn, rng, top=6):
 # ---------- picture checks (warnings only) ----------
 
 def look(path, landscape=False):
-    """(mean brightness 0-255, 24x24 grey picture) of the part that will be on screen, over the first ~3 s. None if unreadable."""
+    """(mean brightness 0-255, 24x24 grey picture, brightness of the brightest 3%) of the part that will be on screen.
+    One frame at 1 s; a dark one is checked again at 3 s, because many clips fade in. None if it cannot be read."""
     crop = "crop='min(iw,ih*16/9)':'min(ih,iw*9/16)'" if landscape else "crop='min(iw,ih*9/16)':'min(ih,iw*16/9)'"
-    try:
-        r = subprocess.run(["ffmpeg", "-v", "error", "-t", "3", "-i", str(path), "-an", "-vf", f"fps=1,{crop},scale=24:24:flags=area,format=gray",
-                            "-frames:v", "3", "-f", "rawvideo", "-"], capture_output=True, timeout=30)
-        a = np.frombuffer(r.stdout, np.uint8); n = len(a) // 576
-        if not n: return None
-        a = a[:n * 576].reshape(n, 24, 24).astype(np.float32)
-        return float(a.mean()), a.mean(0)
-    except Exception:
-        return None
+    best = None
+    for at in ("1", "3", "0"):
+        try:
+            r = subprocess.run(["ffmpeg", "-v", "error", "-ss", at, "-i", str(path), "-an", "-frames:v", "1", "-vf", f"{crop},scale=96:96:flags=area,format=gray",
+                                "-f", "rawvideo", "-"], capture_output=True, timeout=30)
+        except Exception: continue
+        if len(r.stdout) != 9216: continue
+        a = np.frombuffer(r.stdout, np.uint8).reshape(96, 96).astype(np.float32)
+        lk = float(a.mean()), a.reshape(24, 4, 24, 4).mean((1, 3)), float(np.percentile(a, 97))
+        if best is None or lk[0] > best[0]: best = lk
+        if not dark(best[0], best[2]) or at == "3": break
+    return best
+
+
+def dark(mean, peak): return mean < DARK and peak < PEAK
 
 
 def fault(lk, prev):
     """"dark" / "same" (as the clip before it) / None."""
     if lk is None: return None
-    if lk[0] < DARK: return "dark"
+    if dark(lk[0], lk[2]): return "dark"
     if prev is not None and float(np.abs(lk[1] - prev[1]).mean()) < SAME: return "same"
     return None
 

@@ -366,7 +366,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     if cq:  # comment-question ending: "{text} A, {a}. Or B, {b}?" over the last line's clip
         segs.append({"text": f"{cq['text']} A, {cq['a']}. Or B, {cq['b']}?", "visual": script["lines"][-1].get("visual2") or script["lines"][-1]["visual"],
                      "clips": script["lines"][-1].get("clips"), "kind": "question"})
-    audio, t, used, overlays = [], 0.0, set(), []
+    audio, t, used, overlays = [], 0.0, CS.reserve(script), []
     for s in segs:
         a = tts(s.get("say") or s["text"], voice); d = len(a) / R.SR
         s["start"], s["dur"] = t, d + gap
@@ -504,7 +504,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
             print("clean frame skipped:", str(e)[:120])
     shutil.rmtree(tmp, ignore_errors=True)
     CS.finish(out_path, script, LAST_CLIPS, sheet=not fast)  # log + contact sheet (sleep episodes make their own sheet)
-    LAST_SOURCES = {u[0] for u in used}
+    LAST_SOURCES = {c["spec"].split(":")[0] for c in LAST_CLIPS if c["spec"]}
     LAST_3D = {i: sp for i, sp in LAST_3D.items() if sp}
     return total
 

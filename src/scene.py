@@ -69,7 +69,7 @@ def frame(bg, words, k, heading=False):
 
 def build(script, voice, out_path, tts, seed, heading=None):
     """script = {"hook": str, "lines": [{"text", "visual"}]} (as longform_explained.chapter_script). Returns seconds."""
-    rng = random.Random(seed); tmp = tempfile.mkdtemp(); used = set()
+    rng = random.Random(seed); tmp = tempfile.mkdtemp(); used = CS.reserve(script)
     segs = [(script["hook"], script["lines"][0]["visual"], bool(heading), CS.hook_clips(script))]
     segs += [(s, l["visual"], False, l.get("clips")) for l in script["lines"] for s in sentences(l["text"])]
     audio, frames, t, since, bg, first = [], [], 0.0, STILL_S, None, None

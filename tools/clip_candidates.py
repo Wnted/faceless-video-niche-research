@@ -13,9 +13,10 @@ pins.json: {"153": {"hook": ["px:1"], "lines": [["px:2", "pb:3"], ["px:4"], ...]
 Pexels allows 200 searches an hour, shared with the live renders, so this stops at --per-hour (150), waits up to --max-wait
 minutes, then saves what it has. Searches are cached in --cache: run it again and only the missing ones are asked.
 """
-import argparse, io, json, os, sys, time
+import argparse, io, json, os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import numpy as np
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
@@ -31,8 +32,8 @@ def _src(d=None):
 # ---------- scripts -> rows ----------
 
 def cuts(text, max_cut=2.4):
-    """Most cuts facts.build can make in a spoken line (~2.7 words/s): how many clips to pin."""
-    s = len(str(text).split()) / 2.7 + 0.25
+    """Most cuts facts.build can make in a spoken line (the hook usually needs fewer): how many clips to pin."""
+    s = len(str(text).split()) * 0.42 + 0.5 * len(re.findall(r"\d[\d,.]*", str(text)))  # measured on 5 Shorts; numbers take longer
     return 1 if s <= 4.2 else min(3, max(2, int(-(-s // max_cut))))
 
 
@@ -119,8 +120,11 @@ class Search:
         if k not in self.q:
             self.q[k] = {"at": self.now(), "items": self._ask(prov, query, landscape)}; self.asked += 1
             if self.asked % 10 == 0: self.save()
-        ban = CS.bans()
-        return [i for i in self.q[k]["items"] if i["spec"] not in ban and not i["unfit"] and i["duration"] >= 3][:TOP]
+        ban = CS.bans(); its = self.q[k]["items"]
+        if prov == "pb":  # same order as facts._pixabay: clips tagged with the query's words first
+            words = {w for w in query.lower().split() if len(w) > 2}
+            its = sorted(its, key=lambda i: -len(words & {w for t in i["title"].lower().split(",") for w in t.split()}))
+        return [i for i in its if i["spec"] not in ban and not i["unfit"] and i["duration"] >= 3][:TOP]
 
 
 def px_item(v):
@@ -194,14 +198,14 @@ def draw(out, title, rows, landscape, fetch=still):
                     if t:
                         cx, cy = min(t.width, t.height * (16 / 9 if landscape else 9 / 16)) / 2, min(t.height, t.width * (9 / 16 if landscape else 16 / 9)) / 2
                         seen = t.convert("L").crop((int(t.width / 2 - cx), int(t.height / 2 - cy), int(t.width / 2 + cx), int(t.height / 2 + cy)))
-                        it["luma"] = round(sum(k * v for k, v in enumerate(seen.histogram())) / (seen.width * seen.height), 1)
+                        a = np.asarray(seen, np.float32); it["luma"], it["peak"] = round(float(a.mean()), 1), round(float(np.percentile(a, 97)), 1)
                         ox, oy = x + (cw - t.width) // 2, y + (ch_ - t.height) // 2; im.paste(t, (ox, oy))
                         if not landscape and t.width > t.height:  # what is left of a wide clip in a Short
                             m = t.height * 9 / 16 / 2; mid = ox + t.width / 2
                             for xx in (mid - m, mid + m): d.line((xx, oy, xx, oy + t.height), fill=(255, 0, 90), width=2)
                     else: d.text((x + 60, y + 40), "no still", font=fs, fill=(200, 90, 90))
                     d.rectangle((x, y, x + 44, y + 24), fill=(0, 0, 0)); d.text((x + 4, y + 2), str(it["n"]), font=fb, fill=(255, 255, 0))
-                    d.text((x + 2, y + ch_ + 2), f"{it['spec']}  {it['duration']}s" + ("  DARK" if it.get("luma", 99) < CS.DARK else ""), font=fs, fill=(210, 210, 210))
+                    d.text((x + 2, y + ch_ + 2), f"{it['spec']}  {it['duration']}s" + ("  DARK" if "luma" in it and CS.dark(it["luma"], it["peak"]) else ""), font=fs, fill=(210, 210, 210))
                     d.text((x + 2, y + ch_ + 18), it["title"][:28], font=fs, fill=(140, 140, 150))
                 y += ch_ + 40
             y += 6

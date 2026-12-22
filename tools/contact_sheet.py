@@ -2,6 +2,7 @@
 Usage: python tools/contact_sheet.py video.mp4 out.jpg [--times 0,0.5,1,2,3,5,8,12,16,20,25,30] [--width 270]
 Also prints duration, first-audio time and loudness, so a reviewer (human or the viewer agent) gets the numbers for free."""
 import argparse, json, re, subprocess, tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -44,7 +45,10 @@ def _wrap(dr, text, font, width, lines):
         if dr.textlength(t, font=font) <= width or not cur: cur = t
         else: out.append(cur); cur = w
     out.append(cur)
-    return out if len(out) <= lines else out[:lines - 1] + [out[lines - 1] + " ..."]
+    if len(out) <= lines: return out
+    last = out[lines - 1]
+    while last and dr.textlength(last + " ...", font=font) > width: last = last[:-1]
+    return out[:lines - 1] + [last + " ..."]
 
 
 def _font(size, text=""):
@@ -66,10 +70,14 @@ def clip_sheet(mp4, out, rows, title="", cols=5):
     sheet_ = Image.new("RGB", (cols * (w + 8) + 8, 40 + n * (h + th + 8)), (24, 24, 28)); d = ImageDraw.Draw(sheet_)
     d.text((10, 9), f"{title}  |  {Path(mp4).name}  |  {len(rows)} clips, {dur:.0f} s", font=_font(20, title), fill=(255, 255, 255))
     tmp = Path(tempfile.mkdtemp())
+    ends = [r["t"] for r in rows[1:]] + [dur]
+    mids = [min((r["t"] + e) / 2, max(0.0, dur - 0.1)) for r, e in zip(rows, ends)]
+    def grab(i):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", "1", "-ss", f"{mids[i]:.2f}", "-i", str(mp4), "-an", "-frames:v", "1",
+                        "-vf", f"scale={w}:{h}", str(tmp / f"{i}.jpg")], check=False)
+    with ThreadPoolExecutor(4) as ex: list(ex.map(grab, range(len(rows))))
     for i, r in enumerate(rows):
-        end = rows[i + 1]["t"] if i + 1 < len(rows) else dur
-        t = min((r["t"] + end) / 2, max(0.0, dur - 0.1)); fp = tmp / f"{i}.jpg"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1", "-vf", f"scale={w}:{h}", str(fp)], check=False)
+        t, fp = mids[i], tmp / f"{i}.jpg"
         x, y = 8 + (i % cols) * (w + 8), 40 + (i // cols) * (h + th + 8)
         if fp.exists(): sheet_.paste(Image.open(fp).convert("RGB"), (x, y))
         d.rectangle([x, y, x + 88, y + 24], fill=(0, 0, 0)); d.text((x + 4, y + 3), f"{i + 1}  {t:.1f}s", font=fb, fill=(255, 255, 0))

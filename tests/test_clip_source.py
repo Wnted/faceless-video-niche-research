@@ -152,6 +152,13 @@ def test_deleted_id_falls_back_to_next_spec_then_search(world):
     assert r["how"] == "searched" and r["query"] == "dog" and r["spec"] in ("px:2", "px:3")
 
 
+def test_search_never_takes_a_clip_pinned_later(world):
+    world(search=[1])
+    sc = script(); sc["lines"][1]["clips"] = ["px:1"]
+    _, log = build(world, sc); c = log[-1]["clips"]
+    assert [x["spec"] for x in c] == [None, None, "px:1"] and c[2]["how"] == "pinned"
+
+
 def test_hook_pins(world):
     world(search=[4])
     sc = script(); sc["hook_clips"] = ["px:3"]
@@ -185,8 +192,9 @@ def test_only_dark_clips_still_renders_with_warning(world):
 
 
 def test_fault_thresholds():
-    flat = lambda v: (float(v), np.full((24, 24), v, np.float32))
+    flat = lambda v, peak=0: (float(v), np.full((24, 24), v, np.float32), float(peak or v))
     assert CS.fault(flat(10), None) == "dark" and CS.fault(flat(17), None) is None and CS.fault(flat(90), None) is None
+    assert CS.fault(flat(10, 180), None) is None                                       # a lit planet on black is readable
     assert CS.fault(flat(90), flat(92)) == "same" and CS.fault(flat(90), flat(140)) is None and CS.fault(None, flat(1)) is None
 
 
@@ -313,7 +321,7 @@ def test_candidate_rows_all_kinds():
     t, r = CC.rows_of("explained", p); assert len(r) > 15 and r[0]["where"] == "ch1 line 1"
     p = sorted((CS.ROOT / "scripts/sleep").glob("*.md"))[0]
     t, r = CC.rows_of("sleep", p); assert len(r) > 15 and r[0]["where"].startswith("ch1 ") and len(r[0]["queries"]) == 1
-    assert CC.cuts("four little words here") == 1 and CC.cuts("word " * 20) == 3
+    assert CC.cuts("four little words here") == 1 and CC.cuts("word " * 20) == 3 and CC.cuts("The inner core is roughly 9,000 to 10,000 degrees Fahrenheit.") >= 2
 
 
 def test_sheets_files(world, monkeypatch):
@@ -333,3 +341,11 @@ def test_with_pins():
     assert s["hook_clips"] == ["px:3"] and s["lines"][0]["clips"] == ["px:1", "pb:2"] and "clips" not in s["lines"][1]
     for bad in ({"lines": [["moon"]]}, {"lines": [[], [], []]}):
         with pytest.raises(SystemExit): CC.with_pins(script(), bad)
+
+
+def test_proof_pins_fit_their_scripts():
+    p = json.loads((CS.ROOT / "tests/fixtures/clip_pins_space5.json").read_text())
+    for id_, pins in p.items():
+        try: path = CC.find("shorts", id_)
+        except SystemExit: continue  # script moved or posted since
+        s = CC.with_pins(json.loads(path.read_text()), pins); assert s["hook_clips"] and all(l["clips"] for l in s["lines"])
