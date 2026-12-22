@@ -86,7 +86,7 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 - [x] 2026-12-19 (pacer/fact-book-2; products/fact_book2.py "Why Does That Happen?": 18 explained + 30 psych study stories, 27k words, 110 pages, teal/coral cover, lines already in book 1 dropped, in build_all; also fixed both books to start chapters on right-hand pages) Fact book #2 (products/fact_book.py): a different topic from book 1 (e.g. "Hidden Story" on science/history only, 100+ facts, own cover colours), so KDP sees no near-duplicate. Launch is 2027-07-11 (no parents), so build it for the stockpile now.
 - [x] 2026-12-18 (pacer/quiz-kids; quiz-night-kids.pdf, 4 kids-only rounds in products/kids_bank.py + 4 easy bank rounds, 14 pages; info.json lists both variants) Quiz pack price/variant test (products/quiz_pack.py): add a "Kids & Family" 8-round pack at $3.99 next to the $4.99 adult pack, to compare units on Payhip.
 
-## LAUNCH DAY 2027-07-11 (Jacob turns 18; AdSense, KDP, Redbubble all need 18, no parents)
+## LAUNCH DAY 2027-07-11 (AdSense, KDP, Redbubble go live)
 Everything converges on that day. Channel goal: be YPP-eligible by then (from 2027-02-01: 8,000 long-form watch hours or 20M Shorts views in 90 d, plus 1,000 subs), so long-form watch time beats Shorts volume. Product goal: a tested stockpile ready to upload that day.
 
 ## MAXED-OUT RULE (Jacob 2026-12-18, overrides everything below)

@@ -1,0 +1,761 @@
+[
+ {
+  "name": "St. Patrick & Irish History",
+  "questions": [
+   {
+    "q": "On what date is St. Patrick's Day celebrated every year?",
+    "answer": "March 17",
+    "options": [
+     "March 17",
+     "March 1",
+     "April 17",
+     "February 17"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Saint_Patrick%27s_Day"
+   },
+   {
+    "q": "St. Patrick is the patron saint of which country?",
+    "answer": "Ireland",
+    "options": [
+     "Ireland",
+     "Scotland",
+     "Wales",
+     "England"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Saint_Patrick"
+   },
+   {
+    "q": "According to legend, which animals did St. Patrick drive out of the country?",
+    "answer": "Snakes",
+    "options": [
+     "Snakes",
+     "Wolves",
+     "Rats",
+     "Frogs"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Saint_Patrick"
+   },
+   {
+    "q": "St. Patrick was not Irish by birth. Where was he born?",
+    "answer": "Britain",
+    "options": [
+     "Britain",
+     "Italy",
+     "France",
+     "Spain"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.history.com/articles/st-patrick-slavery-pirate-kidnapping-real-facts"
+   },
+   {
+    "q": "At about 16, St. Patrick was kidnapped by pirates and taken across the sea. What was he forced to become?",
+    "answer": "A slave",
+    "options": [
+     "A slave",
+     "A soldier",
+     "A sailor",
+     "A king's guard"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.history.com/articles/st-patrick-slavery-pirate-kidnapping-real-facts"
+   },
+   {
+    "q": "According to tradition, what small plant did St. Patrick use to explain the Holy Trinity?",
+    "answer": "A shamrock",
+    "options": [
+     "A shamrock",
+     "A rose",
+     "A thistle",
+     "A daisy"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Shamrock"
+   },
+   {
+    "q": "The Great Famine of the 1840s began when a disease destroyed which crop?",
+    "answer": "Potatoes",
+    "options": [
+     "Potatoes",
+     "Wheat",
+     "Barley",
+     "Oats"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Great_Famine_(Ireland)"
+   },
+   {
+    "q": "In what year did the Easter Rising rebellion take place?",
+    "answer": "1916",
+    "options": [
+     "1916",
+     "1922",
+     "1798",
+     "1845"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Easter_Rising"
+   },
+   {
+    "q": "Which Irish leader, nicknamed 'The Liberator', won Catholic Emancipation in 1829?",
+    "answer": "Daniel O'Connell",
+    "options": [
+     "Daniel O'Connell",
+     "Michael Collins",
+     "Charles Parnell",
+     "Wolfe Tone"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Daniel_O%27Connell"
+   },
+   {
+    "q": "St. Patrick wrote a short Latin account of his own life. What is it called?",
+    "answer": "Confessio",
+    "options": [
+     "Confessio",
+     "The Book of Kells",
+     "The Annals",
+     "Lorica"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Confessio"
+   }
+  ]
+ },
+ {
+  "name": "Shamrocks & Leprechauns",
+  "questions": [
+   {
+    "q": "How many leaves does a shamrock have?",
+    "answer": "Three",
+    "options": [
+     "Three",
+     "Four",
+     "Five",
+     "Two"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Shamrock"
+   },
+   {
+    "q": "Which color do people wear on St. Patrick's Day?",
+    "answer": "Green",
+    "options": [
+     "Green",
+     "Red",
+     "Purple",
+     "Yellow"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Saint_Patrick%27s_Day"
+   },
+   {
+    "q": "In Irish folklore, what does a leprechaun hide away?",
+    "answer": "A pot of gold",
+    "options": [
+     "A pot of gold",
+     "A bag of silver",
+     "A golden harp",
+     "A box of jewels"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Leprechaun"
+   },
+   {
+    "q": "In the old stories, what job does a leprechaun do?",
+    "answer": "Shoemaker",
+    "options": [
+     "Shoemaker",
+     "Baker",
+     "Blacksmith",
+     "Fisherman"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Leprechaun"
+   },
+   {
+    "q": "Which musical instrument is the official emblem of Ireland?",
+    "answer": "The harp",
+    "options": [
+     "The harp",
+     "The fiddle",
+     "The bagpipes",
+     "The flute"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Ireland"
+   },
+   {
+    "q": "Besides green, a shade of which color is named after St. Patrick and used on Ireland's state arms?",
+    "answer": "Blue",
+    "options": [
+     "Blue",
+     "Orange",
+     "Purple",
+     "Yellow"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/St._Patrick%27s_blue"
+   },
+   {
+    "q": "The Irish flag has three stripes: green, white and which other color?",
+    "answer": "Orange",
+    "options": [
+     "Orange",
+     "Gold",
+     "Red",
+     "Black"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Ireland"
+   },
+   {
+    "q": "The English word shamrock comes from which Irish word meaning 'young clover'?",
+    "answer": "Seamróg",
+    "options": [
+     "Seamróg",
+     "Sláinte",
+     "Céilí",
+     "Ceol"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Shamrock",
+    "say_answer": "shamrogue"
+   },
+   {
+    "q": "Which mischievous fairy, the leprechaun's cousin, is said to haunt wine cellars?",
+    "answer": "Clurichaun",
+    "options": [
+     "Clurichaun",
+     "Banshee",
+     "Púca",
+     "Selkie"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Clurichaun",
+    "say_answer": "kloora-kawn"
+   },
+   {
+    "q": "The harp on Ireland's coat of arms is modeled on a medieval harp kept in which historic place?",
+    "answer": "Trinity College",
+    "options": [
+     "Trinity College",
+     "Dublin Castle",
+     "Christ Church Cathedral",
+     "The Custom House"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.gov.ie/en/publication/003877-the-harp"
+   }
+  ]
+ },
+ {
+  "name": "Ireland Geography",
+  "questions": [
+   {
+    "q": "What is the capital city of the Republic of Ireland?",
+    "answer": "Dublin",
+    "options": [
+     "Dublin",
+     "Cork",
+     "Galway",
+     "Limerick"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Dublin"
+   },
+   {
+    "q": "Which gemstone is in Ireland's nickname, thanks to its green fields?",
+    "answer": "Emerald",
+    "options": [
+     "Emerald",
+     "Jade",
+     "Ruby",
+     "Sapphire"
+    ],
+    "difficulty": "easy",
+    "source": "https://www.mentalfloss.com/history/ireland-emerald-isle-history"
+   },
+   {
+    "q": "Which ocean lies to the west of Ireland?",
+    "answer": "The Atlantic",
+    "options": [
+     "The Atlantic",
+     "The Pacific",
+     "The Indian",
+     "The Arctic"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Ireland"
+   },
+   {
+    "q": "Which sea separates Ireland from Great Britain?",
+    "answer": "The Irish Sea",
+    "options": [
+     "The Irish Sea",
+     "The North Sea",
+     "The Baltic Sea",
+     "The Black Sea"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Irish_Sea"
+   },
+   {
+    "q": "What is the longest river in Ireland?",
+    "answer": "The Shannon",
+    "options": [
+     "The Shannon",
+     "The Liffey",
+     "The Boyne",
+     "The Lee"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/River_Shannon"
+   },
+   {
+    "q": "Which famous sea cliffs in County Clare rise about 700 feet above the waves?",
+    "answer": "The Cliffs of Moher",
+    "options": [
+     "The Cliffs of Moher",
+     "The White Cliffs",
+     "Slieve League",
+     "The Old Head"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Cliffs_of_Moher"
+   },
+   {
+    "q": "The Giant's Causeway, with about 40,000 stone columns, is in which county?",
+    "answer": "County Antrim",
+    "options": [
+     "County Antrim",
+     "County Kerry",
+     "County Galway",
+     "County Wexford"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Giant%27s_Causeway"
+   },
+   {
+    "q": "What is the highest mountain in Ireland?",
+    "answer": "Carrauntoohil",
+    "options": [
+     "Carrauntoohil",
+     "Slieve Donard",
+     "Galtymore",
+     "Mweelrea"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Carrauntoohil",
+    "say_answer": "Carran-toohill"
+   },
+   {
+    "q": "Ireland has four old provinces: Leinster, Munster, Connacht and which other?",
+    "answer": "Ulster",
+    "options": [
+     "Ulster",
+     "Wessex",
+     "Mercia",
+     "Galloway"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Provinces_of_Ireland"
+   },
+   {
+    "q": "Which holy mountain in County Mayo do pilgrims climb on the last Sunday of July?",
+    "answer": "Croagh Patrick",
+    "options": [
+     "Croagh Patrick",
+     "Ben Bulben",
+     "Errigal",
+     "Nephin"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Croagh_Patrick",
+    "say_answer": "croke Patrick"
+   }
+  ]
+ },
+ {
+  "name": "Irish Inventions & People",
+  "questions": [
+   {
+    "q": "Which Irish rock band is fronted by the singer Bono?",
+    "answer": "U2",
+    "options": [
+     "U2",
+     "Coldplay",
+     "The Cranberries",
+     "Oasis"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/U2"
+   },
+   {
+    "q": "The Titanic was built in which city on the island of Ireland?",
+    "answer": "Belfast",
+    "options": [
+     "Belfast",
+     "Cork",
+     "Galway",
+     "Waterford"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Titanic"
+   },
+   {
+    "q": "Irish-born author C. S. Lewis wrote about which magical land?",
+    "answer": "Narnia",
+    "options": [
+     "Narnia",
+     "Middle-earth",
+     "Neverland",
+     "Oz"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/C._S._Lewis"
+   },
+   {
+    "q": "Which Irish author wrote the vampire novel Dracula?",
+    "answer": "Bram Stoker",
+    "options": [
+     "Bram Stoker",
+     "Oscar Wilde",
+     "James Joyce",
+     "W. B. Yeats"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Bram_Stoker"
+   },
+   {
+    "q": "Which Irish writer created Gulliver's Travels?",
+    "answer": "Jonathan Swift",
+    "options": [
+     "Jonathan Swift",
+     "Samuel Beckett",
+     "George Bernard Shaw",
+     "Oliver Goldsmith"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Jonathan_Swift"
+   },
+   {
+    "q": "Which scientist, born at Lismore Castle in Ireland, gave his name to a law about gases?",
+    "answer": "Robert Boyle",
+    "options": [
+     "Robert Boyle",
+     "Isaac Newton",
+     "Robert Hooke",
+     "John Dalton"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Robert_Boyle"
+   },
+   {
+    "q": "Irish inventor John Philip Holland designed the US Navy's first modern craft of which kind, bought in 1900?",
+    "answer": "A submarine",
+    "options": [
+     "A submarine",
+     "A hovercraft",
+     "An aircraft carrier",
+     "A jet ski"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/John_Philip_Holland"
+   },
+   {
+    "q": "Which Belfast doctor invented the portable defibrillator in 1965?",
+    "answer": "Frank Pantridge",
+    "options": [
+     "Frank Pantridge",
+     "Ernest Walton",
+     "John Tyndall",
+     "William Thomson"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Frank_Pantridge"
+   },
+   {
+    "q": "Which Irish physicist shared the 1951 Nobel Prize for splitting the atom?",
+    "answer": "Ernest Walton",
+    "options": [
+     "Ernest Walton",
+     "John Bell",
+     "George Stokes",
+     "Erwin Schrödinger"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Ernest_Walton"
+   },
+   {
+    "q": "Belfast-born scientist William Thomson gave his name to which temperature scale?",
+    "answer": "Kelvin",
+    "options": [
+     "Kelvin",
+     "Celsius",
+     "Fahrenheit",
+     "Rankine"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/William_Thomson,_1st_Baron_Kelvin"
+   }
+  ]
+ },
+ {
+  "name": "Around the World",
+  "questions": [
+   {
+    "q": "Which US city dyes its river green for St. Patrick's Day?",
+    "answer": "Chicago",
+    "options": [
+     "Chicago",
+     "Miami",
+     "Denver",
+     "Seattle"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Chicago_River"
+   },
+   {
+    "q": "Which US city's St. Patrick's Day parade marches up Fifth Avenue?",
+    "answer": "New York City",
+    "options": [
+     "New York City",
+     "Boston",
+     "Philadelphia",
+     "Washington, D.C."
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/New_York_City_St._Patrick%27s_Day_Parade"
+   },
+   {
+    "q": "Which famous Australian building with sail-shaped roofs has been lit up green for St. Patrick's Day?",
+    "answer": "The Sydney Opera House",
+    "options": [
+     "The Sydney Opera House",
+     "Uluru",
+     "The Harbour Bridge",
+     "Parliament House"
+    ],
+    "difficulty": "easy",
+    "source": "https://www.ireland.com/en/magazine/culture/global-greenings/"
+   },
+   {
+    "q": "What is Tourism Ireland's campaign that lights up landmarks around the world in green called?",
+    "answer": "Global Greening",
+    "options": [
+     "Global Greening",
+     "Green Light",
+     "Emerald Glow",
+     "Paint It Green"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.ireland.com/en/magazine/culture/global-greenings/"
+   },
+   {
+    "q": "In what year did Chicago first dye its river green?",
+    "answer": "1962",
+    "options": [
+     "1962",
+     "1922",
+     "1985",
+     "1950"
+    ],
+    "difficulty": "medium",
+    "source": "https://news.wttw.com/2013/03/15/dyeing-chicago-river-green"
+   },
+   {
+    "q": "Which Caribbean island, known as the Emerald Isle of the Caribbean, has a public holiday on St. Patrick's Day?",
+    "answer": "Montserrat",
+    "options": [
+     "Montserrat",
+     "Jamaica",
+     "Barbados",
+     "Cuba"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Public_holidays_in_Montserrat"
+   },
+   {
+    "q": "In what year did St. Patrick's Day become an official public holiday in Ireland?",
+    "answer": "1903",
+    "options": [
+     "1903",
+     "1801",
+     "1949",
+     "1966"
+    ],
+    "difficulty": "hard",
+    "source": "https://statutes.org.uk/site/the-statutes/twentieth-century/1903-3-edward-7-c-1-st-patricks-day-holiday/"
+   },
+   {
+    "q": "Historians found the first recorded St. Patrick's parade in America, from 1601, in which present-day US city?",
+    "answer": "St. Augustine",
+    "options": [
+     "St. Augustine",
+     "Boston",
+     "Savannah",
+     "New Orleans"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.usf.edu/news/2018/truth-behind-st-patricks-day-celebrations-did-not-originate-boston.aspx"
+   },
+   {
+    "q": "Hot Springs, Arkansas calls its parade the 'World's Shortest St. Patrick's Day Parade'. About how long is its route?",
+    "answer": "98 feet",
+    "options": [
+     "98 feet",
+     "98 yards",
+     "9 miles",
+     "980 feet"
+    ],
+    "difficulty": "hard",
+    "source": "https://encyclopediaofarkansas.net/entries/worlds-shortest-st-patricks-day-parade-3749/"
+   },
+   {
+    "q": "In 2011, astronaut Cady Coleman celebrated St. Patrick's Day in space by playing which instrument?",
+    "answer": "A flute",
+    "options": [
+     "A flute",
+     "A fiddle",
+     "A harp",
+     "A guitar"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.space.com/11159-irish-astronaut-stpatricks-day-flute-music.html"
+   }
+  ]
+ },
+ {
+  "name": "Irish Words & Food",
+  "questions": [
+   {
+    "q": "Colcannon is mashed potatoes mixed with kale or which other green vegetable?",
+    "answer": "Cabbage",
+    "options": [
+     "Cabbage",
+     "Spinach",
+     "Peas",
+     "Broccoli"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Colcannon"
+   },
+   {
+    "q": "Which meat goes with cabbage in the classic Irish-American St. Patrick's Day dinner?",
+    "answer": "Corned beef",
+    "options": [
+     "Corned beef",
+     "Roast turkey",
+     "Fried chicken",
+     "Meatloaf"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Corned_beef"
+   },
+   {
+    "q": "Which Irish word, meaning 'health', do people say when raising a glass?",
+    "answer": "Sláinte",
+    "options": [
+     "Sláinte",
+     "Craic",
+     "Fáilte",
+     "Slán"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Sl%C3%A1inte",
+    "say_answer": "slawn-cha"
+   },
+   {
+    "q": "In Ireland, what does it mean when someone asks 'What's the craic?'",
+    "answer": "What's the fun or news?",
+    "options": [
+     "What's the fun or news?",
+     "What's the time?",
+     "What's for dinner?",
+     "What's the weather?"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.mentalfloss.com/language/popular-irish-sayings",
+    "say": "In Ireland, what does it mean when someone asks 'What's the crack?'"
+   },
+   {
+    "q": "Irish soda bread rises without yeast. Which sour dairy ingredient traditionally reacts with the baking soda?",
+    "answer": "Buttermilk",
+    "options": [
+     "Buttermilk",
+     "Cream",
+     "Butter",
+     "Cheese"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Soda_bread"
+   },
+   {
+    "q": "The Irish greeting 'Céad míle fáilte' means 'a hundred thousand' what?",
+    "answer": "Welcomes",
+    "options": [
+     "Welcomes",
+     "Blessings",
+     "Kisses",
+     "Thanks"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.mentalfloss.com/language/popular-irish-sayings",
+    "say": "The Irish greeting 'kade meela fawlcha' means 'a hundred thousand' what?"
+   },
+   {
+    "q": "What is the traditional Irish potato pancake called?",
+    "answer": "Boxty",
+    "options": [
+     "Boxty",
+     "Coddle",
+     "Champ",
+     "Barmbrack"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Boxty"
+   },
+   {
+    "q": "What do Irish speakers call the Irish language?",
+    "answer": "Gaeilge",
+    "options": [
+     "Gaeilge",
+     "Gàidhlig",
+     "Gaelach",
+     "Éire"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Irish_language",
+    "say_answer": "gwale-guh"
+   },
+   {
+    "q": "Which Dublin dish is a slow-cooked pot of sausages, bacon, potatoes and onions?",
+    "answer": "Coddle",
+    "options": [
+     "Coddle",
+     "Drisheen",
+     "Barmbrack",
+     "Crubeens"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Coddle"
+   },
+   {
+    "q": "'Dia duit' is the Irish way to say hello. What does it literally mean?",
+    "answer": "God to you",
+    "options": [
+     "God to you",
+     "Good morning",
+     "Nice to meet you",
+     "How are you?"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.irishcentral.com/culture/education/how-to-say-hello-in-irish",
+    "say": "'dee-a gwit' is the Irish way to say hello. What does it literally mean?"
+   }
+  ]
+ }
+]
