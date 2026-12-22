@@ -2,7 +2,9 @@ name: clip-candidates
 # Look at stock clips before using them (tools/clip_candidates.py). Never uploads a video, never changes the queue.
 #   mode sheets: numbered sheets of preview stills per script + candidates.json, on a DRAFT release clip-candidates-<run id>
 #   mode render: dry render of Shorts by id (optionally with a pins file from the repo) + contact sheet + pick log, same place
-# Get the files:  gh release download clip-candidates-<run id> -D <dir>     Delete the draft when done.
+# Get the files: GET repos/{owner}/{repo}/releases, find tag_name clip-candidates-<run id>, then its assets with "Accept: application/octet-stream"
+#   (gh release download uses GraphQL, which is blocked in Claude cloud sessions). Delete the draft when done.
+# No --target on the release: with one, GitHub refused it (403) once the branch had workflow files that differ from main.
 on:
   workflow_dispatch:
     inputs:
@@ -52,4 +54,4 @@ jobs:
       - name: Save to a draft release
         if: always() && hashFiles('out/*') != ''
         env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "clip-candidates-$GITHUB_RUN_ID" out/* --draft --target "$GITHUB_SHA" --title "Clip $MODE $KIND $IDS" --notes "$MODE $KIND $IDS ($CHANNEL). Draft for review, delete when done."
+        run: gh release create "clip-candidates-$GITHUB_RUN_ID" out/* --draft --title "Clip $MODE $KIND $IDS" --notes "$MODE $KIND $IDS ($CHANNEL). Draft for review, delete when done."
