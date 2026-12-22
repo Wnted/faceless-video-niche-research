@@ -162,6 +162,18 @@ def thumbnail(path, hook, n, theme, rng, label="{n} QUESTIONS"):
     im.save(path, quality=92)
 
 
+def thumb_still(path, theme, rng, style):
+    """Clean picture without any text (3D brain on the episode's colours) as the thumbnail frame: a grabbed video frame
+    is always the intro or a question card, so the thumbnail printed text on text."""
+    im = gradient(theme[0], theme[1], rng, 1280, 720)
+    brain = Image.open(ROOT / "assets" / "branding" / "noto_brain_3d.png").convert("RGBA")
+    brain = brain.crop(brain.getbbox())
+    s = 520 / brain.width; brain = brain.resize((520, int(brain.height * s)), Image.LANCZOS)
+    # split / words_portrait show the middle ~580 px; "frame" has its text at the bottom and the count top left
+    x, y = (700, 20) if style == "frame" else (380, (720 - brain.height) // 2)
+    im.paste(brain, (x, y), brain); im.save(path, quality=92)
+
+
 def scale_tiers(tiers, n):
     """Score bands scaled to the real question count (bands were written for 50; the fit changes n)."""
     cuts = [0, round(n * 0.4), round(n * 0.6), round(n * 0.8), round(n * 0.94), n + 1]
@@ -898,7 +910,12 @@ def main():
     n = sum(len(q) for _, q in rounds)
     dur, chapters = build(rounds, hook, voice, mp4, tts, seed, theme, es=es)
     thumb_style = thumbs.pick_style(rng, "quiz")  # arm: CTR decides the style over time
-    if not thumbs.safe_make(jpg, hook, thumb_style, mp4, es["thumb_n"].format(n=n) if es else n, seed):
+    still = out / "lq-still.jpg"
+    try: thumb_still(still, THEMES[theme % len(THEMES)], np.random.default_rng(seed), thumb_style)
+    except Exception as e: print("thumb still failed:", str(e)[:200])
+    ok = thumbs.safe_make(jpg, hook, thumb_style, None, es["thumb_n"].format(n=n) if es else n, seed, frame=still)  # no video: never a text card
+    still.unlink(missing_ok=True)
+    if not ok:
         thumbnail(jpg, hook, n, THEMES[theme % len(THEMES)], np.random.default_rng(seed),
                   es["thumb_n"] if es else "{n} QUESTIONS")  # old thumbnail as fallback
     lt = None
