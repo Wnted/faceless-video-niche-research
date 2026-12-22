@@ -161,6 +161,13 @@ def update(ch, token, long_vids, short_ids=(), today=None, state=None):
         print(f"[{ch}] reach: no OAuth token, impressions not measured")
         data["status"] = {"analytics": "no token", "reporting": "no token"}
         return data
+    for _m in ("videoThumbnailImpressions", "videoThumbnailImpressions,videoThumbnailImpressionsClickRate", "views,videoThumbnailImpressions,videoThumbnailImpressionsClickRate"):
+        _v = [v["id"] for v in long_vids if not v.get("dead")]
+        for _n, _p in {"none": {}, "day": {"dimensions": "day"}, "video+filter": {"dimensions": "video", "filters": "video==" + ",".join(_v)},
+                   "nodim+video": {"filters": "video==" + _v[0]}, "top": {"dimensions": "video", "sort": "-videoThumbnailImpressions", "maxResults": 50},
+                   "src": {"dimensions": "insightTrafficSourceType"}, "ctype": {"dimensions": "creatorContentType"}}.items():
+            try: print("PROBE", _m, _n, "OK", json.dumps(_call("GET", ANALYTICS, token, params={"ids": "channel==MINE", "startDate": "2026-12-16", "endDate": today.isoformat(), "metrics": _m, **_p}).get("rows"))[:400])
+            except Exception as e: print("PROBE", _m, _n, str(e)[:160])
     status, live = {}, [v for v in long_vids if v.get("id") and v.get("published") and not v.get("dead")]
     rows = {}
     try:
