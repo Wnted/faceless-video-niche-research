@@ -213,5 +213,27 @@
   },
   "script": "149",
   "created": "2026-12-21T22:55:43.461144+00:00"
+ },
+ {
+  "ep": 12,
+  "title": "The Sunlight on Your Face Is 8 Minutes Old #spacefacts #shorts",
+  "arms": {
+   "voice": "am_michael",
+   "style": "1",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "persistent",
+   "cap_size": "small",
+   "visual_3d": "off"
+  },
+  "fp": {
+   "title_pattern": "the sunlight on|L2",
+   "hook_layout": "0|persistent",
+   "caption_look": "small",
+   "voice": "am_michael",
+   "theme_format": "1",
+   "first_clip": "sun rays"
+  },
+  "script": "150",
+  "created": "2026-12-22T01:24:03.006458+00:00"
  }
 ]
