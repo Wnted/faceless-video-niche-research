@@ -141,9 +141,9 @@
   "q": "What accident made sticky notes possible?",
   "options": [
    "A glue that was too weak",
-   "A paper that was too thin",
-   "A tape that was too wide",
-   "An ink that was too wet"
+   "A glue that was too strong",
+   "A glue that dried too slowly",
+   "A glue that changed color"
   ],
   "answer": "A glue that was too weak",
   "difficulty": 1,

@@ -19,16 +19,16 @@
  {
   "id": "animals-02",
   "theme": "Animals",
-  "q": "What do vampire bats drink?",
+  "q": "How do vampire bats feed a hungry roostmate?",
   "options": [
-   "Blood",
-   "Nectar",
-   "Fruit juice",
-   "Milk"
+   "They cough up their own meal",
+   "They lead it to a sleeping cow",
+   "They store food in the roost",
+   "They carry food in their wings"
   ],
-  "answer": "Blood",
+  "answer": "They cough up their own meal",
   "difficulty": 1,
-  "why": "A bat that goes hungry can often get a meal coughed up by a roostmate.",
+  "why": "In tests, bats that had fed more unrelated neighbors got more help when they went hungry themselves.",
   "source": "https://pubmed.ncbi.nlm.nih.gov/26582031/",
   "checked": "2026-12-22",
   "hard_to_guess": false,
@@ -55,16 +55,16 @@
  {
   "id": "animals-04",
   "theme": "Animals",
-  "q": "Why does an elephant flap its ears on a hot day?",
+  "q": "What do an elephant's huge ears do besides hearing?",
   "options": [
-   "To cool down",
-   "To call its calf",
-   "To dry its skin",
-   "To keep its balance"
+   "Cool it down",
+   "Store water",
+   "Keep out rain",
+   "Help it swim"
   ],
-  "answer": "To cool down",
+  "answer": "Cool it down",
   "difficulty": 1,
-  "why": "Moving them and widening their blood vessels can shed all the spare heat its body makes.",
+  "why": "Flapping them and widening their blood vessels can shed all the spare heat an elephant makes.",
   "source": "https://pubmed.ncbi.nlm.nih.gov/1351443/",
   "checked": "2026-12-22",
   "hard_to_guess": false,
@@ -595,7 +595,7 @@
  {
   "id": "animals-34",
   "theme": "Animals",
-  "q": "Which part of an octopus can taste whatever it touches?",
+  "q": "Besides its mouth, what can an octopus taste with?",
   "options": [
    "Its arms",
    "Its eyes",
@@ -722,7 +722,7 @@
  {
   "id": "animals-41",
   "theme": "Animals",
-  "q": "What does an orb-weaving spider use as a giant ear?",
+  "q": "What do some spiders use as a giant ear?",
   "options": [
    "Its web",
    "Its belly",

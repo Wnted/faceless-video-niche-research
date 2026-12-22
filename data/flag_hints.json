@@ -1,0 +1,495 @@
+{
+ "_note": "One spoken 'how to tell' line per flag used in data/worksheet_packs.json. Source: flag descriptions in the archived public-domain CIA World Factbook. Check with: python src/check_original_trivia.py flags",
+ "flags": {
+  "ar": {
+   "name": "Argentina",
+   "hint": "Look for a golden sun with a human face between two sky blue stripes.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json",
+   "checked": "2026-12-22"
+  },
+  "at": {
+   "name": "Austria",
+   "hint": "Red on top, white in the middle, red below, with nothing else on it.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/au.json",
+   "checked": "2026-12-22"
+  },
+  "au": {
+   "name": "Australia",
+   "hint": "It has one big seven-pointed star under the Union Jack, and all its stars are white.",
+   "lookalikes": [
+    "nz"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/as.json",
+   "checked": "2026-12-22"
+  },
+  "bd": {
+   "name": "Bangladesh",
+   "hint": "A red circle on green, sitting a little closer to the left side than the right.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/bg.json",
+   "checked": "2026-12-22"
+  },
+  "be": {
+   "name": "Belgium",
+   "hint": "Three upright stripes run black, yellow, red, and the black one is on the left.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/be.json",
+   "checked": "2026-12-22"
+  },
+  "br": {
+   "name": "Brazil",
+   "hint": "A yellow diamond on green holds a blue globe full of white stars.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/br.json",
+   "checked": "2026-12-22"
+  },
+  "ca": {
+   "name": "Canada",
+   "hint": "One red maple leaf stands on a white square between two red bands.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+   "checked": "2026-12-22"
+  },
+  "ch": {
+   "name": "Switzerland",
+   "hint": "A white cross floats on a red square, and its arms never touch the edges.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sz.json",
+   "checked": "2026-12-22"
+  },
+  "ci": {
+   "name": "Ivory Coast",
+   "hint": "The orange stripe is on the left, while Ireland starts with green.",
+   "lookalikes": [
+    "ie"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/iv.json",
+   "checked": "2026-12-22"
+  },
+  "cl": {
+   "name": "Chile",
+   "hint": "A single white star sits in a blue square, next to white and above red.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ci.json",
+   "checked": "2026-12-22"
+  },
+  "cn": {
+   "name": "China",
+   "hint": "One big yellow star has four small ones curving around it on red.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json",
+   "checked": "2026-12-22"
+  },
+  "co": {
+   "name": "Colombia",
+   "hint": "The yellow stripe is twice as tall as the others, and there is no coat of arms.",
+   "lookalikes": [
+    "ec"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/co.json",
+   "checked": "2026-12-22"
+  },
+  "cu": {
+   "name": "Cuba",
+   "hint": "A red triangle with one white star points into blue and white stripes.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/cu.json",
+   "checked": "2026-12-22"
+  },
+  "de": {
+   "name": "Germany",
+   "hint": "The stripes lie flat, with black on top, red in the middle and gold below.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gm.json",
+   "checked": "2026-12-22"
+  },
+  "dk": {
+   "name": "Denmark",
+   "hint": "A white cross on plain red reaches every edge and leans to the left.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/da.json",
+   "checked": "2026-12-22"
+  },
+  "eg": {
+   "name": "Egypt",
+   "hint": "A golden eagle stands in the white middle stripe, with red above and black below.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/eg.json",
+   "checked": "2026-12-22"
+  },
+  "es": {
+   "name": "Spain",
+   "hint": "The yellow middle stripe is double height, with a coat of arms toward the left.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sp.json",
+   "checked": "2026-12-22"
+  },
+  "et": {
+   "name": "Ethiopia",
+   "hint": "A blue circle with a yellow star outline sits on green, yellow and red stripes.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/et.json",
+   "checked": "2026-12-22"
+  },
+  "fi": {
+   "name": "Finland",
+   "hint": "A blue cross on white, shifted to the left like the other Nordic crosses.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/fi.json",
+   "checked": "2026-12-22"
+  },
+  "fr": {
+   "name": "France",
+   "hint": "Three upright stripes start with blue on the left, then white, then red.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/fr.json",
+   "checked": "2026-12-22"
+  },
+  "gb": {
+   "name": "United Kingdom",
+   "hint": "Three crosses lie on top of each other, two of them red and one white.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/uk.json",
+   "checked": "2026-12-22"
+  },
+  "gh": {
+   "name": "Ghana",
+   "hint": "A black star sits in the middle of red, yellow and green stripes.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/gh.json",
+   "checked": "2026-12-22"
+  },
+  "gr": {
+   "name": "Greece",
+   "hint": "Nine blue and white stripes, with a white cross in the top left corner.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gr.json",
+   "checked": "2026-12-22"
+  },
+  "hr": {
+   "name": "Croatia",
+   "hint": "Find the red and white checkerboard shield with five small shields on top as a crown.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/hr.json",
+   "checked": "2026-12-22"
+  },
+  "id": {
+   "name": "Indonesia",
+   "hint": "Red is on top like Monaco, but Indonesia's flag is longer, and Poland's has white on top.",
+   "lookalikes": [
+    "mc",
+    "pl"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json",
+   "checked": "2026-12-22"
+  },
+  "ie": {
+   "name": "Ireland",
+   "hint": "The green stripe is on the left, while Ivory Coast puts orange there.",
+   "lookalikes": [
+    "ci"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ei.json",
+   "checked": "2026-12-22"
+  },
+  "il": {
+   "name": "Israel",
+   "hint": "A blue six-pointed star sits between two blue stripes on white.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/is.json",
+   "checked": "2026-12-22"
+  },
+  "in": {
+   "name": "India",
+   "hint": "A blue wheel with 24 spokes turns in the white stripe between orange and green.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json",
+   "checked": "2026-12-22"
+  },
+  "is": {
+   "name": "Iceland",
+   "hint": "The background is blue with a red cross, the opposite of Norway.",
+   "lookalikes": [
+    "no"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ic.json",
+   "checked": "2026-12-22"
+  },
+  "it": {
+   "name": "Italy",
+   "hint": "Green, white and red stand upright, and unlike Mexico there is no eagle in the middle.",
+   "lookalikes": [
+    "mx"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/it.json",
+   "checked": "2026-12-22"
+  },
+  "jm": {
+   "name": "Jamaica",
+   "hint": "A yellow diagonal cross splits it into two green and two black triangles.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/jm.json",
+   "checked": "2026-12-22"
+  },
+  "jp": {
+   "name": "Japan",
+   "hint": "A plain red circle sits right in the center of a white field.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json",
+   "checked": "2026-12-22"
+  },
+  "ke": {
+   "name": "Kenya",
+   "hint": "A warrior's shield with two crossed spears covers the black, red and green stripes.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ke.json",
+   "checked": "2026-12-22"
+  },
+  "kr": {
+   "name": "South Korea",
+   "hint": "A red and blue circle sits in the middle, with black bars in all four corners.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ks.json",
+   "checked": "2026-12-22"
+  },
+  "lu": {
+   "name": "Luxembourg",
+   "hint": "The bottom stripe is light blue, while the Dutch one is much darker.",
+   "lookalikes": [
+    "nl"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lu.json",
+   "checked": "2026-12-22"
+  },
+  "mc": {
+   "name": "Monaco",
+   "hint": "Red over white like Indonesia, but Monaco's flag is shorter and closer to a square.",
+   "lookalikes": [
+    "id"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mn.json",
+   "checked": "2026-12-22"
+  },
+  "md": {
+   "name": "Moldova",
+   "hint": "Blue, yellow and red like Romania, but with an eagle in the middle.",
+   "lookalikes": [
+    "ro"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/md.json",
+   "checked": "2026-12-22"
+  },
+  "ml": {
+   "name": "Mali",
+   "hint": "Green is on the left with no star, while Senegal has one and Guinea starts with red.",
+   "lookalikes": [
+    "gn",
+    "sn"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ml.json",
+   "checked": "2026-12-22"
+  },
+  "mx": {
+   "name": "Mexico",
+   "hint": "An eagle on a cactus holds a snake in the middle, which the Italian flag never has.",
+   "lookalikes": [
+    "it"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json",
+   "checked": "2026-12-22"
+  },
+  "ng": {
+   "name": "Nigeria",
+   "hint": "Two green stripes stand on either side of a white one, with no emblem at all.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ni.json",
+   "checked": "2026-12-22"
+  },
+  "nl": {
+   "name": "Netherlands",
+   "hint": "The bottom stripe is dark blue, while Luxembourg uses a lighter shade.",
+   "lookalikes": [
+    "lu"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/nl.json",
+   "checked": "2026-12-22"
+  },
+  "no": {
+   "name": "Norway",
+   "hint": "The background is red with a blue cross, the opposite of Iceland.",
+   "lookalikes": [
+    "is"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/no.json",
+   "checked": "2026-12-22"
+  },
+  "nz": {
+   "name": "New Zealand",
+   "hint": "It has only four stars, and they are red, while the Australian ones are white.",
+   "lookalikes": [
+    "au"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/nz.json",
+   "checked": "2026-12-22"
+  },
+  "pe": {
+   "name": "Peru",
+   "hint": "Two red stripes stand on the outside, with a coat of arms on the white one between.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/pe.json",
+   "checked": "2026-12-22"
+  },
+  "ph": {
+   "name": "Philippines",
+   "hint": "A white triangle holds a yellow sun, with a small star in each of its corners.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/rp.json",
+   "checked": "2026-12-22"
+  },
+  "pk": {
+   "name": "Pakistan",
+   "hint": "A white band runs down the left, beside a white moon and star on green.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/pk.json",
+   "checked": "2026-12-22"
+  },
+  "pl": {
+   "name": "Poland",
+   "hint": "White is on top and red below, the other way around from Indonesia and Monaco.",
+   "lookalikes": [
+    "id"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/pl.json",
+   "checked": "2026-12-22"
+  },
+  "pt": {
+   "name": "Portugal",
+   "hint": "Green takes less room than red, and the coat of arms sits right where they meet.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/po.json",
+   "checked": "2026-12-22"
+  },
+  "qa": {
+   "name": "Qatar",
+   "hint": "The zigzag edge has nine white points against a dark maroon, not a bright red.",
+   "lookalikes": [
+    "bh"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/qa.json",
+   "checked": "2026-12-22"
+  },
+  "ro": {
+   "name": "Romania",
+   "hint": "There is no eagle as on Moldova's flag, and the blue is a bit lighter than Chad's.",
+   "lookalikes": [
+    "md",
+    "td"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ro.json",
+   "checked": "2026-12-22"
+  },
+  "ru": {
+   "name": "Russia",
+   "hint": "White, blue and red lie flat in that order, with no coat of arms.",
+   "lookalikes": [
+    "rs"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json",
+   "checked": "2026-12-22"
+  },
+  "sa": {
+   "name": "Saudi Arabia",
+   "hint": "White Arabic writing runs above a sword on a green field.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+   "checked": "2026-12-22"
+  },
+  "se": {
+   "name": "Sweden",
+   "hint": "A golden yellow cross on blue, shifted to the left side.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sw.json",
+   "checked": "2026-12-22"
+  },
+  "sk": {
+   "name": "Slovakia",
+   "hint": "A red shield near the left shows a white cross with two bars on blue hills.",
+   "lookalikes": [
+    "si"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lo.json",
+   "checked": "2026-12-22"
+  },
+  "sn": {
+   "name": "Senegal",
+   "hint": "A small green star in the yellow stripe sets it apart from Mali.",
+   "lookalikes": [
+    "ml"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sg.json",
+   "checked": "2026-12-22"
+  },
+  "td": {
+   "name": "Chad",
+   "hint": "It looks just like Romania's flag, except that the blue stripe is darker.",
+   "lookalikes": [
+    "ro"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cd.json",
+   "checked": "2026-12-22"
+  },
+  "th": {
+   "name": "Thailand",
+   "hint": "Five flat stripes, and the blue one in the middle is twice as wide as the others.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/th.json",
+   "checked": "2026-12-22"
+  },
+  "tr": {
+   "name": "Turkey",
+   "hint": "A white crescent moon and a star sit on plain red, with the star just outside the curve.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+   "checked": "2026-12-22"
+  },
+  "ua": {
+   "name": "Ukraine",
+   "hint": "Think of a blue sky on top of a yellow field of grain.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/up.json",
+   "checked": "2026-12-22"
+  },
+  "us": {
+   "name": "United States",
+   "hint": "Thirteen red and white stripes, with fifty white stars in the blue corner.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json",
+   "checked": "2026-12-22"
+  },
+  "ve": {
+   "name": "Venezuela",
+   "hint": "Eight white stars curve in an arc across the blue middle stripe.",
+   "lookalikes": [
+    "ec"
+   ],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ve.json",
+   "checked": "2026-12-22"
+  },
+  "vn": {
+   "name": "Vietnam",
+   "hint": "One single yellow star sits alone in the middle of plain red.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/vm.json",
+   "checked": "2026-12-22"
+  },
+  "za": {
+   "name": "South Africa",
+   "hint": "A green shape like a Y on its side runs through six different colors.",
+   "lookalikes": [],
+   "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json",
+   "checked": "2026-12-22"
+  }
+ }
+}

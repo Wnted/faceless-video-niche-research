@@ -1,0 +1,502 @@
+{
+ "space-01": {
+  "pick": "It reflects sunlight",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "cb06578aeda1",
+  "date": "2026-12-22",
+  "q": "Why does the Moon shine at night?"
+ },
+ "space-02": {
+  "pick": "Water ice",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3aaa5fc8a9c7",
+  "date": "2026-12-22",
+  "q": "What are Saturn's rings mostly made of?"
+ },
+ "space-03": {
+  "pick": "Gravity",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "5e18f0e52a47",
+  "date": "2026-12-22",
+  "q": "Which force keeps Earth circling the Sun?"
+ },
+ "space-04": {
+  "pick": "Rust in its dust",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "dec197bff244",
+  "date": "2026-12-22",
+  "q": "What gives Mars its red color?"
+ },
+ "space-05": {
+  "pick": "About 8 minutes",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e7404995c99f",
+  "date": "2026-12-22",
+  "q": "How long does sunlight take to reach Earth?"
+ },
+ "space-06": {
+  "pick": "A space rock burning up",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Falling satellites can look similar, but 'usually' rules that out.",
+  "hash": "db383ac85418",
+  "date": "2026-12-22",
+  "q": "What is a shooting star usually?"
+ },
+ "space-07": {
+  "pick": "A giant storm",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0d87aaa4a11e",
+  "date": "2026-12-22",
+  "q": "What is Jupiter's Great Red Spot?"
+ },
+ "space-08": {
+  "pick": "The Moon",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "5561f9c62e4d",
+  "date": "2026-12-22",
+  "q": "What blocks the Sun during a total solar eclipse?"
+ },
+ "space-09": {
+  "pick": "Ice and dust",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d6a5970188eb",
+  "date": "2026-12-22",
+  "q": "What are comets mostly made of?"
+ },
+ "space-10": {
+  "pick": "Dog",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "218691c68bb4",
+  "date": "2026-12-22",
+  "q": "What kind of animal was Laika, sent into orbit in 1957?"
+ },
+ "space-11": {
+  "pick": "Soviet Union",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "65b548bd09d9",
+  "date": "2026-12-22",
+  "q": "Which country launched Sputnik, the first satellite, in 1957?"
+ },
+ "space-12": {
+  "pick": "8",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "9 was the standard answer before Pluto was reclassified in 2006, but it is not correct now.",
+  "hash": "76923b2d76c5",
+  "date": "2026-12-22",
+  "q": "How many planets are in our solar system?"
+ },
+ "space-13": {
+  "pick": "A constellation",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The wording 'the Hunter in the night sky' hints at the answer.",
+  "hash": "f52e64aae846",
+  "date": "2026-12-22",
+  "q": "What is Orion the Hunter in the night sky?"
+ },
+ "space-14": {
+  "pick": "Distance",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ece082a39a94",
+  "date": "2026-12-22",
+  "q": "What does a light-year measure?"
+ },
+ "space-15": {
+  "pick": "Space rocks hitting it",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c95e85544d9d",
+  "date": "2026-12-22",
+  "q": "What made most of the craters on the Moon?"
+ },
+ "space-16": {
+  "pick": "Mars",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "bfb9750b023c",
+  "date": "2026-12-22",
+  "q": "Which planet does NASA's Curiosity rover explore?"
+ },
+ "space-17": {
+  "pick": "Golf",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "He hit golf balls rather than playing a game, but the answer is clear.",
+  "hash": "5be6069893d0",
+  "date": "2026-12-22",
+  "q": "Which sport did Alan Shepard play on the Moon in 1971?"
+ },
+ "space-18": {
+  "pick": "Particles from the Sun",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "56863822178c",
+  "date": "2026-12-22",
+  "q": "What causes the northern lights?"
+ },
+ "space-19": {
+  "pick": "They are always falling",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "'There is no gravity up there' is a common misconception; gravity there is about 90 percent of its surface strength.",
+  "hash": "bc220a924c54",
+  "date": "2026-12-22",
+  "q": "Why do astronauts float on the space station?"
+ },
+ "space-20": {
+  "pick": "Earth's tilted axis",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Distance from the Sun is a common misconception, not a defensible answer.",
+  "hash": "98316d07ab5c",
+  "date": "2026-12-22",
+  "q": "What causes summer and winter?"
+ },
+ "space-21": {
+  "pick": "White",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e5fd0a09339a",
+  "date": "2026-12-22",
+  "q": "What color does the Sun look from space?"
+ },
+ "space-22": {
+  "pick": "Away from the Sun",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "'Coming or going' hints that the direction does not depend on the comet's motion, which weakens 'Straight behind the comet'.",
+  "hash": "4e8a2f8eb61b",
+  "date": "2026-12-22",
+  "q": "Which way does a comet's tail point, coming or going?"
+ },
+ "space-23": {
+  "pick": "Venus",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Uranus also rotates retrograde by the usual convention, but it is not an option.",
+  "hash": "7f51f2d44b0c",
+  "date": "2026-12-22",
+  "q": "On which planet does the Sun rise in the west?"
+ },
+ "space-24": {
+  "pick": "Its spin matches its orbit",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0a7b3ed0ace8",
+  "date": "2026-12-22",
+  "q": "Why do we always see the same side of the Moon?"
+ },
+ "space-25": {
+  "pick": "Up to 3 percent taller",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7c49ca115c07",
+  "date": "2026-12-22",
+  "q": "How can an astronaut's height change in orbit?"
+ },
+ "space-26": {
+  "pick": "Jupiter",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "edd3b98e0907",
+  "date": "2026-12-22",
+  "q": "Which planet has the shortest day?"
+ },
+ "space-27": {
+  "pick": "Io",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0df1f16776d4",
+  "date": "2026-12-22",
+  "q": "Which moon has hundreds of active volcanoes?"
+ },
+ "space-28": {
+  "pick": "A misshapen mirror",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ecd6b461cbaf",
+  "date": "2026-12-22",
+  "q": "What made the Hubble telescope's first images blurry?"
+ },
+ "space-29": {
+  "pick": "Liquid methane",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The lakes also contain ethane and nitrogen, but no other option fits.",
+  "hash": "13a506b297b7",
+  "date": "2026-12-22",
+  "q": "What fills the lakes on Saturn's moon Titan?"
+ },
+ "space-30": {
+  "pick": "A golden record",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "25d4bee9854c",
+  "date": "2026-12-22",
+  "q": "What do the Voyager probes carry as a message to aliens?"
+ },
+ "space-31": {
+  "pick": "It barely seems to move",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "'It is the brightest star' is a common misconception.",
+  "hash": "1e1eb0587732",
+  "date": "2026-12-22",
+  "q": "Why is the North Star so useful for finding north?"
+ },
+ "space-32": {
+  "pick": "Blue",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "05cd83c368ce",
+  "date": "2026-12-22",
+  "q": "What color are the hottest stars?"
+ },
+ "space-33": {
+  "pick": "Much lighter",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The belt has about 3 percent of the Moon's mass; 'heavy' is used loosely for mass.",
+  "hash": "a071c99b5a36",
+  "date": "2026-12-22",
+  "q": "How heavy is the asteroid belt compared with our Moon?"
+ },
+ "space-34": {
+  "pick": "Tortillas",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3c3ae12231c4",
+  "date": "2026-12-22",
+  "q": "What do space station crews eat instead of sliced bread?"
+ },
+ "space-35": {
+  "pick": "A giant black hole",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "380e85e7c79c",
+  "date": "2026-12-22",
+  "q": "What sits at the center of the Milky Way?"
+ },
+ "space-36": {
+  "pick": "16",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "9b816c2d6b5a",
+  "date": "2026-12-22",
+  "q": "How many sunrises do space station crews see in 24 hours?"
+ },
+ "space-37": {
+  "pick": "A small helicopter",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d46397dbe075",
+  "date": "2026-12-22",
+  "q": "What made its first flight on Mars in 2021?"
+ },
+ "space-38": {
+  "pick": "Plains of old lava",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "They are called maria, Latin for 'seas', but they never held water, so 'Dried up seas' is wrong.",
+  "hash": "076bfcd20d33",
+  "date": "2026-12-22",
+  "q": "What are the dark patches on the Moon?"
+ },
+ "space-39": {
+  "pick": "Blue",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e28bf87d1f9e",
+  "date": "2026-12-22",
+  "q": "What color glow surrounds the setting Sun on Mars?"
+ },
+ "space-40": {
+  "pick": "Musician",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "786230625524",
+  "date": "2026-12-22",
+  "q": "What was William Herschel's job when he discovered Uranus?"
+ },
+ "space-41": {
+  "pick": "An English schoolgirl",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Venetia Burney, aged 11.",
+  "hash": "3aafd3b0a37c",
+  "date": "2026-12-22",
+  "q": "Who suggested the name Pluto in 1930?"
+ },
+ "space-42": {
+  "pick": "Neptune",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Triton. Uranus's large moons orbit in the same direction as the planet spins, so Uranus is not a good alternative.",
+  "hash": "3264212541cf",
+  "date": "2026-12-22",
+  "q": "Which planet's largest moon orbits backward?"
+ },
+ "space-43": {
+  "pick": "William Shakespeare",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "A few names come from Alexander Pope, but 'most' covers that and Pope is not an option.",
+  "hash": "deaac0887d48",
+  "date": "2026-12-22",
+  "q": "Whose characters gave most of Uranus's moons their names?"
+ },
+ "space-44": {
+  "pick": "Textile worker",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6250ce6528e8",
+  "date": "2026-12-22",
+  "q": "What was Valentina Tereshkova's job before cosmonaut training?"
+ },
+ "space-45": {
+  "pick": "Lightning",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "23c313dca4d7",
+  "date": "2026-12-22",
+  "q": "What hit Apollo 12 less than a minute after launch?"
+ },
+ "space-46": {
+  "pick": "Snoopy",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The other options are lunar modules from Apollo 11, 12 and 13.",
+  "hash": "008cfe4b3fc9",
+  "date": "2026-12-22",
+  "q": "What was Apollo 10's lunar module called?"
+ },
+ "space-47": {
+  "pick": "Western Australia",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4797dc1424ce",
+  "date": "2026-12-22",
+  "q": "Where did pieces of the Skylab station crash down in 1979?"
+ },
+ "space-48": {
+  "pick": "To protect Saturn's moons",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "It sampled Saturn's upper atmosphere on the way in, but not the core.",
+  "hash": "22c5f774c11a",
+  "date": "2026-12-22",
+  "q": "Why did NASA crash its Cassini probe into Saturn in 2017?"
+ },
+ "space-49": {
+  "pick": "Water ice",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "9c014a049991",
+  "date": "2026-12-22",
+  "q": "What is hidden in dark craters at Mercury's poles?"
+ },
+ "space-50": {
+  "pick": "Neutron star",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "A white dwarf is about Earth-sized, not city-sized.",
+  "hash": "e4c738f7e8cb",
+  "date": "2026-12-22",
+  "q": "Which object squeezes a Sun's mass into a city's size?"
+ }
+}
