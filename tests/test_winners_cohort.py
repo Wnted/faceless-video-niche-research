@@ -25,14 +25,14 @@ class Api:
 def test_filters_and_stats(monkeypatch):
     ok = [v(f"A{i}", "Amazing space facts", n) for i, n in enumerate([10, 100, 1000, 3000])]
     api = Api(ok + [v("LEN", "space facts", 9, "PT10M"), v("OFF", "my cat video", 9), v("BIG", "space facts", 9, ch="BIG"), v("HID", "space facts", 9, ch="HID"),
-                    v("ES", "Datos del espacio space", 9, defaultAudioLanguage="es"), v("HI", "अंतरिक्ष space facts", 9)],
+                    v("ES", "Datos del espacio space", 9, defaultAudioLanguage="es"), v("HI", "अंतरिक्ष space facts", 9), v("TE", "venus #space #telugu", 9)],
               {"BIG": {"subscriberCount": "10000"}, "HID": {"hiddenSubscriberCount": True}})
     monkeypatch.setattr(winners, "get", api.get)
     units = [0]; c = winners.cohort("k", NOW, units)
     assert units[0] == api.units == 5 * 102 and len(c) == 5
     s = c["space Shorts"]
     assert (s["n"], s["median"], s["p75"], s["share_above_bar"]) == (4, 550, 1500, 0.25)  # 1000 itself is not above 1,000
-    assert s["dropped"] == {"length": 1, "language": 2, "off_topic": 1, "channel_size": 2} and s["found"] == 10
+    assert s["dropped"] == {"length": 1, "language": 3, "off_topic": 1, "channel_size": 2} and s["found"] == 11
     assert s["median_channel_videos"] == 20 and s["median_subs_per_1k_lifetime_views"] == 2.0
     q = api.searches[0]
     assert q["order"] == "date" and q["publishedAfter"] == "2026-12-09T04:00:00Z" and q["publishedBefore"] == "2026-12-16T04:00:00Z"

@@ -28,7 +28,7 @@ MAX_DOWNLOADS, KEEP_DONE_D = 120, 120
 
 
 class ApiError(RuntimeError):
-    """Google API refusal. kind: scope | api_not_enabled | not_eligible | auth | other. link: console page to enable the API."""
+    """Google API refusal. kind: scope | api_not_enabled | not_supported | not_eligible | auth | other. link: console page to enable the API."""
     def __init__(self, status, err, service=""):
         err = err if isinstance(err, dict) else {"message": str(err)}
         msg = str(err.get("message", ""))
@@ -43,7 +43,8 @@ class ApiError(RuntimeError):
         elif reasons & {"ACCESS_TOKEN_SCOPE_INSUFFICIENT", "insufficientPermissions"} or "insufficient authentication scopes" in msg.lower():
             self.kind = "scope"
         elif status == 401: self.kind = "auth"
-        elif status in (400, 403, 404): self.kind = "not_eligible"
+        elif status == 400: self.kind = "not_supported"
+        elif status in (403, 404): self.kind = "not_eligible"
         else: self.kind = "other"
         super().__init__(f"API not enabled (HTTP {status}), enable it here: {self.link}" if self.link else f"{self.kind} (HTTP {status}): {msg[:300]}")
 

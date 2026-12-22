@@ -176,7 +176,7 @@ def is_english(sn):
     title, declared = sn.get("title", ""), sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or ""
     letters = [c for c in title if c.isalpha()]
     if letters and sum(ord(c) > 0x24F for c in letters) / len(letters) > 0.1: return False
-    if guess_lang(title, sn.get("description"), "en") == "hi": return False
+    if guess_lang(title, sn.get("description"), "en") == "hi" or re.search(r"(?i)telugu|tamil|malayalam|kannada|bangla|urdu|español|deutsch", title): return False
     if declared and declared != "zxx": return declared.lower().startswith("en")
     return len(_FOREIGN.findall(title)) < 2
 
@@ -238,7 +238,7 @@ def cohort_due(today):
 
 def print_cohort(c):
     if not c: return
-    print(f"cohort: ordinary uploads, 7-14 days old, English, channels under {COHORT_SUBS:,} subs (this is a normal result, the lists above are winners)")
+    print(f"cohort: ordinary uploads, 7-14 days old, English, channels under {COHORT_SUBS:,} subs (a normal result; the lists above are winners). Newest first, so mostly one or two upload days.")
     for k, v in c.items():
         if "error" in v: print(f"  {k:24} ERROR {v['error']}"); continue
         if not v["n"]: print(f"  {k:24} n=0 of {v['found']} found, dropped {v['dropped']}"); continue

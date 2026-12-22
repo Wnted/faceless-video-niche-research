@@ -81,7 +81,7 @@ def test_refused_falls_back_to_jobs_and_downloads_once(monkeypatch, tmp_path, ca
     d = reach.update("facts", "tok", [v], today=TODAY, state=tmp_path)
     assert g.posts == ["channel_reach_basic_a1"]  # combined is not offered here
     assert json.loads((tmp_path / "reach_jobs.json").read_text())["facts"]["channel_reach_basic_a1"]["id"] == "job-channel_reach_basic_a1"
-    assert d["status"]["analytics"].startswith("refused, not_eligible (HTTP 400): The query is not supported") and "9 new downloaded" in d["status"]["reporting"]
+    assert d["status"]["analytics"].startswith("refused, not_supported (HTTP 400): The query is not supported") and "9 new downloaded" in d["status"]["reporting"]
     assert reach.totals(d, "L", v["published"], 7) == {"impressions": 400, "ctr": pytest.approx(0.04), "complete": True}
     assert "day 7: clicked (400 impressions, 4.0% clicked)" in render(d, v)
     reach.update("facts", "tok", [v], today=TODAY, state=tmp_path)
