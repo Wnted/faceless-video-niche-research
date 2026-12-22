@@ -49,6 +49,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "mystery-${{ matrix.kind }}", path: "out/*", retention-days: 14}
+      - name: Contact sheets onto this throwaway branch (artifact host is not reachable from the review session)
+        run: |
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          mkdir -p dry-sheets; cp out/*-sheet.jpg dry-sheets/; [ "$KIND" = long ] && cp out/*.jpg out/*.json dry-sheets/
+          git add -f dry-sheets; git commit -qm "dry sheets $KIND [skip ci]"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
       - name: Upload to YouTube
         if: env.UPLOAD == 'true'
         env:
