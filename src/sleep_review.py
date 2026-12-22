@@ -1,0 +1,144 @@
+"""Review material for the sleep long-forms, so a person (or another agent) can look at every picture before upload.
+
+python src/sleep_review.py candidates 002-how-stars-live-and-die --out out
+    Per search term of the episode: preview stills from Pexels, Pixabay and the NASA image library on numbered sheets
+    (cand-NN.jpg) + candidates.json. Approved picks go to scripts/sleep/clips/<episode>.json (see longform_sleep.Clips).
+python src/sleep_review.py review out/sleep-X.mp4
+    From a finished render: contact-NN.jpg (one frame every 20 s, timestamped), a 720p copy small enough for a GitHub
+    release (sleep-X-720p.mp4) and review.json (duration, loudness per chapter and its spread).
+Stdlib + requests + Pillow + ffmpeg. No state, no upload."""
+import argparse, io, json, math, os, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import requests
+from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, str(Path(__file__).parent))
+ROOT = Path(__file__).resolve().parent.parent
+STEP = 20  # seconds between contact-sheet frames
+
+
+def _font(n): return ImageFont.load_default(n)
+
+
+def hms(sec):
+    sec = int(sec); return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}"
+
+
+# ------------------------------------------------------------------ candidates
+def pexels(q, n):
+    key = os.environ.get("PEXELS_API_KEY")
+    if not key: return []
+    r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": key}, timeout=20,
+                     params={"query": q, "orientation": "landscape", "size": "medium", "per_page": n})
+    r.raise_for_status(); out = []
+    for v in r.json().get("videos", []):
+        fs = sorted((f for f in v["video_files"] if f.get("width") and f["width"] > (f.get("height") or 0)),
+                    key=lambda f: abs(f["width"] - 1920))
+        if fs: out.append({"id": f"px:{v['id']}", "url": fs[0]["link"], "sec": v["duration"], "thumb": v["image"], "page": v["url"],
+                           "by": (v.get("user") or {}).get("name", "")})
+    return out
+
+
+def pixabay(q, n):
+    key = os.environ.get("PIXABAY_API_KEY")
+    if not key: return []
+    r = requests.get("https://pixabay.com/api/videos/", timeout=20, params={"key": key, "q": q[:100], "per_page": max(3, n), "safesearch": "true"})
+    r.raise_for_status(); out = []
+    for h in r.json().get("hits", [])[:n]:
+        v = h["videos"].get("medium") or {}
+        if v.get("url"): out.append({"id": f"pb:{h['id']}", "url": v["url"], "sec": h.get("duration", 0), "thumb": v.get("thumbnail", ""),
+                                     "page": h.get("pageURL", ""), "by": h.get("user", ""), "tags": h.get("tags", "")})
+    return out
+
+
+def nasa(q, n):
+    r = requests.get("https://images-api.nasa.gov/search", timeout=20, params={"q": q, "media_type": "image", "page_size": n})
+    r.raise_for_status(); out = []
+    for it in r.json().get("collection", {}).get("items", [])[:n]:
+        d, links = it["data"][0], it.get("links") or []
+        th = next((l["href"] for l in links if l.get("rel") == "preview"), "")
+        if th: out.append({"id": f"nasa:{d['nasa_id']}", "url": re.sub(r"~(thumb|small|medium)\.jpg", "~large.jpg", th), "sec": 0,
+                           "thumb": th, "page": f"https://images.nasa.gov/details/{d['nasa_id']}", "title": d.get("title", ""),
+                           "by": d.get("secondary_creator") or d.get("photographer") or d.get("center", ""),
+                           "text": (d.get("description") or "")[:1200]})
+    return out
+
+
+def candidates(episode, out, n=8, only=None):
+    import longform_sleep as L
+    ep = L.load_episode(next(L.SLEEP_DIR.glob(f"{episode}*.md")))
+    qs = [ep["intro_visual"]] + [l["visual"] for c in ep["chapters"] for l in c["lines"]]
+    qs = [q for q in dict.fromkeys(qs) if not only or re.search(only, q)]
+    out.mkdir(parents=True, exist_ok=True); res = {}
+    for q in qs:
+        res[q] = []
+        for fn in (pexels, pixabay, nasa):
+            try: res[q] += fn(q, n)
+            except Exception as e: print(f"{fn.__name__} failed for {q!r}: {type(e).__name__} {str(e)[:80].split('key=')[0]}", flush=True)
+    (out / "candidates.json").write_text(json.dumps(res, indent=1))
+    tw, th_, per = 200, 113, 6
+
+    def load(c):
+        try: return Image.open(io.BytesIO(requests.get(c["thumb"], timeout=30).content)).convert("RGB")
+        except Exception: return None
+    for s in range(0, len(qs), per):
+        rows = []
+        for q in qs[s:s + per]:
+            for src in ("px", "pb", "nasa"):
+                rows.append((q, [c for c in res[q] if c["id"].startswith(src + ":")]))
+        im = Image.new("RGB", (tw * n, len(rows) * (th_ + 34)), (30, 30, 30)); d = ImageDraw.Draw(im)
+        for r, (q, cs) in enumerate(rows):
+            y = r * (th_ + 34); d.text((4, y), f"{q}  [{('Pexels', 'Pixabay', 'NASA')[r % 3]}]", fill=(255, 220, 0), font=_font(14))
+            with ThreadPoolExecutor(8) as ex:
+                for i, (c, p) in enumerate(zip(cs, ex.map(load, cs))):
+                    if p: im.paste(Image.composite(p.resize((tw - 2, th_)), Image.new("RGB", (tw - 2, th_)), Image.new("L", (tw - 2, th_), 255)), (i * tw, y + 17))
+                    d.text((i * tw + 3, y + 17 + th_), f"{c['id'][:24]} {c['sec']}s", fill=(200, 255, 200), font=_font(11))
+        im.save(out / f"cand-{s // per:02d}.jpg", quality=80)
+    print(len(qs), "search terms,", sum(map(len, res.values())), "candidates")
+
+
+# ------------------------------------------------------------------ review
+def loudness(mp4, a, b):
+    r = subprocess.run(["ffmpeg", "-nostats", "-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", str(mp4), "-vn", "-af", "ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    m = re.search(r"I:\s+(-?[\d.]+) LUFS", r.split("Summary")[-1]); return float(m.group(1)) if m else None
+
+
+def review(mp4):
+    out, meta = mp4.parent, json.loads(mp4.with_suffix(".json").read_text())
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)],
+                               capture_output=True, text=True, check=True).stdout)
+    ch = meta["chapters"]; ends = [c[0] for c in ch[1:]] + [dur]
+    rows = [{"start": hms(s), "title": t, "lufs": loudness(mp4, s, e)} for (s, t), e in zip(ch, ends)]
+    vals = [r["lufs"] for r in rows if r["lufs"] is not None]
+    info = {"title": meta["title"], "duration_min": round(dur / 60, 1), "chapters": rows,
+            "loudness_spread_lu": round(max(vals) - min(vals), 1) if vals else None}
+    (out / "review.json").write_text(json.dumps(info, indent=1)); print(json.dumps(info, indent=1), flush=True)
+    small = out / f"{mp4.stem}-720p.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-vf", "scale=1280:720", "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "27", "-g", "60", "-maxrate", "3M", "-bufsize", "6M", "-c:a", "copy", "-movflags", "+faststart", str(small)], check=True)
+    tw, th, cols, per = 320, 180, 6, 48
+
+    def frame(t):
+        r = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(t), "-i", str(small), "-frames:v", "1", "-vf", f"scale={tw}:{th}",
+                            "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True).stdout
+        return Image.open(io.BytesIO(r)).convert("RGB") if r else None
+    times = list(range(2, int(dur), STEP))
+    with ThreadPoolExecutor(4) as ex: frames = list(ex.map(frame, times))
+    for s in range(0, len(times), per):
+        n = min(per, len(times) - s); im = Image.new("RGB", (tw * cols, math.ceil(n / cols) * (th + 18)), (20, 20, 20)); d = ImageDraw.Draw(im)
+        for i in range(n):
+            x, y = i % cols * tw, i // cols * (th + 18); t = times[s + i]
+            if frames[s + i]: im.paste(frames[s + i], (x, y + 18))
+            title = [c[1] for c in ch if c[0] <= t][-1]
+            d.text((x + 3, y + 1), f"{hms(t)} {title[:34]}", fill=(255, 220, 0), font=_font(13))
+        im.save(out / f"contact-{s // per:02d}.jpg", quality=85)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["candidates", "review"]); ap.add_argument("target")
+    ap.add_argument("--out", default="out"); ap.add_argument("--only", default=""); a = ap.parse_args()
+    if a.cmd == "candidates": candidates(a.target, Path(a.out), only=a.only)
+    else: review(Path(a.target))
