@@ -84,7 +84,7 @@ STAFF = {  # skin, hair, hair style, coat, accessory
 def avatar(sid, size):
     s = 400; skin, hair, style, coat, acc = STAFF[sid]
     im = Image.new("RGBA", (s, s), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.ellipse((4, 4, s - 4, s - 4), fill=R.lighten(coat, 0.62))
+    d.ellipse((4, 4, s - 4, s - 4), fill=(150, 188, 178) if sid == "omar" else R.lighten(coat, 0.62))
     if style == "braids": [d.ellipse((x - 26, 170 + k * 40, x + 26, 226 + k * 40), fill=hair) for x in (108, 292) for k in range(3)]
     if style in ("bob", "curls"):
         if style == "bob": d.rounded_rectangle((106, 96, 294, 268), 70, fill=hair)
@@ -264,7 +264,7 @@ class Board:
         """Full name if it fits at a readable size, else the short name."""
         for t in (self.by[x]["name"], self.by[x].get("short") or self.by[x]["name"]):
             t = t[0].upper() + t[1:]; f = R.font("Bold", size)
-            while f.getlength(t) > w and f.size > 32: f = R.font("Bold", f.size - 1)
+            while f.getlength(t) > w and f.size > 28: f = R.font("Bold", f.size - 1)
             if f.getlength(t) <= w: return t, f
         while f.getlength(t) > w: f = R.font("Bold", f.size - 1)
         return t, f
@@ -273,7 +273,7 @@ class Board:
         isr = x in [r["id"] for r in self.c["rooms"]]
         fill = GREEN if st == "yes" else OFF if st == "no" else ROOM_C if isr else CARD
         d.rounded_rectangle(box, 14, fill=fill, outline=(255, 255, 255) if st == "yes" else None, width=4)
-        t, f = self.label(x, box[2] - box[0] - 18, self.k.chip_f)
+        t, f = self.label(x, box[2] - box[0] - 12, self.k.chip_f)
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         tag = " / ".join(self.c["tags"][g]["label"] for g in self.by[x]["tags"])
         if tag:  # printed facts a clue relies on (upstairs, metal, cloth ...)
