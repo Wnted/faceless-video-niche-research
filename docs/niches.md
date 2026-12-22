@@ -1,5 +1,7 @@
 # Niche research: which extra channels earn most per upload (2026-12-17)
 
+**Corrections 2026-12-22** (research/report-2026-12-22.md): the pivot rule cannot be judged yet, so no new channel. Sleep pay per view is unknown: claims run from $0.30 to $12.60 per 1,000 views, all from vendors. New channels reportedly need 8,000 long-form hours or 20M Shorts views in 90 days from 1 February 2027 (unverified), so nothing below pays before that.
+
 Research only. Engine fixed: kokoro-onnx narration (en/es/pt/hi/fr/it/ja/zh, **no German voice**), Pixabay stock clips, captions, quiz renderer, long-form compilations.
 
 ## Key facts behind the ranking
@@ -17,7 +19,7 @@ All RPM figures are third-party estimates, not YouTube data. Treat ranges as pla
 
 | # | Niche | Lang | Format | Est. RPM | Why it fits | Main risk |
 |---|---|---|---|---|---|---|
-| 1 | Sleep science/history facts | en | 1-3 h long-form + Shorts funnel | LF $4-12 | Huge watch time per upload, many mid-rolls, reuses fact pipeline, calm Pixabay nature clips are plentiful | Inauthentic if scripts repeat; RPM dilution from sleeping viewers; crowded top |
+| 1 | Sleep science/history facts | en | 1-3 h long-form + Shorts funnel | LF unknown (vendors: $0.30-12.60) | Huge watch time per upload, many mid-rolls, reuses fact pipeline, calm Pixabay nature clips are plentiful | Inauthentic if scripts repeat; RPM dilution from sleeping viewers; crowded top |
 | 2 | "How things work" tech/science explained | en | 8-12 min long-form + Shorts | LF $6-15, Shorts $0.2-0.5 | Education is the top RPM category (AIR); stock B-roll of machines, space, cities fits | Needs accurate scripts; generic stock visuals feel thin |
 | 3 | Money history and economics explained (no advice) | en | 8-12 min long-form + Shorts | LF $6-14, Shorts $0.3-0.6 | Finance-adjacent CPM without telling anyone what to buy; strong Q4 lift | YMYL: one "you should invest" line risks limited ads or misinformation strikes |
 | 4 | Psychology facts / human behaviour | en | Shorts daily + weekly 10 min compilation | LF $4-9, Shorts $0.15-0.35 | Highest share-rate Shorts; quiz renderer fits ("which type are you") | Pop-psych misinformation; very saturated Shorts |
@@ -43,4 +45,4 @@ Anti-template rule for all: vary caption style, layout, voice and grading per vi
 
 ## Is a 1-3 h "sleep/ambient facts" video a good high-RPM play?
 
-Yes, with conditions. It is the best money-per-upload format this engine can make: one render gives 60-180 min of watch time and up to dozens of mid-rolls, and RPM per view can be several times a 10 min video because total ad slots scale with length. Downsides: per-hour RPM is lower than awake content (muted or sleeping viewers, lower ad engagement), the top of the niche is crowded, and a long video built from recycled Short scripts reads as "mass-produced" under the inauthentic-content rule. Make it work by writing new calm narrative scripts, keeping visuals slow and varied, placing few ads in the first 10 min, and testing 60 vs 120 min. Start in English; add Spanish later.
+Unproven, but the best bet on watch hours if people stay (2026-12-22: only 5 small-channel sleep videos in our data, the two space ones did best at 3.5 h and 7.7 h, none was one hour long, and we have no retention data). One render can give 60-180 min of watch time and up to dozens of mid-rolls, and RPM per view can be several times a 10 min video because total ad slots scale with length. Downsides: per-hour RPM is lower than awake content (muted or sleeping viewers, lower ad engagement), the top of the niche is crowded, and a long video built from recycled Short scripts reads as "mass-produced" under the inauthentic-content rule. Make it work by writing new calm narrative scripts, keeping visuals slow and varied, placing few ads in the first 10 min, and testing 60 vs 120 min. Start in English; add Spanish later.

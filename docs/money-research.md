@@ -1,7 +1,7 @@
 # Money research (rewritten weekly by money-research.yml)
 
 ## Status 2026-12-20 (weekly pass 3: still no sales, nothing live)
-- money-log.md is empty: nothing uploaded, so nothing to learn from sales. 60-day kill clocks have not started. Nothing goes live before 2027-07-11 (owner 18); all work is stockpile.
+- money-log.md is empty: nothing uploaded, so nothing to learn from sales. 60-day kill clocks have not started. Nothing goes live before 2027-07-11 (launch day); all work is stockpile.
 - CORRECTION [verified]: KDP defines AI-generated as text/images/translations created by an AI tool, still AI-generated "even if you applied substantial edits"; only AI-assisted (you wrote it, AI edited/brainstormed) needs no disclosure. Our fact books and quiz book text are AI-written, so DECLARE AI-generated at upload (also covers the Pillow/AI cover if AI-made). Page shows no daily upload cap; blogs say 3 titles/day per account [unverified, old 2023 news], irrelevant at our volume.
 - Payhip [verified, help.payhip.com]: Free 5% fee, Plus $29/mo 2%, Pro $99/mo 0%, plus PayPal/Stripe processor fees. Stay on Free (break-even needs ~$1k/month sales).
 - Under-18 line, 2 UNCLEAR rechecked [verified, official terms]: Ko-fi NOT OK ("You must be 18 years old or older to use Ko-fi and create an Account", terms effective 2026-07-13). Spreadshirt partner terms (eff. 2025-09-15, EU/IE version) state no age rule, but a payout still needs a bank/PayPal account in his name, so it is not a proven route; stays UNCLEAR, needs support answer (cannot be asked by us). No platform goes live early.
@@ -12,7 +12,7 @@
 - Self-check: 9 searches, 8 fetch attempts (5 read: KDP AI page, Ko-fi terms, Spreadshirt terms, Payhip billing; 3 blocked/404: Redbubble x2, Spreadshirt AU), 5 verified findings vs 4 unverified. COULD NOT find: real Amazon rank/sales data for trivia books, Redbubble official 2026 fees/AI rule, any KDP official daily cap, Payhip marketplace sales numbers.
 
 ## Tried and killed / not allowed
-- Under-18 own payout, no parents: none proven. NOT OK [verified]: Gumroad, Payhip (needs PayPal/Stripe), Lemon Squeezy (closes 2027-03-31), itch.io, Draft2Digital, Envato, Adobe Stock, Stripe (guardian must own account), Wise, Revolut, Ko-fi (18+, 2026-12-20). UNCLEAR: Spreadshirt (no age rule in terms, payout rail unproven), Buy Me a Coffee, Sellfy, Zazzle, TeePublic, Displate, Creative Fabrica, Lulu, Google Play Books, Saxo. Lunar 15-17 account has no payout rail.
+- Early payout before launch day: none proven. NOT OK [verified]: Gumroad, Payhip (needs PayPal/Stripe), Lemon Squeezy (closes 2027-03-31), itch.io, Draft2Digital, Envato, Adobe Stock, Stripe (guardian must own account), Wise, Revolut, Ko-fi (18+, 2026-12-20). UNCLEAR: Spreadshirt (no age rule in terms, payout rail unproven), Buy Me a Coffee, Sellfy, Zazzle, TeePublic, Displate, Creative Fabrica, Lulu, Google Play Books, Saxo. Lunar 15-17 account has no payout rail.
 - Not allowed by owner: PT/coaching, Fiverr, cold calls, local Facebook groups, websites for local businesses, jobs, trading/crypto/betting.
 - Skipped: Etsy, Adobe Stock AI, niche SEO sites (Google 2026 spam updates), newsletters (need 1,000+ subs), Open Trivia DB content in paid products.
 

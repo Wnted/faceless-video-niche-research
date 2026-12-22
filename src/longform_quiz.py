@@ -1,7 +1,8 @@
 """Native weekly long-form 16:9 trivia quiz: 50 questions in 5 category rounds (~10-12 min).
 Seasons (SEASONS, UTC, once each): Christmas Nov 15-Dec 24 (data/christmas_trivia.json), New Year's Eve Dec 21-Jan 1
 after Christmas is made (data/newyear_trivia.json), Super Bowl Jan 10-Feb 14 (data/superbowl_trivia.json), then
-Valentine's Jan 10-Feb 14 (data/valentines_trivia.json);
+Valentine's Jan 10-Feb 14 (data/valentines_trivia.json), St. Patrick's Feb 15-Mar 17 (data/stpatricks_trivia.json),
+then Easter (4 weeks before -> Easter Sunday, computed per year; data/easter_trivia.json);
 --special <season>|none forces / disables.
 
 Long-form pays far more per view than Shorts ($2-10/1k vs $0.03-0.07) and >8 min allows mid-roll ads.
@@ -108,11 +109,23 @@ class Scene:
         d.text((W // 2, 1010), self.es["sub"] if self.es else "Subscribe for a new quiz every week", font=font("Bold", 50), fill=(255, 255, 255), anchor="mm")
         return im
 
+    @staticmethod
+    def category_size(d, ql, name, dl):
+        """Font size (46, smaller for long round names) that keeps the category pill clear of its two neighbours."""
+        left = 300 + d.textlength(ql, font=font("Black", 50)) / 2 + 36
+        right = W - 240 - d.textlength(dl, font=font("Black", 46)) / 2 - 36
+        half = min(W // 2 + 120 - left, right - (W // 2 + 120)) - 36 - 12  # own padding + 12 px gap
+        size = 46
+        while size > 24 and d.textlength(name, font=font("Black", size)) / 2 > half: size -= 1
+        return size
+
     def question(self, i, q, rname, reveal=False):
         th = self.t; im, d = self._im()
-        pill(d, 300, 80, self.es["question"].format(i=i, n=self.n) if self.es else f"QUESTION {i} / {self.n}", font("Black", 50), (255, 255, 255), th[4])
-        pill(d, W // 2 + 120, 80, rname.upper(), font("Black", 46), th[3], th[4])
-        pill(d, W - 240, 80, self.es["diff"][q["difficulty"]] if self.es else q["difficulty"].upper(), font("Black", 46), DIFF_COL[q["difficulty"]], (255, 255, 255))
+        ql = self.es["question"].format(i=i, n=self.n) if self.es else f"QUESTION {i} / {self.n}"
+        dl = self.es["diff"][q["difficulty"]] if self.es else q["difficulty"].upper()
+        pill(d, 300, 80, ql, font("Black", 50), (255, 255, 255), th[4])
+        pill(d, W // 2 + 120, 80, rname.upper(), font("Black", self.category_size(d, ql, rname.upper(), dl)), th[3], th[4])
+        pill(d, W - 240, 80, dl, font("Black", 46), DIFF_COL[q["difficulty"]], (255, 255, 255))
         d.rounded_rectangle((60, 146, W - 60, 158), 6, fill=(70, 70, 95))
         d.rounded_rectangle((60, 146, 60 + int((W - 120) * i / self.n), 158), 6, fill=th[3])
         f, lines = wrap(d, q["q"], "Black", 68, 1560, 3, min_size=40)
@@ -129,7 +142,7 @@ class Scene:
             d.rounded_rectangle((x, y, x + 820, y + 125), 40, fill=fill)
             d.ellipse((x + 22, y + 20, x + 107, y + 105), fill=badge)
             d.text((x + 64, y + 62), "ABCD"[k], font=font("Black", 50), fill=GREEN if (reveal and correct) else th[4], anchor="mm")
-            fo, ol = wrap(d, opt, "Bold", 54, 600 if th in (XMAS_THEME, NY_THEME, VAL_THEME, SB_THEME) else 640, 1, min_size=30)  # xmas: clear of the reveal tick
+            fo, ol = wrap(d, opt, "Bold", 54, 600 if th in (XMAS_THEME, NY_THEME, VAL_THEME, SB_THEME, SP_THEME, EA_THEME) else 640, 1, min_size=30)  # xmas: clear of the reveal tick
             d.text((x + 135, y + 62), ol[0], font=fo, fill=txt, anchor="lm")
             if reveal and correct:
                 d.line([(x + 745, y + 64), (x + 765, y + 84), (x + 792, y + 42)], fill=(255, 255, 255), width=10, joint="curve")
@@ -185,6 +198,8 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, 
     elif th == NY_THEME: sc.bg = snow(sc.bg, rng, 140)  # star sparkle on midnight blue
     elif th == VAL_THEME: sc.bg = hearts(sc.bg, rng)
     elif th == SB_THEME: sc.bg = yard_lines(sc.bg)
+    elif th == SP_THEME: sc.bg = shamrocks(sc.bg, rng)
+    elif th == EA_THEME: sc.bg = pastel_dots(sc.bg, rng)
     segs, clips, chapters, t = [], [], [], 0.0
 
     def say(text, at):
@@ -204,14 +219,14 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, 
         for q in qq:
             qi += 1
             clips.append((t, whoosh()))
-            ql = say(es["say_q"].format(i=qi, q=q["q"]) if es else f"Question {qi}. {q['q']}", t + 0.3)
+            ql = say(es["say_q"].format(i=qi, q=q.get("say", q["q"])) if es else f"Question {qi}. {q['q']}", t + 0.3)
             qd = ql + 0.6
             segs.append((t, qd, "q", qi)); t += qd
             for s in range(int(CD)):
                 clips.append((t + s, tone([1500], 0.06, 60, 0.3)))
             segs.append((t, CD, "count", qi)); t += CD
             clips.append((t, tone([880, 1320, 1760], 0.7, 6, 0.3)))
-            al = say(es["say_a"].format(a=q["answer"]) if es else f"The answer is {q['answer']}.", t + 0.25)
+            al = say(es["say_a"].format(a=q.get("say_answer", q["answer"])) if es else f"The answer is {q['answer']}.", t + 0.25)
             rd = max(2.0, al + 0.7)
             segs.append((t, rd, "reveal", qi)); t += rd
     chapters.append((t, es["chap_final"] if es else "Final score"))
@@ -319,7 +334,8 @@ def special_rounds(rng, n_rounds=None, per_round=None, bank=None, drop=XMAS_DROP
         qs = []
         for q in qq:
             opts = list(q["options"]); rng.shuffle(opts)
-            qs.append({"q": q["q"], "answer": q["answer"], "options": opts, "difficulty": q["difficulty"]})
+            qs.append({"q": q["q"], "answer": q["answer"], "options": opts, "difficulty": q["difficulty"],
+                       **{k: q[k] for k in ("say", "say_answer") if k in q}})  # respellings: voice only, never on screen
         out.append((r["name"], qs))
     return out
 
@@ -701,23 +717,239 @@ SB_SPEC = dict(
     tiktok="#superbowl #football #quiz #trivia #fyp")
 
 
+# --- Seasonal St. Patrick's Day episode (2026-12-21): "st patricks day trivia" / "irish quiz" for families and classrooms.
+# Wed Mar 17 2027. Feb 15-Mar 17 (UTC, SEASONS; opens the day after Valentine's closes), once per year (tag stpatricks-<year>).
+# data/stpatricks_trivia.json, 6 rounds x 10. Drawn shamrocks only.
+SP_BANK = ROOT / "data" / "stpatricks_trivia.json"
+SP_THEME = ((22, 128, 62), (4, 52, 24), (245, 255, 240), (240, 196, 60), (8, 60, 28), (255, 255, 255))  # shamrock green + gold
+SP_DROP = ["Irish Words & Food", "Shamrocks & Leprechauns"]  # trimmed first
+SP = dict(XMAS,
+    hooks=["St. Patrick's Day Family Quiz", "How Irish Are You Really?", "Can You Beat the Leprechaun?"],
+    tiers=[("0-19", "Lost leprechaun"), ("20-29", "Lucky beginner"), ("30-39", "Shamrock smart"),
+           ("40-46", "Irish genius"), ("47-50", "Pot of gold legend")],
+    intro1="{n} ST. PATRICK'S", intro2="TRIVIA QUESTIONS", pen="Play with your family and keep score!",
+    sub="Happy St. Patrick's Day! Subscribe for a new quiz every week",
+    say_intro="Welcome to the {n} question St. Patrick's Day trivia quiz! {hook} There are {r} rounds, and every round gets "
+              "harder. Grab a pen, play with your family or friends, and tell me your score in the comments.",
+    say_out="That's the end of the St. Patrick's Day quiz! How many did you get? Comment your score below, "
+            "subscribe for a new quiz every week, and Happy St. Patrick's Day!")
+
+
+def _shamrock(d, cx, cy, r, fill, outline=None):
+    """Drawn three-leaf shamrock of radius r centred on (cx, cy): three heart-shaped leaves (two round lobes + a
+    wedge pointing at the centre) and a curved stem. outline = the same shape grown by 8 px, drawn first (thumbnail style)."""
+    import math
+    for col, g in ([(outline, 8)] if outline else []) + [(fill, 0)]:  # g = grow every edge by g px
+        stem = [(cx, cy), (cx + r * 0.2, cy + r * 0.8), (cx + r * 0.5 + g * 0.5, cy + r * 1.35 + g * 0.9)]
+        d.line(stem, fill=col, width=max(3, int(r * 0.14)) + 2 * g, joint="curve")
+        for deg in (-90, 30, 150):
+            a = math.radians(deg); ux, uy, px, py = math.cos(a), math.sin(a), -math.sin(a), math.cos(a)
+            for sgn in (1, -1):
+                lx, ly = cx + ux * r * 0.62 + sgn * px * r * 0.27, cy + uy * r * 0.62 + sgn * py * r * 0.27
+                q = r * 0.33 + g
+                d.ellipse((lx - q, ly - q, lx + q, ly + q), fill=col)
+            wedge = [(cx - ux * r * 0.04, cy - uy * r * 0.04),
+                     (cx + ux * r * 0.55 + px * r * 0.57, cy + uy * r * 0.55 + py * r * 0.57),
+                     (cx + ux * r * 0.8, cy + uy * r * 0.8),
+                     (cx + ux * r * 0.55 - px * r * 0.57, cy + uy * r * 0.55 - py * r * 0.57)]
+            d.polygon(wedge, fill=col)
+            if g: d.line(wedge + wedge[:2], fill=col, width=2 * g, joint="curve")
+
+
+def shamrocks(img, rng, n=40):
+    """Scatter soft light-green shamrocks over the background (the St. Patrick's version of snow())."""
+    im = img.convert("RGBA"); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    w, h = im.size
+    for _ in range(n):
+        r = int(rng.integers(10, 26)); a = int(rng.integers(40, 100))
+        _shamrock(d, int(rng.integers(0, w)), int(rng.integers(0, h)), r, (150, 230, 150, a))
+    return Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(1))).convert("RGB")
+
+
+def stpatricks_thumbnail(path, n, seed, year):
+    """1280x720: big "60 ST. PATRICK'S TRIVIA" in white / gold on green with big drawn shamrocks and the year."""
+    w, h = 1280, 720
+    rng = np.random.default_rng(seed)
+    im = shamrocks(gradient(SP_THEME[0], SP_THEME[1], rng, w, h), rng, 30); d = ImageDraw.Draw(im)
+    gold, dark = SP_THEME[3], SP_THEME[4]
+    for cx, cy, r, col in [(1020, 210, 175, (60, 190, 80)), (1185, 420, 80, (120, 220, 110)), (740, 130, 70, gold)]:
+        _shamrock(d, cx, cy, r, col, outline=(0, 0, 0))
+    d.text((60, 40), str(n), font=font("Black", 250), fill=(255, 255, 255), stroke_width=10, stroke_fill=(0, 0, 0))
+    d.text((60, 345), "ST. PATRICK'S", font=font("Black", 100), fill=gold, stroke_width=8, stroke_fill=(0, 0, 0))
+    f = font("Black", 104); tw = d.textlength("TRIVIA", font=f)
+    d.rounded_rectangle((55, 500, 55 + tw + 50, 500 + 132), 30, fill=gold)
+    d.text((80, 566), "TRIVIA", font=f, fill=dark, anchor="lm")
+    d.text((1230, 600), str(year), font=font("Black", 150), fill=(255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0), anchor="rm")
+    im.save(path, quality=92)
+
+
+def stpatricks_year(now):
+    """The Mar 17 being played for: Feb 15-Mar 17 2027 -> 2027; a forced run after Mar 17 -> next year's (never a past one)."""
+    return now.year + 1 if (now.month, now.day) > (3, 17) else now.year
+
+
+def make_stpatricks(a, seed, rng, ep, made, made_p, out, now):
+    return make_special(a, seed, rng, ep, made, made_p, out, now, SP_SPEC)
+
+
+SP_SPEC = dict(
+    kind="stpatricks", prefix="stpatricks", bank=SP_BANK, theme=SP_THEME, es=SP, drop=SP_DROP,
+    tag=lambda now: f"stpatricks-{stpatricks_year(now)}", year=stpatricks_year, thumb=stpatricks_thumbnail,
+    title="{n} St. Patrick's Day Trivia Questions | Irish Quiz for the Whole Family {y}",
+    alt_title="St. Patrick's Day Quiz {y}: {n} Irish Trivia Questions and Answers",
+    desc_top="St. Patrick's Day trivia quiz: {n} Irish questions and answers for family game night or the classroom! "
+             "{r} rounds from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
+             "Put it on the TV, grab a pen, keep score and comment your total!",
+    desc_end="\n\nHappy St. Patrick's Day! New quiz every week. Subscribe so you don't miss the next one.\n\n"
+             "#stpatricksday #irishtrivia #stpatricksquiz #trivia #quiz",
+    tags=["st patricks day trivia", "st patricks day quiz {y}", "irish trivia", "st patricks day trivia for kids",
+          "ireland quiz", "family trivia"],
+    tiktok="#stpatricksday #ireland #quiz #trivia #fyp")
+
+
+# --- Seasonal Easter episode (2026-12-21): "easter trivia" / "easter quiz" for families. Easter moves every year
+# (Mar 22-Apr 25), so the window is computed: 4 weeks before (the Monday 27 days earlier) -> Easter Sunday, UTC.
+# 2027: Mar 1-Mar 28. Once per year (tag easter-<year>). data/easter_trivia.json, 6 rounds x 10. Drawn eggs only.
+EA_BANK = ROOT / "data" / "easter_trivia.json"
+EA_THEME = ((150, 120, 210), (70, 50, 130), (255, 250, 255), (255, 214, 120), (66, 40, 110), (255, 255, 255))  # lavender + butter yellow
+EA_DROP = ["Spring & Nature", "Eggs & Chocolate"]  # trimmed first
+EA_LEAD = 27  # days before Easter Sunday the window opens (2027: Mon Mar 1)
+EA_PASTELS = [(255, 182, 213), (174, 226, 255), (190, 240, 180), (255, 236, 150), (220, 196, 255), (255, 206, 160)]
+EA = dict(XMAS,
+    hooks=["Family Easter Quiz", "Can You Crack These Questions?", "Who's the Easter Champion?"],
+    tiers=[("0-19", "Still in the shell"), ("20-29", "Egg hunter"), ("30-39", "Easter helper"),
+           ("40-46", "Easter genius"), ("47-50", "Golden egg legend")],
+    intro1="{n} EASTER", intro2="TRIVIA QUESTIONS", pen="Play with your family and keep score!",
+    sub="Happy Easter! Subscribe for a new quiz every week",
+    say_intro="Welcome to the {n} question Easter trivia quiz! {hook} There are {r} rounds, and every round gets "
+              "harder. Grab a pen, play with your family, and tell me your score in the comments.",
+    say_out="That's the end of the Easter quiz! How many did you get? Comment your score below, "
+            "subscribe for a new quiz every week, and Happy Easter!")
+
+
+def easter_date(year):
+    """Western (Gregorian) Easter Sunday: the anonymous Gregorian algorithm (Meeus/Jones/Butcher)."""
+    a, (b, c) = year % 19, divmod(year, 100)
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25; g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month, day = divmod(h + l - 7 * m + 114, 31)
+    return dt.date(year, month, day + 1)
+
+
+def easter_open(year):
+    """(month, day) the Easter window opens in `year`."""
+    o = easter_date(year) - dt.timedelta(days=EA_LEAD)
+    return (o.month, o.day)
+
+
+def easter_close(year):
+    e = easter_date(year)
+    return (e.month, e.day)
+
+
+def easter_year(now):
+    """The Easter being played for: up to and including Easter Sunday -> this year's, after it -> next year's."""
+    return now.year + 1 if (now.month, now.day) > easter_close(now.year) else now.year
+
+
+def _egg(img, cx, cy, h, col, rng, angle=0):
+    """Paste a drawn pastel Easter egg (black outline, zigzag + dot bands) of height h, rotated by angle degrees."""
+    w = int(h * 0.74); H = int(h)
+    lay = Image.new("RGBA", (w + 20, H + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.ellipse((4, 4, w + 16, H + 16), fill=(0, 0, 0, 255))
+    d.ellipse((10, 10, w + 10, H + 10), fill=col + (255,))
+    mask = Image.new("L", lay.size, 0); ImageDraw.Draw(mask).ellipse((10, 10, w + 10, H + 10), fill=255)
+    deco = Image.new("RGBA", lay.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(deco)
+    band = EA_PASTELS[int(rng.integers(0, len(EA_PASTELS)))]
+    lw = max(3, H // 30)
+    for fy, kind in ((0.35, "zig"), (0.55, "dots"), (0.72, "zig")):
+        y = 10 + H * fy; step = w / 7
+        if kind == "zig":
+            pts = [(10 + i * step, y + (H * 0.04 if i % 2 else -H * 0.04)) for i in range(8)]
+            dd.line(pts, fill=(255, 255, 255, 255), width=lw)
+        else:
+            for i in range(1, 7):
+                x = 10 + i * step; r = H * 0.035
+                dd.ellipse((x - r, y - r, x + r, y + r), fill=band + (255,))
+    lay.paste(deco, (0, 0), Image.composite(deco, Image.new("RGBA", lay.size, (0, 0, 0, 0)), mask).split()[3])
+    if angle: lay = lay.rotate(angle, expand=True, resample=Image.BICUBIC)
+    img.paste(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2)), lay)
+
+
+def pastel_dots(img, rng, n=70):
+    """Scatter soft pastel confetti dots over the background (the Easter version of snow())."""
+    im = img.convert("RGBA"); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    w, h = im.size
+    for _ in range(n):
+        r = int(rng.integers(4, 12)); a = int(rng.integers(50, 120)); col = EA_PASTELS[int(rng.integers(0, len(EA_PASTELS)))]
+        x, y = int(rng.integers(0, w)), int(rng.integers(0, h))
+        d.ellipse((x - r, y - int(r * 1.3), x + r, y + int(r * 1.3)), fill=col + (a,))
+    return Image.alpha_composite(im, lay.filter(ImageFilter.GaussianBlur(1))).convert("RGB")
+
+
+def easter_thumbnail(path, n, seed, year):
+    """1280x720: big "60 EASTER TRIVIA" on lavender with drawn pastel eggs and the year."""
+    w, h = 1280, 720
+    rng = np.random.default_rng(seed)
+    im = pastel_dots(gradient(EA_THEME[0], EA_THEME[1], rng, w, h), rng, 50)
+    for cx, cy, eh, col, ang in [(1010, 210, 300, EA_PASTELS[0], -12), (1185, 330, 190, EA_PASTELS[1], 14),
+                                 (850, 360, 170, EA_PASTELS[2], 8)]:
+        _egg(im, cx, cy, eh, col, rng, ang)
+    d = ImageDraw.Draw(im)
+    yellow, dark = EA_THEME[3], EA_THEME[4]
+    d.text((60, 40), str(n), font=font("Black", 250), fill=(255, 255, 255), stroke_width=10, stroke_fill=(0, 0, 0))
+    d.text((60, 335), "EASTER", font=font("Black", 124), fill=yellow, stroke_width=8, stroke_fill=(0, 0, 0))
+    f = font("Black", 104); tw = d.textlength("TRIVIA", font=f)
+    d.rounded_rectangle((55, 500, 55 + tw + 50, 500 + 132), 30, fill=(255, 255, 255))
+    d.text((80, 566), "TRIVIA", font=f, fill=dark, anchor="lm")
+    d.text((1230, 600), str(year), font=font("Black", 150), fill=(255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0), anchor="rm")
+    im.save(path, quality=92)
+
+
+def make_easter(a, seed, rng, ep, made, made_p, out, now):
+    return make_special(a, seed, rng, ep, made, made_p, out, now, EA_SPEC)
+
+
+EA_SPEC = dict(
+    kind="easter", prefix="easter", bank=EA_BANK, theme=EA_THEME, es=EA, drop=EA_DROP,
+    tag=lambda now: f"easter-{easter_year(now)}", year=easter_year, thumb=easter_thumbnail,
+    title="{n} Easter Trivia Questions | Family Easter Quiz {y}",
+    alt_title="Easter Quiz {y}: {n} Easter Trivia Questions and Answers",
+    desc_top="Easter trivia quiz: {n} Easter questions and answers for family game night or the classroom! "
+             "{r} rounds from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
+             "Put it on the TV, grab a pen, keep score and comment your total!",
+    desc_end="\n\nHappy Easter! New quiz every week. Subscribe so you don't miss the next one.\n\n"
+             "#easter #eastertrivia #easterquiz #familygamenight #trivia #quiz",
+    tags=["easter trivia", "easter quiz {y}", "easter trivia for kids", "easter games for family", "family trivia"],
+    tiktok="#easter #quiz #trivia #fyp")
+
+
 # --- Seasons (2026-12-21), in priority order: (kind, spec, tag_fn, open (month, day), close (month, day)), UTC.
-# Windows may cross the year end. An earlier season whose window holds `now` and is not made yet goes first, so
+# Windows may cross the year end; open / close may be a function of the year (Easter). An earlier season whose window holds `now` and is not made yet goes first, so
 # Christmas wins Dec 21-24 until christmas-<year> is made; then the Wed Dec 23 slot makes the NYE episode.
 SEASONS = [
     ("christmas", XMAS_SPEC, XMAS_SPEC["tag"], (11, 15), (12, 24)),
     ("newyear", NY_SPEC, NY_SPEC["tag"], (12, 21), (1, 1)),
     ("superbowl", SB_SPEC, SB_SPEC["tag"], SB_OPEN, SB_CLOSE),  # before Valentine's: same window, the game is the bigger draw
     ("valentines", VAL_SPEC, VAL_SPEC["tag"], (1, 10), (2, 14)),
+    ("stpatricks", SP_SPEC, SP_SPEC["tag"], (2, 15), (3, 17)),  # before Easter: overlaps Easter's window, earlier event
+    ("easter", EA_SPEC, EA_SPEC["tag"], easter_open, easter_close),  # (month, day) computed per year (Easter moves)
 ]
 SEASON_SPECS = {k: sp for k, sp, *_ in SEASONS}
 # looked up at call time (module globals) so tests can monkeypatch make_christmas / make_newyear
 SEASON_MAKERS = {"christmas": lambda *a: make_christmas(*a), "newyear": lambda *a: make_newyear(*a),
-                 "valentines": lambda *a: make_valentines(*a), "superbowl": lambda *a: make_superbowl(*a)}
+                 "valentines": lambda *a: make_valentines(*a), "superbowl": lambda *a: make_superbowl(*a),
+                 "stpatricks": lambda *a: make_stpatricks(*a), "easter": lambda *a: make_easter(*a)}
 _has = lambda made, tag: any(m.get("special") == tag or (m.get("arms") or {}).get("special") == tag for m in made)
 
 
 def _in_window(now, start, end):
+    if callable(start): start = start(now.year)
+    if callable(end): end = end(now.year)
     md = (now.month, now.day)
     return start <= md <= end if start <= end else (md >= start or md <= end)
 
@@ -804,7 +1036,8 @@ def main():
     ap.add_argument("--min-sec", type=float, default=None); ap.add_argument("--max-sec", type=float, default=None)
     ap.add_argument("--special", default="auto", choices=["auto", "none"] + [k for k, *_ in SEASONS],
                     help="auto = one episode per season (SEASONS, UTC): Christmas Nov 15-Dec 24, New Year's Eve Dec 21-Jan 1 "
-                         "(after Christmas), Super Bowl then Valentine's Jan 10-Feb 14; a season name = force it; none = never")
+                         "(after Christmas), Super Bowl then Valentine's Jan 10-Feb 14, St. Patrick's Feb 15-Mar 17, Easter "
+                         "(4 weeks before -> Easter Sunday); a season name = force it; none = never")
     a = ap.parse_args()
     import learn
     from make_video import tts_factory
