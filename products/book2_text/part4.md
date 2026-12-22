@@ -242,7 +242,7 @@ It works because the statements are true of nearly everybody while sounding as i
 
 It is known as the Barnum effect, after the showman P. T. Barnum. Horoscopes depend on it, and so do some fortune tellers and a certain kind of office personality quiz. To test one, read the description that was written for somebody else and see whether that one fits you too.
 @refs
-- Forer, B. R. The fallacy of personal validation: a classroom demonstration of gullibility. Journal of Abnormal and Social Psychology 44 (1949): 118-123. | m
+- Forer, B. R. The fallacy of personal validation: a classroom demonstration of gullibility. Journal of Abnormal and Social Psychology 44 (1949): 118-123. | o
 
 @@ bridge | The Woman on the Bridge
 @index Capilano Suspension Bridge; Dutton, Donald; attraction =excitement
