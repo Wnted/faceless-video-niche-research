@@ -265,5 +265,26 @@
    "first_clip": null
   },
   "created": "2026-12-21T22:29:40.980560+00:00"
+ },
+ {
+  "ep": 17,
+  "title": "Find the odd flag! Find the odd flag \ud83d\udea9",
+  "arms": {
+   "hook": "Find the odd flag!",
+   "voice": "none",
+   "music": "bed",
+   "hook_style": "challenge",
+   "end_cta": "off",
+   "format": "flags"
+  },
+  "fp": {
+   "title_pattern": "flags find the|L1",
+   "hook_layout": "Find the odd flag!|challenge",
+   "caption_look": "flags",
+   "voice": "none",
+   "theme_format": "ocean",
+   "first_clip": null
+  },
+  "created": "2026-12-22T03:31:23.819865+00:00"
  }
 ]
