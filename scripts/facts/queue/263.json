@@ -8,7 +8,7 @@
  "claim": "Pluto has not finished one orbit of the Sun since it was discovered in 1930",
  "lines": [
   {
-   "text": "A young astronomer named Clyde Tombaugh spotted Pluto in 1930.",
+   "text": "An astronomer named Clyde Tombaugh found Pluto in 1930.",
    "visual": "telescope observatory night",
    "label": "1930"
   },
@@ -24,12 +24,12 @@
   },
   {
    "text": "Its first lap since we found it ends around the year 2178. Almost nobody alive today will be there to see it.",
-   "visual": "night sky stars timelapse",
+   "visual": "pluto planet space",
    "label": "2178"
   },
   {
-   "text": "And we stopped calling it a planet in 2006, before it had even finished a third of its first lap.",
-   "visual": "solar system planets",
+   "text": "And we stopped calling it a planet in 2006, before it had even finished a third of that lap.",
+   "visual": "pluto new horizons",
    "label": "2006"
   }
  ],
@@ -43,30 +43,33 @@
  },
  "sources": [
   {
-   "name": "NASA, What is Pluto?",
-   "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-pluto-grades-5-8/",
+   "name": "Philosophy, Ethics, and Humanities in Medicine 2012, on Pluto's discovery and its removal from the planet list",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3283463/",
    "lines": [
     0,
     1,
-    2,
     5
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "Smithsonian National Air and Space Museum, Pluto",
-   "url": "https://airandspace.si.edu/explore/stories/pluto",
+   "name": "Pluto near the edge of chaos (Proc Natl Acad Sci U S A, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9169662/",
    "lines": [
-    1,
+    0,
     2
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "'young astronomer' cut"
+  ],
+  "changed_pass_1": [
    "Neptune line cut (not checked)",
    "percent and end year calculated"
   ]

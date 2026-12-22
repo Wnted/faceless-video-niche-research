@@ -8,12 +8,13 @@
  "claim": "On Venus the Sun rises in the west and sets in the east",
  "lines": [
   {
-   "text": "Venus spins backwards compared to Earth and most other planets.",
-   "visual": "planet venus rotating"
+   "text": "Venus spins backwards compared to Earth.",
+   "visual": "planet venus rotating",
+   "label": "BACKWARDS"
   },
   {
-   "text": "So if you could stand there, the Sun would come up in the west and set in the east.",
-   "visual": "sunrise timelapse"
+   "text": "So if you could stand there and see through the clouds, the Sun would come up in the west and set in the east.",
+   "visual": "planet venus clouds"
   },
   {
    "text": "And it would take its time. From one sunrise to the next is about 117 Earth days.",
@@ -28,33 +29,40 @@
  ],
  "insight": {
   "line": 4,
-  "math": "Circumference 2 x pi x 6,052 km = 38,025 km; 38,025 / (117 x 24 h) = 13.5 km/h, an easy cycling speed."
+  "math": "Spin 243 days backwards, year 225 days: 1 / (1/243 + 1/225) = 116.8 days from sunrise to sunrise. Circumference 2 x pi x 6,052 km = 38,026 km; 38,026 / (116.8 x 24 h) = 13.6 km/h, an easy cycling speed.",
+  "also": [
+   3
+  ]
  },
  "sources": [
   {
-   "name": "NASA, Venus lithograph (117-day solar day)",
-   "url": "https://www.nasa.gov/wp-content/uploads/2009/12/venus_lithograph.pdf",
-   "lines": [
-    1,
-    3
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "NASA, Venus in depth",
-   "url": "https://solarsystem.nasa.gov/planets/venus/in-depth.amp",
+   "name": "Venus nightside surface temperature (Sci Rep, 2019)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362074/",
    "lines": [
     0,
-    2,
-    3
+    1,
+    2
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
+  },
+  {
+   "name": "What the Solar System Can Teach Us About Rocky Exoplanets (Space Sci Rev, 2026)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13562164/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "'and most other planets' cut",
+   "117 days is now shown as our own calculation"
+  ],
+  "changed_pass_1": [
    "Uranus lines cut so the video keeps one subject",
    "day length added"
   ]

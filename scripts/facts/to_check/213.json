@@ -111,6 +111,7 @@
   "changed": [
    "'1822', 'the glass inside does nothing', tarnished mirrors and traffic lights dropped, not confirmed",
    "horizon check added"
-  ]
+  ],
+  "open": "5 of 5 sources were only seen as search excerpts: the second checker must open them"
  }
 }

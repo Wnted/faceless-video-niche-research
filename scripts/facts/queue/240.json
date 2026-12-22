@@ -9,7 +9,7 @@
  "claim": "A swallowed button battery can burn the throat within two hours",
  "lines": [
   {
-   "text": "Button batteries are the flat round ones inside remotes, car keys and kitchen scales.",
+   "text": "Button batteries are the flat round ones inside toys, watches and remote controls.",
    "visual": "coin battery remote"
   },
   {
@@ -23,72 +23,88 @@
    "label": "3 VOLTS"
   },
   {
-   "text": "That leaves a strong alkali against the skin of the throat. Serious damage can happen within two hours.",
+   "text": "That leaves a strong alkali burning the throat. Serious damage can happen within two hours.",
    "visual": "ambulance",
    "label": "2 HOURS"
   },
   {
-   "text": "It's always an emergency. For kids over one, poison experts say honey on the way to the hospital can slow the burn.",
+   "text": "So go straight to the emergency room. On the way, honey can slow the burn, but only for kids over one with no honey allergy, who swallowed it less than 12 hours ago.",
    "visual": "spoon of honey",
-   "label": "HONEY"
+   "label": "ER FIRST"
   },
   {
-   "text": "But honey is not a cure. Never wait. And keep those batteries locked away.",
-   "visual": "button batteries"
+   "text": "Honey is not a cure, so never lose time looking for it. And keep those batteries locked away.",
+   "visual": "button batteries",
+   "label": "DON'T WAIT"
   }
  ],
  "insight": {
   "line": 3,
-  "math": "Splitting water needs 1.23 V. A CR2032 coin cell gives 3 V. 3 / 1.23 = 2.4 times more than needed."
+  "math": "Splitting water needs 1.23 V. A CR2032 coin cell gives 3 V. 3 / 1.23 = 2.4 times more than needed.",
+  "also": [
+   6
+  ]
  },
  "sources": [
   {
-   "name": "Button battery ingestion in children is potentially fatal, 2026",
+   "name": "Button battery ingestion in children is potentially fatal: assessing and raising awareness of a decades old problem (J Laryngol Otol, 2026)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13121042/",
    "lines": [
     0,
+    1,
     2,
     4
    ],
    "checked": "opened"
   },
   {
-   "name": "Anfang et al. 2019: honey and button battery injury, tested with 3 V cells",
+   "name": "Current management of button battery injuries (Laryngoscope Investig Otolaryngol, 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223456/",
+   "lines": [
+    0,
+    2,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "pH-neutralizing esophageal irrigations as a novel mitigation strategy for button battery injury (Laryngoscope, 2019)",
    "url": "https://pubmed.ncbi.nlm.nih.gov/29889306/",
    "lines": [
-    2,
     3,
     5
    ],
    "checked": "opened"
   },
   {
-   "name": "National Capital Poison Center, Button battery guideline",
-   "url": "https://www.poison.org/battery/guideline",
+   "name": "Ingestion of foreign bodies and caustic substances in children: a narrative review on clinical evaluation and management update (Clin Exp Pediatr, 2026)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12790899/",
    "lines": [
-    0,
-    4,
-    5,
-    6
+    5
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "CPSC, Button cell and coin battery information center",
-   "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Button-Cell-Coin-Battery-Information-Center",
+   "name": "Evolving Clinical Care in Esophageal Button Batteries: Impact of Expert-Opinion Guideline Adoption and Continued Gaps in Care (J Pediatr Gastroenterol Nutr, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8799493/",
    "lines": [
-    1,
-    4,
-    5,
-    6
+    5
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "honey line now carries its limits: over one year old, not allergic, swallowed less than 12 hours ago",
+   "added: honey must never delay the emergency room",
+   "car keys and kitchen scales -> toys, watches and remotes (opened source)",
+   "'against the skin of the throat' -> against the throat"
+  ],
+  "changed_pass_1": [
    "'like drain cleaner' dropped",
    "added: honey is no cure and must not delay the hospital"
   ]

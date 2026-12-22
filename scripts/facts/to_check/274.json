@@ -68,6 +68,15 @@
     3
    ],
    "checked": "search excerpt"
+  },
+  {
+   "name": "Atmospheric ammonia emanations from Lake Natron's saline mudflats (Sci Rep, 2019)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6418304/",
+   "lines": [
+    4,
+    5
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
@@ -76,6 +85,7 @@
   "changed": [
    "'turns to stone' now named as a legend",
    "'most of the world's flamingos breed there' -> only regular breeding place in East Africa"
-  ]
+  ],
+  "open": "3 of 4 sources were only seen as search excerpts: the second checker must open them"
  }
 }

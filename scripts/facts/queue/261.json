@@ -20,16 +20,16 @@
   },
   {
    "text": "Here you'd be back down in about six tenths of a second. There, you'd float for almost four.",
-   "visual": "slow motion jump",
+   "visual": "astronaut jumping on moon",
    "label": "4 SECONDS"
   },
   {
-   "text": "On Apollo 11, Neil Armstrong and Buzz Aldrin tried a kangaroo hop, then went back to a normal walk.",
+   "text": "The Apollo astronauts didn't really walk up there. They mostly loped, skipped and hopped.",
    "visual": "apollo astronaut moon walk"
   },
   {
-   "text": "And in those stiff suits, moonwalkers took a lot of falls.",
-   "visual": "astronaut falling moon"
+   "text": "And in those stiff suits, they fell over a lot.",
+   "visual": "apollo astronaut falling moon"
   }
  ],
  "insight": {
@@ -41,35 +41,26 @@
  },
  "sources": [
   {
-   "name": "NASA, Defying gravity (one-sixth weight simulator)",
-   "url": "https://www.nasa.gov/image-article/defying-gravity/",
+   "name": "Human Locomotion in Hypogravity: From Basic Research to Clinical Applications (Front Physiol, 2017)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5682019/",
    "lines": [
     0,
-    1
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "NASA History, Chariots for Apollo 14-5",
-   "url": "https://www.hq.nasa.gov/pao/History/SP-4205/ch14-5.html",
-   "lines": [
-    4
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "NASA podcast, Apollo and the Moon",
-   "url": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/apollo-and-the-moon/",
-   "lines": [
+    1,
+    4,
     5
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "line 4 rewritten: the opened source says the crews mostly loped, skipped and hopped",
+   "visuals name the Apollo astronauts"
+  ],
+  "changed_pass_1": [
    "wrong: 'astronauts found it easier to hop like kangaroos'. NASA history says Apollo 11 tried it and went back to walking",
    "'very hard to get back up' -> 'took a lot of falls'"
   ]

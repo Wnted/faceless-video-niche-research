@@ -8,9 +8,9 @@
  "claim": "Saturn's main rings are only about 30 feet thick",
  "lines": [
   {
-   "text": "The ring system reaches up to 175,000 miles out from the planet.",
+   "text": "The main rings stretch about 170,000 miles from edge to edge.",
    "visual": "saturn planet rings",
-   "label": "175,000 MILES"
+   "label": "170,000 MILES"
   },
   {
    "text": "But the main rings are typically only about 30 feet thick, about the height of a three story house.",
@@ -22,14 +22,17 @@
    "visual": "ice chunks floating"
   },
   {
-   "text": "A sheet of paper with the same shape would be about three and a half miles wide.",
+   "text": "A sheet of paper as thin for its size would be about 1.7 miles wide.",
    "visual": "sheet of white paper",
-   "label": "3.5 MILE PAPER"
+   "label": "1.7 MILE PAPER"
   }
  ],
  "insight": {
   "line": 4,
-  "math": "Ring system width 2 x 282,000 km = 564,000 km; thickness 10 m; ratio 56 million to 1. Paper 0.1 mm x 56 million = 5.6 km = 3.5 miles."
+  "math": "Main rings reach 136,780 km from Saturn's center (outer edge of the A ring): 2 x 136,780 = 273,560 km wide = 170,000 miles. Thickness 10 m, so 27.4 million to 1. Paper 0.1 mm x 27.4 million = 2.7 km = 1.7 miles.",
+  "also": [
+   1
+  ]
  },
  "sources": [
   {
@@ -58,7 +61,9 @@
   "pass": 1,
   "changed": [
    "'mostly' -> 'typically' and 'main rings' as NASA words it",
-   "ring loss moved to script 159"
-  ]
+   "ring loss moved to script 159",
+   "paper comparison mixed the whole ring system's width with the main rings' thickness: 3.5 miles -> 1.7 miles, line 1 now gives the main rings' width"
+  ],
+  "open": "2 of 2 sources were only seen as search excerpts: the second checker must open them"
  }
 }

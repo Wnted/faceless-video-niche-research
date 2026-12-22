@@ -12,17 +12,18 @@
    "visual": "monsoon rain"
   },
   {
-   "text": "The desert turned into grassland with big lakes and rivers, where even hippos could live.",
-   "visual": "hippos in river",
-   "label": "LAKES + HIPPOS"
+   "text": "The desert turned into grassland with lakes.",
+   "visual": "african grassland lake",
+   "label": "GRASS + LAKES"
   },
   {
-   "text": "In one cave in Egypt, people painted figures that many think are swimming. Today it's bone dry.",
-   "visual": "ancient rock painting"
+   "text": "In the desert of southern Libya, archaeologists even found the remains of a hippo.",
+   "visual": "hippos in water",
+   "label": "HIPPO IN LIBYA"
   },
   {
    "text": "A slow wobble of Earth's axis moved the rains, and it repeats about every 21,000 years.",
-   "visual": "earth orbit sun",
+   "visual": "earth rotating space",
    "label": "21,000 YEARS"
   },
   {
@@ -37,39 +38,43 @@
  },
  "sources": [
   {
-   "name": "Tierney et al. 2017, Science Advances: Rainfall regimes of the Green Sahara",
+   "name": "Rainfall regimes of the Green Sahara (Sci Adv, 2017)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242556/",
    "lines": [
     0,
     1,
-    2,
-    4
+    2
    ],
    "checked": "opened"
   },
   {
-   "name": "University of Bristol, Why and when the Sahara was green (hippos, 21,000-year cycle)",
-   "url": "https://bristol.ac.uk/news/2023/september/sahara-desert-greening.html",
+   "name": "Inside the \"African cattle complex\": animal burials in the holocene central Sahara (PLoS One, 2013)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3577651/",
    "lines": [
     0,
-    2,
-    4
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "Live Science, Cave of Swimmers",
-   "url": "https://www.livescience.com/archaeology/9000-year-old-rock-art-of-people-swimming-in-whats-now-the-arid-sahara",
-   "lines": [
     3
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
+  },
+  {
+   "name": "African climate response to orbital and glacial forcing in 140,000-y simulation with implications for early modern human environments (Proc Natl Acad Sci U S A, 2020)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7007574/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "cave painting line cut (no source opened)",
+   "hippo find in Libya added",
+   "hook visual unchanged"
+  ],
+  "changed_pass_1": [
    "swimmers now hedged: some archaeologists doubt the figures swim",
    "'full of hippos' -> 'home to hippos'",
    "cattle and giraffe details cut"

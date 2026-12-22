@@ -58,6 +58,7 @@
   "pass": 1,
   "changed": [
    "movie line replaced with a calculation"
-  ]
+  ],
+  "open": "2 of 2 sources were only seen as search excerpts: the second checker must open them"
  }
 }

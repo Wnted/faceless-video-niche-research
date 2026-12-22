@@ -9,7 +9,7 @@
  "claim": "On Mars the water on your tongue would boil because the air is too thin",
  "lines": [
   {
-   "text": "The air on Mars is less than one percent as thick as on Earth.",
+   "text": "The air on Mars has less than one percent of the pressure you're feeling now.",
    "visual": "mars surface dust",
    "label": "UNDER 1%"
   },
@@ -19,28 +19,31 @@
    "label": "10X TOO THIN"
   },
   {
-   "text": "It happened to a NASA suit tester in 1966. In a vacuum chamber, he felt the spit on his tongue start to bubble.",
-   "visual": "vacuum chamber",
-   "label": "1966"
+   "text": "Doctors call it ebullism. Your saliva and your tears start to boil, even though they aren't hot.",
+   "visual": "astronaut face helmet",
+   "label": "EBULLISM"
   },
   {
-   "text": "He passed out after about 15 seconds. They let the air back in, and he was fine.",
-   "visual": "astronaut helmet",
-   "label": "15 SECONDS"
+   "text": "In a vacuum, people pass out within about ten seconds. And Mars is almost a vacuum.",
+   "visual": "astronaut on mars",
+   "label": "10 SECONDS"
   },
   {
-   "text": "And there's nothing to breathe. Martian air is about 95 percent carbon dioxide.",
+   "text": "There's nothing to breathe either. Martian air is about 95 percent carbon dioxide.",
    "visual": "mars landscape",
    "label": "95% CO2"
   },
   {
    "text": "So the first thing every Mars traveler needs is not food. It's pressure.",
-   "visual": "astronaut on mars"
+   "visual": "mars astronaut suit"
   }
  ],
  "insight": {
   "line": 2,
-  "math": "Water vapor pressure at 37 C = 47 mmHg = 63 millibars. Mars surface about 6.4 millibars. 63 / 6.4 = 10. Mars / Earth = 6.4 / 1,013 = 0.6%."
+  "math": "Water vapor pressure at 37 C = 47 mmHg = 63 millibars. Mars surface 6.36 millibars. 63 / 6.36 = 9.9. Mars / Earth = 6.36 / 1,013 = 0.6%.",
+  "also": [
+   6
+  ]
  },
  "question": {
   "text": "Would you go to Mars?",
@@ -49,31 +52,35 @@
  },
  "sources": [
   {
-   "name": "Increase of radiative forcing..., 2022 (Mars: 95.1% CO2, 6.36 mbar)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9125687/",
+   "name": "The physiology of survival: Space (Exp Physiol, 2026)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13394950/",
    "lines": [
     0,
-    1,
-    5
+    3,
+    4
    ],
    "checked": "opened"
   },
   {
-   "name": "Guinness World Records, Highest equivalent altitude exposure survived (Jim LeBlanc)",
-   "url": "https://guinnessworldrecords.com/world-records/447311-highest-equivalent-altitude-exposure-survived",
+   "name": "Increase of Radiative Forcing through Midinfrared Absorption by Stable CO(2) Dimers? (J Phys Chem A, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9125687/",
    "lines": [
-    0,
-    3,
-    4,
-    6
+    1,
+    5
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "1966 suit tester story cut (no source could be opened)",
+   "ebullism and time to blackout added from an opened review",
+   "'less than one percent' now shown in the math"
+  ],
+  "changed_pass_1": [
    "swelling skin and 'die within minutes' dropped, no source opened",
    "real 1966 case added"
   ]

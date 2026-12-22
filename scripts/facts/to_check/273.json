@@ -18,9 +18,9 @@
    "visual": "giant ocean wave"
   },
   {
-   "text": "On the equator, the wind would be almost five times stronger than any wind ever measured on the ground.",
+   "text": "On the equator, the wind would be about four times stronger than any gust ever measured near the ground.",
    "visual": "hurricane palm trees",
-   "label": "5X RECORD WIND"
+   "label": "4X RECORD WIND"
   },
   {
    "text": "New York moves slower, at about 790 miles per hour. That's still faster than the speed of sound.",
@@ -35,7 +35,7 @@
  ],
  "insight": {
   "line": 4,
-  "math": "Speed = 1,040 mph x cos(latitude). New York, 40.7 degrees north: 1,040 x 0.758 = 788 mph. Speed of sound in air at 15 C: 761 mph. Pole: cos(90) = 0.",
+  "math": "Speed = 1,040 mph x cos(latitude). New York, 40.7 degrees north: 1,040 x 0.758 = 788 mph. Speed of sound in air at 15 C: 761 mph. Pole: cos(90) = 0. Record gust 253 mph (Barrow Island 1996, tornadoes not included): 1,040 / 253 = 4.1.",
   "also": [
    5
   ]
@@ -60,6 +60,14 @@
     2
    ],
    "checked": "search excerpt"
+  },
+  {
+   "name": "World Meteorological Organization, World: Maximum Surface Wind Gust",
+   "url": "https://wmo.int/asu-map?map=Wind_028",
+   "lines": [
+    3
+   ],
+   "checked": "search excerpt"
   }
  ],
  "fact_check": {
@@ -67,7 +75,9 @@
   "pass": 1,
   "changed": [
    "'scour the surface' replaced by a sourced wind comparison",
-   "one-year-day line cut"
-  ]
+   "one-year-day line cut",
+   "'almost five times' -> about four times: the WMO record gust is 253 mph, 1,040 / 253 = 4.1"
+  ],
+  "open": "3 of 3 sources were only seen as search excerpts: the second checker must open them"
  }
 }

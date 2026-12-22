@@ -47,7 +47,7 @@
  },
  "sources": [
   {
-   "name": "Real-time blink detection and computer vision syndrome, 2023",
+   "name": "Real-Time Blink Detection as an Indicator of Computer Vision Syndrome in Real-Life Settings: An Exploratory Study (Int J Environ Res Public Health, 2023)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10001854/",
    "lines": [
     1,
@@ -57,29 +57,32 @@
    "checked": "opened"
   },
   {
-   "name": "Tsubota 1998: tear dynamics and dry eye",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/9777650/",
-   "lines": [
-    0,
-    2,
-    6
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Nakamori et al. 1997: blinking is controlled by ocular surface conditions",
+   "name": "Blinking is controlled primarily by ocular surface conditions (Am J Ophthalmol, 1997)",
    "url": "https://pubmed.ncbi.nlm.nih.gov/9222228/",
    "lines": [
     0,
     3
    ],
    "checked": "opened"
+  },
+  {
+   "name": "Tear dynamics and dry eye (Prog Retin Eye Res, 1998)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9777650/",
+   "lines": [
+    2,
+    6
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "sources replaced by pages that were opened, text unchanged"
+  ],
+  "changed_pass_1": [
    "'in seconds' dropped, no opened source gave a number",
    "screen effect now has numbers"
   ]

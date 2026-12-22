@@ -24,46 +24,63 @@
    "visual": "clock close up"
   },
   {
-   "text": "The footprints are still up there. With no wind, they could last millions of years.",
-   "visual": "astronaut footprint moon"
+   "text": "So if you live to eighty, the Moon will be ten feet farther away than on the day you were born.",
+   "visual": "full moon close up",
+   "label": "10 FEET"
   }
  ],
  "insight": {
-  "line": 2,
-  "math": "3.8 cm per year x 57 years (1969 to 2026) = 217 cm = 7.1 feet."
+  "line": 5,
+  "math": "3.8 cm per year x 80 years = 304 cm = 10.0 feet. 3.8 cm x 57 years (1969 to 2026) = 217 cm = 7.1 feet.",
+  "also": [
+   2
+  ]
  },
  "sources": [
   {
-   "name": "NASA, Accuracy of eclipse predictions (lunar laser ranging)",
-   "url": "https://eclipse.gsfc.nasa.gov/SEhelp/ApolloLaser.html",
+   "name": "The past and present Earth-Moon system: the speed of light stays steady as tides evolve (Planet Sci, 2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4959131/",
    "lines": [
     0,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Tests of Gravity Using Lunar Laser Ranging (Living Rev Relativ, 2010)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5253913/",
+   "lines": [
     1
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "NASA, Eclipse predictions and Earth's rotation",
-   "url": "https://eclipse.gsfc.nasa.gov/SEhelp/rotation.html",
+   "name": "Milankovitch cycles in banded iron formations constrain the Earth-Moon system 2.46 billion years ago (Proc Natl Acad Sci U S A, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546617/",
    "lines": [
-    3,
+    0,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Measurement of the Earth's rotation: 720 BC to AD 2015 (Proc Math Phys Eng Sci, 2016)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5247521/",
+   "lines": [
     4
    ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "NASA NSSDC, 30th anniversary of Apollo 11",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_11_30th.html",
-   "lines": [
-    5
-   ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "footprints line cut (no source opened)",
+   "lifetime comparison added"
+  ],
+  "changed_pass_1": [
    "'mirrors' -> reflectors",
    "day lengthening now has a number (2.3 ms per century)",
    "same-side line cut"

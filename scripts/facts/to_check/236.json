@@ -70,6 +70,7 @@
   "pass": 1,
   "changed": [
    "confirmed, salt amount added"
-  ]
+  ],
+  "open": "3 of 3 sources were only seen as search excerpts: the second checker must open them"
  }
 }

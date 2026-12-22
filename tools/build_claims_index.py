@@ -6,7 +6,7 @@ src/check_scripts.py calls build() live and blocks a queued facts script whose m
 or that repeats another queued script. The JSON file is for people and writers to grep.
 
 Entries: {"kind", "ref", "id", "posted", "main", "lines"}
-  kind   short (scripts/facts/done, queue, parked) | explained (scripts/longform_explained) | sleep (scripts/sleep)
+  kind   short (scripts/facts/done, queue, to_check, parked) | explained (scripts/longform_explained) | sleep (scripts/sleep)
   posted done scripts, and explained / sleep episodes listed in their state file
 """
 import json, math, re, sys
@@ -23,6 +23,9 @@ was way we were what when where which while who why will with would you your sto
 # a repeat = 3+ shared words that make up 60% of one claim's word weight, or 2 shared words that make up 80%;
 # two scripts that are both still in the queue need 75%
 POSTED, QUEUED, TWO_WORDS = 0.6, 0.75, 0.8
+# short rewordings ("Doctors used to prescribe ketchup as medicine"): 2 shared words are enough when both are rare
+# (in at most RARE scripts) and make up RARE_SHARE of one claim's word weight
+RARE, RARE_SHARE = 3, 0.45
 
 
 def tokens(text):
@@ -52,7 +55,7 @@ def main_claim(s):
 
 def build(root=ROOT):
     root, out = Path(root), []
-    for d in ("done", "queue", "parked"):
+    for d in ("done", "queue", "to_check", "parked"):
         for p in sorted((root / "scripts" / "facts" / d).glob("*.json")):
             s = _load(p)
             if s.get("lines"):
@@ -75,7 +78,9 @@ def build(root=ROOT):
 def _weights(entries):
     df = Counter(t for e in entries for t in set().union(*(tokens(x) for x in e["main"] + e["lines"]), set()))
     n = max(len(entries), 1)
-    return lambda t: math.log(1 + n / (1 + df.get(t, 0)))
+    w = lambda t: math.log(1 + n / (1 + df.get(t, 0)))
+    w.df = df
+    return w
 
 
 def same_claim(new, old, w):
@@ -85,7 +90,9 @@ def same_claim(new, old, w):
     share = lambda x: sum(map(w, shared)) / (sum(map(w, x)) or 1)
     # the new claim sits inside the old text, or the old one-sentence fact sits inside the new claim
     best = max(share(a), share(b) if len(b) >= (4 if len(shared) > 2 else 2) else 0)
-    return best if len(shared) > 2 or best >= TWO_WORDS else 0.0
+    if len(shared) > 2 or best >= TWO_WORDS: return best
+    rare = len(a) > 2 and all(w.df.get(t, 0) <= RARE for t in shared) and max(share(a), share(b)) >= RARE_SHARE
+    return POSTED if rare else 0.0
 
 
 def find_repeat(script, entries, ref=None):
@@ -94,7 +101,7 @@ def find_repeat(script, entries, ref=None):
     for posted in (True, False):
         for e in entries:
             if e["posted"] != posted or e["ref"] == ref or (e["kind"] == "short" and str(e["id"]) == sid): continue
-            if not posted and "/facts/queue/" not in e["ref"]: continue   # parked, unposted long-form and sleep only inform
+            if not posted and not re.search("/facts/(queue|to_check)/", e["ref"]): continue   # parked, unposted long-form and sleep only inform
             old = e["main"] + (e["lines"] if posted and e["kind"] == "short" else [])
             for new in main_claim(script):
                 for o in old:

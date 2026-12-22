@@ -2,44 +2,39 @@
  "id": "225",
  "topic": "the human body and everyday science",
  "title": "What If You Lived in Space for a Year?",
- "hook": "After almost a year in space, an astronaut came back an inch and a half taller.",
- "hook_text": "TALLER AFTER SPACE",
+ "hook": "In space, your spine can stretch until you are seven centimeters taller.",
+ "hook_text": "UP TO 7 CM TALLER",
  "pattern": "what_if",
  "hook_visual": "astronaut in space station",
- "claim": "After 340 days in space Scott Kelly came back about an inch and a half taller",
+ "claim": "In space astronauts can grow up to seven centimeters taller because the spine stretches",
  "lines": [
   {
-   "text": "Scott Kelly spent 340 days on the space station, while his twin brother Mark stayed on Earth.",
-   "visual": "space station",
+   "text": "One NASA astronaut spent 340 days in orbit while his identical twin stayed on Earth.",
+   "visual": "international space station",
    "label": "340 DAYS"
   },
   {
-   "text": "Without gravity pressing down, the discs in his spine spread out, so he grew. News reports said two inches. Kelly said one and a half.",
-   "visual": "spine",
-   "label": "1.5 INCHES"
+   "text": "Without gravity pressing down, the spine stretches out. A night in bed does it too, but only by about a centimeter.",
+   "visual": "human spine",
+   "label": "SPINE STRETCHES"
   },
   {
-   "text": "Fluid moves up into an astronaut's head too, and that may press on the eyes and blur vision.",
-   "visual": "astronaut face"
+   "text": "Fluid also moves up into an astronaut's head, and it may be what blurs some astronauts' vision.",
+   "visual": "astronaut face space station"
   },
   {
-   "text": "To protect muscle and bone, crews exercise about 600 minutes a week. Over his mission, that adds up to about 20 full days.",
-   "visual": "astronaut exercising",
-   "label": "20 FULL DAYS"
+   "text": "To protect muscle and bone, crews get two and a half hours a day for exercise. In 340 days, that adds up to about 35 full days.",
+   "visual": "astronaut exercising treadmill",
+   "label": "35 FULL DAYS"
   },
   {
-   "text": "Two days after landing, the extra height was gone.",
-   "visual": "astronaut landing",
-   "label": "2 DAYS"
-  },
-  {
-   "text": "So space makes you taller, but only until gravity takes it back.",
-   "visual": "earth from space"
+   "text": "The good news? After he landed, most of the changes in his body went back to normal.",
+   "visual": "astronaut landing capsule"
   }
  ],
  "insight": {
   "line": 4,
-  "math": "340 days = 48.6 weeks. 48.6 x 600 min = 29,140 min = 486 h = 20.2 days, using NASA's crew average."
+  "math": "2.5 h a day (setup and washing included) x 340 days = 850 h. 850 / 24 = 35.4 days."
  },
  "question": {
   "text": "Would you spend a year in space?",
@@ -48,55 +43,50 @@
  },
  "sources": [
   {
-   "name": "Phys.org / AFP, Sore but taller, astronaut Scott Kelly adjusts",
-   "url": "https://phys.org/news/2016-03-sorebut-tallerastronaut-scott-kelly-adjusts.pdf",
+   "name": "Spinal Health during Unloading and Reloading Associated with Spaceflight (Front Physiol, 2017)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5778142/",
    "lines": [
     0,
-    1,
-    2,
-    5,
-    6
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "NPR, Mark Kelly on NASA's twins study",
-   "url": "https://www.npr.org/sections/thetwo-way/2016/03/04/469163874/-everybody-stretches-without-gravity-mark-kelly-talks-about-nasa-s-twins-study",
-   "lines": [
-    1,
-    5
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "Garrett-Bakelman et al. 2019, Science: The NASA Twins Study",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7580864/",
-   "lines": [
-    1
+    2
    ],
    "checked": "opened"
   },
   {
-   "name": "NASA, The human body in space",
-   "url": "https://www.nasa.gov/humans-in-space/the-human-body-in-space/",
+   "name": "The NASA Twins Study: A multidimensional analysis of a year-long human spaceflight (Science, 2019)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7580864/",
+   "lines": [
+    1,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Microgravity-induced fluid shift and ophthalmic changes (Life (Basel), 2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4284461/",
    "lines": [
     3
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "NASA, Exercise overview (600 minutes per week)",
-   "url": "https://www.nasa.gov/ochmo-tb-031-exercise-overview-2/",
+   "name": "Effect of Time on Human Muscle Outcomes During Simulated Microgravity Exposure Without Countermeasures-Systematic Review (Front Physiol, 2019)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6707384/",
    "lines": [
     4
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "Kelly's 1.5 inches and 'gone in two days' cut (news sources could not be opened)",
+   "new hook from an opened review: up to 7 centimeters",
+   "exercise time now 2.5 hours a day including setup"
+  ],
+  "changed_pass_1": [
    "wrong: 'two inches taller'. Kelly himself said 1.5 inches",
    "'about two hours a day' -> NASA's 600 minutes a week"
   ]

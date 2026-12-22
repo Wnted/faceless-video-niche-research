@@ -56,11 +56,11 @@ def fit_title(base, tags, limit=100):
 
 
 def facts_description(sc, tag, credit=""):
-    """EN facts Short: one line about this video, the pages behind it, and who reads it. The claim is the about line;
+    """EN facts Short: one line about this video, the pages that were opened to check it, and who reads it. The claim is the about line;
     scripts from before 2026-12-22 have no claim or sources and use the hook."""
     seen, src = set(), []
     for x in sc.get("sources") or []:
-        if x.get("url") and x["url"] not in seen: seen.add(x["url"]); src.append(f"{x.get('name') or 'Source'}: {x['url']}")
+        if x.get("checked") == "opened" and x.get("url") and x["url"] not in seen: seen.add(x["url"]); src.append(f"{x.get('name') or 'Source'}: {x['url']}")
     about = str(sc.get("claim") or sc["hook"]).strip().rstrip(".") + "."
     parts = [sc["title"], about, "Sources:\n" + "\n".join(src) if src else "", "The voice is AI narration.",
              f"#facts #{tag}facts #shorts\n{credit}".strip()]

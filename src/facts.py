@@ -8,7 +8,7 @@ Lines longer than ~4 s get 2-3 different clips (a cut every 2-3 s); every clip h
 """
 import datetime as dt
 import math
-import json, os, random, re, shutil, subprocess, tempfile, time
+import json, os, random, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 import numpy as np
 import requests
@@ -30,15 +30,19 @@ def hook_visual(script):
 def next_script(channel="facts", now=None):
     """(path, script) for the next Short: 1) a timely script whose window is open, 2) a follow-up of a recent hit,
     3) facts only: the topic bucket furthest below its TOPIC_MIX weight, 4) file order. Expired or not-yet-due
-    scripts are never returned."""
+    scripts are never returned, nor (facts) a script without a second fact check."""
     files = sorted((ROOT / "scripts" / channel / "queue").glob("*.json"))
     now = now or dt.datetime.now(dt.timezone.utc)
     scripts = [(f, json.loads(f.read_text(encoding="utf-8"))) for f in files]
     gates = {f: date_gate(sc, now) for f, sc in scripts}
     scripts = [fs for fs in scripts if gates[fs[0]] in ("due", "open")]
+    unchecked = [f.name for f, sc in scripts if channel == "facts" and not second_checked(sc)]
+    if unchecked:
+        print(f"skipped, no second fact check: {', '.join(unchecked)}", file=sys.stderr)
+        scripts = [fs for fs in scripts if fs[0].name not in unchecked]
     if not scripts:
         raise SystemExit(f"{channel} queue empty - weekly Claude writer must refill scripts/{channel}/queue"
-                         + (f" ({len(files)} scripts are outside their post_from/post_until window)" if files else ""))
+                         + (f" ({len(files) - len(unchecked)} scripts are outside their post_from/post_until window, {len(unchecked)} wait for a second fact check)" if files else ""))
     due = [fs for fs in scripts if gates[fs[0]] == "due"]
     if due:  # the window that closes first wins
         return min(due, key=lambda fs: (_utc(fs[1].get("post_until")) or dt.datetime.max.replace(tzinfo=dt.timezone.utc), fs[0].name))
@@ -53,6 +57,12 @@ def next_script(channel="facts", now=None):
     if follow:
         return follow[0]
     return _weighted_topic(channel, scripts) if channel in TOPIC_MIX else scripts[0]
+
+
+def second_checked(sc):
+    """True when a second session opened the sources (fact_check pass 2 or higher; rules in src/check_scripts.py)."""
+    p = (sc.get("fact_check") or {}).get("pass")
+    return isinstance(p, int) and p >= 2
 
 
 def _utc(v):

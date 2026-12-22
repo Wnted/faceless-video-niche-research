@@ -9,37 +9,33 @@
  "claim": "Taipei 101 hangs a 660 tonne steel ball near its top to stop swaying",
  "lines": [
   {
-   "text": "At 508 meters, Taipei 101 was the world's tallest building when it opened in 2004.",
+   "text": "Taipei 101 is a tower in Taiwan. It has 101 floors and stands 508 meters tall.",
    "visual": "Taipei 101 tower",
    "label": "508 M"
   },
   {
-   "text": "But Taipei gets typhoons and earthquakes, and strong winds make a tall tower sway.",
-   "visual": "typhoon wind"
+   "text": "Strong wind can make a tower that tall swing back and forth for minutes.",
+   "visual": "typhoon wind trees"
   },
   {
-   "text": "So engineers hung a giant pendulum between the 92nd and 87th floors. When the building leans one way, the ball swings the other.",
+   "text": "One fix is to make the whole building stiffer. The engineers did something stranger, and hung a giant pendulum near the top. When the tower moves, the ball swings and calms it down.",
    "visual": "pendulum swinging",
    "label": "660 TONNES"
   },
   {
-   "text": "Pistons under it push oil through small holes and turn that motion into heat.",
-   "visual": "hydraulic piston"
+   "text": "Eight hydraulic dampers hold the ball and soak up the energy of the swing.",
+   "visual": "hydraulic piston",
+   "label": "8 DAMPERS"
   },
   {
-   "text": "It's 41 layers of steel plate, 5.5 meters wide.",
-   "visual": "giant steel ball",
-   "label": "41 PLATES"
+   "text": "The ball is 5.5 meters wide. When the tower opened, it was the biggest pendulum damper ever built.",
+   "visual": "Taipei 101 damper ball",
+   "label": "5.5 M WIDE"
   },
   {
    "text": "Is it hollow? We did the math. A solid steel ball that wide weighs about 680 tonnes. So it's steel almost all the way through.",
    "visual": "steel ball bearing close up",
    "label": "SOLID STEEL"
-  },
-  {
-   "text": "It can cut the building's movement by up to 40 percent.",
-   "visual": "Taipei 101 tower",
-   "label": "UP TO 40%"
   }
  ],
  "insight": {
@@ -53,49 +49,38 @@
  },
  "sources": [
   {
-   "name": "Guinness World Records, Largest tuned mass damper",
-   "url": "https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper",
+   "name": "Pendulum tuned mass damper: optimization and performance assessment in structures with elastoplastic behavior (Heliyon, 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8220181/",
    "lines": [
     0,
-    3
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "CTBUH Skyscraper Center, Taipei 101",
-   "url": "https://www.skyscrapercenter.com/building/taipei-101/117",
-   "lines": [
-    1
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "Business Insider, This 660-ton pendulum protects Taiwan's tallest skyscraper",
-   "url": "https://ca.news.yahoo.com/660-ton-pendulum-protects-taiwans-180430672.html",
-   "lines": [
-    0,
+    1,
     2,
-    5,
-    7
+    3,
+    5
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "University of Cambridge, Taipei 101 damper",
-   "url": "https://www.phase-trans.msm.cam.ac.uk/2005/t101/t101.html",
+   "name": "Optimal Design of Formulas for a Single Degree of Freedom Tuned Mass Damper Parameter Using a Genetic Algorithm and H(2) Norm (Biomimetics (Basel), 2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11351443/",
    "lines": [
     0,
-    3,
     4,
     5
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "'up to 40 percent' cut: it was the maker's own claim",
+   "world's tallest in 2004, 41 plates and floor numbers cut (no source could be opened)",
+   "solid steel check kept as our calculation"
+  ],
+  "changed_pass_1": [
    "'swung a full meter in 2015', cost claims and mascots dropped, not confirmed"
   ]
  }

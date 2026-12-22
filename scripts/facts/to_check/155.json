@@ -73,6 +73,7 @@
   "changed": [
    "hook was true only for small black holes: now says 'small'",
    "galaxy-center fact is now part of the calculation"
-  ]
+  ],
+  "open": "2 of 3 sources were only seen as search excerpts: the second checker must open them"
  }
 }

@@ -9,75 +9,66 @@
  "claim": "Jupiter has no solid ground to land on",
  "lines": [
   {
-   "text": "Jupiter is a gas giant, mostly hydrogen and helium, with no true surface.",
+   "text": "Jupiter is a gas giant, made mostly of hydrogen and helium.",
    "visual": "jupiter clouds",
+   "label": "GAS GIANT"
+  },
+  {
+   "text": "As you sank, the gas would slowly give way to liquid hydrogen. No surface, no landing.",
+   "visual": "jupiter atmosphere storm",
    "label": "NO SURFACE"
   },
   {
-   "text": "As you sank, the pressure would crush you like the deepest ocean, only far worse.",
-   "visual": "deep ocean dark"
-  },
-  {
-   "text": "Deeper down, hydrogen gets squeezed so hard it turns into a liquid metal.",
+   "text": "Even deeper, hydrogen gets squeezed so hard that it turns into a metal.",
    "visual": "liquid metal mercury",
-   "label": "LIQUID METAL"
+   "label": "METAL HYDROGEN"
   },
   {
-   "text": "In 1995 NASA's Galileo probe fell about 80 miles into the clouds before it died.",
-   "visual": "space probe entering atmosphere",
-   "label": "80 MILES"
+   "text": "In 1995 NASA's Galileo probe fell in, through winds of about 380 miles per hour. Its signal died at 21 times the air pressure on Earth.",
+   "visual": "galileo space probe jupiter",
+   "label": "380 MPH WIND"
   },
   {
-   "text": "That's about one five hundredth of the way to the center.",
-   "visual": "planet jupiter",
-   "label": "1/500"
+   "text": "It had covered less than one percent of the way to the center. In an elevator ride of a hundred floors, that's not even one floor.",
+   "visual": "elevator floor numbers",
+   "label": "UNDER 1%"
   }
  ],
  "insight": {
   "line": 5,
-  "math": "Probe depth about 130 km. Jupiter's radius about 70,000 km. 130 / 70,000 = 0.19%, about 1 in 540."
+  "math": "Depth under 1% of Jupiter's radius: 0.01 x 70,000 km = under 700 km. 100 floors x 0.01 = 1 floor. Wind 170 meters per second x 2.237 = 380 mph."
  },
  "sources": [
   {
-   "name": "NASA, Jupiter facts",
-   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+   "name": "Theoretical evidence of H-He demixing under Jupiter and Saturn conditions (Nat Commun, 2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11447227/",
    "lines": [
     0,
     1,
     2,
     3
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "NASA JPL, Jupiter's interior (Galileo project)",
-   "url": "https://www2.jpl.nasa.gov/galileo/jupiter/interior.html",
-   "lines": [
-    3
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "NASA, Sixty-five amazing Galileo facts",
-   "url": "https://science.nasa.gov/missions/galileo/sixty-five-amazing-galileo-facts/",
+   "name": "Computer simulations of Jupiter's deep internal dynamics help interpret what Juno sees (Proc Natl Acad Sci U S A, 2018)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6142197/",
    "lines": [
     4
    ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "NASA JPL, Galileo probe suggests planetary science reappraisal",
-   "url": "https://www.jpl.nasa.gov/news/galileo-probe-suggests-planetary-science-reappraisal/",
-   "lines": [
-    4
-   ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "'80 miles' and '1/500' replaced by the opened figures: signal lost at 21 bars, under 1 percent of the radius",
+   "deep ocean comparison cut",
+   "wind speed added"
+  ],
+  "changed_pass_1": [
    "gravity number and 'hotter than the Sun's surface' cut to make room for the probe"
   ]
  }

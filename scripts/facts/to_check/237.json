@@ -80,6 +80,7 @@
   "changed": [
    "'a few seconds is enough' dropped, no threshold found",
    "'the sun hurts to look at' contradicted the no-pain line and was cut"
-  ]
+  ],
+  "open": "2 of 3 sources were only seen as search excerpts: the second checker must open them"
  }
 }

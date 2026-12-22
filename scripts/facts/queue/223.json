@@ -51,7 +51,7 @@
  },
  "sources": [
   {
-   "name": "Recurrent dyselectrolytemias from water intoxication, 2020 (0.8 to 1 liter per hour)",
+   "name": "Recurrent Multiple Dyselectrolytemias Secondary to Episodic Water Intoxication in a Young Lady: A Case Report (Cureus, 2020)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7522174/",
    "lines": [
     0,
@@ -61,21 +61,18 @@
    "checked": "opened"
   },
   {
-   "name": "Exercise-associated hyponatremia: serum sodium and severity, 2025",
+   "name": "Exercise-Associated Hyponatremia: Serum Sodium, Symptomatology, Severity, and Sport Specificity (Open Access J Sports Med, 2025)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12630018/",
    "lines": [
-    2,
-    4,
-    5
+    4
    ],
    "checked": "opened"
   },
   {
-   "name": "Exercise-associated hyponatremia in marathon runners, 2022",
+   "name": "Exercise-Associated Hyponatremia in Marathon Runners (J Clin Med, 2022)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9699060/",
    "lines": [
     0,
-    2,
     5,
     6
    ],
@@ -84,8 +81,13 @@
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "sources replaced by pages that were opened",
+   "'three stay in your body' is our calculation, sweat ignored"
+  ],
+  "changed_pass_1": [
    "brain swelling and seizure details cut, sources opened did not state them",
    "worked example added"
   ]

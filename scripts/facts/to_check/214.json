@@ -111,6 +111,7 @@
   "changed": [
    "'paralyzed' -> 'partly paralyzed' in the story",
    "pressure calculated"
-  ]
+  ],
+  "open": "5 of 5 sources were only seen as search excerpts: the second checker must open them"
  }
 }

@@ -99,6 +99,7 @@
   "pass": 1,
   "changed": [
    "confirmed, factor calculated"
-  ]
+  ],
+  "open": "4 of 5 sources were only seen as search excerpts: the second checker must open them"
  }
 }

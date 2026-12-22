@@ -39,7 +39,7 @@
  ],
  "insight": {
   "line": 4,
-  "math": "Carrots hold 10 to 12 mg beta carotene per 100 g. 20 mg / 11 mg x 100 g = 182 g. A medium carrot is about 60 g: 182 / 60 = 3."
+  "math": "Carrots hold 10 to 12 mg beta carotene per 100 g. 20 mg / 11 mg x 100 g = 182 g. Our assumption for a medium carrot is 60 g: 182 / 60 = 3.0."
  },
  "question": {
   "text": "Would you try it?",
@@ -48,32 +48,23 @@
  },
  "sources": [
   {
-   "name": "Decoding Hypercarotenemia, 2025 review",
+   "name": "Decoding Hypercarotenemia: Integrating Pathophysiology, Clinical Recognition, and Precision Management (Cureus, 2025)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612610/",
    "lines": [
     0,
     1,
     2,
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Carotenemia: a case report, 2019",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6758952/",
-   "lines": [
-    0,
-    2,
+    3,
     5,
     6
    ],
    "checked": "opened"
   },
   {
-   "name": "Carotenemia: a review, 1981",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/7449242/",
+   "name": "Carotenemia: A Case Report (Cureus, 2019)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6758952/",
    "lines": [
-    0,
+    2,
     5
    ],
    "checked": "opened"
@@ -81,8 +72,12 @@
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "sources replaced by pages that were opened; the 60 g carrot is marked as our assumption"
+  ],
+  "changed_pass_1": [
    "'several carrots a day' replaced by the review's threshold and our own carrot count",
    "storage 'in fat under the skin' dropped"
   ]

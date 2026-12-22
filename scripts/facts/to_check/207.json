@@ -32,7 +32,7 @@
    "visual": "glass production line"
   },
   {
-   "text": "It took seven years and seven million pounds before they could announce it.",
+   "text": "It took seven years of work before they could announce it.",
    "visual": "glass factory worker",
    "label": "7 YEARS"
   },
@@ -97,7 +97,9 @@
   "pass": 1,
   "changed": [
    "ground plate glass, 'old pubs' and 'nearly every window' dropped, not confirmed",
-   "7 million pounds added"
-  ]
+   "7 million pounds added",
+   "'seven million pounds' cut: a reviewer read 28 million on Pilkington's own page, so the amount is not settled"
+  ],
+  "open": "4 of 4 sources were only seen as search excerpts: the second checker must open them"
  }
 }

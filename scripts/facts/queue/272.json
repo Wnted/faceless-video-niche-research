@@ -8,7 +8,7 @@
  "claim": "About 90 percent of your body weight was made inside stars",
  "lines": [
   {
-   "text": "Right after the Big Bang, the universe was almost only hydrogen and helium.",
+   "text": "Right after the Big Bang, almost everything was hydrogen and helium.",
    "visual": "galaxy deep space"
   },
   {
@@ -17,8 +17,8 @@
    "label": "OXYGEN + CARBON"
   },
   {
-   "text": "When those stars died, they threw it all into space, and new stars and planets formed from it.",
-   "visual": "supernova remnant nebula"
+   "text": "And some of the heaviest elements needed something even more violent, like an exploding star.",
+   "visual": "supernova explosion"
   },
   {
    "text": "Only your hydrogen is older. It dates from the Big Bang itself, about 13.8 billion years ago.",
@@ -33,53 +33,47 @@
  ],
  "insight": {
   "line": 5,
-  "math": "Hydrogen is about 10% of body weight: 70 kg x 0.10 = 7 kg. The rest, 70 - 7 = 63 kg, is oxygen (65%), carbon (18.5%) and heavier elements."
+  "math": "Hydrogen is about 10% of body weight: 70 kg x 0.10 = 7 kg. The rest, 70 - 7 = 63 kg, is oxygen (65%), carbon (18%) and heavier elements."
  },
  "sources": [
   {
-   "name": "NASA APOD, Where your elements came from",
-   "url": "https://apod.nasa.gov/rjn/apod/ap171024.html",
-   "lines": [
-    0,
-    2,
-    4
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "NASA, Are we really made of star stuff?",
-   "url": "https://science.nasa.gov/astrobiology/learning-resources/alp/are-we-really-made-of-star-stuff/",
-   "lines": [
-    0,
-    2,
-    3
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "NASA StarChild, Is my body made of star stuff?",
-   "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question57.html",
+   "name": "The Astrobiology Primer v2.0 (Astrobiology, 2016)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5008114/",
    "lines": [
     0,
     1,
     2,
     3
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "Live Science, The most common elements in the human body",
-   "url": "https://www.livescience.com/common-elements-in-human-body",
+   "name": "Bioelectrical Impedance Methods for Noninvasive Health Monitoring: A Review (J Med Eng, 2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782691/",
    "lines": [
-    5
+    0,
+    2
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
+  },
+  {
+   "name": "Is There a Fourth Law for Non-Ergodic Systems That Do Work to Construct Their Expanding Phase Space? (Entropy (Basel), 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9601704/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "line 3 now says what the opened source says: the heaviest elements needed explosions",
+   "carbon share corrected from 18.5 to 18 percent in the math"
+  ],
+  "changed_pass_1": [
    "share by weight calculated instead of 'most of your weight'"
   ]
  }

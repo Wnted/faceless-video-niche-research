@@ -2,14 +2,14 @@
  "id": "239",
  "topic": "the human body and everyday science",
  "title": "What If You Drank Coffee All Day?",
- "hook": "Coffee six hours before bed still steals your sleep.",
+ "hook": "Caffeine six hours before bed still steals your sleep.",
  "hook_text": "6 HOURS LATER",
  "pattern": "what_if",
  "hook_visual": "cup of coffee",
- "claim": "Coffee six hours before bed still disturbs your sleep",
+ "claim": "Caffeine six hours before bed still disturbs your sleep",
  "lines": [
   {
-   "text": "The FDA says about 400 milligrams a day is usually fine for healthy adults. That's two to three large cups.",
+   "text": "The FDA says up to about 400 milligrams a day is usually fine for healthy adults. That's about four cups of coffee.",
    "visual": "coffee cups",
    "label": "400 MG"
   },
@@ -24,7 +24,7 @@
    "label": "HALF: 5 HOURS"
   },
   {
-   "text": "So six hours later, about 170 milligrams are still in you. That's like a fresh cup of coffee at bedtime.",
+   "text": "So six hours later, about 170 milligrams are still in you. That's like more than a cup and a half of coffee at bedtime.",
    "visual": "coffee cup at night",
    "label": "170 MG LEFT"
   },
@@ -39,41 +39,49 @@
  ],
  "insight": {
   "line": 4,
-  "math": "400 mg x 0.5^(6 / 5) = 174 mg. A 12 ounce cup holds roughly 130 to 200 mg by the FDA's two to three cups for 400 mg."
+  "math": "400 mg x 0.5^(6 / 5) = 174 mg. 400 mg / 4 cups = 100 mg per cup. 174 / 100 = 1.7 cups.",
+  "also": [
+   6
+  ]
  },
  "sources": [
   {
-   "name": "Drake et al. 2013: caffeine taken 0, 3, or 6 hours before bed",
+   "name": "Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed (J Clin Sleep Med, 2013)",
    "url": "https://pubmed.ncbi.nlm.nih.gov/24235903/",
    "lines": [
     0,
-    2,
-    6
+    2
    ],
    "checked": "opened"
   },
   {
-   "name": "FDA, Spilling the beans: how much caffeine is too much?",
-   "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
-   "lines": [
-    1
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "Common questions about caffeine, 2024 (half-life about 5 hours, range 1.5 to 9.5)",
+   "name": "Common questions and misconceptions about caffeine supplementation: what does the scientific evidence really show? (J Int Soc Sports Nutr, 2024)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10930107/",
    "lines": [
     3,
     5
    ],
    "checked": "opened"
+  },
+  {
+   "name": "Longitudinal Effects of Lifetime Caffeine Consumption on Levels of Depression, Anxiety, and Stress: A Comprehensive Review (Curr Nutr Rep, 2025)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785678/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "'two to three large cups' -> about four cups (opened source)",
+   "'fresh cup' -> more than a cup and a half",
+   "hook says caffeine: the study gave caffeine, not coffee"
+  ],
+  "changed_pass_1": [
    "wrong: '400 mg is four or five cups'. FDA says two to three 12 ounce cups",
    "adenosine and powder lines cut"
   ]

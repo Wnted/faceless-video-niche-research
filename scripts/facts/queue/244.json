@@ -2,11 +2,11 @@
  "id": "244",
  "topic": "the human body and everyday science",
  "title": "What If You Ate a Spoonful of Nutmeg?",
- "hook": "Two tablespoons of nutmeg can make you hallucinate.",
- "hook_text": "2 TABLESPOONS",
+ "hook": "A spoonful of nutmeg can make you hallucinate.",
+ "hook_text": "ONE SPOONFUL",
  "pattern": "what_if",
  "hook_visual": "ground nutmeg spoon",
- "claim": "A few tablespoons of nutmeg can make you hallucinate",
+ "claim": "Around one tablespoon of nutmeg can make you hallucinate",
  "lines": [
   {
    "text": "Nutmeg contains myristicin, a chemical that affects your brain in large doses.",
@@ -14,23 +14,23 @@
    "label": "MYRISTICIN"
   },
   {
-   "text": "Poison centers have seen people sick from two to three tablespoons.",
-   "visual": "tablespoon spice",
-   "label": "2-3 TBSP"
+   "text": "Doctors say less than one tablespoon can already poison you.",
+   "visual": "tablespoon ground nutmeg",
+   "label": "UNDER 1 TBSP"
   },
   {
-   "text": "At first nothing happens. Symptoms usually take three to eight hours to start.",
+   "text": "At first nothing happens. Symptoms can take one to eight hours to start.",
    "visual": "clock",
-   "label": "3-8 HOURS"
+   "label": "1-8 HOURS"
   },
   {
-   "text": "Then come a racing heart, a feeling of doom, and sometimes hallucinations. People end up in the emergency room.",
+   "text": "Then come a pounding heart, a feeling of doom, and sometimes hallucinations. People end up in the emergency room.",
    "visual": "dizzy person"
   },
   {
-   "text": "Your pie is safe. With a quarter teaspoon in it, two tablespoons is the nutmeg of 24 whole pies.",
+   "text": "Your pie is safe. With a quarter teaspoon in each, one tablespoon is the nutmeg of twelve whole pies.",
    "visual": "pumpkin pie",
-   "label": "24 PIES"
+   "label": "12 PIES"
   },
   {
    "text": "So keep the nutmeg for the pie.",
@@ -39,52 +39,43 @@
  ],
  "insight": {
   "line": 5,
-  "math": "1 tablespoon = 3 teaspoons. 2 tablespoons = 6 teaspoons = 24 quarter teaspoons.",
+  "math": "1 tablespoon = 3 teaspoons = 12 quarter teaspoons. Our example pie holds a quarter teaspoon, so 12 pies.",
   "also": [
    6
   ]
  },
  "sources": [
   {
-   "name": "Stein et al. 2001: nutmeg (myristicin) poisoning, poison center cases",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/11343860/",
-   "lines": [
-    0,
-    1,
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Acute nutmeg intoxication, 1992",
+   "name": "Acute nutmeg intoxication (Am J Emerg Med, 1992)",
    "url": "https://pubmed.ncbi.nlm.nih.gov/1642706/",
    "lines": [
     0,
+    1,
+    2,
     4
    ],
    "checked": "opened"
   },
   {
-   "name": "INCHEM poison information monograph, Myristica fragrans",
-   "url": "https://inchem.org/documents/pims/plant/pim355.htm",
+   "name": "Mace Poisoning: Accidental Toxic Ingestion in a Child Leading to a Reversible Coma (Cureus, 2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754422/",
    "lines": [
+    1,
     3
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "Carstairs and Cantrell 2011: nutmeg exposures in California",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/21495887/",
-   "lines": [
-    4
    ],
    "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "the opened case report says less than one tablespoon can cause symptoms, so 'two tablespoons' -> 'a spoonful'",
+   "onset changed from three to eight hours to one to eight hours",
+   "pie calculation now 1 tablespoon = 12 pies"
+  ],
+  "changed_pass_1": [
    "'days' of hallucinations dropped",
    "added that people end up in hospital"
   ]

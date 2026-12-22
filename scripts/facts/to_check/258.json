@@ -14,16 +14,16 @@
   },
   {
    "text": "The fine Martian dust is just the right size to let blue light through, and keep it close to the Sun.",
-   "visual": "red dust storm desert",
+   "visual": "mars sunset blue sun",
    "label": "FINE DUST"
   },
   {
    "text": "The rest of the sky turns yellow and orange. That's the opposite of a sunset on Earth.",
-   "visual": "orange sky desert"
+   "visual": "mars surface sky rover"
   },
   {
    "text": "And the Sun itself looks smaller. Mars is about one and a half times farther out, so the Sun is only two thirds as wide.",
-   "visual": "small sun hazy sky",
+   "visual": "mars sunset curiosity rover",
    "label": "2/3 AS WIDE"
   }
  ],
@@ -59,7 +59,9 @@
   "pass": 1,
   "changed": [
    "volcano and canyon lines cut (NASA pages give conflicting heights for Olympus Mons)",
-   "insight added"
-  ]
+   "insight added",
+   "generic desert visuals replaced by Mars visuals"
+  ],
+  "open": "2 of 2 sources were only seen as search excerpts: the second checker must open them"
  }
 }

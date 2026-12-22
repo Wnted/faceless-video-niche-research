@@ -18,7 +18,7 @@
   },
   {
    "text": "A year has always lasted about 8,766 hours. Split that into 372, and one day was about 23 hours and 34 minutes.",
-   "visual": "clock timelapse",
+   "visual": "clock face close up",
    "label": "23H 34MIN"
   },
   {
@@ -64,7 +64,9 @@
   "pass": 1,
   "changed": [
    "'one of the longest ever' -> longer than a dinosaur's day",
-   "day length now calculated on screen"
-  ]
+   "day length now calculated on screen",
+   "visual 'clock timelapse' replaced"
+  ],
+  "open": "3 of 3 sources were only seen as search excerpts: the second checker must open them"
  }
 }

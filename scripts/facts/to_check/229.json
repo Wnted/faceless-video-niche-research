@@ -93,6 +93,7 @@
   "changed": [
    "'built stiff so they could look fine' -> 'people used to think a safe car had to be stiff' (DPMA)",
    "crash forces calculated"
-  ]
+  ],
+  "open": "3 of 3 sources were only seen as search excerpts: the second checker must open them"
  }
 }

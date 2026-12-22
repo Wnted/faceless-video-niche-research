@@ -9,19 +9,19 @@
  "claim": "One Mercury day, sunrise to sunrise, lasts two Mercury years",
  "lines": [
   {
-   "text": "Mercury races around the Sun in just 88 Earth days, the shortest year of any planet.",
+   "text": "Mercury races all the way around the Sun in just 88 Earth days.",
    "visual": "planet mercury orbit sun",
    "label": "88 DAYS"
   },
   {
    "text": "But it spins so slowly that one sunrise to the next takes 176 Earth days.",
-   "visual": "slow sunrise planet",
+   "visual": "mercury planet rotating",
    "label": "176 DAYS"
   },
   {
-   "text": "Daytime there reaches about 430 degrees Celsius, and the long night drops to about minus 180.",
-   "visual": "scorched rocky planet surface",
-   "label": "430°C"
+   "text": "The surface can hit more than 400 degrees Celsius in the day, and drop below minus 150 at night.",
+   "visual": "mercury planet surface craters",
+   "label": "OVER 400°C"
   },
   {
    "text": "And the line between day and night creeps along at under four kilometers an hour. You could outwalk the sunset.",
@@ -35,39 +35,42 @@
  },
  "sources": [
   {
-   "name": "NASA, Mercury facts",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "lines": [
-    0,
-    1,
-    2,
-    3
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "NASA, Mercury in depth (solar day about 176 Earth days)",
-   "url": "https://solarsystem.nasa.gov/planets/mercury/in-depth.amp",
-   "lines": [
-    0,
-    1,
-    2
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "Hamill et al. 2020: Mercury solar day 176 Earth days",
+   "name": "New Illumination and Temperature Constraints of Mercury's Volatile Polar Deposits (Planet Sci J, 2020)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7668200/",
    "lines": [
+    0,
     2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "What the Solar System Can Teach Us About Rocky Exoplanets (Space Sci Rev, 2026)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13562164/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The second Venus flyby of BepiColombo mission reveals stable atmosphere over decades (Nat Commun, 2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10716243/",
+   "lines": [
+    3
    ],
    "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "'shortest year of any planet' cut",
+   "night temperature now 'below minus 150' (opened source: 80 to 700 K)",
+   "generic visual 'scorched rocky planet surface' replaced"
+  ],
+  "changed_pass_1": [
    "confirmed, insight added"
   ]
  }

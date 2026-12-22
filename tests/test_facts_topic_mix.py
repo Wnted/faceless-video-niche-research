@@ -19,7 +19,7 @@ def _setup(tmp_path, monkeypatch, posted, queue, hits_=()):
         (tmp_path / "state" / "videos_facts.json").write_text(json.dumps(
             [{"published": (t0 + dt.timedelta(hours=i)).isoformat(), "arms": {"topic": t}} for i, t in enumerate(posted)]))
     for name, topic, *extra in queue:
-        (q / f"{name}.json").write_text(json.dumps({"id": name, "topic": topic, **(extra[0] if extra else {})}))
+        (q / f"{name}.json").write_text(json.dumps({"id": name, "topic": topic, "fact_check": {"pass": 2, "by": "tester"}, **(extra[0] if extra else {})}))
     monkeypatch.setattr(facts, "ROOT", tmp_path)
     import hits
     monkeypatch.setattr(hits, "recent_hit_keys", lambda ch: set(hits_))
@@ -119,7 +119,8 @@ def _script(**kw):
                    {"text": "Lava kept pouring out of the same hole for millions of years, because the crust there never moved away.", "visual": "lava flow"},
                    {"text": "Walk up at five kilometers a day of climbing and you would need four days without a single break to reach the top.", "visual": "hiker mountain"}],
          "sources": [{"name": "NASA", "url": "https://science.nasa.gov/x/", "lines": [0, 1, 2], "checked": "opened"}],
-         "insight": {"line": 3, "math": "20 km / 5 km per day = 4 days"}}
+         "insight": {"line": 3, "math": "20 km / 5 km per day = 4 days"},
+         "fact_check": {"date": "2026-12-22", "pass": 2, "by": "second session", "changed": []}}
     s.update(kw); return s
 
 
@@ -184,3 +185,44 @@ def test_description_names_sources_and_the_ai_voice():
     assert "Zorblax volcano towers over the quibble plains." in d and "Video clips: Pexels." in d
     old = make_video.facts_description({"title": "T", "hook": "An octopus has three hearts."}, "animals")
     assert "An octopus has three hearts." in old and "Sources" not in old
+
+
+# ---- second fact check (scripts/facts/to_check -> queue)
+def test_script_without_second_check_is_never_posted(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch, [], [("101", SPACE, {"fact_check": {"pass": 1}}), ("102", SPACE, {"fact_check": None}), ("103", BODY)])
+    assert facts.next_script("facts")[1]["id"] == "103"
+    (tmp_path / "scripts/facts/queue/103.json").unlink()
+    with pytest.raises(SystemExit, match="2 wait for a second fact check"): facts.next_script("facts")
+
+
+@pytest.mark.parametrize("change,want", [
+    ({"fact_check": {"pass": 1, "by": "x"}}, "no second fact check"), ({"fact_check": {"pass": 2}}, "no second fact check"), ({"fact_check": None}, "no second fact check"),
+    ({"sources": [{"name": "NASA", "url": "https://science.nasa.gov/x/", "lines": [0, 1], "checked": "opened"},
+                  {"name": "ESA", "url": "https://www.esa.int/x/", "lines": [2], "checked": "search excerpt"}]}, "no opened source for line(s) [2]")])
+def test_queue_needs_a_second_check_and_to_check_does_not(cs, tmp_path, change, want):
+    assert want in _errs(cs, tmp_path, _script(**change))
+    assert _errs(cs, tmp_path, _script(**change), "to_check") == ""
+
+
+def test_to_check_still_needs_sources_and_blocks_repeats(cs, tmp_path):
+    assert "missing sources" in _errs(cs, tmp_path, _script(sources=[]), "to_check")
+    hook = "Honey can stay good for thousands of years."
+    assert "already posted" in _errs(cs, tmp_path, _script(title="Why Honey Never Spoils", hook=hook, claim=hook), "to_check")
+
+
+@pytest.mark.parametrize("hook", ["Doctors used to prescribe ketchup as medicine.", "The wasabi on your sushi is really horseradish."])
+def test_short_reworded_repeat_is_blocked(cs, tmp_path, hook):
+    assert "already posted in scripts/facts/done/" in _errs(cs, tmp_path, _script(title="Something New", hook=hook, claim=hook.rstrip(".")))
+
+
+def test_description_leaves_out_sources_nobody_opened():
+    import make_video
+    s = _script(); s["sources"].append({"name": "ESA", "url": "https://www.esa.int/x/", "lines": [1], "checked": "search excerpt"})
+    assert "esa.int" not in make_video.facts_description(s, "space") and "science.nasa.gov" in make_video.facts_description(s, "space")
+    s["sources"] = s["sources"][1:]
+    assert "Sources" not in make_video.facts_description(s, "space")
+
+
+def test_every_queued_script_passes_the_real_checker(cs):
+    for f in sorted((ROOT / "scripts/facts/queue").glob("*.json")) + sorted((ROOT / "scripts/facts/to_check").glob("*.json")):
+        assert cs.check(f) == [], f.name

@@ -6,15 +6,15 @@
  "hook_text": "LIKE BEING DRUNK",
  "pattern": "what_if",
  "hook_visual": "tired man at night",
- "claim": "After 24 hours awake your performance drops to the level of a 0.10 percent blood alcohol",
+ "claim": "After 24 hours awake you perform about as badly as with 0.10 percent blood alcohol",
  "lines": [
   {
-   "text": "In 1964, a 17-year-old named Randy Gardner stayed awake for 264 hours. That is eleven days.",
+   "text": "In the 1960s, a teenager named Randy Gardner stayed awake for 264 hours. That is eleven days.",
    "visual": "teenager awake at night",
    "label": "264 HOURS"
   },
   {
-   "text": "He got more and more irritable, struggled to remember things, and even hallucinated.",
+   "text": "It messed with his mind. He even started to hallucinate.",
    "visual": "blurry street lights at night"
   },
   {
@@ -33,7 +33,7 @@
    "label": "88 HOURS LOST"
   },
   {
-   "text": "So your body never pays back every hour. And today, Guinness no longer accepts this record. It's too dangerous.",
+   "text": "So your body never pays back every lost hour.",
    "visual": "man asleep at desk"
   }
  ],
@@ -51,33 +51,16 @@
  },
  "sources": [
   {
-   "name": "CDC NIOSH, Impairment from lack of sleep compared with alcohol",
-   "url": "https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod3/08.html",
+   "name": "Does our sleep debt affect patients' safety? (Indian J Anaesth, 2011)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3057238/",
    "lines": [
     0,
     3
    ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "NPR, The 60th anniversary of Randy Gardner's world record",
-   "url": "https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record",
-   "lines": [
-    1,
-    2
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "Gulevich, Dement, Johnson 1966: a case of 264 hours of wakefulness",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/5939071/",
-   "lines": [
-    1
-   ],
    "checked": "opened"
   },
   {
-   "name": "The Birth of the Mammalian Sleep, 2022 (Gardner's recovery sleep)",
+   "name": "The Birth of the Mammalian Sleep (Biology (Basel), 2022)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9138988/",
    "lines": [
     1,
@@ -86,7 +69,15 @@
    "checked": "opened"
   },
   {
-   "name": "The Disputable Costs of Sleeping, 2025 (Gardner's hallucinations)",
+   "name": "Psychiatric and EEG observations on a case of prolonged (264 hours) wakefulness (Arch Gen Psychiatry, 1966)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/5939071/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The Disputable Costs of Sleeping (Biology (Basel), 2025)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12024767/",
    "lines": [
     2
@@ -94,26 +85,23 @@
    "checked": "opened"
   },
   {
-   "name": "Xie et al. 2013, Science: sleep and brain waste clearance in mice",
+   "name": "Sleep drives metabolite clearance from the adult brain (Science, 2013)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3880190/",
    "lines": [
     4
    ],
    "checked": "opened"
-  },
-  {
-   "name": "Guinness World Records, Why we don't monitor the sleepless record",
-   "url": "https://www.guinnessworldrecords.com/news/2023/1/whats-the-limit-to-how-long-a-human-can-stay-awake-733188",
-   "lines": [
-    6
-   ],
-   "checked": "search excerpt"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "1964, age 17 and the Guinness line cut (no source could be opened)",
+   "'irritable, struggled to remember' -> psychological problems and hallucinations"
+  ],
+  "changed_pass_1": [
    "street sign story and day-by-day details dropped, not confirmed",
    "brain washing was shown in mice: now said",
    "'your brain would switch itself off first' dropped"

@@ -34,42 +34,53 @@
  ],
  "insight": {
   "line": 5,
-  "math": "17,500 mph x 24 h = 420,000 miles. Average distance to the Moon: about 239,000 miles, so 1.76 times as far."
+  "math": "Orbit check: 2 x pi x (6,371 + 400 km) / 1.5 h = 28,400 km/h = 17,600 mph. 17,500 mph x 24 h = 420,000 miles. Average distance to the Moon: 384,400 km = 238,900 miles. 420,000 / 238,900 = 1.76 times as far."
  },
  "sources": [
   {
-   "name": "NASA, Seven ways astronauts improve sleep",
-   "url": "https://www.nasa.gov/missions/station/seven-ways-astronauts-improve-sleep-may-help-you-snooze-better-on-earth/",
+   "name": "Long-term spaceflight composite stress induces depression and cognitive impairment in astronauts-insights from neuroplasticity (Transl Psychiatry, 2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632511/",
    "lines": [
     0,
     1,
     3
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "NASA, Good morning from the International Space Station",
-   "url": "https://www.nasa.gov/image-article/good-morning-from-international-space-station-3/",
+   "name": "Microgravity-induced fluid shift and ophthalmic changes (Life (Basel), 2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4284461/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Hemolysis contributes to anemia during long-duration space flight (Nat Med, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8799460/",
    "lines": [
     0,
-    2,
-    3
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "ESA, An astronaut's rhythm",
-   "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Astronauts/An_astronaut_s_rhythm",
-   "lines": [
     4
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
+  },
+  {
+   "name": "The past and present Earth-Moon system: the speed of light stays steady as tides evolve (Planet Sci, 2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4959131/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "sources replaced by pages that were opened, text unchanged"
+  ],
+  "changed_pass_1": [
    "'cover the windows' dropped, no source found"
   ]
  }

@@ -16,13 +16,19 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
   50% space ("space, Earth and extreme nature"), 35% body and what-if ("the human body"), 15% other. Map scripts
   (topic "maps and places") take 30% from the others while any are queued. Never space only, and no everyday-object
   default. facts_es and other languages keep the old mixed angles for now.
-- SOURCES AND INSIGHT (channel facts, files in queue only; missing = error):
+- SECOND CHECK (channel facts): write NEW scripts into scripts/facts/to_check, never straight into queue. A different
+  session than the writer opens every source, fixes or drops what is not on the page, sets
+  "fact_check": {"date": "2026-12-22", "pass": 2, "by": "who checked it", "changed": ["what was corrected"]}
+  and moves the file to scripts/facts/queue. In queue every line needs a source with checked = "opened"; a script with
+  pass below 2 is an error there and facts.next_script never posts it. to_check files count as queued for ids and repeats.
+- SOURCES AND INSIGHT (channel facts, files in queue and to_check; missing = error):
   "claim": the main claim in one plain sentence. It is also the line about the video in the description.
   "sources": [{"name": "NASA, Saturn facts", "url": "https://...", "lines": [0, 1, 2], "checked": "opened"}]
      lines = the lines this page supports, 0 = hook, 1 = first line. Every line needs a source, except lines that are
      only our own calculation or a closing remark (insight "line" and "also"). checked = "opened" when the page or
      abstract was read, "search excerpt" when only a search result was seen. Reputable pages only (space agency,
      university, government, journal, museum, record keeper, established press). No Wikipedia, Reddit, YouTube, AI pages.
+     The video description lists opened sources only.
   "insight": {"line": 4, "math": "3.8 cm x 57 years = 217 cm = 7.1 feet", "also": [5]}: one comparison, calculation or
      mechanism of our own that stock footage could not supply, spoken in that line, with the arithmetic written out.
   Legends: a line that repeats a legend sets "legend": true and must say so in words (legend, myth, story, people say).
@@ -124,6 +130,20 @@ def check_facts_sources(s):
     return errs
 
 
+def check_second(s):
+    """Queue only: a second session opened a source for every line (docstring, SECOND CHECK)."""
+    errs, n = [], len(s.get("lines", []))
+    fc = s.get("fact_check") if isinstance(s.get("fact_check"), dict) else {}
+    p = fc.get("pass")
+    if not (isinstance(p, int) and not isinstance(p, bool) and p >= 2 and str(fc.get("by") or "").strip()):
+        errs.append("no second fact check: new scripts go in scripts/facts/to_check; another session opens the sources, sets fact_check pass 2 and by, and moves the file to queue")
+    ins = s.get("insight") if isinstance(s.get("insight"), dict) else {}
+    opened = {l for x in s.get("sources") or [] if isinstance(x, dict) and x.get("checked") == "opened" for l in _nums(x.get("lines"))}
+    bare = [i for i in range(n + 1) if i not in opened and i != ins.get("line") and i not in _nums(ins.get("also"))]
+    if bare: errs.append(f"no opened source for line(s) {bare} (0 = hook)")
+    return errs
+
+
 _INDEX = None
 def check_repeat(s, path):
     """Block a main claim the channel already posted or already has in the queue."""
@@ -178,8 +198,9 @@ def check(path):
     n = words(s)
     if not lim[1][0] <= n <= lim[1][1]:
         errs.append(f"{n} words (want {lim[1][0]}-{lim[1][1]})")
-    if CH == "facts" and path.parent.name == "queue":   # parked and done scripts predate these rules
+    if CH == "facts" and path.parent.name in ("queue", "to_check"):   # parked and done scripts predate these rules
         errs += check_facts_sources(s) + check_repeat(s, path)
+        if path.parent.name == "queue": errs += check_second(s)
     return errs
 
 
@@ -208,7 +229,8 @@ def main():
     files = sorted(QUEUE.glob("*.json"))
     bad = 0
     titles = {}
-    for f in files + sorted(DONE.glob("*.json")):
+    waiting = sorted((QUEUE.parent / "to_check").glob("*.json")) if CH == "facts" else []
+    for f in files + waiting + sorted(DONE.glob("*.json")):
         try:
             t = json.loads(f.read_text()).get("title", "").strip().lower()
         except Exception:
@@ -216,7 +238,7 @@ def main():
         if t in titles:
             print(f"{f.name}: duplicate title of {titles[t]}"); bad += 1
         titles[t] = f.name
-    for f in files:
+    for f in files + waiting:
         e = check(f)
         if e:
             bad += 1; print(f"{f.name}: " + "; ".join(e))
@@ -235,8 +257,8 @@ def main():
         if len(files) >= 6 and len(set(fm) & set(FORMATS)) < 3:
             bad += 1; print("queue needs all 3 formats (quote, list, story)")
     parked = list((QUEUE.parent / "parked").glob("*.json")) if CH == "facts" else []  # their ids are taken too
-    ids = [int(f.stem) for f in files + sorted(DONE.glob("*.json")) + parked if f.stem.isdigit()]
-    print(f"queue: {len(files)} scripts, next free id: {max(ids, default=0) + 1:03d}, errors: {bad}")
+    ids = [int(f.stem) for f in files + waiting + sorted(DONE.glob("*.json")) + parked if f.stem.isdigit()]
+    print(f"queue: {len(files)} scripts, " + (f"to_check: {len(waiting)}, " if CH == "facts" else "") + f"next free id: {max(ids, default=0) + 1:03d}, errors: {bad}")
     if "--titles" in sys.argv:
         print("used titles:", "; ".join(sorted(titles)))
     sys.exit(1 if bad else 0)

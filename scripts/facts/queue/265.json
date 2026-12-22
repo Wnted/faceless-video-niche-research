@@ -4,48 +4,36 @@
  "title": "A Moon That Shoots Water Into Space",
  "hook": "One of Saturn's moons sprays water into space.",
  "hook_text": "MOON SPRAYS WATER",
- "hook_visual": "geyser eruption",
+ "hook_visual": "enceladus moon plume",
  "claim": "Saturn's moon Enceladus sprays salty water into space",
  "lines": [
   {
-   "text": "The moon Enceladus is covered in bright ice. It's the most reflective object in the solar system.",
-   "visual": "icy moon surface",
+   "text": "Its name is Enceladus. It's covered in ice so bright that no other moon of Saturn reflects more sunlight.",
+   "visual": "enceladus moon",
    "label": "ENCELADUS"
   },
   {
-   "text": "Near its south pole, giant cracks blast water vapor and ice hundreds of miles into space.",
-   "visual": "geyser steam jet"
+   "text": "Near its south pole, cracks in the ice blast water vapor and ice grains far out into space.",
+   "visual": "enceladus geysers plume"
   },
   {
-   "text": "NASA's Cassini probe flew through the spray and found salt. That points to a liquid ocean under the ice.",
-   "visual": "cassini spacecraft",
+   "text": "Scientists found salt in those grains. That points to a salty ocean hiding under the ice.",
+   "visual": "cassini spacecraft saturn",
    "label": "SALTY OCEAN"
   },
   {
-   "text": "The jets shoot out at about 800 miles per hour. The moon's gravity can only hold what's slower than about 535, so the fastest spray never falls back.",
-   "visual": "ice particles in space",
-   "label": "800 MPH"
+   "text": "To leave this moon for good, you need about 535 miles per hour. The gas shoots out at least twice that fast, so it never falls back.",
+   "visual": "enceladus plume space",
+   "label": "2X ESCAPE SPEED"
   }
  ],
  "insight": {
   "line": 4,
-  "math": "Escape speed = sqrt(2 x G x 1.08e20 kg / 252 km) = 239 m/s = 535 mph. 800 mph is 1.5 times that."
+  "math": "Escape speed about 239 meters per second x 2.237 = 535 mph. The gas moves at least 2 times as fast: 2 x 535 = 1,070 mph."
  },
  "sources": [
   {
-   "name": "NASA, Enceladus (Cassini science)",
-   "url": "https://science.nasa.gov/mission/cassini/science/enceladus/",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    4
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "Postberg et al. 2009, Nature: sodium salts from an ocean on Enceladus",
+   "name": "Sodium salts in E-ring ice grains from an ocean below the surface of Enceladus (Nature, 2009)",
    "url": "https://pubmed.ncbi.nlm.nih.gov/19553992/",
    "lines": [
     0,
@@ -55,18 +43,41 @@
    "checked": "opened"
   },
   {
-   "name": "Postberg et al. 2023, Nature: phosphates from Enceladus's ocean",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10266972/",
+   "name": "Endogenic heat at Enceladus' north pole (Sci Adv, 2025)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594170/",
    "lines": [
-    3
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Enceladus Plume Structure and Time Variability: Comparison of Cassini Observations (Astrobiology, 2017)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5610430/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Could It Be Snowing Microbes on Enceladus? Assessing Conditions in Its Plume and Implications for Future Missions (Astrobiology, 2017)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5610428/",
+   "lines": [
+    2,
+    4
    ],
    "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-22",
-  "pass": 1,
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
+   "'most reflective object in the solar system' -> brightest of Saturn's moons (opened source)",
+   "800 mph replaced by 'at least twice the escape speed'",
+   "hook visual names the moon instead of a geyser on Earth"
+  ],
+  "changed_pass_1": [
    "'one of the most' -> 'the most reflective' per NASA",
    "escape speed added"
   ]
