@@ -183,15 +183,27 @@ def dismiss(page):
         for i in range(b.count()):
             try:
                 if b.nth(i).is_visible():
-                    b.nth(i).click(timeout=2000)
-                    time.sleep(0.5)
+                    b.nth(i).evaluate("e => e.click()")   # works even while the tip is sliding in
+                    time.sleep(0.7)
             except Exception:
                 pass
 
 
+def click(page, loc, tries=6):
+    """Click, closing any tip box that slid over the page first."""
+    for i in range(tries):
+        dismiss(page)
+        try:
+            return loc.click(timeout=5000)
+        except Exception:
+            if i == tries - 1:
+                raise
+            check(page)
+
+
 def write_caption(page, desc, tags):
     box = page.locator('div[contenteditable="true"]').first
-    box.click()
+    click(page, box)
     page.keyboard.press("Control+A")
     page.keyboard.press("Backspace")
     page.keyboard.type(desc + " ", delay=25)
@@ -235,7 +247,7 @@ def upload(video, desc, tags, press_post=True):
             dismiss(page)
             if not press_post:
                 return True
-            btn.click()
+            click(page, btn)
             end = time.time() + 120
             while time.time() < end:
                 if "/tiktokstudio/content" in page.url:
@@ -249,12 +261,13 @@ def upload(video, desc, tags, press_post=True):
         except (NeedsLogin, Warned, Unconfirmed):
             raise
         except Exception as e:
+            cover = " ".join(x.strip()[:160] for x in str(e).splitlines() if "intercepts pointer" in x)[:200]
             try:
                 names = page.locator("button:visible").all_inner_texts()[:25]
                 page.screenshot(path=str(DATA / "last_error.png"))
             except Exception:
                 names = []
-            raise RuntimeError(f"{type(e).__name__}: {str(e).splitlines()[0][:200]} | page {page.url.split('?')[0]} | buttons {names}")
+            raise RuntimeError(f"{type(e).__name__}: {str(e).splitlines()[0][:120]} {cover} | page {page.url.split('?')[0]} | buttons {names}")
         finally:
             ctx.close()
 
