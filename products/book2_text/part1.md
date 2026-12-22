@@ -29,7 +29,7 @@ Elias Howe, better known for the sewing machine, patented a sliding clothing clo
 - Smithsonian Libraries, Unbound blog, on the history of the zipper. | m
 
 @@ bubble-wrap | The Wallpaper That Became Bubble Wrap
-@index Bubble Wrap; Fielding, Alfred; Chavannes, Marc; IBM 1401; Sealed Air
+@index Bubble Wrap; Fielding, Alfred; Chavannes, Marc; IBM 1401 =IBM; Sealed Air
 Bubble Wrap was invented to be hung on a wall. In 1957 two engineers, Alfred Fielding and Marc Chavannes, were working in Hawthorne, New Jersey, on a new kind of textured plastic wallpaper. According to the usual account they sealed two plastic shower curtains together and trapped a pattern of air bubbles between them.[1]
 
 Nobody wanted it on a wall. The two men still had a material that was light, tough and mostly air, so they looked for another job for it. Trapped air is a good insulator, and their next idea was to line greenhouses with it. It was tested for that and did not work well enough to sell.[1]
@@ -79,13 +79,13 @@ One inventor, Alan Amron, has long said that he had the idea first and showed it
 - Museum of Modern Art, New York. Collection entry for the Post-it Note. | m
 
 @@ qr-code | The Square Built for Car Parts
-@index QR code; Hara, Masahiro; Denso; Go (board game); error correction
+@index QR code =code; Hara, Masahiro; Denso; Go (board game); error correction
 The black and white square on a restaurant menu was designed for a box of car parts. In the early 1990s the Japanese company Denso, a parts supplier in the Toyota group, had outgrown the ordinary barcode. A retail barcode holds a dozen digits. Workers on the line were scanning several of them on a single box, one after another, all day.
 
-An engineer named Masahiro Hara was given a small team and asked to do better. The code they introduced in 1994 stores information across the page as well as along it, so it can hold hundreds of times as much.[1] It is called QR for quick response, and the hard part was the quick.
+An engineer named Masahiro Hara was given a small team and asked to do better. The code they introduced in 1994 stores information across the page as well as along it, so it can hold hundreds of times as much.[1] It is called QR for quick response, and being quick was the hard part.
 
 ## Finding the square
-Before a scanner can read a code it has to find it, on a page crowded with letters and lines. Hara's answer was the three large squares in the corners. A line drawn through the middle of one of them, from any direction, crosses black, white, black, white and black in widths of 1, 1, 3, 1 and 1. His team had spent about three months examining printed matter in search of the ratio that turned up least often by accident, and that was it.[1]
+Before a scanner can read a code it has to find it, on a page crowded with letters and lines. Hara's answer was the three large squares in the corners. A line drawn through the middle of one of them, from any direction, crosses black, white, black, white and black in widths of 1, 1, 3, 1 and 1. His team had spent about three months examining printed matter in search of the ratio that turned up least often by accident, and this was the winner.[1]
 
 Three squares are enough to tell the scanner where the code is, how large it is and which way up. A smaller square near the fourth corner helps correct for a tilted camera or a curved bottle.
 
@@ -106,7 +106,7 @@ Denso held the patent but published the specification and let anyone use the cod
 - Japan Patent Office. Article on the QR Code and the opening of its patent. | m
 
 @@ microwave | The Candy Bar and the Radar Tube
-@index microwave oven; Spencer, Percy; magnetron; Raytheon; Radarange; speed of light, measuring
+@index microwave oven =oven; Spencer, Percy; magnetron; Raytheon; Radarange; speed of light, measuring
 Percy Spencer left school at about twelve to work in a mill in Maine. He taught himself electrical wiring as a teenager, learned radio in the Navy and read physics textbooks while standing watch at night. By the Second World War he was one of the most valuable engineers at Raytheon, near Boston, with no degree of any kind.[1]
 
 Raytheon's great wartime product was the magnetron, a copper block with holes bored in it that produces powerful, very short radio waves. British physicists had developed a new version in 1940 and carried it to the United States, because it made radar sharp enough to find a submarine on the surface at night. Every magnetron had to be machined to fine tolerances. Spencer redesigned the parts so they could be stamped out and stacked, and output rose from a trickle to thousands a day.
@@ -117,7 +117,7 @@ As the story is told, Spencer was standing near a working magnetron around 1945 
 Raytheon filed for a patent on heating food this way in October 1945. The first ovens for sale, a year or two later, were called Radaranges. They stood nearly six feet tall, weighed about 750 pounds, needed water pipes for cooling and cost several thousand dollars. They went to restaurants, ships and trains.[2] An oven that fit on a kitchen counter did not arrive until 1967, when Amana, a company Raytheon had bought two years earlier, sold one for $495.[2]
 
 ## What the waves do
-A home oven fills its metal box with waves that reverse direction 2.45 billion times a second. A water molecule is slightly positive at one end and slightly negative at the other, and it keeps trying to turn and line up. All that jostling is heat.
+A home oven fills its metal box with waves that reverse direction 2.45 billion times a second. A water molecule is slightly positive at one end and slightly negative at the other, and it keeps trying to turn and line up. The jostling warms the food.
 
 The waves reach only an inch or so into most foods. Everything deeper is warmed by heat creeping inward, as it would be in any oven, which is why a frozen lasagna can be boiling at the edges and icy in the middle. The common belief that microwaves cook from the inside out is wrong. So is the fear that they leave something behind. The waves do not make food radioactive, and when the oven switches off they are gone.[3]
 
@@ -126,7 +126,7 @@ Waves bouncing between metal walls overlap. In some places they reinforce each o
 
 {fig microwave}
 
-You can use the hot spots to measure the speed of light. Take out the turntable, put a wide bar of chocolate on a plate and heat it for about twenty seconds, until the first small patches melt. Let it cool and measure from the center of one patch to the center of the next. The distance is usually about 6 centimeters, or half a wavelength. A whole wavelength is then about 12 centimeters, and the label on the oven gives the frequency, normally 2,450 megahertz. Multiply the two and the answer is close to 294 million meters per second. The accepted value is just under 300 million.[4] It is a respectable result for a candy bar.
+You can use the hot spots to measure the speed of light. Take out the turntable, put a wide bar of chocolate on a plate and heat it for about twenty seconds, until the first small patches melt. Let it cool and measure from the center of one patch to the center of the next. The distance is usually about 6 centimeters, or half a wavelength. A whole wavelength is then about 12 centimeters, and the label on the oven gives the frequency, normally 2,450 megahertz. Multiply the two and the answer is close to 294 million meters per second. The accepted value is just under 300 million.[4] That is a respectable result for a bar of chocolate.
 @refs
 - Lemelson-MIT Program. Percy Spencer, inventor profile. | m
 - IEEE Spectrum. A Brief History of the Microwave Oven. | m
@@ -134,7 +134,7 @@ You can use the hot spots to measure the speed of light. Take out the turntable,
 - The Open University, OpenLearn. Measuring the speed of light with a microwave oven and chocolate. | m
 
 @@ barcode | Four Fingers in the Sand
-@index barcode; Woodland, Joseph; Silver, Bernard; Laurer, George; Universal Product Code; Troy, Ohio; check digit
+@index barcode =bars; Woodland, Joseph; Silver, Bernard; Laurer, George; Universal Product Code; Troy, Ohio; check digit
 In 1948 a graduate student in Philadelphia, Bernard Silver, overheard a supermarket executive asking a dean at the Drexel Institute for help. The man wanted some way to read product information automatically at the checkout. The dean said no. Silver passed the problem to his friend Joseph Woodland, who found it so absorbing that he quit his job and moved to his grandfather's apartment in Miami Beach to think.[1]
 
 The only code Woodland knew was Morse, which he had learned as a Boy Scout. Sitting in a beach chair one day, he pushed his fingers into the sand and pulled them toward him. The four grooves gave him the idea. Dots and dashes could be stretched downward into thin lines and thick ones, and a machine would only have to tell light from dark and wide from narrow.[1]
@@ -149,7 +149,7 @@ Look at the twelve digits under the bars of an American product. Eleven identify
 
 {fig barcode}
 
-The bars hold another trick. Each digit is drawn as two bars and two spaces, and the pattern for a digit on the right half is the pattern for the left half with black and white exchanged. The machine can therefore tell which half it is looking at, so it does not care whether the cashier swipes the can forward or upside down.[2]
+There is one more trick in the bars. Each digit is drawn as two bars and two spaces, and the pattern for a digit on the right half is the pattern for the left half with black and white exchanged. The machine can therefore tell which half it is looking at, so it does not care whether the cashier swipes the can forward or upside down.[2]
 
 ## Sixty-seven cents
 On June 26, 1974, at the Marsh supermarket in Troy, Ohio, a cashier named Sharon Buchanan slid a ten-pack of Wrigley's gum over the new scanner. The register showed 67 cents.[3] Stores were slow to follow, since a scanner was no use until most products carried a code. Once they did, managers could see for the first time exactly what had sold, hour by hour, and that proved to be worth more than the shorter lines.
@@ -159,7 +159,7 @@ On June 26, 1974, at the Marsh supermarket in Troy, Ohio, a cashier named Sharon
 - GS1. History of the first barcode scan, Marsh supermarket, Troy, Ohio, 1974. | m
 
 @@ comet | Why Airplane Windows Have Round Corners
-@index Comet (airliner); airplane windows; metal fatigue
+@index Comet (airliner); airplane windows; metal fatigue =fatigue
 In 1954 two de Havilland Comets, the first jet airliners to carry paying passengers, broke apart in the air about three months apart. Investigators had to work out why nearly new aircraft had come to pieces in clear skies.
 
 A jet cabin is pumped up like a balloon on every flight so that passengers can breathe, then let down again on landing. Each cycle stretches the metal skin slightly. The investigators put a whole fuselage in a tank and filled it with water over and over to imitate thousands of flights. It split.
@@ -171,7 +171,7 @@ It is often said that the Comet had square windows. They were closer to squares 
 - US Federal Aviation Administration. Lessons Learned From Civil Aviation Accidents: de Havilland Comet, G-ALYV. | m
 
 @@ soda-tab | Why the Tab Stays on the Can
-@index soda can tab; Fraze, Ermal; Cudzik, Daniel
+@index soda can tab =tab; Fraze, Ermal; Cudzik, Daniel
 For decades a drink can was a sealed drum, and you needed a pointed opener to get in. In 1959 Ermal Fraze, an engineer in Ohio, went on a picnic without one and ended up opening cans on a car bumper. He went home and designed a lid with its own opener attached.[1]
 
 That is how the tale is usually told. A Smithsonian curator has complained that it makes Fraze sound lucky, when in fact he was a skilled toolmaker who solved a hard metalworking problem. A lid has to be strong enough to hold pressure and weak enough, along one scored line, to be torn by a finger.
@@ -185,7 +185,7 @@ Daniel Cudzik of Reynolds Metals patented the cure in 1976.[1] On his can, lifti
 - Smithsonian Magazine. How Popping Open a Can Became the Sound of Summer. | m
 
 @@ match | A Match That Needs Its Box
-@index safety matches; Pasch, Gustaf Erik; Lundström brothers; phossy jaw
+@index safety matches =safety match; Pasch, Gustaf Erik; Lundström brothers =Lundström; phossy jaw
 Early friction matches lit on any rough surface. Sometimes that surface was the inside of a pocket. They were tipped with white phosphorus, which catches fire at little more than body warmth, and it was worse for the people who made them. Breathing the fumes year after year could rot the bones of the jaw, a disease known as phossy jaw.[1]
 
 The Swedish chemist Gustaf Erik Pasch patented a better idea in 1844: keep the phosphorus off the match altogether. He used red phosphorus, a much tamer form of the element, and put it on a separate striking surface. It was too expensive to sell. In the 1850s two brothers from Jönköping, Johan and Carl Lundström, made the design pay.[1]
@@ -198,7 +198,7 @@ White phosphorus matches stayed on sale for decades because they were cheap and 
 - UK Treaty Series. International convention prohibiting the use of white phosphorus in matches, Berne, 1906. | m
 
 @@ windshield | The Plastic Sandwich in Your Windshield
-@index windshield; laminated glass; Benedictus, Edouard
+@index windshield; laminated glass =sheets of glass; Benedictus, Edouard
 A rock hits your windshield and leaves a star. The glass is broken, yet the pane is still there, because it is really two panes with a sheet of clear plastic glued between them. The cracked pieces have nowhere to go.
 
 The idea goes back to an accident in 1903. Edouard Benedictus, a French artist and chemist, knocked a glass flask off a shelf. It cracked all over and kept its shape. It had once held a solution of cellulose nitrate, an early plastic, and as the liquid evaporated it had left a thin film inside.[1]
@@ -212,7 +212,7 @@ Many side windows are made differently. They are tempered, which means they are 
 - McGill University, Office for Science and Society. On Edouard Benedictus and safety glass. | m
 
 @@ float-glass | Glass That Floats on Metal
-@index float glass; Pilkington, Alastair; tin, molten
+@index float glass =glass; Pilkington, Alastair; tin, molten
 A big, flat sheet of glass used to be a luxury. Window panes were cut from blown glass and came out wavy. For a shop front, glass was cast as a rough plate, then ground and polished on both sides until it was clear, which wasted a good deal of it and took enormous machines.
 
 In 1952 Alastair Pilkington, an engineer at the British glassmaker of the same name (he was not a close relation), had the thought that led to a better way. If molten glass were poured onto a bath of molten tin, it would float. A liquid surface is level without any help, so the bottom of the glass would be as flat as the tin and the top would settle flat by itself.[1]
@@ -280,7 +280,7 @@ An Austrian, Joseph Hardtmuth, has a rival claim to the same discovery. Either w
 - British Library. The history of the pencil. | m
 
 @@ crumple | The Car That Breaks on Purpose
-@index crumple zone; Barényi, Béla; Mercedes-Benz
+@index crumple zone =collapse; Barényi, Béla; Mercedes-Benz
 After a bad crash a modern car can look dreadful while the people climb out with bruises. The wreck is the safety system, and it has been used up.
 
 Your body travels at the speed of the car. When the car stops, you have to stop as well, and what hurts you is how suddenly that happens. A perfectly rigid car would stop almost at once, along with everyone in it. If the front folds up over two or three feet instead, the stop takes longer, and the force on the people inside drops accordingly.
@@ -294,7 +294,7 @@ At the time it was hard to explain. Buyers tended to judge a car by how solid it
 - German Patent and Trade Mark Office (DPMA). Milestones: the crumple zone, German patent 854157. | m
 
 @@ velcro | What the Dog Brought Home
-@index Velcro; de Mestral, George; burdock burrs
+@index Velcro =hook; de Mestral, George; burdock burrs =burr
 In 1941 George de Mestral, a Swiss engineer, came back from a hunting trip with burrs stuck to his trousers and all over his dog. He pulled one off and put it under a microscope. The burr, the seed case of the burdock plant, was covered in fine spines, and each spine ended in a hook. The hooks had caught in the loops of the cloth and in the dog's coat.[1]
 
 For the plant this is transport. An animal carries the seeds away and rubs them off somewhere else. De Mestral saw a fastener that could be opened and closed any number of times.
@@ -308,7 +308,7 @@ The next time you hear that ripping sound, it is hundreds of small nylon hooks b
 - Lemelson-MIT Program. George de Mestral, inventor profile. | m
 
 @@ coffee-ring | Why Spilled Coffee Dries Into a Ring
-@index coffee ring; Deegan, Robert; evaporation
+@index coffee ring =ring; Deegan, Robert; evaporation =evaporates
 Leave a drop of coffee on the counter overnight and you will find a dark ring with a pale middle. That is odd. The coffee was evenly mixed when it landed, so why should it end up at the edge?
 
 A group at the University of Chicago worked it out in 1997, and the paper, by Robert Deegan and colleagues, appeared in *Nature*.[1] It takes two things. First, the rim of the drop catches on tiny bumps in the surface and stays put. The drop cannot shrink inward as it dries, so it can only get flatter. Second, liquid evaporates fastest near the thin rim.
@@ -322,7 +322,7 @@ The explanation has nothing to do with coffee in particular. The same rings form
 - Deegan, R. D., et al. Capillary flow as the cause of ring stains from dried liquid drops. Nature 389 (1997): 827-829. | m
 
 @@ grapes | Two Grapes and a Flash of Plasma
-@index grapes in a microwave; plasma
+@index grapes in a microwave =grape; plasma
 Put two grapes side by side in a microwave oven, touching, and within seconds a bright flame-colored flash can leap from the point where they meet. It is plasma, a gas so energized that its atoms have been stripped of electrons. Lightning is made of the same thing.
 
 The trick had been passed around for years with a wrong explanation. People cut a grape almost in half, leaving a strip of skin, and supposed that the damp strip acted as an antenna. In 2019 three Canadian physicists, Hamza Khattak, Pablo Bianucci and Aaron Slepkov, tested it properly.[1] The skin was not needed. Two whole grapes did the same, and so did beads of water-filled gel.
@@ -334,7 +334,7 @@ Please take the physicists' word for it. The flash can ruin an oven, and the gra
 - Khattak, H. K., Bianucci, P. and Slepkov, A. D. Linking plasma formation in grapes to microwave resonances of aqueous dimers. PNAS 116 (2019): 4000-4005. | o
 
 @@ taipei | The 660-Ton Ball at the Top of the Tower
-@index Taipei 101; tuned mass damper
+@index Taipei 101; tuned mass damper =tuned
 Near the top of Taipei 101, one of the tallest buildings in the world, visitors can look at a golden steel ball as tall as a house. It weighs 660 metric tons, it is built up from forty-one steel plates welded together, and it hangs on ninety-two cables from the ninety-second floor.[1]
 
 It is a pendulum, and its job is to swing the wrong way. Wind makes a tall building sway. The motion is rarely dangerous, but it can make people on the upper floors feel seasick, and Taipei gets typhoons. Stiffening the tower enough to stop it would have taken a great deal more steel.

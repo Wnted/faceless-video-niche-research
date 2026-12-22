@@ -2,7 +2,7 @@
 > You live in the most complicated machine you will ever own, and it came without a manual. These nine stories follow what it does when you remember, when you cannot sleep, when you are frightened, hungry, cold or thirsty.
 
 @@ memory | Remembering Things That Never Happened
-@index memory; Loftus, Elizabeth; Bartlett, Frederic; Cotton, Ronald; eyewitnesses; Challenger, space shuttle; reconsolidation; Mandela effect
+@index memory; Loftus, Elizabeth; Bartlett, Frederic; Cotton, Ronald; eyewitnesses =witness; Challenger, space shuttle; reconsolidation =proteins
 Pick a memory you are sure of, such as your first day at school or the moment you heard a great piece of news. It probably feels like a recording that you can play back. A century of experiments says it is nothing of the kind. The brain keeps fragments, a face, a mood, a rough idea of what happened, and builds the scene again each time you ask for it. It fills the gaps with whatever seems likely, and it does not tell you which parts are filler.
 
 In the early twentieth century the British psychologist Frederic Bartlett gave people at Cambridge a Native American folk tale, *The War of the Ghosts*, and asked them to retell it later. The story grew shorter with each telling, and its strange, ghostly parts were dropped or explained away. Nobody was lying. They were remembering a version that made more sense to them.[1]
@@ -21,7 +21,7 @@ In 1984 a college student in North Carolina, Jennifer Thompson, was raped by a m
 Thompson had told the truth as she knew it. Each time she saw Cotton's face, in the photograph, in the lineup and in the courtroom, it became more firmly the face in her memory. The two later became friends and wrote a book together. According to the Innocence Project, mistaken identification by witnesses played a part in 69 percent of the first 375 American convictions overturned by DNA evidence.[5]
 
 ## Open, edit, save
-In 2000 a team in New York trained rats to fear a sound. They played the sound again, to bring back the memory, and then blocked the brain from making new proteins. The fear was gone. The same drug without the reminder did nothing.[6] Recalling a memory seems to unlock it, and for a few hours it has to be stored all over again.
+In 2000 a team in New York trained rats to fear a sound. They played the sound again, to bring back the memory, and then blocked the brain from making new proteins. The rats no longer reacted to it. The same drug without the reminder did nothing.[6] Recalling a memory seems to unlock it, and for a few hours it has to be stored all over again.
 
 {fig memoryloop}
 
@@ -34,7 +34,7 @@ When it matters, write things down soon after they happen. A diary does not revi
 @refs
 - Bergman, E. T. and Roediger, H. L. Can Bartlett's repeated reproduction experiments be replicated? Memory & Cognition 27 (1999): 937-947. | o
 - Loftus, E. F. and Palmer, J. C. Reconstruction of automobile destruction. Journal of Verbal Learning and Verbal Behavior 13 (1974): 585-589. | m
-- Murphy, G., et al. Lost in the mall again: a preregistered replication and extension of Loftus & Pickrell (1995). Memory 31 (2023): 818-830. | o
+- Murphy, G., et al. Lost in the mall again: a preregistered replication and extension of Loftus & Pickrell (1995). Memory 31 (2023). (The journal printed the paper twice by mistake and withdrew one copy.) | o
 - Wade, K. A., et al. A picture is worth a thousand lies: using false photographs to create false childhood memories. Psychonomic Bulletin & Review 9 (2002): 597-603. | o
 - Innocence Project. Case file of Ronald Cotton, and figures on DNA exonerations and eyewitness misidentification. | m
 - Nader, K., Schafe, G. E. and LeDoux, J. E. Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval. Nature 406 (2000): 722-726. | o
@@ -42,7 +42,7 @@ When it matters, write things down soon after they happen. A diary does not revi
 - Schacter, D. L. and Addis, D. R. The cognitive neuroscience of constructive memory: remembering the past and imagining the future. Philosophical Transactions of the Royal Society B 362 (2007): 773-786. | o
 
 @@ no-sleep | Eleven Days Awake
-@index sleep deprivation; Gardner, Randy; Dement, William; Tripp, Peter; microsleeps; Rechtschaffen, Allan; amygdala
+@index sleep deprivation =awake; Gardner, Randy; Dement, William; Tripp, Peter; microsleeps; Rechtschaffen, Allan; amygdala
 On January 8, 1964, a seventeen-year-old named Randy Gardner went to bed in San Diego. He had been awake for 264 hours, or eleven days, as a project for a high school science fair.
 
 The record he wanted to beat was 260 hours. Two classmates took turns keeping him up and keeping notes. When the newspapers heard about it, a young sleep researcher from Stanford, William Dement, flew down to watch over him, partly because nobody knew whether it might kill him.[1]
@@ -101,7 +101,7 @@ A childhood summer is packed with firsts. An adult year can consist largely of t
 ## What the surveys say
 It is an appealing explanation, but the evidence is thinner than most books admit. In 2005 Marc Wittmann and Sandra Lehnhoff asked about 500 people aged 14 to 94 how fast time was passing. For the last week, month and year, age made hardly any difference. Nearly everybody said "fast." Only when people looked back over ten years did the older ones say it had gone faster, and even there age accounted for a small part of the differences between people.[4] A larger study in 2010 found the same, and it pointed to a simpler cause: people feel that time is racing when they never have enough of it.[5]
 
-So there is a modest effect of age, seen mostly over decades, and a strong one of being busy. Both leave you something to do. Nobody can add a day to the year. You can put things in it that you will be able to tell apart afterward, such as a different route, a new skill you are bad at or a weekend somewhere you have never been. Those are the weeks that will still be there when you look back.
+So there is a modest effect of age, seen mostly over decades, and a strong one of being busy. Nobody can add a day to the year, but you can put things in it that you will be able to tell apart afterward, such as a different route, a new skill you are bad at or a weekend somewhere you have never been. Those are the weeks that will still be there when you look back.
 @refs
 - Hoagland, H. The physiological control of judgments of duration: evidence for a chemical clock. Journal of General Psychology 9 (1933): 267-287. | m
 - Cabinet Magazine 30 (2008). Caveman: an interview with Michel Siffre, by Joshua Foer. | m
@@ -110,7 +110,7 @@ So there is a modest effect of age, seen mostly over decades, and a strong one o
 - Friedman, W. J. and Janssen, S. M. J. Aging and the speed of time. Acta Psychologica 134 (2010): 130-141. | o
 
 @@ cant-sleep | When Sleep Will Not Come
-@index insomnia; adenosine; caffeine; melatonin; Ekirch, Roger; body clock
+@index insomnia; adenosine; caffeine; melatonin; Ekirch, Roger; body clock =clock
 At three in the morning a sleepless brain can feel like an enemy. It is mostly doing its job, at the wrong moment. Two separate systems decide when you sleep, and a third can overrule them both.
 
 ## Pressure and the clock
@@ -122,7 +122,7 @@ The second system is a clock, a cluster of about 20,000 nerve cells deep in the 
 
 {fig sleep}
 
-Bright light late in the evening confuses the announcement. In one laboratory study, people who read from a glowing tablet for four hours before bed released less melatonin and took longer to fall asleep than they did with a printed book.[2] The difference in falling asleep was about ten minutes, which is worth knowing before you blame everything on your telephone.
+Bright light late in the evening confuses the announcement. In one laboratory study, people who read from a glowing tablet for four hours before bed released less melatonin and took longer to fall asleep than they did with a printed book.[2] The difference in falling asleep was about ten minutes, so the glow of a screen is rarely the whole explanation for a bad night.
 
 ## The alarm
 When pressure and clock agree, sleep should follow. What gets in the way is usually the third system, the one that watches for danger.
@@ -135,7 +135,7 @@ Sleep comes in cycles of about ninety minutes, four to six of them a night, and 
 The historian Roger Ekirch has collected hundreds of old references to a "first sleep" and a "second sleep," with an hour or so of quiet wakefulness between them, and he argues that this was once the normal pattern in Europe. Another historian has recently challenged that reading, and the two have been arguing about it in print.[3] Whoever is right, a wakeful hour at three in the morning is common, and it is no sign that something is broken.
 
 ## What helps
-Some of the usual advice has been tested. Falling asleep goes with a small drop in body temperature, so a cool room helps. Oddly, so does a warm bath or shower one or two hours before bed. It brings blood to the skin, and the body then cools faster. When researchers combined the best available studies, people who did this fell asleep about nine minutes sooner.[4]
+Some of the usual advice has been tested. Falling asleep goes with a small drop in body temperature, so a cool room helps. Oddly, so does a warm bath or shower one or two hours before bed. It brings blood to the skin, and the body then cools faster. When researchers combined the results of the available studies, people who did this fell asleep sooner, and ten minutes in the water was enough.[4]
 
 If tomorrow keeps going around in your head, write it down. In a sleep laboratory, people who spent five minutes on a to-do list before bed fell asleep faster than people who wrote about what they had already finished, and the more specific the list, the better it worked.[5]
 
@@ -148,7 +148,7 @@ If you have been awake for what feels like twenty minutes, sleep specialists sug
 - Scullin, M. K., et al. The effects of bedtime writing on difficulty falling asleep. Journal of Experimental Psychology: General 147 (2018): 139-146. | o
 
 @@ breath | Holding Your Breath
-@index breath-holding; carbon dioxide; dive reflex; Bajau people; shallow water blackout; free diving
+@index breath-holding; carbon dioxide; dive reflex =diving reflex; Bajau people =Bajau; shallow water blackout =consciousness underwater; free diving =free diver
 Most people can hold a breath for thirty seconds without much trouble. By a minute it is hard to think about anything else. The odd thing is that when the urge to breathe becomes unbearable, you still have plenty of oxygen left.
 
 ## The wrong gas
@@ -160,8 +160,6 @@ In the 1950s the physiologist Ward Fowler showed how much of the discomfort come
 
 ## The seal in you
 Put your face in cold water and an older set of instructions takes over. The heart slows. Blood vessels in the arms and legs tighten, which saves oxygen for the heart and brain. This is the diving reflex, and people share it with seals and with other mammals, although seals are far better at it.[2] The spleen also squeezes out a reserve of red blood cells.
-
-{fig dive}
 
 Among the Bajau, a people of Southeast Asia who have lived by diving for many generations, the spleen has grown. Researchers who scanned them in Indonesia found that theirs were about half as large again as those of a neighboring farming people, and that nondiving Bajau had large spleens too. They linked the difference to a gene that had become common among the Bajau.[3]
 
@@ -195,9 +193,9 @@ It feels as if hunger should climb steadily until you eat. It moves in waves ins
 ## Changing fuel
 Once the sugar store runs low, the body turns to fat. Heart and muscle can burn fatty acids directly, but the brain cannot use them in useful amounts. For a while the liver makes new sugar out of other materials, including protein. That could not go on for long, since the protein comes largely from muscle.
 
-The solution is to turn fat into small molecules called ketones, which can enter the brain and feed it. In the 1960s George Cahill and his colleagues studied three patients who were fasting for five to six weeks in the hospital as a treatment for obesity. By then ketones had taken over as the main fuel of the brain, supplying more than half of what it used.[2] Because the brain needed less sugar, the body could spare its muscle. This is how a person of normal weight can survive for around two months without food, and it is presumably how our ancestors got through bad winters.[3]
+The solution is to turn fat into small molecules called ketones, which can enter the brain and feed it. In the 1960s George Cahill and his colleagues studied three patients who were fasting for five to six weeks in the hospital as a treatment for obesity. By then ketones had replaced sugar as the main fuel of the brain.[2] Because the brain needed less sugar, the body could spare its muscle. This is how a person of normal weight can survive for around two months without food, and it is presumably how our ancestors got through bad winters.[3]
 
-Two common beliefs do not hold up. A short fast does not shut down your metabolism. In eleven healthy people who went without food for four days, the energy they used at rest went up slightly at first.[4] And the stomach does not shrink into silence. Hunger tends to ease after the second or third day for reasons that are not completely understood.
+Two common beliefs do not hold up. A short fast does not shut down your metabolism. In eleven lean, healthy people who went without food for three and a half days, the energy they used at rest was slightly higher on the third day than on the first.[4] Nor does hunger grow without end. It tends to ease after the second or third day, for reasons that are not completely understood.
 
 ## The fashion for fasting
 Many people now fast on purpose, for part of each day or on certain days of the week. Some lose weight and see better blood sugar. When researchers compare fasting with simply eating a little less every day, the results are often about the same. The larger claims, about long life and self-cleaning cells, rest mainly on studies of animals.[5]
@@ -242,7 +240,7 @@ This is the principle behind exposure therapy, in which a person approaches the 
 - Milad, M. R. and Quirk, G. J. Fear extinction as a model for translational neuroscience: ten years of progress. Annual Review of Psychology 63 (2012): 129-151. | o
 
 @@ cold | What the Cold Does to You
-@index cold; shivering; brown fat; hypothermia; goosebumps; frostbite; paradoxical undressing
+@index cold; shivering; brown fat; hypothermia; goosebumps; frostbite =frostbitten; paradoxical undressing =undressing
 A person dressed for summer and left outside in winter is defended by a series of measures, each more desperate than the last. The first of them begins before you have finished saying that it is chilly.
 
 ## Pulling back
@@ -255,12 +253,12 @@ Goosebumps come from another part of the program. A tiny muscle at the base of e
 ## The furnace
 If holding on to heat is not enough, the body makes more. Shivering is muscles contracting out of step with one another, doing no useful work and releasing all of their energy as warmth. It can raise the body's heat production several times over, but it burns fuel quickly and cannot go on indefinitely.
 
-There is also a quieter heater. Babies are born with a good supply of brown fat, a tissue that burns fuel to make heat and nothing else. It was long believed that adults had lost it. In 2009 Dutch researchers put twenty-four men in a cool room for two hours, then scanned them, and found active brown fat in all but one.[2] How much difference it makes to an adult is still being studied.
+There is also a quieter heater. Babies are born with a good supply of brown fat, a tissue that burns fuel to make heat and nothing else. It was long believed that adults had lost it. In 2009 Dutch researchers kept twenty-four men in a cool room, scanned them and found active brown fat in all but one.[2] How much difference it makes to an adult is still being studied.
 
 ## When it fails
 Hypothermia begins when the core falls below 35 degrees Celsius (95 Fahrenheit). At first there is violent shivering, clumsiness and poor judgment, and the last of these is the most dangerous, because it removes the ability to notice the other two. If cooling goes on, the shivering weakens and stops. That can look like improvement. It means that the body is running out of ways to help itself. Below about 28 degrees the heart may lose its rhythm.[3]
 
-Some people who die of cold are found with their clothes off. In a German study of 69 deaths from hypothermia, this had happened in one case in four. Some had also crawled under a bed or behind a cupboard, as an animal might into a den.[4] The likeliest explanation for the undressing is that the vessels in the skin finally give out and open, warm blood floods the surface, and a failing brain takes it for heat.
+Some people who die of cold are found with their clothes off. In a German study of 69 deaths from hypothermia, this had happened in one case in four. Nearly all of those had also ended up under a bed, behind a wardrobe or in some other tight space, as an animal might crawl into a den.[4] The likeliest explanation for the undressing is that the vessels in the skin finally give out and open, warm blood floods the surface, and a failing brain takes it for heat.
 
 ## Helping someone
 Severe hypothermia is an emergency, and the first step is to call for help. Get the person out of the wind, replace wet clothes with dry layers and move them gently, because a cold heart is easily upset. Do not rub the limbs and do not give alcohol, which opens the vessels in the skin. A sweet drink helps if they are fully awake.
@@ -297,7 +295,7 @@ As the loss grows, the volume of blood falls. The heart beats faster to make up 
 The familiar rule says three days without water. It is only a rule of thumb. Someone lying in the shade in cool weather may last a good deal longer, and someone walking in a desert may not last one day.
 
 ## The first sip
-Here is something you can check for yourself. When you are very thirsty and finally drink, relief comes within a minute, long before the water can have reached your blood. In 2016 researchers recorded from thirst cells in the brains of mice and saw them quiet down as soon as the animals began to drink.[5] The brain appears to predict what the water is about to do and to stop asking in good time. Otherwise you would go on drinking for another ten minutes and take in far too much.
+When you are very thirsty and finally drink, relief comes within a minute, long before the water can have reached your blood. You can check this for yourself. In 2016 researchers recorded from thirst cells in the brains of mice and saw them quiet down as soon as the animals began to drink.[5] The brain appears to predict what the water is about to do and to stop asking in good time. Otherwise you would go on drinking for another ten minutes and take in far too much.
 
 As for how much to drink, no number suits everybody. Eight glasses a day is a slogan, with no particular study behind it. For most healthy people thirst, along with something to drink at meals, does the job.[6] Hot weather, hard exercise, illness and old age are the times to drink before you are asked.
 @refs

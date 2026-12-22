@@ -2,10 +2,10 @@
 > Three questions a child might ask, and most adults would dodge. What if you dug straight down? Why is the sky that color? What would happen if the Moon went away?
 
 @@ earth-hole | Falling Through the Earth
-@index Earth, interior of; Kola Superdeep Borehole; Lehmann, Inge; gravity train; Klotz, Alexander; core of the Earth
+@index Earth, interior of; Kola Superdeep Borehole =Kola; Lehmann, Inge; gravity train =train roll; Klotz, Alexander; core of the Earth =core
 Suppose there were a straight tunnel from your front door through the center of the planet to the far side, with walls that could not melt and all the air pumped out. You step in. How long until you reach the other end?
 
-The answer is about forty minutes, and it hides a pattern that has pleased physicists for centuries. Before that, it helps to know what you would be falling through.
+The answer is about forty minutes. To see where it comes from, it helps to know what you would be falling through.
 
 ## As deep as anyone has gone
 The deepest hole ever drilled is on the Kola Peninsula in northwestern Russia. Soviet scientists began it in 1970 and reached 12,262 meters, about seven and a half miles, in 1989. It is only nine inches wide. The rock at the bottom was about 180 degrees Celsius (356 Fahrenheit), far hotter than expected, and it behaved less like stone than like stiff putty, creeping back into the hole whenever the drill was pulled out.[1] About four miles down the drillers had found microscopic fossils of plankton. Work stopped in the 1990s, and the hole is now sealed with a rusty metal cap.
@@ -28,7 +28,7 @@ In 1966 a mathematician, Paul Cooper, published the calculation for an Earth of 
 
 Forty-two minutes is also how long a satellite skimming the ground would need to travel halfway around the planet. That is no accident. Seen from the side, an orbit is an up-and-down motion, and in an even planet it keeps exactly the same time as the falling traveler.
 
-It gets stranger. In that even planet the tunnel does not need to go through the center. Dig a straight one from London to Paris, or from New York to Tokyo, and let a train roll down it without an engine. The trip takes 42 minutes in every case. A longer tunnel is steeper, so the train goes faster by just enough to make up the difference.
+There is a stranger result still. On a planet of even density the tunnel does not need to go through the center. Dig a straight one from London to Paris, or from New York to Tokyo, and let a train roll down it without an engine. The trip takes 42 minutes in every case. A longer tunnel is steeper, so the train goes faster by just enough to make up the difference.
 
 ## Why nobody will ever do it
 With air in the tunnel, you would never fall faster than a skydiver, and you would end up drifting to a stop at the center. The Earth's spin would push you against the wall unless you dug from pole to pole. The rock would flow shut and the heat would finish the job. And unless you live in one of a few favored places, such as Spain, which has New Zealand on its far side, you would come out at the bottom of an ocean.
@@ -75,7 +75,7 @@ In 1858 William Gladstone, who later became prime minister of Britain, published
 - Gladstone, W. E. Studies on Homer and the Homeric Age. Oxford, 1858. | m
 
 @@ moon | If the Moon Vanished Tonight
-@index Moon; tides; seasons; Laskar, Jacques; eclipses; coral spawning; day, length of
+@index Moon; tides; seasons; Laskar, Jacques; eclipses; coral spawning =coral; day, length of
 If the Moon disappeared while you slept, you might not notice until the next evening. There would be no earthquake and no great wave. The night would simply be very dark, and then the coast would begin to look wrong.
 
 ## Life without a night light
@@ -91,7 +91,7 @@ So the tides would shrink to about a third of today's highest ones, and the fort
 ## A planet that might tip over
 The Earth leans at an angle of about 23 degrees, and that lean gives us seasons. The other planets tug at it constantly. The Moon's pull steadies it, so that the angle wanders by only a degree or so either way.
 
-In 1993 the French astronomer Jacques Laskar and his colleagues calculated what would happen without the Moon. The tilt could drift chaotically anywhere between zero and 85 degrees.[4] At 85 degrees the planet would be lying on its side, with one pole in sunlight for months while the other froze. A later study, in 2012, ran the simulation over longer times and found something milder. The tilt would wander more than it does today, though not nearly as fast or as far as had been feared.[5] Either way the change would take millions of years. Nobody's summer would be canceled.
+In 1993 the French astronomer Jacques Laskar and his colleagues calculated what would happen without the Moon. The tilt could drift chaotically anywhere between zero and 85 degrees.[4] At 85 degrees the planet would be lying on its side, with one pole in sunlight for months while the other froze. A later study, in 2012, ran the simulation over longer times and found something milder. The tilt would wander more than it does today, though not nearly as fast or as far as had been feared.[5] Either way the change would take millions of years. Nobody alive today would notice it.
 
 ## The brake
 Tides rub against the sea floor and against coastlines, and the friction slows the spinning Earth. The day grows longer by a couple of thousandths of a second each century. Over geological time that adds up. Layers of tidal sediment in Australia, laid down about 620 million years ago, suggest that a day then lasted about 22 hours.[6]
