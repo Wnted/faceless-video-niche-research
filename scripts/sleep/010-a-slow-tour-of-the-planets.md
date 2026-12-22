@@ -55,7 +55,7 @@ There are places on Mercury where the sunrise itself cannot make up its mind. Th
 
 Let us imagine being there on foot, in a suit that keeps us perfectly comfortable. We are standing on the line between day and night, where the shadows of the crater rims stretch out for miles. Behind us the ground is still bitterly cold. Ahead of us it is already too hot. But just here, along the line, there is a thin strip of evening, and in the strip it is neither.
 
-On the Earth, that line sweeps past faster than a jet plane at the equator, and nobody could keep up with it. On Mercury you could. The planet is small, and its day is so long that the edge of night creeps along at a little over two miles an hour. That is the pace of an unhurried walk. If you started out along the equator at sunset, and simply kept strolling west, the Sun would stay exactly where it was, resting on the horizon, for as long as you cared to go on.
+On the Earth, that line sweeps along the equator at about a thousand miles an hour, and nobody could keep up with it on foot. On Mercury you could. The planet is small, and its day is so long that the edge of night creeps along at a little over two miles an hour. That is the pace of an unhurried walk. If you started out along the equator at sunset, and simply kept strolling west, the Sun would stay exactly where it was, resting on the horizon, for as long as you cared to go on.
 
 It would be a fine place for a walk. The dust would puff up around your boots and fall straight back down. There would be no sound except your own breathing. On your left would be a low ridge with its top still lit, and on your right a crater filled to the brim with shadow, like a bowl of ink. The Sun would sit there, huge and white, half of it above the hills and half below. And you would go on walking, in an evening that did not end.
 
@@ -64,13 +64,13 @@ We are not on foot, though, and we have a long way to go. But there is no harm i
 ## The Basin, the Cliffs and the Ice
 visuals: Caloris basin Mercury MESSENGER, Mercury hollows MESSENGER image, Discovery Rupes Mercury scarp, Mercury polar craters radar ice, MESSENGER spacecraft illustration, BepiColombo Mercury flyby image, Rachmaninoff crater Mercury
 
-From higher up, one feature on Mercury stands out from all the craters. It is a ring of mountains around a wide, smooth plain, and it is called the Caloris basin. The word comes from the Latin for heat. A spacecraft named Mariner Ten found it in nineteen seventy-four, but only half of it was in sunlight that day, and half of it was hidden in the night.
+From higher up, one feature on Mercury stands out from all the craters. It is a ring of mountains around a wide, smooth plain, and it is called the Caloris basin. The word comes from the Latin for heat. A spacecraft named Mariner Ten found it in nineteen seventy-four, but only the eastern half was in daylight, and the rest of it was hidden in the night.
 
-It stayed that way for more than thirty years. Then another spacecraft, called MESSENGER, flew past in two thousand and eight and saw the whole ring. The basin turned out to be wider than anyone had guessed, about nine hundred and sixty miles from rim to rim. Something large struck the planet here a very long time ago. Afterward, lava rose and spread over the floor, and cooled, and lay still.
+It stayed hidden for more than thirty years. Then another spacecraft, called MESSENGER, flew past in two thousand and eight and saw the whole ring. The basin turned out to be wider than anyone had guessed, about nine hundred and sixty miles from rim to rim. Something large struck the planet here a very long time ago. Afterward, lava rose and spread over the floor, and cooled, and lay still.
 
 MESSENGER settled into orbit in two thousand and eleven and stayed for four years. It took its time and looked at everything. Among the strangest things it saw were small, bright, shallow pits, scattered in clusters on the floors and peaks of craters. Scientists call them hollows. Some are up to a mile across and about a hundred and twenty feet deep, with flat floors and soft edges, as though someone had pressed a thumb into clay. They appear to be unique to Mercury. It looks as if something in the rock there slowly escapes into space, and the ground sinks where it used to be. Nobody is certain what it is.
 
-There are cliffs, too. One of them runs for about four hundred kilometers, which is roughly two hundred and fifty miles, straight through an old crater and out the other side. It is called Discovery Rupes. The cliffs of Mercury are named for ships of exploration, and this one has the name of a ship that sailed with Captain Cook.
+There are cliffs, too. One of them runs for well over two hundred miles, straight through an old crater and out the other side. It is called Discovery Rupes. The cliffs of Mercury are named for ships of exploration, and this one has the name of a ship that belonged to Captain Cook.
 
 The cliffs are wrinkles. Mercury is cooling, and as it cools it shrinks, and the crust has had to crumple to fit. The skin of an apple left on a windowsill does the same. Since the planet formed, its radius has shortened by as much as seven kilometers, or a little over four miles. That has taken most of its lifetime. It is still a very round planet, and still very nearly the size it was.
 
@@ -86,7 +86,7 @@ So the planet nearest the Sun keeps ice in its cellar. It has probably been ther
 
 MESSENGER ran out of fuel at last, and on the thirtieth of April, twenty fifteen, it came down. It struck the far side of the planet, where no telescope on the Earth could see. Somewhere on that side there is one more small crater, about fifty feet wide, which was not there before.
 
-The planet has company again now. A mission called BepiColombo left the Earth in October of twenty eighteen, and spent eight years finding its way here, passing Mercury six times to slow itself down. In November of twenty twenty-six it finally went into orbit. In December it separated into two spacecraft, one from Europe and one from Japan. They have only just arrived. As we go by, they are getting ready to begin, and in the spring they will start to look.
+The planet has company again now. A mission called BepiColombo left the Earth in October of twenty eighteen, and spent eight years finding its way here, passing Mercury six times to slow itself down. In November of twenty twenty-six it finally went into orbit. In December it separated into two spacecraft, one from Europe and one from Japan. The plan was for them to start their science in April of twenty twenty-seven, once each had settled into its own path.
 
 We will leave them to it. The grey world turns its slow turn beneath us, one side in the glare and one side in the cold. Then it slides away toward the Sun, and we are out in the open again.
 
@@ -103,11 +103,11 @@ For a long time that light was one of the most useful things in the sky, and the
 
 Every so often, Venus passes directly between the Earth and the Sun. When it does, it shows up as a small black dot, sliding across the bright disk over several hours. This is called a transit. Transits of Venus come in pairs, eight years apart, and then there is a wait of more than a century before the next pair.
 
-In seventeen sixteen, the astronomer Edmond Halley explained what such a dot could be good for. If people in widely separated places all timed the crossing, they would each get a slightly different answer, because each would be looking from a slightly different angle. From those differences you could work out how far away the Sun is. At that time nobody really knew. Halley was sixty that year, and he understood that he would not live to see the next transit. He wrote the plan down for others.
+In seventeen sixteen, the astronomer Edmond Halley explained what such a dot could be good for. If people in widely separated places all timed the crossing, they would each get a slightly different answer, because each would be looking from a slightly different angle. From those differences you could work out how far away the Sun is. At that time nobody really knew. Halley understood that he would not live to see the next transit, so he wrote the plan down for younger people and urged them to be ready.
 
-They followed it. In August of seventeen sixty-eight, a ship called the Endeavour left England with Captain James Cook in command. The ship sailed to Tahiti, on the other side of the world. The crew built a small fort by the beach at a place that is still called Point Venus. On the third of June, seventeen sixty-nine, they looked through their telescopes, with the Sun high and the day very clear, and watched a black dot cross from one side to the other.
+They followed it. In August of seventeen sixty-eight, a ship called the Endeavour left England with Captain James Cook in command. The ship sailed to Tahiti, on the other side of the world. The crew set up their instruments by the shore, at a place that is still called Point Venus. On the third of June, seventeen sixty-nine, they put their eyes to the telescopes, and watched a black dot cross from one side of the Sun to the other.
 
-It did not go perfectly. The edge of Venus seemed to blur and stick to the edge of the Sun, and people standing side by side wrote down different times. But the measurements from Tahiti were put together with others from around the world, and out of them came a good value for the distance to the Sun. It was about a hundred and fifty-three million kilometers. The modern figure is a little under a hundred and fifty. Considering that it was done with pendulum clocks, on beaches and hillsides, by people squinting at a dot, that is very close.
+It did not go perfectly. The edge of Venus seemed to blur and stick to the edge of the Sun, and different observers wrote down different times. But the measurements from Tahiti were put together with others from around the world, and out of them came a good value for the distance to the Sun. It was about a hundred and fifty-three million kilometers. The modern figure is a little under a hundred and fifty. Considering that it was done by people on beaches and hillsides, squinting at a dot, that is very close.
 
 So the scale of everything we are travelling through tonight was first taken in good part from Venus. Whenever I tell you how many millions of miles we have come, there is a little of that June day in the number.
 
@@ -128,13 +128,13 @@ In June of nineteen eighty-five, two balloons floated here. They were dropped of
 
 It was a sensible height to choose. At that level the temperature and the pressure are close to what we have at home. If you could bring your own air with you, and stay dry, you could stand on a balcony there in ordinary clothes and look down into the haze. Staying dry would matter, though. The droplets in these clouds are sulfuric acid.
 
-Below the cloud the air clears, and grows heavier, and grows hot. We keep sinking. The light turns from white to yellow and from yellow to a dim orange, like the light in a room with the curtains drawn on a summer afternoon. Nothing down here is in a hurry any more. The wind drops away.
+Below the cloud the air grows heavier, and grows hot. We keep sinking. The light turns from white to yellow and from yellow to a dim orange, like the light in a room with the curtains drawn on a summer afternoon. Nothing down here is in a hurry any more. The wind drops away to something slower than a walk.
 
-And then there is the ground. It is flat brown rock, broken into slabs, with a little dark soil between them. The temperature is about eight hundred and seventy degrees Fahrenheit, which is hot enough to melt lead. The air is almost all carbon dioxide, and it lets the sunlight in and keeps the heat from getting out. This makes Venus the hottest planet of all, hotter than Mercury, even though it is nearly twice as far from the lamp. The air presses down about ninety times as hard as the air does at home. To feel the same weight on the Earth, you would have to go more than half a mile down into the sea.
+And then there is the ground, dim and flat and stony. The temperature is about eight hundred and seventy degrees Fahrenheit, which is hot enough to melt lead. The air is almost all carbon dioxide, and it lets the sunlight in and keeps the heat from getting out. This makes Venus the hottest planet of all, hotter than Mercury, even though it is nearly twice as far from the lamp. The air presses down about ninety times as hard as the air does at home. To feel the same weight on the Earth, you would have to go more than half a mile down into the sea.
 
 Machines have stood here, all the same. The Soviet Union sent them, one after another. The first was Venera Seven, which came down in December of nineteen seventy, and it was the first spacecraft ever to land softly on another planet and speak from the surface. Its voice was very weak. It lasted for about twenty-three minutes, and it told us the temperature.
 
-In nineteen seventy-five, Venera Nine sent back a photograph. It was a black and white picture of flat stones, with sharp edges, and the rim of the lander itself showing at the bottom. In nineteen eighty-two, Venera Thirteen sent the first ones in color. You can look at them tonight if you like, though I would leave it until morning. They show an orange plain, a line of flat rocks, and a piece of horizon tilted in one corner. A lens cap lies on the ground where it fell.
+In nineteen seventy-five, Venera Nine sent back a photograph. It was a black and white picture of flat stones, with sharp edges, and the rim of the lander itself showing at the bottom. In nineteen eighty-two, Venera Thirteen sent the first ones in color. You can look at them tonight if you like, though I would leave it until morning. They show flat, broken plates of rock, with dark soil between them, under an orange sky. A curved lens cover lies on the ground where it fell.
 
 None of those landers lasted for long. One by one the heat got into them and they went quiet. They are still there, on the plains, in the orange light.
 
@@ -159,7 +159,7 @@ And there are great ovals, marked with rings of cracks and ridges, that look fro
 
 In the north is a high plateau called Ishtar Terra, and on it stand the Maxwell Montes, the highest mountains on the planet. They rise about eleven kilometers above the average level of the ground, which is nearly seven miles.
 
-Almost every name on this map is the name of a woman, real or imagined. The coronae are called after goddesses of the harvest. The strange, tiled, folded ground that looks like parquet is named for goddesses of fortune and fate. The Maxwell mountains are an exception. They were found by radar from the Earth and named for a man who worked out how light and radio waves behave, before the rule had been made.
+Almost every name on this map is the name of a woman, real or imagined. The coronae are called after goddesses of the harvest. The strange, tiled, folded ground that looks like parquet is named for goddesses of fortune and fate. The Maxwell mountains are an exception. They have a man's name, and the man was James Clerk Maxwell, who worked out how light and radio waves behave. It is fair enough, as radio waves drew the map.
 
 For years there was an open question about all these volcanoes. Were they old and finished, or were some of them still at work? The pictures looked fresh, but a picture cannot tell you its age.
 
@@ -213,11 +213,11 @@ Scientists think the Moon was made in a collision. Several billion years ago, wh
 
 It used to be closer, and the days used to be shorter. Around one point four billion years ago, a day on the Earth lasted a little over eighteen hours. The Moon has been drifting outward ever since, and as it goes, it slows the turning of the Earth. It is still leaving, by about an inch and a half each year.
 
-We know that figure very well because of something small that was left behind. The crews of three Apollo landings set down panels of glass prisms, each about the size of a suitcase, facing home. People on the Earth can fire a pulse of laser light at them and time how long it takes to come back. They have been doing this for more than fifty years. The panels need no power and have no moving parts. They simply sit in the dust and send back whatever light they are given.
+We know that figure very well because of something small that was left behind. The crews of three Apollo landings set down panels of glass prisms, a hundred or more on each, all facing home. People on the Earth can fire a pulse of laser light at them and time how long it takes to come back. They were still doing it half a century afterward. The panels need no power and have no moving parts. They simply sit in the dust and send back whatever light they are given.
 
 The footprints are there too. The first were made on the twentieth of July, nineteen sixty-nine, when two men walked about for a little over two hours. The last were made in December of nineteen seventy-two. There is no wind on the Moon and no rain, and so the marks of the boots are still as sharp as when they were pressed. They will wear away in time, under the slow sprinkle of tiny meteoroids, but it will be a very long time.
 
-Those crews brought eight hundred and forty-two pounds of rock and soil home with them. Some of it was put away unopened, for scientists who had not yet been born, with instruments nobody had yet invented. That was a thoughtful thing to do.
+Those crews brought eight hundred and forty-two pounds of rock and soil home with them. Some of it was put away still sealed, and one of those tubes was not opened until March of twenty twenty-two, so that people with better instruments could have their turn. That was a thoughtful thing to do.
 
 After that, for more than half a century, nobody came. Then in April of twenty twenty-six, four people flew around the Moon and back, on a flight called Artemis Two. Their names are Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen. At the farthest point they were two hundred and fifty-two thousand, seven hundred and fifty-six miles from the Earth, a greater distance than anyone had travelled before. For about forty minutes, while the Moon stood between them and home, they could not hear us and we could not hear them.
 
@@ -236,7 +236,7 @@ Mars is smaller than most people expect. Its radius is two thousand one hundred 
 
 The color is rust. There is iron in the dust, and long ago the iron joined with oxygen. For many years it was thought to be a dry kind of rust. But in twenty twenty-five a group of scientists showed that a different mineral fits the color better, one that forms where there is cool water. If they are right, then the redness of Mars is a sort of water stain, left over from an early time when the planet was damp.
 
-A day on Mars would suit you. It lasts twenty-four hours and about forty minutes. People who work with the rovers sometimes live on Mars time, getting up forty minutes later every morning, until they are having breakfast in the middle of the night. The planet leans on its axis by twenty-five degrees, almost the same as ours, and so it has spring and summer, autumn and winter. But the year is six hundred and eighty-seven days long, so each season lasts about twice as long as you would expect.
+A day on Mars would suit you. It lasts twenty-four hours and about forty minutes. People who work with a new rover sometimes live on Mars time, coming in forty minutes later every morning, until they are having lunch in the middle of the night. The planet leans on its axis by twenty-five degrees, almost the same as ours, and so it has spring and summer, autumn and winter. But the year is six hundred and eighty-seven days long, so each season lasts about twice as long as you would expect.
 
 The air is very thin, less than a hundredth of the pressure we are used to, and it is nearly all carbon dioxide. Thin air cannot hold much warmth. On a good day near the equator the ground can reach seventy degrees Fahrenheit. On a bad night at the poles it can go down to two hundred and twenty-five below zero. And because the warmth stays close to the ground, standing there at noon would be peculiar. It would feel like spring at your feet, and at your head it would be freezing.
 
@@ -255,19 +255,19 @@ From underneath, Phobos would look like a lumpy grey potato, crossing the sky fr
 ## The Mountain and the Canyon
 visuals: Olympus Mons Viking orbiter, Olympus Mons caldera Mars Express, Valles Marineris Viking mosaic, Mariner 9 Mars dust storm, Mars north polar cap MRO, Mars spiders south pole HiRISE, Tharsis volcanoes Mars
 
-In November of nineteen seventy-one a spacecraft called Mariner Nine arrived at Mars and found nothing to look at. A dust storm had covered the whole planet. It was one of the largest ever seen there. Three or four dark spots poked up out of the haze, and that was all. So the people in charge did the sensible thing, and waited.
+In November of nineteen seventy-one a spacecraft called Mariner Nine arrived at Mars and found nothing to look at. A dust storm had covered the whole planet. It was one of the largest ever seen there. A few dark spots poked up out of the haze, and that was all. So the people in charge did the sensible thing, and waited.
 
 It took weeks. In early January the dust began to settle, and the ground came slowly into view from the top downward, the way hills appear out of a morning mist. The dark spots turned out to be the summits of volcanoes. They had been showing above the storm because they were so high.
 
-The biggest of them is Olympus Mons. It rises about sixteen miles above the plain around it, close to three times the height of Mount Everest above the sea. Its base is three hundred and seventy-four miles wide, about the size of Arizona. And yet if you were standing on it, you might not know that you were on a mountain. The slope is so gradual, and the thing itself is so broad, that the summit would be hidden over the curve of the ground. You would simply notice, after some days of walking, that you had been going slightly uphill.
+The biggest of them is Olympus Mons. It rises about sixteen miles above the plain around it, close to three times the height of Mount Everest above the sea. Its base is three hundred and seventy-four miles wide, about the size of Arizona. And yet if you were standing on it, you might not know that you were on a mountain. The slope is only a few degrees, no steeper than a wheelchair ramp. You would simply notice, after some days of walking, that you had been going slightly uphill.
 
 Let us do a little of that walk. The ground is old lava, in long smooth tongues, with drifts of pink dust lying in the hollows. We are high enough now that most of the air is below us. The sky has gone from tan to a dark plum color overhead. There is nothing to carry. At the top we come to the edge of a broad crater, or rather several of them, one sunk into the next, and we sit down for a while and let our legs hang over.
 
 To the east of here is the canyon. It has the name of the spacecraft that found it, and it is called Valles Marineris, the valleys of the Mariner. It is about twenty-five hundred miles long. If it were laid across the United States, it would reach nearly from one coast to the other. In places it is more than four miles deep.
 
-It was not cut by a river, at least not at the start. The crust seems to have cracked and pulled apart, and then the walls fell in, a little at a time, and made it wider. If you were to stand on one rim at the broadest part, you would not be able to see the other. On some mornings there is fog in the bottom of it, thin and white, which burns off when the Sun gets high.
+It was not cut by a river, at least not at the start. The crust seems to have cracked and pulled apart, and then the walls fell in, a little at a time, and made it wider. Small landslides probably still happen there now and then. If one did, there would be hardly anyone to notice, only a brown cloud of dust unrolling slowly across the floor in the thin air.
 
-Farther on, at the top of the world, is the northern ice cap. It is a dome of frozen water and dust about six hundred and twenty miles across and more than a mile thick. It lies in layers, light and dark, thousands of them, stacked like the pages of a closed book. Each layer is a record of what the climate was like when it was laid down. There was more dust in some ages and more ice in others, as the planet slowly nodded back and forth on its axis. The pages go back about four million years, and only a few of them have been read.
+Farther on, at the top of the world, is the northern ice cap. It is a dome of frozen water and dust about six hundred and twenty miles across and more than a mile thick. It lies in layers, light and dark, a great many of them, stacked like the pages of a closed book. Each layer is a record of what the climate was like when it was laid down. There was more dust in some ages and more ice in others, as the planet slowly nodded back and forth on its axis. The pages go back about four million years, and only a few of them have been read.
 
 In winter, both poles get a second covering. It becomes so cold that part of the air itself freezes and comes down as dry ice. Then spring arrives and the ice begins to turn straight back into gas. At the south pole this happens in a peculiar way. The sunlight goes through the clear ice and warms the dark ground beneath, and gas builds up underneath with nowhere to go. In the end the ice cracks, and a jet of gas and dust shoots up into the sunlight, and falls downwind in a dark fan.
 
@@ -278,7 +278,7 @@ We go down the far side of the mountain in the last of the light, to a place whe
 ## Old Water, Blue Evening
 visuals: Curiosity rover selfie Gale crater, Mount Sharp Mars Curiosity, Mars blue sunset Curiosity 2015, Opportunity rover shadow Endurance crater, Jezero crater delta MRO, Ingenuity helicopter Mars, Perseverance rover tracks
 
-On the floor of a crater called Gale there is a set of wheel tracks. They belong to Curiosity, a rover about the size of a small car, which landed in August of twenty twelve. The crater is ninety-six miles wide, and it has a mountain standing in the middle of it, more than three miles high. The rover has been climbing the lower slopes of that mountain for years.
+On the floor of a crater called Gale there is a set of wheel tracks. They belong to Curiosity, a rover that weighs about a ton, which landed in August of twenty twelve. The crater is ninety-six miles wide, and it has a mountain standing in the middle of it, more than three miles high. The rover has been climbing the lower slopes of that mountain for years.
 
 It climbs because the mountain is made of layers, and the oldest are at the bottom. Low down, there is mudstone in thin, even sheets, the sort of thing that settles out of still water. There are slanting beds of sandstone, where small rivers came down from the rim and dropped their sand on reaching a lake. The lakes filled and dried and filled again, over millions of years. The mountain is the mud they left, piled up, and later carved by the wind.
 
@@ -294,7 +294,7 @@ For years afterward no wheeled machine had gone farther on any world but ours. T
 
 It is getting late now, in Gale crater. The light has gone long and thin. Curiosity stops for the night, and turns its camera toward the west, as it did on the fifteenth of April, twenty fifteen, when it watched the Sun go down and took pictures the whole time.
 
-The colors are the wrong way round. In the daytime the sky of Mars is the color of butterscotch, from the dust that hangs in it. But the dust is very fine, just the right size to let blue light come straight on through while the other colors are scattered aside. So at sunset the glow around the Sun is blue. It is a small, white Sun, two thirds as wide as the one we know, and it sinks through a pool of cool blue light toward the black line of the crater rim.
+The colors are the wrong way round. In the daytime the sky of Mars is a dusty orange, from the fine powder that hangs in it. But the dust is very fine, just the right size to let blue light come straight on through while the other colors are scattered aside. So at sunset the glow around the Sun is blue. It is a small, white Sun, two thirds as wide as the one we know, and it sinks through a pool of cool blue light toward the black line of the crater rim.
 
 It took nearly seven minutes for the rover to make its set of pictures. The Sun touches the ridge, and is half gone, and then is a bead, and then it is not there. The blue stays for a while. The dust is so high up that it goes on catching the light long after the ground is dark. The cold comes down quickly, and somewhere a bit of metal ticks as it shrinks.
 
@@ -303,13 +303,13 @@ A star comes out above the ridge, and it is a bluish one, with a fainter light c
 ## The Belt of Rubble
 visuals: Ceres Occator crater Dawn, Ahuna Mons Ceres Dawn, Vesta Dawn full view, Vesta south pole Rheasilvia, Bennu asteroid OSIRIS-REx mosaic, Asteroid Ida and Dactyl Galileo, Psyche spacecraft illustration
 
-After Mars there is a long stretch with no planet in it. Instead there is the asteroid belt, and it is not what the films have led us to expect. Nobody has to dodge. There are more than a million asteroids there wider than half a mile, and millions of smaller ones, but the belt is so enormous that they hardly ever come near each other. On average the gap between one and the next is about three times the distance from the Earth to the Moon.
+After Mars there is a long stretch with no planet in it. Instead there is the asteroid belt, and it is not what the films have led us to expect. Nobody has to dodge. There are more than a million asteroids there at least a kilometer wide, which is a little over half a mile, and millions of smaller ones, but the belt is so enormous that they hardly ever come near each other. On average the gap between one and the next is about three times the distance from the Earth to the Moon.
 
 When Pioneer Ten set out to cross it, in July of nineteen seventy-two, people were not sure of that. It was the first spacecraft to go through. It took seven months, and it came out on the other side in February without any damage worth mentioning. Every mission to the outer planets since then has gone the same way, and we can too. You might look out of the window for days and see nothing but stars.
 
 All of it together, every boulder and every pebble, adds up to less than our Moon. It is not the wreck of a lost planet. It is material that never got as far as becoming one. Jupiter, which we will come to next, was close enough and heavy enough to keep everything stirred up, and so the pieces stayed pieces.
 
-The largest piece is Ceres. It was found on the first of January, eighteen oh one, by a priest and astronomer named Giuseppe Piazzi, who was working on a star catalogue in Sicily and noticed that one of his stars had moved. At first it was called a comet. Then it was called a planet. Then, when more of the same kind turned up, it was called an asteroid, and since two thousand and six it has been called a dwarf planet. Through all of that, Ceres has gone on exactly as before.
+The largest piece is Ceres. It was found on the first of January, eighteen oh one, by a priest and astronomer named Giuseppe Piazzi, who was working on a catalogue of the stars in Sicily and noticed a faint light that did not belong. At first it was called a comet. Then it was called a planet. Then, when more of the same kind turned up, it was called an asteroid, and since two thousand and six it has been called a dwarf planet. Through all of that, Ceres has gone on exactly as before.
 
 It is about five hundred and ninety miles across, round and dark, and it turns once every nine hours. A spacecraft named Dawn went into orbit there in twenty fifteen. As it came closer, people saw two bright points shining out of a crater, like headlamps in a tunnel. They had no idea what they were looking at.
 
@@ -317,9 +317,9 @@ It turned out to be salt. Deep under the crater there is a reservoir of very sal
 
 Before Ceres, the same spacecraft had spent a year at Vesta, which is the brightest asteroid in our sky. Something hit Vesta near its south pole once, and left a hollow three hundred and ten miles wide, almost as wide as Vesta itself. In the center of the hollow stands a peak more than twelve miles tall. It is among the highest mountains anyone has found, and it is on a world that you could drive around in a day.
 
-A great many chips were thrown off by that blow. Some of them drifted inward over the ages, and a few fell to the Earth, and people picked them up out of fields. They are in museum drawers now. You can hold in one hand a small, dark stone that used to be part of the south pole of Vesta.
+A great many chips were thrown off by that blow. Some of them drifted inward over the ages, and fell to the Earth, and people picked them up. About six in every hundred of the meteorites we have come from there. You can hold in one hand a small, dark stone that used to be part of the south pole of Vesta.
 
-We have also gone out and fetched a piece ourselves. In twenty twenty a spacecraft called OSIRIS-REx reached out an arm to a little asteroid named Bennu, which is not in the main belt at all but comes nearer to home. Three years later it dropped off a capsule with about a hundred and twenty-one grams of black grit inside, about as much as a cupful of coffee beans. In the grit were salts of the sort left behind when a pool of water dries up, and fourteen of the amino acids that living things use, and even some sugars. It is not life. But it is a well stocked pantry, and there is no reason to think that Bennu is unusual.
+We have also gone out and fetched a piece ourselves. In twenty twenty a spacecraft called OSIRIS-REx reached out an arm to a little asteroid named Bennu, which is not in the main belt at all but comes nearer to home. Three years later it dropped off a capsule with about a hundred and twenty-one grams of black grit inside, about as much as a cupful of coffee beans. In the grit were salts of the sort left behind when a pool of water dries up, and fourteen of the amino acids that living things use, and even some sugars. It is not life. But it is a well stocked pantry.
 
 Somewhere out here another spacecraft is on its way to a place we have never seen up close. It is called Psyche, and so is the asteroid that it is going to. The asteroid seems to be rich in metal, and it may be part of the heart of a world that was broken before it was finished. The spacecraft swung past Mars in May of twenty twenty-six to pick up speed. It should arrive in the summer of twenty twenty-nine.
 
@@ -328,11 +328,11 @@ It has a long, blue, silent glide ahead of it. So have we. The little stony plan
 ## The Striped Giant
 visuals: Jupiter Juno south pole view, Jupiter Hubble 2019 portrait, Great Red Spot JunoCam, Jupiter cloud bands Cassini, Jupiter Voyager 1 approach, Jupiter ammonia clouds Juno, Great Red Spot Voyager 1979
 
-It takes sunlight forty-three minutes to get to Jupiter. That is about as long as we have been under way, if you go by the clock in the hall, so perhaps we have kept pace with it after all. The car would be nine hundred and twenty years on the road. We are four hundred and eighty-four million miles from the Sun, a little over five times as far out as the Earth.
+It takes sunlight forty-three minutes to get to Jupiter. You could eat a proper supper in that time, and wash up afterward, and still be ready at the window when it came. The car would be nine hundred and twenty years on the road. We are four hundred and eighty-four million miles from the Sun, a little over five times as far out as the Earth.
 
 You notice the size slowly. At first Jupiter is a disk the width of a coin, then of a plate, then of a door. And then it goes on growing when you feel it ought to have stopped. Eleven Earths would fit across it, side by side. It has more than twice as much material in it as all of the other planets put together. If you were a visitor from far away, making a quick list of what was here, you might write down one star and one planet and leave it at that.
 
-And it is turning so quickly that you can see it move. A day on Jupiter lasts a little under ten hours. A cloud that is just coming into the light on the left will be across the middle and gone again before a night's sleep is over. The spin is so fast that the planet bulges at the waist.
+And it is turning so quickly that you can see it move. A day on Jupiter lasts a little under ten hours. A cloud that is just coming into the light on the left will be across the middle and gone again before a night's sleep is over. The striped clouds are pulled out long and thin by the speed of it.
 
 A year is another matter. Jupiter needs almost twelve of ours to go around the Sun. If you lived on one of its moons, and counted by sunrises seen from the cloud tops, there would be more than ten thousand days in every year. There would be no summer to look forward to, as Jupiter stands nearly straight up, leaning only about three degrees.
 
@@ -340,7 +340,7 @@ What we are looking at is all weather. There is no ground here, no coast, nothin
 
 The top clouds are probably ammonia ice. They are white and high and very cold. Beneath them is a second layer, and beneath that there may be a third, made of water, like the clouds over a summer field. All of the cloud that we can see and guess at takes up about forty-four miles. On a world this size, that is the varnish on a globe.
 
-Now the Great Red Spot comes around the edge, as it does every day. It is a storm, a great oval, turning counterclockwise, with winds around its rim that reach about four hundred miles an hour. It is more than ten thousand miles across, and you could lower the whole Earth into it and still have some room at the sides. It is not really very red. It is closer to salmon, or the inside of a shell.
+Now the Great Red Spot comes around the edge, as it does every day. It is a storm, a great oval, turning counterclockwise, with winds that reach about four hundred miles an hour. It is more than ten thousand miles across, and you could lower the whole Earth into it and still have some room at the sides. It is not really very red. It is closer to salmon, or the inside of a shell.
 
 People have been keeping an eye on it since about eighteen thirty. In the late eighteen hundreds it was much longer than it is today, about twenty-five thousand miles from end to end. When the Voyagers went past in nineteen seventy-nine it was down to fourteen and a half thousand. It is still shrinking, and slowly becoming rounder. Nobody can say whether it will steady itself or one day fade away.
 
@@ -349,3 +349,248 @@ There was another spot before it, in the sixteen hundreds, seen by an astronomer
 From where we are, a few thousand miles above it, the motion is almost too slow to see. You have to look away and then look back. A white thread that was on the near side has been drawn a little way around. Small bright clouds come drifting along from the east, reach the edge of the oval, and are gently turned aside, as a stream turns leaves around a stone.
 
 We could stay here for a long time. I think some people would never leave. But we have not yet seen the poles, or what is underneath.
+
+## Underneath the Stripes
+visuals: Jupiter north pole cyclones Juno infrared, Jupiter south pole JunoCam, Juno spacecraft illustration, Galileo probe Jupiter descent illustration, Jupiter lightning Juno illustration, Jupiter aurora Hubble
+
+From the Earth we always look at Jupiter from the side. For a long time the top and the bottom of it were largely a matter of guesswork. Then, on the fourth of July of that year, a spacecraft called Juno went into an orbit that carried it over both poles, and it sent back something that surprised everyone.
+
+The stripes give out. In their place are cyclones, packed together and nearly touching, blue and grey and brown. At the north pole there is one in the center, with eight others standing around it in a ring. At the south, when Juno first came by, there were five around one. Each of them is as wide as a continent or wider. They turn in place, side by side, year after year, and do not merge. It looks like the top of a stove with all the pots just coming to a simmer.
+
+Juno also measured how deep the weather goes. It did this by feeling for tiny changes in the pull of the planet as it flew over. The jet streams that make the stripes turn out to reach down about nineteen hundred miles. The Red Spot has roots as well, though they are shallower, perhaps two hundred miles. At home, all of our weather happens in a layer you could walk through in a morning if it were laid flat.
+
+There are thunderstorms inside the clouds. Strong updrafts carry water high into the cold, where it meets ammonia, and the ammonia keeps it from freezing hard. Scientists think the result is a kind of soft hailstone, half ice and half slush, with a crust around it. They call them mushballs. They grow until the wind cannot hold them any longer, and then they fall, a very long way, melting as they go.
+
+One machine has fallen in after them. On the seventh of December, nineteen ninety-five, a small probe from the Galileo mission came in at a hundred and six thousand miles an hour. When it had slowed down it opened a parachute, and then it just hung there in the swaying air and went down, with its instruments running. It felt winds of more than a thousand miles an hour. It found the air drier than anyone expected, as it had happened to drop into one of the clear gaps between the clouds. It talked for fifty-eight minutes. By then it was about a hundred miles down, and the pressure was more than twenty times what we have at home, and it was growing very warm.
+
+It never came to a floor. There was not one to come to. We can go on a little further, though, since nothing out here can harm us.
+
+The light fades from tan to brown and from brown to black. The hydrogen around us is squeezed closer and closer, until at some point, without any surface to mark the change, it is no longer a gas. It is a liquid. This is the largest ocean in the solar system, and there is not a drop of water in it. There are no waves either, because there is no top for them to be on.
+
+Much deeper, perhaps halfway to the center, the pressure becomes so great that the hydrogen begins to behave like a metal. It is still liquid, but electricity runs through it. The whole mass of it is turning, very fast, and the currents inside it are thought to make the magnetic field, which is many times as strong as the one at home.
+
+And at the center there may be a core. It was once pictured as a hard ball of rock and ice. The measurements from Juno suggest something softer, a wide, blurred region where the heavy material has partly dissolved into the hydrogen around it. There is no clean edge to it. Jupiter, in the end, is a world that goes from thin to thick to thicker, and never once offers you a place to put your foot down.
+
+We come up again gently, through the black, and the brown, and the long hanging halls of cloud, until there are stars.
+
+## Four Sparks in a Row
+visuals: Galilean moons Galileo spacecraft montage, Io Jupiter Voyager, Europa surface Galileo, Ganymede Juno image, Callisto Voyager, Jupiter rings Galileo image, Europa Clipper illustration
+
+Jupiter does not travel alone. By the summer of twenty twenty-six it had a hundred and fifteen moons that had been officially recognised, and there will certainly be others. Most are small and dark, a few miles across, and go around a long way out. But there are four that could pass for planets.
+
+They were first seen in sixteen ten. Galileo had made himself a telescope, and pointed it at Jupiter, and saw little stars lined up beside it. On other nights the little stars had changed their places. They were going around Jupiter. At that time most people believed that everything in the sky went around the Earth, and here, plainly, were four things that did not. It must have been a strange walk home.
+
+You can see them for yourself, by the way, with an ordinary pair of binoculars held steady against a wall. They still line up, and they still trade places from night to night.
+
+The nearest one is Io, yellow and white and spotted with red. It has more volcanoes at work than any other place we know. The next is Europa, which is smooth and pale, with fine brown lines running all over it like the cracks in an old plate. Under the ice there is probably an ocean. A spacecraft called Europa Clipper is on the way to find out more about it. It came past the Earth for a last push on the third of December, twenty twenty-six, and it is due to arrive in the spring of twenty thirty.
+
+Then there is Ganymede, which is larger than Mercury. If it went around the Sun by itself, nobody would hesitate to call it a planet. And last, on the outside, there is Callisto, dark and old and covered with craters from pole to pole. Each of these would be worth an evening to itself. Tonight we will only nod to them as we go by.
+
+There are rings here too. Hardly anyone knows that. They were discovered in nineteen seventy-nine, when Voyager One took a long picture of what ought to have been empty space. They are thin and dark and made of fine dust. To see them properly you have to go behind the planet and look back toward the Sun, so that the dust lights up, as it does in a sunbeam when someone has just shaken a rug.
+
+And there is something else around us that cannot be seen at all. The magnetic field of Jupiter reaches out into space and holds off the wind that blows from the Sun. On the sunward side it goes out for something like a million miles or two. On the far side it is drawn into a tail more than six hundred million miles long, and the end of it reaches as far as the path of Saturn. If our eyes could pick it up, it would sprawl right across a good piece of the night sky.
+
+Where the field comes down at the poles there are auroras. They are like the northern lights at home, only on a far grander scale. We can watch them for a while from here, on the dark side of the planet, violet curtains moving over the tops of the cyclones. Far below, a flicker of lightning shows for an instant through the clouds, and then another, a long way from the first.
+
+After this the distances become serious. From the Sun to Jupiter we passed four planets and a belt of a million rocks. From here to the next one is nearly as far again, and there is nothing at all along the way.
+
+So this would be a good time to do nothing. Let the chair tip back a little. The engine makes one low even note. The big striped lamp goes down behind us, as big as a house, and then a plate, and then a coin, and the four sparks draw in close around it, and it is one more star.
+
+## The Planet with Handles
+visuals: Saturn Cassini full view, Saturn rings Hubble 2025, Galileo Saturn drawing 1610, Huygens Systema Saturnium drawing, Saturn ring plane crossing Hubble, Saturn telescope view amateur
+
+In the same year that he found the moons of Jupiter, Galileo looked at Saturn, and it puzzled him. It did not seem to be round. There was a lump on each side of it, like two ears, or a pair of handles on a cup. His telescope was not good enough to show him more. He decided that Saturn must be three bodies in a row, almost touching.
+
+Two years after that he looked again, and the lumps had gone. Saturn was a plain ball. Then, later on, they came back. He never did find out what they were, and it bothered him.
+
+It was nearly half a century before the answer came. In the sixteen fifties a Dutch astronomer named Christiaan Huygens, who had a better telescope, understood what he was looking at. Saturn has a ring around it. The ring is wide and very flat, and it is tilted. Sometimes it is tipped toward us and we see it as a broad oval. And about every fifteen years it turns edge on to the Earth, and it is so thin that it disappears.
+
+It last did that on the twenty-third of March, twenty twenty-five. Since then the rings have been slowly opening again, a little wider each year. If you look at Saturn through a small telescope over the next few years, you can watch it happen.
+
+The sunlight has been on its way for eighty minutes. The car would have been driving for almost seventeen centuries. We are eight hundred and eighty-six million miles out, and the light is only about a hundredth as strong as it is at home. But eyes are good at adjusting. It would seem to you like a well lit room.
+
+And here it comes. I have been trying to think how to describe this, and I do not believe that anyone has ever done it properly. It is a pale gold ball, banded very softly, a little flattened, and around it is a thing like a gramophone record, and the whole is hanging there with nothing holding it up. It is perfectly still. It looks as if somebody had made it, and had taken a good deal of care.
+
+The rings throw their shadow on the planet, in fine curved lines. And the planet throws its shadow on the rings, so that there is a piece missing at the back, cut off as neatly as if it had been done with scissors.
+
+There are seven main rings, and they are lettered in the order in which they were discovered, which means that the letters are all out of order. Going outward, they run D, C, B, A, F, G, and E. Between the B ring and the A ring there is a dark gap that you can see from the Earth. It is about twenty-nine hundred miles wide, and it is called the Cassini Division, after the man who noticed it, the same one who saw the old spot on Jupiter.
+
+From a distance the rings look solid. For a long time some people thought that they were. As we draw closer, the broad bands break up into narrower ones, and those break up into hundreds of fine lines, light and dark, like the grain in a plank of wood. Closer still, the lines begin to shimmer. We ease the engine back until we are hardly moving, and we go in.
+
+## Among the Ice
+visuals: Saturn rings Cassini close up, Daphnis Keeler gap Cassini waves, Saturn B ring edge Cassini, Saturn rings equinox 2009 shadows, Saturn ring particles illustration NASA, Enceladus plume Cassini
+
+It is ice. All of it is ice, or very nearly all, clean and white, with a trace of dust. There are pieces as fine as sand, and pieces like snowballs, and pieces the size of a house, and here and there one as big as a hill. Each has its own path around Saturn. Each is a tiny moon.
+
+They are all going the same way at almost the same speed, so from inside it hardly feels like motion. A boulder of ice turns slowly beside us. A smaller one drifts up and touches it, very softly, and stays there a while, and drifts off again. There is no sound. Sunlight comes through the gaps, and every surface gives a little of it back.
+
+The rings reach a very long way from side to side, but from top to bottom there is next to nothing of them. In most places the main rings are only about thirty feet thick. You could float up through them, from the dark face to the bright one, in about the time that it takes to climb the stairs. If you wanted to make a model of them from a sheet of ordinary paper, and get the proportions right, the sheet would have to be well over a mile across.
+
+In one place a narrow lane has been swept clear, and there is a small moon running along the middle of it. It is called Daphnis, and it is five miles across. As it passes, its slight gravity pulls at the edges of the lane, and the ice there is drawn up into waves. They rise and fall in a long row behind it, like the wake of a rowing boat on a pond. Some of these waves stand up almost a mile above the flat of the ring. In two thousand and nine the Sun was shining along the rings from the side, and Cassini, the spacecraft that lived here then, saw their shadows, long and jagged, lying across the ice.
+
+Nobody is sure how old the rings are. It was once thought that they must have been here from the start. But ice left out for billions of years ought to have gathered more dust and turned dark, and these are still bright. They may be only a few hundred million years old. If that is so, then for most of the life of the solar system Saturn was a plain gold ball, just as Galileo saw it in his bad year.
+
+And they are leaving. Tiny grains of ice, charged by the sunlight, are caught by the magnetic field and slide down along it into the planet, where they fall as a kind of rain. The amount has been measured. It would fill an Olympic swimming pool about every half an hour. At that rate the rings may be gone in less than three hundred million years, and perhaps a good deal sooner.
+
+It is a long time by any measure we use. But it does mean that we are lucky. There were ages when nobody on any world could have seen this, and there will be again. It happens to be here tonight, and so are we.
+
+One of the rings is different from the rest. The E ring, far out, is wide and faint and more like a mist. It comes from a small white moon named Enceladus, which has an ocean under its ice. Near its south pole there are long cracks, and out of the cracks come jets of vapor and ice grains, all the time, rising for hundreds of miles. Most of it falls back on the moon as snow. The rest drifts away and becomes the ring.
+
+We stay in the ice for a time, with the engine off, going around with everything else. One turn here takes less than half a day. The big gold curve of Saturn fills the sky on the inner side. On the other there is only the white field, going away and away until it is a line, and above the line, the stars.
+
+## The Gold World and Its Visitor
+visuals: Saturn hexagon Cassini north pole, Saturn great storm 2011 Cassini, Cassini spacecraft Saturn illustration, Day the Earth Smiled Cassini, Titan Huygens landing site image, Cassini Grand Finale illustration
+
+The planet itself is easy to overlook with all that around it. Saturn is about nine times as wide as the Earth, and like Jupiter it has no ground. It is made of hydrogen and helium, under a haze the color of straw. It is a remarkably light thing for its size. On average, the stuff of Saturn is less dense than water. People like to say that it would float, if you could find a bath to put it in.
+
+A day here is ten hours and forty minutes or so. A year is more than twenty-nine of ours. It leans over by nearly twenty-seven degrees, so it does have seasons, but each of them goes on for about seven years. A child who started school at the beginning of spring would be nearly finished before the summer came.
+
+At the north pole there is a pattern that takes people by surprise. The jet stream there does not run in a circle. It has six sides. It is a hexagon, about twenty thousand miles across, with corners, drawn in cloud as if with a ruler. The Voyagers saw it first, in the early nineteen eighties, and when Cassini came along, decades afterward, there it still was. Winds of about three hundred miles an hour go racing around the bends. The southern pole has nothing like it. Why this one should be so steady, no one can quite say.
+
+Every so often there is a great storm. The last began in December of twenty ten, as a small white spot in the northern half. In two months it had wrapped itself all the way around the planet, until the head of it was running into its own tail. At its height it was making more than ten flashes of lightning every second. It lasted for more than two hundred days. Then it wore itself out, and the haze closed over, and Saturn looked as mild as ever.
+
+We know this because someone was there. Cassini came here in two thousand and four, after seven years on the way, and stayed for thirteen more. It carried a passenger too, a probe called Huygens, after the man with the good lenses. In January of two thousand and five, Huygens went down by parachute through the orange fog of Titan, the largest of Saturn's moons. The descent took two hours and twenty-seven minutes. It settled on the ground there and went on working for more than an hour. No spacecraft has ever landed farther from home.
+
+On the nineteenth of July, twenty thirteen, Cassini flew into the shadow of Saturn. With the Sun hidden behind the planet, it could turn and take pictures looking back the way it had come. The rings were all lit from behind. Below them, and a little to one side, was a pale blue dot. People on the Earth had been told beforehand that the picture would be taken. Many of them went outside, and waved. They were eight hundred and ninety-eight million miles away. In the picture, you cannot see them waving, but they are there.
+
+By twenty seventeen the fuel was almost gone. The people who looked after Cassini did not want it to drift for years and perhaps fall on one of the moons with an ocean, and carry something there from the Earth. So they sent it through the gap between Saturn and the rings, where nothing had been before. It went through twenty-two times. And on the fifteenth of September it went in. It kept its antenna pointed at home for as long as it could hold steady, and sent back what it was tasting, and then the signal stopped.
+
+It had really stopped eighty-three minutes earlier. That is how long the last of it took to reach us. For all that time the message was still on its way, crossing the dark at the speed of light, from something that was no longer there.
+
+Cassini is part of Saturn now. We dip the lights as we go past.
+
+## The Musician in the Garden
+visuals: William Herschel portrait, Herschel seven foot telescope replica, Uranus Voyager 2 full disk, Uranus discovery Bath garden Herschel Museum, Uranus rings Webb NIRCam, Uranus Hubble 2022 polar cap
+
+Every planet so far has been known since people first looked up. Nobody discovered them. They were simply there, five wandering lights that moved among the others. The next one is different. The next one has a date.
+
+In the spring of seventeen eighty-one there was a musician living in the English city of Bath. His name was William Herschel, and he had come over from Germany. Music was his living, and at night he looked at the stars. He had learned to make his own telescopes at home. His sister Caroline had joined him there to be his assistant, and before long she was as taken up with the sky as he was.
+
+On the thirteenth of March, shortly before midnight, he was in the back garden with one of these telescopes, going patiently from star to star. One of them did not look right. It was not a point. It was a very small disk. He made a note of it. He looked again on the nights that followed, and it was moving, very slowly, against the stars behind it.
+
+He thought that it was a comet, and he said so. It took the better part of two years for everyone to agree on what it was. It was a planet, twice as far away as Saturn. The solar system, which had been the same size for the whole of human history, was suddenly twice as wide.
+
+Herschel wanted to name it after the king. He called it the Georgian Star. Astronomers in other countries were not keen on this. A German named Johann Bode suggested something in keeping with the rest, and proposed Uranus, the old Greek god of the sky. In time that was the name that stayed.
+
+It had been seen before, of course. An English astronomer named John Flamsteed had come across it in sixteen ninety, and marked it down as a star, and gone on to the next thing. He was not the only one. It takes a certain kind of patience to notice that something small is not quite what it should be.
+
+The sunlight reaching us now set out two hours and forty minutes ago. The car would have needed more than three thousand four hundred years. This is one point eight billion miles from the Sun, and on the way here from Saturn we crossed a gap as wide as everything that came before it.
+
+There it is ahead of us, a smooth, pale, blue green ball, like a glass float from a fishing net. There is hardly a mark on it. It is about four times as wide as the Earth. The color comes from a little methane in the upper air, which soaks up the red part of the sunlight and lets the rest come back.
+
+It takes eighty-four years to go around the Sun once. Not many people live to see a whole year of it. Since the night that Herschel stood in his garden, there has not yet been time for it to go around three times. The first of its years after he found it ended in the eighteen sixties, and the second ended in the late nineteen forties. The third will be over in the early twenty thirties. It is quite possible that you will be here for that.
+
+## The Planet Lying Down
+visuals: Uranus tilt illustration NASA, Uranus rings on edge Hubble 2007, Miranda Voyager 2 mosaic, Titania Voyager 2, Uranus aurora Hubble, Uranus moons Webb annotated, Uranus crescent Voyager 2
+
+Something is odd about the way that it sits. Every world we have passed so far has stood more or less upright, like a top, some straighter than others. Uranus is lying on its side. Its axis is tipped by nearly ninety-eight degrees. It rolls around its orbit where the others spin.
+
+Nobody saw how that happened. It may be that, long ago, something about the size of the Earth ran into it and knocked it over, and that it has been lying where it fell ever since. The moons and the rings lie over with it, circling around its middle, so that at times the whole arrangement faces us like a target on a wall.
+
+Think of what it does to the seasons. For a quarter of the long year one of the poles points almost straight at the Sun, and there is no night there. The other pole is turned away. It has twenty-one years of winter, all of it dark. Then things swing slowly around, and there comes a time, as there did in two thousand and seven, when the Sun stands over the equator, and day and night take turns as they do for us. After that the other pole has its summer. The north is having its turn now, and its midsummer comes around twenty twenty-eight.
+
+In between, the planet turns once in a little over seventeen hours. For a long time that number was slightly wrong. Then a team of scientists went back over more than ten years of pictures from the Hubble telescope, and followed the auroras around and around the planet, and came up with a better one. A day on Uranus is seventeen hours, fourteen minutes and fifty-two seconds. It is twenty-eight seconds longer than we used to believe.
+
+It is very cold here. In the upper part of the air, the temperature has been measured at about three hundred and seventy degrees below zero. There are places here where it is colder than anywhere on Neptune, although Neptune is much farther out. Farther down it grows warm and then hot, and the gas thickens into a deep, hot, slippery liquid of water and ammonia and methane. In laboratories, people have squeezed similar material very hard for an instant and watched tiny diamonds form in it. So it may be that inside Uranus, in the dark, there is a rain of diamonds. They would sink slowly toward the center for thousands of miles, and nobody would ever see one.
+
+There are rings, too, and they were found by accident. On the tenth of March, nineteen seventy-seven, some astronomers were flying at night in an airplane with a telescope in it. They meant to watch Uranus pass in front of a star. But before the planet got there, the star winked, several times, and after the planet had gone by it winked again, in the same pattern turned around. Something narrow was going around Uranus. Thirteen rings are known now, thin and mostly dark, like pencil lines.
+
+Only one visitor has ever been. On the twenty-fourth of January, nineteen eighty-six, Voyager Two went past, about fifty thousand miles above the clouds, and it was gone in a matter of hours. It found ten new moons. It saw the small moon Miranda close up, a jumble of canyons and ridges, with cliffs in it that go down for as much as twelve miles. It looks as if it had been taken apart once and put back together by someone in a hurry.
+
+There are twenty-nine moons that we know about. They are not named for gods, as the others are. They are named for characters from the plays of Shakespeare and the poems of Alexander Pope. There is a Titania here, and an Oberon, a Juliet, a Puck. The latest of them was picked out in a picture taken in February of twenty twenty-five. It is about six miles across. It has a number for the moment, and is waiting for somebody to choose it a part.
+
+We drift along above the pale clouds, with the long summer light coming in low. It is a peaceful place. No one is expected. The next house on this road is a billion miles farther on.
+
+## Found with a Pencil
+visuals: Neptune Voyager 2 full disk, Urbain Le Verrier portrait, Berlin Observatory Galle telescope, Neptune Hubble anniversary 2011, Neptune Webb rings image, John Couch Adams portrait
+
+After Uranus had been found, people worked out the path that it should follow, and for a while it kept to it. Then it began to wander. The difference was small, but it would not go away. In some years the planet was slightly ahead of where it was supposed to be, and in others slightly behind.
+
+There were two possibilities. Either something was wrong with the law of gravity, a long way from the Sun, or else there was another planet out there, unseen, and it was pulling.
+
+In the eighteen forties two men sat down, separately, to find it with arithmetic. One was John Couch Adams, in England, who was still in his twenties. The other was Urbain Le Verrier, in Paris. Neither of them knew what the other was doing. It was a very difficult sum. Usually you know where a thing is, and you work out how it pulls. This was the other way about. They had only the pull, and they had to work back to the place.
+
+Both of them got it. Adams had trouble persuading anyone in England to go and look. Le Verrier had trouble too, in France, and so he wrote a letter to Johann Galle, who was at the observatory in Berlin. It reached him on the twenty-third of September, eighteen forty-six. Galle and a younger man named Heinrich d'Arrest began to search that same night. They had a good new chart of the stars in that part of the sky, and they went through what they saw and compared it with the map.
+
+Before the night was over they had come to a star that was not on the map. It was Neptune. It was within a degree of where the letter had said it would be, which is about two widths of the full Moon.
+
+I find that very pleasing. A man had sat at a desk in Paris with a pen and some columns of figures, and had said, look there. And somebody he had never met looked there, and there it was, an entire world.
+
+It is a little like Uranus in this too, that it had been seen before and missed. More than two hundred years earlier, in the winter of sixteen twelve, Galileo was making drawings of the moons of Jupiter, and he put in a faint star nearby. A few weeks later he drew it once more, and he seems to have noticed that it had moved. The nights were cloudy, or he was tired, or he was thinking of something else. He was looking at Neptune, and he did not know.
+
+The light of the Sun takes four hours to come this far. That is most of a short night. Ask a question here, and have it carried home at the speed of light, and answered at once, and you would wait eight hours for the reply. The car has been on the road for more than five thousand three hundred years. If it is to get here tonight, it must have left before anybody had built a pyramid.
+
+We are thirty times as far from the Sun as the Earth is. The lamp in the window has become a very bright star. It no longer has any shape. But it is still far brighter than a full Moon. Noon on Neptune would seem like twilight to us, the time of evening when you can still see the garden but the colors have started to go.
+
+Neptune takes a hundred and sixty-five years to go around. In twenty eleven, it came back for the first time to the place where Galle had found it. That was its first birthday, as far as we are concerned. The next one will come in the twenty one seventies, and somebody will probably remember to light a candle.
+
+## The Last Blue House
+visuals: Neptune Great Dark Spot Voyager 2, Neptune clouds Voyager 2 bands, Triton Voyager 2 mosaic, Neptune rings Voyager 2 arcs, Neptune aurora Webb Hubble, Neptune crescent Voyager 2 Triton
+
+Neptune is about four times the width of the Earth, and very like Uranus in size and in what it is made of. For years we have thought of it as the bluer of the two, a deep, rich, inky blue. That was partly our own doing. When the pictures came back from Voyager they were adjusted to bring out the clouds, and the color got darker along the way. In twenty twenty-four a group at Oxford went back and balanced them again with care. The two planets are nearly the same, it turns out, a pale greenish blue. Neptune is only a touch deeper.
+
+For a place that gets so little sunlight, it has a surprising amount of weather. The winds blow at more than twelve hundred miles an hour, which is faster than sound travels at home. Thin white clouds are drawn out along them in long threads, high above the blue, and they cast shadows on the layer below.
+
+Voyager Two came through on the twenty-fifth of August, nineteen eighty-nine, about three thousand miles above the north pole. It had been travelling for twelve years. It saw a dark oval storm as wide as the whole Earth, sliding around the planet, with white cloud along its edge. People called it the Great Dark Spot, and expected it to be there for good. But when the Hubble telescope looked, in nineteen ninety-four, it was gone. A year later there was a different one in the other half of the planet. Neptune seems to have storms the way that a pond has ripples.
+
+The bright clouds come and go too. They appear to follow the Sun. About two years after the Sun has been at its most active, there are more clouds on Neptune, and when the Sun is calm there are fewer. In the years after twenty nineteen they faded almost completely. It is odd to think of that small far star reaching all this way out, and still having a say in whether it is cloudy.
+
+There are rings around it, at least five, very thin. In the outermost, the dust has gathered in bunches, and there is more of it in some places than in others. These thicker pieces were named by the French, and they are called Liberty, Equality, Fraternity and Courage.
+
+Neptune has sixteen known moons. Nearly all of them are small. The large one is Triton, which was found only seventeen days after Neptune was. It goes around backward, against the turning of the planet, which is not what you would expect of a moon that was born there. Triton was probably a wanderer. It came in from farther out, long ago, and passed too close, and was kept.
+
+It is one of the coldest things we have ever looked at closely, at nearly four hundred degrees below zero. Its ground is covered in nitrogen ice, and wrinkled in places like the skin of a melon. And even here something is moving. Voyager saw dark plumes going straight up from the ice, for about five miles, and then bending over, all in the same direction, where a thin wind caught them. Some small warmth, from below or from the Sun, was enough.
+
+We hang there for a while, between the blue planet and the icy moon. Nobody has been back since nineteen eighty-nine. What we know about this whole world comes from those few hours, and from what our telescopes can make out from very far away.
+
+This is the last of the eight. We started with a rock so near the Sun that its days are longer than its years, and we have come to a blue ball where one season lasts for forty. We have seen all of them now, one after another, in order. The road does not end here, though. It only gets less crowded.
+
+## The Small Cold Heart
+visuals: Pluto New Horizons full disk heart, Pluto Sputnik Planitia close up, Pluto blue haze New Horizons, Charon New Horizons, Arrokoth New Horizons, Clyde Tombaugh portrait telescope, Venetia Burney photograph
+
+Past Neptune there is a second belt, much wider than the first. It is called the Kuiper belt, and it is made of ice and not of stone. There are thought to be hundreds of thousands of bodies out there that are more than sixty miles across. They are pieces left over from the building of the planets, and they have been kept in the cold ever since.
+
+The first of them to be found was Pluto. In nineteen thirty a young man from Kansas named Clyde Tombaugh was comparing photographs of the sky at an observatory in Arizona. He looked at pairs of pictures taken some days apart, crowded with stars, and hunted for a single speck that had shifted. On the eighteenth of February he saw it jump.
+
+The news got as far as Oxford, in England, where a girl of eleven named Venetia Burney was having breakfast with her grandfather. He told her about it. She said that it might be called Pluto, after the Roman god of the underworld. Her grandfather passed it on to a friend, and the friend sent it to Arizona by cable. They took it.
+
+For seventy-six years it was counted as the ninth planet. Then so many other icy bodies had been found nearby that a decision had to be made, and in two thousand and six it was moved to the list of dwarf planets. Some people are still a little cross about that. Pluto takes two hundred and forty-eight years to go around the Sun, and it has not yet been halfway around since the day it was first noticed.
+
+Light from the Sun needs five and a half hours to get here. At noon it is about as bright as it is at home just before sunrise. There is a moment every clear morning, and another every evening, when the light in your own street matches the middle of the day on Pluto. You could go outside and stand in it.
+
+On the fourteenth of July, twenty fifteen, after more than nine years of flying, a spacecraft called New Horizons went by. Most people had expected a grey ball with craters. What they saw was a pale brown world with an enormous bright heart on it. The left half of the heart is a glacier of frozen nitrogen, about six hundred miles wide. It is soft, for ice, and there is a little heat coming up from underneath, so it turns over, very slowly, like porridge that is barely on the boil. New ice comes up in the middle of each patch and old ice goes down at the edges.
+
+Around it are mountains, some of them eleven thousand feet high, and they are made of frozen water. There is a thin air, with a haze in it in many layers. When New Horizons had gone past, it looked back, and saw Pluto with the Sun behind it. All around the dark disk there was a thin glow of blue haze.
+
+There is a big moon called Charon, half as wide as Pluto itself. The two of them keep the same face toward each other always. If you stood on the right side of Pluto, Charon would hang over the same hill forever, going through its phases, and never rise or set. From the other side, you would never learn that it was there.
+
+New Horizons went on. On the first of January, twenty nineteen, a billion miles farther out, it passed a little thing named Arrokoth. It is about twenty-two miles long, and dark red, and has two rounded parts joined at a narrow neck, like a snowman lying down. The two were separate at first. They circled each other, nearer and nearer, and in the end they came together so gently that neither one was broken. That is how worlds begin, we think. It is not always with a crash. Sometimes two small things just come to rest against each other in the dark, and stay.
+
+## The Light Goes On Ahead
+visuals: Pale Blue Dot Voyager 1, Voyager 1 spacecraft illustration, Solar System family portrait Voyager, Oort Cloud illustration NASA, Heliosphere illustration NASA, Milky Way ESO panorama, Earthrise Apollo 8 photograph
+
+There are no more stops. We could go on, but there is nothing along the way for a very long time. The Voyagers went on. In August of twenty twelve the first of them passed out through the edge of the great bubble that the wind from the Sun blows around itself, and into the thin cold stuff between the stars. The other followed, by a different way, six years afterward.
+
+In November of twenty twenty-six, Voyager One came to be one full light day from home. It is sixteen billion miles off. If you say good night to it now, it will hear you at this time tomorrow. And it would be the evening after that before you heard it answer.
+
+Even so, it is not out of the solar system. Far beyond it, there is thought to be a huge, faint shell of icy bodies that surrounds the Sun on every side. It is called the Oort cloud. Nobody has seen it. Voyager will need about three hundred years to come to the near edge, and perhaps thirty thousand to pass through to the other side. The Sun still holds all of that. The lamp has a very long reach.
+
+We will go no farther than this, out by the path of Pluto. We stop, and turn the chair around.
+
+It is about the place where Voyager One stopped as well, in a manner of speaking. On the fourteenth of February, nineteen ninety, when its work with the planets was done, it was asked to look back once before its cameras were turned off. It took sixty pictures. In them it caught the Sun and six of the planets. Mars was lost in the glare, and Mercury was too close to the light. The Earth is in one of them. It is smaller than a single dot of the picture, a speck of pale blue, in a faint band of sunlight that fell across the lens.
+
+So let us see if we can find them, from the outside in.
+
+Neptune is nearest, on the left, dim and bluish. Uranus is away on the far side, and you would need to know just where to point. That creamy one is Saturn. You cannot make out the rings from here, but you know that they are there, with the ice turning over in the sunshine. Jupiter is easy. It is always easy. Its storm is going around as it was when we left it.
+
+Closer in, they get difficult. Everything small is crowded up against the glare. The reddish one must be Mars, where it is evening in the crater, and the rover has its camera folded down for the night. Then there is a white one, very bright, still wrapped up and hiding its hot orange plains. Mercury we shall have to take on trust. Somewhere in there the edge of night is creeping over the grey hills at a walking pace, and there is ice in the cellar.
+
+And between the white one and the red one there is a blue one. That is where you are.
+
+We go back a good deal faster than we came. It is always shorter, going home. The planets go by on either side like stations in the night, with their lamps lit and nobody on the platform. The ice goes past, and the stripes, and the long empty mile after mile of rubble. The Sun grows a shape again, and then a warmth. The blue light opens into a ball with white on it. We come down on the dark side, over the sea, and over the coast with its beads of light. Then it is your own town, and your own street, and your own window.
+
+There is one more thing about the sunlight. All the while we have been on our way home, it has been going out. The light that left the Sun as we set out has long since passed the Earth and Mars and Jupiter. By now it is somewhere out beyond Saturn, and it will come to Neptune later on, while you are asleep. It does not need us to keep it company. It knows the road.
+
+And the light that will come through your curtains in the morning has not even started out. It is still in the Sun. It will leave about eight minutes before you see it, and come straight here, past the grey world and the white one, and land on the wall.
+
+There is nothing you need to do about it. The planets will keep to their paths tonight, all eight of them, just as they did last night. The house is quiet. The chair is in its place. Good night.
