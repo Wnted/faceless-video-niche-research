@@ -1,5 +1,5 @@
 # Sets up the TikTok poster on the PC: own clone, venv, login window, first post, then a task every 2 hours.
-# Started once by the local runner (Wnted/second-brain, Claude Mods/local-runner). Safe to run again.
+# The owner starts it in PowerShell on the PC. Safe to run again.
 $Root = "$HOME\.bbq-tiktok"; $Repo = "$Root\repo"; $Venv = "$Root\venv"; $Data = "$Root\data"
 New-Item $Data -ItemType Directory -Force | Out-Null
 Start-Transcript "$Data\setup.log" -Append | Out-Null
