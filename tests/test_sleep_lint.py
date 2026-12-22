@@ -1,0 +1,124 @@
+"""tools/sleep_lint.py: a clean 2-hour episode passes, and each rule catches its own fault."""
+import random, sys
+from pathlib import Path
+import pytest
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import sleep_lint as S
+
+URL = "https://science.nasa.gov/page/%d/"
+SY = [a + b for a in "ba ke lo mi nu po ra si tu ve".split() for b in "dan fel gor hin jus kam lep mor nit pas".split()]
+
+
+def body(seed, words=17300, chapters=16):
+    rng = random.Random(seed); out = []
+    for c in range(chapters):
+        paras, n = [], 0
+        while n < words / chapters:
+            sents = [" ".join(rng.choice(SY) for _ in range(14)).capitalize() + "." for _ in range(5)]
+            paras.append(" ".join(sents)); n += 70
+        out.append([f"{rng.choice(SY)} {rng.choice(SY)} {c * 'a'}x", paras])
+    return out
+
+
+def make(root, num="010", seed=1, edit=None, head=None, rows=(), final=True):
+    chs = body(seed); chs[0][1].insert(0, f"{SY[seed]} was found in sixteen ten. {SY[seed + 5].capitalize()} the probe Voyager Two came later.")
+    if edit: edit(chs)
+    h = {"title": "Promise | {length} Space Documentary for Sleep", "alt_title": "Other | {length} Space Documentary", "thumb_text": "EVERY PLANET", "order": num[1:],
+         "intro": f"Tonight we {SY[seed]} leave. We {SY[seed + 9]} go slowly.", "intro_visual": "Earth from orbit",
+         "tags": "a, b, c, d, e", "sources": "".join(f"\n- NASA {i}: {URL % i}" for i in range(12))}
+    h.update(head or {})
+    d = root / "scripts/sleep"; (d / "sources").mkdir(parents=True, exist_ok=True)
+    md = "# T\n" + "".join(f"{k}: {v}\n" for k, v in h.items() if v is not None)
+    for t, ps in chs:
+        md += f"\n## {t}\nvisuals: {', '.join(f'Io view {chr(97 + i)}' for i in range(6))}\n\n" + "\n\n".join(ps) + "\n"
+    (d / f"{num}-x.md").write_text(md)
+    tab = [[f"{num}-c01-01", "1", "found in sixteen ten", "date", "NASA 0", URL % 0, "Discovered January 1610", "opened"]]
+    tab += [[f"{num}-c01-{i + 2:02d}", "1", chs[0][1][1 + i // 5].split(". ")[i % 5].rstrip("."), "fact", "NASA", URL % (i % 12), "source says so", "opened"] for i in range(80)]
+    tab += list(rows)
+    w = lambda name, cols, rs: (d / "sources" / name).write_text("\n".join("\t".join(r) for r in [cols] + rs) + "\n")
+    w(f"{num}-x.tsv", S.COLS, tab)
+    if final: w(f"{num}-x.checks.tsv", S.CHECK_COLS, [[r[0], "second", "confirmed", r[2], "", "same figure"] for r in tab])
+    return d
+
+
+def run(root, capsys, *args):
+    code = S.main(list(args), root); return code, capsys.readouterr().out
+
+
+def test_clean_episode_passes(tmp_path, capsys):
+    make(tmp_path); code, out = run(tmp_path, capsys, "--final")
+    assert code == 0, out
+    assert "81 claims checked" in out and "warn" not in out
+
+
+@pytest.mark.parametrize("text, want", [
+    ("It is hot \u2014 very hot.", "dash in"), ("It is hot - very hot.", "dash in"), ("It left in 1977.", "digits"),
+    ("It is the largest moon.", "without a row"), ("It has twelve rings.", "without a row"), ("It left in August.", "without a row"),
+    ('He said "it moves" then.', "quotation marks"), ("You will never believe it.", "banned"), ("It is ten km wide.", "abbreviation"),
+    (" ".join(["word"] * 41) + ".", "sentence of 41 words"), ("One two is an eight word run right here now. One two is an eight word run right here now.", "repeats itself")])
+def test_text_faults(tmp_path, capsys, text, want):
+    make(tmp_path, edit=lambda c: c[3][1].append(text)); code, out = run(tmp_path, capsys, "010")
+    assert code == 1 and want in out, out
+
+
+def test_craft_names_and_phrases_are_not_claims():
+    for s in ("Voyager Two flew on.", "One of them rests in the forest.", "Most of it is ice.", "It may drift.", "Most stars are red."):
+        assert S.claims_in(s) == [], s
+    kinds = {k for *_, k in S.claims_in("In March it was the first spacecraft to pass, one billion kilometers out.")}
+    assert kinds == {"date", "superlative", "number"}
+
+
+def test_shared_phrase_between_episodes(tmp_path, capsys):
+    line = "The slow grey ice turns under a very thin sky."
+    make(tmp_path, edit=lambda c: c[2][1].append(line)); make(tmp_path, "011", 2, edit=lambda c: c[5][1].append(line))
+    code, out = run(tmp_path, capsys)
+    assert code == 1 and out.count("shared with") == 2, out
+
+
+def test_header_and_openings(tmp_path, capsys):
+    def same(c):
+        for i in range(3): c[i + 2][1].insert(0, "Now we drift " + SY[i] + ".")
+    make(tmp_path, edit=same, head={"intro": None, "title": "Planets | 2 Hours", "sources": "Blog https://example.com/a"})
+    code, out = run(tmp_path, capsys, "010")
+    for w in ("missing: intro", "not a fixed length", "3 chapters open with the same words: now we drift", "reputable host", "need 12"): assert w in out, w
+
+
+def test_table_faults(tmp_path, capsys):
+    bad = [["010-c02-01", "2", "words that are not there", "fact", "NASA", URL % 1, "source says so", "opened"],
+           ["010-c01-90", "1", "found in sixteen ten", "date", "Wiki", "https://en.wikipedia.org/wiki/Io", "found in 1610", "unverified"]]
+    make(tmp_path, rows=bad); code, out = run(tmp_path, capsys, "010")
+    for w in ("quote is not in one sentence", "reputable host", "unverified"): assert w in out, w
+
+
+def test_excerpts_need_the_flag(tmp_path, capsys):
+    make(tmp_path, rows=[["010-c01-90", "1", "found in sixteen ten", "date", "NASA", URL % 1, "found in 1610", "excerpt"]])
+    assert run(tmp_path, capsys, "--final")[0] == 1
+    code, out = run(tmp_path, capsys, "--final", "--allow-excerpts")
+    assert code == 0 and "never opened" in out
+
+
+def test_check_log(tmp_path, capsys):
+    d = make(tmp_path); p = d / "sources/010-x.checks.tsv"
+    lines = p.read_text().splitlines()
+    p.write_text("\n".join(lines[:60] + ["010-c01-02\tsecond\tunresolved\tq\t\tno source", "010-c01-03\tsecond\tconfirmed\told words\t\tok"]) + "\n")
+    code, out = run(tmp_path, capsys, "--final")
+    for w in ("unresolved", "changed after this check", "need 80"): assert w in out, w
+
+
+def test_stub_rows_continue_numbering(tmp_path, capsys):
+    make(tmp_path, edit=lambda c: c[0][1].append("It has twelve rings."))
+    code, out = run(tmp_path, capsys, "--stub", "010")
+    assert out.startswith("010-c01-82\t1\tIt has twelve rings.\tnumber\t") and len(out.rstrip("\n").split("\t")) == len(S.COLS)
+
+
+def test_draft_lets_an_unfinished_script_pass(tmp_path, capsys):
+    make(tmp_path, edit=lambda c: c.__delitem__(slice(3, None)), final=False)
+    assert run(tmp_path, capsys, "010")[0] == 1
+    assert run(tmp_path, capsys, "--draft", "010")[0] == 0
+
+
+def test_old_episodes_share_nothing():
+    root = Path(__file__).resolve().parent.parent
+    eps = [S.parse(p) for p in sorted((root / "scripts/sleep").glob("00*.md"))]
+    g = [set(S.grams(e, S.SHARED)) for e in eps]
+    assert not any(g[i] & g[j] for i in range(len(g)) for j in range(i))
