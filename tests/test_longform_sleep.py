@@ -136,6 +136,20 @@ def test_dead_pin_falls_back_to_search_without_banned_or_repeated_clips(box, mon
     assert [x["how"] for x in c.log] == ["searched", "searched"]
 
 
+def test_nasa_still_falls_back_to_the_original_size(box, monkeypatch):
+    url = "https://images-assets.nasa.gov/image/A/A~large.jpg"
+    (box / "clips").mkdir(); (box / "clips" / "ep.json").write_text(json.dumps({"clips": {"nasa:A": {"url": url}}}))
+    asked = []
+
+    class R:
+        def __init__(self, ok): self.ok, self.content = ok, b"x"
+        def raise_for_status(self):
+            if not self.ok: raise RuntimeError("403")
+    monkeypatch.setattr(L.facts.requests, "get", lambda u, **k: asked.append(u) or R(False))
+    with pytest.raises(RuntimeError): L.Clips("ep", box).fetch("nasa:A")
+    assert [u.rsplit("~")[-1] for u in asked] == ["large.jpg", "orig.jpg", "medium.jpg"]
+
+
 def test_pin_files_are_complete():
     for p in (ROOT / "scripts" / "sleep" / "clips").glob("*.json"):
         d = json.loads(p.read_text(encoding="utf-8")); ep = L.load_episode(L.SLEEP_DIR / f"{p.stem}.md")

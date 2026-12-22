@@ -3,6 +3,9 @@
 python src/sleep_review.py candidates 002-how-stars-live-and-die --out out
     Per search term of the episode: preview stills from Pexels, Pixabay and the NASA image library on numbered sheets
     (cand-NN.jpg) + candidates.json. Approved picks go to scripts/sleep/clips/<episode>.json (see longform_sleep.Clips).
+python src/sleep_review.py candidates 002-how-stars-live-and-die --only pins --out out
+    The clips already pinned for the episode: downloads each one the way the render does and puts its frame on pins-NN.jpg,
+    with the search terms it stands for; lists the pins that no longer download. Shows every clip, the 20 s contact sheet does not.
 python src/sleep_review.py review out/sleep-X.mp4
     From a finished render: contact-NN.jpg (one frame every 20 s, timestamped), a 720p copy small enough for a GitHub
     release (sleep-X-720p.mp4) and review.json (duration, loudness per chapter and its spread).
@@ -103,6 +106,32 @@ def candidates(episode, out, n=10, only=""):
     print(len(qs), "search terms,", sum(map(len, res.values())), "candidates")
 
 
+def pins(episode, out):
+    import tempfile, longform_sleep as L
+    ep = L.load_episode(next(L.SLEEP_DIR.glob(f"{episode}*.md"))); c = L.Clips(ep["id"], tempfile.mkdtemp())
+    terms = {i: [q for q, ids in c.pins.items() if i in ids] for i in c.clips}
+    ids = [i for i in dict.fromkeys(i for v in c.pins.values() for i in v)]; tw, th, cols, per = 320, 180, 6, 60; bad = {}
+
+    def load(i):
+        try:
+            r = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", "3", "-i", str(c.fetch(i)), "-frames:v", "1", "-vf",
+                                f"scale={tw}:{th}:force_original_aspect_ratio=increase,crop={tw}:{th}", "-f", "image2pipe", "-c:v", "png", "-"],
+                               capture_output=True, check=True).stdout
+            return Image.open(io.BytesIO(r)).convert("RGB")
+        except Exception as e: bad[i] = f"{type(e).__name__} {str(e)[:100]}"
+    out.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(4) as ex: ims = list(ex.map(load, ids))
+    for s in range(0, len(ids), per):
+        n = min(per, len(ids) - s); im = Image.new("RGB", (tw * cols, math.ceil(n / cols) * (th + 34)), (20, 20, 20)); d = ImageDraw.Draw(im)
+        for k in range(n):
+            i, x, y = ids[s + k], k % cols * tw, k // cols * (th + 34)
+            if ims[s + k]: im.paste(ims[s + k], (x, y))
+            d.text((x + 3, y + th + 1), i.replace("GSFC_20171208_Archive_", "GSFC ")[:44], fill=(200, 255, 200), font=_font(12))
+            d.text((x + 3, y + th + 16), ", ".join(terms[i])[:52], fill=(255, 220, 0), font=_font(12))
+        im.save(out / f"pins-{s // per:02d}.jpg", quality=80)
+    (out / "pins.json").write_text(json.dumps({"checked": len(ids), "failed": bad}, indent=1)); print(len(ids), "pins,", len(bad), "failed", bad)
+
+
 # ------------------------------------------------------------------ review
 def loudness(mp4, a, b):
     r = subprocess.run(["ffmpeg", "-nostats", "-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", str(mp4), "-vn", "-af", "ebur128", "-f", "null", "-"],
@@ -144,5 +173,6 @@ def review(mp4):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["candidates", "review"]); ap.add_argument("target")
     ap.add_argument("--out", default="out"); ap.add_argument("--only", default=""); a = ap.parse_args()
-    if a.cmd == "candidates": candidates(a.target, Path(a.out), only=a.only)
+    if a.cmd == "candidates" and a.only == "pins": pins(a.target, Path(a.out))
+    elif a.cmd == "candidates": candidates(a.target, Path(a.out), only=a.only)
     else: review(Path(a.target))

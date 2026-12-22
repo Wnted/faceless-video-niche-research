@@ -10,7 +10,7 @@ on:
       test: {description: "'true' = smoke render: never uploads, never saves state", default: 'false', type: string}
       episode: {description: "id or its start (002), used or not; empty = next unused episode", default: '', type: string}
       candidates: {description: "'true' = no render: clip candidate sheets for `episode` on a draft release", default: 'false', type: string}
-      only: {description: "candidates: regex, only these search terms", default: '', type: string}
+      only: {description: "candidates: regex, only these search terms; 'pins' = the clips already pinned", default: '', type: string}
       upload: {description: "'false' = render only: no upload, no state save, review files on a draft release", default: 'true', type: string}
 permissions: {contents: write}
 concurrency: {group: "${{ (inputs.upload == 'false' || inputs.test == 'true' || inputs.candidates == 'true') && format('dry-{0}', github.run_id) || 'state-longform-sleep' }}"}
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: pip install -q -r requirements.txt
+      - run: pip install -q -r requirements.txt && sudo apt-get install -y -qq ffmpeg > /dev/null
       - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}", EP: "${{ inputs.episode }}", ONLY: "${{ inputs.only }}"}
         run: python src/sleep_review.py candidates "$EP" --only "$ONLY" --out out
       - env: {GH_TOKEN: "${{ github.token }}"}

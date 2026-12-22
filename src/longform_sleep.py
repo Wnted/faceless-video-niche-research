@@ -139,9 +139,16 @@ class Clips:
     def fetch(self, cid):
         out = self.dir / (re.sub(r"\W", "_", cid) + ".mp4")
         if out.exists(): return out
-        r = facts.requests.get(self.clips[cid]["url"], timeout=90); r.raise_for_status()
+        url = self.clips[cid]["url"]
+        for u in dict.fromkeys(url.replace("~large.", f"~{size}.") for size in ("large", "orig", "medium")):  # NASA has no ~large for smaller pictures
+            r = facts.requests.get(u, timeout=90)
+            if r.ok: break
+        r.raise_for_status()
         if cid.startswith("nasa:"):  # a still: 20 s of video, build() adds the slow zoom
             jpg = out.with_suffix(".jpg"); jpg.write_bytes(r.content)
+            from PIL import Image
+            w = Image.open(jpg).width
+            if w < 900: raise RuntimeError(f"only {w} px wide")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-t", "20", "-i", str(jpg), "-vf",
                             "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,format=yuv420p",
                             "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", str(out)], check=True)
