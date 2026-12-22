@@ -92,3 +92,95 @@ def test_only_expired_scripts_is_an_empty_queue(tmp_path, monkeypatch):
 def test_unreadable_date_is_never_posted(tmp_path, monkeypatch):
     _setup(tmp_path, monkeypatch, [], [("101", SPACE, {"post_until": "Christmas"}), ("102", BODY)])
     assert facts.next_script("facts", now=NOW)[1]["id"] == "102"
+
+
+def test_bare_post_until_date_counts_to_its_end():
+    sc = {"post_until": "2026-12-24"}
+    assert facts.date_gate(sc, NOW) == "due" and facts.date_gate(sc, NOW + dt.timedelta(hours=12)) == "expired"
+
+
+# ---- sources, insight and repeats (src/check_scripts.py, tools/build_claims_index.py)
+ROOT = Path(__file__).resolve().parent.parent
+
+
+@pytest.fixture
+def cs(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["check_scripts.py"])
+    monkeypatch.delitem(sys.modules, "check_scripts", raising=False)
+    import check_scripts
+    yield check_scripts
+    sys.modules.pop("check_scripts", None)
+
+
+def _script(**kw):
+    s = {"id": "999", "topic": SPACE, "title": "The Volcano Taller Than Everest", "hook": "Zorblax volcano towers over quibble plains.", "hook_text": "TALLEST VOLCANO",
+         "claim": "Zorblax volcano towers over the quibble plains",
+         "lines": [{"text": "It climbs twenty kilometers above the red plains around it, and nothing on our planet comes close to that at all.", "visual": "mars volcano"},
+                   {"text": "Lava kept pouring out of the same hole for millions of years, because the crust there never moved away.", "visual": "lava flow"},
+                   {"text": "Walk up at five kilometers a day of climbing and you would need four days without a single break to reach the top.", "visual": "hiker mountain"}],
+         "sources": [{"name": "NASA", "url": "https://science.nasa.gov/x/", "lines": [0, 1, 2], "checked": "opened"}],
+         "insight": {"line": 3, "math": "20 km / 5 km per day = 4 days"}}
+    s.update(kw); return s
+
+
+def _errs(cs, tmp_path, s, folder="queue"):
+    d = tmp_path / folder; d.mkdir(exist_ok=True)
+    p = d / "999.json"; p.write_text(json.dumps(s), encoding="utf-8")
+    return " | ".join(cs.check(p))
+
+
+def test_complete_script_passes(cs, tmp_path):
+    assert _errs(cs, tmp_path, _script()) == ""
+
+
+@pytest.mark.parametrize("change,want", [
+    ({"sources": []}, "missing sources"), ({"insight": None}, "missing insight"), ({"claim": ""}, "missing claim"),
+    ({"insight": {"line": 3, "math": "about four days"}}, "arithmetic"), ({"insight": {"line": 9, "math": "1+1=2"}}, "insight line"),
+    ({"sources": [{"name": "NASA", "url": "https://science.nasa.gov/x/", "lines": [0, 1], "checked": "opened"}]}, "no source for line(s) [2]"),
+    ({"sources": [{"name": "W", "url": "https://en.wikipedia.org/wiki/X", "lines": [0, 1, 2], "checked": "opened"}]}, "not a reputable"),
+    ({"sources": [{"name": "N", "url": "https://science.nasa.gov/x/", "lines": [0, 1, 2]}]}, "checked must be"),
+    ({"post_until": "Christmas"}, "not a UTC date"), ({"post_from": "2027-02-02", "post_until": "2027-02-01"}, "after post_until"),
+    ({"title": "Tall \u2014 very tall"}, "dashes")])
+def test_missing_parts_are_errors_in_queue(cs, tmp_path, change, want):
+    assert want in _errs(cs, tmp_path, _script(**change))
+
+
+def test_legend_must_be_named(cs, tmp_path):
+    s = _script(); s["lines"][0]["legend"] = True
+    assert "is a legend" in _errs(cs, tmp_path, s)
+    s["lines"][0]["text"] = "Legend says it climbs twenty kilometers above the red plains around it, and nothing on our planet comes close at all."
+    assert _errs(cs, tmp_path, s) == ""
+
+
+def test_parked_scripts_and_other_languages_keep_the_old_rules(cs, tmp_path, monkeypatch):
+    bare = _script(); [bare.pop(k) for k in ("claim", "sources", "insight")]
+    assert _errs(cs, tmp_path, bare, "parked") == ""
+    monkeypatch.setattr(cs, "CH", "facts_es")
+    assert _errs(cs, tmp_path, bare) == ""
+
+
+@pytest.mark.parametrize("title,hook", [
+    ("Why Was Ketchup Once Sold as Medicine?", "Ketchup was sold in pharmacies as medicine in the 1830s."),
+    ("Why Honey Never Spoils", "Honey can stay good for thousands of years."),
+    ("Your Wasabi Is Fake", "Most wasabi you eat is dyed horseradish."),
+    ("Would Saturn Float?", "Saturn would float in a giant bathtub because it is less dense than water.")])
+def test_posted_claim_is_blocked(cs, tmp_path, title, hook):
+    assert "already posted in scripts/facts/done/" in _errs(cs, tmp_path, _script(title=title, hook=hook, claim=hook))
+
+
+def test_queued_claim_is_blocked_and_new_claim_is_not(cs, tmp_path):
+    files = sorted((ROOT / "scripts" / "facts" / "queue").glob("*.json"))
+    if not files: pytest.skip("empty queue")
+    q = json.loads(files[0].read_text(encoding="utf-8"))
+    assert "same main claim as queued" in _errs(cs, tmp_path, _script(title=q["title"], hook=q["hook"], claim=q["claim"]))
+    for hook in ("Bees can recognise human faces.", "Neptune was found with math before anyone saw it."):
+        assert _errs(cs, tmp_path, _script(title="Something New", hook=hook, claim=hook)) == ""
+
+
+def test_description_names_sources_and_the_ai_voice():
+    import make_video
+    d = make_video.facts_description(_script(), "space", "Video clips: Pexels.")
+    assert "Sources:\nNASA: https://science.nasa.gov/x/" in d and "AI narration" in d and "Follow for" not in d
+    assert "Zorblax volcano towers over the quibble plains." in d and "Video clips: Pexels." in d
+    old = make_video.facts_description({"title": "T", "hook": "An octopus has three hearts."}, "animals")
+    assert "An octopus has three hearts." in old and "Sources" not in old

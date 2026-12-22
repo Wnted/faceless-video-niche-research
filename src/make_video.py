@@ -55,6 +55,18 @@ def fit_title(base, tags, limit=100):
     return out
 
 
+def facts_description(sc, tag, credit=""):
+    """EN facts Short: one line about this video, the pages behind it, and who reads it. The claim is the about line;
+    scripts from before 2026-12-22 have no claim or sources and use the hook."""
+    seen, src = set(), []
+    for x in sc.get("sources") or []:
+        if x.get("url") and x["url"] not in seen: seen.add(x["url"]); src.append(f"{x.get('name') or 'Source'}: {x['url']}")
+    about = str(sc.get("claim") or sc["hook"]).strip().rstrip(".") + "."
+    parts = [sc["title"], about, "Sources:\n" + "\n".join(src) if src else "", "The voice is AI narration.",
+             f"#facts #{tag}facts #shorts\n{credit}".strip()]
+    return "\n\n".join(p for p in parts if p).replace("<", "").replace(">", "")
+
+
 def tts_factory(speed=1.15):  # v2.1: ~172 wpm (1.08 measured 162 wpm); spec range 150-180
     from kokoro_onnx import Kokoro
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
@@ -480,7 +492,7 @@ def make_facts(a, seed, rng):
         if arms.get("visual_3d") == "on" and not facts.LAST_3D:  # Blender missing/failed: the viewer saw stock only
             print("visual_3d on but no 3D clip was used: recording the arm as off"); arms["visual_3d"] = "off"
         title = fit_title(sc["title"], f"#{t}facts #shorts")
-        desc = f"{sc['title']}\n\nFollow for a new fact video every day.\n\n#facts #{t}facts #shorts\n{facts.credit()}"
+        desc = facts_description(sc, t, facts.credit())
         cap = f"{sc['title']} 🤯 #facts #{t}facts #didyouknow"
         tags = ["facts", sc["topic"], "did you know", "shorts"]
     meta = {"file": mp4.name, "title": title, "description": desc, "category": sc["topic"], "seed": seed, "arms": arms,

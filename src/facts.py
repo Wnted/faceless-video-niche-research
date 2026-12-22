@@ -67,6 +67,7 @@ def date_gate(sc, now):
     early = before it, expired = after it, bad = unreadable date (never posted; check_scripts.py reports it)."""
     try:
         a, b = _utc(sc.get("post_from")), _utc(sc.get("post_until"))
+        if b and re.fullmatch(r"\d{4}-\d\d-\d\d", str(sc["post_until"]).strip()): b += dt.timedelta(days=1)  # a bare date counts to its end
     except ValueError:
         return "bad"
     if not a and not b: return "open"
