@@ -13,7 +13,6 @@ on:
       channel: {description: 'Channel folder for shorts', default: facts, type: string}
       mode: {description: 'sheets = candidate clips, render = dry render', default: sheets, type: choice, options: [sheets, render]}
       pins: {description: 'render: pins file in the repo (empty = the clips already in the scripts)', default: '', type: string}
-  push: {branches: [sprint/visual-source-layer], paths: [.github/clip-request.env]}   # TEMP
 permissions: {contents: write}
 concurrency: {group: clip-candidates}   # one at a time: they share the hourly Pexels allowance
 env:
@@ -28,7 +27,6 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
-      - {if: github.event_name == 'push', run: cat .github/clip-request.env >> $GITHUB_ENV}   # TEMP
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
