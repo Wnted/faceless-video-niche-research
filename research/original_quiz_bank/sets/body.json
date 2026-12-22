@@ -1,0 +1,859 @@
+[
+ {
+  "id": "body-01",
+  "theme": "The Human Body",
+  "q": "What is the hardest tissue in the human body?",
+  "options": [
+   "Fingernail",
+   "Bone",
+   "Cartilage",
+   "Tooth enamel"
+  ],
+  "answer": "Tooth enamel",
+  "difficulty": 1,
+  "why": "Once a tooth has formed, no living cells are left in this layer, so it never grows back.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7312198/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-02",
+  "theme": "The Human Body",
+  "q": "Which muscle jerks when you get the hiccups?",
+  "options": [
+   "Hamstring",
+   "Diaphragm",
+   "Biceps",
+   "Trapezius"
+  ],
+  "answer": "Diaphragm",
+  "difficulty": 1,
+  "why": "Right after the jerk your vocal cords snap shut, and that is what makes the hic sound.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30855813/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-03",
+  "theme": "The Human Body",
+  "q": "How many chambers does the human heart have?",
+  "options": [
+   "6",
+   "3",
+   "4",
+   "2"
+  ],
+  "answer": "4",
+  "difficulty": 1,
+  "why": "Before birth, a small opening between two of them lets blood skip the lungs, which are still unused.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29262022/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-04",
+  "theme": "The Human Body",
+  "q": "Which big joint pops out of its socket most often?",
+  "options": [
+   "Knee",
+   "Elbow",
+   "Shoulder",
+   "Hip"
+  ],
+  "answer": "Shoulder",
+  "difficulty": 1,
+  "why": "It moves more freely than any other joint, and a very shallow socket is the price for that.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4234300/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-05",
+  "theme": "The Human Body",
+  "q": "Which organ stores bile between meals?",
+  "options": [
+   "Spleen",
+   "Pancreas",
+   "Gallbladder",
+   "Kidney"
+  ],
+  "answer": "Gallbladder",
+  "difficulty": 1,
+  "why": "People can live without it, because bile then simply trickles from the liver straight into the gut.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13199440/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-06",
+  "theme": "The Human Body",
+  "q": "Where do adults make their red blood cells?",
+  "options": [
+   "Stomach",
+   "Heart",
+   "Lungs",
+   "Bone marrow"
+  ],
+  "answer": "Bone marrow",
+  "difficulty": 1,
+  "why": "The daily quota is around 280 billion new ones, which works out at about three million every second.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31194329/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-07",
+  "theme": "The Human Body",
+  "q": "Which vitamin does your skin make in sunlight?",
+  "options": [
+   "Vitamin A",
+   "Vitamin C",
+   "Vitamin B12",
+   "Vitamin D"
+  ],
+  "answer": "Vitamin D",
+  "difficulty": 1,
+  "why": "It really acts more like a hormone, because a true vitamin is something your body cannot make.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34698034/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-08",
+  "theme": "The Human Body",
+  "q": "Which protein are hair and nails mainly made of?",
+  "options": [
+   "Hemoglobin",
+   "Collagen",
+   "Keratin",
+   "Insulin"
+  ],
+  "answer": "Keratin",
+  "difficulty": 1,
+  "why": "Feathers and the horns of animals are built from this same tough material.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30114294/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-09",
+  "theme": "The Human Body",
+  "q": "What are the soft spots on a baby's skull called?",
+  "options": [
+   "Tonsils",
+   "Fontanelles",
+   "Ventricles",
+   "Follicles"
+  ],
+  "answer": "Fontanelles",
+  "difficulty": 1,
+  "why": "They sit between loose skull plates, which can shift so the head fits through the birth canal.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31194354/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-10",
+  "theme": "The Human Body",
+  "q": "Which metal lets your blood carry oxygen?",
+  "options": [
+   "Silver",
+   "Zinc",
+   "Iron",
+   "Copper"
+  ],
+  "answer": "Iron",
+  "difficulty": 1,
+  "why": "Your body cannot make any, so it salvages the supply inside worn-out blood cells and uses it again.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31082013/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-11",
+  "theme": "The Human Body",
+  "q": "Which blood vessels carry blood back to the heart?",
+  "options": [
+   "Arterioles",
+   "Arteries",
+   "Veins",
+   "Capillaries"
+  ],
+  "answer": "Veins",
+  "difficulty": 1,
+  "why": "Many of them contain one-way valves, so blood climbing up your legs cannot slide back down.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29262226/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-12",
+  "theme": "The Human Body",
+  "q": "Which hormone surges when something scares you?",
+  "options": [
+   "Insulin",
+   "Estrogen",
+   "Adrenaline",
+   "Melatonin"
+  ],
+  "answer": "Adrenaline",
+  "difficulty": 1,
+  "why": "It pours out of two small glands that sit right on top of your kidneys.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32491439/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-13",
+  "theme": "The Human Body",
+  "q": "What does the taste called umami mean?",
+  "options": [
+   "Sour",
+   "Savory",
+   "Spicy",
+   "Bitter"
+  ],
+  "answer": "Savory",
+  "difficulty": 1,
+  "why": "Human breast milk is naturally rich in it, so many babies meet this flavor right after birth.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6566792/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-14",
+  "theme": "The Human Body",
+  "q": "What is another name for your third molars?",
+  "options": [
+   "Wisdom teeth",
+   "Buck teeth",
+   "Milk teeth",
+   "Eye teeth"
+  ],
+  "answer": "Wisdom teeth",
+  "difficulty": 1,
+  "why": "Worldwide, more than one person in five never grows a full set, because some simply never form.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25883107/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-15",
+  "theme": "The Human Body",
+  "q": "Which acid does your stomach make to digest food?",
+  "options": [
+   "Lactic acid",
+   "Sulfuric acid",
+   "Citric acid",
+   "Hydrochloric acid"
+  ],
+  "answer": "Hydrochloric acid",
+  "difficulty": 1,
+  "why": "A layer of mucus less than a millimeter thick is what keeps it from burning the stomach itself.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11552272/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-16",
+  "theme": "The Human Body",
+  "q": "Which pigment do skin cells collect during a suntan?",
+  "options": [
+   "Bilirubin",
+   "Melanin",
+   "Hemoglobin",
+   "Carotene"
+  ],
+  "answer": "Melanin",
+  "difficulty": 1,
+  "why": "Skin cells pile it above their nucleus like a tiny parasol, to shield the DNA from the sun.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/14632200/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-17",
+  "theme": "The Human Body",
+  "q": "Which organ can regrow after surgeons remove half of it?",
+  "options": [
+   "Pancreas",
+   "Lung",
+   "Liver",
+   "Heart"
+  ],
+  "answer": "Liver",
+  "difficulty": 1,
+  "why": "The ancient Greeks had a myth about it, in which Prometheus kept growing his back.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7665117/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-18",
+  "theme": "The Human Body",
+  "q": "Which body part holds the sensors that keep you balanced?",
+  "options": [
+   "Inner ear",
+   "Tongue",
+   "Nose",
+   "Throat"
+  ],
+  "answer": "Inner ear",
+  "difficulty": 1,
+  "why": "Fluid in there keeps moving after you stop spinning, so the world still seems to turn.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30855919/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-19",
+  "theme": "The Human Body",
+  "q": "Which part of your eye takes oxygen straight from the air?",
+  "options": [
+   "Optic nerve",
+   "Iris",
+   "Cornea",
+   "Retina"
+  ],
+  "answer": "Cornea",
+  "difficulty": 2,
+  "why": "It has no blood vessels to feed it, and that is partly why it stays see-through.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8690994/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-20",
+  "theme": "The Human Body",
+  "q": "Which gas makes up most of the air you breathe out?",
+  "options": [
+   "Carbon dioxide",
+   "Water vapor",
+   "Nitrogen",
+   "Oxygen"
+  ],
+  "answer": "Nitrogen",
+  "difficulty": 2,
+  "why": "Your body has no use for it, so it flows out in the same amount it came in.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4665550/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Carbon dioxide",
+  "image_key": "emoji:💨"
+ },
+ {
+  "id": "body-21",
+  "theme": "The Human Body",
+  "q": "How many pairs of ribs do people normally have?",
+  "options": [
+   "8",
+   "12",
+   "10",
+   "14"
+  ],
+  "answer": "12",
+  "difficulty": 2,
+  "why": "The lowest two pairs are called floating, because they never reach the breastbone at the front.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30855912/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-22",
+  "theme": "The Human Body",
+  "q": "How many vertebrae are in the human neck?",
+  "options": [
+   "12",
+   "5",
+   "9",
+   "7"
+  ],
+  "answer": "7",
+  "difficulty": 2,
+  "why": "A giraffe has the same number in its neck, only each one is far longer.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33443310/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦒"
+ },
+ {
+  "id": "body-23",
+  "theme": "The Human Body",
+  "q": "What does the enzyme amylase in your saliva break down?",
+  "options": [
+   "Starch",
+   "Fiber",
+   "Fat",
+   "Protein"
+  ],
+  "answer": "Starch",
+  "difficulty": 2,
+  "why": "That is why plain rice or bread starts to taste slightly sweet if you keep chewing it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30855909/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-24",
+  "theme": "The Human Body",
+  "q": "What is the medical name for your collarbone?",
+  "options": [
+   "Scapula",
+   "Sternum",
+   "Clavicle",
+   "Humerus"
+  ],
+  "answer": "Clavicle",
+  "difficulty": 2,
+  "why": "It is the first bone to harden in the womb, yet among the last to finish growing.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355126/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-25",
+  "theme": "The Human Body",
+  "q": "Which nerve tingles when you hit your funny bone?",
+  "options": [
+   "Radial nerve",
+   "Sciatic nerve",
+   "Ulnar nerve",
+   "Median nerve"
+  ],
+  "answer": "Ulnar nerve",
+  "difficulty": 2,
+  "why": "It squeezes through a tunnel at the elbow, the second most common place to get a trapped nerve.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9476617/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-26",
+  "theme": "The Human Body",
+  "q": "How many chromosomes are in a typical human skin cell?",
+  "options": [
+   "46",
+   "44",
+   "23",
+   "48"
+  ],
+  "answer": "46",
+  "difficulty": 2,
+  "why": "For more than thirty years scientists believed it was 48, until a careful count was published in 1956.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16463025/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-27",
+  "theme": "The Human Body",
+  "q": "How many teeth are in a full set of baby teeth?",
+  "options": [
+   "16",
+   "24",
+   "20",
+   "28"
+  ],
+  "answer": "20",
+  "difficulty": 2,
+  "why": "They start forming only six to eight weeks into pregnancy, long before the first one shows.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10808204/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-28",
+  "theme": "The Human Body",
+  "q": "Which vitamin does your blood need to clot?",
+  "options": [
+   "Vitamin K",
+   "Vitamin A",
+   "Vitamin D",
+   "Vitamin E"
+  ],
+  "answer": "Vitamin K",
+  "difficulty": 2,
+  "why": "Its letter comes from koagulation, the Danish spelling chosen by the scientist who discovered it.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5585988/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-29",
+  "theme": "The Human Body",
+  "q": "What does a red blood cell throw out as it matures?",
+  "options": [
+   "Its hemoglobin",
+   "Its iron",
+   "Its cell wall",
+   "Its nucleus"
+  ],
+  "answer": "Its nucleus",
+  "difficulty": 2,
+  "why": "Other cells swallow the discarded part, and the emptied cell then works for about 120 days.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5288342/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-30",
+  "theme": "The Human Body",
+  "q": "Which organ makes your left lung smaller than your right?",
+  "options": [
+   "Spleen",
+   "Liver",
+   "Heart",
+   "Stomach"
+  ],
+  "answer": "Heart",
+  "difficulty": 2,
+  "why": "The left one also has only two lobes instead of three, plus a notch in its front edge.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222489/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-31",
+  "theme": "The Human Body",
+  "q": "Which element makes up most of your body weight?",
+  "options": [
+   "Oxygen",
+   "Calcium",
+   "Carbon",
+   "Hydrogen"
+  ],
+  "answer": "Oxygen",
+  "difficulty": 2,
+  "why": "You are roughly two thirds water, and this gas supplies most of the weight of water.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782691/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-32",
+  "theme": "The Human Body",
+  "q": "Which is the largest single muscle in your body?",
+  "options": [
+   "Chest (pectoralis major)",
+   "Buttock (gluteus maximus)",
+   "Shoulder (deltoid)",
+   "Calf (gastrocnemius)"
+  ],
+  "answer": "Buttock (gluteus maximus)",
+  "difficulty": 2,
+  "why": "It mostly rests during a gentle walk and only really fires up when you run.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670060/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-33",
+  "theme": "The Human Body",
+  "q": "What leaves the eyeball at your blind spot?",
+  "options": [
+   "The optic nerve",
+   "An eyelid muscle",
+   "The tear duct",
+   "The lens"
+  ],
+  "answer": "The optic nerve",
+  "difficulty": 2,
+  "why": "Your brain paints over the gap with the colors and textures around it, so you never notice.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/17034833/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-34",
+  "theme": "The Human Body",
+  "q": "Which organ holds a reserve of red blood cells?",
+  "options": [
+   "Spleen",
+   "Pancreas",
+   "Thyroid",
+   "Gallbladder"
+  ],
+  "answer": "Spleen",
+  "difficulty": 2,
+  "why": "The Bajau people of Southeast Asia evolved unusually big ones, which helps them on long dives.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29677510/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-35",
+  "theme": "The Human Body",
+  "q": "Where on your tongue can you taste sweet things?",
+  "options": [
+   "Only at the sides",
+   "All over it",
+   "Only at the back",
+   "Only at the tip"
+  ],
+  "answer": "All over it",
+  "difficulty": 2,
+  "why": "The tongue map in old textbooks came from a wrong translation of a German study.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3592606/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Only at the tip"
+ },
+ {
+  "id": "body-36",
+  "theme": "The Human Body",
+  "q": "What forms inside a knuckle when it cracks?",
+  "options": [
+   "A tiny fracture",
+   "A salt crystal",
+   "A gas bubble",
+   "A blood clot"
+  ],
+  "answer": "A gas bubble",
+  "difficulty": 2,
+  "why": "One doctor cracked only his left hand every day for fifty years, and neither hand got arthritis.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-37",
+  "theme": "The Human Body",
+  "q": "What shrinks inside wet fingertips to make them wrinkle?",
+  "options": [
+   "Bones",
+   "Sweat glands",
+   "Blood vessels",
+   "Fat cells"
+  ],
+  "answer": "Blood vessels",
+  "difficulty": 2,
+  "why": "Nerves control it, so doctors can use a soak in water to test whether those nerves still work.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/15095056/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🛁"
+ },
+ {
+  "id": "body-38",
+  "theme": "The Human Body",
+  "q": "Which small pouch hangs from the large intestine?",
+  "options": [
+   "Gallbladder",
+   "Spleen",
+   "Appendix",
+   "Duodenum"
+  ],
+  "answer": "Appendix",
+  "difficulty": 2,
+  "why": "It may be a safe house where good gut bacteria hide, ready to return after an illness.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12128343/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-39",
+  "theme": "The Human Body",
+  "q": "Which of these bones touches no other bone?",
+  "options": [
+   "Breastbone",
+   "Hyoid",
+   "Coccyx",
+   "Collarbone"
+  ],
+  "answer": "Hyoid",
+  "difficulty": 3,
+  "why": "It hangs in the front of your neck from muscles that also run to your tongue and throat.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30969548/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-40",
+  "theme": "The Human Body",
+  "q": "Where does your body make most of its serotonin?",
+  "options": [
+   "In the skin",
+   "In the heart",
+   "In the brain",
+   "In the gut"
+  ],
+  "answer": "In the gut",
+  "difficulty": 3,
+  "why": "Around 95 percent comes from there, but it cannot easily cross over into the brain.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34360695/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "In the brain"
+ },
+ {
+  "id": "body-41",
+  "theme": "The Human Body",
+  "q": "Which part of your brain is named after the seahorse?",
+  "options": [
+   "Amygdala",
+   "Hippocampus",
+   "Thalamus",
+   "Cerebellum"
+  ],
+  "answer": "Hippocampus",
+  "difficulty": 3,
+  "why": "The anatomist who named it could not decide, and also said it looked like a white silkworm.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5674916/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-42",
+  "theme": "The Human Body",
+  "q": "Which sense skips the thalamus, the brain's relay station?",
+  "options": [
+   "Smell",
+   "Touch",
+   "Hearing",
+   "Sight"
+  ],
+  "answer": "Smell",
+  "difficulty": 3,
+  "why": "It feeds straight into areas for emotion and memory, so one whiff can bring back a childhood moment.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9877075/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-43",
+  "theme": "The Human Body",
+  "q": "Which nerve gets its name from the Latin for wandering?",
+  "options": [
+   "Femoral nerve",
+   "Facial nerve",
+   "Vagus nerve",
+   "Sciatic nerve"
+  ],
+  "answer": "Vagus nerve",
+  "difficulty": 3,
+  "why": "It roams from the brain to the gut, and about 80 percent of its fibers report back up.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9093220/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-44",
+  "theme": "The Human Body",
+  "q": "Which artery carries oxygen-poor blood?",
+  "options": [
+   "Renal artery",
+   "Carotid artery",
+   "Pulmonary artery",
+   "Coronary artery"
+  ],
+  "answer": "Pulmonary artery",
+  "difficulty": 3,
+  "why": "Its partner breaks the usual rule too, because the vein back from the lungs carries oxygen-rich blood.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30085539/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-45",
+  "theme": "The Human Body",
+  "q": "Where are your sweat glands packed most tightly?",
+  "options": [
+   "In your armpits",
+   "On your chest",
+   "On your fingers",
+   "On your back"
+  ],
+  "answer": "On your fingers",
+  "difficulty": 3,
+  "why": "Each square centimeter there can hold about 530, while an armpit has only around 90.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3710196/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "In your armpits"
+ },
+ {
+  "id": "body-46",
+  "theme": "The Human Body",
+  "q": "Which type of cell is the most common in your body?",
+  "options": [
+   "Red blood cells",
+   "Skin cells",
+   "Fat cells",
+   "Nerve cells"
+  ],
+  "answer": "Red blood cells",
+  "difficulty": 3,
+  "why": "They are so tiny that they make up 84 percent of the count but little of your weight.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-47",
+  "theme": "The Human Body",
+  "q": "How does most of the fat you lose leave your body?",
+  "options": [
+   "In your breath",
+   "In your stool",
+   "In your sweat",
+   "In your urine"
+  ],
+  "answer": "In your breath",
+  "difficulty": 3,
+  "why": "Burning it turns about 84 percent of its mass into carbon dioxide, and the rest into water.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6755313/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-48",
+  "theme": "The Human Body",
+  "q": "Which mineral is the most abundant in your body?",
+  "options": [
+   "Iron",
+   "Magnesium",
+   "Calcium",
+   "Potassium"
+  ],
+  "answer": "Calcium",
+  "difficulty": 3,
+  "why": "About 99 percent of it is locked up in your bones and teeth.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4337919/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-49",
+  "theme": "The Human Body",
+  "q": "What makes people with ACHOO syndrome sneeze?",
+  "options": [
+   "Fast spinning",
+   "Bright light",
+   "Being tickled",
+   "Loud noise"
+  ],
+  "answer": "Bright light",
+  "difficulty": 3,
+  "why": "It runs in families, and one scooter rider crashed three times in three months because of it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/41619396/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-50",
+  "theme": "The Human Body",
+  "q": "What is borborygmi the medical word for?",
+  "options": [
+   "Snoring",
+   "Hiccups",
+   "Cracking knuckles",
+   "Stomach rumbling"
+  ],
+  "answer": "Stomach rumbling",
+  "difficulty": 3,
+  "why": "Between meals, your gut squeezes in slow waves that do the housekeeping and make the noise.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13677432/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ }
+]
