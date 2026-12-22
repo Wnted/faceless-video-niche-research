@@ -302,7 +302,8 @@ def recent(ch=None):
 
 def out_dir():
     a = sys.argv
-    return ROOT / a[a.index("--out") + 1] if "--out" in a[:-1] else None
+    if "--out" in a[:-1]: return ROOT / a[a.index("--out") + 1]
+    return ROOT / "out" if Path(a[0]).stem.startswith("longform") else None  # a long-form renders its parts in a temp directory
 
 
 def video_id(out_path):

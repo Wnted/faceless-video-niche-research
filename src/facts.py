@@ -550,6 +550,6 @@ LAST_FRAME = None  # clean frame (jpg) of the last build()'s first stock clip, o
 
 def credit():
     """Stock footage credit line for the description, naming the sources actually used."""
-    names = [n for k, n in (("pb", "Pixabay"), ("px", "Pexels")) if k in LAST_SOURCES]
+    names = [n for k, n in (("pb", "Pixabay"), ("px", "Pexels")) if k in LAST_SOURCES or n in CS.SOURCES]  # CS.SOURCES: every part of a long-form, not only the last
     names += [n for n in CS.SOURCES if n not in ("Pixabay", "Pexels")]  # NASA etc., noted by the clip providers
     return f"Video clips: {' and '.join(names)}." if names else ""
