@@ -31,6 +31,9 @@ WARNING = re.compile(r"account (?:has been |is |was )?(?:temporarily |permanentl
 CAPTCHA = "#captcha-verify-container-main-page, .captcha-verify-container, #captcha-verify-image, .captcha_verify_container"
 
 
+FAILKEY = "v3:"   # raise after a fix, so a video that failed on the old code gets new tries
+
+
 class NeedsLogin(Exception): pass
 class Warned(Exception): pass
 
@@ -176,17 +179,38 @@ def check(page):
         raise Warned(m.group(0))
 
 
+MODAL = '.TUXModal, .common-modal, [role="dialog"], .TUXModal-overlay'
+
+
+def modal_text(page):
+    try:
+        return " / ".join(re.sub(r"\s+", " ", t).strip()[:200] for t in page.locator(MODAL).locator("visible=true").all_inner_texts() if t.strip())[:300]
+    except Exception:
+        return ""
+
+
+def press(loc):
+    for i in range(loc.count()):
+        try:
+            if loc.nth(i).is_visible():
+                loc.nth(i).evaluate("e => e.click()")   # works even while the box is sliding in
+                time.sleep(0.7)
+                return True
+        except Exception:
+            pass
+    return False
+
+
 def dismiss(page):
-    """Close tours and the 'automatic content checks' offer. Never touches Post, Discard or Leave."""
-    for name in ("Got it", "Not now", "Cancel"):
-        b = page.get_by_role("button", name=name, exact=True)
-        for i in range(b.count()):
-            try:
-                if b.nth(i).is_visible():
-                    b.nth(i).evaluate("e => e.click()")   # works even while the tip is sliding in
-                    time.sleep(0.7)
-            except Exception:
-                pass
+    """Close tips and the 'automatic content checks' offer. The page has its own Cancel (= stop the upload), so
+    Cancel is only pressed inside a box about content checks, and a box asking to stop or leave gets No."""
+    press(page.get_by_role("button", name="Got it", exact=True))
+    txt = modal_text(page)
+    box = page.locator(MODAL)
+    if re.search(r"content check|automatic(?:ally)? check|copyright check", txt, re.I):
+        press(box.get_by_role("button", name=re.compile(r"^(Cancel|Not now|No)$")))
+    elif re.search(r"cancel|discard|leave|exit|stop", txt, re.I):
+        press(box.get_by_role("button", name="No", exact=True))
 
 
 def click(page, loc, tries=6):
@@ -262,12 +286,13 @@ def upload(video, desc, tags, press_post=True):
             raise
         except Exception as e:
             cover = " ".join(x.strip()[:160] for x in str(e).splitlines() if "intercepts pointer" in x)[:200]
+            box = modal_text(page)
             try:
                 names = page.locator("button:visible").all_inner_texts()[:25]
                 page.screenshot(path=str(DATA / "last_error.png"))
             except Exception:
                 names = []
-            raise RuntimeError(f"{type(e).__name__}: {str(e).splitlines()[0][:120]} {cover} | page {page.url.split('?')[0]} | buttons {names}")
+            raise RuntimeError(f"{type(e).__name__}: {str(e).splitlines()[0][:120]} {cover} | page {page.url.split('?')[0]} | box '{box}' | buttons {names}")
         finally:
             ctx.close()
 
@@ -314,7 +339,7 @@ def main():
         save_state(state)
         log(f"{tag}: no mp4, skipped")
         return 0
-    if state.get("fails", {}).get(tag, 0) >= 3:
+    if state.get("fails", {}).get(FAILKEY + tag, 0) >= 3:
         log(f"{tag}: failed 3 times, waiting for the next video")
         return 1
     path = DATA / vid["name"]
@@ -335,7 +360,7 @@ def main():
     except Unconfirmed:
         result = "PROBABLY POSTED (TikTok did not confirm)"
     except Exception as e:
-        state.setdefault("fails", {})[tag] = state.get("fails", {}).get(tag, 0) + 1
+        state.setdefault("fails", {})[FAILKEY + tag] = state.get("fails", {}).get(FAILKEY + tag, 0) + 1
         save_state(state)
         report(f"{tag}: FAILED {str(e)[:600]}")
         return 1
