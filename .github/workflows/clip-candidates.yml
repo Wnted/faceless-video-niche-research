@@ -11,7 +11,6 @@ on:
       channel: {description: 'Channel folder for shorts', default: facts, type: string}
       mode: {description: 'sheets = candidate clips, render = dry render', default: sheets, type: choice, options: [sheets, render]}
       pins: {description: 'render: pins file in the repo (empty = the clips already in the scripts)', default: '', type: string}
-  push: {branches: [sprint/visual-source-layer], paths: [.github/clip-request.env]}   # TEMP
 permissions: {contents: write}
 concurrency: {group: clip-candidates}   # one at a time: they share the hourly Pexels allowance
 env:
@@ -26,7 +25,6 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
-      - {if: github.event_name == 'push', run: cat .github/clip-request.env >> $GITHUB_ENV}   # TEMP
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -51,16 +49,6 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
           python tools/clip_candidates.py render --channel "$CHANNEL" --ids "$IDS" --pins "$PINS" --out out
-      - name: TEMP time against main
-        if: github.event_name == 'push' && env.MODE == 'render'
-        env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
-        run: |
-          git fetch -q --depth=1 origin main && git worktree add -q base origin/main && ln -s $PWD/models base/models
-          python tools/clip_candidates.py render --src base/src --ids "$IDS" --out t-base
-          python tools/clip_candidates.py render --ids "$IDS" --out t-new
-          python tools/clip_candidates.py render --src base/src --ids "$IDS" --out t-base2
-          for d in base new base2; do cp t-$d/clips.json out/timing-$d.json; done
-          for i in ${IDS//,/ }; do cp t-new/$i-sheet.jpg out/$i-searched-sheet.jpg; done
       - name: Save to a draft release
         if: always() && hashFiles('out/*') != ''
         env: {GH_TOKEN: "${{ github.token }}"}
