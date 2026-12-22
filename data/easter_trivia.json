@@ -1,0 +1,760 @@
+[
+ {
+  "name": "Easter Traditions",
+  "questions": [
+   {
+    "q": "What do children hunt for on Easter morning?",
+    "answer": "Easter eggs",
+    "options": [
+     "Easter eggs",
+     "Easter cards",
+     "Pine cones",
+     "Seashells"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Egg_hunt"
+   },
+   {
+    "q": "On which day of the week is Easter always celebrated?",
+    "answer": "Sunday",
+    "options": [
+     "Sunday",
+     "Saturday",
+     "Monday",
+     "Friday"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Easter"
+   },
+   {
+    "q": "Which spiced buns with a cross on top are eaten on Good Friday?",
+    "answer": "Hot cross buns",
+    "options": [
+     "Hot cross buns",
+     "Chelsea buns",
+     "Cinnamon rolls",
+     "Bagels"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Hot_cross_bun"
+   },
+   {
+    "q": "What is the 40-day season before Easter called?",
+    "answer": "Lent",
+    "options": [
+     "Lent",
+     "Advent",
+     "Epiphany",
+     "Pentecost"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Lent"
+   },
+   {
+    "q": "What is the Sunday one week before Easter called?",
+    "answer": "Palm Sunday",
+    "options": [
+     "Palm Sunday",
+     "Rose Sunday",
+     "Low Sunday",
+     "Trinity Sunday"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Palm_Sunday"
+   },
+   {
+    "q": "Which white, trumpet-shaped flower is a popular Easter decoration?",
+    "answer": "The lily",
+    "options": [
+     "The lily",
+     "The rose",
+     "The tulip",
+     "The sunflower"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Lilium_longiflorum"
+   },
+   {
+    "q": "Pancake Day, the day before Lent begins, has which official name?",
+    "answer": "Shrove Tuesday",
+    "options": [
+     "Shrove Tuesday",
+     "Ash Tuesday",
+     "Holy Tuesday",
+     "Fat Monday"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Shrove_Tuesday"
+   },
+   {
+    "q": "Which famous event on the White House South Lawn takes place on Easter Monday?",
+    "answer": "The Easter Egg Roll",
+    "options": [
+     "The Easter Egg Roll",
+     "The Bunny Parade",
+     "The Spring Ball",
+     "The Lily Fair"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/White_House_Easter_Egg_Roll"
+   },
+   {
+    "q": "What is the Thursday before Easter called?",
+    "answer": "Maundy Thursday",
+    "options": [
+     "Maundy Thursday",
+     "Ash Thursday",
+     "Palm Thursday",
+     "Shrove Thursday"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Maundy_Thursday"
+   },
+   {
+    "q": "In which game do players knock hard-boiled eggs together, trying to crack the other egg?",
+    "answer": "Egg tapping",
+    "options": [
+     "Egg tapping",
+     "Egg rolling",
+     "Egg and spoon",
+     "Egg toss"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Egg_tapping"
+   }
+  ]
+ },
+ {
+  "name": "Eggs & Chocolate",
+  "questions": [
+   {
+    "q": "Most Easter eggs sold in stores are made of what?",
+    "answer": "Chocolate",
+    "options": [
+     "Chocolate",
+     "Marzipan",
+     "Jelly",
+     "Toffee"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Easter_egg"
+   },
+   {
+    "q": "Which bird lays the eggs that families usually dye and decorate at Easter?",
+    "answer": "The hen",
+    "options": [
+     "The hen",
+     "The duck",
+     "The goose",
+     "The ostrich"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Easter_egg"
+   },
+   {
+    "q": "Peeps, the famous American marshmallow candy, were first shaped like what?",
+    "answer": "Baby chicks",
+    "options": [
+     "Baby chicks",
+     "Bunnies",
+     "Eggs",
+     "Lambs"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Peeps"
+   },
+   {
+    "q": "Which chocolate brand name is on the wrapper of the famous Creme Egg?",
+    "answer": "Cadbury",
+    "options": [
+     "Cadbury",
+     "Nestlé",
+     "Lindt",
+     "Mars"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Creme_Egg"
+   },
+   {
+    "q": "The gooey fondant inside a Creme Egg is colored to look like what?",
+    "answer": "Egg yolk and white",
+    "options": [
+     "Egg yolk and white",
+     "Melted ice cream",
+     "Honey",
+     "Caramel"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Creme_Egg"
+   },
+   {
+    "q": "Before store-bought dyes, the skins of which vegetable were used to color eggs red-brown?",
+    "answer": "Onions",
+    "options": [
+     "Onions",
+     "Carrots",
+     "Potatoes",
+     "Garlic"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Easter_egg"
+   },
+   {
+    "q": "Which jeweler made famous jeweled Easter eggs for the Russian royal family?",
+    "answer": "Fabergé",
+    "options": [
+     "Fabergé",
+     "Cartier",
+     "Tiffany",
+     "Bulgari"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Faberg%C3%A9_egg",
+    "say_answer": "fabber-zhay"
+   },
+   {
+    "q": "What is a Ukrainian Easter egg decorated with beeswax and dyes called?",
+    "answer": "A pysanka",
+    "options": [
+     "A pysanka",
+     "A matryoshka",
+     "A babushka",
+     "A kokoshnik"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Pysanka",
+    "say_answer": "a pih-sahnka"
+   },
+   {
+    "q": "The Guinness record for the biggest chocolate Easter egg, over 15,000 pounds, was set in which country?",
+    "answer": "Italy",
+    "options": [
+     "Italy",
+     "Belgium",
+     "Switzerland",
+     "Brazil"
+    ],
+    "difficulty": "hard",
+    "source": "https://guinnessworldrecords.com/world-records/largest-chocolate-easter-egg"
+   },
+   {
+    "q": "The first video game secret to be called an Easter egg was a hidden room in the 1980 Atari game Adventure. What did it show?",
+    "answer": "The designer's name",
+    "options": [
+     "The designer's name",
+     "A chocolate egg",
+     "A dancing bunny",
+     "A cheat code"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Adventure_(1980_video_game)"
+   }
+  ]
+ },
+ {
+  "name": "The Easter Bunny",
+  "questions": [
+   {
+    "q": "Which cartoon rabbit asks 'Eh, what's up, Doc?'",
+    "answer": "Bugs Bunny",
+    "options": [
+     "Bugs Bunny",
+     "Roger Rabbit",
+     "Thumper",
+     "Peter Rabbit"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Bugs_Bunny"
+   },
+   {
+    "q": "Which Beatrix Potter rabbit wore a blue jacket and raided Mr. McGregor's garden?",
+    "answer": "Peter Rabbit",
+    "options": [
+     "Peter Rabbit",
+     "Benjamin Bunny",
+     "Thumper",
+     "Br'er Rabbit"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Peter_Rabbit"
+   },
+   {
+    "q": "Which part of a rabbit's body keeps growing for its whole life?",
+    "answer": "Its teeth",
+    "options": [
+     "Its teeth",
+     "Its ears",
+     "Its tail",
+     "Its whiskers"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Rabbit"
+   },
+   {
+    "q": "What is a baby rabbit called?",
+    "answer": "A kit",
+    "options": [
+     "A kit",
+     "A cub",
+     "A fawn",
+     "A calf"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Rabbit"
+   },
+   {
+    "q": "The egg-bringing Easter hare, the 'Osterhase', comes from the folklore of which country?",
+    "answer": "Germany",
+    "options": [
+     "Germany",
+     "Spain",
+     "England",
+     "Poland"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Easter_Bunny",
+    "say": "The egg-bringing Easter hare, the 'oh-ster-hahzuh', comes from the folklore of which country?"
+   },
+   {
+    "q": "German immigrants brought the Easter hare to which American colony in the 1700s?",
+    "answer": "Pennsylvania",
+    "options": [
+     "Pennsylvania",
+     "Virginia",
+     "Georgia",
+     "Massachusetts"
+    ],
+    "difficulty": "medium",
+    "source": "https://blogs.loc.gov/folklife/2016/03/easter-bunny/"
+   },
+   {
+    "q": "Which threatened Australian marsupial is sold as a chocolate alternative to the bunny?",
+    "answer": "The bilby",
+    "options": [
+     "The bilby",
+     "The koala",
+     "The wombat",
+     "The wallaby"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Easter_Bilby"
+   },
+   {
+    "q": "In parts of Switzerland, which bird was said to bring the Easter eggs?",
+    "answer": "The cuckoo",
+    "options": [
+     "The cuckoo",
+     "The stork",
+     "The owl",
+     "The swan"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.bluewin.ch/en/people/why-is-it-a-bunny-that-brings-easter-eggs-li.2638342"
+   },
+   {
+    "q": "In parts of the German region of Westphalia, which animal used to bring the Easter eggs?",
+    "answer": "A fox",
+    "options": [
+     "A fox",
+     "A deer",
+     "A badger",
+     "A squirrel"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.bluewin.ch/en/people/why-is-it-a-bunny-that-brings-easter-eggs-li.2638342"
+   },
+   {
+    "q": "Baby rabbits are born blind and bald. How are baby hares born?",
+    "answer": "With fur and open eyes",
+    "options": [
+     "With fur and open eyes",
+     "With fur but closed eyes",
+     "Bald with open eyes",
+     "Inside eggs"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Hare"
+   }
+  ]
+ },
+ {
+  "name": "Easter Around the World",
+  "questions": [
+   {
+    "q": "In Greece, Easter eggs are traditionally dyed which color?",
+    "answer": "Red",
+    "options": [
+     "Red",
+     "Blue",
+     "Green",
+     "Gold"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Easter_egg"
+   },
+   {
+    "q": "In Bermuda, what do families fly on Good Friday?",
+    "answer": "Kites",
+    "options": [
+     "Kites",
+     "Flags",
+     "Balloons",
+     "Paper planes"
+    ],
+    "difficulty": "easy",
+    "source": "https://www.abta.com/10-unusual-easter-traditions-around-world-youve-never-heard"
+   },
+   {
+    "q": "In France, children are told that which flying objects bring their Easter eggs?",
+    "answer": "Church bells",
+    "options": [
+     "Church bells",
+     "Doves",
+     "Angels",
+     "Butterflies"
+    ],
+    "difficulty": "easy",
+    "source": "https://www.thelocal.fr/20190415/6-ways-the-french-celebrate-easter"
+   },
+   {
+    "q": "In Sweden, children dress up for Easter as what?",
+    "answer": "Easter witches",
+    "options": [
+     "Easter witches",
+     "Easter elves",
+     "Easter pirates",
+     "Easter ghosts"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.abta.com/10-unusual-easter-traditions-around-world-youve-never-heard"
+   },
+   {
+    "q": "What are the giant stone statues on Easter Island called?",
+    "answer": "Moai",
+    "options": [
+     "Moai",
+     "Tiki",
+     "Totems",
+     "Menhirs"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Moai",
+    "say_answer": "mo-eye"
+   },
+   {
+    "q": "Easter Island belongs to which country today?",
+    "answer": "Chile",
+    "options": [
+     "Chile",
+     "Peru",
+     "New Zealand",
+     "Australia"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Easter_Island"
+   },
+   {
+    "q": "In Poland, on Easter Monday, people soak each other with what?",
+    "answer": "Water",
+    "options": [
+     "Water",
+     "Flour",
+     "Paint",
+     "Confetti"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/%C5%9Amigus-dyngus"
+   },
+   {
+    "q": "Every Easter Monday, the French town of Bessières cooks a giant what, using about 15,000 eggs?",
+    "answer": "Omelette",
+    "options": [
+     "Omelette",
+     "Cake",
+     "Quiche",
+     "Pancake"
+    ],
+    "difficulty": "medium",
+    "source": "https://www.nationalgeographic.com/travel/article/experience-the-festival-of-the-giant-omelette"
+   },
+   {
+    "q": "In Norway, 'påskekrim' is an Easter tradition of enjoying what?",
+    "answer": "Crime stories",
+    "options": [
+     "Crime stories",
+     "Ski races",
+     "Fishing trips",
+     "Ghost stories"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.abta.com/10-unusual-easter-traditions-around-world-youve-never-heard",
+    "say": "In Norway, 'poss-keh-krim' is an Easter tradition of enjoying what?"
+   },
+   {
+    "q": "In Florence, Italy, the Easter 'Scoppio del Carro' sets off fireworks on what?",
+    "answer": "An old cart",
+    "options": [
+     "An old cart",
+     "A bell tower",
+     "A boat",
+     "A bridge"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Scoppio_del_carro"
+   }
+  ]
+ },
+ {
+  "name": "Spring & Nature",
+  "questions": [
+   {
+    "q": "In the Northern Hemisphere, Easter falls in which season?",
+    "answer": "Spring",
+    "options": [
+     "Spring",
+     "Summer",
+     "Fall",
+     "Winter"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Easter"
+   },
+   {
+    "q": "Which yellow spring flower is also known by its Latin name, Narcissus?",
+    "answer": "The daffodil",
+    "options": [
+     "The daffodil",
+     "The tulip",
+     "The crocus",
+     "The buttercup"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Narcissus_(plant)"
+   },
+   {
+    "q": "What is a baby sheep called?",
+    "answer": "A lamb",
+    "options": [
+     "A lamb",
+     "A kid",
+     "A foal",
+     "A calf"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Lamb_and_mutton"
+   },
+   {
+    "q": "Which insect is a caterpillar before it grows wings?",
+    "answer": "The butterfly",
+    "options": [
+     "The butterfly",
+     "The beetle",
+     "The bee",
+     "The ladybug"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Butterfly"
+   },
+   {
+    "q": "Hedgehogs and dormice wake up in spring from a long winter sleep. What is it called?",
+    "answer": "Hibernation",
+    "options": [
+     "Hibernation",
+     "Migration",
+     "Molting",
+     "Pollination"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Hibernation"
+   },
+   {
+    "q": "Japan celebrates spring with 'hanami' picnics under which blossoms?",
+    "answer": "Cherry",
+    "options": [
+     "Cherry",
+     "Apple",
+     "Orange",
+     "Lemon"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Hanami"
+   },
+   {
+    "q": "In Western churches, Easter is the first Sunday after the first full moon on or after which event?",
+    "answer": "The spring equinox",
+    "options": [
+     "The spring equinox",
+     "The winter solstice",
+     "The new year",
+     "The first frost"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Date_of_Easter"
+   },
+   {
+    "q": "In the Northern Hemisphere, the spring equinox comes in which month?",
+    "answer": "March",
+    "options": [
+     "March",
+     "February",
+     "April",
+     "May"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/March_equinox"
+   },
+   {
+    "q": "On the day of the equinox, day and night are roughly what?",
+    "answer": "The same length",
+    "options": [
+     "The same length",
+     "Twice as long",
+     "Both very short",
+     "Both very long"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Equinox"
+   },
+   {
+    "q": "The church's calculated full moon that sets the date of Easter has which name?",
+    "answer": "The paschal full moon",
+    "options": [
+     "The paschal full moon",
+     "The harvest moon",
+     "The blue moon",
+     "The wolf moon"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Ecclesiastical_full_moon",
+    "say_answer": "the paskal full moon"
+   }
+  ]
+ },
+ {
+  "name": "Easter History",
+  "questions": [
+   {
+    "q": "For Christians, Easter celebrates which event?",
+    "answer": "The Resurrection of Jesus",
+    "options": [
+     "The Resurrection of Jesus",
+     "The birth of Jesus",
+     "The baptism of Jesus",
+     "The Last Supper"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/Easter"
+   },
+   {
+    "q": "Easter moves every year. In which month does it fall most often?",
+    "answer": "April",
+    "options": [
+     "April",
+     "March",
+     "May",
+     "February"
+    ],
+    "difficulty": "easy",
+    "source": "https://en.wikipedia.org/wiki/List_of_dates_for_Easter"
+   },
+   {
+    "q": "In Western churches, what is the earliest possible date for Easter Sunday?",
+    "answer": "March 22",
+    "options": [
+     "March 22",
+     "March 1",
+     "March 15",
+     "March 31"
+    ],
+    "difficulty": "medium",
+    "source": "https://aa.usno.navy.mil/faq/easter"
+   },
+   {
+    "q": "In Western churches, what is the latest possible date for Easter Sunday?",
+    "answer": "April 25",
+    "options": [
+     "April 25",
+     "April 30",
+     "April 20",
+     "April 15"
+    ],
+    "difficulty": "medium",
+    "source": "https://aa.usno.navy.mil/faq/easter"
+   },
+   {
+    "q": "The first Easter took place around which Jewish festival?",
+    "answer": "Passover",
+    "options": [
+     "Passover",
+     "Hanukkah",
+     "Purim",
+     "Yom Kippur"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Easter"
+   },
+   {
+    "q": "Which church council in AD 325 decided that all churches should celebrate Easter on the same Sunday?",
+    "answer": "The Council of Nicaea",
+    "options": [
+     "The Council of Nicaea",
+     "The Council of Trent",
+     "The Council of Ephesus",
+     "The Council of Florence"
+    ],
+    "difficulty": "medium",
+    "source": "https://en.wikipedia.org/wiki/Easter_controversy",
+    "say": "Which church council in the year 325 decided that all churches should celebrate Easter on the same Sunday?",
+    "say_answer": "the Council of nigh-seea"
+   },
+   {
+    "q": "Which Anglo-Saxon monk wrote that 'Easter' came from the name of the goddess Eostre?",
+    "answer": "Bede",
+    "options": [
+     "Bede",
+     "Alcuin",
+     "Patrick",
+     "Columba"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/%C4%92ostre"
+   },
+   {
+    "q": "Why do most Orthodox churches often celebrate Easter later than Western churches?",
+    "answer": "They date it by the Julian calendar",
+    "options": [
+     "They date it by the Julian calendar",
+     "They follow the Chinese calendar",
+     "They wait for warmer weather",
+     "They count from Christmas"
+    ],
+    "difficulty": "hard",
+    "source": "https://www.timeanddate.com/holidays/common/orthodox-easter-day"
+   },
+   {
+    "q": "Which US President held the first official White House Easter Egg Roll in 1878?",
+    "answer": "Rutherford B. Hayes",
+    "options": [
+     "Rutherford B. Hayes",
+     "Abraham Lincoln",
+     "Ulysses S. Grant",
+     "Theodore Roosevelt"
+    ],
+    "difficulty": "hard",
+    "source": "https://whitehousehistory.org/press-room/press-backgrounders/history-of-the-white-house-easter-egg-roll"
+   },
+   {
+    "q": "Which Dutch explorer named Easter Island after landing there on Easter Sunday 1722?",
+    "answer": "Jacob Roggeveen",
+    "options": [
+     "Jacob Roggeveen",
+     "Abel Tasman",
+     "Willem Barentsz",
+     "Henry Hudson"
+    ],
+    "difficulty": "hard",
+    "source": "https://en.wikipedia.org/wiki/Jacob_Roggeveen"
+   }
+  ]
+ }
+]
