@@ -4,7 +4,7 @@ name: clip-candidates
 #   mode render: dry render of Shorts by id (optionally with a pins file from the repo) + contact sheet + pick log, same place
 # Get the files: GET repos/{owner}/{repo}/releases, find tag_name clip-candidates-<run id>, then its assets with "Accept: application/octet-stream"
 #   (gh release download uses GraphQL, which is blocked in Claude cloud sessions). Delete the draft when done.
-# No --target on the release: with one, GitHub refused it (403) once the branch had workflow files that differ from main.
+# No --target on the release: two branch runs with --target got HTTP 403, the same run without it worked (cause not confirmed).
 on:
   workflow_dispatch:
     inputs:
