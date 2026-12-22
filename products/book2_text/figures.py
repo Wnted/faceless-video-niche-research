@@ -368,7 +368,7 @@ def coffeering(d):
             x = 2.25 + s * a
             d.arrow((x, top(x) - 0.05), (x + s * 0.05, top(x) - 0.05 - l), w=0.009, color=80, head=0.055)
     d.text(2.25, 0.12, "evaporation, fastest at the thin edge", 8.5, "c")
-    d.text(2.25, 0.56, "liquid flows outward", 8.5, "c")
+    d.text(2.25, 0.66, "liquid flows outward", 8.5, "c")
     d.label(0.05, 1.2, "coffee grains\npile up here", 0.96, 0.95)
     d.label(3.75, 1.26, "the edge is stuck\nand cannot move", 3.6, 0.97, "c")
 
