@@ -1,0 +1,4452 @@
+{
+ "about": "Museum of True Oddities: original deduction cases. The museum, its staff and the mischief are fiction; each 'fact' is real and sourced. Logic is proven by products/mystery_gen.py --check. Gate: no more cases and no book unless the long-form reaches 200 views in 28 days or the Shorts median beats the quiz median, AND the February-March 2027 Amazon check finds recent low-review logic-mystery books with real sales ranks.",
+ "cases": [
+  {
+   "id": "owney",
+   "n": 1,
+   "title": "One Tag Too Many",
+   "difficulty": "easy",
+   "exhibit": "Owney the postal dog",
+   "statements": false,
+   "corridor": false,
+   "story": "The dog in our postal display is only a model, but his harness carries forty-one brass tags, and Nora counts them every Friday. This Friday she counted forty-two. The newcomer had been cut from a biscuit tin and it said GOOD BOY in shaky letters. The model stands on a tall plinth, so nobody reached that harness without climbing. Three people stayed late that evening: Nora the archivist, Hugo the night guard and Tess the intern. At nine o'clock they were in three separate rooms, each with one thing in hand. Asked about it, Hugo coughed. He always coughs, so that proves nothing.",
+   "short_story": "Our model of Owney the postal dog wears forty-one brass tags. This morning he had forty-two. Someone climbed up at night and hung a new one that says GOOD BOY.",
+   "question": "Who hung the extra tag, in which room were they at nine o'clock, and what were they carrying?",
+   "suspects": [
+    {
+     "id": "nora",
+     "name": "Nora",
+     "job": "archivist"
+    },
+    {
+     "id": "hugo",
+     "name": "Hugo",
+     "job": "night guard"
+    },
+    {
+     "id": "tess",
+     "name": "Tess",
+     "job": "intern"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "stamp",
+     "name": "Stamp Room",
+     "short": "Stamps",
+     "tags": [
+      "up"
+     ]
+    },
+    {
+     "id": "maproom",
+     "name": "Map Room",
+     "short": "Maps",
+     "tags": [
+      "down"
+     ]
+    },
+    {
+     "id": "cloak",
+     "name": "Cloakroom",
+     "short": "Coats",
+     "tags": [
+      "down"
+     ]
+    }
+   ],
+   "objects": [
+    {
+     "id": "ladder",
+     "name": "ladder",
+     "short": "Ladder",
+     "tags": []
+    },
+    {
+     "id": "lantern",
+     "name": "lantern",
+     "short": "Lantern",
+     "tags": []
+    },
+    {
+     "id": "teapot",
+     "name": "teapot",
+     "short": "Teapot",
+     "tags": []
+    }
+   ],
+   "tags": {
+    "up": {
+     "label": "upstairs",
+     "words": [
+      "upstairs"
+     ]
+    },
+    "down": {
+     "label": "downstairs",
+     "words": [
+      "downstairs"
+     ]
+    }
+   },
+   "clues": [
+    {
+     "text": "Nora spent the evening upstairs.",
+     "expr": [
+      "has",
+      "nora",
+      "up"
+     ]
+    },
+    {
+     "text": "Hugo carried the lantern.",
+     "expr": [
+      "same",
+      "hugo",
+      "lantern"
+     ]
+    },
+    {
+     "text": "The lantern was in the Cloakroom at nine.",
+     "expr": [
+      "same",
+      "cloak",
+      "lantern"
+     ]
+    },
+    {
+     "text": "The culprit was downstairs, holding the ladder.",
+     "expr": [
+      "and",
+      [
+       "same",
+       "culprit",
+       "ladder"
+      ],
+      [
+       "has",
+       "culprit",
+       "down"
+      ]
+     ]
+    }
+   ],
+   "hints": [
+    "Only one room is upstairs. Whoever was there is easy to place.",
+    "The ladder stayed downstairs, so cross it off for Nora. Then look at what is left for her."
+   ],
+   "steps": [
+    {
+     "uses": [
+      1
+     ],
+     "gives": [
+      [
+       "nora",
+       "stamp"
+      ]
+     ],
+     "text": "Start upstairs. The Stamp Room is the only room up there, so clue 1 puts Nora in the Stamp Room."
+    },
+    {
+     "uses": [
+      2
+     ],
+     "gives": [
+      [
+       "hugo",
+       "lantern"
+      ]
+     ],
+     "text": "Clue 2 hands us a freebie: Hugo has the lantern."
+    },
+    {
+     "uses": [
+      4
+     ],
+     "gives": [
+      [
+       "nora",
+       "teapot"
+      ],
+      [
+       "tess",
+       "ladder"
+      ],
+      [
+       "stamp",
+       "teapot"
+      ],
+      [
+       "culprit",
+       "tess"
+      ],
+      [
+       "culprit",
+       "ladder"
+      ]
+     ],
+     "text": "Clue 4 keeps the ladder downstairs, so it never reached the Stamp Room. That leaves Nora the teapot and gives Tess the ladder. Tess is our culprit."
+    },
+    {
+     "uses": [
+      3
+     ],
+     "gives": [
+      [
+       "hugo",
+       "cloak"
+      ],
+      [
+       "tess",
+       "maproom"
+      ],
+      [
+       "maproom",
+       "ladder"
+      ],
+      [
+       "cloak",
+       "lantern"
+      ],
+      [
+       "culprit",
+       "maproom"
+      ]
+     ],
+     "text": "Now the rooms. By clue 3 the lantern was in the Cloakroom, so Hugo was too. The Map Room is all that remains for Tess, the culprit, and her ladder."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "nora": [
+      "stamp",
+      "teapot"
+     ],
+     "hugo": [
+      "cloak",
+      "lantern"
+     ],
+     "tess": [
+      "maproom",
+      "ladder"
+     ]
+    },
+    "culprit": [
+     "tess",
+     "maproom",
+     "ladder"
+    ]
+   },
+   "reveal": "It was Tess, in the Map Room, with the ladder. She thought the best dog in the building deserved a promotion.",
+   "fact": "The real Owney was a stray who settled into the post office in Albany, New York, in 1888. Railway mail clerks made him their unofficial mascot and fastened tags to his collar to mark his trips. In 1895 he travelled around the world.",
+   "source": {
+    "title": "Smithsonian National Postal Museum: Owney, Mascot of the Railway Mail Service",
+    "url": "https://postalmuseum.si.edu/exhibition/mail-by-rail/owney-mascot-of-the-railway-mail-service",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "moth",
+   "n": 2,
+   "title": "The Bug in the Guest Book",
+   "difficulty": "easy",
+   "exhibit": "The moth in the logbook",
+   "statements": false,
+   "corridor": false,
+   "story": "Our guest book usually fills up with names, towns and the odd complaint about the stairs. On Tuesday a visitor turned the page and shrieked. There, flat against the paper, sat a moth. It turned out to be folded from an old bus ticket, wings and all, and underneath somebody had written: please debug this museum. The handwriting was disguised with great effort and no talent. Iris the clock keeper, Omar the cook and Victor the tour guide had all walked past the book before closing time. At closing time itself, each of the three was alone in a room of their own with one small item. The bus ticket, sadly, had no name on it.",
+   "short_story": "A visitor opened our guest book and shrieked. Someone had fixed a paper moth to the page and written: please debug this museum.",
+   "question": "Who stuck the paper moth in the guest book, where were they at closing time, and what did they have with them?",
+   "suspects": [
+    {
+     "id": "iris",
+     "name": "Iris",
+     "job": "clock keeper"
+    },
+    {
+     "id": "omar",
+     "name": "Omar",
+     "job": "cook"
+    },
+    {
+     "id": "victor",
+     "name": "Victor",
+     "job": "tour guide"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "radio",
+     "name": "Radio Room",
+     "short": "Radio",
+     "tags": []
+    },
+    {
+     "id": "library",
+     "name": "Library",
+     "short": "Library",
+     "tags": []
+    },
+    {
+     "id": "pantry",
+     "name": "Pantry",
+     "short": "Pantry",
+     "tags": []
+    }
+   ],
+   "objects": [
+    {
+     "id": "tape",
+     "name": "roll of tape",
+     "short": "Tape",
+     "tags": [],
+     "alias": [
+      "tape"
+     ]
+    },
+    {
+     "id": "tweezers",
+     "name": "tweezers",
+     "short": "Tweezers",
+     "tags": [
+      "metal"
+     ]
+    },
+    {
+     "id": "torch",
+     "name": "flashlight",
+     "short": "Light",
+     "tags": [
+      "metal"
+     ],
+     "alias": [
+      "flashlight"
+     ]
+    }
+   ],
+   "tags": {
+    "metal": {
+     "label": "metal",
+     "words": [
+      "metal"
+     ]
+    }
+   },
+   "clues": [
+    {
+     "text": "Nothing metal was in the culprit's hands.",
+     "expr": [
+      "not",
+      [
+       "has",
+       "culprit",
+       "metal"
+      ]
+     ]
+    },
+    {
+     "text": "The flashlight was in the Pantry.",
+     "expr": [
+      "same",
+      "pantry",
+      "torch"
+     ]
+    },
+    {
+     "text": "Iris was listening to static in the Radio Room.",
+     "expr": [
+      "same",
+      "iris",
+      "radio"
+     ]
+    },
+    {
+     "text": "Iris and Omar were each holding something metal.",
+     "expr": [
+      "and",
+      [
+       "has",
+       "iris",
+       "metal"
+      ],
+      [
+       "has",
+       "omar",
+       "metal"
+      ]
+     ]
+    }
+   ],
+   "hints": [
+    "Check the list of things. Two of the three are metal.",
+    "If Iris and Omar have both metal things, what is Victor left with?"
+   ],
+   "steps": [
+    {
+     "uses": [
+      1
+     ],
+     "gives": [
+      [
+       "culprit",
+       "tape"
+      ]
+     ],
+     "text": "The tweezers and the flashlight are metal. Clue 1 rules both out, so the culprit had the roll of tape."
+    },
+    {
+     "uses": [
+      4
+     ],
+     "gives": [
+      [
+       "victor",
+       "tape"
+      ],
+      [
+       "culprit",
+       "victor"
+      ]
+     ],
+     "text": "Clue 4 gives the two metal things to Iris and Omar. The tape must be Victor's, which makes Victor the culprit."
+    },
+    {
+     "uses": [
+      2
+     ],
+     "gives": [
+      [
+       "pantry",
+       "torch"
+      ]
+     ],
+     "text": "From clue 2, the flashlight sat in the Pantry. Keep that in mind for one more moment."
+    },
+    {
+     "uses": [
+      3
+     ],
+     "gives": [
+      [
+       "iris",
+       "radio"
+      ],
+      [
+       "omar",
+       "pantry"
+      ],
+      [
+       "victor",
+       "library"
+      ],
+      [
+       "iris",
+       "tweezers"
+      ],
+      [
+       "omar",
+       "torch"
+      ],
+      [
+       "radio",
+       "tweezers"
+      ],
+      [
+       "library",
+       "tape"
+      ],
+      [
+       "culprit",
+       "library"
+      ]
+     ],
+     "text": "Clue 3 places Iris in the Radio Room. The flashlight was elsewhere, so Iris held the tweezers. Omar therefore had the flashlight in the Pantry. Victor, the culprit, was in the Library with the tape."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "iris": [
+      "radio",
+      "tweezers"
+     ],
+     "omar": [
+      "pantry",
+      "torch"
+     ],
+     "victor": [
+      "library",
+      "tape"
+     ]
+    },
+    "culprit": [
+     "victor",
+     "library",
+     "tape"
+    ]
+   },
+   "reveal": "Victor did it, in the Library, with the roll of tape. He says the page looked lonely.",
+   "fact": "On 9 September 1947 a moth was found stuck in a relay of the Harvard Mark II computer. It was taped into the logbook beside the words: first actual case of bug being found. The word bug for a fault was already in use, and that is the joke.",
+   "source": {
+    "title": "Smithsonian, National Museum of American History: Log Book With Computer Bug",
+    "url": "https://www.si.edu/object/log-book-computer-bug:nmah_334663",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "coffee",
+   "n": 3,
+   "title": "The Empty Pot",
+   "difficulty": "easy",
+   "exhibit": "The coffee pot on camera",
+   "statements": false,
+   "corridor": false,
+   "story": "There is one rule in the staff kitchen, and it is taped to the wall in capital letters. FINISH THE POT, FILL THE POT. At four o'clock on Monday the pot was bone dry, still warm, and nobody had filled it. Felix the carpenter called it a disgrace. Greta the gardener called it a crime. Nora the archivist asked for the exact wording of the rule, just in case. When the alarm was raised, each of them had already gone back to a different room, and each had taken a different thing from the kitchen shelf. Coffee drops led from the pot to the door, where a mop had been over the floor.",
+   "short_story": "Staff kitchen rule: finish the pot, fill the pot. On Monday the pot was empty, still warm, and nobody had filled it.",
+   "question": "Who emptied the pot, where did they drink it, and what did they pour it into?",
+   "suspects": [
+    {
+     "id": "felix",
+     "name": "Felix",
+     "job": "carpenter"
+    },
+    {
+     "id": "greta",
+     "name": "Greta",
+     "job": "gardener"
+    },
+    {
+     "id": "nora",
+     "name": "Nora",
+     "job": "archivist"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "workshop",
+     "name": "Workshop",
+     "short": "Shop",
+     "tags": []
+    },
+    {
+     "id": "glasshouse",
+     "name": "Glasshouse",
+     "short": "Glass",
+     "tags": []
+    },
+    {
+     "id": "office",
+     "name": "Office",
+     "short": "Office",
+     "tags": []
+    }
+   ],
+   "objects": [
+    {
+     "id": "mug",
+     "name": "chipped mug",
+     "short": "Mug",
+     "tags": [],
+     "alias": [
+      "mug"
+     ]
+    },
+    {
+     "id": "flask",
+     "name": "steel flask",
+     "short": "Flask",
+     "tags": [],
+     "alias": [
+      "flask"
+     ]
+    },
+    {
+     "id": "sieve",
+     "name": "tea sieve",
+     "short": "Sieve",
+     "tags": [],
+     "alias": [
+      "sieve"
+     ]
+    }
+   ],
+   "tags": {},
+   "clues": [
+    {
+     "text": "For once, Greta was not in the Glasshouse.",
+     "expr": [
+      "not",
+      [
+       "same",
+       "greta",
+       "glasshouse"
+      ]
+     ]
+    },
+    {
+     "text": "Felix took the tea sieve back to the Office.",
+     "expr": [
+      "and",
+      [
+       "same",
+       "felix",
+       "sieve"
+      ],
+      [
+       "same",
+       "felix",
+       "office"
+      ]
+     ]
+    },
+    {
+     "text": "The chipped mug turned up in the Workshop.",
+     "expr": [
+      "same",
+      "workshop",
+      "mug"
+     ]
+    },
+    {
+     "text": "The culprit filled the steel flask.",
+     "expr": [
+      "same",
+      "culprit",
+      "flask"
+     ]
+    }
+   ],
+   "hints": [
+    "Felix is fully placed by a single clue. Cross out his room for everyone else.",
+    "Two rooms are left for Greta, minus one she avoided."
+   ],
+   "steps": [
+    {
+     "uses": [
+      2
+     ],
+     "gives": [
+      [
+       "felix",
+       "office"
+      ],
+      [
+       "felix",
+       "sieve"
+      ],
+      [
+       "office",
+       "sieve"
+      ]
+     ],
+     "text": "Clue 2 settles Felix in one go: Office, sieve."
+    },
+    {
+     "uses": [
+      1
+     ],
+     "gives": [
+      [
+       "greta",
+       "workshop"
+      ],
+      [
+       "nora",
+       "glasshouse"
+      ]
+     ],
+     "text": "Greta can no longer have the Office, and clue 1 bars her from the Glasshouse. She was in the Workshop, so Nora had the Glasshouse to herself."
+    },
+    {
+     "uses": [
+      3
+     ],
+     "gives": [
+      [
+       "greta",
+       "mug"
+      ],
+      [
+       "nora",
+       "flask"
+      ],
+      [
+       "workshop",
+       "mug"
+      ],
+      [
+       "glasshouse",
+       "flask"
+      ]
+     ],
+     "text": "Clue 3 says the mug was in the Workshop, right where Greta was. The flask is the only thing left, and it belongs with Nora in the Glasshouse."
+    },
+    {
+     "uses": [
+      4
+     ],
+     "gives": [
+      [
+       "culprit",
+       "nora"
+      ],
+      [
+       "culprit",
+       "glasshouse"
+      ],
+      [
+       "culprit",
+       "flask"
+      ]
+     ],
+     "text": "Finally, clue 4: the culprit had the flask. That means Nora, in the Glasshouse."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "felix": [
+      "office",
+      "sieve"
+     ],
+     "greta": [
+      "workshop",
+      "mug"
+     ],
+     "nora": [
+      "glasshouse",
+      "flask"
+     ]
+    },
+    "culprit": [
+     "nora",
+     "glasshouse",
+     "flask"
+    ]
+   },
+   "reveal": "Nora emptied it into the steel flask and hid in the Glasshouse. Her defence was that the rule says pot, not flask.",
+   "fact": "In 1991 computer scientists in Cambridge, England, pointed a camera at the lab's coffee pot so they could see from their desks if it was empty. It became famous as the first webcam. The camera was switched off on 22 August 2001.",
+   "source": {
+    "title": "University of Cambridge Computer Laboratory: The Story of the Trojan Room Coffee Pot",
+    "url": "https://www.cl.cam.ac.uk/coffee/qsf/timeline.html",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "wombat",
+   "n": 4,
+   "title": "The Missing Cube",
+   "difficulty": "easy",
+   "exhibit": "Wombat cubes",
+   "statements": false,
+   "corridor": true,
+   "story": "Six plaster cubes sit in the wombat case, painted brown and labelled very politely. On Saturday morning there were five. The sixth came back an hour later in the post tray, scrubbed clean, with dots drawn on every side. Somebody had been playing dice with it. Tess the intern laughed so hard that she had to sit down. Hugo the night guard did not see what was funny, and Omar the cook wanted to know how clean was clean. While the cube was missing, the three of them were spread along the back corridor, one to a room. Its three rooms run in a straight line, and every person had one thing with them.",
+   "short_story": "Six plaster wombat cubes sit in our case. One vanished, then came back with dots drawn on it. Someone had been playing dice.",
+   "question": "Who borrowed the cube, in which room were they, and what were they holding?",
+   "suspects": [
+    {
+     "id": "tess",
+     "name": "Tess",
+     "job": "intern"
+    },
+    {
+     "id": "hugo",
+     "name": "Hugo",
+     "job": "night guard"
+    },
+    {
+     "id": "omar",
+     "name": "Omar",
+     "job": "cook"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "attic",
+     "name": "Fossil Room",
+     "short": "Fossils",
+     "tags": []
+    },
+    {
+     "id": "burrow",
+     "name": "Burrow Room",
+     "short": "Burrow",
+     "tags": []
+    },
+    {
+     "id": "gallery",
+     "name": "Long Gallery",
+     "short": "Gallery",
+     "tags": []
+    }
+   ],
+   "objects": [
+    {
+     "id": "broom",
+     "name": "broom",
+     "short": "Broom",
+     "tags": []
+    },
+    {
+     "id": "basket",
+     "name": "basket",
+     "short": "Basket",
+     "tags": []
+    },
+    {
+     "id": "magnet",
+     "name": "magnet",
+     "short": "Magnet",
+     "tags": []
+    }
+   ],
+   "tags": {},
+   "clues": [
+    {
+     "text": "Tess was somewhere to the left of Omar.",
+     "expr": [
+      "left",
+      "tess",
+      "omar"
+     ]
+    },
+    {
+     "text": "You could see the broom in the Burrow Room.",
+     "expr": [
+      "same",
+      "burrow",
+      "broom"
+     ]
+    },
+    {
+     "text": "Omar was carrying the basket.",
+     "expr": [
+      "same",
+      "omar",
+      "basket"
+     ]
+    },
+    {
+     "text": "The culprit was somewhere to the left of Tess.",
+     "expr": [
+      "left",
+      "culprit",
+      "tess"
+     ]
+    }
+   ],
+   "hints": [
+    "Three rooms, three people, and two clues about left and right.",
+    "Somebody was left of Tess, and Tess was left of Omar. That is the whole corridor."
+   ],
+   "steps": [
+    {
+     "uses": [
+      2
+     ],
+     "gives": [
+      [
+       "burrow",
+       "broom"
+      ]
+     ],
+     "text": "Clue 2 fixes one square straight away: the broom was in the Burrow Room."
+    },
+    {
+     "uses": [
+      3
+     ],
+     "gives": [
+      [
+       "omar",
+       "basket"
+      ]
+     ],
+     "text": "Clue 3 fixes another, because Omar had the basket."
+    },
+    {
+     "uses": [
+      1
+     ],
+     "gives": [
+      [
+       "omar",
+       "gallery"
+      ],
+      [
+       "attic",
+       "magnet"
+      ],
+      [
+       "gallery",
+       "basket"
+      ]
+     ],
+     "text": "By clue 1 Omar was not at the far left, and the Burrow Room had the broom rather than his basket. So Omar and the basket were in the Long Gallery, and the magnet was in the Fossil Room."
+    },
+    {
+     "uses": [
+      4
+     ],
+     "gives": [
+      [
+       "tess",
+       "burrow"
+      ],
+      [
+       "hugo",
+       "attic"
+      ],
+      [
+       "tess",
+       "broom"
+      ],
+      [
+       "hugo",
+       "magnet"
+      ],
+      [
+       "culprit",
+       "hugo"
+      ],
+      [
+       "culprit",
+       "attic"
+      ],
+      [
+       "culprit",
+       "magnet"
+      ]
+     ],
+     "text": "Clue 4 needs someone left of Tess. So Tess was in the Burrow Room with the broom, and the culprit was in the Fossil Room with the magnet. Only Hugo is left, so Hugo is the culprit."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "tess": [
+      "burrow",
+      "broom"
+     ],
+     "hugo": [
+      "attic",
+      "magnet"
+     ],
+     "omar": [
+      "gallery",
+      "basket"
+     ]
+    },
+    "culprit": [
+     "hugo",
+     "attic",
+     "magnet"
+    ]
+   },
+   "reveal": "Hugo borrowed the cube. He was in the Fossil Room with the magnet, and he had rolled eleven sixes in a row, which he calls evidence of talent.",
+   "fact": "Wombats really do produce cube-shaped droppings. Researchers found that the wall of a wombat's intestine has two stiff regions and two stretchier ones, and those uneven squeezes shape the corners.",
+   "source": {
+    "title": "Royal Society of Chemistry: Wombat research that's not to be sniffed at",
+    "url": "https://www.rsc.org/news-events/articles/2021/jan/wombat-poo/",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "bulb",
+   "n": 5,
+   "title": "Lights Out",
+   "difficulty": "easy",
+   "exhibit": "The bulb that stays on",
+   "statements": false,
+   "corridor": false,
+   "story": "A sign under the old lamp in our entrance says DO NOT SWITCH OFF, EVER. It has said so for years, and people have mostly listened. On Thursday, at ten past eight, the lamp went dark for a whole minute. Then it came back on, and three innocent faces appeared in the doorway. Iris the clock keeper had timed it: sixty-one seconds. Felix the carpenter blamed the wiring, while Victor the tour guide blamed ghosts, as he does for everything after sunset. The logbook shows that they walked off to three different rooms, and that each of them signed out one item from the tool cupboard.",
+   "short_story": "The sign says: do not switch off, ever. On Thursday, somebody switched our oldest lamp off for sixty-one seconds.",
+   "question": "Who switched off the lamp, where were they afterwards, and with which item?",
+   "suspects": [
+    {
+     "id": "iris",
+     "name": "Iris",
+     "job": "clock keeper"
+    },
+    {
+     "id": "felix",
+     "name": "Felix",
+     "job": "carpenter"
+    },
+    {
+     "id": "victor",
+     "name": "Victor",
+     "job": "tour guide"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "tower",
+     "name": "Tower",
+     "short": "Tower",
+     "tags": []
+    },
+    {
+     "id": "boiler",
+     "name": "Boiler Room",
+     "short": "Boiler",
+     "tags": []
+    },
+    {
+     "id": "firehall",
+     "name": "Fire Hall",
+     "short": "Hall",
+     "tags": []
+    }
+   ],
+   "objects": [
+    {
+     "id": "pliers",
+     "name": "pliers",
+     "short": "Pliers",
+     "tags": [
+      "metal"
+     ]
+    },
+    {
+     "id": "gloves",
+     "name": "gloves",
+     "short": "Gloves",
+     "tags": []
+    },
+    {
+     "id": "bucket",
+     "name": "bucket",
+     "short": "Bucket",
+     "tags": [
+      "metal"
+     ]
+    }
+   ],
+   "tags": {
+    "metal": {
+     "label": "metal",
+     "words": [
+      "metal"
+     ]
+    }
+   },
+   "clues": [
+    {
+     "text": "The bucket was standing in the Boiler Room.",
+     "expr": [
+      "same",
+      "boiler",
+      "bucket"
+     ]
+    },
+    {
+     "text": "Victor signed out the bucket.",
+     "expr": [
+      "same",
+      "victor",
+      "bucket"
+     ]
+    },
+    {
+     "text": "Felix does not do heights and stayed out of the Tower.",
+     "expr": [
+      "not",
+      [
+       "same",
+       "felix",
+       "tower"
+      ]
+     ]
+    },
+    {
+     "text": "The culprit was not in the Tower and had nothing metal.",
+     "expr": [
+      "and",
+      [
+       "not",
+       [
+        "same",
+        "culprit",
+        "tower"
+       ]
+      ],
+      [
+       "not",
+       [
+        "has",
+        "culprit",
+        "metal"
+       ]
+      ]
+     ]
+    }
+   ],
+   "hints": [
+    "Two of the items are metal. The culprit has the third.",
+    "With the bucket in the Boiler Room, where does that leave the gloves, if not in the Tower?"
+   ],
+   "steps": [
+    {
+     "uses": [
+      1
+     ],
+     "gives": [
+      [
+       "boiler",
+       "bucket"
+      ]
+     ],
+     "text": "Clue 1 is a gift. Bucket, Boiler Room, done."
+    },
+    {
+     "uses": [
+      4
+     ],
+     "gives": [
+      [
+       "tower",
+       "pliers"
+      ],
+      [
+       "firehall",
+       "gloves"
+      ],
+      [
+       "culprit",
+       "firehall"
+      ],
+      [
+       "culprit",
+       "gloves"
+      ]
+     ],
+     "text": "Pliers and bucket are metal, so clue 4 leaves the culprit with the gloves. They were not in the Tower either, and the Boiler Room had the bucket, so gloves and culprit belong to the Fire Hall. The pliers went up the Tower."
+    },
+    {
+     "uses": [
+      2
+     ],
+     "gives": [
+      [
+       "victor",
+       "boiler"
+      ],
+      [
+       "victor",
+       "bucket"
+      ]
+     ],
+     "text": "Since Victor had the bucket, as clue 2 tells us, he was in the Boiler Room."
+    },
+    {
+     "uses": [
+      3
+     ],
+     "gives": [
+      [
+       "iris",
+       "tower"
+      ],
+      [
+       "felix",
+       "firehall"
+      ],
+      [
+       "iris",
+       "pliers"
+      ],
+      [
+       "felix",
+       "gloves"
+      ],
+      [
+       "culprit",
+       "felix"
+      ]
+     ],
+     "text": "Clue 3 keeps Felix out of the Tower. So Iris was up the Tower with the pliers. That leaves the Fire Hall and the gloves to Felix, our culprit."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "iris": [
+      "tower",
+      "pliers"
+     ],
+     "felix": [
+      "firehall",
+      "gloves"
+     ],
+     "victor": [
+      "boiler",
+      "bucket"
+     ]
+    },
+    "culprit": [
+     "felix",
+     "firehall",
+     "gloves"
+    ]
+   },
+   "reveal": "Felix did it and slipped off to the Fire Hall with the gloves. He had always wondered if the switch worked. It does.",
+   "fact": "A light bulb in a fire station in Livermore, California, has been burning since 1901, apart from a few short interruptions. Guinness World Records lists it as the longest burning light bulb.",
+   "source": {
+    "title": "Guinness World Records: Longest burning light bulb",
+    "url": "https://www.guinnessworldrecords.com/world-records/longest-burning-light-bulb",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "leech",
+   "n": 6,
+   "title": "Storm Warning",
+   "difficulty": "medium",
+   "exhibit": "The leech barometer",
+   "statements": false,
+   "corridor": true,
+   "story": "At midnight the storm bell rang, and the whole staff ran to the windows. There was no storm. There was barely a cloud. The bell belongs to our copy of a Victorian weather machine, which is supposed to be worked by leeches in glass bottles. Ours are made of rubber and have never predicted anything, so a person must have tickled the lever. Nora the archivist, Greta the gardener, Hugo the night guard and Tess the intern were all on the weather corridor, one in each of its four rooms. Every one of them was holding something. The leeches, being rubber, declined to comment, and by breakfast the forecast was still sunny.",
+   "question": "Who rang the storm bell? Place all four people and their things, then name the culprit.",
+   "suspects": [
+    {
+     "id": "nora",
+     "name": "Nora",
+     "job": "archivist"
+    },
+    {
+     "id": "greta",
+     "name": "Greta",
+     "job": "gardener"
+    },
+    {
+     "id": "hugo",
+     "name": "Hugo",
+     "job": "night guard"
+    },
+    {
+     "id": "tess",
+     "name": "Tess",
+     "job": "intern"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "storm",
+     "name": "Storm Room",
+     "short": "Storm",
+     "tags": []
+    },
+    {
+     "id": "pond",
+     "name": "Pond Room",
+     "short": "Pond",
+     "tags": []
+    },
+    {
+     "id": "shell",
+     "name": "Shell Room",
+     "short": "Shells",
+     "tags": []
+    },
+    {
+     "id": "chart",
+     "name": "Chart Room",
+     "short": "Charts",
+     "tags": []
+    }
+   ],
+   "objects": [
+    {
+     "id": "feather",
+     "name": "feather",
+     "short": "Feather",
+     "tags": []
+    },
+    {
+     "id": "umbrella",
+     "name": "umbrella",
+     "short": "Umbrella",
+     "tags": []
+    },
+    {
+     "id": "jar",
+     "name": "glass jar",
+     "short": "Jar",
+     "tags": [],
+     "alias": [
+      "jar"
+     ]
+    },
+    {
+     "id": "whistle",
+     "name": "whistle",
+     "short": "Whistle",
+     "tags": []
+    }
+   ],
+   "tags": {},
+   "clues": [
+    {
+     "text": "Nora was at one end of the corridor, in the Storm Room or the Chart Room.",
+     "expr": [
+      "or",
+      [
+       "same",
+       "nora",
+       "storm"
+      ],
+      [
+       "same",
+       "nora",
+       "chart"
+      ]
+     ]
+    },
+    {
+     "text": "Reading from left to right, Hugo came before Greta, and Greta came before Tess.",
+     "expr": [
+      "and",
+      [
+       "left",
+       "hugo",
+       "greta"
+      ],
+      [
+       "left",
+       "greta",
+       "tess"
+      ]
+     ]
+    },
+    {
+     "text": "Someone had left the whistle in the Chart Room.",
+     "expr": [
+      "same",
+      "chart",
+      "whistle"
+     ]
+    },
+    {
+     "text": "The glass jar was right next door to the umbrella on one side and the feather on the other.",
+     "expr": [
+      "and",
+      [
+       "next",
+       "jar",
+       "umbrella"
+      ],
+      [
+       "next",
+       "jar",
+       "feather"
+      ]
+     ]
+    },
+    {
+     "text": "The culprit had the feather and was somewhere to the right of Greta.",
+     "expr": [
+      "and",
+      [
+       "same",
+       "culprit",
+       "feather"
+      ],
+      [
+       "left",
+       "greta",
+       "culprit"
+      ]
+     ]
+    }
+   ],
+   "hints": [
+    "The jar needs a neighbour on both sides, so it was not at either end.",
+    "Once the whistle is in the last room, the jar, the umbrella and the feather share the first three rooms. The jar takes the middle one."
+   ],
+   "steps": [
+    {
+     "uses": [
+      3
+     ],
+     "gives": [
+      [
+       "chart",
+       "whistle"
+      ]
+     ],
+     "text": "Clue 3 sets the whistle in the Chart Room, at the far right."
+    },
+    {
+     "uses": [
+      4
+     ],
+     "gives": [
+      [
+       "pond",
+       "jar"
+      ]
+     ],
+     "text": "Clue 4 wants a neighbour on each side of the jar. With the last room taken, the jar can only be in the Pond Room, between the other two."
+    },
+    {
+     "uses": [
+      5
+     ],
+     "gives": [
+      [
+       "storm",
+       "umbrella"
+      ],
+      [
+       "shell",
+       "feather"
+      ],
+      [
+       "culprit",
+       "shell"
+      ],
+      [
+       "culprit",
+       "feather"
+      ]
+     ],
+     "text": "Clue 5 has the culprit, feather in hand, to the right of someone. The first room is no good for that, so the feather was in the Shell Room with the culprit, and the umbrella was in the Storm Room."
+    },
+    {
+     "uses": [
+      2
+     ],
+     "gives": [
+      [
+       "greta",
+       "pond"
+      ],
+      [
+       "hugo",
+       "storm"
+      ],
+      [
+       "greta",
+       "jar"
+      ],
+      [
+       "hugo",
+       "umbrella"
+      ]
+     ],
+     "text": "Greta was left of the Shell Room, and by clue 2 Hugo was further left still. That puts Hugo in the Storm Room with the umbrella and Greta in the Pond Room with the jar."
+    },
+    {
+     "uses": [
+      1
+     ],
+     "gives": [
+      [
+       "nora",
+       "chart"
+      ],
+      [
+       "tess",
+       "shell"
+      ],
+      [
+       "nora",
+       "whistle"
+      ],
+      [
+       "tess",
+       "feather"
+      ],
+      [
+       "culprit",
+       "tess"
+      ]
+     ],
+     "text": "Two rooms remain. Clue 1 wants Nora at an end, so Nora was in the Chart Room with the whistle. Tess was in the Shell Room with the feather, and Tess is the culprit."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "nora": [
+      "chart",
+      "whistle"
+     ],
+     "greta": [
+      "pond",
+      "jar"
+     ],
+     "hugo": [
+      "storm",
+      "umbrella"
+     ],
+     "tess": [
+      "shell",
+      "feather"
+     ]
+    },
+    "culprit": [
+     "tess",
+     "shell",
+     "feather"
+    ]
+   },
+   "reveal": "Tess tickled the lever with the feather from the Shell Room. She wanted to know if anyone would still run to the window. Everyone did.",
+   "fact": "Dr George Merryweather of Whitby, England, showed his Tempest Prognosticator at the Great Exhibition of 1851. Twelve leeches sat in twelve glass bottles, and when bad weather made them climb, they were meant to ring a bell. Ports never adopted it.",
+   "source": {
+    "title": "Dreweatts: The only working model of Dr Merryweather's 1851 Tempest Prognosticator",
+    "url": "https://www.dreweatts.com/news-videos/the-only-working-model-of-dr-merryweathers-famous-1851-tempest-prognosticator-set-to-go-to-auction-2-march-2022",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "voynich",
+   "n": 7,
+   "title": "Solved, Apparently",
+   "difficulty": "medium",
+   "exhibit": "The book nobody can read",
+   "statements": false,
+   "corridor": false,
+   "story": "Our copy of the world's most puzzling book lies open under a lamp. Scholars have stared at its curly script for a century. On Wednesday a note appeared in the margin, in neat small letters: this page is about soup. It was dated, underlined and almost certainly wrong. The book department covers two floors. Upstairs you will find the Reading Room and the Bindery, and below them are the Vault and the Print Shop. That afternoon Victor the tour guide, Iris the clock keeper, Nora the archivist and Omar the cook were spread across the four rooms. Each of them had borrowed one item from the desk.",
+   "question": "Who wrote in the facsimile? Work out where everyone was and what they had, then name the culprit.",
+   "suspects": [
+    {
+     "id": "victor",
+     "name": "Victor",
+     "job": "tour guide"
+    },
+    {
+     "id": "iris",
+     "name": "Iris",
+     "job": "clock keeper"
+    },
+    {
+     "id": "nora",
+     "name": "Nora",
+     "job": "archivist"
+    },
+    {
+     "id": "omar",
+     "name": "Omar",
+     "job": "cook"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "reading",
+     "name": "Reading Room",
+     "short": "Reading",
+     "tags": [
+      "up"
+     ]
+    },
+    {
+     "id": "bindery",
+     "name": "Bindery",
+     "short": "Bindery",
+     "tags": [
+      "up"
+     ]
+    },
+    {
+     "id": "vault",
+     "name": "Vault",
+     "short": "Vault",
+     "tags": [
+      "down"
+     ]
+    },
+    {
+     "id": "print",
+     "name": "Print Shop",
+     "short": "Prints",
+     "tags": [
+      "down"
+     ]
+    }
+   ],
+   "objects": [
+    {
+     "id": "pencil",
+     "name": "pencil",
+     "short": "Pencil",
+     "tags": []
+    },
+    {
+     "id": "lens",
+     "name": "magnifier",
+     "short": "Lens",
+     "tags": [
+      "glass"
+     ]
+    },
+    {
+     "id": "ruler",
+     "name": "ruler",
+     "short": "Ruler",
+     "tags": []
+    },
+    {
+     "id": "inkwell",
+     "name": "inkwell",
+     "short": "Ink",
+     "tags": [
+      "glass"
+     ]
+    }
+   ],
+   "tags": {
+    "up": {
+     "label": "upstairs",
+     "words": [
+      "upstairs"
+     ]
+    },
+    "down": {
+     "label": "downstairs",
+     "words": [
+      "downstairs"
+     ]
+    },
+    "glass": {
+     "label": "glass",
+     "words": [
+      "glass"
+     ]
+    }
+   },
+   "clues": [
+    {
+     "text": "Nora and Victor shared a floor, either both upstairs or both downstairs.",
+     "expr": [
+      "iff",
+      [
+       "has",
+       "nora",
+       "up"
+      ],
+      [
+       "has",
+       "victor",
+       "up"
+      ]
+     ]
+    },
+    {
+     "text": "Of the two glass items, the magnifier and the inkwell, one was upstairs and one was downstairs.",
+     "expr": [
+      "xor",
+      [
+       "has",
+       "lens",
+       "up"
+      ],
+      [
+       "has",
+       "inkwell",
+       "up"
+      ]
+     ]
+    },
+    {
+     "text": "Victor used the magnifier in the Print Shop.",
+     "expr": [
+      "and",
+      [
+       "same",
+       "victor",
+       "lens"
+      ],
+      [
+       "same",
+       "victor",
+       "print"
+      ]
+     ]
+    },
+    {
+     "text": "There was nothing made of glass in the Bindery.",
+     "expr": [
+      "not",
+      [
+       "has",
+       "bindery",
+       "glass"
+      ]
+     ]
+    },
+    {
+     "text": "Iris never touched the pencil.",
+     "expr": [
+      "not",
+      [
+       "same",
+       "iris",
+       "pencil"
+      ]
+     ]
+    },
+    {
+     "text": "The culprit was upstairs with the pencil.",
+     "expr": [
+      "and",
+      [
+       "same",
+       "culprit",
+       "pencil"
+      ],
+      [
+       "has",
+       "culprit",
+       "up"
+      ]
+     ]
+    }
+   ],
+   "hints": [
+    "Victor is placed for you. Which room does that leave for Nora on the same floor?",
+    "The magnifier is glass and it was downstairs. So the inkwell was upstairs, and one upstairs room had no glass."
+   ],
+   "steps": [
+    {
+     "uses": [
+      3
+     ],
+     "gives": [
+      [
+       "victor",
+       "print"
+      ],
+      [
+       "victor",
+       "lens"
+      ],
+      [
+       "print",
+       "lens"
+      ]
+     ],
+     "text": "Clue 3 gives a complete row: Victor, the Print Shop, the magnifier."
+    },
+    {
+     "uses": [
+      1
+     ],
+     "gives": [
+      [
+       "nora",
+       "vault"
+      ]
+     ],
+     "text": "Victor was downstairs, because that is where the Print Shop is. Clue 1 keeps Nora on that floor, so she was in the Vault."
+    },
+    {
+     "uses": [
+      6
+     ],
+     "gives": [
+      [
+       "culprit",
+       "pencil"
+      ]
+     ],
+     "text": "Clue 6 names the culprit's item, the pencil, and puts it upstairs."
+    },
+    {
+     "uses": [
+      2
+     ],
+     "gives": [
+      [
+       "nora",
+       "ruler"
+      ],
+      [
+       "vault",
+       "ruler"
+      ]
+     ],
+     "text": "Clue 2 sends the inkwell upstairs, since the magnifier was below. With pencil and inkwell both up there, the Vault and Nora had the ruler."
+    },
+    {
+     "uses": [
+      4
+     ],
+     "gives": [
+      [
+       "reading",
+       "inkwell"
+      ],
+      [
+       "bindery",
+       "pencil"
+      ],
+      [
+       "culprit",
+       "bindery"
+      ]
+     ],
+     "text": "No glass in the Bindery, says clue 4, so the inkwell was in the Reading Room. The pencil, and the culprit, were in the Bindery."
+    },
+    {
+     "uses": [
+      5
+     ],
+     "gives": [
+      [
+       "iris",
+       "reading"
+      ],
+      [
+       "omar",
+       "bindery"
+      ],
+      [
+       "iris",
+       "inkwell"
+      ],
+      [
+       "omar",
+       "pencil"
+      ],
+      [
+       "culprit",
+       "omar"
+      ]
+     ],
+     "text": "Iris avoided the pencil according to clue 5. She was in the Reading Room with the inkwell. Omar was in the Bindery with the pencil, and that makes Omar the culprit."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "victor": [
+      "print",
+      "lens"
+     ],
+     "iris": [
+      "reading",
+      "inkwell"
+     ],
+     "nora": [
+      "vault",
+      "ruler"
+     ],
+     "omar": [
+      "bindery",
+      "pencil"
+     ]
+    },
+    "culprit": [
+     "omar",
+     "bindery",
+     "pencil"
+    ]
+   },
+   "reveal": "Omar wrote it, in the Bindery, with the pencil. To a cook, every mystery is about soup.",
+   "fact": "The Voynich manuscript at Yale is written in a script nobody has convincingly read. Yale's catalogue says that, despite several claims, the text for the most part remains an unsolved puzzle. Carbon dating puts its pages in the early fourteen hundreds.",
+   "source": {
+    "title": "Yale University, Beinecke Library: Cipher manuscript (MS 408)",
+    "url": "https://collections.library.yale.edu/catalog/2002046",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "pitch",
+   "n": 8,
+   "title": "Nobody Saw It Fall",
+   "difficulty": "medium",
+   "exhibit": "The pitch drop",
+   "statements": false,
+   "corridor": true,
+   "story": "Behind a small window, a lump of black pitch has been dripping for longer than any of us has worked here. One drop takes years. A camera watches it day and night, because everybody wants to see the next one fall. On Sunday evening the picture went black for twenty minutes, and when it returned the drop was gone from its thread. Someone had hung a piece of cloth over the lens. Felix the carpenter wept. Tess the intern, Omar the cook and Greta the gardener stood behind him, looking at their shoes. During those twenty minutes the four had been in the four rooms of the science corridor, and none of them empty-handed.",
+   "question": "Who covered the camera? Sort out all four rooms first.",
+   "suspects": [
+    {
+     "id": "felix",
+     "name": "Felix",
+     "job": "carpenter"
+    },
+    {
+     "id": "tess",
+     "name": "Tess",
+     "job": "intern"
+    },
+    {
+     "id": "omar",
+     "name": "Omar",
+     "job": "cook"
+    },
+    {
+     "id": "greta",
+     "name": "Greta",
+     "job": "gardener"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "tarroom",
+     "name": "Tar Room",
+     "short": "Tar",
+     "tags": []
+    },
+    {
+     "id": "clockroom",
+     "name": "Clock Room",
+     "short": "Clocks",
+     "tags": []
+    },
+    {
+     "id": "lab",
+     "name": "Laboratory",
+     "short": "Lab",
+     "tags": []
+    },
+    {
+     "id": "porch",
+     "name": "Porch",
+     "short": "Porch",
+     "tags": []
+    }
+   ],
+   "objects": [
+    {
+     "id": "scarf",
+     "name": "scarf",
+     "short": "Scarf",
+     "tags": [
+      "cloth"
+     ],
+     "alias": [
+      "scarf"
+     ]
+    },
+    {
+     "id": "apron",
+     "name": "apron",
+     "short": "Apron",
+     "tags": [
+      "cloth"
+     ]
+    },
+    {
+     "id": "funnel",
+     "name": "funnel",
+     "short": "Funnel",
+     "tags": []
+    },
+    {
+     "id": "hammer",
+     "name": "hammer",
+     "short": "Hammer",
+     "tags": []
+    }
+   ],
+   "tags": {
+    "cloth": {
+     "label": "cloth",
+     "words": [
+      "cloth"
+     ]
+    }
+   },
+   "clues": [
+    {
+     "text": "The culprit had something made of cloth and was right next door to the Tar Room.",
+     "expr": [
+      "and",
+      [
+       "next",
+       "culprit",
+       "tarroom"
+      ],
+      [
+       "has",
+       "culprit",
+       "cloth"
+      ]
+     ]
+    },
+    {
+     "text": "The funnel was next door to the scarf on one side and the apron on the other.",
+     "expr": [
+      "and",
+      [
+       "next",
+       "funnel",
+       "scarf"
+      ],
+      [
+       "next",
+       "funnel",
+       "apron"
+      ]
+     ]
+    },
+    {
+     "text": "Felix was in a room somewhere to the left of Omar's.",
+     "expr": [
+      "left",
+      "felix",
+      "omar"
+     ]
+    },
+    {
+     "text": "Greta and Tess were at opposite ends of the corridor, one in the Tar Room and one on the Porch.",
+     "expr": [
+      "or",
+      [
+       "and",
+       [
+        "same",
+        "greta",
+        "tarroom"
+       ],
+       [
+        "same",
+        "tess",
+        "porch"
+       ]
+      ],
+      [
+       "and",
+       [
+        "same",
+        "tess",
+        "tarroom"
+       ],
+       [
+        "same",
+        "greta",
+        "porch"
+       ]
+      ]
+     ]
+    },
+    {
+     "text": "The scarf was around Tess's neck.",
+     "expr": [
+      "same",
+      "tess",
+      "scarf"
+     ]
+    }
+   ],
+   "hints": [
+    "Only one room is next door to the Tar Room.",
+    "Cloth, funnel, cloth: three rooms in a row. The culprit's cloth is in the second room, so where do the three start?"
+   ],
+   "steps": [
+    {
+     "uses": [
+      1
+     ],
+     "gives": [
+      [
+       "culprit",
+       "clockroom"
+      ]
+     ],
+     "text": "Just one room touches the Tar Room. Clue 1 therefore puts the culprit in the Clock Room, with cloth."
+    },
+    {
+     "uses": [
+      2
+     ],
+     "gives": [
+      [
+       "tarroom",
+       "hammer"
+      ],
+      [
+       "lab",
+       "funnel"
+      ]
+     ],
+     "text": "Clue 2 describes three neighbours: cloth, funnel, cloth. Cloth in the Clock Room means the funnel was in the Laboratory and the other cloth was on the Porch. The hammer goes in the Tar Room."
+    },
+    {
+     "uses": [
+      5
+     ],
+     "gives": [
+      [
+       "tess",
+       "scarf"
+      ]
+     ],
+     "text": "Tess had the scarf, and clue 5 needs no more discussion."
+    },
+    {
+     "uses": [
+      4
+     ],
+     "gives": [
+      [
+       "tess",
+       "porch"
+      ],
+      [
+       "greta",
+       "tarroom"
+      ],
+      [
+       "greta",
+       "hammer"
+      ],
+      [
+       "clockroom",
+       "apron"
+      ],
+      [
+       "porch",
+       "scarf"
+      ],
+      [
+       "culprit",
+       "apron"
+      ]
+     ],
+     "text": "Clue 4 has Tess at one end. The Tar Room holds the hammer, so she was on the Porch with the scarf, and Greta was in the Tar Room with the hammer. So the culprit in the Clock Room must have had the apron."
+    },
+    {
+     "uses": [
+      3
+     ],
+     "gives": [
+      [
+       "felix",
+       "clockroom"
+      ],
+      [
+       "omar",
+       "lab"
+      ],
+      [
+       "felix",
+       "apron"
+      ],
+      [
+       "omar",
+       "funnel"
+      ],
+      [
+       "culprit",
+       "felix"
+      ]
+     ],
+     "text": "Clue 3 places Felix to the left of Omar. Felix was in the Clock Room with the apron, and Omar was in the Laboratory with the funnel. The culprit is Felix, tears and all."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "felix": [
+      "clockroom",
+      "apron"
+     ],
+     "tess": [
+      "porch",
+      "scarf"
+     ],
+     "omar": [
+      "lab",
+      "funnel"
+     ],
+     "greta": [
+      "tarroom",
+      "hammer"
+     ]
+    },
+    "culprit": [
+     "felix",
+     "clockroom",
+     "apron"
+    ]
+   },
+   "reveal": "Felix hung the apron over the lens to stop the glare, then forgot it. He had waited eleven years for that drop.",
+   "fact": "At the University of Queensland, a funnel of pitch has been dripping since an experiment set up in 1927. The university counts only nine drops so far. Pitch looks solid and still flows, very slowly.",
+   "source": {
+    "title": "University of Queensland, School of Mathematics and Physics: Pitch Drop experiment",
+    "url": "https://smp.uq.edu.au/pitch-drop-experiment",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "bell",
+   "n": 9,
+   "title": "The Night the Bell Went Quiet",
+   "difficulty": "medium",
+   "exhibit": "The bell that keeps ringing",
+   "statements": false,
+   "corridor": false,
+   "story": "The little bell in the physics case has not stopped since the museum opened. It is so faint that you have to hold your breath to hear it. On Tuesday night Hugo the night guard held his breath and heard nothing at all. Somebody had slipped a thick wool sock over the bell, and it was still warm. Iris the clock keeper removed it with tongs. Felix the carpenter checked his own feet. Greta the gardener said that a sock is a perfectly good plant pot, which helped nobody. Hugo noted down where all four of them, himself included, had been that night: two rooms with stone floors and two with carpet.",
+   "question": "Who silenced the bell? Find everybody's room and item, then name the culprit.",
+   "suspects": [
+    {
+     "id": "hugo",
+     "name": "Hugo",
+     "job": "night guard"
+    },
+    {
+     "id": "iris",
+     "name": "Iris",
+     "job": "clock keeper"
+    },
+    {
+     "id": "felix",
+     "name": "Felix",
+     "job": "carpenter"
+    },
+    {
+     "id": "greta",
+     "name": "Greta",
+     "job": "gardener"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "belfry",
+     "name": "Belfry",
+     "short": "Belfry",
+     "tags": [
+      "stone"
+     ]
+    },
+    {
+     "id": "music",
+     "name": "Music Room",
+     "short": "Music",
+     "tags": [
+      "carpet"
+     ]
+    },
+    {
+     "id": "crypt",
+     "name": "Crypt",
+     "short": "Crypt",
+     "tags": [
+      "stone"
+     ]
+    },
+    {
+     "id": "study",
+     "name": "Study",
+     "short": "Study",
+     "tags": [
+      "carpet"
+     ]
+    }
+   ],
+   "objects": [
+    {
+     "id": "sock",
+     "name": "wool sock",
+     "short": "Sock",
+     "tags": [],
+     "alias": [
+      "sock"
+     ]
+    },
+    {
+     "id": "candle",
+     "name": "candle",
+     "short": "Candle",
+     "tags": []
+    },
+    {
+     "id": "brush",
+     "name": "paintbrush",
+     "short": "Brush",
+     "tags": [
+      "wood"
+     ]
+    },
+    {
+     "id": "spoon",
+     "name": "soup spoon",
+     "short": "Spoon",
+     "tags": [
+      "wood"
+     ],
+     "alias": [
+      "spoon"
+     ]
+    }
+   ],
+   "tags": {
+    "stone": {
+     "label": "stone floor",
+     "words": [
+      "stone floor"
+     ]
+    },
+    "carpet": {
+     "label": "carpet",
+     "words": [
+      "carpeted"
+     ]
+    },
+    "wood": {
+     "label": "wooden",
+     "words": [
+      "wooden"
+     ]
+    }
+   },
+   "clues": [
+    {
+     "text": "Both wooden items, the paintbrush and the soup spoon, were in carpeted rooms.",
+     "expr": [
+      "and",
+      [
+       "has",
+       "brush",
+       "carpet"
+      ],
+      [
+       "has",
+       "spoon",
+       "carpet"
+      ]
+     ]
+    },
+    {
+     "text": "Iris had gone down to the Crypt, carrying a candle.",
+     "expr": [
+      "and",
+      [
+       "same",
+       "iris",
+       "candle"
+      ],
+      [
+       "same",
+       "iris",
+       "crypt"
+      ]
+     ]
+    },
+    {
+     "text": "Felix read a book in the Study.",
+     "expr": [
+      "same",
+      "felix",
+      "study"
+     ]
+    },
+    {
+     "text": "Hugo had the paintbrush with him.",
+     "expr": [
+      "same",
+      "hugo",
+      "brush"
+     ]
+    },
+    {
+     "text": "The culprit was standing on a stone floor and did not have the candle.",
+     "expr": [
+      "and",
+      [
+       "has",
+       "culprit",
+       "stone"
+      ],
+      [
+       "not",
+       [
+        "same",
+        "culprit",
+        "candle"
+       ]
+      ]
+     ]
+    }
+   ],
+   "hints": [
+    "Carpet means the Music Room or the Study. Both of those are taken by wooden items.",
+    "Stone floor, no candle. Only one room and one item fit that."
+   ],
+   "steps": [
+    {
+     "uses": [
+      2
+     ],
+     "gives": [
+      [
+       "iris",
+       "crypt"
+      ],
+      [
+       "iris",
+       "candle"
+      ],
+      [
+       "crypt",
+       "candle"
+      ]
+     ],
+     "text": "One line of clue 2 fills a whole row: Iris, Crypt, candle."
+    },
+    {
+     "uses": [
+      1
+     ],
+     "gives": [
+      [
+       "belfry",
+       "sock"
+      ]
+     ],
+     "text": "Clue 1 uses up both carpeted rooms for wooden items. The wool sock had to be on stone, and the Crypt has the candle, so the sock was in the Belfry."
+    },
+    {
+     "uses": [
+      5
+     ],
+     "gives": [
+      [
+       "culprit",
+       "belfry"
+      ],
+      [
+       "culprit",
+       "sock"
+      ]
+     ],
+     "text": "Stone floor and no candle, says clue 5. The culprit was in the Belfry and had the sock."
+    },
+    {
+     "uses": [
+      3
+     ],
+     "gives": [
+      [
+       "felix",
+       "study"
+      ]
+     ],
+     "text": "Clue 3 is short and sweet: Felix was in the Study."
+    },
+    {
+     "uses": [
+      4
+     ],
+     "gives": [
+      [
+       "hugo",
+       "music"
+      ],
+      [
+       "greta",
+       "belfry"
+      ],
+      [
+       "hugo",
+       "brush"
+      ],
+      [
+       "felix",
+       "spoon"
+      ],
+      [
+       "greta",
+       "sock"
+      ],
+      [
+       "music",
+       "brush"
+      ],
+      [
+       "study",
+       "spoon"
+      ],
+      [
+       "culprit",
+       "greta"
+      ]
+     ],
+     "text": "Clue 4 gives Hugo the paintbrush, a wooden item, so he was on carpet in the Music Room. That leaves the soup spoon for Felix in the Study. Greta gets the Belfry and the sock, and Greta is the culprit."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "hugo": [
+      "music",
+      "brush"
+     ],
+     "iris": [
+      "crypt",
+      "candle"
+     ],
+     "felix": [
+      "study",
+      "spoon"
+     ],
+     "greta": [
+      "belfry",
+      "sock"
+     ]
+    },
+    "culprit": [
+     "greta",
+     "belfry",
+     "sock"
+    ]
+   },
+   "reveal": "Greta did it with her own sock, up in the Belfry. The ringing had been upsetting her ferns.",
+   "fact": "In Oxford's Clarendon Laboratory, a small electric bell carries a label saying it was set up in 1840, and it is still being rung by its original dry battery. The sound is so muffled behind glass that visitors see it move but do not hear it.",
+   "source": {
+    "title": "University of Oxford, Department of Physics: The Clarendon Dry Pile",
+    "url": "https://archwww.physics.ox.ac.uk/history/Exhibit1.html",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "island",
+   "n": 10,
+   "title": "A New Island by Breakfast",
+   "difficulty": "medium",
+   "exhibit": "The island that was not there",
+   "statements": false,
+   "corridor": true,
+   "story": "The wall map in the sea gallery is two metres wide and, until Thursday, it was accurate. On Friday a school class found an island in the middle of the ocean that no atlas has ever shown. It was cut from green felt, it was shaped like a potato, and it was called Lunch. The glue was still wet. Nora the archivist, Victor the tour guide, Tess the intern and Hugo the night guard had been working along the harbour corridor that evening. The corridor has four rooms in a row and there was one person in each. Every one of the four had borrowed something from the map drawer, and only one of those things makes an island stick.",
+   "question": "Who glued the island to the map? Place everybody first.",
+   "suspects": [
+    {
+     "id": "nora",
+     "name": "Nora",
+     "job": "archivist"
+    },
+    {
+     "id": "victor",
+     "name": "Victor",
+     "job": "tour guide"
+    },
+    {
+     "id": "tess",
+     "name": "Tess",
+     "job": "intern"
+    },
+    {
+     "id": "hugo",
+     "name": "Hugo",
+     "job": "night guard"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "globe",
+     "name": "Globe Room",
+     "short": "Globes",
+     "tags": []
+    },
+    {
+     "id": "sail",
+     "name": "Sail Loft",
+     "short": "Sails",
+     "tags": []
+    },
+    {
+     "id": "dock",
+     "name": "Model Dock",
+     "short": "Dock",
+     "tags": []
+    },
+    {
+     "id": "wreck",
+     "name": "Wreck Room",
+     "short": "Wrecks",
+     "tags": []
+    }
+   ],
+   "objects": [
+    {
+     "id": "glue",
+     "name": "pot of glue",
+     "short": "Glue",
+     "tags": [],
+     "alias": [
+      "glue"
+     ]
+    },
+    {
+     "id": "scissors",
+     "name": "scissors",
+     "short": "Scissors",
+     "tags": []
+    },
+    {
+     "id": "compass",
+     "name": "compass",
+     "short": "Compass",
+     "tags": []
+    },
+    {
+     "id": "atlas",
+     "name": "old atlas",
+     "short": "Atlas",
+     "tags": [],
+     "alias": [
+      "atlas"
+     ]
+    }
+   ],
+   "tags": {},
+   "clues": [
+    {
+     "text": "Nora had Victor next door on one side and Hugo next door on the other.",
+     "expr": [
+      "and",
+      [
+       "next",
+       "nora",
+       "victor"
+      ],
+      [
+       "next",
+       "nora",
+       "hugo"
+      ]
+     ]
+    },
+    {
+     "text": "The scissors were in the Wreck Room.",
+     "expr": [
+      "same",
+      "wreck",
+      "scissors"
+     ]
+    },
+    {
+     "text": "Nora was further left than Tess.",
+     "expr": [
+      "left",
+      "nora",
+      "tess"
+     ]
+    },
+    {
+     "text": "Reading left to right, the old atlas came before the glue, and the glue came before the compass.",
+     "expr": [
+      "and",
+      [
+       "left",
+       "atlas",
+       "glue"
+      ],
+      [
+       "left",
+       "glue",
+       "compass"
+      ]
+     ]
+    },
+    {
+     "text": "Hugo did not have the old atlas.",
+     "expr": [
+      "not",
+      [
+       "same",
+       "hugo",
+       "atlas"
+      ]
+     ]
+    },
+    {
+     "text": "It was the culprit who had the pot of glue.",
+     "expr": [
+      "same",
+      "culprit",
+      "glue"
+     ]
+    }
+   ],
+   "hints": [
+    "If one item is in the last room, the other three fill the first three rooms in a known order.",
+    "Nora has two neighbours, so she is not at an end. And if Tess is to her right, which room must Tess be in?"
+   ],
+   "steps": [
+    {
+     "uses": [
+      2
+     ],
+     "gives": [
+      [
+       "wreck",
+       "scissors"
+      ]
+     ],
+     "text": "Clue 2 parks the scissors in the Wreck Room, last on the right."
+    },
+    {
+     "uses": [
+      4
+     ],
+     "gives": [
+      [
+       "globe",
+       "atlas"
+      ],
+      [
+       "sail",
+       "glue"
+      ],
+      [
+       "dock",
+       "compass"
+      ]
+     ],
+     "text": "Now clue 4 lines up the rest in order: atlas in the Globe Room, glue in the Sail Loft, compass at the Model Dock."
+    },
+    {
+     "uses": [
+      6
+     ],
+     "gives": [
+      [
+       "culprit",
+       "sail"
+      ],
+      [
+       "culprit",
+       "glue"
+      ]
+     ],
+     "text": "Clue 6 ties the culprit to the glue, which means the Sail Loft."
+    },
+    {
+     "uses": [
+      1,
+      3
+     ],
+     "gives": [
+      [
+       "nora",
+       "sail"
+      ],
+      [
+       "tess",
+       "wreck"
+      ],
+      [
+       "nora",
+       "glue"
+      ],
+      [
+       "tess",
+       "scissors"
+      ],
+      [
+       "culprit",
+       "nora"
+      ]
+     ],
+     "text": "Nora sits between two people by clue 1, so those three are side by side and Tess is at one end. Clue 3 says it is the right-hand end. Tess was in the Wreck Room with the scissors, which gives Nora the Sail Loft and the glue. We have our culprit: Nora."
+    },
+    {
+     "uses": [
+      5
+     ],
+     "gives": [
+      [
+       "victor",
+       "globe"
+      ],
+      [
+       "hugo",
+       "dock"
+      ],
+      [
+       "victor",
+       "atlas"
+      ],
+      [
+       "hugo",
+       "compass"
+      ]
+     ],
+     "text": "Clue 5 decides who stood on which side of her. Hugo had no atlas, so he was at the Model Dock with the compass. Victor takes the Globe Room and the atlas."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "nora": [
+      "sail",
+      "glue"
+     ],
+     "victor": [
+      "globe",
+      "atlas"
+     ],
+     "tess": [
+      "wreck",
+      "scissors"
+     ],
+     "hugo": [
+      "dock",
+      "compass"
+     ]
+    },
+    "culprit": [
+     "nora",
+     "sail",
+     "glue"
+    ]
+   },
+   "reveal": "It was Nora, in the Sail Loft, with the pot of glue. She wanted to see how long a wrong map lasts. The answer was one school class.",
+   "fact": "Sandy Island appeared on sea maps, and even on Google Earth, between Australia and New Caledonia. In 2012 an Australian research ship sailed to the spot and found open ocean. The ship's own charts showed water about 1,400 metres deep.",
+   "source": {
+    "title": "CSIRO: How can you un-discover something?",
+    "url": "https://blog.csiro.au/?p=4680",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "ducks",
+   "n": 11,
+   "title": "Duck Weather",
+   "difficulty": "medium",
+   "exhibit": "The ducks that crossed an ocean",
+   "statements": false,
+   "corridor": false,
+   "story": "On Saturday the fountain in the courtyard was full, though not of water. It was full of yellow plastic ducks, three hundred and twelve of them, all facing the same way. Someone had carried them out of the storeroom by the netful and set them down with great care. Omar the cook, Greta the gardener, Victor the tour guide and Iris the clock keeper were in the building at the time. Two of the rooms in that wing have running water and two are bone dry. The four people were spread across all four rooms, and each was busy with a different item. The ducks have been counted twice and nobody wants to count them again.",
+   "question": "Who filled the fountain with ducks? Place all four people and all four items.",
+   "suspects": [
+    {
+     "id": "omar",
+     "name": "Omar",
+     "job": "cook"
+    },
+    {
+     "id": "greta",
+     "name": "Greta",
+     "job": "gardener"
+    },
+    {
+     "id": "victor",
+     "name": "Victor",
+     "job": "tour guide"
+    },
+    {
+     "id": "iris",
+     "name": "Iris",
+     "job": "clock keeper"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "fountain",
+     "name": "Fountain Court",
+     "short": "Court",
+     "tags": [
+      "wet"
+     ]
+    },
+    {
+     "id": "laundry",
+     "name": "Laundry",
+     "short": "Laundry",
+     "tags": [
+      "wet"
+     ]
+    },
+    {
+     "id": "trophy",
+     "name": "Trophy Room",
+     "short": "Trophies",
+     "tags": [
+      "dry"
+     ]
+    },
+    {
+     "id": "bird",
+     "name": "Bird Room",
+     "short": "Birds",
+     "tags": [
+      "dry"
+     ]
+    }
+   ],
+   "objects": [
+    {
+     "id": "duck",
+     "name": "toy duck",
+     "short": "Duck",
+     "tags": [],
+     "alias": [
+      "toy duck"
+     ]
+    },
+    {
+     "id": "net",
+     "name": "fishing net",
+     "short": "Net",
+     "tags": [],
+     "alias": [
+      "net"
+     ]
+    },
+    {
+     "id": "towel",
+     "name": "beach towel",
+     "short": "Towel",
+     "tags": [],
+     "alias": [
+      "towel"
+     ]
+    },
+    {
+     "id": "bottle",
+     "name": "bottle",
+     "short": "Bottle",
+     "tags": []
+    }
+   ],
+   "tags": {
+    "wet": {
+     "label": "running water",
+     "words": [
+      "running water"
+     ]
+    },
+    "dry": {
+     "label": "dry",
+     "words": [
+      "dry"
+     ]
+    }
+   },
+   "clues": [
+    {
+     "text": "Greta and the bottle were in the two dry rooms, but not in the same one.",
+     "expr": [
+      "and",
+      [
+       "has",
+       "greta",
+       "dry"
+      ],
+      [
+       "and",
+       [
+        "has",
+        "bottle",
+        "dry"
+       ],
+       [
+        "not",
+        [
+         "same",
+         "greta",
+         "bottle"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "text": "Either Omar or Victor was in a room with running water, but not both.",
+     "expr": [
+      "xor",
+      [
+       "has",
+       "omar",
+       "wet"
+      ],
+      [
+       "has",
+       "victor",
+       "wet"
+      ]
+     ]
+    },
+    {
+     "text": "Victor was drying his hands with the beach towel.",
+     "expr": [
+      "same",
+      "victor",
+      "towel"
+     ]
+    },
+    {
+     "text": "Greta was not in the Bird Room.",
+     "expr": [
+      "not",
+      [
+       "same",
+       "greta",
+       "bird"
+      ]
+     ]
+    },
+    {
+     "text": "The culprit stood in the Fountain Court, holding the fishing net.",
+     "expr": [
+      "and",
+      [
+       "same",
+       "culprit",
+       "fountain"
+      ],
+      [
+       "same",
+       "culprit",
+       "net"
+      ]
+     ]
+    }
+   ],
+   "hints": [
+    "One dry room had Greta in it and the other had the bottle. So what can Greta not have been holding?",
+    "Victor's towel was not in a dry room with Greta. Once he is by the water, clue 2 sends Omar somewhere dry."
+   ],
+   "steps": [
+    {
+     "uses": [
+      5
+     ],
+     "gives": [
+      [
+       "fountain",
+       "net"
+      ],
+      [
+       "culprit",
+       "fountain"
+      ],
+      [
+       "culprit",
+       "net"
+      ]
+     ],
+     "text": "Clue 5 tells us what to look for: the culprit, in the Fountain Court, with the fishing net."
+    },
+    {
+     "uses": [
+      3
+     ],
+     "gives": [
+      [
+       "victor",
+       "towel"
+      ]
+     ],
+     "text": "Clue 3 puts the towel in Victor's hands."
+    },
+    {
+     "uses": [
+      1
+     ],
+     "gives": [
+      [
+       "victor",
+       "laundry"
+      ],
+      [
+       "greta",
+       "duck"
+      ],
+      [
+       "laundry",
+       "towel"
+      ]
+     ],
+     "text": "By clue 1, one dry room had Greta and the other had the bottle. Victor and his towel fit neither, so they were in the Laundry. The net and the towel were by the water, and the bottle was not with Greta, so Greta had the toy duck."
+    },
+    {
+     "uses": [
+      2
+     ],
+     "gives": [
+      [
+       "iris",
+       "fountain"
+      ],
+      [
+       "omar",
+       "bottle"
+      ],
+      [
+       "iris",
+       "net"
+      ],
+      [
+       "culprit",
+       "iris"
+      ]
+     ],
+     "text": "Clue 2 allows just one of the two men near water, and that was Victor. Omar was in the dry, so the bottle was his. Iris is left with the Fountain Court and the net, and Iris is the culprit."
+    },
+    {
+     "uses": [
+      4
+     ],
+     "gives": [
+      [
+       "omar",
+       "bird"
+      ],
+      [
+       "greta",
+       "trophy"
+      ],
+      [
+       "trophy",
+       "duck"
+      ],
+      [
+       "bird",
+       "bottle"
+      ]
+     ],
+     "text": "Last detail: clue 4 keeps Greta out of the Bird Room. She and the toy duck were in the Trophy Room, and Omar and the bottle were in the Bird Room."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "omar": [
+      "bird",
+      "bottle"
+     ],
+     "greta": [
+      "trophy",
+      "duck"
+     ],
+     "victor": [
+      "laundry",
+      "towel"
+     ],
+     "iris": [
+      "fountain",
+      "net"
+     ]
+    },
+    "culprit": [
+     "iris",
+     "fountain",
+     "net"
+    ]
+   },
+   "reveal": "Iris did it, one netful at a time, in the Fountain Court. All the ducks point at the clock, so that visitors will finally notice it.",
+   "fact": "In January 1992 a storm in the Pacific knocked containers off a cargo ship. One of them held 28,800 plastic bath toys: ducks, beavers, frogs and turtles. Scientists used the places where they washed up to test a computer model of ocean currents.",
+   "source": {
+    "title": "Guinness World Records: Most bath toys lost at sea",
+    "url": "https://www.guinnessworldrecords.com/world-records/498037-most-bath-toys-lost-at-sea",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "turk",
+   "n": 12,
+   "title": "Checkmate from Inside",
+   "difficulty": "hard",
+   "exhibit": "The machine that played chess",
+   "statements": true,
+   "corridor": false,
+   "story": "Our chess machine is a painted cabinet with a wooden player on top, and it does not work. It has never worked. Even so, on Friday it beat a retired headmaster in nine moves. When the crowd had gone we opened the little door at the back and found crumbs, a warm hollow and a dent the shape of a cushion. Somebody small, or very bendy, had been sitting in there. An hour later the four suspects had scattered to four different rooms: Tess the intern, Felix the carpenter, Victor the tour guide and Nora the archivist. Each still had one item with them. All four made a statement, and one of the four simply remembers it wrong.",
+   "question": "Who hid inside the chess cabinet? Work out which witness is mistaken, then place everyone.",
+   "suspects": [
+    {
+     "id": "tess",
+     "name": "Tess",
+     "job": "intern"
+    },
+    {
+     "id": "felix",
+     "name": "Felix",
+     "job": "carpenter"
+    },
+    {
+     "id": "victor",
+     "name": "Victor",
+     "job": "tour guide"
+    },
+    {
+     "id": "nora",
+     "name": "Nora",
+     "job": "archivist"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "chess",
+     "name": "Chess Room",
+     "short": "Chess",
+     "tags": []
+    },
+    {
+     "id": "puppet",
+     "name": "Puppet Room",
+     "short": "Puppets",
+     "tags": []
+    },
+    {
+     "id": "mirror",
+     "name": "Mirror Hall",
+     "short": "Mirrors",
+     "tags": []
+    },
+    {
+     "id": "magic",
+     "name": "Magic Room",
+     "short": "Magic",
+     "tags": []
+    }
+   ],
+   "objects": [
+    {
+     "id": "cushion",
+     "name": "cushion",
+     "short": "Cushion",
+     "tags": []
+    },
+    {
+     "id": "candle2",
+     "name": "candle stub",
+     "short": "Candle",
+     "tags": [],
+     "alias": [
+      "candle"
+     ]
+    },
+    {
+     "id": "sandwich",
+     "name": "sandwich",
+     "short": "Sandwich",
+     "tags": []
+    },
+    {
+     "id": "rook",
+     "name": "spare rook",
+     "short": "Rook",
+     "tags": [],
+     "alias": [
+      "rook"
+     ]
+    }
+   ],
+   "tags": {},
+   "clues": [
+    {
+     "text": "Tess says: \"Felix was in the Puppet Room.\"",
+     "expr": [
+      "says",
+      "tess",
+      [
+       "same",
+       "felix",
+       "puppet"
+      ]
+     ]
+    },
+    {
+     "text": "Felix says: \"Nora had the sandwich.\"",
+     "expr": [
+      "says",
+      "felix",
+      [
+       "same",
+       "nora",
+       "sandwich"
+      ]
+     ]
+    },
+    {
+     "text": "Victor says: \"Felix was in the Chess Room.\"",
+     "expr": [
+      "says",
+      "victor",
+      [
+       "same",
+       "felix",
+       "chess"
+      ]
+     ]
+    },
+    {
+     "text": "Nora says: \"Tess was in the Chess Room.\"",
+     "expr": [
+      "says",
+      "nora",
+      [
+       "same",
+       "tess",
+       "chess"
+      ]
+     ]
+    },
+    {
+     "text": "The candle stub was burning in the Mirror Hall.",
+     "expr": [
+      "same",
+      "mirror",
+      "candle2"
+     ]
+    },
+    {
+     "text": "The culprit had the cushion, and it was not Tess.",
+     "expr": [
+      "and",
+      [
+       "same",
+       "culprit",
+       "cushion"
+      ],
+      [
+       "not",
+       [
+        "same",
+        "culprit",
+        "tess"
+       ]
+      ]
+     ]
+    }
+   ],
+   "hints": [
+    "Two statements disagree with Victor's. If only one person is mistaken, who must it be?",
+    "With Victor out, trust the other three. Then ask who could have been in the Mirror Hall with the candle."
+   ],
+   "steps": [
+    {
+     "uses": [
+      5
+     ],
+     "gives": [
+      [
+       "mirror",
+       "candle2"
+      ]
+     ],
+     "text": "Clue 5 connects the candle stub to the Mirror Hall."
+    },
+    {
+     "uses": [
+      6
+     ],
+     "gives": [
+      [
+       "culprit",
+       "cushion"
+      ]
+     ],
+     "text": "Clue 6 gives the culprit the cushion and clears Tess."
+    },
+    {
+     "uses": [
+      1,
+      3,
+      4
+     ],
+     "gives": [
+      [
+       "tess",
+       "chess"
+      ],
+      [
+       "felix",
+       "puppet"
+      ]
+     ],
+     "text": "Compare clues 1, 3 and 4. Victor puts Felix in the Chess Room, which clashes with what Tess says and also with what Nora says. Only one person is mistaken, so it is Victor. Felix was in the Puppet Room and Tess was in the Chess Room."
+    },
+    {
+     "uses": [
+      2,
+      3
+     ],
+     "gives": [
+      [
+       "victor",
+       "mirror"
+      ],
+      [
+       "nora",
+       "magic"
+      ],
+      [
+       "tess",
+       "rook"
+      ],
+      [
+       "felix",
+       "cushion"
+      ],
+      [
+       "victor",
+       "candle2"
+      ],
+      [
+       "nora",
+       "sandwich"
+      ],
+      [
+       "chess",
+       "rook"
+      ],
+      [
+       "puppet",
+       "cushion"
+      ],
+      [
+       "magic",
+       "sandwich"
+      ],
+      [
+       "culprit",
+       "felix"
+      ],
+      [
+       "culprit",
+       "puppet"
+      ]
+     ],
+     "text": "With clue 3 thrown out, clue 2 must be true, so Nora had the sandwich. She was not with the candle, so she was in the Magic Room, and Victor was in the Mirror Hall with the candle. The cushion was not with Tess, so she had the spare rook in the Chess Room. Felix had the cushion in the Puppet Room, and Felix is the culprit."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "tess": [
+      "chess",
+      "rook"
+     ],
+     "felix": [
+      "puppet",
+      "cushion"
+     ],
+     "victor": [
+      "mirror",
+      "candle2"
+     ],
+     "nora": [
+      "magic",
+      "sandwich"
+     ]
+    },
+    "culprit": [
+     "felix",
+     "puppet",
+     "cushion"
+    ]
+   },
+   "reveal": "Felix was the machine. He fitted a cushion, hid inside, and then went to the Puppet Room to stretch. The headmaster has asked for a rematch.",
+   "fact": "From 1770 a chess-playing machine called the Turk amazed Europe and later America. Napoleon played against it in 1809. It was a trick: a skilled human player was hidden inside the cabinet. The Turk was destroyed by a fire in Philadelphia in 1854.",
+   "source": {
+    "title": "History.com: How a Phony 18th-Century Chess Robot Fooled the World",
+    "url": "https://www.history.com/articles/how-a-phony-18th-century-chess-robot-fooled-the-world",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "dodeca",
+   "n": 13,
+   "title": "Twelve Sides, No Instructions",
+   "difficulty": "hard",
+   "exhibit": "The Roman dodecahedron",
+   "statements": false,
+   "corridor": true,
+   "story": "Nobody knows what the bronze thing in the Roman case was for. It has twelve sides, a hole in every side and a knob on every corner. The label says PURPOSE UNKNOWN, and visitors write in with ideas. On Monday the thing itself was back in the wrong position, and a very small knitted glove was stuck on one of its knobs. It was a good glove, too, with four fingers and a thumb. Greta the gardener, Omar the cook, Hugo the night guard and Iris the clock keeper had been on the ancient corridor that afternoon, one to a room, with one item apiece. It takes a certain sort of person to knit in a museum.",
+   "question": "Who has been knitting with the dodecahedron? Place all four people and items.",
+   "suspects": [
+    {
+     "id": "greta",
+     "name": "Greta",
+     "job": "gardener"
+    },
+    {
+     "id": "omar",
+     "name": "Omar",
+     "job": "cook"
+    },
+    {
+     "id": "hugo",
+     "name": "Hugo",
+     "job": "night guard"
+    },
+    {
+     "id": "iris",
+     "name": "Iris",
+     "job": "clock keeper"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "roman",
+     "name": "Roman Room",
+     "short": "Roman",
+     "tags": []
+    },
+    {
+     "id": "coin",
+     "name": "Coin Room",
+     "short": "Coins",
+     "tags": []
+    },
+    {
+     "id": "bone",
+     "name": "Bone Room",
+     "short": "Bones",
+     "tags": []
+    },
+    {
+     "id": "clay",
+     "name": "Clay Room",
+     "short": "Clay",
+     "tags": []
+    }
+   ],
+   "objects": [
+    {
+     "id": "wool",
+     "name": "ball of wool",
+     "short": "Wool",
+     "tags": [
+      "soft"
+     ],
+     "alias": [
+      "wool"
+     ]
+    },
+    {
+     "id": "wax",
+     "name": "block of wax",
+     "short": "Wax",
+     "tags": [],
+     "alias": [
+      "wax"
+     ]
+    },
+    {
+     "id": "sponge",
+     "name": "sponge",
+     "short": "Sponge",
+     "tags": [
+      "soft"
+     ]
+    },
+    {
+     "id": "trowel",
+     "name": "trowel",
+     "short": "Trowel",
+     "tags": []
+    }
+   ],
+   "tags": {
+    "soft": {
+     "label": "soft",
+     "words": [
+      "soft"
+     ]
+    }
+   },
+   "clues": [
+    {
+     "text": "The trowel was next door to the wool on one side and the sponge on the other.",
+     "expr": [
+      "and",
+      [
+       "next",
+       "trowel",
+       "wool"
+      ],
+      [
+       "next",
+       "trowel",
+       "sponge"
+      ]
+     ]
+    },
+    {
+     "text": "Left to right, Iris was before Hugo, and Hugo was before Omar.",
+     "expr": [
+      "and",
+      [
+       "left",
+       "iris",
+       "hugo"
+      ],
+      [
+       "left",
+       "hugo",
+       "omar"
+      ]
+     ]
+    },
+    {
+     "text": "Greta and Omar were in rooms next door to each other.",
+     "expr": [
+      "next",
+      "greta",
+      "omar"
+     ]
+    },
+    {
+     "text": "You would not have found the wax in the Clay Room.",
+     "expr": [
+      "not",
+      [
+       "same",
+       "clay",
+       "wax"
+      ]
+     ]
+    },
+    {
+     "text": "Greta had nothing soft.",
+     "expr": [
+      "not",
+      [
+       "has",
+       "greta",
+       "soft"
+      ]
+     ]
+    },
+    {
+     "text": "The wool was in a room to the left of the sponge.",
+     "expr": [
+      "left",
+      "wool",
+      "sponge"
+     ]
+    },
+    {
+     "text": "The culprit had the ball of wool.",
+     "expr": [
+      "same",
+      "culprit",
+      "wool"
+     ]
+    }
+   ],
+   "hints": [
+    "The trowel has a neighbour on each side, so the wax must be at one end. Which end is allowed?",
+    "Greta is next to Omar, and Omar is to the right of Hugo. So who can be in the first two rooms?"
+   ],
+   "steps": [
+    {
+     "uses": [
+      7
+     ],
+     "gives": [
+      [
+       "culprit",
+       "wool"
+      ]
+     ],
+     "text": "Clue 7 is the target: find the ball of wool and we have the culprit."
+    },
+    {
+     "uses": [
+      1,
+      4
+     ],
+     "gives": [
+      [
+       "roman",
+       "wax"
+      ],
+      [
+       "bone",
+       "trowel"
+      ]
+     ],
+     "text": "Clue 1 makes a block of three rooms with the trowel in the middle, which pushes the wax to one end. Clue 4 rules out the Clay Room, so the wax was in the Roman Room and the trowel was in the Bone Room."
+    },
+    {
+     "uses": [
+      6
+     ],
+     "gives": [
+      [
+       "coin",
+       "wool"
+      ],
+      [
+       "clay",
+       "sponge"
+      ],
+      [
+       "culprit",
+       "coin"
+      ]
+     ],
+     "text": "Clue 6 sorts the two soft items. The wool was in the Coin Room, along with the culprit, and the sponge was in the Clay Room."
+    },
+    {
+     "uses": [
+      2,
+      3
+     ],
+     "gives": [
+      [
+       "hugo",
+       "coin"
+      ],
+      [
+       "iris",
+       "roman"
+      ],
+      [
+       "hugo",
+       "wool"
+      ],
+      [
+       "iris",
+       "wax"
+      ],
+      [
+       "culprit",
+       "hugo"
+      ]
+     ],
+     "text": "Clue 2 gives the order Iris, Hugo, Omar, and clue 3 keeps Greta beside Omar. She can stand on either side of him, and in both cases the first two rooms stay the same: Iris in the Roman Room with the wax, Hugo in the Coin Room with the wool. So the culprit is Hugo."
+    },
+    {
+     "uses": [
+      5
+     ],
+     "gives": [
+      [
+       "greta",
+       "bone"
+      ],
+      [
+       "omar",
+       "clay"
+      ],
+      [
+       "greta",
+       "trowel"
+      ],
+      [
+       "omar",
+       "sponge"
+      ]
+     ],
+     "text": "Greta had nothing soft, as clue 5 says, so the sponge was not hers. She was in the Bone Room with the trowel, and Omar was in the Clay Room with the sponge."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "greta": [
+      "bone",
+      "trowel"
+     ],
+     "omar": [
+      "clay",
+      "sponge"
+     ],
+     "hugo": [
+      "coin",
+      "wool"
+     ],
+     "iris": [
+      "roman",
+      "wax"
+     ]
+    },
+    "culprit": [
+     "hugo",
+     "coin",
+     "wool"
+    ]
+   },
+   "reveal": "Hugo knits. He does it on night shifts, and the Coin Room has the best chair. The glove is for his niece's bear.",
+   "fact": "More than a hundred Roman dodecahedrons have been dug up in Europe. One was found whole in the English village of Norton Disney in 2023. No surviving Roman text mentions them, and nobody knows what they were for.",
+   "source": {
+    "title": "NPR: Amateur archaeologists uncover a mysterious ancient Roman artifact in England",
+    "url": "https://www.npr.org/2024/01/24/1226575715/archaeologists-roman-empire-dodecahedron-england",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "gears",
+   "n": 14,
+   "title": "Who Turned the Heavens?",
+   "difficulty": "hard",
+   "exhibit": "The Antikythera mechanism",
+   "statements": true,
+   "corridor": false,
+   "story": "The bronze sky machine on our second floor is a replica, and it has a small handle on the side. Turn the handle, and the sun, the moon and the planets slide around the dial. On Sunday evening the dial showed today's date. By Monday morning it was showing the spring of the year 2391, and the handle had been freshly oiled. That is a great deal of turning. Iris the clock keeper sighed and began to wind it back. She, Victor the tour guide, Felix the carpenter and Hugo the night guard had been in four different rooms, two upstairs and two downstairs, each with one item. All of them gave a statement. One has muddled the facts.",
+   "question": "Who turned the handle? Find the mistaken witness, then place everyone.",
+   "suspects": [
+    {
+     "id": "iris",
+     "name": "Iris",
+     "job": "clock keeper"
+    },
+    {
+     "id": "victor",
+     "name": "Victor",
+     "job": "tour guide"
+    },
+    {
+     "id": "felix",
+     "name": "Felix",
+     "job": "carpenter"
+    },
+    {
+     "id": "hugo",
+     "name": "Hugo",
+     "job": "night guard"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "planet",
+     "name": "Planet Room",
+     "short": "Planets",
+     "tags": [
+      "up"
+     ]
+    },
+    {
+     "id": "diver",
+     "name": "Diver Room",
+     "short": "Divers",
+     "tags": [
+      "down"
+     ]
+    },
+    {
+     "id": "gearroom",
+     "name": "Gear Room",
+     "short": "Gears",
+     "tags": [
+      "up"
+     ]
+    },
+    {
+     "id": "sundial",
+     "name": "Sundial Yard",
+     "short": "Sundial",
+     "tags": [
+      "down"
+     ]
+    }
+   ],
+   "objects": [
+    {
+     "id": "oilcan",
+     "name": "oil can",
+     "short": "Oil",
+     "tags": []
+    },
+    {
+     "id": "notebook",
+     "name": "notebook",
+     "short": "Notes",
+     "tags": []
+    },
+    {
+     "id": "telescope",
+     "name": "telescope",
+     "short": "Scope",
+     "tags": []
+    },
+    {
+     "id": "wrench",
+     "name": "wrench",
+     "short": "Wrench",
+     "tags": []
+    }
+   ],
+   "tags": {
+    "up": {
+     "label": "upstairs",
+     "words": [
+      "upstairs"
+     ]
+    },
+    "down": {
+     "label": "downstairs",
+     "words": [
+      "downstairs"
+     ]
+    }
+   },
+   "clues": [
+    {
+     "text": "Iris says: \"Hugo was upstairs.\"",
+     "expr": [
+      "says",
+      "iris",
+      [
+       "has",
+       "hugo",
+       "up"
+      ]
+     ]
+    },
+    {
+     "text": "Felix says: \"Victor was upstairs.\"",
+     "expr": [
+      "says",
+      "felix",
+      [
+       "has",
+       "victor",
+       "up"
+      ]
+     ]
+    },
+    {
+     "text": "Hugo says: \"Victor was downstairs.\"",
+     "expr": [
+      "says",
+      "hugo",
+      [
+       "has",
+       "victor",
+       "down"
+      ]
+     ]
+    },
+    {
+     "text": "Victor says: \"Felix had the wrench.\"",
+     "expr": [
+      "says",
+      "victor",
+      [
+       "same",
+       "felix",
+       "wrench"
+      ]
+     ]
+    },
+    {
+     "text": "The Planet Room had the telescope in it.",
+     "expr": [
+      "same",
+      "planet",
+      "telescope"
+     ]
+    },
+    {
+     "text": "At no point was Felix in the Sundial Yard.",
+     "expr": [
+      "not",
+      [
+       "same",
+       "felix",
+       "sundial"
+      ]
+     ]
+    },
+    {
+     "text": "Iris was using the telescope.",
+     "expr": [
+      "same",
+      "iris",
+      "telescope"
+     ]
+    },
+    {
+     "text": "Whoever the culprit is, they were upstairs and had the oil can.",
+     "expr": [
+      "and",
+      [
+       "same",
+       "culprit",
+       "oilcan"
+      ],
+      [
+       "has",
+       "culprit",
+       "up"
+      ]
+     ]
+    }
+   ],
+   "hints": [
+    "Felix and Hugo contradict each other, so one of them is the mistaken witness. That means the other two can be trusted.",
+    "Iris and Hugo were both upstairs. How much space does that leave for Victor?"
+   ],
+   "steps": [
+    {
+     "uses": [
+      5
+     ],
+     "gives": [
+      [
+       "planet",
+       "telescope"
+      ]
+     ],
+     "text": "Clue 5 pairs the telescope with the Planet Room."
+    },
+    {
+     "uses": [
+      8
+     ],
+     "gives": [
+      [
+       "gearroom",
+       "oilcan"
+      ],
+      [
+       "culprit",
+       "gearroom"
+      ],
+      [
+       "culprit",
+       "oilcan"
+      ]
+     ],
+     "text": "The other upstairs room is the Gear Room, and clue 8 needs an oil can upstairs. So the culprit was in the Gear Room with the oil can."
+    },
+    {
+     "uses": [
+      7
+     ],
+     "gives": [
+      [
+       "iris",
+       "planet"
+      ],
+      [
+       "iris",
+       "telescope"
+      ]
+     ],
+     "text": "Clue 7 adds a name to the telescope: Iris was in the Planet Room."
+    },
+    {
+     "uses": [
+      1,
+      2,
+      3
+     ],
+     "gives": [
+      [
+       "hugo",
+       "gearroom"
+      ],
+      [
+       "hugo",
+       "oilcan"
+      ],
+      [
+       "culprit",
+       "hugo"
+      ]
+     ],
+     "text": "Look at clues 2 and 3: they cannot both be right, so the one mistaken witness is Felix or Hugo, and clue 1 is safe. Hugo was upstairs. Iris has the Planet Room, so Hugo was in the Gear Room with the oil can, which makes him the culprit."
+    },
+    {
+     "uses": [
+      6
+     ],
+     "gives": [
+      [
+       "victor",
+       "sundial"
+      ],
+      [
+       "felix",
+       "diver"
+      ]
+     ],
+     "text": "Upstairs is now full. Clue 6 bars Felix from the Sundial Yard, so he was in the Diver Room and Victor was in the Sundial Yard."
+    },
+    {
+     "uses": [
+      2,
+      4
+     ],
+     "gives": [
+      [
+       "victor",
+       "notebook"
+      ],
+      [
+       "felix",
+       "wrench"
+      ],
+      [
+       "diver",
+       "wrench"
+      ],
+      [
+       "sundial",
+       "notebook"
+      ]
+     ],
+     "text": "That makes clue 2 the muddled one, and it confirms clue 4: Felix had the wrench in the Diver Room. The notebook is left for Victor in the Sundial Yard."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "iris": [
+      "planet",
+      "telescope"
+     ],
+     "victor": [
+      "sundial",
+      "notebook"
+     ],
+     "felix": [
+      "diver",
+      "wrench"
+     ],
+     "hugo": [
+      "gearroom",
+      "oilcan"
+     ]
+    },
+    "culprit": [
+     "hugo",
+     "gearroom",
+     "oilcan"
+    ]
+   },
+   "reveal": "Hugo oiled the handle in the Gear Room and turned it for most of the night. He wanted to know what day of the week his four hundredth birthday would be.",
+   "fact": "The Antikythera mechanism came from an ancient shipwreck off a Greek island and was recovered in 1901. It is a hand-powered bronze machine, about two thousand years old, whose gears predicted eclipses and the positions of the sun and moon.",
+   "source": {
+    "title": "University College London: Experts recreate a mechanical Cosmos for the world's first computer",
+    "url": "https://www.ucl.ac.uk/news/2021/mar/experts-recreate-mechanical-cosmos-worlds-first-computer",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  },
+  {
+   "id": "molasses",
+   "n": 15,
+   "title": "Sticky Footprints",
+   "difficulty": "hard",
+   "exhibit": "The molasses flood",
+   "statements": true,
+   "corridor": true,
+   "story": "Somebody knocked over a jug of molasses in the harbour wing, and somebody walked through it. The footprints go once around the ship model, stop at the biscuit tin and then fade away. Whoever made them was wearing rubber boots. Molasses is slow, heavy and very hard to get out of a carpet, so Greta the gardener has asked for names. Hers is on the list too, next to Omar the cook, Nora the archivist and Tess the intern. When the jug fell, the four of them were in the four rooms along the harbour corridor, one in each, with one item each. Here is what they remember. Three of them remember it correctly.",
+   "question": "Who left the sticky footprints? One witness is mistaken, and all four people need a room and an item.",
+   "suspects": [
+    {
+     "id": "omar",
+     "name": "Omar",
+     "job": "cook"
+    },
+    {
+     "id": "nora",
+     "name": "Nora",
+     "job": "archivist"
+    },
+    {
+     "id": "greta",
+     "name": "Greta",
+     "job": "gardener"
+    },
+    {
+     "id": "tess",
+     "name": "Tess",
+     "job": "intern"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "syrup",
+     "name": "Syrup Room",
+     "short": "Syrup",
+     "tags": []
+    },
+    {
+     "id": "barrel",
+     "name": "Barrel Room",
+     "short": "Barrels",
+     "tags": []
+    },
+    {
+     "id": "harbor",
+     "name": "Harbor Room",
+     "short": "Harbor",
+     "tags": []
+    },
+    {
+     "id": "bakery",
+     "name": "Bakery",
+     "short": "Bakery",
+     "tags": []
+    }
+   ],
+   "objects": [
+    {
+     "id": "mop",
+     "name": "mop",
+     "short": "Mop",
+     "tags": []
+    },
+    {
+     "id": "boots",
+     "name": "rubber boots",
+     "short": "Boots",
+     "tags": [],
+     "alias": [
+      "boots"
+     ]
+    },
+    {
+     "id": "ladle",
+     "name": "ladle",
+     "short": "Ladle",
+     "tags": []
+    },
+    {
+     "id": "crate",
+     "name": "crate",
+     "short": "Crate",
+     "tags": []
+    }
+   ],
+   "tags": {},
+   "clues": [
+    {
+     "text": "Omar says: \"Nora was in the room next to mine.\"",
+     "expr": [
+      "says",
+      "omar",
+      [
+       "next",
+       "nora",
+       "omar"
+      ]
+     ]
+    },
+    {
+     "text": "Nora says: \"Tess was somewhere to my right.\"",
+     "expr": [
+      "says",
+      "nora",
+      [
+       "left",
+       "nora",
+       "tess"
+      ]
+     ]
+    },
+    {
+     "text": "Greta says: \"Tess was to the left of Nora.\"",
+     "expr": [
+      "says",
+      "greta",
+      [
+       "left",
+       "tess",
+       "nora"
+      ]
+     ]
+    },
+    {
+     "text": "Tess says: \"I was right next door to Nora.\"",
+     "expr": [
+      "says",
+      "tess",
+      [
+       "next",
+       "tess",
+       "nora"
+      ]
+     ]
+    },
+    {
+     "text": "The Syrup Room was where Omar stood.",
+     "expr": [
+      "same",
+      "omar",
+      "syrup"
+     ]
+    },
+    {
+     "text": "Nobody had moved the crate out of the Bakery.",
+     "expr": [
+      "same",
+      "bakery",
+      "crate"
+     ]
+    },
+    {
+     "text": "The boots were right between two other items, with the ladle next door on the left and the mop next door on the right.",
+     "expr": [
+      "and",
+      [
+       "and",
+       [
+        "next",
+        "ladle",
+        "boots"
+       ],
+       [
+        "next",
+        "boots",
+        "mop"
+       ]
+      ],
+      [
+       "and",
+       [
+        "left",
+        "ladle",
+        "boots"
+       ],
+       [
+        "left",
+        "boots",
+        "mop"
+       ]
+      ]
+     ]
+    },
+    {
+     "text": "The culprit was wearing the rubber boots.",
+     "expr": [
+      "same",
+      "culprit",
+      "boots"
+     ]
+    }
+   ],
+   "hints": [
+    "Nora and Greta cannot both be right about Tess. So you can trust Omar and Tess.",
+    "Ladle, boots, mop: three rooms in a row, in that order. The crate takes the room at the end."
+   ],
+   "steps": [
+    {
+     "uses": [
+      5
+     ],
+     "gives": [
+      [
+       "omar",
+       "syrup"
+      ]
+     ],
+     "text": "We begin on the left, where clue 5 puts Omar in the Syrup Room."
+    },
+    {
+     "uses": [
+      6
+     ],
+     "gives": [
+      [
+       "bakery",
+       "crate"
+      ]
+     ],
+     "text": "At the other end, clue 6 leaves the crate in the Bakery."
+    },
+    {
+     "uses": [
+      7
+     ],
+     "gives": [
+      [
+       "omar",
+       "ladle"
+      ],
+      [
+       "syrup",
+       "ladle"
+      ],
+      [
+       "barrel",
+       "boots"
+      ],
+      [
+       "harbor",
+       "mop"
+      ]
+     ],
+     "text": "Clue 7 is a row of three, and it only fits in front of the crate. So the ladle was in the Syrup Room with Omar, the boots were in the Barrel Room and the mop was in the Harbor Room."
+    },
+    {
+     "uses": [
+      8
+     ],
+     "gives": [
+      [
+       "culprit",
+       "barrel"
+      ],
+      [
+       "culprit",
+       "boots"
+      ]
+     ],
+     "text": "The footprints and clue 8 agree that the culprit wore the boots, and those were in the Barrel Room."
+    },
+    {
+     "uses": [
+      1,
+      2,
+      3
+     ],
+     "gives": [
+      [
+       "nora",
+       "barrel"
+      ],
+      [
+       "nora",
+       "boots"
+      ],
+      [
+       "culprit",
+       "nora"
+      ]
+     ],
+     "text": "Clues 2 and 3 contradict each other, so the mistaken witness is Nora or Greta, and clue 1 is reliable. Nora was next to Omar, which means the Barrel Room, the boots and the title of culprit for Nora."
+    },
+    {
+     "uses": [
+      3,
+      4
+     ],
+     "gives": [
+      [
+       "greta",
+       "bakery"
+      ],
+      [
+       "tess",
+       "harbor"
+      ],
+      [
+       "greta",
+       "crate"
+      ],
+      [
+       "tess",
+       "mop"
+      ]
+     ],
+     "text": "Only Omar is left of Nora, so Tess was on her right and clue 3 is the mistake. Clue 4 is true, then, and Tess was in the Harbor Room with the mop. For Greta there is only the Bakery and the crate."
+    }
+   ],
+   "solution": {
+    "grid": {
+     "omar": [
+      "syrup",
+      "ladle"
+     ],
+     "nora": [
+      "barrel",
+      "boots"
+     ],
+     "greta": [
+      "bakery",
+      "crate"
+     ],
+     "tess": [
+      "harbor",
+      "mop"
+     ]
+    },
+    "culprit": [
+     "nora",
+     "barrel",
+     "boots"
+    ]
+   },
+   "reveal": "Nora wore the boots in the Barrel Room. She walked through the molasses on purpose, to see how slow it really is, and then she saw the biscuit tin.",
+   "fact": "Slow molasses can be deadly. On 15 January 1919 a giant tank burst in the North End of Boston, and about 2.3 million gallons of molasses rushed through the streets. Twenty-one people were killed.",
+   "source": {
+    "title": "NPR: A Look Back At Boston's Great Molasses Flood Of 1919",
+    "url": "https://www.npr.org/2019/01/13/684894921/after-100-years-a-look-back-at-bostons-great-molasses-flood-of-1919",
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+   }
+  }
+ ]
+}
