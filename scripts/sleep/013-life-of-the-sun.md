@@ -419,7 +419,7 @@ A bright planet may come out, and perhaps a star or a few. All around the horizo
 
 People have learned a good deal in those minutes. On the eighteenth of August, eighteen sixty-eight, a French astronomer named Jules Janssen stood in Guntur, in India, and turned a spectroscope on the edge of the darkened Sun. In the light from the glowing clouds there he saw some bright lines, and one of them was yellow. Two months later the Englishman Norman Lockyer saw the yellow line too, with no eclipse at all. It did not belong to anything that was known on Earth.
 
-Lockyer thought it must be a new element, and it was named helium, after the Greek word for the Sun. For twenty-seven years, the only place that anyone knew of any helium was in the sky. Then in eighteen ninety-five the chemist William Ramsay found it at home, trapped in a lump of rock. The Sun's own ash had been under our feet the whole time.
+Lockyer thought it must be a new element, and it was named helium, after the Greek word for the Sun. For twenty-seven years, the only place that anyone was sure of any helium was in the sky. Then in eighteen ninety-five the chemist William Ramsay found it at home, trapped in a lump of rock. The Sun's own ash had been under our feet the whole time.
 
 The crown kept its secret for longer. At an eclipse in eighteen sixty-nine, American observers saw a green line in the light of the corona, and again it matched nothing. So people supposed there was another new element, and they called it coronium. Seventy years went by. There was no coronium. The line came from ordinary iron, but iron that had lost thirteen of its twenty-six electrons. And to strip iron like that, the corona must be hotter than a million degrees.
 
