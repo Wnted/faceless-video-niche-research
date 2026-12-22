@@ -125,7 +125,7 @@
   ]
  },
  {
-  "name": "Shamrocks, Leprechauns & Green",
+  "name": "Shamrocks & Leprechauns",
   "questions": [
    {
     "q": "How many leaves does a shamrock have?",
@@ -140,7 +140,7 @@
     "source": "https://en.wikipedia.org/wiki/Shamrock"
    },
    {
-    "q": "Which colour do people wear on St. Patrick's Day?",
+    "q": "Which color do people wear on St. Patrick's Day?",
     "answer": "Green",
     "options": [
      "Green",
@@ -188,19 +188,19 @@
     "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Ireland"
    },
    {
-    "q": "Before green took over, which colour was linked to St. Patrick?",
+    "q": "Besides green, a shade of which color is named after St. Patrick and used on Ireland's state arms?",
     "answer": "Blue",
     "options": [
      "Blue",
      "Orange",
-     "Red",
-     "White"
+     "Purple",
+     "Yellow"
     ],
     "difficulty": "medium",
     "source": "https://en.wikipedia.org/wiki/St._Patrick%27s_blue"
    },
    {
-    "q": "The Irish flag has three stripes: green, white and which other colour?",
+    "q": "The Irish flag has three stripes: green, white and which other color?",
     "answer": "Orange",
     "options": [
      "Orange",
@@ -221,7 +221,8 @@
      "Ceol"
     ],
     "difficulty": "hard",
-    "source": "https://en.wikipedia.org/wiki/Shamrock"
+    "source": "https://en.wikipedia.org/wiki/Shamrock",
+    "say_answer": "shamrogue"
    },
    {
     "q": "Which mischievous fairy, the leprechaun's cousin, is said to haunt wine cellars?",
@@ -233,19 +234,20 @@
      "Selkie"
     ],
     "difficulty": "hard",
-    "source": "https://en.wikipedia.org/wiki/Clurichaun"
+    "source": "https://en.wikipedia.org/wiki/Clurichaun",
+    "say_answer": "kloora-kawn"
    },
    {
-    "q": "Which British order, founded in 1783, made St. Patrick's blue its colour?",
-    "answer": "The Order of St. Patrick",
+    "q": "The harp on Ireland's coat of arms is modeled on a medieval harp kept in which historic place?",
+    "answer": "Trinity College",
     "options": [
-     "The Order of St. Patrick",
-     "The Order of the Garter",
-     "The Order of the Bath",
-     "The Order of the Thistle"
+     "Trinity College",
+     "Dublin Castle",
+     "Christ Church Cathedral",
+     "The Custom House"
     ],
     "difficulty": "hard",
-    "source": "https://en.wikipedia.org/wiki/St._Patrick%27s_blue"
+    "source": "https://www.gov.ie/en/publication/003877-the-harp"
    }
   ]
  },
@@ -265,13 +267,13 @@
     "source": "https://en.wikipedia.org/wiki/Dublin"
    },
    {
-    "q": "Ireland is called 'The ___ Isle' because of its green fields. Which word is missing?",
+    "q": "Which gemstone is in Ireland's nickname, thanks to its green fields?",
     "answer": "Emerald",
     "options": [
      "Emerald",
      "Jade",
-     "Shamrock",
-     "Green"
+     "Ruby",
+     "Sapphire"
     ],
     "difficulty": "easy",
     "source": "https://www.mentalfloss.com/history/ireland-emerald-isle-history"
@@ -313,7 +315,7 @@
     "source": "https://en.wikipedia.org/wiki/River_Shannon"
    },
    {
-    "q": "Which famous sea cliffs in County Clare rise about 214 metres above the waves?",
+    "q": "Which famous sea cliffs in County Clare rise about 700 feet above the waves?",
     "answer": "The Cliffs of Moher",
     "options": [
      "The Cliffs of Moher",
@@ -346,7 +348,8 @@
      "Mweelrea"
     ],
     "difficulty": "hard",
-    "source": "https://en.wikipedia.org/wiki/Carrauntoohil"
+    "source": "https://en.wikipedia.org/wiki/Carrauntoohil",
+    "say_answer": "Carran-toohill"
    },
    {
     "q": "Ireland has four old provinces: Leinster, Munster, Connacht and which other?",
@@ -370,7 +373,8 @@
      "Nephin"
     ],
     "difficulty": "hard",
-    "source": "https://en.wikipedia.org/wiki/Croagh_Patrick"
+    "source": "https://en.wikipedia.org/wiki/Croagh_Patrick",
+    "say_answer": "croke Patrick"
    }
   ]
  },
@@ -450,7 +454,7 @@
     "source": "https://en.wikipedia.org/wiki/Robert_Boyle"
    },
    {
-    "q": "Irish inventor John Philip Holland built the first craft of which kind for the US Navy?",
+    "q": "Irish inventor John Philip Holland designed the US Navy's first modern craft of which kind, bought in 1900?",
     "answer": "A submarine",
     "options": [
      "A submarine",
@@ -500,7 +504,7 @@
   ]
  },
  {
-  "name": "St. Patrick's Day Around the World",
+  "name": "Around the World",
   "questions": [
    {
     "q": "Which US city dyes its river green for St. Patrick's Day?",
@@ -563,7 +567,7 @@
     "source": "https://news.wttw.com/2013/03/15/dyeing-chicago-river-green"
    },
    {
-    "q": "Which Caribbean island is the only place outside Ireland where St. Patrick's Day is a national holiday?",
+    "q": "Which Caribbean island, known as the Emerald Isle of the Caribbean, has a public holiday on St. Patrick's Day?",
     "answer": "Montserrat",
     "options": [
      "Montserrat",
@@ -599,7 +603,7 @@
     "source": "https://www.usf.edu/news/2018/truth-behind-st-patricks-day-celebrations-did-not-originate-boston.aspx"
    },
    {
-    "q": "Hot Springs, Arkansas holds the 'World's Shortest St. Patrick's Day Parade'. About how long is its route?",
+    "q": "Hot Springs, Arkansas calls its parade the 'World's Shortest St. Patrick's Day Parade'. About how long is its route?",
     "answer": "98 feet",
     "options": [
      "98 feet",
@@ -661,7 +665,8 @@
      "Slán"
     ],
     "difficulty": "easy",
-    "source": "https://en.wikipedia.org/wiki/Sl%C3%A1inte"
+    "source": "https://en.wikipedia.org/wiki/Sl%C3%A1inte",
+    "say_answer": "slawn-cha"
    },
    {
     "q": "In Ireland, what does it mean when someone asks 'What's the craic?'",
@@ -673,15 +678,16 @@
      "What's the weather?"
     ],
     "difficulty": "medium",
-    "source": "https://www.mentalfloss.com/language/popular-irish-sayings"
+    "source": "https://www.mentalfloss.com/language/popular-irish-sayings",
+    "say": "In Ireland, what does it mean when someone asks 'What's the crack?'"
    },
    {
-    "q": "Irish soda bread rises without yeast. Which sour dairy ingredient reacts with the baking soda?",
+    "q": "Irish soda bread rises without yeast. Which sour dairy ingredient traditionally reacts with the baking soda?",
     "answer": "Buttermilk",
     "options": [
      "Buttermilk",
      "Cream",
-     "Yogurt",
+     "Butter",
      "Cheese"
     ],
     "difficulty": "medium",
@@ -697,7 +703,8 @@
      "Thanks"
     ],
     "difficulty": "medium",
-    "source": "https://www.mentalfloss.com/language/popular-irish-sayings"
+    "source": "https://www.mentalfloss.com/language/popular-irish-sayings",
+    "say": "The Irish greeting 'kade meela fawlcha' means 'a hundred thousand' what?"
    },
    {
     "q": "What is the traditional Irish potato pancake called?",
@@ -721,31 +728,33 @@
      "Éire"
     ],
     "difficulty": "medium",
-    "source": "https://en.wikipedia.org/wiki/Irish_language"
+    "source": "https://en.wikipedia.org/wiki/Irish_language",
+    "say_answer": "gwale-guh"
    },
    {
     "q": "Which Dublin dish is a slow-cooked pot of sausages, bacon, potatoes and onions?",
     "answer": "Coddle",
     "options": [
      "Coddle",
-     "Stew",
-     "Hotpot",
-     "Pottage"
+     "Drisheen",
+     "Barmbrack",
+     "Crubeens"
     ],
     "difficulty": "hard",
     "source": "https://en.wikipedia.org/wiki/Coddle"
    },
    {
     "q": "'Dia duit' is the Irish way to say hello. What does it literally mean?",
-    "answer": "God be with you",
+    "answer": "God to you",
     "options": [
-     "God be with you",
+     "God to you",
      "Good morning",
      "Nice to meet you",
      "How are you?"
     ],
     "difficulty": "hard",
-    "source": "https://omniglot.com/language/phrases/irish.php"
+    "source": "https://www.irishcentral.com/culture/education/how-to-say-hello-in-irish",
+    "say": "'dee-a gwit' is the Irish way to say hello. What does it literally mean?"
    }
   ]
  }

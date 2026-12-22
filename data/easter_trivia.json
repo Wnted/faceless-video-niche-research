@@ -128,7 +128,7 @@
   "name": "Eggs & Chocolate",
   "questions": [
    {
-    "q": "Most Easter eggs sold in shops are made of what?",
+    "q": "Most Easter eggs sold in stores are made of what?",
     "answer": "Chocolate",
     "options": [
      "Chocolate",
@@ -176,7 +176,7 @@
     "source": "https://en.wikipedia.org/wiki/Creme_Egg"
    },
    {
-    "q": "The gooey fondant inside a Creme Egg is coloured to look like what?",
+    "q": "The gooey fondant inside a Creme Egg is colored to look like what?",
     "answer": "Egg yolk and white",
     "options": [
      "Egg yolk and white",
@@ -188,7 +188,7 @@
     "source": "https://en.wikipedia.org/wiki/Creme_Egg"
    },
    {
-    "q": "Before shop-bought dyes, the skins of which vegetable were used to colour eggs red-brown?",
+    "q": "Before store-bought dyes, the skins of which vegetable were used to color eggs red-brown?",
     "answer": "Onions",
     "options": [
      "Onions",
@@ -200,7 +200,7 @@
     "source": "https://en.wikipedia.org/wiki/Easter_egg"
    },
    {
-    "q": "Which jeweller made famous jewelled Easter eggs for the Russian royal family?",
+    "q": "Which jeweler made famous jeweled Easter eggs for the Russian royal family?",
     "answer": "Fabergé",
     "options": [
      "Fabergé",
@@ -209,7 +209,8 @@
      "Bulgari"
     ],
     "difficulty": "medium",
-    "source": "https://en.wikipedia.org/wiki/Faberg%C3%A9_egg"
+    "source": "https://en.wikipedia.org/wiki/Faberg%C3%A9_egg",
+    "say_answer": "fabber-zhay"
    },
    {
     "q": "What is a Ukrainian Easter egg decorated with beeswax and dyes called?",
@@ -221,10 +222,11 @@
      "A kokoshnik"
     ],
     "difficulty": "hard",
-    "source": "https://en.wikipedia.org/wiki/Pysanka"
+    "source": "https://en.wikipedia.org/wiki/Pysanka",
+    "say_answer": "a pih-sahnka"
    },
    {
-    "q": "The Guinness record for the biggest chocolate Easter egg, over 7 tonnes, was set in which country?",
+    "q": "The Guinness record for the biggest chocolate Easter egg, over 15,000 pounds, was set in which country?",
     "answer": "Italy",
     "options": [
      "Italy",
@@ -236,7 +238,7 @@
     "source": "https://guinnessworldrecords.com/world-records/largest-chocolate-easter-egg"
    },
    {
-    "q": "The first famous video game 'Easter egg' was a secret room in the 1980 Atari game Adventure. What did it show?",
+    "q": "The first video game secret to be called an Easter egg was a hidden room in the 1980 Atari game Adventure. What did it show?",
     "answer": "The designer's name",
     "options": [
      "The designer's name",
@@ -294,23 +296,24 @@
     "options": [
      "A kit",
      "A cub",
-     "A pup",
+     "A fawn",
      "A calf"
     ],
     "difficulty": "medium",
     "source": "https://en.wikipedia.org/wiki/Rabbit"
    },
    {
-    "q": "In which country did the egg-bringing Easter hare, the 'Osterhase', first appear?",
+    "q": "The egg-bringing Easter hare, the 'Osterhase', comes from the folklore of which country?",
     "answer": "Germany",
     "options": [
      "Germany",
-     "France",
+     "Spain",
      "England",
      "Poland"
     ],
     "difficulty": "medium",
-    "source": "https://en.wikipedia.org/wiki/Easter_Bunny"
+    "source": "https://en.wikipedia.org/wiki/Easter_Bunny",
+    "say": "The egg-bringing Easter hare, the 'oh-ster-hahzuh', comes from the folklore of which country?"
    },
    {
     "q": "German immigrants brought the Easter hare to which American colony in the 1700s?",
@@ -325,7 +328,7 @@
     "source": "https://blogs.loc.gov/folklife/2016/03/easter-bunny/"
    },
    {
-    "q": "Which endangered Australian marsupial is sold as a chocolate alternative to the bunny?",
+    "q": "Which threatened Australian marsupial is sold as a chocolate alternative to the bunny?",
     "answer": "The bilby",
     "options": [
      "The bilby",
@@ -378,7 +381,7 @@
   "name": "Easter Around the World",
   "questions": [
    {
-    "q": "In Greece, Easter eggs are traditionally dyed which colour?",
+    "q": "In Greece, Easter eggs are traditionally dyed which color?",
     "answer": "Red",
     "options": [
      "Red",
@@ -426,7 +429,7 @@
     "source": "https://www.abta.com/10-unusual-easter-traditions-around-world-youve-never-heard"
    },
    {
-    "q": "Easter Island got its name from Dutch explorers who arrived on Easter Sunday 1722. What are its giant stone statues called?",
+    "q": "What are the giant stone statues on Easter Island called?",
     "answer": "Moai",
     "options": [
      "Moai",
@@ -435,7 +438,8 @@
      "Menhirs"
     ],
     "difficulty": "medium",
-    "source": "https://en.wikipedia.org/wiki/Moai"
+    "source": "https://en.wikipedia.org/wiki/Moai",
+    "say_answer": "mo-eye"
    },
    {
     "q": "Easter Island belongs to which country today?",
@@ -483,7 +487,8 @@
      "Ghost stories"
     ],
     "difficulty": "hard",
-    "source": "https://www.abta.com/10-unusual-easter-traditions-around-world-youve-never-heard"
+    "source": "https://www.abta.com/10-unusual-easter-traditions-around-world-youve-never-heard",
+    "say": "In Norway, 'poss-keh-krim' is an Easter tradition of enjoying what?"
    },
    {
     "q": "In Florence, Italy, the Easter 'Scoppio del Carro' sets off fireworks on what?",
@@ -508,7 +513,7 @@
     "options": [
      "Spring",
      "Summer",
-     "Autumn",
+     "Fall",
      "Winter"
     ],
     "difficulty": "easy",
@@ -539,24 +544,24 @@
     "source": "https://en.wikipedia.org/wiki/Lamb_and_mutton"
    },
    {
-    "q": "Which insect starts life as a caterpillar?",
+    "q": "Which insect is a caterpillar before it grows wings?",
     "answer": "The butterfly",
     "options": [
      "The butterfly",
      "The beetle",
      "The bee",
-     "The ladybird"
+     "The ladybug"
     ],
     "difficulty": "easy",
     "source": "https://en.wikipedia.org/wiki/Butterfly"
    },
    {
-    "q": "Hedgehogs and some bears wake up in spring from a long winter sleep. What is it called?",
+    "q": "Hedgehogs and dormice wake up in spring from a long winter sleep. What is it called?",
     "answer": "Hibernation",
     "options": [
      "Hibernation",
      "Migration",
-     "Moulting",
+     "Molting",
      "Pollination"
     ],
     "difficulty": "medium",
@@ -569,13 +574,13 @@
      "Cherry",
      "Apple",
      "Orange",
-     "Plum"
+     "Lemon"
     ],
     "difficulty": "medium",
     "source": "https://en.wikipedia.org/wiki/Hanami"
    },
    {
-    "q": "Easter is the first Sunday after the first full moon on or after which event?",
+    "q": "In Western churches, Easter is the first Sunday after the first full moon on or after which event?",
     "answer": "The spring equinox",
     "options": [
      "The spring equinox",
@@ -620,7 +625,8 @@
      "The wolf moon"
     ],
     "difficulty": "hard",
-    "source": "https://en.wikipedia.org/wiki/Ecclesiastical_full_moon"
+    "source": "https://en.wikipedia.org/wiki/Ecclesiastical_full_moon",
+    "say_answer": "the paskal full moon"
    }
   ]
  },
@@ -652,7 +658,7 @@
     "source": "https://en.wikipedia.org/wiki/List_of_dates_for_Easter"
    },
    {
-    "q": "What is the earliest possible date for Easter Sunday?",
+    "q": "In Western churches, what is the earliest possible date for Easter Sunday?",
     "answer": "March 22",
     "options": [
      "March 22",
@@ -664,12 +670,12 @@
     "source": "https://aa.usno.navy.mil/faq/easter"
    },
    {
-    "q": "What is the latest possible date for Easter Sunday?",
+    "q": "In Western churches, what is the latest possible date for Easter Sunday?",
     "answer": "April 25",
     "options": [
      "April 25",
      "April 30",
-     "May 5",
+     "April 20",
      "April 15"
     ],
     "difficulty": "medium",
@@ -688,7 +694,7 @@
     "source": "https://en.wikipedia.org/wiki/Easter"
    },
    {
-    "q": "Which church council in AD 325 set out rules for the date of Easter?",
+    "q": "Which church council in AD 325 decided that all churches should celebrate Easter on the same Sunday?",
     "answer": "The Council of Nicaea",
     "options": [
      "The Council of Nicaea",
@@ -697,7 +703,9 @@
      "The Council of Florence"
     ],
     "difficulty": "medium",
-    "source": "https://en.wikipedia.org/wiki/First_Council_of_Nicaea"
+    "source": "https://en.wikipedia.org/wiki/Easter_controversy",
+    "say": "Which church council in the year 325 decided that all churches should celebrate Easter on the same Sunday?",
+    "say_answer": "the Council of nigh-seea"
    },
    {
     "q": "Which Anglo-Saxon monk wrote that 'Easter' came from the name of the goddess Eostre?",
@@ -712,10 +720,10 @@
     "source": "https://en.wikipedia.org/wiki/%C4%92ostre"
    },
    {
-    "q": "Why do Orthodox churches often celebrate Easter on a later date?",
-    "answer": "They use the Julian calendar",
+    "q": "Why do most Orthodox churches often celebrate Easter later than Western churches?",
+    "answer": "They date it by the Julian calendar",
     "options": [
-     "They use the Julian calendar",
+     "They date it by the Julian calendar",
      "They follow the Chinese calendar",
      "They wait for warmer weather",
      "They count from Christmas"

@@ -181,10 +181,10 @@ def test_seasonal_episode_preferred_in_its_window(tmp_path, monkeypatch):
     assert channel_layout.season_tags(dt.datetime(2027, 1, 5)) == []
     assert channel_layout.season_tags(dt.datetime(2027, 2, 14)) == ["valentines-2027", "superbowl-2027"]
     assert channel_layout.season_tags(dt.datetime(2027, 1, 9)) == ["superbowl-2027"]
-    # St. Patrick's Feb 15-Mar 17; Easter (Mar 28 2027) Mar 1-Mar 28, newest event first where they overlap
+    # St. Patrick's Feb 15-Mar 17; Easter (Mar 28 2027) Mar 1-Mar 28, the nearer event first where they overlap
     assert channel_layout.season_tags(dt.datetime(2027, 2, 28)) == ["stpatricks-2027"]
-    assert channel_layout.season_tags(dt.datetime(2027, 3, 1)) == ["easter-2027", "stpatricks-2027"]
-    assert channel_layout.season_tags(dt.datetime(2027, 3, 17)) == ["easter-2027", "stpatricks-2027"]
+    assert channel_layout.season_tags(dt.datetime(2027, 3, 1)) == ["stpatricks-2027", "easter-2027"]
+    assert channel_layout.season_tags(dt.datetime(2027, 3, 17)) == ["stpatricks-2027", "easter-2027"]
     assert channel_layout.season_tags(dt.datetime(2027, 3, 18)) == ["easter-2027"]
     assert channel_layout.season_tags(dt.datetime(2027, 3, 28)) == ["easter-2027"]
     assert channel_layout.season_tags(dt.datetime(2027, 3, 29)) == []

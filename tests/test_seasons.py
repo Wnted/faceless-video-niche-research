@@ -307,3 +307,43 @@ def test_spring_rounds_trim_drop_first(kind):
     bank = json.loads(sp["bank"].read_text(encoding="utf-8"))
     names = [r[0] for r in L.special_rounds(np.random.default_rng(1), 4, None, bank=bank, drop=sp["drop"])]
     assert len(names) == 4 and not set(sp["drop"]) & set(names)
+
+
+# --- question header: the round-name pill never touches the question / difficulty pills
+@pytest.mark.parametrize("kind", [k for k, *_ in L.SEASONS])
+def test_category_pill_clears_neighbours(kind):
+    import json
+    from PIL import Image, ImageDraw
+    d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    sp = L.SEASON_SPECS[kind]
+    for r in json.loads(sp["bank"].read_text(encoding="utf-8")):
+        for dl in {q["difficulty"].upper() for q in r["questions"]}:
+            ql, name = "QUESTION 60 / 60", r["name"].upper()
+            size = L.Scene.category_size(d, ql, name, dl)
+            half = d.textlength(name, font=L.font("Black", size)) / 2 + 36
+            left = 300 + d.textlength(ql, font=L.font("Black", 50)) / 2 + 36
+            right = L.W - 240 - d.textlength(dl, font=L.font("Black", 46)) / 2 - 36
+            assert size >= 30 and left < L.W // 2 + 120 - half and L.W // 2 + 120 + half < right, (name, dl, size)
+
+
+def test_respellings_are_spoken_not_shown(tmp_path):
+    import numpy as np
+    bank = [{"name": "Words", "questions": [
+        {"q": "What's the craic?", "answer": "Sl\u00e1inte", "options": ["Sl\u00e1inte", "b", "c", "d"], "difficulty": "easy",
+         "say": "What's the crack?", "say_answer": "slawn-cha"},
+        {"q": "Plain?", "answer": "b", "options": ["a", "b", "c", "d"], "difficulty": "hard"}]}]
+    rounds = L.special_rounds(np.random.default_rng(1), bank=bank)
+    assert rounds[0][1][0]["q"] == "What's the craic?" and "say" not in rounds[0][1][1]
+    spoken = []
+    L.build(rounds, "Hook", "am_adam", tmp_path / "x.mp4", lambda t, v: spoken.append(t) or np.zeros(2400), 1, L.SP_THEME,
+            timing_only=True, es=L.SP)
+    assert "Question 1. What's the crack?" in spoken and "The answer is slawn-cha." in spoken
+    assert "Question 2. Plain?" in spoken and "The answer is b." in spoken and not any("craic" in t for t in spoken)
+
+
+@pytest.mark.parametrize("kind", ["stpatricks", "easter"])
+def test_spring_banks_have_no_silent_blank_or_british_spelling(kind):
+    import re
+    text = L.SEASON_SPECS[kind]["bank"].read_text(encoding="utf-8")
+    text = re.sub(r'"source": "[^"]*"', "", text)
+    assert not re.search(r"___|colour|metres|autumn|ladybird|jewell|moult|modelled", text, re.I)

@@ -109,11 +109,23 @@ class Scene:
         d.text((W // 2, 1010), self.es["sub"] if self.es else "Subscribe for a new quiz every week", font=font("Bold", 50), fill=(255, 255, 255), anchor="mm")
         return im
 
+    @staticmethod
+    def category_size(d, ql, name, dl):
+        """Font size (46, smaller for long round names) that keeps the category pill clear of its two neighbours."""
+        left = 300 + d.textlength(ql, font=font("Black", 50)) / 2 + 36
+        right = W - 240 - d.textlength(dl, font=font("Black", 46)) / 2 - 36
+        half = min(W // 2 + 120 - left, right - (W // 2 + 120)) - 36 - 12  # own padding + 12 px gap
+        size = 46
+        while size > 24 and d.textlength(name, font=font("Black", size)) / 2 > half: size -= 1
+        return size
+
     def question(self, i, q, rname, reveal=False):
         th = self.t; im, d = self._im()
-        pill(d, 300, 80, self.es["question"].format(i=i, n=self.n) if self.es else f"QUESTION {i} / {self.n}", font("Black", 50), (255, 255, 255), th[4])
-        pill(d, W // 2 + 120, 80, rname.upper(), font("Black", 46), th[3], th[4])
-        pill(d, W - 240, 80, self.es["diff"][q["difficulty"]] if self.es else q["difficulty"].upper(), font("Black", 46), DIFF_COL[q["difficulty"]], (255, 255, 255))
+        ql = self.es["question"].format(i=i, n=self.n) if self.es else f"QUESTION {i} / {self.n}"
+        dl = self.es["diff"][q["difficulty"]] if self.es else q["difficulty"].upper()
+        pill(d, 300, 80, ql, font("Black", 50), (255, 255, 255), th[4])
+        pill(d, W // 2 + 120, 80, rname.upper(), font("Black", self.category_size(d, ql, rname.upper(), dl)), th[3], th[4])
+        pill(d, W - 240, 80, dl, font("Black", 46), DIFF_COL[q["difficulty"]], (255, 255, 255))
         d.rounded_rectangle((60, 146, W - 60, 158), 6, fill=(70, 70, 95))
         d.rounded_rectangle((60, 146, 60 + int((W - 120) * i / self.n), 158), 6, fill=th[3])
         f, lines = wrap(d, q["q"], "Black", 68, 1560, 3, min_size=40)
@@ -207,14 +219,14 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, 
         for q in qq:
             qi += 1
             clips.append((t, whoosh()))
-            ql = say(es["say_q"].format(i=qi, q=q["q"]) if es else f"Question {qi}. {q['q']}", t + 0.3)
+            ql = say(es["say_q"].format(i=qi, q=q.get("say", q["q"])) if es else f"Question {qi}. {q['q']}", t + 0.3)
             qd = ql + 0.6
             segs.append((t, qd, "q", qi)); t += qd
             for s in range(int(CD)):
                 clips.append((t + s, tone([1500], 0.06, 60, 0.3)))
             segs.append((t, CD, "count", qi)); t += CD
             clips.append((t, tone([880, 1320, 1760], 0.7, 6, 0.3)))
-            al = say(es["say_a"].format(a=q["answer"]) if es else f"The answer is {q['answer']}.", t + 0.25)
+            al = say(es["say_a"].format(a=q.get("say_answer", q["answer"])) if es else f"The answer is {q['answer']}.", t + 0.25)
             rd = max(2.0, al + 0.7)
             segs.append((t, rd, "reveal", qi)); t += rd
     chapters.append((t, es["chap_final"] if es else "Final score"))
@@ -322,7 +334,8 @@ def special_rounds(rng, n_rounds=None, per_round=None, bank=None, drop=XMAS_DROP
         qs = []
         for q in qq:
             opts = list(q["options"]); rng.shuffle(opts)
-            qs.append({"q": q["q"], "answer": q["answer"], "options": opts, "difficulty": q["difficulty"]})
+            qs.append({"q": q["q"], "answer": q["answer"], "options": opts, "difficulty": q["difficulty"],
+                       **{k: q[k] for k in ("say", "say_answer") if k in q}})  # respellings: voice only, never on screen
         out.append((r["name"], qs))
     return out
 
@@ -709,7 +722,7 @@ SB_SPEC = dict(
 # data/stpatricks_trivia.json, 6 rounds x 10. Drawn shamrocks only.
 SP_BANK = ROOT / "data" / "stpatricks_trivia.json"
 SP_THEME = ((22, 128, 62), (4, 52, 24), (245, 255, 240), (240, 196, 60), (8, 60, 28), (255, 255, 255))  # shamrock green + gold
-SP_DROP = ["Irish Words & Food", "Shamrocks, Leprechauns & Green"]  # trimmed first
+SP_DROP = ["Irish Words & Food", "Shamrocks & Leprechauns"]  # trimmed first
 SP = dict(XMAS,
     hooks=["St. Patrick's Day Family Quiz", "How Irish Are You Really?", "Can You Beat the Leprechaun?"],
     tiers=[("0-19", "Lost leprechaun"), ("20-29", "Lucky beginner"), ("30-39", "Shamrock smart"),
@@ -724,22 +737,23 @@ SP = dict(XMAS,
 
 def _shamrock(d, cx, cy, r, fill, outline=None):
     """Drawn three-leaf shamrock of radius r centred on (cx, cy): three heart-shaped leaves (two round lobes + a
-    wedge pointing at the centre) and a curved stem. outline = a slightly bigger copy drawn first (thumbnail style)."""
+    wedge pointing at the centre) and a curved stem. outline = the same shape grown by 8 px, drawn first (thumbnail style)."""
     import math
-    for col, k, gw in ([(outline, 1.0 + 8 / max(r, 1), 8)] if outline else []) + [(fill, 1.0, 0)]:
-        rr = r * k
-        d.line([(cx, cy), (cx + r * 0.2, cy + r * 0.8), (cx + r * 0.5, cy + r * 1.35)], fill=col,
-               width=max(3, int(r * 0.14)) + gw, joint="curve")
+    for col, g in ([(outline, 8)] if outline else []) + [(fill, 0)]:  # g = grow every edge by g px
+        stem = [(cx, cy), (cx + r * 0.2, cy + r * 0.8), (cx + r * 0.5 + g * 0.5, cy + r * 1.35 + g * 0.9)]
+        d.line(stem, fill=col, width=max(3, int(r * 0.14)) + 2 * g, joint="curve")
         for deg in (-90, 30, 150):
             a = math.radians(deg); ux, uy, px, py = math.cos(a), math.sin(a), -math.sin(a), math.cos(a)
             for sgn in (1, -1):
-                lx, ly = cx + ux * rr * 0.62 + sgn * px * rr * 0.27, cy + uy * rr * 0.62 + sgn * py * rr * 0.27
-                q = rr * 0.33
+                lx, ly = cx + ux * r * 0.62 + sgn * px * r * 0.27, cy + uy * r * 0.62 + sgn * py * r * 0.27
+                q = r * 0.33 + g
                 d.ellipse((lx - q, ly - q, lx + q, ly + q), fill=col)
-            d.polygon([(cx - ux * rr * 0.04, cy - uy * rr * 0.04),
-                       (cx + ux * rr * 0.55 + px * rr * 0.57, cy + uy * rr * 0.55 + py * rr * 0.57),
-                       (cx + ux * rr * 0.8, cy + uy * rr * 0.8),
-                       (cx + ux * rr * 0.55 - px * rr * 0.57, cy + uy * rr * 0.55 - py * rr * 0.57)], fill=col)
+            wedge = [(cx - ux * r * 0.04, cy - uy * r * 0.04),
+                     (cx + ux * r * 0.55 + px * r * 0.57, cy + uy * r * 0.55 + py * r * 0.57),
+                     (cx + ux * r * 0.8, cy + uy * r * 0.8),
+                     (cx + ux * r * 0.55 - px * r * 0.57, cy + uy * r * 0.55 - py * r * 0.57)]
+            d.polygon(wedge, fill=col)
+            if g: d.line(wedge + wedge[:2], fill=col, width=2 * g, joint="curve")
 
 
 def shamrocks(img, rng, n=40):
