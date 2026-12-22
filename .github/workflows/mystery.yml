@@ -41,7 +41,11 @@ jobs:
         run: python products/mystery_gen.py --check && python -m pytest -q tests/test_mysteries.py
       - name: Render
         run: python src/mystery_video.py --kind "$KIND" --id "$IDS" --out out --sheet $([ "$UPLOAD" = "true" ] && echo --fresh)
+      - name: QA gate for the Shorts (moves at once, no silent start, -14 LUFS, nothing readable below y=1600)
+        if: matrix.kind == 'short'
+        run: for f in out/*.mp4; do python tools/quiz_qa.py "$f"; done
       - uses: actions/upload-artifact@v4
+        if: always()
         with: {name: "mystery-${{ matrix.kind }}", path: "out/*", retention-days: 14}
       - name: Upload to YouTube
         if: env.UPLOAD == 'true'

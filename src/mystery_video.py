@@ -277,7 +277,7 @@ class Board:
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         tag = " / ".join(self.c["tags"][g]["label"] for g in self.by[x]["tags"])
         if tag:  # printed facts a clue relies on (upstairs, metal, cloth ...)
-            d.text((cx, box[3] - 15), tag, font=R.font("SemiBold", 24), fill=(235, 250, 240) if st == "yes" else OFF_T if st == "no" else (92, 78, 52), anchor="mm"); cy -= 11
+            d.text((cx, box[3] - 17), tag, font=R.font("SemiBold", 24), fill=(235, 250, 240) if st == "yes" else OFF_T if st == "no" else (92, 78, 52), anchor="mm"); cy -= 11
         d.text((cx, cy), t, font=f, fill=(255, 255, 255) if st == "yes" else OFF_T if st == "no" else INK, anchor="mm")
         if st == "no": w = f.getlength(t) / 2 + 8; d.line((cx - w, cy + 2, cx + w, cy + 2), fill=(158, 104, 96), width=5)
 
@@ -291,6 +291,14 @@ class Board:
             d.text((x0 + k.name_w / 2 - 4, t + 12 + a.height + 18), s["name"], font=R.font("Bold", 34), fill=(255, 255, 255), anchor="mm")
             for g in ("rooms", "objects"):
                 for x in c[g]: self.draw_chip(d, self.chip_box(s["id"], x["id"]), x["id"], self.status(yes, no, s["id"], x["id"]))
+        if not k.links:  # Shorts have no pair row: a matched room and thing with no owner yet get the same coloured frame
+            L = [(r["id"], o["id"]) for r in c["rooms"] for o in c["objects"] if (r["id"], o["id"]) in yes and not any((s["id"], r["id"]) in yes for s in c["suspects"])]
+            cols = dict(zip([r["id"] for r in c["rooms"]], (BRASS, (86, 150, 220), (178, 110, 206), (226, 120, 90))))  # colour follows the room
+            for r, o in L:
+                col = cols[r]
+                for s in c["suspects"]:
+                    if "no" in (self.status(yes, no, s["id"], r), self.status(yes, no, s["id"], o)): continue
+                    for x in (r, o): d.rounded_rectangle(self.chip_box(s["id"], x), 14, outline=col, width=8)
         # culprit line: who / where / with what
         ax0, ay0, ax1, ay1 = k.answer; d.rounded_rectangle((ax0 - 8, ay0, ax1 + 4, ay1), 16, fill=(70, 34, 32))
         d.text((ax0 + 14, (ay0 + ay1) / 2), "CULPRIT", font=R.font("Black", 34), fill=(255, 214, 204), anchor="lm"); w = (ax1 - ax0 - 200) / 3
@@ -507,7 +515,7 @@ class Painter:
         elif prev is not None and lt < 0.22: im = Image.blend(prev, im, A.prog(lt, 0, 0.22))
         im = im.copy()
         if kd in ("title", "story", "fact"):
-            x, y, s = self.case_pos(); e = exhibit(seg["case"]["id"], int(s * 0.68)); im.paste(e, (int(x + s * 0.16), int(y + s * 0.075 + 7 * math.sin(T * 1.7))), e)
+            x, y, s = self.case_pos(); e = exhibit(seg["case"]["id"], int(s * 0.68)); im.paste(e, (int(x + s * 0.16), int(y + s * 0.075 + 9 * math.sin(T * 1.7) - (0 if k.long else 110 * (1 - A.ease_out_back(A.prog(T, 0, 0.6)))))), e)
         if kd == "step" and state and lt < seg["at"] + 0.7:  # new matches pulse once
             d = ImageDraw.Draw(im); g = int(26 * (1 - A.prog(lt, seg["at"], 0.7)))
             for s, x in seg["new"]:
