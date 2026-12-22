@@ -38,6 +38,22 @@ def test_filters_and_stats(monkeypatch):
     assert q["order"] == "date" and q["publishedAfter"] == "2026-12-09T04:00:00Z" and q["publishedBefore"] == "2026-12-16T04:00:00Z"
 
 
+def test_topic_filter():
+    """Off-topic titles seen in the first real cohort run (2026-12-22) plus look-alikes; the on-topic ones are from the same run."""
+    import re
+    spec = {c[0]: c for c in winners.COHORT}
+    def keeps(name, title): c = spec[name]; return bool(re.search(c[4], title, re.I | re.S)) and not re.search(c[5], title, re.I)
+    for t in ("GTA 8 Map Concept Is Crazy #shorts", "Germany Lost Again? Every Country Fights For Europe - Round 26 #shorts", "Minecraft map build",
+              "Capital One credit card trick", "Find South Korea Among 5,000 Flags | Part 8 #geography #flags"): assert not keeps("map Shorts", t), t
+    for t in ("France's Longest Border Is With Brazil?! #geography #maps #shorts", "Can Antarctica Cover All 44 Capitals in Europe?",
+              "How Big Is Australia Really? #shorts #geography #maps #australia", "Islands BIGGER Than Whole Countries #geography"): assert keeps("map Shorts", t), t
+    for t in ("Find all 4 turtles in 5s Pt. 48 #shorts #emoji #puzzle #emojyfind #games #challenge", "Only 1% Find the Odd Emoji challenge", "Emoji Challenge: Find the X"):
+        assert not keeps("emoji/flag quiz Shorts", t), t
+    for t in ("Only 1% Can Guess All 3 Gulf Countries From Emojis", "Emoji Quiz: 3 Words, 5 Seconds Each!"): assert keeps("emoji/flag quiz Shorts", t), t
+    for t in ("The Ultimate Family Quiz Book 2026: Family Trivia Fun", "YES🟢or NO🔴???🤷 | Choose One Button | quiz"): assert not keeps("quiz long-form", t), t
+    assert keeps("quiz long-form", "Trivia for Seniors | 50 Fun Questions and Answers")
+
+
 def test_empty_and_error_fail_soft(monkeypatch, capsys):
     monkeypatch.setattr(winners, "get", Api([]).get)
     c = winners.cohort("k", NOW, [0])

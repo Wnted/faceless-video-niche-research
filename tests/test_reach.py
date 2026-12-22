@@ -147,9 +147,11 @@ def test_empty_report(monkeypatch, tmp_path, reports):
 
 def test_incomplete_days_give_no_verdict():
     v = vid("L", 9)
-    d = {"days": {"L": {"2027-01-29": [40, 0.0]}}, "covered": ["2027-01-29"]}
+    d = {"days": {"L": {"2027-01-29": [40, 0.0]}}, "covered": ["2027-01-29", "2027-01-31"]}
     out = render(d, v)
     assert "| 5 | 40+ | 0.0% |" in out and "incomplete for these days, so no verdict" in out and no_verdict(out)
+    late = render({**d, "covered": ["2027-01-29"]}, v)  # published 01-23, so day 7 ends 01-30: not in yet
+    assert "day 7: impressions only run to 2027-01-29 so far, so no verdict yet." in late and no_verdict(late)
     assert "No long-form is 7 days old yet" in render(d, vid("L", 3))
 
 
@@ -159,6 +161,28 @@ def test_ctr_scale():
     assert reach.ctr_scale(f([1000, 500.0])) == 100   # 0.5 = 0.5%, not 50%
     assert reach.ctr_scale(f([100, 4.0])) == 1        # 0.04 = 4%
     assert reach.ctr_scale({}) == 1
+    assert reach.ctr_scale(f([1000, 200.0], [500, 0.0])) == 100  # 0.2 = 0.2% (2 clicks), a low rate
+    assert reach.ctr_scale(f([1000, 200.0], [40, 1.0])) == 1     # the 1-click day shows these are fractions: 20%
+
+
+def test_low_percentage_is_not_clicked():
+    cov = [(TODAY - dt.timedelta(days=i)).isoformat() for i in range(10)]
+    for w, txt in ((200.0, "shown but not clicked (1,000 impressions, 0.2% clicked)"), (1990.0, "shown but not clicked (1,000 impressions, 1.9% clicked)"),
+                   (2000.0, "clicked (1,000 impressions, 2.0% clicked)")):
+        out = render({"covered": cov, "days": {"L": {cov[5]: [1000, w]}}}, vid("L", 9))
+        assert "day 7: " + txt in out
+
+
+def test_zero_impressions_is_not_shown():
+    """No rows on covered days while another video has rows: 0 impressions, not unknown."""
+    cov = [(TODAY - dt.timedelta(days=i)).isoformat() for i in range(40)]
+    v, d = vid("L", 34), {"covered": cov, "days": {"OTHER": {cov[20]: [300, 9.0]}}}
+    out = render(d, v)
+    assert "day 28: not shown (0 impressions, 0.0% clicked)" in out and "| 5 | 0 | - |" in out
+    assert not reach.retitle_ok(v, d, NOW)
+    gap = {**d, "covered": cov[:20] + cov[21:]}  # one day missing: unknown again
+    assert reach.totals(gap, "L", v["published"]) is None and reach.retitle_ok(v, gap, NOW)
+    assert reach.totals({"covered": cov}, "L", v["published"]) is None  # the reports themselves are empty
 
 
 def test_retitle_guard():

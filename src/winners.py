@@ -56,14 +56,18 @@ LONG = [
     ("quiz long", "trivia quiz long", "US", "en"),
 ]
 TOP25 = "median of the 25 most viewed"  # NOT a normal result: the search is sorted by views
-# cohort: (name, query, videoDuration, seconds min/max, on-topic words in title/description/tags, views bar)
+# titles/tags that only look on-topic: game maps, battle simulations, find-it puzzles, quiz books, button games
+_GAMES = r"\b(gta|minecraft|roblox|fortnite|pubg|bgmi|free ?fire|call of duty|cod|warzone|valorant|brawl stars|clash|among us|gaming|gameplay|gamer|esports)\b"
+_SIMS = r"\bround \d+|\bfights? (for|over|against)\b|\bbattle|\bmarbles?\b|country ?balls?|\bsimulat(ion|or)\b"
+_FIND = r"\bfind (all|the|this|it|\d)|\bodd (one|emoji)|\bspot the\b|\bfind\b.*\bamong\b|emoj[iy] ?find"
+# cohort: (name, query, videoDuration, seconds min/max, on-topic words in title/description/tags, off-topic words in title/tags, views bar)
 COHORT_SUBS, COHORT_EVERY_D = 10_000, 7
 COHORT = [
-    ("sleep/space long-form", "space documentary for sleep", "long", (1200, 10**6), r"sleep|space|universe|planet|galax|cosmos|astronom|solar system|black hole", 500),
-    ("map Shorts", "geography map #shorts", "short", (1, 180), r"\bmaps?\b|geograph|countr(y|ies)|border|capital", 1000),
-    ("space Shorts", "space facts #shorts", "short", (1, 180), r"space|planet|universe|galax|\bstars?\b|\bmoon\b|\bsun\b|nasa|astronom|black hole|cosmos", 1000),
-    ("emoji/flag quiz Shorts", "emoji quiz | flag quiz #shorts", "short", (1, 180), r"(emoji|flag).*(quiz|guess|riddle|challenge)|(quiz|guess|riddle|challenge).*(emoji|flag)", 1000),
-    ("quiz long-form", "trivia quiz questions and answers", "medium", (240, 1200), r"quiz|trivia", 500),
+    ("sleep/space long-form", "space documentary for sleep", "long", (1200, 10**6), r"sleep|space|universe|planet|galax|cosmos|astronom|solar system|black hole", _GAMES, 500),
+    ("map Shorts", "geography map #shorts", "short", (1, 180), r"\bmaps?\b|geograph|\bcountr(y|ies)\b|\bborders?\b|\bcapitals?\b(?! one)|\bcontinents?\b", "|".join((_GAMES, _SIMS, _FIND)), 1000),
+    ("space Shorts", "space facts #shorts", "short", (1, 180), r"space|planet|universe|galax|\bstars?\b|\bmoon\b|\bsun\b|nasa|astronom|black hole|cosmos", _GAMES, 1000),
+    ("emoji/flag quiz Shorts", "emoji quiz | flag quiz #shorts", "short", (1, 180), r"(emoji|flag).*(quiz|guess|riddle|challenge)|(quiz|guess|riddle|challenge).*(emoji|flag)", _FIND, 1000),
+    ("quiz long-form", "trivia quiz questions and answers", "medium", (240, 1200), r"quiz|trivia", r"quiz book|choose one|would you rather|\byes\b\W*or\W*\bno\b", 500),
 ]
 COHORT_SKIPS = {"facts_es", "facts_pt", "facts_fr", "motivation_es", "motivation_pt"}  # parked channels: 5 searches swapped for 5
 
@@ -197,13 +201,14 @@ def cohort(key, now, units):
     Limits: one search page (max 50, newest first, so mostly 7-8 days old) and YouTube's search picks what is in it."""
     iso = lambda d: (now - dt.timedelta(days=d)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = {}
-    for name, q, vd, (lo, hi), topic, bar in COHORT:
+    for name, q, vd, (lo, hi), topic, off, bar in COHORT:
         try:
             units[0] += 100
             s = get("search", part="id", q=q, type="video", videoDuration=vd, order="date", publishedAfter=iso(14), publishedBefore=iso(7),
                     maxResults=50, regionCode="US", relevanceLanguage="en", key=key)
             ids = [i["id"]["videoId"] for i in s.get("items", []) if i.get("id", {}).get("videoId")]
             drop, rows = {"length": 0, "language": 0, "off_topic": 0, "channel_size": 0}, []
+            off_titles = []
             if ids:
                 units[0] += 1
                 vs = get("videos", part="statistics,contentDetails,snippet", id=",".join(ids), key=key)["items"]
@@ -214,13 +219,17 @@ def cohort(key, now, units):
                     sn, c = v["snippet"], chans.get(v["snippet"]["channelId"], {})
                     dur, subs, life = iso_dur(v["contentDetails"].get("duration")), int(c.get("subscriberCount") or 0), int(c.get("viewCount") or 0)
                     text = " ".join([sn.get("title", ""), (sn.get("description") or "")[:300], " ".join(sn.get("tags") or [])])
-                    why = "length" if not lo <= dur <= hi else "language" if not is_english(sn) else "off_topic" if not re.search(topic, text, re.I | re.S) \
+                    head = " ".join([sn.get("title", ""), " ".join(sn.get("tags") or [])])
+                    why = "length" if not lo <= dur <= hi else "language" if not is_english(sn) else "off_topic" if not re.search(topic, text, re.I | re.S) or re.search(off, head, re.I) \
                         else "channel_size" if not c or c.get("hiddenSubscriberCount") or subs >= COHORT_SUBS or "viewCount" not in v["statistics"] else ""
-                    if why: drop[why] += 1; continue
+                    if why:
+                        drop[why] += 1
+                        if why == "off_topic": off_titles.append(sn.get("title", ""))
+                        continue
                     rows.append({"id": v["id"], "title": sn["title"], "views": int(v["statistics"]["viewCount"]), "duration_s": dur, "published": sn["publishedAt"],
                                  "channel": sn.get("channelTitle", ""), "channel_id": sn["channelId"], "subs": subs, "channel_videos": int(c.get("videoCount") or 0),
                                  "subs_per_1k_lifetime_views": round(subs * 1000 / life, 1) if life else None})
-            out[name] = {"query": q, "found": len(ids), "dropped": drop, **cohort_stats(rows, bar), "videos": sorted(rows, key=lambda r: -r["views"])}
+            out[name] = {"query": q, "found": len(ids), "dropped": drop, "off_topic_titles": off_titles, **cohort_stats(rows, bar), "videos": sorted(rows, key=lambda r: -r["views"])}
         except Exception as e:
             out[name] = {"query": q, "error": str(e)[:200]}
     return out
@@ -238,16 +247,17 @@ def cohort_due(today):
 
 def print_cohort(c):
     if not c: return
-    print(f"cohort: ordinary uploads, 7-14 days old, English, channels under {COHORT_SUBS:,} subs (a normal result; the lists above are winners). Newest first, so mostly one or two upload days.")
+    print(f"cohort: ordinary uploads, 7-14 days old, English, channels under {COHORT_SUBS:,} subs (a normal result; the lists above are winners). Newest first, so mostly one or two upload days.\n"
+          "  Topic fit is a word list, so numbers are rough: look at the titles before quoting one.")
     for k, v in c.items():
         if "error" in v: print(f"  {k:24} ERROR {v['error']}"); continue
         if not v["n"]: print(f"  {k:24} n=0 of {v['found']} found, dropped {v['dropped']}"); continue
         print(f"  {k:24} n={v['n']:<3} median {v['median']:>6,}  p75 {v['p75']:>7,}  above {v['bar']:,}: {v['share_above_bar']:.0%}  "
               f"subs per 1k lifetime views {v['median_subs_per_1k_lifetime_views']}  videos per channel {v['median_channel_videos']}  "
               f"({v['found']} found, dropped {v['dropped']})")
-        vs = v["videos"]  # a spread from most to least viewed, so the log shows whether the filter kept the right videos
-        for r in [vs[i * (len(vs) - 1) // 7] for i in range(8)] if len(vs) > 8 else vs:
+        for r in v["videos"]:  # all of them: the top ones move the numbers, and the log is the only place to check topic fit
             print(f"      {r['views']:>7,} views  {r['subs']:>5,} subs  {r['duration_s']:>5}s  {r['published'][:10]}  {r['title'][:80]}")
+        for t in v.get("off_topic_titles", []): print(f"      off topic, not counted: {t[:80]}")
 
 
 def vtt_text(path):

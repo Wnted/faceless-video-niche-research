@@ -13,7 +13,7 @@ State: state/reach_jobs.json    {channel: {report_type: {"id", "created"}}}
           "days": {video_id: {date: [impressions, impressions x click rate as sent]}}, "sources": {video_id: {date: {source_type: [same]}}},
           "done": {report_id: date}}
 """
-import csv, datetime as dt, io, json, re
+import csv, datetime as dt, io, json, math, re
 from pathlib import Path
 import requests
 
@@ -86,11 +86,17 @@ def weighted(imp, ctr):
 
 
 def ctr_scale(data):
-    """100 when the click rates arrive as percentages, else 1. Google's docs do not say which and no real file was seen
-    when this was written: any rate above 1, or an overall rate above 30% on 50+ impressions, can only be a percentage."""
-    xs = [x for per in (data or {}).get("days", {}).values() for x in per.values()]
-    imp, w = sum(x[0] for x in xs), sum(x[1] for x in xs)
-    return 100 if any(x[1] > x[0] * 1.0001 for x in xs) or (imp >= 50 and w / imp > 0.30) else 1
+    """100 when the click rates arrive as percentages, else 1. Google's docs do not settle it ("percentage ... calculated as
+    clicks divided by impressions") and no real file was seen when this was written, so it is read off the data:
+    impressions x rate is the number of clicks for fractions (1, 2, 3 ...) but 100 x the clicks for percentages. So a rate
+    above 1, or no video-day below 50, means percentages. Only wrong if every single video-day has 50+ clicks."""
+    xs = [x for per in (data or {}).get("days", {}).values() for x in per.values() if x[1] > 0]
+    return 100 if xs and (any(x[1] > x[0] * 1.0001 for x in xs) or min(x[1] for x in xs) >= 50) else 1
+
+
+def pct(x):
+    """0.0199 -> '1.9%': rounded down, so 'under 2%' never sits next to a printed 2.0%."""
+    return f"{math.floor(x * 1000 + 1e-6) / 10:.1f}%"
 
 
 # ---------------------------------------------------------------- source 2: Reporting API
@@ -208,6 +214,8 @@ def update(ch, token, long_vids, short_ids=(), today=None, state=None):
 # ---------------------------------------------------------------- reading it back
 def totals(data, vid, published=None, days=None):
     """{"impressions", "ctr" (0-1), "complete"} for a video, or None without impressions data. days=7: only the first 7 days.
+    Reports leave out videos with 0 impressions, so no rows on fully covered days = 0 impressions, as long as the same days
+    do have rows for some other video (otherwise the reports themselves are empty and it stays unknown).
     complete = every day of that span is covered (with days=None: every day since publishing up to the newest covered one)."""
     per = (data or {}).get("days", {}).get(vid) or {}
     covered = set((data or {}).get("covered", []))
@@ -215,9 +223,11 @@ def totals(data, vid, published=None, days=None):
     end = pub + dt.timedelta(days=days) if pub and days else None
     per = {d: x for d, x in per.items() if not end or d <= end.isoformat()}
     imp = sum(x[0] for x in per.values())
-    if not imp: return None
     last = end or (dt.date.fromisoformat(max(covered)) if covered else None)
     complete = bool(pub and last and last >= pub and all((pub + dt.timedelta(days=i)).isoformat() in covered for i in range((last - pub).days + 1)))
+    if not imp:
+        others = complete and any(pub.isoformat() <= d <= last.isoformat() and x[0] for p in data.get("days", {}).values() for d, x in p.items())
+        return {"impressions": 0, "ctr": 0.0, "complete": True} if others else None
     return {"impressions": imp, "ctr": sum(x[1] for x in per.values()) / imp / ctr_scale(data), "complete": complete}
 
 
@@ -228,13 +238,16 @@ def verdict(imp, ctr):
 
 def sentences(v, data, now):
     """One plain sentence per reached checkpoint (day 7, day 28) for a long-form record. No verdict without impressions data."""
+    newest = max((data or {}).get("covered") or [""])
     age, out = (now - dt.datetime.fromisoformat(v["published"].replace("Z", "+00:00"))).days, []
     for n in CHECKPOINTS:
         if age < n: continue
         t = totals(data, v["id"], v["published"], n)
-        if t is None: out.append(f"day {n}: no impressions data, so no verdict.")
+        end = (dt.date.fromisoformat(v["published"][:10]) + dt.timedelta(days=n)).isoformat()
+        if newest and newest < end: out.append(f"day {n}: impressions only run to {newest} so far, so no verdict yet.")
+        elif t is None: out.append(f"day {n}: no impressions data, so no verdict.")
         elif not t["complete"]: out.append(f"day {n}: impressions data is incomplete for these days, so no verdict.")
-        else: out.append(f"day {n}: {verdict(t['impressions'], t['ctr'])} ({t['impressions']:,} impressions, {t['ctr']:.1%} clicked).")
+        else: out.append(f"day {n}: {verdict(t['impressions'], t['ctr'])} ({t['impressions']:,} impressions, {pct(t['ctr'])} clicked).")
     return out
 
 

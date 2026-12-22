@@ -182,10 +182,10 @@ def longform_section(rows, data, now=None):
         t = reach.totals(data, r["id"], r["published"])
         age = (now - dt.datetime.fromisoformat(r["published"].replace("Z", "+00:00"))).days
         title = f"[{r['title'].replace('|', '/')[:70]}](https://youtube.com/watch?v={r['id']})"
-        L.append(f"| {r['views']:,} | {'-' if not t else format(t['impressions'], ',') + ('' if t['complete'] else '+')} | {t and format(t['ctr'], '.1%') or '-'} | "
+        L.append(f"| {r['views']:,} | {'-' if not t else format(t['impressions'], ',') + ('' if t['complete'] else '+')} | {reach.pct(t['ctr']) if t and t['impressions'] else '-'} | "
                  f"{_avg([r['avg_s'] / 60 if r.get('avg_s') is not None else None], '{:.1f}')} | {_avg([r.get('avg_pct')], '{:.0f}%')} | {age} | {title} |")
         notes += [f"- {title}, {s}" for s in reach.sentences(r, data, now)]
-    L += ["", f"Impressions source: {(data or {}).get('source') or 'none yet'}. A + means some days are missing; impressions run a few days behind views.", ""]
+    L += ["", f"Impressions source: {(data or {}).get('source') or 'none yet'}. A + means some days are missing; impressions run a few days behind views, so a day 7 verdict shows up around day 10.", ""]
     L += [f"- {k.capitalize()} API: {v}" for k, v in st.items()] + ([""] if st else [])
     if notes:
         L += notes + ["", f"\"Not shown\" = under {reach.MIN_IMPRESSIONS} impressions, \"shown but not clicked\" = under {reach.MIN_CTR:.0%} clicked. "
