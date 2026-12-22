@@ -8,7 +8,8 @@ Test format, manual dispatch only (.github/workflows/mystery.yml): no schedule, 
   python src/mystery_video.py --kind long --out out            python src/mystery_video.py --kind short --id owney --out out
   --sheet x.jpg: contact sheet of the rendered file             --plan: no voice model, estimated timing, prints durations only
   --stills DIR: key frames as PNG without rendering
-State: state/mystery.json (cases already uploaded, written only with --save after an upload).
+  --fresh: used before an upload. Refuses a bad time slot and leaves out cases that are already on the channel.
+State: none of its own. upload_youtube.py records every upload with arms.case, and uploaded() reads that back.
 """
 import argparse, datetime as dt, json, math, random, re, subprocess, sys, tempfile, time
 from functools import lru_cache
@@ -25,9 +26,10 @@ import sfx as SFX
 
 FPS, SR = 24, R.SR
 VOICE = "bm_george"
-STATE = ROOT / "state" / "mystery.json"
+VIDEOS = {"short": ROOT / "state" / "videos.json", "long": ROOT / "state" / "videos_quiz_long.json"}
 LONG_IDS = ["coffee", "wombat", "leech", "pitch", "ducks", "turk"]  # easy -> hard; no overlap with the Shorts
 SHORT_IDS = ["owney", "moth", "bulb"]
+FORMATS = {"short": "mystery", "long": "mystery_long"}  # arms.format in the upload records
 THINK = {"long": 20.0, "short": 5.0}
 HINT_AT = (8.0, 14.0)  # long only: hint 1 and 2 appear while the clock runs
 WALL_T, WALL_B = (30, 52, 58), (13, 24, 29)
@@ -35,19 +37,26 @@ CARD, INK, BRASS, GREEN = (245, 236, 215), (33, 30, 28), (222, 172, 74), (46, 14
 ROOM_C, OFF, OFF_T, RED = (200, 224, 230), (44, 62, 68), (122, 142, 147), (206, 74, 58)
 SAY_WORDS = 2.75  # words per second, only for --plan
 
-RULES = {  # spoken before the clues: everything on the board that the clues rely on
+RULES = {  # spoken before the clues: everything the clues rely on. tests/test_mysteries.py checks each line against the case data
     "coffee": "Everyone was in a different room, with a different thing.",
     "wombat": "One person per room, one thing each. The three rooms are in a row, left to right.",
-    "leech": "Four people this time. The four rooms are in corridor order, left to right.",
-    "pitch": "Again the rooms are in corridor order. The scarf and the apron are made of cloth.",
+    "leech": "Four people, one per room. The four rooms are in corridor order, left to right.",
+    "pitch": "The rooms are in corridor order, left to right. The scarf and the apron are made of cloth.",
     "ducks": "Four people, four rooms. The Fountain Court and the Laundry have running water. The other two are dry.",
     "turk": "This one has a twist. Exactly one of the four witnesses is mistaken, and that need not be the culprit.",
     "owney": "Three people, three rooms, three things. Only the Stamp Room is upstairs.",
     "moth": "Three people, three rooms, three things. The tweezers and the flashlight are metal.",
-    "bulb": "Three people, three rooms, three things. The pliers and the bucket are metal."}
-THINK_SAY = ["Twenty seconds. Pause if you want longer.", "Your turn. Two hints are coming.", "The clock is running. Trust the corridor.",
-             "Think about the neighbors.", "Over to you.", "Find the mistaken witness first."]
-SOLVE_SAY = ["Here is how it falls into place.", "Time. Let us walk the corridor.", "Right, pencils down.", "Let us see how you did.", "Time is up.", "And here is the way through."]
+    "bulb": "Three people, three rooms, three things. The pliers and the bucket are metal.",
+    "voynich": "The Reading Room and the Bindery are upstairs. The other two rooms are downstairs. The magnifier and the inkwell are glass.",
+    "bell": "The Belfry and the Crypt have a stone floor. The other two rooms have carpet. The paintbrush and the soup spoon are wooden.",
+    "island": "One person per room, one thing each. The four rooms are in corridor order, left to right.",
+    "dodeca": "The four rooms are in corridor order, left to right. The wool and the sponge are soft.",
+    "gears": "The Planet Room and the Gear Room are upstairs. The other two are downstairs. Exactly one of the four witnesses is mistaken, and that need not be the culprit.",
+    "molasses": "The rooms are in corridor order, left to right. Exactly one of the four witnesses is mistaken, and that need not be the culprit."}
+# said after "Who ...?" by position, so every line must fit any case; a case with statements always gets WITNESS_SAY
+THINK_SAY = ["Twenty seconds. Pause if you want longer.", "Your turn. Two hints are coming.", "The clock is running.", "Over to you.", "Pause here if you need to.", "Last one."]
+WITNESS_SAY = "Find the mistaken witness first."
+SOLVE_SAY = ["Here is how it falls into place.", "Time. Let us work it out.", "Right, pencils down.", "Let us see how you did.", "Time is up.", "And here is the way through."]
 INTRO = ["Welcome to the Museum of True Oddities.", "The staff are invented. The exhibits are inspired by real things.",
          "Six small mysteries, from easy to hard. Can you name the culprit before I do?"]
 OUTRO = ["That was the last case. Which one fooled you?", "Tell me in the comments, and count your culprits out of six."]
@@ -62,6 +71,17 @@ def _hand(size):
     try: f.set_variation_by_axes([700])
     except Exception: pass
     return f
+
+
+def who(case):
+    """The short spoken question: 'Who emptied the pot?' from the full printed question."""
+    return re.split(r"[,?]", case["question"])[0] + "?"
+
+
+def credit(case): return "; ".join(x["title"] for x in (case["source"], *case["source"].get("also", [])))
+
+
+def links(case): return " ; ".join(f"{x['title']} {x['url']}" for x in (case["source"], *case["source"].get("also", [])))
 
 
 def sentences(t): return [s for s in re.split(r"(?<=[.!?])\s+", t.strip()) if s]
@@ -223,10 +243,10 @@ class Look:
         self.W, self.H = (1920, 1080) if self.long else (1080, 1920)
         if self.long:
             self.board = (50, 122, 1190, 800); self.name_w = 210; self.answer = (50, 812, 1190, 882); self.links = (50, 894, 1190, 946)
-            self.clues = (1225, 122, 1872, 946); self.cap = (50, 956, 1872, 1064); self.cap_f, self.clue_f, self.chip_f = 42, 40, 36
+            self.clues = (1225, 122, 1872, 946); self.cap = (50, 956, 1872, 1064); self.cap_f, self.clue_f, self.chip_f, self.tag_f = 42, 40, 36, 24
         else:
-            self.board = (50, 312, 1030, 850); self.name_w = 180; self.answer = (50, 866, 1030, 946); self.links = None
-            self.clues = (50, 962, 1030, 1340); self.cap = (50, 1356, 1030, 1590); self.cap_f, self.clue_f, self.chip_f = 54, 40, 40
+            self.board = (50, 306, 1030, 894); self.name_w = 180; self.answer = (50, 906, 1030, 984); self.links = None
+            self.clues = (50, 996, 1030, 1374); self.cap = (50, 1386, 1030, 1592); self.cap_f, self.clue_f, self.chip_f, self.tag_f = 54, 40, 38, 30
 
 
 def text_box(d, box, text, weight, size, fill, max_lines, center=True, min_size=28, gap=1.2):
@@ -243,7 +263,7 @@ class Board:
         self.c, self.k = case, look
         self.by = {x["id"]: x for g in ("suspects", "rooms", "objects") for x in case[g]}
         x0, y0, x1, y1 = look.board; n = len(case["suspects"]); self.rh = (y1 - y0) / n
-        self.n = n; self.chip_w = (x1 - x0 - look.name_w - 12 * n) / n; self.chip_h = min(74, (self.rh - 34) / 2)
+        self.n = n; self.chip_w = (x1 - x0 - look.name_w - 12 * n) / n; self.chip_h = min(74 if look.long else 84, (self.rh - (34 if look.long else 26)) / 2)
 
     def chip_box(self, s, x):
         """Pixel box of the chip for suspect s and room/thing x."""
@@ -277,7 +297,7 @@ class Board:
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         tag = " / ".join(self.c["tags"][g]["label"] for g in self.by[x]["tags"])
         if tag:  # printed facts a clue relies on (upstairs, metal, cloth ...)
-            d.text((cx, box[3] - 17), tag, font=R.font("SemiBold", 24), fill=(235, 250, 240) if st == "yes" else OFF_T if st == "no" else (92, 78, 52), anchor="mm"); cy -= 11
+            d.text((cx, box[3] - self.k.tag_f * 0.66), tag, font=R.font("SemiBold", self.k.tag_f), fill=(235, 250, 240) if st == "yes" else OFF_T if st == "no" else (92, 78, 52), anchor="mm"); cy -= self.k.tag_f * 0.5
         d.text((cx, cy), t, font=f, fill=(255, 255, 255) if st == "yes" else OFF_T if st == "no" else INK, anchor="mm")
         if st == "no": w = f.getlength(t) / 2 + 8; d.line((cx - w, cy + 2, cx + w, cy + 2), fill=(158, 104, 96), width=5)
 
@@ -348,10 +368,10 @@ def plan_case(case, k, say, idx, total):
     story = sentences(case["short_story"])
     if k.long: fx("whoosh"); talk("title", f"Case {idx + 1}. {case['title']}.", 0.5)
     for i, s in enumerate(story): talk("story", s, 0.18 if i < len(story) - 1 else 0.35, i=i)
-    fx("whoosh"); [talk("rule", x, 0.2) for x in sentences(RULES.get(case["id"], "One person per room, one thing each."))]
+    fx("whoosh"); [talk("rule", x, 0.2) for x in sentences(RULES[case["id"]])]
     for i, c in enumerate(case["clues"]):
         fx("pop1"); talk("clue", c["text"].replace(' says: "', ' says, "'), 0.4 if k.long else 0.15, i=i)
-    q = THINK_SAY[idx] if k.long else "Who did it? Five seconds."
+    q = f"{who(case)} {WITNESS_SAY if case['statements'] else THINK_SAY[idx]}" if k.long else "Who did it? Five seconds."
     d = say(q); T = THINK["long" if k.long else "short"]
     for s in range(int(T) - 5, int(T)): say.fx.append((say.t + d + s, "tick" if s < T - 1 else "tick_hi"))
     if k.long: [say.fx.append((say.t + d + h, "pop3")) for h in HINT_AT]
@@ -403,6 +423,7 @@ class Painter:
     def head(self, im, seg):
         k, c = self.k, seg["case"]; d = ImageDraw.Draw(im); col = R.DIFF_COL[c["difficulty"]]
         if k.long:
+            if seg["kind"] == "think": text_box(d, (50, 24, 1190, 104), who(c), "Black", 58, BRASS, 1, center=False, min_size=36); return
             d.text((50, 62), f"CASE {seg['idx'] + 1}", font=R.font("Black", 46), fill=BRASS, anchor="lm"); x = 50 + R.font("Black", 46).getlength(f"CASE {seg['idx'] + 1}") + 24
             d.text((x, 62), c["title"], font=R.font("Bold", 46), fill=(255, 255, 255), anchor="lm"); w = x + R.font("Bold", 46).getlength(c["title"]) + 26
             d.rounded_rectangle((w, 40, w + 170, 86), 23, fill=col); d.text((w + 85, 63), c["difficulty"].upper(), font=R.font("Black", 28), fill=INK, anchor="mm")
@@ -455,13 +476,13 @@ class Painter:
                 d.rounded_rectangle((1270, 740, 1470, 800), 30, fill=R.DIFF_COL[c["difficulty"]]); d.text((1370, 771), c["difficulty"].upper(), font=R.font("Black", 34), fill=INK, anchor="mm")
             elif fact:
                 d.rounded_rectangle((1130, 150, 1610, 236), 43, fill=GREEN); d.text((1370, 194), "THE TRUE PART", font=R.font("Black", 46), fill=(255, 255, 255), anchor="mm")
-                text_box(d, (900, 280, 1850, 850), seg["text"], "Bold", 66, (255, 255, 255), 7, min_size=44); text_box(d, (900, 890, 1850, 980), "Source: " + c["source"]["title"], "SemiBold", 30, (176, 192, 192), 2, min_size=24)
+                text_box(d, (900, 280, 1850, 850), seg["text"], "Bold", 66, (255, 255, 255), 7, min_size=44); text_box(d, (900, 890, 1850, 980), "Source: " + credit(c), "SemiBold", 30, (176, 192, 192), 2, min_size=24)
             else:
                 self.head(im, seg); text_box(d, (900, 150, 1850, 640), seg["text"], "Bold", 70, (255, 255, 255), 6, min_size=46); self.people(im, seg, 700, ())
         else:
             if fact:
                 d.rounded_rectangle((250, 160, 830, 262), 50, fill=GREEN); d.text((540, 212), "THE TRUE PART", font=R.font("Black", 56), fill=(255, 255, 255), anchor="mm")
-                text_box(d, (60, 1000, 1020, 1480), seg["text"], "Bold", 66, (255, 255, 255), 7, min_size=44); text_box(d, (60, 1500, 1020, 1590), "Source: " + c["source"]["title"], "SemiBold", 28, (176, 192, 192), 2, min_size=24)
+                text_box(d, (60, 1000, 1020, 1480), seg["text"], "Bold", 66, (255, 255, 255), 7, min_size=44); text_box(d, (60, 1500, 1020, 1590), "Source: " + credit(c), "SemiBold", 34, (176, 192, 192), 2, min_size=24)
             else:
                 self.head(im, seg); text_box(d, (60, 985, 1020, 1310), seg["text"], "Bold", 66, (255, 255, 255), 4, min_size=46); self.people(im, seg, 1322, ())
         return im
@@ -584,15 +605,15 @@ def ts(s): return f"{int(s) // 60}:{int(s) % 60:02d}"
 
 def meta(cases, kind, mp4, total, marks, jpg=None):
     base = {"file": mp4.name, "category": "Logic puzzle", "duration": round(total, 1), "seed": 0,
-            "arms": {"voice": VOICE, "format": "mystery_long" if kind == "long" else "mystery", "case": "+".join(c["id"] for c in cases)}}
-    src = "\n".join(f"{c['title']}: {c['source']['title']} {c['source']['url']}" for c in cases)
+            "arms": {"voice": VOICE, "format": FORMATS[kind], "case": "+".join(c["id"] for c in cases)}}
+    src = "\n".join(f"{c['title']}: {links(c)}" for c in cases)
     if kind == "long":
         return {**base, "thumbnail": jpg.name, "title": "Can You Solve These 6 Museum Mysteries? (Easy to Hard Logic Puzzles)", "alt_title": "6 Logic Mysteries: Find the Culprit Before the Clock Runs Out",
                 "description": "Six short deduction puzzles with fair clues, 20 seconds to think, two hints each and a full explanation. The museum and its staff are made up. The fact at the end of each case is true.\n\nChapters:\n"
                 + "\n".join(f"{ts(t)} {n}" for t, n in marks) + "\n\nSources:\n" + src + "\n\n#logicpuzzle #mystery #brainteaser",
                 "chapters": [[round(t, 1), n] for t, n in marks], "tags": ["logic puzzle", "mystery", "deduction", "brain teaser", "riddles", "whodunit", "detective puzzle", "quiz"]}
     c = cases[0]
-    return {**base, "title": f"Who Did It? {c['title']} #shorts", "description": f"{c['question']} Four clues, five seconds, and the full solution in the video.\n\nThe true part: {c['short_fact']}\nSource: {c['source']['title']} {c['source']['url']}\n\n#logicpuzzle #mystery #shorts",
+    return {**base, "title": f"Who Did It? {c['title']} #shorts", "description": f"{c['question']} Four clues, five seconds, and the full solution in the video.\n\nThe true part: {c['short_fact']}\nSource: {links(c)}\n\n#logicpuzzle #mystery #shorts",
             "tags": ["logic puzzle", "mystery", "brain teaser", "riddle", "whodunit", "shorts"], "tiktok_caption": f"{c['title']}: who did it? #logicpuzzle #riddle"}
 
 
@@ -612,20 +633,56 @@ def stills(cases, kind, d):
         P.frame(s, s["dur"] - 0.05 if s["kind"] != "think" else s["lead"] + 15 * (s["T"] > 9) + 1, s["start"], total, None).save(d / f"{kind}-{n:02}-{s['kind']}.png"); n += 1
 
 
+def uploaded(kind):
+    """Case ids already on the channel in this format, from the records upload_youtube.py writes after each single upload."""
+    p, fmt = VIDEOS[kind], FORMATS[kind]; out = set()
+    for v in json.loads(p.read_text()) if p.exists() else []:
+        a = v.get("arms") or {}
+        if a.get("format") == fmt: out |= set(a.get("case", "").split("+"))
+    return out
+
+
+# hours before and after a quiz cron time in which a mystery upload would make the real quiz video skip itself:
+# late crons, the 2 h double-post check (produce.yml) and catchup.py's 24 h look-back (long-form) all count any upload
+QUIET = {"short": ("produce.yml", 2.5, 5), "long": ("longform-quiz.yml", 2, 24)}
+
+
+def slot_clash(kind, now):
+    """The quiz slot a mystery upload would knock out now, or None."""
+    import catchup
+    wf, before, after = QUIET[kind]; h = lambda x: dt.timedelta(hours=x)
+    ts = [catchup.cron_next(c, now - h(after)) for c in catchup.crons_of(wf)]
+    return min((t for t in ts if t and t <= now + h(before)), default=None)
+
+
+def pick(kind, ids, allc):
+    """The cases to render, or SystemExit when the set does not fit the script."""
+    if bad := [i for i in ids if i not in allc]: sys.exit(f"unknown case id: {bad}; known: {sorted(allc)}")
+    if len(set(ids)) != len(ids): sys.exit("a case id is listed twice")
+    cases = [allc[i] for i in ids]
+    if kind == "short":
+        if any("short_steps" not in c for c in cases): sys.exit("a Short needs an easy case with short_steps")
+        return cases
+    cases.sort(key=lambda c: ["easy", "medium", "hard"].index(c["difficulty"]))  # stable: the given order inside a level
+    if len(cases) != 6 or cases[0]["difficulty"] != "easy" or cases[-1]["difficulty"] != "hard":
+        sys.exit("the long-form says 'six mysteries, from easy to hard': give exactly 6 ids with at least one easy and one hard case")
+    return cases
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--kind", choices=["long", "short"], default="short"); ap.add_argument("--id", default="", help="comma list of case ids")
-    ap.add_argument("--out", default="out"); ap.add_argument("--sheet", action="store_true"); ap.add_argument("--plan", action="store_true"); ap.add_argument("--stills"); ap.add_argument("--save", action="store_true", help="only record the ids as uploaded")
-    ap.add_argument("--fresh", action="store_true", help="stop if a case was already uploaded in this kind (used before an upload)")
+    ap.add_argument("--out", default="out"); ap.add_argument("--sheet", action="store_true"); ap.add_argument("--plan", action="store_true"); ap.add_argument("--stills")
+    ap.add_argument("--fresh", action="store_true", help="before an upload: check the time slot, leave out cases already uploaded")
     a = ap.parse_args(); allc = {c["id"]: c for c in G.load()["cases"]}
-    st = json.loads(STATE.read_text()) if STATE.exists() else {"uploaded": []}
-    ids = [x for x in a.id.split(",") if x] or (LONG_IDS if a.kind == "long" else SHORT_IDS); cases = [allc[i] for i in ids]
-    if a.save:
-        now = dt.datetime.now(dt.timezone.utc).isoformat(); st["uploaded"] += [{"kind": a.kind, "id": i, "at": now} for i in ids]; STATE.write_text(json.dumps(st, indent=1)); return
-    done = {(u["kind"], u["id"]) for u in st["uploaded"]}
-    if a.fresh and any((a.kind, i) in done for i in ids): sys.exit(f"already uploaded: {sorted(done)}")
+    ids = [x.strip() for x in a.id.split(",") if x.strip()] or (LONG_IDS if a.kind == "long" else SHORT_IDS); cases = pick(a.kind, ids, allc)
+    if a.fresh:
+        if t := slot_clash(a.kind, dt.datetime.now(dt.timezone.utc)): sys.exit(f"not now: the {t:%a %H:%M} UTC quiz slot ({QUIET[a.kind][0]}) would skip itself after this upload. Try again later.")
+        done = uploaded(a.kind) & set(ids); print("already uploaded:", sorted(done) or "none")
+        if done and a.kind == "long": sys.exit("a case of this long-form is already on the channel")
+        cases = [c for c in cases if c["id"] not in done]
+        if not cases: sys.exit("nothing left to upload")
     bad = {c["id"]: p for c in cases if (p := G.check_case(c))}
     if bad: sys.exit(f"unproven case: {bad}")
-    if a.kind == "short" and any("short_steps" not in c for c in cases): sys.exit("a Short needs an easy case with short_steps")
     jobs = [cases] if a.kind == "long" else [[c] for c in cases]
     if a.stills: [stills(j, a.kind, Path(a.stills) / (j[0]["id"] if a.kind == "short" else "long")) for j in jobs]; return
     if a.plan:

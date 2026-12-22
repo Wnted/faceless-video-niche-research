@@ -122,3 +122,63 @@ def test_a_whole_short_renders_with_sound(tmp_path, monkeypatch):
     assert sorted(streams) == ["audio", "video"] and total > 20
     V.sheet(mp4, tmp_path / "s.jpg", 10); assert (tmp_path / "s.jpg").stat().st_size > 5000
     m = V.meta([c], "short", mp4, total, marks); assert c["source"]["url"] in m["description"] and len(m["title"]) <= 100
+
+
+# ---- review fixes 2026-12-22 ----
+@each
+def test_spoken_rules_cover_everything_the_clues_rely_on(case):
+    rule = V.RULES[case["id"]]; low = rule.lower()
+    assert ("left to right" in low) == case["corridor"], rule
+    assert ("one of the four witnesses is mistaken" in low) == case["statements"], rule
+    for group in ("rooms", "objects"):
+        tagged = [x for x in case[group] if x.get("tags")]
+        for x in tagged:  # each tagged item is named with its property, or covered by "The other two" / "Only"
+            words = G.words_for(case)[x["id"]]
+            ok = any(any(case["tags"][t]["label"].split()[0] in s.lower() for t in x["tags"]) and (G.mentions(s, words) or s.startswith("The other two")) for s in V.sentences(rule))
+            assert ok or "Only" in rule, (x["name"], rule)
+
+
+def test_rule_test_catches_a_missing_mistaken_witness(monkeypatch):
+    monkeypatch.setitem(V.RULES, "gears", "One person per room, one thing each.")
+    with pytest.raises(AssertionError): test_spoken_rules_cover_everything_the_clues_rely_on(next(c for c in CASES if c["id"] == "gears"))
+
+
+BY = {c["id"]: c for c in CASES}
+
+
+@pytest.mark.parametrize("kind,ids", [("long", ["gears", "molasses"]), ("long", V.LONG_IDS + ["owney"]), ("long", ["leech", "pitch", "ducks", "bell", "island", "voynich"]),
+                                      ("long", V.LONG_IDS[:5] + ["coffee"]), ("short", ["turk"]), ("short", ["nope"])])
+def test_a_case_set_that_does_not_fit_the_script_is_refused(kind, ids):
+    with pytest.raises(SystemExit): V.pick(kind, ids, BY)
+
+
+def test_custom_long_form_is_sorted_and_each_witness_case_gets_its_line():
+    cases = V.pick("long", ["gears", "molasses", "bell", "owney", "island", "voynich"], BY)
+    assert [c["id"] for c in cases] == ["owney", "bell", "island", "voynich", "gears", "molasses"]
+    segs, *_ = V.plan(cases, V.Look("long"), None)
+    for s in segs:
+        if s["kind"] == "think": assert (V.WITNESS_SAY in s["text"]) == s["case"]["statements"] and s["text"].startswith("Who ")
+
+
+def test_uploaded_cases_come_from_the_upload_records(tmp_path, monkeypatch):
+    import json
+    p = tmp_path / "videos.json"; monkeypatch.setitem(V.VIDEOS, "short", p); assert V.uploaded("short") == set()
+    m = V.meta([BY["owney"]], "short", tmp_path / "x.mp4", 60.0, [])
+    p.write_text(json.dumps([{"id": "a", "arms": m["arms"]}, {"id": "b", "arms": {"format": "flags", "case": "moth"}}, {"id": "c"}]))
+    assert V.uploaded("short") == {"owney"}
+
+
+def test_upload_refuses_the_hours_around_a_quiz_slot(monkeypatch):
+    import datetime as dt, catchup
+    monkeypatch.setattr(catchup, "crons_of", lambda wf: {"produce.yml": ["7 15 * * *", "37 22 * * *"], "longform-quiz.yml": ["0 14 * * 3,6"]}[wf])
+    at = lambda d, h, m=0: dt.datetime(2026, 12, d, h, m, tzinfo=dt.timezone.utc)
+    assert V.slot_clash("long", at(23, 13)) == at(23, 14) and V.slot_clash("long", at(24, 13)) == at(23, 14)  # 23 Dec 2026 is a Wednesday
+    assert V.slot_clash("long", at(24, 15)) is None and V.slot_clash("long", at(23, 11)) is None
+    assert V.slot_clash("short", at(24, 13)) and V.slot_clash("short", at(24, 19)) and V.slot_clash("short", at(25, 2)) and V.slot_clash("short", at(24, 9)) is None
+
+
+def test_workflow_saves_state_even_when_an_upload_fails():
+    import yaml
+    steps = yaml.safe_load((ROOT / ".github/workflows/mystery.yml").read_text())["jobs"]["make"]["steps"]
+    save = next(s for s in steps if s.get("name") == "Save state"); assert save["if"].startswith("always() &&")
+    assert "'main'" in steps[0]["with"]["ref"]  # a re-run must see what the first try already uploaded

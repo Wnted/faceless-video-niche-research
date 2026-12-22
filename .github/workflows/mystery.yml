@@ -1,13 +1,16 @@
 name: mystery
 # TEST FORMAT, manual only: museum deduction mysteries (src/mystery_video.py, data/mysteries.json) on the quiz channel.
 # No schedule, no catch-up, no bandit arm. Default is a dry run: the videos are kept as run artifacts and nothing is posted.
+# upload=true refuses to run near a quiz slot (src/mystery_video.py slot_clash): produce.yml, longform-quiz.yml and catchup.yml count
+# every upload on the channel as theirs, so the real quiz video would skip itself. Shorts also count toward that day's quiz uploads in catchup.py.
+# BEFORE the first upload=true: open every source page and watch the dry-run videos (nobody could do either from the build machine).
 # GATE before any more cases or a book: the long-form reaches 200 views in 28 days OR the Shorts median beats the quiz median,
 # AND the February-March 2027 Amazon check finds recent low-review logic-mystery books with real sales ranks. Otherwise stop.
 on:
   workflow_dispatch:
     inputs:
       kind: {description: "what to render", default: both, type: choice, options: [both, long, short]}
-      ids: {description: "case ids, comma separated (empty = the default set; needs kind long or short)", default: '', type: string}
+      ids: {description: "case ids, comma separated (empty = default; long needs exactly 6, easy to hard; short only easy cases)", default: '', type: string}
       upload: {description: "'true' posts to the quiz channel (1600 quota units per video)", default: 'false', type: string}
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
 permissions: {contents: write}
@@ -24,6 +27,7 @@ jobs:
     env: {KIND: "${{ matrix.kind }}", IDS: "${{ inputs.ids }}", UPLOAD: "${{ inputs.upload == 'true' }}"}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: "${{ inputs.upload == 'true' && 'main' || github.ref }}"}   # an upload (also a re-run) starts from the newest state on main
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -53,11 +57,12 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_CATEGORY: '24'
           YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
-        run: for f in out/*.json; do python src/upload_youtube.py "$f"; done
+        run: |   # each upload writes its own record at once, so a later failure (red run) never loses an earlier one
+          for f in out/*.json; do python src/upload_youtube.py "$f"; done
       - name: Save state
-        if: env.UPLOAD == 'true'
+        if: always() && env.UPLOAD == 'true'   # also after a failed or cancelled upload: what is already public must be recorded
         run: |
-          python src/mystery_video.py --kind "$KIND" --id "$IDS" --save
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
-          git add state; git commit -qm "state: new mystery video" || exit 0
+          git add state; git diff --cached --quiet && exit 0
+          git commit -qm "state: new mystery video"
           bash scripts/push_state.sh

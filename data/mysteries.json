@@ -1524,11 +1524,18 @@
     ]
    },
    "reveal": "Tess tickled the lever with the feather from the Shell Room. She wanted to know if anyone would still run to the window. Everyone did.",
-   "fact": "Dr George Merryweather of Whitby, England, showed his Tempest Prognosticator at the Great Exhibition of 1851. Twelve leeches sat in twelve glass bottles, and when bad weather made them climb, they were meant to ring a bell. Ports never adopted it.",
+   "fact": "Dr George Merryweather of Whitby, England, showed his Tempest Prognosticator at the Great Exhibition of 1851. Twelve leeches sat in twelve glass bottles, and when bad weather made them climb, they were meant to ring a bell. He also proposed smaller versions for ports and harbors.",
    "source": {
     "title": "Dreweatts: The only working model of Dr Merryweather's 1851 Tempest Prognosticator",
     "url": "https://www.dreweatts.com/news-videos/the-only-working-model-of-dr-merryweathers-famous-1851-tempest-prognosticator-set-to-go-to-auction-2-march-2022",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine",
+    "also": [
+     {
+      "title": "Met Office Library: Tempest Prognosticator",
+      "url": "https://library.metoffice.gov.uk/Portal/Default/en-GB/RecordView/Index/717656",
+      "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+     }
+    ]
    }
   },
   {
@@ -1878,9 +1885,16 @@
    "reveal": "Omar wrote it, in the Bindery, with the pencil. To a cook, every mystery is about soup.",
    "fact": "The Voynich manuscript at Yale is written in a script nobody has convincingly read. Yale's catalog says that, despite several claims, the text for the most part remains an unsolved puzzle. Carbon dating puts its pages in the early fourteen hundreds.",
    "source": {
-    "title": "Yale University, Beinecke Library: Cipher manuscript (MS 408); carbon date from Bowern and Lindemann, Yale",
+    "title": "Yale University, Beinecke Library: Cipher manuscript (MS 408)",
     "url": "https://collections.library.yale.edu/catalog/2002046",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine",
+    "also": [
+     {
+      "title": "University of Arizona, Phys.org: Experts determine age of book nobody can read",
+      "url": "https://phys.org/news/2011-02-experts-age.html",
+      "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+     }
+    ]
    }
   },
   {
@@ -3168,7 +3182,14 @@
    "source": {
     "title": "Guinness World Records: Most bath toys lost at sea",
     "url": "https://www.guinnessworldrecords.com/world-records/498037-most-bath-toys-lost-at-sea",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine",
+    "also": [
+     {
+      "title": "NOAA: Getting to Know OSCURS",
+      "url": "https://apps-afsc.fisheries.noaa.gov/Quarterly/Features/feature_amj97.pdf",
+      "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+     }
+    ]
    }
   },
   {
@@ -3180,7 +3201,7 @@
    "statements": true,
    "corridor": false,
    "story": "Our chess machine is a painted cabinet with a wooden player on top, and it does not work. It has never worked. Even so, on Friday it beat a retired headmaster in nine moves. When the crowd had gone we opened the little door at the back and found crumbs, a warm hollow and a dent the shape of a cushion. Somebody small, or very bendy, had been sitting in there. An hour later the four suspects had scattered to four different rooms: Tess the intern, Felix the carpenter, Victor the tour guide and Nora the archivist. Each still had one item with them. All four made a statement, and one of the four simply remembers it wrong.",
-   "short_story": "Our old chess machine has never worked. On Friday it beat a retired headmaster in nine moves. Behind the little door at the back we found crumbs, a warm hollow and the dent of a cushion. Somebody had been sitting inside.",
+   "short_story": "Our old chess machine has never worked. On Friday it beat a retired headmaster in nine moves. Behind the little door at the back we found crumbs, a warm hollow and the dent of a cushion. Somebody had been sitting inside. An hour later the four suspects were in four different rooms, each with one item.",
    "question": "Who hid inside the chess cabinet? Work out which witness is mistaken, then place everyone.",
    "suspects": [
     {
@@ -4490,7 +4511,14 @@
    "source": {
     "title": "NPR: A Look Back At Boston's Great Molasses Flood Of 1919",
     "url": "https://www.npr.org/2019/01/13/684894921/after-100-years-a-look-back-at-bostons-great-molasses-flood-of-1919",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine",
+    "also": [
+     {
+      "title": "City of Boston: 100 Years Ago Today",
+      "url": "https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+      "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+     }
+    ]
    }
   }
  ]
