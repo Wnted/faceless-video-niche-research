@@ -245,6 +245,9 @@ def check_case(case):
                 if not mentions(s["text"], names[r]): p.append(f"step {i} text never names {r}")
         for u in s["uses"]:
             if not re.search(rf"\b(clue|clues)\b[^.]*\b{u}\b", s["text"], re.I): p.append(f"step {i} text does not cite clue {u}")
+    for i, (s, x) in enumerate(zip(steps, case.get("short_steps", [])), 1):  # Shorts wording: same clues, same step, fewer names
+        if any(not re.search(rf"\bclue {u}\b", x, re.I) for u in s["uses"]): p.append(f"short step {i} does not cite clue {s['uses']}")
+        if not any(all(mentions(x, names[r]) for r in pair) for pair in s["gives"]): p.append(f"short step {i} states none of the solver's matches")
     labels = case.get("tags", {})
     for i, cl in enumerate(case["clues"], 1):
         for r in refs(cl["expr"]):
@@ -272,7 +275,7 @@ def skeletons(case):
     """Sentence templates in a case: names, numbers and tag words blanked out."""
     sub = [n for v in words_for(case).values() for n in v] + [w for t in case.get("tags", {}).values() for w in t["words"]]
     sub = sorted(set(sub), key=len, reverse=True)
-    texts = [case["story"], case.get("short_story", ""), *[c["text"] for c in case["clues"]], *case["hints"], *[s["text"] for s in case["steps"]], case["reveal"], case["fact"]]
+    texts = [case["story"], case.get("short_story", ""), *[c["text"] for c in case["clues"]], *case["hints"], *[s["text"] for s in case["steps"]], *case.get("short_steps", []), case["reveal"], case["fact"]]
     out = set()
     for t in texts:
         for s in re.split(r"(?<=[.!?])\s+", t):

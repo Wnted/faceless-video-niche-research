@@ -1,0 +1,62 @@
+name: mystery
+# TEST FORMAT, manual only: museum deduction mysteries (src/mystery_video.py, data/mysteries.json) on the quiz channel.
+# No schedule, no catch-up, no bandit arm. Default is a dry run: the videos are kept as run artifacts and nothing is posted.
+# GATE before any more cases or a book: the long-form reaches 200 views in 28 days OR the Shorts median beats the quiz median,
+# AND the February-March 2027 Amazon check finds recent low-review logic-mystery books with real sales ranks. Otherwise stop.
+on:
+  workflow_dispatch:
+    inputs:
+      kind: {description: "what to render", default: both, type: choice, options: [both, long, short]}
+      ids: {description: "case ids, comma separated (empty = the default set; needs kind long or short)", default: '', type: string}
+      upload: {description: "'true' posts to the quiz channel (1600 quota units per video)", default: 'false', type: string}
+      privacy: {description: 'YouTube privacy for this run', default: '', type: string}
+  push:   # TEMP: dry render from the feature branch, remove before merge
+    branches: [sprint/mystery-15-cases]
+    paths: [src/mystery_video.py, data/mysteries.json, .github/workflows/mystery.yml]
+permissions: {contents: write}
+concurrency: {group: "${{ inputs.upload == 'true' && 'state-quiz' || format('dry-{0}', github.run_id) }}"}
+jobs:
+  make:
+    if: vars.PAUSED != 'true' || inputs.upload != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {kind: "${{ fromJSON(inputs.kind == 'long' && '[\"long\"]' || inputs.kind == 'short' && '[\"short\"]' || '[\"long\",\"short\"]') }}"}
+    env: {KIND: "${{ matrix.kind }}", IDS: "${{ inputs.ids }}", UPLOAD: "${{ inputs.upload == 'true' }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache@v4
+        with: {path: models, key: kokoro-v1.0-int8}
+      - run: |
+          mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
+          [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
+      - run: pip install -q -r requirements.txt pytest
+      - name: Prove the cases
+        run: python products/mystery_gen.py --check && python -m pytest -q tests/test_mysteries.py
+      - name: Render
+        run: python src/mystery_video.py --kind "$KIND" --id "$IDS" --out out --sheet $([ "$UPLOAD" = "true" ] && echo --fresh)
+      - uses: actions/upload-artifact@v4
+        with: {name: "mystery-${{ matrix.kind }}", path: "out/*", retention-days: 14}
+      - name: Upload to YouTube
+        if: env.UPLOAD == 'true'
+        env:
+          CHANNEL: ${{ matrix.kind == 'long' && 'quiz_long' || 'quiz' }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CATEGORY: '24'
+          YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
+        run: for f in out/*.json; do python src/upload_youtube.py "$f"; done
+      - name: Save state
+        if: env.UPLOAD == 'true'
+        run: |
+          python src/mystery_video.py --kind "$KIND" --id "$IDS" --save
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add state; git commit -qm "state: new mystery video" || exit 0
+          bash scripts/push_state.sh

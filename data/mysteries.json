@@ -217,6 +217,12 @@
      "text": "Now the rooms. By clue 3 the lantern was in the Cloakroom, so Hugo was too. The Map Room is all that remains for Tess, the culprit, and her ladder."
     }
    ],
+   "short_steps": [
+    "Clue 1 puts Nora upstairs, in the Stamp Room.",
+    "Clue 2: Hugo has the lantern.",
+    "Clue 4 keeps the ladder downstairs. Not Nora, not Hugo. It was Tess.",
+    "Clue 3 puts Hugo in the Cloakroom. That leaves the Map Room for Tess."
+   ],
    "solution": {
     "grid": {
      "nora": [
@@ -240,6 +246,7 @@
    },
    "reveal": "It was Tess, in the Map Room, with the ladder. She thought the best dog in the building deserved a promotion.",
    "fact": "The real Owney was a stray who settled into the post office in Albany, New York, in 1888. Railway mail clerks made him their unofficial mascot and fastened tags to his collar to mark his trips. In 1895 he travelled around the world.",
+   "short_fact": "The real Owney rode America's mail trains, and clerks hung tags on his collar. In 1895 he went around the world.",
    "source": {
     "title": "Smithsonian National Postal Museum: Owney, Mascot of the Railway Mail Service",
     "url": "https://postalmuseum.si.edu/exhibition/mail-by-rail/owney-mascot-of-the-railway-mail-service",
@@ -463,6 +470,12 @@
      "text": "Clue 3 places Iris in the Radio Room. The flashlight was elsewhere, so Iris held the tweezers. Omar therefore had the flashlight in the Pantry. Victor, the culprit, was in the Library with the tape."
     }
    ],
+   "short_steps": [
+    "Clue 1 says no metal, so the culprit had the tape.",
+    "Clue 4 gives Iris and Omar the metal things. The tape was Victor's.",
+    "Clue 2: the flashlight was in the Pantry.",
+    "Clue 3 puts Iris in the Radio Room and Omar in the Pantry. Victor had the Library."
+   ],
    "solution": {
     "grid": {
      "iris": [
@@ -486,6 +499,7 @@
    },
    "reveal": "Victor did it, in the Library, with the roll of tape. He says the page looked lonely.",
    "fact": "On 9 September 1947 a moth was found stuck in a relay of the Harvard Mark II computer. It was taped into the logbook beside the words: first actual case of bug being found. The word bug for a fault was already in use, and that is the joke.",
+   "short_fact": "In 1947 a real moth was found in a Harvard computer. It was taped into the logbook as the first actual case of bug being found.",
    "source": {
     "title": "Smithsonian, National Museum of American History: Log Book With Computer Bug",
     "url": "https://www.si.edu/object/log-book-computer-bug:nmah_334663",
@@ -502,7 +516,7 @@
    "corridor": false,
    "story": "There is one rule in the staff kitchen, and it is taped to the wall in capital letters. FINISH THE POT, FILL THE POT. At four o'clock on Monday the pot was bone dry, still warm, and nobody had filled it. Felix the carpenter called it a disgrace. Greta the gardener called it a crime. Nora the archivist asked for the exact wording of the rule, just in case. When the alarm was raised, each of them had already gone back to a different room, and each had taken a different thing from the kitchen shelf. Coffee drops led from the pot to the door, where a mop had been over the floor.",
    "short_story": "Staff kitchen rule: finish the pot, fill the pot. On Monday the pot was empty, still warm, and nobody had filled it.",
-   "question": "Who emptied the pot, where did they drink it, and what did they pour it into?",
+   "question": "Who emptied the pot, which room did they go back to, and what did they pour the coffee into?",
    "suspects": [
     {
      "id": "felix",
@@ -701,6 +715,12 @@
      "text": "Finally, clue 4: the culprit had the flask. That means Nora, in the Glasshouse."
     }
    ],
+   "short_steps": [
+    "Clue 2 places Felix in the Office with the sieve.",
+    "Clue 1 keeps Greta out of the Glasshouse. She had the Workshop, and Nora had the Glasshouse.",
+    "Clue 3 gives Greta the mug. The flask was with Nora.",
+    "Clue 4: the culprit had the flask. That is Nora."
+   ],
    "solution": {
     "grid": {
      "felix": [
@@ -724,6 +744,7 @@
    },
    "reveal": "Nora emptied it into the steel flask and hid in the Glasshouse. Her defence was that the rule says pot, not flask.",
    "fact": "In 1991 computer scientists in Cambridge, England, pointed a camera at the lab's coffee pot so they could see from their desks if it was empty. It became famous as the first webcam. The camera was switched off on 22 August 2001.",
+   "short_fact": "The first webcam watched a coffee pot in Cambridge, England, so scientists could see if it was empty.",
    "source": {
     "title": "University of Cambridge Computer Laboratory: The Story of the Trojan Room Coffee Pot",
     "url": "https://www.cl.cam.ac.uk/coffee/qsf/timeline.html",
@@ -919,6 +940,12 @@
      "text": "Clue 4 needs someone left of Tess. So Tess was in the Burrow Room with the broom, and the culprit was in the Fossil Room with the magnet. Only Hugo is left, so Hugo is the culprit."
     }
    ],
+   "short_steps": [
+    "Clue 2: the broom was in the Burrow Room.",
+    "Clue 3: Omar had the basket.",
+    "Clue 1 says Omar was not first. He was in the Long Gallery.",
+    "Clue 4 makes the order culprit, Tess, Omar. The first room was Hugo's."
+   ],
    "solution": {
     "grid": {
      "tess": [
@@ -942,6 +969,7 @@
    },
    "reveal": "Hugo borrowed the cube. He was in the Fossil Room with the magnet, and he had rolled eleven sixes in a row, which he calls evidence of talent.",
    "fact": "Wombats really do produce cube-shaped droppings. Researchers found that the wall of a wombat's intestine has two stiff regions and two stretchier ones, and those uneven squeezes shape the corners.",
+   "short_fact": "Wombats really do make cube-shaped droppings. Stiff and stretchy parts of the gut shape the corners.",
    "source": {
     "title": "Royal Society of Chemistry: Wombat research that's not to be sniffed at",
     "url": "https://www.rsc.org/news-events/articles/2021/jan/wombat-poo/",
@@ -1165,6 +1193,12 @@
      "text": "Clue 3 keeps Felix out of the Tower. So Iris was up the Tower with the pliers. That leaves the Fire Hall and the gloves to Felix, our culprit."
     }
    ],
+   "short_steps": [
+    "Clue 1: the bucket was in the Boiler Room.",
+    "Clue 4 rules out metal and the Tower. So: gloves, Fire Hall.",
+    "Clue 2 puts Victor in the Boiler Room with his bucket.",
+    "Clue 3 keeps Felix out of the Tower. He was in the Fire Hall."
+   ],
    "solution": {
     "grid": {
      "iris": [
@@ -1188,6 +1222,7 @@
    },
    "reveal": "Felix did it and slipped off to the Fire Hall with the gloves. He had always wondered if the switch worked. It does.",
    "fact": "A light bulb in a fire station in Livermore, California, has been burning since 1901, apart from a few short interruptions. Guinness World Records lists it as the longest burning light bulb.",
+   "short_fact": "A light bulb in a California fire station has been burning since 1901, with only a few short breaks.",
    "source": {
     "title": "Guinness World Records: Longest burning light bulb",
     "url": "https://www.guinnessworldrecords.com/world-records/longest-burning-light-bulb",
@@ -1203,6 +1238,7 @@
    "statements": false,
    "corridor": true,
    "story": "At midnight the storm bell rang, and the whole staff ran to the windows. There was no storm. There was barely a cloud. The bell belongs to our copy of a Victorian weather machine, which is supposed to be worked by leeches in glass bottles. Ours are made of rubber and have never predicted anything, so a person must have tickled the lever. Nora the archivist, Greta the gardener, Hugo the night guard and Tess the intern were all on the weather corridor, one in each of its four rooms. Every one of them was holding something. The leeches, being rubber, declined to comment, and by breakfast the forecast was still sunny.",
+   "short_story": "At midnight the storm bell rang, and everyone ran to the windows. There was barely a cloud. The bell belongs to our copy of a Victorian weather machine, once worked by leeches. Somebody must have tickled the lever.",
    "question": "Who rang the storm bell? Place all four people and their things, then name the culprit.",
    "suspects": [
     {
@@ -1504,6 +1540,7 @@
    "statements": false,
    "corridor": false,
    "story": "Our copy of the world's most puzzling book lies open under a lamp. Scholars have stared at its curly script for a century. On Wednesday a note appeared in the margin, in neat small letters: this page is about soup. It was dated, underlined and almost certainly wrong. The book department covers two floors. Upstairs you will find the Reading Room and the Bindery, and below them are the Vault and the Print Shop. That afternoon Victor the tour guide, Iris the clock keeper, Nora the archivist and Omar the cook were spread across the four rooms. Each of them had borrowed one item from the desk.",
+   "short_story": "Nobody can read our most famous book. On Wednesday a pencil note appeared in the margin of the copy. It said: this page is about soup.",
    "question": "Who wrote in the facsimile? Work out where everyone was and what they had, then name the culprit.",
    "suspects": [
     {
@@ -1855,6 +1892,7 @@
    "statements": false,
    "corridor": true,
    "story": "Behind a small window, a lump of black pitch has been dripping for longer than any of us has worked here. One drop takes years. A camera watches it day and night, because everybody wants to see the next one fall. On Sunday evening the picture went black for twenty minutes, and when it returned the drop was gone from its thread. Someone had hung a piece of cloth over the lens. Felix the carpenter wept. Tess the intern, Omar the cook and Greta the gardener stood behind him, looking at their shoes. During those twenty minutes the four had been in the four rooms of the science corridor, and none of them empty-handed.",
+   "short_story": "A lump of black pitch drips once in years, and a camera watches it day and night. On Sunday the picture went black for twenty minutes. When it came back, the drop had fallen. Someone had hung a piece of cloth over the lens.",
    "question": "Who covered the camera? Sort out all four rooms first.",
    "suspects": [
     {
@@ -2158,7 +2196,7 @@
      "apron"
     ]
    },
-   "reveal": "Felix hung the apron over the lens to stop the glare, then forgot it. He had waited eleven years for that drop.",
+   "reveal": "Felix, in the Clock Room, hung the apron over the lens to stop the glare. Then he forgot about it. He had waited eleven years for that drop.",
    "fact": "At the University of Queensland, a funnel of pitch has been dripping since an experiment set up in 1927. The university counts only nine drops so far. Pitch looks solid and still flows, very slowly.",
    "source": {
     "title": "University of Queensland, School of Mathematics and Physics: Pitch Drop experiment",
@@ -2175,6 +2213,7 @@
    "statements": false,
    "corridor": false,
    "story": "The little bell in the physics case has not stopped since the museum opened. It is so faint that you have to hold your breath to hear it. On Tuesday night Hugo the night guard held his breath and heard nothing at all. Somebody had slipped a thick wool sock over the bell, and it was still warm. Iris the clock keeper removed it with tongs. Felix the carpenter checked his own feet. Greta the gardener said that a sock is a perfectly good plant pot, which helped nobody. Hugo noted down where all four of them, himself included, had been that night: two rooms with stone floors and two with carpet.",
+   "short_story": "The little bell in the physics case never stops. On Tuesday night it went silent. Somebody had slipped a wool sock over it, and the sock was still warm.",
    "question": "Who silenced the bell? Find everybody's room and item, then name the culprit.",
    "suspects": [
     {
@@ -2505,6 +2544,7 @@
    "statements": false,
    "corridor": true,
    "story": "The wall map in the sea gallery is two metres wide and, until Thursday, it was accurate. On Friday a school class found an island in the middle of the ocean that no atlas has ever shown. It was cut from green felt, it was shaped like a potato, and it was called Lunch. The glue was still wet. Nora the archivist, Victor the tour guide, Tess the intern and Hugo the night guard had been working along the harbour corridor that evening. The corridor has four rooms in a row and there was one person in each. Every one of the four had borrowed something from the map drawer, and only one of those things makes an island stick.",
+   "short_story": "Our sea map was accurate until Thursday. On Friday it had a new island, cut from green felt, shaped like a potato and named Lunch. The glue was still wet.",
    "question": "Who glued the island to the map? Place everybody first.",
    "suspects": [
     {
@@ -2805,6 +2845,7 @@
    "statements": false,
    "corridor": false,
    "story": "On Saturday the fountain in the courtyard was full, though not of water. It was full of yellow plastic ducks, three hundred and twelve of them, all facing the same way. Someone had carried them out of the storeroom by the netful and set them down with great care. Omar the cook, Greta the gardener, Victor the tour guide and Iris the clock keeper were in the building at the time. Two of the rooms in that wing have running water and two are bone dry. The four people were spread across all four rooms, and each was busy with a different item. The ducks have been counted twice and nobody wants to count them again.",
+   "short_story": "On Saturday the courtyard fountain was full of yellow plastic ducks. There were three hundred and twelve of them, all facing the same way. Someone had carried them in by the netful.",
    "question": "Who filled the fountain with ducks? Place all four people and all four items.",
    "suspects": [
     {
@@ -3122,7 +3163,7 @@
      "net"
     ]
    },
-   "reveal": "Iris did it, one netful at a time, in the Fountain Court. All the ducks point at the clock, so that visitors will finally notice it.",
+   "reveal": "Iris did it with the fishing net, one load at a time, in the Fountain Court. All the ducks point at the clock, so that visitors will finally notice it.",
    "fact": "In January 1992 a storm in the Pacific knocked containers off a cargo ship. One of them held 28,800 plastic bath toys: ducks, beavers, frogs and turtles. Scientists used the places where they washed up to test a computer model of ocean currents.",
    "source": {
     "title": "Guinness World Records: Most bath toys lost at sea",
@@ -3139,6 +3180,7 @@
    "statements": true,
    "corridor": false,
    "story": "Our chess machine is a painted cabinet with a wooden player on top, and it does not work. It has never worked. Even so, on Friday it beat a retired headmaster in nine moves. When the crowd had gone we opened the little door at the back and found crumbs, a warm hollow and a dent the shape of a cushion. Somebody small, or very bendy, had been sitting in there. An hour later the four suspects had scattered to four different rooms: Tess the intern, Felix the carpenter, Victor the tour guide and Nora the archivist. Each still had one item with them. All four made a statement, and one of the four simply remembers it wrong.",
+   "short_story": "Our old chess machine has never worked. On Friday it beat a retired headmaster in nine moves. Behind the little door at the back we found crumbs, a warm hollow and the dent of a cushion. Somebody had been sitting inside.",
    "question": "Who hid inside the chess cabinet? Work out which witness is mistaken, then place everyone.",
    "suspects": [
     {
@@ -3441,6 +3483,7 @@
    "statements": false,
    "corridor": true,
    "story": "Nobody knows what the bronze thing in the Roman case was for. It has twelve sides, a hole in every side and a knob on every corner. The label says PURPOSE UNKNOWN, and visitors write in with ideas. On Monday the thing itself was back in the wrong position, and a very small knitted glove was stuck on one of its knobs. It was a good glove, too, with four fingers and a thumb. Greta the gardener, Omar the cook, Hugo the night guard and Iris the clock keeper had been on the ancient corridor that afternoon, one to a room, with one item apiece. It takes a certain sort of person to knit in a museum.",
+   "short_story": "Nobody knows what the bronze thing in the Roman case was for. On Monday a very small knitted glove was stuck on one of its knobs. Somebody has been using it for knitting.",
    "question": "Who has been knitting with the dodecahedron? Place all four people and items.",
    "suspects": [
     {
@@ -3747,7 +3790,7 @@
      "wool"
     ]
    },
-   "reveal": "Hugo knits. He does it on night shifts, and the Coin Room has the best chair. The glove is for his niece's bear.",
+   "reveal": "Hugo knits. He took his wool to the Coin Room, because it has the best chair. The glove is for his niece's bear.",
    "fact": "More than a hundred Roman dodecahedrons have been dug up in Europe. One was found whole in the English village of Norton Disney in 2023. No surviving Roman text mentions them, and nobody knows what they were for.",
    "source": {
     "title": "NPR: Amateur archaeologists uncover a mysterious ancient Roman artifact in England",
@@ -3764,6 +3807,7 @@
    "statements": true,
    "corridor": false,
    "story": "The bronze sky machine on our second floor is a replica, and it has a small handle on the side. Turn the handle, and the sun, the moon and the planets slide around the dial. On Sunday evening the dial showed today's date. By Monday morning it was showing the spring of the year 2391, and the handle had been freshly oiled. That is a great deal of turning. Iris the clock keeper sighed and began to wind it back. She, Victor the tour guide, Felix the carpenter and Hugo the night guard had been in four different rooms, two upstairs and two downstairs, each with one item. All of them gave a statement. One has muddled the facts.",
+   "short_story": "Our bronze sky machine has a small handle on the side. On Sunday the dial showed today's date. By Monday it showed the year 2391, and the handle was freshly oiled.",
    "question": "Who turned the handle? Find the mistaken witness, then place everyone.",
    "suspects": [
     {
@@ -4096,7 +4140,7 @@
      "oilcan"
     ]
    },
-   "reveal": "Hugo oiled the handle in the Gear Room and turned it for most of the night. He wanted to know what day of the week his four hundredth birthday would be.",
+   "reveal": "Hugo took the oil can to the Gear Room and turned the handle for most of the night. He wanted to know what day of the week his four hundredth birthday would be.",
    "fact": "The Antikythera mechanism came from an ancient shipwreck off a Greek island and was recovered in 1901. It is a hand-powered bronze machine, about two thousand years old, whose gears predicted eclipses and the positions of the sun and moon.",
    "source": {
     "title": "University College London: Experts recreate a mechanical Cosmos for the world's first computer",
@@ -4113,6 +4157,7 @@
    "statements": true,
    "corridor": true,
    "story": "Somebody knocked over a jug of molasses in the harbour wing, and somebody walked through it. The footprints go once around the ship model, stop at the biscuit tin and then fade away. Whoever made them was wearing rubber boots. Molasses is slow, heavy and very hard to get out of a carpet, so Greta the gardener has asked for names. Hers is on the list too, next to Omar the cook, Nora the archivist and Tess the intern. When the jug fell, the four of them were in the four rooms along the harbour corridor, one in each, with one item each. Here is what they remember. Three of them remember it correctly.",
+   "short_story": "Somebody knocked over a jug of molasses, and somebody walked through it in rubber boots. The footprints go around the ship model and stop at the biscuit tin.",
    "question": "Who left the sticky footprints? One witness is mistaken, and all four people need a room and an item.",
    "suspects": [
     {
@@ -4206,7 +4251,7 @@
      ]
     },
     {
-     "text": "Nora says: \"Tess was somewhere to my right.\"",
+     "text": "Nora says: \"Tess was in a room to the right of mine.\"",
      "expr": [
       "says",
       "nora",
