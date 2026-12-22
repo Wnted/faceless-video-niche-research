@@ -395,7 +395,7 @@ We come up again gently, through the black, and the brown, and the long hanging 
 ## Four Sparks in a Row
 visuals: Galilean moons Galileo spacecraft montage, Io Jupiter Voyager, Europa surface Galileo, Ganymede Juno image, Callisto Voyager, Jupiter rings Galileo image, Europa Clipper illustration
 
-Jupiter does not travel alone. By the summer of twenty twenty-six it had a hundred and fifteen moons that had been officially recognised, and there will certainly be others. Most are small and dark, a few miles across, and go around a long way out. But there are four that could pass for planets.
+Jupiter does not travel alone. By the summer of twenty twenty-six it had a hundred and fifteen moons that had been officially recognised, and there will certainly be others. Most are small, only a few miles across, and go around a long way out. But there are four that could pass for planets.
 
 They were first seen in sixteen ten. Galileo had made himself a telescope, and pointed it at Jupiter, and saw little stars lined up beside it. On other nights the little stars had changed their places. They were going around Jupiter. At that time most people believed that everything in the sky went around the Earth, and here, plainly, were four things that did not. It must have been a strange walk home.
 
