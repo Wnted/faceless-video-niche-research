@@ -39,6 +39,25 @@ def per_video(ids, token, start="2026-01-01"):
     return out
 
 
+def engaged(ids, token, start="2026-01-01"):
+    """{video_id: {"engaged": engagedViews, "views": views, "share": engaged/views}}. Since 2025 a Shorts view counts every
+    start or replay; engagedViews keeps the older count without quick swipes, so 1 - share is roughly the swipe-away.
+    Its own call: when it is refused, per_video and the old columns are untouched."""
+    if not (ids and token): return {}
+    out, end = {}, dt.date.today().isoformat()
+    try:
+        for i in range(0, len(ids), 200):
+            r = _get(token, startDate=start, endDate=end, dimensions="video", filters="video==" + ",".join(ids[i:i + 200]),
+                     metrics="engagedViews,views", maxResults=200)
+            for vid, eng, views in (row[:3] for row in r.get("rows", [])):
+                if views: out[vid] = {"engaged": int(eng or 0), "views": int(views), "share": round(int(eng or 0) / int(views), 3)}
+    except Exception as e:
+        print("engagedViews unavailable:", str(e)[:200])
+        return {}
+    print(f"engagedViews: {len(out)} of {len(ids)} videos")
+    return out
+
+
 def longform_hours(token, days=365):
     """Long-form (non-Shorts) watch hours in the last `days` days (365 = the YPP counter). None if unavailable."""
     if not token: return None
