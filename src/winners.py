@@ -245,6 +245,9 @@ def print_cohort(c):
         print(f"  {k:24} n={v['n']:<3} median {v['median']:>6,}  p75 {v['p75']:>7,}  above {v['bar']:,}: {v['share_above_bar']:.0%}  "
               f"subs per 1k lifetime views {v['median_subs_per_1k_lifetime_views']}  videos per channel {v['median_channel_videos']}  "
               f"({v['found']} found, dropped {v['dropped']})")
+        vs = v["videos"]  # a spread from most to least viewed, so the log shows whether the filter kept the right videos
+        for r in [vs[i * (len(vs) - 1) // 7] for i in range(8)] if len(vs) > 8 else vs:
+            print(f"      {r['views']:>7,} views  {r['subs']:>5,} subs  {r['duration_s']:>5}s  {r['published'][:10]}  {r['title'][:80]}")
 
 
 def vtt_text(path):
