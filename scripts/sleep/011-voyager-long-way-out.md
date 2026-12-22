@@ -66,7 +66,7 @@ Flandro took this idea and began to draw. He plotted where each of the outer pla
 
 In the late nineteen seventies, Jupiter, Saturn, Uranus and Neptune would all be on the same side of the Sun, spaced along a gentle curve. A single spacecraft could swing past the first, be thrown to the second, and so on, from planet to planet, like a stone skipping over water. The journey to Neptune would shrink from thirty years to about twelve.
 
-It was a rare arrangement. It comes around roughly once every hundred and seventy-five years. The last time the planets stood this way, there were no trains and no telegraphs, and there was certainly nothing that could fly. The next time would be in the middle of the twenty-second century. If the chance was going to be taken, it would have to be taken soon.
+It was a rare arrangement. It comes around roughly once every hundred and seventy-five years. The last time the planets stood this way, there were no railways and no electric light, and there was certainly nothing that could leave the Earth. The next time would be in the middle of the twenty-second century. If the chance was going to be taken, it would have to be taken soon.
 
 An older colleague, Homer Joe Stewart, gave the idea its name. He called it the Grand Tour.
 
@@ -306,7 +306,7 @@ When it has leaned too far to one side, a small jet gives a puff. Then it leans 
 
 All this uses surprisingly little. By the end of twenty twelve, after thirty-five years of rocking, about a quarter of the fuel was still in the tank.
 
-Inside, a tape recorder waits. It can store up what the instruments notice, and play it back later, when somebody on the ground is free to listen. Other instruments send word at once. In the quiet months, one of them used to look at the stars themselves. It could see a kind of ultraviolet light that never reaches the ground on Earth, because our air soaks it up. Astronomers from many countries could ask for a turn, and the spacecraft would look at a hot blue star for them, or a far galaxy, on its way from one planet to the next.
+Inside, a tape recorder waits. It can store up what the instruments notice, and play it back later, when somebody on the ground is free to listen. Other instruments send word at once. In the quiet months, one of them used to look at the stars themselves. It could see a kind of ultraviolet light that never reaches the ground on Earth, because our air soaks it up. In later years, astronomers from many countries could ask for a turn, and the spacecraft would look at a hot blue star for them, or a far galaxy.
 
 It was not always as smooth as that. In December of that same year, Voyager One made a small correction to its course. These things were done with the radio out of touch for a time, and afterwards the craft was supposed to turn itself round again and face home. The team waited. No signal came.
 
@@ -629,7 +629,7 @@ In March they sent a small prompt, and buried in the reply was a copy of the com
 
 There was no one place in the memory with enough room. So they cut the lost program into pieces and tucked the pieces into whatever corners were free, and changed all of the signposts so that each piece would lead on to the next. On the eighteenth of April, twenty twenty-four, they sent the first part. Two days later, they waited to see what would come back. And it was words again. It was the ordinary, plain, wonderful numbers of a spacecraft reporting that it was well.
 
-There were other rescues. In October of that year, a heater was switched on, and some protective instinct in the spacecraft decided that too much power was being used. It turned off its main transmitter, to be safe, and turned on a weaker one that it had not used since nineteen eighty-one. For a day or so nobody could find it at all. Then the listeners picked out the faint old voice from the background, and knew it. By the end of November the usual one was working again.
+There were other rescues. In October of that year, a heater was switched on, and some protective instinct in the spacecraft decided that too much power was being used. It turned off its main transmitter, to be safe, and turned on a weaker one that it had not used since nineteen eighty-one. For a while nobody could find it at all. Then the listeners picked out the faint old voice from the background, and knew it. By the end of November the usual one was working again.
 
 In the spring of twenty twenty-five they brought back some thrusters on Voyager One that had been given up for dead in two thousand and four. They had to do it from billions of miles away, and by guessing, correctly, that a switch had been knocked into the wrong position.
 
@@ -679,7 +679,7 @@ The cold will settle into them. The last warmth of the plutonium will leak away.
 
 After that come the long numbers, and you need not hold on to them.
 
-In about forty thousand years, Voyager One will pass a small star called Gliese Four Forty-Five. It will not pass close to it. The gap will be more than one and a half light-years. But for a time that star, and not the Sun, will be the nearest one. At around the same period, Voyager Two will go by another small star, Ross Two Forty-Eight, at about the same sort of distance.
+In about forty thousand years, Voyager One will pass a small star called Gliese Four Forty-Five. It will not pass close to it. The gap will be more than one and a half light-years. But by then it will be nearer to that star than to the Sun. At around the same period, Voyager Two will go by another small star, Ross Two Forty-Eight, at about the same sort of distance.
 
 It is a good stretch of time. About as long ago as that, on the island of Sulawesi, somebody pressed a hand against the wall of a cave, and put colour around it, and left the shape there. We do not know who it was. They did not know who would see it, either.
 
@@ -687,7 +687,7 @@ In something like three hundred thousand years, Voyager Two will pass Sirius, wh
 
 And after that, they will simply go round. The whole galaxy is turning, very slowly, with the Sun and all the other stars, and the Voyagers will turn along with it. They will pass through the thin places and the slightly less thin ones. Now and then a grain of dust will strike the gold, and leave a mark too small to see.
 
-The record will be there, under its cover, bolted to the side. It will have wind on it, and rain, and a mother's kiss. There will be a guitar, and a child saying hello. It will all be there, folded into the groove, quite silent, and quite safe.
+The record will be there, under its cover, bolted to the side. It will have wind on it, and surf, and a mother's kiss. There will be a guitar, and a child saying hello. It will all be there, folded into the groove, quite silent, and quite safe.
 
 Perhaps nobody will ever play it. That does not seem to matter as much as you might think. It was made by people who wished well to somebody they would never meet. The wish has been carried farther than anything else we have. And it is still going, at this moment, while the lamp is low, and the house ticks and settles, and the street outside grows quiet.
 
