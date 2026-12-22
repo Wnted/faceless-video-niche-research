@@ -8,8 +8,8 @@
    "theme": "3",
    "format": "flags"
   },
-  "views": 1141,
-  "reward": 7.25,
+  "views": 1140,
+  "reward": 7.249,
   "avg_s": 40.0,
   "avg_pct": 57.4
  },
@@ -148,7 +148,7 @@
    "first_clip": null
   },
   "title": "Your eyes will hate round 6. Find the odd flag \ud83d\udea9",
-  "views": 1137,
+  "views": 1136,
   "views_24h": 887,
   "eng_24h": [
    9,
@@ -177,7 +177,7 @@
    "first_clip": null
   },
   "title": "Guess the 10 Baby Animals: Number 8 is the real test \u2705",
-  "views": 979,
+  "views": 982,
   "views_24h": 973,
   "eng_24h": [
    5,
@@ -210,7 +210,7 @@
    "first_clip": null
   },
   "title": "General Knowledge Quiz: Only geniuses get all 5 \ud83d\udd25",
-  "views": 822,
+  "views": 845,
   "views_24h": 718,
   "eng_24h": [
    10,
@@ -240,7 +240,7 @@
    "first_clip": null
   },
   "title": "Emoji Quiz: Can you get all 5 from emojis? \ud83d\udd25",
-  "views": 1034,
+  "views": 1041,
   "views_24h": 1031,
   "eng_24h": [
    11,
@@ -270,7 +270,7 @@
    "first_clip": null
   },
   "title": "Only True Bible Readers Pass This \ud83d\udcdd",
-  "views": 1114,
+  "views": 1137,
   "views_24h": 1100,
   "eng_24h": [
    12,
@@ -298,7 +298,15 @@
    "theme_format": "ocean",
    "first_clip": null
   },
-  "title": "Your eyes will hate round 4. Find the odd flag \ud83d\udea9"
+  "title": "Your eyes will hate round 4. Find the odd flag \ud83d\udea9",
+  "views": 1108,
+  "views_24h": 1108,
+  "eng_24h": [
+   11,
+   0
+  ],
+  "age_24h": 38.1,
+  "reward": 7.031
  },
  {
   "id": "4OeKxOHX0Kw",
@@ -320,7 +328,15 @@
    "theme_format": "grape",
    "first_clip": null
   },
-  "title": "Emoji Quiz: The last one is the hardest \ud83e\udd14"
+  "title": "Emoji Quiz: The last one is the hardest \ud83e\udd14",
+  "views": 1143,
+  "views_24h": 1143,
+  "eng_24h": [
+   7,
+   0
+  ],
+  "age_24h": 31.8,
+  "reward": 7.055
  },
  {
   "id": "gn997ZO9p8g",
