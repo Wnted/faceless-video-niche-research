@@ -21,13 +21,13 @@ T = {
     "en": dict(latest="Latest videos", sub="Subscribe on YouTube", tiktok="Follow on TikTok", shop="Shop",
                get="Get it", picks="Recommended", disclosure="As an Amazon Associate I earn from qualifying purchases.",
                picks_note="Amazon links are affiliate links. Buying through them costs you nothing extra and keeps the videos coming.",
-               none="The first videos are on the way. Subscribe so you don't miss them.", privacy="Privacy policy",
+               none="The videos could not be loaded just now. You can watch them on YouTube.", privacy="Privacy policy",
                all="All channels", more="More videos", today="today", ago="{n}d ago", views="{v} views", play="Play"),
     "es": dict(latest="Últimos vídeos", sub="Suscríbete en YouTube", tiktok="Síguenos en TikTok", shop="Tienda",
                get="Consíguelo", picks="Recomendados",
                disclosure="Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos. (As an Amazon Associate I earn from qualifying purchases.)",
                picks_note="Los enlaces de Amazon son de afiliado. No te cuestan nada extra y ayudan al canal.",
-               none="Los primeros vídeos están en camino. Suscríbete para no perderte nada.", privacy="Privacidad",
+               none="Los vídeos no se han podido cargar ahora. Puedes verlos en YouTube.", privacy="Privacidad",
                all="Todos los canales", more="Más vídeos", today="hoy", ago="hace {n} d", views="{v} vistas", play="Reproducir"),
 }
 
@@ -182,7 +182,7 @@ def channel_page(cfg, ch, videos):
 def hub_page(cfg, feeds):
     t = T["en"]
     cards = "".join(f'<a class="card" href="{c["slug"]}/" style="--a:{c["accent"]}"><img src="img/{E(c["avatar"])}" alt="" width="52" height="52" loading="lazy">'
-                    f'<span><b>{E(c["name"])}</b><small>{E(c["tagline"])}</small></span><span class="go">{"Watch" if feeds.get(c["slug"]) else "New"}</span></a>' for c in cfg["channels"])
+                    f'<span><b>{E(c["name"])}</b><small>{E(c["tagline"])}</small></span><span class="go">Watch</span></a>' for c in cfg["channels"])
     tt = f'<div class="btns"><a class="btn" href="{E(cfg["tiktok"])}" rel="noopener">{TT}{E(t["tiktok"])}</a></div>' if cfg.get("tiktok") else ""
     body = (f'<main><header class="hero"><img class="av" src="img/quiz.webp" alt="" width="96" height="96"><h1>{E(cfg["site_name"])}</h1>'
             f'<p class="tag">Trivia and true stories, short and long. Pick a channel.</p>{tt}</header>'
@@ -240,8 +240,8 @@ def main():
     (out / "privacy" / "index.html").write_text(privacy_page(cfg), encoding="utf8")
     (out / "404.html").write_text(hub_page(cfg, feeds).replace('href="', f'href="{cfg["base_url"]}').replace('src="img/', f'src="{cfg["base_url"]}img/')
                                   .replace(f'href="{cfg["base_url"]}https://', 'href="https://'), encoding="utf8")
-    for f in (HERE / "img").iterdir():
-        shutil.copy(f, out / "img" / f.name)
+    for name in {"quiz.webp", *(c["avatar"] for c in cfg["channels"])}:
+        shutil.copy(HERE / "img" / name, out / "img" / name)
     (out / "feeds.json").write_text(json.dumps(feeds, ensure_ascii=False), encoding="utf8")
     (out / ".nojekyll").write_text("")
     (out / "robots.txt").write_text(f'User-agent: *\nAllow: /\nSitemap: {cfg["base_url"]}sitemap.xml\n')

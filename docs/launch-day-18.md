@@ -30,7 +30,7 @@ So a KDP sale in July reaches the bank around the end of September.
 
 ## Truthful answers about AI
 KDP asks at every upload. AI-generated = made by an AI tool, **even if heavily edited afterwards**. AI-assisted (own work polished with AI) needs no answer, but that is not what these books are.
-- **Text:** Yes. AI-generated, entire work, extensive editing. Tool: Claude (Anthropic).
+- **Text:** Yes. AI-generated, entire work, **minimal or no editing**. Tool: Claude (Anthropic). The rewriting and checking were done by the AI too, so choose "extensive editing" only if you edited the text yourself.
 - **Images:** Yes. Covers and diagrams are drawn by program code that an AI wrote. If the form has no such choice, still pick AI-generated.
 - **Translations:** None.
 - Sudoku and word search: the puzzles come from ordinary code, the texts, theme lists and covers from AI. Answer Yes for text and images.

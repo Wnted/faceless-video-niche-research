@@ -6,7 +6,7 @@ Needs pypdf and pypdfium2 (pip install pypdf pypdfium2).
 Books: trim size, page count, inside/outside margins measured on the rendered page, no empty page, embedded fonts,
 cover size = back + spine + front + bleed for this page count, spine text only above 79 pages and clear of the folds,
 free barcode corner, 300 dpi. All PDFs: embedded fonts, image resolution, no overflow, banned claims. Between books:
-no shared text. Listings: no trademark words in titles, subtitles, keywords or tags, KDP length limits.
+no shared text. Quiz products: no question twice. Listings: no trademark words in titles, subtitles, keywords or tags, KDP length limits.
 """
 import json, re, sys
 from pathlib import Path
@@ -53,6 +53,17 @@ def shared(a, b, n=10):
     return sorted(runs(a) & runs(b))
 
 
+def repeats(questions):
+    """Questions that occur more than once, capitals and punctuation ignored."""
+    seen, out = set(), []
+    for q in questions:
+        k = " ".join(re.findall(r"\w+", q.lower()))
+        if k in seen:
+            out.append(q)
+        seen.add(k)
+    return out
+
+
 def ink(page, scale):
     """(left, top, right, bottom) of everything printed on the page in inches, or None when it is empty."""
     from PIL import ImageOps
@@ -63,7 +74,7 @@ def ink(page, scale):
 
 def walk_xobjects(res, seen=None):
     seen = set() if seen is None else seen
-    for x in (res or {}).get("/XObject", {}).values():
+    for x in ((res or {}).get("/XObject") or {}).values():
         o = x.get_object()
         if id(o) in seen:
             continue
@@ -75,7 +86,8 @@ def walk_xobjects(res, seen=None):
 def fonts_missing(reader):
     bad = set()
     for p in reader.pages:
-        for f in (p["/Resources"].get("/Font") or {}).values():
+        res = [p["/Resources"]] + [x["/Resources"].get_object() for x in walk_xobjects(p["/Resources"]) if "/Resources" in x]
+        for f in [f for r in res for f in (r.get("/Font") or {}).values()]:
             f = f.get_object()
             d = f["/DescendantFonts"][0].get_object() if "/DescendantFonts" in f else f
             fd = d.get("/FontDescriptor")
@@ -197,6 +209,11 @@ def run():
         result[f"{key}/interior.pdf"] = bad
         for c in sorted(d.glob("cover*.pdf")):
             result[f"{key}/{c.name}"] = check_cover(c, n, trim)
+    import quiz_book, quiz_pack
+    result["quiz-book/questions"] = [f"question asked twice: {q}" for q in repeats(q for _, qs in quiz_book.tests() for q, _, _ in qs)]
+    for name, rs in [("quiz-night", quiz_pack.rounds()), ("quiz-night-kids", quiz_pack.kids_rounds()),
+                     ("quiz-night-movies-tv", quiz_pack.MOVIE_ROUNDS), ("quiz-night-sports", quiz_pack.SPORTS_ROUNDS)]:
+        result[f"quiz-pack/{name} questions"] = [f"question asked twice: {q}" for q in repeats(q for _, qs in rs for q, _, _ in qs)]
     for i, a in enumerate(BOOKS):
         for b in BOOKS[i + 1:]:
             s = shared(texts[a], texts[b])

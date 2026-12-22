@@ -1,10 +1,9 @@
 """KDP paperback: "How Many Can You Pass?" trivia test book (6x9 interior PDF + full wrap cover PDF).
 
 Run: python products/quiz_book.py  ->  products/out/quiz-book/interior.pdf, cover.pdf, info.json
-Content: the text packs of data/worksheet_packs.json (original questions, adversarially fact-checked 2026-12-19, the
-same tests the quiz Shorts use). One pack = one test of 18 questions, easy -> hard, two pages
-with write-in lines and a score box; all answers at the back. Picture packs are left out (black-and-white interior),
-and so is the kids-level Opposites pack. Q&A format, so KDP sees nothing in common with the fact book.
+Content: products/quiz_book_tests.json, a frozen copy of the text packs of data/worksheet_packs.json (written and
+fact-checked by AI on 2026-12-19) without repeated questions, so a new video pack cannot change the book. One test = 18
+questions, easy -> hard, two pages with write-in lines and a score box; all answers at the back. Q&A format, so KDP sees nothing in common with the fact book.
 KDP: 6x9, white paper, no bleed, margins 0.75 in; cover via fact_book.cover with its own colours.
 """
 import json
@@ -15,24 +14,14 @@ TITLE = "How Many Can You Pass?"   # was "Only 1% Can Pass": nobody measured tha
 SUB = "{n} Trivia Questions in {t} Tests, From Easy to Hard"
 D = OUT / "quiz-book"
 BG, ACCENT = (44, 16, 84), (163, 230, 53)  # deep purple + lime: different from the fact book
-SKIP = {"opposites"}
 PER = 18   # questions per test: two facing pages with write-in lines hold no more
-LVL = {"easy": 0, "medium": 1, "hard": 2}
 TIERS = [(0.95, "Quiz Master"), (0.8, "Genius"), (0.6, "Brainiac"), (0.4, "Smart"), (0, "Rookie")]
 L = dict(new_x="LMARGIN", new_y="NEXT")
 
 
 def tests():
-    d = json.loads((ROOT / "data" / "worksheet_packs.json").read_text(encoding="utf-8"))
-    out = []
-    for p in d["packs"]:
-        if p["id"] in SKIP or any(q.get("img") for q in p["questions"]):
-            continue
-        qs = sorted(p["questions"], key=lambda q: LVL.get(q.get("difficulty"), 1))  # stable: pack order inside a level
-        if len(qs) > PER:                                       # keep the spread from easy to hard
-            qs = [qs[round(i * (len(qs) - 1) / (PER - 1))] for i in range(PER)]
-        out.append((p["name"], [(q["q"], q["a"], q.get("difficulty", "medium")) for q in qs]))
-    return out
+    d = json.loads((ROOT / "products" / "quiz_book_tests.json").read_text(encoding="utf-8"))
+    return [(t["name"], [tuple(q) for q in t["questions"]]) for t in d["tests"]]
 
 
 def interior(ts):
@@ -50,7 +39,7 @@ def interior(ts):
     pdf.add_page(); pdf.set_y(6.6); pdf.set_font("inter", "", 7.5); pdf.set_text_color(90)
     pdf.multi_cell(0, 0.16, f"{TITLE}\nCopyright 2027 {fb.AUTHOR}. All rights reserved.\n"
                    "No part of this book may be reproduced without permission, except short quotes in reviews.\n"
-                   "Answers are checked against public sources at the time of writing.", **L)
+                   "Records and other facts can change after a book is printed.", **L)
     pdf.set_text_color(0)
     pdf.add_page(); pdf.set_font("inter", "B", 16); pdf.cell(0, 0.4, "Contents", **L)
     toc_y = pdf.get_y()

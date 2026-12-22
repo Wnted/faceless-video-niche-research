@@ -17,7 +17,7 @@ The working part is the slider. Inside it is a channel shaped like the letter Y.
 ## Sailors, pilots and galoshes
 Sundback had a good product and still no obvious buyer. The first real customers were men in uniform. Sailors' uniforms had no useful pockets, so a money belt with a secure closure sold itself. Of the roughly 24,000 fasteners the company sold in 1917, almost all went into money belts. The following year the United States Navy ordered fasteners for 10,000 flying suits.[2]
 
-The name came later. In 1923 the B.F. Goodrich company put the fasteners on a line of rubber overshoes and called them Zippers, after the sound and the speed.[3] The boots are long gone. The name moved to the fastener and stayed there.
+The name came later. In the 1920s the B.F. Goodrich company put the fasteners on a line of rubber overshoes and called them Zippers, after the sound and the speed.[3] The boots are long gone. The name moved to the fastener and stayed there.
 
 Clothing was the last step. A fastener is only useful if tailors know how to sew it in, factories have the machines and customers trust it not to fail in public, and each of those took years. Children's clothes and leather jackets came first, and by the end of the 1930s zippers were replacing buttons in men's trousers.
 
@@ -25,8 +25,8 @@ Clothing was the last step. A fastener is only useful if tailors know how to sew
 Elias Howe, better known for the sewing machine, patented a sliding clothing closure in 1851 and never marketed it. Judson built the first one that was sold. Sundback made the one that worked. Museums usually credit Sundback with the modern zipper, but it took all three, each fixing what the last had left undone.
 @refs
 - Lemelson-MIT Program. Whitcomb Judson, inventor profile. | m
-- JSTOR Daily. How WWI Made the Zipper a Success. | m
-- Smithsonian Libraries, Unbound blog, on the history of the zipper. | m
+- JSTOR Daily, by Cynthia Green. How WWI Made the Zipper a Success. | m
+- Smithsonian Libraries, blog, May 3, 2010. The Up and Down History of the Zipper. | m
 
 @@ bubble-wrap | The Wallpaper That Became Bubble Wrap
 @index Bubble Wrap; Fielding, Alfred; Chavannes, Marc; IBM 1401 =IBM; Sealed Air
@@ -37,7 +37,7 @@ Nobody wanted it on a wall. The two men still had a material that was light, tou
 They founded a company, Sealed Air, in 1960 to keep going. The product was not yet famous for anything.
 
 ## A computer in a box
-The right customer turned out to be IBM. In 1959 the company had announced the 1401, one of the first computers to sell in large numbers, and it had to get those machines to customers without breaking them. The standard padding of the day was crumpled newspaper. Sealed Air showed IBM what its bubbles could do, and IBM began shipping computer parts in them.[1] The material had hardly changed since the wallpaper days. The question had. Fielding and Chavannes had been asking what they could hang, and the answer came when someone asked what they could protect.
+The right customer turned out to be IBM. In 1959 the company had announced the 1401, one of the first computers to sell in large numbers, and it had to get those machines to customers without breaking them. The standard padding of the day was crumpled newspaper. Sealed Air showed IBM what its bubbles could do, and IBM began shipping computer parts in them.[1] The material had hardly changed since the wallpaper days. Fielding and Chavannes had started by asking what they could hang on a wall, and found their answer when they asked what they could protect.
 
 ## Why a bubble works
 When a box is dropped, the box stops first and the thing inside tries to keep moving. Damage happens in the instant when that motion has to end. A bubble makes the instant longer. As the object pushes in, the trapped air is squeezed and pushes back gently, so the stop is spread over more time and more area. Hundreds of bubbles share the load, and no single corner takes the full hit.
@@ -76,7 +76,7 @@ One inventor, Alan Amron, has long said that he had the idea first and showed it
 @refs
 - Lemelson-MIT Program. Art Fry and Spencer Silver, inventor profile. | m
 - Minnesota Historical Society, MNopedia. Post-it Notes. | m
-- Museum of Modern Art, New York. Collection entry for the Post-it Note. | m
+- Museum of Modern Art, New York, collection object 1426.2000. Art Fry and Spencer Silver, Post-it Note. | m
 
 @@ qr-code | The Square Built for Car Parts
 @index QR code =code; Hara, Masahiro; Denso; Go (board game); error correction
@@ -102,8 +102,8 @@ Spare information takes up room. The largest size, a grid of 177 by 177 small sq
 Denso held the patent but published the specification and let anyone use the code. The Japan Patent Office, which tells the story as a lesson in business strategy, credits that decision for the code's spread.[3] For its first years it stayed mostly in factories and warehouses. Then telephones acquired cameras, and suddenly everyone was carrying a reader for a system that cost nothing to use. When restaurants wanted menus that nobody had to touch in 2020, the square had been ready for twenty-six years.
 @refs
 - IEEE Spectrum. How a Board Game and Skyscrapers Inspired the Development of the QR Code. | m
-- Keyence. Types of 2D codes: QR Code capacity and error correction levels. | m
-- Japan Patent Office. Article on the QR Code and the opening of its patent. | m
+- Keyence, Types of 2D Codes. What Is a QR Code? | m
+- Japan Patent Office, Japanese Inventions that Contributed to Innovation. QR Code (Denso Wave Incorporated). | m
 
 @@ microwave | The Candy Bar and the Radar Tube
 @index microwave oven =oven; Spencer, Percy; magnetron; Raytheon; Radarange; speed of light, measuring
@@ -117,7 +117,7 @@ As the story is told, Spencer was standing near a working magnetron around 1945 
 Raytheon filed for a patent on heating food this way in October 1945. The first ovens for sale, a year or two later, were called Radaranges. They stood nearly six feet tall, weighed about 750 pounds, needed water pipes for cooling and cost several thousand dollars. They went to restaurants, ships and trains.[2] An oven that fit on a kitchen counter did not arrive until 1967, when Amana, a company Raytheon had bought two years earlier, sold one for $495.[2]
 
 ## What the waves do
-A home oven fills its metal box with waves that reverse direction 2.45 billion times a second. A water molecule is slightly positive at one end and slightly negative at the other, and it keeps trying to turn and line up. The jostling warms the food.
+A home oven fills its metal box with waves that go through 2.45 billion full cycles every second, reversing direction twice in each. A water molecule is slightly positive at one end and slightly negative at the other, and it keeps trying to turn and line up. The jostling warms the food.
 
 The waves reach only an inch or so into most foods. Everything deeper is warmed by heat creeping inward, as it would be in any oven, which is why a frozen lasagna can be boiling at the edges and icy in the middle. The common belief that microwaves cook from the inside out is wrong. So is the fear that they leave something behind. The waves do not make food radioactive, and when the oven switches off they are gone.[3]
 
@@ -131,13 +131,13 @@ You can use the hot spots to measure the speed of light. Take out the turntable,
 - Lemelson-MIT Program. Percy Spencer, inventor profile. | m
 - IEEE Spectrum. A Brief History of the Microwave Oven. | m
 - US Food and Drug Administration. Microwave Oven Radiation. | m
-- The Open University, OpenLearn. Measuring the speed of light with a microwave oven and chocolate. | m
+- The Open University, OpenLearn. Measure the Speed of Light with Your Microwave. | m
 
 @@ barcode | Four Fingers in the Sand
 @index barcode =bars; Woodland, Joseph; Silver, Bernard; Laurer, George; Universal Product Code; Troy, Ohio; check digit
 In 1948 a graduate student in Philadelphia, Bernard Silver, overheard a supermarket executive asking a dean at the Drexel Institute for help. The man wanted some way to read product information automatically at the checkout. The dean said no. Silver passed the problem to his friend Joseph Woodland, who found it so absorbing that he quit his job and moved to his grandfather's apartment in Miami Beach to think.[1]
 
-The only code Woodland knew was Morse, which he had learned as a Boy Scout. Sitting in a beach chair one day, he pushed his fingers into the sand and pulled them toward him. The four grooves gave him the idea. Dots and dashes could be stretched downward into thin lines and thick ones, and a machine would only have to tell light from dark and wide from narrow.[1]
+The only code Woodland knew was Morse, which he had learned as a Boy Scout. As he told it later, he was sitting in a beach chair one day when he pushed his fingers into the sand and pulled them toward him. The four grooves gave him the idea. Dots and dashes could be stretched downward into thin lines and thick ones, and a machine would only have to tell light from dark and wide from narrow.[1]
 
 ## Twenty-five years early
 The patent he and Silver filed in October 1949, granted three years later, shows straight lines and also a bullseye, because a circle looks the same from every side.[1] What they lacked was a reader. Their test model used a 500-watt bulb so hot it made the paper smoke. Lasers did not exist, and a computer filled a room. They sold the patent for $15,000, and it expired before a single store had used it. Silver died in 1963.
@@ -156,7 +156,7 @@ On June 26, 1974, at the Marsh supermarket in Troy, Ohio, a cashier named Sharon
 @refs
 - Smithsonian Magazine. The History of the Bar Code. | m
 - Cut-the-Knot. Barcode encoding: the structure of the UPC symbol. | m
-- GS1. History of the first barcode scan, Marsh supermarket, Troy, Ohio, 1974. | m
+- GS1. Marsh Holds Place of Honor in History of GS1 Barcode. | m
 
 @@ comet | Why Airplane Windows Have Round Corners
 @index Comet (airliner); airplane windows; metal fatigue =fatigue
@@ -168,7 +168,7 @@ The trouble was fatigue, and it began at corners. Stress flowing through a sheet
 
 It is often said that the Comet had square windows. They were closer to squares with rounded corners, and the corners were not round enough. Airliners since then have had windows shaped to keep stress moving, and the generous curve beside your seat is a direct result of what was learned from those two aircraft.
 @refs
-- US Federal Aviation Administration. Lessons Learned From Civil Aviation Accidents: de Havilland Comet, G-ALYV. | m
+- US Federal Aviation Administration. Lessons Learned From Civil Aviation Accidents: de Havilland DH-106 Comet 1. | m
 
 @@ soda-tab | Why the Tab Stays on the Can
 @index soda can tab =tab; Fraze, Ermal; Cudzik, Daniel
@@ -194,22 +194,22 @@ That is still how a safety match works. The head carries a chemical that supplie
 
 White phosphorus matches stayed on sale for decades because they were cheap and lit anywhere. An international agreement signed in Berne in 1906 finally committed countries to banning them.[2]
 @refs
-- University of Bristol, School of Chemistry. Safety matches. | m
+- University of Bristol, School of Chemistry, student web project, 2001. Safety Matches. | m
 - UK Treaty Series. International convention prohibiting the use of white phosphorus in matches, Berne, 1906. | m
 
 @@ windshield | The Plastic Sandwich in Your Windshield
 @index windshield; laminated glass =sheets of glass; Benedictus, Edouard
 A rock hits your windshield and leaves a star. The glass is broken, yet the pane is still there, because it is really two panes with a sheet of clear plastic glued between them. The cracked pieces have nowhere to go.
 
-The idea goes back to an accident in 1903. Edouard Benedictus, a French artist and chemist, knocked a glass flask off a shelf. It cracked all over and kept its shape. It had once held a solution of cellulose nitrate, an early plastic, and as the liquid evaporated it had left a thin film inside.[1]
+The idea is usually traced to an accident in 1903. As the story is told, Edouard Benedictus, a French artist and chemist, knocked a glass flask off a shelf. It cracked all over and kept its shape. It had once held a solution of cellulose nitrate, an early plastic, and as the liquid evaporated it had left a thin film inside.[1]
 
 A few years later, struck by reports of motorists cut by flying glass, Benedictus went back to the flask. He applied for a patent in 1909 on a sandwich of two sheets of glass with the plastic in the middle and called it Triplex. It was slow and expensive to make, and one of its first large uses was in the eyepieces of gas masks in the First World War.[1]
 
-The plastic had a flaw, which was that it turned yellow in sunlight. By 1936 American companies had found a replacement called polyvinyl butyral, or PVB, which stayed clear and stretched instead of splitting.[1] It is still the filling today.
+The plastic had a flaw, which was that it turned yellow with age. In 1933 it gave way to cellulose acetate, which stayed clear but was not quite as strong. Then came polyvinyl butyral, or PVB, which stretches instead of splitting. It has been the standard filling for windshields since 1939.[1]
 
 Many side windows are made differently. They are tempered, which means they are cooled so quickly that the surface is locked in compression. Break one and the whole pane collapses into small blunt cubes.
 @refs
-- McGill University, Office for Science and Society. On Edouard Benedictus and safety glass. | m
+- McGill University, Office for Science and Society (mcgill.ca/oss). Article on Edouard Benedictus and the invention of laminated safety glass. | m
 
 @@ float-glass | Glass That Floats on Metal
 @index float glass =glass; Pilkington, Alastair; tin, molten
@@ -217,14 +217,14 @@ A big, flat sheet of glass used to be a luxury. Window panes were cut from blown
 
 In 1952 Alastair Pilkington, an engineer at the British glassmaker of the same name (he was not a close relation), had the thought that led to a better way. If molten glass were poured onto a bath of molten tin, it would float. A liquid surface is level without any help, so the bottom of the glass would be as flat as the tin and the top would settle flat by itself.[1]
 
-It took seven years. Hot tin reacts with oxygen in the air, and the scum it formed spoiled the glass. The team, including Pilkington's colleague Kenneth Bickerstaff, had to seal the bath and fill it with nitrogen and a little hydrogen.[2] Sheet after sheet went to the scrap pile. The company announced the process in January 1959.
+It took seven years. Hot tin reacts with oxygen in the air, and the scum it formed spoiled the glass. The team, had to seal the bath and fill it with nitrogen and a little hydrogen.[2] Sheet after sheet went to the scrap pile. The company announced the process in January 1959.
 
 {fig floatglass}
 
 The glass goes in at around 1,000 degrees Celsius and leaves the tin at about 600, stiff enough to lift onto rollers. The ribbon never stops, and a plant can run day and night for years. Within a few years the world's large glassmakers had bought licenses.[1] The window nearest you was almost certainly made this way.
 @refs
-- Pilkington. Sir Alastair Pilkington and the invention of float glass. | m
-- MRS Bulletin (2006). Historical note on Alastair Pilkington and the float glass process. | m
+- Pilkington (company history, pilkington.com). Invention of Float Glass. | m
+- A Ribbon of Glass on a River of Tin. MRS Bulletin 31 (September 2006): 697. | m
 
 @@ can-opener | Forty-Eight Years Without a Can Opener
 @index can opener; Warner, Ezra; Lyman, William; Durand, Peter
@@ -246,11 +246,11 @@ The French physicist Augustin Fresnel saw that most of that glass was doing noth
 
 {fig fresnel}
 
-The first one was lit on July 25, 1823, at the Cordouan lighthouse, off the west coast of France. Its light was seen to the horizon, more than 20 miles out.[1] Other countries followed, and the largest models stood taller than the keepers who polished them.
+The first one was lit on July 25, 1823, at the Cordouan lighthouse, off the west coast of France.[1] Other countries followed, and the largest models stood taller than the keepers who polished them.
 
 The same trick is now pressed into cheap plastic. The flat magnifying sheet sold for reading maps, the ridged glass of a stage light and the thin lens in some virtual reality headsets are all a thick lens with the useless part taken out.
 @refs
-- Cordouan Lighthouse, French Ministry of Culture. Cordouan's first lens. | m
+- Guinness World Records. First Fresnel lens in a lighthouse. | m
 
 @@ elevator | The Man Who Had His Own Rope Cut
 @index elevator; Otis, Elisha; Haughwout store; Monadnock Building; Home Insurance Building
@@ -265,7 +265,7 @@ His company put its first passenger elevator into the Haughwout store on Broadwa
 Height then ran into a second limit. A brick tower has to carry itself, so its lower walls must be thick. The walls at the base of Chicago's Monadnock Building, finished in the 1890s, are about six feet through.[2] The way out was to hang light walls on a metal frame, as Chicago's Home Insurance Building did, in part, in 1885. Whether that makes it the first skyscraper is still argued about. Without Otis's catches there would have been little point in asking.
 @refs
 - American Society of Mechanical Engineers. Elisha Graves Otis. | m
-- Chicago Architecture Center. Monadnock Building. | m
+- Chicago Architecture Center, Buildings of Chicago. Monadnock Building. | m
 
 @@ pencil | The Lead That Never Was
 @index pencil; graphite; Conté, Nicolas-Jacques; Borrowdale
@@ -287,29 +287,30 @@ Your body travels at the speed of the car. When the car stops, you have to stop 
 
 {fig crumple}
 
-Béla Barényi, an engineer at Mercedes-Benz, put this into a design. He divided the car into three parts: a front and a back that are meant to collapse, and between them a stiff cell that is not. The German patent was granted in 1952.[1] The first production car built around the idea was a Mercedes sedan that went on sale in 1959, known to collectors as the W111.
+Béla Barényi, an engineer at Mercedes-Benz, put this into a design. He divided the car into three parts: a front and a back that are meant to collapse, and between them a stiff cell that is not. His employer applied for the patent in 1951.[1] The first production car built around the idea was a Mercedes sedan that went on sale in 1959, known to collectors as the W111.
 
 At the time it was hard to explain. Buyers tended to judge a car by how solid it felt, and Barényi was proposing to make parts of it weaker on purpose. The folding parts only work with the other half of the design. A seat belt ties you to the stiff cell, so that you slow down with it instead of flying on into the windshield.
 @refs
-- German Patent and Trade Mark Office (DPMA). Milestones: the crumple zone, German patent 854157. | m
+- German Patent and Trade Mark Office (DPMA), poster gallery. Knautschzone (crumple zone), on German patent 854157. | m
 
 @@ velcro | What the Dog Brought Home
 @index Velcro =hook; de Mestral, George; burdock burrs =burr
-In 1941 George de Mestral, a Swiss engineer, came back from a hunting trip with burrs stuck to his trousers and all over his dog. He pulled one off and put it under a microscope. The burr, the seed case of the burdock plant, was covered in fine spines, and each spine ended in a hook. The hooks had caught in the loops of the cloth and in the dog's coat.[1]
+In the 1940s George de Mestral, a Swiss engineer, came back from a walk in the country with burrs stuck to his clothes and all over his dog. (Some accounts say 1941, others 1948.) As the story goes, he pulled one off and put it under a microscope. The burr, the seed case of the burdock plant, was covered in fine spines, and each spine ended in a hook. The hooks had caught in the loops of the cloth and in the dog's coat.[1]
 
 For the plant this is transport. An animal carries the seeds away and rubs them off somewhere else. De Mestral saw a fastener that could be opened and closed any number of times.
 
-It took him more than a decade to copy a weed. Cotton hooks wore out quickly. Nylon was better, because it could be shaped with heat and kept its shape. Woven as loops and then snipped, each loop became a pair of tiny hooks.[1] He applied for a Swiss patent in 1951, and the fastener was on sale by the end of the decade.
+It took him more than a decade to copy a weed. Cotton hooks wore out quickly. Nylon was better, because it could be shaped with heat and kept its shape. Woven as loops and then snipped, each loop became a pair of tiny hooks.[1] He applied for a Swiss patent in 1951,[2] and the fastener was on sale by the end of the decade.
 
 The name joins two French words, *velours* for velvet and *crochet* for hook. Strictly it belongs to one company, and everything else is hook-and-loop fastener, although almost nobody calls it that.
 
 The next time you hear that ripping sound, it is hundreds of small nylon hooks bending until they let go. They spring back, and that is why it works again tomorrow.
 @refs
-- Lemelson-MIT Program. George de Mestral, inventor profile. | m
+- American Physical Society, APS News, February 2004. This Month in Physics History: George de Mestral and Velcro. | m
+- World Intellectual Property Organization. From a Mountain Walk to 2,100 Patents: The Velcro IP Story. | m
 
 @@ coffee-ring | Why Spilled Coffee Dries Into a Ring
 @index coffee ring =ring; Deegan, Robert; evaporation =evaporates
-Leave a drop of coffee on the counter overnight and you will find a dark ring with a pale middle. That is odd. The coffee was evenly mixed when it landed, so why should it end up at the edge?
+Leave a drop of coffee on the counter overnight and you will find a dark ring with a pale middle. The coffee was evenly mixed when it landed, so why should it end up at the edge?
 
 A group at the University of Chicago worked it out in 1997, and the paper, by Robert Deegan and colleagues, appeared in *Nature*.[1] It takes two things. First, the rim of the drop catches on tiny bumps in the surface and stays put. The drop cannot shrink inward as it dries, so it can only get flatter. Second, liquid evaporates fastest near the thin rim.
 
@@ -329,13 +330,13 @@ The trick had been passed around for years with a wrong explanation. People cut 
 
 What matters is that a grape is mostly water and about the right size. Microwaves travel much more slowly in water than in air, so their wavelength shrinks until it is close to the width of a grape. The energy is trapped inside, bouncing around. When two grapes touch, the trapped waves combine, and the energy piles up in the tiny gap between them. The field there becomes strong enough to tear electrons from sodium and potassium in the fruit, and those glow.
 
-Please take the physicists' word for it. The flash can ruin an oven, and the grapes are better eaten cold.
+This is one experiment to leave to the physicists. The flash can ruin an oven, and grapes are better eaten cold.
 @refs
 - Khattak, H. K., Bianucci, P. and Slepkov, A. D. Linking plasma formation in grapes to microwave resonances of aqueous dimers. PNAS 116 (2019): 4000-4005. | o
 
 @@ taipei | The 660-Ton Ball at the Top of the Tower
 @index Taipei 101; tuned mass damper =tuned
-Near the top of Taipei 101, one of the tallest buildings in the world, visitors can look at a golden steel ball as tall as a house. It weighs 660 metric tons, it is built up from forty-one steel plates welded together, and it hangs on ninety-two cables from the ninety-second floor.[1]
+Near the top of Taipei 101, one of the tallest buildings in the world, visitors can look at a golden steel ball as tall as a house. It weighs 660 metric tons, it is built up from forty-one steel plates welded together, and it hangs on thick steel cables from the ninety-second floor.[1]
 
 It is a pendulum, and its job is to swing the wrong way. Wind makes a tall building sway. The motion is rarely dangerous, but it can make people on the upper floors feel seasick, and Taipei gets typhoons. Stiffening the tower enough to stop it would have taken a great deal more steel.
 
@@ -343,6 +344,6 @@ The ball is tuned so that its natural swing keeps time with the building's. When
 
 {fig damper}
 
-In August 2015, during Typhoon Soudelor, the ball swung a full meter from its resting place, the furthest it had ever gone. Guinness World Records keeps the figure.[1] The building was fine. Many skyscrapers have a similar weight hidden behind a door. Taipei's engineers left theirs on show, with a viewing gallery around it.
+In August 2015, during Typhoon Soudelor, the ball swung a full meter from its resting place, the furthest it had ever gone.[1] Many skyscrapers have a similar weight hidden behind a door. Taipei's engineers left theirs on show, with a viewing gallery around it.
 @refs
 - Guinness World Records. Largest tuned mass damper. | m

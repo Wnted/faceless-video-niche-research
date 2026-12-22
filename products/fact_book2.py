@@ -228,23 +228,16 @@ class Book(FPDF):
 
     def figure(self, name, head):
         h, cap, fn = FIGS[name]
-        lines = self.breaks(smart(cap), FIG_W - 0.3, 9.5)
-        total = 0.16 + h + 0.1 + len(lines[3]) * 0.17 + 0.16
+        self.set_font("serif", "I", 9.5)
+        lines = self.balanced(smart(cap), FIG_W - 0.2)          # no lonely word on the last line
+        total = 0.16 + h + 0.1 + len(lines) * 0.17 + 0.16
         if self.room() < total:
             return False
         self.cy += 0.16
         fn(Pen(self, self.left + (TW - FIG_W) / 2, self.cy))
         self.set_line_width(0.01); self.set_draw_color(0); self.set_dash_pattern()
         self.cy += h + 0.1
-        self.set_font("serif", "I", 9.5)
-        cur, out = "", []
-        for w in smart(cap).split():
-            t = (cur + " " + w).strip()
-            if self.get_string_width(t) > FIG_W - 0.2 and cur:
-                out.append(cur); cur = w
-            else:
-                cur = t
-        for ln in out + [cur]:
+        for ln in lines:
             self.cy += 0.17
             self.set_font("serif", "I", 9.5)
             self.put(self.left + (TW - self.get_string_width(ln)) / 2, self.cy - 0.04, ln, "I", 9.5, 40)
@@ -276,8 +269,8 @@ FRONT = ("Before you start",
           "doing. The last retells famous experiments and says what became of them, because several of the best known have "
           "not aged well.",
           "The small numbers in the text point to the sources at the end of each story. Where researchers disagree, or a "
-          "study was small, the story says so. Good tales about inventors tend to improve each time they are told, and where "
-          "a detail rests only on the inventor’s own account, that is marked too.",
+          "study was small, the story says so. Good tales about inventors tend to improve each time they are told. Many "
+          "of the ones here go back to the inventors themselves, so enjoy the details with a pinch of salt.",
           "The parts about health describe what happens in most people. They are not medical advice, and nothing in "
           "them should be tried as an experiment. If something worries you, ask a doctor."])
 
@@ -375,12 +368,14 @@ def interior(parts):
                     pdf.new_page(head)
                 pdf.put(pdf.left, pdf.cy + 0.155 * 0.75, f"{i}.", "", 9, 40)
                 pdf.para(r, head, 9, 0.155, justify=False, color=40, hang=0.22, foot=REF_FOOT, log=False)
-            for term in s["index"]:
+            for ti, term in enumerate(s["index"]):
                 key = index_key(term)
                 pages = {p for p in range(start, pdf.page_no() + 1)
                          if re.search(r"\b" + re.escape(fold(key)), fold(pdf.text_of[p]))}
                 if not pages:
                     missing.append((s["id"], term)); pages = {start}
+                if ti == 0:                                          # the subject of the story: from its first page
+                    pages.add(start)
                 index.setdefault(term.split("=")[0].strip(), set()).update(pages)
 
     assert not missing, f"index terms not found in their story: {missing}"

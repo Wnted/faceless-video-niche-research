@@ -1,5 +1,5 @@
 # Famous Experiments, Told Straight
-> A few hundred people in small rooms have shaped much of what we believe about human nature. Here is what they were actually asked to do, what they did, and, where it matters, what later researchers found when they checked.
+> Much of what we believe about human nature comes from a handful of famous experiments. Here is what people were actually asked to do, what they did, and, where it matters, what later researchers found when they checked.
 
 @@ milgram | Would You Shock a Stranger?
 @index Milgram, Stanley; obedience =obeyed

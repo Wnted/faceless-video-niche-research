@@ -36,7 +36,7 @@ When it matters, write things down soon after they happen. A diary does not revi
 - Loftus, E. F. and Palmer, J. C. Reconstruction of automobile destruction. Journal of Verbal Learning and Verbal Behavior 13 (1974): 585-589. | m
 - Murphy, G., et al. Lost in the mall again: a preregistered replication and extension of Loftus & Pickrell (1995). Memory 31 (2023). (The journal printed the paper twice by mistake and withdrew one copy.) | o
 - Wade, K. A., et al. A picture is worth a thousand lies: using false photographs to create false childhood memories. Psychonomic Bulletin & Review 9 (2002): 597-603. | o
-- Innocence Project. Case file of Ronald Cotton, and figures on DNA exonerations and eyewitness misidentification. | m
+- Innocence Project (innocenceproject.org). Case page: Ronald Cotton; and DNA Exonerations in the United States, 1989-2020. | m
 - Nader, K., Schafe, G. E. and LeDoux, J. E. Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval. Nature 406 (2000): 722-726. | o
 - Neisser, U. and Harsch, N. Phantom flashbulbs: false recollections of hearing the news about Challenger. In Affect and Accuracy in Recall, Cambridge University Press, 1992. | m
 - Schacter, D. L. and Addis, D. R. The cognitive neuroscience of constructive memory: remembering the past and imagining the future. Philosophical Transactions of the Royal Society B 362 (2007): 773-786. | o
@@ -295,7 +295,7 @@ As the loss grows, the volume of blood falls. The heart beats faster to make up 
 The familiar rule says three days without water. It is only a rule of thumb. Someone lying in the shade in cool weather may last a good deal longer, and someone walking in a desert may not last one day.
 
 ## The first sip
-When you are very thirsty and finally drink, relief comes within a minute, long before the water can have reached your blood. You can check this for yourself. In 2016 researchers recorded from thirst cells in the brains of mice and saw them quiet down as soon as the animals began to drink.[5] The brain appears to predict what the water is about to do and to stop asking in good time. Otherwise you would go on drinking for another ten minutes and take in far too much.
+When you are very thirsty and finally drink, relief comes within a minute, long before the water can have reached your blood. In 2016 researchers recorded from thirst cells in the brains of mice and saw them quiet down as soon as the animals began to drink.[5] The brain appears to predict what the water is about to do and to stop asking in good time. Otherwise you would go on drinking for another ten minutes and take in far too much.
 
 As for how much to drink, no number suits everybody. Eight glasses a day is a slogan, with no particular study behind it. For most healthy people thirst, along with something to drink at meals, does the job.[6] Hot weather, hard exercise, illness and old age are the times to drink before you are asked.
 @refs

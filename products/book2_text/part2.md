@@ -21,20 +21,20 @@ So you would fall through the crust, thinner in proportion than an apple's skin,
 ## What gravity does on the way
 It would be natural to expect gravity to weaken steadily as you fall, since more and more of the planet is above you, pulling back. For the first part of the real trip it does not. The core is so much denser than the rock around it that getting closer to it makes up for the loss. Gravity is slightly stronger at the top of the core, 10.7 meters per second squared, than it is at the surface, where it is 9.8.[3] Only after that does it fall away, reaching zero at the exact center, where the planet pulls on you equally from every side.
 
-You would be weightless there for an instant and also moving at more than five miles a second, so you would not stop to enjoy it. You would shoot past and begin to climb, slowed at exactly the rate you had been sped up, and arrive at the far side with just enough speed to reach the rim and grab it. Miss, and you would fall all the way back.
+With no air to hold you up you would feel weightless for the whole trip, like an astronaut in orbit. At the center you would be moving at more than five miles a second, so you would not stop to look around. You would shoot past and begin to climb, slowed at exactly the rate you had been sped up, and arrive at the far side with just enough speed to reach the rim and grab it. Miss, and you would fall all the way back.
 
 ## Forty-two minutes, or thirty-eight
 In 1966 a mathematician, Paul Cooper, published the calculation for an Earth of even density: about 42 minutes, one way.[4] In 2015 Alexander Klotz repeated it with the real, uneven Earth and got 38 minutes and 11 seconds.[3]
 
-Forty-two minutes is also how long a satellite skimming the ground would need to travel halfway around the planet. That is no accident. Seen from the side, an orbit is an up-and-down motion, and in an even planet it keeps exactly the same time as the falling traveler.
+Forty-two minutes is also how long a satellite skimming the ground would need to travel halfway around the planet. There is a reason they match. Seen from the side, an orbit is an up-and-down motion, and in an even planet it keeps exactly the same time as the falling traveler.
 
-There is a stranger result still. On a planet of even density the tunnel does not need to go through the center. Dig a straight one from London to Paris, or from New York to Tokyo, and let a train roll down it without an engine. The trip takes 42 minutes in every case. A longer tunnel is steeper, so the train goes faster by just enough to make up the difference.
+On a planet of even density the tunnel does not even need to go through the center. Dig a straight one from London to Paris, or from New York to Tokyo, and let a train roll down it without an engine. The trip takes 42 minutes in every case. A longer tunnel is steeper, so the train goes faster by just enough to make up the difference.
 
 ## Why nobody will ever do it
 With air in the tunnel, you would never fall faster than a skydiver, and you would end up drifting to a stop at the center. The Earth's spin would push you against the wall unless you dug from pole to pole. The rock would flow shut and the heat would finish the job. And unless you live in one of a few favored places, such as Spain, which has New Zealand on its far side, you would come out at the bottom of an ocean.
 @refs
-- Scientific American. How deep is the deepest hole in the world? On the Kola Superdeep Borehole. | m
-- American Physical Society, APS News. Inge Lehmann and the discovery of the Earth's inner core. | m
+- Scientific American. How Deep Is the Deepest Hole in the World? | m
+- American Physical Society, APS News, September 2023. This Month in Physics History: Inge Lehmann and the Earth's inner core. | m
 - Klotz, A. R. The gravity tunnel in a non-uniform Earth. American Journal of Physics 83 (2015): 231. | m
 - Cooper, P. W. Through the Earth in Forty Minutes. American Journal of Physics 34 (1966): 68. | m
 
@@ -70,7 +70,7 @@ The air on Mars is thin and full of fine dust, which gives the daytime sky a yel
 In 1858 William Gladstone, who later became prime minister of Britain, published a long study of Homer. Among other things he had noticed that the poet calls the sea "wine-dark" and never seems to call the sky blue.[4] Other scholars found that a word for blue arrives late in many languages. Ancient eyes were the same as ours. A likelier explanation is that people name the colors they need to tell apart, and until there is blue dye to sell, a word for blue has little work to do.
 @refs
 - Gibbs, P. Why is the sky blue? Usenet Physics FAQ, University of California, Riverside. | m
-- Library of Congress, Headlines and Heroes blog. Krakatoa. | m
+- Library of Congress, Headlines and Heroes blog, by Heather Thomas, March 2022. Krakatoa: Fire in the Skies. | m
 - NASA Jet Propulsion Laboratory. Sunset in Mars' Gale Crater, image from the Curiosity rover, 2015. | m
 - Gladstone, W. E. Studies on Homer and the Homeric Age. Oxford, 1858. | m
 
@@ -79,7 +79,7 @@ In 1858 William Gladstone, who later became prime minister of Britain, published
 If the Moon disappeared while you slept, you might not notice until the next evening. There would be no earthquake and no great wave. The night would simply be very dark, and then the coast would begin to look wrong.
 
 ## Life without a night light
-A full Moon is around 400,000 times dimmer than the Sun, and it is still enough to walk by. Astronomers would enjoy losing it. Many animals would not. On the Great Barrier Reef, corals across huge areas release their eggs and sperm within a few nights of each other, a few days after a full Moon in late spring.[1] The timing is what allows the eggs and sperm to meet. In Africa, some dung beetles steer in a straight line at night by reading a pattern in moonlight that people cannot see.[2]
+A full Moon is around 400,000 times dimmer than the Sun, and it is still enough to walk by. Astronomers would enjoy losing it. Many animals would not. On the Great Barrier Reef, corals across huge areas release their eggs and sperm within a few nights of each other, a few days after a full Moon in late spring or early summer.[1] The timing is what allows the eggs and sperm to meet. In Africa, some dung beetles steer in a straight line at night by reading a pattern in moonlight that people cannot see.[2]
 
 ## Smaller tides
 The Moon pulls harder on the near side of the Earth than on the far side. The difference stretches the oceans into two bulges, one facing the Moon and one on the opposite side, and as the Earth turns, each coast passes through them. The Sun raises tides as well. It is vastly heavier but so far away that its effect is only about half as strong.[3]
@@ -103,10 +103,10 @@ The Sun is about 400 times wider than the Moon and about 400 times farther away.
 
 The fit is temporary. As the Moon drifts away it will look smaller, and in the very distant future it will no longer cover the Sun. We happen to live while it does.
 @refs
-- Australian Institute of Marine Science. News and stories on annual coral spawning, Great Barrier Reef. | m
+- Australian Institute of Marine Science (aims.gov.au). Corals. | m
 - Dacke, M., et al. Insect orientation to polarized moonlight. Nature 424 (2003): 33. | o
 - NOAA National Ocean Service. Tides and Water Levels: What Causes Tides? | m
 - Laskar, J., Joutel, F. and Robutel, P. Stabilization of the Earth's obliquity by the Moon. Nature 361 (1993): 615-617. | m
 - Lissauer, J. J., Barnes, J. W. and Chambers, J. E. Obliquity variations of a moonless Earth. Icarus 217 (2012): 77-87. | m
 - Williams, G. E. Geological constraints on the Precambrian history of Earth's rotation and the Moon's orbit. Reviews of Geophysics 38 (2000): 37-59. | m
-- NASA Science. Earth's Moon and lunar laser ranging. | m
+- NASA Goddard Space Flight Center, Eclipse Web Site (eclipse.gsfc.nasa.gov/SEhelp/ApolloLaser.html). On measuring the Moon's distance by laser. | m

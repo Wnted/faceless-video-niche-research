@@ -23,7 +23,7 @@ DOC = ROOT / "docs" / "listings.md"
 
 
 MAIN, LOW = "main title", "ready, low expectation"
-AI = ("Yes, AI-generated. Text: entire work, with extensive editing. Images: cover{inside} drawn by code an AI wrote, "
+AI = ("Yes, AI-generated. Text: entire work, with minimal or no editing (choose \"extensive editing\" only if you edited the text yourself). Images: cover{inside} drawn by code an AI wrote, "
       "so also answer AI-generated. Translations: none. (Wording of the form may differ, see docs/launch-day-18.md)")
 
 

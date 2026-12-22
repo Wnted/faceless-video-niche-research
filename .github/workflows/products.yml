@@ -3,7 +3,7 @@ name: products
 on:
   push:
     branches: [main]
-    paths: ["products/**", "scripts/facts/**", "src/quiz_bank.py"]
+    paths: ["products/**", "scripts/facts/**", "src/quiz_bank.py", "data/worksheet_packs.json"]
   schedule: [{cron: "5 4 1 * *"}]
   workflow_dispatch:
 jobs:

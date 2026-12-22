@@ -63,6 +63,19 @@ def test_quiz_book_has_no_invented_percentage():
     assert all(len(qs) == quiz_book.PER for _, qs in quiz_book.tests())
 
 
+def test_quiz_book_asks_nothing_twice():
+    import quiz_book
+    qs = [q for _, t in quiz_book.tests() for q, _, _ in t]
+    assert len(qs) == 414 and preflight.repeats(qs) == []
+    assert not [q for q in qs if q.lower().startswith("opposite of")]
+    assert preflight.repeats(["Capital of France?", "capital of france", "Capital of Peru?"]) == ["capital of france"]
+
+
+def test_ai_answer_claims_no_human_editing():
+    assert "minimal or no editing" in listings.AI
+    assert "entire work, **minimal or no editing**" in (ROOT / "docs" / "launch-day-18.md").read_text(encoding="utf-8")
+
+
 def test_quiz_packs_have_no_opposites():
     import quiz_pack
     kids = quiz_pack.kids_rounds()
