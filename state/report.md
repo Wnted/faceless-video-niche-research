@@ -1,6 +1,6 @@
 # Channel report 2026-12-22
 
-Generated 2026-12-22 09:20 UTC
+Generated 2026-12-22 13:09 UTC
 
 Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.
 
@@ -10,8 +10,8 @@ Views from the YouTube Data API for every video in state/videos*.json. Written d
 
 | Channel | Videos | Total views | Views 7 d |
 |---|---:|---:|---:|
-| quiz | 17 | 15,457 | 11,890 |
-| facts | 13 | 7,728 | 5,899 |
+| quiz | 17 | 15,574 | 12,007 |
+| facts | 13 | 8,195 | 6,366 |
 | quiz_long | 2 | 18 | 6 |
 | facts_long | 3 | 2 | 1 |
 
@@ -36,9 +36,9 @@ Views from the YouTube Data API for every video in state/videos*.json. Written d
 
 A dud is a distribution failure (not shown to anyone), not a format verdict: check upload time, title, first frame, audio.
 
-**quiz**: 0 duds · dud rate this week 0/15 (0%) vs last week 0/0
+**quiz**: 0 duds · dud rate this week 0/16 (0%) vs last week 0/0
 
-**facts**: 2 duds · dud rate this week 2/10 (20%) vs last week 0/0
+**facts**: 2 duds · dud rate this week 2/11 (18%) vs last week 0/0
 
 | Id | Views | Age | Title | title_pattern | hook_layout | voice | format | length |
 |---|---:|---:|---|---|---|---|---|---|
@@ -55,15 +55,17 @@ A dud is a distribution failure (not shown to anyone), not a format verdict: che
 
 Hit = a Short with at least 3x its channel's median views (last 20 ripe). After a hit, the next 5 Shorts follow its format.
 
-- **quiz**: baseline 979 views, 13 ripe, 0 hits, 2 flops
-  - flop 0.4x (353): 
+- **quiz**: baseline 1,041 views, 15 ripe, 0 hits, 4 flops
+  - flop 0.3x (353): 
+  - flop 0.5x (518): 
   - flop 0.4x (436): 
-- **facts**: baseline 396 views, 9 ripe, 1 hits, 2 flops
-  - HIT 5.0x (1,982): 
-  - flop 0.0x (5): 
+- **facts**: baseline 516 views, 10 ripe, 1 hits, 4 flops
+  - HIT 3.9x (1,989): 
   - flop 0.0x (5): Foods you've been eating wrong your whole life #foodfacts #shorts
-- **quiz_long**: baseline 0 views, 0 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
-- **facts_long**: baseline 0 views, 0 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
+  - flop 0.5x (237): Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shorts
+  - flop 0.5x (243): Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts
+- **quiz_long**: baseline 0 views, 1 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
+- **facts_long**: baseline 0 views, 2 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
 
 ## quiz
 
@@ -80,9 +82,9 @@ Hit = a Short with at least 3x its channel's median views (last 20 ripe). After 
   - lq_len: std 1.0 h (1 videos)
 
 - Videos: 17
-- Total views: 15,457 · likes 148 · comments 9
-- Avg views per video: 909
-- Views last 7 days: 11,890 (since snapshot 2026-12-18)
+- Total views: 15,574 · likes 148 · comments 9
+- Avg views per video: 916
+- Views last 7 days: 12,007 (since snapshot 2026-12-18)
 - Variety (last 10 with fingerprint): 9 title patterns, 10 hook layouts, 5 looks, 5 voices
 - Watch time: 38.5 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 9 (0.8 per 1k views)
@@ -93,9 +95,9 @@ Hit = a Short with at least 3x its channel's median views (last 20 ripe). After 
 |---:|---:|---:|---:|---|---|
 | 1,390 | 12 | 79% | 26 | [Emoji Quiz: Guess it from the emojis 🎯](https://youtube.com/shorts/5pOYhs0fPl8) | hook=Guess it from the emojis, theme=2, format=emoji |
 | 1,143 | 7 | - | - | [Emoji Quiz: The last one is the hardest 🤔](https://youtube.com/shorts/4OeKxOHX0Kw) | hook=The last one is the hardest, count=6, music=bed, hook_style=question_first, format=emoji, slot=00-05 |
+| 1,142 | 13 | 58% | 36 | [Only True Bible Readers Pass This 📝](https://youtube.com/shorts/3SVl8zCNFC4) | category=Bible, music=bed, hook_style=question_first, hook=Only True Bible Readers Pass This, format=worksheet, slot=00-05 |
 | 1,140 | 6 | 57% | 40 | [Only 1% find all 6. 🚩 Find the odd flag (Ep 1) #flags #geography #shor](https://youtube.com/shorts/i0cu8xBcM98) | hook=Only 1% find all 6., theme=3, format=flags |
 | 1,136 | 8 | 54% | 38 | [Your eyes will hate round 6. Find the odd flag 🚩](https://youtube.com/shorts/1-Y3vxkx9_0) | hook=Your eyes will hate round 6., theme=4, format=flags |
-| 1,134 | 13 | 58% | 36 | [Only True Bible Readers Pass This 📝](https://youtube.com/shorts/3SVl8zCNFC4) | category=Bible, music=bed, hook_style=question_first, hook=Only True Bible Readers Pass This, format=worksheet, slot=00-05 |
 
 **Worst 5**
 
@@ -111,44 +113,44 @@ Hit = a Short with at least 3x its channel's median views (last 20 ripe). After 
 
 | Dimension | Option | Videos | Avg views | Avg watch min | Subs per 1k views | Avg % viewed | Avg s |
 |---|---|---:|---:|---:|---:|---:|---:|
-| category | Bible | 1 | 1,134 | 279 | 1.8 | 58% | 36 |
-| category | General Knowledge | 1 | 844 | 129 | 0.0 | 52% | 22 |
+| category | Bible | 1 | 1,142 | 279 | 1.8 | 58% | 36 |
+| category | General Knowledge | 1 | 849 | 129 | 0.0 | 52% | 22 |
 | category | Geography | 3 | 481 | 99 | 0.7 | 62% | 28 |
 | category | Music | 1 | 353 | 21 | 0.0 | 27% | 20 |
-| count | 5 | 3 | 599 | 98 | 0.0 | 60% | 21 |
-| ending | loop | 1 | 844 | 129 | 0.0 | 52% | 22 |
+| count | 5 | 3 | 601 | 98 | 0.0 | 60% | 21 |
+| ending | loop | 1 | 849 | 129 | 0.0 | 52% | 22 |
 | format | emoji | 3 | 1,168 | 253 | 0.6 | 78% | 24 |
-| format | worksheet | 1 | 1,134 | 279 | 1.8 | 58% | 36 |
+| format | worksheet | 1 | 1,142 | 279 | 1.8 | 58% | 36 |
 | format | flags | 3 | 1,021 | 176 | 0.7 | 55% | 38 |
 | format | listfill | 1 | 982 | 293 | 2.0 | 48% | 29 |
-| format | trivia | 5 | 528 | 89 | 0.4 | 53% | 25 |
+| format | trivia | 5 | 529 | 89 | 0.4 | 53% | 25 |
 | hook | Guess it from the emojis | 1 | 1,390 | 321 | 0.7 | 79% | 26 |
+| hook | Only True Bible Readers Pass This | 1 | 1,142 | 279 | 1.8 | 58% | 36 |
 | hook | Only 1% find all 6. | 1 | 1,140 | 191 | 0.0 | 57% | 40 |
 | hook | Your eyes will hate round 6. | 1 | 1,136 | 216 | 0.9 | 54% | 38 |
-| hook | Only True Bible Readers Pass This | 1 | 1,134 | 279 | 1.8 | 58% | 36 |
 | hook | Can you read these emojis? | 1 | 1,074 | 225 | 0.0 | 77% | 23 |
 | hook | Can you get all {n} from emojis? | 1 | 1,041 | 214 | 1.0 | 78% | 24 |
 | hook | Number {k} is the real test | 1 | 982 | 293 | 2.0 | 48% | 29 |
-| hook | Only geniuses get all {n} | 1 | 844 | 129 | 0.0 | 52% | 22 |
+| hook | Only geniuses get all {n} | 1 | 849 | 129 | 0.0 | 52% | 22 |
 | hook | Find the fake flag! | 1 | 787 | 121 | 1.3 | 54% | 35 |
 | hook | Are you smarter than average? | 1 | 490 | 132 | 2.0 | 58% | 41 |
 | hook | Prove you're a genius | 2 | 477 | 82 | 0.0 | 64% | 21 |
 | hook | Can you beat this quiz? | 1 | 353 | 21 | 0.0 | 27% | 20 |
-| hook_style | question_first | 1 | 1,134 | 279 | 1.8 | 58% | 36 |
-| music | bed | 1 | 1,134 | 279 | 1.8 | 58% | 36 |
-| slot | 00-05 | 1 | 1,134 | 279 | 1.8 | 58% | 36 |
+| hook_style | question_first | 1 | 1,142 | 279 | 1.8 | 58% | 36 |
+| music | bed | 1 | 1,142 | 279 | 1.8 | 58% | 36 |
+| slot | 00-05 | 1 | 1,142 | 279 | 1.8 | 58% | 36 |
 | slot | 18-23 | 1 | 1,041 | 214 | 1.0 | 78% | 24 |
-| theme | 2 | 2 | 1,117 | 225 | 0.4 | 66% | 24 |
+| theme | 2 | 2 | 1,120 | 225 | 0.4 | 66% | 24 |
 | theme | 5 | 1 | 1,074 | 225 | 0.0 | 77% | 23 |
 | theme | 1 | 1 | 982 | 293 | 2.0 | 48% | 29 |
 | theme | 0 | 3 | 755 | 134 | 0.9 | 63% | 26 |
 | theme | 4 | 2 | 744 | 118 | 0.7 | 40% | 29 |
 | theme | 3 | 3 | 716 | 140 | 0.5 | 62% | 34 |
-| title_bar | hook_card | 1 | 844 | 129 | 0.0 | 52% | 22 |
+| title_bar | hook_card | 1 | 849 | 129 | 0.0 | 52% | 22 |
 | voice | bm_george | 2 | 1,216 | 268 | 0.8 | 79% | 25 |
 | voice | af_nicole | 1 | 1,136 | 216 | 0.9 | 54% | 38 |
-| voice | af_bella | 2 | 1,058 | 286 | 1.9 | 53% | 32 |
-| voice | af_heart | 4 | 785 | 136 | 0.3 | 60% | 25 |
+| voice | af_bella | 2 | 1,062 | 286 | 1.9 | 53% | 32 |
+| voice | af_heart | 4 | 786 | 136 | 0.3 | 60% | 25 |
 | voice | am_michael | 3 | 661 | 115 | 0.5 | 47% | 34 |
 | voice | am_eric | 1 | 518 | 97 | 0.0 | 71% | 22 |
 
@@ -167,9 +169,9 @@ Hit = a Short with at least 3x its channel's median views (last 20 ripe). After 
   - lf_len: std 0.0 h (2 videos)
 
 - Videos: 13
-- Total views: 7,728 · likes 98 · comments 1
-- Avg views per video: 594
-- Views last 7 days: 5,899 (since snapshot 2026-12-18)
+- Total views: 8,195 · likes 101 · comments 1
+- Avg views per video: 630
+- Views last 7 days: 6,366 (since snapshot 2026-12-18)
 - Variety (last 11 with fingerprint): 11 title patterns, 7 hook layouts, 6 looks, 3 voices
 - Watch time: 9.0 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 4 (0.8 per 1k views)
@@ -178,11 +180,11 @@ Hit = a Short with at least 3x its channel's median views (last 20 ripe). After 
 
 | Views | Likes | Avg % viewed | Avg s | Title | Arms |
 |---:|---:|---:|---:|---|---|
-| 1,988 | 29 | 80% | 18 | [Space facts that sound fake #spacefacts #shorts](https://youtube.com/shorts/lSIYnTpoFvk) | style=0, topic=space |
-| 1,108 | 4 | 51% | 14 | [How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnolog](https://youtube.com/shorts/a2tj1Spg3x8) | style=2, topic=everyday objects and technology, title_bar=hook_card, labels=off, cap_size=big |
+| 1,989 | 29 | 80% | 18 | [Space facts that sound fake #spacefacts #shorts](https://youtube.com/shorts/lSIYnTpoFvk) | style=0, topic=space |
+| 1,109 | 4 | 51% | 14 | [How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnolog](https://youtube.com/shorts/a2tj1Spg3x8) | style=2, topic=everyday objects and technology, title_bar=hook_card, labels=off, cap_size=big |
 | 997 | 22 | - | - | [You're Moving Faster Than a Bullet Right Now #spacefacts #shorts](https://youtube.com/shorts/ZUzYZ5g9kM0) | style=0, topic=space, Earth and extreme nature, title_bar=hook_card, cap_size=small, slot=18-23 |
+| 814 | 5 | - | - | [On This Planet It Rains Glass Sideways #spacefacts #shorts](https://youtube.com/shorts/WpOcK3sbS44) | style=1, topic=space, Earth and extreme nature, title_bar=persistent, cap_size=big, visual_3d=on, slot=06-11 |
 | 786 | 7 | - | - | [Why This Christmas Eve Moon Looks Bigger #spacefacts #shorts](https://youtube.com/shorts/OXtD_lvlfoE) | style=1, topic=space, Earth and extreme nature, title_bar=persistent, labels=off, cap_size=small, visual_3d=off, slot=18-23 |
-| 584 | 4 | 47% | 13 | [Foods that aren't what you think #foodfacts #shorts](https://youtube.com/shorts/uH-rK_eFiC4) | style=2, topic=food, title_bar=none, labels=on, cap_size=small |
 
 **Worst 5**
 
@@ -192,7 +194,7 @@ Hit = a Short with at least 3x its channel's median views (last 20 ripe). After 
 | 5 | 0 | 29% | 18 | [Octopuses are basically aliens (Ep 1) #animalsfacts #facts #shorts](https://youtube.com/shorts/j9si4cJnF1s) | style=0, topic=animals |
 | 237 | 0 | 64% | 15 | [Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shor](https://youtube.com/shorts/turWI9JCyeM) | style=2, topic=everyday objects and technology, title_bar=none, labels=off, cap_size=big |
 | 243 | 9 | 47% | 12 | [Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts](https://youtube.com/shorts/B0ApEDx5-Ts) | style=0, topic=everyday objects and technology, title_bar=none, labels=on, cap_size=big, slot=18-23 |
-| 354 | 2 | - | - | [On This Planet It Rains Glass Sideways #spacefacts #shorts](https://youtube.com/shorts/WpOcK3sbS44) | style=1, topic=space, Earth and extreme nature, title_bar=persistent, cap_size=big, visual_3d=on, slot=06-11 |
+| 393 | 4 | - | - | [The Sunlight on Your Face Is 8 Minutes Old #spacefacts #shorts](https://youtube.com/shorts/69IToXxRiC0) | style=1, topic=space, Earth and extreme nature, title_bar=persistent, cap_size=small, visual_3d=off, slot=00-05 |
 
 **Per arm (avg views, videos older than 48 h: 9)**
 
@@ -200,7 +202,7 @@ Hit = a Short with at least 3x its channel's median views (last 20 ripe). After 
 |---|---|---:|---:|---:|---:|---:|---:|
 | cap_size | small | 2 | 579 | 22 | 0.9 | 55% | 14 |
 | cap_size | big | 4 | 512 | 43 | 0.0 | 51% | 14 |
-| labels | off | 2 | 672 | 72 | 0.0 | 57% | 14 |
+| labels | off | 2 | 673 | 72 | 0.0 | 57% | 14 |
 | labels | on | 4 | 465 | 18 | 0.5 | 50% | 14 |
 | pattern | hidden_story | 2 | 784 | 71 | 0.0 | 47% | 14 |
 | pattern | why_question | 3 | 351 | 14 | 0.9 | 58% | 14 |
@@ -212,12 +214,12 @@ Hit = a Short with at least 3x its channel's median views (last 20 ripe). After 
 | style | 2 | 4 | 484 | 45 | 0.0 | 45% | 12 |
 | title_bar | hook_card | 2 | 784 | 71 | 0.0 | 47% | 14 |
 | title_bar | none | 4 | 410 | 19 | 0.6 | 56% | 14 |
-| topic | space | 1 | 1,988 | 323 | 1.5 | 80% | 18 |
+| topic | space | 1 | 1,989 | 323 | 1.5 | 80% | 18 |
 | topic | everyday objects and technology | 5 | 524 | 37 | 0.4 | 54% | 14 |
 | topic | food | 2 | 294 | 17 | 0.0 | 32% | 9 |
 | topic | animals | 1 | 5 | 0 | 0.0 | 29% | 18 |
 | voice | bf_emma | 2 | 1,286 | 178 | 1.2 | 64% | 16 |
-| voice | am_adam | 5 | 433 | 33 | 0.5 | 51% | 15 |
+| voice | am_adam | 5 | 434 | 33 | 0.5 | 51% | 15 |
 | voice | am_michael | 2 | 232 | 8 | 0.0 | 30% | 10 |
 
 ## quiz_long
@@ -353,7 +355,7 @@ hqdefault is the live thumbnail, 1/2/3 are YouTube's auto frames. Local copies i
 
 ## Health
 
-100 runs in the last 24 h, **0 failed**, 0 scheduled runs cancelled (a skipped upload).
+66 runs in the last 24 h, **0 failed**, 0 scheduled runs cancelled (a skipped upload).
 
 | Channel | Scripts queued | Uploads/day | Days left |
 |---|---:|---:|---:|
