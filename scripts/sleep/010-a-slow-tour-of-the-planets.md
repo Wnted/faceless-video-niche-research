@@ -147,7 +147,7 @@ In June of nineteen eighty-five, two balloons floated here. They were dropped of
 
 It was a sensible height to choose. At that level the temperature and the pressure are close to what we have at home. If you could bring your own air with you, and stay dry, you could stand on a balcony there in ordinary clothes and look down into the haze. Staying dry would matter, though. The droplets in these clouds are sulfuric acid.
 
-Below the cloud the air grows heavier, and grows hot. We keep sinking. The light turns from white to yellow and from yellow to a dim orange, like the light in a room with the curtains drawn on a summer afternoon. Nothing down here is in a hurry any more. The wind drops away to something slower than a walk.
+Below the cloud the air grows heavier, and grows hot. We keep sinking. The white light turns yellow, and after that a dim orange, like the light in a room with the curtains drawn on a summer afternoon. Nothing down here is in a hurry any more. The wind drops away to something slower than a walk.
 
 And then there is the ground, dim and flat and stony. The temperature is about eight hundred and seventy degrees Fahrenheit, which is hot enough to melt lead. The air is almost all carbon dioxide, and it lets the sunlight in and keeps the heat from getting out. This makes Venus the hottest planet of all, hotter than Mercury, even though it is nearly twice as far from the lamp. The air presses down about ninety times as hard as the air does at home. To feel the same weight on the Earth, you would have to go more than half a mile down into the sea.
 
@@ -230,7 +230,7 @@ The Moon always keeps this same side toward us. It turns once on its axis in exa
 
 Scientists think the Moon was made in a collision. Several billion years ago, when the solar system was young, another world about the size of Mars ran into the young Earth. The wreckage went into orbit and drew itself together. If that is right, then the Moon is partly made of us.
 
-It used to be closer, and the days used to be shorter. Around one point four billion years ago, a day on the Earth lasted a little over eighteen hours. The Moon has been drifting outward ever since, and as it goes, it slows the turning of the Earth. It is still leaving, by about an inch and a half each year.
+It used to be closer, and the days used to be shorter. Around one point four billion years ago, a day on the Earth lasted a little over eighteen hours. The Moon has been drifting outward ever since, and as it goes, it slows the turning of the Earth. It is still leaving, an inch and a half farther off every year.
 
 We know that figure very well because of something small that was left behind. The crews of three Apollo landings set down panels of glass prisms, a hundred or more on each, all facing home. People on the Earth can fire a pulse of laser light at them and time how long it takes to come back. They were still doing it half a century afterward. The panels need no power and have no moving parts. They simply sit in the dust and send back whatever light they are given.
 
