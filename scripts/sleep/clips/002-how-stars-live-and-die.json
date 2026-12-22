@@ -1,0 +1,2582 @@
+{
+ "about": "Clips approved by eye for this episode. pins: search term -> clip ids; avoid: never use.",
+ "pins": {
+  "opening nebula": [
+   "nasa:PIA03294",
+   "nasa:carina_nebula",
+   "nasa:GSFC_20171208_Archive_e000226",
+   "nasa:GSFC_20171208_Archive_e000383"
+  ],
+  "starry sky over field": [
+   "pb:283431",
+   "pb:169951",
+   "pb:281618",
+   "pb:174750",
+   "pb:375594",
+   "pb:201015"
+  ],
+  "person looking at stars": [
+   "pb:31569",
+   "pb:14955",
+   "pb:169951"
+  ],
+  "night sky stars": [
+   "pb:18492",
+   "pb:183279",
+   "pb:6961",
+   "pb:14955",
+   "pb:119213",
+   "pb:2381",
+   "pb:6962",
+   "pb:281618",
+   "pb:174750",
+   "pb:232408",
+   "pb:372885",
+   "pb:201015",
+   "nasa:jsc2012e051505_alt"
+  ],
+  "star field space": [
+   "nasa:GSFC_20171208_Archive_e000282",
+   "nasa:GSFC_20171208_Archive_e000679",
+   "nasa:GSFC_20171208_Archive_e000256",
+   "nasa:GSFC_20171208_Archive_e001789",
+   "nasa:PIA13444",
+   "nasa:PIA03239",
+   "pb:213804",
+   "nasa:GSFC_20171208_Archive_e001017",
+   "nasa:GSFC_20171208_Archive_e000846",
+   "nasa:PIA20468",
+   "nasa:GSFC_20171208_Archive_e000123",
+   "nasa:hubble-uncovering-the-secrets-of-the-quintuplet-cluster_19779352405_o",
+   "pb:2381",
+   "pb:18741"
+  ],
+  "milky way timelapse": [
+   "pb:232408",
+   "pb:119213",
+   "pb:201015",
+   "pb:31569",
+   "pb:285663",
+   "pb:242810"
+  ],
+  "milky way over mountains": [
+   "pb:169951",
+   "pb:232408",
+   "pb:283431",
+   "pb:14955"
+  ],
+  "star trails": [
+   "pb:141072",
+   "nasa:jsc2012e051505_alt",
+   "nasa:jsc2012e039800_alt"
+  ],
+  "polaris star trails": [
+   "pb:141072",
+   "nasa:jsc2012e051505_alt"
+  ],
+  "dust particles dark": [
+   "pb:189766",
+   "pb:137666",
+   "pb:121183"
+  ],
+  "molecular cloud nebula": [
+   "nasa:PIA13448",
+   "nasa:GSFC_20171208_Archive_e001963",
+   "nasa:PIA05062",
+   "nasa:PIA26354",
+   "nasa:PIA10182"
+  ],
+  "dark nebula": [
+   "nasa:GSFC_20171208_Archive_e000671",
+   "nasa:PIA23127",
+   "nasa:GSFC_20171208_Archive_e001963",
+   "nasa:GSFC_20171208_Archive_e002075",
+   "nasa:GSFC_20171208_Archive_e002152"
+  ],
+  "orion nebula": [
+   "nasa:PIA25434",
+   "nasa:PIA13448",
+   "nasa:PIA16684",
+   "nasa:PIA13959",
+   "nasa:PIA01322",
+   "nasa:GSFC_20171208_Archive_e002105",
+   "pb:120381",
+   "pb:308739"
+  ],
+  "nebula": [
+   "nasa:PIA05062",
+   "nasa:PIA14415",
+   "nasa:GSFC_20171208_Archive_e002020",
+   "nasa:GSFC_20171208_Archive_e000226",
+   "nasa:PIA03515",
+   "nasa:PIA17257",
+   "nasa:PIA13028",
+   "nasa:PIA09267",
+   "nasa:PIA13126",
+   "nasa:PIA13112",
+   "nasa:GSFC_20171208_Archive_e002039",
+   "nasa:PIA22568",
+   "nasa:PIA14731",
+   "nasa:0302063"
+  ],
+  "red nebula": [
+   "nasa:PIA23127",
+   "nasa:PIA09108",
+   "nasa:PIA03515",
+   "nasa:PIA17257",
+   "nasa:PIA23646"
+  ],
+  "pillars of creation": [
+   "nasa:GSFC_20171208_Archive_e000842",
+   "nasa:PIA25433",
+   "nasa:PIA09108",
+   "nasa:PIA15260",
+   "nasa:PIA09107"
+  ],
+  "eagle nebula": [
+   "nasa:PIA25433",
+   "nasa:PIA09108",
+   "nasa:PIA15260",
+   "nasa:PIA09107"
+  ],
+  "desert rock pillars": [
+   "pb:130431",
+   "pb:130438",
+   "pb:222631"
+  ],
+  "horsehead nebula": [
+   "nasa:PIA04215",
+   "nasa:PIA16008",
+   "nasa:PIA18905",
+   "nasa:GSFC_20171208_Archive_e001518"
+  ],
+  "milky way dark lanes": [
+   "pb:185100",
+   "pb:134308",
+   "pb:51777",
+   "pb:242810",
+   "pb:133518"
+  ],
+  "bok globule": [
+   "nasa:GSFC_20171208_Archive_e000671"
+  ],
+  "protostar": [
+   "pb:208576",
+   "nasa:PIA18168",
+   "nasa:PIA14101",
+   "nasa:GSFC_20171208_Archive_e000497"
+  ],
+  "star forming region": [
+   "nasa:PIA03515",
+   "nasa:PIA09072",
+   "nasa:PIA14731",
+   "nasa:carina_nebula",
+   "nasa:GSFC_20171208_Archive_e002076",
+   "nasa:GSFC_20171208_Archive_e000118",
+   "nasa:GSFC_20171208_Archive_e002063"
+  ],
+  "james webb telescope": [
+   "nasa:GSFC_20171208_Archive_e000357",
+   "nasa:GSFC_20171208_Archive_e000356"
+  ],
+  "glowing plasma": [
+   "nasa:GSFC_20171208_Archive_e002082",
+   "nasa:PIA21598",
+   "nasa:PIA22184",
+   "nasa:PIA21552"
+  ],
+  "sun closeup": [
+   "pb:108295",
+   "pb:191326",
+   "pb:144769",
+   "nasa:PIA26681",
+   "nasa:PIA18143",
+   "nasa:GSFC_20171208_Archive_e001551",
+   "nasa:PIA21873",
+   "nasa:GSFC_20171208_Archive_e000923",
+   "pb:160401",
+   "pb:2172"
+  ],
+  "sun surface": [
+   "pb:56995",
+   "pb:54074",
+   "pb:95236",
+   "pb:108295",
+   "nasa:PIA21768",
+   "nasa:PIA22661",
+   "nasa:PIA21650",
+   "nasa:PIA11237",
+   "nasa:PIA18143",
+   "nasa:PIA21552",
+   "nasa:PIA26681",
+   "pb:191326"
+  ],
+  "solar flare": [
+   "nasa:GSFC_20171208_Archive_e000962",
+   "nasa:GSFC_20171208_Archive_e001057",
+   "pb:144769",
+   "pb:191326",
+   "nasa:PIA21598"
+  ],
+  "protoplanetary disk": [
+   "nasa:PIA12210",
+   "nasa:PIA07096",
+   "nasa:PIA22082",
+   "nasa:PIA09266"
+  ],
+  "brown dwarf": [
+   "nasa:PIA24380",
+   "nasa:PIA21752",
+   "nasa:GSFC_20171208_Archive_e000673"
+  ],
+  "star cluster": [
+   "nasa:GSFC_20171208_Archive_e000191",
+   "nasa:GSFC_20171208_Archive_e001677",
+   "nasa:PIA20468",
+   "nasa:GSFC_20171208_Archive_e000123",
+   "nasa:hubble-uncovering-the-secrets-of-the-quintuplet-cluster_19779352405_o",
+   "pb:18741",
+   "nasa:GSFC_20171208_Archive_e000282",
+   "nasa:GSFC_20171208_Archive_e001789",
+   "nasa:PIA10372"
+  ],
+  "pleiades": [
+   "pb:394349",
+   "nasa:PIA09262"
+  ],
+  "herbig haro jet": [
+   "nasa:potw1853a",
+   "nasa:GSFC_20171208_Archive_e001708",
+   "nasa:GSFC_20171208_Archive_e000497",
+   "nasa:GSFC_20171208_Archive_e002076"
+  ],
+  "asteroid field space": [
+   "nasa:PIA07096",
+   "pb:197388"
+  ],
+  "radio telescope dishes": [
+   "pb:179780",
+   "pb:179775",
+   "pb:60028"
+  ],
+  "jupiter planet": [
+   "pb:24858",
+   "pb:160398",
+   "nasa:GSFC_20171208_Archive_e000795"
+  ],
+  "exoplanet": [
+   "pb:211785",
+   "pb:370137",
+   "nasa:PIA13347",
+   "nasa:PIA21468",
+   "nasa:PIA21751"
+  ],
+  "milky way galaxy spiral": [
+   "nasa:PIA10748",
+   "pb:19641",
+   "pb:9692",
+   "pb:223165"
+  ],
+  "globular cluster": [
+   "nasa:GSFC_20171208_Archive_e001017",
+   "nasa:GSFC_20171208_Archive_e000191",
+   "nasa:hubble-sees-a-youthful-cluster_20330747093_o",
+   "nasa:hubble-checks-out-a-home-for-old-stars_23521659649_o",
+   "nasa:PIA10372",
+   "nasa:PIA13125"
+  ],
+  "sunlight meadow": [
+   "pb:62390",
+   "pb:188912",
+   "pb:111508"
+  ],
+  "sunrise from space": [
+   "pb:41559",
+   "pb:62777",
+   "pb:308799",
+   "pb:73425",
+   "nasa:s77e5073",
+   "nasa:iss072e487315"
+  ],
+  "boiling water closeup": [
+   "pb:267",
+   "pb:47980"
+  ],
+  "sunspots": [
+   "nasa:GSFC_20171208_Archive_e000923",
+   "nasa:PIA21873"
+  ],
+  "solar eclipse corona": [
+   "nasa:NHQ201708210100",
+   "nasa:AFRC2017-0233-007",
+   "nasa:AFRC2017-0233-006"
+  ],
+  "total solar eclipse": [
+   "nasa:NHQ201708210104",
+   "nasa:AFRC2017-0233-005",
+   "pb:138739"
+  ],
+  "northern lights": [
+   "pb:264488",
+   "pb:213425",
+   "pb:90877",
+   "pb:218646",
+   "pb:74183"
+  ],
+  "aurora from space": [
+   "nasa:STS047-20-015",
+   "nasa:S39-25-006",
+   "nasa:S39-23-036",
+   "nasa:S39-23-020"
+  ],
+  "red dwarf star": [
+   "nasa:PIA21473",
+   "nasa:PIA13994",
+   "pb:389195",
+   "pb:370137"
+  ],
+  "glowing embers": [
+   "pb:8625",
+   "pb:239511",
+   "pb:236711",
+   "pb:1971",
+   "pb:150540"
+  ],
+  "betelgeuse": [
+   "nasa:PIA16680"
+  ],
+  "observatory dome stars": [
+   "nasa:PIA04494",
+   "pb:29342",
+   "nasa:PIA22354",
+   "pb:179780",
+   "nasa:NHQ20261211_admin_0004"
+  ],
+  "old books library": [
+   "pb:113407",
+   "pb:113483",
+   "pb:106885"
+  ],
+  "prism light spectrum": [
+   "pb:365857",
+   "pb:364926",
+   "pb:364908"
+  ],
+  "earth orbit sun": [
+   "pb:143641",
+   "pb:73425",
+   "pb:352002",
+   "pb:3374"
+  ],
+  "earth from space": [
+   "nasa:GSFC_20171208_Archive_e001788",
+   "nasa:GSFC_20171208_Archive_e002130",
+   "nasa:GSFC_20171208_Archive_e001386",
+   "pb:8947",
+   "pb:26070",
+   "pb:204738",
+   "pb:2118"
+  ],
+  "telescope at night": [
+   "nasa:PIA22354",
+   "nasa:PIA20901",
+   "nasa:PIA04494",
+   "pb:29342"
+  ],
+  "highway night driving": [
+   "pb:1042",
+   "pb:35277"
+  ],
+  "binary star": [
+   "nasa:PIA22353",
+   "nasa:PIA17848",
+   "nasa:PIA09931",
+   "nasa:PIA09219"
+  ],
+  "red giant star": [
+   "nasa:PIA22350",
+   "nasa:PIA22352",
+   "pb:191253"
+  ],
+  "planetary nebula": [
+   "nasa:GSFC_20171208_Archive_e000699",
+   "nasa:PIA04216",
+   "nasa:PIA14442",
+   "nasa:GSFC_20171208_Archive_e000675",
+   "nasa:GSFC_20171208_Archive_e001540",
+   "nasa:hubble-finds-a-little-gem_20185002499_o",
+   "nasa:GSFC_20171208_Archive_e000637"
+  ],
+  "ring nebula": [
+   "nasa:GSFC_20171208_Archive_e001464",
+   "nasa:PIA14443"
+  ],
+  "helix nebula": [
+   "nasa:PIA09178",
+   "nasa:PIA09962",
+   "nasa:PIA03294",
+   "nasa:PIA03678",
+   "nasa:PIA15817",
+   "nasa:PIA18164"
+  ],
+  "cat's eye nebula": [
+   "pb:20834"
+  ],
+  "white dwarf star": [
+   "nasa:PIA22353",
+   "nasa:PIA22084",
+   "nasa:PIA03652",
+   "nasa:white_dwarf_disk_final"
+  ],
+  "ocean horizon calm": [
+   "pb:33194",
+   "pb:22183",
+   "pb:74888"
+  ],
+  "crystal closeup": [
+   "pb:150875"
+  ],
+  "massive star": [
+   "nasa:PIA20294",
+   "nasa:GSFC_20171208_Archive_e001783",
+   "nasa:GSFC_20171208_Archive_e000383",
+   "nasa:GSFC_20171208_Archive_e000409",
+   "nasa:PIA17257",
+   "nasa:PIA11726"
+  ],
+  "supernova": [
+   "nasa:PIA06907",
+   "nasa:PIA06908",
+   "nasa:PIA06910",
+   "nasa:GSFC_20171208_Archive_e001896"
+  ],
+  "supernova remnant": [
+   "pb:115477",
+   "pb:114337",
+   "nasa:GSFC_20171208_Archive_e002134",
+   "nasa:GSFC_20171208_Archive_e001552",
+   "nasa:PIA03519",
+   "nasa:PIA06908",
+   "nasa:PIA04609",
+   "nasa:PIA09071",
+   "nasa:GSFC_20171208_Archive_e000607"
+  ],
+  "crab nebula": [
+   "nasa:PIA03606",
+   "nasa:GSFC_20171208_Archive_e000054",
+   "nasa:PIA17563",
+   "nasa:GSFC_20171208_Archive_e000273",
+   "pb:115890"
+  ],
+  "galaxy": [
+   "nasa:GSFC_20171208_Archive_e000877",
+   "nasa:GSFC_20171208_Archive_e001368",
+   "nasa:GSFC_20171208_Archive_e000687",
+   "nasa:GSFC_20171208_Archive_e001925",
+   "nasa:GSFC_20171208_Archive_e000615",
+   "nasa:0700065"
+  ],
+  "galaxies": [
+   "nasa:GSFC_20171208_Archive_e001033",
+   "nasa:GSFC_20171208_Archive_e000877",
+   "nasa:GSFC_20171208_Archive_e001368",
+   "nasa:GSFC_20171208_Archive_e001151",
+   "nasa:GSFC_20171208_Archive_e001925",
+   "nasa:0700065"
+  ],
+  "magellanic cloud": [
+   "nasa:iss072e278609",
+   "nasa:PIA07137",
+   "nasa:GSFC_20171208_Archive_e001642",
+   "nasa:GSFC_20171208_Archive_e000933"
+  ],
+  "neutron star": [
+   "nasa:PIA21085",
+   "nasa:GSFC_20171208_Archive_e002183",
+   "nasa:GSFC_20171208_Archive_e001896"
+  ],
+  "pulsar": [
+   "nasa:PIA21085",
+   "nasa:GSFC_20171208_Archive_e001984",
+   "nasa:GSFC_20171208_Archive_e000054"
+  ],
+  "lighthouse beam night": [
+   "pb:216997"
+  ],
+  "black hole": [
+   "pb:175323",
+   "pb:140733",
+   "pb:318",
+   "nasa:PIA22085",
+   "nasa:PIA16695",
+   "nasa:behemoth-black-hole-found-in-an-unlikely-place_26209716511_o"
+  ],
+  "water ripples closeup": [
+   "pb:119064",
+   "pb:286278"
+  ],
+  "milky way center": [
+   "nasa:PIA03653",
+   "nasa:PIA13932"
+  ],
+  "andromeda galaxy": [
+   "nasa:PIA04921",
+   "nasa:PIA26276",
+   "nasa:PIA12832",
+   "nasa:PIA25163",
+   "nasa:GSFC_20171208_Archive_e000833"
+  ],
+  "forge glowing metal": [
+   "pb:223181",
+   "pb:150540"
+  ],
+  "orion constellation": [
+   "pb:120381",
+   "pb:308739",
+   "pb:14955",
+   "pb:18492"
+  ],
+  "rainbow light": [
+   "pb:365857",
+   "pb:364926"
+  ],
+  "satellite space": [
+   "pb:37713"
+  ],
+  "big dipper": [
+   "pb:372885"
+  ],
+  "sirius star": [
+   "pb:139105",
+   "pb:18492"
+  ],
+  "old star map": [
+   "pb:106885",
+   "pb:107189",
+   "pb:113407"
+  ],
+  "black hole merger": [
+   "pb:140733",
+   "nasa:GSFC_20171208_Archive_e001099",
+   "nasa:GSFC_20171208_Archive_e001098",
+   "nasa:GSFC_20171208_Archive_e001100",
+   "nasa:GSFC_20171208_Archive_e001101"
+  ],
+  "green leaves sunlight": [
+   "pb:163990",
+   "pb:169991",
+   "pb:346395"
+  ]
+ },
+ "clips": {
+  "nasa:PIA03294": {
+   "url": "https://images-assets.nasa.gov/image/PIA03294/PIA03294~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Harvard-Smithsonian CfA",
+   "page": "https://images.nasa.gov/details/PIA03294",
+   "title": "The Infrared Helix"
+  },
+  "nasa:carina_nebula": {
+   "url": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~large.jpg",
+   "sec": 0,
+   "by": "NASA, ESA, CSA, STScI",
+   "page": "https://images.nasa.gov/details/carina_nebula",
+   "title": "James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula"
+  },
+  "nasa:GSFC_20171208_Archive_e000226": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000226/GSFC_20171208_Archive_e000226~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000226",
+   "title": "Hubble Peers into the Storm"
+  },
+  "nasa:GSFC_20171208_Archive_e000383": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000383/GSFC_20171208_Archive_e000383~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000383",
+   "title": "Hubble Sees a Star ‘Inflating’ a Giant Bubble"
+  },
+  "pb:283431": {
+   "url": "https://cdn.pixabay.com/video/2025/06/03/283431_medium.mp4",
+   "sec": 8,
+   "by": "Kanenori",
+   "page": "https://pixabay.com/videos/id-283431/"
+  },
+  "pb:169951": {
+   "url": "https://cdn.pixabay.com/video/2023/07/04/169951-842348732_medium.mp4",
+   "sec": 11,
+   "by": "Kanenori",
+   "page": "https://pixabay.com/videos/id-169951/"
+  },
+  "pb:281618": {
+   "url": "https://cdn.pixabay.com/video/2025/05/25/281618_medium.mp4",
+   "sec": 12,
+   "by": "Kanenori",
+   "page": "https://pixabay.com/videos/id-281618/"
+  },
+  "pb:174750": {
+   "url": "https://cdn.pixabay.com/video/2023/08/05/174750-852025156_medium.mp4",
+   "sec": 7,
+   "by": "MAURICIO_BR",
+   "page": "https://pixabay.com/videos/id-174750/"
+  },
+  "pb:375594": {
+   "url": "https://cdn.pixabay.com/video/2026/09/10/375594_medium.mp4",
+   "sec": 12,
+   "by": "adege",
+   "page": "https://pixabay.com/videos/id-375594/"
+  },
+  "pb:201015": {
+   "url": "https://cdn.pixabay.com/video/2024/02/18/201015-914542895_medium.mp4",
+   "sec": 10,
+   "by": "MustaKor",
+   "page": "https://pixabay.com/videos/id-201015/"
+  },
+  "pb:31569": {
+   "url": "https://cdn.pixabay.com/video/2020/01/25/31569-387675206_medium.mp4",
+   "sec": 11,
+   "by": "Relaxing_Guru",
+   "page": "https://pixabay.com/videos/id-31569/"
+  },
+  "pb:14955": {
+   "url": "https://cdn.pixabay.com/video/2018/03/12/14955-260176883_medium.mp4",
+   "sec": 17,
+   "by": "adege",
+   "page": "https://pixabay.com/videos/id-14955/"
+  },
+  "pb:18492": {
+   "url": "https://cdn.pixabay.com/video/2018/09/30/18492-292594998_medium.mp4",
+   "sec": 10,
+   "by": "victorsteep",
+   "page": "https://pixabay.com/videos/id-18492/"
+  },
+  "pb:183279": {
+   "url": "https://cdn.pixabay.com/video/2023/10/02/183279-870457579_medium.mp4",
+   "sec": 10,
+   "by": "TIMETORELAXSCREENSAVER",
+   "page": "https://pixabay.com/videos/id-183279/"
+  },
+  "pb:6961": {
+   "url": "https://cdn.pixabay.com/video/2016/12/31/6961-197634411_medium.mp4",
+   "sec": 6,
+   "by": "TeeFarm",
+   "page": "https://pixabay.com/videos/id-6961/"
+  },
+  "pb:119213": {
+   "url": "https://cdn.pixabay.com/video/2022/06/04/119213-717347087_medium.mp4",
+   "sec": 13,
+   "by": "atsushi1984",
+   "page": "https://pixabay.com/videos/id-119213/"
+  },
+  "pb:2381": {
+   "url": "https://cdn.pixabay.com/video/2016/03/05/2381-157901992_medium.mp4",
+   "sec": 25,
+   "by": "TH-DARK-Media",
+   "page": "https://pixabay.com/videos/id-2381/"
+  },
+  "pb:6962": {
+   "url": "https://cdn.pixabay.com/video/2016/12/31/6962-197634410_medium.mp4",
+   "sec": 6,
+   "by": "TeeFarm",
+   "page": "https://pixabay.com/videos/id-6962/"
+  },
+  "pb:232408": {
+   "url": "https://cdn.pixabay.com/video/2024/09/21/232408_medium.mp4",
+   "sec": 13,
+   "by": "Kanenori",
+   "page": "https://pixabay.com/videos/id-232408/"
+  },
+  "pb:372885": {
+   "url": "https://cdn.pixabay.com/video/2026/08/27/372885_medium.mp4",
+   "sec": 28,
+   "by": "Javiermirapeidro",
+   "page": "https://pixabay.com/videos/id-372885/"
+  },
+  "nasa:jsc2012e051505_alt": {
+   "url": "https://images-assets.nasa.gov/image/jsc2012e051505_alt/jsc2012e051505_alt~large.jpg",
+   "sec": 0,
+   "by": "NASA/Don Pettit",
+   "page": "https://images.nasa.gov/details/jsc2012e051505_alt",
+   "title": "ISS-30 Star trail composite"
+  },
+  "nasa:GSFC_20171208_Archive_e000282": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000282/GSFC_20171208_Archive_e000282~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000282",
+   "title": "Hubble Friday - Heavy Metal Stars"
+  },
+  "nasa:GSFC_20171208_Archive_e000679": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000679/GSFC_20171208_Archive_e000679~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000679",
+   "title": "Hubble Uncovering the Secrets of the Quintuplet Cluster"
+  },
+  "nasa:GSFC_20171208_Archive_e000256": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000256/GSFC_20171208_Archive_e000256~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000256",
+   "title": "A Hubble Sky Full of Stars"
+  },
+  "nasa:GSFC_20171208_Archive_e001789": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001789/GSFC_20171208_Archive_e001789~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001789",
+   "title": "Young Stars at Home in Ancient Cluster"
+  },
+  "nasa:PIA13444": {
+   "url": "https://images-assets.nasa.gov/image/PIA13444/PIA13444~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/UCLA",
+   "page": "https://images.nasa.gov/details/PIA13444",
+   "title": "Collecting Brown Dwarfs in the Night Sky"
+  },
+  "nasa:PIA03239": {
+   "url": "https://images-assets.nasa.gov/image/PIA03239/PIA03239~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/University of Wisconsin",
+   "page": "https://images.nasa.gov/details/PIA03239",
+   "title": "A Glimpse of the Milky Way"
+  },
+  "pb:213804": {
+   "url": "https://cdn.pixabay.com/video/2024/05/26/213804_medium.mp4",
+   "sec": 15,
+   "by": "Nerd_Nonsense",
+   "page": "https://pixabay.com/videos/id-213804/"
+  },
+  "nasa:GSFC_20171208_Archive_e001017": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001017/GSFC_20171208_Archive_e001017~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001017",
+   "title": "Hubble Revisits a Globular Cluster’s Age"
+  },
+  "nasa:GSFC_20171208_Archive_e000846": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000846/GSFC_20171208_Archive_e000846~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000846",
+   "title": "Hubble Sees an Ancient Globular Cluster"
+  },
+  "nasa:PIA20468": {
+   "url": "https://images-assets.nasa.gov/image/PIA20468/PIA20468~large.jpg",
+   "sec": 0,
+   "by": "NASA/STScI",
+   "page": "https://images.nasa.gov/details/PIA20468",
+   "title": "Hubble Unveils a Tapestry of Dazzling Diamond-Like Stars"
+  },
+  "nasa:GSFC_20171208_Archive_e000123": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000123/GSFC_20171208_Archive_e000123~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000123",
+   "title": "Hubble Hones In on a Hypergiant's Home"
+  },
+  "nasa:hubble-uncovering-the-secrets-of-the-quintuplet-cluster_19779352405_o": {
+   "url": "https://images-assets.nasa.gov/image/hubble-uncovering-the-secrets-of-the-quintuplet-cluster_19779352405_o/hubble-uncovering-the-secrets-of-the-quintuplet-cluster_19779352405_o~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/hubble-uncovering-the-secrets-of-the-quintuplet-cluster_19779352405_o",
+   "title": "Uncovering the secrets of the Quintuplet Cluster"
+  },
+  "pb:18741": {
+   "url": "https://cdn.pixabay.com/video/2018/10/16/18741-295718433_medium.mp4",
+   "sec": 25,
+   "by": "jodywhiteley",
+   "page": "https://pixabay.com/videos/id-18741/"
+  },
+  "pb:285663": {
+   "url": "https://cdn.pixabay.com/video/2025/06/13/285663_medium.mp4",
+   "sec": 27,
+   "by": "Kanenori",
+   "page": "https://pixabay.com/videos/id-285663/"
+  },
+  "pb:242810": {
+   "url": "https://cdn.pixabay.com/video/2024/11/23/242810_medium.mp4",
+   "sec": 7,
+   "by": "Savix99",
+   "page": "https://pixabay.com/videos/id-242810/"
+  },
+  "pb:141072": {
+   "url": "https://cdn.pixabay.com/video/2022/11/30/141072-776752929_medium.mp4",
+   "sec": 17,
+   "by": "tramp963",
+   "page": "https://pixabay.com/videos/id-141072/"
+  },
+  "nasa:jsc2012e039800_alt": {
+   "url": "https://images-assets.nasa.gov/image/jsc2012e039800_alt/jsc2012e039800_alt~large.jpg",
+   "sec": 0,
+   "by": "NASA/Don Pettit",
+   "page": "https://images.nasa.gov/details/jsc2012e039800_alt",
+   "title": "ISS-30 Star trail composite"
+  },
+  "pb:189766": {
+   "url": "https://cdn.pixabay.com/video/2023/11/19/189766-886596292_medium.mp4",
+   "sec": 18,
+   "by": "Muhammadsafian",
+   "page": "https://pixabay.com/videos/id-189766/"
+  },
+  "pb:137666": {
+   "url": "https://cdn.pixabay.com/video/2022/11/04/137666-767473341_medium.mp4",
+   "sec": 12,
+   "by": "ilhozc",
+   "page": "https://pixabay.com/videos/id-137666/"
+  },
+  "pb:121183": {
+   "url": "https://cdn.pixabay.com/video/2022/06/21/121183-724686050_medium.mp4",
+   "sec": 29,
+   "by": "tommyvideo",
+   "page": "https://pixabay.com/videos/id-121183/"
+  },
+  "nasa:PIA13448": {
+   "url": "https://images-assets.nasa.gov/image/PIA13448/PIA13448~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/UCLA",
+   "page": "https://images.nasa.gov/details/PIA13448",
+   "title": "A Flame in Orion Belt"
+  },
+  "nasa:GSFC_20171208_Archive_e001963": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001963/GSFC_20171208_Archive_e001963~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001963",
+   "title": "Hubble Captures Cosmic Ice Sculptures"
+  },
+  "nasa:PIA05062": {
+   "url": "https://images-assets.nasa.gov/image/PIA05062/PIA05062~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Cornell University and University of Leiden",
+   "page": "https://images.nasa.gov/details/PIA05062",
+   "title": "The Tarantula Nebula"
+  },
+  "nasa:PIA26354": {
+   "url": "https://images-assets.nasa.gov/image/PIA26354/PIA26354~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA26354",
+   "title": "SPHEREx Vela Molecular Ridge"
+  },
+  "nasa:PIA10182": {
+   "url": "https://images-assets.nasa.gov/image/PIA10182/PIA10182~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Harvard-Smithsonian CfA",
+   "page": "https://images.nasa.gov/details/PIA10182",
+   "title": "Young Stars in Their Baby Blanket of Dust"
+  },
+  "nasa:GSFC_20171208_Archive_e000671": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000671/GSFC_20171208_Archive_e000671~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000671",
+   "title": "Stormy seas in Sagittarius"
+  },
+  "nasa:PIA23127": {
+   "url": "https://images-assets.nasa.gov/image/PIA23127/PIA23127~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA23127",
+   "title": "Cepheus C and Cepheus B Region by Spitzer (One-Instrument)"
+  },
+  "nasa:GSFC_20171208_Archive_e002075": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002075/GSFC_20171208_Archive_e002075~large.jpg",
+   "sec": 0,
+   "by": "NASA/N. Smith (University of California, Berkeley) and NOAO/AURA/NSF",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002075",
+   "title": "CTIO Image of Carina Nebula"
+  },
+  "nasa:GSFC_20171208_Archive_e002152": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002152/GSFC_20171208_Archive_e002152~large.jpg",
+   "sec": 0,
+   "by": "NASA, ESA, N. Smith, Hubble Heritage Team (STScI/AURA)",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002152",
+   "title": "Carina Nebula Detail"
+  },
+  "nasa:PIA25434": {
+   "url": "https://images-assets.nasa.gov/image/PIA25434/PIA25434~large.jpg",
+   "sec": 0,
+   "by": "ESA/NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA25434",
+   "title": "Orion Nebula in Infrared"
+  },
+  "nasa:PIA16684": {
+   "url": "https://images-assets.nasa.gov/image/PIA16684/PIA16684~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/UCLA",
+   "page": "https://images.nasa.gov/details/PIA16684",
+   "title": "The Cosmic Hearth"
+  },
+  "nasa:PIA13959": {
+   "url": "https://images-assets.nasa.gov/image/PIA13959/PIA13959~large.jpg",
+   "sec": 0,
+   "by": "NASA/ESA/JPL-Caltech/IRAM",
+   "page": "https://images.nasa.gov/details/PIA13959",
+   "title": "Orion Rainbow of Infrared Light"
+  },
+  "nasa:PIA01322": {
+   "url": "https://images-assets.nasa.gov/image/PIA01322/PIA01322~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/STScI",
+   "page": "https://images.nasa.gov/details/PIA01322",
+   "title": "Chaos at the Heart of Orion"
+  },
+  "nasa:GSFC_20171208_Archive_e002105": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002105/GSFC_20171208_Archive_e002105~large.jpg",
+   "sec": 0,
+   "by": "NASA, G. Bacon, L. Frattare, Z. Levay, and F. Summers (STScI/AURA)",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002105",
+   "title": "NASA's Hubble Universe in 3-D"
+  },
+  "pb:120381": {
+   "url": "https://cdn.pixabay.com/video/2022/06/14/120381-720505192_medium.mp4",
+   "sec": 25,
+   "by": "jodywhiteley",
+   "page": "https://pixabay.com/videos/id-120381/"
+  },
+  "pb:308739": {
+   "url": "https://cdn.pixabay.com/video/2025/10/08/308739_medium.mp4",
+   "sec": 8,
+   "by": "u_vbfvnq84zc",
+   "page": "https://pixabay.com/videos/id-308739/"
+  },
+  "nasa:PIA14415": {
+   "url": "https://images-assets.nasa.gov/image/PIA14415/PIA14415~large.jpg",
+   "sec": 0,
+   "by": "NASA/CXC/PSU/L. Townsley, STScI, JPL",
+   "page": "https://images.nasa.gov/details/PIA14415",
+   "title": "A New View of the Tarantula Nebula"
+  },
+  "nasa:GSFC_20171208_Archive_e002020": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002020/GSFC_20171208_Archive_e002020~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002020",
+   "title": "ESO 2.2-m WFI Image of the Tarantula Nebula"
+  },
+  "nasa:PIA03515": {
+   "url": "https://images-assets.nasa.gov/image/PIA03515/PIA03515~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/University of Colorado",
+   "page": "https://images.nasa.gov/details/PIA03515",
+   "title": "All Pillars Point to Eta"
+  },
+  "nasa:PIA17257": {
+   "url": "https://images-assets.nasa.gov/image/PIA17257/PIA17257~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17257",
+   "title": "The Tortured Clouds of Eta Carinae"
+  },
+  "nasa:PIA13028": {
+   "url": "https://images-assets.nasa.gov/image/PIA13028/PIA13028~large.jpg",
+   "sec": 0,
+   "by": "ESA/PACS, SPIRE and HSC consortia, F. Motte",
+   "page": "https://images.nasa.gov/details/PIA13028",
+   "title": "Big Babies in the Rosette Nebula"
+  },
+  "nasa:PIA09267": {
+   "url": "https://images-assets.nasa.gov/image/PIA09267/PIA09267~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Univ. of Ariz.",
+   "page": "https://images.nasa.gov/details/PIA09267",
+   "title": "Every Rose has a Thorn"
+  },
+  "nasa:PIA13126": {
+   "url": "https://images-assets.nasa.gov/image/PIA13126/PIA13126~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/UCLA",
+   "page": "https://images.nasa.gov/details/PIA13126",
+   "title": "WISE Captures the Unicorn Rose"
+  },
+  "nasa:PIA13112": {
+   "url": "https://images-assets.nasa.gov/image/PIA13112/PIA13112~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/UCLA",
+   "page": "https://images.nasa.gov/details/PIA13112",
+   "title": "Heart and Soul"
+  },
+  "nasa:GSFC_20171208_Archive_e002039": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002039/GSFC_20171208_Archive_e002039~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002039",
+   "title": "Hubble Captures Bubbles And Baby Stars"
+  },
+  "nasa:PIA22568": {
+   "url": "https://images-assets.nasa.gov/image/PIA22568/PIA22568~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22568",
+   "title": "Cat's Paw Image 1"
+  },
+  "nasa:PIA14731": {
+   "url": "https://images-assets.nasa.gov/image/PIA14731/PIA14731~large.jpg",
+   "sec": 0,
+   "by": "NASA/CXC/JPL/CfA/S. Wolk",
+   "page": "https://images.nasa.gov/details/PIA14731",
+   "title": "The Pacman Nebula"
+  },
+  "nasa:0302063": {
+   "url": "https://images-assets.nasa.gov/image/0302063/0302063~large.jpg",
+   "sec": 0,
+   "by": "NASA/MSFC",
+   "page": "https://images.nasa.gov/details/0302063",
+   "title": "History of Hubble Space Telescope (HST)"
+  },
+  "nasa:PIA09108": {
+   "url": "https://images-assets.nasa.gov/image/PIA09108/PIA09108~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Institut d'Astrophysique Spatiale",
+   "page": "https://images.nasa.gov/details/PIA09108",
+   "title": "Eagle Nebula Flaunts its Infrared Feathers"
+  },
+  "nasa:PIA23646": {
+   "url": "https://images-assets.nasa.gov/image/PIA23646/PIA23646~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA23646",
+   "title": "Tarantula Nebula Spitzer 2-Color Image"
+  },
+  "nasa:GSFC_20171208_Archive_e000842": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000842/GSFC_20171208_Archive_e000842~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000842",
+   "title": "Hubble Goes High Def to Revisit the Iconic 'Pillars of Creation'"
+  },
+  "nasa:PIA25433": {
+   "url": "https://images-assets.nasa.gov/image/PIA25433/PIA25433~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA25433",
+   "title": "The Eagle Nebula Observed by WISE"
+  },
+  "nasa:PIA15260": {
+   "url": "https://images-assets.nasa.gov/image/PIA15260/PIA15260~large.jpg",
+   "sec": 0,
+   "by": "ESA/Herschel/PACS/SPIRE, ESA/XMM-Newton",
+   "page": "https://images.nasa.gov/details/PIA15260",
+   "title": "Herschel Sees Through Ghostly Pillars"
+  },
+  "nasa:PIA09107": {
+   "url": "https://images-assets.nasa.gov/image/PIA09107/PIA09107~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Institut d'Astrophysique Spatiale",
+   "page": "https://images.nasa.gov/details/PIA09107",
+   "title": "Cosmic Epic Unfolds in Infrared"
+  },
+  "pb:130431": {
+   "url": "https://cdn.pixabay.com/video/2022/09/06/130431-746957142_medium.mp4",
+   "sec": 29,
+   "by": "samirsmier",
+   "page": "https://pixabay.com/videos/id-130431/"
+  },
+  "pb:130438": {
+   "url": "https://cdn.pixabay.com/video/2022/09/06/130438-746957171_medium.mp4",
+   "sec": 29,
+   "by": "samirsmier",
+   "page": "https://pixabay.com/videos/id-130438/"
+  },
+  "pb:222631": {
+   "url": "https://cdn.pixabay.com/video/2024/07/23/222631_medium.mp4",
+   "sec": 18,
+   "by": "NT_BIH",
+   "page": "https://pixabay.com/videos/id-222631/"
+  },
+  "nasa:PIA04215": {
+   "url": "https://images-assets.nasa.gov/image/PIA04215/PIA04215~large.jpg",
+   "sec": 0,
+   "by": "JPL/NASA, NOAO, ESA and The Hubble Heritage Team, STScI/AURA",
+   "page": "https://images.nasa.gov/details/PIA04215",
+   "title": "Horsehead Nebula"
+  },
+  "nasa:PIA16008": {
+   "url": "https://images-assets.nasa.gov/image/PIA16008/PIA16008~large.jpg",
+   "sec": 0,
+   "by": "NASA/ESA/STScI",
+   "page": "https://images.nasa.gov/details/PIA16008",
+   "title": "Hubble Sees a Horsehead of a Different Color"
+  },
+  "nasa:PIA18905": {
+   "url": "https://images-assets.nasa.gov/image/PIA18905/PIA18905~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA18905",
+   "title": "Horsehead of a Different Color"
+  },
+  "nasa:GSFC_20171208_Archive_e001518": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001518/GSFC_20171208_Archive_e001518~large.jpg",
+   "sec": 0,
+   "by": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001518",
+   "title": "Horsehead Nebula"
+  },
+  "pb:185100": {
+   "url": "https://cdn.pixabay.com/video/2023/10/15/185100-874643415_medium.mp4",
+   "sec": 50,
+   "by": "BrunoMagic",
+   "page": "https://pixabay.com/videos/id-185100/"
+  },
+  "pb:134308": {
+   "url": "https://cdn.pixabay.com/video/2022/10/10/134308-759254371_medium.mp4",
+   "sec": 38,
+   "by": "Ipolypoly",
+   "page": "https://pixabay.com/videos/id-134308/"
+  },
+  "pb:51777": {
+   "url": "https://cdn.pixabay.com/video/2020/10/08/51777-466288491_medium.mp4",
+   "sec": 16,
+   "by": "11514282",
+   "page": "https://pixabay.com/videos/id-51777/"
+  },
+  "pb:133518": {
+   "url": "https://cdn.pixabay.com/video/2022/10/04/133518-756991203_medium.mp4",
+   "sec": 26,
+   "by": "AiVreaSaStii",
+   "page": "https://pixabay.com/videos/id-133518/"
+  },
+  "pb:208576": {
+   "url": "https://cdn.pixabay.com/video/2024/04/19/208576_medium.mp4",
+   "sec": 14,
+   "by": "olenchic",
+   "page": "https://pixabay.com/videos/id-208576/"
+  },
+  "nasa:PIA18168": {
+   "url": "https://images-assets.nasa.gov/image/PIA18168/PIA18168~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/ESA, the Hubble Heritage Team STScI/AURA",
+   "page": "https://images.nasa.gov/details/PIA18168",
+   "title": "The Tadpole and the Wriggler"
+  },
+  "nasa:PIA14101": {
+   "url": "https://images-assets.nasa.gov/image/PIA14101/PIA14101~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA14101",
+   "title": "Stars Adorn Orion Sword"
+  },
+  "nasa:GSFC_20171208_Archive_e000497": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000497/GSFC_20171208_Archive_e000497~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000497",
+   "title": "Hubble Sees the Force Awakening in a Newborn Star"
+  },
+  "nasa:PIA09072": {
+   "url": "https://images-assets.nasa.gov/image/PIA09072/PIA09072~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/UT Austin",
+   "page": "https://images.nasa.gov/details/PIA09072",
+   "title": "Seeing Stars in Serpens"
+  },
+  "nasa:GSFC_20171208_Archive_e002076": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002076/GSFC_20171208_Archive_e002076~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002076",
+   "title": "Hubble Captures Spectacular \"Landscape\" in the Carina Nebula"
+  },
+  "nasa:GSFC_20171208_Archive_e000118": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000118/GSFC_20171208_Archive_e000118~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000118",
+   "title": "Hubble Discovery of Runaway Star Yields Clues to Breakup of Multiple-Star System"
+  },
+  "nasa:GSFC_20171208_Archive_e002063": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002063/GSFC_20171208_Archive_e002063~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002063",
+   "title": "Hubble Snaps Sharp Image Of Cosmic Concoction"
+  },
+  "nasa:GSFC_20171208_Archive_e000357": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000357/GSFC_20171208_Archive_e000357~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000357",
+   "title": "James Webb Space Telescope Revealed"
+  },
+  "nasa:GSFC_20171208_Archive_e000356": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000356/GSFC_20171208_Archive_e000356~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000356",
+   "title": "James Webb Space Telescope Revealed"
+  },
+  "nasa:GSFC_20171208_Archive_e002082": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002082/GSFC_20171208_Archive_e002082~large.jpg",
+   "sec": 0,
+   "by": "NASA/GSFC/TRACE",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002082",
+   "title": "Coronal Rain, Solar Storm"
+  },
+  "nasa:PIA21598": {
+   "url": "https://images-assets.nasa.gov/image/PIA21598/PIA21598~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/PIA21598",
+   "title": "Cascading Post-coronal Loops"
+  },
+  "nasa:PIA22184": {
+   "url": "https://images-assets.nasa.gov/image/PIA22184/PIA22184~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/PIA22184",
+   "title": "Small Flare and a Coronal Mass Ejection"
+  },
+  "nasa:PIA21552": {
+   "url": "https://images-assets.nasa.gov/image/PIA21552/PIA21552~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/PIA21552",
+   "title": "Delicate Ballet"
+  },
+  "pb:108295": {
+   "url": "https://cdn.pixabay.com/video/2022/02/20/108295-680697476_medium.mp4",
+   "sec": 76,
+   "by": "u_lt20l8pg77",
+   "page": "https://pixabay.com/videos/id-108295/"
+  },
+  "pb:191326": {
+   "url": "https://cdn.pixabay.com/video/2023/11/29/191326-890894259_medium.mp4",
+   "sec": 14,
+   "by": "UniverseUnique",
+   "page": "https://pixabay.com/videos/id-191326/"
+  },
+  "pb:144769": {
+   "url": "https://cdn.pixabay.com/video/2022/12/30/144769-785328345_medium.mp4",
+   "sec": 30,
+   "by": "olenchic",
+   "page": "https://pixabay.com/videos/id-144769/"
+  },
+  "nasa:PIA26681": {
+   "url": "https://images-assets.nasa.gov/image/PIA26681/PIA26681~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/PIA26681",
+   "title": " Image of Sun From NASA's Solar Dynamics Observatory"
+  },
+  "nasa:PIA18143": {
+   "url": "https://images-assets.nasa.gov/image/PIA18143/PIA18143~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/PIA18143",
+   "title": "Opposing Solar Prominences"
+  },
+  "nasa:GSFC_20171208_Archive_e001551": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001551/GSFC_20171208_Archive_e001551~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001551",
+   "title": "From the Sun with Love"
+  },
+  "nasa:PIA21873": {
+   "url": "https://images-assets.nasa.gov/image/PIA21873/PIA21873~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/PIA21873",
+   "title": "Old Sunspot Returns"
+  },
+  "nasa:GSFC_20171208_Archive_e000923": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000923/GSFC_20171208_Archive_e000923~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000923",
+   "title": "NASA's SDO Observes Largest Sunspot of the Solar Cycle"
+  },
+  "pb:160401": {
+   "url": "https://cdn.pixabay.com/video/2023/04/25/160401-821086405_medium.mp4",
+   "sec": 30,
+   "by": "UniverseUnique",
+   "page": "https://pixabay.com/videos/id-160401/"
+  },
+  "pb:2172": {
+   "url": "https://cdn.pixabay.com/video/2016/02/15/2172-155441324_medium.mp4",
+   "sec": 30,
+   "by": "eikira",
+   "page": "https://pixabay.com/videos/id-2172/"
+  },
+  "pb:56995": {
+   "url": "https://cdn.pixabay.com/video/2020/11/21/56995-482090170_medium.mp4",
+   "sec": 30,
+   "by": "SYG_Anime",
+   "page": "https://pixabay.com/videos/id-56995/"
+  },
+  "pb:54074": {
+   "url": "https://cdn.pixabay.com/video/2020/11/02/54074-476532788_medium.mp4",
+   "sec": 12,
+   "by": "3Den_Studio",
+   "page": "https://pixabay.com/videos/id-54074/"
+  },
+  "pb:95236": {
+   "url": "https://cdn.pixabay.com/video/2021/11/09/95236-644716969_medium.mp4",
+   "sec": 25,
+   "by": "jodywhiteley",
+   "page": "https://pixabay.com/videos/id-95236/"
+  },
+  "nasa:PIA21768": {
+   "url": "https://images-assets.nasa.gov/image/PIA21768/PIA21768~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/PIA21768",
+   "title": "Streaming Prominence"
+  },
+  "nasa:PIA22661": {
+   "url": "https://images-assets.nasa.gov/image/PIA22661/PIA22661~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/PIA22661",
+   "title": "Twisting Prominences"
+  },
+  "nasa:PIA21650": {
+   "url": "https://images-assets.nasa.gov/image/PIA21650/PIA21650~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/PIA21650",
+   "title": "Hedgerow Prominence"
+  },
+  "nasa:PIA11237": {
+   "url": "https://images-assets.nasa.gov/image/PIA11237/PIA11237~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/PIA11237",
+   "title": "Churning Prominence"
+  },
+  "nasa:GSFC_20171208_Archive_e000962": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000962/GSFC_20171208_Archive_e000962~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000962",
+   "title": "Mid-level Solar Flare"
+  },
+  "nasa:GSFC_20171208_Archive_e001057": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001057/GSFC_20171208_Archive_e001057~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001057",
+   "title": "NASA's SDO Sees Solar Flares"
+  },
+  "nasa:PIA12210": {
+   "url": "https://images-assets.nasa.gov/image/PIA12210/PIA12210~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA12210",
+   "title": "Lump of Planetary Stuff  Artist Concept"
+  },
+  "nasa:PIA07096": {
+   "url": "https://images-assets.nasa.gov/image/PIA07096/PIA07096~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA07096",
+   "title": "A Distant Solar System Artist Concept"
+  },
+  "nasa:PIA22082": {
+   "url": "https://images-assets.nasa.gov/image/PIA22082/PIA22082~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22082",
+   "title": "Giant Exoplanet and Debris Disk (Artist's Concept)"
+  },
+  "nasa:PIA09266": {
+   "url": "https://images-assets.nasa.gov/image/PIA09266/PIA09266~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA09266",
+   "title": "Highway to the Danger Zone  Artist Concept"
+  },
+  "nasa:PIA24380": {
+   "url": "https://images-assets.nasa.gov/image/PIA24380/PIA24380~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA24380",
+   "title": "A Swiftly Rotating Brown Dwarf (Illustration)"
+  },
+  "nasa:PIA21752": {
+   "url": "https://images-assets.nasa.gov/image/PIA21752/PIA21752~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21752",
+   "title": "Brown Dwarf Weather (Artist's Concept)"
+  },
+  "nasa:GSFC_20171208_Archive_e000673": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000673/GSFC_20171208_Archive_e000673~large.jpg",
+   "sec": 0,
+   "by": "Chuck Carter and Gregg Hallinan/Caltech",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000673",
+   "title": "Powerful Auroras Found at Brown Dwarf"
+  },
+  "nasa:GSFC_20171208_Archive_e000191": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000191/GSFC_20171208_Archive_e000191~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000191",
+   "title": "Hubble Admires a Youthful Globular Star Cluster"
+  },
+  "nasa:GSFC_20171208_Archive_e001677": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001677/GSFC_20171208_Archive_e001677~large.jpg",
+   "sec": 0,
+   "by": "NASA, ESA, E. Sabbi (STScI)",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001677",
+   "title": "Hubble Watches Star Clusters on a Collision Course"
+  },
+  "nasa:PIA10372": {
+   "url": "https://images-assets.nasa.gov/image/PIA10372/PIA10372~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/NOAO/AURA/NSF",
+   "page": "https://images.nasa.gov/details/PIA10372",
+   "title": "Omega Centauri Looks Radiant in Infrared"
+  },
+  "pb:394349": {
+   "url": "https://cdn.pixabay.com/video/2026/12/09/394349_medium.mp4",
+   "sec": 10,
+   "by": "timeworx",
+   "page": "https://pixabay.com/videos/id-394349/"
+  },
+  "nasa:PIA09262": {
+   "url": "https://images-assets.nasa.gov/image/PIA09262/PIA09262~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA09262",
+   "title": "Pink Pleiades"
+  },
+  "nasa:potw1853a": {
+   "url": "https://images-assets.nasa.gov/image/potw1853a/potw1853a~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble & NASA; K. Stapelfeldt",
+   "page": "https://images.nasa.gov/details/potw1853a",
+   "title": "Hubble Captures Smoking Gun of a Newborn Star"
+  },
+  "nasa:GSFC_20171208_Archive_e001708": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001708/GSFC_20171208_Archive_e001708~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001708",
+   "title": "Hubble Views a Cosmic Skyrocket"
+  },
+  "pb:197388": {
+   "url": "https://cdn.pixabay.com/video/2024/01/20/197388-904825090_medium.mp4",
+   "sec": 29,
+   "by": "UniverseUnique",
+   "page": "https://pixabay.com/videos/id-197388/"
+  },
+  "pb:179780": {
+   "url": "https://cdn.pixabay.com/video/2023/09/09/179780-862771702_medium.mp4",
+   "sec": 30,
+   "by": "Matthias_Groeneveld",
+   "page": "https://pixabay.com/videos/id-179780/"
+  },
+  "pb:179775": {
+   "url": "https://cdn.pixabay.com/video/2023/09/09/179775-862771690_medium.mp4",
+   "sec": 46,
+   "by": "Matthias_Groeneveld",
+   "page": "https://pixabay.com/videos/id-179775/"
+  },
+  "pb:60028": {
+   "url": "https://cdn.pixabay.com/video/2020/12/22/60028-493952396_medium.mp4",
+   "sec": 29,
+   "by": "Matthias_Groeneveld",
+   "page": "https://pixabay.com/videos/id-60028/"
+  },
+  "pb:24858": {
+   "url": "https://cdn.pixabay.com/video/2019/06/30/24858-346096129_medium.mp4",
+   "sec": 30,
+   "by": "Mikkehouse",
+   "page": "https://pixabay.com/videos/id-24858/"
+  },
+  "pb:160398": {
+   "url": "https://cdn.pixabay.com/video/2023/04/25/160398-821086395_medium.mp4",
+   "sec": 16,
+   "by": "UniverseUnique",
+   "page": "https://pixabay.com/videos/id-160398/"
+  },
+  "nasa:GSFC_20171208_Archive_e000795": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000795/GSFC_20171208_Archive_e000795~large.jpg",
+   "sec": 0,
+   "by": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000795",
+   "title": "Hubble Captures Rare Triple-Moon Conjunction"
+  },
+  "pb:211785": {
+   "url": "https://cdn.pixabay.com/video/2024/05/13/211785_medium.mp4",
+   "sec": 15,
+   "by": "UniverseUnique",
+   "page": "https://pixabay.com/videos/id-211785/"
+  },
+  "pb:370137": {
+   "url": "https://cdn.pixabay.com/video/2026/08/12/370137_medium.mp4",
+   "sec": 21,
+   "by": "Najart321",
+   "page": "https://pixabay.com/videos/id-370137/"
+  },
+  "nasa:PIA13347": {
+   "url": "https://images-assets.nasa.gov/image/PIA13347/PIA13347~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA13347",
+   "title": "Before the Smashup Artist Concept"
+  },
+  "nasa:PIA21468": {
+   "url": "https://images-assets.nasa.gov/image/PIA21468/PIA21468~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21468",
+   "title": "TRAPPIST-1 Planets - Flyaround Animation"
+  },
+  "nasa:PIA21751": {
+   "url": "https://images-assets.nasa.gov/image/PIA21751/PIA21751~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21751",
+   "title": "TRAPPIST-1 System - Artist Concept"
+  },
+  "nasa:PIA10748": {
+   "url": "https://images-assets.nasa.gov/image/PIA10748/PIA10748~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA10748",
+   "title": "Our Milky Way Gets a Makeover  Artist Concept"
+  },
+  "pb:19641": {
+   "url": "https://cdn.pixabay.com/video/2018/11/30/19641-304075895_medium.mp4",
+   "sec": 30,
+   "by": "ChristianBodhi",
+   "page": "https://pixabay.com/videos/id-19641/"
+  },
+  "pb:9692": {
+   "url": "https://cdn.pixabay.com/video/2017/06/08/9692-220808804_medium.mp4",
+   "sec": 15,
+   "by": "HazarMan",
+   "page": "https://pixabay.com/videos/id-9692/"
+  },
+  "pb:223165": {
+   "url": "https://cdn.pixabay.com/video/2024/07/25/223165_medium.mp4",
+   "sec": 30,
+   "by": "olenchic",
+   "page": "https://pixabay.com/videos/id-223165/"
+  },
+  "nasa:hubble-sees-a-youthful-cluster_20330747093_o": {
+   "url": "https://images-assets.nasa.gov/image/hubble-sees-a-youthful-cluster_20330747093_o/hubble-sees-a-youthful-cluster_20330747093_o~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/hubble-sees-a-youthful-cluster_20330747093_o",
+   "title": "A youthful cluster"
+  },
+  "nasa:hubble-checks-out-a-home-for-old-stars_23521659649_o": {
+   "url": "https://images-assets.nasa.gov/image/hubble-checks-out-a-home-for-old-stars_23521659649_o/hubble-checks-out-a-home-for-old-stars_23521659649_o~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/hubble-checks-out-a-home-for-old-stars_23521659649_o",
+   "title": "A home for old stars"
+  },
+  "nasa:PIA13125": {
+   "url": "https://images-assets.nasa.gov/image/PIA13125/PIA13125~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/UCLA",
+   "page": "https://images.nasa.gov/details/PIA13125",
+   "title": "Omega Centauri"
+  },
+  "pb:62390": {
+   "url": "https://cdn.pixabay.com/video/2021/01/19/62390-504238714_medium.mp4",
+   "sec": 10,
+   "by": "JoshuaWoroniecki",
+   "page": "https://pixabay.com/videos/id-62390/"
+  },
+  "pb:188912": {
+   "url": "https://cdn.pixabay.com/video/2023/11/13/188912-884171167_medium.mp4",
+   "sec": 19,
+   "by": "BlenderTimer",
+   "page": "https://pixabay.com/videos/id-188912/"
+  },
+  "pb:111508": {
+   "url": "https://cdn.pixabay.com/video/2022/03/21/111508-691222995_medium.mp4",
+   "sec": 18,
+   "by": "RuslanSikunov",
+   "page": "https://pixabay.com/videos/id-111508/"
+  },
+  "pb:41559": {
+   "url": "https://cdn.pixabay.com/video/2020/06/09/41559-428049063_medium.mp4",
+   "sec": 10,
+   "by": "GodrayTV",
+   "page": "https://pixabay.com/videos/id-41559/"
+  },
+  "pb:62777": {
+   "url": "https://cdn.pixabay.com/video/2021/01/24/62777-505080234_medium.mp4",
+   "sec": 20,
+   "by": "JuliusH",
+   "page": "https://pixabay.com/videos/id-62777/"
+  },
+  "pb:308799": {
+   "url": "https://cdn.pixabay.com/video/2025/10/09/308799_medium.mp4",
+   "sec": 20,
+   "by": "Solarselle77",
+   "page": "https://pixabay.com/videos/id-308799/"
+  },
+  "pb:73425": {
+   "url": "https://cdn.pixabay.com/video/2021/05/07/73425-548173432_medium.mp4",
+   "sec": 30,
+   "by": "caelan",
+   "page": "https://pixabay.com/videos/id-73425/"
+  },
+  "nasa:s77e5073": {
+   "url": "https://images-assets.nasa.gov/image/s77e5073/s77e5073~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/s77e5073",
+   "title": "Sunrise seen from STS-77"
+  },
+  "nasa:iss072e487315": {
+   "url": "https://images-assets.nasa.gov/image/iss072e487315/iss072e487315~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/iss072e487315",
+   "title": "An orbital sunrise above Namibia in Africa"
+  },
+  "pb:267": {
+   "url": "https://cdn.pixabay.com/video/2015/08/10/267-135875613_medium.mp4",
+   "sec": 25,
+   "by": "Life-Of-Vids",
+   "page": "https://pixabay.com/videos/id-267/"
+  },
+  "pb:47980": {
+   "url": "https://cdn.pixabay.com/video/2020/08/24/47980-452600713_medium.mp4",
+   "sec": 13,
+   "by": "FuriousPhoenixAU",
+   "page": "https://pixabay.com/videos/id-47980/"
+  },
+  "nasa:NHQ201708210100": {
+   "url": "https://images-assets.nasa.gov/image/NHQ201708210100/NHQ201708210100~large.jpg",
+   "sec": 0,
+   "by": "NASA/Aubrey Gemignani",
+   "page": "https://images.nasa.gov/details/NHQ201708210100",
+   "title": "2017 Total Solar Eclipse"
+  },
+  "nasa:AFRC2017-0233-007": {
+   "url": "https://images-assets.nasa.gov/image/AFRC2017-0233-007/AFRC2017-0233-007~large.jpg",
+   "sec": 0,
+   "by": "NASA/Carla Thomas",
+   "page": "https://images.nasa.gov/details/AFRC2017-0233-007",
+   "title": "2017 Total Solar Eclipse"
+  },
+  "nasa:AFRC2017-0233-006": {
+   "url": "https://images-assets.nasa.gov/image/AFRC2017-0233-006/AFRC2017-0233-006~large.jpg",
+   "sec": 0,
+   "by": "NASA/Carla Thomas",
+   "page": "https://images.nasa.gov/details/AFRC2017-0233-006",
+   "title": "2017 Total Solar Eclipse"
+  },
+  "nasa:NHQ201708210104": {
+   "url": "https://images-assets.nasa.gov/image/NHQ201708210104/NHQ201708210104~large.jpg",
+   "sec": 0,
+   "by": "NASA/Aubrey Gemignani",
+   "page": "https://images.nasa.gov/details/NHQ201708210104",
+   "title": "2017 Total Solar Eclipse"
+  },
+  "nasa:AFRC2017-0233-005": {
+   "url": "https://images-assets.nasa.gov/image/AFRC2017-0233-005/AFRC2017-0233-005~large.jpg",
+   "sec": 0,
+   "by": "NASA/Carla Thomas",
+   "page": "https://images.nasa.gov/details/AFRC2017-0233-005",
+   "title": "2017 Total Solar Eclipse"
+  },
+  "pb:138739": {
+   "url": "https://cdn.pixabay.com/video/2022/11/12/138739-770315709_medium.mp4",
+   "sec": 24,
+   "by": "Eartvideos",
+   "page": "https://pixabay.com/videos/id-138739/"
+  },
+  "pb:264488": {
+   "url": "https://cdn.pixabay.com/video/2025/03/13/264488_medium.mp4",
+   "sec": 17,
+   "by": "conghuynh8",
+   "page": "https://pixabay.com/videos/id-264488/"
+  },
+  "pb:213425": {
+   "url": "https://cdn.pixabay.com/video/2024/05/23/213425_medium.mp4",
+   "sec": 10,
+   "by": "TungArt7",
+   "page": "https://pixabay.com/videos/id-213425/"
+  },
+  "pb:90877": {
+   "url": "https://cdn.pixabay.com/video/2021/10/05/90877-629483574_medium.mp4",
+   "sec": 30,
+   "by": "6696758",
+   "page": "https://pixabay.com/videos/id-90877/"
+  },
+  "pb:218646": {
+   "url": "https://cdn.pixabay.com/video/2024/06/29/218646_medium.mp4",
+   "sec": 6,
+   "by": "BlenderTimer",
+   "page": "https://pixabay.com/videos/id-218646/"
+  },
+  "pb:74183": {
+   "url": "https://cdn.pixabay.com/video/2021/05/15/74183-550033434_medium.mp4",
+   "sec": 18,
+   "by": "Mohamed_hassan",
+   "page": "https://pixabay.com/videos/id-74183/"
+  },
+  "nasa:STS047-20-015": {
+   "url": "https://images-assets.nasa.gov/image/STS047-20-015/STS047-20-015~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/STS047-20-015",
+   "title": "STS-47 view of the Aurora Australis"
+  },
+  "nasa:S39-25-006": {
+   "url": "https://images-assets.nasa.gov/image/S39-25-006/S39-25-006~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/S39-25-006",
+   "title": "Aurora Australis, Spiked, Sinuous Green Airglow"
+  },
+  "nasa:S39-23-036": {
+   "url": "https://images-assets.nasa.gov/image/S39-23-036/S39-23-036~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/S39-23-036",
+   "title": "Aurora Australis, Red Crown"
+  },
+  "nasa:S39-23-020": {
+   "url": "https://images-assets.nasa.gov/image/S39-23-020/S39-23-020~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/S39-23-020",
+   "title": "Aurora Australis, Sinuous Loop"
+  },
+  "nasa:PIA21473": {
+   "url": "https://images-assets.nasa.gov/image/PIA21473/PIA21473~large.jpg",
+   "sec": 0,
+   "by": "NASA/ESA/STScI/G. Bacon",
+   "page": "https://images.nasa.gov/details/PIA21473",
+   "title": "Flaring Red Dwarf Star (Illustration)"
+  },
+  "nasa:PIA13994": {
+   "url": "https://images-assets.nasa.gov/image/PIA13994/PIA13994~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA13994",
+   "title": "Planets Under a Red Sun Artist Concept"
+  },
+  "pb:389195": {
+   "url": "https://cdn.pixabay.com/video/2026/11/15/389195_medium.mp4",
+   "sec": 8,
+   "by": "CosmicVoyage",
+   "page": "https://pixabay.com/videos/id-389195/"
+  },
+  "pb:8625": {
+   "url": "https://cdn.pixabay.com/video/2017/04/10/8625-212638612_medium.mp4",
+   "sec": 22,
+   "by": "KlausHausmann",
+   "page": "https://pixabay.com/videos/id-8625/"
+  },
+  "pb:239511": {
+   "url": "https://cdn.pixabay.com/video/2024/11/02/239511_medium.mp4",
+   "sec": 26,
+   "by": "BFCMUSIC",
+   "page": "https://pixabay.com/videos/id-239511/"
+  },
+  "pb:236711": {
+   "url": "https://cdn.pixabay.com/video/2024/10/17/236711_medium.mp4",
+   "sec": 32,
+   "by": "Engin_Akyurt",
+   "page": "https://pixabay.com/videos/id-236711/"
+  },
+  "pb:1971": {
+   "url": "https://cdn.pixabay.com/video/2016/01/24/1971-152947486_medium.mp4",
+   "sec": 10,
+   "by": "RelaxVideos",
+   "page": "https://pixabay.com/videos/id-1971/"
+  },
+  "pb:150540": {
+   "url": "https://cdn.pixabay.com/video/2023/02/13/150540-798555688_medium.mp4",
+   "sec": 23,
+   "by": "Sayakulov",
+   "page": "https://pixabay.com/videos/id-150540/"
+  },
+  "nasa:PIA16680": {
+   "url": "https://images-assets.nasa.gov/image/PIA16680/PIA16680~large.jpg",
+   "sec": 0,
+   "by": "ESA/Herschel/PACS/L. Decin et al.",
+   "page": "https://images.nasa.gov/details/PIA16680",
+   "title": "Betelgeuse Enigmatic Environment"
+  },
+  "nasa:PIA04494": {
+   "url": "https://images-assets.nasa.gov/image/PIA04494/PIA04494~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA04494",
+   "title": "Keck Interferometer"
+  },
+  "pb:29342": {
+   "url": "https://cdn.pixabay.com/video/2019/11/22/29342-375445325_medium.mp4",
+   "sec": 8,
+   "by": "Pentapfel",
+   "page": "https://pixabay.com/videos/id-29342/"
+  },
+  "nasa:PIA22354": {
+   "url": "https://images-assets.nasa.gov/image/PIA22354/PIA22354~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22354",
+   "title": "Large Binocular Telescope Interferometer (LBTI)"
+  },
+  "nasa:NHQ20261211_admin_0004": {
+   "url": "https://images-assets.nasa.gov/image/NHQ20261211_admin_0004/NHQ20261211_admin_0004~large.jpg",
+   "sec": 0,
+   "by": "NASA/John Kraus",
+   "page": "https://images.nasa.gov/details/NHQ20261211_admin_0004",
+   "title": "NSF-DOE Vera C. Rubin Observatory Inauguration"
+  },
+  "pb:113407": {
+   "url": "https://cdn.pixabay.com/video/2022/04/09/113407-698385778_medium.mp4",
+   "sec": 14,
+   "by": "AttilaPergel",
+   "page": "https://pixabay.com/videos/id-113407/"
+  },
+  "pb:113483": {
+   "url": "https://cdn.pixabay.com/video/2022/04/10/113483-698386074_medium.mp4",
+   "sec": 9,
+   "by": "AttilaPergel",
+   "page": "https://pixabay.com/videos/id-113483/"
+  },
+  "pb:106885": {
+   "url": "https://cdn.pixabay.com/video/2022/02/06/106885-674268702_medium.mp4",
+   "sec": 60,
+   "by": "Joe_hackney",
+   "page": "https://pixabay.com/videos/id-106885/"
+  },
+  "pb:365857": {
+   "url": "https://cdn.pixabay.com/video/2026/07/23/365857_medium.mp4",
+   "sec": 10,
+   "by": "tunnelmotions",
+   "page": "https://pixabay.com/videos/id-365857/"
+  },
+  "pb:364926": {
+   "url": "https://cdn.pixabay.com/video/2026/07/19/364926_medium.mp4",
+   "sec": 5,
+   "by": "Solarselle77",
+   "page": "https://pixabay.com/videos/id-364926/"
+  },
+  "pb:364908": {
+   "url": "https://cdn.pixabay.com/video/2026/07/19/364908_medium.mp4",
+   "sec": 5,
+   "by": "Solarselle77",
+   "page": "https://pixabay.com/videos/id-364908/"
+  },
+  "pb:143641": {
+   "url": "https://cdn.pixabay.com/video/2022/12/20/143641-784129630_medium.mp4",
+   "sec": 10,
+   "by": "CreatorForgeLab",
+   "page": "https://pixabay.com/videos/id-143641/"
+  },
+  "pb:352002": {
+   "url": "https://cdn.pixabay.com/video/2026/05/11/352002_medium.mp4",
+   "sec": 20,
+   "by": "nactivi",
+   "page": "https://pixabay.com/videos/id-352002/"
+  },
+  "pb:3374": {
+   "url": "https://cdn.pixabay.com/video/2016/06/03/3374-169206694_medium.mp4",
+   "sec": 20,
+   "by": "Zibl",
+   "page": "https://pixabay.com/videos/id-3374/"
+  },
+  "nasa:GSFC_20171208_Archive_e001788": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001788/GSFC_20171208_Archive_e001788~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001788",
+   "title": "Eastern Hemisphere - Blue Marble 2012"
+  },
+  "nasa:GSFC_20171208_Archive_e002130": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002130/GSFC_20171208_Archive_e002130~large.jpg",
+   "sec": 0,
+   "by": "NASA/Goddard Space Flight Center/Reto Stöckli",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002130",
+   "title": "NASA Blue Marble 2007 East"
+  },
+  "nasa:GSFC_20171208_Archive_e001386": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001386/GSFC_20171208_Archive_e001386~large.jpg",
+   "sec": 0,
+   "by": "NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001386",
+   "title": "Most Amazing High Definition Image of Earth - Blue Marble 2012"
+  },
+  "pb:8947": {
+   "url": "https://cdn.pixabay.com/video/2017/05/03/8947-215890483_medium.mp4",
+   "sec": 15,
+   "by": "RPXStudio",
+   "page": "https://pixabay.com/videos/id-8947/"
+  },
+  "pb:26070": {
+   "url": "https://cdn.pixabay.com/video/2019/08/15/26070-357512237_medium.mp4",
+   "sec": 10,
+   "by": "motionstock",
+   "page": "https://pixabay.com/videos/id-26070/"
+  },
+  "pb:204738": {
+   "url": "https://cdn.pixabay.com/video/2024/03/19/204738-925166445_medium.mp4",
+   "sec": 10,
+   "by": "Vlad_Aivazovsky",
+   "page": "https://pixabay.com/videos/id-204738/"
+  },
+  "pb:2118": {
+   "url": "https://cdn.pixabay.com/video/2016/02/10/2118-155244104_medium.mp4",
+   "sec": 45,
+   "by": "Osckar",
+   "page": "https://pixabay.com/videos/id-2118/"
+  },
+  "nasa:PIA20901": {
+   "url": "https://images-assets.nasa.gov/image/PIA20901/PIA20901~large.jpg",
+   "sec": 0,
+   "by": "NASA/Northrop Grumman Corporation",
+   "page": "https://images.nasa.gov/details/PIA20901",
+   "title": "Starshade Night Test"
+  },
+  "pb:1042": {
+   "url": "https://cdn.pixabay.com/video/2015/10/16/1042-142621369_medium.mp4",
+   "sec": 13,
+   "by": "Coverr-Free-Footage",
+   "page": "https://pixabay.com/videos/id-1042/"
+  },
+  "pb:35277": {
+   "url": "https://cdn.pixabay.com/video/2020/04/08/35277-407130773_medium.mp4",
+   "sec": 20,
+   "by": "thenickmurphy",
+   "page": "https://pixabay.com/videos/id-35277/"
+  },
+  "nasa:PIA22353": {
+   "url": "https://images-assets.nasa.gov/image/PIA22353/PIA22353~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22353",
+   "title": "Kepler Beyond Planets: Finding Exploding Stars (Type Ia Supernova from a White Dwarf Merger)"
+  },
+  "nasa:PIA17848": {
+   "url": "https://images-assets.nasa.gov/image/PIA17848/PIA17848~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/PIA17848",
+   "title": "Star System Bonanza Illustration"
+  },
+  "nasa:PIA09931": {
+   "url": "https://images-assets.nasa.gov/image/PIA09931/PIA09931~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA09931",
+   "title": "Birth of an Earth-like Planet Artist Xoncept"
+  },
+  "nasa:PIA09219": {
+   "url": "https://images-assets.nasa.gov/image/PIA09219/PIA09219~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA09219",
+   "title": "Ghostly Remnant of an Explosive Past"
+  },
+  "nasa:PIA22350": {
+   "url": "https://images-assets.nasa.gov/image/PIA22350/PIA22350~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22350",
+   "title": "Kepler Beyond Planets: Finding Exploding Stars (Core Collapse Supernova)"
+  },
+  "nasa:PIA22352": {
+   "url": "https://images-assets.nasa.gov/image/PIA22352/PIA22352~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22352",
+   "title": "Kepler Beyond Planets: Finding Exploding Stars (Type Ia Supernova from a White Dwarf Stealing Matter)"
+  },
+  "pb:191253": {
+   "url": "https://cdn.pixabay.com/video/2023/11/28/191253-890894250_medium.mp4",
+   "sec": 40,
+   "by": "UniverseUnique",
+   "page": "https://pixabay.com/videos/id-191253/"
+  },
+  "nasa:GSFC_20171208_Archive_e000699": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000699/GSFC_20171208_Archive_e000699~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000699",
+   "title": "Hubble View of a Nitrogen-Rich Nebula"
+  },
+  "nasa:PIA04216": {
+   "url": "https://images-assets.nasa.gov/image/PIA04216/PIA04216~large.jpg",
+   "sec": 0,
+   "by": "NASA/STScI",
+   "page": "https://images.nasa.gov/details/PIA04216",
+   "title": "Ant Nebula"
+  },
+  "nasa:PIA14442": {
+   "url": "https://images-assets.nasa.gov/image/PIA14442/PIA14442~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/ESA, the Hubble Heritage Team STScI/AURA",
+   "page": "https://images.nasa.gov/details/PIA14442",
+   "title": "Hubble Finds an Hourglass Nebula around a Dying Star"
+  },
+  "nasa:GSFC_20171208_Archive_e000675": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000675/GSFC_20171208_Archive_e000675~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000675",
+   "title": "Hubble Sees a Dying Star's Final Moments"
+  },
+  "nasa:GSFC_20171208_Archive_e001540": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001540/GSFC_20171208_Archive_e001540~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001540",
+   "title": "Hubble Observes Glowing, Fiery Shells of Gas"
+  },
+  "nasa:hubble-finds-a-little-gem_20185002499_o": {
+   "url": "https://images-assets.nasa.gov/image/hubble-finds-a-little-gem_20185002499_o/hubble-finds-a-little-gem_20185002499_o~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/hubble-finds-a-little-gem_20185002499_o",
+   "title": "Little gem"
+  },
+  "nasa:GSFC_20171208_Archive_e000637": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000637/GSFC_20171208_Archive_e000637~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000637",
+   "title": "Hubble Sees the Wings of a Butterfly: The Twin Jet Nebula"
+  },
+  "nasa:GSFC_20171208_Archive_e001464": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001464/GSFC_20171208_Archive_e001464~large.jpg",
+   "sec": 0,
+   "by": "NASA, ESA, C.R. O'Dell, G.J. Ferland, W.J. Henney, M. Peimbert",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001464",
+   "title": "Hubble reveals the Ring Nebula’s true shape"
+  },
+  "nasa:PIA14443": {
+   "url": "https://images-assets.nasa.gov/image/PIA14443/PIA14443~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/ESA, the Hubble Heritage Team STScI/AURA",
+   "page": "https://images.nasa.gov/details/PIA14443",
+   "title": "Looking Down a Barrel of Gas at a Doomed Star"
+  },
+  "nasa:PIA09178": {
+   "url": "https://images-assets.nasa.gov/image/PIA09178/PIA09178~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Univ. of Ariz.",
+   "page": "https://images.nasa.gov/details/PIA09178",
+   "title": "Comets Kick up Dust in Helix Nebula"
+  },
+  "nasa:PIA09962": {
+   "url": "https://images-assets.nasa.gov/image/PIA09962/PIA09962~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA09962",
+   "title": "Spitzer Celebrates Fourth Anniversary with Celestial Fireworks"
+  },
+  "nasa:PIA03678": {
+   "url": "https://images-assets.nasa.gov/image/PIA03678/PIA03678~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/ESA",
+   "page": "https://images.nasa.gov/details/PIA03678",
+   "title": "The Mark of a Dying Star"
+  },
+  "nasa:PIA15817": {
+   "url": "https://images-assets.nasa.gov/image/PIA15817/PIA15817~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA15817",
+   "title": "The Helix Nebula: Unraveling at the Seams"
+  },
+  "nasa:PIA18164": {
+   "url": "https://images-assets.nasa.gov/image/PIA18164/PIA18164~large.jpg",
+   "sec": 0,
+   "by": "NASA/STScI",
+   "page": "https://images.nasa.gov/details/PIA18164",
+   "title": "Iridescent Glory of Nearby Helix Nebula"
+  },
+  "pb:20834": {
+   "url": "https://cdn.pixabay.com/video/2019/01/19/20834-312432055_medium.mp4",
+   "sec": 11,
+   "by": "MrBeliever",
+   "page": "https://pixabay.com/videos/id-20834/"
+  },
+  "nasa:PIA22084": {
+   "url": "https://images-assets.nasa.gov/image/PIA22084/PIA22084~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22084",
+   "title": "Polluted White Dwarf (Artist's Concept)"
+  },
+  "nasa:PIA03652": {
+   "url": "https://images-assets.nasa.gov/image/PIA03652/PIA03652~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA03652",
+   "title": "Comet Bites the Dust Around Dead Star  Artist Concept"
+  },
+  "nasa:white_dwarf_disk_final": {
+   "url": "https://images-assets.nasa.gov/image/white_dwarf_disk_final/white_dwarf_disk_final~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/white_dwarf_disk_final",
+   "title": "Citizen Scientist Finds Ancient White Dwarf Star Encircled by Puzzling Rings"
+  },
+  "pb:33194": {
+   "url": "https://cdn.pixabay.com/video/2020/03/03/33194-396036988_medium.mp4",
+   "sec": 40,
+   "by": "RobertoMyLife",
+   "page": "https://pixabay.com/videos/id-33194/"
+  },
+  "pb:22183": {
+   "url": "https://cdn.pixabay.com/video/2019/03/21/22183-712840599_medium.mp4",
+   "sec": 31,
+   "by": "Artvan93",
+   "page": "https://pixabay.com/videos/id-22183/"
+  },
+  "pb:74888": {
+   "url": "https://cdn.pixabay.com/video/2021/05/22/74888-553838564_medium.mp4",
+   "sec": 36,
+   "by": "daniloriba",
+   "page": "https://pixabay.com/videos/id-74888/"
+  },
+  "pb:150875": {
+   "url": "https://cdn.pixabay.com/video/2023/02/15/150875-799327606_medium.mp4",
+   "sec": 8,
+   "by": "Jari-Lobo",
+   "page": "https://pixabay.com/videos/id-150875/"
+  },
+  "nasa:PIA20294": {
+   "url": "https://images-assets.nasa.gov/image/PIA20294/PIA20294~large.jpg",
+   "sec": 0,
+   "by": "NASA, ESA and the Hubble SM4 ERO Team",
+   "page": "https://images.nasa.gov/details/PIA20294",
+   "title": "WFPC2 Image of the Variable Star Eta Carinae"
+  },
+  "nasa:GSFC_20171208_Archive_e001783": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001783/GSFC_20171208_Archive_e001783~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001783",
+   "title": "Preview of a Forthcoming Supernova"
+  },
+  "nasa:GSFC_20171208_Archive_e000409": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000409/GSFC_20171208_Archive_e000409~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000409",
+   "title": "Hubble's Blue Bubble"
+  },
+  "nasa:PIA11726": {
+   "url": "https://images-assets.nasa.gov/image/PIA11726/PIA11726~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Harvard-Smithsonian CfA",
+   "page": "https://images.nasa.gov/details/PIA11726",
+   "title": "Devastated Stellar Neighborhood"
+  },
+  "nasa:PIA06907": {
+   "url": "https://images-assets.nasa.gov/image/PIA06907/PIA06907~large.jpg",
+   "sec": 0,
+   "by": "NASA/ESA/Johns Hopkins University",
+   "page": "https://images.nasa.gov/details/PIA06907",
+   "title": "Three Great Eyes on Kepler Supernova   Remnant"
+  },
+  "nasa:PIA06908": {
+   "url": "https://images-assets.nasa.gov/image/PIA06908/PIA06908~large.jpg",
+   "sec": 0,
+   "by": "Chandra X-Ray Observatory",
+   "page": "https://images.nasa.gov/details/PIA06908",
+   "title": "Kepler Supernova Remnant: A View from Chandra X-Ray Observatory"
+  },
+  "nasa:PIA06910": {
+   "url": "https://images-assets.nasa.gov/image/PIA06910/PIA06910~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA06910",
+   "title": "Kepler Supernova Remnant: A View from Spitzer Space Telescope"
+  },
+  "nasa:GSFC_20171208_Archive_e001896": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001896/GSFC_20171208_Archive_e001896~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001896",
+   "title": "NASA's Hubble Sees A New Supernova Remnant Light Up"
+  },
+  "pb:115477": {
+   "url": "https://cdn.pixabay.com/video/2022/04/29/115477-704747974_medium.mp4",
+   "sec": 25,
+   "by": "jodywhiteley",
+   "page": "https://pixabay.com/videos/id-115477/"
+  },
+  "pb:114337": {
+   "url": "https://cdn.pixabay.com/video/2022/04/18/114337-700648159_medium.mp4",
+   "sec": 25,
+   "by": "jodywhiteley",
+   "page": "https://pixabay.com/videos/id-114337/"
+  },
+  "nasa:GSFC_20171208_Archive_e002134": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002134/GSFC_20171208_Archive_e002134~large.jpg",
+   "sec": 0,
+   "by": "NASA/CXC/SSC/J. Keohane, J. Rho, T. Jarrett",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002134",
+   "title": "Supernova Remnant W49B"
+  },
+  "nasa:GSFC_20171208_Archive_e001552": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001552/GSFC_20171208_Archive_e001552~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001552",
+   "title": "NASA's Fermi Proves Supernova Remnants Produce Cosmic Rays"
+  },
+  "nasa:PIA03519": {
+   "url": "https://images-assets.nasa.gov/image/PIA03519/PIA03519~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/STScI/CXC/SAO",
+   "page": "https://images.nasa.gov/details/PIA03519",
+   "title": "Cassiopeia A: Death Becomes Her"
+  },
+  "nasa:PIA04609": {
+   "url": "https://images-assets.nasa.gov/image/PIA04609/PIA04609~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Hubble Heritage Team STScI/AURA",
+   "page": "https://images.nasa.gov/details/PIA04609",
+   "title": "Celestial Fireworks"
+  },
+  "nasa:PIA09071": {
+   "url": "https://images-assets.nasa.gov/image/PIA09071/PIA09071~large.jpg",
+   "sec": 0,
+   "by": "NASA/CXC/STScI/JPL-Caltech/UIUC/Univ. of Minn.",
+   "page": "https://images.nasa.gov/details/PIA09071",
+   "title": "Stellar Debris in the Large Magellanic Cloud"
+  },
+  "nasa:GSFC_20171208_Archive_e000607": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000607/GSFC_20171208_Archive_e000607~large.jpg",
+   "sec": 0,
+   "by": "NASA, ESA, and F. Summers, G. Bacon, Z. Levay, and L. Frattare (Viz 3D Team, STScI)",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000607",
+   "title": "Hubble Zooms in on Shrapnel from an Exploded Star"
+  },
+  "nasa:PIA03606": {
+   "url": "https://images-assets.nasa.gov/image/PIA03606/PIA03606~large.jpg",
+   "sec": 0,
+   "by": "NASA/ESA/JPL/Arizona State Univ.",
+   "page": "https://images.nasa.gov/details/PIA03606",
+   "title": "Most Detailed Image of the Crab Nebula"
+  },
+  "nasa:GSFC_20171208_Archive_e000054": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000054/GSFC_20171208_Archive_e000054~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000054",
+   "title": "Observatories Combine to Crack Open the Crab Nebula"
+  },
+  "nasa:PIA17563": {
+   "url": "https://images-assets.nasa.gov/image/PIA17563/PIA17563~large.jpg",
+   "sec": 0,
+   "by": "ESA/Herschel/PACS, NASA, ESA, A. Loll, J. Hester (ASU)",
+   "page": "https://images.nasa.gov/details/PIA17563",
+   "title": "Crab Nebula, as Seen by Herschel and Hubble"
+  },
+  "nasa:GSFC_20171208_Archive_e000273": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000273/GSFC_20171208_Archive_e000273~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000273",
+   "title": "NASA's Hubble Captures the Beating Heart of the Crab Nebula"
+  },
+  "pb:115890": {
+   "url": "https://cdn.pixabay.com/video/2022/05/03/115890-705943376_medium.mp4",
+   "sec": 25,
+   "by": "jodywhiteley",
+   "page": "https://pixabay.com/videos/id-115890/"
+  },
+  "nasa:GSFC_20171208_Archive_e000877": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000877/GSFC_20171208_Archive_e000877~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000877",
+   "title": "Hubble Spies Charming Spiral Galaxy Bursting with Stars"
+  },
+  "nasa:GSFC_20171208_Archive_e001368": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001368/GSFC_20171208_Archive_e001368~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001368",
+   "title": "Hubble Catches a Spiral in the Air Pump"
+  },
+  "nasa:GSFC_20171208_Archive_e000687": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000687/GSFC_20171208_Archive_e000687~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000687",
+   "title": "Hubble peeks at a spiral galaxy"
+  },
+  "nasa:GSFC_20171208_Archive_e001925": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001925/GSFC_20171208_Archive_e001925~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001925",
+   "title": "The Two-faced Whirlpool Galaxy"
+  },
+  "nasa:GSFC_20171208_Archive_e000615": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000615/GSFC_20171208_Archive_e000615~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000615",
+   "title": "Hubble Sees a Galactic Sunflower"
+  },
+  "nasa:0700065": {
+   "url": "https://images-assets.nasa.gov/image/0700065/0700065~large.jpg",
+   "sec": 0,
+   "by": "NASA/MSFC",
+   "page": "https://images.nasa.gov/details/0700065",
+   "title": "History of Hubble Space Telescope (HST)"
+  },
+  "nasa:GSFC_20171208_Archive_e001033": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001033/GSFC_20171208_Archive_e001033~large.jpg",
+   "sec": 0,
+   "by": "NASA, ESA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001033",
+   "title": "Hubble Sees Spiral Bridge of Young Stars Between Two Ancient Galaxies"
+  },
+  "nasa:GSFC_20171208_Archive_e001151": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001151/GSFC_20171208_Archive_e001151~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001151",
+   "title": "Hubble Sees Galaxies Spiraling around Leo"
+  },
+  "nasa:iss072e278609": {
+   "url": "https://images-assets.nasa.gov/image/iss072e278609/iss072e278609~large.jpg",
+   "sec": 0,
+   "by": "NASA/Don Pettit",
+   "page": "https://images.nasa.gov/details/iss072e278609",
+   "title": "The Large Magellanic Cloud above Earth's atmospheric glow"
+  },
+  "nasa:PIA07137": {
+   "url": "https://images-assets.nasa.gov/image/PIA07137/PIA07137~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/STScI",
+   "page": "https://images.nasa.gov/details/PIA07137",
+   "title": "What Old is New in the Large Magellanic Cloud"
+  },
+  "nasa:GSFC_20171208_Archive_e001642": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001642/GSFC_20171208_Archive_e001642~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001642",
+   "title": "Hubble Sees Hidden Treasure in Large Magellanic Cloud"
+  },
+  "nasa:GSFC_20171208_Archive_e000933": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000933/GSFC_20171208_Archive_e000933~large.jpg",
+   "sec": 0,
+   "by": "ESA/Hubble and NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000933",
+   "title": "Hubble Sees Turquoise-Tinted Plumes in Large Magellanic Cloud"
+  },
+  "nasa:PIA21085": {
+   "url": "https://images-assets.nasa.gov/image/PIA21085/PIA21085~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21085",
+   "title": "Pulsar Artist Concept"
+  },
+  "nasa:GSFC_20171208_Archive_e002183": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002183/GSFC_20171208_Archive_e002183~large.jpg",
+   "sec": 0,
+   "by": "NASA/DOE/Fermi LAT, CXC/SAO, JPL-Caltech/Steward/O. Krause, NRAO/AUI",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002183",
+   "title": "Cassiopeia A supernova"
+  },
+  "nasa:GSFC_20171208_Archive_e001984": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001984/GSFC_20171208_Archive_e001984~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001984",
+   "title": "Eclipsing Pulsar Promises Clues to Crushed Matter"
+  },
+  "pb:216997": {
+   "url": "https://cdn.pixabay.com/video/2024/06/17/216997_medium.mp4",
+   "sec": 17,
+   "by": "Kanenori",
+   "page": "https://pixabay.com/videos/id-216997/"
+  },
+  "pb:175323": {
+   "url": "https://cdn.pixabay.com/video/2023/08/09/175323-853193719_medium.mp4",
+   "sec": 30,
+   "by": "SciFistock",
+   "page": "https://pixabay.com/videos/id-175323/"
+  },
+  "pb:140733": {
+   "url": "https://cdn.pixabay.com/video/2022/11/27/140733-775596128_medium.mp4",
+   "sec": 58,
+   "by": "AiVreaSaStii",
+   "page": "https://pixabay.com/videos/id-140733/"
+  },
+  "pb:318": {
+   "url": "https://cdn.pixabay.com/video/2015/08/11/318-135988730_medium.mp4",
+   "sec": 9,
+   "by": "Vimeo-Free-Videos",
+   "page": "https://pixabay.com/videos/id-318/"
+  },
+  "nasa:PIA22085": {
+   "url": "https://images-assets.nasa.gov/image/PIA22085/PIA22085~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22085",
+   "title": "Black Hole With Jet (Artist's Concept)"
+  },
+  "nasa:PIA16695": {
+   "url": "https://images-assets.nasa.gov/image/PIA16695/PIA16695~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA16695",
+   "title": "Black Holes: Monsters in Space Artist Concept"
+  },
+  "nasa:behemoth-black-hole-found-in-an-unlikely-place_26209716511_o": {
+   "url": "https://images-assets.nasa.gov/image/behemoth-black-hole-found-in-an-unlikely-place_26209716511_o/behemoth-black-hole-found-in-an-unlikely-place_26209716511_o~large.jpg",
+   "sec": 0,
+   "by": "NASA, ESA, and D. Coe, J. Anderson, and R. van der Marel (STScI)",
+   "page": "https://images.nasa.gov/details/behemoth-black-hole-found-in-an-unlikely-place_26209716511_o",
+   "title": "Behemoth Black Hole Found in an Unlikely Place"
+  },
+  "pb:119064": {
+   "url": "https://cdn.pixabay.com/video/2022/06/02/119064-716960408_medium.mp4",
+   "sec": 23,
+   "by": "u_ssvw16h19s",
+   "page": "https://pixabay.com/videos/id-119064/"
+  },
+  "pb:286278": {
+   "url": "https://cdn.pixabay.com/video/2025/06/17/286278_medium.mp4",
+   "sec": 30,
+   "by": "Mario_Krimer",
+   "page": "https://pixabay.com/videos/id-286278/"
+  },
+  "nasa:PIA03653": {
+   "url": "https://images-assets.nasa.gov/image/PIA03653/PIA03653~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA03653",
+   "title": "The Milky Way Center Aglow with Dust"
+  },
+  "nasa:PIA13932": {
+   "url": "https://images-assets.nasa.gov/image/PIA13932/PIA13932~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA13932",
+   "title": "Stars Gather in Downtown Milky Way"
+  },
+  "nasa:PIA04921": {
+   "url": "https://images-assets.nasa.gov/image/PIA04921/PIA04921~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA04921",
+   "title": "Andromeda Galaxy"
+  },
+  "nasa:PIA26276": {
+   "url": "https://images-assets.nasa.gov/image/PIA26276/PIA26276~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA26276",
+   "title": "The Infrared Face of the Andromeda Galaxy"
+  },
+  "nasa:PIA12832": {
+   "url": "https://images-assets.nasa.gov/image/PIA12832/PIA12832~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/UCLA",
+   "page": "https://images.nasa.gov/details/PIA12832",
+   "title": "Our Neighbor Andromeda"
+  },
+  "nasa:PIA25163": {
+   "url": "https://images-assets.nasa.gov/image/PIA25163/PIA25163~large.jpg",
+   "sec": 0,
+   "by": "ESA/NASA/JPL-Caltech/GBT/WSRT/IRAM/C. Clark (STScI)",
+   "page": "https://images.nasa.gov/details/PIA25163",
+   "title": "Andromeda Galaxy Imaged by Herschel, Planck, IRAS, COBE"
+  },
+  "nasa:GSFC_20171208_Archive_e000833": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000833/GSFC_20171208_Archive_e000833~large.jpg",
+   "sec": 0,
+   "by": "NASA, ESA, and G. Bacon (STScI)",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000833",
+   "title": "Hubble's High-Definition Panoramic View of the Andromeda Galaxy"
+  },
+  "pb:223181": {
+   "url": "https://cdn.pixabay.com/video/2024/07/25/223181_medium.mp4",
+   "sec": 18,
+   "by": "doktorkleinmusic",
+   "page": "https://pixabay.com/videos/id-223181/"
+  },
+  "pb:37713": {
+   "url": "https://cdn.pixabay.com/video/2020/04/30/37713-414754681_medium.mp4",
+   "sec": 30,
+   "by": "Luis_Humanoide",
+   "page": "https://pixabay.com/videos/id-37713/"
+  },
+  "pb:139105": {
+   "url": "https://cdn.pixabay.com/video/2022/11/15/139105-771366013_medium.mp4",
+   "sec": 8,
+   "by": "AiVreaSaStii",
+   "page": "https://pixabay.com/videos/id-139105/"
+  },
+  "pb:107189": {
+   "url": "https://cdn.pixabay.com/video/2022/02/08/107189-678129960_medium.mp4",
+   "sec": 60,
+   "by": "Placidplace",
+   "page": "https://pixabay.com/videos/id-107189/"
+  },
+  "nasa:GSFC_20171208_Archive_e001099": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001099/GSFC_20171208_Archive_e001099~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001099",
+   "title": "Neutron Stars Rip Each Other Apart to Form Black Hole"
+  },
+  "nasa:GSFC_20171208_Archive_e001098": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001098/GSFC_20171208_Archive_e001098~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001098",
+   "title": "Neutron Stars Rip Each Other Apart to Form Black Hole"
+  },
+  "nasa:GSFC_20171208_Archive_e001100": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001100/GSFC_20171208_Archive_e001100~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001100",
+   "title": "Neutron Stars Rip Each Other Apart to Form Black Hole"
+  },
+  "nasa:GSFC_20171208_Archive_e001101": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001101/GSFC_20171208_Archive_e001101~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001101",
+   "title": "Neutron Stars Rip Each Other Apart to Form Black Hole"
+  },
+  "pb:163990": {
+   "url": "https://cdn.pixabay.com/video/2023/05/21/163990-828840020_medium.mp4",
+   "sec": 25,
+   "by": "adege",
+   "page": "https://pixabay.com/videos/id-163990/"
+  },
+  "pb:169991": {
+   "url": "https://cdn.pixabay.com/video/2023/07/04/169991-842348783_medium.mp4",
+   "sec": 21,
+   "by": "Engin_Akyurt",
+   "page": "https://pixabay.com/videos/id-169991/"
+  },
+  "pb:346395": {
+   "url": "https://cdn.pixabay.com/video/2026/04/14/346395_medium.mp4",
+   "sec": 11,
+   "by": "JoshuaWoroniecki",
+   "page": "https://pixabay.com/videos/id-346395/"
+  }
+ },
+ "avoid": [
+  "pb:6797",
+  "pb:6044",
+  "pb:15795",
+  "pb:131503",
+  "pb:32117",
+  "pb:218098"
+ ]
+}

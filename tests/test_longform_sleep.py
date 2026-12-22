@@ -1,0 +1,176 @@
+"""Sleep documentaries: header parsing, defaults, order, used-episode skip, unique openings, pinned clips, two crons a week."""
+import datetime as dt, itertools, json, re, sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+import catchup, longform_sleep as L, report
+
+SENT = re.compile(r"(?<=[.!?])\s+")
+PARA = "This is a calm first sentence about the thing itself. " * 6
+
+
+def write(d, name, head="", body=None):
+    p = d / f"{name}.md"
+    p.write_text(f"# The {name} story\n{head}\n## One\nvisuals: a b, c d\n\n{body or PARA}\n\n## Two\nvisuals: e f\n\n{PARA}\n", encoding="utf-8")
+    return p
+
+
+@pytest.fixture
+def box(tmp_path, monkeypatch):
+    monkeypatch.setattr(L, "SLEEP_DIR", tmp_path); monkeypatch.setattr(L, "STATE", tmp_path / "state.json")
+    monkeypatch.setattr(L, "EP_WORDS", 10)
+    return tmp_path
+
+
+def test_header_parsing(box):
+    ep = L.load_episode(write(box, "007-x", "order: 7\ntitle: Why X | {length} Space Documentary for Sleep\nalt_title: Alt\n"
+                              "thumb_text: X FADES\nintro: First one: here. Second one.\nintro_visual: big star\ntags: a, b c\n"
+                              "sources:\n- NASA: https://nasa.gov/x\n- ESA: https://esa.int/y\n"))
+    assert (ep["order"], ep["alt_title"], ep["thumb_text"], ep["intro_visual"]) == (7, "Alt", "X FADES", "big star")
+    assert ep["name"] == "The 007-x story" and ep["title"].startswith("Why X | {length}")
+    assert ep["intro"] == "First one: here. Second one." and ep["tags"] == ["a", "b c"]
+    assert ep["sources"] == ["NASA: https://nasa.gov/x", "ESA: https://esa.int/y"]
+    assert [c["title"] for c in ep["chapters"]] == ["One", "Two"]
+
+
+def test_defaults_without_headers(box):
+    ep = L.load_episode(write(box, "008-plain"))
+    assert ep["order"] == 50 and ep["title"] == "The 008-plain story | {length} Documentary for Sleep"
+    assert ep["intro_visual"] == "a b" and ep["thumb_text"] and ep["intro"] and ep["sources"] == [] and ep["tags"] == []
+    text = json.dumps(ep) + L.describe(ep, [(0, "Intro")])
+    for old in ("FACTS TO FALL ASLEEP", "calm ocean waves", "MINUTES OF CALM", "Get comfortable", "#asmr"):
+        assert old.lower() not in text.lower()
+
+
+def test_visuals_apply_to_the_paragraphs_below(box):
+    ep = L.load_episode(write(box, "009-v", body=f"{PARA}\n\nvisuals: ring nebula\n{PARA}"))
+    vis = [l["visual"] for l in ep["chapters"][0]["lines"]]
+    k = vis.index("ring nebula")
+    assert set(vis[:k]) == {"a b", "c d"} and set(vis[k:]) == {"ring nebula"}
+
+
+def test_order_then_file_name_and_used_skip(box):
+    write(box, "001-a", "order: 9"); write(box, "002-b", "order: 2"); write(box, "003-c", "order: 9")
+    seen = []
+    for _ in range(4):
+        ep = L.next_episode(); seen.append(ep and ep["id"])
+        L.STATE.write_text(json.dumps({"made": [{"episode": x} for x in seen] + [{"title": "an old mix, no episode"}]}))
+    assert seen == ["002-b", "001-a", "003-c", None]
+
+
+def test_short_episode_does_not_stall_the_queue(box, monkeypatch):
+    monkeypatch.setattr(L, "EP_WORDS", 150)
+    write(box, "001-short", "order: 1"); write(box, "002-long", "order: 2", body=PARA * 4)
+    assert L.next_episode()["id"] == "002-long"
+
+
+def test_real_episodes_order_and_headers():
+    eps = L.episodes(); ids = [e["id"][:3] for e in eps]
+    assert ids[:3] == ["002", "001", "006"] and [i for i in ids if i in ("003", "004", "005")] == ids[-3:]
+    subject = {"002": "Space", "001": "Ocean", "006": "Nature", "003": "History", "004": "History", "005": "History"}
+    for e in eps:
+        t = e["title"].replace("{length}", "1.5 Hour")
+        assert re.fullmatch(r".+ \| \{length\} \w+ Documentary for Sleep", e["title"]) and len(t) <= 100, e["id"]
+        if e["id"][:3] in subject: assert f" {subject[e['id'][:3]]} Documentary" in t
+        assert 2 <= len(e["thumb_text"].split()) <= 4, e["id"]
+        assert 2 <= len(SENT.split(e["intro"])) <= 3, e["id"]
+        assert e["sources"] and all("https://" in s for s in e["sources"]), e["id"]
+        assert not re.search("[\u2013\u2014]", (L.SLEEP_DIR / f"{e['id']}.md").read_text(encoding="utf-8")), e["id"]
+
+
+def test_openings_share_no_sentence():
+    eps = {e["id"]: {s.lower() for s in SENT.split(e["intro"])} for e in L.episodes()}
+    for a, b in itertools.combinations(eps, 2):
+        assert not eps[a] & eps[b], (a, b)
+    assert "get comfortable" not in " ".join(itertools.chain(*eps.values()))
+
+
+def test_length_word_and_timestamps():
+    assert [L.length_word(m * 60) for m in (45, 56, 64, 74, 91, 118, 135)] == \
+        ["45 Minute", "1 Hour", "1 Hour", "1 Hour", "1.5 Hour", "2 Hour", "2 Hour"]
+    assert [L.stamp_of(s) for s in (0, 307, 3599, 3849)] == ["0:00", "5:07", "59:59", "1:04:09"]
+
+
+def test_description(box):
+    ep = L.load_episode(write(box, "010-d", "intro: Hello there. Bye.\nsources:\n- NASA: https://nasa.gov/x"))
+    d = L.describe(ep, [(0.0, "Intro"), (20.4, "One"), (3700, "Two")], "Stock video: Pixabay.")
+    assert "0:00 Intro\n0:20 One\n1:01:40 Two" in d and "- NASA: https://nasa.gov/x" in d
+    assert "AI voice" in d and "researched and checked" in d and "#asmr" not in d and "Stock video: Pixabay." in d
+    assert "Sources and" not in L.describe(dict(ep, sources=[]), [(0, "Intro")])
+
+    long = L.describe(ep, [(0, "Intro")], "Credits: " + "; ".join(f"Somebody number {i}" for i in range(400)))
+    assert len(long.encode()) <= 4900 and long.endswith("and others.\n\n#sleep #documentary") and "- NASA:" in long
+
+
+def clips(box, monkeypatch, data, dead=()):
+    (box / "clips").mkdir(); (box / "clips" / "ep.json").write_text(json.dumps(data))
+    calls = []
+
+    def search(q, dur, tmp, used, *a):
+        calls.append(q); used.add(("pb", 100 + len(calls))); return Path("searched.mp4")
+    c = L.Clips("ep", box, search)
+
+    def fetch(cid):
+        if cid in dead: raise RuntimeError("404")
+        return Path(cid)
+    monkeypatch.setattr(c, "fetch", fetch)
+    return c, calls
+
+
+def test_pinned_clips_rotate_and_prefer_long_enough(box, monkeypatch):
+    c, calls = clips(box, monkeypatch, {"pins": {"nebula": ["pb:1", "nasa:2", "pb:3"]},
+                                        "clips": {"pb:1": {"url": "u", "sec": 20}, "nasa:2": {"url": "u", "sec": 0, "by": "NASA/ESA"}, "pb:3": {"url": "u", "sec": 5}}})
+    got = [str(c("nebula", 9, box, set())) for _ in range(3)]
+    assert got == ["pb:1", "nasa:2", "pb:3"] and not calls  # the 5 s clip last
+    assert "NASA/ESA" in c.credit() and "Pixabay" in c.credit()
+
+
+def test_dead_pin_falls_back_to_search_without_banned_or_repeated_clips(box, monkeypatch):
+    c, calls = clips(box, monkeypatch, {"pins": {"sun": ["pb:1"]}, "clips": {"pb:1": {"url": "u", "sec": 20}}, "avoid": ["pb:666"]}, dead={"pb:1"})
+    used = set(); assert str(c("sun", 9, box, used)) == "searched.mp4" and calls == ["sun"] and ("pb", 666) in used
+    used = set(); c("moon", 9, box, used)
+    assert ("pb", 101) in used  # shown before in this episode
+    assert [x["how"] for x in c.log] == ["searched", "searched"]
+
+
+def test_nasa_still_falls_back_to_the_original_size(box, monkeypatch):
+    url = "https://images-assets.nasa.gov/image/A/A~large.jpg"
+    (box / "clips").mkdir(); (box / "clips" / "ep.json").write_text(json.dumps({"clips": {"nasa:A": {"url": url}}}))
+    asked = []
+
+    class R:
+        def __init__(self, ok): self.ok, self.content = ok, b"x"
+        def raise_for_status(self):
+            if not self.ok: raise RuntimeError("403")
+    monkeypatch.setattr(L.facts.requests, "get", lambda u, **k: asked.append(u) or R(False))
+    with pytest.raises(RuntimeError): L.Clips("ep", box).fetch("nasa:A")
+    assert [u.rsplit("~")[-1] for u in asked] == ["large.jpg", "orig.jpg", "medium.jpg"]
+
+
+def test_pin_files_are_complete():
+    for p in (ROOT / "scripts" / "sleep" / "clips").glob("*.json"):
+        d = json.loads(p.read_text(encoding="utf-8")); ep = L.load_episode(L.SLEEP_DIR / f"{p.stem}.md")
+        terms = {ep["intro_visual"]} | {l["visual"] for c in ep["chapters"] for l in c["lines"]}
+        assert terms <= set(d["pins"]), terms - set(d["pins"])
+        for q, ids in d["pins"].items():
+            assert ids and all(d["clips"][i]["url"].startswith("https://") for i in ids), q
+            assert not set(ids) & set(d.get("avoid", [])), q
+        assert all(c.get("by") for i, c in d["clips"].items() if i.startswith("nasa:"))
+
+
+def test_two_crons_a_week_reach_catchup_and_report(monkeypatch):
+    assert catchup.crons_of("longform-sleep.yml") == ["23 15 * * 2,5"]
+    for day in (22, 25):  # Tue 22 and Fri 25 Dec 2026: a dropped run is dispatched once the grace has passed
+        now = dt.datetime(2026, 12, day, 22, 0, tzinfo=dt.timezone.utc); sent = []
+        monkeypatch.setattr(catchup, "NOW", now)
+        monkeypatch.setattr(catchup, "LONG", {"longform-sleep.yml": ("none.json", "sleep")})
+        monkeypatch.setattr(catchup, "api", lambda path, data=None: sent.append((path, data)) if data else {"workflow_runs": []})
+        catchup.longform()
+        assert sent == [("actions/workflows/longform-sleep.yml/dispatches", {"ref": "main", "inputs": {"upload": "true"}})]
+    start = dt.datetime(2026, 12, 21, tzinfo=dt.timezone.utc)
+    wf = report.WF_DIR / "longform-sleep.yml"
+    assert sum(report.cron_fires(c, start, start + dt.timedelta(days=7)) for c in report.workflow_crons(wf)) == 2
+    assert report.FORMAT_WF["longform_sleep"] == "longform-sleep.yml"
