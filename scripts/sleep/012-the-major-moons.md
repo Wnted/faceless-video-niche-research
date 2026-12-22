@@ -77,7 +77,7 @@ That same pull is drawing the moon down. In every hundred years Phobos settles n
 
 There may be visitors sooner than that. In October of twenty twenty-six the Japanese space agency launched a mission called Martian Moons Exploration, or MMX, from the island of Tanegashima. The plan is to land here, gather at least ten grams of the powder, about as much as a heaped spoonful, and have it back on Earth in twenty thirty-one. Then someone in a clean room will be able to say where this moon came from. It may be a captured asteroid. It may be rubble from some old collision with Mars. For now either answer is allowed.
 
-While you have been sitting, the planet has rolled through most of a day beneath you. The polar cap has come into view and gone. The shadow line is creeping toward the chair, and with it the cold.
+While you have been sitting, you have been carried most of the way around the planet. The great canyon has come into view and gone. The shadow line is creeping toward the chair, and with it the cold.
 
 For the notebook, then, something like this. Small, low, in a hurry, slowly coming down to land. Bring a blanket for the shady side.
 
@@ -86,7 +86,7 @@ visuals: Deimos Mars Reconnaissance Orbiter HiRISE color, Deimos and Phobos size
 
 After all that rushing about, the second moon of Mars is a relief. Deimos is farther out and half the size, about seven and a half miles across, and it takes some thirty hours to go around. Nothing here is in a hurry. It is the sort of place where a clock would seem impolite.
 
-The path it follows is very nearly a perfect circle, twelve and a half thousand miles above the ground. That is far enough to see Mars whole. The planet hangs in front of the chair, a warm orange globe with a white cap, and you can find the great volcanoes on it as small round stains. In thirty hours Mars has almost turned once beneath you, but not quite. So for somebody down on the plains, Deimos rises, and then lingers in the sky for days before it sets. A guest who is slow to leave, and no trouble at all.
+The path it follows is very nearly a perfect circle, twelve and a half thousand miles above the ground. That is far enough to see Mars whole. The planet hangs in front of the chair, a warm orange globe with a white cap, and you can find the great volcanoes on it as small round stains. In thirty hours Mars has turned once beneath you, and a little more. So for somebody down on the plains, Deimos rises, and then lingers in the sky for days before it sets. A guest who is slow to leave, and no trouble at all.
 
 The two brothers were made of much the same stuff, by the look of them, but they have aged differently. Phobos is all grooves and bruises. Deimos is smooth. Its loose soil has filled the craters nearly to the brim, so that the ground seems to be lying under a drift of old snow. In places that blanket may be more than three hundred feet thick. Press your hand to it and the print would stay, soft edged and exact.
 
@@ -156,7 +156,7 @@ Think of it, though, as you sit there. Your boots are on the ice. Under the ice 
 
 It does creak, or at any rate it moves. In some regions the surface has broken into blocks, the way ice breaks on a river in spring, and the blocks have drifted, turned, tilted, and frozen fast again in their new positions. You can match the edges by eye, like a puzzle that was nearly finished when somebody nudged the table. Astronomers call this chaos terrain. It looks peaceful enough now.
 
-There are few craters, and that tells its own story. The face of Europa is on average between forty and ninety million years old. This sounds a great age until you set it beside the age of the moon itself, which is about four and a half billion years. Something has been smoothing the sheets.
+There are few craters, and that tells its own story. The face of Europa is on average between forty and ninety million years old. This sounds a great age until you set it beside the age of the moon itself, which is a little more than four and a half billion years. Something has been smoothing the sheets.
 
 How thick the ice really is remains a matter for discussion. When Juno passed over in twenty twenty-two it listened to the faint natural warmth coming up through the shell, and in the part it could see, the answer came out at about eighteen miles. A thicker shell makes the ocean harder to reach, and makes it harder for anything on the surface to find its way down. It also makes a very solid floor for a chair.
 
@@ -553,7 +553,7 @@ Put the chair down near the head of a valley. You have become good at this. You 
 
 Here too there may be some water that has not yet frozen. In twenty twenty-three a team from NASA went over the old Voyager measurements, with everything that has been learned since from other icy worlds. They concluded that as many as four of the big moons here may still have a layer of ocean inside. It would lie deep down, between the rock and the ice, and be kept from freezing by salt and ammonia, much as we salt a road. Titania and her neighbor Oberon might have the warmest of them.
 
-Four oceans, then, where a generation ago there were supposed to be none. It seems to be the natural state of a moon to have something going on that it doesn't mention.
+Four oceans, perhaps, where a generation ago there were supposed to be none. It seems to be the natural state of a moon to have something going on that it doesn't mention.
 
 Then there is the dust. The Hubble telescope was used not long ago to compare the front and back of each of these moons, the side that leads and the side that follows. On Titania the front was the darker. A number of small, ragged moons go around much farther out, and dust gets knocked off them, and drifts inward, and Titania and Oberon run into it as they go. They collect it on their faces, like people walking in a light rain. The inner moons are sheltered behind them and stay clean. One is reminded of the elder children in a family, going first through the wet grass.
 
