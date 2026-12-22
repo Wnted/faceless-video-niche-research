@@ -1,0 +1,5241 @@
+[
+ {
+  "id": "space-01",
+  "theme": "Space",
+  "q": "Why does the Moon shine at night?",
+  "options": [
+   "It glows from inner heat",
+   "It reflects city lights",
+   "It burns gas",
+   "It reflects sunlight"
+  ],
+  "answer": "It reflects sunlight",
+  "difficulty": 1,
+  "why": "Its surface is so dark that it bounces back only about a tenth of what hits it.",
+  "source": "https://science.nasa.gov/moon/moonlight/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-02",
+  "theme": "Space",
+  "q": "What are Saturn's rings mostly made of?",
+  "options": [
+   "Hot gas",
+   "Solid iron",
+   "Water ice",
+   "Molten rock"
+  ],
+  "answer": "Water ice",
+  "difficulty": 1,
+  "why": "The pieces mostly range from tiny grains to chunks as big as a house.",
+  "source": "https://science.nasa.gov/saturn/facts/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-03",
+  "theme": "Space",
+  "q": "Which force keeps Earth circling the Sun?",
+  "options": [
+   "Magnetism",
+   "Gravity",
+   "Friction",
+   "Electricity"
+  ],
+  "answer": "Gravity",
+  "difficulty": 1,
+  "why": "Without it, our planet would fly off through space in a straight line.",
+  "source": "https://spaceplace.nasa.gov/what-is-gravity/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🌍"
+ },
+ {
+  "id": "space-04",
+  "theme": "Space",
+  "q": "What gives Mars its red color?",
+  "options": [
+   "Hot lava",
+   "Red plants",
+   "Copper in its rocks",
+   "Rust in its dust"
+  ],
+  "answer": "Rust in its dust",
+  "difficulty": 1,
+  "why": "Iron in the rocks reacted with water and oxygen, then wind spread the powder everywhere.",
+  "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Have_we_been_wrong_about_why_Mars_is_red",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-05",
+  "theme": "Space",
+  "q": "How long does sunlight take to reach Earth?",
+  "options": [
+   "About 8 days",
+   "About 8 hours",
+   "About 8 seconds",
+   "About 8 minutes"
+  ],
+  "answer": "About 8 minutes",
+  "difficulty": 1,
+  "why": "If the Sun suddenly vanished, we would still see it shining until that last light arrived.",
+  "source": "https://gracefo.jpl.nasa.gov/news/5/what-is-gravity/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-06",
+  "theme": "Space",
+  "q": "What is a shooting star usually?",
+  "options": [
+   "A space rock burning up",
+   "A dying star",
+   "A falling satellite",
+   "A passing comet"
+  ],
+  "answer": "A space rock burning up",
+  "difficulty": 1,
+  "why": "Most are pebble sized or smaller, and the bright streak is glowing hot air.",
+  "source": "https://spaceplace.nasa.gov/asteroid-or-meteor/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-07",
+  "theme": "Space",
+  "q": "What is Jupiter's Great Red Spot?",
+  "options": [
+   "A red ocean",
+   "A giant storm",
+   "A huge volcano",
+   "A deep crater"
+  ],
+  "answer": "A giant storm",
+  "difficulty": 1,
+  "why": "It is wider than our whole planet, and astronomers have watched it for at least 150 years.",
+  "source": "https://www.nasa.gov/centers-and-facilities/goddard/jupiters-great-red-spot-a-swirling-mystery/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-08",
+  "theme": "Space",
+  "q": "What blocks the Sun during a total solar eclipse?",
+  "options": [
+   "Mercury",
+   "Venus",
+   "The Moon",
+   "A thick cloud"
+  ],
+  "answer": "The Moon",
+  "difficulty": 1,
+  "why": "The Sun is 400 times wider but also 400 times farther away, so both look equally big.",
+  "source": "https://spaceplace.nasa.gov/total-solar-eclipse/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-09",
+  "theme": "Space",
+  "q": "What are comets mostly made of?",
+  "options": [
+   "Ice and dust",
+   "Burning gas",
+   "Solid iron",
+   "Molten rock"
+  ],
+  "answer": "Ice and dust",
+  "difficulty": 1,
+  "why": "They are frozen leftovers from the time the planets formed, about 4.6 billion years ago.",
+  "source": "https://spaceplace.nasa.gov/comets/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-10",
+  "theme": "Space",
+  "q": "What kind of animal was Laika, sent into orbit in 1957?",
+  "options": [
+   "Mouse",
+   "Cat",
+   "Monkey",
+   "Dog"
+  ],
+  "answer": "Dog",
+  "difficulty": 1,
+  "why": "She was a small, calm stray picked up from the streets of Moscow.",
+  "source": "https://www.space.com/laika-space-dog",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🚀"
+ },
+ {
+  "id": "space-11",
+  "theme": "Space",
+  "q": "Which country launched Sputnik, the first satellite, in 1957?",
+  "options": [
+   "United States",
+   "China",
+   "Germany",
+   "Soviet Union"
+  ],
+  "answer": "Soviet Union",
+  "difficulty": 1,
+  "why": "It was only the size of a beach ball, yet radio hobbyists around the world heard it beeping.",
+  "source": "https://airandspace.si.edu/stories/editorial/what-was-sputnik-and-why-was-it-important-space-age-begins",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-12",
+  "theme": "Space",
+  "q": "How many planets are in our solar system?",
+  "options": [
+   "8",
+   "9",
+   "7",
+   "10"
+  ],
+  "answer": "8",
+  "difficulty": 1,
+  "why": "There were nine until 2006, when astronomers agreed on a definition that Pluto did not meet.",
+  "source": "https://www.loc.gov/everyday-mysteries/astronomy/item/why-is-pluto-no-longer-a-planet/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "9",
+  "image_key": "emoji:🔭"
+ },
+ {
+  "id": "space-13",
+  "theme": "Space",
+  "q": "What is Orion in the night sky?",
+  "options": [
+   "A constellation",
+   "A spiral galaxy",
+   "A bright comet",
+   "A giant planet"
+  ],
+  "answer": "A constellation",
+  "difficulty": 1,
+  "why": "Its belt stars look like neighbors, yet one is hundreds of light years farther away.",
+  "source": "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question9.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-14",
+  "theme": "Space",
+  "q": "What does a light-year measure?",
+  "options": [
+   "Time",
+   "Brightness",
+   "Speed",
+   "Distance"
+  ],
+  "answer": "Distance",
+  "difficulty": 1,
+  "why": "One equals about six trillion miles, which keeps the numbers between stars short enough to use.",
+  "source": "https://spaceplace.nasa.gov/light-year/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Time"
+ },
+ {
+  "id": "space-15",
+  "theme": "Space",
+  "q": "What made most of the craters on the Moon?",
+  "options": [
+   "Moonquakes",
+   "Exploding volcanoes",
+   "Space rocks hitting it",
+   "Ancient rivers"
+  ],
+  "answer": "Space rocks hitting it",
+  "difficulty": 1,
+  "why": "With no wind or rain to wear them down, some have barely changed since they formed.",
+  "source": "https://spaceplace.nasa.gov/craters/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-16",
+  "theme": "Space",
+  "q": "Which planet does NASA's Curiosity rover explore?",
+  "options": [
+   "Mercury",
+   "Mars",
+   "Jupiter",
+   "Venus"
+  ],
+  "answer": "Mars",
+  "difficulty": 1,
+  "why": "After one year there, it hummed Happy Birthday to itself with a soil testing instrument.",
+  "source": "https://svs.gsfc.nasa.gov/11331",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-17",
+  "theme": "Space",
+  "q": "Which sport did Alan Shepard play on the Moon in 1971?",
+  "options": [
+   "Baseball",
+   "Tennis",
+   "Golf",
+   "Basketball"
+  ],
+  "answer": "Golf",
+  "difficulty": 1,
+  "why": "He fixed a six iron head onto the handle of a tool made for scooping up rocks.",
+  "source": "https://www.usga.org/content/usga/home-page/articles/2021/02/shepard-moon-club-50th-anniversary-usga-museum.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🚀"
+ },
+ {
+  "id": "space-18",
+  "theme": "Space",
+  "q": "What causes the northern lights?",
+  "options": [
+   "Moonlight on ice",
+   "Distant lightning",
+   "Glowing volcanic ash",
+   "Particles from the Sun"
+  ],
+  "answer": "Particles from the Sun",
+  "difficulty": 1,
+  "why": "Oxygen high above us glows green or red, while nitrogen glows blue and purple.",
+  "source": "https://spaceplace.nasa.gov/aurora/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-19",
+  "theme": "Space",
+  "q": "Why do astronauts float on the space station?",
+  "options": [
+   "The Moon pulls them up",
+   "There is no gravity up there",
+   "They are always falling",
+   "The air is too thin"
+  ],
+  "answer": "They are always falling",
+  "difficulty": 2,
+  "why": "Earth still pulls on them almost as hard as on the ground, only about ten percent less.",
+  "source": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "There is no gravity up there",
+  "image_key": "emoji:🚀"
+ },
+ {
+  "id": "space-20",
+  "theme": "Space",
+  "q": "What causes summer and winter?",
+  "options": [
+   "Changes in the Sun's heat",
+   "Earth's tilted axis",
+   "The pull of the Moon",
+   "Distance from the Sun"
+  ],
+  "answer": "Earth's tilted axis",
+  "difficulty": 2,
+  "why": "We are actually closest to the Sun in January, in the middle of the northern winter.",
+  "source": "https://spaceplace.nasa.gov/seasons/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Distance from the Sun"
+ },
+ {
+  "id": "space-21",
+  "theme": "Space",
+  "q": "What color does the Sun look from space?",
+  "options": [
+   "Red",
+   "Yellow",
+   "Orange",
+   "White"
+  ],
+  "answer": "White",
+  "difficulty": 2,
+  "why": "It sends out every color at once, and our eyes blend them all together.",
+  "source": "https://science.gsfc.nasa.gov/attic/eclipse2017.gsfc.nasa.gov/what-color-sun.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Yellow"
+ },
+ {
+  "id": "space-22",
+  "theme": "Space",
+  "q": "Which way does a comet's tail point, coming or going?",
+  "options": [
+   "Straight behind the comet",
+   "Toward the nearest planet",
+   "Away from the Sun",
+   "Toward the Sun"
+  ],
+  "answer": "Away from the Sun",
+  "difficulty": 2,
+  "why": "The solar wind pushes it, so a departing comet actually travels with its tail in front.",
+  "source": "https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/comets_answer.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Straight behind the comet"
+ },
+ {
+  "id": "space-23",
+  "theme": "Space",
+  "q": "On which planet does the Sun rise in the west?",
+  "options": [
+   "Venus",
+   "Saturn",
+   "Jupiter",
+   "Mars"
+  ],
+  "answer": "Venus",
+  "difficulty": 2,
+  "why": "It spins backward, and so slowly that one full turn takes longer than its year.",
+  "source": "https://spaceplace.nasa.gov/all-about-venus/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🌅"
+ },
+ {
+  "id": "space-24",
+  "theme": "Space",
+  "q": "Why do we always see the same side of the Moon?",
+  "options": [
+   "It never spins at all",
+   "Its spin matches its orbit",
+   "Its far side is always dark",
+   "It only comes out at night"
+  ],
+  "answer": "Its spin matches its orbit",
+  "difficulty": 2,
+  "why": "Earth's pull stretched the young Moon and slowed it down until the two movements locked together.",
+  "source": "https://science.nasa.gov/moon/tidal-locking/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "It never spins at all"
+ },
+ {
+  "id": "space-25",
+  "theme": "Space",
+  "q": "How can an astronaut's height change in orbit?",
+  "options": [
+   "Up to 3 percent taller",
+   "Up to 15 percent taller",
+   "Up to 15 percent shorter",
+   "Up to 3 percent shorter"
+  ],
+  "answer": "Up to 3 percent taller",
+  "difficulty": 2,
+  "why": "With no weight pressing down, the spine stretches, so spacecraft seats need extra headroom.",
+  "source": "https://ntrs.nasa.gov/search.jsp?R=20110023150",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🚀"
+ },
+ {
+  "id": "space-26",
+  "theme": "Space",
+  "q": "Which planet has the shortest day?",
+  "options": [
+   "Mars",
+   "Mercury",
+   "Earth",
+   "Jupiter"
+  ],
+  "answer": "Jupiter",
+  "difficulty": 2,
+  "why": "The biggest planet spins once in under ten hours, which makes its middle bulge outward.",
+  "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Mercury"
+ },
+ {
+  "id": "space-27",
+  "theme": "Space",
+  "q": "Which moon has hundreds of active volcanoes?",
+  "options": [
+   "Io",
+   "Titan",
+   "Europa",
+   "Callisto"
+  ],
+  "answer": "Io",
+  "difficulty": 2,
+  "why": "Jupiter and two neighboring moons keep tugging it out of shape, and that friction heats its insides.",
+  "source": "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🌋"
+ },
+ {
+  "id": "space-28",
+  "theme": "Space",
+  "q": "What made the Hubble telescope's first images blurry?",
+  "options": [
+   "A loose camera",
+   "A misshapen mirror",
+   "A solar storm",
+   "A dirty lens"
+  ],
+  "answer": "A misshapen mirror",
+  "difficulty": 2,
+  "why": "The error was a fiftieth of a hair's width, and astronauts later corrected it in orbit.",
+  "source": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🔭"
+ },
+ {
+  "id": "space-29",
+  "theme": "Space",
+  "q": "What fills the lakes on Saturn's moon Titan?",
+  "options": [
+   "Molten lava",
+   "Liquid water",
+   "Liquid methane",
+   "Sulfuric acid"
+  ],
+  "answer": "Liquid methane",
+  "difficulty": 2,
+  "why": "It is so cold there that ordinary ice is as hard as rock.",
+  "source": "https://science.nasa.gov/saturn/moons/titan/facts/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Liquid water"
+ },
+ {
+  "id": "space-30",
+  "theme": "Space",
+  "q": "What do the Voyager probes carry as a message to aliens?",
+  "options": [
+   "A golden record",
+   "A silver coin",
+   "A glass globe",
+   "A steel time capsule"
+  ],
+  "answer": "A golden record",
+  "difficulty": 2,
+  "why": "It plays greetings in 55 languages, whale songs and a Chuck Berry hit.",
+  "source": "https://science.nasa.gov/mission/voyager/voyager-golden-record-overview/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:👽"
+ },
+ {
+  "id": "space-31",
+  "theme": "Space",
+  "q": "Why is the North Star so useful for finding north?",
+  "options": [
+   "It barely seems to move",
+   "It is the closest star",
+   "It is the brightest star",
+   "It shines only in winter"
+  ],
+  "answer": "It barely seems to move",
+  "difficulty": 2,
+  "why": "Our planet's axis points almost straight at it, so the other stars appear to circle around it.",
+  "source": "https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "It is the brightest star"
+ },
+ {
+  "id": "space-32",
+  "theme": "Space",
+  "q": "What color are the hottest stars?",
+  "options": [
+   "Orange",
+   "Blue",
+   "Yellow",
+   "Red"
+  ],
+  "answer": "Blue",
+  "difficulty": 2,
+  "why": "Red ones are actually the coolest, at only about a tenth of the temperature.",
+  "source": "https://science.nasa.gov/image-article/apod-1996-december-02-orions-star-colors/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Red"
+ },
+ {
+  "id": "space-33",
+  "theme": "Space",
+  "q": "How heavy is the asteroid belt compared with our Moon?",
+  "options": [
+   "10 times heavier",
+   "Much lighter",
+   "About the same",
+   "100 times heavier"
+  ],
+  "answer": "Much lighter",
+  "difficulty": 2,
+  "why": "Just four giant asteroids hold at least half of everything floating out there.",
+  "source": "https://nightsky.jpl.nasa.gov/media/documents/resources/ScaleAsteroidBelt.pdf",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "100 times heavier"
+ },
+ {
+  "id": "space-34",
+  "theme": "Space",
+  "q": "What do space station crews eat instead of sliced bread?",
+  "options": [
+   "Rice cakes",
+   "Croissants",
+   "Tortillas",
+   "Bagels"
+  ],
+  "answer": "Tortillas",
+  "difficulty": 2,
+  "why": "Loose crumbs float around the cabin and could damage equipment or get into someone's eyes.",
+  "source": "https://www.nasa.gov/history/space-station-20th-food-on-iss/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-35",
+  "theme": "Space",
+  "q": "What sits at the center of the Milky Way?",
+  "options": [
+   "A huge blue star",
+   "A neutron star",
+   "A giant black hole",
+   "An empty bubble"
+  ],
+  "answer": "A giant black hole",
+  "difficulty": 2,
+  "why": "It weighs as much as four million Suns, yet it would fit inside Mercury's orbit.",
+  "source": "https://heasarc.gsfc.nasa.gov/docs/objects/heapow/archive/compact_objects/sgra_eht.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-36",
+  "theme": "Space",
+  "q": "How many sunrises do space station crews see in 24 hours?",
+  "options": [
+   "6",
+   "16",
+   "2",
+   "60"
+  ],
+  "answer": "16",
+  "difficulty": 2,
+  "why": "They circle Earth every 90 minutes, moving about five miles every single second.",
+  "source": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🌅"
+ },
+ {
+  "id": "space-37",
+  "theme": "Space",
+  "q": "What made its first flight on Mars in 2021?",
+  "options": [
+   "A small helicopter",
+   "A jet plane",
+   "A robot glider",
+   "A hot air balloon"
+  ],
+  "answer": "A small helicopter",
+  "difficulty": 2,
+  "why": "It carried a scrap of wing fabric from the airplane the Wright brothers flew in 1903.",
+  "source": "https://www.jpl.nasa.gov/images/pia24291-swatch-of-wright-brothers-flyer-1-attached-to-mars-helicopter/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-38",
+  "theme": "Space",
+  "q": "What are the dark patches on the Moon?",
+  "options": [
+   "Dried up seas",
+   "Permanent shadows",
+   "Plains of old lava",
+   "Ancient forests"
+  ],
+  "answer": "Plains of old lava",
+  "difficulty": 2,
+  "why": "Early astronomers mistook them for oceans, so they still carry the Latin word for seas.",
+  "source": "https://science.nasa.gov/resource/wrinkle-ridge-in-mare-crisium/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Dried up seas"
+ },
+ {
+  "id": "space-39",
+  "theme": "Space",
+  "q": "What color glow surrounds the setting Sun on Mars?",
+  "options": [
+   "Purple",
+   "Red",
+   "Green",
+   "Blue"
+  ],
+  "answer": "Blue",
+  "difficulty": 3,
+  "why": "Martian dust grains are just the right size to let that part of the light through best.",
+  "source": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Red"
+ },
+ {
+  "id": "space-40",
+  "theme": "Space",
+  "q": "What was William Herschel's job when he discovered Uranus?",
+  "options": [
+   "Clockmaker",
+   "Musician",
+   "Priest",
+   "Doctor"
+  ],
+  "answer": "Musician",
+  "difficulty": 3,
+  "why": "He spotted it from his garden with a homemade telescope and first reported it as a comet.",
+  "source": "https://www.rmg.co.uk/stories/space-astronomy/astronomy/discovery-uranus",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🔭"
+ },
+ {
+  "id": "space-41",
+  "theme": "Space",
+  "q": "Who suggested the name Pluto in 1930?",
+  "options": [
+   "Walt Disney",
+   "An English schoolgirl",
+   "Albert Einstein",
+   "A Catholic priest"
+  ],
+  "answer": "An English schoolgirl",
+  "difficulty": 3,
+  "why": "Venetia Burney, aged eleven, said it over breakfast, and her grandfather told an astronomer.",
+  "source": "https://science.nasa.gov/people/venetia-burney-phair/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Walt Disney"
+ },
+ {
+  "id": "space-42",
+  "theme": "Space",
+  "q": "Which planet's largest moon orbits backward?",
+  "options": [
+   "Uranus",
+   "Saturn",
+   "Jupiter",
+   "Neptune"
+  ],
+  "answer": "Neptune",
+  "difficulty": 3,
+  "why": "Triton was probably an icy wanderer like Pluto until the planet's gravity captured it.",
+  "source": "https://science.nasa.gov/neptune/moons/triton/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Uranus"
+ },
+ {
+  "id": "space-43",
+  "theme": "Space",
+  "q": "Whose characters gave most of Uranus's moons their names?",
+  "options": [
+   "Charles Dickens",
+   "Geoffrey Chaucer",
+   "William Shakespeare",
+   "Homer"
+  ],
+  "answer": "William Shakespeare",
+  "difficulty": 3,
+  "why": "Puck, Juliet and Ophelia circle there, while Belinda comes from a poem by Alexander Pope.",
+  "source": "https://science.nasa.gov/uranus/facts/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-44",
+  "theme": "Space",
+  "q": "What was Valentina Tereshkova's job before cosmonaut training?",
+  "options": [
+   "Schoolteacher",
+   "Fighter pilot",
+   "Textile worker",
+   "Doctor"
+  ],
+  "answer": "Textile worker",
+  "difficulty": 3,
+  "why": "Her hobby was parachuting, and Vostok crews had to eject and land outside their capsules.",
+  "source": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/valentina_tereshkova_and_sally_ride_women_space_pioneers_nasa.pdf",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Fighter pilot"
+ },
+ {
+  "id": "space-45",
+  "theme": "Space",
+  "q": "What hit Apollo 12 less than a minute after launch?",
+  "options": [
+   "Lightning",
+   "A weather balloon",
+   "A small meteor",
+   "A flock of birds"
+  ],
+  "answer": "Lightning",
+  "difficulty": 3,
+  "why": "It struck twice and knocked out the main power, but flipping one switch restored the data.",
+  "source": "https://www.nasa.gov/history/afj/ap12fj/01launch_to_earth_orbit.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🚀"
+ },
+ {
+  "id": "space-46",
+  "theme": "Space",
+  "q": "What was Apollo 10's lunar module called?",
+  "options": [
+   "Aquarius",
+   "Snoopy",
+   "Intrepid",
+   "Eagle"
+  ],
+  "answer": "Snoopy",
+  "difficulty": 3,
+  "why": "The crew called their other spacecraft Charlie Brown, after the same newspaper comic strip.",
+  "source": "https://www.nasa.gov/image-article/apollo-10-command-module-charlie-brown/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Eagle"
+ },
+ {
+  "id": "space-47",
+  "theme": "Space",
+  "q": "Where did pieces of the Skylab station crash down in 1979?",
+  "options": [
+   "Western Australia",
+   "Northern Canada",
+   "Southern Argentina",
+   "Eastern Siberia"
+  ],
+  "answer": "Western Australia",
+  "difficulty": 3,
+  "why": "Nobody was hurt, and a local council jokingly fined NASA 400 dollars for littering.",
+  "source": "https://www.guinnessworldrecords.com/world-records/114725-first-fine-for-littering-from-space",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-48",
+  "theme": "Space",
+  "q": "Why did NASA crash its Cassini probe into Saturn in 2017?",
+  "options": [
+   "To avoid hitting a comet",
+   "To test a new engine",
+   "To sample Saturn's core",
+   "To protect Saturn's moons"
+  ],
+  "answer": "To protect Saturn's moons",
+  "difficulty": 3,
+  "why": "Hitchhiking microbes from Earth might have contaminated the hidden ocean on Enceladus.",
+  "source": "https://science.nasa.gov/mission/cassini/grand-finale/overview/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "To sample Saturn's core"
+ },
+ {
+  "id": "space-49",
+  "theme": "Space",
+  "q": "What is hidden in dark craters at Mercury's poles?",
+  "options": [
+   "Water ice",
+   "Molten lava",
+   "Living microbes",
+   "Salt lakes"
+  ],
+  "answer": "Water ice",
+  "difficulty": 3,
+  "why": "Daytime on Mercury can reach 800 degrees Fahrenheit, but those crater floors never see the Sun.",
+  "source": "https://www.jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-50",
+  "theme": "Space",
+  "q": "Which object squeezes a Sun's mass into a city's size?",
+  "options": [
+   "Red giant",
+   "Neutron star",
+   "Brown dwarf",
+   "White dwarf"
+  ],
+  "answer": "Neutron star",
+  "difficulty": 3,
+  "why": "A sugar cube of its material would weigh about a billion tons on Earth.",
+  "source": "https://science.nasa.gov/universe/neutron-stars-are-weird/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "White dwarf"
+ },
+ {
+  "id": "geography-01",
+  "theme": "World Geography",
+  "q": "Which continent has no countries on it?",
+  "options": [
+   "Australia",
+   "Europe",
+   "Antarctica",
+   "South America"
+  ],
+  "answer": "Antarctica",
+  "difficulty": 1,
+  "why": "More than fifty nations have signed a treaty that keeps it peaceful and bans military bases there.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/antarctica/ay.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-02",
+  "theme": "World Geography",
+  "q": "Which famous city sits on two continents?",
+  "options": [
+   "Dubai",
+   "Cairo",
+   "Istanbul",
+   "Athens"
+  ],
+  "answer": "Istanbul",
+  "difficulty": 1,
+  "why": "Only about three percent of Turkey lies in Europe, and this city straddles the dividing strait.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-03",
+  "theme": "World Geography",
+  "q": "Which river do nearly all Egyptians live close to?",
+  "options": [
+   "Congo",
+   "Jordan",
+   "Niger",
+   "Nile"
+  ],
+  "answer": "Nile",
+  "difficulty": 1,
+  "why": "Most of the country is so dry that huge areas have almost nobody living there.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/eg.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "flag:eg"
+ },
+ {
+  "id": "geography-04",
+  "theme": "World Geography",
+  "q": "Which US state is closest to Russia?",
+  "options": [
+   "Hawaii",
+   "Washington",
+   "Alaska",
+   "California"
+  ],
+  "answer": "Alaska",
+  "difficulty": 1,
+  "why": "Two islands there, one on each side of the border, sit less than three miles apart.",
+  "source": "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "flag:us"
+ },
+ {
+  "id": "geography-05",
+  "theme": "World Geography",
+  "q": "Which line circles the middle of the Earth?",
+  "options": [
+   "The equator",
+   "The Arctic Circle",
+   "The prime meridian",
+   "The Tropic of Cancer"
+  ],
+  "answer": "The equator",
+  "difficulty": 1,
+  "why": "One country is simply named after it, because Ecuador is the Spanish word for it.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ec.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-06",
+  "theme": "World Geography",
+  "q": "Which canal joins the Atlantic and Pacific oceans?",
+  "options": [
+   "Kiel Canal",
+   "Suez Canal",
+   "Panama Canal",
+   "Corinth Canal"
+  ],
+  "answer": "Panama Canal",
+  "difficulty": 1,
+  "why": "Ships climb eighty five feet up giant water steps, cross a lake, then go back down.",
+  "source": "https://pancanal.com/en/design-of-the-locks/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🚢"
+ },
+ {
+  "id": "geography-07",
+  "theme": "World Geography",
+  "q": "In which sea do swimmers float without even trying?",
+  "options": [
+   "Red Sea",
+   "Dead Sea",
+   "Black Sea",
+   "Baltic Sea"
+  ],
+  "answer": "Dead Sea",
+  "difficulty": 1,
+  "why": "It is almost ten times saltier than the ocean, and its shore is Asia's lowest land.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/jo.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-08",
+  "theme": "World Geography",
+  "q": "Which country shares its name with a whole continent?",
+  "options": [
+   "Brazil",
+   "Canada",
+   "Australia",
+   "India"
+  ],
+  "answer": "Australia",
+  "difficulty": 1,
+  "why": "It is also the largest country in the world without a single land border.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/as.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-09",
+  "theme": "World Geography",
+  "q": "What is the world's largest island?",
+  "options": [
+   "Madagascar",
+   "Borneo",
+   "Greenland",
+   "Iceland"
+  ],
+  "answer": "Greenland",
+  "difficulty": 1,
+  "why": "About four fifths of it lies under one giant ice sheet, so towns cling to the coast.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/gl.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-10",
+  "theme": "World Geography",
+  "q": "A quarter of which country lies below sea level?",
+  "options": [
+   "Netherlands",
+   "Ireland",
+   "Norway",
+   "Poland"
+  ],
+  "answer": "Netherlands",
+  "difficulty": 1,
+  "why": "Its highest mountain is an ocean away, on a small island in the Caribbean.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/nl.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-11",
+  "theme": "World Geography",
+  "q": "Mount Fuji is in which country?",
+  "options": [
+   "South Korea",
+   "Japan",
+   "China",
+   "Thailand"
+  ],
+  "answer": "Japan",
+  "difficulty": 1,
+  "why": "In 2023 mapmakers there recounted the islands and found twice as many as they thought.",
+  "source": "https://www.nippon.com/en/japan-data/h01615",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🗻"
+ },
+ {
+  "id": "geography-12",
+  "theme": "World Geography",
+  "q": "Which ocean lies between Africa and Australia?",
+  "options": [
+   "Atlantic Ocean",
+   "Indian Ocean",
+   "Arctic Ocean",
+   "Pacific Ocean"
+  ],
+  "answer": "Indian Ocean",
+  "difficulty": 1,
+  "why": "In its northern part, the surface currents turn around every year when the monsoon winds change.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/oceans/xo.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-13",
+  "theme": "World Geography",
+  "q": "Which Italian city uses boats instead of cars and buses?",
+  "options": [
+   "Venice",
+   "Rome",
+   "Florence",
+   "Milan"
+  ],
+  "answer": "Venice",
+  "difficulty": 1,
+  "why": "It stands on wooden stakes that have lasted centuries, partly because little oxygen reaches them in the mud.",
+  "source": "https://ancientengrtech.wisc.edu/venice/venice-content/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-14",
+  "theme": "World Geography",
+  "q": "Niagara Falls lies between the US and which country?",
+  "options": [
+   "Cuba",
+   "Bahamas",
+   "Mexico",
+   "Canada"
+  ],
+  "answer": "Canada",
+  "difficulty": 1,
+  "why": "In 1969 engineers shut off the American side for months to study the bare rock.",
+  "source": "https://www.dvidshub.net/news/printable/326866",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "flag:us"
+ },
+ {
+  "id": "geography-15",
+  "theme": "World Geography",
+  "q": "Machu Picchu is found in which country?",
+  "options": [
+   "Colombia",
+   "Mexico",
+   "Chile",
+   "Peru"
+  ],
+  "answer": "Peru",
+  "difficulty": 1,
+  "why": "Its main walls use no mortar at all, just stones cut to fit tightly together.",
+  "source": "https://www.history.com/articles/machu-picchu-construction",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-16",
+  "theme": "World Geography",
+  "q": "Which country is a long, thin strip beside the Pacific Ocean?",
+  "options": [
+   "Bolivia",
+   "Colombia",
+   "Chile",
+   "Ecuador"
+  ],
+  "answer": "Chile",
+  "difficulty": 1,
+  "why": "It stretches across 39 degrees of latitude, more than a fifth of the way from pole to pole.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ci.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-17",
+  "theme": "World Geography",
+  "q": "Crete and Santorini are islands in which country?",
+  "options": [
+   "Spain",
+   "Italy",
+   "Croatia",
+   "Greece"
+  ],
+  "answer": "Greece",
+  "difficulty": 1,
+  "why": "One of them is a volcano with such an explosive past that scientists still study it closely.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gr.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-18",
+  "theme": "World Geography",
+  "q": "Which mountains separate Spain from France?",
+  "options": [
+   "The Andes",
+   "The Pyrenees",
+   "The Alps",
+   "The Carpathians"
+  ],
+  "answer": "The Pyrenees",
+  "difficulty": 1,
+  "why": "A whole tiny country, Andorra, sits up there, squeezed in between its two big neighbors.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/an.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-19",
+  "theme": "World Geography",
+  "q": "Which ocean does the Amazon River flow into?",
+  "options": [
+   "Pacific Ocean",
+   "Indian Ocean",
+   "Atlantic Ocean",
+   "Southern Ocean"
+  ],
+  "answer": "Atlantic Ocean",
+  "difficulty": 2,
+  "why": "It begins high in Peru, near the opposite coast, then crosses nearly the whole continent.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/pe.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Pacific Ocean"
+ },
+ {
+  "id": "geography-20",
+  "theme": "World Geography",
+  "q": "Which country has the most lakes?",
+  "options": [
+   "Finland",
+   "United States",
+   "Sweden",
+   "Canada"
+  ],
+  "answer": "Canada",
+  "difficulty": 2,
+  "why": "It has at least two million, which is thought to beat all other countries put together.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Finland"
+ },
+ {
+  "id": "geography-21",
+  "theme": "World Geography",
+  "q": "Which country completely surrounds Lesotho?",
+  "options": [
+   "Botswana",
+   "South Africa",
+   "Mozambique",
+   "Namibia"
+  ],
+  "answer": "South Africa",
+  "difficulty": 2,
+  "why": "Little Lesotho is so high that even its lowest point is 1,400 meters above the sea.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/lt.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-22",
+  "theme": "World Geography",
+  "q": "What is the largest country in the world without a river?",
+  "options": [
+   "Kuwait",
+   "Saudi Arabia",
+   "United Arab Emirates",
+   "Libya"
+  ],
+  "answer": "Saudi Arabia",
+  "difficulty": 2,
+  "why": "It uses over ten times more water each year than its land naturally replaces.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Libya"
+ },
+ {
+  "id": "geography-23",
+  "theme": "World Geography",
+  "q": "What is the largest landlocked country in the world?",
+  "options": [
+   "Mongolia",
+   "Chad",
+   "Bolivia",
+   "Kazakhstan"
+  ],
+  "answer": "Kazakhstan",
+  "difficulty": 2,
+  "why": "The first satellite, Sputnik, took off from there in 1957, and Russia still rents the site.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/kz.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Mongolia"
+ },
+ {
+  "id": "geography-24",
+  "theme": "World Geography",
+  "q": "What is the driest continent?",
+  "options": [
+   "Antarctica",
+   "Africa",
+   "Asia",
+   "Australia"
+  ],
+  "answer": "Antarctica",
+  "difficulty": 2,
+  "why": "Even so, its ice holds more than half of all the fresh water on Earth.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/antarctica/ay.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Africa"
+ },
+ {
+  "id": "geography-25",
+  "theme": "World Geography",
+  "q": "Which city is the northernmost capital of any country?",
+  "options": [
+   "Reykjavik",
+   "Helsinki",
+   "Oslo",
+   "Stockholm"
+  ],
+  "answer": "Reykjavik",
+  "difficulty": 2,
+  "why": "Glaciers cover more ground in its country than in all of mainland Europe combined.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ic.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Oslo"
+ },
+ {
+  "id": "geography-26",
+  "theme": "World Geography",
+  "q": "Which lake is the deepest in the world?",
+  "options": [
+   "Lake Superior",
+   "Lake Baikal",
+   "Lake Titicaca",
+   "Lake Victoria"
+  ],
+  "answer": "Lake Baikal",
+  "difficulty": 2,
+  "why": "This one Russian lake holds about a fifth of all the unfrozen fresh surface water on Earth.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Lake Superior"
+ },
+ {
+  "id": "geography-27",
+  "theme": "World Geography",
+  "q": "What is Brazil named after?",
+  "options": [
+   "A tree",
+   "A river",
+   "A saint",
+   "A king"
+  ],
+  "answer": "A tree",
+  "difficulty": 2,
+  "why": "It once grew thickly along the coast, and people used it to make a deep red dye.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/br.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "flag:br"
+ },
+ {
+  "id": "geography-28",
+  "theme": "World Geography",
+  "q": "Which European city is Venezuela named after?",
+  "options": [
+   "Venice",
+   "Vienna",
+   "Verona",
+   "Valencia"
+  ],
+  "answer": "Venice",
+  "difficulty": 2,
+  "why": "In 1499 explorers saw houses standing on stilts in a lake and thought of its canals.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ve.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "flag:ve"
+ },
+ {
+  "id": "geography-29",
+  "theme": "World Geography",
+  "q": "How many official time zones does China use?",
+  "options": [
+   "Five",
+   "One",
+   "Three",
+   "Two"
+  ],
+  "answer": "One",
+  "difficulty": 2,
+  "why": "Before 1949 the country was split into five, but now everybody officially shares Beijing's clock.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Five",
+  "image_key": "flag:cn"
+ },
+ {
+  "id": "geography-30",
+  "theme": "World Geography",
+  "q": "Which country used to be called Siam?",
+  "options": [
+   "Myanmar",
+   "Sri Lanka",
+   "Thailand",
+   "Vietnam"
+  ],
+  "answer": "Thailand",
+  "difficulty": 2,
+  "why": "Its people's name is said to come from a word that means to be free.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/th.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-31",
+  "theme": "World Geography",
+  "q": "What is the largest inland body of water in the world?",
+  "options": [
+   "Lake Superior",
+   "Lake Victoria",
+   "Lake Baikal",
+   "Caspian Sea"
+  ],
+  "answer": "Caspian Sea",
+  "difficulty": 2,
+  "why": "Its name fools people, but its salty water is completely ringed by the land of five countries.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/world/xx.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Lake Superior"
+ },
+ {
+  "id": "geography-32",
+  "theme": "World Geography",
+  "q": "Which of these capital cities is the farthest north?",
+  "options": [
+   "London",
+   "Beijing",
+   "Ulaanbaatar",
+   "Ottawa"
+  ],
+  "answer": "London",
+  "difficulty": 2,
+  "why": "Winds off a warm stretch of the Atlantic keep it mild despite sitting so high on the map.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/uk.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Ottawa"
+ },
+ {
+  "id": "geography-33",
+  "theme": "World Geography",
+  "q": "What is the largest country made up only of islands?",
+  "options": [
+   "Japan",
+   "Indonesia",
+   "New Zealand",
+   "Philippines"
+  ],
+  "answer": "Indonesia",
+  "difficulty": 2,
+  "why": "It has more than thirteen thousand of them, but people live on fewer than a thousand.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Philippines"
+ },
+ {
+  "id": "geography-34",
+  "theme": "World Geography",
+  "q": "Point Nemo, the ocean spot farthest from land, is named after whom?",
+  "options": [
+   "A captain in a novel",
+   "A Dutch explorer",
+   "A cartoon fish",
+   "A Roman sea god"
+  ],
+  "answer": "A captain in a novel",
+  "difficulty": 2,
+  "why": "The closest people to it are often astronauts, passing overhead in the space station.",
+  "source": "https://www.history.com/articles/most-remote-place-on-earth-point-nemo",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "A cartoon fish"
+ },
+ {
+  "id": "geography-35",
+  "theme": "World Geography",
+  "q": "Where is the largest waterfall on Earth?",
+  "options": [
+   "In South America",
+   "In southern Africa",
+   "In North America",
+   "Under the ocean"
+  ],
+  "answer": "Under the ocean",
+  "difficulty": 2,
+  "why": "Cold water sinks beneath warmer water near Greenland and drops over three times as far as Angel Falls.",
+  "source": "https://oceanservice.noaa.gov/facts/largest-waterfall.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "In South America"
+ },
+ {
+  "id": "geography-36",
+  "theme": "World Geography",
+  "q": "Which US state is closest to Africa?",
+  "options": [
+   "North Carolina",
+   "Florida",
+   "Maine",
+   "New York"
+  ],
+  "answer": "Maine",
+  "difficulty": 2,
+  "why": "Its coast juts far out to the east, which leaves Florida hundreds of miles farther from Morocco.",
+  "source": "https://www.sciencealert.com/which-us-state-is-closest-to-africa",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Florida"
+ },
+ {
+  "id": "geography-37",
+  "theme": "World Geography",
+  "q": "Mount Kilimanjaro is in which country?",
+  "options": [
+   "Kenya",
+   "Tanzania",
+   "Uganda",
+   "Ethiopia"
+  ],
+  "answer": "Tanzania",
+  "difficulty": 2,
+  "why": "It is one of only three places in Africa with glaciers, despite standing close to the equator.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/tz.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Kenya"
+ },
+ {
+  "id": "geography-38",
+  "theme": "World Geography",
+  "q": "Which country has more ancient pyramids than Egypt?",
+  "options": [
+   "Sudan",
+   "Libya",
+   "Iraq",
+   "Ethiopia"
+  ],
+  "answer": "Sudan",
+  "difficulty": 2,
+  "why": "The kingdom of Kush built more than two hundred, usually smaller and steeper than the famous ones.",
+  "source": "https://www.guinnessworldrecords.com/world-records/779653-most-ancient-pyramids-country",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "flag:eg"
+ },
+ {
+  "id": "geography-39",
+  "theme": "World Geography",
+  "q": "Which of these countries has no land on the equator?",
+  "options": [
+   "Republic of the Congo",
+   "Gabon",
+   "Equatorial Guinea",
+   "Kenya"
+  ],
+  "answer": "Equatorial Guinea",
+  "difficulty": 3,
+  "why": "It was named for being near the line, and its mainland stops just short of it.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ek.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Kenya"
+ },
+ {
+  "id": "geography-40",
+  "theme": "World Geography",
+  "q": "Which country lies in all four hemispheres?",
+  "options": [
+   "Ecuador",
+   "Fiji",
+   "Kiribati",
+   "Indonesia"
+  ],
+  "answer": "Kiribati",
+  "difficulty": 3,
+  "why": "Its small islands are scattered so widely that they need three different time zones.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/kr.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Indonesia"
+ },
+ {
+  "id": "geography-41",
+  "theme": "World Geography",
+  "q": "Which country is surrounded only by landlocked countries?",
+  "options": [
+   "Switzerland",
+   "Uzbekistan",
+   "Paraguay",
+   "Mongolia"
+  ],
+  "answer": "Uzbekistan",
+  "difficulty": 3,
+  "why": "Only tiny Liechtenstein is in the same position, at least two borders away from any ocean.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/uz.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Mongolia"
+ },
+ {
+  "id": "geography-42",
+  "theme": "World Geography",
+  "q": "What is the southernmost point of Africa?",
+  "options": [
+   "Cape Town",
+   "Cape Point",
+   "Cape of Good Hope",
+   "Cape Agulhas"
+  ],
+  "answer": "Cape Agulhas",
+  "difficulty": 3,
+  "why": "It is also the place where the Atlantic and Indian oceans meet.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Cape of Good Hope"
+ },
+ {
+  "id": "geography-43",
+  "theme": "World Geography",
+  "q": "Which mountain's peak is farthest from the center of the Earth?",
+  "options": [
+   "Chimborazo",
+   "Mount Everest",
+   "Kilimanjaro",
+   "Denali"
+  ],
+  "answer": "Chimborazo",
+  "difficulty": 3,
+  "why": "Our planet bulges around its waist, and this peak in Ecuador stands right on the bulge.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ec.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Mount Everest"
+ },
+ {
+  "id": "geography-44",
+  "theme": "World Geography",
+  "q": "Which sea creature gave Cameroon its name?",
+  "options": [
+   "Crab",
+   "Shark",
+   "Turtle",
+   "Prawn"
+  ],
+  "answer": "Prawn",
+  "difficulty": 3,
+  "why": "Portuguese explorers found so many in one river mouth that they named the river after them.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cm.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-45",
+  "theme": "World Geography",
+  "q": "Which country gained a land border with Canada in 2022?",
+  "options": [
+   "Denmark",
+   "Russia",
+   "Iceland",
+   "Norway"
+  ],
+  "answer": "Denmark",
+  "difficulty": 3,
+  "why": "For decades the two sides took turns leaving flags and bottles of liquor on one tiny island.",
+  "source": "https://blogs.loc.gov/law/2022/06/the-hans-island-peace-agreement-between-canada-denmark-and-greenland/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Russia",
+  "image_key": "flag:ca"
+ },
+ {
+  "id": "geography-46",
+  "theme": "World Geography",
+  "q": "Which capital city is the lowest in the world?",
+  "options": [
+   "Bangkok",
+   "Baku",
+   "Amsterdam",
+   "Cairo"
+  ],
+  "answer": "Baku",
+  "difficulty": 3,
+  "why": "It sits about twenty eight meters below the sea, on the windy shore of the Caspian Sea.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/aj.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Amsterdam"
+ },
+ {
+  "id": "geography-47",
+  "theme": "World Geography",
+  "q": "What does Astana, the name of a city in Kazakhstan, mean?",
+  "options": [
+   "Capital city",
+   "White city",
+   "Cold river",
+   "Golden gate"
+  ],
+  "answer": "Capital city",
+  "difficulty": 3,
+  "why": "It has been renamed again and again, once to honor a president who later fell from favor.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/kz.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-48",
+  "theme": "World Geography",
+  "q": "Which country is named after a desert?",
+  "options": [
+   "Niger",
+   "Sudan",
+   "Botswana",
+   "Namibia"
+  ],
+  "answer": "Namibia",
+  "difficulty": 3,
+  "why": "The name means an area where there is nothing, and that desert may be the world's oldest.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/wa.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-49",
+  "theme": "World Geography",
+  "q": "Timbuktu is a real city in which country?",
+  "options": [
+   "Morocco",
+   "Mali",
+   "Ethiopia",
+   "Egypt"
+  ],
+  "answer": "Mali",
+  "difficulty": 3,
+  "why": "Starting in 2012, librarians hid ancient manuscripts from extremists and smuggled them out by car and boat.",
+  "source": "https://www.nationalgeographic.com/history/article/badass-librarians-joshua-hammer-timbuktu-manuscript-al-qaeda",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-50",
+  "theme": "World Geography",
+  "q": "Which country has the world's four deepest known caves?",
+  "options": [
+   "Mexico",
+   "Slovenia",
+   "Vietnam",
+   "Georgia"
+  ],
+  "answer": "Georgia",
+  "difficulty": 3,
+  "why": "The deepest drops more than two kilometers, enough to stack six Eiffel Towers inside.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/gg.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Vietnam"
+ },
+ {
+  "id": "body-01",
+  "theme": "The Human Body",
+  "q": "What is the hardest tissue in the human body?",
+  "options": [
+   "Bone",
+   "Cartilage",
+   "Tooth enamel",
+   "Fingernail"
+  ],
+  "answer": "Tooth enamel",
+  "difficulty": 1,
+  "why": "Once a tooth has formed, no living cells are left in this layer, so it never grows back.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7312198/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-02",
+  "theme": "The Human Body",
+  "q": "Which muscle jerks when you get the hiccups?",
+  "options": [
+   "Biceps",
+   "Trapezius",
+   "Diaphragm",
+   "Hamstring"
+  ],
+  "answer": "Diaphragm",
+  "difficulty": 1,
+  "why": "Right after the jerk your vocal cords snap shut, and that is what makes the hic sound.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30855813/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-03",
+  "theme": "The Human Body",
+  "q": "How many chambers does the human heart have?",
+  "options": [
+   "3",
+   "2",
+   "6",
+   "4"
+  ],
+  "answer": "4",
+  "difficulty": 1,
+  "why": "Before birth, a small opening between two of them lets blood skip the lungs, which are still unused.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29262022/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-04",
+  "theme": "The Human Body",
+  "q": "Which big joint pops out of its socket most often?",
+  "options": [
+   "Elbow",
+   "Knee",
+   "Shoulder",
+   "Hip"
+  ],
+  "answer": "Shoulder",
+  "difficulty": 1,
+  "why": "It moves more freely than any other joint, and a very shallow socket is the price for that.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4234300/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-05",
+  "theme": "The Human Body",
+  "q": "Which organ stores bile between meals?",
+  "options": [
+   "Kidney",
+   "Gallbladder",
+   "Spleen",
+   "Pancreas"
+  ],
+  "answer": "Gallbladder",
+  "difficulty": 1,
+  "why": "People can live without it, because bile then simply trickles from the liver straight into the gut.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13199440/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-06",
+  "theme": "The Human Body",
+  "q": "Where do adults make their red blood cells?",
+  "options": [
+   "Bone marrow",
+   "Stomach",
+   "Heart",
+   "Lungs"
+  ],
+  "answer": "Bone marrow",
+  "difficulty": 1,
+  "why": "The daily quota is around 280 billion new ones, which works out at about three million every second.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31194329/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-07",
+  "theme": "The Human Body",
+  "q": "Which vitamin does your skin make in sunlight?",
+  "options": [
+   "Vitamin D",
+   "Vitamin A",
+   "Vitamin C",
+   "Vitamin B12"
+  ],
+  "answer": "Vitamin D",
+  "difficulty": 1,
+  "why": "It really acts more like a hormone, because a true vitamin is something your body cannot make.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34698034/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-08",
+  "theme": "The Human Body",
+  "q": "Which protein are hair and nails mainly made of?",
+  "options": [
+   "Collagen",
+   "Hemoglobin",
+   "Insulin",
+   "Keratin"
+  ],
+  "answer": "Keratin",
+  "difficulty": 1,
+  "why": "Feathers and the horns of animals are built from this same tough material.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30114294/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-09",
+  "theme": "The Human Body",
+  "q": "What are the soft spots on a baby's skull called?",
+  "options": [
+   "Fontanelles",
+   "Tonsils",
+   "Follicles",
+   "Ventricles"
+  ],
+  "answer": "Fontanelles",
+  "difficulty": 1,
+  "why": "They sit between loose skull plates, which can shift so the head fits through the birth canal.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31194354/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-10",
+  "theme": "The Human Body",
+  "q": "Which metal lets your blood carry oxygen?",
+  "options": [
+   "Copper",
+   "Iron",
+   "Silver",
+   "Zinc"
+  ],
+  "answer": "Iron",
+  "difficulty": 1,
+  "why": "Your body cannot make any, so it salvages the supply inside worn-out blood cells and uses it again.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31082013/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-11",
+  "theme": "The Human Body",
+  "q": "Which blood vessels carry blood back to the heart?",
+  "options": [
+   "Arteries",
+   "Veins",
+   "Capillaries",
+   "Arterioles"
+  ],
+  "answer": "Veins",
+  "difficulty": 1,
+  "why": "Many of them contain one-way valves, so blood climbing up your legs cannot slide back down.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29262226/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-12",
+  "theme": "The Human Body",
+  "q": "Which hormone surges when something scares you?",
+  "options": [
+   "Estrogen",
+   "Insulin",
+   "Adrenaline",
+   "Melatonin"
+  ],
+  "answer": "Adrenaline",
+  "difficulty": 1,
+  "why": "It pours out of two small glands that sit right on top of your kidneys.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32491439/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-13",
+  "theme": "The Human Body",
+  "q": "What does the taste called umami mean?",
+  "options": [
+   "Spicy",
+   "Savory",
+   "Sour",
+   "Bitter"
+  ],
+  "answer": "Savory",
+  "difficulty": 1,
+  "why": "Human breast milk is naturally rich in it, so many babies meet this flavor right after birth.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6566792/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-14",
+  "theme": "The Human Body",
+  "q": "What is another name for your third molars?",
+  "options": [
+   "Buck teeth",
+   "Eye teeth",
+   "Wisdom teeth",
+   "Milk teeth"
+  ],
+  "answer": "Wisdom teeth",
+  "difficulty": 1,
+  "why": "Worldwide, more than one person in five never grows a full set, because some simply never form.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25883107/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-15",
+  "theme": "The Human Body",
+  "q": "Which acid does your stomach make to digest food?",
+  "options": [
+   "Hydrochloric acid",
+   "Sulfuric acid",
+   "Citric acid",
+   "Lactic acid"
+  ],
+  "answer": "Hydrochloric acid",
+  "difficulty": 1,
+  "why": "A layer of mucus less than a millimeter thick is what keeps it from burning the stomach itself.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11552272/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-16",
+  "theme": "The Human Body",
+  "q": "Which pigment do skin cells collect during a suntan?",
+  "options": [
+   "Hemoglobin",
+   "Carotene",
+   "Bilirubin",
+   "Melanin"
+  ],
+  "answer": "Melanin",
+  "difficulty": 1,
+  "why": "Skin cells pile it above their nucleus like a tiny parasol, to shield the DNA from the sun.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/14632200/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-17",
+  "theme": "The Human Body",
+  "q": "Which organ can regrow after surgeons remove half of it?",
+  "options": [
+   "Liver",
+   "Heart",
+   "Pancreas",
+   "Lung"
+  ],
+  "answer": "Liver",
+  "difficulty": 1,
+  "why": "The ancient Greeks had a myth about it, in which Prometheus kept growing his back.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7665117/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-18",
+  "theme": "The Human Body",
+  "q": "Which body part holds the sensors that keep you balanced?",
+  "options": [
+   "Throat",
+   "Inner ear",
+   "Tongue",
+   "Nose"
+  ],
+  "answer": "Inner ear",
+  "difficulty": 1,
+  "why": "Fluid in there keeps moving after you stop spinning, so the world still seems to turn.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30855919/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-19",
+  "theme": "The Human Body",
+  "q": "Which part of your eye takes oxygen straight from the air?",
+  "options": [
+   "Optic nerve",
+   "Iris",
+   "Retina",
+   "Cornea"
+  ],
+  "answer": "Cornea",
+  "difficulty": 2,
+  "why": "It has no blood vessels to feed it, and that is partly why it stays see-through.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8690994/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-20",
+  "theme": "The Human Body",
+  "q": "Which gas makes up most of the air you breathe out?",
+  "options": [
+   "Water vapor",
+   "Carbon dioxide",
+   "Oxygen",
+   "Nitrogen"
+  ],
+  "answer": "Nitrogen",
+  "difficulty": 2,
+  "why": "Your body has no use for it, so it flows out in the same amount it came in.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4665550/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Carbon dioxide",
+  "image_key": "emoji:💨"
+ },
+ {
+  "id": "body-21",
+  "theme": "The Human Body",
+  "q": "How many pairs of ribs do people normally have?",
+  "options": [
+   "10",
+   "14",
+   "12",
+   "8"
+  ],
+  "answer": "12",
+  "difficulty": 2,
+  "why": "The lowest two pairs are called floating, because they never reach the breastbone at the front.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30855912/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-22",
+  "theme": "The Human Body",
+  "q": "How many vertebrae are in the human neck?",
+  "options": [
+   "7",
+   "9",
+   "12",
+   "5"
+  ],
+  "answer": "7",
+  "difficulty": 2,
+  "why": "A giraffe has the same number in its neck, only each one is far longer.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33443310/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦒"
+ },
+ {
+  "id": "body-23",
+  "theme": "The Human Body",
+  "q": "What does the enzyme amylase in your saliva break down?",
+  "options": [
+   "Protein",
+   "Fat",
+   "Fiber",
+   "Starch"
+  ],
+  "answer": "Starch",
+  "difficulty": 2,
+  "why": "That is why plain rice or bread starts to taste slightly sweet if you keep chewing it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30855909/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-24",
+  "theme": "The Human Body",
+  "q": "What is the medical name for your collarbone?",
+  "options": [
+   "Sternum",
+   "Clavicle",
+   "Humerus",
+   "Scapula"
+  ],
+  "answer": "Clavicle",
+  "difficulty": 2,
+  "why": "It is the first bone to harden in the womb, yet among the last to finish growing.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355126/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-25",
+  "theme": "The Human Body",
+  "q": "Which nerve tingles when you hit your funny bone?",
+  "options": [
+   "Sciatic nerve",
+   "Ulnar nerve",
+   "Median nerve",
+   "Radial nerve"
+  ],
+  "answer": "Ulnar nerve",
+  "difficulty": 2,
+  "why": "It squeezes through a tunnel at the elbow, the second most common place to get a trapped nerve.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9476617/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-26",
+  "theme": "The Human Body",
+  "q": "How many chromosomes are in a typical human skin cell?",
+  "options": [
+   "48",
+   "44",
+   "23",
+   "46"
+  ],
+  "answer": "46",
+  "difficulty": 2,
+  "why": "For more than thirty years scientists believed it was 48, until a careful count was published in 1956.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16463025/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-27",
+  "theme": "The Human Body",
+  "q": "How many teeth are in a full set of baby teeth?",
+  "options": [
+   "28",
+   "24",
+   "20",
+   "16"
+  ],
+  "answer": "20",
+  "difficulty": 2,
+  "why": "They start forming only six to eight weeks into pregnancy, long before the first one shows.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10808204/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-28",
+  "theme": "The Human Body",
+  "q": "Which vitamin does your blood need to clot?",
+  "options": [
+   "Vitamin E",
+   "Vitamin K",
+   "Vitamin D",
+   "Vitamin A"
+  ],
+  "answer": "Vitamin K",
+  "difficulty": 2,
+  "why": "Its letter comes from koagulation, the Danish spelling chosen by the scientist who discovered it.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5585988/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-29",
+  "theme": "The Human Body",
+  "q": "What does a red blood cell throw out as it matures?",
+  "options": [
+   "Its iron",
+   "Its hemoglobin",
+   "Its nucleus",
+   "Its cell wall"
+  ],
+  "answer": "Its nucleus",
+  "difficulty": 2,
+  "why": "Other cells swallow the discarded part, and the emptied cell then works for about 120 days.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5288342/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-30",
+  "theme": "The Human Body",
+  "q": "Which organ makes your left lung smaller than your right?",
+  "options": [
+   "Stomach",
+   "Heart",
+   "Spleen",
+   "Liver"
+  ],
+  "answer": "Heart",
+  "difficulty": 2,
+  "why": "The left one also has only two lobes instead of three, plus a notch in its front edge.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222489/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-31",
+  "theme": "The Human Body",
+  "q": "Which element makes up most of your body weight?",
+  "options": [
+   "Oxygen",
+   "Hydrogen",
+   "Calcium",
+   "Carbon"
+  ],
+  "answer": "Oxygen",
+  "difficulty": 2,
+  "why": "You are roughly two thirds water, and this gas supplies most of the weight of water.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782691/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-32",
+  "theme": "The Human Body",
+  "q": "Which is the largest single muscle in your body?",
+  "options": [
+   "Buttock (gluteus maximus)",
+   "Calf (gastrocnemius)",
+   "Shoulder (deltoid)",
+   "Chest (pectoralis major)"
+  ],
+  "answer": "Buttock (gluteus maximus)",
+  "difficulty": 2,
+  "why": "It mostly rests during a gentle walk and only really fires up when you run.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670060/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-33",
+  "theme": "The Human Body",
+  "q": "What leaves the eyeball at your blind spot?",
+  "options": [
+   "An eyelid muscle",
+   "The tear duct",
+   "The lens",
+   "The optic nerve"
+  ],
+  "answer": "The optic nerve",
+  "difficulty": 2,
+  "why": "Your brain paints over the gap with the colors and textures around it, so you never notice.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/17034833/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-34",
+  "theme": "The Human Body",
+  "q": "Which organ holds a reserve of red blood cells?",
+  "options": [
+   "Gallbladder",
+   "Thyroid",
+   "Pancreas",
+   "Spleen"
+  ],
+  "answer": "Spleen",
+  "difficulty": 2,
+  "why": "The Bajau people of Southeast Asia evolved unusually big ones, which helps them on long dives.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29677510/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-35",
+  "theme": "The Human Body",
+  "q": "Where on your tongue can you taste sweet things?",
+  "options": [
+   "Only at the tip",
+   "All over it",
+   "Only at the sides",
+   "Only at the back"
+  ],
+  "answer": "All over it",
+  "difficulty": 2,
+  "why": "The tongue map in old textbooks came from a misreading of a German study.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3592606/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Only at the tip"
+ },
+ {
+  "id": "body-36",
+  "theme": "The Human Body",
+  "q": "What forms inside a knuckle when it cracks?",
+  "options": [
+   "A gas bubble",
+   "A tiny fracture",
+   "A blood clot",
+   "A salt crystal"
+  ],
+  "answer": "A gas bubble",
+  "difficulty": 2,
+  "why": "One doctor cracked only his left hand every day for fifty years, and neither hand got arthritis.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-37",
+  "theme": "The Human Body",
+  "q": "What shrinks inside wet fingertips to make them wrinkle?",
+  "options": [
+   "Sweat glands",
+   "Bones",
+   "Fat cells",
+   "Blood vessels"
+  ],
+  "answer": "Blood vessels",
+  "difficulty": 2,
+  "why": "Nerves control it, so doctors can use a soak in water to test whether those nerves still work.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/15095056/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🛁"
+ },
+ {
+  "id": "body-38",
+  "theme": "The Human Body",
+  "q": "Which small pouch hangs from the large intestine?",
+  "options": [
+   "Duodenum",
+   "Appendix",
+   "Spleen",
+   "Gallbladder"
+  ],
+  "answer": "Appendix",
+  "difficulty": 2,
+  "why": "It may be a safe house where good gut bacteria hide, ready to return after an illness.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12128343/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-39",
+  "theme": "The Human Body",
+  "q": "Which of these bones touches no other bone?",
+  "options": [
+   "Collarbone",
+   "Coccyx",
+   "Hyoid",
+   "Breastbone"
+  ],
+  "answer": "Hyoid",
+  "difficulty": 3,
+  "why": "It hangs in the front of your neck from muscles that also run to your tongue and throat.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30969548/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-40",
+  "theme": "The Human Body",
+  "q": "Where does your body make most of its serotonin?",
+  "options": [
+   "In the gut",
+   "In the skin",
+   "In the heart",
+   "In the brain"
+  ],
+  "answer": "In the gut",
+  "difficulty": 3,
+  "why": "Around 95 percent comes from there, but it cannot easily cross over into the brain.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34360695/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "In the brain"
+ },
+ {
+  "id": "body-41",
+  "theme": "The Human Body",
+  "q": "Which part of your brain is named after the seahorse?",
+  "options": [
+   "Hippocampus",
+   "Thalamus",
+   "Amygdala",
+   "Cerebellum"
+  ],
+  "answer": "Hippocampus",
+  "difficulty": 3,
+  "why": "The anatomist who named it could not decide, and also said it looked like a white silkworm.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5674916/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-42",
+  "theme": "The Human Body",
+  "q": "Which sense skips the thalamus, the brain's relay station?",
+  "options": [
+   "Hearing",
+   "Touch",
+   "Smell",
+   "Sight"
+  ],
+  "answer": "Smell",
+  "difficulty": 3,
+  "why": "It feeds straight into areas for emotion and memory, so one whiff can bring back a childhood moment.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9877075/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-43",
+  "theme": "The Human Body",
+  "q": "Which nerve gets its name from the Latin for wandering?",
+  "options": [
+   "Facial nerve",
+   "Femoral nerve",
+   "Vagus nerve",
+   "Sciatic nerve"
+  ],
+  "answer": "Vagus nerve",
+  "difficulty": 3,
+  "why": "It roams from the brain to the gut, and about 80 percent of its fibers report back up.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9093220/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-44",
+  "theme": "The Human Body",
+  "q": "Which artery carries oxygen-poor blood?",
+  "options": [
+   "Carotid artery",
+   "Pulmonary artery",
+   "Renal artery",
+   "Coronary artery"
+  ],
+  "answer": "Pulmonary artery",
+  "difficulty": 3,
+  "why": "Its partner breaks the usual rule too, because the vein back from the lungs carries oxygen-rich blood.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30085539/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-45",
+  "theme": "The Human Body",
+  "q": "Where are your sweat glands packed most tightly?",
+  "options": [
+   "On your chest",
+   "On your back",
+   "On your fingers",
+   "In your armpits"
+  ],
+  "answer": "On your fingers",
+  "difficulty": 3,
+  "why": "On the palm side, each square centimeter can hold about 530, while an armpit has around 90.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3710196/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "In your armpits"
+ },
+ {
+  "id": "body-46",
+  "theme": "The Human Body",
+  "q": "Which type of cell is the most common in your body?",
+  "options": [
+   "Nerve cells",
+   "Red blood cells",
+   "Skin cells",
+   "Fat cells"
+  ],
+  "answer": "Red blood cells",
+  "difficulty": 3,
+  "why": "They make up 84 percent of your cells, but they are so tiny that they add little weight.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-47",
+  "theme": "The Human Body",
+  "q": "How does most of the fat you lose leave your body?",
+  "options": [
+   "In your sweat",
+   "In your urine",
+   "In your stool",
+   "In your breath"
+  ],
+  "answer": "In your breath",
+  "difficulty": 3,
+  "why": "Burning it turns about 84 percent of its mass into carbon dioxide, and the rest into water.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6755313/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-48",
+  "theme": "The Human Body",
+  "q": "Which mineral is the most abundant in your body?",
+  "options": [
+   "Calcium",
+   "Potassium",
+   "Iron",
+   "Magnesium"
+  ],
+  "answer": "Calcium",
+  "difficulty": 3,
+  "why": "About 99 percent of it is locked up in your bones and teeth.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4337919/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-49",
+  "theme": "The Human Body",
+  "q": "What makes people with ACHOO syndrome sneeze?",
+  "options": [
+   "Loud noise",
+   "Being tickled",
+   "Fast spinning",
+   "Bright light"
+  ],
+  "answer": "Bright light",
+  "difficulty": 3,
+  "why": "It runs in families, and one scooter rider crashed three times in three months because of it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/41619396/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-50",
+  "theme": "The Human Body",
+  "q": "What is borborygmi the medical word for?",
+  "options": [
+   "Stomach rumbling",
+   "Snoring",
+   "Hiccups",
+   "Cracking knuckles"
+  ],
+  "answer": "Stomach rumbling",
+  "difficulty": 3,
+  "why": "Between meals, your gut squeezes in slow waves that do the housekeeping and make the noise.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13677432/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-01",
+  "theme": "History's Strange Moments",
+  "q": "What did Australia's army fight with machine guns in 1932?",
+  "options": [
+   "Kangaroos",
+   "Emus",
+   "Rabbits",
+   "Dingoes"
+  ],
+  "answer": "Emus",
+  "difficulty": 1,
+  "why": "The birds scattered so well under fire that the first attempt was called off within days.",
+  "source": "https://en.wikipedia.org/wiki/Emu_War",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-02",
+  "theme": "History's Strange Moments",
+  "q": "What buried the Roman city of Pompeii in the year 79?",
+  "options": [
+   "A volcanic eruption",
+   "A giant landslide",
+   "A huge flood",
+   "A desert sandstorm"
+  ],
+  "answer": "A volcanic eruption",
+  "difficulty": 1,
+  "why": "Plaster poured into hollows in the hardened ash revealed how victims lay when they died.",
+  "source": "https://archaeology.org/issues/online/features/pompeiis-dead-reimagined/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-03",
+  "theme": "History's Strange Moments",
+  "q": "What was hidden inside the legendary Trojan Horse?",
+  "options": [
+   "Hungry lions",
+   "Stolen gold",
+   "Poisoned food",
+   "Greek soldiers"
+  ],
+  "answer": "Greek soldiers",
+  "difficulty": 1,
+  "why": "Homer's Iliad never tells this famous part, because the poem ends before the city falls.",
+  "source": "https://en.wikipedia.org/wiki/Trojan_Horse",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-04",
+  "theme": "History's Strange Moments",
+  "q": "What did angry colonists dump into Boston Harbor in 1773?",
+  "options": [
+   "Sugar",
+   "Rum",
+   "Coffee",
+   "Tea"
+  ],
+  "answer": "Tea",
+  "difficulty": 1,
+  "why": "The cargo belonged to a British company but was grown in China, and some was green.",
+  "source": "https://www.bostonteapartyship.com/tea-blog/types-of-teas-destroyed",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-05",
+  "theme": "History's Strange Moments",
+  "q": "What did ancient Romans use to help wash their clothes?",
+  "options": [
+   "Red wine",
+   "Sour milk",
+   "Stale urine",
+   "Olive oil"
+  ],
+  "answer": "Stale urine",
+  "difficulty": 1,
+  "why": "It breaks down into ammonia, which cuts through grease, and Emperor Vespasian even taxed it.",
+  "source": "https://www.thecollector.com/human-urine-valuable-historical-commodity/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-06",
+  "theme": "History's Strange Moments",
+  "q": "What sticky liquid flooded a Boston neighborhood in 1919?",
+  "options": [
+   "Honey",
+   "Molasses",
+   "Maple syrup",
+   "Melted chocolate"
+  ],
+  "answer": "Molasses",
+  "difficulty": 1,
+  "why": "A storage tank burst, and the first wave may have moved at 35 miles per hour.",
+  "source": "https://en.wikipedia.org/wiki/Great_Molasses_Flood",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-07",
+  "theme": "History's Strange Moments",
+  "q": "What happened after a spokesman's press conference mix-up in 1989?",
+  "options": [
+   "The Berlin Wall opened",
+   "Nelson Mandela was freed",
+   "The Soviet Union collapsed",
+   "The Gulf War began"
+  ],
+  "answer": "The Berlin Wall opened",
+  "difficulty": 1,
+  "why": "He had barely read his note about new travel rules, and crowds rushed to the border.",
+  "source": "https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-08",
+  "theme": "History's Strange Moments",
+  "q": "What did plague doctors stuff into their beaked masks?",
+  "options": [
+   "Silver coins",
+   "Dried herbs",
+   "Live leeches",
+   "Animal bones"
+  ],
+  "answer": "Dried herbs",
+  "difficulty": 1,
+  "why": "They blamed disease on foul air, so pleasant scents seemed like sensible protection.",
+  "source": "https://www.nationalgeographic.com/history/article/plague-doctors-beaked-masks-coronavirus",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-09",
+  "theme": "History's Strange Moments",
+  "q": "Which animals were mummified for the Egyptian goddess Bastet?",
+  "options": [
+   "Falcons",
+   "Cats",
+   "Crocodiles",
+   "Baboons"
+  ],
+  "answer": "Cats",
+  "difficulty": 1,
+  "why": "Worshippers bought them as temple offerings, so priests killed some just to supply the trade.",
+  "source": "https://museums.bristol.gov.uk/narratives.php?irn=11314",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-10",
+  "theme": "History's Strange Moments",
+  "q": "Which landmark did a con man \"sell\" for scrap in 1925?",
+  "options": [
+   "The Eiffel Tower",
+   "The Brooklyn Bridge",
+   "The Colosseum",
+   "Big Ben"
+  ],
+  "answer": "The Eiffel Tower",
+  "difficulty": 1,
+  "why": "The buyer was reportedly too embarrassed to report it, so Victor Lustig came back to try again.",
+  "source": "https://www.smithsonianmag.com/history/the-smoothest-con-man-that-ever-lived-29861908/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-11",
+  "theme": "History's Strange Moments",
+  "q": "Which famous painting was stolen from the Louvre in 1911?",
+  "options": [
+   "The Starry Night",
+   "The Night Watch",
+   "Mona Lisa",
+   "The Scream"
+  ],
+  "answer": "Mona Lisa",
+  "difficulty": 1,
+  "why": "Police even questioned Pablo Picasso, but the thief was a handyman who had worked there.",
+  "source": "https://www.history.com/articles/the-heist-that-made-the-mona-lisa-famous",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-12",
+  "theme": "History's Strange Moments",
+  "q": "What did athletes usually wear at the ancient Greek Olympics?",
+  "options": [
+   "Nothing at all",
+   "Linen tunics",
+   "Leather armor",
+   "Woolen robes"
+  ],
+  "answer": "Nothing at all",
+  "difficulty": 1,
+  "why": "Our word gymnasium comes from the Greek word gymnos, which means naked.",
+  "source": "https://www.open.edu/openlearn/history-the-arts/the-ancient-olympics-bridging-past-and-present/content-section-4",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-13",
+  "theme": "History's Strange Moments",
+  "q": "Which of these did real Vikings probably never use?",
+  "options": [
+   "Battle axes",
+   "Wooden shields",
+   "Longships",
+   "Horned helmets"
+  ],
+  "answer": "Horned helmets",
+  "difficulty": 1,
+  "why": "Costumes made for a Wagner opera in 1876 helped plant that picture in our heads.",
+  "source": "https://www.history.com/articles/did-vikings-really-wear-horned-helmets",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-14",
+  "theme": "History's Strange Moments",
+  "q": "Which flower bulbs sold for wild prices in 1630s Holland?",
+  "options": [
+   "Lilies",
+   "Daffodils",
+   "Roses",
+   "Tulips"
+  ],
+  "answer": "Tulips",
+  "difficulty": 1,
+  "why": "The most prized striped petals were caused by a virus that slowly weakened the plant.",
+  "source": "https://en.wikipedia.org/wiki/Tulip_breaking_virus",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-15",
+  "theme": "History's Strange Moments",
+  "q": "Which birds carried army messages in World War One?",
+  "options": [
+   "Pigeons",
+   "Seagulls",
+   "Owls",
+   "Parrots"
+  ],
+  "answer": "Pigeons",
+  "difficulty": 1,
+  "why": "Cher Ami, badly wounded in service, received a French medal and is kept at the Smithsonian.",
+  "source": "https://www.si.edu/object/nmah_425415",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-16",
+  "theme": "History's Strange Moments",
+  "q": "Where did the Great Fire of London start in 1666?",
+  "options": [
+   "A church",
+   "A theater",
+   "A bakery",
+   "A candle shop"
+  ],
+  "answer": "A bakery",
+  "difficulty": 1,
+  "why": "The Lord Mayor scoffed at the danger and put off pulling down houses, so the blaze spread.",
+  "source": "https://www.thegazette.co.uk/all-notices/content/103806",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-17",
+  "theme": "History's Strange Moments",
+  "q": "What did the United States ban nationwide in 1920?",
+  "options": [
+   "Coffee sales",
+   "Card games",
+   "Alcohol sales",
+   "Tobacco sales"
+  ],
+  "answer": "Alcohol sales",
+  "difficulty": 1,
+  "why": "Doctors could still legally prescribe whiskey, as long as they held a special government permit.",
+  "source": "https://www.smithsonianmag.com/history/during-prohibition-your-doctor-could-write-you-prescription-booze-180947940/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-18",
+  "theme": "History's Strange Moments",
+  "q": "What did crowds in Strasbourg do for weeks in 1518?",
+  "options": [
+   "Sing",
+   "Sleep",
+   "Laugh",
+   "Dance"
+  ],
+  "answer": "Dance",
+  "difficulty": 1,
+  "why": "City leaders thought more of it was the cure, so they hired musicians and built a stage.",
+  "source": "https://www.history.com/articles/what-was-the-dancing-plague-of-1518",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-19",
+  "theme": "History's Strange Moments",
+  "q": "Which fruit did people in Georgian Britain rent for dinner parties?",
+  "options": [
+   "Banana",
+   "Pineapple",
+   "Mango",
+   "Orange"
+  ],
+  "answer": "Pineapple",
+  "difficulty": 2,
+  "why": "The same one was sent back the next day and hired out again until it finally rotted.",
+  "source": "https://www.ianvisits.co.uk/articles/when-lononders-would-rent-pineapples-instead-of-eating-them-36529",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-20",
+  "theme": "History's Strange Moments",
+  "q": "Which country fought an 1896 war with Zanzibar lasting under an hour?",
+  "options": [
+   "Portugal",
+   "France",
+   "Germany",
+   "Britain"
+  ],
+  "answer": "Britain",
+  "difficulty": 2,
+  "why": "Zanzibar had about 500 people killed or wounded, while the winners had one injured sailor.",
+  "source": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-21",
+  "theme": "History's Strange Moments",
+  "q": "Which body part gave a 1739 British war with Spain its name?",
+  "options": [
+   "Nose",
+   "Tooth",
+   "Thumb",
+   "Ear"
+  ],
+  "answer": "Ear",
+  "difficulty": 2,
+  "why": "Captain Jenkins lost his in 1731, but a historian only coined the war's name in 1858.",
+  "source": "https://en.wikipedia.org/wiki/War_of_Jenkins%27_Ear",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-22",
+  "theme": "History's Strange Moments",
+  "q": "Which animal did the CIA wire for sound in the 1960s?",
+  "options": [
+   "Monkey",
+   "Squirrel",
+   "Cat",
+   "Parrot"
+  ],
+  "answer": "Cat",
+  "difficulty": 2,
+  "why": "The microphone went in its ear canal, but the agency decided the idea was impractical.",
+  "source": "https://en.wikipedia.org/wiki/Acoustic_Kitty",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-23",
+  "theme": "History's Strange Moments",
+  "q": "What was the US Secret Service first created to do in 1865?",
+  "options": [
+   "Protect the president",
+   "Guard the gold reserves",
+   "Catch foreign spies",
+   "Stop counterfeit money"
+  ],
+  "answer": "Stop counterfeit money",
+  "difficulty": 2,
+  "why": "Nearly a third of the cash in circulation was fake, and bodyguard duty came decades later.",
+  "source": "https://www.secretservice.gov/about/history",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Protect the president"
+ },
+ {
+  "id": "history-24",
+  "theme": "History's Strange Moments",
+  "q": "Which soft drink was invented in Nazi Germany?",
+  "options": [
+   "Fanta",
+   "Dr Pepper",
+   "Pepsi",
+   "Sprite"
+  ],
+  "answer": "Fanta",
+  "difficulty": 2,
+  "why": "Cut off from cola syrup, its makers used leftovers such as whey and apple pulp.",
+  "source": "https://en.wikipedia.org/wiki/Fanta",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-25",
+  "theme": "History's Strange Moments",
+  "q": "What did Pope Stephen VI put on trial in 897?",
+  "options": [
+   "A horse",
+   "A painting",
+   "A corpse",
+   "A statue"
+  ],
+  "answer": "A corpse",
+  "difficulty": 2,
+  "why": "It was the body of an earlier pope, dressed in robes and propped up on a throne.",
+  "source": "https://en.wikipedia.org/wiki/Cadaver_Synod",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-26",
+  "theme": "History's Strange Moments",
+  "q": "Which animal was tried and hanged in Falaise, France, in 1386?",
+  "options": [
+   "A wolf",
+   "A pig",
+   "A dog",
+   "A bull"
+  ],
+  "answer": "A pig",
+  "difficulty": 2,
+  "why": "The hangman's receipt was recorded, but tales of it wearing human clothes may be pure invention.",
+  "source": "https://www.executedtoday.com/2013/01/09/1386-the-sow-of-falaise-seeing-justice-done-podcast/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-27",
+  "theme": "History's Strange Moments",
+  "q": "Which country's prime minister vanished while swimming in 1967?",
+  "options": [
+   "Canada",
+   "Australia",
+   "Ireland",
+   "New Zealand"
+  ],
+  "answer": "Australia",
+  "difficulty": 2,
+  "why": "Harold Holt was never found, and a Melbourne swimming pool was later named in his memory.",
+  "source": "https://www.naa.gov.au/explore-collection/australias-prime-ministers/harold-holt/after-office",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-28",
+  "theme": "History's Strange Moments",
+  "q": "Which country jumped from September 2 to September 14 in 1752?",
+  "options": [
+   "Britain",
+   "Spain",
+   "France",
+   "Italy"
+  ],
+  "answer": "Britain",
+  "difficulty": 2,
+  "why": "Tales of mobs rioting to get their lost days back are now considered mostly a myth.",
+  "source": "https://www.historic-uk.com/HistoryUK/HistoryofBritain/Give-us-our-eleven-days/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-29",
+  "theme": "History's Strange Moments",
+  "q": "Which animal at Edinburgh Zoo did Norway knight in 2008?",
+  "options": [
+   "A sea lion",
+   "A reindeer",
+   "A polar bear",
+   "A penguin"
+  ],
+  "answer": "A penguin",
+  "difficulty": 2,
+  "why": "The name Nils Olav passes from bird to bird, and in 2023 its holder became a general.",
+  "source": "https://en.wikipedia.org/wiki/Nils_Olav",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-30",
+  "theme": "History's Strange Moments",
+  "q": "Which animal did Polish soldiers enlist in World War Two?",
+  "options": [
+   "A bear",
+   "An elephant",
+   "A camel",
+   "A lion"
+  ],
+  "answer": "A bear",
+  "difficulty": 2,
+  "why": "Wojtek got a paybook and serial number to get around rules against taking animals along.",
+  "source": "https://en.wikipedia.org/wiki/Wojtek_(bear)",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-31",
+  "theme": "History's Strange Moments",
+  "q": "What pushed Britain's Parliament to fix the Thames in 1858?",
+  "options": [
+   "A deadly flood",
+   "A terrible stink",
+   "A great fire",
+   "A deadly smog"
+  ],
+  "answer": "A terrible stink",
+  "difficulty": 2,
+  "why": "Curtains were soaked in chemicals to hide it, and a sewer funding law passed in 18 days.",
+  "source": "https://www.londonmuseum.org.uk/collections/london-stories/great-stink-of-1858/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-32",
+  "theme": "History's Strange Moments",
+  "q": "What flooded a London neighborhood and killed eight in 1814?",
+  "options": [
+   "Hot tar",
+   "Milk",
+   "Beer",
+   "Olive oil"
+  ],
+  "answer": "Beer",
+  "difficulty": 2,
+  "why": "The disaster was ruled an act of God, so the brewery paid the victims' families nothing.",
+  "source": "https://www.history.com/articles/london-beer-flood",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-33",
+  "theme": "History's Strange Moments",
+  "q": "Which animals did the US test as firebomb carriers in the 1940s?",
+  "options": [
+   "Squirrels",
+   "Foxes",
+   "Rats",
+   "Bats"
+  ],
+  "answer": "Bats",
+  "difficulty": 2,
+  "why": "Some armed ones escaped in 1943 and burned part of a brand new American airfield.",
+  "source": "https://en.wikipedia.org/wiki/Bat_bomb",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-34",
+  "theme": "History's Strange Moments",
+  "q": "What were Britain's \"knocker-ups\" paid to do?",
+  "options": [
+   "Repair front doors",
+   "Fight in boxing rings",
+   "Wake people for work",
+   "Collect unpaid rent"
+  ],
+  "answer": "Wake people for work",
+  "difficulty": 2,
+  "why": "Most tapped windows with long poles, but Mary Smith shot dried peas through a tube.",
+  "source": "https://en.wikipedia.org/wiki/Knocker-up",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-35",
+  "theme": "History's Strange Moments",
+  "q": "Which Victorian dress color came from mixing copper and arsenic?",
+  "options": [
+   "Purple",
+   "Green",
+   "Yellow",
+   "Black"
+  ],
+  "answer": "Green",
+  "difficulty": 2,
+  "why": "Matilda Scheurer, who dusted fake leaves with the same powder, died of poisoning at 19.",
+  "source": "https://www.theparisreview.org/blog/2018/05/02/scheeles-green-the-color-of-fake-foliage-and-death/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-36",
+  "theme": "History's Strange Moments",
+  "q": "What was ground up to make a brown paint for Victorian artists?",
+  "options": [
+   "Burnt coffee beans",
+   "Egyptian mummies",
+   "Dried leeches",
+   "Dinosaur bones"
+  ],
+  "answer": "Egyptian mummies",
+  "difficulty": 2,
+  "why": "Painter Edward Burne-Jones reportedly held a garden funeral for his tube when he found out.",
+  "source": "https://en.wikipedia.org/wiki/Mummy_brown",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-37",
+  "theme": "History's Strange Moments",
+  "q": "What did Emperor Caligula reportedly want to make a consul?",
+  "options": [
+   "His horse",
+   "His barber",
+   "His chef",
+   "His pet lion"
+  ],
+  "answer": "His horse",
+  "difficulty": 2,
+  "why": "The favorite already had a marble stall, an ivory manger and slaves of its own.",
+  "source": "https://www.history.com/articles/did-caligula-really-make-his-horse-a-consul",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-38",
+  "theme": "History's Strange Moments",
+  "q": "How did Julius Caesar react to the ransom his kidnappers set?",
+  "options": [
+   "He said it was too high",
+   "He refused to be ransomed",
+   "He said it was too low",
+   "He offered them his ship"
+  ],
+  "answer": "He said it was too low",
+  "difficulty": 2,
+  "why": "The pirates wanted 20 talents, he promised 50, and he later had them crucified.",
+  "source": "https://www.livius.org/sources/content/plutarch/plutarchs-caesar/caesar-and-the-pirates/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-39",
+  "theme": "History's Strange Moments",
+  "q": "Which event was closest in time to Cleopatra's life?",
+  "options": [
+   "The invention of writing",
+   "The unification of Egypt",
+   "Building the Great Pyramid",
+   "The first Moon landing"
+  ],
+  "answer": "The first Moon landing",
+  "difficulty": 3,
+  "why": "Giza's biggest monument was already about 2,500 years old when she died in 30 BC.",
+  "source": "https://www.iflscience.com/cleopatra-lived-closer-in-time-to-the-artemis-ii-launch-than-to-the-construction-of-the-pyramids-83380",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Building the Great Pyramid"
+ },
+ {
+  "id": "history-40",
+  "theme": "History's Strange Moments",
+  "q": "Which of these already existed in the year 1100?",
+  "options": [
+   "Machu Picchu",
+   "Teaching at Oxford",
+   "China's Ming dynasty",
+   "The Aztec capital"
+  ],
+  "answer": "Teaching at Oxford",
+  "difficulty": 3,
+  "why": "Lessons there date back to at least 1096, more than two centuries before Tenochtitlan was founded.",
+  "source": "https://www.smithsonianmag.com/smart-news/oxford-university-is-older-than-the-aztecs-1529607/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "The Aztec capital"
+ },
+ {
+  "id": "history-41",
+  "theme": "History's Strange Moments",
+  "q": "Which food strengthened the mortar in parts of the Great Wall?",
+  "options": [
+   "Sticky rice",
+   "Wild honey",
+   "Soybeans",
+   "Boiled noodles"
+  ],
+  "answer": "Sticky rice",
+  "difficulty": 3,
+  "why": "Its starch keeps the lime crystals small, which makes the joints stronger and more water resistant.",
+  "source": "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-42",
+  "theme": "History's Strange Moments",
+  "q": "How did Fred Lorz cover part of the 1904 Olympic marathon?",
+  "options": [
+   "On a train",
+   "In a car",
+   "On a bicycle",
+   "On a horse"
+  ],
+  "answer": "In a car",
+  "difficulty": 3,
+  "why": "The official winner was hardly cleaner, since his trainers gave him strychnine and brandy.",
+  "source": "https://www.smithsonianmag.com/history/the-1904-olympic-marathon-may-have-been-the-strangest-ever-14910747/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-43",
+  "theme": "History's Strange Moments",
+  "q": "What could Americans claim islands for under an 1856 law?",
+  "options": [
+   "Gold",
+   "Pearls",
+   "Bird droppings",
+   "Whale oil"
+  ],
+  "answer": "Bird droppings",
+  "difficulty": 3,
+  "why": "The stuff was prized as farm fertilizer, and several tiny Pacific islands became American this way.",
+  "source": "https://en.wikipedia.org/wiki/Guano_Islands_Act",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-44",
+  "theme": "History's Strange Moments",
+  "q": "Where was the volcano behind 1816's \"year without a summer\"?",
+  "options": [
+   "Japan",
+   "Italy",
+   "Indonesia",
+   "Iceland"
+  ],
+  "answer": "Indonesia",
+  "difficulty": 3,
+  "why": "The gloomy weather kept Mary Shelley indoors by Lake Geneva, where she dreamed up Frankenstein.",
+  "source": "https://scied.ucar.edu/shortcontent/mount-tambora-and-year-without-summer",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-45",
+  "theme": "History's Strange Moments",
+  "q": "What did France start building in 1918 to fool German bombers?",
+  "options": [
+   "A painted river",
+   "An inflatable army",
+   "A cardboard navy",
+   "A fake Paris"
+  ],
+  "answer": "A fake Paris",
+  "difficulty": 3,
+  "why": "The air raids ended before the lights and canvas were ready, so it was quietly torn down.",
+  "source": "https://historynet.com/faux-paris-1918/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-46",
+  "theme": "History's Strange Moments",
+  "q": "WWII pilots' night hits were credited to carrots. What really helped?",
+  "options": [
+   "Radar",
+   "Stronger coffee",
+   "Night goggles",
+   "Captured maps"
+  ],
+  "answer": "Radar",
+  "difficulty": 3,
+  "why": "Pilot John Cunningham became famous as Cat's Eyes while the new gadget on his plane stayed secret.",
+  "source": "https://www.smithsonianmag.com/history/a-wwii-propaganda-campaign-popularized-the-myth-that-carrots-help-you-see-in-the-dark-28812484/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-47",
+  "theme": "History's Strange Moments",
+  "q": "Which country fought Honduras in the 1969 \"Football War\"?",
+  "options": [
+   "Nicaragua",
+   "Guatemala",
+   "El Salvador",
+   "Costa Rica"
+  ],
+  "answer": "El Salvador",
+  "difficulty": 3,
+  "why": "Heated qualifying matches lit the fuse, but the real quarrel was over land and migrants.",
+  "source": "https://en.wikipedia.org/wiki/Football_War",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-48",
+  "theme": "History's Strange Moments",
+  "q": "What did a Soviet warning system mistake for missiles in 1983?",
+  "options": [
+   "A weather balloon",
+   "Sunlight on clouds",
+   "A flock of geese",
+   "The rising Moon"
+  ],
+  "answer": "Sunlight on clouds",
+  "difficulty": 3,
+  "why": "Officer Stanislav Petrov doubted the alarm because nobody starts a nuclear war with only five missiles.",
+  "source": "https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-49",
+  "theme": "History's Strange Moments",
+  "q": "What was left in Giza pyramid builders' tombs for the afterlife?",
+  "options": [
+   "Beer and bread",
+   "Milk and honey",
+   "Wine and figs",
+   "Gold and silver"
+  ],
+  "answer": "Beer and bread",
+  "difficulty": 3,
+  "why": "Burials this respectful helped convince archaeologists that the builders were paid workers, not slaves.",
+  "source": "https://www.cbc.ca/news/science/tombs-suggest-pyramids-not-built-by-slaves-1.965867",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "history-50",
+  "theme": "History's Strange Moments",
+  "q": "What giant food did President Andrew Jackson serve guests in 1837?",
+  "options": [
+   "A wheel of cheese",
+   "An apple pie",
+   "A fruitcake",
+   "A smoked ham"
+  ],
+  "answer": "A wheel of cheese",
+  "difficulty": 3,
+  "why": "All 1,400 pounds vanished in about two hours, but the smell hung around for much longer.",
+  "source": "https://www.whitehousehistory.org/photos/the-great-cheese-by-peter-waddell",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-01",
+  "theme": "Animals",
+  "q": "Which animal builds dams across streams?",
+  "options": [
+   "Otter",
+   "Muskrat",
+   "Beaver",
+   "Water vole"
+  ],
+  "answer": "Beaver",
+  "difficulty": 1,
+  "why": "On English streams, their dams delayed and lowered the flood peaks that follow heavy rain.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33678948/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-02",
+  "theme": "Animals",
+  "q": "How do vampire bats feed a hungry roostmate?",
+  "options": [
+   "They carry food in their wings",
+   "They store food in the roost",
+   "They cough up their own meal",
+   "They lead it to a sleeping cow"
+  ],
+  "answer": "They cough up their own meal",
+  "difficulty": 1,
+  "why": "In tests, bats that had fed more unrelated neighbors got more help when they went hungry themselves.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/26582031/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦇"
+ },
+ {
+  "id": "animals-03",
+  "theme": "Animals",
+  "q": "Where does a male emperor penguin keep his egg?",
+  "options": [
+   "Under his wing",
+   "On his feet",
+   "In a pebble nest",
+   "In a snow hole"
+  ],
+  "answer": "On his feet",
+  "difficulty": 1,
+  "why": "With no nest to meet at, partners find each other by calls made with two voices.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/10885512/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐧"
+ },
+ {
+  "id": "animals-04",
+  "theme": "Animals",
+  "q": "What do an elephant's huge ears do besides hearing?",
+  "options": [
+   "Store water",
+   "Cool it down",
+   "Keep out rain",
+   "Help it swim"
+  ],
+  "answer": "Cool it down",
+  "difficulty": 1,
+  "why": "Flapping them and widening their blood vessels can shed all the spare heat an elephant makes.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/1351443/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐘"
+ },
+ {
+  "id": "animals-05",
+  "theme": "Animals",
+  "q": "Which body part can many lizards drop and grow back?",
+  "options": [
+   "Tail",
+   "Tongue",
+   "Front leg",
+   "Lower jaw"
+  ],
+  "answer": "Tail",
+  "difficulty": 1,
+  "why": "The new one has no separate backbone pieces inside, mostly just one long tube of cartilage.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25596336/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦎"
+ },
+ {
+  "id": "animals-06",
+  "theme": "Animals",
+  "q": "Which insect starts life as a caterpillar?",
+  "options": [
+   "Cricket",
+   "Moth",
+   "Grasshopper",
+   "Dragonfly"
+  ],
+  "answer": "Moth",
+  "difficulty": 1,
+  "why": "In one experiment, adults still avoided a smell they had learned to fear as caterpillars.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/18320055/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐛"
+ },
+ {
+  "id": "animals-07",
+  "theme": "Animals",
+  "q": "Which animal sleeps hanging upside down by its toes?",
+  "options": [
+   "Owl",
+   "Squirrel",
+   "Bat",
+   "Koala"
+  ],
+  "answer": "Bat",
+  "difficulty": 1,
+  "why": "A ratchet in the toe tendons locks the grip, so hanging on takes very little effort.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/8515478/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-08",
+  "theme": "Animals",
+  "q": "How do many ants lead nestmates to food?",
+  "options": [
+   "With a line of silk",
+   "With a scent trail",
+   "By humming a tune",
+   "By stacking pebbles"
+  ],
+  "answer": "With a scent trail",
+  "difficulty": 1,
+  "why": "They also share news by touch, tapping each other with their antennae.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32425852/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐜"
+ },
+ {
+  "id": "animals-09",
+  "theme": "Animals",
+  "q": "What do small spiders use to sail through the air?",
+  "options": [
+   "Papery wings",
+   "Folded legs",
+   "Silk threads",
+   "Tiny air sacs"
+  ],
+  "answer": "Silk threads",
+  "difficulty": 1,
+  "why": "Electric fields in the sky can launch them, and some have turned up four kilometers high.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29983315/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-10",
+  "theme": "Animals",
+  "q": "What do koalas mostly eat?",
+  "options": [
+   "Eucalyptus leaves",
+   "Fern roots",
+   "Bamboo shoots",
+   "Wild figs"
+  ],
+  "answer": "Eucalyptus leaves",
+  "difficulty": 1,
+  "why": "Those leaves contain toxic compounds, and microbes in the gut help break them down.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29576947/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐨"
+ },
+ {
+  "id": "animals-11",
+  "theme": "Animals",
+  "q": "Why does a snake flick out its tongue?",
+  "options": [
+   "To cool its mouth",
+   "To pick up scents",
+   "To sting its prey",
+   "To clean its teeth"
+  ],
+  "answer": "To pick up scents",
+  "difficulty": 1,
+  "why": "The two tips sample two spots at once, showing which way a trail leads.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/17744784/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐍"
+ },
+ {
+  "id": "animals-12",
+  "theme": "Animals",
+  "q": "Which sea animal uses tools to crack open shells?",
+  "options": [
+   "Manatee",
+   "Sea turtle",
+   "Harbor seal",
+   "Sea otter"
+  ],
+  "answer": "Sea otter",
+  "difficulty": 1,
+  "why": "Tool users damage their teeth less and can eat bigger, harder prey.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38753790/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-13",
+  "theme": "Animals",
+  "q": "What makes a cat's eyes shine in the dark?",
+  "options": [
+   "Tiny light cells",
+   "A glowing liquid",
+   "Extra tears",
+   "A mirror-like layer"
+  ],
+  "answer": "A mirror-like layer",
+  "difficulty": 1,
+  "why": "Light that slips past the sensors bounces back, giving the cat a second chance to see it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/7386574/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-14",
+  "theme": "Animals",
+  "q": "How do honeybees tell each other where food is?",
+  "options": [
+   "They dance",
+   "They stack pollen",
+   "They flash light",
+   "They draw in wax"
+  ],
+  "answer": "They dance",
+  "difficulty": 1,
+  "why": "Bees that never get to follow a dancer first will signal distances wrongly for life.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36893231/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐝"
+ },
+ {
+  "id": "animals-15",
+  "theme": "Animals",
+  "q": "How does an archerfish knock insects off leaves?",
+  "options": [
+   "It gives a shock",
+   "It shakes the stem",
+   "It spits water",
+   "It throws pebbles"
+  ],
+  "answer": "It spits water",
+  "difficulty": 1,
+  "why": "In a lab, these fish also learned to pick out human faces.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27272551/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐟"
+ },
+ {
+  "id": "animals-16",
+  "theme": "Animals",
+  "q": "Where do millions of monarch butterflies fly each fall?",
+  "options": [
+   "Brazil",
+   "Cuba",
+   "Alaska",
+   "Mexico"
+  ],
+  "answer": "Mexico",
+  "difficulty": 1,
+  "why": "They steer by the Sun, and clocks in their antennae correct for the time of day.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30205052/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦋"
+ },
+ {
+  "id": "animals-17",
+  "theme": "Animals",
+  "q": "Which bird lays its eggs in other birds' nests?",
+  "options": [
+   "Cuckoo",
+   "Swan",
+   "Barn owl",
+   "Woodpecker"
+  ],
+  "answer": "Cuckoo",
+  "difficulty": 1,
+  "why": "Reed warblers fight back by pecking and throwing out eggs that stand out.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33763752/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🥚"
+ },
+ {
+  "id": "animals-18",
+  "theme": "Animals",
+  "q": "Which fish swims from the sea back to its birth river?",
+  "options": [
+   "Salmon",
+   "Tuna",
+   "Clownfish",
+   "Cod"
+  ],
+  "answer": "Salmon",
+  "difficulty": 1,
+  "why": "Young ones memorize the smell of their home stream and follow it back years later.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/39238479/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-19",
+  "theme": "Animals",
+  "q": "What do flamingos spread on their feathers to look redder?",
+  "options": [
+   "Crushed pink shrimp",
+   "Oil from their own body",
+   "Juice from red algae",
+   "Mud from the lake bed"
+  ],
+  "answer": "Oil from their own body",
+  "difficulty": 2,
+  "why": "Sunlight bleaches the pigment, so without fresh makeup the color fades.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34707816/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Crushed pink shrimp",
+  "image_key": "emoji:🦩"
+ },
+ {
+  "id": "animals-20",
+  "theme": "Animals",
+  "q": "What do a dog's two nostrils do when it sniffs?",
+  "options": [
+   "One breathes in, one out",
+   "They take turns resting",
+   "Only the left one smells",
+   "Each takes its own sample"
+  ],
+  "answer": "Each takes its own sample",
+  "difficulty": 2,
+  "why": "Comparing the two sides may help the dog work out where a scent comes from.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/20007171/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐶"
+ },
+ {
+  "id": "animals-21",
+  "theme": "Animals",
+  "q": "What lets a gecko's toes grip a smooth wall?",
+  "options": [
+   "Little suction cups",
+   "A sticky glue",
+   "Hooked claws",
+   "Millions of tiny hairs"
+  ],
+  "answer": "Millions of tiny hairs",
+  "difficulty": 2,
+  "why": "The grip is strong yet releases instantly, so it can climb over a meter per second.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/18192170/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Little suction cups",
+  "image_key": "emoji:🦎"
+ },
+ {
+  "id": "animals-22",
+  "theme": "Animals",
+  "q": "Which two colors does a dog mix up?",
+  "options": [
+   "Red and green",
+   "Black and white",
+   "Blue and red",
+   "Blue and yellow"
+  ],
+  "answer": "Red and green",
+  "difficulty": 2,
+  "why": "Scientists found out with a version of the eye test used for color blind people.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29291080/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Black and white",
+  "image_key": "emoji:🐕"
+ },
+ {
+  "id": "animals-23",
+  "theme": "Animals",
+  "q": "Which taste are cats unable to enjoy?",
+  "options": [
+   "Sweet",
+   "Bitter",
+   "Meaty",
+   "Sour"
+  ],
+  "answer": "Sweet",
+  "difficulty": 2,
+  "why": "One of their taste genes is broken, and tigers and cheetahs carry the same fault.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16103917/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐱"
+ },
+ {
+  "id": "animals-24",
+  "theme": "Animals",
+  "q": "What do sea turtles sense to find their home beach?",
+  "options": [
+   "The North Star",
+   "Earth's magnetic field",
+   "The Moon's pull",
+   "Passing whale songs"
+  ],
+  "answer": "Earth's magnetic field",
+  "difficulty": 2,
+  "why": "When that invisible signal drifts slightly along the coast, their nesting spots shift with it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25601546/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐢"
+ },
+ {
+  "id": "animals-25",
+  "theme": "Animals",
+  "q": "What do crows remember about people who trap them?",
+  "options": [
+   "Their names",
+   "Their faces",
+   "Their shoes",
+   "Their car colors"
+  ],
+  "answer": "Their faces",
+  "difficulty": 2,
+  "why": "A single encounter is enough, and the memory can last for several years.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/22984177/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-26",
+  "theme": "Animals",
+  "q": "What does a wood frog's heart do while the frog is frozen?",
+  "options": [
+   "It stops completely",
+   "It beats once an hour",
+   "It beats twice as fast",
+   "It beats once a day"
+  ],
+  "answer": "It stops completely",
+  "difficulty": 2,
+  "why": "As much as two thirds of its body water turns to ice, and it still survives.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/8736122/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "It beats once an hour",
+  "image_key": "emoji:🐸"
+ },
+ {
+  "id": "animals-27",
+  "theme": "Animals",
+  "q": "How do frigatebirds sleep on trips of many days at sea?",
+  "options": [
+   "Floating on the waves",
+   "Standing on ships",
+   "While flying",
+   "Riding on whales"
+  ],
+  "answer": "While flying",
+  "difficulty": 2,
+  "why": "Brain recordings show they get less than an hour a day up there.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27485308/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Floating on the waves"
+ },
+ {
+  "id": "animals-28",
+  "theme": "Animals",
+  "q": "Which land animal is the closest living relative of whales?",
+  "options": [
+   "Horse",
+   "Bear",
+   "Hippo",
+   "Elephant"
+  ],
+  "answer": "Hippo",
+  "difficulty": 2,
+  "why": "Oddly, their skin suggests the two groups adapted to water separately, millions of years apart.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33798433/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Elephant",
+  "image_key": "emoji:🐋"
+ },
+ {
+  "id": "animals-29",
+  "theme": "Animals",
+  "q": "What does a bombardier beetle spray at attackers?",
+  "options": [
+   "Sticky glue",
+   "Liquid silk",
+   "Blinding dust",
+   "Hot chemicals"
+  ],
+  "answer": "Hot chemicals",
+  "difficulty": 2,
+  "why": "Toads that swallowed one sometimes threw it up alive, even more than an hour later.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29438051/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🪲"
+ },
+ {
+  "id": "animals-30",
+  "theme": "Animals",
+  "q": "What does a female swallowtail butterfly taste leaves with?",
+  "options": [
+   "Her eyes",
+   "Her tail",
+   "Her front feet",
+   "Her wing tips"
+  ],
+  "answer": "Her front feet",
+  "difficulty": 2,
+  "why": "She drums on a leaf to check it is the right plant for her eggs.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/22086342/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦋"
+ },
+ {
+  "id": "animals-31",
+  "theme": "Animals",
+  "q": "What do the pits on a rattlesnake's face detect?",
+  "options": [
+   "Sound waves",
+   "Body heat",
+   "Magnetic fields",
+   "Changes in air pressure"
+  ],
+  "answer": "Body heat",
+  "difficulty": 2,
+  "why": "They give the snake something like a thermal picture of the animals around it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/20228791/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐍"
+ },
+ {
+  "id": "animals-32",
+  "theme": "Animals",
+  "q": "What do rats do when people tickle them?",
+  "options": [
+   "Faint",
+   "Chirp",
+   "Hiss",
+   "Sneeze"
+  ],
+  "answer": "Chirp",
+  "difficulty": 2,
+  "why": "The sound is too high for human ears, and scientists use it to measure happiness.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32961155/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐀"
+ },
+ {
+  "id": "animals-33",
+  "theme": "Animals",
+  "q": "Where are a starfish's eyes?",
+  "options": [
+   "Around its mouth",
+   "It has none",
+   "In the middle of its back",
+   "At the tips of its arms"
+  ],
+  "answer": "At the tips of its arms",
+  "difficulty": 2,
+  "why": "They are slow and color blind, yet one reef species needs them to get home.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/24403344/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "It has none",
+  "image_key": "emoji:⭐"
+ },
+ {
+  "id": "animals-34",
+  "theme": "Animals",
+  "q": "Besides its mouth, what can an octopus taste with?",
+  "options": [
+   "Its arms",
+   "Its eyes",
+   "Its head",
+   "Its siphon"
+  ],
+  "answer": "Its arms",
+  "difficulty": 2,
+  "why": "Special sensors there pick up chemicals from prey that barely dissolve in water.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33125889/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐙"
+ },
+ {
+  "id": "animals-35",
+  "theme": "Animals",
+  "q": "How does a dolphin keep breathing while it sleeps?",
+  "options": [
+   "It breathes through its skin",
+   "Its calf holds it up",
+   "It sleeps on the seabed",
+   "Half its brain stays awake"
+  ],
+  "answer": "Half its brain stays awake",
+  "difficulty": 2,
+  "why": "Manatees and eared seals can do this too, and so can some birds.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27471418/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐬"
+ },
+ {
+  "id": "animals-36",
+  "theme": "Animals",
+  "q": "What makes a snapping shrimp's loud snap?",
+  "options": [
+   "Grinding teeth",
+   "A collapsing bubble",
+   "Two claws colliding",
+   "A cracking shell"
+  ],
+  "answer": "A collapsing bubble",
+  "difficulty": 2,
+  "why": "The same event gives off a flash of light and briefly reaches thousands of degrees.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/11586346/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Two claws colliding",
+  "image_key": "emoji:🦐"
+ },
+ {
+  "id": "animals-37",
+  "theme": "Animals",
+  "q": "How does a hagfish fight off a biting fish?",
+  "options": [
+   "It puffs up",
+   "It squirts ink",
+   "It gives a shock",
+   "It releases slime"
+  ],
+  "answer": "It releases slime",
+  "difficulty": 2,
+  "why": "The stuff clogs the attacker's gills, even though it is almost entirely water.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36987615/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-38",
+  "theme": "Animals",
+  "q": "What decides if an alligator hatches male or female?",
+  "options": [
+   "The mother's age",
+   "The father's genes",
+   "The nest's temperature",
+   "The size of the egg"
+  ],
+  "answer": "The nest's temperature",
+  "difficulty": 2,
+  "why": "Eggs kept at 33 degrees Celsius give males, while those below 30 give females.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/26677944/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "The father's genes",
+  "image_key": "emoji:🐊"
+ },
+ {
+  "id": "animals-39",
+  "theme": "Animals",
+  "q": "Which animal breaks the mammal rule of seven neck bones?",
+  "options": [
+   "Camel",
+   "Giraffe",
+   "Sloth",
+   "Horse"
+  ],
+  "answer": "Sloth",
+  "difficulty": 3,
+  "why": "One type has more than seven, while the other type has fewer.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37909076/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Giraffe"
+ },
+ {
+  "id": "animals-40",
+  "theme": "Animals",
+  "q": "Which master of color disguise is color blind?",
+  "options": [
+   "Chameleon",
+   "Cuttlefish",
+   "Mountain gorilla",
+   "Goldfish"
+  ],
+  "answer": "Cuttlefish",
+  "difficulty": 3,
+  "why": "Its skin still matches the seabed closely, using pigment cells of just yellow, orange and dark brown.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/18414874/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Chameleon"
+ },
+ {
+  "id": "animals-41",
+  "theme": "Animals",
+  "q": "What do some spiders use as a giant ear?",
+  "options": [
+   "Its belly",
+   "A curled leaf",
+   "Its web",
+   "Its egg sac"
+  ],
+  "answer": "Its web",
+  "difficulty": 3,
+  "why": "Every other known animal hears with body parts, which limits how big its ears can be.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35349337/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-42",
+  "theme": "Animals",
+  "q": "What color does a reindeer's eye reflector turn in winter?",
+  "options": [
+   "Blue",
+   "Red",
+   "Gold",
+   "Green"
+  ],
+  "answer": "Blue",
+  "difficulty": 3,
+  "why": "It is gold and turquoise in summer, and the switch matches the long Arctic twilight.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35765837/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Gold",
+  "image_key": "emoji:🦌"
+ },
+ {
+  "id": "animals-43",
+  "theme": "Animals",
+  "q": "What do some dung beetles steer by on dark nights?",
+  "options": [
+   "The North Star",
+   "The planet Venus",
+   "Glowing mushrooms",
+   "The Milky Way"
+  ],
+  "answer": "The Milky Way",
+  "difficulty": 3,
+  "why": "They compare how bright different parts of the band look, even when the light is extremely dim.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28193823/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "The North Star",
+  "image_key": "emoji:🪲"
+ },
+ {
+  "id": "animals-44",
+  "theme": "Animals",
+  "q": "Which of these animals can live the longest?",
+  "options": [
+   "African elephant",
+   "Blue whale",
+   "Greenland shark",
+   "Giant tortoise"
+  ],
+  "answer": "Greenland shark",
+  "difficulty": 3,
+  "why": "Females are only ready to breed at around 150 years old.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27516602/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Giant tortoise"
+ },
+ {
+  "id": "animals-45",
+  "theme": "Animals",
+  "q": "How long can a naked mole-rat survive with zero oxygen?",
+  "options": [
+   "18 minutes",
+   "90 seconds",
+   "2 days",
+   "6 hours"
+  ],
+  "answer": "18 minutes",
+  "difficulty": 3,
+  "why": "Its brain switches to burning fructose, the sugar best known from fruit.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28428423/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "90 seconds"
+ },
+ {
+  "id": "animals-46",
+  "theme": "Animals",
+  "q": "Where does a resting glassfrog hide its red blood cells?",
+  "options": [
+   "In its eyes",
+   "In its throat pouch",
+   "In its feet",
+   "In its liver"
+  ],
+  "answer": "In its liver",
+  "difficulty": 3,
+  "why": "With about nine tenths of them packed away, it becomes two to three times more transparent.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36548427/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐸"
+ },
+ {
+  "id": "animals-47",
+  "theme": "Animals",
+  "q": "How do nesting chinstrap penguins get their sleep?",
+  "options": [
+   "In one long night nap",
+   "In four-second naps",
+   "In hour-long shifts",
+   "Only while swimming"
+  ],
+  "answer": "In four-second naps",
+  "difficulty": 3,
+  "why": "They nod off over ten thousand times a day, which adds up to eleven hours.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38033080/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐧"
+ },
+ {
+  "id": "animals-48",
+  "theme": "Animals",
+  "q": "How do high Andean hummingbirds save energy at night?",
+  "options": [
+   "They let their bodies go cold",
+   "They fly to warm valleys",
+   "They flap in their sleep",
+   "They sip nectar in the dark"
+  ],
+  "answer": "They let their bodies go cold",
+  "difficulty": 3,
+  "why": "One was measured at just over three degrees Celsius, close to the freezing point.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32898456/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-49",
+  "theme": "Animals",
+  "q": "What did wide ribs likely help early turtle relatives do?",
+  "options": [
+   "Dig",
+   "Breathe faster",
+   "Attract mates",
+   "Block bites"
+  ],
+  "answer": "Dig",
+  "difficulty": 3,
+  "why": "Broad ribs appeared about fifty million years before turtles had a complete shell.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27426515/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Block bites",
+  "image_key": "emoji:🐢"
+ },
+ {
+  "id": "animals-50",
+  "theme": "Animals",
+  "q": "How do spiny lobsters show rivals who is boss?",
+  "options": [
+   "They stack stones",
+   "They change color",
+   "They flash lights",
+   "They release urine"
+  ],
+  "answer": "They release urine",
+  "difficulty": 3,
+  "why": "When scientists blocked this signal, the animals fought more often and for longer.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/19617440/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦞"
+ },
+ {
+  "id": "inventions-01",
+  "theme": "Everyday Inventions",
+  "q": "What stuck to a dog's fur and inspired Velcro?",
+  "options": [
+   "Spider webs",
+   "Pine needles",
+   "Burrs",
+   "Feathers"
+  ],
+  "answer": "Burrs",
+  "difficulty": 1,
+  "why": "Under a microscope, George de Mestral saw tiny hooks that could grab loops of fabric.",
+  "source": "https://lemelson.mit.edu/resources/george-de-mestral",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-02",
+  "theme": "Everyday Inventions",
+  "q": "What was Bubble Wrap first meant to be?",
+  "options": [
+   "A mattress",
+   "A raincoat",
+   "Wallpaper",
+   "A pool cover"
+  ],
+  "answer": "Wallpaper",
+  "difficulty": 1,
+  "why": "Its inventors had sealed two plastic shower curtains together and trapped air in between.",
+  "source": "https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-03",
+  "theme": "Everyday Inventions",
+  "q": "Who was the teddy bear named after?",
+  "options": [
+   "A zoo keeper",
+   "A US president",
+   "A circus owner",
+   "A famous boxer"
+  ],
+  "answer": "A US president",
+  "difficulty": 1,
+  "why": "On a 1902 hunt, Theodore Roosevelt refused to shoot a bear that had been tied up.",
+  "source": "https://www.nps.gov/thrb/learn/historyculture/storyofteddybear.htm",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-04",
+  "theme": "Everyday Inventions",
+  "q": "What do the Danish words behind the name LEGO mean?",
+  "options": [
+   "Happy child",
+   "Small bricks",
+   "Play well",
+   "Build high"
+  ],
+  "answer": "Play well",
+  "difficulty": 1,
+  "why": "The name is older than the bricks, because the company started out with wooden toys.",
+  "source": "https://www.lego.com/en-us/aboutus/lego-group/the-lego-group-history",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-05",
+  "theme": "Everyday Inventions",
+  "q": "Who accidentally invented the Popsicle in 1905?",
+  "options": [
+   "A school nurse",
+   "A young boy",
+   "A hotel chef",
+   "A dairy farmer"
+  ],
+  "answer": "A young boy",
+  "difficulty": 1,
+  "why": "As the story goes, Frank Epperson left his soda outside overnight with the stirring stick in it.",
+  "source": "https://www.npr.org/sections/thesalt/2015/07/22/425294957/how-an-11-year-old-boy-invented-the-popsicle",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-06",
+  "theme": "Everyday Inventions",
+  "q": "What is the \"lead\" in a pencil really made of?",
+  "options": [
+   "Charcoal and glue",
+   "Graphite and clay",
+   "Lead and wax",
+   "Iron and chalk"
+  ],
+  "answer": "Graphite and clay",
+  "difficulty": 1,
+  "why": "People once mistook the dark mineral for a kind of metal, and the wrong name stuck.",
+  "source": "https://www.npr.org/sections/ed/2016/10/11/492999969/origin-of-pencil-lead",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-07",
+  "theme": "Everyday Inventions",
+  "q": "What reportedly melted in a pocket and inspired the microwave?",
+  "options": [
+   "A candy bar",
+   "A crayon",
+   "A stick of butter",
+   "A wax candle"
+  ],
+  "answer": "A candy bar",
+  "difficulty": 1,
+  "why": "The first model sold was about six feet tall and weighed roughly 750 pounds.",
+  "source": "https://en.wikipedia.org/wiki/Percy_Spencer",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-08",
+  "theme": "Everyday Inventions",
+  "q": "What did students toss around before plastic Frisbees existed?",
+  "options": [
+   "Vinyl records",
+   "Hubcaps",
+   "Pie tins",
+   "Paper plates"
+  ],
+  "answer": "Pie tins",
+  "difficulty": 1,
+  "why": "Many came from the Frisbie bakery in Connecticut, and its name stuck to the flying toy.",
+  "source": "https://en.wikipedia.org/wiki/Frisbie_Pie_Company",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-09",
+  "theme": "Everyday Inventions",
+  "q": "What accident made sticky notes possible?",
+  "options": [
+   "A glue that was too strong",
+   "A glue that changed color",
+   "A glue that dried too slowly",
+   "A glue that was too weak"
+  ],
+  "answer": "A glue that was too weak",
+  "difficulty": 1,
+  "why": "The idea for using it came from a singer whose bookmarks kept falling out of his hymn book.",
+  "source": "https://lemelson.mit.edu/resources/art-fry-spencer-silver",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-10",
+  "theme": "Everyday Inventions",
+  "q": "What was the tiny extra pocket on jeans made for?",
+  "options": [
+   "Pencils",
+   "Watches",
+   "Keys",
+   "Coins"
+  ],
+  "answer": "Watches",
+  "difficulty": 1,
+  "why": "Levi's was already sewing it onto work pants in the 1870s, decades before wristwatches became common.",
+  "source": "https://www.levistrauss.com/2021/05/03/the-story-behind-the-official-fifth-pocket/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Coins"
+ },
+ {
+  "id": "inventions-11",
+  "theme": "Everyday Inventions",
+  "q": "What was the first computer mouse's case made of?",
+  "options": [
+   "Wood",
+   "Steel",
+   "Rubber",
+   "Glass"
+  ],
+  "answer": "Wood",
+  "difficulty": 1,
+  "why": "Its cord looked like a tail, but the inventor said nobody remembered who first named it.",
+  "source": "https://www.computerhistory.org/revolution/input-output/14/350",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-12",
+  "theme": "Everyday Inventions",
+  "q": "What was Play-Doh's dough first sold to clean?",
+  "options": [
+   "Windows",
+   "Carpets",
+   "Wallpaper",
+   "Silverware"
+  ],
+  "answer": "Wallpaper",
+  "difficulty": 1,
+  "why": "Coal fires left soot all over homes, and sales sank once people switched to cleaner heating.",
+  "source": "https://www.smithsonianmag.com/innovation/accidental-invention-play-doh-180973527/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-13",
+  "theme": "Everyday Inventions",
+  "q": "Which kitchen gadget shaped the soles of early Nike running shoes?",
+  "options": [
+   "Waffle iron",
+   "Cheese grater",
+   "Pasta maker",
+   "Muffin tin"
+  ],
+  "answer": "Waffle iron",
+  "difficulty": 1,
+  "why": "Coach Bill Bowerman forgot to grease it before pouring in the melted urethane, so it glued shut.",
+  "source": "https://about.nike.com/en/stories/bill-bowerman-nike-s-original-innovator",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-14",
+  "theme": "Everyday Inventions",
+  "q": "What were the first two-wheeled bikes of 1817 missing?",
+  "options": [
+   "Seats",
+   "Spokes",
+   "Pedals",
+   "Steering"
+  ],
+  "answer": "Pedals",
+  "difficulty": 1,
+  "why": "Riders pushed along the ground with their feet, like a toddler on a balance bike.",
+  "source": "https://en.wikipedia.org/wiki/Karl_Drais",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-15",
+  "theme": "Everyday Inventions",
+  "q": "How did people open the first tin cans?",
+  "options": [
+   "Hammer and chisel",
+   "Drill and hook",
+   "Key and lever",
+   "Saw and pliers"
+  ],
+  "answer": "Hammer and chisel",
+  "difficulty": 1,
+  "why": "The first can opener patents came more than 40 years after the can itself.",
+  "source": "https://www.smithsonianmag.com/smart-news/why-can-opener-wasnt-invented-until-almost-50-years-after-can-180964590/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-16",
+  "theme": "Everyday Inventions",
+  "q": "Where did Britain put people on treadmills in the 1800s?",
+  "options": [
+   "In schools",
+   "In hospitals",
+   "In army camps",
+   "In prisons"
+  ],
+  "answer": "In prisons",
+  "difficulty": 1,
+  "why": "They climbed the steps of a huge turning wheel, which could mill corn or pump water.",
+  "source": "https://www.open.edu/openlearn/history-the-arts/history/the-legacy-the-victorian-prison-treadmill",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-17",
+  "theme": "Everyday Inventions",
+  "q": "What was William Morrison, co-inventor of the cotton candy machine?",
+  "options": [
+   "A pastry chef",
+   "A beekeeper",
+   "A pharmacist",
+   "A dentist"
+  ],
+  "answer": "A dentist",
+  "difficulty": 1,
+  "why": "Visitors to the 1904 World's Fair bought more than 65,000 boxes under the name fairy floss.",
+  "source": "https://en.wikipedia.org/wiki/Cotton_candy",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-18",
+  "theme": "Everyday Inventions",
+  "q": "Which word uses only the top letter row of a QWERTY keyboard?",
+  "options": [
+   "Newspaper",
+   "Typewriter",
+   "Telephone",
+   "Dictionary"
+  ],
+  "answer": "Typewriter",
+  "difficulty": 1,
+  "why": "Legend says it helped salesmen show off the new machine, but nobody has ever proved that.",
+  "source": "https://en.wikipedia.org/wiki/QWERTY",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-19",
+  "theme": "Everyday Inventions",
+  "q": "What was the world's first webcam pointed at?",
+  "options": [
+   "A bird nest",
+   "A parking lot",
+   "A coffee pot",
+   "A fish tank"
+  ],
+  "answer": "A coffee pot",
+  "difficulty": 2,
+  "why": "Cambridge computer scientists were tired of walking over for a cup and finding it empty.",
+  "source": "https://www.cl.cam.ac.uk/coffee/qsf/coffee.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-20",
+  "theme": "Everyday Inventions",
+  "q": "What did the first text message say in 1992?",
+  "options": [
+   "Hello world",
+   "Can you hear me",
+   "Happy birthday",
+   "Merry Christmas"
+  ],
+  "answer": "Merry Christmas",
+  "difficulty": 2,
+  "why": "It was typed on a computer, and the phone that got it had no way to reply.",
+  "source": "https://www.npr.org/2017/12/04/568393428/the-first-text-messages-celebrates-25-years",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-21",
+  "theme": "Everyday Inventions",
+  "q": "What did Nintendo make when it started in 1889?",
+  "options": [
+   "Wooden puzzles",
+   "Paper lanterns",
+   "Music boxes",
+   "Playing cards"
+  ],
+  "answer": "Playing cards",
+  "difficulty": 2,
+  "why": "Founder Fusajiro Yamauchi sold hanafuda decks in Kyoto, which show flowers instead of numbers.",
+  "source": "https://en.wikipedia.org/wiki/Fusajiro_Yamauchi",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-22",
+  "theme": "Everyday Inventions",
+  "q": "What did Mary Anderson patent after a snowy streetcar ride?",
+  "options": [
+   "Snow tires",
+   "Windshield wipers",
+   "Heated seats",
+   "Fog lights"
+  ],
+  "answer": "Windshield wipers",
+  "difficulty": 2,
+  "why": "A company turned her down in 1905, saying the gadget had too little commercial value.",
+  "source": "https://www.npr.org/2017/07/25/536835744/alabama-woman-stuck-in-nyc-traffic-in-1902-invented-the-windshield-wiper",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-23",
+  "theme": "Everyday Inventions",
+  "q": "What was the first shop item scanned by bar code in 1974?",
+  "options": [
+   "Chewing gum",
+   "Canned soup",
+   "Corn flakes",
+   "Orange juice"
+  ],
+  "answer": "Chewing gum",
+  "difficulty": 2,
+  "why": "The shopper said he chose it to show that a code could fit on something tiny.",
+  "source": "https://www.smithsonianmag.com/innovation/history-of-bar-code-180956704/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-24",
+  "theme": "Everyday Inventions",
+  "q": "What does the WD in WD-40 stand for?",
+  "options": [
+   "Wax dissolver",
+   "Water displacement",
+   "Weather defense",
+   "Wheel degreaser"
+  ],
+  "answer": "Water displacement",
+  "difficulty": 2,
+  "why": "The formula took 40 tries to get right, and it first kept Atlas missiles from rusting.",
+  "source": "https://www.wd40.com/history",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-25",
+  "theme": "Everyday Inventions",
+  "q": "Why did Persian men wear high heels centuries ago?",
+  "options": [
+   "For riding horses",
+   "For crossing mud",
+   "For court dances",
+   "For climbing walls"
+  ],
+  "answer": "For riding horses",
+  "difficulty": 2,
+  "why": "They kept feet steady in the stirrups, so a soldier could stand up and shoot arrows.",
+  "source": "https://artsandculture.google.com/story/standing-tall-the-curious-history-of-men-in-heels-bata-shoe-museum/AgVRZR_j5AhtLA",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-26",
+  "theme": "Everyday Inventions",
+  "q": "What was the earliest chainsaw designed to help with?",
+  "options": [
+   "Felling trees",
+   "Shipbuilding",
+   "Cutting ice",
+   "Childbirth"
+  ],
+  "answer": "Childbirth",
+  "difficulty": 2,
+  "why": "In the 1780s, a Scottish doctor pictured a small handheld version for cutting the pelvis in difficult births.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/15209147/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Felling trees"
+ },
+ {
+  "id": "inventions-27",
+  "theme": "Everyday Inventions",
+  "q": "Silly Putty came from a failed attempt to make what?",
+  "options": [
+   "Dental cement",
+   "Window sealant",
+   "Modeling clay",
+   "Synthetic rubber"
+  ],
+  "answer": "Synthetic rubber",
+  "difficulty": 2,
+  "why": "Apollo 8 astronauts later flew it around the Moon and used it to hold down tools.",
+  "source": "https://content.time.com/time/specials/packages/article/0,28804,2049243_2048654_2049046,00.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-28",
+  "theme": "Everyday Inventions",
+  "q": "Fredric Baur's ashes were partly buried in his invention. What was it?",
+  "options": [
+   "The cookie tin",
+   "The pizza box",
+   "The Pringles can",
+   "The milk carton"
+  ],
+  "answer": "The Pringles can",
+  "difficulty": 2,
+  "why": "In 2008 his children stopped at a store to buy one on the way to his funeral.",
+  "source": "https://time.com/archive/6904379/the-man-buried-in-a-pringles-can",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-29",
+  "theme": "Everyday Inventions",
+  "q": "What was Kevlar first developed to strengthen?",
+  "options": [
+   "Car tires",
+   "Police vests",
+   "Space suits",
+   "Boat sails"
+  ],
+  "answer": "Car tires",
+  "difficulty": 2,
+  "why": "Chemist Stephanie Kwolek's cloudy mixture was nearly never spun, because a technician feared for his equipment.",
+  "source": "https://lemelson.mit.edu/resources/stephanie-kwolek",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Police vests"
+ },
+ {
+  "id": "inventions-30",
+  "theme": "Everyday Inventions",
+  "q": "What lit London's first traffic light in 1868?",
+  "options": [
+   "Candles",
+   "Gas",
+   "Electricity",
+   "Whale oil"
+  ],
+  "answer": "Gas",
+  "difficulty": 2,
+  "why": "Within weeks a leak made it explode, injuring the policeman who worked it by hand.",
+  "source": "https://en.wikipedia.org/wiki/J._P._Knight",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-31",
+  "theme": "Everyday Inventions",
+  "q": "What were QR codes invented to keep track of?",
+  "options": [
+   "Hospital drugs",
+   "Car parts",
+   "Airline bags",
+   "Library books"
+  ],
+  "answer": "Car parts",
+  "difficulty": 2,
+  "why": "They can hold about 200 times as much information as ordinary bar codes, and scan just as quickly.",
+  "source": "https://www.jpo.go.jp/e/news/koho/innovation/01_qrcode_e.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-32",
+  "theme": "Everyday Inventions",
+  "q": "Who was the Band-Aid invented to help?",
+  "options": [
+   "The inventor's wife",
+   "A baseball player",
+   "A wounded soldier",
+   "A school nurse"
+  ],
+  "answer": "The inventor's wife",
+  "difficulty": 2,
+  "why": "Josephine Dickson kept cutting and burning herself in the kitchen, so Earle made strips she could apply alone.",
+  "source": "https://lemelson.mit.edu/resources/earle-dickson",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-33",
+  "theme": "Everyday Inventions",
+  "q": "What did Erno Rubik teach when he invented his cube?",
+  "options": [
+   "Chemistry",
+   "Physics",
+   "Mathematics",
+   "Architecture"
+  ],
+  "answer": "Architecture",
+  "difficulty": 2,
+  "why": "Once he had scrambled the colors, he needed about a month to solve his own puzzle.",
+  "source": "https://www.smithsonianmag.com/innovation/brief-history-rubiks-cube-180975911/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Mathematics"
+ },
+ {
+  "id": "inventions-34",
+  "theme": "Everyday Inventions",
+  "q": "Which fast-drying ink gave Laszlo Biro his ballpoint pen idea?",
+  "options": [
+   "Newspaper ink",
+   "Typewriter ink",
+   "Banknote ink",
+   "Map ink"
+  ],
+  "answer": "Newspaper ink",
+  "difficulty": 2,
+  "why": "It was too thick to flow through a normal nib, so he used a tiny rolling ball.",
+  "source": "https://www.smithsonianmag.com/smart-news/the-story-of-laszlo-biro-the-man-who-invented-the-ballpoint-pen-30631082/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-35",
+  "theme": "Everyday Inventions",
+  "q": "What was World War Two's new duct tape made to seal?",
+  "options": [
+   "Fuel tanks",
+   "Food parcels",
+   "Ammunition boxes",
+   "Air ducts"
+  ],
+  "answer": "Ammunition boxes",
+  "difficulty": 2,
+  "why": "Factory worker Vesta Stoudt, with two sons in the Navy, pitched it in a letter to President Roosevelt.",
+  "source": "https://en.wikipedia.org/wiki/Vesta_Stoudt",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Air ducts"
+ },
+ {
+  "id": "inventions-36",
+  "theme": "Everyday Inventions",
+  "q": "Where was the goo that became Vaseline first found?",
+  "options": [
+   "In fish factories",
+   "In beehives",
+   "In coal mines",
+   "On oil rigs"
+  ],
+  "answer": "On oil rigs",
+  "difficulty": 2,
+  "why": "The man who bottled it claimed to eat a spoonful daily, and he lived to 96.",
+  "source": "https://en.wikipedia.org/wiki/Robert_Chesebrough",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-37",
+  "theme": "Everyday Inventions",
+  "q": "What did Volvo do with its 1959 seat belt patent?",
+  "options": [
+   "Lost it in a court case",
+   "Kept it secret for years",
+   "Sold it to a US carmaker",
+   "Let rival carmakers use it"
+  ],
+  "answer": "Let rival carmakers use it",
+  "difficulty": 2,
+  "why": "Designer Nils Bohlin had worked on ejection seats for planes before he turned to cars.",
+  "source": "https://lemelson.mit.edu/resources/nils-bohlin",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-38",
+  "theme": "Everyday Inventions",
+  "q": "Where did the public ride the first working escalator in the 1890s?",
+  "options": [
+   "In a subway station",
+   "At a seaside pier",
+   "In a department store",
+   "At a grand hotel"
+  ],
+  "answer": "At a seaside pier",
+  "difficulty": 2,
+  "why": "It was a Coney Island attraction, and about 75,000 people tried it in two weeks.",
+  "source": "https://www.invent.org/inductees/jesse-wilford-reno",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "In a department store"
+ },
+ {
+  "id": "inventions-39",
+  "theme": "Everyday Inventions",
+  "q": "What was Kodak's team making when super glue was discovered in 1942?",
+  "options": [
+   "Camera lenses",
+   "Aircraft tires",
+   "Waterproof film",
+   "Plastic gun sights"
+  ],
+  "answer": "Plastic gun sights",
+  "difficulty": 3,
+  "why": "Researchers rejected it because it stuck to everything, and only saw its value years later.",
+  "source": "https://lemelson.mit.edu/resources/harry-coover",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Camera lenses"
+ },
+ {
+  "id": "inventions-40",
+  "theme": "Everyday Inventions",
+  "q": "Which game helped inspire the pattern of the QR code?",
+  "options": [
+   "Go",
+   "Checkers",
+   "Sudoku",
+   "Chess"
+  ],
+  "answer": "Go",
+  "difficulty": 3,
+  "why": "Its engineer played on lunch breaks and saw that nudged black and white stones stay readable.",
+  "source": "https://spectrum.ieee.org/how-a-board-game-and-skyscrapers-inspired-the-development-of-the-qr-code",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-41",
+  "theme": "Everyday Inventions",
+  "q": "Why did Walter Hunt invent the safety pin in 1849?",
+  "options": [
+   "To protect his baby",
+   "To repair a sail",
+   "To pay off a debt",
+   "To win a bet"
+  ],
+  "answer": "To pay off a debt",
+  "difficulty": 3,
+  "why": "He owed 15 dollars, then sold the patent for 400 and missed out on a fortune.",
+  "source": "https://lemelson.mit.edu/resources/walter-hunt",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "To protect his baby"
+ },
+ {
+  "id": "inventions-42",
+  "theme": "Everyday Inventions",
+  "q": "What was the first stethoscope made of in 1816?",
+  "options": [
+   "Thin brass",
+   "Rolled-up paper",
+   "Animal horn",
+   "Carved wood"
+  ],
+  "answer": "Rolled-up paper",
+  "difficulty": 3,
+  "why": "A French doctor improvised it so he would not have to press his ear to a woman's chest.",
+  "source": "https://lemelson.mit.edu/resources/rene-laennec",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Carved wood"
+ },
+ {
+  "id": "inventions-43",
+  "theme": "Everyday Inventions",
+  "q": "What was the first product sold with nylon in it?",
+  "options": [
+   "A toothbrush",
+   "A pair of stockings",
+   "A parachute",
+   "A fishing net"
+  ],
+  "answer": "A toothbrush",
+  "difficulty": 3,
+  "why": "The new bristles of 1938 replaced stiff hairs that came from the backs of hogs' necks.",
+  "source": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-the-toothbrush-and-when-was-it-invented/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "A pair of stockings"
+ },
+ {
+  "id": "inventions-44",
+  "theme": "Everyday Inventions",
+  "q": "Which of these was patented before the telephone?",
+  "options": [
+   "A record player",
+   "A radio",
+   "A television",
+   "A fax machine"
+  ],
+  "answer": "A fax machine",
+  "difficulty": 3,
+  "why": "Alexander Bain's version came in 1843, and by 1865 a rival's service was linking Paris and Lyon.",
+  "source": "https://en.wikipedia.org/wiki/Alexander_Bain_(inventor)",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "A record player"
+ },
+ {
+  "id": "inventions-45",
+  "theme": "Everyday Inventions",
+  "q": "Which of these is older than John Walker's 1826 friction match?",
+  "options": [
+   "The lighter",
+   "The telephone",
+   "The postage stamp",
+   "The zipper"
+  ],
+  "answer": "The lighter",
+  "difficulty": 3,
+  "why": "A German chemist's 1823 device made its own hydrogen gas, which burst into flame on platinum.",
+  "source": "https://en.wikipedia.org/wiki/D%C3%B6bereiner%27s_lamp",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-46",
+  "theme": "Everyday Inventions",
+  "q": "How did Sylvan Goldman get people to use his new shopping carts?",
+  "options": [
+   "He paid models to push them",
+   "He gave away free food",
+   "He gave carts names",
+   "He hid the hand baskets"
+  ],
+  "answer": "He paid models to push them",
+  "difficulty": 3,
+  "why": "Men thought the carts were unmanly, and women said they had pushed enough baby buggies.",
+  "source": "https://www.npr.org/2025/03/29/nx-s1-5340722/the-history-of-the-shopping-cart",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-47",
+  "theme": "Everyday Inventions",
+  "q": "Which everyday food did the US ban from sale in early 1943?",
+  "options": [
+   "Boxed cereal",
+   "Ketchup",
+   "Sliced bread",
+   "Peanut butter"
+  ],
+  "answer": "Sliced bread",
+  "difficulty": 3,
+  "why": "Officials hoped to save wax paper, but angry shoppers got it back in about seven weeks.",
+  "source": "https://www.smithsonianmag.com/smart-news/the-ridiculous-reason-why-the-us-enacted-a-wartime-ban-on-sliced-bread-salesand-why-it-didnt-last-long-180985834/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-48",
+  "theme": "Everyday Inventions",
+  "q": "What was sold in 1923 under the brand name \"Zipper\"?",
+  "options": [
+   "Flight jackets",
+   "Rubber boots",
+   "Sleeping bags",
+   "Leather purses"
+  ],
+  "answer": "Rubber boots",
+  "difficulty": 3,
+  "why": "The company president reportedly wanted an action word for how fast the fastener closed.",
+  "source": "https://www.worldwidewords.org/tw-zip1.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-49",
+  "theme": "Everyday Inventions",
+  "q": "What shape was the elevator shaft built into New York's Cooper Union?",
+  "options": [
+   "Six-sided",
+   "Round",
+   "Square",
+   "Triangular"
+  ],
+  "answer": "Round",
+  "difficulty": 3,
+  "why": "It was started in 1853, four years before the city got its first passenger elevator.",
+  "source": "https://www.smithsonianmag.com/smart-news/first-passenger-elevator-was-built-four-years-after-first-elevator-shaft-180962598/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Square"
+ },
+ {
+  "id": "inventions-50",
+  "theme": "Everyday Inventions",
+  "q": "What was Lonnie Johnson building when he dreamed up the Super Soaker?",
+  "options": [
+   "A rocket engine",
+   "A fire hose",
+   "A heat pump",
+   "A lawn sprinkler"
+  ],
+  "answer": "A heat pump",
+  "difficulty": 3,
+  "why": "He tested a homemade nozzle at his bathroom sink, and a jet of water shot across the room.",
+  "source": "https://en.wikipedia.org/wiki/Lonnie_Johnson_(inventor)",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ }
+]
