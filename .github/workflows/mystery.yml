@@ -7,6 +7,7 @@ name: mystery
 # GATE before any more cases or a book: the long-form reaches 200 views in 28 days OR the Shorts median beats the quiz median,
 # AND the February-March 2027 Amazon check finds recent low-review logic-mystery books with real sales ranks. Otherwise stop.
 on:
+  push: {branches: [sprint/mystery-15-cases-dry]}
   workflow_dispatch:
     inputs:
       kind: {description: "what to render", default: both, type: choice, options: [both, long, short]}
