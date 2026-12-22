@@ -38,11 +38,30 @@ PITCH = {
 }
 
 
+def _easter(year):
+    """Western Easter Sunday (anonymous Gregorian algorithm; same as longform_quiz.easter_date)."""
+    a, (b, c) = year % 19, divmod(year, 100)
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25; g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month, day = divmod(h + l - 7 * m + 114, 31)
+    return dt.date(year, month, day + 1)
+
+
 # Same windows as longform_quiz.SEASONS (not imported: it pulls numpy/PIL, funnel-refresh installs only the Google libs).
 def season_tags(now):
-    """Tags of seasonal episodes whose window is open now, latest season first (NYE beats Christmas on Dec 21-24)."""
+    """Tags of seasonal episodes whose window is open now, the one to feature first
+    (NYE beats Christmas on Dec 21-24; St. Patrick's beats Easter until Mar 17)."""
     m, d, y = now.month, now.day, now.year
     tags = []
+    if (m == 2 and d >= 15) or (m == 3 and d <= 17):  # before Easter: the nearer event leads until Mar 17
+        tags.append(f"stpatricks-{y}")
+    eo, ec = _easter(y) - dt.timedelta(days=27), _easter(y)  # Easter moves: 4 weeks before -> Easter Sunday
+    if eo <= dt.date(y, m, d) <= ec:
+        tags.append(f"easter-{y}")
     if (m == 1 and 10 <= d) or (m == 2 and d <= 14):  # Valentine's + Super Bowl (game Feb 14 2027) share the window;
         tags += [f"valentines-{y}", f"superbowl-{y}"]  # Valentine's is made second (newer), so it leads
     elif m == 1 and 6 <= d:  # Super Bowl opens Jan 6, Valentine's Jan 10
@@ -55,7 +74,7 @@ def season_tags(now):
 
 
 def season_tag(now):
-    """Latest open seasonal tag, else None."""
+    """Leading open seasonal tag, else None."""
     t = season_tags(now)
     return t[0] if t else None
 
