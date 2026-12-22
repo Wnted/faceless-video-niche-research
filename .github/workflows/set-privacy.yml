@@ -1,0 +1,28 @@
+name: set-privacy
+# Dispatch only: hide or show the channel's own videos (tools/set_privacy.py). Reversible.
+on:
+  workflow_dispatch:
+    inputs:
+      account: {description: "quiz or facts", required: true, type: choice, options: [quiz, facts]}
+      privacy: {description: "new privacy", default: unlisted, type: choice, options: [unlisted, private, public]}
+      ids: {description: "video ids, space separated", required: true, type: string}
+      dry: {description: "'true' = read and print only", default: 'true', type: string}
+permissions: {contents: read}
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - env:
+          IDS: ${{ inputs.ids }}
+          YT_TOKEN_CHANNEL: ${{ inputs.account }}
+          YT_REFRESH_TOKEN: ${{ inputs.account == 'facts' && secrets.YT_REFRESH_TOKEN_FACTS || secrets.YT_REFRESH_TOKEN }}
+          YT_CLIENT_ID: ${{ inputs.account == 'facts' && (secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID) || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ inputs.account == 'facts' && (secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET) || secrets.YT_CLIENT_SECRET }}
+        run: |
+          read -ra V <<< "$IDS"
+          python tools/set_privacy.py ${{ inputs.account }} ${{ inputs.privacy }} "${V[@]}" ${{ inputs.dry != 'false' && '--dry' || '' }}
