@@ -6,6 +6,9 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 - Things only Jacob can do (sign-in, identity, payment) go to "Jacob still has to do" in the vault note Faceless Video Business/Overview.md. Never block on them: skip to the next item.
 - Add new valuable ideas at the right priority. Delete ideas that turned out useless.
 
+## Usage sprint 2026-12-22 to 24 (claim usage-sprint-1222)
+17 ranked items with full specs in docs/sprint-1222.json (queue[].slug). Branches are sprint/<slug>. Do not start these from another chat or the pacer while the claim is held.
+
 ## Money levers 2026-12-21 (cloud chat: 4 analysts + skeptic, 13 ideas, 4 built; merged by claim money-check-1221)
 - [x] 2026-12-21 (pacer/seasonal-longform-lead-time) **Seasonal long-forms earlier:** SEASONS table in longform_quiz.py (Christmas Nov 15-Dec 24, NYE Dec 21-Jan 1, Valentine's Jan 10-Feb 14; tag once per cycle). Wed Dec 23 cron makes the NYE episode (was Sat Dec 26). data/valentines_trivia.json 60 q fact-checked, VAL_SPEC pink/hearts. Next: Super Bowl / Easter / Halloween / Thanksgiving specs ~5 weeks before each peak.
 - [x] 2026-12-21 (pacer/channel-page-funnel) **Channel page funnel:** src/channel_layout.py from funnel refresh: unsubscribed trailer = in-season special or newest live long-form, long-form playlist section at position 0, description + keywords (overwrites the channel description). Fail soft.
