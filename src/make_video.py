@@ -502,6 +502,7 @@ def make_facts(a, seed, rng):
     made.append({"ep": ep, "title": title, "arms": arms, "fp": fp, "script": sc["id"], "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1)); facts.mark_done(path)
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
+    if ch == "facts": print(f"description:\n{desc}")  # sources are readable in the run log
 
 
 if __name__ == "__main__":

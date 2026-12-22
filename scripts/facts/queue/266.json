@@ -17,7 +17,7 @@
    "label": "CITY SIZED"
   },
   {
-   "text": "When it was found, it broke a record that had stood for 23 years.",
+   "text": "When it was found, it broke a record that had stood for more than 20 years.",
    "visual": "radio telescope",
    "label": "716 PER SEC"
   },
@@ -43,7 +43,7 @@
    "checked": "opened"
   },
   {
-   "name": "Hessels et al. 2006, full paper (breaks the 23-year-old record)",
+   "name": "Hessels et al. 2006, full paper",
    "url": "https://arxiv.org/pdf/astro-ph/0601337",
    "lines": [
     0,
