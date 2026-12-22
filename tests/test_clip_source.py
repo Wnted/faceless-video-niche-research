@@ -18,6 +18,7 @@ def make_clip(path, color="0x808080", size="320x568", dur=2, pattern=None):
 class Resp:
     def __init__(s, js=None, content=b"", code=200): s.js, s.content, s.status_code, s.ok = js, content, code, code < 400
     def json(s): return s.js
+    def raise_for_status(s): assert s.ok
 
 
 class Web:
