@@ -148,7 +148,7 @@ class Clips:
             jpg = out.with_suffix(".jpg"); jpg.write_bytes(r.content)
             from PIL import Image
             w = Image.open(jpg).width
-            if w < 900: raise RuntimeError(f"only {w} px wide")
+            if w < 600: raise RuntimeError(f"only {w} px wide")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-t", "20", "-i", str(jpg), "-vf",
                             "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,format=yuv420p",
                             "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", str(out)], check=True)

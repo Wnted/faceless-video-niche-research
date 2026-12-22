@@ -31,7 +31,6 @@
    "pb:281618",
    "pb:174750",
    "pb:232408",
-   "pb:50",
    "pb:372885",
    "pb:201015",
    "nasa:jsc2012e051505_alt"
@@ -55,7 +54,6 @@
   "milky way timelapse": [
    "pb:232408",
    "pb:119213",
-   "pb:50",
    "pb:201015",
    "pb:31569",
    "pb:285663",
@@ -79,8 +77,7 @@
   "dust particles dark": [
    "pb:189766",
    "pb:137666",
-   "pb:121183",
-   "pb:138556"
+   "pb:121183"
   ],
   "molecular cloud nebula": [
    "nasa:PIA13448",
@@ -113,7 +110,6 @@
    "nasa:GSFC_20171208_Archive_e000226",
    "nasa:PIA03515",
    "nasa:PIA17257",
-   "nasa:PIA09268",
    "nasa:PIA13028",
    "nasa:PIA09267",
    "nasa:PIA13126",
@@ -127,12 +123,10 @@
    "nasa:PIA23127",
    "nasa:PIA09108",
    "nasa:PIA03515",
-   "nasa:PIA09268",
    "nasa:PIA17257",
    "nasa:PIA23646"
   ],
   "pillars of creation": [
-   "nasa:GSFC_20171208_Archive_e000732",
    "nasa:GSFC_20171208_Archive_e000842",
    "nasa:PIA25433",
    "nasa:PIA09108",
@@ -164,7 +158,6 @@
    "pb:133518"
   ],
   "bok globule": [
-   "nasa:PIA04223",
    "nasa:GSFC_20171208_Archive_e000671"
   ],
   "protostar": [
@@ -184,7 +177,6 @@
   ],
   "james webb telescope": [
    "nasa:GSFC_20171208_Archive_e000357",
-   "nasa:GSFC_20171208_Archive_e000349",
    "nasa:GSFC_20171208_Archive_e000356"
   ],
   "glowing plasma": [
@@ -201,7 +193,6 @@
    "nasa:PIA18143",
    "nasa:GSFC_20171208_Archive_e001551",
    "nasa:PIA21873",
-   "nasa:GSFC_20171208_Archive_e000922",
    "nasa:GSFC_20171208_Archive_e000923",
    "pb:160401",
    "pb:2172"
@@ -266,11 +257,9 @@
   "radio telescope dishes": [
    "pb:179780",
    "pb:179775",
-   "pb:60028",
-   "pb:40041"
+   "pb:60028"
   ],
   "jupiter planet": [
-   "pb:118001",
    "pb:24858",
    "pb:160398",
    "nasa:GSFC_20171208_Archive_e000795"
@@ -281,13 +270,6 @@
    "nasa:PIA13347",
    "nasa:PIA21468",
    "nasa:PIA21751"
-  ],
-  "trappist planets": [
-   "nasa:PIA21422",
-   "nasa:PIA21429",
-   "nasa:PIA21751",
-   "nasa:PIA22098",
-   "nasa:PIA21468"
   ],
   "milky way galaxy spiral": [
    "nasa:PIA10748",
@@ -322,8 +304,7 @@
   ],
   "sunspots": [
    "nasa:GSFC_20171208_Archive_e000923",
-   "nasa:PIA21873",
-   "nasa:GSFC_20171208_Archive_e000922"
+   "nasa:PIA21873"
   ],
   "solar eclipse corona": [
    "nasa:NHQ201708210100",
@@ -346,8 +327,7 @@
    "nasa:STS047-20-015",
    "nasa:S39-25-006",
    "nasa:S39-23-036",
-   "nasa:S39-23-020",
-   "nasa:GSFC_20171208_Archive_e001871"
+   "nasa:S39-23-020"
   ],
   "red dwarf star": [
    "nasa:PIA21473",
@@ -416,8 +396,7 @@
   "red giant star": [
    "nasa:PIA22350",
    "nasa:PIA22352",
-   "pb:191253",
-   "pb:188306"
+   "pb:191253"
   ],
   "planetary nebula": [
    "nasa:GSFC_20171208_Archive_e000699",
@@ -469,13 +448,7 @@
    "nasa:PIA06907",
    "nasa:PIA06908",
    "nasa:PIA06910",
-   "nasa:GSFC_20171208_Archive_e001896",
-   "nasa:GSFC_20171208_Archive_e001986"
-  ],
-  "supernova 1987a": [
-   "nasa:GSFC_20171208_Archive_e001896",
-   "nasa:GSFC_20171208_Archive_e001986",
-   "nasa:GSFC_20171208_Archive_e000102"
+   "nasa:GSFC_20171208_Archive_e001896"
   ],
   "supernova remnant": [
    "pb:115477",
@@ -538,12 +511,6 @@
    "nasa:PIA16695",
    "nasa:behemoth-black-hole-found-in-an-unlikely-place_26209716511_o"
   ],
-  "neutron star merger": [
-   "nasa:GSFC_20171208_Archive_e001099",
-   "nasa:GSFC_20171208_Archive_e001098",
-   "nasa:GSFC_20171208_Archive_e001100",
-   "nasa:GSFC_20171208_Archive_e001101"
-  ],
   "water ripples closeup": [
    "pb:119064",
    "pb:286278"
@@ -571,12 +538,10 @@
   ],
   "rainbow light": [
    "pb:365857",
-   "pb:364926",
-   "pb:18157"
+   "pb:364926"
   ],
   "satellite space": [
-   "pb:37713",
-   "nasa:sts063-716-064"
+   "pb:37713"
   ],
   "big dipper": [
    "pb:372885"
@@ -591,6 +556,7 @@
    "pb:113407"
   ],
   "black hole merger": [
+   "pb:140733",
    "nasa:GSFC_20171208_Archive_e001099",
    "nasa:GSFC_20171208_Archive_e001098",
    "nasa:GSFC_20171208_Archive_e001100",
@@ -720,12 +686,6 @@
    "sec": 13,
    "by": "Kanenori",
    "page": "https://pixabay.com/videos/id-232408/"
-  },
-  "pb:50": {
-   "url": "https://cdn.pixabay.com/video/2015/08/08/50-135716611_medium.mp4",
-   "sec": 9,
-   "by": "DistillVideos",
-   "page": "https://pixabay.com/videos/id-50/"
   },
   "pb:372885": {
    "url": "https://cdn.pixabay.com/video/2026/08/27/372885_medium.mp4",
@@ -872,12 +832,6 @@
    "by": "tommyvideo",
    "page": "https://pixabay.com/videos/id-121183/"
   },
-  "pb:138556": {
-   "url": "https://cdn.pixabay.com/video/2022/11/11/138556-769988117_medium.mp4",
-   "sec": 60,
-   "by": "Kabazjaka",
-   "page": "https://pixabay.com/videos/id-138556/"
-  },
   "nasa:PIA13448": {
    "url": "https://images-assets.nasa.gov/image/PIA13448/PIA13448~large.jpg",
    "sec": 0,
@@ -1016,13 +970,6 @@
    "page": "https://images.nasa.gov/details/PIA17257",
    "title": "The Tortured Clouds of Eta Carinae"
   },
-  "nasa:PIA09268": {
-   "url": "https://images-assets.nasa.gov/image/PIA09268/PIA09268~large.jpg",
-   "sec": 0,
-   "by": "NASA/JPL-Caltech/Univ. of Ariz.",
-   "page": "https://images.nasa.gov/details/PIA09268",
-   "title": "Infrared Rose"
-  },
   "nasa:PIA13028": {
    "url": "https://images-assets.nasa.gov/image/PIA13028/PIA13028~large.jpg",
    "sec": 0,
@@ -1092,13 +1039,6 @@
    "by": "NASA/JPL-Caltech",
    "page": "https://images.nasa.gov/details/PIA23646",
    "title": "Tarantula Nebula Spitzer 2-Color Image"
-  },
-  "nasa:GSFC_20171208_Archive_e000732": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000732/GSFC_20171208_Archive_e000732~large.jpg",
-   "sec": 0,
-   "by": "ESO/M. Kornmesser",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000732",
-   "title": "Pillars of Creation Revealed in 3-D"
   },
   "nasa:GSFC_20171208_Archive_e000842": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000842/GSFC_20171208_Archive_e000842~large.jpg",
@@ -1198,13 +1138,6 @@
    "by": "AiVreaSaStii",
    "page": "https://pixabay.com/videos/id-133518/"
   },
-  "nasa:PIA04223": {
-   "url": "https://images-assets.nasa.gov/image/PIA04223/PIA04223~large.jpg",
-   "sec": 0,
-   "by": "NASA, Hubble Heritage Team (STScI/AURA), B. Reipurth",
-   "page": "https://images.nasa.gov/details/PIA04223",
-   "title": "Thackeray Globules"
-  },
   "pb:208576": {
    "url": "https://cdn.pixabay.com/video/2024/04/19/208576_medium.mp4",
    "sec": 14,
@@ -1265,13 +1198,6 @@
    "sec": 0,
    "by": "NASA's Goddard Space Flight Center",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000357",
-   "title": "James Webb Space Telescope Revealed"
-  },
-  "nasa:GSFC_20171208_Archive_e000349": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000349/GSFC_20171208_Archive_e000349~large.jpg",
-   "sec": 0,
-   "by": "NASA's Goddard Space Flight Center",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000349",
    "title": "James Webb Space Telescope Revealed"
   },
   "nasa:GSFC_20171208_Archive_e000356": {
@@ -1354,13 +1280,6 @@
    "by": "NASA/SDO",
    "page": "https://images.nasa.gov/details/PIA21873",
    "title": "Old Sunspot Returns"
-  },
-  "nasa:GSFC_20171208_Archive_e000922": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000922/GSFC_20171208_Archive_e000922~large.jpg",
-   "sec": 0,
-   "by": "NASA's Goddard Space Flight Center",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000922",
-   "title": "Giant Sunspot Erupts with 4th Substantial Flare"
   },
   "nasa:GSFC_20171208_Archive_e000923": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000923/GSFC_20171208_Archive_e000923~large.jpg",
@@ -1562,18 +1481,6 @@
    "by": "Matthias_Groeneveld",
    "page": "https://pixabay.com/videos/id-60028/"
   },
-  "pb:40041": {
-   "url": "https://cdn.pixabay.com/video/2020/05/24/40041-424371544_medium.mp4",
-   "sec": 23,
-   "by": "Matthias_Groeneveld",
-   "page": "https://pixabay.com/videos/id-40041/"
-  },
-  "pb:118001": {
-   "url": "https://cdn.pixabay.com/video/2022/05/24/118001-713331344_medium.mp4",
-   "sec": 15,
-   "by": "Jemaver",
-   "page": "https://pixabay.com/videos/id-118001/"
-  },
   "pb:24858": {
    "url": "https://cdn.pixabay.com/video/2019/06/30/24858-346096129_medium.mp4",
    "sec": 30,
@@ -1625,27 +1532,6 @@
    "by": "NASA/JPL-Caltech",
    "page": "https://images.nasa.gov/details/PIA21751",
    "title": "TRAPPIST-1 System - Artist Concept"
-  },
-  "nasa:PIA21422": {
-   "url": "https://images-assets.nasa.gov/image/PIA21422/PIA21422~large.jpg",
-   "sec": 0,
-   "by": "NASA/JPL-Caltech",
-   "page": "https://images.nasa.gov/details/PIA21422",
-   "title": "TRAPPIST-1 Planet Lineup"
-  },
-  "nasa:PIA21429": {
-   "url": "https://images-assets.nasa.gov/image/PIA21429/PIA21429~large.jpg",
-   "sec": 0,
-   "by": "NASA/JPL-Caltech",
-   "page": "https://images.nasa.gov/details/PIA21429",
-   "title": "Transit Illustration of TRAPPIST-1"
-  },
-  "nasa:PIA22098": {
-   "url": "https://images-assets.nasa.gov/image/PIA22098/PIA22098~large.jpg",
-   "sec": 0,
-   "by": "NASA/JPL-Caltech",
-   "page": "https://images.nasa.gov/details/PIA22098",
-   "title": "TRAPPIST-1 Planet Animations"
   },
   "nasa:PIA10748": {
    "url": "https://images-assets.nasa.gov/image/PIA10748/PIA10748~large.jpg",
@@ -1859,13 +1745,6 @@
    "by": "NASA/JSC",
    "page": "https://images.nasa.gov/details/S39-23-020",
    "title": "Aurora Australis, Sinuous Loop"
-  },
-  "nasa:GSFC_20171208_Archive_e001871": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001871/GSFC_20171208_Archive_e001871~large.jpg",
-   "sec": 0,
-   "by": "NASA's Goddard Space Flight Center",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001871",
-   "title": "NASA's IMAGE Spacecraft View of Aurora Australis from Space"
   },
   "nasa:PIA21473": {
    "url": "https://images-assets.nasa.gov/image/PIA21473/PIA21473~large.jpg",
@@ -2117,12 +1996,6 @@
    "by": "UniverseUnique",
    "page": "https://pixabay.com/videos/id-191253/"
   },
-  "pb:188306": {
-   "url": "https://cdn.pixabay.com/video/2023/11/07/188306-882243090_medium.mp4",
-   "sec": 40,
-   "by": "UniverseUnique",
-   "page": "https://pixabay.com/videos/id-188306/"
-  },
   "nasa:GSFC_20171208_Archive_e000699": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000699/GSFC_20171208_Archive_e000699~large.jpg",
    "sec": 0,
@@ -2327,20 +2200,6 @@
    "by": "ESA/Hubble and NASA",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001896",
    "title": "NASA's Hubble Sees A New Supernova Remnant Light Up"
-  },
-  "nasa:GSFC_20171208_Archive_e001986": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001986/GSFC_20171208_Archive_e001986~large.jpg",
-   "sec": 0,
-   "by": "ESA/Hubble and NASA",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001986",
-   "title": "New Hubble Observations of Supernova 1987A Trace Shock Wave"
-  },
-  "nasa:GSFC_20171208_Archive_e000102": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000102/GSFC_20171208_Archive_e000102~large.jpg",
-   "sec": 0,
-   "by": "NASA's Goddard Space Flight Center",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000102",
-   "title": "The Dawn of a New Era for Supernova 1987a"
   },
   "pb:115477": {
    "url": "https://cdn.pixabay.com/video/2022/04/29/115477-704747974_medium.mp4",
@@ -2580,34 +2439,6 @@
    "page": "https://images.nasa.gov/details/behemoth-black-hole-found-in-an-unlikely-place_26209716511_o",
    "title": "Behemoth Black Hole Found in an Unlikely Place"
   },
-  "nasa:GSFC_20171208_Archive_e001099": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001099/GSFC_20171208_Archive_e001099~large.jpg",
-   "sec": 0,
-   "by": "NASA's Goddard Space Flight Center",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001099",
-   "title": "Neutron Stars Rip Each Other Apart to Form Black Hole"
-  },
-  "nasa:GSFC_20171208_Archive_e001098": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001098/GSFC_20171208_Archive_e001098~large.jpg",
-   "sec": 0,
-   "by": "NASA's Goddard Space Flight Center",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001098",
-   "title": "Neutron Stars Rip Each Other Apart to Form Black Hole"
-  },
-  "nasa:GSFC_20171208_Archive_e001100": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001100/GSFC_20171208_Archive_e001100~large.jpg",
-   "sec": 0,
-   "by": "NASA's Goddard Space Flight Center",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001100",
-   "title": "Neutron Stars Rip Each Other Apart to Form Black Hole"
-  },
-  "nasa:GSFC_20171208_Archive_e001101": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001101/GSFC_20171208_Archive_e001101~large.jpg",
-   "sec": 0,
-   "by": "NASA's Goddard Space Flight Center",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001101",
-   "title": "Neutron Stars Rip Each Other Apart to Form Black Hole"
-  },
   "pb:119064": {
    "url": "https://cdn.pixabay.com/video/2022/06/02/119064-716960408_medium.mp4",
    "sec": 23,
@@ -2675,24 +2506,11 @@
    "by": "doktorkleinmusic",
    "page": "https://pixabay.com/videos/id-223181/"
   },
-  "pb:18157": {
-   "url": "https://cdn.pixabay.com/video/2018/09/09/18157-289376333_medium.mp4",
-   "sec": 9,
-   "by": "araujomanuel",
-   "page": "https://pixabay.com/videos/id-18157/"
-  },
   "pb:37713": {
    "url": "https://cdn.pixabay.com/video/2020/04/30/37713-414754681_medium.mp4",
    "sec": 30,
    "by": "Luis_Humanoide",
    "page": "https://pixabay.com/videos/id-37713/"
-  },
-  "nasa:sts063-716-064": {
-   "url": "https://images-assets.nasa.gov/image/sts063-716-064/sts063-716-064~large.jpg",
-   "sec": 0,
-   "by": "NASA/JSC",
-   "page": "https://images.nasa.gov/details/sts063-716-064",
-   "title": "SPARTAN 204 freeflying during STS-63 mission"
   },
   "pb:139105": {
    "url": "https://cdn.pixabay.com/video/2022/11/15/139105-771366013_medium.mp4",
@@ -2705,6 +2523,34 @@
    "sec": 60,
    "by": "Placidplace",
    "page": "https://pixabay.com/videos/id-107189/"
+  },
+  "nasa:GSFC_20171208_Archive_e001099": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001099/GSFC_20171208_Archive_e001099~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001099",
+   "title": "Neutron Stars Rip Each Other Apart to Form Black Hole"
+  },
+  "nasa:GSFC_20171208_Archive_e001098": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001098/GSFC_20171208_Archive_e001098~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001098",
+   "title": "Neutron Stars Rip Each Other Apart to Form Black Hole"
+  },
+  "nasa:GSFC_20171208_Archive_e001100": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001100/GSFC_20171208_Archive_e001100~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001100",
+   "title": "Neutron Stars Rip Each Other Apart to Form Black Hole"
+  },
+  "nasa:GSFC_20171208_Archive_e001101": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001101/GSFC_20171208_Archive_e001101~large.jpg",
+   "sec": 0,
+   "by": "NASA's Goddard Space Flight Center",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001101",
+   "title": "Neutron Stars Rip Each Other Apart to Form Black Hole"
   },
   "pb:163990": {
    "url": "https://cdn.pixabay.com/video/2023/05/21/163990-828840020_medium.mp4",
