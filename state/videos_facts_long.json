@@ -15,7 +15,14 @@
   "repaired": "2026-12-19: state push lost in run 50502770629; rebuilt from the run log",
   "thumb_set": "2026-12-21",
   "views": 1,
-  "reward": 6.693
+  "reward": 0.0,
+  "avg_s": 4.0,
+  "avg_pct": 0.8,
+  "src": {
+   "NO_LINK_OTHER": 0,
+   "RELATED_VIDEO": 1
+  },
+  "watch_min": 0.0
  },
  {
   "id": "ZEbYhM6pZ-0",
@@ -33,7 +40,13 @@
   "title": "78 Facts That Will Change How You See the World | Compilation #2",
   "thumb_set": "2026-12-21",
   "views": 0,
-  "reward": 6.0
+  "reward": 0.0,
+  "avg_s": 0.0,
+  "avg_pct": 0.0,
+  "src": {
+   "NO_LINK_OTHER": 0
+  },
+  "watch_min": 0.0
  },
  {
   "id": "_s57BpzHYS0",

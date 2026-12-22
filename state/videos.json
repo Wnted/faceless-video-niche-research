@@ -9,9 +9,9 @@
    "format": "flags"
   },
   "views": 1140,
-  "reward": 7.249,
+  "reward": 7.018,
   "avg_s": 40.0,
-  "avg_pct": 57.4
+  "avg_pct": 57.2
  },
  {
   "id": "Fz84t1vnk9E",
@@ -23,7 +23,7 @@
    "format": "flags"
   },
   "views": 787,
-  "reward": 6.682,
+  "reward": 6.48,
   "avg_s": 35.0,
   "avg_pct": 54.4
  },
@@ -38,7 +38,7 @@
    "format": "trivia"
   },
   "views": 490,
-  "reward": 6.45,
+  "reward": 6.256,
   "avg_s": 41.0,
   "avg_pct": 58.1
  },
@@ -53,9 +53,9 @@
    "format": "trivia"
   },
   "views": 353,
-  "reward": 4.214,
-  "avg_s": 19.0,
-  "avg_pct": 25.0
+  "reward": 4.174,
+  "avg_s": 20.0,
+  "avg_pct": 26.6
  },
  {
   "id": "Cco8qaiD3_s",
@@ -69,7 +69,9 @@
    "format": "trivia"
   },
   "views": 518,
-  "reward": 6.283
+  "reward": 7.066,
+  "avg_s": 22.0,
+  "avg_pct": 71.2
  },
  {
   "id": "7ll8h5_pm9A",
@@ -83,9 +85,9 @@
    "format": "trivia"
   },
   "views": 436,
-  "reward": 2.956,
-  "avg_s": 0.0,
-  "avg_pct": 0.0
+  "reward": 6.126,
+  "avg_s": 20.0,
+  "avg_pct": 57.7
  },
  {
   "id": "DFP5PsXXqvY",
@@ -97,9 +99,9 @@
    "format": "emoji"
   },
   "views": 1074,
-  "reward": 8.474,
-  "avg_s": 22.0,
-  "avg_pct": 76.5
+  "reward": 8.232,
+  "avg_s": 23.0,
+  "avg_pct": 76.7
  },
  {
   "id": "5pOYhs0fPl8",
@@ -126,9 +128,9 @@
    2
   ],
   "age_24h": 43.1,
-  "reward": 8.792,
+  "reward": 8.456,
   "avg_s": 26.0,
-  "avg_pct": 80.5
+  "avg_pct": 79.4
  },
  {
   "id": "1-Y3vxkx9_0",
@@ -155,9 +157,9 @@
    4
   ],
   "age_24h": 37.4,
-  "reward": 6.794,
+  "reward": 6.622,
   "avg_s": 38.0,
-  "avg_pct": 53.8
+  "avg_pct": 54.3
  },
  {
   "id": "g_MNhEGSu_o",
@@ -184,9 +186,9 @@
    0
   ],
   "age_24h": 34.3,
-  "reward": 4.095,
-  "avg_s": 7.0,
-  "avg_pct": 12.0
+  "reward": 6.259,
+  "avg_s": 29.0,
+  "avg_pct": 47.8
  },
  {
   "id": "4NCWcaFcOm4",
@@ -217,9 +219,9 @@
    0
   ],
   "age_24h": 31.1,
-  "reward": 6.609,
-  "avg_s": 23.0,
-  "avg_pct": 54.5
+  "reward": 6.27,
+  "avg_s": 22.0,
+  "avg_pct": 52.2
  },
  {
   "id": "XBEu9Z4FaJs",
@@ -247,7 +249,9 @@
    3
   ],
   "age_24h": 38.4,
-  "reward": 6.978
+  "reward": 8.28,
+  "avg_s": 24.0,
+  "avg_pct": 77.9
  },
  {
   "id": "3SVl8zCNFC4",
@@ -270,14 +274,16 @@
    "first_clip": null
   },
   "title": "Only True Bible Readers Pass This \ud83d\udcdd",
-  "views": 1137,
+  "views": 1142,
   "views_24h": 1100,
   "eng_24h": [
    12,
    0
   ],
   "age_24h": 32.0,
-  "reward": 7.026
+  "reward": 7.052,
+  "avg_s": 36.0,
+  "avg_pct": 58.1
  },
  {
   "id": "v7fDnK94-A0",

@@ -8,10 +8,10 @@
    "topic": "animals"
   },
   "views": 5,
-  "reward": 1.777,
+  "reward": 1.454,
   "dud": true,
-  "avg_s": 29.0,
-  "avg_pct": 44.8
+  "avg_s": 18.0,
+  "avg_pct": 29.1
  },
  {
   "id": "lSIYnTpoFvk",
@@ -21,10 +21,10 @@
    "style": "0",
    "topic": "space"
   },
-  "views": 1988,
-  "reward": 10.421,
+  "views": 1989,
+  "reward": 10.18,
   "avg_s": 18.0,
-  "avg_pct": 80.8
+  "avg_pct": 80.3
  },
  {
   "id": "RR4PVyz_5YA",
@@ -51,10 +51,10 @@
    0
   ],
   "age_24h": 43.0,
-  "reward": 0.725,
+  "reward": 0.964,
   "dud": true,
-  "avg_s": 0.0,
-  "avg_pct": 0.0
+  "avg_s": 5.0,
+  "avg_pct": 17.8
  },
  {
   "id": "uH-rK_eFiC4",
@@ -84,9 +84,9 @@
    0
   ],
   "age_24h": 38.4,
-  "reward": 6.31,
-  "avg_s": 12.0,
-  "avg_pct": 46.4
+  "reward": 6.207,
+  "avg_s": 13.0,
+  "avg_pct": 46.7
  },
  {
   "id": "turWI9JCyeM",
@@ -116,7 +116,7 @@
    0
   ],
   "age_24h": 36.3,
-  "reward": 6.52,
+  "reward": 6.393,
   "avg_s": 15.0,
   "avg_pct": 63.9
  },
@@ -141,16 +141,16 @@
   },
   "script": "182",
   "title": "How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts",
-  "views": 1108,
+  "views": 1109,
   "views_24h": 860,
   "eng_24h": [
    6,
    0
   ],
   "age_24h": 26.7,
-  "reward": 6.503,
-  "avg_s": 12.0,
-  "avg_pct": 41.8
+  "reward": 7.022,
+  "avg_s": 14.0,
+  "avg_pct": 51.1
  },
  {
   "id": "dekamDzoWmk",
@@ -181,7 +181,9 @@
    0
   ],
   "age_24h": 37.8,
-  "reward": 6.014
+  "reward": 5.745,
+  "avg_s": 14.0,
+  "avg_pct": 43.1
  },
  {
   "id": "B0ApEDx5-Ts",
@@ -212,7 +214,9 @@
    0
   ],
   "age_24h": 35.3,
-  "reward": 5.488
+  "reward": 5.488,
+  "avg_s": 12.0,
+  "avg_pct": 47.5
  },
  {
   "id": "JJqHo7KHKxQ",
@@ -243,7 +247,9 @@
    0
   ],
   "age_24h": 27.3,
-  "reward": 6.212
+  "reward": 7.256,
+  "avg_s": 15.0,
+  "avg_pct": 64.0
  },
  {
   "id": "ZUzYZ5g9kM0",
