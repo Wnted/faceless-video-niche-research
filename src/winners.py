@@ -1,5 +1,8 @@
 """Daily winners research -> state/winners/<date>.json (keeps the last 30 days).
 
+0. Weekly cohort (cohort()): for five queries, ordinary videos 7-14 days old from channels under 10k subs, by upload date
+   and not by views. That is what a normal upload gets; everything in 1 is a list of winners. Quota stays the same: on
+   cohort day five searches for parked languages are skipped.
 1. YouTube Data API (env YT_API_KEY): top Shorts (and a few long-form searches) of the last 7 days for each of our
    niches + neighbour niches. Per video: views, views/hour, views/subscriber, duration, title, channel size,
    channel upload rhythm (videos/day over channel life). Budget: ~26 search.list calls (100 units) + ~1 unit
@@ -9,6 +12,7 @@
 3. TikTok Creative Center trending hashtags (public page via playwright), fail soft.
 
 python src/winners.py            -> collect + print the top outliers
+python src/winners.py --cohort-only -> only the cohort (~510 units), printed and merged into today's file
 python src/winners.py --summary  -> print the summary of today's file without calling any API
 """
 import datetime as dt, json, os, re, statistics as st, subprocess, sys, tempfile
@@ -47,10 +51,21 @@ SHORTS = [
 ]
 LONG = [
     ("facts long", "facts documentary", "US", "en"),
-    ("explained long", "explained", "US", "en"),
+    ("sleep space long", "space documentary for sleep", "US", "en"),
     ("psychology long", "psychology explained", "US", "en"),
-    ("stoic long", "stoicism", "US", "en"),
+    ("quiz long", "trivia quiz long", "US", "en"),
 ]
+TOP25 = "median of the 25 most viewed"  # NOT a normal result: the search is sorted by views
+# cohort: (name, query, videoDuration, seconds min/max, on-topic words in title/description/tags, views bar)
+COHORT_SUBS, COHORT_EVERY_D = 10_000, 7
+COHORT = [
+    ("sleep/space long-form", "space documentary for sleep", "long", (1200, 10**6), r"sleep|space|universe|planet|galax|cosmos|astronom|solar system|black hole", 500),
+    ("map Shorts", "geography map #shorts", "short", (1, 180), r"\bmaps?\b|geograph|countr(y|ies)|border|capital", 1000),
+    ("space Shorts", "space facts #shorts", "short", (1, 180), r"space|planet|universe|galax|\bstars?\b|\bmoon\b|\bsun\b|nasa|astronom|black hole|cosmos", 1000),
+    ("emoji/flag quiz Shorts", "emoji quiz | flag quiz #shorts", "short", (1, 180), r"(emoji|flag).*(quiz|guess|riddle|challenge)|(quiz|guess|riddle|challenge).*(emoji|flag)", 1000),
+    ("quiz long-form", "trivia quiz questions and answers", "medium", (240, 1200), r"quiz|trivia", 500),
+]
+COHORT_SKIPS = {"facts_es", "facts_pt", "facts_fr", "motivation_es", "motivation_pt"}  # parked channels: 5 searches swapped for 5
 
 
 def iso_dur(s):
@@ -143,14 +158,93 @@ def collect(key, specs, short, now, units):
             views = [r["views"] for r in rows]
             small = [r for r in rows if r["subs"] < 100_000]
             out[niche] = {"query": q, "region": region, "n": len(rows),
-                          "median_views": int(st.median(views)) if views else 0,
+                          TOP25: int(st.median(views)) if views else 0,
                           "small_channel_n": len(small),
-                          "small_channel_median": int(st.median([r["views"] for r in small])) if small else 0,
+                          "small_channel_median_of_top25": int(st.median([r["views"] for r in small])) if small else 0,
                           "median_duration_s": int(st.median([r["duration_s"] for r in rows])) if rows else 0,
                           "videos": rows}
         except Exception as e:
             out[niche] = {"error": str(e)[:200]}
     return out
+
+
+_FOREIGN = re.compile(r"(?i)\b(el|los|las|una|para|con|del|está|qué|como|você|não|uma|para|dos|quel|les|des|est|avec|und|der|das|ist|nicht|che|della|sono|yang|dan|ini|untuk|adalah|nedir|için|anong|ang|mga)\b")
+
+
+def is_english(sn):
+    """Declared language first (audio, then title); otherwise the title must be Latin script without Hindi/foreign words."""
+    title, declared = sn.get("title", ""), sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or ""
+    letters = [c for c in title if c.isalpha()]
+    if letters and sum(ord(c) > 0x24F for c in letters) / len(letters) > 0.1: return False
+    if guess_lang(title, sn.get("description"), "en") == "hi": return False
+    if declared and declared != "zxx": return declared.lower().startswith("en")
+    return len(_FOREIGN.findall(title)) < 2
+
+
+def cohort_stats(rows, bar):
+    v = sorted(r["views"] for r in rows)
+    if not v: return {"n": 0}
+    q = st.quantiles(v, n=4, method="inclusive") if len(v) > 1 else [v[0]] * 3
+    spk = [r["subs_per_1k_lifetime_views"] for r in rows if r["subs_per_1k_lifetime_views"] is not None]
+    per_channel = {r["channel_id"]: r["channel_videos"] for r in rows}
+    return {"n": len(v), "median": round(q[1]), "p75": round(q[2]), "bar": bar, "share_above_bar": round(sum(x > bar for x in v) / len(v), 3),
+            "channels": len(per_channel), "median_channel_videos": round(st.median(per_channel.values())),
+            "median_subs_per_1k_lifetime_views": round(st.median(spk), 1) if spk else None}
+
+
+def cohort(key, now, units):
+    """{name: {query, found, dropped, n, median, p75, share_above_bar, ..., videos}}. ~102 units per query, fails soft per query.
+    Limits: one search page (max 50, newest first, so mostly 7-8 days old) and YouTube's search picks what is in it."""
+    iso = lambda d: (now - dt.timedelta(days=d)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out = {}
+    for name, q, vd, (lo, hi), topic, bar in COHORT:
+        try:
+            units[0] += 100
+            s = get("search", part="id", q=q, type="video", videoDuration=vd, order="date", publishedAfter=iso(14), publishedBefore=iso(7),
+                    maxResults=50, regionCode="US", relevanceLanguage="en", key=key)
+            ids = [i["id"]["videoId"] for i in s.get("items", []) if i.get("id", {}).get("videoId")]
+            drop, rows = {"length": 0, "language": 0, "off_topic": 0, "channel_size": 0}, []
+            if ids:
+                units[0] += 1
+                vs = get("videos", part="statistics,contentDetails,snippet", id=",".join(ids), key=key)["items"]
+                units[0] += 1
+                chans = {c["id"]: c["statistics"] for c in get("channels", part="statistics", id=",".join(sorted({v["snippet"]["channelId"] for v in vs})),
+                                                               maxResults=50, key=key).get("items", [])}
+                for v in vs:
+                    sn, c = v["snippet"], chans.get(v["snippet"]["channelId"], {})
+                    dur, subs, life = iso_dur(v["contentDetails"].get("duration")), int(c.get("subscriberCount") or 0), int(c.get("viewCount") or 0)
+                    text = " ".join([sn.get("title", ""), (sn.get("description") or "")[:300], " ".join(sn.get("tags") or [])])
+                    why = "length" if not lo <= dur <= hi else "language" if not is_english(sn) else "off_topic" if not re.search(topic, text, re.I | re.S) \
+                        else "channel_size" if not c or c.get("hiddenSubscriberCount") or subs >= COHORT_SUBS or "viewCount" not in v["statistics"] else ""
+                    if why: drop[why] += 1; continue
+                    rows.append({"id": v["id"], "title": sn["title"], "views": int(v["statistics"]["viewCount"]), "duration_s": dur, "published": sn["publishedAt"],
+                                 "channel": sn.get("channelTitle", ""), "channel_id": sn["channelId"], "subs": subs, "channel_videos": int(c.get("videoCount") or 0),
+                                 "subs_per_1k_lifetime_views": round(subs * 1000 / life, 1) if life else None})
+            out[name] = {"query": q, "found": len(ids), "dropped": drop, **cohort_stats(rows, bar), "videos": sorted(rows, key=lambda r: -r["views"])}
+        except Exception as e:
+            out[name] = {"query": q, "error": str(e)[:200]}
+    return out
+
+
+def cohort_due(today):
+    """True when no saved day of the last week holds a cohort with results."""
+    for f in OUT.glob("*.json"):
+        try:
+            if 0 <= (dt.date.fromisoformat(today) - dt.date.fromisoformat(f.stem)).days < COHORT_EVERY_D \
+                    and any("n" in x for x in (json.loads(f.read_text(encoding="utf-8")).get("cohort") or {}).values()): return False
+        except ValueError: pass
+    return True
+
+
+def print_cohort(c):
+    if not c: return
+    print(f"cohort: ordinary uploads, 7-14 days old, English, channels under {COHORT_SUBS:,} subs (this is a normal result, the lists above are winners)")
+    for k, v in c.items():
+        if "error" in v: print(f"  {k:24} ERROR {v['error']}"); continue
+        if not v["n"]: print(f"  {k:24} n=0 of {v['found']} found, dropped {v['dropped']}"); continue
+        print(f"  {k:24} n={v['n']:<3} median {v['median']:>6,}  p75 {v['p75']:>7,}  above {v['bar']:,}: {v['share_above_bar']:.0%}  "
+              f"subs per 1k lifetime views {v['median_subs_per_1k_lifetime_views']}  videos per channel {v['median_channel_videos']}  "
+              f"({v['found']} found, dropped {v['dropped']})")
 
 
 def vtt_text(path):
@@ -390,7 +484,8 @@ def summary(data):
     print(f"winners {data['date']}  quota ~{data.get('quota_units')}")
     for k, v in data.get("shorts", {}).items():
         if "error" in v: print(f"  {k:18} ERROR {v['error']}"); continue
-        print(f"  {k:18} median {v['median_views']:>10,}  small-ch median {v['small_channel_median']:>9,}  dur {v['median_duration_s']}s")
+        print(f"  {k:18} {TOP25} {v[TOP25]:>10,}  small channels among them {v['small_channel_median_of_top25']:>9,}  dur {v['median_duration_s']}s")
+    print_cohort(data.get("cohort"))
     print("top outliers:")
     for r in data.get("outliers", []):
         print(f"  {r['views']:>10,} v  {r['subs']:>9,} subs  x{r['views_per_sub']:<7} {r['duration_s']:>3}s  [{r['niche']}] {r['title'][:80]}")
@@ -406,9 +501,20 @@ def main():
     key = os.environ.get("YT_API_KEY")
     now = dt.datetime.now(dt.timezone.utc)
     units = [0]
+    if "--cohort-only" in sys.argv:
+        f = OUT / f"{today}.json"
+        data = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"date": today}
+        data["cohort"] = cohort(key, now, units) if key else {}
+        f.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+        print_cohort(data["cohort"]); print(f"quota ~{units[0]}"); return
     data = {"date": today, "collected": now.isoformat()}
     if key:
-        data["shorts"] = collect(key, SHORTS, True, now, units)
+        due = cohort_due(today)
+        if due: data["cohort"] = cohort(key, now, units)
+        elif (OUT / f"{today}.json").exists():  # measured earlier today (--cohort-only): this run rewrites the file, keep it
+            old = json.loads((OUT / f"{today}.json").read_text(encoding="utf-8"))
+            if old.get("cohort"): data["cohort"] = old["cohort"]
+        data["shorts"] = collect(key, [s for s in SHORTS if not (due and s[0] in COHORT_SKIPS)], True, now, units)
         data["long"] = collect(key, LONG, False, now, units)
     else:
         data["shorts"] = data["long"] = {"error": "no YT_API_KEY"}

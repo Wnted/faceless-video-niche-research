@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       collect_only: {description: "only collect + watch, upload watch/ as artifact, skip Claude", type: boolean, default: false}
+      cohort_only: {description: "only the weekly cohort of ordinary videos (~510 quota units), skip everything else", type: boolean, default: false}
 concurrency: {group: winners, cancel-in-progress: false}
 permissions: {contents: write, actions: write}
 jobs:
@@ -25,16 +26,16 @@ jobs:
           git config user.name "claude-winners"; git config user.email "claude-winners@users.noreply.github.com"
       - name: Collect (fail soft)
         env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
-        run: if [ -f src/winners.py ]; then python src/winners.py || echo "collect failed, Claude will handle it"; fi
+        run: if [ -f src/winners.py ]; then python src/winners.py ${{ inputs.cohort_only && '--cohort-only' || '' }} || echo "collect failed, Claude will handle it"; fi
       - name: Save collected state (collect_only)
         if: ${{ inputs.collect_only }}
         run: |
           mkdir -p watch; ls state/winners | tail -2
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && inputs.collect_only }}
+        if: ${{ always() && (inputs.collect_only || inputs.cohort_only) }}
         with: {name: watch, path: "watch/\nstate/winners/", if-no-files-found: warn, retention-days: 7}
       - uses: anthropics/claude-code-action@v1
-        if: ${{ !inputs.collect_only }}
+        if: ${{ !inputs.collect_only && !inputs.cohort_only }}
         env: {GH_TOKEN: "${{ github.token }}", YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -51,6 +52,7 @@ jobs:
             1. RESEARCH (the core). If src/winners.py is missing or broken, build it: YouTube Data API (env YT_API_KEY, stay under ~3,000 quota units/day; search.list costs 100) finds the top Shorts and long-form of the last 7 days for each of our niches and 10+ neighbour niches, with views, views/hour, views/subscriber, duration, title, channel size and upload rhythm; yt-dlp pulls auto-captions of the top 20 Shorts so you can read the first 3 seconds (hook), structure, length and ending. TikTok: use public pages only (TikTok Creative Center trending hashtags/songs/videos, web search for recent breakouts), fail soft. Save raw data to state/winners/<date>.json (keep the last 30 days, delete older).
                Then actually study the transcripts and titles: what hook types, topics, lengths, pacing, loop endings and title patterns get outsized views for small/new channels (views far above subscriber count = format works, not fame). Weight by money: RPM by niche and language (education/finance/tech/psychology English and German/French pay most; long-form pays 10-30x Shorts per view).
             1b. WATCH (actual content, not just metadata). src/winners.py also downloads (plain yt-dlp, may be blocked: then use only the thumbnail) and analyses the top videos into watch/<date>/<id>/ (thumb.jpg = official thumbnail, f01..f12 = first 3 s at 4 fps, f13+ = every 2 s after) and state/winners/<date>.json key "watched" {id: {kind short|long|strategy|tiktok, downloaded, transcript, cuts_per_10s, loop_end (0 = seamless loop), duration, chapters, money_score}}. Take the 10 entries with the highest money_score and actually Read their images: thumb.jpg, f01 to f12 (hook frames, read a few) and 3 later frames, plus the transcript. Judge: hook visual, on-screen text, pacing (cuts per 10 s), voice, loop ending. Put the findings under a "Watched today" section in docs/winners.md (per video: id, views, 1-2 lines per point). Also read the "long" entries (first 60 s frames, transcript, chapters from the description) and the "strategy" entries (creator/strategy videos about faceless channels and YouTube revenue, transcript only): extract money-relevant claims WITH numbers (RPM, views to income, upload rates, niches named), mark each as claim not fact, and list them under "Strategy claims". If nothing downloaded, say so in one line and use thumbnails + titles only. Do not try to get around blocks.
+               Read the numbers honestly: "median of the 25 most viewed" is a list of winners, never an expected result. What an ordinary upload gets is in the newest state/winners file with a "cohort" key (weekly, n, median, p75, share above the bar): quote that, with its n, whenever you write what to expect.
             2. COMPARE with our numbers: which of our formats/topics beat our channel median (state/hits.json if present), which flop. A channel with 25+ uploads and no hit needs a different idea.
             3. DECIDE and write it down: docs/winners.md (top: today's date, 5-10 concrete winning patterns with example titles/hooks and their numbers, what we change, which formats we stop). Update data/winning_patterns.json (per channel: hooks, topics, length_s, title_templates, avoid) and make src/check_scripts.py and the writers read it if they don't yet. Copying is not allowed: use patterns, never someone's script, title or footage (YouTube's inauthentic/reused-content rules).
             4. REFILL: live channels first: top scripts/facts/queue and scripts/longform_explained/queue (8) and the quiz bank; other (parked) queues only if under 10. Up to 40 scripts written to today's winning patterns, fact-checked (web search anything not certain), in the channel's language, public-domain wording for Stoic quotes. Run python src/check_scripts.py (and check_quiz.py if quiz banks changed) until 0 errors.

@@ -2,13 +2,15 @@
 
 Two sources, tried in this order (both need the yt-analytics.readonly scope and have their own quota, not the 10k units):
 1. YouTube Analytics API: metrics videoThumbnailImpressions + videoThumbnailImpressionsClickRate, one row per video and day.
+   On 2026-12-22 Google refused these for both channels ("The query is not supported", 21 query shapes tried); the one
+   probe per run stays, in case that changes.
 2. YouTube Reporting API: a daily CSV per report job (channel_reach_basic_a1, channel_reach_combined_a1). A job only
    starts producing reports after it exists, so jobs are created on the first refused (or empty) Analytics answer.
 Everything fails soft; the exact refusal is printed and stored in state/reach_<channel>.json "status".
 
 State: state/reach_jobs.json    {channel: {report_type: {"id", "created"}}}
        state/reach_<channel>.json {"source", "updated", "status": {"analytics", "reporting"}, "covered": [dates],
-          "days": {video_id: {date: [impressions, clicks]}}, "sources": {video_id: {date: {source_type: [impr, clicks]}}},
+          "days": {video_id: {date: [impressions, impressions x click rate as sent]}}, "sources": {video_id: {date: {source_type: [same]}}},
           "done": {report_id: date}}
 """
 import csv, datetime as dt, io, json, re
@@ -43,7 +45,7 @@ class ApiError(RuntimeError):
         elif status == 401: self.kind = "auth"
         elif status in (400, 403, 404): self.kind = "not_eligible"
         else: self.kind = "other"
-        super().__init__(f"{self.kind} (HTTP {status}): {msg[:300]}" + (f" Enable it here: {self.link}" if self.link else ""))
+        super().__init__(f"API not enabled (HTTP {status}), enable it here: {self.link}" if self.link else f"{self.kind} (HTTP {status}): {msg[:300]}")
 
 
 def _call(method, url, token, **kw):
@@ -74,12 +76,20 @@ def analytics(vids, token, today):
             "ids": "channel==MINE", "startDate": v["published"][:10], "endDate": today.isoformat(), "dimensions": "day",
             "filters": f"video=={v['id']}", "metrics": "videoThumbnailImpressions,videoThumbnailImpressionsClickRate"})
         for day, imp, ctr in (row[:3] for row in r.get("rows") or []):
-            if imp: out.setdefault(v["id"], {})[str(day)] = [int(imp), clicks(imp, ctr)]
+            if imp: out.setdefault(v["id"], {})[str(day)] = [int(imp), weighted(imp, ctr)]
     return out
 
 
-def clicks(imp, ctr):
-    return round(float(imp) * float(ctr or 0) / 100, 2)
+def weighted(imp, ctr):
+    return round(float(imp) * float(ctr or 0), 4)
+
+
+def ctr_scale(data):
+    """100 when the click rates arrive as percentages, else 1. Google's docs do not say which and no real file was seen
+    when this was written: any rate above 1, or an overall rate above 30% on 50+ impressions, can only be a percentage."""
+    xs = [x for per in (data or {}).get("days", {}).values() for x in per.values()]
+    imp, w = sum(x[0] for x in xs), sum(x[1] for x in xs)
+    return 100 if any(x[1] > x[0] * 1.0001 for x in xs) or (imp >= 50 and w / imp > 0.30) else 1
 
 
 # ---------------------------------------------------------------- source 2: Reporting API
@@ -121,7 +131,7 @@ def parse_csv(text):
         d = (r.get("date") or "").replace("-", "")
         if not (imp and r.get("video_id") and len(d) == 8): continue
         out.append({"date": f"{d[:4]}-{d[4:6]}-{d[6:]}", "video": r["video_id"], "imp": imp,
-                    "clicks": clicks(imp, r.get("video_thumbnail_impressions_ctr")), "src": str(r.get("traffic_source_type") or "")})
+                    "clicks": weighted(imp, r.get("video_thumbnail_impressions_ctr")), "src": str(r.get("traffic_source_type") or "")})
     return out
 
 
@@ -133,20 +143,20 @@ def download(ch, jobs, token, data, skip=()):
     for t, job in jobs.items():
         reps = sorted(_pages(f"jobs/{job['id']}/reports", token, "reports"), key=lambda r: r.get("createTime", ""))
         listed += len(reps)
-        key = "sources" if "combined" in t else "days"
+        key, first = "sources" if "combined" in t else "days", True
         for rep in [r for r in reps if r["id"] not in done][:MAX_DOWNLOADS]:
             day = rep.get("startTime", "")[:10]
             r = requests.get(rep["downloadUrl"], headers={"Authorization": f"Bearer {token}"}, timeout=120)
             if r.status_code != 200: raise ApiError(r.status_code, r.text[:200], "youtubereporting.googleapis.com")
             rows = parse_csv(r.text)
-            if not new or not done: print(f"[{ch}] first new {t} report {day}: {len(rows)} rows; header {r.text.splitlines()[:1]}")
+            if first: print(f"[{ch}] first new {t} report {day}: {len(rows)} rows; {r.text.splitlines()[:2]}"); first = False
             for per in data.setdefault(key, {}).values(): per.pop(day, None)
             for x in rows:
                 if key == "days":
                     a = data["days"].setdefault(x["video"], {}).setdefault(x["date"], [0, 0])
                 elif x["video"] in skip: continue
                 else: a = data["sources"].setdefault(x["video"], {}).setdefault(x["date"], {}).setdefault(x["src"], [0, 0])
-                a[0] += x["imp"]; a[1] = round(a[1] + x["clicks"], 2)
+                a[0] += x["imp"]; a[1] = round(a[1] + x["clicks"], 4)
             if key == "days": data["covered"] = sorted({*data.get("covered", []), day})
             done[rep["id"]] = day; new += 1
     return new, listed
@@ -161,13 +171,6 @@ def update(ch, token, long_vids, short_ids=(), today=None, state=None):
         print(f"[{ch}] reach: no OAuth token, impressions not measured")
         data["status"] = {"analytics": "no token", "reporting": "no token"}
         return data
-    for _m in ("videoThumbnailImpressions", "videoThumbnailImpressions,videoThumbnailImpressionsClickRate", "views,videoThumbnailImpressions,videoThumbnailImpressionsClickRate"):
-        _v = [v["id"] for v in long_vids if not v.get("dead")]
-        for _n, _p in {"none": {}, "day": {"dimensions": "day"}, "video+filter": {"dimensions": "video", "filters": "video==" + ",".join(_v)},
-                   "nodim+video": {"filters": "video==" + _v[0]}, "top": {"dimensions": "video", "sort": "-videoThumbnailImpressions", "maxResults": 50},
-                   "src": {"dimensions": "insightTrafficSourceType"}, "ctype": {"dimensions": "creatorContentType"}}.items():
-            try: print("PROBE", _m, _n, "OK", json.dumps(_call("GET", ANALYTICS, token, params={"ids": "channel==MINE", "startDate": "2026-12-16", "endDate": today.isoformat(), "metrics": _m, **_p}).get("rows"))[:400])
-            except Exception as e: print("PROBE", _m, _n, str(e)[:160])
     status, live = {}, [v for v in long_vids if v.get("id") and v.get("published") and not v.get("dead")]
     rows = {}
     try:
@@ -189,7 +192,9 @@ def update(ch, token, long_vids, short_ids=(), today=None, state=None):
                 n, listed = download(ch, jobs, token, data, set(short_ids))
                 status["reporting"] = f"ok, {len(jobs)} jobs, {listed} reports ready, {n} new downloaded"
                 if data.get("covered"): data["source"] = "YouTube Reporting API"
-        except Exception as e: status["reporting"] = f"refused, {e}" if isinstance(e, ApiError) else f"failed, {type(e).__name__}: {str(e)[:120]}"
+        except Exception as e:
+            status["reporting"] = f"refused, {e}" if isinstance(e, ApiError) else f"failed, {type(e).__name__}: {str(e)[:120]}"
+            if getattr(e, "link", ""): print(f"JACOB: click Enable on this page once ({ch} channel): {e.link}")
         print(f"[{ch}] reach via Reporting API: {status['reporting']}")
     cut = (today - dt.timedelta(days=KEEP_DONE_D)).isoformat()
     if data.get("done"): data["done"] = {k: d for k, d in data["done"].items() if d >= cut}
@@ -212,7 +217,7 @@ def totals(data, vid, published=None, days=None):
     if not imp: return None
     last = end or (dt.date.fromisoformat(max(covered)) if covered else None)
     complete = bool(pub and last and last >= pub and all((pub + dt.timedelta(days=i)).isoformat() in covered for i in range((last - pub).days + 1)))
-    return {"impressions": imp, "ctr": sum(x[1] for x in per.values()) / imp, "complete": complete}
+    return {"impressions": imp, "ctr": sum(x[1] for x in per.values()) / imp / ctr_scale(data), "complete": complete}
 
 
 def verdict(imp, ctr):

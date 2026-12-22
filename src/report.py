@@ -185,8 +185,8 @@ def longform_section(rows, data, now=None):
         L.append(f"| {r['views']:,} | {'-' if not t else format(t['impressions'], ',') + ('' if t['complete'] else '+')} | {t and format(t['ctr'], '.1%') or '-'} | "
                  f"{_avg([r['avg_s'] / 60 if r.get('avg_s') is not None else None], '{:.1f}')} | {_avg([r.get('avg_pct')], '{:.0f}%')} | {age} | {title} |")
         notes += [f"- {title}, {s}" for s in reach.sentences(r, data, now)]
-    L += ["", f"Impressions source: {(data or {}).get('source') or 'none yet'}. " + " ".join(f"{k.capitalize()} API: {v}." for k, v in st.items()),
-          "A + means some days are missing. Impressions run a few days behind views.", ""]
+    L += ["", f"Impressions source: {(data or {}).get('source') or 'none yet'}. A + means some days are missing; impressions run a few days behind views.", ""]
+    L += [f"- {k.capitalize()} API: {v}" for k, v in st.items()] + ([""] if st else [])
     if notes:
         L += notes + ["", f"\"Not shown\" = under {reach.MIN_IMPRESSIONS} impressions, \"shown but not clicked\" = under {reach.MIN_CTR:.0%} clicked. "
                       "These thresholds are our own guesses, not YouTube numbers.", ""]
