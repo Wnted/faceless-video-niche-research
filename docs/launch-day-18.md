@@ -14,7 +14,7 @@
 1. **AdSense** (first, because its letter takes longest). Own name, own address, tax form. Then link it to YouTube.
 2. **KDP.** One account only (?). Identity check, bank, tax interview, then upload from docs/listings.md: "Why Does That Happen?" first, the three "ready, low expectation" titles after it is live.
 3. **Payhip.** Free plan, connect PayPal/Stripe, upload the 5 printables.
-4. **Redbubble.** Payment details, then the shirts.
+4. **Redbubble.** Payment details, then the shirts (products/out/listings-shirts.md).
 
 ## Money: thresholds and delays
 | | Smallest payout | When it comes | Cut |

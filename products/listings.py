@@ -1,7 +1,7 @@
 """Launch-day listing kit: every product's store listing in one place, so on 2027-07-11 a chat only copy-pastes.
 
 Run after the builders (build_all.py does): python products/listings.py
- -> products/out/listings.json and docs/listings.md (committed copy, regenerate when products change).
+ -> products/out/listings.json, products/out/listings-shirts.md and docs/listings.md (committed, regenerate when products change).
 Every count and page number comes from the info.json a builder wrote, never from this file: the build has to run first.
 `python products/listings.py --check` writes nothing and fails when docs/listings.md is not what the build gives
 (tests/test_products.py and products/build_all.py use it).
@@ -184,10 +184,14 @@ def render(data):
     for p in data["payhip"]:
         md += [f"### {p['title']}", f"- File: {p['file']}", f"- Price: ${p['usd']} (net about ${p['net_usd']:.2f} after 5% + card fee)",
                f"- Description: {p['description']}", ""]
-    md += [f"## Redbubble ({len(data['redbubble'])} designs, products/out/designs/, upload the -dark and -light PNG of each)", ""]
-    for s in data["redbubble"]:
-        md += [f"- **{s['title']}** (file {s['file']}): tags: {', '.join(s['tags'])}"]
+    md += ["## Redbubble", "", "The shirts are picked from the fact scripts, so the list changes whenever a script is added. The build writes the "
+           "current one, with titles, tags and file names, to products/out/listings-shirts.md (in the products artifact)."]
     return "\n".join(md) + "\n"
+
+
+def render_shirts(shirts):
+    return "\n".join([f"# Redbubble: {len(shirts)} designs in products/out/designs/, upload the -dark and -light PNG of each", ""]
+                     + [f"- **{s['title']}** (file {s['file']}): tags: {', '.join(s['tags'])}" for s in shirts]) + "\n"
 
 
 def stale(text, data=None):
@@ -199,6 +203,7 @@ def stale(text, data=None):
 def main():
     data = collect()
     (OUT / "listings.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
+    (OUT / "listings-shirts.md").write_text(render_shirts(data["redbubble"]), encoding="utf-8")
     if "--check" in sys.argv:
         diff = stale(DOC.read_text(encoding="utf-8"), data)
         if diff:
