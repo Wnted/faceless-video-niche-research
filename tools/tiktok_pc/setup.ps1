@@ -16,6 +16,9 @@ function Report($m) {
 }
 function Fail($m) { Report "FAILED: $m"; Stop-Transcript | Out-Null; exit 1 }
 Report "started"
+# A Chrome left running on the poster's own profile blocks it. Only that profile: the normal Chrome is not touched.
+Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" | Where-Object { $_.CommandLine -like '*.bbq-tiktok*chrome-profile*' } |
+  ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 if (Test-Path "$Repo\.git") { git -C $Repo pull -q --ff-only } else { git clone -q --depth 1 https://github.com/Wnted/faceless-video-niche-research $Repo }
 if (-not (Test-Path "$Repo\tools\tiktok_pc\poster.py")) { Fail "could not get the poster from GitHub" }
 $Py = "$Venv\Scripts\python.exe"

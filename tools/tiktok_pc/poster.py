@@ -131,11 +131,19 @@ def login():
     """A plain Chrome window first (TikTok's own login, nothing automated). If its login is not visible to the
     poster afterwards, log in once in the poster's own window instead."""
     from playwright.sync_api import sync_playwright
+    if PROFILE.exists():   # a second setup run must not ask again
+        with sync_playwright() as pw:
+            ctx, _ = open_browser(pw)
+            ok = logged_in(ctx)
+            ctx.close()
+        if ok:
+            report("LOGIN OK (already logged in)")
+            return True
     report("WAITING FOR LOGIN: Chrome is open on the PC. Log in to TikTok, then close that window")
     PROFILE.mkdir(parents=True, exist_ok=True)
     try:
         subprocess.run([chrome(), f"--user-data-dir={PROFILE}", "--no-first-run", "--no-default-browser-check",
-                        "--new-window", BASE + "/login"], timeout=1800)
+                        "--disable-background-mode", "--new-window", BASE + "/login"], timeout=1800)
     except subprocess.TimeoutExpired:
         report("LOGIN NOT DONE: window was open 30 min")
         return False
