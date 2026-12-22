@@ -10,14 +10,26 @@
   "q": "Which animal builds dams across streams?"
  },
  "animals-02": {
-  "pick": "Blood",
+  "pick": "They cough up their own meal",
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "The word 'vampire' gives the answer away.",
-  "hash": "cb0539432f48",
+  "note": "They regurgitate blood to share with roostmates.",
+  "hash": "a3a8ff7e0a83",
   "date": "2026-12-22",
-  "q": "What do vampire bats drink?"
+  "q": "How do vampire bats feed a hungry roostmate?",
+  "history": [
+   {
+    "pick": "Blood",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "The word 'vampire' gives the answer away.",
+    "hash": "cb0539432f48",
+    "date": "2026-12-22",
+    "q": "What do vampire bats drink?"
+   }
+  ]
  },
  "animals-03": {
   "pick": "On his feet",
@@ -30,14 +42,26 @@
   "q": "Where does a male emperor penguin keep his egg?"
  },
  "animals-04": {
-  "pick": "To cool down",
+  "pick": "Cool it down",
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "'On a hot day' gives the answer away.",
-  "hash": "d917d0e44fa3",
+  "note": "Blood vessels in the ears release heat, helped by flapping.",
+  "hash": "df73b11d6984",
   "date": "2026-12-22",
-  "q": "Why does an elephant flap its ears on a hot day?"
+  "q": "What do an elephant's huge ears do besides hearing?",
+  "history": [
+   {
+    "pick": "To cool down",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "'On a hot day' gives the answer away.",
+    "hash": "d917d0e44fa3",
+    "date": "2026-12-22",
+    "q": "Why does an elephant flap its ears on a hot day?"
+   }
+  ]
  },
  "animals-05": {
   "pick": "Tail",
@@ -334,10 +358,22 @@
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "Specifically the suckers on the arms. 'Touches' hints at the answer.",
-  "hash": "222cc6f9738a",
+  "note": "The suckers on the arms have chemical-sensing receptors.",
+  "hash": "e9c445d2e3f0",
   "date": "2026-12-22",
-  "q": "Which part of an octopus can taste whatever it touches?"
+  "q": "Besides its mouth, what can an octopus taste with?",
+  "history": [
+   {
+    "pick": "Its arms",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "Specifically the suckers on the arms. 'Touches' hints at the answer.",
+    "hash": "222cc6f9738a",
+    "date": "2026-12-22",
+    "q": "Which part of an octopus can taste whatever it touches?"
+   }
+  ]
  },
  "animals-35": {
   "pick": "Half its brain stays awake",
@@ -404,10 +440,22 @@
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "'Orb-weaving' hints at the answer.",
-  "hash": "e0d5c4f71a45",
+  "note": "Orb-weavers have been shown to detect airborne sound through their webs.",
+  "hash": "3076f5f72a84",
   "date": "2026-12-22",
-  "q": "What does an orb-weaving spider use as a giant ear?"
+  "q": "What do some spiders use as a giant ear?",
+  "history": [
+   {
+    "pick": "Its web",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "'Orb-weaving' hints at the answer.",
+    "hash": "e0d5c4f71a45",
+    "date": "2026-12-22",
+    "q": "What does an orb-weaving spider use as a giant ear?"
+   }
+  ]
  },
  "animals-42": {
   "pick": "Blue",

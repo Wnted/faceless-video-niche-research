@@ -303,11 +303,23 @@
   "pick": "Caspian Sea",
   "agrees": true,
   "confidence": 3,
-  "ambiguous": "Lake Superior",
-  "note": "The Caspian's status as a lake is disputed, and Superior is widely cited as the largest freshwater lake by area. Wording such as 'largest inland body of water' would fix it.",
-  "hash": "84e9d7edd31a",
+  "ambiguous": null,
+  "note": "Largest by both area and volume. Lake Superior is only the largest freshwater lake by area and Baikal the largest freshwater lake by volume, so neither fits 'inland body of water'.",
+  "hash": "68c3fafcaf91",
   "date": "2026-12-22",
-  "q": "What is the largest lake in the world?"
+  "q": "What is the largest inland body of water in the world?",
+  "history": [
+   {
+    "pick": "Caspian Sea",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": "Lake Superior",
+    "note": "The Caspian's status as a lake is disputed, and Superior is widely cited as the largest freshwater lake by area. Wording such as 'largest inland body of water' would fix it.",
+    "hash": "84e9d7edd31a",
+    "date": "2026-12-22",
+    "q": "What is the largest lake in the world?"
+   }
+  ]
  },
  "geography-32": {
   "pick": "London",

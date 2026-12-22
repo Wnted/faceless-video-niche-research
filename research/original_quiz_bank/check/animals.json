@@ -1,0 +1,526 @@
+{
+ "animals-01": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/33678948/",
+  "evidence": "Four sites in England with reintroduced beavers: >1000 storm events showed 'increased peak rainfall to peak flow lag times and reduced peak flows'.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "5ab20bacef48",
+  "date": "2026-12-22",
+  "q": "Which animal builds dams across streams?"
+ },
+ "animals-02": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26582031/",
+  "evidence": "'Regurgitations of blood among vampire bats'; 'bats that fed more non-kin in previous years had more donors and received more food during the treatment'.",
+  "note": "Minor simplification: the extra help was measured when fasted bats' past donors were removed or fasted too. [source text read through NCBI E-utilities]",
+  "hash": "e9e4d268aaa4",
+  "date": "2026-12-22",
+  "q": "How do vampire bats feed a hungry roostmate?"
+ },
+ "animals-03": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/10885512/",
+  "evidence": "The emperor penguin breeds in winter 'incubating and carrying its egg on its feet'; without a nest, 'birds identify each other only by vocal means', and adults replied to two-voice calls but not one-voice calls.",
+  "note": "The abstract does not say that the male does the incubating; this is known to be true. [source text read through NCBI E-utilities]",
+  "hash": "2b8dda5d6484",
+  "date": "2026-12-22",
+  "q": "Where does a male emperor penguin keep his egg?"
+ },
+ "animals-04": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/1351443/",
+  "evidence": "'Up to 100% of an African elephant's heat loss needs can be met by movement of its pinnae and by vasodilation.'",
+  "note": "The 100% figure is a modeled upper limit for African elephants, not a measured value; 'can' in the why line keeps it acceptable. [source text read through NCBI E-utilities]",
+  "hash": "ca936b08b03d",
+  "date": "2026-12-22",
+  "q": "What do an elephant's huge ears do besides hearing?"
+ },
+ "animals-05": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/25596336/",
+  "evidence": "'instead of the vertebrae of the original tail, the skeleton of the RLT takes the form of an unsegmented cartilage tube'.",
+  "note": "The tube partly ossifies at its base and calcifies later; 'mostly' covers this. [source text read through NCBI E-utilities]",
+  "hash": "adbb11dd0d32",
+  "date": "2026-12-22",
+  "q": "Which body part can many lizards drop and grow back?"
+ },
+ "animals-06": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18320055/",
+  "evidence": "Manduca sexta caterpillars given shocks paired with an odor 'learned to avoid the training odor, and that this aversion was still present in the adults'.",
+  "note": "This held for caterpillars trained at the fifth instar, not those trained at the third; the why line does not claim otherwise. [source text read through NCBI E-utilities]",
+  "hash": "8c6654ab4bf5",
+  "date": "2026-12-22",
+  "q": "Which insect starts life as a caterpillar?"
+ },
+ "animals-07": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/8515478/",
+  "evidence": "The tendon locking mechanism at each toe of many bats, 'similar to a ratchet mechanism, assists bats in hanging with little muscular effort'.",
+  "note": "The mechanism is absent in some bats, notably phyllostomids, so the why line is a generalization that holds for most species studied. [source text read through NCBI E-utilities]",
+  "hash": "c3cda5fe594f",
+  "date": "2026-12-22",
+  "q": "Which animal sleeps hanging upside down by its toes?"
+ },
+ "animals-08": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32425852/",
+  "evidence": "Information passes by 'direct physical interactions such as antennation or indirect exchange of information such as laying of pheromone trails'.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "50d5b0e09a57",
+  "date": "2026-12-22",
+  "q": "How do many ants lead nestmates to food?"
+ },
+ "animals-09": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29983315/",
+  "evidence": "Spiders 'have been found 4 km up in the sky'; they 'let out silk, and float away'; 'a vertical e-field elicits ballooning behavior and takeoff in spiders'.",
+  "note": "Takeoff was shown with test electric fields commensurate with the atmospheric gradient, not observed in the open sky; the authors call the force 'sufficient for ballooning'. [source text read through NCBI E-utilities]",
+  "hash": "2efdfc4d90c1",
+  "date": "2026-12-22",
+  "q": "What do small spiders use to sail through the air?"
+ },
+ "animals-10": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29576947/",
+  "evidence": "Koalas eat 'almost exclusively eucalyptus leaves'; 'Microbes in koala intestines are known to break down otherwise toxic compounds, such as tannins, in eucalyptus leaves'.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "739b6a4fcc7b",
+  "date": "2026-12-22",
+  "q": "What do koalas mostly eat?"
+ },
+ "animals-11": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/17744784/",
+  "evidence": "The forked tongue is described as a chemosensory edge detector used to follow pheromone trails; \"The ability to sample simultaneously two points along a chemical gradient provides the basis for instantaneous assessment of trail location.\"",
+  "note": "The abstract presents this as a well-supported hypothesis and says trail 'location' rather than direction; harmless simplification. [source text read through NCBI E-utilities]",
+  "hash": "3c229644a84d",
+  "date": "2026-12-22",
+  "q": "Why does a snake flick out its tongue?"
+ },
+ "animals-12": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/38753790/",
+  "evidence": "Tool-using sea otters, particularly females, \"gained access to larger and/or harder-shelled prey. These mechanical advantages translated to reduced tooth damage during food processing.\"",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "23fd17b006be",
+  "date": "2026-12-22",
+  "q": "Which sea animal uses tools to crack open shells?"
+ },
+ "animals-13": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/7386574/",
+  "evidence": "The cat tapetum is a \"reflectant layer\" thought \"to reflect light that has not stimulated the retina back into the receptor cells for a second chance of absorption by the visual pigments.\"",
+  "note": "Unverified in the source: that this layer causes the visible eyeshine. The abstract does not mention eyeshine, but it is well established. [source text read through NCBI E-utilities]",
+  "hash": "5db7f2f8e8c3",
+  "date": "2026-12-22",
+  "q": "What makes a cat's eyes shine in the dark?"
+ },
+ "animals-14": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/36893231/",
+  "evidence": "The \"waggle dance\" communicates the direction, distance, and quality of a resource. Bees without the opportunity to follow any dances before they first danced \"encoded distance incorrectly\", and \"distance encoding was set for life\".",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "533d64fa2dde",
+  "date": "2026-12-22",
+  "q": "How do honeybees tell each other where food is?",
+  "history": [
+   {
+    "verdict": "disputed",
+    "level": "opened",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36893231/",
+    "evidence": "Bees without the opportunity to follow any dances before they first danced \"encoded distance incorrectly\" in their own dances; \"distance encoding was set for life.\"",
+    "note": "The answer is correct, but the why line misstates the finding. The lasting error is in how the bees signal distance in their dances, not in how they judge distance. Suggested fix: 'Bees that never get to follow a dancer first will signal distance wrongly in their own dances for life.' [source text read through NCBI E-utilities]",
+    "hash": "341ef332f8a4",
+    "date": "2026-12-22",
+    "q": "How do honeybees tell each other where food is?"
+   }
+  ]
+ },
+ "animals-15": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27272551/",
+  "evidence": "\"archerfish (Toxotes chatareus) can learn to discriminate a large number of human face images (Experiment 1, 44 faces).\"",
+  "note": "Unverified in the source: that archerfish knock insects off leaves by spitting water. The abstract does not mention it, but it is well established. [source text read through NCBI E-utilities]",
+  "hash": "4ff0e94f36f0",
+  "date": "2026-12-22",
+  "q": "How does an archerfish knock insects off leaves?"
+ },
+ "animals-16": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30205052/",
+  "evidence": "\"Every fall, millions of North American monarch butterflies undergo a stunning long-distance migration to reach their overwintering grounds in Mexico\"; they use a time-compensated sun compass based on a circadian clock \"that resides in the antennae.\"",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "60f2e8147a5c",
+  "date": "2026-12-22",
+  "q": "Where do millions of monarch butterflies fly each fall?"
+ },
+ "animals-17": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/33763752/",
+  "evidence": "Oriental reed warblers are a common host for common cuckoos, and there is \"a significant tendency for warblers to prefer to peck and reject relatively distinguishable foreign eggs.\"",
+  "note": "The abstract says 'peck and reject'; physically throwing eggs out is not spelled out there, but egg ejection by reed warblers is well established. The study covers Oriental reed warblers specifically. [source text read through NCBI E-utilities]",
+  "hash": "17bba956ab5b",
+  "date": "2026-12-22",
+  "q": "Which bird lays its eggs in other birds' nests?"
+ },
+ "animals-18": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/39238479/",
+  "evidence": "\"juvenile salmon learn odors associated with their natal streams prior to seaward migration, and then use these retained odor memories to guide them back from oceanic feeding grounds to their river of origin to spawn several years later.\"",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "c0567828b12b",
+  "date": "2026-12-22",
+  "q": "Which fish swims from the sea back to its birth river?"
+ },
+ "animals-19": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/34707816/",
+  "evidence": "Greater flamingos spread \"uropygial secretions pigmented with carotenoids over their feathers, which makes the plumage redder\"; carotenoids bleach in solar radiation, and unmaintained feathers faded in sun but not in darkness.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "8d8292d8c5b3",
+  "date": "2026-12-22",
+  "q": "What do flamingos spread on their feathers to look redder?"
+ },
+ "animals-20": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/20007171/",
+  "evidence": "\"during sniffing, spatially separate odour samples are acquired by each nostril that may be used for bilateral stimulus intensity comparison and odour source localization.\"",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "117087db78ea",
+  "date": "2026-12-22",
+  "q": "What do a dog's two nostrils do when it sniffs?"
+ },
+ "animals-21": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18192170/",
+  "evidence": "\"Geckos use millions of adhesive setae on their toes to climb vertical surfaces at speeds of over 1ms-1\"; the setae are \"hair-like\" and enable \"either a tough bond or spontaneous detachment\".",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "0313415382c1",
+  "date": "2026-12-22",
+  "q": "What lets a gecko's toes grip a smooth wall?"
+ },
+ "animals-22": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29291080/",
+  "evidence": "Dogs showed \"a behavioural response similar to that of red-green blind human subjects when tested with a modified version of a test commonly used for the diagnosis of human deuteranopia (i.e. the Ishihara's test)\".",
+  "note": "Minor: earlier neurobiological and molecular studies already suggested dichromatic vision in dogs, so this test gave behavioural confirmation rather than the first discovery. Harmless simplification. [source text read through NCBI E-utilities]",
+  "hash": "aba3aa28c47b",
+  "date": "2026-12-22",
+  "q": "Which two colors does a dog mix up?"
+ },
+ "animals-23": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/16103917/",
+  "evidence": "Cat Tas1r2 is \"an unexpressed pseudogene\", and \"Tas1r2 in tiger and cheetah and in six healthy adult domestic cats all show the similar deletion and stop codons\".",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "5e915ba184f9",
+  "date": "2026-12-22",
+  "q": "Which taste are cats unable to enjoy?"
+ },
+ "animals-24": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/25601546/",
+  "evidence": "The study reports \"a strong association between the spatial distribution of turtle nests and subtle changes in Earth's magnetic field\", as predicted if turtles change nesting locations when \"magnetic signatures drift slightly along coastlines\".",
+  "note": "Minor: the evidence is correlational and from loggerheads, but the authors call it strong evidence for sea turtles generally. [source text read through NCBI E-utilities]",
+  "hash": "5cebac3f72f4",
+  "date": "2026-12-22",
+  "q": "What do sea turtles sense to find their home beach?"
+ },
+ "animals-25": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/22984177/",
+  "evidence": "\"Crows pay close attention to people and can remember specific faces for several years after a single encounter\"; the faces tested included ones associated with capture.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "46f99c654992",
+  "date": "2026-12-22",
+  "q": "What do crows remember about people who trap them?"
+ },
+ "animals-26": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/8736122/",
+  "evidence": "Wood frogs \"can endure freezing for at least 2 weeks with no breathing, no heart beat or blood circulation, and with up to 65% of their total body water as ice\".",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "b35827a3e85a",
+  "date": "2026-12-22",
+  "q": "What does a wood frog's heart do while the frog is frozen?"
+ },
+ "animals-27": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27485308/",
+  "evidence": "Electroencephalogram recordings of great frigatebirds flying over the ocean for up to 10 days show they can sleep in flight, but \"sleep for only 0.69 h d(-1)\", about 41 minutes a day.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "467200d7d07a",
+  "date": "2026-12-22",
+  "q": "How do frigatebirds sleep on trips of many days at sea?"
+ },
+ "animals-28": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/33798433/",
+  "evidence": "Cetaceans and hippos \"are each other's closest living relatives\"; skin changes occurred \"∼16 Ma earlier in cetaceans (∼46.5 Ma) than in hippos (∼30.5 Ma)\", supporting independent evolution of aquatic skin adaptations.",
+  "note": "Minor: the source calls hippos semiaquatic, but no other option is defensible. [source text read through NCBI E-utilities]",
+  "hash": "076eca804e1c",
+  "date": "2026-12-22",
+  "q": "Which land animal is the closest living relative of whales?"
+ },
+ "animals-29": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29438051/",
+  "evidence": "The beetle \"ejects a hot chemical spray\"; \"43% of the toads vomited the beetles 12-107 min after swallowing them. All the vomited beetles were still alive and active\".",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "e7db33ab6edb",
+  "date": "2026-12-22",
+  "q": "What does a bombardier beetle spray at attackers?"
+ },
+ "animals-30": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/22086342/",
+  "evidence": "Females lay eggs on their host \"only when they detect specific chemicals through their foreleg chemosensilla while drumming on the leaf surface\"; the abstract also refers to \"tarsal taste sensilla\".",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "61a1b08ac340",
+  "date": "2026-12-22",
+  "q": "What does a female swallowtail butterfly taste leaves with?"
+ },
+ "animals-31": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/20228791/",
+  "evidence": "Snakes detect infrared radiation, \"enabling them to generate a 'thermal image' of predators or prey\"; signals are initially received by the pit organ, a specialized facial structure, through radiant heating.",
+  "note": "The abstract names pit-bearing vipers, pythons and boas, not rattlesnakes specifically; that rattlesnakes are pit vipers is known but not stated there. [source text read through NCBI E-utilities]",
+  "hash": "85383b5efb3f",
+  "date": "2026-12-22",
+  "q": "What do the pits on a rattlesnake's face detect?"
+ },
+ "animals-32": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32961155/",
+  "evidence": "\"50 kHz ultrasonic vocalizations provide a quantifiable and graded measure of positive affect that accurately reflects the positive state induced by this human-rat interaction\" (tickling).",
+  "note": "The abstract says 'vocalizations' or 'calls', not 'chirp', which is the common term for them. Individual rats differ in their response to tickling. [source text read through NCBI E-utilities]",
+  "hash": "44b3d900259d",
+  "date": "2026-12-22",
+  "q": "What do rats do when people tickle them?"
+ },
+ "animals-33": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/24403344/",
+  "evidence": "\"Most known starfish species possess a compound eye at the tip of each arm\"; the eyes of Linckia laevigata \"are slow and colour blind\", and only specimens with intact eyes can navigate back to their reef habitat when displaced.",
+  "note": "The source says 'most known' species, so a few may lack eyes, but this does not make 'It has none' defensible for starfish in general. The slow and color blind finding was shown for the one reef species. [source text read through NCBI E-utilities]",
+  "hash": "cdda22b6dfd6",
+  "date": "2026-12-22",
+  "q": "Where are a starfish's eyes?"
+ },
+ "animals-34": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/33125889/",
+  "evidence": "Octopuses use a \"taste by touch\" system in their arms to sense prey-derived chemicals; the arms use chemotactile receptors \"to detect poorly soluble natural products\".",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "a35a2d29ab08",
+  "date": "2026-12-22",
+  "q": "Besides its mouth, what can an octopus taste with?"
+ },
+ "animals-35": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27471418/",
+  "evidence": "\"In dolphins, eared seals, and manatees, unihemispheric sleep allows them to have the benefits of sleep, breathing, thermoregulation, and vigilance\"; certain species of birds also show it.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "385d6587f1dc",
+  "date": "2026-12-22",
+  "q": "How does a dolphin keep breathing while it sleeps?"
+ },
+ "animals-36": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/11586346/",
+  "evidence": "The sound \"originates from the violent collapse of a large cavitation bubble\"; a short, intense flash of light is emitted as it collapses, indicating temperatures of at least 5,000 K inside the bubble.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "75e6479b4832",
+  "date": "2026-12-22",
+  "q": "What makes a snapping shrimp's loud snap?"
+ },
+ "animals-37": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/36987615/",
+  "evidence": "Hagfishes defend themselves from gill-breathing predators \"by producing large volumes of fibrous slime when attacked\"; it works by clogging predators' gills despite its \"remarkably dilute concentration of solids\".",
+  "note": "'Almost entirely water' is not stated in those words, but it is true and consistent with the source's 'extremely dilute' slime. [source text read through NCBI E-utilities]",
+  "hash": "9a9952456b58",
+  "date": "2026-12-22",
+  "q": "How does a hagfish fight off a biting fish?"
+ },
+ "animals-38": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26677944/",
+  "evidence": "Alligator eggs incubated during the temperature sensitive period \"at 33 °C (male producing temperature: MPT) yields male offspring, whereas incubation temperatures below 30 °C\" lead to female offspring.",
+  "note": "The effect applies during a critical incubation window, which the why line omits as a harmless simplification. [source text read through NCBI E-utilities]",
+  "hash": "a03171e0af7b",
+  "date": "2026-12-22",
+  "q": "What decides if an alligator hatches male or female?"
+ },
+ "animals-39": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/37909076/",
+  "evidence": "\"Besides manatees, the suspensory extant 'tree sloths' are the only mammals that deviate from a cervical count (CC) of seven vertebrae\", in opposite directions in the two living genera (increased versus decreased).",
+  "note": "Manatees also break the rule but are not among the options. [source text read through NCBI E-utilities]",
+  "hash": "7fcbb225202e",
+  "date": "2026-12-22",
+  "q": "Which animal breaks the mammal rule of seven neck bones?"
+ },
+ "animals-40": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18414874/",
+  "evidence": "Cuttlefish are described as \"color blind\"; reflectance spectra of their skin patterns \"correlate closely with the spectra of these natural substrates\"; \"three distinct colors of chromatophores (yellow, orange, and dark brown)\" on the dorsal side.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "b317bec207dc",
+  "date": "2026-12-22",
+  "q": "Which master of color disguise is color blind?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18414874/",
+    "evidence": "Cuttlefish are described as color blind; reflectance spectra of their skin patterns \"correlate closely with the spectra of these natural substrates\", with three distinct chromatophore colors (yellow, orange, and dark brown) on the dorsal side.",
+    "note": "'Just' is accurate for the pigment cells (chromatophores) only. Cuttlefish skin also has reflecting cells (iridophores and leucophores), which this abstract does not mention; 'pigment cells' would be more precise wording. [source text read through NCBI E-utilities]",
+    "hash": "f597db585f5e",
+    "date": "2026-12-22",
+    "q": "Which master of color disguise is color blind?"
+   }
+  ]
+ },
+ "animals-41": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/35349337/",
+  "evidence": "The sense of hearing in all known animals relies on auditory organs made up of cellular tissues and constrained by body sizes; hearing in the orb-weaving spider is outsourced to its self-manufactured web.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "62f37d888d5f",
+  "date": "2026-12-22",
+  "q": "What do some spiders use as a giant ear?"
+ },
+ "animals-42": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/35765837/",
+  "evidence": "Changes in fibril packing can transform the typical gold-turquoise colour of the tapetal reflector to a deep blue that matches the peak spectral irradiance of twilight, which occupies a large part of the Arctic winter 24 h cycle.",
+  "note": "The abstract calls gold-turquoise the 'typical' colour and does not explicitly label it the summer colour, though the seasonal context implies it and it is known to be true. [source text read through NCBI E-utilities]",
+  "hash": "e69c252d7b3b",
+  "date": "2026-12-22",
+  "q": "What color does a reindeer's eye reflector turn in winter?"
+ },
+ "animals-43": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28193823/",
+  "evidence": "Orientation under the Milky Way is based on an intensity comparison between different regions of the Milky Way; this mechanism should be effective under extremely dim conditions.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "ca078e870ef7",
+  "date": "2026-12-22",
+  "q": "What do some dung beetles steer by on dark nights?"
+ },
+ "animals-44": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27516602/",
+  "evidence": "28 female sharks were dated; age at sexual maturity is at least 156 ± 22 years, the largest animal was 392 ± 120 years old, and the species is the longest-lived vertebrate known.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "a57075ab3bfa",
+  "date": "2026-12-22",
+  "q": "Which of these animals can live the longest?"
+ },
+ "animals-45": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28428423/",
+  "evidence": "Naked mole-rats survive 18 minutes of total oxygen deprivation (anoxia) without apparent injury, switching to anaerobic metabolism fueled by fructose, which is metabolized to lactate in the brain.",
+  "note": "'The sugar best known from fruit' is not covered by the source but is common knowledge. 'Burning' is a harmless simplification of anaerobic glycolysis. [source text read through NCBI E-utilities]",
+  "hash": "58f345932616",
+  "date": "2026-12-22",
+  "q": "How long can a naked mole-rat survive with zero oxygen?"
+ },
+ "animals-46": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/36548427/",
+  "evidence": "Resting glassfrogs increase transparency two- to threefold by removing ~89% of their RBCs from circulation and packing them within their liver.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "1d5b90f726e4",
+  "date": "2026-12-22",
+  "q": "Where does a resting glassfrog hide its red blood cells?"
+ },
+ "animals-47": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/38033080/",
+  "evidence": "The penguins nodded off >10,000 times per day in bouts lasting on average only 4 seconds, resulting in the accumulation of >11 hours of sleep for each hemisphere.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "f3dc8a7ab4e2",
+  "date": "2026-12-22",
+  "q": "How do nesting chinstrap penguins get their sleep?"
+ },
+ "animals-48": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32898456/",
+  "evidence": "All six species used pronounced torpor overnight, with one Metallura phoebe reaching a minimum body temperature of 3.26°C, the lowest yet reported for any bird or non-hibernating mammal.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "371c2d33633b",
+  "date": "2026-12-22",
+  "q": "How do high Andean hummingbirds save energy at night?"
+ },
+ "animals-49": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27426515/",
+  "evidence": "Rib broadening came approximately 50 my before the completed shell and was an adaptive response to fossoriality; broad ribs provide a stable base for a powerful forelimb digging mechanism, offer little protection and inhibit costal ventilation.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "7462a73673c3",
+  "date": "2026-12-22",
+  "q": "What did wide ribs likely help early turtle relatives do?"
+ },
+ "animals-50": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/19617440/",
+  "evidence": "Urine serves as a chemical signal that communicates social status; preventing urine release by catheterizing the animals increased the number and duration of physical interactions, driven by dominants' physical aggressive behaviors.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "996cd73acab3",
+  "date": "2026-12-22",
+  "q": "How do spiny lobsters show rivals who is boss?"
+ }
+}

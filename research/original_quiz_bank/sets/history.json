@@ -11,7 +11,7 @@
   ],
   "answer": "Emus",
   "difficulty": 1,
-  "why": "The birds dodged the gunfire so well that the embarrassed soldiers were soon withdrawn.",
+  "why": "The birds scattered so well under fire that the first attempt was called off within days.",
   "source": "https://en.wikipedia.org/wiki/Emu_War",
   "checked": "2026-12-22",
   "hard_to_guess": false
@@ -308,7 +308,7 @@
  {
   "id": "history-19",
   "theme": "History's Strange Moments",
-  "q": "Which fruit did people in 1700s Britain rent for dinner parties?",
+  "q": "Which fruit did people in Georgian Britain rent for dinner parties?",
   "options": [
    "Banana",
    "Mango",

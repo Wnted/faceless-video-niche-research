@@ -64,10 +64,22 @@
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "Often said to be a chocolate or peanut cluster bar; still a candy bar.",
-  "hash": "dd4a7eebcb41",
+  "note": "The Percy Spencer story; accounts differ on the type of candy, but 'reportedly' covers this.",
+  "hash": "c93023888d54",
   "date": "2026-12-22",
-  "q": "What melted in Percy Spencer's pocket and inspired the microwave oven?"
+  "q": "What reportedly melted in a pocket and inspired the microwave?",
+  "history": [
+   {
+    "pick": "A candy bar",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "Often said to be a chocolate or peanut cluster bar; still a candy bar.",
+    "hash": "dd4a7eebcb41",
+    "date": "2026-12-22",
+    "q": "What melted in Percy Spencer's pocket and inspired the microwave oven?"
+   }
+  ]
  },
  "inventions-08": {
   "pick": "Pie tins",
@@ -84,10 +96,22 @@
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "The word 'sticky' in the question hints at glue.",
-  "hash": "673c42c84f55",
+  "note": "Spencer Silver was seeking a strong adhesive and got a weak, reusable one. The answer is fairly guessable from how sticky notes behave.",
+  "hash": "794826a981b1",
   "date": "2026-12-22",
-  "q": "What accident made sticky notes possible?"
+  "q": "What accident made sticky notes possible?",
+  "history": [
+   {
+    "pick": "A glue that was too weak",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "The word 'sticky' in the question hints at glue.",
+    "hash": "673c42c84f55",
+    "date": "2026-12-22",
+    "q": "What accident made sticky notes possible?"
+   }
+  ]
  },
  "inventions-10": {
   "pick": "Watches",
@@ -444,10 +468,22 @@
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "Döbereiner's lamp, 1823, versus John Walker's match, 1826.",
-  "hash": "04435921357e",
+  "note": "Döbereiner's lamp dates from 1823. The postage stamp (1840), the zipper (1851 at the earliest) and the telephone (1876) are all later. Some sources date Walker's match to 1827, when sales began, which does not change the answer.",
+  "hash": "a45c492ef8ce",
   "date": "2026-12-22",
-  "q": "Which of these is older than the friction match?"
+  "q": "Which of these is older than John Walker's 1826 friction match?",
+  "history": [
+   {
+    "pick": "The lighter",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "Döbereiner's lamp, 1823, versus John Walker's match, 1826.",
+    "hash": "04435921357e",
+    "date": "2026-12-22",
+    "q": "Which of these is older than the friction match?"
+   }
+  ]
  },
  "inventions-46": {
   "pick": "He paid models to push them",

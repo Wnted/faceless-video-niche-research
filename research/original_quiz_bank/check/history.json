@@ -1,0 +1,526 @@
+{
+ "history-01": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Emu_War",
+  "evidence": "The first deployment began on 2 November 1932 at Campion, Western Australia; the emus broke into small groups that were hard to target, and Pearce pulled the troops and guns on 8 November after negative local press claiming only a few emus had died.",
+  "note": "Answer and 'within days' are supported (2 to 8 November). The causation is simplified: the source ties the withdrawal directly to negative press over the few kills, with the birds' scattering as an underlying reason for the poor results. Jammed guns and range also contributed. The operation resumed by 12 November, which is consistent with 'first attempt'. No evidence was found for any other option.",
+  "hash": "4e5c50b6a65c",
+  "date": "2026-12-22",
+  "q": "What did Australia's army fight with machine guns in 1932?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/Emu_War",
+    "evidence": "1932 cull in the Campion district of Western Australia with two Lewis guns and 10,000 rounds; it began on 2 November, the flock split into many small groups, and Pearce withdrew the military personnel and guns on 8 November after negative press coverage.",
+    "note": "Why line omits that soldiers were redeployed about 13 November and stayed until about 10 December, claiming 986 kills. 'Soon withdrawn' is true only of the first attempt. Birds literally 'dodging' gunfire and soldiers being 'embarrassed' are not directly confirmed; results describe scattering into small groups and bad press.",
+    "hash": "1fd7eb78c6ab",
+    "date": "2026-12-22",
+    "q": "What did Australia's army fight with machine guns in 1932?"
+   }
+  ]
+ },
+ "history-02": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://archaeology.org/issues/online/features/pompeiis-dead-reimagined/",
+  "evidence": "By pouring plaster into the voids and removing the fill around it after it hardened, Fiorelli discovered the voids were the spaces left by the decomposed bodies of Pompeians killed by the volcano.",
+  "note": "The search summary covered several archaeology.org pages together, so the exact page for this passage is not certain. The year 79 was not stated in the excerpts, but it is well established.",
+  "hash": "b3fdffb9aa9e",
+  "date": "2026-12-22",
+  "q": "What buried the Roman city of Pompeii in the year 79?"
+ },
+ "history-03": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Trojan_Horse",
+  "evidence": "The Greeks built a large hollow horse and hid picked warriors inside it. There is no Trojan Horse in Homer's Iliad, with the poem ending before the war is concluded.",
+  "note": "",
+  "hash": "bd4304f19b2e",
+  "date": "2026-12-22",
+  "q": "What was hidden inside the legendary Trojan Horse?"
+ },
+ "history-04": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.bostonteapartyship.com/tea-blog/types-of-teas-destroyed",
+  "evidence": "The British East India Company tea carried by the Beaver, Dartmouth and Eleanor was from China, not India, and included Hyson and Singlo, both green teas from Anhui province.",
+  "note": "The search summary covered several bostonteapartyship.com pages together, so the exact page for each detail is not certain. The year 1773 was not stated in the excerpts, but it is well established.",
+  "hash": "f8fa5956aa25",
+  "date": "2026-12-22",
+  "q": "What did angry colonists dump into Boston Harbor in 1773?"
+ },
+ "history-05": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.thecollector.com/human-urine-valuable-historical-commodity/",
+  "evidence": "Urea in urine breaks down into ammonia, which works as a cleaner; Roman fullers trampled clothes in vats of urine, and Vespasian imposed a tax on its collection and distribution.",
+  "note": "One account says the urine tax was first introduced under Nero; the why line does not claim Vespasian was first, so it stands. Ammonia cutting through grease specifically is not in the excerpt, but it is true.",
+  "hash": "ffdc8287d96e",
+  "date": "2026-12-22",
+  "q": "What did ancient Romans use to help wash their clothes?"
+ },
+ "history-06": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Great_Molasses_Flood",
+  "evidence": "A large storage tank filled with 2.3 million US gallons of molasses burst, and the wave rushed through the streets at an estimated 35 miles per hour, killing 21 and injuring 150.",
+  "note": "",
+  "hash": "411b224b2aa4",
+  "date": "2026-12-22",
+  "q": "What sticky liquid flooded a Boston neighborhood in 1919?"
+ },
+ "history-07": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/G%C3%BCnter_Schabowski",
+  "evidence": "Schabowski had received the note on the new travel regulations just before the press conference and had not read it carefully; he said they applied immediately, and people gathered in huge numbers at the Wall.",
+  "note": "The given berlin.de URL (8482274-style page number, listed as 8482283 in the source) never appeared in results; a page with the same title appeared at https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html, so check the source link. The replacement URL is Wikipedia; the search summary combined several pages, so the exact page for each detail is not certain.",
+  "hash": "587c3232c1e9",
+  "date": "2026-12-22",
+  "q": "What happened after a spokesman's press conference mix-up in 1989?"
+ },
+ "history-08": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.nationalgeographic.com/history/article/plague-doctors-beaked-masks-coronavirus",
+  "evidence": "Physicians packed the beaks with theriac, a compound of more than 55 herbs and other components; they believed plague spread through poisoned air and that fragrant substances protected the smeller.",
+  "note": "Theriac also contained viper flesh powder, cinnamon, myrrh and honey, so the filling was not only herbs, but no other option fits. That the herbs were 'dried' is not stated in the excerpt.",
+  "hash": "a54fd6f54005",
+  "date": "2026-12-22",
+  "q": "What did plague doctors stuff into their beaked masks?"
+ },
+ "history-09": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://museums.bristol.gov.uk/narratives.php?irn=11314",
+  "evidence": "Bastet was the cat goddess of Bubastis; from the Late and Ptolemaic Periods, temple staff killed cats to create mummies, which were then sold to worshippers.",
+  "note": "The excerpt says 'temple staff' rather than 'priests', a harmless simplification. No evidence found that baboons, crocodiles or falcons were standard offerings to Bastet.",
+  "hash": "8b38fb260b79",
+  "date": "2026-12-22",
+  "q": "Which animals were mummified for the Egyptian goddess Bastet?"
+ },
+ "history-10": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.smithsonianmag.com/history/the-smoothest-con-man-that-ever-lived-29861908/",
+  "evidence": "In 1925 Lustig posed as an official selling the Eiffel Tower for scrap; buyer André Poisson kept quiet for fear of embarrassment, and Lustig returned to Paris to try the scheme again.",
+  "note": "",
+  "hash": "65c60f04becb",
+  "date": "2026-12-22",
+  "q": "Which landmark did a con man \"sell\" for scrap in 1925?"
+ },
+ "history-11": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.history.com/articles/the-heist-that-made-the-mona-lisa-famous",
+  "evidence": "The thief was Vincenzo Peruggia, an Italian immigrant who had once worked at the Louvre as a handyman; police also questioned Pablo Picasso, who was cleared.",
+  "note": "",
+  "hash": "e5147831af84",
+  "date": "2026-12-22",
+  "q": "Which famous painting was stolen from the Louvre in 1911?"
+ },
+ "history-12": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.open.edu/openlearn/history-the-arts/the-ancient-olympics-bridging-past-and-present/content-section-4",
+  "evidence": "The word gymnasion comes from gymnos, which means 'naked'; by and large athletes trained and competed completely naked.",
+  "note": "The search summary covered several OpenLearn pages together, so the wording may come from a sibling page. One course notes that some athletes wore a loincloth, but 'usually' in the question covers this.",
+  "hash": "52b2e47f0332",
+  "date": "2026-12-22",
+  "q": "What did athletes usually wear at the ancient Greek Olympics?"
+ },
+ "history-13": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.history.com/articles/did-vikings-really-wear-horned-helmets",
+  "evidence": "When Wagner staged his Ring cycle in the 1870s, costume designer Carl Emil Doepler created horned helmets for the Viking characters, and an enduring stereotype was born.",
+  "note": "The history.com summary says only '1870s'. The 1876 date (Bayreuth Festival) is supported by https://en.wikipedia.org/wiki/Carl_Emil_Doepler. Some artists used the image before Wagner, but 'helped plant' allows for that.",
+  "hash": "91aab0291b92",
+  "date": "2026-12-22",
+  "q": "Which of these did real Vikings probably never use?"
+ },
+ "history-14": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Tulip_breaking_virus",
+  "evidence": "The virus causes the tulip to 'break' its lock on a single color, giving stripes and streaks on the petals; it weakens the bulb, which becomes stunted over generations.",
+  "note": "",
+  "hash": "83b04a2195ff",
+  "date": "2026-12-22",
+  "q": "Which flower bulbs sold for wild prices in 1630s Holland?"
+ },
+ "history-15": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.si.edu/object/cher-ami:nmah_425415",
+  "evidence": "The French government awarded Cher Ami the Croix de Guerre with palm; the bird returned with a mangled right leg and wounded chest, and is displayed at the National Museum of American History.",
+  "note": "The URL is the form returned by search for the same Smithsonian object record as the given source. The Smithsonian says records cannot confirm which pigeon carried the Lost Battalion message, but the why line does not claim that.",
+  "hash": "918f26d71126",
+  "date": "2026-12-22",
+  "q": "Which birds carried army messages in World War One?"
+ },
+ "history-16": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.thegazette.co.uk/all-notices/content/103806",
+  "evidence": "The fire broke out at the bakery of Thomas Farriner on Pudding Lane; the Lord Mayor, Sir Thomas Bloodworth, refused to allow demolition of the adjoining houses.",
+  "note": "The scoffing is not in the Gazette summary. It is supported by a second search, which reports his remark 'Pish! A woman might piss it out!' and fatally delayed demolition; that search's results included https://en.wikipedia.org/wiki/Thomas_Bloodworth.",
+  "hash": "e7f1a87fa18e",
+  "date": "2026-12-22",
+  "q": "Where did the Great Fire of London start in 1666?"
+ },
+ "history-17": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.smithsonianmag.com/history/during-prohibition-your-doctor-could-write-you-prescription-booze-180947940/",
+  "evidence": "During Prohibition, the U.S. Treasury Department authorized physicians to write prescriptions for medicinal alcohol.",
+  "note": "The permit requirement is not explicit in the Smithsonian summary. It is supported by the Volstead Act text, which says no one but a physician holding a permit to prescribe liquor shall issue any prescription for liquor; see https://faculty.etsu.edu/history/documents/volstead.htm.",
+  "hash": "43b31ab616e9",
+  "date": "2026-12-22",
+  "q": "What did the United States ban nationwide in 1920?"
+ },
+ "history-18": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.history.com/articles/what-was-the-dancing-plague-of-1518",
+  "evidence": "A stage was constructed and professional dancers were brought in; the town even hired a band to provide backing music.",
+  "note": "Unverified by the search summaries: that leaders thought more dancing was the cure. I know this to be the standard account, and one summary says authorities hoped the dance would exhaust itself.",
+  "hash": "b92ef7789256",
+  "date": "2026-12-22",
+  "q": "What did crowds in Strasbourg do for weeks in 1518?"
+ },
+ "history-19": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.ianvisits.co.uk/articles/when-lononders-would-rent-pineapples-instead-of-eating-them-36529/",
+  "evidence": "The rising middle classes would often rent a pineapple instead of buying one; the pineapple sent back the following day would be rented out repeatedly until nature took its inevitable toll on the poor fruit.",
+  "note": "Answer and why line are both supported by the given source. The searches found only popular or secondary accounts and no period primary source for the rental trade. The 'sent back the next day' detail rests on this one source. No evidence was found that banana, mango or orange was rented for dinner parties.",
+  "hash": "851076ba3132",
+  "date": "2026-12-22",
+  "q": "Which fruit did people in Georgian Britain rent for dinner parties?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.ianvisits.co.uk/articles/when-lononders-would-rent-pineapples-instead-of-eating-them-36529",
+    "evidence": "The rising middle classes seeking to emulate the dinner parties of the rich would often rent a pineapple; sent back the following day, it was rented out repeatedly until nature took its toll.",
+    "note": "The source ties the practice to 'the turn of the 19th century', so the '1700s' dating is not directly confirmed by it. Other secondary sources describe pineapple renting in the context of 18th-century Britain, but no primary document was found.",
+    "hash": "ac5d74e55a11",
+    "date": "2026-12-22",
+    "q": "Which fruit did people in 1700s Britain rent for dinner parties?"
+   }
+  ]
+ },
+ "history-20": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
+  "evidence": "The war lasted about 38 to 45 minutes; approximately 500 Zanzibari men and women were killed or wounded, while one British petty officer was severely wounded and later recovered.",
+  "note": "",
+  "hash": "30f94cb79ace",
+  "date": "2026-12-22",
+  "q": "Which country fought an 1896 war with Zanzibar lasting under an hour?"
+ },
+ "history-21": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.com/wiki/Jenkins%27_Ear",
+  "evidence": "The name refers to Robert Jenkins, a British captain whose ear was reportedly cut off by Spanish coast guards in 1731; Thomas Carlyle is credited with coining it in his History of Friedrich II (1858).",
+  "note": "The search limited to the given source (en.wikipedia.org) confirmed the 1731 ear story but did not show the 1858 date. The Carlyle/1858 claim came from a second search that returned this Wikipedia copy. One result gave 1733 for the ship's seizure, but most say 1731.",
+  "hash": "8f93d9c7fca9",
+  "date": "2026-12-22",
+  "q": "Which body part gave a 1739 British war with Spain its name?"
+ },
+ "history-22": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Acoustic_Kitty",
+  "evidence": "A veterinary surgeon implanted a microphone in the cat's ear canal; the closing memorandum concluded that for intelligence purposes \"it would not be practical.\" The project was cancelled in 1967.",
+  "note": "",
+  "hash": "83b615b958d0",
+  "date": "2026-12-22",
+  "q": "Which animal did the CIA wire for sound in the 1960s?"
+ },
+ "history-23": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.secretservice.gov/about/history",
+  "evidence": "Set up in 1865 as a Treasury bureau to suppress widespread counterfeiting, with nearly one-third of all currency in circulation counterfeit; presidential protection followed the 1901 McKinley assassination.",
+  "note": "The search summary covered several secretservice.gov pages together, so the exact page for each detail is not certain. Another official FAQ gives one-third to one-half counterfeit, and the FY2022 report dates congressional authorization of protection to 1907. Neither contradicts the why line.",
+  "hash": "dd4260ebb6cb",
+  "date": "2026-12-22",
+  "q": "What was the US Secret Service first created to do in 1865?"
+ },
+ "history-24": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Fanta",
+  "evidence": "Fanta originated in Germany as a Coca-Cola alternative in 1940 due to the American trade embargo of Nazi Germany; ingredients included apple fiber from cider pressings, whey and beet sugar.",
+  "note": "",
+  "hash": "0fd8bbd1b539",
+  "date": "2026-12-22",
+  "q": "Which soft drink was invented in Nazi Germany?"
+ },
+ "history-25": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Cadaver_Synod",
+  "evidence": "In January 897 Stephen VI had the corpse of Formosus taken from its tomb for judgment; it was clad in papal vestments and propped up on a throne.",
+  "note": "Formosus was an earlier pope but not the immediate predecessor (Boniface VI came between), so the wording \"an earlier pope\" is correct.",
+  "hash": "a0c32e6f52d6",
+  "date": "2026-12-22",
+  "q": "What did Pope Stephen VI put on trial in 897?"
+ },
+ "history-26": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.executedtoday.com/2013/01/09/1386-the-sow-of-falaise-seeing-justice-done-podcast/",
+  "evidence": "A receipt for January 9, 1386 has the Falaise executioner acknowledging payment for dragging and hanging a sow; the dressing as a person was alleged later, and the later embroideries \"have no basis in fact.\"",
+  "note": "Historian Adrien Dubois dates the execution to January 1387 in modern (new style) reckoning; 1386 is the date on the receipt and the conventional one. The receipt, described as the only primary source, records payment for the execution, so the trial itself is not directly documented in the evidence found.",
+  "hash": "ab0e833db592",
+  "date": "2026-12-22",
+  "q": "Which animal was tried and hanged in Falaise, France, in 1386?"
+ },
+ "history-27": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.naa.gov.au/explore-collection/australias-prime-ministers/harold-holt/after-office",
+  "evidence": "Holt went missing on 17 December 1967 while swimming at Cheviot Beach and his body was never found; a Harold Holt memorial swimming pool is in the Melbourne suburb of Malvern.",
+  "note": "A second memorial pool is in Vung Tau, Vietnam, which does not contradict the why line.",
+  "hash": "736d3a7ce524",
+  "date": "2026-12-22",
+  "q": "Which country's prime minister vanished while swimming in 1967?"
+ },
+ "history-28": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.historic-uk.com/HistoryUK/HistoryofBritain/Give-us-our-eleven-days/",
+  "evidence": "Wednesday 2nd September 1752 was followed by Thursday 14th September 1752; most historians now believe the protests never happened, making the calendar rioters a kind of urban myth.",
+  "note": "",
+  "hash": "0420e2f50ebb",
+  "date": "2026-12-22",
+  "q": "Which country jumped from September 2 to September 14 in 1752?"
+ },
+ "history-29": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Nils_Olav",
+  "evidence": "The knighthood was approved by King Harald V and awarded on 15 August 2008; the name and ranks have passed through three king penguins since 1972, and Nils Olav was promoted to major general on 21 August 2023.",
+  "note": "Sources differ on whether the bird knighted in 2008 was Nils Olav II or III; the question does not depend on this.",
+  "hash": "b5173605b526",
+  "date": "2026-12-22",
+  "q": "Which animal at Edinburgh Zoo did Norway knight in 2008?"
+ },
+ "history-30": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Wojtek_(bear)",
+  "evidence": "The bear had his own paybook, rank and serial number; British transport ship regulations forbade mascot and pet animals, so he was officially drafted into the Polish Army as a private.",
+  "note": "The transport-ship regulation detail was attributed to Wikipedia's Military animal article (https://en.wikipedia.org/wiki/Military_animal); the paybook and serial number are from the given source.",
+  "hash": "a567135d4fd0",
+  "date": "2026-12-22",
+  "q": "Which animal did Polish soldiers enlist in World War Two?"
+ },
+ "history-31": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.londonmuseum.org.uk/collections/london-stories/great-stink-of-1858/",
+  "evidence": "London Museum results: curtains and blinds were soaked in chloride of lime to block the smell; Disraeli proposed a bill to fund a new sewer, which became law in just 18 days.",
+  "note": "Other search results give the same timeline (introduced 15 July, law on 2 August 1858).",
+  "hash": "b2c380a20e48",
+  "date": "2026-12-22",
+  "q": "What pushed Britain's Parliament to fix the Thames in 1858?"
+ },
+ "history-32": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.history.com/articles/london-beer-flood",
+  "evidence": "The flood claimed the lives of eight women and children; the jury called it an act of God, and the brewery paid no damages to the victims.",
+  "note": "",
+  "hash": "3e093a349906",
+  "date": "2026-12-22",
+  "q": "What flooded a London neighborhood and killed eight in 1814?"
+ },
+ "history-33": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Bat_bomb",
+  "evidence": "The Carlsbad Army Airfield Auxiliary Air Base in New Mexico was set on fire on 15 May 1943, when armed bats were accidentally released.",
+  "note": "The 'brand new' detail was not in the excerpts from the given source, but a separate search summary says the auxiliary field had just been completed. Some accounts say much of the base burned, which is compatible with 'part'.",
+  "hash": "adf8579cfd49",
+  "date": "2026-12-22",
+  "q": "Which animals did the US test as firebomb carriers in the 1940s?"
+ },
+ "history-34": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Knocker-up",
+  "evidence": "Wikipedia results: a long, light stick, often bamboo, was used to reach windows on higher floors; Mary Smith used a long rubber tube to shoot dried peas at clients' windows.",
+  "note": "'Most' is supported by the summary of related Wikipedia results, which says most knocker-uppers had a pole used to scratch at windows.",
+  "hash": "771e0b9cb81c",
+  "date": "2026-12-22",
+  "q": "What were Britain's \"knocker-ups\" paid to do?"
+ },
+ "history-35": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.theparisreview.org/blog/2018/05/02/scheeles-green-the-color-of-fake-foliage-and-death/",
+  "evidence": "Matilda Scheurer, a 19-year-old London flower maker, died on November 20, 1861; an autopsy confirmed arsenic, inhaled while dusting artificial leaves with green powder.",
+  "note": "The excerpt covers the pigment recipe (arsenious oxide plus copper sulfate) but does not explicitly mention its use on dresses, which is known to be true.",
+  "hash": "3095d920bc42",
+  "date": "2026-12-22",
+  "q": "Which Victorian dress color came from mixing copper and arsenic?"
+ },
+ "history-36": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Mummy_brown",
+  "evidence": "In 1881, Edward Burne-Jones reportedly ceremonially buried his tube of mummy brown in his garden when he discovered its true origins.",
+  "note": "",
+  "hash": "c37f5d69e35c",
+  "date": "2026-12-22",
+  "q": "What was ground up to make a brown paint for Victorian artists?"
+ },
+ "history-37": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Incitatus",
+  "evidence": "According to Suetonius, Incitatus had a marble stall, an ivory manger and a 'troop of slaves'; the ancient sources say only that Caligula planned or promised to make him consul.",
+  "note": "URL changed because the History.com excerpts support the stall, manger and consul story but do not mention slaves. The exact page behind the 'troop of slaves' sentence was not labelled in the search summary, which also attributes that wording to the Rolfe translation of Suetonius, Caligula 55.",
+  "hash": "a63c64125a9a",
+  "date": "2026-12-22",
+  "q": "What did Emperor Caligula reportedly want to make a consul?"
+ },
+ "history-38": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.livius.org/sources/content/plutarch/plutarchs-caesar/caesar-and-the-pirates/",
+  "evidence": "The pirates asked for twenty talents; Caesar burst out laughing and volunteered to pay fifty; later he took the pirates out of prison and crucified the lot of them.",
+  "note": "The search summary reports that another Livius page gives 25 talents, but Plutarch's text supports 20 and 50.",
+  "hash": "3ca7563c2ac3",
+  "date": "2026-12-22",
+  "q": "How did Julius Caesar react to the ransom his kidnappers set?"
+ },
+ "history-39": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.iflscience.com/cleopatra-lived-closer-in-time-to-the-artemis-ii-launch-than-to-the-construction-of-the-pyramids-83380",
+  "evidence": "The page's title says Cleopatra lived closer in time to the Artemis II launch than to the construction of the pyramids; the search summary dates the Great Pyramid to around 2560 BC and her death to 30 BC.",
+  "note": "Only the title of the given source was visible; the dates come from the combined search summary. The gap from her death to 1969 is about 2,000 years, against about 2,500 to the pyramid. Writing and Egypt's unification are older than the pyramid, which is known but was not checked in the search.",
+  "hash": "0cb14a056ff6",
+  "date": "2026-12-22",
+  "q": "Which event was closest in time to Cleopatra's life?"
+ },
+ "history-40": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.smithsonianmag.com/smart-news/university-oxford-older-than-aztec-empire-other-facts-will-change-your-perspective-history-1529607/",
+  "evidence": "Teaching in Oxford began no later than 1096, and Tenochtitlán, the Aztec capital, was founded in 1325, a gap of 229 years.",
+  "note": "Same Smithsonian article as the given source, listed in results under a different URL slug. The dates ruling out the Ming dynasty (1368) and Machu Picchu (15th century) are known but were not covered by the search.",
+  "hash": "50b0a1b80a74",
+  "date": "2026-12-22",
+  "q": "Which of these already existed in the year 1100?"
+ },
+ "history-41": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
+  "evidence": "Sticky rice soup was mixed with slaked lime; chemical tests confirmed this for the Great Wall of China, and the mortar has more strength and water resistance than plain lime mortar.",
+  "note": "The small-crystal claim did not appear in the Wikipedia excerpt. It is supported by a separate search of research papers (results included https://www.pubmed.gov/20455571/), which says amylopectin acted as an inhibitor controlling calcium carbonate crystal growth, giving a denser microstructure with smaller crystals. Amylopectin is a starch component, so 'starch' is a fair simplification.",
+  "hash": "e5d290ad3ca3",
+  "date": "2026-12-22",
+  "q": "Which food strengthened the mortar in parts of the Great Wall?"
+ },
+ "history-42": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.smithsonianmag.com/history/how-the-1904-marathon-became-one-of-the-weirdest-olympic-events-of-all-time-14910747/",
+  "evidence": "Cramping, Lorz decided to hitch a ride in one of the accompanying automobiles; Hicks's trainers gave him strychnine and egg whites, later with some brandy, and he was declared the winner.",
+  "note": "The search returned the same Smithsonian article under a different URL from the given source, so the new URL is used here.",
+  "hash": "21fef5ef2263",
+  "date": "2026-12-22",
+  "q": "How did Fred Lorz cover part of the 1904 Olympic marathon?"
+ },
+ "history-43": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Guano_Islands_Act",
+  "evidence": "The 1856 act let U.S. citizens take possession of unclaimed islands with guano deposits; Baker, Howland and Jarvis in the Pacific were among the islands claimed.",
+  "note": "Other results in the searches support the fertilizer purpose and say the U.S. acquired title to these Pacific islands under the act. Guano can also mean bat droppings, but no other option fits.",
+  "hash": "a50d99cc05c6",
+  "date": "2026-12-22",
+  "q": "What could Americans claim islands for under an 1856 law?"
+ },
+ "history-44": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://scied.ucar.edu/learning-zone/how-climate-works/mount-tambora-and-year-without-summer",
+  "evidence": "Tambora's 1815 eruption cooled the summer of 1816; Mary Shelley was on holiday at Lake Geneva, where constant rain kept the group indoors and she wrote Frankenstein.",
+  "note": "The search returned the UCAR page under a different URL from the given source. The excerpt does not itself state that Tambora is in Indonesia, but that is well established (Sumbawa island).",
+  "hash": "d9e7f01ecc9c",
+  "date": "2026-12-22",
+  "q": "Where was the volcano behind 1816's \"year without a summer\"?"
+ },
+ "history-45": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://historynet.com/faux-paris-1918/",
+  "evidence": "The decoy Paris, using wood, painted canvas and electric lighting to fool German airmen, was still unfinished at the November 1918 armistice and was then quickly destroyed by the French authorities.",
+  "note": "The timing of the raids comes from other pages: the last German raid on Paris was in September 1918. Sources differ on whether the built section was finished after that raid or never finished, but both versions fit the why line. 'Quietly' is only indirectly supported, by reports that the project stayed secret until 1920.",
+  "hash": "4739da8a06ee",
+  "date": "2026-12-22",
+  "q": "What did France start building in 1918 to fool German bombers?"
+ },
+ "history-46": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.smithsonianmag.com/history/carrots-cant-help-you-see-in-the-dark-heres-how-world-war-ii-propaganda-campaign-popularized-the-myth-28812484/",
+  "evidence": "John Cunningham, nicknamed 'Cat's Eyes', was the first British pilot to shoot down an enemy plane with airborne radar; the carrot story helped hide that technology.",
+  "note": "The search returned the same Smithsonian article under a different URL from the given source. How deliberate the carrot campaign was is debated, but the why line does not depend on that.",
+  "hash": "0df47902d6dd",
+  "date": "2026-12-22",
+  "q": "WWII pilots' night hits were credited to carrots. What really helped?"
+ },
+ "history-47": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Football_War",
+  "evidence": "El Salvador attacked Honduras on 14 July 1969 after violent World Cup qualifiers; the roots were land reform in Honduras and Salvadoran immigration.",
+  "note": "",
+  "hash": "e4affadad2ee",
+  "date": "2026-12-22",
+  "q": "Which country fought Honduras in the 1969 \"Football War\"?"
+ },
+ "history-48": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident",
+  "evidence": "The false alarms were caused by a rare alignment of sunlight on high-altitude clouds; Petrov reasoned that a real U.S. first strike would be massive, so five missiles seemed illogical.",
+  "note": "Petrov also cited the lack of ground radar confirmation and his distrust of the new system, so the why line gives only his best-known reason. This is a harmless simplification.",
+  "hash": "5cddb7896251",
+  "date": "2026-12-22",
+  "q": "What did a Soviet warning system mistake for missiles in 1983?"
+ },
+ "history-49": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.cbc.ca/news/science/tombs-suggest-pyramids-not-built-by-slaves-1.965867",
+  "evidence": "The tombs held jars of beer and bread meant for the afterlife; Hawass argued that the honourable burial near the pharaohs' pyramids showed the builders were paid labourers, not slaves.",
+  "note": "Gold and silver is ruled out, since the tombs reportedly contained no gold or valuables. No result mentioned milk, honey, wine or figs in these tombs.",
+  "hash": "04d3af6758e7",
+  "date": "2026-12-22",
+  "q": "What was left in Giza pyramid builders' tombs for the afterlife?"
+ },
+ "history-50": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.whitehousehistory.org/photos/the-great-cheese-by-peter-waddell",
+  "evidence": "White House Historical Association: the 1,400-pound cheese 'was gone in two hours, but the stain and smell in the Entrance Hall lasted for a long while.'",
+  "note": "The quote came from a search limited to whitehousehistory.org, but the results did not make clear which of its pages carries it. A Philadelphia Inquirer piece reportedly says the cheese was eaten over several days, but the Association and a WETA post both support two hours.",
+  "hash": "912ed5f46e1a",
+  "date": "2026-12-22",
+  "q": "What giant food did President Andrew Jackson serve guests in 1837?"
+ }
+}

@@ -63,7 +63,7 @@
   "answer": "Play well",
   "difficulty": 1,
   "why": "The name is older than the bricks, because the company started out with wooden toys.",
-  "source": "https://www.lego.com/en-us/aboutus/lego-history",
+  "source": "https://www.lego.com/en-us/aboutus/lego-group/the-lego-group-history",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -79,7 +79,7 @@
   ],
   "answer": "A young boy",
   "difficulty": 1,
-  "why": "Frank Epperson left his soda outside overnight with the stirring stick still in it, and it froze.",
+  "why": "As the story goes, Frank Epperson left his soda outside overnight with the stirring stick in it.",
   "source": "https://www.npr.org/sections/thesalt/2015/07/22/425294957/how-an-11-year-old-boy-invented-the-popsicle",
   "checked": "2026-12-22",
   "hard_to_guess": false
@@ -104,7 +104,7 @@
  {
   "id": "inventions-07",
   "theme": "Everyday Inventions",
-  "q": "What melted in Percy Spencer's pocket and inspired the microwave oven?",
+  "q": "What reportedly melted in a pocket and inspired the microwave?",
   "options": [
    "A candy bar",
    "A crayon",
@@ -217,7 +217,7 @@
   "answer": "Waffle iron",
   "difficulty": 1,
   "why": "Coach Bill Bowerman forgot to grease it before pouring in the melted urethane, so it glued shut.",
-  "source": "https://about.nike.com/en/stories/nike-moon-shoe-waffle-iron-true-history",
+  "source": "https://about.nike.com/en/stories/bill-bowerman-nike-s-original-innovator",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -285,7 +285,7 @@
   "answer": "A dentist",
   "difficulty": 1,
   "why": "Visitors to the 1904 World's Fair bought more than 65,000 boxes under the name fairy floss.",
-  "source": "https://en.wikipedia.org/wiki/William_Morrison_(dentist)",
+  "source": "https://en.wikipedia.org/wiki/Cotton_candy",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -319,7 +319,7 @@
   "answer": "A coffee pot",
   "difficulty": 2,
   "why": "Cambridge computer scientists were tired of walking over for a cup and finding it empty.",
-  "source": "https://www.cl.cam.ac.uk/coffee/qsf/timeline.html",
+  "source": "https://www.cl.cam.ac.uk/coffee/qsf/coffee.html",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -336,7 +336,7 @@
   "answer": "Merry Christmas",
   "difficulty": 2,
   "why": "It was typed on a computer, and the phone that got it had no way to reply.",
-  "source": "https://en.wikipedia.org/wiki/Neil_Papworth",
+  "source": "https://www.npr.org/2017/12/04/568393428/the-first-text-messages-celebrates-25-years",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -369,8 +369,8 @@
   ],
   "answer": "Windshield wipers",
   "difficulty": 2,
-  "why": "A company turned her down in 1905, saying the gadget had no practical value.",
-  "source": "https://en.wikipedia.org/wiki/Mary_Anderson_(inventor)",
+  "why": "A company turned her down in 1905, saying the gadget had too little commercial value.",
+  "source": "https://www.npr.org/2017/07/25/536835744/alabama-woman-stuck-in-nyc-traffic-in-1902-invented-the-windshield-wiper",
   "checked": "2026-12-22",
   "hard_to_guess": false
  },
@@ -437,8 +437,8 @@
   ],
   "answer": "Childbirth",
   "difficulty": 2,
-  "why": "In the 1780s, two Scottish doctors used a small handheld version to cut through pelvic bone.",
-  "source": "https://www.history.com/articles/chainsaw-invention-origins-delivery-labor",
+  "why": "In the 1780s, a Scottish doctor pictured a small handheld version for cutting the pelvis in difficult births.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/15209147/",
   "checked": "2026-12-22",
   "hard_to_guess": true,
   "common_wrong": "Felling trees"
@@ -593,7 +593,7 @@
   ],
   "answer": "Ammunition boxes",
   "difficulty": 2,
-  "why": "Factory worker Vesta Stoudt, worried for her sailor sons, pitched it in a letter to President Roosevelt.",
+  "why": "Factory worker Vesta Stoudt, with two sons in the Navy, pitched it in a letter to President Roosevelt.",
   "source": "https://en.wikipedia.org/wiki/Vesta_Stoudt",
   "checked": "2026-12-22",
   "hard_to_guess": true,
@@ -734,7 +734,7 @@
   ],
   "answer": "A toothbrush",
   "difficulty": 3,
-  "why": "The new bristles of 1938 replaced stiff hairs that came from the necks of hogs.",
+  "why": "The new bristles of 1938 replaced stiff hairs that came from the backs of hogs' necks.",
   "source": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-the-toothbrush-and-when-was-it-invented/",
   "checked": "2026-12-22",
   "hard_to_guess": true,
@@ -761,7 +761,7 @@
  {
   "id": "inventions-45",
   "theme": "Everyday Inventions",
-  "q": "Which of these is older than the friction match?",
+  "q": "Which of these is older than John Walker's 1826 friction match?",
   "options": [
    "The lighter",
    "The postage stamp",
@@ -787,7 +787,7 @@
   ],
   "answer": "He paid models to push them",
   "difficulty": 3,
-  "why": "Men thought the carts were unmanly, and women said they had pushed enough baby strollers.",
+  "why": "Men thought the carts were unmanly, and women said they had pushed enough baby buggies.",
   "source": "https://www.npr.org/2025/03/29/nx-s1-5340722/the-history-of-the-shopping-cart",
   "checked": "2026-12-22",
   "hard_to_guess": false

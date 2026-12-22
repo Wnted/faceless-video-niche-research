@@ -124,10 +124,22 @@
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "The wording 'the Hunter in the night sky' hints at the answer.",
-  "hash": "f52e64aae846",
+  "note": "",
+  "hash": "d8f1bb7b3f48",
   "date": "2026-12-22",
-  "q": "What is Orion the Hunter in the night sky?"
+  "q": "What is Orion in the night sky?",
+  "history": [
+   {
+    "pick": "A constellation",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "The wording 'the Hunter in the night sky' hints at the answer.",
+    "hash": "f52e64aae846",
+    "date": "2026-12-22",
+    "q": "What is Orion the Hunter in the night sky?"
+   }
+  ]
  },
  "space-14": {
   "pick": "Distance",

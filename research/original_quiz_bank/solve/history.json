@@ -184,10 +184,22 @@
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "",
-  "hash": "3cde92802758",
+  "note": "Pineapples were costly status symbols and were reportedly rented as table centrepieces.",
+  "hash": "ea6c8331caf6",
   "date": "2026-12-22",
-  "q": "Which fruit did people in 1700s Britain rent for dinner parties?"
+  "q": "Which fruit did people in Georgian Britain rent for dinner parties?",
+  "history": [
+   {
+    "pick": "Pineapple",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "",
+    "hash": "3cde92802758",
+    "date": "2026-12-22",
+    "q": "Which fruit did people in 1700s Britain rent for dinner parties?"
+   }
+  ]
  },
  "history-20": {
   "pick": "Britain",
