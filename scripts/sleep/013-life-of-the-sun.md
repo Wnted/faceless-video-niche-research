@@ -495,7 +495,7 @@ In a little more than a billion years, the Sun will be about ten percent brighte
 
 There will be no single bad day. There will be a shoreline, and each year it will be a hair lower down than it was. There will be salt flats, very white and still. The tide will go out, as it has always done, and at last there will come a time when it does not have so far to come back.
 
-And then, for a very long age, not much will happen at all. The Earth will be a warm bare world, like its sister Venus. The mountains will wear down. The winds will move the sand about. In something like three and a half billion years, the Sun will be about forty percent brighter than now, and the last of the seas will long since have become sky.
+And then, for a very long age, not much will happen at all. The Earth will be a warm bare world, like its sister Venus. The mountains will wear down. The winds will move the sand about. In something like three and a half billion years, the Sun will be about forty percent brighter than now, and by then, if not long before, the last of the seas will have become sky.
 
 The Sun itself will be in good health through all of this. It is hard to feel sorry for it. At about eight billion years old, it will reach the greatest surface warmth of its whole working life. It will be eighty, on our calendar, and it will never have looked so splendid.
 
