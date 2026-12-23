@@ -226,3 +226,19 @@ def test_description_leaves_out_sources_nobody_opened():
 def test_every_queued_script_passes_the_real_checker(cs):
     for f in sorted((ROOT / "scripts/facts/queue").glob("*.json")) + sorted((ROOT / "scripts/facts/to_check").glob("*.json")):
         assert cs.check(f) == [], f.name
+
+
+def test_order_number_moves_a_script_up_but_never_past_a_dated_one(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch, [], [("157", SPACE), ("256", SPACE), ("310", SPACE, {"order": 150}), ("311", SPACE, {"order": 157.5})])
+    q = tmp_path / "scripts" / "facts" / "queue"
+    got = []
+    for _ in range(4):
+        p, sc = facts.next_script("facts", NOW); got.append(sc["id"]); p.unlink()
+    assert got == ["310", "157", "311", "256"]
+    for i, extra in (("310", {"order": 1}), ("400", {"post_from": "2026-12-24", "post_until": "2026-12-25"})):
+        (q / f"{i}.json").write_text(json.dumps({"id": i, "topic": SPACE, "fact_check": {"pass": 2}, **extra}))
+    assert facts.next_script("facts", NOW)[1]["id"] == "400"
+
+
+def test_order_accepts_file_names_without_a_number():
+    assert facts.queue_order((Path("a.json"), {})) > facts.queue_order((Path("999.json"), {}))

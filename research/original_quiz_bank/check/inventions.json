@@ -1,0 +1,758 @@
+{
+ "inventions-01": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://lemelson.mit.edu/resources/george-de-mestral",
+  "evidence": "Lemelson-MIT: after a hike with his dog he examined a burr under a microscope and saw tiny hooks that could hold tightly to fabric loops in clothing or strands of animal fur.",
+  "note": "The Lemelson summary has him pulling the burr from his trousers. Burrs in the dog's fur specifically are supported by other results (APS News, History.com). No other option is defensible.",
+  "hash": "d7bed40b0ae4",
+  "date": "2026-12-22",
+  "q": "What stuck to a dog's fur and inspired Velcro?"
+ },
+ "inventions-02": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/",
+  "evidence": "Smithsonian: Fielding and Chavannes were trying to create a textured wallpaper in 1957 and put two pieces of plastic shower curtain through a heat-sealing machine, producing a film with trapped air bubbles.",
+  "note": "",
+  "hash": "d4dab0f25a8e",
+  "date": "2026-12-22",
+  "q": "What was Bubble Wrap first meant to be?"
+ },
+ "inventions-03": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.nps.gov/thrb/learn/historyculture/storyofteddybear.htm",
+  "evidence": "NPS: on a November 1902 Mississippi bear hunt, guide Holt Collier cornered a black bear and tied it to a tree; Roosevelt considered shooting it unsportsmanlike and refused.",
+  "note": "Accurate but incomplete: NPS pages also say the injured bear was then put out of its misery, so do not imply it was spared.",
+  "hash": "eff6a5d331ab",
+  "date": "2026-12-22",
+  "q": "Who was the teddy bear named after?"
+ },
+ "inventions-04": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.lego.com/en-us/aboutus/lego-group/the-lego-group-history",
+  "evidence": "The name 'LEGO' is an abbreviation of the two Danish words \"leg godt,\" meaning \"play well.\" LEGO's pages also say the name dates from 1936, that early output included wooden toys, and that LEGO toys were not construction toys when the name was created.",
+  "note": "",
+  "hash": "64ceed3030e4",
+  "date": "2026-12-22",
+  "q": "What do the Danish words behind the name LEGO mean?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.lego.com/en-us/aboutus/lego-group/the-lego-group-history",
+    "evidence": "LEGO: the name 'LEGO' is an abbreviation of the two Danish words 'leg godt', meaning 'play well'; LEGO's history pages also describe wooden toys being made in the 1930s.",
+    "note": "The given source URL did not appear in the results, so another LEGO.com page is given. LEGO pages differ on whether the name dates from 1934 or 1936. Unverified in the excerpts: the date of the first plastic bricks (late 1940s, known to be later than the name).",
+    "hash": "3c346ca8eebb",
+    "date": "2026-12-22",
+    "q": "What do the Danish words behind the name LEGO mean?"
+   }
+  ]
+ },
+ "inventions-05": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.npr.org/sections/thesalt/2015/07/22/425294957/how-an-11-year-old-boy-invented-the-popsicle",
+  "evidence": "NPR says a San Francisco Bay Area kid by the name of Frank Epperson accidentally invented the summertime treat. A second NPR piece says that in 1905, aged 11, he left a cup of soda with a stir stick on his porch and found it frozen by morning.",
+  "note": "NPR calls the story somewhat apocryphal, but the why line's 'As the story goes' covers that.",
+  "hash": "9a5bd3877dfc",
+  "date": "2026-12-22",
+  "q": "Who accidentally invented the Popsicle in 1905?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.npr.org/sections/thesalt/2015/07/22/425294957/how-an-11-year-old-boy-invented-the-popsicle",
+    "evidence": "NPR: 11-year-old Frank Epperson mixed sugary soda powder with water in 1905 and left it out overnight, and the mixture froze; NPR notes that sources differ on the details.",
+    "note": "The answer is safe, but the why line states an unverified anecdote as fact. KQED calls the story unverifiable, and Mental Floss reports skeptics who say San Francisco did not get cold enough to freeze it in 1905. I found no actual temperature records. Recommend adding 'the story goes'.",
+    "hash": "5ef832061ff7",
+    "date": "2026-12-22",
+    "q": "Who accidentally invented the Popsicle in 1905?"
+   }
+  ]
+ },
+ "inventions-06": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.npr.org/sections/ed/2016/10/11/492999969/origin-of-pencil-lead",
+  "evidence": "NPR: the material looked and acted a lot like lead, so it was called plumbago or 'black lead', and the name stuck; Conté mixed ground graphite with wet clay and baked it, and a version of his process is still used.",
+  "note": "",
+  "hash": "d851d3a3e46c",
+  "date": "2026-12-22",
+  "q": "What is the \"lead\" in a pencil really made of?"
+ },
+ "inventions-07": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Microwave_oven",
+  "evidence": "Spencer noticed microwaves from an active radar set melting a candy bar in his pocket. The Radarange was almost 1.8 metres (5 ft 11 in) tall and weighed 340 kilograms (750 lb).",
+  "note": "URL changed from the given Percy Spencer page: the size and weight excerpt matches Wikipedia's Microwave oven article. Polish Wikipedia gives a height of about 150 cm, but most sources say about six feet. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "a35ff50fc2aa",
+  "date": "2026-12-22",
+  "q": "What reportedly melted in a pocket and inspired the microwave?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/Percy_Spencer",
+    "evidence": "Wikipedia results: legend has it that Spencer noticed a candy bar in his pocket melting near an active radar set; the 1947 Radarange was almost 1.8 metres (5 ft 11 in) tall and weighed 340 kg (750 lb).",
+    "note": "The size and weight check out, though the search summary does not make clear which Wikipedia page gives them. Wikipedia says no credible primary sources verify the candy bar story, so consider 'reportedly melted'. Accounts differ on chocolate versus peanut cluster, but both are candy bars.",
+    "hash": "a523cc6d8edf",
+    "date": "2026-12-22",
+    "q": "What melted in Percy Spencer's pocket and inspired the microwave oven?"
+   },
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/Microwave_oven",
+    "evidence": "Spencer noticed microwaves from an active radar set melting a candy bar in his pocket. The Radarange was almost 1.8 metres (5 ft 11 in) tall and weighed 340 kilograms (750 lb).",
+    "note": "URL changed from the given Percy Spencer page: the size and weight excerpt matches Wikipedia's Microwave oven article. Polish Wikipedia gives a height of about 150 cm, but most sources say about six feet.",
+    "hash": "2f9b842c725b",
+    "date": "2026-12-22",
+    "q": "What reportedly melted in a pocket and inspired the microwave?"
+   }
+  ]
+ },
+ "inventions-08": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Frisbie_Pie_Company",
+  "evidence": "Wikipedia results: the Frisbie Pie Company was founded in Bridgeport, Connecticut in 1871; students at Yale and elsewhere tossed its metal tins, and Wham-O's name 'Frisbee' derived from the company.",
+  "note": "This is the mainstream account, but some sources dispute the name origin, and some mention other lids and discs also being thrown. Neither makes another listed option defensible.",
+  "hash": "a3c578f08b78",
+  "date": "2026-12-22",
+  "q": "What did students toss around before plastic Frisbees existed?"
+ },
+ "inventions-09": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://lemelson.mit.edu/resources/art-fry-spencer-silver",
+  "evidence": "Lemelson-MIT: Silver developed a low-tack adhesive in 1968; Fry sang in his church choir, his paper bookmarks kept slipping out of his hymnal, and he realized the adhesive could hold them.",
+  "note": "The 'accident' framing is supported by Wikipedia's Post-it entry (he sought a super-strong adhesive and made a weak one), not by the Lemelson excerpt.",
+  "hash": "2e8a384e6462",
+  "date": "2026-12-22",
+  "q": "What accident made sticky notes possible?"
+ },
+ "inventions-10": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.levistrauss.com/2021/05/03/the-story-behind-the-official-fifth-pocket/",
+  "evidence": "Levi Strauss & Co.: the tiny front right pocket was part of the original 1873 design and is called a watch pocket because it was intended to store a pocket watch.",
+  "note": "The wristwatch claim is not in this source, but separate search results support it: wristwatches spread among men with World War I and outsold pocket watches around 1930. Do not call it the 'fifth pocket': Levi's says that is the back left pocket added in 1901.",
+  "hash": "509eb1bc7632",
+  "date": "2026-12-22",
+  "q": "What was the tiny extra pocket on jeans made for?"
+ },
+ "inventions-11": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.computerhistory.org/revolution/input-output/14/350",
+  "evidence": "Computer History Museum results: the first mouse was carved from a block of redwood; asked who named it, Engelbart said no one could recall and that it just looked like a mouse with a tail.",
+  "note": "",
+  "hash": "bf9106877e4e",
+  "date": "2026-12-22",
+  "q": "What was the first computer mouse's case made of?"
+ },
+ "inventions-12": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.smithsonianmag.com/innovation/accidental-invention-play-doh-180973527/",
+  "evidence": "Kutol Products' main product was a soft compound for wiping soot off wallpaper; demand fell as households moved from coal heating to cleaner oil, gas and electricity.",
+  "note": "",
+  "hash": "3b906e837bf6",
+  "date": "2026-12-22",
+  "q": "What was Play-Doh's dough first sold to clean?"
+ },
+ "inventions-13": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://about.nike.com/en/stories/bill-bowerman-nike-s-original-innovator",
+  "evidence": "Nike's profile says Bowerman initially forgot to grease the iron with an anti-stick agent and it glued shut, after he poured liquid urethane into his wife's waffle iron.",
+  "note": "Nike's own pages differ on the year (1970 vs 1971), but the question gives no year.",
+  "hash": "eb49753b7aa7",
+  "date": "2026-12-22",
+  "q": "Which kitchen gadget shaped the soles of early Nike running shoes?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://about.nike.com/en/stories/bill-bowerman-nike-s-original-innovator",
+    "evidence": "\"Unfortunately, Bowerman initially forgot to grease the iron with an anti-stick agent and it glued shut\" after he substituted melted urethane for batter in the family waffle iron.",
+    "note": "URL changed from the given source: that Moon Shoe article supports the waffle iron and it being glued shut, but the forgot-to-grease detail was found on this other Nike page.",
+    "hash": "674994e92850",
+    "date": "2026-12-22",
+    "q": "Which kitchen gadget shaped the soles of early Nike running shoes?"
+   }
+  ]
+ },
+ "inventions-14": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Push-bike",
+  "evidence": "Wikipedia results describe Drais's 1817 machine as having no pedals; the rider sat on a frame between two in-line wheels, pushed along with the feet and steered the front wheel.",
+  "note": "The given Karl_Drais page did not appear in the search results; this URL is Wikipedia's Bicycle article. The machine had a seat and steering, which rules out those options. Whether its wheels had spokes was not covered by the excerpts, though surviving examples are known to have wooden spoked wheels. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "7ab4790c3b07",
+  "date": "2026-12-22",
+  "q": "What were the first two-wheeled bikes of 1817 missing?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/Push-bike",
+    "evidence": "Wikipedia results describe Drais's 1817 machine as having no pedals; the rider sat on a frame between two in-line wheels, pushed along with the feet and steered the front wheel.",
+    "note": "The given Karl_Drais page did not appear in the search results; this URL is Wikipedia's Bicycle article. The machine had a seat and steering, which rules out those options. Whether its wheels had spokes was not covered by the excerpts, though surviving examples are known to have wooden spoked wheels.",
+    "hash": "f0fda411aca7",
+    "date": "2026-12-22",
+    "q": "What were the first two-wheeled bikes of 1817 missing?"
+   }
+  ]
+ },
+ "inventions-15": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.smithsonianmag.com/smart-news/why-can-opener-wasnt-invented-until-almost-50-years-after-can-180964590/",
+  "evidence": "Early cans were thick iron, and the manufacturer itself suggested a hammer and chisel; Ezra J. Warner patented his can opener on January 5, 1858.",
+  "note": "Other results date British opener patents to 1855 (Robert Yeates) and possibly 1852 (Frederick Green Yates). Both are still more than 40 years after Durand's 1810 can patent, so the why line holds. Soldiers also used bayonets, but that is not an option.",
+  "hash": "63d49d27002c",
+  "date": "2026-12-22",
+  "q": "How did people open the first tin cans?"
+ },
+ "inventions-16": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.open.edu/openlearn/history-the-arts/history/the-legacy-the-victorian-prison-treadmill",
+  "evidence": "By 1824 treadmills were in at least 54 prisons in Britain; Cubitt suggested the power could grind grain, and where it was used at all it mostly pumped water around the prison.",
+  "note": "The detail of steps set into a large wheel comes from other search results on the penal treadmill, not clearly from this page. Many treadmills did no useful work, but the why line only says they \"could\".",
+  "hash": "e5e6cdc4d7dc",
+  "date": "2026-12-22",
+  "q": "Where did Britain put people on treadmills in the 1800s?"
+ },
+ "inventions-17": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Cotton_candy",
+  "evidence": "Dentist William Morrison and confectioner John C. Wharton co-invented the machine and sold 68,655 boxes of 'fairy floss' at the 1904 St. Louis World's Fair.",
+  "note": "The search summary combined several pages, so the 68,655 figure is not tied to this page alone. One source gives 65,655, which still fits 'more than 65,000'.",
+  "hash": "d9b5ad024b40",
+  "date": "2026-12-22",
+  "q": "What was William Morrison, co-inventor of the cotton candy machine?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/Cotton_candy",
+    "evidence": "Machine invented in 1897 by dentist William Morrison with confectioner John C. Wharton, introduced at the 1904 World's Fair, where it sold 68,655 boxes at 25 cents each.",
+    "note": "URL changed from the given source because the box figure was found in the Cotton candy article. The fairy floss name is supported by other results, including Guinness World Records. Wharton was the confectioner, so \"pastry chef\" does not fit Morrison.",
+    "hash": "78bc9bead13b",
+    "date": "2026-12-22",
+    "q": "What was William Morrison, co-inventor of the cotton candy machine?"
+   }
+  ]
+ },
+ "inventions-18": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/QWERTY",
+  "evidence": "The layout was supposedly changed so salesmen could impress buyers by typing the brand name from one row, but this is not formally substantiated.",
+  "note": "Checked by spelling: every letter of TYPEWRITER is in QWERTYUIOP, while Dictionary (D, C, A, N), Newspaper (N, S, A) and Telephone (L, H, N) all need other rows.",
+  "hash": "8ade1d9ad791",
+  "date": "2026-12-22",
+  "q": "Which word uses only the top letter row of a QWERTY keyboard?"
+ },
+ "inventions-19": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.cl.cam.ac.uk/coffee/qsf/coffee.html",
+  "evidence": "Stafford-Fraser's account says colleagues on other floors had to climb several flights to the pot, often for nothing because it had already been emptied, so a camera was pointed at it.",
+  "note": "The camera ran on a local network from 1991 and went on the web in November 1993. This does not affect the answer.",
+  "hash": "2b7feb96f62e",
+  "date": "2026-12-22",
+  "q": "What was the world's first webcam pointed at?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.cl.cam.ac.uk/coffee/qsf/coffee.html",
+    "evidence": "Cambridge researchers elsewhere in the building climbed several flights of stairs to the Trojan Room pot, a trip often wasted when others had already emptied it, so they pointed a camera at it.",
+    "note": "URL changed from the given timeline page, whose excerpt did not cover the empty-pot motive; this is another page by the same author on the same site. The camera dates from 1991 and went on the web in 1993, when it became the first webcam.",
+    "hash": "470e6fd92948",
+    "date": "2026-12-22",
+    "q": "What was the world's first webcam pointed at?"
+   }
+  ]
+ },
+ "inventions-20": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.npr.org/2017/12/04/568393428/the-first-text-messages-celebrates-25-years",
+  "evidence": "Neil Papworth sent \"Merry Christmas\" from a computer to Richard Jarvis of Vodafone on 3 December 1992. NPR reports that mobile phones couldn't respond to text messages, so Jarvis didn't return the greeting.",
+  "note": "",
+  "hash": "5e507f9a2c29",
+  "date": "2026-12-22",
+  "q": "What did the first text message say in 1992?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.npr.org/2017/12/04/568393428/the-first-text-messages-celebrates-25-years",
+    "evidence": "Neil Papworth sent \"Merry Christmas\" to Richard Jarvis in 1992; NPR notes mobile phones could not respond to text messages, so Jarvis did not return the greeting.",
+    "note": "URL changed from the given source: the Wikipedia results support the message and that it was sent from a computer, but not the no-reply detail.",
+    "hash": "95bc81fb75fd",
+    "date": "2026-12-22",
+    "q": "What did the first text message say in 1992?"
+   }
+  ]
+ },
+ "inventions-21": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Fusajiro_Yamauchi",
+  "evidence": "Fusajiro Yamauchi founded the company on September 23, 1889 in Kyoto, producing and distributing karuta, most notably handmade hanafuda decks.",
+  "note": "Flower suits are supported by https://en.wikipedia.org/wiki/Hanafuda (twelve month suits, each designated by a flower). No result explicitly says the cards carry no numbers; this is true from general knowledge of traditional decks.",
+  "hash": "87eb06112e86",
+  "date": "2026-12-22",
+  "q": "What did Nintendo make when it started in 1889?"
+ },
+ "inventions-22": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.npr.org/2017/07/25/536835744/alabama-woman-stuck-in-nyc-traffic-in-1902-invented-the-windshield-wiper",
+  "evidence": "NPR quotes the letter from the Canadian firm Dinning and Eckenstein turning Anderson down because it did not see enough commercial value to take on a sale. The idea came from watching a New York streetcar driver clear snow from the windshield.",
+  "note": "The 1905 date was not in the NPR excerpt. It comes from PopSci (letter dated June 20, 1905, https://popsci.com/technology/windshield-wiper-history-mary-anderson) and Wikipedia. The patent itself was granted in 1903, and the why line does not say otherwise.",
+  "hash": "4685664c1563",
+  "date": "2026-12-22",
+  "q": "What did Mary Anderson patent after a snowy streetcar ride?",
+  "history": [
+   {
+    "verdict": "disputed",
+    "level": "search_excerpt",
+    "url": "https://www.npr.org/2017/07/25/536835744/alabama-woman-stuck-in-nyc-traffic-in-1902-invented-the-windshield-wiper",
+    "evidence": "NPR quotes the firm's rejection letter: it did not consider the device \"to be of such commercial value as would warrant our undertaking its sale.\"",
+    "note": "The answer is correct; the problem is only in the why line. The 1905 letter cited commercial value, not practical value. History.com does paraphrase it as 'no practical value', but the quoted letter and the given Wikipedia source say commercial value. Suggested fix: 'saying the gadget had too little commercial value to be worth selling.' The 1905 date is supported by Wikipedia and Popular Science. The streetcar story is described as anecdotal. The url is NPR rather than the given source because it quotes the letter.",
+    "hash": "5241112d33be",
+    "date": "2026-12-22",
+    "q": "What did Mary Anderson patent after a snowy streetcar ride?"
+   }
+  ]
+ },
+ "inventions-23": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.smithsonianmag.com/innovation/history-of-bar-code-180956704/",
+  "evidence": "Clyde Dawson bought Wrigley's Juicy Fruit gum at Marsh Supermarket in Troy, Ohio on June 26, 1974; he later said he chose it because nobody had been sure a bar code could be printed on something as small as a pack of chewing gum.",
+  "note": "The shopper was Marsh's own head of research and development, not an ordinary customer. Sources disagree on the pack size, but this does not affect the question.",
+  "hash": "dac4ab8fa4ed",
+  "date": "2026-12-22",
+  "q": "What was the first shop item scanned by bar code in 1974?"
+ },
+ "inventions-24": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.wd40.com/history/",
+  "evidence": "It took them 40 attempts to get the water displacing formula worked out; Convair first used it to protect the outer surface of the Atlas Missile from rust and corrosion.",
+  "note": "All the evidence found comes from the company itself.",
+  "hash": "80d73fe6bf03",
+  "date": "2026-12-22",
+  "q": "What does the WD in WD-40 stand for?"
+ },
+ "inventions-25": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.pbs.org/video/when-men-wore-high-heels-zgvmob",
+  "evidence": "PBS on Persian riders: the heel helped the rider secure his stance in the stirrups so that he could shoot his bow and arrow more effectively.",
+  "note": "The given Google Arts & Culture source came up in search and related Bata Shoe Museum pages support the riding and stirrup link, but the archery detail was found on PBS, so that url is given. The stirrup explanation is mainly curator Elizabeth Semmelhack's interpretation, and a note on 99% Invisible questions the general claim that heels help riders stay in stirrups. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "fcf1e3583191",
+  "date": "2026-12-22",
+  "q": "Why did Persian men wear high heels centuries ago?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.pbs.org/video/when-men-wore-high-heels-zgvmob",
+    "evidence": "PBS on Persian riders: the heel helped the rider secure his stance in the stirrups so that he could shoot his bow and arrow more effectively.",
+    "note": "The given Google Arts & Culture source came up in search and related Bata Shoe Museum pages support the riding and stirrup link, but the archery detail was found on PBS, so that url is given. The stirrup explanation is mainly curator Elizabeth Semmelhack's interpretation, and a note on 99% Invisible questions the general claim that heels help riders stay in stirrups.",
+    "hash": "f9ba206d7912",
+    "date": "2026-12-22",
+    "q": "Why did Persian men wear high heels centuries ago?"
+   }
+  ]
+ },
+ "inventions-26": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/15209147/",
+  "evidence": "The prototype of the chain saw was 'pioneered in the late 18th Century by two Scottish docors, John Aitken and James Jeffray, for symphysiotomy and excision of diseased bone respectively'; the 'chain hand saw' was 'invented around 1783-1785' and 'illustrated in Aitken's Principles of Midwifery or Puerperal Medicine (1785)'.",
+  "note": "No other option is defensible: the only rival early purpose in the source is excision of diseased bone (Jeffray), which is not offered. 'Pictured' matches 'illustrated' in the source. Minor simplifications: symphysiotomy divides the pubic joint of the pelvis, and the abstract says Aitken used the saw in his dissecting room, without confirming use in actual births. The abstract does not state the saw's size beyond 'fine' and 'hand saw', so 'small' is only implied. [source text read through NCBI E-utilities]",
+  "hash": "0e52fbf8ef1d",
+  "date": "2026-12-22",
+  "q": "What was the earliest chainsaw designed to help with?",
+  "history": [
+   {
+    "verdict": "disputed",
+    "level": "search_excerpt",
+    "url": "https://www.altmetric.com/details.php?citation_id=1392133",
+    "evidence": "Scottish Medical Journal abstract: the chain hand saw was invented about 1783-1785 and illustrated by Aitken in 1785; Jeffray claimed to have had the idea independently about that time, but it was 1790 before he was able to have it produced.",
+    "note": "The answer is defensible; the problem is in the why line. It has two doctors using the saw in the 1780s to cut pelvic bone, but Jeffray's saw was not produced until 1790 and was aimed at excising diseased bone. Aitken's 1785 saw is the childbirth one. The given History.com article does credit both doctors in 1785, but the journal abstract contradicts it. Symphysiotomy also mainly divides the cartilage joint of the pelvis rather than bone. Suggested fix: 'In the 1780s, Scottish doctor John Aitken pictured a small hand-worked chain saw for widening the pelvis during difficult births.'",
+    "hash": "bd44602f4966",
+    "date": "2026-12-22",
+    "q": "What was the earliest chainsaw designed to help with?"
+   }
+  ]
+ },
+ "inventions-27": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://content.time.com/time/specials/packages/article/0,28804,2049243_2048654_2049046,00.html",
+  "evidence": "TIME says chemists researching synthetic rubber substitutes in World War II found the material by accident, and NASA took it aboard Apollo 8 to hold down tools.",
+  "note": "The TIME excerpt does not mention the Moon; other search results say the Apollo 8 astronauts took it to lunar orbit.",
+  "hash": "bcb141e77ddb",
+  "date": "2026-12-22",
+  "q": "Silly Putty came from a failed attempt to make what?"
+ },
+ "inventions-28": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://time.com/archive/6904379/the-man-buried-in-a-pringles-can",
+  "evidence": "TIME reports that Larry Baur and his siblings stopped at Walgreens to buy a can of Pringles on the way to the funeral home.",
+  "note": "TIME says 'funeral home' rather than 'funeral', a harmless simplification. The partial burial is supported by the AP report in the Toledo Blade: part of his remains went in the can and the rest in an urn. He died in May 2008.",
+  "hash": "fd0f2f0a1723",
+  "date": "2026-12-22",
+  "q": "Fredric Baur's ashes were partly buried in his invention. What was it?"
+ },
+ "inventions-29": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://lemelson.mit.edu/resources/stephanie-kwolek",
+  "evidence": "Lemelson-MIT says Kwolek was tasked in 1964 with creating a high-performance fiber for car tires; her solution was fluid and cloudy, and spinning it was at first denied for fear of damaging the spinneret.",
+  "note": "The Lemelson excerpt does not name a technician. That detail is supported by https://www.ebsco.com/research-starters/womens-studies-and-feminism/stephanie-kwolek and other results, which say the technician feared particles would clog his equipment.",
+  "hash": "aeded138ea6e",
+  "date": "2026-12-22",
+  "q": "What was Kevlar first developed to strengthen?"
+ },
+ "inventions-30": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/J._P._Knight",
+  "evidence": "The signal was installed on 9 December 1868 near Westminster Bridge and exploded on 2 January 1869 because of a gas leak, injuring the policeman who was operating it.",
+  "note": "The details come from a combined search summary of Wikipedia pages, including History of traffic lights. One Wikipedia article (Lester Wire) says police were killed, but the other accounts describe an injury.",
+  "hash": "077eead292e7",
+  "date": "2026-12-22",
+  "q": "What lit London's first traffic light in 1868?"
+ },
+ "inventions-31": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.jpo.go.jp/e/news/koho/innovation/01_qrcode_e.html",
+  "evidence": "JPO account: QR codes were developed at Denso, a Japanese car parts maker; they hold about 200 times the information of conventional one-dimensional codes, while reading time stays about the same.",
+  "note": "",
+  "hash": "71dd4996a2ac",
+  "date": "2026-12-22",
+  "q": "What were QR codes invented to keep track of?"
+ },
+ "inventions-32": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://lemelson.mit.edu/resources/earle-dickson",
+  "evidence": "Dickson noticed his wife Josephine kept cutting her fingers while cooking, and put gauze on strips of surgical tape so she could unwind and scissor off what she needed.",
+  "note": "The Lemelson excerpt mentions cuts but not burns. Burns and applying the bandage herself are supported by a broader search that returned jnj.com, Smithsonian and Wikipedia pages ('frequently cut and burned herself while cooking'). Smithsonian calls the story the account traditionally given.",
+  "hash": "b4d28cc3d81e",
+  "date": "2026-12-22",
+  "q": "Who was the Band-Aid invented to help?"
+ },
+ "inventions-33": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Ern%C5%91_Rubik",
+  "evidence": "From 1971 to 1979, Rubik was a professor of architecture at the Budapest College of Applied Arts; the cube dates to 1974.",
+  "note": "Sources disagree on his post: professor of architecture (Wikipedia, Guinness) or teacher of interior or 3D design. The answer now covers both. The month-long solve comes from the Smithsonian summary (source2). Pages not opened.",
+  "hash": "c0e87c079cd7",
+  "date": "2026-12-22",
+  "q": "What did Erno Rubik teach when he invented his cube?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/Ern%C5%91_Rubik",
+    "evidence": "From 1971 to 1979, Rubik was a professor of architecture at the Budapest College of Applied Arts; the cube dates to 1974.",
+    "note": "URL changed: the search summary of Smithsonian pages describes him in 1974 as an interior design instructor, and other sources say he taught 3D design or interior design. Architecture is still widely stated and no other option fits. The month-long solve is supported by the Smithsonian results ('it took him an entire month'), not by the Wikipedia excerpt.",
+    "hash": "e7ec2b0ecc13",
+    "date": "2026-12-22",
+    "q": "What did Erno Rubik teach when he invented his cube?"
+   }
+  ]
+ },
+ "inventions-34": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.smithsonianmag.com/smart-news/the-story-of-laszlo-biro-the-man-who-invented-the-ballpoint-pen-30631082/",
+  "evidence": "Biro noticed that the fast-drying ink used in newspaper printing was too thick for a fountain pen, so he put a tiny metal ball in the opening instead of using a nib.",
+  "note": "",
+  "hash": "0393d3b61023",
+  "date": "2026-12-22",
+  "q": "Which fast-drying ink gave Laszlo Biro his ballpoint pen idea?"
+ },
+ "inventions-35": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Vesta_Stoudt",
+  "evidence": "Stoudt is famous for her letter to President Franklin D. Roosevelt suggesting adhesive tape to improve ammunition boxes. As of 1943 she had two sons serving in the Navy, and she worked at an Illinois ordnance plant.",
+  "note": "Non-adhesive cloth 'duck tape' existed earlier (the term dates from 1899), and Stoudt's role as inventor is debated. The question says 'new' and the why line says only that Stoudt 'pitched it', so both hold. The air ducts use came after the war.",
+  "hash": "575cb91cf92c",
+  "date": "2026-12-22",
+  "q": "What was World War Two's new duct tape made to seal?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/Vesta_Stoudt",
+    "evidence": "Stoudt, an ordnance plant worker with two sons in the Navy, wrote to President Roosevelt on February 10, 1943, proposing a waterproof cloth tape to seal ammunition boxes.",
+    "note": "The excerpts say she worried that faulty box seals would cost soldiers precious time in battle, and separately that she had two Navy sons. Worry specifically for her sons is a reasonable reading but is not directly quoted.",
+    "hash": "b6df47ba79e7",
+    "date": "2026-12-22",
+    "q": "What was World War Two's new duct tape made to seal?"
+   }
+  ]
+ },
+ "inventions-36": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Robert_Chesebrough",
+  "evidence": "Oil workers used a residue called rod wax, which had to be periodically removed from oil rig pumps, to heal cuts and burns; Chesebrough refined it into petroleum jelly.",
+  "note": "Daily eating is his own claim, which the why line says. Snopes, as summarized in search results, reports 'more than a teaspoon' daily and that he died in 1933 at 96; the American Oil & Gas Historical Society says a spoonful each day and 96 years.",
+  "hash": "b6ffd9c7cf4b",
+  "date": "2026-12-22",
+  "q": "Where was the goo that became Vaseline first found?"
+ },
+ "inventions-37": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://lemelson.mit.edu/resources/nils-bohlin",
+  "evidence": "Volvo chose to open Bohlin's belt design to all car makers rather than keep it proprietary.",
+  "note": "Bohlin's earlier ejection seat work at Saab is supported by a combined search of Lemelson, Wikipedia and invent.org pages. Sources differ on timing: Lemelson places the opening around 1963, while Volvo says it was immediate. The US patent was filed in 1959 and granted in 1962, so '1959 patent' is a simplification.",
+  "hash": "415a1738fe10",
+  "date": "2026-12-22",
+  "q": "What did Volvo do with its 1959 seat belt patent?"
+ },
+ "inventions-38": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.invent.org/inductees/jesse-wilford-reno",
+  "evidence": "Reno's design was displayed as a ride at Coney Island's Iron Pier in 1896; during the two weeks it was showcased, about seventy-five thousand people are believed to have ridden it.",
+  "note": "The source hedges the 75,000 figure as 'believed'. Guinness dates the installation to September 1895, which is still within the 1890s.",
+  "hash": "76fbc35e426f",
+  "date": "2026-12-22",
+  "q": "Where did the public ride the first working escalator in the 1890s?"
+ },
+ "inventions-39": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://lemelson.mit.edu/resources/harry-coover",
+  "evidence": "Coover's Eastman Kodak team was working on clear plastic gun sights in 1942; the formulation stuck to everything it touched and was rejected, then revisited in 1951.",
+  "note": "",
+  "hash": "d6652451a625",
+  "date": "2026-12-22",
+  "q": "What was Kodak's team making when super glue was discovered in 1942?"
+ },
+ "inventions-40": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://spectrum.ieee.org/how-a-board-game-and-skyscrapers-inspired-the-development-of-the-qr-code",
+  "evidence": "Hara was also inspired by the board game Go: even if the pieces are a little off the intersection, the players still know where the pieces are, and he applied this to the QR code.",
+  "note": "Lunch breaks are not in the IEEE excerpt. They are supported by a separate search that surfaced Hara's quote 'I used to play Go on my lunch break' (results included a PressReader copy of a Guardian interview).",
+  "hash": "a734d2a10ffc",
+  "date": "2026-12-22",
+  "q": "Which game helped inspire the pattern of the QR code?"
+ },
+ "inventions-41": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://lemelson.mit.edu/resources/walter-hunt",
+  "evidence": "Hunt owed a man a $15 debt and worked feverishly to create something to repay it; he patented the pin April 10, 1849, sold the rights for just $400, and others earned substantial fortunes from it.",
+  "note": "",
+  "hash": "a0367b8a3c58",
+  "date": "2026-12-22",
+  "q": "Why did Walter Hunt invent the safety pin in 1849?"
+ },
+ "inventions-42": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5336737/",
+  "evidence": "In 1816 Laennec, a French physician, considered it improper to place his head on a woman's chest and 'rolled up a sheet of paper into a tube'.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "598f20cfb075",
+  "date": "2026-12-22",
+  "q": "What was the first stethoscope made of in 1816?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://lemelson.mit.edu/resources/rene-laennec",
+    "evidence": "In 1816 at the Hôpital Necker, placing his ear on female patients' chests was considered improper; the first version was a cylinder of rolled paper, and the final design was a wooden tube.",
+    "note": "Carved wood was the later, final version, so it is not a second correct answer.",
+    "hash": "71d6dc2db70c",
+    "date": "2026-12-22",
+    "q": "What was the first stethoscope made of in 1816?"
+   }
+  ]
+ },
+ "inventions-43": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://aoghs.org/products/petroleum-product-nylon-fiber/",
+  "evidence": "Search summary (page among the results): on February 24, 1938, the Weco Products Company of Chicago began selling 'Dr. West's Miracle-Tuft', the earliest toothbrush to use synthetic DuPont nylon bristles. The first public sale of nylon stockings came on October 24, 1939, in Wilmington, Delaware.",
+  "note": "URL changed: the search excerpt for the given LOC source supports the why line (DuPont nylon bristles introduced in 1938, replacing boar bristles; early bristles were stiff, coarse hairs from the back of a hog's neck), but it does not say the toothbrush was the first nylon product. The search summary, drawn from several pages, says the first commercial nylon product appears to be toothbrush bristles; it does not tie each statement to one page. No evidence was found of an earlier sale of nylon stockings, parachutes or fishing nets. Fishing line, netting and parachutes are listed only as undated early uses. No unverified claims in the why line. [Fix pass: source backs the bristles line, source2 the first-product claim. Not opened.]",
+  "hash": "87dc6736e9d9",
+  "date": "2026-12-22",
+  "q": "What was the first product sold with nylon in it?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-the-toothbrush-and-when-was-it-invented/",
+    "evidence": "Nylon bristles were introduced by Dupont de Nemours in 1938, replacing boar bristles; earlier brushes used hair from a hog's back and neck. The first nylon brush was Doctor West's Miracle Toothbrush.",
+    "note": "The LOC excerpt does not say the toothbrush was the first nylon product of any kind. A University of Birmingham page (https://birmingham.ac.uk/research/plastics/exhibition/a-history-of-nylon) appears to be the source for nylon first being used commercially in toothbrush bristles. Nylon stockings came later, in 1940. LOC says the hair came from the back and neck, not only the neck, a harmless simplification.",
+    "hash": "d3e385ec9be6",
+    "date": "2026-12-22",
+    "q": "What was the first product sold with nylon in it?"
+   },
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-the-toothbrush-and-when-was-it-invented/",
+    "evidence": "The Library of Congress says early bristles were stiff, coarse hairs taken from the back of a hog's neck, and that boar bristles were used until 1938, when DuPont introduced nylon bristles.",
+    "note": "Unverified claim: that hairs came from the 'backs and necks' of hogs. The source says 'the back of a hog's neck', so matching that wording would be safer. The 'first product' claim is not in the Library of Congress excerpt. Other search results say nylon's first commercial use was toothbrush bristles (Dr. West's Miracle-Tuft, February 24, 1938), with stockings following in 1940.",
+    "hash": "b697ddb57bd4",
+    "date": "2026-12-22",
+    "q": "What was the first product sold with nylon in it?"
+   },
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://aoghs.org/products/petroleum-product-nylon-fiber/",
+    "evidence": "Search summary (page among the results): on February 24, 1938, the Weco Products Company of Chicago began selling 'Dr. West's Miracle-Tuft', the earliest toothbrush to use synthetic DuPont nylon bristles. The first public sale of nylon stockings came on October 24, 1939, in Wilmington, Delaware.",
+    "note": "URL changed: the search excerpt for the given LOC source supports the why line (DuPont nylon bristles introduced in 1938, replacing boar bristles; early bristles were stiff, coarse hairs from the back of a hog's neck), but it does not say the toothbrush was the first nylon product. The search summary, drawn from several pages, says the first commercial nylon product appears to be toothbrush bristles; it does not tie each statement to one page. No evidence was found of an earlier sale of nylon stockings, parachutes or fishing nets. Fishing line, netting and parachutes are listed only as undated early uses. No unverified claims in the why line.",
+    "hash": "7fef96f7677b",
+    "date": "2026-12-22",
+    "q": "What was the first product sold with nylon in it?"
+   }
+  ]
+ },
+ "inventions-44": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Alexander_Bain_(inventor)",
+  "evidence": "Bain's patent is dated 27 May 1843 and covers electric printing and signal telegraphs; Caselli's pantelegraph began operating on a Paris to Lyon line in 1865.",
+  "note": "The Paris-Lyon claim is best supported by https://en.wikipedia.org/wiki/Giovanni_Caselli. Possible challenge: Mahlon Loomis received a US wireless telegraph patent in 1872, before the 1876 telephone patent, but the search summary says nothing in it suggested radio waves, so 'a radio' is not a defensible answer. The 1876 telephone date and the later dates of the record player and television were not covered by the search evidence, but are known to be correct.",
+  "hash": "69cd3c2f0286",
+  "date": "2026-12-22",
+  "q": "Which of these was patented before the telephone?"
+ },
+ "inventions-45": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/D%C3%B6bereiner's_lamp",
+  "evidence": "Döbereiner's lamp is a lighter invented in 1823 by the German chemist Johann Wolfgang Döbereiner; zinc reacts with dilute sulfuric acid to produce hydrogen, and the jet is released onto a platinum sponge, which heats up and ignites the hydrogen.",
+  "note": "Same page as the given source (apostrophe unencoded in the URL). The match is dated 1826 or 1827 depending on the source (first recorded sale 7 April 1827); the lighter predates both. An earlier hydrogen lighter, the Fürstenberger (1780), only strengthens the answer. Not covered by the search results, but known: the postage stamp (1840), telephone (1876) and zipper (1851 patent at the earliest) are all later than 1826.",
+  "hash": "77c980f25be8",
+  "date": "2026-12-22",
+  "q": "Which of these is older than John Walker's 1826 friction match?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://en.wikipedia.org/wiki/D%C3%B6bereiner%27s_lamp",
+    "evidence": "The lighter was invented in 1823 by German chemist Johann Wolfgang Döbereiner; zinc and sulfuric acid produce hydrogen, which is directed onto a platinum sponge that heats and ignites the gas.",
+    "note": "The match date comes from https://en.wikipedia.org/wiki/John_Walker_(inventor), which gives 1826 or 1827. Possible challenge: Wikipedia's match article mentions a crude, unsafe phosphorus match by François Derosne in 1816, before the 1823 lighter. The answer relies on the usual dating to Walker; 'John Walker's friction match' would be safer wording.",
+    "hash": "0eb43d606bc3",
+    "date": "2026-12-22",
+    "q": "Which of these is older than the friction match?"
+   }
+  ]
+ },
+ "inventions-46": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.npr.org/2025/03/29/nx-s1-5340722/the-history-of-the-shopping-cart",
+  "evidence": "Men thought that the carts were effeminate; women said that once the baby was out of the stroller they did not want to push a cart around anymore; so Goldman hired models to walk around his stores with the carts. History.com summary: men found it emasculating, women balked at pushing what they likened to another baby carriage.",
+  "note": "The baby buggies quote was never found, so the line now uses the baby carriage comparison. The hired models come from the NPR summary. Pages not opened.",
+  "hash": "41a827f6b5e7",
+  "date": "2026-12-22",
+  "q": "How did Sylvan Goldman get people to use his new shopping carts?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.npr.org/2025/03/29/nx-s1-5340722/the-history-of-the-shopping-cart",
+    "evidence": "Customers were largely uninterested at first, partly because some men saw the carts as effeminate; Goldman recruited attractive models to push the carts through his stores.",
+    "note": "The women's objection was not in the NPR excerpt. A second search, whose results included history.com and Smithsonian articles, supports it with the oft-cited line 'I've pushed my last baby buggy', which is anecdotal and says buggy rather than stroller.",
+    "hash": "ab1351e3978b",
+    "date": "2026-12-22",
+    "q": "How did Sylvan Goldman get people to use his new shopping carts?"
+   },
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.npr.org/2025/03/29/nx-s1-5340722/the-history-of-the-shopping-cart",
+    "evidence": "Men thought that the carts were effeminate; women said that once the baby was out of the stroller they did not want to push a cart around anymore; so Goldman hired models to walk around his stores with the carts.",
+    "note": "Unverified claim: the specific 'pushed enough baby buggies' wording did not appear in the search excerpts, only the same meaning (women weary of pushing baby strollers). 'Unmanly' is a fair paraphrase of 'effeminate'. No result supported Goldman hiding the hand baskets, giving away free food or naming the carts; other results, including Wikipedia, also say he hired models.",
+    "hash": "f84a21c51e27",
+    "date": "2026-12-22",
+    "q": "How did Sylvan Goldman get people to use his new shopping carts?"
+   }
+  ]
+ },
+ "inventions-47": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.smithsonianmag.com/smart-news/the-ridiculous-reason-why-the-us-enacted-a-wartime-ban-on-sliced-bread-salesand-why-it-didnt-last-long-180985834/",
+  "evidence": "The order took effect January 18, 1943, partly to save wax paper; it was rescinded less than two months later, and sliced bread returned to shelves on March 8, 1943.",
+  "note": "January 18 to March 8 is seven weeks. Causation is slightly simplified: public outcry is generally credited, but Agriculture Secretary Wickard's official reasons were lower savings than expected and sufficient wax paper.",
+  "hash": "03820c08e7c6",
+  "date": "2026-12-22",
+  "q": "Which everyday food did the US ban from sale in early 1943?"
+ },
+ "inventions-48": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.worldwidewords.org/tw-zip1.html",
+  "evidence": "Bertram Work, president of B F Goodrich, reportedly said 'what we need is an action word', so the company called its range of boots fitted with the new fasteners Zippers.",
+  "note": "Who coined the name is contested (Bertram Work, Mr. Goodrich or an employee), so the line now says so. Page not opened.",
+  "hash": "afa0ec834a51",
+  "date": "2026-12-22",
+  "q": "What was sold in 1923 under the brand name \"Zipper\"?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.worldwidewords.org/tw-zip1.html",
+    "evidence": "Bertram Work, president of B F Goodrich, reportedly said 'what we need is an action word', so the company called its range of boots fitted with the new fasteners Zippers.",
+    "note": "The naming story is an anecdote, and other sources credit Mr. Goodrich and the 'z-z-zip' sound; the word 'reportedly' covers this. The source calls them galoshes. The link to closing speed is not in the World Wide Words excerpt, though another search result suggests the name evoked 'zip' as slang for speed.",
+    "hash": "8ca5ed6ac553",
+    "date": "2026-12-22",
+    "q": "What was sold in 1923 under the brand name \"Zipper\"?"
+   }
+  ]
+ },
+ "inventions-49": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.smithsonianmag.com/smart-news/first-passenger-elevator-was-built-four-years-after-first-elevator-shaft-180962598/",
+  "evidence": "The shaft was first installed in 1853, four years before the first passenger elevator was installed elsewhere in New York; Cooper made it circular because he felt it was the most efficient design.",
+  "note": "",
+  "hash": "fa7de718f5a5",
+  "date": "2026-12-22",
+  "q": "What shape was the elevator shaft built into New York's Cooper Union?"
+ },
+ "inventions-50": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://en.wikipedia.org/wiki/Lonnie_Johnson_(inventor)",
+  "evidence": "Johnson first conceived the idea for the Super Soaker while working on a heat pump system during his tenure with the Air Force.",
+  "note": "The nozzle and sink details were not in the Wikipedia excerpt. A broader search, whose results included biography.com and Smithsonian articles, supports them: he machined nozzles, tested them at his bathroom sink, and a jet of water shot across the room into the tub.",
+  "hash": "b67b26bd75ce",
+  "date": "2026-12-22",
+  "q": "What was Lonnie Johnson building when he dreamed up the Super Soaker?"
+ }
+}

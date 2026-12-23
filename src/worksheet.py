@@ -1,12 +1,12 @@
 """Worksheet quiz Short (docs/quiz-design.md section 0): the WHOLE quiz on one paper worksheet, 10 numbered
 questions visible from frame 0, a pen moves to each one, ring timer, the answer is hand-written in, a red tick,
-running score circled at the top. Themed packs (data/worksheet_packs.json) with "Only true X can pass" titles, 60-90 s.
+running score circled at the top. Themed packs (data/worksheet_packs.json) with honest challenge titles, 60-90 s.
 
 Cheap to render: the page (paper, questions, highlight version) is drawn once; the answered rows are baked into
 11 cached base pages; per frame only the current row's highlight, the writing, the ring, the score and the pen are
 pasted. Audio reuses render.master_audio (voice chain, sidechain-ducked bed, 2-pass loudnorm).
 """
-import json, math, random, subprocess, tempfile, time
+import json, math, random, re, subprocess, tempfile, time
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -22,6 +22,8 @@ PAPER = (40, 112, 1040, 1588)  # x0, y0, x1, y1; nothing sharp below y=1600 (pla
 ROW_Y0, ROW_H = 352, 123
 PAPER_COL, INK, BLUE_INK, RED_INK = (253, 251, 245), (22, 27, 52), (28, 70, 190), (214, 36, 36)
 RULE, MARGIN, HILITE = (186, 208, 236), (240, 150, 150), (255, 233, 64)
+TITLE_CX, SCORE_X0 = 458, 725  # title centre; left edge of the printed "SCORE:" (right-aligned at 835)
+TITLE_W = 700  # widest title line: ends left of the red counter circle (x 826, 819 at its pop)
 NUM_X, Q_X, Q_MAXW, ANS_X, TICK_X = 92, 140, 740, 172, 972  # question text ends by x 880 (ring / tick column)
 # v1.1 (fake-viewer panel): think time by difficulty (easy rows go fast, the slow part is where it is hard)
 THINK = {"easy": 3.6, "medium": 4.4, "hard": 5.4}      # minimum think time from the question's first frame
@@ -31,7 +33,7 @@ MOVE = 0.35          # pen glide to the next row
 LOOP_FADE = 0.3
 CLOSING = "How many did you get? Comment your score!"
 CTA_SUB = "Tap our channel name"  # end_cta "on": sticky note sub-line under render.CTA_TEXT
-TIERS = "0-4 Rookie · 5-7 Smart · 8-9 Brainiac · 10 Genius"
+TIERS = "0-4 Rookie · 5-7 Smart · 8-9 Great · 10 Perfect"
 # ws_loop arm (worksheet only): "real_test" = open loop from frame 0. Row 10 (the hardest) carries a red rubber stamp
 # instead of its HARD tag, and the hook slot says REAL_TEST_SAY. Avg view time was 3.4-15.7 s on 30-65 s Shorts.
 WS_LOOPS = ["off", "real_test"]
@@ -178,7 +180,13 @@ def desk():
     return Image.fromarray(arr.clip(0, 255).astype(np.uint8))
 
 
-def page(title, qs, highlight=False, loop="off"):  # sets page.title_bottom (y) for the hook underline
+def underline_box(title_w):
+    """(x, width) of the red title underline: under the title's last line, always ending left of "SCORE:" (it crossed it)."""
+    w = int(min(700, title_w + 40, 2 * (SCORE_X0 - 15 - TITLE_CX)))
+    return TITLE_CX - w // 2, w
+
+
+def page(title, qs, highlight=False, loop="off"):  # sets page.title_bottom (y) + page.title_w for the hook underline
     """The paper worksheet with title and the 10 printed questions. highlight=True draws every row highlighted
     (cropped per row at runtime), the marker under the text like a real highlighter."""
     im = desk()
@@ -197,11 +205,12 @@ def page(title, qs, highlight=False, loop="off"):  # sets page.title_bottom (y) 
         d.line((x0 + 20, row_y(j) - 1, x1 - 20, row_y(j) - 1), fill=RULE, width=3)
     d.line((x0 + 92, y0 + 22, x0 + 92, y1 - 22), fill=MARGIN, width=3)
     # title (2 lines max, left of the score circle)
-    f, lines = R.wrap(d, title.upper(), "Black", 62, 760, 2, min_size=44)
+    f, lines = R.wrap(d, title.upper(), "Black", 62, TITLE_W, 2, min_size=44)
     ty = 232 - (len(lines) - 1) * f.size * 0.58
     for k, ln in enumerate(lines):
-        d.text((458, ty + k * f.size * 1.12), ln, font=f, fill=INK, anchor="mm")
+        d.text((TITLE_CX, ty + k * f.size * 1.12), ln, font=f, fill=INK, anchor="mm")
     page.title_bottom = int(ty + (len(lines) - 1) * f.size * 1.12 + f.size * 0.5)
+    page.title_w = int(d.textlength(lines[-1], font=f))
     if len(lines) == 1:
         d.text((88, 318), "Name:", font=R.font("Bold", 30), fill=(110, 116, 140), anchor="lm")
         d.line((180, 330, 560, 330), fill=(170, 176, 196), width=3)
@@ -257,9 +266,13 @@ def fit_pair(wrong, right, max_w=720, gap=40):
 
 def fake_row(qs):
     """The one row (around Q5-6) where the pen first writes the common wrong answer, crosses it out and corrects it
-    (fake-viewer panel: mid-video pattern break). None if no question there has a "wrong" field."""
+    (fake-viewer panel: mid-video pattern break). None if no question there has a "wrong" field. Never a wrong answer that is
+    another row's right answer: writing "Nathan" on row 5 gave away "Prophet who confronted David?" on row 10."""
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", str(s).lower())
     for j in (4, 5, 3, 6):
-        if j < len(qs) and str(qs[j].get("wrong") or "").strip() and qs[j]["wrong"].strip().lower() != qs[j]["a"].lower():
+        wrong = norm(qs[j].get("wrong") or "") if j < len(qs) else ""
+        others = set() if j < len(qs) and str(qs[j]["a"]).upper().startswith(("REAL", "FAKE")) else {norm(q["a"]) for q in qs}
+        if wrong and wrong != norm(qs[j]["a"]) and wrong not in others:
             return j
     return None
 
@@ -542,8 +555,9 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
         b.paste(tick, (TICK_X - tick.width // 2, row_y(j) + 62 - tick.height // 2), tick)
         bases.append(b)
     pen_im, pen_sh, ptx, pty = pen()
-    ul = Image.new("RGBA", (700, 30), (0, 0, 0, 0))  # title underline, draws itself in the first 0.6 s
-    ImageDraw.Draw(ul).line([(6, 18), (250, 12), (500, 16), (694, 10)], fill=RED_INK + (255,), width=8, joint="curve")
+    ux, uw = underline_box(page.title_w)
+    ul = Image.new("RGBA", (uw, 30), (0, 0, 0, 0))  # title underline, draws itself in the first 0.6 s
+    ImageDraw.Draw(ul).line([(6, 18), (uw * 0.36, 12), (uw * 0.71, 16), (uw - 6, 10)], fill=RED_INK + (255,), width=8, joint="curve")
     q_seg = {sg["i"]: sg for sg in segs if sg["kind"] == "q"}
     if srow is not None:
         st_im, st_x, st_y = stamp_place(qs[srow], srow); st_lifts = row_img(qs[srow]) is not None
@@ -595,9 +609,9 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
             img = bases[n].copy()
         if T < 0.9:  # title underline draws itself on the first question
             cw = int(ul.width * A.ease_out_cubic(A.prog(T, 0.15, 0.6)))
-            if cw > 2: c = ul.crop((0, 0, cw, ul.height)); img.paste(c, (108, uy), c)
+            if cw > 2: c = ul.crop((0, 0, cw, ul.height)); img.paste(c, (ux, uy), c)
         else:
-            img.paste(ul, (108, uy), ul)
+            img.paste(ul, (ux, uy), ul)
         top = []
         if kind == "reveal":
             j = sg["i"]
@@ -620,7 +634,7 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
         # red circle: question counter, "?/10" at the end (the viewer's own score)
         cur = f"Q{sg['i'] + 1}" if kind in ("q", "reveal") else "?"
         sc_pop = 1.0
-        if kind == "q": sc_pop = 1 + 0.2 * (1 - A.ease_out_cubic(A.prog(lt, 0, 0.3)))
+        if kind == "q": sc_pop = 1 + 0.06 * (1 - A.ease_out_cubic(A.prog(lt, 0, 0.3)))
         if kind == "end": sc_pop = 1 + 0.25 * math.sin(math.pi * A.prog(lt, 0.0, 0.5))
         sprites = [A.Sprite(score_img(cur, n), 930, 212, scale=sc_pop)]
         if srow is not None:  # real_test stamp, pulses as the pen arrives on row 10
@@ -674,6 +688,12 @@ def load_packs():
     return json.loads(PACKS.read_text())["packs"]
 
 
+def gives_away(a, b):
+    """True when one question prints the other's answer (all 10 are on screen at once): "Vitamin skin makes?" / "Skin"."""
+    norm = lambda s: re.sub(r"[^a-z0-9 ]", "", str(s).lower())
+    return any(len(norm(x["a"])) > 2 and re.search(rf"\b{re.escape(norm(x['a']))}s?\b", norm(y["q"])) for x, y in ((a, b), (b, a)))
+
+
 def pick_questions(pack, rng, n=N_Q):
     """10 questions easy -> hard: 3 easy, 4 medium, 3 hard (fewer of a level = filled from the neighbours)."""
     by = {d: [q for q in pack["questions"] if q.get("difficulty") == d] for d in ("easy", "medium", "hard")}
@@ -681,9 +701,11 @@ def pick_questions(pack, rng, n=N_Q):
     want = {"easy": 3, "medium": 4, "hard": 3}
     out = []
     for d in ("easy", "medium", "hard"):
-        out += by[d][: want[d]]
+        for q in by[d]:
+            if sum(x.get("difficulty") == d for x in out) < want[d] and not any(gives_away(q, x) for x in out): out.append(q)
     rest = [q for d in ("easy", "medium", "hard") for q in by[d] if q not in out]
-    out += rest[: n - len(out)]
+    rest.sort(key=lambda q: any(gives_away(q, x) for x in out))  # stable: leaking ones only when nothing else is left
+    out += rest[: max(0, n - len(out))]
     out = out[:n]
     if pack.get("balance"): out = _balance(pack, out, rng)
     order = {"easy": 0, "medium": 1, "hard": 2}
@@ -755,13 +777,17 @@ def find_pack(pid):
     raise KeyError(f"no worksheet pack {pid!r}; have {[p['id'] for p in load_packs()]}")
 
 
-def choose_pack(rng, recent=(), today=None):
+def choose_pack(rng, recent=(), today=None, prefix=None):
     """Weighted pick over packs not used in the recent uploads (category = pack name).
     75% by PACK_PRIOR, 25% uniform; christmas only Dec 1-26, new_year only Dec 26-Jan 2. Falls back to any pack."""
     import datetime as _dt
     today = today or _dt.date.today()
     packs = [p for p in load_packs() if len(p["questions"]) >= N_Q and _renderable(p)]
     used = {r.get("category") for r in recent}
+    if prefix:  # content test (learn.TESTS): one of the packs whose id starts with prefix, the one unused for longest
+        last = {r.get("category"): k for k, r in enumerate(recent)}
+        test = [p for p in packs if p["id"].startswith(prefix)]; rng.shuffle(test)
+        if test: return min(test, key=lambda p: last.get(p["name"], -1))
     seasonal = [p for p in packs if _in_season(p, today)] or packs
     pool = [p for p in seasonal if p["name"] not in used] or seasonal
     if rng.random() < UNIFORM_P:
@@ -777,8 +803,8 @@ def meta(pack, title, qs):
     desc = (f"{title}: 10 {pack['name']} questions, easy to hard, the whole worksheet on one screen. "
             "Pause, write your answers, then check them. Comment your score!\n\n"
             f"#quiz #{tag} #trivia #shorts")
-    cap = f"{title} Comment your score 👇 #quiz #{tag} #fyp"
-    tags = ["quiz", f"{pack['name'].lower()} quiz", "trivia", "only 1% can pass", "general knowledge", "test yourself", "shorts"]
+    cap = f"{title if title[-1] in '.!?' else title + '.'} Comment your score 👇 #quiz #{tag} #fyp"
+    tags = ["quiz", f"{pack['name'].lower()} quiz", "trivia", "general knowledge", "test yourself", "shorts"]
     return f"{title} 📝"[:100], desc, cap, tags
 
 

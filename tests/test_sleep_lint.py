@@ -136,10 +136,23 @@ def test_unpinned_script_fails_outside_held(tmp_path, capsys):
     assert run(tmp_path, capsys, "010")[0] == 0
 
 
-def test_real_queue_has_no_unpinned_space_episode():
+def test_excerpt_script_fails_outside_held(tmp_path, capsys):
+    row = ["010-c01-90", "1", "found in sixteen ten", "date", "NASA", URL % 1, "found in 1610", "excerpt"]
+    d = make(tmp_path, rows=[row]); (d / "clips").mkdir()
+    (d / "clips/010-x.json").write_text(json.dumps({"pins": {f"Io view {chr(97 + i)}": ["nasa:x"] for i in range(6)}}))
+    assert run(tmp_path, capsys, "--final", "--allow-excerpts")[0] == 0
+    (d / "held/010-x.md").rename(d / "010-x.md")
+    for args in (["010"], ["--final", "--allow-excerpts"], ["--draft", "010"]):
+        code, out = run(tmp_path, capsys, *args)
+        assert code == 1 and "1 of 82 sourced claims rest on pages nobody opened" in out, out
+
+
+def test_real_queue_has_only_pinned_and_opened_space_episodes():
     """The gate for the live upload queue: longform_sleep.py uploads whatever 010+ script lies directly in scripts/sleep."""
     home = S.ROOT / "scripts/sleep"; errs = []
-    for p in home.glob("0[1-9][0-9]-*.md"): S.lint_pins(S.parse(p), home, lambda m, p=p: errs.append(f"{p.name}: {m}"))
+    for p in home.glob("0[1-9][0-9]-*.md"):
+        err = lambda m, p=p: errs.append(f"{p.name}: {m}")
+        S.lint_pins(S.parse(p), home, err); S.lint_opened(S.parse(p), S.read_tsv(home / "sources" / f"{p.stem}.tsv", S.COLS, err), err)
     assert not errs
 
 
