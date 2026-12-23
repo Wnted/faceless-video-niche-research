@@ -15,7 +15,7 @@
      "visual2": "package box"
     },
     {
-     "text": "But the story starts in a living room, not a warehouse. The year was 1957, and the idea was wallpaper.",
+     "text": "But the story starts with a living room wall, not a warehouse. The year was 1957, and the idea was wallpaper.",
      "visual": "old living room",
      "visual2": "retro wallpaper"
     },
@@ -265,12 +265,12 @@
      "visual2": "brain"
     },
     {
-     "text": "Thirty undergraduate students took part. Some got to pop sealed plastic air capsules, and others did not.",
+     "text": "Thirty undergraduate students took part. They popped sealed plastic air capsules, and reported how they felt.",
      "visual": "students",
      "visual2": "university"
     },
     {
-     "text": "Those who popped felt significantly more energized, less tired, and calmer afterward than before.",
+     "text": "Afterward, they reported feeling significantly more energized, less tired, and calmer.",
      "visual": "relaxed person",
      "visual2": "calm person"
     },
@@ -330,22 +330,22 @@
      "visual2": "product design"
     },
     {
-     "text": "The new bubbles transfer air between one another, so they never deflate. The sound people loved was gone on purpose.",
+     "text": "The new bubbles are linked in columns, so when you press one, the air slides into its neighbors. The sound people loved was gone.",
      "visual": "air transfer",
      "visual2": "tubes air"
     },
     {
-     "text": "The reason was practical. A bubble that pops has failed at its job. A bubble that stays inflated cushions better.",
+     "text": "The reason was space. The new sheets ship flat, and the packer pumps them up on site. By one report, a single truck could carry as much as forty seven trucks of the old kind.",
      "visual": "shipping package",
      "visual2": "warehouse"
     },
     {
-     "text": "The fans of the pop were not thrilled. The product that people loved to destroy had been redesigned so it could not be destroyed.",
+     "text": "The fans of the pop were not thrilled. But they had not lost it. The kind that pops is still on sale.",
      "visual": "disappointed people",
      "visual2": "sad face"
     },
     {
-     "text": "Today, most of the Bubble Wrap business is in food packaging, and the brand is run by Sealed Air's product care division.",
+     "text": "Sealed Air itself has moved on too. In 2024 it made about two thirds of its sales from food packaging. Bubble Wrap belongs to the smaller, protective side of the company.",
      "visual": "packaging today",
      "visual2": "food packaging"
     }
@@ -409,6 +409,6 @@
  "hook_text": "BUBBLE WRAP WAS A FLOP",
  "thumb_text": "Bubble Wrap, Explained",
  "hook": "Bubble Wrap was never meant to protect anything. It was invented as wallpaper, and the wallpaper failed. The second plan, greenhouse insulation, did not take off either. It was saved by a computer company that needed to ship a very delicate machine.",
- "description": "Bubble Wrap began as a failed textured wallpaper. This video explains the two flops before the packaging breakthrough, the IBM computer that saved it, why it protects so well, why popping feels good, and the redesign that tried to end the popping.",
+ "description": "Bubble Wrap began as a failed textured wallpaper. This video explains the two flops before the packaging breakthrough, the IBM computer that saved it, why it protects so well, why popping feels good, and the redesign that does not pop.",
  "alt_title": "Bubble Wrap Was Supposed to Be Wallpaper"
 }
