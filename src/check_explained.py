@@ -17,6 +17,8 @@ calculation or conclusion that is not in the sources, as {"chapter": 5, "line": 
 "order" (number, optional): lower is made first (default 1000). "post_from" / "post_until" (UTC date or time, optional): the video is
 only made inside that window. "length_test": true (only for a planned length test): 3,000-4,300 words, about 18-25 min.
 A chapter has at most 310 words, the hook counted in the first one: the renderer holds one chapter in memory (about 15 GB for 270 words on a 16 GB runner).
+"fact_check": {"date": "2026-12-23", "pass": 1, "note": ...}: written, but not checked by a second session. The picker never makes it.
+A second session opens every page in "evidence", corrects the lines and sets {"pass": 2, "by": "who checked it", "changed": [...]}.
 "evidence" (optional, for the fact checker; never spoken): [{"at": "2/3", "url": ..., "access": "opened" | "search excerpt"} or {"at": ..., "calc": ...}].
 """
 import datetime as dt, json, re, sys
@@ -71,6 +73,13 @@ def check_insight(s):
     return errs
 
 
+def check_fact_check(s):
+    if "fact_check" not in s: return []
+    fc = s["fact_check"]; p = fc.get("pass") if isinstance(fc, dict) else None
+    if isinstance(p, bool) or not isinstance(p, int) or p < 1: return ["fact_check needs pass: 1 (first session) or 2 (checked by a second session)"]
+    return ['fact_check pass 2 needs "by": who opened the sources'] if p >= 2 and not str(fc.get("by") or "").strip() else []
+
+
 def check(path):
     try:
         s = json.loads(path.read_text(encoding="utf-8"))
@@ -93,7 +102,7 @@ def check(path):
         errs += [f"{k} may not contain Explained, Compilation or #" for k in ("title", "alt_title") if BANNED.search(str(s.get(k, "")))]
         errs += check_insight(s)
     if "order" in s and (isinstance(s["order"], bool) or not isinstance(s["order"], (int, float))): errs.append("order must be a number")
-    errs += check_dates(s)
+    errs += check_dates(s) + check_fact_check(s)
     for i, c in enumerate(chs, 1):
         if not c.get("heading"): errs.append(f"chapter {i} needs heading")
         if not c.get("lines"): errs.append(f"chapter {i} has no lines")
@@ -108,16 +117,19 @@ def check(path):
 
 
 def main():
-    files = sorted(QUEUE.glob("*.json")); bad, titles = 0, {}
+    files = sorted(QUEUE.glob("*.json")); bad, titles, wait = 0, {}, []
     for f in files:
         e = check(f)
         try:
             t = json.loads(f.read_text(encoding="utf-8")).get("title", "").lower()
             if t in titles: e.append(f"duplicate title of {titles[t]}")
             titles[t] = f.name
+            fc = json.loads(f.read_text(encoding="utf-8")).get("fact_check")
+            if isinstance(fc, dict) and fc.get("pass") == 1: wait.append(f.stem)
         except Exception: pass
         if e: bad += 1
         print(f"{f.name}: " + ("; ".join(e) if e else f"ok, {words(json.loads(f.read_text(encoding='utf-8')))} words"))
+    if wait: print("waiting for the second fact check (never made before it): " + ", ".join(wait))
     print(f"explained queue: {len(files)} scripts, errors: {bad}")
     sys.exit(1 if bad else 0)
 

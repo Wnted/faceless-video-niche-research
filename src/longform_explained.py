@@ -9,6 +9,8 @@ still per ~30 s, sentence box with a yellow karaoke word, voice speed 0.8; a cha
 The picker (pick) skips used ids, takes the lowest "order" first (no order = 1000, then id) and alternates styles: the next
 script of the other style than the last upload, else the first one left. Optional "post_from" / "post_until" (UTC, same rule as
 the facts Shorts): never made outside that window, and inside it a dated script goes first, whatever its order or style.
+Second fact check: a script whose "fact_check" says pass 1 waits (needs_check) until another session has opened the sources and
+set pass 2 and "by". A script without a "fact_check" field is not held back.
 Thumbnail: thumbs.py style picked by the "thumb_style" arm (words_portrait uses the script's thumb_text); the title card below is the fallback.
 """
 import argparse, datetime as dt, json, random, subprocess, sys, tempfile
@@ -50,9 +52,14 @@ def chapter_script(sc, i, ch):
     return {"topic": sc.get("topic"), "hook": ch["heading"] + ".", "hook_text": ch["heading"].upper(), "lines": lines}
 
 
+def needs_check(sc):
+    """True when the script itself says that its second fact check is still open."""
+    return "fact_check" in sc and not facts.second_checked(sc)
+
+
 def pick(scripts, used, made, now):
     """The script to make now, or None. used = ids already uploaded, made = state records (the last one gives the style to alternate from)."""
-    left = [(facts.date_gate(s, now), s) for s in scripts if s["id"] not in used]
+    left = [(facts.date_gate(s, now), s) for s in scripts if s["id"] not in used and not needs_check(s)]
     left = sorted((x for x in left if x[0] in ("open", "due")), key=lambda x: (x[1].get("order", 1000), x[1]["id"]))
     due = [s for g, s in left if g == "due"]
     if due: return min(due, key=lambda s: str(s.get("post_until") or "9999"))  # the window that closes first
@@ -70,6 +77,10 @@ def main():
     if a.id: sc = next((s for s in scripts if s["id"] == a.id), None)  # one named script, used or dated or not
     elif a.test: sc = next((s for s in scripts if s.get("style") == "scene"), scripts[0] if scripts else None)  # smoke the new renderer
     else: sc = pick(scripts, [] if a.dry else used["used"], used.get("made", []), dt.datetime.now(dt.timezone.utc))
+    if not (a.test or a.dry):
+        wait = [s["id"] for s in scripts if s["id"] not in used["used"] and needs_check(s)]
+        if wait: print("waiting for the second fact check, not made:", ", ".join(wait))
+        if sc and needs_check(sc): sc = None  # also when it was named with --id
     if not sc:
         print("no unused explained scripts - skipping this run"); return
     is_scene = sc.get("style") == "scene"

@@ -59,9 +59,32 @@ def test_window_that_closes_first_wins():
     assert L.pick(q, [], S, NOW)["id"] == "031"
 
 
+@pytest.mark.parametrize("fc,made", [({"pass": 1}, False), ({}, False), (None, False), ({"pass": "2"}, False), ({"pass": 2, "by": "x"}, True)])
+def test_script_waits_for_its_second_fact_check(fc, made):
+    for dates in ({}, {"post_from": "2027-03-14", "post_until": "2027-08-02"}):  # a dated script inside its window waits as well
+        got = L.pick([sc("019", 1, fact_check=fc, **dates), sc("009", 90)], [], S, NOW)["id"]
+        assert got == ("019" if made else "009")
+    assert (L.pick([sc("019", 1, fact_check=fc)], [], S, NOW) is not None) is made
+
+
+def test_named_unchecked_script_is_not_made_for_upload(tmp_path, monkeypatch, capsys):
+    (tmp_path / "019.json").write_text(json.dumps(sc("019", fact_check={"pass": 1}, chapters=[])))
+    monkeypatch.setattr(L, "QUEUE", tmp_path); monkeypatch.setattr(L, "STATE", tmp_path / "none.json")
+    monkeypatch.setattr(sys, "argv", ["x", "--id", "019"])
+    L.main()
+    assert "waiting for the second fact check, not made: 019" in capsys.readouterr().out
+
+
+def test_new_space_scripts_wait_until_checked():
+    for i in ("019", "020", "021"):
+        p = L.QUEUE / f"{i}.json"
+        if p.exists():
+            s = json.loads(p.read_text(encoding="utf-8")); assert "fact_check" in s and L.needs_check(s) == (s["fact_check"]["pass"] < 2)
+
+
 def test_real_queue_runs_in_the_planned_order():
     q = [json.loads(p.read_text(encoding="utf-8")) for p in L.QUEUE.glob("*.json")]
-    q = [s for s in q if s["id"] in {"012", "005", "011", "019", "020", "021", "009"}]
+    q = [{k: v for k, v in s.items() if k != "fact_check"} for s in q if s["id"] in {"012", "005", "011", "019", "020", "021", "009"}]  # order once all are checked
     t0, used, got = dt.datetime(2026, 12, 24, 14, 17, tzinfo=dt.timezone.utc), [], []
     while (s := L.pick(q, used, S, t0)): used.append(s["id"]); got.append(s["id"])
     assert got == [i for i in ("012", "005", "011", "019", "020", "009") if i in {s["id"] for s in q}]  # 021 waits for its date
@@ -85,6 +108,7 @@ def script(**kw):
     ({"insight": {"chapter": 0, "line": 1, "math": "1 = 1"}}, "does not exist"), ({"insight": {"chapter": 1, "line": 1, "math": "because"}}, "math"),
     ({"order": "10"}, "order must be"), ({"post_from": "soon"}, "post_from / post_until"), ({"post_from": "2027-03-02", "post_until": "2027-03-01"}, "after post_until"),
     ({"chapters": [{"heading": "h", "lines": [{"text": "word " * 32, "visual": "sky"}] * 11}] + [{"heading": "h", "lines": [{"text": "word " * 32, "visual": "sky"}] * 10}] * 4}, "chapter 1 has 382 words"),
+    ({"fact_check": {"pass": 1}}, None), ({"fact_check": {"pass": 2}}, 'needs "by"'), ({"fact_check": {}}, "fact_check needs pass"),
     ({"length_test": True}, "words (want 3000-4300)")])
 def test_checker_rules(tmp_path, change, err):
     f = tmp_path / "019.json"; f.write_text(json.dumps(script(**change)))
@@ -101,7 +125,7 @@ def test_sky_events_have_two_sources_and_match_their_shorts():
     ev = json.loads((ROOT / "data" / "sky_events_2027.json").read_text(encoding="utf-8"))["events"]
     assert len([e for e in ev if not e.get("extra")]) == 6
     for e in ev:
-        assert len({s["url"] for s in e["sources"]}) >= 2 and any(s["authority"] for s in e["sources"]), e["id"]
+        assert len({s["url"] for s in e["sources"]}) >= 2 and (any(s["authority"] for s in e["sources"]) or (e.get("extra") and e.get("authority_open"))), e["id"]
         if "eclipse" in e["id"]: assert "ISO 12312-2" in e["eye_safety"]
         day = dt.date.fromisoformat(e["time_utc"][:10]); a, b = dt.date.fromisoformat(e["post_from"]), dt.date.fromisoformat(e["post_until"])
         assert a <= b < day
