@@ -82,14 +82,14 @@ def facts_description(sc, tag, credit=""):
 
 def tts_factory(speed=1.15):  # v2.1: ~172 wpm (1.08 measured 162 wpm); spec range 150-180
     from kokoro_onnx import Kokoro
-    import say_map
+    import say_map, voice_check
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
     def tts(text, voice, speed=speed):  # speed: per-call override (worksheet real_test hook must fit 1.2 s)
         if voice[0] == "j":  # espeak can't read kanji: misaki G2P -> phonemes
             import ja_g2p
             s, sr = k.create(ja_g2p.phonemes(text), voice=voice, speed=speed, is_phonemes=True)
         else:
-            if voice[0] in "ab": text = say_map.say(text)  # words espeak reads wrong; sound only, captions keep the real spelling
+            if voice[0] in "ab": voice_check.hear(text); text = say_map.say(text)  # hear: log words nobody checked; say: words espeak reads wrong; sound only, captions keep the real spelling
             s, sr = k.create(text, voice=voice, speed=speed, lang={"b": "en-gb", "e": "es", "p": "pt-br", "f": "fr-fr", "h": "hi"}.get(voice[0], "en-us"))
         s = np.asarray(s, np.float32)
         loud = np.flatnonzero(np.abs(s) > 0.01)  # -40 dBFS: Kokoro adds ~0.4 s of leading silence; trim to 30 ms
@@ -413,22 +413,24 @@ class TooLong(BaseException):
     """A render hit its time limit. Not an Exception: the fail-soft code inside a render must not swallow it."""
 
 
-RENDER_LIMIT_S = 11 * 60  # normal: 1 to 3 minutes. Three tries fit in the 45 minutes of the job
+RENDER_LIMIT_S = 11 * 60  # per try, normal: 1 to 3 minutes
+RENDER_TOTAL_S = 27 * 60  # all tries of a run: with the 11 minutes apt may take, the upload and Save state still fit in the 45 of the job
 
 
 def make_facts(a, seed, rng, limit=RENDER_LIMIT_S):
     """One Short from the queue. A script whose render fails or hangs is skipped for the next one (up to a.tries scripts) and
     remembered in state/render_failed_<channel>.json. When every try fails, the fault is not in the scripts: the run fails, nothing is noted."""
-    import signal
+    import signal, time
     import facts
-    out, failed, tries = ROOT / a.out, {}, getattr(a, "tries", 3)
-    def stop(*_): raise TooLong(f"render took longer than {limit} s")
+    begin = time.monotonic(); out, failed, tries = ROOT / a.out, {}, getattr(a, "tries", 3)
+    def stop(*_): raise TooLong(f"render took longer than {secs} s")
     while True:
+        secs = min(limit, max(60, round(RENDER_TOTAL_S - (time.monotonic() - begin))))
         try: path, sc = facts.next_script(a.channel, skip=tuple(failed))
         except SystemExit:
             if failed: raise err
             raise
-        had = set(out.glob("*")); old = signal.signal(signal.SIGALRM, stop); signal.alarm(limit)
+        had = set(out.glob("*")); old = signal.signal(signal.SIGALRM, stop); signal.alarm(secs)
         try: make_fact(a, seed, rng, path, sc); break
         except (Exception, TooLong) as e:
             signal.alarm(0); err = e if isinstance(e, Exception) else RuntimeError(str(e))

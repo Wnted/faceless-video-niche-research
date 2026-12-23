@@ -145,7 +145,7 @@ def adopt_lost_quiz(meta, sn):
             m[-1].update(title=sn["title"], arms={"format": "longform_native"}); made.write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding="utf-8")
     except Exception as e: print("episode list not corrected:", str(e)[:200])
     return {**{k: v for k, v in meta.items() if k not in ("thumbnail", "alt_title", "fp", "script")},
-            "title": sn["title"], "description": sn.get("description", ""), "arms": {"format": "longform_native"}}
+            "title": sn["title"], "description": sn.get("description", ""), "arms": {"format": "longform_native"}, "thumb_check": True}
 
 
 def recent_upload(yt, title, minutes=30):
@@ -245,7 +245,7 @@ def main(meta_path):
     except Exception as e: print("slot arm skipped:", str(e)[:100])
     if thumb_err:
         arms.pop("thumb_style", None)  # the style never showed: the bandit must not learn from it
-    vids.append({"id": resp["id"], "published": now.isoformat(), "arms": arms, "fp": meta.get("fp"), **({"thumb_error": thumb_err} if thumb_err else {}),
+    vids.append({"id": resp["id"], "published": now.isoformat(), "arms": arms, "fp": meta.get("fp"), **({"thumb_error": thumb_err} if thumb_err else {}), **({"thumb_check": True} if meta.get("thumb_check") else {}),
                  **({"script": meta["script"]} if meta.get("script") else {}), "title": meta["title"],
                  **({"alt_title": meta["alt_title"][:100]} if meta.get("alt_title") else {})})  # funnel.retitle swaps to it if the video flops
     VIDS.write_text(json.dumps(vids, indent=1))

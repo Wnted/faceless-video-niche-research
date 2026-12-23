@@ -152,6 +152,7 @@ def main():
         except Exception: pass
         if e: bad += 1
         print(f"{f.name}: " + ("; ".join(e) if e else f"ok, {words(json.loads(f.read_text(encoding='utf-8')))} words"))
+    import voice_check; voice_check.warn("explained")  # words the voice may read wrong: warnings only
     if wait: print("waiting for the second fact check (never made before it): " + ", ".join(wait))
     print(f"explained queue: {len(files)} scripts, errors: {bad}")
     sys.exit(1 if bad else 0)
