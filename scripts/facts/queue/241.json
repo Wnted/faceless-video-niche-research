@@ -58,8 +58,8 @@
    "visual": "slow cooker",
    "clips": [
     "pb:267",
-    "pb:1036",
-    "pb:62150"
+    "pb:199838",
+    "pb:105688"
    ],
    "label": "SLOW COOKER",
    "needs_visual": "No slow cooker or pot of beans in three searches; meat or vegetable stews would show the wrong food; neutral pots pinned instead"
@@ -68,9 +68,9 @@
    "text": "So soak them for at least five hours, pour that water out, and boil them for at least 30 minutes.",
    "visual": "boiling pot kidney beans",
    "clips": [
-    "pb:199838",
     "pb:109879",
-    "pb:62150"
+    "pb:62150",
+    "pb:199840"
    ],
    "label": "BOIL 30 MIN"
   }
