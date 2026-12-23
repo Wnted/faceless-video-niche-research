@@ -1,0 +1,860 @@
+[
+ {
+  "id": "food-01",
+  "theme": "Food and Drink",
+  "q": "Which sea creature is calamari made from?",
+  "options": [
+   "Clam",
+   "Crab",
+   "Eel",
+   "Squid"
+  ],
+  "answer": "Squid",
+  "difficulty": 1,
+  "why": "Almost every part can be eaten, even the ink, but not the beak.",
+  "source": "https://en.wikipedia.org/wiki/Squid_as_food",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-02",
+  "theme": "Food and Drink",
+  "q": "What fruit does a prune start out as?",
+  "options": [
+   "Apricot",
+   "Date",
+   "Fig",
+   "Plum"
+  ],
+  "answer": "Plum",
+  "difficulty": 1,
+  "why": "In 2001, American growers got permission to sell prunes under the name \"dried plums\" instead.",
+  "source": "https://en.wikipedia.org/wiki/Prune",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-03",
+  "theme": "Food and Drink",
+  "q": "What makes popcorn kernels pop?",
+  "options": [
+   "Burning sugar",
+   "Melting butter",
+   "Static electricity",
+   "Trapped steam"
+  ],
+  "answer": "Trapped steam",
+  "difficulty": 1,
+  "why": "A kernel can swell to at least twenty times its old size when its hull bursts.",
+  "source": "https://en.wikipedia.org/wiki/Popcorn",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-04",
+  "theme": "Food and Drink",
+  "q": "Where do peanuts grow?",
+  "options": [
+   "Inside large pine cones",
+   "On the branches of trees",
+   "On the floor of lakes",
+   "Under the ground"
+  ],
+  "answer": "Under the ground",
+  "difficulty": 1,
+  "why": "After a flower is fertilized, a thin stalk called a peg pushes down into the soil.",
+  "source": "https://en.wikipedia.org/wiki/Peanut",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-05",
+  "theme": "Food and Drink",
+  "q": "Which part of a tree does cinnamon come from?",
+  "options": [
+   "The bark",
+   "The flowers",
+   "The leaves",
+   "The roots"
+  ],
+  "answer": "The bark",
+  "difficulty": 1,
+  "why": "The thin strips curl into rolls all by themselves as they dry.",
+  "source": "https://en.wikipedia.org/wiki/Cinnamon",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-06",
+  "theme": "Food and Drink",
+  "q": "What does the Scoville scale measure?",
+  "options": [
+   "How hot a chili is",
+   "How old a cheese is",
+   "How sour a lemon is",
+   "How strong a coffee is"
+  ],
+  "answer": "How hot a chili is",
+  "difficulty": 1,
+  "why": "In the original test, five trained tasters tried pepper extract in weaker and weaker sugar water.",
+  "source": "https://en.wikipedia.org/wiki/Scoville_scale",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-07",
+  "theme": "Food and Drink",
+  "q": "What are Buffalo wings named after?",
+  "options": [
+   "A Texas cattle ranch",
+   "A city in New York",
+   "A football team",
+   "A large wild animal"
+  ],
+  "answer": "A city in New York",
+  "difficulty": 1,
+  "why": "Before they caught on, chicken wings were often thrown away or saved for soup.",
+  "source": "https://en.wikipedia.org/wiki/Buffalo_wing",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "A large wild animal"
+ },
+ {
+  "id": "food-08",
+  "theme": "Food and Drink",
+  "q": "Which smelly fruit is banned on Singapore's trains?",
+  "options": [
+   "Durian",
+   "Jackfruit",
+   "Mango",
+   "Papaya"
+  ],
+  "answer": "Durian",
+  "difficulty": 1,
+  "why": "Its powerful odor can hang around for days, so some hotels refuse it too.",
+  "source": "https://en.wikipedia.org/wiki/Durian",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-09",
+  "theme": "Food and Drink",
+  "q": "What is the Japanese drink sake made from?",
+  "options": [
+   "Cherries",
+   "Plums",
+   "Rice",
+   "Seaweed"
+  ],
+  "answer": "Rice",
+  "difficulty": 1,
+  "why": "It is often called a wine, but the brewing process is closer to that of beer.",
+  "source": "https://en.wikipedia.org/wiki/Sake",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-10",
+  "theme": "Food and Drink",
+  "q": "Which fish do Japanese chefs need a license to prepare?",
+  "options": [
+   "Mackerel",
+   "Pufferfish",
+   "Salmon",
+   "Tuna"
+  ],
+  "answer": "Pufferfish",
+  "difficulty": 1,
+  "why": "Its organs hold a deadly poison, so training takes two or three years.",
+  "source": "https://en.wikipedia.org/wiki/Fugu",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-11",
+  "theme": "Food and Drink",
+  "q": "Which country does cheddar cheese come from?",
+  "options": [
+   "England",
+   "France",
+   "Switzerland",
+   "United States"
+  ],
+  "answer": "England",
+  "difficulty": 1,
+  "why": "It is named after a village whose steady, humid caves were ideal for aging cheese.",
+  "source": "https://en.wikipedia.org/wiki/Cheddar_cheese",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-12",
+  "theme": "Food and Drink",
+  "q": "In legend, which animals helped a herder discover coffee?",
+  "options": [
+   "Camels",
+   "Cows",
+   "Goats",
+   "Horses"
+  ],
+  "answer": "Goats",
+  "difficulty": 1,
+  "why": "The story says they became lively after nibbling the bright red berries of a bush.",
+  "source": "https://en.wikipedia.org/wiki/History_of_coffee",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-13",
+  "theme": "Food and Drink",
+  "q": "Which fruit do farmers float on flooded fields at harvest time?",
+  "options": [
+   "Blueberries",
+   "Cranberries",
+   "Raspberries",
+   "Strawberries"
+  ],
+  "answer": "Cranberries",
+  "difficulty": 1,
+  "why": "Growers flood the beds again in winter to protect the plants from the cold.",
+  "source": "https://en.wikipedia.org/wiki/Cranberry",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-14",
+  "theme": "Food and Drink",
+  "q": "What are the chewy pearls in bubble tea usually made of?",
+  "options": [
+   "Gelatin",
+   "Marzipan",
+   "Seaweed",
+   "Tapioca"
+  ],
+  "answer": "Tapioca",
+  "difficulty": 1,
+  "why": "This starch comes from the root of cassava, a plant native to Brazil.",
+  "source": "https://en.wikipedia.org/wiki/Tapioca",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-15",
+  "theme": "Food and Drink",
+  "q": "How did the pound cake get its name?",
+  "options": [
+   "From its baker, Mr. Pound",
+   "From its price in England",
+   "From one-pound ingredients",
+   "From pounding the dough"
+  ],
+  "answer": "From one-pound ingredients",
+  "difficulty": 1,
+  "why": "The French name means four quarters, for equal parts flour, butter, eggs and sugar.",
+  "source": "https://en.wikipedia.org/wiki/Pound_cake",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-16",
+  "theme": "Food and Drink",
+  "q": "What did thieves steal from a Canadian warehouse in 2011 and 2012?",
+  "options": [
+   "Frozen lobster",
+   "Ice wine",
+   "Maple syrup",
+   "Smoked salmon"
+  ],
+  "answer": "Maple syrup",
+  "difficulty": 1,
+  "why": "They emptied the barrels, filled them with water and put them back.",
+  "source": "https://en.wikipedia.org/wiki/Great_Canadian_Maple_Syrup_Heist",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-17",
+  "theme": "Food and Drink",
+  "q": "What did sandwiches reportedly let the Earl of Sandwich keep doing?",
+  "options": [
+   "Driving a coach",
+   "Playing cards",
+   "Playing the violin",
+   "Riding his horse"
+  ],
+  "answer": "Playing cards",
+  "difficulty": 1,
+  "why": "With bread around the beef, he needed no fork and his fingers stayed free of grease.",
+  "source": "https://en.wikipedia.org/wiki/Sandwich",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-18",
+  "theme": "Food and Drink",
+  "q": "Which food did the US Supreme Court rule a vegetable in 1893?",
+  "options": [
+   "The avocado",
+   "The pumpkin",
+   "The strawberry",
+   "The tomato"
+  ],
+  "answer": "The tomato",
+  "difficulty": 1,
+  "why": "Money was at stake, because imported vegetables were taxed and imported fruit was not.",
+  "source": "https://en.wikipedia.org/wiki/Nix_v._Hedden",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-19",
+  "theme": "Food and Drink",
+  "q": "Where was Hawaiian pizza invented?",
+  "options": [
+   "Australia",
+   "Canada",
+   "Italy",
+   "United States"
+  ],
+  "answer": "Canada",
+  "difficulty": 2,
+  "why": "Its Greek-born creator borrowed the name from a brand of canned pineapple.",
+  "source": "https://en.wikipedia.org/wiki/Hawaiian_pizza",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "United States"
+ },
+ {
+  "id": "food-20",
+  "theme": "Food and Drink",
+  "q": "What was the Snickers bar named after?",
+  "options": [
+   "A comic strip",
+   "A giggling baby",
+   "A horse",
+   "A nightclub"
+  ],
+  "answer": "A horse",
+  "difficulty": 2,
+  "why": "In Britain and Ireland, the same bar was sold as Marathon until 1990.",
+  "source": "https://en.wikipedia.org/wiki/Snickers",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-21",
+  "theme": "Food and Drink",
+  "q": "What does the name Häagen-Dazs mean?",
+  "options": [
+   "Cold and creamy",
+   "Golden spoon",
+   "Northern milk",
+   "Nothing at all"
+  ],
+  "answer": "Nothing at all",
+  "difficulty": 2,
+  "why": "The founder, who lived in New York, made it up because he thought it sounded Danish.",
+  "source": "https://en.wikipedia.org/wiki/Häagen-Dazs",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-22",
+  "theme": "Food and Drink",
+  "q": "How did Ben and Jerry learn to make ice cream?",
+  "options": [
+   "A family recipe",
+   "A job in Italy",
+   "A library book",
+   "A mail course"
+  ],
+  "answer": "A mail course",
+  "difficulty": 2,
+  "why": "Ben can barely smell, so he judges ice cream by how it feels in his mouth.",
+  "source": "https://en.wikipedia.org/wiki/Ben_&_Jerry's",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-23",
+  "theme": "Food and Drink",
+  "q": "What kind of flower does vanilla come from?",
+  "options": [
+   "A daisy",
+   "A lily",
+   "A rose",
+   "An orchid"
+  ],
+  "answer": "An orchid",
+  "difficulty": 2,
+  "why": "In 1841, an enslaved boy of twelve found how to pollinate it quickly by hand.",
+  "source": "https://en.wikipedia.org/wiki/Vanilla",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-24",
+  "theme": "Food and Drink",
+  "q": "Where did Colonel Sanders first sell his chicken?",
+  "options": [
+   "At a gas station",
+   "At a train stop",
+   "At an airport cafe",
+   "At an army base"
+  ],
+  "answer": "At a gas station",
+  "difficulty": 2,
+  "why": "He had no restaurant yet, so the first guests ate in the rooms where he lived.",
+  "source": "https://en.wikipedia.org/wiki/Colonel_Sanders",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-25",
+  "theme": "Food and Drink",
+  "q": "What is Bombay duck?",
+  "options": [
+   "A bean stew",
+   "A fish",
+   "A roast bird",
+   "A spicy bread"
+  ],
+  "answer": "A fish",
+  "difficulty": 2,
+  "why": "It was dried in the sun, then fried and crumbled over food in British India.",
+  "source": "https://en.wikipedia.org/wiki/Bombay_duck",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "A roast bird"
+ },
+ {
+  "id": "food-26",
+  "theme": "Food and Drink",
+  "q": "Which animals barely feel the burn of hot chili peppers?",
+  "options": [
+   "Birds",
+   "Dogs",
+   "Mice",
+   "Monkeys"
+  ],
+  "answer": "Birds",
+  "difficulty": 2,
+  "why": "This helps the plant, since its seeds pass through them whole and can still sprout.",
+  "source": "https://en.wikipedia.org/wiki/Capsaicin",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-27",
+  "theme": "Food and Drink",
+  "q": "What is the red food coloring carmine made from?",
+  "options": [
+   "Beets",
+   "Insects",
+   "Red clay",
+   "Rose petals"
+  ],
+  "answer": "Insects",
+  "difficulty": 2,
+  "why": "One pound of the dye takes about 70,000 of these tiny cactus eaters.",
+  "source": "https://en.wikipedia.org/wiki/Carmine",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Cochineal"
+ },
+ {
+  "id": "food-28",
+  "theme": "Food and Drink",
+  "q": "What does the pasta name vermicelli mean in Italian?",
+  "options": [
+   "Angel hair",
+   "Little strings",
+   "Little worms",
+   "Thin ribbons"
+  ],
+  "answer": "Little worms",
+  "difficulty": 2,
+  "why": "In Italy it is thicker than spaghetti, but in English-speaking countries it is usually thinner.",
+  "source": "https://en.wikipedia.org/wiki/Vermicelli",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-29",
+  "theme": "Food and Drink",
+  "q": "What are the nests in bird's nest soup made of?",
+  "options": [
+   "Noodles",
+   "Seaweed",
+   "Spit",
+   "Twigs"
+  ],
+  "answer": "Spit",
+  "difficulty": 2,
+  "why": "The male swiftlet builds the little cup on a wall in about 35 days.",
+  "source": "https://en.wikipedia.org/wiki/Edible_bird's_nest",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-30",
+  "theme": "Food and Drink",
+  "q": "Who was the cappuccino named after?",
+  "options": [
+   "Bakers",
+   "Friars",
+   "Opera singers",
+   "Soldiers"
+  ],
+  "answer": "Friars",
+  "difficulty": 2,
+  "why": "The mix of milk and dark coffee matched the color of their hooded robes.",
+  "source": "https://en.wikipedia.org/wiki/Cappuccino",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-31",
+  "theme": "Food and Drink",
+  "q": "What does the miracle berry do to sour food?",
+  "options": [
+   "Makes it taste salty",
+   "Makes it taste sweet",
+   "Turns it bright blue",
+   "Turns it into jelly"
+  ],
+  "answer": "Makes it taste sweet",
+  "difficulty": 2,
+  "why": "The trick can last about half an hour, until your spit washes a protein off your tongue.",
+  "source": "https://en.wikipedia.org/wiki/Synsepalum_dulcificum",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-32",
+  "theme": "Food and Drink",
+  "q": "Which country's immigrants probably brought us the fortune cookie?",
+  "options": [
+   "China",
+   "Japan",
+   "Korea",
+   "Vietnam"
+  ],
+  "answer": "Japan",
+  "difficulty": 2,
+  "why": "A company tried selling them in China in 1992, but there they seemed too American.",
+  "source": "https://en.wikipedia.org/wiki/Fortune_cookie",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "China"
+ },
+ {
+  "id": "food-33",
+  "theme": "Food and Drink",
+  "q": "What was the kiwifruit called before 1959?",
+  "options": [
+   "Chinese gooseberry",
+   "Green pineapple",
+   "Hairy melon",
+   "Tasman apple"
+  ],
+  "answer": "Chinese gooseberry",
+  "difficulty": 2,
+  "why": "An exporter was warned that a berry name could cause trouble with import inspectors.",
+  "source": "https://en.wikipedia.org/wiki/Kiwifruit",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-34",
+  "theme": "Food and Drink",
+  "q": "What were PEZ mints once marketed as an alternative to?",
+  "options": [
+   "Chewing gum",
+   "Coffee",
+   "Smoking",
+   "Toothpaste"
+  ],
+  "answer": "Smoking",
+  "difficulty": 2,
+  "why": "The funny character heads only arrived in 1955, when the company turned to children.",
+  "source": "https://en.wikipedia.org/wiki/Pez",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-35",
+  "theme": "Food and Drink",
+  "q": "What flavor was the cream in the first Twinkies?",
+  "options": [
+   "Banana",
+   "Cherry",
+   "Peanut butter",
+   "Vanilla"
+  ],
+  "answer": "Banana",
+  "difficulty": 2,
+  "why": "Bananas were rationed during World War Two, so the bakery had to switch.",
+  "source": "https://en.wikipedia.org/wiki/Twinkie",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "Vanilla"
+ },
+ {
+  "id": "food-36",
+  "theme": "Food and Drink",
+  "q": "Which food does an Italian bank accept as security for loans?",
+  "options": [
+   "Dried pasta",
+   "Olive oil",
+   "Parma ham",
+   "Parmesan cheese"
+  ],
+  "answer": "Parmesan cheese",
+  "difficulty": 2,
+  "why": "As of 2015, its cooled warehouses had room for about 440,000 big wheels.",
+  "source": "https://en.wikipedia.org/wiki/Credito_Emiliano",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-37",
+  "theme": "Food and Drink",
+  "q": "Which ancient food is found buried in Irish bogs?",
+  "options": [
+   "Bread",
+   "Butter",
+   "Honey",
+   "Porridge"
+  ],
+  "answer": "Butter",
+  "difficulty": 2,
+  "why": "Bogs are cold, acidic and low in oxygen, so they work a bit like a fridge.",
+  "source": "https://en.wikipedia.org/wiki/Bog_butter",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-38",
+  "theme": "Food and Drink",
+  "q": "What did a Coca-Cola cost in the US from 1886 to 1959?",
+  "options": [
+   "Fifty cents",
+   "Five cents",
+   "One dollar",
+   "Twenty-five cents"
+  ],
+  "answer": "Five cents",
+  "difficulty": 2,
+  "why": "An advertising campaign was one reason the price stayed the same for so long.",
+  "source": "https://en.wikipedia.org/wiki/Coca-Cola",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-39",
+  "theme": "Food and Drink",
+  "q": "Which country brought tempura frying to Japan?",
+  "options": [
+   "China",
+   "Netherlands",
+   "Portugal",
+   "Spain"
+  ],
+  "answer": "Portugal",
+  "difficulty": 3,
+  "why": "The original was a dish that Catholics ate on days of fasting, such as during Lent.",
+  "source": "https://en.wikipedia.org/wiki/Tempura",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-40",
+  "theme": "Food and Drink",
+  "q": "What did the Soviet Union trade for Pepsi in 1989?",
+  "options": [
+   "Gold bars",
+   "Old submarines",
+   "Siberian tigers",
+   "Space rockets"
+  ],
+  "answer": "Old submarines",
+  "difficulty": 3,
+  "why": "The deal covered seventeen retired subs, and Pepsi could sell them on for usable money.",
+  "source": "https://en.wikipedia.org/wiki/PepsiCo",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-41",
+  "theme": "Food and Drink",
+  "q": "Why was the 3 Musketeers candy bar given that name?",
+  "options": [
+   "It came in three flavors",
+   "It had three inventors",
+   "It was cut like a sword",
+   "It was sold only in France"
+  ],
+  "answer": "It came in three flavors",
+  "difficulty": 3,
+  "why": "Wartime limits on sugar ended the vanilla and strawberry pieces, so only chocolate stayed.",
+  "source": "https://en.wikipedia.org/wiki/3_Musketeers_(chocolate_bar)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-42",
+  "theme": "Food and Drink",
+  "q": "What is German chocolate cake named after?",
+  "options": [
+   "A baker from Berlin",
+   "A man named German",
+   "The German shepherd dog",
+   "The country of Germany"
+  ],
+  "answer": "A man named German",
+  "difficulty": 3,
+  "why": "Samuel German made a dark baking chocolate, and the cake itself comes from Texas.",
+  "source": "https://en.wikipedia.org/wiki/German_chocolate_cake",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "The country of Germany"
+ },
+ {
+  "id": "food-43",
+  "theme": "Food and Drink",
+  "q": "What kind of bottles did the first Tabasco sauce come in?",
+  "options": [
+   "Baby bottles",
+   "Cologne bottles",
+   "Ink bottles",
+   "Milk bottles"
+  ],
+  "answer": "Cologne bottles",
+  "difficulty": 3,
+  "why": "A former banker created the sauce in Louisiana in 1868, and later bottles kept their shape.",
+  "source": "https://en.wikipedia.org/wiki/Tabasco_sauce",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-44",
+  "theme": "Food and Drink",
+  "q": "What do people in Denmark call a Danish pastry?",
+  "options": [
+   "Butter cake",
+   "French roll",
+   "King bread",
+   "Vienna bread"
+  ],
+  "answer": "Vienna bread",
+  "difficulty": 3,
+  "why": "During a bakery strike in 1850, owners hired Austrian bakers, who brought their own recipes.",
+  "source": "https://en.wikipedia.org/wiki/Danish_pastry",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-45",
+  "theme": "Food and Drink",
+  "q": "What kind of plant is a Jerusalem artichoke?",
+  "options": [
+   "A cabbage",
+   "A potato",
+   "A sunflower",
+   "A thistle"
+  ],
+  "answer": "A sunflower",
+  "difficulty": 3,
+  "why": "The name likely grew out of girasole, the Italian word for sunflower, which English speakers slowly twisted.",
+  "source": "https://en.wikipedia.org/wiki/Jerusalem_artichoke",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A thistle"
+ },
+ {
+  "id": "food-46",
+  "theme": "Food and Drink",
+  "q": "What was chicle meant for before it became chewing gum?",
+  "options": [
+   "Candle wax",
+   "Carriage wheels",
+   "Roof tiles",
+   "Shoe polish"
+  ],
+  "answer": "Carriage wheels",
+  "difficulty": 3,
+  "why": "Santa Anna, the Mexican general, took a load to New York but made no money from gum.",
+  "source": "https://en.wikipedia.org/wiki/Antonio_López_de_Santa_Anna",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-47",
+  "theme": "Food and Drink",
+  "q": "What was candy corn first called?",
+  "options": [
+   "Chicken Feed",
+   "Fire Drops",
+   "Harvest Teeth",
+   "Rooster Tails"
+  ],
+  "answer": "Chicken Feed",
+  "difficulty": 3,
+  "why": "The sweets date from the 1880s, and the company now called Jelly Belly made them from 1898.",
+  "source": "https://en.wikipedia.org/wiki/Candy_corn",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-48",
+  "theme": "Food and Drink",
+  "q": "What was the first margarine made from in 1869?",
+  "options": [
+   "Beef fat",
+   "Coconut oil",
+   "Fish oil",
+   "Olive oil"
+  ],
+  "answer": "Beef fat",
+  "difficulty": 3,
+  "why": "Emperor Napoleon the Third wanted a cheap butter substitute for his army and the poor.",
+  "source": "https://en.wikipedia.org/wiki/Margarine",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-49",
+  "theme": "Food and Drink",
+  "q": "How were the first instant noodles seen in Japan in 1958?",
+  "options": [
+   "As a luxury",
+   "As a medicine",
+   "As army food",
+   "As pet food"
+  ],
+  "answer": "As a luxury",
+  "difficulty": 3,
+  "why": "Fresh noodles in the shops cost only about a sixth as much.",
+  "source": "https://en.wikipedia.org/wiki/Instant_noodles",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-50",
+  "theme": "Food and Drink",
+  "q": "Which island did England keep when the Dutch got a nutmeg island?",
+  "options": [
+   "Cuba",
+   "Madagascar",
+   "Manhattan",
+   "Sri Lanka"
+  ],
+  "answer": "Manhattan",
+  "difficulty": 3,
+  "why": "Tiny Run was so prized that the Dutch cut down its nutmeg trees to keep rivals away.",
+  "source": "https://en.wikipedia.org/wiki/Run_(island)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ }
+]
