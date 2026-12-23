@@ -73,6 +73,14 @@ def thumb_lines(now=None):
     return L
 
 
+def render_lines(now=None):
+    """Queued Shorts scripts that cannot be rendered (render_failures.py). Editing the file puts a script back in line."""
+    import render_failures as RF
+    return [f"- **Script {ch}/{k} could not be rendered** ({v['n']}x, last {v['at'][:16]}): {v['error'][:120]}. "
+            + ("Skipped until it is edited" if v["n"] >= 2 else f"Skipped for {RF.FAIL_REST_H} h, then one more try")
+            for ch in LIVE[1:] for k, v in RF.failed_renders(ROOT, ch).items()]
+
+
 CHAPTER = re.compile(r"^(?:(\d+):)?(\d{1,2}):(\d{2}) \S", re.M)
 OURS = re.compile(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|shorts/))([\w-]{11})")
 
@@ -184,7 +192,7 @@ def failed_runs():
 
 def section():
     out = ["", "## Health", ""]
-    for fn in (missed_lines, token_lines, thumb_lines, live_lines, failed_runs, queue_lines):
+    for fn in (missed_lines, token_lines, thumb_lines, render_lines, live_lines, failed_runs, queue_lines):
         try:
             got = fn(); out += got + [""] if got else []
         except Exception as e: out += [f"_{fn.__name__} failed: {str(e)[:150]}_", ""]

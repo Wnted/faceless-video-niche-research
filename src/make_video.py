@@ -151,6 +151,7 @@ def main():
     ap.add_argument("--cap-size", choices=["big", "small"], default=None, help="facts: force the cap_size arm (smoke test)")
     ap.add_argument("--visual-3d", choices=["off", "on"], default=None, help="facts: force the visual_3d arm (Blender space clips)")
     ap.add_argument("--opening", choices=["std", "guess"], default=None, help="facts: force the opening arm on any script (smoke test only, never for an upload)")
+    ap.add_argument("--tries", type=int, default=3, help="facts / motivation: how many scripts to try when a render fails (smoke test: 1, so it turns red)")
     ap.add_argument("--arm", action="append", default=[], metavar="DIM=VALUE",
                     help="quiz: force an A/B arm, e.g. --arm voice=af_bella --arm count=4 (smoke tests / reviews)")
     a = ap.parse_args()
@@ -408,13 +409,45 @@ def make_quiz_lang(a, seed, rng):
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}, ensure_ascii=False))
 
 
-def make_facts(a, seed, rng):
+class TooLong(BaseException):
+    """A render hit its time limit. Not an Exception: the fail-soft code inside a render must not swallow it."""
+
+
+RENDER_LIMIT_S = 11 * 60  # normal: 1 to 3 minutes. Three tries fit in the 45 minutes of the job
+
+
+def make_facts(a, seed, rng, limit=RENDER_LIMIT_S):
+    """One Short from the queue. A script whose render fails or hangs is skipped for the next one (up to a.tries scripts) and
+    remembered in state/render_failed_<channel>.json. When every try fails, the fault is not in the scripts: the run fails, nothing is noted."""
+    import signal
+    import facts
+    out, failed, tries = ROOT / a.out, {}, getattr(a, "tries", 3)
+    def stop(*_): raise TooLong(f"render took longer than {limit} s")
+    while True:
+        try: path, sc = facts.next_script(a.channel, skip=tuple(failed))
+        except SystemExit:
+            if failed: raise err
+            raise
+        had = set(out.glob("*")); old = signal.signal(signal.SIGALRM, stop); signal.alarm(limit)
+        try: make_fact(a, seed, rng, path, sc); break
+        except (Exception, TooLong) as e:
+            signal.alarm(0); err = e if isinstance(e, Exception) else RuntimeError(str(e))
+            import traceback; traceback.print_exc()
+            failed[path] = f"{type(e).__name__}: {e}"
+            print(f"::warning::{a.channel} script {path.name} could not be rendered: {' '.join(failed[path].split())[:200]}")
+            if len(failed) >= tries: raise err
+            for f in set(out.glob("*")) - had: f.unlink()  # half a video must not be uploaded with the next one
+            facts.CS.SOURCES.clear(); seed = rng.randrange(1 << 30)  # its clips are not in the next video's credit line
+        finally: signal.alarm(0); signal.signal(signal.SIGALRM, old)
+    if failed: facts.RF.note_failed(ROOT, a.channel, failed)
+
+
+def make_fact(a, seed, rng, path, sc):
     import facts
     ch = a.channel
     made_p = learn.sp("made", ch)
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
-    path, sc = facts.next_script(ch)
     voices = {"motivation": ["am_adam", "bm_george", "am_michael"], "facts_es": ["ef_dora", "em_alex", "em_santa"],
               "facts_pt": ["pf_dora", "pm_alex", "pm_santa"],
               "facts_fr": ["ff_siwis"],
