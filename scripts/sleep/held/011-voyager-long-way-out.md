@@ -10,21 +10,21 @@ sources:
 - NASA news release, Voyager 1 Reaches One Light-Day: https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/
 - NASA Voyager blog 22 Dec 2026, Returns Science Data Again: https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/
 - NASA Voyager Fact Sheet: https://science.nasa.gov/mission/voyager/fact-sheet/
-- Planetary Society, Stories Behind Voyager, Charles Kohlhase: https://www.planetary.org/articles/stories_kohlhase
-- Planetary Society, Stories Behind Voyager, Bud Schurmeier: https://www.planetary.org/articles/stories_schurmeier
+- NASA Science, Charley Kohlhase: https://science.nasa.gov/people/charley-kohlhase/
+- Voyager Uranus Travel Guide: https://ntrs.nasa.gov/api/citations/19910073731/downloads/19910073731.pdf
 - NASA Science, Golden Record Contents: https://science.nasa.gov/mission/voyager/golden-record-contents/
 - NASA SP-4230, Taming Liquid Hydrogen: https://www.nasa.gov/wp-content/uploads/2023/04/sp-4230.pdf
 - NASA History, Voyager 1 Explores Jupiter: https://www.nasa.gov/history/40-years-ago-voyager-1-explores-jupiter/
-- Morabito, Discovery of Volcanic Activity on Io, a Historical Review: https://arxiv.org/pdf/1211.2554
+- Morabito, Discovery of Volcanic Activity on Io: https://arxiv.org/pdf/1211.2554
 - NASA History, Voyager 2 Explores Jupiter: https://www.nasa.gov/history/40-years-ago-voyager-2-explores-jupiter/
 - NASA History, Voyager 1 Explores Saturn: https://www.nasa.gov/history/40-years-ago-voyager-1-explores-saturn/
 - NASA History, Voyager 2 Explores Uranus: https://www.nasa.gov/history/35-years-ago-voyager-2-explores-uranus/
 - NASA History, Voyager 2 Explores Neptune: https://www.nasa.gov/history/30-years-ago-voyager-2-explores-neptune/
 - NASA Science, 10 Things About the Pale Blue Dot: https://science.nasa.gov/earth/10-things-you-might-not-know-about-voyagers-famous-pale-blue-dot-photo/
 - NASA Science, Interstellar Mission: https://science.nasa.gov/mission/voyager/interstellar-mission/
-- NASA JPL, Spacecraft Embarks on Historic Journey Into Interstellar Space: https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/
+- NASA news release 2013, Into Interstellar Space: https://www.nasa.gov/news-release/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/
 - NASA news release, Voyager 2 Enters Interstellar Space: https://www.nasa.gov/news-release/nasas-voyager-2-probe-enters-interstellar-space/
-- Caltech, Edward C. Stone 1936-2024: https://www.caltech.edu/about/news/edward-stone-1936-2024
+- NASA, Ed Stone Obituary: https://www.nasa.gov/missions/voyager-program/ed-stone-former-director-of-jpl-and-voyager-project-scientist-dies/
 - NASA Voyager blog, Resumes Sending Engineering Updates: https://science.nasa.gov/blogs/voyager/2024/04/22/nasas-voyager-1-resumes-sending-engineering-updates-to-earth/
 - NASA Science, Hubble Provides Road Map for Voyagers: https://science.nasa.gov/missions/hubble/hubble-provides-interstellar-road-map-for-voyagers-galactic-trek/
 
@@ -62,13 +62,13 @@ But another student, Michael Minovitch, had already been thinking about a curiou
 
 The visitor leaves in a new direction, and moving faster around the Sun than before. The planet pays for this. It slows down by an amount so tiny that nobody could ever measure it. Engineers call it a gravity assist. You might think of a child running beside a moving carousel, catching a rail for a moment, and being flung lightly onward.
 
-Flandro took this idea and began to draw. He plotted where each of the outer planets would be in the years to come. He made careful drawings of where they would stand, year after year. And late in that summer he noticed that the lines were drawing together.
+Flandro took this idea and began to draw. He plotted where each of the outer planets would be in the years to come. And late in that summer he noticed that the lines were drawing together.
 
 In the late nineteen seventies, Jupiter, Saturn, Uranus and Neptune would all be on the same side of the Sun, spaced along a gentle curve. A single spacecraft could swing past the first, be thrown to the second, and so on, from planet to planet, like a stone skipping over water. The journey to Neptune would shrink from thirty years to about twelve.
 
 It was a rare arrangement. It comes around roughly once every hundred and seventy-five years. The last time the planets stood this way, there were no railways and no electric light, and there was certainly nothing that could leave the Earth. The next time would be in the middle of the twenty-second century. If the chance was going to be taken, it would have to be taken soon.
 
-An older colleague, Homer Joe Stewart, gave the idea its name. He called it the Grand Tour.
+An older colleague, Homer Joe Stewart, wrote about the idea in a magazine, and the newspapers picked it up. It became known as the Grand Tour.
 
 Now a good name does not pay for a spacecraft. The first plans for a Grand Tour were large and costly, and called for several new machines. The price was near one billion dollars. In January of nineteen seventy-two, the plan was cancelled.
 
@@ -76,7 +76,7 @@ What came next was quieter. The laboratory suggested something smaller. It would
 
 Still, the planets had not changed their minds. The curve was still there, waiting beyond Saturn. The engineers knew it. They did what careful people often do when they are told to build something modest. They built it modestly, on paper, and very well in practice.
 
-They also had to choose a road. Before they settled on two, the planners studied more than ten thousand possible paths. They sifted them for months, weighing the wishes of the scientists, the strength of the radiation, and the places where the moons would be. One path would carry a spacecraft close to Io at Jupiter and Titan at Saturn. The other would reach Saturn in such a way that, if all went well, it could be sent on. Uranus lay out along that second line, and beyond it, very faint, Neptune.
+They also had to choose a road. Before they settled on two, the planners studied more than ten thousand possible paths. They weighed the wishes of the scientists, the strength of the radiation, and the places where the moons would be, until about ten thousand had become ninety-eight. One path would carry a spacecraft close to Io at Jupiter and Titan at Saturn. The other would reach Saturn in such a way that, if all went well, it could be sent on. Uranus lay out along that second line, and beyond it, very faint, Neptune.
 
 Nobody promised anything. The door was simply left unlocked.
 
@@ -103,11 +103,11 @@ At launch, the three cylinders together gave about four hundred and seventy watt
 
 Then there were the computers. There were three kinds aboard, with two of each. Together the six of them held about sixty-eight kilobytes of memory. That is less than a single small photograph takes up now. In that space lived everything the spacecraft knew. It knew how to find the Sun, and how to find a bright star. It knew how to aim, how to record, how to speak, and what to do if it stopped hearing from home.
 
-There was one difficulty that no one could see. Around Jupiter there are belts of trapped particles, moving fast enough to damage electronics. At first the team had decided not to armour the spacecraft against them. Then a little scout named Pioneer Ten flew past Jupiter, in December of nineteen seventy-three. It found the radiation to be about a thousand times stronger than expected.
+There was one difficulty that no one could see. Around Jupiter there are belts of trapped particles, moving fast enough to damage electronics. At first nobody had thought them so very strong. Then a little scout named Pioneer Ten flew past Jupiter, in December of nineteen seventy-three. It found the radiation to be about a thousand times stronger than expected.
 
-So the engineers went back to their benches. They hunted for tougher parts. They redrew circuits. Where nothing else would do, they added shielding. And near the end, so the story goes, somebody went out and bought ordinary aluminium foil from a supermarket, and it was used as a last layer of protection.
+So the engineers went back to their benches. They hunted for tougher parts. Where nothing else would do, they added shielding. Some of those shields were made of tantalum, which is a dense, grey metal that few people ever have reason to handle.
 
-Think of that for a moment. Some of the farthest objects ever made may have travelled with kitchen foil tucked around them, like a dish on its way to a neighbour's house.
+Think of that for a moment. Somebody had to sit down with a drawing of the machine, and go over it piece by piece, and choose which of the small parts should be given a coat to wear.
 
 When it was finished, each spacecraft weighed about one thousand eight hundred pounds. That is roughly the weight of a small car. The two were as alike as their makers could manage, down to the same ten experiments. They were not beautiful in the way a sailing ship is beautiful. They were all elbows and struts. But every strut was there for a reason, and there is a kind of beauty in that as well.
 
@@ -122,7 +122,7 @@ The idea was simple, and also a little shy. The Voyagers would leave the solar s
 
 A small committee was gathered, with the astronomer Carl Sagan at its head. They had to decide what a planet sounds like. It is an odd question to be asked, and they had only a short time to answer it.
 
-They began with sounds. The record has wind on it, and surf, and thunder. It has birds. It has the songs of humpback whales. There is the soft noise of a mother kissing a child.
+They began with sounds. The record has wind on it, and surf, and thunder. It has birds. It has the songs of whales. There is the sound of somebody laughing.
 
 Then came the voices. People were asked to say a greeting, each in their own language, in whatever words they liked. There are fifty-five languages in all. They begin with Akkadian, which was spoken in Sumer some six thousand years ago, and they end with Wu, a modern Chinese dialect. Someone who spoke in Akkadian said, more or less, may all be very well. The speaker of Wu sent best wishes to everyone. In English there is the voice of a child, and it says "Hello from the children of planet Earth", and that is all.
 
@@ -153,11 +153,11 @@ Voyager Two was launched on the twentieth of August, nineteen seventy-seven, at 
 
 Its twin would leave sixteen days afterwards, on a faster and shorter path. It would pass its sister somewhere along the way, and get to Jupiter ahead of her. So the planners had given the number one to the spacecraft that would arrive first, and not to the one that would depart first.
 
-The first hours of Voyager Two were not restful. The spacecraft had been shaken by the rocket, and its computers were cautious by design. They noticed things that seemed wrong and began switching to their spares. On the ground, people watched the numbers come in and tried to understand what the machine was worried about.
+The first hours of Voyager Two were not restful. The spacecraft had been shaken by the rocket, and its computers were cautious by design. One of the computers that kept the craft steady gave trouble, and the spare took over in its place. On the ground, people watched the numbers come in and tried to understand what the machine was worried about.
 
 There was also the matter of the arm. The long boom that carried the cameras had been folded up for launch. About an hour into the flight it should have swung out and clicked into place. The click never came. No signal said that the arm was locked.
 
-You can imagine the quiet in that room. If the arm was loose, the cameras would never point properly. The engineers tried one test and then another, and slowly the picture cleared. The arm was out. It was within half a degree of where it belonged. The thing that had failed was only the little sensor that was meant to report it.
+You can imagine the quiet in that room. If the arm was loose, the cameras would never point properly. The engineers tried one test and then another, and slowly the picture cleared. The arm was out. It was only a fraction of a degree from being locked, and stiff enough to hold the cameras steady. The little switch that was meant to report it had simply stayed silent.
 
 Meanwhile, the other spacecraft was still standing in Florida, sealed inside the nose of its rocket. It was taken out again. Workers looked at its boom and fitted stiffer springs, so that it would open with more conviction. This cost a few days. The launch slid from the first of September to the fifth.
 
@@ -256,7 +256,7 @@ At last there was only one left. The cloud was coming from the surface of Io. It
 
 Nobody had ever seen a live volcano anywhere beyond the Earth. They went back to the other pictures, and there were more. In the end nine active volcanoes were counted.
 
-The surface of Io makes sense, once you know this. In the close pictures it is yellow and orange and white, with black patches, and people compared it to a pizza. The colours come from sulphur and its compounds. And there is not one impact crater to be found. Most moons are dented all over by old collisions, like a tin tray. On Io, the marks are buried almost as soon as they are made. The ground there is renewed by something like a centimetre every year.
+The surface of Io makes sense, once you know this. In the close pictures it is yellow and orange and white, with black patches, and people compared it to a pizza. The colours come from sulphur and its compounds. And there is not one impact crater to be found. Most moons are dented all over by old collisions, like a tin tray. On Io, the marks are buried almost as soon as they are made. By one estimate, new material covers the ground there each year by anything from less than the width of a hair to about the width of a hand.
 
 What is most pleasing about this story is that three people had seen it coming. Their names were Peale, Cassen and Reynolds. They had been thinking about the way Io goes around Jupiter. It is held in step with two other moons, and so it can never quite settle into a perfect circle. It is drawn a little nearer, and then let out a little farther, on every lap. The whole moon is kneaded, a little, on every one of those laps, and the inside grows hot, as a piece of wire does when you bend it back and forth.
 
@@ -273,9 +273,9 @@ visuals: Europa Voyager 2 closest approach, Ganymede Voyager 2 grooved terrain, 
 
 Four months later, in July, the other traveller arrived. Voyager Two had the advantage of coming second. People knew by now what to look for, and where to point.
 
-It made its closest approach to Jupiter on the ninth of July, nineteen seventy-nine, and it kept a more respectful distance, about three hundred and fifty thousand miles above the clouds. The storms had changed. The Great Red Spot had shifted in colour and shape since earlier spacecraft had seen it. In four months the bands around it had rearranged themselves, like bedclothes in the night.
+It made its closest approach to Jupiter on the ninth of July, nineteen seventy-nine, and it kept a more respectful distance, of about four hundred thousand miles. The storms had changed. The Great Red Spot had shifted in colour and shape since earlier spacecraft had seen it. In four months the bands around it had rearranged themselves, like bedclothes in the night.
 
-On its way in, Voyager Two passed the outer moons. Callisto came first, at a distance of about one hundred and thirty-three thousand miles. Callisto is dark, and it is covered with craters from one side to the other. Almost nothing seems to have happened there for a very long time, except for the slow arrival of stones. On one side is a pale patch with rings around it, one inside another, spreading out for some two and a half thousand miles. It is called Valhalla. Something large struck there once, and the shock went out through the ice like a ripple in a pond, and then it stayed.
+On its way in, Voyager Two passed the outer moons. Callisto came first, at a distance of about one hundred and thirty-three thousand miles. Callisto is dark, and it is covered with craters from one side to the other. Almost nothing seems to have happened there for a very long time, except for the slow arrival of stones. On one side is a pale patch with rings around it, one inside another, like the rings in the stump of a very old tree. It is called Valhalla. Something large struck there once, and the shock went out through the ice like a ripple in a pond, and then it stayed.
 
 Next was Ganymede, a good deal closer, at under forty thousand miles. From far off it looks a bit like our own Moon, with dark areas and light ones. But the light areas are combed. There are long ridges and grooves, side by side in bundles, bending and crossing, as if somebody had dragged a rake over the ice in one direction and then come back in another. The grooved land is younger than the dark. At some point the old crust was pulled apart, and new ice came up to fill the gaps.
 
@@ -310,7 +310,7 @@ Inside, a tape recorder waits. It can store up what the instruments notice, and 
 
 It was not always as smooth as that. In December of that same year, Voyager One made a small correction to its course. These things were done with the radio out of touch for a time, and afterwards the craft was supposed to turn itself round again and face home. The team waited. No signal came.
 
-It must have been a long night. A little later, a station in Spain picked up something extremely weak, right at the bottom of the noise. The spacecraft was alive, then. But it was speaking in the wrong direction, like a person talking to you while looking out of a window.
+It must have been a long night. The dish, it turned out, was pointing away from the Earth. The spacecraft was alive. But it was speaking in the wrong direction, like a person talking to you while looking out of a window.
 
 The trouble was a star. Voyager was meant to steady itself on one called Canopus. It had turned, and searched, and found a bright point of light, and settled down contentedly. But it had found Alpha Centauri instead. One can hardly blame it. They are both fine, bright stars of the southern sky, and nobody was there to point.
 
@@ -329,9 +329,9 @@ It began to watch the planet on the twenty-second of August, nineteen eighty, fr
 
 Everyone knows what Saturn looks like. It is the one that children draw. But from the Earth, all that anyone had been able to make out was a few broad rings, smooth and plain, with a gap or so between them. That is what people expected to see again, only larger.
 
-Instead the rings came apart in front of them. Each broad band turned out to be made of narrower bands, and those were made of narrower ones still. There were hundreds of rings and ringlets, some wide, some thin. It looked like the grooves of a gramophone record. Voyager, with its own golden record bolted to its side, was photographing another one, larger than a world.
+Instead the rings came apart in front of them. Each broad band turned out to be made of narrower bands, and those were made of narrower ones still. There were thousands of ringlets, some wide, some thin. It looked like the grooves of a gramophone record. Voyager, with its own golden record bolted to its side, was photographing another one, larger than a world.
 
-What are they made of? They are made of ice, for the most part, with some rock, in pieces that run from grains the size of sand up to lumps as big as a railway car. Each piece is a tiny moon in its own orbit. From a distance they blend into a sheet. If you could float among them, moving along with them, it might be rather peaceful. There would be white boulders in slow company, hardly stirring, with the great yellow planet filling the sky on one side.
+What are they made of? They are made of ice, for the most part, with some rock, in pieces that run from grains as fine as dust up to lumps as big as a house. Each piece is a tiny moon in its own orbit. From a distance they blend into a sheet. If you could float among them, moving along with them, it might be rather peaceful. There would be white boulders in slow company, hardly stirring, with the great yellow planet filling the sky on one side.
 
 There were things in the rings that nobody could explain. In the broad, bright ring that is called B, there were dark, smudgy streaks pointing outward, like the spokes of a wheel. They formed, and lasted for a while, and faded away. They seem to be clouds of the very finest dust, lifted just above the ring, perhaps by static electricity. It is the same force that makes a jersey crackle when you pull it off in a dark bedroom.
 
@@ -350,7 +350,7 @@ But we have passed over something. Eighteen hours before it reached Saturn, Voya
 ## The Price of Titan
 visuals: Titan haze layers Voyager 1, Titan orange disk Voyager 1, Titan Huygens landing site surface, Titan methane lakes Cassini radar, Voyager 1 trajectory ecliptic diagram, Titan crescent atmosphere, Titan blue haze limb Voyager
 
-Titan is the largest of Saturn's moons. Even before the Voyagers, astronomers knew that it was strange, because it has air. That made it, for many of the scientists, the most important stop on the entire route.
+Titan is the largest of Saturn's moons. Even before the Voyagers, astronomers knew that it was strange, because it has air. That made it a place of special interest, and the planners bent the whole route so as to pass close beside it.
 
 It also made for a difficult choice. To see Titan properly, Voyager One would have to pass very close to it, and from a certain direction. And if it did that, Saturn would then fling it upward, out of the flat plane in which the planets travel. There would be no Uranus, and no Neptune. There would be no Pluto, either, although Pluto might have been reached. The visit to Titan would be the last visit of all.
 
@@ -364,11 +364,11 @@ The haze was complete. It covered everything from pole to pole. High above it we
 
 Because of that thick coat, Titan had fooled people about its size. For a time it was thought to be the largest moon of all. It is in fact the second largest, just behind Ganymede, and it is wider than the planet Mercury.
 
-If you had given up Pluto for that picture, you might have felt a little downcast. But the cameras were only one sense out of several. The spacecraft also slipped through Titan's shadow, so that sunlight shone to it through the edge of the air, and other instruments took the measure of its warmth. From these came a description of a place that no one could see.
+If you had given up Pluto for that picture, you might have felt a little downcast. But the cameras were only one sense out of several. The spacecraft also slipped behind Titan, so that its radio voice reached the Earth through the edge of the air, and that was enough to take the measure of its warmth. From these came a description of a place that no one could see.
 
 The air is mostly nitrogen, as ours is. At the ground it presses down more heavily than the air in the room around you, by more than one and a half times. There is methane in it too. And it is cold, close to three hundred degrees below zero on the Fahrenheit scale. At that temperature methane can be a gas, or a liquid, or ice, just as water can be here. So there might be methane rain on Titan. There might even be rivers and ponds. No one could say.
 
-They had to wait a long while. In January of two thousand and five, a small probe called Huygens came down through that haze on a parachute. It fell for about two and a half hours, and the clouds thinned, and underneath there were hills with dark channels winding down them, like the marks of streams. It settled on the ground and went on sending for roughly an hour more. And in the years that followed, near the poles, lakes were found, quite still, and full of liquid methane.
+They had to wait a long while. In January of two thousand and five, a small probe called Huygens came down through that haze on a parachute. It fell for about two and a half hours, and the clouds thinned, and at the bottom there was soft, sandy ground, like the bed of a river that has run dry. It settled on the ground and went on sending for roughly an hour more. And in the years that followed, near the poles, lakes were found, quite still, and full of liquid methane.
 
 So Voyager had been right to go. It had asked the question so clearly that somebody had to come and answer it.
 
@@ -457,7 +457,7 @@ The best was kept for a little one. Miranda is only about three hundred miles ac
 
 The turning trick worked. The pictures were sharp. And the people who first saw them did not know what to say.
 
-Miranda looked as if it had been put together from the pieces of several different moons. There were old, rolling, cratered plains. Set into them, with sharp edges, were three huge patches of ridges and grooves, unlike anything else that has been seen in the solar system. One had a bright mark like the stripes on a sergeant's sleeve, and they named it the chevron. There were canyons as much as twelve miles deep. At the edge of one there is a cliff that drops for about six miles.
+Miranda looked as if it had been put together from the pieces of several different moons. There were old, rolling, cratered plains. Set into them, with sharp edges, were three huge patches of ridges and grooves, unlike anything else that has been seen in the solar system. One had a bright mark like the stripes on a sergeant's sleeve, and they named it the chevron. There were canyons as much as twelve miles deep. There is also a cliff, along a great fault, that may be about three miles high, and so higher than the walls of the Grand Canyon.
 
 You may, if you like, imagine dropping a pebble from the top of it. The gravity on Miranda is so faint that the stone would hardly seem to move at first. It would drift down past the ice, turning over and over, for minutes on end.
 
@@ -467,7 +467,7 @@ The notes from that brief visit are still being read. In twenty twenty, some sci
 
 Then, in twenty twenty-four, others noticed something about the timing. A strong gust from the Sun had arrived a few days ahead of the spacecraft, and had squeezed the magnetic shell around Uranus much smaller than usual. It is squeezed like that less than one twentieth of the time. So for all those years we had known the planet only from a rather unusual day. It is like meeting someone once, in a high wind, and supposing that their hair is always so.
 
-Four days after the flyby, on the twenty-eighth of January, the space shuttle Challenger was lost, with its crew, soon after launch. It was a hard week for anyone who cared about spaceflight. The pictures of that far, tilted planet have been a little bound up with sorrow ever since, for those who were there.
+Four days after the flyby, on the twenty-eighth of January, the space shuttle Challenger was lost, with its crew, soon after launch. It was a hard week for anyone who cared about spaceflight. The happy news from that far, tilted planet was broken off, and people had other things to think about.
 
 Behind the spacecraft Uranus became a crescent, very thin, and still the same gentle blue. Voyager Two turned its face toward home, and bent its path toward the last planet of all.
 
@@ -476,7 +476,7 @@ visuals: Neptune Voyager 2 full disk, Neptune Great Dark Spot Voyager 2, Neptune
 
 Neptune is about two thousand eight hundred million miles from the Sun. Light itself takes four hours to make the crossing. At noon there, the day is about as bright as a dim twilight here. It is the sort of light in which you might put down your book and think about switching on a lamp.
 
-It took a little over three and a half more years to get there. The team used the time as they had used it before. More dishes were added to the great shared ear. In New Mexico there is a radio observatory called the Very Large Array, with twenty-seven antennas standing together on a plain. It was linked to the stations in California, so that all of them, together, could catch the whisper from Neptune. The signal came in nearly three times as strongly as one large dish could have caught it alone.
+It took a little over three and a half more years to get there. The team used the time as they had used it before. More dishes were added to the great shared ear. In New Mexico there is a radio observatory called the Very Large Array, with twenty-seven antennas standing together on a plain. It was linked to the stations in California, so that all of them, together, could catch the whisper from Neptune. Working as one, they could take in the pictures more than twice as fast as the California dishes could have done by themselves.
 
 In the summer of nineteen eighty-nine, the blue dot began to open.
 
@@ -486,7 +486,7 @@ The blue comes from methane, high in the air, which swallows red light and gives
 
 There had been a mystery about the rings. From the Earth, astronomers had watched stars pass behind Neptune, and sometimes a star blinked and sometimes it did not. It seemed as if there might be pieces of rings, broken arcs, hanging there with nothing in between. That ought not to be possible. When Voyager came close it found that the rings do go all the way around. They are only very thin, with a few thick clumps in the outermost one, like beads that have slid together on a string.
 
-It found new moons, too, six of them. The largest was a dark, battered lump about two hundred and sixty miles wide, and it was given the name Proteus.
+It found new moons, too, five of them, and it confirmed a sixth that had been glimpsed from the Earth some years before. The largest was a dark, battered lump about two hundred and sixty miles wide, and it was given the name Proteus.
 
 The rotation of a planet with no solid ground is hard to measure, because everything you can see is blowing about. But Voyager could hear Neptune's radio noise, rising and falling as the magnetic field swung round. From this came a day of a little over sixteen hours. The field, like that of Uranus, was badly tilted, by about forty-seven degrees. So Uranus was not a freak after all. Whatever makes the fields crooked had happened in both places.
 
@@ -509,11 +509,11 @@ In the pictures there is a broad, pinkish southern cap, a little ragged at the e
 
 No one expected to see anything move. But when the images of the southern cap were compared, there were dark plumes standing on it. They went straight up for about five miles, as thin as chimney smoke on a still morning. Then they met a faint wind, bent over, and trailed away downstream. At least four of them were active at the time.
 
-The explanation, which is only a good guess, is rather tender. The nitrogen ice is clear, like window glass, and the feeble sunlight goes down into it and warms the darker layer below. The difference is only a few degrees. But it is enough to turn a little of the frozen nitrogen to gas. The gas collects, and presses, and finds a crack. And so, on the coldest ground that had ever been visited, under a Sun no larger than a pinhead, there were geysers.
+The explanation, which is only a good guess, is rather tender. The nitrogen ice may work like the roof of a greenhouse, so that the feeble sunlight goes down through it and warms what lies below. The difference is only a few degrees. But it is enough to turn a little of the frozen nitrogen to gas. The gas collects, and presses, and finds a crack. And so, on the coldest ground that had ever been visited, under a Sun no larger than a pinhead, there were geysers.
 
 Think how close it came to being missed. Voyager's camera was only pointed there for a matter of hours. Suppose the platform had not been nursed back to health after Saturn. Suppose the narrow radio window had closed. Triton would still be a dot.
 
-There was a party, out of doors, at the laboratory, and Chuck Berry came and played. He played Johnny B. Goode, the same song that was travelling on the side of the spacecraft at that moment, nearly three billion miles away. Carl Sagan was there, and people say that he danced.
+There was a party, out of doors, at the laboratory, and Chuck Berry came and played. He played Johnny B. Goode, the same song that was travelling on the side of the spacecraft at that moment, nearly three billion miles away. It was Carl Sagan who had given the party, for the whole of the flight team.
 
 Then the chairs were stacked, and the screens were watched by fewer and fewer people.
 
@@ -557,7 +557,7 @@ On the first day of nineteen ninety the mission had been given a new name. It wa
 
 The Sun has a wind. It is a thin, hot breath of charged particles, streaming away in all directions, at around a million miles an hour. It blows past the Earth, and past Jupiter, and past Neptune, and it keeps on going. As it goes it pushes back the thin gas that lies between the stars. So the Sun sits inside a great bubble of its own making. The bubble is called the heliosphere, and all the planets are deep inside it.
 
-A bubble must have a skin. But nobody knew how far out it was. As the spacecraft flew on, the guesses had to be moved outward ahead of them. It might be so distant that the power would fail long before. There was nothing for it but to keep going, and keep feeling for a change.
+A bubble must have a skin. But nobody knew how far out it was. As the spacecraft flew on, there were only guesses to go by. It might be so distant that the power would fail long before. There was nothing for it but to keep going, and keep feeling for a change.
 
 In the summer of nineteen ninety-two, both of the Voyagers began to pick up a very low radio hiss. It came from out ahead. A great storm had blown off the Sun more than a year earlier. It had run on ahead of the spacecraft for four hundred days or so, until it struck the cold gas outside and made it ring. It was the first direct sign that the edge was really there. It was like hearing surf, in the dark, before you have seen the sea.
 
@@ -584,7 +584,7 @@ In the summer of two thousand and twelve, the numbers from Voyager One began to 
 
 There are two kinds of particle that it could count. Some come from inside the bubble, and have to do with the Sun. Others, the cosmic rays, come from outside, from far away among the stars. On the twenty-eighth of July, the inside kind dropped, and the outside kind rose. Then, after a little while, everything went back to how it had been. Then it happened again. It was as though the spacecraft were standing in a doorway with a curtain blowing in and out.
 
-On the twenty-fifth of August the curtain blew aside, and did not come back. The particles from the Sun fell away to a thousandth of what they had been. The cosmic rays climbed, and stayed high.
+On the twenty-fifth of August the curtain blew aside, and did not come back. The particles from the Sun all but disappeared. The cosmic rays climbed, and stayed high.
 
 Was that it? No one liked to say. There was one instrument that could have settled the matter straight away, by measuring the gas outside. But on Voyager One it had stopped working in nineteen eighty. And the magnetic field, which ought to have swung round to a new direction, had hardly turned at all. So they waited, and argued, very politely, for a year.
 
@@ -606,7 +606,7 @@ We should be careful about one word. The Voyagers have left the bubble of the Su
 
 So it is out of doors, but still in the garden.
 
-The man who had guided the science from the beginning was named Ed Stone. He had taken the job in nineteen seventy-two, when he was in his thirties. He was there for Io, and Titan, and Triton, and he was there for both of the crossings. He laid the work down in twenty twenty-two, after fifty years. He died in June of twenty twenty-four, at the age of eighty-eight. He had grown up in a town in Iowa, by the side of the Mississippi River.
+The man who had guided the science from the beginning was named Ed Stone. He had taken the job in nineteen seventy-two, when he was in his thirties. He was there for Io, and Titan, and Triton, and he was there for both of the crossings. He laid the work down in twenty twenty-two, after fifty years. He died in June of twenty twenty-four, at the age of eighty-eight. He had been born in Iowa, and had grown up there, in a town called Burlington.
 
 ## Keeping the Lights On
 visuals: Voyager thrusters diagram JPL, Voyager team celebrates 2024 JPL, Voyager flight data subsystem, Canberra Deep Space Station 43 upgrade, Suzanne Dodd Voyager project manager, Voyager power RTG cutaway, Voyager instruments status chart
@@ -623,7 +623,7 @@ In the south, Voyager Two had a difficulty of another kind. Only one station on 
 
 Then in July of twenty twenty-three, it was sent a list of instructions that had an unintended result. The antenna turned two degrees away from the Earth. It does not sound like much. But from there it was enough to miss us entirely, and Voyager Two fell silent. The spacecraft would correct itself in October, for it had been taught to do that now and then. But they did not care to wait. They used the great dish at Canberra to send a sort of shout, straight out into the dark, in the hope that a little of it would be caught at the edge. It took eighteen and a half hours to get there. They waited thirty-seven hours in all. On the fourth of August, the voice came back.
 
-That same autumn it was the turn of the elder twin. On the fourteenth of November, Voyager One began to talk nonsense. It was plainly alive. It obeyed. But the messages it sent had no sense in them. For months the team tried one thing and another. Each attempt took nearly two days, because of the distance, one to ask and one to be answered.
+That same autumn it was the turn of the elder twin. In November, Voyager One began to talk nonsense. It was plainly alive. It obeyed. But the messages it sent had no sense in them. For months the team tried one thing and another. Each attempt took nearly two days, because of the distance, one to ask and one to be answered.
 
 In March they sent a small prompt, and buried in the reply was a copy of the computer's entire memory. They went through it, line by line, and compared it with an older copy. About three parts in a hundred had been spoiled. A single chip had failed. It could not be mended. But what had been written on it could be written again, elsewhere.
 
@@ -683,11 +683,11 @@ In about forty thousand years, Voyager One will pass a small star called Gliese 
 
 It is a good stretch of time. About as long ago as that, on the island of Sulawesi, somebody pressed a hand against the wall of a cave, and put colour around it, and left the shape there. We do not know who it was. They did not know who would see it, either.
 
-In something like three hundred thousand years, Voyager Two will pass Sirius, which is the brightest star in our night sky. It will still be more than four light-years off. Nobody will be steering. Nobody will have to.
+In something like three hundred thousand years, Voyager Two will pass Sirius, which is the brightest star in our night sky. It will still be several light-years off. Nobody will be steering. Nobody will have to.
 
 And after that, they will simply go round. The whole galaxy is turning, very slowly, with the Sun and all the other stars, and the Voyagers will turn along with it. They will pass through the thin places and the slightly less thin ones. Now and then a grain of dust will strike the gold, and leave a mark too small to see.
 
-The record will be there, under its cover, bolted to the side. It will have wind on it, and surf, and a mother's kiss. There will be a guitar, and a child saying hello. It will all be there, folded into the groove, quite silent, and quite safe.
+The record will be there, under its cover, bolted to the side. It will have wind on it, and surf, and somebody's laughter. There will be a guitar, and a child saying hello. It will all be there, folded into the groove, quite silent, and quite safe.
 
 Perhaps nobody will ever play it. That does not seem to matter as much as you might think. It was made by people who wished well to somebody they would never meet. The wish has been carried farther than anything else we have. And it is still going, at this moment, while the lamp is low, and the house ticks and settles, and the street outside grows quiet.
 
