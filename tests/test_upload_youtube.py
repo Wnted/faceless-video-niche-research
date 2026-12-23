@@ -124,3 +124,80 @@ def test_long_video_skipped_when_channel_cannot_upload_long(env, monkeypatch, tm
     up.main(str(meta))
     assert not yt.videos.return_value.insert.called
     assert not long_uploads.allowed("quiz_long")
+
+
+def test_a_description_over_5000_bytes_is_shortened_not_refused():
+    """019 and 020 in the explained queue had 6,751 and 5,098 bytes: YouTube answers 400, and the picker takes the same script every run."""
+    src = "Sources: " + "; ".join(f"Page {i}: https://example.org/{i}" for i in range(300))
+    d = up.fit_desc("Intro <b>\n\nWatch next: X https://youtu.be/abc\n\nChapters:\n0:00 One\n1:10:05 Two\n\n" + src + "\n\n#a #b")
+    assert len(d.encode()) <= 5000 and "<" not in d and "0:00 One\n1:10:05 Two" in d and "youtu.be/abc" in d and d.endswith("#a #b")
+    assert "(shortened)" in d and up.fit_desc("short") == "short"
+    assert len(up.fit_desc("é" * 4000).encode()) <= 5000
+
+
+def test_wikipedia_addresses_go_before_whole_sources_do():
+    """Cut from the end, 019 lost every source of Uranus, Neptune and Triton."""
+    s = json.loads(next((Path(up.ROOT) / "scripts/longform_explained").glob("*/019.json")).read_text(encoding="utf-8"))["sources"]
+    d = up.fit_desc("x" * 1000 + "\n\nSources: " + "; ".join(s) + "\n\n#a")
+    assert "; Wikipedia: Space exposure, " in d and "https://science.nasa.gov/neptune/moons/triton/" in d and "Neptune" in d.split("Wikipedia: ")[1]
+    assert up.fit_desc("Sources: " + "; ".join(s[:3])).count("https") == 3  # short enough: nothing changes
+
+
+def test_every_queued_long_form_fits_after_the_upload_adds_its_lines():
+    import longform_explained as X
+    for p in sorted((Path(up.ROOT) / "scripts/longform_explained/queue").glob("*.json")):
+        sc = json.loads(p.read_text(encoding="utf-8"))
+        d = "\n\n".join(["Affiliate line " * 20, sc.get("description", sc["hook"]), "Watch next: " + "t" * 100,
+                         "Chapters:\n" + "\n".join(f"{X.ts(i * 70)} {c['heading']}" for i, c in enumerate(sc["chapters"])),
+                         "Sources: " + "; ".join(sc.get("sources", [])), X.labels(sc)[1]])
+        out = up.fit_desc(d)
+        assert len(out.encode()) <= 5000 and out.count(":") >= len(sc["chapters"]), p.name
+        assert all(c["heading"] in out for c in sc["chapters"]), p.name
+
+
+def test_tags_stay_under_500_characters():
+    t = up.fit_tags(["a b"] * 3 + [f"long tag number {i}" for i in range(60)] + ["z"])
+    assert t[0] == "a b" and t.count("a b") == 1 and sum(len(x) + 2 for x in t) + len(t) - 1 <= 502
+
+
+@pytest.fixture
+def one(env, monkeypatch, tmp_path):
+    """main() with a fake YouTube: returns (yt, run) where run(meta) uploads and gives the records."""
+    yt = fake_yt(Req(0)); monkeypatch.setattr(up, "VIDS", tmp_path / "videos.json"); monkeypatch.setattr(up, "credentials", lambda: object())
+    monkeypatch.setattr(up, "build", lambda *a, **k: yt); monkeypatch.setattr(up, "MediaFileUpload", lambda *a, **k: "media")
+    monkeypatch.setattr(up.funnel, "after_upload", lambda *a, **k: None); monkeypatch.setattr(up.funnel, "short_desc", lambda m, *a: m["description"])
+    monkeypatch.setattr(up.playlists, "add", lambda *a, **k: None); monkeypatch.setattr(up.time, "sleep", lambda s: None)
+    monkeypatch.setattr(up, "CH", "facts")
+    def run(**kw):
+        p = tmp_path / "m.json"; p.write_text(json.dumps({"title": "T", "description": "d", "category": "Facts", "file": "v.mp4", "arms": {}, **kw}))
+        up.main(str(p)); return json.loads((tmp_path / "videos.json").read_text())
+    return yt, run
+
+
+def test_a_script_whose_state_was_lost_is_not_uploaded_twice(one, monkeypatch, capsys, tmp_path):
+    """12-19: the state push failed after the upload, so the next run would have made the same script again."""
+    yt, run = one; monkeypatch.setattr(up, "recent_upload", lambda y, t, m=30: ("first", up.dt.datetime(2026, 12, 19, 14, 17, tzinfo=up.dt.timezone.utc)))
+    out = tmp_path / "gh.txt"; monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    assert [v["id"] for v in run(script="155")] == ["first"] and not yt.videos.return_value.insert.called
+    assert [v["id"] for v in run(script="155")] == ["first"] and not yt.videos.return_value.insert.called  # known by now: no second record
+    assert "::error::NOT uploaded" in capsys.readouterr().out
+    rec = json.loads((tmp_path / "videos.json").read_text())[0]
+    assert rec["published"] == "2026-12-19T14:17:00+00:00" and rec["arms"]["slot"] == "12-17"  # its own slot and hour, not the retry's
+    assert out.read_text() == "new=false\n" * 2  # release, TikTok and Reel steps stay off
+    assert [v["id"] for v in run()] == ["first", "vid1"]  # a quiz Short has new questions each time: its title may repeat
+
+
+def test_only_a_lost_upload_of_the_same_video_counts(one, monkeypatch, tmp_path):
+    yt, run = one; monkeypatch.setattr(up, "recent_upload", lambda y, t, m=30: ("other", up.dt.datetime.now(up.dt.timezone.utc)))
+    (tmp_path / "videos_facts_long.json").write_text('[{"id": "other"}]')
+    assert [v["id"] for v in run(script="155")] == ["vid1"]  # the long-form on the topic has this title, the Short still goes up
+    assert not up.once_only({"arms": {"format": "longform_native"}})  # two quizzes, Wed and Sat, may share a title
+    for a in ({"script": "012"}, {"special": "newyear-2027"}, {"format": "longform_sleep"}): assert up.once_only({"arms": a})
+
+
+def test_thumbnail_is_tried_again_and_the_refusal_is_kept(one):
+    yt, run = one; ex = yt.thumbnails.return_value.set.return_value.execute
+    ex.side_effect = [RuntimeError("503 backend"), None]
+    assert "thumb_error" not in run(thumbnail="t.jpg")[-1] and ex.call_count == 2
+    ex.side_effect = RuntimeError("HttpError 403 permissions")
+    assert "403" in run(thumbnail="t.jpg")[-1]["thumb_error"] and ex.call_count == 3

@@ -5,25 +5,48 @@
  "hook": "On Mars, the sunset is blue.",
  "hook_text": "MARS SUNSETS ARE BLUE",
  "hook_visual": "blue sunset mars",
+ "hook_clips": [
+  "pb:131037"
+ ],
  "claim": "Sunsets on Mars are blue",
  "lines": [
   {
    "text": "NASA's Curiosity rover photographed it in color in 2015. The sky glows blue around the setting Sun.",
    "visual": "mars rover",
+   "clips": [
+    "nasa:PIA19808",
+    "nasa:JPL-20210816-MSLf-0001-2160",
+    "pb:122544"
+   ],
    "label": "2015"
   },
   {
    "text": "The fine Martian dust is just the right size to let blue light through, and keep it close to the Sun.",
    "visual": "mars sunset blue sun",
+   "clips": [
+    "nasa:PIA26574",
+    "pb:387175",
+    "nasa:JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD"
+   ],
    "label": "FINE DUST"
   },
   {
    "text": "The rest of the sky turns yellow to orange, because the dust scatters those colors all over it.",
-   "visual": "mars surface sky rover"
+   "visual": "mars surface sky rover",
+   "clips": [
+    "pb:124078",
+    "nasa:PIA22486",
+    "pb:186203"
+   ]
   },
   {
    "text": "And the Sun itself looks smaller. Mars is about one and a half times farther out, so the Sun is only two thirds as wide.",
    "visual": "mars sunset curiosity rover",
+   "clips": [
+    "pb:223846",
+    "pb:149029",
+    "pb:184344"
+   ],
    "label": "2/3 AS WIDE"
   }
  ],

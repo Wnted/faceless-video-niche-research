@@ -5,28 +5,56 @@
  "hook": "Every year, the Moon drifts about an inch and a half farther from Earth.",
  "hook_text": "THE MOON IS LEAVING",
  "hook_visual": "full moon close up",
+ "hook_clips": [
+  "pb:209892"
+ ],
  "claim": "The Moon drifts about 1.5 inches (3.8 cm) farther from Earth every year",
  "lines": [
   {
    "text": "Scientists measure it by bouncing lasers off reflectors that Apollo astronauts left on the surface.",
-   "visual": "laser beam observatory night sky"
+   "visual": "laser beam observatory night sky",
+   "clips": [
+    "pb:14",
+    "nasa:as14-64-9127",
+    "pb:338880"
+   ]
   },
   {
    "text": "Since Apollo 11 landed in 1969, it has moved about seven feet farther away.",
    "visual": "moon orbit earth",
+   "clips": [
+    "nasa:6901000",
+    "nasa:as11-44-6553",
+    "pb:140728"
+   ],
    "label": "7 FEET"
   },
   {
    "text": "The tides cause it. They slow Earth's spin and push the Moon outward.",
-   "visual": "ocean tide waves"
+   "visual": "ocean tide waves",
+   "clips": [
+    "pb:158349",
+    "pb:65103",
+    "pb:201766"
+   ]
   },
   {
    "text": "That makes our days longer too, by about two thousandths of a second every century.",
-   "visual": "clock close up"
+   "visual": "clock close up",
+   "clips": [
+    "pb:197658",
+    "pb:224421",
+    "pb:55443"
+   ]
   },
   {
    "text": "So if you live to eighty, the Moon will be ten feet farther away than on the day you were born.",
    "visual": "full moon close up",
+   "clips": [
+    "pb:143598",
+    "pb:51659",
+    "pb:71663"
+   ],
    "label": "10 FEET"
   }
  ],

@@ -5,25 +5,48 @@
  "hook": "Saturn's main rings are only about 30 feet thick.",
  "hook_text": "ONLY 30 FEET THICK",
  "hook_visual": "saturn rings",
+ "hook_clips": [
+  "pb:389190"
+ ],
  "claim": "Saturn's main rings are only about 30 feet thick",
  "lines": [
   {
    "text": "The main rings stretch about 170,000 miles from edge to edge.",
    "visual": "saturn planet rings",
+   "clips": [
+    "pb:161333",
+    "pb:145736",
+    "pb:64798"
+   ],
    "label": "170,000 MILES"
   },
   {
    "text": "But the main rings are typically only about 30 feet thick, about the height of a three story house.",
    "visual": "three story house",
+   "clips": [
+    "pb:14476",
+    "pb:2504",
+    "pb:44457"
+   ],
    "label": "30 FEET"
   },
   {
    "text": "They're made of chunks of ice and rock. Most range from grains of dust to pieces as big as a house.",
-   "visual": "ice chunks floating"
+   "visual": "ice chunks floating",
+   "clips": [
+    "pb:129938",
+    "pb:56209",
+    "pb:213351"
+   ]
   },
   {
    "text": "A sheet of paper as thin for its size would be about 1.7 miles wide.",
    "visual": "sheet of white paper",
+   "clips": [
+    "pb:124522",
+    "pb:124523",
+    "pb:96573"
+   ],
    "label": "1.7 MILE PAPER"
   }
  ],

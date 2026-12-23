@@ -5,31 +5,60 @@
  "hook": "On Saturn's moon Titan, you could strap on wings and fly like a bird.",
  "hook_text": "HUMANS COULD FLY HERE",
  "hook_visual": "wingsuit flying",
+ "hook_clips": [
+  "pb:77235",
+  "nasa:PIA21624"
+ ],
  "claim": "On Titan a person could strap on wings and fly like a bird",
  "lines": [
   {
    "text": "Titan's air is about four times denser than ours, because it's so cold and under more pressure.",
    "visual": "thick hazy atmosphere",
+   "clips": [
+    "nasa:GSFC_20170728_Titan_m12467_Discovery_4k",
+    "pb:238406",
+    "pb:394268"
+   ],
    "label": "4X DENSER AIR"
   },
   {
    "text": "And its gravity is only about one seventh of Earth's.",
    "visual": "astronaut floating",
+   "clips": [
+    "pb:126662",
+    "pb:226200",
+    "pb:97979"
+   ],
    "label": "1/7 GRAVITY"
   },
   {
    "text": "Put those together, and the same wings need less than a fifth of the takeoff speed they need here.",
    "visual": "bird taking off slow motion",
+   "clips": [
+    "pb:136497",
+    "pb:161939",
+    "pb:138891"
+   ],
    "label": "1/5 THE SPEED"
   },
   {
    "text": "We did the math. With wings the size of a king bed, you'd lift off at about 9 miles per hour. On Earth, you'd need almost 50.",
    "visual": "wingsuit flying",
+   "clips": [
+    "pb:31179",
+    "pb:119741",
+    "pb:79806"
+   ],
    "label": "9 MPH TAKEOFF"
   },
   {
    "text": "Just wear a very warm suit. It's about minus 180 degrees Celsius.",
    "visual": "frozen icy landscape",
+   "clips": [
+    "pb:258856",
+    "pb:47615",
+    "pb:189881"
+   ],
    "label": "-180°C"
   }
  ],

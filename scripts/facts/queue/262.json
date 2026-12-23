@@ -5,31 +5,59 @@
  "hook": "In 1883, a volcano made a sound heard about 3,000 miles away.",
  "hook_text": "HEARD 3,000 MILES AWAY",
  "hook_visual": "volcano eruption",
+ "hook_clips": [
+  "pb:41159"
+ ],
  "claim": "Krakatoa's 1883 eruption was heard about 3,000 miles away",
  "lines": [
   {
    "text": "The Krakatoa volcano in Indonesia exploded. It's believed to be the loudest sound in human history.",
    "visual": "volcano island eruption",
+   "clips": [
+    "pb:44737",
+    "pb:30142",
+    "pb:92288"
+   ],
    "label": "1883"
   },
   {
    "text": "That's like a bang in New York being heard in Los Angeles, and still 500 miles out to sea.",
    "visual": "new york skyline",
+   "clips": [
+    "pb:231405",
+    "pb:29301",
+    "pb:360429"
+   ],
    "label": "3,000 MILES"
   },
   {
    "text": "Sound needs almost four hours to cover that distance. By the time they heard it, the explosion was long over.",
    "visual": "pocket watch ticking",
+   "clips": [
+    "pb:28035",
+    "pb:200245",
+    "pb:162759"
+   ],
    "label": "4 HOURS LATE"
   },
   {
    "text": "The pressure wave kept going. It circled the planet several times and moved barometers all over the world.",
    "visual": "barometer",
+   "clips": [
+    "pb:182161",
+    "pb:56751",
+    "pb:18933"
+   ],
    "label": "AROUND EARTH"
   },
   {
    "text": "The dust spread around the world too. In England, a poet wrote that the sunset looked like the glow of a great fire.",
-   "visual": "red sunset sky"
+   "visual": "red sunset sky",
+   "clips": [
+    "pb:124339",
+    "pb:267019",
+    "pb:103019"
+   ]
   }
  ],
  "insight": {

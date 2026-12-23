@@ -150,6 +150,7 @@ def main():
     ap.add_argument("--ending", choices=["loop", "comment_q"], default=None, help="facts + quiz trivia: force the ending arm (smoke test)")
     ap.add_argument("--cap-size", choices=["big", "small"], default=None, help="facts: force the cap_size arm (smoke test)")
     ap.add_argument("--visual-3d", choices=["off", "on"], default=None, help="facts: force the visual_3d arm (Blender space clips)")
+    ap.add_argument("--opening", choices=["std", "guess"], default=None, help="facts: force the opening arm on any script (smoke test only, never for an upload)")
     ap.add_argument("--arm", action="append", default=[], metavar="DIM=VALUE",
                     help="quiz: force an A/B arm, e.g. --arm voice=af_bella --arm count=4 (smoke tests / reviews)")
     a = ap.parse_args()
@@ -206,13 +207,16 @@ def main():
             # rows arm (worksheet only): 10 rows in 60-90 s vs 7 bigger ones in about 45 s. arms["hook"] stays the pack's title for 10.
             arms["rows"] = forced.get("rows") if forced.get("rows") in WS.ROWS else \
                 learn.choose({"rows": WS.ROWS}, random.Random(f"rows:{seed}"))["rows"]
+            # row1 test (learn.OPENING_TESTS): the first answer after the normal think time vs inside about 4 s. None = still queued.
+            r1 = forced.get("row1") if forced.get("row1") in WS.ROW1 else learn.opening_arm("row1", random.Random(f"row1:{seed}"))
+            if r1: arms["row1"] = r1
             n = int(arms["rows"])
             arms["end_cta"] = end_cta()
             fp = quiz_guard(arms, fmt, pack["titles"], seed, recent)
             qs = WS.pick_questions(pack, rng, n, opener=True)
             title = WS.for_rows(arms["hook"], n)
             dur = WS.build(title, qs, arms["voice"], mp4, tts_factory(), seed, music=arms["music"],
-                           hook_style=arms["hook_style"], ws_loop=arms["ws_loop"], end_cta=arms["end_cta"])
+                           hook_style=arms["hook_style"], ws_loop=arms["ws_loop"], end_cta=arms["end_cta"], row1=arms.get("row1", "std"))
             title, desc, cap, tags = WS.meta(pack, title, qs)
             extra = {"questions": [q["q"] for q in qs], "answers": [q["a"] for q in qs]}
         except Exception as e:  # a new format must never block the upload
@@ -433,12 +437,17 @@ def make_facts(a, seed, rng):
         arms["cap_size"] = a.cap_size or learn.choose({"cap_size": facts.CAP_SIZES}, rng, ch)["cap_size"]
     if ch == "facts" and "space" in str(sc.get("topic", "")).lower() and facts.has_3d(sc):  # A/B: Blender 3D space shots vs stock only
         arms["visual_3d"] = getattr(a, "visual_3d", None) or learn.choose({"visual_3d": ["off", "on"]}, rng, ch)["visual_3d"]
+    if ch == "facts": arms["pinned"] = facts.CS.pin_arm(sc)  # hand-picked clips or search: recorded for the reports, never randomised
+    if ch == "facts":  # first-seconds test (learn.OPENING_TESTS): today's start vs "Real or fake?", only on scripts that fit both
+        op = getattr(a, "opening", None) or (learn.opening_arm("opening", random.Random(f"opening:{seed}")) if facts.guess_ok(sc) else None)
+        if op: arms["opening"] = op
     def fp_of(p):
         cap, hook = facts.looks(p["seed"])
         if arms.get("cap_size") == "small": cap = "small"
         if arms.get("labels") == "on": cap = f"{cap}+labels"
         if arms.get("title_bar", "hook_card") != "hook_card": hook = f"{hook}|{arms['title_bar']}"
         if arms.get("ending") == "comment_q": hook = f"{hook}|cq"
+        if arms.get("opening") == "guess": hook = f"{hook}|guess"
         return guard.fingerprint(sc["title"], hook_layout=hook, caption_look=cap, voice=p["voice"], theme_format=p["style"],
                                  first_clip=facts.hook_visual(sc))
     arms, seed, fp = guarded(ch, arms, fp_of, {"voice": voices, "style": ["0", "1", "2"], "seed": None}, seed)
@@ -535,12 +544,14 @@ def make_facts(a, seed, rng):
     else:
         # Shorts: no spoken CTA, no "FACT n/N" pill (long-form keeps both via longform_facts.py)
         kw = dict(badge=None, cta=False, cap_size=arms.get("cap_size", "big"), title_bar=arms.get("title_bar", "hook_card"),
-                  labels=arms.get("labels", "off"), visual_3d=arms.get("visual_3d", "off"))
+                  labels=arms.get("labels", "off"), visual_3d=arms.get("visual_3d", "off"), opening=arms.get("opening", "std"))
         try:
             dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, ending=arms.get("ending", "loop"), **kw)
-        except Exception as e:  # fail soft: a broken comment-question ending falls back to today's loop ending
-            if arms.get("ending") != "comment_q": raise
-            print("ending comment_q failed, using loop:", str(e)[:160]); arms["ending"] = "loop"
+        except Exception as e:  # fail soft: a broken comment-question ending or opening falls back to today's loop ending and start
+            if arms.get("ending") != "comment_q" and kw["opening"] == "std": raise
+            print("ending / opening arm failed, using loop + std:", str(e)[:160]); kw["opening"] = "std"
+            if "ending" in arms: arms["ending"] = "loop"
+            if "opening" in arms: arms["opening"] = "std"
             dur = facts.build(sc, arms["voice"], int(arms["style"]), mp4, tts_factory(1.05), seed, **kw)
         if arms.get("visual_3d") == "on" and not facts.LAST_3D:  # Blender missing/failed: the viewer saw stock only
             print("visual_3d on but no 3D clip was used: recording the arm as off"); arms["visual_3d"] = "off"

@@ -6,34 +6,67 @@
  "hook_text": "NO PAIN, REAL DAMAGE",
  "pattern": "what_if",
  "hook_visual": "sun in sky",
+ "hook_clips": [
+  "pb:171851"
+ ],
  "claim": "Staring at the sun can damage your retina without any pain",
  "lines": [
   {
    "text": "Your eye works like a magnifying glass. It focuses sunlight onto the retina, a thin layer at the back.",
-   "visual": "magnifying glass sunlight"
+   "visual": "magnifying glass sunlight",
+   "clips": [
+    "pb:4753",
+    "pb:199039",
+    "pb:90233"
+   ]
   },
   {
    "text": "With a tiny two millimeter pupil, that light lands on a spot about 160 times smaller in area. That's 160 times more intense.",
    "visual": "bright sun",
+   "clips": [
+    "pb:6851",
+    "pb:159409",
+    "pb:3257"
+   ],
    "label": "160X"
   },
   {
    "text": "Your retina has no pain receptors, so nothing warns you while it happens.",
    "visual": "eye close up",
+   "clips": [
+    "pb:34848",
+    "pb:77006",
+    "pb:7806"
+   ],
    "label": "NO PAIN SIGNAL"
   },
   {
    "text": "Doctors call it solar retinopathy. Hours later, you may notice blurry vision or a blind spot right where you look.",
    "visual": "blurry vision",
+   "clips": [
+    "pb:6403",
+    "pb:3633",
+    "pb:148"
+   ],
    "label": "HOURS LATER"
   },
   {
    "text": "Most people recover within six months. Some keep the blind spot for years.",
-   "visual": "eye doctor exam"
+   "visual": "eye doctor exam",
+   "clips": [
+    "pb:78820",
+    "pb:21114",
+    "pb:49814"
+   ]
   },
   {
    "text": "So never look at the sun without proper eclipse glasses.",
-   "visual": "person shading eyes"
+   "visual": "person shading eyes",
+   "clips": [
+    "pb:129896",
+    "pb:370344",
+    "nasa:NHQ202106100003"
+   ]
   }
  ],
  "insight": {

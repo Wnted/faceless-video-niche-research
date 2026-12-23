@@ -55,6 +55,12 @@ TESTS = {"bible_theme": dict(share=0.3, n=8, format="worksheet", packs="bible_")
 # "only": the format is not in the normal draw until its n Shorts were made, or "untested first" would push it past its share.
 # find_it is judged by hand at 15 uploads: drop it if no Short passed 3,000 views at 72 h AND its engaged share is below emoji's,
 # else go on to 30; two or more over 3,000: double the share. With n=15 a weak hit rate can still be missed.
+# First-seconds tests (docs/retention-2026-12-23.md): two versions of the opening against each other, everything else as usual.
+# One at a time over ALL channels, in this order: a test starts when the one before it has n Shorts per version, and on the
+# quiz channel also only after its content tests (TESTS without "only"). The first version is the control. Versions are dealt
+# in random pairs, so both keep the same count. After n each, the dim is a normal arm (choose()); read it with opening_read().
+OPENING_TESTS = {"opening": dict(channel="facts", versions=("std", "guess"), n=12),  # facts: "Real or fake?" + answer stamp
+                 "row1": dict(channel="quiz", versions=("std", "fast"), n=12)}       # worksheet: first answer inside ~4 s
 LEN_BAND, LEN_PEERS = 1.35, 3  # retention is compared with videos of 1/1.35 to 1.35x the length, if at least 3 have data
 
 
@@ -101,6 +107,94 @@ def pick_test(made, rng=random):
         if x < TESTS[name]["share"]: return name
         x -= TESTS[name]["share"]
     return None
+
+
+def opening_counts(dim, made):
+    """{version: Shorts made} of one opening test."""
+    got = [(m.get("arms") or {}).get(dim) for m in made]
+    return {v: got.count(v) for v in OPENING_TESTS[dim]["versions"]}
+
+
+def opening_state(dim, made_of):
+    """"queued" / "running" / "done" for an opening test. made_of(channel) = that channel's state/made records."""
+    full = lambda d: min(opening_counts(d, made_of(OPENING_TESTS[d]["channel"])).values()) >= OPENING_TESTS[d]["n"]
+    if full(dim): return "done"
+    before = list(OPENING_TESTS)[:list(OPENING_TESTS).index(dim)]
+    if not all(full(d) for d in before): return "queued"
+    if OPENING_TESTS[dim]["channel"] == "quiz" and any(not TESTS[t].get("only") for t in running_tests(made_of("quiz"))): return "queued"
+    return "running"
+
+
+def load_made(channel):
+    p = sp("made", channel)
+    return json.loads(p.read_text()) if p.exists() else []
+
+
+def opening_arm(dim, rng=random, made_of=load_made):
+    """The version of an opening test for this Short, or None while the test is still queued (then no arm is recorded and the
+    Short is made as the control). Only call it for a Short that could carry either version. Never raises."""
+    try:
+        t = OPENING_TESTS[dim]; state = opening_state(dim, made_of)
+        if state == "queued": return None
+        if state == "done": return choose({dim: list(t["versions"])}, rng, t["channel"])[dim]
+        c = opening_counts(dim, made_of(t["channel"])); low = min(c.values())
+        return rng.choice([v for v in t["versions"] if c[v] == low])
+    except Exception as e:
+        print(f"{dim} test skipped: {str(e)[:100]}"); return None
+
+
+def opening_read(dim, vids):
+    """Reads an opening test on the engaged share (views that were not swiped away), the number closest to the first seconds.
+    None without data, else per version n, mean share, mean watch seconds per view (all views, swipes included), the
+    difference and the chance of a difference this big from shuffling the labels. verdict: "waiting" until both versions
+    have n measured Shorts. "keep <version>" needs p < 0.1 and no loss in seconds per view; else "no clear difference"."""
+    t = OPENING_TESTS[dim]; a, b = t["versions"]; g = {a: [], b: []}
+    for v in vids:
+        o = (v.get("arms") or {}).get(dim)
+        if o in g and not v.get("dud") and isinstance(v.get("eng_share"), (int, float)):
+            sec = v["view_s"] if isinstance(v.get("view_s"), (int, float)) else min(1.0, v["eng_share"]) * float(v.get("avg_s") or 0)
+            g[o].append((min(1.0, v["eng_share"]), sec))  # view_s = watch minutes / views (report.py); without it a slightly low estimate
+    if not g[a] and not g[b]: return None
+    mean = lambda xs: sum(xs) / len(xs) if xs else None
+    out = {"n": {o: len(x) for o, x in g.items()}, "need": t["n"], "share": {o: mean([y[0] for y in x]) for o, x in g.items()},
+           "sec": {o: mean([y[1] for y in x]) for o, x in g.items()}, "p": None, "verdict": "waiting"}
+    if not g[a] or not g[b]: return out
+    d = out["share"][b] - out["share"][a]; xs = [y[0] for y in g[a] + g[b]]; k, rng, hit, runs = len(g[a]), random.Random(0), 0, 4000
+    for _ in range(runs):
+        rng.shuffle(xs); hit += abs(mean(xs[k:]) - mean(xs[:k])) >= abs(d) - 1e-9
+    out["diff"], out["p"] = d, (hit + 1) / (runs + 1)
+    if min(out["n"].values()) >= t["n"]:
+        win, lose = (b, a) if d > 0 else (a, b)
+        out["verdict"] = f"keep {win}" if out["p"] < 0.1 and out["sec"][win] >= out["sec"][lose] else "no clear difference"
+    return out
+
+
+def opening_mix(dim, vids):
+    """How often each other arm option sits in each version (measured Shorts), only options that differ by 3 or more: with 12
+    against 12 such a lopsided arm can make a false verdict."""
+    t = OPENING_TESTS[dim]; a, b = t["versions"]; n = {}
+    for v in vids:
+        arms = v.get("arms") or {}
+        if arms.get(dim) not in (a, b) or v.get("dud") or not isinstance(v.get("eng_share"), (int, float)): continue
+        for k, o in arms.items():
+            if k != dim and k not in ("topic", "hook", "slot"): n.setdefault(f"{k}={o}", {a: 0, b: 0})[arms[dim]] += 1
+    return [f"{k} ({a} {c[a]}, {b} {c[b]})" for k, c in sorted(n.items()) if abs(c[a] - c[b]) >= 3]
+
+
+def opening_lines(dim, vids, made_of=load_made):
+    """Markdown lines about one opening test for state/report.md."""
+    t = OPENING_TESTS[dim]; c = opening_counts(dim, made_of(t["channel"])); r = opening_read(dim, vids)
+    out = [f"- **{dim}** ({t['channel']}, {opening_state(dim, made_of)}): made " + ", ".join(f"{v} {n} of {t['n']}" for v, n in c.items())]
+    if r:
+        for v in t["versions"]:
+            if r["n"][v]: out.append(f"  - {v}: engaged share {r['share'][v]:.0%}, {r['sec'][v]:.1f} s watched per view (n={r['n'][v]})")
+        out.append(f"  - verdict: {r['verdict']}" + (f" (difference {r['diff']:+.0%} for {t['versions'][1]}, p={r['p']:.2f})" if r["p"] is not None else ""))
+        mix = opening_mix(dim, vids)
+        if mix: out.append("  - uneven other arms, check before trusting the verdict: " + ", ".join(mix))
+        if r["verdict"] != "waiting" and dim not in FROZEN:
+            keep = r["verdict"][5:] if r["verdict"].startswith("keep ") else t["versions"][0]
+            out.append(f'  - to do: add "{dim}": "{keep}" to FROZEN in src/learn.py; until then both versions keep being made')
+    return out
 
 
 def draw_formats(made):
@@ -290,6 +384,8 @@ def update(channel="quiz"):
         ids = ",".join(v["id"] for v in ripe[i:i + 50])
         r = requests.get("https://www.googleapis.com/youtube/v3/videos",
                          params={"part": "statistics", "id": ids, "key": key}, timeout=30).json()
+        if "error" in r:  # quota or key trouble: writing now would empty the weights and every pick would fall back to chance
+            print(f"::error::[{channel}] YouTube gave no statistics, weights and records left as they are:", str(r["error"])[:200]); return
         for it in r.get("items", []):
             s = it["statistics"]
             raw[it["id"]] = int(s.get("viewCount", 0))  # kept for the hit rule (>= 3x channel median) and audits

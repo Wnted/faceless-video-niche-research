@@ -7,31 +7,61 @@
  "hook_text": "THERE IS NO GROUND",
  "pattern": "what_if",
  "hook_visual": "planet jupiter",
+ "hook_clips": [
+  "pb:55982",
+  "pb:42691"
+ ],
  "claim": "Jupiter has no solid ground to land on",
  "lines": [
   {
    "text": "Jupiter is a gas giant, made mostly of hydrogen and helium.",
    "visual": "jupiter clouds",
+   "clips": [
+    "pb:24858",
+    "pb:48563",
+    "pb:90182"
+   ],
    "label": "GAS GIANT"
   },
   {
    "text": "As you sank, the gas would slowly give way to liquid hydrogen. No surface, no landing.",
    "visual": "jupiter atmosphere storm",
+   "clips": [
+    "pb:186981",
+    "pb:26740",
+    "pb:103610"
+   ],
    "label": "NO SURFACE"
   },
   {
    "text": "Even deeper, hydrogen gets squeezed so hard that it turns into a metal.",
    "visual": "liquid metal mercury",
+   "clips": [
+    "pb:74457",
+    "pb:22008",
+    "pb:1085"
+   ],
    "label": "METAL HYDROGEN"
   },
   {
    "text": "In 1995 NASA's Galileo probe fell in, through winds of about 380 miles per hour. Its signal died at 21 times the air pressure on Earth.",
    "visual": "galileo space probe jupiter",
+   "clips": [
+    "pb:55982",
+    "pb:256756",
+    "pb:147155",
+    "pb:160178"
+   ],
    "label": "380 MPH WIND"
   },
   {
    "text": "It had covered less than one percent of the way to the center. In an elevator ride of a hundred floors, that's not even one floor.",
    "visual": "elevator floor numbers",
+   "clips": [
+    "pb:2334",
+    "pb:3735",
+    "pb:171138"
+   ],
    "label": "UNDER 1%"
   }
  ],
