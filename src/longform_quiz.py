@@ -4,7 +4,7 @@ Seasons (SEASONS, UTC, once each): Christmas Nov 15-Dec 24 (data/christmas_trivi
 after Christmas is made (data/newyear_trivia.json), Super Bowl Jan 10-Feb 14 (data/superbowl_trivia.json), then
 Valentine's Jan 10-Feb 14 (data/valentines_trivia.json), St. Patrick's Feb 15-Mar 17 (data/stpatricks_trivia.json),
 then Easter (4 weeks before -> Easter Sunday, computed per year; data/easter_trivia.json);
---special <season>|none forces / disables.
+--special <season>|none forces / disables. --special flags = the one-off with all 195 flags (src/flag_longform.py).
 
 Long-form pays far more per view than Shorts ($2-10/1k vs $0.03-0.07) and >8 min allows mid-roll ads.
 Usage: python src/longform_quiz.py [--out out] [--seed N] [--per-round 10] [--rounds 5] [--theme Space]
@@ -184,6 +184,8 @@ def thumbnail(path, hook, n, theme, rng, label="{n} QUESTIONS"):
 
 
 # Complete short wordings for the words_portrait thumbnail, which shows at most 5 words (it cut "CAN YOU BEAT"); others fit whole.
+# thumbs.style_quiz_grid, by episode number
+GRID_TEXT, GRID_TEXT_ES = ("WHICH STUMPS YOU?", "KNOW THEM ALL?"), ("¿CUÁL TE FALLA?", "¿LAS SABES TODAS?")
 THUMB_WORDS = {"Pon a prueba tu cerebro": "Prueba tu cerebro"}
 
 
@@ -958,6 +960,8 @@ SEASON_SPECS = {k: sp for k, sp, *_ in SEASONS}
 SEASON_MAKERS = {"christmas": lambda *a: make_christmas(*a), "newyear": lambda *a: make_newyear(*a),
                  "valentines": lambda *a: make_valentines(*a), "superbowl": lambda *a: make_superbowl(*a),
                  "stpatricks": lambda *a: make_stpatricks(*a), "easter": lambda *a: make_easter(*a)}
+# Episodes that only ever start by hand (--special <name>): never by date, never as a bandit arm, no fallback episode.
+ONE_OFFS = ("flags",)  # src/flag_longform.py: all 195 flags; blocked for upload until flag_longform.publish_block() says None
 _has = lambda made, tag: any(m.get("special") == tag or (m.get("arms") or {}).get("special") == tag for m in made)
 
 
@@ -1065,15 +1069,15 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4, jpg = out / f"longquiz-{stamp}.mp4", out / f"longquiz-{stamp}.jpg"
     dur, chapters = QT.build(rounds, theme, hook(rounds), voice, mp4, tts, seed, theme_i, no_easy, soon)
-    style = thumbs.pick_style(rng, "quiz")
-    if style == "split": style = "words_portrait"  # split cuts the text off at the edges
-    still = theme_still(theme, style); own = None
-    if still is None:  # a new theme without a picture yet
-        still = own = out / "lq-still.jpg"
-        thumb_still(own, THEMES[theme_i], np.random.default_rng(seed), style)
-    if not thumbs.safe_make(jpg, inf["thumb"], style, None, n, seed, thumb_text=inf["thumb"], frame=still):
-        thumbnail(jpg, inf["thumb"], n, THEMES[theme_i], np.random.default_rng(seed))
-    if own: own.unlink(missing_ok=True)
+    style = thumbs.try_subject(jpg, thumbs.grid_for(slug, ep), GRID_TEXT[ep % len(GRID_TEXT)], style="quiz_grid")
+    if not style:  # live run, pictures missing: the old style
+        style = thumbs.pick_style(); still = theme_still(theme, style); own = None
+        if still is None:  # a new theme without a picture yet
+            still = own = out / "lq-still.jpg"
+            thumb_still(own, THEMES[theme_i], np.random.default_rng(seed), style)
+        if not thumbs.safe_make(jpg, inf["thumb"], style, None, n, seed, thumb_text=inf["thumb"], frame=still):
+            thumbnail(jpg, inf["thumb"], n, THEMES[theme_i], np.random.default_rng(seed))
+        if own: own.unlink(missing_ok=True)
     lt, title = titles.pick(titles.QUIZ, rng, "quiz_long", **goal(rounds), theme=inf["adj"], about=inf["about"].title().replace("The ", "the "))
     arms = {"hook": hook_t, "voice": voice, "theme": str(theme_i), "format": "longform_native", "thumb_style": style,
             "lq_len": "std", "lt_title": lt, "quiz_theme": slug}
@@ -1117,10 +1121,11 @@ def main():
     ap.add_argument("--theme", default="auto", help='standard episode: a theme of data/original_trivia.json ("Space"); auto = the next one '
                     "with enough unused questions; none = the old mixed episode")
     ap.add_argument("--min-sec", type=float, default=None); ap.add_argument("--max-sec", type=float, default=None)
-    ap.add_argument("--special", default="auto", choices=["auto", "none"] + [k for k, *_ in SEASONS],
+    ap.add_argument("--special", default="auto", choices=["auto", "none"] + [k for k, *_ in SEASONS] + list(ONE_OFFS),
                     help="auto = one episode per season (SEASONS, UTC): Christmas Nov 15-Dec 24, New Year's Eve Dec 21-Jan 1 "
                          "(after Christmas), Super Bowl then Valentine's Jan 10-Feb 14, St. Patrick's Feb 15-Mar 17, Easter "
-                         "(4 weeks before -> Easter Sunday); a season name = force it; none = never")
+                         "(4 weeks before -> Easter Sunday); a season name = force it; none = never; "
+                         "flags = the one-off with all 195 flags (src/flag_longform.py)")
     a = ap.parse_args()
     import learn
     from make_video import tts_factory
@@ -1131,6 +1136,10 @@ def main():
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
     now = dt.datetime.now(dt.timezone.utc)
+    if a.special in ONE_OFFS:
+        import flag_longform
+        (ROOT / a.out).mkdir(exist_ok=True)
+        return flag_longform.make(a, seed, rng, ep, made, made_p, ROOT / a.out, now)
     kind = season_due(now, made, a.special, lang)
     if kind:
         import os
@@ -1182,7 +1191,7 @@ def main():
             print("no theme with enough unused questions left: old mixed episode")
         except Exception as e:  # fail soft: never lose the upload (test renders and a theme asked for by name fail loudly)
             import os, traceback; traceback.print_exc()
-            if os.environ.get("TEST") == "true" or a.theme != "auto": raise
+            if os.environ.get("TEST") == "true" or a.theme != "auto" or isinstance(e, thumbs.SubjectError): raise  # SubjectError: dry runs only
             print("themed -> mixed episode:", str(e)[:300])
             for f in out.glob("longquiz-*"): f.unlink()
     for key, v in LENGTHS[length].items():  # explicit flags (test renders) override the arm's numbers
@@ -1232,17 +1241,18 @@ def main():
             raise SystemExit(f"could not fit {a.min_sec}-{a.max_sec} s (last plan {est:.0f} s)")
     n = sum(len(q) for _, q in rounds)
     dur, chapters = build(rounds, hook, voice, mp4, tts, seed, theme, es=es)
-    thumb_style = thumbs.pick_style(rng, "quiz")  # arm: CTR decides the style over time
-    if thumb_style == "split": thumb_style = "words_portrait"  # split cuts our hooks off at the edges; arms store what is shown
-    still = out / "lq-still.jpg"
-    try: thumb_still(still, THEMES[theme % len(THEMES)], np.random.default_rng(seed), thumb_style)
-    except Exception as e: print("thumb still failed:", str(e)[:200])
-    ok = thumbs.safe_make(jpg, hook, thumb_style, None, es["thumb_n"].format(n=n) if es else n, seed,
-                          thumb_text=THUMB_WORDS.get(hook, hook), frame=still)  # no video: never a text card
-    still.unlink(missing_ok=True)
-    if not ok:
-        thumbnail(jpg, hook, n, THEMES[theme % len(THEMES)], np.random.default_rng(seed),
-                  es["thumb_n"] if es else "{n} QUESTIONS")  # old thumbnail as fallback
+    grid_text = GRID_TEXT_ES if es else GRID_TEXT
+    thumb_style = thumbs.try_subject(jpg, thumbs.grid_for(None, ep), grid_text[ep % len(grid_text)], style="quiz_grid")
+    if not thumb_style:  # live run, pictures missing: the old style
+        thumb_style, still = thumbs.pick_style(), out / "lq-still.jpg"
+        try: thumb_still(still, THEMES[theme % len(THEMES)], np.random.default_rng(seed), thumb_style)
+        except Exception as e: print("thumb still failed:", str(e)[:200])
+        ok = thumbs.safe_make(jpg, hook, thumb_style, None, es["thumb_n"].format(n=n) if es else n, seed,
+                              thumb_text=THUMB_WORDS.get(hook, hook), frame=still)  # no video: never a text card
+        still.unlink(missing_ok=True)
+        if not ok:
+            thumbnail(jpg, hook, n, THEMES[theme % len(THEMES)], np.random.default_rng(seed),
+                      es["thumb_n"] if es else "{n} QUESTIONS")  # old thumbnail as fallback
     lt = None
     tn = titles.clean_count(n)  # clean number, never above the real count (96 -> "90+")
     if es: title = f"{tn} Preguntas de Cultura General - {hook} | Quiz #{ep}"[:100]

@@ -1,7 +1,8 @@
 # A Slow Tour of Every Planet
 title: A Slow Tour of Every Planet, Mercury to Neptune | {length} Space Documentary for Sleep
 alt_title: Eight Planets, One Long Trip Outward From the Sun | {length} Space Documentary for Sleep
-thumb_text: EVERY PLANET, SLOWLY
+thumb_text: NO TWO ALIKE
+thumb_subject: saturn
 order: 10
 intro: There are eight planets in our solar system, and tonight we will pass every one of them, in order, moving away from the Sun the whole time. We will not hurry. At each stop I will tell you how long the sunlight there has been on the road, because the light is making the same trip that we are.
 intro_visual: Solar System planets NASA illustration
