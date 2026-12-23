@@ -31,8 +31,7 @@
    "text": "At first nothing happens. Symptoms can take one to eight hours to start.",
    "visual": "clock",
    "clips": [
-    "pb:15604",
-    "pb:8503"
+    "pb:15604"
    ],
    "label": "1-8 HOURS"
   },
@@ -40,8 +39,8 @@
    "text": "Then come a pounding heart, a feeling of doom, and sometimes hallucinations. People end up in the emergency room.",
    "visual": "dizzy person",
    "clips": [
-    "pb:8449",
-    "pb:312400"
+    "pb:312400",
+    "pb:27385"
    ]
   },
   {

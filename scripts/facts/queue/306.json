@@ -25,9 +25,9 @@
    "text": "Then day turns to night. Within three seconds the Moon goes dark too, because it only reflects sunlight. Jupiter keeps shining for over an hour.",
    "visual": "full moon dark night sky",
    "clips": [
-    "pb:205561",
     "pb:124373",
-    "pb:160398"
+    "pb:160398",
+    "pb:205561"
    ],
    "visual2": "jupiter planet",
    "label": "MOON: 3 SECONDS"

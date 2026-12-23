@@ -8,7 +8,7 @@
  "pattern": "what_if",
  "hook_visual": "glass of water",
  "hook_clips": [
-  "pb:3697",
+  "pb:209665",
   "pb:118041"
  ],
  "claim": "Drinking too much water too fast can dilute your blood salt dangerously",
@@ -35,8 +35,9 @@
    "text": "Say you drink five liters in two hours. About three stay in your body.",
    "visual": "water bottles",
    "clips": [
-    "pb:82261",
-    "pb:133507"
+    "pb:118041",
+    "pb:133507",
+    "pb:81173"
    ],
    "label": "3 LITERS STAY"
   },
@@ -55,7 +56,6 @@
    "visual": "marathon runners",
    "clips": [
     "pb:19822",
-    "pb:15748",
     "pb:8025"
    ],
    "label": "HYPONATREMIA"
@@ -64,8 +64,8 @@
    "text": "The simple fix researchers suggest is to drink when you feel thirsty, not by the clock.",
    "visual": "drinking water",
    "clips": [
-    "pb:19258",
-    "pb:8281"
+    "pb:8281",
+    "pb:19258"
    ]
   }
  ],

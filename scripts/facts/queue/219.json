@@ -16,9 +16,9 @@
    "text": "Carrots are full of beta carotene, the pigment that makes them orange.",
    "visual": "sliced carrots",
    "clips": [
-    "pb:61678",
     "pb:197190",
-    "pb:79891"
+    "pb:79891",
+    "pb:61678"
    ],
    "label": "BETA CAROTENE"
   },
@@ -26,7 +26,6 @@
    "text": "Eat a lot, and it shows up where your skin is thickest. Palms, soles, and the folds around your nose.",
    "visual": "palms of hands",
    "clips": [
-    "pb:42419",
     "pb:130395",
     "pb:83546"
    ],
@@ -37,8 +36,7 @@
    "visual": "carrot juice",
    "clips": [
     "pb:350127",
-    "pb:11547",
-    "pb:49809"
+    "pb:11547"
    ],
    "label": "20 MG DAILY"
   },
