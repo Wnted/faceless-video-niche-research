@@ -6,6 +6,7 @@ name: clip-candidates
 #   (gh release download uses GraphQL, which is blocked in Claude cloud sessions). Delete the draft when done.
 # No --target on the release: two branch runs with --target got HTTP 403, the same run without it worked (cause not confirmed).
 on:
+  push: {branches: [sprint/space-followups-dry]}
   workflow_dispatch:
     inputs:
       ids: {description: 'Script ids, comma separated (153,257 / 013 / 002)', required: true, type: string}
@@ -14,13 +15,14 @@ on:
       mode: {description: 'sheets = candidate clips, render = dry render', default: sheets, type: choice, options: [sheets, render]}
       pins: {description: 'render: pins file in the repo (empty = the clips already in the scripts)', default: '', type: string}
 permissions: {contents: write}
-concurrency: {group: clip-candidates}   # one at a time: they share the hourly Pexels allowance
+concurrency: {group: space-followups-dry}   # own group: this branch asks Pixabay only, not the shared Pexels allowance
+#   # one at a time: they share the hourly Pexels allowance
 env:
-  IDS: ${{ inputs.ids }}
-  KIND: ${{ inputs.kind }}
-  CHANNEL: ${{ inputs.channel }}
-  MODE: ${{ inputs.mode }}
-  PINS: ${{ inputs.pins }}
+  IDS: '331,332,333,334,335,336'
+  KIND: shorts
+  CHANNEL: facts
+  MODE: sheets
+  PINS: ''
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -35,7 +37,7 @@ jobs:
         with: {path: .cache/clips, key: "clip-searches-${{ github.run_id }}", restore-keys: clip-searches-}
       - name: Candidate sheets
         if: env.MODE == 'sheets'
-        env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
+        env: {PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: python tools/clip_candidates.py sheets --kind "$KIND" --channel "$CHANNEL" --ids "$IDS" --out out
       - uses: actions/cache/save@v4
         if: always() && env.MODE == 'sheets'
@@ -45,7 +47,7 @@ jobs:
         with: {path: models, key: kokoro-v1.0-int8}
       - name: Dry render
         if: env.MODE == 'render'
-        env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
+        env: {PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: |
           mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
