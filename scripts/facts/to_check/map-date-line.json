@@ -70,7 +70,7 @@
   "date-line-hook": {
    "scene": "zoom",
    "to": [
-    65.79,
+    65.775,
     -168.98
    ],
    "from": [
@@ -120,7 +120,7 @@
   "date-line-islands": {
    "scene": "zoom",
    "to": [
-    65.79,
+    65.765,
     -168.98
    ],
    "from": [
@@ -128,13 +128,13 @@
     -169
    ],
    "start_km": 900,
-   "km": 26,
+   "km": 27,
    "detail": "bering",
    "items": [
     {
      "t": "text",
      "at": [
-      65.735,
+      65.742,
       -168.93
      ],
      "name": "LITTLE DIOMEDE (USA)",
@@ -156,7 +156,7 @@
   "date-line-line": {
    "scene": "borders",
    "at": [
-    65.79,
+    65.775,
     -168.98
    ],
    "detail": "bering",
@@ -187,7 +187,7 @@
   "date-line-cross": {
    "scene": "borders",
    "at": [
-    65.79,
+    65.765,
     -168.98
    ],
    "detail": "bering",
@@ -211,8 +211,8 @@
     {
      "t": "text",
      "at": [
-      65.755,
-      -169.13
+      65.752,
+      -169.09
      ],
      "name": "TOMORROW",
      "color": "yellow",
@@ -222,8 +222,8 @@
     {
      "t": "text",
      "at": [
-      65.725,
-      -168.89
+      65.738,
+      -168.9
      ],
      "name": "TODAY",
      "color": "cyan",
@@ -264,7 +264,7 @@
    "scene": "route",
    "still": true,
    "at": [
-    65.79,
+    65.775,
     -168.98
    ],
    "detail": "bering",

@@ -57,6 +57,12 @@ def test_labels_stay_inside_the_safe_area(wide):
     assert seen > 200
 
 
+def test_no_name_stands_where_the_spoken_words_are_shown():
+    for k, s in SCENES.items():
+        for u in (.3, .7, 1):
+            for text, (_, y0, _, y1) in M.frame(s, u, 6 * u, 1080, 1920, 1.0, .25).texts: assert y1 <= M.CAPTIONS[0] + 1 or y0 >= M.CAPTIONS[1] - 1, (k, text)
+
+
 def test_scenes_of_the_stories_can_be_drawn_and_names_do_not_overlap():
     for k, s in SCENES.items(): assert M.problems(s) == [], k
 
