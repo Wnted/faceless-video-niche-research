@@ -258,14 +258,14 @@
  {
   "id": "screen-16",
   "theme": "Movies and TV",
-  "q": "Whose museum steps does Rocky run up in the 1976 film?",
+  "q": "Which city's museum steps does Rocky run up in 1976?",
   "options": [
-   "Boston's",
-   "Chicago's",
-   "New York's",
-   "Philadelphia's"
+   "Boston",
+   "Chicago",
+   "New York",
+   "Philadelphia"
   ],
-  "answer": "Philadelphia's",
+  "answer": "Philadelphia",
   "difficulty": 1,
   "why": "It was one of the first big films to use a camera mount that stays smooth on stairs.",
   "source": "https://en.wikipedia.org/wiki/Rocky_Steps",
@@ -535,10 +535,10 @@
   "theme": "Movies and TV",
   "q": "What did SpongeBob's creator teach before making cartoons?",
   "options": [
-   "Cooking",
    "Marine biology",
-   "Music",
-   "Swimming"
+   "Music theory",
+   "Pastry making",
+   "Scuba diving"
   ],
   "answer": "Marine biology",
   "difficulty": 2,
@@ -654,7 +654,7 @@
  {
   "id": "screen-39",
   "theme": "Movies and TV",
-  "q": "What forced the first Tin Man actor out of The Wizard of Oz?",
+  "q": "What forced the first Tin Man out of The Wizard of Oz?",
   "options": [
    "A broken leg",
    "A pay dispute",
