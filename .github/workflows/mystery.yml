@@ -51,7 +51,10 @@ jobs:
       - name: Dry run, copy for review on a DRAFT release (cloud sessions cannot download artifacts)
         if: env.UPLOAD != 'true'
         env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "mystery-dry-${{ github.run_id }}-${{ matrix.kind }}" out/* --draft --title "mystery dry run ${{ github.run_id }} ${{ matrix.kind }}" --notes "review files, safe to delete"
+        run: |   # keeps only the newest review copy per kind: older mystery-dry drafts are removed, nothing else
+          gh release create "mystery-dry-${{ github.run_id }}-${{ matrix.kind }}" out/* --draft --title "mystery dry run ${{ github.run_id }} ${{ matrix.kind }}" --notes "review files, safe to delete"
+          gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[] | select(.draft and (.tag_name | test("^mystery-dry-[0-9]+-${{ matrix.kind }}$")) and ((.tag_name | split("-")[2] | tonumber) < ${{ github.run_id }})) | .id' \
+            | while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id" || echo "::warning::old draft $id not removed"; done
       - name: Upload to YouTube
         if: env.UPLOAD == 'true'
         env:

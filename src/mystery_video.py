@@ -177,8 +177,12 @@ def draw_exhibit(cid):
         d.rounded_rectangle((250, 40, 350, 150), 16, fill=(150, 116, 60)); [d.line((250, y, 350, y), fill=dk, width=6) for y in (70, 96, 122)]
         d.ellipse((180, 130, 420, 430), fill=(255, 224, 150)); d.polygon([(286, 424), (314, 424), (300, 462)], fill=(255, 224, 150)); d.line([(270, 150), (250, 300), (280, 350), (300, 280), (320, 350), (350, 300), (330, 150)], fill=(226, 104, 30), width=8, joint="curve")
     elif cid == "leech":
-        d.ellipse((60, 430, 540, 550), fill=(116, 82, 50)); [d.rounded_rectangle((x - 34, 280, x + 34, 470), 14, fill=(196, 224, 226), outline=(120, 160, 164), width=5) for x in (110, 205, 300, 395, 490)]
-        for x, k in ((110, 0), (205, 40), (300, 80), (395, 30), (490, 60)): d.line([(x - 10, 450 - k), (x + 10, 425 - k), (x - 8, 400 - k)], fill=(70, 50, 44), width=16, joint="curve"); d.line((x, 280, 300 + (x - 300) * 0.4, 180), fill=BRASS, width=6)
+        d.ellipse((20, 420, 580, 560), fill=(116, 82, 50))  # twelve bottles, as the fact text says: six behind, six in front
+        for n in range(12):
+            back = n < 6; x = 95 + n * 82 if back else 65 + (n - 6) * 94; y0, y1, w = (266, 400, 27) if back else (330, 505, 33); up = (n * 37) % 70
+            d.line((x, y0, 300 + (x - 300) * 0.4, 180), fill=BRASS, width=5)
+            d.rounded_rectangle((x - w, y0, x + w, y1), 12, fill=(170, 202, 206) if back else (196, 224, 226), outline=(120, 160, 164), width=5)
+            b = y1 - 14 - up; d.line([(x - 9, b), (x + 9, b - 20), (x - 7, b - 42)], fill=(70, 50, 44), width=13, joint="curve")
         d.pieslice((200, 60, 400, 290), 180, 360, fill=BRASS); d.rectangle((190, 170, 410, 194), fill=R.darken(BRASS, 0.2)); d.ellipse((282, 186, 318, 222), fill=dk)
     elif cid == "voynich":
         d.polygon([(50, 150), (300, 190), (300, 510), (50, 460)], fill=(232, 212, 166)); d.polygon([(550, 150), (300, 190), (300, 510), (550, 460)], fill=(220, 198, 150))
@@ -232,6 +236,13 @@ def wall(w, h):
 
 
 @lru_cache(None)
+def flashlight(size):
+    """Soft round light spot (paste mask)."""
+    m = Image.new("L", (size, size), 0); q = size // 5; ImageDraw.Draw(m).ellipse((q, q, size - q, size - q), fill=62)
+    return m.filter(ImageFilter.GaussianBlur(size // 14))
+
+
+@lru_cache(None)
 def vitrine(size, label):
     """Glass display case with a handwritten placard (exhibit is pasted separately so it can sway)."""
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0)); d = ImageDraw.Draw(im); s = size
@@ -254,7 +265,7 @@ class Look:
             self.clues = (1225, 122, 1872, 946); self.cap = (50, 956, 1872, 1064); self.cap_f, self.clue_f, self.chip_f, self.tag_f = 42, 40, 36, 24
         else:  # clues and captions end at 960: the like and comment buttons cover the right edge
             self.board = (50, 306, 1030, 894); self.name_w = 180; self.answer = (50, 906, 1030, 984); self.links = None
-            self.clues = (50, 996, 960, 1374); self.cap = (50, 1386, 960, 1592); self.cap_f, self.clue_f, self.chip_f, self.tag_f = 54, 40, 38, 30
+            self.clues = (50, 996, 960, 1374); self.cap = (50, 1386, 960, 1592); self.cap_f, self.clue_f, self.chip_f, self.tag_f = 54, 40, 38, 34
 
 
 def text_box(d, box, text, weight, size, fill, max_lines, center=True, min_size=28, gap=1.2):
@@ -420,7 +431,7 @@ def plan(cases, k, tts):
     for i, c in enumerate(cases):
         marks.append((say.t if i else 0.0, f"Case {i + 1}: {c['title']} ({c['difficulty']})")); segs += plan_case(c, k, say, i, len(cases))
     if k.long:
-        for i, s in enumerate(OUTRO): d = say(s); segs.append(dict(kind="outro", dur=d + (0.3 if i < len(OUTRO) - 1 else 5.0), text=s, i=i, cases=cases)); say.t += segs[-1]["dur"]
+        for i, s in enumerate(OUTRO): d = say(s); segs.append(dict(kind="outro", dur=d + (0.3 if i < len(OUTRO) - 1 else 3.5), text=s, i=i, cases=cases)); say.t += segs[-1]["dur"]
     t = 0.0
     for s in segs: s["start"] = t; t += s["dur"]
     return segs, marks, say, t
@@ -531,7 +542,7 @@ class Painter:
         elif kd == "clue": im = self.case_frame(seg, seg["i"] + 1, (seg["i"] + 1,))
         elif kd == "solve": im = self.case_frame(seg, 99, ())
         elif kd == "think":
-            c = seg["case"]; cap = c["question"] if state == 0 else f"HINT {state}: {c['hints'][state - 1]}"
+            c = seg["case"]; cap = f"HINT {state}: {c['hints'][state - 1]}" if state else c["question"] if self.k.long else seg["text"]  # Shorts: the words that are spoken
             im = self.case_frame(seg, 99, (), cap=cap, capcol=(255, 255, 255) if state == 0 else (255, 220, 140))
         else: im = self.case_frame(seg, 99, seg["uses"], after=bool(state))
         self.cache[key] = im
@@ -546,12 +557,14 @@ class Painter:
         if kd == "step" and state and lt < seg["at"] + 0.25: im = Image.blend(self.base(seg, 0), im, A.prog(lt, seg["at"], 0.25))
         elif prev is not None and lt < 0.22: im = Image.blend(prev, im, A.prog(lt, 0, 0.22))
         im = im.copy()
-        if kd == "hook":  # a red ring jumps from suspect to suspect from the first frame
-            n = len(seg["case"]["suspects"]); cx = 40 + 1000 * (int(lt / 0.35) % n + 0.5) / n; ImageDraw.Draw(im).ellipse((cx - 97, 1310, cx + 97, 1504), outline=RED, width=14)
-        if kd == "intro":  # the light moves over the six exhibits
+        if kd == "hook":  # from the first frame: a flashlight sweeps over the case, a red ring jumps from suspect to suspect and the lit one pops up
+            im.paste((255, 236, 180), (int(540 + 330 * math.sin(lt * 1.9 - 0.9)) - 480, 150), flashlight(960))
+            S = seg["case"]["suspects"]; n = len(S); q = int(lt / 0.5) % n; cx = int(40 + 1000 * (q + 0.5) / n); z = int(170 + 26 * A.ease_out_back(A.prog(lt % 0.5, 0, 0.2))) // 2 * 2
+            a = avatar(S[q]["id"], z); im.paste(a, (cx - z // 2, 1492 - z), a); ImageDraw.Draw(im).ellipse((cx - z // 2 - 12, 1480 - z, cx + z // 2 + 12, 1504), outline=RED, width=14)
+        if kd in ("intro", "outro"):  # the light moves over the six exhibits
             i = int(T / 0.6) % len(seg["cases"]); x, y = 330 + (i % 3) * 430, 180 + (i // 3) * 385; ImageDraw.Draw(im).rounded_rectangle((x + 14, y, x + 356, y + 304), 16, outline=RED, width=10)
         if kd in ("hook", "title", "story", "fact"):
-            x, y, s = self.case_pos(); e = exhibit(seg["case"]["id"], int(s * 0.68)); im.paste(e, (int(x + s * 0.16), int(y + s * 0.075 + 9 * math.sin(T * 1.7) - (0 if k.long else 50 * (1 - A.ease_out_back(A.prog(T, 0, 0.6)))))), e)
+            x, y, s = self.case_pos(); e = exhibit(seg["case"]["id"], (z := int(s * (0.68 + (0.05 * A.prog(lt, 0, seg["dur"]) if kd == "hook" else 0.05 * (1 - A.prog(lt, 0, 0.5)) if prev is not None and not k.long and kd == "story" and seg["i"] == 0 else 0))))); im.paste(e, (int(x + (s - z) / 2), int(y + s * 0.075 + 9 * math.sin(T * 1.7) - (0 if k.long else 50 * (1 - A.ease_out_back(A.prog(T, 0, 0.6)))))), e)
         if kd == "step" and state and lt < seg["at"] + 0.7:  # new matches pulse once
             d = ImageDraw.Draw(im); g = int(26 * (1 - A.prog(lt, seg["at"], 0.7)))
             for s, x in seg["new"]:

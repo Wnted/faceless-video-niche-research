@@ -207,3 +207,18 @@ def test_a_mystery_short_waits_for_the_quiz_short_of_the_last_slot(monkeypatch):
     assert "slot is not out" in V.short_wait(now, [v("2026-12-26T01:00:00+00:00", "mystery")])
     assert "under 5 h" in V.short_wait(now, [v("2026-12-26T04:00:00+00:00")])
     assert V.short_wait(now, [v("2026-12-26T02:30:00+00:00")]) is None
+
+
+# ---- review fixes 2026-12-23 ----
+def test_a_short_shows_the_words_it_speaks_and_moves_in_the_first_second():
+    import numpy as np
+    k = V.Look("short"); segs, _, _, total = V.plan([BY["bulb"]], k, None); V.prepare(segs); P = V.Painter(k, 1); caps = []
+    P.caption = lambda im, text, *a, **kw: caps.append(text)
+    think = next(s for s in segs if s["kind"] == "think"); P.frame(think, 1.0, think["start"], total, None); assert caps == [think["text"]]
+    a, b = (np.asarray(P.frame(segs[0], t, t, total, None).convert("L").resize((108, 192)), dtype=int) for t in (0.7, 1.2))
+    assert (abs(a - b) > 6).mean() > 0.05  # the light and the lit suspect, not only the progress bar
+
+
+def test_dry_run_cleanup_only_touches_older_mystery_drafts():
+    y = (ROOT / ".github/workflows/mystery.yml").read_text(); step = y[y.index("- name: Dry run, copy"):y.index("- name: Upload to YouTube")]
+    assert "if: env.UPLOAD != 'true'" in step and "select(.draft and" in step and "^mystery-dry-[0-9]+-" in step and y.count("-X DELETE") == 1
