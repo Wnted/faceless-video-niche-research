@@ -1055,7 +1055,7 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
     soon = f"{QT.info(rest[0])['adj']} Quiz" if rest else None
     hook_t, voice, theme_i = rng.choice(QT.HOOKS), rng.choice(VOICES), rng.randrange(len(THEMES))
     goal = lambda rs: dict(n=sum(len(r["qs"]) for r in rs), p=QT.points(rs), g=round(QT.points(rs) * 0.8))
-    hook = lambda rs: hook_t.format(adj=inf["adj"].lower(), **goal(rs))
+    hook = lambda rs: hook_t.format(adj=inf.get("low", inf["adj"].lower()), **goal(rs))
     raw, memo = tts_factory(1.1), {}
     def tts(text, v):
         if (text, v) not in memo: memo[(text, v)] = raw(text, v)
