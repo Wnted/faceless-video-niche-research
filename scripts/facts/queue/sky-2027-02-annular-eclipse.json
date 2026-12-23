@@ -1,0 +1,107 @@
+{
+ "id": "sky-2027-02-annular-eclipse",
+ "topic": "space, Earth and extreme nature",
+ "title": "A Ring of Fire Crosses the Sky on February 6",
+ "hook": "On February 6, the Sun becomes a ring.",
+ "hook_text": "THE SUN BECOMES A RING",
+ "pattern": "hidden_story",
+ "hook_visual": "annular solar eclipse",
+ "claim": "On 6 February 2027 an annular solar eclipse turns the Sun into a ring for up to 7 minutes 51 seconds",
+ "post_from": "2027-01-27",
+ "post_until": "2027-01-30",
+ "lines": [
+  {
+   "text": "The Moon passes in front of the Sun, but it is too far away to cover it. A bright ring stays, for up to seven minutes and fifty one seconds.",
+   "visual": "annular solar eclipse",
+   "visual2": "ring of fire eclipse",
+   "label": "7M 51S"
+  },
+  {
+   "text": "The Moon hides about 86 percent of the Sun. The last 14 percent is the ring.",
+   "visual": "annular solar eclipse",
+   "visual2": "partial solar eclipse",
+   "label": "86% HIDDEN"
+  },
+  {
+   "text": "Who can see the ring? Parts of Chile, Argentina and Uruguay, and the coast of West Africa near sunset.",
+   "visual": "argentina coast",
+   "visual2": "west africa beach sunset",
+   "label": "WHO SEES IT"
+  },
+  {
+   "text": "But never look without proper eclipse glasses, not even at the ring. With this kind of eclipse there is no safe moment.",
+   "visual": "solar eclipse glasses",
+   "visual2": "person eclipse glasses",
+   "label": "GLASSES ON"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "magnitude 0.928 = the Moon looks 0.928 times as wide as the Sun; 0.928 x 0.928 = 0.861 = 86 percent of the area, 14 percent left"
+ },
+ "sources": [
+  {
+   "name": "NASA/TP-2009-214174, Five Millennium Catalog of Solar Eclipses (Espenak and Meeus), catalogue table",
+   "url": "https://ntrs.nasa.gov/citations/20090028005",
+   "lines": [
+    0,
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Future Eclipses",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/",
+   "lines": [
+    0,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Eclipses and the Moon",
+   "url": "https://science.nasa.gov/moon/eclipses/",
+   "lines": [
+    0,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Annular Eclipse",
+   "url": "https://science.nasa.gov/resource/annular-eclipse/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Eclipse Viewing Safety",
+   "url": "https://science.nasa.gov/eclipses/safety/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, 2023 Annular Eclipse (safety)",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2023/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer: every listed page read on 2026-12-23; dates, distances and angles recomputed with two independent ephemerides (JPL DE421 and astronomy-engine)",
+  "note": "Catalogue entry 9567: 2027 Feb 06, annular, magnitude 0.9281, 07m51s, longest point in the South Atlantic at 31.3S 48.5W (on land up to about 7.5 minutes, hence 'up to'). Eye safety follows NASA: glasses that meet ISO 12312-2 the whole time.",
+  "changed": [
+   "line 3: 'Who can see the ring? Southern Chile, Argentina, Uruguay, and the coast of West Africa near sunset.' -> 'Who can see the ring? Parts of Chile, Argentina and Uruguay, and the coast of West Africa near sunset.'",
+   "line 4: 'But never look without certified eclipse glasses, not even at the ring. With this kind of eclipse there is no safe moment.' -> 'But never look without proper eclipse glasses, not even at the ring. With this kind of eclipse there is no safe moment.'",
+   "sources: pages that could not be opened were replaced by pages that were read"
+  ]
+ }
+}
