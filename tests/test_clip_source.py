@@ -1,4 +1,5 @@
 """Exact clips per line (src/clip_source.py) and their use in facts.build / scene.still. No network: HTTP is faked."""
+import importlib.util
 import json, random, subprocess, sys
 from pathlib import Path
 import numpy as np
@@ -402,3 +403,11 @@ def test_proof_pins_belong_to_their_words():
         s = CC.with_pins(sc, pins); assert s["hook_clips"] and all(l["clips"] for l in s["lines"])
         sc["lines"][0]["text"] += " Reworded."
         with pytest.raises(SystemExit): CC.with_pins(sc, pins)
+
+
+def test_sheet_skips_a_time_after_the_last_frame(tmp_path):
+    v = tmp_path / "v.mp4"  # picture ends at 2.0 s, sound a little later, as in a 12.0 s quiz sampled at 12 s
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=90x160:d=2:r=30", "-f", "lavfi", "-i", "sine=d=2.05",
+                    "-pix_fmt", "yuv420p", str(v)], check=True)
+    cs = importlib.util.module_from_spec(s := importlib.util.spec_from_file_location("cs_t", CS.ROOT / "tools/contact_sheet.py")); s.loader.exec_module(cs)
+    cs.sheet(v, tmp_path / "s.jpg", [0, 1, 2]); assert (tmp_path / "s.jpg").exists()
