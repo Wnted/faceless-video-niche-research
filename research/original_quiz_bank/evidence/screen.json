@@ -1,0 +1,502 @@
+{
+ "screen-01": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Ruby_slippers",
+   "quote": "Dorothy can return home by simply closing her eyes, clicking the slippers' heels together three times"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Ruby_slippers",
+   "quote": "Dorothy wears Silver Shoes. However, the color of the shoes was changed to red to take advantage of the three-strip Technicolor film process"
+  }
+ },
+ "screen-02": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+   "quote": "Doc unveils a time machine built from a modified DeLorean"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+   "quote": "at one point it was a refrigerator. Spielberg vetoed the idea, concerned child viewers might attempt to climb into one"
+  }
+ },
+ "screen-03": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Ghostbusters",
+   "quote": "Gozer reappears as a gigantic Stay Puft Marshmallow Man that begins destroying the city"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Ghostbusters",
+   "quote": "The \"marshmallow\" raining down on the crowd after it is destroyed was shaving cream"
+  }
+ },
+ "screen-04": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Indiana_Jones_(character)",
+   "quote": "deep knowledge of ancient civilizations and languages, and fear of snakes"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark",
+   "quote": "the cobras were positioned behind plexiglas to protect the cast and crew"
+  }
+ },
+ "screen-05": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Babe_(film)",
+   "quote": "The breed of pig used was a Large White, which grows rapidly"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Babe_(film)",
+   "quote": "On account of this, 48 piglets of the required size were used during the course of the filming"
+  }
+ },
+ "screen-06": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Cast_Away",
+   "quote": "Wilson the volleyball serves as Chuck Noland's personified friend and only companion"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Cast_Away",
+   "quote": "strand himself for one week on an isolated beach in the Gulf of California ... During this time, a Wilson-branded soccer ball washed up on shore, providing the inspiration"
+  }
+ },
+ "screen-07": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Minions_(Despicable_Me)",
+   "quote": "all-male species of yellow capsule-shaped creatures that appear in Illumination's Despicable Me franchise"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Minions_(Despicable_Me)",
+   "quote": "features a combination of gibberish mixed with words from real languages such as, but not limited to, English, French, Spanish, Indonesian, Hindi, Korean, Filipino and Italian"
+  }
+ },
+ "screen-08": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Scrat",
+   "quote": "with no dialogue who is obsessed with trying to collect and bury his acorn"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Scrat",
+   "quote": "his vocal effects were provided by the studio co-founder Chris Wedge, who also directed the first film"
+  }
+ },
+ "screen-09": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)",
+   "quote": "with Ann in his grasp and begins climbing the Empire State Building"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)",
+   "quote": "These models were about 14 to 18 inches (36 to 46 cm) in height. They were made of metal armatures padded with cotton, latex, and rabbit fur"
+  }
+ },
+ "screen-10": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Squid_Game",
+   "quote": "The robot doll in the first episode, \"Red Light, Green Light\""
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Squid_Game",
+   "quote": "was inspired by Young-hee, a character who appeared on the covers of South Korean textbooks Chul-soo and Young-hee in the 1970s and 1980s"
+  }
+ },
+ "screen-11": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Iron_Throne_(A_Song_of_Ice_and_Fire)",
+   "quote": "Purportedly made from a thousand swords and knives"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Iron_Throne_(A_Song_of_Ice_and_Fire)",
+   "quote": "had made a throne for himself from the swords of his vanquished enemies, fused by dragonfire"
+  }
+ },
+ "screen-12": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/TARDIS",
+   "quote": "the exterior appearance of the Doctor's TARDIS typically mimics a police box"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/TARDIS",
+   "quote": "TARDISes are built with a \"chameleon circuit\", a type of camouflage technology ... owing to a malfunction in the chameleon circuit"
+  }
+ },
+ "screen-13": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Thing_(The_Addams_Family)",
+   "quote": "it was settled to be a disembodied hand"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Thing_(The_Addams_Family)",
+   "quote": "was usually played by Ted Cassidy, who also played the lugubrious butler Lurch"
+  }
+ },
+ "screen-14": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Willy_Wonka_%26_the_Chocolate_Factory",
+   "quote": "Wonka has hidden five Golden Tickets in Wonka Bars"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Willy_Wonka_%26_the_Chocolate_Factory",
+   "quote": "Wolper persuaded the company, which had no previous experience in the film industry, to buy the rights to the book and finance the picture for the purpose of promoting a new Quaker Oats \"Wonka Bar\""
+  }
+ },
+ "screen-15": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Paddington_Bear",
+   "quote": "Despite the character's upbringing in the jungles of Peru"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Paddington_Bear",
+   "quote": "Bond originally wanted Paddington to have \"travelled from darkest Africa,\" but his agent advised him that there were no bears in Africa"
+  }
+ },
+ "screen-16": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Rocky_Steps",
+   "quote": "the 72 stone steps leading up to the East entrance of the Philadelphia Museum of Art in Philadelphia"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Rocky_Steps",
+   "quote": "This scene was one of the first uses in a major film of the Steadicam, a stabilized camera mount that allows its operator to walk and even climb steps"
+  }
+ },
+ "screen-17": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Quidditch",
+   "quote": "a dangerous but popular sport played by witches and wizards riding flying broomsticks"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Quidditch",
+   "quote": "the game is played on foot while using one hand to hold a broom between the legs ... announced in 2022 that they were renaming the sport \"Quadball\""
+  }
+ },
+ "screen-18": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Luxo_Jr._(character)",
+   "quote": "toy desk lamp character used as the primary mascot of Pixar Animation Studios ... appears on the production logo of every Pixar film, hopping into view"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Luxo_Jr._(character)",
+   "quote": "modeling it after his own Luxo brand lamp. Lasseter based its infant-like proportions on Spencer, the toddler son of"
+  }
+ },
+ "screen-19": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+   "quote": "leaving a trail of Reese's Pieces to lure the alien back to the Taylors' home"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+   "quote": "refused to allow M&M's to be used in the film, believing that E.T. would frighten children"
+  }
+ },
+ "screen-20": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Chewbacca",
+   "quote": "Chewbacca was inspired by his dog, an Alaskan Malamute named Indiana"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Chewbacca",
+   "quote": "She would sit in the passenger seat of his car while he was driving, and he referred to her as his \"co-pilot\""
+  }
+ },
+ "screen-21": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Jaws_(film)",
+   "quote": "three full-size pneumatically powered prop sharks—which the film crew nicknamed \"Bruce\""
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Jaws_(film)",
+   "quote": "nicknamed \"Bruce\" after Spielberg's lawyer, Bruce Ramer"
+  }
+ },
+ "screen-22": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/1st_Academy_Awards",
+   "quote": "270 people attended the event, which lasted 15 minutes"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/1st_Academy_Awards",
+   "quote": "The winners had been announced three months ahead of the ceremony"
+  }
+ },
+ "screen-23": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+   "quote": "This award was unique, consisting of one normal-sized, plus seven miniature Oscar statuettes"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+   "quote": "Disney received a full-size Oscar statuette and seven miniature ones, presented to him by 10-year-old child actress Shirley Temple"
+  }
+ },
+ "screen-24": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Pal_(dog)",
+   "quote": "was a male Rough Collie performer and the first in a line of such dogs to portray the fictional female collie Lassie"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Pal_(dog)",
+   "quote": "was a male Rough Collie performer and the first in a line of such dogs to portray the fictional female collie Lassie"
+  }
+ },
+ "screen-25": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Bulova",
+   "quote": "Bulova produced the world's first television advertisement, on July 1, 1941 (the first day that commercial advertising was permitted on television)"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Bulova",
+   "quote": "before a baseball game between the Brooklyn Dodgers and Philadelphia Phillies ... while the second hand swept around the dial for one minute"
+  }
+ },
+ "screen-26": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Casablanca_(film)",
+   "quote": "A line closely associated with Casablanca—\"Play it again, Sam\"—is not spoken in the film"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Casablanca_(film)",
+   "quote": "she spots Sam and asks him, \"Play it once, Sam, for old times' sake.\""
+  }
+ },
+ "screen-27": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Hollywood_Sign",
+   "quote": "originally read \"HOLLYWOODLAND\" to promote the name of a new housing development in the hills"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Hollywood_Sign",
+   "quote": "the last four letters \"LAND\" were removed in 1949"
+  }
+ },
+ "screen-28": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Toy_Story_2",
+   "quote": "revealed that she had a backup copy of the film on her home computer"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Toy_Story_2",
+   "quote": "technical director Galyn Susman, who had been working remotely to care for her newborn child"
+  }
+ },
+ "screen-29": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Wilhelm_scream",
+   "quote": "The Wilhelm scream is an iconic stock sound effect that has been used in many films"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Wilhelm_scream",
+   "quote": "sound effects recorded for the 1951 film Distant Drums ... one of them is bitten and dragged underwater by an alligator"
+  }
+ },
+ "screen-30": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Home_Alone",
+   "quote": "For the film within a film, Angels with Filthy Souls (the title of which parodies the 1938 crime film Angels with Dirty Faces), shooting took one day"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Home_Alone",
+   "quote": "To create the illusion that the film was an authentic 1940s gangster film, the scene was filmed on black-and-white negative film, and Johnny's office featured props from that era"
+  }
+ },
+ "screen-31": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Harrison_Ford",
+   "quote": "Ford became a self-taught professional carpenter to support his then-wife and two young sons"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Harrison_Ford",
+   "quote": "Clients at this time included the writers Joan Didion and John Gregory Dunne"
+  }
+ },
+ "screen-32": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Stephen_Hillenburg",
+   "quote": "He began a career in 1984, instructing marine biology at the Orange County Marine Institute"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Stephen_Hillenburg",
+   "quote": "He created a comic called The Intertidal Zone, which he used to teach his students ... including \"Bob the Sponge\", the comic's co-host"
+  }
+ },
+ "screen-33": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/James_Bond_(ornithologist)",
+   "quote": "American ornithologist and character namesake"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/James_Bond_(ornithologist)",
+   "quote": "Ian Fleming, who was a keen bird watcher living in Jamaica, was familiar with Bond's book, and chose the name of its author ... because he wanted a name that sounded \"as ordinary as possible\""
+  }
+ },
+ "screen-34": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Darth_Vader",
+   "quote": "created by the film's sound designer, Ben Burtt, using modified recordings of a scuba breathing apparatus"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Darth_Vader",
+   "quote": "The sound effect is trademarked at the U.S. Patent and Trademark Office"
+  }
+ },
+ "screen-35": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Monty_Python_and_the_Holy_Grail",
+   "quote": "the Pythons decided their characters would mime horse-riding while their porters trotted behind them banging coconut shells together"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Monty_Python_and_the_Holy_Grail",
+   "quote": "the film's small budget precluded real horses ... The joke was derived from the old-fashioned sound effect used by radio shows"
+  }
+ },
+ "screen-36": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Big_Bird",
+   "quote": "using the tail feathers from turkeys"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Big_Bird",
+   "quote": "Sesame Workshop is said to reject roughly 90 percent of all the feathers selected for use on the costume"
+  }
+ },
+ "screen-37": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Woody_(Toy_Story)",
+   "quote": "as the main character and Woody as an evil ventriloquist dummy"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Woody_(Toy_Story)",
+   "quote": "Woody would be the main villain, abusing the other toys until they rallied against him"
+  }
+ },
+ "screen-38": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Michael_Myers_(Halloween)",
+   "quote": "The mask used in the first film was a Captain Kirk mask"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Michael_Myers_(Halloween)",
+   "quote": "Wallace cut the eyeholes larger and rounder, removed the eyebrows and sideburns ... and finally spray-painted the mask white"
+  }
+ },
+ "screen-39": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Buddy_Ebsen",
+   "quote": "He fell ill during filming due to the aluminum dust in his makeup and was forced to drop out"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Buddy_Ebsen",
+   "quote": "Ebsen was replaced by Jack Haley, with the makeup quickly changed to a safer aluminum paste"
+  }
+ },
+ "screen-40": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Academy_Awards",
+   "quote": "Due to a metal shortage during World War II, Oscars were made of painted plaster for three years"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Academy_Awards",
+   "quote": "Following the war, the Academy invited recipients to redeem the plaster figures for gold-plated metal ones"
+  }
+ },
+ "screen-41": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/D%27oh!",
+   "quote": "It is typically represented in the show's script as \"(annoyed grunt)\""
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/D%27oh!",
+   "quote": "James Finlayson saying \"D'oh!\" in Men O' War (1929) ... This was inspired by the Scottish actor Jimmy Finlayson, who had used the term"
+  }
+ },
+ "screen-42": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Mickey_Mouse",
+   "quote": "The character was originally to be named \"Mortimer Mouse\", until Disney's wife, Lillian, suggested \"Mickey\""
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Mickey_Mouse",
+   "quote": "had been Disney's original name for the character before his wife, Lillian, convinced him to change it"
+  }
+ },
+ "screen-43": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/TARDIS",
+   "quote": "the sound of his mother's house key scraping up and down the strings of an old piano"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/TARDIS",
+   "quote": "Hodgson then re-recorded the sound by changing the tape speed up and down and splicing the altered sounds together"
+  }
+ },
+ "screen-44": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Kermit_the_Frog",
+   "quote": "This prototype Kermit was created from a discarded turquoise spring coat belonging to Jim Henson's mother"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Kermit_the_Frog",
+   "quote": "two ping pong ball halves for eyes"
+  }
+ },
+ "screen-45": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Yoda",
+   "quote": "Freeborn based Yoda's face on his own facial features and those of Albert Einstein"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Yoda",
+   "quote": "hoping that Einstein's features would make the character appear intelligent"
+  }
+ },
+ "screen-46": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/A113",
+   "quote": "referring to the classroom used by graphic design and character animation students ... It has appeared in several Disney films and almost every Pixar movie"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/A113",
+   "quote": "inside joke and Easter egg in media developed by alumni of California Institute of the Arts"
+  }
+ },
+ "screen-47": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Emmy_Awards",
+   "quote": "The term \"Emmy\" derives from \"Immy\", the television industry slang for a TV camera image orthicon tube"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Emmy_Awards",
+   "quote": "After \"Immy\" was chosen, it was later feminized to Emmy to match their female statuette"
+  }
+ },
+ "screen-48": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Trailer_(promotion)",
+   "quote": "Since trailers were initially shown after, or \"trailing\", the feature film"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Trailer_(promotion)",
+   "quote": "This practice was found to be somewhat ineffective, as audiences often left immediately after the film"
+  }
+ },
+ "screen-49": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Vulcan_salute",
+   "quote": "Nimoy wrote that he based it on the Jewish \"Birkat kohanim\", a priestly blessing"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Vulcan_salute",
+   "quote": "as a child his grandfather took him to an Orthodox synagogue, where he peeked and saw the blessing performed"
+  }
+ },
+ "screen-50": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Godzilla_(1954_film)",
+   "quote": "created Godzilla's roar by loosening the strings and rubbing them with a leather glove"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Godzilla_(1954_film)",
+   "quote": "The sound was recorded and played at a reduced speed, which achieved the effect of the roar"
+  }
+ }
+}

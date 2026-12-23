@@ -176,11 +176,12 @@ def test_listfill_skips_rows_without_a_picture():
 
 def test_every_emoji_puzzle_has_its_own_wrong_answers():
     assert set(B.CLOSE_DECOYS) == {a for _, _, a in B.EMOJI} and CQ.decoy_errors(B.CLOSE_DECOYS, B.EMOJI, B.ALSO_FITS) == []
+    also = {a: set(c) for _, _, a, _, c in QF.pack_puzzles()}
     for seed in range(200):
         qs = QF.emoji_questions(6, random.Random(seed)); answers = {q["answer"] for q in qs}
         for q in qs:
             wrong = set(q["options"]) - {q["answer"]}
-            assert len(q["options"]) == 4 and len(wrong) == 3 and wrong <= set(B.CLOSE_DECOYS[q["answer"]])
+            assert len(q["options"]) == 4 and len(wrong) == 3 and wrong <= set(B.CLOSE_DECOYS.get(q["answer"]) or also[q["answer"]])
             assert not wrong & answers and not wrong & set(B.ALSO_FITS.get(q["answer"], ()))  # gives no other round away, fits no better
     bank = [("country", "x", "Sri Lanka")]
     assert CQ.decoy_errors({}, bank) and CQ.decoy_errors({"Sri Lanka": ["A", "B", "B"]}, bank) and CQ.decoy_errors({"Sri Lanka": ["A", "B"]}, bank)

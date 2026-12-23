@@ -416,5 +416,31 @@
   },
   "script": "153",
   "title": "Earth's Core Is as Hot as the Sun's Surface #spacefacts #shorts"
+ },
+ {
+  "id": "63g25EzAkUI",
+  "published": "2026-12-23T21:14:36.969408+00:00",
+  "arms": {
+   "voice": "bf_emma",
+   "style": "1",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "hook_card",
+   "labels": "off",
+   "cap_size": "big",
+   "visual_3d": "on",
+   "pinned": "no",
+   "opening": "std",
+   "slot": "18-23"
+  },
+  "fp": {
+   "title_pattern": "jupiter doesn't orbit|L2",
+   "hook_layout": "0",
+   "caption_look": "1",
+   "voice": "bf_emma",
+   "theme_format": "1",
+   "first_clip": null
+  },
+  "script": "331",
+  "title": "Jupiter Doesn't Orbit the Center of the Sun #spacefacts #shorts"
  }
 ]

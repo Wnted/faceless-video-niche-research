@@ -1,0 +1,502 @@
+{
+ "sports-01": {
+  "pick": "A peach basket",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a9f917d7a30f",
+  "date": "2026-12-23",
+  "q": "What did players throw the ball into in the first basketball game?"
+ },
+ "sports-02": {
+  "pick": "Yellow",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4ceec29a9820",
+  "date": "2026-12-23",
+  "q": "What color jersey does the leader of the Tour de France wear?"
+ },
+ "sports-03": {
+  "pick": "A turkey",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "63fec2474d9f",
+  "date": "2026-12-23",
+  "q": "What do bowlers call three strikes in a row?"
+ },
+ "sports-04": {
+  "pick": "Love",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4c776b96d527",
+  "date": "2026-12-23",
+  "q": "What is a score of zero called in tennis?"
+ },
+ "sports-05": {
+  "pick": "Milk",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "3371cba63e6d",
+  "date": "2026-12-23",
+  "q": "What do Indianapolis 500 winners traditionally drink to celebrate?"
+ },
+ "sports-06": {
+  "pick": "A dog",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "f29f7611381a",
+  "date": "2026-12-23",
+  "q": "Who found soccer's stolen World Cup trophy in 1966?"
+ },
+ "sports-07": {
+  "pick": "Green",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "39465eb4e3e2",
+  "date": "2026-12-23",
+  "q": "What color jacket does the winner of golf's Masters receive?"
+ },
+ "sports-08": {
+  "pick": "A wheel of cheese",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e146ad32b801",
+  "date": "2026-12-23",
+  "q": "What do racers chase down Cooper's Hill in England?"
+ },
+ "sports-09": {
+  "pick": "Square",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "87096b4343df",
+  "date": "2026-12-23",
+  "q": "What shape is a boxing ring?"
+ },
+ "sports-10": {
+  "pick": "To fly farther",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "2bea3aa92509",
+  "date": "2026-12-23",
+  "q": "Why do golf balls have dimples?"
+ },
+ "sports-11": {
+  "pick": "Jamaica",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e035bc001068",
+  "date": "2026-12-23",
+  "q": "Which country's bobsled team inspired the movie Cool Runnings?"
+ },
+ "sports-12": {
+  "pick": "A haka",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "f9176b9c9c60",
+  "date": "2026-12-23",
+  "q": "What do New Zealand's All Blacks perform before a rugby match?"
+ },
+ "sports-13": {
+  "pick": "The ear",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "97246d2af4b6",
+  "date": "2026-12-23",
+  "q": "Which body part gets a \"cauliflower\" look from years of wrestling?"
+ },
+ "sports-14": {
+  "pick": "Roses",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0c813780a81e",
+  "date": "2026-12-23",
+  "q": "Which flowers cover the horse that wins the Kentucky Derby?"
+ },
+ "sports-15": {
+  "pick": "A tall wooden pole",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3371197e1448",
+  "date": "2026-12-23",
+  "q": "What do athletes throw in the Scottish caber toss?"
+ },
+ "sports-16": {
+  "pick": "Salt",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "cbe37eaa4a20",
+  "date": "2026-12-23",
+  "q": "What do sumo wrestlers toss into the ring before a match?"
+ },
+ "sports-17": {
+  "pick": "A giant wall",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "213ec05288ee",
+  "date": "2026-12-23",
+  "q": "What is the Green Monster at Boston's Fenway Park?"
+ },
+ "sports-18": {
+  "pick": "Skiing and shooting",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "cec756bbc537",
+  "date": "2026-12-23",
+  "q": "Which two sports make up the winter biathlon?"
+ },
+ "sports-19": {
+  "pick": "They show up better on TV",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a1a29074abf2",
+  "date": "2026-12-23",
+  "q": "Why did tennis bring in yellow balls in 1972?"
+ },
+ "sports-20": {
+  "pick": "His bicycle",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a5c0534a5bdc",
+  "date": "2026-12-23",
+  "q": "Muhammad Ali took up boxing after a thief stole what?"
+ },
+ "sports-21": {
+  "pick": "Silver",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "9b0adc51a2fe",
+  "date": "2026-12-23",
+  "q": "What are modern Olympic gold medals mostly made of?"
+ },
+ "sports-22": {
+  "pick": "Volleyball",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "5d33bab5fb0d",
+  "date": "2026-12-23",
+  "q": "Which sport was first called Mintonette?"
+ },
+ "sports-23": {
+  "pick": "Tug of war",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7d9c453eef9a",
+  "date": "2026-12-23",
+  "q": "Which playground contest was an Olympic sport until 1920?"
+ },
+ "sports-24": {
+  "pick": "To hide their sign language",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "af09b06fbc27",
+  "date": "2026-12-23",
+  "q": "Why did a college football team invent the huddle in 1894?"
+ },
+ "sports-25": {
+  "pick": "His shoes",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "02afb1018c47",
+  "date": "2026-12-23",
+  "q": "What was Abebe Bikila missing when he won the 1960 Olympic marathon?"
+ },
+ "sports-26": {
+  "pick": "Backward and headfirst",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "fdf43c7d994d",
+  "date": "2026-12-23",
+  "q": "How did Dick Fosbury go over the high jump bar in 1968?"
+ },
+ "sports-27": {
+  "pick": "1.00",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1327252e95c1",
+  "date": "2026-12-23",
+  "q": "What did the scoreboard show for Nadia Comaneci's perfect 10 in 1976?"
+ },
+ "sports-28": {
+  "pick": "Cricket",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "cf7fa093abb9",
+  "date": "2026-12-23",
+  "q": "Which sport gave us the term \"hat trick\"?"
+ },
+ "sports-29": {
+  "pick": "The slam dunk",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e907c3de943c",
+  "date": "2026-12-23",
+  "q": "Which basketball move did US colleges ban from 1967 to 1976?"
+ },
+ "sports-30": {
+  "pick": "Disco records",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ff72005d625b",
+  "date": "2026-12-23",
+  "q": "What was blown up during a Chicago White Sox doubleheader in 1979?"
+ },
+ "sports-31": {
+  "pick": "Minnesota",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "5c92421086e9",
+  "date": "2026-12-23",
+  "q": "Which state's nickname gave the Los Angeles Lakers their name?"
+ },
+ "sports-32": {
+  "pick": "It distracted from archery",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d6b0c78610ab",
+  "date": "2026-12-23",
+  "q": "Why did Scotland's king ban golf in 1457?"
+ },
+ "sports-33": {
+  "pick": "Sunlight and a mirror",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "240b56b4f803",
+  "date": "2026-12-23",
+  "q": "What is used to light the Olympic flame in Greece?"
+ },
+ "sports-34": {
+  "pick": "Traffic lights",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "6c16b0a39b47",
+  "date": "2026-12-23",
+  "q": "What inspired soccer's yellow and red cards?"
+ },
+ "sports-35": {
+  "pick": "Moonshine",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e44f4bce19ff",
+  "date": "2026-12-23",
+  "q": "Stock car racing grew out of drivers secretly hauling what?"
+ },
+ "sports-36": {
+  "pick": "42",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "fa36cf78b613",
+  "date": "2026-12-23",
+  "q": "Which number did Major League Baseball retire for all teams in 1997?"
+ },
+ "sports-37": {
+  "pick": "Philadelphia Eagles",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4d177a13b834",
+  "date": "2026-12-23",
+  "q": "Which NFL team did the Pittsburgh Steelers merge with in 1943?"
+ },
+ "sports-38": {
+  "pick": "A handkerchief",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "ac5bb9cc24e8",
+  "date": "2026-12-23",
+  "q": "What did soccer referees wave before they had whistles?"
+ },
+ "sports-39": {
+  "pick": "54 years later",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "725bae22163c",
+  "date": "2026-12-23",
+  "q": "When did Shizo Kanakuri finish the Olympic marathon he began in 1912?"
+ },
+ "sports-40": {
+  "pick": "One eighth",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e8b9b1a47f75",
+  "date": "2026-12-23",
+  "q": "Which number did 3-foot-7 batter Eddie Gaedel wear in his 1951 game?"
+ },
+ "sports-41": {
+  "pick": "Rivals scored own goals",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3ecb423de5aa",
+  "date": "2026-12-23",
+  "q": "How did a Madagascar soccer team win 149 to 0 in 2002?"
+ },
+ "sports-42": {
+  "pick": "Cut them in half",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1dd2a83f116e",
+  "date": "2026-12-23",
+  "q": "What did two Japanese pole vaulters do with their 1936 Olympic medals?"
+ },
+ "sports-43": {
+  "pick": "Upset",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c48c2306573f",
+  "date": "2026-12-23",
+  "q": "Which horse alone managed to beat the great Man o' War?"
+ },
+ "sports-44": {
+  "pick": "Animal quarantine rules",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "28d6bf8342f5",
+  "date": "2026-12-23",
+  "q": "Why were the 1956 Melbourne Olympics' horse events held in Sweden?"
+ },
+ "sports-45": {
+  "pick": "The horses' owner",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "44def309d0dc",
+  "date": "2026-12-23",
+  "q": "Who was named the winner of an ancient Olympic chariot race?"
+ },
+ "sports-46": {
+  "pick": "Heidi",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "f35a68d57568",
+  "date": "2026-12-23",
+  "q": "Which TV movie cut off the ending of a 1968 Jets game?"
+ },
+ "sports-47": {
+  "pick": "22",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "9d1d241e7714",
+  "date": "2026-12-23",
+  "q": "How many holes did a round at St Andrews have before 1764?"
+ },
+ "sports-48": {
+  "pick": "A squealing piglet",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ad8ec18807a0",
+  "date": "2026-12-23",
+  "q": "What did Billie Jean King give Bobby Riggs before their 1973 match?"
+ },
+ "sports-49": {
+  "pick": "Chicago",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6b7f8c814b07",
+  "date": "2026-12-23",
+  "q": "In which city did the Harlem Globetrotters start out?"
+ },
+ "sports-50": {
+  "pick": "A row of boats",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "8510a2ccf3fa",
+  "date": "2026-12-23",
+  "q": "What did 1900 Olympic swimmers climb over in an obstacle race?"
+ }
+}

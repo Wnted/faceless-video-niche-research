@@ -1,0 +1,100 @@
+{
+  "id": "268",
+  "topic": "space, Earth and extreme nature",
+  "title": "Earth Used to Spin Faster",
+  "hook": "Before the dinosaurs, a day on Earth lasted about 22 and a half hours.",
+  "hook_text": "DAYS WERE SHORTER",
+  "hook_visual": "earth spinning space",
+  "claim": "About 245 million years ago a day on Earth lasted about 22.6 hours",
+  "lines": [
+    {
+      "text": "Earth's spin is slowly braking. The Moon and the Sun keep tugging on it.",
+      "visual": "full moon ocean",
+      "visual2": "ocean tide waves",
+      "clips": [
+        "pb:136322",
+        "pb:388064",
+        "pb:227600"
+      ]
+    },
+    {
+      "text": "Old layers of rock still carry the rhythm of Earth's wobble. From that, scientists worked out a day 245 million years ago: about 22.6 hours.",
+      "visual": "rock layers canyon",
+      "visual2": "canyon strata aerial",
+      "label": "22.6 HOURS",
+      "clips": [
+        "pb:109152",
+        "pb:168579",
+        "pb:186516"
+      ]
+    },
+    {
+      "text": "A year is about 8,766 hours. Split that into days that short, and you get about 388 of them.",
+      "visual": "clock face close up",
+      "visual2": "clock ticking",
+      "label": "388 DAYS",
+      "clips": [
+        "pb:202770",
+        "pb:104275",
+        "pb:178664"
+      ]
+    },
+    {
+      "text": "So the animals back then saw about 23 more sunrises every year than you do.",
+      "visual": "sunrise time lapse horizon",
+      "label": "23 MORE",
+      "clips": [
+        "pb:167817",
+        "pb:30848"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "also": [
+      4
+    ],
+    "math": "365.25 x 24 h = 8,766 h. 8,766 / 22.6 = 388 days. This takes the year as the same length then. 388 - 365 = 23 more days a year. The paper gives 22.6 hours plus 0.46 or minus 0.45."
+  },
+  "sources": [
+    {
+      "name": "Geological evidence reveals a staircase pattern in Earth's rotational deceleration evolution (PNAS, 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11331090/",
+      "lines": [
+        0,
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Dinosauromorphs in South America (Scientific Reports, 2025): dinosaurs appear about 230 million years ago",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40447694/",
+      "lines": [
+        0
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA, Why June 30 will get an extra second (Earth, Moon and Sun brake the spin)",
+      "url": "https://www.nasa.gov/centers-and-facilities/goddard/nasa-explains-why-june-30-will-get-extra-second/",
+      "lines": [
+        1
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-23",
+    "pass": 2,
+    "by": "facts-to-check-leftovers team, second fact checker (not the writer)",
+    "changed": [
+      "hook and claim: 'when the last dinosaurs lived, half an hour shorter' (de Winter 2020 cannot be opened, and an older count gives another number) -> 245 million years ago, about 22.6 hours, from an opened PNAS paper",
+      "lines 2 to 4: fossil shell with 372 days, 23 h 34 min and 7 more sunrises -> rock layers, 22.6 hours, 388 days, 23 more sunrises",
+      "de Winter 2020 and Sci.News removed: blocked here, never opened"
+    ]
+  },
+  "hook_clips": [
+    "pb:82651",
+    "pb:200100"
+  ]
+}

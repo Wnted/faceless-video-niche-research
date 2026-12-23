@@ -1,0 +1,502 @@
+{
+ "food-01": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Squid_as_food",
+   "quote": "in English, the culinary name calamari is often used for squid dishes"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Squid_as_food",
+   "quote": "the only parts of the squid that are not eaten are its beak and gladius (pen)"
+  }
+ },
+ "food-02": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Prune",
+   "quote": "A prune is a dried plum, most commonly from the European plum"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Prune",
+   "quote": "In 2001, plum growers in the United States were authorized by the Food and Drug Administration to call prunes \"dried plums\"."
+  }
+ },
+ "food-03": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Popcorn",
+   "quote": "Pressure from the steam continues to build until the hull ruptures"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Popcorn",
+   "quote": "allowing the kernel to expand forcefully, to 20 to 50 times its original size"
+  }
+ },
+ "food-04": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Peanut",
+   "quote": "Peanut fruits develop underground, an unusual feature known as geocarpy."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Peanut",
+   "quote": "elongates to form a thread-like structure known as a \"peg\" ... This peg grows into the soil, allowing the fruit to develop underground."
+  }
+ },
+ "food-05": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Cinnamon",
+   "quote": "Cinnamon is a spice obtained from the inner bark of several tree species"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Cinnamon",
+   "quote": "leaving metre-long cinnamon strips that curl into rolls (\"quills\") on drying"
+  }
+ },
+ "food-06": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Scoville_scale",
+   "quote": "Pepper pungency is measured in Scoville heat units (SHU)."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Scoville_scale",
+   "quote": "Decreasing concentrations of the extracted capsaicinoids are given to a panel of five trained tasters"
+  }
+ },
+ "food-07": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Buffalo_wing",
+   "quote": "Buffalo wings are named after Buffalo, New York, where they were invented, and have no relation to the animal."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Buffalo_wing",
+   "quote": "chicken wings were inexpensive and undesirable, and normally thrown away or reserved for stock or soup"
+  }
+ },
+ "food-08": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Durian",
+   "quote": "The fruit's strong smell has led to its ban from public transport systems in Singapore and in Bangkok."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Durian",
+   "quote": "The persistence of its strong odour, which may linger for several days, has led some hotels"
+  }
+ },
+ "food-09": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Sake",
+   "quote": "Ingredients Rice, water, kōji-kin (Aspergillus oryzae or Aspergillus kawachii"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Sake",
+   "quote": "Despite the name Japanese rice wine, sake ... is produced by a brewing process more akin to that of beer"
+  }
+ },
+ "food-10": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Fugu",
+   "quote": "Since 1958, fugu chefs must earn a license to prepare and sell fugu to the public."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Fugu",
+   "quote": "This involves a two- or three-year apprenticeship ... only chefs who have qualified after three or more years of rigorous training"
+  }
+ },
+ "food-11": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Cheddar_cheese",
+   "quote": "Cheddar cheese originates from the village of Cheddar in Somerset, southwest England."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Cheddar_cheese",
+   "quote": "contains a number of caves, which provided the ideal humidity and steady temperature for maturing the cheese"
+  }
+ },
+ "food-12": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/History_of_coffee",
+   "quote": "One account involves a 9th-century Ethiopian or Arab goatherder, Kaldi"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/History_of_coffee",
+   "quote": "noticing the energizing effects when his flock nibbled on the bright red berries of a certain bush"
+  }
+ },
+ "food-13": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Cranberry",
+   "quote": "Harvested cranberries float in the water and can be corralled into a corner of the bed"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Cranberry",
+   "quote": "Beds are flooded in the autumn to facilitate harvest and again during the winter to protect against low temperatures."
+  }
+ },
+ "food-14": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Tapioca",
+   "quote": "tapioca pearls are widely used in desserts and drinks including Taiwanese bubble tea"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Tapioca",
+   "quote": "is a starch extracted from the tubers of the cassava plant ... a species native to the North and Northeast regions of Brazil"
+  }
+ },
+ "food-15": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Pound_cake",
+   "quote": "Pound cake is a type of cake traditionally made with a pound each of four ingredients: flour, eggs, butter and sugar."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Pound_cake",
+   "quote": "The French name for the pound cake, quatre-quarts , means four quarters."
+  }
+ },
+ "food-16": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Great_Canadian_Maple_Syrup_Heist",
+   "quote": "the theft over several months in 2011 and 2012 of nearly 3,000 tonnes"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Great_Canadian_Maple_Syrup_Heist",
+   "quote": "they siphoned off the maple syrup, refilled the barrels with water, then returned them to the facility"
+  }
+ },
+ "food-17": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Sandwich",
+   "quote": "would order his valet to bring him roast beef between two pieces of toasted bread"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Sandwich",
+   "quote": "allowed him to continue gambling while eating, without the need for a fork, and without getting his cards greasy"
+  }
+ },
+ "food-18": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Nix_v._Hedden",
+   "quote": "the Court unanimously held that tomatoes should be classified as vegetables rather than fruits"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Nix_v._Hedden",
+   "quote": "requiring a tax to be paid on imported vegetables, but not fruit"
+  }
+ },
+ "food-19": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Hawaiian_pizza",
+   "quote": "Sam Panopoulos, a Greek-born Canadian, is credited with creating the first Hawaiian pizza at the Satellite Restaurant in Chatham"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Hawaiian_pizza",
+   "quote": "Panopoulos chose the name Hawaiian due to using canned pineapple from Hawaiian Pineapple Company"
+  }
+ },
+ "food-20": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Snickers",
+   "quote": "In 1930, the Mars Candy Factory in Chicago introduced Snickers, named after the favorite horse of the Mars family."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Snickers",
+   "quote": "In both Britain and Ireland, the product was marketed under the name \"Marathon\" instead. ... In 1990, the name in both countries changed to Snickers"
+  }
+ },
+ "food-21": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Häagen-Dazs",
+   "quote": "\"Häagen-Dazs\" is an invented pseudo-Scandinavian phrase coined by the Polish-American Reuben Mattus"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Häagen-Dazs",
+   "quote": "in a quest for a brand name that he claimed was Danish-sounding"
+  }
+ },
+ "food-22": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Ben_&_Jerry's",
+   "quote": "They instead completed a correspondence course on ice cream making from Pennsylvania State University's creamery."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Ben_&_Jerry's",
+   "quote": "Cohen has severe anosmia, a lack of a sense of smell, so he relies on mouthfeel and texture"
+  }
+ },
+ "food-23": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Vanilla",
+   "quote": "Vanilla is a spice derived from orchids of the genus Vanilla"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Vanilla",
+   "quote": "In 1841, Edmond Albius, a 12-year-old enslaved child who lived on the French island of Réunion in the Indian Ocean, discovered that the plant could be hand-pollinated."
+  }
+ },
+ "food-24": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Colonel_Sanders",
+   "quote": "the Shell Oil Company offered Sanders a service station in North Corbin, Kentucky, rent-free ... Sanders began to serve chicken dishes and other meals"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Colonel_Sanders",
+   "quote": "Initially he served the customers in his adjacent living quarters before opening a restaurant."
+  }
+ },
+ "food-25": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Bombay_duck",
+   "quote": "Harpadon nehereus, commonly known as the Bombay duck or bummalo, is a species of lizardfish."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Bombay_duck",
+   "quote": "Fried and crumbled, the fish preparation called Bombay duck became a popular condiment in Anglo-Indian cookery."
+  }
+ },
+ "food-26": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Capsaicin",
+   "quote": "In birds, the TRPV1 channel does not respond to capsaicin or related chemicals"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Capsaicin",
+   "quote": "chili pepper seeds consumed by birds pass through the digestive tract and can germinate later"
+  }
+ },
+ "food-27": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Carmine",
+   "quote": "also called cochineal (when it is extracted from the cochineal insect)"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Cochineal",
+   "quote": "It takes about 70,000 insects to make 1 pound (0.45 kilograms) of cochineal dye."
+  }
+ },
+ "food-28": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Vermicelli",
+   "quote": "is derived from the Italian vermicello , which is the diminutive of \"worm\""
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Vermicelli",
+   "quote": "In English-speaking regions, it is usually thinner than spaghetti, while in Italy it is thicker."
+  }
+ },
+ "food-29": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Edible_bird's_nest",
+   "quote": "are bird nests created from solidified saliva by edible-nest swiftlets"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Edible_bird's_nest",
+   "quote": "They take the shape of a shallow cup stuck to the cave wall. ... Most nests are built during the breeding season by the male swiftlet over a period of 35 days."
+  }
+ },
+ "food-30": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Cappuccino",
+   "quote": "The name comes from the Capuchin friars, referring to the color of their habits"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Cappuccino",
+   "quote": "The coffee beverage has its name not from the hood but from the color of the hooded robes worn by friars and nuns of the Capuchin order."
+  }
+ },
+ "food-31": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Synsepalum_dulcificum",
+   "quote": "It is known for its berry that, when eaten, causes sour foods (such as lemons and limes) subsequently consumed to taste sweet."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Synsepalum_dulcificum",
+   "quote": "This effect lasts until the protein is washed away by saliva (up to about 30 minutes)."
+  }
+ },
+ "food-32": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Fortune_cookie",
+   "quote": "They most likely originated from cookies made by Japanese immigrants to the United States in the late 19th or early 20th century."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Fortune_cookie",
+   "quote": "Wonton Food attempted to expand its fortune cookie business into China in 1992, but gave up after fortune cookies were considered \"too American\"."
+  }
+ },
+ "food-33": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Kiwifruit",
+   "quote": "Kiwifruit (or kiwi in some regions), or Chinese gooseberry"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Kiwifruit",
+   "quote": "began using the name \"kiwifruit\" after being advised by a United States client, Norman Sondag, that products with the name Chinese gooseberry may have been having difficulty passing through quarantine"
+  }
+ },
+ "food-34": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Pez",
+   "quote": "dispensed an adult breath mint marketed as an alternative to tobacco"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Pez",
+   "quote": "In 1955, the Pez company placed heads on the dispensers and marketed them for children."
+  }
+ },
+ "food-35": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Twinkie",
+   "quote": "Dewar conceived a snack cake filled with banana cream, which he dubbed the Twinkie"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Twinkie",
+   "quote": "During World War II, bananas were rationed, and the company was forced to switch to vanilla cream."
+  }
+ },
+ "food-36": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Credito_Emiliano",
+   "quote": "it holds wheels of Parmigiano Reggiano cheese as collateral for loans"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Credito_Emiliano",
+   "quote": "As of 2015, a subsidiary of the bank operated climate-controlled warehouses that could store 440 thousand wheels of cheese"
+  }
+ },
+ "food-37": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Bog_butter",
+   "quote": "Bog butter is an ancient waxy substance found buried in peat bogs, particularly in Ireland and Scotland."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Bog_butter",
+   "quote": "Peat bogs, being low temperature, low oxygen, highly acidic environments, have excellent preservative properties."
+  }
+ },
+ "food-38": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Coca-Cola",
+   "quote": "From 1886 to 1959, the price of Coca-Cola was fixed at five cents"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Coca-Cola",
+   "quote": "the price of Coca-Cola was fixed at five cents, in part due to an advertising campaign"
+  }
+ },
+ "food-39": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Tempura",
+   "quote": "Portuguese Jesuits brought the Western-style cooking method of coating foods with flour and frying"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Tempura",
+   "quote": "was a dish often eaten during Lent or Ember days to fulfill the fasting and abstinence rules for Catholics"
+  }
+ },
+ "food-40": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/PepsiCo",
+   "quote": "In 1989, amidst declining vodka sales, PepsiCo bartered for 2 new Soviet oil tankers, 17 decommissioned submarines"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/PepsiCo",
+   "quote": "17 decommissioned submarines (for $150,000 each), a frigate, a cruiser and a destroyer, which they could in turn sell for non-Soviet currency"
+  }
+ },
+ "food-41": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/3_Musketeers_(chocolate_bar)",
+   "quote": "Each 3 Musketeers package contained three flavors, chocolate, strawberry and vanilla, hence the name"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/3_Musketeers_(chocolate_bar)",
+   "quote": "Due to rising costs and wartime restrictions on sugar, the vanilla and strawberry pieces were phased out leaving only the popular chocolate piece."
+  }
+ },
+ "food-42": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/German_chocolate_cake",
+   "quote": "it was named after English-American chocolate maker Samuel German"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/German_chocolate_cake",
+   "quote": "Originating in Dallas, Texas, United States ... who developed a formulation of dark baking chocolate that came to be used in the cake recipe"
+  }
+ },
+ "food-43": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Tabasco_sauce",
+   "quote": "The Tabasco bottle is still modeled after the cologne-style bottles used for the first batch of sauce in 1868."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Tabasco_sauce",
+   "quote": "Tabasco was first produced in 1868 by Edmund McIlhenny, a Maryland-born former banker who had moved to Louisiana around 1840"
+  }
+ },
+ "food-44": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Danish_pastry",
+   "quote": "the term for Danish pastry is wienerbrød (or wienerbröd ), meaning 'Viennese bread'"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Danish_pastry",
+   "quote": "The strike caused bakery owners to hire workers from abroad, among them several Austrian bakers, who brought along new baking traditions and recipes."
+  }
+ },
+ "food-45": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Jerusalem_artichoke",
+   "quote": "is a species of sunflower native to central North America"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Jerusalem_artichoke",
+   "quote": "Over time, the name girasole ... was corrupted by English-speakers to Jerusalem."
+  }
+ },
+ "food-46": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Antonio_López_de_Santa_Anna",
+   "quote": "Santa Anna traveled to New York City with a shipment of chicle, which he intended to sell for use in making carriage wheels"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Antonio_López_de_Santa_Anna",
+   "quote": "Although he introduced chewing gum to the U.S., Santa Anna did not make any money from the product."
+  }
+ },
+ "food-47": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Candy_corn",
+   "quote": "\"Chicken Feed\" was the original candy name, with production starting in the late 1880s."
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Candy_corn",
+   "quote": "The Goelitz Confectionery Company, now called Jelly Belly, began manufacturing the product in 1898."
+  }
+ },
+ "food-48": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Margarine",
+   "quote": "issued a challenge to create a butter-substitute from beef tallow"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Margarine",
+   "quote": "for the armed forces and lower classes, Hippolyte Mège-Mouriès invented margarine in 1869"
+  }
+ },
+ "food-49": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Instant_noodles",
+   "quote": "Chikin Ramen were considered a luxury item initially"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Instant_noodles",
+   "quote": "Japanese grocery stores typically sold fresh noodles for one-sixth of their price"
+  }
+ },
+ "food-50": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Run_(island)",
+   "quote": "the English kept the island of Manhattan, which the Duke of York"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Run_(island)",
+   "quote": "chop down every nutmeg tree on the island to prevent the English from retaking it"
+  }
+ }
+}

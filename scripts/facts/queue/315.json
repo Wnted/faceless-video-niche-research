@@ -2,7 +2,7 @@
  "id": "315",
  "topic": "space, Earth and extreme nature",
  "title": "What If Earth Had Twice the Oxygen?",
- "hook": "If Earth had twice the oxygen, the forests would burn.",
+ "hook": "If Earth had twice the oxygen, even damp plants could catch fire.",
  "hook_text": "OXYGEN x2",
  "pattern": "what_if",
  "hook_visual": "forest fire",
@@ -124,7 +124,8 @@
    "line 2: 'about 44 times' -> 'about 45 times'",
    "line 2: '44 PER SECOND' -> '45 PER SECOND'",
    "math: '44 flashes x 86,400 seconds = 3.8 million' -> '45 flashes x 86,400 seconds = 3.9 million'",
-   "line 3: 'One model removed 86 percent of all plant life, and that was at only 35 percent oxygen.' -> \"Add the fires, and one model lost 86 percent of the world's plant mass, at only 35 percent oxygen.\""
+   "line 3: 'One model removed 86 percent of all plant life, and that was at only 35 percent oxygen.' -> \"Add the fires, and one model lost 86 percent of the world's plant mass, at only 35 percent oxygen.\"",
+   "2026-12-23 stronger hook, facts unchanged: 'If Earth had twice the oxygen, the forests would burn.' -> 'If Earth had twice the oxygen, even damp plants could catch fire.'"
   ],
   "note": "Line 2 was only seen as a search excerpt (check the ntrs page). Experts disagree: the 2022 paper says very wet fuel still does not burn at 35 percent and forests survive in the wettest places, so the script says damp, never wet, and never claims all forests go. The oxygen link to giant insects is debated, hence 'might'. No line about breathing: long exposure to 42 percent oxygen was not sourced."
  },

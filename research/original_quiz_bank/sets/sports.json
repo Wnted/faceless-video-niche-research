@@ -1,0 +1,862 @@
+[
+ {
+  "id": "sports-01",
+  "theme": "Sports",
+  "q": "What did players throw the ball into in the first basketball game?",
+  "options": [
+   "A laundry tub",
+   "A flour barrel",
+   "A peach basket",
+   "A fishing net"
+  ],
+  "answer": "A peach basket",
+  "difficulty": 1,
+  "why": "The bottom was left in at first, so someone had to fetch the ball after every score.",
+  "source": "https://en.wikipedia.org/wiki/Basketball",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-02",
+  "theme": "Sports",
+  "q": "What color jersey does the leader of the Tour de France wear?",
+  "options": [
+   "Green",
+   "Red",
+   "White",
+   "Yellow"
+  ],
+  "answer": "Yellow",
+  "difficulty": 1,
+  "why": "Its first wearer in 1919 complained that people along the road imitated canaries as he passed.",
+  "source": "https://en.wikipedia.org/wiki/General_classification_in_the_Tour_de_France",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-03",
+  "theme": "Sports",
+  "q": "What do bowlers call three strikes in a row?",
+  "options": [
+   "A grand slam",
+   "A turkey",
+   "A triple crown",
+   "A royal flush"
+  ],
+  "answer": "A turkey",
+  "difficulty": 1,
+  "why": "Four straight strikes are known as a hambone, a name invented by a sports commentator.",
+  "source": "https://en.wikipedia.org/wiki/Strike_(bowling)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-04",
+  "theme": "Sports",
+  "q": "What is a score of zero called in tennis?",
+  "options": [
+   "Nil",
+   "Duck",
+   "Love",
+   "Blank"
+  ],
+  "answer": "Love",
+  "difficulty": 1,
+  "why": "One theory traces it to the French word for egg, because an egg looks like a zero.",
+  "source": "https://en.wikipedia.org/wiki/Tennis_scoring_system",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-05",
+  "theme": "Sports",
+  "q": "What do Indianapolis 500 winners traditionally drink to celebrate?",
+  "options": [
+   "Lemonade",
+   "Milk",
+   "Champagne",
+   "Root beer"
+  ],
+  "answer": "Milk",
+  "difficulty": 1,
+  "why": "In 1993 Emerson Fittipaldi, who owned an orange grove, drank orange juice on television first.",
+  "source": "https://en.wikipedia.org/wiki/Indianapolis_500",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-06",
+  "theme": "Sports",
+  "q": "Who found soccer's stolen World Cup trophy in 1966?",
+  "options": [
+   "A schoolboy",
+   "A taxi driver",
+   "A dog",
+   "A milkman"
+  ],
+  "answer": "A dog",
+  "difficulty": 1,
+  "why": "A collie named Pickles was out for a walk and discovered it wrapped in newspaper.",
+  "source": "https://en.wikipedia.org/wiki/Pickles_(dog)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-07",
+  "theme": "Sports",
+  "q": "What color jacket does the winner of golf's Masters receive?",
+  "options": [
+   "Blue",
+   "Red",
+   "Gold",
+   "Green"
+  ],
+  "answer": "Green",
+  "difficulty": 1,
+  "why": "Club members had worn them since 1937, so that visitors could easily pick them out.",
+  "source": "https://en.wikipedia.org/wiki/Masters_Tournament",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-08",
+  "theme": "Sports",
+  "q": "What do racers chase down Cooper's Hill in England?",
+  "options": [
+   "A rolling tire",
+   "A wheel of cheese",
+   "A greased pig",
+   "A barrel of beer"
+  ],
+  "answer": "A wheel of cheese",
+  "difficulty": 1,
+  "why": "In 2023 the women's race was won by a Canadian who finished it unconscious.",
+  "source": "https://en.wikipedia.org/wiki/Cooper%27s_Hill_Cheese-Rolling_and_Wake",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-09",
+  "theme": "Sports",
+  "q": "What shape is a boxing ring?",
+  "options": [
+   "Circle",
+   "Hexagon",
+   "Square",
+   "Octagon"
+  ],
+  "answer": "Square",
+  "difficulty": 1,
+  "why": "The odd name goes back to fights held inside a rough circle drawn on the ground.",
+  "source": "https://en.wikipedia.org/wiki/Boxing_ring",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-10",
+  "theme": "Sports",
+  "q": "Why do golf balls have dimples?",
+  "options": [
+   "To be easier to find",
+   "To use less rubber",
+   "To float in water",
+   "To fly farther"
+  ],
+  "answer": "To fly farther",
+  "difficulty": 1,
+  "why": "Golfers had noticed that old balls full of nicks flew more reliably than smooth new ones.",
+  "source": "https://en.wikipedia.org/wiki/Golf_ball",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-11",
+  "theme": "Sports",
+  "q": "Which country's bobsled team inspired the movie Cool Runnings?",
+  "options": [
+   "Kenya",
+   "Jamaica",
+   "Cuba",
+   "Fiji"
+  ],
+  "answer": "Jamaica",
+  "difficulty": 1,
+  "why": "At the 1994 Winter Olympics, the same team finished ahead of the United States and Russia.",
+  "source": "https://en.wikipedia.org/wiki/Jamaica_national_bobsleigh_team",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-12",
+  "theme": "Sports",
+  "q": "What do New Zealand's All Blacks perform before a rugby match?",
+  "options": [
+   "A sword dance",
+   "A hula",
+   "A limbo",
+   "A haka"
+  ],
+  "answer": "A haka",
+  "difficulty": 1,
+  "why": "One called Ka Mate was composed by a chief who had escaped enemies by hiding in a pit.",
+  "source": "https://en.wikipedia.org/wiki/Haka_in_sports",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-13",
+  "theme": "Sports",
+  "q": "Which body part gets a \"cauliflower\" look from years of wrestling?",
+  "options": [
+   "The nose",
+   "The knee",
+   "The ear",
+   "The elbow"
+  ],
+  "answer": "The ear",
+  "difficulty": 1,
+  "why": "Hard knocks cut the cartilage off from its nutrients, so it dies and scars into lumps.",
+  "source": "https://en.wikipedia.org/wiki/Cauliflower_ear",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-14",
+  "theme": "Sports",
+  "q": "Which flowers cover the horse that wins the Kentucky Derby?",
+  "options": [
+   "Daisies",
+   "Sunflowers",
+   "Roses",
+   "Lilies"
+  ],
+  "answer": "Roses",
+  "difficulty": 1,
+  "why": "A New York columnist nicknamed the race the Run for the Roses in 1925.",
+  "source": "https://en.wikipedia.org/wiki/Kentucky_Derby",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://www.history.com/articles/kentucky-derby"
+ },
+ {
+  "id": "sports-15",
+  "theme": "Sports",
+  "q": "What do athletes throw in the Scottish caber toss?",
+  "options": [
+   "A sack of oats",
+   "An iron hammer",
+   "A round boulder",
+   "A tall wooden pole"
+  ],
+  "answer": "A tall wooden pole",
+  "difficulty": 1,
+  "why": "The main goal is a clean flip end over end that lands pointing straight away.",
+  "source": "https://en.wikipedia.org/wiki/Caber_toss",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-16",
+  "theme": "Sports",
+  "q": "What do sumo wrestlers toss into the ring before a match?",
+  "options": [
+   "Salt",
+   "Coins",
+   "Flower petals",
+   "Rice"
+  ],
+  "answer": "Salt",
+  "difficulty": 1,
+  "why": "It stands for cleansing the ring, and the wrestlers also rinse their mouths with special water.",
+  "source": "https://en.wikipedia.org/wiki/Sumo",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-17",
+  "theme": "Sports",
+  "q": "What is the Green Monster at Boston's Fenway Park?",
+  "options": [
+   "A giant wall",
+   "A water slide",
+   "A hot dog stand",
+   "A team mascot"
+  ],
+  "answer": "A giant wall",
+  "difficulty": 1,
+  "why": "It was painted its famous color in 1947, and before that it was covered with advertisements.",
+  "source": "https://en.wikipedia.org/wiki/Green_Monster",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-18",
+  "theme": "Sports",
+  "q": "Which two sports make up the winter biathlon?",
+  "options": [
+   "Skating and archery",
+   "Skiing and shooting",
+   "Curling and hockey",
+   "Sledding and skiing"
+  ],
+  "answer": "Skiing and shooting",
+  "difficulty": 1,
+  "why": "Norwegian army ski contests in the 1700s had soldiers hit a target while racing at top speed.",
+  "source": "https://en.wikipedia.org/wiki/Biathlon",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-19",
+  "theme": "Sports",
+  "q": "Why did tennis bring in yellow balls in 1972?",
+  "options": [
+   "They stay cleaner",
+   "They show up better on TV",
+   "They cost less to make",
+   "They bounce higher"
+  ],
+  "answer": "They show up better on TV",
+  "difficulty": 2,
+  "why": "Wimbledon was slow to change and kept playing with white ones until 1986.",
+  "source": "https://en.wikipedia.org/wiki/Tennis_ball",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-20",
+  "theme": "Sports",
+  "q": "Muhammad Ali took up boxing after a thief stole what?",
+  "options": [
+   "His winter coat",
+   "His dog",
+   "His school lunch",
+   "His bicycle"
+  ],
+  "answer": "His bicycle",
+  "difficulty": 2,
+  "why": "He told a policeman he would whup the thief, and that officer happened to coach boxing.",
+  "source": "https://en.wikipedia.org/wiki/Muhammad_Ali",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-21",
+  "theme": "Sports",
+  "q": "What are modern Olympic gold medals mostly made of?",
+  "options": [
+   "Silver",
+   "Copper",
+   "Brass",
+   "Gold"
+  ],
+  "answer": "Silver",
+  "difficulty": 2,
+  "why": "The rules ask for just 6 grams of gold plating, and the last solid ones date from 1912.",
+  "source": "https://en.wikipedia.org/wiki/Olympic_medal",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "Gold"
+ },
+ {
+  "id": "sports-22",
+  "theme": "Sports",
+  "q": "Which sport was first called Mintonette?",
+  "options": [
+   "Badminton",
+   "Volleyball",
+   "Water polo",
+   "Ping-pong"
+  ],
+  "answer": "Volleyball",
+  "difficulty": 2,
+  "why": "Its inventor wanted a gentler game than basketball for the middle-aged businessmen at his YMCA.",
+  "source": "https://en.wikipedia.org/wiki/Volleyball",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "Badminton"
+ },
+ {
+  "id": "sports-23",
+  "theme": "Sports",
+  "q": "Which playground contest was an Olympic sport until 1920?",
+  "options": [
+   "Hopscotch",
+   "Arm wrestling",
+   "Dodgeball",
+   "Tug of war"
+  ],
+  "answer": "Tug of war",
+  "difficulty": 2,
+  "why": "London's police officers were so good at it that they won the gold medal in 1908.",
+  "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-24",
+  "theme": "Sports",
+  "q": "Why did a college football team invent the huddle in 1894?",
+  "options": [
+   "To keep warm in the snow",
+   "To hide their sign language",
+   "To say a team prayer",
+   "To hear over loud fans"
+  ],
+  "answer": "To hide their sign language",
+  "difficulty": 2,
+  "why": "The players at Gallaudet were deaf, and their quarterback feared that other deaf teams were stealing plays.",
+  "source": "https://en.wikipedia.org/wiki/Huddle",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-25",
+  "theme": "Sports",
+  "q": "What was Abebe Bikila missing when he won the 1960 Olympic marathon?",
+  "options": [
+   "His race number",
+   "His shoes",
+   "His coach",
+   "His shirt"
+  ],
+  "answer": "His shoes",
+  "difficulty": 2,
+  "why": "The new pair he bought in Rome gave him blisters, so he decided to leave them off.",
+  "source": "https://en.wikipedia.org/wiki/Abebe_Bikila",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-26",
+  "theme": "Sports",
+  "q": "How did Dick Fosbury go over the high jump bar in 1968?",
+  "options": [
+   "Sideways, like a hurdler",
+   "Feetfirst, sitting up",
+   "In a front flip",
+   "Backward and headfirst"
+  ],
+  "answer": "Backward and headfirst",
+  "difficulty": 2,
+  "why": "Landing on your back became safe only when soft foam replaced sawdust, sand and wood chips.",
+  "source": "https://en.wikipedia.org/wiki/Dick_Fosbury",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-27",
+  "theme": "Sports",
+  "q": "What did the scoreboard show for Nadia Comaneci's perfect 10 in 1976?",
+  "options": [
+   "1.00",
+   "0.00",
+   "9.99",
+   "0.10"
+  ],
+  "answer": "1.00",
+  "difficulty": 2,
+  "why": "The makers had been told a perfect score was impossible, so they never set it up for one.",
+  "source": "https://en.wikipedia.org/wiki/Nadia_Com%C4%83neci",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-28",
+  "theme": "Sports",
+  "q": "Which sport gave us the term \"hat trick\"?",
+  "options": [
+   "Cricket",
+   "Bullfighting",
+   "Horse racing",
+   "Ice hockey"
+  ],
+  "answer": "Cricket",
+  "difficulty": 2,
+  "why": "In 1858 fans passed around a collection and bought a real hat for a bowler named Stephenson.",
+  "source": "https://en.wikipedia.org/wiki/Hat-trick",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "Ice hockey"
+ },
+ {
+  "id": "sports-29",
+  "theme": "Sports",
+  "q": "Which basketball move did US colleges ban from 1967 to 1976?",
+  "options": [
+   "The hook shot",
+   "The behind-the-back pass",
+   "The jump ball",
+   "The slam dunk"
+  ],
+  "answer": "The slam dunk",
+  "difficulty": 2,
+  "why": "Many people blamed a very tall student star, who later became famous as Kareem Abdul-Jabbar.",
+  "source": "https://en.wikipedia.org/wiki/Slam_dunk",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-30",
+  "theme": "Sports",
+  "q": "What was blown up during a Chicago White Sox doubleheader in 1979?",
+  "options": [
+   "Losing bats",
+   "Disco records",
+   "Old televisions",
+   "Parking tickets"
+  ],
+  "answer": "Disco records",
+  "difficulty": 2,
+  "why": "Fans stormed the field afterward, and Chicago had to forfeit the second game of the day.",
+  "source": "https://en.wikipedia.org/wiki/Disco_Demolition_Night",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-31",
+  "theme": "Sports",
+  "q": "Which state's nickname gave the Los Angeles Lakers their name?",
+  "options": [
+   "Utah",
+   "California",
+   "Michigan",
+   "Minnesota"
+  ],
+  "answer": "Minnesota",
+  "difficulty": 2,
+  "why": "The team started out in Minneapolis and brought the name along when it moved in 1960.",
+  "source": "https://en.wikipedia.org/wiki/Los_Angeles_Lakers",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "Michigan"
+ },
+ {
+  "id": "sports-32",
+  "theme": "Sports",
+  "q": "Why did Scotland's king ban golf in 1457?",
+  "options": [
+   "It distracted from archery",
+   "It ruined farmland",
+   "It led to deadly brawls",
+   "It was played on Sundays"
+  ],
+  "answer": "It distracted from archery",
+  "difficulty": 2,
+  "why": "The ban ended in 1502, when a later king, James the Fourth, became a golfer himself.",
+  "source": "https://en.wikipedia.org/wiki/Golf",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-33",
+  "theme": "Sports",
+  "q": "What is used to light the Olympic flame in Greece?",
+  "options": [
+   "Lava from a volcano",
+   "A candle from a church",
+   "Sunlight and a mirror",
+   "A flint and steel"
+  ],
+  "answer": "Sunlight and a mirror",
+  "difficulty": 2,
+  "why": "Clouds spoiled the 2024 ceremony, so a backup flame from an earlier rehearsal was used.",
+  "source": "https://en.wikipedia.org/wiki/Olympic_flame",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-34",
+  "theme": "Sports",
+  "q": "What inspired soccer's yellow and red cards?",
+  "options": [
+   "Autumn leaves",
+   "Warning flags at sea",
+   "Traffic lights",
+   "Playing cards"
+  ],
+  "answer": "Traffic lights",
+  "difficulty": 2,
+  "why": "Referee Ken Aston got the idea in his car, after a confusing World Cup match in 1966.",
+  "source": "https://en.wikipedia.org/wiki/Ken_Aston",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-35",
+  "theme": "Sports",
+  "q": "Stock car racing grew out of drivers secretly hauling what?",
+  "options": [
+   "Fireworks",
+   "Gold",
+   "Moonshine",
+   "Stolen tires"
+  ],
+  "answer": "Moonshine",
+  "difficulty": 2,
+  "why": "Their cars looked ordinary outside but hid souped-up engines and heavy-duty shock absorbers.",
+  "source": "https://en.wikipedia.org/wiki/Moonshine",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-36",
+  "theme": "Sports",
+  "q": "Which number did Major League Baseball retire for all teams in 1997?",
+  "options": [
+   "3",
+   "99",
+   "42",
+   "7"
+  ],
+  "answer": "42",
+  "difficulty": 2,
+  "why": "It honors Jackie Robinson, and every player wears it on the yearly Jackie Robinson Day.",
+  "source": "https://en.wikipedia.org/wiki/Jackie_Robinson",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Jackie_Robinson_Day"
+ },
+ {
+  "id": "sports-37",
+  "theme": "Sports",
+  "q": "Which NFL team did the Pittsburgh Steelers merge with in 1943?",
+  "options": [
+   "Philadelphia Eagles",
+   "Cleveland Browns",
+   "Chicago Bears",
+   "New York Giants"
+  ],
+  "answer": "Philadelphia Eagles",
+  "difficulty": 2,
+  "why": "So many players had left for the war that the two played as one team, nicknamed the Steagles.",
+  "source": "https://en.wikipedia.org/wiki/Steagles",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-38",
+  "theme": "Sports",
+  "q": "What did soccer referees wave before they had whistles?",
+  "options": [
+   "A walking stick",
+   "A small flag",
+   "Their hat",
+   "A handkerchief"
+  ],
+  "answer": "A handkerchief",
+  "difficulty": 2,
+  "why": "One early whistle maker, Joseph Hudson of Birmingham, also supplied London's police force.",
+  "source": "https://en.wikipedia.org/wiki/Referee_(association_football)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-39",
+  "theme": "Sports",
+  "q": "When did Shizo Kanakuri finish the Olympic marathon he began in 1912?",
+  "options": [
+   "54 years later",
+   "3 days later",
+   "9 months later",
+   "The next morning"
+  ],
+  "answer": "54 years later",
+  "difficulty": 3,
+  "why": "He quit at a garden party, went home to Japan, and returned in 1967 to finish.",
+  "source": "https://en.wikipedia.org/wiki/Shizo_Kanakuri",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-40",
+  "theme": "Sports",
+  "q": "Which number did 3-foot-7 batter Eddie Gaedel wear in his 1951 game?",
+  "options": [
+   "One eighth",
+   "Ninety-nine",
+   "One half",
+   "Double zero"
+  ],
+  "answer": "One eighth",
+  "difficulty": 3,
+  "why": "He walked on four straight pitches, was swapped for a runner and never batted in the majors again.",
+  "source": "https://en.wikipedia.org/wiki/Eddie_Gaedel",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-41",
+  "theme": "Sports",
+  "q": "How did a Madagascar soccer team win 149 to 0 in 2002?",
+  "options": [
+   "Rivals scored own goals",
+   "Rivals sent children",
+   "Rivals played barefoot",
+   "Rivals went home early"
+  ],
+  "answer": "Rivals scored own goals",
+  "difficulty": 3,
+  "why": "The losers were protesting a referee's decision that had cost them the national title.",
+  "source": "https://en.wikipedia.org/wiki/AS_Adema_149%E2%80%930_SO_l%27Emyrne",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-42",
+  "theme": "Sports",
+  "q": "What did two Japanese pole vaulters do with their 1936 Olympic medals?",
+  "options": [
+   "Melted them into a bell",
+   "Gave them to Jesse Owens",
+   "Cut them in half",
+   "Buried them at sea"
+  ],
+  "answer": "Cut them in half",
+  "difficulty": 3,
+  "why": "A jeweler joined the pieces, so each friend kept a medal of part silver and part bronze.",
+  "source": "https://en.wikipedia.org/wiki/Shuhei_Nishida",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-43",
+  "theme": "Sports",
+  "q": "Which horse alone managed to beat the great Man o' War?",
+  "options": [
+   "War Admiral",
+   "Sir Barton",
+   "Upset",
+   "Seabiscuit"
+  ],
+  "answer": "Upset",
+  "difficulty": 3,
+  "why": "It happened at Saratoga in 1919, and Man o' War beat him in the Preakness a year later.",
+  "source": "https://en.wikipedia.org/wiki/Man_o%27_War",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-44",
+  "theme": "Sports",
+  "q": "Why were the 1956 Melbourne Olympics' horse events held in Sweden?",
+  "options": [
+   "A horse flu outbreak",
+   "A shortage of hay",
+   "Animal quarantine rules",
+   "A flooded racetrack"
+  ],
+  "answer": "Animal quarantine rules",
+  "difficulty": 3,
+  "why": "Australia refused to relax its six-month rule, so riders competed in Stockholm months before everyone else.",
+  "source": "https://en.wikipedia.org/wiki/Equestrian_events_at_the_1956_Summer_Olympics",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-45",
+  "theme": "Sports",
+  "q": "Who was named the winner of an ancient Olympic chariot race?",
+  "options": [
+   "The horses' owner",
+   "The chariot's builder",
+   "The lead horse",
+   "The chariot driver"
+  ],
+  "answer": "The horses' owner",
+  "difficulty": 3,
+  "why": "That is how a Spartan princess named Cynisca became the first woman to win at the Olympics.",
+  "source": "https://en.wikipedia.org/wiki/Ancient_Olympic_Games",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "The chariot driver"
+ },
+ {
+  "id": "sports-46",
+  "theme": "Sports",
+  "q": "Which TV movie cut off the ending of a 1968 Jets game?",
+  "options": [
+   "Peter Pan",
+   "Cinderella",
+   "Pinocchio",
+   "Heidi"
+  ],
+  "answer": "Heidi",
+  "difficulty": 3,
+  "why": "Viewers in the East missed two Oakland touchdowns in the final minute that turned the game around.",
+  "source": "https://en.wikipedia.org/wiki/Heidi_Game",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-47",
+  "theme": "Sports",
+  "q": "How many holes did a round at St Andrews have before 1764?",
+  "options": [
+   "22",
+   "9",
+   "18",
+   "12"
+  ],
+  "answer": "22",
+  "difficulty": 3,
+  "why": "Several holes were judged too short and combined, which left the eighteen that golfers play now.",
+  "source": "https://en.wikipedia.org/wiki/History_of_golf",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "18"
+ },
+ {
+  "id": "sports-48",
+  "theme": "Sports",
+  "q": "What did Billie Jean King give Bobby Riggs before their 1973 match?",
+  "options": [
+   "A white flag",
+   "A squealing piglet",
+   "A pair of glasses",
+   "A baby's pacifier"
+  ],
+  "answer": "A squealing piglet",
+  "difficulty": 3,
+  "why": "Riggs handed her a giant lollipop, and then he lost in three straight sets.",
+  "source": "https://en.wikipedia.org/wiki/Battle_of_the_Sexes_(tennis)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-49",
+  "theme": "Sports",
+  "q": "In which city did the Harlem Globetrotters start out?",
+  "options": [
+   "Chicago",
+   "Detroit",
+   "New York",
+   "Philadelphia"
+  ],
+  "answer": "Chicago",
+  "difficulty": 3,
+  "why": "The founder picked Harlem for the name because it was seen as the center of Black American culture.",
+  "source": "https://en.wikipedia.org/wiki/Harlem_Globetrotters",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "New York"
+ },
+ {
+  "id": "sports-50",
+  "theme": "Sports",
+  "q": "What did 1900 Olympic swimmers climb over in an obstacle race?",
+  "options": [
+   "A row of boats",
+   "A pile of barrels",
+   "A brick wall",
+   "A wooden bridge"
+  ],
+  "answer": "A row of boats",
+  "difficulty": 3,
+  "why": "The course in the River Seine also had a pole to clear and more boats to swim under.",
+  "source": "https://en.wikipedia.org/wiki/Swimming_at_the_1900_Summer_Olympics_%E2%80%93_Men%27s_200_metre_obstacle_event",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Swimming_at_the_1900_Summer_Olympics"
+ }
+]

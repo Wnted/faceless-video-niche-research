@@ -1,0 +1,602 @@
+{
+ "food-01": {
+  "answer": {
+   "result": "found",
+   "hash": "a81e590498ae",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "7bc20d4723ab",
+   "date": "2026-12-23"
+  }
+ },
+ "food-02": {
+  "answer": {
+   "result": "found",
+   "hash": "7cb3cb0f3a5a",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "5fba48060d92",
+   "date": "2026-12-23"
+  }
+ },
+ "food-03": {
+  "answer": {
+   "result": "found",
+   "hash": "f924d57a0918",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "0988d3a31b7f",
+   "date": "2026-12-23"
+  }
+ },
+ "food-04": {
+  "answer": {
+   "result": "found",
+   "hash": "cdfea42e5cd6",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "fa09b867ae8b",
+   "date": "2026-12-23"
+  }
+ },
+ "food-05": {
+  "answer": {
+   "result": "found",
+   "hash": "a411915e9b02",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "0160763612c3",
+   "date": "2026-12-23"
+  }
+ },
+ "food-06": {
+  "answer": {
+   "result": "found",
+   "hash": "333357080390",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "b70664db89ee",
+   "date": "2026-12-23"
+  }
+ },
+ "food-07": {
+  "answer": {
+   "result": "found",
+   "hash": "75b396f01253",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "db7ad5e3ab98",
+   "date": "2026-12-23"
+  }
+ },
+ "food-08": {
+  "answer": {
+   "result": "found",
+   "hash": "6e2ffa24dc5b",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "74109e99834b",
+   "date": "2026-12-23"
+  }
+ },
+ "food-09": {
+  "answer": {
+   "result": "found",
+   "hash": "bffaf8d52d5b",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f66cc433a17f",
+   "date": "2026-12-23"
+  }
+ },
+ "food-10": {
+  "answer": {
+   "result": "found",
+   "hash": "816d660e2aab",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "c0be566dcae7",
+   "date": "2026-12-23"
+  }
+ },
+ "food-11": {
+  "answer": {
+   "result": "found",
+   "hash": "25b0ba7a5553",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "c412cef807fb",
+   "date": "2026-12-23"
+  }
+ },
+ "food-12": {
+  "answer": {
+   "result": "found",
+   "hash": "0a6d669623eb",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "07025d087b69",
+   "date": "2026-12-23"
+  }
+ },
+ "food-13": {
+  "answer": {
+   "result": "found",
+   "hash": "0da8d1845f3e",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "c1b2c5f96927",
+   "date": "2026-12-23"
+  }
+ },
+ "food-14": {
+  "answer": {
+   "result": "found",
+   "hash": "b654d2c74989",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "4b5be86a020e",
+   "date": "2026-12-23"
+  }
+ },
+ "food-15": {
+  "answer": {
+   "result": "found",
+   "hash": "f30f382dfff8",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "63c3338c6c9e",
+   "date": "2026-12-23"
+  }
+ },
+ "food-16": {
+  "answer": {
+   "result": "found",
+   "hash": "1a940131f871",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "ecafcb4fd086",
+   "date": "2026-12-23"
+  }
+ },
+ "food-17": {
+  "answer": {
+   "result": "found",
+   "hash": "72549f3661fa",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "1146ac120f94",
+   "date": "2026-12-23"
+  }
+ },
+ "food-18": {
+  "answer": {
+   "result": "found",
+   "hash": "24e532ec5993",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "04c8db315768",
+   "date": "2026-12-23"
+  }
+ },
+ "food-19": {
+  "answer": {
+   "result": "found",
+   "hash": "83f4756c5389",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "64f589845091",
+   "date": "2026-12-23"
+  }
+ },
+ "food-20": {
+  "answer": {
+   "result": "found",
+   "hash": "25b325a48a93",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "98a95c5bee48",
+   "date": "2026-12-23"
+  }
+ },
+ "food-21": {
+  "answer": {
+   "result": "found",
+   "hash": "7aa42b4cb94f",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "bdcd70d44f86",
+   "date": "2026-12-23"
+  }
+ },
+ "food-22": {
+  "answer": {
+   "result": "found",
+   "hash": "6510a97b19c8",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f7eede4a10f9",
+   "date": "2026-12-23"
+  }
+ },
+ "food-23": {
+  "answer": {
+   "result": "found",
+   "hash": "50dabbb72537",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "69ed724ce30f",
+   "date": "2026-12-23"
+  }
+ },
+ "food-24": {
+  "answer": {
+   "result": "found",
+   "hash": "951e78eb007d",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "652180f142fa",
+   "date": "2026-12-23"
+  }
+ },
+ "food-25": {
+  "answer": {
+   "result": "found",
+   "hash": "cd7e5012f27e",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "cf98ffc50587",
+   "date": "2026-12-23"
+  }
+ },
+ "food-26": {
+  "answer": {
+   "result": "found",
+   "hash": "68e63b6d0c65",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "56fd422992c8",
+   "date": "2026-12-23"
+  }
+ },
+ "food-27": {
+  "answer": {
+   "result": "found",
+   "hash": "aca915fddf93",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "cd83efa87337",
+   "date": "2026-12-23"
+  }
+ },
+ "food-28": {
+  "answer": {
+   "result": "found",
+   "hash": "91b39bd214b8",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "9c252f099371",
+   "date": "2026-12-23"
+  }
+ },
+ "food-29": {
+  "answer": {
+   "result": "found",
+   "hash": "24adc38cd288",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "a9ab3eb16eaa",
+   "date": "2026-12-23"
+  }
+ },
+ "food-30": {
+  "answer": {
+   "result": "found",
+   "hash": "5a305d099e61",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "307359f7b619",
+   "date": "2026-12-23"
+  }
+ },
+ "food-31": {
+  "answer": {
+   "result": "found",
+   "hash": "c5b7788e0c43",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "9ea7f4597810",
+   "date": "2026-12-23"
+  }
+ },
+ "food-32": {
+  "answer": {
+   "result": "found",
+   "hash": "c99559c139c4",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "ec07bf388a6a",
+   "date": "2026-12-23"
+  }
+ },
+ "food-33": {
+  "answer": {
+   "result": "found",
+   "hash": "c17eca1fafeb",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "4561fdd2b933",
+   "date": "2026-12-23"
+  }
+ },
+ "food-34": {
+  "answer": {
+   "result": "found",
+   "hash": "f82228c5dee9",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "42a3b7ebf0fb",
+   "date": "2026-12-23"
+  }
+ },
+ "food-35": {
+  "answer": {
+   "result": "found",
+   "hash": "fd86ecd33e26",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "5743ef8fba68",
+   "date": "2026-12-23"
+  }
+ },
+ "food-36": {
+  "answer": {
+   "result": "found",
+   "hash": "3373188fe8de",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "8d1a83deb22a",
+   "date": "2026-12-23"
+  }
+ },
+ "food-37": {
+  "answer": {
+   "result": "found",
+   "hash": "103a31ca774b",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "8055a1b634d8",
+   "date": "2026-12-23"
+  }
+ },
+ "food-38": {
+  "answer": {
+   "result": "found",
+   "hash": "57368576658e",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "5ce5a3dcd2a9",
+   "date": "2026-12-23"
+  }
+ },
+ "food-39": {
+  "answer": {
+   "result": "found",
+   "hash": "0ad9f61d34cb",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "c8aa1453b7dd",
+   "date": "2026-12-23"
+  }
+ },
+ "food-40": {
+  "answer": {
+   "result": "found",
+   "hash": "2513acdc5089",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "8ef41a085969",
+   "date": "2026-12-23"
+  }
+ },
+ "food-41": {
+  "answer": {
+   "result": "found",
+   "hash": "67ab411c1ba1",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "e2849032062e",
+   "date": "2026-12-23"
+  }
+ },
+ "food-42": {
+  "answer": {
+   "result": "found",
+   "hash": "498ae123cd9f",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "8ad1d5d05d6f",
+   "date": "2026-12-23"
+  }
+ },
+ "food-43": {
+  "answer": {
+   "result": "found",
+   "hash": "8575d228c25a",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "1772751b257e",
+   "date": "2026-12-23"
+  }
+ },
+ "food-44": {
+  "answer": {
+   "result": "found",
+   "hash": "d026b5706fc7",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "92670e748ede",
+   "date": "2026-12-23"
+  }
+ },
+ "food-45": {
+  "answer": {
+   "result": "found",
+   "hash": "c34f9e01140f",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "eb1a9326b817",
+   "date": "2026-12-23"
+  }
+ },
+ "food-46": {
+  "answer": {
+   "result": "found",
+   "hash": "f3f2a3fbe23d",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "dd43f562975b",
+   "date": "2026-12-23"
+  }
+ },
+ "food-47": {
+  "answer": {
+   "result": "found",
+   "hash": "58f50083c550",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "72d49516219c",
+   "date": "2026-12-23"
+  }
+ },
+ "food-48": {
+  "answer": {
+   "result": "found",
+   "hash": "dd033e57d3f3",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "d51d9fb2fe82",
+   "date": "2026-12-23"
+  }
+ },
+ "food-49": {
+  "answer": {
+   "result": "found",
+   "hash": "5d61ec09f9ef",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "1501658f6db8",
+   "date": "2026-12-23"
+  }
+ },
+ "food-50": {
+  "answer": {
+   "result": "found",
+   "hash": "c10ebf644fa1",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "30926ae10fb9",
+   "date": "2026-12-23"
+  }
+ }
+}

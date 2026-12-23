@@ -1,0 +1,502 @@
+{
+ "music-01": {
+  "pick": "88",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "25573bb3d0b6",
+  "date": "2026-12-23",
+  "q": "How many keys does a standard piano have?"
+ },
+ "music-02": {
+  "pick": "Australia",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0a2718ebebc1",
+  "date": "2026-12-23",
+  "q": "Which country does the band AC/DC come from?"
+ },
+ "music-03": {
+  "pick": "Robot helmets",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "710ac1c4c2ce",
+  "date": "2026-12-23",
+  "q": "What did the two members of Daft Punk wear on their heads?"
+ },
+ "music-04": {
+  "pick": "Louis Armstrong",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6eb8f8ba305c",
+  "date": "2026-12-23",
+  "q": "Which jazz star was famous for playing the trumpet and singing?"
+ },
+ "music-05": {
+  "pick": "Jamaica",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "f779acdfb137",
+  "date": "2026-12-23",
+  "q": "Where did reggae music begin?"
+ },
+ "music-06": {
+  "pick": "Ukulele",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "82c10cd7dde5",
+  "date": "2026-12-23",
+  "q": "Which small instrument with four strings became famous in Hawaii?"
+ },
+ "music-07": {
+  "pick": "4",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e692c8b4845e",
+  "date": "2026-12-23",
+  "q": "How many strings does a standard violin have?"
+ },
+ "music-08": {
+  "pick": "Violins",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "61032b52830a",
+  "date": "2026-12-23",
+  "q": "What did Antonio Stradivari become famous for making?"
+ },
+ "music-09": {
+  "pick": "Soprano",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "f552ba50e573",
+  "date": "2026-12-23",
+  "q": "What is the highest singing voice called?"
+ },
+ "music-10": {
+  "pick": "A baton",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "8c8013715cc8",
+  "date": "2026-12-23",
+  "q": "What is a conductor's stick called?"
+ },
+ "music-11": {
+  "pick": "A cannon",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "9f8fe0cf3ff5",
+  "date": "2026-12-23",
+  "q": "Which weapon is fired in Tchaikovsky's 1812 Overture?"
+ },
+ "music-12": {
+  "pick": "Beethoven",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "620a4988d549",
+  "date": "2026-12-23",
+  "q": "Which composer kept writing music as he lost his hearing?"
+ },
+ "music-13": {
+  "pick": "New Orleans",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "82b737302d75",
+  "date": "2026-12-23",
+  "q": "Which US city is known as the birthplace of jazz?"
+ },
+ "music-14": {
+  "pick": "Without instruments",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c1a041e69dcd",
+  "date": "2026-12-23",
+  "q": "What does it mean to sing a cappella?"
+ },
+ "music-15": {
+  "pick": "Accordion",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1b200e9d1eee",
+  "date": "2026-12-23",
+  "q": "Which instrument is nicknamed the squeezebox?"
+ },
+ "music-16": {
+  "pick": "Vivaldi",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e1d9bc5ad483",
+  "date": "2026-12-23",
+  "q": "Who composed The Four Seasons?"
+ },
+ "music-17": {
+  "pick": "Get louder",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "55250a4b685a",
+  "date": "2026-12-23",
+  "q": "What does a crescendo in music tell players to do?"
+ },
+ "music-18": {
+  "pick": "5",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "47d69e747e78",
+  "date": "2026-12-23",
+  "q": "How many lines does a standard music staff have?"
+ },
+ "music-19": {
+  "pick": "Billie Jean",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "fcf49f64274b",
+  "date": "2026-12-23",
+  "q": "During which song did Michael Jackson first moonwalk on TV?"
+ },
+ "music-20": {
+  "pick": "Elton John",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "16f4512a13c7",
+  "date": "2026-12-23",
+  "q": "Which star was born with the name Reginald Dwight?"
+ },
+ "music-21": {
+  "pick": "Video Killed the Radio Star",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "2b743eca6f26",
+  "date": "2026-12-23",
+  "q": "Which song did MTV play first when it launched?"
+ },
+ "music-22": {
+  "pick": "Woodwinds",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "8bafc6f67d59",
+  "date": "2026-12-23",
+  "q": "Which instrument family does the saxophone belong to?"
+ },
+ "music-23": {
+  "pick": "Detroit",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0bc7df2096b6",
+  "date": "2026-12-23",
+  "q": "Motown Records was named after which US city?"
+ },
+ "music-24": {
+  "pick": "A dairy farm",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "405ead5cd945",
+  "date": "2026-12-23",
+  "q": "What kind of farm hosted the 1969 Woodstock festival?"
+ },
+ "music-25": {
+  "pick": "The Bronx",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4a25d9adb16f",
+  "date": "2026-12-23",
+  "q": "Which part of New York City gave birth to hip hop?"
+ },
+ "music-26": {
+  "pick": "Horsehair",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "027095fd2eee",
+  "date": "2026-12-23",
+  "q": "What are violin bows traditionally strung with?"
+ },
+ "music-27": {
+  "pick": "Empty orchestra",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "8cd6c915be20",
+  "date": "2026-12-23",
+  "q": "What does the Japanese word karaoke mean?"
+ },
+ "music-28": {
+  "pick": "You never touch it",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "2de6fc01e171",
+  "date": "2026-12-23",
+  "q": "What is unusual about playing a theremin?"
+ },
+ "music-29": {
+  "pick": "Italy",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b789c3366132",
+  "date": "2026-12-23",
+  "q": "In which country was the piano invented?"
+ },
+ "music-30": {
+  "pick": "Oboe",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "9e00284ecca6",
+  "date": "2026-12-23",
+  "q": "Which instrument usually gives an orchestra its tuning note?"
+ },
+ "music-31": {
+  "pick": "Johnny B. Goode",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "eb485bc4c60a",
+  "date": "2026-12-23",
+  "q": "Which rock and roll song is flying through space on Voyager?"
+ },
+ "music-32": {
+  "pick": "A good morning song",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "740def3853a9",
+  "date": "2026-12-23",
+  "q": "What kind of song did the Happy Birthday tune start out as?"
+ },
+ "music-33": {
+  "pick": "A gym teacher",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e42ff0a63353",
+  "date": "2026-12-23",
+  "q": "What kind of teacher inspired the band name Lynyrd Skynyrd?"
+ },
+ "music-34": {
+  "pick": "Folsom",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "359e00e04b10",
+  "date": "2026-12-23",
+  "q": "Which prison hosted Johnny Cash's live recording of January 1968?"
+ },
+ "music-35": {
+  "pick": "Small",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "bce07a1dd72e",
+  "date": "2026-12-23",
+  "q": "What does the instrument name piccolo mean in Italian?"
+ },
+ "music-36": {
+  "pick": "Oil drums",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "fa41df4e85f5",
+  "date": "2026-12-23",
+  "q": "Which industrial containers are turned into Trinidad's steelpans?"
+ },
+ "music-37": {
+  "pick": "Franz Liszt",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1e0267dc9440",
+  "date": "2026-12-23",
+  "q": "Which composer's fans fought over his gloves in the 1840s?"
+ },
+ "music-38": {
+  "pick": "Nothing at all",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "04519079548d",
+  "date": "2026-12-23",
+  "q": "What does the pianist play in John Cage's famous piece from 1952?"
+ },
+ "music-39": {
+  "pick": "A band",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "adc55c6cc3d6",
+  "date": "2026-12-23",
+  "q": "What is bluegrass music named after?"
+ },
+ "music-40": {
+  "pick": "The bass player",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "66c4869b43fd",
+  "date": "2026-12-23",
+  "q": "Fleetwood Mac is named after its drummer and which other member?"
+ },
+ "music-41": {
+  "pick": "Frying Pan",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ab99d45cc5b8",
+  "date": "2026-12-23",
+  "q": "What was the first electric lap steel guitar nicknamed?"
+ },
+ "music-42": {
+  "pick": "The glass armonica",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "bbcf40a3a621",
+  "date": "2026-12-23",
+  "q": "Which instrument did Benjamin Franklin invent in 1761?"
+ },
+ "music-43": {
+  "pick": "Frederic Chopin",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "894e5aaa7824",
+  "date": "2026-12-23",
+  "q": "Whose heart is kept in a church pillar in Warsaw?"
+ },
+ "music-44": {
+  "pick": "His head",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b395a9d535bb",
+  "date": "2026-12-23",
+  "q": "Which body part of composer Joseph Haydn was stolen after his burial?"
+ },
+ "music-45": {
+  "pick": "Czech Republic",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "4db4adc51f81",
+  "date": "2026-12-23",
+  "q": "In which present-day country did the polka begin?"
+ },
+ "music-46": {
+  "pick": "Clarinet",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "fa357ebb5001",
+  "date": "2026-12-23",
+  "q": "Which instrument plays the cat in Peter and the Wolf?"
+ },
+ "music-47": {
+  "pick": "Snare drum",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0b3eaa64054b",
+  "date": "2026-12-23",
+  "q": "Which drum keeps the beat all the way through Ravel's Bolero?"
+ },
+ "music-48": {
+  "pick": "An insect",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "47e10e8331af",
+  "date": "2026-12-23",
+  "q": "What makes shellac, the resin used in old 78 records?"
+ },
+ "music-49": {
+  "pick": "7",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "bd2d76cb12b4",
+  "date": "2026-12-23",
+  "q": "How many pedals does a modern concert harp have?"
+ },
+ "music-50": {
+  "pick": "2640",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "717ad269a5b3",
+  "date": "2026-12-23",
+  "q": "John Cage's slowest organ concert in Germany should end in what year?"
+ }
+}

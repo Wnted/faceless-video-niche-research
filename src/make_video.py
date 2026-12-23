@@ -82,14 +82,14 @@ def facts_description(sc, tag, credit=""):
 
 def tts_factory(speed=1.15):  # v2.1: ~172 wpm (1.08 measured 162 wpm); spec range 150-180
     from kokoro_onnx import Kokoro
-    import say_map
+    import say_map, voice_check
     k = Kokoro(str(ROOT / "models/kokoro.onnx"), str(ROOT / "models/voices.bin"))
     def tts(text, voice, speed=speed):  # speed: per-call override (worksheet real_test hook must fit 1.2 s)
         if voice[0] == "j":  # espeak can't read kanji: misaki G2P -> phonemes
             import ja_g2p
             s, sr = k.create(ja_g2p.phonemes(text), voice=voice, speed=speed, is_phonemes=True)
         else:
-            if voice[0] in "ab": text = say_map.say(text)  # words espeak reads wrong; sound only, captions keep the real spelling
+            if voice[0] in "ab": voice_check.hear(text); text = say_map.say(text)  # hear: log words nobody checked; say: words espeak reads wrong; sound only, captions keep the real spelling
             s, sr = k.create(text, voice=voice, speed=speed, lang={"b": "en-gb", "e": "es", "p": "pt-br", "f": "fr-fr", "h": "hi"}.get(voice[0], "en-us"))
         s = np.asarray(s, np.float32)
         loud = np.flatnonzero(np.abs(s) > 0.01)  # -40 dBFS: Kokoro adds ~0.4 s of leading silence; trim to 30 ms
@@ -252,13 +252,13 @@ def main():
             print(f"{fmt} failed, making a flag quiz instead:", repr(e))  # a new format must never block the upload
             fmt, test = "flags", None
     if fmt == "flags":
-        import flags
+        import flags, odd_flags
         arms = ab_arms(fresh({"hook": FLAG_HOOKS}, ["hook"]), False)
         arms["end_cta"] = end_cta()
         fp = quiz_guard(arms, fmt, FLAG_HOOKS, seed, recent)
         n = 4; hook, voice = arms["hook"].format(n=n), arms["voice"]
-        arms["flags_version"] = flags.VERSION  # not a random arm: marks the new flag Shorts for comparing by hand
-        dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, n=n, music=arms["music"], hook_style=arms["hook_style"],
+        arms["flags_version"] = odd_flags.VERSION  # not a random arm: marks the new flag Shorts for comparing by hand
+        dur, rounds = odd_flags.build(hook, voice, mp4, tts_factory(), seed, n=n, music=arms["music"], hook_style=arms["hook_style"],
                                   end_cta=arms["end_cta"])
         title = flag_title(hook)
         desc = ("Find the odd flag out in every round. The last round is the hardest. "
@@ -321,7 +321,7 @@ def format_meta(fmt, hook, name, qs, rng):
         return (f"{prefixed('Emoji Quiz', hook)} {rng.choice(EMOJI)}"[:100],
                 f"Guess the {' / '.join(cats)} from the emojis. {ask}\n\n#emojiquiz #quiz #shorts",
                 f"{ended(hook)} {ask} 👇 #emojiquiz #quiz #fyp",
-                ["emoji quiz", "guess the movie", "emoji challenge", "quiz", "trivia", "brain teaser", "shorts"])
+                ["emoji quiz"] + [f"guess the {c}" for c in cats] + ["emoji challenge", "quiz", "trivia", "brain teaser", "shorts"])
     if fmt == "thisorthat":
         return (f"{prefixed('This or That', hook)} 🤔"[:100],
                 f"Pick one before the timer runs out. Every answer is fact-checked. {ask}\n\n#thisorthat #facts #quiz #shorts",
