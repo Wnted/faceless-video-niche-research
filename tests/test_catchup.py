@@ -94,8 +94,18 @@ def test_wednesday_quiz_slot_is_checked(env, monkeypatch):
     assert len(env["dispatches"]()) == 1
 
 
+COMP = ("videos_facts_long.json", "compilation")  # a scheduled compilation workflow, to test the kind matching
+
+
+def compilation_scheduled(env, monkeypatch, t):
+    """Compilations are manual only now: give longform-facts.yml its old Wed + Sat cron back, in the test copy only."""
+    (env["root"] / ".github" / "workflows" / "longform-facts.yml").write_text('on:\n  schedule: [{cron: "47 13 * * 3,6"}]\n', encoding="utf-8")
+    monkeypatch.setattr(catchup, "LONG", {"longform-facts.yml": COMP})
+    at(monkeypatch, t)
+
+
 def test_facts_explained_record_does_not_satisfy_compilation(env, monkeypatch):
-    at(monkeypatch, dt.datetime(2026, 12, 19, 20, 47, tzinfo=dt.timezone.utc), ["longform-facts.yml"])  # Sat 13:47 + 7 h
+    compilation_scheduled(env, monkeypatch, dt.datetime(2026, 12, 19, 20, 47, tzinfo=dt.timezone.utc))  # Sat 13:47 + 7 h
     videos(env, "videos_facts_long.json", [{"id": "e", "published": "2026-12-19T15:00:00+00:00", "arms": {"format": "longform_explained"}}])
     catchup.longform()
     assert [p for p, _ in env["dispatches"]()] == ["actions/workflows/longform-facts.yml/dispatches"]
@@ -114,7 +124,29 @@ def test_api_error_fails_soft_per_workflow(env, monkeypatch, capsys):
     monkeypatch.setattr(catchup, "api", boom)
     catchup.longform()
     out = capsys.readouterr().out
-    assert out.count("check failed") == 2 and "longform-explained.yml" in out  # quiz + facts fail, explained has no slot
+    assert out.count("check failed") == 1 and "longform-explained.yml" in out  # quiz fails, explained and sleep have no slot
+
+
+COMPILATIONS = ("longform.yml", "longform-facts.yml")
+
+
+def test_compilations_have_no_schedule_but_keep_manual_dispatch():
+    import yaml
+    for wf in COMPILATIONS:
+        path = REPO / ".github" / "workflows" / wf
+        on = yaml.safe_load(path.read_text(encoding="utf-8"))[True]  # YAML 1.1 reads the key `on` as True
+        assert "schedule" not in on and "upload" in on["workflow_dispatch"]["inputs"], wf
+        assert catchup.crons_of(wf) == [] and wf not in catchup.LONG, wf
+
+
+def test_no_catchup_dispatch_of_a_compilation_all_week(env, monkeypatch):
+    shutil.copy(REPO / ".github" / "workflows" / "longform.yml", env["root"] / ".github" / "workflows" / "longform.yml")
+    t0 = dt.datetime(2026, 12, 23, 0, 29, tzinfo=dt.timezone.utc)  # includes Wed + Sat 13:47 and Sun 16:23 + grace
+    for h in range(7 * 24):
+        at(monkeypatch, t0 + dt.timedelta(hours=h))
+        catchup.longform()
+    hit = {p.split("/")[2] for p, _ in env["dispatches"]()}
+    assert hit == {"longform-quiz.yml", "longform-explained.yml", "longform-sleep.yml"}  # the others are still caught up
 
 
 def test_shorts_behaviour_unchanged(env, monkeypatch, capsys):
@@ -138,7 +170,7 @@ def test_kind_matching_is_exact():
 
 
 def test_sleep_upload_does_not_satisfy_compilation(env, monkeypatch):
-    at(monkeypatch, dt.datetime(2026, 12, 19, 20, 47, tzinfo=dt.timezone.utc), ["longform-facts.yml"])  # Sat 13:47 + 7 h
+    compilation_scheduled(env, monkeypatch, dt.datetime(2026, 12, 19, 20, 47, tzinfo=dt.timezone.utc))  # Sat 13:47 + 7 h
     videos(env, "videos_facts_long.json", [{"id": "s", "published": "2026-12-19T15:00:00+00:00", "arms": {"format": "longform_sleep"}}])
     catchup.longform()
     assert [p for p, _ in env["dispatches"]()] == ["actions/workflows/longform-facts.yml/dispatches"]
