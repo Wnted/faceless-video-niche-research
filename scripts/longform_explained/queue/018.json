@@ -6,8 +6,8 @@
   "alt_title": "How Long Can You Really Survive Without Water?",
   "hook": "Imagine it has been a long, hot day, and you have not had anything to drink. Your mouth feels dry, your head begins to ache, and somewhere deep inside you, a hidden system is working hard. Here is what it does, and how long it can really keep you going.",
   "hook_text": "NO WATER",
-  "thumb_text": "YOUR BLOOD THICKENS",
-  "description": "What your body does when you don't drink water: thirst signals, vasopressin, how your kidneys concentrate urine, thicker blood, headaches, mood and focus at mild dehydration, heat, how long people survive, and how rehydration works.",
+  "thumb_text": "YOUR BODY SAVES WATER",
+  "description": "What your body does when you don't drink water: thirst signals, vasopressin, how your kidneys concentrate urine, more concentrated blood, headaches, mood and focus at mild dehydration, heat, how long people survive, and how rehydration works.",
   "tags": [
     "dehydration",
     "water",
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "heading": "Thicker blood and a heavy head",
+      "heading": "Concentrated blood and a heavy head",
       "lines": [
         {
           "text": "As the hours pass, the water leaving your body has to come from somewhere. It comes from your blood, from the spaces between your cells, and from the cells themselves.",
