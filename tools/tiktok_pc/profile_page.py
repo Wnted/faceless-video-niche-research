@@ -5,7 +5,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 KIT = json.loads((HERE / "profile.json").read_text(encoding="utf-8"))
-FIX = "a"   # raise after a code fix, so a version that failed gets new tries
+FIX = "b"   # raise after a code fix, so a version that failed gets new tries
+WAIT_ON, WAIT_SAVED = 15, 60   # seconds for the Save button to turn on, and for the box to close after it
 flat = lambda s: re.sub(r"\s+", " ", (s or "").replace("\ufe0f", "")).strip()
 
 
@@ -50,6 +51,29 @@ def name_field(box):
     return None
 
 
+def save_box(P, page, box):
+    """Press Save and wait until the edit box closes. A box that stays open means TikTok did not save: say what it shows."""
+    save = page.locator('[data-e2e="edit-profile-save"]:visible, button:visible:text-is("Save")').first
+    end = time.time() + WAIT_ON
+    while not save.is_enabled() and time.time() < end:   # still off = nothing changed, or the page refuses the value
+        time.sleep(1)
+    if not save.is_enabled():
+        raise RuntimeError(f"Save stays off | {flat(box.inner_text())[:300]}")
+    save.click()
+    seen, end = [], time.time() + WAIT_SAVED
+    while time.time() < end:
+        P.press(page.locator(P.MODAL).get_by_role("button", name="Confirm", exact=True))   # the name can only change once a week
+        if not box.is_visible():
+            time.sleep(3)
+            return
+        for t in page.locator('[role="alert"], [class*="oast"], [class*="otice"], [class*="rror"]').all_inner_texts():
+            if flat(t) and flat(t) not in seen:
+                seen.append(flat(t)[:120])
+        P.check(page)
+        time.sleep(1)
+    raise RuntimeError(f"Save pressed but the box stayed open | messages {seen[:5]} | {flat(box.inner_text())[:300]}")
+
+
 def set_profile(P, repo):
     from playwright.sync_api import sync_playwright
     done, failed = [], []
@@ -61,52 +85,70 @@ def set_profile(P, repo):
             time.sleep(6)
             P.check(page)
             before = shown(page)
-            edit = page.locator('[data-e2e="edit-profile-entrance"]:visible, button:visible:has-text("Edit profile")').first
-            P.click(page, edit)
-            box = page.locator('[data-e2e="edit-profile-popup"], [role="dialog"], section, form').filter(has=page.locator("textarea")).last
-            box.wait_for(timeout=20000)
-            user = box.locator('[data-e2e="edit-profile-username-input"] input').or_(box.get_by_placeholder("Username", exact=True))
-            handle = user.first.input_value() if user.count() else None
 
-            def photo():
+            def text_of(box, what):
+                """The text of the name/username field: an input in some layouts, a plain box in others."""
+                f = box.locator(f'[data-e2e="edit-profile-{what}-input"] input').or_(box.get_by_placeholder(what.capitalize(), exact=True))
+                if f.count():
+                    return f.first.input_value()
+                d = box.locator(f'[data-e2e="edit-profile-{what}-input"]')
+                return d.first.inner_text().strip().split("\n")[0].strip() if d.count() else None
+
+            def photo(box):
                 page.locator('input[type="file"]').first.set_input_files(str(repo / KIT["photo"]))
                 ok = page.locator('[data-e2e="edit-profile-avatar-crop-save"]:visible, button:visible:text-is("Apply")').first
                 ok.wait_for(timeout=20000)
                 time.sleep(2)
                 ok.click()
                 ok.wait_for(state="hidden", timeout=30000)
-                time.sleep(2)
+                time.sleep(3)
 
-            def name():
+            def name(box):
+                if text_of(box, "name") == KIT["name"]:
+                    return "same"
                 f = name_field(box)
                 if f is None:
                     raise RuntimeError("no Name field found")
-                if f.input_value() != KIT["name"]:
-                    if f.is_disabled():
-                        raise RuntimeError("Name is locked for now")
-                    fill(page, f, KIT["name"])
+                if f.is_disabled():
+                    raise RuntimeError("Name is locked for now")
+                fill(page, f, KIT["name"])
 
-            for what, step in (("photo", photo), ("name", name), ("bio", lambda: fill(page, box.locator("textarea").first, KIT["bio"]))):
+            def bio(box):
+                f = box.locator("textarea").first
+                if flat(f.input_value()) == flat(KIT["bio"]):
+                    return "same"
+                fill(page, f, KIT["bio"])
+
+            left = ""
+            for what, step in (("photo", photo), ("name", name), ("bio", bio)):   # each one is saved on its own, so one refusal blocks nothing else
                 try:
-                    step()
-                    done.append(what)
-                except Exception as e:
-                    failed.append(f"{what}: {str(e).splitlines()[0][:120]}")
+                    edit = page.locator('[data-e2e="edit-profile-entrance"]:visible, button:visible:has-text("Edit profile")').first
+                    P.click(page, edit)
+                    box = page.locator('[data-e2e="edit-profile-popup"], [role="dialog"], section, form').filter(has=page.locator("textarea")).last
+                    box.wait_for(timeout=20000)
+                    time.sleep(1)
+                    handle = text_of(box, "username")
+                    same = step(box) == "same"   # already right: nothing to save, the reload below closes the box
+                    if text_of(box, "username") != handle:
+                        raise RuntimeError("the username field changed, nothing saved")
                     P.check(page)
-            if handle is not None and user.first.input_value() != handle:
-                raise RuntimeError("the username field changed, nothing saved")
-            P.check(page)
-            save = page.locator('[data-e2e="edit-profile-save"]:visible, button:visible:text-is("Save")').first
-            if save.is_enabled():
-                save.click()
-                time.sleep(2)
-                P.press(page.locator(P.MODAL).get_by_role("button", name="Confirm", exact=True))   # the name can only change once a week
-            time.sleep(6)
-            P.check(page)
-            left = describe(page) if failed else ""
-            page.goto(url, timeout=90000, wait_until="domcontentloaded")
-            time.sleep(6)
-            P.check(page)
+                    if not same:
+                        save_box(P, page, box)
+                    done.append(what)
+                except (P.NeedsLogin, P.Warned):
+                    raise
+                except Exception as e:
+                    failed.append(f"{what}: {str(e).splitlines()[0][:400]}")
+                    P.check(page)
+                    if not left:
+                        left = describe(page)
+                        try:
+                            page.screenshot(path=str(P.DATA / "profile-box.png"))
+                        except Exception:
+                            pass
+                page.goto(url, timeout=90000, wait_until="domcontentloaded")
+                time.sleep(6)
+                P.check(page)
             after = shown(page)
             if "photo" in done and after[2] and after[2] == before[2]:
                 done[done.index("photo")] = "photo (address unchanged, look at the picture)"
@@ -137,11 +179,14 @@ def run(P, repo):
     p.setdefault("tries", {})[k] = p.get("tries", {}).get(k, 0) + 1
     P.save_state(state)
     try:
+        (P.DATA / "profile-box.png").unlink(missing_ok=True)
         done, failed, left = set_profile(P, repo)
         if not failed:
             p["done"] = KIT["version"]
             P.save_state(state)
         P.report(f"profile: {'SET' if not failed else 'PARTLY'} {done} {failed or ''} {left}".strip(), P.DATA / "profile.png")
+        if (P.DATA / "profile-box.png").exists():
+            P.report("profile: picture of the edit box that did not save", P.DATA / "profile-box.png")
     except P.NeedsLogin:
         P.report("profile: NOT LOGGED IN")
     except P.Warned as w:
