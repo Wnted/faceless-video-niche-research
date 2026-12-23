@@ -4,6 +4,7 @@
           For every spoken line: searches its visual (and visual2) on Pexels and Pixabay and draws the top 8 preview stills
           of each on a numbered sheet, <kind>-<id>-p1.jpg, with the spoken sentence above. candidates.json maps every
           number to its spec ("px:123"), page, creator, length and shape.
+          A preview still can differ from the clip (pb:205 looks like Mars and shows Earth): after pinning, check a render's sheet.
   render  python tools/clip_candidates.py render --ids 153 [--pins pins.json] --out out
           Dry render of Shorts by id (no upload, no queue change): <id>.mp4, <id>-sheet.jpg and clips.json, the pick log.
   apply   python tools/clip_candidates.py apply --pins pins.json [--channel facts]     writes the pins into the scripts
