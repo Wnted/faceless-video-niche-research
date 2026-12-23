@@ -1,0 +1,502 @@
+{
+ "bible-01": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Adam_and_Eve",
+  "evidence": "Answer: a serpent convinces Eve to eat fruit from the forbidden tree | Why line (Forbidden_fruit): As to which fruit may have been the forbidden fruit of the Garden of Eden, possibilities include an apple, grapes, a pomegranate, a fig ... the identification of the forbidden fruit with an apple first appears in medieval French art of the 12th century",
+  "note": "",
+  "hash": "54d066117d82",
+  "date": "2026-12-23",
+  "q": "Which creature tempted Eve in the Garden of Eden?"
+ },
+ "bible-02": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Crossing_the_Red_Sea",
+  "evidence": "Answer: It tells of the escape of the Israelites, led by Moses, from the pursuing Egyptians ... Moses held his Staff out over the water, water parted, and the Israelites walked through on dry land | Why line (Crossing_the_Red_Sea): A fair rendering of the Hebrew would therefore be \"sea/lake of reeds\"",
+  "note": "",
+  "hash": "99a6f29bead4",
+  "date": "2026-12-23",
+  "q": "Which sea parted so Moses's people could escape Egypt?"
+ },
+ "bible-03": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Manna",
+  "evidence": "Answer: arriving with the dew during the night. Exodus adds that it had to be collected before it was melted by the heat of the Sun | Why line (Manna): Exodus states that raw manna tasted like wafers that had been made with honey",
+  "note": "",
+  "hash": "19f554af30ee",
+  "date": "2026-12-23",
+  "q": "Which food appeared each morning for the Israelites in the desert?"
+ },
+ "bible-04": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Ten_Commandments",
+  "evidence": "Answer: God revealed the Ten Commandments to the Israelites at Mount Sinai amidst thunder and fire, gave Moses two stone tablets inscribed with the law | Why line (Ark_of_the_Covenant): a wooden storage chest covered and lined with gold",
+  "note": "",
+  "hash": "075b3d3f2a4a",
+  "date": "2026-12-23",
+  "q": "What did Moses carry down from Mount Sinai?"
+ },
+ "bible-05": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Battle_of_Jericho",
+  "evidence": "Answer: After the shofar (horn) sounded a great blow, the Israelites shouted, and the city walls fell beneath them | Why line (Battle_of_Jericho): marched around the city walls once a day for six days, seven times on the seventh day",
+  "note": "",
+  "hash": "17cb5dd8aa1a",
+  "date": "2026-12-23",
+  "q": "Which city's walls fell after trumpets and a great shout?"
+ },
+ "bible-06": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Coat_of_many_colors",
+  "evidence": "Answer: Now Israel loved Joseph more than all his children, because he was the son of his old age: and he made him a coat of many colours | Why line (Coat_of_many_colors): the Revised Standard Version and the Revised English Bible translate ... as \"a long robe with sleeves\"",
+  "note": "",
+  "hash": "0d9fcca2a6a4",
+  "date": "2026-12-23",
+  "q": "What did Jacob give his favorite son, Joseph?"
+ },
+ "bible-07": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Golden_calf",
+  "evidence": "Answer: demanded that Aaron make them \"a god who shall go before us\" ... constructed a golden calf and declared | Why line (Golden_calf): bring their golden earrings and ornaments, constructed a golden calf",
+  "note": "",
+  "hash": "38ae724ef48a",
+  "date": "2026-12-23",
+  "q": "Which golden animal did the Israelites worship at Sinai?"
+ },
+ "bible-08": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Saint_Peter",
+  "evidence": "Answer: He is the brother of Andrew, and they both were fishermen | Why line (Saint_Peter): The New Testament presents Peter's original name as Simon ... He was later given by Jesus the name Cephas",
+  "note": "",
+  "hash": "53263d1236fb",
+  "date": "2026-12-23",
+  "q": "What was Peter's job before he followed Jesus?"
+ },
+ "bible-09": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Thirty_pieces_of_silver",
+  "evidence": "Answer: exchange for 30 silver coins and to have attempted to return the money afterwards, filled with remorse | Why line (Thirty_pieces_of_silver): could not put it into the temple treasury as it was considered blood money, and so with it they bought the Potter's Field",
+  "note": "",
+  "hash": "bb97e250aefe",
+  "date": "2026-12-23",
+  "q": "How many silver coins did Judas get for betraying Jesus?"
+ },
+ "bible-10": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Denial_of_Peter",
+  "evidence": "Answer: Following the arrest of Jesus, Peter denied knowing him three times | Why line (Denial_of_Peter): Jesus asked Peter three times if Peter loved him",
+  "note": "",
+  "hash": "4877d3d29bc5",
+  "date": "2026-12-23",
+  "q": "How many times did Peter deny knowing Jesus?"
+ },
+ "bible-11": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Crown_of_thorns",
+  "evidence": "Answer: According to the New Testament, a woven crown of thorns | Why line (Crown_of_thorns): a relic has been venerated as the crown of thorns ... April 2019, it was rescued from a fire and moved to the Louvre Museum",
+  "note": "",
+  "hash": "53b068bba835",
+  "date": "2026-12-23",
+  "q": "What was the crown made of that soldiers put on Jesus?"
+ },
+ "bible-12": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Triumphal_entry_into_Jerusalem",
+  "evidence": "Answer: entering the city riding a donkey | Why line (Triumphal_entry_into_Jerusalem): He was greeted by a crowd acclaiming him by waving palm branches and laying cloaks on the ground to honor him",
+  "note": "",
+  "hash": "12628c13e856",
+  "date": "2026-12-23",
+  "q": "Which animal did Jesus ride into Jerusalem?"
+ },
+ "bible-13": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Olive_branch",
+  "evidence": "Answer: St Jerome rendered \"leaf of olive\" (Hebrew alé zayit) in Genesis 8:11 ... the olive branch (oleae ramusculo) which the dove brought with it when it returned to the ark | Why line (Olive_branch): In his 4th-century Latin translation of the story of Noah, St Jerome rendered \"leaf of olive\" ... \"perpetual peace is indicated by the olive branch",
+  "note": "",
+  "hash": "739c0e372e1f",
+  "date": "2026-12-23",
+  "q": "What did the dove bring back to Noah?"
+ },
+ "bible-14": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/John_13",
+  "evidence": "Answer: the last night before the crucifixion of Jesus Christ, emphasising Jesus' love for his disciples, demonstrated in the service of washing their feet | Why line (John_13): the washing was interrupted by Peter's initial refusal to allow Jesus to wash his feet ... Peter's willingness to have his whole body washed by Jesus",
+  "note": "",
+  "hash": "7cab29b3f125",
+  "date": "2026-12-23",
+  "q": "What did Jesus wash for his disciples the night before he died?"
+ },
+ "bible-15": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/David",
+  "evidence": "Answer: David is portrayed as a young shepherd and harpist devoted to God | Why line (David): God sends the prophet Samuel to anoint a shepherd, David, the youngest son of Jesse of Bethlehem, to be king instead",
+  "note": "",
+  "hash": "473872b36908",
+  "date": "2026-12-23",
+  "q": "What was David's job before he became king?"
+ },
+ "bible-16": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Shadrach,_Meshach,_and_Abednego",
+  "evidence": "Answer: the three Jewish men are thrown into a fiery furnace by Nebuchadnezzar II, King of Babylon | Why line (Shadrach,_Meshach,_and_Abednego): The three are preserved from harm, and the king sees four men walking",
+  "note": "",
+  "hash": "7a170012faa5",
+  "date": "2026-12-23",
+  "q": "What were Shadrach, Meshach and Abednego thrown into?"
+ },
+ "bible-17": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Adam_and_Eve",
+  "evidence": "Answer: Eve is created from one of Adam's ribs to be his companion | Why line (Adam_and_Eve): The word 'rib' is a pun in Sumerian, as the word ti means both 'rib' and 'life'",
+  "note": "",
+  "hash": "209bc366da47",
+  "date": "2026-12-23",
+  "q": "In Genesis, which part of Adam was used to make Eve?"
+ },
+ "bible-18": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/The_Exodus",
+  "evidence": "Answer: The Israelites will have to remain in the wilderness for forty years | Why line (The_Exodus): Yahweh kills the spies through a plague except for the righteous Joshua and Caleb, who will be allowed to enter the promised land",
+  "note": "",
+  "hash": "8712b9fd8560",
+  "date": "2026-12-23",
+  "q": "How many years did the Israelites wander in the desert?"
+ },
+ "bible-19": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Jacob's_Ladder",
+  "evidence": "Answer: behold a ladder set up on the earth, and the top of it reached to heaven | Why line (Jacob's_Ladder): took one of the stones of the place, and put it under his head, and lay down in that place to sleep",
+  "note": "",
+  "hash": "765290d0d6f8",
+  "date": "2026-12-23",
+  "q": "What did Jacob dream of, reaching all the way up to heaven?"
+ },
+ "bible-20": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Moses",
+  "evidence": "Answer: secretly hid him in the bulrushes along the Nile river | Why line (Moses): The Pharaoh's daughter discovered the infant there and adopted him as a foundling. Thus, he grew up with the Egyptian royal family",
+  "note": "",
+  "hash": "727c9dbbd101",
+  "date": "2026-12-23",
+  "q": "Where did Moses's mother hide him as a baby?"
+ },
+ "bible-21": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Parable_of_the_Good_Samaritan",
+  "evidence": "Answer: is stripped of clothing, beaten, and left half dead alongside the road ... A Samaritan happens upon him | Why line (Parable_of_the_Good_Samaritan): though Samaritans and Jews were generally antagonistic toward each other ... the shock value of the Samaritan's appearance is enhanced",
+  "note": "",
+  "hash": "ad7b556288c3",
+  "date": "2026-12-23",
+  "q": "Who helped the beaten man on the road to Jericho?"
+ },
+ "bible-22": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Balaam",
+  "evidence": "Answer: it is miraculously given the power to speak to Balaam | Why line (Balaam): At first, the angel is seen only by the donkey Balaam is riding, which tries to avoid the angel",
+  "note": "",
+  "hash": "b2924d7e4499",
+  "date": "2026-12-23",
+  "q": "What did Balaam's donkey suddenly do?"
+ },
+ "bible-23": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Book_of_Jonah",
+  "evidence": "Answer: who is sent by God to prophesy the destruction of Nineveh, but attempts to escape his divine mission | Why line (Nineveh): located in the modern-day city of Mosul in northern Iraq",
+  "note": "",
+  "hash": "8379955904da",
+  "date": "2026-12-23",
+  "q": "Which city was the prophet Jonah sent to warn?"
+ },
+ "bible-24": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/John_the_Baptist",
+  "evidence": "Answer: living on locusts and wild honey | Why line (John_the_Baptist): John is described as wearing clothes of camel's hair, and living on locusts and wild honey",
+  "note": "",
+  "hash": "2e215b694dad",
+  "date": "2026-12-23",
+  "q": "Which insects did John the Baptist eat in the wilderness?"
+ },
+ "bible-25": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Coin_in_the_fish's_mouth",
+  "evidence": "Answer: Take the first fish you catch; open its mouth and you will find a four-drachma coin | Why line (Coin_in_the_fish's_mouth): coin would be exactly enough to pay the temple tax for two people",
+  "note": "",
+  "hash": "1e0063734cb7",
+  "date": "2026-12-23",
+  "q": "What did Jesus tell Peter he would find in a fish's mouth?"
+ },
+ "bible-26": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Paul_the_Apostle",
+  "evidence": "Answer: on the way to Rome for his appeal as a Roman citizen to Caesar, Paul was shipwrecked on Melita, which is present-day Malta | Why line (Paul_the_Apostle): fastened itself on his hand ... Paul shook the snake off into the fire and suffered no ill effects",
+  "note": "",
+  "hash": "4f4fb97d17db",
+  "date": "2026-12-23",
+  "q": "On which island was Paul shipwrecked on his way to Rome?"
+ },
+ "bible-27": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Conversion_of_Paul_the_Apostle",
+  "evidence": "Answer: As he neared Damascus on his journey, suddenly a light from heaven flashed around him ... For three days he was blind | Why line (Conversion_of_Paul_the_Apostle): to seek out and arrest followers of Jesus, with the intention of returning them to Jerusalem as prisoners",
+  "note": "",
+  "hash": "828116e365ca",
+  "date": "2026-12-23",
+  "q": "Near which city did a light from heaven blind Saul?"
+ },
+ "bible-28": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Matthew_the_Apostle",
+  "evidence": "Answer: Matthew is mentioned in Matthew 9:9 and Matthew 10:3 as a tax collector | Why line (Matthew_the_Apostle): Patronage Accountants; Salerno, Italy; bankers; Osorno, Chile; tax collectors; perfumers",
+  "note": "",
+  "hash": "1a290a129c7c",
+  "date": "2026-12-23",
+  "q": "What was Matthew's job when Jesus called him?"
+ },
+ "bible-29": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Lesson_of_the_widow's_mite",
+  "evidence": "Answer: A poor widow also came and put in two small coins worth a few cents | Why line (Lesson_of_the_widow's_mite): this poor widow put in more than all the other ... she, from her poverty, has contributed all she had, her whole livelihood",
+  "note": "",
+  "hash": "e9464ab41cab",
+  "date": "2026-12-23",
+  "q": "What did the poor widow give at the Temple?"
+ },
+ "bible-30": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Judgement_of_Solomon",
+  "evidence": "Answer: the baby would be cut in two, each woman to receive half | Why line (Judgement_of_Solomon): the second begged Solomon to give the baby to her rival",
+  "note": "",
+  "hash": "cf79ce41b56f",
+  "date": "2026-12-23",
+  "q": "What did Solomon order to settle a fight over a baby?"
+ },
+ "bible-31": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Parable_of_the_Prodigal_Son",
+  "evidence": "Answer: forced to take a low-paying job as a swineherd | Why line (Parable_of_the_Prodigal_Son): a severe famine strikes the land ... He reaches the point of envying the food of the pigs he is feeding",
+  "note": "",
+  "hash": "7826e9e5f530",
+  "date": "2026-12-23",
+  "q": "Which job did the prodigal son take when his money ran out?"
+ },
+ "bible-32": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Parable_of_the_Mustard_Seed",
+  "evidence": "Answer: The Kingdom of Heaven is like a grain of mustard seed | Why line (Parable_of_the_Mustard_Seed): generally considered to be black mustard, a large annual plant up to 9 feet (2.7 m) tall",
+  "note": "",
+  "hash": "173f72a7b9b9",
+  "date": "2026-12-23",
+  "q": "Which tiny seed did Jesus compare to the Kingdom of Heaven?"
+ },
+ "bible-33": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Genesis_flood_narrative",
+  "evidence": "Answer: the Ark rested on the mountains of Ararat | Why line (Mountains_of_Ararat): is the term used to designate the region in which Noah's Ark comes to rest ... began to be identified with a mountain in present Turkey",
+  "note": "",
+  "hash": "ca8f4feaa8f5",
+  "date": "2026-12-23",
+  "q": "Where did Noah's ark come to rest?"
+ },
+ "bible-34": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Plagues_of_Egypt",
+  "evidence": "Answer: Moses turned the Nile to blood by striking it with his staff | Why line (Plagues_of_Egypt): Pharaoh's magicians used their secret arts to also strike the Nile",
+  "note": "",
+  "hash": "71a29bc24fcf",
+  "date": "2026-12-23",
+  "q": "What did the Nile turn into during the first plague of Egypt?"
+ },
+ "bible-35": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Language_of_the_New_Testament",
+  "evidence": "Answer: It is generally accepted by scholars that the New Testament was originally written in a form of Koine Greek | Why line (Language_of_the_New_Testament): which was the common language of the Eastern Mediterranean from the conquests of Alexander the Great",
+  "note": "",
+  "hash": "6f498088d5e9",
+  "date": "2026-12-23",
+  "q": "Which language was the New Testament written in?"
+ },
+ "bible-36": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Elijah",
+  "evidence": "Answer: to a hiding place by the brook Chorath, east of the Jordan River, where he will be fed by ravens | Why line (Elijah): When the brook dries up, God sends him to a widow ... The jar of flour will not be used up",
+  "note": "",
+  "hash": "dc327440c919",
+  "date": "2026-12-23",
+  "q": "Which birds brought food to Elijah by a brook?"
+ },
+ "bible-37": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Samson",
+  "evidence": "Answer: Samson sees that bees have nested in the carcass of the lion and made honey | Why line (Samson): At the wedding feast, Samson tells a riddle to his thirty groomsmen",
+  "note": "",
+  "hash": "9d9a2ca4df06",
+  "date": "2026-12-23",
+  "q": "What did Samson find in the body of a dead lion?"
+ },
+ "bible-38": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Jacob",
+  "evidence": "Answer: asked for her hand in marriage in return for working seven years ... he agreed to give Rachel in marriage as well if Jacob would work another seven years | Why line (Jacob): Laban deceived him by switching Rachel for her older sister, Leah, as the veiled bride",
+  "note": "",
+  "hash": "88b6dc5ea3c5",
+  "date": "2026-12-23",
+  "q": "How many years did Jacob agree to work for Rachel altogether?"
+ },
+ "bible-39": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Mount_Nebo",
+  "evidence": "Answer: Moses ascended Mount Nebo, in the land of Moab (today in Jordan), and from there he saw the Land of Canaan | Why line (Mount_Nebo): The city of Jericho is usually visible from the summit, as is Jerusalem on a very clear day",
+  "note": "",
+  "hash": "dc93eaef9836",
+  "date": "2026-12-23",
+  "q": "From which mountain did Moses see the Promised Land?"
+ },
+ "bible-40": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Gideon",
+  "evidence": "Answer: God commanded Gideon to separate those who had lapped water to drink like dogs from those who drank on their knees | Why line (Gideon): 22,000 men returned home, and 10,000 remained. God then told Gideon that this number was still too many",
+  "note": "",
+  "hash": "696ea1b96306",
+  "date": "2026-12-23",
+  "q": "How did Gideon choose his final 300 men?"
+ },
+ "bible-41": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Jael",
+  "evidence": "Answer: kills him by driving a tent peg through his skull | Why line (Jael): covered him with a blanket. Sisera asked Jael for a drink of water; she gave him milk instead",
+  "note": "",
+  "hash": "b4f36a7c626f",
+  "date": "2026-12-23",
+  "q": "What did Jael use to kill the general Sisera?"
+ },
+ "bible-42": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Ehud",
+  "evidence": "Answer: Being left-handed, he could conceal the sword on his right thigh, where it was not expected | Why line (Ehud): he could conceal the sword on his right thigh, where it was not expected",
+  "note": "",
+  "hash": "403a37ce8603",
+  "date": "2026-12-23",
+  "q": "Which trait helped Ehud hide a sword from King Eglon?"
+ },
+ "bible-43": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Absalom",
+  "evidence": "Answer: his head was caught in the boughs of an oak tree as the mule he was riding ran beneath it | Why line (Absalom): as the mule he was riding ran beneath it. He was discovered there still alive",
+  "note": "",
+  "hash": "7a7ee9786165",
+  "date": "2026-12-23",
+  "q": "What caught Absalom by the head as he fled from battle?"
+ },
+ "bible-44": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Belshazzar's_feast",
+  "evidence": "Answer: as the Babylonians drink, a hand appears and writes on the wall | Why line (Belshazzar's_feast): commands that the Temple vessels from Jerusalem be brought in so that they can drink from them",
+  "note": "",
+  "hash": "9d78d47302bf",
+  "date": "2026-12-23",
+  "q": "Whose feast was interrupted by a hand writing on the wall?"
+ },
+ "bible-45": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Naaman",
+  "evidence": "Answer: cure the tsaraath by dipping himself seven times in the Jordan River | Why line (Naaman): Naaman had expected the prophet himself to come out to him and to perform some kind of impressive ritual magic; he angrily",
+  "note": "",
+  "hash": "b5cbb8f9ddbd",
+  "date": "2026-12-23",
+  "q": "How many times did Naaman dip in the Jordan to be healed?"
+ },
+ "bible-46": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Nehemiah",
+  "evidence": "Answer: Nehemiah was cup-bearer to the king. Learning that the remnant population in Judea were in distress and that the walls of Jerusalem were broken down | Why line (Nehemiah): he asked the king for permission to return and rebuild the city ... rebuilt the walls within 52 days",
+  "note": "",
+  "hash": "c94a62f909ad",
+  "date": "2026-12-23",
+  "q": "What was Nehemiah's job before he rebuilt Jerusalem's walls?"
+ },
+ "bible-47": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Witch_of_Endor",
+  "evidence": "Answer: was consulted by Saul to summon the spirit of the prophet Samuel | Why line (Witch_of_Endor): Saul wished to receive advice on defeating the Philistines in battle",
+  "note": "",
+  "hash": "315c088e8e25",
+  "date": "2026-12-23",
+  "q": "In which town did King Saul consult a medium?"
+ },
+ "bible-48": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Patmos",
+  "evidence": "Answer: The book's introduction states that its author, John, was on Patmos when he was given (and recorded) a vision | Why line (Patmos): Visitors can see the cave where John is said to have received his Revelation",
+  "note": "",
+  "hash": "065e5b81e9d2",
+  "date": "2026-12-23",
+  "q": "On which island did John see the visions of Revelation?"
+ },
+ "bible-49": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Saint_Matthias",
+  "evidence": "Answer: he was chosen by God through the remaining apostles to replace Judas Iscariot | Why line (Saint_Matthias): They chose Joseph called Barsabbas (whose surname was Justus) and Matthias ... Then they cast lots, and the lot fell to Matthias",
+  "note": "",
+  "hash": "0ca1a197f9d9",
+  "date": "2026-12-23",
+  "q": "Who was chosen to replace Judas as an apostle?"
+ },
+ "bible-50": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Eutychus",
+  "evidence": "Answer: Eutychus fell asleep due to the long nature of the discourse Paul was giving, fell from a window | Why line (Eutychus): the long nature of the discourse Paul was giving, fell from a window out of the three-storey building",
+  "note": "",
+  "hash": "7a82d87ba234",
+  "date": "2026-12-23",
+  "q": "Why did Eutychus fall out of a window in Acts?"
+ }
+}

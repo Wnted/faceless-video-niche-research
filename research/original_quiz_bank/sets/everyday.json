@@ -504,10 +504,11 @@
   ],
   "answer": "To stop people stealing metal",
   "difficulty": 2,
-  "why": "Crooks scraped bits off smooth ones, so Isaac Newton brought in ridges at the Royal Mint in 1698.",
+  "why": "Crooks shaved metal off smooth coins, but shaving a ridged one would destroy its pattern.",
   "source": "https://en.wikipedia.org/wiki/Reeding",
   "checked": "2026-12-23",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Methods_of_coin_debasement"
  },
  {
   "id": "everyday-31",

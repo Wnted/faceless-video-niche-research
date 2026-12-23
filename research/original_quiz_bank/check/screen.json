@@ -1,0 +1,502 @@
+{
+ "screen-01": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Ruby_slippers",
+  "evidence": "Answer: Dorothy can return home by simply closing her eyes, clicking the slippers' heels together three times | Why line (Ruby_slippers): Dorothy wears Silver Shoes. However, the color of the shoes was changed to red to take advantage of the three-strip Technicolor film process",
+  "note": "",
+  "hash": "62031f99a431",
+  "date": "2026-12-23",
+  "q": "What does Dorothy click together to get home from Oz?"
+ },
+ "screen-02": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+  "evidence": "Answer: Doc unveils a time machine built from a modified DeLorean | Why line (Back_to_the_Future): at one point it was a refrigerator. Spielberg vetoed the idea, concerned child viewers might attempt to climb into one",
+  "note": "",
+  "hash": "80c1e4a725a5",
+  "date": "2026-12-23",
+  "q": "Which car becomes a time machine in Back to the Future?"
+ },
+ "screen-03": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Ghostbusters",
+  "evidence": "Answer: Gozer reappears as a gigantic Stay Puft Marshmallow Man that begins destroying the city | Why line (Ghostbusters): The \"marshmallow\" raining down on the crowd after it is destroyed was shaving cream",
+  "note": "",
+  "hash": "e4fd039570c7",
+  "date": "2026-12-23",
+  "q": "What giant stomps through New York in Ghostbusters?"
+ },
+ "screen-04": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Indiana_Jones_(character)",
+  "evidence": "Answer: deep knowledge of ancient civilizations and languages, and fear of snakes | Why line (Raiders_of_the_Lost_Ark): the cobras were positioned behind plexiglas to protect the cast and crew",
+  "note": "",
+  "hash": "45f8a1b4b999",
+  "date": "2026-12-23",
+  "q": "Which animals is Indiana Jones famously afraid of?"
+ },
+ "screen-05": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Babe_(film)",
+  "evidence": "Answer: The breed of pig used was a Large White, which grows rapidly | Why line (Babe_(film)): On account of this, 48 piglets of the required size were used during the course of the filming",
+  "note": "",
+  "hash": "9587d9b52dac",
+  "date": "2026-12-23",
+  "q": "What kind of animal is Babe in the 1995 film?"
+ },
+ "screen-06": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Cast_Away",
+  "evidence": "Answer: Wilson the volleyball serves as Chuck Noland's personified friend and only companion | Why line (Cast_Away): strand himself for one week on an isolated beach in the Gulf of California ... During this time, a Wilson-branded soccer ball washed up on shore, providing the inspiration",
+  "note": "",
+  "hash": "bcc3d3916646",
+  "date": "2026-12-23",
+  "q": "What becomes Tom Hanks's only friend in Cast Away?"
+ },
+ "screen-07": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Minions_(Despicable_Me)",
+  "evidence": "Answer: all-male species of yellow capsule-shaped creatures that appear in Illumination's Despicable Me franchise | Why line (Minions_(Despicable_Me)): features a combination of gibberish mixed with words from real languages such as, but not limited to, English, French, Spanish, Indonesian, Hindi, Korean, Filipino and Italian",
+  "note": "",
+  "hash": "e0bad71408d7",
+  "date": "2026-12-23",
+  "q": "What are the little yellow helpers in Despicable Me called?"
+ },
+ "screen-08": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Scrat",
+  "evidence": "Answer: with no dialogue who is obsessed with trying to collect and bury his acorn | Why line (Scrat): his vocal effects were provided by the studio co-founder Chris Wedge, who also directed the first film",
+  "note": "",
+  "hash": "724330cf1d23",
+  "date": "2026-12-23",
+  "q": "What does Scrat keep chasing in the Ice Age films?"
+ },
+ "screen-09": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)",
+  "evidence": "Answer: with Ann in his grasp and begins climbing the Empire State Building | Why line (King_Kong_(1933_film)): These models were about 14 to 18 inches (36 to 46 cm) in height. They were made of metal armatures padded with cotton, latex, and rabbit fur",
+  "note": "The small models did the climbing scenes; height range on the page is 14 to 18 inches.",
+  "hash": "f7c9893bc48d",
+  "date": "2026-12-23",
+  "q": "Which skyscraper does King Kong climb in the 1933 film?"
+ },
+ "screen-10": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Squid_Game",
+  "evidence": "Answer: The robot doll in the first episode, \"Red Light, Green Light\" | Why line (Squid_Game): was inspired by Young-hee, a character who appeared on the covers of South Korean textbooks Chul-soo and Young-hee in the 1970s and 1980s",
+  "note": "",
+  "hash": "b562ffcc6bb5",
+  "date": "2026-12-23",
+  "q": "Which children's game does the giant doll lead in Squid Game?"
+ },
+ "screen-11": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Iron_Throne_(A_Song_of_Ice_and_Fire)",
+  "evidence": "Answer: Purportedly made from a thousand swords and knives | Why line (Iron_Throne_(A_Song_of_Ice_and_Fire)): had made a throne for himself from the swords of his vanquished enemies, fused by dragonfire",
+  "note": "",
+  "hash": "3b4e5fa71ebc",
+  "date": "2026-12-23",
+  "q": "What is the Iron Throne in Game of Thrones made of?"
+ },
+ "screen-12": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/TARDIS",
+  "evidence": "Answer: the exterior appearance of the Doctor's TARDIS typically mimics a police box | Why line (TARDIS): TARDISes are built with a \"chameleon circuit\", a type of camouflage technology ... owing to a malfunction in the chameleon circuit",
+  "note": "",
+  "hash": "768c1f087c09",
+  "date": "2026-12-23",
+  "q": "What does the time machine in Doctor Who look like?"
+ },
+ "screen-13": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Thing_(The_Addams_Family)",
+  "evidence": "Answer: it was settled to be a disembodied hand | Why line (Thing_(The_Addams_Family)): was usually played by Ted Cassidy, who also played the lugubrious butler Lurch",
+  "note": "",
+  "hash": "8e35184c65aa",
+  "date": "2026-12-23",
+  "q": "What is Thing in The Addams Family?"
+ },
+ "screen-14": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Willy_Wonka_%26_the_Chocolate_Factory",
+  "evidence": "Answer: Wonka has hidden five Golden Tickets in Wonka Bars | Why line (Willy_Wonka_%26_the_Chocolate_Factory): Wolper persuaded the company, which had no previous experience in the film industry, to buy the rights to the book and finance the picture for the purpose of promoting a new Quaker Oats \"Wonka Bar\"",
+  "note": "",
+  "hash": "4d471d2f371a",
+  "date": "2026-12-23",
+  "q": "What is hidden in five of Willy Wonka's chocolate bars?"
+ },
+ "screen-15": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Paddington_Bear",
+  "evidence": "Answer: Despite the character's upbringing in the jungles of Peru | Why line (Paddington_Bear): Bond originally wanted Paddington to have \"travelled from darkest Africa,\" but his agent advised him that there were no bears in Africa",
+  "note": "",
+  "hash": "e07ccf8a0901",
+  "date": "2026-12-23",
+  "q": "Which country does Paddington Bear come from?"
+ },
+ "screen-16": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Rocky_Steps",
+  "evidence": "Answer: the 72 stone steps leading up to the East entrance of the Philadelphia Museum of Art in Philadelphia | Why line (Rocky_Steps): This scene was one of the first uses in a major film of the Steadicam, a stabilized camera mount that allows its operator to walk and even climb steps",
+  "note": "",
+  "hash": "38112421ad40",
+  "date": "2026-12-23",
+  "q": "Which city's museum steps does Rocky run up in 1976?"
+ },
+ "screen-17": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Quidditch",
+  "evidence": "Answer: a dangerous but popular sport played by witches and wizards riding flying broomsticks | Why line (Quidditch): the game is played on foot while using one hand to hold a broom between the legs ... announced in 2022 that they were renaming the sport \"Quadball\"",
+  "note": "",
+  "hash": "a70476877e76",
+  "date": "2026-12-23",
+  "q": "What do players ride in Harry Potter's Quidditch?"
+ },
+ "screen-18": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Luxo_Jr._(character)",
+  "evidence": "Answer: toy desk lamp character used as the primary mascot of Pixar Animation Studios ... appears on the production logo of every Pixar film, hopping into view | Why line (Luxo_Jr._(character)): modeling it after his own Luxo brand lamp. Lasseter based its infant-like proportions on Spencer, the toddler son of",
+  "note": "",
+  "hash": "09243d61c920",
+  "date": "2026-12-23",
+  "q": "What object hops across Pixar's opening logo?"
+ },
+ "screen-19": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+  "evidence": "Answer: leaving a trail of Reese's Pieces to lure the alien back to the Taylors' home | Why line (E.T._the_Extra-Terrestrial): refused to allow M&M's to be used in the film, believing that E.T. would frighten children",
+  "note": "",
+  "hash": "ff5cb46c44e7",
+  "date": "2026-12-23",
+  "q": "Which candy lures E.T. out to Elliott's house?"
+ },
+ "screen-20": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Chewbacca",
+  "evidence": "Answer: Chewbacca was inspired by his dog, an Alaskan Malamute named Indiana | Why line (Chewbacca): She would sit in the passenger seat of his car while he was driving, and he referred to her as his \"co-pilot\"",
+  "note": "",
+  "hash": "793cb72a6c02",
+  "date": "2026-12-23",
+  "q": "What gave George Lucas the idea for Chewbacca?"
+ },
+ "screen-21": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Jaws_(film)",
+  "evidence": "Answer: three full-size pneumatically powered prop sharks—which the film crew nicknamed \"Bruce\" | Why line (Jaws_(film)): nicknamed \"Bruce\" after Spielberg's lawyer, Bruce Ramer",
+  "note": "",
+  "hash": "7e57be9ce5a3",
+  "date": "2026-12-23",
+  "q": "What did the crew of Jaws call their mechanical shark?"
+ },
+ "screen-22": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/1st_Academy_Awards",
+  "evidence": "Answer: 270 people attended the event, which lasted 15 minutes | Why line (1st_Academy_Awards): The winners had been announced three months ahead of the ceremony",
+  "note": "",
+  "hash": "1b897039fdeb",
+  "date": "2026-12-23",
+  "q": "How quickly was the first Oscars ceremony over in 1929?"
+ },
+ "screen-23": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+  "evidence": "Answer: This award was unique, consisting of one normal-sized, plus seven miniature Oscar statuettes | Why line (Snow_White_and_the_Seven_Dwarfs_(1937_film)): Disney received a full-size Oscar statuette and seven miniature ones, presented to him by 10-year-old child actress Shirley Temple",
+  "note": "",
+  "hash": "01dce1fedc98",
+  "date": "2026-12-23",
+  "q": "What was special about Walt Disney's Oscar for Snow White?"
+ },
+ "screen-24": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Pal_(dog)",
+  "evidence": "Answer: was a male Rough Collie performer and the first in a line of such dogs to portray the fictional female collie Lassie | Why line (Pal_(dog)): was a male Rough Collie performer and the first in a line of such dogs to portray the fictional female collie Lassie",
+  "note": "",
+  "hash": "338f52343358",
+  "date": "2026-12-23",
+  "q": "What was surprising about the first movie Lassie?"
+ },
+ "screen-25": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Bulova",
+  "evidence": "Answer: Bulova produced the world's first television advertisement, on July 1, 1941 (the first day that commercial advertising was permitted on television) | Why line (Bulova): before a baseball game between the Brooklyn Dodgers and Philadelphia Phillies ... while the second hand swept around the dial for one minute",
+  "note": "",
+  "hash": "63d549c8b84c",
+  "date": "2026-12-23",
+  "q": "What did the first official American TV ad sell in 1941?"
+ },
+ "screen-26": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Casablanca_(film)",
+  "evidence": "Answer: A line closely associated with Casablanca—\"Play it again, Sam\"—is not spoken in the film | Why line (Casablanca_(film)): she spots Sam and asks him, \"Play it once, Sam, for old times' sake.\"",
+  "note": "",
+  "hash": "eb0cc9f26dff",
+  "date": "2026-12-23",
+  "q": "Which of these lines is never said in Casablanca?"
+ },
+ "screen-27": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Hollywood_Sign",
+  "evidence": "Answer: originally read \"HOLLYWOODLAND\" to promote the name of a new housing development in the hills | Why line (Hollywood_Sign): the last four letters \"LAND\" were removed in 1949",
+  "note": "",
+  "hash": "592cce2514fc",
+  "date": "2026-12-23",
+  "q": "What was the Hollywood Sign first built to advertise?"
+ },
+ "screen-28": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Toy_Story_2",
+  "evidence": "Answer: revealed that she had a backup copy of the film on her home computer | Why line (Toy_Story_2): technical director Galyn Susman, who had been working remotely to care for her newborn child",
+  "note": "",
+  "hash": "719b0a98fef7",
+  "date": "2026-12-23",
+  "q": "What rescued Toy Story 2 after its files were wiped?"
+ },
+ "screen-29": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Wilhelm_scream",
+  "evidence": "Answer: The Wilhelm scream is an iconic stock sound effect that has been used in many films | Why line (Wilhelm_scream): sound effects recorded for the 1951 film Distant Drums ... one of them is bitten and dragged underwater by an alligator",
+  "note": "",
+  "hash": "a001eab74633",
+  "date": "2026-12-23",
+  "q": "What is the Wilhelm, a sound reused in many films?"
+ },
+ "screen-30": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Home_Alone",
+  "evidence": "Answer: For the film within a film, Angels with Filthy Souls (the title of which parodies the 1938 crime film Angels with Dirty Faces), shooting took one day | Why line (Home_Alone): To create the illusion that the film was an authentic 1940s gangster film, the scene was filmed on black-and-white negative film, and Johnny's office featured props from that era",
+  "note": "",
+  "hash": "d3c869262a88",
+  "date": "2026-12-23",
+  "q": "Where did the old gangster film in Home Alone come from?"
+ },
+ "screen-31": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Harrison_Ford",
+  "evidence": "Answer: Ford became a self-taught professional carpenter to support his then-wife and two young sons | Why line (Harrison_Ford): Clients at this time included the writers Joan Didion and John Gregory Dunne",
+  "note": "",
+  "hash": "8c988c3a4c14",
+  "date": "2026-12-23",
+  "q": "Which trade did Harrison Ford work in before Star Wars?"
+ },
+ "screen-32": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Stephen_Hillenburg",
+  "evidence": "Answer: He began a career in 1984, instructing marine biology at the Orange County Marine Institute | Why line (Stephen_Hillenburg): He created a comic called The Intertidal Zone, which he used to teach his students ... including \"Bob the Sponge\", the comic's co-host",
+  "note": "",
+  "hash": "3d91c8428550",
+  "date": "2026-12-23",
+  "q": "What did SpongeBob's creator teach before making cartoons?"
+ },
+ "screen-33": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/James_Bond_(ornithologist)",
+  "evidence": "Answer: American ornithologist and character namesake | Why line (James_Bond_(ornithologist)): Ian Fleming, who was a keen bird watcher living in Jamaica, was familiar with Bond's book, and chose the name of its author ... because he wanted a name that sounded \"as ordinary as possible\"",
+  "note": "",
+  "hash": "295398a61644",
+  "date": "2026-12-23",
+  "q": "What was the real James Bond, who gave 007 his name?"
+ },
+ "screen-34": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Darth_Vader",
+  "evidence": "Answer: created by the film's sound designer, Ben Burtt, using modified recordings of a scuba breathing apparatus | Why line (Darth_Vader): The sound effect is trademarked at the U.S. Patent and Trademark Office",
+  "note": "",
+  "hash": "7f0790ac6b6a",
+  "date": "2026-12-23",
+  "q": "What was recorded to make Darth Vader's breathing?"
+ },
+ "screen-35": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Monty_Python_and_the_Holy_Grail",
+  "evidence": "Answer: the Pythons decided their characters would mime horse-riding while their porters trotted behind them banging coconut shells together | Why line (Monty_Python_and_the_Holy_Grail): the film's small budget precluded real horses ... The joke was derived from the old-fashioned sound effect used by radio shows",
+  "note": "",
+  "hash": "a8b133df86b7",
+  "date": "2026-12-23",
+  "q": "What do Monty Python's knights use in place of horses?"
+ },
+ "screen-36": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Big_Bird",
+  "evidence": "Answer: using the tail feathers from turkeys | Why line (Big_Bird): Sesame Workshop is said to reject roughly 90 percent of all the feathers selected for use on the costume",
+  "note": "",
+  "hash": "27084c14191a",
+  "date": "2026-12-23",
+  "q": "Whose feathers cover the Big Bird costume?"
+ },
+ "screen-37": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Woody_(Toy_Story)",
+  "evidence": "Answer: as the main character and Woody as an evil ventriloquist dummy | Why line (Woody_(Toy_Story)): Woody would be the main villain, abusing the other toys until they rallied against him",
+  "note": "",
+  "hash": "8fc19376f82c",
+  "date": "2026-12-23",
+  "q": "What was Woody in the first draft of Toy Story?"
+ },
+ "screen-38": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Michael_Myers_(Halloween)",
+  "evidence": "Answer: The mask used in the first film was a Captain Kirk mask | Why line (Michael_Myers_(Halloween)): Wallace cut the eyeholes larger and rounder, removed the eyebrows and sideburns ... and finally spray-painted the mask white",
+  "note": "Read the shop passage too: bought in a mask shop on Hollywood Boulevard.",
+  "hash": "06dba7acfdb8",
+  "date": "2026-12-23",
+  "q": "Which mask did the first Halloween film repaint for its killer?"
+ },
+ "screen-39": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Buddy_Ebsen",
+  "evidence": "Answer: He fell ill during filming due to the aluminum dust in his makeup and was forced to drop out | Why line (Buddy_Ebsen): Ebsen was replaced by Jack Haley, with the makeup quickly changed to a safer aluminum paste",
+  "note": "",
+  "hash": "f5b110e405e7",
+  "date": "2026-12-23",
+  "q": "What forced the first Tin Man out of The Wizard of Oz?"
+ },
+ "screen-40": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Academy_Awards",
+  "evidence": "Answer: Due to a metal shortage during World War II, Oscars were made of painted plaster for three years | Why line (Academy_Awards): Following the war, the Academy invited recipients to redeem the plaster figures for gold-plated metal ones",
+  "note": "",
+  "hash": "507ba4d18e62",
+  "date": "2026-12-23",
+  "q": "What were the Oscar statuettes made of during World War Two?"
+ },
+ "screen-41": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/D%27oh!",
+  "evidence": "Answer: It is typically represented in the show's script as \"(annoyed grunt)\" | Why line (D%27oh!): James Finlayson saying \"D'oh!\" in Men O' War (1929) ... This was inspired by the Scottish actor Jimmy Finlayson, who had used the term",
+  "note": "",
+  "hash": "2dd829e3acd2",
+  "date": "2026-12-23",
+  "q": "How do Simpsons scripts usually write Homer's famous D'oh?"
+ },
+ "screen-42": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Mickey_Mouse",
+  "evidence": "Answer: The character was originally to be named \"Mortimer Mouse\", until Disney's wife, Lillian, suggested \"Mickey\" | Why line (Mickey_Mouse): had been Disney's original name for the character before his wife, Lillian, convinced him to change it",
+  "note": "",
+  "hash": "a5e968a3f4b8",
+  "date": "2026-12-23",
+  "q": "What was Mickey Mouse almost called?"
+ },
+ "screen-43": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/TARDIS",
+  "evidence": "Answer: the sound of his mother's house key scraping up and down the strings of an old piano | Why line (TARDIS): Hodgson then re-recorded the sound by changing the tape speed up and down and splicing the altered sounds together",
+  "note": "",
+  "hash": "e5c9dfa6f9d9",
+  "date": "2026-12-23",
+  "q": "What makes the time machine noise in Doctor Who?"
+ },
+ "screen-44": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Kermit_the_Frog",
+  "evidence": "Answer: This prototype Kermit was created from a discarded turquoise spring coat belonging to Jim Henson's mother | Why line (Kermit_the_Frog): two ping pong ball halves for eyes",
+  "note": "",
+  "hash": "95f3aad7e5a4",
+  "date": "2026-12-23",
+  "q": "What was the very first Kermit puppet made from?"
+ },
+ "screen-45": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Yoda",
+  "evidence": "Answer: Freeborn based Yoda's face on his own facial features and those of Albert Einstein | Why line (Yoda): hoping that Einstein's features would make the character appear intelligent",
+  "note": "",
+  "hash": "ab967e23c35a",
+  "date": "2026-12-23",
+  "q": "Which famous scientist's features helped shape Yoda's face?"
+ },
+ "screen-46": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/A113",
+  "evidence": "Answer: referring to the classroom used by graphic design and character animation students ... It has appeared in several Disney films and almost every Pixar movie | Why line (A113): inside joke and Easter egg in media developed by alumni of California Institute of the Arts",
+  "note": "",
+  "hash": "59c66abc45ed",
+  "date": "2026-12-23",
+  "q": "What is A113, a code hidden in almost every Pixar movie?"
+ },
+ "screen-47": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Emmy_Awards",
+  "evidence": "Answer: The term \"Emmy\" derives from \"Immy\", the television industry slang for a TV camera image orthicon tube | Why line (Emmy_Awards): After \"Immy\" was chosen, it was later feminized to Emmy to match their female statuette",
+  "note": "",
+  "hash": "3f885040f948",
+  "date": "2026-12-23",
+  "q": "What is the Emmy Award named after?"
+ },
+ "screen-48": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Trailer_(promotion)",
+  "evidence": "Answer: Since trailers were initially shown after, or \"trailing\", the feature film | Why line (Trailer_(promotion)): This practice was found to be somewhat ineffective, as audiences often left immediately after the film",
+  "note": "",
+  "hash": "9740b650709d",
+  "date": "2026-12-23",
+  "q": "When were movie trailers originally shown?"
+ },
+ "screen-49": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Vulcan_salute",
+  "evidence": "Answer: Nimoy wrote that he based it on the Jewish \"Birkat kohanim\", a priestly blessing | Why line (Vulcan_salute): as a child his grandfather took him to an Orthodox synagogue, where he peeked and saw the blessing performed",
+  "note": "",
+  "hash": "b08785f7f504",
+  "date": "2026-12-23",
+  "q": "What inspired the Vulcan hand salute in Star Trek?"
+ },
+ "screen-50": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Godzilla_(1954_film)",
+  "evidence": "Answer: created Godzilla's roar by loosening the strings and rubbing them with a leather glove | Why line (Godzilla_(1954_film)): The sound was recorded and played at a reduced speed, which achieved the effect of the roar",
+  "note": "",
+  "hash": "d3d063c46b6e",
+  "date": "2026-12-23",
+  "q": "What was rubbed on bass strings to make Godzilla's roar?"
+ }
+}

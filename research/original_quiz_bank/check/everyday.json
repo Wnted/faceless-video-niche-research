@@ -1,0 +1,502 @@
+{
+ "everyday-01": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Eraser",
+  "evidence": "Answer: Crustless bread was used; a Meiji period (1868–1912) Tokyo student said | Why line (Eraser): he inadvertently picked up a piece of rubber instead of breadcrumbs, discovered rubber's erasing properties, and began selling rubber erasers",
+  "note": "",
+  "hash": "a28b5b9a5b1e",
+  "date": "2026-12-23",
+  "q": "Which food once worked as a pencil eraser?"
+ },
+ "everyday-02": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Bic_Cristal",
+  "evidence": "Answer: cap has a small hole added to reduce the risk of suffocation if the cap is inhaled | Why line (Bic_Cristal): A tiny hole in the barrel's body maintains the same air pressure inside and outside the pen",
+  "note": "",
+  "hash": "d64923283b3c",
+  "date": "2026-12-23",
+  "q": "Why do many Bic pens have a hole in the cap?"
+ },
+ "everyday-03": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Kleenex",
+  "evidence": "Answer: 1924 product was called \"Kleenex\" and marketed as a cold cream remover | Why line (Kleenex): Kleenex was created during the First World War when the Cellucotton Company developed a crepe paper gas mask filter",
+  "note": "",
+  "hash": "818a38d99054",
+  "date": "2026-12-23",
+  "q": "What were Kleenex tissues first sold for in 1924?"
+ },
+ "everyday-04": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Mr._Potato_Head",
+  "evidence": "Answer: Mr. Potato Head was offered as separate plastic parts with pushpins to be affixed to a real potato or other vegetable | Why line (Mr._Potato_Head): Due to complaints regarding rotting vegetables and new government safety regulations, Hasbro began including a plastic potato body with the toy set in 1964",
+  "note": "",
+  "hash": "dd9a6bbe4cbb",
+  "date": "2026-12-23",
+  "q": "What was missing from the first Mr. Potato Head kits?"
+ },
+ "everyday-05": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Umbrella",
+  "evidence": "Answer: they were used in warmer countries for shade from the sun, but later evolved to also be used for protection from rain | Why line (Umbrella): The word umbrella evolved from the Latin umbra, meaning 'shadow'",
+  "note": "",
+  "hash": "ff547b0ff54c",
+  "date": "2026-12-23",
+  "q": "What were early umbrellas mainly used for?"
+ },
+ "everyday-06": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Clockwise",
+  "evidence": "Answer: Clocks traditionally follow this sense of rotation because of the clock's predecessor: the sundial | Why line (Clockwise): The shadow of a horizontal sundial in the Northern Hemisphere rotates clockwise ... Clocks with hands were first built in the Northern Hemisphere",
+  "note": "",
+  "hash": "f2a76341e496",
+  "date": "2026-12-23",
+  "q": "Why do clock hands turn clockwise?"
+ },
+ "everyday-07": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Knocker-up",
+  "evidence": "Answer: the knocker-up would be paid a few pence a week. Some knocker-ups would not leave a client's window until they were sure that the client had been awakened | Why line (Knocker-up): One famous photograph shot in 1931 by John Topham shows Mary Smith in East London using a pea-shooter",
+  "note": "",
+  "hash": "200faa8c9504",
+  "date": "2026-12-23",
+  "q": "What did a knocker-up do for British workers?"
+ },
+ "everyday-08": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Flight_recorder",
+  "evidence": "Answer: they are required to be painted bright orange, to aid in their recovery after accidents | Why line (Flight_recorder): preserves the recent history of the flight by recording dozens of parameters collected several times per second; the cockpit voice recorder (CVR) preserves the recent history of the sounds in the cockpit",
+  "note": "",
+  "hash": "98fe27172216",
+  "date": "2026-12-23",
+  "q": "What color is an airplane's black box?"
+ },
+ "everyday-09": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Ahoy_(greeting)",
+  "evidence": "Answer: Alexander Graham Bell initially suggested that the standard greeting when answering a telephone should be 'ahoy' | Why line (Ahoy_(greeting)): originated in the seafaring world, where it was used as an interjection to catch the attention of crew members ... but instead 'hello' (suggested by Thomas Edison) was adopted",
+  "note": "",
+  "hash": "bf0f796226c4",
+  "date": "2026-12-23",
+  "q": "How did Alexander Graham Bell want people to answer the phone?"
+ },
+ "everyday-10": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Slinky",
+  "evidence": "Answer: observed a spring \"stepping\" downward after being knocked off a shelf | Why line (Slinky): James experimented with different types of steel wire over the next year, and finally found a spring that would \"walk\"",
+  "note": "",
+  "hash": "386500211dfd",
+  "date": "2026-12-23",
+  "q": "Which toy began with a spring falling off a shelf?"
+ },
+ "everyday-11": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Jigsaw_puzzle",
+  "evidence": "Answer: Early puzzles, known as dissections, were produced by mounting maps on sheets of hardwood and cutting along national boundaries | Why line (Jigsaw_puzzle): John Spilsbury, a London cartographer and engraver, is credited with commercialising jigsaw puzzles around 1760",
+  "note": "",
+  "hash": "2415fe855ced",
+  "date": "2026-12-23",
+  "q": "What did the first jigsaw puzzles show?"
+ },
+ "everyday-12": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Postage_stamp",
+  "evidence": "Answer: the first stamps were separated from their sheets by cutting them with scissors | Why line (Postage_stamp): The first adhesive postage stamp, commonly referred to as the Penny Black, was issued in the United Kingdom in 1840 ... The first stamps did not need to show the issuing country, so no country name was included on them",
+  "note": "",
+  "hash": "b50fb6c24c9a",
+  "date": "2026-12-23",
+  "q": "How did people separate the first postage stamps?"
+ },
+ "everyday-13": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Floppy_disk",
+  "evidence": "Answer: programs continue to use save icons that look like floppy disks well into the 21st century | Why line (Floppy_disk): The first floppy disks, invented and made by IBM in 1971, had a disk diameter of 8 inches",
+  "note": "",
+  "hash": "7e14901d559e",
+  "date": "2026-12-23",
+  "q": "Which old object do many save icons show?"
+ },
+ "everyday-14": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Bluetooth",
+  "evidence": "Answer: For its namesake, the 10th-century Viking king, see Harald Bluetooth | Why line (Bluetooth): The Bluetooth logo is a bind rune merging the following Younger Futhark runes (from Harald Bluetooth's initials) ... the 10th-century Danish king Harald Bluetooth",
+  "note": "",
+  "hash": "35ed1d1573ef",
+  "date": "2026-12-23",
+  "q": "What kind of ruler was Bluetooth named after?"
+ },
+ "everyday-15": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Colgate_(toothpaste)",
+  "evidence": "Answer: Colgate toothpaste was sold in glass jars since 1873 | Why line (Colgate_(toothpaste)): The company originally sold soap ... were introduced in 1896",
+  "note": "",
+  "hash": "109be30b54d3",
+  "date": "2026-12-23",
+  "q": "What did Colgate sell its first toothpaste in?"
+ },
+ "everyday-16": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Toothbrush",
+  "evidence": "Answer: The first bristle toothbrush resembling the modern one was found in China. Used during the Tang dynasty (619–907), it consisted of hog bristles | Why line (Toothbrush): The bristles were sourced from hogs living in Siberia and northern China because the colder temperatures provided firmer bristles",
+  "note": "",
+  "hash": "38bdc6303996",
+  "date": "2026-12-23",
+  "q": "What were the first toothbrush bristles made of?"
+ },
+ "everyday-17": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Cat's_eye_(road)",
+  "evidence": "Answer: A cat's eye, or road stud, is a retroreflective safety device used in road marking | Why line (Cat's_eye_(road)): A fixed rubber wiper cleans the surface of the reflectors as they sink below the surface of the road",
+  "note": "",
+  "hash": "50631c30d69f",
+  "date": "2026-12-23",
+  "q": "Which animal gave shiny reflectors in the road their name?"
+ },
+ "everyday-18": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Cotton_swab",
+  "evidence": "Answer: renamed \"Q-tips Baby Gays\", with the \"Q\" standing for \"quality\" | Why line (Cotton_swab): he watched his wife attach wads of cotton to toothpicks to clean their infant's ears",
+  "note": "",
+  "hash": "0504bc92f6be",
+  "date": "2026-12-23",
+  "q": "What does the Q in Q-tips stand for?"
+ },
+ "everyday-19": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Wristwatch",
+  "evidence": "Answer: From the beginning, wristwatches were almost exclusively worn by women | Why line (Wristwatch): men used pocket watches up until the early 20th century ... The oldest surviving wristwatch (then described as a \"bracelet watch\") is one made in 1806, and given to Joséphine de Beauharnais",
+  "note": "",
+  "hash": "91bb278739c2",
+  "date": "2026-12-23",
+  "q": "Who mostly wore the first wristwatches?"
+ },
+ "everyday-20": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Telephone_directory",
+  "evidence": "Answer: The directory was not alphabetized and no numbers were included with the people listed in it | Why line (Telephone_directory): consisting of a single piece of cardboard, was issued on 21 February 1878; it listed 50 individuals, businesses, and other offices in New Haven, Connecticut",
+  "note": "",
+  "hash": "f00796ce7b67",
+  "date": "2026-12-23",
+  "q": "What did the very first phone book leave out?"
+ },
+ "everyday-21": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Bertha_Benz",
+  "evidence": "Answer: so she stopped in Wiesloch at the city pharmacy, Stadt-Apotheke, to purchase the fuel | Why line (Bertha_Benz): She cleaned a blocked fuel line with her hat pin",
+  "note": "",
+  "hash": "0944fa87646d",
+  "date": "2026-12-23",
+  "q": "Where did Bertha Benz buy fuel on the first long car trip?"
+ },
+ "everyday-22": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Crayola",
+  "evidence": "Answer: It comes from craie (French for \"chalk\") and ola for \"oleaginous\" or \"oily.\" | Why line (Crayola): The Crayola name was coined by Alice Binney who was a former schoolteacher ... Edwin Binney, working with his wife, Alice Stead Binney, developed his own famous product line of wax crayons beginning on June 10, 1903",
+  "note": "",
+  "hash": "56e1ab0d0488",
+  "date": "2026-12-23",
+  "q": "What is the meaning behind the name Crayola?"
+ },
+ "everyday-23": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Sunglasses",
+  "evidence": "Answer: Documents describe the use of such crystal sunglasses by judges in ancient Chinese courts to conceal their facial expressions while questioning witnesses | Why line (Sunglasses): meaning \"dark clouds,\" which offered no corrective powers but did protect the eyes from glare",
+  "note": "",
+  "hash": "fec458322f15",
+  "date": "2026-12-23",
+  "q": "Why did judges in old China wear smoky quartz glasses?"
+ },
+ "everyday-24": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Lava_lamp",
+  "evidence": "Answer: conceived the lava lamp after observing a homemade egg timer | Why line (Lava_lamp): a homemade egg timer made from a cocktail shaker bubbling on a pub stove",
+  "note": "",
+  "hash": "6187960914c9",
+  "date": "2026-12-23",
+  "q": "What gave the inventor of the lava lamp his idea?"
+ },
+ "everyday-25": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Masking_tape",
+  "evidence": "Answer: Drew observed autobody workers growing frustrated when they removed butcher paper they had taped to cars they were painting | Why line (Masking_tape): The strong adhesive on the tape peeled off some of the paint they had just applied",
+  "note": "",
+  "hash": "751780b442a5",
+  "date": "2026-12-23",
+  "q": "Which workers was masking tape invented to help?"
+ },
+ "everyday-26": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Shoe-fitting_fluoroscope",
+  "evidence": "Answer: was an X-ray fluoroscope machine installed in shoe stores from the 1920s until about the 1970s | Why line (Shoe-fitting_fluoroscope): enabled the parent and a sales assistant to observe the toes being wiggled to show how much room for the toes there was inside the shoe. The bones of the feet were clearly visible",
+  "note": "",
+  "hash": "585e999cec10",
+  "date": "2026-12-23",
+  "q": "What did many shoe stores once use to check the fit?"
+ },
+ "everyday-27": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Einstein_refrigerator",
+  "evidence": "Answer: It was jointly invented in 1926 by Albert Einstein and his former student Leó Szilárd | Why line (Einstein_refrigerator): The two were motivated by contemporary newspaper reports of a Berlin family who had been killed when a seal in their refrigerator failed and leaked toxic fumes into their home",
+  "note": "",
+  "hash": "c969d99b238b",
+  "date": "2026-12-23",
+  "q": "Which kitchen appliance did Albert Einstein co-invent?"
+ },
+ "everyday-28": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Bette_Nesmith_Graham",
+  "evidence": "Answer: mixing it in a kitchen blender and pouring it into empty nail polish bottles | Why line (Bette_Nesmith_Graham): While working as a secretary in the 1950s, she developed the correction fluid known as Liquid Paper ... Nesmith was a musician who later became the guitarist of The Monkees",
+  "note": "",
+  "hash": "ef9dd939b44c",
+  "date": "2026-12-23",
+  "q": "What did Liquid Paper's inventor use to mix early batches?"
+ },
+ "everyday-29": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Marion_Donovan",
+  "evidence": "Answer: this eventually led her to repurpose a lightweight shower curtain to craft a waterproof diaper cover | Why line (Marion_Donovan): She called this invention the \"Boater\", because it helps babies to \"stay afloat\"",
+  "note": "",
+  "hash": "89206cefd31a",
+  "date": "2026-12-23",
+  "q": "What did Marion Donovan turn into a waterproof diaper cover?"
+ },
+ "everyday-30": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Reeding",
+  "evidence": "Answer: Some gold and silver coins were reeded to discourage clipping, i.e. scraping off the precious metals from the edge of the coin | Why line (Methods_of_coin_debasement): Coin clipping is why many coins have the rim of the coin marked with stripes (milling or reeding), text (engraving) or some other pattern that would be destroyed if the coin were clipped",
+  "note": "Checker changed the why line: it credited Newton (1698) with bringing in ridges, but the Milled coinage page puts permanent machine-made coinage in 1662.",
+  "hash": "d829a5dd564d",
+  "date": "2026-12-23",
+  "q": "Why did old silver and gold coins get ridged edges?"
+ },
+ "everyday-31": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Barcode",
+  "evidence": "Answer: he formed his first barcode from sand on the beach | Why line (Barcode): I just extended the dots and dashes downwards and made narrow lines and wide lines out of them",
+  "note": "",
+  "hash": "19651679e967",
+  "date": "2026-12-23",
+  "q": "Where did a barcode inventor first draw his lines?"
+ },
+ "everyday-32": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Martin_Cooper_(inventor)",
+  "evidence": "Answer: Cooper dialed the number of his chief competitor Dr. Joel S. Engel at AT&T | Why line (Martin_Cooper_(inventor)): Standing on Sixth avenue near the Hilton, Cooper made the first handheld cellular phone call in public ... weighed 2.5 pounds",
+  "note": "",
+  "hash": "4081cd8dd1c2",
+  "date": "2026-12-23",
+  "q": "Who got the first handheld cell phone call in 1973?"
+ },
+ "everyday-33": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Centennial_Light",
+  "evidence": "Answer: It was originally hung in 1901 in a hose cart house on L Street ... In 1976, the fire department moved to Fire Station #6 with the bulb | Why line (Centennial_Light): In 2001, the bulb's 100th birthday was celebrated with a community barbecue and live music",
+  "note": "",
+  "hash": "d2256cb6c66c",
+  "date": "2026-12-23",
+  "q": "Where did a light bulb mark 100 years of use in 2001?"
+ },
+ "everyday-34": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Ralph_Teetor",
+  "evidence": "Answer: Within a year, he developed sympathetic ophthalmia and became blind in both eyes | Why line (Ralph_Teetor): Family lore suggests that Teetor was inspired to invent cruise control one day while riding with his family's lawyer, Harry Lindsay. The lawyer would slow down while talking",
+  "note": "The page calls the lawyer story family lore; the why line says so.",
+  "hash": "a1ec32db6afe",
+  "date": "2026-12-23",
+  "q": "What was unusual about the inventor of cruise control?"
+ },
+ "everyday-35": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/John_Shepherd-Barron",
+  "evidence": "Answer: found that the longest string of numbers that she could remember was four. As a result, four-digit PINs were chosen | Why line (John_Shepherd-Barron): Initially, a PIN length of six digits was proposed ... I hit upon the idea of a chocolate bar dispenser, but replacing chocolate with cash",
+  "note": "",
+  "hash": "b790e775dd77",
+  "date": "2026-12-23",
+  "q": "Why did one cash machine inventor settle on four-digit codes?"
+ },
+ "everyday-36": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Paper_clip",
+  "evidence": "Answer: Patriots wore them in their lapels as a symbol of resistance to the German occupiers and local Nazi authorities | Why line (Paper_clip): were meant to denote solidarity and unity (\"we are bound together\"). The wearing of paper clips was soon prohibited",
+  "note": "",
+  "hash": "1ff5e489eb68",
+  "date": "2026-12-23",
+  "q": "What did people in Norway wear to defy Nazi rule?"
+ },
+ "everyday-37": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/John_Joseph_Merlin",
+  "evidence": "Answer: he would proceed to crash into and break a mirror | Why line (John_Joseph_Merlin): Merlin appeared somewhat disastrously attempting to play the violin while on roller skates of his own invention ... along with the violin he was playing",
+  "note": "",
+  "hash": "df9eaff30290",
+  "date": "2026-12-23",
+  "q": "What did an early roller skate inventor crash into at a party?"
+ },
+ "everyday-38": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Smoke_detector",
+  "evidence": "Answer: Swiss physicist Walter Jaeger attempted to invent a detector for poison gas | Why line (Smoke_detector): his device did not achieve its purpose ... Frustrated, Jaeger lit a cigarette and was surprised to notice that a meter on the instrument had registered a drop in current",
+  "note": "",
+  "hash": "cc71a21e91a8",
+  "date": "2026-12-23",
+  "q": "What was the device that led to smoke detectors meant to find?"
+ },
+ "everyday-39": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Celsius",
+  "evidence": "Answer: In Celsius's initial proposal, the values were reversed: the boiling point was 0 degrees and the freezing point was 100 degrees | Why line (Celsius): In 1744, coincident with the death of Anders Celsius, the Swedish botanist Carl Linnaeus (1707–1778) reversed Celsius's scale",
+  "note": "",
+  "hash": "3ea67414fae0",
+  "date": "2026-12-23",
+  "q": "What did 100 degrees mean on Celsius's original scale?"
+ },
+ "everyday-40": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Stop_sign",
+  "evidence": "Answer: From 1924 to 1954, stop signs bore a red or black stop legend on a yellow field | Why line (Stop_sign): Yellow was chosen because fade-resistant red materials were not available",
+  "note": "",
+  "hash": "c166c6c363dc",
+  "date": "2026-12-23",
+  "q": "What color were official US stop signs from 1924 to 1954?"
+ },
+ "everyday-41": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Swiss_Army_knife",
+  "evidence": "Answer: The knife had a blade, reamer, can opener, screwdriver, and grips made out of dark oak wood | Why line (Swiss_Army_knife): This new knife was patented on 12 June 1897, with a second, smaller cutting blade, a corkscrew ... The Swiss military did not commission the knife",
+  "note": "The page lists the 1891 tools without a corkscrew; that it lacked one follows from the list.",
+  "hash": "8f0a35c651c9",
+  "date": "2026-12-23",
+  "q": "What did the Swiss Army's original 1891 soldier knife lack?"
+ },
+ "everyday-42": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Cash_register",
+  "evidence": "Answer: After being inspired by a machine on a steamship that counted the number of revolutions made by the propeller | Why line (Cash_register): James was the owner of a saloon in Dayton, Ohio, US, and believed his employees were embezzling by pocketing cash from customers",
+  "note": "",
+  "hash": "277c77e590db",
+  "date": "2026-12-23",
+  "q": "What on a steamship inspired the first cash register?"
+ },
+ "everyday-43": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Poubelle",
+  "evidence": "Answer: remains the most common French word for a trash can | Why line (Eug%C3%A8ne_Poubelle): On 7 March 1884 Poubelle decreed that owners of buildings must provide their residents with three covered containers ... The refuse was to be sorted into compostable items, paper and cloth, and crockery and shells",
+  "note": "",
+  "hash": "c7ada7dc563d",
+  "date": "2026-12-23",
+  "q": "Which everyday thing did France name after Eugene Poubelle?"
+ },
+ "everyday-44": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Alarm_clock",
+  "evidence": "Answer: it only rang at 4 am, to wake him for his job | Why line (Alarm_clock): The first American alarm clock was created in 1787 by Levi Hutchins in Concord, New Hampshire. This device he made only for himself",
+  "note": "",
+  "hash": "65b3e04f0a3f",
+  "date": "2026-12-23",
+  "q": "What was odd about an American alarm clock built in 1787?"
+ },
+ "everyday-45": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/William_Henry_Perkin",
+  "evidence": "Answer: Though he failed in trying to synthesise quinine for the treatment of malaria, he became successful in the field of dyes after his first discovery at the age of 18 | Why line (William_Henry_Perkin): During the Easter vacation in 1856, Perkin performed some further experiments in the crude laboratory in his apartment",
+  "note": "",
+  "hash": "00373d8d40f6",
+  "date": "2026-12-23",
+  "q": "What was a teenager trying to make when he found purple dye?"
+ },
+ "everyday-46": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Harry_Brearley",
+  "evidence": "Answer: practical problems were encountered due to erosion (excessive wear) of the internal surfaces of gun barrels. Brearley began to research new steels which could better resist the erosion | Why line (Harry_Brearley): upbringing in Sheffield, a city famous for the manufacture of cutlery since the 16th century, which led him to appreciate the potential of these new steels",
+  "note": "",
+  "hash": "fbb79e26d274",
+  "date": "2026-12-23",
+  "q": "What was Harry Brearley improving when he found stainless steel?"
+ },
+ "everyday-47": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Willis_Carrier",
+  "evidence": "Answer: an air quality problem experienced at the Sackett-Wilhelms Lithographing & Publishing Company of Brooklyn, New York, Willis Carrier submitted drawings for what became recognized as the world's first modern air conditioning system | Why line (Willis_Carrier): It was so humid in summer that the paper grew and shrank, which resulted in poor quality images, because the color printing process involved running the same piece of paper up to four times, each with a different color ink",
+  "note": "",
+  "hash": "5d6965536d99",
+  "date": "2026-12-23",
+  "q": "Which business got Willis Carrier's first air conditioner?"
+ },
+ "everyday-48": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Compass",
+  "evidence": "Answer: the magnetic compass was first invented as a device for divination as early as the Chinese Han dynasty (since c. 206 BC) | Why line (Compass): and later adopted for navigation by the Song dynasty Chinese during the 11th century",
+  "note": "",
+  "hash": "46e90797e4ab",
+  "date": "2026-12-23",
+  "q": "What was the compass first used for in ancient China?"
+ },
+ "everyday-49": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Vending_machine",
+  "evidence": "Answer: His machine accepted a coin and then dispensed wine or holy water | Why line (Vending_machine): The lever opened a valve which let some wine flow out. The pan continued to tilt with the weight of the coin until it fell off",
+  "note": "",
+  "hash": "8202c7776bd8",
+  "date": "2026-12-23",
+  "q": "What did an ancient coin machine described by Hero give out?"
+ },
+ "everyday-50": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Jacuzzi",
+  "evidence": "Answer: the brothers won a contract to provide propellers to the U.S. for World War I planes | Why line (Jacuzzi): In 1948, Candido Jacuzzi developed an improved full body hydrotherapy pump, the J-300, to treat his son's (Ken Jacuzzi) rheumatoid arthritis",
+  "note": "",
+  "hash": "5d61564f81d3",
+  "date": "2026-12-23",
+  "q": "What did the Jacuzzi brothers make long before hot tubs?"
+ }
+}
