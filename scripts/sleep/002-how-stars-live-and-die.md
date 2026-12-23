@@ -1,5 +1,6 @@
 # How Stars Are Born, Live and Die
 order: 2
+not_before: 2026-12-25
 title: How Stars Are Born, Live and Die | {length} Space Documentary for Sleep
 alt_title: What Happens When a Star Dies | {length} Space Documentary for Sleep
 thumb_text: HOW STARS DIE

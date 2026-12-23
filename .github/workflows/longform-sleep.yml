@@ -8,7 +8,7 @@ on:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
       test: {description: "'true' = smoke render: never uploads, never saves state", default: 'false', type: string}
-      episode: {description: "id or its start (002), used or not; empty = next unused episode", default: '', type: string}
+      episode: {description: "id or its start (002); an upload refuses a used one; empty = next unused episode", default: '', type: string}
       candidates: {description: "'true' = no render: clip candidate sheets for `episode` on a draft release", default: 'false', type: string}
       only: {description: "candidates: regex, only these search terms; 'pins' = the clips already pinned", default: '', type: string}
       upload: {description: "'false' = render only: no upload, no state save, review files on a draft release", default: 'true', type: string}
@@ -71,7 +71,7 @@ jobs:
         env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}", EP: "${{ inputs.episode }}"}
         run: |
           set -o pipefail
-          python src/longform_sleep.py --out out ${{ env.TEST == 'true' && '--test' || '' }} ${EP:+--episode "$EP"} 2>&1 | tee render.log
+          python src/longform_sleep.py --out out ${{ env.TEST == 'true' && '--test' || '' }} ${{ env.TEST != 'true' && env.DRY != 'true' && '--unused' || '' }} ${EP:+--episode "$EP"} 2>&1 | tee render.log
       - name: Keep test render (contact sheets, loudness, 720p copy) on a draft release
         if: env.TEST == 'true' || env.DRY == 'true'
         env: {GH_TOKEN: "${{ github.token }}"}

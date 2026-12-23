@@ -61,6 +61,26 @@ def test_order_then_file_name_and_used_skip(box):
     assert seen == ["002-b", "001-a", "003-c", None]
 
 
+def test_not_before_holds_the_queue_and_lets_nothing_jump_ahead(box):
+    write(box, "001-a", "order: 9"); write(box, "002-b", "order: 2\nnot_before: 2026-12-25")
+    assert L.next_episode("2026-12-23") is None and L.next_episode("2026-12-24") is None  # catchup.py on merge day finds nothing
+    assert L.next_episode("2026-12-25")["id"] == "002-b" and L.next_episode("9999")["id"] == "002-b"
+    L.STATE.write_text(json.dumps({"made": [{"episode": "002-b"}]})); assert L.next_episode("2026-12-23")["id"] == "001-a"
+
+
+def test_upload_refuses_a_used_episode(box, monkeypatch):
+    import long_uploads
+    monkeypatch.setattr(long_uploads, "allowed", lambda ch: True)
+    write(box, "002-b"); L.STATE.write_text(json.dumps({"made": [{"episode": "002-b"}]}))
+    monkeypatch.setattr(sys, "argv", ["x", "--episode", "002", "--unused"])
+    with pytest.raises(SystemExit, match="uploaded before"): L.main()
+
+
+def test_first_upload_is_not_before_friday():
+    if "002-how-stars-live-and-die" in L.used_episodes(): pytest.skip("002 is out")
+    assert L.next_episode("2026-12-24") is None and L.next_episode("2026-12-25")["id"].startswith("002")
+
+
 def test_short_episode_does_not_stall_the_queue(box, monkeypatch):
     monkeypatch.setattr(L, "EP_WORDS", 150)
     write(box, "001-short", "order: 1"); write(box, "002-long", "order: 2", body=PARA * 4)
@@ -102,7 +122,7 @@ def test_description(box):
     assert "Sources and" not in L.describe(dict(ep, sources=[]), [(0, "Intro")])
 
     long = L.describe(ep, [(0, "Intro")], "Credits: " + "; ".join(f"Somebody number {i}" for i in range(400)))
-    assert len(long.encode()) <= 4900 and long.endswith("and others.\n\n#sleep #documentary") and "- NASA:" in long
+    assert len(long.encode()) <= 4500 and long.endswith("and others.\n\n#sleep #documentary") and "- NASA:" in long
 
 
 def spoken(ch):

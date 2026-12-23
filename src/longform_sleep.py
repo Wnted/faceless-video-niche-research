@@ -3,6 +3,7 @@
 Written episodes: scripts/sleep/*.md, one calm 60+ min topic each, used once, lowest `order` first. File format:
     # Name of the story
     order: 2                      lower runs first (default 50)
+    not_before: 2026-12-25        no automatic upload before this UTC day; the queue waits for it, nothing jumps ahead
     title: Promise | {length} Space Documentary for Sleep     {length} = the real duration ("1 Hour"); this is the YouTube title
     alt_title: ...                swapped in by funnel.py if the video flops
     thumb_text: STARS DIE TOO     2-4 words
@@ -16,7 +17,7 @@ Written episodes: scripts/sleep/*.md, one calm 60+ min topic each, used once, lo
 All fields are optional (see defaults()). scripts/sleep/clips/<file name>.json holds the hand-approved clips (see Clips).
 --mix: the old compilation of done + parked Shorts, 60-90 min; never automatic. No unused episode = exit 0, no video.
 Writes out/sleep-<stamp>.mp4/.jpg/.json for upload_youtube.py; state/longform_sleep.json keeps the made list.
---test: 2 chapters, no state.  --episode ID: that episode, used or not.  --min-sec / --max-sec: length window of the mix.
+--test: 2 chapters, no state.  --episode ID: that episode, used or not (with --unused: only if it was never uploaded).  --min-sec / --max-sec: length window of the mix.
 """
 import argparse, datetime as dt, json, random, re, subprocess, sys, tempfile, zlib
 from pathlib import Path
@@ -40,7 +41,7 @@ EP_WORDS = 6000  # a written episode under ~40 min (about 147 words a minute) is
 PART = 6  # lines per ffmpeg render: facts.build opens every clip at once, so a 30-line chapter in one call runs out of memory
 
 
-HEADERS = ("order", "title", "alt_title", "thumb_text", "intro", "intro_visual", "tags", "sources")
+HEADERS = ("order", "not_before", "title", "alt_title", "thumb_text", "intro", "intro_visual", "tags", "sources")
 
 
 def load_episode(path):
@@ -112,12 +113,18 @@ def episodes():
     return sorted((e for e in eps if e["chapters"]), key=lambda e: (e["order"], e["id"]))
 
 
-def next_episode():
-    used = {m.get("episode") for m in (json.loads(STATE.read_text()).get("made", []) if STATE.exists() else [])}
+def used_episodes():
+    return {m.get("episode") for m in (json.loads(STATE.read_text()).get("made", []) if STATE.exists() else [])} - {None}
+
+
+def next_episode(today=None):
+    used, today = used_episodes(), str(today or dt.datetime.now(dt.timezone.utc).date())
     for e in episodes():
         if e["id"] in used: continue
         words = sum(len(l["text"].split()) for c in e["chapters"] for l in c["lines"])
-        if words >= EP_WORDS: return e
+        if words >= EP_WORDS:
+            if e.get("not_before", "") <= today: return e
+            print(f"sleep: {e['id']} waits until {e['not_before']}"); return None
         print(f"::warning::sleep episode {e['id']} has only {words} words (< {EP_WORDS}), skipped")  # never stall the queue on it
     return None
 
@@ -207,7 +214,7 @@ def describe(ep, chapters, credit=""):
         ep["intro"], "Chapters:\n" + "\n".join(f"{stamp_of(s)} {h}" for s, h in chapters),
         "Sources and further reading:\n" + src if src else "",
         "The narration is an AI voice. The script was researched and checked before recording. Spotted a mistake? Tell us in the comments.") if x)
-    room = 4900 - len((text + tags).encode()) - 4  # YouTube allows 5,000 bytes: shorten the credits, never the chapters or sources
+    room = 4500 - len((text + tags).encode()) - 4  # YouTube allows 5,000 bytes and upload_youtube.py adds an affiliate line: shorten the credits, never the chapters or sources
     if len(credit.encode()) > room: credit = credit.encode()[:max(room - 20, 0)].decode("utf-8", "ignore").rsplit(";", 1)[0] + " and others."
     return "\n\n".join(x for x in (text, credit, tags) if x)
 
@@ -250,6 +257,7 @@ def parts_of(ch):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out"); ap.add_argument("--test", action="store_true")
     ap.add_argument("--episode", default="", help="id or its start, e.g. 002"); ap.add_argument("--mix", action="store_true")
+    ap.add_argument("--unused", action="store_true", help="refuse an --episode that was uploaded before")
     ap.add_argument("--min-sec", type=float, default=MIN_SEC); ap.add_argument("--max-sec", type=float, default=MAX_SEC)
     a = ap.parse_args()
     try:
@@ -261,9 +269,10 @@ def main():
     if a.episode:
         ep = next((e for e in episodes() if e["id"].startswith(a.episode)), None)
         if not ep: sys.exit(f"no sleep episode starts with {a.episode!r}")
-    else: ep = None if a.mix else next_episode()
+        if a.unused and ep["id"] in used_episodes(): sys.exit(f"{ep['id']} was uploaded before: not making a second upload of it")
+    else: ep = None if a.mix else next_episode("9999" if a.test else None)
     if not ep and not a.mix:
-        print("sleep: every written episode has been used - skipping (write a new one in scripts/sleep, or --mix)"); return
+        print("sleep: no unused episode is due - skipping (write a new one in scripts/sleep, or --mix)"); return
     # a written episode always gets the same seed and voice: the upload is the render that was reviewed
     seed = zlib.crc32(ep["id"].encode()) % 10**9 if ep else random.randrange(10**9)
     rng = random.Random(seed); voice = rng.choice(VOICES)
