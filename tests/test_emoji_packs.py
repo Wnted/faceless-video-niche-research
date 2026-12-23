@@ -30,6 +30,17 @@ def test_packs_are_clean_and_the_checker_catches_bad_rows():
     assert "fewer than 3" in " ".join(C.pack_choice_errors(packs, close={"Football": ["Basketball", "Footprint", "Footstep"]}))
 
 
+def test_every_row_has_its_check():
+    checks = json.loads((Path(WS.ROOT) / "data" / "emoji_packs_check.json").read_text(encoding="utf-8"))
+    for pid in NEW: assert {q["a"] for q in WS.find_pack(pid)["questions"]} == set(checks[pid]), pid
+
+
+def test_emoji_short_tags_name_only_its_own_rounds():
+    import make_video as MV
+    tags = MV.format_meta("emoji", "Can you get all 4?", "x", [{"cat": "food"}, {"cat": "book"}, {"cat": "food"}], random.Random(1))[3]
+    assert [t for t in tags if t.startswith("guess")] == ["guess the book", "guess the food"]
+
+
 @no_font
 def test_crossed_out_wrong_answer_stays_readable():
     """"The Secret Seven / Secret Garden" next to three emojis shrank to 31% (2026-12-23)."""

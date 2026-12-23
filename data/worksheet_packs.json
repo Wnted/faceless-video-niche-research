@@ -5802,15 +5802,15 @@
     },
     {
      "q": "Which book?",
-     "a": "Robin Hood",
+     "a": "The Hobbit",
      "difficulty": "easy",
      "img": {
-      "emoji": "🏹🌳💰"
+      "emoji": "🧙💍🐉"
      },
      "choices": [
+      "The Golden Compass",
       "King Arthur",
-      "Ivanhoe",
-      "The Three Musketeers"
+      "Gulliver's Travels"
      ]
     },
     {
@@ -5924,16 +5924,16 @@
     },
     {
      "q": "Name the book.",
-     "a": "Sherlock Holmes",
+     "a": "The Time Machine",
      "difficulty": "medium",
      "img": {
-      "emoji": "🔎🎻"
+      "emoji": "🕰️⚙️"
      },
-     "wrong": "Nancy Drew",
+     "wrong": "Brave New World",
      "choices": [
-      "Nancy Drew",
-      "Hercule Poirot",
-      "Miss Marple"
+      "Brave New World",
+      "The Invisible Man",
+      "Foundation"
      ]
     },
     {
@@ -6062,7 +6062,7 @@
      "a": "The Shining",
      "difficulty": "hard",
      "img": {
-      "emoji": "🏨🪓❄️"
+      "emoji": "🏨👻❄️"
      },
      "choices": [
       "Misery",

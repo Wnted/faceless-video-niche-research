@@ -317,7 +317,7 @@ def format_meta(fmt, hook, name, qs, rng):
         return (f"{prefixed('Emoji Quiz', hook)} {rng.choice(EMOJI)}"[:100],
                 f"Guess the {' / '.join(cats)} from the emojis. {ask}\n\n#emojiquiz #quiz #shorts",
                 f"{ended(hook)} {ask} 👇 #emojiquiz #quiz #fyp",
-                ["emoji quiz", "guess the movie", "emoji challenge", "quiz", "trivia", "brain teaser", "shorts"])
+                ["emoji quiz"] + [f"guess the {c}" for c in cats] + ["emoji challenge", "quiz", "trivia", "brain teaser", "shorts"])
     if fmt == "thisorthat":
         return (f"{prefixed('This or That', hook)} 🤔"[:100],
                 f"Pick one before the timer runs out. Every answer is fact-checked. {ask}\n\n#thisorthat #facts #quiz #shorts",

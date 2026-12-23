@@ -14,7 +14,8 @@ HIST = Path(__file__).resolve().parent.parent / "state" / "recent_odd_flags.json
 DAYS = 30
 VERSION = "v5"  # arms["flags_version"]: v5 = flags.py v4 with rounds from here
 LOOKALIKE = F.LOOKALIKE + [("eg", "iq")]  # visibility 26
-TURN = ("us", "gr", "es", "kr", "cn", "pe")  # turned by 180 degrees: 14 to 44 visible, and not the same picture as mirrored or upside down
+TURN = ("gr", "es", "kr", "cn", "pe")  # turned by 180 degrees: 14 to 44 visible, and not the same picture as mirrored or upside down. Not the US
+# flag: turned around it is a distress or protest sign, and leaving it out costs nothing (first repeat after 24 videos both ways)
 TURN_SAY = "It's turned halfway around!"
 RARE = ("mirror", "vflip", "swap", "lookalike", "turn")
 SHADES = 2  # wrong-shade rounds per video while the rare tricks last
