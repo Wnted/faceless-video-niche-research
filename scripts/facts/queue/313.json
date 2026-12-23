@@ -1,0 +1,113 @@
+{
+ "id": "313",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If the Oceans Disappeared?",
+ "hook": "If the oceans disappeared, you could walk from New York to Portugal.",
+ "hook_text": "NO MORE OCEANS",
+ "pattern": "what_if",
+ "hook_visual": "cracked dry seabed aerial",
+ "claim": "If the oceans disappeared you could walk across the dry Atlantic seafloor from New York to Portugal",
+ "lines": [
+  {
+   "text": "At 20 miles a day, that walk takes about five and a half months.",
+   "visual": "person walking desert",
+   "label": "168 DAYS"
+  },
+  {
+   "text": "Only the water is gone, so you'd be walking on salt. Spread over the seafloor, it would lie about 200 feet deep.",
+   "visual": "salt flat walking",
+   "label": "200 FT SALT"
+  },
+  {
+   "text": "Further on, you'd climb part of the longest deep-sea mountain chain on Earth. It runs for about 40,000 miles.",
+   "visual": "rocky mountain ridge aerial",
+   "label": "40,000 MILES"
+  },
+  {
+   "text": "Meanwhile, the rain fails almost everywhere. About 86 percent of the water that rises into the air comes from the ocean.",
+   "visual": "dry riverbed drought",
+   "label": "86% OF VAPOR"
+  },
+  {
+   "text": "With no sea to even out the heat, the whole planet swings like a desert, hot by day and cold by night.",
+   "visual": "desert sunset time lapse",
+   "label": "DESERT PLANET"
+  },
+  {
+   "text": "And about half of all the growth powered by sunlight on Earth happened in that water. So pack a lot of food for Portugal.",
+   "visual": "plankton underwater",
+   "label": "HALF OF GROWTH",
+   "visual2": "atlantic beach portugal"
+  }
+ ],
+ "insight": {
+  "line": 1,
+  "math": "New York to Lisbon, great circle: about 5,420 km = 3,370 miles. 3,370 / 20 miles a day = 168 days = 5.5 months. Salt: USGS says 166 m if spread over the land. Land is 29 percent and seafloor 71 percent of Earth: 166 x 29 / 71 = 68 m = 222 feet. Cross-check: 1.4e21 kg of seawater x 3.5 percent salt / 2,170 kg per cubic m / 361 million square km = 63 m = 205 feet, so about 200.",
+  "also": [
+   0,
+   2
+  ]
+ },
+ "sources": [
+  {
+   "name": "USGS Water Science School, Why is the Ocean Salty?",
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+   "lines": [
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Metagenomic Features Characterized with Microbial Iron Oxidoreduction and Mineral Interaction in Southwest Indian Ridge (Microbiol Spectr, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9769843/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Hydrothermal vent fields and chemosynthetic biota on the world's deepest seafloor spreading centre (Nat Commun, 2012)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3274706/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "An Entropy Generation Rate Model for Tropospheric Behavior That Includes Cloud Evolution (Entropy (Basel), 2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10742505/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Water Versus Land on Temperate Rocky Planets (Space Science Reviews, 2026)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12783251/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Primary production of the biosphere: integrating terrestrial and oceanic components (Science, 1998)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9657713/",
+   "lines": [
+    6
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session (claims) and third session (sources opened through NCBI eutils)",
+  "changed": [
+   "line 4: 'Then the rain fails everywhere.' -> 'Meanwhile, the rain fails almost everywhere.'",
+   "line 6: 'And half of all new plant growth on Earth happened in that water.' -> 'And about half of all the growth powered by sunlight on Earth happened in that water.'",
+   "line 3: 'part of the longest mountain chain on Earth. It runs for 40,000 miles, and over 90 percent of it was underwater.' -> 'part of the longest deep-sea mountain chain on Earth. It runs for about 40,000 miles.'",
+   "math: '= 68 m = 222 feet.' -> '= 68 m = 222 feet. Cross-check: 1.4e21 kg of seawater x 3.5 percent salt / 2,170 kg per cubic m / 361 million square km = 63 m = 205 feet, so about 200.'"
+  ]
+ },
+ "order": 150
+}

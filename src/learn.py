@@ -24,20 +24,34 @@ SHORT_AGE_H = 24  # Shorts are judged at 24 h: the Shorts feed decides by then, 
 CAPTURE_MAX_H = 54  # views_24h is only taken from a first sighting in [24, 54) h (daily learn run + cron slack); older = no backfill
 DUD_VIEWS, DUD_SHARE = 20, 3  # a Short under 20 views at ripeness is a dud; duds count for an option only once 3+ share it
 PRIOR_N = 4  # a dim prior steers picks until every prior option has this many ripe samples
-# quiz "format" prior from real results: trivia avg 497 views vs 787-1,142 for every flags/emoji/listfill Short (2026-12-20).
-# trivia 0 = no prior picks (it stays in QUIZ_FORMATS, so EXPLORE and Thompson still reach it) and, being skipped by
-# _prior_pick, it does not hold the prior's release back. listfill .35 so it reaches PRIOR_N ripe samples in ~1 week, not ~5.
-FORMAT_PRIOR = {"worksheet": 0.80, "emoji": 0.45, "flags": 0.45, "listfill": 0.35, "trivia": 0}  # worksheet ~39%: A/B vs the slide formats (quiz-design.md 0)
+# quiz "format" prior: shares until every option has PRIOR_N ripe samples.
+# 2026-12-23: engaged share of views emoji 45-55% (n=4), flags 21-42% (n=4): a direction, not proof.
+FORMAT_PRIOR = {"emoji": 0.65, "worksheet": 0.60, "listfill": 0.45, "flags": 0.25}
 # quiz channel "format" arm: untested formats get 2 tries each first, then Thompson sampling + EXPLORE
-QUIZ_FORMATS = ["trivia", "flags", "emoji", "thisorthat", "genius", "fakeflag", "listfill", "worksheet"]
+QUIZ_FORMATS = ["flags", "emoji", "fakeflag", "listfill", "worksheet", "clues"]
+# Retired 2026-12-23, never offered to the loop, so exploration cannot pick them either: trivia averaged 529 views (n=5)
+# against 982-1,168 for the other formats. They still render with make_video --format (smoke test, quiz_es / quiz_pt).
+RETIRED_FORMATS = ["trivia", "thisorthat", "genius"]
+# Cosmetic arms are frozen at today's defaults (2026-12-23): ~2 Shorts a day cannot measure them, they only add noise to
+# format, voice and hook. choose() returns the frozen value whenever such an arm is offered; delete a line to test it again.
+# theme and slot have no draw today (look = render.FORMAT_THEME, slot = the cron), so "" only documents the freeze.
+# end_cta stays off because the same file is posted publicly on TikTok, where "quizzes on our channel" is wrong.
+FROZEN = {"theme": "", "slot": "", "title_bar": "hook_card", "cap_size": "big", "music": "bed", "end_cta": "off"}
 # quiz A/B arms (docs/quiz-design.md section 4), replacing the old voice x7 / theme x6 / title_bar x3 arms.
 # Old weights for removed options stay in weights.json and are simply never offered again.
-QUIZ_ARMS = {"voice": ["af_bella", "af_heart", "none"],           # house voice vs challenger vs no voice
+QUIZ_ARMS = {"voice": ["af_bella", "af_heart"],                   # house voice vs challenger (no-voice arm dropped 2026-12-23)
              "count": ["4", "6"],                                 # rounds per Short
-             "music": ["bed", "none"],                            # synthesised bed vs SFX only
+             "music": ["bed", "none"],                            # frozen at bed (FROZEN)
              "hook_style": ["question_first", "challenge"]}       # Q1 is the hook vs spoken "Can you get all 5?"
 QUIZ_DEFAULTS = {"voice": "af_bella", "count": "4", "music": "bed", "hook_style": "challenge"}
-GATES = {"music": (("voice", "count"), 20)}  # music waits until every voice + count option has ~20 ripe uploads
+# Content tests (research/report-2026-12-22.md): one at a time, in this order. Each gets `share` of the quiz Shorts until `n`
+# were made, then the next one starts and it competes like any other pack / format. Judge it then. At 2 Shorts a day three tests
+# at once took a month each. A test with "only" runs next to them with its own share. The upload carries arms["test"], so
+# weights.json scores it.
+TESTS = {"bible_theme": dict(share=0.3, n=8, format="worksheet", packs="bible_"),        # Bible with a named theme
+         "unscramble": dict(share=0.3, n=8, format="worksheet", packs="unscramble_"),    # unscramble 10 countries
+         "clues": dict(share=0.3, n=8, format="clues", packs=None)}                      # guess the country from 3 clues
+LEN_BAND, LEN_PEERS = 1.35, 3  # retention is compared with videos of 1/1.35 to 1.35x the length, if at least 3 have data
 
 
 def min_age_h(channel):
@@ -69,27 +83,32 @@ def _prior_pick(dim, opts, prior, stats, rng):
     return list(pw)[-1]
 
 
-def gate_open(dim, w):
-    """GATES: an arm only starts once the arms it waits for have `need` ripe samples per option."""
-    if dim not in GATES: return True
-    deps, need = GATES[dim]
-    try: return all(w.get(d, {}).get(o, [0])[0] >= need for d in deps for o in QUIZ_ARMS[d])
-    except Exception: return False
+def running_tests(made):
+    """The first test in TESTS that is not done yet, plus every unfinished "only" test."""
+    done = [(m.get("arms") or {}).get("test") for m in made]
+    left = [k for k, t in TESTS.items() if done.count(k) < t["n"]]
+    return [k for k in left if not TESTS[k].get("only")][:1] + [k for k in left if TESTS[k].get("only")]
+
+
+def pick_test(made, rng=random):
+    """Name of the content test (TESTS) this video belongs to, or None. made = state/made.json records."""
+    x = rng.random()
+    for name in running_tests(made):
+        if x < TESTS[name]["share"]: return name
+        x -= TESTS[name]["share"]
+    return None
 
 
 def quiz_arms(rng=random, channel="quiz"):
-    """Pick the quiz A/B arms; gated arms get their default until their gate opens. Never raises."""
-    try: w = json.loads(sp("weights", channel).read_text()) if sp("weights", channel).exists() else {}
-    except Exception: w = {}
-    open_ = {d: o for d, o in QUIZ_ARMS.items() if gate_open(d, w)}
-    try: pick = choose(open_, rng, channel)
+    """Pick the quiz A/B arms (frozen ones get their default). Never raises."""
+    try: pick = choose(QUIZ_ARMS, rng, channel)
     except Exception as e:
         print("quiz arms fell back to defaults:", str(e)[:100]); pick = {}
     return {d: pick.get(d, QUIZ_DEFAULTS[d]) for d in QUIZ_ARMS}
 
 
 def choose(options: dict, rng=random, channel="quiz", prior=None) -> dict:
-    """Pick one option per dimension. Untested options are tried first, then Thompson sampling.
+    """Pick one option per dimension. FROZEN dims always get their default. Untested options are tried first, then Thompson sampling.
     prior = {dim: {option: weight}}: for that dim, pick by weight (renormalised over the available options, EXPLORE
     stays uniform) until every available prior option has PRIOR_N ripe samples, then the normal code takes over."""
     W = sp("weights", channel)
@@ -97,6 +116,8 @@ def choose(options: dict, rng=random, channel="quiz", prior=None) -> dict:
     except Exception as e: print("weights unreadable, picking at random:", str(e)[:100]); w = {}
     pick = {}
     for dim, opts in options.items():
+        if dim in FROZEN:
+            pick[dim] = FROZEN[dim] if FROZEN[dim] in opts else list(opts)[0]; continue
         stats = w.get(dim, {})
         if not isinstance(stats, dict): stats = {}
         stats = {o: v for o, v in stats.items() if isinstance(v, (list, tuple)) and len(v) >= 3}  # fail soft on junk
@@ -177,6 +198,17 @@ def retention(channel):
     return {}
 
 
+def engaged(channel):
+    """Latest {id: {"engaged", "views", "share"}} from report.py (report_history "_eng_<ch>"), or {}. A Shorts view counts every
+    start, so quick swipes too; the engaged share takes them out of the Shorts reward and of the hit rule (hits.py)."""
+    try:
+        h = json.loads((ROOT / "state" / "report_history.json").read_text())
+        for d in sorted(h, reverse=True):
+            if h[d].get("_eng_" + channel): return h[d]["_eng_" + channel]
+    except Exception as e: print(f"[{channel}] engaged views unavailable: {str(e)[:100]}")
+    return {}
+
+
 def traffic(channel):
     """Latest long-form traffic-source mix per video {id: {type: views}} from report.py (report_history "_src_<ch>"), or {}.
     Copied onto the records as "src" (not in the reward)."""
@@ -189,23 +221,42 @@ def traffic(channel):
     return {}
 
 
-def reward(views, likes=0, comments=0, ret=1.0):
-    """Shorts reward: log views x retention factor (ret_factor, 1.0 = unknown/median), bonus for engagement
-    (likes+comments drive the Shorts feed)."""
-    return math.log1p(views) * ret + 2 * (likes + 3 * comments) / max(1, views)
+def reward(views, likes=0, comments=0, ret=1.0, share=1.0):
+    """Shorts reward: log engaged views (views x engaged share, 1.0 = unknown) x retention factor (ret_factor, 1.0 =
+    unknown/median), bonus for engagement (likes+comments drive the Shorts feed)."""
+    return math.log1p(views * share) * ret + 2 * (likes + 3 * comments) / max(1, views)
 
 
-def ret_median(ret):
-    """Channel median avg % viewed (0-150) over videos with retention, or None."""
-    xs = sorted(min(150.0, max(0.0, float(r["avg_pct"]))) for r in (ret or {}).values()
-                if isinstance(r, dict) and isinstance(r.get("avg_pct"), (int, float)))
+def _pct(r):
+    """avg % viewed of one retention row clamped to 0-150 (Shorts loop), or None."""
+    x = r.get("avg_pct") if isinstance(r, dict) else None
+    return min(150.0, max(0.0, float(x))) if isinstance(x, (int, float)) else None
+
+
+def length_s(r):
+    """Video length in seconds from a retention row (average seconds / average % viewed), or None."""
+    p, s = _pct(r), r.get("avg_s") if isinstance(r, dict) else None
+    return float(s) / (float(r["avg_pct"]) / 100) if p and isinstance(s, (int, float)) and s > 0 else None
+
+
+def ret_median(ret, vid=None):
+    """Median avg % viewed (0-150). Without vid: over the whole channel. With vid: over the OTHER videos of about the same
+    length (LEN_BAND), because a short video always holds a higher share; None if fewer than LEN_PEERS have data."""
+    ret = ret or {}
+    if vid is None: xs = [_pct(r) for r in ret.values()]
+    else:
+        n = length_s(ret.get(vid))
+        if not n: return None
+        xs = [_pct(r) for i, r in ret.items() if i != vid and length_s(r) and n / LEN_BAND <= length_s(r) <= n * LEN_BAND]
+        if len(xs) < LEN_PEERS: return None
+    xs = sorted(x for x in xs if x is not None)
     if not xs: return None
     n = len(xs); return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
 
 
 def ret_factor(pct, med):
-    """Shorts retention multiplier on log views: (0.5 + pct) / (0.5 + channel median pct), pct as a fraction, capped at 150 %
-    (Shorts loop). Missing data -> 1.0 (neutral), so videos without retention are neither helped nor hurt."""
+    """Shorts retention multiplier on log views: (0.5 + pct) / (0.5 + median pct of similar-length videos), pct as a fraction,
+    capped at 150 % (Shorts loop). No median (too few videos of that length) -> 1.0."""
     try:
         if pct is None or med is None: return 1.0
         p = min(1.5, max(0.0, float(pct) / 100)); m = min(1.5, max(0.0, float(med) / 100))
@@ -238,17 +289,21 @@ def update(channel="quiz"):
     if watch: print(f"[{channel}] reward = log watch minutes ({len(watch)} videos)")
     ret = retention(channel)
     med = ret_median(ret) if short else None  # Shorts reward = log views x retention factor (arms that hold viewers win)
-    if med is not None: print(f"[{channel}] reward x retention (median {med:.1f}% viewed, {len(ret)} videos)")
+    if med is not None: print(f"[{channel}] reward x retention vs similar length (median {med:.1f}% viewed, {len(ret)} videos)")
     for v in vids:  # copy retention onto records (Shorts: also scales the reward below via ret_factor)
         r = ret.get(v["id"])
         if isinstance(r, dict):
             for k in ("avg_s", "avg_pct"):
                 if r.get(k) is not None: v[k] = r[k]
+    engd = engaged(channel) if short else {}
+    if engd: print(f"[{channel}] reward and hits on engaged views ({len(engd)} videos)")
+    for v in vids:
+        if isinstance(engd.get(v["id"]), dict): v["engaged"], v["eng_share"] = engd[v["id"]]["engaged"], engd[v["id"]]["share"]
     if not short:  # long-form: where the views came from (search, suggested, Shorts, external), for judging levers
         src = traffic(channel)
         for v in vids:
             if v["id"] in src: v["src"] = src[v["id"]]
-    scored = []
+    scored, waiting = [], []
     for v in ripe:
         if v["id"] not in views: continue
         v["views"] = raw.get(v["id"], 0)
@@ -264,12 +319,17 @@ def update(channel="quiz"):
                 lk, cm = (v.get("eng_24h") or [0, 0])[:2]
                 vw = v["views_24h"]
             else: vw, (lk, cm) = raw[v["id"]], eng[v["id"]]
-            f = ret_factor(v.get("avg_pct") if v["id"] in ret else None, med)
-            v["reward"] = round(reward(vw, lk, cm, f), 3)
             if v.get("views_24h", v["views"]) < DUD_VIEWS: v["dud"] = True
             else: v.pop("dud", None)  # derived flag: a no-24h video that later passes 20 views is no longer a dud
+            if ((med is not None and v["id"] not in ret) or (engd and v["id"] not in engd)) and not v.get("dud"):
+                # the channel has retention / engaged data but this video does not yet: leave it out until it does (it was "neutral").
+                # Duds stay in: YouTube reports no retention for ~0 views, and DUD_SHARE already guards them.
+                v.pop("reward", None); waiting.append(v["id"]); continue
+            f = ret_factor(v.get("avg_pct"), ret_median(ret, v["id"])) if v["id"] in ret else 1.0
+            v["reward"] = round(reward(vw, lk, cm, f, min(1.0, v["eng_share"]) if v["id"] in engd else 1.0), 3)  # share: fair to the 24 h views
         else: v["reward"] = round(views[v["id"]], 3)
         scored.append(v)
+    if waiting: print(f"[{channel}] waiting for retention / engaged views, not scored yet: {len(waiting)}")
     duds = [v for v in scored if v.get("dud")]
     if short: print(f"[{channel}] duds: {len(duds)}" + (f" ({', '.join(v['id'] for v in duds)})" if duds else ""))
     dud_n = {}  # (dim, option) -> number of duds sharing it

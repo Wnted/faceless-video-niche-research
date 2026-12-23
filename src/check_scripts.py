@@ -36,6 +36,8 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
   (tools/build_claims_index.py; grep data/claims_index.json before writing).
 - DATE GATE: optional "post_from" and "post_until" (UTC, "2027-02-14" or "2027-02-14T06:00"; a bare post_until date
   counts to the end of that day). A due script goes first, an expired one is never posted.
+- ORDER: optional "order" number places a script in the queue as if its id were that number (157.5 = right after 157).
+  Dated scripts and hit follow-ups still go first, and the topic mix still applies.
 - EXACT VISUALS: name the exact thing on screen ("saturn rings close up", not "space").
 - HIT STREAK: if state/hits.json lists a recent hit (last 14 days) for this channel, the next 5 new scripts must follow
   that hit's format and kind of idea with a new twist; name the hit in a `follows` field (the hit's script_id or
@@ -168,6 +170,8 @@ def check(path):
             errs.append(f"missing {k}")
     if s.get("id") and s["id"] != path.stem:
         errs.append(f"id {s['id']!r} != file name {path.stem!r}")
+    if "order" in s and (isinstance(s["order"], bool) or not isinstance(s["order"], (int, float))):
+        errs.append("order must be a number")
     lines = s.get("lines", [])
     lim = PATTERN_LIMITS.get(s.get("pattern"), LIMITS) if CH in ("facts", "facts_psych") else LIMITS
     if not lim[0][0] <= len(lines) <= lim[0][1]:

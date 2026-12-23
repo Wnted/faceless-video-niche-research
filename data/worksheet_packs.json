@@ -1,13 +1,13 @@
 {
- "_note": "Worksheet quiz packs (src/worksheet.py). Original questions, written + adversarially fact-checked 2026-12-19. q <= 40 chars, a <= 16.",
+ "_note": "Worksheet quiz packs (src/worksheet.py). Original questions, written + adversarially fact-checked 2026-12-19. q <= 40 chars, a <= 16. Titles, replaced openers and the unscramble / bible_* packs: 2026-12-23. \"ref\" = Bible verse the answer was checked against (ASV). shorts_only packs are not used in the worksheet long-form.",
  "packs": [
   {
    "id": "usa",
    "name": "USA",
    "titles": [
-    "Only 1% Can Pass This USA Quiz",
+    "Can You Pass This USA Quiz?",
     "Can You Get 10/10 On This USA Quiz?",
-    "Only True Americans Pass This Quiz",
+    "10 USA Questions: 8+ Is a Great Score",
     "How Well Do You Really Know the USA?"
    ],
    "questions": [
@@ -114,9 +114,9 @@
    "id": "only_true_2000s_kids",
    "name": "2000s Kids",
    "titles": [
-    "Only True 2000s Kids Can Pass This Quiz",
-    "Only 1% of 2000s Kids Get 10/10",
-    "2000s Kids Will Ace This Nostalgia Quiz",
+    "Are You a Real 2000s Kid? Prove It",
+    "Calling All 2000s Kids: Can You Get 10/10?",
+    "Did You Grow Up in the 2000s? Quiz Time",
     "Can You Pass This 2000s Kids Quiz?"
    ],
    "questions": [
@@ -223,10 +223,10 @@
    "id": "only_true_90s_kids",
    "name": "90s Kids",
    "titles": [
-    "Only True 90s Kids Can Pass This Quiz",
-    "Only 1% of 90s Kids Get 10/10",
+    "Are You a Real 90s Kid? Prove It",
+    "Calling All 90s Kids: Can You Get 10/10?",
     "Can You Pass This 90s Nostalgia Quiz?",
-    "90s Kids Will Ace This Quiz"
+    "Did You Grow Up in the 90s? Quiz Time"
    ],
    "questions": [
     {
@@ -332,9 +332,9 @@
    "id": "bible",
    "name": "Bible",
    "titles": [
-    "Only 1% Can Pass This Bible Quiz",
+    "Can You Pass This Bible Quiz?",
     "Can You Get 10/10 On This Bible Quiz?",
-    "Only True Bible Readers Pass This",
+    "Do You Read the Bible? Try These 10",
     "How Well Do You Know the Bible?"
    ],
    "questions": [
@@ -441,17 +441,12 @@
    "id": "world_capitals",
    "name": "Capitals",
    "titles": [
-    "Only 1% Can Name These 10 Capitals",
+    "Can You Name These 10 Capitals?",
     "Can You Get 10/10 On This Capitals Quiz?",
-    "Only Geography Geniuses Pass This",
+    "10 Capitals, Hardest Ones Last",
     "Name the Capital: How Many Can You Get?"
    ],
    "questions": [
-    {
-     "q": "Capital of France?",
-     "a": "Paris",
-     "difficulty": "easy"
-    },
     {
      "q": "Capital of Japan?",
      "a": "Tokyo",
@@ -476,6 +471,12 @@
      "q": "Capital of Spain?",
      "a": "Madrid",
      "difficulty": "easy"
+    },
+    {
+     "q": "Capital of Portugal?",
+     "a": "Lisbon",
+     "difficulty": "medium",
+     "wrong": "Porto"
     },
     {
      "q": "Capital of Canada?",
@@ -551,49 +552,54 @@
    "name": "Opposites",
    "titles": [
     "Name the Opposite of These 10 Words",
-    "Only 1% Get All 10 Opposites Right",
+    "Can You Get All 10 Opposites Right?",
     "Can You Name All 10 Opposites?",
-    "Only Word Geniuses Pass This Quiz"
+    "10 Words, 10 Opposites: 8+ Is a Great Score"
    ],
    "questions": [
     {
-     "q": "Opposite of 'hot'?",
-     "a": "Cold",
-     "difficulty": "easy"
-    },
-    {
-     "q": "Opposite of 'up'?",
-     "a": "Down",
-     "difficulty": "easy"
-    },
-    {
-     "q": "Opposite of 'day'?",
-     "a": "Night",
-     "difficulty": "easy"
-    },
-    {
-     "q": "Opposite of 'north'?",
-     "a": "South",
-     "difficulty": "easy"
-    },
-    {
-     "q": "Opposite of 'full'?",
-     "a": "Empty",
-     "difficulty": "easy"
-    },
-    {
-     "q": "Opposite of 'win'?",
-     "a": "Lose",
-     "difficulty": "easy"
-    },
-    {
      "q": "Opposite of 'maximum'?",
      "a": "Minimum",
-     "difficulty": "medium"
+     "difficulty": "easy"
     },
     {
      "q": "Opposite of 'inhale'?",
      "a": "Exhale",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Opposite of 'import'?",
+     "a": "Export",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Opposite of 'include'?",
+     "a": "Exclude",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Opposite of 'horizontal'?",
+     "a": "Vertical",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Opposite of 'introvert'?",
+     "a": "Extrovert",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Opposite of 'guilty'?",
+     "a": "Innocent",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Opposite of 'temporary'?",
+     "a": "Permanent",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Opposite of 'victory'?",
+     "a": "Defeat",
      "difficulty": "medium"
     },
     {
@@ -607,19 +613,14 @@
      "difficulty": "medium"
     },
     {
-     "q": "Opposite of 'import'?",
-     "a": "Export",
-     "difficulty": "medium"
-    },
-    {
      "q": "Opposite of 'majority'?",
      "a": "Minority",
      "difficulty": "medium"
     },
     {
-     "q": "Opposite of 'include'?",
-     "a": "Exclude",
-     "difficulty": "medium"
+     "q": "Opposite of 'transparent'?",
+     "a": "Opaque",
+     "difficulty": "hard"
     },
     {
      "q": "Opposite of 'optimist'?",
@@ -652,9 +653,9 @@
    "id": "animals",
    "name": "Animals",
    "titles": [
-    "Only 1% Can Pass This Animal Quiz",
+    "Can You Pass This Animal Quiz?",
     "Can You Get 10/10 On This Animal Quiz?",
-    "Only Animal Experts Pass This Quiz",
+    "10 Animal Questions: 8+ Is a Great Score",
     "How Well Do You Know Animals?"
    ],
    "questions": [
@@ -669,16 +670,6 @@
      "difficulty": "easy"
     },
     {
-     "q": "Baby dog?",
-     "a": "Puppy",
-     "difficulty": "easy"
-    },
-    {
-     "q": "Animal with a trunk?",
-     "a": "Elephant",
-     "difficulty": "easy"
-    },
-    {
      "q": "Tallest living animal?",
      "a": "Giraffe",
      "difficulty": "easy"
@@ -687,6 +678,18 @@
      "q": "Called the king of the jungle?",
      "a": "Lion",
      "difficulty": "easy"
+    },
+    {
+     "q": "Fastest bird in a dive?",
+     "a": "Peregrine falcon",
+     "difficulty": "medium",
+     "wrong": "Golden eagle"
+    },
+    {
+     "q": "Egg-laying mammal with a bill?",
+     "a": "Platypus",
+     "difficulty": "medium",
+     "wrong": "Beaver"
     },
     {
      "q": "Baby kangaroo?",
@@ -760,9 +763,9 @@
    "id": "space_planets",
    "name": "Space",
    "titles": [
-    "Only Geniuses Get 10/10 On This Space Quiz",
+    "Can You Get 10/10 On This Space Quiz?",
     "Can You Pass This Space Quiz?",
-    "Only 1% Can Pass This Planets Quiz",
+    "Can You Pass This Planets Quiz?",
     "Think You Know Space? Prove It"
    ],
    "questions": [
@@ -782,11 +785,6 @@
      "difficulty": "easy"
     },
     {
-     "q": "Star at our solar system's center?",
-     "a": "Sun",
-     "difficulty": "easy"
-    },
-    {
      "q": "Planet most famous for rings?",
      "a": "Saturn",
      "difficulty": "easy"
@@ -795,6 +793,12 @@
      "q": "First man to walk on the Moon?",
      "a": "Neil Armstrong",
      "difficulty": "easy"
+    },
+    {
+     "q": "Planets in our solar system?",
+     "a": "8",
+     "difficulty": "medium",
+     "wrong": "9"
     },
     {
      "q": "Hottest planet?",
@@ -870,24 +874,14 @@
    "name": "Human Body",
    "titles": [
     "Can You Get 10/10 On This Human Body Quiz?",
-    "Only 1% Know These Human Body Facts",
-    "Doctors Pass This Quiz. Can You?",
+    "Do You Know These Human Body Facts?",
+    "10 Body Questions: 8+ Is a Great Score",
     "How Well Do You Know Your Own Body?"
    ],
    "questions": [
     {
-     "q": "Organ that pumps blood?",
-     "a": "Heart",
-     "difficulty": "easy"
-    },
-    {
      "q": "Largest organ of the body?",
      "a": "Skin",
-     "difficulty": "easy"
-    },
-    {
-     "q": "How many lungs do you have?",
-     "a": "2",
      "difficulty": "easy"
     },
     {
@@ -896,14 +890,28 @@
      "difficulty": "easy"
     },
     {
-     "q": "Organ you think with?",
-     "a": "Brain",
-     "difficulty": "easy"
+     "q": "Largest organ inside the body?",
+     "a": "Liver",
+     "difficulty": "medium",
+     "wrong": "Lungs"
     },
     {
-     "q": "Body part you hear with?",
-     "a": "Ear",
-     "difficulty": "easy"
+     "q": "Chambers in the human heart?",
+     "a": "4",
+     "difficulty": "medium",
+     "wrong": "2"
+    },
+    {
+     "q": "Vitamin you make in sunlight?",
+     "a": "Vitamin D",
+     "difficulty": "medium",
+     "wrong": "Vitamin C"
+    },
+    {
+     "q": "Largest joint in the body?",
+     "a": "Knee",
+     "difficulty": "medium",
+     "wrong": "Hip"
     },
     {
      "q": "Longest bone in the body?",
@@ -978,9 +986,9 @@
    "id": "world_food",
    "name": "World Food",
    "titles": [
-    "Only True Foodies Can Pass This Quiz",
+    "Are You a True Foodie? Prove It",
     "Can You Get 10/10 On This World Food Quiz?",
-    "Only 1% Can Pass This Food Quiz",
+    "Can You Pass This Food Quiz?",
     "Think You Know Food? Prove It"
    ],
    "questions": [
@@ -1005,14 +1013,15 @@
      "difficulty": "easy"
     },
     {
-     "q": "French fries are made from?",
-     "a": "Potatoes",
-     "difficulty": "easy"
-    },
-    {
      "q": "Pad thai's home country?",
      "a": "Thailand",
      "difficulty": "easy"
+    },
+    {
+     "q": "Tahini is made from which seeds?",
+     "a": "Sesame",
+     "difficulty": "medium",
+     "wrong": "Sunflower"
     },
     {
      "q": "Paella comes from which country?",
@@ -1087,9 +1096,9 @@
    "id": "disney_pixar",
    "name": "Disney",
    "titles": [
-    "Only True Disney Fans Can Pass This Quiz",
+    "Are You a True Disney Fan? 10 Questions",
     "Can You Get 10/10 On This Disney Quiz?",
-    "Only 1% Can Pass This Pixar Quiz",
+    "Can You Pass This Disney and Pixar Quiz?",
     "Grew Up On Disney? Prove It"
    ],
    "questions": [
@@ -1198,8 +1207,8 @@
    "titles": [
     "Can You Pass A 5th Grade Science Test?",
     "Can You Pass This 5th Grade Science Quiz?",
-    "Only 1% Can Pass This Science Quiz",
-    "Most Adults Fail This Science Quiz"
+    "Can You Pass This Science Quiz?",
+    "Remember School Science? Try These 10"
    ],
    "questions": [
     {
@@ -1306,8 +1315,8 @@
    "name": "Mental Math",
    "titles": [
     "Can You Do This Math Without A Calculator?",
-    "Only 1% Can Pass This Mental Math Quiz",
-    "Only Geniuses Get 10/10 On This Math Quiz",
+    "Can You Pass This Mental Math Quiz?",
+    "Can You Get 10/10 On This Math Quiz?",
     "Solve These 10 In Your Head"
    ],
    "questions": [
@@ -1415,9 +1424,9 @@
    "name": "Inventors",
    "titles": [
     "Can You Name These Famous Inventors?",
-    "Only 1% Can Pass This Inventors Quiz",
+    "Can You Pass This Inventors Quiz?",
     "Can You Get 10/10 On This Inventions Quiz?",
-    "Only Geniuses Know Who Invented These"
+    "Who Invented It? 10 Questions"
    ],
    "questions": [
     {
@@ -1523,20 +1532,15 @@
    "id": "geography",
    "name": "Geography",
    "titles": [
-    "Only 1% Can Pass This Geography Quiz",
+    "Can You Pass This Geography Quiz?",
     "Can You Get 10/10 On This Geography Quiz?",
-    "Only Geniuses Pass This World Quiz",
+    "10 World Questions: 8+ Is a Great Score",
     "Think You Know The World? Prove It"
    ],
    "questions": [
     {
      "q": "Largest ocean on Earth?",
      "a": "Pacific",
-     "difficulty": "easy"
-    },
-    {
-     "q": "Capital of France?",
-     "a": "Paris",
      "difficulty": "easy"
     },
     {
@@ -1558,6 +1562,12 @@
      "q": "Continent where Egypt is?",
      "a": "Africa",
      "difficulty": "easy"
+    },
+    {
+     "q": "Capital of South Korea?",
+     "a": "Seoul",
+     "difficulty": "medium",
+     "wrong": "Busan"
     },
     {
      "q": "Capital of Canada?",
@@ -1632,9 +1642,9 @@
    "id": "sports",
    "name": "Sports",
    "titles": [
-    "Only True Sports Fans Get 10/10 On This Quiz",
+    "Are You a True Sports Fan? 10 Questions",
     "Can You Pass This Sports Quiz?",
-    "Only 1% Can Pass This Sports Quiz",
+    "Can You Get 10/10 On This Sports Quiz?",
     "Think You Know Sports? Prove It"
    ],
    "questions": [
@@ -1741,9 +1751,9 @@
    "id": "history",
    "name": "History",
    "titles": [
-    "Only History Buffs Get 10/10 On This Quiz",
+    "Are You a History Buff? 10 Questions",
     "Can You Pass This History Quiz?",
-    "Only 1% Can Pass This History Quiz",
+    "Can You Get 10/10 On This History Quiz?",
     "Did You Pay Attention In History Class?"
    ],
    "questions": [
@@ -1850,10 +1860,10 @@
    "id": "music_legends",
    "name": "Music Legends",
    "titles": [
-    "Only True Music Fans Get 10/10 On This Quiz",
+    "Are You a True Music Fan? 10 Questions",
     "Can You Name These Music Legends?",
-    "Only 1% Can Pass This Music Quiz",
-    "Real Music Lovers Ace This Quiz"
+    "Can You Pass This Music Quiz?",
+    "Love Music? Get 10/10 On This Quiz"
    ],
    "questions": [
     {
@@ -1959,9 +1969,9 @@
    "id": "car_logos",
    "name": "Car Logos",
    "titles": [
-    "Only Car Lovers Get 10/10 On This Logo Quiz",
+    "Love Cars? Get 10/10 On This Logo Quiz",
     "Can You Name These Car Brands?",
-    "Only 1% Can Pass This Car Logo Quiz",
+    "Can You Pass This Car Logo Quiz?",
     "Name The Car Brand From The Clue"
    ],
    "questions": [
@@ -2068,9 +2078,9 @@
    "id": "christmas",
    "name": "Christmas",
    "titles": [
-    "Only True Christmas Fans Get 10/10",
+    "Are You a True Christmas Fan? Prove It",
     "Can You Pass This Christmas Quiz?",
-    "Only 1% Can Pass This Christmas Quiz",
+    "Can You Get 10/10 On This Christmas Quiz?",
     "How Well Do You Know Christmas?"
    ],
    "questions": [
@@ -2080,18 +2090,8 @@
      "difficulty": "easy"
     },
     {
-     "q": "Date of Christmas Day?",
-     "a": "December 25",
-     "difficulty": "easy"
-    },
-    {
      "q": "Frosty is a what?",
      "a": "Snowman",
-     "difficulty": "easy"
-    },
-    {
-     "q": "Where does Santa live?",
-     "a": "North Pole",
      "difficulty": "easy"
     },
     {
@@ -2103,6 +2103,18 @@
      "q": "The night before Christmas?",
      "a": "Christmas Eve",
      "difficulty": "easy"
+    },
+    {
+     "q": "Country where 'Silent Night' began?",
+     "a": "Austria",
+     "difficulty": "medium",
+     "wrong": "Germany"
+    },
+    {
+     "q": "Ghosts who visit Scrooge in all?",
+     "a": "4",
+     "difficulty": "medium",
+     "wrong": "3"
     },
     {
      "q": "Reindeer count with Rudolph?",
@@ -2176,9 +2188,9 @@
    "id": "new_year",
    "name": "New Year",
    "titles": [
-    "Only True Party People Get 10/10 on New Year's",
+    "Ready For New Year's? Get 10/10 First",
     "Can You Pass This New Year's Eve Quiz?",
-    "Only 1% Can Pass This New Year Quiz",
+    "Can You Pass This New Year Quiz?",
     "How Well Do You Know New Year's Eve?"
    ],
    "questions": [
@@ -2339,9 +2351,9 @@
    "id": "kids_cartoons",
    "name": "Cartoons",
    "titles": [
-    "Only True Cartoon Fans Get 10/10",
+    "Are You a True Cartoon Fan? Prove It",
     "Can You Pass This Cartoon Quiz?",
-    "Only 1% Can Pass This Cartoon Quiz",
+    "Can You Get 10/10 On This Cartoon Quiz?",
     "Did You Watch These Cartoons As A Kid?"
    ],
    "questions": [
@@ -2448,20 +2460,15 @@
    "id": "words_grammar",
    "name": "Grammar",
    "titles": [
-    "Only Grammar Geniuses Get 10/10",
+    "Can You Get 10/10 On This Grammar Quiz?",
     "Can You Pass This English Quiz?",
-    "Only 1% Can Pass This Grammar Quiz",
+    "Can You Pass This Grammar Quiz?",
     "Can You Pass 5th Grade English?"
    ],
    "questions": [
     {
      "q": "Plural of 'mouse'?",
      "a": "Mice",
-     "difficulty": "easy"
-    },
-    {
-     "q": "Opposite of 'always'?",
-     "a": "Never",
      "difficulty": "easy"
     },
     {
@@ -2475,14 +2482,21 @@
      "difficulty": "easy"
     },
     {
-     "q": "Letters in the English alphabet?",
-     "a": "26",
-     "difficulty": "easy"
-    },
-    {
      "q": "Plural of 'tooth'?",
      "a": "Teeth",
      "difficulty": "easy"
+    },
+    {
+     "q": "Past tense of 'teach'?",
+     "a": "Taught",
+     "difficulty": "medium",
+     "wrong": "Teached"
+    },
+    {
+     "q": "Past tense of 'bring'?",
+     "a": "Brought",
+     "difficulty": "medium",
+     "wrong": "Brang"
     },
     {
      "q": "Plural of 'goose'?",
@@ -2557,9 +2571,9 @@
    "id": "ocean_life",
    "name": "Ocean",
    "titles": [
-    "Only Ocean Lovers Get 10/10 On This Quiz",
+    "Love The Ocean? Get 10/10 On This Quiz",
     "Can You Pass This Ocean Quiz?",
-    "Only 1% Can Pass This Sea Life Quiz",
+    "Can You Pass This Sea Life Quiz?",
     "How Much Do You Know About The Ocean?"
    ],
    "questions": [
@@ -2666,7 +2680,7 @@
    "id": "flags_by_sight",
    "name": "Flags",
    "titles": [
-    "Only 1% Can Name All 10 Flags",
+    "Can You Name All 10 Flags?",
     "Name These 10 Countries By Their Flag",
     "Can You Get 10/10 On This Flag Quiz?"
    ],
@@ -2929,9 +2943,9 @@
    "id": "real_or_fake_flags",
    "name": "Real or Fake Flags",
    "titles": [
-    "Only 1% Can Spot Every Fake Flag",
-    "Real or Fake? Only 1% Get 10/10",
-    "Can You Spot the 5 Fake Flags?"
+    "Can You Spot Every Fake Flag?",
+    "Real or Fake? Can You Get 10/10?",
+    "Real or Fake? 10 Flags To Check"
    ],
    "questions": [
     {
@@ -3173,9 +3187,9 @@
    "id": "flags_world",
    "name": "World Flags",
    "titles": [
-    "Only 1% Can Name These 10 Flags",
-    "Name These World Flags: Easy to Expert",
-    "Can You Get 10/10 On These Hard Flags?"
+    "Can You Name These 10 Flags?",
+    "Name These 10 World Flags",
+    "Can You Get 10/10 On These Flags?"
    ],
    "questions": [
     {
@@ -3436,9 +3450,9 @@
    "id": "emoji_movies",
    "name": "Emoji Movies",
    "titles": [
-    "Only 1% Get All 10 Emoji Movies",
+    "Can You Get All 10 Emoji Movies?",
     "Guess the Movie From the Emojis",
-    "Only True Movie Fans Get 10/10"
+    "Are You a True Movie Fan? Decode These 10"
    ],
    "questions": [
     {
@@ -3683,7 +3697,7 @@
    "name": "Emoji Cartoons, Shows & Songs",
    "titles": [
     "Guess the Cartoon, Show or Song From Emojis",
-    "Only 1% Get All 10 Emoji Riddles",
+    "Can You Solve All 10 Emoji Riddles?",
     "Can You Decode These 10 Emoji Puzzles?"
    ],
    "questions": [
@@ -3945,7 +3959,7 @@
    "name": "Emoji Words",
    "titles": [
     "Guess the Word From 2 Emojis",
-    "Only 1% Solve All 10 Emoji Words",
+    "Can You Solve All 10 Emoji Words?",
     "Emoji Word Puzzles: Can You Get 10/10?"
    ],
    "questions": [
@@ -4206,7 +4220,7 @@
    "name": "Odd One Out",
    "titles": [
     "Find the Odd One Out in All 10",
-    "Only 1% Spot Every Odd One Out",
+    "Can You Spot Every Odd One Out?",
     "Which One Doesn't Belong? 10 Rounds"
    ],
    "questions": [
@@ -4459,6 +4473,682 @@
      "img": {
       "emoji": "🦅🦜🕊️🐧"
      }
+    }
+   ]
+  },
+  {
+   "id": "unscramble_countries",
+   "name": "Unscramble Countries",
+   "shorts_only": true,
+   "letters": true,
+   "think": {
+    "easy": 3.6,
+    "medium": 5.0,
+    "hard": 7.0
+   },
+   "titles": [
+    "Unscramble These 10 Countries",
+    "Can You Unscramble All 10 Countries?",
+    "Unscramble the Country: Can You Get 10/10?"
+   ],
+   "questions": [
+    {
+     "q": "RPUE",
+     "a": "Peru",
+     "difficulty": "easy",
+     "say": "Which country is this?"
+    },
+    {
+     "q": "BCAU",
+     "a": "Cuba",
+     "difficulty": "easy",
+     "say": "Unscramble this country."
+    },
+    {
+     "q": "NAAJP",
+     "a": "Japan",
+     "difficulty": "easy",
+     "say": "What country is hiding here?"
+    },
+    {
+     "q": "AIIDN",
+     "a": "India",
+     "difficulty": "easy",
+     "say": "Which country is this?"
+    },
+    {
+     "q": "EAYKN",
+     "a": "Kenya",
+     "difficulty": "easy",
+     "say": "Unscramble this country."
+    },
+    {
+     "q": "IAPNS",
+     "a": "Spain",
+     "difficulty": "easy",
+     "say": "What country is hiding here?"
+    },
+    {
+     "q": "LIEHC",
+     "a": "Chile",
+     "difficulty": "easy",
+     "say": "Which country is this?"
+    },
+    {
+     "q": "AYLTI",
+     "a": "Italy",
+     "difficulty": "easy",
+     "say": "Unscramble this country."
+    },
+    {
+     "q": "ZBIALR",
+     "a": "Brazil",
+     "difficulty": "medium",
+     "say": "What country is hiding here?"
+    },
+    {
+     "q": "AAACND",
+     "a": "Canada",
+     "difficulty": "medium",
+     "say": "Which country is this?"
+    },
+    {
+     "q": "AECFNR",
+     "a": "France",
+     "difficulty": "medium",
+     "say": "Unscramble this country."
+    },
+    {
+     "q": "EEGERC",
+     "a": "Greece",
+     "difficulty": "medium",
+     "say": "What country is hiding here?"
+    },
+    {
+     "q": "CXEOMI",
+     "a": "Mexico",
+     "difficulty": "medium",
+     "say": "Which country is this?"
+    },
+    {
+     "q": "YRNAWO",
+     "a": "Norway",
+     "difficulty": "medium",
+     "say": "Unscramble this country."
+    },
+    {
+     "q": "LNPDAO",
+     "a": "Poland",
+     "difficulty": "medium",
+     "say": "What country is hiding here?"
+    },
+    {
+     "q": "KRTYUE",
+     "a": "Turkey",
+     "difficulty": "medium",
+     "say": "Which country is this?"
+    },
+    {
+     "q": "TMIVAEN",
+     "a": "Vietnam",
+     "difficulty": "medium",
+     "say": "Unscramble this country."
+    },
+    {
+     "q": "DTNAAHLI",
+     "a": "Thailand",
+     "difficulty": "hard",
+     "say": "What country is hiding here?"
+    },
+    {
+     "q": "LNOMIOAG",
+     "a": "Mongolia",
+     "difficulty": "hard",
+     "say": "Which country is this?"
+    },
+    {
+     "q": "AGOURPLT",
+     "a": "Portugal",
+     "difficulty": "hard",
+     "say": "Unscramble this country."
+    },
+    {
+     "q": "OBMAOCLI",
+     "a": "Colombia",
+     "difficulty": "hard",
+     "say": "What country is hiding here?"
+    },
+    {
+     "q": "NOSEIDNAI",
+     "a": "Indonesia",
+     "difficulty": "hard",
+     "say": "Which country is this?"
+    },
+    {
+     "q": "NNEAIRAGT",
+     "a": "Argentina",
+     "difficulty": "hard",
+     "say": "Unscramble this country."
+    },
+    {
+     "q": "NEISPAROG",
+     "a": "Singapore",
+     "difficulty": "hard",
+     "say": "What country is hiding here?"
+    },
+    {
+     "q": "LHAASEBDGN",
+     "a": "Bangladesh",
+     "difficulty": "hard",
+     "say": "Which country is this?"
+    }
+   ]
+  },
+  {
+   "id": "bible_women",
+   "name": "Women of the Bible",
+   "shorts_only": true,
+   "titles": [
+    "Women of the Bible: Can You Get 10/10?",
+    "Can You Name These 10 Women of the Bible?",
+    "How Well Do You Know the Women of the Bible?"
+   ],
+   "questions": [
+    {
+     "q": "First woman in the Bible?",
+     "a": "Eve",
+     "difficulty": "easy",
+     "ref": "Genesis 3:20"
+    },
+    {
+     "q": "Mother of Jesus?",
+     "a": "Mary",
+     "difficulty": "easy",
+     "ref": "Matthew 1:16"
+    },
+    {
+     "q": "Wife of Abraham?",
+     "a": "Sarah",
+     "difficulty": "easy",
+     "ref": "Genesis 17:15"
+    },
+    {
+     "q": "She betrayed Samson?",
+     "a": "Delilah",
+     "difficulty": "easy",
+     "ref": "Judges 16:18"
+    },
+    {
+     "q": "Naomi's loyal daughter-in-law?",
+     "a": "Ruth",
+     "difficulty": "easy",
+     "ref": "Ruth 1:14"
+    },
+    {
+     "q": "Jewish queen of Persia?",
+     "a": "Esther",
+     "difficulty": "easy",
+     "ref": "Esther 2:17"
+    },
+    {
+     "q": "Isaac's wife?",
+     "a": "Rebekah",
+     "difficulty": "medium",
+     "ref": "Genesis 24:67",
+     "wrong": "Rachel"
+    },
+    {
+     "q": "Jacob's favorite wife?",
+     "a": "Rachel",
+     "difficulty": "medium",
+     "ref": "Genesis 29:30",
+     "wrong": "Leah"
+    },
+    {
+     "q": "Moses and Aaron's sister?",
+     "a": "Miriam",
+     "difficulty": "medium",
+     "ref": "Numbers 26:59",
+     "wrong": "Deborah"
+    },
+    {
+     "q": "Mother of John the Baptist?",
+     "a": "Elizabeth",
+     "difficulty": "medium",
+     "ref": "Luke 1:57",
+     "wrong": "Anna"
+    },
+    {
+     "q": "Mother of the prophet Samuel?",
+     "a": "Hannah",
+     "difficulty": "medium",
+     "ref": "1 Samuel 1:20",
+     "wrong": "Naomi"
+    },
+    {
+     "q": "Lazarus's sisters: Mary and...?",
+     "a": "Martha",
+     "difficulty": "medium",
+     "ref": "John 11:1",
+     "wrong": "Salome"
+    },
+    {
+     "q": "Solomon's mother?",
+     "a": "Bathsheba",
+     "difficulty": "medium",
+     "ref": "2 Samuel 12:24",
+     "wrong": "Abigail"
+    },
+    {
+     "q": "Prophetess who judged Israel?",
+     "a": "Deborah",
+     "difficulty": "hard",
+     "ref": "Judges 4:4"
+    },
+    {
+     "q": "She hid the spies in Jericho?",
+     "a": "Rahab",
+     "difficulty": "hard",
+     "ref": "Joshua 2:1"
+    },
+    {
+     "q": "Seller of purple in Acts?",
+     "a": "Lydia",
+     "difficulty": "hard",
+     "ref": "Acts 16:14"
+    },
+    {
+     "q": "King Ahab's wife?",
+     "a": "Jezebel",
+     "difficulty": "hard",
+     "ref": "1 Kings 16:31"
+    },
+    {
+     "q": "Ishmael's mother?",
+     "a": "Hagar",
+     "difficulty": "hard",
+     "ref": "Genesis 16:15"
+    }
+   ]
+  },
+  {
+   "id": "bible_jesus",
+   "name": "Life of Jesus",
+   "shorts_only": true,
+   "titles": [
+    "Life of Jesus Quiz: Can You Get 10/10?",
+    "How Well Do You Know the Life of Jesus?",
+    "10 Questions About the Life of Jesus"
+   ],
+   "questions": [
+    {
+     "q": "Town where Jesus was born?",
+     "a": "Bethlehem",
+     "difficulty": "easy",
+     "ref": "Matthew 2:1"
+    },
+    {
+     "q": "Town where Jesus grew up?",
+     "a": "Nazareth",
+     "difficulty": "easy",
+     "ref": "Luke 4:16"
+    },
+    {
+     "q": "River where he was baptized?",
+     "a": "Jordan",
+     "difficulty": "easy",
+     "ref": "Mark 1:9"
+    },
+    {
+     "q": "He turned water into what?",
+     "a": "Wine",
+     "difficulty": "easy",
+     "ref": "John 2:9"
+    },
+    {
+     "q": "How many apostles did he choose?",
+     "a": "12",
+     "difficulty": "easy",
+     "ref": "Luke 6:13"
+    },
+    {
+     "q": "Mother of Jesus?",
+     "a": "Mary",
+     "difficulty": "easy",
+     "ref": "Matthew 1:18"
+    },
+    {
+     "q": "Who baptized Jesus?",
+     "a": "John the Baptist",
+     "difficulty": "medium",
+     "ref": "Matthew 3:13",
+     "wrong": "Peter"
+    },
+    {
+     "q": "He raised him after four days?",
+     "a": "Lazarus",
+     "difficulty": "medium",
+     "ref": "John 11:43",
+     "wrong": "Jairus"
+    },
+    {
+     "q": "Days he fasted in the wilderness?",
+     "a": "40",
+     "difficulty": "medium",
+     "ref": "Matthew 4:2",
+     "wrong": "30"
+    },
+    {
+     "q": "Loaves used to feed the 5,000?",
+     "a": "5",
+     "difficulty": "medium",
+     "ref": "Matthew 14:17",
+     "wrong": "12"
+    },
+    {
+     "q": "Who walked on water toward him?",
+     "a": "Peter",
+     "difficulty": "medium",
+     "ref": "Matthew 14:29",
+     "wrong": "John"
+    },
+    {
+     "q": "Disciple who doubted he had risen?",
+     "a": "Thomas",
+     "difficulty": "medium",
+     "ref": "John 20:24",
+     "wrong": "Philip"
+    },
+    {
+     "q": "Village of his first wine miracle?",
+     "a": "Cana",
+     "difficulty": "medium",
+     "ref": "John 2:1",
+     "wrong": "Capernaum"
+    },
+    {
+     "q": "Roman governor at his trial?",
+     "a": "Pontius Pilate",
+     "difficulty": "hard",
+     "ref": "Matthew 27:2"
+    },
+    {
+     "q": "Garden where he was arrested?",
+     "a": "Gethsemane",
+     "difficulty": "hard",
+     "ref": "Matthew 26:36"
+    },
+    {
+     "q": "Prisoner freed instead of him?",
+     "a": "Barabbas",
+     "difficulty": "hard",
+     "ref": "Matthew 27:26"
+    },
+    {
+     "q": "He climbed a tree to see Jesus?",
+     "a": "Zacchaeus",
+     "difficulty": "hard",
+     "ref": "Luke 19:2"
+    },
+    {
+     "q": "He was made to carry the cross?",
+     "a": "Simon of Cyrene",
+     "difficulty": "hard",
+     "ref": "Mark 15:21"
+    }
+   ]
+  },
+  {
+   "id": "bible_genesis",
+   "name": "Book of Genesis",
+   "shorts_only": true,
+   "titles": [
+    "Book of Genesis Quiz: Can You Get 10/10?",
+    "How Well Do You Know Genesis?",
+    "10 Questions From the Book of Genesis"
+   ],
+   "questions": [
+    {
+     "q": "First man in the Bible?",
+     "a": "Adam",
+     "difficulty": "easy",
+     "ref": "1 Corinthians 15:45"
+    },
+    {
+     "q": "Who built the ark?",
+     "a": "Noah",
+     "difficulty": "easy",
+     "ref": "Hebrews 11:7"
+    },
+    {
+     "q": "First brothers: Cain and...?",
+     "a": "Abel",
+     "difficulty": "easy",
+     "ref": "Genesis 4:2"
+    },
+    {
+     "q": "Adam and Eve's garden?",
+     "a": "Eden",
+     "difficulty": "easy",
+     "ref": "Genesis 3:23"
+    },
+    {
+     "q": "Sign God set in the clouds?",
+     "a": "Rainbow",
+     "difficulty": "easy",
+     "ref": "Genesis 9:13"
+    },
+    {
+     "q": "On which day did God rest?",
+     "a": "Seventh",
+     "difficulty": "easy",
+     "ref": "Genesis 2:2"
+    },
+    {
+     "q": "Days of rain in the great flood?",
+     "a": "40",
+     "difficulty": "medium",
+     "ref": "Genesis 7:12",
+     "wrong": "7"
+    },
+    {
+     "q": "Abraham's wife?",
+     "a": "Sarah",
+     "difficulty": "medium",
+     "ref": "Genesis 17:15",
+     "wrong": "Rebekah"
+    },
+    {
+     "q": "Third named son of Adam and Eve?",
+     "a": "Seth",
+     "difficulty": "medium",
+     "ref": "Genesis 4:25",
+     "wrong": "Enoch"
+    },
+    {
+     "q": "First bird Noah sent out?",
+     "a": "Raven",
+     "difficulty": "medium",
+     "ref": "Genesis 8:7",
+     "wrong": "Dove"
+    },
+    {
+     "q": "City with the unfinished tower?",
+     "a": "Babel",
+     "difficulty": "medium",
+     "ref": "Genesis 11:9",
+     "wrong": "Jericho"
+    },
+    {
+     "q": "Son Abraham nearly sacrificed?",
+     "a": "Isaac",
+     "difficulty": "medium",
+     "ref": "Genesis 22:9",
+     "wrong": "Ishmael"
+    },
+    {
+     "q": "Who sold his birthright?",
+     "a": "Esau",
+     "difficulty": "medium",
+     "ref": "Genesis 25:34",
+     "wrong": "Jacob"
+    },
+    {
+     "q": "Lot's wife became a...?",
+     "a": "Pillar of salt",
+     "difficulty": "hard",
+     "ref": "Genesis 19:26"
+    },
+    {
+     "q": "Jacob's new name?",
+     "a": "Israel",
+     "difficulty": "hard",
+     "ref": "Genesis 32:28"
+    },
+    {
+     "q": "Egyptian who bought Joseph?",
+     "a": "Potiphar",
+     "difficulty": "hard",
+     "ref": "Genesis 39:1"
+    },
+    {
+     "q": "Jacob's youngest son?",
+     "a": "Benjamin",
+     "difficulty": "hard",
+     "ref": "Genesis 35:18"
+    },
+    {
+     "q": "Abraham's son with Hagar?",
+     "a": "Ishmael",
+     "difficulty": "hard",
+     "ref": "Genesis 16:15"
+    }
+   ]
+  },
+  {
+   "id": "bible_kings",
+   "name": "Bible Kings and Prophets",
+   "shorts_only": true,
+   "titles": [
+    "Bible Kings and Prophets: Can You Get 10/10?",
+    "How Well Do You Know the Bible Kings and Prophets?",
+    "10 Questions on Bible Kings and Prophets"
+   ],
+   "questions": [
+    {
+     "q": "He beat Goliath with a sling?",
+     "a": "David",
+     "difficulty": "easy",
+     "ref": "1 Samuel 17:50"
+    },
+    {
+     "q": "King famous for his wisdom?",
+     "a": "Solomon",
+     "difficulty": "easy",
+     "ref": "1 Kings 4:30"
+    },
+    {
+     "q": "Prophet in the lions' den?",
+     "a": "Daniel",
+     "difficulty": "easy",
+     "ref": "Daniel 6:16"
+    },
+    {
+     "q": "Prophet swallowed by a great fish?",
+     "a": "Jonah",
+     "difficulty": "easy",
+     "ref": "Jonah 1:17"
+    },
+    {
+     "q": "King when Jesus was born?",
+     "a": "Herod",
+     "difficulty": "easy",
+     "ref": "Matthew 2:1"
+    },
+    {
+     "q": "Prophet at the burning bush?",
+     "a": "Moses",
+     "difficulty": "easy",
+     "ref": "Exodus 3:4"
+    },
+    {
+     "q": "First king of Israel?",
+     "a": "Saul",
+     "difficulty": "medium",
+     "ref": "1 Samuel 11:15",
+     "wrong": "David"
+    },
+    {
+     "q": "Prophet who anointed David?",
+     "a": "Samuel",
+     "difficulty": "medium",
+     "ref": "1 Samuel 16:13",
+     "wrong": "Nathan"
+    },
+    {
+     "q": "Prophet taken up in a whirlwind?",
+     "a": "Elijah",
+     "difficulty": "medium",
+     "ref": "2 Kings 2:11",
+     "wrong": "Elisha"
+    },
+    {
+     "q": "King Saul's son, David's friend?",
+     "a": "Jonathan",
+     "difficulty": "medium",
+     "ref": "1 Samuel 18:1",
+     "wrong": "Absalom"
+    },
+    {
+     "q": "Goliath fought for which people?",
+     "a": "Philistines",
+     "difficulty": "medium",
+     "ref": "1 Samuel 17:23",
+     "wrong": "Egyptians"
+    },
+    {
+     "q": "Queen who tested Solomon?",
+     "a": "Queen of Sheba",
+     "difficulty": "medium",
+     "ref": "1 Kings 10:1",
+     "wrong": "Cleopatra"
+    },
+    {
+     "q": "Son who rebelled against David?",
+     "a": "Absalom",
+     "difficulty": "medium",
+     "ref": "2 Samuel 15:10",
+     "wrong": "Solomon"
+    },
+    {
+     "q": "Daniel explained this king's dream?",
+     "a": "Nebuchadnezzar",
+     "difficulty": "hard",
+     "ref": "Daniel 2:28"
+    },
+    {
+     "q": "Prophet who married Gomer?",
+     "a": "Hosea",
+     "difficulty": "hard",
+     "ref": "Hosea 1:2"
+    },
+    {
+     "q": "Prophet who confronted David?",
+     "a": "Nathan",
+     "difficulty": "hard",
+     "ref": "2 Samuel 12:7"
+    },
+    {
+     "q": "King given 15 more years to live?",
+     "a": "Hezekiah",
+     "difficulty": "hard",
+     "ref": "2 Kings 20:5"
+    },
+    {
+     "q": "Prophet in a valley of dry bones?",
+     "a": "Ezekiel",
+     "difficulty": "hard",
+     "ref": "Ezekiel 37:1"
     }
    ]
   }

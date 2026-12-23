@@ -38,7 +38,7 @@ def _simulate(monkeypatch, topics, n=1000):
 def test_1000_picks_match_weights(monkeypatch):
     hist, share = _simulate(monkeypatch, [SPACE, BODY, EVERY])
     for k, want in (("space", .50), ("body", .35), ("other", .15)): assert abs(share[k] - want) < .05, share
-    assert not any(len(set(hist[i:i + 4])) == 1 for i in range(len(hist) - 3))  # never 4 of one topic in a row
+    assert not any(a == b for a, b in zip(hist, hist[1:]))  # never the same bucket twice while another has a script
 
 
 def test_1000_picks_with_maps(monkeypatch):
@@ -47,10 +47,20 @@ def test_1000_picks_with_maps(monkeypatch):
 
 
 def test_empty_topic_falls_back(monkeypatch):
-    _, share = _simulate(monkeypatch, [SPACE, EVERY])  # no body scripts: 50:15
-    assert abs(share["space"] - .50 / .65) < .05 and "body" not in share
+    _, share = _simulate(monkeypatch, [SPACE, EVERY])  # no body scripts: 50:15, but never twice the same in a row
+    assert share == {"space": .5, "other": .5}
     _, share = _simulate(monkeypatch, [EVERY])
     assert share == {"other": 1.0}
+
+
+def test_never_the_bucket_of_the_last_upload(tmp_path, monkeypatch):
+    # five space Shorts in a row leave "body" far behind: body, space, body, not body four times
+    _setup(tmp_path, monkeypatch, [EVERY] * 9 + [SPACE] * 5, [(str(216 + i), BODY) for i in range(4)] + [(str(257 + i), SPACE) for i in range(4)])
+    v = tmp_path / "state" / "videos_facts.json"; got = []
+    for i in range(4):
+        p, sc = facts.next_script("facts"); got.append(sc["id"]); p.unlink()
+        v.write_text(json.dumps(json.loads(v.read_text()) + [{"published": f"2026-12-20T0{i}", "arms": {"topic": sc["topic"]}}]))
+    assert got == ["216", "257", "217", "258"]
 
 
 def test_buckets():
@@ -226,3 +236,19 @@ def test_description_leaves_out_sources_nobody_opened():
 def test_every_queued_script_passes_the_real_checker(cs):
     for f in sorted((ROOT / "scripts/facts/queue").glob("*.json")) + sorted((ROOT / "scripts/facts/to_check").glob("*.json")):
         assert cs.check(f) == [], f.name
+
+
+def test_order_number_moves_a_script_up_but_never_past_a_dated_one(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch, [], [("157", SPACE), ("256", SPACE), ("310", SPACE, {"order": 150}), ("311", SPACE, {"order": 157.5})])
+    q = tmp_path / "scripts" / "facts" / "queue"
+    got = []
+    for _ in range(4):
+        p, sc = facts.next_script("facts", NOW); got.append(sc["id"]); p.unlink()
+    assert got == ["310", "157", "311", "256"]
+    for i, extra in (("310", {"order": 1}), ("400", {"post_from": "2026-12-24", "post_until": "2026-12-25"})):
+        (q / f"{i}.json").write_text(json.dumps({"id": i, "topic": SPACE, "fact_check": {"pass": 2}, **extra}))
+    assert facts.next_script("facts", NOW)[1]["id"] == "400"
+
+
+def test_order_accepts_file_names_without_a_number():
+    assert facts.queue_order((Path("a.json"), {})) > facts.queue_order((Path("999.json"), {}))

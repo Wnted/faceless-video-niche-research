@@ -16,7 +16,7 @@ import render as R
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state/longform.json"
 REPO = os.environ.get("GITHUB_REPOSITORY", "Wnted/faceless-video-niche-research")
-TITLES = ["{n} Trivia Quizzes Only Geniuses Can Finish 🧠", "How Smart Are You? {n} Quizzes, {q} Questions",
+TITLES = ["{n} Trivia Quizzes in One Video 🧠", "How Smart Are You? {n} Quizzes, {q} Questions",
           "The Ultimate Trivia Challenge: {q} Questions", "{n} Quizzes to Test Your Brain (Ep {ep})",
           "Can You Beat All {n} Quizzes? Ultimate Trivia Marathon"]
 

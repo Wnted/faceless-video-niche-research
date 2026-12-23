@@ -188,3 +188,65 @@ LISTFILL = {
         ("Who was Moses' sister?", "Miriam", "hard"), ("Which book comes after Acts?", "Romans", "hard"),
     ]),
 }
+
+
+# "clues" format: guess the country from 3 clues, vague first, the giveaway last (untested idea, research/report-2026-12-22.md).
+# Checked 2026-12-23: borders, currencies, capitals, languages and area against the world-countries 5.1.0 dataset (npm);
+# landmarks against UNESCO, encyclopedia and government pages. Names must be in assets/flags/names.json (the reveal shows the flag).
+CLUES = [  # (country, difficulty, clue 1 vague -> clue 3 giveaway)
+    ("Egypt", "easy", "It borders Libya and Sudan", "The Suez Canal runs through it", "The pyramids of Giza are here"),
+    ("Japan", "easy", "It has no land borders", "Its currency is the yen", "Its highest peak is Mount Fuji"),
+    ("Brazil", "easy", "It borders ten countries or territories", "People here speak Portuguese", "Rio de Janeiro is one of its cities"),
+    ("Australia", "easy", "It has no land borders", "Its capital is Canberra", "The Great Barrier Reef is here"),
+    ("Italy", "easy", "It borders Austria and Slovenia", "It surrounds two tiny countries", "It is shaped like a boot"),
+    ("Canada", "easy", "It has the world's longest coastline", "English and French are official", "A maple leaf is on its flag"),
+    ("India", "easy", "It borders Nepal and Bangladesh", "Its currency is the rupee", "The Taj Mahal is here"),
+    ("Mexico", "easy", "It borders Guatemala and Belize", "Its currency is the peso", "Chichen Itza is here"),
+    ("Switzerland", "medium", "Landlocked, with five neighbors", "It has four national languages", "Its flag is a square"),
+    ("Turkey", "medium", "It borders Greece and Bulgaria", "Its capital is Ankara", "Istanbul is its largest city"),
+    ("Peru", "medium", "It borders Ecuador and Bolivia", "Its currency is the sol", "Machu Picchu is here"),
+    ("Norway", "medium", "It borders Finland and Russia", "Its currency is the krone", "It is famous for its fjords"),
+    ("Kenya", "medium", "It borders Ethiopia and Uganda", "The equator runs through it", "Its capital is Nairobi"),
+    ("Thailand", "medium", "It borders Laos and Cambodia", "Its currency is the baht", "Its capital is Bangkok"),
+    ("Argentina", "medium", "It borders Chile and Uruguay", "Its currency is the peso", "Its capital is Buenos Aires"),
+    ("South Africa", "medium", "It surrounds another country", "It has three capital cities", "Cape Town is one of them"),
+    ("Ecuador", "hard", "It borders only two countries", "It uses the US dollar", "The Galapagos Islands belong to it"),
+    ("Moldova", "hard", "It borders only two countries", "They are Romania and Ukraine", "Its capital is Chisinau"),
+    ("Luxembourg", "hard", "Landlocked, with three neighbors", "They are France, Belgium and Germany", "Its capital has the same name"),
+    ("Ghana", "hard", "It borders Togo and Ivory Coast", "English is its official language", "Its capital is Accra"),
+    ("Jordan", "hard", "It borders Iraq and Saudi Arabia", "Its currency is the dinar", "The ancient city of Petra is here"),
+    ("Senegal", "hard", "It borders Mali and Mauritania", "It almost surrounds The Gambia", "Its capital is Dakar"),
+    ("Slovenia", "hard", "It borders Italy and Croatia", "It uses the euro", "Its capital is Ljubljana"),
+    ("Ethiopia", "hard", "It borders Kenya and Somalia", "It has no coast", "Its capital is Addis Ababa"),
+]
+
+
+# The country a clues video opens on: clue 1 is on screen from frame 0 and must make people think. Never one it gives away
+# (it was "Biggest country in South America") nor the bare "It has no land borders", which fits dozens of countries.
+CLUE_OPENERS = ["South Africa", "Egypt", "Italy", "India", "Mexico", "Brazil", "Switzerland"]
+
+
+# Emoji decoys (arm decoys = close / old). "old" draws them at random from the category, which made these answers obvious
+# (Titanic next to Bee Movie). "close" uses three believable ones. Max 20 items; every other item is the same in both arms.
+CLOSE_DECOYS = {
+    "Jaws": ["Free Willy", "Finding Dory", "Cast Away"],
+    "Titanic": ["The Perfect Storm", "Poseidon", "Pearl Harbor"],
+    "The Lion King": ["Madagascar", "The Jungle Book", "Tarzan"],
+    "Ratatouille": ["Stuart Little", "Flushed Away", "Chef"],
+    "Kung Fu Panda": ["The Karate Kid", "Mulan", "Brother Bear"],
+    "WALL-E": ["Robots", "Big Hero 6", "The Iron Giant"],
+    "Batman": ["Superman", "Spider-Man", "Ant-Man"],
+    "Star Wars": ["Star Trek", "Guardians of the Galaxy", "Galaxy Quest"],
+    "It": ["Saw", "Halloween", "Child's Play"],
+    "King Kong": ["Godzilla", "Tarzan", "Jumanji"],
+    "Ghostbusters": ["Casper", "Beetlejuice", "The Haunted Mansion"],
+    "Italy": ["Greece", "Spain", "Portugal"],
+    "Mexico": ["Spain", "Peru", "Colombia"],
+    "Germany": ["Czechia", "Belgium", "Netherlands"],
+    "Switzerland": ["Austria", "Belgium", "Germany"],
+    "Canada": ["Finland", "Sweden", "Norway"],
+    "Sunflower": ["Daisy", "Sunset", "Daylight"],
+    "Snowman": ["Snowboard", "Snowball", "Snowflake"],
+    "Catfish": ["Goldfish", "Dogfish", "Swordfish"],
+    "Raincoat": ["Umbrella", "Overcoat", "Rainstorm"],
+}

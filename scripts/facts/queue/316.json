@@ -1,0 +1,99 @@
+{
+ "id": "316",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If Gravity Doubled?",
+ "hook": "If gravity doubled, just standing up would feel like carrying another you.",
+ "hook_text": "GRAVITY x2",
+ "pattern": "what_if",
+ "hook_visual": "person standing on scale",
+ "claim": "If gravity doubled everything would weigh twice as much, from your blood to the mountains",
+ "lines": [
+  {
+   "text": "If you weigh 150 pounds, the scale now says 300.",
+   "visual": "man carrying heavy backpack",
+   "label": "NOW 300 LB"
+  },
+  {
+   "text": "Your blood is instantly heavier too. Just lifting it from your heart to your brain takes twice the pressure.",
+   "visual": "human heart animation",
+   "label": "2X PRESSURE"
+  },
+  {
+   "text": "After weeks, your bones may adapt. Lab mice that lived in double gravity for three weeks grew more bone. In triple gravity, their bones got thinner.",
+   "visual": "lab mouse",
+   "label": "2X: MORE BONE",
+   "visual2": "bone x-ray"
+  },
+  {
+   "text": "Over the years, the tallest trees run dry at the top. Gravity already helps cap them at around 400 to 425 feet.",
+   "visual": "giant redwood trees looking up",
+   "label": "425 FEET MAX"
+  },
+  {
+   "text": "And over millions of years, even mountains sink. Rock can only hold up so much weight, so Everest could stand only about half as tall.",
+   "visual": "mount everest",
+   "label": "HALF AN EVEREST"
+  },
+  {
+   "text": "The whole world gets lower and heavier. And you're still carrying another you.",
+   "visual": "person tired sitting down"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "Weight = mass x gravity: 150 x 2 = 300 pounds. Heart to brain about 30 cm: 1,060 x 9.8 x 0.30 = 3,100 pascals = 23 mmHg today, 23 x 2 = 47 mmHg in double gravity. Mountain limit goes as 1 / gravity: 8.8 km / 2 = 4.4 km. Trees: 122 to 130 m = 400 to 427 feet.",
+  "also": [
+   1,
+   6
+  ]
+ },
+ "sources": [
+  {
+   "name": "Cerebral blood flow velocity and cranial fluid volume decrease during +Gz acceleration (Journal of Gravitational Physiology, 1997)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11541866/",
+   "lines": [
+    0,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Effects of chronic hypergravity: from adaptive to deleterious responses in growing mouse skeleton (Journal of Applied Physiology, 2015)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26228999/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The limits to tree height (Nature, 2004)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15103376/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "City University of New York, Introduction to Planetary Geology",
+   "url": "https://pressbooks.cuny.edu/introplanetarygeology/?p=1229",
+   "lines": [
+    5
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session (claims) and third session (sources opened through NCBI eutils)",
+  "changed": [
+   "hook: 'you would instantly weigh twice as much' -> 'just standing up would feel like carrying another you'",
+   "line 1: 'standing up now feels like carrying another you' -> 'the scale now says 300'",
+   "line 6: 'And you still weigh twice as much.' -> \"And you're still carrying another you.\"",
+   "line 2: 'Within seconds, your blood is heavier too.' -> 'Your blood is instantly heavier too.'",
+   "line 4: 'at about 425 feet' -> 'at around 400 to 425 feet'",
+   "math: 'Trees: 130 m = 427 feet.' -> 'Trees: 122 to 130 m = 400 to 427 feet.'"
+  ]
+ },
+ "order": 151
+}

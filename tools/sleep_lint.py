@@ -8,9 +8,9 @@
     python tools/sleep_lint.py --final --allow-excerpts   # accept rows read only as search excerpts (said loudly)
 Exit 0 = pass, 1 = errors, 2 = bad arguments.
 
-HELD    scripts/sleep/held/ is where a finished script waits for its pictures. longform_sleep.py only looks at scripts/sleep/*.md,
-        so nothing in held/ can be uploaded. Move the .md up one folder in the same commit that adds its pins, never before:
-        a 010+ script in scripts/sleep without enough pins fails here and in tests/test_sleep_lint.py.
+HELD    scripts/sleep/held/ is where a finished script waits for its opened sources and its pictures. longform_sleep.py only looks at scripts/sleep/*.md,
+        so nothing in held/ can be uploaded. Move the .md up one folder only when every sourced row says "opened"
+        and in the same commit that adds its pins: a 010+ script in scripts/sleep with an excerpt row or too few pins fails here and in tests/test_sleep_lint.py.
 SCRIPT  scripts/sleep/held/<nnn-slug>.md, later scripts/sleep/<nnn-slug>.md
     # Episode Title
     title: Concrete promise | {length} Space Documentary for Sleep     keep {length} as is, the renderer fills in "2 Hour"
@@ -222,6 +222,14 @@ def lint_pins(ep, sleep_dir, err):
     return f"pictures {done:.0%} pinned" + (", held back from upload" if ep["path"].parent.name == "held" else "")
 
 
+def lint_opened(ep, rows, err):
+    """The other half of the upload gate. No flag switches it off: outside held/ every sourced claim needs a page that was opened."""
+    if ep["path"].parent.name == "held": return
+    real = [r for r in rows if r["kind"] != "narrative"]
+    n = sum(r["access"] != "opened" for r in real)
+    if n or not real: err(f"{n} of {len(real)} sourced claims rest on pages nobody opened: move it to scripts/sleep/held until every source has been read")
+
+
 def lint_script(ep, err, warn, soft):
     h = ep["head"]
     if not ep["h1"]: err("no '# Title' line")
@@ -404,6 +412,7 @@ def main(argv=None, root=ROOT):
             bad += bool(gaps) and a.missing
             continue
         info = [lint_script(ep, err, warn, soft), lint_pins(ep, home, err)]
+        lint_opened(ep, rows, err)
         lint_repeats(ep, [o for q, o in eps.items() if q != p], old, err)
         info.append(lint_sources(ep, rows, err, soft, a.allow_excerpts, a.final))
         if gaps: soft(f"{len(gaps)} sentences hold a number, date or superlative without a row (list them with --missing)")

@@ -1,5 +1,5 @@
 """Shorts bandit: 24 h judging with views_24h, dud handling, the quiz format prior and the slot arm. No network."""
-import sys, json, random, datetime as dt
+import sys, collections, json, math, random, datetime as dt
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import learn, hits
@@ -81,60 +81,114 @@ def test_dud_excluded_until_three_share(monkeypatch, tmp_path, capsys):
     assert w["format"]["listfill"][0] == 5 and not any(h.startswith("hd") for h in w["hook"])
 
 
+def _weights(monkeypatch, tmp_path, w):
+    (tmp_path / "state").mkdir()
+    monkeypatch.setattr(learn, "ROOT", tmp_path)
+    (tmp_path / "state" / "weights.json").write_text(json.dumps(w))
+
+
+def _picks(n, rng, opts=None):
+    return [learn.choose({"format": opts or learn.QUIZ_FORMATS}, rng, prior={"format": learn.FORMAT_PRIOR})["format"] for _ in range(n)]
+
+
 def test_format_prior_mix(monkeypatch, tmp_path, capsys):
-    (tmp_path / "state").mkdir()
-    monkeypatch.setattr(learn, "ROOT", tmp_path)
-    (tmp_path / "state" / "weights.json").write_text(json.dumps({"format": {"flags": [2, 6.9, 0.1], "trivia": [9, 9.0, 0.1]}}))
-    rng = random.Random(7)
-    picks = [learn.choose({"format": learn.QUIZ_FORMATS}, rng, prior={"format": learn.FORMAT_PRIOR})["format"] for _ in range(1000)]
+    _weights(monkeypatch, tmp_path, {"format": {"flags": [2, 6.9, 0.1], "trivia": [9, 9.0, 0.1]}})
+    picks = _picks(1000, random.Random(7))
     share = lambda *f: sum(p in f for p in picks) / len(picks)
-    # worksheet (docs/quiz-design.md section 0) is A/B-tested against the slide formats at ~39%
-    assert 0.30 <= share("worksheet") <= 0.45 and share("emoji", "flags") >= 0.32 and share("trivia") <= 0.04
-    assert "format prior active: worksheet 0.39 emoji 0.22 flags 0.22 listfill 0.17 (ripe n:" in capsys.readouterr().out
-    # renormalised over what is available: without emoji, flags carries most of the weight
-    picks = [learn.choose({"format": ["trivia", "flags"]}, rng, prior={"format": learn.FORMAT_PRIOR})["format"] for _ in range(500)]
-    assert sum(p == "flags" for p in picks) / 500 > 0.6
+    # 2026-12-23: emoji first, flags last (engaged share 45-55% against 21-42%)
+    assert share("emoji") > share("listfill") > share("flags") and share("worksheet") > share("listfill")
+    assert "format prior active: emoji 0.33 worksheet 0.31 listfill 0.23 flags 0.13 (ripe n:" in capsys.readouterr().out
 
 
+def test_10k_draws_never_pick_retired_formats_or_no_voice(monkeypatch, tmp_path, capsys):
+    """10,000 draws in each phase (prior active, untested-first, ripe Thompson with trivia looking best): never trivia,
+    genius or thisorthat, and the voice is never "none"."""
+    best = {"trivia": [9, 9.9, 0.01], "genius": [9, 9.8, 0.01], "thisorthat": [9, 9.7, 0.01]}
+    ripe = {o: [6, 5.0, 0.2] for o in learn.QUIZ_FORMATS}
+    voice = {"none": [30, 9.9, 0.01], "af_bella": [30, 5.0, 0.1], "af_heart": [30, 5.0, 0.1]}
+    for k, w in enumerate(({**best}, {**best, "listfill": [1, 6.9, 0.1]}, {**best, **ripe})):
+        d = tmp_path / str(k); d.mkdir()
+        _weights(monkeypatch, d, {"format": w, "voice": voice})
+        rng = random.Random(2026 + k)
+        picks = _picks(10000, rng); voices = {learn.quiz_arms(rng)["voice"] for _ in range(2000)}
+        capsys.readouterr()
+        assert not set(picks) & {"trivia", "genius", "thisorthat"} and set(picks) <= set(learn.QUIZ_FORMATS)
+        assert voices == {"af_bella", "af_heart"}
+        if k == 1:  # 85% prior + 15% uniform over the 6 formats
+            for f in learn.QUIZ_FORMATS:
+                assert abs(picks.count(f) / len(picks) - learn.FORMAT_PRIOR.get(f, 0) / sum(learn.FORMAT_PRIOR.values()) * 0.85 - 0.15 / len(learn.QUIZ_FORMATS)) < 0.02, f
 
-def test_format_prior_sim_10k(monkeypatch, tmp_path, capsys):
-    """10,000 seeded picks while the prior is active: trivia (weight 0) only via EXPLORE, listfill ~15%."""
-    (tmp_path / "state").mkdir()
-    monkeypatch.setattr(learn, "ROOT", tmp_path)
-    (tmp_path / "state" / "weights.json").write_text(json.dumps({"format": {"trivia": [5, 6.2, 0.1], "listfill": [1, 6.9, 0.1]}}))
-    rng = random.Random(2026)
-    picks = [learn.choose({"format": learn.QUIZ_FORMATS}, rng, prior={"format": learn.FORMAT_PRIOR})["format"] for _ in range(10000)]
-    share = lambda f: picks.count(f) / len(picks)
-    # expected: trivia = EXPLORE/8 ~1.9%; listfill = .85*.35/2.05 + EXPLORE/8 ~16.4% (prior share alone 14.5%)
-    assert share("trivia") < 0.03 and 0.12 <= share("listfill") <= 0.175
-    for f in ("thisorthat", "genius", "fakeflag"): assert 0.01 <= share(f) < 0.03  # EXPLORE still reaches them
-    capsys.readouterr()
 
-
-def test_zero_weight_prior_does_not_block_release(monkeypatch, tmp_path, capsys):
-    """trivia has weight 0: it is not a prior option, so unripe trivia neither gets prior picks nor holds the release."""
-    (tmp_path / "state").mkdir()
-    monkeypatch.setattr(learn, "ROOT", tmp_path)
-    w = {o: [4, 5.0, 0.01] for o in learn.QUIZ_FORMATS}; w["trivia"] = [0, 0.0, 1.0]
-    (tmp_path / "state" / "weights.json").write_text(json.dumps({"format": w}))
+def test_zero_weight_prior(monkeypatch, tmp_path):
     rng = random.Random(5)
-    picks = [learn.choose({"format": learn.QUIZ_FORMATS}, rng, prior={"format": learn.FORMAT_PRIOR})["format"] for _ in range(50)]
-    assert "prior active" not in capsys.readouterr().out
-    assert set(picks) == {"trivia"}  # released: untested-first logic takes over (trivia n=0 < 2)
     # only zero weights available -> no prior, no crash (no zero-total division / random.choices)
-    assert learn._prior_pick("format", ["trivia"], learn.FORMAT_PRIOR, {}, rng) is None
+    assert learn._prior_pick("format", ["clues"], learn.FORMAT_PRIOR, {}, rng) is None
     assert learn._prior_pick("format", ["trivia", "flags"], {"trivia": 0, "flags": 0}, {}, rng) is None
 
 
 def test_prior_ignored_once_ripe(monkeypatch, tmp_path, capsys):
-    (tmp_path / "state").mkdir()
-    monkeypatch.setattr(learn, "ROOT", tmp_path)
-    w = {o: [4, 5.0, 0.01] for o in learn.QUIZ_FORMATS}; w["trivia"] = [4, 9.0, 0.01]
-    (tmp_path / "state" / "weights.json").write_text(json.dumps({"format": w}))
-    rng = random.Random(3)
-    picks = [learn.choose({"format": learn.QUIZ_FORMATS}, rng, prior={"format": learn.FORMAT_PRIOR})["format"] for _ in range(400)]
-    assert sum(p == "trivia" for p in picks) / 400 > 0.8  # Thompson follows the data, not the prior
+    w = {o: [4, 5.0, 0.01] for o in learn.QUIZ_FORMATS}; w["fakeflag"] = [4, 9.0, 0.01]
+    _weights(monkeypatch, tmp_path, {"format": w})
+    picks = _picks(400, random.Random(3))
+    assert sum(p == "fakeflag" for p in picks) / 400 > 0.8  # Thompson follows the data, not the prior
     assert "prior active" not in capsys.readouterr().out
+
+
+def test_cosmetic_arms_are_frozen(monkeypatch, tmp_path):
+    """Frozen arms return today's default whatever the weights say; format, voice and hook keep learning."""
+    _weights(monkeypatch, tmp_path, {"music": {"none": [50, 9.9, 0.01]}, "title_bar": {"badge": [50, 9.9, 0.01]}})
+    rng = random.Random(1)
+    for _ in range(200):
+        p = learn.choose({"music": ["none", "bed"], "title_bar": ["badge", "hook_card"], "cap_size": ["small", "big"],
+                          "end_cta": ["on", "off"], "theme": ["a", "b"]}, rng)
+        assert (p["music"], p["title_bar"], p["cap_size"], p["end_cta"], p["theme"]) == ("bed", "hook_card", "big", "off", "a")
+    assert not {"format", "voice", "hook"} & set(learn.FROZEN)
+    assert len({learn.choose({"hook": ["a", "b", "c"]}, rng)["hook"] for _ in range(100)}) == 3
+
+
+def test_content_tests_run_one_after_another(monkeypatch):
+    """Bible theme gets ~30% until 8 were made, then unscramble, then clues, then none; an "only" test runs next to them."""
+    made, rng = [], random.Random(4); monkeypatch.delitem(learn.TESTS, "find_it", raising=False)
+    shares = lambda: {t: k / 10000 for t, k in collections.Counter(learn.pick_test(made, rng) for _ in range(10000)).items() if t}
+    for t in ("bible_theme", "unscramble", "clues"):
+        got = shares(); assert set(got) == {t} and abs(got[t] - 0.30) < 0.02
+        made += [{"arms": {"test": t}}] * 7; assert set(shares()) == {t}
+        made += [{"arms": {"test": t}}, {"title": "no arms"}]
+    assert shares() == {}
+    monkeypatch.setitem(learn.TESTS, "find_it", dict(share=0.15, n=8, format="findit", packs=None, only=True))
+    made = []; got = shares()
+    assert set(got) == {"bible_theme", "find_it"} and abs(got["bible_theme"] - 0.30) < 0.02 and abs(got["find_it"] - 0.15) < 0.02
+
+
+def _engaged(tmp_path, rows, channel="quiz"):
+    (tmp_path / "state" / "report_history.json").write_text(json.dumps({"2026-12-23": {"_eng_" + channel: rows}}))
+
+
+def test_engaged_share_scales_the_reward(monkeypatch, tmp_path):
+    vids = [{"id": i, "published": ago(30), "arms": {"format": f}} for i, f in (("H", "emoji"), ("L", "flags"), ("N", "listfill"), ("D", "clues"))]
+    setup(monkeypatch, tmp_path, vids, {"H": 1000, "L": 1000, "N": 1000, "D": 3})
+    learn.update("quiz")  # no engaged data in the channel: views only, as before
+    assert {v["reward"] for v in load(tmp_path, "videos.json")[:3]} == {round(learn.reward(1000), 3)}
+    _engaged(tmp_path, {"H": {"engaged": 550, "views": 1000, "share": 0.55}, "L": {"engaged": 210, "views": 1000, "share": 0.21}})
+    learn.update("quiz")
+    got = {v["id"]: v for v in load(tmp_path, "videos.json")}
+    assert got["H"]["reward"] == round(math.log1p(550), 3) > got["L"]["reward"] == round(math.log1p(210), 3)
+    assert got["H"]["engaged"] == 550 and got["L"]["eng_share"] == 0.21
+    assert "reward" not in got["N"] and got["D"]["dud"]  # not measured yet: waits; a dud does not wait
+    assert "reward" in got["D"]
+
+
+def test_engaged_order_on_the_real_state(monkeypatch, tmp_path):
+    """Copy of the real files: emoji 4OeKxOHX0Kw (587 engaged) now clearly above flags i0cu8xBcM98 (234), same views."""
+    fx = Path(__file__).resolve().parent / "fixtures" / "engaged_1223.json"
+    d = json.loads(fx.read_text())
+    setup(monkeypatch, tmp_path, d["videos"], {v["id"]: (v["views"], 0, 0) for v in d["videos"]})
+    (tmp_path / "state" / "report_history.json").write_text(json.dumps({"2026-12-23": {"_ret_quiz": d["ret"], "_eng_quiz": d["eng"]}}))
+    learn.update("quiz")
+    r = {v["id"]: v["reward"] for v in load(tmp_path, "videos.json")}
+    assert r["4OeKxOHX0Kw"] > r["i0cu8xBcM98"] + 0.5
+    w = load(tmp_path, "weights.json")["format"]
+    assert w["emoji"][1] > w["flags"][1]
 
 
 def test_slot_bucket():
@@ -148,22 +202,35 @@ def test_slot_bucket():
         assert ns["slot_bucket"](dt.datetime(2026, 12, 19, h, 0, tzinfo=dt.timezone.utc)) == b
 
 
+def _peers(pcts, secs=60):
+    """Retention rows of videos `secs` long, enough for a similar-length median."""
+    return {f"p{secs}_{i}": {"avg_pct": p, "avg_s": secs * p / 100} for i, p in enumerate(pcts)}
+
+
 def test_retention_copied_and_scales_reward(monkeypatch, tmp_path):
     vids = [{"id": "A", "published": ago(30), "arms": {"format": "emoji"}}, {"id": "Y", "published": ago(10), "arms": {"format": "emoji"}}]
     setup(monkeypatch, tmp_path, vids, {"A": 500, "Y": 50})
     learn.update("quiz")
     r0 = {v["id"]: v for v in load(tmp_path, "videos.json")}["A"]["reward"]
-    (tmp_path / "state" / "report_history.json").write_text(json.dumps({
-        "2026-12-18": {"_ret_quiz": {"A": {"avg_s": 1.0, "avg_pct": 1.0}}},
-        "2026-12-19": {"_ret_quiz": {"A": {"avg_s": 12.5, "avg_pct": 83.0}, "Y": {"avg_s": 9.0, "avg_pct": 70.0}}}}))
+    hist = tmp_path / "state" / "report_history.json"
+    hist.write_text(json.dumps({"2026-12-18": {"_ret_quiz": {"A": {"avg_s": 1.0, "avg_pct": 1.0}}},
+        "2026-12-19": {"_ret_quiz": {"A": {"avg_s": 49.8, "avg_pct": 83.0}, "Y": {"avg_s": 9.0, "avg_pct": 70.0}, **_peers([50, 60, 70])}}}))
     learn.update("quiz")
     got = {v["id"]: v for v in load(tmp_path, "videos.json")}
-    assert got["A"]["avg_s"] == 12.5 and got["A"]["avg_pct"] == 83.0 and got["Y"]["avg_pct"] == 70.0
-    assert got["A"]["reward"] > r0  # 83 % vs channel median 76.5 %: holds viewers better -> higher reward
-    (tmp_path / "state" / "report_history.json").write_text("not json")  # fail soft: back to views only
+    assert got["A"]["avg_s"] == 49.8 and got["A"]["avg_pct"] == 83.0 and got["Y"]["avg_pct"] == 70.0
+    assert got["A"]["reward"] > r0  # 83 % vs 60 % median of similar-length videos -> higher reward
+    hist.write_text("not json")  # fail soft: back to views only
     learn.update("quiz")
     got = load(tmp_path, "videos.json")[0]
-    assert got["avg_s"] == 12.5 and got["reward"] == r0
+    assert got["avg_s"] == 49.8 and got["reward"] == r0
+
+
+def test_retention_only_compared_with_similar_length():
+    """A 60 s video is judged against 60 s videos, not against 15 s ones that always hold a higher share."""
+    ret = {**_peers([110, 120, 130], 15), **_peers([40, 50, 60], 60), "V": {"avg_pct": 55, "avg_s": 33}}
+    assert abs(learn.length_s(ret["V"]) - 60) < 1e-6 and learn.ret_median(ret, "V") == 50
+    assert learn.ret_factor(55, learn.ret_median(ret, "V")) > 1 > learn.ret_factor(55, learn.ret_median(ret))
+    assert learn.ret_median({**_peers([40, 50], 60), "V": ret["V"]}, "V") is None  # under 3 peers: neutral
 
 
 def test_ret_factor_and_median():
@@ -176,19 +243,23 @@ def test_ret_factor_and_median():
     assert learn.ret_median({"a": {"avg_pct": 40}, "b": {"avg_pct": 60}}) == 50
 
 
-def test_retention_scales_shorts_reward(monkeypatch, tmp_path):
+def test_retention_scales_shorts_reward(monkeypatch, tmp_path, capsys):
     vids = [{"id": "H", "published": ago(30), "arms": {"format": "emoji"}},    # holds viewers
-            {"id": "L", "published": ago(30), "arms": {"format": "trivia"}},   # same views, viewers swipe away
-            {"id": "N", "published": ago(30), "arms": {"format": "listfill"}}]  # no retention data: neutral
+            {"id": "L", "published": ago(30), "arms": {"format": "flags"}},    # same views, viewers swipe away
+            {"id": "N", "published": ago(30), "arms": {"format": "listfill"}}]  # no retention yet: left out until it arrives
     setup(monkeypatch, tmp_path, vids, {"H": 1000, "L": 1000, "N": 1000})
-    (tmp_path / "state" / "report_history.json").write_text(json.dumps(
-        {"2026-12-20": {"_ret_quiz": {"H": {"avg_s": 30, "avg_pct": 90}, "L": {"avg_s": 10, "avg_pct": 30}}}}))
+    hist = tmp_path / "state" / "report_history.json"
+    row = {"H": {"avg_s": 54, "avg_pct": 90}, "L": {"avg_s": 18, "avg_pct": 30}, **_peers([50, 60, 70])}
+    hist.write_text(json.dumps({"2026-12-20": {"_ret_quiz": row}}))
     learn.update("quiz")
     got = {v["id"]: v for v in load(tmp_path, "videos.json")}
-    assert got["H"]["avg_pct"] == 90 and got["H"]["reward"] > got["N"]["reward"] > got["L"]["reward"]
-    assert got["N"]["reward"] == round(learn.reward(1000), 3)
+    assert got["H"]["avg_pct"] == 90 and got["H"]["reward"] > round(learn.reward(1000), 3) > got["L"]["reward"]
+    assert "reward" not in got["N"] and "waiting for retention / engaged views, not scored yet: 1" in capsys.readouterr().out
     w = load(tmp_path, "weights.json")["format"]
-    assert w["emoji"][1] > w["trivia"][1]
+    assert w["emoji"][1] > w["flags"][1] and "listfill" not in w
+    row["N"] = {"avg_s": 36, "avg_pct": 60}; hist.write_text(json.dumps({"2026-12-21": {"_ret_quiz": row}}))
+    learn.update("quiz")
+    assert load(tmp_path, "weights.json")["format"]["listfill"][0] == 1  # retention arrived: now it counts
 
 
 def test_no_retention_history_is_views_only(monkeypatch, tmp_path):

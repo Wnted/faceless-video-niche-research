@@ -1,0 +1,88 @@
+{
+ "id": "310",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If the Sun Stretched Across Half the Sky?",
+ "hook": "The Sun swells until it stretches halfway across our sky.",
+ "hook_text": "HALFWAY ACROSS THE SKY",
+ "pattern": "what_if",
+ "hook_visual": "sun surface close up",
+ "claim": "The aging Sun will swell to swallow Mercury and almost certainly Venus then shrink to about the size of Earth",
+ "lines": [
+  {
+   "text": "It starts slowly. In about a billion years, a slightly brighter Sun could start drying up the oceans.",
+   "visual": "dry cracked lake bed",
+   "label": "1 BILLION YEARS"
+  },
+  {
+   "text": "Billions of years later, its core runs out of hydrogen, and the outer layers puff up. It's now a red giant.",
+   "visual": "red sun close up",
+   "label": "RED GIANT"
+  },
+  {
+   "text": "It swallows Mercury. Then, almost certainly, Venus.",
+   "visual": "mercury surface craters",
+   "visual2": "venus planet",
+   "label": "MERCURY GONE"
+  },
+  {
+   "text": "When its edge reaches the orbit of Venus, the Sun looks over 90 degrees wide. That's halfway from horizon to horizon.",
+   "visual": "huge red sunrise horizon",
+   "label": "90° WIDE"
+  },
+  {
+   "text": "Earth may be next. The models don't agree on that yet.",
+   "visual": "earth from space sunrise",
+   "label": "EARTH: MAYBE"
+  },
+  {
+   "text": "Then the giant sheds its outer layers. What's left is a white-hot core about the size of Earth. The Sun that stretched halfway across our sky is now as small as our planet.",
+   "visual": "white dwarf star",
+   "visual2": "sun surface close up",
+   "label": "SIZE OF EARTH"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Venus orbits at 0.72 of our distance from the Sun. A Sun that wide seen from 1 AU: 2 x asin(0.72) = 92 degrees. Horizon to horizon is 180 degrees, and 92 / 180 = 0.51, half the way across (by width, not by area). Today the Sun is 0.53 degrees wide. Earth's own orbit may widen a little by then, which this leaves out."
+ },
+ "sources": [
+  {
+   "name": "Post-main-sequence planetary system evolution (R Soc Open Sci, 2016)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785977/",
+   "lines": [
+    0,
+    2,
+    3,
+    5,
+    6
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Ecocentrism and Biosphere Life Extension (Sci Eng Ethics, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9605921/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session (claims) and third session (sources opened through NCBI eutils)",
+  "changed": [
+   "title: 'Filled Half the Sky' -> 'Stretched Across Half the Sky'",
+   "hook: 'until it fills half our sky' -> 'until it stretches halfway across our sky'",
+   "hook_text: 'HALF THE SKY' -> 'HALFWAY ACROSS THE SKY'",
+   "line 1: \"It starts slowly. In a billion years, the Sun is only about ten percent brighter. That's enough to start drying up the oceans.\" -> 'It starts slowly. In about a billion years, a slightly brighter Sun could start drying up the oceans.'",
+   "line 1: '10% BRIGHTER' -> '1 BILLION YEARS'",
+   "line 2: 'runs low on hydrogen' -> 'runs out of hydrogen'",
+   "line 4: 'one sunrise covers half the sky, from horizon to horizon.' -> \"the Sun looks over 90 degrees wide. That's halfway from horizon to horizon.\"",
+   "line 4: 'HALF THE SKY' -> '90° WIDE'",
+   "line 6: 'The Sun that filled half our sky' -> 'The Sun that stretched halfway across our sky'",
+   "math: '= 0.51, half.' -> '= 0.51, half the way across (by width, not by area).'"
+  ]
+ },
+ "order": 154
+}

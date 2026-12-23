@@ -1,0 +1,100 @@
+{
+ "id": "312",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If Earth Spun Backwards?",
+ "hook": "If Earth spun backwards, the Sahara would turn green.",
+ "hook_text": "EARTH IN REVERSE",
+ "pattern": "what_if",
+ "hook_visual": "earth rotating from space",
+ "claim": "A climate model of a backwards spinning Earth turns the Sahara green and makes new deserts in the Americas",
+ "lines": [
+  {
+   "text": "On day one, the Sun comes up in the west.",
+   "visual": "sunrise time lapse horizon",
+   "label": "SUN: WEST"
+  },
+  {
+   "text": "Then the winds turn around. Storms spin the other way, and icy air from Russia gives western Europe brutal winters.",
+   "visual": "hurricane eye satellite view",
+   "label": "WINDS FLIP",
+   "visual2": "snow storm european city"
+  },
+  {
+   "text": "Next, the rain moves. The Sahara grows plants, while southern Brazil and Argentina dry out into the biggest deserts on Earth.",
+   "visual": "green savanna africa aerial",
+   "label": "SAHARA: GREEN",
+   "visual2": "cracked dry desert ground"
+  },
+  {
+   "text": "Even the deep ocean changes. A giant current that warms the Atlantic dies, and a new one starts in the Pacific.",
+   "visual": "ocean waves aerial",
+   "label": "NEW CURRENT"
+  },
+  {
+   "text": "Scientists ran this on a computer for 7,000 virtual years. The backwards world ended up with less desert, by an area bigger than the whole United States.",
+   "visual": "green forest aerial",
+   "label": "7,000 YEARS"
+  },
+  {
+   "text": "Same Sun, same land, more green. All because Earth spun backwards.",
+   "visual": "earth from space"
+  }
+ ],
+ "insight": {
+  "line": 1,
+  "math": "Sunrise is toward the direction of spin: reverse east and the Sun rises in the west. Desert loss 11 million square km / United States 9.8 million square km = 1.12, so bigger than the US.",
+  "also": [
+   6
+  ]
+ },
+ "sources": [
+  {
+   "name": "Max Planck Institute for Meteorology, Project Retrograde",
+   "url": "https://mpimet.mpg.de/en/communication/news/project-retrograde-imagine-earth-rotated-in-the-opposite-direction",
+   "lines": [
+    0,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Eos (American Geophysical Union), Reversing Earth's Spin Moves Deserts, Reshapes Ocean Currents",
+   "url": "https://eos.org/articles/reversing-earths-spin-moves-deserts-reshapes-ocean-currents",
+   "lines": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "The climate of a retrograde rotating Earth (Earth System Dynamics, 2018)",
+   "url": "https://esd.copernicus.org/articles/9/1191/2018/",
+   "lines": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "The Weather Company, Your climate if Earth rotated the other direction",
+   "url": "https://weather.com/news/climate/news/2018-04-17-your-climate-if-earth-rotated-other-direction",
+   "lines": [
+    2,
+    5
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "open": "Second check done from search excerpts on 2026-12-23: arithmetic redone, corrections applied. Still pass 1: every source marked search excerpt must be opened before this moves to queue. All 3 sources seen only as search excerpts. Check: southern Brazil and Argentina wording, 7,000 model years, 11 million square km less desert, and which page says the cold winds come from Russia (Eos or space.com). Stock globes turn the normal way: play the hook clip in reverse if the renderer allows it.",
+  "changed": []
+ }
+}

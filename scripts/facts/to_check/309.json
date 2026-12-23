@@ -1,0 +1,111 @@
+{
+ "id": "309",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If the Sun Became a Black Hole?",
+ "hook": "Turn the Sun into a black hole, and it's under four miles wide.",
+ "hook_text": "THE SUN: 4 MILES WIDE",
+ "pattern": "what_if",
+ "hook_visual": "black hole",
+ "claim": "If the Sun became a black hole of the same mass Earth would keep orbiting and not be pulled in",
+ "lines": [
+  {
+   "text": "You'd expect it to swallow us. It wouldn't. It weighs the same as before, so its pull on Earth stays the same.",
+   "visual": "black hole accretion",
+   "label": "SAME PULL"
+  },
+  {
+   "text": "Eight minutes later, the light stops. At noon, the sky is full of stars.",
+   "visual": "milky way night sky timelapse",
+   "label": "STARS AT NOON"
+  },
+  {
+   "text": "Look where the Sun was, and you see nothing. Spotting something that small would be like spotting a penny from 300 miles away.",
+   "visual": "penny coin",
+   "visual2": "night sky stars",
+   "label": "PENNY, 300 MILES"
+  },
+  {
+   "text": "Without light, photosynthesis stops and the cold sets in. Plants fade, and so does almost everything that eats them.",
+   "visual": "dead dry plants field",
+   "label": "NO PHOTOSYNTHESIS"
+  },
+  {
+   "text": "Yet the planets carry on. Frozen Earth still takes one year to go around.",
+   "visual": "earth from space dark",
+   "label": "STILL 1 YEAR"
+  },
+  {
+   "text": "The real Sun is far too light to ever do this. But if it did, eight planets would keep circling a dark dot under four miles wide.",
+   "visual": "black hole in space"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "Black hole width: 2 x 2GM/c squared = 2 x 2.95 km = 5.9 km = 3.7 miles. Seen from 149.6 million km: 5.9 / 149,600,000 = 0.0000000395. A penny is 19.05 mm wide: 0.01905 m / 0.0000000395 = 482,000 m = 300 miles."
+ },
+ "sources": [
+  {
+   "name": "NASA, 10 questions you might have about black holes",
+   "url": "https://science.nasa.gov/universe/10-questions-you-might-have-about-black-holes/",
+   "lines": [
+    0,
+    1,
+    5,
+    6
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, What is a black hole? (grades 5-8)",
+   "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-black-hole-grades-5-8/",
+   "lines": [
+    1,
+    5,
+    6
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, Why the Sun won't become a black hole",
+   "url": "https://www.nasa.gov/image-article/why-sun-wont-become-black-hole",
+   "lines": [
+    6
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, Voyager 1: What is a light-day?",
+   "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+   "lines": [
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Caltech Cool Cosmos, Why do stars only come out at night?",
+   "url": "https://coolcosmos.ipac.caltech.edu/ask/212-Why-do-stars-only-come-out-at-night-",
+   "lines": [
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "IFLScience, If the Sun turned into a black hole, Earth would continue its orbit",
+   "url": "https://www.iflscience.com/if-the-sun-turned-into-a-black-hole-earth-would-continue-its-orbit-73947",
+   "lines": [
+    4
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "the writer",
+  "open": "Second check done from search excerpts on 2026-12-23: arithmetic redone, corrections applied. Still pass 1: every source marked search excerpt must be opened before this moves to queue. Sources marked search excerpt were only seen as search excerpts: the second checker must open them. Check that the NASA pages give the width (3 km radius was seen in coverage of NASA's answer) and the line about photosynthesis stopping.",
+  "changed": [
+   "line 3: 'Spotting that black hole' -> 'Spotting something that small'",
+   "line 4: 'photosynthesis stops. Plants fade first, then almost everything that eats them.' -> 'photosynthesis stops and the cold sets in. Plants fade, and so does almost everything that eats them.'"
+  ]
+ }
+}

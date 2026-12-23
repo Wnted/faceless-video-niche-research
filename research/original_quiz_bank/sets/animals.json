@@ -1,0 +1,903 @@
+[
+ {
+  "id": "animals-01",
+  "theme": "Animals",
+  "q": "Which animal builds dams across streams?",
+  "options": [
+   "Beaver",
+   "Otter",
+   "Muskrat",
+   "Water vole"
+  ],
+  "answer": "Beaver",
+  "difficulty": 1,
+  "why": "On English streams, their dams delayed and lowered the flood peaks that follow heavy rain.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33678948/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-02",
+  "theme": "Animals",
+  "q": "How do vampire bats feed a hungry roostmate?",
+  "options": [
+   "They cough up their own meal",
+   "They lead it to a sleeping cow",
+   "They store food in the roost",
+   "They carry food in their wings"
+  ],
+  "answer": "They cough up their own meal",
+  "difficulty": 1,
+  "why": "In tests, bats that had fed more unrelated neighbors got more help when they went hungry themselves.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/26582031/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦇"
+ },
+ {
+  "id": "animals-03",
+  "theme": "Animals",
+  "q": "Where does a male emperor penguin keep his egg?",
+  "options": [
+   "On his feet",
+   "In a pebble nest",
+   "In a snow hole",
+   "Under his wing"
+  ],
+  "answer": "On his feet",
+  "difficulty": 1,
+  "why": "With no nest to meet at, partners find each other by calls made with two voices.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/10885512/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐧"
+ },
+ {
+  "id": "animals-04",
+  "theme": "Animals",
+  "q": "What do an elephant's huge ears do besides hearing?",
+  "options": [
+   "Cool it down",
+   "Store water",
+   "Keep out rain",
+   "Help it swim"
+  ],
+  "answer": "Cool it down",
+  "difficulty": 1,
+  "why": "In theory, flapping them and widening their blood vessels can shed all the spare heat an elephant makes.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/1351443/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐘"
+ },
+ {
+  "id": "animals-05",
+  "theme": "Animals",
+  "q": "Which body part can many lizards drop and grow back?",
+  "options": [
+   "Tail",
+   "Front leg",
+   "Lower jaw",
+   "Tongue"
+  ],
+  "answer": "Tail",
+  "difficulty": 1,
+  "why": "The new one has no separate backbone pieces inside, mostly just one long tube of cartilage.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25596336/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦎"
+ },
+ {
+  "id": "animals-06",
+  "theme": "Animals",
+  "q": "Which insect starts life as a caterpillar?",
+  "options": [
+   "Moth",
+   "Dragonfly",
+   "Cricket",
+   "Grasshopper"
+  ],
+  "answer": "Moth",
+  "difficulty": 1,
+  "why": "In one experiment, adults still avoided a smell they had learned to fear as caterpillars.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/18320055/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐛"
+ },
+ {
+  "id": "animals-07",
+  "theme": "Animals",
+  "q": "Which animal sleeps hanging upside down by its toes?",
+  "options": [
+   "Bat",
+   "Owl",
+   "Koala",
+   "Squirrel"
+  ],
+  "answer": "Bat",
+  "difficulty": 1,
+  "why": "A ratchet in the toe tendons locks the grip, so hanging on takes very little effort.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/8515478/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-08",
+  "theme": "Animals",
+  "q": "How do many ants lead nestmates to food?",
+  "options": [
+   "With a scent trail",
+   "With a line of silk",
+   "By humming a tune",
+   "By stacking pebbles"
+  ],
+  "answer": "With a scent trail",
+  "difficulty": 1,
+  "why": "They also share news by touch, tapping each other with their antennae.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32425852/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐜"
+ },
+ {
+  "id": "animals-09",
+  "theme": "Animals",
+  "q": "What do small spiders use to sail through the air?",
+  "options": [
+   "Silk threads",
+   "Folded legs",
+   "Papery wings",
+   "Tiny air sacs"
+  ],
+  "answer": "Silk threads",
+  "difficulty": 1,
+  "why": "Electric fields in the sky can launch them, and some have turned up four kilometers high.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29983315/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-10",
+  "theme": "Animals",
+  "q": "What do koalas mostly eat?",
+  "options": [
+   "Eucalyptus leaves",
+   "Bamboo shoots",
+   "Wild figs",
+   "Fern roots"
+  ],
+  "answer": "Eucalyptus leaves",
+  "difficulty": 1,
+  "why": "Those leaves contain toxic compounds, and microbes in the gut help break them down.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29576947/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐨"
+ },
+ {
+  "id": "animals-11",
+  "theme": "Animals",
+  "q": "Why does a snake flick out its tongue?",
+  "options": [
+   "To pick up scents",
+   "To cool its mouth",
+   "To sting its prey",
+   "To clean its teeth"
+  ],
+  "answer": "To pick up scents",
+  "difficulty": 1,
+  "why": "The two tips sample two spots at once, showing which way a trail leads.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/17744784/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐍"
+ },
+ {
+  "id": "animals-12",
+  "theme": "Animals",
+  "q": "Which sea animal uses tools to crack open shells?",
+  "options": [
+   "Sea otter",
+   "Manatee",
+   "Harbor seal",
+   "Sea turtle"
+  ],
+  "answer": "Sea otter",
+  "difficulty": 1,
+  "why": "Tool users damage their teeth less and can eat bigger, harder prey.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38753790/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-13",
+  "theme": "Animals",
+  "q": "What makes a cat's eyes shine in the dark?",
+  "options": [
+   "A mirror-like layer",
+   "A glowing liquid",
+   "Tiny light cells",
+   "Extra tears"
+  ],
+  "answer": "A mirror-like layer",
+  "difficulty": 1,
+  "why": "Light that slips past the sensors bounces back, giving the cat a second chance to see it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/7386574/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-14",
+  "theme": "Animals",
+  "q": "How do honeybees tell each other where food is?",
+  "options": [
+   "They dance",
+   "They stack pollen",
+   "They draw in wax",
+   "They flash light"
+  ],
+  "answer": "They dance",
+  "difficulty": 1,
+  "why": "Bees that never get to follow a dancer first will signal distances wrongly for life.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36893231/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐝"
+ },
+ {
+  "id": "animals-15",
+  "theme": "Animals",
+  "q": "How does an archerfish knock insects off leaves?",
+  "options": [
+   "It spits water",
+   "It throws pebbles",
+   "It shakes the stem",
+   "It gives a shock"
+  ],
+  "answer": "It spits water",
+  "difficulty": 1,
+  "why": "In a lab, these fish also learned to pick out human faces.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27272551/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐟"
+ },
+ {
+  "id": "animals-16",
+  "theme": "Animals",
+  "q": "Where do millions of monarch butterflies fly each fall?",
+  "options": [
+   "Mexico",
+   "Cuba",
+   "Brazil",
+   "Alaska"
+  ],
+  "answer": "Mexico",
+  "difficulty": 1,
+  "why": "They steer by the Sun, and clocks in their antennae correct for the time of day.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30205052/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦋"
+ },
+ {
+  "id": "animals-17",
+  "theme": "Animals",
+  "q": "Which bird lays its eggs in other birds' nests?",
+  "options": [
+   "Cuckoo",
+   "Swan",
+   "Woodpecker",
+   "Barn owl"
+  ],
+  "answer": "Cuckoo",
+  "difficulty": 1,
+  "why": "Reed warblers fight back by pecking and throwing out eggs that stand out.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33763752/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🥚"
+ },
+ {
+  "id": "animals-18",
+  "theme": "Animals",
+  "q": "Which fish swims from the sea back to its birth river?",
+  "options": [
+   "Salmon",
+   "Tuna",
+   "Cod",
+   "Clownfish"
+  ],
+  "answer": "Salmon",
+  "difficulty": 1,
+  "why": "Young ones memorize the smell of their home stream and follow it back years later.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/39238479/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-19",
+  "theme": "Animals",
+  "q": "What do flamingos spread on their feathers to look redder?",
+  "options": [
+   "Oil from their own body",
+   "Mud from the lake bed",
+   "Crushed pink shrimp",
+   "Juice from red algae"
+  ],
+  "answer": "Oil from their own body",
+  "difficulty": 2,
+  "why": "Sunlight bleaches the pigment, so without fresh makeup the color fades.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34707816/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Crushed pink shrimp",
+  "image_key": "emoji:🦩"
+ },
+ {
+  "id": "animals-20",
+  "theme": "Animals",
+  "q": "What do a dog's two nostrils do when it sniffs?",
+  "options": [
+   "Each takes its own sample",
+   "One breathes in, one out",
+   "They take turns resting",
+   "Only the left one smells"
+  ],
+  "answer": "Each takes its own sample",
+  "difficulty": 2,
+  "why": "Comparing the two sides may help the dog work out where a scent comes from.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/20007171/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐶"
+ },
+ {
+  "id": "animals-21",
+  "theme": "Animals",
+  "q": "What lets a gecko's toes grip a smooth wall?",
+  "options": [
+   "Millions of tiny hairs",
+   "Little suction cups",
+   "A sticky glue",
+   "Hooked claws"
+  ],
+  "answer": "Millions of tiny hairs",
+  "difficulty": 2,
+  "why": "The grip is strong yet releases instantly, so it can climb over a meter per second.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/18192170/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Little suction cups",
+  "image_key": "emoji:🦎"
+ },
+ {
+  "id": "animals-22",
+  "theme": "Animals",
+  "q": "Which two colors does a dog mix up?",
+  "options": [
+   "Red and green",
+   "Blue and yellow",
+   "Black and white",
+   "Blue and red"
+  ],
+  "answer": "Red and green",
+  "difficulty": 2,
+  "why": "Scientists found out with a version of the eye test used for color blind people.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29291080/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Black and white",
+  "image_key": "emoji:🐕"
+ },
+ {
+  "id": "animals-23",
+  "theme": "Animals",
+  "q": "Which taste are cats unable to enjoy?",
+  "options": [
+   "Sweet",
+   "Bitter",
+   "Sour",
+   "Meaty"
+  ],
+  "answer": "Sweet",
+  "difficulty": 2,
+  "why": "One of their taste genes is broken, and tigers and cheetahs carry the same fault.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16103917/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐱"
+ },
+ {
+  "id": "animals-24",
+  "theme": "Animals",
+  "q": "What do sea turtles sense to find their home beach?",
+  "options": [
+   "Earth's magnetic field",
+   "The North Star",
+   "The Moon's pull",
+   "Passing whale songs"
+  ],
+  "answer": "Earth's magnetic field",
+  "difficulty": 2,
+  "why": "When that invisible signal drifts slightly along the coast, their nesting spots shift with it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25601546/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐢"
+ },
+ {
+  "id": "animals-25",
+  "theme": "Animals",
+  "q": "What do crows remember about people who trap them?",
+  "options": [
+   "Their faces",
+   "Their names",
+   "Their shoes",
+   "Their car colors"
+  ],
+  "answer": "Their faces",
+  "difficulty": 2,
+  "why": "A single encounter is enough, and the memory can last for several years.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/22984177/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-26",
+  "theme": "Animals",
+  "q": "What does a wood frog's heart do while the frog is frozen?",
+  "options": [
+   "It stops completely",
+   "It beats once an hour",
+   "It beats twice as fast",
+   "It beats once a day"
+  ],
+  "answer": "It stops completely",
+  "difficulty": 2,
+  "why": "As much as two thirds of its body water turns to ice, and it still survives.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/8736122/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "It beats once an hour",
+  "image_key": "emoji:🐸"
+ },
+ {
+  "id": "animals-27",
+  "theme": "Animals",
+  "q": "How do frigatebirds sleep on trips of many days at sea?",
+  "options": [
+   "While flying",
+   "Floating on the waves",
+   "Standing on ships",
+   "Riding on whales"
+  ],
+  "answer": "While flying",
+  "difficulty": 2,
+  "why": "Brain recordings show they get less than an hour a day up there.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27485308/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Floating on the waves"
+ },
+ {
+  "id": "animals-28",
+  "theme": "Animals",
+  "q": "Which land animal is the closest living relative of whales?",
+  "options": [
+   "Hippo",
+   "Elephant",
+   "Bear",
+   "Horse"
+  ],
+  "answer": "Hippo",
+  "difficulty": 2,
+  "why": "Oddly, their skin suggests the two groups adapted to water separately, millions of years apart.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33798433/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Elephant",
+  "image_key": "emoji:🐋"
+ },
+ {
+  "id": "animals-29",
+  "theme": "Animals",
+  "q": "What does a bombardier beetle spray at attackers?",
+  "options": [
+   "Hot chemicals",
+   "Sticky glue",
+   "Blinding dust",
+   "Liquid silk"
+  ],
+  "answer": "Hot chemicals",
+  "difficulty": 2,
+  "why": "Toads that swallowed one sometimes threw it up alive, even more than an hour later.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29438051/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🪲"
+ },
+ {
+  "id": "animals-30",
+  "theme": "Animals",
+  "q": "What does a female swallowtail butterfly taste leaves with?",
+  "options": [
+   "Her front feet",
+   "Her wing tips",
+   "Her eyes",
+   "Her tail"
+  ],
+  "answer": "Her front feet",
+  "difficulty": 2,
+  "why": "She drums on a leaf to check it is the right plant for her eggs.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/22086342/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦋"
+ },
+ {
+  "id": "animals-31",
+  "theme": "Animals",
+  "q": "What do the pits on a rattlesnake's face detect?",
+  "options": [
+   "Body heat",
+   "Sound waves",
+   "Magnetic fields",
+   "Changes in air pressure"
+  ],
+  "answer": "Body heat",
+  "difficulty": 2,
+  "why": "They give the snake something like a thermal picture of the animals around it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/20228791/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐍"
+ },
+ {
+  "id": "animals-32",
+  "theme": "Animals",
+  "q": "What do rats do when people tickle them?",
+  "options": [
+   "Chirp",
+   "Sneeze",
+   "Faint",
+   "Hiss"
+  ],
+  "answer": "Chirp",
+  "difficulty": 2,
+  "why": "The sound is too high for human ears, and scientists use it to measure happiness.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32961155/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐀"
+ },
+ {
+  "id": "animals-33",
+  "theme": "Animals",
+  "q": "Where are a starfish's eyes?",
+  "options": [
+   "At the tips of its arms",
+   "Around its mouth",
+   "In the middle of its back",
+   "It has none"
+  ],
+  "answer": "At the tips of its arms",
+  "difficulty": 2,
+  "why": "They are slow and color blind, yet one reef species needs them to get home.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/24403344/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "It has none",
+  "image_key": "emoji:⭐"
+ },
+ {
+  "id": "animals-34",
+  "theme": "Animals",
+  "q": "Besides its mouth, what can an octopus taste with?",
+  "options": [
+   "Its arms",
+   "Its eyes",
+   "Its head",
+   "Its siphon"
+  ],
+  "answer": "Its arms",
+  "difficulty": 2,
+  "why": "Special sensors there pick up chemicals from prey that barely dissolve in water.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33125889/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐙"
+ },
+ {
+  "id": "animals-35",
+  "theme": "Animals",
+  "q": "How does a dolphin keep breathing while it sleeps?",
+  "options": [
+   "Half its brain stays awake",
+   "It sleeps on the seabed",
+   "It breathes through its skin",
+   "Its calf holds it up"
+  ],
+  "answer": "Half its brain stays awake",
+  "difficulty": 2,
+  "why": "Manatees and eared seals can do this too, and so can some birds.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27471418/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐬"
+ },
+ {
+  "id": "animals-36",
+  "theme": "Animals",
+  "q": "What makes a snapping shrimp's loud snap?",
+  "options": [
+   "A collapsing bubble",
+   "Two claws colliding",
+   "Grinding teeth",
+   "A cracking shell"
+  ],
+  "answer": "A collapsing bubble",
+  "difficulty": 2,
+  "why": "The same event gives off a flash of light and briefly reaches thousands of degrees.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/11586346/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Two claws colliding",
+  "image_key": "emoji:🦐"
+ },
+ {
+  "id": "animals-37",
+  "theme": "Animals",
+  "q": "How does a hagfish fight off a biting fish?",
+  "options": [
+   "It releases slime",
+   "It squirts ink",
+   "It gives a shock",
+   "It puffs up"
+  ],
+  "answer": "It releases slime",
+  "difficulty": 2,
+  "why": "The stuff clogs the attacker's gills, even though it is almost entirely water.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36987615/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-38",
+  "theme": "Animals",
+  "q": "What decides if an alligator hatches male or female?",
+  "options": [
+   "The nest's temperature",
+   "The father's genes",
+   "The size of the egg",
+   "The mother's age"
+  ],
+  "answer": "The nest's temperature",
+  "difficulty": 2,
+  "why": "Eggs kept at 33 degrees Celsius give males, while those below 30 give females.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/26677944/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "The father's genes",
+  "image_key": "emoji:🐊"
+ },
+ {
+  "id": "animals-39",
+  "theme": "Animals",
+  "q": "Which animal breaks the mammal rule of seven neck bones?",
+  "options": [
+   "Sloth",
+   "Giraffe",
+   "Camel",
+   "Horse"
+  ],
+  "answer": "Sloth",
+  "difficulty": 3,
+  "why": "One type has more than seven, while the other type has fewer.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37909076/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Giraffe"
+ },
+ {
+  "id": "animals-40",
+  "theme": "Animals",
+  "q": "Which master of color disguise is color blind?",
+  "options": [
+   "Cuttlefish",
+   "Chameleon",
+   "Mountain gorilla",
+   "Goldfish"
+  ],
+  "answer": "Cuttlefish",
+  "difficulty": 3,
+  "why": "Its skin still matches the seabed closely, using pigment cells of just yellow, orange and dark brown.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/18414874/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Chameleon"
+ },
+ {
+  "id": "animals-41",
+  "theme": "Animals",
+  "q": "What do some spiders use as a giant ear?",
+  "options": [
+   "Their belly",
+   "A curled leaf",
+   "Their web",
+   "Their egg sac"
+  ],
+  "answer": "Their web",
+  "difficulty": 3,
+  "why": "Every other known animal hears with body parts, which limits how big its ears can be.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35349337/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-42",
+  "theme": "Animals",
+  "q": "What color does a reindeer's eye reflector turn in winter?",
+  "options": [
+   "Blue",
+   "Gold",
+   "Red",
+   "Green"
+  ],
+  "answer": "Blue",
+  "difficulty": 3,
+  "why": "It is gold and turquoise in summer, and the switch matches the long Arctic twilight.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35765837/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Gold",
+  "image_key": "emoji:🦌"
+ },
+ {
+  "id": "animals-43",
+  "theme": "Animals",
+  "q": "What do some dung beetles steer by on dark nights?",
+  "options": [
+   "The Milky Way",
+   "The North Star",
+   "Glowing mushrooms",
+   "The planet Venus"
+  ],
+  "answer": "The Milky Way",
+  "difficulty": 3,
+  "why": "They compare how bright different parts of the band look, even when the light is extremely dim.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28193823/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "The North Star",
+  "image_key": "emoji:🪲"
+ },
+ {
+  "id": "animals-44",
+  "theme": "Animals",
+  "q": "Which of these animals can live the longest?",
+  "options": [
+   "Greenland shark",
+   "Giant tortoise",
+   "African elephant",
+   "Blue whale"
+  ],
+  "answer": "Greenland shark",
+  "difficulty": 3,
+  "why": "Females are only ready to breed at around 150 years old.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27516602/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Giant tortoise"
+ },
+ {
+  "id": "animals-45",
+  "theme": "Animals",
+  "q": "How long can a naked mole-rat survive with zero oxygen?",
+  "options": [
+   "18 minutes",
+   "90 seconds",
+   "6 hours",
+   "2 days"
+  ],
+  "answer": "18 minutes",
+  "difficulty": 3,
+  "why": "Its brain switches to burning fructose, the sugar best known from fruit.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28428423/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "90 seconds"
+ },
+ {
+  "id": "animals-46",
+  "theme": "Animals",
+  "q": "Where does a resting glassfrog hide its red blood cells?",
+  "options": [
+   "In its liver",
+   "In its feet",
+   "In its eyes",
+   "In its throat pouch"
+  ],
+  "answer": "In its liver",
+  "difficulty": 3,
+  "why": "With about nine tenths of them packed away, it becomes two to three times more transparent.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36548427/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐸"
+ },
+ {
+  "id": "animals-47",
+  "theme": "Animals",
+  "q": "How do nesting chinstrap penguins get their sleep?",
+  "options": [
+   "In four-second naps",
+   "In one long night nap",
+   "In hour-long shifts",
+   "Only while swimming"
+  ],
+  "answer": "In four-second naps",
+  "difficulty": 3,
+  "why": "They nod off over ten thousand times a day, which adds up to eleven hours.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38033080/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐧"
+ },
+ {
+  "id": "animals-48",
+  "theme": "Animals",
+  "q": "How do high Andean hummingbirds save energy at night?",
+  "options": [
+   "They let their bodies go cold",
+   "They flap in their sleep",
+   "They fly to warm valleys",
+   "They sip nectar in the dark"
+  ],
+  "answer": "They let their bodies go cold",
+  "difficulty": 3,
+  "why": "One was measured at just over three degrees Celsius, close to the freezing point.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32898456/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-49",
+  "theme": "Animals",
+  "q": "What did wide ribs likely help early turtle relatives do?",
+  "options": [
+   "Dig",
+   "Block bites",
+   "Attract mates",
+   "Breathe faster"
+  ],
+  "answer": "Dig",
+  "difficulty": 3,
+  "why": "Broad ribs appeared about fifty million years before turtles had a complete shell.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27426515/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Block bites",
+  "image_key": "emoji:🐢"
+ },
+ {
+  "id": "animals-50",
+  "theme": "Animals",
+  "q": "How do spiny lobsters show rivals who is boss?",
+  "options": [
+   "They release urine",
+   "They change color",
+   "They flash lights",
+   "They stack stones"
+  ],
+  "answer": "They release urine",
+  "difficulty": 3,
+  "why": "When scientists blocked this signal, the animals fought more often and for longer.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/19617440/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦞"
+ }
+]
