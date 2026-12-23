@@ -8,6 +8,7 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 
 ## Usage sprint 2026-12-22 to 24 (claim usage-sprint-1222)
 17 ranked items with full specs in docs/sprint-1222.json (queue[].slug). Branches are sprint/<slug>. Do not start these from another chat or the pacer while the claim is held.
+- [x] 2026-12-23 (sprint/facts-queue-sourced) **Facts queue: space 50%, body and what-if 35%, other 15%, every script sourced:** 25 scripts in queue passed a second check against opened pages, 19 wait in scripts/facts/to_check (sources blocked in the cloud chat; writer.yml or a session with access checks them, they cannot post). Date gate, claims index with repeat check, sources in the description. Everyday-object scripts parked.
 - [x] 2026-12-23 (sprint/products-honest-catalogue) **Honest catalogue + "Why Does That Happen?" rewritten as a real book:** 58 stories, 98 pages, 20 diagrams, 136 references (checked through search excerpts only, some not checked), preflight.py, listings generated from the build, docs/launch-day-18.md, stoic and Spanish site pages removed. Recheck the launch page in late June 2027.
 - [x] 2026-12-23 (sprint/reach-measurement) **Impressions, click rate, engaged share + weekly cohort of ordinary videos:** src/reach.py, long-form reach table in state/report.md, no retitle under 200 impressions, winners.py cohort. No impressions data yet: the YouTube Reporting API must be enabled in both Google projects first (local-tasks/011).
 - [x] 2026-12-22 (sprint/quiz-thumb-fix) **Quiz long-form thumbnail (FIRST COMMIT of quiz-longform-rebuild only):** clean brain still instead of a grabbed text card, complete short hooks, split style off here. The rebuild itself (steps 1-7) is still open.
@@ -96,7 +97,7 @@ Everything converges on that day. Channel goal: be YPP-eligible by then (from 20
 
 ## MAXED-OUT RULE (Jacob 2026-12-18, overrides everything below)
 Live channels today: Big Brain Quiz (quiz) and Facts (facts). Every other channel is code only.
-- No new channel (no new language, niche or account) until a live channel is MAXED OUT: it posts at its daily upload cap for 14+ days in a row AND its 14-day views stopped growing (last 14 d <= previous 14 d x 1.1), or it is monetized and stable.
+- No new channel (no new language, niche or account) until BOTH are true. (1) One English channel has been approved for monetization and stable for 60 days. (2) A live channel is MAXED OUT, which means either: it posted at its daily upload cap for 14+ days in a row and its last 14 days of views are at most 1.1 x the 14 days before; or it is monetized and stable.
 - Until then, new-channel work is PARKED: keep what is merged, start nothing new for it (no new language queues, workflows or channel launches). All effort goes to making the live channels earn more: winning formats from docs/winners.md (aspect table), long-form on quiz + facts, retention, titles, thumbnails, posting times.
 - When a live channel maxes out: the next channel is the one with the highest expected money (RPM x market size, see channel-kits/ and docs/winners.md). Only then ask Jacob for its creation step (one step, exact buttons).
 - Dashboard: https://wnted.github.io/faceless-video-niche-research/stats/ (src/dashboard.py).
