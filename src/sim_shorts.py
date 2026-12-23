@@ -1,9 +1,9 @@
 """Makes one simulated what-if Short: voice, plan, Blender frames (src/sim_scenes.py), then question, running number, captions and sound on top.
 
-  python src/sim_shorts.py --id sim-001 --out out            # dry render, nothing is uploaded
+  python src/sim_shorts.py --id sim-001 --out out            # dry render, nothing is uploaded; hours on one machine, so .github/workflows/sim-shorts.yml splits the frames
   python src/sim_shorts.py --id sim-001 --frames 0,120,300   # a few frames only, for a look
 Rules and numbers: src/sim_core.py. The test in the facts rotation is OFF until data/sim_shorts.json says "on": true (docs/sim-shorts.md)."""
-import json, os, random, shutil, subprocess, sys, tempfile, time
+import hashlib, json, os, random, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
@@ -14,9 +14,7 @@ import facts as F
 
 ROOT = C.ROOT
 FPS, GAP = 30, .22
-VOICES = ["am_michael", "bf_emma", "am_adam"]  # the facts channel's own voices
-ROTATION_LIMIT = 27 * 60  # Blender seconds inside produce-facts (45 min job): past it the normal Short still has time to be made and posted
-TIME_LIMIT = 34 * 60  # Blender seconds; the whole Short must stay under 40 min in GitHub Actions
+TIME_LIMIT = 6 * 3600  # Blender seconds
 YELLOW = (255, 221, 0)
 
 
@@ -134,7 +132,7 @@ def audio(script, beats, voice_parts, wav, seed):
 
 
 # ---------------------------------------------------------------- render
-def blender(plan_path, frames_dir, frames="::1", scale=2 / 3, samples=6, procs=1, limit=TIME_LIMIT, extra=()):
+def blender(plan_path, frames_dir, frames="::1", scale=1, samples=6, procs=1, limit=TIME_LIMIT, extra=()):
     import blender3d
     b = blender3d.blender_bin()
     if not b: raise RuntimeError("blender is not installed")
@@ -153,28 +151,32 @@ def blender(plan_path, frames_dir, frames="::1", scale=2 / 3, samples=6, procs=1
     if any(codes): raise RuntimeError(f"blender stopped with {codes}")
 
 
-def build(script, voice, out_path, tts, seed=0, scale=2 / 3, samples=6, procs=1, keep=None, limit=TIME_LIMIT):
-    """Renders the Short to out_path (1080x1920, 30 fps, -14 LUFS) and returns its length in seconds. Any fault raises: a Short with a
-    missing frame or an unchecked number must not exist."""
+def prepare(script, tts, tmp, seed=7):
+    """Voice, sound mix and plan.json in tmp. Returns the plan. Raises on an unchecked number or a wrong length."""
     bad = C.check(script, final=False)
     if bad: raise ValueError(f"{script.get('id')}: {'; '.join(bad)}")
-    tmp = Path(keep or tempfile.mkdtemp(prefix="sim")); tmp.mkdir(parents=True, exist_ok=True); _cache.clear()
-    parts = [tts(x.get("say") or x["text"], voice) for x in [{"text": script["hook"], "say": script.get("hook_say")}] + script["lines"]]
-    beats = beats_of(script, [len(x) / R.SR for x in parts]); pl = plan(script, beats); (tmp / "plan.json").write_text(json.dumps(pl))
+    tmp = Path(tmp); tmp.mkdir(parents=True, exist_ok=True)
+    parts = [tts(x.get("say") or x["text"], script["voice"]) for x in [{"text": script["hook"], "say": script.get("hook_say")}] + script["lines"]]
+    beats = beats_of(script, [len(x) / R.SR for x in parts]); pl = plan(script, beats)
     if not 18 <= pl["total"] <= 38: raise ValueError(f"{script['id']} runs {pl['total']:.1f} s, want 20 to 35")
-    af = audio(script, beats, parts, tmp / "a.wav", seed); fr = tmp / "frames"; t0 = time.time()
-    blender(tmp / "plan.json", fr, scale=scale, samples=samples, procs=procs, limit=limit); N = int(round(pl["total"] * FPS)); print(f"frames: {N} in {time.time() - t0:.0f} s")
+    pl["audio"] = audio(script, beats, parts, tmp / "a.wav", seed); pl["key"] = C.render_key(script); (tmp / "plan.json").write_text(json.dumps(pl)); return pl
+
+
+def finish(script, tmp, out_path):
+    """Frames + sound + question, number and captions -> 1080x1920, 30 fps, -14 LUFS. A missing frame or a changed script raises."""
+    tmp = Path(tmp); pl = json.loads((tmp / "plan.json").read_text()); fr = tmp / "frames"; N = int(round(pl["total"] * FPS)); _cache.clear()
+    if pl["key"] != C.render_key(script): raise ValueError("the script changed after the plan was made")
     miss = [k for k in range(N) if not (fr / f"{k:05d}.jpg").exists()]
     if miss: raise RuntimeError(f"{len(miss)} frames missing, first {miss[0]}")
-    caps = captions(script, beats)
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", str(tmp / "a.wav"), "-c:v", "libx264", "-preset", "medium", "-crf", "19",
-                           "-pix_fmt", "yuv420p", *af, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
+    caps = captions(script, pl["beats"])
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", str(tmp / "a.wav"), "-c:v", "libx264", "-preset", "slow", "-crf", "20",
+                           "-pix_fmt", "yuv420p", *pl["audio"], "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
     for k in range(N):
-        im = Image.open(fr / f"{k:05d}.jpg").convert("RGB").resize((1080, 1920), Image.LANCZOS); ff.stdin.write(overlay(im, script, pl, caps, k / FPS, tmp).tobytes())
+        im = Image.open(fr / f"{k:05d}.jpg").convert("RGB"); im = im if im.size == (1080, 1920) else im.resize((1080, 1920), Image.LANCZOS)
+        ff.stdin.write(overlay(im, script, pl, caps, k / FPS, tmp).tobytes())
     ff.stdin.close()
     if ff.wait(): raise RuntimeError("ffmpeg failed")
-    if not keep: shutil.rmtree(tmp, ignore_errors=True)
-    return pl["total"]
+    return {"file": Path(out_path).name, "sha256": hashlib.sha256(Path(out_path).read_bytes()).hexdigest(), "key": pl["key"], "seconds": round(pl["total"], 1), "looked": ""}
 
 
 def sheet(video, out, n=20, cols=5):
@@ -196,9 +198,10 @@ def description(s, credit="3D pictures made in Blender for this video."):
 
 def main():
     import argparse
-    ap = argparse.ArgumentParser(); ap.add_argument("--id", required=True); ap.add_argument("--out", default="out"); ap.add_argument("--voice", default="am_michael"); ap.add_argument("--frames", default="", help="only these frames, with rough line lengths and no voice")
-    ap.add_argument("--scale", type=float, default=2 / 3); ap.add_argument("--samples", type=int, default=6); ap.add_argument("--procs", type=int, default=1); ap.add_argument("--keep", default="")
-    a = ap.parse_args(); s = json.loads((C.QUEUE / f"{a.id}.json").read_text(encoding="utf-8")); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("--id", required=True); ap.add_argument("--out", default="out"); ap.add_argument("--work", default="work", help="holds <id>/plan.json, a.wav and frames/")
+    ap.add_argument("--stage", choices=["all", "voice", "finish"], default="all", help="the workflow makes the frames in pieces between voice and finish"); ap.add_argument("--frames", default="", help="only these frames (list, or how many), with rough line lengths and no voice")
+    ap.add_argument("--scale", type=float, default=1); ap.add_argument("--samples", type=int, default=6); ap.add_argument("--procs", type=int, default=1)
+    a = ap.parse_args(); s = json.loads((C.QUEUE / f"{a.id}.json").read_text(encoding="utf-8")); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); w = Path(a.work) / a.id
     if a.frames:
         b = rough_beats(s); pl = plan(s, b); d = out / a.id; shutil.rmtree(d, ignore_errors=True); d.mkdir(); (d / "plan.json").write_text(json.dumps(pl)); print("beats", b)
         fr = a.frames if "," in a.frames else ",".join(str(int(pl["total"] * FPS * (k + .5) / int(a.frames))) for k in range(int(a.frames)))
@@ -207,9 +210,13 @@ def main():
         cols = min(5, len(ims)); sh = Image.new("RGB", (405 * cols, 720 * -(-len(ims) // cols)))
         for k, im in enumerate(ims): sh.paste(im, (405 * (k % cols), 720 * (k // cols)))
         sh.save(out / f"{a.id}-look.jpg", quality=88); print(out / f"{a.id}-look.jpg"); return
-    from make_video import tts_factory
-    t0 = time.time(); mp4 = out / f"{a.id}.mp4"; dur = build(s, a.voice, mp4, tts_factory(1.05), 7, a.scale, a.samples, a.procs, a.keep or None); sheet(mp4, out / f"{a.id}-sheet.jpg")
-    (out / f"{a.id}-description.txt").write_text(description(s), encoding="utf-8"); print(json.dumps({"video": str(mp4), "seconds": round(dur, 1), "made_in_s": round(time.time() - t0)}))
+    if a.stage in ("all", "voice"):
+        from make_video import tts_factory
+        print(f"{a.id}: {prepare(s, tts_factory(1.05), w)['total']:.1f} s")
+    if a.stage == "all": blender(w / "plan.json", w / "frames", scale=a.scale, samples=a.samples, procs=a.procs)
+    if a.stage in ("all", "finish"):
+        mp4 = out / f"{a.id}.mp4"; r = finish(s, w, mp4); sheet(mp4, out / f"{a.id}-sheet.jpg")
+        (out / f"{a.id}-description.txt").write_text(description(s), encoding="utf-8"); (out / f"{a.id}-render.json").write_text(json.dumps(r, indent=1)); print(json.dumps(r))
 
 
 if __name__ == "__main__": main()

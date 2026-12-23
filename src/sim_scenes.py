@@ -566,7 +566,7 @@ def scene_ocean():
         if i == 5: lvl = 1 - smooth(T5, .50, .90)
         z = -(DEEP - .55) * lvl; amp = .035 * (1 - .6 * lvl)
         for v, p in zip(top.data.vertices, flat): v.co.z = z + amp * (math.sin(p.x * 2.1 + t * 2.4) + math.sin(p.y * 1.7 - t * 1.9))
-        top.data.update(); H = max(.02, z + DEEP - .05); sides.scale = (1, 1, H); sides.location = (0, 0, z - H / 2 - .03)
+        top.data.update(); H = max(.02, z + DEEP - .05); sides.scale = (1, 1, H); sides.location = (0, 0, z - H / 2 - .10)  # under the deepest wave, or it shows as dark patches
         scoop = 0
         if i == 0: scoop = max(0, t - .15) % 1.25 / 1.25 if t < T[0][1] - .3 else 0
         if i == 1: scoop = (beat(1, t) * 3) % 1 if beat(1, t) < 1 else 0
@@ -598,8 +598,8 @@ def scene_ocean():
         k = [(0, base), (T[1][1], base), (T[2][0] + 1.0, ((7.5, -17, 7.0), (0, -.5, -.5), 40.)), (T[2][1], ((8.5, -17.5, 7.0), (0, -.5, -.5), 40.)), (T[3][0], ((2.3, -8.0, 1.9), (.15, -3.4, 1.25), 40.)), (T[3][0] + .5 * (T[3][1] - T[3][0]), ((2.0, -7.8, 1.8), (.1, -3.4, 1.3), 40.)), (T[3][1], ((9, -20, 10.0), (0, 0, -.6), 40.)),
              (T[4][0] + .3 * (T[4][1] - T[4][0]), wide), (T[4][1], ((8.0, -23.5, 16.0), (0, -.3, -.4), 40.)), (T[5][0] + .45 * (T[5][1] - T[5][0]), ((7.0, -22, 15.0), (0, -.3, -.2), 40.)), (T[5][1], base)]
         return track(k, t)
-    rim = mat((.15, .36, .07), .95); earthy = mat((.40, .24, .12), .95)
-    for s in (-1, 1): box((SZ + 8.4, 3.9, DEEP + 1.0), rim, None, (0, s * (SZ / 2 + 2.2), -DEEP / 2 - .27), .12) if s > 0 else [box(((SZ + 8.4) / 2 - .0, 3.9, DEEP + 1.0), rim, None, (q * (SZ + 8.4) / 4, s * (SZ / 2 + 2.2), -DEEP / 2 - .27), .12) for q in (-1, 1)]; box((3.9, SZ + .6, DEEP + 1.0), rim, None, (s * (SZ / 2 + 2.2), 0, -DEEP / 2 - .27), .12)
+    rim = mat((.74, .50, .22), .95); earthy = mat((.40, .24, .12), .95)
+    for s in (-1, 1): box((SZ + 8.4, 3.9, DEEP + 1.0), rim, None, (0, s * (SZ / 2 + 2.2), -DEEP / 2 - .27), .12); box((3.9, SZ + .6, DEEP + 1.0), rim, None, (s * (SZ / 2 + 2.2), 0, -DEEP / 2 - .27), .12)
     for s in (-1, 1): box((.12, SZ + .5, DEEP - .1), earthy, None, (s * (SZ / 2 + .22), 0, -DEEP / 2 - .12)); box((SZ + .5, .12, DEEP - .1), earthy, None, (0, s * (SZ / 2 + .22), -DEEP / 2 - .12))
     return apply
 
@@ -671,13 +671,13 @@ def scene_box():
         if i == 0:
             q = smooth(t, .15, 1.2) * (1 - smooth(t, 2.2, 3.0)); hero["armR"].rotation_euler = (0, -.22 - 2.0 * q - .3 * math.sin(t * 12) * q, 0); fill(-60 + 32 * smooth(t, .6, T[0][1]), t); return ((-4.6 + .25 * t, -13.6 + .22 * t, 2.6), (.1, 0, 2.05), 44.)
         if i == 1:
-            fill(-28 + int((len(spots) + 20) * smooth(b, -.1, 1)), t); hero["head"].rotation_euler = (-.3 * smooth(b, 0, .15), 0, .9 * smooth(b, 0, .15)); base = ((-4.6 + .25 * T[0][1], -13.6 + .22 * T[0][1], 2.6), base[1], 44.); return track([(T[1][0], base), (T[1][1], ((3.8, -12.6, 5.2), (0, 0, 2.3), 44.))], t)
+            n = count(t); fill(n - 28 * max(0, 1 - n / 60), t); hero["head"].rotation_euler = (-.3 * smooth(b, 0, .15), 0, .9 * smooth(b, 0, .15)); base = ((-4.6 + .25 * T[0][1], -13.6 + .22 * T[0][1], 2.6), base[1], 44.); return track([(T[1][0], base), (T[1][1], ((3.8, -12.6, 5.2), (0, 0, 2.3), 44.))], t)
         if i in (2, 3):
             fill(-60, t); s = V["side_million"] / 10 if i == 2 else count(t) / 10; cube.scale = (s, s, s); cube.location = B + Vector((0, 0 if i == 2 else s / 2 - 2, s / 2)); vor.inputs["Scale"].default_value = min(60, max(14, s * 4.0))
             if i == 2: return (tuple(B + Vector((lerp(-8, -5, b), -16, lerp(3.4, 4.6, b)))), tuple(B + Vector((0, 0, 1.4))), 40.)
             q = smooth(b, 0, .50); d = 17 + (s - V["side_million"] / 10) * 3.35; return (tuple(B + Vector((-.30 * d + 20 * smooth(b, .5, 1), -.93 * d, .26 * d))), tuple(B + Vector((0, s / 2 - 2, s * .46))), 40.)
         if i == 4 or b < .50:
-            fill(-60, t); f = sec(4, t); hitT = .30 * (T[4][1] - T[4][0]); z = 40 + 240 * (1 - (f / hitT) ** 2) if f < hitT else max(-60, 40 - 75 * smooth((f - hitT) / 2.4)); big.location = D + f1 + Vector((0, 0, z)); big.rotation_euler = (.10 * min(1, f), .06 * min(1, f), .5)
+            fill(-60, t); f = sec(4, t); hitT = .30 * (T[4][1] - T[4][0]); z = 40 + 240 * (1 - (f / hitT) ** 2) if f < hitT else max(-60, 40 - 95 * smooth((f - hitT) / 2.6)); big.location = D + f1 + Vector((0, 0, z)); big.rotation_euler = (.10 * min(1, f), .06 * min(1, f), .5)
             h = f - hitT; sp = []
             for k, r_ in enumerate(rings): q = max(.01, h - .5 * k); r_.location = D + f1 + Vector((0, 0, .3)); r_.scale = (46 + 38 * q, 46 + 38 * q, 60 / (1 + q)) if h > .5 * k else (.001, .001, .001)
             if 0 < h < 3.2:

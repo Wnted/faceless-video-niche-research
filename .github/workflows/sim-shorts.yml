@@ -1,36 +1,87 @@
 name: sim-shorts
-# Dry renders of the simulated what-if Shorts (src/sim_shorts.py, docs/sim-shorts.md). Never uploads, never saves state: the videos are run artifacts.
+# Finished videos of the simulated what-if Shorts (src/sim_shorts.py, docs/sim-shorts.md). Never uploads, never saves state: the videos are run artifacts.
+# One frame takes 3 to 9 s, so eight machines share the frames of a Short. ubuntu-24.04 on purpose: its Blender 4.0 needs half the time of
+# the Blender 5.0 on ubuntu-latest (measured 2026-12-23: 6.6 against 13.1 s a frame), and the scenes were judged with it.
 on:
   workflow_dispatch:
     inputs:
       ids: {description: 'scripts to render, e.g. ["sim-001","sim-003"]', default: '["sim-001"]', type: string}
-      scale: {description: 'render size as a share of 1080x1920', default: '0.6667', type: string}
-  push:
-    branches: [main]
+  push:   # a change only gets a look at a few frames of every script
+    branches: [main, sprint/simulated-whatif-shorts]
     paths: [src/sim_scenes.py, src/sim_shorts.py, src/sim_core.py, "scripts/facts_sim/queue/**", assets/sim/**, .github/workflows/sim-shorts.yml]
 permissions: {contents: read}
 jobs:
-  render:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:   # a push to main proves one Short still renders; the branch renders all of them
-        id: ${{ fromJSON(inputs.ids || (github.ref == 'refs/heads/main' && '["sim-001"]' || '["sim-001","sim-002","sim-003","sim-004","sim-005","sim-006"]')) }}
+  look:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg blender libegl1 libegl-mesa0 && blender --version | head -1
+      - run: sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg blender libegl1 libegl-mesa0 && pip install -q -r requirements.txt
+      - run: python src/sim_core.py
+      - run: for f in scripts/facts_sim/queue/*.json; do python src/sim_shorts.py --id "$(basename "$f" .json)" --frames 6 --scale 0.5 --out look; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: look, path: "look/*.jpg", retention-days: 7}
+  voice:
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs: {ids: "${{ steps.m.outputs.ids }}", jobs: "${{ steps.m.outputs.jobs }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -r requirements.txt
       - uses: actions/cache@v4
         with: {path: models, key: kokoro-v1.0-int8}
       - run: |
           mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
-      - run: pip install -q -r requirements.txt
       - run: python src/sim_core.py
-      - run: python src/sim_shorts.py --id ${{ matrix.id }} --out out --scale ${{ inputs.scale || '0.6667' }}
+      - id: m
+        env:
+          IDS: ${{ inputs.ids || '["sim-001","sim-002","sim-003"]' }}
+        run: |
+          python - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          ids = json.loads(os.environ["IDS"]); assert ids and all(re.fullmatch(r"sim-\d{3}", x) for x in ids), ids
+          print("ids=" + json.dumps(ids)); print("jobs=" + json.dumps([{"id": x, "piece": k} for x in ids for k in range(8)]))
+          P
+          for x in $(python -c "import json,os;print(*json.loads(os.environ['IDS']))"); do python src/sim_shorts.py --id "$x" --stage voice; done
       - uses: actions/upload-artifact@v4
-        if: always()
+        with: {name: plans, path: "work/*/*.*", retention-days: 3}
+  frames:
+    needs: voice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: {max-parallel: 12, matrix: {job: "${{ fromJSON(needs.voice.outputs.jobs) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: plans, path: work}
+      - run: sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq blender libegl1 libegl-mesa0 && blender --version | head -1
+      - run: blender -b --factory-startup -noaudio -P src/sim_scenes.py -- --plan work/${{ matrix.job.id }}/plan.json --out frames/${{ matrix.job.id }}/frames --frames ${{ matrix.job.piece }}::8 --scale 1 | grep -E "SIM|rror|line "
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.job.id }}-${{ matrix.job.piece }}", path: frames, retention-days: 3}
+  video:
+    needs: [voice, frames]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {id: "${{ fromJSON(needs.voice.outputs.ids) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: plans, path: work}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-${{ matrix.id }}-*", path: work, merge-multiple: true}
+      - run: python src/sim_shorts.py --id ${{ matrix.id }} --stage finish --out out
+      - uses: actions/upload-artifact@v4
         with: {name: "${{ matrix.id }}", path: "out/*", retention-days: 14}

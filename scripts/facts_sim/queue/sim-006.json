@@ -2,6 +2,7 @@
  "id": "sim-006",
  "topic": "simulated what-if",
  "scene": "pizza",
+ "voice": "am_adam",
  "title": "How Many Pizzas Would Cover the Moon?",
  "hook": "How many pizzas would it take to cover the Moon?",
  "hook_text": "HOW MANY PIZZAS COVER THE MOON?",

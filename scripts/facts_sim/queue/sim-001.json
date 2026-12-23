@@ -2,6 +2,7 @@
  "id": "sim-001",
  "topic": "simulated what-if",
  "scene": "cow",
+ "voice": "am_michael",
  "title": "How Many Balloons Would Lift a Cow?",
  "hook": "How many party balloons would lift a cow?",
  "hook_text": "HOW MANY BALLOONS LIFT A COW?",

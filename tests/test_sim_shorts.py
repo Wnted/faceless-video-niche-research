@@ -1,5 +1,5 @@
 """Simulated what-if Shorts: numbers, counter, rules, the switch and the place in make_video. No Blender, no voice."""
-import copy, json, random, sys
+import copy, hashlib, json, random, sys
 from pathlib import Path
 from types import SimpleNamespace
 import pytest
@@ -73,8 +73,18 @@ def test_tiny_numbers_are_written_out():
 
 
 # ---------------------------------------------------------------- the switch
+def ready(s, folder):
+    """s with a finished video in folder that somebody looked at."""
+    folder.mkdir(parents=True, exist_ok=True); f = folder / f"{s['id']}.mp4"; f.write_bytes(s["id"].encode())
+    return s | {"render": {"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "key": C.render_key(s), "seconds": 26.0, "looked": "tester"}}
+
+
+@pytest.fixture(autouse=True)
+def _folder(tmp_path, monkeypatch): monkeypatch.setattr(C, "READY", tmp_path / "ready")
+
+
 def _queue(tmp_path, *scripts):
-    for s in scripts: (tmp_path / f"{s['id']}.json").write_text(json.dumps(s))
+    for s in scripts: (tmp_path / f"{s['id']}.json").write_text(json.dumps(ready(s, tmp_path / "ready")))
     return tmp_path
 
 
@@ -97,6 +107,19 @@ def test_gap_max_and_second_check(tmp_path):
     assert C.pick([sim, sim] + [other] * 9, on, q) is None
 
 
+def test_only_the_video_somebody_looked_at_is_posted(tmp_path):
+    q = _queue(tmp_path, checked(COW)); p = q / "sim-001.json"; s = json.loads(p.read_text()); on = {"on": True}
+    assert C.ready_error(s) is None and C.pick([], on, q)
+    for bad in ({"render": None}, {"note": "NEW NOTE"}, {"voice": "bf_emma"}, {"render": s["render"] | {"looked": ""}}, {"render": s["render"] | {"sha256": "0"}}):
+        p.write_text(json.dumps(s | bad)); assert C.ready_error(s | bad) and C.pick([], on, q) is None
+    p.write_text(json.dumps(s)); (tmp_path / "ready/sim-001.mp4").write_bytes(b"other"); assert C.pick([], on, q) is None
+
+
+def test_frames_split_in_pieces_cover_every_frame_once():
+    y = (ROOT / ".github/workflows/sim-shorts.yml").read_text(encoding="utf-8"); n = 857
+    assert "::8" in y and "range(8)" in y and sorted(f for k in range(8) for f in range(n)[k::8]) == list(range(n)) and "upload_youtube" not in y
+
+
 def _vids(sims, others, eng=(.4, .4)):
     row = lambda i, v, fmt, e: {"published": f"2027-01-{i + 1:02d}T00:00:00+00:00", "views_24h": v, "eng_share": e, "arms": {"format": "sim"} if fmt else {}}
     return [row(k, v, True, eng[0]) for k, v in enumerate(sims)] + [row(k, v, False, eng[1]) for k, v in enumerate(others)]
@@ -111,13 +134,11 @@ def test_written_rule():
 
 
 # ---------------------------------------------------------------- make_video
-def _make(tmp_path, monkeypatch, picked, build):
+def _make(tmp_path, monkeypatch, picked):
     import make_video as M, facts, learn, sim_shorts
-    monkeypatch.setattr(M, "ROOT", tmp_path); monkeypatch.setattr(M, "tts_factory", lambda *a, **k: None)
-    monkeypatch.setattr(learn, "sp", lambda name, ch: tmp_path / f"{name}_{ch}.json")
+    monkeypatch.setattr(M, "ROOT", tmp_path); monkeypatch.setattr(learn, "sp", lambda name, ch: tmp_path / f"{name}_{ch}.json")
     monkeypatch.setattr(facts, "next_script", lambda ch: (tmp_path / "x.json", {"id": "900", "title": "T", **NEXT}))
-    monkeypatch.setattr(C, "pick", lambda made: picked); monkeypatch.setattr(sim_shorts, "build", build)
-    monkeypatch.setattr(sim_shorts, "sheet", lambda *a, **k: None)
+    monkeypatch.setattr(C, "pick", lambda made: picked); monkeypatch.setattr(sim_shorts, "sheet", lambda *a, **k: None)
     monkeypatch.setattr(learn, "choose", lambda *a, **k: (_ for _ in ()).throw(LookupError("normal Short")))
     M.make_facts(SimpleNamespace(channel="facts", out="out"), 1, random.Random(1))
 
@@ -126,26 +147,27 @@ NEXT = {}
 
 
 def _picked(tmp_path):
-    q = tmp_path / "scripts/facts_sim/queue"; q.mkdir(parents=True); s = checked(COW); p = q / "sim-001.json"; p.write_text(json.dumps(s)); return p, s
+    q = tmp_path / "scripts/facts_sim/queue"; q.mkdir(parents=True); s = ready(checked(COW), tmp_path / "ready"); p = q / "sim-001.json"; p.write_text(json.dumps(s)); return p, s
 
 
 def test_sim_short_is_recorded_and_its_script_moved(tmp_path, monkeypatch):
-    _make(tmp_path, monkeypatch, _picked(tmp_path), lambda sc, v, out, *a, **k: out.write_bytes(b"x") and 26.0)
+    _make(tmp_path, monkeypatch, _picked(tmp_path))
     meta = json.loads(next((tmp_path / "out").glob("*.json")).read_text()); made = json.loads((tmp_path / "made_facts.json").read_text())
     assert meta["arms"]["format"] == made[0]["arms"]["format"] == "sim" and "voice" not in meta["arms"] and meta["script"] == "sim-001" and meta["duration"] == 26.0
     assert (tmp_path / "scripts/facts_sim/done/sim-001.json").exists() and not (tmp_path / "scripts/facts_sim/queue/sim-001.json").exists()
+    assert next((tmp_path / "out").glob("*.mp4")).read_bytes() == b"sim-001" and not (tmp_path / "ready/sim-001.mp4").exists()
     assert len(meta["title"]) <= 100 and len(meta["description"]) < 5000 and "\u2014" not in meta["description"] and "pubmed" in meta["description"]
 
 
-def test_failed_render_falls_back_to_the_normal_short(tmp_path, monkeypatch):
-    def boom(sc, v, out, *a, **k): out.write_bytes(b"half"); raise RuntimeError("blender stopped")
-    with pytest.raises(LookupError): _make(tmp_path, monkeypatch, _picked(tmp_path), boom)
-    assert not list((tmp_path / "out").iterdir()) and not (tmp_path / "made_facts.json").exists() and (tmp_path / "scripts/facts_sim/queue/sim-001.json").exists()
+def test_any_fault_falls_back_to_the_normal_short(tmp_path, monkeypatch):
+    p = _picked(tmp_path); (tmp_path / "ready/sim-001.mp4").unlink()
+    with pytest.raises(LookupError): _make(tmp_path, monkeypatch, p)
+    assert not list((tmp_path / "out").iterdir()) and not (tmp_path / "made_facts.json").exists() and p[0].exists()
 
 
 def test_dated_script_goes_before_a_sim(tmp_path, monkeypatch):
     monkeypatch.setitem(NEXT, "post_until", "2026-12-25")
-    with pytest.raises(LookupError): _make(tmp_path, monkeypatch, _picked(tmp_path), lambda *a, **k: pytest.fail("built"))
+    with pytest.raises(LookupError): _make(tmp_path, monkeypatch, _picked(tmp_path))
 
 
 def test_every_description_is_postable():

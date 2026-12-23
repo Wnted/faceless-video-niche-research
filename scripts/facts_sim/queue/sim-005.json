@@ -2,11 +2,12 @@
  "id": "sim-005",
  "topic": "simulated what-if",
  "scene": "box",
+ "voice": "bf_emma",
  "title": "How Big a Box Would Fit Every Human on Earth?",
  "hook": "How big a box would fit every human on Earth?",
  "hook_text": "COULD WE ALL FIT IN ONE BOX?",
  "claim": "All 8 billion people packed with no gaps would fill a cube about 782 meters wide",
- "note": "NO GAPS BETWEEN PEOPLE. CROWD NOT TO SCALE",
+ "note": "EVERYONE COUNTED AS A 62 KG ADULT, NO GAPS",
  "surprise": 4,
  "lines": [
   {
@@ -14,19 +15,19 @@
    "num": {
     "label": "PEOPLE",
     "from": 0,
-    "to": 2000,
+    "to": 400,
     "at": [
      0,
      1
     ],
-    "ease": "in"
+    "ease": "lin"
    }
   },
   {
    "text": "1 million people fill a box just 39 meters wide.",
    "num": {
     "label": "PEOPLE",
-    "from": 2000,
+    "from": 400,
     "to": 1000000,
     "at": [
      0,

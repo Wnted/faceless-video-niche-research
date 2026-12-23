@@ -2,11 +2,12 @@
  "id": "sim-003",
  "topic": "simulated what-if",
  "scene": "jump",
+ "voice": "am_adam",
  "title": "What If All 8 Billion of Us Jumped at Once?",
  "hook": "What if all 8 billion of us jumped at once?",
  "hook_text": "WHAT IF WE ALL JUMPED AT ONCE?",
  "claim": "If all 8 billion people jumped one foot in the same spot, Earth would move about 14,000 times less than the width of an air molecule",
- "note": "CROWD AND PLANET NOT TO SCALE",
+ "note": "EVERYONE COUNTED AS A 62 KG ADULT. NOT TO SCALE",
  "surprise": 4,
  "lines": [
   {

@@ -7,12 +7,13 @@ A script (scripts/facts_sim/queue/sim-NNN.json) asks one absurd question; every 
 check(script) recalculates all of it, so a wrong number in the text or on the counter is an error and never renders.
 A line's "num" runs the on-screen counter: {"label", "to": name or number, "from", "sig", "fmt": int | tiny, "at": [a, b], "ease": lin | in | out | exp}.
 "sig" rounds the number the counter ends on, the way the voice says it."""
-import ast, json, math, operator, re
+import ast, hashlib, json, math, operator, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "scripts" / "facts_sim" / "queue"
 SWITCH = ROOT / "data" / "sim_shorts.json"
+READY = ROOT / "scripts" / "facts_sim" / "ready"  # finished videos, looked at by a person; the posting job never renders
 SCENES = ("cow", "stairs", "jump", "ocean", "box", "pizza")
 _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow, ast.USub: operator.neg}
 
@@ -91,7 +92,7 @@ _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 def check(s, final=True):
     """List of errors. final: also asks for the second fact check that a queued script needs before it may post."""
     e, n = [], len(s.get("lines") or [])
-    for k in ("id", "topic", "title", "hook", "hook_text", "claim", "scene", "note", "lines", "calc", "sources", "surprise"):
+    for k in ("id", "topic", "title", "hook", "hook_text", "claim", "scene", "voice", "note", "lines", "calc", "sources", "surprise"):
         if not s.get(k): e.append(f"missing {k}")
     if e: return e
     if s["scene"] not in SCENES: e.append(f"unknown scene {s['scene']}")
@@ -134,6 +135,22 @@ def check(s, final=True):
     return e
 
 
+def render_key(s):
+    """Changes with everything a viewer sees or hears of the script, so an edited script needs a new render."""
+    seen = [s.get(k) for k in ("scene", "voice", "title", "hook", "hook_say", "hook_text", "hook_num", "note", "lines")] + [values(s)]
+    return hashlib.sha1(json.dumps(seen, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def ready_error(s, folder=None):
+    """Why the finished video of a script may not be posted, or None. render = {"file", "sha256", "key", "seconds", "looked": who saw the frames and when}."""
+    r = s.get("render") or {}; f = Path(folder or READY) / str(r.get("file") or "none")
+    if not r.get("file") or not f.is_file(): return "no finished video"
+    if r.get("key") != render_key(s): return "the script changed after the render"
+    if hashlib.sha256(f.read_bytes()).hexdigest() != r.get("sha256"): return "the video file is not the one that was looked at"
+    if not str(r.get("looked") or "").strip(): return "nobody looked at the video"
+    return None
+
+
 # ---------------------------------------------------------------- the test in the facts rotation (OFF until the lead sets "on": true)
 def switch():
     try: d = json.loads(SWITCH.read_text(encoding="utf-8"))
@@ -141,10 +158,10 @@ def switch():
     return d if isinstance(d, dict) else {"on": False}
 
 
-def pick(made, cfg=None, queue=None):
+def pick(made, cfg=None, queue=None, folder=None):
     """(path, script) when the next facts Short should be a simulation, else None. made = state/made_facts.json records.
     Only with the switch on, never while fewer than "gap" other Shorts were made since the last one, never past "max", and only a script with
-    a second fact check that passes check()."""
+    a second fact check that passes check() and a finished video that a person looked at."""
     cfg = cfg or switch()
     if cfg.get("on") is not True: return None
     fmts = [str((m.get("arms") or {}).get("format") or "") for m in made if isinstance(m, dict)]
@@ -152,7 +169,7 @@ def pick(made, cfg=None, queue=None):
     since = next((i for i, f in enumerate(reversed(fmts)) if f == "sim"), None)
     if since is not None and since < int(cfg.get("gap", 4)): return None
     for p in sorted(Path(queue or QUEUE).glob("*.json")):
-        try: s = json.loads(p.read_text(encoding="utf-8")); bad = check(s)
+        try: s = json.loads(p.read_text(encoding="utf-8")); bad = check(s) or [x for x in [ready_error(s, folder)] if x]
         except Exception as x: s, bad = None, [str(x)]
         if not bad: return p, s
         print(f"sim script {p.name} skipped: {bad[0]}")
@@ -187,6 +204,6 @@ if __name__ == "__main__":  # python src/sim_core.py : checks every script and p
     bad = 0
     for p in sorted(QUEUE.glob("*.json")):
         s = json.loads(p.read_text(encoding="utf-8")); er = check(s, final="--final" in sys.argv); bad += bool(er); v = values(s)
-        print(f"{p.name} {'ERROR ' + '; '.join(er) if er else 'ok'}  {s['title']}")
+        print(f"{p.name} {'ERROR ' + '; '.join(er) if er else 'ok'}  {s['title']}  (video: {ready_error(s) or 'ready'})")
         for x in s["calc"]["steps"]: print(f"    {x['name']} = {x['expr']} = {v[x['name']]:.6g} {x.get('unit', '')}")
     sys.exit(bool(bad))
