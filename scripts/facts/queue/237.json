@@ -2,7 +2,7 @@
  "id": "237",
  "topic": "the human body and everyday science",
  "title": "What If You Stared at the Sun?",
- "hook": "Staring at the sun can damage your eye without any pain.",
+ "hook": "The sun can damage your eye, and you won't feel a thing.",
  "hook_text": "NO PAIN, REAL DAMAGE",
  "pattern": "what_if",
  "hook_visual": "sun in sky",
@@ -134,7 +134,8 @@
    "line 3 label: '0 PAIN NERVES' -> 'NO PAIN SIGNAL'",
    "line 4: 'Doctors call it solar retinopathy. Within hours, you may notice blurry vision or a blind spot right where you look.' -> 'Doctors call it solar retinopathy. Hours later, you may notice blurry vision or a blind spot right where you look.'",
    "line 5: 'Many people recover over months. Some keep the blind spot for good.' -> 'Most people recover within six months. Some keep the blind spot for years.'",
-   "sources not opened and replaced: https://eyewiki.aao.org/Solar_Retinopathy, https://www.cbsnews.com/news/did-the-solar-eclipse-damage-your-eyes-heres-how-to-tell"
+   "sources not opened and replaced: https://eyewiki.aao.org/Solar_Retinopathy, https://www.cbsnews.com/news/did-the-solar-eclipse-damage-your-eyes-heres-how-to-tell",
+   "2026-12-23 stronger hook, facts unchanged: 'Staring at the sun can damage your eye without any pain.' -> 'The sun can damage your eye, and you won't feel a thing.'"
   ],
   "changed_pass_1": [
    "'a few seconds is enough' dropped, no threshold found",

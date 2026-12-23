@@ -1,0 +1,113 @@
+{
+  "id": "317",
+  "topic": "space, Earth and extreme nature",
+  "title": "What If All the Continents Joined Together?",
+  "hook": "If all the continents joined together, Earth's snow and ice could almost vanish.",
+  "hook_text": "ALMOST NO ICE",
+  "pattern": "what_if",
+  "hook_visual": "world map globe continents",
+  "claim": "In a NASA climate model one giant continent near the equator leaves Earth with under 2 percent snow and ice",
+  "lines": [
+    {
+      "text": "First, the beaches shrink. Merge seven equal round islands into one, and over 60 percent of the coastline is gone.",
+      "visual": "aerial coastline beach",
+      "visual2": "island aerial",
+      "label": "60% LESS COAST",
+      "clips": [
+        "pb:70796",
+        "pb:344380",
+        "pb:72566"
+      ]
+    },
+    {
+      "text": "Then the ice. In a NASA scientist's climate model, snow and ice cover about 9 percent of today's Earth.",
+      "visual": "antarctica ice",
+      "visual2": "iceberg aerial",
+      "label": "TODAY: 9%",
+      "clips": [
+        "pb:185273",
+        "pb:47614",
+        "pb:385163"
+      ]
+    },
+    {
+      "text": "Put one giant continent near the equator, 250 million years from now, and it drops to under 2 percent.",
+      "visual": "globe spinning map",
+      "visual2": "desert dunes aerial",
+      "label": "UNDER 2%",
+      "clips": [
+        "pb:150541",
+        "pb:189392",
+        "pb:284561"
+      ]
+    },
+    {
+      "text": "The Sun will be a little brighter by then. But there's also hardly any land near the poles to hold the snow.",
+      "visual": "melting glacier ice",
+      "visual2": "sun close up",
+      "clips": [
+        "pb:181824",
+        "pb:202894",
+        "pb:59973"
+      ]
+    },
+    {
+      "text": "Push most of the land up around the North Pole instead, and the snow piles up again. Ice covers up to 10 percent.",
+      "visual": "snow covered land aerial",
+      "visual2": "ice sheet aerial",
+      "label": "UP TO 10%",
+      "clips": [
+        "pb:7418",
+        "pb:173689",
+        "pb:193026"
+      ]
+    },
+    {
+      "text": "It happened before. Pangaea started breaking up about 180 million years ago. Next time, where the continents join decides if the ice survives.",
+      "visual": "lava flow",
+      "visual2": "globe spinning map",
+      "label": "PANGAEA",
+      "clips": [
+        "pb:219833",
+        "pb:144678",
+        "pb:65821"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 1,
+    "also": [],
+    "math": "Coast of n equal round islands: n x 2 x pi x r. One island with the same area has radius r x square root of n. Ratio = 1 / square root of 7 = 0.38, so 62 percent of the coast is gone. Snow and ice, table 1 of the NASA paper: today's Earth 9.3 to 9.5 percent, continent near the equator 0.5 to 1.5 percent, land around the North Pole 4.7 to 10.2 percent. Like for like, today's map under the same brighter Sun (sim 09) gives 6.4 percent, so part of the drop from 9 comes from the Sun, as line 4 says."
+  },
+  "sources": [
+    {
+      "name": "NASA, The Climates of Earth's Next Supercontinent (Geochemistry, Geophysics, Geosystems, 2021)",
+      "url": "https://ntrs.nasa.gov/citations/20210018702",
+      "lines": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-23",
+    "pass": 2,
+    "by": "facts-to-check-leftovers team, second fact checker (not the writer)",
+    "changed": [
+      "hook and claim: too hot for us -> snow and ice could almost vanish (the Nature Geoscience paper, Harvard and NPR cannot be opened)",
+      "cut: nearly half desert, over 104 F, 66 percent down to 8 to 25 percent of the land for mammals",
+      "new: snow and ice cover from table 1 of the opened NASA paper, with the case near the North Pole next to it",
+      "Pangaea 'started splitting about 200 million years ago' -> 'breaking up about 180 million years ago' (NASA paper)",
+      "the 2 PMC pages on deserts and the supercontinent cycle removed: their lines are gone or now rest on the NASA paper"
+    ]
+  },
+  "hook_clips": [
+    "pb:276447",
+    "pb:150541"
+  ]
+}
