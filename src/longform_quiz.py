@@ -4,7 +4,7 @@ Seasons (SEASONS, UTC, once each): Christmas Nov 15-Dec 24 (data/christmas_trivi
 after Christmas is made (data/newyear_trivia.json), Super Bowl Jan 10-Feb 14 (data/superbowl_trivia.json), then
 Valentine's Jan 10-Feb 14 (data/valentines_trivia.json), St. Patrick's Feb 15-Mar 17 (data/stpatricks_trivia.json),
 then Easter (4 weeks before -> Easter Sunday, computed per year; data/easter_trivia.json);
---special <season>|none forces / disables.
+--special <season>|none forces / disables. --special flags = the one-off with all 195 flags (src/flag_longform.py).
 
 Long-form pays far more per view than Shorts ($2-10/1k vs $0.03-0.07) and >8 min allows mid-roll ads.
 Usage: python src/longform_quiz.py [--out out] [--seed N] [--per-round 10] [--rounds 5] [--theme Space]
@@ -958,6 +958,8 @@ SEASON_SPECS = {k: sp for k, sp, *_ in SEASONS}
 SEASON_MAKERS = {"christmas": lambda *a: make_christmas(*a), "newyear": lambda *a: make_newyear(*a),
                  "valentines": lambda *a: make_valentines(*a), "superbowl": lambda *a: make_superbowl(*a),
                  "stpatricks": lambda *a: make_stpatricks(*a), "easter": lambda *a: make_easter(*a)}
+# Episodes that only ever start by hand (--special <name>): never by date, never as a bandit arm, no fallback episode.
+ONE_OFFS = ("flags",)  # src/flag_longform.py: all 195 flags; blocked for upload until flag_longform.publish_block() says None
 _has = lambda made, tag: any(m.get("special") == tag or (m.get("arms") or {}).get("special") == tag for m in made)
 
 
@@ -1117,10 +1119,11 @@ def main():
     ap.add_argument("--theme", default="auto", help='standard episode: a theme of data/original_trivia.json ("Space"); auto = the next one '
                     "with enough unused questions; none = the old mixed episode")
     ap.add_argument("--min-sec", type=float, default=None); ap.add_argument("--max-sec", type=float, default=None)
-    ap.add_argument("--special", default="auto", choices=["auto", "none"] + [k for k, *_ in SEASONS],
+    ap.add_argument("--special", default="auto", choices=["auto", "none"] + [k for k, *_ in SEASONS] + list(ONE_OFFS),
                     help="auto = one episode per season (SEASONS, UTC): Christmas Nov 15-Dec 24, New Year's Eve Dec 21-Jan 1 "
                          "(after Christmas), Super Bowl then Valentine's Jan 10-Feb 14, St. Patrick's Feb 15-Mar 17, Easter "
-                         "(4 weeks before -> Easter Sunday); a season name = force it; none = never")
+                         "(4 weeks before -> Easter Sunday); a season name = force it; none = never; "
+                         "flags = the one-off with all 195 flags (src/flag_longform.py)")
     a = ap.parse_args()
     import learn
     from make_video import tts_factory
@@ -1131,6 +1134,10 @@ def main():
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
     now = dt.datetime.now(dt.timezone.utc)
+    if a.special in ONE_OFFS:
+        import flag_longform
+        (ROOT / a.out).mkdir(exist_ok=True)
+        return flag_longform.make(a, seed, rng, ep, made, made_p, ROOT / a.out, now)
     kind = season_due(now, made, a.special, lang)
     if kind:
         import os

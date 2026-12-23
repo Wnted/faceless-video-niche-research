@@ -107,7 +107,35 @@ def color_name(rgb, code):
     return n if dist[n] <= COLOR_TOL else None
 
 
+WORLD = FL / "world"  # all 195 current flags (data/flags_master.json); this file's own puzzles use FL/*.png
+# A changed flag passes for another country's real one when at most this share of its pixels differ clearly (any colour channel
+# by more than REAL_STEP). Two reds or two blues of one flag family count as the same, Egypt without a visible eagle as Yemen.
+REAL_SHARE, REAL_STEP = 0.02, 55
+
+
+@functools.lru_cache(maxsize=1)
+def _world():
+    def small(f):
+        im = Image.open(f).convert("RGBA"); b = Image.new("RGBA", im.size, (255, 255, 255, 255)); b.alpha_composite(im)
+        return np.asarray(b.convert("RGB").resize((90, 60), Image.BOX), np.int16)
+    fs = sorted(WORLD.glob("*.png")); return [f.stem for f in fs], np.stack([small(f) for f in fs])
+
+
+def real_match(img, code):
+    """The other country whose current flag this picture shows (Ireland mirrored = Ivory Coast), or None."""
+    codes, stack = _world()
+    share = (np.abs(stack - np.asarray(img.convert("RGB").resize((90, 60), Image.BOX), np.int16)).max(-1) > REAL_STEP).mean((1, 2))
+    return next((codes[k] for k in np.argsort(share) if codes[k] != code and share[k] <= REAL_SHARE), None)
+
+
 def alter(code, kind, rng):
+    """_alter(), but (None, None) when the "fake" is some country's real flag. A lookalike is one on purpose."""
+    img, detail = _alter(code, kind, rng)
+    if img is not None and kind != "lookalike" and real_match(img, code): return None, None
+    return img, detail
+
+
+def _alter(code, kind, rng):
     """Returns (altered image, detail): detail is the lookalike country's name, or for swap / shade / missing a
     specific one-line reason ("The yellow detail is missing.") so the reveal says WHAT changed (panel).
     (None, None) when the trick does not work on this flag or is not allowed on it (SACRED)."""
