@@ -1,0 +1,16 @@
+name: leftovers-tests
+on:
+  push: {branches: [sprint/facts-to-check-leftovers-dry], paths: [dry/go.txt]}
+jobs:
+  tests:
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, ref: sprint/facts-to-check-leftovers}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libfribidi0 libraqm0 fonts-noto-color-emoji poppler-utils
+      - run: pip install -q -r requirements.txt pytest pypdf pypdfium2
+      - run: git log --oneline -1; python -m pytest -q --durations=5 $(ls tests/test_*.py | awk "NR%6==${{ matrix.part }}")

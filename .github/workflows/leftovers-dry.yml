@@ -5,7 +5,7 @@ on:
 permissions: {contents: write}
 jobs:
   render:
-    strategy: {fail-fast: false, max-parallel: 3, matrix: {id: ["229", "268", "274", "312", "317"]}}
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {id: ["229"]}}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
