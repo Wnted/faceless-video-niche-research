@@ -637,7 +637,8 @@
      "11 p.m."
     ],
     "difficulty": "easy",
-    "source": "Eastern Time UTC-5, Pacific Time UTC-8: 3 hours apart"
+    "source": "Eastern Time UTC-5, Pacific Time UTC-8: 3 hours apart",
+    "say_answer": "nine p.m"
    },
    {
     "q": "London's New Year fireworks are launched from the river and from which landmark?",
@@ -676,7 +677,7 @@
     "source": "Wikipedia 'Reveillon at Copacabana'"
    },
    {
-    "q": "At which landmark is Berlin's huge New Year's Eve party held?",
+    "q": "Which landmark was the site of Berlin's huge New Year's Eve parties for decades?",
     "answer": "Brandenburg Gate",
     "options": [
      "Brandenburg Gate",
@@ -685,7 +686,7 @@
      "Alexanderplatz TV tower"
     ],
     "difficulty": "medium",
-    "source": "Wikipedia 'Brandenburg Gate': Silvester party mile"
+    "source": "https://www.berliner-kurier.de/article/aus-fuer-berlins-rauschende-silvester-party-am-brandenburger-tor-2345608 (the old party ended in 2025, so past tense)"
    },
    {
     "q": "Which is the first major city to see midnight each year?",
