@@ -1,6 +1,6 @@
 name: leftovers-tests
 on:
-  push: {branches: [sprint/facts-to-check-leftovers-dry], paths: [dry/go.txt]}
+  push: {branches: [sprint/facts-to-check-leftovers-dry], paths: [dry/never.txt]}
 jobs:
   tests:
     strategy: {fail-fast: false, matrix: {part: [3]}}

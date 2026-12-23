@@ -1,7 +1,7 @@
 name: leftovers-dry
 # dry branch only: renders the five second-checked Shorts and runs all tests. No upload, no state saved.
 on:
-  push: {branches: [sprint/facts-to-check-leftovers-dry], paths: [dry/never.txt]}
+  push: {branches: [sprint/facts-to-check-leftovers-dry], paths: [dry/go.txt]}
 permissions: {contents: write}
 jobs:
   render:
