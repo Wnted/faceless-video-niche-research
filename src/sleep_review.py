@@ -2,7 +2,7 @@
 
 python src/sleep_review.py candidates 002-how-stars-live-and-die --out out
     Per search term of the episode: preview stills from Pexels, Pixabay and the NASA image library on numbered sheets
-    (cand-NN.jpg) + candidates.json. Approved picks go to scripts/sleep/clips/<episode>.json (see longform_sleep.Clips).
+    (cand-NN.jpg) + candidates.json. --only "=term;term" searches those terms instead, stock clips only. Approved picks go to scripts/sleep/clips/<episode>.json (see longform_sleep.Clips).
 python src/sleep_review.py candidates 002-how-stars-live-and-die --only pins --out out
     The clips already pinned for the episode: downloads each one the way the render does and puts its frame on pins-NN.jpg,
     with the search terms it stands for; lists the pins that no longer download. Shows every clip, the 20 s contact sheet does not.
@@ -18,6 +18,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 sys.path.insert(0, str(Path(__file__).parent))
+import clip_source as CS
 ROOT = Path(__file__).resolve().parent.parent
 STEP = 20  # seconds between contact-sheet frames
 
@@ -47,9 +48,12 @@ def pexels(q, n):
 def pixabay(q, n):
     key = os.environ.get("PIXABAY_API_KEY")
     if not key: return []
-    r = requests.get("https://pixabay.com/api/videos/", timeout=20, params={"key": key, "q": q[:100], "per_page": max(3, n), "safesearch": "true"})
+    for wait in (30, 40, 0):  # 429 = over 100 requests a minute: a term without its row on the sheet looks like "no such clip"
+        r = requests.get("https://pixabay.com/api/videos/", timeout=20, params={"key": key, "q": q[:100], "per_page": 3 * n, "safesearch": "true"})
+        if r.status_code != 429: break
+        time.sleep(wait)
     r.raise_for_status(); out = []
-    for h in r.json().get("hits", [])[:n]:
+    for h in [h for h in r.json().get("hits", []) if not CS.unfit(h.get("tags"), h.get("isAiGenerated"))][:n]:  # AI-made, drawn and green-screen clips never reach a sheet
         v = h["videos"].get("medium") or {}
         if v.get("url"): out.append({"id": f"pb:{h['id']}", "url": v["url"], "sec": h.get("duration", 0), "thumb": v.get("thumbnail", ""),
                                      "page": h.get("pageURL", ""), "by": h.get("user", ""), "tags": h.get("tags", "")})
@@ -73,17 +77,17 @@ def candidates(episode, out, n=10, only=""):
     import longform_sleep as L
     ep = L.load_episode(next(L.SLEEP_DIR.glob(f"{episode}*.md")))
     qs = [ep["intro_visual"]] + [l["visual"] for c in ep["chapters"] for l in c["lines"]]
-    if only.startswith("="): qs = [q.strip() for q in only[1:].split(";")]  # explicit terms, in the episode or not
+    if only.startswith("="): qs, n = [q.strip() for q in only[1:].split(";") if q.strip()], 2 * n  # explicit terms, in the episode or not: twice the stock clips, no NASA
     qs = [q for q in dict.fromkeys(qs) if not only or only[0] == "=" or re.search(only, q)]
     out.mkdir(parents=True, exist_ok=True); res = {}
     for q in qs:
         res[q] = []
-        for fn in (pexels, pixabay, nasa):
+        for fn in (pexels, pixabay) if only.startswith("=") else (pexels, pixabay, nasa):
             if fn is pixabay: time.sleep(0.7)  # 100 requests a minute
             try: res[q] += fn(q, n)
             except Exception as e: print(f"{fn.__name__} failed for {q!r}: {type(e).__name__} {str(e)[:80].split('key=')[0]}", flush=True)
     (out / "candidates.json").write_text(json.dumps(res, indent=1))
-    tw, th_, per = 160, 90, 8
+    tw, th_, per, cols = 160, 90, 8, 10
 
     def load(c):
         try: return Image.open(io.BytesIO(requests.get(c["thumb"], timeout=30).content)).convert("RGB")
@@ -93,15 +97,15 @@ def candidates(episode, out, n=10, only=""):
         for q in qs[s:s + per]:
             for src, name in (("px", "Pexels"), ("pb", "Pixabay"), ("nasa", "NASA")):
                 cs = [c for c in res[q] if c["id"].startswith(src + ":")]
-                if cs: rows.append((f"{q}  [{name}]", cs))
+                rows += [(f"{q}  [{name}]", cs[i:i + cols]) for i in range(0, len(cs), cols)]
         if not rows: continue
-        im = Image.new("RGB", (tw * n, len(rows) * (th_ + 34)), (30, 30, 30)); d = ImageDraw.Draw(im)
+        im = Image.new("RGB", (tw * cols, len(rows) * (th_ + 34)), (30, 30, 30)); d = ImageDraw.Draw(im)
         for r, (q, cs) in enumerate(rows):
             y = r * (th_ + 34); d.text((4, y), q, fill=(255, 220, 0), font=_font(14))
             with ThreadPoolExecutor(8) as ex:
                 for i, (c, p) in enumerate(zip(cs, ex.map(load, cs))):
                     if p: im.paste(ImageOps.fit(p, (tw - 2, th_)), (i * tw, y + 17))
-                    d.text((i * tw + 3, y + 17 + th_), f"{i + 1}  {c['id'][:20]} {c['sec'] or ''}", fill=(200, 255, 200), font=_font(11))
+                    d.text((i * tw + 3, y + 17 + th_), f"{c['id'][:22]} {c['sec'] or ''}", fill=(200, 255, 200), font=_font(11))
         im.save(out / f"cand-{s // per:02d}.jpg", quality=80)
     print(len(qs), "search terms,", sum(map(len, res.values())), "candidates")
 
