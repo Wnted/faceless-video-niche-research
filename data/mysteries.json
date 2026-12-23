@@ -522,7 +522,7 @@
    "statements": false,
    "corridor": false,
    "story": "There is one rule in the staff kitchen, and it is taped to the wall in capital letters. FINISH THE POT, FILL THE POT. At four o'clock on Monday the pot was bone dry, still warm, and nobody had filled it. Felix the carpenter called it a disgrace. Greta the gardener called it a crime. Nora the archivist asked for the exact wording of the rule, just in case. When the alarm was raised, each of them had already gone back to a different room, and each had taken a different thing from the kitchen shelf. Coffee drops led from the pot to the door, where a mop had been over the floor.",
-   "short_story": "Staff kitchen rule: finish the pot, fill the pot. On Monday the pot was empty, still warm, and nobody had filled it.",
+   "short_story": "Staff kitchen rule: whoever finishes the coffee pot must refill it. On Monday the pot was empty, still warm, and nobody had refilled it.",
    "question": "Who emptied the pot, which room did they go back to, and what did they pour the coffee into?",
    "suspects": [
     {
