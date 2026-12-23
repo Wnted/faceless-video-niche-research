@@ -2,6 +2,8 @@
 
 One blurred still per 24-40 s (a frame of the line's stock clip; it only changes where a new line starts, see new_still), the
 spoken sentence in a rounded dark box, the word being spoken in yellow (karaoke, timing estimated from word length), calm voice (tts at speed 0.8, 0.6 s between sentences, ~2.6 words/s), no whoosh, no cuts.
+A chapter with pinned "clips" is directed: the picture changes exactly at the lines that carry "clips" (whatever the voice's
+speed), so a writer who has looked at the clips decides which words each one is seen with; lines without clips keep the picture.
 build(...) returns the chapter duration; output matches facts.build's encode (1920x1080, 30 fps, h264, aac 48 kHz) so
 longform_explained.py can concat scene and normal chapters with -c copy. Any failure -> caller falls back to facts.build.
 """
@@ -18,11 +20,37 @@ YELLOW, WHITE = (255, 214, 0), (255, 255, 255)
 STILL_S = 24.0   # a new background still at the first line start after this many seconds
 EARLY_S = 10.0   # chapter 1 only: the still after the hook may already change after this many seconds
 TITLE_S = 3.5    # hook_text stays on screen this long at the start of chapter 1
+DIM = 0.35       # how much of the picture is taken to black behind the text; less for a picture that is dark itself (see dim)
 GAP = 0.6        # silence between sentences (calm pace: ~2.6 words/s with tts speed 0.8)
 
 
 def sentences(text):
     return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+
+
+def dim(lk):
+    """DIM, less for a night picture (mean brightness under 60): darkened as much as daylight it is a black screen on a phone."""
+    return DIM * min(1.0, lk[0] / 60) if lk else DIM
+
+
+def grab(clip, out):
+    """Full-frame W x H still of a clip at 2 s (its start if it is shorter)."""
+    for at in ("2", "0"):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", at, "-i", str(clip), "-frames:v", "1",
+                        "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", str(out)], check=True, timeout=90)
+        if Path(out).exists(): break
+    return out
+
+
+def pinned_frame(clips, out):
+    """Clean still of the first of `clips` that can be fetched (a script's thumb_clips), or None. Never searches, never raises."""
+    tmp = tempfile.mkdtemp()
+    try:
+        clip = CS.pinned(clips, 6, tmp, set(), True)
+        return Path(out) if clip and Path(grab(clip, out)).exists() else None
+    except Exception as e:
+        print("thumbnail clip failed:", str(e)[:120]); return None
+    finally: shutil.rmtree(tmp, ignore_errors=True)
 
 
 def still(visual, tmp, used, rng, n, clips=None, prev=None, budget=None):
@@ -40,12 +68,9 @@ def still(visual, tmp, used, rng, n, clips=None, prev=None, budget=None):
             if clip: clip, lk, warn = CS.vet(clip, prev, search, budget if budget is not None else [0], True)
         if clip:
             fp = Path(tmp) / f"still{n}.jpg"
-            for at in ("2", "0"):  # a pinned clip can be shorter than 2 s
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", at, "-i", str(clip), "-frames:v", "1",
-                                "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", str(fp)], check=True, timeout=90)
-                if fp.exists(): break
+            grab(clip, fp)
             im = Image.open(fp).convert("RGB"); LAST_PICK, LAST_LOOK = (clip, how), (lk, warn)
-            return Image.blend(im.filter(ImageFilter.GaussianBlur(6)), Image.new("RGB", (W, H)), 0.35), fp
+            return Image.blend(im.filter(ImageFilter.GaussianBlur(6)), Image.new("RGB", (W, H)), dim(lk)), fp
     except Exception as e:
         print("scene still failed:", visual, str(e)[:120])
     return R.gradient((20, 24, 40), (50, 30, 60), np.random.default_rng(n)).resize((W, H)).convert("RGB"), None
@@ -106,10 +131,11 @@ def build(script, voice, out_path, tts, seed, heading=None, part=None):
     segs += [(s, (l["visual"], l.get("visual2")), l.get("clips"), i == 0, "line") for l in script["lines"] for i, s in enumerate(sentences(l["text"]))]
     audio, frames, t, since, bg, first, shown, last = [], [], 0.0, 0.0, None, None, 0, None
     rows, CS.CONTEXT["script"], prev, budget = [], script, None, [CS.REPICK_BUDGET]
+    directed = any(CS.specs(l.get("clips")) for l in script["lines"])  # the writer chose where the picture changes
     def add(im, dur):
         p = Path(tmp) / f"f{len(frames):05d}.jpg"; im.save(p, quality=88); frames.append((p, dur))
     for n, (text, visuals, clips, starts_line, kind) in enumerate(segs):
-        if new_still(starts_line, since, shown, not heading):
+        if (not shown or (starts_line and bool(CS.specs(clips)) and kind == "line")) if directed else new_still(starts_line, since, shown, not heading):
             visual = visuals[1] if visuals[0] == last and visuals[1:] and visuals[1] else visuals[0]  # line 1 after the hook: its 2nd search
             bg, fp = still(visual, tmp, used, rng, n, clips, prev, budget); since = 0.0; first = first or fp; shown += 1; last = visual
             prev = LAST_LOOK[0] or prev; rows.append(CS.row(*LAST_PICK, text, t, visual, LAST_LOOK[1]))

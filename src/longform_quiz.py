@@ -23,17 +23,19 @@ from render import font, wrap, center_text, tone, whoosh, pad, write_wav, THEMES
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1920, 1080, 24
-CD = 5.0  # countdown seconds (long-form viewers play along)
+CD = 5.0  # countdown seconds, Spanish quiz
+CDS = {"easy": 3.0, "medium": 4.0, "hard": 6.0}  # countdown seconds by difficulty, all English episodes
+CD_TEXT = "3 to 6"  # the same in words for the description
 VOICES = ["am_michael", "af_heart", "am_adam", "bm_george"]
-HOOKS = ["How Smart Are You?", "Only Geniuses Score 40+", "Can You Beat the Average Score?",
-         "Test Your Brain", "Are You Smarter Than Average?"]
+HOOKS = ["How Smart Are You?", "Can You Score 40+?", "How Many Can You Get?",
+         "Test Your Brain", "Can You Get Them All?"]  # nothing here may claim what other people score
 ROUND_POOL = ["Geography", "Science", "History", "Animals", "Movies", "Music", "Sports"]
 TIERS = [("0-19", "Keep practicing"), ("20-29", "Not bad"), ("30-39", "Smart"),
          ("40-46", "Genius"), ("47-50", "Trivia legend")]
 # Spanish (--lang es): every on-screen / spoken string. English keeps the constants above.
 ES = dict(
-    hooks=["¿Qué tan listo eres?", "Solo los genios sacan más de 40", "¿Puedes superar el promedio?",
-           "Pon a prueba tu cerebro", "¿Eres más listo que el promedio?"],
+    hooks=["¿Qué tan listo eres?", "¿Puedes acertar más de 40?", "¿Cuántas puedes acertar?",
+           "Pon a prueba tu cerebro", "¿Puedes acertarlas todas?"],
     voices=["ef_dora", "em_alex", "em_santa"],
     tiers=[("0-19", "Sigue practicando"), ("20-29", "Nada mal"), ("30-39", "Listo"),
            ("40-46", "Genio"), ("47-50", "Leyenda del quiz")],
@@ -42,7 +44,7 @@ ES = dict(
     round="RONDA {r}", qrange="Preguntas {a}-{b}", howmany="¿CUÁNTAS ACERTASTE?", comment="¡Comenta tu puntaje!",
     sub="Suscríbete para un quiz nuevo cada semana", question="PREGUNTA {i} / {n}",
     diff={"easy": "FÁCIL", "medium": "MEDIA", "hard": "DIFÍCIL"}, thumb_n="{n} PREGUNTAS",
-    say_intro="¡Bienvenido al quiz de cultura general de {n} preguntas! {hook} Hay {r} rondas, y cada una es más difícil. "
+    say_intro="¡Bienvenido al quiz de cultura general de {n} preguntas! {hook} Hay {r} rondas, y cada una va de fácil a difícil. "
               "Toma papel y lápiz, lleva la cuenta y cuéntame tu total en los comentarios.",
     say_round="Ronda {r}. {name}.", say_q="Pregunta {i}. {q}", say_a="La respuesta es {a}.",
     say_out="¡Y llegamos al final del quiz! ¿Cuántas acertaste? Comenta tu puntaje y suscríbete para un quiz nuevo cada semana.",
@@ -75,15 +77,20 @@ class Scene:
     def _im(self):
         im = self.bg.copy(); return im, ImageDraw.Draw(im)
 
-    def intro(self, hook):
-        im, d = self._im()
-        es = self.es
-        center_text(d, [es["intro1"].format(n=self.n), es["intro2"]] if es else [f"{self.n} QUESTION", "TRIVIA QUIZ"], font("Black", 112 if es else 150), W // 2, 170, (255, 255, 255),
+    def intro(self, hook):  # Spanish only: English episodes start at question 1
+        im, d = self._im(); es = self.es
+        center_text(d, [es["intro1"].format(n=self.n), es["intro2"]], font("Black", 112), W // 2, 170, (255, 255, 255),
                     gap=1.05, stroke=8, stroke_fill=(0, 0, 0))
         pill(d, W // 2, 600, hook.upper(), font("Black", 70), self.t[3], self.t[4], 50, 120)
-        d.text((W // 2, 740), es["meta"].format(r=len(self.rounds), c=int(CD)) if es else f"{len(self.rounds)} ROUNDS  •  EASY → HARD  •  {int(CD)} SECONDS EACH",
-               font=font("Bold", 52), fill=(255, 255, 255), anchor="mm")
-        d.text((W // 2, 830), es["pen"] if es else "Grab a pen and keep score!", font=font("Bold", 52), fill=(255, 255, 255), anchor="mm")
+        d.text((W // 2, 740), es["meta"].format(r=len(self.rounds), c=int(CD)), font=font("Bold", 52), fill=(255, 255, 255), anchor="mm")
+        d.text((W // 2, 830), es["pen"], font=font("Bold", 52), fill=(255, 255, 255), anchor="mm")
+        return im
+
+    def score(self, i, q, rname):
+        """The reveal of question 1 plus a "keep score" pill, shown while the voice explains the quiz."""
+        im = self.question(i, q, rname, reveal=True)
+        pill(ImageDraw.Draw(im), W // 2, self.timer_y + 42, f"KEEP SCORE  •  {self.n} QUESTIONS  •  {len(self.rounds)} ROUNDS",
+             font("Black", 54), self.t[3], self.t[4], 50, 104)
         return im
 
     def round_card(self, r, name, first, last):
@@ -175,11 +182,8 @@ def thumbnail(path, hook, n, theme, rng, label="{n} QUESTIONS"):
     im.save(path, quality=92)
 
 
-# Complete short wordings for the words_portrait thumbnail, which shows at most 5 words (it cut "CAN YOU BEAT").
-THUMB_WORDS = {
-    "Can You Beat the Average Score?": "Beat the Average Score?", "Are You Smarter Than Average?": "Smarter Than Average?",
-    "Solo los genios sacan más de 40": "Solo genios: más de 40", "¿Puedes superar el promedio?": "¿Superas el promedio?",
-    "Pon a prueba tu cerebro": "Prueba tu cerebro", "¿Eres más listo que el promedio?": "¿Más listo que el promedio?"}
+# Complete short wordings for the words_portrait thumbnail, which shows at most 5 words (it cut "CAN YOU BEAT"); others fit whole.
+THUMB_WORDS = {"Pon a prueba tu cerebro": "Prueba tu cerebro"}
 
 
 def thumb_still(path, theme, rng, style):
@@ -224,30 +228,38 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, 
     def say(text, at):
         a = tts(text, voice); clips.append((at, a)); return len(a) / SR
 
-    d = say(es["say_intro"].format(n=n, hook=hook, r=len(rounds)) if es else
-            f"Welcome to the {n} question trivia quiz! {hook} There are {len(rounds)} rounds, and each one gets harder. "
-            "Grab a pen, keep score, and tell me your total in the comments.", 0.3)
-    t = max(10.5, d + 0.8); segs.append((0, t, "intro", None))  # YouTube chapters must be >= 10 s
-    chapters.append((0, es["chap_intro"] if es else "Intro"))
+    cold = es is not ES  # English (seasonal episodes too): question 1 is on screen and spoken from 0:00, no title cards
+    if not cold:
+        d = say(es["say_intro"].format(n=n, hook=hook, r=len(rounds)), 0.3)
+        t = max(10.5, d + 0.8); segs.append((0, t, "intro", None))  # YouTube chapters must be >= 10 s
+        chapters.append((0, es["chap_intro"]))
     qi = 0
     for r, (name, qq) in enumerate(rounds, 1):
         chapters.append((t, es["chap_round"].format(r=r, name=name) if es else f"Round {r}: {name}"))
-        clips.append((t, whoosh(0.4)))
-        d = say(es["say_round"].format(r=r, name=name) if es else f"Round {r}. {name}.", t + 0.4)
-        segs.append((t, max(3.0, d + 1.2), "round", (r, name, qi + 1, qi + len(qq)))); t += max(3.0, d + 1.2)
+        if r > 1 or not cold:
+            clips.append((t, whoosh(0.4)))
+            d = say(es["say_round"].format(r=r, name=name) if es else f"Round {r}. {name}.", t + 0.4)
+            segs.append((t, max(3.0, d + 1.2), "round", (r, name, qi + 1, qi + len(qq)))); t += max(3.0, d + 1.2)
         for q in qq:
             qi += 1
             clips.append((t, whoosh()))
             ql = say(es["say_q"].format(i=qi, q=q.get("say", q["q"])) if es else f"Question {qi}. {q['q']}", t + 0.3)
             qd = ql + 0.6
             segs.append((t, qd, "q", qi)); t += qd
-            for s in range(int(CD)):
+            cd = CDS[q["difficulty"]] if cold else CD
+            for s in range(int(cd)):
                 clips.append((t + s, tone([1500], 0.06, 60, 0.3)))
-            segs.append((t, CD, "count", qi)); t += CD
+            segs.append((t, cd, "count", qi)); t += cd
             clips.append((t, tone([880, 1320, 1760], 0.7, 6, 0.3)))
             al = say(es["say_a"].format(a=q.get("say_answer", q["answer"])) if es else f"The answer is {q['answer']}.", t + 0.25)
             rd = max(2.0, al + 0.7)
             segs.append((t, rd, "reveal", qi)); t += rd
+            if qi == 1 and cold:
+                lv = [[list(CDS).index(x["difficulty"]) for x in rq] for _, rq in rounds]  # the fallback source marks all "medium"
+                rise = ", and every round goes from easy to hard" if all(v == sorted(v) and v[0] < v[-1] for v in lv) else ""
+                kd = say(f"One point if you got it! Keep score: {n} questions, {len(rounds)} rounds{rise}."
+                         f"{' ' + hook if hook.endswith('?') else ''}", t) + 0.5
+                segs.append((t, kd, "score", qi)); t += kd
     chapters.append((t, es["chap_final"] if es else "Final score"))
     od = say(es["say_out"] if es else "That's the end of the quiz! How many did you get? Comment your score below, "
              "and subscribe for a new quiz every week.", t + 0.3)
@@ -268,6 +280,7 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, 
             if kind == "intro": im = sc.intro(hook)
             elif kind == "outro": im = sc.outro()
             elif kind == "round": im = sc.round_card(*data)
+            elif kind == "score": im = sc.score(data, qs[data - 1][1], qs[data - 1][0])
             else:
                 name, q = qs[data - 1]
                 im = sc.question(data, q, name, reveal=(kind == "reveal"))
@@ -285,10 +298,10 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, 
         st, du, kind, data = segs[si]
         if kind == "count":
             img, _ = base("q", data); el = ft - st
-            p.stdin.write(sc.timer(img, max(0, 1 - el / CD), int(CD) - min(int(CD) - 1, int(el))).tobytes())
+            p.stdin.write(sc.timer(img, max(0, 1 - el / du), int(du) - min(int(du) - 1, int(el))).tobytes())
             continue
         img, raw = base(kind, data)
-        if kind != "reveal" and ft - st < fade and prev is not None:
+        if kind not in ("reveal", "score") and ft - st < fade and prev is not None:
             p.stdin.write(Image.blend(prev, img, (ft - st) / fade).tobytes())
         else:
             p.stdin.write(raw)
@@ -312,17 +325,13 @@ XMAS = dict(
     hooks=["Family Christmas Quiz", "Can You Beat Your Family?", "Who's the Christmas Champion?"],
     tiers=[("0-19", "Lump of coal"), ("20-29", "Elf in training"), ("30-39", "Santa's helper"),
            ("40-46", "Christmas genius"), ("47-50", "Christmas legend")],
-    intro1="{n} CHRISTMAS", intro2="TRIVIA QUESTIONS",
-    meta="{r} ROUNDS  •  EASY → HARD  •  {c} SECONDS EACH", pen="Play with your family and keep score!",
     round="ROUND {r}", qrange="Questions {a}-{b}", howmany="HOW MANY DID YOU GET?", comment="Comment your score!",
     sub="Merry Christmas! Subscribe for a new quiz every week", question="QUESTION {i} / {n}",
     diff={"easy": "EASY", "medium": "MEDIUM", "hard": "HARD"},
-    say_intro="Welcome to the {n} question Christmas trivia quiz! {hook} There are {r} rounds, and every round gets harder. "
-              "Grab a pen, play with your family, and tell me your score in the comments.",
     say_round="Round {r}. {name}.", say_q="Question {i}. {q}", say_a="The answer is {a}.",
     say_out="That's the end of the Christmas quiz! How many did you get? Comment your score below, "
             "subscribe for a new quiz every week, and Merry Christmas!",
-    chap_intro="Intro", chap_round="Round {r}: {name}", chap_final="Final score")
+    chap_round="Round {r}: {name}", chap_final="Final score")
 
 
 def christmas_due(now, made, special="auto", lang="en"):
@@ -457,7 +466,7 @@ def make_special(a, seed, rng, ep, made, made_p, out, now, sp):
     sp["thumb"](jpg, n, seed, year)
     tn = titles.clean_count(n)
     title = sp["title"].format(n=tn, y=year)[:100]
-    desc = (sp["desc_top"].format(n=n, r=len(rounds), names=", ".join(names), cd=int(CD)) + "\n\nChapters:\n"
+    desc = (sp["desc_top"].format(n=n, r=len(rounds), names=", ".join(names), cd=CD_TEXT) + "\n\nChapters:\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters) + sp["desc_end"])
     arms = {"special": tag, "lq_len": kind, "format": "longform_native", "theme": kind,
             "voice": voice, "thumb_style": kind}  # own lq_len / thumb_style values: never mixed into std/long
@@ -479,8 +488,8 @@ XMAS_SPEC = dict(
     thumb=lambda path, n, seed, year: christmas_thumbnail(path, n, seed),
     title="{n} Christmas Trivia Questions | Family Christmas Quiz {y}",
     alt_title="Christmas Quiz {y}: {n} Christmas Trivia Questions and Answers",
-    desc_top="Christmas trivia quiz: {n} Christmas questions and answers for family game night! {r} rounds "
-             "from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
+    desc_top="Christmas trivia quiz: {n} Christmas questions and answers for family game night! {r} rounds, "
+             "each from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
              "Put it on the TV, grab a pen, keep score and comment your total!",
     desc_end="\n\nMerry Christmas! New quiz every week. Subscribe so you don't miss it.\n\n"
              "#christmastrivia #christmasquiz #familygamenight #trivia #quiz",
@@ -499,10 +508,7 @@ NY = dict(XMAS,
     hooks=["New Year's Eve Party Quiz", "Can You Beat Your Family Before Midnight?", "Who's the New Year Champion?"],
     tiers=[("0-19", "Still asleep"), ("20-29", "Party starter"), ("30-39", "Countdown pro"),
            ("40-46", "New Year genius"), ("47-50", "New Year legend")],
-    intro1="{n} NEW YEAR'S", intro2="TRIVIA QUESTIONS", pen="Play with your family and keep score!",
     sub="Happy New Year! Subscribe for a new quiz every week",
-    say_intro="Welcome to the {n} question New Year's Eve trivia quiz! {hook} There are {r} rounds, and every round gets "
-              "harder. Grab a pen, play with your family or friends, and tell me your score in the comments.",
     say_out="That's the end of the New Year's quiz! How many did you get? Comment your score below, "
             "subscribe for a new quiz every week, and Happy New Year!")
 
@@ -535,7 +541,7 @@ def newyear_thumbnail(path, n, seed, year):
     rng = np.random.default_rng(seed)
     im = snow(gradient(NY_THEME[0], NY_THEME[1], rng, w, h), rng, 110); d = ImageDraw.Draw(im)
     gold, dark = NY_THEME[3], NY_THEME[4]
-    for cx, cy, r, col in [(1010, 170, 150, gold), (1180, 330, 95, (235, 70, 120)), (880, 380, 85, (90, 200, 255)),
+    for cx, cy, r, col in [(1010, 170, 150, gold), (1180, 330, 95, (235, 70, 120)), (955, 405, 75, (90, 200, 255)),
                            (1150, 90, 60, (255, 255, 255))]:
         _burst(d, cx, cy, r, col)
     d.text((60, 40), str(n), font=font("Black", 250), fill=gold, stroke_width=10, stroke_fill=(0, 0, 0))
@@ -553,7 +559,7 @@ NY_SPEC = dict(
     title="{n} New Year's Eve Trivia Questions | Family New Year Quiz {y}",
     alt_title="New Year's Quiz {y}: {n} New Year's Eve Trivia Questions and Answers",
     desc_top="New Year's Eve trivia quiz: {n} questions and answers for your New Year's party or family game night! "
-             "{r} rounds from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
+             "{r} rounds, each from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
              "Put it on the TV before the countdown, grab a pen, keep score and comment your total!",
     desc_end="\n\nHappy New Year! New quiz every week. Subscribe so you don't miss it.\n\n"
              "#newyearseve #newyeartrivia #newyearquiz #familygamenight #trivia #quiz",
@@ -572,10 +578,7 @@ VAL = dict(XMAS,
     hooks=["Valentine's Day Couples Quiz", "Who Knows Love Best?", "Can You Beat Your Valentine?"],
     tiers=[("0-19", "Heartbreaker"), ("20-29", "Sweetheart"), ("30-39", "Cupid's helper"),
            ("40-46", "Love genius"), ("47-50", "Valentine legend")],
-    intro1="{n} VALENTINE'S", intro2="TRIVIA QUESTIONS", pen="Play as a couple or with your family!",
     sub="Happy Valentine's Day! Subscribe for a new quiz every week",
-    say_intro="Welcome to the {n} question Valentine's Day trivia quiz! {hook} There are {r} rounds, and every round gets "
-              "harder. Grab a pen, play with your partner, friends or family, and tell me your score in the comments.",
     say_out="That's the end of the Valentine's Day quiz! How many did you get? Comment your score below, "
             "subscribe for a new quiz every week, and Happy Valentine's Day!")
 
@@ -634,7 +637,7 @@ VAL_SPEC = dict(
     title="{n} Valentine's Day Trivia Questions | Couples & Family Quiz {y}",
     alt_title="Valentine's Day Quiz {y}: {n} Trivia Questions and Answers for Couples",
     desc_top="Valentine's Day trivia quiz: {n} questions and answers for couples, friends and family game night! "
-             "{r} rounds from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
+             "{r} rounds, each from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
              "Put it on the TV, play against your Valentine, keep score and comment your total!",
     desc_end="\n\nHappy Valentine's Day! New quiz every week. Subscribe so you don't miss the next one.\n\n"
              "#valentinesday #valentinesquiz #couplesquiz #trivia #quiz",
@@ -654,10 +657,7 @@ SB = dict(XMAS,
     hooks=["Game Day Football Quiz", "Are You a Super Bowl Expert?", "Can You Beat Your Friends?"],
     tiers=[("0-19", "Rookie"), ("20-29", "Starter"), ("30-39", "Pro Bowler"),
            ("40-46", "Super Bowl MVP"), ("47-50", "Hall of Famer")],
-    intro1="{n} SUPER BOWL", intro2="TRIVIA QUESTIONS", pen="Play with friends and family before kickoff!",
     sub="Enjoy the big game! Subscribe for a new quiz every week",
-    say_intro="Welcome to the {n} question Super Bowl trivia quiz! {hook} There are {r} rounds, and every round gets "
-              "harder. Grab a pen, play with your friends and family before kickoff, and tell me your score in the comments.",
     say_out="That's the end of the Super Bowl quiz! How many did you get? Comment your score below, "
             "subscribe for a new quiz every week, and enjoy the big game!")
 
@@ -728,7 +728,7 @@ SB_SPEC = dict(
     title="{n} Super Bowl Trivia Questions | Football Quiz for Game Day {y}",
     alt_title="Super Bowl Quiz {y}: {n} Football Trivia Questions and Answers",
     desc_top="Super Bowl trivia quiz: {n} football questions and answers for your game day party! "
-             "{r} rounds from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
+             "{r} rounds, each from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
              "Put it on the TV before kickoff, play with friends and family, keep score and comment your total!",
     desc_end="\n\nEnjoy the big game! New quiz every week. Subscribe so you don't miss the next one.\n\n"
              "#superbowl #footballtrivia #superbowlquiz #trivia #quiz",
@@ -746,10 +746,7 @@ SP = dict(XMAS,
     hooks=["St. Patrick's Day Family Quiz", "How Irish Are You Really?", "Can You Beat the Leprechaun?"],
     tiers=[("0-19", "Lost leprechaun"), ("20-29", "Lucky beginner"), ("30-39", "Shamrock smart"),
            ("40-46", "Irish genius"), ("47-50", "Pot of gold legend")],
-    intro1="{n} ST. PATRICK'S", intro2="TRIVIA QUESTIONS", pen="Play with your family and keep score!",
     sub="Happy St. Patrick's Day! Subscribe for a new quiz every week",
-    say_intro="Welcome to the {n} question St. Patrick's Day trivia quiz! {hook} There are {r} rounds, and every round gets "
-              "harder. Grab a pen, play with your family or friends, and tell me your score in the comments.",
     say_out="That's the end of the St. Patrick's Day quiz! How many did you get? Comment your score below, "
             "subscribe for a new quiz every week, and Happy St. Patrick's Day!")
 
@@ -817,7 +814,7 @@ SP_SPEC = dict(
     title="{n} St. Patrick's Day Trivia Questions | Irish Quiz for the Whole Family {y}",
     alt_title="St. Patrick's Day Quiz {y}: {n} Irish Trivia Questions and Answers",
     desc_top="St. Patrick's Day trivia quiz: {n} Irish questions and answers for family game night or the classroom! "
-             "{r} rounds from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
+             "{r} rounds, each from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
              "Put it on the TV, grab a pen, keep score and comment your total!",
     desc_end="\n\nHappy St. Patrick's Day! New quiz every week. Subscribe so you don't miss the next one.\n\n"
              "#stpatricksday #irishtrivia #stpatricksquiz #trivia #quiz",
@@ -838,10 +835,7 @@ EA = dict(XMAS,
     hooks=["Family Easter Quiz", "Can You Crack These Questions?", "Who's the Easter Champion?"],
     tiers=[("0-19", "Still in the shell"), ("20-29", "Egg hunter"), ("30-39", "Easter helper"),
            ("40-46", "Easter genius"), ("47-50", "Golden egg legend")],
-    intro1="{n} EASTER", intro2="TRIVIA QUESTIONS", pen="Play with your family and keep score!",
     sub="Happy Easter! Subscribe for a new quiz every week",
-    say_intro="Welcome to the {n} question Easter trivia quiz! {hook} There are {r} rounds, and every round gets "
-              "harder. Grab a pen, play with your family, and tell me your score in the comments.",
     say_out="That's the end of the Easter quiz! How many did you get? Comment your score below, "
             "subscribe for a new quiz every week, and Happy Easter!")
 
@@ -939,7 +933,7 @@ EA_SPEC = dict(
     title="{n} Easter Trivia Questions | Family Easter Quiz {y}",
     alt_title="Easter Quiz {y}: {n} Easter Trivia Questions and Answers",
     desc_top="Easter trivia quiz: {n} Easter questions and answers for family game night or the classroom! "
-             "{r} rounds from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
+             "{r} rounds, each from easy to hard: {names}. Each question gets {cd} seconds, then the answer. "
              "Put it on the TV, grab a pen, keep score and comment your total!",
     desc_end="\n\nHappy Easter! New quiz every week. Subscribe so you don't miss the next one.\n\n"
              "#easter #eastertrivia #easterquiz #familygamenight #trivia #quiz",
@@ -1031,7 +1025,7 @@ def make_worksheet(a, seed, rng, ep, made, made_p, out, picture=False):
             "alt_title": f"How Many of These {n} Questions Can You Answer? | Worksheet Quiz #{ep}"[:100],
             "description": desc, "category": "Trivia", "seed": seed, "arms": arms, "duration": round(dur, 1), "rounds": names,
             "tags": ["trivia quiz", "worksheet quiz", "general knowledge quiz", f"{n} trivia questions", "quiz", "trivia",
-                     "only 1% can pass", "quiz with answers"]
+                     "quiz with answers"]
                     + (["flag quiz", "guess the flag", "emoji quiz", "real or fake flags"] if picture else [])
                     + [f"{nm.lower()} quiz" for nm in names[:6]],
             "tiktok_caption": f"{hook} #quiz #trivia #fyp"}
@@ -1169,7 +1163,7 @@ def main():
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
             + "\n\nUn quiz nuevo cada semana. Suscríbete para no perderte el próximo.\n\n"
             "#quiz #trivia #culturageneral #preguntasyrespuestas #quizdeculturageneral") if es else (f"{n} trivia questions in {len(rounds)} rounds: {', '.join(names)}. Each question gets "
-            f"{int(CD)} seconds. Keep score and comment your total!\n\nChapters:\n"
+            f"{CD_TEXT} seconds. Keep score and comment your total!\n\nChapters:\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
             + "\n\nNew quiz every week. Subscribe so you don't miss it.\n\n"
             "#quiz #trivia #generalknowledge #triviaquiz #brainteaser\n\n"

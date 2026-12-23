@@ -6,8 +6,8 @@
  "pattern": "what_if",
  "hook_text": "THE MOON IS GONE. NOW WHAT?",
  "thumb_text": "No More Moon",
- "hook": "If the Moon vanished tonight, you would not notice much at first. The night would get darker and the tides would shrink. But over millions of years, the Earth would start to wobble in a way that could scramble the seasons. And the Moon is already leaving us, a few centimetres every year.",
- "description": "What would really happen if the Moon disappeared? This video explains what changes in the first night, the first month and the next million years: smaller tides, darker nights, confused animals, a planet that could tilt wildly, days that lengthen more slowly, and the end of total solar eclipses.",
+ "hook": "If the Moon vanished tonight, you would not notice much at first. The night would get darker and the tides would shrink. But over millions of years, the tilt of the Earth could wander far more than it does now, and shift the seasons with it. And the Moon is already leaving us, a few centimetres every year.",
+ "description": "What would really happen if the Moon disappeared? This video explains what changes in the first night, the first month and the next million years: smaller tides, darker nights, confused animals, a planet whose tilt could wander, days that lengthen more slowly, and the end of total solar eclipses.",
  "chapters": [
   {
    "heading": "The first night",
@@ -18,7 +18,7 @@
      "visual2": "full moon"
     },
     {
-     "text": "For a moment, almost nothing happens. No earthquakes, no giant waves, no sudden change in gravity that you can feel.",
+     "text": "For a moment, almost nothing happens. There is no jolt. The Moon's pull on your own body was always far too weak for you to feel.",
      "visual": "quiet street night",
      "visual2": "calm sea"
     },
@@ -53,7 +53,7 @@
      "visual2": "ocean night"
     },
     {
-     "text": "Some dung beetles in Africa use the pattern of polarized moonlight to roll their dung balls in a straight line.",
+     "text": "One species of dung beetle in Africa finds its direction at night from the pattern of polarized moonlight.",
      "visual": "dung beetle",
      "visual2": "african savanna"
     },
@@ -83,12 +83,12 @@
      "visual2": "sun over ocean"
     },
     {
-     "text": "So without the Moon, the tides would not disappear. They would shrink to well under half of today's size on average.",
+     "text": "So without the Moon, the tides would not disappear. With only the Sun's pull left, they would shrink to less than half of today's size on average.",
      "visual": "low tide",
      "visual2": "shoreline"
     },
     {
-     "text": "A beach where the water now moves a few metres up and down might see only a fraction of that. Harbours that rely on high tide to let big ships in would have to be redesigned.",
+     "text": "A beach where the water now moves a few metres up and down might see only a fraction of that. Harbours that rely on high tide to let big ships in might have to be redesigned.",
      "visual": "cargo ship",
      "visual2": "harbour"
     },
@@ -113,7 +113,7 @@
      "visual2": "salt marsh"
     },
     {
-     "text": "Some scientists have even suggested that tidal pools may have played a part in the move of early life from water to land.",
+     "text": "Some scientists have even suggested that tidal pools, drying out again and again under the sun, helped the first chemistry of life get started.",
      "visual": "rock pool",
      "visual2": "ancient ocean"
     },
@@ -148,12 +148,12 @@
      "visual2": "planets orbit"
     },
     {
-     "text": "In 1993, a team of French astronomers led by Jacques Laskar ran computer models of the Earth without a Moon.",
+     "text": "In 1993, a team led by the French astronomer Jacques Laskar worked out what the Earth's tilt could do without a Moon.",
      "visual": "computer simulation",
      "visual2": "astronomer"
     },
     {
-     "text": "Their results were dramatic. Without the Moon, the tilt could swing chaotically, anywhere from almost zero to about 85 degrees.",
+     "text": "Their results were dramatic. Without the Moon, the tilt could wander chaotically, anywhere from almost zero to about 85 degrees.",
      "visual": "spinning top",
      "visual2": "wobbling"
     },
@@ -163,17 +163,17 @@
      "visual2": "desert sun"
     },
     {
-     "text": "In 2012, a different team ran new models and found that the swings would probably be slower and smaller than that.",
+     "text": "In 2012, a different team followed moonless Earths in a computer for up to four billion years. The swings were smaller than that, typically within a range of 20 to 25 degrees over hundreds of millions of years.",
      "visual": "data screen",
      "visual2": "research team"
     },
     {
-     "text": "But even they found the tilt would wander much more than it does today, over hundreds of millions of years.",
+     "text": "But even they found the tilt would wander much more than it does today, and not only in the far future. The difference showed up within about 100,000 years.",
      "visual": "ice age",
      "visual2": "glacier"
     },
     {
-     "text": "So in the long run, a moonless Earth would likely have far less stable seasons and climate.",
+     "text": "So in the long run, a moonless Earth would likely have less stable seasons. A 2014 study found the change would still be slow enough for life to carry on.",
      "visual": "storm clouds",
      "visual2": "changing seasons"
     },
@@ -203,7 +203,7 @@
      "visual2": "waves crashing"
     },
     {
-     "text": "The effect is tiny. Over a century, the day gets longer by only a few thousandths of a second.",
+     "text": "The effect is tiny. Over a century, the day gets longer by a little under two thousandths of a second.",
      "visual": "stopwatch",
      "visual2": "atomic clock"
     },
@@ -223,8 +223,8 @@
      "visual2": "apollo astronaut"
     },
     {
-     "text": "The result is about 3.8 centimetres every year. That is roughly as fast as your fingernails grow.",
-     "visual": "fingernails",
+     "text": "The result is about 3.8 centimetres every year. That is about an inch and a half.",
+     "visual": "ruler",
      "visual2": "measuring tape"
     },
     {
@@ -273,7 +273,7 @@
      "visual2": "eclipse ring"
     },
     {
-     "text": "Total solar eclipses have changed science. In 1868, during an eclipse, astronomers studied the light of the Sun's edge and found a new element. It was later named helium.",
+     "text": "Total solar eclipses have changed science. In 1868, during an eclipse, astronomers saw a yellow line in the Sun's light that nobody could explain. It turned out to be a new element, later named helium.",
      "visual": "old telescope",
      "visual2": "helium balloon"
     },
@@ -386,7 +386,10 @@
   "Laskar, J., Joutel, F. and Robutel, P., Stabilization of the Earth's obliquity by the Moon, Nature, 1993",
   "Lissauer, J. J., Barnes, J. W. and Chambers, J. E., Obliquity variations of a moonless Earth, Icarus, 2012",
   "Williams, G. E., Geological constraints on the Precambrian history of Earth's rotation and the Moon's orbit, Reviews of Geophysics, 2000",
-  "Dacke, M. et al., Animal behaviour: Insect orientation to polarized moonlight, Nature, 2003"
+  "Dacke, M. et al., Animal behaviour: Insect orientation to polarized moonlight, Nature, 2003",
+  "Li, G. and Batygin, K., On the Spin-axis Dynamics of a Moonless Earth, 2014 (arXiv 1404.7505)",
+  "Benn, C. R., The Moon and the Origin of Life, Earth, Moon and Planets, 2001 (arXiv astro-ph/0112399)",
+  "Wikipedia, Tidal acceleration"
  ],
  "tags": [
   "what if",

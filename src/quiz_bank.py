@@ -4,7 +4,7 @@ Rules: only well-documented facts, numbers rounded the safe way, one emoji = one
 (no skin tones, no ZWJ sequences, no flags) so Pillow draws each one cleanly.
 """
 
-# (category, emojis, answer). Distractors are drawn from other answers in the same category.
+# (category, emojis, answer). The wrong answers of each one are in CLOSE_DECOYS below.
 EMOJI = [
     ("movie", "🦁👑", "The Lion King"), ("movie", "🐠🔍", "Finding Nemo"), ("movie", "🚢🧊💔", "Titanic"),
     ("movie", "🦖🏝", "Jurassic Park"), ("movie", "🧙💍🌋", "The Lord of the Rings"), ("movie", "🐀🍲", "Ratatouille"),
@@ -226,27 +226,123 @@ CLUES = [  # (country, difficulty, clue 1 vague -> clue 3 giveaway)
 CLUE_OPENERS = ["South Africa", "Egypt", "Italy", "India", "Mexico", "Brazil", "Switzerland"]
 
 
-# Emoji decoys (arm decoys = close / old). "old" draws them at random from the category, which made these answers obvious
-# (Titanic next to Bee Movie). "close" uses three believable ones. Max 20 items; every other item is the same in both arms.
+# Wrong answers of every emoji puzzle, best first (since 2026-12-23 all 90 have them; random ones made the answer obvious: Titanic next
+# to Bee Movie, and could be right too: India for Sri Lanka's tea, elephant and cricket). quiz_formats takes the first three that are no
+# answer in the same video, so every list needs three that are no puzzle answer at all (check_quiz.decoy_errors).
+# A wrong answer shares a clue or a word part with the puzzle, but at least one emoji rules it out. Those that fit all emojis: ALSO_FITS.
 CLOSE_DECOYS = {
-    "Jaws": ["Free Willy", "Finding Dory", "Cast Away"],
-    "Titanic": ["The Perfect Storm", "Poseidon", "Pearl Harbor"],
+    # movies
     "The Lion King": ["Madagascar", "The Jungle Book", "Tarzan"],
+    "Finding Nemo": ["Shark Tale", "Luca", "Moana"],
+    "Titanic": ["The Perfect Storm", "Poseidon", "Pearl Harbor"],
+    "Jurassic Park": ["The Good Dinosaur", "Godzilla", "The Land Before Time"],
+    "The Lord of the Rings": ["Harry Potter", "Eragon", "Willow"],
     "Ratatouille": ["Stuart Little", "Flushed Away", "Chef"],
-    "Kung Fu Panda": ["The Karate Kid", "Mulan", "Brother Bear"],
+    "Spider-Man": ["Ant-Man", "Superman", "Iron Man"],
+    "Frozen": ["Tangled", "Brave", "Ice Age"],
+    "Toy Story": ["Wreck-It Ralph", "Rango", "Despicable Me"],
+    "Jaws": ["Free Willy", "Finding Dory", "Baywatch"],
+    "Charlie and the Chocolate Factory": ["Chocolat", "Matilda", "Monsters, Inc."],
+    "E.T.": ["Men in Black", "Lilo & Stitch", "Mars Attacks!"],
+    "Up": ["Monster House", "Home Alone", "Encanto"],
     "WALL-E": ["Robots", "Big Hero 6", "The Iron Giant"],
-    "Batman": ["Superman", "Spider-Man", "Ant-Man"],
+    "Kung Fu Panda": ["The Karate Kid", "Mulan", "Brother Bear"],
+    "Batman": ["Superman", "Ant-Man", "Iron Man"],
+    "The Little Mermaid": ["Moana", "Luca", "Aquaman"],
+    "Bee Movie": ["A Bug's Life", "Antz", "The Ant Bully"],
     "Star Wars": ["Star Trek", "Guardians of the Galaxy", "Galaxy Quest"],
     "It": ["Saw", "Halloween", "Child's Play"],
+    "Cars": ["Turbo", "Planes", "Transformers"],
+    "The Princess and the Frog": ["Tangled", "Enchanted", "Shrek"],
+    "Dumbo": ["Horton Hears a Who!", "Planes", "The Jungle Book"],
     "King Kong": ["Godzilla", "Tarzan", "Jumanji"],
+    "The Wizard of Oz": ["Twister", "Narnia", "Madagascar", "Enchanted"],
+    "Aladdin": ["Sinbad", "Prince of Persia", "Mulan"],
+    "Hotel Transylvania": ["Twilight", "The Addams Family", "The Grand Budapest Hotel"],
+    "Winnie the Pooh": ["Paddington", "Yogi Bear", "Brother Bear"],
     "Ghostbusters": ["Casper", "Beetlejuice", "The Haunted Mansion"],
-    "Italy": ["Greece", "Spain", "Portugal"],
-    "Mexico": ["Spain", "Peru", "Colombia"],
-    "Germany": ["Czechia", "Belgium", "Netherlands"],
-    "Switzerland": ["Austria", "Belgium", "Germany"],
-    "Canada": ["Finland", "Sweden", "Norway"],
+    "Lady and the Tramp": ["101 Dalmatians", "The Aristocats", "Bolt"],
+    "Back to the Future": ["The Terminator", "Groundhog Day", "Click"],
+    "Inside Out": ["Soul", "Megamind", "Turning Red"],
+    "Cast Away": ["Life of Pi", "Robinson Crusoe", "The Blue Lagoon"],
+    "Interstellar": ["Gravity", "The Martian", "Apollo 13"],
+    "The Matrix": ["Alice in Wonderland", "Men in Black", "Limitless"],
+    "Forrest Gump": ["Rocky", "Chariots of Fire", "Big"],
+    "Narnia": ["Harry Potter", "Monsters, Inc.", "The Golden Compass"],
+    "How to Train Your Dragon": ["Raya and the Last Dragon", "Shrek", "Mulan"],
+    "School of Rock": ["Grease", "Camp Rock", "Coco"],
+    "Charlotte's Web": ["Babe", "Spider-Man", "Chicken Run", "Arachnophobia"],
+    "Cinderella": ["Sleeping Beauty", "Enchanted", "Beauty and the Beast"],
+    # countries
+    "Italy": ["Greece", "Spain", "Portugal", "Malta"],
+    "France": ["Italy", "Belgium", "Austria", "Portugal"],
+    "Japan": ["South Korea", "China", "Vietnam", "Taiwan"],
+    "Mexico": ["Spain", "Colombia", "Argentina", "Chile"],
+    "Australia": ["New Zealand", "South Africa", "Fiji", "Papua New Guinea"],
+    "Canada": ["Finland", "Sweden", "Norway", "Czechia"],
+    "China": ["Japan", "Vietnam", "South Korea", "Mongolia"],
+    "Germany": ["Czechia", "Belgium", "Netherlands", "Poland"],
+    "Egypt": ["Morocco", "Jordan", "Saudi Arabia"],
+    "Ireland": ["Scotland", "Wales", "England"],
+    "Switzerland": ["Austria", "Belgium", "Germany", "Slovenia"],
+    "Netherlands": ["Denmark", "Belgium", "Sweden"],
+    "Brazil": ["Argentina", "Portugal", "Uruguay"],
+    "Spain": ["Portugal", "Mexico", "Argentina", "Cuba"],
+    "USA": ["Canada", "United Kingdom", "Mexico", "Philippines", "Belgium", "Argentina"],
+    "United Kingdom": ["Ireland", "France", "Austria", "Portugal", "Belgium"],
+    "India": ["Thailand", "Malaysia", "Kenya"],
+    "New Zealand": ["Australia", "Wales", "South Africa", "Argentina"],
+    "Sri Lanka": ["Thailand", "Vietnam", "Malaysia"],
+    "Iceland": ["Norway", "Finland", "Denmark", "Sweden"],
+    "Peru": ["Nepal", "Brazil", "Mongolia", "Costa Rica"],
+    "Russia": ["Poland", "Finland", "Romania", "Bulgaria"],
+    "Indonesia": ["Malaysia", "Thailand", "Maldives"],
+    "Turkey": ["Greece", "Lebanon", "Bulgaria"],
+    "Finland": ["Norway", "Sweden", "Canada", "Denmark"],
+    # words
     "Sunflower": ["Daisy", "Sunset", "Daylight"],
+    "Firefly": ["Fireball", "Housefly", "Campfire"],
+    "Starfish": ["Jellyfish", "Stardust", "Swordfish"],
+    "Butterfly": ["Buttercup", "Dragonfly", "Butterscotch"],
+    "Rainbow": ["Raindrop", "Crossbow", "Rainstorm"],
+    "Football": ["Footprint", "Basketball", "Footstep"],
+    "Sunglasses": ["Sunscreen", "Hourglass", "Sunlight"],
+    "Pancake": ["Cupcake", "Cheesecake", "Saucepan"],
+    "Horseshoe": ["Horseback", "Snowshoe", "Horsepower"],
+    "Keyhole": ["Keyboard", "Pothole", "Keychain"],
+    "Moonlight": ["Moonwalk", "Flashlight", "Moonstone"],
+    "Doghouse": ["Treehouse", "Bulldog", "Greenhouse"],
     "Snowman": ["Snowboard", "Snowball", "Snowflake"],
-    "Catfish": ["Goldfish", "Dogfish", "Swordfish"],
     "Raincoat": ["Umbrella", "Overcoat", "Rainstorm"],
+    "Catfish": ["Goldfish", "Dogfish", "Swordfish"],
+    "Handbag": ["Handshake", "Backpack", "Handmade"],
+    "Peanut butter": ["Peanut brittle", "Buttercup", "Butterscotch"],
+    "Honeymoon": ["Honeycomb", "Moonshine", "Honeydew"],
+    "Cowboy": ["Cowbell", "Cowgirl", "Tomboy"],
+    "Seahorse": ["Seashell", "Racehorse", "Seaweed"],
+    "Eggplant": ["Eggshell", "Houseplant", "Eggnog"],
+    "Earring": ["Earphone", "Keyring", "Eardrum"],
+    "Buttermilk": ["Butterscotch", "Milkshake", "Buttercup"],
+    "Rainforest": ["Rainstorm", "Evergreen", "Rainwater"],
+}
+# Answers a viewer could defend from the same emojis: never a wrong answer there (check_quiz.py stops them).
+ALSO_FITS = {
+    "The Lion King": ["Narnia"], "Finding Nemo": ["Finding Dory"], "Jurassic Park": ["Jurassic World", "The Lost World", "King Kong"],
+    "The Lord of the Rings": ["The Hobbit"], "Spider-Man": ["Charlotte's Web", "Venom"], "Frozen": ["Snow White", "The Snow Queen"],
+    "Toy Story": ["The Lego Movie", "Lightyear"], "Jaws": ["The Meg", "The Shallows"], "Batman": ["Dracula", "Morbius"],
+    "Charlie and the Chocolate Factory": ["Wonka"], "E.T.": ["Home", "Close Encounters"], "The Little Mermaid": ["Splash", "Aquamarine"],
+    "Bee Movie": ["Maya the Bee", "The Beekeeper"], "Cars": ["Back to the Future", "Speed Racer"], "The Wizard of Oz": ["Wicked"],
+    "King Kong": ["Planet of the Apes"], "Winnie the Pooh": ["Christopher Robin"], "Hotel Transylvania": ["Dracula"],
+    "Back to the Future": ["Hot Tub Time Machine", "The Time Machine"], "Inside Out": ["The Emoji Movie"], "Interstellar": ["Contact", "Event Horizon"],
+    "Narnia": ["The Wizard of Oz"], "How to Train Your Dragon": ["Eragon", "Pete's Dragon"], "School of Rock": ["High School Musical"],
+    "China": ["Taiwan", "Singapore", "Malaysia"],                      # pandas in their zoos, dumplings, red envelopes
+    "Egypt": ["Sudan"],                                                # more pyramids than Egypt
+    "Brazil": ["Colombia", "Costa Rica"], "Ireland": ["Northern Ireland"],
+    "United Kingdom": ["Denmark", "Canada", "England"],                # bearskin guards and a crown there too
+    "India": ["Sri Lanka", "Bangladesh", "Nepal"], "Sri Lanka": ["India", "Bangladesh", "Nepal", "South Africa", "Kenya"],
+    "Iceland": ["New Zealand", "Chile", "Japan"],                      # volcanoes, glaciers and hot springs
+    "Peru": ["Bolivia", "Ecuador", "Chile", "Argentina", "Colombia"],  # llamas in the Andes
+    "Russia": ["Ukraine", "Belarus"], "Indonesia": ["Ecuador", "Philippines", "Fiji"], "Turkey": ["Egypt"], "Finland": ["Estonia"],
+    "Sunflower": ["Sunshine"], "Football": ["Soccer", "Kickball"], "Moonlight": ["Night light", "Nightlight"], "Doghouse": ["Kennel"],
+    "Handbag": ["Purse"], "Peanut butter": ["Butternut"], "Cowboy": ["Milkman"], "Rainbow": ["Bow"], "Sunglasses": ["Glasses"],
 }

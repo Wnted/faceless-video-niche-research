@@ -28,7 +28,7 @@ PRIOR_N = 4  # a dim prior steers picks until every prior option has this many r
 # 2026-12-23: engaged share of views emoji 45-55% (n=4), flags 21-42% (n=4): a direction, not proof.
 FORMAT_PRIOR = {"emoji": 0.65, "worksheet": 0.60, "listfill": 0.45, "flags": 0.25}
 # quiz channel "format" arm: untested formats get 2 tries each first, then Thompson sampling + EXPLORE
-QUIZ_FORMATS = ["flags", "emoji", "fakeflag", "listfill", "worksheet", "clues"]
+QUIZ_FORMATS = ["flags", "emoji", "fakeflag", "listfill", "worksheet", "clues", "findit"]
 # Retired 2026-12-23, never offered to the loop, so exploration cannot pick them either: trivia averaged 529 views (n=5)
 # against 982-1,168 for the other formats. They still render with make_video --format (smoke test, quiz_es / quiz_pt).
 RETIRED_FORMATS = ["trivia", "thisorthat", "genius"]
@@ -50,7 +50,11 @@ QUIZ_DEFAULTS = {"voice": "af_bella", "count": "4", "music": "bed", "hook_style"
 # weights.json scores it.
 TESTS = {"bible_theme": dict(share=0.3, n=8, format="worksheet", packs="bible_"),        # Bible with a named theme
          "unscramble": dict(share=0.3, n=8, format="worksheet", packs="unscramble_"),    # unscramble 10 countries
-         "clues": dict(share=0.3, n=8, format="clues", packs=None)}                      # guess the country from 3 clues
+         "clues": dict(share=0.3, n=8, format="clues", packs=None),                      # guess the country from 3 clues
+         "find_it": dict(share=0.15, n=8, format="findit", packs=None, only=True)}       # one-round picture puzzles (find_it.py)
+# "only": the format is not in the normal draw until its n Shorts were made, or "untested first" would push it past its share.
+# find_it is judged by hand at 15 uploads: drop it if no Short passed 3,000 views at 72 h AND its engaged share is below emoji's,
+# else go on to 30; two or more over 3,000: double the share. With n=15 a weak hit rate can still be missed.
 LEN_BAND, LEN_PEERS = 1.35, 3  # retention is compared with videos of 1/1.35 to 1.35x the length, if at least 3 have data
 
 
@@ -97,6 +101,13 @@ def pick_test(made, rng=random):
         if x < TESTS[name]["share"]: return name
         x -= TESTS[name]["share"]
     return None
+
+
+def draw_formats(made):
+    """QUIZ_FORMATS for the normal draw: without formats whose "only" test is still running."""
+    done = [(m.get("arms") or {}).get("test") for m in made]
+    busy = {t["format"] for name, t in TESTS.items() if t.get("only") and done.count(name) < t["n"]}
+    return [f for f in QUIZ_FORMATS if f not in busy]
 
 
 def quiz_arms(rng=random, channel="quiz"):

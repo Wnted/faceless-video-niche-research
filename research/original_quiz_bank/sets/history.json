@@ -13,7 +13,7 @@
   "difficulty": 1,
   "why": "The birds scattered so well under fire that the first attempt was called off within days.",
   "source": "https://en.wikipedia.org/wiki/Emu_War",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -29,8 +29,8 @@
   "answer": "A volcanic eruption",
   "difficulty": 1,
   "why": "Plaster poured into hollows in the hardened ash revealed how victims lay when they died.",
-  "source": "https://archaeology.org/issues/online/features/pompeiis-dead-reimagined/",
-  "checked": "2026-12-22",
+  "source": "https://en.wikipedia.org/wiki/Pompeii",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -47,7 +47,7 @@
   "difficulty": 1,
   "why": "Homer's Iliad never tells this famous part, because the poem ends before the city falls.",
   "source": "https://en.wikipedia.org/wiki/Trojan_Horse",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -63,8 +63,8 @@
   "answer": "Tea",
   "difficulty": 1,
   "why": "The cargo belonged to a British company but was grown in China, and some was green.",
-  "source": "https://www.bostonteapartyship.com/tea-blog/types-of-teas-destroyed",
-  "checked": "2026-12-22",
+  "source": "https://www.history.com/articles/boston-tea-party-surprising-facts",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -79,10 +79,11 @@
   ],
   "answer": "Stale urine",
   "difficulty": 1,
-  "why": "It breaks down into ammonia, which cuts through grease, and Emperor Vespasian even taxed it.",
-  "source": "https://www.thecollector.com/human-urine-valuable-historical-commodity/",
-  "checked": "2026-12-22",
-  "hard_to_guess": false
+  "why": "Launderers used its ammonia to clean and whiten woollen togas, and Emperor Vespasian even taxed it.",
+  "source": "https://en.wikipedia.org/wiki/Clothing_in_ancient_Rome",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Urine_tax"
  },
  {
   "id": "history-06",
@@ -98,7 +99,7 @@
   "difficulty": 1,
   "why": "A storage tank burst, and the first wave may have moved at 35 miles per hour.",
   "source": "https://en.wikipedia.org/wiki/Great_Molasses_Flood",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -115,7 +116,7 @@
   "difficulty": 1,
   "why": "He had barely read his note about new travel rules, and crowds rushed to the border.",
   "source": "https://en.wikipedia.org/wiki/G%C3%BCnter_Schabowski",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -131,8 +132,8 @@
   "answer": "Dried herbs",
   "difficulty": 1,
   "why": "They blamed disease on foul air, so pleasant scents seemed like sensible protection.",
-  "source": "https://www.nationalgeographic.com/history/article/plague-doctors-beaked-masks-coronavirus",
-  "checked": "2026-12-22",
+  "source": "https://en.wikipedia.org/wiki/Plague_doctor_costume",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -147,9 +148,9 @@
   ],
   "answer": "Cats",
   "difficulty": 1,
-  "why": "Worshippers bought them as temple offerings, so priests killed some just to supply the trade.",
-  "source": "https://museums.bristol.gov.uk/narratives.php?irn=11314",
-  "checked": "2026-12-22",
+  "why": "Many were bred just to become temple offerings, and studies show some animal bundles were fakes.",
+  "source": "https://en.wikipedia.org/wiki/Animal_mummy",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -165,8 +166,8 @@
   "answer": "The Eiffel Tower",
   "difficulty": 1,
   "why": "The buyer was reportedly too embarrassed to report it, so Victor Lustig came back to try again.",
-  "source": "https://www.smithsonianmag.com/history/the-smoothest-con-man-that-ever-lived-29861908/",
-  "checked": "2026-12-22",
+  "source": "https://en.wikipedia.org/wiki/Victor_Lustig",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -183,7 +184,7 @@
   "difficulty": 1,
   "why": "Police even questioned Pablo Picasso, but the thief was a handyman who had worked there.",
   "source": "https://www.history.com/articles/the-heist-that-made-the-mona-lisa-famous",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -199,9 +200,10 @@
   "answer": "Nothing at all",
   "difficulty": 1,
   "why": "Our word gymnasium comes from the Greek word gymnos, which means naked.",
-  "source": "https://www.open.edu/openlearn/history-the-arts/the-ancient-olympics-bridging-past-and-present/content-section-4",
-  "checked": "2026-12-22",
-  "hard_to_guess": false
+  "source": "https://en.wikipedia.org/wiki/Ancient_Olympic_Games",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Gymnasium_(ancient_Greece)"
  },
  {
   "id": "history-13",
@@ -215,9 +217,9 @@
   ],
   "answer": "Horned helmets",
   "difficulty": 1,
-  "why": "Costumes made for a Wagner opera in 1876 helped plant that picture in our heads.",
+  "why": "Costumes made for Wagner operas in the 1870s helped plant that picture in our heads.",
   "source": "https://www.history.com/articles/did-vikings-really-wear-horned-helmets",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -234,7 +236,7 @@
   "difficulty": 1,
   "why": "The most prized striped petals were caused by a virus that slowly weakened the plant.",
   "source": "https://en.wikipedia.org/wiki/Tulip_breaking_virus",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -250,8 +252,8 @@
   "answer": "Pigeons",
   "difficulty": 1,
   "why": "Cher Ami, badly wounded in service, received a French medal and is kept at the Smithsonian.",
-  "source": "https://www.si.edu/object/cher-ami:nmah_425415",
-  "checked": "2026-12-22",
+  "source": "https://en.wikipedia.org/wiki/Cher_Ami",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -267,8 +269,8 @@
   "answer": "A bakery",
   "difficulty": 1,
   "why": "The Lord Mayor scoffed at the danger and put off pulling down houses, so the blaze spread.",
-  "source": "https://www.thegazette.co.uk/all-notices/content/103806",
-  "checked": "2026-12-22",
+  "source": "https://en.wikipedia.org/wiki/Great_Fire_of_London",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -284,8 +286,8 @@
   "answer": "Alcohol sales",
   "difficulty": 1,
   "why": "Doctors could still legally prescribe whiskey, as long as they held a special government permit.",
-  "source": "https://www.smithsonianmag.com/history/during-prohibition-your-doctor-could-write-you-prescription-booze-180947940/",
-  "checked": "2026-12-22",
+  "source": "https://en.wikipedia.org/wiki/Prohibition_in_the_United_States",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -302,7 +304,7 @@
   "difficulty": 1,
   "why": "City leaders thought more of it was the cure, so they hired musicians and built a stage.",
   "source": "https://www.history.com/articles/what-was-the-dancing-plague-of-1518",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -317,10 +319,11 @@
   ],
   "answer": "Pineapple",
   "difficulty": 2,
-  "why": "The same one was sent back the next day and hired out again until it finally rotted.",
-  "source": "https://www.ianvisits.co.uk/articles/when-lononders-would-rent-pineapples-instead-of-eating-them-36529",
-  "checked": "2026-12-22",
-  "hard_to_guess": false
+  "why": "The same fruit was put on show again and again until it finally began to rot.",
+  "source": "https://en.wikipedia.org/wiki/Pineapple_mania",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Pineapple"
  },
  {
   "id": "history-20",
@@ -336,7 +339,7 @@
   "difficulty": 2,
   "why": "Zanzibar had about 500 people killed or wounded, while the winners had one injured sailor.",
   "source": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -351,9 +354,9 @@
   ],
   "answer": "Ear",
   "difficulty": 2,
-  "why": "Captain Jenkins lost his in 1731, but a historian only coined the war's name in 1858.",
+  "why": "Captain Jenkins said Spanish coast guards cut his off, and politicians used the story to demand war.",
   "source": "https://en.wikipedia.org/wiki/War_of_Jenkins%27_Ear",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -370,7 +373,7 @@
   "difficulty": 2,
   "why": "The microphone went in its ear canal, but the agency decided the idea was impractical.",
   "source": "https://en.wikipedia.org/wiki/Acoustic_Kitty",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -385,11 +388,12 @@
   ],
   "answer": "Stop counterfeit money",
   "difficulty": 2,
-  "why": "Nearly a third of the cash in circulation was fake, and bodyguard duty came decades later.",
-  "source": "https://www.secretservice.gov/about/history",
-  "checked": "2026-12-22",
+  "why": "At least a third of the nation's cash was reportedly fake, and bodyguard duty came decades later.",
+  "source": "https://en.wikipedia.org/wiki/United_States_Secret_Service",
+  "checked": "2026-12-23",
   "hard_to_guess": true,
-  "common_wrong": "Protect the president"
+  "common_wrong": "Protect the president",
+  "source2": "https://en.wikipedia.org/wiki/Counterfeit_United_States_currency"
  },
  {
   "id": "history-24",
@@ -405,7 +409,7 @@
   "difficulty": 2,
   "why": "Cut off from cola syrup, its makers used leftovers such as whey and apple pulp.",
   "source": "https://en.wikipedia.org/wiki/Fanta",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -420,9 +424,9 @@
   ],
   "answer": "A corpse",
   "difficulty": 2,
-  "why": "It was the body of an earlier pope, dressed in robes and propped up on a throne.",
+  "why": "It was an earlier pope's body, propped up on a throne while a deacon answered for him.",
   "source": "https://en.wikipedia.org/wiki/Cadaver_Synod",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -437,9 +441,9 @@
   ],
   "answer": "A pig",
   "difficulty": 2,
-  "why": "The hangman's receipt was recorded, but tales of it wearing human clothes may be pure invention.",
-  "source": "https://www.executedtoday.com/2013/01/09/1386-the-sow-of-falaise-seeing-justice-done-podcast/",
-  "checked": "2026-12-22",
+  "why": "The animal had attacked and killed a child, and its execution was later painted on a church wall.",
+  "source": "https://en.wikipedia.org/wiki/Animal_trial",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -455,8 +459,8 @@
   "answer": "Australia",
   "difficulty": 2,
   "why": "Harold Holt was never found, and a Melbourne swimming pool was later named in his memory.",
-  "source": "https://www.naa.gov.au/explore-collection/australias-prime-ministers/harold-holt/after-office",
-  "checked": "2026-12-22",
+  "source": "https://en.wikipedia.org/wiki/Harold_Holt",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -472,8 +476,8 @@
   "answer": "Britain",
   "difficulty": 2,
   "why": "Tales of mobs rioting to get their lost days back are now considered mostly a myth.",
-  "source": "https://www.historic-uk.com/HistoryUK/HistoryofBritain/Give-us-our-eleven-days/",
-  "checked": "2026-12-22",
+  "source": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -490,7 +494,7 @@
   "difficulty": 2,
   "why": "The name Nils Olav passes from bird to bird, and in 2023 its holder became a general.",
   "source": "https://en.wikipedia.org/wiki/Nils_Olav",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -507,7 +511,7 @@
   "difficulty": 2,
   "why": "Wojtek got a paybook and serial number to get around rules against taking animals along.",
   "source": "https://en.wikipedia.org/wiki/Wojtek_(bear)",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -522,9 +526,9 @@
   ],
   "answer": "A terrible stink",
   "difficulty": 2,
-  "why": "Curtains were soaked in chemicals to hide it, and a sewer funding law passed in 18 days.",
-  "source": "https://www.londonmuseum.org.uk/collections/london-stories/great-stink-of-1858/",
-  "checked": "2026-12-22",
+  "why": "Curtains were soaked in chemicals to hide it, and a law to clean the river passed within weeks.",
+  "source": "https://en.wikipedia.org/wiki/Great_Stink",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -541,7 +545,7 @@
   "difficulty": 2,
   "why": "The disaster was ruled an act of God, so the brewery paid the victims' families nothing.",
   "source": "https://www.history.com/articles/london-beer-flood",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -556,9 +560,9 @@
   ],
   "answer": "Bats",
   "difficulty": 2,
-  "why": "Some armed ones escaped in 1943 and burned part of a brand new American airfield.",
+  "why": "Some armed ones escaped in 1943 and set an American airfield on fire by accident.",
   "source": "https://en.wikipedia.org/wiki/Bat_bomb",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -573,9 +577,9 @@
   ],
   "answer": "Wake people for work",
   "difficulty": 2,
-  "why": "Most tapped windows with long poles, but Mary Smith shot dried peas through a tube.",
+  "why": "Many tapped upstairs windows with long sticks, but Mary Smith shot dried peas through a tube.",
   "source": "https://en.wikipedia.org/wiki/Knocker-up",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -590,9 +594,9 @@
   ],
   "answer": "Green",
   "difficulty": 2,
-  "why": "Matilda Scheurer, who dusted fake leaves with the same powder, died of poisoning at 19.",
-  "source": "https://www.theparisreview.org/blog/2018/05/02/scheeles-green-the-color-of-fake-foliage-and-death/",
-  "checked": "2026-12-22",
+  "why": "A young worker, who dusted fake leaves with the same pigment, died of arsenic poisoning in 1861.",
+  "source": "https://en.wikipedia.org/wiki/Scheele's_green",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -609,7 +613,7 @@
   "difficulty": 2,
   "why": "Painter Edward Burne-Jones reportedly held a garden funeral for his tube when he found out.",
   "source": "https://en.wikipedia.org/wiki/Mummy_brown",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -624,9 +628,9 @@
   ],
   "answer": "His horse",
   "difficulty": 2,
-  "why": "The favorite already had a marble stall, an ivory manger and slaves of its own.",
+  "why": "The favorite was said to have a marble stable, an ivory manger and servants of its own.",
   "source": "https://en.wikipedia.org/wiki/Incitatus",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -642,8 +646,8 @@
   "answer": "He said it was too low",
   "difficulty": 2,
   "why": "The pirates wanted 20 talents, he promised 50, and he later had them crucified.",
-  "source": "https://www.livius.org/sources/content/plutarch/plutarchs-caesar/caesar-and-the-pirates/",
-  "checked": "2026-12-22",
+  "source": "https://www.history.com/articles/julius-caesar-pirate-kidnap-legend",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -659,10 +663,11 @@
   "answer": "The first Moon landing",
   "difficulty": 3,
   "why": "Giza's biggest monument was already about 2,500 years old when she died in 30 BC.",
-  "source": "https://www.iflscience.com/cleopatra-lived-closer-in-time-to-the-artemis-ii-launch-than-to-the-construction-of-the-pyramids-83380",
-  "checked": "2026-12-22",
+  "source": "https://en.wikipedia.org/wiki/Cleopatra",
+  "checked": "2026-12-23",
   "hard_to_guess": true,
-  "common_wrong": "Building the Great Pyramid"
+  "common_wrong": "Building the Great Pyramid",
+  "source2": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
  },
  {
   "id": "history-40",
@@ -677,10 +682,11 @@
   "answer": "Teaching at Oxford",
   "difficulty": 3,
   "why": "Lessons there date back to at least 1096, more than two centuries before Tenochtitlan was founded.",
-  "source": "https://www.smithsonianmag.com/smart-news/university-oxford-older-than-aztec-empire-other-facts-will-change-your-perspective-history-1529607/",
-  "checked": "2026-12-22",
+  "source": "https://en.wikipedia.org/wiki/University_of_Oxford",
+  "checked": "2026-12-23",
   "hard_to_guess": true,
-  "common_wrong": "The Aztec capital"
+  "common_wrong": "The Aztec capital",
+  "source2": "https://en.wikipedia.org/wiki/Tenochtitlan"
  },
  {
   "id": "history-41",
@@ -694,10 +700,11 @@
   ],
   "answer": "Sticky rice",
   "difficulty": 3,
-  "why": "Its starch keeps the lime crystals small, which makes the joints stronger and more water resistant.",
+  "why": "Its starch limits how far the lime crystals grow, which makes the mortar more compact and stronger.",
   "source": "https://en.wikipedia.org/wiki/Sticky_rice_mortar",
-  "checked": "2026-12-22",
-  "hard_to_guess": false
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://pubmed.ncbi.nlm.nih.gov/20455571/"
  },
  {
   "id": "history-42",
@@ -712,9 +719,10 @@
   "answer": "In a car",
   "difficulty": 3,
   "why": "The official winner was hardly cleaner, since his trainers gave him strychnine and brandy.",
-  "source": "https://www.smithsonianmag.com/history/how-the-1904-marathon-became-one-of-the-weirdest-olympic-events-of-all-time-14910747/",
-  "checked": "2026-12-22",
-  "hard_to_guess": false
+  "source": "https://en.wikipedia.org/wiki/Fred_Lorz",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon"
  },
  {
   "id": "history-43",
@@ -747,25 +755,25 @@
   "answer": "Indonesia",
   "difficulty": 3,
   "why": "The gloomy weather kept Mary Shelley indoors by Lake Geneva, where she dreamed up Frankenstein.",
-  "source": "https://scied.ucar.edu/learning-zone/how-climate-works/mount-tambora-and-year-without-summer",
-  "checked": "2026-12-22",
+  "source": "https://en.wikipedia.org/wiki/Year_Without_a_Summer",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
   "id": "history-45",
   "theme": "History's Strange Moments",
-  "q": "What did France start building in 1918 to fool German bombers?",
+  "q": "What did astronomer Tycho Brahe lose in a 1566 sword duel?",
   "options": [
-   "A cardboard navy",
-   "A fake Paris",
-   "A painted river",
-   "An inflatable army"
+   "His left ear",
+   "His right eye",
+   "Part of his nose",
+   "Two of his fingers"
   ],
-  "answer": "A fake Paris",
+  "answer": "Part of his nose",
   "difficulty": 3,
-  "why": "The war ended before its lights and painted canvas were finished, so the trick never got tested.",
-  "source": "https://historynet.com/faux-paris-1918/",
-  "checked": "2026-12-22",
+  "why": "He wore a replacement, long said to be silver and gold, but tests showed it was really brass.",
+  "source": "https://en.wikipedia.org/wiki/Tycho_Brahe",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -781,9 +789,10 @@
   "answer": "Radar",
   "difficulty": 3,
   "why": "Pilot John Cunningham became famous as Cat's Eyes while the new gadget on his plane stayed secret.",
-  "source": "https://www.smithsonianmag.com/history/carrots-cant-help-you-see-in-the-dark-heres-how-world-war-ii-propaganda-campaign-popularized-the-myth-28812484/",
-  "checked": "2026-12-22",
-  "hard_to_guess": false
+  "source": "https://en.wikipedia.org/wiki/Carrot",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/John_Cunningham_(RAF_officer)"
  },
  {
   "id": "history-47",
@@ -799,7 +808,7 @@
   "difficulty": 3,
   "why": "Heated qualifying matches lit the fuse, but the real quarrel was over land and migrants.",
   "source": "https://en.wikipedia.org/wiki/Football_War",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -814,9 +823,9 @@
   ],
   "answer": "Sunlight on clouds",
   "difficulty": 3,
-  "why": "Officer Stanislav Petrov doubted the alarm because nobody starts a nuclear war with only five missiles.",
+  "why": "Officer Stanislav Petrov doubted the alarm because he expected a real attack to be massive, not five missiles.",
   "source": "https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -832,8 +841,8 @@
   "answer": "Beer and bread",
   "difficulty": 3,
   "why": "Burials this respectful helped convince archaeologists that the builders were paid workers, not slaves.",
-  "source": "https://www.cbc.ca/news/science/tombs-suggest-pyramids-not-built-by-slaves-1.965867",
-  "checked": "2026-12-22",
+  "source": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  },
  {
@@ -848,9 +857,9 @@
   ],
   "answer": "A wheel of cheese",
   "difficulty": 3,
-  "why": "All 1,400 pounds vanished in about two hours, but the smell hung around for much longer.",
-  "source": "https://www.whitehousehistory.org/photos/the-great-cheese-by-peter-waddell",
-  "checked": "2026-12-22",
+  "why": "The 1,400 pound gift had sat in the White House for years, and its smell lingered for days.",
+  "source": "https://en.wikipedia.org/wiki/First_inauguration_of_Andrew_Jackson",
+  "checked": "2026-12-23",
   "hard_to_guess": false
  }
 ]

@@ -6,7 +6,7 @@
  "pattern": "hidden_story",
  "hook_text": "A WAR MACHINE IN YOUR KITCHEN",
  "thumb_text": "The Microwave, Explained",
- "hook": "The microwave oven in your kitchen is a piece of Second World War radar. It was discovered by accident, when a candy bar melted in an engineer's pocket. That engineer had left school at twelve. And the first model weighed about as much as a grand piano. Here is how it happened.",
+ "hook": "The microwave oven in your kitchen is a piece of Second World War radar. The story says it was discovered by accident, when a candy bar melted in an engineer's pocket. That engineer had left school at twelve. And the first model was as tall as a person and weighed 750 pounds. Here is how it happened.",
  "description": "The microwave oven began as a radar part that helped win a war. This video explains how a self taught engineer noticed his candy bar melting, why the first microwave was the size of a fridge, how the oven really heats food, why metal sparks, and how you can use leftover chocolate to measure the speed of light.",
  "chapters": [
   {
@@ -53,7 +53,7 @@
      "visual2": "old radio parts"
     },
     {
-     "text": "After the navy, he joined a young electronics company near Boston. It was called Raytheon.",
+     "text": "Later, in 1925, he joined a young electronics company near Boston. It would soon be called Raytheon.",
      "visual": "boston skyline",
      "visual2": "old office building"
     },
@@ -98,27 +98,27 @@
      "visual2": "atlantic ocean"
     },
     {
-     "text": "Raytheon was one of the companies asked to make them. At first, they were built slowly, by hand, by skilled machinists.",
+     "text": "Raytheon was one of the companies asked to make them. At first, the parts were cut from solid copper bars with great precision, and that was slow.",
      "visual": "factory workers",
      "visual2": "machinist"
     },
     {
-     "text": "The demand was enormous. Radar with these tiny waves could spot a submarine on the surface at night, or a bomber far out over the sea.",
+     "text": "The demand was enormous. Radar with these tiny waves could be small enough for a night fighter, and it could help a plane find a submarine on the surface.",
      "visual": "submarine",
      "visual2": "night sea"
     },
     {
-     "text": "Handmade magnetrons could not keep up. The war needed thousands, not dozens.",
+     "text": "Raytheon was making about a hundred magnetrons a day. The war needed far more than that.",
      "visual": "workshop",
      "visual2": "handmade metal"
     },
     {
-     "text": "Spencer found a way to stamp the parts instead of carving them. According to company histories, output rose to about 2,600 magnetrons a day.",
+     "text": "Spencer found a way to build the part from thin layers of metal instead of solid copper, and he made the wiring simpler. Output rose to about 2,600 magnetrons a day.",
      "visual": "assembly line",
      "visual2": "factory production"
     },
     {
-     "text": "His radar parts ended up in planes and ships across the war.",
+     "text": "By the end of the war, Raytheon had built about eighty percent of all magnetrons.",
      "visual": "navy radar",
      "visual2": "warship"
     },
@@ -138,22 +138,22 @@
      "visual2": "old electronics"
     },
     {
-     "text": "He reached into his pocket and found that the candy bar he was carrying had melted into a sticky mess.",
+     "text": "He noticed that the candy bar in his pocket had melted, although nothing around him seemed hot.",
      "visual": "melted chocolate",
      "visual2": "candy bar"
     },
     {
-     "text": "Other engineers had probably noticed odd warmth near the equipment before. Spencer did something different. He got curious.",
+     "text": "He was not the first to notice something like this near the equipment. But Spencer did something different. He got curious and investigated it.",
      "visual": "curious man",
      "visual2": "engineer thinking"
     },
     {
-     "text": "He sent someone out for a bag of popcorn kernels and held them near the magnetron. They started to pop and fly around the lab.",
+     "text": "He took some popcorn kernels and held them near the magnetron. They popped, and that made them the first microwave popcorn in the world.",
      "visual": "popcorn popping",
      "visual2": "popcorn kernels"
     },
     {
-     "text": "Then, the story says, the team tried an egg. It shook, heated up from the inside, and burst, splattering a colleague who leaned in for a closer look.",
+     "text": "Then, the story says, came an egg. It was put in a kettle with the magnetron above it, and it exploded in the face of a colleague who was looking in.",
      "visual": "egg cracking",
      "visual2": "broken egg"
     },
@@ -173,7 +173,7 @@
      "visual2": "old paper"
     },
     {
-     "text": "Spencer reportedly received only a small token payment for it, like other company engineers of the time. He ended up with well over 100 patents.",
+     "text": "Spencer got no royalties. He was paid a single token sum of two dollars, the same as other company inventors of the time. He ended up with well over 100 patents.",
      "visual": "dollar bill",
      "visual2": "old coins"
     },
@@ -193,12 +193,12 @@
      "visual2": "old appliance"
     },
     {
-     "text": "It stood nearly as tall as a person, and it weighed around 750 pounds, roughly 340 kilograms. That is about the weight of a grand piano.",
+     "text": "It stood about six feet tall, nearly two metres, and it weighed around 750 pounds, roughly 340 kilograms. That is about as much as two and a half small upright pianos.",
      "visual": "grand piano",
      "visual2": "refrigerator"
     },
     {
-     "text": "It needed water pipes to cool the magnetron. And it cost several thousand dollars at a time when that could buy a car.",
+     "text": "It needed water to cool the magnetron. And it cost thousands of dollars. Different accounts say three thousand, or five thousand.",
      "visual": "water pipes",
      "visual2": "vintage car"
     },
@@ -208,7 +208,7 @@
      "visual2": "train dining car"
     },
     {
-     "text": "In 1955, an appliance maker called Tappan offered one of the first microwave ovens meant for homes. It cost about 1,300 dollars, so very few families bought one.",
+     "text": "In 1955, an appliance maker called Tappan showed one of the first microwave ovens meant for homes. It cost about 1,250 dollars, so sales were limited.",
      "visual": "1950s family",
      "visual2": "vintage advertisement"
     },
@@ -228,12 +228,12 @@
      "visual2": "1960s kitchen"
     },
     {
-     "text": "That was still a lot of money, but it was small enough to fit on a kitchen counter. Over the next decades, the price kept falling.",
+     "text": "That was still a lot of money, but it was small enough to fit on a kitchen counter. By the 1980s, prices were falling quickly.",
      "visual": "kitchen counter",
      "visual2": "modern kitchen"
     },
     {
-     "text": "Today the microwave is in most homes in many countries, and it is one of the cheapest appliances you can buy.",
+     "text": "In 1997, more than nine out of ten American households owned one. Today the microwave is a common kitchen appliance in many countries.",
      "visual": "microwave oven",
      "visual2": "home kitchen"
     },
@@ -263,7 +263,7 @@
      "visual2": "water close up"
     },
     {
-     "text": "The waves only reach a few centimetres into food. The middle heats up later, as heat spreads inward from the outer layer, just like in a normal oven.",
+     "text": "The waves only reach a centimetre or a few into food. The middle heats up later, as heat spreads inward from the outer layer, just like in a normal oven.",
      "visual": "cut steak",
      "visual2": "cooked food"
     },
@@ -358,7 +358,7 @@
      "visual2": "student experiment"
     },
     {
-     "text": "Physics teachers around the world use this trick in class, because it turns an abstract number into something you can see and taste.",
+     "text": "It is a well known home demonstration, and it also works with marshmallows or margarine. It turns an abstract number into something you can see and taste.",
      "visual": "teacher classroom",
      "visual2": "students laughing"
     },

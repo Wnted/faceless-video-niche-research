@@ -121,12 +121,12 @@
           "visual2": "eye closeup"
         },
         {
-          "text": "Blood is sent toward your large muscles, and away from jobs that can wait, such as digestion. That is why your mouth goes dry and your stomach feels strange.",
+          "text": "Blood is sent toward your large muscles, and away from jobs that can wait, such as digestion.",
           "visual": "running legs",
           "visual2": "stomach"
         },
         {
-          "text": "Your skin may turn pale or cold, because blood vessels near the surface tighten. Your hair can stand on end, a leftover from our furry ancestors.",
+          "text": "Your skin may turn pale or cold, because blood vessels near the surface tighten. Your hair can stand on end, probably a leftover from our furry ancestors.",
           "visual": "goosebumps",
           "visual2": "pale skin"
         },
@@ -146,7 +146,7 @@
           "visual2": "person ready"
         },
         {
-          "text": "A second wave follows more slowly. Your brain also triggers the release of cortisol, a stress hormone that peaks a few tens of minutes later.",
+          "text": "A second wave follows more slowly. Your brain also triggers the release of cortisol, a stress hormone that peaks roughly twenty minutes after the scare is over.",
           "visual": "clock ticking",
           "visual2": "hormone molecule"
         }
@@ -156,12 +156,12 @@
       "heading": "Freeze",
       "lines": [
         {
-          "text": "But there is a third response, and it is more common than you might think. Sometimes the body does not run or fight. It freezes.",
+          "text": "But there is a third response. Sometimes the body does not run or fight. It freezes.",
           "visual": "deer in headlights",
           "visual2": "still person"
         },
         {
-          "text": "Animals do it all the time. A rabbit goes still in the grass, and a still animal is harder for a predator to spot.",
+          "text": "Many animals do it. A prey animal goes still, and a still animal is harder for a predator to spot.",
           "visual": "rabbit grass",
           "visual2": "deer forest"
         },
@@ -271,7 +271,7 @@
           "visual2": "coffee cup"
         },
         {
-          "text": "Some people let out a deep sigh, laugh, or shiver as the tension goes.",
+          "text": "Some people let out a deep sigh of relief as the tension goes.",
           "visual": "deep sigh",
           "visual2": "laughing friends"
         },
@@ -296,7 +296,7 @@
           "visual2": "small steps"
         },
         {
-          "text": "That is also why avoiding what scares you tends to keep the fear alive. The brain never gets the chance to learn it is safe.",
+          "text": "That is also why therapists gently work against avoidance. If you always stay away from what scares you, your brain gets no chance to learn that it is safe.",
           "visual": "closed door",
           "visual2": "person avoiding"
         },
@@ -331,7 +331,7 @@
           "visual2": "sunlight window"
         },
         {
-          "text": "So take a slow breath in. Let it out longer than you took it in. That alone nudges your body toward calm.",
+          "text": "So take a slow breath in. Then let it out slowly, without forcing it.",
           "visual": "slow breathing",
           "visual2": "calm lake"
         },

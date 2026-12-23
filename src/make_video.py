@@ -19,7 +19,6 @@ HOOKS = ["Can you get {n} out of {n}?", "Question {k} is the hardest", "How many
 # rounds are ordered by how visible the change is, so the last one is the hardest to see
 FLAG_HOOKS = ["Can you find the wrong flag?", "Can you find all {n}?", "Find the odd flag!",
               "Round {n} is the hardest", "Spot the odd flag out!"]
-DECOYS = ["close", "old"]  # emoji arm: quiz_bank.CLOSE_DECOYS vs random decoys
 COUNTS = ["4", "6"]  # count arm (learn.QUIZ_ARMS): 4 vs 6 rounds tests the 11-30 s length data
 COUNT_FORMATS = ("trivia", "emoji")  # short rounds; the others keep their spec round count (quiz_formats.ROUNDS, flags 4)
 PLANS = {4: [("easy", 1), ("medium", 2), ("hard", 1)], 5: [("easy", 2), ("medium", 2), ("hard", 1)],
@@ -167,7 +166,7 @@ def main():
     # content tests first (learn.TESTS, fixed share until n were made), then the format prior; only when --format is not given.
     # Own rng, so the shared one gives the same video as before when no test is drawn.
     test = None if a.format or a.pack else learn.pick_test(made, random.Random(f"test:{seed}"))
-    fmt = a.format or (learn.TESTS[test]["format"] if test else None) or ("worksheet" if a.pack else None) or learn.choose({"format": [f for f in learn.QUIZ_FORMATS if QF.available(f)]}, rng,
+    fmt = a.format or (learn.TESTS[test]["format"] if test else None) or ("worksheet" if a.pack else None) or learn.choose({"format": [f for f in learn.draw_formats(made) if QF.available(f)]}, rng,
                                    prior={"format": learn.FORMAT_PRIOR})["format"]
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
@@ -192,7 +191,7 @@ def main():
             arms = learn.choose(spec, rng)
             if not any(all(r.get(k) == arms.get(k) for k in keys) for r in recent): return arms
         return arms
-    if fmt == "worksheet":  # docs/quiz-design.md section 0: 10 questions on one paper worksheet, themed pack, 60-90 s
+    if fmt == "worksheet":  # docs/quiz-design.md section 0: the whole quiz on one paper worksheet, themed pack
         try:
             import worksheet as WS
             pack = WS.find_pack(a.pack) if a.pack else WS.choose_pack(rng, recent, prefix=learn.TESTS[test]["packs"] if test else None)
@@ -204,27 +203,43 @@ def main():
             # Own rng: the shared one must not move, so ws_loop=off picks the same questions as before the arm existed.
             arms["ws_loop"] = forced.get("ws_loop") if forced.get("ws_loop") in WS.WS_LOOPS else \
                 learn.choose({"ws_loop": WS.WS_LOOPS}, random.Random(f"ws_loop:{seed}"))["ws_loop"]
+            # rows arm (worksheet only): 10 rows in 60-90 s vs 7 bigger ones in about 45 s. arms["hook"] stays the pack's title for 10.
+            arms["rows"] = forced.get("rows") if forced.get("rows") in WS.ROWS else \
+                learn.choose({"rows": WS.ROWS}, random.Random(f"rows:{seed}"))["rows"]
+            n = int(arms["rows"])
             arms["end_cta"] = end_cta()
             fp = quiz_guard(arms, fmt, pack["titles"], seed, recent)
-            qs = WS.pick_questions(pack, rng, opener=True)
-            dur = WS.build(arms["hook"], qs, arms["voice"], mp4, tts_factory(), seed, music=arms["music"],
+            qs = WS.pick_questions(pack, rng, n, opener=True)
+            title = WS.for_rows(arms["hook"], n)
+            dur = WS.build(title, qs, arms["voice"], mp4, tts_factory(), seed, music=arms["music"],
                            hook_style=arms["hook_style"], ws_loop=arms["ws_loop"], end_cta=arms["end_cta"])
-            title, desc, cap, tags = WS.meta(pack, arms["hook"], qs)
+            title, desc, cap, tags = WS.meta(pack, title, qs)
             extra = {"questions": [q["q"] for q in qs], "answers": [q["a"] for q in qs]}
         except Exception as e:  # a new format must never block the upload
             if a.format == "worksheet": raise  # smoke test: show the real error
             print("worksheet failed, making a flag quiz instead:", repr(e)); fmt, test = "flags", None
-    if fmt in QF.FORMATS:
+    if fmt == "findit":  # one-round picture puzzle, 12-15 s (find_it.py)
+        try:
+            import find_it as FI
+            k = sum((m.get("arms") or {}).get("format") == "findit" for m in made)
+            p = FI.make(forced["puzzle"], seed) if forced.get("puzzle") in FI.KINDS else FI.nth(k, seed, {r.get("hook") for r in recent})
+            arms = ab_arms({"hook": rng.choice(p["titles"]), "puzzle": p["kind"]}, False)
+            arms.pop("hook_style")  # the prompt is always spoken and on screen
+            fp = quiz_guard(arms, fmt, p["titles"], seed, recent)
+            dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, 0, rng, music=arms["music"], puzzle=p)
+            title, desc, cap, tags = format_meta(fmt, hook, name, qs, rng)
+            extra = {"questions": [p["say"]], "answers": [p["reason"]], "puzzle": {x: p[x] for x in ("kind", "seed", "px")}}
+        except Exception as e:  # a new format must never block the upload
+            if a.format: raise
+            print("findit failed, making a flag quiz instead:", repr(e)); fmt, test = "flags", None
+    elif fmt in QF.FORMATS:
         arms = ab_arms(fresh({"hook": QF.HOOKS[fmt]}, ["hook"]), fmt in COUNT_FORMATS)
         arms["end_cta"] = end_cta()
-        if fmt == "emoji":  # own rng, like end_cta
-            arms["decoys"] = forced.get("decoys") if forced.get("decoys") in DECOYS else \
-                learn.choose({"decoys": DECOYS}, random.Random(f"decoys:{seed}"))["decoys"]
         fp = quiz_guard(arms, fmt, QF.HOOKS[fmt], seed, recent)
         try:
             dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, 0, rng,
                                           n=arms.get("count"), music=arms["music"], hook_style=arms["hook_style"],
-                                          end_cta=arms["end_cta"], decoys=arms.get("decoys", "old"))
+                                          end_cta=arms["end_cta"])
             title, desc, cap, tags = format_meta(fmt, hook, name, qs, rng)
             extra = {"questions": [q["q"] for q in qs]}
             if fmt == "genius": arms["category"] = name
@@ -242,9 +257,9 @@ def main():
         dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, n=n, music=arms["music"], hook_style=arms["hook_style"],
                                   end_cta=arms["end_cta"])
         title = flag_title(hook)
-        desc = ("Find the odd flag out in every round. The last round is the hardest. Comment your score!\n\n"
-                "#flags #geography #shorts")
-        cap = f"{ended(hook)} How many did you find? 👇 #flags #geography #fyp"
+        desc = ("Find the odd flag out in every round. The last round is the hardest. "
+                f"{flags.ASK}\n\n#flags #geography #shorts")
+        cap = f"{ended(hook)} {flags.ASK} 👇 #flags #geography #fyp"
         tags = ["flags", "flag quiz", "geography", "spot the difference", "puzzle", "brain teaser", "shorts"]
         extra = {"rounds": [f"{r['name']} ({r['kind']})" for r in rounds]}
     elif fmt not in QF.FORMATS and fmt != "worksheet":  # trivia (retired, only with --format trivia)
@@ -269,12 +284,12 @@ def main():
             print("quiz ending comment_q failed, using loop:", str(e)[:160]); arms["ending"] = "loop"
             dur = render.build(qs, name, hook, voice, mp4, tts_factory(), seed, **kw)
         if arms.get("ending") == "comment_q" and not cq: arms["ending"] = "loop"
-        tag = TAGS[name]
+        tag = TAGS[name]; ask = cq["text"] if arms.get("ending") == "comment_q" else "Comment your score!"  # what the video says
         title = f"{prefixed(name + ' Quiz', hook)} {rng.choice(EMOJI)}"[:100]
-        desc = (f"{name} trivia quiz: {n} questions from easy to hard. Comment your score!\n\n"
+        desc = (f"{name} trivia quiz: {n} questions from easy to hard. {ask}\n\n"
                 f"#quiz #{tag} #shorts\n\n"
                 "Questions from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.")
-        cap = f"{ended(hook)} Comment your score 👇 #quiz #{tag} #fyp"
+        cap = f"{ended(hook)} {ask} 👇 #quiz #{tag} #fyp"
         tags = quiz_tags(name)
         extra = {"questions": [q["q"] for q in qs]}
     arms["format"] = fmt
@@ -294,34 +309,39 @@ def ended(hook):
 
 
 def format_meta(fmt, hook, name, qs, rng):
-    """title, description, TikTok caption, tags for the quiz_formats.py formats."""
+    """title, description, TikTok caption, tags for the quiz_formats.py formats. Both texts ask the question the video ends on."""
+    import quiz_formats as QF
+    ask = QF.ASK.get(fmt, "Comment your score!")
     if fmt == "emoji":
         cats = sorted({q["cat"] for q in qs})
         return (f"{prefixed('Emoji Quiz', hook)} {rng.choice(EMOJI)}"[:100],
-                f"Guess the {' / '.join(cats)} from the emojis. Comment your score!\n\n#emojiquiz #quiz #shorts",
-                f"{ended(hook)} Comment your score 👇 #emojiquiz #quiz #fyp",
+                f"Guess the {' / '.join(cats)} from the emojis. {ask}\n\n#emojiquiz #quiz #shorts",
+                f"{ended(hook)} {ask} 👇 #emojiquiz #quiz #fyp",
                 ["emoji quiz", "guess the movie", "emoji challenge", "quiz", "trivia", "brain teaser", "shorts"])
     if fmt == "thisorthat":
         return (f"{prefixed('This or That', hook)} 🤔"[:100],
-                "Pick one before the timer runs out. Every answer is fact-checked. Comment your score!\n\n#thisorthat #facts #quiz #shorts",
-                f"{ended(hook)} Comment your score 👇 #thisorthat #quiz #fyp",
+                f"Pick one before the timer runs out. Every answer is fact-checked. {ask}\n\n#thisorthat #facts #quiz #shorts",
+                f"{ended(hook)} {ask} 👇 #thisorthat #quiz #fyp",
                 ["this or that", "which is bigger", "facts", "quiz", "trivia", "would you guess", "shorts"])
     if fmt == "listfill":
         thing = qs[0]["thing"]; k = "" if str(len(qs)) in hook else f"{len(qs)} "  # the number once per title
         return (f"Guess the {k}{thing.title()}: {hook} {rng.choice(EMOJI)}"[:100],
-                f"Fill all {len(qs)} {thing} before the timer runs out. The hardest one is last. Comment your score!\n\n#quiz #{thing.replace(' ', '')} #shorts",
-                f"{ended(hook)} Comment your score 👇 #quiz #{thing.replace(' ', '')} #fyp",
+                f"Fill all {len(qs)} {thing} before the timer runs out. The hardest one is last. {ask}\n\n#quiz #{thing.replace(' ', '')} #shorts",
+                f"{ended(hook)} {ask} 👇 #quiz #{thing.replace(' ', '')} #fyp",
                 ["quiz", f"{thing} quiz", "guess the answer", "trivia", "brain teaser", "general knowledge", "shorts"])
     if fmt == "fakeflag":
         return (f"{hook} 🚩"[:100],
-                "One flag in every round is fake. Can you spot it? Which one fooled you?\n\n#flags #geography #shorts",
-                f"{ended(hook)} How many did you spot? 👇 #flags #geography #fyp",
+                f"One flag in every round is fake. Can you spot it? {ask}\n\n#flags #geography #shorts",
+                f"{ended(hook)} {ask} 👇 #flags #geography #fyp",
                 ["flags", "fake flag", "flag quiz", "geography", "spot the difference", "brain teaser", "shorts"])
     if fmt == "clues":
         return (f"{prefixed('Guess the Country', hook)} 🌍"[:100],
-                "Three clues per country, the easiest clue last. Which clue did you need? Comment your score!\n\n#geography #quiz #shorts",
-                f"{ended(hook)} Which clue gave it away? 👇 #geography #quiz #fyp",
+                f"Three clues per country, the easiest clue last. {ask}\n\n#geography #quiz #shorts",
+                f"{ended(hook)} {ask} 👇 #geography #quiz #fyp",
                 ["guess the country", "geography quiz", "country quiz", "quiz", "geography", "brain teaser", "shorts"])
+    if fmt == "findit":
+        import find_it
+        return find_it.meta(qs[0].get("kind", "odd"), hook)
     tag = TAGS.get(name, "trivia")
     return (f"{hook} {name} 🧠"[:100],
             f"One hard {name} question, 5 seconds on the clock. Comment your answer!\n\n#quiz #{tag} #shorts\n\n"

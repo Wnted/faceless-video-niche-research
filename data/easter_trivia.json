@@ -144,9 +144,9 @@
     "answer": "The hen",
     "options": [
      "The hen",
-     "The duck",
-     "The goose",
-     "The ostrich"
+     "The ostrich",
+     "The pigeon",
+     "The swan"
     ],
     "difficulty": "easy",
     "source": "https://en.wikipedia.org/wiki/Easter_egg"
@@ -188,7 +188,7 @@
     "source": "https://en.wikipedia.org/wiki/Creme_Egg"
    },
    {
-    "q": "Before store-bought dyes, the skins of which vegetable were used to color eggs red-brown?",
+    "q": "Before store-bought dyes, the skins of which vegetable were boiled with eggs to color them brown?",
     "answer": "Onions",
     "options": [
      "Onions",
@@ -226,16 +226,17 @@
     "say_answer": "a pih-sahnka"
    },
    {
-    "q": "The Guinness record for the biggest chocolate Easter egg, over 15,000 pounds, was set in which country?",
-    "answer": "Italy",
+    "q": "The first Fabergé egg for the Russian royal family, made in 1885, opened to show a golden yolk. What was inside the yolk?",
+    "answer": "A golden hen",
     "options": [
-     "Italy",
-     "Belgium",
-     "Switzerland",
-     "Brazil"
+     "A golden hen",
+     "A tiny clock",
+     "A silver rabbit",
+     "A music box"
     ],
     "difficulty": "hard",
-    "source": "https://guinnessworldrecords.com/world-records/largest-chocolate-easter-egg"
+    "source": "https://en.wikipedia.org/wiki/First_Hen_(Faberg%C3%A9_egg)",
+    "say": "The first fabber-zhay egg for the Russian royal family, made in 1885, opened to show a golden yolk. What was inside the yolk?"
    },
    {
     "q": "The first video game secret to be called an Easter egg was a hidden room in the 1980 Atari game Adventure. What did it show?",
@@ -276,7 +277,7 @@
      "Br'er Rabbit"
     ],
     "difficulty": "easy",
-    "source": "https://en.wikipedia.org/wiki/Peter_Rabbit"
+    "source": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"
    },
    {
     "q": "Which part of a rabbit's body keeps growing for its whole life?",
@@ -325,7 +326,7 @@
      "Massachusetts"
     ],
     "difficulty": "medium",
-    "source": "https://blogs.loc.gov/folklife/2016/03/easter-bunny/"
+    "source": "https://www.history.com/articles/easter-symbols"
    },
    {
     "q": "Which threatened Australian marsupial is sold as a chocolate alternative to the bunny?",
@@ -340,28 +341,29 @@
     "source": "https://en.wikipedia.org/wiki/Easter_Bilby"
    },
    {
-    "q": "In parts of Switzerland, which bird was said to bring the Easter eggs?",
-    "answer": "The cuckoo",
+    "q": "Which dwarf planet was nicknamed 'Easterbunny' before it got its official name?",
+    "answer": "Makemake",
     "options": [
-     "The cuckoo",
-     "The stork",
-     "The owl",
-     "The swan"
+     "Makemake",
+     "Pluto",
+     "Eris",
+     "Ceres"
     ],
     "difficulty": "hard",
-    "source": "https://www.bluewin.ch/en/people/why-is-it-a-bunny-that-brings-easter-eggs-li.2638342"
+    "source": "https://en.wikipedia.org/wiki/Makemake",
+    "say_answer": "mah-kay mah-kay"
    },
    {
-    "q": "In parts of the German region of Westphalia, which animal used to bring the Easter eggs?",
-    "answer": "A fox",
+    "q": "A hare does not dig a burrow. What is its simple nest, a hollow in the ground, called?",
+    "answer": "A form",
     "options": [
-     "A fox",
-     "A deer",
-     "A badger",
-     "A squirrel"
+     "A form",
+     "A lodge",
+     "A drey",
+     "A holt"
     ],
     "difficulty": "hard",
-    "source": "https://www.bluewin.ch/en/people/why-is-it-a-bunny-that-brings-easter-eggs-li.2638342"
+    "source": "https://en.wikipedia.org/wiki/Hare"
    },
    {
     "q": "Baby rabbits are born blind and bald. How are baby hares born?",
@@ -402,7 +404,7 @@
      "Paper planes"
     ],
     "difficulty": "easy",
-    "source": "https://www.abta.com/10-unusual-easter-traditions-around-world-youve-never-heard"
+    "source": "https://en.wikipedia.org/wiki/Bermuda_kite"
    },
    {
     "q": "In France, children are told that which flying objects bring their Easter eggs?",
@@ -414,7 +416,7 @@
      "Butterflies"
     ],
     "difficulty": "easy",
-    "source": "https://www.thelocal.fr/20190415/6-ways-the-french-celebrate-easter"
+    "source": "https://en.wikipedia.org/wiki/Easter_customs"
    },
    {
     "q": "In Sweden, children dress up for Easter as what?",
@@ -426,7 +428,7 @@
      "Easter ghosts"
     ],
     "difficulty": "medium",
-    "source": "https://www.abta.com/10-unusual-easter-traditions-around-world-youve-never-heard"
+    "source": "https://en.wikipedia.org/wiki/Easter_customs"
    },
    {
     "q": "What are the giant stone statues on Easter Island called?",
@@ -466,16 +468,16 @@
     "source": "https://en.wikipedia.org/wiki/%C5%9Amigus-dyngus"
    },
    {
-    "q": "Every Easter Monday, the French town of Bessières cooks a giant what, using about 15,000 eggs?",
-    "answer": "Omelette",
+    "q": "In northern Germany, what do people light around sunset on the Saturday before Easter?",
+    "answer": "Big bonfires",
     "options": [
-     "Omelette",
-     "Cake",
-     "Quiche",
-     "Pancake"
+     "Big bonfires",
+     "Sky lanterns",
+     "Floating candles",
+     "Paper dragons"
     ],
     "difficulty": "medium",
-    "source": "https://www.nationalgeographic.com/travel/article/experience-the-festival-of-the-giant-omelette"
+    "source": "https://en.wikipedia.org/wiki/Easter_customs"
    },
    {
     "q": "In Norway, 'påskekrim' is an Easter tradition of enjoying what?",
@@ -487,7 +489,7 @@
      "Ghost stories"
     ],
     "difficulty": "hard",
-    "source": "https://www.abta.com/10-unusual-easter-traditions-around-world-youve-never-heard",
+    "source": "https://en.wikipedia.org/wiki/Easter_customs",
     "say": "In Norway, 'poska-krim' is an Easter tradition of enjoying what?"
    },
    {
@@ -556,7 +558,7 @@
     "source": "https://en.wikipedia.org/wiki/Butterfly"
    },
    {
-    "q": "Hedgehogs and dormice wake up in spring from a long winter sleep. What is it called?",
+    "q": "European hedgehogs wake up in spring from a long winter sleep. What is it called?",
     "answer": "Hibernation",
     "options": [
      "Hibernation",
@@ -655,7 +657,7 @@
      "February"
     ],
     "difficulty": "easy",
-    "source": "https://en.wikipedia.org/wiki/List_of_dates_for_Easter"
+    "source": "https://en.wikipedia.org/wiki/Date_of_Easter (Gregorian rule computed over the full 5,700,000-year cycle: April in 77% of years, March in 23%)"
    },
    {
     "q": "In Western churches, what is the earliest possible date for Easter Sunday?",
@@ -667,7 +669,7 @@
      "March 31"
     ],
     "difficulty": "medium",
-    "source": "https://aa.usno.navy.mil/faq/easter"
+    "source": "https://en.wikipedia.org/wiki/Date_of_Easter"
    },
    {
     "q": "In Western churches, what is the latest possible date for Easter Sunday?",
@@ -679,7 +681,7 @@
      "April 15"
     ],
     "difficulty": "medium",
-    "source": "https://aa.usno.navy.mil/faq/easter"
+    "source": "https://en.wikipedia.org/wiki/Date_of_Easter"
    },
    {
     "q": "The first Easter took place around which Jewish festival?",
@@ -703,7 +705,7 @@
      "The Council of Florence"
     ],
     "difficulty": "medium",
-    "source": "https://en.wikipedia.org/wiki/Easter_controversy",
+    "source": "https://en.wikipedia.org/wiki/First_Council_of_Nicaea",
     "say": "Which church council in the year 325 decided that all churches should celebrate Easter on the same Sunday?",
     "say_answer": "the Council of nigh-seea"
    },
@@ -729,7 +731,7 @@
      "They count from Christmas"
     ],
     "difficulty": "hard",
-    "source": "https://www.timeanddate.com/holidays/common/orthodox-easter-day"
+    "source": "https://en.wikipedia.org/wiki/Date_of_Easter"
    },
    {
     "q": "Which US President held the first official White House Easter Egg Roll in 1878?",
@@ -741,7 +743,7 @@
      "Theodore Roosevelt"
     ],
     "difficulty": "hard",
-    "source": "https://whitehousehistory.org/press-room/press-backgrounders/history-of-the-white-house-easter-egg-roll"
+    "source": "https://en.wikipedia.org/wiki/White_House_Easter_Egg_Roll"
    },
    {
     "q": "Which Dutch explorer named Easter Island after landing there on Easter Sunday 1722?",

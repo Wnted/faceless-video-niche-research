@@ -26,12 +26,9 @@ RULES = [("invented share", rf"\bonly\s+{N}\s*(?:%|percent\b)"),
          ("only X can (es/pt)", r"\bs(?:olo|ó|o)\s+(?:los\s+|os\s+)?g[eéê]nios\b")]
 RX = [(name, re.compile(p, re.I)) for name, p in RULES]
 # modules whose text strings end up in titles, hooks, tags, captions or speech of quiz videos
-CODE = ["make_video.py", "quiz_formats.py", "flags.py", "worksheet.py", "worksheet_long.py", "titles.py", "longform_quiz.py", "longform.py", "render.py"]
-# Known lines in files another sprint item owns (quiz-longform-rebuild): printed as warnings until that item replaces them.
-# Exact strings only, so a new claim in the same file still fails. Delete an entry once its line is gone.
-PENDING = {"longform_quiz.py": {"Only Geniuses Score 40+", "Can You Beat the Average Score?", "Are You Smarter Than Average?",
-                                "Solo los genios sacan más de 40", "only 1% can pass", "Beat the Average Score?",
-                                "Smarter Than Average?", "Solo genios: más de 40"}}
+CODE = ["make_video.py", "quiz_formats.py", "find_it.py", "flags.py", "worksheet.py", "worksheet_long.py", "titles.py", "longform_quiz.py", "longform.py", "render.py"]
+# Known lines a file may still hold until they are replaced, e.g. {"x.py": {"exact string"}}: printed as warnings. Empty = none.
+PENDING = {}
 
 
 def claims(text):
@@ -79,7 +76,7 @@ def repo_errors():
 
 if __name__ == "__main__":
     errs, warn = repo_errors()
-    for w in warn: print("warning (owned by quiz-longform-rebuild):", w)
+    for w in warn: print("warning:", w)
     for e in errs: print("error:", e)
     print(f"claims_lint: {len(errs)} errors, {len(warn)} known warnings")
     sys.exit(1 if errs else 0)

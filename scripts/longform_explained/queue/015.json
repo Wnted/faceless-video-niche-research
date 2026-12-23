@@ -180,7 +180,7 @@
           "visual2": "switch lever"
         },
         {
-          "text": "You might feel a bit tired, cold, or foggy. Your blood sugar is usually still held in a normal range, but your body is working harder to keep it there.",
+          "text": "You might feel a bit tired or foggy. Your blood sugar is usually still held in a normal range, but your body is working harder to keep it there.",
           "visual": "tired person",
           "visual2": "cold hands blanket"
         },
@@ -210,7 +210,7 @@
           "visual2": "calendar days"
         },
         {
-          "text": "In classic experiments in the 1960s, researchers studied people fasting for long periods and found that the brain shifted to using ketones for roughly two thirds of its fuel.",
+          "text": "In a classic study from 1967, researchers followed three patients who fasted for five to six weeks under medical care. Ketones had replaced sugar as the main fuel of their brains.",
           "visual": "vintage laboratory",
           "visual2": "scientist notes"
         },
@@ -225,12 +225,12 @@
           "visual2": "ancient village"
         },
         {
-          "text": "You may also notice something odd. For many people, hunger actually eases on the second or third day, though not for everyone.",
+          "text": "You may also notice something odd. For many people, hunger eases after the first few days. In a study of more than 1,400 people on supervised fasts with a little juice and soup, 93 percent said they did not feel hungry.",
           "visual": "person calm morning",
           "visual2": "tea cup"
         },
         {
-          "text": "Ketones may dull the hunger signals a little, and the ghrelin waves tend to become smaller, though research here is still developing.",
+          "text": "Ketones may be part of the reason. In one small study, a drink containing ketones lowered both ghrelin and appetite, though research here is still developing.",
           "visual": "brain chemistry",
           "visual2": "waves graph"
         },
@@ -240,7 +240,7 @@
           "visual2": "person smelling"
         },
         {
-          "text": "Early on, you may also lose water and salts, which is why people often get headaches or feel lightheaded.",
+          "text": "Early on, you may also lose water and salts, and headaches or tiredness are common complaints.",
           "visual": "water glass",
           "visual2": "headache person"
         },
@@ -305,7 +305,7 @@
           "visual2": "plate of food"
         },
         {
-          "text": "Within minutes, your digestive system starts to move, and your blood sugar begins to rise again.",
+          "text": "Soon, your digestive system starts to move, and your blood sugar begins to rise again.",
           "visual": "digestion animation",
           "visual2": "blood sugar"
         },

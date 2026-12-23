@@ -50,7 +50,7 @@ def test_planted_line_in_code_is_found(tmp_path):
 def test_whole_repo_passes():
     errs, known = CL.repo_errors()
     assert errs == []
-    assert all(k.startswith("longform_quiz.py") for k in known)  # only the file quiz-longform-rebuild owns
+    assert known == []
 
 
 def test_check_quiz_has_no_errors(capsys):
@@ -60,7 +60,7 @@ def test_check_quiz_has_no_errors(capsys):
 
 
 def test_200_flag_videos(monkeypatch, tmp_path):
-    """No white in "shade", no trick twice in a video, odd flag never in an outer column."""
+    """No white or black in "shade", no trick twice in a video, odd flag never in an outer column."""
     monkeypatch.setattr(F, "RECENT", tmp_path / "recent.json")
     real, shades = F.alter, []
     def spy(code, kind, rng):
@@ -72,11 +72,11 @@ def test_200_flag_videos(monkeypatch, tmp_path):
         rng = random.Random(seed); rounds = F.make_rounds(rng, 4)
         kinds = [r["kind"] for r in rounds]
         assert len(rounds) == 4 and len(set(kinds)) == 4, (seed, kinds)
-        assert [r["diff"] for r in rounds][-1] == min(r["diff"] for r in rounds), seed  # "Round 4 is the hardest"
+        assert [r["vis"] for r in rounds][-1] == min(r["vis"] for r in rounds), seed  # "Round 4 is the hardest"
         for cols, rows in F.GRIDS:
             pos = F.odd_pos(cols, rows, rng)
             assert 0 < pos % cols < cols - 1 and pos < cols * rows, (seed, pos, cols)
-    assert shades and not [s for s in shades if s and re.search(r"\bwhite\b", s, re.I)]
+    assert shades and not [s for s in shades if s and re.search(r"\b(white|black)\b", s, re.I)]
 
 
 def test_flag_colours_are_the_flags_own():
@@ -132,8 +132,12 @@ def test_captions_are_full_sentences():
         for h in QF.HOOKS[fmt]:
             cap = MV.format_meta(fmt, h.format(n=4, k=4), "Science", [q] * 4, rng)[2]
             assert re.search(r"[.!?] (Comment|How|Which)", cap), cap
+            if fmt in QF.ASK:  # description and caption ask what the video asks
+                desc = MV.format_meta(fmt, h.format(n=4, k=4), "Science", [q] * 4, rng)[1]
+                assert QF.ASK[fmt] in desc and QF.ASK[fmt] in cap and "score" not in desc + cap
     pack = WS.load_packs()[0]
-    assert "hardest. Comment" in WS.meta(pack, "Number 6 is the hardest", [])[2]
+    _, desc, cap, _ = WS.meta(pack, "Number 6 is the hardest", [])
+    assert "hardest. Which row got you?" in cap and WS.CLOSING in desc and "score" not in desc + cap
 
 
 def _words(title): return re.findall(r"[a-z0-9]+", title.lower())
@@ -170,14 +174,18 @@ def test_listfill_skips_rows_without_a_picture():
         assert kept and (all(has) or (not any(has) and kept == items)), thing
 
 
-def test_decoys_arm():
-    for ans, close in B.CLOSE_DECOYS.items(): assert ans not in close
-    for seed in range(60):
-        for q in QF.emoji_questions(6, random.Random(seed), "close"):
-            assert len(set(q["options"])) == 4 and q["answer"] in q["options"]
-            if q["answer"] in B.CLOSE_DECOYS: assert len(set(q["options"]) & set(B.CLOSE_DECOYS[q["answer"]])) >= 2
-    assert CQ.decoy_errors({"Nope": ["a", "b", "b"]}, B.EMOJI)
-    assert set(MV.DECOYS) == {"close", "old"}
+def test_every_emoji_puzzle_has_its_own_wrong_answers():
+    assert set(B.CLOSE_DECOYS) == {a for _, _, a in B.EMOJI} and CQ.decoy_errors(B.CLOSE_DECOYS, B.EMOJI, B.ALSO_FITS) == []
+    for seed in range(200):
+        qs = QF.emoji_questions(6, random.Random(seed)); answers = {q["answer"] for q in qs}
+        for q in qs:
+            wrong = set(q["options"]) - {q["answer"]}
+            assert len(q["options"]) == 4 and len(wrong) == 3 and wrong <= set(B.CLOSE_DECOYS[q["answer"]])
+            assert not wrong & answers and not wrong & set(B.ALSO_FITS.get(q["answer"], ()))  # gives no other round away, fits no better
+    bank = [("country", "x", "Sri Lanka")]
+    assert CQ.decoy_errors({}, bank) and CQ.decoy_errors({"Sri Lanka": ["A", "B", "B"]}, bank) and CQ.decoy_errors({"Sri Lanka": ["A", "B"]}, bank)
+    assert CQ.decoy_errors({"Sri Lanka": ["A", "B", "C", "India"]}, bank, {"Sri Lanka": ["India"]})
+    assert not CQ.decoy_errors({"Sri Lanka": ["A", "B", "C"]}, bank, {"Sri Lanka": ["India"]})
 
 
 def test_clue_errors():

@@ -1,4 +1,18 @@
 # A Slow Journey to the Bottom of the Ocean
+order: 3
+title: What Lives at the Bottom of the Ocean | {length} Ocean Documentary for Sleep
+alt_title: A Slow Dive to the Deepest Place on Earth | {length} Ocean Documentary for Sleep
+thumb_text: BOTTOM OF THE OCEAN
+intro: The deepest part of the sea lies almost eleven kilometers under the waves. We are going there slowly, past the last of the sunlight, past glowing fish and sleeping whales. By the end, we will have come all the way back up to the surface.
+intro_visual: sunlight underwater
+tags: deep sea, ocean documentary, mariana trench, bioluminescence, hydrothermal vents, sperm whale, sea creatures, ocean for sleep
+sources:
+- NOAA, how deep is the ocean: https://oceanservice.noaa.gov/facts/oceandepth.html
+- NOAA Ocean Exploration, bioluminescence fact sheet: https://oceanexplorer.noaa.gov/wp-content/uploads/2025/04/bioluminescence-fact-sheet.pdf
+- WHOI, the discovery of hydrothermal vents in 1977: https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1977.html
+- NOAA Ocean Exploration, chemosynthesis fact sheet: https://oceanexplorer.noaa.gov/wp-content/uploads/2023/02/chemosynthesis-fact-sheet.pdf
+- NOAA Fisheries, sperm whale: https://www.fisheries.noaa.gov/species/sperm-whale
+- Nielsen et al. 2016, age of the Greenland shark: https://pubmed.ncbi.nlm.nih.gov/27516602/
 
 ## Leaving the surface
 visuals: calm ocean surface, sunlight underwater, gentle waves sea, blue water rays, ocean horizon calm
@@ -30,7 +44,7 @@ Below the waves, the ocean rises and falls with the tides, twice a day along mos
 
 The ocean also flows in great currents, like rivers without banks. The Gulf Stream carries warm water from the tropics up along the coast of North America and across the Atlantic toward Europe. It moves far more water than all the rivers of the world put together. The warmth it carries helps to keep the winters of northwestern Europe milder than they would otherwise be.
 
-The sea is also the planet's great store of warmth. Water takes a long time to heat up and a long time to cool down, so the ocean softens the seasons along every coast. Scientists estimate that the top few meters of the ocean hold as much heat as the whole atmosphere above it. The sea holds the summer's warmth into autumn, and releases it slowly, like a stone that has been sitting in the sun.
+The sea is also the planet's great store of warmth. Water takes a long time to heat up and a long time to cool down, so the ocean softens the seasons along every coast. The ocean holds far more heat than the whole atmosphere above it. The sea holds the summer's warmth into autumn, and releases it slowly, like a stone that has been sitting in the sun.
 
 Out here, far from land, the swell keeps moving beneath us, steady and unhurried. Let us leave it now, and sink gently into the light below.
 
@@ -41,9 +55,9 @@ The top layer of the ocean, down to about two hundred meters, is called the sunl
 
 The plants of the open ocean are mostly too small to see. They are called phytoplankton, tiny single cells that drift in the water and use sunlight to make their food, just like the leaves of a tree. There are so many of them that, together, they make around half of the oxygen produced on Earth each year. Most of it is used again by the living things of the sea.
 
-One of them is so small that it was only discovered in the late nineteen eighties. It is called Prochlorococcus, and it is thought to be the most abundant living thing on Earth that uses sunlight to make food. A single drop of seawater can hold many thousands of these cells. They are far too small to see, yet together they quietly feed a large part of the open sea.
+One of them is so small that it was only discovered in the nineteen eighties. It is called Prochlorococcus, and it is thought to be the most abundant living thing on Earth that uses sunlight to make food. Scientists estimate that the ocean holds almost three billion billion billion of these cells. They are far too small to see, yet together they quietly feed a large part of the open sea.
 
-Phytoplankton are eaten by zooplankton, which are small drifting animals. Some are the young of crabs, fish and starfish. Others spend their whole lives drifting. One of the most important is a small shrimp-like animal called krill. In the cold waters around Antarctica, krill gather in swarms so large that they can be seen from ships, and the largest animal that has ever lived, the blue whale, feeds almost entirely on them.
+Phytoplankton are eaten by zooplankton, which are small drifting animals. Some are the young of crabs, fish and starfish. Others spend their whole lives drifting. One of the most important is a small shrimp-like animal called krill. In the cold waters around Antarctica, krill gather in swarms so large that the biggest of them can be seen from space, and the largest animal known to have ever lived, the blue whale, feeds almost entirely on them.
 
 In the sunlit zone, schools of fish move together in shining clouds. A school can turn all at once, as if it were a single animal, because each fish watches the fish beside it and keeps the same distance. There is no leader. The shape of the school comes from thousands of small, simple choices made at the same moment.
 
@@ -85,7 +99,7 @@ During the Second World War, sailors using sonar noticed something strange. Thei
 
 This movement does something quiet and important for the planet. Animals that feed near the surface at night carry some of that food back down into the deep during the day, and release it there. Along with the slow fall of dead plankton, this helps move carbon from the surface down into the deep ocean, where it can stay for a very long time.
 
-Many animals in the twilight zone make their own light. This is called bioluminescence. It is made by a chemical reaction inside the animal, and it produces almost no heat. The light is usually blue or green, because those colors travel farthest through seawater.
+Many animals in the twilight zone make their own light. This is called bioluminescence. It is made by a chemical reaction inside the animal. The light is usually blue or green, because those colors travel farthest through seawater.
 
 Some animals use light to find a partner. Some use it to confuse a hunter. And some use it as a kind of disguise. A fish swimming in the dim blue light casts a shadow when seen from below. To hide that shadow, some fish have small lights along their bellies that glow just as brightly as the faint light from above. Seen from underneath, the fish seems to disappear. This is called counterillumination, a soft and clever way of becoming invisible.
 
@@ -151,7 +165,7 @@ Some visitors to the deep do not live there at all. They come down from the surf
 
 The sperm whale is one of the deepest diving mammals in the world. It can dive more than a thousand meters, and some dives last over an hour. It hunts squid in the darkness, finding them not by sight but by sound. It sends out loud clicks and listens for the echoes that bounce back, building a picture of the world from sound alone.
 
-The sperm whale has the largest brain of any animal that has ever lived. Its head is huge and square, and it holds a large organ filled with a waxy oil called spermaceti, which may help the whale focus its clicks.
+The sperm whale has the largest brain of any animal known, living or extinct. Its head is huge and square, and it holds a large organ filled with a waxy oil called spermaceti, which may help the whale focus its clicks.
 
 Before a long dive, a whale breathes deeply at the surface for several minutes. Its blood and muscles hold far more oxygen than ours do, packed into special proteins that store it until it is needed. As the whale sinks, its heart slows down, and blood is sent mainly to the brain and the heart, the organs that need it most. Its lungs fold flat under the pressure, which helps protect it as it goes deeper.
 
@@ -183,7 +197,7 @@ One of the best known of these small submarines is Alvin, which first went into 
 ## The abyssal plains
 visuals: deep sea floor, sea cucumber, ocean floor sediment, deep sea starfish, dark seabed
 
-Below about four thousand meters, we reach the abyss. The abyssal plains are wide, flat stretches of seafloor covered in soft sediment. They are among the flattest and smoothest places on Earth, and together they cover a large part of the deep ocean floor, by some estimates close to a third of the whole planet's surface.
+Below about four thousand meters, we reach the abyss. The abyssal plains are wide, flat stretches of seafloor covered in soft sediment. They are among the flattest and smoothest places on Earth, and together they cover a very large part of the planet.
 
 The sediment here builds up very slowly. In the quietest places, far from land, it may gather only about a millimeter every thousand years. It is made of fine clay and the tiny shells of plankton that have drifted down from above over millions of years. In some places, these layers of sediment are hundreds of meters thick, a quiet record of the ocean's long history.
 
@@ -193,14 +207,14 @@ Life on the abyssal plain moves slowly. Sea cucumbers crawl across the mud, eati
 
 There are fish here too, like the tripod fish, which stands on three long, stiff fins, facing into the gentle current, waiting for small animals to drift by. It can stand like this for long periods, perfectly still, a small figure balanced on stilts on the floor of the world.
 
-When a whale dies and sinks to the bottom, its body becomes a feast that can last for decades. Hagfish and sharks come first. Then crabs and worms. And finally, bacteria feed on the bones themselves. Scientists call this a whale fall, and it can support a small community of life for fifty years or more, a slow gift from the surface to the deep.
+When a whale dies and sinks to the bottom, its body becomes a feast that can last for decades. Hagfish and sharks come first. Then crabs and worms. And finally, bacteria feed on the bones themselves. Scientists call this a whale fall, and it can support a small community of life for many years, a slow gift from the surface to the deep.
 
-Some worms that live on whale falls are found almost nowhere else. One group, sometimes called bone worms, has no mouth and no gut. They send soft roots into the whale's bones, and bacteria living inside them help them feed on what is held there. Whale falls are scattered across the seafloor like stepping stones, and some animals may travel from one to the next over many generations.
+Some of the animals at a whale fall live on the skeleton itself. One group, sometimes called bone worms, was first found in 2002 on the bones of a gray whale off California. These worms have no mouth and no gut. They send soft roots into the bones, and bacteria living inside them help them feed on what is held there. Whale falls are scattered across the seafloor like stepping stones, and some animals may travel from one to the next over many generations.
 
 ## Treasures of the abyss
 visuals: manganese nodules seabed, dumbo octopus, round black stones, deep sea octopus eggs, sand ocean floor
 
-Scattered across parts of the abyssal plain lie dark, rounded lumps of rock, about the size of a potato. They are called manganese nodules, and they are full of metals like manganese, iron, nickel and cobalt. In some places they cover the seafloor so thickly that they look like a field of black cobblestones.
+Scattered across parts of the abyssal plain lie dark, rounded lumps of rock, most of them about the size of a hen's egg. They are called manganese nodules, and they are full of metals like manganese, iron, nickel and cobalt. In some places they cover the seafloor so thickly that they look like a field of black cobblestones.
 
 These nodules grow very slowly. Each one starts around a tiny core, perhaps a fragment of shell, a shark's tooth or a small grain of rock. Then, layer by layer, metals from the seawater settle onto it. A nodule may grow only a few millimeters in a million years. Many of the ones lying on the seafloor today began to form millions of years before there were any people at all.
 
@@ -210,14 +224,14 @@ Floating gently above the seafloor, there is an octopus that looks like a small,
 
 Higher up, on the rocky slopes of the deep, other octopuses guard their eggs for a very long time. In the cold, slow water, eggs take a long time to develop. In one case, a deep sea octopus off the coast of California was seen guarding the same clutch of eggs for about four and a half years, longer than any other known animal. She stayed with them, holding still on a rock, the whole time.
 
-Over the abyss, life is spread thinly, but it is everywhere. In a single handful of deep sea mud, there can be hundreds of tiny animals, many of them so small that they live between the grains of sediment. A great many have never been given a name.
+Over the abyss, life is spread thinly, but it is everywhere. Even the deep sea mud is home to tiny animals, many of them so small that they live between the grains of sediment. A great many have never been given a name.
 
 ## Seamounts and cold coral gardens
 visuals: underwater mountain slope, deep sea coral, coral garden underwater, fish around reef, orange coral deep
 
 Rising up from the abyssal plains, here and there, are lonely underwater mountains called seamounts. Most of them are old volcanoes that never reached the surface, or that once did and have since sunk and worn away. Scientists estimate that there are tens of thousands of seamounts in the world's oceans, and most of them have never been explored.
 
-Some ocean mountains are very tall indeed. The volcano Mauna Kea, in Hawaii, rises only a little over four thousand meters above sea level. But measured from its base on the seafloor, it stands more than ten thousand meters tall, taller than Mount Everest.
+Some ocean mountains are very tall indeed. The volcano Mauna Kea, in Hawaii, rises only a little over four thousand meters above sea level. But measured from its base on the seafloor, it stands more than nine thousand meters tall, which is more than the height of Mount Everest above the sea.
 
 Seamounts change the water around them. Currents flowing past are pushed upward along their slopes, carrying food with them. Fish, sharks, whales and seabirds often gather over seamounts to feed. In the middle of a vast, empty ocean, a seamount can be like an oasis.
 
@@ -238,32 +252,32 @@ The seafloor is not flat everywhere. Running through every ocean is a chain of u
 
 Along the ridge, the Earth's crust is slowly pulling apart. Hot rock rises from below and cools to form new seafloor. The ocean floor is always being made new in these places, and the oldest parts of the seafloor are much younger than the oldest rocks on land. The spreading is very slow, often only a few centimeters each year, about as fast as a fingernail grows.
 
-In 1977, scientists aboard Alvin were exploring a ridge near the Galapagos Islands when they found something no one expected. Hot water was flowing out of cracks in the seafloor, heated by the rock below. And around these vents was a crowd of life: giant tube worms, clams, mussels, crabs and fish.
+In 1977, scientists aboard Alvin were exploring a ridge near the Galapagos Islands when they found something no one expected. Warm water was flowing out of cracks in the seafloor, heated by the rock below. And around these vents was a crowd of life: giant tube worms, clams, mussels, crabs and fish.
 
-The vents release water that can be hotter than three hundred and fifty degrees Celsius. It does not boil because the pressure is so high. The water is full of minerals, and when it meets the cold ocean, the minerals settle out and build tall chimneys, some as high as a building. The hottest vents pour out water clouded dark with tiny mineral grains, so they look like chimneys breathing black smoke. Scientists call them black smokers.
+Other vents, found later, release water that can be hotter than three hundred and fifty degrees Celsius. It does not boil because the pressure is so high. The water is full of minerals, and when it meets the cold ocean, the minerals settle out and build tall chimneys, some as high as a building. The hottest vents pour out water clouded dark with tiny mineral grains, so they look like chimneys breathing black smoke. Scientists call them black smokers.
 
 At some vents in the Atlantic, great swarms of pale shrimp crowd around the chimneys. They have no ordinary eyes. Instead, on their backs, they carry a patch that seems able to sense a very faint glow given off by the hot water, too dim for a human eye to see. It may help them stay close to the warmth without drifting into water that is far too hot.
 
 The life around these vents does not depend on sunlight. Instead, bacteria use chemicals from the vents, especially a compound called hydrogen sulfide, to make food. This is called chemosynthesis. The giant tube worms have no mouth and no stomach. Bacteria living inside their bodies make food for them, and the worms, in return, give the bacteria a home. Their bright red plumes sway gently in the warm water, like flowers in a slow wind.
 
-Not every vent field looks the same. In the middle of the Atlantic, in the year 2000, scientists found a field of pale, white towers rising from the seafloor. They called it the Lost City. Its chimneys are made largely of the same mineral as limestone, and the water flowing from them, though hot, is far cooler than the water of a black smoker. The tallest tower is about sixty meters high, and the field is thought to have been active for many thousands of years.
+Not every vent field looks the same. In the middle of the Atlantic, in the year 2000, scientists found a field of pale, white towers rising from the seafloor. They called it the Lost City. Its chimneys are made largely of the same mineral as limestone, and the water flowing from them, though hot, is far cooler than the water of a black smoker. The tallest tower is about sixty meters high, and the field is thought to have been active for more than a hundred thousand years.
 
 The discovery of the vents changed how scientists think about life. It showed that whole communities can live without the sun. Some researchers think that life on Earth may even have begun in places like these, and it has made people wonder whether life might exist in the dark oceans beneath the ice of distant moons.
 
 ## Cold seeps and lakes beneath the sea
 visuals: deep sea mussels, bubbles rising seabed, dark underwater lake, deep sea crab, seafloor rocks dark
 
-Not all the life that grows without sunlight lives near hot water. In some places on the seafloor, cold fluids rich in methane and other chemicals slowly seep up from deep beneath the mud. These places are called cold seeps. The water there is as cold as the rest of the deep sea, but the chemicals rising from below feed a rich community of life.
+Not all the life that grows without sunlight lives near hot water. In some places on the seafloor, cold fluids rich in methane and other chemicals slowly seep up from deep beneath the mud. These places are called cold seeps. The fluid is only cold in comparison with a hot vent, and it is often slightly warmer than the sea around it. The chemicals rising from below feed a rich community of life.
 
 As at the vents, bacteria are the base of it all. They use the methane and sulfur compounds to make food, and other animals live with them or feed on them. Thick beds of mussels cover the seafloor around some seeps, and clusters of tube worms grow up from the mud like bundles of pale straws.
 
 These seep tube worms grow very slowly, in water that changes little over the centuries. Scientists estimate that some of them may live for more than two hundred years, which makes them among the longest living animals known. A field of these worms may have looked almost the same for longer than anyone alive can remember.
 
-In the cold and the pressure of the deep, some of the methane rising from below becomes trapped inside a cage of frozen water. It forms a white, ice-like solid called methane hydrate. It looks like ordinary ice, but if a piece of it is brought up to the surface and lit, it can burn with a soft flame while it melts. On the seafloor, small worms have been found living on and inside these icy mounds.
+In the cold and the pressure of the deep, some of the methane rising from below becomes trapped inside a cage of frozen water. It forms a white, ice-like solid called methane hydrate. It looks like ordinary ice, but it holds so much gas that it is sometimes called fire ice. On the seafloor, small worms have been found living on and inside these icy mounds.
 
 In a few places, something even stranger lies on the seafloor. Deep under the Gulf of Mexico and some other seas, there are ancient layers of salt buried beneath the sediment. Where seawater dissolves this salt, it forms brine, water so salty and heavy that it does not mix with the sea around it. The brine sinks and settles into hollows on the seafloor, forming pools and even lakes at the bottom of the ocean.
 
-These underwater lakes have shorelines. When a submarine passes over one, the surface of the brine ripples in slow waves, like a lake on a still evening. Along some of their edges, rings of mussels grow, feeding with the help of the bacteria that live on chemicals from the brine. But the brine itself is so salty, and so empty of oxygen, that most animals that swim into it do not survive.
+These underwater lakes have shorelines. The heavy brine has a clear surface of its own, like a lake on a still evening. Along some of their edges, rings of mussels grow, feeding with the help of the bacteria that live on chemicals from the brine. But the brine itself is so salty, and so empty of oxygen, that most animals that swim into it do not survive.
 
 Here, at the seeps and the brine pools, the deep sea feels quieter than ever. There is no sunlight here, and hardly any season. There is only the slow rising of chemicals from deep within the Earth, and the small, steady lives that have learned to live on them.
 
@@ -291,7 +305,7 @@ The descent into a trench is long and quiet. A submarine sinking from the surfac
 ## Life at the very bottom
 visuals: deep sea amphipod, pale fish deep water, deep sea sea cucumber, seafloor mud dark, dark water particles
 
-Even here, there is life. Small shrimp-like animals called amphipods scuttle across the bottom. Sea cucumbers drift and crawl. And in 2022, scientists filmed a snailfish swimming more than eight thousand meters deep, the deepest fish ever recorded on camera. It was pale and soft, and it moved slowly and gracefully, completely at home in the deepest dark.
+Even here, there is life. Small shrimp-like animals called amphipods scuttle across the bottom. Sea cucumbers drift and crawl. And in a trench south of Japan, scientists have filmed a snailfish swimming more than eight thousand three hundred meters deep, the deepest fish ever recorded on camera. It was pale and soft, and it moved slowly and gracefully, completely at home in the deepest dark.
 
 Scientists think that fish may not be able to live much deeper than about eight thousand two hundred to eight thousand four hundred meters. To cope with the pressure, deep fish carry a natural substance in their bodies that helps protect their cells. The deeper they live, the more of it they need, and at the very greatest depths, it seems, a fish would need so much that its body could no longer hold the balance. So the deepest trenches below that line are a world without fish.
 
@@ -316,7 +330,7 @@ Some deep sea corals grow even more slowly. A few have been found to be more tha
 
 Many deep animals share this slow pace. In cold water, the body works slowly. Hearts beat gently, growth takes its time, and young are raised over long seasons. In a place where food arrives only now and then, there is no reason to rush. The deep rewards those who can wait.
 
-On the floor of the ocean, the seasons above arrive only as faint echoes. In spring and summer, when the surface blooms with plankton, a little more marine snow falls into the deep weeks later, settling as a soft green-brown layer on the mud. Animals on the bottom feed on it, and then the seafloor grows quiet again, waiting for the next slow gift from far above.
+On the floor of the ocean, the seasons above arrive only as faint echoes. In spring and summer, when the surface blooms with plankton, a little more marine snow falls into the deep, settling softly on the mud. Animals on the bottom feed on it, and then the seafloor grows quiet again, waiting for the next slow gift from far above.
 
 The water in the deep ocean moves too, but very slowly. Cold, heavy water sinks near the poles and creeps along the bottom of the ocean, spreading across the world. It can take around a thousand years for a single drop of that deep water to travel through the whole ocean and return to the surface. Some of the water around us now may have last seen the sky when castles were being built in Europe.
 
@@ -331,7 +345,7 @@ Dolphins have to keep breathing even while they sleep, so they never fully let g
 
 Many fish rest too, although they have no eyelids to close. They slow down, settle near the bottom or tuck themselves into a crack in the rock, and grow still. On coral reefs, some parrotfish make a soft, clear cocoon of mucus around themselves each night before they sleep. Experiments suggest it works a little like a mosquito net, keeping tiny biting parasites away while they rest.
 
-The northern elephant seal sleeps in an unusual way. Far out at sea, it dives deep below the surface and then, during some of those dives, it falls asleep. As it sleeps, it sinks slowly, sometimes drifting downward in a gentle spiral, like a leaf falling from a tree. Scientists found that while at sea, these seals may sleep only about two hours a day, in short naps far below the waves.
+The northern elephant seal sleeps in an unusual way. Far out at sea, it dives deep below the surface and then, during some of those dives, it falls asleep. As it sleeps, it sinks slowly, drifting downward on its back, like a leaf falling from a tree. Scientists found that while at sea, these seals may sleep only about two hours a day, in short naps far below the waves.
 
 Sea otters, near the coast, sleep floating on their backs at the surface. They often wrap themselves in strands of kelp, so they do not drift away while they rest. Sometimes many of them float together in a loose group, rising and falling gently on the swell.
 
