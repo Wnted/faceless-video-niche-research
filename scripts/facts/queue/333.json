@@ -15,8 +15,8 @@
    "visual2": "planet venus clouds",
    "label": "ACID RAIN",
    "clips": [
-    "pb:151744",
-    "pb:22441",
+    "pb:223788",
+    "pb:254323",
     "pb:353193"
    ]
   },
@@ -46,9 +46,8 @@
    "visual2": "stopwatch",
    "label": "127 MINUTES",
    "clips": [
-    "pb:165042",
-    "pb:262905",
-    "pb:43295"
+    "pb:165041",
+    "pb:262905"
    ]
   }
  ],

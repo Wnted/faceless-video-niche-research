@@ -37,7 +37,6 @@
    "visual2": "planet jupiter clouds",
    "label": "8 AROUND 1",
    "clips": [
-    "pb:24372",
     "pb:272874"
    ]
   },
@@ -47,7 +46,6 @@
    "visual2": "magnetic field lines",
    "label": "REACHES SATURN",
    "clips": [
-    "pb:42691",
     "pb:161333",
     "pb:74916"
    ]

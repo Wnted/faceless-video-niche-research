@@ -18,7 +18,7 @@ permissions: {contents: write}
 concurrency: {group: space-followups-dry}   # own group: this branch asks Pixabay only, not the shared Pexels allowance
 #   # one at a time: they share the hourly Pexels allowance
 env:
-  IDS: '331,332,333,334,335,336'
+  IDS: '331,333,334,335,336'
   KIND: shorts
   CHANNEL: facts
   MODE: render
