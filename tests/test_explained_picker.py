@@ -103,7 +103,7 @@ def script(**kw):
 
 @pytest.mark.parametrize("change,err", [
     ({}, None), ({"thumb_text": "First Planet Killer"}, "thumb_text repeats"), ({"thumb_text": "Every Planets First"}, "thumb_text repeats"),
-    ({"thumb_text": ""}, "thumb_text must be"), ({"thumb_text": "It Has Four Words"}, "thumb_text must be"), ({"thumb_subject": None}, "missing thumb_subject"),
+    ({"thumb_text": ""}, "thumb_text must be"), ({"thumb_text": 15}, "thumb_text must be"), ({"thumb_text": "It Has Four Words"}, "thumb_text must be"), ({"thumb_subject": None}, "missing thumb_subject"),
     ({"thumb_subject": "no_such_picture"}, "is not in assets"), ({"thumb_subject": "../SOURCES"}, "is not in assets"), ({"thumb_subject": "px:123"}, None), ({"thumb_subject": ["pb:1", "sun"]}, None),
     ({"thumb_subject": "brain"}, None), ({"title": "Planets, Explained"}, "title may not"), ({"title": "Planet Compilation"}, "title may not"), ({"title": "Planets #space"}, "title may not"),
     ({"insight": None}, "needs an insight"), ({"insight": {"chapter": 7, "line": 1, "math": "1 = 1"}}, "does not exist"),
@@ -128,6 +128,13 @@ def test_two_scripts_may_not_share_a_subject(tmp_path, monkeypatch, capsys):
     for i, sub in (("019", "helmet"), ("022", "helmet"), ("023", "sun")): (tmp_path / f"{i}.json").write_text(json.dumps(script(id=i, title=f"Why Is World {i} So Odd?", thumb_subject=sub)))
     with pytest.raises(SystemExit) as e: C.main()
     out = capsys.readouterr().out; assert e.value.code == 1 and "'helmet' is already used by 019.json" in out and "errors: 1" in out
+
+
+def test_the_same_picture_under_another_spelling_is_still_shared(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(C, "QUEUE", tmp_path)
+    for i, sub in (("019", "brain"), ("022", "quiz/brain"), ("023", ["px:123", "brain"])): (tmp_path / f"{i}.json").write_text(json.dumps(script(id=i, title=f"Why Is World {i} So Odd?", thumb_subject=sub)))
+    with pytest.raises(SystemExit): C.main()
+    out = capsys.readouterr().out; assert out.count("'quiz/brain' is already used by 019.json") == 2 and "errors: 2" in out
 
 
 def test_sky_events_have_two_sources_and_match_their_shorts():

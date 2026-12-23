@@ -42,7 +42,7 @@ GRID_LINES = {"animals": "WHO IS HIDING?", "space": "READY FOR LAUNCH?", "body":
               "food": "ROOM FOR MORE?", "music": "HIT OR MISS?", "screen": "SEEN IT ALL?", "sports": "GOT GAME?", "everyday": "USED IT TODAY?"}
 MIXED_LINES = ("KNOW THEM ALL?", "GUESS OR KNOW?", "YOUR WEAK SPOT?", "TRUST YOUR GUT?", "STUCK ALREADY?")
 MIXED_LINES_ES = ("¿CUÁL TE FALLA?", "¿SABES O ADIVINAS?", "¿TU PUNTO DÉBIL?", "¿TE ATREVES?", "¿LAS SABES TODAS?")
-TILES = [(226, 48, 62), (24, 140, 220), (22, 160, 96), (70, 40, 130)]
+TILES = [(226, 48, 62), (24, 140, 220), (22, 160, 96), (146, 104, 236)]  # the last one light enough to show the dark shape at 160 px
 LAST_BOXES = []  # (left, top, right, bottom) of every line of text in the last thumbnail, for the tests
 
 

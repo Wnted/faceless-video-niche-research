@@ -57,6 +57,15 @@ def subject_ok(spec):
     return any(re.fullmatch(r"(px|pb):\d+", str(x)) or (re.fullmatch(r"[a-z0-9_/]+", str(x)) and any((d / f"{x}.webp").is_file() for d in (SUBJECTS, SUBJECTS / "quiz"))) for x in specs)
 
 
+def pictures(spec):
+    """What a thumb_subject shows, one entry per name: "brain", "quiz/brain" and ["brain"] are the same picture."""
+    out = set()
+    for x in [spec] if isinstance(spec, str) else spec if isinstance(spec, list) else []:
+        files = [d / f"{x}.webp" for d in (SUBJECTS, SUBJECTS / "quiz")]
+        out.add(next((f.relative_to(SUBJECTS).as_posix().removesuffix(".webp") for f in files if f.is_file()), str(x)))
+    return out
+
+
 def utc(v):
     """Same reading as facts._utc (not imported: the writer workflow runs this checker without numpy and Pillow)."""
     d = dt.datetime.fromisoformat(str(v).strip().replace("Z", "+00:00"))
@@ -104,7 +113,7 @@ def check(path):
     for k, c in enumerate(chs, 1):  # one ffmpeg graph per chapter: 230-280 words measured 14-15.5 GB, a 528-word chapter killed the runner
         w = len(((s.get("hook", "") if k == 1 else "") + " " + " ".join(l.get("text", "") for l in c.get("lines", []))).split())  # the hook is spoken in chapter 1
         if w > MAX_CHAPTER: errs.append(f"chapter {k} has {w} words (max {MAX_CHAPTER}), split it")
-    if not 1 <= len(str(s.get("thumb_text") or "").split()) <= 3: errs.append("thumb_text must be 1-3 words")
+    if not isinstance(s.get("thumb_text"), str) or not 1 <= len(s["thumb_text"].split()) <= 3: errs.append("thumb_text must be 1-3 words")
     if not s.get("thumb_subject"): errs.append("missing thumb_subject: a picture in assets/thumb_subjects")
     elif not subject_ok(s["thumb_subject"]): errs.append(f"thumb_subject {s['thumb_subject']!r} is not in assets/thumb_subjects")
     shared = content_words(s.get("thumb_text", "")) & content_words(s.get("title", ""))
@@ -134,9 +143,10 @@ def main():
         try:
             t = json.loads(f.read_text(encoding="utf-8")).get("title", "").lower()
             if t in titles: e.append(f"duplicate title of {titles[t]}")
-            titles[t] = f.name; sub = str(json.loads(f.read_text(encoding="utf-8")).get("thumb_subject") or f.name)
-            if sub in subjects: e.append(f"thumb_subject {sub!r} is already used by {subjects[sub]}")
-            subjects[sub] = f.name
+            titles[t] = f.name
+            for sub in sorted(pictures(json.loads(f.read_text(encoding="utf-8")).get("thumb_subject"))):
+                if sub in subjects: e.append(f"thumb_subject {sub!r} is already used by {subjects[sub]}")
+                subjects.setdefault(sub, f.name)
             fc = json.loads(f.read_text(encoding="utf-8")).get("fact_check")
             if isinstance(fc, dict) and fc.get("pass") == 1: wait.append(f.stem)
         except Exception: pass
