@@ -94,6 +94,25 @@ def test_words():
     assert set(F.ODD) <= set(F.OBJ) and set(F.TARGETS) <= set(F.OBJ)
 
 
+def test_reasons_name_one_place_and_the_whole_direction():
+    for s in range(60):
+        p = F.make("hidden", s); near = p["reason"].removeprefix("Next to the "); t = p["items"][p["target"]]
+        q = [q for q in p["items"] if q["name"] == near]; assert len(q) == 1  # "next to the rocket" with three rockets says nothing
+        assert np.hypot(q[0]["x"] - t["x"], q[0]["y"] - t["y"]) < 1.75 * t["size"]
+        p = F.make("moved", s); t = p["items"][p["target"]]; dx, dy = p["to"][0] - t["x"], p["to"][1] - t["y"]; way = set(p["reason"].split(" moved ")[1].split(" and "))
+        assert way == {w for w, on in (("up", dy < -100), ("down", dy > 100), ("left", dx < -100), ("right", dx > 100)) if on} and way
+
+
+def test_odd_details_are_not_tiny():
+    assert F.MIN_PX["odd"] >= 70  # 50-52 changed pixels (one ladybug spot, one mushroom spot) could not be found at phone size
+    for thing in F.ODD: assert F.odd_grids(thing), thing
+
+
+def test_solve_test_page(tmp_path):
+    key = F.review(tmp_path); html = (tmp_path / "solve-test.html").read_text(encoding="utf-8")
+    assert len(key) == 12 and html.count("data:image/png") == 16 and "DATA" not in html.split("data:image")[0] and "F=[0.0, 3.6" in html
+
+
 def test_registered_with_15_percent_until_8_are_made():
     assert "findit" in learn.QUIZ_FORMATS and "findit" in QF.FORMATS and set(QF.HOOKS["findit"]) == set(F.all_titles())
     t = learn.TESTS["find_it"]; assert (t["share"], t["n"], t["format"]) == (.15, 8, "findit")

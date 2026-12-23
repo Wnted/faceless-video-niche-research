@@ -8,9 +8,9 @@ A puzzle is a plain dict made by make(kind, seed) and proved by check(p): exactl
 at phone size (360 px wide) and the answer is clear of YouTube's buttons. The first 6 uploads are the hand-picked LAUNCH list.
 
 python src/find_it.py --sheet out.jpg   launch puzzles, question and answer (no voice, no video)
-python src/find_it.py --review DIR      12 numbered first frames at phone size + a separate answer key, for test viewers
+python src/find_it.py --review DIR      12 numbered first frames at phone size + answer key + solve-test.html, which times a viewer
 """
-import json, math, random, subprocess, sys, tempfile, time
+import base64, io, json, math, random, subprocess, sys, tempfile, time
 from functools import lru_cache
 from pathlib import Path
 import numpy as np
@@ -29,7 +29,7 @@ FLIPS = (0.0, 3.6, 7.0, 9.0)  # moved: BEFORE, AFTER, BEFORE, AFTER (seconds eac
 CARD = (60, 350, 980, 1470)   # the picture; x 60-980, y 350-1470
 SAFE = (70, 340, 960, 1480)   # the answer must sit inside: right of 960 are the like / comment buttons, below 1600 the caption
 PHONE_W = 360
-MIN_PX = {"odd": 40, "hidden": 220, "moved": 220}  # changed pixels at 360 px width, checked for every puzzle
+MIN_PX = {"odd": 70, "hidden": 220, "moved": 220}  # changed pixels at 360 px width, checked for every puzzle
 STEP = 40          # a pixel counts as changed when a colour channel moves by more than this (0-255)
 INK = (43, 32, 54)
 
@@ -97,7 +97,7 @@ def _(p, odd=False):
     p.oval(50, 20, 19, 14, INK); p.oval(50, 56, 38, 38, RED)
     p.line([(50, 19), (50, 93)], w=3.4)
     for x, y in ((32, 42), (68, 42), (27, 63), (73, 63), (39, 80), (61, 80)):
-        if not (odd and (x, y) == (73, 63)): p.oval(x, y, 7.8, col=INK, o=0)
+        if not (odd and (x, y) == (73, 63)): p.oval(x, y, 9.4, col=INK, o=0)
     p.oval(43, 17, 3.2, col=WHT, o=0); p.oval(57, 17, 3.2, col=WHT, o=0)
 
 
@@ -138,23 +138,23 @@ def _(p, odd=False):
 def _(p, odd=False):
     p.curve([(38, 54), (62, 54), (64, 78), (70, 92), (30, 92), (36, 78)], CREAM)
     p.curve([(8, 52), (18, 24), (50, 9), (82, 24), (92, 52), (70, 60), (50, 57), (30, 60)], RED)
-    for x, y, r in ((50, 25, 7.5), (28, 36, 7.5), (72, 36, 8), (43, 46, 5), (62, 48, 5)):
-        if not (odd and x == 72): p.oval(x, y, r, col=WHT, o=0)
+    for x, y, r in ((50, 25, 7.5), (27, 37, 8.5), (73, 36, 10), (43, 45, 5), (59, 48, 4.5)):
+        if not (odd and x == 73): p.oval(x, y, r, col=WHT, o=0)
 
 
 @obj("die")
 def _(p, odd=False):
     p.box(12, 12, 88, 88, WHT, 14)
     for x, y in ((31, 31), (69, 31), (50, 50), (31, 69), (69, 69)):
-        if not (odd and x == 50): p.oval(x, y, 7.6, col=RED, o=0)
+        if not (odd and x == 50): p.oval(x, y, 9.2, col=RED, o=0)
 
 
 @obj("gift")
 def _(p, odd=False):
     p.box(16, 42, 84, 92, PUR); p.box(10, 30, 90, 47, R.lighten(PUR, .18))
     p.poly([(43, 31), (57, 31), (57, 92), (43, 92)], YEL)
-    if not odd: p.curve([(50, 29), (30, 26), (27, 11), (43, 13)], YEL)
-    p.curve([(50, 29), (70, 26), (73, 11), (57, 13)], YEL); p.oval(50, 28, 5.4, col=YEL)
+    if not odd: p.curve([(50, 29), (25, 27), (20, 7), (42, 9)], YEL)
+    p.curve([(50, 29), (75, 27), (80, 7), (58, 9)], YEL); p.oval(50, 28, 5.4, col=YEL)
 
 
 @obj("house")
@@ -507,7 +507,7 @@ ODD = {"ladybug": "One spot is missing", "cupcake": "No cherry on top", "fish": 
 # never shown together with a target that a viewer could mix up with them
 CONFUSE = [{"apple", "strawberry"}, {"balloon", "lollipop"}, {"button", "beach ball", "donut"}, {"star", "crown"}, {"key", "padlock"}, {"kite", "sailboat"},
            {"cupcake", "ice cream"}, {"leaf", "tree"}, {"spoon", "key"}, {"owl", "duck"}, {"bee", "butterfly", "ladybug"}, {"candle", "light bulb"},
-           {"shell", "snail"}, {"heart", "strawberry"}, {"top hat", "snowman", "crown"}, {"trophy", "cup"}, {"die", "gift"}, {"acorn", "mushroom"}]
+           {"shell", "snail"}, {"heart", "strawberry"}, {"top hat", "snowman", "crown"}, {"trophy", "cup"}, {"die", "gift"}, {"acorn", "mushroom"}, {"moon", "banana"}]
 TARGETS = ["key", "star", "button", "spoon", "heart", "candle", "moon", "apple", "banana", "acorn", "leaf", "bee", "snail", "shell", "bell", "pencil",
            "carrot", "scissors", "die", "ladybug", "umbrella", "glasses"]  # hidden: things everyone can name
 
@@ -617,7 +617,7 @@ def odd_px(thing, size):
 def odd_grids(thing):
     """Grids that make this object about as hard as the others: a small detail gets few big tiles, a big one many small
     tiles. The two finest where the difference is big enough, without those where it would jump out."""
-    ok = [(g, odd_px(thing, round(min(cell(*g)) * .82))) for g in GRIDS]; ok = [(g, n) for g, n in ok if n >= MIN_PX["odd"] * 1.15][:2]
+    ok = [(g, odd_px(thing, round(min(cell(*g)) * .82))) for g in GRIDS]; ok = [(g, n) for g, n in ok if n >= MIN_PX["odd"] * 1.1][:2]
     return [g for i, (g, n) in enumerate(ok) if i == 0 or n <= MIN_PX["odd"] * 2]
 
 
@@ -676,6 +676,13 @@ def items_moved(rng, place=None):
     return it, t, dict(place=place, rows=r if shelf else 0, to=at(rng.choice(far), pick[t]))
 
 
+def neighbour(p):
+    """The object right beside the hidden one that is in the picture only once, so "next to the X" names one place. None: no such object."""
+    t = p["items"][p["target"]]; names = [q["name"] for q in p["items"]]; far = lambda q: math.hypot(q["x"] - t["x"], q["y"] - t["y"])
+    near = [q for q in p["items"] if q is not t and names.count(q["name"]) == 1 and far(q) < t["size"] * 1.75]
+    return min(near, key=far)["name"] if near else None
+
+
 def words(p):
     """Prompt on screen, spoken prompt, one-line reason, titles. True by construction, checked by claims_lint."""
     t = p["items"][p["target"]]; n = t["name"]; many = n in ("scissors", "glasses")
@@ -683,10 +690,11 @@ def words(p):
         return dict(prompt=f"One {n} is different", say=f"One {n} is different. Can you find it?", reason=ODD[n], say_answer=f"Here! {ODD[n]}.",
                     titles=[f"Find the odd {n}", f"One {n} is different", f"Can you spot the odd {n}?"])
     if p["kind"] == "hidden":
-        near = min((q for i, q in enumerate(p["items"]) if i != p["target"]), key=lambda q: math.hypot(q["x"] - t["x"], q["y"] - t["y"]))["name"]
+        near = neighbour(p) or "?"  # check() refuses the puzzle when there is none
         return dict(prompt=f"Find the {n}", say=f"Can you find the {n}?", reason=f"Next to the {near}", say_answer=f"Here! Next to the {near}.",
                     titles=[f"Can you find the hidden {n}?", f"Find the hidden {n}", f"Where {'are' if many else 'is'} the {n}?"])
-    dx, dy = p["to"][0] - t["x"], p["to"][1] - t["y"]; way = ("right" if dx > 0 else "left") if abs(dx) > abs(dy) else ("down" if dy > 0 else "up")
+    dx, dy = p["to"][0] - t["x"], p["to"][1] - t["y"]  # another row or column is 200+ px away, the random nudge at most 28
+    way = " and ".join(w for w in ("" if abs(dy) < 100 else "down" if dy > 0 else "up", "" if abs(dx) < 100 else "right" if dx > 0 else "left") if w)
     pl = PLACES[p["place"]]; pre = "in" if pl in ("night sky", "pool") else "on"
     return dict(prompt="What moves?", say="One thing moves. Can you catch it?", reason=f"The {n} moved {way}", say_answer=f"The {n} moved {way}!",
                 titles=[f"What moved {pre} the {pl}?", f"One thing moved {pre} the {pl}", f"Spot what moved {pre} the {pl}"])
@@ -703,8 +711,8 @@ def make(kind, seed, **fixed):
 
 
 # the first 6 uploads, picked by eye to look different from each other: (kind, seed, fixed choices)
-LAUNCH = [("odd", 1, dict(thing="ladybug", grid=(5, 6), colors=1)), ("hidden", 2, dict(target="key", place="picnic")), ("moved", 3, dict(place="wall lilac")),
-          ("odd", 4, dict(thing="gift", colors=3)), ("hidden", 5, dict(target="shell", place="desk")), ("moved", 6, dict(place="grass"))]
+LAUNCH = [("odd", 1, dict(thing="owl", grid=(5, 6), colors=1)), ("hidden", 2, dict(target="key", place="picnic")), ("moved", 3, dict(place="wall lilac")),
+          ("odd", 4, dict(thing="gift", grid=(5, 6), colors=3)), ("hidden", 5, dict(target="shell", place="desk")), ("moved", 6, dict(place="grass"))]
 
 
 def nth(k, seed, avoid=()):
@@ -789,7 +797,9 @@ def check(p):
     elif kind == "hidden":
         if [i for i, q in enumerate(it) if q["name"] == t["name"]] != [p["target"]]: e.append("the target must be there exactly once")
         if any(t["name"] in g and q["name"] in g and q is not t for g in CONFUSE for q in it): e.append("an object looks too much like the target")
-        n = int(changed(picture(p), picture(p, skip=True)).sum())
+        if not neighbour(p): e.append("no object next to the target that is there only once")
+        near = [q for q in it if abs(q["x"] - t["x"]) + abs(q["y"] - t["y"]) < 4 * t["size"]]; q = dict(p, items=near, target=near.index(t))  # only these can touch it
+        n = int(changed(picture(q), picture(q, skip=True)).sum())
     else:
         if len({q["name"] for q in it}) != len(it): e.append("objects must all be different")
         old, new = (placed(t, s, p["to"])[1:] for s in (0, 1))
@@ -872,7 +882,7 @@ def frame_maker(p):
 
 
 def compare(im, name):
-    """Answer strip under the picture: the normal one, then the odd one."""
+    """Answer strip under the picture: the odd one, "not", the normal one."""
     a, b = sprite(name, 118), sprite(name, 118, 0, True); n = R.text_img("not", "Black", 54, stroke=6, stroke_fill=INK)
     im.paste(b, (400 - b.width // 2, 1540 - b.height // 2), b); im.paste(a, (640 - a.width // 2, 1540 - a.height // 2), a); im.paste(n, (520 - n.width // 2, 1540 - n.height // 2), n)
 
@@ -946,15 +956,42 @@ def sheet(ps, out, w=300):
 
 
 def review(d, seed=100):
-    """12 puzzles for test viewers: first frame only, 360 px wide (moved: also the second state), and the answers in another file."""
-    d = Path(d); d.mkdir(parents=True, exist_ok=True); key = {}
+    """12 puzzles for test viewers: first frame only, 360 px wide (moved: also the second state), the answers in another file,
+    and solve-test.html, which times a viewer (tap the object) and prints the median."""
+    d = Path(d); d.mkdir(parents=True, exist_ok=True); key, data, seen = {}, [], set()
     for i in range(12):
-        p = nth(i, seed + i); names = ["a", "b"] if p["kind"] == "moved" else [""]
-        for s, x in enumerate(names): ask_page(p, s).resize((PHONE_W, PHONE_W * H // W), Image.LANCZOS).save(d / f"puzzle-{i + 1:02d}{x}.png")
-        q = p["items"][p["target"]]
+        p = nth(i, seed + i, seen); seen |= set(p["titles"]); names = ["a", "b"] if p["kind"] == "moved" else [""]; ims = []
+        for s, x in enumerate(names):
+            im = ask_page(p, s).resize((PHONE_W, PHONE_W * H // W), Image.LANCZOS); im.save(d / f"puzzle-{i + 1:02d}{x}.png")
+            b = io.BytesIO(); im.save(b, "PNG"); ims.append("data:image/png;base64," + base64.b64encode(b.getvalue()).decode())
+        q = p["items"][p["target"]]; spots = [[q["x"], q["y"]]] + ([p["to"]] if "to" in p else [])
         key[i + 1] = dict(kind=p["kind"], prompt=p["prompt"], reason=p["reason"], object=q["name"], at_360px=[round(q["x"] / 3), round(q["y"] / 3)],
                           to_360px=[round(v / 3) for v in p["to"]] if "to" in p else None, changed_px=p["px"])
-    (d / "answer-key.json").write_text(json.dumps(key, indent=1)); return key
+        data.append(dict(kind=p["kind"], ims=ims, spots=[[round(v / 3) for v in s] for s in spots], r=round(q["size"] / 6) + 5))
+    (d / "answer-key.json").write_text(json.dumps(key, indent=1))
+    (d / "solve-test.html").write_text(SOLVE_TEST.replace("DATA", json.dumps(data)).replace("FLIPS", json.dumps(FLIPS)), encoding="utf-8"); return key
+
+
+# One file, opened on a phone: 12 puzzles, tap the answer, the time counts from the moment the picture shows. Nothing is sent anywhere.
+SOLVE_TEST = """<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find-it solve test</title><style>body{margin:0;background:#1b1626;color:#fff;font:17px/1.4 system-ui,sans-serif;text-align:center}
+img{width:360px;height:640px;display:block;margin:0 auto;touch-action:manipulation}button{font:inherit;font-weight:700;padding:14px 26px;margin:14px;border:0;border-radius:12px;background:#ffe23c}
+pre{text-align:left;max-width:340px;margin:12px auto;white-space:pre-wrap;user-select:all}</style>
+<div id="a"></div><script>
+const P=DATA,F=FLIPS,A=document.getElementById("a");let i=0,out=[],tm=[];
+P.forEach(p=>p.ims.forEach(s=>{new Image().src=s}));
+function ready(){A.innerHTML=`<p>Puzzle ${i+1} of ${P.length}.<br>Read the line at the top of the picture, then tap the answer as soon as you see it.</p><button>Show it</button>`;A.querySelector("button").onclick=show}
+function show(){const p=P[i];let miss=0;A.innerHTML=`<img alt="puzzle"><button>I give up</button>`;const im=A.querySelector("img");im.src=p.ims[0];
+ im.decode().catch(()=>0).then(()=>{const t0=performance.now();
+ if(p.ims[1]){let n=1;const c=F[F.length-1]+3.6;for(let r=0;r<20;r++)F.forEach((x,k)=>{if(r||k)tm.push(setTimeout(()=>{im.src=p.ims[k%2]},(r*c+x)*1000))})}
+ const end=s=>{tm.forEach(clearTimeout);tm=[];out.push({n:i+1,kind:p.kind,s,miss});++i<P.length?ready():done()};
+ im.onclick=e=>{const b=im.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+  p.spots.some(q=>Math.hypot(q[0]-x,q[1]-y)<=p.r)?end((performance.now()-t0)/1000):miss++};
+ A.querySelector("button").onclick=()=>end(null)})}
+function done(){const v=out.map(o=>o.s===null?Infinity:o.s).sort((a,b)=>a-b),m=(v[5]+v[6])/2;
+ A.innerHTML="<p>Done, thank you. Copy the text below.</p><pre></pre>";
+ A.querySelector("pre").textContent=out.map(o=>`${o.n} ${o.kind}: ${o.s===null?"not found":o.s.toFixed(1)+" s"}${o.miss?`, ${o.miss} wrong taps`:""}`).join("\\n")+`\\nmedian ${isFinite(m)?m.toFixed(1)+" s":"none"} (goal 4-9), not found ${out.filter(o=>o.s===null).length} (goal 0)`}
+ready()</script></html>"""
 
 
 if __name__ == "__main__":

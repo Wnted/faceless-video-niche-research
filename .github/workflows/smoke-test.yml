@@ -49,7 +49,7 @@ jobs:
     # one render per quiz format (src/quiz_formats.py + flags), so every arm the bandit can pick is known to work
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: {fail-fast: false, matrix: {format: [trivia, flags, emoji, thisorthat, genius, fakeflag, listfill, worksheet, clues, findit]}}
+    strategy: {fail-fast: false, matrix: {format: [trivia, flags, emoji, thisorthat, genius, fakeflag, listfill, worksheet, clues, findit], arm: [""], include: [{format: findit, arm: puzzle=hidden}, {format: findit, arm: puzzle=moved}]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -62,12 +62,12 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
-      - run: python src/make_video.py --channel quiz --out out --format ${{ matrix.format }} && cat out/*.json
+      - run: python src/make_video.py --channel quiz --out out --format ${{ matrix.format }} ${{ matrix.arm && format('--arm {0}', matrix.arm) }} && cat out/*.json
       - name: QA gate (frame 0 moves, no silent start, -14 LUFS, nothing readable below y=1600, render < 2x realtime)
         run: python tools/quiz_qa.py out/quiz-*.mp4 --meta "$(ls out/quiz-*.json)" --sheet out/contact-sheet.jpg
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "smoke-quiz-${{ matrix.format }}", path: "out/*", retention-days: 5}
+        with: {name: "smoke-quiz-${{ matrix.format }}${{ matrix.arm && format('-{0}', matrix.arm) }}", path: "out/*", retention-days: 5}
   thumbs:
     # both thumbnail styles (the thumb_style arm) render 1280x720 under 2 MB, with and without a video frame
     runs-on: ubuntu-latest
