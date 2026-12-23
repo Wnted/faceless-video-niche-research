@@ -703,6 +703,17 @@ def main():
         extra += upload_problems_section(items)
         mark_dead_long(items)
     except Exception as e: print("upload problems skipped:", type(e).__name__, str(e)[:120])
+    try:  # first-seconds tests, one at a time (learn.OPENING_TESTS)
+        import learn
+        extra += ["## First-seconds tests", "", "Engaged share = views that were not swiped away. One test at a time, docs/retention-2026-12-23.md.", ""]
+        for dim, t in learn.OPENING_TESTS.items():
+            fresh, watched, mins = (snap.get(k + t["channel"]) or {} for k in ("_eng_", "_ret_", "_watch_"))
+            view_s = {i: 60 * mins[i] / e["views"] for i, e in fresh.items() if i in mins and e.get("views")}  # seconds per view, swipes included
+            extra += learn.opening_lines(dim, [{**v, **({"eng_share": fresh[v["id"]]["share"]} if v.get("id") in fresh else {}), **watched.get(v.get("id"), {}),
+                                                **({"view_s": view_s[v["id"]]} if v.get("id") in view_s else {})}
+                                               for v in vids_by.get(t["channel"], [])])
+        extra += [""]
+    except Exception as e: print("first-seconds section skipped:", type(e).__name__, str(e)[:120])
     head = ["**YPP:** " + " · ".join(h for h in heads if not h.startswith("OFF TRACK"))] if heads else ["**YPP:** pace: waiting for data"]
     head += [f"**{h}**" for h in heads if h.startswith("OFF TRACK")] + [f"**{x}**" for x in low]
     try:  # research must be read, not only collected (2026-12-20 to 22: three green runs, nothing written up)
