@@ -1,0 +1,4 @@
+{
+ "about": "NASA pictures a script may name as nasa:<id>. Entry format and checks: src/nasa_media.py. Empty until ids are picked from NASA's own captions and checked by a second reader.",
+ "assets": {}
+}
