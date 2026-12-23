@@ -8,21 +8,21 @@ intro_visual: Sun at sunrise from International Space Station
 tags: the Sun, life of the Sun, space documentary, sleep documentary, space for sleep, red giant, white dwarf, solar system, astronomy, calm narration
 sources:
 - NASA Science, Sun: Facts: https://science.nasa.gov/sun/facts/
-- ESO, Dark Clouds in Taurus: https://www.eso.org/public/news/eso1209/
 - NASA Science, Webb and protostar L1527: https://science.nasa.gov/missions/webb/nasas-webb-catches-fiery-hourglass-as-new-star-forms/
-- University of Texas, a solar sibling: https://news.utexas.edu/2014/05/08/astronomers-find-suns-long-lost-brother-pave-way-for-family-reunion/
-- Feulner 2012, The faint young Sun problem: https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2011RG000375
-- Nobel Prize, Raymond Davis Jr. lecture: https://www.nobelprize.org/uploads/2018/06/davis-lecture.pdf
-- Rice University, Galileo and sunspots: https://galileo.library.rice.edu/sci/observations/sunspots.html
-- UCAR, Heinrich Schwabe: https://www2.hao.ucar.edu/education/scientists/samuel-heinrich-schwabe-1789-1875
-- NASA Marshall, Helioseismology: https://solarscience.msfc.nasa.gov/Helioseismology.shtml
-- APS, Discovery of helium: https://www.aps.org/apsnews/2014/08/discovery-of-helium-1868
+- ALMA 2015, HL Tauri: https://arxiv.org/pdf/1503.02649
+- Feulner 2012, The faint young Sun problem: https://arxiv.org/pdf/1204.4449
+- Bahcall, How the Sun shines: https://arxiv.org/pdf/astro-ph/0009259
+- Gough 2009, What is a sunspot: https://arxiv.org/pdf/0909.5338
+- Arlt 2011, Heinrich Schwabe sunspot drawings: https://arxiv.org/pdf/1110.3620
+- Christensen-Dalsgaard, Helioseismology: https://arxiv.org/pdf/astro-ph/0207403
+- Solar eclipses and the discovery of helium: https://arxiv.org/html/2610.29735v1
 - NASA Science, Parker Solar Probe closest pass: https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/
 - ESA, Gaia and the past and future of the Sun: https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_reveals_the_past_and_future_of_the_Sun
-- Sackmann et al. 1993, Our Sun III: https://ui.adsabs.harvard.edu/abs/1993ApJ...418..457S
-- Schroeder and Smith 2008, Distant future of the Sun and Earth: https://arxiv.org/abs/0801.4031
-- Esseldeurs et al. 2026, The fate of Earth: https://www.aanda.org/articles/aa/full_html/2026/06/aa60576-26/aa60576-26.html
-- University of Manchester, When our Sun dies: https://www.manchester.ac.uk/about/news/what-will-happen-when-our-sun-dies/
+- Schroeder and Smith 2008, Distant future of the Sun and Earth: https://arxiv.org/pdf/0801.4031
+- Esseldeurs et al. 2026, The fate of Earth: https://arxiv.org/pdf/2606.19575
+- Haqq-Misra and Wolf 2026, Lifetime of the vegetative biosphere: https://arxiv.org/pdf/2605.22404
+- Gesicki et al. 2018, Planetary nebulae: https://arxiv.org/pdf/1805.02643
+- ESA, Weighing the Dog Star companion: https://www.esa.int/Science_Exploration/Space_Science/Weighing_the_Dog_Star_s_companion
 - ESA, White dwarfs turn solid: https://www.esa.int/articles/about-us/meet-us/sites-and-establishments/esa-esac/gaia-reveals-how-sun-like-stars-turn-solid-after-their-demise
 
 ## The Cloud Before the Name
@@ -34,9 +34,9 @@ Nobody can point to the place now. The cloud that made the Sun has long since co
 
 One of them lies in the constellation of Taurus, the bull, about four hundred and fifty light years from here. In an ordinary photograph it hardly looks like anything. It is a dark patch among the stars, as if somebody had smudged the sky with a thumb. Early astronomers wondered whether such places were simply holes, gaps where the stars had run out.
 
-They are the opposite of holes. The Taurus cloud is full of gas and fine dust, and the dust stops the light of the stars behind it. The grains are about two hundred and sixty degrees below zero on the Celsius scale. That is only a little warmer than cold can be.
+They are the opposite of holes. The Taurus cloud is full of gas and fine dust, and the dust stops the light of the stars behind it. Out along its threads the gas is about two hundred and sixty degrees below zero on the Celsius scale. That is only a little warmer than cold can be.
 
-A cloud like this has no bright lamps in it. If you watch it with a telescope tuned to the faint glow of cold dust, though, you begin to see a shape. There are threads. Long filaments run through the dark, each one a river of gas light years in length, with smaller streams feeding in from the sides. Along the threads, here and there, sit small dense beads. And in the beads, stars are beginning. More than two hundred and fifty young stars and stars in the making have been counted in the Taurus cloud.
+A cloud like this has no bright lamps in it. If you watch it with a telescope tuned to the faint glow of cold dust, though, you begin to see a shape. There are threads. Long filaments run through the dark, each one a river of gas light years in length, with smaller streams feeding in from the sides. Along the threads, here and there, sit small dense beads. And in the beads, stars are beginning. Hundreds of newly formed stars are hiding in the Taurus cloud already.
 
 So this is the best picture we have of the Sun's family home. A dark cloud, a thread in the cloud, a bead on the thread.
 
@@ -63,7 +63,7 @@ visuals: Allende meteorite slice Smithsonian, Calcium aluminium inclusion Allend
 
 Most of us have a birth certificate somewhere, in a drawer or a box. The Sun has one too. It is written in stone, and the stone fell on a village in Mexico.
 
-In the early hours of the eighth of February, nineteen sixty-nine, a fireball crossed the sky over the north of the country. It lit up the desert near the town of Hidalgo del Parral, and then it broke apart, and pieces of it came down over a wide stretch of ground. One stone landed about four meters from a house in a village called Pueblito de Allende, and so the meteorite was given the village's name.
+In the early hours of the eighth of February, nineteen sixty-nine, a fireball crossed the sky over the north of the country. It lit up the desert, and then it broke apart, and pieces of it came down over a wide stretch of ground. Some of them fell near a village called Pueblito de Allende, and so the meteorite was given the village's name.
 
 People went out and gathered the pieces. Over the years more than two tons of it have been collected. It is still, by a long way, the largest meteorite of its kind.
 
@@ -108,13 +108,13 @@ Here is something that people often do not expect. The young Sun was shining lon
 
 To see why, think of a heavy book laid on a pile of loose feathers. The pile sinks, and as it sinks it is squeezed. Squeezed gas gets hot. The Sun was so heavy that its own weight kept pressing it smaller, and the pressing warmed it, and the warmth leaked away as light. So it glowed. It was larger than it is now, and redder, and it was powered by nothing more than the slow business of settling down.
 
-In the eighteen fifties, a German scientist named Hermann von Helmholtz suggested that this was how the Sun shone all the time. Lord Kelvin, in Britain, worked on the same idea for years. It was a good idea. It gave a lifetime of somewhere between twenty and a hundred million years. The trouble was that geologists, looking at the slow wearing of hills, were sure the Earth was older than that. Both sides were careful people. Neither could see what was missing.
+In the eighteen fifties, a German scientist named Hermann von Helmholtz suggested that this was how the Sun shone all the time. Lord Kelvin, in Britain, worked on the same idea for years. It was a good idea. It gave the Sun a lifetime of something like twenty million years. The trouble was that geologists, looking at the slow wearing of hills, were sure the Earth was older than that. Both sides were careful people. Neither could see what was missing.
 
-What Helmholtz and Kelvin had described was real, all the same. They had described the Sun's infancy. For something like forty million years, the settling alone kept it warm. On the small calendar, that is about five months.
+What Helmholtz and Kelvin had described was real, all the same. They had described the Sun's infancy. For anything up to fifty million years, the settling alone kept it warm. On the small calendar, that is about six months.
 
 A great deal happened in those months. The disk around the Sun was busy. Dust stuck to dust. Pebbles gathered, and the pebbles drifted into heaps, and the heaps pulled themselves together into small worlds.
 
-We have photographs of this as well. In twenty fourteen, a group of radio telescopes in Chile looked at a young star called H L Tauri. The star is no more than about a million years old. Around it lies a bright wheel, marked with dark rings like the grooves in an old record. The grooves may be the paths of young planets, sweeping up the dust as they go around.
+We have photographs of this as well. In twenty fourteen, a group of radio telescopes in Chile looked at a young star called H L Tauri. The star is no more than a million or two years old. Around it lies a bright wheel, marked with dark rings like the grooves in an old record. The grooves may be the paths of young planets, sweeping up the dust as they go around.
 
 In our own system Jupiter seems to have been first. There is evidence in meteorites that its core had already grown within about a million years. That is the first four days on the small calendar. It had to be quick, because the gas was leaving. Within about four million years, the last of the gas in the disk was gone. Some had fallen into the Sun, and the rest had been blown away.
 
@@ -133,7 +133,7 @@ When a big cloud breaks up, it makes a whole crowd of stars at nearly the same t
 
 How many brothers and sisters did the Sun have? The meteorites offer a hint. The pale crumbs in the Allende stone once held a kind of aluminum that does not last. Half of it is gone in about seven hundred thousand years. Since it was there when the crumbs formed, it must have been made only shortly before, by a massive star living somewhere close at hand.
 
-Massive stars are rare. You need a big family before you can expect such a member in it. Working along those lines, one careful estimate was that the Sun's cluster held at least a thousand stars. Newer studies prefer more than two thousand, and one goes as high as twenty thousand. So we do not know the number. It was something between a village and a town.
+Massive stars are rare. You need a big family before you can expect such a member in it. Working along those lines, one careful estimate was that a cluster needs about eight hundred stars to have an even chance of it. Newer studies prefer more than two thousand, and one goes as high as twenty thousand. So we do not know the number. It was something between a village and a town.
 
 The big stars in that town lived fast and died young. Their winds, and perhaps their bursting, scattered fresh ash over the smaller ones. Then the gas that had held the place together was blown clear, and the cluster began to loosen. A star would drift a little wide on its path and not come back. Then another one. It was not a quarrel. It was more like the end of a long party, when people find their coats.
 
@@ -184,11 +184,11 @@ It took people a long time to discover what that work was. For most of history n
 
 In nineteen twenty-five a young astronomer at Harvard, Cecilia Payne, finished her doctoral thesis. She had taken the rainbow of light from the stars, with its many thin dark lines, and worked out what the lines were saying. They said that stars are made almost entirely of hydrogen and helium. The iron and stone were only a trace.
 
-It was such an odd answer that the leading expert of the day, Henry Norris Russell, told her that it was clearly impossible. She put a sentence in her thesis, saying that the result was almost certainly not real. Then she went on with her work. Four years later, Russell reached the same conclusion by a different road, and after that everyone agreed. She had been right the whole time.
+It was such an odd answer that the leading expert of the day, Henry Norris Russell, urged her not to claim it. She put a sentence in her thesis, saying that the result was almost certainly not real. Then she went on with her work. Four years later, Russell reached the same conclusion by a different road, and after that everyone agreed. She had been right the whole time.
 
 So the Sun was a great ball of hydrogen. But what was it doing with it? In nineteen twenty the British astronomer Arthur Eddington had already made a guess. It had just been measured that helium weighs a little less than the hydrogen it could be made from. Eddington saw that if the stars could somehow make that change, they would have fuel enough for all the time that the geologists wanted. He did not know how it could be done. He only pointed out that the ledger would balance.
 
-The how came in March of nineteen thirty-nine, in a paper by Hans Bethe. He wrote down the steps, one nuclear reaction after another, by which a star can turn hydrogen into helium. Nearly thirty years afterward he was given the Nobel Prize for it.
+The how came in nineteen thirty-nine, in a paper by Hans Bethe. He wrote down the steps, one nuclear reaction after another, by which a star can turn hydrogen into helium. Nearly thirty years afterward he was given the Nobel Prize for it.
 
 It is a curious thing to think about. The fire had been burning for more than four billion years. It had warmed every creature that ever lay down on a rock in the morning. And it is only in the last few generations that anybody has understood it.
 
@@ -205,7 +205,7 @@ A good example is a star called Kappa Ceti, in the constellation of the whale. I
 
 A spinning star makes trouble for itself. The gas in its outer layers churns and turns, and the gas carries electric charge, and so the whole thing behaves like a dynamo. The faster the spin, the stronger the magnetism. And magnetism in a star is like static in a woolen blanket. It builds and builds, and then it snaps.
 
-Kappa Ceti is freckled with huge dark spots. A wind of charged particles pours off it, about fifty times as strong as the wind that blows from the Sun today. There are signs that it has thrown off flares far larger than any that people have ever recorded on our own star.
+Kappa Ceti is freckled with dark spots. A wind of charged particles pours off it, about fifty times as strong as the wind that blows from the Sun today. Stars of this sort have been caught throwing off flares far larger than any that people have ever recorded on our own.
 
 This is probably a fair portrait of the Sun at the same age. If you had stood on the Earth in those days, shading your eyes, you might have seen a smaller, paler Sun than ours, with dark blotches on it that you could pick out through a morning haze. On many nights, the sky would have burned with colored light from one horizon to the other.
 
@@ -291,9 +291,9 @@ This leaves us with an odd problem. If the light that we see is so old, how do w
 
 There is a way to tell. Along with light, the fire makes another sort of particle, called the neutrino. Neutrinos are the shyest things in nature. They take hardly any notice of matter. When one is made at the center of the Sun, it does not stumble through the crowd. It walks out through the walls as if they were not there, and it is here in a little over eight minutes. So it brings news of the core as the core is now.
 
-They are passing through you as you lie there. About sixty-five billion of them go through every square centimeter each second. That is a patch the size of a fingernail. It makes no difference whether it is day or night, because at night they simply come up through the Earth, and through the floor, and through the bed. You have never felt one, and you never will.
+They are passing through you as you lie there. About a hundred billion of them go through your thumbnail every second. It makes no difference whether it is day or night, because at night they simply come up through the Earth, and through the floor, and through the bed. You have never felt one, and you never will.
 
-Catching them is another matter. In the nineteen sixties a chemist named Raymond Davis went nearly a mile down into a gold mine in South Dakota to try. He wanted the rock overhead to keep out every other kind of noise. Down there he set a tank holding a hundred thousand gallons of dry cleaning fluid. Once in a great while, a neutrino would strike an atom of chlorine in the tank and turn it into an atom of argon. Every so often he would sweep the tank and see how many atoms had changed. It came to a handful, out of all that fluid.
+Catching them is another matter. In the nineteen sixties a chemist named Raymond Davis went nearly a mile down into a gold mine in South Dakota to try. He wanted the rock overhead to keep out every other kind of noise. Down there he set a tank holding a hundred thousand gallons of dry cleaning fluid. Once in a great while, a neutrino would strike an atom of chlorine in the tank and turn it into an atom of argon. Every so often he would sweep the tank and see how many atoms had changed. It came to a few dozen, out of all that fluid.
 
 He did this for decades, and he always found the same thing. There were neutrinos, so the fire was real. But there were only about a third as many as there should have been. People supposed that he had made some mistake. He checked, and checked, and he had not.
 
@@ -301,7 +301,7 @@ The answer came from another mine, near Sudbury in Canada, where a clear ball wa
 
 So all was well with the Sun. The man in the mine had been right about his tank, and the astronomers had been right about the fire. In two thousand two, Davis was given a share of the Nobel Prize. He had begun the work more than thirty years before.
 
-There is a picture made with these particles that I am very fond of. A great tank under a mountain in Japan watched for five hundred days, and marked where each solar neutrino had come from. The result is a soft, blurry, orange glow. It is a photograph of the heart of the Sun, and it was taken with no light at all.
+There is a picture made with these particles that I am very fond of. A great tank under a mountain in Japan watched for five hundred days, and marked where each solar neutrino had come from. The result is a soft, blurry glow in a square of dark sky. It is a photograph of the heart of the Sun, and it was taken with no light at all.
 
 ## The Face
 visuals: Inouye Solar Telescope granulation image, Sunspot close up Inouye Telescope, Large sunspot group SDO, Galileo sunspot drawing 1612, Christoph Scheiner sunspot engraving, Haleakala observatory Maui, White Sun from International Space Station
@@ -314,19 +314,19 @@ And it is white. Children draw it yellow, and grown people do the same, but that
 
 Come closer, and the smoothness breaks up. The whole surface is covered in a pattern of bright patches with dark lines between them. It looks like a pan of rice at a simmer, or a cobbled street after rain. These are the tops of those rolling billows we met on the way out. In the middle of each patch, hot gas is coming up. At the edges, gas that has cooled is going down.
 
-They are called granules, and each one is about six hundred miles across. In twenty twenty a new telescope on a mountaintop in Hawaii took the sharpest pictures of them that had ever been made, and the people who built it said that each was about the size of Texas. None of them lasts long. A granule comes up, spreads, fades and is replaced, in something like twenty minutes. There are always more. If you could watch it speeded up, it would look like breathing skin, or like rain falling on a pond without end.
+They are called granules, and each one is about six hundred miles across. A new telescope on a mountaintop in Hawaii, which gave out its first pictures at the start of twenty twenty, can make out details on the Sun only about twelve miles wide. None of them lasts long. A granule comes up, spreads, fades and is replaced, all within about twenty minutes. There are always more. If you could watch it speeded up, it would look like breathing skin, or like rain falling on a pond without end.
 
-Beneath that small busy pattern there is a larger and slower one. Wide cells, more than twenty thousand miles across, drift outward and last for a day or so before they come apart. They sweep little threads of magnetism ahead of them, and leave them in heaps along the edges, like leaves against a fence.
+Beneath that small busy pattern there is a larger and slower one. Wide cells, nearly twenty thousand miles across, drift outward and last for a day or so before they come apart. They sweep little threads of magnetism ahead of them, and leave them in heaps along the edges, like leaves against a fence.
 
 Now and then there is a mark on the face.
 
-Sunspots look black in photographs, but that is only by contrast. A spot is a place where the surface is cooler than its surroundings, by some fifteen hundred degrees Celsius. If you could lift a spot out and hang it by itself in the night sky, it would glow a deep orange. What makes it cool is magnetism. A thick bundle of it has come up through the surface, and where it stands, the hot billows cannot rise.
+Sunspots look black in photographs, but that is only by contrast. A spot is a place where the surface is cooler than its surroundings, by more than a thousand degrees Celsius. If you could lift a spot out and hang it by itself in the night sky, it would glow a deep orange. What makes it cool is magnetism. A thick bundle of it has come up through the surface, and where it stands, the hot billows cannot rise.
 
-Many spots are about as large as a planet, and some are more than six times as wide as the Earth. They may last for a few hours, or for a few months. Then the magnetism loosens and spreads away, the simmering closes over the place, and the skin is as clear as it was before.
+Many spots are about as large as a planet, and the very greatest are some twelve times as wide as the Earth. They may last for a few days, or for a few months. Then the magnetism loosens and spreads away, the simmering closes over the place, and the skin is as clear as it was before.
 
 People have noticed them for a very long time. On a hazy evening, with a red Sun low on the horizon, a big spot can be seen with no telescope at all.
 
-But the first person to draw them really well was probably Galileo. He took up the study of sunspots in April of sixteen twelve. There was an argument going on at the time. A Jesuit priest named Christoph Scheiner had seen the spots too, and had written about them under a false name. He hoped that they might turn out to be small planets passing in front of the Sun, because he did not like to think of the Sun as having blemishes.
+But the first person to draw them really well was probably Galileo. He was drawing them with care by the spring of sixteen twelve. There was an argument going on at the time. A Jesuit priest named Christoph Scheiner had seen the spots too, and had written about them under a false name. He hoped that they might turn out to be small planets passing in front of the Sun, because he did not like to think of the Sun as having blemishes.
 
 Galileo let the image of the Sun fall through his telescope onto a sheet of paper, and traced what he saw there. He did it day after day. The spots moved, all together, from one side of the disk to the other. They grew narrow near the edge, as a mark on a ball does when the ball is turned. So they were on the surface, and the surface was turning. He worked out that it went around in about a month.
 
@@ -341,9 +341,9 @@ In the town of Dessau in Germany, two hundred years ago, there lived a pharmacis
 
 His name was Heinrich Schwabe. He had an idea that there might be a small world hidden inside the orbit of Mercury, too close to the glare to be seen. But it would have to cross the face of the Sun now and then, and when it did, it would show up as a small dark dot. So on every clear day he looked. In order not to be fooled, he had to keep a careful record of all the other dark dots, and those were the sunspots.
 
-He began in eighteen twenty-six. He kept on for seventeen years. He never found the planet, for the good reason that it was not there. What he had, at the end of that time, was a shelf full of notebooks, and in the notebooks there was a rhythm.
+He began in earnest in eighteen twenty-six. He kept on for seventeen years. He never found the planet, for the good reason that it was not there. What he had, at the end of that time, was a shelf full of notebooks, and in the notebooks there was a rhythm.
 
-Some years the Sun was covered with spots. Then they would thin out, year by year, until there were weeks with none at all. And then they came back. As near as he could tell, it took about ten years for the whole thing to come around. He published this in eighteen forty-three, and hardly anyone took notice for eight years.
+Some years the Sun was covered with spots. Then they would thin out, year by year, until there were weeks with none at all. And then they came back. As near as he could tell, it took about ten years for the whole thing to come around. He wrote it all up in a letter on the last day of eighteen forty-three, and at first hardly anyone took notice.
 
 He had gone out to look for a planet, and he had found the Sun breathing.
 
@@ -372,9 +372,9 @@ visuals: Sun oscillation helioseismology illustration, SOHO spacecraft illustrat
 
 If you lay your ear against the wall of an old house at night, you may hear that it is not quite silent. There is a low note in it somewhere, a pipe or a beam or the wind in the chimney. The Sun is like that. It hums.
 
-This was found out by accident. In the summer of nineteen sixty, a physicist named Robert Leighton and his students were at Mount Wilson, measuring how the gas on the surface of the Sun moves up and down. They expected a jumble. What they found was that patches all over the Sun were rising and falling with a steady beat, about once in every five minutes.
+This was found out by accident. In the early nineteen sixties, a physicist named Robert Leighton and two of his colleagues were measuring how the gas on the surface of the Sun moves up and down. They expected a jumble. What they found was that patches all over the Sun were rising and falling with a steady beat, about once in every five minutes.
 
-For ten years nobody knew quite what to make of it. Then it was understood. The whole Sun is full of sound.
+For some eight years nobody knew quite what to make of it. Then it was understood. The whole Sun is full of sound.
 
 It begins in the rolling layer near the top, where the billows jostle one another and make a constant roar. The sound travels down into the Sun. But it is hotter down there, and sound goes faster where it is hotter, so the wave is bent around, little by little, until it is heading up again. At the surface it is turned back. So it goes around and around inside, like an echo in a cave with no door.
 
@@ -396,7 +396,7 @@ So the breath begins down there, in the dark, at a seam between the moving part 
 
 The humming also told us that the astronomers had been right about the core. When the neutrinos seemed to be missing, some people wondered if the Sun was cooler at the center than everyone supposed. But the notes were just what they should be for a Sun as hot as the books said. That was one of the reasons to go on looking for some trick in the neutrinos themselves.
 
-And there was a thing that seems almost like magic. Sound goes right through the Sun and comes out on the near side a little changed by whatever it passed on the way. By working backward from those changes, it became possible to tell when there was a big sunspot on the far side, the side that is turned away from us. The first map of that kind was made in the year two thousand. We can know what is coming before it comes around the edge. It is like knowing, from the creak of a floorboard, who is walking in the next room.
+And there was a thing that seems almost like magic. Sound goes right through the Sun and comes out on the near side a little changed by whatever it passed on the way. By working backward from those changes, it became possible to tell when there was a big sunspot on the far side, the side that is turned away from us. The first maps of that kind date from about the year two thousand. We can know what is coming before it comes around the edge. It is like knowing, from the creak of a floorboard, who is walking in the next room.
 
 There is something companionable in all of this. We think of the Sun as a thing to look at, or as a thing to feel on the back of the neck. It is odd to learn that it is also a thing to listen to.
 
@@ -419,7 +419,7 @@ A bright planet may come out, and perhaps a star or a few. All around the horizo
 
 People have learned a good deal in those minutes. On the eighteenth of August, eighteen sixty-eight, a French astronomer named Jules Janssen stood in Guntur, in India, and turned a spectroscope on the edge of the darkened Sun. In the light from the glowing clouds there he saw some bright lines, and one of them was yellow. Two months later the Englishman Norman Lockyer saw the yellow line too, with no eclipse at all. It did not belong to anything that was known on Earth.
 
-Lockyer thought it must be a new element, and it was named helium, after the Greek word for the Sun. For twenty-seven years, the only place that anyone was sure of any helium was in the sky. Then in eighteen ninety-five the chemist William Ramsay found it at home, trapped in a lump of rock. The Sun's own ash had been under our feet the whole time.
+Lockyer thought it must be a new element, and it was named helium, after the Greek word for the Sun. For twenty-seven years, nobody caught enough of it on Earth to keep in a jar. Then in eighteen ninety-five the chemist William Ramsay found it at home, trapped in a lump of rock. The Sun's own ash had been under our feet the whole time.
 
 The crown kept its secret for longer. At an eclipse in eighteen sixty-nine, American observers saw a green line in the light of the corona, and again it matched nothing. So people supposed there was another new element, and they called it coronium. Seventy years went by. There was no coronium. The line came from ordinary iron, but iron that had lost thirteen of its twenty-six electrons. And to strip iron like that, the corona must be hotter than a million degrees.
 
@@ -427,14 +427,14 @@ That was very hard to believe, and in a way it still is. The surface of the Sun 
 
 A gas that hot cannot be held in place. In nineteen fifty-eight a young physicist at Chicago, Eugene Parker, showed on paper that the crown must be forever blowing away into space. He called it the solar wind. The experts who were asked to judge the paper turned it down. The editor of the journal could not find any mistake in the sums, so he printed it anyway. Four years later a spacecraft on the way to Venus felt the wind for itself.
 
-So the Sun is a little larger than it looks. It does not stop at the bright edge. It thins out and streams away, past Mercury and Venus and past us, and on beyond the last of the planets. A million tons of it go every second, and it will never miss them. It blows a sort of bubble in the thin gas between the stars. In August of twenty twelve the old spacecraft Voyager One passed out through the wall of that bubble, some eleven billion miles away. All of us are living inside the Sun's breath.
+So the Sun is a little larger than it looks. It does not stop at the bright edge. It thins out and streams away, past Mercury and Venus and past us, and on beyond the last of the planets. Well over a million tons of it go every second, and it will never miss them. It blows a sort of bubble in the thin gas between the stars. In August of twenty twelve the old spacecraft Voyager One passed out through the wall of that bubble, some eleven billion miles away. All of us are living inside the Sun's breath.
 
 When he was ninety-one, Parker stood in Florida in the dark, and watched a spacecraft with his own name on it set off toward the Sun. In April of twenty twenty-one it became the first to fly into the corona itself. And on Christmas Eve of twenty twenty-four it went closer than anything had been before, within three point eight million miles of the surface. Nobody could talk to it while it was there. Two days later it sent back a single tone, as a person might knock once on a wall. It meant that all was well.
 
 When the solar wind reaches the Earth, it slips around us, mostly, and some of it leaks in near the poles. High up in the dark it touches the air, and the oxygen glows green. So there is a crown here too. On a winter night in the north, you may stand in the snow and look up at the faint far edge of the Sun, folding and drifting over the trees.
 
 ## Late Summer
-visuals: Milky Way artist map Orion Spur NASA, Local Bubble artist illustration, Solar System orbit Milky Way NASA illustration, Cassiopeia constellation photograph, Solar twin HIP 102152 ESO, Oldest fossil forest Cairo New York, Cretaceous Tyrannosaurus Smithsonian fossil, Sun SDO full disk image, Alpha Centauri Digitized Sky Survey
+visuals: Milky Way artist map Orion Spur NASA, Local Bubble artist illustration, Solar System orbit Milky Way NASA illustration, Cassiopeia constellation photograph, Solar twin HIP 102152 ESO, Minehead Somerset coast cliffs England, Cretaceous Tyrannosaurus Smithsonian fossil, Sun SDO full disk image, Alpha Centauri Digitized Sky Survey
 
 And so we come to the present. It is this evening, or it is whatever hour it is where you are. The Sun is forty-six on the small calendar, and there is nothing much the matter with it.
 
@@ -442,11 +442,11 @@ By the usual reckoning it is a little less than halfway through its life. If you
 
 Let us see where it lives.
 
-The Sun keeps a place on a small side arm of the galaxy, a sort of country lane between two larger roads. It is called the Orion Spur. It is moving, of course. Everything out here moves. The Sun carries all of its planets around the center of the Milky Way at more than five hundred thousand miles an hour. You are going at that speed now, lying down.
+The Sun keeps a place on a small side arm of the galaxy, a sort of country lane between two larger roads. It is called the Orion Spur. It is moving, of course. Everything out here moves. The Sun carries all of its planets around the center of the Milky Way at something like half a million miles an hour. You are going at that speed now, lying down.
 
 Even so, a single trip around lasts something like two hundred and thirty million years. So the Sun has been around some twenty times since it was born. On the small calendar, it goes once around in a little over two years.
 
-When the Sun was last in this part of the circle, the first dinosaurs were just finding their feet. The forests had been there before them. The oldest one that we know of stood in what is now New York State, some three hundred and eighty-five million years ago. That is not quite four years back, as the Sun counts. People came yesterday.
+When the Sun was last in this part of the circle, the first dinosaurs were just finding their feet. The forests had been there before them. The oldest one that we know of stood in what is now the west of England, some three hundred and ninety million years ago. That is not quite four years back, as the Sun counts. People came yesterday.
 
 By chance, we are passing through a hollow. About fourteen million years ago, a run of massive stars began to burst, one after another, and they blew a great bubble in the gas between the stars. It is about a thousand light years across. The Sun was not there then. It wandered in later on, about five million years ago, and today it is somewhere near the middle. It will wander out again in its own time.
 
@@ -491,11 +491,11 @@ On the small calendar the Sun will be fifty-two.
 
 By then the plants may be starting to feel the pinch. As the rocks go on drawing down carbon dioxide, there is less of it for leaves to live on. In nineteen ninety-two, a pair of scientists asked how long the hardiest sorts of plant could last. These are the kind that maize and many grasses belong to. They could go on for another nine hundred million years, and perhaps for one and a half billion. More recent work has tended to give them longer. But it is a matter of when. At some time in the Sun's fifties, or a little later, the green will begin to go out of the land.
 
-In a little more than a billion years, the Sun will be about ten percent brighter than it is tonight. The seas will be warm. Water will rise from them and hang in the air, high up, where sunlight can split it apart, and the lightest part of it will leak away into space. Little by little the Earth will begin to dry. How quickly it goes depends on the clouds, and clouds are hard to foretell. One detailed study found that our planet might stay fit to live on for as much as two billion years.
+In a little more than a billion years, the Sun will be about ten percent brighter than it is tonight. The seas will be warm. Water will rise from them and hang in the air, high up, where sunlight can split it apart, and the lightest part of it will leak away into space. Little by little the Earth will begin to dry. How quickly it goes depends on the clouds, and clouds are hard to foretell. One detailed study found that the worst of it, the kind of heat that Venus knows, should not come for at least another billion years.
 
 There will be no single bad day. There will be a shoreline, and each year it will be a hair lower down than it was. There will be salt flats, very white and still. The tide will go out, as it has always done, and at last there will come a time when it does not have so far to come back.
 
-And then, for a very long age, not much will happen at all. The Earth will be a warm bare world, like its sister Venus. The mountains will wear down. The winds will move the sand about. In something like three and a half billion years, the Sun will be about forty percent brighter than now, and by then, if not long before, the last of the seas will have become sky.
+And then, for a very long age, not much will happen at all. The Earth will be a warm bare world, like its sister Venus. The mountains will wear down. The winds will move the sand about. In something like three or four billion years, the Sun will be close to forty percent brighter than now, and by then, if not long before, the last of the seas will have become sky.
 
 The Sun itself will be in good health through all of this. It is hard to feel sorry for it. At about eight billion years old, it will reach the greatest surface warmth of its whole working life. It will be eighty, on our calendar, and it will never have looked so splendid.
 
@@ -506,13 +506,13 @@ visuals: Red giant Sun artist illustration ESO, Arcturus star photograph, Red gi
 
 There comes an evening in every household when somebody goes to fetch more wood and finds that the shed is empty.
 
-For the Sun that will be when it is about eleven billion years old. At the very center, the hydrogen will have run out. It will not be a sudden thing. There will be less, and then less than that, and then a small round heart of pure helium, very hot, and doing nothing.
+For the Sun that will be when it is about ten billion years old. At the very center, the hydrogen will have run out. It will not be a sudden thing. There will be less, and then less than that, and then a small round heart of pure helium, very hot, and doing nothing.
 
 Yet there is a great deal of hydrogen still in the Sun, farther out, where it was always too cool to burn. Only the middle was ever used. So here is what happens. The helium heart has no fire of its own to hold it up, so it begins to shrink. As it shrinks, it heats the layer of hydrogen that is wrapped around it. And that layer catches.
 
 So the fire goes out in the hearth, and at the same time it comes up all around the walls. The Sun has not finished. It has moved to another room.
 
-From the outside, you would see something quite unexpected. The heart is shrinking, but the rest of the Sun begins to swell. It grows wider, and as it does, its surface cools, first to gold, and then by slow degrees to orange. For some seven hundred million years it expands in an easy, unhurried way. That is seven years on the small calendar. Then the pace picks up. For another six hundred million years, it climbs.
+From the outside, you would see something quite unexpected. The heart is shrinking, but the rest of the Sun begins to swell. It grows wider, and as it does, its surface cools, first to gold, and then by slow degrees to orange. For most of two billion years it expands in an easy, unhurried way. That is nearly twenty years on the small calendar. Then the pace picks up, and it climbs.
 
 At this stage it is what astronomers call a red giant. We can go outside and see one, on almost any night in spring.
 
@@ -555,7 +555,7 @@ For a good many years, that was the answer you would find in books. Then in June
 
 So it is an open question. I must say that I rather like it open. It is as if we had asked an old uncle what he meant to do with the house, and he had smiled, and poured the tea, and said that there was no hurry.
 
-We do know that such things happen. In twenty twenty, a telescope in California caught a star growing suddenly brighter, about twelve thousand light years away. When astronomers looked into it, they decided that it had swallowed a planet, a large one, perhaps the size of Jupiter. There was a short flash of light, and then a long, dim, dusty glow. That was all that there was to see.
+We do know that such things happen. In twenty twenty, a survey of the night sky caught a star growing suddenly brighter, about thirteen thousand light years away. When astronomers looked into it, they decided that it had swallowed a planet, a large one, perhaps the size of Jupiter. There was a short flash of light, and then a long, dim, dusty glow. That was all that there was to see.
 
 Later the Webb telescope had another look. The star seems not to have been a giant after all. The planet had been circling closer and closer, over a very long time, until one day there was no more room. So it was not the same as what is coming here. But it does show how it would look from far away. It would be a small brightening, in a sky full of small brightenings, on a night when someone happened to be watching.
 
@@ -572,15 +572,15 @@ I do not find that I mind, whichever of them it is. It is seven billion years aw
 ## The Second Fire
 visuals: Mira star Hubble image, Mira tail GALEX image, R Sculptoris ALMA spiral shell, Horizontal branch stars globular cluster Hubble, Pulsating red giant ESO illustration, Helium burning star diagram NASA, L2 Puppis VLT image, Cat's Eye Nebula shells Hubble
 
-At the top of the climb, just when the Sun is as large and as red as it seems able to be, something will change inside it, and the change will take only a few hours.
+At the top of the climb, just when the Sun is as large and as red as it seems able to be, something will change inside it, and the change will take only a few minutes.
 
 All this time, the helium heart has been shrinking, and growing hotter. It has become very small and very dense. At last it reaches a temperature of about a hundred million degrees. And at that heat, helium itself will burn.
 
 So the ash catches fire.
 
-It begins almost all at once. For a few hours, the heart of the Sun gives out energy at a rate that is hard to put into words. And from the outside, nobody would see a thing. The Sun is so deep, and so thickly wrapped, that the whole burst is soaked up on the way out. It goes into loosening the heart, and letting it swell again to a more comfortable size. It is like a person who starts up in the night from a dream, and turns over, and is asleep again before the bedsprings have stopped moving.
+It begins almost all at once. For a few moments, the heart of the Sun gives out energy at a rate that is hard to put into words. And from the outside, nobody would see a thing. The Sun is so deep, and so thickly wrapped, that the whole burst is soaked up on the way out. It goes into loosening the heart, and letting it swell again to a more comfortable size. It is like a person who starts up in the night from a dream, and turns over, and is asleep again before the bedsprings have stopped moving.
 
-What follows is a surprise. The great red Sun draws itself in. It shrinks back from its enormous size to only about ten times as wide as it is tonight. It becomes a warm yellow orange. It grows steady.
+What follows is a surprise. The great red Sun draws itself in. It shrinks back from its enormous size to only about eleven times as wide as it is tonight. It becomes a warm yellow orange. It grows steady.
 
 This is a second middle age, coming long after anyone would have looked for one. Helium is burning in the heart, turning into carbon and oxygen. There is a thin shell of hydrogen still burning around it. The inner fire and the outer one keep each other company. For something like a hundred million years, all is well.
 
@@ -592,7 +592,7 @@ Then the helium in the heart runs low, as the hydrogen did. The same old story i
 
 This time the end is in sight. The second swelling lasts only about twenty million years. That is between two and three months of the calendar, no more.
 
-And the Sun grows restless again, as it was when it was young, although it is a different kind of restlessness. The thin shell of helium does not burn smoothly. It smolders, and then it flares, and dies down, and after a long pause it flares again. At each of these pulses the Sun swells and brightens and then sinks back. One calculation has it reach more than five thousand times its present light, for a little while, at the fourth of them.
+And the Sun grows restless again, as it was when it was young, although it is a different kind of restlessness. The thin shell of helium does not burn smoothly. It smolders, and then it flares, and dies down, and after a long pause it flares again. At each of these pulses the Sun swells and brightens and then sinks back. One calculation has it reach more than four thousand times its present light, for a little while, in the last of them.
 
 There is a slower rhythm, too, laid over that one. The whole outer body of the Sun will begin to rise and fall.
 
@@ -633,7 +633,7 @@ Let us try to see it. The gas is moving outward, at an easy pace. Close in, it g
 
 From some world far away, a person with a telescope might come across it. It would be a small dim ring, not in the catalogs. They might make a note of it, and get cold, and go in to bed. They would not know that the ring had been the Sun. They would not know about the seas, or about the ferns, or about you.
 
-It would not last them very long. A nebula like that can shine for something like ten thousand years. On the small calendar, that is less than an hour. It is one last hour at the window, with the light on. Then the gas has gone out too far, and grown too thin, and the ring fades, and there is only the dark sky, and a white point.
+It would not last them very long. A nebula like that can shine for some thousands of years. On the small calendar, that is less than an hour. It is one last hour at the window, with the light on. Then the gas has gone out too far, and grown too thin, and the ring fades, and there is only the dark sky, and a white point.
 
 But the gas has not gone. This is the part to hold on to. It is only on its way.
 
@@ -648,7 +648,7 @@ Now there is only the heart of it left.
 
 Of everything that the Sun was, a little more than half is still here. But it has been packed into a ball that is not much larger than the Earth. You could sail around it, if there were anything to sail on. It is a clean, hard, brilliant white. It has no spots now and no crown. Its name is a white dwarf.
 
-It is made mostly of carbon and oxygen, with a thin skin of helium and hydrogen over the top. And it is packed so tightly that a teaspoon of it would weigh more than five tons. That is about as much as an elephant.
+It is made mostly of carbon and oxygen, with a thin skin of helium and hydrogen over the top. And it is packed so tightly that a teaspoon of it would weigh several tons. That is more than a pickup truck.
 
 When people first came upon a star like this, they did not believe it. One of the first to be noticed is quite near to us. Everybody knows Sirius, the bright star that follows Orion up the winter sky. It has a companion, a tiny one, almost lost in the glare. An American telescope maker called Alvan Clark caught sight of it in eighteen sixty-two, while he was trying out a new lens.
 
@@ -689,7 +689,7 @@ And the small white light grows yellow, and the yellow light grows orange, and t
 
 It takes longer and longer. Each step down is slower than the step before. Our universe is thought to be about thirteen point eight billion years old. In all that time, not one white dwarf anywhere has had time enough to go out. Every one that was ever made is still warm. So the ending of the Sun is something that has not yet happened to any star. There is no example to show you. We have only the sums.
 
-The sums say that it will become a black dwarf. It will be cold, and dark, and quite whole. It may take hundreds of billions of years to get there, or a trillion. There will not be a moment when it goes out. There will be a dull red glow, like the last coal under the ash. Then it will be the kind of glow that you can only see if you do not look straight at it. And then you will not be certain if you can see it or not.
+The sums say that it will become a black dwarf. It will be cold, and dark, and quite whole. It may take many trillions of years to get there. There will not be a moment when it goes out. There will be a dull red glow, like the last coal under the ash. Then it will be the kind of glow that you can only see if you do not look straight at it. And then you will not be certain if you can see it or not.
 
 I said at the beginning that this was a biography, and that we would stay until the light had gone out. We have stayed. It was a long life, and it was a good one. It began as a cold place in the dark. It was one of a large family. It was a stormy child, though not so stormy as some. It found its work and kept at it, for ten billion years and more, without a day off. It warmed what was near it. It gave away about half of what it had. It ended as something small and clear and still.
 
