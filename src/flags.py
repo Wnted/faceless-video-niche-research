@@ -58,7 +58,9 @@ def alter(code, kind, rng):
         detail = f"The {ca} and {cb} are swapped." if ca != cb else "Two colors are swapped."
         p[[a, b]] = p[[b, a]]
     elif kind == "shade":
-        i = rng.choice(idx[:3]); detail = f"The {color_name(p[i])} is the wrong shade."; shift = rng.choice([-1, 1]) * rng.randint(45, 70)
+        cand = [i for i in idx[:3] if color_name(p[i]) != "white"]  # white never shifts: it only read as a dirty tile
+        if not cand: return None, None
+        i = rng.choice(cand); detail = f"The {color_name(p[i])} is the wrong shade."; shift = rng.choice([-1, 1]) * rng.randint(45, 70)
         p[i] = np.clip(p[i] + np.array([shift, -shift // 2, shift // 3]), 0, 255)
     elif kind == "missing" and len(idx) >= 3:
         small = idx[-1]; arr = np.array(q); detail = f"The {color_name(p[small])} detail is missing."
@@ -75,7 +77,8 @@ def make_rounds(rng, n=4):
     pool = [c for c in NAMES if c not in recent[-40:]] or list(NAMES)
     rounds = []
     tries = 0
-    while len(rounds) < n * 3 and tries < 300:
+    # each trick at most once per video, so keep looking until n different ones have a candidate
+    while (len(rounds) < n * 3 or len({r["kind"] for r in rounds}) < n) and tries < 1500:
         tries += 1
         code = rng.choice(pool)
         kinds = ["mirror", "vflip", "swap", "shade", "missing"] + (["lookalike"] * 3 if any(code in p for p in LOOKALIKE) else [])
@@ -86,7 +89,9 @@ def make_rounds(rng, n=4):
         if d < 0.025: continue  # invisible change
         rounds.append({"code": code, "name": NAMES[code], "kind": kind, "odd": odd, "other": other, "diff": d})
     rng.shuffle(rounds)
-    rounds = sorted(rounds[:n], key=lambda r: -r["diff"])  # obvious -> subtle
+    one_each = {}
+    for r in rounds: one_each.setdefault(r["kind"], r)
+    rounds = sorted(list(one_each.values())[:n], key=lambda r: -r["diff"])  # obvious -> subtle
     if len(rounds) > 2: rounds.insert(0, rounds.pop(1))  # open on the 2nd-most-obvious (not the giveaway), end subtlest
     RECENT.parent.mkdir(exist_ok=True)
     RECENT.write_text(json.dumps((recent + [r["code"] for r in rounds])[-60:]))
@@ -155,6 +160,11 @@ class FlagScene(R.Scene):
         return [A.Sprite(img, R.OPT_CX, self.explain_y(img), A.lerp(0.8, 1, k), min(1, k * 2))]
 
 
+def odd_pos(cols, rows, rng):
+    """Tile index of the odd flag, never in the first or last column: the reveal zoom (2.2x) was cut off at the edge."""
+    return rng.randrange(rows) * cols + rng.randrange(1, cols - 1)
+
+
 def build(hook, voice, out_path, tts, seed, theme=0, n=4, music="bed", hook_style="challenge", end_cta="off"):
     """Returns (duration, rounds). theme: ignored (fixed Ocean look for flags)."""
     rng = random.Random(seed)
@@ -162,7 +172,7 @@ def build(hook, voice, out_path, tts, seed, theme=0, n=4, music="bed", hook_styl
     qs = []
     for i, r in enumerate(rounds, 1):
         cols, rows = GRIDS[min(i - 1, len(GRIDS) - 1)]
-        r["grid"], r["pos"] = (cols, rows), rng.randrange(cols * rows)
+        r["grid"], r["pos"] = (cols, rows), odd_pos(cols, rows, rng)
         line = SAY[r["kind"]].format(other=r["other"]) if r["kind"] in ("lookalike", "mirror", "vflip") or not r["other"] \
             else r["other"]
         qs.append({"q": f"Find the odd {r['name']} flag", "say": f"Find the odd {r['name']} flag.", "answer": r["name"],
