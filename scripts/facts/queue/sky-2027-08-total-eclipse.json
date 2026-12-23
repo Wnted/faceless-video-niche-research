@@ -1,0 +1,121 @@
+{
+ "id": "sky-2027-08-total-eclipse",
+ "topic": "space, Earth and extreme nature",
+ "title": "August 2, 2027: Six Minutes of Darkness",
+ "hook": "Luxor goes dark for six minutes.",
+ "hook_text": "DARK AT 1 PM",
+ "pattern": "hidden_story",
+ "hook_visual": "total solar eclipse",
+ "claim": "On 2 August 2027 a total solar eclipse brings up to 6 minutes 23 seconds of darkness near Luxor in Egypt",
+ "post_from": "2027-07-23",
+ "post_until": "2027-07-26",
+ "lines": [
+  {
+   "text": "On August second, 2027, the Moon covers the Sun for up to six minutes and twenty three seconds. That spot is in Egypt.",
+   "visual": "total solar eclipse",
+   "visual2": "egypt desert",
+   "label": "6M 23S"
+  },
+  {
+   "text": "Who sees full darkness? Southern Spain, North Africa, western Saudi Arabia and Yemen. Most of Europe gets a partial eclipse.",
+   "visual": "strait of gibraltar",
+   "visual2": "sahara desert",
+   "label": "WHO SEES IT"
+  },
+  {
+   "text": "Why so long? That day the Moon is about 17,000 miles nearer than average, so it looks extra large.",
+   "visual": "full moon close up",
+   "visual2": "moon and sun",
+   "label": "A BIGGER MOON"
+  },
+  {
+   "text": "Wear proper eclipse glasses. Take them off only inside the path, and only while the Sun is completely covered.",
+   "visual": "solar eclipse glasses",
+   "visual2": "person eclipse glasses",
+   "label": "GLASSES ON"
+  },
+  {
+   "text": "When the first bright bead returns, put them back on immediately.",
+   "visual": "diamond ring eclipse",
+   "visual2": "solar eclipse glasses"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "384,400 km average - 357,383 km on 2 August 2027 at 10:00 UTC (JPL DE421) = 27,017 km = 16,800 miles"
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Daily Moon Guide (entries for 2027)",
+   "url": "https://science.nasa.gov/moon/daily-moon-guide/",
+   "lines": [
+    0,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA/TP-2009-214174, Five Millennium Catalog of Solar Eclipses (Espenak and Meeus), catalogue table",
+   "url": "https://ntrs.nasa.gov/citations/20090028005",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Future Eclipses",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "ESA, Total solar eclipse 2 August 2027, global map",
+   "url": "https://www.esa.int/media/total-solar-eclipse-2-august-2027-global-map",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, APOD 24 July 2009 (a near Moon and a far Sun make a long eclipse)",
+   "url": "https://science.nasa.gov/image-article/apod-2009-july-24-eclipse-over-chongqing-china/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Eclipse Viewing Safety",
+   "url": "https://science.nasa.gov/eclipses/safety/",
+   "lines": [
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Total Solar Eclipse Safety",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "lines": [
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer: every listed page read on 2026-12-23; dates, distances and angles recomputed with two independent ephemerides (JPL DE421 and astronomy-engine)",
+  "note": "Catalogue entry 9568: 2027 Aug 02, total, 06m23s, greatest eclipse at 25.5N 33.2E in Egypt. NASA's Daily Moon Guide puts Luxor near the centre line with more than 6 minutes. Eye safety follows NASA word for word.",
+  "changed": [
+   "line 4: 'Wear certified eclipse glasses. Take them off only inside the path, and only while the Sun is completely covered.' -> 'Wear proper eclipse glasses. Take them off only inside the path, and only while the Sun is completely covered.'",
+   "line 5: 'When the first bright bead returns, put them back on.' -> 'When the first bright bead returns, put them back on immediately.'",
+   "insight: arithmetic redone with JPL DE421 values",
+   "sources: pages that could not be opened were replaced by pages that were read"
+  ]
+ }
+}
