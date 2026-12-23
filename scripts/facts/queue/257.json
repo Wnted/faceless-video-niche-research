@@ -1,28 +1,70 @@
 {
-  "id": "257",
-  "topic": "space, Earth and extreme nature",
-  "title": "On Venus the Sun Rises in the West",
-  "hook": "On Venus, the Sun rises in the west.",
-  "hook_text": "SUN RISES IN THE WEST",
-  "hook_visual": "planet venus",
-  "lines": [
-    {
-      "text": "Venus spins backwards compared to almost every other planet, including Earth.",
-      "visual": "planet venus rotating"
-    },
-    {
-      "text": "So if you could stand there, the Sun would creep up in the west and set in the east.",
-      "visual": "sunrise timelapse"
-    },
-    {
-      "text": "Uranus is even stranger. It is tipped on its side, so it rolls around the Sun like a ball.",
-      "visual": "planet uranus",
-      "label": "TIPPED 98°"
-    },
-    {
-      "text": "That means each of its poles gets about 42 years of sunlight, then 42 years of darkness.",
-      "visual": "polar night darkness",
-      "label": "42 YEARS"
-    }
+ "id": "257",
+ "topic": "space, Earth and extreme nature",
+ "title": "On Venus the Sun Rises in the West",
+ "hook": "On Venus, the Sun rises in the west.",
+ "hook_text": "SUN RISES IN THE WEST",
+ "hook_visual": "planet venus",
+ "claim": "On Venus the Sun rises in the west and sets in the east",
+ "lines": [
+  {
+   "text": "Venus spins backwards compared to Earth.",
+   "visual": "planet venus rotating",
+   "label": "BACKWARDS"
+  },
+  {
+   "text": "So if you could stand there and see through the clouds, the Sun would come up in the west and set in the east.",
+   "visual": "planet venus clouds"
+  },
+  {
+   "text": "And it would take its time. From one sunrise to the next is about 117 Earth days.",
+   "visual": "planet venus",
+   "label": "117 DAYS"
+  },
+  {
+   "text": "That's so slow that on the equator, a cyclist could keep up with the Sun and never see it set.",
+   "visual": "cyclist riding at sunset",
+   "label": "13.5 KM/H"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Spin 243 days backwards, year 225 days: 1 / (1/243 + 1/225) = 116.8 days from sunrise to sunrise. Circumference 2 x pi x 6,052 km = 38,026 km; 38,026 / (116.8 x 24 h) = 13.6 km/h, an easy cycling speed.",
+  "also": [
+   3
   ]
+ },
+ "sources": [
+  {
+   "name": "Venus nightside surface temperature (Sci Rep, 2019)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362074/",
+   "lines": [
+    0,
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "What the Solar System Can Teach Us About Rocky Exoplanets (Space Sci Rev, 2026)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13562164/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
+  "changed": [
+   "'and most other planets' cut",
+   "117 days is now shown as our own calculation"
+  ],
+  "changed_pass_1": [
+   "Uranus lines cut so the video keeps one subject",
+   "day length added"
+  ]
+ }
 }

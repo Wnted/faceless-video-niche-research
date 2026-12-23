@@ -1,30 +1,77 @@
 {
-  "id": "263",
-  "topic": "space, Earth and extreme nature",
-  "title": "Pluto Hasn't Finished One Orbit Since We Found It",
-  "hook": "Since we discovered Pluto, it hasn't even finished one trip around the Sun.",
-  "hook_text": "NOT ONE FULL ORBIT",
-  "hook_visual": "pluto dwarf planet",
-  "lines": [
-    {
-      "text": "Clyde Tombaugh spotted Pluto in 1930.",
-      "visual": "telescope observatory night",
-      "label": "1930"
-    },
-    {
-      "text": "But one Pluto year lasts about 248 Earth years.",
-      "visual": "pluto orbit solar system",
-      "label": "248 YEARS"
-    },
-    {
-      "text": "So it won't finish its first orbit since discovery until the 2170s.",
-      "visual": "night sky stars timelapse",
-      "label": "2170s"
-    },
-    {
-      "text": "Neptune, found in 1846, only finished its first lap since discovery in 2011, after 165 years. Pluto's wait is even longer.",
-      "visual": "planet neptune",
-      "label": "165 YEARS"
-    }
+ "id": "263",
+ "topic": "space, Earth and extreme nature",
+ "title": "Pluto Hasn't Finished One Orbit Since We Found It",
+ "hook": "Since we discovered Pluto, it hasn't even finished one trip around the Sun.",
+ "hook_text": "NOT ONE FULL ORBIT",
+ "hook_visual": "pluto dwarf planet",
+ "claim": "Pluto has not finished one orbit of the Sun since it was discovered in 1930",
+ "lines": [
+  {
+   "text": "An astronomer named Clyde Tombaugh found Pluto in 1930.",
+   "visual": "telescope observatory night",
+   "label": "1930"
+  },
+  {
+   "text": "But one Pluto year lasts about 248 Earth years.",
+   "visual": "pluto orbit solar system",
+   "label": "248 YEARS"
+  },
+  {
+   "text": "So today it's only about 39 percent of the way around.",
+   "visual": "pluto dwarf planet",
+   "label": "39%"
+  },
+  {
+   "text": "Its first lap since we found it ends around the year 2178. Almost nobody alive today will be there to see it.",
+   "visual": "pluto planet space",
+   "label": "2178"
+  },
+  {
+   "text": "And we stopped calling it a planet in 2006, before it had even finished a third of that lap.",
+   "visual": "pluto new horizons",
+   "label": "2006"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "(2026 - 1930) / 248 = 0.387. 1930 + 248 = 2178. (2006 - 1930) / 248 = 0.306, under a third.",
+  "also": [
+   4,
+   5
   ]
+ },
+ "sources": [
+  {
+   "name": "Philosophy, Ethics, and Humanities in Medicine 2012, on Pluto's discovery and its removal from the planet list",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3283463/",
+   "lines": [
+    0,
+    1,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Pluto near the edge of chaos (Proc Natl Acad Sci U S A, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9169662/",
+   "lines": [
+    0,
+    2
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
+  "changed": [
+   "'young astronomer' cut"
+  ],
+  "changed_pass_1": [
+   "Neptune line cut (not checked)",
+   "percent and end year calculated"
+  ]
+ }
 }

@@ -1,27 +1,80 @@
 {
-  "id": "272",
-  "topic": "space, Earth and extreme nature",
-  "title": "Most of Your Body Was Made Inside Stars",
-  "hook": "Most of your body was made inside stars.",
-  "hook_text": "MADE INSIDE STARS",
-  "hook_visual": "star explosion nebula",
-  "lines": [
-    {
-      "text": "Right after the Big Bang, the universe had almost only hydrogen and helium.",
-      "visual": "galaxy deep space"
-    },
-    {
-      "text": "The oxygen and carbon that make up most of your weight were forged in the cores of stars.",
-      "visual": "star core fusion"
-    },
-    {
-      "text": "When those stars died, they spread those elements into space, and new stars and planets formed from them.",
-      "visual": "supernova remnant nebula"
-    },
-    {
-      "text": "Your hydrogen is about as old as the universe itself, around 13.8 billion years.",
-      "visual": "universe big bang",
-      "label": "13.8 BILLION"
-    }
+ "id": "272",
+ "topic": "space, Earth and extreme nature",
+ "title": "Most of Your Body Was Made Inside Stars",
+ "hook": "Most of your body was made inside stars.",
+ "hook_text": "MADE INSIDE STARS",
+ "hook_visual": "star explosion nebula",
+ "claim": "About 90 percent of your body weight was made inside stars",
+ "lines": [
+  {
+   "text": "Right after the Big Bang, almost everything was hydrogen and helium.",
+   "visual": "galaxy deep space"
+  },
+  {
+   "text": "The oxygen and carbon in you were forged later, by fusion inside stars.",
+   "visual": "star core fusion",
+   "label": "OXYGEN + CARBON"
+  },
+  {
+   "text": "And some of the heaviest elements needed something even more violent, like an exploding star.",
+   "visual": "supernova explosion"
+  },
+  {
+   "text": "Only your hydrogen is older. It dates from the Big Bang itself, about 13.8 billion years ago.",
+   "visual": "universe big bang",
+   "label": "13.8 BILLION"
+  },
+  {
+   "text": "So in a person of 70 kilos, about 63 kilos came from stars, and 7 kilos from the Big Bang.",
+   "visual": "person standing on scale",
+   "label": "63 KG STARS"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "Hydrogen is about 10% of body weight: 70 kg x 0.10 = 7 kg. The rest, 70 - 7 = 63 kg, is oxygen (65%), carbon (18%) and heavier elements."
+ },
+ "sources": [
+  {
+   "name": "The Astrobiology Primer v2.0 (Astrobiology, 2016)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5008114/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Bioelectrical Impedance Methods for Noninvasive Health Monitoring: A Review (J Med Eng, 2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782691/",
+   "lines": [
+    0,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Is There a Fourth Law for Non-Ergodic Systems That Do Work to Construct Their Expanding Phase Space? (Entropy (Basel), 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9601704/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
+  "changed": [
+   "line 3 now says what the opened source says: the heaviest elements needed explosions",
+   "carbon share corrected from 18.5 to 18 percent in the math"
+  ],
+  "changed_pass_1": [
+   "share by weight calculated instead of 'most of your weight'"
   ]
+ }
 }

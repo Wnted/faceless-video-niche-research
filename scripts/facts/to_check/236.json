@@ -1,0 +1,76 @@
+{
+ "id": "236",
+ "topic": "the human body and everyday science",
+ "title": "What If You Drank Only Seawater?",
+ "hook": "Drinking seawater makes you thirstier, not less.",
+ "hook_text": "MORE THIRSTY",
+ "pattern": "what_if",
+ "hook_visual": "ocean waves",
+ "claim": "Drinking seawater makes you lose more water than you drink",
+ "lines": [
+  {
+   "text": "Your kidneys flush out extra salt with urine. But they can only make urine that's less salty than seawater.",
+   "visual": "kidney anatomy",
+   "label": "KIDNEY LIMIT"
+  },
+  {
+   "text": "So to get rid of the salt from one glass, you pee out more water than you drank.",
+   "visual": "pouring water glass"
+  },
+  {
+   "text": "And there's a lot of it. One liter of seawater holds about 35 grams of salt.",
+   "visual": "pile of salt",
+   "label": "35 GRAMS"
+  },
+  {
+   "text": "That's a whole week of the most salt the World Health Organization says you should eat.",
+   "visual": "glass of salt water",
+   "label": "7 DAYS' SALT"
+  },
+  {
+   "text": "Keep drinking, and you die of dehydration, surrounded by water.",
+   "visual": "lifeboat at sea"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "35 g per liter / 5 g per day (WHO limit) = 7 days."
+ },
+ "sources": [
+  {
+   "name": "NOAA, Can humans drink seawater?",
+   "url": "https://oceanservice.noaa.gov/facts/drinksw.html",
+   "lines": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "University of Hawaii, Measuring salinity",
+   "url": "https://manoa.hawaii.edu/exploringourfluidearth/node/56",
+   "lines": [
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "WHO, Sodium and salt reduction",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction",
+   "lines": [
+    4
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "confirmed, salt amount added"
+  ],
+  "open": "3 of 3 sources were only seen as search excerpts: the second checker must open them"
+ }
+}
