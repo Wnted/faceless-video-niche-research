@@ -1,5 +1,5 @@
 """Library providers nasa: and blender: (src/nasa_media.py, src/blender_library.py). No network: downloads are faked."""
-import hashlib, subprocess, sys
+import subprocess, sys
 from pathlib import Path
 import numpy as np
 import pytest
@@ -91,17 +91,19 @@ def test_download_rejects_a_cut_off_file(monkeypatch, tmp_path):
 
 def test_docs_list_every_spec(lib, tmp_path):
     N.docs(tmp_path / "d.md"); t = (tmp_path / "d.md").read_text(encoding="utf-8")
-    assert all(f"`nasa:{k}`" in t for k in lib[0]) and all(f"`blender:{k}`" in t for k, v in B.SHOTS.items() if v.get("sha256")) and "**Artist concept.**" in t
+    assert all(f"`nasa:{k}`" in t for k in lib[0]) and all(f"`blender:{k}`" in t for k in B.SHOTS) and "**Artist concept.**" in t
 
 
-def test_blender_shot_from_the_release(monkeypatch, tmp_path):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=192x108:d=60:r=30", "-g", "30", "-pix_fmt", "yuv420p", str(tmp_path / "s.mp4")], check=True)
-    data = (tmp_path / "s.mp4").read_bytes(); hits = []
-    class R: ok, status_code, content = True, 200, data
-    monkeypatch.setattr(B, "CACHE", tmp_path / "c"); monkeypatch.setattr(B.requests, "get", lambda u, **k: hits.append(u) or R())
-    monkeypatch.setattr(B, "SHOTS", {"x": {"shows": "x", "sha256": hashlib.sha256(data).hexdigest()}, "bad": {"shows": "x", "sha256": "0"}, "new": {"shows": "x"}})
+def test_every_blender_shot_has_its_file_and_loops():
+    for k in B.SHOTS:
+        a, p = first(B.FILES / f"{k}.mp4").astype(int), B.FILES / f"{k}.mp4"; assert a.shape == (1080, 1920)
+        z = subprocess.run(["ffmpeg", "-v", "error", "-sseof", "-0.05", "-i", str(p), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
+        assert np.abs(a - np.frombuffer(z, np.uint8).reshape(1080, 1920)).mean() < 2, k
+
+
+def test_blender_fetch(tmp_path):
     dur = lambda p: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)], capture_output=True, text=True).stdout)
-    a = CS.resolve("blender:x", 5, str(tmp_path), True); assert 5 <= dur(a) < 11
-    assert abs(dur(CS.resolve("blender:x", 90, str(tmp_path), True)) - 60) < .2 and len(hits) == 1   # whole loop, cached
-    assert CS.resolve("blender:bad", 5, str(tmp_path), True) is None   # wrong checksum
-    n = len(hits); assert CS.resolve("blender:new", 5, str(tmp_path), True) is None and CS.resolve("blender:nope", 5, str(tmp_path), True) is None and len(hits) == n
+    for land in (True, False): assert 5 <= dur(CS.resolve("blender:saturn", 5, str(tmp_path), land)) < 11
+    assert abs(dur(CS.resolve("blender:saturn", 90, str(tmp_path), True)) - 60) < .2   # the whole loop
+    assert CS.NOTES["blender:saturn"]["source"] == ""   # ours: no credit line
+    assert CS.resolve("blender:nope", 5, str(tmp_path), True) is None and CS.resolve("blender:../audio/x", 5, str(tmp_path), True) is None

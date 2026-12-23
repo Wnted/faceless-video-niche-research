@@ -1,15 +1,12 @@
 name: space-library
 # Renders the slow 3D shots of src/blender_library.py once, in parallel pieces. Never uploads a video to YouTube.
-# Result: shot, 12-frame sheet, loop check (last frame | first frame | 4x difference) and sha256 in the log, on a DRAFT release
-# space-library-<run id>. After review: put the files on the release blender_library.TAG and the sha256 values into SHOTS.
+# Result: shot, 12-frame sheet and loop check (last frame | first frame | 4x difference) on a DRAFT release space-library-<run id>.
+# After review (7/10 or better) commit the shot to assets/space/ and delete the draft.
 # ubuntu-24.04 on purpose: its Blender 4.0 is the version the shots were judged with.
 on:
   workflow_dispatch:
     inputs:
       shots: {description: 'Names, comma separated (empty = all)', default: '', type: string}
-  push:   # TEMP while building
-    branches: [sprint/space-visual-library]
-    paths: [.github/space-shots.txt]
 permissions: {contents: write}
 jobs:
   plan:
@@ -24,7 +21,7 @@ jobs:
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, os, sys
           sys.path.insert(0, "src"); import blender_library as B
-          t = os.environ["SHOTS"] or (open(".github/space-shots.txt").read() if os.path.exists(".github/space-shots.txt") else "")
+          t = os.environ["SHOTS"]
           s = [x.strip() for x in t.split(",") if x.strip()] or list(B.SHOTS); assert set(s) <= set(B.SHOTS), s
           print("shots=" + json.dumps(s)); print("matrix=" + json.dumps([{"shot": x, "piece": p, "of": B.PIECES} for x in s for p in range(B.PIECES)]))
           P

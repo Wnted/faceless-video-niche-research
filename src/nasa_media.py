@@ -255,7 +255,7 @@ def docs(dest=ROOT / "docs" / "space-library.md"):
          "**How to use:** put the spec on the line it belongs to: `\"clips\": [\"blender:saturn\"]` (rules in src/clip_source.py). A line over about 4 seconds has 2 or 3 cuts, so give it 2 or 3 specs. "
          "If nothing here shows the subject of the line, use a stock clip or a drawing. Never let one object stand for another.", "",
          "## Our own 3D shots", "", "Drawings made by our own code, not photos. Never call them footage.", "", "| Spec | Shows |", "|---|---|"]
-    o += [f"| `blender:{k}` | {v['shows']} |" for k, v in B.SHOTS.items() if v.get("sha256")]
+    o += [f"| `blender:{k}` | {v['shows']} |" for k, v in B.SHOTS.items() if (B.FILES / f"{k}.mp4").exists()]
     o += ["", "## NASA pictures", ""]
     if not lib: return Path(dest).write_text("\n".join(o + ["None yet. Until ids are picked and checked in data/nasa_assets.json, every `nasa:` spec is refused and the line falls back to its search."]) + "\n", encoding="utf-8")
     o += [f"{len(lib)} assets ({n(lambda e: e['media_type'] == 'video')} videos, {n(lambda e: e['is_artist_concept'])} artist concepts). Artist concepts get the words \"{LABEL}\" on screen and in the description by themselves."]
