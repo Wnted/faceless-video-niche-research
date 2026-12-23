@@ -12,24 +12,43 @@
    "text": "You can't see it. The light is about a thousand times weaker than your eyes can pick up.",
    "visual": "eye close up dark",
    "visual2": "dark room silhouette",
-   "label": "1,000X TOO WEAK"
+   "label": "1,000X TOO WEAK",
+   "clips": [
+    "pb:79395",
+    "pb:34848"
+   ]
   },
   {
    "text": "So scientists in Japan put five men in a pitch black room, one at a time, in front of a camera that catches single particles of light.",
    "visual": "camera lens dark",
-   "visual2": "man sitting in dark room"
+   "visual2": "man sitting in dark room",
+   "clips": [
+    "pb:203363",
+    "pb:27594",
+    "pb:24497"
+   ]
   },
   {
    "text": "Their faces were the brightest part, above all the cheeks. And the glow peaked at about four in the afternoon.",
    "visual": "man face cheeks",
    "visual2": "clock afternoon",
-   "label": "4 PM"
+   "label": "4 PM",
+   "clips": [
+    "pb:203252",
+    "pb:42963",
+    "pb:202770"
+   ]
   },
   {
    "text": "One square centimeter of cheek gave off up to 3,000 particles of light a second. For a patch as big as a stamp, that's about 12,000.",
    "visual": "postage stamp",
    "visual2": "light particles dark",
-   "label": "12,000 A SECOND"
+   "label": "12,000 A SECOND",
+   "clips": [
+    "pb:121632",
+    "pb:199547",
+    "pb:229001"
+   ]
   }
  ],
  "insight": {
@@ -54,5 +73,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:48635"
+ ]
 }

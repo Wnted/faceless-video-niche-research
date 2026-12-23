@@ -12,24 +12,43 @@
    "text": "Scientists counted them, in skin from the forehead, chest, back, arm and thigh. Inch for inch, there was no real difference.",
    "visual": "microscope skin",
    "visual2": "arm hair close up",
-   "label": "SAME NUMBER"
+   "label": "SAME NUMBER",
+   "clips": [
+    "pb:38079",
+    "pb:30360",
+    "pb:262189"
+   ]
   },
   {
    "text": "Most of your hairs are just too small and pale to see. A chimp grows thick, dark ones instead.",
    "visual": "skin close up macro",
    "visual2": "chimpanzee portrait",
-   "label": "TINY AND PALE"
+   "label": "TINY AND PALE",
+   "clips": [
+    "pb:364779",
+    "pb:134320",
+    "pb:127591"
+   ]
   },
   {
    "text": "The big change is sweat. We have ten times as many sweat glands in the same patch of skin.",
    "visual": "sweat on skin",
    "visual2": "runner sweating",
-   "label": "10X THE SWEAT"
+   "label": "10X THE SWEAT",
+   "clips": [
+    "pb:20106",
+    "pb:20112"
+   ]
   },
   {
    "text": "So for every hair, you have about ten times more sweat glands than a chimp. Your fur is still there. It's just mostly invisible.",
    "visual": "man sweating face",
-   "visual2": "chimpanzee sitting"
+   "visual2": "chimpanzee sitting",
+   "clips": [
+    "pb:66992",
+    "pb:151911",
+    "pb:43631"
+   ]
   }
  ],
  "insight": {
@@ -54,5 +73,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:305125"
+ ]
 }

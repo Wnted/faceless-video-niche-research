@@ -12,24 +12,42 @@
    "text": "It's called the fabella, Latin for little bean. It sits in a tendon behind your knee.",
    "visual": "knee skeleton model",
    "visual2": "bean close up",
-   "label": "LITTLE BEAN"
+   "label": "LITTLE BEAN",
+   "clips": [
+    "pb:40166",
+    "pb:188159"
+   ]
   },
   {
    "text": "Researchers went through 58 studies from almost 150 years. In 1900, about 8 in 100 people had one. In 2000, it was 31.",
    "visual": "old medical books library",
    "visual2": "crowd people walking",
-   "label": "31 IN 100"
+   "label": "31 IN 100",
+   "clips": [
+    "pb:846",
+    "pb:106885",
+    "pb:3630"
+   ]
   },
   {
    "text": "So put one hundred people in a room, and that's 23 more with this bone than in a room full of people from 1900.",
    "visual": "crowd of people",
    "visual2": "old family photo",
-   "label": "23 MORE"
+   "label": "23 MORE",
+   "clips": [
+    "pb:6387",
+    "pb:36510"
+   ]
   },
   {
    "text": "Why? Their best guess is better food. We got taller and heavier, and longer legs put more force on the knee.",
    "visual": "family eating dinner",
-   "visual2": "legs walking"
+   "visual2": "legs walking",
+   "clips": [
+    "pb:172686",
+    "pb:125900",
+    "pb:214704"
+   ]
   }
  ],
  "insight": {
@@ -53,5 +71,9 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:49814",
+  "pb:143990"
+ ]
 }

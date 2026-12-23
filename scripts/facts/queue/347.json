@@ -12,28 +12,55 @@
    "text": "You click with your tongue and listen. The echo tells you where things are.",
    "visual": "mouth close up",
    "visual2": "sound waves",
-   "label": "CLICK, LISTEN"
+   "label": "CLICK, LISTEN",
+   "clips": [
+    "pb:6431",
+    "pb:45341",
+    "pb:173739"
+   ],
+   "needs_visual": "No free clip shows it: a tongue click up close"
   },
   {
    "text": "In one study, 12 blind and 14 sighted people trained for ten weeks. The oldest was 79.",
    "visual": "blind person white cane",
    "visual2": "old man portrait",
-   "label": "10 WEEKS"
+   "label": "10 WEEKS",
+   "clips": [
+    "pb:135320",
+    "pb:125430",
+    "pb:999"
+   ],
+   "needs_visual": "No free clip shows it: a blind person with a white cane"
   },
   {
    "text": "Both groups got much better. On some tasks, they came close to blind experts who already used it.",
    "visual": "person walking hallway",
-   "visual2": "blindfolded person"
+   "visual2": "blindfolded person",
+   "clips": [
+    "pb:39890",
+    "pb:36510",
+    "pb:26386"
+   ]
   },
   {
    "text": "That took 20 lessons of two to three hours. So 40 to 60 hours, about one or two weeks at a full time job.",
    "visual": "calendar pages",
    "visual2": "person walking street",
-   "label": "40-60 HOURS"
+   "label": "40-60 HOURS",
+   "clips": [
+    "pb:197976",
+    "pb:197974",
+    "pb:202770"
+   ]
   },
   {
    "text": "Three months later, every blind person who trained said they got around better.",
-   "visual": "blind man walking street"
+   "visual": "blind man walking street",
+   "clips": [
+    "pb:45254",
+    "pb:29649"
+   ],
+   "needs_visual": "No free clip shows it: a blind person with a white cane"
   }
  ],
  "insight": {
@@ -63,5 +90,9 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:382639",
+  "pb:180958"
+ ]
 }

@@ -12,24 +12,44 @@
    "text": "Close one side of your nose and breathe in. Then try the other. One side usually lets more air through.",
    "visual": "woman touching nose",
    "visual2": "breathing through nose",
-   "label": "TRY IT"
+   "label": "TRY IT",
+   "clips": [
+    "pb:45287",
+    "pb:45284",
+    "pb:62827"
+   ]
   },
   {
    "text": "Nothing is wrong with it. Soft tissue on that side has swollen with blood, so less air gets through.",
    "visual": "nose close up breathing",
-   "visual2": "blood vessels"
+   "visual2": "blood vessels",
+   "clips": [
+    "pb:57691",
+    "pb:26799"
+   ],
+   "needs_visual": "No free clip shows it: the soft tissue inside a nose (blood vessels shown instead)"
   },
   {
    "text": "Then they swap. In one study, people wore a tiny sensor for a whole day. Awake, one side led for about two hours. Asleep, for four and a half.",
    "visual": "person sleeping",
    "visual2": "clock time lapse",
-   "label": "2 HOURS"
+   "label": "2 HOURS",
+   "clips": [
+    "pb:729",
+    "pb:202770",
+    "pb:151295"
+   ]
   },
   {
    "text": "Sixteen hours awake and eight asleep makes roughly ten swaps a day, and you never notice one.",
    "visual": "daily routine time lapse",
    "visual2": "sleeping woman face",
-   "label": "10 A DAY"
+   "label": "10 A DAY",
+   "clips": [
+    "pb:197993",
+    "pb:2144",
+    "pb:999"
+   ]
   }
  ],
  "insight": {
@@ -58,5 +78,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:364779"
+ ]
 }

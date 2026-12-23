@@ -12,24 +12,45 @@
    "text": "Chimps don't have one. Even Neanderthals didn't. Their jaws had no bony point sticking out under the teeth.",
    "visual": "chimpanzee face",
    "visual2": "neanderthal skull",
-   "label": "NOT NEANDERTHALS"
+   "label": "NOT NEANDERTHALS",
+   "clips": [
+    "pb:305125",
+    "pb:134320",
+    "pb:127591"
+   ],
+   "needs_visual": "No free clip shows it: a Neanderthal jaw (chimps shown instead)"
   },
   {
    "text": "Scientists have argued about it for a century. Is it for chewing, for speech, or for looking good? No idea has won.",
    "visual": "man rubbing chin thinking",
-   "visual2": "people talking close up"
+   "visual2": "people talking close up",
+   "clips": [
+    "pb:203251",
+    "pb:41820",
+    "pb:169594"
+   ]
   },
   {
    "text": "In 2026, a team compared the skulls and jaws of humans and apes. Of nine chin traits, evolution seemed to favor only three directly.",
    "visual": "human skull jaw",
    "visual2": "gorilla skull",
-   "label": "3 OF 9"
+   "label": "3 OF 9",
+   "clips": [
+    "pb:85903",
+    "pb:49785",
+    "pb:54037"
+   ]
   },
   {
    "text": "The other six look like side effects. Our front teeth got smaller, the jaw changed with them, and a chin was left behind.",
    "visual": "human teeth smile",
    "visual2": "man chin profile",
-   "label": "6 SIDE EFFECTS"
+   "label": "6 SIDE EFFECTS",
+   "clips": [
+    "pb:39016",
+    "pb:45283",
+    "pb:8924"
+   ]
   }
  ],
  "insight": {
@@ -62,5 +83,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:43631"
+ ]
 }

@@ -12,30 +12,54 @@
    "text": "It starts with old red blood cells. They live about 120 days, and then your body takes them apart.",
    "visual": "red blood cells",
    "visual2": "blood cells flowing",
-   "label": "120 DAYS"
+   "label": "120 DAYS",
+   "clips": [
+    "pb:21617",
+    "pb:131701",
+    "pb:26799"
+   ]
   },
   {
    "text": "The red pigment is broken down into bilirubin, which ends up in your gut. Bacteria there change it again, and that turns into urobilin.",
    "visual": "bacteria microscope",
-   "visual2": "digestive system animation"
+   "visual2": "digestive system animation",
+   "clips": [
+    "pb:6583",
+    "pb:81025",
+    "pb:248303"
+   ]
   },
   {
    "text": "Urobilin is yellow. Some of it goes back into your blood, and leaves with your pee.",
    "visual": "yellow water glass",
    "visual2": "toilet bathroom",
-   "label": "UROBILIN"
+   "label": "UROBILIN",
+   "clips": [
+    "pb:27803",
+    "pb:1927"
+   ]
   },
   {
    "text": "Nobody knew which bacterial enzyme does this, until a study in 2024 found it.",
    "visual": "scientist laboratory",
    "visual2": "petri dish",
-   "label": "FOUND IN 2024"
+   "label": "FOUND IN 2024",
+   "clips": [
+    "pb:197489",
+    "pb:262189",
+    "pb:262464"
+   ]
   },
   {
    "text": "And every day, about 200 billion of your red cells reach their last day.",
    "visual": "blood cells",
    "visual2": "clock",
-   "label": "200 BILLION"
+   "label": "200 BILLION",
+   "clips": [
+    "pb:189681",
+    "pb:353619",
+    "pb:15604"
+   ]
   }
  ],
  "insight": {
@@ -84,5 +108,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:197483"
+ ]
 }

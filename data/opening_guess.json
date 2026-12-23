@@ -1,5 +1,5 @@
 {
- "note": "Scripts whose spoken hook is a plain checked fact, so 'Real or fake?' + 'It's real.' is true (facts.guess_ok). Read one by one on 2026-12-23. Not listed: what-ifs, 'probably', sky events on a coming date, advice about danger. A changed hook drops out by itself.",
+ "note": "Scripts whose spoken hook is a plain checked fact, so 'Real or fake?' + 'It's real.' is true (facts.guess_ok). Read one by one on 2026-12-23. Not listed: what-ifs, 'probably', sky events on a coming date, advice about danger, figures of speech (351) and hooks about trying (346). A changed hook drops out by itself, and tests/test_opening_guess.py fails until this list is updated. A script moved from to_check to queue keeps its entry; delete the entry when the script is deleted.",
  "hooks": {
   "156": "That fluffy white cloud above you can weigh as much as 60 elephants.",
   "157": "The Moon is leaving us, an inch and a half every year.",
@@ -28,6 +28,24 @@
   "333": "On Venus, the rain never reaches the ground.",
   "334": "A neutron star can show you its far side.",
   "335": "Two of Saturn's moons swap places every four years.",
-  "336": "On Mars, high notes travel faster than low ones."
+  "336": "On Mars, high notes travel faster than low ones.",
+  "337": "Your nerves are what wrinkle your fingers in water.",
+  "338": "Your body glows in the dark.",
+  "339": "There is no blue pigment in blue eyes.",
+  "340": "About one in five people is missing a forearm muscle.",
+  "341": "Humans are the only primates with a chin.",
+  "342": "One letter of your DNA makes your earwax wet or dry.",
+  "343": "One of your nostrils is doing most of the breathing.",
+  "344": "Every goosebump is a tiny muscle pulling on a hair.",
+  "345": "More and more people have an extra bone in their knee.",
+  "347": "People can learn to find their way by echoes, like bats do.",
+  "348": "Almost nine in ten of your cells have no nucleus.",
+  "349": "Bacteria in your gut help turn your pee yellow.",
+  "350": "The middle of your eye's lens is as old as you are.",
+  "352": "Your skin has about as many hairs as a chimp's.",
+  "353": "You can follow a scent trail, like a dog.",
+  "354": "Babies pick a favorite thumb before they are born.",
+  "355": "About one in four people sneeze at bright light.",
+  "356": "The bigger the brain, the longer the yawn."
  }
 }

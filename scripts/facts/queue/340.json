@@ -12,23 +12,42 @@
    "text": "Check yours. Touch your thumb to your little finger and bend your wrist. If a thin cord pops up in the middle, you have it.",
    "visual": "hand thumb touching little finger",
    "visual2": "wrist tendon close up",
-   "label": "TRY IT"
+   "label": "TRY IT",
+   "clips": [
+    "pb:130395",
+    "pb:219228"
+   ],
+   "needs_visual": "No free clip shows it: thumb on little finger with the wrist bent and the cord showing"
   },
   {
    "text": "It's called the palmaris longus. No cord? You probably never noticed, because people without it grip just as hard.",
    "visual": "hand grip",
    "visual2": "person looking at hand",
-   "label": "PALMARIS LONGUS"
+   "label": "PALMARIS LONGUS",
+   "clips": [
+    "pb:16909",
+    "pb:189589",
+    "pb:46284"
+   ]
   },
   {
    "text": "It does so little that surgeons often borrow its tendon to repair other parts of the arm.",
-   "visual": "surgeon operating"
+   "visual": "surgeon operating",
+   "clips": [
+    "pb:378726",
+    "pb:52094"
+   ]
   },
   {
    "text": "In a class of thirty, about six people should have no cord. So check the wrist next to you.",
    "visual": "classroom students hands",
    "visual2": "friends comparing hands",
-   "label": "6 IN 30"
+   "label": "6 IN 30",
+   "clips": [
+    "pb:296169",
+    "pb:106698",
+    "pb:48991"
+   ]
   }
  ],
  "insight": {
@@ -65,5 +84,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:38079"
+ ]
 }
