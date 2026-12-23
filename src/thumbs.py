@@ -30,6 +30,9 @@ ACCENT = (255, 212, 0)
 GRIDS = {"animals": ("lion", "octopus", "elephant", "owl"), "space": ("ringed_planet", "rocket", "telescope", "satellite"),
          "body": ("brain", "anatomical_heart", "bone", "tooth"), "geography": ("mount_fuji", "world_map", "desert_island", "moai"),
          "history": ("moai", "crown", "crossed_swords", "amphora"), "inventions": ("light_bulb", "bicycle", "telephone", "camera"),
+         "bible": ("scroll", "ewe", "amphora", "dove"), "food": ("hamburger", "strawberry", "pizza", "doughnut"),
+         "music": ("guitar", "violin", "drum", "trumpet"), "screen": ("clapper_board", "television", "movie_camera", "popcorn"),
+         "sports": ("soccer_ball", "boxing_glove", "basketball", "trophy"), "everyday": ("umbrella", "alarm_clock", "scissors", "key"),
          "christmas": ("christmas_tree", "snowman", "wrapped_gift", "deer"), "mixed": ("lion", "ringed_planet", "pizza", "crown"),
          "mixed2": ("rocket", "owl", "mount_fuji", "bicycle"), "mixed3": ("moai", "brain", "elephant", "telephone")}
 TILES = [(226, 48, 62), (24, 140, 220), (22, 160, 96), (70, 40, 130)]

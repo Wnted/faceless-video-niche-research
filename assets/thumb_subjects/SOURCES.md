@@ -18,4 +18,4 @@ They show the thing, they are not measured copies.
 Microsoft Fluent Emoji, 3D set, MIT License, https://github.com/microsoft/fluentui-emoji (licence text: `LICENSE-fluent-emoji.txt`)
 
 - large: `lungs`, `octopus`
-- `quiz/`: `lion`, `octopus`, `elephant`, `owl`, `ringed_planet`, `rocket`, `telescope`, `satellite`, `brain`, `anatomical_heart`, `bone`, `tooth`, `mount_fuji`, `world_map`, `desert_island`, `moai`, `crown`, `crossed_swords`, `amphora`, `light_bulb`, `bicycle`, `telephone`, `camera`, `christmas_tree`, `snowman`, `wrapped_gift`, `deer`, `pizza`
+- `quiz/`: `lion`, `octopus`, `elephant`, `owl`, `ringed_planet`, `rocket`, `telescope`, `satellite`, `brain`, `anatomical_heart`, `bone`, `tooth`, `mount_fuji`, `world_map`, `desert_island`, `moai`, `crown`, `crossed_swords`, `amphora`, `light_bulb`, `bicycle`, `telephone`, `camera`, `christmas_tree`, `snowman`, `wrapped_gift`, `deer`, `pizza`, `dove`, `scroll`, `ewe`, `hamburger`, `doughnut`, `strawberry`, `guitar`, `violin`, `drum`, `trumpet`, `clapper_board`, `popcorn`, `movie_camera`, `television`, `soccer_ball`, `trophy`, `boxing_glove`, `basketball`, `key`, `umbrella`, `alarm_clock`, `scissors`
