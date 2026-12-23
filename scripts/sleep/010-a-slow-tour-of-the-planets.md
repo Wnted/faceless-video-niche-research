@@ -906,9 +906,17 @@ It is about the place where Voyager One stopped as well, in a manner of speaking
 
 So let us see if we can find them, from the outside in.
 
-visuals: Neptune Uranus Saturn Jupiter Mars and Venus again
+visuals: Neptune seen again from far out
 
-Neptune is nearest, on the left, dim and bluish. Uranus is away on the far side, and you would need to know just where to point. That creamy one is Saturn. You cannot make out the rings from here, but you know that they are there, with the ice turning over in the sunshine. Jupiter is easy. It is always easy. Its storm is going around as it was when we left it.
+Neptune is nearest, on the left, dim and bluish.
+
+visuals: Uranus seen again from far out
+
+Uranus is away on the far side, and you would need to know just where to point.
+
+visuals: Saturn Jupiter Mars and Venus again
+
+That creamy one is Saturn. You cannot make out the rings from here, but you know that they are there, with the ice turning over in the sunshine. Jupiter is easy. It is always easy. Its storm is going around as it was when we left it.
 
 Closer in, they get difficult. Everything small is crowded up against the glare. The reddish one must be Mars, where it is evening in the crater, and the rover has its camera folded down for the night. Then there is a white one, very bright, still wrapped up and hiding its hot orange plains. Mercury we shall have to take on trust. Somewhere in there the edge of night is creeping over the grey hills at a walking pace, and there is ice in the cellar.
 

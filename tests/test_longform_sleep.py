@@ -286,11 +286,47 @@ def test_nasa_video_pin_uses_the_approved_stretch(box, monkeypatch):
 
 def test_planets_pins_are_nasas_own_and_concepts_are_marked():
     import nasa_media
+    sys.path.insert(0, str(ROOT / "tools"))
+    import sleep_lint as S
     d = json.loads((ROOT / "scripts/sleep/clips/010-a-slow-tour-of-the-planets.json").read_text(encoding="utf-8"))
+    caps = json.loads((ROOT / "scripts/sleep/sources/010-a-slow-tour-of-the-planets.captions.json").read_text(encoding="utf-8"))
     for i, m in d["clips"].items():
         if not i.startswith("nasa:"): continue
-        assert "NASA" in m["by"] and not nasa_media.OTHERS.search(m["by"]) and not nasa_media.THIRD.search(m["by"]), i
+        assert "NASA" in m["by"] and not nasa_media.THIRD.search(m["by"]), i
+        cap = caps[i[5:]]; why = m.get("rights_ok_because", "")  # NASA's own record decides, not the credit we typed
+        assert not nasa_media.THIRD.search(" ".join(cap.values())) and (len(why.split()) >= 4 or not S.owner_in(cap)), i
         if re.search(r"artist|illustration|\(concept", m["title"], re.I): assert m.get("concept"), i
+
+
+def test_line_with_its_own_clips_shows_them_in_order(box, monkeypatch):
+    m = {"url": "u", "sec": 0, "by": "NASA"}
+    data = {"pins": {"roll call": ["nasa:mars", "nasa:venus"]}, "lines": {"Saturn is": ["nasa:saturn", "nasa:rings"]},
+            "clips": {f"nasa:{i}": m for i in ("mars", "venus", "saturn", "rings")}}
+    ch = lambda: [{"lines": [{"text": "Saturn is pale.", "visual": "roll call"}, {"text": "Mars is red.", "visual": "roll call"}]}]
+    c, calls = clips(box, monkeypatch, data); a, b = c.place(ch())[0]["lines"]
+    assert b["visual"] == "roll call"
+    for _ in range(3): c(b["visual"], 9, box, set())  # used pins do not change the order of the line
+    assert [str(c(a["visual"], 9, box, set())) for _ in range(3)] == ["nasa:saturn", "nasa:rings", "nasa:saturn"] and not calls
+    c, calls = clips(box, monkeypatch, data, dead={"nasa:saturn", "nasa:rings"}); a = c.place(ch())[0]["lines"][0]
+    assert str(c(a["visual"], 9, box, set())) == "nasa:mars" and not calls  # a dead one: an approved clip of the script's own term
+
+
+def test_download_waits_are_limited_for_the_whole_render(box, monkeypatch):
+    c = L.Clips("no-file", box, lambda *a: None); slept, asked = [], []
+    monkeypatch.setattr(L.time, "sleep", slept.append)
+
+    def down(u, timeout): asked.append(u); raise L.facts.requests.ConnectionError("reset")
+    monkeypatch.setattr(L.facts.requests, "get", down)
+    for _ in range(40):
+        with pytest.raises(L.facts.requests.ConnectionError): c.get("u")
+    assert sum(slept) <= c.WAIT_MAX and slept[:3] == [10, 30, 60] and len(asked) == 40 + len(slept)
+    ok = type("R", (), {"status_code": 200, "ok": True})(); answers = [L.facts.requests.Timeout("slow"), ok]; c.waited = 0
+
+    def second(u, timeout):
+        x = answers.pop(0)
+        if isinstance(x, Exception): raise x
+        return x
+    monkeypatch.setattr(L.facts.requests, "get", second); assert c.get("u") is ok
 
 
 def test_pin_files_are_complete():

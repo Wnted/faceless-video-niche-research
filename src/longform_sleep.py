@@ -139,31 +139,53 @@ def next_episode(today=None, test=False):
 class Clips:
     """Stands in for facts.pexels_clip while an episode renders, so the pictures a reviewer approved are the ones uploaded.
     scripts/sleep/clips/<episode>.json: {"pins": {"search term": ["px:1", "nasa:x", ...]}, "avoid": ["px:9", ...],
-    "clips": {"px:1": {"url": ..., "sec": 20, "by": ..., "page": ...}}}. A term with pins takes the least used pin (long enough
+    "lines": {"start of a spoken line": ["nasa:x", ...]}, "clips": {"px:1": {"url": ..., "sec": 20, "by": ..., "page": ...}}}.
+    lines: that line shows exactly these clips, cut by cut, in this order. For the places where the voice names one planet or moon,
+    because the pins of a term are shared out by how often each was used, not by what is being said. Any other term with pins takes the least used pin (long enough
     for the cut first). If all its pins fail to download, a clip shown a moment ago comes back; a term without pins, or a failure
     right at the start, falls back to the stock search, which skips
     `avoid` and the clips this episode already showed. log = every cut's term and clip id.
+    note: a sentence for the picture credit in the description. rights_ok_because, on a clip: see lint_rights in tools/sleep_lint.py.
     A NASA clip may also carry "frame": {} (how the picture is laid out: "crop" [x0, y0, x1, y1] as shares of the picture, "fit" pad or
     cover, "focus", "grow", see nasa_media.frame_picture, and "lift", a gamma over 1 for a dim picture that GRADE would turn black), so a
     planet on a black sky stays whole and visible; "concept": true (puts the
     "Artist's concept" plate on it); and "video": true with "start" and "sec" for an approved stretch of a NASA video."""
+    WAIT_MAX = 900  # seconds
+
     def __init__(self, episode, tmp, search=None):
         p = SLEEP_DIR / "clips" / f"{episode}.json"
         d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
         self.pins, self.clips, self.avoid = d.get("pins", {}), d.get("clips", {}), {tuple(x.split(":", 1)) for x in d.get("avoid", [])}
         self.dir = Path(tmp) / "clips"; self.dir.mkdir(exist_ok=True)
         self.search, self.n, self.shown, self.dead, self.log = search or facts.pexels_clip, 0, {}, set(), []
+        self.lines, self.note, self.waited = d.get("lines", {}), d.get("note", ""), 0
         self.avoid = {(k, int(v)) if v.isdigit() else (k, v) for k, v in self.avoid}
+
+    def place(self, chapters):
+        """Gives every line that has its own clips its own search term, "line:<start>", with the term of the script as its fallback."""
+        for l in (l for c in chapters for l in c["lines"]):
+            for k in self.lines:
+                if l["text"].startswith(k): self.pins["line:" + k] = self.lines[k] + [x for x in self.pins.get(l["visual"], []) if x not in self.lines[k]]; l["visual"] = "line:" + k; break
+        return chapters
+
+    def get(self, url):
+        """One file. Pixabay answers 429 when one run asks for many clips, and any server can be busy: wait, do not lose an approved
+        picture. All waiting of one render together ends at WAIT_MAX, so a server that stays down cannot eat the job's time limit."""
+        for wait in (10, 30, 60, 0):
+            t0 = time.monotonic()
+            try: r = facts.requests.get(url, timeout=90)
+            except facts.requests.RequestException:
+                if not wait or self.waited + wait > self.WAIT_MAX: raise
+            else:
+                if getattr(r, "status_code", 200) not in (429, 500, 502, 503, 504) or not wait or self.waited + wait > self.WAIT_MAX: return r
+            self.waited += wait + time.monotonic() - t0; time.sleep(wait)
 
     def fetch(self, cid):
         out = self.dir / (re.sub(r"\W", "_", cid) + ".mp4")
         if out.exists(): return out
         url = self.clips[cid]["url"]
         for u in dict.fromkeys(url.replace("~large.", f"~{size}.") for size in ("large", "orig", "medium")):  # NASA has no ~large for smaller pictures
-            for wait in (10, 30, 60, 0):  # Pixabay answers 429 when one run asks for many clips: wait, do not lose an approved picture
-                r = facts.requests.get(u, timeout=90)
-                if getattr(r, "status_code", 200) not in (429, 500, 502, 503, 504) or not wait: break
-                time.sleep(wait)
+            r = self.get(u)
             if r.ok: break
         r.raise_for_status()
         m = self.clips[cid]
@@ -205,7 +227,10 @@ class Clips:
         self.n += 1
         ids = [c for c in self.pins.get(query, []) if c in self.clips and c not in self.dead]
         short = lambda c: 0 < self.clips[c].get("sec", 0) < dur
-        for c in sorted(ids, key=lambda c: (self.n - self.shown[c][1] < 4 if c in self.shown else False, short(c),
+        if query.startswith("line:"):  # exactly the clips of this line, one per cut; the pins behind them only step in for a dead one
+            own = [c for c in self.lines[query[5:]] if c in ids]; at = sum(x["q"] == query for x in self.log)
+            if own: ids = own[at % len(own):] + own[:at % len(own)] + [c for c in ids if c not in own]
+        for c in ids if query.startswith("line:") else sorted(ids, key=lambda c: (self.n - self.shown[c][1] < 4 if c in self.shown else False, short(c),
                                             self.shown.get(c, (0, 0))[0], self.shown.get(c, (0, 0))[1])):
             try: path = self.fetch(c)
             except Exception as e:
@@ -241,7 +266,7 @@ class Clips:
         stock = [n for k, n in (("px:", "Pexels"), ("pb:", "Pixabay")) if any(i.startswith(k) for i in ids)]
         by = sorted({self.clips[i].get("by", "") for i in ids if i.startswith("nasa:")} - {""})
         return "\n".join(([f"Stock video: {' and '.join(stock)}."] if stock else []) +
-                         (["Space images from NASA's image library. Some are artist's concepts, not photographs. No endorsement implied. "
+                         (["Space images from NASA's image library. Some are artist's concepts, not photographs. " + (self.note + " " if self.note else "") + "No endorsement implied. "
                            "Credits: " + "; ".join(by) + "."] if by else []))
 
 
@@ -343,7 +368,7 @@ def main():
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     kw = dict(badge=None, grade=GRADE, size=(1920, 1080), cta=False, captions=False, whoosh=False, gap=GAP if ep else 0.25, fast=True)  # fast: 1x zoompan, 10 s cuts, veryfast (backlog: renders took 1.5x realtime)
     if ep:
-        clips = Clips(ep["id"], tmp).install()
+        clips = Clips(ep["id"], tmp).install(); clips.place(picked)
         # the episode's own opening: first sentence = title card, the rest over the same calm picture
         say = [x for x in re.split(r"(?<=[.!?])\s+", ep["intro"]) if x]
         intro = {"topic": "calm", "hook": say[0], "hook_text": ep["name"].upper(), "hook_visual": ep["intro_visual"],
