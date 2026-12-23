@@ -8,6 +8,7 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 
 ## Usage sprint 2026-12-22 to 24 (claim usage-sprint-1222)
 17 ranked items with full specs in docs/sprint-1222.json (queue[].slug). Branches are sprint/<slug>. Do not start these from another chat or the pacer while the claim is held.
+- [x] 2026-12-23 (sprint/reach-measurement) **Impressions, click rate, engaged share + weekly cohort of ordinary videos:** src/reach.py, long-form reach table in state/report.md, no retitle under 200 impressions, winners.py cohort. No impressions data yet: the YouTube Reporting API must be enabled in both Google projects first (local-tasks/011).
 - [x] 2026-12-22 (sprint/quiz-thumb-fix) **Quiz long-form thumbnail (FIRST COMMIT of quiz-longform-rebuild only):** clean brain still instead of a grabbed text card, complete short hooks, split style off here. The rebuild itself (steps 1-7) is still open.
 - [x] 2026-12-23 (sprint/compilation-crons-off) **Recut compilation schedules off (FIRST COMMIT of quiz-shorts-honest only):** longform.yml and longform-facts.yml are manual dispatch only, catchup and report no longer expect them. Points 1-8 of quiz-shorts-honest are still open.
 
