@@ -1,0 +1,99 @@
+{
+ "id": "267",
+ "topic": "space, Earth and extreme nature",
+ "title": "On Titan You Could Fly Like a Bird",
+ "hook": "On Saturn's moon Titan, you could strap on wings and fly like a bird.",
+ "hook_text": "HUMANS COULD FLY HERE",
+ "hook_visual": "wingsuit flying",
+ "claim": "On Titan a person could strap on wings and fly like a bird",
+ "lines": [
+  {
+   "text": "Titan's air is about four times denser than ours, because it's so cold and under more pressure.",
+   "visual": "thick hazy atmosphere",
+   "label": "4X DENSER AIR"
+  },
+  {
+   "text": "And its gravity is only about one seventh of Earth's.",
+   "visual": "astronaut floating",
+   "label": "1/7 GRAVITY"
+  },
+  {
+   "text": "Put those together, and the same wings need less than a fifth of the takeoff speed they need here.",
+   "visual": "bird taking off slow motion",
+   "label": "1/5 THE SPEED"
+  },
+  {
+   "text": "We did the math. With wings the size of a king bed, you'd lift off at about 9 miles per hour. On Earth, you'd need almost 50.",
+   "visual": "wingsuit flying",
+   "label": "9 MPH TAKEOFF"
+  },
+  {
+   "text": "Just wear a very warm suit. It's about minus 180 degrees Celsius.",
+   "visual": "frozen icy landscape",
+   "label": "-180°C"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "also": [
+   3
+  ],
+  "math": "Air density at 1,467 hPa and 93.65 K (Huygens probe), nitrogen: 146,700 / (296.8 x 93.65) = 5.3 kg/m3, against 1.225 on Earth = 4.3 times. Takeoff speed scales with sqrt(gravity / density) = sqrt((1.35 / 9.81) / 4.3) = 0.18. Person with suit 120 kg, wings 1.93 m x 2.03 m = 3.9 m2, lift coefficient 1: sqrt(2 x 120 x 1.35 / (5.3 x 3.9)) = 4.0 m/s = 9 mph on Titan, 22 m/s = 49.5 mph on Earth."
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Scientist for a Day: Titan (attach wings to your arms, flap them like a bird and take flight)",
+   "url": "https://science.nasa.gov/resource/scientist-for-a-day-option-2-titan/",
+   "lines": [
+    0
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Dragonfly mission to Titan podcast (about four times our air density, one seventh of our gravity)",
+   "url": "https://www.nasa.gov/podcasts/small-steps-giant-leaps/episode-168-dragonfly-mission-to-titan/",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Fulchignoni et al. 2005, Nature: Huygens probe measurements on Titan",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16319827/",
+   "lines": [
+    1,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA NTRS, Titan submarine study (surface gravity 1.352 m/s2)",
+   "url": "https://ntrs.nasa.gov/api/citations/20150014581/downloads/20150014581.pdf",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every listed source opened and the passage read",
+  "changed": [
+   "title: 'On Titan You Could Take Off by Running' -> 'On Titan You Could Fly Like a Bird'",
+   "hook: 'On Saturn's moon Titan, you could take off just by running with wings.' -> 'On Saturn's moon Titan, you could strap on wings and fly like a bird.'",
+   "claim: 'On Titan a person in a wingsuit could take off by running' -> 'On Titan a person could strap on wings and fly like a bird'",
+   "line 1: 'Titan's air is about four times denser than ours, because it's so cold and thick.' -> 'Titan's air is about four times denser than ours, because it's so cold and under more pressure.'",
+   "line 4: 'Physics students in England worked out that with large enough wings, a normal run would do it.' -> 'We did the math. With wings the size of a king bed, you'd lift off at about 9 miles per hour. On Earth, you'd need almost 50.'",
+   "line 4 label: 'None' -> '9 MPH TAKEOFF'",
+   "line 5: 'Just dress warm. It's about minus 180 degrees Celsius.' -> 'Just wear a very warm suit. It's about minus 180 degrees Celsius.'",
+   "sources not opened and replaced: https://journals.le.ac.uk/index.php/pst/article/view/2127"
+  ],
+  "changed_pass_1": [
+   "'flap your arms like a bird' has no solid source: replaced by the wingsuit study, named as student work",
+   "density is calculated from the probe's own readings"
+  ],
+  "note": "The Leicester student paper could not be opened, so its line was replaced by our own calculation. Flying like a bird is NASA's wording for a person in protective gear. The 9 mph assumes 120 kg with suit, 3.9 m2 of wing and a lift coefficient of 1."
+ }
+}

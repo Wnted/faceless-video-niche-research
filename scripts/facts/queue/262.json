@@ -1,0 +1,97 @@
+{
+ "id": "262",
+ "topic": "space, Earth and extreme nature",
+ "title": "The Loudest Sound in Recorded History",
+ "hook": "In 1883, a volcano made a sound heard about 3,000 miles away.",
+ "hook_text": "HEARD 3,000 MILES AWAY",
+ "hook_visual": "volcano eruption",
+ "claim": "Krakatoa's 1883 eruption was heard about 3,000 miles away",
+ "lines": [
+  {
+   "text": "The Krakatoa volcano in Indonesia exploded. It's believed to be the loudest sound in human history.",
+   "visual": "volcano island eruption",
+   "label": "1883"
+  },
+  {
+   "text": "That's like a bang in New York being heard in Los Angeles, and still 500 miles out to sea.",
+   "visual": "new york skyline",
+   "label": "3,000 MILES"
+  },
+  {
+   "text": "Sound needs almost four hours to cover that distance. By the time they heard it, the explosion was long over.",
+   "visual": "pocket watch ticking",
+   "label": "4 HOURS LATE"
+  },
+  {
+   "text": "The pressure wave kept going. It circled the planet several times and moved barometers all over the world.",
+   "visual": "barometer",
+   "label": "AROUND EARTH"
+  },
+  {
+   "text": "The dust spread around the world too. In England, a poet wrote that the sunset looked like the glow of a great fire.",
+   "visual": "red sunset sky"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "3,000 miles = 4,828 km. 4,828,000 m / 340 m/s = 14,200 s = 3.9 hours. New York to Los Angeles is 2,445 miles in a straight line over the ground: 3,000 - 2,445 = 555 miles more.",
+  "also": [
+   2
+  ]
+ },
+ "sources": [
+  {
+   "name": "History.com, Krakatoa explodes, August 27, 1883 (heard 3,000 miles away, dust and sunsets)",
+   "url": "https://www.history.com/this-day-in-history/august-27/krakatau-explodes",
+   "lines": [
+    0,
+    1,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Technical Reports, Atmospheric infrasound (waves travelled around the earth several times, barographs all over the world)",
+   "url": "https://ntrs.nasa.gov/api/citations/19720017735/downloads/19720017735.pdf",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "History.com, Krakatoa (Gerard Manley Hopkins on the sunsets in England)",
+   "url": "https://www.history.com/articles/krakatoa",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Speed of sound (340 m/s)",
+   "url": "https://www.nasa.gov/wp-content/uploads/2018/07/speed_of_sound_9-12.pdf",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every listed source opened and the passage read",
+  "changed": [
+   "hook: 'In 1883, a volcano made a sound heard nearly 3,000 miles away.' -> 'In 1883, a volcano made a sound heard about 3,000 miles away.'",
+   "claim: 'Krakatoa's 1883 eruption was heard nearly 3,000 miles away' -> 'Krakatoa's 1883 eruption was heard about 3,000 miles away'",
+   "line 1: 'The Krakatoa volcano in Indonesia exploded, and it's still called the loudest sound in recorded history.' -> 'The Krakatoa volcano in Indonesia exploded. It's believed to be the loudest sound in human history.'",
+   "line 2: 'On Rodrigues Island, near Mauritius, it sounded like distant heavy guns.' -> 'That's like a bang in New York being heard in Los Angeles, and still 500 miles out to sea.'",
+   "line 4: 'The pressure wave kept going, circled the planet several times, and showed up on barometers around the world.' -> 'The pressure wave kept going. It circled the planet several times and moved barometers all over the world.'",
+   "line 5: 'And months later, skies as far away as Europe still glowed blood red at sunset.' -> 'The dust spread around the world too. In England, a poet wrote that the sunset looked like the glow of a great fire.'",
+   "sources not opened and replaced: https://www.guinnessworldrecords.com/world-records/74129-farthest-distance-from-which-a-volcanic-eruption-has-been-heard, https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883, https://royalsociety.org/blog/2024/01/crowdsourcing-krakatoa/, https://pubmed.ncbi.nlm.nih.gov/35549311/"
+  ],
+  "changed_pass_1": [
+   "'blew itself apart in a series' simplified",
+   "sound delay added"
+  ],
+  "note": "The Rodrigues Island line was cut: only seen on Wikipedia (4,800 km, taken for cannon fire, citing the 1888 Royal Society report). NASA's Earth Observatory names Madagascar and Alice Springs as places that heard it."
+ }
+}
