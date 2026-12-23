@@ -221,7 +221,71 @@
    "name": "s-space",
    "q": "voyager documentary for sleep | moons of the solar system for sleep | life of the sun for sleep",
    "dur": "long"
+  },
+  {
+   "name": "e-nofood-water",
+   "q": "what happens to your body without food and water hour by hour",
+   "dur": "medium"
+  },
+  {
+   "name": "e-freeze",
+   "q": "what happens to your body when you freeze to death",
+   "dur": "medium"
+  },
+  {
+   "name": "e-time",
+   "q": "why does time speed up as you get older",
+   "dur": "medium"
+  },
+  {
+   "name": "e-planets",
+   "q": "how long would you survive on every planet",
+   "dur": "medium"
+  },
+  {
+   "name": "e-memory",
+   "q": "why your brain remembers things that never happened false memories",
+   "dur": "medium"
+  },
+  {
+   "name": "e-hole",
+   "q": "what if you fell through the center of the earth",
+   "dur": "medium"
+  },
+  {
+   "name": "e-sky",
+   "q": "why is the sky blue explained",
+   "dur": "medium"
+  },
+  {
+   "name": "q-bible",
+   "q": "bible quiz questions and answers",
+   "dur": "medium"
+  },
+  {
+   "name": "s-history",
+   "q": "history for sleep daily life in ancient rome medieval",
+   "dur": "long"
+  },
+  {
+   "name": "new-found",
+   "q": "what scientists found",
+   "dur": "medium",
+   "days": 120,
+   "order": "viewCount"
   }
  ],
- "channels": []
+ "channels": [
+  "UCXyJmt3PKv0fbsU9DtcreEw",
+  "UC4fjzzxyd-osNfUGVaFoXLg",
+  "UCuGWu1hGu2Fw5mXvSoIufWw",
+  "UC-TjVEuwB5EwpA4k8XQulag",
+  "UCHD5Sm0dZHY0BDIjTSOVN9A",
+  "UCUBSTJf4MSrnohk1Ghc4Pcg",
+  "UCaxXKw42fGvL5nETKNcjXxA",
+  "UCcmthUmiOVm-HLx1Xm77bjQ",
+  "UCHzmvJxCxMpX2NoCjslXHUQ",
+  "UCQEBqDcLkqhCfqBNjyMnY8w"
+ ],
+ "note": "A few of the \"|\" searches only returned the first half, so later ones ask one thing each."
 }

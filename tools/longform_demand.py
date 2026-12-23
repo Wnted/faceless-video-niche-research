@@ -77,7 +77,7 @@ def run(plan, res, key, now, save):
             except Exception as e: print("suggest", s, str(e)[:120])
     for topic, article in plan.get("wiki", {}).items():
         if topic in res.setdefault("wiki", {}): continue
-        try: res["wiki"][topic] = {"article": article, "views_90d": wiki(article, now.date())}
+        try: res["wiki"][topic] = {"article": article, "views_90d": wiki(article, now.date())}; time.sleep(2)
         except Exception as e: print("wiki", article, str(e)[:120])
     save()
     try:
