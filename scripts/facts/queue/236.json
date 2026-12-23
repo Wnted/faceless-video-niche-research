@@ -44,8 +44,12 @@
   {
    "text": "That's a whole week of the most salt the World Health Organization says you should eat.",
    "visual": "glass of salt water",
-   "needs_visual": "No salt shaker, spoon of salt or salted food in two searches (Pixabay); the salt crust of the line before stays the closest",
-   "label": "7 DAYS' SALT"
+   "clips": [
+    "pb:206379",
+    "pb:206376"
+   ],
+   "label": "7 DAYS' SALT",
+   "needs_visual": "No salt shaker, spoon of salt or salted food in two searches (Pixabay); the salt crust of the line before stays the closest; neutral pictures pinned instead"
   },
   {
    "text": "Keep drinking, and you die of dehydration, surrounded by water.",

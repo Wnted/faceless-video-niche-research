@@ -14,7 +14,11 @@
   {
    "text": "Button batteries are the flat round ones inside toys, watches and remote controls.",
    "visual": "coin battery remote",
-   "needs_visual": "No button battery inside a toy or remote in two searches (Pixabay has none)"
+   "clips": [
+    "pb:105760",
+    "pb:55760"
+   ],
+   "needs_visual": "No button battery inside a toy or remote in two searches (Pixabay has none); neutral pictures pinned instead"
   },
   {
    "text": "If one gets stuck in the throat, it sends a current through the wet tissue and starts splitting water.",

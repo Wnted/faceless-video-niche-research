@@ -34,14 +34,22 @@
   {
    "text": "Raw beans carry at least 50 times more of it than fully cooked ones.",
    "visual": "dry kidney beans",
-   "needs_visual": "No raw or dried beans in two searches, only coffee beans, which would be wrong",
-   "label": "50X MORE"
+   "clips": [
+    "pb:127734",
+    "pb:34556"
+   ],
+   "label": "50X MORE",
+   "needs_visual": "No raw or dried beans in two searches, only coffee beans, which would be wrong; neutral pictures pinned instead"
   },
   {
    "text": "So by toxin, four raw beans count like at least 200 cooked ones.",
    "visual": "bowl of cooked kidney beans",
-   "needs_visual": "No cooked kidney beans or bean stew in two searches; other stews would show the wrong food",
-   "label": "4 = 200"
+   "clips": [
+    "pb:123988",
+    "pb:105688"
+   ],
+   "label": "4 = 200",
+   "needs_visual": "No cooked kidney beans or bean stew in two searches; other stews would show the wrong food; neutral pictures pinned instead"
   },
   {
    "text": "A slow cooker can make it worse. Beans that only get warm can be more toxic than raw ones.",
