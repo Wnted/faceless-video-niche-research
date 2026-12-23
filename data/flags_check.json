@@ -1,5 +1,5 @@
 {
- "_note": "Check of data/flags_master.json and assets/flags/world, done on 2026-12-23 by the builder of this item (Claude), not by an independent person. Every flag was looked at next to the flag-icons drawing, and the 40 largest differences also next to the world-countries drawing; all other pairs differ less than 0.036 there. Every 'tell' line was read next to its flag and up to four look-alikes. diff = mean colour difference from 0 to 1 at 90 x 60 px (flag-icons is 4:3, so the best of a stretch and three crops); high values are different shades of the same colour or the reason in 'note'.",
+ "_note": "Check of data/flags_master.json and assets/flags/world, done on 2026-12-23 by the builder of this item (Claude), not by an independent person; for the second look see independent_check. Every flag was looked at next to the flag-icons drawing, and the 40 largest differences also next to the world-countries drawing; all other pairs differ less than 0.036 there. Every 'tell' line was read next to its flag and up to four look-alikes. diff = mean colour difference from 0 to 1 at 90 x 60 px (flag-icons is 4:3, so the best of a stretch and three crops); high values are different shades of the same colour or the reason in 'note'.",
  "sources": {
   "flag-icons": "https://github.com/lipis/flag-icons 7.9.0 (2026-12-17)",
   "world-countries": "https://www.npmjs.com/package/world-countries 5.1.0 (2025-02-26): names, UN membership, drawings",
@@ -7,6 +7,15 @@
  },
  "membership": "All 193 UN members of world-countries and of the Wikipedia member table are in the list and no others; world-countries also marks Vatican City as a member, which is wrong (it is an observer state).",
  "not_checked": "un.org and Wikimedia Commons could not be opened from the build machine, and Wikipedia stopped answering after the first pages. Exact official shades and proportions were not checked against national laws.",
+ "independent_check": {
+  "date": "2026-12-23",
+  "by": "a second reviewer (another Claude agent, not the builder and not a person), logged by the fixer from that reviewer's report",
+  "source": "flag-icons 7.9.0, downloaded again by the reviewer",
+  "flags": 195,
+  "result": "All 195 pictures seen side by side with the flag-icons drawing and name: the same country's flag every time. Differences are shades, proportions and versions with or without a coat of arms (Peru, Costa Rica). Ten names differ only in short or formal style.",
+  "tell_lines": "A random 45 lines were compared with the flag texts of the archived CIA World Factbook: the 42 whose text could be read agree.",
+  "since_then": "The lines of El Salvador and Nicaragua were rewritten and read next to both flags by the fixer."
+ },
  "flags": {
   "us": {
    "name": "United States",

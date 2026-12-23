@@ -62,7 +62,8 @@ def art(code):
 # ---------------- publishing is switched off ----------------
 def publish_block(now=None, videos=None, made=None, long_status=None):
     """Why this episode may not be uploaded yet, or None. It needs a rebuilt quiz long-form (arm quiz_theme) that got
-    NEED_VIEWS views within NEED_DAYS days, long uploads "allowed" on the channel, and no earlier run of this episode."""
+    NEED_VIEWS views within NEED_DAYS days, long uploads "allowed" on the channel, and no earlier run of this episode. The gate closes again when that video turns
+    28 days old: if it reaches the views on day 27, start the run within a day."""
     now = now or dt.datetime.now(dt.timezone.utc)
     read = lambda n: json.loads((ROOT / "state" / n).read_text(encoding="utf-8")) if (ROOT / "state" / n).exists() else []
     videos = read("videos_quiz_long.json") if videos is None else videos
@@ -251,6 +252,11 @@ def frames(sc, segs, total):
         yield held
 
 
+def loudness(wav):
+    """The shared loudness filter, but limiting at 192 kHz: at the voice's own rate, peaks between the samples passed the limit (+0.3 dBTP)."""
+    return QT.loudness(wav).replace("alimiter", "aresample=192000,alimiter") + ",aresample=48000"
+
+
 def build(levels, voice, out_path, tts, seed):
     """Render the episode. Returns (seconds, chapters)."""
     segs, clips, chapters, total = timeline(levels, voice, tts)
@@ -260,7 +266,7 @@ def build(levels, voice, out_path, tts, seed):
     wav = Path(out_path).with_suffix(".wav"); write_wav(wav, audio[: int(total * SR)] * 0.9)
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                           "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
-                          "-af", QT.loudness(wav), "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
+                          "-af", loudness(wav), "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
     for raw in frames(Scene(levels, seed), segs, total): p.stdin.write(raw)
     p.stdin.close(); p.wait(); wav.unlink()
     if p.returncode: raise RuntimeError("ffmpeg failed")
@@ -288,7 +294,7 @@ def description(levels, chapters, ts):
             "Chapters:\n" + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
             + "\n\nWhy 195? We count the 193 member states of the United Nations and its two observer states, Vatican City and Palestine. "
               "Kosovo, Taiwan and other places that are not on that list are not in this quiz.\n\n"
-              "About some flags: Afghanistan is shown with the black, red and green flag of the Islamic Republic, which still holds the country's UN seat. "
+              "About some flags: Afghanistan is shown with the black, red and green flag of the Islamic Republic, the government before August 2021. "
               "The Taliban, who run the country, fly a different one. Peru, Costa Rica, Bolivia, Haiti and a few others are shown with their coat of arms, the version the state uses. "
               "Which flag is easy or hard is our own estimate.\n\n"
               "Flags checked in December 2026. Flag drawings: github.com/hampusborgos/country-flags (public domain) and, for Kyrgyzstan, "

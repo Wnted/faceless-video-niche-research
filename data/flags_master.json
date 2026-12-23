@@ -19,8 +19,8 @@
   "checked": "2026-12-23",
   "recheck": "Flags change: recheck June 2027 (last changes found: Honduras January 2026, Syria December 2024, Kyrgyzstan December 2023)",
   "notes": {
-   "af": "The black, red and green flag of the Islamic Republic, which still holds the UN seat. The Taliban, who run the country, fly a white flag.",
-   "hn": "Dark blue again since January 2026 (Wikipedia; no government decree opened).",
+   "af": "The black, red and green flag of the Islamic Republic, the government before August 2021. The Taliban, who run the country, fly a white flag. Before publishing, recheck which one the UN uses (its credentials decision for the 2026 session was not found).",
+   "hn": "Dark blue again since January 2026 (Wikipedia; no government decree opened). Recheck before publishing.",
    "pe": "State flag with the coat of arms; the civil flag is plain red, white, red.",
    "cr": "State flag with the coat of arms; the civil flag has none.",
    "bo": "State flag with the coat of arms.",
@@ -2802,7 +2802,8 @@
     "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/an.json"
    ],
    "art": "country-flags/svg/ad.svg",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "say": "An-dora"
   },
   {
    "code": "uz",
@@ -3347,7 +3348,7 @@
     "hn",
     "ni"
    ],
-   "tell": "The emblem is round, with a green wreath, and the blue is darker than Nicaragua's.",
+   "tell": "A green wreath surrounds the emblem, and the blue is darker than Nicaragua's.",
    "level": 4,
    "source": [
     "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/es.json"
@@ -3370,7 +3371,7 @@
     "hn",
     "sv"
    ],
-   "tell": "A small triangle sits in the emblem, and there is no wreath as on El Salvador's flag.",
+   "tell": "The emblem is a triangle in a ring of words, without El Salvador's green wreath.",
    "level": 4,
    "source": [
     "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/nu.json"
@@ -3507,7 +3508,8 @@
     "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/bn.json"
    ],
    "art": "country-flags/svg/bj.svg",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "say": "Be-neen"
   },
   {
    "code": "gw",
@@ -3955,7 +3957,8 @@
     "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/gj.json"
    ],
    "art": "country-flags/svg/gd.svg",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "say": "Grenaida"
   },
   {
    "code": "dm",
@@ -4002,7 +4005,7 @@
    ],
    "art": "country-flags/svg/ag.svg",
    "checked": "2026-12-23",
-   "say": "Antigua and Barbooda"
+   "say": "Antigua and Bar-booda"
   },
   {
    "code": "tl",
@@ -4131,7 +4134,8 @@
     "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/tv.json"
    ],
    "art": "country-flags/svg/tv.svg",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "say": "Tuvaloo"
   },
   {
    "code": "ki",

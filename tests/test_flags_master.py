@@ -77,6 +77,54 @@ def test_a_fake_never_is_a_real_flag():
                 assert img is None or F.real_match(img, c) is None, (c, k, pick)
 
 
+def stripes(way, *cols):
+    """A flag drawn here, not by flags.py: (colour, share) stripes."""
+    a = np.zeros((60, 90, 3), np.uint8); size = 60 if way == "h" else 90; at = 0; whole = sum(n for _, n in cols)
+    for hx, n in cols:
+        to = at + round(size * n / whole); s = slice(at, to); at = to
+        a[(s, slice(None)) if way == "h" else (slice(None), s)] = tuple(bytes.fromhex(hx))
+    return Image.fromarray(a)
+
+
+W = "ffffff"
+# plain civil flags, written out by hand so that a gap in the generator's own list shows
+CIVIL = {"cr": stripes("h", ("002b7f", 1), (W, 1), ("ce1126", 2), (W, 1), ("002b7f", 1)), "bo": stripes("h", ("d52b1e", 1), ("f5e02c", 1), ("007934", 1)),
+         "pe": stripes("v", ("d91023", 1), (W, 1), ("d91023", 1)), "ht": stripes("h", ("00209f", 1), ("d21034", 1)),
+         "sv": stripes("h", ("0f47af", 1), (W, 1), ("0f47af", 1)), "ec": stripes("h", ("ffdd00", 2), ("034ea2", 1), ("ed1c24", 1)),
+         "es": stripes("h", ("c60b1e", 1), ("ffc400", 2), ("c60b1e", 1)), "rs": stripes("h", ("c6363c", 1), ("0c4076", 1), (W, 1)),
+         "sm": stripes("h", (W, 1), ("5eb6e4", 1)), "gt": stripes("v", ("4997d0", 1), (W, 1), ("4997d0", 1)),
+         "ar": stripes("h", ("74acdf", 1), (W, 1), ("74acdf", 1)), "ad": stripes("v", ("10069f", 8), ("fedd00", 9), ("d50032", 8))}
+
+
+def test_a_fake_never_is_a_plain_civil_flag():
+    share = lambda a, b: float((np.abs(np.asarray(a.convert("RGB").resize((90, 60), Image.BOX), np.int16) - np.asarray(b, np.int16)).max(-1) > F.REAL_STEP).mean())
+    assert set(CIVIL) | {"do"} == set(F.PLAIN)
+    for c, im in CIVIL.items(): assert share(F.plain(c), im) <= 0.03, c  # an edge may be one pixel off
+    seen = 0
+    for a, k, seed, b in (("th", "swap", 4, "cr"), ("gh", "missing", 0, "bo"), ("ru", "vflip", 0, "rs"), ("nl", "swap", 1, "rs")):
+        img, _ = F._alter(a, k, random.Random(seed))
+        assert share(img, CIVIL[b]) <= F.REAL_SHARE and F.real_match(img, a) == b, (a, k)
+        assert F.alter(a, k, random.Random(seed)) == (None, None), (a, k)
+    for c in F.NAMES:
+        for k in F.KINDS:
+            if k == "lookalike": continue
+            for pick in range(12 if k in ("swap", "shade") else 1):
+                img, _ = F.alter(c, k, random.Random(pick))
+                if img is None: continue
+                seen += 1
+                for b, im in CIVIL.items():
+                    if b != c: assert share(img, im) > F.REAL_SHARE, (c, k, pick, b)
+    assert seen > 500
+
+
+def test_a_flag_without_its_emblem_is_not_a_fake_of_itself():
+    assert F.real_match(F.plain("es"), "es") == "es" and F.real_match(F.plain("pe"), "pe") == "pe"
+    for c in F.PLAIN:
+        if c in F.NAMES: assert F.real_match(F.load(c, (300, 200)), c) != c, c  # the untouched flag is never refused as its own plain one
+    a = np.asarray(F.plain("do")); h, w = a.shape[:2]
+    assert (a[:, w // 2] == 255).all() and (a[h // 2] == 255).all()
+
+
 def test_enough_fakes_are_left():
     left = {k: sum(F.alter(c, k, random.Random(0))[0] is not None for c in F.NAMES) for k in F.KINDS if k != "lookalike"}
     assert all(n >= 20 for n in left.values()), left
