@@ -46,8 +46,8 @@ def log(msg):
         f.write(line + "\n")
 
 
-def report(msg):
-    """Log it, and push the last lines to the private vault so the cloud chat can see how it goes."""
+def report(msg, picture=None):
+    """Log it, and push the last lines (and a picture) to the private vault so the cloud chat can see how it goes."""
     log(msg)
     if not (VAULT / ".git").exists():
         return
@@ -57,8 +57,12 @@ def report(msg):
         p.write_text("\n".join(LOG.read_text(encoding="utf-8").splitlines()[-25:]) + "\n", encoding="utf-8")
         git = lambda *a: subprocess.run(["git", "-C", str(VAULT), *a], capture_output=True, timeout=120,
                                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        git("add", "--", STATUS)
-        git("commit", "-q", "-m", "tiktok poster status", "--", STATUS)
+        files = [STATUS]
+        if picture and Path(picture).exists():
+            files.append(str(Path(STATUS).with_name("TIKTOK-profile.png").as_posix()))
+            (VAULT / files[1]).write_bytes(Path(picture).read_bytes())
+        git("add", "--", *files)
+        git("commit", "-q", "-m", "tiktok poster status", "--", *files)
         for _ in range(3):
             git("pull", "-q", "--rebase", "--autostash")
             if git("push", "-q").returncode == 0:
@@ -374,4 +378,8 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    rc = main()
+    if len(sys.argv) == 1 and rc in (0, 1):   # the scheduled run: also bring the profile up to date, once
+        import profile_page
+        profile_page.run(sys.modules["__main__"], Path(__file__).resolve().parents[2])
+    sys.exit(rc)
