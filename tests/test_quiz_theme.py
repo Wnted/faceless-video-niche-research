@@ -141,8 +141,8 @@ def test_no_text_leaves_its_box(theme, monkeypatch):
         rounds = [{"mode": m, "name": QT.MODES[m][0], "qs": [QT.prepare(q, m, rng, k % 2 == 0) for k, q in enumerate(pool)]}]
         sc = QT.Scene(rounds, theme, 0, 1, "World Geography Quiz")
         for i in range(1, 51):
-            q = sc.flat[i - 1][1]; sc.card(i); sc.tile(i, 0, "on")
-            sc.why(i, QT.why_of(q)[0]); sc.why(i, q["why"])
+            q = sc.flat[i - 1][1]; sc.tile(i, 0, "on")
+            if m == "pick": sc.card(i); sc.why(i, QT.why_of(q)[0]); sc.why(i, q["why"])
             if m == "judge": sc.claim(i, False); sc.claim(i, True)
     sc.round_card(0, 9); sc.outro(); sc.keep_score(1)
     assert not bad

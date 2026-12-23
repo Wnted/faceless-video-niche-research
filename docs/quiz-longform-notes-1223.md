@@ -1,6 +1,6 @@
 # Quiz long-form: notes from watching it (23 Dec 2026)
 
-Input for sprint item `quiz-longform-rebuild` (docs/sprint-1222.json). Nothing here is built yet.
+Input for sprint item `quiz-longform-rebuild` (docs/sprint-1222.json). Built in src/quiz_theme.py (themed standard episode), with 50 questions on the curve 7/3/0, 5/5/0, 4/5/1, 2/4/4, 0/3/7 and the last round worth double.
 
 **What was looked at:** frame sheets of a full New Year render (776 s, 60 questions) and a short standard render (149 s), both made from main d0d3bb1, plus the code. The published videos themselves were not watched. Nobody listened to the sound.
 **How strong the numbers are:** weak. First standard episode: 15 views, 243 s average, 34% watched, 12 of 14 counted views from suggested videos. Every link from a fault to lost viewers below is an assumption.

@@ -164,8 +164,9 @@ def fit_lines(text, weight, size, max_w, max_h, max_lines, min_size=30):
 
 def balanced(text, f, max_w, n):
     """The text in n lines of about the same length, so no single word is left on the last line."""
+    if n < 2: return [text]
     d = ImageDraw.Draw(Image.new("RGB", (8, 8))); best = None
-    for w in range(int(max_w), int(max_w) // 2, -12):
+    for w in range(int(max_w), int(max_w) // 2, -30):
         lines, cur = [], ""
         for word in text.split():
             t = f"{cur} {word}".strip()
