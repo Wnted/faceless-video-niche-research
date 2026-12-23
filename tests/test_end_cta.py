@@ -26,7 +26,7 @@ def test_worksheet_off_is_default_and_on_extends_the_end():
     end = on["segs"][-1]
     assert end["kind"] == "end" and end["cta_at"] > 0.25
     cta_t = next(at for at, t in on["said"] if t == R.CTA_SAY)
-    assert abs(cta_t - (end["start"] + end["cta_at"])) < 1e-6
+    assert abs(cta_t - (end["start"] + end["cta_at"])) < 1e-3  # "said" times are rounded to 3 decimals
     assert on["total"] > off["total"] and end["start"] + end["dur"] == on["total"]
     assert [s["kind"] for s in on["segs"]] == [s["kind"] for s in off["segs"]]
 
