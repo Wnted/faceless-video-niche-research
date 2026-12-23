@@ -16,7 +16,8 @@ SCRIPT  scripts/sleep/held/<nnn-slug>.md, later scripts/sleep/<nnn-slug>.md
     title: Concrete promise | {length} Space Documentary for Sleep     keep {length} as is, the renderer fills in "2 Hour"
     alt_title: a second, different promise in the same shape
     thumb_text: 2 to 4 words
-    order: 10
+    order: 10          (2 to 19, lowest first, a tie goes by file name)
+    not_before: 2026-12-29     (optional: no automatic upload before this UTC day, and nothing behind it jumps ahead)
     intro: the spoken opening, 2 to 4 sentences, unique to this episode
     intro_visual: one specific search term
     tags: at least five, comma separated
@@ -52,6 +53,7 @@ ROOT = Path(__file__).resolve().parent.parent
 COLS = ["claim_id", "chapter", "quote", "kind", "source_title", "url", "evidence", "access"]
 CHECK_COLS = ["claim_id", "checker", "result", "quote", "before", "note"]
 FIELDS = ["title", "alt_title", "thumb_text", "order", "intro", "intro_visual", "tags", "sources"]
+OPTIONAL = ["not_before"]
 KINDS = {"number", "date", "superlative", "fact", "quote", "narrative"}
 WORDS, MINUTES, MIN_CHAPTERS, MIN_SOURCES, MIN_CHECKS = (16000, 20000), (110, 135), 12, 12, 80
 # Kokoro at speed 0.85. af_heart: the full dry render of 010 (run 51197568130, 113.5 min). The other two: only 14 lines of
@@ -236,7 +238,7 @@ def lint_script(ep, err, warn, soft):
     for n, ln in ep["stray"]: err(f"line {n}: not a 'key: value' header line: {ln[:60]}")
     for k in FIELDS:
         if not h.get(k): err(f"header field missing: {k}")
-    for k in set(h) - set(FIELDS): err(f"unknown header field: {k}")
+    for k in set(h) - set(FIELDS) - set(OPTIONAL): err(f"unknown header field: {k}")
     for k in ("title", "alt_title"):
         x = h.get(k, "")
         if x and "{length}" not in x: err(f"{k}: must contain {{length}}, the renderer fills in the real one")
@@ -244,7 +246,8 @@ def lint_script(ep, err, warn, soft):
         if re.search(r"\bhours?\b|\bminutes?\b", x, re.I): err(f"{k}: write {{length}}, not a fixed length")
     if h.get("title") and h.get("title") == h.get("alt_title"): err("alt_title repeats title")
     if h.get("thumb_text") and not 2 <= len(h["thumb_text"].split()) <= 4: err("thumb_text needs 2 to 4 words")
-    if h.get("order") and not re.fullmatch(r"1\d", h["order"]): err("order must be 10 to 19")
+    if h.get("order") and not re.fullmatch(r"[2-9]|1\d", h["order"]): err("order must be 2 to 19")
+    if "not_before" in h and not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", h["not_before"]): err("not_before must be a date like 2026-12-29")
     if h.get("intro") and not 2 <= len(sentences(h["intro"])) <= 4: err("intro needs 2 to 4 sentences")
     if h.get("tags") and len(h["tags"].split(",")) < 5: err("tags: at least five")
     urls = re.findall(r"https?://[^\s;]+", h.get("sources", ""))

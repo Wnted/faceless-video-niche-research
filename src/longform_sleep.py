@@ -139,7 +139,10 @@ class Clips:
     scripts/sleep/clips/<episode>.json: {"pins": {"search term": ["px:1", "nasa:x", ...]}, "avoid": ["px:9", ...],
     "clips": {"px:1": {"url": ..., "sec": 20, "by": ..., "page": ...}}}. A term with pins takes the least used pin (long enough
     for the cut first); a term without pins, or whose pins all fail to download, falls back to the stock search, which skips
-    `avoid` and the clips this episode already showed. log = every cut's term and clip id."""
+    `avoid` and the clips this episode already showed. log = every cut's term and clip id.
+    A NASA clip may also carry "frame": {} (how the picture is laid out: "crop" [x0, y0, x1, y1] as shares of the picture, "fit" pad or
+    cover, "focus", "grow", see nasa_media.frame_picture), so a planet on a black sky stays whole; "concept": true (puts the
+    "Artist's concept" plate on it); and "video": true with "start" and "sec" for an approved stretch of a NASA video."""
     def __init__(self, episode, tmp, search=None):
         p = SLEEP_DIR / "clips" / f"{episode}.json"
         d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
@@ -156,11 +159,19 @@ class Clips:
             r = facts.requests.get(u, timeout=90)
             if r.ok: break
         r.raise_for_status()
-        if cid.startswith("nasa:"):  # a still: 20 s of video, build() adds the slow zoom
+        m = self.clips[cid]
+        if m.get("video"):
+            import nasa_media as N
+            raw = out.with_suffix(".src.mp4"); raw.write_bytes(r.content)
+            N.video_clip(raw, out, m["sec"], True, {"start": m.get("start", 0), "length": m["sec"], "focus": m.get("frame", {}).get("focus"),
+                                                    "is_artist_concept": bool(m.get("concept"))})
+            raw.unlink(missing_ok=True)
+        elif cid.startswith("nasa:"):  # a still: 20 s of video, build() adds the slow zoom
             jpg = out.with_suffix(".jpg"); jpg.write_bytes(r.content)
             from PIL import Image
             w = Image.open(jpg).width
             if w < 600: raise RuntimeError(f"only {w} px wide")
+            if "frame" in m: self.lay_out(jpg, m)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-t", "20", "-i", str(jpg), "-vf",
                             "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,format=yuv420p",
                             "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", str(out)], check=True)
@@ -168,6 +179,18 @@ class Clips:
             out.write_bytes(r.content)
         if facts._probe_ok(out): return out
         out.unlink(missing_ok=True); raise RuntimeError("not a playable video")
+
+    def lay_out(self, jpg, m):
+        """Writes the picture back as one 1920x1080 frame, laid out as the pin file says and with the concept plate if it needs one."""
+        import nasa_media as N
+        from PIL import Image
+        im = Image.open(jpg); f = m["frame"]
+        if f.get("crop"):
+            x0, y0, x1, y1 = f["crop"]; im = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
+        im = N.frame_picture(im, 1920, 1080, f, over=1.0)
+        if m.get("concept"):
+            lab = N.label_layer(1920, 1080); im.paste(lab, (0, 0), lab)
+        im.save(jpg, "JPEG", quality=95)
 
     def __call__(self, query, dur, tmp, used, *a, **k):
         self.n += 1
