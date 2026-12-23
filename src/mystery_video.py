@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "products")
 import anim as A
 import mystery_gen as G
 import render as R
+import say_map
 import sfx as SFX
 
 FPS, SR = 24, R.SR
@@ -405,6 +406,7 @@ class Say:
 
     def __call__(self, text):
         if self.tts is None: return 0.25 + len(text.split()) / SAY_WORDS
+        text = re.sub(r"\bof (1[5-9]\d\d)\b", lambda m: "of " + say_map.year(m[1]), text)  # "the Exhibition of 1851": say_map reads it as a count
         a = self.tts(re.sub(r"\bA\.M\.|[\"]", "", text), VOICE); r = R._rms_db(a) if len(a) else -99
         if r > -60: a = a * 10 ** ((R.VOICE_RMS_DB - r) / 20)
         self.clips.append((self.t + 0.08, a)); return len(a) / SR + 0.08
