@@ -84,6 +84,7 @@ def script(**kw):
     ({"insight": None}, "needs an insight"), ({"insight": {"chapter": 6, "line": 1, "math": "1 = 1"}}, "does not exist"),
     ({"insight": {"chapter": 0, "line": 1, "math": "1 = 1"}}, "does not exist"), ({"insight": {"chapter": 1, "line": 1, "math": "because"}}, "math"),
     ({"order": "10"}, "order must be"), ({"post_from": "soon"}, "post_from / post_until"), ({"post_from": "2027-03-02", "post_until": "2027-03-01"}, "after post_until"),
+    ({"chapters": [{"heading": "h", "lines": [{"text": "word " * 32, "visual": "sky"}] * 11}] + [{"heading": "h", "lines": [{"text": "word " * 32, "visual": "sky"}] * 10}] * 4}, "chapter 1 has 352 words"),
     ({"length_test": True}, "words (want 3000-4300)")])
 def test_checker_rules(tmp_path, change, err):
     f = tmp_path / "019.json"; f.write_text(json.dumps(script(**change)))

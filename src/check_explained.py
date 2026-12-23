@@ -16,6 +16,7 @@ calculation or conclusion that is not in the sources, as {"chapter": 5, "line": 
 (1-based; the first line of chapter 1 is 1/1; "math" shows the working with numbers and "=").
 "order" (number, optional): lower is made first (default 1000). "post_from" / "post_until" (UTC date or time, optional): the video is
 only made inside that window. "length_test": true (only for a planned length test): 3,000-4,300 words, about 18-25 min.
+A chapter has at most 345 words: the renderer holds one chapter in memory.
 "evidence" (optional, for the fact checker; never spoken): [{"at": "2/3", "url": ..., "access": "opened" | "search excerpt"} or {"at": ..., "calc": ...}].
 """
 import datetime as dt, json, re, sys
@@ -27,6 +28,9 @@ STOP = set("""a an the and or but if of in on at to for from by with through int
 don't can't won't isn't it's you're you your yours it its he she they we our us me my this that these those there here what when where which who whom whose why
 how not no never ever so than then just only very would could should will can may might about after before while get gets got have has had""".split())
 QUEUE = Path(__file__).resolve().parent.parent / "scripts" / "longform_explained" / "queue"
+
+
+MAX_CHAPTER = 345  # words
 
 
 def words(s):
@@ -79,6 +83,9 @@ def check(path):
     lo, hi, min_ch = (1250, 1650, 4) if scene else (3000, 4300, 9) if s.get("length_test") is True else (1500, 2000, 5)
     if s.get("style") not in (None, "explained", "scene"): errs.append("style must be explained or scene")
     if len(chs) < min_ch: errs.append(f"{len(chs)} chapters (want >= {min_ch})")
+    for k, c in enumerate(chs, 1):  # facts.build decodes a whole chapter at once: 528 words (90 clips) ran a 16 GB runner out of memory
+        w = len(" ".join(l.get("text", "") for l in c.get("lines", [])).split())
+        if w > MAX_CHAPTER: errs.append(f"chapter {k} has {w} words (max {MAX_CHAPTER}), split it")
     if s.get("thumb_text") and not 1 <= len(str(s["thumb_text"]).split()) <= 5: errs.append("thumb_text must be 1-5 words (2-4 best)")
     shared = content_words(s.get("thumb_text", "")) & content_words(s.get("title", ""))
     if len(shared) > 1: errs.append(f"thumb_text repeats the title ({', '.join(sorted(shared))}); at most 1 shared content word")
