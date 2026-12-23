@@ -10,3 +10,4 @@ The English voices guess unknown words from their spelling. This is what keeps t
 Nobody has listened to the respellings yet. They were checked by phonemes (both voices) and by a speech-to-text model (docs/voice-roundtrip.tsv, 2026-12-23).
 "own judgement" in the table marks sounds without a dictionary or Wikipedia entry behind them.
 Read the speech-to-text table with care: the model writes the spelling it knows, so "Maki Maki" for Makemake or "Karen" for Charon is the right sound under another spelling, and "heard only BEFORE" is often that.
+Known limits: names without a source stand in the list `no_source_found_reading_unverified` in data/voice_checked.json (Ystävänpäivä is far off, no respelling gets close). The rules for "live", "lead", "read" and "use" look only at the words around them, so an unusual sentence can still be read with the wrong sound.
