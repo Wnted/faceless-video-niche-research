@@ -277,7 +277,8 @@ def hits_section():
 LAUNCH = dt.date(2027, 7, 11)          # launch day: AdSense can switch on from here
 YPP_SUBS, OFF_TRACK_RATIO = 1000, 0.7
 LIVE = ("quiz", "facts")
-PLAN_WEEK = {"quiz": 2, "facts": 4}    # long-form uploads per week (quiz: native Wed+Sat; Sunday recut compilation paused 2026-12-20)
+PLAN_WEEK = {"quiz": 2, "facts": 3}    # long-form uploads per week (quiz: native Wed+Sat; facts: explained Sun+Thu, sleep Fri).
+# The recut-Shorts compilations (longform.yml, longform-facts.yml) are manual only since 2026-12-22, so they are not in the plan.
 LONG_WF = {"longform-quiz.yml": "quiz", "longform.yml": "quiz", "longform-facts.yml": "facts",
            "longform-explained.yml": "facts", "longform-sleep.yml": "facts"}
 FORMAT_WF = {"longform": "longform.yml", "longform_native": "longform-quiz.yml", "longform_explained": "longform-explained.yml",

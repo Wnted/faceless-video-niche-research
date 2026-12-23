@@ -64,3 +64,56 @@ def test_facts_lead_never_truncates_episode(monkeypatch):
         picked = [{"title": q}] + [{"title": f"Chapter {i}"} for i in range(11)]
         arm, title = lfacts.facts_title(picked, "Everyday Mysteries Finally Explained", 123, 640, rng=random.Random(1))
         assert arm == want and title.endswith("| #123") and len(title) <= 100, title
+
+
+@pytest.mark.parametrize("style", ["frame", "split", "words_portrait"])
+@pytest.mark.parametrize("lang", ["en", "es"])
+def test_standard_thumbnail_uses_clean_still_not_video(lang, style, monkeypatch, tmp_path):
+    """The old thumbnail grabbed the video at 8 s = the intro card, so text was printed on text."""
+    import learn, make_video
+    import numpy as np
+    from PIL import Image
+    lq = pytest.importorskip("longform_quiz"); thumbs = lq.thumbs
+    q = lambda *a: [{"q": "Q?", "answer": "a", "options": list("abcd"), "difficulty": "easy"} for _ in range(10)]
+    monkeypatch.delenv("TEST", raising=False)
+    monkeypatch.setattr(lq.Q, "pick", q); monkeypatch.setattr(lq.Q, "pick_file", q)
+    monkeypatch.setattr(make_video, "tts_factory", lambda sp: lambda t, v: np.zeros(10))
+    monkeypatch.setattr(lq, "build", lambda *a, **k: (600, [(0, "Intro")]))
+    monkeypatch.setattr(learn, "sp", lambda *a: tmp_path / "made.json")
+    monkeypatch.setattr(thumbs, "pick_style", lambda *a: style)
+    monkeypatch.setattr(thumbs, "video_frame", lambda *a, **k: pytest.fail("grabbed a video frame"))
+    seen, real = [], thumbs.safe_make
+    def spy(path, text, st, video=None, *a, frame=None, **k):
+        im = np.asarray(Image.open(frame).convert("RGB")).astype(int)
+        seen.append(im); return real(path, text, st, video, *a, frame=frame, **k)
+    monkeypatch.setattr(thumbs, "safe_make", spy)
+    for card in ("intro", "question"):
+        monkeypatch.setattr(lq.Scene, card, lambda *a, **k: pytest.fail("a text card in the still"))
+    monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path), "--seed", "5", "--len", "std", "--lang", lang, "--special", "none"])
+    lq.main()
+    assert len(seen) == 1 and seen[0].shape == (720, 1280, 3)
+    pink = (seen[0][..., 0] > 200) & (seen[0][..., 1] > 90) & (seen[0][..., 1] < 215) & (seen[0][..., 0] - seen[0][..., 1] > 40)
+    assert pink.mean() > 0.05  # the picture is really there
+    jpg = list(tmp_path.glob("longquiz-*.jpg"))
+    assert len(jpg) == 1 and Image.open(jpg[0]).size == (1280, 720) and not (tmp_path / "lq-still.jpg").exists()
+    import json
+    meta = [json.loads(p.read_text(encoding="utf-8")) for p in tmp_path.glob("longquiz-*.json")]
+    assert meta[0]["arms"]["thumb_style"] == ("frame" if style == "frame" else "words_portrait")  # the style really shown
+
+
+@pytest.mark.parametrize("style", ["frame", "words_portrait"])
+def test_standard_thumbnail_text_is_complete_and_inside_the_picture(style, monkeypatch, tmp_path):
+    from PIL import ImageDraw
+    lq = pytest.importorskip("longform_quiz")
+    real, boxes = ImageDraw.ImageDraw.text, []
+    def spy(d, xy, text, *a, **k):
+        if d.im.size == (1280, 720):
+            boxes.append((text, d.textbbox(xy, text, font=k["font"], anchor=k.get("anchor"), stroke_width=k.get("stroke_width", 0))))
+        return real(d, xy, text, *a, **k)
+    monkeypatch.setattr(ImageDraw.ImageDraw, "text", spy)
+    for hook in lq.HOOKS + [h.replace("40+", "80+") for h in lq.HOOKS] + lq.ES["hooks"]:
+        boxes.clear(); want = lq.THUMB_WORDS.get(hook, hook)
+        lq.thumbs.make(tmp_path / "t.jpg", hook, style, None, 49, 1, thumb_text=want)
+        assert all(x0 >= 0 and y0 >= 0 and x1 <= 1280 and y1 <= 720 for _, (x0, y0, x1, y1) in boxes), (hook, boxes)
+        shown = " ".join(t for t, _ in boxes if t != "49")
+        assert shown == (want if style == "words_portrait" else hook).upper()
