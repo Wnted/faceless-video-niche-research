@@ -6,37 +6,70 @@
  "hook_text": "GRAVITY x2",
  "pattern": "what_if",
  "hook_visual": "person standing on scale",
+ "hook_clips": [
+  "pb:253997"
+ ],
  "claim": "If gravity doubled everything would weigh twice as much, from your blood to the mountains",
  "lines": [
   {
    "text": "If you weigh 150 pounds, the scale now says 300.",
    "visual": "man carrying heavy backpack",
+   "clips": [
+    "pb:263298",
+    "pb:329298"
+   ],
    "label": "NOW 300 LB"
   },
   {
    "text": "Your blood is instantly heavier too. Just lifting it from your heart to your brain takes twice the pressure.",
    "visual": "human heart animation",
+   "clips": [
+    "pb:385816",
+    "pb:84549",
+    "pb:21617"
+   ],
    "label": "2X PRESSURE"
   },
   {
    "text": "After weeks, your bones may adapt. Lab mice that lived in double gravity for three weeks grew more bone. In triple gravity, their bones got thinner.",
    "visual": "lab mouse",
+   "clips": [
+    "pb:177206",
+    "pb:65809",
+    "pb:84709"
+   ],
    "label": "2X: MORE BONE",
    "visual2": "bone x-ray"
   },
   {
    "text": "Over the years, the tallest trees run dry at the top. Gravity already helps cap them at around 400 to 425 feet.",
    "visual": "giant redwood trees looking up",
+   "clips": [
+    "pb:283015",
+    "pb:165316",
+    "pb:18101"
+   ],
    "label": "425 FEET MAX"
   },
   {
    "text": "And over millions of years, even mountains sink. Rock can only hold up so much weight, so Everest could stand only about half as tall.",
    "visual": "mount everest",
+   "clips": [
+    "pb:307398",
+    "pb:258656",
+    "pb:258655"
+   ],
    "label": "HALF AN EVEREST"
   },
   {
    "text": "The whole world gets lower and heavier. And you're still carrying another you.",
-   "visual": "person tired sitting down"
+   "visual": "person tired sitting down",
+   "clips": [
+    "pb:253997",
+    "pb:152203",
+    "pb:253998",
+    "pb:76621"
+   ]
   }
  ],
  "insight": {

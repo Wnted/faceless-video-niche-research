@@ -1,9 +1,9 @@
 name: mystery
 # TEST FORMAT, manual only: museum deduction mysteries (src/mystery_video.py, data/mysteries.json) on the quiz channel.
 # No schedule, no catch-up, no bandit arm. Default is a dry run: the videos are kept as run artifacts and nothing is posted.
-# upload=true refuses to run near a quiz slot (src/mystery_video.py slot_clash): produce.yml, longform-quiz.yml and catchup.yml count
-# every upload on the channel as theirs, so the real quiz video would skip itself. Shorts also count toward that day's quiz uploads in catchup.py.
-# BEFORE the first upload=true: open every source page and watch the dry-run videos (nobody could do either from the build machine).
+# upload=true refuses to run near a quiz slot (src/mystery_video.py slot_clash and short_wait): produce.yml, longform-quiz.yml and
+# catchup.yml count every upload on the channel as theirs, so the real quiz video would skip itself. One Short per run, next unused case.
+# Exact inputs, days and the rule for judging the test: docs/backlog.md, "Museum mystery test".
 # GATE before any more cases or a book: the long-form reaches 200 views in 28 days OR the Shorts median beats the quiz median,
 # AND the February-March 2027 Amazon check finds recent low-review logic-mystery books with real sales ranks. Otherwise stop.
 on:
@@ -48,6 +48,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "mystery-${{ matrix.kind }}", path: "out/*", retention-days: 14}
+      - name: Dry run, copy for review on a DRAFT release (cloud sessions cannot download artifacts)
+        if: env.UPLOAD != 'true'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |   # keeps only the newest review copy per kind: older mystery-dry drafts are removed, nothing else
+          gh release create "mystery-dry-${{ github.run_id }}-${{ matrix.kind }}" out/* --draft --title "mystery dry run ${{ github.run_id }} ${{ matrix.kind }}" --notes "review files, safe to delete"
+          gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[] | select(.draft and (.tag_name | test("^mystery-dry-[0-9]+-${{ matrix.kind }}$")) and ((.tag_name | split("-")[2] | tonumber) < ${{ github.run_id }})) | .id' \
+            | while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id" || echo "::warning::old draft $id not removed"; done
       - name: Upload to YouTube
         if: env.UPLOAD == 'true'
         env:

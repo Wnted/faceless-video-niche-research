@@ -6,34 +6,67 @@
  "hook_text": "STINGING EYES",
  "pattern": "what_if",
  "hook_visual": "eye close up",
+ "hook_clips": [
+  "pb:199039",
+  "pb:91698"
+ ],
  "claim": "If you stopped blinking your eyes would soon sting because the tear film breaks up",
  "lines": [
   {
    "text": "You blink about 15 to 20 times a minute without thinking about it.",
    "visual": "eye blinking",
+   "clips": [
+    "pb:77006",
+    "pb:7806",
+    "pb:171851"
+   ],
    "label": "15-20/MIN"
   },
   {
    "text": "Each blink spreads fresh tears over your eye and keeps the surface wet.",
-   "visual": "eye close up"
+   "visual": "eye close up",
+   "clips": [
+    "pb:91698",
+    "pb:6851",
+    "pb:34848"
+   ]
   },
   {
    "text": "Researchers even measure how long people can go without a blink before it gets uncomfortable.",
-   "visual": "person staring at camera"
+   "visual": "person staring at camera",
+   "clips": [
+    "pb:44438",
+    "pb:209855",
+    "pb:78731"
+   ]
   },
   {
    "text": "At a computer, studies see it drop to about 4 to 6 blinks a minute.",
    "visual": "person staring at screen",
+   "clips": [
+    "pb:137909",
+    "pb:42305",
+    "pb:223892"
+   ],
    "label": "4-6/MIN"
   },
   {
    "text": "So an eight hour day at a screen can skip about 4,800 blinks.",
    "visual": "tired eyes at computer",
+   "clips": [
+    "pb:215751",
+    "pb:27091"
+   ],
    "label": "4,800 BLINKS"
   },
   {
    "text": "That's one reason your eyes feel dry at night. So go ahead. Blink.",
-   "visual": "rubbing eyes"
+   "visual": "rubbing eyes",
+   "clips": [
+    "pb:44647",
+    "pb:272667",
+    "pb:90233"
+   ]
   }
  ],
  "insight": {

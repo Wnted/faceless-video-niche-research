@@ -7,26 +7,49 @@
  "hook_text": "1 DAY = 2 YEARS",
  "pattern": "why_question",
  "hook_visual": "planet mercury",
+ "hook_clips": [
+  "pb:90730"
+ ],
  "claim": "One Mercury day, sunrise to sunrise, lasts two Mercury years",
  "lines": [
   {
    "text": "Mercury races all the way around the Sun in just 88 Earth days.",
    "visual": "planet mercury orbit sun",
+   "clips": [
+    "pb:281917",
+    "nasa:GSFC_20160509_Mercury_m12235_Transit2016",
+    "pb:209205"
+   ],
    "label": "88 DAYS"
   },
   {
    "text": "But it spins so slowly that one sunrise to the next takes 176 Earth days.",
    "visual": "mercury planet rotating",
+   "clips": [
+    "pb:33065",
+    "pb:226216",
+    "nasa:PIA03104"
+   ],
    "label": "176 DAYS"
   },
   {
    "text": "The surface can hit more than 400 degrees Celsius in the day, and drop below minus 150 at night.",
    "visual": "mercury planet surface craters",
+   "clips": [
+    "nasa:PIA12998",
+    "nasa:PIA19247",
+    "pb:287865"
+   ],
    "label": "OVER 400°C"
   },
   {
    "text": "And the line between day and night creeps along at under four kilometers an hour. You could outwalk the sunset.",
    "visual": "person walking at sunset",
+   "clips": [
+    "pb:231769",
+    "pb:99015",
+    "pb:197541"
+   ],
    "label": "OUTWALK SUNSET"
   }
  ],

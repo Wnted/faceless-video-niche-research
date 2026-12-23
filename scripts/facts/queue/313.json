@@ -6,36 +6,70 @@
  "hook_text": "NO MORE OCEANS",
  "pattern": "what_if",
  "hook_visual": "cracked dry seabed aerial",
+ "hook_clips": [
+  "pb:7329",
+  "pb:89835"
+ ],
  "claim": "If the oceans disappeared you could walk across the dry Atlantic seafloor from New York to Portugal",
  "lines": [
   {
    "text": "At 20 miles a day, that walk takes about five and a half months.",
    "visual": "person walking desert",
+   "clips": [
+    "pb:38921",
+    "pb:37232",
+    "pb:129251"
+   ],
    "label": "168 DAYS"
   },
   {
    "text": "Only the water is gone, so you'd be walking on salt. Spread over the seafloor, it would lie about 200 feet deep.",
    "visual": "salt flat walking",
+   "clips": [
+    "pb:128689",
+    "pb:128114",
+    "pb:384608"
+   ],
    "label": "200 FT SALT"
   },
   {
    "text": "Further on, you'd climb part of the longest deep-sea mountain chain on Earth. It runs for about 40,000 miles.",
    "visual": "rocky mountain ridge aerial",
+   "clips": [
+    "pb:69326",
+    "pb:181119",
+    "pb:48655"
+   ],
    "label": "40,000 MILES"
   },
   {
    "text": "Meanwhile, the rain fails almost everywhere. About 86 percent of the water that rises into the air comes from the ocean.",
    "visual": "dry riverbed drought",
+   "clips": [
+    "pb:89837",
+    "pb:168983",
+    "pb:89772"
+   ],
    "label": "86% OF VAPOR"
   },
   {
    "text": "With no sea to even out the heat, the whole planet swings like a desert, hot by day and cold by night.",
    "visual": "desert sunset time lapse",
+   "clips": [
+    "pb:91469",
+    "pb:234080",
+    "pb:144052"
+   ],
    "label": "DESERT PLANET"
   },
   {
    "text": "And about half of all the growth powered by sunlight on Earth happened in that water. So pack a lot of food for Portugal.",
    "visual": "plankton underwater",
+   "clips": [
+    "pb:247386",
+    "pb:223154",
+    "pb:38876"
+   ],
    "label": "HALF OF GROWTH",
    "visual2": "atlantic beach portugal"
   }

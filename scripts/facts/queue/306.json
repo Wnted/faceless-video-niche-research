@@ -6,37 +6,71 @@
  "hook_text": "THE SUN GOES OUT",
  "pattern": "what_if",
  "hook_visual": "total solar eclipse sky",
+ "hook_clips": [
+  "pb:229659",
+  "pb:278199"
+ ],
  "claim": "If the Sun went out the light would last another eight minutes and the deep ocean would stay liquid for more than a thousand years",
  "lines": [
   {
    "text": "Sunlight needs 8 minutes and 20 seconds to get here. Until then, the sky stays blue.",
    "visual": "blue sky sun",
+   "clips": [
+    "pb:4753",
+    "pb:156138",
+    "pb:6350"
+   ],
    "label": "8 MINUTES"
   },
   {
    "text": "Then day turns to night. Within three seconds the Moon goes dark too, because it only reflects sunlight. Jupiter keeps shining for over an hour.",
    "visual": "full moon dark night sky",
+   "clips": [
+    "pb:124373",
+    "pb:160398",
+    "pb:205561"
+   ],
    "visual2": "jupiter planet",
    "label": "MOON: 3 SECONDS"
   },
   {
    "text": "On land, the cold comes fast. In a model of the dinosaur asteroid, soot blocked the sunlight and the land cooled by up to 50 degrees Fahrenheit.",
    "visual": "frozen city snow",
+   "clips": [
+    "pb:327894",
+    "pb:345020",
+    "pb:255532"
+   ],
    "label": "LAND: 50°F COLDER"
   },
   {
    "text": "The oceans cool more slowly, by up to 20 degrees in that model. With no Sun, they freeze from the top down.",
    "visual": "frozen ocean ice aerial",
+   "clips": [
+    "pb:112643",
+    "pb:147533",
+    "pb:14966"
+   ],
    "label": "OCEAN: 20°F COLDER"
   },
   {
    "text": "But ice is a good lid. After a thousand years, it would be only about 1,700 feet thick, and the average ocean is 12,000 feet deep.",
    "visual": "under ice ocean water",
+   "clips": [
+    "pb:213424",
+    "pb:213351",
+    "pb:10862"
+   ],
    "label": "ICE: 1,700 FT"
   },
   {
    "text": "And down there, some microbes live on chemicals from the hot rock. They might never know the Sun went out.",
-   "visual": "hydrothermal vent deep sea"
+   "visual": "hydrothermal vent deep sea",
+   "clips": [
+    "pb:917",
+    "pb:37712",
+    "pb:161880"
+   ]
   }
  ],
  "insight": {

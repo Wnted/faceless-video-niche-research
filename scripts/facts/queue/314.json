@@ -6,38 +6,71 @@
  "hook_text": "THE CORE GOES COLD",
  "pattern": "what_if",
  "hook_visual": "earth core cutaway",
+ "hook_clips": [
+  "pb:210675"
+ ],
  "claim": "If Earth's core went cold its magnetic field would fade away and compasses would stop finding north",
  "lines": [
   {
    "text": "At first, you'd feel nothing. Earth soaks up over 2,000 times more heat from the Sun than from its own inside.",
    "visual": "sunny city street people",
+   "clips": [
+    "pb:3630",
+    "pb:103558",
+    "pb:371577"
+   ],
    "label": "DAY 1: NOTHING"
   },
   {
    "text": "But the core's moving liquid iron makes Earth's magnetic field. Without it, the field fades over tens of thousands of years.",
    "visual": "inside the earth core",
+   "clips": [
+    "pb:138113",
+    "pb:90877",
+    "pb:4788"
+   ],
    "label": "FADES SLOWLY",
    "visual2": "compass needle spinning"
   },
   {
    "text": "Sea turtles, salmon and some birds use that field like a map. Their map goes blank.",
    "visual": "sea turtle swimming",
+   "clips": [
+    "pb:161578",
+    "pb:243732",
+    "pb:413"
+   ],
    "label": "NO MAP"
   },
   {
    "text": "Then the wind of particles from the Sun, which the field had pushed aside, hits the top of our air directly.",
    "visual": "solar flare sun",
+   "clips": [
+    "pb:56995",
+    "pb:191326",
+    "pb:160401"
+   ],
    "label": "SOLAR WIND"
   },
   {
    "text": "Mars lost its field about four billion years ago, and much of its air since. But Venus has no field like ours either, and its air still presses down about 90 times harder than ours.",
    "visual": "planet mars",
+   "clips": [
+    "pb:208206",
+    "pb:170153",
+    "pb:87888"
+   ],
    "label": "VENUS KEPT AIR",
    "visual2": "planet venus"
   },
   {
    "text": "So the clearest sign on the ground could be tiny. A compass that no longer finds north.",
-   "visual": "old compass close up"
+   "visual": "old compass close up",
+   "clips": [
+    "pb:176024",
+    "pb:40154",
+    "pb:28446"
+   ]
   }
  ],
  "insight": {
