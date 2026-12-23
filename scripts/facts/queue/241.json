@@ -16,7 +16,8 @@
    "visual": "red kidney beans",
    "clips": [
     "pb:21476",
-    "pb:72834"
+    "pb:72834",
+    "pb:72833"
    ],
    "label": "TOXIN: PHA"
   },
@@ -36,7 +37,7 @@
    "visual": "dry kidney beans",
    "clips": [
     "pb:72835",
-    "pb:72833"
+    "pb:199840"
    ],
    "label": "50X MORE",
    "needs_visual": "No raw or dried beans in two searches, only coffee beans, which would be wrong; neutral pictures pinned instead"
@@ -46,7 +47,8 @@
    "visual": "bowl of cooked kidney beans",
    "clips": [
     "pb:123988",
-    "pb:105688"
+    "pb:105688",
+    "pb:153663"
    ],
    "label": "4 = 200",
    "needs_visual": "No cooked kidney beans or bean stew in two searches; other stews would show the wrong food; neutral pictures pinned instead"
@@ -66,7 +68,7 @@
    "visual": "boiling pot kidney beans",
    "clips": [
     "pb:199838",
-    "pb:199840",
+    "pb:109879",
     "pb:62150"
    ],
    "label": "BOIL 30 MIN"

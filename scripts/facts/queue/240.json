@@ -16,7 +16,8 @@
    "visual": "coin battery remote",
    "clips": [
     "pb:105760",
-    "pb:55760"
+    "pb:55760",
+    "pb:5404"
    ],
    "needs_visual": "No button battery inside a toy or remote in two searches (Pixabay has none); neutral pictures pinned instead"
   },
@@ -35,7 +36,8 @@
    "visual": "button battery",
    "clips": [
     "pb:72712",
-    "pb:205944"
+    "pb:205944",
+    "pb:134877"
    ],
    "label": "3 VOLTS"
   },
