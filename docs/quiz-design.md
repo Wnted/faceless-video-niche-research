@@ -181,6 +181,7 @@ Not changed (see the commit): made-up stats ("2% get this"), forcing a voice (th
 - Confetti drawn behind everything. Check mark 35 px further from the right rail; option text stops before it. Hook strip max width 940 (60 px margins).
 - Karaoke highlight off (estimated word times hit the wrong words).
 - Fact cards: first sentence only, 62 px Black, max 2 lines; reveal hold timed to that sentence. Fake / odd flag reasons name the colour ("The blue and red are swapped.", "The yellow detail is missing.").
+- Odd flag: flags with sacred text (flags.SACRED: Saudi Arabia never, Iraq and Iran only "shade") are never flipped, mirrored or erased, in any format. The UK is not mirrored or flipped in the odd-flag grid (only thin diagonals move).
 - Content: listfill uses only medium + hard items; Brazil and New Zealand emoji are easy (not openers or final); trivia / genius reject estimate stats (`questions.STAT`).
 
 ## 9. Worksheet format v1.1 (src/worksheet.py, 19 December 2026)

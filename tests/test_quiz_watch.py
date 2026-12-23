@@ -21,6 +21,27 @@ def test_no_giveaway_flag_round(n, videos):
     assert [round(F.round_cd(i, n), 1) for i in range(1, n + 1)][-1] == 3.8 and F.round_cd(2, n) == 2.5
 
 
+def test_sacred_text_is_never_altered():
+    """Saudi Arabia upside down was the last round of 13% of flag Shorts, Iraq with "Allahu akbar" erased came up in 17%."""
+    for k in F.KINDS:
+        assert F.alter("sa", k, random.Random(1)) == (None, None), k
+        for c in ("iq", "ir"): assert (F.alter(c, k, random.Random(1))[0] is None) == (k != "shade"), (c, k)
+    assert WS.fake_check("sa", "vflip") and not [q for p in WS.load_packs() for q in p["questions"]
+        if (q.get("img") or {}).get("fake") and WS.fake_check(q["img"]["flag"], q["img"]["fake"])]
+    seen = [(r["code"], r["kind"]) for seed in range(300) for r in F.make_rounds(random.Random(seed))]
+    assert len(seen) == 1200 and not [x for x in seen if x[0] == "sa" or x[0] in ("iq", "ir") and x[1] != "shade"]
+    assert not {("gb", "mirror"), ("gb", "vflip")} & set(seen)  # only thin diagonals move: too hard for 2.5 s
+
+
+@pytest.mark.parametrize("chained", [True, False])
+def test_six_rounds_never_run_out_of_flags(chained):
+    """Five tricks have flags, so round 6 repeats one. It raised in 26 of 1000 videos."""
+    for seed in range(300):
+        if not chained: F.RECENT.unlink(missing_ok=True)
+        rs = F.make_rounds(random.Random(seed), 6)
+        assert len({r["code"] for r in rs}) == 6 and len({r["kind"] for r in rs}) >= 4, seed
+
+
 def test_visibility_catches_what_changed_pixels_missed():
     """Few changed pixels, seen at once: a missing emblem or tree, a whole tile in brown. Many changed pixels, still a search: the US mirrored."""
     def vis(code, odd): return F.visibility(F.load(code, odd.size), odd)

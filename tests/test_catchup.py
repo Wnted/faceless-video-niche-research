@@ -329,6 +329,20 @@ def test_shorts_green_or_running_run_blocks_a_second_dispatch(env, monkeypatch, 
         assert len(env["dispatches"]()) == want, r
 
 
+def test_a_broken_workflow_is_tried_three_times_per_slot(env, monkeypatch, capsys):
+    """It was dispatched again every 2 h for 24 h. The next slot starts counting from zero."""
+    monkeypatch.setattr(catchup, "LIVE", {"quiz": ("produce.yml", "videos.json")})
+    fired = []
+    for h in range(16, 40):
+        now = dt.datetime(2026, 12, 19, 0, 29, tzinfo=dt.timezone.utc) + dt.timedelta(hours=h); at(monkeypatch, now)
+        env["calls"].clear(); catchup.main()
+        if env["dispatches"]():
+            fired.append(f"{now:%d %H}")
+            env["runs"].insert(0, {**run(f"{now:%Y-%m-%dT%H:%M:%SZ}", event="workflow_dispatch"), "conclusion": "failure"})
+    assert len([x for x in fired if x < "20 04"]) == len([x for x in fired if x >= "20 04"]) == 3, fired
+    assert "giving up on this slot" in capsys.readouterr().out
+
+
 def test_facts_posts_twice_every_day_and_keeps_5h_apart(env, monkeypatch, capsys):
     """Both facts crons count on odd and even days; a missed slot waits until the last Short is 5 h old."""
     assert catchup.crons_of("produce-facts.yml") == ["7 1 * * *", "7 16 * * *"] and catchup.crons_of("produce.yml") == ["7 11 * * *", "37 22 * * *"]

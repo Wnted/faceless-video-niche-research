@@ -25,6 +25,11 @@ KINDS = ("mirror", "vflip", "swap", "shade", "missing", "lookalike")
 # How easy the odd flag is to see, by visibility(): above MAX_VIS it jumps out of the grid (Lebanon without its tree 62, China in brown 65),
 # under MIN_VIS it is not findable in under 4 s on a phone (Saudi Arabia mirrored 4). Set on pictures of all 506 altered flags.
 MIN_VIS, MAX_VIS = 14, 44
+# Flags with sacred text (the shahada on Saudi Arabia's, "Allahu akbar" on Iraq's and Iran's): never upside down, mirrored
+# or with the text erased or recoloured. alter() makes only these tricks for them, in every format that shows a changed flag.
+SACRED = {"sa": (), "iq": ("shade",), "ir": ("shade",)}
+# Scored fair by visibility(), but only the thin red diagonals move: too hard for a short round (2.5 s when it came first).
+TOO_HARD = {("gb", "mirror"), ("gb", "vflip")}
 VERSION = "v4"  # arms["flags_version"]: v3 = short searches, capped by changed pixels; v4 = capped by visibility
 ASK = "Which round got you?"
 
@@ -104,7 +109,9 @@ def color_name(rgb, code):
 
 def alter(code, kind, rng):
     """Returns (altered image, detail): detail is the lookalike country's name, or for swap / shade / missing a
-    specific one-line reason ("The yellow detail is missing.") so the reveal says WHAT changed (panel)."""
+    specific one-line reason ("The yellow detail is missing.") so the reveal says WHAT changed (panel).
+    (None, None) when the trick does not work on this flag or is not allowed on it (SACRED)."""
+    if kind not in SACRED.get(code, KINDS): return None, None
     img = load(code, (TW * 2, TH * 2))
     if kind == "lookalike":
         other = next(b if a == code else a for a, b in LOOKALIKE if code in (a, b))
@@ -164,7 +171,7 @@ def _vis(code, kind, pick):
 def find_round(kind, codes, rng):
     """The first flag in `codes` where this trick can be found but not at a glance (MIN_VIS to MAX_VIS), as a round, or None."""
     for code in codes:
-        if kind == "lookalike" and not any(code in p for p in LOOKALIKE): continue
+        if (code, kind) in TOO_HARD or kind == "lookalike" and not any(code in p for p in LOOKALIKE): continue
         for pick in rng.sample(range(6), 3) if kind in ("swap", "shade") else [0]:  # these two pick their colours at random
             v = _vis(code, kind, pick)
             if v is None or not MIN_VIS <= v <= MAX_VIS: continue
@@ -174,7 +181,7 @@ def find_round(kind, codes, rng):
 
 
 def make_rounds(rng, n=4):
-    """n rounds, each trick once (a trick repeats only when n is above the number of tricks). Few flags have a fair "missing" or
+    """n rounds, each trick once (a trick repeats only when no unused one has a flag left; "missing" has none now). Few flags have a fair "missing" or
     "swap", so the tricks whose flags rested longest go first."""
     recent = json.loads(RECENT.read_text()) if RECENT.exists() else []
     codes = list(NAMES); rng.shuffle(codes); codes.sort(key=lambda c: _rest(c, recent))
@@ -185,6 +192,7 @@ def make_rounds(rng, n=4):
         for k in kinds:
             if k not in found or (found[k] or {}).get("code") in used: found[k] = find_round(k, [c for c in codes if c not in used], rng)
         have = [found[k] for k in kinds if found[k]]
+        if not have: have = [r for k in KINDS if (r := find_round(k, [c for c in codes if c not in used], rng))]
         if not have: raise RuntimeError("no fair odd-flag round left")
         rounds.append(min(have, key=lambda r: _rest(r["code"], recent)))
     rounds.sort(key=lambda r: -r["vis"])  # easy to see -> hard to see

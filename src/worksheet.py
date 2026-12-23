@@ -72,7 +72,7 @@ class Rows:
     think: tuple = tuple(THINK.items())                 # shorter with 7 rows: about 45 s in all, and the bigger text reads faster
 
 
-GEO = {10: Rows(), 7: Rows(h=175, q_px=64, q_min=44, q_y=52, q2_px=46, q2_min=38, q2_y=31, num_px=58, num_y=50, tag_px=26, tag_y=108,
+GEO = {10: Rows(), 7: Rows(h=175, q_px=64, q_min=44, q_y=52, q2_px=46, q2_min=38, q2_y=27, num_px=58, num_y=50, tag_px=26, tag_y=108,
                            letter_px=80, letter_y=48, ans_y=134, ans_k=1.15, line_y=164, mid=88, pic_k=1.35,
                            stamp_dy=130, stamp_rot=4, stamp_text=100, img_stamp_dy=134,
                            think=(("easy", 2.8), ("medium", 4.0), ("hard", 4.6)))}
@@ -286,7 +286,7 @@ def draw_question(d, text, y, max_w, g):
     if g.q2_px and d.textlength(text, font=f) > max_w:
         f, lines = R.wrap(d, text, "Bold", g.q2_px, max_w, 2, min_size=g.q2_min)
         if len(lines) == 2:
-            for k, l in enumerate(lines): d.text((Q_X, y + g.q2_y + k * f.size * 1.04), l, font=f, fill=INK, anchor="lm")
+            for k, l in enumerate(lines): d.text((Q_X, y + g.q2_y + k * f.size * 1.0), l, font=f, fill=INK, anchor="lm")
             return
     d.text((Q_X, y + g.q_y), text, font=f, fill=INK, anchor="lm")
 

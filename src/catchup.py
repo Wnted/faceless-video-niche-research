@@ -26,6 +26,7 @@ SHORT_GRACE_H = 5  # Shorts crons fire 3-6 h late too (12-20: 15:07 -> 19:13, 16
 # a slot whose late cron then posted again
 GAP_H = 5  # hours between two Shorts of a channel, here and in the workflows' `recent` step. In all 3 pairs of facts Shorts under
 # 3 h apart the second got about half the views (584/237, 458/243, 781/422; n=3, weak but free)
+MAX_TRIES = 3  # dispatches per missed Shorts slot, 2 h apart
 DAILY = ("report.yml", "learn.yml")  # once-a-day workflows: GitHub drops these crons too
 DAILY_FROM_H, DAILY_DEFAULT_H = 8, 6  # check from 08:00 UTC; window start when a workflow has no readable cron
 ACTIVE = ("queued", "in_progress", "waiting", "pending", "requested")
@@ -123,6 +124,9 @@ def main():
             if green:
                 print(msg, f"-> ran after it but no upload: check run {green[0].get('id')}"); continue
             recent = [r for r in runs if r.get("event") == "workflow_dispatch" and (NOW - _ts(r["created_at"])).total_seconds() < 7200]
+            tries = [r for r in runs if r.get("event") == "workflow_dispatch" and _ts(r["created_at"]) > t]
+            if len(tries) >= MAX_TRIES:  # broken or paused: every further try would end the same way
+                print(msg, f"-> {len(tries)} tries since then without an upload, giving up on this slot: check run {tries[0].get('id')}"); continue
             if recent:
                 print(msg, "-> catch-up already tried in the last 2 h (check that run)"); continue
             api(f"actions/workflows/{wf}/dispatches", {"ref": "main"})
