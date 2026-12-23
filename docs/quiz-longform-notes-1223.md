@@ -23,7 +23,7 @@ Input for sprint item `quiz-longform-rebuild` (docs/sprint-1222.json). Nothing h
 9. **Outro.** Keep the score table on the left half, leave the right half free for end-screen videos, name the next quiz, end the voice within 1 s of the end. End-screen elements must be set by hand in YouTube Studio.
 
 ## Questions
-- Proof render: Animals. On data/original_trivia.json (branch sprint/original-quiz-bank) three themes are finished (Animals, The Human Body, World Geography, 50 each). Space, history and inventions sets exist under research/original_quiz_bank/ on that branch but are not in the data file yet. Three themes at two uploads a week last about a week and a half, so publish the rebuilt quiz once a week at first.
+- Proof render: Animals. On data/original_trivia.json (branch sprint/original-quiz-bank) three themes are finished (Animals, The Human Body, World Geography, 50 each). Space, history and inventions sets exist under research/original_quiz_bank/ on that branch but are not in the data file yet. Three themes at two uploads a week last about a week and a half, so publish the rebuilt quiz once a week at first. Update 2026-12-23: all six themes are now in the data file, 300 questions.
 - Fallback: when OpenTDB fails, src/questions.py quietly uses old unchecked questions all marked MEDIUM, while the video still promises easy to hard. Fall back to original_trivia.json first. If over 20% still comes from the old set, log it and make the worksheet episode instead.
 - New Year bank: replace giveaways such as "What do crowds shout together at the stroke of midnight...?" and "How many days are in a leap year?" for next year.
 

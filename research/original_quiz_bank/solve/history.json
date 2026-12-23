@@ -452,14 +452,26 @@
   "q": "Where was the volcano behind 1816's \"year without a summer\"?"
  },
  "history-45": {
-  "pick": "A fake Paris",
+  "pick": "Part of his nose",
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "",
-  "hash": "45cde63503f9",
-  "date": "2026-12-22",
-  "q": "What did France start building in 1918 to fool German bombers?"
+  "note": "Brahe lost part of the bridge of his nose in a December 1566 duel with Manderup Parsberg in Rostock and wore a metal prosthetic afterwards. (Solved by a separate Claude run that saw only the question and options.)",
+  "hash": "aae0f361b0b0",
+  "date": "2026-12-23",
+  "q": "What did astronomer Tycho Brahe lose in a 1566 sword duel?",
+  "history": [
+   {
+    "pick": "A fake Paris",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "",
+    "hash": "45cde63503f9",
+    "date": "2026-12-22",
+    "q": "What did France start building in 1918 to fool German bombers?"
+   }
+  ]
  },
  "history-46": {
   "pick": "Radar",

@@ -4,8 +4,8 @@ PUBLISH GATE: data/original_trivia.json holds only the sets that pass the full r
 opened pages). A set that fails stays in research/original_quiz_bank/sets and `merge` leaves it out, so nothing that
 reads the bank can publish it. To accept a set on search summaries alone, the owner's decision goes in WAIVED below.
 
-STATUS 2026-12-23: shipped as a partial delivery, 150 of 300 (geography, body, animals). Space, history and inventions are
-held back until their sources are opened, so `final` fails on purpose; `check` and the tests must pass.
+STATUS 2026-12-23: all six sets shipped, 300 of 300, every question of space, history and inventions with an opened source.
+`check`, `final` and the tests must pass.
 
 Work files, one per set so people can work in parallel (R = research/original_quiz_bank):
   R/sets/<set>.json    writer    list of items (schema below), sorted easy to hard: 18 x 1, 20 x 2, 12 x 3
