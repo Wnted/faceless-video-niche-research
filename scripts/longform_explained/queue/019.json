@@ -352,8 +352,8 @@
      "visual2": "radio antenna"
     },
     {
-     "text": "Those landers were built like submarines, with thick metal walls, and they still had only minutes.",
-     "visual": "submarine underwater",
+     "text": "Those landers were built to take the heat and the pressure, and even the best of them had only about two hours.",
+     "visual": "space probe",
      "visual2": "thick metal door"
     },
     {
@@ -1524,6 +1524,11 @@
   {
    "at": "3/26",
    "url": "https://solarsystem.nasa.gov/missions/venera-13/in-depth/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/26",
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-060A",
    "access": "search excerpt"
   },
   {
