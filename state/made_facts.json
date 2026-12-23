@@ -279,5 +279,30 @@
   },
   "script": "153",
   "created": "2026-12-22T23:51:29.593392+00:00"
+ },
+ {
+  "ep": 15,
+  "title": "Jupiter Doesn't Orbit the Center of the Sun #spacefacts #shorts",
+  "arms": {
+   "voice": "bf_emma",
+   "style": "1",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "hook_card",
+   "labels": "off",
+   "cap_size": "big",
+   "visual_3d": "on",
+   "pinned": "no",
+   "opening": "std"
+  },
+  "fp": {
+   "title_pattern": "jupiter doesn't orbit|L2",
+   "hook_layout": "0",
+   "caption_look": "1",
+   "voice": "bf_emma",
+   "theme_format": "1",
+   "first_clip": null
+  },
+  "script": "331",
+  "created": "2026-12-23T21:14:34.095430+00:00"
  }
 ]
