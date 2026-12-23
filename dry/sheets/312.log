@@ -1,0 +1,36 @@
+[0;93m2026-12-23 17:53:56.564905051 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+loudness: -24.62 -> -14.88 LUFS
+clip    0.00s searched pb:41882         If Earth spun backwards, a year would have 367 days.
+clip    4.72s searched pb:39346         First, the Sun comes up in the west.
+clip    6.97s searched pb:135988        Earth turns once in 23 hours and 56 minutes. But we also mov
+clip    9.91s searched pb:145367        Earth turns once in 23 hours and 56 minutes. But we also mov
+clip   12.85s searched pb:20623         Earth turns once in 23 hours and 56 minutes. But we also mov
+clip   15.79s searched pb:202770        Spin the other way at the same speed, and those four minutes
+clip   19.24s searched pb:68135         Spin the other way at the same speed, and those four minutes
+clip   22.68s searched pb:68062         Spin the other way at the same speed, and those four minutes
+clip   26.13s searched pb:228835        Storms flip too. North of the equator, hurricanes turn count
+clip   29.32s searched pb:2611          Storms flip too. North of the equator, hurricanes turn count
+clip   32.52s searched pb:42426         Storms flip too. North of the equator, hurricanes turn count
+clip   35.72s searched pb:360429        Even the trade winds turn around. They blow from east to wes
+clip   38.85s searched pb:103078        Even the trade winds turn around. They blow from east to wes
+clip   41.99s searched pb:32232         Even the trade winds turn around. They blow from east to wes
+clip   45.13s searched pb:275633        Same planet, same Sun. Just two more mornings every year.
+clip   46.74s loop     pb:41882         Same planet, same Sun. Just two more mornings every year.
+{"video": "/home/runner/work/faceless-video-niche-research/faceless-video-niche-research/out/facts-20261223-1753.mp4", "duration": 48.7, "title": "What If Earth Spun Backwards? #spacefacts #shorts"}
+description:
+What If Earth Spun Backwards?
+
+If Earth spun backwards at the same speed a year would have about 367 days instead of 365.
+
+Sources:
+NASA, Basics of Space Flight, chapter 2 (one turn is 3 minutes 56.55 seconds shorter than a solar day, one extra turn a year): https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/
+NASA, Earth facts (23.9 hours, 365.25 days): https://science.nasa.gov/earth/facts/
+NASA Earth Observatory, Hurricanes: the greatest storms on Earth (why they turn counterclockwise): https://science.nasa.gov/earth/earth-observatory/hurricanes-the-greatest-storms-on-earth/
+NOAA, What are the trade winds (Earth's spin makes them blow from east to west): https://oceanservice.noaa.gov/facts/tradewinds.html
+NOAA, Surface ocean currents (ships used the trade winds between Europe and the Americas): https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html
+
+The voice is AI narration.
+
+#facts #spacefacts #shorts
+Video clips: Pixabay.
+duration 48.666667

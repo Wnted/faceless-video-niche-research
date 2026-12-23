@@ -1,0 +1,38 @@
+[0;93m2026-12-23 17:51:17.155443162 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+loudness: -24.71 -> -15.10 LUFS
+clip    0.00s searched pb:1406          Your car is designed to crush itself in a crash.
+clip    3.10s searched pb:78875         Early cars were built to be strong and very stiff.
+clip    6.15s searched pb:197546        But hit a wall at 30 miles an hour and stop within four inch
+clip    8.86s searched pb:348909        But hit a wall at 30 miles an hour and stop within four inch
+clip   11.57s searched pb:28544         But hit a wall at 30 miles an hour and stop within four inch
+clip   14.28s searched pb:30            So engineers let parts of the car give way. The metal folds 
+clip   16.50s searched pb:184734        So engineers let parts of the car give way. The metal folds 
+clip   18.73s searched pb:11490         So engineers let parts of the car give way. The metal folds 
+clip   20.95s searched pb:1295          Folding also stretches the stop. Take two feet instead of fo
+clip   23.36s searched pb:214592        Folding also stretches the stop. Take two feet instead of fo
+clip   25.77s searched pb:182970        Folding also stretches the stop. Take two feet instead of fo
+clip   28.19s searched pb:846           One of them, Béla Barényi, introduced the crumple zone. In t
+clip   31.26s searched pb:5598          One of them, Béla Barényi, introduced the crumple zone. In t
+clip   34.33s searched pb:28039         One of them, Béla Barényi, introduced the crumple zone. In t
+clip   37.41s searched pb:134312        But the part around you has to stay whole. Engineers call it
+clip   39.17s searched pb:210496        But the part around you has to stay whole. Engineers call it
+clip   40.93s searched pb:293085        But the part around you has to stay whole. Engineers call it
+clip   42.69s searched pb:80441         So when a modern car looks wrecked after a crash, the crumpl
+clip   45.09s searched pb:152184        So when a modern car looks wrecked after a crash, the crumpl
+clip   47.48s searched pb:24388         Which car would you pick? A, Stiff car. Or B, Crumpling car?
+{"video": "/home/runner/work/faceless-video-niche-research/faceless-video-niche-research/out/facts-20261223-1751.mp4", "duration": 51.3, "title": "Why Are Cars Built to Crumple? #everydayobjectsfacts #shorts"}
+description:
+Why Are Cars Built to Crumple?
+
+Cars are built to crumple so the stop takes longer and the force on you is smaller.
+
+Sources:
+Crashworthiness Analysis of Thin-Walled Square Columns (Materials, 2023), short history of car body design: https://pmc.ncbi.nlm.nih.gov/articles/PMC10254256/
+Ocular injuries after blunt trauma (2025), on Barényi, the W111 and the crumple zone: https://pmc.ncbi.nlm.nih.gov/articles/PMC11856110/
+Review of rear underrun protective devices (2022), on the passenger compartment as survival space: https://pmc.ncbi.nlm.nih.gov/articles/PMC9002558/
+
+The voice is AI narration.
+
+#facts #everydayobjectsfacts #shorts
+Video clips: Pixabay.
+duration 51.266667
