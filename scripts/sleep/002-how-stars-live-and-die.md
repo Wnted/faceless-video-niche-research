@@ -3,7 +3,8 @@ order: 2
 not_before: 2026-12-25
 title: How Stars Are Born, Live and Die | {length} Space Documentary for Sleep
 alt_title: What Happens When a Star Dies | {length} Space Documentary for Sleep
-thumb_text: HOW STARS DIE
+thumb_text: SOME END HERE
+thumb_subject: black_hole
 intro: Every star in the night sky had a beginning, and every one of them will have an end. Tonight we follow a single life like that, from a cold cloud of dust to a small, fading ember. It takes billions of years, so there is no need to hurry.
 intro_visual: opening nebula
 tags: stars, life of a star, astronomy, space documentary, nebula, white dwarf, supernova, black holes, space for sleep

@@ -56,12 +56,12 @@
    "format": "longform_explained",
    "script": "001",
    "slot": "18-23",
-   "thumb_style": "words_portrait"
+   "thumb_style": "subject"
   },
   "fp": null,
   "title": "The Hidden History of the Zipper, Explained",
   "alt_title": "Nobody Wanted the Zipper for 20 Years. Here's What Saved It",
-  "thumb_set": "2026-12-21",
+  "thumb_set": "2026-12-23",
   "avg_s": 16.0,
   "avg_pct": 3.2,
   "src": {
@@ -70,6 +70,7 @@
   },
   "views": 2,
   "watch_min": 0.0,
-  "reward": 0.0
+  "reward": 0.0,
+  "thumb_round": 2
  }
 ]
