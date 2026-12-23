@@ -24,7 +24,7 @@
       "pb:8016",
       "pb:158384",
       "pb:143502",
-      "pb:2142",
+      "pb:122544",
       "pb:131037",
       "pb:91698"
      ],
@@ -454,10 +454,9 @@
      "text": "In New York, in Poughkeepsie and in New Haven, Connecticut, people saw the glowing evening sky and thought a big fire was burning. Fire engines were called out.",
      "visual": "fire engine",
      "clips": [
-      "pb:224207",
-      "pb:224206",
-      "pb:204968",
-      "pb:1844"
+      "pb:11186",
+      "pb:38998",
+      "pb:45311"
      ],
      "visual2": "old fire truck"
     },
@@ -554,9 +553,9 @@
      "text": "So during the day, the Martian sky is anything from a pinkish red to a yellow brown that scientists like to call butterscotch.",
      "visual": "mars landscape",
      "clips": [
-      "nasa:JPL-20210816-MSLf-0001-2160",
       "pb:122544",
-      "nasa:JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD"
+      "nasa:JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD",
+      "pb:124078"
      ],
      "visual2": "desert dust"
     },
@@ -564,10 +563,9 @@
      "text": "But at sunset, everything flips. The fine dust lets blue light through a little better than the other colours, and keeps it close to the direction of the sun.",
      "visual": "mars sunset",
      "clips": [
-      "pb:131037",
-      "nasa:PIA22486",
-      "pb:160402",
-      "pb:173686"
+      "pb:9319",
+      "pb:387175",
+      "nasa:PIA26574"
      ],
      "visual2": "rover"
     },
@@ -576,9 +574,8 @@
      "visual": "curiosity rover",
      "clips": [
       "nasa:PIA19808",
-      "pb:131037",
-      "pb:137081",
-      "pb:175334"
+      "nasa:JPL-20210816-MSLf-0001-2160",
+      "pb:131037"
      ],
      "visual2": "nasa rover"
     },
