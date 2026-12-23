@@ -1,4 +1,49 @@
-# Reliability review (2026-12-18, branch reliability-review)
+# Reliability audit (2026-12-23, branch sprint/pipeline-reliability-audit)
+
+Scope: what could cost uploads, views or a strike from 23 December to 6 January on the two live channels (quiz, facts). No schedule and no upload count was changed.
+
+## Fixed, each proven first
+| # | Fault | Proof | Fix |
+|---|---|---|---|
+| 1 | Late quiz crons (up to 11.4 h seen) and catchup did not know about each other: a slot got two Shorts, or none when a run skipped itself and ended green | Simulation, 60 calendars, 1,800 quiz slots: 66 lost, 52 double | Every upload covers one cron time. Cron and catchup runs both check that before they render (`catchup.py short`). Now 0 lost, 0 double |
+| 2 | Dry runs and candidate sheets started from main, and a single crash, counted as "this long-form ran" | Real runs 51341136575, 51340769080, 51328956853. Simulation with 10% dropped and 5% failed runs: 36 of 780 long-form slots lost | catchup reads which steps ran. One crash is tried again, two stop it. Now 2 lost |
+| 3 | A state push failed when the script had been parked or deleted on main during the render, or a tracked file was changed: the video is up, the record is lost, the next run uploads it again | Local git remote, `tests/test_push_state.py`: 3 of 5 cases ended in "state NOT saved" | `push_state.sh` keeps done/ and uses autostash |
+| 4 | The same script could go up twice after any lost state (happened 2026-12-19, run 50502770629) | Test with a fake YouTube | Scripts and long-forms look for the same title in the last 72 h and record that video |
+| 5 | Descriptions above 5,000 bytes are refused after the render, and the picker takes the same script again: explained 019 (6,751) and 020 (5,098) | Length count, tests | Source list shortened to fit. Chapters and links stay. Titles and tags kept in limits |
+| 6 | A run that waited behind another one worked with the script queue of its trigger commit | checkout uses the event's commit | The five upload workflows check out the branch as it is now |
+| 7 | A refused thumbnail was only a warning in a log | 403s on ZEbYhM6pZ-0 and _s57BpzHYS0 | Tried again (not on 403), answer stored on the record, shown in the daily report |
+| 8 | The daily report read only the newest 100 runs of all branches (476 runs in 24 h on 23 December) and did not show missed uploads | Run count | Health: missed uploads, YouTube logins, refused thumbnails, failed runs on main, scripts that can really go out |
+| 9 | `python ... \| tee` hid crashes in catchup, learn, report, research and trends | Exit code 0 from a crashing script | `set -o pipefail` |
+| 10 | A Christmas or New Year quiz could stay the "watch next" link in January | Test | Linked only in its own season, unless it is the only long-form |
+
+Simulator: `python tools/schedule_sim.py --from 2026-12-23 --to 2027-01-07 --runs 60 --drop 0.1 --fail 0.05`. It runs the real `catchup.py` against a fake GitHub. Delays are the ones seen on main from 18 to 23 December, so longer delays over the holidays are not covered. The drop and failure rates are assumptions.
+
+| 60 calendars, lost / double | before | after |
+|---|---|---|
+| quiz Shorts (1,800 slots), all crons fire | 66 / 52 | 0 / 0 |
+| quiz Shorts, 10% dropped and 5% failed | 73 / 35 | 4 / 0 |
+| facts Shorts (1,800), all crons fire | 0 / 2 | 0 / 0 |
+| facts Shorts, 10% dropped and 5% failed | 21 / 7 | 4 / 0 |
+| long-forms (780), 10% dropped and 5% failed | 36 / 0 | 2 / 0 |
+
+## Open, by expected cost
+1. **Sleep episodes: up to 3 of 4 slots empty.** On main only 002 has approved clips (25 December). 29 December, 1 January and 5 January need sleep-001-006-clips and sleep-010-launch. The report marks the queue LOW.
+2. **A facts Short whose render always fails is picked every time**, up to 3 tries per slot, until someone parks it. No such script is known. Fix belongs in `facts.py` / `make_video.py` (other items): skip a script after two failed renders.
+3. **`learn.py` empties a channel's weights when YouTube answers with an error.** Reproduced: `weights_facts.json` became `{}`. Picks fall back to defaults until the next good run. Fix: leave the file alone when ripe videos exist but no statistics came back. `learn.py` belongs to shorts-first-seconds.
+4. **Quota on Mondays (28 December, 4 January).** At 1,600 units per upload and 100 per search the quiz project would need about 12,200 of 10,000 (research 5,900, winners 2,850, two uploads). On Monday 21 December the same load ran and both quiz uploads went through, so these prices or the shared limit do not match reality. Google's price page could not be opened from here: unverified. If an upload ever fails with quotaExceeded on a Monday, move research first.
+5. **A thumbnail refusal on 403 is not repaired by itself.** It is now visible; the backfill workflow sets it.
+6. **One missing answer from YouTube marks a long-form as dead** for the funnel (`funnel.check`). Not seen on a live video.
+7. **YouTube login.** Both work on 23 December and Google reports no end date (run 51379961974). The report checks every day.
+
+## Checked, no fault found
+- Usual quota day at the old prices: quiz project 6,300 (two Shorts, winners), 8,100 with a long-form, 9,800 if a late Short lands in the same day; facts project 5,200 with a long-form.
+- Seasons: no Christmas or New Year episode is made again after 1 January. Super Bowl opens on 6 January, Valentine's on 10 January.
+- Queues: facts 65 scripts (32 days), explained 16 (56 days). 29 picks simulated to 6 January: no repeats, sky dates go out before the event.
+- Titles, descriptions and tags of all other queued scripts are inside YouTube's limits.
+- Funnel: the dead video 9BgcRsURKWA is marked and not linked.
+- New Year quiz PrT51RfKpaQ (23 December): YouTube accepted the thumbnail call. The picture itself was not looked at.
+
+# Earlier review (2026-12-18, branch reliability-review)
 
 ## Findings from the last 60-300 runs
 - Almost all runs succeed. Real failures: tiktok-post (`unaudited_client_can_only_post_to_private_accounts`, TikTok app not audited), tiktok-auth (`invalid_client`, wrong client key/secret), one smoke-test run that never started (workflow-file error), one produce-facts run cancelled mid-render.
