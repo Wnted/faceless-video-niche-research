@@ -140,19 +140,29 @@ def load_original() -> list:
     return out
 
 
+def _original_state() -> Path:
+    """Its own file: check_original_trivia.py reports a bank question found in used_questions.json as copied from OpenTDB."""
+    return STATE.with_name("used_questions_original.json")
+
+
+def used_original() -> set:
+    p = _original_state(); return set(json.loads(p.read_text())) if p.exists() else set()
+
+
 def theme_pool(used=None) -> dict:
     """{theme: [unused questions]} from the original bank; {} when the file is missing or broken, so callers fall back."""
     try: bank = load_original()
     except (OSError, ValueError, KeyError, TypeError) as e:
         print("original bank unreadable:", str(e)[:200]); return {}
-    used, pool = load_used() if used is None else used, {}
+    used, pool = used_original() if used is None else used, {}
     for q in bank:
         if _key(q["q"]) not in used: pool.setdefault(q["theme"], []).append(q)
     return pool
 
 
 def mark_used(qs) -> None:
-    save_used(load_used() | {_key(q["q"]) for q in qs})
+    p = _original_state(); p.parent.mkdir(exist_ok=True)
+    p.write_text(json.dumps(sorted(used_original() | {_key(q["q"]) for q in qs})))
 
 
 # ---- local, pre-verified question banks (data/questions_<lang>.json), e.g. the Spanish quiz_es channel ----
