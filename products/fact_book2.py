@@ -2,7 +2,7 @@
 
 The text is book prose in products/book2_text/part*.md (edited from the video scripts, which stay untouched), the 20
 line diagrams are in products/book2_text/figures.py. This file only sets the type: contents, running heads, numbered
-references after every story, index. Launch 2027-07-11 (KDP needs age 18); until then this builds the stockpile.
+references after every story, index. Launch day 2027-07-11; until then this builds the stockpile.
 Run: python products/fact_book2.py -> products/out/fact-book-2/{interior,cover,cover-b}.pdf, info.json, cover-compare-160.png
 
 Text format: "# Part", "> part intro", "@@ id | Title", "@index a; b", paragraphs, "## heading", "{fig name}",
@@ -345,7 +345,7 @@ def interior(parts):
             tail = 0.2 + max(2, sum(len(pdf.breaks(t, TW - 0.22, 9)[3]) for t, _ in s["refs"])) * 0.155 - REF_FOOT
             for bi, (kind, t) in enumerate(blocks):
                 if kind == "p":
-                    pdf.para(t, head, indent=0 if fresh else 0.2, tail=min(tail, 2.5) if bi == len(blocks) - 1 else 0); fresh = False
+                    pdf.para(t, head, indent=0 if fresh else 0.2, tail=min(tail, 1.2) if bi == len(blocks) - 1 else 0); fresh = False
                 elif kind == "h":
                     pdf.heading(t, 13.5, 0.25, 0.17, 0.03, 3 * LEAD, head); fresh = True
                 elif not pdf.figure(t, head):                # does not fit here: goes to the top of the next page
@@ -360,7 +360,7 @@ def interior(parts):
             if pdf.room() + REF_FOOT < 0.18 + 0.155 * 2:
                 pdf.new_page(head)
             pdf.cy += 0.13
-            pdf.set_line_width(0.007); pdf.set_draw_color(120); pdf.line(pdf.left, pdf.cy, pdf.left + 0.9, pdf.cy)
+            pdf.set_line_width(0.0105); pdf.set_draw_color(120); pdf.line(pdf.left, pdf.cy, pdf.left + 0.9, pdf.cy)
             pdf.cy += 0.05
             for i, (r, _) in enumerate(s["refs"], 1):
                 toks, ws, sp, cuts = pdf.breaks(r, TW - 0.22, 9)
@@ -415,7 +415,7 @@ def interior(parts):
         pdf.heading("Things to look up", 21, 0.36, 0, 0.1, 0, "")
         pdf.para("A page for the questions this book left you with.", "")
         y = pdf.cy + 0.45
-        pdf.set_draw_color(150); pdf.set_line_width(0.007)
+        pdf.set_draw_color(150); pdf.set_line_width(0.0105)
         while y < PH - BOTTOM:
             pdf.line(pdf.left, y, pdf.left + TW, y); y += 0.36
     last = pdf.page_no()

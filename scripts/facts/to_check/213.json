@@ -1,0 +1,117 @@
+{
+ "id": "213",
+ "topic": "everyday objects and technology",
+ "title": "Why Are Lighthouse Lenses Covered in Rings?",
+ "hook": "A lighthouse lens is a giant magnifying glass cut into rings.",
+ "hook_text": "A LENS CUT INTO RINGS",
+ "pattern": "fix_chain",
+ "hook_visual": "lighthouse lens",
+ "claim": "A lighthouse lens is a magnifying glass cut into rings",
+ "lines": [
+  {
+   "text": "Early lighthouses had lenses so thick that only about half the light got through.",
+   "visual": "old lighthouse lamp",
+   "label": "HALF THE LIGHT"
+  },
+  {
+   "text": "Then French physicist Augustin Fresnel had a better idea. Cut the lens into thin rings, each one bending light like a prism.",
+   "visual": "fresnel lens",
+   "label": "FRESNEL"
+  },
+  {
+   "text": "Each ring bends the light by just the right amount, so it all leaves in one straight beam.",
+   "visual": "light through prism"
+  },
+  {
+   "text": "The first one was lit in July 1823, at Cordouan lighthouse in France.",
+   "visual": "old stone lighthouse sea",
+   "label": "1823"
+  },
+  {
+   "text": "It could be seen more than 20 miles out at sea.",
+   "visual": "lighthouse beam at night",
+   "label": "20+ MILES"
+  },
+  {
+   "text": "We checked that. From a tower 67 meters high, the sea curves out of sight after about 20 miles. So the limit was Earth itself, not the lamp.",
+   "visual": "ocean horizon",
+   "label": "EARTH'S CURVE"
+  },
+  {
+   "text": "The biggest lenses are 12 feet tall, twice the height of a grown man.",
+   "visual": "lighthouse lens",
+   "label": "12 FEET"
+  }
+ ],
+ "insight": {
+  "line": 6,
+  "math": "Horizon with normal air bending: 3.86 x sqrt(67 m) = 31.6 km = 19.6 miles to a boat at sea level. A lookout higher up on a ship sees it a bit farther."
+ },
+ "question": {
+  "text": "Which fix was smarter?",
+  "a": "One thick lens",
+  "b": "Thin rings"
+ },
+ "sources": [
+  {
+   "name": "Guinness World Records, First Fresnel lens in a lighthouse",
+   "url": "https://www.guinnessworldrecords.com/world-records/717348-first-fresnel-lens-in-a-lighthouse",
+   "lines": [
+    0,
+    2,
+    4,
+    5
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "US National Park Service, The Fresnel lens",
+   "url": "https://www.nps.gov/articles/fresnellens.htm",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    7
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "IEEE Spectrum, Fresnel lens milestone",
+   "url": "https://spectrum.ieee.org/fresnel-lens-milestone",
+   "lines": [
+    1,
+    2,
+    4
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Cordouan lighthouse, official site: the first lens",
+   "url": "https://cordouan.culture.gouv.fr/en/cordouans-first-lens",
+   "lines": [
+    0,
+    2,
+    4
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "UNESCO, Lighthouse of Cordouan (67 metres above sea level)",
+   "url": "https://whc.unesco.org/en/list/1625",
+   "lines": [
+    4
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "'1822', 'the glass inside does nothing', tarnished mirrors and traffic lights dropped, not confirmed",
+   "horizon check added"
+  ],
+  "open": "5 of 5 sources were only seen as search excerpts: the second checker must open them"
+ }
+}

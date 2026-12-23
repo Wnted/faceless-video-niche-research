@@ -12,16 +12,31 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
   Never "X facts that sound fake. Here's why." Then the strongest remaining facts, best first.
 - Every line has "visual" (and optionally "visual2"): concrete stock clip search terms that show exactly what the line says
   (e.g. "shark teeth", not "ocean"). Long lines are cut into 2 clips, so visual2 should show a different matching shot.
-- ONE FORMAT ONLY for channel facts (Jacob's decision 2026-12-18, from a 3,098-Shorts study: 77% of views come from
-  a format viewers get in one second, repeated with a new idea each time): "the hidden story behind something you use
-  every day". Every script is about one everyday object, food, habit or piece of tech (zipper, QR code, bubble wrap,
-  ketchup, Wi-Fi, the snooze button...) and reveals what it secretly is, why it was made, or what it hides.
-  Title pattern varies, idea stays the same. topic = "everyday objects and technology". Test runs 30 Shorts, judged
-  by the hit rule (>= 3x the channel's median views). Old mixed-topic scripts wait in scripts/facts/parked.
-  UPDATE (Jacob 2026-12-20): mix topics. The only facts Short over 1k views was a space listicle (1,926 vs ~300 avg
-  for everyday objects), so facts.next_script now alternates topics 1:1 and space scripts are back in the queue.
-  Writers: keep about half of new scripts on topic = "space, Earth and extreme nature", half everyday objects.
-  facts_es and other languages keep the old mixed angles for now.
+- TOPIC MIX for channel facts (sprint 2026-12-22, Jacob asked for a mix on 2026-12-20): facts.next_script posts about
+  50% space ("space, Earth and extreme nature"), 35% body and what-if ("the human body"), 15% other. Map scripts
+  (topic "maps and places") take 30% from the others while any are queued. Never space only, and no everyday-object
+  default. facts_es and other languages keep the old mixed angles for now.
+- SECOND CHECK (channel facts): write NEW scripts into scripts/facts/to_check, never straight into queue. A different
+  session than the writer opens every source, fixes or drops what is not on the page, sets
+  "fact_check": {"date": "2026-12-22", "pass": 2, "by": "who checked it", "changed": ["what was corrected"]}
+  and moves the file to scripts/facts/queue. In queue every line needs a source with checked = "opened"; a script with
+  pass below 2 is an error there and facts.next_script never posts it. to_check files count as queued for ids and repeats.
+- SOURCES AND INSIGHT (channel facts, files in queue and to_check; missing = error):
+  "claim": the main claim in one plain sentence. It is also the line about the video in the description.
+  "sources": [{"name": "NASA, Saturn facts", "url": "https://...", "lines": [0, 1, 2], "checked": "opened"}]
+     lines = the lines this page supports, 0 = hook, 1 = first line. Every line needs a source, except lines that are
+     only our own calculation or a closing remark (insight "line" and "also"). checked = "opened" when the page or
+     abstract was read, "search excerpt" when only a search result was seen. Reputable pages only (space agency,
+     university, government, journal, museum, record keeper, established press). No Wikipedia, Reddit, YouTube, AI pages.
+     The video description lists opened sources only.
+  "insight": {"line": 4, "math": "3.8 cm x 57 years = 217 cm = 7.1 feet", "also": [5]}: one comparison, calculation or
+     mechanism of our own that stock footage could not supply, spoken in that line, with the arithmetic written out.
+  Legends: a line that repeats a legend sets "legend": true and must say so in words (legend, myth, story, people say).
+- NO REPEATS: the main claim may not be one the channel already posted, nor one already in the queue
+  (tools/build_claims_index.py; grep data/claims_index.json before writing).
+- DATE GATE: optional "post_from" and "post_until" (UTC, "2027-02-14" or "2027-02-14T06:00"; a bare post_until date
+  counts to the end of that day). A due script goes first, an expired one is never posted.
+- EXACT VISUALS: name the exact thing on screen ("saturn rings close up", not "space").
 - HIT STREAK: if state/hits.json lists a recent hit (last 14 days) for this channel, the next 5 new scripts must follow
   that hit's format and kind of idea with a new twist; name the hit in a `follows` field (the hit's script_id or
   title). Run `python src/check_scripts.py --channel facts` to see the current hits. The producer posts `follows`
@@ -35,7 +50,7 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
   "b": "<= 18 chars"}, two real options from the script. A/B arm "ending" may close the Short with it spoken + two pills.
 - Prefer topics from state/trends.json (weekly trend feed, key = channel) when they fit the channel; never force a bad fit.
 """
-import json, sys
+import datetime as dt, json, re, sys
 from pathlib import Path
 
 if "--kind" in sys.argv and sys.argv[sys.argv.index("--kind") + 1] == "explained":  # one-topic long-form scripts
@@ -66,6 +81,80 @@ def words(s):
     if CH == "facts_ja":
         return sum(1 for c in s.get("hook", "") + "".join(l["text"] for l in s.get("lines", [])) if not c.isspace() and c not in "、。！？「」")
     return len((s.get("hook", "") + " " + " ".join(l["text"] for l in s.get("lines", [])) + (" " + s.get("cta", "") if not CH.startswith("facts") else "")).split())
+
+
+BAD_SOURCES = re.compile(r"(^|\.)(wikipedia\.(org|com)|wikiwand\.com|reddit\.com|quora\.com|youtube\.com|youtu\.be|tiktok\.com|facebook\.com|instagram\.com|x\.com|"
+                         r"twitter\.com|pinterest\.com|fandom\.com|medium\.com|buzzfeed\.com|brightside\.me|chatgpt\.com|grokipedia\.com)$")
+LEGEND = re.compile(r"\b(legends?|myths?|stor(y|ies)|folklore|people say|they say|supposedly)\b", re.I)
+
+
+def _nums(x):
+    return x if isinstance(x, list) else []
+
+
+def check_facts_sources(s):
+    """Claim, sources, insight, legends and dates of a queued EN facts script (see the docstring)."""
+    errs, n = [], len(s.get("lines", []))
+    if len(str(s.get("claim") or "").split()) < 4: errs.append("missing claim (the main claim in one sentence)")
+    ins = s.get("insight") if isinstance(s.get("insight"), dict) else {}
+    ok = lambda i: isinstance(i, int) and not isinstance(i, bool)
+    if not ins: errs.append("missing insight")
+    else:
+        if not (ok(ins.get("line")) and 1 <= ins["line"] <= n): errs.append(f"insight line must be 1-{n}")
+        if not re.search(r"\d.*=.*\d", str(ins.get("math", ""))): errs.append("insight math must write out the arithmetic (numbers and =)")
+        if len(_nums(ins.get("also"))) > 2: errs.append("insight also: at most 2 more lines may go without a source")
+    src = s.get("sources") if isinstance(s.get("sources"), list) else []
+    if not src: errs.append("missing sources")
+    covered = set()
+    for i, x in enumerate(src, 1):
+        x = x if isinstance(x, dict) else {}
+        m = re.match(r"https://([a-z0-9.-]+\.[a-z]{2,})(:\d+)?/\S*$", str(x.get("url", "")), re.I)
+        if not m: errs.append(f"source {i} needs a full https url")
+        elif BAD_SOURCES.search(m[1].lower()): errs.append(f"source {i} is not a reputable page ({m[1]})")
+        if not str(x.get("name", "")).strip(): errs.append(f"source {i} needs a name")
+        if x.get("checked") not in ("opened", "search excerpt"): errs.append(f'source {i} checked must be "opened" or "search excerpt"')
+        L = _nums(x.get("lines"))
+        if not L or not all(ok(l) and 0 <= l <= n for l in L): errs.append(f"source {i} lines must list line numbers 0-{n}")
+        else: covered |= set(L)
+    bare = set(range(n + 1)) - covered - {ins.get("line")} - {l for l in _nums(ins.get("also")) if ok(l)}
+    if src and bare: errs.append(f"no source for line(s) {sorted(bare)} (0 = hook)")
+    for i, l in enumerate(s.get("lines", []), 1):
+        if l.get("legend") and not LEGEND.search(l.get("text", "")): errs.append(f"line {i} is a legend: say so in the text")
+    if re.search("[\u2013\u2014]", json.dumps([s.get(k) for k in ("title", "hook", "hook_text", "claim", "lines", "sources")], ensure_ascii=False)):
+        errs.append("no em or en dashes")
+    when = []
+    for k in ("post_from", "post_until"):
+        try: when.append(dt.datetime.fromisoformat(str(s[k]).strip().replace("Z", "+00:00")).replace(tzinfo=None) if s.get(k) else None)
+        except ValueError: errs.append(f"{k} is not a UTC date like 2027-02-14 or 2027-02-14T06:00"); when.append(None)
+    if all(when) and when[0] > when[1]: errs.append("post_from is after post_until")
+    return errs
+
+
+def check_second(s):
+    """Queue only: a second session opened a source for every line (docstring, SECOND CHECK)."""
+    errs, n = [], len(s.get("lines", []))
+    fc = s.get("fact_check") if isinstance(s.get("fact_check"), dict) else {}
+    p = fc.get("pass")
+    if not (isinstance(p, int) and not isinstance(p, bool) and p >= 2 and str(fc.get("by") or "").strip()):
+        errs.append("no second fact check: new scripts go in scripts/facts/to_check; another session opens the sources, sets fact_check pass 2 and by, and moves the file to queue")
+    ins = s.get("insight") if isinstance(s.get("insight"), dict) else {}
+    opened = {l for x in s.get("sources") or [] if isinstance(x, dict) and x.get("checked") == "opened" for l in _nums(x.get("lines"))}
+    bare = [i for i in range(n + 1) if i not in opened and i != ins.get("line") and i not in _nums(ins.get("also"))]
+    if bare: errs.append(f"no opened source for line(s) {bare} (0 = hook)")
+    return errs
+
+
+_INDEX = None
+def check_repeat(s, path):
+    """Block a main claim the channel already posted or already has in the queue."""
+    global _INDEX
+    sys.path.insert(0, str(ROOT / "tools"))
+    import build_claims_index as bci
+    if _INDEX is None: _INDEX = bci.build(ROOT)
+    try: ref = str(path.resolve().relative_to(ROOT))
+    except ValueError: ref = None
+    r = bci.find_repeat(s, _INDEX, ref)
+    return [r[0]] if r else []
 
 
 def check(path):
@@ -109,6 +198,9 @@ def check(path):
     n = words(s)
     if not lim[1][0] <= n <= lim[1][1]:
         errs.append(f"{n} words (want {lim[1][0]}-{lim[1][1]})")
+    if CH == "facts" and path.parent.name in ("queue", "to_check"):   # parked and done scripts predate these rules
+        errs += check_facts_sources(s) + check_repeat(s, path)
+        if path.parent.name == "queue": errs += check_second(s)
     return errs
 
 
@@ -137,7 +229,8 @@ def main():
     files = sorted(QUEUE.glob("*.json"))
     bad = 0
     titles = {}
-    for f in files + sorted(DONE.glob("*.json")):
+    waiting = sorted((QUEUE.parent / "to_check").glob("*.json")) if CH == "facts" else []
+    for f in files + waiting + sorted(DONE.glob("*.json")):
         try:
             t = json.loads(f.read_text()).get("title", "").strip().lower()
         except Exception:
@@ -145,7 +238,7 @@ def main():
         if t in titles:
             print(f"{f.name}: duplicate title of {titles[t]}"); bad += 1
         titles[t] = f.name
-    for f in files:
+    for f in files + waiting:
         e = check(f)
         if e:
             bad += 1; print(f"{f.name}: " + "; ".join(e))
@@ -163,8 +256,9 @@ def main():
                 bad += 1; print(f"{files[i].name}: 4+ {fm[i]!r} scripts in a row, mix formats")
         if len(files) >= 6 and len(set(fm) & set(FORMATS)) < 3:
             bad += 1; print("queue needs all 3 formats (quote, list, story)")
-    ids = [int(f.stem) for f in files + sorted(DONE.glob("*.json")) if f.stem.isdigit()]
-    print(f"queue: {len(files)} scripts, next free id: {max(ids, default=0) + 1:03d}, errors: {bad}")
+    parked = list((QUEUE.parent / "parked").glob("*.json")) if CH == "facts" else []  # their ids are taken too
+    ids = [int(f.stem) for f in files + waiting + sorted(DONE.glob("*.json")) + parked if f.stem.isdigit()]
+    print(f"queue: {len(files)} scripts, " + (f"to_check: {len(waiting)}, " if CH == "facts" else "") + f"next free id: {max(ids, default=0) + 1:03d}, errors: {bad}")
     if "--titles" in sys.argv:
         print("used titles:", "; ".join(sorted(titles)))
     sys.exit(1 if bad else 0)

@@ -1,0 +1,72 @@
+{
+ "id": "156",
+ "topic": "space, Earth and extreme nature",
+ "title": "A Single Cloud Weighs as Much as 100 Elephants",
+ "hook": "That fluffy white cloud above you can weigh over a million pounds.",
+ "hook_text": "CLOUDS WEIGH A MILLION POUNDS",
+ "claim": "An average cumulus cloud holds about 1.1 million pounds of water",
+ "lines": [
+  {
+   "text": "An average puffy cloud holds about 1.1 million pounds of water. That's roughly 100 elephants.",
+   "visual": "cumulus clouds",
+   "label": "1.1 MILLION LB"
+  },
+  {
+   "text": "But the air filling that same space weighs about 2,000 times more than the water does.",
+   "visual": "aerial view above clouds",
+   "label": "2,000X"
+  },
+  {
+   "text": "So the tiny droplets barely add any weight, and rising warm air keeps them up.",
+   "visual": "clouds timelapse"
+  },
+  {
+   "text": "A big thunderstorm cloud can tower higher than Mount Everest.",
+   "visual": "thunderstorm cloud tower"
+  },
+  {
+   "text": "And clouds look white because their droplets scatter every color of sunlight about equally.",
+   "visual": "sun through clouds"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "Water 0.5 g per m3 x 1 billion m3 (1 km cube) = 500,000 kg = 1.1 million lb. Air about 1 kg per m3 x 1 billion m3 = 1 billion kg. 1 billion / 500,000 = 2,000. Elephant taken as 5 tonnes: 500 / 5 = 100."
+ },
+ "sources": [
+  {
+   "name": "USGS, How much does a cloud weigh?",
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-does-a-cloud-weigh",
+   "lines": [
+    0,
+    1,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NOAA JetStream, Life cycle of a thunderstorm (tops at 40,000 to 60,000 feet)",
+   "url": "https://www.noaa.gov/jetstream/thunderstorms/life-cycle-of-thunderstorm",
+   "lines": [
+    4
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NOAA, The clouds outside my window",
+   "url": "https://www.noaa.gov/sites/default/files/2023-03/CloudsOutMyWindow.pdf",
+   "lines": [
+    5
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "floating explanation corrected: the water is a tiny share of the air's mass"
+  ],
+  "open": "3 of 3 sources were only seen as search excerpts: the second checker must open them"
+ }
+}

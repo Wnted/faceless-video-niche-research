@@ -97,7 +97,7 @@
      "visual2": "busy week"
     },
     {
-     "text": "Many people use the proportion idea to explain the feeling at parties and family dinners. It is a good story. But a good story is not the same as evidence.",
+     "text": "It is a good story. But a good story is not the same as evidence.",
      "visual": "family dinner",
      "visual2": "party talking"
     },
@@ -157,7 +157,7 @@
      "visual2": "cave exit"
     },
     {
-     "text": "He had lost almost a month. Without the sun and clocks, his days had been stretching out without him noticing.",
+     "text": "He had lost almost a month. His body still kept days of about 24 and a half hours. But his mind badly underestimated how much time was passing in each one.",
      "visual": "sunlight",
      "visual2": "hourglass"
     },
@@ -347,7 +347,7 @@
      "visual2": "research"
     },
     {
-     "text": "The memory explanation is the one with the most evidence. And it comes with good news. You can act on it.",
+     "text": "Researchers are still arguing. One study of more than 1,800 adults pointed to time pressure, the feeling of being busy and rushed. But the memory explanation comes with good news. You can act on it.",
      "visual": "good news",
      "visual2": "sunrise"
     },
@@ -367,12 +367,12 @@
      "visual2": "journal writing"
     },
     {
-     "text": "You cannot slow the clock on the wall. Every year will still have 365 days.",
+     "text": "You cannot slow the clock on the wall.",
      "visual": "wall clock",
      "visual2": "calendar"
     },
     {
-     "text": "But you can decide how many of those days your brain bothers to remember.",
+     "text": "But you can decide how many of your days your brain bothers to remember.",
      "visual": "friends laughing",
      "visual2": "adventure"
     },
@@ -382,7 +382,7 @@
      "visual2": "empty road"
     },
     {
-     "text": "That is why your summers at eight felt endless. Not because time was slower, but because you were living almost everything for the first time.",
+     "text": "That is probably a big part of why your summers at eight felt endless. Time was not slower. You were living almost everything for the first time.",
      "visual": "kids summer",
      "visual2": "children running"
     },
@@ -401,7 +401,8 @@
   "James, W., The Principles of Psychology, 1890",
   "Tse, P. U. et al., Attention and the subjective expansion of time, Perception and Psychophysics, 2004",
   "Hammond, C., Time Warped, 2012",
-  "Siffre, M., Beyond Time, 1964"
+  "Siffre, M., Beyond Time, 1964",
+  "Friedman, W. J. and Janssen, S. M. J., Aging and the speed of time, Acta Psychologica, 2010"
  ],
  "tags": [
   "psychology",

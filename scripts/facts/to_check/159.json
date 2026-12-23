@@ -1,0 +1,56 @@
+{
+ "id": "159",
+ "topic": "space, Earth and extreme nature",
+ "title": "Saturn Is Losing Its Rings",
+ "hook": "Saturn's rings are raining down onto the planet.",
+ "hook_text": "SATURN IS LOSING ITS RINGS",
+ "hook_visual": "saturn rings",
+ "claim": "Saturn is losing its rings, which rain down onto the planet",
+ "lines": [
+  {
+   "text": "Scientists call it ring rain. Ice from the rings is falling into Saturn as water.",
+   "visual": "saturn rings close up",
+   "label": "RING RAIN"
+  },
+  {
+   "text": "It could fill an Olympic swimming pool every half hour.",
+   "visual": "olympic swimming pool",
+   "label": "POOL EVERY 30MIN"
+  },
+  {
+   "text": "At that rate the rings are gone in about 300 million years. Count everything the Cassini probe saw falling in, and it could be under 100 million.",
+   "visual": "planet rings space",
+   "label": "300M YEARS"
+  },
+  {
+   "text": "That sounds slow. But squeeze Saturn's whole life into one day, and the rings have between half an hour and an hour and a half left.",
+   "visual": "saturn planet"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Saturn is about 4.5 billion years old = 24 h. 300 million / 4,500 million x 1,440 min = 96 min. 100 million / 4,500 million x 1,440 min = 32 min."
+ },
+ "sources": [
+  {
+   "name": "NASA, Saturn is losing its rings at worst-case-scenario rate",
+   "url": "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "old main claim (Saturn would float) was already posted in script 002: rewritten around ring rain",
+   "ring size and thickness left to script 264"
+  ],
+  "open": "1 of 1 sources were only seen as search excerpts: the second checker must open them"
+ }
+}

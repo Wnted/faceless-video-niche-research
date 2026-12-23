@@ -49,7 +49,7 @@ How to decide, fixed now so the numbers cannot be explained away later (these li
 
 ## Rules
 - Paid products use only original content. Never Open Trivia DB (CC BY-SA).
-- No parents (Jacob 2026-12-18). KDP, Redbubble and payouts need age 18, so everything is uploaded in Jacob's own name on 2027-07-11: docs/launch-day-18.md.
+- Everything is uploaded on launch day, 2027-07-11, from the owner's own accounts. Follow the owner's private launch checklist (not in this public repo).
 - Loop: `money-research.yml` (Sundays) reads `docs/money-log.md`, researches, rewrites `docs/money-research.md`, queues max 2 items in the backlog.
 - Kill rule: no sale after 60 days live = no more work on that product.
 - Uploading needs the account's browser session, so it is done by a chat on Jacob's PC via Chrome, never by CI.
