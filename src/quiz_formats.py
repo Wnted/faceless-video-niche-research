@@ -432,8 +432,8 @@ def answer_slots(n, rng, k=4):
     return out
 
 
-def emoji_questions(n, rng, decoys="old"):
-    """decoys "close": items in B.CLOSE_DECOYS get their three believable wrong answers; "old": random from the category."""
+def emoji_questions(n, rng):
+    """n emoji puzzles, the hard ones last, each with three believable wrong answers (B.CLOSE_DECOYS)."""
     bank = [x for x in B.EMOJI if emoji_ok(x[1])]
     hard = [x for x in bank if x[2] in B.EMOJI_HARD]; rest = [x for x in bank if x[2] not in B.EMOJI_HARD]
     nh = max(1, round(n / 3)) if hard else 0  # ~1/3 hard, always the last rounds
@@ -441,12 +441,9 @@ def emoji_questions(n, rng, decoys="old"):
     chosen.sort(key=lambda x: x[2] in B.EMOJI_EASY)  # opener: a not-instant one; easy ones in the middle
     if nh: chosen += Q.pick_bank(hard, lambda x: "emoji:" + x[2], nh, rng)
     out = []; slots = answer_slots(len(chosen), rng)
+    taken = {x[2] for x in chosen}  # never offer another round's answer as a wrong one (it gives that round away)
     for (cat, em, ans), slot in zip(chosen, slots):
-        taken = {x[2] for x in chosen}  # never offer another round's answer as a distractor (it gives that round away)
-        wrong = rng.sample([a for c, _, a in bank if c == cat and a not in taken], 3)
-        if decoys == "close" and ans in B.CLOSE_DECOYS:
-            close = [a for a in B.CLOSE_DECOYS[ans] if a not in taken]
-            wrong = (close + [w for w in wrong if w not in close])[:3]
+        wrong = [a for a in B.CLOSE_DECOYS[ans] if a not in taken][:3]
         opts = rng.sample(wrong, len(wrong)); opts.insert(slot, ans)
         out.append({"q": f"Guess the {cat}: {em}", "say": f"Guess the {cat}.", "emoji": em, "cat": cat, "answer": ans,
                     "options": opts, "difficulty": "hard" if ans in B.EMOJI_HARD else "easy" if ans in B.EMOJI_EASY else "medium"})
@@ -531,7 +528,7 @@ def genius_question(rng):
 
 
 def make(fmt, hook_tpl, voice, out_path, tts, seed, theme, rng, n=None, music="bed", hook_style="challenge", end_cta="off",
-         decoys="old", puzzle=None):
+         puzzle=None):
     """Build one video of a new format. Returns (duration, questions, category, hook).
     theme: ignored (the look is fixed per format, render.FORMAT_THEME). n: rounds (count arm), default ROUNDS[fmt].
     puzzle (findit): the puzzle from find_it.nth, or None for a new one from `seed`."""
@@ -540,7 +537,7 @@ def make(fmt, hook_tpl, voice, out_path, tts, seed, theme, rng, n=None, music="b
         return FI.build(p, voice, out_path, tts, seed, music=music), [{"q": p["say"], "answer": p["reason"], "kind": p["kind"]}], "Find It", hook_tpl
     n = ROUNDS[fmt] if fmt in ("genius", "listfill", "clues") or not n else int(n)
     category = {"emoji": "Emoji", "thisorthat": "This or That", "fakeflag": "Flags", "clues": "Countries"}.get(fmt)
-    if fmt == "emoji": qs, scene = emoji_questions(n, rng, decoys), EmojiScene
+    if fmt == "emoji": qs, scene = emoji_questions(n, rng), EmojiScene
     elif fmt == "thisorthat": qs, scene = thisorthat_questions(n, rng), ThisOrThatScene
     elif fmt == "fakeflag": qs, scene = fakeflag_questions(n, rng), FakeFlagScene
     elif fmt == "clues": qs, scene = clues_questions(n, rng), CluesScene

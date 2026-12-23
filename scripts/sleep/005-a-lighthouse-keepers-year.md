@@ -1,4 +1,16 @@
 # A Lighthouse Keeper's Year
+order: 92
+title: One Year as a Lighthouse Keeper in the 1800s | {length} History Documentary for Sleep
+alt_title: Life Inside a Lighthouse in the 1800s | {length} History Documentary for Sleep
+thumb_text: LIGHTHOUSE KEEPER
+intro: For most of its history, a lighthouse needed someone to stay awake. Tonight that someone will do the watching, winding the clockwork and tending the flame, while the sea moves below.
+intro_visual: lighthouse at dusk
+tags: lighthouse, lighthouse keeper, fresnel lens, victorian era, maritime history, history documentary, sea, history for sleep
+sources:
+- Trinity House, a brief timeline: https://trinityhouse.co.uk/about-us/history-of-trinity-house/a-brief-timeline
+- US National Park Service, lighthouse history at Point Reyes: https://www.nps.gov/pore/learn/historyculture/stories_maritime_lighthouse.htm
+- US National Park Service, the Fresnel lens: https://www.nps.gov/caha/learn/historyculture/fresnellens.htm
+- US Lighthouse Society, the clock without hands: https://uslhs.org/resources/keepers-log/select-articles/clock-without-hands
 
 ## A light at the edge of the land
 visuals: lighthouse at dusk, rocky coastline waves, calm sea horizon, lighthouse beam night, coastal cliffs evening

@@ -1,4 +1,16 @@
 # A Forest Through the Seasons
+order: 6
+title: One Year in the Life of a Forest | {length} Nature Documentary for Sleep
+alt_title: What Trees Do in Every Season | {length} Nature Documentary for Sleep
+thumb_text: A FOREST YEAR
+intro: A forest never stands still, although it can look that way. Over the next hour we will stay in one quiet wood while a whole year goes by, from the last frost to the first snow.
+intro_visual: misty woodland morning
+tags: forest, trees, seasons, nature documentary, autumn leaves, woodland, fungi, nature for sleep
+sources:
+- US Forest Service, science of fall colors: https://www.fs.usda.gov/visit/fall-colors/science-of-fall-colors
+- Harvard Forest, how leaves change color: https://harvardforest.fas.harvard.edu/education-opportunities/classic-outreach-resources/autumn-foliage-color/leaf-science/leaf-process/
+- US National Park Service, eastern deciduous forest: https://www.nps.gov/im/ncrn/eastern-deciduous-forest.htm
+- University of Alberta, what is really known about fungal networks: https://www.ualberta.ca/en/folio/2023/02/do-trees-really-talk-to-each-other-through-underground-fungal-networks.html
 
 ## The stillness of late winter
 visuals: winter forest frost, bare trees fog, frozen forest path, snow on branches, misty woodland morning
