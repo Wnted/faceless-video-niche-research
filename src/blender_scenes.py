@@ -32,6 +32,11 @@ def parse(argv):
                                                          "legacy (Blender 4.0/4.1), 8 on EEVEE Next (4.2+/5.x, ~2x slower per frame)")
     ap.add_argument("--engine", choices=["eevee", "cycles"], default="eevee")
     ap.add_argument("--samples", type=int, default=0, help="0 = engine default")
+    ap.add_argument("--loop", action="store_true", help="long library shot (src/blender_library.py): the camera goes out and comes back, spins are\n"
+                    "whole turns, so the last frame runs into the first one")
+    ap.add_argument("--cam", default="", help="other camera path for the scene: x,y,z;x,y,z;target x,y,z;lens mm")
+    ap.add_argument("--speed", type=float, default=1.0, help="share of the normal motion per second (spin, flight); with --loop spins round to whole turns")
+    ap.add_argument("--piece", default="", help="i/n: render only this part of the frames, encoded as they are (join_pieces in blender_library.py finishes them)")
     ap.add_argument("--frame", type=float, default=None, help="render only this point (0-1) of the clip to --out as PNG")
     return ap.parse_args(argv)
 
@@ -212,6 +217,7 @@ def reset(a):
         sset(e, use_gtao=False, use_ssr=False, use_soft_shadows=False, shadow_cube_size="512", shadow_cascade_size="1024",
              volumetric_tile_size="8", volumetric_samples=32, use_volumetric_shadows=False,
              use_raytracing=False, use_fast_gi=False)
+        if a.loop: sset(e, shadow_cascade_size="4096")   # library shots are seen at full 1080p for a long time: no stair steps in shadows
         if not legacy_eevee():  # EEVEE Next on llvmpipe: the shadow pipeline doubles the frame time; planets light fine without
             sset(e, use_shadows=False)
     else:
@@ -285,10 +291,28 @@ def camera(loc, target=(0, 0, 0), lens=50):
     return c, tgt
 
 
-def key(obj, path, frames_values, linear=False):
-    """Keyframes; linear or the default auto-clamped bezier (eases in and out). Interpolation is set through the
+LOOP = False   # --loop
+
+
+def there_and_back(frames_values):
+    """--loop: v0 -> v1 -> v0, so a move ends where it began."""
+    if not LOOP or len(frames_values) != 2: return frames_values
+    (f0, v0), (f1, v1) = frames_values
+    return [(f0, v0), ((f0 + f1) / 2, v1), (f1, v0)]
+
+
+def spin(a, per5s):
+    """Angle turned over the whole clip; `per5s` = radians in 5 s at normal speed. --loop: whole turns, at least one."""
+    ang = per5s * a.seconds / 5 * a.speed
+    return math.copysign(2 * math.pi * max(1, round(abs(ang) / (2 * math.pi))), ang) if a.loop else ang
+
+
+def key(obj, path, frames_values, linear=False, turn=False):
+    """turn = a spin that --loop has already made whole turns. Other keyframes return to their start with --loop (eased).
+    Keyframes; linear or the default auto-clamped bezier (eases in and out). Interpolation is set through the
     preference for new keys, which works with 4.0 actions and 5.x slotted actions alike."""
     import bpy
+    if not turn: frames_values = there_and_back(frames_values); linear = linear and len(frames_values) == 2 and not LOOP
     ed = bpy.context.preferences.edit; old = ed.keyframe_new_interpolation_type
     ed.keyframe_new_interpolation_type = "LINEAR" if linear else "BEZIER"
     try:
@@ -303,9 +327,9 @@ def key_node(sock, frames_values, data):
     """Keyframe a node input default_value (linear)."""
     import bpy
     ed = bpy.context.preferences.edit; old = ed.keyframe_new_interpolation_type
-    ed.keyframe_new_interpolation_type = "LINEAR"
+    ed.keyframe_new_interpolation_type = "BEZIER" if LOOP else "LINEAR"
     try:
-        for f, v in frames_values:
+        for f, v in there_and_back(frames_values):
             sock.default_value = v; sock.keyframe_insert("default_value", frame=f)
     finally:
         ed.keyframe_new_interpolation_type = old
@@ -463,10 +487,10 @@ def scene_planet_spin(a, rng):
     root, parts = make_planet(kind, 1.0, a.seed)
     tilt = {"saturn": 0.47, "jupiter": 0.05, "earth": 0.41, "neptune": 0.5}.get(kind, rng.uniform(0.05, 0.3))
     root.rotation_euler = (tilt, rng.uniform(-0.2, 0.2), 0)
-    spin = rng.choice((-1, 1)) * (0.45 if kind != "moon" else 0.25) * a.seconds / 5
+    ang = spin(a, rng.choice((-1, 1)) * (0.45 if kind != "moon" else 0.25))
     for p in parts:
         p.rotation_euler = (0, 0, rng.uniform(0, 6.28))
-        key(p, "rotation_euler", [(1, (0, 0, p.rotation_euler[2])), (f1, (0, 0, p.rotation_euler[2] + spin * (1.15 if p.name == "clouds" else 1)))], linear=True)
+        key(p, "rotation_euler", [(1, (0, 0, p.rotation_euler[2])), (f1, (0, 0, p.rotation_euler[2] + ang * (1.15 if p.name == "clouds" and not a.loop else 1)))], linear=True, turn=True)
     dist = 11.0 if kind == "saturn" else 5.6
     side = rng.choice((-1, 1))
     if a.shot == "close":  # low pass over the lit limb: planet fills the lower frame, curved horizon, space above
@@ -485,17 +509,23 @@ def scene_starfield_fly(a, rng):
     f1 = bpy.context.scene.frame_end
     me = bpy.data.meshes.new("stars"); bm = bmesh.new()
     n, length = 2600, 160.0
+    travel = 22.0 * a.seconds / 5 * 2.2 * a.speed
+    if a.loop: n = int(n * travel / (length + 5))   # the same stars again every `travel` units: the end looks like the start
     cols = []
     for i in range(n):
         x, z = rng.uniform(-14, 14), rng.uniform(-24, 24)
         if abs(x) < 0.6 and abs(z) < 0.6: x += 1.2
-        y = rng.uniform(-5, length)
+        if a.loop and abs(x) < 2.2 and abs(z) < 1.5: x += math.copysign(2.4, x)   # at slow speed a star next to the camera is a blob
+        y = rng.uniform(-5, length) if not a.loop else rng.uniform(-5, travel - 5)
         r = rng.uniform(0.012, 0.04) * (3 if rng.random() < 0.03 else 1)
-        res = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
-        for v in res["verts"]: v.co.x += x; v.co.y += y; v.co.z += z
+        copies = [y + j * travel for j in range(int(math.ceil((length + travel) / travel)) + 1)] if a.loop else [y]
+        nv = 0
+        for cy in copies:
+            res = bmesh.ops.create_icosphere(bm, subdivisions=3 if a.loop and r > 0.05 else 1, radius=r); nv += len(res["verts"])
+            for v in res["verts"]: v.co.x += x; v.co.y += cy; v.co.z += z
         t = rng.random()
         c = (1.0, 0.75, 0.5) if t < 0.15 else (0.6, 0.75, 1.0) if t < 0.45 else (1.0, 1.0, 1.0)
-        cols.append((c, rng.uniform(0.6, 1.0) ** 2 * (5 if r > 0.05 else 1), len(res["verts"])))
+        cols.append((c, rng.uniform(0.6, 1.0) ** 2 * (5 if r > 0.05 else 1), nv))
     bm.to_mesh(me); bm.free()
     attr = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); k = 0
     for c, b, nv in cols:
@@ -504,10 +534,10 @@ def scene_starfield_fly(a, rng):
     m = mat("star"); nt = nodes(m)
     ca = N(nt, "ShaderNodeVertexColor", attr__layer_name="Col")
     out_mat(nt, N(nt, "ShaderNodeEmission", Color=ca.outputs[0], Strength=40.0).outputs[0]); me.materials.append(m)
-    speed = 22.0 * a.seconds / 5
     cam, tgt = camera((0, -4, 0), (0, 50, 0), lens=24)
     cam.constraints.clear(); cam.rotation_euler = (math.radians(90), 0, 0)
-    key(cam, "location", [(1, (0, -4, 0)), (f1, (0, -4 + speed * 2.2, 0))], linear=True)
+    if a.loop: cam.data.clip_end = length   # so the far edge of the field is the same at every moment
+    key(cam, "location", [(1, (0, -4, 0)), (f1, (0, -4 + travel, 0))], linear=True, turn=True)
     cam.rotation_euler = (math.radians(90), math.radians(rng.uniform(-8, 8)), 0)  # fixed roll: rolling blurred stars into crosses
     sc = bpy.context.scene
     motion_blur(sc, 0.9)
@@ -543,7 +573,7 @@ def scene_black_hole(a, rng):
 
     bpy.ops.mesh.primitive_circle_add(vertices=128, radius=6.0, fill_type="NGON")
     disk = bpy.context.object; disk.data.materials.append(disk_mat("disk", 1.5, 6.0, 5.0, a.seed % 7))
-    key(disk, "rotation_euler", [(1, (0, 0, 0)), (f1, (0, 0, -1.1 * a.seconds / 5))], linear=True)
+    key(disk, "rotation_euler", [(1, (0, 0, 0)), (f1, (0, 0, spin(a, -1.1)))], linear=True, turn=True)
     # camera a few degrees above the disk plane
     elev = math.radians(rng.uniform(5, 8)); dist = 15.0
     cam, tgt = camera((0, -dist * math.cos(elev), dist * math.sin(elev)), (0, 0, 0.35), lens=50)
@@ -797,15 +827,27 @@ def encode(frames_dir, fps, seconds, out, landscape=False):
     subprocess.run(cmd, check=True)
 
 
+def other_camera(sc, spec):
+    """--cam: replace the scene's camera with a slow move from one point to another, always looking at the target."""
+    p0, p1, tgt, lens = spec.split(";"); v = lambda t: tuple(float(x) for x in t.split(","))
+    cam, _ = camera(v(p0), v(tgt), float(lens))
+    key(cam, "location", [(1, v(p0)), (sc.frame_end, v(p1))])
+
+
 def main(argv):
     import bpy
-    a = parse(argv); a.out = os.path.abspath(a.out)
+    global LOOP
+    a = parse(argv); a.out = os.path.abspath(a.out); LOOP = a.loop
     if not a.fps: a.fps = 12 if a.engine == "cycles" or legacy_eevee() else 8
     rng = random.Random(f"{a.scene}|{a.planet}|{a.seed}")
     t0 = time.time()
     reset(a)
     globals()[f"scene_{a.scene}"](a, rng)
     sc = bpy.context.scene
+    if a.cam: other_camera(sc, a.cam)
+    if a.piece:
+        i, n = map(int, a.piece.split("/")); total = sc.frame_end - 1   # the last frame repeats the first one
+        sc.frame_start, sc.frame_end = 1 + total * i // n, total * (i + 1) // n
     try: sc.render.threads_mode = "AUTO"
     except Exception: pass
     t1 = time.time()
@@ -820,7 +862,10 @@ def main(argv):
         bpy.ops.render.render(animation=True)
         # blender names frames f0001.png ...
         t2 = time.time()
-        encode(tmp, a.fps, a.seconds, a.out, a.landscape)
+        if a.piece:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.fps), "-start_number", str(sc.frame_start), "-i", os.path.join(tmp, "f%04d.png"),
+                            "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-pix_fmt", "yuv444p", a.out], check=True)
+        else: encode(tmp, a.fps, a.seconds, a.out, a.landscape)
         print(f"BLENDER_SCENES ok {a.scene} frames {sc.frame_end} build {t1 - t0:.1f}s render {t2 - t1:.1f}s encode {time.time() - t2:.1f}s")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
