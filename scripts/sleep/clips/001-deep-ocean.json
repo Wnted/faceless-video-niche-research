@@ -232,8 +232,8 @@
    "pb:268215"
   ],
   "sargassum from orbit": [
-   "nasa:GSFC_20171208_Archive_e001007",
-   "nasa:iss043e185040"
+   "nasa:iss043e185040",
+   "pb:286278"
   ],
   "seaweed underwater": [
    "pb:397230",
@@ -624,8 +624,7 @@
   "seaweed on the water": [
    "pb:206271",
    "pb:397230",
-   "pb:394263",
-   "nasa:GSFC_20171208_Archive_e001007"
+   "pb:394263"
   ],
   "moonlit horizon": [
    "nasa:iss071e456772",
@@ -694,7 +693,8 @@
   "pb:109769",
   "pb:14330",
   "pb:121441",
-  "pb:72592"
+  "pb:72592",
+  "nasa:GSFC_20171208_Archive_e001007"
  ],
  "clips": {
   "nasa:61a-040-0038": {
@@ -723,42 +723,40 @@
    "sec": 20,
    "by": "NASA/GSFC",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000750",
-   "title": "Eddies in the Southern Ocean"
+   "title": "Eddies in the Southern Ocean",
+   "rights_ok_because": "The words the check stopped at, OceanColor/Suomi NPP/VIIRS, name a NASA group, a satellite and its instrument, not an outside maker."
   },
   "nasa:GSFC_20171208_Archive_e000840": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000840/GSFC_20171208_Archive_e000840~large.jpg",
    "sec": 20,
    "by": "NASA/GSFC",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000840",
-   "title": "Coloring the Sea Around the Pribilof Islands"
-  },
-  "nasa:GSFC_20171208_Archive_e001007": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001007/GSFC_20171208_Archive_e001007~large.jpg",
-   "sec": 20,
-   "by": "NASA/GSFC",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001007",
-   "title": "NASA's Ship-Aircraft Bio-Optical Research (SABOR)"
+   "title": "Coloring the Sea Around the Pribilof Islands",
+   "rights_ok_because": "The words the check stopped at, Landsat 8, name the satellite: the credit is NASA/Landsat 8, not an outside maker."
   },
   "nasa:GSFC_20171208_Archive_e001018": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001018/GSFC_20171208_Archive_e001018~large.jpg",
    "sec": 20,
-   "by": "NASA/GSFC",
+   "by": "NASA/GSFC/Jeff Schmaltz",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001018",
-   "title": "Phytoplankton bloom off Iceland"
+   "title": "Phytoplankton bloom off Iceland",
+   "rights_ok_because": "Satellite picture credited NASA/GSFC/Jeff Schmaltz/MODIS Land Rapid Response Team, a team of NASA Goddard. No copyright or licence notice in NASA's record."
   },
   "nasa:GSFC_20171208_Archive_e001418": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001418/GSFC_20171208_Archive_e001418~large.jpg",
    "sec": 20,
-   "by": "NASA/GSFC",
+   "by": "NASA/GSFC/Jeff Schmaltz",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001418",
-   "title": "Phytoplankton bloom in the North Atlantic Ocean"
+   "title": "Phytoplankton bloom in the North Atlantic Ocean",
+   "rights_ok_because": "Satellite picture credited NASA/GSFC/Jeff Schmaltz/MODIS Land Rapid Response Team, a team of NASA Goddard. No copyright or licence notice in NASA's record."
   },
   "nasa:GSFC_20171208_Archive_e001512": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001512/GSFC_20171208_Archive_e001512~large.jpg",
    "sec": 20,
-   "by": "NASA/GSFC",
+   "by": "NASA/GSFC/Jeff Schmaltz",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001512",
-   "title": "Phytoplankton bloom in the Bay of Biscay"
+   "title": "Phytoplankton bloom in the Bay of Biscay",
+   "rights_ok_because": "Satellite picture credited NASA/GSFC/Jeff Schmaltz/MODIS Land Rapid Response Team, a team of NASA Goddard. No copyright or licence notice in NASA's record."
   },
   "nasa:GSFC_20171208_Archive_e001761": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001761/GSFC_20171208_Archive_e001761~large.jpg",
@@ -770,23 +768,26 @@
   "nasa:GSFC_20171208_Archive_e001794": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001794/GSFC_20171208_Archive_e001794~large.jpg",
    "sec": 20,
-   "by": "NASA/GSFC",
+   "by": "NASA/GSFC/Jeff Schmaltz",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001794",
-   "title": "Phytoplankton bloom off South Africa"
+   "title": "Phytoplankton bloom off South Africa",
+   "rights_ok_because": "Satellite picture credited NASA/GSFC/Jeff Schmaltz/MODIS Land Rapid Response Team, a team of NASA Goddard. No copyright or licence notice in NASA's record."
   },
   "nasa:GSFC_20171208_Archive_e001812": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001812/GSFC_20171208_Archive_e001812~large.jpg",
    "sec": 20,
-   "by": "NASA/GSFC",
+   "by": "NASA/GSFC/Jeff Schmaltz",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001812",
-   "title": "Barents Sea"
+   "title": "Barents Sea",
+   "rights_ok_because": "Satellite picture credited NASA/GSFC/Jeff Schmaltz/MODIS Land Rapid Response Team, a team of NASA Goddard. No copyright or licence notice in NASA's record."
   },
   "nasa:GSFC_20171208_Archive_e001969": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001969/GSFC_20171208_Archive_e001969~large.jpg",
    "sec": 20,
-   "by": "NASA/GSFC",
+   "by": "NASA/GSFC/Norman Kuring",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001969",
-   "title": "Phytoplankton Bloom in the Barents Sea [Detail]"
+   "title": "Phytoplankton Bloom in the Barents Sea [Detail]",
+   "rights_ok_because": "NASA's record credits Norman Kuring of NASA's own Ocean Color Group. No copyright or licence notice."
   },
   "nasa:GSFC_20171208_Archive_e001997": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001997/GSFC_20171208_Archive_e001997~large.jpg",
@@ -805,9 +806,10 @@
   "nasa:GSFC_20171208_Archive_e002131": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002131/GSFC_20171208_Archive_e002131~large.jpg",
    "sec": 20,
-   "by": "NASA/GSFC",
+   "by": "NASA/GSFC/Reto Stockli",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002131",
-   "title": "NASA Blue Marble 2007 West"
+   "title": "NASA Blue Marble 2007 West",
+   "rights_ok_because": "Blue Marble picture credited NASA/Goddard Space Flight Center/Reto Stöckli. No copyright or licence notice in NASA's record."
   },
   "nasa:KSC-03pd1378": {
    "url": "https://images-assets.nasa.gov/image/KSC-03pd1378/KSC-03pd1378~large.jpg",
@@ -847,16 +849,18 @@
   "nasa:KSC-07pd3143": {
    "url": "https://images-assets.nasa.gov/image/KSC-07pd3143/KSC-07pd3143~large.jpg",
    "sec": 20,
-   "by": "NASA/KSC",
+   "by": "NASA/KSC/George Shelton",
    "page": "https://images.nasa.gov/details/KSC-07pd3143",
-   "title": "KSC-07pd3143"
+   "title": "KSC-07pd3143",
+   "rights_ok_because": "Kennedy Space Center picture credited NASA/George Shelton. No copyright or licence notice in NASA's record."
   },
   "nasa:KSC-07pd3144": {
    "url": "https://images-assets.nasa.gov/image/KSC-07pd3144/KSC-07pd3144~large.jpg",
    "sec": 20,
-   "by": "NASA/KSC",
+   "by": "NASA/KSC/George Shelton",
    "page": "https://images.nasa.gov/details/KSC-07pd3144",
-   "title": "KSC-07pd3144"
+   "title": "KSC-07pd3144",
+   "rights_ok_because": "Kennedy Space Center picture credited NASA/George Shelton. No copyright or licence notice in NASA's record."
   },
   "nasa:KSC-97PC1294": {
    "url": "https://images-assets.nasa.gov/image/KSC-97PC1294/KSC-97PC1294~large.jpg",
@@ -912,7 +916,8 @@
    "sec": 20,
    "by": "NASA/Jeffrey Williams",
    "page": "https://images.nasa.gov/details/iss021e011832",
-   "title": "Earth Observations taken by the Expedition 21 Crew"
+   "title": "Earth Observations taken by the Expedition 21 Crew",
+   "rights_ok_because": "Taken by an Expedition 21 crew member on the space station; the photographer named, Jeffrey Williams, is the astronaut."
   },
   "nasa:iss024e011914": {
    "url": "https://images-assets.nasa.gov/image/iss024e011914/iss024e011914~large.jpg",
