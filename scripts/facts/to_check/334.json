@@ -7,31 +7,52 @@
  "hook_text": "YOU CAN SEE ITS FAR SIDE",
  "follows": "lSIYnTpoFvk",
  "hook_visual": "neutron star",
+ "hook_clips": [
+  "pb:211787"
+ ],
  "claim": "A neutron star bends light so strongly that part of its far side is visible from the front",
  "lines": [
   {
    "text": "Its gravity is so strong that it bends light from the back around to the front.",
    "visual": "neutron star",
    "visual2": "pulsar star",
-   "label": "BENDS LIGHT"
+   "label": "BENDS LIGHT",
+   "clips": [
+    "pb:379155",
+    "pb:192906"
+   ]
   },
   {
    "text": "Its atmosphere is usually just a few inches thick, or less.",
    "visual": "hand ruler measuring",
    "visual2": "glowing star",
-   "label": "A FEW INCHES"
+   "label": "A FEW INCHES",
+   "clips": [
+    "pb:4974",
+    "pb:379155"
+   ]
   },
   {
    "text": "The first one we found beeped so steadily, about 65,000 times a day, that it got the nickname Little Green Men.",
    "visual": "radio telescope",
    "visual2": "pulsar",
-   "label": "65,000 A DAY"
+   "label": "65,000 A DAY",
+   "clips": [
+    "pb:179780",
+    "pb:348708",
+    "pb:179775"
+   ]
   },
   {
    "text": "And when two of these stars crash, the blast is thought to make gold.",
    "visual": "explosion in space",
    "visual2": "gold bars",
-   "label": "MAKES GOLD"
+   "label": "MAKES GOLD",
+   "clips": [
+    "pb:174453",
+    "pb:69279",
+    "pb:277099"
+   ]
   }
  ],
  "insight": {

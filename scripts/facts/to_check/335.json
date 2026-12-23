@@ -13,25 +13,43 @@
    "text": "Janus and Epimetheus share almost the same track. When the inner one catches up, gravity makes them trade.",
    "visual": "planet saturn rings",
    "visual2": "saturn moon",
-   "label": "EVERY 4 YEARS"
+   "label": "EVERY 4 YEARS",
+   "clips": [
+    "pb:223763",
+    "pb:147239",
+    "pb:129938"
+   ]
   },
   {
    "text": "Another moon, Iapetus, is dark as coal on one side and bright on the other.",
    "visual": "moon half dark half light",
    "visual2": "coal close up",
-   "label": "TWO-FACED"
+   "label": "TWO-FACED",
+   "clips": [
+    "pb:132361",
+    "pb:132364"
+   ]
   },
   {
    "text": "Mimas looks like the Death Star. Its giant crater is a third of its width. On Earth, that's 2,600 miles.",
    "visual": "crater moon",
    "visual2": "asteroid crater",
-   "label": "1/3 AS WIDE"
+   "label": "1/3 AS WIDE",
+   "clips": [
+    "pb:132362",
+    "pb:30960",
+    "pb:204738"
+   ]
   },
   {
    "text": "And little Pan has a ridge around its middle, so it looks like a ravioli.",
    "visual": "ravioli",
    "visual2": "saturn rings close up",
-   "label": "PAN"
+   "label": "PAN",
+   "clips": [
+    "pb:67639",
+    "pb:145230"
+   ]
   }
  ],
  "insight": {

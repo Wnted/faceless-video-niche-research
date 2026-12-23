@@ -13,24 +13,42 @@
    "text": "Rust normally needs oxygen and water, and the Moon has almost no air. The oxygen may be drifting over from Earth.",
    "visual": "rusty metal close up",
    "visual2": "earth from space",
-   "label": "OXYGEN FROM EARTH"
+   "label": "OXYGEN FROM EARTH",
+   "clips": [
+    "pb:32742",
+    "pb:71663",
+    "pb:204738"
+   ]
   },
   {
    "text": "It also has a tail, like a comet. Around every new moon, about twelve times a year, it sweeps past Earth.",
    "visual": "comet tail",
    "visual2": "moon orbit earth",
-   "label": "12X A YEAR"
+   "label": "12X A YEAR",
+   "clips": [
+    "pb:208579",
+    "pb:216038",
+    "pb:237202"
+   ]
   },
   {
    "text": "It's slowly shrinking too, and its crust cracks as it cools down.",
    "visual": "moon surface craters",
-   "label": "SHRINKING"
+   "label": "SHRINKING",
+   "clips": [
+    "pb:30960",
+    "pb:143598"
+   ]
   },
   {
    "text": "And when the Moon shakes, it can keep ringing for an hour.",
    "visual": "seismograph",
    "visual2": "full moon",
-   "label": "1 HOUR"
+   "label": "1 HOUR",
+   "clips": [
+    "pb:209892",
+    "pb:166382"
+   ]
   }
  ],
  "insight": {

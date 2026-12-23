@@ -13,24 +13,42 @@
    "text": "The drops are sulfuric acid, and the air below is so hot that they evaporate on the way down.",
    "visual": "rain drops falling dark",
    "visual2": "planet venus clouds",
-   "label": "ACID RAIN"
+   "label": "ACID RAIN",
+   "clips": [
+    "pb:223788",
+    "pb:254323",
+    "pb:353193"
+   ]
   },
   {
    "text": "That air presses as hard as the ocean does 3,000 feet down. That's about 1,350 pounds on every square inch.",
    "visual": "deep ocean dark water",
    "visual2": "pressure gauge",
-   "label": "1,350 POUNDS"
+   "label": "1,350 POUNDS",
+   "clips": [
+    "pb:364463",
+    "pb:37712",
+    "pb:227584"
+   ]
   },
   {
    "text": "The clouds race around the whole planet in just four days.",
    "visual": "planet venus clouds",
-   "label": "4 DAYS"
+   "label": "4 DAYS",
+   "clips": [
+    "pb:385259",
+    "pb:87888"
+   ]
   },
   {
    "text": "And the lander that survived longest on the surface, Venera 13, lasted 127 minutes.",
    "visual": "lava ground close up",
    "visual2": "stopwatch",
-   "label": "127 MINUTES"
+   "label": "127 MINUTES",
+   "clips": [
+    "pb:165041",
+    "pb:262905"
+   ]
   }
  ],
  "insight": {

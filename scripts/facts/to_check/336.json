@@ -13,25 +13,42 @@
    "text": "Low sounds move at 537 miles per hour, high ones at 559. The thin, cold air does that.",
    "visual": "mars rover",
    "visual2": "sound waves",
-   "label": "559 MPH"
+   "label": "559 MPH",
+   "clips": [
+    "pb:387175",
+    "pb:133686",
+    "pb:15298"
+   ]
   },
   {
    "text": "It snows dry ice there, enough to cross in snowshoes.",
    "visual": "dry ice fog",
    "visual2": "snow falling red",
-   "label": "DRY ICE SNOW"
+   "label": "DRY ICE SNOW",
+   "clips": [
+    "pb:7123"
+   ]
   },
   {
    "text": "The moon Phobos laps Mars so fast that it rises in the west. Then it comes up again, about 11 hours later.",
    "visual": "planet mars surface",
    "visual2": "asteroid space",
-   "label": "RISES IN WEST"
+   "label": "RISES IN WEST",
+   "clips": [
+    "pb:150562",
+    "pb:160399",
+    "pb:150580"
+   ]
   },
   {
    "text": "And one canyon on Mars would stretch from California to New York.",
    "visual": "canyon aerial",
    "visual2": "planet mars",
-   "label": "2,400 MILES"
+   "label": "2,400 MILES",
+   "clips": [
+    "pb:127428",
+    "pb:184344"
+   ]
   }
  ],
  "insight": {
