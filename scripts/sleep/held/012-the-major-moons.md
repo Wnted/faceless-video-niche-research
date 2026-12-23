@@ -1,7 +1,8 @@
 # The Major Moons, One by One
 title: The Major Moons, One Evening at Each | {length} Space Documentary for Sleep
 alt_title: A Slow Visit to the Great Moons, From Ours to Charon | {length} Space Documentary for Sleep
-thumb_text: MOONS, ONE BY ONE
+thumb_text: SOME HIDE OCEANS
+thumb_subject: moons
 order: 12
 intro: Tonight we are going visiting, and we will be in no hurry about it. Each moon on our list gets a single evening, a folding chair, and a line in a small notebook. We begin with the one outside your window and finish at a gray world so far away that the Sun is only a very bright star.
 intro_visual: Earth Moon rising over horizon Apollo

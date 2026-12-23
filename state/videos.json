@@ -483,5 +483,27 @@
    "first_clip": null
   },
   "title": "Only 1% Can Pass This Planets Quiz \ud83d\udcdd"
+ },
+ {
+  "id": "JAHMTIKSFdU",
+  "published": "2026-12-23T18:08:20.929554+00:00",
+  "arms": {
+   "hook": "Number {k} is the hardest",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "challenge",
+   "end_cta": "off",
+   "format": "listfill",
+   "slot": "18-23"
+  },
+  "fp": {
+   "title_pattern": "listfill number k|L1",
+   "hook_layout": "Number {k} is the hardest|challenge",
+   "caption_look": "listfill",
+   "voice": "af_bella",
+   "theme_format": "grape",
+   "first_clip": null
+  },
+  "title": "Guess the Opposites: Number 6 is the hardest \ud83d\udd25"
  }
 ]
