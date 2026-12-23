@@ -1,0 +1,32 @@
+{
+  "file": "facts-20261223-1813.mp4",
+  "title": "What If All the Continents Joined Together? #spacefacts #shorts",
+  "description": "What If All the Continents Joined Together?\n\nIn a NASA climate model one giant continent near the equator leaves Earth with under 2 percent snow and ice.\n\nSources:\nNASA, The Climates of Earth's Next Supercontinent (Geochemistry, Geophysics, Geosystems, 2021): https://ntrs.nasa.gov/citations/20210018702\n\nThe voice is AI narration.\n\n#facts #spacefacts #shorts\nVideo clips: Pixabay.",
+  "category": "space, Earth and extreme nature",
+  "seed": 702732985,
+  "arms": {
+    "voice": "am_michael",
+    "style": "1",
+    "topic": "space, Earth and extreme nature",
+    "title_bar": "hook_card",
+    "labels": "on",
+    "cap_size": "big"
+  },
+  "fp": {
+    "title_pattern": "what if all|L2",
+    "hook_layout": "0",
+    "caption_look": "2+labels",
+    "voice": "am_michael",
+    "theme_format": "1",
+    "first_clip": "pb:276447"
+  },
+  "duration": 52.2,
+  "tiktok_caption": "What If All the Continents Joined Together? \ud83e\udd2f #facts #spacefacts #didyouknow",
+  "tags": [
+    "facts",
+    "space, Earth and extreme nature",
+    "did you know",
+    "shorts"
+  ],
+  "script": "317"
+}
