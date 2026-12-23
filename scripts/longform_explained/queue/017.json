@@ -1,12 +1,13 @@
 {
   "id": "017",
+  "order": 150,
   "style": "scene",
   "topic": "the human body",
   "title": "What Your Body Does When You're Freezing Cold",
   "alt_title": "Why Do You Feel Hot Right Before Freezing to Death?",
   "hook": "You are standing outside, and the wind finds every gap in your coat. Your fingers ache, your jaw starts to shake, and you did not choose any of it. Here is what your body does, step by step, to keep you alive.",
   "hook_text": "YOU'RE FREEZING",
-  "thumb_text": "YOUR BODY FIGHTS COLD",
+  "thumb_text": "YOUR BLOOD PULLS BACK",
   "description": "What your body does when you are freezing cold: cold receptors, narrowing blood vessels, shivering, brown fat, goosebumps, numb fingers, the stages of hypothermia, why some people undress at the end, and how to warm up safely.",
   "tags": [
     "cold",

@@ -1,10 +1,11 @@
 {
  "id": "011",
+ "order": 30,
  "title": "Why Is the Sky Blue, and Why Isn't It Violet?",
  "topic": "science and nature",
  "pattern": "why_question",
  "hook_text": "THE SKY SHOULD BE VIOLET",
- "thumb_text": "Why the Sky Is Blue",
+ "thumb_text": "Your Eyes Trick You",
  "hook": "By the physics, the sky should look violet, not blue. Air scatters violet light even more strongly than blue. And on Mars the colours flip completely, with a butterscotch sky by day and blue sunsets. The real reason we see blue is part physics and part a trick in your own eyes. Here it is.",
  "description": "Why is the sky blue, and not violet? This video explains how sunlight is split, how a Victorian physicist found the rule behind the blue sky, why sunsets turn red, how a volcano made people call the fire brigade, why clouds are white, why Mars has blue sunsets, and the surprising part your own eyes play.",
  "chapters": [

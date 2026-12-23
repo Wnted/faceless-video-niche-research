@@ -1,10 +1,11 @@
 {
  "id": "010",
+ "order": 90,
  "title": "Why Does Time Speed Up as You Get Older?",
  "topic": "psychology and the brain",
  "pattern": "why_question",
  "hook_text": "YOUR SUMMERS ARE GETTING SHORTER",
- "thumb_text": "Why Time Speeds Up",
+ "thumb_text": "Your Second Clock",
  "hook": "When you were eight, one summer felt like forever. Now a whole year disappears in what feels like a few months. Your clock is not lying, but your brain is keeping a second clock, and it runs on something very different from seconds. Once you know what it is, you can slow it down.",
  "description": "Why do the years seem to fly faster as we age? This video explains the proportion theory, a fever experiment from the 1930s, a man who lived in a cave without clocks, the volunteers who were dropped from a tower to test if time slows in fear, and what really makes a year feel long or short.",
  "chapters": [
