@@ -19,7 +19,7 @@ def items():
     for d in ("", "held/"):
         for p in sorted((ROOT / "scripts/sleep").glob(d + "0*.md")):
             e = LS.load_episode(p); yield f"sleep-{e['id'][:3]}", "subject", e["thumb_subject"], e["thumb_text"], e["title"]
-    for g in T.GRIDS: yield f"quiz-{g}", "quiz_grid", g, LQ.GRID_TEXT, ""
+    for g in T.GRIDS: yield f"quiz-{g}", "quiz_grid", T.GRIDS[g], LQ.GRID_TEXT[0], ""
     for v, (st, sub, w) in TB.ROUND2.items(): yield f"live-{v}", st, sub, w, ""
 
 

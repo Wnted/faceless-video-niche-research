@@ -30,7 +30,8 @@ ACCENT = (255, 212, 0)
 GRIDS = {"animals": ("lion", "octopus", "elephant", "owl"), "space": ("ringed_planet", "rocket", "telescope", "satellite"),
          "body": ("brain", "anatomical_heart", "bone", "tooth"), "geography": ("mount_fuji", "world_map", "desert_island", "moai"),
          "history": ("moai", "crown", "crossed_swords", "amphora"), "inventions": ("light_bulb", "bicycle", "telephone", "camera"),
-         "christmas": ("christmas_tree", "snowman", "wrapped_gift", "deer"), "mixed": ("lion", "ringed_planet", "pizza", "crown")}
+         "christmas": ("christmas_tree", "snowman", "wrapped_gift", "deer"), "mixed": ("lion", "ringed_planet", "pizza", "crown"),
+         "mixed2": ("rocket", "owl", "mount_fuji", "bicycle"), "mixed3": ("moai", "brain", "elephant", "telephone")}
 TILES = [(226, 48, 62), (24, 140, 220), (22, 160, 96), (70, 40, 130)]
 LAST_BOXES = []  # (left, top, right, bottom) of every line of text in the last thumbnail, for the tests
 
@@ -94,6 +95,7 @@ def _punch(im):
 
 def _lines(d, text, size, max_w, max_lines):
     f, lines = R.wrap(d, text, "Black", size, max_w, max_lines, min_size=70)
+    while f.size > 24 and any(d.textlength(l, font=f) > max_w for l in lines): f = R.font("Black", f.size - 4)  # one very long word
     return f, lines
 
 
@@ -210,6 +212,13 @@ def find_subject(spec, tmp=None):
         for p in (SUBJECTS / f"{x}.webp", SUBJECTS.parent.parent / x, Path(x)):
             if p.is_file(): return p
     return None
+
+
+def grid_for(theme, n):
+    """Four pictures for episode n: another one is hidden every time, and the mixed episode has three sets, so that uploads
+    in a row do not look the same. n = the episode number."""
+    if theme not in GRIDS: theme = ("mixed", "mixed2", "mixed3")[n % 3]
+    k = n % 4; return GRIDS[theme][k:] + GRIDS[theme][:k]
 
 
 def check_subject(spec, words):

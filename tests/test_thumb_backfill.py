@@ -120,13 +120,14 @@ def test_dry_must_be_plan_or_false(tmp_path):
         TB.run("quiz", "true", tmp_path / "out", yt=FakeYT(), path=_state(tmp_path, RECS), frame_fn=no_frame)
 
 
-def _five(ch): return [dict(r) for r in json.loads((ROOT / "state" / f"videos_{ch}_long.json").read_text())]
+def _five(ch):  # the real records, but still live and without round 2, whatever report.py or the backfill wrote since
+    return [{k: v for k, v in r.items() if r["id"] not in TB.ROUND2 or k not in ("thumb_round", "dead")} for r in json.loads((ROOT / "state" / f"videos_{ch}_long.json").read_text())]
 
 
 def test_round2_sets_the_five_live_videos_once_and_never_again(tmp_path):
     calls = []
     for ch, want in (("quiz", {"bQq_ktoKkbQ", "alTppdOlvhk"}), ("facts", {"TazmYvCIlg4", "ZEbYhM6pZ-0", "_s57BpzHYS0"})):
-        recs = [{k: v for k, v in r.items() if k != "thumb_round"} for r in _five(ch)]; p, yt = _state(tmp_path, recs, f"videos_{ch}_long.json"), FakeYT()
+        recs = _five(ch); p, yt = _state(tmp_path, recs, f"videos_{ch}_long.json"), FakeYT()
         frames = lambda *a: (_ for _ in ()).throw(AssertionError("asked for YouTube's still"))
         plan = TB.run(ch, "plan", tmp_path / "plan", yt=yt, path=p, frame_fn=frames, setter=setter, rnd=2)
         assert set(plan["rendered"]) == want and yt.calls == [] and json.loads(p.read_text()) == recs
@@ -136,6 +137,12 @@ def test_round2_sets_the_five_live_videos_once_and_never_again(tmp_path):
             if x["id"] in want: assert x["thumb_round"] == 2 and x["thumb_set"] == "2026-12-24" and x["arms"]["thumb_style"] == TB.ROUND2[x["id"]][0]
         for rnd in (1, 2): assert TB.run(ch, "false", tmp_path / "out", yt=yt, path=p, frame_fn=no_frame, setter=setter, rnd=rnd)["set"] == []  # no second write
     assert sorted(calls) == sorted(TB.ROUND2) and len(calls) == 5
+
+
+def test_only_writes_the_named_videos(tmp_path):
+    p, yt = _state(tmp_path, _five("facts"), "videos_facts_long.json"), FakeYT()
+    r = TB.run("facts", "false", tmp_path / "out", yt=yt, path=p, setter=setter, rnd=2, only=["_s57BpzHYS0"])
+    assert r["set"] == yt.calls == ["_s57BpzHYS0"]
 
 
 def test_round2_keeps_the_live_thumbnail_when_the_picture_is_missing(tmp_path, monkeypatch):

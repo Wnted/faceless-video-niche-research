@@ -18,7 +18,7 @@ a clean picture instead of YouTube's still, which already had text. Each is set 
 --dry plan (default): render only, no YouTube client, no state change.
 --dry false: yt.thumbnails().set(...) per video; on success record["thumb_set"] = <iso date> (+ arms.thumb_style when it
 was missing). Fail soft per video (::warning:: and continue). The workflow commits state with scripts/push_state.sh.
-Usage: python tools/thumb_backfill.py quiz|facts [--round 1|2] [--dry plan|false] [--out out/thumb-backfill]
+Usage: python tools/thumb_backfill.py quiz|facts [--round 1|2] [--dry plan|false] [--only id,id] [--live] [--out out/thumb-backfill]
 """
 import argparse, datetime as dt, json, re, sys, urllib.request, zlib
 from pathlib import Path
@@ -167,7 +167,7 @@ def set_thumb(yt, vid, jpg):
 
 
 def run(ch, dry="plan", out="out/thumb-backfill", yt=None, path=None, frame_fn=yt_frame, setter=set_thumb, today=None,
-        before=VERIFIED, rnd=1):
+        before=VERIFIED, rnd=1, only=()):
     """Returns {"rendered": [...], "set": [...], "failed": [...]}."""
     path = Path(path or state_path(ch))
     out = Path(out) / ch; out.mkdir(parents=True, exist_ok=True)
@@ -176,6 +176,7 @@ def run(ch, dry="plan", out="out/thumb-backfill", yt=None, path=None, frame_fn=y
     if dry not in ("plan", "false"):
         raise SystemExit(f"--dry must be plan or false, not {dry!r}")
     items = todo2(records) if rnd == 2 else todo(records, before)
+    if only: items = [r for r in items if r["id"] in only]
     print(f"thumb_backfill {ch}: {len(items)} of {len(records)} records need a custom thumbnail (round {rnd}, dry={dry}" + ("" if rnd == 2 else f", published < {before}") + ")")
     if dry == "false" and items and yt is None:
         import os
@@ -214,8 +215,12 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "out" / "thumb-backfill"))
     ap.add_argument("--before", default=VERIFIED, help="only videos published before this ISO date/time (default: verification day)")
     ap.add_argument("--round", type=int, default=1, choices=[1, 2], help="2 = the new thumbnails of ROUND2")
+    ap.add_argument("--only", default="", help="comma separated video ids (write an id that starts with - as --only=-id); empty = all")
+    ap.add_argument("--live", action="store_true", help="also save the thumbnail that is live now as <id>-live.jpg, to compare")
     a = ap.parse_args()
-    run(a.channel, a.dry, a.out, before=a.before, rnd=a.round)
+    res = run(a.channel, a.dry, a.out, before=a.before, rnd=a.round, only=[x.strip() for x in a.only.split(",") if x.strip()])
+    if a.live:
+        for vid in res["rendered"]: yt_frame(vid, Path(a.out) / a.channel / f"{vid}-live.jpg")
 
 
 if __name__ == "__main__":

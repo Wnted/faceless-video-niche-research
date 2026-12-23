@@ -49,10 +49,12 @@ def shot(name, sec, disc, fade=0):
 def cut(im, l, t, r, b): return im.crop((int(l * im.width), int(t * im.height), int(r * im.width), int(b * im.height)))
 
 
-def fade_sides(im, px=150):
+def fade_out(im, start=.5):
+    """Fades along an ellipse, so a glow that runs out of the frame ends in a rounded tip and not in an upright edge."""
     import numpy as np
     from PIL import Image
-    a = np.asarray(im).copy(); x = np.arange(im.width); a[..., 3] = a[..., 3] * np.clip(np.minimum(x, im.width - 1 - x) / px, 0, 1)
+    a = np.asarray(im).copy(); y, x = np.mgrid[0:im.height, 0:im.width]; q = np.hypot((x / (im.width - 1) - .5) * 2, (y / (im.height - 1) - .5) * 1.6)
+    t = np.clip((1 - q) / (1 - start), 0, 1); a[..., 3] = a[..., 3] * t ** 2.2
     return Image.fromarray(a, "RGBA")
 
 
@@ -67,10 +69,9 @@ def pack(src):
             im = Image.open(Path(src) / "emoji" / f"{n}.png").convert("RGBA"); im = im.resize((768, 768), Image.BICUBIC)
             im.putalpha(im.getchannel("A").point(lambda v: max(0, min(255, int((v - 128) * 3 + 128))))); ims[n] = im
     ims["black_hole"] = shot("black_hole", 3, (.5, .525, .104, .185), 170); ims["saturn"] = shot("saturn", 1, (.4865, .481, .136, .253))
-    ims["black_hole"] = fade_sides(cut(ims["black_hole"], .17, .16, .83, .88)); ims["saturn"] = ImageEnhance.Color(cut(ims["saturn"], .12, .10, .87, .99)).enhance(1.6)
-    if "voyager" in ims: ims["voyager"] = cut(ims["voyager"], 0, 0, 1, .80)  # one thin antenna runs out of the picture
+    ims["black_hole"] = fade_out(cut(ims["black_hole"], .23, .165, .77, .885)); ims["saturn"] = ImageEnhance.Color(cut(ims["saturn"], .12, .10, .87, .99)).enhance(1.6)
     for name, im in ims.items():
-        box = im.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox()
+        box = im.getchannel("A").point(lambda v: 255 if v > (2 if name == "black_hole" else 12) else 0).getbbox()  # the glow has to reach zero, 12 left a visible edge
         im.crop(box).save(OUT / f"{name}.webp", quality=90, method=6)
         print(name, im.crop(box).size)
 
@@ -299,7 +300,7 @@ def voyager():
     truss((.8, 0, -.45), (3.6, 0, -.75)); box(white, (.6, .5, .5), (3.55, 0, -.8)); cyl(dark, .16, .5, (3.75, -.35, -.8), (math.pi / 2, 0, 0)); box(gold, (.4, .4, .3), (2.3, 0, -.75))
     truss((-.8, 0, -.45), (-2.2, 0, -.6))
     for i in range(3): cyl(dark, .24, .62, (-2.3 - i * .68, 0, -.62), (0, math.pi / 2, 0), bevel=.03); ring(grey, .25, .03, (-2.0 - i * .68, 0, -.62), (0, math.pi / 2, 0))
-    rod(grey, (-.6, .6, -.5), (-3.2, 3.4, 1.6), .03); rod(grey, (-.4, -.8, -.6), (-1.7, -2.4, -2.2), .03)
+    rod(grey, (-.6, .6, -.5), (-2.3, 2.4, .85), .03); rod(grey, (-.4, -.8, -.6), (-1.15, -1.75, -1.5), .03)
     root = bpy.data.objects.new("root", None); bpy.context.collection.objects.link(root)
     for o in list(bpy.context.collection.objects):
         if o is not root and o.type == "MESH": o.parent = root

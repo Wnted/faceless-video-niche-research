@@ -52,12 +52,32 @@ def test_the_next_explained_videos_and_every_sleep_episode_have_a_subject():
 @pytest.mark.parametrize("grid", sorted(T.GRIDS))
 def test_quiz_grid(tmp_path, grid):
     import longform_quiz as L
-    for words in (L.GRID_TEXT, L.GRID_TEXT_ES):
+    for words in L.GRID_TEXT + L.GRID_TEXT_ES:
         assert T.try_subject(tmp_path / "q.jpg", grid, words, style="quiz_grid", strict=True) == "quiz_grid"; file_ok(tmp_path / "q.jpg")
         b = boxes_ok(); assert len(b) == len(words.split()) + 1  # the words and one "?"
-    for t in list(titles.QUIZ.values()) + list(titles.QUIZ_MIX.values()): assert len(CE.content_words(L.GRID_TEXT) & CE.content_words(t)) <= 1
+    for t in list(titles.QUIZ.values()) + list(titles.QUIZ_MIX.values()): assert max(len(CE.content_words(w) & CE.content_words(t)) for w in L.GRID_TEXT) <= 1
     a = np.asarray(Image.open(tmp_path / "q.jpg").convert("RGB")).astype(int)
     assert (np.abs(a - T.TILES[0]).sum(-1) < 40).mean() > .02 and (np.abs(a - T.TILES[3]).sum(-1) < 40).mean() > .02
+
+
+def test_quiz_uploads_in_a_row_differ():
+    import longform_quiz as L
+    for theme in (*T.GRIDS, None):
+        looks = [(T.grid_for(theme, n), L.GRID_TEXT[n % 2]) for n in range(1, 13)]
+        assert all(a[0] != b[0] and a[0][3] != b[0][3] for a, b in zip(looks, looks[1:])) and all(len(set(g)) == 4 for g, _ in looks)
+    assert len({T.grid_for(None, n) for n in range(12)}) == 12
+
+
+def test_a_dry_themed_quiz_with_a_missing_picture_fails_and_does_not_become_a_mixed_episode(monkeypatch, tmp_path):
+    import longform_quiz as L, quiz_theme as QT
+    monkeypatch.delenv("TEST", raising=False); monkeypatch.setattr(QT, "next_themes", lambda **k: ["space"])
+    monkeypatch.setattr(L, "make_themed", lambda *a: (_ for _ in ()).throw(T.SubjectError("no picture")))
+    monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path), "--len", "std"])
+    with pytest.raises(T.SubjectError): L.main()
+
+
+def test_one_very_long_word_stays_in_the_frame(tmp_path):
+    for style in ("frame", "split"): T.make(tmp_path / "t.jpg", "Electroencephalographically Speaking", style, None, 50); boxes_ok()
 
 
 def test_every_quiz_theme_has_its_own_grid():
