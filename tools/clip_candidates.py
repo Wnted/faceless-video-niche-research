@@ -278,8 +278,8 @@ def render(a):
     for id_ in a.ids:
         sc = json.loads(find("shorts", id_, a.channel).read_text(encoding="utf-8"))
         if pins.get(id_): sc = with_pins(sc, pins[id_])
-        t0 = time.time(); d = facts.build(sc, "am_michael", 0, out / f"{id_}.mp4", tts, 1234, badge=None, cta=False)
-        res[id_] = {"video_s": round(d, 1), "render_s": round(time.time() - t0, 1)}; print("rendered", id_, res[id_], flush=True)
+        t0 = time.time(); d = facts.build(sc, "bf_emma", 0, out / f"{id_}.mp4", tts, 1234, badge=None, cta=False, labels="on", visual_3d="on")
+        res[id_] = {"video_s": round(d, 1), "render_s": round(time.time() - t0, 1)}; print("rendered", id_, res[id_], facts.LAST_3D, flush=True); __import__("subprocess").run(["ffmpeg","-v","error","-y","-i",str(out/f"{id_}.mp4"),"-vf","fps=1.5,scale=216:-2,tile=10x5","-frames:v","1",str(out/f"{id_}-dense.jpg")])
         if hasattr(facts, "LAST_CLIPS"):
             want = {s for x in [sc.get("hook_clips", [])] + [l.get("clips", []) for l in sc["lines"]] for s in x}
             got = [r["spec"] for r in facts.LAST_CLIPS]; res[id_].update(pinned=sorted(want), shown=got, only_pins=set(got) <= want, clips=facts.LAST_CLIPS)

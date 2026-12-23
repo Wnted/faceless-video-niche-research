@@ -13,25 +13,44 @@
    "text": "They both circle a shared point, on average about 29,000 miles above the Sun's surface.",
    "visual": "sun surface close up",
    "visual2": "solar system planets orbit sun",
-   "label": "29,000 MILES"
+   "label": "29,000 MILES",
+   "clips": [
+    "pb:108295",
+    "pb:225937",
+    "pb:72540"
+   ]
   },
   {
    "text": "Its hail is slush. Scientists think storms there drop balls of ammonia and water, wrapped in a shell of ice.",
    "visual": "planet jupiter clouds",
    "visual2": "hailstones falling",
-   "label": "SLUSH HAIL"
+   "label": "SLUSH HAIL",
+   "clips": [
+    "pb:55982",
+    "pb:39332",
+    "pb:11579"
+   ]
   },
   {
    "text": "At its north pole, eight giant cyclones circle a ninth.",
    "visual": "hurricane eye from space",
    "visual2": "planet jupiter clouds",
-   "label": "8 AROUND 1"
+   "label": "8 AROUND 1",
+   "clips": [
+    "pb:24372",
+    "pb:272874"
+   ]
   },
   {
    "text": "And Jupiter's magnetic tail is so long that it reaches all the way out to the orbit of Saturn.",
    "visual": "planet saturn",
    "visual2": "magnetic field lines",
-   "label": "REACHES SATURN"
+   "label": "REACHES SATURN",
+   "clips": [
+    "pb:42691",
+    "pb:161333",
+    "pb:74916"
+   ]
   }
  ],
  "insight": {
