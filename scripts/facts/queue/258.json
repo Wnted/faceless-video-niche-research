@@ -1,0 +1,79 @@
+{
+ "id": "258",
+ "topic": "space, Earth and extreme nature",
+ "title": "Sunsets on Mars Are Blue",
+ "hook": "On Mars, the sunset is blue.",
+ "hook_text": "MARS SUNSETS ARE BLUE",
+ "hook_visual": "blue sunset mars",
+ "claim": "Sunsets on Mars are blue",
+ "lines": [
+  {
+   "text": "NASA's Curiosity rover photographed it in color in 2015. The sky glows blue around the setting Sun.",
+   "visual": "mars rover",
+   "label": "2015"
+  },
+  {
+   "text": "The fine Martian dust is just the right size to let blue light through, and keep it close to the Sun.",
+   "visual": "mars sunset blue sun",
+   "label": "FINE DUST"
+  },
+  {
+   "text": "The rest of the sky turns yellow to orange, because the dust scatters those colors all over it.",
+   "visual": "mars surface sky rover"
+  },
+  {
+   "text": "And the Sun itself looks smaller. Mars is about one and a half times farther out, so the Sun is only two thirds as wide.",
+   "visual": "mars sunset curiosity rover",
+   "label": "2/3 AS WIDE"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Mars orbits at 1.5 times Earth's distance from the Sun. Apparent width = 1 / 1.5 = 0.67, about two thirds."
+ },
+ "sources": [
+  {
+   "name": "NASA, What does a sunrise or sunset look like on Mars?",
+   "url": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/",
+   "lines": [
+    0,
+    2,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Photojournal, Sunset in Mars' Gale Crater (Curiosity, April 15, 2015)",
+   "url": "https://science.nasa.gov/photojournal/sunset-in-mars-gale-crater/",
+   "lines": [
+    0,
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Mars facts (1.5 astronomical units from the Sun)",
+   "url": "https://science.nasa.gov/mars/facts/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every listed source opened and the passage read",
+  "changed": [
+   "line 3: 'The rest of the sky turns yellow and orange. That's the opposite of a sunset on Earth.' -> 'The rest of the sky turns yellow to orange, because the dust scatters those colors all over it.'",
+   "sources not opened and replaced: https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/"
+  ],
+  "changed_pass_1": [
+   "volcano and canyon lines cut (NASA pages give conflicting heights for Olympus Mons)",
+   "insight added",
+   "generic desert visuals replaced by Mars visuals"
+  ],
+  "note": "NASA adds that with less dust in the air the blue is more muted."
+ }
+}

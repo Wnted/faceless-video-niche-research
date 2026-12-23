@@ -5,19 +5,19 @@
  "pattern": "what_if",
  "hook_text": "11 DAYS WITHOUT SLEEP",
  "thumb_text": "No Sleep for 11 Days",
- "hook": "In 1964, a seventeen year old stayed awake for eleven days straight for a school science fair. By day four, he believed he was a famous football player. But the strangest discovery was not what broke in his brain. It was what your brain secretly does every night, that he skipped.",
- "description": "What really happens when a human stops sleeping? This video follows Randy Gardner's 11 day record, the radio host who saw things that were not there, the lab rats that never woke up, and the 2013 mouse study suggesting that the brain cleans itself much faster during sleep, and why scientists still argue about it.",
+ "hook": "In 1964, a seventeen year old stayed awake for eleven days straight for a school science fair. By the end, he lost his way in the middle of a simple sum. But the strangest discovery was not what broke in his brain. It was what your brain secretly does every night, that he skipped.",
+ "description": "What really happens when a human stops sleeping? This video follows Randy Gardner's 11 day record, the radio host who saw things that were not there, the lab rats that died without sleep, and the 2013 mouse study suggesting that the brain cleans itself much faster during sleep, and why scientists still argue about it.",
  "chapters": [
   {
    "heading": "The science fair experiment",
    "lines": [
     {
-     "text": "In late December 1963, two high school students in San Diego were looking for a science fair project that nobody could ignore.",
+     "text": "In December 1963, a high school student in San Diego started a science fair project that nobody could ignore.",
      "visual": "science fair",
      "visual2": "high school"
     },
     {
-     "text": "One of them, Randy Gardner, had an idea. He would try to beat the world record for staying awake.",
+     "text": "His name was Randy Gardner. He was seventeen, and he wanted to beat the world record for staying awake.",
      "visual": "teenager",
      "visual2": "alarm clock"
     },
@@ -27,52 +27,52 @@
      "visual2": "clock face"
     },
     {
-     "text": "His friends took turns watching him, to make sure he never dozed off. They played basketball, went bowling and drove around town.",
-     "visual": "basketball court",
-     "visual2": "bowling alley"
+     "text": "Two of his classmates kept a log. A Navy doctor named John Ross kept an eye on his health.",
+     "visual": "writing in notebook",
+     "visual2": "doctor checking patient"
     },
     {
-     "text": "After a few days, news spread. A young sleep researcher from Stanford University named William Dement drove down to watch.",
+     "text": "News spread, and sleep researchers travelled to San Diego. One of them was William Dement from Stanford University.",
      "visual": "newspaper",
      "visual2": "university campus"
     },
     {
-     "text": "He stayed with Randy through the final days. Dement later wrote that, near the end, the exhausted teenager still beat him at pinball.",
+     "text": "Dement reported that on the tenth day, the exhausted teenager could still beat him at pinball. To him, Randy seemed to be coping well.",
      "visual": "pinball machine",
      "visual2": "reporters"
     },
     {
-     "text": "Dement had a worry. Nobody really knew if extreme sleep loss could kill a human, or cause lasting damage.",
+     "text": "Randy wanted to prove that bad things did not happen if you went without sleep. But there was real concern that he might never be the same again.",
      "visual": "doctor worried",
      "visual2": "hospital corridor"
     },
     {
-     "text": "The first changes came quickly. By day two, Randy had trouble focusing his eyes and could not name ordinary objects by touch.",
+     "text": "But the doctor saw something else. Randy became moody. He had trouble concentrating, and his short term memory began to fail.",
      "visual": "tired eyes",
      "visual2": "blurry vision"
     },
     {
-     "text": "By day four, he became moody and confused. He saw a street sign and thought it was a person.",
-     "visual": "street sign",
-     "visual2": "foggy street"
+     "text": "And it got stranger. Ross also reported paranoia, and hallucinations. Randy was seeing things that were not there.",
+     "visual": "foggy street",
+     "visual2": "dark shadow"
     },
     {
-     "text": "Then came the strangest moment. He became convinced he was Paul Lowe, a well known American football player at the time.",
-     "visual": "american football",
-     "visual2": "football player"
+     "text": "On the eleventh day, he was asked to start at one hundred and keep taking away seven. He got as far as sixty five, and stopped.",
+     "visual": "numbers on blackboard",
+     "visual2": "calculator"
     },
     {
-     "text": "By the end, he often could not finish a sentence. He would start, forget what he was saying, and stop.",
+     "text": "They asked him why he had stopped. He said he had forgotten what he was doing.",
      "visual": "confused man",
      "visual2": "person forgetting"
     },
     {
-     "text": "On January 8, 1964, after about 264 hours, he finally went to sleep. He had stayed awake for eleven days.",
+     "text": "In January 1964, after about 264 hours, he finally went to sleep. He had stayed awake for eleven days.",
      "visual": "sleeping teenager",
      "visual2": "bed"
     },
     {
-     "text": "He then slept for about fourteen hours, and woke up feeling surprisingly normal.",
+     "text": "He then slept for almost fifteen hours, and woke up feeling like his normal self.",
      "visual": "morning sunlight",
      "visual2": "waking up"
     },
@@ -92,7 +92,7 @@
      "visual2": "microphone"
     },
     {
-     "text": "In 1959, he stayed awake for 201 hours inside a glass booth in Times Square, while doctors watched him.",
+     "text": "In 1959, he stayed awake for 201 hours, much of it in a glass booth in Times Square, while doctors watched him.",
      "visual": "times square",
      "visual2": "glass booth"
     },
@@ -102,17 +102,17 @@
      "visual2": "hallucination"
     },
     {
-     "text": "He saw cobwebs in his shoes. He believed a doctor's suit was made of furry worms. He thought people were plotting against him.",
-     "visual": "spider web",
-     "visual2": "dark shadow"
+     "text": "The visions began after about seventy two hours. He also became depressed. Eventually, he stopped making sense.",
+     "visual": "dark shadow",
+     "visual2": "clock night"
     },
     {
-     "text": "Near the end, he did not seem sure who he was. Doctors needed stimulants to keep him going.",
+     "text": "For the last 66 hours, the scientists and doctors around him gave him drugs to help him stay awake.",
      "visual": "doctor injection",
      "visual2": "hospital"
     },
     {
-     "text": "The two stories are very different. Randy was seventeen and surrounded by friends. Tripp was older, on air, and on stimulants. Dement later said the drugs were a likelier cause of his visions than the lack of sleep.",
+     "text": "The two stories are very different. Randy was seventeen and took no stimulants. Tripp was thirty two, on air every day, and on drugs near the end. That makes it hard to say what the lost sleep alone did to him.",
      "visual": "two portraits",
      "visual2": "comparison"
     },
@@ -137,7 +137,7 @@
    "heading": "The brain takes over",
    "lines": [
     {
-     "text": "Dement noticed something important while watching Randy. The boy kept slipping into very short moments of sleep.",
+     "text": "Sleep researchers have noticed something important about people who stay awake for too long. They keep slipping into very short moments of sleep.",
      "visual": "eyes closing",
      "visual2": "head nodding"
     },
@@ -232,12 +232,12 @@
      "visual2": "sick animal"
     },
     {
-     "text": "Within about two to four weeks, the sleepless rats died. The researchers could not find one single organ that had failed.",
+     "text": "Within 11 to 32 days, all of the sleepless rats in one study had died, or were so close to death that they were put down. The researchers found no physical cause of death in their bodies.",
      "visual": "empty cage",
      "visual2": "sad lab"
     },
     {
-     "text": "Decades later, scientists are still arguing about what killed them.",
+     "text": "One suspicion was that without sleep, the rats could no longer control their body heat.",
      "visual": "question mark",
      "visual2": "microscope lab"
     },
@@ -247,7 +247,7 @@
      "visual2": "medical scan"
     },
     {
-     "text": "It was described in 1986 in an Italian family. A faulty protein slowly damages a part of the brain called the thalamus, which helps control sleep.",
+     "text": "It was first described in 1986, by doctors in Italy. A faulty protein slowly damages a part of the brain called the thalamus, which helps control sleep.",
      "visual": "brain model",
      "visual2": "family photo"
     },
@@ -257,7 +257,7 @@
      "visual2": "medical monitor"
     },
     {
-     "text": "Pause on that. Sleep is not a luxury that we add on top of life. For a mammal, it is as necessary as food.",
+     "text": "Pause on that. Sleep is not a luxury that we add on top of life. For those rats, it was as necessary as food.",
      "visual": "dinner table",
      "visual2": "sleeping cat"
     },
@@ -287,7 +287,7 @@
      "visual2": "research paper"
     },
     {
-     "text": "Working with mice, they found that fluid flows through the brain along channels around blood vessels, flushing waste away.",
+     "text": "Working with mice, they had found that fluid flows through the brain along channels around blood vessels, and seems to flush waste away.",
      "visual": "blood vessels",
      "visual2": "flowing water"
     },
@@ -337,22 +337,22 @@
    "heading": "The final answer",
    "lines": [
     {
-     "text": "When Randy Gardner finally slept, his brain did something clever. It did not try to pay back every lost hour.",
+     "text": "When Randy Gardner finally slept, his brain did something clever. It did not try to pay back every lost hour. After the first long sleep, the next night was only about ten and a half hours.",
      "visual": "peaceful sleep",
      "visual2": "dark bedroom"
     },
     {
-     "text": "Instead, the first nights of recovery were rich in the deepest stages of sleep. The brain went straight for the most important repairs.",
+     "text": "Instead, his recovery sleep held extra deep sleep and extra dreaming sleep. It is as if the brain went straight for the kinds of sleep it had missed most.",
      "visual": "sleep stages",
      "visual2": "brain waves"
     },
     {
-     "text": "Within a few days, his sleep pattern looked mostly normal again. He finished high school and lived a regular life.",
-     "visual": "graduation",
-     "visual2": "young man"
+     "text": "After about four days, he was functioning normally again.",
+     "visual": "morning sunlight",
+     "visual2": "waking up"
     },
     {
-     "text": "Decades later, though, he said he had struggled with insomnia, and he sometimes wondered if the experiment had played a part.",
+     "text": "Decades later, though, he said he had developed serious insomnia, and he blamed the experiment for it.",
      "visual": "night window",
      "visual2": "sleepless"
     },
@@ -362,7 +362,7 @@
      "visual2": "clock ticking"
     },
     {
-     "text": "That is the real answer to the question in the title. You cannot truly stop sleeping. If you try, your brain will grab sleep in seconds, whether you are in a booth, on a bowling lane, or behind the wheel.",
+     "text": "That is the real answer to the question in the title. You cannot truly stop sleeping. If you try, your brain will grab sleep in seconds, whether you are in a glass booth, in a classroom, or behind the wheel.",
      "visual": "car night",
      "visual2": "highway lights"
     },
@@ -402,7 +402,11 @@
   "Miao, A. et al., Brain clearance is reduced during sleep and anesthesia, Nature Neuroscience, 2024",
   "Shokri Kojori, E. et al., PNAS, 2018",
   "Yoo, S. S. et al., The human emotional brain without sleep, Current Biology, 2007",
-  "Lugaresi, E. et al., Fatal familial insomnia, New England Journal of Medicine, 1986"
+  "Lugaresi, E. et al., Fatal familial insomnia, New England Journal of Medicine, 1986",
+  "Everson, C. A. et al., Sleep deprivation in the rat: III. Total sleep deprivation, Sleep, 1989",
+  "Sleep Advances, 2025 (PMC11983271), a sleep researcher on the Gardner vigil and recovery sleep",
+  "Hirshkowitz, M. et al., National Sleep Foundation sleep duration recommendations, Sleep Health, 2015",
+  "Wikipedia, Randy Gardner sleep deprivation experiment and Peter Tripp"
  ],
  "tags": [
   "sleep",

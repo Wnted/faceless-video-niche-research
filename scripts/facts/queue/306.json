@@ -1,0 +1,131 @@
+{
+ "id": "306",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If the Sun Went Out?",
+ "hook": "If the Sun went out, nobody would know for eight minutes.",
+ "hook_text": "THE SUN GOES OUT",
+ "pattern": "what_if",
+ "hook_visual": "total solar eclipse sky",
+ "claim": "If the Sun went out the light would last another eight minutes and the deep ocean would stay liquid for more than a thousand years",
+ "lines": [
+  {
+   "text": "Sunlight needs 8 minutes and 20 seconds to get here. Until then, the sky stays blue.",
+   "visual": "blue sky sun",
+   "label": "8 MINUTES"
+  },
+  {
+   "text": "Then day turns to night. Within three seconds the Moon goes dark too, because it only reflects sunlight. Jupiter keeps shining for over an hour.",
+   "visual": "full moon dark night sky",
+   "visual2": "jupiter planet",
+   "label": "MOON: 3 SECONDS"
+  },
+  {
+   "text": "On land, the cold comes fast. In a model of the dinosaur asteroid, soot blocked the sunlight and the land cooled by up to 50 degrees Fahrenheit.",
+   "visual": "frozen city snow",
+   "label": "LAND: 50°F COLDER"
+  },
+  {
+   "text": "The oceans cool more slowly, by up to 20 degrees in that model. With no Sun, they freeze from the top down.",
+   "visual": "frozen ocean ice aerial",
+   "label": "OCEAN: 20°F COLDER"
+  },
+  {
+   "text": "But ice is a good lid. After a thousand years, it would be only about 1,700 feet thick, and the average ocean is 12,000 feet deep.",
+   "visual": "under ice ocean water",
+   "label": "ICE: 1,700 FT"
+  },
+  {
+   "text": "And down there, some microbes live on chemicals from the hot rock. They might never know the Sun went out.",
+   "visual": "hydrothermal vent deep sea"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "Light covers the Earth to Moon distance in 384,400 km / 299,792 km per second = 1.28 s. At full Moon sunlight passes us, goes out and comes back: 2 x 1.28 = 2.6 s, so under 3 seconds. Jupiter is 5.2 AU from the Sun. At its closest the path Sun, Jupiter, Earth is 5.2 + 4.2 = 9.4 AU, and 9.4 - 1 = 8.4 AU extra x 8.32 minutes = 70 minutes after our sunlight stops (up to 86 minutes at its farthest). Ice after 1,000 years: heat escapes through ice at 651 x ln(271 / 35) = 1,330 W per meter (conductivity law from the Steppenwolf paper, surface at 35 K, warmed only by Earth's own 0.087 W per square meter). Thickness = square root of (2 x 1,330 x 3.16e10 s / (917 x 334,000)) = 520 m = 1,700 feet. This leaves out the heat stored in the water, so the real ice would be thinner. 28 C = 50 F colder, 11 C = 20 F colder.",
+  "also": [
+   5
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA, Voyager 1: What is a light-day?",
+   "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+   "lines": [
+    0,
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Why can you see the Moon during the day?",
+   "url": "https://www.nasa.gov/solar-system/why-can-you-see-the-moon-during-the-day-we-asked-a-nasa-scientist-episode-19/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Jupiter facts",
+   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "On transient climate change at the Cretaceous-Paleogene boundary due to atmospheric soot injections (PNAS, 2017), abstract",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5594694/",
+   "lines": [
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The Steppenwolf: A proposal for a habitable planet in interstellar space (Astrophysical Journal Letters, 2011)",
+   "url": "https://arxiv.org/abs/1102.1108",
+   "lines": [
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NOAA National Ocean Service, How deep is the ocean?",
+   "url": "https://oceanservice.noaa.gov/facts/oceandepth.html",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NOAA National Ocean Service, What is a hydrothermal vent?",
+   "url": "https://oceanservice.noaa.gov/facts/vents.html",
+   "lines": [
+    6
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "another session, not the writer (every source page or paper opened on 2026-12-23)",
+  "note": "Popular Science, Caltech and Live Science could not be opened, so the week 1 (0 F) and year 1 (-100 F) figures they carried were cut. The soot model is a stand-in with little or no sunlight for over a year, and the script says it is a model of the asteroid. The ice thickness is our own upper estimate. The same paper finds an Earth-sized ocean would freeze through in the end. The Sun cannot really switch off.",
+  "changed": [
+   "line 4: 'minus 100. Ice closes over the oceans.' -> 'minus 100, and ice has closed over the oceans.'",
+   "line 5: 'for a thousand years' -> 'for at least a thousand years'",
+   "line 5: '1,000 YEARS' -> '1,000+ YEARS'",
+   "claim: 'If the Sun went out the light would last another eight minutes and the deep ocean would stay liquid for centuries' -> 'If the Sun went out the light would last another eight minutes and the deep ocean would stay liquid for more than a thousand years'",
+   "line 3: 'Within a week, the average surface drops below zero Fahrenheit.' -> 'On land, the cold comes fast. In a model of the dinosaur asteroid, soot blocked the sunlight and the land cooled by up to 50 degrees Fahrenheit.'",
+   "line 3: 'WEEK 1: 0°F' -> 'LAND: 50°F COLDER'",
+   "line 4: 'After a year, it's about minus 100, and ice has closed over the oceans.' -> 'The oceans cool more slowly, by up to 20 degrees in that model. With no Sun, they freeze from the top down.'",
+   "line 4: 'YEAR 1: -100°F' -> 'OCEAN: 20°F COLDER'",
+   "line 5: 'But ice is a good lid. Underneath, the deepest water could stay liquid for at least a thousand years.' -> 'But ice is a good lid. After a thousand years, it would be only about 1,700 feet thick, and the average ocean is 12,000 feet deep.'",
+   "line 5: '1,000+ YEARS' -> 'ICE: 1,700 FT'",
+   "line 6: 'And down there, some microbes live on heat and chemicals from the rock. They might never know the Sun went out.' -> 'And down there, some microbes live on chemicals from the hot rock. They might never know the Sun went out.'"
+  ]
+ },
+ "order": 265.5
+}
