@@ -62,6 +62,16 @@ jobs:
         if: env.TEST == 'true' || env.DRY == 'true'
         uses: actions/upload-artifact@v4
         with: {name: longform-quiz-test, path: "out/*", retention-days: 7}
+      - name: TEMP review copy as a draft release
+        if: env.DRY == 'true' && env.TEST != 'true'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cd out; F=$(ls longquiz-*.mp4); D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $F)
+          ffmpeg -loglevel error -y -i $F -frames:v 1 f0.png
+          ffmpeg -loglevel error -y -i $F -vf "fps=1/$(python3 -c "print($D/20.01)"),scale=960:-1,tile=2x10" -frames:v 1 sheet.jpg
+          ffmpeg -hide_banner -i $F -vn -af "silencedetect=n=-32dB:d=0.3,ebur128=framelog=quiet:peak=true" -f null - 2> audio.log || true
+          ffmpeg -loglevel error -y -i $F -vf scale=854:-2 -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 96k review.mp4
+          gh release create "quiz-dry-$GITHUB_RUN_ID" review.mp4 f0.png sheet.jpg audio.log longquiz-*.jpg longquiz-*.json --draft --title "quiz dry $GITHUB_RUN_ID" --notes "review files, safe to delete"
       - name: Upload to YouTube
         if: env.TEST != 'true' && env.DRY != 'true' && env.YT_REFRESH_TOKEN != ''
         env:
