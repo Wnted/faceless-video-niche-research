@@ -11,13 +11,13 @@
  "post_until": "2026-12-30",
  "lines": [
   {
-   "text": "One. In the night of January third, the Quadrantid meteors peak. The north sees them best, in the hours before dawn.",
+   "text": "One. In the night of January third to fourth, the Quadrantid meteors peak. The north sees them best, before dawn on the fourth.",
    "visual": "shooting star night sky",
    "visual2": "meteor shower",
-   "label": "JAN 3"
+   "label": "JAN 3-4"
   },
   {
-   "text": "Two. That same morning, Venus stands as far from the Sun as it ever gets. Look for the brightest point before sunrise.",
+   "text": "Two. Around January third, Venus is at its widest angle from the Sun in our sky. Look for the brightest point before sunrise.",
    "visual": "venus morning sky",
    "visual2": "sunrise bright star",
    "label": "JAN 3"
@@ -62,6 +62,16 @@
    "url": "https://earthsky.org/astronomy-essentials/venus-before-sunrise-greatest-elongation/",
    "lines": [
     0,
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Fred Espenak, AstroPixels, Sky Event Almanac 2027",
+   "url": "https://astropixels.com/almanac/almanac21/almanac2027gmt.html",
+   "lines": [
+    0,
+    1,
     2
    ],
    "checked": "search excerpt"

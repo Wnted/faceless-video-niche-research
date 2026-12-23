@@ -59,10 +59,19 @@
      "name": "ALPO, Astronomical calendar",
      "url": "https://alpo-astronomy.org/Calendar",
      "says": "greatest elongation west January 3",
-     "authority": true,
+     "authority": false,
+     "access": "search excerpt"
+    },
+    {
+     "name": "Fred Espenak, AstroPixels, Sky Event Almanac 2027",
+     "url": "https://astropixels.com/almanac/almanac21/almanac2027gmt.html",
+     "says": "3 January 2027, 19:19 GMT, 47.0 degrees west",
+     "authority": false,
      "access": "search excerpt"
     }
-   ]
+   ],
+   "authority_open": true,
+   "note": "No page of an astronomical authority was found for this date yet (three independent almanacs and our own ephemeris agree on 3 January). The second checker must find one, or keep the wording at \"around January third\"."
   },
   {
    "id": "2027-01-full-moon",
@@ -147,7 +156,7 @@
      "name": "ALPO, Astronomical calendar",
      "url": "https://alpo-astronomy.org/Calendar",
      "says": "11 February 00:21 UT",
-     "authority": true,
+     "authority": false,
      "access": "search excerpt"
     }
    ]
@@ -173,10 +182,11 @@
      "name": "ALPO, The 2026-2027 aphelic apparition of Mars",
      "url": "https://www.alpo-astronomy.org/jbeish/2027_MARS.htm",
      "says": "19 February 15:45 UT",
-     "authority": true,
+     "authority": false,
      "access": "search excerpt"
     }
-   ]
+   ],
+   "note": "Closest approach is 20 February 00:14 UTC, 63.0 million miles (ALPO)."
   },
   {
    "id": "2027-05-eta-aquariids",

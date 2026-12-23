@@ -435,7 +435,7 @@
      ]
     },
     {
-     "text": "If you could turn it straight into sound, it would be a low, flat hum of around three thousand waves a second.",
+     "text": "If you could turn it straight into sound, it would be a flat hum of around three thousand waves a second.",
      "visual": "sound waves",
      "visual2": "piano keys",
      "clips": [
@@ -455,7 +455,7 @@
      ]
     },
     {
-     "text": "And it is useful. Because the hum never stops, scientists can now measure the gas all the way along the road, not only on stormy days.",
+     "text": "And it is useful. As long as the hum keeps going and Voyager keeps listening, scientists can measure the gas on quiet days too, not only on stormy ones.",
      "visual": "long empty road",
      "visual2": "computer screen data",
      "clips": [
@@ -751,7 +751,7 @@
      ]
     },
     {
-     "text": "Our bubble pushes the fluff aside, the way a boat pushes water, so we never touch it here on Earth.",
+     "text": "Our bubble pushes the fluff aside, the way a boat pushes water, so very little of it ever reaches us here on Earth.",
      "visual": "boat bow wave",
      "visual2": "soap bubble",
      "clips": [
@@ -827,7 +827,7 @@
      ]
     },
     {
-     "text": "In November 2026 even those fell silent. The radio signal still arrived, but there was no data in it.",
+     "text": "In the middle of November 2026, even those went quiet. The radio signal still arrived, but there was no data in it.",
      "visual": "radio static",
      "visual2": "satellite dish",
      "clips": [
@@ -847,7 +847,7 @@
      ]
     },
     {
-     "text": "In December the data started to come back. A machine from 1977 was talking to us again.",
+     "text": "On the eighth of December the first health report came back. On the nineteenth, the first science data followed. A machine from 1977 was talking to us again.",
      "visual": "satellite dish",
      "visual2": "control room",
      "clips": [
@@ -968,7 +968,8 @@
   "Burlaga et al., Voyager 1 magnetic field observations beyond 149 au, Astrophysical Journal 911, 2021, https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
   "University of Iowa, Voyager spacecraft detect new type of solar electron burst, 2020, https://now.uiowa.edu/2020/12/voyager-spacecraft-detect-new-type-solar-electron-burst",
   "NASA, The Local Fluff, Astronomy Picture of the Day, 22 December 2024, https://apod.nasa.gov/apod/ap241222.html",
-  "NASA Science, Voyager blog, December 2026, https://science.nasa.gov/blogs/voyager/",
+  "NASA Science, Voyager 1 sending data to Earth again, 10 December 2026, https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
+  "NASA Science, Voyager 1 returns science data to Earth again, 22 December 2026, https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
   "NASA Science, First-Ever Solar System Family Portrait (cameras powered off in 1990), https://science.nasa.gov/resource/first-ever-solar-system-family-portrait-1990/",
   "NASA Heliophysics Data, Voyager 1 (magnetometer boom), https://helio.data.nasa.gov/mission/Voyager1",
   "NASA Science, Voyager 1, https://science.nasa.gov/mission/voyager/voyager-1/"
@@ -1350,22 +1351,17 @@
   },
   {
    "at": "9/4",
-   "url": "https://science.nasa.gov/blogs/voyager/",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
    "access": "search excerpt"
   },
   {
    "at": "9/5",
-   "url": "https://science.nasa.gov/blogs/voyager/",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
    "access": "search excerpt"
   },
   {
    "at": "9/6",
-   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/6",
-   "url": "https://science.nasa.gov/blogs/voyager/",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
    "access": "search excerpt"
   },
   {
@@ -1374,7 +1370,17 @@
   },
   {
    "at": "9/7",
-   "url": "https://science.nasa.gov/blogs/voyager/",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/7",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/7",
+   "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-returns-science-data-to-earth-again/",
    "access": "search excerpt"
   },
   {
@@ -1423,6 +1429,6 @@
  "fact_check": {
   "date": "2026-12-23",
   "pass": 1,
-  "note": "Written from search excerpts: no source page could be opened from the build session. A second session must open every url in evidence before this is made."
+  "note": "Written from search excerpts: no source page could be opened from the build session. A second session must open every url in evidence before this is made. Voyager 1 status as of 23 December 2026: NASA (22 December) says science data is back since 19 December, the third computer still has to be read out and the clock still has to be set right in early 2027. Read the newest posts on https://science.nasa.gov/blogs/voyager/ again right before this is made, and correct chapters 6, 9 and 10 if anything changed."
  }
 }

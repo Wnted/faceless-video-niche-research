@@ -1,7 +1,7 @@
 {
  "id": "sky-2027-02-mars",
  "topic": "space, Earth and extreme nature",
- "title": "Mars Is Closest on February 19, but There's a Catch",
+ "title": "Mars Is at Its Best on February 19, but There's a Catch",
  "hook": "Mars is about to look its best.",
  "hook_text": "MARS AT ITS BEST",
  "pattern": "hidden_story",
@@ -82,6 +82,6 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": [],
-  "open": "All sources were only seen as search excerpts: the second checker must open them. Dates and times were also run with our own ephemeris (astronomy-engine); see data/sky_events_2027.json."
+  "open": "All sources were only seen as search excerpts: the second checker must open them. Dates and times were also run with our own ephemeris (astronomy-engine); see data/sky_events_2027.json. Opposition is 19 February 15:45 UTC, the closest approach 20 February 00:14 UTC (ALPO), so the title does not say closest."
  }
 }

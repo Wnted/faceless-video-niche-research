@@ -1,7 +1,7 @@
 {
  "id": "sky-2027-01-quadrantids",
  "topic": "space, Earth and extreme nature",
- "title": "The Quadrantids Peak on January 3: When to Look",
+ "title": "The Quadrantids Peak on January 3 to 4: When to Look",
  "hook": "The year's first shooting stars come fast.",
  "hook_text": "FIRST SHOOTING STARS",
  "pattern": "hidden_story",
@@ -11,7 +11,7 @@
  "post_until": "2027-01-01",
  "lines": [
   {
-   "text": "The Quadrantids peak in the night of January third. Most showers stay strong for days. This one is strong for only a few hours.",
+   "text": "The Quadrantids peak in the night of January third to fourth. Most showers stay strong for days. This one is strong for only a few hours.",
    "visual": "meteor shower",
    "visual2": "shooting star night sky",
    "label": "A FEW HOURS"

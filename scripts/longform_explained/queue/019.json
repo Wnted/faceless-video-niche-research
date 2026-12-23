@@ -573,7 +573,7 @@
      ]
     },
     {
-     "text": "The gas is quick. In tests with nearly 28 percent carbon dioxide, people passed out after about 25 seconds.",
+     "text": "The gas is quick. In tests with 17 to 30 percent carbon dioxide, everyone passed out in less than 50 seconds.",
      "visual": "stopwatch close up",
      "visual2": "gas mask",
      "clips": [
@@ -1446,7 +1446,7 @@
      ]
     },
     {
-     "text": "You might even fall into the Great Red Spot. That is a storm wider than the whole Earth, and it reaches about 300 miles down.",
+     "text": "You might even fall into the Great Red Spot. That is a storm wider than the whole Earth, and it may reach as deep as 300 miles.",
      "visual": "planet jupiter",
      "visual2": "planet jupiter clouds",
      "clips": [
@@ -1639,7 +1639,7 @@
      ]
     },
     {
-     "text": "And the winds near the equator blow at up to 900 miles an hour.",
+     "text": "And the winds near the equator blow at up to about 1,100 miles an hour.",
      "visual": "storm clouds fast",
      "visual2": "tornado",
      "clips": [
@@ -1823,7 +1823,7 @@
      ]
     },
     {
-     "text": "The pressure on the ground is about 60 percent higher than at home.",
+     "text": "The pressure on the ground is about 45 percent higher than at home.",
      "visual": "pressure gauge",
      "visual2": "orange haze",
      "clips": [
@@ -1833,11 +1833,10 @@
      ]
     },
     {
-     "text": "NASA compares it to swimming about 50 feet under the sea. Divers do that on holiday.",
-     "visual": "scuba diver",
-     "visual2": "swimming pool underwater",
+     "text": "That is like the bottom of a deep swimming pool, about 15 feet down.",
+     "visual": "swimming pool underwater",
+     "visual2": "scuba diver",
      "clips": [
-      "pb:130236",
       "pb:83059",
       "pb:314749"
      ]
@@ -1975,7 +1974,7 @@
       "pb:217933"
      ],
      "hook_clips": [
-      "pb:37695"
+      "pb:226381"
      ]
     },
     {
@@ -2060,7 +2059,7 @@
       "pb:63281"
      ],
      "hook_clips": [
-      "pb:37695"
+      "pb:226381"
      ]
     },
     {
@@ -2329,8 +2328,7 @@
      "visual2": "planet neptune",
      "clips": [
       "pb:188507",
-      "pb:50040",
-      "pb:188510"
+      "pb:50040"
      ],
      "hook_clips": [
       "pb:188511"
@@ -2435,11 +2433,19 @@
      ]
     },
     {
-     "text": "So the farthest door in this video opens on a place that is frozen, airless and still not dead. Now we can go home.",
+     "text": "So the farthest door in this video opens on a place that is frozen, airless and still not dead.",
      "visual": "triton",
+     "visual2": "frozen ice close up",
+     "clips": [
+      "pb:188510",
+      "pb:47614"
+     ]
+    },
+    {
+     "text": "Now we can go home.",
+     "visual": "earth from space",
      "visual2": "earth from space",
      "clips": [
-      "pb:390869",
       "pb:232205",
       "pb:2611"
      ]
@@ -2471,13 +2477,21 @@
      ]
     },
     {
-     "text": "On Jupiter, Saturn, Uranus and Neptune there is plenty of air, but none of it is oxygen. You get about 12 seconds.",
+     "text": "On Jupiter and Saturn there is plenty of air, but none of it is oxygen.",
      "visual": "planet jupiter",
-     "visual2": "planet neptune",
+     "visual2": "planet saturn",
      "clips": [
       "pb:24858",
-      "pb:398",
-      "pb:48563"
+      "pb:147239"
+     ]
+    },
+    {
+     "text": "On Uranus and Neptune it is the same story. You get about 12 seconds.",
+     "visual": "planet uranus",
+     "visual2": "planet neptune",
+     "clips": [
+      "pb:226381",
+      "pb:50040"
      ]
     },
     {
@@ -2495,8 +2509,7 @@
      "visual": "planet mars",
      "visual2": "planet saturn",
      "clips": [
-      "pb:32990",
-      "pb:147239"
+      "pb:32990"
      ]
     },
     {
@@ -2708,6 +2721,8 @@
   "JPL, MESSENGER finds new evidence for water ice at Mercury's poles",
   "NASA NSSDCA, Venera 7",
   "NASA Science, Titan Facts",
+  "ESA, Huygens at Titan (surface pressure 1,467 hPa)",
+  "NASA Science, Titan: An Earthlike Alien",
   "NASA, Dragonfly mission to Titan confirmed",
   "SLAC, Diamond rain in icy giant planets",
   "NASA Science, Jupiter Facts",
@@ -2986,7 +3001,7 @@
   },
   {
    "at": "4/16",
-   "calc": "96.5 / 27.9 = 3.5"
+   "calc": "96.5 / 30 = 3.2"
   },
   {
    "at": "4/17",
@@ -3567,12 +3582,12 @@
   },
   {
    "at": "11/9",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "url": "https://science.nasa.gov/saturn/facts/",
    "access": "search excerpt"
   },
   {
    "at": "11/9",
-   "calc": "400 m/s x 2.237 = 895 mph"
+   "calc": "1,600 feet per second x 3,600 / 5,280 = 1,091 mph; NSSDCA lists 400 m/s = 895 mph, NASA Saturn Facts 500 m/s"
   },
   {
    "at": "11/11",
@@ -3650,17 +3665,26 @@
   },
   {
    "at": "13/3",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "url": "https://www.eurekalert.org/pub_releases/2005-11/esa-tts113005.php",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/3",
+   "url": "https://sci.esa.int/web/cassini-huygens/-/55222-science-highlights-from-huygens-1-profiling-the-atmosphere-of-titan",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/3",
+   "calc": "Huygens measured 1,467 hPa; 1,467 / 1,013 = 1.45. NASA Titan Facts says about 60 percent, which does not fit the measured value"
+  },
+  {
+   "at": "13/4",
+   "url": "https://science.nasa.gov/solar-system/titan-an-earthlike-alien/",
    "access": "search excerpt"
   },
   {
    "at": "13/4",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "13/4",
-   "calc": "15 m is within ordinary recreational diving depth"
+   "calc": "0.45 atmospheres x 33 feet of sea water per atmosphere = 15 feet; NASA also compares it to the bottom of a swimming pool"
   },
   {
    "at": "13/5",
@@ -4017,57 +4041,38 @@
    "access": "search excerpt"
   },
   {
-   "at": "18/3",
+   "at": "18/4",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
    "access": "search excerpt"
   },
   {
-   "at": "18/3",
+   "at": "18/4",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
    "access": "search excerpt"
   },
   {
-   "at": "18/3",
+   "at": "18/4",
    "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
    "access": "search excerpt"
   },
   {
-   "at": "18/4",
+   "at": "18/5",
    "calc": "our own estimate from the Venus chapter"
   },
   {
-   "at": "18/6",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "18/6",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "18/6",
-   "url": "https://www.guinnessworldrecords.com/world-records/119005-deepest-dive-in-a-hyperbaric-chamber",
-   "access": "search excerpt"
-  },
-  {
    "at": "18/7",
    "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "18/7",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "18/7",
-   "url": "https://www.guinnessworldrecords.com/world-records/119005-deepest-dive-in-a-hyperbaric-chamber",
    "access": "search excerpt"
   },
   {
    "at": "18/8",
-   "calc": "summary of the Mars and Jupiter chapters"
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "18/8",
+   "url": "https://www.guinnessworldrecords.com/world-records/119005-deepest-dive-in-a-hyperbaric-chamber",
+   "access": "search excerpt"
   },
   {
    "at": "18/9",
@@ -4075,65 +4080,65 @@
   },
   {
    "at": "18/10",
+   "calc": "summary of the Mars and Jupiter chapters"
+  },
+  {
+   "at": "18/11",
    "url": "https://wmo.int/asu-map?map=Temp_020",
    "access": "search excerpt"
   },
   {
-   "at": "18/10",
+   "at": "18/11",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "18/10",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "18/10",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
    "access": "search excerpt"
   },
   {
    "at": "18/11",
-   "calc": "summary"
-  },
-  {
-   "at": "18/12",
-   "calc": "standard composition of air, 20.95 percent, NASA NSSDCA Earth Fact Sheet"
-  },
-  {
-   "at": "18/13",
-   "url": "https://science.nasa.gov/venus/venus-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "18/13",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "18/13",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "18/13",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "18/13",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
    "access": "search excerpt"
   },
   {
-   "at": "18/13",
+   "at": "18/11",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
    "access": "search excerpt"
   },
   {
-   "at": "18/15",
-   "calc": "summary of the Titan, Venus and Mars chapters"
+   "at": "18/12",
+   "calc": "summary"
+  },
+  {
+   "at": "18/13",
+   "calc": "standard composition of air, 20.95 percent, NASA NSSDCA Earth Fact Sheet"
+  },
+  {
+   "at": "18/14",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "18/14",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "18/14",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "18/14",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "18/14",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "18/14",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+   "access": "search excerpt"
   },
   {
    "at": "18/16",
@@ -4145,10 +4150,14 @@
   },
   {
    "at": "18/18",
-   "calc": "summary of the Mercury and giant planet chapters"
+   "calc": "summary of the Titan, Venus and Mars chapters"
   },
   {
    "at": "18/19",
+   "calc": "summary of the Mercury and giant planet chapters"
+  },
+  {
+   "at": "18/20",
    "calc": "summary of the Mercury and giant planet chapters"
   }
  ],

@@ -11,13 +11,13 @@
  "post_until": "2027-08-06",
  "lines": [
   {
-   "text": "The Perseids peak in the night of August twelfth. Under a perfect sky, they can bring up to 100 shooting stars an hour.",
+   "text": "The Perseids peak in the night of August twelfth to thirteenth. Under a perfect sky, they can bring up to 100 shooting stars an hour.",
    "visual": "meteor shower",
    "visual2": "shooting star night sky",
-   "label": "AUG 12"
+   "label": "AUG 12-13"
   },
   {
-   "text": "The problem is the Moon. It is about 80 percent lit, and it drowns out the faint ones.",
+   "text": "The problem is the Moon. It is more than three quarters lit, and it drowns out the faint ones.",
    "visual": "gibbous moon",
    "visual2": "moon bright night",
    "label": "BRIGHT MOON"
