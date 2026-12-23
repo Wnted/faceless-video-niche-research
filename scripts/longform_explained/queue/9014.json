@@ -1,0 +1,138 @@
+{
+ "id": "9014",
+ "topic": "sleep",
+ "title": "sleep candidates 9014",
+ "hook": "x",
+ "chapters": [
+  {
+   "heading": "c",
+   "lines": [
+    {
+     "text": "human eye one two three four five",
+     "visual": "human eye",
+     "visual2": "eye blinking"
+    },
+    {
+     "text": "eye woman one two three four five",
+     "visual": "eye woman",
+     "visual2": "pupil eye"
+    },
+    {
+     "text": "light switch one two three four five",
+     "visual": "light switch",
+     "visual2": "ceiling light"
+    },
+    {
+     "text": "lamp shade one two three four five",
+     "visual": "lamp shade",
+     "visual2": "lamp dark room"
+    },
+    {
+     "text": "tablet reading dark one two three four five",
+     "visual": "tablet reading dark",
+     "visual2": "e-reader"
+    },
+    {
+     "text": "using tablet night one two three four five",
+     "visual": "using tablet night",
+     "visual2": "ipad"
+    },
+    {
+     "text": "shower one two three four five",
+     "visual": "shower",
+     "visual2": "shower water drops"
+    },
+    {
+     "text": "bath water foam one two three four five",
+     "visual": "bath water foam",
+     "visual2": "bath candles"
+    },
+    {
+     "text": "bathroom faucet one two three four five",
+     "visual": "bathroom faucet",
+     "visual2": "water running tub"
+    },
+    {
+     "text": "blanket one two three four five",
+     "visual": "blanket",
+     "visual2": "pillow bed"
+    },
+    {
+     "text": "feet blanket one two three four five",
+     "visual": "feet blanket",
+     "visual2": "feet relax"
+    },
+    {
+     "text": "bed sheets one two three four five",
+     "visual": "bed sheets",
+     "visual2": "bed dark"
+    },
+    {
+     "text": "clock three o'clock one two three four five",
+     "visual": "clock three o'clock",
+     "visual2": "clock night dark"
+    },
+    {
+     "text": "midnight one two three four five",
+     "visual": "midnight",
+     "visual2": "grandfather clock"
+    },
+    {
+     "text": "baby sleeping one two three four five",
+     "visual": "baby sleeping",
+     "visual2": "child sleeping"
+    },
+    {
+     "text": "sleep one two three four five",
+     "visual": "sleep",
+     "visual2": "asleep"
+    },
+    {
+     "text": "napping one two three four five",
+     "visual": "napping",
+     "visual2": "man resting couch"
+    },
+    {
+     "text": "stress one two three four five",
+     "visual": "stress",
+     "visual2": "anxiety"
+    },
+    {
+     "text": "overthinking one two three four five",
+     "visual": "overthinking",
+     "visual2": "headache man"
+    },
+    {
+     "text": "thermometer one two three four five",
+     "visual": "thermometer",
+     "visual2": "cold night"
+    },
+    {
+     "text": "old manuscript one two three four five",
+     "visual": "old manuscript",
+     "visual2": "old book candle"
+    },
+    {
+     "text": "quill writing one two three four five",
+     "visual": "quill writing",
+     "visual2": "historian archive"
+    },
+    {
+     "text": "moon night window one two three four five",
+     "visual": "moon night window",
+     "visual2": "bedroom moonlight"
+    },
+    {
+     "text": "awake one two three four five",
+     "visual": "awake",
+     "visual2": "bed man"
+    },
+    {
+     "text": "brain one two three four five",
+     "visual": "brain",
+     "visual2": "brain rotating"
+    }
+   ]
+  }
+ ]
+}
