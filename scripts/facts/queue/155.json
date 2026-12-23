@@ -15,7 +15,7 @@
    "visual": "black hole event horizon"
   },
   {
-   "text": "To someone watching from far away, your clock would run slower and slower.",
+   "text": "To someone watching from far away, you'd seem to slow down and freeze just short of it.",
    "visual": "clock ticking close up"
   },
   {
@@ -24,9 +24,14 @@
    "label": "20 MILLION G"
   },
   {
-   "text": "At the giant one in our galaxy, it's about one ten thousandth. You'd cross that edge in one piece.",
+   "text": "At the giant one in our galaxy, it's one ten thousandth of Earth's gravity. You'd cross that edge in one piece.",
    "visual": "milky way center",
    "label": "4 MILLION SUNS"
+  },
+  {
+   "text": "Then the stretching catches up. In NASA's simulation, that takes about 13 seconds.",
+   "visual": "black hole",
+   "label": "13 SECONDS"
   }
  ],
  "insight": {
@@ -38,25 +43,24 @@
  },
  "sources": [
   {
-   "name": "NASA, The Anatomy of Black Holes",
-   "url": "https://imagine.gsfc.nasa.gov/educators/blackholes/imagine/page8.html",
-   "lines": [
-    0,
-    1,
-    2,
-    3
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "NASA, Black hole visualization takes viewers beyond the brink",
+   "name": "NASA, New black hole visualization takes viewers beyond the brink",
    "url": "https://science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/",
    "lines": [
     0,
     1,
+    3,
+    5,
+    6
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Black hole anatomy",
+   "url": "https://science.nasa.gov/universe/black-holes/anatomy/",
+   "lines": [
     2
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
    "name": "Amorim et al. 2019, Physical Review Letters: Sagittarius A* is about 4 million Suns",
@@ -68,12 +72,20 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-22",
-  "pass": 1,
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened",
   "changed": [
+   "'your clock would run slower' -> 'you'd seem to slow down and freeze', as NASA describes it",
+   "imagine.gsfc.nasa.gov page (not opened) replaced by NASA's black hole anatomy page",
+   "ending added: 12.8 seconds from the edge to spaghettification in NASA's simulation (4.3 million Suns)",
+   "tidal arithmetic redone, unchanged"
+  ],
+  "changed_pass_1": [
    "hook was true only for small black holes: now says 'small'",
    "galaxy-center fact is now part of the calculation"
-  ],
-  "open": "2 of 3 sources were only seen as search excerpts: the second checker must open them"
- }
+  ]
+ },
+ "pattern": "what_if",
+ "hook_visual": "black hole"
 }

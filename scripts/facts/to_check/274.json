@@ -27,7 +27,7 @@
    "label": "PH 10.5"
   },
   {
-   "text": "Yet it's the only regular breeding place for lesser flamingos in East Africa. The harsh water keeps hunters away.",
+   "text": "Yet it's the only breeding place for the valley's 2.5 million lesser flamingos. The harsh water keeps predators away.",
    "visual": "flamingos flock lake",
    "label": "FLAMINGOS"
   }
@@ -38,13 +38,13 @@
  },
  "sources": [
   {
-   "name": "NASA Earth Observatory, Lake Natron (pH 9 to 10.5, flamingo nests)",
+   "name": "NASA Earth Observatory, Lake Natron (pH 9 to 10.5, only breeding area for 2.5 million lesser flamingos)",
    "url": "https://science.nasa.gov/earth/earth-observatory/lake-natron-tanzania-3042/",
    "lines": [
     4,
     5
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
    "name": "National Geographic, Lake that turns animals to stone? Not quite",
@@ -53,8 +53,7 @@
     0,
     1,
     2,
-    3,
-    5
+    3
    ],
    "checked": "search excerpt"
   },
@@ -80,12 +79,16 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "pass": 1,
+  "by": "second session: corrected, but not every line has an opened source",
   "changed": [
+   "line 5: 'Yet it's the only regular breeding place for lesser flamingos in East Africa. The harsh water keeps hunters away.' -> 'Yet it's the only breeding place for the valley's 2.5 million lesser flamingos. The harsh water keeps predators away.'"
+  ],
+  "changed_pass_1": [
    "'turns to stone' now named as a legend",
    "'most of the world's flamingos breed there' -> only regular breeding place in East Africa"
   ],
-  "open": "3 of 4 sources were only seen as search excerpts: the second checker must open them"
+  "open": "Lines 0, 1, 2 and 3 still have no opened source: National Geographic and Live Science were blocked. Wikipedia (Lake Natron, Nick Brandt) says the water calcifies dead animals and that Brandt collected carcasses there, citing Smithsonian Magazine, which refuses automated visits. That he posed them was not seen on any opened page."
  }
 }
