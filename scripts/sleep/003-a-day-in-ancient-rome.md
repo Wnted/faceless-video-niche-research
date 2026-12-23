@@ -132,7 +132,7 @@ The fullers cleaned and finished cloth. In their workshops, workers stood in tub
 
 As the morning goes on, the sounds of the workshops blend together: the soft roar of a furnace, the tapping of small hammers, the creak of a loom, the splash of water in the fullers' tubs. It is the sound of a great city quietly making the things it needs, one small object at a time.
 
-Builders were at work too. The Romans built with bricks, stone and a strong concrete made with lime and volcanic ash. With ash from the Bay of Naples, the concrete set quickly even under water, which made it ideal for harbors. Many bricks were stamped by the brickyards that made them. From the year one hundred and ten, some of the stamps also named the consuls for that year, so archaeologists can tell when those bricks were made. Day by day, these thin red bricks were laid by hand, one upon another, until whole new quarters of the city rose into the sky.
+Builders were at work too. The Romans built with bricks, stone and a strong concrete made with lime and volcanic ash. With ash from the Bay of Naples, the concrete could set even under water, which made it ideal for harbors. Many bricks were stamped by the brickyards that made them. From the year one hundred and ten, some of the stamps also named the consuls for that year, so archaeologists can tell when those bricks were made. Day by day, these thin red bricks were laid by hand, one upon another, until whole new quarters of the city rose into the sky.
 
 ## Water for a million people
 visuals: roman aqueduct, stone arches water, fountain old city, clear water flowing, ancient stone fountain
