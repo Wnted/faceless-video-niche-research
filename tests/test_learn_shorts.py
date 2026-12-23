@@ -190,7 +190,7 @@ def test_retention_copied_and_scales_reward(monkeypatch, tmp_path):
 def test_retention_only_compared_with_similar_length():
     """A 60 s video is judged against 60 s videos, not against 15 s ones that always hold a higher share."""
     ret = {**_peers([110, 120, 130], 15), **_peers([40, 50, 60], 60), "V": {"avg_pct": 55, "avg_s": 33}}
-    assert learn.length_s(ret["V"]) == 60 and learn.ret_median(ret, "V") == 50
+    assert abs(learn.length_s(ret["V"]) - 60) < 1e-6 and learn.ret_median(ret, "V") == 50
     assert learn.ret_factor(55, learn.ret_median(ret, "V")) > 1 > learn.ret_factor(55, learn.ret_median(ret))
     assert learn.ret_median({**_peers([40, 50], 60), "V": ret["V"]}, "V") is None  # under 3 peers: neutral
 

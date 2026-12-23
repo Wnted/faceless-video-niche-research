@@ -15,6 +15,14 @@ GOOD = ["Can you get 10/10?", "8 or more is a great score", "Round 4 is the hard
         "Are You a True Foodie? Prove It", "How many can you get?", "Can You Name These Bible Kings and Prophets?"]
 
 
+@pytest.fixture(autouse=True)
+def _own_state(monkeypatch, tmp_path):
+    """Drawing questions records them as used: never write the repo's state files from a test."""
+    import questions as Q
+    monkeypatch.setattr(Q, "STATE", tmp_path / "used_questions.json")
+    monkeypatch.setattr(F, "RECENT", tmp_path / "recent_flags.json")
+
+
 @pytest.mark.parametrize("line", BAD)
 def test_planted_bad_lines_fail(line):
     assert CL.claims(line)
@@ -56,13 +64,13 @@ def test_200_flag_videos(monkeypatch, tmp_path):
         return img, detail
     monkeypatch.setattr(F, "alter", spy)
     for seed in range(200):
-        rng = random.Random(seed); rounds = F.make_rounds(4, rng)
+        rng = random.Random(seed); rounds = F.make_rounds(rng, 4)
         kinds = [r["kind"] for r in rounds]
         assert len(rounds) == 4 and len(set(kinds)) == 4, (seed, kinds)
-        for r in rounds:
-            pos = r.get("pos", r.get("odd"))
-            cols = r.get("cols", 4)
-            assert pos is not None and 0 < pos % cols < cols - 1, (seed, r["name"], pos, cols)
+        assert [r["diff"] for r in rounds][-1] == min(r["diff"] for r in rounds), seed  # "Round 4 is the hardest"
+        for cols, rows in F.GRIDS:
+            pos = F.odd_pos(cols, rows, rng)
+            assert 0 < pos % cols < cols - 1 and pos < cols * rows, (seed, pos, cols)
     assert shades and not [s for s in shades if s and re.search(r"\bwhite\b", s, re.I)]
 
 

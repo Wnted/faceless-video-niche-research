@@ -22,7 +22,7 @@ HOOKS = {  # honest: each one is true by construction (claims_lint.py); the last
     "emoji": ["Guess it from the emojis", "Can you read these emojis?", "The last one is the hardest",
               "Can you get all {n} from emojis?"],
     "thisorthat": ["Pick fast", "Which one is it? Pick fast", "Can you get all {n}?", "Trust your gut on these"],
-    "genius": ["One hard question. 5 seconds.", "Can you get this hard one?", "Just one question, but a hard one",
+    "genius": ["One hard question. 5 seconds.", "Can you get this hard one?", "Just one question. Can you get it?",
                "This one is rated HARD"],
     "fakeflag": ["One of these flags is fake", "Spot the fake flag", "Can you find the fake flag?",
                  "The last fake is the hardest"],
