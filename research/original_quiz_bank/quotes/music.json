@@ -1,0 +1,602 @@
+{
+ "music-01": {
+  "answer": {
+   "result": "found",
+   "hash": "609aa7595fa0",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "eb6b56be7ce4",
+   "date": "2026-12-23"
+  }
+ },
+ "music-02": {
+  "answer": {
+   "result": "found",
+   "hash": "6f1d5cc871f1",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "6d2f2be8bcfa",
+   "date": "2026-12-23"
+  }
+ },
+ "music-03": {
+  "answer": {
+   "result": "found",
+   "hash": "d0740851356c",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "55f56e3559ed",
+   "date": "2026-12-23"
+  }
+ },
+ "music-04": {
+  "answer": {
+   "result": "found",
+   "hash": "3b9337b966ac",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "a52c97e68825",
+   "date": "2026-12-23"
+  }
+ },
+ "music-05": {
+  "answer": {
+   "result": "found",
+   "hash": "b50d6a507bde",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "bbef5b92ed40",
+   "date": "2026-12-23"
+  }
+ },
+ "music-06": {
+  "answer": {
+   "result": "found",
+   "hash": "645cfedb41da",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "9b4117ee492e",
+   "date": "2026-12-23"
+  }
+ },
+ "music-07": {
+  "answer": {
+   "result": "found",
+   "hash": "4e36396a4145",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "67bd9ef5e1ba",
+   "date": "2026-12-23"
+  }
+ },
+ "music-08": {
+  "answer": {
+   "result": "found",
+   "hash": "ed6ec42ce086",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "dd40d5bf929b",
+   "date": "2026-12-23"
+  }
+ },
+ "music-09": {
+  "answer": {
+   "result": "found",
+   "hash": "4c70f1c30885",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "bbdfa2a901dc",
+   "date": "2026-12-23"
+  }
+ },
+ "music-10": {
+  "answer": {
+   "result": "found",
+   "hash": "640097dcffd8",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "876f436abdc7",
+   "date": "2026-12-23"
+  }
+ },
+ "music-11": {
+  "answer": {
+   "result": "found",
+   "hash": "64016c42b6b5",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "90232095baa2",
+   "date": "2026-12-23"
+  }
+ },
+ "music-12": {
+  "answer": {
+   "result": "found",
+   "hash": "c88349d62ba8",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "ef4d86ea964c",
+   "date": "2026-12-23"
+  }
+ },
+ "music-13": {
+  "answer": {
+   "result": "found",
+   "hash": "8fe8f822e341",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "e3a8dc35c1ff",
+   "date": "2026-12-23"
+  }
+ },
+ "music-14": {
+  "answer": {
+   "result": "found",
+   "hash": "fd3e2bf7c6b7",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "6076dd4ff979",
+   "date": "2026-12-23"
+  }
+ },
+ "music-15": {
+  "answer": {
+   "result": "found",
+   "hash": "f01d1c39c3b6",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "66d6d556082f",
+   "date": "2026-12-23"
+  }
+ },
+ "music-16": {
+  "answer": {
+   "result": "found",
+   "hash": "60087f8a8109",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "e3538a6c4d30",
+   "date": "2026-12-23"
+  }
+ },
+ "music-17": {
+  "answer": {
+   "result": "found",
+   "hash": "819104cfa507",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "c0ee18904d91",
+   "date": "2026-12-23"
+  }
+ },
+ "music-18": {
+  "answer": {
+   "result": "found",
+   "hash": "077b8d742bed",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "88f076a41c22",
+   "date": "2026-12-23"
+  }
+ },
+ "music-19": {
+  "answer": {
+   "result": "found",
+   "hash": "c6d9dba532ae",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "dd1370e24c3b",
+   "date": "2026-12-23"
+  }
+ },
+ "music-20": {
+  "answer": {
+   "result": "found",
+   "hash": "d2bd55bfaed8",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "9e105171d130",
+   "date": "2026-12-23"
+  }
+ },
+ "music-21": {
+  "answer": {
+   "result": "found",
+   "hash": "e5cacb2412a8",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f2e6a6b2eff7",
+   "date": "2026-12-23"
+  }
+ },
+ "music-22": {
+  "answer": {
+   "result": "found",
+   "hash": "9977a0ab10c0",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "76896beabac6",
+   "date": "2026-12-23"
+  }
+ },
+ "music-23": {
+  "answer": {
+   "result": "found",
+   "hash": "c1b6ae1345b2",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f64bfa8c0bcc",
+   "date": "2026-12-23"
+  }
+ },
+ "music-24": {
+  "answer": {
+   "result": "found",
+   "hash": "05b635e6d90d",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "afc2eab416e8",
+   "date": "2026-12-23"
+  }
+ },
+ "music-25": {
+  "answer": {
+   "result": "found",
+   "hash": "3a4da5f7feec",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "5d6a629b99cd",
+   "date": "2026-12-23"
+  }
+ },
+ "music-26": {
+  "answer": {
+   "result": "found",
+   "hash": "30b50bfd7f69",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "8499ca407369",
+   "date": "2026-12-23"
+  }
+ },
+ "music-27": {
+  "answer": {
+   "result": "found",
+   "hash": "3d070b162c5d",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f601414517ae",
+   "date": "2026-12-23"
+  }
+ },
+ "music-28": {
+  "answer": {
+   "result": "found",
+   "hash": "6db1ee787663",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "660047aef847",
+   "date": "2026-12-23"
+  }
+ },
+ "music-29": {
+  "answer": {
+   "result": "found",
+   "hash": "e3c22db3894d",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "0035aaa6252f",
+   "date": "2026-12-23"
+  }
+ },
+ "music-30": {
+  "answer": {
+   "result": "found",
+   "hash": "644623979bd9",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "cea829d3ee86",
+   "date": "2026-12-23"
+  }
+ },
+ "music-31": {
+  "answer": {
+   "result": "found",
+   "hash": "28a602a9114f",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "12d6426d05ed",
+   "date": "2026-12-23"
+  }
+ },
+ "music-32": {
+  "answer": {
+   "result": "found",
+   "hash": "4e9573e6f1fc",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "9e7726c6e3d5",
+   "date": "2026-12-23"
+  }
+ },
+ "music-33": {
+  "answer": {
+   "result": "found",
+   "hash": "a77f88de6af8",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "79881108bf68",
+   "date": "2026-12-23"
+  }
+ },
+ "music-34": {
+  "answer": {
+   "result": "found",
+   "hash": "286f477e95ba",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "383987aca987",
+   "date": "2026-12-23"
+  }
+ },
+ "music-35": {
+  "answer": {
+   "result": "found",
+   "hash": "2d242ef92c62",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "169086128702",
+   "date": "2026-12-23"
+  }
+ },
+ "music-36": {
+  "answer": {
+   "result": "found",
+   "hash": "92bb79653172",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "11b2a73c3fe1",
+   "date": "2026-12-23"
+  }
+ },
+ "music-37": {
+  "answer": {
+   "result": "found",
+   "hash": "f5e399fc5ddf",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "7eeb9c1cc854",
+   "date": "2026-12-23"
+  }
+ },
+ "music-38": {
+  "answer": {
+   "result": "found",
+   "hash": "fabb39ac7aea",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "711fa4bc53bd",
+   "date": "2026-12-23"
+  }
+ },
+ "music-39": {
+  "answer": {
+   "result": "found",
+   "hash": "a1543d99b046",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "919142a47d16",
+   "date": "2026-12-23"
+  }
+ },
+ "music-40": {
+  "answer": {
+   "result": "found",
+   "hash": "3df99bba8668",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "2848423c7ee3",
+   "date": "2026-12-23"
+  }
+ },
+ "music-41": {
+  "answer": {
+   "result": "found",
+   "hash": "880d837ef179",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f919a3bfc9c4",
+   "date": "2026-12-23"
+  }
+ },
+ "music-42": {
+  "answer": {
+   "result": "found",
+   "hash": "75d6d3fbf973",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "7806b6e2f366",
+   "date": "2026-12-23"
+  }
+ },
+ "music-43": {
+  "answer": {
+   "result": "found",
+   "hash": "1b71369341d8",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "7c10dc4c14d8",
+   "date": "2026-12-23"
+  }
+ },
+ "music-44": {
+  "answer": {
+   "result": "found",
+   "hash": "b44d02ce25af",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "bfa5a12a9b62",
+   "date": "2026-12-23"
+  }
+ },
+ "music-45": {
+  "answer": {
+   "result": "found",
+   "hash": "85147b145876",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "83b1eabbb24a",
+   "date": "2026-12-23"
+  }
+ },
+ "music-46": {
+  "answer": {
+   "result": "found",
+   "hash": "54918e26c5d9",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "4928fc7dbc71",
+   "date": "2026-12-23"
+  }
+ },
+ "music-47": {
+  "answer": {
+   "result": "found",
+   "hash": "3a3a90bcd36b",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "4c9c820c4c92",
+   "date": "2026-12-23"
+  }
+ },
+ "music-48": {
+  "answer": {
+   "result": "found",
+   "hash": "c7dcd462e2fa",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "478294f0b189",
+   "date": "2026-12-23"
+  }
+ },
+ "music-49": {
+  "answer": {
+   "result": "found",
+   "hash": "71bf49dace32",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "726c1ece9b18",
+   "date": "2026-12-23"
+  }
+ },
+ "music-50": {
+  "answer": {
+   "result": "found",
+   "hash": "d76ebe88aaac",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "dc94099a1b5e",
+   "date": "2026-12-23"
+  }
+ }
+}

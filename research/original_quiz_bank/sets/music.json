@@ -1,0 +1,865 @@
+[
+ {
+  "id": "music-01",
+  "theme": "Music",
+  "q": "How many keys does a standard piano have?",
+  "options": [
+   "66",
+   "76",
+   "88",
+   "100"
+  ],
+  "answer": "88",
+  "difficulty": 1,
+  "why": "One huge Bösendorfer grand has ninety-seven, with the extra keys added at the deep end.",
+  "source": "https://en.wikipedia.org/wiki/Piano",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Bösendorfer"
+ },
+ {
+  "id": "music-02",
+  "theme": "Music",
+  "q": "Which country does the band AC/DC come from?",
+  "options": [
+   "Australia",
+   "Canada",
+   "Ireland",
+   "South Africa"
+  ],
+  "answer": "Australia",
+  "difficulty": 1,
+  "why": "The Young brothers took the name from the letters on their sister's sewing machine.",
+  "source": "https://en.wikipedia.org/wiki/AC/DC",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-03",
+  "theme": "Music",
+  "q": "What did the two members of Daft Punk wear on their heads?",
+  "options": [
+   "Bird masks",
+   "Cowboy hats",
+   "Paper bags",
+   "Robot helmets"
+  ],
+  "answer": "Robot helmets",
+  "difficulty": 1,
+  "why": "They joked that their sampler blew up at 9:09 on the ninth of September 1999.",
+  "source": "https://en.wikipedia.org/wiki/Daft_Punk",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-04",
+  "theme": "Music",
+  "q": "Which jazz star was famous for playing the trumpet and singing?",
+  "options": [
+   "Louis Armstrong",
+   "Count Basie",
+   "Duke Ellington",
+   "Nat King Cole"
+  ],
+  "answer": "Louis Armstrong",
+  "difficulty": 1,
+  "why": "In 1964 he knocked the Beatles off the number one spot with Hello, Dolly!",
+  "source": "https://en.wikipedia.org/wiki/Louis_Armstrong",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-05",
+  "theme": "Music",
+  "q": "Where did reggae music begin?",
+  "options": [
+   "Brazil",
+   "Cuba",
+   "Jamaica",
+   "Nigeria"
+  ],
+  "answer": "Jamaica",
+  "difficulty": 1,
+  "why": "The name caught on through a 1968 song called Do the Reggay.",
+  "source": "https://en.wikipedia.org/wiki/Reggae",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-06",
+  "theme": "Music",
+  "q": "Which small instrument with four strings became famous in Hawaii?",
+  "options": [
+   "Banjo",
+   "Mandolin",
+   "Sitar",
+   "Ukulele"
+  ],
+  "answer": "Ukulele",
+  "difficulty": 1,
+  "why": "Its Hawaiian name means jumping flea, perhaps because of the player's quick fingers.",
+  "source": "https://en.wikipedia.org/wiki/Ukulele",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-07",
+  "theme": "Music",
+  "q": "How many strings does a standard violin have?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "8"
+  ],
+  "answer": "4",
+  "difficulty": 1,
+  "why": "So-called catgut strings never came from cats, they were made from sheep.",
+  "source": "https://en.wikipedia.org/wiki/Violin",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-08",
+  "theme": "Music",
+  "q": "What did Antonio Stradivari become famous for making?",
+  "options": [
+   "Church organs",
+   "Drums",
+   "Trumpets",
+   "Violins"
+  ],
+  "answer": "Violins",
+  "difficulty": 1,
+  "why": "He also made cellos, guitars and harps, and around 650 of his instruments survive.",
+  "source": "https://en.wikipedia.org/wiki/Antonio_Stradivari",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-09",
+  "theme": "Music",
+  "q": "What is the highest singing voice called?",
+  "options": [
+   "Alto",
+   "Baritone",
+   "Soprano",
+   "Tenor"
+  ],
+  "answer": "Soprano",
+  "difficulty": 1,
+  "why": "The word comes from the Italian sopra, meaning above or on top of.",
+  "source": "https://en.wikipedia.org/wiki/Soprano",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-10",
+  "theme": "Music",
+  "q": "What is a conductor's stick called?",
+  "options": [
+   "A baton",
+   "A mallet",
+   "A reed",
+   "A wand"
+  ],
+  "answer": "A baton",
+  "difficulty": 1,
+  "why": "French composer Lully hit his foot with a long conducting staff and died of gangrene.",
+  "source": "https://en.wikipedia.org/wiki/Conducting",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Jean-Baptiste_Lully"
+ },
+ {
+  "id": "music-11",
+  "theme": "Music",
+  "q": "Which weapon is fired in Tchaikovsky's 1812 Overture?",
+  "options": [
+   "A bow",
+   "A cannon",
+   "A catapult",
+   "A crossbow"
+  ],
+  "answer": "A cannon",
+  "difficulty": 1,
+  "why": "A comic version by Malcolm Arnold features rifles, vacuum cleaners and a floor polisher.",
+  "source": "https://en.wikipedia.org/wiki/1812_Overture",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-12",
+  "theme": "Music",
+  "q": "Which composer kept writing music as he lost his hearing?",
+  "options": [
+   "Beethoven",
+   "Handel",
+   "Mozart",
+   "Vivaldi"
+  ],
+  "answer": "Beethoven",
+  "difficulty": 1,
+  "why": "At his Ninth Symphony's premiere, a singer turned him around to see the applause.",
+  "source": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-13",
+  "theme": "Music",
+  "q": "Which US city is known as the birthplace of jazz?",
+  "options": [
+   "Boston",
+   "Denver",
+   "New Orleans",
+   "Seattle"
+  ],
+  "answer": "New Orleans",
+  "difficulty": 1,
+  "why": "On the first jazz record, from 1917, the band imitated a rooster, a horse and a cow.",
+  "source": "https://en.wikipedia.org/wiki/Jazz",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Livery_Stable_Blues"
+ },
+ {
+  "id": "music-14",
+  "theme": "Music",
+  "q": "What does it mean to sing a cappella?",
+  "options": [
+   "In Latin",
+   "Lying down",
+   "Very fast",
+   "Without instruments"
+  ],
+  "answer": "Without instruments",
+  "difficulty": 1,
+  "why": "The Italian phrase means in the style of the chapel, because church choirs sang that way.",
+  "source": "https://en.wikipedia.org/wiki/A_cappella",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-15",
+  "theme": "Music",
+  "q": "Which instrument is nicknamed the squeezebox?",
+  "options": [
+   "Accordion",
+   "Bagpipes",
+   "Harmonica",
+   "Tambourine"
+  ],
+  "answer": "Accordion",
+  "difficulty": 1,
+  "why": "Its proper name comes from Akkord, the German word for a musical chord.",
+  "source": "https://en.wikipedia.org/wiki/Squeezebox",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Accordion"
+ },
+ {
+  "id": "music-16",
+  "theme": "Music",
+  "q": "Who composed The Four Seasons?",
+  "options": [
+   "Bach",
+   "Chopin",
+   "Verdi",
+   "Vivaldi"
+  ],
+  "answer": "Vivaldi",
+  "difficulty": 1,
+  "why": "In Spring, the violas play a barking dog while a goatherd sleeps.",
+  "source": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-17",
+  "theme": "Music",
+  "q": "What does a crescendo in music tell players to do?",
+  "options": [
+   "Get louder",
+   "Play faster",
+   "Repeat a line",
+   "Stop playing"
+  ],
+  "answer": "Get louder",
+  "difficulty": 1,
+  "why": "The Italian word simply means growing, and its opposite is called a diminuendo.",
+  "source": "https://en.wikipedia.org/wiki/Glossary_of_music_terminology",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-18",
+  "theme": "Music",
+  "q": "How many lines does a standard music staff have?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "answer": "5",
+  "difficulty": 1,
+  "why": "Books of Gregorian chant use an older kind of staff with only four.",
+  "source": "https://en.wikipedia.org/wiki/Staff_(music)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-19",
+  "theme": "Music",
+  "q": "During which song did Michael Jackson first moonwalk on TV?",
+  "options": [
+   "Bad",
+   "Beat It",
+   "Billie Jean",
+   "Thriller"
+  ],
+  "answer": "Billie Jean",
+  "difficulty": 2,
+  "why": "Before the 1983 show, he had practiced the slide at home in his kitchen.",
+  "source": "https://en.wikipedia.org/wiki/Billie_Jean",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-20",
+  "theme": "Music",
+  "q": "Which star was born with the name Reginald Dwight?",
+  "options": [
+   "David Bowie",
+   "Elton John",
+   "Rod Stewart",
+   "Sting"
+  ],
+  "answer": "Elton John",
+  "difficulty": 2,
+  "why": "He built his stage name from two bandmates, Elton Dean and Long John Baldry.",
+  "source": "https://en.wikipedia.org/wiki/Elton_John",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-21",
+  "theme": "Music",
+  "q": "Which song did MTV play first when it launched?",
+  "options": [
+   "Every Breath You Take",
+   "I Want to Break Free",
+   "Take On Me",
+   "Video Killed the Radio Star"
+  ],
+  "answer": "Video Killed the Radio Star",
+  "difficulty": 2,
+  "why": "The channel went on air at one minute past midnight on August 1, 1981.",
+  "source": "https://en.wikipedia.org/wiki/MTV",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-22",
+  "theme": "Music",
+  "q": "Which instrument family does the saxophone belong to?",
+  "options": [
+   "Brass",
+   "Percussion",
+   "Strings",
+   "Woodwinds"
+  ],
+  "answer": "Woodwinds",
+  "difficulty": 2,
+  "why": "The body is made of brass, but the sound starts with a single reed.",
+  "source": "https://en.wikipedia.org/wiki/Saxophone",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Brass"
+ },
+ {
+  "id": "music-23",
+  "theme": "Music",
+  "q": "Motown Records was named after which US city?",
+  "options": [
+   "Chicago",
+   "Detroit",
+   "Houston",
+   "Memphis"
+  ],
+  "answer": "Detroit",
+  "difficulty": 2,
+  "why": "Its recording studio sat at the back of a house where a photographer once worked.",
+  "source": "https://en.wikipedia.org/wiki/Motown",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Hitsville_U.S.A."
+ },
+ {
+  "id": "music-24",
+  "theme": "Music",
+  "q": "What kind of farm hosted the 1969 Woodstock festival?",
+  "options": [
+   "A dairy farm",
+   "A horse farm",
+   "A potato farm",
+   "A sheep farm"
+  ],
+  "answer": "A dairy farm",
+  "difficulty": 2,
+  "why": "The town of Woodstock, which gave the festival its name, was about 60 miles away.",
+  "source": "https://en.wikipedia.org/wiki/Woodstock",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-25",
+  "theme": "Music",
+  "q": "Which part of New York City gave birth to hip hop?",
+  "options": [
+   "Brooklyn",
+   "Queens",
+   "Staten Island",
+   "The Bronx"
+  ],
+  "answer": "The Bronx",
+  "difficulty": 2,
+  "why": "One famous 1973 party there was thrown to pay for back-to-school clothes.",
+  "source": "https://en.wikipedia.org/wiki/Hip-hop",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/DJ_Kool_Herc"
+ },
+ {
+  "id": "music-26",
+  "theme": "Music",
+  "q": "What are violin bows traditionally strung with?",
+  "options": [
+   "Horsehair",
+   "Sheep's wool",
+   "Silk thread",
+   "Spider silk"
+  ],
+  "answer": "Horsehair",
+  "difficulty": 2,
+  "why": "One bow needs around 150 to 200 hairs, all taken from the tail.",
+  "source": "https://en.wikipedia.org/wiki/Bow_(music)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-27",
+  "theme": "Music",
+  "q": "What does the Japanese word karaoke mean?",
+  "options": [
+   "Brave singer",
+   "Empty orchestra",
+   "Happy evening",
+   "Open microphone"
+  ],
+  "answer": "Empty orchestra",
+  "difficulty": 2,
+  "why": "Pioneer Daisuke Inoue won a joke Nobel Peace Prize for helping people tolerate each other.",
+  "source": "https://en.wikipedia.org/wiki/Karaoke",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Daisuke_Inoue"
+ },
+ {
+  "id": "music-28",
+  "theme": "Music",
+  "q": "What is unusual about playing a theremin?",
+  "options": [
+   "It needs two players",
+   "It works under water",
+   "You never touch it",
+   "You play it upside down"
+  ],
+  "answer": "You never touch it",
+  "difficulty": 2,
+  "why": "It grew out of Soviet research into sensors that notice when something is near.",
+  "source": "https://en.wikipedia.org/wiki/Theremin",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-29",
+  "theme": "Music",
+  "q": "In which country was the piano invented?",
+  "options": [
+   "Austria",
+   "France",
+   "Germany",
+   "Italy"
+  ],
+  "answer": "Italy",
+  "difficulty": 2,
+  "why": "Inventor Bartolomeo Cristofori looked after musical instruments for a Medici prince.",
+  "source": "https://en.wikipedia.org/wiki/Piano",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-30",
+  "theme": "Music",
+  "q": "Which instrument usually gives an orchestra its tuning note?",
+  "options": [
+   "Cello",
+   "Harp",
+   "Oboe",
+   "Trumpet"
+  ],
+  "answer": "Oboe",
+  "difficulty": 2,
+  "why": "Its pitch is steady, and its sharp sound cuts through all the other players.",
+  "source": "https://en.wikipedia.org/wiki/Oboe",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-31",
+  "theme": "Music",
+  "q": "Which rock and roll song is flying through space on Voyager?",
+  "options": [
+   "Blue Suede Shoes",
+   "Hound Dog",
+   "Johnny B. Goode",
+   "Tutti Frutti"
+  ],
+  "answer": "Johnny B. Goode",
+  "difficulty": 2,
+  "why": "It shares a golden record with pieces by Bach, Mozart and Beethoven.",
+  "source": "https://en.wikipedia.org/wiki/Johnny_B._Goode",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Voyager_Golden_Record"
+ },
+ {
+  "id": "music-32",
+  "theme": "Music",
+  "q": "What kind of song did the Happy Birthday tune start out as?",
+  "options": [
+   "A good morning song",
+   "A lullaby",
+   "A sailor song",
+   "A wedding song"
+  ],
+  "answer": "A good morning song",
+  "difficulty": 2,
+  "why": "It is credited to two sisters, and one of them ran a kindergarten in Kentucky.",
+  "source": "https://en.wikipedia.org/wiki/Happy_Birthday_to_You",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-33",
+  "theme": "Music",
+  "q": "What kind of teacher inspired the band name Lynyrd Skynyrd?",
+  "options": [
+   "A chemistry teacher",
+   "A gym teacher",
+   "A Latin teacher",
+   "A piano teacher"
+  ],
+  "answer": "A gym teacher",
+  "difficulty": 2,
+  "why": "He was known for enforcing the school rule against boys with long hair.",
+  "source": "https://en.wikipedia.org/wiki/Lynyrd_Skynyrd",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-34",
+  "theme": "Music",
+  "q": "Which prison hosted Johnny Cash's live recording of January 1968?",
+  "options": [
+   "Alcatraz",
+   "Folsom",
+   "San Quentin",
+   "Sing Sing"
+  ],
+  "answer": "Folsom",
+  "difficulty": 2,
+  "why": "For the show, he learned a song that one of the inmates had written.",
+  "source": "https://en.wikipedia.org/wiki/At_Folsom_Prison",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "San Quentin"
+ },
+ {
+  "id": "music-35",
+  "theme": "Music",
+  "q": "What does the instrument name piccolo mean in Italian?",
+  "options": [
+   "Bird",
+   "Silver",
+   "Small",
+   "Whistle"
+  ],
+  "answer": "Small",
+  "difficulty": 2,
+  "why": "This little flute sounds a full octave higher than the big one.",
+  "source": "https://en.wikipedia.org/wiki/Piccolo",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-36",
+  "theme": "Music",
+  "q": "Which industrial containers are turned into Trinidad's steelpans?",
+  "options": [
+   "Gas bottles",
+   "Milk churns",
+   "Oil drums",
+   "Paint cans"
+  ],
+  "answer": "Oil drums",
+  "difficulty": 2,
+  "why": "Early bands of the 1930s also banged on frying pans and dustbin lids.",
+  "source": "https://en.wikipedia.org/wiki/Steelpan",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-37",
+  "theme": "Music",
+  "q": "Which composer's fans fought over his gloves in the 1840s?",
+  "options": [
+   "Franz Liszt",
+   "Franz Schubert",
+   "Johannes Brahms",
+   "Joseph Haydn"
+  ],
+  "answer": "Franz Liszt",
+  "difficulty": 2,
+  "why": "A writer invented the word Lisztomania for the craze, long before Beatlemania.",
+  "source": "https://en.wikipedia.org/wiki/Lisztomania",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-38",
+  "theme": "Music",
+  "q": "What does the pianist play in John Cage's famous piece from 1952?",
+  "options": [
+   "A hundred scales",
+   "Nothing at all",
+   "One single note",
+   "Only black keys"
+  ],
+  "answer": "Nothing at all",
+  "difficulty": 2,
+  "why": "At the first performance, people heard the wind and then raindrops on the roof.",
+  "source": "https://en.wikipedia.org/wiki/4′33″",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-39",
+  "theme": "Music",
+  "q": "What is bluegrass music named after?",
+  "options": [
+   "A band",
+   "A guitar brand",
+   "A racehorse",
+   "A river"
+  ],
+  "answer": "A band",
+  "difficulty": 3,
+  "why": "Bill Monroe formed his Blue Grass Boys in 1939, and the style took their name.",
+  "source": "https://en.wikipedia.org/wiki/Bluegrass_music",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-40",
+  "theme": "Music",
+  "q": "Fleetwood Mac is named after its drummer and which other member?",
+  "options": [
+   "The bass player",
+   "The keyboard player",
+   "The lead guitarist",
+   "The lead singer"
+  ],
+  "answer": "The bass player",
+  "difficulty": 3,
+  "why": "The name was meant to tempt John McVie to join, but at first he refused.",
+  "source": "https://en.wikipedia.org/wiki/Fleetwood_Mac",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-41",
+  "theme": "Music",
+  "q": "What was the first electric lap steel guitar nicknamed?",
+  "options": [
+   "Cookie Tin",
+   "Frying Pan",
+   "Ironing Board",
+   "Toilet Seat"
+  ],
+  "answer": "Frying Pan",
+  "difficulty": 3,
+  "why": "It had a round body, a long neck and was cast from aluminum.",
+  "source": "https://en.wikipedia.org/wiki/Frying_pan_(guitar)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-42",
+  "theme": "Music",
+  "q": "Which instrument did Benjamin Franklin invent in 1761?",
+  "options": [
+   "The banjo",
+   "The glass armonica",
+   "The music box",
+   "The tambourine"
+  ],
+  "answer": "The glass armonica",
+  "difficulty": 3,
+  "why": "Wet fingers rub spinning glass bowls, and even Mozart wrote music for it.",
+  "source": "https://en.wikipedia.org/wiki/Glass_harmonica",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-43",
+  "theme": "Music",
+  "q": "Whose heart is kept in a church pillar in Warsaw?",
+  "options": [
+   "Antonin Dvorak",
+   "Edvard Grieg",
+   "Frederic Chopin",
+   "Robert Schumann"
+  ],
+  "answer": "Frederic Chopin",
+  "difficulty": 3,
+  "why": "His sister took it home to Poland, preserved in alcohol that was probably cognac.",
+  "source": "https://en.wikipedia.org/wiki/Heart_of_Frédéric_Chopin",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-44",
+  "theme": "Music",
+  "q": "Which body part of composer Joseph Haydn was stolen after his burial?",
+  "options": [
+   "His ears",
+   "His hands",
+   "His head",
+   "His heart"
+  ],
+  "answer": "His head",
+  "difficulty": 3,
+  "why": "The thieves wanted to study his skull for bumps that showed musical talent.",
+  "source": "https://en.wikipedia.org/wiki/Haydn's_head",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-45",
+  "theme": "Music",
+  "q": "In which present-day country did the polka begin?",
+  "options": [
+   "Czech Republic",
+   "Germany",
+   "Poland",
+   "Switzerland"
+  ],
+  "answer": "Czech Republic",
+  "difficulty": 3,
+  "why": "The name probably comes from a Czech word for half, after the dance's half steps.",
+  "source": "https://en.wikipedia.org/wiki/Polka",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Poland"
+ },
+ {
+  "id": "music-46",
+  "theme": "Music",
+  "q": "Which instrument plays the cat in Peter and the Wolf?",
+  "options": [
+   "Bassoon",
+   "Clarinet",
+   "Flute",
+   "Violin"
+  ],
+  "answer": "Clarinet",
+  "difficulty": 3,
+  "why": "The duck is an oboe, and the wolf gets three French horns.",
+  "source": "https://en.wikipedia.org/wiki/Peter_and_the_Wolf",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-47",
+  "theme": "Music",
+  "q": "Which drum keeps the beat all the way through Ravel's Bolero?",
+  "options": [
+   "Bass drum",
+   "Bongo drum",
+   "Kettledrum",
+   "Snare drum"
+  ],
+  "answer": "Snare drum",
+  "difficulty": 3,
+  "why": "The same short rhythm comes back 169 times and never changes.",
+  "source": "https://en.wikipedia.org/wiki/Boléro",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-48",
+  "theme": "Music",
+  "q": "What makes shellac, the resin used in old 78 records?",
+  "options": [
+   "A cactus",
+   "A pine tree",
+   "A sea snail",
+   "An insect"
+  ],
+  "answer": "An insect",
+  "difficulty": 3,
+  "why": "Candy makers use the same bug resin to give sweets a shiny coat.",
+  "source": "https://en.wikipedia.org/wiki/Shellac",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A pine tree"
+ },
+ {
+  "id": "music-49",
+  "theme": "Music",
+  "q": "How many pedals does a modern concert harp have?",
+  "options": [
+   "3",
+   "5",
+   "7",
+   "9"
+  ],
+  "answer": "7",
+  "difficulty": 3,
+  "why": "Each pedal changes every string of one note at once, such as all the Cs.",
+  "source": "https://en.wikipedia.org/wiki/Pedal_harp",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "3"
+ },
+ {
+  "id": "music-50",
+  "theme": "Music",
+  "q": "John Cage's slowest organ concert in Germany should end in what year?",
+  "options": [
+   "2040",
+   "2101",
+   "2640",
+   "3001"
+  ],
+  "answer": "2640",
+  "difficulty": 3,
+  "why": "It began in 2001 with a silence, so the first pipes only sounded in 2003.",
+  "source": "https://en.wikipedia.org/wiki/As_Slow_as_Possible",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ }
+]
