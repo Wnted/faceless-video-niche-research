@@ -285,8 +285,8 @@ def format_meta(fmt, hook, name, qs, rng):
                 f"{hook} Comment your score 👇 #thisorthat #quiz #fyp",
                 ["this or that", "which is bigger", "facts", "quiz", "trivia", "would you guess", "shorts"])
     if fmt == "listfill":
-        thing = qs[0]["thing"]
-        return (f"Guess the {len(qs)} {thing.title()}: {hook} {rng.choice(EMOJI)}"[:100],
+        thing = qs[0]["thing"]; k = "" if str(len(qs)) in hook else f"{len(qs)} "  # the number once per title
+        return (f"Guess the {k}{thing.title()}: {hook} {rng.choice(EMOJI)}"[:100],
                 f"Fill all {len(qs)} {thing} before the timer runs out. The hardest one is last. Comment your score!\n\n#quiz #{thing.replace(' ', '')} #shorts",
                 f"{hook} Comment your score 👇 #quiz #{thing.replace(' ', '')} #fyp",
                 ["quiz", f"{thing} quiz", "guess the answer", "trivia", "brain teaser", "general knowledge", "shorts"])
