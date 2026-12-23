@@ -10,16 +10,44 @@ on:
   push:   # TEMP while building
     branches: [sprint/space-visual-library]
     paths: [.github/space-shots.txt]
-permissions: {contents: write, actions: read}
+permissions: {contents: write}
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {matrix: "${{ steps.r.outputs.matrix }}", shots: "${{ steps.r.outputs.shots }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        env: {SHOTS: "${{ inputs.shots || 'saturn' }}"}
+        run: |
+          pip install -q requests numpy
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os, sys
+          sys.path.insert(0, "src"); import blender_library as B
+          t = os.environ["SHOTS"]
+          s = [x.strip() for x in t.split(",") if x.strip()] or list(B.SHOTS); assert set(s) <= set(B.SHOTS), s
+          print("shots=" + json.dumps(s)); print("matrix=" + json.dumps([{"shot": x, "piece": p, "of": B.PIECES} for x in s for p in range(B.PIECES)]))
+          P
+  piece:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy: {max-parallel: 12, matrix: {job: "${{ fromJSON(needs.plan.outputs.matrix) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg blender libegl1 libegl-mesa0 python3-requests python3-numpy
+      - run: mkdir -p out && /usr/bin/python3 src/blender_library.py render ${{ matrix.job.shot }} ${{ matrix.job.piece }}/${{ matrix.job.of }} out/${{ matrix.job.shot }}-${{ matrix.job.piece }}.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.job.shot }}-${{ matrix.job.piece }}", path: out/, retention-days: 3}
   join:
+    needs: [plan, piece]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-requests python3-numpy
       - uses: actions/download-artifact@v4
-        with: {path: out, merge-multiple: true, run-id: 51262832018, github-token: "${{ github.token }}", pattern: "*-[0-5]"}
-      - run: for s in $(echo 'saturn black_hole stars' | tr -d '[]",'); do /usr/bin/python3 src/blender_library.py join $s out; done
+        with: {path: out, merge-multiple: true}
+      - run: for s in $(echo '${{ needs.plan.outputs.shots }}' | tr -d '[]",'); do /usr/bin/python3 src/blender_library.py join $s out; done
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           rm out/*-[0-9].mp4

@@ -457,7 +457,7 @@ def rings(planet_r, seed):
     a = N(nt, "ShaderNodeSeparateColor", Color=alpha).outputs[0]
     mx = N(nt, "ShaderNodeMixShader", _1=t.outputs[0], _2=b.outputs[0]); L(nt, math_(nt, "MULTIPLY", a, 0.92), mx.inputs[0])
     out_mat(nt, mx.outputs[0]); o.data.materials.append(m)
-    sset(m, shadow_method="CLIP" if LOOP else "HASHED", alpha_threshold=0.25, use_transparent_shadow=True)   # hashed = grain on the planet, visible in a long shot
+    sset(m, shadow_method="NONE" if LOOP else "HASHED", use_transparent_shadow=True)   # long shot: hashed is grain on the planet, a solid shadow makes it look dented
     return o
 
 
