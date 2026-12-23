@@ -84,7 +84,7 @@ jobs:
         run: |
           META=$(ls out/*.json); TAG=$(basename "$META" .json)
           jq -r .tiktok_caption "$META" > out/tiktok_caption.txt
-          gh release create "$TAG" out/*.mp4 out/tiktok_caption.txt --title "$(jq -r .title "$META")" --notes-file out/tiktok_caption.txt
+          gh release create "$TAG" out/*.mp4 out/tiktok_caption.txt $(ls out/*-sheet.jpg 2>/dev/null) --title "$(jq -r .title "$META")" --notes-file out/tiktok_caption.txt
           gh release list --limit 200 --json tagName -q '.[40:][].tagName' | xargs -r -n1 gh release delete -y --cleanup-tag
       - name: Post Reel to Instagram + Facebook
         if: steps.recent.outputs.skip != 'true' && env.META_PAGE_TOKEN != '' && vars.META_OFF != 'true'

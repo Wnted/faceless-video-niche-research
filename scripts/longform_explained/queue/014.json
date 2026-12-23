@@ -4,7 +4,7 @@
   "topic": "the human body",
   "title": "What Your Body Does When You Hold Your Breath",
   "alt_title": "Why Your Body Fights You When You Hold Your Breath",
-  "hook": "Take a deep breath and hold it. Right now. Keep holding. In the next minute your body is going to fight you, and here is every step of that fight, and the hidden switch that can stop it.",
+  "hook": "If you are sitting down on dry land, take a deep breath and hold it. Right now. Keep holding. In the next minute your body is going to fight you, and here is every step of that fight, and the hidden switch that helps you save oxygen.",
   "hook_text": "HOLD YOUR BREATH",
   "thumb_text": "YOUR BODY FIGHTS BACK",
   "description": "What your body does when you hold your breath: why the urge comes from carbon dioxide, the diaphragm contractions, the dive reflex, the Bajau sea nomads, and the danger of shallow water blackout.",
@@ -21,7 +21,7 @@
     "Lindholm & Lundgren 2009, Journal of Applied Physiology: the physiology and pathophysiology of human breath-hold diving",
     "Ilardo et al. 2018, Cell: physiological and genetic adaptations to diving in sea nomads",
     "Godek & Freeman, StatPearls (NCBI): physiology, diving reflex",
-    "Guinness World Records: longest breath held voluntarily (2021)",
+    "Guinness World Records: longest breath held voluntarily under water using oxygen (2025)",
     "American Red Cross / CDC: hazardous breath-holding behaviors and shallow water blackout"
   ],
   "chapters": [
@@ -109,7 +109,7 @@
           "visual2": "underwater diver"
         },
         {
-          "text": "Your heart rate may climb, your face may feel hot, and every thought narrows down to one word. Air.",
+          "text": "Your heart may even begin to slow down, your face may feel hot, and every thought narrows down to one word. Air.",
           "visual": "heartbeat monitor",
           "visual2": "red face"
         },
@@ -119,17 +119,17 @@
           "visual2": "counting fingers"
         },
         {
-          "text": "This is why you cannot simply hold your breath until you pass out on purpose and stay that way.",
+          "text": "This is why you cannot simply decide to stop breathing for good.",
           "visual": "person on couch",
           "visual2": "deep breath"
         },
         {
-          "text": "If you ever did black out on dry land, the control centers in your brainstem would take over and you would start breathing again by themselves.",
+          "text": "If you ever did black out on dry land, the control centers in your brainstem would normally take over and start your breathing again on their own.",
           "visual": "brain stem",
           "visual2": "person breathing"
         },
         {
-          "text": "If your thoughts start to slow or your vision starts to dim, your oxygen is finally getting low. That is the signal to breathe, every single time.",
+          "text": "If your thoughts slow or your vision dims, you have already gone too far. Breathe long before that, because low oxygen does not always give a warning.",
           "visual": "blurry vision",
           "visual2": "dizzy person"
         },
@@ -174,7 +174,7 @@
           "visual2": "heart rate"
         },
         {
-          "text": "Their muscles are packed with a protein that stores oxygen, so much of it that seal meat looks almost black.",
+          "text": "A seal's muscles are packed with a protein that stores oxygen, so much of it that seal meat looks almost black.",
           "visual": "seal on ice",
           "visual2": "antarctic seal"
         },
@@ -184,7 +184,7 @@
           "visual2": "hands underwater"
         },
         {
-          "text": "In trained divers, the heart can slow down dramatically, sometimes far below its normal resting rate, without any harm.",
+          "text": "In trained divers, the heart can slow down dramatically, sometimes far below its normal resting rate. Doctors have also recorded irregular heartbeats during very long holds.",
           "visual": "diver underwater slow",
           "visual2": "heart rate monitor"
         },
@@ -244,7 +244,7 @@
           "visual2": "free diver pool"
         },
         {
-          "text": "One diver who first breathed pure oxygen held his breath for over twenty four minutes.",
+          "text": "One diver who first breathed pure oxygen held his breath for just over twenty nine minutes.",
           "visual": "oxygen tank",
           "visual2": "underwater pool"
         },
@@ -254,7 +254,7 @@
           "visual2": "floating in water"
         },
         {
-          "text": "They are not built differently from you. They have trained their bodies to stay calm through the fight that you felt in the first minute.",
+          "text": "Most of them did not start out very different from you. They trained their bodies to stay calm through the fight that you felt in the first minute.",
           "visual": "calm diver",
           "visual2": "meditation"
         },
@@ -329,7 +329,7 @@
           "visual2": "emergency call"
         },
         {
-          "text": "So go ahead. Let the breath out. Feel how fast your body takes the next one in. It has been waiting for this since the moment you started.",
+          "text": "So take one more deep breath, hold it for a few seconds, and let it out. Feel how fast your body takes the next one in. That is the guard, doing its job.",
           "visual": "exhaling relief",
           "visual2": "calm ocean waves"
         }

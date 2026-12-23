@@ -128,6 +128,17 @@ def test_pinned_clips_rotate_and_prefer_long_enough(box, monkeypatch):
     assert "NASA/ESA" in c.credit() and "Pixabay" in c.credit()
 
 
+def test_approved_clips_are_never_repicked_and_keep_their_id(box, monkeypatch):
+    CS = L.CS
+    monkeypatch.setattr(L.facts, "pexels_clip", None); monkeypatch.setattr(CS, "REPICK_BUDGET", 2)
+    c, _ = clips(box, monkeypatch, {"pins": {"night": ["pb:1", "pb:2"]}, "clips": {i: {"url": "u", "sec": 20, "by": "A", "page": "p"} for i in ("pb:1", "pb:2")}})
+    c.install(); assert L.facts.pexels_clip is c
+    monkeypatch.setattr(CS, "look", lambda *a: (1.0, None, 1.0))  # near-black: facts.build would ask for another one
+    path = c("night", 9, box, set()); budget = [CS.REPICK_BUDGET]
+    got = CS.vet(path, None, lambda: c("night", 9, box, set()), budget)
+    assert got[0] == path and len(c.log) == 1 and CS.spec_of(path) == "pb:1" and CS.NOTES["pb:1"]["creator"] == "A"
+
+
 def test_dead_pin_falls_back_to_search_without_banned_or_repeated_clips(box, monkeypatch):
     c, calls = clips(box, monkeypatch, {"pins": {"sun": ["pb:1"]}, "clips": {"pb:1": {"url": "u", "sec": 20}}, "avoid": ["pb:666"]}, dead={"pb:1"})
     used = set(); assert str(c("sun", 9, box, used)) == "searched.mp4" and calls == ["sun"] and ("pb", 666) in used

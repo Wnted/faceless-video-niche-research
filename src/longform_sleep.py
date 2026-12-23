@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-import facts, thumbs, render as R
+import facts, thumbs, render as R, clip_source as CS
 from longform_facts import cached
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -168,7 +168,7 @@ class Clips:
                 print(f"::warning::pinned clip {c} failed ({str(e)[:100]})"); self.dead.add(c); continue
             self.shown[c] = (self.shown.get(c, (0, 0))[0] + 1, self.n)
             self.log.append({"q": query, "id": c, "sec": round(dur, 1), "how": "pinned"})
-            return path
+            m = self.clips[c]; CS.note(c, m.get("by"), m.get("page"), m.get("title")); return CS.register(path, c)  # ids for state/clips_<channel>.json
         used |= self.avoid | {tuple(x["_u"]) for x in self.log if "_u" in x}
         before = set(used); path = self.search(query, dur, tmp, used, *a, **k)
         new = [u for u in used - before]
@@ -176,6 +176,11 @@ class Clips:
                          **({"_u": new[-1]} if path and new else {})})
         print("clip searched:", query, "->", self.log[-1]["id"])
         return path
+
+    def install(self):
+        """facts.build takes its clips from here. No automatic re-picks: a dark night sky was approved by eye, a second
+        pick would replace it and shift every later cut away from the reviewed render."""
+        facts.pexels_clip = self; CS.REPICK_BUDGET = 0; return self
 
     def credit(self):
         ids = [x["id"] for x in self.log if x["id"]]
@@ -280,7 +285,7 @@ def main():
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     kw = dict(badge=None, grade=GRADE, size=(1920, 1080), cta=False, captions=False, whoosh=False, gap=GAP if ep else 0.25, fast=True)  # fast: 1x zoompan, 10 s cuts, veryfast (backlog: renders took 1.5x realtime)
     if ep:
-        clips = facts.pexels_clip = Clips(ep["id"], tmp)
+        clips = Clips(ep["id"], tmp).install()
         # the episode's own opening: first sentence = title card, the rest over the same calm picture
         say = [x for x in re.split(r"(?<=[.!?])\s+", ep["intro"]) if x]
         intro = {"topic": "calm", "hook": say[0], "hook_text": ep["name"].upper(), "hook_visual": ep["intro_visual"],

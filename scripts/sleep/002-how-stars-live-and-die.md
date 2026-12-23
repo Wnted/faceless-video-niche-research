@@ -76,7 +76,7 @@ In the southern sky, near the bright stars of the Southern Cross, there is a dar
 visuals: bok globule, dark nebula
 Scattered through some nebulae are smaller dark clouds, round and compact, like drops of ink. These are called Bok globules, after the astronomer Bart Bok, who studied them in the middle of the twentieth century. Many of them are thought to be quiet places where one or two stars may one day form, slowly gathering inside their dark shells.
 
-So when we look at a dark lane in the Milky Way, or a black shape against a glowing cloud, we are not looking at nothing. We are looking at the raw material of future stars, cold and still, waiting.
+All of these dark shapes are the raw material of future stars, cold and still, waiting.
 
 ## A star is born
 visuals: protostar, star forming region
@@ -163,7 +163,7 @@ Even in this steady stage, a star changes a little. As helium builds up in the c
 visuals: sun closeup, solar flare
 Our sun is the only star we can see up close, so much of what we know about stars, we first learned from it. It is a great ball of hot gas, about one hundred and nine times as wide as the Earth. More than a million Earths could fit inside it. It holds more than ninety nine percent of all the mass in the solar system. The planets, the moons and everything else together make up only a tiny remainder.
 
-At the very center is the core, where fusion happens. The temperature there is about fifteen million degrees Celsius, and the gas is pressed so tightly that it is many times denser than lead, though it is still a gas, made of loose atoms moving freely.
+At the very center is the core, where fusion happens. The temperature there is about fifteen million degrees Celsius, and the gas is pressed so tightly that it is many times denser than lead, though it still behaves like a gas, because the heat has pulled its atoms apart into smaller pieces that move freely.
 
 visuals: sun surface, boiling water closeup
 Around the core is a thick layer called the radiative zone. Here, energy moves outward as light, passed from particle to particle in that slow, wandering way. Above that lies the convection zone, which takes up roughly the outer third of the sun. Here, the gas carries heat upward by rising and sinking, the way water moves in a pot on a stove. Hot gas rises toward the surface, cools, and sinks back down again, in an endless, rolling motion.
@@ -197,7 +197,7 @@ visuals: trappist planets
 About forty light years away, there is a small red dwarf called TRAPPIST one. In 2017, astronomers announced that it has seven planets, all of them roughly the size of the Earth, all circling very close to their small, dim star. Their years are very short, lasting from about a day and a half to about nineteen days. From the surface of one of them, the other planets would sometimes appear in the sky larger than the moon appears to us, drifting slowly across a deep red sky.
 
 visuals: star field space, night sky stars
-So when we imagine the stars of our galaxy, it is worth remembering that the bright ones we see are not the typical ones. Most of the stars around us are small and quiet and red, glowing softly in the dark where we cannot see them.
+Most of the stars around us are like this one, small and red, glowing softly in the dark where we cannot see them.
 
 ## The colors of stars
 visuals: night sky stars, star field space
@@ -222,7 +222,7 @@ visuals: prism light spectrum, rainbow light
 When the light of a star is spread out through a prism, it becomes a rainbow, and across that rainbow lie thin dark lines. Each kind of atom in the star's outer layers absorbs light of its own exact colors, leaving its own pattern of lines, like a fingerprint. By reading these lines, astronomers can tell what a star is made of without ever going there.
 
 visuals: sun surface, star field space
-In 1925, a young astronomer named Cecilia Payne used these patterns to show something that surprised almost everyone at the time. Stars, she found, are made mostly of hydrogen and helium. Until then, many scientists had assumed that the sun had roughly the same mix of elements as the Earth. Her work showed that the stars are made of the lightest and simplest elements of all, and that every other element is only a small part of their light.
+In 1925, a young astronomer named Cecilia Payne used these patterns to show something that surprised almost everyone at the time. Stars, she found, are made mostly of hydrogen and helium. Until then, many scientists had assumed that the sun had roughly the same mix of elements as the Earth. Her work showed that the stars are made of the lightest and simplest elements of all, and that every other element is only a small part of what they are.
 
 ## Measuring the distance
 visuals: observatory dome stars, person looking at stars
@@ -299,7 +299,7 @@ visuals: cat's eye nebula, planetary nebula
 Another is the Cat's Eye Nebula, in the northern constellation of Draco. Pictures of it show layer upon layer of glowing shells, one inside another, like the rings inside a tree. Each ring may mark a time when the old star puffed off another layer of gas, perhaps every few hundred or thousand years, before the final shell was released.
 
 visuals: planetary nebula, star field space
-These glowing clouds do not last long, at least not by the standards of stars. After perhaps tens of thousands of years, the gas spreads out and fades into the darkness of space. But it is not lost. The material drifts away into the galaxy, carrying with it carbon and other elements that the star made during its life.
+These glowing clouds do not last long, at least not by the standards of stars. After perhaps tens of thousands of years, the gas spreads out and fades into the darkness of space.
 
 visuals: sun closeup, planetary nebula
 Someday, many billions of years from now, our own sun will make a planetary nebula of its own. For a short time, by the measure of the universe, a soft, glowing shell will hang where our solar system once was, visible perhaps to astronomers in distant star systems, who might look up at it and see a small, quiet ring of colored light.
@@ -362,11 +362,14 @@ In November 1572, a young Danish astronomer named Tycho Brahe noticed a brillian
 visuals: kepler remnant, milky way timelapse
 Only thirty two years later, in 1604, another guest star appeared, this time in the constellation of Ophiuchus. It was studied by the astronomer Johannes Kepler. It is the last supernova in our own galaxy that people are known to have seen with their own eyes.
 
-visuals: binary star, galaxy
-Not every supernova comes from a single great star. The supernova Tycho saw came from a white dwarf in a close pair of stars. As the white dwarf slowly drew gas from its companion, it grew heavier and heavier, until it neared that limit Chandrasekhar had worked out. Then it exploded completely, leaving nothing behind. Because explosions like these all reach roughly the same brightness, astronomers use them to measure the distances to faraway galaxies. In 1998, using them, two teams of scientists found that the expansion of the universe is speeding up, a discovery that was later honored with a Nobel Prize.
+visuals: binary star
+Not every supernova comes from a single great star. The supernova Tycho saw came from a white dwarf in a close pair of stars. The white dwarf may have slowly drawn gas from its companion, growing heavier and heavier, until it neared that limit Chandrasekhar had worked out. Or it may have merged with a second white dwarf. Astronomers are still not sure. Either way, it exploded completely, with no core left behind.
+
+visuals: galaxy, galaxies
+Because explosions like these all reach roughly the same brightness, astronomers use them to measure the distances to faraway galaxies. In 1998, using them, two teams of scientists found that the expansion of the universe is speeding up, a discovery that was later honored with a Nobel Prize.
 
 visuals: magellanic cloud, supernova 1987a
-In February 1987, a supernova appeared in the Large Magellanic Cloud, a small galaxy close to our own, about one hundred and sixty eight thousand light years away. It was the nearest supernova seen since the invention of the telescope. A few hours before the star began to brighten, detectors deep underground in Japan and the United States caught a small burst of neutrinos from it, about two dozen in all, the first ever recorded from beyond our solar system.
+In February 1987, a supernova appeared in the Large Magellanic Cloud, a small galaxy close to our own, about one hundred and sixty eight thousand light years away. It was the nearest supernova seen since the invention of the telescope. A few hours before the star began to brighten, detectors deep underground in Japan, the United States and the Soviet Union caught a small burst of neutrinos from it, about two dozen in all, the first ever recorded from beyond our solar system.
 
 visuals: orion constellation, betelgeuse
 And one day, there will be another guest star in Orion. Betelgeuse, the red star in the hunter's shoulder, is a supergiant near the end of its life. In late 2019 and early 2020, it dimmed noticeably, and many people wondered if it was about to explode. Astronomers later found that it had mostly been hidden by a cloud of dust that it had puffed out itself. Scientists expect Betelgeuse to explode sometime within roughly the next hundred thousand years. It is far enough away, about five to seven hundred light years, that it will be no danger to us, only a new bright light in the sky for some months, gently fading again.

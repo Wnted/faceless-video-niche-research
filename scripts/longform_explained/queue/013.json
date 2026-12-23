@@ -101,7 +101,7 @@
           "visual2": "sunset timelapse"
         },
         {
-          "text": "It learns the time of day from special cells in your eyes that do not help you see at all. Their only job is to measure light, especially bluish light.",
+          "text": "It learns the time of day from special cells in your eyes that do very little to help you see. Their main job is to measure light, especially bluish light.",
           "visual": "blue light",
           "visual2": "eye macro"
         },
@@ -126,7 +126,7 @@
           "visual2": "person scrolling phone in bed"
         },
         {
-          "text": "Even a dim lamp can do it. Your clock is far more sensitive to light at night than in the middle of the day.",
+          "text": "Probably in front of a bright screen. But even a dim lamp can delay your clock, because it is far more sensitive to light at night than in the middle of the day.",
           "visual": "lamp at night",
           "visual2": "bedside lamp"
         },
@@ -211,7 +211,7 @@
       "heading": "Why you wake up at 3 am",
       "lines": [
         {
-          "text": "Maybe you did fall asleep. And then, for no reason at all, your eyes snap open in the middle of the night.",
+          "text": "Maybe you did fall asleep. And then, at three in the morning, your eyes snap open. It feels random. Usually it is not.",
           "visual": "eyes opening dark",
           "visual2": "digital clock 3 am"
         },
@@ -246,7 +246,7 @@
           "visual2": "candle light old house"
         },
         {
-          "text": "People prayed, talked, or simply lay there and rested. Nobody treated it as a disaster.",
+          "text": "People prayed, talked, or simply lay there and rested. Historians still debate how common it was, but many of those records treat it as perfectly normal.",
           "visual": "candle flame",
           "visual2": "old village night"
         },
@@ -266,7 +266,7 @@
       "heading": "What actually helps",
       "lines": [
         {
-          "text": "To fall asleep, your core body temperature needs to drop by about one degree Celsius. Your hands and feet release that heat.",
+          "text": "You fall asleep most easily while your core body temperature is falling. Over the night it drops by about one degree Celsius, and your hands and feet release that heat.",
           "visual": "thermometer",
           "visual2": "bare feet bed"
         },
@@ -306,17 +306,17 @@
           "visual2": "cozy bedroom"
         },
         {
-          "text": "Keep the same wake up time every morning, even after a bad night. It is one of the strongest signals your master clock gets.",
+          "text": "Keep the same wake up time every morning, even after a bad night. It is one of the strongest signals your master clock gets. If you nap, keep it short and early in the afternoon.",
           "visual": "morning sunlight",
           "visual2": "sunrise window"
         },
         {
-          "text": "And remember what is happening right now. Your sleep pressure is still building. Your clock still knows it is night. Your body is ready to sleep the moment you stop trying to make it.",
+          "text": "And remember what is happening right now. Your sleep pressure is still building. Your clock still knows it is night.",
           "visual": "starry night sky",
           "visual2": "person sleeping peacefully"
         },
         {
-          "text": "And after a bad night, do not try to win it back with a long nap or a very late morning. If you nap, keep it short and early in the afternoon.",
+          "text": "You do not have to do anything else tonight. Your body is ready to sleep the moment you stop trying to make it.",
           "visual": "afternoon nap",
           "visual2": "couch nap"
         }

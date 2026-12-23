@@ -50,7 +50,7 @@ visuals: oxen plowing field, horse drawn plow, farmer walking field, freshly plo
 
 The first great work of the grain year is ploughing. In the heavy, damp clay soils of northern Europe, villagers used a large wooden plough. It had a blade called a coulter, which cut down into the earth, a share, which sliced the soil underneath, and a curved board, called a mouldboard, which lifted the cut soil and turned it over to one side.
 
-This heavy plough was hard to pull. It was usually drawn by oxen, yoked together in pairs. In England, the great survey called Domesday Book, made in 1086, counts land and wealth in terms of ploughs, and historians generally read a full plough team in that record as eight oxen. Few families owned that many animals, so neighbors often joined their oxen together and ploughed each other's strips in turn.
+This heavy plough was hard to pull. It was usually drawn by oxen, yoked together in pairs. In England, the great survey called Domesday Book, made in ten eighty six, counts land and wealth in terms of ploughs, and historians generally read a full plough team in that record as eight oxen. Few families owned that many animals, so neighbors often joined their oxen together and ploughed each other's strips in turn.
 
 There is a lovely glimpse of this work in a schoolbook written in England around the year one thousand by a monk named Aelfric. It is called his Colloquy. It is a teaching dialogue, written so that boys could practice speaking Latin, and in it a series of workers describe their days. The ploughman says that he goes out at daybreak, driving the oxen to the field, and yokes them to the plough. He says that however hard the winter, he dares not stay at home, for fear of his lord. Every day, he says, he must plough a full acre or more, though the old word he uses can also simply mean a field.
 
@@ -103,7 +103,7 @@ visuals: green wheat sprouts, spring rain field, wildflowers meadow, farmer walk
 
 After the sowing comes a long time of waiting. The winter grain, sown in autumn, sends up its first green shoots before the cold comes, and then rests through the dark months. When spring arrives, it begins to grow again. In the spring field, the barley and oats are sown as the ground dries and warms.
 
-One of the oldest surviving illustrated calendars from England, made at Canterbury around the year 1020, shows a small scene for each month of the year. These scenes are called the labours of the months. In its picture for March, workers are shown digging and sowing. Calendars like this one were common in medieval Europe, painted in books and carved in stone over church doors, and together they show how closely the turning year was tied to work on the land.
+One of the oldest surviving illustrated calendars from England, made at Canterbury in the eleventh century, shows a small scene for each month of the year. These scenes are called the labours of the months. In its picture for March, workers are shown digging and sowing. Calendars like this one were common in medieval Europe, painted in books and carved in stone over church doors, and together they show how closely the turning year was tied to work on the land.
 
 Spring and early summer brought their own tasks. Weeds grew up among the grain, and villagers walked the strips to pull them by hand or cut them with small hooked tools. Thistles were a particular trouble, and later pictures show workers lifting them out with a forked stick and a little blade on a long handle. Fences and hedges around the meadows had to be mended, so that animals would not wander into the young crops.
 
@@ -116,7 +116,7 @@ Out in the fields, the grain grows taller, week by week. The green slowly deepen
 ## The color of harvest
 visuals: golden wheat field sunset, wind through wheat, ripe grain closeup, summer field golden hour, harvest landscape
 
-As summer goes on, the fields change color. The bright green fades to a pale yellow, and then to a deep warm gold. The ears grow heavy and begin to bow on their stalks. In the heat of the afternoon, a dry whispering sound rises from the field whenever the wind moves through it.
+As summer goes on, the fields change color. The bright green fades to a pale yellow, and then to a deep warm gold. The ears grow heavy and begin to droop on their stalks. In the heat of the afternoon, a dry whispering sound rises from the field whenever the wind moves through it.
 
 The word harvest itself is very old. In Old English, the language spoken in England a thousand years ago, the word haerfest meant the season of autumn. Only later did it come to mean the gathering of the crops, because that gathering was the most important thing that happened in that season.
 
@@ -152,7 +152,7 @@ The custom is very ancient. It is described in the Hebrew Bible, in the laws tha
 
 Picture a stubble field in the late afternoon. An old woman walks slowly between the rows, bending now and then to pick up a single ear and drop it into the apron she holds gathered in front of her. A child walks beside her, doing the same. The sun is low and the light is soft, and the only sound is the dry crunch of the stubble under their feet.
 
-There was also a festival tied to the first grain of the year. In England, the first day of August was called Lammas. The name comes from the Old English hlafmaesse, which means loaf mass. On this day, it was the custom to bring a loaf made from the new wheat of the harvest to church, where it was blessed. It was a quiet thanksgiving for the grain that would feed the village through the coming year.
+There was also a festival tied to the first grain of the year. In England, the first day of August was called Lammas. The name comes from an Old English word that means loaf mass. On this day, it was the custom to bring a loaf made from the new wheat of the harvest to church, where it was blessed. It was a quiet thanksgiving for the grain that would feed the village through the coming year.
 
 The carts, meanwhile, were busy. The sheaves were lifted onto wooden wagons, pulled by oxen or horses, and carried in from the fields. The loads were stacked high and tied down, and the carts swayed gently along the rutted lanes. Some sheaves were taken into barns, and others were built into great round or long stacks in the yard, carefully shaped and thatched so that the rain would run off them.
 
@@ -188,7 +188,7 @@ When the winnowing was done, there might still be small stones, weed seeds and b
 
 Keeping grain safe through the year was a constant concern. Damp grain could sprout or grow mould. Rats, mice and insects could eat away a store slowly through the winter. Cats were welcome in barns and houses for exactly this reason. The seed for next year's sowing had to be protected most carefully of all.
 
-There is something calm about a sack of clean grain. Run your hand into it and the kernels slide coolly between your fingers, smooth and hard and golden brown. Each one is a small, complete seed, holding a tiny plant and a store of food for it. It could be planted in the spring, and grow into a new stalk of wheat. Or it could be ground into flour, and become bread. Most of the grain in the sack was now headed for the second path, toward the mill.
+There is something calm about a sack of clean grain. Run your hand into it and the kernels slide coolly between your fingers, smooth and hard and golden brown. Each one is a small, complete seed, holding a tiny plant and a store of food for it. It could be planted in the autumn, and grow into a new stalk of wheat. Or it could be ground into flour, and become bread. Most of the grain in the sack was now headed for the second path, toward the mill.
 
 ## The hand quern
 visuals: stone hand mill grinding, round grinding stones, wholemeal flour closeup, firelight cottage interior, wooden bowl flour
@@ -210,7 +210,7 @@ visuals: old water wheel turning, stream flowing village, mill pond reflection, 
 
 The greatest machine in the medieval village was the watermill. The idea of using running water to turn a millstone was very old. Roman writers had described water wheels, and by the time of our village, about a thousand years ago, watermills were spread across much of Europe.
 
-The same Domesday survey recorded more than five thousand six hundred mills in England alone. Historians think the real number was probably a little higher, because parts of the country were not fully recorded. Nearly all of these would have been watermills. In some villages, there was a mill on almost every stream that had enough flow to turn one.
+The same Domesday survey recorded around six thousand mills in England alone. Historians think the real number was higher, because parts of the country were not fully recorded. Nearly all of these would have been watermills. In some villages, there was a mill on almost every stream that had enough flow to turn one.
 
 There were different kinds. Some mills had a horizontal wheel, lying flat in the water, with a straight shaft rising directly up to turn the millstone above. These were simple and suited to small, fast streams, and they were common in places such as Ireland and Scandinavia. Others had a vertical wheel, standing upright like a cartwheel, which turned a set of wooden gears that changed the direction of the motion and drove the stone.
 
@@ -276,7 +276,7 @@ visuals: wood fired oven flames, bread in stone oven, baker peel loaves, glowing
 
 Not every house in the village had an oven. Many cottages had only an open hearth in the middle of the floor, where pottage simmered in a pot and flat cakes could be baked on a hot stone or under an upturned pot covered with embers. A real oven, big enough for many loaves, was large and needed a great deal of fuel. In many places, especially in France and parts of Germany, there was a shared oven for the whole village, often belonging to the lord.
 
-In French, such an oven was called a four banal, from the lord's right, the ban, to require his tenants to use it. Just as with the mill, villagers paid a fee to bake their bread there, often in the form of a share of the dough or a loaf. Ovens were also a fire risk, and a shared oven in a separate building helped keep fire away from the thatched roofs of the houses.
+In France, the lord's right to require his tenants to use such an oven was known as the ban. Just as with the mill, villagers paid a fee to bake their bread there, often in the form of a share of the dough or a loaf. Ovens were also a fire risk, and a shared oven in a separate building helped keep fire away from the thatched roofs of the houses.
 
 The oven itself was a dome of stone, brick or clay, with a flat floor and a small arched mouth at the front. To heat it, the baker built a fire right inside it, from bundles of brushwood, called faggots, or other wood. The fire burned for an hour or more, until the walls and floor of the oven were thoroughly hot.
 
@@ -297,7 +297,7 @@ Ordinary households ate darker, coarser loaves. Bread of maslin, the mix of whea
 
 Bread was also part of the table itself. In great households of the later Middle Ages, thick slices of stale bread, called trenchers, were often used as plates. Food was served onto them, and they soaked up the juices of the meal. Afterward, the trenchers might be eaten or thrown to the dogs, and according to many accounts they were sometimes given to the poor at the gate.
 
-The importance of bread can still be heard in our language. The English word lord comes from the Old English hlaford, which began as hlaf weard, meaning loaf ward, or keeper of the bread. The word lady comes from hlaefdige, which is traditionally explained as meaning something like loaf kneader, though dictionaries admit that this explanation is uncertain. And the word companion comes from Latin, from com, meaning with, and panis, meaning bread. A companion is someone you share bread with.
+The importance of bread can still be heard in our language. The English word lord comes from an Old English word that began as loaf ward, meaning keeper of the bread. The word lady comes from another Old English word, traditionally explained as meaning something like loaf kneader, though dictionaries admit that this explanation is uncertain. And the word companion comes from Latin, from com, meaning with, and panis, meaning bread. A companion is someone you share bread with.
 
 In the same Colloquy of Aelfric, the baker speaks too. When he is asked about the use of his craft, he answers, in one translation, that without his craft every table would seem empty, and without bread all food would be distasteful. People could manage without him for a little while, he says, but not for long and not well.
 

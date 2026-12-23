@@ -40,7 +40,7 @@ A wave looks as if it carries water along with it, but mostly it does not. It ca
 
 Once the wind has stopped, the waves it made can keep traveling for a very long time. They smooth out into long, gentle swells, evenly spaced and calm. Swell made by storms in the Southern Ocean, near Antarctica, has been followed all the way across the Pacific to the coasts of North America, thousands of kilometers from the place where it was born.
 
-Below the waves, the whole ocean rises and falls twice a day with the tides. The Moon pulls gently on the Earth, and on the water most of all, and the Sun adds its own smaller pull. As the Earth turns, coastlines pass through these slow bulges of water, and the sea creeps up the beach and then quietly draws back. In a few narrow bays, the difference between high and low tide is very large. In the Bay of Fundy, in Canada, it can be more than fifteen meters.
+Below the waves, the ocean rises and falls with the tides, twice a day along most coasts, and only once a day along a few. The Moon pulls gently on the whole Earth, a little more strongly on the side that faces it, and the water is free to move in answer. The Sun adds its own smaller effect. As the Earth turns, coastlines pass through these slow bulges of water, and the sea creeps up the beach and then quietly draws back. In a few narrow bays, the difference between high and low tide is very large. In the Bay of Fundy, in Canada, it can be more than fifteen meters.
 
 The ocean also flows in great currents, like rivers without banks. The Gulf Stream carries warm water from the tropics up along the coast of North America and across the Atlantic toward Europe. It moves far more water than all the rivers of the world put together. The warmth it carries helps to keep the winters of northwestern Europe milder than they would otherwise be.
 
@@ -53,7 +53,7 @@ visuals: plankton underwater, school of fish blue water, sea turtle swimming, je
 
 The top layer of the ocean, down to about two hundred meters, is called the sunlit zone, or the epipelagic zone. This thin layer holds most of the ocean's familiar life, because this is where there is enough light for plants to grow.
 
-The plants of the open ocean are mostly too small to see. They are called phytoplankton, tiny single cells that drift in the water and use sunlight to make their food, just like the leaves of a tree. There are so many of them that, together, they produce a large share of the oxygen in the air we breathe. Scientists estimate that the ocean's tiny drifting plants make around half of the oxygen produced on Earth each year.
+The plants of the open ocean are mostly too small to see. They are called phytoplankton, tiny single cells that drift in the water and use sunlight to make their food, just like the leaves of a tree. There are so many of them that, together, they make around half of the oxygen produced on Earth each year. Most of it is used again by the living things of the sea.
 
 One of them is so small that it was only discovered in the late nineteen eighties. It is called Prochlorococcus, and it is thought to be the most abundant living thing on Earth that uses sunlight to make food. A single drop of seawater can hold many thousands of these cells. They are far too small to see, yet together they quietly feed a large part of the open sea.
 
@@ -137,7 +137,7 @@ Because food is rare, many animals here move very little. They wait. Some have h
 
 The anglerfish is one of the best known. The female carries a long spine on her head with a glowing tip, like a small lantern on a fishing rod. In the darkness, curious animals swim toward the light. In some species, the male is tiny compared to the female, and he attaches himself to her body for life.
 
-Here too live giant squid, animals that were known for centuries only from stories and from bodies washed up on beaches. The first photographs of a living giant squid in the wild were taken in 2004, and the first video in its deep home was filmed in 2012. Its eyes are among the largest in the animal kingdom, about the size of a dinner plate, made for gathering the faintest traces of light in the dark.
+Just above this darkness, in the dim water at the bottom of the twilight zone, live giant squid, animals that were known for centuries only from stories and from bodies washed up on beaches. The first photographs of a living giant squid in the wild were taken in 2004, and the first video in its deep home was filmed in 2012. Its eyes are among the largest in the animal kingdom, about the size of a dinner plate, made for gathering the faintest traces of light in the dark.
 
 Giant squid can grow to around twelve meters long, most of that length in two long feeding tentacles. Very little is known about how they spend their days. They seem to live alone, drifting and hunting in the dark water far below the reach of the sun, and they are seen so rarely that each new sighting is still studied with great care.
 
@@ -173,7 +173,7 @@ Sperm whales live in close family groups, usually made of females and their youn
 
 When a sperm whale rests, it sometimes hangs vertically in the water near the surface, head up, perfectly still, as if standing asleep. Divers who have seen a group of sleeping whales describe it as a quiet forest of giants, floating in the blue.
 
-Another deep diver is Cuvier's beaked whale, a quieter and much less famous animal. It holds the record for the deepest and longest dives of any mammal ever measured, reaching nearly three thousand meters and staying underwater for more than two hours. How it manages this is still a subject of study.
+Another deep diver is Cuvier's beaked whale, a quieter and much less famous animal. It holds the record for the deepest and longest dives of any mammal ever measured, reaching nearly three thousand meters on one dive, and staying underwater for more than three and a half hours on another. How it manages this is still a subject of study.
 
 Seals dive deep too. The elephant seal spends months at a time at sea, diving again and again, day and night, often to depths of several hundred meters, and sometimes much deeper. It rests only briefly at the surface between dives, and then slips back down into the dark to feed.
 
@@ -216,15 +216,13 @@ visuals: manganese nodules seabed, dumbo octopus, round black stones, deep sea o
 
 Scattered across parts of the abyssal plain lie dark, rounded lumps of rock, about the size of a potato. They are called manganese nodules, and they are full of metals like manganese, iron, nickel and cobalt. In some places they cover the seafloor so thickly that they look like a field of black cobblestones.
 
-These nodules grow very slowly. Each one starts around a tiny core, perhaps a fragment of shell, a shark's tooth or a small grain of rock. Then, layer by layer, metals from the seawater settle onto it. A nodule may grow only a few millimeters in a million years. Some of the ones lying on the seafloor today began to form while early humans were still learning to make stone tools.
+These nodules grow very slowly. Each one starts around a tiny core, perhaps a fragment of shell, a shark's tooth or a small grain of rock. Then, layer by layer, metals from the seawater settle onto it. A nodule may grow only a few millimeters in a million years. Many of the ones lying on the seafloor today began to form millions of years before there were any people at all.
 
 Small animals live on these nodules. Sponges, corals and tiny creatures attach themselves to the hard surface, because on the soft mud of the abyss there are very few other places to hold on. Scientists are still learning how much life depends on them.
 
-On the soft mud between the nodules, there are other small signs of life. Delicate stalked sponges stand on thin stems, swaying a little in the faint current. Pale shrimp and small fish move slowly over the bottom. Tracks wander across the sediment and then fade away, the marks of animals that passed by perhaps days or weeks before, in a place where almost nothing disturbs the mud.
-
 Floating gently above the seafloor, there is an octopus that looks like a small, soft cartoon. It is called the dumbo octopus, because it has two rounded fins on the top of its head that look like large ears. It moves by slowly flapping those fins, and it can also spread its arms and drift like a parachute. Dumbo octopuses live deeper than any other known octopus, and one has been filmed close to seven thousand meters below the surface.
 
-Other octopuses here guard their eggs for a very long time. In the cold, slow water, eggs take a long time to develop. In one case, a deep sea octopus off the coast of California was seen guarding the same clutch of eggs for about four and a half years, longer than any other known animal. She stayed with them, holding still on a rock, the whole time.
+Higher up, on the rocky slopes of the deep, other octopuses guard their eggs for a very long time. In the cold, slow water, eggs take a long time to develop. In one case, a deep sea octopus off the coast of California was seen guarding the same clutch of eggs for about four and a half years, longer than any other known animal. She stayed with them, holding still on a rock, the whole time.
 
 Over the abyss, life is spread thinly, but it is everywhere. In a single handful of deep sea mud, there can be hundreds of tiny animals, many of them so small that they live between the grains of sediment. A great many have never been given a name.
 
@@ -243,9 +241,9 @@ Some of these cold water corals build real reefs. Off the coast of Norway, in wa
 
 Other deep corals grow like trees or fans, in soft shades of pink, orange, gold and white. Bamboo corals, with branches that look like jointed stalks, can live for hundreds of years. In the beam of a submarine's lights, a slope covered in these corals looks like a quiet garden, with sea stars, sponges and drifting fish moving among the branches.
 
-In the stillness of the deep, nothing here is in a hurry. The current flows past gently, carrying food. The corals reach out and wait. And year after year, very slowly, the garden grows.
-
 Other seamounts host thick fields of glass sponges, their skeletons made of fine silica, the same material as glass. Some grow in shapes like baskets, vases or small trees. One kind, known as the Venus flower basket, has a skeleton of fine glassy threads woven into a lace-like tube, and a pair of small shrimp is often found living inside it. They slip in while they are still tiny, and once they have grown, they seem to be too large to leave through the gaps.
+
+In the stillness of the deep, nothing here is in a hurry. The current flows past gently, carrying food. The corals reach out and wait. And year after year, very slowly, the garden grows.
 
 ## Mountains and vents
 visuals: underwater mountain, hydrothermal vent, volcanic rock underwater, deep sea tube worms, ocean ridge
@@ -262,7 +260,7 @@ At some vents in the Atlantic, great swarms of pale shrimp crowd around the chim
 
 The life around these vents does not depend on sunlight. Instead, bacteria use chemicals from the vents, especially a compound called hydrogen sulfide, to make food. This is called chemosynthesis. The giant tube worms have no mouth and no stomach. Bacteria living inside their bodies make food for them, and the worms, in return, give the bacteria a home. Their bright red plumes sway gently in the warm water, like flowers in a slow wind.
 
-Not every vent field looks the same. In the middle of the Atlantic, in the year 2000, scientists found a field of pale, white towers rising from the seafloor. They called it the Lost City. Its chimneys are made of a kind of limestone, and the water flowing from them is warm rather than scalding. The tallest tower is about sixty meters high, and the field is thought to have been active for many thousands of years.
+Not every vent field looks the same. In the middle of the Atlantic, in the year 2000, scientists found a field of pale, white towers rising from the seafloor. They called it the Lost City. Its chimneys are made largely of the same mineral as limestone, and the water flowing from them, though hot, is far cooler than the water of a black smoker. The tallest tower is about sixty meters high, and the field is thought to have been active for many thousands of years.
 
 The discovery of the vents changed how scientists think about life. It showed that whole communities can live without the sun. Some researchers think that life on Earth may even have begun in places like these, and it has made people wonder whether life might exist in the dark oceans beneath the ice of distant moons.
 
@@ -281,14 +279,14 @@ In a few places, something even stranger lies on the seafloor. Deep under the Gu
 
 These underwater lakes have shorelines. When a submarine passes over one, the surface of the brine ripples in slow waves, like a lake on a still evening. Along some of their edges, rings of mussels grow, feeding with the help of the bacteria that live on chemicals from the brine. But the brine itself is so salty, and so empty of oxygen, that most animals that swim into it do not survive.
 
-Here, at the seeps and the brine pools, the deep sea feels quieter than ever. There is no current to speak of, no sunlight, and no season. There is only the slow rising of chemicals from deep within the Earth, and the small, steady lives that have learned to live on them.
+Here, at the seeps and the brine pools, the deep sea feels quieter than ever. There is no sunlight here, and hardly any season. There is only the slow rising of chemicals from deep within the Earth, and the small, steady lives that have learned to live on them.
 
 ## The trenches
 visuals: deep ocean trench, submarine light dark, deep sea amphipod, submersible descending, sea floor exploration
 
 In a few places, the seafloor drops away into long, narrow valleys called trenches. These are the deepest places on Earth. They form where one part of the Earth's crust slides slowly beneath another. Most of them lie in the Pacific Ocean, around its edges, where the seafloor is slowly sinking back into the Earth.
 
-The Atlantic has trenches too, though they are fewer. The deepest of them is the Puerto Rico Trench, in the Caribbean, which reaches more than eight thousand meters below the surface. The trenches are long as well as deep. Some stretch for thousands of kilometers, curving slowly along the edges of the ocean like great dark scars in the floor of the sea.
+The Atlantic has trenches too, though they are fewer. The deepest of them is the Puerto Rico Trench, just north of the island of Puerto Rico, which reaches more than eight thousand meters below the surface. The trenches are long as well as deep. Some stretch for thousands of kilometers, curving slowly along the edges of the ocean like great dark scars in the floor of the sea.
 
 The deepest of all is the Mariana Trench in the western Pacific Ocean. Its lowest point is called the Challenger Deep, and it lies nearly eleven kilometers below the surface. If Mount Everest were placed at the bottom, its peak would still be more than two kilometers underwater.
 
@@ -324,7 +322,7 @@ We rest here now, at the lowest point of our journey. Nearly eleven kilometers o
 ## The quiet of the deep
 visuals: greenland shark, deep sea particles drifting, slow jellyfish dark, black coral deep sea, seafloor sonar map
 
-Much of the deep ocean has never been seen by human eyes. Scientists have mapped the surface of the Moon and Mars in more detail than large parts of our own seafloor. Only about a quarter of the ocean floor has been mapped in fine detail using modern sonar. Every expedition into the deep still finds animals that no one has ever described before.
+Much of the deep ocean has never been seen by human eyes. Scientists have mapped the surface of the Moon and Mars in more detail than large parts of our own seafloor. Less than a third of the ocean floor has been mapped in detail using modern sonar. Every expedition into the deep still finds animals that no one has ever described before.
 
 Down here, time moves differently. Some deep sea animals live for a very long time. The Greenland shark, which lives in the cold, deep waters of the North Atlantic and the Arctic, is thought to live for several centuries. It swims very slowly, and it grows only about a centimeter a year. Some of the sharks swimming today may have been born before the oldest trees in many of our cities were planted.
 
@@ -345,7 +343,7 @@ As we prepare to leave the deep, let us think for a moment about rest, and how t
 
 Dolphins have to keep breathing even while they sleep, so they never fully let go. Instead, they rest one half of their brain at a time, while the other half stays awake enough to steer them to the surface for air. While they sleep this way, they often keep one eye open. They swim slowly side by side, close together, drifting gently through the night.
 
-Many fish rest too, although they have no eyelids to close. They slow down, settle near the bottom or tuck themselves into a crack in the rock, and grow still. On coral reefs, some parrotfish make a soft, clear cocoon of mucus around themselves each night before they sleep. It may help to hide their scent from hunters while they rest.
+Many fish rest too, although they have no eyelids to close. They slow down, settle near the bottom or tuck themselves into a crack in the rock, and grow still. On coral reefs, some parrotfish make a soft, clear cocoon of mucus around themselves each night before they sleep. Experiments suggest it works a little like a mosquito net, keeping tiny biting parasites away while they rest.
 
 The northern elephant seal sleeps in an unusual way. Far out at sea, it dives deep below the surface and then, during some of those dives, it falls asleep. As it sleeps, it sinks slowly, sometimes drifting downward in a gentle spiral, like a leaf falling from a tree. Scientists found that while at sea, these seals may sleep only about two hours a day, in short naps far below the waves.
 

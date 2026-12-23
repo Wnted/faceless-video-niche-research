@@ -73,7 +73,15 @@ def test_quiz_book_asks_nothing_twice():
 
 def test_ai_answer_claims_no_human_editing():
     assert "minimal or no editing" in listings.AI
-    assert "entire work, **minimal or no editing**" in (ROOT / "docs" / "launch-day-18.md").read_text(encoding="utf-8")
+    assert listings.AI.startswith("Yes, AI-generated. Text: entire work, with minimal or no editing")
+    assert "only if you edited the text yourself" in listings.AI and "Translations: none" in listings.AI
+    assert listings.DOC.read_text(encoding="utf-8").count("AI question: Yes, AI-generated. Text: entire work, with minimal or no editing") == 4
+
+
+def test_launch_checklist_stays_private():
+    """This repo is public: the checklist with the owner's private details lives in the owner's own notes."""
+    assert not list((ROOT / "docs").glob("launch-day*"))
+    assert "owner's private launch checklist" in listings.AI
 
 
 def test_quiz_packs_have_no_opposites():
