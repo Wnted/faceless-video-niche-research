@@ -293,7 +293,7 @@ There is a way to tell. Along with light, the fire makes another sort of particl
 
 They are passing through you as you lie there. About a hundred billion of them go through your thumbnail every second. It makes no difference whether it is day or night, because at night they simply come up through the Earth, and through the floor, and through the bed. You have never felt one, and you never will.
 
-Catching them is another matter. In the nineteen sixties a chemist named Raymond Davis went nearly a mile down into a gold mine in South Dakota to try. He wanted the rock overhead to keep out every other kind of noise. Down there he set a tank holding a hundred thousand gallons of dry cleaning fluid. Once in a great while, a neutrino would strike an atom of chlorine in the tank and turn it into an atom of argon. Every so often he would sweep the tank and see how many atoms had changed. It came to a few dozen, out of all that fluid.
+Catching them is another matter. In the nineteen sixties a chemist named Raymond Davis went nearly a mile down into a gold mine in South Dakota to try. He wanted the rock overhead to keep out every other kind of noise. Down there he set a tank holding a hundred thousand gallons of dry cleaning fluid. Once in a great while, a neutrino would strike an atom of chlorine in the tank and turn it into an atom of argon. Every so often he would sweep the tank and see how many atoms had changed. In a whole year he counted about twenty-five, out of all that fluid.
 
 He did this for decades, and he always found the same thing. There were neutrinos, so the fire was real. But there were only about a third as many as there should have been. People supposed that he had made some mistake. He checked, and checked, and he had not.
 
