@@ -2,6 +2,7 @@
 import json, random, sys
 from pathlib import Path
 import numpy as np, pytest
+from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import flags as F, questions as Q, quiz_bank as B, quiz_formats as QF, render as R, worksheet as WS
 
@@ -14,10 +15,45 @@ def no_state(monkeypatch, tmp_path):
 @pytest.mark.parametrize("n,videos", [(4, 60), (6, 25)])
 def test_no_giveaway_flag_round(n, videos):
     for seed in range(videos):
-        d = [r["diff"] for r in F.make_rounds(random.Random(seed), n)]
-        assert len(d) == n and d[-1] == min(d) and d[1:] == sorted(d[1:], reverse=True) and d[0] < d[1], seed
-        assert max(d) <= F.MAX_DIFF
+        d = [r["vis"] for r in F.make_rounds(random.Random(seed), n)]
+        assert len(d) == n and d[-1] == min(d) and d[1:] == sorted(d[1:], reverse=True) and d[0] <= d[1], seed
+        assert F.MIN_VIS <= min(d) and max(d) <= F.MAX_VIS  # also the opener: round 1 is a real search
     assert [round(F.round_cd(i, n), 1) for i in range(1, n + 1)][-1] == 3.8 and F.round_cd(2, n) == 2.5
+
+
+def test_sacred_text_is_never_altered():
+    """Saudi Arabia upside down was the last round of 13% of flag Shorts, Iraq with "Allahu akbar" erased came up in 17%."""
+    for k in F.KINDS:
+        assert F.alter("sa", k, random.Random(1)) == (None, None), k
+        for c in ("iq", "ir"): assert (F.alter(c, k, random.Random(1))[0] is None) == (k != "shade"), (c, k)
+    assert WS.fake_check("sa", "vflip") and not [q for p in WS.load_packs() for q in p["questions"]
+        if (q.get("img") or {}).get("fake") and WS.fake_check(q["img"]["flag"], q["img"]["fake"])]
+    seen = [(r["code"], r["kind"]) for seed in range(300) for r in F.make_rounds(random.Random(seed))]
+    assert len(seen) == 1200 and not [x for x in seen if x[0] == "sa" or x[0] in ("iq", "ir") and x[1] != "shade"]
+    assert not {("gb", "mirror"), ("gb", "vflip")} & set(seen)  # only thin diagonals move: too hard for 2.5 s
+
+
+@pytest.mark.parametrize("chained", [True, False])
+def test_six_rounds_never_run_out_of_flags(chained):
+    """Five tricks have flags, so round 6 repeats one. It raised in 26 of 1000 videos."""
+    for seed in range(300):
+        if not chained: F.RECENT.unlink(missing_ok=True)
+        rs = F.make_rounds(random.Random(seed), 6)
+        assert len({r["code"] for r in rs}) == 6 and len({r["kind"] for r in rs}) >= 4, seed
+
+
+def test_visibility_catches_what_changed_pixels_missed():
+    """Few changed pixels, seen at once: a missing emblem or tree, a whole tile in brown. Many changed pixels, still a search: the US mirrored."""
+    def vis(code, odd): return F.visibility(F.load(code, odd.size), odd)
+    def shade(code, rgb):  # the biggest colour of the flag -> rgb
+        a = np.asarray(F.load(code, (300, 200))).copy(); a[(np.abs(a.astype(int) - F.FLAG_COLORS[code]["red"]).sum(2) < 60)] = rgb
+        return Image.fromarray(a)
+    gone = {c: F.load(o, (300, 200)) for c, o in (("mx", "it"), ("ec", "co"), ("md", "ro"))}
+    gone["lb"] = F.alter("lb", "missing", random.Random(0))[0]; gone["cn"] = shade("cn", (180, 60, 20))
+    for c, im in gone.items(): assert vis(c, im) > F.MAX_VIS + 10 and F._diff(F.load(c, im.size), im) < 0.25, c
+    us = F.alter("us", "mirror", random.Random(0))[0]
+    assert F.MIN_VIS < vis("us", us) <= F.MAX_VIS and F._diff(F.load("us", us.size), us) > 0.15
+    assert vis("us", F.load("us", us.size)) == 0
 
 
 def test_answer_slots():

@@ -21,7 +21,7 @@ def test_off_is_the_default_plan():
         a = WS.timeline(title, qs, "none", None, style)
         b = WS.timeline(title, qs, "none", None, style, ws_loop="off")
         assert _plain(a) == _plain(b) and b["stamp_row"] is None
-        assert all(text != WS.REAL_TEST_SAY for _, text in b["said"])
+        assert all(text != WS.real_test_say() for _, text in b["said"])
     assert WS.timeline(title, qs, "none", None)["said"][0] == (0.1, title)  # challenge hook reads the title
     p0, p1 = WS.page(title, qs), WS.page(title, qs, loop="off")
     assert np.array_equal(np.asarray(p0), np.asarray(p1))
@@ -34,8 +34,8 @@ def test_real_test_adds_stamp_and_hook():
     for style in ("challenge", "question_first"):
         rt = WS.timeline(title, qs, "none", None, style, ws_loop="real_test")
         assert rt["stamp_row"] == len(qs) - 1
-        assert rt["said"][0] == (0.1, WS.REAL_TEST_SAY)
-        assert sum(t == WS.REAL_TEST_SAY for _, t in rt["said"]) == 1
+        assert rt["said"][0] == (0.1, WS.real_test_say())
+        assert sum(t == WS.real_test_say() for _, t in rt["said"]) == 1
         assert [s["kind"] for s in rt["segs"]] == [s["kind"] for s in off["segs"]]
         assert (rt["segs"][-3]["start"] + 0.05, "stamp") in rt["sfx"]  # the pulse's sound on row 10
     # page: only row 10 changes (HARD tag gone), the rest is pixel-identical
@@ -57,7 +57,7 @@ def test_hook_line_fits_1_2_s():
     calls = []
     def tts(text, voice, speed=1.15):
         calls.append(speed); return np.zeros(int(WS.SR * 1.6 * 1.15 / speed), np.float32)
-    a = WS.hook_line(tts, "af_bella", WS.REAL_TEST_SAY)
+    a = WS.hook_line(tts, "af_bella", WS.real_test_say())
     assert len(a) / WS.SR <= WS.REAL_TEST_MAX_S and calls[0] == 1.15
     short = WS.hook_line(lambda t, v: np.zeros(WS.SR, np.float32), "af_bella", "x")  # no speed knob: no crash
     assert len(short) == WS.SR

@@ -16,14 +16,14 @@
   "alt_title": "How Many of These 49 Questions Can You Answer? | General Knowledge Quiz #1",
   "thumb_set": "2026-12-21",
   "views": 15,
-  "reward": 4.094,
-  "avg_s": 243.0,
-  "avg_pct": 34.0,
+  "reward": 4.22,
+  "avg_s": 262.0,
+  "avg_pct": 36.7,
   "src": {
    "NO_LINK_OTHER": 2,
-   "RELATED_VIDEO": 12
+   "RELATED_VIDEO": 13
   },
-  "watch_min": 59.0
+  "watch_min": 67.0
  },
  {
   "id": "9BgcRsURKWA",
@@ -58,6 +58,15 @@
   "fp": null,
   "title": "60 Christmas Trivia Questions | Family Christmas Quiz 2026",
   "alt_title": "Christmas Quiz 2026: 60 Christmas Trivia Questions and Answers",
-  "thumb_set": "2026-12-21"
+  "thumb_set": "2026-12-21",
+  "avg_s": 97.0,
+  "avg_pct": 12.5,
+  "src": {
+   "NO_LINK_OTHER": 0,
+   "YT_SEARCH": 3
+  },
+  "views": 3,
+  "watch_min": 3.0,
+  "reward": 1.386
  }
 ]
