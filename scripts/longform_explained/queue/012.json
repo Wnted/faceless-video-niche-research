@@ -1,5 +1,6 @@
 {
  "id": "012",
+ "order": 10,
  "title": "What If the Moon Disappeared Tonight?",
  "topic": "space and earth science",
  "pattern": "what_if",
@@ -14,51 +15,108 @@
     {
      "text": "Imagine you step outside tonight, look up, and the Moon is simply gone. No explosion, no debris. It has just vanished.",
      "visual": "night sky",
+     "clips": [
+      "pb:183279",
+      "pb:283431",
+      "pb:148100"
+     ],
+     "hook_clips": [
+      "pb:169951",
+      "pb:24216",
+      "pb:172942",
+      "pb:192649",
+      "pb:140728"
+     ],
      "visual2": "full moon"
     },
     {
      "text": "For a moment, almost nothing happens. There is no jolt. The Moon's pull on your own body was always far too weak for you to feel.",
      "visual": "quiet street night",
+     "clips": [
+      "pb:165662",
+      "pb:33194",
+      "pb:63973"
+     ],
      "visual2": "calm sea"
     },
     {
      "text": "But the night is darker. A full Moon is roughly 400,000 times dimmer than the Sun, yet on a clear night it is enough to see the shape of trees and the path in front of you.",
      "visual": "moonlit landscape",
+     "clips": [
+      "pb:111416",
+      "pb:11721",
+      "pb:102905"
+     ],
      "visual2": "forest night"
     },
     {
      "text": "Without it, the only light in the countryside would come from stars, planets and the faint glow of the air itself.",
      "visual": "starry sky",
+     "clips": [
+      "pb:169951",
+      "pb:283431",
+      "pb:183279"
+     ],
      "visual2": "milky way"
     },
     {
      "text": "For astronomers, that would be good news. Moonlight would never again wash out the faint stars.",
      "visual": "telescope",
+     "clips": [
+      "pb:29342",
+      "pb:134308",
+      "nasa:PIA18165"
+     ],
      "visual2": "observatory"
     },
     {
      "text": "For many animals, it would be a crisis. A surprising number of them use the Moon to time their lives.",
      "visual": "night animals",
+     "clips": [
+      "pb:91186",
+      "pb:161402",
+      "pb:372997"
+     ],
      "visual2": "owl"
     },
     {
      "text": "On the Great Barrier Reef, many corals release their eggs and sperm in a huge spawning event that happens on certain nights after a full Moon.",
      "visual": "coral reef",
+     "clips": [
+      "pb:51594",
+      "pb:155558",
+      "pb:265140"
+     ],
      "visual2": "coral spawning"
     },
     {
      "text": "The Moon helps them all pick the same nights, so the eggs and sperm can meet in the water.",
      "visual": "underwater reef",
+     "clips": [
+      "pb:198790",
+      "pb:251963",
+      "pb:263254"
+     ],
      "visual2": "ocean night"
     },
     {
      "text": "One species of dung beetle in Africa finds its direction at night from the pattern of polarized moonlight.",
      "visual": "dung beetle",
+     "clips": [
+      "pb:146397",
+      "pb:133123",
+      "pb:180699"
+     ],
      "visual2": "african savanna"
     },
     {
      "text": "Without the Moon, those signals would vanish overnight. But the biggest change would show up the very next morning, at the coast. What would it be?",
      "visual": "african savanna",
+     "clips": [
+      "pb:146397",
+      "pb:28268",
+      "pb:24216"
+     ],
      "visual2": "dung beetle"
     }
    ]
@@ -69,56 +127,111 @@
     {
      "text": "Tides are caused mostly by the Moon's gravity. It pulls a little harder on the side of the Earth that faces it than on the far side.",
      "visual": "ocean tide",
+     "clips": [
+      "pb:32023",
+      "pb:24216",
+      "pb:283533"
+     ],
      "visual2": "waves beach"
     },
     {
      "text": "That difference stretches the oceans into two bulges, one toward the Moon and one on the opposite side. As the Earth turns, coasts move through those bulges.",
      "visual": "earth from space",
+     "clips": [
+      "pb:204738",
+      "pb:314643",
+      "pb:70796"
+     ],
      "visual2": "ocean aerial"
     },
     {
      "text": "The Sun creates tides too. But because it is so far away, its tidal pull is only a little less than half of the Moon's.",
      "visual": "sun rising",
+     "clips": [
+      "pb:172942",
+      "pb:69332",
+      "pb:52241"
+     ],
      "visual2": "sun over ocean"
     },
     {
      "text": "So without the Moon, the tides would not disappear. With only the Sun's pull left, they would shrink to less than half of today's size on average.",
      "visual": "low tide",
+     "clips": [
+      "pb:175204",
+      "pb:124192",
+      "pb:53845"
+     ],
      "visual2": "shoreline"
     },
     {
      "text": "A beach where the water now moves a few metres up and down might see only a fraction of that. Harbours that rely on high tide to let big ships in might have to be redesigned.",
      "visual": "cargo ship",
+     "clips": [
+      "pb:264433",
+      "pb:32052",
+      "pb:23008"
+     ],
      "visual2": "harbour"
     },
     {
      "text": "The monthly rhythm would go too. Today, when the Sun and Moon line up, we get extra high spring tides. When they are at right angles, we get weaker neap tides.",
      "visual": "high tide",
+     "clips": [
+      "pb:251314",
+      "pb:132476",
+      "pb:379887"
+     ],
      "visual2": "harbour boats"
     },
     {
      "text": "Without the Moon, every day's tide would look much the same, small and steady.",
      "visual": "calm shore",
+     "clips": [
+      "pb:22183",
+      "pb:365737",
+      "pb:353051"
+     ],
      "visual2": "flat sea"
     },
     {
      "text": "Pause on what lives in that zone. Rock pools, mudflats, salt marshes. Crabs, mussels, snails, sea birds that feed on the uncovered sand.",
      "visual": "tide pool",
+     "clips": [
+      "pb:53845",
+      "pb:92545",
+      "pb:9891"
+     ],
      "visual2": "crab beach"
     },
     {
      "text": "Huge areas of shoreline that are now covered and uncovered twice a day would change. Many coastal ecosystems would have to adapt or disappear.",
      "visual": "mudflat",
+     "clips": [
+      "pb:125414",
+      "pb:235662",
+      "pb:125412"
+     ],
      "visual2": "salt marsh"
     },
     {
      "text": "Some scientists have even suggested that tidal pools, drying out again and again under the sun, helped the first chemistry of life get started.",
      "visual": "rock pool",
+     "clips": [
+      "pb:74885",
+      "pb:128748",
+      "pb:238504"
+     ],
      "visual2": "ancient ocean"
     },
     {
      "text": "So the coast would change. But the Moon has a much bigger job that you cannot see. It holds our planet steady. How?",
      "visual": "ancient ocean",
+     "clips": [
+      "pb:24216",
+      "pb:140728",
+      "pb:8947"
+     ],
      "visual2": "rock pool"
     }
    ]
@@ -129,61 +242,121 @@
     {
      "text": "The Earth does not spin straight up and down. Its axis is tilted at about 23 and a half degrees.",
      "visual": "globe tilt",
+     "clips": [
+      "pb:1236",
+      "pb:8947",
+      "pb:18491"
+     ],
      "visual2": "earth axis"
     },
     {
      "text": "That tilt is the reason we have seasons. When your half of the planet leans toward the Sun, you get summer. When it leans away, you get winter.",
      "visual": "summer field",
+     "clips": [
+      "pb:59483",
+      "pb:192649",
+      "pb:17285"
+     ],
      "visual2": "winter snow"
     },
     {
      "text": "Today, that tilt barely changes. It slowly rocks between about 22 and 24 and a half degrees over around 41,000 years.",
      "visual": "slow motion earth",
+     "clips": [
+      "pb:48597",
+      "pb:65103",
+      "nasa:PIA18033"
+     ],
      "visual2": "rotating globe"
     },
     {
      "text": "The other planets are always tugging on the Earth, trying to make it wobble more.",
      "visual": "solar system",
+     "clips": [
+      "pb:42691",
+      "pb:149029",
+      "pb:4788"
+     ],
      "visual2": "planets orbit"
     },
     {
      "text": "In 1993, a team led by the French astronomer Jacques Laskar worked out what the Earth's tilt could do without a Moon.",
      "visual": "computer simulation",
+     "clips": [
+      "pb:2619",
+      "pb:18492",
+      "nasa:PIA13316"
+     ],
      "visual2": "astronomer"
     },
     {
      "text": "Their results were dramatic. Without the Moon, the tilt could wander chaotically, anywhere from almost zero to about 85 degrees.",
      "visual": "spinning top",
+     "clips": [
+      "pb:64349",
+      "pb:48597",
+      "pb:213424"
+     ],
      "visual2": "wobbling"
     },
     {
      "text": "Wait. Think about what 85 degrees would mean. The Earth would be almost lying on its side. One pole would face the Sun for months of endless day, while the other would freeze in darkness.",
      "visual": "polar ice",
+     "clips": [
+      "pb:185273",
+      "pb:70968",
+      "pb:213424"
+     ],
      "visual2": "desert sun"
     },
     {
      "text": "In 2012, a different team followed moonless Earths in a computer for up to four billion years. The swings were smaller than that, typically within a range of 20 to 25 degrees over hundreds of millions of years.",
      "visual": "data screen",
+     "clips": [
+      "pb:49470",
+      "pb:27706",
+      "pb:65103"
+     ],
      "visual2": "research team"
     },
     {
      "text": "But even they found the tilt would wander much more than it does today, and not only in the far future. The difference showed up within about 100,000 years.",
      "visual": "ice age",
+     "clips": [
+      "pb:385077",
+      "pb:21",
+      "pb:236893"
+     ],
      "visual2": "glacier"
     },
     {
      "text": "So in the long run, a moonless Earth would likely have less stable seasons. A 2014 study found the change would still be slow enough for life to carry on.",
      "visual": "storm clouds",
+     "clips": [
+      "pb:22070",
+      "pb:28670",
+      "pb:175219"
+     ],
      "visual2": "changing seasons"
     },
     {
      "text": "That is one reason some scientists think a large moon may help make a planet friendly to complex life. Though nobody knows for sure.",
      "visual": "exoplanet",
+     "clips": [
+      "pb:211785",
+      "pb:145734",
+      "pb:131501"
+     ],
      "visual2": "alien planet"
     },
     {
      "text": "So the Moon steadies our tilt. But it also has a hand in something you use every single day. The length of the day itself. How?",
      "visual": "alien planet",
+     "clips": [
+      "pb:237553",
+      "pb:32023",
+      "pb:15629"
+     ],
      "visual2": "exoplanet"
     }
    ]
@@ -194,56 +367,110 @@
     {
      "text": "Here is something most people never learn in school. The day is getting longer.",
      "visual": "sunrise timelapse",
+     "clips": [
+      "pb:30850",
+      "pb:30033",
+      "pb:197658"
+     ],
      "visual2": "clock"
     },
     {
      "text": "The Moon's tides act like a brake on the spinning Earth. The oceans rub against the sea floor, and that friction slowly steals energy from the planet's spin.",
      "visual": "ocean floor",
+     "clips": [
+      "pb:214592",
+      "pb:31377",
+      "pb:217115"
+     ],
      "visual2": "waves crashing"
     },
     {
      "text": "The effect is tiny. Over a century, the day gets longer by a little under two thousandths of a second.",
      "visual": "stopwatch",
+     "clips": [
+      "pb:43295",
+      "pb:197658"
+     ],
      "visual2": "atomic clock"
     },
     {
      "text": "But over millions of years, it adds up. Layers of ancient tidal sediments in Australia suggest that about 620 million years ago, a day lasted only about 22 hours.",
      "visual": "rock layers",
+     "clips": [
+      "pb:213025",
+      "pb:203504",
+      "pb:89769"
+     ],
      "visual2": "sediment"
     },
     {
      "text": "Most of that energy ends up as heat in the oceans. But a small share is handed to the Moon, and that pushes it slowly farther away from us.",
      "visual": "moon orbit",
+     "clips": [
+      "pb:25663",
+      "pb:32023",
+      "pb:217115"
+     ],
      "visual2": "space moon"
     },
     {
      "text": "We can measure this. Apollo astronauts left special mirrors on the Moon. Scientists on Earth fire lasers at them and time how long the light takes to bounce back.",
      "visual": "laser beam",
+     "clips": [
+      "pb:131500",
+      "nasa:as17-140-21494",
+      "pb:5530"
+     ],
      "visual2": "apollo astronaut"
     },
     {
      "text": "The result is about 3.8 centimetres every year. That is about an inch and a half.",
      "visual": "ruler",
+     "clips": [
+      "pb:145599",
+      "pb:54755",
+      "pb:205561"
+     ],
      "visual2": "measuring tape"
     },
     {
      "text": "Wait. That also means the Moon used to be much closer. Long ago it would have looked noticeably bigger in the sky than it does today.",
      "visual": "big moon",
+     "clips": [
+      "pb:108302",
+      "pb:160944",
+      "pb:169882"
+     ],
      "visual2": "moon horizon"
     },
     {
      "text": "So if the Moon vanished, the main brake on the Earth's spin would be gone. The Sun's tides would still slow us down, but much more gently.",
      "visual": "earth spinning",
+     "clips": [
+      "pb:64349",
+      "pb:18491",
+      "pb:302098"
+     ],
      "visual2": "planet rotation"
     },
     {
      "text": "Our days would still get longer, but only at a fraction of today's pace.",
      "visual": "clock face",
+     "clips": [
+      "pb:197658",
+      "pb:302098",
+      "pb:30850"
+     ],
      "visual2": "sunset"
     },
     {
      "text": "So the Moon shapes our tides, our seasons and our days. But one of its gifts is a pure coincidence. And it would be lost forever. What is it?",
      "visual": "sunset",
+     "clips": [
+      "pb:140728",
+      "pb:302098",
+      "pb:24216"
+     ],
      "visual2": "clock face"
     }
    ]
@@ -254,51 +481,99 @@
     {
      "text": "The Sun is about 400 times wider than the Moon. And by an amazing coincidence, it is also roughly 400 times farther away.",
      "visual": "sun and moon",
+     "clips": [
+      "pb:370344",
+      "pb:186849",
+      "pb:32023"
+     ],
      "visual2": "solar system"
     },
     {
      "text": "That means from Earth, they look almost exactly the same size in the sky.",
      "visual": "moon sky",
+     "clips": [
+      "pb:61159",
+      "pb:160944",
+      "pb:132932"
+     ],
      "visual2": "sun disc"
     },
     {
      "text": "So when the Moon passes perfectly in front of the Sun, it covers it almost exactly. Daylight fades, the temperature drops, birds go quiet.",
      "visual": "total solar eclipse",
+     "clips": [
+      "pb:229659",
+      "nasa:AFRC2017-0233-009",
+      "pb:278199"
+     ],
      "visual2": "eclipse crowd"
     },
     {
      "text": "And around the black disc, the Sun's outer atmosphere, the corona, appears like a silver crown.",
      "visual": "solar corona",
+     "clips": [
+      "nasa:AFRC2017-0233-005",
+      "pb:229659"
+     ],
      "visual2": "eclipse ring"
     },
     {
      "text": "Total solar eclipses have changed science. In 1868, during an eclipse, astronomers saw a yellow line in the Sun's light that nobody could explain. It turned out to be a new element, later named helium.",
      "visual": "old telescope",
+     "clips": [
+      "nasa:AFRC2017-0233-005",
+      "pb:186849",
+      "pb:55627"
+     ],
      "visual2": "helium balloon"
     },
     {
      "text": "In 1919, during another eclipse, measurements of starlight bending around the Sun helped confirm Albert Einstein's general theory of relativity.",
      "visual": "albert einstein",
+     "clips": [
+      "pb:159050",
+      "pb:18492",
+      "nasa:AFRC2017-0233-009"
+     ],
      "visual2": "stars"
     },
     {
      "text": "Without the Moon, none of that would happen. No total eclipses, ever again.",
      "visual": "empty sky",
+     "clips": [
+      "pb:202385",
+      "pb:87252",
+      "pb:205107"
+     ],
      "visual2": "plain sun"
     },
     {
      "text": "But here is the twist. Even with the Moon, total eclipses will not last forever. Because the Moon keeps drifting away, it will slowly look smaller in our sky.",
      "visual": "moon distance",
+     "clips": [
+      "pb:11721",
+      "pb:7093",
+      "pb:12127"
+     ],
      "visual2": "shrinking moon"
     },
     {
      "text": "Hundreds of millions of years from now, it will be too small to cover the whole Sun. Every eclipse will leave a bright ring around the edge.",
      "visual": "annular eclipse",
+     "clips": [
+      "pb:129896",
+      "pb:184857"
+     ],
      "visual2": "ring of fire"
     },
     {
      "text": "So we are living in a special window, where the Moon and Sun fit together perfectly. What else would we lose that we rarely think about?",
      "visual": "ring of fire",
+     "clips": [
+      "pb:184857",
+      "pb:129896",
+      "pb:229659"
+     ],
      "visual2": "annular eclipse"
     }
    ]
@@ -309,71 +584,141 @@
     {
      "text": "Look at the word month. It comes from the same old root as Moon.",
      "visual": "old calendar",
+     "clips": [
+      "pb:197974",
+      "pb:197973",
+      "pb:326908"
+     ],
      "visual2": "calendar pages"
     },
     {
      "text": "For thousands of years, people measured time by the Moon. Many calendars still do.",
      "visual": "ancient calendar",
+     "clips": [
+      "pb:145179",
+      "pb:144121",
+      "pb:83436"
+     ],
      "visual2": "stone circle"
     },
     {
      "text": "The Islamic calendar follows the phases of the Moon. Lunar New Year begins with a new Moon. Even the date of Easter is set using a full Moon.",
      "visual": "lunar new year",
+     "clips": [
+      "pb:102609",
+      "pb:201654",
+      "pb:160944"
+     ],
      "visual2": "mosque crescent"
     },
     {
      "text": "Farmers, sailors and fishers planned their work around its light and its tides.",
      "visual": "fishing boat",
+     "clips": [
+      "pb:236316",
+      "pb:182082",
+      "pb:225996"
+     ],
      "visual2": "farmers field"
     },
     {
      "text": "Poems, songs and myths in nearly every culture talk about it.",
      "visual": "ancient art",
+     "clips": [
+      "pb:37997",
+      "pb:45926",
+      "pb:326908"
+     ],
      "visual2": "old poem"
     },
     {
      "text": "Most scientists think the Moon itself was born in violence. About 4.5 billion years ago, a planet roughly the size of Mars likely smashed into the young Earth.",
      "visual": "planet collision",
+     "clips": [
+      "pb:207161",
+      "pb:57786",
+      "pb:138117"
+     ],
      "visual2": "asteroid impact"
     },
     {
      "text": "The debris from that collision came together to form the Moon. Since then, it has been our planet's partner.",
      "visual": "moon forming",
+     "clips": [
+      "pb:55856",
+      "pb:32023",
+      "pb:215696"
+     ],
      "visual2": "space dust"
     },
     {
      "text": "And now one last thought. We said the Moon would simply vanish. If it were destroyed instead, the story would be far worse.",
      "visual": "moon explosion",
+     "clips": [
+      "pb:211789",
+      "pb:10065",
+      "pb:10871"
+     ],
      "visual2": "meteor shower"
     },
     {
      "text": "Pieces of it could rain down on Earth as meteors. Compared with that, a quiet disappearance is the gentle version.",
      "visual": "meteor",
+     "clips": [
+      "pb:141783",
+      "pb:10871",
+      "pb:211789"
+     ],
      "visual2": "shooting stars"
     },
     {
      "text": "In reality, the Moon is not going anywhere soon. It will still be up there long after all of us are gone.",
      "visual": "moon rise",
+     "clips": [
+      "pb:108302",
+      "pb:46260",
+      "pb:326908"
+     ],
      "visual2": "night sky moon"
     },
     {
      "text": "For billions of years, it has been steadying our planet, pulling our oceans and stretching our days.",
      "visual": "full moon ocean",
+     "clips": [
+      "pb:148100",
+      "pb:107663",
+      "pb:174033"
+     ],
      "visual2": "moonlight sea"
     },
     {
      "text": "So the next time you see it rising over the horizon, take a second to look.",
      "visual": "moon rising",
+     "clips": [
+      "pb:169882",
+      "pb:75968",
+      "pb:160944"
+     ],
      "visual2": "horizon night"
     },
     {
      "text": "You are looking at the reason your seasons are steady, your tides are high, and your eclipses are perfect.",
      "visual": "total eclipse",
+     "clips": [
+      "pb:229659",
+      "pb:59483",
+      "pb:24216"
+     ],
      "visual2": "full moon"
     },
     {
      "text": "And in the long history of the Earth, we happen to be living in exactly the right moment to see it.",
      "visual": "full moon",
+     "clips": [
+      "pb:140398",
+      "pb:75968",
+      "pb:140728"
+     ],
      "visual2": "total eclipse"
     }
    ]

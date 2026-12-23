@@ -6,31 +6,58 @@
  "hook_text": "OXYGEN x2",
  "pattern": "what_if",
  "hook_visual": "forest fire",
+ "hook_clips": [
+  "pb:43958",
+  "pb:12205"
+ ],
  "claim": "If the air held twice the oxygen wildfires would burn far more easily and wipe out much of the forest",
  "lines": [
   {
    "text": "Today, 21 percent of the air is oxygen. Double it to 42, and damp plants that barely burn today could catch fire.",
    "visual": "forest trees fog",
+   "clips": [
+    "pb:81674",
+    "pb:258799",
+    "pb:382582"
+   ],
    "label": "21% TO 42%"
   },
   {
    "text": "Lightning flashes about 45 times every second around the world. That's almost four million flashes a day.",
    "visual": "lightning storm night",
+   "clips": [
+    "pb:28067",
+    "pb:166697"
+   ],
    "label": "45 PER SECOND"
   },
   {
    "text": "Too much oxygen also makes it harder for plants to grow. Add the fires, and one model lost 86 percent of the world's plant mass, at only 35 percent oxygen.",
    "visual": "burned forest aerial",
+   "clips": [
+    "pb:217738",
+    "pb:295872",
+    "pb:19712"
+   ],
    "label": "86% GONE"
   },
   {
    "text": "Wait millions of years, and insects might grow huge. When oxygen was high around 300 million years ago, some had wings over two feet across.",
    "visual": "dragonfly close up",
+   "clips": [
+    "pb:279391",
+    "pb:39710",
+    "pb:39109"
+   ],
    "label": "2 FOOT WINGS"
   },
   {
    "text": "Yet that air probably held only about one and a half times today's oxygen. Double it for real, and the forests would burn.",
    "visual": "wildfire flames night",
+   "clips": [
+    "pb:12205",
+    "pb:217738"
+   ],
    "label": "1.5X, NOT 2X"
   }
  ],

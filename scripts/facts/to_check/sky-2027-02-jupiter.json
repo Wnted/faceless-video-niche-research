@@ -1,0 +1,87 @@
+{
+ "id": "sky-2027-02-jupiter",
+ "topic": "space, Earth and extreme nature",
+ "title": "Jupiter Is at Its Best on February 10",
+ "hook": "Tonight's brightest dot is probably Jupiter.",
+ "hook_text": "THAT IS NOT A STAR",
+ "pattern": "hidden_story",
+ "hook_visual": "jupiter planet",
+ "claim": "Jupiter reaches opposition on 11 February 2027 at 00:21 UTC and shines all night",
+ "post_from": "2027-02-01",
+ "post_until": "2027-02-04",
+ "lines": [
+  {
+   "text": "In the night of February tenth, the Earth passes right between the Sun and Jupiter. So it rises at sunset and shines all night.",
+   "visual": "planet jupiter",
+   "visual2": "night sky bright star",
+   "label": "FEB 10"
+  },
+  {
+   "text": "Almost everyone on Earth can see it, even from a city. Look for a steady, bright dot that does not twinkle much.",
+   "visual": "city night sky",
+   "visual2": "night sky bright star",
+   "label": "SEE IT ANYWHERE"
+  },
+  {
+   "text": "Most binoculars will show you one or two of its big moons, as tiny points right beside it.",
+   "visual": "binoculars night",
+   "visual2": "jupiter moons",
+   "label": "SEE ITS MOONS"
+  },
+  {
+   "text": "Even on its best night it is 405 million miles away. The light you see left it 36 minutes ago.",
+   "visual": "planet jupiter",
+   "visual2": "deep space",
+   "label": "36 MINUTES OLD"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "405 million miles / 186,282 miles per second = 2,174 seconds = 36 minutes"
+ },
+ "sources": [
+  {
+   "name": "Royal Observatory Greenwich, Planet opposition dates",
+   "url": "https://www.rmg.co.uk/discover/explore/space-stargazing/planet-opposition-dates-definition",
+   "lines": [
+    1
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "ALPO, Astronomical calendar",
+   "url": "https://alpo-astronomy.org/Calendar",
+   "lines": [
+    1
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA Science, Spot the King of Planets: Observe Jupiter",
+   "url": "https://science.nasa.gov/solar-system/skywatching/night-sky-network/spot-the-king-of-planets-observe-jupiter/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "EarthSky, Jupiter at opposition",
+   "url": "https://earthsky.org/tonight/jupiter-at-opposition-closest-brightest-best/",
+   "lines": [
+    0,
+    1,
+    4
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "changed": [],
+  "open": "All sources were only seen as search excerpts: the second checker must open them. Dates and times were also run with our own ephemeris (astronomy-engine); see data/sky_events_2027.json. The hook must stay true for the evening of posting: Venus is a morning object then, the Moon is a thin crescent before 6 February. The exact EarthSky page for Jupiter's 2027 opposition must be confirmed."
+ }
+}

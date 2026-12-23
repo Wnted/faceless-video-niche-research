@@ -1,12 +1,13 @@
 {
   "id": "018",
+  "order": 160,
   "style": "scene",
   "topic": "the human body",
   "title": "What Your Body Does When You Don't Drink Water",
   "alt_title": "How Long Can You Really Survive Without Water?",
   "hook": "Imagine it has been a long, hot day, and you have not had anything to drink. Your mouth feels dry, your head begins to ache, and somewhere deep inside you, a hidden system is working hard. Here is what it does, and how long it can really keep you going.",
   "hook_text": "NO WATER",
-  "thumb_text": "YOUR BODY SAVES WATER",
+  "thumb_text": "KIDNEYS SAVE WATER",
   "description": "What your body does when you don't drink water: thirst signals, vasopressin, how your kidneys concentrate urine, more concentrated blood, headaches, mood and focus at mild dehydration, heat, how long people survive, and how rehydration works.",
   "tags": [
     "dehydration",

@@ -6,38 +6,69 @@
  "hook_text": "THE MOON COMES CLOSER",
  "pattern": "what_if",
  "hook_visual": "giant moon over earth",
+ "hook_clips": [
+  "pb:143598",
+  "pb:216038"
+ ],
  "claim": "If the Moon came within about 11,000 miles Earth's gravity would start to tear it apart",
  "lines": [
   {
    "text": "At half the distance, it looks twice as wide, and it pulls the tides eight times harder.",
    "visual": "big full moon",
+   "clips": [
+    "pb:42422",
+    "pb:201766"
+   ],
    "visual2": "high tide waves",
    "label": "8X TIDES"
   },
   {
    "text": "At a tenth, it laps Earth in 21 hours. That's faster than we spin, so the Moon now rises in the west.",
    "visual": "moon orbit earth",
+   "clips": [
+    "pb:211986",
+    "pb:58290",
+    "pb:65103"
+   ],
    "label": "RISES IN WEST"
   },
   {
    "text": "The tides are now pulled a thousand times harder. The sea floods far inland, and even the solid ground heaves up and down.",
    "visual": "flood waves storm",
+   "clips": [
+    "pb:350841",
+    "pb:205011",
+    "pb:201766"
+   ],
    "label": "1,000X TIDES"
   },
   {
    "text": "Then, about 11,000 miles out, Earth pulls so much harder on the near side that the Moon starts to break apart.",
    "visual": "moon surface craters close",
+   "clips": [
+    "pb:30960",
+    "pb:71663",
+    "pb:217245"
+   ],
    "label": "11,000 MILES"
   },
   {
    "text": "Some pieces could rain down. The rest could spread out into a ring around Earth, like Saturn's.",
    "visual": "meteor shower night sky",
+   "clips": [
+    "pb:131927",
+    "pb:133151"
+   ],
    "visual2": "planet rings",
    "label": "EARTH'S RING"
   },
   {
    "text": "Saturn may have got its rings in a similar way, from a moon that strayed too close.",
-   "visual": "saturn rings close up"
+   "visual": "saturn rings close up",
+   "clips": [
+    "pb:147239",
+    "pb:74916"
+   ]
   }
  ],
  "insight": {

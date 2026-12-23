@@ -7,35 +7,62 @@
  "hook_text": "ORANGE SKIN",
  "pattern": "what_if",
  "hook_visual": "pile of carrots",
+ "hook_clips": [
+  "pb:105097"
+ ],
  "claim": "Eating a lot of carrots can turn your skin orange",
  "lines": [
   {
    "text": "Carrots are full of beta carotene, the pigment that makes them orange.",
    "visual": "sliced carrots",
+   "clips": [
+    "pb:61678",
+    "pb:197190",
+    "pb:79891"
+   ],
    "label": "BETA CAROTENE"
   },
   {
    "text": "Eat a lot, and it shows up where your skin is thickest. Palms, soles, and the folds around your nose.",
    "visual": "palms of hands",
+   "clips": [
+    "pb:42419",
+    "pb:130395",
+    "pb:83546"
+   ],
    "label": "PALMS FIRST"
   },
   {
    "text": "Doctors call it carotenemia. A review puts the line at more than 20 milligrams a day, for weeks or months.",
    "visual": "carrot juice",
+   "clips": [
+    "pb:350127",
+    "pb:11547",
+    "pb:49809"
+   ],
    "label": "20 MG DAILY"
   },
   {
    "text": "That's only about three medium carrots, every single day.",
    "visual": "three carrots",
+   "clips": [
+    "pb:56237"
+   ],
    "label": "3 CARROTS"
   },
   {
    "text": "It's harmless. And unlike jaundice, the whites of your eyes stay white.",
-   "visual": "eye close up"
+   "visual": "eye close up",
+   "clips": [
+    "pb:6851"
+   ]
   },
   {
    "text": "Cut back on the carrots, and the color fades.",
-   "visual": "carrots on table"
+   "visual": "carrots on table",
+   "clips": [
+    "pb:262898"
+   ]
   }
  ],
  "insight": {

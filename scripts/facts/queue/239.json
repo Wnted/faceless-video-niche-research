@@ -7,35 +7,65 @@
  "hook_text": "6 HOURS LATER",
  "pattern": "what_if",
  "hook_visual": "cup of coffee",
+ "hook_clips": [
+  "pb:31673",
+  "pb:368791"
+ ],
  "claim": "Caffeine six hours before bed still disturbs your sleep",
  "lines": [
   {
    "text": "The FDA says up to about 400 milligrams a day is usually fine for healthy adults. That's about four cups of coffee.",
    "visual": "coffee cups",
+   "clips": [
+    "pb:140068",
+    "pb:46989",
+    "pb:148148"
+   ],
    "label": "400 MG"
   },
   {
    "text": "In a sleep study, people took that much six hours before bed. It still hurt their sleep.",
    "visual": "person awake in bed",
+   "clips": [
+    "pb:233390",
+    "pb:120483"
+   ],
    "label": "6 HOURS"
   },
   {
    "text": "Here's why. Your body needs about five hours to clear just half of it.",
    "visual": "clock ticking",
+   "clips": [
+    "pb:178664",
+    "pb:7998"
+   ],
    "label": "HALF: 5 HOURS"
   },
   {
    "text": "So six hours later, about 170 milligrams are still in you. That's like more than a cup and a half of coffee at bedtime.",
    "visual": "coffee cup at night",
+   "clips": [
+    "pb:87121",
+    "pb:326949",
+    "pb:186455"
+   ],
    "label": "170 MG LEFT"
   },
   {
    "text": "For some people it takes almost twice as long.",
-   "visual": "tired person yawning"
+   "visual": "tired person yawning",
+   "clips": [
+    "pb:44647",
+    "pb:42966"
+   ]
   },
   {
    "text": "So your afternoon coffee may be why you feel tired tomorrow.",
-   "visual": "coffee mug morning"
+   "visual": "coffee mug morning",
+   "clips": [
+    "pb:368791",
+    "pb:44647"
+   ]
   }
  ],
  "insight": {

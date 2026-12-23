@@ -6,36 +6,57 @@
  "hook_text": "4 RAW BEANS",
  "pattern": "what_if",
  "hook_visual": "raw kidney beans",
+ "hook_clips": [
+  "pb:168342"
+ ],
  "claim": "As few as four or five raw red kidney beans can make you sick",
  "lines": [
   {
    "text": "Red kidney beans contain a natural toxin called phytohaemagglutinin.",
    "visual": "red kidney beans",
+   "clips": [
+    "pb:21476"
+   ],
    "label": "TOXIN: PHA"
   },
   {
    "text": "Eat as few as four or five raw ones, and within one to three hours you can be hit by severe vomiting.",
    "visual": "stomach ache",
+   "clips": [
+    "pb:122368",
+    "pb:168342",
+    "pb:8286"
+   ],
    "label": "1-3 HOURS"
   },
   {
    "text": "Raw beans carry at least 50 times more of it than fully cooked ones.",
    "visual": "dry kidney beans",
+   "needs_visual": "No raw or dried beans in two searches, only coffee beans, which would be wrong",
    "label": "50X MORE"
   },
   {
    "text": "So by toxin, four raw beans count like at least 200 cooked ones.",
    "visual": "bowl of cooked kidney beans",
+   "needs_visual": "No cooked kidney beans or bean stew in two searches; other stews would show the wrong food",
    "label": "4 = 200"
   },
   {
    "text": "A slow cooker can make it worse. Beans that only get warm can be more toxic than raw ones.",
    "visual": "slow cooker",
+   "clips": [
+    "pb:267",
+    "pb:146"
+   ],
    "label": "SLOW COOKER"
   },
   {
    "text": "So soak them for at least five hours, pour that water out, and boil them for at least 30 minutes.",
    "visual": "boiling pot kidney beans",
+   "clips": [
+    "pb:199838",
+    "pb:199840"
+   ],
    "label": "BOIL 30 MIN"
   }
  ],

@@ -1,10 +1,11 @@
 {
  "id": "010",
+ "order": 90,
  "title": "Why Does Time Speed Up as You Get Older?",
  "topic": "psychology and the brain",
  "pattern": "why_question",
  "hook_text": "YOUR SUMMERS ARE GETTING SHORTER",
- "thumb_text": "Why Time Speeds Up",
+ "thumb_text": "Your Second Clock",
  "hook": "When you were eight, one summer felt like forever. Now a whole year disappears in what feels like a few months. Your clock is not lying, but your brain is keeping a second clock, and it runs on something very different from seconds. Here is what scientists have found, and what they still argue about.",
  "description": "Why do the years seem to fly faster as we age? This video explains the proportion theory, what body temperature does to our sense of time, a man who lived in a cave without clocks, the volunteers who were dropped from a tower to test if time slows in fear, and what may make a year feel long or short.",
  "chapters": [
@@ -140,7 +141,12 @@
      "text": "So changes in the body can speed up or slow down our sense of time.",
      "visual": "research paper",
      "visual2": "laboratory"
-    },
+    }
+   ]
+  },
+  {
+   "heading": "Two months in a cave",
+   "lines": [
     {
      "text": "Then there is the cave. In 1962, a young French explorer named Michel Siffre lived alone deep inside a cave in the Alps for about two months.",
      "visual": "dark cave",
@@ -314,7 +320,7 @@
    ]
   },
   {
-   "heading": "How to make a year feel longer",
+   "heading": "What the studies found",
    "lines": [
     {
      "text": "In 2005, researchers in Germany and Austria asked about 500 people, from teenagers to people over ninety, how fast time seemed to pass.",
@@ -350,7 +356,12 @@
      "text": "Researchers are still arguing. One study of more than 1,800 adults pointed to time pressure, the feeling of being busy and rushed. So treat what comes next as an experiment you can try, not as a proven cure.",
      "visual": "good news",
      "visual2": "sunrise"
-    },
+    }
+   ]
+  },
+  {
+   "heading": "How to make a year feel longer",
+   "lines": [
     {
      "text": "Do new things on purpose. Take a different route home. Try a food you have never eaten. Learn a skill that makes you feel clumsy.",
      "visual": "new route",

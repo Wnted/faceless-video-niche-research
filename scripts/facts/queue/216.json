@@ -6,35 +6,64 @@
  "hook_text": "LIKE BEING DRUNK",
  "pattern": "what_if",
  "hook_visual": "tired man at night",
+ "hook_clips": [
+  "pb:44647",
+  "pb:47139",
+  "pb:42408"
+ ],
  "claim": "After 24 hours awake you perform about as badly as with 0.10 percent blood alcohol",
  "lines": [
   {
    "text": "In the 1960s, a teenager named Randy Gardner stayed awake for 264 hours. That is eleven days.",
    "visual": "teenager awake at night",
+   "clips": [
+    "pb:54162",
+    "pb:285663"
+   ],
    "label": "264 HOURS"
   },
   {
    "text": "It messed with his mind. He even started to hallucinate.",
-   "visual": "blurry street lights at night"
+   "visual": "blurry street lights at night",
+   "clips": [
+    "pb:6456"
+   ]
   },
   {
    "text": "One day is enough to hurt you. After 24 hours awake, people perform like someone with a blood alcohol level of 0.10 percent.",
    "visual": "driving at night",
+   "clips": [
+    "pb:35277",
+    "pb:5715",
+    "pb:243"
+   ],
    "label": "0.10%"
   },
   {
    "text": "In mice, sleep opens up space between brain cells and washes waste out faster.",
    "visual": "brain scan",
+   "clips": [
+    "pb:91633",
+    "pb:143567",
+    "pb:206173"
+   ],
    "label": "IN MICE"
   },
   {
    "text": "Randy missed about 88 hours of sleep. The first night, he slept less than 15.",
    "visual": "sleeping teenager",
+   "clips": [
+    "pb:729",
+    "pb:151295"
+   ],
    "label": "88 HOURS LOST"
   },
   {
    "text": "So your body never pays back every lost hour.",
-   "visual": "man asleep at desk"
+   "visual": "man asleep at desk",
+   "clips": [
+    "pb:215751"
+   ]
   }
  ],
  "insight": {

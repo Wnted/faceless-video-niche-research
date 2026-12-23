@@ -6,37 +6,68 @@
  "hook_text": "HALFWAY ACROSS THE SKY",
  "pattern": "what_if",
  "hook_visual": "sun surface close up",
+ "hook_clips": [
+  "pb:54074",
+  "pb:103019"
+ ],
  "claim": "The aging Sun will swell to swallow Mercury and almost certainly Venus then shrink to about the size of Earth",
  "lines": [
   {
    "text": "It starts slowly. In about a billion years, a slightly brighter Sun could start drying up the oceans.",
    "visual": "dry cracked lake bed",
+   "clips": [
+    "pb:89835",
+    "pb:199001",
+    "pb:89773"
+   ],
    "label": "1 BILLION YEARS"
   },
   {
    "text": "Billions of years later, its core runs out of hydrogen, and the outer layers puff up. It's now a red giant.",
    "visual": "red sun close up",
+   "clips": [
+    "pb:108295",
+    "pb:41864"
+   ],
    "label": "RED GIANT"
   },
   {
    "text": "It swallows Mercury. Then, almost certainly, Venus.",
    "visual": "mercury surface craters",
+   "clips": [
+    "pb:33065",
+    "pb:115143"
+   ],
    "visual2": "venus planet",
    "label": "MERCURY GONE"
   },
   {
    "text": "When its edge reaches the orbit of Venus, the Sun looks over 90 degrees wide. That's halfway from horizon to horizon.",
    "visual": "huge red sunrise horizon",
+   "clips": [
+    "pb:267019",
+    "pb:363649",
+    "pb:124339"
+   ],
    "label": "90° WIDE"
   },
   {
    "text": "Earth may be next. The models don't agree on that yet.",
    "visual": "earth from space sunrise",
+   "clips": [
+    "pb:41559",
+    "pb:5194"
+   ],
    "label": "EARTH: MAYBE"
   },
   {
    "text": "Then the giant sheds its outer layers. What's left is a white-hot core about the size of Earth. The Sun that stretched halfway across our sky is now as small as our planet.",
    "visual": "white dwarf star",
+   "clips": [
+    "pb:185458",
+    "pb:185460",
+    "pb:117427"
+   ],
    "visual2": "sun surface close up",
    "label": "SIZE OF EARTH"
   }

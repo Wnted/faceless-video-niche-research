@@ -5,30 +5,58 @@
  "hook": "The Sahara Desert used to be green, and home to hippos.",
  "hook_text": "SAHARA WAS GREEN",
  "hook_visual": "sahara desert dunes",
+ "hook_clips": [
+  "pb:113622",
+  "pb:215369"
+ ],
  "claim": "The Sahara was green 11,000 to 5,000 years ago",
  "lines": [
   {
    "text": "About 11,000 to 5,000 years ago, stronger summer monsoons brought heavy rain to North Africa.",
-   "visual": "monsoon rain"
+   "visual": "monsoon rain",
+   "clips": [
+    "pb:87289",
+    "pb:125013",
+    "pb:80113"
+   ]
   },
   {
    "text": "The desert turned into grassland with lakes.",
    "visual": "african grassland lake",
+   "clips": [
+    "pb:134765",
+    "pb:201424",
+    "pb:81760"
+   ],
    "label": "GRASS + LAKES"
   },
   {
    "text": "In the desert of southern Libya, archaeologists even found the remains of a hippo.",
    "visual": "hippos in water",
+   "clips": [
+    "pb:216242",
+    "pb:215533",
+    "pb:216389"
+   ],
    "label": "HIPPO IN LIBYA"
   },
   {
    "text": "A slow wobble of Earth's axis moved the rains, and it repeats about every 21,000 years.",
    "visual": "earth rotating space",
+   "clips": [
+    "pb:84588",
+    "pb:146580"
+   ],
    "label": "21,000 YEARS"
   },
   {
    "text": "If the pattern holds, the next green Sahara is due in roughly 13,000 years.",
    "visual": "sahara desert dunes",
+   "clips": [
+    "pb:211997",
+    "pb:307408",
+    "pb:16139"
+   ],
    "label": "13,000 YEARS"
   }
  ],

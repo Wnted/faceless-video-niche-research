@@ -6,7 +6,11 @@ State: state/longform_explained.json (ids already uploaded). Writes out/explaine
 --test: first 2 chapters only, no state change.  --dry: whole video, no state change (may re-use used scripts).  --id 001: pick one.
 "style": "scene" scripts (second-person "What your brain does when ..." videos, 7-9 min) render with scene.py: one blurred
 still per ~30 s, sentence box with a yellow karaoke word, voice speed 0.8; a chapter that fails falls back to facts.build.
-The picker alternates styles: the next unused script of the other style than the last upload, else the first unused one.
+The picker (pick) skips used ids, takes the lowest "order" first (no order = 1000, then id) and alternates styles: the next
+script of the other style than the last upload, else the first one left. Optional "post_from" / "post_until" (UTC, same rule as
+the facts Shorts): never made outside that window, and inside it a dated script goes first, whatever its order or style.
+Second fact check: a script whose "fact_check" says pass 1 waits (needs_check) until another session has opened the sources and
+set pass 2 and "by". A script without a "fact_check" field is not held back.
 Thumbnail: thumbs.py style picked by the "thumb_style" arm (words_portrait uses the script's thumb_text); the title card below is the fallback.
 Its picture is the first still of the video, or a frame of the script's "thumb_clips" (specs as in clip_source.py, first that works).
 """
@@ -59,6 +63,21 @@ def chapter_script(sc, i, ch):
     return {"topic": sc.get("topic"), "hook": ch["heading"] + ".", "hook_text": ch["heading"].upper(), "lines": lines}
 
 
+def needs_check(sc):
+    """True when the script itself says that its second fact check is still open."""
+    return "fact_check" in sc and not facts.second_checked(sc)
+
+
+def pick(scripts, used, made, now):
+    """The script to make now, or None. used = ids already uploaded, made = state records (the last one gives the style to alternate from)."""
+    left = [(facts.date_gate(s, now), s) for s in scripts if s["id"] not in used and not needs_check(s)]
+    left = sorted((x for x in left if x[0] in ("open", "due")), key=lambda x: (x[1].get("order", 1000), x[1]["id"]))
+    due = [s for g, s in left if g == "due"]
+    if due: return min(due, key=lambda s: str(s.get("post_until") or "9999"))  # the window that closes first
+    last = made[-1].get("style", "explained") if made else "scene"  # explained goes first
+    return next((s for _, s in left if s.get("style", "explained") != last), left[0][1] if left else None)
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out"); ap.add_argument("--test", action="store_true")
     ap.add_argument("--dry", action="store_true"); ap.add_argument("--id", default="")
@@ -66,13 +85,15 @@ def main():
     used = json.loads(STATE.read_text()) if STATE.exists() else {"used": [], "made": []}
     files = sorted(QUEUE.glob("*.json"))
     scripts = [json.loads(p.read_text(encoding="utf-8")) for p in files]
-    if a.id: scripts = [s for s in scripts if s["id"] == a.id]
-    elif not (a.test or a.dry): scripts = [s for s in scripts if s["id"] not in used["used"]]
-    if not scripts:
+    if a.id: sc = next((s for s in scripts if s["id"] == a.id), None)  # one named script, used or dated or not
+    elif a.test: sc = next((s for s in scripts if s.get("style") == "scene"), scripts[0] if scripts else None)  # smoke the new renderer
+    else: sc = pick(scripts, [] if a.dry else used["used"], used.get("made", []), dt.datetime.now(dt.timezone.utc))
+    if not (a.test or a.dry):
+        wait = [s["id"] for s in scripts if s["id"] not in used["used"] and needs_check(s)]
+        if wait: print("waiting for the second fact check, not made:", ", ".join(wait))
+        if sc and needs_check(sc): sc = None  # also when it was named with --id
+    if not sc:
         print("no unused explained scripts - skipping this run"); return
-    last = used["made"][-1].get("style", "explained") if used.get("made") else "scene"  # explained goes first
-    sc = next((x for x in scripts if x.get("style", "explained") != last), scripts[0]) if not (a.id or a.test) else scripts[0]
-    if a.test and not a.id: sc = next((x for x in scripts if x.get("style") == "scene"), scripts[0])  # smoke the new renderer
     is_scene = sc.get("style") == "scene"
     chs = sc["chapters"][:2] if a.test else sc["chapters"]
     seed = random.randrange(10**9); rng = random.Random(seed); voice = rng.choice(VOICES)
@@ -118,7 +139,7 @@ def main():
             + ("Sources: " + "; ".join(sc["sources"]) + "\n\n" if sc.get("sources") else "") + (cr + "\n\n" if cr else "")
             + hashes)
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": sc["title"][:100], "alt_title": sc.get("alt_title", ""), "description": desc, "category": "Education",
-            "seed": seed, "arms": {"voice": voice, "format": "longform_scene" if is_scene else "longform_explained", "script": sc["id"], **({"thumb_style": thumb_style} if thumb_style else {})}, "duration": round(t, 1),
+            "seed": seed, "arms": {"voice": voice, "format": "longform_scene" if is_scene else "longform_explained", "script": sc["id"], "pinned": facts.CS.pin_arm(sc), **({"thumb_style": thumb_style} if thumb_style else {})}, "duration": round(t, 1),
             "chapters": [[round(s, 1), h] for s, h in chapters], "tags": tags,
             "tiktok_caption": sc["title"] + " #explained #didyouknow"}
     (out / f"{base}.json").write_text(json.dumps(meta, indent=2))

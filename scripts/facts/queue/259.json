@@ -6,25 +6,47 @@
  "hook_text": "TOTAL SILENCE",
  "pattern": "why_question",
  "hook_visual": "supernova explosion",
+ "hook_clips": [
+  "pb:118251"
+ ],
  "claim": "Space is silent because sound needs something to travel through",
  "lines": [
   {
    "text": "Sound is a vibration that needs something to travel through, like air or water.",
-   "visual": "sound waves speaker"
+   "visual": "sound waves speaker",
+   "clips": [
+    "pb:54898",
+    "pb:11723",
+    "pb:305221"
+   ]
   },
   {
    "text": "Space is almost a perfect vacuum, so there is nothing to carry the sound to your ears.",
    "visual": "dark outer space stars",
+   "clips": [
+    "pb:215697",
+    "pb:207007"
+   ],
    "label": "NO AIR"
   },
   {
    "text": "Astronauts on spacewalks talk to each other by radio, because radio waves don't need air.",
    "visual": "astronaut spacewalk",
+   "clips": [
+    "pb:46971",
+    "pb:7",
+    "pb:270022"
+   ],
    "label": "RADIO ONLY"
   },
   {
    "text": "And if air did fill the gap? Sound is so slow that a noise from the Sun would take about 14 years to reach us.",
    "visual": "sun surface flares",
+   "clips": [
+    "pb:44698",
+    "pb:191326",
+    "pb:108295"
+   ],
    "label": "14 YEARS"
   }
  ],
