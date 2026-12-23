@@ -26,7 +26,7 @@ PHRASES = [(r"\bTycho Brahe\b", "Tycho Brah-hee"), (r"\bSagittarius A star\b", "
            # one spelling, two sounds: the verb or the noun is respelled where espeak picks the other one
            (r"\b(of them|that|who|which|stars) live (?=" + _LIVE_AT + r")", lambda m: m[0] if _SHOW_RX.search(m.string[:m.start()]) else m[1] + " liv "),
            (r"(?<![\w'])([\w']+ )live (?=" + _LIVE_AT + r")", lambda m: m[0] if m[1].lower().strip() in _SHOWN else m[1] + "liv "),
-           (r"\b(born, |zone, )live\b", r"\1liv"), (r"\b(where (?:\w+ ){1,3})live(?=[,.?!;]|$)", r"\1liv"),
+           (r"\b(born, |zone, )live\b", r"\1liv"), (r"\b(where (?:\w+ ){1,3})live(?=[,.?!;]|$)", lambda m: m[0] if _SHOW_RX.search(m[1]) or m[1].lower().split()[-1] in _SHOWN else m[1] + "liv"),
            (r"(^|[.!?:] )live (?=(?:by|each|every|as|like|well|simply|your)\b|(?:a|the) (?:\w+ )?life\b)", r"\1Liv "),
            (r"\b([\w']+ )lives (?=(?:on|in|at|under|for|near|about|a|another|fast|farther|longer|only|alone|with|by|inside)\b)",
             lambda m: m[0] if m[1].lower().strip() in _OWNERS else m[1] + "livz "),

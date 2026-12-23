@@ -34,6 +34,17 @@ def test_the_suspects_from_the_backlog():
     assert V.phonemes("Io's").startswith("\u02c8i") and V.phonemes(say_map.say("Io's")).startswith("\u02c8a\u026a")
 
 
+def test_words_the_reviews_found_wrong_are_fixed():
+    pytest.importorskip("kokoro_onnx")
+    import voice_words as V
+    for w, us, gb in (("Mufasa", "mu\u02d0f\u02c8\u0251\u02d0s\u0259", "mu\u02d0f\u02c8\u0251\u02d0s\u0259"), ("Pogues", "p\u02c8o\u028a\u0261z", "p\u02c8\u0259\u028a\u0261z"),
+                      ("dormice", "d\u02c8\u0254\u02d0\u0279ma\u026as", "d\u02c8\u0254\u02d0ma\u026as"), ("marsquakes", "m\u02c8\u0251\u02d0\u0279zkwe\u026aks", "m\u02c8\u0251\u02d0zkwe\u026aks")):
+        assert (V.phonemes(say_map.say(w), V.US), V.phonemes(say_map.say(w), V.GB)) == (us, gb), w
+    for w in ("knucklebones", "freedivers", "freediving"): assert "l\u026ab" not in V.phonemes(say_map.say(w)) and "d\u026av" not in V.phonemes(say_map.say(w))
+    s = "exist only because two stars live very close together."
+    for lang in (V.US, V.GB): assert "l\u02c8\u026av " in V.phonemes(say_map.say(s), lang) and "la\u026av" not in V.phonemes(say_map.say(s), lang)
+
+
 def test_every_word_in_the_scripts_is_known_or_listed():
     """Not a rule for writers (the lint only warns), only a check that the word lists load and cover nearly everything."""
     assert len(VC.known_words()) > 200_000
@@ -42,6 +53,7 @@ def test_every_word_in_the_scripts_is_known_or_listed():
 
 def test_unknown_words_warn_and_never_fail(capsys, monkeypatch):
     assert VC.unknown("Vexiqqa the Great met Henry VIII, and Io's surface melts lead") == ["vexiqqa"]
+    assert VC.unknown("Vexiqqa uses it, Vexiqqa II, and Vexiqqa live on") == ["vexiqqa"]  # a rule may not hide the words around the one it respells
     monkeypatch.setattr(VC, "spoken", lambda ch: [("queue/001", "The Vexiqqa sank.")])
     assert VC.warn("facts") == {"vexiqqa": ["queue/001"]} and "::warning::" in capsys.readouterr().out
     assert VC.warn("facts_es") == {}
