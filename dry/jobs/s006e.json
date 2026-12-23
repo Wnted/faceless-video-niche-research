@@ -1,0 +1,58 @@
+{
+"mode": "search",
+"land": true,
+"per": 16,
+"cap": 16,
+"cw": 148,
+"rows": [
+{
+"key": "tree rings close up",
+"text": "(Old trees and deadwood) The wood at the center of a trunk, called the heartwood, is no longer alive. It gives the tree strength, but over time fungi may slowly eat it away.",
+"q": [
+"tree rings close up"
+]
+},
+{
+"key": "woodpecker hole tree",
+"text": "(Old trees and deadwood) A hollow oak can remain healthy and keep growing for a very long time, because its living parts lie in the outer layers, just under the bark.",
+"q": [
+"woodpecker hole tree"
+]
+},
+{
+"key": "snowy forest dusk",
+"text": "(The forest at rest) We have come all the way around the year, and we are back in the stillness of winter. The light is fading now. The sky between the bare branches turns from pale grey to soft blue, and then to the deep blue of evening.",
+"q": [
+"snowy forest dusk"
+]
+},
+{
+"key": "moonlight through bare trees",
+"text": "(The forest at rest) The forest is resting. The trees stand quiet, their buds closed tight, the leaves of next spring folded and waiting inside them.",
+"q": [
+"moonlight through bare trees"
+]
+},
+{
+"key": "calm winter night",
+"text": "(The forest at rest) Deep in the soil, the roots are still and the fungal threads lie dormant in the cold. Under the snow, a vole curls in its nest of grass.",
+"q": [
+"calm winter night"
+]
+},
+{
+"key": "soft snowfall trees",
+"text": "(The forest at rest) In a woven nest beneath the fallen leaves, a dormouse sleeps, its heart beating slowly. Somewhere above, an owl calls once, softly, and another answers from far away.",
+"q": [
+"soft snowfall trees"
+]
+},
+{
+"key": "forest twilight",
+"text": "(The forest at rest) Then the silence returns. There is no need to do anything now. The forest does not hurry. It has waited through countless winters before this one, and it knows how to wait.",
+"q": [
+"forest twilight"
+]
+}
+]
+}

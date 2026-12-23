@@ -1,0 +1,86 @@
+{
+"mode": "search",
+"land": true,
+"per": 16,
+"cap": 16,
+"cw": 148,
+"rows": [
+{
+"key": "seafloor sonar map",
+"text": "(The quiet of the deep) Some deep sea corals grow even more slowly. A few have been found to be more than four thousand years old, still alive, still growing a tiny bit each year, in the dark and the cold.",
+"q": [
+"seafloor sonar map"
+]
+},
+{
+"key": "dolphins swimming slowly",
+"text": "(How the ocean rests) As we prepare to leave the deep, let us think for a moment about rest, and how the creatures of the sea find it.",
+"q": [
+"dolphins swimming slowly"
+]
+},
+{
+"key": "parrotfish reef night",
+"text": "(How the ocean rests) Dolphins have to keep breathing even while they sleep, so they never fully let go. Instead, they rest one half of their brain at a time, while the other half stays awake enough to steer them to the surface for air.",
+"q": [
+"parrotfish reef night"
+]
+},
+{
+"key": "sea otter floating",
+"text": "(How the ocean rests) While they sleep this way, they often keep one eye open. They swim slowly side by side, close together, drifting gently through the night.",
+"q": [
+"sea otter floating"
+]
+},
+{
+"key": "seal underwater",
+"text": "(How the ocean rests) Many fish rest too, although they have no eyelids to close. They slow down, settle near the bottom or tuck themselves into a crack in the rock, and grow still.",
+"q": [
+"seal underwater"
+]
+},
+{
+"key": "octopus resting",
+"text": "(How the ocean rests) On coral reefs, some parrotfish make a soft, clear cocoon of mucus around themselves each night before they sleep.",
+"q": [
+"octopus resting"
+]
+},
+{
+"key": "ocean surface from below",
+"text": "(Rising slowly home) Now, slowly, we begin to rise. We leave the trench and drift up past the dark slopes. The water is still cold and black.",
+"q": [
+"ocean surface from below"
+]
+},
+{
+"key": "light rays deep water",
+"text": "(Rising slowly home) Somewhere nearby, a small light blinks and fades, an animal signaling in the dark. We pass the quiet coral gardens on the slopes of a seamount, and the dumbo octopus flapping softly above the mud.",
+"q": [
+"light rays deep water"
+]
+},
+{
+"key": "sea surface sunlight",
+"text": "(Rising slowly home) We pass the pale towers of the vents, breathing warm water into the cold. Then the floor falls away beneath us, and there is only open water.",
+"q": [
+"sea surface sunlight"
+]
+},
+{
+"key": "calm sea sunset",
+"text": "(Rising slowly home) We pass up through the midnight zone, through the long quiet of the deep water, where the giant squid and the sperm whale hunt and the anglerfish waits with its little lantern.",
+"q": [
+"calm sea sunset"
+]
+},
+{
+"key": "gentle waves night",
+"text": "(Rising slowly home) Higher still, the darkness softens into the faintest blue. We are back in the twilight zone. The lanternfish are rising too, as they do every night, a great, silent tide of life moving upward toward the surface.",
+"q": [
+"gentle waves night"
+]
+}
+]
+}

@@ -1,0 +1,163 @@
+{
+"mode": "search",
+"land": true,
+"per": 16,
+"cap": 16,
+"cw": 148,
+"rows": [
+{
+"key": "misty woodland morning",
+"text": "(INTRO) A forest never stands still, although it can look that way. Over the next hour we will stay in one quiet wood while a whole year goes by, from the last frost to the first snow.",
+"q": [
+"misty woodland morning"
+]
+},
+{
+"key": "winter forest frost",
+"text": "(The stillness of late winter) We begin in a quiet forest at the very end of winter. The air is cold and still, and a thin mist hangs between the trunks.",
+"q": [
+"winter forest frost"
+]
+},
+{
+"key": "bare trees fog",
+"text": "(The stillness of late winter) The trees stand bare, their branches reaching up into a pale grey sky like the fine lines of a drawing. There are oaks here, and beeches, maples and birches, and here and there the dark green shape of a pine or a spruce.",
+"q": [
+"bare trees fog"
+]
+},
+{
+"key": "frozen forest path",
+"text": "(The stillness of late winter) The ground is brown with old leaves, softened by months of rain and frost. A forest like this one is called a temperate deciduous forest, or, where evergreen conifers grow among the broadleaf trees, a mixed forest.",
+"q": [
+"frozen forest path"
+]
+},
+{
+"key": "snow on branches",
+"text": "(The stillness of late winter) The word deciduous comes from a Latin word meaning to fall off. It describes trees that drop all their leaves each autumn and grow a fresh set each spring.",
+"q": [
+"snow on branches"
+]
+},
+{
+"key": "tree buds close up",
+"text": "(The sleeping trees) If we look closely at the tip of a bare twig, we find a small, tight bud. It might be brown and pointed, like the long slender buds of a beech, or round and clustered, like the buds at the end of an oak twig.",
+"q": [
+"tree buds close up"
+]
+},
+{
+"key": "bare branches sky",
+"text": "(The sleeping trees) Each one is wrapped in overlapping scales, folded like tiny shingles on a roof. These bud scales protect what lies inside from cold, from drying winds, and from hungry insects.",
+"q": [
+"bare branches sky"
+]
+},
+{
+"key": "frost on twigs",
+"text": "(The sleeping trees) Inside each bud, the coming spring is already waiting. In many trees, such as beech and oak, the leaves of next year are already there in miniature.",
+"q": [
+"frost on twigs"
+]
+},
+{
+"key": "oak tree winter",
+"text": "(The sleeping trees) They were formed last summer, months before the old leaves fell, and they lie tightly folded, ready to open. In some buds, the flowers of next spring are waiting too.",
+"q": [
+"oak tree winter"
+]
+},
+{
+"key": "beech bark texture",
+"text": "(The sleeping trees) A tree, in this sense, is always planning ahead. By the time autumn arrives, much of the next year's growth has already been prepared.",
+"q": [
+"beech bark texture"
+]
+},
+{
+"key": "hazel catkins",
+"text": "(The first stirrings) Even before winter has fully ended, there are signs that the forest is beginning to wake. On the hazel bushes at the edge of a clearing, long pale yellow catkins hang down from the bare twigs, swaying in the wind.",
+"q": [
+"hazel catkins"
+]
+},
+{
+"key": "woodpecker on tree",
+"text": "(The first stirrings) These catkins are the hazel's male flowers. Each one releases clouds of fine pollen into the air. The hazel flowers so early because it is pollinated by the wind, not by insects.",
+"q": [
+"woodpecker on tree"
+]
+},
+{
+"key": "frog spawn pond",
+"text": "(The first stirrings) In late winter, with no leaves on the branches, there is nothing to block the pollen as it drifts from one bush to another.",
+"q": [
+"frog spawn pond"
+]
+},
+{
+"key": "owl in tree",
+"text": "(The first stirrings) If we look very closely along the twigs, we might find the female flowers too. They are tiny, no bigger than a bud, with a few bright crimson threads sticking out from the tip.",
+"q": [
+"owl in tree"
+]
+},
+{
+"key": "early spring forest stream",
+"text": "(The first stirrings) Those threads catch pollen from the air. In autumn, each fertilized flower will become a hazelnut. From somewhere deeper in the trees comes a sudden rapid sound, like a drumroll on hollow wood.",
+"q": [
+"early spring forest stream"
+]
+},
+{
+"key": "maple tree trunk",
+"text": "(Sap rising) As late winter turns toward spring, something begins to move inside the trees. Water and dissolved sugars start to travel upward through the wood, from the roots toward the waiting buds.",
+"q": [
+"maple tree trunk"
+]
+},
+{
+"key": "sap dripping",
+"text": "(Sap rising) This is what people mean when they say the sap is rising. The most famous example is the sugar maple of eastern North America.",
+"q": [
+"sap dripping"
+]
+},
+{
+"key": "birch forest spring",
+"text": "(Sap rising) Through the previous summer, the maple stored energy as starch in its roots and trunk. In late winter, it converts some of that starch into sugar, which dissolves in the water inside the wood.",
+"q": [
+"birch forest spring"
+]
+},
+{
+"key": "sunlight through bare trees",
+"text": "(Sap rising) Then, when the nights freeze and the days thaw, pressure builds up inside the trunk. If the bark is tapped, the sap flows out, clear and only faintly sweet.",
+"q": [
+"sunlight through bare trees"
+]
+},
+{
+"key": "melting snow forest",
+"text": "(Sap rising) Maple sap usually contains only about two to five percent sugar. To make maple syrup, people boil it down for many hours, letting the water slowly evaporate.",
+"q": [
+"melting snow forest"
+]
+},
+{
+"key": "bluebell woods",
+"text": "(Flowers before the canopy closes) In early spring, before the trees above have unfolded their leaves, the forest floor has a brief season of abundant light.",
+"q": [
+"bluebell woods"
+]
+},
+{
+"key": "wood anemone flowers",
+"text": "(Flowers before the canopy closes) The sun now climbs high in the sky, and with the branches still bare, its warmth reaches all the way to the ground.",
+"q": [
+"wood anemone flowers"
+]
+}
+]
+}

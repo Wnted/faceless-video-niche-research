@@ -1,0 +1,64 @@
+{
+"mode": "search",
+"land": false,
+"per": 10,
+"rows": [
+{
+"key": "316-1",
+"text": "If you weigh 150 pounds, the scale now says 300.",
+"q": [
+"man carrying heavy backpack",
+"heavy backpack",
+"weightlifting heavy",
+"scale weight"
+]
+},
+{
+"key": "316-2",
+"text": "Your blood is instantly heavier too. Just lifting it from your heart to your brain takes twice the pressure.",
+"q": [
+"human heart animation",
+"beating heart animation",
+"blood cells flow"
+]
+},
+{
+"key": "316-3",
+"text": "After weeks, your bones may adapt. Lab mice that lived in double gravity for three weeks grew more bone. In triple gravity, their bones got thinner.",
+"q": [
+"lab mouse",
+"bone x-ray",
+"mouse laboratory",
+"bone xray"
+]
+},
+{
+"key": "316-4",
+"text": "Over the years, the tallest trees run dry at the top. Gravity already helps cap them at around 400 to 425 feet.",
+"q": [
+"giant redwood trees looking up",
+"redwood trees",
+"sequoia tree"
+]
+},
+{
+"key": "316-5",
+"text": "And over millions of years, even mountains sink. Rock can only hold up so much weight, so Everest could stand only about half as tall.",
+"q": [
+"mount everest",
+"everest",
+"himalaya mountains"
+]
+},
+{
+"key": "316-6",
+"text": "The whole world gets lower and heavier. And you're still carrying another you.",
+"q": [
+"person tired sitting down",
+"tired person sitting",
+"exhausted man"
+]
+}
+],
+"cap": 18
+}
