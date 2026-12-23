@@ -1,0 +1,472 @@
+{
+"mode": "search",
+"land": true,
+"per": 6,
+"cap": 10,
+"cw": 148,
+"rows": [
+{
+"key": "016-hook",
+"text": "You are alone in a dark hallway when something moves behind you. Before you can think, your heart is already pounding. Here is what your brain does in the next few seconds, and why it happens so fast.",
+"q": [
+"dark hallway"
+]
+},
+{
+"key": "016-1.1",
+"text": "[The first fraction of a second] It starts with a scrap of information. A shape, a shadow, a sound that should not be there.",
+"q": [
+"dark hallway",
+"shadow moving"
+]
+},
+{
+"key": "016-1.2",
+"text": "Say it is a shape. Light enters your eyes and becomes a signal. It travels to a relay station deep in your brain called the thalamus.",
+"q": [
+"eye closeup",
+"brain scan"
+]
+},
+{
+"key": "016-1.3",
+"text": "From there, the signal splits into two paths. This is one of the most famous discoveries in the science of emotion.",
+"q": [
+"fork in road",
+"neurons firing"
+]
+},
+{
+"key": "016-1.4",
+"text": "The slow path goes to your cortex, the thinking part of your brain, which looks carefully and works out what the thing really is.",
+"q": [
+"brain cortex",
+"person thinking"
+]
+},
+{
+"key": "016-1.5",
+"text": "The fast path goes straight to a small almond shaped cluster of cells called the amygdala.",
+"q": [
+"amygdala brain model",
+"brain animation"
+]
+},
+{
+"key": "016-1.6",
+"text": "Researcher Joseph LeDoux called this the low road. It is quick and rough, and it was mapped mostly in rats. Scientists still argue about how much it matters in human vision, but your body can clearly react before you know what you saw.",
+"q": [
+"scientist lab",
+"brain scan"
+]
+},
+{
+"key": "016-2.1",
+"text": "[The alarm] The amygdala does not understand what it sees. It only asks one question. Could this hurt me?",
+"q": [
+"alarm light",
+"dark forest"
+]
+},
+{
+"key": "016-2.2",
+"text": "If the answer might be yes, it sounds the alarm, and it would rather give a hundred false alarms than miss one real danger.",
+"q": [
+"warning siren",
+"smoke alarm"
+]
+},
+{
+"key": "016-2.3",
+"text": "That is why you jump at a curled stick that looks like a snake. A false alarm costs you a heartbeat. A missed snake could cost far more.",
+"q": [
+"stick on trail",
+"hiking path"
+]
+},
+{
+"key": "016-2.4",
+"text": "A few moments later, the slow path arrives. Your cortex looks again and says, it is only a stick.",
+"q": [
+"calm forest",
+"person relieved"
+]
+},
+{
+"key": "016-2.5",
+"text": "A patient known as S M, who lost both amygdalae to a rare disease, met live snakes and toured a haunted house with almost no fear. Yet when three patients with this kind of damage breathed air rich in carbon dioxide, they panicked. So the amygdala guards against threats outside you, but it is not the only source of fear.",
+"q": [
+"medical research",
+"brain mri"
+]
+},
+{
+"key": "016-3.1",
+"text": "[The body takes over] Now the alarm spreads. The amygdala signals the hypothalamus, which acts like a command center for your whole body.",
+"q": [
+"hypothalamus brain",
+"control room"
+]
+},
+{
+"key": "016-3.2",
+"text": "Within seconds, your sympathetic nervous system fires up, and your adrenal glands, small organs sitting on top of your kidneys, release adrenaline.",
+"q": [
+"kidney anatomy",
+"adrenal glands"
+]
+},
+{
+"key": "016-3.3",
+"text": "Adrenaline is a chemical messenger. It travels through your blood and changes almost everything at once.",
+"q": [
+"blood flow",
+"adrenaline molecule"
+]
+},
+{
+"key": "016-3.4",
+"text": "Your heart beats faster and harder. Your breathing speeds up, and the small airways in your lungs open wider.",
+"q": [
+"heartbeat monitor",
+"lungs breathing"
+]
+},
+{
+"key": "016-3.5",
+"text": "Your pupils widen to let in more light, so you can see more of the scene around you.",
+"q": [
+"pupil dilation",
+"eye closeup"
+]
+},
+{
+"key": "016-3.6",
+"text": "Blood is sent toward your large muscles, and away from jobs that can wait, such as digestion.",
+"q": [
+"running legs",
+"stomach"
+]
+},
+{
+"key": "016-3.7",
+"text": "Your skin may turn pale or cold, because blood vessels near the surface tighten. Your hair can stand on end, probably a leftover from our furry ancestors.",
+"q": [
+"goosebumps",
+"pale skin"
+]
+},
+{
+"key": "016-3.8",
+"text": "Your liver releases sugar into your blood, so your muscles and brain have extra fuel ready to use.",
+"q": [
+"liver anatomy",
+"glucose"
+]
+},
+{
+"key": "016-3.9",
+"text": "You may start to sweat. Your hands may shake. Your senses sharpen, and attention locks onto the source of the threat.",
+"q": [
+"sweaty hands",
+"shaking hands"
+]
+},
+{
+"key": "016-3.10",
+"text": "People often call this fight or flight. It prepares your body for effort. It does not make you magically stronger, but it does get you ready to move.",
+"q": [
+"athlete sprint",
+"person ready"
+]
+},
+{
+"key": "016-3.11",
+"text": "A second wave follows more slowly. Your brain also triggers the release of cortisol, a stress hormone that peaks roughly twenty minutes after the scare is over.",
+"q": [
+"clock ticking",
+"hormone molecule"
+]
+},
+{
+"key": "016-4.1",
+"text": "[Freeze] But there is a third response. Sometimes the body does not run or fight. It freezes.",
+"q": [
+"deer in headlights",
+"still person"
+]
+},
+{
+"key": "016-4.2",
+"text": "Many animals do it. A prey animal goes still, and a still animal is harder for a predator to spot.",
+"q": [
+"rabbit grass",
+"deer forest"
+]
+},
+{
+"key": "016-4.3",
+"text": "Humans freeze too. Studies show that when people look at threatening pictures, their bodies slow down and sway less, and their heart rate dips.",
+"q": [
+"person standing still",
+"eye tracker"
+]
+},
+{
+"key": "016-4.4",
+"text": "This is not weakness, and it is not a choice. It is a deep, old part of your brain, in the brainstem, putting you on pause.",
+"q": [
+"brainstem",
+"brain model"
+]
+},
+{
+"key": "016-4.5",
+"text": "Researchers think freezing may help you pay attention, and it buys a moment to decide whether to flee or fight.",
+"q": [
+"person alert",
+"crossroads"
+]
+},
+{
+"key": "016-4.6",
+"text": "Inside, two parts of your nervous system pull in opposite directions. One is getting you ready to run, while the other acts like a brake, and for a moment the brake wins and your heart slows.",
+"q": [
+"heart rate graph",
+"tug of war"
+]
+},
+{
+"key": "016-4.7",
+"text": "Many people say afterward that they froze and felt guilty. They need not. Freezing is one of the body's standard responses to danger.",
+"q": [
+"calm person",
+"therapist talk"
+]
+},
+{
+"key": "016-4.8",
+"text": "Then the pause breaks, and you move. But ask people about that moment later, and many describe something that sounds impossible.",
+"q": [
+"person walking",
+"city street"
+]
+},
+{
+"key": "016-5.1",
+"text": "[Why time seems to slow down] People in car crashes, falls and other emergencies often say the same thing. Time seemed to slow down.",
+"q": [
+"car dashboard",
+"falling leaf"
+]
+},
+{
+"key": "016-5.2",
+"text": "It feels as if your brain switched to slow motion, giving you extra time to think. A group of scientists decided to test this.",
+"q": [
+"slow motion",
+"stopwatch"
+]
+},
+{
+"key": "016-5.3",
+"text": "In 2007, researchers had volunteers fall backward from a tall tower into a net, and measured how fast they could perceive things.",
+"q": [
+"tower fall",
+"safety net"
+]
+},
+{
+"key": "016-5.4",
+"text": "The volunteers reported that the fall lasted about a third longer than it did when they watched someone else fall.",
+"q": [
+"stopwatch",
+"person falling"
+]
+},
+{
+"key": "016-5.5",
+"text": "But they could not see any more detail than usual. A fast flickering display on their wrist was just as hard to read in the fall as on the ground.",
+"q": [
+"wristwatch display",
+"flicker screen"
+]
+},
+{
+"key": "016-5.6",
+"text": "So your brain does not speed up. Your eyes do not run faster.",
+"q": [
+"eyes blinking",
+"brain animation"
+]
+},
+{
+"key": "016-5.7",
+"text": "What seems to change is your memory. The researchers suggested that fear makes your brain lay down a richer, denser record of the moment.",
+"q": [
+"memory brain",
+"film strip"
+]
+},
+{
+"key": "016-5.8",
+"text": "Later, when you look back, there is so much stored that the moment seems stretched. If they are right, it is a trick of memory, not of perception.",
+"q": [
+"old photographs",
+"rewind film"
+]
+},
+{
+"key": "016-5.9",
+"text": "This also explains why fear is so unforgettable. Strong emotions help your brain remember what to avoid next time.",
+"q": [
+"flashbulb",
+"person remembering"
+]
+},
+{
+"key": "016-6.1",
+"text": "[How fear fades] Now the threat is gone. You feel your pulse in your ears, your hands tremble, and your legs feel soft.",
+"q": [
+"trembling hands",
+"exhale"
+]
+},
+{
+"key": "016-6.2",
+"text": "Your brain moves on to the next job, switching off the alarm. The front part of your brain, the prefrontal cortex, helps calm the amygdala down.",
+"q": [
+"prefrontal cortex",
+"brain scan"
+]
+},
+{
+"key": "016-6.3",
+"text": "Your parasympathetic nervous system, sometimes called rest and digest, slowly slows the heart and returns your breathing to normal.",
+"q": [
+"slow breathing",
+"calm lake"
+]
+},
+{
+"key": "016-6.4",
+"text": "Adrenaline is cleared from the blood quickly. Cortisol takes longer, which is why you may feel shaky or tired for a while afterward.",
+"q": [
+"tired person",
+"coffee cup"
+]
+},
+{
+"key": "016-6.5",
+"text": "Some people let out a deep sigh of relief as the tension goes.",
+"q": [
+"deep sigh",
+"laughing friends"
+]
+},
+{
+"key": "016-6.6",
+"text": "Even more interesting is what happens when you face a fear again and nothing bad happens.",
+"q": [
+"facing fear",
+"bridge walking"
+]
+},
+{
+"key": "016-6.7",
+"text": "Your brain does not erase the old fear memory. Instead, it builds a new memory beside it that says, this is safe.",
+"q": [
+"memory brain",
+"neurons connections"
+]
+},
+{
+"key": "016-6.8",
+"text": "Scientists call this extinction learning, and it is the idea behind exposure therapy, one of the best tested treatments for phobias and anxiety.",
+"q": [
+"therapy session",
+"therapist office"
+]
+},
+{
+"key": "016-6.9",
+"text": "In exposure therapy, a person meets the feared thing in small, safe steps, and the new, calmer memory slowly gets stronger.",
+"q": [
+"climbing stairs",
+"small steps"
+]
+},
+{
+"key": "016-6.10",
+"text": "That is also why therapists gently work against avoidance. If you always stay away from what scares you, your brain gets no chance to learn that it is safe.",
+"q": [
+"closed door",
+"person avoiding"
+]
+},
+{
+"key": "016-6.11",
+"text": "The old fear can come back under stress, which is normal. It means the new memory needs practice, not that you failed.",
+"q": [
+"rainy window",
+"person resting"
+]
+},
+{
+"key": "016-7.1",
+"text": "[The gentle ending] Fear is not a flaw. It is built on some of the oldest systems you have, and other mammals share the same basic alarm.",
+"q": [
+"animals nature",
+"wildlife"
+]
+},
+{
+"key": "016-7.2",
+"text": "Every time it fired, a quiet part of you was trying to keep you alive.",
+"q": [
+"sunrise",
+"calm eyes"
+]
+},
+{
+"key": "016-7.3",
+"text": "If fear is stopping you from living your life every day, there is real help. Talk to a doctor or a therapist, because anxiety is common and very treatable.",
+"q": [
+"doctor talking",
+"supportive friend"
+]
+},
+{
+"key": "016-7.4",
+"text": "Most of the time, though, the alarm works exactly as intended. It rings, it passes, and you are safe.",
+"q": [
+"calm morning",
+"sunlight window"
+]
+},
+{
+"key": "016-7.5",
+"text": "So take a slow breath in. Then let it out slowly, without forcing it.",
+"q": [
+"slow breathing",
+"calm lake"
+]
+},
+{
+"key": "016-7.6",
+"text": "Your heart slows. Your shoulders drop. Your amygdala, the small and watchful guard, finally rests.",
+"q": [
+"relaxing shoulders",
+"sunset lake"
+]
+},
+{
+"key": "016-7.7",
+"text": "Right now, you can rest. Your brain was simply looking out for you.",
+"q": [
+"peaceful forest",
+"night sky stars"
+]
+}
+]
+}

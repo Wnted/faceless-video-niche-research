@@ -11,8 +11,8 @@ OUT=R/"out"; OUT.mkdir(exist_ok=True)
 def crop(im,land):
     a=16/9 if land else 9/16; w=min(im.width,im.height*a); h=min(im.height,im.width/a)
     return im.crop((int(im.width/2-w/2),int(im.height/2-h/2),int(im.width/2+w/2),int(im.height/2+h/2)))
-def sheet(name,rows,land,W=1500):
-    cw,ch=(184,104) if land else (104,185); f=CC.font(14); fb=CC.font(15,True); fs=CC.font(11)
+def sheet(name,rows,land,W=1500,cw=None):
+    cw,ch=((cw or 184),round((cw or 184)*9/16)) if land else (104,185); f=CC.font(14); fb=CC.font(15,True); fs=CC.font(11)
     per=W//(cw+2)
     def hh(r): return 40+max(1,-(-len(r["cells"])//per))*(ch+15)
     pages,cur,y=[],[],0
@@ -35,7 +35,7 @@ def search(j,name):
     S=CC.Search(R/".cache/clips/searches.json",150,5); land=j["land"]; per=j.get("per",14); n=0; idx={}; rows=[]
     CC.TOP=30
     for r in j["rows"]:
-        items=[];seen=set(); cap=28
+        items=[];seen=set(); cap=j.get('cap',28)
         for q in r["q"]:
             got=[]
             for p in("px","pb"):
@@ -54,7 +54,7 @@ def search(j,name):
             if t: idx[n]["luma"]=round(float(np.asarray(t.convert("L")).mean()),1)
             r["cells"].append({"im":t,"lab":f"{n} {i['duration']}s"+("" if land else "")})
         r["sub"]=" / ".join(r["q"])
-    sheet(name,rows,land); (OUT/f"{name}.json").write_text(json.dumps(idx,indent=0,ensure_ascii=False))
+    sheet(name,rows,land,cw=j.get('cw')); (OUT/f"{name}.json").write_text(json.dumps(idx,indent=0,ensure_ascii=False))
     print(name,len(rows),"rows",n,"candidates")
 def frame(p,at):
     r=subprocess.run(["ffmpeg","-v","error","-ss",str(at),"-i",str(p),"-frames:v","1","-vf","scale=640:-2","-f","image2pipe","-c:v","mjpeg","-"],capture_output=True)
