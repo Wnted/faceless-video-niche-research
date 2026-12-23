@@ -1,0 +1,87 @@
+"""TEMP (dry branch only): compact candidate sheets and check of pinned clips. jobs: dry/jobs/*.json
+{"mode":"search"|"verify","land":bool,"per":14,"rows":[{"key","text","q":[...]|"specs":[...]}]}"""
+import sys, json, io, os, re, subprocess, tempfile
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+R=Path(__file__).resolve().parent.parent; sys.path[:0]=[str(R/"src"),str(R/"tools")]
+import numpy as np
+from PIL import Image, ImageDraw
+import clip_candidates as CC, clip_source as CS
+OUT=R/"out"; OUT.mkdir(exist_ok=True)
+def crop(im,land):
+    a=16/9 if land else 9/16; w=min(im.width,im.height*a); h=min(im.height,im.width/a)
+    return im.crop((int(im.width/2-w/2),int(im.height/2-h/2),int(im.width/2+w/2),int(im.height/2+h/2)))
+def sheet(name,rows,land,W=1500):
+    cw,ch=(184,104) if land else (104,185); f=CC.font(14); fb=CC.font(15,True); fs=CC.font(11)
+    per=W//(cw+2)
+    def hh(r): return 40+max(1,-(-len(r["cells"])//per))*(ch+15)
+    pages,cur,y=[],[],0
+    for r in rows:
+        if cur and y+hh(r)>1500: pages.append(cur); cur,y=[],0
+        cur.append(r); y+=hh(r)
+    if cur: pages.append(cur)
+    for pi,rs in enumerate(pages,1):
+        im=Image.new("RGB",(W,sum(map(hh,rs))+4),(20,20,24)); d=ImageDraw.Draw(im); y=0
+        for r in rs:
+            d.line((0,y,W,y),fill=(110,110,120)); d.text((4,y+2),r["key"]+"  "+r["text"][:170],font=fb,fill=(255,214,0)); d.text((4,y+21),r.get("sub","")[:200],font=f,fill=(150,190,255))
+            for i,c in enumerate(r["cells"]):
+                x=(i%per)*(cw+2); yy=y+40+(i//per)*(ch+15)
+                if c["im"]: im.paste(c["im"].resize((cw,ch)),(x,yy))
+                else: d.text((x+4,yy+20),"DEAD",font=fb,fill=(255,60,60))
+                d.text((x,yy+ch),c["lab"],font=fs,fill=(220,220,220))
+            y+=hh(r)
+        im.save(OUT/f"{name}-p{pi:02d}.jpg",quality=82)
+def search(j,name):
+    S=CC.Search(R/".cache/clips/searches.json",150,5); land=j["land"]; per=j.get("per",14); n=0; idx={}; rows=[]
+    CC.TOP=30
+    for r in j["rows"]:
+        items=[];seen=set(); cap=28
+        for q in r["q"]:
+            got=[]
+            for p in("px","pb"):
+                try: got+=S.top(p,q,land)[:per]
+                except Exception as e: print("search failed",p,q,type(e).__name__)
+            for i in got:
+                if i["spec"] not in seen and len(items)<cap: seen.add(i["spec"]); items.append(dict(i))
+        r["items"]=items; rows.append(r)
+    S.save()
+    urls=list({i["thumb"] for r in rows for i in r["items"]})
+    with ThreadPoolExecutor(12) as ex: pics=dict(zip(urls,ex.map(CC.still,urls)))
+    for r in rows:
+        r["cells"]=[]
+        for i in r["items"]:
+            n+=1; t=pics[i["thumb"]]; t=crop(t,land) if t else None; idx[n]={k:i[k] for k in("spec","title","url","creator","duration","w","h")}
+            if t: idx[n]["luma"]=round(float(np.asarray(t.convert("L")).mean()),1)
+            r["cells"].append({"im":t,"lab":f"{n} {i['duration']}s"+("" if land else "")})
+        r["sub"]=" / ".join(r["q"])
+    sheet(name,rows,land); (OUT/f"{name}.json").write_text(json.dumps(idx,indent=0,ensure_ascii=False))
+    print(name,len(rows),"rows",n,"candidates")
+def frame(p,at):
+    r=subprocess.run(["ffmpeg","-v","error","-ss",str(at),"-i",str(p),"-frames:v","1","-vf","scale=640:-2","-f","image2pipe","-c:v","mjpeg","-"],capture_output=True)
+    try: return Image.open(io.BytesIO(r.stdout)).convert("RGB")
+    except Exception: return None
+def verify(j,name):
+    land=j["land"]; tmp=Path(tempfile.mkdtemp()); specs=list(dict.fromkeys(s for r in j["rows"] for s in r["specs"])); res={}
+    def one(s):
+        for k in range(3):
+            p=CS.resolve(s,6,tmp,land)
+            if p: break
+        if not p: return s,None
+        fr=[frame(p,t) for t in(0.1,2.4)]; lk=CS.look(p,land)
+        d=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration:stream=width,height","-of","csv=p=0",str(p)],capture_output=True,text=True).stdout.split()
+        Path(p).unlink(missing_ok=True)
+        return s,(fr,lk,d)
+    with ThreadPoolExecutor(4) as ex: res=dict(ex.map(one,specs))
+    for r in j["rows"]:
+        r["cells"]=[]; r["sub"]=" ".join(r["specs"])
+        for s in r["specs"]:
+            v=res[s]
+            if not v: r["cells"].append({"im":None,"lab":s[:16]}); continue
+            fr,lk,d=v; dk=" DARK" if lk and CS.dark(lk[0],lk[2]) else ""
+            for k,f in enumerate(fr): r["cells"].append({"im":crop(f,land) if f else None,"lab":(s[:16] if k==0 else f"L{lk[0]:.0f}{dk}" if lk else "?")})
+    sheet(name,j["rows"],land)
+    dead=[s for s in specs if not res[s]]
+    (OUT/f"{name}.json").write_text(json.dumps({"checked":len(specs),"dead":dead,"info":{s:{"luma":v[1] and round(v[1][0],1),"probe":v[2]} for s,v in res.items() if v},"notes":{s:CS.NOTES.get(s) for s in specs}},indent=0,ensure_ascii=False))
+    print("VERIFY",name,"checked",len(specs),"dead",dead)
+for p in sorted((R/"dry/jobs").glob("*.json")):
+    j=json.loads(p.read_text()); {"search":search,"verify":verify}[j["mode"]](j,p.stem)
