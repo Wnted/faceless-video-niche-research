@@ -361,7 +361,12 @@
      "text": "Falling through the Earth and circling just above it follow the same maths. Both are the same back and forth motion, seen from different angles.",
      "visual": "pendulum",
      "visual2": "spring oscillation"
-    },
+    }
+   ]
+  },
+  {
+   "heading": "Any tunnel, the same time",
+   "lines": [
     {
      "text": "And it gets stranger. In that perfect planet, the tunnel does not have to pass through the centre.",
      "visual": "map route",

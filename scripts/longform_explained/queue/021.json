@@ -109,7 +109,8 @@
      "visual": "total solar eclipse",
      "visual2": "clock ticking",
      "clips": [
-      "pb:43295"
+      "pb:43295",
+      "pb:21222"
      ]
     },
     {
@@ -117,7 +118,7 @@
      "visual": "clock ticking",
      "visual2": "total solar eclipse",
      "clips": [
-      "pb:21222"
+      "pb:7416"
      ]
     }
    ]
@@ -247,12 +248,12 @@
      "visual": "stopwatch close up",
      "visual2": "world map",
      "clips": [
-      "pb:21844",
+      "pb:43613",
       "pb:5194",
-      "pb:43613"
+      "pb:21952"
      ],
      "hook_clips": [
-      "pb:7416"
+      "pb:21844"
      ]
     },
     {
@@ -370,7 +371,7 @@
      "visual2": "stopwatch close up",
      "clips": [
       "pb:55718",
-      "pb:21952",
+      "pb:37006",
       "pb:1565"
      ],
      "hook_clips": [
@@ -512,7 +513,8 @@
      "visual": "clock ticking",
      "visual2": "total solar eclipse",
      "clips": [
-      "pb:37006"
+      "pb:122810",
+      "pb:197658"
      ]
     }
    ]
@@ -642,7 +644,8 @@
      "visual": "crowd cheering",
      "visual2": "birds flying sunset",
      "clips": [
-      "pb:1630"
+      "pb:1630",
+      "pb:375658"
      ],
      "hook_clips": [
       "pb:29322"
@@ -768,7 +771,8 @@
      "visual": "solar eclipse glasses",
      "visual2": "rocket launch pad",
      "clips": [
-      "pb:370344"
+      "pb:370344",
+      "pb:3"
      ]
     },
     {
@@ -826,7 +830,8 @@
      "visual": "telescope",
      "visual2": "camera lens",
      "clips": [
-      "pb:27594"
+      "pb:27594",
+      "pb:9038"
      ]
     },
     {
@@ -982,7 +987,8 @@
      "visual": "person looking at sky",
      "visual2": "total solar eclipse",
      "clips": [
-      "pb:115065"
+      "pb:115065",
+      "pb:229659"
      ]
     },
     {
@@ -991,7 +997,7 @@
      "visual2": "total solar eclipse",
      "clips": [
       "pb:15299",
-      "pb:229659",
+      "pb:6219",
       "pb:204738"
      ]
     }

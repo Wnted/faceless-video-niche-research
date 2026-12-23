@@ -227,7 +227,8 @@
      "visual": "solar flare",
      "visual2": "sun close up",
      "clips": [
-      "pb:56995"
+      "pb:56995",
+      "pb:6350"
      ]
     },
     {
@@ -504,7 +505,7 @@
      "visual": "sun close up",
      "visual2": "fire close up",
      "clips": [
-      "pb:6350",
+      "pb:24859",
       "pb:257593"
      ]
     },
@@ -600,9 +601,9 @@
      "visual": "solar flare",
      "visual2": "waves crashing",
      "clips": [
-      "pb:24859",
+      "pb:54074",
       "pb:31377",
-      "pb:54074"
+      "pb:56995"
      ]
     },
     {
@@ -640,9 +641,9 @@
      "visual": "sun close up",
      "visual2": "voyager spacecraft",
      "clips": [
-      "pb:56995",
+      "pb:6350",
       "pb:256758",
-      "pb:6350"
+      "pb:2172"
      ]
     }
    ]
@@ -697,7 +698,7 @@
      "visual2": "sun close up",
      "clips": [
       "pb:51560",
-      "pb:2172",
+      "pb:44698",
       "pb:5194"
      ]
     }
@@ -878,9 +879,9 @@
      "visual": "sun close up",
      "visual2": "deep space",
      "clips": [
-      "pb:44698",
+      "pb:186849",
       "pb:217933",
-      "pb:186849"
+      "pb:24859"
      ]
     },
     {

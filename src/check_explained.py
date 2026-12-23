@@ -16,7 +16,7 @@ calculation or conclusion that is not in the sources, as {"chapter": 5, "line": 
 (1-based; the first line of chapter 1 is 1/1; "math" shows the working with numbers and "=").
 "order" (number, optional): lower is made first (default 1000). "post_from" / "post_until" (UTC date or time, optional): the video is
 only made inside that window. "length_test": true (only for a planned length test): 3,000-4,300 words, about 18-25 min.
-A chapter has at most 345 words: the renderer holds one chapter in memory.
+A chapter has at most 300 words: the renderer holds one chapter in memory (about 15 GB for 270 words on a 16 GB runner).
 "evidence" (optional, for the fact checker; never spoken): [{"at": "2/3", "url": ..., "access": "opened" | "search excerpt"} or {"at": ..., "calc": ...}].
 """
 import datetime as dt, json, re, sys
@@ -30,7 +30,7 @@ how not no never ever so than then just only very would could should will can ma
 QUEUE = Path(__file__).resolve().parent.parent / "scripts" / "longform_explained" / "queue"
 
 
-MAX_CHAPTER = 345  # words
+MAX_CHAPTER = 300  # words
 
 
 def words(s):
@@ -83,7 +83,7 @@ def check(path):
     lo, hi, min_ch = (1250, 1650, 4) if scene else (3000, 4300, 9) if s.get("length_test") is True else (1500, 2000, 5)
     if s.get("style") not in (None, "explained", "scene"): errs.append("style must be explained or scene")
     if len(chs) < min_ch: errs.append(f"{len(chs)} chapters (want >= {min_ch})")
-    for k, c in enumerate(chs, 1):  # facts.build decodes a whole chapter at once: the runner died in a render with a 528-word chapter (90 clips)
+    for k, c in enumerate(chs, 1):  # one ffmpeg graph per chapter: 230-280 words measured 14-15.5 GB, a 528-word chapter killed the runner
         w = len(" ".join(l.get("text", "") for l in c.get("lines", [])).split())
         if w > MAX_CHAPTER: errs.append(f"chapter {k} has {w} words (max {MAX_CHAPTER}), split it")
     if s.get("thumb_text") and not 1 <= len(str(s["thumb_text"]).split()) <= 5: errs.append("thumb_text must be 1-5 words (2-4 best)")
