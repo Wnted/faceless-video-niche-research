@@ -90,8 +90,10 @@ def candidates(episode, out, n=10, only=""):
     tw, th_, per, cols = 160, 90, 8, 10
 
     def load(c):
-        try: return Image.open(io.BytesIO(requests.get(c["thumb"], timeout=30).content)).convert("RGB")
-        except Exception: return None
+        for wait in (3, 15, 45, 0):  # the picture server also limits: a sheet of empty boxes cannot be reviewed
+            try: return Image.open(io.BytesIO(requests.get(c["thumb"], timeout=30).content)).convert("RGB")
+            except Exception as e: err = type(e).__name__; time.sleep(wait)
+        print("no still for", c["id"], err, flush=True)
     for s in range(0, len(qs), per):
         rows = []
         for q in qs[s:s + per]:
