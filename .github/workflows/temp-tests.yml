@@ -11,5 +11,5 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji libfribidi0 libraqm0
-      - run: pip install -q -r requirements.txt pytest
+      - run: pip install -q -r requirements.txt pytest pyyaml
       - run: python -m pytest -q -rs
