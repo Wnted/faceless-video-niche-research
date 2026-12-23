@@ -5,7 +5,18 @@ on:
     paths: ['dry/jobs/**','dry/picker.py']
 permissions: {contents: write}
 jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.l.outputs.m }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "m=$(ls dry/jobs/*.json | xargs -n1 basename | sed 's/.json//' | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "clip-pin-dry-$GITHUB_RUN_ID" --draft --title "clip-pin-dry $GITHUB_RUN_ID" --notes "TEMP review sheets, delete when done"
   run:
+    needs: list
+    strategy: {fail-fast: false, max-parallel: 4, matrix: {job: "${{ fromJSON(needs.list.outputs.m) }}"}}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -16,7 +27,9 @@ jobs:
       - run: pip install -q -r requirements.txt
       - name: go
         env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
-        run: python dry/picker.py
+        run: python dry/picker.py ${{ matrix.job }}
       - if: always() && hashFiles('out/*') != ''
         env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "clip-pin-dry-$GITHUB_RUN_ID" out/* --draft --title "clip-pin-dry $GITHUB_RUN_ID" --notes "TEMP review sheets, delete when done"
+        run: |
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=60" -q ".[]|select(.tag_name==\"clip-pin-dry-$GITHUB_RUN_ID\")|.id" | head -1)
+          for f in out/*; do for k in 1 2 3; do curl -sSf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" --data-binary @"$f" "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$ID/assets?name=$(basename $f)" >/dev/null && break; sleep 5; done; done

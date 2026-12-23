@@ -8,6 +8,16 @@ import numpy as np
 from PIL import Image, ImageDraw
 import clip_candidates as CC, clip_source as CS
 OUT=R/"out"; OUT.mkdir(exist_ok=True)
+import requests,time
+def still(u):
+    for k in range(7):
+        try:
+            r=requests.get(u,timeout=30)
+            if r.ok: return Image.open(io.BytesIO(r.content)).convert("RGB")
+            if r.status_code in(403,404): return None
+        except Exception: pass
+        time.sleep(3*2**k if k<4 else 45)
+    return None
 def crop(im,land):
     a=16/9 if land else 9/16; w=min(im.width,im.height*a); h=min(im.height,im.width/a)
     return im.crop((int(im.width/2-w/2),int(im.height/2-h/2),int(im.width/2+w/2),int(im.height/2+h/2)))
@@ -46,7 +56,8 @@ def search(j,name):
         r["items"]=items; rows.append(r)
     S.save()
     urls=list({i["thumb"] for r in rows for i in r["items"]})
-    with ThreadPoolExecutor(12) as ex: pics=dict(zip(urls,ex.map(CC.still,urls)))
+    with ThreadPoolExecutor(3) as ex: pics=dict(zip(urls,ex.map(still,urls)))
+    print('no still:',sum(v is None for v in pics.values()),'of',len(pics))
     for r in rows:
         r["cells"]=[]
         for i in r["items"]:
@@ -83,5 +94,5 @@ def verify(j,name):
     dead=[s for s in specs if not res[s]]
     (OUT/f"{name}.json").write_text(json.dumps({"checked":len(specs),"dead":dead,"info":{s:{"luma":v[1] and round(v[1][0],1),"probe":v[2]} for s,v in res.items() if v},"notes":{s:CS.NOTES.get(s) for s in specs}},indent=0,ensure_ascii=False))
     print("VERIFY",name,"checked",len(specs),"dead",dead)
-for p in sorted((R/"dry/jobs").glob("*.json")):
+for p in [R/"dry/jobs"/f"{sys.argv[1]}.json"]:
     j=json.loads(p.read_text()); {"search":search,"verify":verify}[j["mode"]](j,p.stem)
