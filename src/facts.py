@@ -4,6 +4,8 @@ Script JSON (written weekly by Claude into scripts/facts/queue/; rules in src/ch
  {"id": "...", "topic": "animals", "title": "...", "hook": "spoken first line",
   "hook_text": "ON-SCREEN HOOK", "hook_visual": "optional clip search for the first frame (the hook's claim)", "lines": [{"text": "...", "visual": "clip search", "visual2": "optional 2nd search"}],
   "cta": "optional, only spoken when build(cta=True)"}
+Exact pictures (optional, src/clip_source.py): a line may carry "clips": ["px:123", "pb:456"], the script "hook_clips"; the
+visual / visual2 searches are the fallback. Every pick is logged in state/clips_<channel>.json and drawn on a contact sheet.
 Lines longer than ~4 s get 2-3 different clips (a cut every 2-3 s); every clip has a slow zoom in or out.
 """
 import datetime as dt
@@ -15,6 +17,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFilter
 
 import render as R
+import clip_source as CS
 
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "scripts/facts/queue"  # default channel queue (kept for check_scripts.py)
@@ -22,9 +25,17 @@ STYLES = [((255, 230, 0), (0, 0, 0)), ((0, 255, 170), (0, 0, 0)), ((255, 90, 90)
 STYLES_PSYCH = [((190, 130, 255), (20, 0, 40)), ((0, 220, 255), (0, 15, 35)), ((255, 90, 200), (35, 0, 30))]  # facts_psych: violet / cyan / magenta
 
 
+class Visual(str):
+    """A search text that also knows the exact clips pinned for it: `spec` is the first (guard.py compares that id, not the
+    words), `clips` all of them (a long-form that copies only this text still opens on the pinned clip)."""
+    spec, clips = None, ()
+
+
 def hook_visual(script):
     """Sound-off first frame: the hook clip shows the hook's claim (hook_visual), else the first line's visual."""
-    return (script.get("hook_visual") or "").strip() or script["lines"][0]["visual"]
+    v = Visual((script.get("hook_visual") or "").strip() or script["lines"][0]["visual"])
+    v.clips = CS.hook_clips(script); v.spec = next(iter(v.clips), None)
+    return v
 
 
 def next_script(channel="facts", now=None):
@@ -162,33 +173,36 @@ def _download(url, tmp, used):
 
 def _pexels(query, dur, tmp, used, rng, landscape, key):
     r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": key}, timeout=20,
-                     params={"query": query, "orientation": "landscape" if landscape else "portrait", "size": "medium", "per_page": 15}).json()
-    vids = [v for v in r.get("videos", []) if ("px", v["id"]) not in used and v["duration"] >= min(dur, 4)]
-    if not vids: return None
-    v = rng.choice(vids[:6]); used.add(("px", v["id"]))
+                     params={"query": query, "orientation": "landscape" if landscape else "portrait", "size": "medium", "per_page": 30}).json()
+    vids = [v for v in r.get("videos", []) if ("px", v["id"]) not in used and v["duration"] >= min(dur, 4) and not CS.unfit(CS.slug_title(v.get("url")))]
+    v = CS.choose(vids, lambda v: f"px:{v['id']}", rng)  # skips banned ids and the channel's last 60 videos
+    if not v: return None
+    used.add(("px", v["id"])); CS.note_px(v)
     files = sorted((f for f in v["video_files"] if f.get("height") and (f["height"] >= f.get("width", 0)) != landscape),
                    key=lambda f: abs(max(f["height"], f.get("width", 0)) - 1920))
-    return _download(files[0]["link"], tmp, used) if files else None
+    clip = _download(files[0]["link"], tmp, used) if files else None
+    return CS.register(clip, f"px:{v['id']}") if clip else None
 
 
 def _pixabay(query, dur, tmp, used, rng, landscape, key):
     """Pixabay videos are mostly landscape; for Shorts prefer portrait hits, else the center crop is used."""
     r = requests.get("https://pixabay.com/api/videos/", timeout=20,
-                     params={"key": key, "q": query[:100], "per_page": 20, "safesearch": "true"}).json()
-    hits = [h for h in r.get("hits", []) if ("pb", h["id"]) not in used and h.get("duration", 0) >= min(dur, 4)]
+                     params={"key": key, "q": query[:100], "per_page": 30, "safesearch": "true"}).json()
+    hits = [h for h in r.get("hits", []) if ("pb", h["id"]) not in used and h.get("duration", 0) >= min(dur, 4)
+            and not CS.unfit(h.get("tags"), h.get("isAiGenerated")) and f"pb:{h['id']}" not in CS.bans()]
     if not hits: return None
     def portrait(h): v = h["videos"].get("large") or h["videos"]["medium"]; return v.get("height", 0) > v.get("width", 1)
     words = {w for w in query.lower().split() if len(w) > 2}
     def match(h): return len(words & {w for t in h.get("tags", "").lower().split(",") for w in t.split()})
     hits.sort(key=match, reverse=True)  # QA #4: clips tagged with the query's words first, so the clip shows what the line says
     best = match(hits[0]); hits = [h for h in hits if match(h) == best] if best else hits
-    pref = [h for h in hits if portrait(h) != landscape]
-    h = rng.choice((pref or hits)[:6]); used.add(("pb", h["id"]))
+    h = CS.choose(hits, lambda h: f"pb:{h['id']}", rng, prefer=lambda h: portrait(h) != landscape)  # never a worse match just to avoid a repeat
+    used.add(("pb", h["id"])); CS.note_pb(h)
     for size in ("medium", "small", "large"):  # medium = 1080p; large is often 4K and ten 4K decoders OOM the runner
         v = h["videos"].get(size) or {}
         if v.get("url"):
             clip = _download(v["url"], tmp, used)
-            if clip: return clip
+            if clip: return CS.register(clip, f"pb:{h['id']}")
     return None
 
 
@@ -403,14 +417,15 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     cut_len = vr.choice((2.4, 3.0, 3.6)); pan = vr.choice((0.0, 0.0, -0.15, 0.15))  # cut length (s), horizontal zoom anchor
     grade = _jitter(grade, vr)
     tmp = tempfile.mkdtemp()
-    segs = [{"text": script["hook"], "say": script.get("hook_say"), "visual": hook_visual(script), "kind": "hook"}]
+    segs = [{"text": script["hook"], "say": script.get("hook_say"), "visual": str(hook_visual(script)), "clips": CS.hook_clips(script), "kind": "hook"}]
     segs += [{**l, "kind": "fact", "n": i} for i, l in enumerate(script["lines"], 1)]
     if cta and script.get("cta"):
-        segs.append({"text": script["cta"], "visual": script["lines"][-1]["visual"], "kind": "cta"})
+        segs.append({"text": script["cta"], "visual": script["lines"][-1]["visual"], "clips": script["lines"][-1].get("clips"), "kind": "cta"})
     cq = question(script) if ending == "comment_q" and not land else None
     if cq:  # comment-question ending: "{text} A, {a}. Or B, {b}?" over the last line's clip
-        segs.append({"text": f"{cq['text']} A, {cq['a']}. Or B, {cq['b']}?", "visual": script["lines"][-1].get("visual2") or script["lines"][-1]["visual"], "kind": "question"})
-    audio, t, used, overlays = [], 0.0, set(), []
+        segs.append({"text": f"{cq['text']} A, {cq['a']}. Or B, {cq['b']}?", "visual": script["lines"][-1].get("visual2") or script["lines"][-1]["visual"],
+                     "clips": script["lines"][-1].get("clips"), "kind": "question"})
+    audio, t, used, overlays = [], 0.0, CS.reserve(script), []
     for s in segs:
         a = tts(s.get("say") or s["text"], voice); d = len(a) / R.SR
         s["start"], s["dur"] = t, d + gap
@@ -427,10 +442,13 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     wav = Path(tmp) / "a.wav"; R.write_wav(wav, mix[: int(total * R.SR)])
     global LAST_3D, B3D_LAND_LEFT
     # landscape (long-form chapters): 1 shot per chapter, from the episode-wide B3D_LAND_LEFT budget
-    LAST_3D = plan_3d(segs, 1 if land else B3D_MAX) if visual_3d == "on" and (not land or B3D_LAND_LEFT > 30) else {}
+    # a line with pinned clips keeps them: no automatic 3D shot
+    LAST_3D = plan_3d([{**s, "kind": "pinned"} if CS.specs(s.get("clips")) else s for s in segs], 1 if land else B3D_MAX) if visual_3d == "on" and (not land or B3D_LAND_LEFT > 30) else {}
     b3d_spent = 0.0  # Blender render seconds this video (B3D_BUDGET)
     # visuals: a line over ~4 s is split into 2-3 pieces (different clips), each with a slow zoom
     inputs, filters, k, first_clip = [], [], 0, None
+    global LAST_CLIPS
+    LAST_CLIPS = []; CS.CONTEXT["script"] = script; prev, budget = None, [CS.REPICK_BUDGET]
     for si, s in enumerate(segs):
         dur = s["dur"] + (tail if si == len(segs) - 1 else 0)
         if fast: n = max(1, math.ceil(dur / 10.0))
@@ -439,7 +457,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         queries = [s["visual"], s.get("visual2") or s["visual"], s["visual"]]
         queries += [s["visual"]] * max(0, n - len(queries))
         for pi in range(n):
-            pd = dur / n; clip = None
+            pd = dur / n; clip = lk = None; how, query, warn = "gradient", queries[pi], None
             if pi == 0 and si in LAST_3D:
                 cap = min(B3D_BUDGET, B3D_LAND_LEFT) if land else B3D_BUDGET
                 if b3d_spent < cap:
@@ -450,23 +468,34 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
                     b3d_spent += time.time() - t3
                     if land: B3D_LAND_LEFT -= time.time() - t3
                 if not clip: LAST_3D[si] = None  # fell back to stock
-            if not clip: clip = pexels_clip(queries[pi], pd, tmp, used, rng, land)
-            if not clip and pi: clip = pexels_clip(s["visual"] + " closeup", pd, tmp, used, rng, land)
-            # no hits: retry with the term's last word, then the script topic, before the gradient
-            for q in (queries[pi].split()[-1], script.get("topic")):
-                if clip or not q or q == queries[pi]: continue
-                clip = pexels_clip(q, pd, tmp, used, rng, land)
+                else: how = "3d"; CS.register(clip, "3d:" + ":".join(str(v) for v in (LAST_3D[si]["scene"], LAST_3D[si].get("planet")) if v))
+            if not clip:  # exact clips named by the script, in order (clip_source.py), then today's search
+                clip = CS.pinned(s.get("clips"), pd, tmp, used, land, reuse=pi == 0)
+                if clip: how = "pinned"
+            if not clip:
+                # no hits: retry with the term's last word, then the script topic, before the gradient
+                qs = [queries[pi]] + ([s["visual"] + " closeup"] if pi else []) + [q for q in (queries[pi].split()[-1], script.get("topic")) if q and q != queries[pi]]
+                for query in qs:
+                    clip = pexels_clip(query, pd, tmp, used, rng, land)
+                    if clip: break
+                if clip:
+                    how = "searched"  # near-black or same as the clip before: search again, at most twice, never blocks
+                    clip, lk, warn = CS.vet(clip, prev, lambda: pexels_clip(query, pd, tmp, used, rng, land), budget, land)
             if clip:
+                if how != "searched": lk = CS.look(clip, land); warn = CS.fault(lk, prev)  # a pinned clip is only reported
+                prev = lk or prev
                 inputs += ["-stream_loop", "-1", "-t", f"{pd:.3f}", "-i", str(clip)]
                 if first_clip is None: first_clip = clip
             else:
                 bg = Path(tmp) / f"bg{k}.png"; R.gradient((20, 20, 40), (60, 30, 90), np.random.default_rng(k)).save(bg)
                 inputs += ["-loop", "1", "-t", f"{pd:.3f}", "-i", str(bg)]
+            LAST_CLIPS.append(CS.row(clip, how, s["text"], s["start"] + pi * pd, query, warn))
+            g = grade if fast or not clip else CS.space_grade(grade, script.get("topic"), lk)  # dark space clips only; sleep stays dim
             frames = int(pd * 30) + 1; rate = 0.0006 * rng.uniform(0.8, 1.3)
             if fast: rate *= 0.5  # longer cuts: same total drift, calmer
             z = f"1+{rate:.5f}*on" if rng.random() < 0.6 else f"{1 + rate * frames:.4f}-{rate:.5f}*on"  # zoom in or out
             filters.append(f"[{k}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
-                           f"setsar=1,{grade},scale=out_range=tv,trim=duration={pd:.3f},setpts=PTS-STARTPTS,"
+                           f"setsar=1,{g},scale=out_range=tv,trim=duration={pd:.3f},setpts=PTS-STARTPTS,"
                            + ("" if fast else f"scale={2 * W}:{2 * H},")
                            + f"zoompan=z='{z}':x='iw/2-iw/zoom/2+{pan}*iw*(1-1/zoom)':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps=30,"
                            f"setsar=1[v{k}]")
@@ -534,12 +563,14 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         except Exception as e:
             print("clean frame skipped:", str(e)[:120])
     shutil.rmtree(tmp, ignore_errors=True)
-    LAST_SOURCES = {u[0] for u in used}
+    CS.finish(out_path, script, LAST_CLIPS, sheet=not fast)  # log + contact sheet (sleep episodes make their own sheet)
+    LAST_SOURCES = {c["spec"].split(":")[0] for c in LAST_CLIPS if c["spec"]}
     LAST_3D = {i: sp for i, sp in LAST_3D.items() if sp}
     return total
 
 
 LAST_SOURCES = set()  # clip sources ("px" Pexels, "pb" Pixabay) used by the last build()
+LAST_CLIPS = []  # one row per cut of the last build() (clip_source.row): which clip, why, over which words
 LAST_3D = {}  # segment index -> Blender scene spec actually used by the last build() (visual_3d "on")
 B3D_MAX, B3D_BUDGET = 3, 300  # visual_3d: hook + 2 lines at most; <= 5 min of Blender (install + renders) per video
 B3D_LAND_LEFT = 600  # landscape (long-form): Blender seconds left for the whole episode (longform_facts resets it)
@@ -579,5 +610,6 @@ LAST_FRAME = None  # clean frame (jpg) of the last build()'s first stock clip, o
 
 def credit():
     """Stock footage credit line for the description, naming the sources actually used."""
-    names = [n for k, n in (("pb", "Pixabay"), ("px", "Pexels")) if k in LAST_SOURCES]
+    names = [n for k, n in (("pb", "Pixabay"), ("px", "Pexels")) if k in LAST_SOURCES or n in CS.SOURCES]  # CS.SOURCES: every part of a long-form, not only the last
+    names += [n for n in CS.SOURCES if n not in ("Pixabay", "Pexels")]  # NASA etc., noted by the clip providers
     return f"Video clips: {' and '.join(names)}." if names else ""

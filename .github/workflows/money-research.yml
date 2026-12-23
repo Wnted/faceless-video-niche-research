@@ -29,7 +29,7 @@ jobs:
             --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch"
             --disallowedTools "Workflow,Agent,Task"
           prompt: |
-            You run the weekly money research loop. Goal: the most money from products that cost 0 kr and need no work
+            You run the weekly money research loop. Goal: the most money from products that cost $0 and need no work
             from the owner: KDP paperbacks/ebooks, Payhip printables, Redbubble/TeePublic
             designs, all built from this repo's own quiz and fact content (products/*.py, see docs/products.md).
             Nothing goes live before the launch date in docs/products.md, so until then the job is a stockpile of the

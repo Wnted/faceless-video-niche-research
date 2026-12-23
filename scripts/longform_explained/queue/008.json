@@ -5,8 +5,8 @@
  "pattern": "hidden_story",
  "hook_text": "IT STARTED AS LINES IN THE SAND",
  "thumb_text": "The Barcode, Explained",
- "hook": "The barcode on almost everything you buy began as four fingers dragged through the sand on a Miami beach. The man who drew it got the idea from Morse code. It then took twenty five years, a laser and a pack of chewing gum before a shop scanned one for real. Here is the story.",
- "description": "The barcode started as lines drawn in beach sand by a young engineer who knew Morse code. This video explains the bullseye patent that came decades too early, the failed railway version, how a 12 digit code catches its own mistakes, the 666 rumour, and the pack of gum that became the first product ever scanned.",
+ "hook": "The barcode on almost everything you buy began as four fingers dragged through the sand on a Miami beach. The man who drew it got the idea from Morse code. It then took twenty five years, a laser and a pack of chewing gum before the modern barcode beeped at a checkout. Here is the story.",
+ "description": "The barcode started as lines drawn in beach sand by a young engineer who knew Morse code. This video explains the bullseye patent that came decades too early, the failed railway version, how a 12 digit code catches its own mistakes, the 666 rumour, and the pack of gum that became the first product ever scanned with the modern barcode.",
  "chapters": [
   {
    "heading": "The question in the hallway",
@@ -117,7 +117,7 @@
      "visual2": "circular pattern"
     },
     {
-     "text": "Picture a target on a can of soup. You could put the can down any way you liked, and the pattern would still face the reader.",
+     "text": "Picture a target on the bottom of a can of soup. Spin the can any way you like, and the target looks exactly the same.",
      "visual": "soup can",
      "visual2": "target circles"
     },
@@ -282,7 +282,7 @@
      "visual2": "red light"
     },
     {
-     "text": "There is a second trick. Each digit is drawn with two bars and two spaces. The digits on the left half are drawn as mirror images of those on the right.",
+     "text": "There is a second trick. Each digit is drawn with two bars and two spaces. The digits on the right half are drawn as the negative of those on the left, with every dark part and light part swapped.",
      "visual": "mirror image",
      "visual2": "reflection"
     },
@@ -302,7 +302,7 @@
      "visual2": "interview"
     },
     {
-     "text": "So the code was ready, the math was ready, and the scanners were ready. What would be the very first thing scanned?",
+     "text": "So the code was ready, the math was ready, and the scanners were ready. What would be the first product ever scanned with the new code?",
      "visual": "interview",
      "visual2": "old engineer"
     }
@@ -332,7 +332,7 @@
      "visual2": "laser scanner"
     },
     {
-     "text": "That pack of gum is now kept by the Smithsonian's National Museum of American History.",
+     "text": "Many people say that pack of gum is in the Smithsonian. It is not. The museum kept a scanner from the store, and the gum stayed with Dawson.",
      "visual": "museum exhibit",
      "visual2": "smithsonian"
     },
@@ -352,7 +352,7 @@
      "visual2": "checkout line"
     },
     {
-     "text": "That data changed retail. Stores learned exactly what sold, when and where. Warehouses, airlines, hospitals and parcel companies adopted barcodes too.",
+     "text": "That data changed retail. Stores learned exactly what sold, when and where.",
      "visual": "warehouse",
      "visual2": "airport luggage"
     },
@@ -362,7 +362,7 @@
      "visual2": "white house"
     },
     {
-     "text": "Hospitals use them to match the right medicine to the right patient. Airlines use them to follow your suitcase from one country to another.",
+     "text": "In hospitals, barcodes now match the right medicine to the right patient. At airports, they follow your suitcase from one country to another.",
      "visual": "hospital wristband",
      "visual2": "luggage tag"
     },

@@ -22,7 +22,7 @@ visuals: tree buds close up, bare branches sky, frost on twigs, oak tree winter,
 
 If we look closely at the tip of a bare twig, we find a small, tight bud. It might be brown and pointed, like the long slender buds of a beech, or round and clustered, like the buds at the end of an oak twig. Each one is wrapped in overlapping scales, folded like tiny shingles on a roof. These bud scales protect what lies inside from cold, from drying winds, and from hungry insects.
 
-Inside each bud, the coming spring is already waiting. In many trees, such as beech and oak, the leaves of next year are already there in miniature. They were formed last summer, months before the old leaves fell, and they have been waiting all winter, folded and miniature, ready to open. In some buds, the flowers of next spring are waiting too. A tree, in this sense, is always planning ahead. By the time autumn arrives, much of the next year's growth has already been prepared.
+Inside each bud, the coming spring is already waiting. In many trees, such as beech and oak, the leaves of next year are already there in miniature. They were formed last summer, months before the old leaves fell, and they lie tightly folded, ready to open. In some buds, the flowers of next spring are waiting too. A tree, in this sense, is always planning ahead. By the time autumn arrives, much of the next year's growth has already been prepared.
 
 Through the cold months, the tree has to survive temperatures that would freeze and burst ordinary living cells. Ice crystals forming inside a cell can tear it apart. To avoid this, the cells of hardy trees go through a slow process of preparation in autumn, known as cold hardening. They gather sugars and other dissolved substances, which lower the temperature at which their contents freeze. In many species, water is drawn out of the cells into the spaces between them, so that if ice forms, it forms outside the cells, where it does much less harm.
 
@@ -32,7 +32,7 @@ Dormancy is not simply a reaction to cold. A dormant bud will not open on the fi
 
 So the tree waits, and keeps count. It cannot see a calendar, but it can sense the length of the day and the passing of cold, and it combines these signals into a kind of patient judgment about when it is safe to begin again.
 
-Meanwhile, the bark of the trunk keeps the living layers beneath it safe. Just under the bark lies a thin sheet of cells called the cambium. Each year, this layer divides and adds new wood on its inside and new inner bark on its outside. It is the main growing layer of the trunk, and it lies only a few millimeters beneath the surface. Through the winter, it rests, quiet and protected, waiting for the warmth.
+Meanwhile, the bark of the trunk keeps the living layers beneath it safe. Just under the bark lies a thin sheet of cells called the cambium. Each year, this layer divides and adds new wood on its inside and new inner bark on its outside. It is the main growing layer of the trunk, and it lies just beneath the bark, only a few millimeters down in a young tree and deeper in an old one. Through the winter, it rests, quiet and protected, waiting for the warmth.
 
 ## The first stirrings
 visuals: hazel catkins, woodpecker on tree, frog spawn pond, owl in tree, early spring forest stream
@@ -43,7 +43,7 @@ The hazel flowers so early because it is pollinated by the wind, not by insects.
 
 From somewhere deeper in the trees comes a sudden rapid sound, like a drumroll on hollow wood. It is a woodpecker. In late winter and early spring, woodpeckers drum on dead branches and trunks, choosing wood that resonates well. This drumming is not about finding food. It is a signal, a way of announcing a territory and attracting a mate, and each species has its own rhythm. The great spotted woodpecker of European forests drums in short bursts, each lasting less than a second.
 
-On a still night in this season, owls are calling too. The tawny owl is one of the most familiar voices of European woodland. The famous call that people often write as twit twoo is usually not made by a single bird. The sharp ke wick is most often the call of the female, and the long, wavering hooting is the song of the male. When we hear them together, we are often listening to two owls answering one another across the dark.
+On a still night in this season, owls are calling too. The tawny owl is one of the most familiar voices of European woodland. The famous call that people often write as twit twoo is usually not made by a single bird. The sharp kee-wick is most often the call of the female, and the long, wavering hooting is the song of the male. When we hear them together, we are often listening to two owls answering one another across the dark.
 
 In a shallow pool among the trees, the first frogs have arrived. They travel from their winter hiding places, often returning to the same ponds where they themselves hatched. Soon, the water is filled with clumps of jelly-coated eggs, called frogspawn, each egg a small black dot in a clear bead.
 
@@ -56,7 +56,7 @@ visuals: maple tree trunk, sap dripping, birch forest spring, sunlight through b
 
 As late winter turns toward spring, something begins to move inside the trees. Water and dissolved sugars start to travel upward through the wood, from the roots toward the waiting buds. This is what people mean when they say the sap is rising.
 
-The most famous example is the sugar maple of eastern North America. Through the previous summer, the maple stored energy as starch in its roots and trunk. In late winter, it converts some of that starch into sugar, which dissolves in the water inside the wood. Then, on days when the nights freeze and the days thaw, pressure builds up inside the trunk. If the bark is tapped, the sap flows out, clear and only faintly sweet.
+The most famous example is the sugar maple of eastern North America. Through the previous summer, the maple stored energy as starch in its roots and trunk. In late winter, it converts some of that starch into sugar, which dissolves in the water inside the wood. Then, when the nights freeze and the days thaw, pressure builds up inside the trunk. If the bark is tapped, the sap flows out, clear and only faintly sweet.
 
 Maple sap usually contains only around two percent sugar. To make maple syrup, people boil it down for many hours, letting the water slowly evaporate. It takes about forty liters of sap to make a single liter of syrup. The people of the eastern woodlands were making maple sugar long before Europeans arrived in North America, and the practice continues every spring in sugar bushes across the region.
 
@@ -96,7 +96,7 @@ In spring, the forest wakes before the sun. In the grey light of early morning, 
 
 Most of the singing comes from male birds. Their songs carry two main messages. One is a warning to other males that this patch of forest is already taken. The other is an invitation to females, a sign that here is a healthy bird with a good territory. A strong, varied song tells a listening female something about the singer's health and experience.
 
-Scientists have long wondered why birds sing so early, in the half-light, and they have offered several explanations, and more than one may be true at once. In the still, cool air of dawn, sound travels further and more clearly than later in the day. It is also too dark to search well for food, so the birds have time to spare. And a bird that sings strongly after a cold night is showing that it has energy left over, which may make its song especially convincing.
+Scientists have long wondered why birds sing so early, in the half-light, and they have offered several explanations, and more than one may be true at once. One older idea is that sound carries better in the still, cool air of dawn, though tests in real forests have given it little support. Another is that it is still too dark to search well for food, so the birds have time to spare. And a bird that sings strongly after a cold night is showing that it has energy left over, which may make its song especially convincing.
 
 The robin is often among the first to sing, sometimes well before sunrise. Its song is a thin, sweet, rippling phrase. The blackbird follows with a slow, rich, fluting melody that seems to wander as if it were being made up on the spot. The song thrush repeats each phrase two or three times before moving on to the next, as if making sure it has been heard. The wren, one of the smallest birds in the forest, has one of the loudest songs for its size, a fast, ringing trill that carries a long way through the trees.
 
@@ -117,7 +117,7 @@ The color of new leaves is one of the most delicate greens of the year. Young be
 
 Not every tree opens its leaves at the same moment. Each species has its own timing, and even trees of the same species may leaf out on different days, depending on their age, their position, and the warmth of the spring. Young trees in the understory often open their leaves a little earlier than the tall trees above them, catching some extra light before the canopy closes.
 
-People have recorded the timing of these events for a long time. In England, a landowner named Robert Marsham began writing down signs of spring on his estate in Norfolk in the year seventeen thirty six. He noted the first leaves of oak, birch and other trees, the first songs of certain birds, and the first appearances of butterflies. His family continued the records after his death for more than two centuries, until the middle of the twentieth century. The study of the timing of these yearly natural events is called phenology, and long records like Marsham's help scientists understand how the seasons are changing.
+People have recorded the timing of these events for a long time. In England, a landowner named Robert Marsham began writing down signs of spring on his estate in Norfolk in the year seventeen thirty six. He noted the first leaves of oak, birch and other trees, the first songs of certain birds, and the first appearances of butterflies. His family continued the records after his death, until the middle of the twentieth century, so that the whole series covers more than two hundred years. The study of the timing of these yearly natural events is called phenology, and long records like Marsham's help scientists understand how the seasons are changing.
 
 The new leaves grow quickly. A large oak may unfold a few hundred thousand leaves in only a few weeks, and a beech can be fully dressed in green within a matter of days once it starts. All of that growth is fed at first by the sugars and starches stored in the tree the previous year. Only when the leaves are fully formed do they begin to repay that investment, making sugar of their own from sunlight.
 
@@ -325,7 +325,7 @@ visuals: snowy forest dusk, moonlight through bare trees, calm winter night, sof
 
 We have come all the way around the year, and we are back in the stillness of winter. The light is fading now. The sky between the bare branches turns from pale grey to soft blue, and then to the deep blue of evening.
 
-The forest is resting. The trees stand quiet, their buds closed tight, the leaves of next spring folded and waiting inside them. Deep in the soil, the roots are still and the fungal threads lie dormant in the cold. Under the snow, a vole curls in its nest of grass. In a hollow tree, a dormouse sleeps, its heart beating slowly.
+The forest is resting. The trees stand quiet, their buds closed tight, the leaves of next spring folded and waiting inside them. Deep in the soil, the roots are still and the fungal threads lie dormant in the cold. Under the snow, a vole curls in its nest of grass. In a woven nest beneath the fallen leaves, a dormouse sleeps, its heart beating slowly.
 
 Somewhere above, an owl calls once, softly, and another answers from far away. Then the silence returns.
 
