@@ -14,7 +14,7 @@
    "visual2": "microphone recording",
    "label": "30 VS 30",
    "clips": [
-    "pb:173394",
+    "pb:156076",
     "pb:29482",
     "pb:47179"
    ]
@@ -25,10 +25,10 @@
    "visual2": "sound wave",
    "label": "UP VS DOWN",
    "clips": [
-    "pb:6431",
-    "pb:73613",
-    "pb:153239"
-   ]
+    "pb:133686",
+    "pb:79155"
+   ],
+   "needs_visual": "No free clip shows it: a newborn crying up close"
   },
   {
    "text": "They seem to pick it up before birth. In the last three months, a baby can already remember melodies it hears from outside.",
@@ -58,8 +58,7 @@
    "label": "6,480 CRIES",
    "clips": [
     "pb:304230",
-    "pb:115458",
-    "pb:132614"
+    "pb:131411"
    ]
   }
  ],
@@ -96,6 +95,6 @@
   "changed": []
  },
  "hook_clips": [
-  "pb:66601"
+  "pb:115458"
  ]
 }

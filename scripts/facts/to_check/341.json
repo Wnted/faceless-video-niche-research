@@ -14,8 +14,8 @@
    "visual2": "neanderthal skull",
    "label": "NOT NEANDERTHALS",
    "clips": [
-    "pb:305125",
     "pb:134320",
+    "pb:151911",
     "pb:127591"
    ],
    "needs_visual": "No free clip shows it: a Neanderthal jaw (chimps shown instead)"
@@ -48,8 +48,8 @@
    "label": "6 SIDE EFFECTS",
    "clips": [
     "pb:39016",
-    "pb:45283",
-    "pb:8924"
+    "pb:8924",
+    "pb:78731"
    ]
   }
  ],
@@ -85,6 +85,6 @@
   "changed": []
  },
  "hook_clips": [
-  "pb:43631"
+  "pb:45283"
  ]
 }

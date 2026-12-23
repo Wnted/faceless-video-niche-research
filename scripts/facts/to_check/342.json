@@ -46,9 +46,8 @@
    "visual": "man armpit sweat",
    "visual2": "running sweat",
    "clips": [
-    "pb:20112",
     "pb:160702",
-    "pb:66992"
+    "pb:20112"
    ]
   }
  ],
@@ -84,8 +83,6 @@
   "changed": []
  },
  "hook_clips": [
-  "pb:174944",
-  "pb:143999",
-  "pb:80817"
+  "pb:174944"
  ]
 }

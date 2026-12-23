@@ -14,8 +14,7 @@
    "visual2": "sound waves",
    "label": "CLICK, LISTEN",
    "clips": [
-    "pb:6431",
-    "pb:45341",
+    "pb:133686",
     "pb:173739"
    ],
    "needs_visual": "No free clip shows it: a tongue click up close"
@@ -26,9 +25,9 @@
    "visual2": "old man portrait",
    "label": "10 WEEKS",
    "clips": [
-    "pb:135320",
+    "pb:122389",
     "pb:125430",
-    "pb:999"
+    "pb:29649"
    ],
    "needs_visual": "No free clip shows it: a blind person with a white cane"
   },
@@ -57,8 +56,7 @@
    "text": "Three months later, every blind person who trained said they got around better.",
    "visual": "blind man walking street",
    "clips": [
-    "pb:45254",
-    "pb:29649"
+    "pb:45254"
    ],
    "needs_visual": "No free clip shows it: a blind person with a white cane"
   }
@@ -92,7 +90,6 @@
   "changed": []
  },
  "hook_clips": [
-  "pb:382639",
-  "pb:180958"
+  "pb:382639"
  ]
 }

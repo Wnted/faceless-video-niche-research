@@ -25,7 +25,8 @@
    "visual2": "blood vessels",
    "clips": [
     "pb:57691",
-    "pb:26799"
+    "pb:26799",
+    "pb:79390"
    ],
    "needs_visual": "No free clip shows it: the soft tissue inside a nose (blood vessels shown instead)"
   },
@@ -35,8 +36,8 @@
    "visual2": "clock time lapse",
    "label": "2 HOURS",
    "clips": [
-    "pb:729",
-    "pb:202770",
+    "pb:29649",
+    "pb:25429",
     "pb:151295"
    ]
   },
@@ -46,9 +47,8 @@
    "visual2": "sleeping woman face",
    "label": "10 A DAY",
    "clips": [
-    "pb:197993",
     "pb:2144",
-    "pb:999"
+    "pb:197993"
    ]
   }
  ],

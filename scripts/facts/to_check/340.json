@@ -15,7 +15,8 @@
    "label": "TRY IT",
    "clips": [
     "pb:130395",
-    "pb:219228"
+    "pb:219228",
+    "pb:183449"
    ],
    "needs_visual": "No free clip shows it: thumb on little finger with the wrist bent and the cord showing"
   },
@@ -35,7 +36,8 @@
    "visual": "surgeon operating",
    "clips": [
     "pb:378726",
-    "pb:52094"
+    "pb:52094",
+    "pb:177206"
    ]
   },
   {
@@ -45,8 +47,7 @@
    "label": "6 IN 30",
    "clips": [
     "pb:296169",
-    "pb:106698",
-    "pb:48991"
+    "pb:106698"
    ]
   }
  ],

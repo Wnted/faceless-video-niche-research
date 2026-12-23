@@ -17,7 +17,8 @@
     "pb:6016",
     "pb:144035",
     "pb:130776"
-   ]
+   ],
+   "needs_visual": "No free clip shows it: a scan that clearly shows thumb sucking (normal scans shown)"
   },
   {
    "text": "Researchers found 75 of those babies again when they were 10 to 12 years old, and checked which hand they used.",
@@ -26,7 +27,8 @@
    "label": "75 KIDS",
    "clips": [
     "pb:69751",
-    "pb:146053"
+    "pb:146053",
+    "pb:106698"
    ]
   },
   {
@@ -34,8 +36,7 @@
    "visual": "child writing right hand",
    "label": "60 OF 60",
    "clips": [
-    "pb:86242",
-    "pb:4952"
+    "pb:86242"
    ]
   },
   {
@@ -45,7 +46,8 @@
    "label": "10 OF 15",
    "clips": [
     "pb:49395",
-    "pb:62524"
+    "pb:62524",
+    "pb:80"
    ],
    "needs_visual": "No free clip shows it: a child clearly writing with the left hand"
   },
@@ -56,7 +58,8 @@
    "label": "93 PERCENT",
    "clips": [
     "pb:79155",
-    "pb:79156"
+    "pb:79156",
+    "pb:4952"
    ]
   }
  ],
