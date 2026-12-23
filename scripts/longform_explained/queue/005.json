@@ -32,7 +32,7 @@
      "visual2": "skydiver falling"
     },
     {
-     "text": "Every second, you go about ten metres per second faster. After one minute, you are already moving faster than a passenger jet.",
+     "text": "Every second, you go about ten metres per second faster. After one minute, you are already moving at more than twice the speed of a passenger jet.",
      "visual": "passenger jet",
      "visual2": "airplane flying"
     },
@@ -87,12 +87,12 @@
      "visual2": "narrow pipe"
     },
     {
-     "text": "Down there, the rock was about 180 degrees Celsius, much hotter than the team had expected.",
+     "text": "Near the bottom, the rock was about 180 degrees Celsius, hotter than the team had expected.",
      "visual": "hot rock",
      "visual2": "glowing metal"
     },
     {
-     "text": "At that heat, the rock started to behave less like stone and more like thick paste. It kept squeezing back into the hole.",
+     "text": "In 1992, that heat stopped one of the last branches of the hole short of the record.",
      "visual": "molten rock",
      "visual2": "lava flow"
     },
@@ -102,12 +102,12 @@
      "visual2": "fossil"
     },
     {
-     "text": "They also found water, deep in rock where nobody expected it, squeezed out of the crystals by enormous pressure.",
+     "text": "They also found water, three to six kilometres down. It had seeped up through the granite until a layer of solid rock trapped it.",
      "visual": "water droplets",
      "visual2": "crystal rock"
     },
     {
-     "text": "Drilling stopped in the early 1990s. The site is now an abandoned ruin with a rusty metal cap welded over the top.",
+     "text": "Drilling stopped for good in the mid 1990s, when the money ran out. The site was later abandoned, with the hole welded shut.",
      "visual": "abandoned building",
      "visual2": "rusty metal"
     },
@@ -147,12 +147,12 @@
      "visual2": "metal sphere"
     },
     {
-     "text": "So this is what you would fall through. First the crust, which is around 30 to 50 kilometres thick under most continents, and much thinner under oceans.",
+     "text": "So this is what you would fall through. First the crust, which is about 25 to 70 kilometres thick under the continents, and much thinner under the oceans.",
      "visual": "continental crust",
      "visual2": "ocean floor"
     },
     {
-     "text": "Then the mantle, nearly 2,900 kilometres of hot rock that flows extremely slowly, like a glacier made of stone.",
+     "text": "Then the mantle, about 2,900 kilometres of hot rock. It is mostly solid, but over millions of years it flows, like a glacier made of stone.",
      "visual": "glacier",
      "visual2": "volcanic rock"
     },
@@ -297,7 +297,7 @@
      "visual2": "dark corridor"
     },
     {
-     "text": "Engineers call this the Coriolis effect. It is the same push that makes big storms spin, and here it would turn your fall into a scrape along the rock.",
+     "text": "Physicists call this the Coriolis effect. It is the same push that makes big storms spin, and here it would turn your fall into a scrape along the rock.",
      "visual": "hurricane satellite",
      "visual2": "storm clouds"
     },
@@ -332,7 +332,7 @@
      "visual2": "quill writing"
     },
     {
-     "text": "In 1966, a researcher named Paul Cooper worked out a full answer. Today the idea is known as the gravity train.",
+     "text": "In 1966, a physicist named Paul Cooper suggested it as a way to travel. Today the idea is known as the gravity train.",
      "visual": "train tunnel",
      "visual2": "subway"
     },
@@ -409,7 +409,9 @@
   "Cooper, P. W., Through the Earth in Forty Minutes, American Journal of Physics, 1966",
   "Wikipedia, Kola Superdeep Borehole (cross checked)",
   "US Geological Survey, Earth's interior",
-  "Lehmann, I., P prime, 1936 (discovery of the inner core)"
+  "Lehmann, I., P prime, 1936 (discovery of the inner core)",
+  "NASA Science, Facts About Earth",
+  "Wikipedia, Gravity train, Continental crust and Earth's inner core"
  ],
  "tags": [
   "what if",
