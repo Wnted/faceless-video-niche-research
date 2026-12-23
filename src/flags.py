@@ -20,6 +20,10 @@ SAY = {"lookalike": "That one is actually {other}!", "mirror": "It's mirrored!",
        "swap": "The colors are swapped!", "shade": "One color is slightly off!", "missing": "A detail is missing!"}
 TW, TH = 150, 100  # base tile
 CD = 3.5  # seconds to search (was 6.0: the long search is where viewers swiped)
+CDS = (2.5, 3.2, 3.8)  # per round, voice included: the easiest, the one before the last, the last (round_cd)
+MAX_DIFF = 0.25  # a bigger change is seen at once: round 2 was a giveaway (blue Iceland among red Norway flags, 0.47) with 4 s to wait
+VERSION = "v3"  # arms["flags_version"]: capped difference + short searches; the Shorts without it are the older, longer ones
+ASK = "Which round got you?"
 
 
 def load(code, size):
@@ -112,27 +116,37 @@ def alter(code, kind, rng):
     return Image.fromarray(p[arr].astype(np.uint8), "RGB"), detail
 
 
+def round_cd(i, n):
+    """Search seconds for round i (1-based): short where the odd flag is easy to see, longest on the last one."""
+    if i == n: return CDS[2]
+    return CDS[0] + (CDS[1] - CDS[0]) * max(0, i - 2) / max(1, n - 3)
+
+
 def make_rounds(rng, n=4):
     recent = json.loads(RECENT.read_text()) if RECENT.exists() else []
     pool = [c for c in NAMES if c not in recent[-40:]] or list(NAMES)
-    rounds = []
+    rounds, big = [], []  # big: over MAX_DIFF, only used when n rounds cannot be found under it
     tries = 0
     # each trick at most once per video, so keep looking until n different ones have a candidate
-    while (len(rounds) < n * 3 or len({r["kind"] for r in rounds}) < n) and tries < 1500:
+    kinds = lambda rs: len({r["kind"] for r in rs})
+    while (len(rounds) < n * 2 or kinds(rounds) < n) and tries < (400 if len(rounds) >= n else 1500):
         tries += 1
         code = rng.choice(pool)
-        kinds = ["mirror", "vflip", "swap", "shade", "missing"] + (["lookalike"] * 3 if any(code in p for p in LOOKALIKE) else [])
-        kind = rng.choice(kinds)
+        tricks = ["mirror", "vflip", "swap", "shade", "missing"] + (["lookalike"] * 3 if any(code in p for p in LOOKALIKE) else [])
+        kind = rng.choice(tricks)
+        if any(r["code"] == code for r in rounds) or sum(r["kind"] == kind for r in rounds) > 2: continue  # leave flags for the rarer tricks
         odd, other = alter(code, kind, rng)
-        if odd is None or any(r["code"] == code for r in rounds): continue
+        if odd is None: continue
         d = _diff(load(code, odd.size), odd)
         if d < 0.025: continue  # invisible change
-        rounds.append({"code": code, "name": NAMES[code], "kind": kind, "odd": odd, "other": other, "diff": d})
+        (big if d > MAX_DIFF else rounds).append({"code": code, "name": NAMES[code], "kind": kind, "odd": odd, "other": other, "diff": d})
     rng.shuffle(rounds)
     one_each = {}
     for r in rounds: one_each.setdefault(r["kind"], r)
-    rounds = sorted(list(one_each.values())[:n], key=lambda r: -r["diff"])  # obvious -> subtle
-    if len(rounds) > 2: rounds.insert(0, rounds.pop(1))  # open on the 2nd-most-obvious (not the giveaway), end subtlest
+    got = list(one_each.values()); got += [r for r in rounds if all(r is not x for x in got)]  # 6 rounds, rarely: a trick twice
+    got += sorted((r for r in big if r["code"] not in [x["code"] for x in rounds]), key=lambda r: r["diff"])
+    rounds = sorted(got[:n], key=lambda r: -r["diff"])  # obvious -> subtle
+    if len(rounds) > 2: rounds.insert(0, rounds.pop((n - 1) // 2))  # open on a medium one, then easy -> hard, end subtlest
     RECENT.parent.mkdir(exist_ok=True)
     RECENT.write_text(json.dumps((recent + [r["code"] for r in rounds])[-60:]))
     return rounds
@@ -141,7 +155,7 @@ def make_rounds(rng, n=4):
 class FlagScene(R.Scene):
     """Card 'Find the odd {name} flag' + grid (zone y ~480-1290). Reveal: grid dims, the odd tile zooms out with an
     accent outline and the reason ('It's mirrored!') pops in as a fact card."""
-    fmt, karaoke, opts_after_audio = "flags", False, False
+    fmt, karaoke, opts_after_audio, min_after = "flags", False, False, 0.6  # the grid is up from the first frame of a round
     ZONE = (480, 1360)
 
     def make_layers(self, i, n, q):
@@ -216,8 +230,8 @@ def build(hook, voice, out_path, tts, seed, theme=0, n=4, music="bed", hook_styl
         line = SAY[r["kind"]].format(other=r["other"]) if r["kind"] in ("lookalike", "mirror", "vflip") or not r["other"] \
             else r["other"]
         qs.append({"q": f"Find the odd {r['name']} flag", "say": f"Find the odd {r['name']} flag.", "answer": r["name"],
-                   "options": [], "say_answer": line, "why": line, "round": r, "difficulty": "hard" if i == len(rounds) else "medium"})
+                   "options": [], "say_answer": line, "why": line, "round": r, "cd": round_cd(i, n), "difficulty": "hard" if i == len(rounds) else "medium"})
     total = R.build(qs, "Flags", hook, voice, out_path, tts, seed, scene_cls=FlagScene, cd=CD,
-                    closing="How many did you find? Comment your score!", fmt="flags", music=music, hook_style=hook_style,
+                    closing=ASK, ask=ASK, fmt="flags", music=music, hook_style=hook_style,
                     end_cta=end_cta)
     return total, rounds

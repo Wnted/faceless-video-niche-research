@@ -6,7 +6,7 @@ Script JSON (written weekly by Claude into scripts/facts/queue/; rules in src/ch
   "cta": "optional, only spoken when build(cta=True)"}
 Exact pictures (optional, src/clip_source.py): a line may carry "clips": ["px:123", "pb:456"], the script "hook_clips"; the
 visual / visual2 searches are the fallback. Every pick is logged in state/clips_<channel>.json and drawn on a contact sheet.
-Lines longer than ~4 s get 2-3 different clips (a cut every 2-3 s); every clip has a slow zoom in or out.
+Lines longer than ~4 s get 2-3 different clips (a cut every 2-3 s; a Short's hook stays on one); every clip has a slow zoom in or out.
 """
 import datetime as dt
 import math
@@ -146,11 +146,12 @@ def _last_topic(channel, n=MIX_WINDOW):
 
 
 def _weighted_topic(channel, scripts):
-    """First script (file order) of the bucket that is furthest below its share of the recent uploads."""
+    """First script (file order) of the bucket that is furthest below its share of the recent uploads, never the bucket of the
+    last upload while another one has a script (one bucket therefore gets at most half)."""
     first = {}
     for fs in scripts: first.setdefault(topic_bucket(fs[1].get("topic")), fs)
     w, recent = topic_weights(channel, first), _last_topic(channel)
-    gap = {k: w[k] * (len(recent) + 1) - recent.count(k) for k in w}
+    gap = {k: w[k] * (len(recent) + 1) - recent.count(k) for k in w if len(w) == 1 or recent[-1:] != [k]}
     return first[max(gap, key=lambda k: (round(gap[k], 6), w[k]))]
 
 
@@ -235,16 +236,34 @@ def pexels_clip(query, dur, tmp, used, rng, landscape=False):
 CAP_SIZES = ["big", "small"]  # facts A/B arm: big = 92 px UPPERCASE highlight (default); small = 58 px sentence case, white, 2-4 words
 
 
-def small_chunks(words):
-    """2-4 words per caption chunk, breaking after punctuation (cap_size "small")."""
+BIG_MIN, SMALL_MIN = 78, 50  # captions never get smaller than this (px): a chunk that does not fit gets fewer words instead
+
+
+def fits(words, size, maxw, upper=False):
+    f = R.font("Black", size)
+    return sum(f.getlength((w.upper() if upper else w) + " ") for w in words) <= maxw
+
+
+def big_chunks(words, maxw):
+    """At most 3 words per caption, as many as fit at BIG_MIN px (cap_size "big"); only a long single word may shrink further."""
+    out = []
+    for w in words:
+        if out and len(out[-1]) < 3 and fits(out[-1] + [w], BIG_MIN, maxw, True): out[-1].append(w)
+        else: out.append([w])
+    return out
+
+
+def small_chunks(words, maxw=760):
+    """2-4 words per caption chunk, breaking after punctuation (cap_size "small"); fewer when they do not fit at SMALL_MIN px."""
     out, cur = [], []
     for w in words:
+        if cur and not fits(cur + [w], SMALL_MIN, maxw): out.append(cur); cur = []
         cur.append(w)
         if len(cur) >= 4 or (len(cur) >= 2 and w[-1:] in ",.;:!?"):
             out.append(cur); cur = []
     if cur:
-        if len(cur) == 1 and out and len(out[-1]) < 4: out[-1].append(cur[0])
-        elif len(cur) == 1 and out: out.append([out[-1].pop(), cur[0]])  # never a lone last word
+        if len(cur) == 1 and out and len(out[-1]) < 4 and fits(out[-1] + cur, SMALL_MIN, maxw): out[-1].append(cur[0])
+        elif len(cur) == 1 and out and len(out[-1]) > 1 and fits([out[-1][-1], cur[0]], SMALL_MIN, maxw): out.append([out[-1].pop(), cur[0]])  # never a lone last word
         else: out.append(cur)
     return out
 
@@ -255,13 +274,13 @@ def caption_png(words, hi, style, path, cx=500, maxw=960, look=0, weight="Black"
     im = Image.new("RGBA", (1000, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     if size == "small":
         f = R.font(weight, 58)
-        while d.textlength(sep.join(words), font=f) > maxw and f.size > 36: f = R.font(weight, f.size - 4)
+        while d.textlength(sep.join(words), font=f) > maxw and f.size > (SMALL_MIN if len(words) > 1 else 36): f = R.font(weight, f.size - 4)
         line = sep.join(words); x = cx - d.textlength(line, font=f) / 2
         d.text((x + 3, 133), line, font=f, fill=(0, 0, 0, 210), anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0, 210))
         d.text((x, 130), line, font=f, fill=(255, 255, 255), anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0))
         im.save(path); return
-    f = R.font(weight, 92); text = [w.upper() for w in words]
-    while sum(d.textlength(w + sep, font=f) for w in text) > maxw and f.size > 44: f = R.font(weight, f.size - 6)
+    f = R.font(weight, 92); text = [w.upper() for w in words]; low = 44 if sep == "" or len(words) == 1 else BIG_MIN
+    while sum(d.textlength(w + sep, font=f) for w in text) > maxw and f.size > low: f = R.font(weight, max(low, f.size - 6))
     x0 = cx - sum(d.textlength(w + sep, font=f) for w in text) / 2
     if look == 2:  # soft blurred shadow under the text
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh); x = x0
@@ -405,6 +424,39 @@ def looks(seed):
     return vr.randrange(3), vr.randrange(3)
 
 
+def master(wav):
+    """Bring the finished mix to -14 LUFS in place: measured two-pass loudnorm + limiter, as render.master_audio does (the single
+    pass ended at -15 to -16). Returns the -af arguments ffmpeg still needs: none, or the old single pass when this failed."""
+    def measure(p):
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(p), "-af", ln + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True, timeout=600).stderr
+        return json.loads(r[r.rindex("{"): r.rindex("}") + 1])
+    ln = "loudnorm=I=-14:TP=-1:LRA=11"; out = Path(wav).with_name("mastered.wav")
+    try:
+        m = measure(wav)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", f"{ln}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+                        f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000,alimiter=limit=0.89:level=false",
+                        "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out)], check=True, timeout=600)
+        print(f"loudness: {m['input_i']} -> {measure(out)['input_i']} LUFS"); out.replace(wav); return []
+    except Exception as e:
+        print("two-pass loudness skipped:", str(e)[-120:]); return ["-af", R.LOUDNORM]
+
+
+def loop_s(dur):
+    """Seconds at the end of the last line that show the hook clip again (1.5-2.5 s; a very short line gives all of it)."""
+    return dur if dur <= 2.5 else min(2.0, dur - 1.0)
+
+
+def stretch(clip, need, always=False):
+    """How much slower a clip must play to last `need` s without starting again: 1.0 when it is long enough, can't be read or
+    would need more than 1.6x (always=True: a rendered 3D shot, slowed whatever it takes)."""
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clip)], capture_output=True, text=True, timeout=30)
+        x = need / float(r.stdout)
+        return x if x > 1 and (always or x <= 1.6) else 1.0
+    except Exception:
+        return 1.0
+
+
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
           cta=True, lang="en", styles=None, cap_size="big", title_bar="hook_card", labels="off",
           captions=True, whoosh=True, ending="loop", gap=0.25, hook_card=True, fast=False, visual_3d="off"):
@@ -420,7 +472,8 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     cap_size="small" (portrait, non-ja): 58 px sentence-case white captions, 2-4 words per chunk, centred at 0.72 H.
     visual_3d="on" (portrait): segments whose visual matches a Blender scene (src/blender3d.py: black hole, Saturn, Earth's
     core, ...) open with a rendered 3D clip instead of a stock clip: the hook + at most 2 lines, <= B3D_BUDGET s of rendering.
-    The hook keeps a stock clip after the 3D one when it is > 3 s. Any Blender failure falls back to the stock clip."""
+    Portrait hooks stay on ONE clip (3D or stock); > 5 s they cut to the same clip closer in. ending="loop": the last ~2 s show
+    that clip again, so the replay starts where the video ended. Any Blender failure falls back to the stock clip."""
     W, H = size; land = W > H; X = (W - 1000) // 2  # overlays are 1000 px wide
     rng = random.Random(seed); styles = styles or STYLES; style = styles[style_idx % len(styles)]
     vr = random.Random(f"look{seed}")  # separate stream: anti-template variety never shifts clip picks
@@ -460,53 +513,67 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     inputs, filters, k, first_clip = [], [], 0, None
     global LAST_CLIPS
     LAST_CLIPS = []; CS.CONTEXT["script"] = script; prev, budget = None, [CS.REPICK_BUDGET]
+    hook_clip = None  # portrait: the one clip of the hook (clip, how, look); shown again at the very end (ending "loop")
     for si, s in enumerate(segs):
-        dur = s["dur"] + (tail if si == len(segs) - 1 else 0)
+        dur = s["dur"] + (tail if si == len(segs) - 1 else 0); hook = s["kind"] == "hook"; one = hook and not land and not fast
+        back = loop_s(dur) if hook_clip and ending == "loop" and si == len(segs) - 1 else 0.0; dur -= back
         if fast: n = max(1, math.ceil(dur / 10.0))
-        else: n = 1 if dur <= 4.2 else min(3, max(2, math.ceil(dur / cut_len)))
-        if si in LAST_3D and s["kind"] == "hook" and dur > 3.0: n = max(n, 2)  # hook: 3D shot first, then the stock clip
+        elif hook and land: n = min(6, max(1, math.ceil(dur / 3.0)))
+        else: n = 1 if dur <= (5.0 if one else 4.2) else min(3, max(2, math.ceil(dur / cut_len)))
         queries = [s["visual"], s.get("visual2") or s["visual"], s["visual"]]
         queries += [s["visual"]] * max(0, n - len(queries))
-        for pi in range(n):
-            pd = dur / n; clip = lk = None; how, query, warn = "gradient", queries[pi], None
-            if pi == 0 and si in LAST_3D:
+        cuts = [(pi * dur / n, dur / n) for pi in range(n)] if dur else []
+        if back: cuts.append((dur, back))
+        for pi, (at, pd) in enumerate(cuts):
+            loop = bool(back) and pi == len(cuts) - 1; again = hook_clip if loop or (one and pi) else None
+            need = dur if one else pd; clip = lk = None; how, query, warn = "gradient", s["visual"], None
+            if again: clip, how, lk, slow = again
+            elif pi == 0 and si in LAST_3D:
                 cap = min(B3D_BUDGET, B3D_LAND_LEFT) if land else B3D_BUDGET
                 if b3d_spent < cap:
                     import blender3d
                     t3 = time.time()
-                    clip = blender3d.render(LAST_3D[si], math.ceil(pd * 2) / 2, Path(tmp) / f"b3d{k}.mp4", seed=seed + si,
+                    sec = math.ceil(need * 2) / 2
+                    if one and sec * B3D_RATE > cap - b3d_spent: sec = 3.0  # too long for the budget: a short shot, slowed below
+                    clip = blender3d.render(LAST_3D[si], sec, Path(tmp) / f"b3d{k}.mp4", seed=seed + si,
                                             timeout=cap - b3d_spent, landscape=land)  # hard cap: B3D_BUDGET s of Blender per video
                     b3d_spent += time.time() - t3
                     if land: B3D_LAND_LEFT -= time.time() - t3
                 if not clip: LAST_3D[si] = None  # fell back to stock
                 else: how = "3d"; CS.register(clip, "3d:" + ":".join(str(v) for v in (LAST_3D[si]["scene"], LAST_3D[si].get("planet")) if v))
             if not clip:  # exact clips named by the script, in order (clip_source.py), then today's search
-                clip = CS.pinned(s.get("clips"), pd, tmp, used, land, reuse=pi == 0)
+                clip = CS.pinned(s.get("clips"), need, tmp, used, land, reuse=pi == 0)
                 if clip: how = "pinned"
             if not clip:
                 # no hits: retry with the term's last word, then the script topic, before the gradient
                 qs = [queries[pi]] + ([s["visual"] + " closeup"] if pi else []) + [q for q in (queries[pi].split()[-1], script.get("topic")) if q and q != queries[pi]]
                 for query in qs:
-                    clip = pexels_clip(query, pd, tmp, used, rng, land)
+                    clip = pexels_clip(query, need, tmp, used, rng, land)
                     if clip: break
                 if clip:
                     how = "searched"  # near-black or same as the clip before: search again, at most twice, never blocks
-                    clip, lk, warn = CS.vet(clip, prev, lambda: pexels_clip(query, pd, tmp, used, rng, land), budget, land)
+                    clip, lk, warn = CS.vet(clip, prev, lambda: pexels_clip(query, need, tmp, used, rng, land), budget, land)
             if clip:
-                if how != "searched": lk = CS.look(clip, land); warn = CS.fault(lk, prev)  # a pinned clip is only reported
+                if how != "searched" and not again: lk = CS.look(clip, land); warn = CS.fault(lk, prev)  # a pinned clip is only reported
                 prev = lk or prev
-                inputs += ["-stream_loop", "-1", "-t", f"{pd:.3f}", "-i", str(clip)]
+                if not again: slow = stretch(clip, need, how == "3d") if one else 1.0
+                if one and not again: hook_clip = clip, how, lk, slow
+                x0 = at if again and one else 0.0  # a hook that must cut stays on its clip: closer in, going on where it was
+                inputs += ["-stream_loop", "-1", "-t", f"{(x0 + pd) / slow:.3f}", "-i", str(clip)]
                 if first_clip is None: first_clip = clip
             else:
                 bg = Path(tmp) / f"bg{k}.png"; R.gradient((20, 20, 40), (60, 30, 90), np.random.default_rng(k)).save(bg)
-                inputs += ["-loop", "1", "-t", f"{pd:.3f}", "-i", str(bg)]
-            LAST_CLIPS.append(CS.row(clip, how, s["text"], s["start"] + pi * pd, query, warn))
+                inputs += ["-loop", "1", "-t", f"{pd:.3f}", "-i", str(bg)]; x0, slow = 0.0, 1.0
+            LAST_CLIPS.append(CS.row(clip, "loop" if loop else how, s["text"], s["start"] + at, query, warn))
             g = grade if fast or not clip else CS.space_grade(grade, script.get("topic"), lk)  # dark space clips only; sleep stays dim
             frames = int(pd * 30) + 1; rate = 0.0006 * rng.uniform(0.8, 1.3)
             if fast: rate *= 0.5  # longer cuts: same total drift, calmer
             z = f"1+{rate:.5f}*on" if rng.random() < 0.6 else f"{1 + rate * frames:.4f}-{rate:.5f}*on"  # zoom in or out
-            filters.append(f"[{k}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
-                           f"setsar=1,{g},scale=out_range=tv,trim=duration={pd:.3f},setpts=PTS-STARTPTS,"
+            c = 1 + 0.25 * pi if again and one else 1.0  # closer in
+            filters.append(f"[{k}:v]" + (f"setpts=PTS*{slow:.4f}," if slow > 1 else "")
+                           + f"scale={int(W * c)}:{int(H * c)}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
+                           + ("tpad=stop_mode=clone:stop_duration=0.2," if slow > 1 else "")
+                           + f"setsar=1,{g},scale=out_range=tv,trim=start={x0:.3f}:duration={pd:.3f},setpts=PTS-STARTPTS,"
                            + ("" if fast else f"scale={2 * W}:{2 * H},")
                            + f"zoompan=z='{z}':x='iw/2-iw/zoom/2+{pan}*iw*(1-1/zoom)':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps=30,"
                            f"setsar=1[v{k}]")
@@ -517,6 +584,8 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         nonlocal n_in
         inputs.extend(["-i", str(path)]); overlays.append((n_in, x, y, a, b)); n_in += 1
     hook_end = max(2.5, segs[0]["start"] + segs[0]["dur"])
+    if labels == "on" and not land: hook_end = segs[1]["start"] if len(segs) > 1 else hook_end  # never over the first label pill
+    if land and not fast: hook_end = min(hook_end, 4.0)  # a long spoken hook: the card makes room for the pictures
     if hook_card and (land or title_bar != "none"):  # title_bar "none": frame 1 = clip + first caption only
         hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp, *((500, 940, 0) if land else (460, 800, hook_look)), lang=lang); add_png(hp, X, 140 if land else 330, 0, hook_end)
     if title_bar == "persistent" and not land and lang != "ja" and script.get("title"):
@@ -545,7 +614,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         else:
             words = s["text"].split(); cw, sep = "Black", " "
             if small: chunks = [[(w, len(w) + 1) for w in c] for c in small_chunks(words)]
-            else: chunks = [[(w, len(w) + 1) for w in words[i:i + 3]] for i in range(0, len(words), 3)]
+            else: chunks = [[(w, len(w) + 1) for w in c] for c in big_chunks(words, 960 if land else 760)]
         speak = s["dur"] - 0.25; tot = sum(m for c in chunks for _, m in c); t0 = s["start"]
         for c, ch in enumerate(chunks):
             if small:  # no highlighted word: one overlay for the whole chunk
@@ -562,7 +631,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     fg = Path(tmp) / "graph.txt"; fg.write_text(";".join(filters + chain))
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", str(wav), "-filter_complex_script", str(fg),
            "-map", f"[{last}]", "-map", f"{n_in}:a", "-c:v", "libx264", "-preset", "veryfast" if fast else "medium", "-crf", "21",
-           "-pix_fmt", "yuv420p", "-color_range", "tv", "-af", R.LOUDNORM, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
+           "-pix_fmt", "yuv420p", "-color_range", "tv", *master(wav), "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)]
     subprocess.run(cmd, check=True)
     global LAST_SOURCES, LAST_FRAME
     LAST_FRAME = None
@@ -583,6 +652,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
 LAST_SOURCES = set()  # clip sources ("px" Pexels, "pb" Pixabay) used by the last build()
 LAST_CLIPS = []  # one row per cut of the last build() (clip_source.row): which clip, why, over which words
 LAST_3D = {}  # segment index -> Blender scene spec actually used by the last build() (visual_3d "on")
+B3D_RATE = 15  # Blender seconds per clip second, measured ~11 for the heaviest scene (src/blender_scenes.py)
 B3D_MAX, B3D_BUDGET = 3, 300  # visual_3d: hook + 2 lines at most; <= 5 min of Blender (install + renders) per video
 B3D_LAND_LEFT = 600  # landscape (long-form): Blender seconds left for the whole episode (longform_facts resets it)
 
