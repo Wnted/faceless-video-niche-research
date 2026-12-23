@@ -5,7 +5,7 @@ opened pages). A set that fails stays in research/original_quiz_bank/sets and `m
 reads the bank can publish it. To accept a set on search summaries alone, the owner's decision goes in WAIVED below.
 
 STATUS 2026-12-23: the first six sets (SETS_1) shipped, 300 of 300, every question of space, history and inventions with an
-opened source. The second six (SETS_2: bible food music screen sports everyday) are being written; `status` shows how far.
+opened source. The second six (SETS_2: bible food music screen sports everyday) shipped the same day, 300 of 300: 600 in all.
 A set that is not finished is held back, it never blocks the others. `check` and the tests must always pass on main.
 
 Work files, one per set so people can work in parallel (R = research/original_quiz_bank):

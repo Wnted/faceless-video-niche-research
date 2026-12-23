@@ -5281,5 +5281,5169 @@
   "checked": "2026-12-23",
   "hard_to_guess": false,
   "source2": "https://en.wikipedia.org/wiki/Super_Soaker"
+ },
+ {
+  "id": "bible-01",
+  "theme": "The Bible",
+  "q": "Which creature tempted Eve in the Garden of Eden?",
+  "options": [
+   "A raven",
+   "A fox",
+   "A lion",
+   "A serpent"
+  ],
+  "answer": "A serpent",
+  "difficulty": 1,
+  "why": "Genesis only calls the food fruit, so the famous apple was a later guess.",
+  "source": "https://en.wikipedia.org/wiki/Adam_and_Eve",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Forbidden_fruit"
+ },
+ {
+  "id": "bible-02",
+  "theme": "The Bible",
+  "q": "Which sea parted so Moses's people could escape Egypt?",
+  "options": [
+   "The Sea of Galilee",
+   "The Red Sea",
+   "The Black Sea",
+   "The Dead Sea"
+  ],
+  "answer": "The Red Sea",
+  "difficulty": 1,
+  "why": "The Hebrew name for that water can also be read as Sea of Reeds.",
+  "source": "https://en.wikipedia.org/wiki/Crossing_the_Red_Sea",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-03",
+  "theme": "The Bible",
+  "q": "Which food appeared each morning for the Israelites in the desert?",
+  "options": [
+   "Manna",
+   "Figs",
+   "Dates",
+   "Olives"
+  ],
+  "answer": "Manna",
+  "difficulty": 1,
+  "why": "Exodus says that before baking it tasted like wafers made with honey.",
+  "source": "https://en.wikipedia.org/wiki/Manna",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-04",
+  "theme": "The Bible",
+  "q": "What did Moses carry down from Mount Sinai?",
+  "options": [
+   "A golden crown",
+   "A jar of holy oil",
+   "A burning branch",
+   "The Ten Commandments"
+  ],
+  "answer": "The Ten Commandments",
+  "difficulty": 1,
+  "why": "The stone tablets were later kept in a gold covered chest, the Ark of the Covenant.",
+  "source": "https://en.wikipedia.org/wiki/Ten_Commandments",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Ark_of_the_Covenant",
+  "image_key": "emoji:⛰️"
+ },
+ {
+  "id": "bible-05",
+  "theme": "The Bible",
+  "q": "Which city's walls fell after trumpets and a great shout?",
+  "options": [
+   "Jerusalem",
+   "Jericho",
+   "Babylon",
+   "Nineveh"
+  ],
+  "answer": "Jericho",
+  "difficulty": 1,
+  "why": "The army circled it once a day for six days, then seven times on the seventh.",
+  "source": "https://en.wikipedia.org/wiki/Battle_of_Jericho",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "image_key": "emoji:🎺"
+ },
+ {
+  "id": "bible-06",
+  "theme": "The Bible",
+  "q": "What did Jacob give his favorite son, Joseph?",
+  "options": [
+   "A golden ring",
+   "A bronze sword",
+   "A white donkey",
+   "A special coat"
+  ],
+  "answer": "A special coat",
+  "difficulty": 1,
+  "why": "The Hebrew is unclear, so some Bibles call it a long robe with sleeves.",
+  "source": "https://en.wikipedia.org/wiki/Coat_of_many_colors",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-07",
+  "theme": "The Bible",
+  "q": "Which golden animal did the Israelites worship at Sinai?",
+  "options": [
+   "A ram",
+   "An eagle",
+   "A calf",
+   "A lion"
+  ],
+  "answer": "A calf",
+  "difficulty": 1,
+  "why": "Aaron made it out of the gold earrings that people brought him.",
+  "source": "https://en.wikipedia.org/wiki/Golden_calf",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-08",
+  "theme": "The Bible",
+  "q": "What was Peter's job before he followed Jesus?",
+  "options": [
+   "Shepherd",
+   "Potter",
+   "Carpenter",
+   "Fisherman"
+  ],
+  "answer": "Fisherman",
+  "difficulty": 1,
+  "why": "His original name was Simon, and Jesus gave him a new one meaning rock.",
+  "source": "https://en.wikipedia.org/wiki/Saint_Peter",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-09",
+  "theme": "The Bible",
+  "q": "How many silver coins did Judas get for betraying Jesus?",
+  "options": [
+   "100",
+   "30",
+   "12",
+   "40"
+  ],
+  "answer": "30",
+  "difficulty": 1,
+  "why": "He gave them back, and the priests used them to buy a potter's field.",
+  "source": "https://en.wikipedia.org/wiki/Thirty_pieces_of_silver",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "image_key": "emoji:🪙"
+ },
+ {
+  "id": "bible-10",
+  "theme": "The Bible",
+  "q": "How many times did Peter deny knowing Jesus?",
+  "options": [
+   "7",
+   "1",
+   "12",
+   "3"
+  ],
+  "answer": "3",
+  "difficulty": 1,
+  "why": "In John's Gospel, the risen Jesus asks him just as often if he loves him.",
+  "source": "https://en.wikipedia.org/wiki/Denial_of_Peter",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-11",
+  "theme": "The Bible",
+  "q": "What was the crown made of that soldiers put on Jesus?",
+  "options": [
+   "Thorns",
+   "Olive leaves",
+   "Iron",
+   "Gold"
+  ],
+  "answer": "Thorns",
+  "difficulty": 1,
+  "why": "A relic honored as this crown was rescued from the Notre-Dame fire in 2019.",
+  "source": "https://en.wikipedia.org/wiki/Crown_of_thorns",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-12",
+  "theme": "The Bible",
+  "q": "Which animal did Jesus ride into Jerusalem?",
+  "options": [
+   "A donkey",
+   "An ox",
+   "A camel",
+   "A horse"
+  ],
+  "answer": "A donkey",
+  "difficulty": 1,
+  "why": "Crowds waved palm branches and laid their cloaks on the ground in front of him.",
+  "source": "https://en.wikipedia.org/wiki/Triumphal_entry_into_Jerusalem",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-13",
+  "theme": "The Bible",
+  "q": "What did the dove bring back to Noah?",
+  "options": [
+   "A grain of wheat",
+   "An olive leaf",
+   "A bunch of grapes",
+   "A ripe fig"
+  ],
+  "answer": "An olive leaf",
+  "difficulty": 1,
+  "why": "Saint Jerome's Latin Bible turned it into a whole branch, now a symbol of peace.",
+  "source": "https://en.wikipedia.org/wiki/Olive_branch",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-14",
+  "theme": "The Bible",
+  "q": "What did Jesus wash for his disciples the night before he died?",
+  "options": [
+   "Their fishing nets",
+   "Their cups",
+   "Their robes",
+   "Their feet"
+  ],
+  "answer": "Their feet",
+  "difficulty": 1,
+  "why": "Peter refused at first, but then he was willing to have his whole body washed.",
+  "source": "https://en.wikipedia.org/wiki/John_13",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-15",
+  "theme": "The Bible",
+  "q": "What was David's job before he became king?",
+  "options": [
+   "Potter",
+   "Shepherd",
+   "Fisherman",
+   "Blacksmith"
+  ],
+  "answer": "Shepherd",
+  "difficulty": 1,
+  "why": "He was the youngest son, yet the prophet Samuel came to anoint him as king.",
+  "source": "https://en.wikipedia.org/wiki/David",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-16",
+  "theme": "The Bible",
+  "q": "What were Shadrach, Meshach and Abednego thrown into?",
+  "options": [
+   "A fiery furnace",
+   "A snake pit",
+   "A stormy sea",
+   "A deep well"
+  ],
+  "answer": "A fiery furnace",
+  "difficulty": 1,
+  "why": "The king had thrown in three men, but then he saw four walking inside.",
+  "source": "https://en.wikipedia.org/wiki/Shadrach,_Meshach,_and_Abednego",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-17",
+  "theme": "The Bible",
+  "q": "In Genesis, which part of Adam was used to make Eve?",
+  "options": [
+   "His hair",
+   "His rib",
+   "His hand",
+   "His heart"
+  ],
+  "answer": "His rib",
+  "difficulty": 1,
+  "why": "In ancient Sumerian, a single word meant both that bone and life.",
+  "source": "https://en.wikipedia.org/wiki/Adam_and_Eve",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-18",
+  "theme": "The Bible",
+  "q": "How many years did the Israelites wander in the desert?",
+  "options": [
+   "100",
+   "12",
+   "7",
+   "40"
+  ],
+  "answer": "40",
+  "difficulty": 1,
+  "why": "Of the spies sent ahead to Canaan, only Joshua and Caleb were allowed in.",
+  "source": "https://en.wikipedia.org/wiki/The_Exodus",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-19",
+  "theme": "The Bible",
+  "q": "What did Jacob dream of, reaching all the way up to heaven?",
+  "options": [
+   "A cedar tree",
+   "A stone tower",
+   "A ladder",
+   "A golden rope"
+  ],
+  "answer": "A ladder",
+  "difficulty": 2,
+  "why": "He was sleeping outdoors that night with a stone under his head.",
+  "source": "https://en.wikipedia.org/wiki/Jacob's_Ladder",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-20",
+  "theme": "The Bible",
+  "q": "Where did Moses's mother hide him as a baby?",
+  "options": [
+   "In reeds by the Nile",
+   "In a dry well",
+   "In a grain store",
+   "In a mountain cave"
+  ],
+  "answer": "In reeds by the Nile",
+  "difficulty": 2,
+  "why": "Pharaoh's own daughter found him, and he grew up with the royal family.",
+  "source": "https://en.wikipedia.org/wiki/Moses",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-21",
+  "theme": "The Bible",
+  "q": "Who helped the beaten man on the road to Jericho?",
+  "options": [
+   "A Levite",
+   "A Samaritan",
+   "A Roman soldier",
+   "A priest"
+  ],
+  "answer": "A Samaritan",
+  "difficulty": 2,
+  "why": "Samaritans and Jews were generally hostile to each other, so his kindness was meant to shock.",
+  "source": "https://en.wikipedia.org/wiki/Parable_of_the_Good_Samaritan",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-22",
+  "theme": "The Bible",
+  "q": "What did Balaam's donkey suddenly do?",
+  "options": [
+   "Turn to stone",
+   "Vanish",
+   "Speak to him",
+   "Grow wings"
+  ],
+  "answer": "Speak to him",
+  "difficulty": 2,
+  "why": "At first, only the animal could see the angel standing in the way.",
+  "source": "https://en.wikipedia.org/wiki/Balaam",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "image_key": "emoji:🫏"
+ },
+ {
+  "id": "bible-23",
+  "theme": "The Bible",
+  "q": "Which city was the prophet Jonah sent to warn?",
+  "options": [
+   "Babylon",
+   "Athens",
+   "Damascus",
+   "Nineveh"
+  ],
+  "answer": "Nineveh",
+  "difficulty": 2,
+  "why": "Its ruins now lie inside Mosul, a modern city in northern Iraq.",
+  "source": "https://en.wikipedia.org/wiki/Book_of_Jonah",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Nineveh"
+ },
+ {
+  "id": "bible-24",
+  "theme": "The Bible",
+  "q": "Which insects did John the Baptist eat in the wilderness?",
+  "options": [
+   "Locusts",
+   "Beetles",
+   "Termites",
+   "Ants"
+  ],
+  "answer": "Locusts",
+  "difficulty": 2,
+  "why": "He ate them with wild honey and wore clothes made of camel's hair.",
+  "source": "https://en.wikipedia.org/wiki/John_the_Baptist",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-25",
+  "theme": "The Bible",
+  "q": "What did Jesus tell Peter he would find in a fish's mouth?",
+  "options": [
+   "A coin",
+   "A pearl",
+   "A key",
+   "A ring"
+  ],
+  "answer": "A coin",
+  "difficulty": 2,
+  "why": "It was exactly enough to pay the temple tax for two people.",
+  "source": "https://en.wikipedia.org/wiki/Coin_in_the_fish's_mouth",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-26",
+  "theme": "The Bible",
+  "q": "On which island was Paul shipwrecked on his way to Rome?",
+  "options": [
+   "Sicily",
+   "Malta",
+   "Cyprus",
+   "Crete"
+  ],
+  "answer": "Malta",
+  "difficulty": 2,
+  "why": "A snake fastened itself onto his hand there, but he shook it off unharmed.",
+  "source": "https://en.wikipedia.org/wiki/Paul_the_Apostle",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "image_key": "emoji:⛵"
+ },
+ {
+  "id": "bible-27",
+  "theme": "The Bible",
+  "q": "Near which city did a light from heaven blind Saul?",
+  "options": [
+   "Damascus",
+   "Corinth",
+   "Antioch",
+   "Ephesus"
+  ],
+  "answer": "Damascus",
+  "difficulty": 2,
+  "why": "He was going there to arrest followers of Jesus, and later became Paul the Apostle.",
+  "source": "https://en.wikipedia.org/wiki/Conversion_of_Paul_the_Apostle",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-28",
+  "theme": "The Bible",
+  "q": "What was Matthew's job when Jesus called him?",
+  "options": [
+   "Stonemason",
+   "Bread seller",
+   "Tax collector",
+   "Temple guard"
+  ],
+  "answer": "Tax collector",
+  "difficulty": 2,
+  "why": "Tradition later made him a patron saint of accountants, bankers and perfumers.",
+  "source": "https://en.wikipedia.org/wiki/Matthew_the_Apostle",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-29",
+  "theme": "The Bible",
+  "q": "What did the poor widow give at the Temple?",
+  "options": [
+   "A single lamb",
+   "A loaf of bread",
+   "A jar of oil",
+   "Two small coins"
+  ],
+  "answer": "Two small coins",
+  "difficulty": 2,
+  "why": "Jesus said her gift was larger than all the others, because it was everything she had.",
+  "source": "https://en.wikipedia.org/wiki/Lesson_of_the_widow's_mite",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-30",
+  "theme": "The Bible",
+  "q": "What did Solomon order to settle a fight over a baby?",
+  "options": [
+   "Cut it in two",
+   "Send it to Egypt",
+   "Give it to the priests",
+   "Cast lots for it"
+  ],
+  "answer": "Cut it in two",
+  "difficulty": 2,
+  "why": "One woman begged him to give the child to her rival, which revealed the mother.",
+  "source": "https://en.wikipedia.org/wiki/Judgement_of_Solomon",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-31",
+  "theme": "The Bible",
+  "q": "Which job did the prodigal son take when his money ran out?",
+  "options": [
+   "Carrying water",
+   "Making bricks",
+   "Picking grapes",
+   "Feeding pigs"
+  ],
+  "answer": "Feeding pigs",
+  "difficulty": 2,
+  "why": "A famine had struck, and he grew so hungry that he envied what the animals ate.",
+  "source": "https://en.wikipedia.org/wiki/Parable_of_the_Prodigal_Son",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-32",
+  "theme": "The Bible",
+  "q": "Which tiny seed did Jesus compare to the Kingdom of Heaven?",
+  "options": [
+   "Flax",
+   "Poppy",
+   "Mustard",
+   "Sesame"
+  ],
+  "answer": "Mustard",
+  "difficulty": 2,
+  "why": "Black mustard, probably the plant he meant, can grow up to nine feet tall.",
+  "source": "https://en.wikipedia.org/wiki/Parable_of_the_Mustard_Seed",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "image_key": "emoji:🌱"
+ },
+ {
+  "id": "bible-33",
+  "theme": "The Bible",
+  "q": "Where did Noah's ark come to rest?",
+  "options": [
+   "Mount Sinai",
+   "The hills of Galilee",
+   "The mountains of Ararat",
+   "The Mount of Olives"
+  ],
+  "answer": "The mountains of Ararat",
+  "difficulty": 2,
+  "why": "The phrase names a whole region of peaks, although one Turkish mountain became famous for it.",
+  "source": "https://en.wikipedia.org/wiki/Genesis_flood_narrative",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Mountains_of_Ararat"
+ },
+ {
+  "id": "bible-34",
+  "theme": "The Bible",
+  "q": "What did the Nile turn into during the first plague of Egypt?",
+  "options": [
+   "Blood",
+   "Ice",
+   "Salt",
+   "Mud"
+  ],
+  "answer": "Blood",
+  "difficulty": 2,
+  "why": "Pharaoh's magicians managed to do the same with their secret arts.",
+  "source": "https://en.wikipedia.org/wiki/Plagues_of_Egypt",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-35",
+  "theme": "The Bible",
+  "q": "Which language was the New Testament written in?",
+  "options": [
+   "Greek",
+   "Aramaic",
+   "Hebrew",
+   "Latin"
+  ],
+  "answer": "Greek",
+  "difficulty": 2,
+  "why": "Alexander the Great's conquests had made it the shared language of the eastern Mediterranean.",
+  "source": "https://en.wikipedia.org/wiki/Language_of_the_New_Testament",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Hebrew"
+ },
+ {
+  "id": "bible-36",
+  "theme": "The Bible",
+  "q": "Which birds brought food to Elijah by a brook?",
+  "options": [
+   "Doves",
+   "Storks",
+   "Ravens",
+   "Eagles"
+  ],
+  "answer": "Ravens",
+  "difficulty": 2,
+  "why": "When the brook dried up, he stayed with a widow whose flour never ran out.",
+  "source": "https://en.wikipedia.org/wiki/Elijah",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-37",
+  "theme": "The Bible",
+  "q": "What did Samson find in the body of a dead lion?",
+  "options": [
+   "A silver ring",
+   "Honey",
+   "Gold coins",
+   "A sword"
+  ],
+  "answer": "Honey",
+  "difficulty": 2,
+  "why": "He turned it into a riddle and tested the guests with it at his wedding.",
+  "source": "https://en.wikipedia.org/wiki/Samson",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-38",
+  "theme": "The Bible",
+  "q": "How many years did Jacob agree to work for Rachel altogether?",
+  "options": [
+   "3",
+   "21",
+   "7",
+   "14"
+  ],
+  "answer": "14",
+  "difficulty": 2,
+  "why": "After the first seven, her father tricked him into marrying her older sister, Leah.",
+  "source": "https://en.wikipedia.org/wiki/Jacob",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "7"
+ },
+ {
+  "id": "bible-39",
+  "theme": "The Bible",
+  "q": "From which mountain did Moses see the Promised Land?",
+  "options": [
+   "Mount Sinai",
+   "Mount Nebo",
+   "Mount Tabor",
+   "Mount Carmel"
+  ],
+  "answer": "Mount Nebo",
+  "difficulty": 3,
+  "why": "It is in Jordan, and on a very clear day you can see Jerusalem from the top.",
+  "source": "https://en.wikipedia.org/wiki/Mount_Nebo",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Mount Sinai"
+ },
+ {
+  "id": "bible-40",
+  "theme": "The Bible",
+  "q": "How did Gideon choose his final 300 men?",
+  "options": [
+   "By holding a foot race",
+   "By asking their age",
+   "By how they drank water",
+   "By drawing lots"
+  ],
+  "answer": "By how they drank water",
+  "difficulty": 3,
+  "why": "He began with thousands of men, but God told him that was too many.",
+  "source": "https://en.wikipedia.org/wiki/Gideon",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "By drawing lots"
+ },
+ {
+  "id": "bible-41",
+  "theme": "The Bible",
+  "q": "What did Jael use to kill the general Sisera?",
+  "options": [
+   "A cup of poison",
+   "A tent peg",
+   "A sling stone",
+   "A bronze sword"
+  ],
+  "answer": "A tent peg",
+  "difficulty": 3,
+  "why": "He had asked her for water, but she gave him milk and covered him with a blanket.",
+  "source": "https://en.wikipedia.org/wiki/Jael",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-42",
+  "theme": "The Bible",
+  "q": "Which trait helped Ehud hide a sword from King Eglon?",
+  "options": [
+   "He was very old",
+   "He was very short",
+   "He was left-handed",
+   "He was blind"
+  ],
+  "answer": "He was left-handed",
+  "difficulty": 3,
+  "why": "He hid the weapon on his right thigh, where nobody would expect it.",
+  "source": "https://en.wikipedia.org/wiki/Ehud",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-43",
+  "theme": "The Bible",
+  "q": "What caught Absalom by the head as he fled from battle?",
+  "options": [
+   "A city gate",
+   "A tent rope",
+   "An oak tree",
+   "A fishing net"
+  ],
+  "answer": "An oak tree",
+  "difficulty": 3,
+  "why": "He was riding a mule that ran beneath the branches and left him hanging.",
+  "source": "https://en.wikipedia.org/wiki/Absalom",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-44",
+  "theme": "The Bible",
+  "q": "Whose feast was interrupted by a hand writing on the wall?",
+  "options": [
+   "Darius",
+   "Belshazzar",
+   "Nebuchadnezzar",
+   "Cyrus"
+  ],
+  "answer": "Belshazzar",
+  "difficulty": 3,
+  "why": "His guests were drinking from sacred vessels that had been looted from the Temple in Jerusalem.",
+  "source": "https://en.wikipedia.org/wiki/Belshazzar's_feast",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Nebuchadnezzar"
+ },
+ {
+  "id": "bible-45",
+  "theme": "The Bible",
+  "q": "How many times did Naaman dip in the Jordan to be healed?",
+  "options": [
+   "12",
+   "3",
+   "10",
+   "7"
+  ],
+  "answer": "7",
+  "difficulty": 3,
+  "why": "He nearly went home angry, because he had expected the prophet to come out in person.",
+  "source": "https://en.wikipedia.org/wiki/Naaman",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "3"
+ },
+ {
+  "id": "bible-46",
+  "theme": "The Bible",
+  "q": "What was Nehemiah's job before he rebuilt Jerusalem's walls?",
+  "options": [
+   "Temple singer",
+   "Royal cupbearer",
+   "Army general",
+   "Stonemason"
+  ],
+  "answer": "Royal cupbearer",
+  "difficulty": 3,
+  "why": "The Persian king let him go, and the repairs were finished within 52 days.",
+  "source": "https://en.wikipedia.org/wiki/Nehemiah",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-47",
+  "theme": "The Bible",
+  "q": "In which town did King Saul consult a medium?",
+  "options": [
+   "Endor",
+   "Bethel",
+   "Hebron",
+   "Shiloh"
+  ],
+  "answer": "Endor",
+  "difficulty": 3,
+  "why": "Before facing the Philistines, he wanted advice from the dead prophet Samuel.",
+  "source": "https://en.wikipedia.org/wiki/Witch_of_Endor",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bible-48",
+  "theme": "The Bible",
+  "q": "On which island did John see the visions of Revelation?",
+  "options": [
+   "Crete",
+   "Rhodes",
+   "Patmos",
+   "Samos"
+  ],
+  "answer": "Patmos",
+  "difficulty": 3,
+  "why": "Visitors to this Greek island can see a cave linked to his story.",
+  "source": "https://en.wikipedia.org/wiki/Patmos",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "image_key": "emoji:🏝️"
+ },
+ {
+  "id": "bible-49",
+  "theme": "The Bible",
+  "q": "Who was chosen to replace Judas as an apostle?",
+  "options": [
+   "Matthias",
+   "Barnabas",
+   "Timothy",
+   "Silas"
+  ],
+  "answer": "Matthias",
+  "difficulty": 3,
+  "why": "The other candidate was Joseph called Barsabbas, and the choice was made by casting lots.",
+  "source": "https://en.wikipedia.org/wiki/Saint_Matthias",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Barnabas"
+ },
+ {
+  "id": "bible-50",
+  "theme": "The Bible",
+  "q": "Why did Eutychus fall out of a window in Acts?",
+  "options": [
+   "He was pushed",
+   "He saw an angel",
+   "He fell asleep",
+   "He was dancing"
+  ],
+  "answer": "He fell asleep",
+  "difficulty": 3,
+  "why": "Paul had been preaching for a very long time in a building three floors high.",
+  "source": "https://en.wikipedia.org/wiki/Eutychus",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-01",
+  "theme": "Food and Drink",
+  "q": "Which sea creature is calamari made from?",
+  "options": [
+   "Clam",
+   "Crab",
+   "Eel",
+   "Squid"
+  ],
+  "answer": "Squid",
+  "difficulty": 1,
+  "why": "Almost every part can be eaten, even the ink, but not the beak.",
+  "source": "https://en.wikipedia.org/wiki/Squid_as_food",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-02",
+  "theme": "Food and Drink",
+  "q": "What fruit does a prune start out as?",
+  "options": [
+   "Fig",
+   "Apricot",
+   "Plum",
+   "Date"
+  ],
+  "answer": "Plum",
+  "difficulty": 1,
+  "why": "In 2001, American growers got permission to sell prunes under the name \"dried plums\" instead.",
+  "source": "https://en.wikipedia.org/wiki/Prune",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-03",
+  "theme": "Food and Drink",
+  "q": "What makes popcorn kernels pop?",
+  "options": [
+   "Melting butter",
+   "Burning sugar",
+   "Trapped steam",
+   "Static electricity"
+  ],
+  "answer": "Trapped steam",
+  "difficulty": 1,
+  "why": "A kernel can swell to at least twenty times its old size when its hull bursts.",
+  "source": "https://en.wikipedia.org/wiki/Popcorn",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-04",
+  "theme": "Food and Drink",
+  "q": "Where do peanuts grow?",
+  "options": [
+   "On the floor of lakes",
+   "Under the ground",
+   "On the branches of trees",
+   "Inside large pine cones"
+  ],
+  "answer": "Under the ground",
+  "difficulty": 1,
+  "why": "After a flower is fertilized, a thin stalk called a peg pushes down into the soil.",
+  "source": "https://en.wikipedia.org/wiki/Peanut",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-05",
+  "theme": "Food and Drink",
+  "q": "Which part of a tree does cinnamon come from?",
+  "options": [
+   "The roots",
+   "The leaves",
+   "The flowers",
+   "The bark"
+  ],
+  "answer": "The bark",
+  "difficulty": 1,
+  "why": "The thin strips curl into rolls all by themselves as they dry.",
+  "source": "https://en.wikipedia.org/wiki/Cinnamon",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-06",
+  "theme": "Food and Drink",
+  "q": "What does the Scoville scale measure?",
+  "options": [
+   "How hot a chili is",
+   "How strong a coffee is",
+   "How sour a lemon is",
+   "How old a cheese is"
+  ],
+  "answer": "How hot a chili is",
+  "difficulty": 1,
+  "why": "In the original test, five trained tasters tried pepper extract in weaker and weaker sugar water.",
+  "source": "https://en.wikipedia.org/wiki/Scoville_scale",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-07",
+  "theme": "Food and Drink",
+  "q": "What are Buffalo wings named after?",
+  "options": [
+   "A city in New York",
+   "A large wild animal",
+   "A Texas cattle ranch",
+   "A football team"
+  ],
+  "answer": "A city in New York",
+  "difficulty": 1,
+  "why": "Before they caught on, chicken wings were often thrown away or saved for soup.",
+  "source": "https://en.wikipedia.org/wiki/Buffalo_wing",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "A large wild animal"
+ },
+ {
+  "id": "food-08",
+  "theme": "Food and Drink",
+  "q": "Which smelly fruit is banned on Singapore's trains?",
+  "options": [
+   "Papaya",
+   "Mango",
+   "Durian",
+   "Jackfruit"
+  ],
+  "answer": "Durian",
+  "difficulty": 1,
+  "why": "Its powerful odor can hang around for days, so some hotels refuse it too.",
+  "source": "https://en.wikipedia.org/wiki/Durian",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-09",
+  "theme": "Food and Drink",
+  "q": "What is the Japanese drink sake made from?",
+  "options": [
+   "Cherries",
+   "Seaweed",
+   "Plums",
+   "Rice"
+  ],
+  "answer": "Rice",
+  "difficulty": 1,
+  "why": "It is often called a wine, but the brewing process is closer to that of beer.",
+  "source": "https://en.wikipedia.org/wiki/Sake",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-10",
+  "theme": "Food and Drink",
+  "q": "Which fish do Japanese chefs need a license to prepare?",
+  "options": [
+   "Mackerel",
+   "Tuna",
+   "Pufferfish",
+   "Salmon"
+  ],
+  "answer": "Pufferfish",
+  "difficulty": 1,
+  "why": "Its organs hold a deadly poison, so training takes two or three years.",
+  "source": "https://en.wikipedia.org/wiki/Fugu",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-11",
+  "theme": "Food and Drink",
+  "q": "Which country does cheddar cheese come from?",
+  "options": [
+   "United States",
+   "Switzerland",
+   "England",
+   "France"
+  ],
+  "answer": "England",
+  "difficulty": 1,
+  "why": "It is named after a village whose steady, humid caves were ideal for aging cheese.",
+  "source": "https://en.wikipedia.org/wiki/Cheddar_cheese",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-12",
+  "theme": "Food and Drink",
+  "q": "In legend, which animals helped a herder discover coffee?",
+  "options": [
+   "Camels",
+   "Horses",
+   "Cows",
+   "Goats"
+  ],
+  "answer": "Goats",
+  "difficulty": 1,
+  "why": "The story says they became lively after nibbling the bright red berries of a bush.",
+  "source": "https://en.wikipedia.org/wiki/History_of_coffee",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-13",
+  "theme": "Food and Drink",
+  "q": "Which fruit do farmers float on flooded fields at harvest time?",
+  "options": [
+   "Cranberries",
+   "Raspberries",
+   "Blueberries",
+   "Strawberries"
+  ],
+  "answer": "Cranberries",
+  "difficulty": 1,
+  "why": "Growers flood the beds again in winter to protect the plants from the cold.",
+  "source": "https://en.wikipedia.org/wiki/Cranberry",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-14",
+  "theme": "Food and Drink",
+  "q": "What are the chewy pearls in bubble tea usually made of?",
+  "options": [
+   "Gelatin",
+   "Tapioca",
+   "Marzipan",
+   "Seaweed"
+  ],
+  "answer": "Tapioca",
+  "difficulty": 1,
+  "why": "This starch comes from the root of cassava, a plant native to Brazil.",
+  "source": "https://en.wikipedia.org/wiki/Tapioca",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-15",
+  "theme": "Food and Drink",
+  "q": "How did the pound cake get its name?",
+  "options": [
+   "From its price in England",
+   "From one-pound ingredients",
+   "From its baker, Mr. Pound",
+   "From pounding the dough"
+  ],
+  "answer": "From one-pound ingredients",
+  "difficulty": 1,
+  "why": "The French name means four quarters, for equal parts flour, butter, eggs and sugar.",
+  "source": "https://en.wikipedia.org/wiki/Pound_cake",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-16",
+  "theme": "Food and Drink",
+  "q": "What did thieves steal from a Canadian warehouse in 2011 and 2012?",
+  "options": [
+   "Smoked salmon",
+   "Frozen lobster",
+   "Ice wine",
+   "Maple syrup"
+  ],
+  "answer": "Maple syrup",
+  "difficulty": 1,
+  "why": "They emptied the barrels, filled them with water and put them back.",
+  "source": "https://en.wikipedia.org/wiki/Great_Canadian_Maple_Syrup_Heist",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-17",
+  "theme": "Food and Drink",
+  "q": "What did sandwiches reportedly let the Earl of Sandwich keep doing?",
+  "options": [
+   "Playing the violin",
+   "Driving a coach",
+   "Playing cards",
+   "Riding his horse"
+  ],
+  "answer": "Playing cards",
+  "difficulty": 1,
+  "why": "With bread around the beef, he needed no fork and his fingers stayed free of grease.",
+  "source": "https://en.wikipedia.org/wiki/Sandwich",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-18",
+  "theme": "Food and Drink",
+  "q": "Which food did the US Supreme Court rule a vegetable in 1893?",
+  "options": [
+   "The tomato",
+   "The avocado",
+   "The pumpkin",
+   "The strawberry"
+  ],
+  "answer": "The tomato",
+  "difficulty": 1,
+  "why": "Money was at stake, because imported vegetables were taxed and imported fruit was not.",
+  "source": "https://en.wikipedia.org/wiki/Nix_v._Hedden",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-19",
+  "theme": "Food and Drink",
+  "q": "Where was Hawaiian pizza invented?",
+  "options": [
+   "United States",
+   "Canada",
+   "Italy",
+   "Australia"
+  ],
+  "answer": "Canada",
+  "difficulty": 2,
+  "why": "Its Greek-born creator borrowed the name from a brand of canned pineapple.",
+  "source": "https://en.wikipedia.org/wiki/Hawaiian_pizza",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "United States"
+ },
+ {
+  "id": "food-20",
+  "theme": "Food and Drink",
+  "q": "What was the Snickers bar named after?",
+  "options": [
+   "A nightclub",
+   "A comic strip",
+   "A horse",
+   "A giggling baby"
+  ],
+  "answer": "A horse",
+  "difficulty": 2,
+  "why": "In Britain and Ireland, the same bar was sold as Marathon until 1990.",
+  "source": "https://en.wikipedia.org/wiki/Snickers",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-21",
+  "theme": "Food and Drink",
+  "q": "What does the name Häagen-Dazs mean?",
+  "options": [
+   "Northern milk",
+   "Cold and creamy",
+   "Golden spoon",
+   "Nothing at all"
+  ],
+  "answer": "Nothing at all",
+  "difficulty": 2,
+  "why": "The founder, who lived in New York, made it up because he thought it sounded Danish.",
+  "source": "https://en.wikipedia.org/wiki/Häagen-Dazs",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-22",
+  "theme": "Food and Drink",
+  "q": "How did Ben and Jerry learn to make ice cream?",
+  "options": [
+   "A job in Italy",
+   "A library book",
+   "A mail course",
+   "A family recipe"
+  ],
+  "answer": "A mail course",
+  "difficulty": 2,
+  "why": "Ben can barely smell, so he judges ice cream by how it feels in his mouth.",
+  "source": "https://en.wikipedia.org/wiki/Ben_&_Jerry's",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-23",
+  "theme": "Food and Drink",
+  "q": "What kind of flower does vanilla come from?",
+  "options": [
+   "A daisy",
+   "An orchid",
+   "A rose",
+   "A lily"
+  ],
+  "answer": "An orchid",
+  "difficulty": 2,
+  "why": "In 1841, an enslaved boy of twelve found how to pollinate it quickly by hand.",
+  "source": "https://en.wikipedia.org/wiki/Vanilla",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-24",
+  "theme": "Food and Drink",
+  "q": "Where did Colonel Sanders first sell his chicken?",
+  "options": [
+   "At an army base",
+   "At a train stop",
+   "At an airport cafe",
+   "At a gas station"
+  ],
+  "answer": "At a gas station",
+  "difficulty": 2,
+  "why": "He had no restaurant yet, so the first guests ate in the rooms where he lived.",
+  "source": "https://en.wikipedia.org/wiki/Colonel_Sanders",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-25",
+  "theme": "Food and Drink",
+  "q": "What is Bombay duck?",
+  "options": [
+   "A fish",
+   "A spicy bread",
+   "A roast bird",
+   "A bean stew"
+  ],
+  "answer": "A fish",
+  "difficulty": 2,
+  "why": "It was dried in the sun, then fried and crumbled over food in British India.",
+  "source": "https://en.wikipedia.org/wiki/Bombay_duck",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "A roast bird"
+ },
+ {
+  "id": "food-26",
+  "theme": "Food and Drink",
+  "q": "Which animals barely feel the burn of hot chili peppers?",
+  "options": [
+   "Monkeys",
+   "Birds",
+   "Mice",
+   "Dogs"
+  ],
+  "answer": "Birds",
+  "difficulty": 2,
+  "why": "This helps the plant, since its seeds pass through them whole and can still sprout.",
+  "source": "https://en.wikipedia.org/wiki/Capsaicin",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-27",
+  "theme": "Food and Drink",
+  "q": "What is the red food coloring carmine made from?",
+  "options": [
+   "Rose petals",
+   "Beets",
+   "Red clay",
+   "Insects"
+  ],
+  "answer": "Insects",
+  "difficulty": 2,
+  "why": "One pound of the dye takes about 70,000 of these tiny cactus eaters.",
+  "source": "https://en.wikipedia.org/wiki/Carmine",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Cochineal"
+ },
+ {
+  "id": "food-28",
+  "theme": "Food and Drink",
+  "q": "What does the pasta name vermicelli mean in Italian?",
+  "options": [
+   "Little strings",
+   "Angel hair",
+   "Thin ribbons",
+   "Little worms"
+  ],
+  "answer": "Little worms",
+  "difficulty": 2,
+  "why": "In Italy it is thicker than spaghetti, but in English-speaking countries it is usually thinner.",
+  "source": "https://en.wikipedia.org/wiki/Vermicelli",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-29",
+  "theme": "Food and Drink",
+  "q": "What are the nests in bird's nest soup made of?",
+  "options": [
+   "Spit",
+   "Twigs",
+   "Seaweed",
+   "Noodles"
+  ],
+  "answer": "Spit",
+  "difficulty": 2,
+  "why": "The male swiftlet builds the little cup on a wall in about 35 days.",
+  "source": "https://en.wikipedia.org/wiki/Edible_bird's_nest",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-30",
+  "theme": "Food and Drink",
+  "q": "Who was the cappuccino named after?",
+  "options": [
+   "Soldiers",
+   "Friars",
+   "Opera singers",
+   "Bakers"
+  ],
+  "answer": "Friars",
+  "difficulty": 2,
+  "why": "The mix of milk and dark coffee matched the color of their hooded robes.",
+  "source": "https://en.wikipedia.org/wiki/Cappuccino",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-31",
+  "theme": "Food and Drink",
+  "q": "What does the miracle berry do to sour food?",
+  "options": [
+   "Makes it taste salty",
+   "Makes it taste sweet",
+   "Turns it bright blue",
+   "Turns it into jelly"
+  ],
+  "answer": "Makes it taste sweet",
+  "difficulty": 2,
+  "why": "The trick can last about half an hour, until your spit washes a protein off your tongue.",
+  "source": "https://en.wikipedia.org/wiki/Synsepalum_dulcificum",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-32",
+  "theme": "Food and Drink",
+  "q": "Which country's immigrants probably brought us the fortune cookie?",
+  "options": [
+   "Japan",
+   "Vietnam",
+   "Korea",
+   "China"
+  ],
+  "answer": "Japan",
+  "difficulty": 2,
+  "why": "A company tried selling them in China in 1992, but there they seemed too American.",
+  "source": "https://en.wikipedia.org/wiki/Fortune_cookie",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "China"
+ },
+ {
+  "id": "food-33",
+  "theme": "Food and Drink",
+  "q": "What was the kiwifruit called before 1959?",
+  "options": [
+   "Tasman apple",
+   "Chinese gooseberry",
+   "Hairy melon",
+   "Green pineapple"
+  ],
+  "answer": "Chinese gooseberry",
+  "difficulty": 2,
+  "why": "An exporter was warned that a berry name could cause trouble with import inspectors.",
+  "source": "https://en.wikipedia.org/wiki/Kiwifruit",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-34",
+  "theme": "Food and Drink",
+  "q": "What were PEZ mints once marketed as an alternative to?",
+  "options": [
+   "Toothpaste",
+   "Smoking",
+   "Chewing gum",
+   "Coffee"
+  ],
+  "answer": "Smoking",
+  "difficulty": 2,
+  "why": "The funny character heads only arrived in 1955, when the company turned to children.",
+  "source": "https://en.wikipedia.org/wiki/Pez",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-35",
+  "theme": "Food and Drink",
+  "q": "What flavor was the cream in the first Twinkies?",
+  "options": [
+   "Banana",
+   "Vanilla",
+   "Cherry",
+   "Peanut butter"
+  ],
+  "answer": "Banana",
+  "difficulty": 2,
+  "why": "Bananas were rationed during World War Two, so the bakery had to switch.",
+  "source": "https://en.wikipedia.org/wiki/Twinkie",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "Vanilla"
+ },
+ {
+  "id": "food-36",
+  "theme": "Food and Drink",
+  "q": "Which food does an Italian bank accept as security for loans?",
+  "options": [
+   "Olive oil",
+   "Parma ham",
+   "Parmesan cheese",
+   "Dried pasta"
+  ],
+  "answer": "Parmesan cheese",
+  "difficulty": 2,
+  "why": "As of 2015, its cooled warehouses had room for about 440,000 big wheels.",
+  "source": "https://en.wikipedia.org/wiki/Credito_Emiliano",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-37",
+  "theme": "Food and Drink",
+  "q": "Which ancient food is found buried in Irish bogs?",
+  "options": [
+   "Porridge",
+   "Honey",
+   "Bread",
+   "Butter"
+  ],
+  "answer": "Butter",
+  "difficulty": 2,
+  "why": "Bogs are cold, acidic and low in oxygen, so they work a bit like a fridge.",
+  "source": "https://en.wikipedia.org/wiki/Bog_butter",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-38",
+  "theme": "Food and Drink",
+  "q": "What did a Coca-Cola cost in the US from 1886 to 1959?",
+  "options": [
+   "Five cents",
+   "One dollar",
+   "Fifty cents",
+   "Twenty-five cents"
+  ],
+  "answer": "Five cents",
+  "difficulty": 2,
+  "why": "An advertising campaign was one reason the price stayed the same for so long.",
+  "source": "https://en.wikipedia.org/wiki/Coca-Cola",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-39",
+  "theme": "Food and Drink",
+  "q": "Which country brought tempura frying to Japan?",
+  "options": [
+   "Portugal",
+   "China",
+   "Spain",
+   "Netherlands"
+  ],
+  "answer": "Portugal",
+  "difficulty": 3,
+  "why": "The original was a dish that Catholics ate on days of fasting, such as during Lent.",
+  "source": "https://en.wikipedia.org/wiki/Tempura",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-40",
+  "theme": "Food and Drink",
+  "q": "What did the Soviet Union trade for Pepsi in 1989?",
+  "options": [
+   "Gold bars",
+   "Space rockets",
+   "Old submarines",
+   "Siberian tigers"
+  ],
+  "answer": "Old submarines",
+  "difficulty": 3,
+  "why": "The deal covered seventeen retired subs, and Pepsi could sell them on for usable money.",
+  "source": "https://en.wikipedia.org/wiki/PepsiCo",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-41",
+  "theme": "Food and Drink",
+  "q": "Why was the 3 Musketeers candy bar given that name?",
+  "options": [
+   "It was cut like a sword",
+   "It came in three flavors",
+   "It was sold only in France",
+   "It had three inventors"
+  ],
+  "answer": "It came in three flavors",
+  "difficulty": 3,
+  "why": "Wartime limits on sugar ended the vanilla and strawberry pieces, so only chocolate stayed.",
+  "source": "https://en.wikipedia.org/wiki/3_Musketeers_(chocolate_bar)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-42",
+  "theme": "Food and Drink",
+  "q": "What is German chocolate cake named after?",
+  "options": [
+   "The German shepherd dog",
+   "The country of Germany",
+   "A man named German",
+   "A baker from Berlin"
+  ],
+  "answer": "A man named German",
+  "difficulty": 3,
+  "why": "Samuel German made a dark baking chocolate, and the cake itself comes from Texas.",
+  "source": "https://en.wikipedia.org/wiki/German_chocolate_cake",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "The country of Germany"
+ },
+ {
+  "id": "food-43",
+  "theme": "Food and Drink",
+  "q": "What kind of bottles did the first Tabasco sauce come in?",
+  "options": [
+   "Milk bottles",
+   "Cologne bottles",
+   "Ink bottles",
+   "Baby bottles"
+  ],
+  "answer": "Cologne bottles",
+  "difficulty": 3,
+  "why": "A former banker created the sauce in Louisiana in 1868, and later bottles kept their shape.",
+  "source": "https://en.wikipedia.org/wiki/Tabasco_sauce",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-44",
+  "theme": "Food and Drink",
+  "q": "What do people in Denmark call a Danish pastry?",
+  "options": [
+   "King bread",
+   "Butter cake",
+   "French roll",
+   "Vienna bread"
+  ],
+  "answer": "Vienna bread",
+  "difficulty": 3,
+  "why": "During a bakery strike in 1850, owners hired Austrian bakers, who brought their own recipes.",
+  "source": "https://en.wikipedia.org/wiki/Danish_pastry",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-45",
+  "theme": "Food and Drink",
+  "q": "What kind of plant is a Jerusalem artichoke?",
+  "options": [
+   "A sunflower",
+   "A cabbage",
+   "A potato",
+   "A thistle"
+  ],
+  "answer": "A sunflower",
+  "difficulty": 3,
+  "why": "The name likely grew out of girasole, the Italian word for sunflower, which English speakers slowly twisted.",
+  "source": "https://en.wikipedia.org/wiki/Jerusalem_artichoke",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A thistle"
+ },
+ {
+  "id": "food-46",
+  "theme": "Food and Drink",
+  "q": "What was chicle meant for before it became chewing gum?",
+  "options": [
+   "Shoe polish",
+   "Roof tiles",
+   "Carriage wheels",
+   "Candle wax"
+  ],
+  "answer": "Carriage wheels",
+  "difficulty": 3,
+  "why": "Santa Anna, the Mexican general, took a load to New York but made no money from gum.",
+  "source": "https://en.wikipedia.org/wiki/Antonio_López_de_Santa_Anna",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-47",
+  "theme": "Food and Drink",
+  "q": "What was candy corn first called?",
+  "options": [
+   "Chicken Feed",
+   "Rooster Tails",
+   "Fire Drops",
+   "Harvest Teeth"
+  ],
+  "answer": "Chicken Feed",
+  "difficulty": 3,
+  "why": "The sweets date from the 1880s, and the company now called Jelly Belly made them from 1898.",
+  "source": "https://en.wikipedia.org/wiki/Candy_corn",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-48",
+  "theme": "Food and Drink",
+  "q": "What was the first margarine made from in 1869?",
+  "options": [
+   "Fish oil",
+   "Olive oil",
+   "Coconut oil",
+   "Beef fat"
+  ],
+  "answer": "Beef fat",
+  "difficulty": 3,
+  "why": "Emperor Napoleon the Third wanted a cheap butter substitute for his army and the poor.",
+  "source": "https://en.wikipedia.org/wiki/Margarine",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-49",
+  "theme": "Food and Drink",
+  "q": "How were the first instant noodles seen in Japan in 1958?",
+  "options": [
+   "As a medicine",
+   "As a luxury",
+   "As army food",
+   "As pet food"
+  ],
+  "answer": "As a luxury",
+  "difficulty": 3,
+  "why": "Fresh noodles in the shops cost only about a sixth as much.",
+  "source": "https://en.wikipedia.org/wiki/Instant_noodles",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "food-50",
+  "theme": "Food and Drink",
+  "q": "Which island did England keep when the Dutch got a nutmeg island?",
+  "options": [
+   "Manhattan",
+   "Cuba",
+   "Sri Lanka",
+   "Madagascar"
+  ],
+  "answer": "Manhattan",
+  "difficulty": 3,
+  "why": "Tiny Run was so prized that the Dutch cut down its nutmeg trees to keep rivals away.",
+  "source": "https://en.wikipedia.org/wiki/Run_(island)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-01",
+  "theme": "Music",
+  "q": "How many keys does a standard piano have?",
+  "options": [
+   "88",
+   "76",
+   "100",
+   "66"
+  ],
+  "answer": "88",
+  "difficulty": 1,
+  "why": "One huge Bösendorfer grand has ninety-seven, with the extra keys added at the deep end.",
+  "source": "https://en.wikipedia.org/wiki/Piano",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Bösendorfer"
+ },
+ {
+  "id": "music-02",
+  "theme": "Music",
+  "q": "Which country does the band AC/DC come from?",
+  "options": [
+   "Australia",
+   "Canada",
+   "Ireland",
+   "South Africa"
+  ],
+  "answer": "Australia",
+  "difficulty": 1,
+  "why": "The Young brothers took the name from the letters on their sister's sewing machine.",
+  "source": "https://en.wikipedia.org/wiki/AC/DC",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-03",
+  "theme": "Music",
+  "q": "What did the two members of Daft Punk wear on their heads?",
+  "options": [
+   "Paper bags",
+   "Robot helmets",
+   "Cowboy hats",
+   "Bird masks"
+  ],
+  "answer": "Robot helmets",
+  "difficulty": 1,
+  "why": "They joked that their sampler blew up at 9:09 on the ninth of September 1999.",
+  "source": "https://en.wikipedia.org/wiki/Daft_Punk",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-04",
+  "theme": "Music",
+  "q": "Which jazz star was famous for playing the trumpet and singing?",
+  "options": [
+   "Nat King Cole",
+   "Louis Armstrong",
+   "Duke Ellington",
+   "Count Basie"
+  ],
+  "answer": "Louis Armstrong",
+  "difficulty": 1,
+  "why": "In 1964 he knocked the Beatles off the number one spot with Hello, Dolly!",
+  "source": "https://en.wikipedia.org/wiki/Louis_Armstrong",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-05",
+  "theme": "Music",
+  "q": "Where did reggae music begin?",
+  "options": [
+   "Nigeria",
+   "Cuba",
+   "Brazil",
+   "Jamaica"
+  ],
+  "answer": "Jamaica",
+  "difficulty": 1,
+  "why": "The name caught on through a 1968 song called Do the Reggay.",
+  "source": "https://en.wikipedia.org/wiki/Reggae",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-06",
+  "theme": "Music",
+  "q": "Which small instrument with four strings became famous in Hawaii?",
+  "options": [
+   "Sitar",
+   "Banjo",
+   "Ukulele",
+   "Mandolin"
+  ],
+  "answer": "Ukulele",
+  "difficulty": 1,
+  "why": "Its Hawaiian name means jumping flea, perhaps because of the player's quick fingers.",
+  "source": "https://en.wikipedia.org/wiki/Ukulele",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-07",
+  "theme": "Music",
+  "q": "How many strings does a standard violin have?",
+  "options": [
+   "8",
+   "6",
+   "5",
+   "4"
+  ],
+  "answer": "4",
+  "difficulty": 1,
+  "why": "So-called catgut strings never came from cats, they were made from sheep.",
+  "source": "https://en.wikipedia.org/wiki/Violin",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-08",
+  "theme": "Music",
+  "q": "What did Antonio Stradivari become famous for making?",
+  "options": [
+   "Drums",
+   "Trumpets",
+   "Church organs",
+   "Violins"
+  ],
+  "answer": "Violins",
+  "difficulty": 1,
+  "why": "He also made cellos, guitars and harps, and around 650 of his instruments survive.",
+  "source": "https://en.wikipedia.org/wiki/Antonio_Stradivari",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-09",
+  "theme": "Music",
+  "q": "What is the highest singing voice called?",
+  "options": [
+   "Alto",
+   "Baritone",
+   "Soprano",
+   "Tenor"
+  ],
+  "answer": "Soprano",
+  "difficulty": 1,
+  "why": "The word comes from the Italian sopra, meaning above or on top of.",
+  "source": "https://en.wikipedia.org/wiki/Soprano",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-10",
+  "theme": "Music",
+  "q": "What is a conductor's stick called?",
+  "options": [
+   "A baton",
+   "A reed",
+   "A wand",
+   "A mallet"
+  ],
+  "answer": "A baton",
+  "difficulty": 1,
+  "why": "French composer Lully hit his foot with a long conducting staff and died of gangrene.",
+  "source": "https://en.wikipedia.org/wiki/Conducting",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Jean-Baptiste_Lully"
+ },
+ {
+  "id": "music-11",
+  "theme": "Music",
+  "q": "Which weapon is fired in Tchaikovsky's 1812 Overture?",
+  "options": [
+   "A cannon",
+   "A catapult",
+   "A crossbow",
+   "A bow"
+  ],
+  "answer": "A cannon",
+  "difficulty": 1,
+  "why": "A comic version by Malcolm Arnold features rifles, vacuum cleaners and a floor polisher.",
+  "source": "https://en.wikipedia.org/wiki/1812_Overture",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-12",
+  "theme": "Music",
+  "q": "Which composer kept writing music as he lost his hearing?",
+  "options": [
+   "Handel",
+   "Beethoven",
+   "Vivaldi",
+   "Mozart"
+  ],
+  "answer": "Beethoven",
+  "difficulty": 1,
+  "why": "At his Ninth Symphony's premiere, a singer turned him around to see the applause.",
+  "source": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-13",
+  "theme": "Music",
+  "q": "Which US city is known as the birthplace of jazz?",
+  "options": [
+   "New Orleans",
+   "Boston",
+   "Denver",
+   "Seattle"
+  ],
+  "answer": "New Orleans",
+  "difficulty": 1,
+  "why": "On the first jazz record, from 1917, the band imitated a rooster, a horse and a cow.",
+  "source": "https://en.wikipedia.org/wiki/Jazz",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Livery_Stable_Blues"
+ },
+ {
+  "id": "music-14",
+  "theme": "Music",
+  "q": "What does it mean to sing a cappella?",
+  "options": [
+   "Very fast",
+   "Lying down",
+   "In Latin",
+   "Without instruments"
+  ],
+  "answer": "Without instruments",
+  "difficulty": 1,
+  "why": "The Italian phrase means in the style of the chapel, because church choirs sang that way.",
+  "source": "https://en.wikipedia.org/wiki/A_cappella",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-15",
+  "theme": "Music",
+  "q": "Which instrument is nicknamed the squeezebox?",
+  "options": [
+   "Accordion",
+   "Bagpipes",
+   "Tambourine",
+   "Harmonica"
+  ],
+  "answer": "Accordion",
+  "difficulty": 1,
+  "why": "Its proper name comes from Akkord, the German word for a musical chord.",
+  "source": "https://en.wikipedia.org/wiki/Squeezebox",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Accordion"
+ },
+ {
+  "id": "music-16",
+  "theme": "Music",
+  "q": "Who composed The Four Seasons?",
+  "options": [
+   "Verdi",
+   "Vivaldi",
+   "Chopin",
+   "Bach"
+  ],
+  "answer": "Vivaldi",
+  "difficulty": 1,
+  "why": "In Spring, the violas play a barking dog while a goatherd sleeps.",
+  "source": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-17",
+  "theme": "Music",
+  "q": "What does a crescendo in music tell players to do?",
+  "options": [
+   "Stop playing",
+   "Play faster",
+   "Repeat a line",
+   "Get louder"
+  ],
+  "answer": "Get louder",
+  "difficulty": 1,
+  "why": "The Italian word simply means growing, and its opposite is called a diminuendo.",
+  "source": "https://en.wikipedia.org/wiki/Glossary_of_music_terminology",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-18",
+  "theme": "Music",
+  "q": "How many lines does a standard music staff have?",
+  "options": [
+   "7",
+   "5",
+   "4",
+   "6"
+  ],
+  "answer": "5",
+  "difficulty": 1,
+  "why": "Books of Gregorian chant use an older kind of staff with only four.",
+  "source": "https://en.wikipedia.org/wiki/Staff_(music)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-19",
+  "theme": "Music",
+  "q": "During which song did Michael Jackson first moonwalk on TV?",
+  "options": [
+   "Beat It",
+   "Billie Jean",
+   "Bad",
+   "Thriller"
+  ],
+  "answer": "Billie Jean",
+  "difficulty": 2,
+  "why": "Before the 1983 show, he had practiced the slide at home in his kitchen.",
+  "source": "https://en.wikipedia.org/wiki/Billie_Jean",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-20",
+  "theme": "Music",
+  "q": "Which star was born with the name Reginald Dwight?",
+  "options": [
+   "David Bowie",
+   "Rod Stewart",
+   "Elton John",
+   "Sting"
+  ],
+  "answer": "Elton John",
+  "difficulty": 2,
+  "why": "He built his stage name from two bandmates, Elton Dean and Long John Baldry.",
+  "source": "https://en.wikipedia.org/wiki/Elton_John",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-21",
+  "theme": "Music",
+  "q": "Which song did MTV play first when it launched?",
+  "options": [
+   "I Want to Break Free",
+   "Take On Me",
+   "Video Killed the Radio Star",
+   "Every Breath You Take"
+  ],
+  "answer": "Video Killed the Radio Star",
+  "difficulty": 2,
+  "why": "The channel went on air at one minute past midnight on August 1, 1981.",
+  "source": "https://en.wikipedia.org/wiki/MTV",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-22",
+  "theme": "Music",
+  "q": "Which instrument family does the saxophone belong to?",
+  "options": [
+   "Woodwinds",
+   "Percussion",
+   "Strings",
+   "Brass"
+  ],
+  "answer": "Woodwinds",
+  "difficulty": 2,
+  "why": "The body is made of brass, but the sound starts with a single reed.",
+  "source": "https://en.wikipedia.org/wiki/Saxophone",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Brass"
+ },
+ {
+  "id": "music-23",
+  "theme": "Music",
+  "q": "Motown Records was named after which US city?",
+  "options": [
+   "Houston",
+   "Chicago",
+   "Detroit",
+   "Memphis"
+  ],
+  "answer": "Detroit",
+  "difficulty": 2,
+  "why": "Its recording studio sat at the back of a house where a photographer once worked.",
+  "source": "https://en.wikipedia.org/wiki/Motown",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Hitsville_U.S.A."
+ },
+ {
+  "id": "music-24",
+  "theme": "Music",
+  "q": "What kind of farm hosted the 1969 Woodstock festival?",
+  "options": [
+   "A potato farm",
+   "A sheep farm",
+   "A horse farm",
+   "A dairy farm"
+  ],
+  "answer": "A dairy farm",
+  "difficulty": 2,
+  "why": "The town of Woodstock, which gave the festival its name, was about 60 miles away.",
+  "source": "https://en.wikipedia.org/wiki/Woodstock",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-25",
+  "theme": "Music",
+  "q": "Which part of New York City gave birth to hip hop?",
+  "options": [
+   "Queens",
+   "Staten Island",
+   "The Bronx",
+   "Brooklyn"
+  ],
+  "answer": "The Bronx",
+  "difficulty": 2,
+  "why": "One famous 1973 party there was thrown to pay for back-to-school clothes.",
+  "source": "https://en.wikipedia.org/wiki/Hip-hop",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/DJ_Kool_Herc"
+ },
+ {
+  "id": "music-26",
+  "theme": "Music",
+  "q": "What are violin bows traditionally strung with?",
+  "options": [
+   "Silk thread",
+   "Sheep's wool",
+   "Spider silk",
+   "Horsehair"
+  ],
+  "answer": "Horsehair",
+  "difficulty": 2,
+  "why": "One bow needs around 150 to 200 hairs, all taken from the tail.",
+  "source": "https://en.wikipedia.org/wiki/Bow_(music)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-27",
+  "theme": "Music",
+  "q": "What does the Japanese word karaoke mean?",
+  "options": [
+   "Brave singer",
+   "Open microphone",
+   "Empty orchestra",
+   "Happy evening"
+  ],
+  "answer": "Empty orchestra",
+  "difficulty": 2,
+  "why": "Pioneer Daisuke Inoue won a joke Nobel Peace Prize for helping people tolerate each other.",
+  "source": "https://en.wikipedia.org/wiki/Karaoke",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Daisuke_Inoue"
+ },
+ {
+  "id": "music-28",
+  "theme": "Music",
+  "q": "What is unusual about playing a theremin?",
+  "options": [
+   "It needs two players",
+   "You play it upside down",
+   "It works under water",
+   "You never touch it"
+  ],
+  "answer": "You never touch it",
+  "difficulty": 2,
+  "why": "It grew out of Soviet research into sensors that notice when something is near.",
+  "source": "https://en.wikipedia.org/wiki/Theremin",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-29",
+  "theme": "Music",
+  "q": "In which country was the piano invented?",
+  "options": [
+   "France",
+   "Italy",
+   "Austria",
+   "Germany"
+  ],
+  "answer": "Italy",
+  "difficulty": 2,
+  "why": "Inventor Bartolomeo Cristofori looked after musical instruments for a Medici prince.",
+  "source": "https://en.wikipedia.org/wiki/Piano",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-30",
+  "theme": "Music",
+  "q": "Which instrument usually gives an orchestra its tuning note?",
+  "options": [
+   "Harp",
+   "Cello",
+   "Oboe",
+   "Trumpet"
+  ],
+  "answer": "Oboe",
+  "difficulty": 2,
+  "why": "Its pitch is steady, and its sharp sound cuts through all the other players.",
+  "source": "https://en.wikipedia.org/wiki/Oboe",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-31",
+  "theme": "Music",
+  "q": "Which rock and roll song is flying through space on Voyager?",
+  "options": [
+   "Hound Dog",
+   "Blue Suede Shoes",
+   "Tutti Frutti",
+   "Johnny B. Goode"
+  ],
+  "answer": "Johnny B. Goode",
+  "difficulty": 2,
+  "why": "It shares a golden record with pieces by Bach, Mozart and Beethoven.",
+  "source": "https://en.wikipedia.org/wiki/Johnny_B._Goode",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Voyager_Golden_Record"
+ },
+ {
+  "id": "music-32",
+  "theme": "Music",
+  "q": "What kind of song did the Happy Birthday tune start out as?",
+  "options": [
+   "A good morning song",
+   "A lullaby",
+   "A wedding song",
+   "A sailor song"
+  ],
+  "answer": "A good morning song",
+  "difficulty": 2,
+  "why": "It is credited to two sisters, and one of them ran a kindergarten in Kentucky.",
+  "source": "https://en.wikipedia.org/wiki/Happy_Birthday_to_You",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-33",
+  "theme": "Music",
+  "q": "What kind of teacher inspired the band name Lynyrd Skynyrd?",
+  "options": [
+   "A piano teacher",
+   "A gym teacher",
+   "A Latin teacher",
+   "A chemistry teacher"
+  ],
+  "answer": "A gym teacher",
+  "difficulty": 2,
+  "why": "He was known for enforcing the school rule against boys with long hair.",
+  "source": "https://en.wikipedia.org/wiki/Lynyrd_Skynyrd",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-34",
+  "theme": "Music",
+  "q": "Which prison hosted Johnny Cash's live recording of January 1968?",
+  "options": [
+   "Folsom",
+   "Alcatraz",
+   "San Quentin",
+   "Sing Sing"
+  ],
+  "answer": "Folsom",
+  "difficulty": 2,
+  "why": "For the show, he learned a song that one of the inmates had written.",
+  "source": "https://en.wikipedia.org/wiki/At_Folsom_Prison",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "San Quentin"
+ },
+ {
+  "id": "music-35",
+  "theme": "Music",
+  "q": "What does the instrument name piccolo mean in Italian?",
+  "options": [
+   "Small",
+   "Bird",
+   "Whistle",
+   "Silver"
+  ],
+  "answer": "Small",
+  "difficulty": 2,
+  "why": "This little flute sounds a full octave higher than the big one.",
+  "source": "https://en.wikipedia.org/wiki/Piccolo",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-36",
+  "theme": "Music",
+  "q": "Which industrial containers are turned into Trinidad's steelpans?",
+  "options": [
+   "Milk churns",
+   "Oil drums",
+   "Gas bottles",
+   "Paint cans"
+  ],
+  "answer": "Oil drums",
+  "difficulty": 2,
+  "why": "Early bands of the 1930s also banged on frying pans and dustbin lids.",
+  "source": "https://en.wikipedia.org/wiki/Steelpan",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-37",
+  "theme": "Music",
+  "q": "Which composer's fans fought over his gloves in the 1840s?",
+  "options": [
+   "Johannes Brahms",
+   "Joseph Haydn",
+   "Franz Liszt",
+   "Franz Schubert"
+  ],
+  "answer": "Franz Liszt",
+  "difficulty": 2,
+  "why": "A writer invented the word Lisztomania for the craze, long before Beatlemania.",
+  "source": "https://en.wikipedia.org/wiki/Lisztomania",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-38",
+  "theme": "Music",
+  "q": "What does the pianist play in John Cage's famous piece from 1952?",
+  "options": [
+   "Only black keys",
+   "One single note",
+   "Nothing at all",
+   "A hundred scales"
+  ],
+  "answer": "Nothing at all",
+  "difficulty": 2,
+  "why": "At the first performance, people heard the wind and then raindrops on the roof.",
+  "source": "https://en.wikipedia.org/wiki/4′33″",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-39",
+  "theme": "Music",
+  "q": "What is bluegrass music named after?",
+  "options": [
+   "A river",
+   "A guitar brand",
+   "A racehorse",
+   "A band"
+  ],
+  "answer": "A band",
+  "difficulty": 3,
+  "why": "Bill Monroe formed his Blue Grass Boys in 1939, and the style took their name.",
+  "source": "https://en.wikipedia.org/wiki/Bluegrass_music",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-40",
+  "theme": "Music",
+  "q": "Fleetwood Mac is named after its drummer and which other member?",
+  "options": [
+   "The lead singer",
+   "The bass player",
+   "The keyboard player",
+   "The lead guitarist"
+  ],
+  "answer": "The bass player",
+  "difficulty": 3,
+  "why": "The name was meant to tempt John McVie to join, but at first he refused.",
+  "source": "https://en.wikipedia.org/wiki/Fleetwood_Mac",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-41",
+  "theme": "Music",
+  "q": "What was the first electric lap steel guitar nicknamed?",
+  "options": [
+   "Toilet Seat",
+   "Cookie Tin",
+   "Ironing Board",
+   "Frying Pan"
+  ],
+  "answer": "Frying Pan",
+  "difficulty": 3,
+  "why": "It had a round body, a long neck and was cast from aluminum.",
+  "source": "https://en.wikipedia.org/wiki/Frying_pan_(guitar)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-42",
+  "theme": "Music",
+  "q": "Which instrument did Benjamin Franklin invent in 1761?",
+  "options": [
+   "The glass armonica",
+   "The music box",
+   "The tambourine",
+   "The banjo"
+  ],
+  "answer": "The glass armonica",
+  "difficulty": 3,
+  "why": "Wet fingers rub spinning glass bowls, and even Mozart wrote music for it.",
+  "source": "https://en.wikipedia.org/wiki/Glass_harmonica",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-43",
+  "theme": "Music",
+  "q": "Whose heart is kept in a church pillar in Warsaw?",
+  "options": [
+   "Robert Schumann",
+   "Frederic Chopin",
+   "Antonin Dvorak",
+   "Edvard Grieg"
+  ],
+  "answer": "Frederic Chopin",
+  "difficulty": 3,
+  "why": "His sister took it home to Poland, preserved in alcohol that was probably cognac.",
+  "source": "https://en.wikipedia.org/wiki/Heart_of_Frédéric_Chopin",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-44",
+  "theme": "Music",
+  "q": "Which body part of composer Joseph Haydn was stolen after his burial?",
+  "options": [
+   "His hands",
+   "His head",
+   "His heart",
+   "His ears"
+  ],
+  "answer": "His head",
+  "difficulty": 3,
+  "why": "The thieves wanted to study his skull for bumps that showed musical talent.",
+  "source": "https://en.wikipedia.org/wiki/Haydn's_head",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-45",
+  "theme": "Music",
+  "q": "In which present-day country did the polka begin?",
+  "options": [
+   "Poland",
+   "Germany",
+   "Czech Republic",
+   "Switzerland"
+  ],
+  "answer": "Czech Republic",
+  "difficulty": 3,
+  "why": "The name probably comes from a Czech word for half, after the dance's half steps.",
+  "source": "https://en.wikipedia.org/wiki/Polka",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Poland"
+ },
+ {
+  "id": "music-46",
+  "theme": "Music",
+  "q": "Which instrument plays the cat in Peter and the Wolf?",
+  "options": [
+   "Clarinet",
+   "Flute",
+   "Bassoon",
+   "Violin"
+  ],
+  "answer": "Clarinet",
+  "difficulty": 3,
+  "why": "The duck is an oboe, and the wolf gets three French horns.",
+  "source": "https://en.wikipedia.org/wiki/Peter_and_the_Wolf",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-47",
+  "theme": "Music",
+  "q": "Which drum keeps the beat all the way through Ravel's Bolero?",
+  "options": [
+   "Snare drum",
+   "Bongo drum",
+   "Bass drum",
+   "Kettledrum"
+  ],
+  "answer": "Snare drum",
+  "difficulty": 3,
+  "why": "The same short rhythm comes back 169 times and never changes.",
+  "source": "https://en.wikipedia.org/wiki/Boléro",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "music-48",
+  "theme": "Music",
+  "q": "What makes shellac, the resin used in old 78 records?",
+  "options": [
+   "A sea snail",
+   "A pine tree",
+   "An insect",
+   "A cactus"
+  ],
+  "answer": "An insect",
+  "difficulty": 3,
+  "why": "Candy makers use the same bug resin to give sweets a shiny coat.",
+  "source": "https://en.wikipedia.org/wiki/Shellac",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A pine tree"
+ },
+ {
+  "id": "music-49",
+  "theme": "Music",
+  "q": "How many pedals does a modern concert harp have?",
+  "options": [
+   "9",
+   "5",
+   "3",
+   "7"
+  ],
+  "answer": "7",
+  "difficulty": 3,
+  "why": "Each pedal changes every string of one note at once, such as all the Cs.",
+  "source": "https://en.wikipedia.org/wiki/Pedal_harp",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "3"
+ },
+ {
+  "id": "music-50",
+  "theme": "Music",
+  "q": "John Cage's slowest organ concert in Germany should end in what year?",
+  "options": [
+   "3001",
+   "2640",
+   "2040",
+   "2101"
+  ],
+  "answer": "2640",
+  "difficulty": 3,
+  "why": "It began in 2001 with a silence, so the first pipes only sounded in 2003.",
+  "source": "https://en.wikipedia.org/wiki/As_Slow_as_Possible",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-01",
+  "theme": "Movies and TV",
+  "q": "What does Dorothy click together to get home from Oz?",
+  "options": [
+   "Her rings",
+   "Two coins",
+   "Her fingers",
+   "Her heels"
+  ],
+  "answer": "Her heels",
+  "difficulty": 1,
+  "why": "Her famous shoes were silver in the book, but red looked better in early color film.",
+  "source": "https://en.wikipedia.org/wiki/Ruby_slippers",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-02",
+  "theme": "Movies and TV",
+  "q": "Which car becomes a time machine in Back to the Future?",
+  "options": [
+   "DeLorean",
+   "Cadillac",
+   "Mustang",
+   "Corvette"
+  ],
+  "answer": "DeLorean",
+  "difficulty": 1,
+  "why": "One early idea was a refrigerator, until Steven Spielberg worried that children might climb inside one.",
+  "source": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-03",
+  "theme": "Movies and TV",
+  "q": "What giant stomps through New York in Ghostbusters?",
+  "options": [
+   "A clay golem",
+   "A marshmallow man",
+   "A gingerbread man",
+   "A snow monster"
+  ],
+  "answer": "A marshmallow man",
+  "difficulty": 1,
+  "why": "The white goo that rains down on the crowd afterwards was really shaving cream.",
+  "source": "https://en.wikipedia.org/wiki/Ghostbusters",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-04",
+  "theme": "Movies and TV",
+  "q": "Which animals is Indiana Jones famously afraid of?",
+  "options": [
+   "Bats",
+   "Spiders",
+   "Snakes",
+   "Rats"
+  ],
+  "answer": "Snakes",
+  "difficulty": 1,
+  "why": "On the set of the first film, the cobras were kept behind clear plastic to protect everyone.",
+  "source": "https://en.wikipedia.org/wiki/Indiana_Jones_(character)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark"
+ },
+ {
+  "id": "screen-05",
+  "theme": "Movies and TV",
+  "q": "What kind of animal is Babe in the 1995 film?",
+  "options": [
+   "A goat",
+   "A pig",
+   "A lamb",
+   "A duck"
+  ],
+  "answer": "A pig",
+  "difficulty": 1,
+  "why": "Real piglets grow so quickly that the filmmakers needed 48 of them to play one star.",
+  "source": "https://en.wikipedia.org/wiki/Babe_(film)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-06",
+  "theme": "Movies and TV",
+  "q": "What becomes Tom Hanks's only friend in Cast Away?",
+  "options": [
+   "A sea turtle",
+   "A coconut",
+   "A volleyball",
+   "A parrot"
+  ],
+  "answer": "A volleyball",
+  "difficulty": 1,
+  "why": "The writer spent a week alone on a beach for research, and a stray ball washed ashore.",
+  "source": "https://en.wikipedia.org/wiki/Cast_Away",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-07",
+  "theme": "Movies and TV",
+  "q": "What are the little yellow helpers in Despicable Me called?",
+  "options": [
+   "Gremlins",
+   "Munchkins",
+   "Smurfs",
+   "Minions"
+  ],
+  "answer": "Minions",
+  "difficulty": 1,
+  "why": "Their babble mixes pure nonsense with real words from languages like Spanish, Korean and Italian.",
+  "source": "https://en.wikipedia.org/wiki/Minions_(Despicable_Me)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-08",
+  "theme": "Movies and TV",
+  "q": "What does Scrat keep chasing in the Ice Age films?",
+  "options": [
+   "A snowball",
+   "A butterfly",
+   "A fish",
+   "An acorn"
+  ],
+  "answer": "An acorn",
+  "difficulty": 1,
+  "why": "The squirrel never says a word, and his squeaks come from the first film's own director.",
+  "source": "https://en.wikipedia.org/wiki/Scrat",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-09",
+  "theme": "Movies and TV",
+  "q": "Which skyscraper does King Kong climb in the 1933 film?",
+  "options": [
+   "Chrysler Building",
+   "Flatiron Building",
+   "Empire State Building",
+   "Woolworth Building"
+  ],
+  "answer": "Empire State Building",
+  "difficulty": 1,
+  "why": "The mighty ape was really a small model, under two feet tall and covered in rabbit fur.",
+  "source": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-10",
+  "theme": "Movies and TV",
+  "q": "Which children's game does the giant doll lead in Squid Game?",
+  "options": [
+   "Red Light, Green Light",
+   "Simon Says",
+   "Duck, Duck, Goose",
+   "Musical Chairs"
+  ],
+  "answer": "Red Light, Green Light",
+  "difficulty": 1,
+  "why": "She was inspired by a girl from the covers of South Korean school books of the 1970s.",
+  "source": "https://en.wikipedia.org/wiki/Squid_Game",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-11",
+  "theme": "Movies and TV",
+  "q": "What is the Iron Throne in Game of Thrones made of?",
+  "options": [
+   "Shields",
+   "Swords",
+   "Horseshoes",
+   "Anchors"
+  ],
+  "answer": "Swords",
+  "difficulty": 1,
+  "why": "In the story, a conqueror took them from his beaten enemies and let a dragon melt them together.",
+  "source": "https://en.wikipedia.org/wiki/Iron_Throne_(A_Song_of_Ice_and_Fire)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-12",
+  "theme": "Movies and TV",
+  "q": "What does the time machine in Doctor Who look like?",
+  "options": [
+   "A hot air balloon",
+   "A grandfather clock",
+   "A red bus",
+   "A police box"
+  ],
+  "answer": "A police box",
+  "difficulty": 1,
+  "why": "It is meant to disguise itself wherever it lands, but the camouflage circuit is broken.",
+  "source": "https://en.wikipedia.org/wiki/TARDIS",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-13",
+  "theme": "Movies and TV",
+  "q": "What is Thing in The Addams Family?",
+  "options": [
+   "A ghost",
+   "A hand",
+   "A talking plant",
+   "A bat"
+  ],
+  "answer": "A hand",
+  "difficulty": 1,
+  "why": "In the 1964 series, the same actor usually played both Thing and the gloomy butler, Lurch.",
+  "source": "https://en.wikipedia.org/wiki/Thing_(The_Addams_Family)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-14",
+  "theme": "Movies and TV",
+  "q": "What is hidden in five of Willy Wonka's chocolate bars?",
+  "options": [
+   "Diamond rings",
+   "Silver keys",
+   "Magic beans",
+   "Golden tickets"
+  ],
+  "answer": "Golden tickets",
+  "difficulty": 1,
+  "why": "An oatmeal company paid for the 1971 film because it wanted to launch a candy bar.",
+  "source": "https://en.wikipedia.org/wiki/Willy_Wonka_%26_the_Chocolate_Factory",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-15",
+  "theme": "Movies and TV",
+  "q": "Which country does Paddington Bear come from?",
+  "options": [
+   "India",
+   "Canada",
+   "Peru",
+   "Brazil"
+  ],
+  "answer": "Peru",
+  "difficulty": 1,
+  "why": "His creator first picked Africa, until his agent pointed out that there are no bears there.",
+  "source": "https://en.wikipedia.org/wiki/Paddington_Bear",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-16",
+  "theme": "Movies and TV",
+  "q": "Which city's museum steps does Rocky run up in 1976?",
+  "options": [
+   "New York",
+   "Philadelphia",
+   "Boston",
+   "Chicago"
+  ],
+  "answer": "Philadelphia",
+  "difficulty": 1,
+  "why": "It was one of the first big films to use a camera mount that stays smooth on stairs.",
+  "source": "https://en.wikipedia.org/wiki/Rocky_Steps",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-17",
+  "theme": "Movies and TV",
+  "q": "What do players ride in Harry Potter's Quidditch?",
+  "options": [
+   "Broomsticks",
+   "Flying carpets",
+   "Winged horses",
+   "Dragons"
+  ],
+  "answer": "Broomsticks",
+  "difficulty": 1,
+  "why": "Fans play a real version on foot, and in 2022 they renamed their sport quadball.",
+  "source": "https://en.wikipedia.org/wiki/Quidditch",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-18",
+  "theme": "Movies and TV",
+  "q": "What object hops across Pixar's opening logo?",
+  "options": [
+   "A toy robot",
+   "A toaster",
+   "A desk lamp",
+   "A rubber duck"
+  ],
+  "answer": "A desk lamp",
+  "difficulty": 1,
+  "why": "John Lasseter modeled it on his own lamp, with the proportions of a coworker's toddler.",
+  "source": "https://en.wikipedia.org/wiki/Luxo_Jr._(character)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-19",
+  "theme": "Movies and TV",
+  "q": "Which candy lures E.T. out to Elliott's house?",
+  "options": [
+   "M&M's",
+   "Skittles",
+   "Jelly Beans",
+   "Reese's Pieces"
+  ],
+  "answer": "Reese's Pieces",
+  "difficulty": 2,
+  "why": "The company behind another famous candy said no, fearing that the alien would scare children.",
+  "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "M&M's"
+ },
+ {
+  "id": "screen-20",
+  "theme": "Movies and TV",
+  "q": "What gave George Lucas the idea for Chewbacca?",
+  "options": [
+   "A shaggy rug",
+   "His dog",
+   "A circus bear",
+   "A gorilla suit"
+  ],
+  "answer": "His dog",
+  "difficulty": 2,
+  "why": "The big pet rode beside him in the car like a copilot, and her name was Indiana.",
+  "source": "https://en.wikipedia.org/wiki/Chewbacca",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-21",
+  "theme": "Movies and TV",
+  "q": "What did the crew of Jaws call their mechanical shark?",
+  "options": [
+   "Barney",
+   "Duke",
+   "Bruce",
+   "Walter"
+  ],
+  "answer": "Bruce",
+  "difficulty": 2,
+  "why": "It was a joke about Steven Spielberg's lawyer, who had the same first name.",
+  "source": "https://en.wikipedia.org/wiki/Jaws_(film)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-22",
+  "theme": "Movies and TV",
+  "q": "How quickly was the first Oscars ceremony over in 1929?",
+  "options": [
+   "3 hours",
+   "40 minutes",
+   "15 minutes",
+   "90 minutes"
+  ],
+  "answer": "15 minutes",
+  "difficulty": 2,
+  "why": "There was little suspense, because the winners had been announced three months earlier.",
+  "source": "https://en.wikipedia.org/wiki/1st_Academy_Awards",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-23",
+  "theme": "Movies and TV",
+  "q": "What was special about Walt Disney's Oscar for Snow White?",
+  "options": [
+   "It was shaped like an apple",
+   "It was made of glass",
+   "It could play music",
+   "It came with seven tiny ones"
+  ],
+  "answer": "It came with seven tiny ones",
+  "difficulty": 2,
+  "why": "Shirley Temple, only ten years old, handed him the whole set of eight.",
+  "source": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-24",
+  "theme": "Movies and TV",
+  "q": "What was surprising about the first movie Lassie?",
+  "options": [
+   "She was half wolf",
+   "She was played by a male",
+   "She was afraid of water",
+   "She was completely deaf"
+  ],
+  "answer": "She was played by a male",
+  "difficulty": 2,
+  "why": "His name was Pal, and he was the first in a long line of dogs to play her.",
+  "source": "https://en.wikipedia.org/wiki/Pal_(dog)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-25",
+  "theme": "Movies and TV",
+  "q": "What did the first official American TV ad sell in 1941?",
+  "options": [
+   "Cars",
+   "Watches",
+   "Soap",
+   "Cigarettes"
+  ],
+  "answer": "Watches",
+  "difficulty": 2,
+  "why": "For one minute, viewers waiting for a baseball game simply saw a clock face ticking.",
+  "source": "https://en.wikipedia.org/wiki/Bulova",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-26",
+  "theme": "Movies and TV",
+  "q": "Which of these lines is never said in Casablanca?",
+  "options": [
+   "\"Play it again, Sam\"",
+   "\"We'll always have Paris\"",
+   "\"Round up the usual suspects\"",
+   "\"Here's looking at you, kid\""
+  ],
+  "answer": "\"Play it again, Sam\"",
+  "difficulty": 2,
+  "why": "What Ilsa really asks the piano player for is to play it once, for old times' sake.",
+  "source": "https://en.wikipedia.org/wiki/Casablanca_(film)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-27",
+  "theme": "Movies and TV",
+  "q": "What was the Hollywood Sign first built to advertise?",
+  "options": [
+   "A theme park",
+   "A film studio",
+   "A movie premiere",
+   "A housing development"
+  ],
+  "answer": "A housing development",
+  "difficulty": 2,
+  "why": "It read Hollywoodland back then, and the last four letters came down in 1949.",
+  "source": "https://en.wikipedia.org/wiki/Hollywood_Sign",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A film studio"
+ },
+ {
+  "id": "screen-28",
+  "theme": "Movies and TV",
+  "q": "What rescued Toy Story 2 after its files were wiped?",
+  "options": [
+   "A retired hacker",
+   "A fan's pirate copy",
+   "A copy at someone's home",
+   "A police raid"
+  ],
+  "answer": "A copy at someone's home",
+  "difficulty": 2,
+  "why": "A technical director had been working from her house to be near her new baby.",
+  "source": "https://en.wikipedia.org/wiki/Toy_Story_2",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-29",
+  "theme": "Movies and TV",
+  "q": "What is the Wilhelm, a sound reused in many films?",
+  "options": [
+   "A scream",
+   "A train whistle",
+   "A thunderclap",
+   "A creaking door"
+  ],
+  "answer": "A scream",
+  "difficulty": 2,
+  "why": "It was first recorded for a 1951 scene in which an alligator grabs a soldier.",
+  "source": "https://en.wikipedia.org/wiki/Wilhelm_scream",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-30",
+  "theme": "Movies and TV",
+  "q": "Where did the old gangster film in Home Alone come from?",
+  "options": [
+   "The crew made it up",
+   "A 1930s cinema hit",
+   "A student film contest",
+   "A lost TV series"
+  ],
+  "answer": "The crew made it up",
+  "difficulty": 2,
+  "why": "They shot it in a single day, in black and white, with props from the 1940s.",
+  "source": "https://en.wikipedia.org/wiki/Home_Alone",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A 1930s cinema hit"
+ },
+ {
+  "id": "screen-31",
+  "theme": "Movies and TV",
+  "q": "Which trade did Harrison Ford work in before Star Wars?",
+  "options": [
+   "Tailoring",
+   "Carpentry",
+   "Baking",
+   "Plumbing"
+  ],
+  "answer": "Carpentry",
+  "difficulty": 2,
+  "why": "He taught himself to support his young family, and his customers included famous writers.",
+  "source": "https://en.wikipedia.org/wiki/Harrison_Ford",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-32",
+  "theme": "Movies and TV",
+  "q": "What did SpongeBob's creator teach before making cartoons?",
+  "options": [
+   "Pastry making",
+   "Music theory",
+   "Scuba diving",
+   "Marine biology"
+  ],
+  "answer": "Marine biology",
+  "difficulty": 2,
+  "why": "He drew a comic about tide pools for his students, and its cohost was Bob the Sponge.",
+  "source": "https://en.wikipedia.org/wiki/Stephen_Hillenburg",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-33",
+  "theme": "Movies and TV",
+  "q": "What was the real James Bond, who gave 007 his name?",
+  "options": [
+   "A race car driver",
+   "A tailor",
+   "A bird expert",
+   "A navy spy"
+  ],
+  "answer": "A bird expert",
+  "difficulty": 2,
+  "why": "Ian Fleming, a keen bird watcher, found the name on a book and liked how plain it sounded.",
+  "source": "https://en.wikipedia.org/wiki/James_Bond_(ornithologist)",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A navy spy"
+ },
+ {
+  "id": "screen-34",
+  "theme": "Movies and TV",
+  "q": "What was recorded to make Darth Vader's breathing?",
+  "options": [
+   "A bicycle pump",
+   "A vacuum cleaner",
+   "Scuba gear",
+   "A sleeping bear"
+  ],
+  "answer": "Scuba gear",
+  "difficulty": 2,
+  "why": "That creepy sound is even a registered trademark in the United States.",
+  "source": "https://en.wikipedia.org/wiki/Darth_Vader",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-35",
+  "theme": "Movies and TV",
+  "q": "What do Monty Python's knights use in place of horses?",
+  "options": [
+   "Coconut shells",
+   "Shopping carts",
+   "Pogo sticks",
+   "Wooden cows"
+  ],
+  "answer": "Coconut shells",
+  "difficulty": 2,
+  "why": "Real horses cost too much, so the team borrowed an old radio trick for hoof sounds.",
+  "source": "https://en.wikipedia.org/wiki/Monty_Python_and_the_Holy_Grail",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-36",
+  "theme": "Movies and TV",
+  "q": "Whose feathers cover the Big Bird costume?",
+  "options": [
+   "Turkeys'",
+   "Swans'",
+   "Chickens'",
+   "Ostriches'"
+  ],
+  "answer": "Turkeys'",
+  "difficulty": 2,
+  "why": "The makers of Sesame Street are picky, and reportedly reject about nine out of ten feathers.",
+  "source": "https://en.wikipedia.org/wiki/Big_Bird",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Ostriches'"
+ },
+ {
+  "id": "screen-37",
+  "theme": "Movies and TV",
+  "q": "What was Woody in the first draft of Toy Story?",
+  "options": [
+   "A wind-up monkey",
+   "A nutcracker",
+   "A tin soldier",
+   "A ventriloquist's dummy"
+  ],
+  "answer": "A ventriloquist's dummy",
+  "difficulty": 2,
+  "why": "In that version he was the villain, and he bullied the other toys until they fought back.",
+  "source": "https://en.wikipedia.org/wiki/Woody_(Toy_Story)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-38",
+  "theme": "Movies and TV",
+  "q": "Which mask did the first Halloween film repaint for its killer?",
+  "options": [
+   "Captain Kirk",
+   "Frankenstein's monster",
+   "Elvis Presley",
+   "Richard Nixon"
+  ],
+  "answer": "Captain Kirk",
+  "difficulty": 2,
+  "why": "The crew bought it in a shop, widened the eyeholes and sprayed it white.",
+  "source": "https://en.wikipedia.org/wiki/Michael_Myers_(Halloween)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-39",
+  "theme": "Movies and TV",
+  "q": "What forced the first Tin Man out of The Wizard of Oz?",
+  "options": [
+   "A pay dispute",
+   "A studio fire",
+   "His metallic makeup",
+   "A broken leg"
+  ],
+  "answer": "His metallic makeup",
+  "difficulty": 3,
+  "why": "Its aluminum dust coated his lungs, so the next actor got a safer paste.",
+  "source": "https://en.wikipedia.org/wiki/Buddy_Ebsen",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-40",
+  "theme": "Movies and TV",
+  "q": "What were the Oscar statuettes made of during World War Two?",
+  "options": [
+   "Painted plaster",
+   "Melted coins",
+   "Colored glass",
+   "Carved wood"
+  ],
+  "answer": "Painted plaster",
+  "difficulty": 3,
+  "why": "Metal was scarce for three years, and winners could swap theirs for a real one later.",
+  "source": "https://en.wikipedia.org/wiki/Academy_Awards",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Carved wood"
+ },
+ {
+  "id": "screen-41",
+  "theme": "Movies and TV",
+  "q": "How do Simpsons scripts usually write Homer's famous D'oh?",
+  "options": [
+   "Loud sigh",
+   "Annoyed grunt",
+   "Angry burp",
+   "Stupid noise"
+  ],
+  "answer": "Annoyed grunt",
+  "difficulty": 3,
+  "why": "The actor based the sound on an old comedy star, Jimmy Finlayson, who used it in 1929.",
+  "source": "https://en.wikipedia.org/wiki/D%27oh!",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Loud sigh"
+ },
+ {
+  "id": "screen-42",
+  "theme": "Movies and TV",
+  "q": "What was Mickey Mouse almost called?",
+  "options": [
+   "Maximilian",
+   "Mortimer",
+   "Marvin",
+   "Montgomery"
+  ],
+  "answer": "Mortimer",
+  "difficulty": 3,
+  "why": "Walt Disney had already chosen the name when his wife Lillian talked him out of it.",
+  "source": "https://en.wikipedia.org/wiki/Mickey_Mouse",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-43",
+  "theme": "Movies and TV",
+  "q": "What makes the time machine noise in Doctor Who?",
+  "options": [
+   "A key on piano strings",
+   "A saw on a metal pipe",
+   "A spoon on a radiator",
+   "A whistle in a bathtub"
+  ],
+  "answer": "A key on piano strings",
+  "difficulty": 3,
+  "why": "The key opened the home of the sound man's mother, and he later changed the tape speed.",
+  "source": "https://en.wikipedia.org/wiki/TARDIS",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-44",
+  "theme": "Movies and TV",
+  "q": "What was the very first Kermit puppet made from?",
+  "options": [
+   "A bath towel",
+   "An old coat",
+   "A pool table cover",
+   "A tennis bag"
+  ],
+  "answer": "An old coat",
+  "difficulty": 3,
+  "why": "It belonged to Jim Henson's mother, and the eyes were two halves of a ping pong ball.",
+  "source": "https://en.wikipedia.org/wiki/Kermit_the_Frog",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-45",
+  "theme": "Movies and TV",
+  "q": "Which famous scientist's features helped shape Yoda's face?",
+  "options": [
+   "Albert Einstein",
+   "Stephen Hawking",
+   "Charles Darwin",
+   "Isaac Newton"
+  ],
+  "answer": "Albert Einstein",
+  "difficulty": 3,
+  "why": "The puppet maker mixed them with his own, hoping they would make the character look wise.",
+  "source": "https://en.wikipedia.org/wiki/Yoda",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-46",
+  "theme": "Movies and TV",
+  "q": "What is A113, a code hidden in almost every Pixar movie?",
+  "options": [
+   "A highway exit",
+   "A computer",
+   "A classroom",
+   "A parking space"
+  ],
+  "answer": "A classroom",
+  "difficulty": 3,
+  "why": "Many top animators studied there in California, and they sneak the number in as a joke.",
+  "source": "https://en.wikipedia.org/wiki/A113",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A computer"
+ },
+ {
+  "id": "screen-47",
+  "theme": "Movies and TV",
+  "q": "What is the Emmy Award named after?",
+  "options": [
+   "A radio station",
+   "A silent film star",
+   "A founder's daughter",
+   "A TV camera tube"
+  ],
+  "answer": "A TV camera tube",
+  "difficulty": 3,
+  "why": "Engineers called the part an Immy, and the name was softened to suit the female statue.",
+  "source": "https://en.wikipedia.org/wiki/Emmy_Awards",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A founder's daughter"
+ },
+ {
+  "id": "screen-48",
+  "theme": "Movies and TV",
+  "q": "When were movie trailers originally shown?",
+  "options": [
+   "In shop windows",
+   "After the film",
+   "At the interval",
+   "On the radio"
+  ],
+  "answer": "After the film",
+  "difficulty": 3,
+  "why": "They trailed behind it, which gave them their name, but people kept leaving too early.",
+  "source": "https://en.wikipedia.org/wiki/Trailer_(promotion)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-49",
+  "theme": "Movies and TV",
+  "q": "What inspired the Vulcan hand salute in Star Trek?",
+  "options": [
+   "A Jewish blessing",
+   "A chess signal",
+   "A scout sign",
+   "A sailors' greeting"
+  ],
+  "answer": "A Jewish blessing",
+  "difficulty": 3,
+  "why": "Leonard Nimoy, who played Mr. Spock, had seen it in a synagogue as a boy.",
+  "source": "https://en.wikipedia.org/wiki/Vulcan_salute",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-50",
+  "theme": "Movies and TV",
+  "q": "What was rubbed on bass strings to make Godzilla's roar?",
+  "options": [
+   "A wooden spoon",
+   "A wet sponge",
+   "A rubber boot",
+   "A leather glove"
+  ],
+  "answer": "A leather glove",
+  "difficulty": 3,
+  "why": "The recording was then played back slowly, which made it sound like a huge beast.",
+  "source": "https://en.wikipedia.org/wiki/Godzilla_(1954_film)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-01",
+  "theme": "Sports",
+  "q": "What did players throw the ball into in the first basketball game?",
+  "options": [
+   "A laundry tub",
+   "A fishing net",
+   "A flour barrel",
+   "A peach basket"
+  ],
+  "answer": "A peach basket",
+  "difficulty": 1,
+  "why": "The bottom was left in at first, so someone had to fetch the ball after every score.",
+  "source": "https://en.wikipedia.org/wiki/Basketball",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-02",
+  "theme": "Sports",
+  "q": "What color jersey does the leader of the Tour de France wear?",
+  "options": [
+   "Green",
+   "Red",
+   "White",
+   "Yellow"
+  ],
+  "answer": "Yellow",
+  "difficulty": 1,
+  "why": "Its first wearer in 1919 complained that people along the road imitated canaries as he passed.",
+  "source": "https://en.wikipedia.org/wiki/General_classification_in_the_Tour_de_France",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-03",
+  "theme": "Sports",
+  "q": "What do bowlers call three strikes in a row?",
+  "options": [
+   "A royal flush",
+   "A triple crown",
+   "A turkey",
+   "A grand slam"
+  ],
+  "answer": "A turkey",
+  "difficulty": 1,
+  "why": "Four straight strikes are known as a hambone, a name invented by a sports commentator.",
+  "source": "https://en.wikipedia.org/wiki/Strike_(bowling)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-04",
+  "theme": "Sports",
+  "q": "What is a score of zero called in tennis?",
+  "options": [
+   "Duck",
+   "Love",
+   "Blank",
+   "Nil"
+  ],
+  "answer": "Love",
+  "difficulty": 1,
+  "why": "One theory traces it to the French word for egg, because an egg looks like a zero.",
+  "source": "https://en.wikipedia.org/wiki/Tennis_scoring_system",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-05",
+  "theme": "Sports",
+  "q": "What do Indianapolis 500 winners traditionally drink to celebrate?",
+  "options": [
+   "Lemonade",
+   "Root beer",
+   "Champagne",
+   "Milk"
+  ],
+  "answer": "Milk",
+  "difficulty": 1,
+  "why": "In 1993 Emerson Fittipaldi, who owned an orange grove, drank orange juice on television first.",
+  "source": "https://en.wikipedia.org/wiki/Indianapolis_500",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-06",
+  "theme": "Sports",
+  "q": "Who found soccer's stolen World Cup trophy in 1966?",
+  "options": [
+   "A schoolboy",
+   "A milkman",
+   "A taxi driver",
+   "A dog"
+  ],
+  "answer": "A dog",
+  "difficulty": 1,
+  "why": "A collie named Pickles was out for a walk and discovered it wrapped in newspaper.",
+  "source": "https://en.wikipedia.org/wiki/Pickles_(dog)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-07",
+  "theme": "Sports",
+  "q": "What color jacket does the winner of golf's Masters receive?",
+  "options": [
+   "Green",
+   "Blue",
+   "Gold",
+   "Red"
+  ],
+  "answer": "Green",
+  "difficulty": 1,
+  "why": "Club members had worn them since 1937, so that visitors could easily pick them out.",
+  "source": "https://en.wikipedia.org/wiki/Masters_Tournament",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-08",
+  "theme": "Sports",
+  "q": "What do racers chase down Cooper's Hill in England?",
+  "options": [
+   "A wheel of cheese",
+   "A greased pig",
+   "A rolling tire",
+   "A barrel of beer"
+  ],
+  "answer": "A wheel of cheese",
+  "difficulty": 1,
+  "why": "In 2023 the women's race was won by a Canadian who finished it unconscious.",
+  "source": "https://en.wikipedia.org/wiki/Cooper%27s_Hill_Cheese-Rolling_and_Wake",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-09",
+  "theme": "Sports",
+  "q": "What shape is a boxing ring?",
+  "options": [
+   "Octagon",
+   "Circle",
+   "Hexagon",
+   "Square"
+  ],
+  "answer": "Square",
+  "difficulty": 1,
+  "why": "The odd name goes back to fights held inside a rough circle drawn on the ground.",
+  "source": "https://en.wikipedia.org/wiki/Boxing_ring",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-10",
+  "theme": "Sports",
+  "q": "Why do golf balls have dimples?",
+  "options": [
+   "To be easier to find",
+   "To use less rubber",
+   "To fly farther",
+   "To float in water"
+  ],
+  "answer": "To fly farther",
+  "difficulty": 1,
+  "why": "Golfers had noticed that old balls full of nicks flew more reliably than smooth new ones.",
+  "source": "https://en.wikipedia.org/wiki/Golf_ball",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-11",
+  "theme": "Sports",
+  "q": "Which country's bobsled team inspired the movie Cool Runnings?",
+  "options": [
+   "Cuba",
+   "Fiji",
+   "Jamaica",
+   "Kenya"
+  ],
+  "answer": "Jamaica",
+  "difficulty": 1,
+  "why": "At the 1994 Winter Olympics, the same team finished ahead of the United States and Russia.",
+  "source": "https://en.wikipedia.org/wiki/Jamaica_national_bobsleigh_team",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-12",
+  "theme": "Sports",
+  "q": "What do New Zealand's All Blacks perform before a rugby match?",
+  "options": [
+   "A hula",
+   "A limbo",
+   "A sword dance",
+   "A haka"
+  ],
+  "answer": "A haka",
+  "difficulty": 1,
+  "why": "One called Ka Mate was composed by a chief who had escaped enemies by hiding in a pit.",
+  "source": "https://en.wikipedia.org/wiki/Haka_in_sports",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-13",
+  "theme": "Sports",
+  "q": "Which body part gets a \"cauliflower\" look from years of wrestling?",
+  "options": [
+   "The ear",
+   "The elbow",
+   "The nose",
+   "The knee"
+  ],
+  "answer": "The ear",
+  "difficulty": 1,
+  "why": "Hard knocks cut the cartilage off from its nutrients, so it dies and scars into lumps.",
+  "source": "https://en.wikipedia.org/wiki/Cauliflower_ear",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-14",
+  "theme": "Sports",
+  "q": "Which flowers cover the horse that wins the Kentucky Derby?",
+  "options": [
+   "Roses",
+   "Sunflowers",
+   "Lilies",
+   "Daisies"
+  ],
+  "answer": "Roses",
+  "difficulty": 1,
+  "why": "The winner's blanket is made with 554 red blooms, and the race is nicknamed after it.",
+  "source": "https://en.wikipedia.org/wiki/Kentucky_Derby",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-15",
+  "theme": "Sports",
+  "q": "What do athletes throw in the Scottish caber toss?",
+  "options": [
+   "A sack of oats",
+   "A tall wooden pole",
+   "A round boulder",
+   "An iron hammer"
+  ],
+  "answer": "A tall wooden pole",
+  "difficulty": 1,
+  "why": "The main goal is a clean flip end over end that lands pointing straight away.",
+  "source": "https://en.wikipedia.org/wiki/Caber_toss",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-16",
+  "theme": "Sports",
+  "q": "What do sumo wrestlers toss into the ring before a match?",
+  "options": [
+   "Flower petals",
+   "Salt",
+   "Rice",
+   "Coins"
+  ],
+  "answer": "Salt",
+  "difficulty": 1,
+  "why": "It stands for cleansing the ring, and the wrestlers also rinse their mouths with special water.",
+  "source": "https://en.wikipedia.org/wiki/Sumo",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-17",
+  "theme": "Sports",
+  "q": "What is the Green Monster at Boston's Fenway Park?",
+  "options": [
+   "A giant wall",
+   "A team mascot",
+   "A water slide",
+   "A hot dog stand"
+  ],
+  "answer": "A giant wall",
+  "difficulty": 1,
+  "why": "It was painted its famous color in 1947, and before that it was covered with advertisements.",
+  "source": "https://en.wikipedia.org/wiki/Green_Monster",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-18",
+  "theme": "Sports",
+  "q": "Which two sports make up the winter biathlon?",
+  "options": [
+   "Skating and archery",
+   "Sledding and skiing",
+   "Skiing and shooting",
+   "Curling and hockey"
+  ],
+  "answer": "Skiing and shooting",
+  "difficulty": 1,
+  "why": "Norwegian army ski contests in the 1700s had soldiers hit a target while racing at top speed.",
+  "source": "https://en.wikipedia.org/wiki/Biathlon",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-19",
+  "theme": "Sports",
+  "q": "Why did tennis bring in yellow balls in 1972?",
+  "options": [
+   "They stay cleaner",
+   "They cost less to make",
+   "They show up better on TV",
+   "They bounce higher"
+  ],
+  "answer": "They show up better on TV",
+  "difficulty": 2,
+  "why": "Wimbledon was slow to change and kept playing with white ones until 1986.",
+  "source": "https://en.wikipedia.org/wiki/Tennis_ball",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-20",
+  "theme": "Sports",
+  "q": "Muhammad Ali took up boxing after a thief stole what?",
+  "options": [
+   "His school lunch",
+   "His bicycle",
+   "His dog",
+   "His winter coat"
+  ],
+  "answer": "His bicycle",
+  "difficulty": 2,
+  "why": "He told a policeman he would whup the thief, and that officer happened to coach boxing.",
+  "source": "https://en.wikipedia.org/wiki/Muhammad_Ali",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-21",
+  "theme": "Sports",
+  "q": "What are modern Olympic gold medals mostly made of?",
+  "options": [
+   "Silver",
+   "Copper",
+   "Brass",
+   "Gold"
+  ],
+  "answer": "Silver",
+  "difficulty": 2,
+  "why": "The rules ask for just 6 grams of gold plating, and the last solid ones date from 1912.",
+  "source": "https://en.wikipedia.org/wiki/Olympic_medal",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "Gold"
+ },
+ {
+  "id": "sports-22",
+  "theme": "Sports",
+  "q": "Which sport was first called Mintonette?",
+  "options": [
+   "Ping-pong",
+   "Badminton",
+   "Volleyball",
+   "Water polo"
+  ],
+  "answer": "Volleyball",
+  "difficulty": 2,
+  "why": "Its inventor wanted a gentler game than basketball for the middle-aged businessmen at his YMCA.",
+  "source": "https://en.wikipedia.org/wiki/Volleyball",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "Badminton"
+ },
+ {
+  "id": "sports-23",
+  "theme": "Sports",
+  "q": "Which playground contest was an Olympic sport until 1920?",
+  "options": [
+   "Tug of war",
+   "Hopscotch",
+   "Dodgeball",
+   "Arm wrestling"
+  ],
+  "answer": "Tug of war",
+  "difficulty": 2,
+  "why": "London's police officers were so good at it that they won the gold medal in 1908.",
+  "source": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-24",
+  "theme": "Sports",
+  "q": "Why did a college football team invent the huddle in 1894?",
+  "options": [
+   "To say a team prayer",
+   "To hide their sign language",
+   "To keep warm in the snow",
+   "To hear over loud fans"
+  ],
+  "answer": "To hide their sign language",
+  "difficulty": 2,
+  "why": "The players at Gallaudet were deaf, and their quarterback feared that other deaf teams were stealing plays.",
+  "source": "https://en.wikipedia.org/wiki/Huddle",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-25",
+  "theme": "Sports",
+  "q": "What was Abebe Bikila missing when he won the 1960 Olympic marathon?",
+  "options": [
+   "His shirt",
+   "His coach",
+   "His race number",
+   "His shoes"
+  ],
+  "answer": "His shoes",
+  "difficulty": 2,
+  "why": "The new pair he bought in Rome gave him blisters, so he decided to leave them off.",
+  "source": "https://en.wikipedia.org/wiki/Abebe_Bikila",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-26",
+  "theme": "Sports",
+  "q": "How did Dick Fosbury go over the high jump bar in 1968?",
+  "options": [
+   "Sideways, like a hurdler",
+   "In a front flip",
+   "Backward and headfirst",
+   "Feetfirst, sitting up"
+  ],
+  "answer": "Backward and headfirst",
+  "difficulty": 2,
+  "why": "Landing on your back became safe only when soft foam replaced sawdust, sand and wood chips.",
+  "source": "https://en.wikipedia.org/wiki/Dick_Fosbury",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-27",
+  "theme": "Sports",
+  "q": "What did the scoreboard show for Nadia Comaneci's perfect 10 in 1976?",
+  "options": [
+   "0.10",
+   "0.00",
+   "1.00",
+   "9.99"
+  ],
+  "answer": "1.00",
+  "difficulty": 2,
+  "why": "The makers had been told a perfect score was impossible, so they never set it up for one.",
+  "source": "https://en.wikipedia.org/wiki/Nadia_Com%C4%83neci",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-28",
+  "theme": "Sports",
+  "q": "Which sport gave us the term \"hat trick\"?",
+  "options": [
+   "Horse racing",
+   "Bullfighting",
+   "Ice hockey",
+   "Cricket"
+  ],
+  "answer": "Cricket",
+  "difficulty": 2,
+  "why": "In 1858 fans passed around a collection and bought a real hat for a bowler named Stephenson.",
+  "source": "https://en.wikipedia.org/wiki/Hat-trick",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "Ice hockey"
+ },
+ {
+  "id": "sports-29",
+  "theme": "Sports",
+  "q": "Which basketball move did US colleges ban from 1967 to 1976?",
+  "options": [
+   "The hook shot",
+   "The slam dunk",
+   "The jump ball",
+   "The behind-the-back pass"
+  ],
+  "answer": "The slam dunk",
+  "difficulty": 2,
+  "why": "Many people blamed a very tall student star, who later became famous as Kareem Abdul-Jabbar.",
+  "source": "https://en.wikipedia.org/wiki/Slam_dunk",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-30",
+  "theme": "Sports",
+  "q": "What was blown up during a Chicago White Sox doubleheader in 1979?",
+  "options": [
+   "Old televisions",
+   "Losing bats",
+   "Parking tickets",
+   "Disco records"
+  ],
+  "answer": "Disco records",
+  "difficulty": 2,
+  "why": "Fans stormed the field afterward, and Chicago had to forfeit the second game of the day.",
+  "source": "https://en.wikipedia.org/wiki/Disco_Demolition_Night",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-31",
+  "theme": "Sports",
+  "q": "Which state's nickname gave the Los Angeles Lakers their name?",
+  "options": [
+   "California",
+   "Minnesota",
+   "Utah",
+   "Michigan"
+  ],
+  "answer": "Minnesota",
+  "difficulty": 2,
+  "why": "The team started out in Minneapolis and brought the name along when it moved in 1960.",
+  "source": "https://en.wikipedia.org/wiki/Los_Angeles_Lakers",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "common_wrong": "Michigan"
+ },
+ {
+  "id": "sports-32",
+  "theme": "Sports",
+  "q": "Why did Scotland's king ban golf in 1457?",
+  "options": [
+   "It distracted from archery",
+   "It was played on Sundays",
+   "It ruined farmland",
+   "It led to deadly brawls"
+  ],
+  "answer": "It distracted from archery",
+  "difficulty": 2,
+  "why": "The ban ended in 1502, when a later king, James the Fourth, became a golfer himself.",
+  "source": "https://en.wikipedia.org/wiki/Golf",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-33",
+  "theme": "Sports",
+  "q": "What is used to light the Olympic flame in Greece?",
+  "options": [
+   "Lava from a volcano",
+   "Sunlight and a mirror",
+   "A candle from a church",
+   "A flint and steel"
+  ],
+  "answer": "Sunlight and a mirror",
+  "difficulty": 2,
+  "why": "Clouds spoiled the 2024 ceremony, so a backup flame from an earlier rehearsal was used.",
+  "source": "https://en.wikipedia.org/wiki/Olympic_flame",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-34",
+  "theme": "Sports",
+  "q": "What inspired soccer's yellow and red cards?",
+  "options": [
+   "Autumn leaves",
+   "Traffic lights",
+   "Warning flags at sea",
+   "Playing cards"
+  ],
+  "answer": "Traffic lights",
+  "difficulty": 2,
+  "why": "Referee Ken Aston got the idea in his car, after a confusing World Cup match in 1966.",
+  "source": "https://en.wikipedia.org/wiki/Ken_Aston",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-35",
+  "theme": "Sports",
+  "q": "Stock car racing grew out of drivers secretly hauling what?",
+  "options": [
+   "Gold",
+   "Fireworks",
+   "Moonshine",
+   "Stolen tires"
+  ],
+  "answer": "Moonshine",
+  "difficulty": 2,
+  "why": "Their cars looked ordinary outside but hid souped-up engines and heavy-duty shock absorbers.",
+  "source": "https://en.wikipedia.org/wiki/Moonshine",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-36",
+  "theme": "Sports",
+  "q": "Which number did Major League Baseball retire for all teams in 1997?",
+  "options": [
+   "3",
+   "99",
+   "42",
+   "7"
+  ],
+  "answer": "42",
+  "difficulty": 2,
+  "why": "It honors Jackie Robinson, and every player has worn it on April 15 since 2009.",
+  "source": "https://en.wikipedia.org/wiki/Jackie_Robinson",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-37",
+  "theme": "Sports",
+  "q": "Which NFL team did the Pittsburgh Steelers merge with in 1943?",
+  "options": [
+   "Cleveland Browns",
+   "Philadelphia Eagles",
+   "New York Giants",
+   "Chicago Bears"
+  ],
+  "answer": "Philadelphia Eagles",
+  "difficulty": 2,
+  "why": "So many players had left for the war that the two played as one team, nicknamed the Steagles.",
+  "source": "https://en.wikipedia.org/wiki/Steagles",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-38",
+  "theme": "Sports",
+  "q": "What did soccer referees wave before they had whistles?",
+  "options": [
+   "Their hat",
+   "A small flag",
+   "A handkerchief",
+   "A walking stick"
+  ],
+  "answer": "A handkerchief",
+  "difficulty": 2,
+  "why": "One early whistle maker, Joseph Hudson of Birmingham, also supplied London's police force.",
+  "source": "https://en.wikipedia.org/wiki/Referee_(association_football)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-39",
+  "theme": "Sports",
+  "q": "When did Shizo Kanakuri finish the Olympic marathon he began in 1912?",
+  "options": [
+   "The next morning",
+   "9 months later",
+   "54 years later",
+   "3 days later"
+  ],
+  "answer": "54 years later",
+  "difficulty": 3,
+  "why": "He quit at a garden party, went home to Japan, and returned in 1967 to finish.",
+  "source": "https://en.wikipedia.org/wiki/Shizo_Kanakuri",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-40",
+  "theme": "Sports",
+  "q": "Which number did 3-foot-7 batter Eddie Gaedel wear in his 1951 game?",
+  "options": [
+   "One eighth",
+   "Double zero",
+   "One half",
+   "Ninety-nine"
+  ],
+  "answer": "One eighth",
+  "difficulty": 3,
+  "why": "He walked on four straight pitches, was swapped for a runner and never batted in the majors again.",
+  "source": "https://en.wikipedia.org/wiki/Eddie_Gaedel",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-41",
+  "theme": "Sports",
+  "q": "How did a Madagascar soccer team win 149 to 0 in 2002?",
+  "options": [
+   "Rivals played barefoot",
+   "Rivals scored own goals",
+   "Rivals went home early",
+   "Rivals sent children"
+  ],
+  "answer": "Rivals scored own goals",
+  "difficulty": 3,
+  "why": "The losers were protesting a referee's decision that had cost them the national title.",
+  "source": "https://en.wikipedia.org/wiki/AS_Adema_149%E2%80%930_SO_l%27Emyrne",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-42",
+  "theme": "Sports",
+  "q": "What did two Japanese pole vaulters do with their 1936 Olympic medals?",
+  "options": [
+   "Cut them in half",
+   "Buried them at sea",
+   "Melted them into a bell",
+   "Gave them to Jesse Owens"
+  ],
+  "answer": "Cut them in half",
+  "difficulty": 3,
+  "why": "A jeweler joined the pieces, so each friend kept a medal of part silver and part bronze.",
+  "source": "https://en.wikipedia.org/wiki/Shuhei_Nishida",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-43",
+  "theme": "Sports",
+  "q": "Which horse alone managed to beat the great Man o' War?",
+  "options": [
+   "Sir Barton",
+   "War Admiral",
+   "Seabiscuit",
+   "Upset"
+  ],
+  "answer": "Upset",
+  "difficulty": 3,
+  "why": "It happened at Saratoga in 1919, and Man o' War beat him in the Preakness a year later.",
+  "source": "https://en.wikipedia.org/wiki/Man_o%27_War",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-44",
+  "theme": "Sports",
+  "q": "Why were the 1956 Melbourne Olympics' horse events held in Sweden?",
+  "options": [
+   "A flooded racetrack",
+   "A shortage of hay",
+   "A horse flu outbreak",
+   "Animal quarantine rules"
+  ],
+  "answer": "Animal quarantine rules",
+  "difficulty": 3,
+  "why": "Australia refused to relax its six-month rule, so riders competed in Stockholm months before everyone else.",
+  "source": "https://en.wikipedia.org/wiki/Equestrian_events_at_the_1956_Summer_Olympics",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-45",
+  "theme": "Sports",
+  "q": "Who was named the winner of an ancient Olympic chariot race?",
+  "options": [
+   "The horses' owner",
+   "The lead horse",
+   "The chariot's builder",
+   "The chariot driver"
+  ],
+  "answer": "The horses' owner",
+  "difficulty": 3,
+  "why": "That is how a Spartan princess named Cynisca became the first woman to win at the Olympics.",
+  "source": "https://en.wikipedia.org/wiki/Ancient_Olympic_Games",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "The chariot driver"
+ },
+ {
+  "id": "sports-46",
+  "theme": "Sports",
+  "q": "Which TV movie cut off the ending of a 1968 Jets game?",
+  "options": [
+   "Cinderella",
+   "Heidi",
+   "Pinocchio",
+   "Peter Pan"
+  ],
+  "answer": "Heidi",
+  "difficulty": 3,
+  "why": "Viewers in the East missed two Oakland touchdowns in the final minute that turned the game around.",
+  "source": "https://en.wikipedia.org/wiki/Heidi_Game",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-47",
+  "theme": "Sports",
+  "q": "How many holes did a round at St Andrews have before 1764?",
+  "options": [
+   "12",
+   "22",
+   "18",
+   "9"
+  ],
+  "answer": "22",
+  "difficulty": 3,
+  "why": "Several holes were judged too short and combined, which left the eighteen that golfers play now.",
+  "source": "https://en.wikipedia.org/wiki/History_of_golf",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "18"
+ },
+ {
+  "id": "sports-48",
+  "theme": "Sports",
+  "q": "What did Billie Jean King give Bobby Riggs before their 1973 match?",
+  "options": [
+   "A squealing piglet",
+   "A baby's pacifier",
+   "A pair of glasses",
+   "A white flag"
+  ],
+  "answer": "A squealing piglet",
+  "difficulty": 3,
+  "why": "Riggs handed her a giant lollipop, and then he lost in three straight sets.",
+  "source": "https://en.wikipedia.org/wiki/Battle_of_the_Sexes_(tennis)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "sports-49",
+  "theme": "Sports",
+  "q": "In which city did the Harlem Globetrotters start out?",
+  "options": [
+   "Philadelphia",
+   "New York",
+   "Detroit",
+   "Chicago"
+  ],
+  "answer": "Chicago",
+  "difficulty": 3,
+  "why": "The founder picked Harlem for the name because it was seen as the center of Black American culture.",
+  "source": "https://en.wikipedia.org/wiki/Harlem_Globetrotters",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "New York"
+ },
+ {
+  "id": "sports-50",
+  "theme": "Sports",
+  "q": "What did 1900 Olympic swimmers climb over in an obstacle race?",
+  "options": [
+   "A row of boats",
+   "A brick wall",
+   "A pile of barrels",
+   "A wooden bridge"
+  ],
+  "answer": "A row of boats",
+  "difficulty": 3,
+  "why": "The course in the River Seine also had a pole to clear and more boats to swim under.",
+  "source": "https://en.wikipedia.org/wiki/Swimming_at_the_1900_Summer_Olympics_%E2%80%93_Men%27s_200_metre_obstacle_event",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Swimming_at_the_1900_Summer_Olympics"
+ },
+ {
+  "id": "everyday-01",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which food once worked as a pencil eraser?",
+  "options": [
+   "Cheese",
+   "Bread",
+   "Banana",
+   "Rice"
+  ],
+  "answer": "Bread",
+  "difficulty": 1,
+  "why": "Edward Nairne said he found rubber's talent by grabbing a piece instead of his usual breadcrumbs.",
+  "source": "https://en.wikipedia.org/wiki/Eraser",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-02",
+  "theme": "Inventions and Everyday Things",
+  "q": "Why do many Bic pens have a hole in the cap?",
+  "options": [
+   "To save on plastic",
+   "To hang it on a string",
+   "To help the ink dry",
+   "To make choking less deadly"
+  ],
+  "answer": "To make choking less deadly",
+  "difficulty": 1,
+  "why": "Another tiny hole, in the barrel, keeps the air pressure equal inside and outside the pen.",
+  "source": "https://en.wikipedia.org/wiki/Bic_Cristal",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-03",
+  "theme": "Inventions and Everyday Things",
+  "q": "What were Kleenex tissues first sold for in 1924?",
+  "options": [
+   "Cleaning eyeglasses",
+   "Removing face cream",
+   "Wrapping gifts",
+   "Drying dishes"
+  ],
+  "answer": "Removing face cream",
+  "difficulty": 1,
+  "why": "The thin crepe paper behind them grew out of a gas mask filter from the First World War.",
+  "source": "https://en.wikipedia.org/wiki/Kleenex",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-04",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was missing from the first Mr. Potato Head kits?",
+  "options": [
+   "A nose",
+   "A body",
+   "A hat",
+   "Any eyes"
+  ],
+  "answer": "A body",
+  "difficulty": 1,
+  "why": "Kids pushed the plastic parts into real vegetables until Hasbro added a plastic potato in 1964.",
+  "source": "https://en.wikipedia.org/wiki/Mr._Potato_Head",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-05",
+  "theme": "Inventions and Everyday Things",
+  "q": "What were early umbrellas mainly used for?",
+  "options": [
+   "Catching rainwater",
+   "Shelter from snow",
+   "Hiding from enemies",
+   "Shade from the sun"
+  ],
+  "answer": "Shade from the sun",
+  "difficulty": 1,
+  "why": "The name grew out of umbra, the Latin word for shadow.",
+  "source": "https://en.wikipedia.org/wiki/Umbrella",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-06",
+  "theme": "Inventions and Everyday Things",
+  "q": "Why do clock hands turn clockwise?",
+  "options": [
+   "They copy water wheels",
+   "They copy sundial shadows",
+   "They copy windmill sails",
+   "They copy the Moon's path"
+  ],
+  "answer": "They copy sundial shadows",
+  "difficulty": 1,
+  "why": "The first clocks with hands were built north of the equator, where the Sun's shadow sweeps that way.",
+  "source": "https://en.wikipedia.org/wiki/Clockwise",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-07",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did a knocker-up do for British workers?",
+  "options": [
+   "Cooked their lunch",
+   "Carried their tools",
+   "Woke them in the morning",
+   "Repaired their boots"
+  ],
+  "answer": "Woke them in the morning",
+  "difficulty": 1,
+  "why": "Mary Smith of East London was photographed in 1931 waking people with a pea-shooter.",
+  "source": "https://en.wikipedia.org/wiki/Knocker-up",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-08",
+  "theme": "Inventions and Everyday Things",
+  "q": "What color is an airplane's black box?",
+  "options": [
+   "Dark green",
+   "Sky blue",
+   "Jet black",
+   "Bright orange"
+  ],
+  "answer": "Bright orange",
+  "difficulty": 1,
+  "why": "One part logs dozens of flight readings, several times every second, while another captures sounds in the cockpit.",
+  "source": "https://en.wikipedia.org/wiki/Flight_recorder",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-09",
+  "theme": "Inventions and Everyday Things",
+  "q": "How did Alexander Graham Bell want people to answer the phone?",
+  "options": [
+   "Greetings",
+   "Ahoy",
+   "Good day",
+   "Speak"
+  ],
+  "answer": "Ahoy",
+  "difficulty": 1,
+  "why": "Sailors used the word to hail each other, but Thomas Edison's idea of saying hello won.",
+  "source": "https://en.wikipedia.org/wiki/Ahoy_(greeting)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-10",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which toy began with a spring falling off a shelf?",
+  "options": [
+   "The pogo stick",
+   "The Slinky",
+   "The yo-yo",
+   "The jack-in-the-box"
+  ],
+  "answer": "The Slinky",
+  "difficulty": 1,
+  "why": "Naval engineer Richard James then spent about a year testing steel wire until one would walk.",
+  "source": "https://en.wikipedia.org/wiki/Slinky",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-11",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did the first jigsaw puzzles show?",
+  "options": [
+   "Kings",
+   "Castles",
+   "Maps",
+   "Wild animals"
+  ],
+  "answer": "Maps",
+  "difficulty": 1,
+  "why": "A London mapmaker cut countries apart around 1760, so students could learn geography by rebuilding the world.",
+  "source": "https://en.wikipedia.org/wiki/Jigsaw_puzzle",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-12",
+  "theme": "Inventions and Everyday Things",
+  "q": "How did people separate the first postage stamps?",
+  "options": [
+   "By peeling them",
+   "By wetting them",
+   "With a hot wire",
+   "With scissors"
+  ],
+  "answer": "With scissors",
+  "difficulty": 1,
+  "why": "Britain began using them in 1840, and saw no need to print the country's name on them.",
+  "source": "https://en.wikipedia.org/wiki/Postage_stamp",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-13",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which old object do many save icons show?",
+  "options": [
+   "A typewriter",
+   "A floppy disk",
+   "A cassette tape",
+   "A filing cabinet"
+  ],
+  "answer": "A floppy disk",
+  "difficulty": 1,
+  "why": "IBM's first ones, from 1971, were eight inches wide, too big for most pockets.",
+  "source": "https://en.wikipedia.org/wiki/Floppy_disk",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-14",
+  "theme": "Inventions and Everyday Things",
+  "q": "What kind of ruler was Bluetooth named after?",
+  "options": [
+   "A Mongol khan",
+   "A Viking king",
+   "A Russian czar",
+   "A Roman emperor"
+  ],
+  "answer": "A Viking king",
+  "difficulty": 1,
+  "why": "The logo joins two runes, the initials of Harald Bluetooth, who ruled Denmark in the 900s.",
+  "source": "https://en.wikipedia.org/wiki/Bluetooth",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-15",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did Colgate sell its first toothpaste in?",
+  "options": [
+   "Glass jars",
+   "Wooden boxes",
+   "Leather pouches",
+   "Paper bags"
+  ],
+  "answer": "Glass jars",
+  "difficulty": 1,
+  "why": "The company started out selling soap, and it did not switch to tubes until 1896.",
+  "source": "https://en.wikipedia.org/wiki/Colgate_(toothpaste)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-16",
+  "theme": "Inventions and Everyday Things",
+  "q": "What were the first toothbrush bristles made of?",
+  "options": [
+   "Bird feathers",
+   "Pig hair",
+   "Cat whiskers",
+   "Dried grass"
+  ],
+  "answer": "Pig hair",
+  "difficulty": 1,
+  "why": "Chinese makers liked animals from cold places like Siberia, because their hair grew firmer there.",
+  "source": "https://en.wikipedia.org/wiki/Toothbrush",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-17",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which animal gave shiny reflectors in the road their name?",
+  "options": [
+   "The cat",
+   "The wolf",
+   "The owl",
+   "The fox"
+  ],
+  "answer": "The cat",
+  "difficulty": 1,
+  "why": "When a tire presses one down, a rubber wiper inside wipes its shiny eyes clean.",
+  "source": "https://en.wikipedia.org/wiki/Cat's_eye_(road)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-18",
+  "theme": "Inventions and Everyday Things",
+  "q": "What does the Q in Q-tips stand for?",
+  "options": [
+   "Quality",
+   "Quiet",
+   "Quick",
+   "Queen"
+  ],
+  "answer": "Quality",
+  "difficulty": 1,
+  "why": "The inventor got the idea from watching his wife stick cotton onto toothpicks for their baby.",
+  "source": "https://en.wikipedia.org/wiki/Cotton_swab",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-19",
+  "theme": "Inventions and Everyday Things",
+  "q": "Who mostly wore the first wristwatches?",
+  "options": [
+   "Pilots",
+   "Soldiers",
+   "Sailors",
+   "Women"
+  ],
+  "answer": "Women",
+  "difficulty": 2,
+  "why": "Josephine de Beauharnais got a bracelet watch in 1806, while men kept using pocket watches until the 1900s.",
+  "source": "https://en.wikipedia.org/wiki/Wristwatch",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-20",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did the very first phone book leave out?",
+  "options": [
+   "Any numbers to call",
+   "People's names",
+   "The city's name",
+   "Business names"
+  ],
+  "answer": "Any numbers to call",
+  "difficulty": 2,
+  "why": "The 1878 list from New Haven, Connecticut, was one piece of cardboard with only 50 entries.",
+  "source": "https://en.wikipedia.org/wiki/Telephone_directory",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-21",
+  "theme": "Inventions and Everyday Things",
+  "q": "Where did Bertha Benz buy fuel on the first long car trip?",
+  "options": [
+   "At a bakery",
+   "At a pharmacy",
+   "At a blacksmith's",
+   "At a train station"
+  ],
+  "answer": "At a pharmacy",
+  "difficulty": 2,
+  "why": "Along the way in 1888, she unblocked a fuel line with her hat pin.",
+  "source": "https://en.wikipedia.org/wiki/Bertha_Benz",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-22",
+  "theme": "Inventions and Everyday Things",
+  "q": "What is the meaning behind the name Crayola?",
+  "options": [
+   "Oily chalk",
+   "Bright colors",
+   "Happy hands",
+   "Little pencils"
+  ],
+  "answer": "Oily chalk",
+  "difficulty": 2,
+  "why": "Former schoolteacher Alice Binney made it up in 1903, borrowing from French, for her husband's wax crayons.",
+  "source": "https://en.wikipedia.org/wiki/Crayola",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-23",
+  "theme": "Inventions and Everyday Things",
+  "q": "Why did judges in old China wear smoky quartz glasses?",
+  "options": [
+   "To hide their expressions",
+   "To read small print",
+   "To block candle smoke",
+   "To look much older"
+  ],
+  "answer": "To hide their expressions",
+  "difficulty": 2,
+  "why": "The dark lenses had a name meaning dark clouds, and they did nothing to correct eyesight.",
+  "source": "https://en.wikipedia.org/wiki/Sunglasses",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-24",
+  "theme": "Inventions and Everyday Things",
+  "q": "What gave the inventor of the lava lamp his idea?",
+  "options": [
+   "A volcano film",
+   "A fish tank",
+   "A melting candle",
+   "An egg timer"
+  ],
+  "answer": "An egg timer",
+  "difficulty": 2,
+  "why": "The homemade gadget, built from a cocktail shaker, was bubbling away on a pub stove.",
+  "source": "https://en.wikipedia.org/wiki/Lava_lamp",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-25",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which workers was masking tape invented to help?",
+  "options": [
+   "Bookbinders",
+   "Electricians",
+   "Dressmakers",
+   "Car painters"
+  ],
+  "answer": "Car painters",
+  "difficulty": 2,
+  "why": "Their old tape was too strong, so pulling it off ripped away fresh color too.",
+  "source": "https://en.wikipedia.org/wiki/Masking_tape",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-26",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did many shoe stores once use to check the fit?",
+  "options": [
+   "X-ray machines",
+   "Plaster casts",
+   "Wax molds",
+   "Footprints in sand"
+  ],
+  "answer": "X-ray machines",
+  "difficulty": 2,
+  "why": "Customers and parents could peer through viewing holes and watch the toe bones wiggle inside the shoe.",
+  "source": "https://en.wikipedia.org/wiki/Shoe-fitting_fluoroscope",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-27",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which kitchen appliance did Albert Einstein co-invent?",
+  "options": [
+   "A pressure cooker",
+   "A toaster",
+   "A blender",
+   "A refrigerator"
+  ],
+  "answer": "A refrigerator",
+  "difficulty": 2,
+  "why": "He was moved by news of a Berlin family killed by toxic fumes from a leaking one.",
+  "source": "https://en.wikipedia.org/wiki/Einstein_refrigerator",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-28",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did Liquid Paper's inventor use to mix early batches?",
+  "options": [
+   "A kitchen blender",
+   "A washing machine",
+   "A cocktail shaker",
+   "A paint mixer"
+  ],
+  "answer": "A kitchen blender",
+  "difficulty": 2,
+  "why": "Bette Nesmith Graham was a secretary, and her son Michael later joined The Monkees.",
+  "source": "https://en.wikipedia.org/wiki/Bette_Nesmith_Graham",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-29",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did Marion Donovan turn into a waterproof diaper cover?",
+  "options": [
+   "A shower curtain",
+   "A raincoat",
+   "A rubber boot",
+   "A tent"
+  ],
+  "answer": "A shower curtain",
+  "difficulty": 2,
+  "why": "She named her invention the Boater, because it helped babies stay afloat.",
+  "source": "https://en.wikipedia.org/wiki/Marion_Donovan",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-30",
+  "theme": "Inventions and Everyday Things",
+  "q": "Why did old silver and gold coins get ridged edges?",
+  "options": [
+   "To keep coins from sticking",
+   "To help coins roll straight",
+   "To stop people stealing metal",
+   "To make coins ring louder"
+  ],
+  "answer": "To stop people stealing metal",
+  "difficulty": 2,
+  "why": "Crooks shaved metal off smooth coins, but shaving a ridged one would destroy its pattern.",
+  "source": "https://en.wikipedia.org/wiki/Reeding",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Methods_of_coin_debasement"
+ },
+ {
+  "id": "everyday-31",
+  "theme": "Inventions and Everyday Things",
+  "q": "Where did a barcode inventor first draw his lines?",
+  "options": [
+   "On a foggy window",
+   "On a napkin",
+   "In beach sand",
+   "In fresh snow"
+  ],
+  "answer": "In beach sand",
+  "difficulty": 2,
+  "why": "He was stretching the dots and dashes of Morse code into thin and thick bars.",
+  "source": "https://en.wikipedia.org/wiki/Barcode",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-32",
+  "theme": "Inventions and Everyday Things",
+  "q": "Who got the first handheld cell phone call in 1973?",
+  "options": [
+   "The New York mayor",
+   "The US president",
+   "The inventor's mother",
+   "A rival engineer"
+  ],
+  "answer": "A rival engineer",
+  "difficulty": 2,
+  "why": "Martin Cooper made it from a New York sidewalk, on a phone weighing more than two pounds.",
+  "source": "https://en.wikipedia.org/wiki/Martin_Cooper_(inventor)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-33",
+  "theme": "Inventions and Everyday Things",
+  "q": "Where did a light bulb mark 100 years of use in 2001?",
+  "options": [
+   "In a train tunnel",
+   "In a lighthouse",
+   "In a fire station",
+   "In a castle"
+  ],
+  "answer": "In a fire station",
+  "difficulty": 2,
+  "why": "The hand-blown bulb in California got a birthday party with a barbecue and live music.",
+  "source": "https://en.wikipedia.org/wiki/Centennial_Light",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-34",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was unusual about the inventor of cruise control?",
+  "options": [
+   "He was a priest",
+   "He never saw a car",
+   "He was blind",
+   "He hated machines"
+  ],
+  "answer": "He was blind",
+  "difficulty": 2,
+  "why": "As the story goes, Ralph Teetor was annoyed by a lawyer who slowed down whenever he talked.",
+  "source": "https://en.wikipedia.org/wiki/Ralph_Teetor",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-35",
+  "theme": "Inventions and Everyday Things",
+  "q": "Why did one cash machine inventor settle on four-digit codes?",
+  "options": [
+   "Longer codes cost more",
+   "Early keypads were tiny",
+   "Safes used four numbers",
+   "His wife forgot longer ones"
+  ],
+  "answer": "His wife forgot longer ones",
+  "difficulty": 2,
+  "why": "John Shepherd-Barron first proposed six digits, and he based the machine on chocolate bar dispensers.",
+  "source": "https://en.wikipedia.org/wiki/John_Shepherd-Barron",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-36",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did people in Norway wear to defy Nazi rule?",
+  "options": [
+   "Paper clips",
+   "Bottle caps",
+   "Wooden spoons",
+   "Safety pins"
+  ],
+  "answer": "Paper clips",
+  "difficulty": 2,
+  "why": "They meant we are bound together, and wearing them was soon banned.",
+  "source": "https://en.wikipedia.org/wiki/Paper_clip",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-37",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did an early roller skate inventor crash into at a party?",
+  "options": [
+   "A fountain",
+   "A mirror",
+   "A wedding cake",
+   "A piano"
+  ],
+  "answer": "A mirror",
+  "difficulty": 2,
+  "why": "John Joseph Merlin was playing the violin as he rolled along, and he smashed that too.",
+  "source": "https://en.wikipedia.org/wiki/John_Joseph_Merlin",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-38",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was the device that led to smoke detectors meant to find?",
+  "options": [
+   "Earthquakes",
+   "Gold dust",
+   "Poison gas",
+   "Radio waves"
+  ],
+  "answer": "Poison gas",
+  "difficulty": 2,
+  "why": "Walter Jaeger thought it had failed, until he lit a cigarette and saw the meter move.",
+  "source": "https://en.wikipedia.org/wiki/Smoke_detector",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-39",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did 100 degrees mean on Celsius's original scale?",
+  "options": [
+   "Butter melting",
+   "Water boiling",
+   "Water freezing",
+   "Healthy body heat"
+  ],
+  "answer": "Water freezing",
+  "difficulty": 3,
+  "why": "He set boiling at zero, and the scale was flipped around the time he died in 1744.",
+  "source": "https://en.wikipedia.org/wiki/Celsius",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Water boiling"
+ },
+ {
+  "id": "everyday-40",
+  "theme": "Inventions and Everyday Things",
+  "q": "What color were official US stop signs from 1924 to 1954?",
+  "options": [
+   "Blue",
+   "White",
+   "Green",
+   "Yellow"
+  ],
+  "answer": "Yellow",
+  "difficulty": 3,
+  "why": "Sign makers had no red material back then that could resist fading in the weather.",
+  "source": "https://en.wikipedia.org/wiki/Stop_sign",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "White"
+ },
+ {
+  "id": "everyday-41",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did the Swiss Army's original 1891 soldier knife lack?",
+  "options": [
+   "A can opener",
+   "A corkscrew",
+   "A main blade",
+   "A screwdriver"
+  ],
+  "answer": "A corkscrew",
+  "difficulty": 3,
+  "why": "An 1897 version for officers added one, but the Swiss military never ordered it.",
+  "source": "https://en.wikipedia.org/wiki/Swiss_Army_knife",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A screwdriver"
+ },
+ {
+  "id": "everyday-42",
+  "theme": "Inventions and Everyday Things",
+  "q": "What on a steamship inspired the first cash register?",
+  "options": [
+   "A propeller counter",
+   "A cabin bell",
+   "A coal scale",
+   "A wind gauge"
+  ],
+  "answer": "A propeller counter",
+  "difficulty": 3,
+  "why": "Saloon owner James Ritty wanted to catch workers who were pocketing his customers' money.",
+  "source": "https://en.wikipedia.org/wiki/Cash_register",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-43",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which everyday thing did France name after Eugene Poubelle?",
+  "options": [
+   "The doorbell",
+   "The umbrella",
+   "The trash can",
+   "The street lamp"
+  ],
+  "answer": "The trash can",
+  "difficulty": 3,
+  "why": "In 1884 he made Paris landlords supply three, so people could sort food scraps, paper and crockery.",
+  "source": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Poubelle",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-44",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was odd about an American alarm clock built in 1787?",
+  "options": [
+   "It only rang at 4 a.m.",
+   "It only rang on Sundays",
+   "It took 12 hours to wind",
+   "It had no hands"
+  ],
+  "answer": "It only rang at 4 a.m.",
+  "difficulty": 3,
+  "why": "Levi Hutchins, a New Hampshire clockmaker, built it only for himself, to get up for his job.",
+  "source": "https://en.wikipedia.org/wiki/Alarm_clock",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-45",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was a teenager trying to make when he found purple dye?",
+  "options": [
+   "Rat poison",
+   "Invisible ink",
+   "Malaria medicine",
+   "Scented soap"
+  ],
+  "answer": "Malaria medicine",
+  "difficulty": 3,
+  "why": "William Perkin was 18, working in a crude home lab in London over Easter break.",
+  "source": "https://en.wikipedia.org/wiki/William_Henry_Perkin",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-46",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was Harry Brearley improving when he found stainless steel?",
+  "options": [
+   "Ship hulls",
+   "Gun barrels",
+   "Railway tracks",
+   "Kitchen knives"
+  ],
+  "answer": "Gun barrels",
+  "difficulty": 3,
+  "why": "He came from Sheffield, a city famous for cutlery, and soon saw its use for knives.",
+  "source": "https://en.wikipedia.org/wiki/Harry_Brearley",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Kitchen knives"
+ },
+ {
+  "id": "everyday-47",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which business got Willis Carrier's first air conditioner?",
+  "options": [
+   "A movie theater",
+   "A chocolate factory",
+   "A hospital",
+   "A printing company"
+  ],
+  "answer": "A printing company",
+  "difficulty": 3,
+  "why": "Humid summer air made its paper swell and shrink, which spoiled pictures printed in several colors.",
+  "source": "https://en.wikipedia.org/wiki/Willis_Carrier",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A movie theater"
+ },
+ {
+  "id": "everyday-48",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was the compass first used for in ancient China?",
+  "options": [
+   "Fortune telling",
+   "Mapping deserts",
+   "Finding buried iron",
+   "Steering ships"
+  ],
+  "answer": "Fortune telling",
+  "difficulty": 3,
+  "why": "More than a thousand years went by before Chinese travelers began finding their way with it.",
+  "source": "https://en.wikipedia.org/wiki/Compass",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Steering ships"
+ },
+ {
+  "id": "everyday-49",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did an ancient coin machine described by Hero give out?",
+  "options": [
+   "Clay toys",
+   "Lamp oil",
+   "Holy water",
+   "Bread rolls"
+  ],
+  "answer": "Holy water",
+  "difficulty": 3,
+  "why": "The coin's weight tipped a lever that opened a valve, until the coin slid off.",
+  "source": "https://en.wikipedia.org/wiki/Vending_machine",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-50",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did the Jacuzzi brothers make long before hot tubs?",
+  "options": [
+   "Church bells",
+   "Fire trucks",
+   "Airplane propellers",
+   "Pasta machines"
+  ],
+  "answer": "Airplane propellers",
+  "difficulty": 3,
+  "why": "The bubbling bath came from a pump built in 1948 to ease a boy's arthritis.",
+  "source": "https://en.wikipedia.org/wiki/Jacuzzi",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
  }
 ]
