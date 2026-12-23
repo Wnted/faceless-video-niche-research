@@ -32,47 +32,97 @@
     {
      "text": "Voyager 1 left the Earth in 1977. It was built to visit Jupiter and Saturn, and then it simply never stopped.",
      "visual": "rocket launch",
-     "visual2": "planet saturn"
+     "visual2": "planet saturn",
+     "clips": [
+      "pb:228",
+      "pb:161333",
+      "pb:8"
+     ],
+     "hook_clips": [
+      "pb:385798",
+      "pb:20042",
+      "pb:389188"
+     ]
     },
     {
      "text": "On the eighteenth of November 2026, it reached a strange milestone. It was one light day from home.",
      "visual": "deep space",
-     "visual2": "clock ticking"
+     "visual2": "clock ticking",
+     "clips": [
+      "pb:134308",
+      "pb:43295",
+      "pb:215697"
+     ]
     },
     {
      "text": "That means a radio signal, moving at the speed of light, needs a full day to get there.",
      "visual": "radio antenna",
-     "visual2": "satellite dish"
+     "visual2": "satellite dish",
+     "clips": [
+      "pb:179775",
+      "pb:42065",
+      "pb:40041"
+     ]
     },
     {
      "text": "Say good morning to Voyager on Monday, and the reply arrives on Wednesday.",
      "visual": "calendar pages",
-     "visual2": "satellite dish"
+     "visual2": "satellite dish",
+     "clips": [
+      "pb:197974",
+      "pb:144178",
+      "pb:197973"
+     ]
     },
     {
      "text": "The distance is about sixteen billion miles. And it grows by roughly 38,000 miles every hour.",
      "visual": "odometer",
-     "visual2": "starry sky"
+     "visual2": "starry sky",
+     "clips": [
+      "pb:123264",
+      "pb:169951",
+      "pb:96786"
+     ]
     },
     {
      "text": "At that speed you could fly from New York to London in about five and a half minutes.",
      "visual": "airplane window sky",
-     "visual2": "city aerial"
+     "visual2": "city aerial",
+     "clips": [
+      "pb:995",
+      "pb:91744",
+      "pb:4193"
+     ]
     },
     {
      "text": "So what does it see out there? Nothing. Its cameras have been switched off since 1990.",
      "visual": "old camera",
-     "visual2": "black screen"
+     "visual2": "black screen",
+     "clips": [
+      "pb:5598",
+      "pb:133518",
+      "pb:136726"
+     ]
     },
     {
      "text": "Voyager is a traveler in the dark. But it can still feel, and it can still listen.",
      "visual": "radio waves",
-     "visual2": "dark night sky"
+     "visual2": "dark night sky",
+     "clips": [
+      "pb:219221",
+      "pb:183279",
+      "pb:142815"
+     ]
     },
     {
      "text": "And what it hears tells us that the space between the stars is not empty at all.",
      "visual": "milky way",
-     "visual2": "radio waves"
+     "visual2": "radio waves",
+     "clips": [
+      "pb:19641",
+      "pb:156078",
+      "pb:134308"
+     ]
     }
    ]
   },
@@ -82,67 +132,130 @@
     {
      "text": "To understand where Voyager is, you first need to know what it left behind.",
      "visual": "solar system",
-     "visual2": "planet earth"
+     "visual2": "planet earth",
+     "clips": [
+      "pb:37695",
+      "pb:145367",
+      "pb:281915"
+     ]
     },
     {
      "text": "The Sun does not only shine. It also blows. A stream of electric particles leaves it in every direction, all the time.",
      "visual": "sun close up",
-     "visual2": "solar flare"
+     "visual2": "solar flare",
+     "clips": [
+      "pb:2172",
+      "pb:44698",
+      "pb:186849"
+     ]
     },
     {
      "text": "That stream is called the solar wind, and it inflates a giant bubble around the Sun and all the planets.",
      "visual": "soap bubble",
-     "visual2": "solar system"
+     "visual2": "solar system",
+     "clips": [
+      "pb:7141",
+      "pb:131468",
+      "pb:150344"
+     ]
     },
     {
      "text": "Think of water from a tap, hitting the bottom of a sink. It spreads out in a smooth, fast sheet.",
      "visual": "water tap sink",
-     "visual2": "water splash"
+     "visual2": "water splash",
+     "clips": [
+      "pb:25310",
+      "pb:15133",
+      "pb:2805"
+     ]
     },
     {
      "text": "Then, some way out, it piles up into a rough ring, where the rest of the water pushes back.",
      "visual": "water splash",
-     "visual2": "kitchen sink water"
+     "visual2": "kitchen sink water",
+     "clips": [
+      "pb:25310",
+      "pb:38116",
+      "pb:15133"
+     ]
     },
     {
      "text": "The bubble has an edge as well. It is where the wind from the Sun is too weak to push any farther.",
      "visual": "soap bubble",
-     "visual2": "sun close up"
+     "visual2": "sun close up",
+     "clips": [
+      "pb:7101",
+      "pb:24859",
+      "pb:63160"
+     ]
     },
     {
      "text": "On the twenty fifth of August 2012, Voyager 1 went through that edge. Nothing made by people had ever done that before.",
      "visual": "deep space",
-     "visual2": "space probe"
+     "visual2": "voyager spacecraft",
+     "clips": [
+      "pb:121799",
+      "pb:385798",
+      "pb:215697"
+     ]
     },
     {
      "text": "There was no wall and no flash. In fact, for months the scientists could not agree that it had happened.",
      "visual": "scientists talking",
-     "visual2": "control room"
+     "visual2": "control room",
+     "clips": [
+      "pb:197485",
+      "pb:27706",
+      "pb:29342"
+     ]
     },
     {
      "text": "The instrument that could have told them directly had stopped working in 1980.",
      "visual": "old electronics",
-     "visual2": "broken machine"
+     "visual2": "broken machine",
+     "clips": [
+      "pb:118787",
+      "pb:8453",
+      "pb:99047"
+     ]
     },
     {
      "text": "What saved the day was a storm on the Sun.",
      "visual": "solar flare",
-     "visual2": "sun close up"
+     "visual2": "sun close up",
+     "clips": [
+      "pb:54074"
+     ]
     },
     {
      "text": "In March 2012 the Sun threw out a huge burst of energy. Thirteen months later, it reached Voyager.",
      "visual": "solar flare",
-     "visual2": "calendar pages"
+     "visual2": "calendar pages",
+     "clips": [
+      "pb:56995",
+      "pb:9085",
+      "pb:2172"
+     ]
     },
     {
      "text": "The burst made the gas around the spacecraft ring like a bell. And from the pitch, you can work out how thick the gas is.",
      "visual": "church bell",
-     "visual2": "sound waves"
+     "visual2": "sound waves",
+     "clips": [
+      "pb:133840",
+      "pb:209885",
+      "pb:49381"
+     ]
     },
     {
      "text": "It was about 40 times denser than inside the bubble. Voyager was not in the Sun's wind any more. It was out in the space between the stars.",
      "visual": "milky way",
-     "visual2": "deep space"
+     "visual2": "deep space",
+     "clips": [
+      "pb:19641",
+      "pb:133518",
+      "pb:169951"
+     ]
     }
    ]
   },
@@ -152,52 +265,101 @@
     {
      "text": "So that is the first answer. Voyager is flying through gas.",
      "visual": "gas clouds space",
-     "visual2": "space probe"
+     "visual2": "voyager spacecraft",
+     "clips": [
+      "pb:215696",
+      "pb:20042"
+     ]
     },
     {
      "text": "But the word gas may give you the wrong picture. You could not feel it, see it or breathe it.",
      "visual": "dark night sky",
-     "visual2": "fog light"
+     "visual2": "fog light",
+     "clips": [
+      "pb:234080",
+      "pb:30222",
+      "pb:202877"
+     ]
     },
     {
      "text": "The atoms in it have been torn apart into electrons and bare cores. That kind of electric gas is called a plasma.",
      "visual": "plasma ball",
-     "visual2": "lightning"
+     "visual2": "lightning",
+     "clips": [
+      "pb:91765",
+      "pb:28067",
+      "pb:192647"
+     ]
     },
     {
      "text": "You have seen plasma before. It is what glows inside a neon sign, and it is what a lightning bolt is made of.",
      "visual": "neon sign",
-     "visual2": "lightning"
+     "visual2": "lightning",
+     "clips": [
+      "pb:32021",
+      "pb:16160",
+      "pb:79584"
+     ]
     },
     {
      "text": "Out there, it is almost unbelievably thin. In the latest measurements there are about 147 electrons in every litre of space.",
      "visual": "laboratory flask",
-     "visual2": "deep space"
+     "visual2": "deep space",
+     "clips": [
+      "pb:197483",
+      "pb:121799",
+      "pb:216233"
+     ]
     },
     {
      "text": "A litre of the air in your room has more than twenty thousand billion billion molecules.",
      "visual": "glass bottle",
-     "visual2": "living room window"
+     "visual2": "living room window",
+     "clips": [
+      "pb:4315",
+      "pb:229639",
+      "pb:209665"
+     ]
     },
     {
      "text": "Here is a way to feel that. Take one normal breath, about half a litre of air.",
      "visual": "person breathing outdoors",
-     "visual2": "person breathing"
+     "visual2": "person breathing",
+     "clips": [
+      "pb:184538",
+      "pb:1049",
+      "pb:184539"
+     ]
     },
     {
      "text": "Now spread it out until it is as thin as the plasma around Voyager. It would fill a cube 275 miles on each side.",
      "visual": "earth from space",
-     "visual2": "aerial landscape"
+     "visual2": "aerial landscape",
+     "clips": [
+      "pb:204738",
+      "pb:57993",
+      "pb:2611"
+     ]
     },
     {
      "text": "One breath, from Washington to well past New York, and just as high.",
      "visual": "city aerial",
-     "visual2": "earth from space"
+     "visual2": "earth from space",
+     "clips": [
+      "pb:21118",
+      "pb:20763",
+      "pb:343478"
+     ]
     },
     {
      "text": "So is it empty? By any human measure, yes. But when you fly through it for years, almost empty turns out to be full of events.",
      "visual": "deep space",
-     "visual2": "starry sky"
+     "visual2": "starry sky",
+     "clips": [
+      "pb:134308",
+      "pb:10339",
+      "pb:215697"
+     ]
     }
    ]
   },
@@ -207,47 +369,90 @@
     {
      "text": "For a long time, Voyager could only measure that gas when the Sun had a storm and made it ring.",
      "visual": "solar flare",
-     "visual2": "church bell"
+     "visual2": "church bell",
+     "clips": [
+      "pb:44698",
+      "pb:133840",
+      "pb:186849"
+     ]
     },
     {
      "text": "In between, there was silence. Or so everyone thought.",
      "visual": "quiet lake",
-     "visual2": "dark night sky"
+     "visual2": "dark night sky",
+     "clips": [
+      "pb:376546"
+     ]
     },
     {
      "text": "In 2021 a student at Cornell University, Stella Ocker, looked more closely at the old data.",
      "visual": "computer screen data",
-     "visual2": "library"
+     "visual2": "library",
+     "clips": [
+      "pb:36784",
+      "pb:846",
+      "pb:41263"
+     ]
     },
     {
      "text": "Under the storms she found something faint. A steady, narrow tone, always there, going on for years.",
      "visual": "sound waves",
-     "visual2": "radio waves"
+     "visual2": "radio waves",
+     "clips": [
+      "pb:142815",
+      "pb:219221",
+      "pb:209885"
+     ]
     },
     {
      "text": "It was the plasma itself, trembling. Not because of the Sun. Just by being there.",
      "visual": "plasma ball",
-     "visual2": "water ripples"
+     "visual2": "water ripples",
+     "clips": [
+      "pb:61878",
+      "pb:44530",
+      "pb:198648"
+     ]
     },
     {
      "text": "Her team compared the solar storms to lightning in a thunderstorm, and the quiet signal to a gentle rain.",
      "visual": "rain drops window",
-     "visual2": "lightning"
+     "visual2": "lightning",
+     "clips": [
+      "pb:364656",
+      "pb:3127",
+      "pb:11722"
+     ]
     },
     {
      "text": "If you could turn it straight into sound, it would be a low, flat hum of around three thousand waves a second.",
      "visual": "sound waves",
-     "visual2": "piano keys"
+     "visual2": "piano keys",
+     "clips": [
+      "pb:156078",
+      "pb:6876",
+      "pb:142815"
+     ]
     },
     {
      "text": "That is close to the highest notes on a piano. Nobody would call it music. But it is the closest thing we have to the voice of the space between the stars.",
      "visual": "piano keys",
-     "visual2": "milky way"
+     "visual2": "milky way",
+     "clips": [
+      "pb:134486",
+      "pb:19641",
+      "pb:16178"
+     ]
     },
     {
      "text": "And it is useful. Because the hum never stops, scientists can now measure the gas all the way along the road, not only on stormy days.",
      "visual": "long empty road",
-     "visual2": "computer screen data"
+     "visual2": "computer screen data",
+     "clips": [
+      "pb:153015",
+      "pb:4733",
+      "pb:70970"
+     ]
     }
    ]
   },
@@ -257,42 +462,79 @@
     {
      "text": "Now the strangest part. That gas is hot.",
      "visual": "fire close up",
-     "visual2": "plasma ball"
+     "visual2": "plasma ball",
+     "clips": [
+      "pb:206890"
+     ]
     },
     {
      "text": "Voyager 1 cannot measure it, because that instrument is dead. But its twin, Voyager 2, crossed the edge in 2018 with a working one.",
-     "visual": "space probe",
-     "visual2": "old electronics"
+     "visual": "voyager spacecraft",
+     "visual2": "old electronics",
+     "clips": [
+      "pb:389188",
+      "pb:29483",
+      "pb:256758"
+     ]
     },
     {
      "text": "It found the plasma just outside the bubble at somewhere between 30,000 and 50,000 degrees Celsius.",
      "visual": "fire close up",
-     "visual2": "thermometer hot"
+     "visual2": "thermometer hot",
+     "clips": [
+      "pb:215009",
+      "pb:168788",
+      "pb:140380"
+     ]
     },
     {
      "text": "That is several times hotter than the surface of the Sun.",
      "visual": "sun close up",
-     "visual2": "fire close up"
+     "visual2": "fire close up",
+     "clips": [
+      "pb:24859",
+      "pb:1971"
+     ]
     },
     {
      "text": "So why does Voyager not melt? Because temperature is not the same as heat.",
      "visual": "melting ice",
-     "visual2": "metal glowing"
+     "visual2": "metal glowing",
+     "clips": [
+      "pb:47614",
+      "pb:12543",
+      "pb:213424"
+     ]
     },
     {
      "text": "Think of the sparks from a sparkler. Each one is over a thousand degrees, but it barely stings, because it is so tiny.",
      "visual": "sparkler",
-     "visual2": "sparks"
+     "visual2": "sparks",
+     "clips": [
+      "pb:62820",
+      "pb:135849",
+      "pb:110366"
+     ]
     },
     {
      "text": "Out there every particle is fast, and there are almost none of them. They cannot warm anything up.",
      "visual": "sparks",
-     "visual2": "deep space"
+     "visual2": "deep space",
+     "clips": [
+      "pb:12543",
+      "pb:133518",
+      "pb:135849"
+     ]
     },
     {
      "text": "In fact Voyager's problem is the opposite. It is so cold that the team has to choose which heaters it can still afford.",
      "visual": "frost close up",
-     "visual2": "control room"
+     "visual2": "control room",
+     "clips": [
+      "pb:21146",
+      "pb:139040",
+      "pb:246894"
+     ]
     }
    ]
   },
@@ -302,47 +544,91 @@
     {
      "text": "There is something else out there that you cannot see. A magnetic field.",
      "visual": "compass",
-     "visual2": "magnetic field lines"
+     "visual2": "magnetic field lines",
+     "clips": [
+      "pb:28446",
+      "pb:239829",
+      "pb:176024"
+     ]
     },
     {
      "text": "It is tiny, many thousands of times weaker than the one that turns your compass.",
      "visual": "compass",
-     "visual2": "forest compass hand"
+     "visual2": "forest compass hand",
+     "clips": [
+      "pb:30089",
+      "pb:28446",
+      "pb:176024"
+     ]
     },
     {
      "text": "Voyager can still feel it, because its magnetic sensor sits on a long arm, away from the spacecraft's own electronics.",
-     "visual": "space probe",
-     "visual2": "compass"
+     "visual": "voyager spacecraft",
+     "visual2": "compass",
+     "clips": [
+      "pb:385798",
+      "pb:30089",
+      "pb:20042"
+     ]
     },
     {
      "text": "The team expected this field to be calm. It is not.",
      "visual": "calm sea",
-     "visual2": "stormy sea"
+     "visual2": "stormy sea",
+     "clips": [
+      "pb:33194",
+      "pb:201766"
+     ]
     },
     {
      "text": "The Sun's storms do not stop at the edge of the bubble. They push on it from the inside, and the push goes on into the space beyond.",
      "visual": "solar flare",
-     "visual2": "waves crashing"
+     "visual2": "waves crashing",
+     "clips": [
+      "pb:54074",
+      "pb:31377",
+      "pb:56995"
+     ]
     },
     {
      "text": "In 2020 a new one arrived. The field around Voyager suddenly jumped by about a third.",
      "visual": "compass",
-     "visual2": "waves crashing"
+     "visual2": "waves crashing",
+     "clips": [
+      "pb:28446",
+      "pb:217115",
+      "pb:176024"
+     ]
     },
     {
      "text": "And here is what made people stare. The field did not drop back. It stayed high, as if Voyager had climbed onto a step.",
      "visual": "stairs",
-     "visual2": "computer screen data"
+     "visual2": "computer screen data",
+     "clips": [
+      "pb:254",
+      "pb:27706",
+      "pb:280"
+     ]
     },
     {
      "text": "Some of these waves send a warning ahead. Bursts of fast electrons race along the magnetic field and arrive days before the wave itself.",
      "visual": "lightning",
-     "visual2": "radio waves"
+     "visual2": "radio waves",
+     "clips": [
+      "pb:28067",
+      "pb:219221",
+      "pb:16160"
+     ]
     },
     {
      "text": "So even out there, more than a light day away, Voyager still feels the moods of our own star.",
      "visual": "sun close up",
-     "visual2": "space probe"
+     "visual2": "voyager spacecraft",
+     "clips": [
+      "pb:2172",
+      "pb:389188",
+      "pb:44698"
+     ]
     }
    ]
   },
@@ -352,27 +638,50 @@
     {
      "text": "Voyager also flies through a kind of rain.",
      "visual": "rain drops window",
-     "visual2": "deep space"
+     "visual2": "deep space",
+     "clips": [
+      "pb:126816"
+     ]
     },
     {
      "text": "These are cosmic rays. Pieces of atoms, thrown across the galaxy by exploding stars, at nearly the speed of light.",
      "visual": "supernova",
-     "visual2": "milky way"
+     "visual2": "milky way",
+     "clips": [
+      "pb:174453",
+      "pb:169951",
+      "pb:213484"
+     ]
     },
     {
      "text": "When Voyager left the bubble, their number jumped to the highest level of its whole journey.",
      "visual": "computer screen data",
-     "visual2": "deep space"
+     "visual2": "deep space",
+     "clips": [
+      "pb:36784",
+      "pb:121799",
+      "pb:41263"
+     ]
     },
     {
      "text": "That told us something about our own home. The Sun's bubble acts like a shield, and it keeps most of them out.",
      "visual": "soap bubble",
-     "visual2": "planet earth"
+     "visual2": "planet earth",
+     "clips": [
+      "pb:7141",
+      "pb:56751",
+      "pb:150344"
+     ]
     },
     {
      "text": "You have lived your whole life under two roofs. The air is one. The breath of the Sun is the other.",
      "visual": "atmosphere from space",
-     "visual2": "sun close up"
+     "visual2": "sun close up",
+     "clips": [
+      "pb:51560",
+      "pb:186849",
+      "pb:5194"
+     ]
     }
    ]
   },
@@ -382,37 +691,72 @@
     {
      "text": "Now zoom out. Because Voyager is not the only thing moving out there.",
      "visual": "milky way",
-     "visual2": "starry sky"
+     "visual2": "starry sky",
+     "clips": [
+      "pb:19641",
+      "pb:10339",
+      "pb:134308"
+     ]
     },
     {
      "text": "The gas it flies through belongs to a wide, thin cloud that drifts between the stars.",
      "visual": "gas clouds space",
-     "visual2": "nebula"
+     "visual2": "nebula",
+     "clips": [
+      "pb:169872",
+      "pb:201294",
+      "pb:217932"
+     ]
     },
     {
      "text": "Astronomers have a wonderful name for it. They call it the Local Fluff.",
      "visual": "fluffy clouds",
-     "visual2": "nebula"
+     "visual2": "nebula",
+     "clips": [
+      "pb:1154",
+      "pb:211486",
+      "pb:158384"
+     ]
     },
     {
      "text": "And the Sun is inside that cloud as well, pulling the planets along with it. So are you, right now.",
      "visual": "solar system",
-     "visual2": "planet earth"
+     "visual2": "planet earth",
+     "clips": [
+      "pb:37695",
+      "pb:8947",
+      "pb:281915"
+     ]
     },
     {
      "text": "Our bubble pushes the fluff aside, the way a boat pushes water, so we never touch it here on Earth.",
      "visual": "boat bow wave",
-     "visual2": "soap bubble"
+     "visual2": "soap bubble",
+     "clips": [
+      "pb:201579",
+      "pb:7101",
+      "pb:6605"
+     ]
     },
     {
      "text": "Astronomers think the Sun could leave the cloud again sometime in the next 10,000 years.",
      "visual": "milky way",
-     "visual2": "nebula"
+     "visual2": "nebula",
+     "clips": [
+      "pb:133518",
+      "pb:220256",
+      "pb:169951"
+     ]
     },
     {
      "text": "Voyager is our only way, together with its twin, to put a hand out of the window and feel it.",
      "visual": "hand out car window",
-     "visual2": "space probe"
+     "visual2": "voyager spacecraft",
+     "clips": [
+      "pb:1101",
+      "pb:256758",
+      "pb:133699"
+     ]
     }
    ]
   },
@@ -422,37 +766,70 @@
     {
      "text": "But the hand is getting numb.",
      "visual": "frost close up",
-     "visual2": "old electronics"
+     "visual2": "old electronics",
+     "clips": [
+      "pb:7105"
+     ]
     },
     {
      "text": "Voyager makes its power from the warmth of slowly fading plutonium, and it loses about four watts every year.",
      "visual": "old electronics",
-     "visual2": "glowing metal"
+     "visual2": "glowing metal",
+     "clips": [
+      "pb:118787",
+      "pb:163395",
+      "pb:8453"
+     ]
     },
     {
      "text": "So one by one, the instruments have been switched off to keep the rest alive.",
      "visual": "light switch off",
-     "visual2": "control room"
+     "visual2": "control room",
+     "clips": [
+      "pb:191237",
+      "pb:4733",
+      "pb:59357"
+     ]
     },
     {
      "text": "Of the ten it was launched with, only two were still working in 2026. The one that feels the magnetic field, and the one that hears the plasma.",
-     "visual": "space probe",
-     "visual2": "radio waves"
+     "visual": "voyager spacecraft",
+     "visual2": "radio waves",
+     "clips": [
+      "pb:385798",
+      "pb:156078",
+      "pb:20042"
+     ]
     },
     {
      "text": "In November 2026 even those fell silent. The radio signal still arrived, but there was no data in it.",
      "visual": "radio static",
-     "visual2": "satellite dish"
+     "visual2": "satellite dish",
+     "clips": [
+      "pb:27519",
+      "pb:179775",
+      "pb:58013"
+     ]
     },
     {
      "text": "The team worked out a fix, a restart of one old computer. Then they had to wait two days to find out if it had worked.",
      "visual": "control room",
-     "visual2": "clock ticking"
+     "visual2": "clock ticking",
+     "clips": [
+      "pb:139040",
+      "pb:21222",
+      "pb:27706"
+     ]
     },
     {
      "text": "In December the data started to come back. A machine from 1977 was talking to us again.",
      "visual": "satellite dish",
-     "visual2": "control room"
+     "visual2": "control room",
+     "clips": [
+      "pb:42065",
+      "pb:36784",
+      "pb:40041"
+     ]
     }
    ]
   },
@@ -462,47 +839,92 @@
     {
      "text": "You have probably read that Voyager 1 has left the solar system. That depends on what you mean.",
      "visual": "newspaper",
-     "visual2": "solar system"
+     "visual2": "solar system",
+     "clips": [
+      "pb:174030",
+      "pb:131468",
+      "pb:174330"
+     ]
     },
     {
      "text": "It has left the Sun's wind. It has not left the Sun's gravity.",
      "visual": "sun close up",
-     "visual2": "deep space"
+     "visual2": "deep space",
+     "clips": [
+      "pb:24859",
+      "pb:215697",
+      "pb:54074"
+     ]
     },
     {
      "text": "Far out there is thought to be a huge shell of icy comets, all still held by the Sun.",
      "visual": "comet",
-     "visual2": "deep space"
+     "visual2": "deep space",
+     "clips": [
+      "pb:141783",
+      "pb:121799",
+      "pb:134308"
+     ]
     },
     {
      "text": "NASA says Voyager needs about 300 years to reach the inner edge of it, and maybe 30,000 to come out on the far side.",
      "visual": "comet",
-     "visual2": "hourglass"
+     "visual2": "hourglass",
+     "clips": [
+      "pb:141783",
+      "pb:26452",
+      "pb:134308"
+     ]
     },
     {
      "text": "So the honest answer to our question is this. Right now, Voyager is in a doorway.",
      "visual": "open door light",
-     "visual2": "deep space"
+     "visual2": "deep space",
+     "clips": [
+      "pb:6714",
+      "pb:133518",
+      "pb:20837"
+     ]
     },
     {
      "text": "Behind it is everything you have ever known. Around it is thin, hot, humming gas, and a magnetic wind that still shakes when our Sun has a bad day.",
      "visual": "planet earth",
-     "visual2": "milky way"
+     "visual2": "milky way",
+     "clips": [
+      "pb:15299",
+      "pb:19641",
+      "pb:232205"
+     ]
     },
     {
      "text": "One day the last instrument will go quiet, and Voyager will not be able to tell us anything any more.",
      "visual": "dark night sky",
-     "visual2": "old electronics"
+     "visual2": "old electronics",
+     "clips": [
+      "pb:183279",
+      "pb:99047",
+      "pb:234080"
+     ]
     },
     {
      "text": "But it will keep flying through it. For longer than there have been people to wonder about it.",
      "visual": "starry sky",
-     "visual2": "space probe"
+     "visual2": "voyager spacecraft",
+     "clips": [
+      "pb:202877",
+      "pb:389188",
+      "pb:10339"
+     ]
     },
     {
      "text": "So next time you look up at the dark between two stars, remember that it is not nothing. It has a sound, and we have heard it.",
      "visual": "starry sky",
-     "visual2": "person looking at stars"
+     "visual2": "person looking at stars",
+     "clips": [
+      "pb:169951",
+      "pb:31569",
+      "pb:183279"
+     ]
     }
    ]
   }

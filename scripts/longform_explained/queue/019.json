@@ -34,72 +34,139 @@
     {
      "text": "Here are the rules. You step through a door and you are standing on another planet, in the clothes you are wearing now.",
      "visual": "open door light",
-     "visual2": "person walking through door"
+     "visual2": "person walking through door",
+     "clips": [
+      "pb:6714",
+      "pb:137085",
+      "pb:20837"
+     ],
+     "hook_clips": [
+      "pb:37695",
+      "pb:55982",
+      "pb:149029"
+     ]
     },
     {
      "text": "Round one asks a simple question. What makes you black out first?",
      "visual": "stopwatch close up",
-     "visual2": "clock ticking"
+     "visual2": "clock ticking",
+     "clips": [
+      "pb:43295",
+      "pb:21222",
+      "pb:7416"
+     ]
     },
     {
      "text": "Then we rewind. We fix that one problem, and only that one, and send you back.",
      "visual": "rewind tape",
-     "visual2": "open door light"
+     "visual2": "open door light",
+     "clips": [
+      "pb:107140",
+      "pb:216826",
+      "pb:8573"
+     ]
     },
     {
      "text": "Round two shows what was waiting behind it.",
      "visual": "silhouette in fog",
-     "visual2": "dark corridor"
+     "visual2": "dark corridor",
+     "clips": [
+      "pb:103840"
+     ]
     },
     {
      "text": "We need one real number before we start, because it will come back again and again.",
      "visual": "countdown timer",
-     "visual2": "stopwatch close up"
+     "visual2": "stopwatch close up",
+     "clips": [
+      "pb:21844",
+      "pb:43613",
+      "pb:21952"
+     ]
     },
     {
      "text": "In the 1960s a technician was testing a space suit in a NASA vacuum chamber when the suit lost its pressure.",
      "visual": "vacuum chamber",
-     "visual2": "astronaut suit testing"
+     "visual2": "astronaut suit testing",
+     "clips": [
+      "pb:158368",
+      "pb:132347",
+      "pb:216826"
+     ]
     },
     {
      "text": "He stayed conscious for about 14 seconds.",
      "visual": "stopwatch close up",
-     "visual2": "man fainting"
+     "visual2": "man fainting",
+     "clips": [
+      "pb:37006"
+     ]
     },
     {
      "text": "The last thing he remembered was the water on his tongue starting to boil.",
      "visual": "water boiling close up",
-     "visual2": "mouth close up"
+     "visual2": "boiling water",
+     "clips": [
+      "pb:199840",
+      "pb:105688",
+      "pb:267"
+     ]
     },
     {
      "text": "The team let the air back in, and he survived.",
      "visual": "hospital oxygen mask",
-     "visual2": "air valve"
+     "visual2": "air valve",
+     "clips": [
+      "pb:144006"
+     ]
     },
     {
      "text": "That boiling was not heat. Water boils when the pressure around it drops low enough, even at body temperature.",
      "visual": "bubbles in water",
-     "visual2": "water boiling close up"
+     "visual2": "water boiling close up",
+     "clips": [
+      "pb:37712",
+      "pb:199840",
+      "pb:161162"
+     ]
     },
     {
      "text": "NASA says a person could survive this if the air came back within about 60 to 90 seconds.",
      "visual": "oxygen mask",
-     "visual2": "stopwatch close up"
+     "visual2": "stopwatch close up",
+     "clips": [
+      "pb:187140",
+      "pb:122810",
+      "pb:187136"
+     ]
     },
     {
      "text": "Not everyone got the air back. In 1971 a valve opened by accident in the Soyuz 11 capsule, and three men died within two minutes.",
      "visual": "space capsule",
-     "visual2": "candle blown out smoke"
+     "visual2": "candle blown out smoke",
+     "clips": [
+      "pb:241",
+      "pb:12659",
+      "pb:3"
+     ]
     },
     {
      "text": "So keep that number in your head. About 14 seconds awake. A minute or two to be saved.",
      "visual": "sand timer",
-     "visual2": "stopwatch close up"
+     "visual2": "stopwatch close up",
+     "clips": [
+      "pb:326934",
+      "pb:197658",
+      "pb:201528"
+     ]
     },
     {
      "text": "Now open the first door.",
      "visual": "open door light",
-     "visual2": "person walking through door"
+     "visual2": "person walking through door",
+     "clips": [
+      "pb:6714"
+     ]
     }
    ]
   },
@@ -109,117 +176,224 @@
     {
      "text": "Mercury is the closest planet to the Sun, so you brace for the heat.",
      "visual": "planet mercury",
-     "visual2": "sun close up"
+     "visual2": "sun close up",
+     "clips": [
+      "pb:25795",
+      "pb:2172",
+      "pb:33065"
+     ]
     },
     {
      "text": "From here the Sun looks more than three times as wide as it does at home.",
      "visual": "sun close up",
-     "visual2": "bright sun sky"
+     "visual2": "bright sun sky",
+     "clips": [
+      "pb:44698",
+      "pb:4753",
+      "pb:186849"
+     ]
     },
     {
      "text": "The light can be seven times brighter. The ground at midday reaches about 800 degrees Fahrenheit.",
      "visual": "cracked dry desert ground",
-     "visual2": "thermometer hot"
+     "visual2": "thermometer hot",
+     "clips": [
+      "pb:89835",
+      "pb:168788",
+      "pb:190466"
+     ]
     },
     {
      "text": "And still, the heat does not get you first.",
      "visual": "planet mercury",
-     "visual2": "cratered surface"
+     "visual2": "cratered surface",
+     "clips": [
+      "pb:162916"
+     ]
     },
     {
      "text": "Mercury has almost no air at all. Just a few stray atoms, knocked off the ground by the Sun and by tiny meteoroids.",
      "visual": "cratered surface",
-     "visual2": "planet mercury"
+     "visual2": "planet mercury",
+     "clips": [
+      "pb:287865",
+      "pb:25795",
+      "pb:288329"
+     ]
     },
     {
      "text": "So this is the vacuum chamber again. You have about 14 seconds.",
      "visual": "stopwatch close up",
-     "visual2": "vacuum chamber"
+     "visual2": "vacuum chamber",
+     "clips": [
+      "pb:207863",
+      "pb:137085",
+      "pb:66522"
+     ]
     },
     {
      "text": "One warning. Do not hold your breath.",
      "visual": "person holding breath",
-     "visual2": "lungs animation"
+     "visual2": "lungs animation",
+     "clips": [
+      "pb:44034"
+     ]
     },
     {
      "text": "With no pressure outside, the air trapped in your chest expands, and it can tear your lungs.",
      "visual": "balloon inflating",
-     "visual2": "lungs animation"
+     "visual2": "lungs animation",
+     "clips": [
+      "pb:2271",
+      "pb:26799",
+      "pb:62348"
+     ]
     },
     {
      "text": "Breathe out, and you get your few seconds.",
      "visual": "person breathing out cold air",
-     "visual2": "stopwatch close up"
+     "visual2": "stopwatch close up",
+     "clips": [
+      "pb:61292"
+     ]
     },
     {
      "text": "Round one goes to the missing air.",
      "visual": "cratered surface",
-     "visual2": "planet mercury"
+     "visual2": "planet mercury",
+     "clips": [
+      "pb:287865"
+     ]
     },
     {
      "text": "Round two. We give you a tank of oxygen and a suit that holds pressure, but it has no cooling and no heating.",
      "visual": "astronaut suit close up",
-     "visual2": "oxygen tank"
+     "visual2": "oxygen tank",
+     "clips": [
+      "pb:170275",
+      "pb:187135",
+      "pb:126663"
+     ]
     },
     {
      "text": "Now the ground matters. Your boots are standing on rock as hot as a pizza oven.",
      "visual": "pizza oven fire",
-     "visual2": "hot rocks"
+     "visual2": "hot rocks",
+     "clips": [
+      "pb:17177",
+      "pb:91363",
+      "pb:331674"
+     ]
     },
     {
      "text": "So you walk to the night side. That is a mistake too.",
      "visual": "night desert walking",
-     "visual2": "moon surface dark"
+     "visual2": "moon surface dark",
+     "clips": [
+      "pb:234080",
+      "pb:226216",
+      "pb:31569"
+     ]
     },
     {
      "text": "With no air to hold the warmth, the night side falls to minus 290 degrees.",
      "visual": "frozen ice close up",
-     "visual2": "thermometer freezing"
+     "visual2": "thermometer freezing",
+     "clips": [
+      "pb:7491",
+      "pb:345020",
+      "pb:7558"
+     ]
     },
     {
      "text": "Between those two is a narrow strip of dawn. And here Mercury has a strange gift for you.",
      "visual": "sunrise over horizon space",
-     "visual2": "planet mercury"
+     "visual2": "planet mercury",
+     "clips": [
+      "pb:226216",
+      "pb:33065",
+      "pb:226216"
+     ]
     },
     {
      "text": "It turns so slowly that one day and night there takes 176 Earth days.",
      "visual": "slow rotating planet",
-     "visual2": "clock time lapse"
+     "visual2": "clock time lapse",
+     "clips": [
+      "pb:25795",
+      "pb:25429",
+      "pb:33065"
+     ]
     },
     {
      "text": "At the equator, the line between day and night creeps along at a little over two miles an hour.",
      "visual": "walking feet desert",
-     "visual2": "sunrise over horizon space"
+     "visual2": "sunrise over horizon space",
+     "clips": [
+      "pb:4722",
+      "pb:226216",
+      "pb:129251"
+     ]
     },
     {
      "text": "That is a slow walk. In theory you could stay in the dawn for as long as you could keep walking.",
      "visual": "walking feet desert",
-     "visual2": "person walking sunrise"
+     "visual2": "person walking sunrise",
+     "clips": [
+      "pb:3171",
+      "pb:139362",
+      "pb:4722"
+     ]
     },
     {
      "text": "You would need to walk for 176 days without stopping to get around.",
      "visual": "person walking sunrise",
-     "visual2": "walking feet desert"
+     "visual2": "walking feet desert",
+     "clips": [
+      "pb:139362",
+      "pb:129251",
+      "pb:139362"
+     ]
     },
     {
      "text": "There is even ice here, on the hottest looking rock you can imagine.",
      "visual": "frozen ice close up",
-     "visual2": "cratered surface"
+     "visual2": "cratered surface",
+     "clips": [
+      "pb:213424",
+      "pb:288329",
+      "pb:27983"
+     ]
     },
     {
      "text": "Some craters near the poles are so deep that sunlight never reaches the floor, and a NASA spacecraft found strong signs of water ice inside.",
      "visual": "cratered surface",
-     "visual2": "dark cave light"
+     "visual2": "dark cave light",
+     "clips": [
+      "pb:287865",
+      "pb:45341",
+      "pb:288329"
+     ]
     },
     {
      "text": "So the planet next to the Sun could burn you, freeze you and give you something to drink, all within a few days of walking.",
      "visual": "glass of ice water",
-     "visual2": "walking feet desert"
+     "visual2": "walking feet desert",
+     "clips": [
+      "pb:209665",
+      "pb:3171",
+      "pb:79637"
+     ]
     },
     {
      "text": "So on Mercury the missing air gets you first, and sleep gets you second. The next planet is the only one that breaks the pattern.",
      "visual": "tired person",
-     "visual2": "planet venus"
+     "visual2": "planet venus",
+     "clips": [
+      "pb:366577",
+      "pb:385259",
+      "pb:61292"
+     ]
     }
    ]
   },
@@ -229,162 +403,316 @@
     {
      "text": "From space, Venus looks soft. A bright ball wrapped in pale yellow cloud.",
      "visual": "planet venus",
-     "visual2": "planet venus clouds"
+     "visual2": "planet venus clouds",
+     "clips": [
+      "pb:87888",
+      "pb:353193",
+      "pb:254323"
+     ]
     },
     {
      "text": "You open the door, and there is plenty of air here. That is the problem.",
      "visual": "planet venus clouds",
-     "visual2": "thick orange fog"
+     "visual2": "thick orange fog",
+     "clips": [
+      "pb:385259",
+      "pb:22441",
+      "pb:87888"
+     ]
     },
     {
      "text": "The surface is about 870 degrees Fahrenheit. That is hot enough to melt lead.",
      "visual": "molten metal",
-     "visual2": "lava close up"
+     "visual2": "lava close up",
+     "clips": [
+      "pb:144678",
+      "pb:262905",
+      "pb:234084"
+     ]
     },
     {
      "text": "It is hotter than Mercury, although Venus is almost twice as far from the Sun.",
      "visual": "planet venus",
-     "visual2": "planet mercury"
+     "visual2": "planet mercury",
+     "clips": [
+      "pb:353193",
+      "pb:162916",
+      "pb:254323"
+     ]
     },
     {
      "text": "The air is about 96 percent carbon dioxide, and it traps heat like a blanket that never comes off.",
      "visual": "thick orange fog",
-     "visual2": "greenhouse glass"
+     "visual2": "greenhouse glass",
+     "clips": [
+      "pb:1469",
+      "pb:55",
+      "pb:2344"
+     ]
     },
     {
      "text": "Now, people have stood in very hot air before.",
      "visual": "sauna hot stones",
-     "visual2": "man in sauna"
+     "visual2": "man in sauna",
+     "clips": [
+      "pb:2396"
+     ]
     },
     {
      "text": "In 1775 a doctor named Charles Blagden and his friends walked into a room heated to about 260 degrees.",
      "visual": "old fireplace",
-     "visual2": "antique thermometer"
+     "visual2": "antique thermometer",
+     "clips": [
+      "pb:62461",
+      "pb:11186",
+      "pb:136334"
+     ]
     },
     {
      "text": "Meat cooked in there. The men walked out unharmed.",
      "visual": "roast beef cooking",
-     "visual2": "old house interior"
+     "visual2": "old house interior",
+     "clips": [
+      "pb:127253"
+     ]
     },
     {
      "text": "Dry air at normal pressure is thin, so it moves heat into your skin slowly.",
      "visual": "sauna steam",
-     "visual2": "hand near heat"
+     "visual2": "hand near heat",
+     "clips": [
+      "pb:267",
+      "pb:90996",
+      "pb:2396"
+     ]
     },
     {
      "text": "The air on Venus is not thin. It is more than 50 times as dense as the air in your room.",
      "visual": "thick orange fog",
-     "visual2": "dense smoke"
+     "visual2": "dense smoke",
+     "clips": [
+      "pb:101441",
+      "pb:98025",
+      "pb:22441"
+     ]
     },
     {
      "text": "That density is what makes it so dangerous. More gas touches you every second, and every bit of it brings heat.",
      "visual": "dense smoke",
-     "visual2": "hand near heat"
+     "visual2": "hand near heat",
+     "clips": [
+      "pb:94687",
+      "pb:1971",
+      "pb:192274"
+     ]
     },
     {
      "text": "Think of the difference between a hot oven and hot water. Your hand can stay in the oven for a moment. It cannot stay in the pot.",
      "visual": "oven door open",
-     "visual2": "boiling water pot"
+     "visual2": "boiling water pot",
+     "clips": [
+      "pb:1261",
+      "pb:105688",
+      "pb:17177"
+     ]
     },
     {
      "text": "So here is our best guess, and it is a guess, because nobody has ever timed this race.",
      "visual": "question mark light",
-     "visual2": "stopwatch close up"
+     "visual2": "stopwatch close up",
+     "clips": [
+      "pb:28243",
+      "pb:66519",
+      "pb:28243"
+     ]
     },
     {
      "text": "Three things are coming for you at once. The heat, the gas and the pressure.",
      "visual": "lava close up",
-     "visual2": "thick orange fog"
+     "visual2": "thick orange fog",
+     "clips": [
+      "pb:219833",
+      "pb:1469",
+      "pb:152085"
+     ]
     },
     {
      "text": "The gas is quick. In tests with nearly 28 percent carbon dioxide, people passed out after about 25 seconds.",
      "visual": "stopwatch close up",
-     "visual2": "gas mask"
+     "visual2": "gas mask",
+     "clips": [
+      "pb:26452",
+      "pb:141102",
+      "pb:113733"
+     ]
     },
     {
      "text": "Venus has more than three times that much.",
      "visual": "gas mask",
-     "visual2": "thick orange fog"
+     "visual2": "thick orange fog",
+     "clips": [
+      "pb:187140"
+     ]
     },
     {
      "text": "But burns from that dense, hot air would start at once. So on Venus, the heat wins round one.",
      "visual": "fire close up",
-     "visual2": "lava close up"
+     "visual2": "lava close up",
+     "clips": [
+      "pb:206890",
+      "pb:152174",
+      "pb:215009"
+     ]
     },
     {
      "text": "Round two. We give you a suit that keeps you cool and gives you air.",
      "visual": "astronaut suit close up",
-     "visual2": "oxygen tank"
+     "visual2": "oxygen tank",
+     "clips": [
+      "pb:126662",
+      "pb:187138",
+      "pb:132347"
+     ]
     },
     {
      "text": "Now you meet the pressure. It is 92 times what you feel at home.",
      "visual": "deep sea diver",
-     "visual2": "submarine underwater"
+     "visual2": "submarine underwater",
+     "clips": [
+      "pb:130236",
+      "pb:35094",
+      "pb:314749"
+     ]
     },
     {
      "text": "On Earth you would have to go about 3,000 feet under the sea to feel that.",
      "visual": "deep ocean dark",
-     "visual2": "submarine underwater"
+     "visual2": "submarine underwater",
+     "clips": [
+      "pb:364463",
+      "pb:154540",
+      "pb:121213"
+     ]
     },
     {
      "text": "The deepest pressure a human has ever lived through was a chamber test in France in 1992.",
      "visual": "deep sea diver",
-     "visual2": "diving helmet"
+     "visual2": "diving helmet",
+     "clips": [
+      "pb:130239",
+      "pb:908",
+      "pb:751"
+     ]
     },
     {
      "text": "It matched a dive of 2,300 feet. That is about 71 times normal pressure.",
      "visual": "diving helmet",
-     "visual2": "deep ocean dark"
+     "visual2": "deep ocean dark",
+     "clips": [
+      "pb:248",
+      "pb:918",
+      "pb:130236"
+     ]
     },
     {
      "text": "So Venus is past the edge of anything a human body has been tested for.",
      "visual": "deep ocean dark",
-     "visual2": "crushed can"
+     "visual2": "crushed can",
+     "clips": [
+      "pb:37712",
+      "pb:35094",
+      "pb:364463"
+     ]
     },
     {
      "text": "Machines do not do much better. The Soviet lander Venera 13 holds the record, and it lasted 127 minutes.",
-     "visual": "space probe",
-     "visual2": "broken machine"
+     "visual": "venera",
+     "visual2": "broken machine",
+     "clips": [
+      "pb:385259",
+      "pb:8453",
+      "pb:87888"
+     ]
     },
     {
      "text": "The first machine to send a signal from the ground there was Venera 7, in 1970. It whispered for 23 minutes.",
-     "visual": "space probe",
-     "visual2": "radio antenna"
+     "visual": "venera",
+     "visual2": "radio antenna",
+     "clips": [
+      "pb:353193",
+      "pb:179775",
+      "pb:254323"
+     ]
     },
     {
      "text": "Those landers were built to take the heat and the pressure, and even the best of them had only about two hours.",
-     "visual": "space probe",
-     "visual2": "thick metal door"
+     "visual": "venera",
+     "visual2": "thick metal door",
+     "clips": [
+      "pb:385259",
+      "pb:20837",
+      "pb:87888"
+     ]
     },
     {
      "text": "There is one kind place on Venus, and it is not on the ground.",
      "visual": "planet venus clouds",
-     "visual2": "above the clouds"
+     "visual2": "above the clouds",
+     "clips": [
+      "pb:353193",
+      "pb:18390",
+      "pb:254323"
+     ]
     },
     {
      "text": "About 35 miles up, among the clouds, it is close to 70 degrees Fahrenheit, with about half the pressure you know.",
      "visual": "above the clouds",
-     "visual2": "hot air balloon clouds"
+     "visual2": "hot air balloon clouds",
+     "clips": [
+      "pb:204006",
+      "pb:186845",
+      "pb:25780"
+     ]
     },
     {
      "text": "In 1985 two Soviet balloons floated near that height for almost two days.",
      "visual": "hot air balloon clouds",
-     "visual2": "weather balloon"
+     "visual2": "weather balloon",
+     "clips": [
+      "pb:184737",
+      "pb:93305",
+      "pb:186845"
+     ]
     },
     {
      "text": "The clouds around you would be made of sulfuric acid, so you would want a good raincoat.",
      "visual": "rain drops window",
-     "visual2": "planet venus clouds"
+     "visual2": "planet venus clouds",
+     "clips": [
+      "pb:364656",
+      "pb:385259",
+      "pb:11722"
+     ]
     },
     {
      "text": "You still could not breathe there. But of all the places in this video, it may be the softest landing.",
      "visual": "above the clouds",
-     "visual2": "hot air balloon clouds"
+     "visual2": "hot air balloon clouds",
+     "clips": [
+      "pb:1154",
+      "pb:184737",
+      "pb:64767"
+     ]
     },
     {
      "text": "Next door is the one planet that is trying to keep you alive. Mostly.",
      "visual": "earth from space",
-     "visual2": "blue planet"
+     "visual2": "blue planet",
+     "clips": [
+      "pb:145367",
+      "pb:204738",
+      "pb:2611"
+     ]
     }
    ]
   },
@@ -394,77 +722,149 @@
     {
      "text": "To be fair, we have to test Earth by the same rules. The door opens at a random spot.",
      "visual": "earth from space",
-     "visual2": "open door light"
+     "visual2": "open door light",
+     "clips": [
+      "pb:20763",
+      "pb:6714",
+      "pb:56751"
+     ]
     },
     {
      "text": "There is a 71 percent chance that you are now in the ocean.",
      "visual": "open ocean waves",
-     "visual2": "aerial ocean"
+     "visual2": "aerial ocean",
+     "clips": [
+      "pb:129169",
+      "pb:314643",
+      "pb:114962"
+     ]
     },
     {
      "text": "Under you is more than two miles of water, on average.",
      "visual": "deep ocean dark",
-     "visual2": "underwater blue"
+     "visual2": "underwater blue",
+     "clips": [
+      "pb:121213",
+      "pb:13704"
+     ]
     },
     {
      "text": "If the water is cold, the first danger is not freezing. It is your own gasp.",
      "visual": "cold water plunge",
-     "visual2": "splash underwater"
+     "visual2": "splash underwater",
+     "clips": [
+      "pb:1085",
+      "pb:44034",
+      "pb:201766"
+     ]
     },
     {
      "text": "Sudden cold makes you breathe in hard, and if your head is under, you breathe in water.",
      "visual": "splash underwater",
-     "visual2": "person underwater bubbles"
+     "visual2": "person underwater bubbles",
+     "clips": [
+      "pb:908",
+      "pb:37712",
+      "pb:1085"
+     ]
     },
     {
      "text": "So on Earth, the random door is most likely to try to drown you.",
      "visual": "stormy sea",
-     "visual2": "open ocean waves"
+     "visual2": "open ocean waves",
+     "clips": [
+      "pb:223270",
+      "pb:234531",
+      "pb:283533"
+     ]
     },
     {
      "text": "On land, it could still go badly. The coldest air ever measured was in Antarctica, at minus 128 degrees Fahrenheit.",
      "visual": "antarctica snow storm",
-     "visual2": "frozen thermometer"
+     "visual2": "frozen thermometer",
+     "clips": [
+      "pb:327101",
+      "pb:63281",
+      "pb:53906"
+     ]
     },
     {
      "text": "Remember that number. On four of the planets ahead, it would count as warm.",
      "visual": "frozen thermometer",
-     "visual2": "snow storm"
+     "visual2": "snow storm",
+     "clips": [
+      "pb:142579",
+      "pb:49443",
+      "pb:151214"
+     ]
     },
     {
      "text": "Even an ordinary winter would be a problem in the wrong clothes. People need shelter on most of this planet for part of the year.",
      "visual": "snow storm",
-     "visual2": "wooden cabin snow"
+     "visual2": "wooden cabin snow",
+     "clips": [
+      "pb:345020",
+      "pb:98979",
+      "pb:63281"
+     ]
     },
     {
      "text": "So our own planet does not pass every test. It just gives you time, and time is what every other door takes away.",
      "visual": "hourglass",
-     "visual2": "earth from space"
+     "visual2": "earth from space",
+     "clips": [
+      "pb:26452",
+      "pb:8947",
+      "pb:113733"
+     ]
     },
     {
      "text": "But here is the strangest part. You do not need a rocket to reach a deadly planet.",
      "visual": "mountain summit clouds",
-     "visual2": "airplane window sky"
+     "visual2": "airplane window sky",
+     "clips": [
+      "pb:277097",
+      "pb:995",
+      "pb:270940"
+     ]
     },
     {
      "text": "Go straight up from your own street. At about 63,000 feet, the pressure is so low that water boils at body temperature.",
      "visual": "high altitude earth view",
-     "visual2": "stratosphere balloon"
+     "visual2": "stratosphere balloon",
+     "clips": [
+      "pb:170946",
+      "pb:5194",
+      "pb:142647"
+     ]
     },
     {
      "text": "That is only twelve miles. If the road went up, you could drive it in a quarter of an hour.",
      "visual": "highway driving",
-     "visual2": "high altitude earth view"
+     "visual2": "high altitude earth view",
+     "clips": [
+      "pb:1101",
+      "pb:145367",
+      "pb:2165"
+     ]
     },
     {
      "text": "Everything we call the world, every city and every forest, sits inside that thin skin of air.",
      "visual": "atmosphere from space",
-     "visual2": "city aerial"
+     "visual2": "city aerial",
+     "clips": [
+      "pb:51560",
+      "pb:91744",
+      "pb:204738"
+     ]
     },
     {
      "text": "Now walk to the planet everyone wants to move to.",
      "visual": "planet mars",
-     "visual2": "earth from space"
+     "visual2": "earth from space",
+     "clips": [
+      "pb:149029"
+     ]
     }
    ]
   },
@@ -474,142 +874,265 @@
     {
      "text": "Mars looks survivable. There is ground, there is a sky, and there are hills on the horizon.",
      "visual": "planet mars surface",
-     "visual2": "red desert"
+     "visual2": "red desert",
+     "clips": [
+      "pb:387175",
+      "pb:127428",
+      "pb:150605"
+     ]
     },
     {
      "text": "At noon near the equator, the ground at your feet can be about 75 degrees Fahrenheit.",
      "visual": "red desert",
-     "visual2": "planet mars surface"
+     "visual2": "planet mars surface",
+     "clips": [
+      "pb:70898",
+      "pb:186200",
+      "pb:387175"
+     ]
     },
     {
      "text": "At the height of your head it would be close to freezing.",
      "visual": "frost close up",
-     "visual2": "red desert"
+     "visual2": "red desert",
+     "clips": [
+      "pb:21146",
+      "pb:127428",
+      "pb:246894"
+     ]
     },
     {
      "text": "So for one breath, it might even feel pleasant.",
      "visual": "red desert",
-     "visual2": "person breathing cold air"
+     "visual2": "person breathing cold air",
+     "clips": [
+      "pb:70898"
+     ]
     },
     {
      "text": "Then you notice that the breath did nothing.",
      "visual": "person gasping",
-     "visual2": "lungs animation"
+     "visual2": "lungs animation",
+     "clips": [
+      "pb:366577"
+     ]
     },
     {
      "text": "The air on Mars is 95 percent carbon dioxide. So you might expect the gas to kill you, like on Venus.",
      "visual": "planet mars",
-     "visual2": "gas mask"
+     "visual2": "gas mask",
+     "clips": [
+      "pb:32990",
+      "pb:141102",
+      "pb:65129"
+     ]
     },
     {
      "text": "It does not get the chance, because there is hardly any gas there.",
      "visual": "empty desert wind",
-     "visual2": "planet mars surface"
+     "visual2": "planet mars surface",
+     "clips": [
+      "pb:128663",
+      "pb:131037",
+      "pb:16139"
+     ]
     },
     {
      "text": "The pressure is about six millibars. At home you live under about a thousand.",
      "visual": "pressure gauge",
-     "visual2": "planet mars surface"
+     "visual2": "planet mars surface",
+     "clips": [
+      "pb:209885",
+      "pb:150605",
+      "pb:121213"
+     ]
     },
     {
      "text": "That is why the famous dust storms are weaker than the films show. The strongest winds reach about 60 miles an hour, but there is almost nothing in them.",
      "visual": "dust storm",
-     "visual2": "empty desert wind"
+     "visual2": "empty desert wind",
+     "clips": [
+      "pb:119095",
+      "pb:70899",
+      "pb:124078"
+     ]
     },
     {
      "text": "Your sleeve would hardly move.",
-     "visual": "flag in wind",
-     "visual2": "red desert"
+     "visual": "dust storm",
+     "visual2": "red desert",
+     "clips": [
+      "pb:119095"
+     ]
     },
     {
      "text": "To your body, this is almost the same as space.",
      "visual": "outer space stars",
-     "visual2": "astronaut in space"
+     "visual2": "astronaut in space",
+     "clips": [
+      "pb:134308"
+     ]
     },
     {
      "text": "Let us check that with numbers. Water boils at body temperature when the pressure falls below about 63 millibars.",
      "visual": "bubbles in water",
-     "visual2": "pressure gauge"
+     "visual2": "pressure gauge",
+     "clips": [
+      "pb:161162",
+      "pb:35094",
+      "pb:105688"
+     ]
     },
     {
      "text": "Mars has six. So Mars does not just miss the safe line. It is ten times too thin.",
      "visual": "pressure gauge",
-     "visual2": "planet mars"
+     "visual2": "planet mars",
+     "clips": [
+      "pb:209885",
+      "pb:110868",
+      "pb:121213"
+     ]
     },
     {
      "text": "Round one is the vacuum chamber again. About a quarter of a minute, on ground that looks like Arizona.",
      "visual": "stopwatch close up",
-     "visual2": "arizona desert"
+     "visual2": "arizona desert",
+     "clips": [
+      "pb:68062",
+      "pb:87253",
+      "pb:7374"
+     ]
     },
     {
      "text": "Round two. We give you a pressure suit and air, but no heater.",
      "visual": "astronaut suit close up",
-     "visual2": "oxygen tank"
+     "visual2": "oxygen tank",
+     "clips": [
+      "pb:170275",
+      "pb:234416",
+      "pb:126663"
+     ]
     },
     {
      "text": "You have an afternoon. Then the Sun goes down.",
      "visual": "sunset desert",
-     "visual2": "red desert sunset"
+     "visual2": "red desert sunset",
+     "clips": [
+      "pb:26085"
+     ]
     },
     {
      "text": "Thin air cannot hold the day's heat, and the temperature falls fast.",
      "visual": "frozen thermometer",
-     "visual2": "night desert stars"
+     "visual2": "night desert stars",
+     "clips": [
+      "pb:32082",
+      "pb:169951",
+      "pb:385077"
+     ]
     },
     {
      "text": "Mars can drop to minus 225 degrees.",
      "visual": "frozen ice close up",
-     "visual2": "planet mars"
+     "visual2": "planet mars",
+     "clips": [
+      "pb:47614"
+     ]
     },
     {
      "text": "So the cold gets you second, on your very first night.",
      "visual": "night desert stars",
-     "visual2": "frost close up"
+     "visual2": "frost close up",
+     "clips": [
+      "pb:234080",
+      "pb:7105"
+     ]
     },
     {
      "text": "Mars is the only planet where it makes sense to ask for a round three.",
      "visual": "planet mars",
-     "visual2": "astronaut red planet"
+     "visual2": "astronaut red planet",
+     "clips": [
+      "pb:191254",
+      "pb:150604",
+      "pb:208206"
+     ]
     },
     {
      "text": "Say you have a warm house, a suit and enough food. What gets you then?",
      "visual": "camping tent night",
-     "visual2": "space habitat"
+     "visual2": "space habitat",
+     "clips": [
+      "pb:31466",
+      "pb:145733",
+      "pb:31346"
+     ]
     },
     {
      "text": "There is no thick air above you to stop radiation. The Curiosity rover measured about two thirds of a millisievert every day.",
      "visual": "mars rover",
-     "visual2": "radiation sign"
+     "visual2": "radiation sign",
+     "clips": [
+      "pb:160402",
+      "pb:172657",
+      "pb:160383"
+     ]
     },
     {
      "text": "That sounds tiny. But it does not stop.",
      "visual": "calendar pages",
-     "visual2": "radiation sign"
+     "visual2": "radiation sign",
+     "clips": [
+      "pb:197974"
+     ]
     },
     {
      "text": "After about four years on the surface you would pass one sievert.",
      "visual": "calendar pages",
-     "visual2": "geiger counter"
+     "visual2": "geiger counter",
+     "clips": [
+      "pb:197973",
+      "pb:359952",
+      "pb:9085"
+     ]
     },
     {
      "text": "NASA links that dose, taken slowly, to about a five percent higher risk of dying from cancer.",
      "visual": "hospital scan",
-     "visual2": "geiger counter"
+     "visual2": "geiger counter",
+     "clips": [
+      "pb:49809",
+      "pb:139040",
+      "pb:40353"
+     ]
     },
     {
      "text": "So on Mars the first killer takes seconds, the second takes a night, and the third takes years.",
      "visual": "hourglass",
-     "visual2": "planet mars"
+     "visual2": "planet mars",
+     "clips": [
+      "pb:326934",
+      "pb:149029",
+      "pb:66519"
+     ]
     },
     {
      "text": "That is why people keep looking at it. On every other world, round two is already the end.",
      "visual": "planet mars",
-     "visual2": "rocket launch"
+     "visual2": "rocket launch",
+     "clips": [
+      "pb:32990",
+      "pb:228",
+      "pb:65129"
+     ]
     },
     {
      "text": "From here on, there is no ground to stand on.",
      "visual": "planet jupiter",
-     "visual2": "gas clouds"
+     "visual2": "gas clouds",
+     "clips": [
+      "pb:24858"
+     ]
     }
    ]
   },
@@ -619,137 +1142,264 @@
     {
      "text": "Before you even arrive at Jupiter, there is a problem on the way in.",
      "visual": "planet jupiter",
-     "visual2": "outer space stars"
+     "visual2": "outer space stars",
+     "clips": [
+      "pb:48563",
+      "pb:215697",
+      "pb:160398"
+     ]
     },
     {
      "text": "The planet is wrapped in belts of trapped radiation.",
      "visual": "planet jupiter",
-     "visual2": "magnetic field lines"
+     "visual2": "magnetic field lines",
+     "clips": [
+      "pb:55982"
+     ]
     },
     {
      "text": "The European Space Agency says an astronaut on its moon Europa would take a deadly dose within hours.",
      "visual": "icy moon",
-     "visual2": "radiation sign"
+     "visual2": "radiation sign",
+     "clips": [
+      "pb:396658",
+      "pb:172657",
+      "pb:350577"
+     ]
     },
     {
      "text": "We will be kind. The door opens inside the clouds, below all that.",
      "visual": "planet jupiter clouds",
-     "visual2": "open door light"
+     "visual2": "open door light",
+     "clips": [
+      "pb:101792",
+      "pb:20837",
+      "pb:160178"
+     ]
     },
     {
      "text": "We pick the height where the pressure is the same as at home. So nothing crushes you, and nothing boils.",
      "visual": "gas clouds",
-     "visual2": "pressure gauge"
+     "visual2": "pressure gauge",
+     "clips": [
+      "pb:9825",
+      "pb:209885",
+      "pb:158384"
+     ]
     },
     {
      "text": "It is about minus 160 degrees Fahrenheit. Already colder than Antarctica has ever been.",
      "visual": "frozen thermometer",
-     "visual2": "antarctica snow storm"
+     "visual2": "antarctica snow storm",
+     "clips": [
+      "pb:142579",
+      "pb:185273",
+      "pb:151214"
+     ]
     },
     {
      "text": "You are weightless for a moment, because there is no floor. You are falling.",
      "visual": "skydiver falling",
-     "visual2": "falling through clouds"
+     "visual2": "falling through clouds",
+     "clips": [
+      "pb:64759",
+      "pb:25780",
+      "pb:204006"
+     ]
     },
     {
      "text": "And you are falling fast. Gravity pulls more than twice as hard as on Earth.",
      "visual": "skydiver falling",
-     "visual2": "planet jupiter clouds"
+     "visual2": "planet jupiter clouds",
+     "clips": [
+      "pb:1154",
+      "pb:113440",
+      "pb:64767"
+     ]
     },
     {
      "text": "You breathe in. What you get is almost pure hydrogen and helium.",
      "visual": "gas clouds",
-     "visual2": "person gasping"
+     "visual2": "person gasping",
+     "clips": [
+      "pb:9825",
+      "pb:187136",
+      "pb:158384"
+     ]
     },
     {
      "text": "There is no oxygen in it for your blood to pick up.",
      "visual": "red blood cells",
-     "visual2": "gas clouds"
+     "visual2": "gas clouds",
+     "clips": [
+      "pb:353619",
+      "pb:64759",
+      "pb:21617"
+     ]
     },
     {
      "text": "Safety agencies on Earth know how long that takes. In air with no oxygen at all, about 12 seconds.",
      "visual": "stopwatch close up",
-     "visual2": "gas mask"
+     "visual2": "gas mask",
+     "clips": [
+      "pb:43295",
+      "pb:141102",
+      "pb:21222"
+     ]
     },
     {
      "text": "Look at that number. In the vacuum chamber it was 14.",
      "visual": "vacuum chamber",
-     "visual2": "stopwatch close up"
+     "visual2": "stopwatch close up",
+     "clips": [
+      "pb:158368",
+      "pb:7416",
+      "pb:216826"
+     ]
     },
     {
      "text": "It is almost the same, because it is the same problem. Your brain runs on the oxygen already in your blood, and that supply is only seconds long.",
      "visual": "brain animation",
-     "visual2": "red blood cells"
+     "visual2": "red blood cells",
+     "clips": [
+      "pb:159049",
+      "pb:131701",
+      "pb:37422"
+     ]
     },
     {
      "text": "So round one takes seconds again, on the planet with more air than any other.",
      "visual": "planet jupiter",
-     "visual2": "stopwatch close up"
+     "visual2": "stopwatch close up",
+     "clips": [
+      "pb:150243",
+      "pb:21844",
+      "pb:42691"
+     ]
     },
     {
      "text": "Round two. You have oxygen, and you keep falling.",
      "visual": "skydiver falling",
-     "visual2": "oxygen tank"
+     "visual2": "oxygen tank",
+     "clips": [
+      "pb:126662"
+     ]
     },
     {
      "text": "Now something odd happens. It gets warmer.",
      "visual": "warm light clouds",
-     "visual2": "thermometer hot"
+     "visual2": "thermometer hot",
+     "clips": [
+      "pb:199558"
+     ]
     },
     {
      "text": "In 1995 a NASA probe fell this way, and it kept taking the temperature.",
-     "visual": "space probe",
-     "visual2": "planet jupiter clouds"
+     "visual": "jupiter probe",
+     "visual2": "planet jupiter clouds",
+     "clips": [
+      "pb:256756",
+      "pb:101792",
+      "pb:256756"
+     ]
     },
     {
      "text": "At 22 times Earth's pressure it was over 300 degrees Fahrenheit.",
      "visual": "thermometer hot",
-     "visual2": "pressure gauge"
+     "visual2": "pressure gauge",
+     "clips": [
+      "pb:140380",
+      "pb:35094",
+      "pb:168788"
+     ]
     },
     {
      "text": "So somewhere between the freezing top and that oven, there has to be a layer at room temperature.",
      "visual": "warm light clouds",
-     "visual2": "gas clouds"
+     "visual2": "gas clouds",
+     "clips": [
+      "pb:22441",
+      "pb:25780",
+      "pb:1469"
+     ]
     },
     {
      "text": "We worked out where. It is where the pressure is six or seven times what you know.",
      "visual": "calculator writing",
-     "visual2": "pressure gauge"
+     "visual2": "pressure gauge",
+     "clips": [
+      "pb:20122",
+      "pb:121213",
+      "pb:73144"
+     ]
     },
     {
      "text": "A scuba diver feels that about 180 feet down. People have worked at that pressure.",
      "visual": "scuba diver",
-     "visual2": "deep sea diver"
+     "visual2": "deep sea diver",
+     "clips": [
+      "pb:314749",
+      "pb:130239",
+      "pb:751"
+     ]
     },
     {
      "text": "So for a few minutes, falling through Jupiter, you would be warm, under a pressure that divers know.",
      "visual": "warm light clouds",
-     "visual2": "skydiver falling"
+     "visual2": "skydiver falling",
+     "clips": [
+      "pb:199558",
+      "pb:9825",
+      "pb:204006"
+     ]
     },
     {
      "text": "It does not last. Every mile down is hotter than the one before.",
      "visual": "lava close up",
-     "visual2": "thermometer hot"
+     "visual2": "thermometer hot",
+     "clips": [
+      "pb:262905",
+      "pb:206890",
+      "pb:144678"
+     ]
     },
     {
      "text": "And there is no bottom to hit. NASA says a spacecraft would have nowhere to land. It would just be crushed, melted and turned to gas.",
      "visual": "gas clouds",
-     "visual2": "molten metal"
+     "visual2": "molten metal",
+     "clips": [
+      "pb:1154",
+      "pb:234084",
+      "pb:158384"
+     ]
     },
     {
      "text": "The probe sent data for 58 minutes. Then its electronics failed in the heat, and later it melted and vanished.",
      "visual": "broken machine",
-     "visual2": "molten metal"
+     "visual2": "molten metal",
+     "clips": [
+      "pb:118787",
+      "pb:219833",
+      "pb:58013"
+     ]
     },
     {
      "text": "You would not beat the probe. On Jupiter, round two is an oven that you fall into.",
      "visual": "molten metal",
-     "visual2": "falling through clouds"
+     "visual2": "falling through clouds",
+     "clips": [
+      "pb:152174",
+      "pb:64767",
+      "pb:144678"
+     ]
     },
     {
      "text": "The next planet looks calmer. It is not.",
      "visual": "planet saturn",
-     "visual2": "planet jupiter"
+     "visual2": "planet jupiter",
+     "clips": [
+      "pb:161333"
+     ]
     }
    ]
   },
@@ -759,97 +1409,185 @@
     {
      "text": "Saturn is the planet people would pick for the view.",
      "visual": "planet saturn rings",
-     "visual2": "planet saturn"
+     "visual2": "planet saturn",
+     "clips": [
+      "pb:147239"
+     ]
     },
     {
      "text": "Again we open the door where the pressure feels like home.",
      "visual": "gas clouds",
-     "visual2": "open door light"
+     "visual2": "open door light",
+     "clips": [
+      "pb:64759",
+      "pb:6714"
+     ]
     },
     {
      "text": "Your body feels strangely normal. The pull here is close to what you know on Earth.",
      "visual": "person standing calm",
-     "visual2": "planet saturn"
+     "visual2": "planet saturn",
+     "clips": [
+      "pb:119600",
+      "pb:129938",
+      "pb:133435"
+     ]
     },
     {
      "text": "But the thermometer says minus 218 degrees Fahrenheit.",
      "visual": "frozen thermometer",
-     "visual2": "frozen ice close up"
+     "visual2": "frozen ice close up",
+     "clips": [
+      "pb:53906"
+     ]
     },
     {
      "text": "And the winds near the equator blow at up to 900 miles an hour.",
      "visual": "storm clouds fast",
-     "visual2": "tornado"
+     "visual2": "tornado",
+     "clips": [
+      "pb:215347",
+      "pb:22070",
+      "pb:107336"
+     ]
     },
     {
      "text": "You might think the wind is the killer. It sounds like it should be.",
      "visual": "storm clouds fast",
-     "visual2": "tree in storm"
+     "visual2": "tree in storm",
+     "clips": [
+      "pb:16160",
+      "pb:189080",
+      "pb:283426"
+     ]
     },
     {
      "text": "But wind only hurts when you stand against it. A tree breaks because its roots hold it still.",
      "visual": "tree in storm",
-     "visual2": "strong wind person"
+     "visual2": "strong wind person",
+     "clips": [
+      "pb:234784",
+      "pb:122448",
+      "pb:151214"
+     ]
     },
     {
      "text": "Here nothing holds you still. After a short, violent moment you move with the wind, like a leaf.",
      "visual": "leaf in wind",
-     "visual2": "falling through clouds"
+     "visual2": "falling through clouds",
+     "clips": [
+      "pb:3258",
+      "pb:25780",
+      "pb:390823"
+     ]
     },
     {
      "text": "Then it would feel like falling through calm air, while the whole sky carries you around the planet.",
      "visual": "falling through clouds",
-     "visual2": "gas clouds"
+     "visual2": "gas clouds",
+     "clips": [
+      "pb:9825",
+      "pb:204006",
+      "pb:1154"
+     ]
     },
     {
      "text": "So the wind does not win. The missing oxygen does. Saturn's air is about 96 percent hydrogen.",
      "visual": "gas clouds",
-     "visual2": "person gasping"
+     "visual2": "person gasping",
+     "clips": [
+      "pb:158384",
+      "pb:187135",
+      "pb:64767"
+     ]
     },
     {
      "text": "About 12 seconds, and the most beautiful view in the solar system fades out.",
      "visual": "planet saturn rings",
-     "visual2": "blurred vision"
+     "visual2": "blurred vision",
+     "clips": [
+      "pb:10754",
+      "pb:78820",
+      "pb:389190"
+     ]
     },
     {
      "text": "Round two. With oxygen, it is the cold.",
      "visual": "frozen ice close up",
-     "visual2": "frost close up"
+     "visual2": "frost close up",
+     "clips": [
+      "pb:7141"
+     ]
     },
     {
      "text": "It is 90 degrees colder than the coldest air ever measured on Earth.",
      "visual": "antarctica snow storm",
-     "visual2": "frozen thermometer"
+     "visual2": "frozen thermometer",
+     "clips": [
+      "pb:327101",
+      "pb:32082",
+      "pb:185273"
+     ]
     },
     {
      "text": "And you are falling through it at speed, which strips the warmth from you even faster.",
      "visual": "skydiver falling",
-     "visual2": "frost close up"
+     "visual2": "frost close up",
+     "clips": [
+      "pb:126662",
+      "pb:190370",
+      "pb:64759"
+     ]
     },
     {
      "text": "If your suit is warm, you fall on, into the same rising heat and pressure as on Jupiter.",
      "visual": "warm light clouds",
-     "visual2": "pressure gauge"
+     "visual2": "pressure gauge",
+     "clips": [
+      "pb:199558",
+      "pb:209885",
+      "pb:22441"
+     ]
     },
     {
      "text": "We have even watched something go this way. In 2017 NASA steered the Cassini spacecraft into Saturn on purpose.",
-     "visual": "space probe",
-     "visual2": "planet saturn"
+     "visual": "cassini",
+     "visual2": "planet saturn",
+     "clips": [
+      "pb:145736",
+      "pb:223763",
+      "pb:48852"
+     ]
     },
     {
      "text": "It was low on fuel, and the team wanted to protect Saturn's moons from a crash.",
-     "visual": "icy moon",
-     "visual2": "planet saturn rings"
+     "visual": "saturn moon",
+     "visual2": "planet saturn rings",
+     "clips": [
+      "pb:133519",
+      "pb:161333",
+      "pb:133519"
+     ]
     },
     {
      "text": "Cassini burned up like a meteor. It became part of the planet it had studied for 13 years.",
-     "visual": "meteor",
-     "visual2": "planet saturn"
+     "visual": "planet saturn rings",
+     "visual2": "cassini",
+     "clips": [
+      "pb:147239",
+      "pb:145736",
+      "pb:129938"
+     ]
     },
     {
      "text": "But before we leave Saturn, there is one door we should not skip.",
      "visual": "planet saturn rings",
-     "visual2": "open door light"
+     "visual2": "open door light",
+     "clips": [
+      "pb:10754",
+      "pb:20837",
+      "pb:389190"
+     ]
     }
    ]
   },
@@ -859,72 +1597,140 @@
     {
      "text": "Saturn has a moon called Titan, and it is the strangest place in this whole video.",
      "visual": "titan moon",
-     "visual2": "orange haze"
+     "visual2": "orange haze",
+     "clips": [
+      "pb:132363",
+      "pb:132365",
+      "pb:161328"
+     ]
     },
     {
      "text": "It is not a planet. But it is bigger than Mercury, and it has something Mercury does not. Real air.",
      "visual": "titan moon",
-     "visual2": "planet mercury"
+     "visual2": "planet mercury",
+     "clips": [
+      "pb:73428",
+      "pb:162916",
+      "pb:132363"
+     ]
     },
     {
      "text": "The pressure on the ground is about 60 percent higher than at home.",
      "visual": "pressure gauge",
-     "visual2": "orange haze"
+     "visual2": "orange haze",
+     "clips": [
+      "pb:209885",
+      "pb:1469",
+      "pb:35094"
+     ]
     },
     {
      "text": "NASA compares it to swimming about 50 feet under the sea. Divers do that on holiday.",
      "visual": "scuba diver",
-     "visual2": "swimming pool underwater"
+     "visual2": "swimming pool underwater",
+     "clips": [
+      "pb:248",
+      "pb:83059",
+      "pb:130236"
+     ]
     },
     {
      "text": "So nothing boils here, and nothing crushes you. You could leave the pressure suit at home.",
      "visual": "orange haze",
-     "visual2": "space suit empty"
+     "visual2": "space suit empty",
+     "clips": [
+      "pb:22441",
+      "pb:132347",
+      "pb:132365"
+     ]
     },
     {
      "text": "Round one is still the breath. The air is about 95 percent nitrogen, with no oxygen you could use.",
      "visual": "orange haze",
-     "visual2": "gas mask"
+     "visual2": "gas mask",
+     "clips": [
+      "pb:73428",
+      "pb:187140",
+      "pb:1469"
+     ]
     },
     {
      "text": "Twelve seconds, as usual.",
      "visual": "stopwatch close up",
-     "visual2": "orange haze"
+     "visual2": "orange haze",
+     "clips": [
+      "pb:43613"
+     ]
     },
     {
      "text": "Then round two, and it is the cold. Titan is at minus 290 degrees Fahrenheit.",
      "visual": "frozen thermometer",
-     "visual2": "frozen ice close up"
+     "visual2": "frozen ice close up",
+     "clips": [
+      "pb:385077",
+      "pb:236893",
+      "pb:345020"
+     ]
     },
     {
      "text": "Water ice is as hard as rock there. The lakes and the rain are made of liquid methane.",
      "visual": "methane lake",
-     "visual2": "rain on water"
+     "visual2": "rain on water",
+     "clips": [
+      "pb:161328",
+      "pb:119064",
+      "pb:73428"
+     ]
     },
     {
      "text": "But look at what you would need to survive those two rounds. An oxygen mask, and the warmest clothes ever made.",
      "visual": "oxygen mask",
-     "visual2": "winter jacket"
+     "visual2": "winter jacket",
+     "clips": [
+      "pb:187138",
+      "pb:329674",
+      "pb:187136"
+     ]
     },
     {
      "text": "Not a pressure suit. Not a capsule. A mask and a very good coat.",
      "visual": "winter jacket",
-     "visual2": "snow walking"
+     "visual2": "snow walking",
+     "clips": [
+      "pb:189876",
+      "pb:188778",
+      "pb:100316"
+     ]
     },
     {
      "text": "In all the places we have seen away from Earth, that is the shortest shopping list.",
      "visual": "shopping list",
-     "visual2": "titan moon"
+     "visual2": "titan moon",
+     "clips": [
+      "pb:47601",
+      "pb:132363",
+      "pb:73144"
+     ]
     },
     {
      "text": "NASA is sending a flying robot there. It is called Dragonfly, and it should arrive in 2034.",
      "visual": "drone flying",
-     "visual2": "titan moon"
+     "visual2": "titan moon",
+     "clips": [
+      "pb:126412",
+      "pb:132365",
+      "pb:119278"
+     ]
     },
     {
      "text": "Now back to the planets. Two are left, and one of them smells.",
      "visual": "planet uranus",
-     "visual2": "planet neptune"
+     "visual2": "planet neptune",
+     "clips": [
+      "pb:382004",
+      "pb:390869",
+      "pb:226381"
+     ]
     }
    ]
   },
@@ -934,97 +1740,187 @@
     {
      "text": "Uranus is a pale blue green ball, tipped over on its side.",
      "visual": "planet uranus",
-     "visual2": "planet uranus rings"
+     "visual2": "planet uranus rings",
+     "clips": [
+      "pb:37695",
+      "pb:382004",
+      "pb:226381"
+     ]
     },
     {
      "text": "In 2018 astronomers found out what is in its upper clouds. It is hydrogen sulfide.",
      "visual": "telescope observatory",
-     "visual2": "planet uranus"
+     "visual2": "planet uranus",
+     "clips": [
+      "pb:29342",
+      "pb:37695",
+      "pb:144178"
+     ]
     },
     {
      "text": "That is the gas that gives rotten eggs their smell.",
      "visual": "rotten eggs",
-     "visual2": "broken egg"
+     "visual2": "broken egg",
+     "clips": [
+      "pb:322655"
+     ]
     },
     {
      "text": "So the internet decided that the smell would be the worst part. The scientist who led the study disagreed.",
      "visual": "person covering nose",
-     "visual2": "telescope observatory"
+     "visual2": "telescope observatory",
+     "clips": [
+      "pb:30706",
+      "pb:26967",
+      "pb:220476"
+     ]
     },
     {
      "text": "Patrick Irwin of Oxford said that suffocation and the cold would get you long before the smell did.",
      "visual": "frost close up",
-     "visual2": "person gasping"
+     "visual2": "person gasping",
+     "clips": [
+      "pb:21146",
+      "pb:61292",
+      "pb:246894"
+     ]
     },
     {
      "text": "He is describing our two rounds exactly.",
      "visual": "stopwatch close up",
-     "visual2": "planet uranus"
+     "visual2": "planet uranus",
+     "clips": [
+      "pb:21952"
+     ]
     },
     {
      "text": "Round one. The air is hydrogen, helium and a little methane. No oxygen. About 12 seconds, and you are out.",
      "visual": "gas clouds",
-     "visual2": "person gasping"
+     "visual2": "person gasping",
+     "clips": [
+      "pb:25780",
+      "pb:366577",
+      "pb:9825"
+     ]
     },
     {
      "text": "Round two. Where the pressure is like home, it is about minus 323 degrees Fahrenheit.",
      "visual": "frozen thermometer",
-     "visual2": "frozen ice close up"
+     "visual2": "frozen ice close up",
+     "clips": [
+      "pb:63281",
+      "pb:7491",
+      "pb:142579"
+     ]
     },
     {
      "text": "That is cold enough to turn the air in your tank liquid.",
      "visual": "liquid nitrogen",
-     "visual2": "oxygen tank"
+     "visual2": "oxygen tank",
+     "clips": [
+      "pb:2344",
+      "pb:234416",
+      "pb:7558"
+     ]
     },
     {
      "text": "So we have to change the order here. On Uranus the cold attacks you and your rescue at the same time.",
      "visual": "liquid nitrogen",
-     "visual2": "frozen ice close up"
+     "visual2": "frozen ice close up",
+     "clips": [
+      "pb:98025",
+      "pb:213424",
+      "pb:2344"
+     ]
     },
     {
      "text": "Farther up it is colder still. NASA lists a low of about minus 370, the lowest anyone has measured on any of the planets.",
      "visual": "planet uranus",
-     "visual2": "frozen thermometer"
+     "visual2": "frozen thermometer",
+     "clips": [
+      "pb:382004",
+      "pb:53906",
+      "pb:226381"
+     ]
     },
     {
      "text": "And if the door opens near the winter pole, it is dark as well.",
      "visual": "dark night sky",
-     "visual2": "planet uranus"
+     "visual2": "planet uranus",
+     "clips": [
+      "pb:183279",
+      "pb:37695",
+      "pb:202877"
+     ]
     },
     {
      "text": "Because the planet lies on its side, one half can sit in winter darkness for 21 years.",
      "visual": "long dark winter",
-     "visual2": "planet uranus rings"
+     "visual2": "planet uranus rings",
+     "clips": [
+      "pb:191565",
+      "pb:382004",
+      "pb:103801"
+     ]
     },
     {
      "text": "If you were born when the night began, you would be an adult at the first sunrise.",
-     "visual": "sunrise over horizon space",
-     "visual2": "baby hand"
+     "visual": "family walk",
+     "visual2": "long dark winter",
+     "clips": [
+      "pb:91853",
+      "pb:385077",
+      "pb:91853"
+     ]
     },
     {
      "text": "And then there is what may be happening far below you.",
      "visual": "dark clouds lightning",
-     "visual2": "planet uranus"
+     "visual2": "planet uranus",
+     "clips": [
+      "pb:28067",
+      "pb:226381"
+     ]
     },
     {
      "text": "In lab tests, scientists squeezed material like the inside of these planets, and tiny diamonds formed.",
      "visual": "diamonds falling",
-     "visual2": "laboratory laser"
+     "visual2": "laboratory laser",
+     "clips": [
+      "pb:3122",
+      "pb:88226",
+      "pb:100879"
+     ]
     },
     {
      "text": "They think diamonds may sink through the deep layers of Uranus and Neptune like slow rain.",
      "visual": "diamonds falling",
-     "visual2": "planet neptune"
+     "visual2": "planet neptune",
+     "clips": [
+      "pb:6152",
+      "pb:50040",
+      "pb:3122"
+     ]
     },
     {
      "text": "You would never see it. It happens thousands of miles below the place where you ran out of time.",
      "visual": "dark clouds lightning",
-     "visual2": "deep ocean dark"
+     "visual2": "deep ocean dark",
+     "clips": [
+      "pb:3127",
+      "pb:918",
+      "pb:16160"
+     ]
     },
     {
      "text": "There is one more planet, and it is the farthest from any help.",
      "visual": "planet neptune",
-     "visual2": "deep space"
+     "visual2": "deep space",
+     "clips": [
+      "pb:398",
+      "pb:133518",
+      "pb:186980"
+     ]
     }
    ]
   },
@@ -1034,67 +1930,129 @@
     {
      "text": "Neptune is about 2.8 billion miles from the Sun.",
      "visual": "planet neptune",
-     "visual2": "deep space"
+     "visual2": "deep space",
+     "clips": [
+      "pb:390869",
+      "pb:19641"
+     ]
     },
     {
      "text": "Noon here is about 900 times dimmer than noon on Earth. It would look like a room lit by lamps.",
      "visual": "dusk landscape",
-     "visual2": "planet neptune"
+     "visual2": "planet neptune",
+     "clips": [
+      "pb:201308",
+      "pb:50040",
+      "pb:22183"
+     ]
     },
     {
      "text": "The winds are the fastest of any planet. They pass 1,200 miles an hour.",
      "visual": "storm clouds fast",
-     "visual2": "planet neptune"
+     "visual2": "planet neptune",
+     "clips": [
+      "pb:30217",
+      "pb:398",
+      "pb:16135"
+     ]
     },
     {
      "text": "As on Saturn, they would carry you more than they would hit you.",
      "visual": "leaf in wind",
-     "visual2": "falling through clouds"
+     "visual2": "falling through clouds",
+     "clips": [
+      "pb:102513",
+      "pb:204006",
+      "pb:3258"
+     ]
     },
     {
      "text": "The air is hydrogen and helium again. So round one is the same 12 seconds.",
      "visual": "gas clouds",
-     "visual2": "person gasping"
+     "visual2": "person gasping",
+     "clips": [
+      "pb:1154",
+      "pb:187135",
+      "pb:158384"
+     ]
     },
     {
      "text": "Round two is minus 330 degrees Fahrenheit.",
      "visual": "frozen ice close up",
-     "visual2": "frozen thermometer"
+     "visual2": "frozen thermometer",
+     "clips": [
+      "pb:27983"
+     ]
     },
     {
      "text": "Neptune is much farther from the Sun than Uranus, but it is hardly any colder. It still leaks heat from inside.",
      "visual": "planet neptune",
-     "visual2": "glowing embers"
+     "visual2": "glowing embers",
+     "clips": [
+      "pb:186980",
+      "pb:239511",
+      "pb:390869"
+     ]
     },
     {
      "text": "So say everything works. You have air, heat and a suit. Then you are left with the distance.",
      "visual": "astronaut alone in space",
-     "visual2": "deep space"
+     "visual2": "deep space",
+     "clips": [
+      "pb:143016",
+      "pb:121799",
+      "pb:126663"
+     ]
     },
     {
      "text": "The Sun is still up there, but you would hardly notice it. It is just the brightest star.",
      "visual": "bright star night",
-     "visual2": "planet neptune"
+     "visual2": "planet neptune",
+     "clips": [
+      "pb:18740",
+      "pb:50040",
+      "pb:398"
+     ]
     },
     {
      "text": "You call for help. The signal moves at the speed of light, and it still needs four hours to reach the Earth.",
      "visual": "radio antenna",
-     "visual2": "satellite dish"
+     "visual2": "satellite dish",
+     "clips": [
+      "pb:42065",
+      "pb:40041",
+      "pb:179775"
+     ]
     },
     {
      "text": "The answer needs four more. That is eight hours to hear someone say hello.",
      "visual": "satellite dish",
-     "visual2": "clock ticking"
+     "visual2": "clock ticking",
+     "clips": [
+      "pb:144178",
+      "pb:37006",
+      "pb:42065"
+     ]
     },
     {
      "text": "And nobody is close. Only one spacecraft has ever been here, Voyager 2, and it flew past in 1989.",
-     "visual": "space probe",
-     "visual2": "planet neptune"
+     "visual": "voyager spacecraft",
+     "visual2": "planet neptune",
+     "clips": [
+      "pb:385798",
+      "pb:186980",
+      "pb:20042"
+     ]
     },
     {
      "text": "On the way out, the last killer is not the air or the cold. It is being alone.",
      "visual": "astronaut alone in space",
-     "visual2": "deep space"
+     "visual2": "deep space",
+     "clips": [
+      "pb:126662",
+      "pb:134308",
+      "pb:143016"
+     ]
     }
    ]
   },
@@ -1104,67 +2062,129 @@
     {
      "text": "So let us count the results of round one.",
      "visual": "writing on paper",
-     "visual2": "stopwatch close up"
+     "visual2": "stopwatch close up",
+     "clips": [
+      "pb:8256"
+     ]
     },
     {
      "text": "On Mercury and Mars there is not enough pressure, and you have about 14 seconds.",
      "visual": "cratered surface",
-     "visual2": "planet mars surface"
+     "visual2": "planet mars surface",
+     "clips": [
+      "pb:287865",
+      "pb:186200",
+      "pb:288329"
+     ]
     },
     {
      "text": "On Jupiter, Saturn, Uranus and Neptune there is plenty of air, but none of it is oxygen. You get about 12 seconds.",
      "visual": "planet jupiter",
-     "visual2": "planet neptune"
+     "visual2": "planet neptune",
+     "clips": [
+      "pb:24858",
+      "pb:390869",
+      "pb:48563"
+     ]
     },
     {
      "text": "And on Venus, the heat gets there before the gas does. Probably.",
      "visual": "planet venus",
-     "visual2": "lava close up"
+     "visual2": "lava close up",
+     "clips": [
+      "pb:87888",
+      "pb:152085",
+      "pb:353193"
+     ]
     },
     {
      "text": "Then round two, where the planets finally show who they are.",
      "visual": "planet mars",
-     "visual2": "planet saturn"
+     "visual2": "planet saturn",
+     "clips": [
+      "pb:110868",
+      "pb:223763"
+     ]
     },
     {
      "text": "On Mercury, it is the ground, too hot by day and too cold by night. On Venus, it is a pressure no human has ever felt.",
      "visual": "cratered surface",
-     "visual2": "planet venus"
+     "visual2": "planet venus",
+     "clips": [
+      "pb:287865",
+      "pb:254323",
+      "pb:288329"
+     ]
     },
     {
      "text": "On Mars, it is the first night. On Jupiter, it is the oven below you.",
      "visual": "night desert stars",
-     "visual2": "molten metal"
+     "visual2": "molten metal",
+     "clips": [
+      "pb:31569",
+      "pb:234084",
+      "pb:169951"
+     ]
     },
     {
      "text": "And on Saturn, Uranus and Neptune, it is a cold deeper than anything we have ever measured on the Earth.",
      "visual": "frozen ice close up",
-     "visual2": "planet neptune"
+     "visual2": "planet neptune",
+     "clips": [
+      "pb:47614",
+      "pb:50040",
+      "pb:7141"
+     ]
     },
     {
      "text": "Six planets, one killer. You were never really fighting the planet. You were missing home.",
      "visual": "earth from space",
-     "visual2": "atmosphere from space"
+     "visual2": "atmosphere from space",
+     "clips": [
+      "pb:15299",
+      "pb:51560",
+      "pb:232205"
+     ]
     },
     {
      "text": "The breath you just took has about 21 percent oxygen in it. Nobody handed it to you. It was simply there.",
      "visual": "person breathing outdoors",
-     "visual2": "forest sunlight"
+     "visual2": "forest sunlight",
+     "clips": [
+      "pb:184538",
+      "pb:49981",
+      "pb:1049"
+     ]
     },
     {
      "text": "No other planet we know of has that. Not one of the seven.",
      "visual": "starry sky",
-     "visual2": "planet mars"
+     "visual2": "planet mars",
+     "clips": [
+      "pb:10339",
+      "pb:191254",
+      "pb:183279"
+     ]
     },
     {
      "text": "Which planet surprised you most? Venus with its balloons, Jupiter with its warm layer, or Uranus with that smell?",
      "visual": "planet jupiter",
-     "visual2": "planet uranus"
+     "visual2": "planet uranus",
+     "clips": [
+      "pb:160398",
+      "pb:37695",
+      "pb:55982"
+     ]
     },
     {
      "text": "Tell me in the comments. And if you want to stay on one of them a little longer, we have slower videos about the planets too.",
      "visual": "planet saturn",
-     "visual2": "earth from space"
+     "visual2": "earth from space",
+     "clips": [
+      "pb:161333",
+      "pb:2611",
+      "pb:147239"
+     ]
     }
    ]
   }

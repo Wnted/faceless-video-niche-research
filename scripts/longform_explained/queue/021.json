@@ -33,48 +33,92 @@
    "lines": [
     {
      "text": "Let us start with the best seat. You are in Luxor, on the bank of the Nile.",
-     "visual": "luxor temple",
-     "visual2": "nile river"
+     "visual": "hieroglyphs",
+     "visual2": "nile river",
+     "clips": [
+      "pb:37997",
+      "pb:223546",
+      "pb:86267"
+     ],
+     "hook_clips": [
+      "pb:54707",
+      "pb:239445",
+      "pb:229659"
+     ]
     },
     {
      "text": "It is one o'clock in the afternoon, in August, in one of the hottest and driest places on Earth. The Sun is almost straight above you.",
      "visual": "desert sun",
-     "visual2": "luxor temple"
+     "visual2": "hieroglyphs",
+     "clips": [
+      "pb:70970",
+      "pb:37997",
+      "pb:26085"
+     ]
     },
     {
      "text": "For more than an hour, something has been eating the Sun, bite by bite.",
      "visual": "partial solar eclipse",
-     "visual2": "solar eclipse glasses"
+     "visual2": "solar eclipse glasses",
+     "clips": [
+      "pb:370344",
+      "pb:61159",
+      "pb:11503"
+     ]
     },
     {
      "text": "Now the light turns strange. It is still day, but it is thin and silver, and the shadows look too sharp.",
      "visual": "silver light landscape",
-     "visual2": "long shadows"
+     "visual2": "long shadows",
+     "clips": [
+      "pb:30222",
+      "pb:230902",
+      "pb:287510"
+     ]
     },
     {
      "text": "Then the last bright point goes out.",
      "visual": "diamond ring eclipse",
-     "visual2": "total solar eclipse"
+     "visual2": "total solar eclipse",
+     "clips": [
+      "pb:239445"
+     ]
     },
     {
      "text": "Where the Sun was, there is a black disc with a pale, silky crown around it.",
      "visual": "total solar eclipse",
-     "visual2": "solar corona"
+     "visual2": "solar corona",
+     "clips": [
+      "pb:54707",
+      "pb:229659",
+      "pb:208574"
+     ]
     },
     {
      "text": "The air cools. Stars and planets come out. In every direction, the horizon glows like a sunset.",
      "visual": "sunset horizon",
-     "visual2": "starry sky"
+     "visual2": "starry sky",
+     "clips": [
+      "pb:153976",
+      "pb:169951",
+      "pb:24746"
+     ]
     },
     {
      "text": "And it stays like that for more than six minutes.",
      "visual": "total solar eclipse",
-     "visual2": "clock ticking"
+     "visual2": "clock ticking",
+     "clips": [
+      "pb:6219"
+     ]
     },
     {
      "text": "For an eclipse, that is a very long time.",
      "visual": "clock ticking",
-     "visual2": "total solar eclipse"
+     "visual2": "total solar eclipse",
+     "clips": [
+      "pb:43295"
+     ]
     }
    ]
   },
@@ -84,57 +128,111 @@
     {
      "text": "What you are standing in is the shadow of the Moon. It is a dark spot about 160 miles wide, and it races across the Earth.",
      "visual": "earth from space",
-     "visual2": "moon surface"
+     "visual2": "moon surface",
+     "clips": [
+      "pb:145367",
+      "pb:140728",
+      "pb:204738"
+     ]
     },
     {
      "text": "Only people inside its narrow path see the Sun fully covered.",
      "visual": "world map",
-     "visual2": "crowd looking up"
+     "visual2": "crowd looking up",
+     "clips": [
+      "pb:10854",
+      "pb:19608"
+     ]
     },
     {
      "text": "It touches down in the Atlantic Ocean, just after sunrise there, and heads east.",
      "visual": "atlantic ocean sunrise",
-     "visual2": "open ocean waves"
+     "visual2": "open ocean waves",
+     "clips": [
+      "pb:191000",
+      "pb:129169",
+      "pb:226331"
+     ]
     },
     {
      "text": "A little before eleven in the morning, local time, it reaches the southern tip of Spain and the north of Morocco.",
      "visual": "tarifa spain",
-     "visual2": "cadiz spain"
+     "visual2": "cadiz spain",
+     "clips": [
+      "pb:134204",
+      "pb:16140",
+      "pb:134199"
+     ]
     },
     {
      "text": "It crosses the Strait of Gibraltar, with Europe on one side and Africa on the other.",
-     "visual": "strait of gibraltar",
-     "visual2": "rock of gibraltar"
+     "visual": "rock of gibraltar",
+     "visual2": "gibraltar point",
+     "clips": [
+      "pb:198528",
+      "pb:119181",
+      "pb:198528"
+     ]
     },
     {
      "text": "Then it runs along the north of Algeria, through Tunisia, and over the desert of Libya.",
      "visual": "sahara desert",
-     "visual2": "tunisia coast"
+     "visual2": "tunisia coast",
+     "clips": [
+      "pb:16139",
+      "pb:133542",
+      "pb:284566"
+     ]
     },
     {
      "text": "After that comes Egypt, and this is where it lasts the longest.",
      "visual": "nile river",
-     "visual2": "egypt desert"
+     "visual2": "egypt desert",
+     "clips": [
+      "pb:161392",
+      "pb:1565",
+      "pb:223546"
+     ]
     },
     {
      "text": "It crosses the Red Sea, passes over the west of Saudi Arabia, and darkens Jeddah and Mecca.",
      "visual": "red sea",
-     "visual2": "mecca"
+     "visual2": "mecca",
+     "clips": [
+      "pb:114962",
+      "pb:198048",
+      "pb:103019"
+     ]
     },
     {
      "text": "Then it moves over Yemen, touches the tip of Somalia, and leaves the Earth over the Indian Ocean.",
-     "visual": "yemen mountains",
-     "visual2": "indian ocean"
+     "visual": "yemen flag",
+     "visual2": "indian ocean",
+     "clips": [
+      "pb:132581",
+      "pb:84588",
+      "pb:132581"
+     ]
     },
     {
      "text": "If you live outside the path, you may still see part of it. Most of Europe will see a bite taken out of the Sun.",
      "visual": "partial solar eclipse",
-     "visual2": "european city"
+     "visual2": "european city",
+     "clips": [
+      "pb:370268",
+      "pb:282814",
+      "pb:370344"
+     ]
     },
     {
      "text": "In London, a little less than half of the Sun will be covered. In New York, nothing will happen at all.",
      "visual": "london skyline",
-     "visual2": "new york skyline"
+     "visual2": "new york skyline",
+     "clips": [
+      "pb:27025",
+      "pb:19799",
+      "pb:202371"
+     ]
     }
    ]
   },
@@ -144,62 +242,116 @@
     {
      "text": "Now the question everyone asks. How long do you get? It depends on where you stand, so here are the numbers.",
      "visual": "stopwatch close up",
-     "visual2": "world map"
+     "visual2": "world map",
+     "clips": [
+      "pb:21222",
+      "pb:5194",
+      "pb:7416"
+     ]
     },
     {
      "text": "In Malaga, in Spain, the darkness lasts about one minute and fifty seconds.",
-     "visual": "malaga spain",
-     "visual2": "malaga beach"
+     "visual": "malaga beach",
+     "visual2": "malaga beach",
+     "clips": [
+      "pb:188111",
+      "pb:188112",
+      "pb:191430"
+     ]
     },
     {
      "text": "Drive a couple of hours to Cadiz, and you get almost three minutes.",
      "visual": "cadiz spain",
-     "visual2": "coastal road"
+     "visual2": "coastal road",
+     "clips": [
+      "pb:4988",
+      "pb:38481",
+      "pb:334527"
+     ]
     },
     {
      "text": "Cross the water to Ceuta, on the African side, and it is about four minutes and fifty seconds.",
-     "visual": "strait of gibraltar",
-     "visual2": "ferry boat"
+     "visual": "mediterranean coast",
+     "visual2": "ferry boat",
+     "clips": [
+      "pb:367098",
+      "pb:247",
+      "pb:184069"
+     ]
     },
     {
      "text": "Now you see how it works. The closer you are to the middle of the path, the longer it stays dark.",
      "visual": "world map",
-     "visual2": "total solar eclipse"
+     "visual2": "total solar eclipse",
+     "clips": [
+      "pb:1236",
+      "pb:54707",
+      "pb:10854"
+     ]
     },
     {
      "text": "Benghazi, on the coast of Libya, gets just over six minutes.",
      "visual": "mediterranean coast",
-     "visual2": "sea coast city"
+     "visual2": "sea coast city",
+     "clips": [
+      "pb:367098",
+      "pb:58398"
+     ]
     },
     {
      "text": "Luxor gets about six minutes and twenty seconds, starting just after one in the afternoon.",
-     "visual": "luxor temple",
-     "visual2": "valley of the kings"
+     "visual": "hieroglyphs",
+     "visual2": "hieroglyphs",
+     "clips": [
+      "pb:86267",
+      "pb:37997",
+      "pb:86267"
+     ]
     },
     {
      "text": "Jeddah, on the Red Sea, gets about six minutes.",
-     "visual": "jeddah",
-     "visual2": "red sea"
+     "visual": "saudi arabia map",
+     "visual2": "red sea",
+     "clips": [
+      "pb:107359"
+     ]
     },
     {
      "text": "Mecca, a short drive inland, gets a little more than five.",
      "visual": "mecca",
-     "visual2": "desert road"
+     "visual2": "desert road",
+     "clips": [
+      "pb:198047",
+      "pb:70968"
+     ]
     },
     {
      "text": "And Cairo, the biggest city in Egypt, misses out. It sees a deep partial eclipse, and it never goes fully dark.",
-     "visual": "cairo skyline",
-     "visual2": "pyramids"
+     "visual": "cairo nile",
+     "visual2": "egypt desert",
+     "clips": [
+      "pb:1565",
+      "pb:55718",
+      "pb:223546"
+     ]
     },
     {
      "text": "Ninety five percent sounds like almost everything. It is not. Even a thin slice of the Sun is enough to keep the day alive.",
      "visual": "partial solar eclipse",
-     "visual2": "daylight city"
+     "visual2": "daylight city",
+     "clips": [
+      "pb:61159",
+      "pb:39836",
+      "pb:11503"
+     ]
     },
     {
      "text": "With an eclipse, almost is a different event.",
      "visual": "total solar eclipse",
-     "visual2": "partial solar eclipse"
+     "visual2": "partial solar eclipse",
+     "clips": [
+      "pb:229659"
+     ]
     }
    ]
   },
@@ -209,77 +361,150 @@
     {
      "text": "The very longest point, not far from Luxor, gets six minutes and twenty three seconds.",
      "visual": "egypt desert",
-     "visual2": "stopwatch close up"
+     "visual2": "stopwatch close up",
+     "clips": [
+      "pb:135131",
+      "pb:21844",
+      "pb:55718"
+     ]
     },
     {
      "text": "Now let us check the headlines. You may see it called the longest eclipse of the century. It is not.",
      "visual": "newspaper",
-     "visual2": "magnifying glass"
+     "visual2": "magnifying glass",
+     "clips": [
+      "pb:174030",
+      "pb:5393",
+      "pb:174330"
+     ]
     },
     {
      "text": "NASA's catalogue gives that title to the eclipse of July 2009, with six minutes and thirty nine seconds.",
      "visual": "book pages",
-     "visual2": "total solar eclipse"
+     "visual2": "total solar eclipse",
+     "clips": [
+      "pb:84005",
+      "pb:208574",
+      "pb:207982"
+     ]
     },
     {
      "text": "But that one was longest over the open Pacific. This one is longest over the land of Egypt, where people can simply stand and watch.",
      "visual": "open ocean waves",
-     "visual2": "nile river"
+     "visual2": "nile river",
+     "clips": [
+      "pb:234531",
+      "pb:161392",
+      "pb:33194"
+     ]
     },
     {
      "text": "And no total eclipse can ever last much longer than seven and a half minutes. So six and a bit is close to the limit.",
      "visual": "hourglass",
-     "visual2": "total solar eclipse"
+     "visual2": "total solar eclipse",
+     "clips": [
+      "pb:26452",
+      "pb:6219",
+      "pb:113733"
+     ]
     },
     {
      "text": "Why does this one come so close? Because several things line up on the same day.",
      "visual": "planets aligned",
-     "visual2": "moon and sun"
+     "visual2": "moon and sun",
+     "clips": [
+      "pb:82982",
+      "pb:370344",
+      "pb:37695"
+     ]
     },
     {
      "text": "First, the Sun. The Earth's path around it is not a perfect circle.",
      "visual": "solar system",
-     "visual2": "earth from space"
+     "visual2": "earth from space",
+     "clips": [
+      "pb:281915",
+      "pb:2611",
+      "pb:131468"
+     ]
     },
     {
      "text": "In early July we are at our farthest point, so four weeks later the Sun still looks slightly small. That makes it easier to cover.",
      "visual": "sun close up",
-     "visual2": "bright sun sky"
+     "visual2": "bright sun sky",
+     "clips": [
+      "pb:2172",
+      "pb:4753",
+      "pb:44698"
+     ]
     },
     {
      "text": "Second, the Moon. It swings closer and farther every month. And only a few hours before this eclipse, it reaches its closest point.",
      "visual": "full moon",
-     "visual2": "moon rising"
+     "visual2": "moon rising",
+     "clips": [
+      "pb:205561",
+      "pb:62422",
+      "pb:148100"
+     ]
     },
     {
      "text": "We worked out how much that matters. That day the Moon is about 17,000 miles nearer than average. You could fit two Earths into the difference.",
      "visual": "moon and earth",
-     "visual2": "moon surface"
+     "visual2": "moon surface",
+     "clips": [
+      "pb:232205",
+      "pb:143019",
+      "pb:15300"
+     ]
     },
     {
      "text": "So a big Moon covers a small Sun, and there is plenty of overlap to spare.",
      "visual": "total solar eclipse",
-     "visual2": "moon and sun"
+     "visual2": "moon and sun",
+     "clips": [
+      "pb:54707",
+      "pb:6219",
+      "pb:229659"
+     ]
     },
     {
      "text": "Third, the ground. The shadow is fast, but the Earth is turning in the same direction.",
      "visual": "rotating earth",
-     "visual2": "earth from space"
+     "visual2": "earth from space",
+     "clips": [
+      "pb:56751",
+      "pb:20763",
+      "pb:74821"
+     ]
     },
     {
      "text": "Near the equator the ground moves fastest, so there it keeps up with the shadow a little longer.",
      "visual": "rotating earth",
-     "visual2": "egypt desert"
+     "visual2": "egypt desert",
+     "clips": [
+      "pb:84588",
+      "pb:1565",
+      "pb:56751"
+     ]
     },
     {
      "text": "It is like walking next to a slow train. The train still passes you, but it takes more time.",
      "visual": "train passing",
-     "visual2": "person walking platform"
+     "visual2": "person walking platform",
+     "clips": [
+      "pb:127494",
+      "pb:39836",
+      "pb:170484"
+     ]
     },
     {
      "text": "Put all of that together, and two minutes becomes six.",
      "visual": "clock ticking",
-     "visual2": "total solar eclipse"
+     "visual2": "total solar eclipse",
+     "clips": [
+      "pb:43613"
+     ]
     }
    ]
   },
@@ -289,57 +514,111 @@
     {
      "text": "So imagine you are standing there. What should you look for?",
      "visual": "crowd looking up",
-     "visual2": "desert sun"
+     "visual2": "desert sun",
+     "clips": [
+      "pb:6387",
+      "pb:94821"
+     ]
     },
     {
      "text": "About a minute or two before the darkness, look at the ground, not at the sky.",
      "visual": "sand ground",
-     "visual2": "person looking down"
+     "visual2": "crowd looking up",
+     "clips": [
+      "pb:16139",
+      "pb:19608",
+      "pb:284566"
+     ]
     },
     {
      "text": "On a white wall or a sheet, faint stripes of light and shadow may ripple past, like light on the floor of a swimming pool.",
      "visual": "swimming pool light",
-     "visual2": "white wall sunlight"
+     "visual2": "white wall sunlight",
+     "clips": [
+      "pb:223716",
+      "pb:55527",
+      "pb:83059"
+     ]
     },
     {
      "text": "Those are called shadow bands. They come from our own air, bending the last thin slice of sunlight.",
      "visual": "swimming pool light",
-     "visual2": "partial solar eclipse"
+     "visual2": "partial solar eclipse",
+     "clips": [
+      "pb:223716",
+      "pb:370268",
+      "pb:83059"
+     ]
     },
     {
      "text": "Then look up, with your glasses on. The edge of the Sun breaks into a row of bright beads.",
      "visual": "solar eclipse glasses",
-     "visual2": "diamond ring eclipse"
+     "visual2": "diamond ring eclipse",
+     "clips": [
+      "pb:61159",
+      "pb:239445",
+      "pb:11503"
+     ]
     },
     {
      "text": "Those beads are sunlight, shining through the valleys on the edge of the Moon.",
      "visual": "moon surface",
-     "visual2": "diamond ring eclipse"
+     "visual2": "diamond ring eclipse",
+     "clips": [
+      "pb:30960",
+      "pb:6219",
+      "pb:71663"
+     ]
     },
     {
      "text": "One bead stays a moment longer than the rest. With the glow around it, it looks like a diamond ring.",
      "visual": "diamond ring eclipse",
-     "visual2": "diamond ring"
+     "visual2": "diamond ring",
+     "clips": [
+      "pb:239445",
+      "pb:19253",
+      "pb:6219"
+     ]
     },
     {
      "text": "When that last bead is gone, and only then, the glasses come off.",
      "visual": "total solar eclipse",
-     "visual2": "person eclipse glasses"
+     "visual2": "solar corona",
+     "clips": [
+      "pb:208574",
+      "pb:186849",
+      "pb:54707"
+     ]
     },
     {
      "text": "And there is the crown. It is the outer atmosphere of the Sun, called the corona, and normally it is lost in the glare.",
      "visual": "solar corona",
-     "visual2": "total solar eclipse"
+     "visual2": "total solar eclipse",
+     "clips": [
+      "pb:229659",
+      "pb:6219",
+      "pb:186849"
+     ]
     },
     {
      "text": "It is more than a hundred times hotter than the surface below it. Scientists are still arguing about why.",
      "visual": "solar corona",
-     "visual2": "sun close up"
+     "visual2": "sun close up",
+     "clips": [
+      "pb:186849",
+      "pb:24859",
+      "pb:54707"
+     ]
     },
     {
      "text": "You will have six minutes to look at it. Then the first bead comes back on the other side, and the glasses go on.",
      "visual": "total solar eclipse",
-     "visual2": "diamond ring eclipse"
+     "visual2": "diamond ring eclipse",
+     "clips": [
+      "pb:208574",
+      "pb:239445",
+      "pb:229659"
+     ]
     }
    ]
   },
@@ -349,52 +628,99 @@
     {
      "text": "People cheer at an eclipse. Animals do something more interesting.",
      "visual": "crowd cheering",
-     "visual2": "birds flying sunset"
+     "visual2": "birds flying sunset",
+     "clips": [
+      "pb:29322"
+     ]
     },
     {
      "text": "In 2017 the shadow crossed a zoo in South Carolina, and scientists watched 17 kinds of animals.",
      "visual": "zoo animals",
-     "visual2": "giraffe"
+     "visual2": "giraffe",
+     "clips": [
+      "pb:6970",
+      "pb:81661",
+      "pb:114303"
+     ]
     },
     {
      "text": "Thirteen of them changed what they were doing. That is about three out of four.",
      "visual": "giraffe",
-     "visual2": "zoo animals"
+     "visual2": "zoo animals",
+     "clips": [
+      "pb:85690",
+      "pb:17644",
+      "pb:85687"
+     ]
     },
     {
      "text": "Most of them simply got ready for the night. They went to the places where they sleep.",
      "visual": "birds roosting",
-     "visual2": "elephant walking"
+     "visual2": "elephant walking",
+     "clips": [
+      "pb:21944",
+      "pb:126215",
+      "pb:128853"
+     ]
     },
     {
      "text": "Some looked nervous. But thousands of visitors were shouting at that moment, so it may not have been the Sun that scared them.",
      "visual": "flamingos",
-     "visual2": "crowd cheering"
+     "visual2": "crowd cheering",
+     "clips": [
+      "pb:120394",
+      "pb:1630",
+      "pb:49459"
+     ]
     },
     {
      "text": "Bees gave the clearest answer of all. Volunteers put small microphones among flowers along the path of the shadow.",
      "visual": "bees on flowers",
-     "visual2": "microphone"
+     "visual2": "microphone",
+     "clips": [
+      "pb:22346",
+      "pb:173394",
+      "pb:132661"
+     ]
     },
     {
      "text": "While the Sun was only partly covered, the bees kept buzzing.",
      "visual": "bees on flowers",
-     "visual2": "partial solar eclipse"
+     "visual2": "partial solar eclipse",
+     "clips": [
+      "pb:59483",
+      "pb:370268"
+     ]
     },
     {
      "text": "Then came the total phase, and they stopped flying. Almost every one of them, as if someone had turned a switch.",
      "visual": "flower close up",
-     "visual2": "light switch off"
+     "visual2": "light switch off",
+     "clips": [
+      "pb:22634",
+      "pb:191237",
+      "pb:223436"
+     ]
     },
     {
      "text": "A bee does not wait for the evening. It seems to follow the light.",
      "visual": "bee close up",
-     "visual2": "sunset field"
+     "visual2": "sunset field",
+     "clips": [
+      "pb:178826",
+      "pb:10737",
+      "pb:651"
+     ]
     },
     {
      "text": "On the Nile the darkness will last more than twice as long as it did in 2017. Nobody knows yet what the animals will make of that.",
      "visual": "nile river birds",
-     "visual2": "camel desert"
+     "visual2": "camel desert",
+     "clips": [
+      "pb:399",
+      "pb:112043",
+      "pb:233940"
+     ]
     }
    ]
   },
@@ -404,72 +730,136 @@
     {
      "text": "Now the most important part of this video.",
      "visual": "solar eclipse glasses",
-     "visual2": "warning sign"
+     "visual2": "bright sun sky",
+     "clips": [
+      "pb:370344"
+     ]
     },
     {
      "text": "Looking at the Sun can damage your eyes for good, and you will not feel it happen. There are no pain sensors in that part of the eye.",
      "visual": "eye close up",
-     "visual2": "bright sun sky"
+     "visual2": "bright sun sky",
+     "clips": [
+      "pb:80615",
+      "pb:22441",
+      "pb:80615"
+     ]
     },
     {
      "text": "So here are the rules, and they come from NASA.",
      "visual": "solar eclipse glasses",
-     "visual2": "nasa building"
+     "visual2": "rocket launch pad",
+     "clips": [
+      "pb:61159"
+     ]
     },
     {
      "text": "Rule one. While any part of the bright Sun is showing, you look only through proper eclipse glasses or a handheld solar viewer.",
      "visual": "solar eclipse glasses",
-     "visual2": "person eclipse glasses"
+     "visual2": "person eclipse glasses",
+     "clips": [
+      "pb:11503",
+      "pb:370268",
+      "pb:370344"
+     ]
     },
     {
      "text": "They have to meet the international safety standard, called ISO 12312-2. Check them first, and throw them away if they are scratched or torn.",
      "visual": "solar eclipse glasses",
-     "visual2": "hands holding glasses"
+     "visual2": "partial solar eclipse",
+     "clips": [
+      "pb:61159",
+      "pb:11503",
+      "pb:370268"
+     ]
     },
     {
      "text": "Rule two. Sunglasses are not eclipse glasses. It does not matter how dark they are.",
      "visual": "sunglasses",
-     "visual2": "bright sun sky"
+     "visual2": "bright sun sky",
+     "clips": [
+      "pb:149479",
+      "pb:6350",
+      "pb:85212"
+     ]
     },
     {
      "text": "Rule three. Never look through a camera, binoculars or a telescope with your eclipse glasses on.",
      "visual": "binoculars",
-     "visual2": "telescope"
+     "visual2": "telescope",
+     "clips": [
+      "pb:83234",
+      "pb:12",
+      "pb:169137"
+     ]
     },
     {
      "text": "The lens focuses the sunlight, and it can burn straight through the filter and into your eye.",
      "visual": "magnifying glass burning",
-     "visual2": "telescope"
+     "visual2": "telescope",
+     "clips": [
+      "pb:165790",
+      "pb:29342",
+      "pb:46924"
+     ]
     },
     {
      "text": "Those need their own solar filter, fixed to the front.",
      "visual": "telescope",
-     "visual2": "camera lens"
+     "visual2": "camera lens",
+     "clips": [
+      "pb:12"
+     ]
     },
     {
      "text": "Rule four is the one people get wrong. You may take the glasses off only inside the path, and only while the Sun is completely covered.",
      "visual": "total solar eclipse",
-     "visual2": "solar eclipse glasses"
+     "visual2": "solar corona",
+     "clips": [
+      "pb:208574",
+      "pb:186849",
+      "pb:54707"
+     ]
     },
     {
      "text": "As soon as you see the first bright bead of sunlight come back, the glasses go on again.",
      "visual": "diamond ring eclipse",
-     "visual2": "person eclipse glasses"
+     "visual2": "person eclipse glasses",
+     "clips": [
+      "pb:239445",
+      "pb:370344",
+      "pb:6219"
+     ]
     },
     {
      "text": "And if you are outside the path, in London, Madrid or Cairo, there is no safe moment. The glasses stay on the whole time.",
      "visual": "london skyline",
-     "visual2": "cairo skyline"
+     "visual2": "cairo nile",
+     "clips": [
+      "pb:287386",
+      "pb:223546",
+      "pb:27025"
+     ]
     },
     {
      "text": "No glasses? Turn your back to the Sun, make a small hole in a piece of card, and let the light fall on the ground.",
-     "visual": "pinhole paper",
-     "visual2": "shadow on ground"
+     "visual": "writing paper",
+     "visual2": "shadow on ground",
+     "clips": [
+      "pb:131993",
+      "pb:136191",
+      "pb:8256"
+     ]
     },
     {
      "text": "You will see a tiny Sun with a bite out of it. It is completely safe, and children love it.",
-     "visual": "crescent shadows ground",
-     "visual2": "child outdoors"
+     "visual": "partial solar eclipse",
+     "visual2": "child outdoors",
+     "clips": [
+      "pb:61159",
+      "pb:91853",
+      "pb:11503"
+     ]
     }
    ]
   },
@@ -479,57 +869,110 @@
     {
      "text": "If you want clear skies, the desert is hard to beat. In early August, it almost never clouds over in Luxor.",
      "visual": "clear blue sky desert",
-     "visual2": "luxor temple"
+     "visual2": "hieroglyphs",
+     "clips": [
+      "pb:184734",
+      "pb:37997",
+      "pb:111179"
+     ]
     },
     {
      "text": "Southern Spain is a good bet as well, although the coast can have cloud or fog in the morning.",
      "visual": "cadiz spain",
-     "visual2": "fog coast"
+     "visual2": "fog coast",
+     "clips": [
+      "pb:16140",
+      "pb:217053",
+      "pb:4988"
+     ]
     },
     {
      "text": "But be honest about the heat. The best places are also some of the hottest on Earth in August.",
      "visual": "desert sun",
-     "visual2": "thermometer hot"
+     "visual2": "thermometer hot",
+     "clips": [
+      "pb:70970",
+      "pb:168788",
+      "pb:26085"
+     ]
     },
     {
      "text": "You need shade, a lot of water and a plan for the hours before and after.",
      "visual": "water bottle desert",
-     "visual2": "shade umbrella"
+     "visual2": "shade umbrella",
+     "clips": [
+      "pb:8281",
+      "pb:136387",
+      "pb:8281"
+     ]
     },
     {
      "text": "And this is a story that you do not have to travel for. Many observatories will probably show it live, and the Sun on a screen cannot hurt you.",
      "visual": "telescope observatory",
-     "visual2": "person watching laptop"
+     "visual2": "person watching laptop",
+     "clips": [
+      "pb:144178",
+      "pb:92480",
+      "pb:26967"
+     ]
     },
     {
      "text": "But if you can stand in the shadow, do it. People who have seen one tend to say that no picture comes close.",
      "visual": "crowd looking up",
-     "visual2": "total solar eclipse"
+     "visual2": "total solar eclipse",
+     "clips": [
+      "pb:6387",
+      "pb:229659",
+      "pb:19608"
+     ]
     },
     {
      "text": "Think about what has to happen. The Sun is about 400 times wider than the Moon. And it is also about 400 times farther away.",
      "visual": "sun close up",
-     "visual2": "full moon"
+     "visual2": "full moon",
+     "clips": [
+      "pb:54074",
+      "pb:46260",
+      "pb:56995"
+     ]
     },
     {
      "text": "So in our sky they are almost exactly the same size, and one can hide the other.",
      "visual": "moon and sun",
-     "visual2": "total solar eclipse"
+     "visual2": "total solar eclipse",
+     "clips": [
+      "pb:370344",
+      "pb:208574",
+      "pb:6219"
+     ]
     },
     {
      "text": "It is a coincidence, and it will not last. The Moon is slowly moving away from us, and one day it will be too small to cover the Sun.",
      "visual": "moon rising",
-     "visual2": "full moon"
+     "visual2": "full moon",
+     "clips": [
+      "pb:326908",
+      "pb:205561",
+      "pb:62422"
+     ]
     },
     {
      "text": "We happen to live in the time when it fits.",
      "visual": "person looking at sky",
-     "visual2": "total solar eclipse"
+     "visual2": "total solar eclipse",
+     "clips": [
+      "pb:115065"
+     ]
     },
     {
      "text": "So on the second of August 2027, wherever you are, remember that a shadow is crossing the Earth. And that under it, for six minutes, it is night.",
      "visual": "earth from space",
-     "visual2": "total solar eclipse"
+     "visual2": "total solar eclipse",
+     "clips": [
+      "pb:8947",
+      "pb:54707",
+      "pb:15299"
+     ]
     }
    ]
   }
