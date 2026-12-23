@@ -413,22 +413,24 @@ class TooLong(BaseException):
     """A render hit its time limit. Not an Exception: the fail-soft code inside a render must not swallow it."""
 
 
-RENDER_LIMIT_S = 11 * 60  # normal: 1 to 3 minutes. Three tries fit in the 45 minutes of the job
+RENDER_LIMIT_S = 11 * 60  # per try, normal: 1 to 3 minutes
+RENDER_TOTAL_S = 27 * 60  # all tries of a run: with the 11 minutes apt may take, the upload and Save state still fit in the 45 of the job
 
 
 def make_facts(a, seed, rng, limit=RENDER_LIMIT_S):
     """One Short from the queue. A script whose render fails or hangs is skipped for the next one (up to a.tries scripts) and
     remembered in state/render_failed_<channel>.json. When every try fails, the fault is not in the scripts: the run fails, nothing is noted."""
-    import signal
+    import signal, time
     import facts
-    out, failed, tries = ROOT / a.out, {}, getattr(a, "tries", 3)
-    def stop(*_): raise TooLong(f"render took longer than {limit} s")
+    begin = time.monotonic(); out, failed, tries = ROOT / a.out, {}, getattr(a, "tries", 3)
+    def stop(*_): raise TooLong(f"render took longer than {secs} s")
     while True:
+        secs = min(limit, max(60, round(RENDER_TOTAL_S - (time.monotonic() - begin))))
         try: path, sc = facts.next_script(a.channel, skip=tuple(failed))
         except SystemExit:
             if failed: raise err
             raise
-        had = set(out.glob("*")); old = signal.signal(signal.SIGALRM, stop); signal.alarm(limit)
+        had = set(out.glob("*")); old = signal.signal(signal.SIGALRM, stop); signal.alarm(secs)
         try: make_fact(a, seed, rng, path, sc); break
         except (Exception, TooLong) as e:
             signal.alarm(0); err = e if isinstance(e, Exception) else RuntimeError(str(e))

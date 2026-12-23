@@ -18,9 +18,11 @@ def failed_renders(root, channel):
     return {k: v for k, v in d.items() if (q / k).exists() and v.get("version") == _version(q / k)}
 
 
-def resting(entry, now):
-    """True while next_script must leave this script alone."""
-    return entry.get("n", 1) >= 2 or now - dt.datetime.fromisoformat(entry["at"]) < dt.timedelta(hours=FAIL_REST_H)
+def resting(entry, now, until=None):
+    """True while next_script must leave this script alone. until: end of a dated script's posting window. When that comes
+    before the rest is over, the second try is due in the next run."""
+    end = dt.datetime.fromisoformat(entry["at"]) + dt.timedelta(hours=FAIL_REST_H)
+    return entry.get("n", 1) >= 2 or (now < end and not (until and until <= end))
 
 
 def note_failed(root, channel, failed, now=None):

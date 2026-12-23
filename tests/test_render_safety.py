@@ -55,6 +55,22 @@ def test_one_more_try_after_two_days_then_never_until_it_is_edited(queue, monkey
     assert pick(1) == "101" and not health.render_lines()
 
 
+def test_a_dated_script_gets_its_second_try_before_the_window_ends(queue):
+    p = queue / "101.json"; pick = lambda h: facts.next_script("facts", NOW + dt.timedelta(hours=h))[1]["id"]
+    for until, want in ((30, "101"), (90, "102")):  # hours after the failure
+        p.write_text(json.dumps({**json.loads(p.read_text()), "post_from": "2026-12-20T00:00:00Z", "post_until": (NOW + dt.timedelta(hours=until)).strftime("%Y-%m-%dT%H:%M:%SZ")}))
+        RF.note_failed(facts.ROOT, "facts", {p: "boom"}, NOW); assert pick(10) == want
+    RF.note_failed(facts.ROOT, "facts", {p: "boom"}, NOW); assert pick(60) == "102"  # twice is enough, window or not
+
+
+def test_all_tries_together_leave_time_for_the_upload(queue, monkeypatch):
+    clock = [0.0]; limits = []; import signal
+    monkeypatch.setattr(time, "monotonic", lambda: clock[0]); monkeypatch.setattr(signal, "alarm", lambda s: limits.append(s) if s else None)
+    def slow(): clock[0] += limits[-1]; raise MV.TooLong("slow")
+    with pytest.raises(RuntimeError): run(monkeypatch, {"101", "102", "103"}, limit=MV.RENDER_LIMIT_S, how=slow)
+    assert limits == [660, 660, 300] and sum(limits) == MV.RENDER_TOTAL_S
+
+
 def test_a_fault_that_hits_every_script_blames_none(queue, monkeypatch):
     with pytest.raises(subprocess.CalledProcessError): run(monkeypatch, {"101", "102", "103", "104"})
     assert not RF.failed_renders(facts.ROOT, "facts") and len(list(queue.iterdir())) == 4
@@ -123,7 +139,7 @@ def retry(tmp_path, monkeypatch):
     return go
 
 
-def test_a_lost_quiz_is_recorded_and_gets_no_twin(retry):
+def test_a_lost_quiz_is_recorded_and_gets_no_twin(retry, monkeypatch):
     yt = channel([("SHORT", "Quiz Short", 1, "x"), ("LOST", "Space Quiz: 50 Questions", 7, DESC)])
     vids, seen, made = retry(yt)
     assert not yt.videos.return_value.insert.called and not yt.thumbnails.return_value.set.called
@@ -131,6 +147,8 @@ def test_a_lost_quiz_is_recorded_and_gets_no_twin(retry):
     assert (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(rec["published"])).total_seconds() > 6 * 3600  # its real time
     assert seen == [("LOST", "Space Quiz: 50 Questions", DESC)]  # the comment names the chapters of the video that is up
     assert made[-1]["title"] == "Space Quiz: 50 Questions"
+    monkeypatch.setattr(health, "_json", lambda p, d: vids if "quiz" in p else d)
+    line, = health.thumb_lines(); assert "Look at the thumbnail" in line and "LOST" in line  # nobody knows whether it was set
     vids, *_ = retry(yt); assert [v["id"] for v in vids] == ["LOST", "NEW"]  # known by now: the next quiz goes up
 
 

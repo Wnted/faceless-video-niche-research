@@ -58,7 +58,8 @@ def next_script(channel="facts", now=None, skip=()):
     if not scripts:
         raise SystemExit(f"{channel} queue empty - weekly Claude writer must refill scripts/{channel}/queue"
                          + (f" ({len(files) - len(unchecked)} scripts are outside their post_from/post_until window, {len(unchecked)} wait for a second fact check)" if files else ""))
-    rest = {k for k, v in RF.failed_renders(ROOT, channel).items() if RF.resting(v, now)}
+    ends = {f.name: _utc(sc.get("post_until")) for f, sc in scripts}
+    rest = {k for k, v in RF.failed_renders(ROOT, channel).items() if RF.resting(v, now, ends.get(k))}
     if rest: print(f"skipped, the render failed before: {', '.join(sorted(rest))}", file=sys.stderr)
     scripts = [fs for fs in scripts if fs[0].name not in rest] or scripts
     due = [fs for fs in scripts if gates[fs[0]] == "due"]
