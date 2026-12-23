@@ -20,7 +20,7 @@ def probe(mp4):
 
 
 def sheet(mp4, out, times, width=270, cols=6):
-    info = probe(mp4); times = [t for t in times if t < info["duration"]] or [0]
+    info = probe(mp4); times = [t for t in times if t < info["duration"] - 0.2] or [0]  # audio can outlast the last frame: a 12.0 s quiz has no frame at 12 s
     tmp = Path(tempfile.mkdtemp()); tiles = []
     for i, t in enumerate(times):
         f = tmp / f"{i}.jpg"
