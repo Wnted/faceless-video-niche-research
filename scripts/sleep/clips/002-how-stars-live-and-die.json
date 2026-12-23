@@ -101,8 +101,7 @@
    "nasa:PIA01322",
    "nasa:GSFC_20171208_Archive_e002105",
    "pb:120381",
-   "pb:308739",
-   "nasa:PIA22089"
+   "pb:308739"
   ],
   "nebula": [
    "nasa:PIA05062",
@@ -582,7 +581,6 @@
   ],
   "supernova 1987a": [
    "nasa:GSFC_20171208_Archive_e001986",
-   "nasa:0400393",
    "nasa:stsci-h-p1708c-m-2000x2000",
    "nasa:GSFC_20171208_Archive_e001896"
   ],
@@ -2568,13 +2566,6 @@
    "by": "JoshuaWoroniecki",
    "page": "https://pixabay.com/videos/id-346395/"
   },
-  "nasa:PIA22089": {
-   "url": "https://images-assets.nasa.gov/image/PIA22089/PIA22089~large.jpg",
-   "sec": 0,
-   "page": "https://images.nasa.gov/details/PIA22089",
-   "title": "Hubble Space Telescope,Spitzer Space Telescope",
-   "by": "NASA/ESA, F. Summers, G. Bacon, Z. Levay, J. DePasquale, L. Frattare, M. Robberto and M. Gennaro (STScI), and R. Hurt (Caltech/IPAC)"
-  },
   "nasa:PIA09263": {
    "url": "https://images-assets.nasa.gov/image/PIA09263/PIA09263~large.jpg",
    "sec": 0,
@@ -2623,13 +2614,6 @@
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001986",
    "title": "New Hubble Observations of Supernova 1987A Trace Shock Wave",
    "by": "GSFC"
-  },
-  "nasa:0400393": {
-   "url": "https://images-assets.nasa.gov/image/0400393/0400393~large.jpg",
-   "sec": 0,
-   "page": "https://images.nasa.gov/details/0400393",
-   "title": "History of Hubble Space Telescope (HST)",
-   "by": "MSFC"
   },
   "nasa:stsci-h-p1708c-m-2000x2000": {
    "url": "https://images-assets.nasa.gov/image/stsci-h-p1708c-m-2000x2000/stsci-h-p1708c-m-2000x2000~large.jpg",
