@@ -37,7 +37,7 @@
  ],
  "insight": {
   "line": 3,
-  "math": "Moonset on 13 August, own ephemeris run: New York 06:17 UTC - 4 h = 02:17 EDT; London 00:12 UTC + 1 h = 01:12 BST"
+  "math": "Moonset on 13 August 2027 computed twice (JPL DE421 and astronomy-engine): New York 06:17 UTC - 4 h = 02:17 EDT; London 00:13 UTC + 1 h = 01:13 BST. Dark until dawn begins at 04:20 in New York and 03:15 in London. The Moon is 84 to 86 percent lit that night"
  },
  "sources": [
   {
@@ -47,40 +47,26 @@
     1,
     4
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "International Meteor Organization, 2027 meteor shower calendar",
-   "url": "https://www.imo.net/files/data/calendar/cal2027.pdf",
+   "name": "NASA Science, What's Up: August 2025 (an 84 percent Moon washes out all but the brightest Perseids)",
+   "url": "https://science.nasa.gov/solar-system/skywatching/whats-up-august-2025-skywatching-tips-from-nasa/",
    "lines": [
     0,
-    1,
     2
    ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "American Meteor Society, Meteor shower calendar",
-   "url": "https://www.amsmeteors.org/calendar/",
-   "lines": [
-    1,
-    2
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "US Naval Observatory, Phases of the Moon 2027",
-   "url": "https://aa.usno.navy.mil/calculated/moon/phases?year=2027",
-   "lines": [
-    2
-   ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-23",
-  "pass": 1,
-  "changed": [],
-  "open": "All sources were only seen as search excerpts: the second checker must open them. Dates and times were also run with our own ephemeris (astronomy-engine); see data/sky_events_2027.json."
+  "pass": 2,
+  "by": "second session, not the writer: every listed page read on 2026-12-23; dates, distances and angles recomputed with two independent ephemerides (JPL DE421 and astronomy-engine)",
+  "note": "NASA's page gives the peak night of 2027 (12 to 13 August), 50 to 100 an hour and 37 miles a second.",
+  "changed": [
+   "insight: arithmetic redone with JPL DE421 values",
+   "sources: pages that could not be opened were replaced by pages that were read"
+  ]
  }
 }

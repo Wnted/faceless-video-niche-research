@@ -1,0 +1,101 @@
+{
+ "id": "sky-2027-02-jupiter",
+ "topic": "space, Earth and extreme nature",
+ "title": "Jupiter Is at Its Best on February 10",
+ "hook": "Tonight's brightest dot is probably Jupiter.",
+ "hook_text": "THAT IS NOT A STAR",
+ "pattern": "hidden_story",
+ "hook_visual": "jupiter planet",
+ "claim": "Jupiter reaches opposition on 11 February 2027 at 00:21 UTC and shines all night",
+ "post_from": "2027-02-01",
+ "post_until": "2027-02-04",
+ "lines": [
+  {
+   "text": "In the night of February tenth, the Earth passes right between the Sun and Jupiter. So it rises at sunset and shines all night.",
+   "visual": "planet jupiter",
+   "visual2": "night sky bright star",
+   "label": "FEB 10"
+  },
+  {
+   "text": "Almost everyone on Earth can see it, even with city lights around. Look for a bright dot that glows steadily, while stars often flicker.",
+   "visual": "city night sky",
+   "visual2": "night sky bright star",
+   "label": "SEE IT ANYWHERE"
+  },
+  {
+   "text": "Most binoculars will show you one or two of its big moons, as tiny points right beside it.",
+   "visual": "binoculars night",
+   "visual2": "jupiter moons",
+   "label": "SEE ITS MOONS"
+  },
+  {
+   "text": "Even on its best night it is 405 million miles away. The light you see left it 36 minutes ago.",
+   "visual": "planet jupiter",
+   "visual2": "deep space",
+   "label": "36 MINUTES OLD"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "also": [
+   1
+  ],
+  "math": "Jupiter is opposite the Sun on 11 February 2027 at 00:15 UTC and closest on 10 February at 405.4 million miles (JPL DE421). 405.4 million miles / 186,282 miles per second = 2,176 seconds = 36 minutes"
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Spot the King of Planets: Observe Jupiter",
+   "url": "https://science.nasa.gov/solar-system/skywatching/night-sky-network/spot-the-king-of-planets-observe-jupiter/",
+   "lines": [
+    0,
+    2,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Jupiter to Reach Opposition (2022): rises as the Sun sets, visible the entire night",
+   "url": "https://www.nasa.gov/blogs/watch-the-skies/2022/09/16/jupiter-to-reach-opposition-closest-approach-to-earth-in-59-years/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, What's Up: January 2026 (what opposition means)",
+   "url": "https://science.nasa.gov/solar-system/skywatching/whats-up-january-2026-skywatching-tips-from-nasa/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Skywatching (planets glow steadily, stars often flicker)",
+   "url": "https://science.nasa.gov/skywatching/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Skywatching FAQ (city light washes out the fainter stars)",
+   "url": "https://science.nasa.gov/skywatching/faq/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer: every listed page read on 2026-12-23; dates, distances and angles recomputed with two independent ephemerides (JPL DE421 and astronomy-engine)",
+  "note": "Hook checked for the evenings of 1 to 5 February 2027: Jupiter is at magnitude -2.5, brighter than every star; Venus is a morning object and the Moon a thin crescent before dawn. The date is computed: the Royal Observatory and ALPO pages could not be opened from here.",
+  "changed": [
+   "line 2: 'Almost everyone on Earth can see it, even from a city. Look for a steady, bright dot that does not twinkle much.' -> 'Almost everyone on Earth can see it, even with city lights around. Look for a bright dot that glows steadily, while stars often flicker.'",
+   "insight: arithmetic redone with JPL DE421 values",
+   "sources: pages that could not be opened were replaced by pages that were read"
+  ]
+ }
+}

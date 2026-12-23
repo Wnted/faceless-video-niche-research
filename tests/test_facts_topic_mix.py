@@ -273,3 +273,23 @@ def test_order_number_moves_a_script_up_but_never_past_a_dated_one(tmp_path, mon
 
 def test_order_accepts_file_names_without_a_number():
     assert facts.queue_order((Path("a.json"), {})) > facts.queue_order((Path("999.json"), {}))
+
+
+def test_dated_sky_shorts_post_inside_their_windows(tmp_path, monkeypatch):
+    """The real sky Shorts between undated ones, two picks a day at the hours the crons land (06:30 and 22:30 UTC):
+    each is made once, on the first pick of its window, and quadrantids still gets a slot after the calendar."""
+    sky = [p for d in ("queue", "done") for p in sorted((ROOT / "scripts/facts" / d).glob("sky-2027-*.json"))]
+    dated = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sky}
+    assert {"sky-2027-01-calendar", "sky-2027-01-quadrantids", "sky-2027-01-full-moon"} <= set(dated)
+    _setup(tmp_path, monkeypatch, [SPACE, BODY], [(f"{i:03d}", (SPACE, BODY, EVERY)[i % 3]) for i in range(600)])
+    q = tmp_path / "scripts" / "facts" / "queue"
+    for p in sky: (q / p.name).write_text(p.read_text(encoding="utf-8"))
+    got, day = {}, dt.datetime(2026, 12, 24, tzinfo=dt.timezone.utc)
+    while day.date() < dt.date(2027, 8, 10):
+        for h in (6.5, 22.5):
+            now = day + dt.timedelta(hours=h); f, sc = facts.next_script("facts", now); f.unlink()
+            if f.stem in dated: got[f.stem] = now
+        day += dt.timedelta(days=1)
+    assert set(got) == set(dated)
+    for k, s in dated.items(): assert s["post_from"] <= got[k].date().isoformat() <= s["post_until"], (k, got[k])
+    assert got["sky-2027-01-calendar"].date() == dt.date(2026, 12, 26) and got["sky-2027-01-quadrantids"].date() == dt.date(2026, 12, 30)
