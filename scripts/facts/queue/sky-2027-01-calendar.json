@@ -1,0 +1,125 @@
+{
+ "id": "sky-2027-01-calendar",
+ "topic": "space, Earth and extreme nature",
+ "title": "January 2027 Sky Calendar: 3 Dates to Save",
+ "hook": "Three sky dates to save this January.",
+ "hook_text": "3 DATES THIS JANUARY",
+ "pattern": "hidden_story",
+ "hook_visual": "shooting star night sky",
+ "claim": "Three January 2027 sky dates to save: a meteor peak, Venus at its widest and a very close Moon",
+ "post_from": "2026-12-26",
+ "post_until": "2026-12-30",
+ "lines": [
+  {
+   "text": "One. In the night of January third to fourth, the Quadrantid meteors peak. The north sees them best, in the hours before dawn.",
+   "visual": "shooting star night sky",
+   "visual2": "meteor shower",
+   "label": "JAN 3-4"
+  },
+  {
+   "text": "Two. Around January third, Venus is at its widest angle from the Sun in our sky. Look for the brightest point before sunrise.",
+   "visual": "venus morning sky",
+   "visual2": "sunrise bright star",
+   "label": "JAN 3"
+  },
+  {
+   "text": "Three. On January twenty second, the closest full Moon of 2027 rises. You can see it from almost everywhere on Earth.",
+   "visual": "full moon rising",
+   "visual2": "full moon close up",
+   "label": "JAN 22"
+  },
+  {
+   "text": "It will be about 17,000 miles nearer than an average Moon. That gap is as wide as two Earths.",
+   "visual": "full moon close up",
+   "visual2": "planet earth",
+   "label": "2 EARTHS CLOSER"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "also": [
+   2
+  ],
+  "math": "Moon: 238,855 miles average (NASA) - 222,230 miles at the full Moon of 22 January 2027, 12:18 UTC (357,647 km, JPL DE421) = 16,625 miles; / 7,926 miles for one Earth = 2.1 Earths. Closest of the 12 full Moons of 2027; the next is 20 February with 363,300 km. Venus: angle from the Sun computed every 30 minutes, 46.95 degrees = its largest value, on 3 January 2027 at 18:00 UTC, west of the Sun = morning sky"
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Quadrantids",
+   "url": "https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Daily Moon Guide (entries for 2027)",
+   "url": "https://science.nasa.gov/moon/daily-moon-guide/",
+   "lines": [
+    0,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Venus Facts",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Planetary Alignments and Planet Parades (what greatest elongation means)",
+   "url": "https://science.nasa.gov/solar-system/skywatching/planetary-alignments-and-planet-parades/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Supermoons",
+   "url": "https://science.nasa.gov/moon/supermoons/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Top Moon Questions",
+   "url": "https://science.nasa.gov/moon/top-moon-questions/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Moon Facts",
+   "url": "https://science.nasa.gov/moon/facts/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Earth Facts",
+   "url": "https://science.nasa.gov/earth/facts/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer: every listed page read on 2026-12-23; dates, distances and angles recomputed with two independent ephemerides (JPL DE421 and astronomy-engine)",
+  "note": "The date of Venus's greatest elongation is our own calculation (two ephemerides, 3 January 2027, 17:56 to 18:00 UTC): no reachable authority page prints it. NASA does not rank the full Moons of 2027 either: the ranking is computed.",
+  "changed": [
+   "line 1: 'One. In the night of January third to fourth, the Quadrantid meteors peak. The north sees them best, before dawn on the fourth.' -> 'One. In the night of January third to fourth, the Quadrantid meteors peak. The north sees them best, in the hours before dawn.'",
+   "line 3: 'Three. On January twenty second, the closest full Moon of 2027 rises. Everyone on Earth can see it.' -> 'Three. On January twenty second, the closest full Moon of 2027 rises. You can see it from almost everywhere on Earth.'",
+   "insight: arithmetic redone with JPL DE421 values",
+   "sources: pages that could not be opened were replaced by pages that were read"
+  ]
+ }
+}

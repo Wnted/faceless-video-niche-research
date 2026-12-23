@@ -37,51 +37,48 @@
  ],
  "insight": {
   "line": 4,
-  "math": "63.0 million miles in 2027 / 34.65 million miles in 2003 = 1.82 times as far, so the disc looks 1 / 1.82 = 0.55 times as wide"
+  "also": [
+   1,
+   3
+  ],
+  "math": "Mars is opposite the Sun on 19 February 2027 at 15:40 UTC, in Leo, 10 degrees from Jupiter, and closest on 20 February at 00:10 UTC with 63.02 million miles (JPL DE421). 63.0 million miles / 34.65 million miles in 2003 (NASA) = 1.82 times as far, so the disc looks 1 / 1.82 = 0.55 times as wide"
  },
  "sources": [
   {
-   "name": "Royal Observatory Greenwich, Planet opposition dates",
-   "url": "https://www.rmg.co.uk/discover/explore/space-stargazing/planet-opposition-dates-definition",
+   "name": "NASA Science, What's Up: January 2025 (Mars at opposition: visible all night, at its biggest and brightest)",
+   "url": "https://science.nasa.gov/solar-system/skywatching/whats-up-january-2025-skywatching-tips-from-nasa/",
    "lines": [
     0,
     1
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "ALPO, The 2026-2027 aphelic apparition of Mars",
-   "url": "https://www.alpo-astronomy.org/jbeish/2027_MARS.htm",
+   "name": "NASA Science, What's Up: November 2026 (Jupiter is the brighter one, Mars reddish, both easy with the unaided eye)",
+   "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-november-2026-skywatching-tips-from-nasa/",
    "lines": [
-    0,
-    1,
-    3
+    2
    ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "EarthSky, Mars closest to Earth",
-   "url": "https://earthsky.org/tonight/mars-closest-to-earth/",
-   "lines": [
-    1,
-    2,
-    3
-   ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
    "name": "NASA Science, Hubble, Mars: Closest Encounter (2003)",
    "url": "https://science.nasa.gov/missions/hubble/mars-closest-encounter/",
    "lines": [
+    3,
     4
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-23",
-  "pass": 1,
-  "changed": [],
-  "open": "All sources were only seen as search excerpts: the second checker must open them. Dates and times were also run with our own ephemeris (astronomy-engine); see data/sky_events_2027.json. Opposition is 19 February 15:45 UTC, the closest approach 20 February 00:14 UTC (ALPO), so the title does not say closest."
+  "pass": 2,
+  "by": "second session, not the writer: every listed page read on 2026-12-23; dates, distances and angles recomputed with two independent ephemerides (JPL DE421 and astronomy-engine)",
+  "note": "The 2027 date and distance are computed: the Royal Observatory, ALPO and EarthSky pages could not be opened from here. NASA gives 63 million miles as the far end of the range of close approaches, which fits.",
+  "changed": [
+   "insight: arithmetic redone with JPL DE421 values",
+   "sources: pages that could not be opened were replaced by pages that were read"
+  ]
  }
 }
