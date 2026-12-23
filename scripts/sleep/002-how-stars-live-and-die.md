@@ -10,12 +10,12 @@ tags: stars, life of a star, astronomy, space documentary, nebula, white dwarf, 
 sources:
 - NASA, star types: https://science.nasa.gov/universe/stars/types/
 - NASA, Sun facts: https://science.nasa.gov/sun/facts/
-- ESA/Webb, Pillars of Creation: https://esawebb.org/news/weic2216/
-- ESO, rings around the young star HL Tauri (ALMA): https://www.eso.org/public/news/eso1436/
-- ESA, the Gaia star-mapping mission: https://www.cosmos.esa.int/web/gaia/end-of-observations
+- NASA, Webb and the Pillars of Creation: https://www.nasa.gov/universe/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/
+- ALMA, rings around the young star HL Tauri (paper): https://arxiv.org/abs/1503.02649
+- ESA, the Gaia star-mapping mission: https://www.esa.int/Science_Exploration/Space_Science/Gaia/Last_starlight_for_ground-breaking_Gaia
 - NASA, Crab Nebula and the guest star of 1054: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/
-- ESO, why Betelgeuse dimmed: https://www.eso.org/public/news/eso2109/
-- ESO, first image of the black hole Sagittarius A*: https://www.eso.org/public/news/eso2208-eht-mw/
+- NASA, why Betelgeuse dimmed: https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/
+- Event Horizon Telescope, first image of the black hole Sagittarius A* (paper): https://arxiv.org/abs/2311.08680
 
 ## A clear night
 visuals: starry sky over field, person looking at stars, night sky stars
@@ -142,7 +142,7 @@ visuals: omega centauri
 The largest of these is called Omega Centauri. It lies about seventeen thousand light years away, in the southern sky, and it holds roughly ten million stars. To the naked eye, it looks like a single fuzzy star. In a telescope, it opens up into a glittering swarm, so dense near the middle that the stars blend together into a soft, bright glow.
 
 visuals: globular cluster, star field space
-If you could live on a planet near the center of a globular cluster, the night would never be truly dark. The sky would be filled with thousands of bright stars, many of them brighter than any star we see from Earth, all of them old and calm, slowly moving around one another in the deep quiet between the galaxies.
+If you could live on a planet near the center of a globular cluster, the night would never be truly dark. The stars there are about a third of a light year apart, thirteen times closer than our nearest neighbor is to us, so the sky would be crowded with starlight, from stars that are old and calm, slowly moving around one another in the quiet outer reaches of our galaxy.
 
 ## The long, quiet middle
 visuals: sun closeup, sun surface
@@ -178,7 +178,7 @@ Around the core is a thick layer called the radiative zone. Here, energy moves o
 We can see the tops of these rising currents on the sun's visible surface. Through a special solar telescope, the surface looks like a field of grains, or the skin of an orange. Each bright grain is a column of hot gas rising from below, with darker, cooler gas sinking at its edges. A typical one is about fifteen hundred kilometers across, and each lasts only about eight to twenty minutes before it fades and a new one takes its place.
 
 visuals: sunspots, sun surface
-Here and there on the surface are darker patches called sunspots. They are places where the sun's magnetic field is tangled and strong, holding back some of the heat from below. Sunspots are still very hot, but they are a little cooler than the gas around them, and so they look dark in comparison. The number of sunspots rises and falls in a gentle rhythm that lasts about eleven years.
+Here and there on the surface are darker patches called sunspots. They are places where the sun's magnetic field is tangled and strong, holding back some of the heat from below. Sunspots are still very hot, but they are more than a thousand degrees cooler than the gas around them, and so they look dark in comparison. The number of sunspots rises and falls in a gentle rhythm that lasts about eleven years.
 
 visuals: solar eclipse corona, total solar eclipse
 Above the surface is the sun's outer atmosphere, called the corona. It is very thin, and it is usually hidden by the bright glare of the sun. But during a total solar eclipse, when the moon covers the sun exactly, the corona appears as a soft, pearly halo, with long white streamers reaching out into space. Strangely, the corona is far hotter than the surface below it, more than a million degrees. Scientists are still working to understand exactly how it is heated.
@@ -252,7 +252,7 @@ Gaia's map shows the stars not as fixed points, but as travelers. Every star is 
 
 ## Stars in pairs
 visuals: binary star, night sky stars
-Our sun is a single star, but many stars are not. A great many of the stars in our galaxy live in pairs, or in groups of three or more, held together by gravity and circling each other. Among stars like the sun, roughly half have at least one companion star.
+Our sun is a single star, but many stars are not. A great many of the stars in our galaxy live in pairs, or in groups of three or more, held together by gravity and circling each other. Among stars like the sun, a little under half have at least one companion star.
 
 The bright star closest to us, Alpha Centauri, is really a pair of stars, both quite similar to our sun, circling each other about once every eighty years. The small red dwarf Proxima circles them from much farther out, making the system a family of three. To someone living on a planet there, the sky would sometimes hold two suns, one a little brighter than the other.
 
@@ -309,7 +309,7 @@ visuals: cat's eye nebula, planetary nebula
 Another is the Cat's Eye Nebula, in the northern constellation of Draco. Pictures of it show layer upon layer of glowing shells, one inside another, like the rings inside a tree.
 
 visuals: cats eye rings
-Each ring may mark a time when the old star puffed off another layer of gas, perhaps every few hundred or thousand years, before the final shell was released.
+Each ring may mark a time when the old star puffed off another layer of gas, about once every fifteen hundred years, before the final shell was released.
 
 visuals: planetary nebula, star field space
 These glowing clouds do not last long, at least not by the standards of stars. After perhaps tens of thousands of years, the gas spreads out and fades into the darkness of space.
@@ -327,7 +327,7 @@ visuals: glowing embers, white dwarf star
 A white dwarf no longer makes energy by fusion. It simply shines from the heat left over from its long life, like the glowing embers of a fire after the flames have gone out. Slowly, over billions of years, it cools and dims.
 
 visuals: ocean horizon calm, white dwarf star
-What holds a white dwarf up, if there is no fire inside it to push against gravity, is the crowding of its electrons. The electrons are squeezed so tightly that they cannot be pressed any closer, and their resistance holds the star steady. But there is a limit to how much this can hold. In 1930, a young Indian student named Subrahmanyan Chandrasekhar, only nineteen years old, worked out on a long sea voyage to England that a white dwarf cannot be heavier than about one and four tenths times the mass of our sun. This is now called the Chandrasekhar limit. Decades later, in 1983, he shared the Nobel Prize in Physics for his work on the stars.
+What holds a white dwarf up, if there is no fire inside it to push against gravity, is the crowding of its electrons. The electrons are squeezed so tightly that they cannot be pressed any closer, and their resistance holds the star steady. But there is a limit to how much this can hold. In 1930, a young Indian student named Subrahmanyan Chandrasekhar, only nineteen years old, began to work out, on the long journey to England, that there is a weight above which a white dwarf cannot hold itself up. That weight is now known to be about one and four tenths times the mass of our sun, and it is called the Chandrasekhar limit. Decades later, in 1983, he shared the Nobel Prize in Physics for his work on the stars.
 
 visuals: sirius star, night sky stars
 The brightest star in our night sky, Sirius, has a white dwarf companion. It is called Sirius B, and it is so faint compared to its bright partner that it was not seen through a telescope until 1862. It orbits Sirius quietly, once every fifty years.
@@ -349,7 +349,7 @@ These great stars are rare. For every one of them, there are hundreds of smaller
 visuals: sun surface, massive star
 Inside such a star, the core becomes hot enough to fuse heavier and heavier elements. Hydrogen becomes helium. Helium becomes carbon. Carbon becomes neon, and then oxygen, and then silicon. The star becomes layered like an onion, with each layer fusing a different element.
 
-Each new stage goes faster than the one before. A great star may fuse hydrogen for millions of years, and helium for hundreds of thousands of years. But the later stages pass more and more quickly. Carbon may last for centuries. Oxygen may last only months. And the last stage, the burning of silicon, may be over in about a day.
+Each new stage goes faster than the one before. A great star may fuse hydrogen for millions of years, and helium for hundreds of thousands of years. But the later stages pass more and more quickly. Carbon may last for centuries. Oxygen may last only months. And the last stage, the burning of silicon, may be over in a matter of days.
 
 visuals: glowing plasma, massive star
 Finally, at the very center, the star begins to make iron. And iron is where the process stops. Fusing iron does not release energy. It uses energy instead. So when the core fills with iron, the fire at the heart of the star can no longer hold back the force of gravity.
@@ -367,7 +367,7 @@ In the year 1054, astronomers in China recorded a new star that appeared in the 
 visuals: night sky stars, starry sky over field
 Chinese astronomers called these sudden new lights guest stars. They appeared where no star had been before, stayed for a while, and then slowly faded away, like a visitor who comes for a season and then leaves.
 
-The brightest guest star in recorded history appeared in the spring of 1006, low in the southern sky, in the constellation of Lupus, the wolf. Records from China, Japan, Egypt, Iraq and Europe all describe it. Scientists estimate that, at its brightest, it may have been bright enough to cast faint shadows at night.
+The brightest guest star in recorded history appeared in the spring of 1006, low in the southern sky, in the constellation of Lupus, the wolf. Records from China, Japan, Egypt, Iraq and Europe all describe it. Some accounts say that, at its brightest, it was bright enough to cast shadows, and for a time it could be seen by day.
 
 visuals: old star map, night sky stars
 In November 1572, a young Danish astronomer named Tycho Brahe noticed a brilliant new star in the constellation of Cassiopeia. In those days, many people believed that the heavens beyond the moon were perfect and unchanging. Tycho measured the new star carefully, night after night, and showed that it did not move against the other stars the way something close to Earth would. It was truly far away, among the stars, which meant that the heavens could change after all.
@@ -391,7 +391,7 @@ And one day, there will be another guest star in Orion. Betelgeuse, the red star
 visuals: neutron star, supernova remnant
 After a supernova, the crushed core of the star may survive as a neutron star. A neutron star is even denser than a white dwarf. It holds more mass than our sun, packed into a ball only about twenty kilometers across, about the size of a city.
 
-The matter inside a neutron star is pressed so tightly that a single teaspoon of it would weigh about a billion tons. Its gravity is so strong that the surface is pulled almost perfectly smooth, and scientists estimate that its tallest mountains are less than a millimeter high.
+The matter inside a neutron star is pressed so tightly that a single teaspoon of it would weigh several billion tons. Its gravity is so strong that the surface is pulled almost perfectly smooth, and scientists estimate that its tallest mountains are less than a millimeter high.
 
 visuals: lighthouse beam night, pulsar
 Neutron stars often spin very fast, some of them hundreds of times every second. Some send out beams of radio waves from their poles. As the star spins, these beams sweep across space like the light of a lighthouse. If the Earth happens to lie in the path of the beam, we see a regular pulse, as steady as a clock. These are called pulsars. The first one was discovered in 1967 by a young astronomer named Jocelyn Bell Burnell.
@@ -412,7 +412,7 @@ At the center of our own galaxy, about twenty six thousand light years away, the
 
 ## The long future of the night sky
 visuals: milky way galaxy spiral, star forming region
-New stars are still being born in our galaxy tonight. But the Milky Way is no longer as busy as it was when it was young. Long ago, it made stars far more quickly than it does today. Now, scientists estimate, it turns only a few suns' worth of gas into new stars each year. The galaxy is slowly settling into a calmer middle age, like our sun.
+New stars are still being born in our galaxy tonight. But the Milky Way is no longer as busy as it was when it was young. Long ago, it made stars far more quickly than it does today. Now, scientists estimate, it turns only about two suns' worth of gas into new stars each year. The galaxy is slowly settling into a calmer middle age, like our sun.
 
 Our sun, with all its planets, travels around the center of the galaxy at about two hundred and thirty kilometers every second. Even at that speed, one full circle takes about two hundred and thirty million years. The last time the solar system was at this point in its journey, the first dinosaurs were only beginning to appear on Earth.
 
