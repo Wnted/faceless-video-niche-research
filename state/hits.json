@@ -48,62 +48,13 @@
   "last_updated": "2026-12-23T12:21:50.468024+00:00"
  },
  "facts": {
-  "baseline": 576,
-  "ripe": 13,
-  "judged": true,
-  "hits": [
-   {
-    "id": "lSIYnTpoFvk",
-    "title": "",
-    "script_id": null,
-    "views": 1989,
-    "engaged": 895,
-    "x": 8.5,
-    "published": "2026-12-17T22:49:24.801274+00:00"
-   },
-   {
-    "id": "a2tj1Spg3x8",
-    "title": "How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts",
-    "script_id": "182",
-    "views": 1109,
-    "engaged": 564,
-    "x": 5.3,
-    "published": "2026-12-19T06:06:02.017954+00:00"
-   },
-   {
-    "id": "ZUzYZ5g9kM0",
-    "title": "You're Moving Faster Than a Bullet Right Now #spacefacts #shorts",
-    "script_id": "146",
-    "views": 1002,
-    "engaged": 387,
-    "x": 3.7,
-    "published": "2026-12-20T20:23:14.006331+00:00"
-   }
-  ],
-  "flops": [
-   {
-    "id": "j9si4cJnF1s",
-    "title": "",
-    "script_id": null,
-    "views": 5,
-    "engaged": 3,
-    "x": 0.0,
-    "published": "2026-12-17T18:19:04.765901+00:00"
-   },
-   {
-    "id": "RR4PVyz_5YA",
-    "title": "Foods you've been eating wrong your whole life #foodfacts #shorts",
-    "script_id": "006",
-    "views": 5,
-    "engaged": 2,
-    "x": 0.0,
-    "published": "2026-12-18T13:48:27.856597+00:00"
-   }
-  ],
+  "baseline": 0,
+  "ripe": 0,
+  "judged": false,
+  "hits": [],
+  "flops": [],
   "idea_switch": false,
-  "judged_on": "engaged",
-  "baseline_engaged": 105.5,
-  "last_updated": "2026-12-23T12:21:50.905789+00:00"
+  "last_updated": "2026-12-23T18:48:47.191131+00:00"
  },
  "quiz_long": {
   "baseline": 0,

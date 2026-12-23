@@ -75,3 +75,14 @@ def test_dead_playlist_videos_dead_links_and_broken_chapters_are_listed(monkeypa
     assert f"Dead video {'p' * 11}** (facts) in playlist P: private" in out and f"Dead video {'d' * 11}** (facts) in the description of" in out
     assert "a chapter is under 10 s" in out and "1 playlists, 3 videos, chapters of 1 long-forms, 3 faults" in out
     assert health.chapter_fault("0:00 A\n1:00 B\n9:00 C", 605) == "" and health.chapter_fault("text", 9) == "no chapters"
+
+
+def test_an_error_from_youtube_leaves_the_weights_alone(tmp_path, monkeypatch, capsys):
+    import learn
+    vf, wf = tmp_path / "videos.json", tmp_path / "weights.json"
+    vf.write_text(json.dumps([{"id": "a", "published": "2026-12-01T00:00:00+00:00", "arms": {"voice": "x"}}])); wf.write_text('{"voice": {"x": [5, 6.0, 1.0]}}')
+    monkeypatch.setenv("YT_API_KEY", "k"); monkeypatch.setattr(learn, "sp", lambda n, ch=None: {"videos": vf, "weights": wf}[n])
+    monkeypatch.setattr(learn, "sync_channel", lambda k, v, c: v)
+    monkeypatch.setattr(learn.requests, "get", lambda *a, **k: type("R", (), {"json": lambda s: {"error": {"code": 403, "message": "quotaExceeded"}}})())
+    learn.update("facts")
+    assert json.loads(wf.read_text()) == {"voice": {"x": [5, 6.0, 1.0]}} and "::error::[facts]" in capsys.readouterr().out
