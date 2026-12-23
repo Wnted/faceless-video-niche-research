@@ -139,7 +139,7 @@ def main():
             + ("Sources: " + "; ".join(sc["sources"]) + "\n\n" if sc.get("sources") else "") + (cr + "\n\n" if cr else "")
             + hashes)
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": sc["title"][:100], "alt_title": sc.get("alt_title", ""), "description": desc, "category": "Education",
-            "seed": seed, "arms": {"voice": voice, "format": "longform_scene" if is_scene else "longform_explained", "script": sc["id"], **({"thumb_style": thumb_style} if thumb_style else {})}, "duration": round(t, 1),
+            "seed": seed, "arms": {"voice": voice, "format": "longform_scene" if is_scene else "longform_explained", "script": sc["id"], "pinned": facts.CS.pin_arm(sc), **({"thumb_style": thumb_style} if thumb_style else {})}, "duration": round(t, 1),
             "chapters": [[round(s, 1), h] for s, h in chapters], "tags": tags,
             "tiktok_caption": sc["title"] + " #explained #didyouknow"}
     (out / f"{base}.json").write_text(json.dumps(meta, indent=2))
