@@ -30,11 +30,11 @@ ACCENT = (255, 212, 0)
 GRIDS = {"animals": ("lion", "octopus", "elephant", "owl"), "space": ("ringed_planet", "rocket", "telescope", "satellite"),
          "body": ("brain", "anatomical_heart", "bone", "tooth"), "geography": ("mount_fuji", "world_map", "desert_island", "moai"),
          "history": ("moai", "crown", "crossed_swords", "amphora"), "inventions": ("light_bulb", "bicycle", "telephone", "camera"),
+         "bible": ("scroll", "ewe", "amphora", "dove"), "food": ("hamburger", "strawberry", "pizza", "doughnut"),
+         "music": ("guitar", "violin", "drum", "trumpet"), "screen": ("clapper_board", "television", "movie_camera", "popcorn"),
+         "sports": ("soccer_ball", "boxing_glove", "basketball", "trophy"), "everyday": ("umbrella", "alarm_clock", "scissors", "key"),
          "christmas": ("christmas_tree", "snowman", "wrapped_gift", "deer"), "mixed": ("lion", "ringed_planet", "pizza", "crown"),
-         "mixed2": ("rocket", "owl", "mount_fuji", "bicycle"), "mixed3": ("moai", "brain", "elephant", "telephone"),
-         "bible": ("ewe", "dove", "scroll", "bread"), "food": ("hamburger", "strawberry", "cheese_wedge", "doughnut"),
-         "music": ("guitar", "drum", "trumpet", "studio_microphone"), "screen": ("clapper_board", "popcorn", "television", "movie_camera"),
-         "sports": ("soccer_ball", "boxing_glove", "trophy", "basketball"), "everyday": ("umbrella", "toothbrush", "pencil", "scissors")}
+         "mixed2": ("rocket", "owl", "mount_fuji", "bicycle"), "mixed3": ("moai", "brain", "elephant", "telephone")}
 # the words of every quiz theme: its own line, so that a channel page does not repeat one text. A line promises nothing the quiz does not
 # have (no name, no score, no record). The mixed episode comes back again and again: five lines in turn over its three picture sets.
 GRID_LINES = {"animals": "WHO IS HIDING?", "space": "READY FOR LAUNCH?", "body": "KNOW YOUR INSIDES?", "geography": "WHERE ON EARTH?",
