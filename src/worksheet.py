@@ -825,7 +825,9 @@ def _balance(pack, out, rng, lo=0.4, hi=0.6):
 PACK_PRIOR = {"bible": 0.8, "only_true_2000s_kids": 0.8, "only_true_90s_kids": 0.6, "usa": 0.6, "opposites": 0.5,
               "flags_by_sight": 0.6, "real_or_fake_flags": 0.6, "emoji_movies": 0.6, "emoji_cartoons_songs": 0.6, "emoji_words": 0.6,
               "emoji_odd_one_out": 0.6,
-              "flags_world": 0.6}
+              "flags_world": 0.6,
+              # 2026-12-23: six new emoji packs, a bit under the older picture packs until they have views of their own
+              "emoji_food": 0.5, "emoji_sports": 0.5, "emoji_jobs": 0.5, "emoji_books": 0.5, "emoji_sayings": 0.5, "emoji_animals": 0.5}
 PRIOR_OTHER = 0.2
 CHRISTMAS_W = 1.5   # Dec 1-26 only; 0 (never picked) the rest of the year
 NEW_YEAR_W = 1.5    # Dec 26-Jan 2 only ("new years eve trivia" search peak); never picked the rest of the year
