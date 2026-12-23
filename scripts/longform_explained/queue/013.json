@@ -33,7 +33,8 @@
     "Ebrahim et al. 2013, Alcoholism: Clinical and Experimental Research: alcohol and normal sleep",
     "Bonnet and Arand 2010, Sleep Medicine Reviews: hyperarousal and insomnia",
     "Edinger et al. 2021, American Academy of Sleep Medicine guideline: behavioral treatments for insomnia",
-    "Scullin et al. 2018, Journal of Experimental Psychology: General: writing a to-do list before bed"
+    "Scullin et al. 2018, Journal of Experimental Psychology: General: writing a to-do list before bed",
+    "Akerstedt et al. 2002, Sleep Medicine Reviews: awakening from sleep, time awake in each sleep cycle"
   ],
   "chapters": [
     {
@@ -48,7 +49,8 @@
             "pb:272656"
           ],
           "clips": [
-            "pb:68135"
+            "pb:68135",
+            "pb:21222"
           ]
         },
         {
@@ -74,7 +76,8 @@
           "visual": "tired person yawning",
           "visual2": "heavy eyelids",
           "clips": [
-            "pb:44647"
+            "pb:44647",
+            "pb:83875"
           ]
         },
         {
@@ -82,7 +85,8 @@
           "visual": "night sky stars",
           "visual2": "clock at night",
           "clips": [
-            "pb:8897"
+            "pb:8897",
+            "pb:202921"
           ]
         },
         {
@@ -109,7 +113,8 @@
           "visual": "bedroom window at night",
           "visual2": "wall clock",
           "clips": [
-            "pb:3595"
+            "pb:3595",
+            "pb:202910"
           ]
         },
         {
@@ -122,7 +127,8 @@
           "visual": "glass of wine",
           "visual2": "restless sleep",
           "clips": [
-            "pb:257265"
+            "pb:257265",
+            "pb:1633"
           ]
         }
       ]
@@ -153,7 +159,8 @@
           "visual": "dark bedroom window",
           "visual2": "eye macro",
           "clips": [
-            "pb:199039"
+            "pb:199039",
+            "pb:6851"
           ]
         },
         {
@@ -193,7 +200,7 @@
           "visual": "lamp at night",
           "visual2": "bedside lamp",
           "clips": [
-            "pb:215189",
+            "pb:201968",
             "pb:173336"
           ]
         },
@@ -230,7 +237,8 @@
           "visual": "quiet dark bedroom",
           "visual2": "person thinking in bed",
           "hook_clips": [
-            "pb:61290"
+            "pb:61290",
+            "pb:61706"
           ]
         },
         {
@@ -252,7 +260,8 @@
           "visual": "person restless in bed",
           "visual2": "tense hands",
           "clips": [
-            "pb:54825"
+            "pb:54825",
+            "pb:4170"
           ]
         },
         {
@@ -260,7 +269,8 @@
           "visual": "person tossing in bed",
           "visual2": "pillow",
           "clips": [
-            "pb:59686"
+            "pb:59686",
+            "pb:44637"
           ]
         },
         {
@@ -268,7 +278,8 @@
           "visual": "person thinking in bed at night",
           "visual2": "person stressed desk",
           "clips": [
-            "pb:215751"
+            "pb:215751",
+            "pb:272667"
           ]
         },
         {
@@ -276,7 +287,8 @@
           "visual": "person awake at night",
           "visual2": "chest breathing",
           "clips": [
-            "pb:40797"
+            "pb:40797",
+            "pb:282329"
           ]
         },
         {
@@ -284,7 +296,8 @@
           "visual": "alarm clock night",
           "visual2": "person checking clock",
           "clips": [
-            "pb:362117"
+            "pb:362117",
+            "pb:7549"
           ]
         },
         {
@@ -297,8 +310,8 @@
           "visual": "bedroom door at night",
           "visual2": "dark hallway",
           "clips": [
-            "pb:135164",
-            "pb:20837"
+            "pb:6714",
+            "pb:135164"
           ]
         },
         {
@@ -320,7 +333,8 @@
           "visual": "digital clock at night",
           "visual2": "digital clock 3 am",
           "hook_clips": [
-            "pb:224421"
+            "pb:224421",
+            "pb:50803"
           ]
         },
         {
@@ -346,13 +360,18 @@
           "visual": "night bedroom",
           "visual2": "sleeping peacefully",
           "clips": [
-            "pb:151295"
+            "pb:151295",
+            "pb:151297"
           ]
         },
         {
           "text": "Your deepest sleep comes mostly in the first half of the night. Later cycles hold more dreaming sleep, and more of those moments awake.",
           "visual": "deep sleep",
-          "visual2": "dreaming abstract"
+          "visual2": "dreaming abstract",
+          "clips": [
+            "pb:121914",
+            "pb:12127"
+          ]
         },
         {
           "text": "The trouble starts when you check the time, do the math on how many hours are left, and start to worry.",
@@ -377,7 +396,8 @@
           "visual": "candle flame",
           "visual2": "old village night",
           "clips": [
-            "pb:141825"
+            "pb:141825",
+            "pb:95631"
           ]
         },
         {
@@ -385,7 +405,8 @@
           "visual": "dark sky before dawn",
           "visual2": "blanket",
           "clips": [
-            "pb:10339"
+            "pb:10339",
+            "pb:22555"
           ]
         },
         {
@@ -407,7 +428,8 @@
           "visual": "open bedroom window night",
           "visual2": "bare feet bed",
           "hook_clips": [
-            "pb:363408"
+            "pb:363408",
+            "pb:135167"
           ]
         },
         {
@@ -415,8 +437,8 @@
           "visual": "bedroom window open",
           "visual2": "air conditioner",
           "clips": [
-            "pb:135169",
-            "pb:90447"
+            "pb:120483",
+            "pb:135169"
           ]
         },
         {
@@ -442,7 +464,8 @@
           "visual": "alarm clock turned",
           "visual2": "bedside table",
           "clips": [
-            "pb:34499"
+            "pb:34499",
+            "pb:68062"
           ]
         },
         {
@@ -491,7 +514,8 @@
           "visual": "person sleeping at night",
           "visual2": "quiet bedroom at night",
           "clips": [
-            "pb:42966"
+            "pb:42966",
+            "pb:226811"
           ]
         }
       ]
