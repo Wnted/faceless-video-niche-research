@@ -1,9 +1,9 @@
 {
-  "file": "facts-20261223-1810.mp4",
+  "file": "facts-20261223-1907.mp4",
   "title": "Why Are Cars Built to Crumple? #everydayobjectsfacts #shorts",
   "description": "Why Are Cars Built to Crumple?\n\nCars are built to crumple so the stop takes longer and the force on you is smaller.\n\nSources:\nCrashworthiness Analysis of Thin-Walled Square Columns (Materials, 2023), short history of car body design: https://pmc.ncbi.nlm.nih.gov/articles/PMC10254256/\nOcular injuries after blunt trauma (2025), on Bar\u00e9nyi, the W111 and the crumple zone: https://pmc.ncbi.nlm.nih.gov/articles/PMC11856110/\nReview of rear underrun protective devices (2022), on the passenger compartment as survival space: https://pmc.ncbi.nlm.nih.gov/articles/PMC9002558/\n\nThe voice is AI narration.\n\n#facts #everydayobjectsfacts #shorts\nVideo clips: Pixabay.",
   "category": "everyday objects and technology",
-  "seed": 1015464496,
+  "seed": 294291270,
   "arms": {
     "voice": "am_michael",
     "style": "1",
@@ -16,7 +16,7 @@
   "fp": {
     "title_pattern": "why are cars|L1",
     "hook_layout": "1|cq",
-    "caption_look": "1+labels",
+    "caption_look": "2+labels",
     "voice": "am_michael",
     "theme_format": "1",
     "first_clip": "pb:252250"
