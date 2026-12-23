@@ -63,20 +63,15 @@ jobs:
         if: env.TEST == 'true' || env.DRY == 'true'
         uses: actions/upload-artifact@v4
         with: {name: longform-explained-test, path: "out/*", retention-days: 7}
-      - name: Upload to YouTube
-        if: env.TEST != 'true' && env.DRY != 'true' && hashFiles('out/*.json') != ''
-        env:
-          YT_TOKEN_CHANNEL: facts
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_FACTS }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
-          AFFILIATE_LINE: ${{ vars.AFFILIATE_FACTS }}
-          YT_CATEGORY: '27'
-          YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
-        run: python src/upload_youtube.py out/*.json
-      - name: Save state
-        if: env.TEST != 'true' && env.DRY != 'true'
+      - name: Draft for review
+        env: {GH_TOKEN: "${{ github.token }}", PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: |
-          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
-          git add state; git commit -qm "state: new explained long-form video" || exit 0
-          bash scripts/push_state.sh   # pull --rebase + retry: longform-facts.yml also writes state/videos_facts_long.json
+          M=$(ls -S out/*.mp4 | head -1)
+          ffmpeg -hide_banner -nostats -i "$M" -af ebur128=peak=true -f null - 2>&1 | grep -v 'Parsed_ebur128.* t:' > out/loud.txt
+          ffmpeg -hide_banner -nostats -i "$M" -af silencedetect=noise=-45dB:d=1.2 -vf blackdetect=d=0.1:pix_th=0.03 -f null - > out/silence.txt 2>&1
+          ffmpeg -v error -y -i "$M" -vf "fps=1/5,scale=480:-2,drawtext=text='%{pts\\:hms}':fontsize=20:fontcolor=yellow:box=1:boxcolor=black:x=2:y=2,tile=4x7" -q:v 3 out/sheet-%02d.jpg
+          ffmpeg -v error -y -i "$M" -vf "fps=2,trim=end=6,scale=640:-2,tile=3x4" -frames:v 1 out/open.jpg
+          C=$(ls /tmp/scene-clean-*.jpg | head -1); cp "$C" out/clean.jpg
+          for st in frame split words_portrait; do python src/thumbs.py out/th-$st.jpg "YOUR BRAIN AT 3 AM" --style $st --frame "$C" --thumb-text "YOUR BRAIN AT 3 AM"; done
+          cp state/clips_*.json out/ || true
+          gh release create "thu-dry-$GITHUB_RUN_ID" out/* --draft --title "thursday dry $GITHUB_RUN_ID" --notes "Draft for review, delete when done."
