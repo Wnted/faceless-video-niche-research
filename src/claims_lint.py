@@ -26,7 +26,7 @@ RULES = [("invented share", rf"\bonly\s+{N}\s*(?:%|percent\b)"),
          ("only X can (es/pt)", r"\bs(?:olo|ó|o)\s+(?:los\s+|os\s+)?g[eéê]nios\b")]
 RX = [(name, re.compile(p, re.I)) for name, p in RULES]
 # modules whose text strings end up in titles, hooks, tags, captions or speech of quiz videos
-CODE = ["make_video.py", "quiz_formats.py", "flags.py", "worksheet.py", "worksheet_long.py", "titles.py", "longform_quiz.py", "longform.py", "render.py"]
+CODE = ["make_video.py", "quiz_formats.py", "find_it.py", "flags.py", "worksheet.py", "worksheet_long.py", "titles.py", "longform_quiz.py", "longform.py", "render.py"]
 # Known lines a file may still hold until they are replaced, e.g. {"x.py": {"exact string"}}: printed as warnings. Empty = none.
 PENDING = {}
 
