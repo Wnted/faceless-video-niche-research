@@ -1,0 +1,526 @@
+{
+ "food-01": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Squid_as_food",
+  "evidence": "Answer: in English, the culinary name calamari is often used for squid dishes | Why line (Squid_as_food): the only parts of the squid that are not eaten are its beak and gladius (pen)",
+  "note": "",
+  "hash": "eee86da16aaf",
+  "date": "2026-12-23",
+  "q": "Which sea creature is calamari made from?"
+ },
+ "food-02": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Prune",
+  "evidence": "Answer: A prune is a dried plum, most commonly from the European plum | Why line (Prune): In 2001, plum growers in the United States were authorized by the Food and Drug Administration to call prunes \"dried plums\".",
+  "note": "",
+  "hash": "16bb56611cf1",
+  "date": "2026-12-23",
+  "q": "What fruit does a prune start out as?"
+ },
+ "food-03": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Popcorn",
+  "evidence": "Answer: Pressure from the steam continues to build until the hull ruptures | Why line (Popcorn): allowing the kernel to expand forcefully, to 20 to 50 times its original size",
+  "note": "",
+  "hash": "deaa68f3054a",
+  "date": "2026-12-23",
+  "q": "What makes popcorn kernels pop?"
+ },
+ "food-04": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Peanut",
+  "evidence": "Answer: Peanut fruits develop underground, an unusual feature known as geocarpy. | Why line (Peanut): elongates to form a thread-like structure known as a \"peg\" ... This peg grows into the soil, allowing the fruit to develop underground.",
+  "note": "",
+  "hash": "92ff0f3650bf",
+  "date": "2026-12-23",
+  "q": "Where do peanuts grow?"
+ },
+ "food-05": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Cinnamon",
+  "evidence": "Answer: Cinnamon is a spice obtained from the inner bark of several tree species | Why line (Cinnamon): leaving metre-long cinnamon strips that curl into rolls (\"quills\") on drying",
+  "note": "",
+  "hash": "3c7c3fb400ce",
+  "date": "2026-12-23",
+  "q": "Which part of a tree does cinnamon come from?"
+ },
+ "food-06": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Scoville_scale",
+  "evidence": "Answer: Pepper pungency is measured in Scoville heat units (SHU). | Why line (Scoville_scale): Decreasing concentrations of the extracted capsaicinoids are given to a panel of five trained tasters",
+  "note": "",
+  "hash": "366f53eee039",
+  "date": "2026-12-23",
+  "q": "What does the Scoville scale measure?"
+ },
+ "food-07": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Buffalo_wing",
+  "evidence": "Answer: Buffalo wings are named after Buffalo, New York, where they were invented, and have no relation to the animal. | Why line (Buffalo_wing): chicken wings were inexpensive and undesirable, and normally thrown away or reserved for stock or soup",
+  "note": "",
+  "hash": "3a0c1d35226f",
+  "date": "2026-12-23",
+  "q": "What are Buffalo wings named after?"
+ },
+ "food-08": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Durian",
+  "evidence": "Answer: The fruit's strong smell has led to its ban from public transport systems in Singapore and in Bangkok. | Why line (Durian): The persistence of its strong odour, which may linger for several days, has led some hotels",
+  "note": "",
+  "hash": "d58abec6d5d8",
+  "date": "2026-12-23",
+  "q": "Which smelly fruit is banned on Singapore's trains?"
+ },
+ "food-09": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Sake",
+  "evidence": "Answer: Ingredients Rice, water, kōji-kin (Aspergillus oryzae or Aspergillus kawachii | Why line (Sake): Despite the name Japanese rice wine, sake ... is produced by a brewing process more akin to that of beer",
+  "note": "",
+  "hash": "c6d3086e0bac",
+  "date": "2026-12-23",
+  "q": "What is the Japanese drink sake made from?"
+ },
+ "food-10": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Fugu",
+  "evidence": "Answer: Since 1958, fugu chefs must earn a license to prepare and sell fugu to the public. | Why line (Fugu): This involves a two- or three-year apprenticeship ... only chefs who have qualified after three or more years of rigorous training",
+  "note": "Fixer: the page gives two or three years in one place and three or more in another, so the line says 'takes years'.",
+  "hash": "15d2c31ad0a3",
+  "date": "2026-12-23",
+  "q": "Which fish do Japanese chefs need a license to prepare?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://en.wikipedia.org/wiki/Fugu",
+    "evidence": "Answer: Since 1958, fugu chefs must earn a license to prepare and sell fugu to the public. | Why line (Fugu): Fugu contains lethal amounts of the poison tetrodotoxin in its organs ... This involves a two- or three-year apprenticeship.",
+    "note": "",
+    "hash": "e89e050099f0",
+    "date": "2026-12-23",
+    "q": "Which fish do Japanese chefs need a license to prepare?"
+   }
+  ]
+ },
+ "food-11": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Cheddar_cheese",
+  "evidence": "Answer: Cheddar cheese originates from the village of Cheddar in Somerset, southwest England. | Why line (Cheddar_cheese): contains a number of caves, which provided the ideal humidity and steady temperature for maturing the cheese",
+  "note": "",
+  "hash": "6b51aa007cda",
+  "date": "2026-12-23",
+  "q": "Which country does cheddar cheese come from?"
+ },
+ "food-12": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/History_of_coffee",
+  "evidence": "Answer: One account involves a 9th-century Ethiopian or Arab goatherder, Kaldi | Why line (History_of_coffee): noticing the energizing effects when his flock nibbled on the bright red berries of a certain bush",
+  "note": "",
+  "hash": "0b095adffd9d",
+  "date": "2026-12-23",
+  "q": "In legend, which animals helped a herder discover coffee?"
+ },
+ "food-13": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Cranberry",
+  "evidence": "Answer: Harvested cranberries float in the water and can be corralled into a corner of the bed | Why line (Cranberry): Beds are flooded in the autumn to facilitate harvest and again during the winter to protect against low temperatures.",
+  "note": "",
+  "hash": "823870aed054",
+  "date": "2026-12-23",
+  "q": "Which fruit do farmers float on flooded fields at harvest time?"
+ },
+ "food-14": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Tapioca",
+  "evidence": "Answer: tapioca pearls are widely used in desserts and drinks including Taiwanese bubble tea | Why line (Tapioca): is a starch extracted from the tubers of the cassava plant ... a species native to the North and Northeast regions of Brazil",
+  "note": "",
+  "hash": "80cae19094a7",
+  "date": "2026-12-23",
+  "q": "What are the chewy pearls in bubble tea usually made of?"
+ },
+ "food-15": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Pound_cake",
+  "evidence": "Answer: Pound cake is a type of cake traditionally made with a pound each of four ingredients: flour, eggs, butter and sugar. | Why line (Pound_cake): The French name for the pound cake, quatre-quarts , means four quarters.",
+  "note": "",
+  "hash": "817201483a49",
+  "date": "2026-12-23",
+  "q": "How did the pound cake get its name?"
+ },
+ "food-16": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Great_Canadian_Maple_Syrup_Heist",
+  "evidence": "Answer: the theft over several months in 2011 and 2012 of nearly 3,000 tonnes | Why line (Great_Canadian_Maple_Syrup_Heist): they siphoned off the maple syrup, refilled the barrels with water, then returned them to the facility",
+  "note": "",
+  "hash": "0799ead61832",
+  "date": "2026-12-23",
+  "q": "What did thieves steal from a Canadian warehouse in 2011 and 2012?"
+ },
+ "food-17": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Sandwich",
+  "evidence": "Answer: would order his valet to bring him roast beef between two pieces of toasted bread | Why line (Sandwich): allowed him to continue gambling while eating, without the need for a fork, and without getting his cards greasy",
+  "note": "",
+  "hash": "72e32170b795",
+  "date": "2026-12-23",
+  "q": "What did sandwiches reportedly let the Earl of Sandwich keep doing?"
+ },
+ "food-18": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Nix_v._Hedden",
+  "evidence": "Answer: the Court unanimously held that tomatoes should be classified as vegetables rather than fruits | Why line (Nix_v._Hedden): requiring a tax to be paid on imported vegetables, but not fruit",
+  "note": "",
+  "hash": "5439ba7c2b0f",
+  "date": "2026-12-23",
+  "q": "Which food did the US Supreme Court rule a vegetable in 1893?"
+ },
+ "food-19": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Hawaiian_pizza",
+  "evidence": "Answer: Sam Panopoulos, a Greek-born Canadian, is credited with creating the first Hawaiian pizza at the Satellite Restaurant in Chatham | Why line (Hawaiian_pizza): Panopoulos chose the name Hawaiian due to using canned pineapple from Hawaiian Pineapple Company",
+  "note": "",
+  "hash": "e637ee4ff67c",
+  "date": "2026-12-23",
+  "q": "Where was Hawaiian pizza invented?"
+ },
+ "food-20": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Snickers",
+  "evidence": "Answer: In 1930, the Mars Candy Factory in Chicago introduced Snickers, named after the favorite horse of the Mars family. | Why line (Snickers): In both Britain and Ireland, the product was marketed under the name \"Marathon\" instead. ... In 1990, the name in both countries changed to Snickers",
+  "note": "Same page also reports the 1990 rename.",
+  "hash": "63bddc5f8b10",
+  "date": "2026-12-23",
+  "q": "What was the Snickers bar named after?"
+ },
+ "food-21": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Häagen-Dazs",
+  "evidence": "Answer: \"Häagen-Dazs\" is an invented pseudo-Scandinavian phrase coined by the Polish-American Reuben Mattus | Why line (Häagen-Dazs): in a quest for a brand name that he claimed was Danish-sounding",
+  "note": "",
+  "hash": "612834a9da29",
+  "date": "2026-12-23",
+  "q": "What does the name Häagen-Dazs mean?"
+ },
+ "food-22": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Ben_&_Jerry's",
+  "evidence": "Answer: They instead completed a correspondence course on ice cream making from Pennsylvania State University's creamery. | Why line (Ben_&_Jerry's): Cohen has severe anosmia, a lack of a sense of smell, so he relies on mouthfeel and texture",
+  "note": "",
+  "hash": "9ef98903f165",
+  "date": "2026-12-23",
+  "q": "How did Ben and Jerry learn to make ice cream?"
+ },
+ "food-23": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Vanilla",
+  "evidence": "Answer: Vanilla is a spice derived from orchids of the genus Vanilla | Why line (Vanilla): In 1841, Edmond Albius, a 12-year-old enslaved child who lived on the French island of Réunion in the Indian Ocean, discovered that the plant could be hand-pollinated.",
+  "note": "",
+  "hash": "59fe4322341d",
+  "date": "2026-12-23",
+  "q": "What kind of flower does vanilla come from?"
+ },
+ "food-24": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Colonel_Sanders",
+  "evidence": "Answer: the Shell Oil Company offered Sanders a service station in North Corbin, Kentucky, rent-free ... Sanders began to serve chicken dishes and other meals | Why line (Colonel_Sanders): Initially he served the customers in his adjacent living quarters before opening a restaurant.",
+  "note": "",
+  "hash": "a3244094b07c",
+  "date": "2026-12-23",
+  "q": "Where did Colonel Sanders first sell his chicken?"
+ },
+ "food-25": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Bombay_duck",
+  "evidence": "Answer: Harpadon nehereus, commonly known as the Bombay duck or bummalo, is a species of lizardfish. | Why line (Bombay_duck): Fried and crumbled, the fish preparation called Bombay duck became a popular condiment in Anglo-Indian cookery.",
+  "note": "",
+  "hash": "b01cfb3deffa",
+  "date": "2026-12-23",
+  "q": "What is Bombay duck?"
+ },
+ "food-26": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Capsaicin",
+  "evidence": "Answer: In birds, the TRPV1 channel does not respond to capsaicin or related chemicals | Why line (Capsaicin): chili pepper seeds consumed by birds pass through the digestive tract and can germinate later",
+  "note": "",
+  "hash": "fb23c747fa7a",
+  "date": "2026-12-23",
+  "q": "Which animals barely feel the burn of hot chili peppers?"
+ },
+ "food-27": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Carmine",
+  "evidence": "Answer: also called cochineal (when it is extracted from the cochineal insect) | Why line (Cochineal): It takes about 70,000 insects to make 1 pound (0.45 kilograms) of cochineal dye.",
+  "note": "",
+  "hash": "85f7cedc6672",
+  "date": "2026-12-23",
+  "q": "What is the red food coloring carmine made from?"
+ },
+ "food-28": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Vermicelli",
+  "evidence": "Answer: is derived from the Italian vermicello , which is the diminutive of \"worm\" | Why line (Vermicelli): In English-speaking regions, it is usually thinner than spaghetti, while in Italy it is thicker.",
+  "note": "",
+  "hash": "c71e2e88ae8e",
+  "date": "2026-12-23",
+  "q": "What does the pasta name vermicelli mean in Italian?"
+ },
+ "food-29": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Edible_bird's_nest",
+  "evidence": "Answer: are bird nests created from solidified saliva by edible-nest swiftlets | Why line (Edible_bird's_nest): They take the shape of a shallow cup stuck to the cave wall. ... Most nests are built during the breeding season by the male swiftlet over a period of 35 days.",
+  "note": "",
+  "hash": "2db561fed83a",
+  "date": "2026-12-23",
+  "q": "What are the nests in bird's nest soup made of?"
+ },
+ "food-30": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Cappuccino",
+  "evidence": "Answer: The name comes from the Capuchin friars, referring to the color of their habits | Why line (Cappuccino): The coffee beverage has its name not from the hood but from the color of the hooded robes worn by friars and nuns of the Capuchin order.",
+  "note": "",
+  "hash": "c3fac5ccb987",
+  "date": "2026-12-23",
+  "q": "Who was the cappuccino named after?"
+ },
+ "food-31": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Synsepalum_dulcificum",
+  "evidence": "Answer: It is known for its berry that, when eaten, causes sour foods (such as lemons and limes) subsequently consumed to taste sweet. | Why line (Synsepalum_dulcificum): This effect lasts until the protein is washed away by saliva (up to about 30 minutes).",
+  "note": "",
+  "hash": "42d156d964fd",
+  "date": "2026-12-23",
+  "q": "What does the miracle berry do to sour food?"
+ },
+ "food-32": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Fortune_cookie",
+  "evidence": "Answer: They most likely originated from cookies made by Japanese immigrants to the United States in the late 19th or early 20th century. | Why line (Fortune_cookie): Wonton Food attempted to expand its fortune cookie business into China in 1992, but gave up after fortune cookies were considered \"too American\".",
+  "note": "",
+  "hash": "81c476576661",
+  "date": "2026-12-23",
+  "q": "Which country's immigrants probably brought us the fortune cookie?"
+ },
+ "food-33": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Kiwifruit",
+  "evidence": "Answer: Kiwifruit (or kiwi in some regions), or Chinese gooseberry | Why line (Kiwifruit): began using the name \"kiwifruit\" after being advised by a United States client, Norman Sondag, that products with the name Chinese gooseberry may have been having difficulty passing through quarantine",
+  "note": "",
+  "hash": "564aa15b5147",
+  "date": "2026-12-23",
+  "q": "What was the kiwifruit called before 1959?"
+ },
+ "food-34": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Pez",
+  "evidence": "Answer: dispensed an adult breath mint marketed as an alternative to tobacco | Why line (Pez): In 1955, the Pez company placed heads on the dispensers and marketed them for children.",
+  "note": "",
+  "hash": "13ab74d3706b",
+  "date": "2026-12-23",
+  "q": "What were PEZ mints once marketed as an alternative to?"
+ },
+ "food-35": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Twinkie",
+  "evidence": "Answer: Dewar conceived a snack cake filled with banana cream, which he dubbed the Twinkie | Why line (Twinkie): During World War II, bananas were rationed, and the company was forced to switch to vanilla cream.",
+  "note": "",
+  "hash": "d7783a3e83d6",
+  "date": "2026-12-23",
+  "q": "What flavor was the cream in the first Twinkies?"
+ },
+ "food-36": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Credito_Emiliano",
+  "evidence": "Answer: it holds wheels of Parmigiano Reggiano cheese as collateral for loans | Why line (Credito_Emiliano): As of 2015, a subsidiary of the bank operated climate-controlled warehouses that could store 440 thousand wheels of cheese",
+  "note": "",
+  "hash": "02d8b97c6b48",
+  "date": "2026-12-23",
+  "q": "Which food does an Italian bank accept as security for loans?"
+ },
+ "food-37": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Bog_butter",
+  "evidence": "Answer: Bog butter is an ancient waxy substance found buried in peat bogs, particularly in Ireland and Scotland. | Why line (Bog_butter): Peat bogs, being low temperature, low oxygen, highly acidic environments, have excellent preservative properties.",
+  "note": "",
+  "hash": "b24345403c01",
+  "date": "2026-12-23",
+  "q": "Which ancient food is found buried in Irish bogs?"
+ },
+ "food-38": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Coca-Cola",
+  "evidence": "Answer: From 1886 to 1959, the price of Coca-Cola was fixed at five cents | Why line (Coca-Cola): the price of Coca-Cola was fixed at five cents, in part due to an advertising campaign",
+  "note": "",
+  "hash": "9f9653781ff1",
+  "date": "2026-12-23",
+  "q": "What did a Coca-Cola cost in the US from 1886 to 1959?"
+ },
+ "food-39": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Tempura",
+  "evidence": "Answer: Portuguese Jesuits brought the Western-style cooking method of coating foods with flour and frying | Why line (Tempura): was a dish often eaten during Lent or Ember days to fulfill the fasting and abstinence rules for Catholics",
+  "note": "",
+  "hash": "45365293701a",
+  "date": "2026-12-23",
+  "q": "Which country brought tempura frying to Japan?"
+ },
+ "food-40": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/PepsiCo",
+  "evidence": "Answer: In 1989, amidst declining vodka sales, PepsiCo bartered for 2 new Soviet oil tankers, 17 decommissioned submarines | Why line (PepsiCo): 17 decommissioned submarines (for $150,000 each), a frigate, a cruiser and a destroyer, which they could in turn sell for non-Soviet currency",
+  "note": "",
+  "hash": "e96e7a13eb21",
+  "date": "2026-12-23",
+  "q": "What did the Soviet Union trade for Pepsi in 1989?"
+ },
+ "food-41": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/3_Musketeers_(chocolate_bar)",
+  "evidence": "Answer: Each 3 Musketeers package contained three flavors, chocolate, strawberry and vanilla, hence the name | Why line (3_Musketeers_(chocolate_bar)): Due to rising costs and wartime restrictions on sugar, the vanilla and strawberry pieces were phased out leaving only the popular chocolate piece.",
+  "note": "",
+  "hash": "6f432fa16206",
+  "date": "2026-12-23",
+  "q": "Why was the 3 Musketeers candy bar given that name?"
+ },
+ "food-42": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/German_chocolate_cake",
+  "evidence": "Answer: it was named after English-American chocolate maker Samuel German | Why line (German_chocolate_cake): Originating in Dallas, Texas, United States ... who developed a formulation of dark baking chocolate that came to be used in the cake recipe",
+  "note": "",
+  "hash": "b73dea6d63ed",
+  "date": "2026-12-23",
+  "q": "What is German chocolate cake named after?"
+ },
+ "food-43": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Tabasco_sauce",
+  "evidence": "Answer: The Tabasco bottle is still modeled after the cologne-style bottles used for the first batch of sauce in 1868. | Why line (Tabasco_sauce): Tabasco was first produced in 1868 by Edmund McIlhenny, a Maryland-born former banker who had moved to Louisiana around 1840",
+  "note": "",
+  "hash": "59b12a6538ca",
+  "date": "2026-12-23",
+  "q": "What kind of bottles did the first Tabasco sauce come in?"
+ },
+ "food-44": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Danish_pastry",
+  "evidence": "Answer: the term for Danish pastry is wienerbrød (or wienerbröd ), meaning 'Viennese bread' | Why line (Danish_pastry): The strike caused bakery owners to hire workers from abroad, among them several Austrian bakers, who brought along new baking traditions and recipes.",
+  "note": "",
+  "hash": "b1186093a37b",
+  "date": "2026-12-23",
+  "q": "What do people in Denmark call a Danish pastry?"
+ },
+ "food-45": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Jerusalem_artichoke",
+  "evidence": "Answer: is a species of sunflower native to central North America | Why line (Jerusalem_artichoke): Over time, the name girasole ... was corrupted by English-speakers to Jerusalem.",
+  "note": "",
+  "hash": "c6d7f8439521",
+  "date": "2026-12-23",
+  "q": "What kind of plant is a Jerusalem artichoke?"
+ },
+ "food-46": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Antonio_López_de_Santa_Anna",
+  "evidence": "Answer: Santa Anna traveled to New York City with a shipment of chicle, which he intended to sell for use in making carriage wheels | Why line (Antonio_López_de_Santa_Anna): Although he introduced chewing gum to the U.S., Santa Anna did not make any money from the product.",
+  "note": "Fixer named Santa Anna in the question: the Chicle page says Aztecs and Maya chewed it long before. Solved blind again (separate Sonnet run without tools).",
+  "hash": "047822ec48e9",
+  "date": "2026-12-23",
+  "q": "What did Mexico's General Santa Anna hope chicle would be used for?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://en.wikipedia.org/wiki/Antonio_López_de_Santa_Anna",
+    "evidence": "Answer: Santa Anna traveled to New York City with a shipment of chicle, which he intended to sell for use in making carriage wheels | Why line (Antonio_López_de_Santa_Anna): Although he introduced chewing gum to the U.S., Santa Anna did not make any money from the product.",
+    "note": "The page backs Santa Anna's plan for carriage wheels in the 1850s. It is about the US story of chicle, not older chewing of it in Mexico.",
+    "hash": "5b878d7a7c3c",
+    "date": "2026-12-23",
+    "q": "What was chicle meant for before it became chewing gum?"
+   }
+  ]
+ },
+ "food-47": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Candy_corn",
+  "evidence": "Answer: \"Chicken Feed\" was the original candy name, with production starting in the late 1880s. | Why line (Candy_corn): The Goelitz Confectionery Company, now called Jelly Belly, began manufacturing the product in 1898.",
+  "note": "",
+  "hash": "3961621c468d",
+  "date": "2026-12-23",
+  "q": "What was candy corn first called?"
+ },
+ "food-48": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Margarine",
+  "evidence": "Answer: issued a challenge to create a butter-substitute from beef tallow | Why line (Margarine): for the armed forces and lower classes, Hippolyte Mège-Mouriès invented margarine in 1869",
+  "note": "",
+  "hash": "d322512aeca6",
+  "date": "2026-12-23",
+  "q": "What was the first margarine made from in 1869?"
+ },
+ "food-49": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Instant_noodles",
+  "evidence": "Answer: Chikin Ramen were considered a luxury item initially | Why line (Instant_noodles): Japanese grocery stores typically sold fresh noodles for one-sixth of their price",
+  "note": "",
+  "hash": "57ac8232cded",
+  "date": "2026-12-23",
+  "q": "How were the first instant noodles seen in Japan in 1958?"
+ },
+ "food-50": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Run_(island)",
+  "evidence": "Answer: the English kept the island of Manhattan, which the Duke of York | Why line (Run_(island)): chop down every nutmeg tree on the island to prevent the English from retaking it",
+  "note": "Formal swap under the Treaty of Breda, which kept the status quo.",
+  "hash": "0e9defbf44ce",
+  "date": "2026-12-23",
+  "q": "Which island did England keep when the Dutch got a nutmeg island?"
+ }
+}

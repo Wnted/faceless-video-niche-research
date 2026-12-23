@@ -1,0 +1,860 @@
+[
+ {
+  "id": "everyday-01",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which food once worked as a pencil eraser?",
+  "options": [
+   "Cheese",
+   "Bread",
+   "Rice",
+   "Banana"
+  ],
+  "answer": "Bread",
+  "difficulty": 1,
+  "why": "Edward Nairne said he found rubber's talent by grabbing a piece instead of his usual breadcrumbs.",
+  "source": "https://en.wikipedia.org/wiki/Eraser",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-02",
+  "theme": "Inventions and Everyday Things",
+  "q": "Why do many Bic pens have a hole in the cap?",
+  "options": [
+   "To help the ink dry",
+   "To make choking less deadly",
+   "To hang it on a string",
+   "To save on plastic"
+  ],
+  "answer": "To make choking less deadly",
+  "difficulty": 1,
+  "why": "Another tiny hole, in the barrel, keeps the air pressure equal inside and outside the pen.",
+  "source": "https://en.wikipedia.org/wiki/Bic_Cristal",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-03",
+  "theme": "Inventions and Everyday Things",
+  "q": "What were Kleenex tissues first sold for in 1924?",
+  "options": [
+   "Cleaning eyeglasses",
+   "Drying dishes",
+   "Wrapping gifts",
+   "Removing face cream"
+  ],
+  "answer": "Removing face cream",
+  "difficulty": 1,
+  "why": "The thin crepe paper behind them grew out of a gas mask filter from the First World War.",
+  "source": "https://en.wikipedia.org/wiki/Kleenex",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-04",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was missing from the first Mr. Potato Head kits?",
+  "options": [
+   "A body",
+   "A hat",
+   "A nose",
+   "Any eyes"
+  ],
+  "answer": "A body",
+  "difficulty": 1,
+  "why": "Kids pushed the plastic parts into real vegetables until Hasbro added a plastic potato in 1964.",
+  "source": "https://en.wikipedia.org/wiki/Mr._Potato_Head",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-05",
+  "theme": "Inventions and Everyday Things",
+  "q": "What were early umbrellas mainly used for?",
+  "options": [
+   "Hiding from enemies",
+   "Catching rainwater",
+   "Shelter from snow",
+   "Shade from the sun"
+  ],
+  "answer": "Shade from the sun",
+  "difficulty": 1,
+  "why": "The name grew out of umbra, the Latin word for shadow.",
+  "source": "https://en.wikipedia.org/wiki/Umbrella",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-06",
+  "theme": "Inventions and Everyday Things",
+  "q": "Why do clock hands turn clockwise?",
+  "options": [
+   "They copy the Moon's path",
+   "They copy windmill sails",
+   "They copy sundial shadows",
+   "They copy water wheels"
+  ],
+  "answer": "They copy sundial shadows",
+  "difficulty": 1,
+  "why": "The first clocks with hands were built north of the equator, where the Sun's shadow sweeps that way.",
+  "source": "https://en.wikipedia.org/wiki/Clockwise",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-07",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did a knocker-up do for British workers?",
+  "options": [
+   "Carried their tools",
+   "Repaired their boots",
+   "Woke them in the morning",
+   "Cooked their lunch"
+  ],
+  "answer": "Woke them in the morning",
+  "difficulty": 1,
+  "why": "Mary Smith of East London was photographed in 1931 waking people with a pea-shooter.",
+  "source": "https://en.wikipedia.org/wiki/Knocker-up",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-08",
+  "theme": "Inventions and Everyday Things",
+  "q": "What color is an airplane's black box?",
+  "options": [
+   "Sky blue",
+   "Bright orange",
+   "Dark green",
+   "Jet black"
+  ],
+  "answer": "Bright orange",
+  "difficulty": 1,
+  "why": "One part logs dozens of flight readings, several times every second, while another captures sounds in the cockpit.",
+  "source": "https://en.wikipedia.org/wiki/Flight_recorder",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-09",
+  "theme": "Inventions and Everyday Things",
+  "q": "How did Alexander Graham Bell want people to answer the phone?",
+  "options": [
+   "Ahoy",
+   "Greetings",
+   "Speak",
+   "Good day"
+  ],
+  "answer": "Ahoy",
+  "difficulty": 1,
+  "why": "Sailors used the word to hail each other, but Thomas Edison's idea of saying hello won.",
+  "source": "https://en.wikipedia.org/wiki/Ahoy_(greeting)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-10",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which toy began with a spring falling off a shelf?",
+  "options": [
+   "The yo-yo",
+   "The jack-in-the-box",
+   "The Slinky",
+   "The pogo stick"
+  ],
+  "answer": "The Slinky",
+  "difficulty": 1,
+  "why": "Naval engineer Richard James then spent about a year testing steel wire until one would walk.",
+  "source": "https://en.wikipedia.org/wiki/Slinky",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-11",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did the first jigsaw puzzles show?",
+  "options": [
+   "Castles",
+   "Maps",
+   "Kings",
+   "Wild animals"
+  ],
+  "answer": "Maps",
+  "difficulty": 1,
+  "why": "A London mapmaker cut countries apart around 1760, so students could learn geography by rebuilding the world.",
+  "source": "https://en.wikipedia.org/wiki/Jigsaw_puzzle",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-12",
+  "theme": "Inventions and Everyday Things",
+  "q": "How did people separate the first postage stamps?",
+  "options": [
+   "By wetting them",
+   "With a hot wire",
+   "With scissors",
+   "By peeling them"
+  ],
+  "answer": "With scissors",
+  "difficulty": 1,
+  "why": "Britain began using them in 1840, and saw no need to print the country's name on them.",
+  "source": "https://en.wikipedia.org/wiki/Postage_stamp",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-13",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which old object do many save icons show?",
+  "options": [
+   "A typewriter",
+   "A cassette tape",
+   "A floppy disk",
+   "A filing cabinet"
+  ],
+  "answer": "A floppy disk",
+  "difficulty": 1,
+  "why": "IBM's first ones, from 1971, were eight inches wide, too big for most pockets.",
+  "source": "https://en.wikipedia.org/wiki/Floppy_disk",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-14",
+  "theme": "Inventions and Everyday Things",
+  "q": "What kind of ruler was Bluetooth named after?",
+  "options": [
+   "A Russian czar",
+   "A Roman emperor",
+   "A Mongol khan",
+   "A Viking king"
+  ],
+  "answer": "A Viking king",
+  "difficulty": 1,
+  "why": "The logo joins two runes, the initials of Harald Bluetooth, who ruled Denmark in the 900s.",
+  "source": "https://en.wikipedia.org/wiki/Bluetooth",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-15",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did Colgate sell its first toothpaste in?",
+  "options": [
+   "Glass jars",
+   "Paper bags",
+   "Wooden boxes",
+   "Leather pouches"
+  ],
+  "answer": "Glass jars",
+  "difficulty": 1,
+  "why": "The company started out selling soap, and it did not switch to tubes until 1896.",
+  "source": "https://en.wikipedia.org/wiki/Colgate_(toothpaste)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-16",
+  "theme": "Inventions and Everyday Things",
+  "q": "What were the first toothbrush bristles made of?",
+  "options": [
+   "Pig hair",
+   "Dried grass",
+   "Bird feathers",
+   "Cat whiskers"
+  ],
+  "answer": "Pig hair",
+  "difficulty": 1,
+  "why": "Chinese makers liked animals from cold places like Siberia, because their hair grew firmer there.",
+  "source": "https://en.wikipedia.org/wiki/Toothbrush",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-17",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which animal gave shiny reflectors in the road their name?",
+  "options": [
+   "The owl",
+   "The wolf",
+   "The cat",
+   "The fox"
+  ],
+  "answer": "The cat",
+  "difficulty": 1,
+  "why": "When a tire presses one down, a rubber wiper inside wipes its shiny eyes clean.",
+  "source": "https://en.wikipedia.org/wiki/Cat's_eye_(road)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-18",
+  "theme": "Inventions and Everyday Things",
+  "q": "What does the Q in Q-tips stand for?",
+  "options": [
+   "Queen",
+   "Quiet",
+   "Quality",
+   "Quick"
+  ],
+  "answer": "Quality",
+  "difficulty": 1,
+  "why": "The inventor got the idea from watching his wife stick cotton onto toothpicks for their baby.",
+  "source": "https://en.wikipedia.org/wiki/Cotton_swab",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-19",
+  "theme": "Inventions and Everyday Things",
+  "q": "Who mostly wore the first wristwatches?",
+  "options": [
+   "Soldiers",
+   "Sailors",
+   "Pilots",
+   "Women"
+  ],
+  "answer": "Women",
+  "difficulty": 2,
+  "why": "Josephine de Beauharnais got a bracelet watch in 1806, while men kept using pocket watches until the 1900s.",
+  "source": "https://en.wikipedia.org/wiki/Wristwatch",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-20",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did the very first phone book leave out?",
+  "options": [
+   "Any numbers to call",
+   "Business names",
+   "People's names",
+   "The city's name"
+  ],
+  "answer": "Any numbers to call",
+  "difficulty": 2,
+  "why": "The 1878 list from New Haven, Connecticut, was one piece of cardboard with only 50 entries.",
+  "source": "https://en.wikipedia.org/wiki/Telephone_directory",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-21",
+  "theme": "Inventions and Everyday Things",
+  "q": "Where did Bertha Benz buy fuel on the first long car trip?",
+  "options": [
+   "At a train station",
+   "At a pharmacy",
+   "At a blacksmith's",
+   "At a bakery"
+  ],
+  "answer": "At a pharmacy",
+  "difficulty": 2,
+  "why": "Along the way in 1888, she unblocked a fuel line with her hat pin.",
+  "source": "https://en.wikipedia.org/wiki/Bertha_Benz",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-22",
+  "theme": "Inventions and Everyday Things",
+  "q": "What is the meaning behind the name Crayola?",
+  "options": [
+   "Happy hands",
+   "Little pencils",
+   "Bright colors",
+   "Oily chalk"
+  ],
+  "answer": "Oily chalk",
+  "difficulty": 2,
+  "why": "Former schoolteacher Alice Binney made it up in 1903, borrowing from French, for her husband's wax crayons.",
+  "source": "https://en.wikipedia.org/wiki/Crayola",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-23",
+  "theme": "Inventions and Everyday Things",
+  "q": "Why did judges in old China wear smoky quartz glasses?",
+  "options": [
+   "To look much older",
+   "To hide their expressions",
+   "To block candle smoke",
+   "To read small print"
+  ],
+  "answer": "To hide their expressions",
+  "difficulty": 2,
+  "why": "The dark lenses had a name meaning dark clouds, and they did nothing to correct eyesight.",
+  "source": "https://en.wikipedia.org/wiki/Sunglasses",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-24",
+  "theme": "Inventions and Everyday Things",
+  "q": "What gave the inventor of the lava lamp his idea?",
+  "options": [
+   "An egg timer",
+   "A volcano film",
+   "A fish tank",
+   "A melting candle"
+  ],
+  "answer": "An egg timer",
+  "difficulty": 2,
+  "why": "The homemade gadget, built from a cocktail shaker, was bubbling away on a pub stove.",
+  "source": "https://en.wikipedia.org/wiki/Lava_lamp",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-25",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which workers was masking tape invented to help?",
+  "options": [
+   "Dressmakers",
+   "Car painters",
+   "Electricians",
+   "Bookbinders"
+  ],
+  "answer": "Car painters",
+  "difficulty": 2,
+  "why": "Their old tape was too strong, so pulling it off ripped away fresh color too.",
+  "source": "https://en.wikipedia.org/wiki/Masking_tape",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-26",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did many shoe stores once use to check the fit?",
+  "options": [
+   "Footprints in sand",
+   "Wax molds",
+   "Plaster casts",
+   "X-ray machines"
+  ],
+  "answer": "X-ray machines",
+  "difficulty": 2,
+  "why": "Customers and parents could peer through viewing holes and watch the toe bones wiggle inside the shoe.",
+  "source": "https://en.wikipedia.org/wiki/Shoe-fitting_fluoroscope",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-27",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which kitchen appliance did Albert Einstein co-invent?",
+  "options": [
+   "A blender",
+   "A refrigerator",
+   "A toaster",
+   "A pressure cooker"
+  ],
+  "answer": "A refrigerator",
+  "difficulty": 2,
+  "why": "He was moved by news of a Berlin family killed by toxic fumes from a leaking one.",
+  "source": "https://en.wikipedia.org/wiki/Einstein_refrigerator",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-28",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did Liquid Paper's inventor use to mix early batches?",
+  "options": [
+   "A paint mixer",
+   "A washing machine",
+   "A cocktail shaker",
+   "A kitchen blender"
+  ],
+  "answer": "A kitchen blender",
+  "difficulty": 2,
+  "why": "Bette Nesmith Graham was a secretary, and her son Michael later joined The Monkees.",
+  "source": "https://en.wikipedia.org/wiki/Bette_Nesmith_Graham",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-29",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did Marion Donovan turn into a waterproof diaper cover?",
+  "options": [
+   "A tent",
+   "A shower curtain",
+   "A raincoat",
+   "A rubber boot"
+  ],
+  "answer": "A shower curtain",
+  "difficulty": 2,
+  "why": "She named her invention the Boater, because it helped babies stay afloat.",
+  "source": "https://en.wikipedia.org/wiki/Marion_Donovan",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-30",
+  "theme": "Inventions and Everyday Things",
+  "q": "Why did old silver and gold coins get ridged edges?",
+  "options": [
+   "To keep coins from sticking",
+   "To make coins ring louder",
+   "To help coins roll straight",
+   "To stop people stealing metal"
+  ],
+  "answer": "To stop people stealing metal",
+  "difficulty": 2,
+  "why": "Crooks shaved metal off smooth coins, but shaving a ridged one would destroy its pattern.",
+  "source": "https://en.wikipedia.org/wiki/Reeding",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Methods_of_coin_debasement"
+ },
+ {
+  "id": "everyday-31",
+  "theme": "Inventions and Everyday Things",
+  "q": "Where did a barcode inventor first draw his lines?",
+  "options": [
+   "In beach sand",
+   "In fresh snow",
+   "On a napkin",
+   "On a foggy window"
+  ],
+  "answer": "In beach sand",
+  "difficulty": 2,
+  "why": "He was stretching the dots and dashes of Morse code into thin and thick bars.",
+  "source": "https://en.wikipedia.org/wiki/Barcode",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-32",
+  "theme": "Inventions and Everyday Things",
+  "q": "Who got the first handheld cell phone call in 1973?",
+  "options": [
+   "The US president",
+   "The New York mayor",
+   "The inventor's mother",
+   "A rival engineer"
+  ],
+  "answer": "A rival engineer",
+  "difficulty": 2,
+  "why": "Martin Cooper made it from a New York sidewalk, on a phone weighing more than two pounds.",
+  "source": "https://en.wikipedia.org/wiki/Martin_Cooper_(inventor)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-33",
+  "theme": "Inventions and Everyday Things",
+  "q": "Where did a light bulb mark 100 years of use in 2001?",
+  "options": [
+   "In a train tunnel",
+   "In a castle",
+   "In a fire station",
+   "In a lighthouse"
+  ],
+  "answer": "In a fire station",
+  "difficulty": 2,
+  "why": "The hand-blown bulb in California got a birthday party with a barbecue and live music.",
+  "source": "https://en.wikipedia.org/wiki/Centennial_Light",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-34",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was unusual about the inventor of cruise control?",
+  "options": [
+   "He never saw a car",
+   "He was a priest",
+   "He hated machines",
+   "He was blind"
+  ],
+  "answer": "He was blind",
+  "difficulty": 2,
+  "why": "As the story goes, Ralph Teetor was annoyed by a lawyer who slowed down whenever he talked.",
+  "source": "https://en.wikipedia.org/wiki/Ralph_Teetor",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-35",
+  "theme": "Inventions and Everyday Things",
+  "q": "Why did one cash machine inventor settle on four-digit codes?",
+  "options": [
+   "Longer codes cost more",
+   "His wife forgot longer ones",
+   "Early keypads were tiny",
+   "Safes used four numbers"
+  ],
+  "answer": "His wife forgot longer ones",
+  "difficulty": 2,
+  "why": "John Shepherd-Barron first proposed six digits, and he based the machine on chocolate bar dispensers.",
+  "source": "https://en.wikipedia.org/wiki/John_Shepherd-Barron",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-36",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did people in Norway wear to defy Nazi rule?",
+  "options": [
+   "Wooden spoons",
+   "Paper clips",
+   "Bottle caps",
+   "Safety pins"
+  ],
+  "answer": "Paper clips",
+  "difficulty": 2,
+  "why": "They meant we are bound together, and wearing them was soon banned.",
+  "source": "https://en.wikipedia.org/wiki/Paper_clip",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-37",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did an early roller skate inventor crash into at a party?",
+  "options": [
+   "A fountain",
+   "A mirror",
+   "A wedding cake",
+   "A piano"
+  ],
+  "answer": "A mirror",
+  "difficulty": 2,
+  "why": "John Joseph Merlin was playing the violin as he rolled along, and he smashed that too.",
+  "source": "https://en.wikipedia.org/wiki/John_Joseph_Merlin",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-38",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was the device that led to smoke detectors meant to find?",
+  "options": [
+   "Radio waves",
+   "Earthquakes",
+   "Poison gas",
+   "Gold dust"
+  ],
+  "answer": "Poison gas",
+  "difficulty": 2,
+  "why": "Walter Jaeger thought it had failed, until he lit a cigarette and saw the meter move.",
+  "source": "https://en.wikipedia.org/wiki/Smoke_detector",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-39",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did 100 degrees mean on Celsius's original scale?",
+  "options": [
+   "Water freezing",
+   "Healthy body heat",
+   "Water boiling",
+   "Butter melting"
+  ],
+  "answer": "Water freezing",
+  "difficulty": 3,
+  "why": "He set boiling at zero, and the scale was flipped around the time he died in 1744.",
+  "source": "https://en.wikipedia.org/wiki/Celsius",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Water boiling"
+ },
+ {
+  "id": "everyday-40",
+  "theme": "Inventions and Everyday Things",
+  "q": "What color were official US stop signs from 1924 to 1954?",
+  "options": [
+   "Blue",
+   "Yellow",
+   "White",
+   "Green"
+  ],
+  "answer": "Yellow",
+  "difficulty": 3,
+  "why": "Sign makers had no red material back then that could resist fading in the weather.",
+  "source": "https://en.wikipedia.org/wiki/Stop_sign",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "White"
+ },
+ {
+  "id": "everyday-41",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did the Swiss Army's original 1891 soldier knife lack?",
+  "options": [
+   "A main blade",
+   "A can opener",
+   "A corkscrew",
+   "A screwdriver"
+  ],
+  "answer": "A corkscrew",
+  "difficulty": 3,
+  "why": "An 1897 version for officers added one, but the Swiss military never ordered it.",
+  "source": "https://en.wikipedia.org/wiki/Swiss_Army_knife",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A screwdriver"
+ },
+ {
+  "id": "everyday-42",
+  "theme": "Inventions and Everyday Things",
+  "q": "What on a steamship inspired the first cash register?",
+  "options": [
+   "A wind gauge",
+   "A coal scale",
+   "A propeller counter",
+   "A cabin bell"
+  ],
+  "answer": "A propeller counter",
+  "difficulty": 3,
+  "why": "Saloon owner James Ritty wanted to catch workers who were pocketing his customers' money.",
+  "source": "https://en.wikipedia.org/wiki/Cash_register",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-43",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which everyday thing did France name after Eugene Poubelle?",
+  "options": [
+   "The doorbell",
+   "The street lamp",
+   "The umbrella",
+   "The trash can"
+  ],
+  "answer": "The trash can",
+  "difficulty": 3,
+  "why": "In 1884 he made Paris landlords supply three, so people could sort food scraps, paper and crockery.",
+  "source": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Poubelle",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-44",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was odd about an American alarm clock built in 1787?",
+  "options": [
+   "It took 12 hours to wind",
+   "It only rang at 4 a.m.",
+   "It only rang on Sundays",
+   "It had no hands"
+  ],
+  "answer": "It only rang at 4 a.m.",
+  "difficulty": 3,
+  "why": "Levi Hutchins, a New Hampshire clockmaker, built it only for himself and never patented it.",
+  "source": "https://en.wikipedia.org/wiki/Alarm_clock",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://www.history.com/articles/who-invented-alarm-clock"
+ },
+ {
+  "id": "everyday-45",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was a teenager trying to make when he found purple dye?",
+  "options": [
+   "Invisible ink",
+   "Malaria medicine",
+   "Rat poison",
+   "Scented soap"
+  ],
+  "answer": "Malaria medicine",
+  "difficulty": 3,
+  "why": "William Perkin was 18, working in a crude home lab in London over Easter break.",
+  "source": "https://en.wikipedia.org/wiki/William_Henry_Perkin",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-46",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was Harry Brearley improving when he found stainless steel?",
+  "options": [
+   "Kitchen knives",
+   "Ship hulls",
+   "Gun barrels",
+   "Railway tracks"
+  ],
+  "answer": "Gun barrels",
+  "difficulty": 3,
+  "why": "He came from Sheffield, a city famous for cutlery, and soon saw its use for knives.",
+  "source": "https://en.wikipedia.org/wiki/Harry_Brearley",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Kitchen knives"
+ },
+ {
+  "id": "everyday-47",
+  "theme": "Inventions and Everyday Things",
+  "q": "Which business got Willis Carrier's first air conditioner?",
+  "options": [
+   "A movie theater",
+   "A printing company",
+   "A chocolate factory",
+   "A hospital"
+  ],
+  "answer": "A printing company",
+  "difficulty": 3,
+  "why": "Humid summer air made its paper swell and shrink, which spoiled pictures printed in several colors.",
+  "source": "https://en.wikipedia.org/wiki/Willis_Carrier",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A movie theater"
+ },
+ {
+  "id": "everyday-48",
+  "theme": "Inventions and Everyday Things",
+  "q": "What was the compass first used for in ancient China?",
+  "options": [
+   "Finding buried iron",
+   "Mapping deserts",
+   "Fortune telling",
+   "Steering ships"
+  ],
+  "answer": "Fortune telling",
+  "difficulty": 3,
+  "why": "More than a thousand years went by before Chinese travelers began finding their way with it.",
+  "source": "https://en.wikipedia.org/wiki/Compass",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Steering ships"
+ },
+ {
+  "id": "everyday-49",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did an ancient coin machine described by Hero give out?",
+  "options": [
+   "Holy water",
+   "Clay toys",
+   "Bread rolls",
+   "Lamp oil"
+  ],
+  "answer": "Holy water",
+  "difficulty": 3,
+  "why": "The coin's weight tipped a lever that opened a valve, until the coin slid off.",
+  "source": "https://en.wikipedia.org/wiki/Vending_machine",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "everyday-50",
+  "theme": "Inventions and Everyday Things",
+  "q": "What did the Jacuzzi brothers make long before hot tubs?",
+  "options": [
+   "Fire trucks",
+   "Church bells",
+   "Pasta machines",
+   "Airplane propellers"
+  ],
+  "answer": "Airplane propellers",
+  "difficulty": 3,
+  "why": "The bubbling bath came from a pump built in 1948 to ease a boy's arthritis.",
+  "source": "https://en.wikipedia.org/wiki/Jacuzzi",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ }
+]

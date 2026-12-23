@@ -166,10 +166,10 @@
   "angle-itasca": {
    "scene": "borders",
    "at": [
-    48.42,
+    48.2,
     -95.2
    ],
-   "km": 650,
+   "km": 680,
    "detail": "woods",
    "items": [
     {
@@ -293,7 +293,7 @@
   "angle-left": {
    "scene": "zoom",
    "to": [
-    49.2,
+    49.13,
     -95.0
    ],
    "from": [
@@ -301,7 +301,7 @@
     -95
    ],
    "start_km": 900,
-   "km": 230,
+   "km": 240,
    "detail": "woods",
    "items": [
     {
@@ -311,8 +311,8 @@
     {
      "t": "text",
      "at": [
-      49.55,
-      -95.75
+      49.35,
+      -96.0
      ],
      "name": "CANADA",
      "when": 0.4
@@ -320,8 +320,8 @@
     {
      "t": "text",
      "at": [
-      48.72,
-      -95.1
+      48.8,
+      -95.5
      ],
      "name": "MINNESOTA",
      "when": 0.4

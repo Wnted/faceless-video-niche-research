@@ -11,6 +11,7 @@ import quiz_formats as QF
 NAMES = json.loads((Path(WS.ROOT) / "assets" / "flags" / "names.json").read_text())
 PICTURE_PACKS = ("flags_by_sight", "real_or_fake_flags", "emoji_movies", "emoji_cartoons_songs", "emoji_words",
                  "emoji_odd_one_out")
+NEW_EMOJI = ("emoji_food", "emoji_sports", "emoji_jobs", "emoji_books", "emoji_sayings", "emoji_animals")  # 2026-12-23
 
 
 def _qs(pid, seed=1):
@@ -18,7 +19,7 @@ def _qs(pid, seed=1):
     return pk["titles"][0], WS.pick_questions(pk, random.Random(seed))
 
 
-@pytest.mark.parametrize("pid", PICTURE_PACKS)
+@pytest.mark.parametrize("pid", PICTURE_PACKS + NEW_EMOJI)
 def test_picture_pages_render(pid):
     if pid.startswith("emoji_") and QF.emoji_font() is None: pytest.skip("no colour emoji font")
     title, qs = _qs(pid)
@@ -85,9 +86,9 @@ def test_checker_accepts_packs_and_rejects_bad_img_rows():
 
 
 def test_new_packs_shape():
-    for pid in PICTURE_PACKS:
+    for pid in PICTURE_PACKS + NEW_EMOJI:
         pk = WS.find_pack(pid)
-        assert WS.PACK_PRIOR[pid] == 0.6 and WS.is_picture_pack(pk)
+        assert WS.PACK_PRIOR[pid] == (0.5 if pid in NEW_EMOJI else 0.6) and WS.is_picture_pack(pk)
         assert [q["difficulty"] for q in WS.pick_questions(pk, random.Random(3))] == ["easy"] * 3 + ["medium"] * 4 + ["hard"] * 3
         assert all(q.get("wrong") for q in pk["questions"] if q["difficulty"] == "medium")
     rof = WS.find_pack("real_or_fake_flags")["questions"]
@@ -95,7 +96,7 @@ def test_new_packs_shape():
     assert abs(nf - (len(rof) - nf)) <= 2  # about half real, half fake
 
 
-@pytest.mark.parametrize("pid", PICTURE_PACKS)
+@pytest.mark.parametrize("pid", PICTURE_PACKS + NEW_EMOJI)
 def test_picture_packs_big_enough(pid):
     """24-30 rows so videos from one pack don't all show the same 10, enough of every level for 3 / 4 / 3,
     no country / movie twice (two rows could land on one page)."""

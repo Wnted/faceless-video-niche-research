@@ -1,0 +1,514 @@
+{
+ "food-01": {
+  "pick": "Squid",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c35695d58e0e",
+  "date": "2026-12-23",
+  "q": "Which sea creature is calamari made from?"
+ },
+ "food-02": {
+  "pick": "Plum",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "f09dc21a7f46",
+  "date": "2026-12-23",
+  "q": "What fruit does a prune start out as?"
+ },
+ "food-03": {
+  "pick": "Trapped steam",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "8cf5739c0665",
+  "date": "2026-12-23",
+  "q": "What makes popcorn kernels pop?"
+ },
+ "food-04": {
+  "pick": "Under the ground",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a92e5dcc0ba6",
+  "date": "2026-12-23",
+  "q": "Where do peanuts grow?"
+ },
+ "food-05": {
+  "pick": "The bark",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "090d0c4879da",
+  "date": "2026-12-23",
+  "q": "Which part of a tree does cinnamon come from?"
+ },
+ "food-06": {
+  "pick": "How hot a chili is",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7f7a6fe22dbe",
+  "date": "2026-12-23",
+  "q": "What does the Scoville scale measure?"
+ },
+ "food-07": {
+  "pick": "A city in New York",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7bec9ad1a9ae",
+  "date": "2026-12-23",
+  "q": "What are Buffalo wings named after?"
+ },
+ "food-08": {
+  "pick": "Durian",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "5c0f629105ff",
+  "date": "2026-12-23",
+  "q": "Which smelly fruit is banned on Singapore's trains?"
+ },
+ "food-09": {
+  "pick": "Rice",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "5e29b1dcde09",
+  "date": "2026-12-23",
+  "q": "What is the Japanese drink sake made from?"
+ },
+ "food-10": {
+  "pick": "Pufferfish",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "742e96d214af",
+  "date": "2026-12-23",
+  "q": "Which fish do Japanese chefs need a license to prepare?"
+ },
+ "food-11": {
+  "pick": "England",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "715606ca3c34",
+  "date": "2026-12-23",
+  "q": "Which country does cheddar cheese come from?"
+ },
+ "food-12": {
+  "pick": "Goats",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "4da25d5078f5",
+  "date": "2026-12-23",
+  "q": "In legend, which animals helped a herder discover coffee?"
+ },
+ "food-13": {
+  "pick": "Cranberries",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "739b786fda9d",
+  "date": "2026-12-23",
+  "q": "Which fruit do farmers float on flooded fields at harvest time?"
+ },
+ "food-14": {
+  "pick": "Tapioca",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7ee8d90efed6",
+  "date": "2026-12-23",
+  "q": "What are the chewy pearls in bubble tea usually made of?"
+ },
+ "food-15": {
+  "pick": "From one-pound ingredients",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "b3910cd86649",
+  "date": "2026-12-23",
+  "q": "How did the pound cake get its name?"
+ },
+ "food-16": {
+  "pick": "Maple syrup",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7ecd6a3a3729",
+  "date": "2026-12-23",
+  "q": "What did thieves steal from a Canadian warehouse in 2011 and 2012?"
+ },
+ "food-17": {
+  "pick": "Playing cards",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "11b73fd83f1f",
+  "date": "2026-12-23",
+  "q": "What did sandwiches reportedly let the Earl of Sandwich keep doing?"
+ },
+ "food-18": {
+  "pick": "The tomato",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6aa24bce71ff",
+  "date": "2026-12-23",
+  "q": "Which food did the US Supreme Court rule a vegetable in 1893?"
+ },
+ "food-19": {
+  "pick": "Canada",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "2de0930f87b4",
+  "date": "2026-12-23",
+  "q": "Where was Hawaiian pizza invented?"
+ },
+ "food-20": {
+  "pick": "A horse",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "42673e4ec956",
+  "date": "2026-12-23",
+  "q": "What was the Snickers bar named after?"
+ },
+ "food-21": {
+  "pick": "Nothing at all",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d23fff957757",
+  "date": "2026-12-23",
+  "q": "What does the name Häagen-Dazs mean?"
+ },
+ "food-22": {
+  "pick": "A mail course",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "92234b1339a1",
+  "date": "2026-12-23",
+  "q": "How did Ben and Jerry learn to make ice cream?"
+ },
+ "food-23": {
+  "pick": "An orchid",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6e3bb5ead09b",
+  "date": "2026-12-23",
+  "q": "What kind of flower does vanilla come from?"
+ },
+ "food-24": {
+  "pick": "At a gas station",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "11eab3d6f077",
+  "date": "2026-12-23",
+  "q": "Where did Colonel Sanders first sell his chicken?"
+ },
+ "food-25": {
+  "pick": "A fish",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "fe0fb83fe1fe",
+  "date": "2026-12-23",
+  "q": "What is Bombay duck?"
+ },
+ "food-26": {
+  "pick": "Birds",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "36bc364ff282",
+  "date": "2026-12-23",
+  "q": "Which animals barely feel the burn of hot chili peppers?"
+ },
+ "food-27": {
+  "pick": "Insects",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e6234723e0d8",
+  "date": "2026-12-23",
+  "q": "What is the red food coloring carmine made from?"
+ },
+ "food-28": {
+  "pick": "Little worms",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7b1e90ae8e9e",
+  "date": "2026-12-23",
+  "q": "What does the pasta name vermicelli mean in Italian?"
+ },
+ "food-29": {
+  "pick": "Spit",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4a95fa1c6279",
+  "date": "2026-12-23",
+  "q": "What are the nests in bird's nest soup made of?"
+ },
+ "food-30": {
+  "pick": "Friars",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c8b7ee19cf02",
+  "date": "2026-12-23",
+  "q": "Who was the cappuccino named after?"
+ },
+ "food-31": {
+  "pick": "Makes it taste sweet",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "63b5a0469d1f",
+  "date": "2026-12-23",
+  "q": "What does the miracle berry do to sour food?"
+ },
+ "food-32": {
+  "pick": "Japan",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "45978d47a697",
+  "date": "2026-12-23",
+  "q": "Which country's immigrants probably brought us the fortune cookie?"
+ },
+ "food-33": {
+  "pick": "Chinese gooseberry",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0c1b612bfb70",
+  "date": "2026-12-23",
+  "q": "What was the kiwifruit called before 1959?"
+ },
+ "food-34": {
+  "pick": "Smoking",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3a33b70bd11f",
+  "date": "2026-12-23",
+  "q": "What were PEZ mints once marketed as an alternative to?"
+ },
+ "food-35": {
+  "pick": "Banana",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c5042393d2e0",
+  "date": "2026-12-23",
+  "q": "What flavor was the cream in the first Twinkies?"
+ },
+ "food-36": {
+  "pick": "Parmesan cheese",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6ac28720da2a",
+  "date": "2026-12-23",
+  "q": "Which food does an Italian bank accept as security for loans?"
+ },
+ "food-37": {
+  "pick": "Butter",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b9ec502785fc",
+  "date": "2026-12-23",
+  "q": "Which ancient food is found buried in Irish bogs?"
+ },
+ "food-38": {
+  "pick": "Five cents",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "39484f354e7a",
+  "date": "2026-12-23",
+  "q": "What did a Coca-Cola cost in the US from 1886 to 1959?"
+ },
+ "food-39": {
+  "pick": "Portugal",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "e58e23973587",
+  "date": "2026-12-23",
+  "q": "Which country brought tempura frying to Japan?"
+ },
+ "food-40": {
+  "pick": "Old submarines",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "c421228acf76",
+  "date": "2026-12-23",
+  "q": "What did the Soviet Union trade for Pepsi in 1989?"
+ },
+ "food-41": {
+  "pick": "It came in three flavors",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "063e3bd432d0",
+  "date": "2026-12-23",
+  "q": "Why was the 3 Musketeers candy bar given that name?"
+ },
+ "food-42": {
+  "pick": "A man named German",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "2b3ec139c8a2",
+  "date": "2026-12-23",
+  "q": "What is German chocolate cake named after?"
+ },
+ "food-43": {
+  "pick": "Cologne bottles",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b6168b08df3f",
+  "date": "2026-12-23",
+  "q": "What kind of bottles did the first Tabasco sauce come in?"
+ },
+ "food-44": {
+  "pick": "Vienna bread",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0d69429f7b08",
+  "date": "2026-12-23",
+  "q": "What do people in Denmark call a Danish pastry?"
+ },
+ "food-45": {
+  "pick": "A sunflower",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "fa47888a7f08",
+  "date": "2026-12-23",
+  "q": "What kind of plant is a Jerusalem artichoke?"
+ },
+ "food-46": {
+  "pick": "Carriage wheels",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Santa Anna hoped chicle could serve as a cheap rubber substitute for carriage tires, but Thomas Adams ended up turning it into chewing gum.",
+  "hash": "6c96ceb701cb",
+  "date": "2026-12-23",
+  "q": "What did Mexico's General Santa Anna hope chicle would be used for?",
+  "history": [
+   {
+    "pick": "Carriage wheels",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "",
+    "hash": "8b2276dad809",
+    "date": "2026-12-23",
+    "q": "What was chicle meant for before it became chewing gum?"
+   }
+  ]
+ },
+ "food-47": {
+  "pick": "Chicken Feed",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "bdb95ef64e38",
+  "date": "2026-12-23",
+  "q": "What was candy corn first called?"
+ },
+ "food-48": {
+  "pick": "Beef fat",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0884f856287c",
+  "date": "2026-12-23",
+  "q": "What was the first margarine made from in 1869?"
+ },
+ "food-49": {
+  "pick": "As a luxury",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7c0fd91680e6",
+  "date": "2026-12-23",
+  "q": "How were the first instant noodles seen in Japan in 1958?"
+ },
+ "food-50": {
+  "pick": "Manhattan",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "0d4af2caf5e6",
+  "date": "2026-12-23",
+  "q": "Which island did England keep when the Dutch got a nutmeg island?"
+ }
+}

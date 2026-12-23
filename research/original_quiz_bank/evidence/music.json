@@ -1,0 +1,502 @@
+{
+ "music-01": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Piano",
+   "quote": "Modern pianos have a row of 88 black and white keys"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Bösendorfer",
+   "quote": "creating the Imperial Grand (Model 290), which has 97 keys (eight octaves) ... The extra keys, at the bass end of the keyboard, were originally hidden beneath a hinged panel"
+  }
+ },
+ "music-02": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/AC/DC",
+   "quote": "AC/DC are an Australian rock band formed in Sydney in 1973"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/AC/DC",
+   "quote": "Malcolm and Angus developed the band's name after their sister Margaret pointed out the symbol \"AC/DC\" on the AC adapter of her sewing machine"
+  }
+ },
+ "music-03": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Daft_Punk",
+   "quote": "with Bangalter wearing a silver robot helmet and gloves, and Homem-Christo wearing a gold robot helmet and gloves"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Daft_Punk",
+   "quote": "The group told the press they were working in their studio at 9:09 am on 9 September 1999, when their sampler exploded"
+  }
+ },
+ "music-04": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Louis_Armstrong",
+   "quote": "was an American jazz and blues trumpeter and vocalist"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Louis_Armstrong",
+   "quote": "Armstrong's hit dislodged The Beatles from the No. 1 position they had occupied for 14 consecutive weeks"
+  }
+ },
+ "music-05": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Reggae",
+   "quote": "is a music genre that originated in Jamaica in the late 1960s"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Reggae",
+   "quote": "The 1968 single by Toots and the Maytals titled \"Do the Reggay\" was the first popular song to use the word reggae, effectively naming the genre"
+  }
+ },
+ "music-06": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Ukulele",
+   "quote": "The ukulele is of Portuguese origin and was popularized in Hawaii"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Ukulele",
+   "quote": "In the Hawaiian language the word ukulele roughly translates as 'jumping flea', perhaps because of the movement of the player's fingers"
+  }
+ },
+ "music-07": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Violin",
+   "quote": "Most violins have a hollow wooden body, and commonly have four strings"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Violin",
+   "quote": "Strings were first made of sheep gut (commonly known as catgut, which despite the name, did not come from cats)"
+  }
+ },
+ "music-08": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Antonio_Stradivari",
+   "quote": "It is estimated that Stradivari produced 1,116 instruments, of which 960 were violins"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Antonio_Stradivari",
+   "quote": "a craftsman of string instruments such as violins, cellos, guitars, violas and harps ... Around 650 instruments survive, including 450 to 512 violins"
+  }
+ },
+ "music-09": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Soprano",
+   "quote": "has the highest vocal range of all voice types"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Soprano",
+   "quote": "The word \"soprano\" comes from the Italian word sopra (above, over, on top of)"
+  }
+ },
+ "music-10": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Conducting",
+   "quote": "the use of a baton became more common as it was easier to see than bare hands or rolled-up paper"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Jean-Baptiste_Lully",
+   "quote": "Lully died from gangrene, having struck his foot with his long conducting staff during a performance of his Te Deum"
+  }
+ },
+ "music-11": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/1812_Overture",
+   "quote": "is best known for its climactic volley of cannon fire, ringing chimes, and a brass fanfare finale"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/1812_Overture",
+   "quote": "The piece was parodied by composer Malcolm Arnold in A Grand, Grand Overture which features four rifles, three Hoover vacuum cleaners ... and an electric floor polisher"
+  }
+ },
+ "music-12": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)",
+   "quote": "He was almost completely deaf by the time of its composition"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)",
+   "quote": "the contralto Caroline Unger walked over and gently turned Beethoven around to accept the audience's cheers and applause"
+  }
+ },
+ "music-13": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Jazz",
+   "quote": "Jazz is a music genre that originated in the African-American communities of New Orleans, Louisiana"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Livery_Stable_Blues",
+   "quote": "became widely acknowledged as the first jazz recording commercially released ... the clarinet a rooster, the cornet a horse, and the trombone a cow"
+  }
+ },
+ "music-14": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/A_cappella",
+   "quote": "Group or solo singing without instrumental sound"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/A_cappella",
+   "quote": "the chapel'), less commonly spelled a capella in English ... A cappella music was originally used in religious music, especially church music"
+  }
+ },
+ "music-15": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Squeezebox",
+   "quote": "a colloquial expression referring to any musical instrument of the general class of hand-held bellows-driven free reed aerophones such as the accordion"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Accordion",
+   "quote": "from 19th-century German Akkordeon , from Akkord"
+  }
+ },
+ "music-16": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)",
+   "quote": "Vivaldi published the concerti with accompanying sonnets"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)",
+   "quote": "in the second movement of \"Spring\", when the goatherd sleeps, his barking dog can be heard in the viola section"
+  }
+ },
+ "music-17": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Glossary_of_music_terminology",
+   "quote": "crescendo (cresc.) Growing; (i.e. progressively louder)"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Glossary_of_music_terminology",
+   "quote": "crescendo (cresc.) Growing; (i.e. progressively louder) (contrast diminuendo)"
+  }
+ },
+ "music-18": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Staff_(music)",
+   "quote": "is a set of horizontal lines (usually five) with spaces between them"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Staff_(music)",
+   "quote": "whose four-line staff is still used (though without the red and yellow coloring he recommended) in Gregorian chant publications today"
+  }
+ },
+ "music-19": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Billie_Jean",
+   "quote": "Jackson glided backwards to perform the moonwalk, before he spun on his heels ... It was the first time Jackson had performed the moonwalk in public"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Billie_Jean",
+   "quote": "It was the first time Jackson had performed the moonwalk in public; he had practiced it in his kitchen prior to the show"
+  }
+ },
+ "music-20": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Elton_John",
+   "quote": "Sir Elton Hercules John (born Reginald Kenneth Dwight, 25 March 1947"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Elton_John",
+   "quote": "John began going by the name Elton John in homage to two members of Bluesology: the saxophonist Elton Dean and the vocalist Long John Baldry"
+  }
+ },
+ "music-21": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/MTV",
+   "quote": "The first video played on MTV was \"Video Killed the Radio Star\" by the Buggles"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/MTV",
+   "quote": "MTV was launched on August 1, 1981, at 12:01 a.m., under the ownership of Warner-Amex"
+  }
+ },
+ "music-22": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Saxophone",
+   "quote": "is a type of single-reed woodwind instrument with a conical body"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Saxophone",
+   "quote": "is a type of single-reed woodwind instrument with a conical body, usually made of brass ... sound is produced when a reed on a mouthpiece vibrates"
+  }
+ },
+ "music-23": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Motown",
+   "quote": "Its name, a portmanteau of motor and town, has become a nickname for Detroit, the center of the automotive industry"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Hitsville_U.S.A.",
+   "quote": "The house (formerly a photographers' studio) is located at 2648 West Grand Boulevard in Detroit ... The photography studio located in the back of the property was modified into a small recording studio"
+  }
+ },
+ "music-24": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Woodstock",
+   "quote": "held from August 15 to 18, 1969, on Max Yasgur's dairy farm in Bethel, New York"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Woodstock",
+   "quote": "on Max Yasgur's dairy farm in Bethel, New York, 60 miles (95 km) southwest of the town of Woodstock"
+  }
+ },
+ "music-25": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Hip-hop",
+   "quote": "The hip-hop genre and culture emerged from block parties in the Bronx"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/DJ_Kool_Herc",
+   "quote": "On August 11, 1973, DJ Kool Herc was a disc jockey and emcee at a party ... She wanted to earn extra cash for back-to-school clothes, so she decided to throw a party"
+  }
+ },
+ "music-26": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Bow_(music)",
+   "quote": "a hank of horsehair is normally employed"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Bow_(music)",
+   "quote": "typically uses between 150 and 200 hairs from the tail of a horse for a violin bow"
+  }
+ },
+ "music-27": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Karaoke",
+   "quote": "The compound is commonly glossed as \"empty orchestra.\""
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Daisuke_Inoue",
+   "quote": "Inoue went to Harvard University to accept an Ig Nobel Peace Prize for \"inventing karaoke, thereby providing an entirely new way for people to learn to tolerate each other.\""
+  }
+ },
+ "music-28": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Theremin",
+   "quote": "is distinguished among musical instruments in that it is played without physical contact"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Theremin",
+   "quote": "was the product of Soviet government–sponsored research into proximity sensors"
+  }
+ },
+ "music-29": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Piano",
+   "quote": "The invention of the piano is credited to Bartolomeo Cristofori of Padua, Italy"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Piano",
+   "quote": "who was employed by Ferdinando de' Medici, Grand Prince of Tuscany, as the Keeper of the Instruments"
+  }
+ },
+ "music-30": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Oboe",
+   "quote": "Orchestras tune to a concert A played by the first oboe"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Oboe",
+   "quote": "this is done because the pitch is secure and its penetrating sound makes it ideal for tuning"
+  }
+ },
+ "music-31": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Johnny_B._Goode",
+   "quote": "It was also included as one of the 27 songs on the Voyager Golden Record"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Voyager_Golden_Record",
+   "quote": "Bach, Mozart, Beethoven and Stravinsky"
+  }
+ },
+ "music-32": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Happy_Birthday_to_You",
+   "quote": "The melody of \"Happy Birthday to You\" comes from the song \"Good Morning to All\""
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Happy_Birthday_to_You",
+   "quote": "has traditionally been attributed to American sisters Patty and Mildred J ... Patty Hill was a kindergarten principal in Louisville, Kentucky"
+  }
+ },
+ "music-33": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Lynyrd_Skynyrd",
+   "quote": "in part a mocking tribute to P.E. teacher Leonard Skinner"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Lynyrd_Skynyrd",
+   "quote": "Skinner was notorious for strictly enforcing the school's policy against boys having long hair"
+  }
+ },
+ "music-34": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/At_Folsom_Prison",
+   "quote": "It was recorded at Folsom State Prison, California, on January 13, 1968"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/At_Folsom_Prison",
+   "quote": "One focus of the sessions was to learn \"Greystone Chapel\", a song written by inmate Glen Sherley"
+  }
+ },
+ "music-35": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Piccolo",
+   "quote": "Italian for 'small' ) is a smaller version of the western concert flute"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Piccolo",
+   "quote": "has the same type of fingering as the standard transverse flute, but the sound it produces is an octave higher"
+  }
+ },
+ "music-36": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Steelpan",
+   "quote": "was the first steelband whose instruments were all made from oil drums"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Steelpan",
+   "quote": "In 1937, percussionists reappeared in Laventille, transformed as an orchestra of frying pans, dustbin lids, and oil drums"
+  }
+ },
+ "music-37": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Lisztomania",
+   "quote": "Admirers of Liszt would swarm over him, fighting over his handkerchiefs and gloves"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Lisztomania",
+   "quote": "The writer Heinrich Heine coined the term Lisztomania to describe the outpouring of emotion ... \"Beatlemania\" was used to describe the intense emotion generated towards The Beatles in the 20th century"
+  }
+ },
+ "music-38": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/4′33″",
+   "quote": "the score instructs performers not to play their instruments throughout the three movements"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/4′33″",
+   "quote": "You could hear the wind stirring outside during the first movement. During the second, raindrops began pattering the roof"
+  }
+ },
+ "music-39": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Bluegrass_music",
+   "quote": "The genre derives its name from the band Bill Monroe and the Blue Grass Boys"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Bluegrass_music",
+   "quote": "It was derived from the name of the seminal Blue Grass Boys band, formed in 1939 with Bill Monroe as its leader"
+  }
+ },
+ "music-40": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Fleetwood_Mac",
+   "quote": "named after the rhythm section, \"Fleetwood Mac\" (\"Mac\" being short for McVie)"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Fleetwood_Mac",
+   "quote": "The pair wanted McVie on bass and named the band \"Fleetwood Mac\" to entice him, but McVie opted to keep his steady income with Mayall"
+  }
+ },
+ "music-41": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Frying_pan_(guitar)",
+   "quote": "nicknamed the \"Frying Pan\", is the first electric lap steel guitar"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Frying_pan_(guitar)",
+   "quote": "its circular body and long neck make it resemble a frying pan ... The instrument was made of cast aluminum"
+  }
+ },
+ "music-42": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Glass_harmonica",
+   "quote": "It was invented in 1761 by Benjamin Franklin and produces sound that is ethereal and haunting"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Glass_harmonica",
+   "quote": "the whole spindle being turned by means of a foot pedal ... The sound was produced by touching the rims of the bowls with water-moistened fingers ... Mozart wrote his 1791 K. 617 and K.356 (K.617a) for the glass harmonica"
+  }
+ },
+ "music-43": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Heart_of_Frédéric_Chopin",
+   "quote": "The heart of Frédéric Chopin is preserved in a pillar of Holy Cross Church in Warsaw"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Heart_of_Frédéric_Chopin",
+   "quote": "the heart was preserved in alcohol (probably cognac) and later taken to Poland by his sister"
+  }
+ },
+ "music-44": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Haydn's_head",
+   "quote": "two men conspired to bribe the gravedigger and thereby sever and steal the dead composer's head"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Haydn's_head",
+   "quote": "the perpetrators were interested in examining it for purposes of phrenology ... Peter concluded that \"the bump of music\" in Haydn's skull was indeed \"fully developed\""
+  }
+ },
+ "music-45": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Polka",
+   "quote": "originating in nineteenth-century Bohemia, now part of the Czech Republic"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Polka",
+   "quote": "is believed to derive from the Czech word \"půlka\", meaning \"half-step\""
+  }
+ },
+ "music-46": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Peter_and_the_Wolf",
+   "quote": "the cat by a clarinet playing staccato in a low register"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Peter_and_the_Wolf",
+   "quote": "the duck by an oboe, the cat by a clarinet playing staccato in a low register, the grandfather by a bassoon, the wolf by three horns"
+  }
+ },
+ "music-47": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Boléro",
+   "quote": "It is built over an unchanging ostinato rhythm played 169 times on one or more snare drums"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Boléro",
+   "quote": "unchanging ostinato rhythm played 169 times on one or more snare drums that remains constant throughout the piece"
+  }
+ },
+ "music-48": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Shellac",
+   "quote": "is a resin secreted by the female lac bug ... Phonograph and 78 rpm gramophone records were made of shellac until it was replaced by vinyl"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Shellac",
+   "quote": "shellac is used as an ingredient in food, medication and candy as confectioner's glaze"
+  }
+ },
+ "music-49": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/Pedal_harp",
+   "quote": "and a base with seven pedals"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/Pedal_harp",
+   "quote": "The seven pedals each affect the tuning of all strings of one pitch-class"
+  }
+ },
+ "music-50": {
+  "answer": {
+   "url": "https://en.wikipedia.org/wiki/As_Slow_as_Possible",
+   "quote": "in Halberstadt in 2001 began a performance that is due to end in 2640"
+  },
+  "why": {
+   "url": "https://en.wikipedia.org/wiki/As_Slow_as_Possible",
+   "quote": "started on September 5, 2001, with a rest lasting until February 5, 2003, when the first pipes played"
+  }
+ }
+}
