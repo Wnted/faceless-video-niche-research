@@ -11,7 +11,7 @@ import check_explained as CE, longform_explained as LE, longform_sleep as LS, th
 from PIL import Image
 
 Q = ROOT / "scripts" / "longform_explained" / "queue"
-EXPLAINED = [s for s in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(Q.glob("*.json"))) if s.get("thumb_subject")]
+EXPLAINED = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(Q.glob("*.json"))]
 SLEEP = [LS.load_episode(p) for d in ("", "held/") for p in sorted((ROOT / "scripts/sleep").glob(d + "0*.md"))]
 ITEMS = [(s["id"], s["title"], s["thumb_text"], s["thumb_subject"]) for s in EXPLAINED] + [(e["id"], e["title"], e["thumb_text"], e["thumb_subject"]) for e in SLEEP]
 
@@ -39,6 +39,12 @@ def test_every_script_thumbnail(tmp_path, sid, title, words, subject):
     assert right <= left and h >= 330 and (w >= 610 or h >= 660)  # one large object: over half the width or the full height
 
 
+def test_every_explained_script_has_its_own_subject_and_the_writer_is_told_so():
+    subs = [s["thumb_subject"] for s in EXPLAINED]; assert len(subs) >= 17 and len(set(subs)) == len(subs)
+    w = (ROOT / ".github/workflows/writer.yml").read_text(encoding="utf-8")
+    assert '"thumb_subject"' in w and "1 to 3 words" in w and "2 to 4 words" not in w
+
+
 def test_the_next_explained_videos_and_every_sleep_episode_have_a_subject():
     import datetime as dt
     scripts = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(Q.glob("*.json"))]; made = json.loads(LE.STATE.read_text())
@@ -51,21 +57,31 @@ def test_the_next_explained_videos_and_every_sleep_episode_have_a_subject():
 
 @pytest.mark.parametrize("grid", sorted(T.GRIDS))
 def test_quiz_grid(tmp_path, grid):
-    import longform_quiz as L
-    for words in L.GRID_TEXT + L.GRID_TEXT_ES:
+    lines = {T.grid_line(grid, n, es) for n in range(5) for es in (False, True)}
+    for words in lines:
         assert T.try_subject(tmp_path / "q.jpg", grid, words, style="quiz_grid", strict=True) == "quiz_grid"; file_ok(tmp_path / "q.jpg")
         b = boxes_ok(); assert len(b) == len(words.split()) + 1  # the words and one "?"
-    for t in list(titles.QUIZ.values()) + list(titles.QUIZ_MIX.values()): assert max(len(CE.content_words(w) & CE.content_words(t)) for w in L.GRID_TEXT) <= 1
+    import quiz_theme as QT
+    names = [i for i in QT.INFO.values() if i["slug"] == grid] or [dict(adj="", about="")]
+    for t in list(titles.QUIZ.values()) + list(titles.QUIZ_MIX.values()):
+        t = t.replace("{theme}", names[0]["adj"]).replace("{about}", names[0]["about"]); assert max(len(CE.content_words(w) & CE.content_words(t)) for w in lines) <= 1, t
     a = np.asarray(Image.open(tmp_path / "q.jpg").convert("RGB")).astype(int)
     assert (np.abs(a - T.TILES[0]).sum(-1) < 40).mean() > .02 and (np.abs(a - T.TILES[3]).sum(-1) < 40).mean() > .02
 
 
 def test_quiz_uploads_in_a_row_differ():
-    import longform_quiz as L
     for theme in (*T.GRIDS, None):
-        looks = [(T.grid_for(theme, n), L.GRID_TEXT[n % 2]) for n in range(1, 13)]
+        looks = [(T.grid_for(theme, n), T.grid_line(theme, n)) for n in range(1, 13)]
         assert all(a[0] != b[0] and a[0][3] != b[0][3] for a, b in zip(looks, looks[1:])) and all(len(set(g)) == 4 for g, _ in looks)
     assert len({T.grid_for(None, n) for n in range(12)}) == 12
+    assert len({(T.grid_for(None, n), T.grid_line(None, n)) for n in range(60)}) == 60
+
+
+def test_every_theme_has_its_own_words():
+    assert set(T.GRID_LINES) == {g for g in T.GRIDS if not g.startswith("mixed")}
+    lines = [*T.GRID_LINES.values(), *T.MIXED_LINES]; assert len(set(lines)) == len(lines) and "WHICH STUMPS YOU?" not in lines
+    assert all(1 <= len(x.split()) <= T.MAX_WORDS for x in (*lines, *T.MIXED_LINES_ES))
+    assert T.grid_line("animals", 3) == T.GRID_LINES["animals"] and T.grid_line("", 1) == T.grid_line(None, 6) == T.MIXED_LINES[1] and T.grid_line(None, 1, True) == T.MIXED_LINES_ES[1]
 
 
 def test_a_dry_themed_quiz_with_a_missing_picture_fails_and_does_not_become_a_mixed_episode(monkeypatch, tmp_path):
@@ -82,7 +98,7 @@ def test_one_very_long_word_stays_in_the_frame(tmp_path):
 
 def test_every_quiz_theme_has_its_own_grid():
     import quiz_theme as QT
-    for t in QT.ORDER: assert QT.info(t)["slug"] in T.GRIDS
+    for t in QT.ORDER: assert QT.info(t)["slug"] in T.GRIDS and QT.info(t)["slug"] in T.GRID_LINES
 
 
 @pytest.mark.parametrize("spec,words", [("", "A B"), (None, "A B"), ("no_such_picture", "A B"), ("sun", "ONE TWO THREE FOUR")])
