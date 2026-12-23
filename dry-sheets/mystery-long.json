@@ -1,0 +1,55 @@
+{
+  "file": "mystery-long.mp4",
+  "category": "Logic puzzle",
+  "duration": 828.0,
+  "seed": 0,
+  "arms": {
+    "voice": "bm_george",
+    "format": "mystery_long",
+    "case": "coffee+wombat+leech+pitch+ducks+turk"
+  },
+  "thumbnail": "mystery-long.jpg",
+  "title": "Can You Solve These 6 Museum Mysteries? (Easy to Hard Logic Puzzles)",
+  "alt_title": "6 Logic Mysteries: Find the Culprit Before the Clock Runs Out",
+  "description": "Six short deduction puzzles with fair clues, 20 seconds to think, two hints each and a full explanation. The museum and its staff are made up. The fact at the end of each case is true.\n\nChapters:\n0:00 Intro\n0:12 Case 1: The Empty Pot (easy)\n1:58 Case 2: The Missing Cube (easy)\n3:49 Case 3: Storm Warning (medium)\n6:16 Case 4: Nobody Saw It Fall (medium)\n8:40 Case 5: Duck Weather (medium)\n11:03 Case 6: Checkmate from Inside (hard)\n\nSources:\nThe Empty Pot: University of Cambridge Computer Laboratory: The Story of the Trojan Room Coffee Pot https://www.cl.cam.ac.uk/coffee/qsf/timeline.html\nThe Missing Cube: Royal Society of Chemistry: Wombat research that's not to be sniffed at https://www.rsc.org/news-events/articles/2021/jan/wombat-poo/\nStorm Warning: Dreweatts: The only working model of Dr Merryweather's 1851 Tempest Prognosticator https://www.dreweatts.com/news-videos/the-only-working-model-of-dr-merryweathers-famous-1851-tempest-prognosticator-set-to-go-to-auction-2-march-2022 ; Met Office Library: Tempest Prognosticator https://library.metoffice.gov.uk/Portal/Default/en-GB/RecordView/Index/717656\nNobody Saw It Fall: University of Queensland, School of Mathematics and Physics: Pitch Drop experiment https://smp.uq.edu.au/pitch-drop-experiment\nDuck Weather: Guinness World Records: Most bath toys lost at sea https://www.guinnessworldrecords.com/world-records/498037-most-bath-toys-lost-at-sea ; NOAA: Getting to Know OSCURS https://apps-afsc.fisheries.noaa.gov/Quarterly/Features/feature_amj97.pdf\nCheckmate from Inside: History.com: How a Phony 18th-Century Chess Robot Fooled the World https://www.history.com/articles/how-a-phony-18th-century-chess-robot-fooled-the-world\n\n#logicpuzzle #mystery #brainteaser",
+  "chapters": [
+    [
+      0.0,
+      "Intro"
+    ],
+    [
+      12.7,
+      "Case 1: The Empty Pot (easy)"
+    ],
+    [
+      118.9,
+      "Case 2: The Missing Cube (easy)"
+    ],
+    [
+      229.5,
+      "Case 3: Storm Warning (medium)"
+    ],
+    [
+      376.5,
+      "Case 4: Nobody Saw It Fall (medium)"
+    ],
+    [
+      520.4,
+      "Case 5: Duck Weather (medium)"
+    ],
+    [
+      663.8,
+      "Case 6: Checkmate from Inside (hard)"
+    ]
+  ],
+  "tags": [
+    "logic puzzle",
+    "mystery",
+    "deduction",
+    "brain teaser",
+    "riddles",
+    "whodunit",
+    "detective puzzle",
+    "quiz"
+  ]
+}
