@@ -45,10 +45,11 @@ When a box is dropped, the box stops first and the thing inside tries to keep mo
 Because the padding is nearly all air, it adds almost nothing to the weight of the parcel, which matters to anyone paying for postage.
 
 ## About the popping
-Few people can leave a sheet of it alone, and at least one psychologist has looked into why. In 1992 Kathleen Dillon had thirty undergraduates pop sealed air capsules, and afterward they reported feeling more energized, less tired and calmer.[2] It was one small study, and the explanation is a guess: squeezing something may release a little of the muscle tension that comes with stress. Nobody has shown that it does more for you than any other pleasant fidget.
+Few people can leave a sheet of it alone, and at least one psychologist has looked into why. In 1992 Kathleen Dillon had thirty undergraduates pop sealed air capsules, and afterward they reported feeling more energized, less tired and calmer.[2] It was one small study, and the explanation is a guess: squeezing something may release a little of the muscle tension that comes with stress. Two years later a team in England had one group of students pop capsules for five minutes while another group did nothing, and the ones who did nothing came out less anxious.[3] So pop away, but for the fun of it.
 @refs
 - Smithsonian Magazine. The Accidental Invention of Bubble Wrap. | m
 - Dillon, K. M. Popping sealed air-capsules to reduce stress. Psychological Reports 71 (1992): 243-246. | o
+- Taylor, K. A., Purser, K. C. and Baluch, B. Could popping air capsules affect state anxiety? Psychological Reports 75 (1994): 161-162. | o
 
 @@ post-it | The Glue That Would Not Stick
 @index Post-it Note; Silver, Spencer; Fry, Art; Boise, Idaho; Amron, Alan
@@ -72,7 +73,7 @@ Ordinary tape is coated with a smooth film of adhesive, so nearly the whole surf
 So in 1978 the company sent people to Boise, Idaho, and gave the pads away. Offices that had them for a few days did not want to give them up, and about 90 percent of the people who tried them said they would buy them.[2] The product was relaunched as the Post-it Note and went on sale across the United States in April 1980.
 
 ## A disputed beginning
-One inventor, Alan Amron, has long said that he had the idea first and showed it to 3M in 1974. An early lawsuit ended in a settlement, and a later one, filed in 2016, was dismissed. The usual account, with Silver and Fry, is the one told by the National Inventors Hall of Fame, which admitted both men. An example of the note itself is in the collection of the Museum of Modern Art in New York.[3]
+One inventor, Alan Amron, has long said that he had the idea first and showed it to 3M in 1974. A lawsuit in the 1990s ended in a settlement. Later ones were dismissed, and in October 2026 the United States Supreme Court declined to hear his appeal. The courts held that the settlement had closed the matter. They did not rule on who had the idea first. The usual account, with Silver and Fry, is the one told by the National Inventors Hall of Fame, which admitted both men. An example of the note itself is in the collection of the Museum of Modern Art in New York.[3]
 @refs
 - Lemelson-MIT Program. Art Fry and Spencer Silver, inventor profile. | m
 - Minnesota Historical Society, MNopedia. Post-it Notes. | m
@@ -87,7 +88,7 @@ An engineer named Masahiro Hara was given a small team and asked to do better. T
 ## Finding the square
 Before a scanner can read a code it has to find it, on a page crowded with letters and lines. Hara's answer was the three large squares in the corners. A line drawn through the middle of one of them, from any direction, crosses black, white, black, white and black in widths of 1, 1, 3, 1 and 1. His team had spent about three months examining printed matter in search of the ratio that turned up least often by accident, and this was the winner.[1]
 
-Three squares are enough to tell the scanner where the code is, how large it is and which way up. A smaller square near the fourth corner helps correct for a tilted camera or a curved bottle.
+Three squares are enough to tell the scanner where the code is, how large it is and which way up. In all but the smallest codes, like the one drawn here, a smaller square near the fourth corner helps correct for a tilted camera or a curved bottle.
 
 {fig qr}
 
@@ -114,7 +115,7 @@ Raytheon's great wartime product was the magnetron, a copper block with holes bo
 ## A mess in the pocket
 As the story is told, Spencer was standing near a working magnetron around 1945 when he found that the candy bar in his pocket had melted. Others had probably noticed the warmth before. Spencer sent out for popcorn, held the kernels near the tube and watched them jump. An egg was next, and it burst.[2]
 
-Raytheon filed for a patent on heating food this way in October 1945. The first ovens for sale, a year or two later, were called Radaranges. They stood nearly six feet tall, weighed about 750 pounds, needed water pipes for cooling and cost several thousand dollars. They went to restaurants, ships and trains.[2] An oven that fit on a kitchen counter did not arrive until 1967, when Amana, a company Raytheon had bought two years earlier, sold one for $495.[2]
+Raytheon filed for a patent on heating food this way in October 1945. The first ovens for sale, a year or two later, were called Radaranges. They stood nearly six feet tall, weighed about 750 pounds, needed water pipes for cooling and cost several thousand dollars.[1] They went to restaurants, ships and trains.[2] An oven that fit on a kitchen counter did not arrive until 1967, when Amana, a company Raytheon had bought two years earlier, sold one for $495.[2]
 
 ## What the waves do
 A home oven fills its metal box with waves that go through 2.45 billion full cycles every second, reversing direction twice in each. A water molecule is slightly positive at one end and slightly negative at the other, and it keeps trying to turn and line up. The jostling warms the food.
@@ -162,11 +163,11 @@ On June 26, 1974, at the Marsh supermarket in Troy, Ohio, a cashier named Sharon
 @index Comet (airliner); airplane windows; metal fatigue =fatigue
 In 1954 two de Havilland Comets, the first jet airliners to carry paying passengers, broke apart in the air about three months apart. Investigators had to work out why nearly new aircraft had come to pieces in clear skies.
 
-A jet cabin is pumped up like a balloon on every flight so that passengers can breathe, then let down again on landing. Each cycle stretches the metal skin slightly. The investigators put a whole fuselage in a tank and filled it with water over and over to imitate thousands of flights. It split.
+A jet cabin is pumped up like a balloon on every flight so that passengers can breathe, then let down again on landing. Each cycle stretches the metal skin slightly. The investigators put a whole fuselage in a tank and filled it with water over and over to imitate thousands of flights. It split at the corner of a squarish escape hatch window.
 
 The trouble was fatigue, and it began at corners. Stress flowing through a sheet of metal has to detour around any hole. Around a gentle curve it spreads out. At a tight corner it crowds together, and there a tiny crack can start and grow a little with every flight. In the recovered wreckage the evidence of fatigue led to the corner of a cutout in the cabin roof, made for a navigation antenna.[1]
 
-It is often said that the Comet had square windows. They were closer to squares with rounded corners, and the corners were not round enough. Airliners since then have had windows shaped to keep stress moving, and the generous curve beside your seat is a direct result of what was learned from those two aircraft.
+It is often said that the Comet had square windows. They were closer to squares with rounded corners, and the corners were not round enough. They were not the whole story either, since the skin was thin and the cracks started at rivet holes. The Comets built afterward had thicker skin and rounder windows. The two crashes are a large part of the reason engineers now take such care over every opening in a pressurized cabin, including the one beside your seat.
 @refs
 - US Federal Aviation Administration. Lessons Learned From Civil Aviation Accidents: de Havilland DH-106 Comet 1. | m
 
@@ -186,7 +187,7 @@ Daniel Cudzik of Reynolds Metals patented the cure in 1976.[1] On his can, lifti
 
 @@ match | A Match That Needs Its Box
 @index safety matches =safety match; Pasch, Gustaf Erik; Lundström brothers =Lundström; phossy jaw
-Early friction matches lit on any rough surface. Sometimes that surface was the inside of a pocket. They were tipped with white phosphorus, which catches fire at little more than body warmth, and it was worse for the people who made them. Breathing the fumes year after year could rot the bones of the jaw, a disease known as phossy jaw.[1]
+Early friction matches lit on any rough surface. Sometimes that surface was the inside of a pocket. They were tipped with white phosphorus, which in moist air can catch fire at about 86 degrees Fahrenheit (30 degrees Celsius), cooler than your own body. It was worse for the people who made them. Breathing the fumes year after year could rot the bones of the jaw, a disease known as phossy jaw.[1]
 
 The Swedish chemist Gustaf Erik Pasch patented a better idea in 1844: keep the phosphorus off the match altogether. He used red phosphorus, a much tamer form of the element, and put it on a separate striking surface. It was too expensive to sell. In the 1850s two brothers from Jönköping, Johan and Carl Lundström, made the design pay.[1]
 
@@ -217,7 +218,7 @@ A big, flat sheet of glass used to be a luxury. Window panes were cut from blown
 
 In 1952 Alastair Pilkington, an engineer at the British glassmaker of the same name (he was not a close relation), had the thought that led to a better way. If molten glass were poured onto a bath of molten tin, it would float. A liquid surface is level without any help, so the bottom of the glass would be as flat as the tin and the top would settle flat by itself.[1]
 
-It took seven years. Hot tin reacts with oxygen in the air, and the scum it formed spoiled the glass. The team, had to seal the bath and fill it with nitrogen and a little hydrogen.[2] Sheet after sheet went to the scrap pile. The company announced the process in January 1959.
+It took seven years. Hot tin reacts with oxygen in the air, and the scum it formed spoiled the glass. The team had to seal the bath and fill it with nitrogen and a little hydrogen.[2] Sheet after sheet went to the scrap pile. The company announced the process in January 1959.
 
 {fig floatglass}
 
@@ -226,9 +227,9 @@ The glass goes in at around 1,000 degrees Celsius and leaves the tin at about 60
 - Pilkington (company history, pilkington.com). Invention of Float Glass. | m
 - A Ribbon of Glass on a River of Tin. MRS Bulletin 31 (September 2006): 697. | m
 
-@@ can-opener | Forty-Eight Years Without a Can Opener
-@index can opener; Warner, Ezra; Lyman, William; Durand, Peter
-Peter Durand patented the tin can in England in 1810. The first American patent for a can opener was granted on January 5, 1858.[1] For the forty-eight years in between, people managed with chisels, knives and, in the case of soldiers, bayonets.
+@@ can-opener | The Can That Came Without an Opener
+@index can opener; Yates, Robert; Warner, Ezra; Lyman, William; Durand, Peter
+Peter Durand patented the tin can in England in 1810. The first American patent for a can opener was granted on January 5, 1858.[1] In Britain a cutlery maker, Robert Yates, had patented a claw-shaped one in 1855. For most of the years in between, people managed with chisels, knives and, in the case of soldiers, bayonets.
 
 This was less foolish than it sounds. Early cans were made of thick iron plate, coated with tin and soldered by hand, and some weighed more than the food inside. No small kitchen gadget would have cut through one. They were made for armies and ships' crews, who had tools. A neat household opener only made sense once the walls of the can had become thin.
 
@@ -256,13 +257,13 @@ The same trick is now pressed into cheap plastic. The flat magnifying sheet sold
 @index elevator; Otis, Elisha; Haughwout store; Monadnock Building; Home Insurance Building
 At a fair in New York in 1854, Elisha Otis stood on a platform high above the crowd and had the rope that held it cut. The platform dropped a few inches and stopped. "All safe, gentlemen," he called down, "all safe."[1]
 
-Hoists were already common in warehouses. Nobody sensible rode on one, because ropes broke. Otis had added a stiff spring at the top of the platform, held flat by the pull of the rope. When the rope went slack, the spring snapped open and pushed two catches into notched rails on either side. The weight of the platform, which should have made it fall, held it in place.
+Hoists were already common in warehouses. Nobody sensible rode on one, because ropes broke. Otis had fixed a stiff wagon spring to the top of the platform, kept bent by the pull of the rope. When the rope went slack, the spring straightened out and drove its two ends into notched rails on either side. The weight of the platform, which should have made it fall, held it in place.
 
 {fig elevator}
 
 His company put its first passenger elevator into the Haughwout store on Broadway in March 1857. It had five floors.[1] Before the elevator, the upper floors of a building were the cheap ones, up all those stairs. Afterward they became the ones with the view.
 
-Height then ran into a second limit. A brick tower has to carry itself, so its lower walls must be thick. The walls at the base of Chicago's Monadnock Building, finished in the 1890s, are about six feet through.[2] The way out was to hang light walls on a metal frame, as Chicago's Home Insurance Building did, in part, in 1885. Whether that makes it the first skyscraper is still argued about. Without Otis's catches there would have been little point in asking.
+Height then ran into a second limit. A brick tower has to carry itself, so its lower walls must be thick. The walls at the base of Chicago's Monadnock Building, finished in the 1890s, are about six feet through.[2] The way out was to hang light walls on a metal frame, as Chicago's Home Insurance Building did, in part, in 1885. Whether that makes it the first skyscraper is still argued about. Without Otis's spring there would have been little point in asking.
 @refs
 - American Society of Mechanical Engineers. Elisha Graves Otis. | m
 - Chicago Architecture Center, Buildings of Chicago. Monadnock Building. | m
@@ -299,7 +300,7 @@ In the 1940s George de Mestral, a Swiss engineer, came back from a walk in the c
 
 For the plant this is transport. An animal carries the seeds away and rubs them off somewhere else. De Mestral saw a fastener that could be opened and closed any number of times.
 
-It took him more than a decade to copy a weed. Cotton hooks wore out quickly. Nylon was better, because it could be shaped with heat and kept its shape. Woven as loops and then snipped, each loop became a pair of tiny hooks.[1] He applied for a Swiss patent in 1951,[2] and the fastener was on sale by the end of the decade.
+It took him more than a decade to copy a weed. Cotton hooks wore out quickly. Nylon was better, because it could be shaped with heat and kept its shape. Woven as loops, set with heat and then snipped near the top, each loop became a tiny hook.[1] He applied for a Swiss patent in 1951,[2] and the fastener was on sale by the end of the decade.
 
 The name joins two French words, *velours* for velvet and *crochet* for hook. Strictly it belongs to one company, and everything else is hook-and-loop fastener, although almost nobody calls it that.
 
@@ -326,7 +327,7 @@ The explanation has nothing to do with coffee in particular. The same rings form
 @index grapes in a microwave =grape; plasma
 Put two grapes side by side in a microwave oven, touching, and within seconds a bright flame-colored flash can leap from the point where they meet. It is plasma, a gas so energized that its atoms have been stripped of electrons. Lightning is made of the same thing.
 
-The trick had been passed around for years with a wrong explanation. People cut a grape almost in half, leaving a strip of skin, and supposed that the damp strip acted as an antenna. In 2019 three Canadian physicists, Hamza Khattak, Pablo Bianucci and Aaron Slepkov, tested it properly.[1] The skin was not needed. Two whole grapes did the same, and so did beads of water-filled gel.
+The trick had been passed around for years with a wrong explanation. People cut a grape almost in half, leaving a strip of skin, and supposed that the damp strip acted as an antenna. In 2019 three physicists at Canadian universities, Hamza Khattak, Pablo Bianucci and Aaron Slepkov, tested it properly.[1] The skin was not needed. Two whole grapes did the same, and so did beads of water-filled gel.
 
 What matters is that a grape is mostly water and about the right size. Microwaves travel much more slowly in water than in air, so their wavelength shrinks until it is close to the width of a grape. The energy is trapped inside, bouncing around. When two grapes touch, the trapped waves combine, and the energy piles up in the tiny gap between them. The field there becomes strong enough to tear electrons from sodium and potassium in the fruit, and those glow.
 

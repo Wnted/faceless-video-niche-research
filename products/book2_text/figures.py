@@ -6,7 +6,7 @@ W-inch wide box. Everything is black, white and two greys: the interior is print
 import math
 
 W = 4.5
-LIGHT, MID, DARK = 236, 205, 150
+LIGHT, MID, DARK = 226, 200, 150            # KDP asks for at least a 10% grey (229 or darker)
 
 
 class Pen:
@@ -14,7 +14,7 @@ class Pen:
         self.p, self.x0, self.y0 = pdf, x0, y0
 
     def _style(self, w, color=0, fill=None, dash=None):
-        self.p.set_line_width(w)
+        self.p.set_line_width(max(w, 0.0105) if w else w)      # KDP: no line thinner than 0.75 pt / 0.01 in
         self.p.set_draw_color(color)
         self.p.set_dash_pattern(dash=dash[0], gap=dash[1]) if dash else self.p.set_dash_pattern()
         if fill is not None:
@@ -294,14 +294,18 @@ def fresnel(d):
             right += [(x1 + 0.07 + _lens_curve(R, h, y) - base, cy + sgn * y) for y in seg]
     d.poly((x1, cy - h), *right, (x1, cy + h), fill=LIGHT)
     d.text(x1 + 0.12, 0.08, "Fresnel lens", 9.5, "c")
-    for lx, out, front in ((x0, x0 + 1.2, 1), (x1, x1 + 1.6, 1)):
+    for lx, out in ((x0, x0 + 1.2), (x1, x1 + 1.6)):
         src = (lx - 0.6, cy)
         d.circle(*src, 0.05, fill=0, w=0)
-        for y in (-0.58, -0.3, 0, 0.3, 0.58):
-            xx = lx + (_lens_curve(R, h, y) if lx == x0 else 0.11)
-            d.line(src, (lx, cy + y), w=0.008, color=70)
-            d.line((lx, cy + y), (xx, cy + y), w=0.008, color=70)
-            d.arrow((xx, cy + y), (out, cy + y), w=0.008, color=70, head=0.06)
+        for y in (-0.52, -0.23, 0, 0.23, 0.52):
+            t = _lens_curve(R, h, y)                         # glass thickness where the ray leaves
+            if lx == x1:
+                t += 0.07 - _lens_curve(R, h, edges[int(abs(y) * n / h) + 1])
+            yi = y
+            for _ in range(20):                              # bent at the flat face (index 1.5), then at the curve
+                yi = y - t * math.tan(math.asin(math.sin(math.atan2(yi, 0.6)) / 1.5))
+            d.line(src, (lx, cy + yi), (lx + t, cy + y), w=0.011, color=70)
+            d.arrow((lx + t, cy + y), (out, cy + y), w=0.011, color=70, head=0.06)
     d.text(0.13, 1.3, "lamp", 8.5, "c"); d.text(2.15, 1.3, "lamp", 8.5, "c")
     d.text(1.1, 1.92, "thick and heavy", 8.5, "c"); d.text(3.2, 1.92, "same slopes, most of the glass gone", 8.5, "c")
 
@@ -323,7 +327,7 @@ def elevator(d):
             d.line((x0 + 0.27, 1.0), (cx - 0.25, 0.76), (cx, 0.72), (cx + 0.25, 0.76), (x0 + 1.23, 1.0), w=0.03)
         else:
             d.line((cx, 0.25), (cx + 0.02, 0.36), (cx - 0.03, 0.44), w=0.025)
-            d.line((x0 + 0.07, 0.93), (cx - 0.3, 0.95), (cx, 0.96), (cx + 0.3, 0.95), (x0 + 1.43, 0.93), w=0.03)
+            d.line((x0 + 0.05, 0.88), (cx - 0.3, 0.93), (cx, 0.95), (cx + 0.3, 0.93), (x0 + 1.45, 0.88), w=0.03)
             d.arrow((cx - 0.12, 0.8), (x0 + 0.22, 0.8), w=0.011, head=0.06); d.arrow((cx + 0.12, 0.8), (x0 + 1.28, 0.8), w=0.011, head=0.06)
     d.text(1.1, 2.18, "The pull of the rope\nbends the spring up.", 8.5, "c")
     d.text(3.35, 2.18, "The spring flattens and its\nends catch in the rails.", 8.5, "c")
@@ -442,7 +446,7 @@ def moontides(d):
     d.circle(3.75, cy, 0.16, fill=LIGHT); d.text(3.75, cy + 0.3, "Moon", 8.5, "c")
     d.arrow((2.3, cy), (3.45, cy), w=0.014); d.text(2.88, cy - 0.15, "pull", 8.5, "c")
     d.text(2.9, 0.12, "high tide on this side", 8.5, "c"); d.line((2.25, 0.18), (2.0, 0.6), w=0.007, color=70)
-    d.text(0.05, 0.12, "and on this one", 8.5); d.line((0.45, 0.2), (0.68, 0.62), w=0.007, color=70)
+    d.text(0.05, 0.12, "and high tide here", 8.5); d.line((0.45, 0.2), (0.68, 0.62), w=0.007, color=70)
     d.text(cx, 1.42, "low tide here, and opposite", 8.5, "c"); d.line((cx, 1.34), (cx, 1.24), w=0.007, color=70)
     d.text(3.4, 1.42, "(not to scale)", 8, "c", italic=True)
 
@@ -509,7 +513,7 @@ def peakend(d):
         d.text(x0 + 0.85, 0.1, title, 9.5, "c")
         body = [(x0, 1.15), (x0 + 12 * sc, 0.72), (x0 + 30 * sc, 0.55), (x0 + 60 * sc, 0.47)]
         end = body + ([(x0 + 75 * sc, 0.62), (x0 + 90 * sc, 0.8)] if long else [])
-        d.poly((x0, y1), *end, (end[-1][0], y1), fill=LIGHT, w=0); d.line(*end, w=0.026)
+        d.poly((x0, y1), *end, (end[-1][0], y1), fill=LIGHT, w=0); d.line((x0, y0), (x0, y1), (x0 + 1.75, y1), w=0.014); d.line(*end, w=0.026)
         d.circle(*end[-1], 0.045, fill=0, w=0)
         for t in ((0, 60, 90) if long else (0, 60)):
             d.text(x0 + t * sc, y1 + 0.12, f"{t}", 8, "c")
@@ -529,7 +533,7 @@ FIGS = {
     "floatglass": (1.72, "The float process, seen from the side.", floatglass),
     "fresnel": (2.0, "Two lenses that bend light in the same way.", fresnel),
     "elevator": (2.32, "Otis’s safety catch.", elevator),
-    "crumple": (2.0, "The ends fold and the middle does not.", crumple),
+    "crumple": (2.0, "In a head-on crash the front folds and the middle does not.", crumple),
     "coffeering": (1.42, "A drying drop of coffee, cut through the middle.", coffeering),
     "damper": (2.58, "The ball swings against the building.", damper),
     "earth": (2.95, "The layers of the Earth, to scale.", earth),
@@ -538,6 +542,6 @@ FIGS = {
     "memoryloop": (2.12, "The idea in short: a memory that has been used has to be stored again.", memoryloop),
     "sleep": (1.8, "The two systems over one day and night. Sleep comes easily when both are high. (A sketch.)", sleep),
     "fear": (1.48, "LeDoux’s two roads. How much the low road matters in people is disputed.", fear),
-    "thirst": (1.95, "Two answers to the same signal. Both lead back to normal.", thirst),
+    "thirst": (1.95, "Two answers to the same signal. Drinking puts water back. The kidneys only slow the loss.", thirst),
     "peakend": (1.95, "The long trial holds more pain and has a milder ending.", peakend),
 }
