@@ -171,7 +171,7 @@ visuals: ants at work, snowdrops and spring blooms
 
 Some spring flowers have a quiet partnership with ants. Their seeds carry a small fatty attachment called an elaiosome. Ants carry the seeds back to their nests, eat the fatty part, and then discard the seed itself, often in a place where it can grow. In this way, ants help to plant a part of the forest floor, a few seeds at a time.
 
-visuals: tree buds, bluebells, carpet of anemones
+visuals: buds opening, bluebells, carpet of anemones
 
 The light on the forest floor will not last. Above us, the buds are swelling, and soon the canopy will begin to close. But for now, the woodland is filled with color, low and close to the ground, and the air carries the gentle hum of the first insects of the year.
 
