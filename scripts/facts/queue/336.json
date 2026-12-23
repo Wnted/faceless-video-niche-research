@@ -22,8 +22,8 @@
   },
   {
    "text": "It snows dry ice there, enough to cross in snowshoes.",
-   "visual": "dry ice fog",
-   "visual2": "snow falling red",
+   "visual": "snowfall slow motion",
+   "visual2": "walking in deep snow",
    "label": "DRY ICE SNOW",
    "clips": [
     "pb:7123"
@@ -115,8 +115,8 @@
    "checked": "opened"
   },
   {
-   "name": "NASA, Mars: Valles Marineris",
-   "url": "https://science.nasa.gov/3d-resources/mars-valles-marineris/",
+   "name": "NASA, Valles Marineris: The Grand Canyon of Mars",
+   "url": "https://science.nasa.gov/resource/valles-marineris-the-grand-canyon-of-mars/",
    "lines": [
     4
    ],
@@ -125,8 +125,10 @@
  ],
  "fact_check": {
   "date": "2026-12-23",
-  "pass": 1,
-  "by": "the writer (space-followups): two sources opened per fact, one of them the paper or a second agency page where there is one",
-  "changed": []
+  "pass": 2,
+  "by": "second session, not the writer; every source opened again (page, abstract, or the PDF behind the arXiv/NTRS page)",
+  "changed": [
+   "second canyon source now gives the same 2,400 miles as the label"
+  ]
  }
 }

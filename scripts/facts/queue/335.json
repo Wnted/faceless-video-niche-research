@@ -12,22 +12,12 @@
   {
    "text": "Janus and Epimetheus share almost the same track. When the inner one catches up, gravity makes them trade.",
    "visual": "planet saturn rings",
-   "visual2": "saturn moon",
+   "visual2": "two moons planet",
    "label": "EVERY 4 YEARS",
    "clips": [
     "pb:223763",
     "pb:147239",
     "pb:129938"
-   ]
-  },
-  {
-   "text": "Another moon, Iapetus, is dark as coal on one side and bright on the other.",
-   "visual": "moon half dark half light",
-   "visual2": "coal close up",
-   "label": "TWO-FACED",
-   "clips": [
-    "pb:132361",
-    "pb:132364"
    ]
   },
   {
@@ -42,7 +32,7 @@
    ]
   },
   {
-   "text": "And little Pan has a ridge around its middle, so it looks like a ravioli.",
+   "text": "Little Pan has a ridge around its middle, so it looks like a ravioli.",
    "visual": "ravioli",
    "visual2": "saturn rings close up",
    "label": "PAN",
@@ -50,27 +40,37 @@
     "pb:67639",
     "pb:145230"
    ]
+  },
+  {
+   "text": "And the moon Iapetus is dark as coal on one side and bright on the other.",
+   "visual": "moon half dark half light",
+   "visual2": "coal close up",
+   "label": "TWO-FACED",
+   "clips": [
+    "pb:132361",
+    "pb:132364"
+   ]
   }
  ],
  "insight": {
-  "line": 3,
+  "line": 2,
   "math": "Herschel is 130 km wide on a 396 km moon: 130 / 396 = 0.33. The same share of Earth: 0.33 x 12,742 km = 4,180 km = 2,600 miles."
  },
  "sources": [
+  {
+   "name": "A Traveling Feature in Saturn's Rings (arXiv 1607.05198)",
+   "url": "https://arxiv.org/abs/1607.05198",
+   "lines": [
+    0
+   ],
+   "checked": "opened"
+  },
   {
    "name": "NASA, Janus",
    "url": "https://science.nasa.gov/saturn/moons/janus/",
    "lines": [
     0,
     1
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "A Traveling Feature in Saturn's Rings (arXiv 1607.05198)",
-   "url": "https://arxiv.org/abs/1607.05198",
-   "lines": [
-    0
    ],
    "checked": "opened"
   },
@@ -84,26 +84,10 @@
    "checked": "opened"
   },
   {
-   "name": "NASA, Iapetus",
-   "url": "https://science.nasa.gov/saturn/moons/iapetus/",
-   "lines": [
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Formation of Iapetus' extreme albedo dichotomy (Science, 2010)",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/20007862/",
-   "lines": [
-    2
-   ],
-   "checked": "opened"
-  },
-  {
    "name": "NASA, Mimas",
    "url": "https://science.nasa.gov/saturn/moons/mimas/",
    "lines": [
-    3
+    2
    ],
    "checked": "opened"
   },
@@ -111,7 +95,7 @@
    "name": "NASA, Herschel Crater on Mimas of Saturn",
    "url": "https://science.nasa.gov/image-article/apod-2010-may-11-herschel-crater-on-mimas-of-saturn/",
    "lines": [
-    3
+    2
    ],
    "checked": "opened"
   },
@@ -119,13 +103,29 @@
    "name": "NASA, Pan",
    "url": "https://science.nasa.gov/saturn/moons/pan/",
    "lines": [
-    4
+    3
    ],
    "checked": "opened"
   },
   {
    "name": "The peculiar shapes of Saturn's small inner moons (arXiv 1805.08682)",
    "url": "https://arxiv.org/abs/1805.08682",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Iapetus",
+   "url": "https://science.nasa.gov/saturn/moons/iapetus/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Formation of Iapetus' extreme albedo dichotomy (Science, 2010)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20007862/",
    "lines": [
     4
    ],
@@ -134,8 +134,10 @@
  ],
  "fact_check": {
   "date": "2026-12-23",
-  "pass": 1,
-  "by": "the writer (space-followups): two sources opened per fact, one of them the paper or a second agency page where there is one",
-  "changed": []
+  "pass": 2,
+  "by": "second session, not the writer; every source opened again (page, abstract, or the PDF behind the arXiv/NTRS page)",
+  "changed": [
+   "line order only: Pan moved up, so the ravioli picture is on screen when the word is said"
+  ]
  }
 }

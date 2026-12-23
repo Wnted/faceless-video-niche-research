@@ -23,7 +23,18 @@
    ]
   },
   {
-   "text": "Its atmosphere is usually just a few inches thick, or less.",
+   "text": "When two of these stars crash, the blast is thought to make gold.",
+   "visual": "explosion in space",
+   "visual2": "gold bars",
+   "label": "MAKES GOLD",
+   "clips": [
+    "pb:174453",
+    "pb:69279",
+    "pb:277099"
+   ]
+  },
+  {
+   "text": "A neutron star's atmosphere is usually just a few inches thick, or less.",
    "visual": "hand ruler measuring",
    "visual2": "glowing star",
    "label": "A FEW INCHES",
@@ -33,7 +44,7 @@
    ]
   },
   {
-   "text": "The first one we found beeped so steadily, about 65,000 times a day, that it got the nickname Little Green Men.",
+   "text": "And the first one we found beeped so steadily, about 65,000 times a day, that it got the nickname Little Green Men.",
    "visual": "radio telescope",
    "visual2": "pulsar",
    "label": "65,000 A DAY",
@@ -42,21 +53,10 @@
     "pb:348708",
     "pb:179775"
    ]
-  },
-  {
-   "text": "And when two of these stars crash, the blast is thought to make gold.",
-   "visual": "explosion in space",
-   "visual2": "gold bars",
-   "label": "MAKES GOLD",
-   "clips": [
-    "pb:174453",
-    "pb:69279",
-    "pb:277099"
-   ]
   }
  ],
  "insight": {
-  "line": 3,
+  "line": 4,
   "math": "The first pulsar beeps every 1.3373 seconds: 86,400 / 1.3373 = 64,608 times a day."
  },
  "sources": [
@@ -70,12 +70,28 @@
    "checked": "opened"
   },
   {
+   "name": "Kilonovae (Living Reviews in Relativity, 2020)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31885490/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Spectroscopic identification of r-process nucleosynthesis in a double neutron-star merger (Nature, 2017)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29094694/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
    "name": "Thermal emission from isolated neutron stars (arXiv astro-ph/0702426)",
    "url": "https://arxiv.org/html/astro-ph/0702426",
    "lines": [
     0,
     1,
-    2
+    3
    ],
    "checked": "opened"
   },
@@ -83,7 +99,7 @@
    "name": "Modeling Neutron Star Atmospheres (arXiv astro-ph/0206025)",
    "url": "https://arxiv.org/pdf/astro-ph/0206025",
    "lines": [
-    2
+    3
    ],
    "checked": "opened"
   },
@@ -91,29 +107,13 @@
    "name": "NASA, Hubble: Pulsars",
    "url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-pulsars/",
    "lines": [
-    3
+    4
    ],
    "checked": "opened"
   },
   {
    "name": "Pulsars and Isolated Neutron Stars (arXiv astro-ph/0208356)",
    "url": "https://arxiv.org/pdf/astro-ph/0208356",
-   "lines": [
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Kilonovae (Living Reviews in Relativity, 2020)",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/31885490/",
-   "lines": [
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Spectroscopic identification of r-process nucleosynthesis in a double neutron-star merger (Nature, 2017)",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/29094694/",
    "lines": [
     4
    ],
@@ -122,8 +122,10 @@
  ],
  "fact_check": {
   "date": "2026-12-23",
-  "pass": 1,
-  "by": "the writer (space-followups): two sources opened per fact, one of them the paper or a second agency page where there is one",
-  "changed": []
+  "pass": 2,
+  "by": "second session, not the writer; every source opened again (page, abstract, or the PDF behind the arXiv/NTRS page)",
+  "changed": [
+   "line order only: gold moved up, so the loop back to the hook no longer hides the gold picture"
+  ]
  }
 }

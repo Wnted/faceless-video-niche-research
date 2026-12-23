@@ -125,8 +125,8 @@
  ],
  "fact_check": {
   "date": "2026-12-23",
-  "pass": 1,
-  "by": "the writer (space-followups): two sources opened per fact, one of them the paper or a second agency page where there is one",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened again (page, abstract, or the PDF behind the arXiv/NTRS page)",
   "changed": []
  }
 }

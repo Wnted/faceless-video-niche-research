@@ -99,6 +99,16 @@ def test_follow_ups_are_spread_out(tmp_path, monkeypatch):
     assert got == ["331", "201", "101", "202", "332", "203", "102", "204"]
 
 
+def test_follow_up_gap_holds_when_the_hit_is_old(tmp_path, monkeypatch):
+    f = {"follows": "OLD"}  # not in hits_: the hit is past RECENT_DAYS
+    _setup(tmp_path, monkeypatch, [SPACE], [("101", SPACE, f), ("102", SPACE, f), ("201", SPACE), ("202", SPACE), ("203", SPACE)], hits_=[])
+    v = tmp_path / "state" / "videos_facts.json"; done = tmp_path / "scripts" / "facts" / "done"; done.mkdir(); got = []
+    for i in range(5):
+        p, sc = facts.next_script("facts"); got.append(sc["id"]); p.rename(done / p.name)
+        v.write_text(json.dumps(json.loads(v.read_text()) + [{"published": f"2026-12-20T0{i}", "arms": {"topic": sc["topic"]}, "script": sc["id"]}]))
+    assert got == ["101", "201", "202", "203", "102"]
+
+
 @pytest.mark.parametrize("hours,want", [(-1, "101"), (0, "102"), (5, "102"), (6, "101"), (500, "101")])
 def test_date_gate_before_during_after(tmp_path, monkeypatch, hours, want):
     _setup(tmp_path, monkeypatch, [BODY], [("101", SPACE), ("102", BODY, {"post_from": "2026-12-24T12:00", "post_until": "2026-12-24T18:00Z"})])

@@ -16,8 +16,8 @@
    "label": "ACID RAIN",
    "clips": [
     "pb:223788",
-    "pb:254323",
-    "pb:353193"
+    "pb:211721",
+    "pb:254323"
    ]
   },
   {
@@ -66,10 +66,18 @@
    "checked": "opened"
   },
   {
-   "name": "Venus Cloud Research: Progress and Perspectives (arXiv 2506.06164)",
-   "url": "https://arxiv.org/html/2506.06164v1",
+   "name": "The Venusian Lower Atmosphere Haze (Astrobiology, 2021): sinking cloud droplets evaporate, leaving haze 33 to 48 km up",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32787733/",
    "lines": [
     0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Venus Cloud Research: Progress and Perspectives (arXiv 2506.06164): acid droplets fall and evaporate at the cloud base",
+   "url": "https://arxiv.org/html/2506.06164v1",
+   "lines": [
     1
    ],
    "checked": "opened"
@@ -125,8 +133,13 @@
  ],
  "fact_check": {
   "date": "2026-12-23",
-  "pass": 1,
-  "by": "the writer (space-followups): two sources opened per fact, one of them the paper or a second agency page where there is one",
-  "changed": []
- }
+  "pass": 2,
+  "by": "second session, not the writer; every source opened again (page, abstract, or the PDF behind the arXiv/NTRS page)",
+  "changed": [
+   "clearer second source that the rain evaporates high above the ground; parked script 141 (same pressure, acid and lander lines, never posted) retired"
+  ]
+ },
+ "hook_clips": [
+  "pb:353193"
+ ]
 }

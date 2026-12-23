@@ -40,8 +40,7 @@ def hook_visual(script):
 
 def next_script(channel="facts", now=None):
     """(path, script) for the next Short: 1) a timely script whose window is open, 2) a follow-up of a recent hit
-    (not within FOLLOW_GAP uploads of the last one),
-    3) facts only: the topic bucket furthest below its TOPIC_MIX weight, 4) file order
+    (no follow-up, of a recent or an old hit, within FOLLOW_GAP uploads of the last one), 3) facts only: the topic bucket furthest below its TOPIC_MIX weight, 4) file order
     (or the script's "order" number, see queue_order). Expired or not-yet-due
     scripts are never returned, nor (facts) a script without a second fact check."""
     files = sorted((ROOT / "scripts" / channel / "queue").glob("*.json"))
@@ -68,9 +67,10 @@ def next_script(channel="facts", now=None):
     # hit streak: follow-ups of a recent hit post first. Without a follow-up in the queue the topic weights still apply
     # (before 2026-12-22 any recent hit switched the topic mix off, so space Shorts ran back to back in file order).
     follow = [fs for fs in scripts if str(fs[1].get("follows", "")).strip().lower() in recent]
-    if follow and not _followed_lately(channel):
+    if _followed_lately(channel):  # the gap also holds once the hit is no longer recent
+        scripts = [fs for fs in scripts if not str(fs[1].get("follows", "")).strip()] or scripts
+    elif follow:
         return follow[0]
-    scripts = [fs for fs in scripts if fs not in follow] or scripts
     return _weighted_topic(channel, scripts) if channel in TOPIC_MIX else scripts[0]
 
 

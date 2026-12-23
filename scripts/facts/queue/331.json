@@ -33,8 +33,8 @@
   },
   {
    "text": "At its north pole, eight giant cyclones circle a ninth.",
-   "visual": "hurricane eye from space",
-   "visual2": "planet jupiter clouds",
+   "visual": "jupiter storm",
+   "visual2": "jupiter great red spot",
    "label": "8 AROUND 1",
    "clips": [
     "pb:272874"
@@ -125,8 +125,10 @@
  ],
  "fact_check": {
   "date": "2026-12-23",
-  "pass": 1,
-  "by": "the writer (space-followups): two sources opened per fact, one of them the paper or a second agency page where there is one",
-  "changed": []
+  "pass": 2,
+  "by": "second session, not the writer; every source opened again (page, abstract, or the PDF behind the arXiv/NTRS page)",
+  "changed": [
+   "picture of the cyclone line: Jupiter instead of a storm on Earth"
+  ]
  }
 }
