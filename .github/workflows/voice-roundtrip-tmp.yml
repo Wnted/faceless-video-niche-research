@@ -15,4 +15,8 @@ jobs:
           curl -sSLf https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.en.tar.bz2 | tar xj -C stt
           pip install -q -r requirements.txt sherpa-onnx==2.0.4
       - run: python tools/voice_roundtrip.py --stt stt/sherpa-onnx-whisper-small.en --out out.tsv --shard ${{ matrix.shard }}/12 --voices am_michael,bf_emma > log.txt 2>&1 || (tail -20 log.txt; exit 1)
-      - run: python -c "print('::notice title=tsv::' + open('out.tsv').read().replace('%','%25').replace('\n','%0A'))"
+      - run: |
+          python - <<'E'
+          L = ["\t".join(l.split("\t")[i] for i in (0, 1, 4, 5, 6)) for l in open("out.tsv").read().split("\n")[1:] if l]
+          for k in range(0, len(L), 25): print("::notice title=tsv::" + "%0A".join(x.replace("%", "%25") for x in L[k:k + 25]))
+          E

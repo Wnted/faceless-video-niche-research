@@ -31,10 +31,10 @@ def lines():
 
 
 def likeness(word, heard):
-    """1 = the word is in the transcript, else the closest run of 1-3 heard words (0 to 1)."""
+    """(1.0, the word) when it is in the transcript, else the closest run of 1-3 heard words with its likeness (0 to 1)."""
     w, h = fold(word).replace(" ", ""), fold(heard).split()
-    runs = ["".join(h[i:i + n]) for n in (1, 2, 3) for i in range(len(h) - n + 1)]
-    return max((difflib.SequenceMatcher(None, w, r).ratio() for r in runs), default=0)
+    runs = [" ".join(h[i:i + n]) for n in (1, 2, 3) for i in range(len(h) - n + 1)]
+    return max(((difflib.SequenceMatcher(None, w, r.replace(" ", "")).ratio(), r) for r in runs), default=(0, ""))
 
 
 def main():
@@ -52,10 +52,10 @@ def main():
     todo = [w for w in a.words.split(",") if w] or sorted(say_map.WORDS); i, n = map(int, a.shard.split("/")); L = lines(); rows = []
     for w in todo[i::n]:
         for v in a.voices.split(","):
-            b, c = hear(L[w], v, False), hear(L[w], v, True); x, y = likeness(w, b), likeness(w, c)
+            b, c = hear(L[w], v, False), hear(L[w], v, True); (x, p), (y, q) = likeness(w, b), likeness(w, c)
             rows.append([w, v, f"{x:.2f}", f"{y:.2f}", "heard only after" if x < 1 <= y else "heard both" if x == y == 1 else "heard only BEFORE" if x == 1 else "closer after" if y > x + .05
-                         else "further after" if y < x - .05 else "no change", L[w], b, c]); print("\t".join(rows[-1]), flush=True)
-    Path(a.out).write_text("\n".join("\t".join(r) for r in [["word", "voice", "before", "after", "result", "line", "heard_before", "heard_after"], *rows]) + "\n", encoding="utf-8")
+                         else "further after" if y < x - .05 else "no change", p, q, L[w], b, c]); print("\t".join(rows[-1]), flush=True)
+    Path(a.out).write_text("\n".join("\t".join(r) for r in [["word", "voice", "before", "after", "result", "word_before", "word_after", "line", "heard_before", "heard_after"], *rows]) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
