@@ -1,6 +1,6 @@
 name: tmp-tests
 # temporary, on this branch only: the whole test suite. Removed before the merge.
-on: {push: {branches: [sprint/simulated-whatif-shorts]}}
+on: {push: {branches: [sprint/simulated-whatif-shorts], paths-ignore: [tools_tmp/**]}}
 permissions: {contents: read}
 jobs:
   t:

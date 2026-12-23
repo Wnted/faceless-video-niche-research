@@ -6,7 +6,7 @@ on:
       ids: {description: 'scripts to render, e.g. ["sim-001","sim-003"]', default: '["sim-001"]', type: string}
       scale: {description: 'render size as a share of 1080x1920', default: '0.6667', type: string}
   push:
-    branches: [main, sprint/simulated-whatif-shorts]
+    branches: [main]
     paths: [src/sim_scenes.py, src/sim_shorts.py, src/sim_core.py, "scripts/facts_sim/queue/**", assets/sim/**, .github/workflows/sim-shorts.yml]
 permissions: {contents: read}
 jobs:
