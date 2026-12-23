@@ -16,21 +16,25 @@
   {
    "text": "Earth turns once in 23 hours and 56 minutes. But we also move around the Sun, so a full day takes four minutes longer.",
    "visual": "earth from space",
+   "visual2": "earth orbit sun",
    "label": "23H 56MIN"
   },
   {
    "text": "Spin the other way at the same speed, and those four minutes come off instead. A day lasts 23 hours and 52 minutes, so two more fit into a year.",
    "visual": "clock face close up",
+   "visual2": "alarm clock ticking",
    "label": "23H 52MIN"
   },
   {
    "text": "Storms flip too. North of the equator, hurricanes turn counterclockwise, because Earth's spin bends the wind. Now they'd turn clockwise.",
-   "visual": "hurricane eye satellite view",
+   "visual": "hurricane satellite",
+   "visual2": "hurricane eye from space",
    "label": "STORMS FLIP"
   },
   {
    "text": "Even the trade winds turn around. They blow from east to west, and once helped sailing ships cross to the Americas. Now they'd blow against them.",
    "visual": "sailing ship ocean",
+   "visual2": "tall ship sails",
    "label": "WINDS FLIP"
   },
   {

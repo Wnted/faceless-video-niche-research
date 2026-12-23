@@ -9,27 +9,32 @@
  "lines": [
   {
    "text": "It's Lake Natron in Tanzania. NASA once called it the most caustic body of water in the world.",
-   "visual": "red salt lake aerial",
+   "visual": "salt lake aerial",
+   "visual2": "pink lake aerial",
    "label": "LAKE NATRON"
   },
   {
    "text": "The water can reach pH 10.5. Each step on that scale is ten times, so that's about 3,000 times more alkaline than pure water.",
-   "visual": "lake natron red",
+   "visual": "pink lake",
+   "visual2": "red lake salt",
    "label": "PH 10.5"
   },
   {
    "text": "The mud can heat up to 122 degrees Fahrenheit.",
-   "visual": "salt crust",
+   "visual": "salt flat ground",
+   "visual2": "cracked mud ground",
    "label": "122 F"
   },
   {
    "text": "But that keeps predators away from the nests. It's the only breeding place for the valley's 2.5 million lesser flamingos.",
    "visual": "flamingos flock lake",
+   "visual2": "flamingo flying",
    "label": "2.5 MILLION"
   },
   {
    "text": "They still have to be careful. This lake can turn deadly even for a flamingo.",
-   "visual": "flamingo close up"
+   "visual": "flamingo close up",
+   "visual2": "flamingo walking water"
   }
  ],
  "insight": {

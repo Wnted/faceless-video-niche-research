@@ -10,36 +10,43 @@
  "lines": [
   {
    "text": "Early cars were built to be strong and very stiff.",
-   "visual": "vintage car"
+   "visual": "vintage car driving",
+   "visual2": "old car chrome"
   },
   {
    "text": "But hit a wall at 30 miles an hour and stop within four inches, and your body takes about 90 times the force of gravity.",
-   "visual": "car crash test wall",
+   "visual": "car wreck",
+   "visual2": "crash test dummy",
    "label": "90 G"
   },
   {
    "text": "So engineers let parts of the car give way. The metal folds up and soaks up the energy of the crash.",
-   "visual": "crumpled car hood",
+   "visual": "damaged car front",
+   "visual2": "crumpled metal car",
    "label": "SOFT FRONT"
   },
   {
    "text": "Folding also stretches the stop. Take two feet instead of four inches, and the 90 drops to about 15.",
-   "visual": "car crash test",
+   "visual": "car accident damage",
+   "visual2": "wrecked car",
    "label": "15 G"
   },
   {
    "text": "One of them, Béla Barényi, introduced the crumple zone. In the 1950s he worked on a Mercedes called the W111.",
-   "visual": "classic mercedes",
+   "visual": "mercedes classic car",
+   "visual2": "classic car driving",
    "label": "1950s"
   },
   {
    "text": "But the part around you has to stay whole. Engineers call it the survival space.",
-   "visual": "car body frame",
+   "visual": "car interior driver",
+   "visual2": "seat belt car",
    "label": "SURVIVAL SPACE"
   },
   {
    "text": "So when a modern car looks wrecked after a crash, the crumpling did its job.",
-   "visual": "wrecked car front"
+   "visual": "wrecked car",
+   "visual2": "car junkyard"
   }
  ],
  "insight": {
