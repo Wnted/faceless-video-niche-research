@@ -6497,15 +6497,15 @@
     },
     {
      "q": "Say what you see.",
-     "a": "Heart of gold",
+     "a": "Time is money",
      "difficulty": "hard",
      "img": {
-      "emoji": "❤️🥇"
+      "emoji": "⏳💵"
      },
      "choices": [
-      "Lovesick",
-      "Good as gold",
-      "Heart of stone"
+      "Kill time",
+      "Cash in hand",
+      "Loose change"
      ]
     },
     {

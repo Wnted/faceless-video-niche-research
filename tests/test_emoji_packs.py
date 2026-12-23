@@ -83,10 +83,12 @@ def test_no_flag_pair_twice_in_30_days():
 
 
 def test_flag_pairs_repeat_the_oldest_when_all_were_shown():
-    rng, day = random.Random(1), dt.date(2027, 1, 1)
-    first = [r["key"] for r in O.make_rounds(rng, today=day)]
-    for _ in range(29): rs = O.make_rounds(rng, today=day); assert len({r["code"] for r in rs}) == 4
-    assert O.key("us", "mirror") == "us:mirror" and O.key("td", "lookalike", "ro") == O.key("ro", "lookalike", "td") and first
+    """A flag Short every day is more than the 25 the pairs last for: then the ones shown longest ago come back, never yesterday's."""
+    rng, last, day0 = random.Random(1), {}, dt.date(2027, 1, 1)
+    for v in range(60):
+        rs = O.make_rounds(rng, today=day0 + dt.timedelta(days=v)); assert len({r["code"] for r in rs}) == 4
+        for r in rs: assert v - last.get(r["key"], -99) >= 7, (v, r["key"]); last[r["key"]] = v
+    assert O.key("us", "mirror") == "us:mirror" and O.key("td", "lookalike", "ro") == O.key("ro", "lookalike", "td")
 
 
 def test_odd_flag_build_uses_these_rounds_and_restores_flags(monkeypatch):

@@ -21,11 +21,12 @@ SHADES = 2  # wrong-shade rounds per video while the rare tricks last
 
 
 def history(today, days=DAYS):
-    """Pairs shown in the last `days` days, newest last."""
+    """Pairs shown in the last `days` days, each once, newest last."""
     try: rows = json.loads(HIST.read_text()) if HIST.exists() else []
     except ValueError as e: print("odd-flag history unreadable, starting fresh:", str(e)[:100]); rows = []
     since = (today - dt.timedelta(days=days)).isoformat()
-    return [r.split(" ", 1)[1] for r in sorted(rows, key=lambda r: r[:10]) if r[:10] > since]
+    keys = [r.split(" ", 1)[1] for r in sorted(rows, key=lambda r: r[:10]) if r[:10] > since]
+    return list(dict.fromkeys(reversed(keys)))[::-1]  # each pair once, at its latest showing
 
 
 def key(code, kind, other=None):
