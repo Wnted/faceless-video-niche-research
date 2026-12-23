@@ -1,0 +1,88 @@
+{
+ "id": "349",
+ "topic": "the human body and everyday science",
+ "title": "Why Is Pee Yellow?",
+ "hook": "Bacteria in your gut help turn your pee yellow.",
+ "hook_text": "BACTERIA DO THIS",
+ "pattern": "why_question",
+ "hook_visual": "yellow liquid sample cup",
+ "claim": "Gut bacteria make the substance that turns into the yellow pigment of urine",
+ "lines": [
+  {
+   "text": "It starts with old red blood cells. They live about 120 days, and then your body takes them apart.",
+   "visual": "red blood cells",
+   "visual2": "blood cells flowing",
+   "label": "120 DAYS"
+  },
+  {
+   "text": "The red pigment is broken down into bilirubin, which ends up in your gut. Bacteria there change it again, and that turns into urobilin.",
+   "visual": "bacteria microscope",
+   "visual2": "digestive system animation"
+  },
+  {
+   "text": "Urobilin is yellow. Some of it goes back into your blood, and leaves with your pee.",
+   "visual": "yellow water glass",
+   "visual2": "toilet bathroom",
+   "label": "UROBILIN"
+  },
+  {
+   "text": "Nobody knew which bacterial enzyme does this, until a study in 2024 found it.",
+   "visual": "scientist laboratory",
+   "visual2": "petri dish",
+   "label": "FOUND IN 2024"
+  },
+  {
+   "text": "And every day, about 200 billion of your red cells reach their last day.",
+   "visual": "blood cells",
+   "visual2": "clock",
+   "label": "200 BILLION"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "25 trillion red blood cells / 120 days = 0.208 trillion = about 208 billion a day."
+ },
+ "sources": [
+  {
+   "name": "BilR is a gut microbial enzyme that reduces bilirubin to urobilinogen (Nature Microbiology, 2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10769871/",
+   "lines": [
+    0,
+    2,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Bilirubin Hepatic and Intestinal Transport and Catabolism: Physiology, Pathophysiology, and Benefits (Antioxidants, 2025)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12649357/",
+   "lines": [
+    0,
+    2,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Erythroid enucleation: a gateway into a bloody world (Experimental Hematology, 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8147720/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Revised Estimates for the Number of Human and Bacteria Cells in the Body (PLoS Biology, 2016)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "changed": []
+ }
+}

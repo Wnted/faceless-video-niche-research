@@ -1,0 +1,73 @@
+{
+ "id": "346",
+ "topic": "the human body and everyday science",
+ "title": "Your Ears Are Trying to Move Right Now",
+ "hook": "Your ears still try to turn toward sounds.",
+ "hook_text": "YOUR EARS TRY TO MOVE",
+ "pattern": "hidden_story",
+ "hook_visual": "human ear close up",
+ "claim": "Muscles around the human ear still react in the direction of a sound",
+ "lines": [
+  {
+   "text": "Dogs and cats point their ears at a noise. We lost that. But the old wiring is still there.",
+   "visual": "dog ears moving",
+   "visual2": "cat ears",
+   "label": "OLD WIRING"
+  },
+  {
+   "text": "Scientists stuck sensors around people's ears and gave them a boring text to read. Then they played a crying baby, traffic or footsteps from different sides.",
+   "visual": "person reading",
+   "visual2": "crying baby"
+  },
+  {
+   "text": "The muscles around the ear closest to the sound became more active. On video, the ear even moved a tiny bit.",
+   "visual": "ear close up",
+   "visual2": "electrodes on head",
+   "label": "A TINY MOVE"
+  },
+  {
+   "text": "The brain has kept this up for about 25 million years. That's around a million generations of ears that hardly move.",
+   "visual": "monkey face",
+   "visual2": "family generations",
+   "label": "25 MILLION YEARS"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "25,000,000 years / 25 years per generation (our assumption) = 1,000,000 generations."
+ },
+ "question": {
+  "text": "Can you wiggle your ears?",
+  "a": "Yes",
+  "b": "No"
+ },
+ "sources": [
+  {
+   "name": "Vestigial auriculomotor activity indicates the direction of auditory attention in humans (eLife, 2020)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7334025/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Evidence for a vestigial pinna-orienting system in humans (Psychophysiology, 2015)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26211937/",
+   "lines": [
+    0,
+    1,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "changed": []
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "342",
+ "topic": "the human body and everyday science",
+ "title": "Is Your Earwax Wet or Dry?",
+ "hook": "One letter of your DNA decides if your earwax is wet or dry.",
+ "hook_text": "WET OR DRY?",
+ "pattern": "hidden_story",
+ "hook_visual": "ear close up",
+ "claim": "A single letter in the ABCC11 gene decides whether earwax is wet or dry",
+ "lines": [
+  {
+   "text": "Wet earwax is sticky and common in Europe and Africa. Dry earwax is flaky and common in East Asia.",
+   "visual": "cotton swab",
+   "visual2": "world map",
+   "label": "WET OR DRY"
+  },
+  {
+   "text": "The switch is a single spot in one gene, where you carry either a G or an A. You need two A's to get the dry kind.",
+   "visual": "dna strand",
+   "visual2": "dna sequence letters",
+   "label": "TWO A'S = DRY"
+  },
+  {
+   "text": "So two parents with wet earwax can have a child with dry earwax. If each carries one hidden A, the chance is one in four.",
+   "visual": "parents with child",
+   "visual2": "baby ear",
+   "label": "1 IN 4"
+  },
+  {
+   "text": "The same gene affects your armpits. People with dry earwax rarely have a strong sweat smell.",
+   "visual": "man armpit sweat",
+   "visual2": "running sweat"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "Each parent is GA and passes on the A with chance 1/2. Two A's: 1/2 x 1/2 = 1/4."
+ },
+ "sources": [
+  {
+   "name": "A SNP in the ABCC11 gene is the determinant of human earwax type (Nature Genetics, 2006)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16444273/",
+   "lines": [
+    0,
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "A strong association of axillary osmidrosis with the wet earwax type determined by genotyping of the ABCC11 gene (BMC Genetics, 2009)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2731057/",
+   "lines": [
+    0,
+    1,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "changed": []
+ }
+}

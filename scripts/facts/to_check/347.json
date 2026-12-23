@@ -1,0 +1,67 @@
+{
+ "id": "347",
+ "topic": "the human body and everyday science",
+ "title": "Can Humans Find Their Way Like a Bat?",
+ "hook": "People can learn to find their way by echoes, like bats do.",
+ "hook_text": "LIKE A BAT",
+ "pattern": "hidden_story",
+ "hook_visual": "bat flying",
+ "claim": "Blind and sighted people can learn to navigate with mouth clicks and echoes",
+ "lines": [
+  {
+   "text": "You click with your tongue and listen. The echo tells you where things are.",
+   "visual": "mouth close up",
+   "visual2": "sound waves",
+   "label": "CLICK, LISTEN"
+  },
+  {
+   "text": "In one study, 12 blind and 14 sighted people trained for ten weeks. The oldest was 79.",
+   "visual": "blind person white cane",
+   "visual2": "old man portrait",
+   "label": "10 WEEKS"
+  },
+  {
+   "text": "Both groups got much better. On some tasks, they came close to blind experts who already used it.",
+   "visual": "person walking hallway",
+   "visual2": "blindfolded person"
+  },
+  {
+   "text": "That took 20 lessons of two to three hours. So 40 to 60 hours, about one or two weeks at a full time job.",
+   "visual": "calendar pages",
+   "visual2": "person walking street",
+   "label": "40-60 HOURS"
+  },
+  {
+   "text": "Three months later, every blind person who trained said they got around better.",
+   "visual": "blind man walking street"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "20 sessions x 2 to 3 hours = 40 to 60 hours. One full time week is about 40 hours, so 1 to 1.5 weeks."
+ },
+ "question": {
+  "text": "Would you try to learn it?",
+  "a": "Yes",
+  "b": "No"
+ },
+ "sources": [
+  {
+   "name": "Human click-based echolocation: Effects of blindness and age, and real-life implications in a 10-week training program (PLoS One, 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8171922/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "changed": []
+ }
+}
