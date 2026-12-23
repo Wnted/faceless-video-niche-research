@@ -2465,9 +2465,9 @@
      "visual": "cratered surface",
      "visual2": "planet mars surface",
      "clips": [
-      "pb:288329",
+      "pb:287865",
       "pb:145733",
-      "pb:287865"
+      "pb:387175"
      ]
     },
     {
@@ -2475,9 +2475,9 @@
      "visual": "planet jupiter",
      "visual2": "planet neptune",
      "clips": [
-      "pb:42691",
+      "pb:24858",
       "pb:398",
-      "pb:24858"
+      "pb:48563"
      ]
     },
     {
@@ -2485,9 +2485,9 @@
      "visual": "planet venus",
      "visual2": "lava close up",
      "clips": [
-      "pb:254323",
-      "pb:152085",
-      "pb:262905"
+      "pb:262905",
+      "pb:144678",
+      "pb:234084"
      ]
     },
     {
@@ -2500,22 +2500,36 @@
      ]
     },
     {
-     "text": "On Mercury, it is the ground, too hot by day and too cold by night. On Venus, it is a pressure no human has ever felt.",
+     "text": "On Mercury, it is the ground, too hot by day and too cold by night.",
      "visual": "cratered surface",
-     "visual2": "planet venus",
+     "visual2": "planet mercury",
      "clips": [
       "pb:226216",
-      "pb:162916",
-      "pb:385259"
+      "pb:162916"
      ]
     },
     {
-     "text": "On Mars, it is the first night. On Jupiter, it is the oven below you.",
-     "visual": "night desert stars",
-     "visual2": "molten metal",
+     "text": "On Venus, it is a pressure no human has ever felt.",
+     "visual": "planet venus",
+     "visual2": "planet venus clouds",
      "clips": [
-      "pb:31569",
-      "pb:165041",
+      "pb:385259",
+      "pb:254323"
+     ]
+    },
+    {
+     "text": "On Mars, it is the first night.",
+     "visual": "night desert stars",
+     "visual2": "planet mars surface",
+     "clips": [
+      "pb:31569"
+     ]
+    },
+    {
+     "text": "On Jupiter, it is the oven below you.",
+     "visual": "molten metal",
+     "visual2": "planet jupiter",
+     "clips": [
       "pb:234080"
      ]
     },
@@ -2569,32 +2583,77 @@
      ]
     },
     {
-     "text": "On Titan, with a mask and a coat. In the clouds of Venus, with a balloon and some air. On Mars, with a suit and a heater.",
+     "text": "On Titan, with a mask and a coat.",
      "visual": "titan moon",
-     "visual2": "planet venus clouds",
+     "visual2": "titan moon",
      "clips": [
-      "pb:132363",
+      "pb:132363"
+     ]
+    },
+    {
+     "text": "In the clouds of Venus, with a balloon and some air.",
+     "visual": "planet venus clouds",
+     "visual2": "planet venus",
+     "clips": [
       "pb:353193",
+      "pb:152085"
+     ]
+    },
+    {
+     "text": "On Mars, with a suit and a heater.",
+     "visual": "planet mars surface",
+     "visual2": "red desert",
+     "clips": [
       "pb:149029"
      ]
     },
     {
-     "text": "On Mercury, only if you never stop walking. And on the four giants, nothing helps for long, because there is nowhere to stand.",
+     "text": "On Mercury, only if you never stop walking.",
      "visual": "cratered surface",
+     "visual2": "planet mercury",
+     "clips": [
+      "pb:288329"
+     ]
+    },
+    {
+     "text": "And on the four giants, nothing helps for long, because there is nowhere to stand.",
+     "visual": "planet jupiter",
      "visual2": "planet jupiter",
      "clips": [
-      "pb:48563",
       "pb:160398",
+      "pb:55982",
       "pb:113440"
      ]
     },
     {
-     "text": "Which planet surprised you most? Venus with its balloons, Jupiter with its warm layer, or Uranus with that smell?",
+     "text": "Which planet surprised you most?",
+     "visual": "solar system",
+     "visual2": "solar system",
+     "clips": [
+      "pb:6714"
+     ]
+    },
+    {
+     "text": "Venus with its balloons?",
      "visual": "planet venus",
+     "visual2": "planet venus clouds",
+     "clips": [
+      "pb:87888"
+     ]
+    },
+    {
+     "text": "Jupiter with its warm layer?",
+     "visual": "planet jupiter",
+     "visual2": "planet jupiter",
+     "clips": [
+      "pb:42691"
+     ]
+    },
+    {
+     "text": "Or Uranus with that smell?",
+     "visual": "planet uranus",
      "visual2": "planet uranus",
      "clips": [
-      "pb:87888",
-      "pb:55982",
       "pb:382004"
      ]
     },
@@ -3993,72 +4052,103 @@
   },
   {
    "at": "18/7",
-   "calc": "summary of the Mars and Jupiter chapters"
+   "url": "https://science.nasa.gov/mercury/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "18/7",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "18/7",
+   "url": "https://www.guinnessworldrecords.com/world-records/119005-deepest-dive-in-a-hyperbaric-chamber",
+   "access": "search excerpt"
   },
   {
    "at": "18/8",
+   "calc": "summary of the Mars and Jupiter chapters"
+  },
+  {
+   "at": "18/9",
+   "calc": "summary of the Mars and Jupiter chapters"
+  },
+  {
+   "at": "18/10",
    "url": "https://wmo.int/asu-map?map=Temp_020",
    "access": "search excerpt"
   },
   {
-   "at": "18/8",
+   "at": "18/10",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
    "access": "search excerpt"
   },
   {
-   "at": "18/8",
+   "at": "18/10",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
    "access": "search excerpt"
   },
   {
-   "at": "18/8",
+   "at": "18/10",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
    "access": "search excerpt"
   },
   {
-   "at": "18/9",
+   "at": "18/11",
    "calc": "summary"
   },
   {
-   "at": "18/10",
+   "at": "18/12",
    "calc": "standard composition of air, 20.95 percent, NASA NSSDCA Earth Fact Sheet"
   },
   {
-   "at": "18/11",
+   "at": "18/13",
    "url": "https://science.nasa.gov/venus/venus-facts/",
    "access": "search excerpt"
   },
   {
-   "at": "18/11",
+   "at": "18/13",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
    "access": "search excerpt"
   },
   {
-   "at": "18/11",
+   "at": "18/13",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
    "access": "search excerpt"
   },
   {
-   "at": "18/11",
+   "at": "18/13",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
    "access": "search excerpt"
   },
   {
-   "at": "18/11",
+   "at": "18/13",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
    "access": "search excerpt"
   },
   {
-   "at": "18/11",
+   "at": "18/13",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
    "access": "search excerpt"
   },
   {
-   "at": "18/13",
+   "at": "18/15",
    "calc": "summary of the Titan, Venus and Mars chapters"
   },
   {
-   "at": "18/14",
+   "at": "18/16",
+   "calc": "summary of the Titan, Venus and Mars chapters"
+  },
+  {
+   "at": "18/17",
+   "calc": "summary of the Titan, Venus and Mars chapters"
+  },
+  {
+   "at": "18/18",
+   "calc": "summary of the Mercury and giant planet chapters"
+  },
+  {
+   "at": "18/19",
    "calc": "summary of the Mercury and giant planet chapters"
   }
  ],
