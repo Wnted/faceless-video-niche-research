@@ -1,4 +1,5 @@
-"""Finds words the English voices may read wrong, before anything is rendered. Fixes go into src/say_map.py, the one shared list.
+"""Finds words the English voices may read wrong, before anything is rendered. Fixes go into data/voice_respellings.tsv, the one shared list
+(words with two sounds: PHRASES in src/say_map.py).
 
 python src/voice_check.py                  -> one warning per unknown word in the English scripts and quiz banks (never fails a build)
 python src/voice_check.py --channel sleep  -> only that part: facts, facts_psych, motivation, explained, sleep, quiz
@@ -53,10 +54,18 @@ def is_known(w):
     return ok(w) or (w.endswith("s") and ok(w[:-1]) and w[:-1] not in say_map.WORDS)
 
 
+def _changed(new):
+    """For re.sub: takes out the words a rule respells and leaves the others in the match, so "Vexiqqa uses" still reports the name."""
+    def f(m):
+        t = new(m) if callable(new) else m.expand(new)
+        return m[0] if t == m[0] else f" {' '.join(w for w in words(m[0]) if w in words(t))} "
+    return f
+
+
 def unknown(text):
-    """Words in a text nobody has checked for the English voices. Everything a say_map phrase replaces counts as handled."""
-    text = say_map._ROMAN_RX.sub(lambda m: " " if say_map._roman(m) != m[0] else m[0], str(text))
-    for rx, new in say_map.PHRASES: text = re.sub(rx, " ", text, flags=re.I)
+    """Words in a text nobody has checked for the English voices. Every word a say_map rule respells counts as handled."""
+    text = say_map._ROMAN_RX.sub(_changed(say_map._roman), str(text))
+    for rx, new in say_map.PHRASES: text = re.sub(rx, _changed(new), text, flags=re.I)
     return sorted({w for w in words(text) if not is_known(w)})
 
 
