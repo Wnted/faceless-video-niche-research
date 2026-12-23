@@ -10,7 +10,7 @@ Drawings made by our own code, not photos. Never call them footage.
 
 | Spec | Shows |
 |---|---|
-| `blender:saturn` | Saturn with its rings, the camera slowly passing in front of the rings |
+| `blender:saturn` | Saturn with its rings seen from above, the camera slowly circling closer and back again |
 | `blender:black_hole` | A black hole with a glowing orange disk of gas turning around it |
 | `blender:stars` | A slow flight through a field of stars, a faint blue haze behind |
 

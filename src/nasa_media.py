@@ -9,15 +9,22 @@ goes on to the next spec or to stock search.
 An entry with is_artist_concept = true always gets the words "Artist's concept" burned into the clip AND into the credit
 line of the description. There is no way to switch that off, and an entry that does not say true or false is refused.
 
-The checks a program can make are in problem(); tests/test_nasa_media.py runs them over the whole file. What it cannot
-check is a person's or reviewer's job: the caption names the right object, no recognisable people, no logos.
+The checks a program can make are in problem(); tests/test_nasa_media.py runs them over the whole file. Every name in the credit,
+and after "credit:", "courtesy of" or "image by" in the caption, has to be on the short list OWN; an unknown name is refused.
+What a program cannot check is a person's or reviewer's job: the caption names the right object, no recognisable people, no logos
+in the picture itself.
+
+RULES ARE PROVISIONAL: they follow search excerpts of NASA's media usage page. Nobody has opened that page yet
+(https://www.nasa.gov/nasa-brand-center/images-and-media/). Read it before the first id is listed.
 
 STATUS 2026-12-23: the list is EMPTY, so every nasa: spec is refused and stock search is used. The assets still have to be
 picked from NASA's own captions and pictures; NASA's hosts are not reachable from the cloud session that wrote this.
 
 ENTRY  {"title", "shows" (one line, what it really shows), "credit", "center", "caption" (NASA's full text), "file" (url on
 images-assets.nasa.gov), "media_type": image|video, "orientation": landscape|portrait|square, "w", "h", "is_artist_concept": true|false,
- optional: "group", "focus": [x, y] 0-1 (what a crop keeps), "fit": pad|cover, "grow", "not_concept_because",
+ optional: "group", "focus": [x, y] 0-1 (what a crop keeps), "fit": pad|cover, "grow",
+ "not_concept_because" (the caption has a word like "simulated", but this is a real picture: say why),
+ "rights_ok_because" (an unknown name in the credit or caption, for example the astronomers of a Hubble picture: say what was checked),
  videos: "start", "length" (approved seconds)}
 
   python src/nasa_media.py check   every listed entry against problem()
@@ -39,7 +46,8 @@ UA = {"User-Agent": "faceless-video-library/1.0"}
 FPS = 30
 LABEL = "Artist's concept"
 MAX_BYTES = 120_000_000
-MIN_W, MIN_H = 1500, 1000   # smallest original (either way round) that still looks sharp at 1080p
+LONG, SHORT = 1500, 1000   # least pixels of the long and the short side of a still. A crop that fills 1920x1080 enlarges such a
+                           # picture 1.46 times at the widest point, so pick bigger ones where NASA has them
 Image.MAX_IMAGE_PIXELS = 400_000_000   # NASA mosaics are large; every id is hand-picked
 
 # Anything in NASA's caption or credit that means somebody else may own (part of) the picture.
@@ -47,9 +55,17 @@ THIRD = re.compile(r"©|\bcopyright|\(c\)\s|all rights reserved|used (with|by) p
                    r"\bgetty\b|shutterstock|associated press|\bfair use\b", re.I)
 # Observatories and agencies whose own pictures are not NASA's to give away. ESA and CSA are fine only next to NASA.
 OTHERS = re.compile(r"\b(ESO|NOIRLab|NOAO|NSF|NRAO|ALMA|Gemini Observatory|Subaru|NAOJ|JAXA|ISRO|Roscosmos|CNSA|DLR|FU Berlin|"
-                    r"Keck|Palomar|DSS|Digitized Sky Survey|EHT|Event Horizon Telescope|Las Campanas|Magellan Telescope|VLA|LIGO)\b")
-ARTIST = re.compile(r"artist'?s?\W{0,2}s?\s+(concept|impression|rendering|rendition|illustration|depiction|view|conception)|\billustrat(ion|es)\b|\bconcept art\b|"
-                    r"\banimation\b|\bcomputer[- ]generated\b|\bsimulat|\bvisuali[sz]ation\b|\brendering\b|\bdepicts\b", re.I)
+                    r"Keck|Palomar|DSS|Digitized Sky Survey|EHT|Event Horizon Telescope|Las Campanas|Magellan Telescope|VLA|LIGO|European Southern Observatory)\b", re.I)
+# The only names a credit may hold without "rights_ok_because": NASA, its centres and the institutes that run its missions.
+OWN = {"nasa", "jpl", "jpl-caltech", "caltech", "gsfc", "goddard", "goddard space flight center", "jet propulsion laboratory", "jsc", "johnson space center", "msfc", "ksc",
+       "ames", "ames research center", "stsci", "space telescope science institute", "esa", "csa", "hubble", "webb", "stsci/aura", "aura", "swri", "southwest research institute", "msss",
+       "malin space science systems", "asu", "arizona state university", "space science institute", "ssi", "university of arizona", "jhuapl", "jhu-apl", "apl",
+       "johns hopkins university applied physics laboratory", "johns hopkins apl", "carnegie institution of washington", "ucla", "sdo", "soho", "lro", "noaa", "usgs"}
+# Where a caption names the owner. The rest of the sentence is read as a credit.
+NAMED = re.compile(r"\b(?:credits?\s*(?::|to\b)|courtesy(?:\s+of)?\b:?|(?:image|images|photo|photos|photograph|photography|picture|mosaic|animation|video|artwork|illustration|painting)\s+(?:\w+\s+)?by\b)\s*([^\n]*)", re.I)
+INSIGNIA = re.compile(r"\binsignia\b|\bmeatball\b|\blogo(s|type|types)?\b|\bemblem\b|\b(mission|crew|nasa) (patch|seal)\b|\bworm logo", re.I)
+ARTIST = re.compile(r"\bartists?\b|\bartist\W|\bartistic|\bartwork|\bpaint(ing|ed|er)|\billustrat|\bdrawing\b|\bdrawn\b|\bconcept(ual)?\b|\banimat|\bcomputer[- ](generated|model|graphic)|"
+                    r"\bsimulat|\bvisuali[sz]|\brender(ing|ed|ition)?s?\b|\bdepict|\bimpression\b", re.I)
 
 
 # ---------- the library ----------
@@ -66,27 +82,72 @@ def library(path=None):
     return _lib[k]
 
 
+def _number(v): return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def stranger(credit):
+    """The first name in a credit line that is not on the list OWN, or None. "and", commas and slashes separate names."""
+    for n in re.split(r"[/,;&|()+]|\band\b", credit):
+        n = re.sub(r"^(the|image|photo|credits?)\b[\s:]*", "", " ".join(n.split()).strip(" .:"), flags=re.I).strip(" .:")
+        if n and n.lower() not in OWN: return n
+    return None
+
+
 def problem(aid, e):
-    """Why this entry may not be shown, or None. Fail closed: whatever is missing or unclear is a problem."""
+    """Why this entry may not be shown, or None. Fail closed: whatever is missing, unclear or broken is a problem."""
+    try: return _problem(aid, e)
+    except Exception as ex: return f"broken entry: {type(ex).__name__} {ex}"[:120]
+
+
+def _problem(aid, e):
     if not isinstance(e, dict): return "not an entry"
     if not re.fullmatch(r"[\w.()+-]+", str(aid)): return "odd id"
     for k in ("title", "shows", "credit", "center", "caption", "file"):
-        if not str(e.get(k) or "").strip(): return f"no {k}"
+        if not isinstance(e.get(k), str) or not e[k].strip(): return f"no {k}"
+    for k in ("not_concept_because", "rights_ok_because"):
+        if k in e and not (isinstance(e[k], str) and len(e[k].split()) >= 3): return f"{k} gives no reason"
     if e.get("media_type") not in ("image", "video"): return "media_type is not image or video"
     if e.get("orientation") not in ("landscape", "portrait", "square"): return "no orientation"
     if not isinstance(e.get("is_artist_concept"), bool): return "is_artist_concept is not true or false"
     if not e["file"].startswith(FILES + "/"): return "file is not on images-assets.nasa.gov"
     if not re.search(r"\bNASA\b", e["credit"]): return "NASA is not in the credit"
-    own = f"{e['credit']} {e['caption']} {e['title']}"
-    m = THIRD.search(own)
+    words = f"{e['title']} {e['shows']} {e['caption']}"
+    m = THIRD.search(f"{e['credit']} {words}")
     if m: return f"third-party notice: {m[0]}"
-    m = OTHERS.search(e["credit"])
-    if m: return f"credit names {m[0]}"
-    if ARTIST.search(f"{e['title']} {e['caption']}") and not e["is_artist_concept"] and not e.get("not_concept_because"):
+    m = INSIGNIA.search(words)
+    if m: return f"logo or insignia: {m[0]}"
+    named = [m[1] for m in NAMED.finditer(e["caption"])]   # to the end of the line: a full stop may be part of a name (S. Brunier)
+    for c in [e["credit"]] + named:   # no reason can excuse these
+        m = OTHERS.search(c)
+        if m: return f"credit names {m[0]}"
+    if not e.get("rights_ok_because"):
+        m = OTHERS.search(words)
+        if m: return f"caption names {m[0]}: check whose picture it is, then say so in rights_ok_because"
+        for c in [e["credit"]] + named:
+            s = stranger(c)
+            if s or not c.strip(): return f"unknown name in a credit: {(s or 'empty')[:60]}"
+            if not re.search(r"\bNASA\b", c): return f"a credit without NASA: {c[:60]}"
+    if ARTIST.search(words) and not e["is_artist_concept"] and not e.get("not_concept_because"):
         return "caption sounds like an artist concept, but the entry does not say so"
-    if e["media_type"] == "image" and min(e.get("w") or 0, e.get("h") or 0) < min(MIN_W, MIN_H): return "too small"
-    if e["media_type"] == "video" and not (e.get("length") or 0) >= 4: return "video without an approved stretch"
+    if not (_number(e.get("w")) and _number(e.get("h"))): return "no w and h"
+    lo, hi = sorted((e["w"], e["h"]))
+    if e["media_type"] == "image" and (lo < SHORT or hi < LONG): return "too small"
+    if e["media_type"] == "video":
+        if lo < 1080: return "too small"
+        if not (_number(e.get("length")) and e["length"] >= 4): return "video without an approved stretch"
+        if not (_number(e.get("start", 0)) and e.get("start", 0) >= 0): return "start is not a number"
+    f = e.get("focus", [.5, .5])
+    if not (isinstance(f, list) and len(f) == 2 and all(_number(v) and 0 <= v <= 1 for v in f)): return "focus is not [x, y] between 0 and 1"
+    if e.get("fit", "pad") not in ("pad", "cover") or not (_number(e.get("grow", 1)) and 1 <= e.get("grow", 1) <= 4): return "odd fit or grow"
     return None
+
+
+def size_of(path, e):
+    """(w, h) of the downloaded file itself."""
+    if e["media_type"] == "image":
+        with Image.open(path) as im: return im.size
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(path)], capture_output=True, text=True, timeout=60)
+    return tuple(int(x) for x in r.stdout.strip().split(",")[:2])
 
 
 def credit_name(e):
@@ -177,11 +238,13 @@ def frame_picture(im, W, H, e, over=1.14):
 
 
 def label_layer(W, H):
-    """Transparent layer with the "Artist's concept" plate, inside the area that every player and later zoom keeps on screen."""
+    """Transparent layer with the "Artist's concept" plate, inside the area that every player and later zoom keeps on screen.
+    On a Short it sits in the one band facts.build() leaves free from start to end: title 150-310, badge 280-380, hook card 330-930,
+    chips 506-964, captions 926-1512 with text down to 1420, and the player's own texts from about 1550. tests/ builds real Shorts to check it."""
     import render as R
     im = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(im); f = R.font("SemiBold", 34)
     x0, y0, x1, y1 = d.textbbox((0, 0), LABEL, font=f); w, h = x1 - x0 + 36, y1 - y0 + 24
-    x, y = (round(W * .075), round(H * .885) - h) if W > H else ((W - w) // 2, round(H * .125))
+    x, y = (round(W * .075), round(H * .885) - h) if W > H else ((W - w) // 2, round(H * .745))
     d.rounded_rectangle([x, y, x + w, y + h], 12, fill=(0, 0, 0, 165)); d.text((x + 18 - x0, y + 12 - y0), LABEL, font=f, fill=(255, 255, 255, 235))
     return im
 
@@ -238,6 +301,7 @@ def fetch(name, seconds, tmp, landscape):
     if bad: print(f"nasa:{name} refused: {bad}"); return None
     src = download(e["file"])
     if not src: return None
+    if size_of(src, e) != (e["w"], e["h"]): print(f"nasa:{name} refused: the file is {size_of(src, e)}, not {(e['w'], e['h'])}"); return None   # not the reviewed file
     out = Path(tmp) / f"nasa-{re.sub(r'[^A-Za-z0-9_-]', '_', name)}-{'l' if landscape else 'p'}-{round(seconds * 100)}.mp4"
     made = still_clip(src, out, seconds, landscape, e, name) if e["media_type"] == "image" else video_clip(src, out, seconds, landscape, e)
     if not made: return None
