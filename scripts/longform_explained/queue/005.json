@@ -1,10 +1,11 @@
 {
  "id": "005",
+ "order": 20,
  "title": "What If You Fell Through a Hole in the Earth?",
  "topic": "science and physics",
  "pattern": "what_if",
  "hook_text": "JUMP IN. COME OUT IN 42 MINUTES?",
- "thumb_text": "Falling Through the Earth",
+ "thumb_text": "42 Minutes Down",
  "hook": "If you jumped into a hole drilled straight through the Earth, the classic physics answer says you would pop out on the other side in about forty two minutes. Not days. Minutes. And that number hides a strange secret, because it is almost exactly the time a satellite needs for half a lap around the planet. Here is why.",
  "description": "What would really happen if you jumped into a tunnel through the centre of the Earth? This video follows the fall layer by layer, from the deepest hole humans ever drilled to the iron core, and explains why, on a perfectly even planet, the trip takes about 42 minutes no matter where the tunnel goes.",
  "chapters": [
@@ -360,7 +361,12 @@
      "text": "Falling through the Earth and circling just above it follow the same maths. Both are the same back and forth motion, seen from different angles.",
      "visual": "pendulum",
      "visual2": "spring oscillation"
-    },
+    }
+   ]
+  },
+  {
+   "heading": "Any tunnel, the same time",
+   "lines": [
     {
      "text": "And it gets stranger. In that perfect planet, the tunnel does not have to pass through the centre.",
      "visual": "map route",

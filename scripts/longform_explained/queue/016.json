@@ -1,5 +1,6 @@
 {
   "id": "016",
+  "order": 140,
   "style": "scene",
   "topic": "the brain",
   "title": "What Your Brain Does When You're Scared",
@@ -58,7 +59,12 @@
           "text": "Researcher Joseph LeDoux called this the low road. It is quick and rough, and it was mapped mostly in rats. Scientists still argue about how much it matters in human vision, but your body can clearly react before you know what you saw.",
           "visual": "scientist lab",
           "visual2": "brain scan"
-        },
+        }
+      ]
+    },
+    {
+      "heading": "The alarm",
+      "lines": [
         {
           "text": "The amygdala does not understand what it sees. It only asks one question. Could this hurt me?",
           "visual": "alarm light",

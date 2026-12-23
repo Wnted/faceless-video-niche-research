@@ -1,0 +1,292 @@
+{
+ "about": "Sky events for dated space Shorts. time_utc = the published time; computed_utc = our own run with astronomy-engine 2.x (JPL-checked ephemeris library), done 2026-12-23. Six main events February to August 2027, plus January extras (extra: true). Windows are 7 to 10 days before the event, except the first two January extras, which start as late as they can be made. access 'search excerpt' = the page was only seen in a search result, so a second session must open it. Short files move from to_check to queue after that check.",
+ "computed_with": "astronomy-engine (pip), geocentric; local moonsets with observer coordinates",
+ "events": [
+  {
+   "id": "2027-01-quadrantids",
+   "name": "Quadrantid meteor shower peak",
+   "time_utc": "2027-01-04T03:30",
+   "computed_utc": "2027-01-04T03:36",
+   "visible_from": "Northern Hemisphere, after midnight local time",
+   "post_from": "2026-12-30",
+   "post_until": "2027-01-01",
+   "short": "scripts/facts/to_check/sky-2027-01-quadrantids.json",
+   "extra": true,
+   "sources": [
+    {
+     "name": "NASA Science, Quadrantids",
+     "url": "https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/",
+     "says": "peak night January 3 to 4, 2027",
+     "authority": true,
+     "access": "search excerpt"
+    },
+    {
+     "name": "American Meteor Society, Meteor shower calendar",
+     "url": "https://www.amsmeteors.org/calendar/",
+     "says": "peak January 3 to 4",
+     "authority": true,
+     "access": "search excerpt"
+    },
+    {
+     "name": "International Meteor Organization, 2027 meteor shower calendar",
+     "url": "https://www.imo.net/files/data/calendar/cal2027.pdf",
+     "says": "2027 calendar; peak lasts only a few hours",
+     "authority": true,
+     "access": "search excerpt"
+    }
+   ],
+   "note": "Published peak times differ (03:30 to 05:47 UTC), so the Short names the night only."
+  },
+  {
+   "id": "2027-01-venus",
+   "name": "Venus at greatest western elongation (part of the January calendar Short)",
+   "time_utc": "2027-01-03",
+   "computed_utc": "2027-01-03 (47.0 degrees west)",
+   "visible_from": "Everywhere, before sunrise",
+   "post_from": "2026-12-26",
+   "post_until": "2026-12-30",
+   "short": "scripts/facts/to_check/sky-2027-01-calendar.json",
+   "extra": true,
+   "sources": [
+    {
+     "name": "EarthSky, Venus at greatest elongation",
+     "url": "https://earthsky.org/astronomy-essentials/venus-before-sunrise-greatest-elongation/",
+     "says": "January 3, 2027, 19 UTC, 47 degrees, morning sky",
+     "authority": false,
+     "access": "search excerpt"
+    },
+    {
+     "name": "ALPO, Astronomical calendar",
+     "url": "https://alpo-astronomy.org/Calendar",
+     "says": "greatest elongation west January 3",
+     "authority": false,
+     "access": "search excerpt"
+    },
+    {
+     "name": "Fred Espenak, AstroPixels, Sky Event Almanac 2027",
+     "url": "https://astropixels.com/almanac/almanac21/almanac2027gmt.html",
+     "says": "3 January 2027, 19:19 GMT, 47.0 degrees west",
+     "authority": false,
+     "access": "search excerpt"
+    }
+   ],
+   "authority_open": true,
+   "note": "No page of an astronomical authority was found for this date yet (three independent almanacs and our own ephemeris agree on 3 January). The second checker must find one, or keep the wording at \"around January third\"."
+  },
+  {
+   "id": "2027-01-full-moon",
+   "name": "Closest full Moon of 2027",
+   "time_utc": "2027-01-22T12:17",
+   "computed_utc": "2027-01-22T12:17:50, 357,635 km",
+   "visible_from": "Everywhere at night",
+   "post_from": "2027-01-12",
+   "post_until": "2027-01-15",
+   "short": "scripts/facts/to_check/sky-2027-01-full-moon.json",
+   "extra": true,
+   "sources": [
+    {
+     "name": "US Naval Observatory, Phases of the Moon 2027",
+     "url": "https://aa.usno.navy.mil/calculated/moon/phases?year=2027",
+     "says": "full Moon 22 January 12:17 UT",
+     "authority": true,
+     "access": "search excerpt"
+    },
+    {
+     "name": "EarthSky, What is a supermoon",
+     "url": "https://earthsky.org/space/what-is-a-supermoon",
+     "says": "357,644 km, 222,229 miles",
+     "authority": false,
+     "access": "search excerpt"
+    },
+    {
+     "name": "NASA Scientific Visualization Studio, Moon phase and libration 2027",
+     "url": "https://svs.gsfc.nasa.gov/5691",
+     "says": "Moon phase and distance through 2027",
+     "authority": true,
+     "access": "search excerpt"
+    }
+   ],
+   "note": "Not the only supermoon of 2027; the full Moon of 24 December 2026 is closer."
+  },
+  {
+   "id": "2027-02-annular-eclipse",
+   "name": "Annular solar eclipse",
+   "time_utc": "2027-02-06T16:00",
+   "computed_utc": "2027-02-06T15:59:33, 86 percent covered",
+   "visible_from": "Ring: southern Chile, Argentina, Uruguay, southern tip of Brazil, then Ivory Coast, Ghana, Togo, Benin, Nigeria near sunset. Partial: much of South America, Antarctica, West and South Africa",
+   "post_from": "2027-01-27",
+   "post_until": "2027-01-30",
+   "short": "scripts/facts/to_check/sky-2027-02-annular-eclipse.json",
+   "eye_safety": "Certified eclipse glasses (ISO 12312-2) the whole time; an annular eclipse has no safe moment without them. https://science.nasa.gov/eclipses/safety/",
+   "sources": [
+    {
+     "name": "NASA GSFC, Eclipses During 2027",
+     "url": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+     "says": "6 February 2027, 16:00 UT, magnitude 0.928, 7 min 51 s",
+     "authority": true,
+     "access": "search excerpt"
+    },
+    {
+     "name": "EclipseWise, Annular Solar Eclipse of 2027 Feb 06",
+     "url": "https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Feb06Aprime.html",
+     "says": "path and times",
+     "authority": false,
+     "access": "search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "2027-02-jupiter-opposition",
+   "name": "Jupiter at opposition",
+   "time_utc": "2027-02-11T00:21",
+   "computed_utc": "2027-02-11T00:17, magnitude -2.6, 4.361 AU",
+   "visible_from": "Almost everywhere, all night",
+   "post_from": "2027-02-01",
+   "post_until": "2027-02-04",
+   "short": "scripts/facts/to_check/sky-2027-02-jupiter.json",
+   "sources": [
+    {
+     "name": "Royal Observatory Greenwich, Planet opposition dates",
+     "url": "https://www.rmg.co.uk/discover/explore/space-stargazing/planet-opposition-dates-definition",
+     "says": "11 February 2027",
+     "authority": true,
+     "access": "search excerpt"
+    },
+    {
+     "name": "ALPO, Astronomical calendar",
+     "url": "https://alpo-astronomy.org/Calendar",
+     "says": "11 February 00:21 UT",
+     "authority": false,
+     "access": "search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "2027-02-mars-opposition",
+   "name": "Mars at opposition",
+   "time_utc": "2027-02-19T15:45",
+   "computed_utc": "2027-02-19T15:44, magnitude -1.2, 0.678 AU",
+   "visible_from": "Almost everywhere, all night",
+   "post_from": "2027-02-09",
+   "post_until": "2027-02-12",
+   "short": "scripts/facts/to_check/sky-2027-02-mars.json",
+   "sources": [
+    {
+     "name": "Royal Observatory Greenwich, Planet opposition dates",
+     "url": "https://www.rmg.co.uk/discover/explore/space-stargazing/planet-opposition-dates-definition",
+     "says": "19 February 2027",
+     "authority": true,
+     "access": "search excerpt"
+    },
+    {
+     "name": "ALPO, The 2026-2027 aphelic apparition of Mars",
+     "url": "https://www.alpo-astronomy.org/jbeish/2027_MARS.htm",
+     "says": "19 February 15:45 UT",
+     "authority": false,
+     "access": "search excerpt"
+    }
+   ],
+   "note": "Closest approach is 20 February 00:14 UTC, 63.0 million miles (ALPO)."
+  },
+  {
+   "id": "2027-05-eta-aquariids",
+   "name": "Eta Aquariid meteor shower peak",
+   "time_utc": "2027-05-06",
+   "computed_utc": "2027-05-06T15:14 (solar longitude); new Moon 2027-05-06T10:59",
+   "visible_from": "Best in the Southern Hemisphere before dawn; about 10 an hour in the north",
+   "post_from": "2027-04-26",
+   "post_until": "2027-04-29",
+   "short": "scripts/facts/to_check/sky-2027-05-eta-aquariids.json",
+   "sources": [
+    {
+     "name": "NASA Science, Eta Aquarids",
+     "url": "https://science.nasa.gov/solar-system/meteors-meteorites/eta-aquarids/",
+     "says": "peak May 5 to 6, 2027",
+     "authority": true,
+     "access": "search excerpt"
+    },
+    {
+     "name": "International Meteor Organization, 2027 meteor shower calendar",
+     "url": "https://www.imo.net/files/data/calendar/cal2027.pdf",
+     "says": "6 May, ZHR 50, new Moon",
+     "authority": true,
+     "access": "search excerpt"
+    },
+    {
+     "name": "American Meteor Society, Meteor shower calendar",
+     "url": "https://www.amsmeteors.org/calendar/",
+     "says": "Moon about 2 percent lit",
+     "authority": true,
+     "access": "search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "2027-08-total-eclipse",
+   "name": "Total solar eclipse",
+   "time_utc": "2027-08-02T10:07",
+   "computed_utc": "2027-08-02T10:06:35",
+   "visible_from": "Total: southern Spain, Morocco, Algeria, Tunisia, Libya, Egypt, a corner of Sudan, Saudi Arabia, Yemen, Somalia. Partial: most of Europe, North and East Africa, Middle East, South Asia",
+   "post_from": "2027-07-23",
+   "post_until": "2027-07-26",
+   "short": "scripts/facts/to_check/sky-2027-08-total-eclipse.json",
+   "eye_safety": "Certified eclipse glasses (ISO 12312-2) for every partial phase; off only inside the path while the Sun is completely covered. https://science.nasa.gov/eclipses/safety/",
+   "sources": [
+    {
+     "name": "NASA GSFC, Eclipses During 2027",
+     "url": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+     "says": "2 August 2027, 10:07 UT, 6 min 23 s, path 258 km",
+     "authority": true,
+     "access": "search excerpt"
+    },
+    {
+     "name": "EclipseWise, Total Solar Eclipse of 2027 Aug 02",
+     "url": "https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Aug02Tprime.html",
+     "says": "path and times",
+     "authority": false,
+     "access": "search excerpt"
+    },
+    {
+     "name": "Instituto Geografico Nacional, Total solar eclipse, August 2, 2027",
+     "url": "https://astronomia.ign.es/en/web/guest/eclipses-de-sol-y-luna/eclipse-total-sol-de-2-de-agosto-2027",
+     "says": "totality in Spain about 10:45 to 10:50 local time",
+     "authority": true,
+     "access": "search excerpt"
+    }
+   ]
+  },
+  {
+   "id": "2027-08-perseids",
+   "name": "Perseid meteor shower peak",
+   "time_utc": "2027-08-13T09:00",
+   "computed_utc": "2027-08-13T08:07 to 10:37; Moon about 84 percent lit",
+   "visible_from": "Best in the Northern Hemisphere after moonset",
+   "post_from": "2027-08-03",
+   "post_until": "2027-08-06",
+   "short": "scripts/facts/to_check/sky-2027-08-perseids.json",
+   "sources": [
+    {
+     "name": "NASA Science, Perseids",
+     "url": "https://science.nasa.gov/solar-system/meteors-meteorites/perseids/",
+     "says": "peak August 12 to 13, 2027",
+     "authority": true,
+     "access": "search excerpt"
+    },
+    {
+     "name": "International Meteor Organization, 2027 meteor shower calendar",
+     "url": "https://www.imo.net/files/data/calendar/cal2027.pdf",
+     "says": "13 August 08 to 10 UT",
+     "authority": true,
+     "access": "search excerpt"
+    },
+    {
+     "name": "American Meteor Society, Meteor shower calendar",
+     "url": "https://www.amsmeteors.org/calendar/",
+     "says": "Moon about 79 percent lit",
+     "authority": true,
+     "access": "search excerpt"
+    }
+   ]
+  }
+ ]
+}
