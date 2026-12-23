@@ -96,7 +96,8 @@
      "1845"
     ],
     "difficulty": "hard",
-    "source": "https://en.wikipedia.org/wiki/Easter_Rising"
+    "source": "https://en.wikipedia.org/wiki/Easter_Rising",
+    "say_answer": "nineteen sixteen"
    },
    {
     "q": "Which Irish leader, nicknamed 'The Liberator', won Catholic Emancipation in 1829?",
@@ -349,7 +350,7 @@
     ],
     "difficulty": "hard",
     "source": "https://en.wikipedia.org/wiki/Carrauntoohil",
-    "say_answer": "Carran-toohill"
+    "say_answer": "Carrantooal"
    },
    {
     "q": "Ireland has four old provinces: Leinster, Munster, Connacht and which other?",
@@ -564,7 +565,8 @@
      "1950"
     ],
     "difficulty": "medium",
-    "source": "https://news.wttw.com/2013/03/15/dyeing-chicago-river-green"
+    "source": "https://news.wttw.com/2013/03/15/dyeing-chicago-river-green",
+    "say_answer": "nineteen sixty two"
    },
    {
     "q": "Which Caribbean island, known as the Emerald Isle of the Caribbean, has a public holiday on St. Patrick's Day?",
@@ -588,7 +590,8 @@
      "1966"
     ],
     "difficulty": "hard",
-    "source": "https://statutes.org.uk/site/the-statutes/twentieth-century/1903-3-edward-7-c-1-st-patricks-day-holiday/"
+    "source": "https://statutes.org.uk/site/the-statutes/twentieth-century/1903-3-edward-7-c-1-st-patricks-day-holiday/",
+    "say_answer": "nineteen oh three"
    },
    {
     "q": "Historians found the first recorded St. Patrick's parade in America, from 1601, in which present-day US city?",
@@ -666,7 +669,7 @@
     ],
     "difficulty": "easy",
     "source": "https://en.wikipedia.org/wiki/Sl%C3%A1inte",
-    "say_answer": "slawn-cha"
+    "say_answer": "slawncha"
    },
    {
     "q": "In Ireland, what does it mean when someone asks 'What's the craic?'",

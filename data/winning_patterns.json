@@ -349,7 +349,7 @@
   },
   "quiz": {
     "patterns": {
-      "spot_wrong": "One flag/answer is wrong... only 1% find all 3 (short, 20 s)",
+      "spot_wrong": "One flag/answer is wrong: find it in all 3 rounds (short, 20 s). Never state a share of people who can do it, nobody measured that",
       "ten_q": "Can you get 10/10? themed 10-question quiz (70-100 s)",
       "opposites": "Guess the opposite of these 10 words",
       "listfill": "All 10 slots on one screen, numbered and blank; each answer fills in green; hook 'Number {k} is the real test'. 65-75 s.",
@@ -357,7 +357,7 @@
       "bible_paper": "Bible quiz with all questions on one paper sheet, a pen ticks answers (2.0M on 5k subs 2026-12-19, #1 quiz Short 2 days). We run it as listfill 'bible answers' (quiz_bank.LISTFILL)."
     },
     "hooks": [
-      "Only 1% find all 3",
+      "Can you find all 3?",
       "Can you get 10/10?",
       "Number {k} is the real test",
       "Find it in 4 seconds"
@@ -373,11 +373,11 @@
       100
     ],
     "title_templates": [
-      "Only 1% Can Spot the Wrong {thing}!",
+      "Can You Spot the Wrong {thing}?",
       "Can You Guess These 10 {things}?",
       "{Topic} Quiz: Can You Get 10/10?",
       "Guess the Opposite of These 10 Words",
-      "Only 1% Can Spot the Wrong {thing} in {region}!"
+      "Can You Spot the Wrong {thing} in {region}?"
     ],
     "avoid": [],
     "on_screen_text": "permanent top header with the quiz name + difficulty pill + shrinking time bar; reveal names the right answer ('That's X!')",

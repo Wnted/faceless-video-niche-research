@@ -22,7 +22,7 @@ LANG = {
         hooks=["Everyday Mysteries Finally Explained", "Curious Questions With Surprising Answers",
                "Strange Questions About Everyday Things", "Curious Questions to Fall Asleep To"],
         voices=["am_michael", "bf_emma", "am_adam"], badge="FACT", speed=1.0,
-        intro="{hook}. Here are {k} chapters of facts, and every one of them is true. "
+        intro="{hook}. Here are {k} chapters of facts. "
               "Grab a drink, get comfortable, and see how many you already knew.",
         last="Stay to the end, because the last chapters are the strangest.",
         tease="{t} We'll get to that one later.",
@@ -37,7 +37,7 @@ LANG = {
         hooks=["Datos Que Parecen Falsos Pero Son Reales", "Datos Curiosos Que No Sabías",
                "Datos Que Cambiarán Cómo Ves el Mundo", "Datos Increíbles Para Dormir"],
         voices=["ef_dora", "em_alex", "em_santa"], badge="DATO", speed=1.0,
-        intro="{hook}. Aquí tienes {k} capítulos de datos, y todos son reales. "
+        intro="{hook}. Aquí tienes {k} capítulos de datos. "
               "Ponte cómodo y cuenta cuántos ya conocías.",
         last="Quédate hasta el final, porque los últimos capítulos son los más extraños.",
         tease="{t} Llegaremos a eso más adelante.",
@@ -53,7 +53,7 @@ LANG = {
                "Des Faits Qui Vont Changer Ta Vision du Monde", "Des Faits Incroyables Pour S'endormir"],
         voices=["ff_siwis"], badge="FAIT", speed=1.05,
         credit=[("Video clips:", "Vidéos :"), (" and ", " et ")],
-        intro="{hook}. Voici {k} chapitres de faits, et chacun est vrai. "
+        intro="{hook}. Voici {k} chapitres de faits. "
               "Installe-toi et compte combien tu en connaissais déjà.",
         last="Reste jusqu'à la fin, car les derniers chapitres sont les plus étranges.",
         tease="{t} On y reviendra plus tard.",
@@ -69,7 +69,7 @@ LANG = {
                "Fatos Que Vão Mudar Como Você Vê o Mundo", "Curiosidades Incríveis Para Dormir"],
         voices=["pf_dora", "pm_alex", "pm_santa"], badge="FATO", speed=1.05,
         credit=[("Video clips:", "Clipes de vídeo:"), (" and ", " e ")],
-        intro="{hook}. Aqui estão {k} capítulos de fatos, e todos são verdadeiros. "
+        intro="{hook}. Aqui estão {k} capítulos de fatos. "
               "Fique à vontade e conte quantos você já conhecia.",
         last="Fique até o final, porque os últimos capítulos são os mais estranhos.",
         tease="{t} Vamos chegar nisso mais tarde.",
@@ -85,7 +85,7 @@ LANG = {
                "Fakten, Die Deinen Blick Auf Die Welt Verändern", "Krasse Fakten Zum Einschlafen"],
         voices=["de_DE-thorsten-high"], badge="FAKT", speed=1.08, tts="piper",
         credit=[("Video clips:", "Videoclips:"), (" and ", " und ")], credit_extra="\nStimme: Thorsten-Voice (CC0)",
-        intro="{hook}. Hier sind {k} Kapitel voller Fakten, und jeder einzelne stimmt. "
+        intro="{hook}. Hier sind {k} Kapitel voller Fakten. "
               "Mach es dir bequem und zähl mit, wie viele du schon kanntest.",
         last="Bleib bis zum Ende, denn die letzten Kapitel sind die seltsamsten.",
         tease="{t} Dazu kommen wir später.",
