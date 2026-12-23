@@ -37,12 +37,14 @@ PHRASES = [(r"\bTycho Brahe\b", "Tycho Brah-hee"), (r"\bSagittarius A star\b", "
            (r"\bcontent (?=(?:not|to|with)\b)", "conntennt "), (r"\b(Earth|gravity|it|that) tears (?=(?:it|them|the)\b)", r"\1 tairs "),
            (r"\b(band|river|road|path|magnetism and) winds (around|between|through|them|down)\b", r"\1 wineds \2"), (r"\brecord them\b", "rekord them"),
            (r"\b(turn(?:s|ed|ing)? (?:in)?to) desert\b", r"\1 dezzert"),
-           (r"\b([\w']+ )?(use|uses)\b", lambda m: m[0] if (m[1] or "").lower().strip() in _USE_NOUN else (m[1] or "") + ("yoozes" if m[2].lower() == "uses" else "yooze"))]
+           (r"\b([\w']+ )?(use|uses)\b", lambda m: m[0] if (m[1] or "").lower().strip() in _USE_NOUN or (m[1] or "").strip().endswith("'s")
+            or re.search(r"\bput (?:it |them |this |that )?to $", m.string[:m.start(2)], re.I) else (m[1] or "") + ("yoozes" if m[2].lower() == "uses" else "yooze"))]
 _SHOWN = set("it them this that on shown broadcast streamed playing played performed recorded sung goes went seen watched".split())  # "show it live on Sunday"
 _OWNERS = set("""their our your his her my its whose people's other's others' own whole short long quiet patient steady daily busy most many million
 billion thousand hundred human all both nine two three save saves saved saving of the past lost real ordinary everyday""".split())  # "their lives in Rome"
 _USE_NOUN = set("""a an the of in into no any one another first little great practical real good common daily everyday regular personal single its their his her
-my your our for water energy fuel power land drug phone many other several two three four five new main best""".split())  # "the use of ice"
+my your our for water energy fuel power land drug phone many other several two three four five new main best
+make makes made making full heavy wide widespread modern medical general human home public constant further military""".split())  # "the use of ice"
 _ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
          "eighteen nineteen").split()
 _TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()

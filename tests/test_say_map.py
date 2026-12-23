@@ -55,7 +55,7 @@ def test_live_lead_read_and_other_words_with_two_sounds():
                  "Pipes made of lead": "Pipes made of led", "They read Homer": "They red Homer", "a cell lives about four months": "a cell livz about four months",
                  "Close this video now": "cloze this video now", "turn to desert": "turn to dezzert", "The brain uses it": "The brain yoozes it"}.items():
         assert say(a) == b
-    for t in ("Watch it live on Sunday", "a live volcano", "their lives in Rome", "She got the lead role", "the lead to win", "close to the sea", "no use at all",
+    for t in ("Watch it live on Sunday", "a live volcano", "their lives in Rome", "She got the lead role", "the lead to win", "close to the sea", "no use at all", "make use of it", "put it to use",
               "He could read it", "the desert is dry", "strong winds"): assert say(t) == t
 
 
