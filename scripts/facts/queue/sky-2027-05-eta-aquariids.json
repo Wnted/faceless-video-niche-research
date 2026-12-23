@@ -1,0 +1,80 @@
+{
+ "id": "sky-2027-05-eta-aquariids",
+ "topic": "space, Earth and extreme nature",
+ "title": "Halley's Comet Dust Falls on May 6",
+ "hook": "Dust from Halley's Comet hits our air in May.",
+ "hook_text": "DUST FROM HALLEY",
+ "pattern": "hidden_story",
+ "hook_visual": "meteor shower",
+ "claim": "The eta Aquariid meteors, made of dust from Halley's Comet, peak on 5 to 6 May 2027 under a new Moon",
+ "post_from": "2027-04-26",
+ "post_until": "2027-04-29",
+ "lines": [
+  {
+   "text": "Halley's Comet will not be back until 2061. But the dust it left behind burns up over your head every May.",
+   "visual": "comet",
+   "visual2": "shooting star night sky",
+   "label": "BACK IN 2061"
+  },
+  {
+   "text": "These are the eta Aquariids, and in 2027 they peak in the night of May fifth to sixth. The Moon is new, so the sky is dark.",
+   "visual": "meteor shower",
+   "visual2": "dark night sky",
+   "label": "MAY 5-6"
+  },
+  {
+   "text": "The south sees them best, up to 50 an hour. In the north, expect about 10, just before dawn.",
+   "visual": "southern sky stars",
+   "visual2": "sunrise stars",
+   "label": "50 AN HOUR"
+  },
+  {
+   "text": "Each speck hits our air at 41 miles a second. That is New York to Los Angeles in one minute.",
+   "visual": "shooting star night sky",
+   "visual2": "earth from space",
+   "label": "41 MILES/SEC"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "New York to Los Angeles is about 2,450 miles in a straight line; 2,450 / 41 miles per second = 60 seconds. Moon on 6 May 2027: new at 11:00 UTC, 0.2 percent lit (JPL DE421)",
+  "also": [
+   2
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Eta Aquariids",
+   "url": "https://science.nasa.gov/solar-system/meteors-meteorites/eta-aquarids/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, 1P/Halley",
+   "url": "https://science.nasa.gov/solar-system/comets/1p-halley/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer: every listed page read on 2026-12-23; dates, distances and angles recomputed with two independent ephemerides (JPL DE421 and astronomy-engine)",
+  "note": "The new Moon time is computed; everything else is on the two NASA pages.",
+  "changed": [
+   "hook: 'Pieces of Halley's Comet hit Earth in May.' -> 'Dust from Halley's Comet hits our air in May.'",
+   "hook_text: 'HALLEY IS FALLING' -> 'DUST FROM HALLEY'",
+   "insight: arithmetic redone with JPL DE421 values",
+   "sources: pages that could not be opened were replaced by pages that were read"
+  ]
+ }
+}

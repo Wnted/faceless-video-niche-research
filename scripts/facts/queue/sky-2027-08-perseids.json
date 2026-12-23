@@ -1,0 +1,72 @@
+{
+ "id": "sky-2027-08-perseids",
+ "topic": "space, Earth and extreme nature",
+ "title": "Perseids 2027: Wait for the Moon to Set",
+ "hook": "The Perseids have one problem this year.",
+ "hook_text": "WAIT FOR THE MOON",
+ "pattern": "hidden_story",
+ "hook_visual": "meteor shower",
+ "claim": "The Perseid meteor shower peaks in the night of 12 to 13 August 2027 while a bright Moon is up until after midnight",
+ "post_from": "2027-08-03",
+ "post_until": "2027-08-06",
+ "lines": [
+  {
+   "text": "The Perseids peak in the night of August twelfth to thirteenth. Under a perfect sky, they can bring up to 100 shooting stars an hour.",
+   "visual": "meteor shower",
+   "visual2": "shooting star night sky",
+   "label": "AUG 12-13"
+  },
+  {
+   "text": "The problem is the Moon. It is more than three quarters lit, and it drowns out the faint ones.",
+   "visual": "gibbous moon",
+   "visual2": "moon bright night",
+   "label": "BRIGHT MOON"
+  },
+  {
+   "text": "So wait. It sets after midnight, around two in New York and one in London. Then you have dark hours until dawn.",
+   "visual": "moonset",
+   "visual2": "night sky trees",
+   "label": "AFTER 2 AM"
+  },
+  {
+   "text": "The northern half of the world sees them best. Each one is a grain of comet dust, moving at 37 miles a second.",
+   "visual": "starry sky north",
+   "visual2": "comet",
+   "label": "37 MILES/SEC"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "Moonset on 13 August 2027 computed twice (JPL DE421 and astronomy-engine): New York 06:17 UTC - 4 h = 02:17 EDT; London 00:13 UTC + 1 h = 01:13 BST. Dark until dawn begins at 04:20 in New York and 03:15 in London. The Moon is 84 to 86 percent lit that night"
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Perseids",
+   "url": "https://science.nasa.gov/solar-system/meteors-meteorites/perseids/",
+   "lines": [
+    1,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, What's Up: August 2025 (an 84 percent Moon washes out all but the brightest Perseids)",
+   "url": "https://science.nasa.gov/solar-system/skywatching/whats-up-august-2025-skywatching-tips-from-nasa/",
+   "lines": [
+    0,
+    2
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer: every listed page read on 2026-12-23; dates, distances and angles recomputed with two independent ephemerides (JPL DE421 and astronomy-engine)",
+  "note": "NASA's page gives the peak night of 2027 (12 to 13 August), 50 to 100 an hour and 37 miles a second.",
+  "changed": [
+   "insight: arithmetic redone with JPL DE421 values",
+   "sources: pages that could not be opened were replaced by pages that were read"
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "id": "sky-2027-02-mars",
+ "topic": "space, Earth and extreme nature",
+ "title": "Mars Is at Its Best on February 19, but There's a Catch",
+ "hook": "Mars is about to look its best.",
+ "hook_text": "MARS AT ITS BEST",
+ "pattern": "hidden_story",
+ "hook_visual": "planet mars",
+ "claim": "Mars reaches opposition on 19 February 2027 at a distance of about 63 million miles",
+ "post_from": "2027-02-09",
+ "post_until": "2027-02-12",
+ "lines": [
+  {
+   "text": "On February nineteenth, Mars stands opposite the Sun. You can see it all night, as an orange dot in the constellation Leo.",
+   "visual": "planet mars",
+   "visual2": "orange star night sky",
+   "label": "FEB 19"
+  },
+  {
+   "text": "Almost everyone on Earth can see it, without a telescope. And the brighter dot nearby is Jupiter.",
+   "visual": "person looking at stars",
+   "visual2": "planet jupiter",
+   "label": "JUPITER IS NEAR"
+  },
+  {
+   "text": "But here is the catch. Even at its closest this year, Mars is 63 million miles away.",
+   "visual": "planet mars",
+   "visual2": "deep space",
+   "label": "63 MILLION MILES"
+  },
+  {
+   "text": "In August 2003 it was less than 35 million. So this time it is almost twice as far, and its disc looks about half as wide.",
+   "visual": "mars surface",
+   "visual2": "telescope night",
+   "label": "HALF AS WIDE"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "also": [
+   1,
+   3
+  ],
+  "math": "Mars is opposite the Sun on 19 February 2027 at 15:40 UTC, in Leo, 10 degrees from Jupiter, and closest on 20 February at 00:10 UTC with 63.02 million miles (JPL DE421). 63.0 million miles / 34.65 million miles in 2003 (NASA) = 1.82 times as far, so the disc looks 1 / 1.82 = 0.55 times as wide"
+ },
+ "sources": [
+  {
+   "name": "NASA Science, What's Up: January 2025 (Mars at opposition: visible all night, at its biggest and brightest)",
+   "url": "https://science.nasa.gov/solar-system/skywatching/whats-up-january-2025-skywatching-tips-from-nasa/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, What's Up: November 2026 (Jupiter is the brighter one, Mars reddish, both easy with the unaided eye)",
+   "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-november-2026-skywatching-tips-from-nasa/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Hubble, Mars: Closest Encounter (2003)",
+   "url": "https://science.nasa.gov/missions/hubble/mars-closest-encounter/",
+   "lines": [
+    3,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer: every listed page read on 2026-12-23; dates, distances and angles recomputed with two independent ephemerides (JPL DE421 and astronomy-engine)",
+  "note": "The 2027 date and distance are computed: the Royal Observatory, ALPO and EarthSky pages could not be opened from here. NASA gives 63 million miles as the far end of the range of close approaches, which fits.",
+  "changed": [
+   "insight: arithmetic redone with JPL DE421 values",
+   "sources: pages that could not be opened were replaced by pages that were read"
+  ]
+ }
+}
