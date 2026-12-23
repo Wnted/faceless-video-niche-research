@@ -98,7 +98,7 @@ def test_flag_pairs_repeat_the_oldest_when_all_were_shown():
     rng, last, day0 = random.Random(1), {}, dt.date(2027, 1, 1)
     for v in range(60):
         rs = O.make_rounds(rng, today=day0 + dt.timedelta(days=v)); assert len({r["code"] for r in rs}) == 4
-        for r in rs: assert v - last.get(r["key"], -99) >= 7, (v, r["key"]); last[r["key"]] = v
+        for r in rs: assert v - last.get(r["key"], -99) >= 20, (v, r["key"]); last[r["key"]] = v
     assert O.key("us", "mirror") == "us:mirror" and O.key("td", "lookalike", "ro") == O.key("ro", "lookalike", "td")
 
 

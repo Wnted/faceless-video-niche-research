@@ -66,7 +66,7 @@ def make_rounds(rng, n=4, today=None):
     rounds, seen = [], set(hist)
     def add(kinds):
         free = [c for c in codes if c not in {r["code"] for r in rounds}]
-        have = [r for k in kinds if (r := find(k, free, seen, rng))]
+        have = [r for k in kinds if (r := find(k, free, seen | {r["key"] for r in rounds}, rng))]
         if have: rounds.append(min(have, key=lambda r: F._rest(r["code"], recent)))
         return bool(have)
     while len(rounds) < n:
