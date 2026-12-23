@@ -619,13 +619,13 @@
    "g_MNhEGSu_o": 984,
    "4NCWcaFcOm4": 859,
    "XBEu9Z4FaJs": 1042,
-   "3SVl8zCNFC4": 1163,
-   "v7fDnK94-A0": 1115,
+   "3SVl8zCNFC4": 1167,
+   "v7fDnK94-A0": 1116,
    "4OeKxOHX0Kw": 1147,
-   "gn997ZO9p8g": 1110,
-   "8xUlvgCdrvc": 1104,
-   "CG4O57TAc_E": 463,
-   "a3JV0XbkyW4": 516
+   "gn997ZO9p8g": 1109,
+   "8xUlvgCdrvc": 1108,
+   "CG4O57TAc_E": 490,
+   "a3JV0XbkyW4": 596
   },
   "_watch_quiz": {
    "1-Y3vxkx9_0": 246.0,
@@ -647,7 +647,7 @@
   "_ret_quiz": {
    "1-Y3vxkx9_0": {
     "avg_s": 39.0,
-    "avg_pct": 55.1
+    "avg_pct": 55.0
    },
    "3SVl8zCNFC4": {
     "avg_s": 37.0,
@@ -846,7 +846,7 @@
    },
    "turWI9JCyeM": {
     "avg_s": 15.0,
-    "avg_pct": 63.9
+    "avg_pct": 63.6
    },
    "uH-rK_eFiC4": {
     "avg_s": 13.0,
@@ -907,7 +907,7 @@
   },
   "quiz_long": {
    "bQq_ktoKkbQ": 15,
-   "alTppdOlvhk": 3
+   "alTppdOlvhk": 4
   },
   "_watch_quiz_long": {
    "alTppdOlvhk": 3.0,
@@ -1111,8 +1111,8 @@
   },
   "_ypp_facts": {
    "subs": 7,
-   "h365": 0.2,
-   "h28": 0.2,
+   "h365": 0.0,
+   "h28": 0.0,
    "req_per_day": 40.0
   }
  }
