@@ -1,0 +1,148 @@
+"""Finds words the English voices may read wrong, before anything is rendered. Fixes go into src/say_map.py, the one shared list.
+
+python src/voice_check.py                  -> warns about every unknown word in the English scripts and quiz banks (never fails a build)
+python src/voice_check.py --channel facts  -> only that part (facts, facts_psych, motivation, explained, sleep, quiz, code)
+python src/voice_check.py --phonemes "Io"  -> what both voices make of a text, before and after say_map (needs kokoro-onnx, no model files)
+python src/voice_check.py --build cmudict.dict us_gold.json gb_gold.json ... -> rebuild data/voice_known_words.txt.gz
+
+A word is KNOWN when it is one of
+  1. in data/voice_known_words.txt.gz: ordinary words where espeak, which feeds the Kokoro voices, agrees with a pronunciation dictionary
+     (CMUdict, or the misaki dictionaries for American and British English) for the American AND the British voice
+  2. respelled in say_map.WORDS or covered by a say_map.PHRASES rule
+  3. in data/voice_checked.json: looked at by hand; the voice was right, or the odd reading was judged harmless
+Anything else is only a warning: look up how it is said (dictionary, Wikipedia), compare with --phonemes, then respell it or add it to 3.
+Nobody has to listen for that, but phonemes are not sound: a respelling should also survive a speech-to-text round trip (tools/voice_roundtrip.py).
+"""
+import ast, gzip, json, re, sys
+from functools import lru_cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+import say_map
+
+KNOWN, CHECKED = ROOT / "data/voice_known_words.txt.gz", ROOT / "data/voice_checked.json"
+TOKEN = re.compile(r"[^\W\d_]+(?:['\u2019][^\W\d_]+)*")
+ENGLISH = {"facts": ("scripts/facts/queue", "scripts/facts/to_check", "scripts/facts/parked"), "facts_psych": ("scripts/facts_psych/queue",),
+           "motivation": ("scripts/motivation/queue",)}
+CHANNELS = [*ENGLISH, "explained", "sleep", "quiz"]
+
+
+@lru_cache(None)
+def known_words():
+    return frozenset(gzip.decompress(KNOWN.read_bytes()).decode("utf-8").split()) if KNOWN.exists() else frozenset()
+
+
+@lru_cache(None)
+def checked_words():
+    d = json.loads(CHECKED.read_text(encoding="utf-8")) if CHECKED.exists() else {}
+    return frozenset(w.lower() for k, v in d.items() if not k.startswith("_") for w in v)
+
+
+def words(text):
+    """Lower-case words of a text; "NASA's" -> "nasa"."""
+    out = []
+    for w in TOKEN.findall(str(text).replace("\u2019", "'")):
+        w = re.sub(r"'s$", "", w.lower())
+        if len(w) > 1: out.append(w)
+    return out
+
+
+def is_known(w):
+    ok = lambda x: x in known_words() or x in checked_words() or x in say_map.WORDS
+    return ok(w) or (w.endswith("s") and ok(w[:-1]) and w[:-1] not in say_map.WORDS)
+
+
+def unknown(text):
+    """Words in a text nobody has checked for the English voices. Everything a say_map phrase replaces counts as handled."""
+    for rx, new in say_map.PHRASES: text = re.sub(rx, " ", str(text), flags=re.I)
+    return sorted({w for w in words(text) if not is_known(w)})
+
+
+def _load(p): return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+def script_texts(d):
+    """The spoken strings of one Shorts or explained script (same order of preference as facts.build)."""
+    q = d.get("question") or {}
+    yield from (x for x in (d.get("hook_say") or d.get("hook"), d.get("cta"), q.get("text"), q.get("a"), q.get("b")) if x)
+    for l in d.get("lines") or []:
+        if l.get("say") or l.get("text"): yield l.get("say") or l["text"]
+    for c in d.get("chapters") or []:
+        if c.get("heading"): yield c["heading"]
+        yield from script_texts(c)
+
+
+def _bank(q):
+    """One quiz question as it is spoken. Wrong options are only shown, so they are left out."""
+    yield q.get("say") or q["q"]
+    yield str(q.get("say_answer") or q.get("answer") or q.get("a") or "")
+    if q.get("why"): yield q["why"]
+
+
+def quiz_texts():
+    import quiz_bank as B
+    for f in sorted((ROOT / "data").glob("*_trivia.json")):
+        for p in _load(f):
+            for q in p.get("questions") or [p]: yield from ((f.name, t) for t in _bank(q))
+            yield f.name, p.get("name") or p.get("theme") or ""
+    for f, get in (("quiz_why_short.json", lambda d: [v["short"] for v in d.values() if isinstance(v, dict)]),
+                   ("flag_hints.json", lambda d: [x for v in d["flags"].values() for x in (v["name"], v["hint"])]),
+                   ("worksheet_packs.json", lambda d: [x for p in d["packs"] for q in p["questions"] for x in (q["q"], str(q["a"]))]),
+                   ("mysteries.json", lambda d: [x for c in d["cases"] for x in _mystery(c)])):
+        if (ROOT / "data" / f).exists(): yield from ((f, t) for t in get(_load(ROOT / "data" / f)))
+    yield from (("flags names.json", n) for n in _load(ROOT / "assets/flags/names.json").values())
+    if (ROOT / "data/flags_master.json").exists():
+        d = _load(ROOT / "data/flags_master.json")
+        yield from (("flags_master.json", c.get("say") or c["name"]) for k, v in d.items() if isinstance(v, list) for c in v if isinstance(c, dict) and c.get("name"))
+    yield from (("quiz_bank EMOJI", a) for _, _, a in B.EMOJI)
+    yield from (("quiz_bank THIS_OR_THAT", x) for t in B.THIS_OR_THAT for i, x in enumerate(t) if i != 3)
+    for q, s, items in B.LISTFILL.values():
+        for p, a, *_ in items: yield "quiz_bank LISTFILL", s.format(p=p); yield "quiz_bank LISTFILL", a
+    yield from (("quiz_bank CLUES", x) for c in B.CLUES for i, x in enumerate(c) if i != 1)
+
+
+def _mystery(c):
+    """Spoken parts of a mystery case: every text except ids, labels and sources."""
+    if isinstance(c, dict):
+        for k, v in c.items():
+            if k not in ("id", "tags", "words", "source", "sources", "url", "checked", "difficulty", "refs"): yield from _mystery(v)
+    elif isinstance(c, list):
+        for v in c: yield from _mystery(v)
+    elif isinstance(c, str) and not c.startswith("http"): yield c
+
+
+def sleep_texts(p):
+    """Spoken text of a sleep episode, read as plain text so this file needs no video modules."""
+    import longform_sleep as LS
+    ep = LS.load_episode(p); yield ep["name"]; yield ep["intro"]
+    for c in ep["chapters"]: yield from script_texts(c)
+
+
+def spoken(ch):
+    """(where, text) for every line the English voices will read on a channel."""
+    if ch in ENGLISH:
+        for d in ENGLISH[ch]:
+            for f in sorted((ROOT / d).glob("*.json")): yield from ((f"{f.parent.name}/{f.stem}", t) for t in script_texts(_load(f)))
+    elif ch == "explained":
+        for f in sorted((ROOT / "scripts/longform_explained/queue").glob("*.json")): yield from ((f.stem, t) for t in script_texts(_load(f)))
+    elif ch == "sleep":
+        for f in sorted((ROOT / "scripts/sleep").rglob("[0-9]*.md")): yield from ((f.stem, t) for t in sleep_texts(f))
+    elif ch == "quiz": yield from quiz_texts()
+
+
+def report(ch):
+    """{unknown word: [where, ...]} for a channel."""
+    out = {}
+    for where, t in spoken(ch):
+        for w in unknown(t): out.setdefault(w, []); where in out[w] or out[w].append(where)
+    return out
+
+
+def warn(ch, head="::warning::"):
+    """One warning line per unknown word. Never an error: a new name is normal, it only has to be looked at."""
+    r = report(ch) if (KNOWN.exists() and ch in CHANNELS) else {}
+    for w, at in sorted(r.items()):
+        print(f'{head}voice: "{w}" is not a word the voice is known to read right ({", ".join(at[:3])}{"..." if len(at) > 3 else ""}): '
+              f'python src/voice_check.py --phonemes "{w}", then src/say_map.py or data/voice_checked.json')
+    return r
