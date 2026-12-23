@@ -2,7 +2,7 @@
  "id": "sky-2027-02-jupiter",
  "topic": "space, Earth and extreme nature",
  "title": "Jupiter Is at Its Best on February 10",
- "hook": "Tonight's brightest dot is probably Jupiter.",
+ "hook": "February's brightest evening dot is probably Jupiter.",
  "hook_text": "THAT IS NOT A STAR",
  "pattern": "hidden_story",
  "hook_visual": "jupiter planet",
@@ -91,8 +91,9 @@
   "date": "2026-12-23",
   "pass": 2,
   "by": "second session, not the writer: every listed page read on 2026-12-23; dates, distances and angles recomputed with two independent ephemerides (JPL DE421 and astronomy-engine)",
-  "note": "Hook checked for the evenings of 1 to 5 February 2027: Jupiter is at magnitude -2.5, brighter than every star; Venus is a morning object and the Moon a thin crescent before dawn. The date is computed: the Royal Observatory and ALPO pages could not be opened from here.",
+  "note": "Hook checked for the evenings of 1 to 28 February 2027: Jupiter is at magnitude -2.5, brighter than every star; Venus is a morning object, Mars reaches only -1.2 and the Moon is no dot. The date is computed: the Royal Observatory and ALPO pages could not be opened from here.",
   "changed": [
+   "hook: 'Tonight's brightest dot is probably Jupiter.' -> 'February's brightest evening dot is probably Jupiter.' (the Short stays online after February)",
    "line 2: 'Almost everyone on Earth can see it, even from a city. Look for a steady, bright dot that does not twinkle much.' -> 'Almost everyone on Earth can see it, even with city lights around. Look for a bright dot that glows steadily, while stars often flicker.'",
    "insight: arithmetic redone with JPL DE421 values",
    "sources: pages that could not be opened were replaced by pages that were read"
