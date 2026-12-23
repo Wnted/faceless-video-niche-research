@@ -89,7 +89,7 @@ def test_standard_thumbnail_uses_clean_still_not_video(lang, style, monkeypatch,
     monkeypatch.setattr(thumbs, "safe_make", spy)
     for card in ("intro", "question"):
         monkeypatch.setattr(lq.Scene, card, lambda *a, **k: pytest.fail("a text card in the still"))
-    monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path), "--seed", "5", "--len", "std", "--lang", lang, "--special", "none"])
+    monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path), "--seed", "5", "--len", "std", "--lang", lang, "--special", "none", "--theme", "none"])
     lq.main()
     assert len(seen) == 1 and seen[0].shape == (720, 1280, 3)
     pink = (seen[0][..., 0] > 200) & (seen[0][..., 1] > 90) & (seen[0][..., 1] < 215) & (seen[0][..., 0] - seen[0][..., 1] > 40)

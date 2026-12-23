@@ -1,4 +1,5 @@
-"""Native weekly long-form 16:9 trivia quiz: 50 questions in 5 category rounds (~10-12 min).
+"""Native weekly long-form 16:9 trivia quiz. The standard English episode is one theme from our own bank (src/quiz_theme.py, ~13 min);
+when no theme has enough unused questions it is the old mixed one: 50 questions in 5 category rounds (~10-12 min).
 Seasons (SEASONS, UTC, once each): Christmas Nov 15-Dec 24 (data/christmas_trivia.json), New Year's Eve Dec 21-Jan 1
 after Christmas is made (data/newyear_trivia.json), Super Bowl Jan 10-Feb 14 (data/superbowl_trivia.json), then
 Valentine's Jan 10-Feb 14 (data/valentines_trivia.json), St. Patrick's Feb 15-Mar 17 (data/stpatricks_trivia.json),
@@ -6,7 +7,7 @@ then Easter (4 weeks before -> Easter Sunday, computed per year; data/easter_tri
 --special <season>|none forces / disables.
 
 Long-form pays far more per view than Shorts ($2-10/1k vs $0.03-0.07) and >8 min allows mid-roll ads.
-Usage: python src/longform_quiz.py [--out out] [--seed N] [--per-round 10] [--rounds 5]
+Usage: python src/longform_quiz.py [--out out] [--seed N] [--per-round 10] [--rounds 5] [--theme Space]
 Writes out/long-<stamp>.mp4, .jpg (thumbnail) and .json (metadata for upload_youtube.py).
 """
 import argparse, datetime as dt, json, random, subprocess, sys
@@ -1035,6 +1036,72 @@ def make_worksheet(a, seed, rng, ep, made, made_p, out, picture=False):
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}, ensure_ascii=False))
 
 
+def theme_still(theme, style):
+    """The theme's own thumbnail picture (assets/quiz_themes, no text in it), or None."""
+    import quiz_theme as QT
+    p = ROOT / "assets" / "quiz_themes" / f"{QT.info(theme)['slug']}_{'frame' if style == 'frame' else 'portrait'}.jpg"
+    return p if p.exists() else None
+
+
+def make_themed(a, theme, seed, rng, ep, made, made_p, out):
+    """The standard episode: one theme from data/original_trivia.json. Questions count as used only once the video exists."""
+    import quiz_theme as QT
+    from make_video import tts_factory
+    inf = QT.info(theme); slug = inf["slug"] or "theme"
+    rounds = QT.pick_rounds(theme, rng, a.rounds or 5, a.per_round or 10)
+    rest = [t for t in QT.next_themes() if t != theme]
+    soon = f"{QT.info(rest[0])['adj']} Quiz" if rest else None
+    hook_t, voice, theme_i = rng.choice(QT.HOOKS), rng.choice(VOICES), rng.randrange(len(THEMES))
+    hook = lambda n: hook_t.format(n=n, g=round(n * 0.8), adj=inf["adj"].lower())
+    raw, memo = tts_factory(1.1), {}
+    def tts(text, v):
+        if (text, v) not in memo: memo[(text, v)] = raw(text, v)
+        return memo[(text, v)]
+    print(f"theme: {theme} ({len(rounds)} rounds)")
+    rounds, no_easy, est = QT.fit(rounds, theme, hook, voice, tts, a.max_sec or QT.LIMIT, soon)
+    if est > XMAS_LIMIT: raise RuntimeError(f"{est:.0f} s is too long for the channel")
+    qs = [q for r in rounds for q in r["qs"]]; n = len(qs)
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
+    mp4, jpg = out / f"longquiz-{stamp}.mp4", out / f"longquiz-{stamp}.jpg"
+    dur, chapters = QT.build(rounds, theme, hook(n), voice, mp4, tts, seed, theme_i, no_easy, soon)
+    style = thumbs.pick_style(rng, "quiz")
+    if style == "split": style = "words_portrait"  # split cuts the text off at the edges
+    still = theme_still(theme, style); own = None
+    if still is None:  # a new theme without a picture yet
+        still = own = out / "lq-still.jpg"
+        thumb_still(own, THEMES[theme_i], np.random.default_rng(seed), style)
+    if not thumbs.safe_make(jpg, inf["thumb"], style, None, n, seed, thumb_text=inf["thumb"], frame=still):
+        thumbnail(jpg, inf["thumb"], n, THEMES[theme_i], np.random.default_rng(seed))
+    if own: own.unlink(missing_ok=True)
+    lt, title = titles.pick(titles.QUIZ, rng, "quiz_long", n=n, g=round(n * 0.8), theme=inf["adj"], about=inf["about"].title().replace("The ", "the "))
+    arms = {"hook": hook_t, "voice": voice, "theme": str(theme_i), "format": "longform_native", "thumb_style": style,
+            "lq_len": "std", "lt_title": lt, "quiz_theme": slug}
+    meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title,
+            "alt_title": f"How Many of These {n} {inf['adj']} Questions Can You Answer?"[:100],
+            "description": QT.description(rounds, theme, chapters, ts), "category": "Trivia", "seed": seed, "arms": arms,
+            "duration": round(dur, 1), "rounds": [r["name"] for r in rounds], "question_ids": [q["id"] for q in qs],
+            "tags": [f"{inf['adj'].lower()} quiz", f"{inf['adj'].lower()} trivia", f"{inf['adj'].lower()} questions and answers",
+                     "trivia quiz", f"{n} trivia questions", "quiz with answers", "quiz", "trivia", "easy to hard quiz"],
+            "tiktok_caption": f"{inf['adj']} quiz: can you get {round(n * 0.8)} of {n}? #quiz #trivia #fyp"}
+    (out / f"longquiz-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    Q.mark_used(qs)
+    made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    made_p.write_text(json.dumps(made, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}, ensure_ascii=False))
+    return meta
+
+
+def smoke_sheets(a, seed, rng, ep, made, made_p, out, length):
+    """TEST runs also render the worksheet and the picture arm, 2 sheets x 4 questions each."""
+    import os, time
+    if os.environ.get("TEST") != "true": return
+    for k, picture in ((1, False), (2, True)):
+        if length == ("picture" if picture else "worksheet"): continue
+        time.sleep(61)  # new minute = new file stamp
+        a.sheets, a.per_sheet = 2, 4
+        make_worksheet(a, seed, rng, ep + k, made, made_p, out, picture=picture)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out"); ap.add_argument("--seed", type=int, default=None)
@@ -1046,6 +1113,8 @@ def main():
     ap.add_argument("--per-sheet", type=int, default=10, help="worksheet arm: questions per sheet (test: 3)")
     ap.add_argument("--lang", "--channel", dest="lang", default="en", choices=["en", "es", "quiz_es"],
                     help="en (default) or es / quiz_es: Spanish quiz from data/questions_es.json")
+    ap.add_argument("--theme", default="auto", help='standard episode: a theme of data/original_trivia.json ("Space"); auto = the next one '
+                    "with enough unused questions; none = the old mixed episode")
     ap.add_argument("--min-sec", type=float, default=None); ap.add_argument("--max-sec", type=float, default=None)
     ap.add_argument("--special", default="auto", choices=["auto", "none"] + [k for k, *_ in SEASONS],
                     help="auto = one episode per season (SEASONS, UTC): Christmas Nov 15-Dec 24, New Year's Eve Dec 21-Jan 1 "
@@ -1101,6 +1170,20 @@ def main():
                 print(f"lq_len {length} -> std:", str(e)[:300])
                 for f in out.glob("longquiz-*"): f.unlink()
         length = "std"
+    if length == "std" and lang == "en" and a.theme != "none":
+        try:
+            import quiz_theme as QT
+            ready = QT.next_themes(n_rounds=a.rounds or 5, per=a.per_round or 10)
+            theme = a.theme if a.theme != "auto" else ready[0] if ready else None
+            if theme:
+                make_themed(a, theme, seed, rng, ep, made, made_p, out)
+                return smoke_sheets(a, seed, rng, ep, made, made_p, out, length)
+            print("no theme with enough unused questions left: old mixed episode")
+        except Exception as e:  # fail soft: never lose the upload (test renders and a theme asked for by name fail loudly)
+            import os, traceback; traceback.print_exc()
+            if os.environ.get("TEST") == "true" or a.theme != "auto": raise
+            print("themed -> mixed episode:", str(e)[:300])
+            for f in out.glob("longquiz-*"): f.unlink()
     for key, v in LENGTHS[length].items():  # explicit flags (test renders) override the arm's numbers
         if getattr(a, key) is None: setattr(a, key, v)
     print(f"lq_len: {length}")
@@ -1123,6 +1206,11 @@ def main():
             names = names[:a.rounds]
             rounds = [(nm, Q.pick(ids[nm], k, rng, plan)) for nm in names]
         pick_extra = lambda nm: Q.pick(ids[nm], 1, rng, [("hard", 1)])
+        qq = [q for _, r in rounds for q in r]; share = sum(bool(q.get("unchecked")) for q in qq) / max(1, len(qq))
+        if share > 0.2:  # OpenTDB failed: old questions nobody checked, without a real difficulty
+            print(f"{share:.0%} of the questions are from the unchecked OpenTriviaQA set: worksheet episode instead")
+            try: return make_worksheet(a, seed, rng, ep, made, made_p, out)
+            except Exception as e: print("worksheet failed, keeping the mixed episode:", str(e)[:300])
     hook, voice, theme = rng.choice(es["hooks"] if es else [h.replace("40+", "80+") if length == "long" else h for h in HOOKS]), rng.choice(es["voices"] if es else VOICES), rng.randrange(len(THEMES))
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4, jpg = out / f"longquiz-{stamp}.mp4", out / f"longquiz-{stamp}.jpg"
@@ -1157,7 +1245,7 @@ def main():
     lt = None
     tn = titles.clean_count(n)  # clean number, never above the real count (96 -> "90+")
     if es: title = f"{tn} Preguntas de Cultura General - {hook} | Quiz #{ep}"[:100]
-    else: lt, title = titles.pick(titles.QUIZ, rng, "quiz_long", n=tn, hook=hook, ep=ep)
+    else: lt, title = titles.pick(titles.QUIZ_MIX, rng, "quiz_long", n=n, g=round(n * 0.8))
     desc = (f"{n} preguntas de cultura general en {len(rounds)} rondas: {', '.join(names)}. Cada pregunta tiene "
             f"{int(CD)} segundos. ¡Lleva la cuenta y comenta tu puntaje!\n\nCapítulos:\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
@@ -1172,7 +1260,7 @@ def main():
     if lt: arms["lt_title"] = lt
     tags = (["quiz de cultura general", "preguntas de cultura general", f"{n} preguntas", "quiz", "trivia",
              "preguntas y respuestas", "test de cultura general", "quiz con respuestas"] + [f"quiz de {nm.lower()}" for nm in names[1:]]) if es else None
-    alt = "" if es else f"How Many of These {n} Questions Can You Answer? | General Knowledge Quiz #{ep}"[:100]
+    alt = "" if es else f"How Many of These {n} Trivia Questions Can You Answer?"
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title, "alt_title": alt, "description": desc, "category": "Trivia",
             "seed": seed, "arms": arms, "duration": round(dur, 1), "rounds": names,
             "tags": tags or ["trivia quiz", "general knowledge quiz", f"{n} trivia questions", "quiz", "trivia",
@@ -1182,15 +1270,7 @@ def main():
     made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}, ensure_ascii=False))
-    import os
-    if os.environ.get("TEST") == "true" and length != "worksheet":  # smoke the worksheet arm too (2 sheets x 4 q)
-        import time; time.sleep(61)  # new minute = new file stamp
-        a.sheets, a.per_sheet = 2, 4
-        make_worksheet(a, seed, rng, ep + 1, made, made_p, out)
-    if os.environ.get("TEST") == "true" and length != "picture":  # and the picture arm (2 flag / emoji sheets x 4 q)
-        import time; time.sleep(61)
-        a.sheets, a.per_sheet = 2, 4
-        make_worksheet(a, seed, rng, ep + 2, made, made_p, out, picture=True)
+    smoke_sheets(a, seed, rng, ep, made, made_p, out, length)
 
 
 if __name__ == "__main__":

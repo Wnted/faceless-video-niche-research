@@ -2,9 +2,14 @@
 minutes) learns which title template earns the most. English quiz + facts only; other languages keep their title."""
 import learn
 
-QUIZ = {"num": "{n} Trivia Questions - {hook} | General Knowledge Quiz #{ep}",  # the old title = default
-        "challenge": "{n} Questions: Can You Get Them All Right? General Knowledge Quiz #{ep}",  # {n} may be "90+"
-        "test": "How Smart Are You? {n} Question General Knowledge Test #{ep}"}
+# One theme per episode, no episode number, nothing about what other people score. {g} = 80% of {n}.
+QUIZ = {"easyhard": "{theme} Quiz: {n} Questions, Easy to Hard",  # default; true: the rounds follow quiz_theme.CURVE
+        "canyou": "{theme} Quiz: Can You Get {g} of {n} Right?",
+        "howmuch": "How Much Do You Know About {about}? {n} Question Quiz"}
+# The old mixed episode (the bank has no unused theme left, or the long arm). It keeps the questions' source difficulty, so it
+# never says "easy to hard".
+QUIZ_MIX = {"mix": "Mixed Trivia Quiz: {n} Questions With Answers",
+            "mixcan": "Mixed Trivia Quiz: Can You Get {g} of {n} Right?"}
 # Facts (2026-12-20, docs/winners.md): curiosity question about one concrete thing / topic titles, no "sound fake" or
 # "you didn't know" hooks, no fact count (the old {n} was just script lines). {k} = chapters = questions answered.
 # "lead" needs {q} (a chapter title that is a question): longform_facts drops it when no chapter has one.
