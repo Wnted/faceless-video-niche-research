@@ -10,7 +10,6 @@
    "pb:50746"
   ],
   "bare trees": [
-   "pb:108179",
    "pb:331030",
    "pb:260311",
    "pb:395116",
@@ -25,7 +24,6 @@
    "pb:208590"
   ],
   "low winter sun": [
-   "pb:205257",
    "pb:205255",
    "pb:205251",
    "pb:144663",
@@ -130,8 +128,7 @@
   "dusk behind trees": [
    "pb:142695",
    "pb:257240",
-   "pb:203678",
-   "pb:235064"
+   "pb:203678"
   ],
   "moon through branches": [
    "pb:11721",
@@ -327,7 +324,6 @@
   "dappled light": [
    "pb:211641",
    "pb:206135",
-   "pb:178720",
    "pb:203921",
    "pb:178711",
    "pb:98659"
@@ -357,7 +353,6 @@
   ],
   "green leaves": [
    "pb:119592",
-   "pb:155216",
    "pb:111518",
    "pb:44774",
    "pb:124725"
@@ -533,8 +528,6 @@
    "pb:280606"
   ],
   "leaves changing color": [
-   "pb:134282",
-   "pb:134284",
    "pb:205700",
    "pb:243873",
    "pb:186514"
@@ -714,7 +707,6 @@
    "pb:90187"
   ],
   "hollow tree": [
-   "pb:145166",
    "pb:234104",
    "pb:81444"
   ],
@@ -783,7 +775,15 @@
   "pb:142761",
   "pb:61413",
   "pb:61415",
-  "pb:73847"
+  "pb:73847",
+  "pb:145166",
+  "pb:178720",
+  "pb:108179",
+  "pb:155216",
+  "pb:235064",
+  "pb:205257",
+  "pb:134282",
+  "pb:134284"
  ],
  "clips": {
   "pb:102491": {
@@ -834,13 +834,6 @@
    "by": "adege",
    "page": "https://pixabay.com/videos/id-108140/",
    "title": "dead tree, bare tree, tree trunk, branch, cloud, storm cloud, overcast sky, moving cloud, "
-  },
-  "pb:108179": {
-   "url": "https://cdn.pixabay.com/video/2022/02/18/108179-679600534_medium.mp4",
-   "sec": 41,
-   "by": "Matthias_Groeneveld",
-   "page": "https://pixabay.com/videos/id-108179/",
-   "title": "forest, woodland, tree, deciduous, sunlight, sunbeam, lens flare, backlight, bare tree, fo"
   },
   "pb:108694": {
    "url": "https://cdn.pixabay.com/video/2022/02/23/108694-681705382_medium.mp4",
@@ -1262,20 +1255,6 @@
    "page": "https://pixabay.com/videos/id-134101/",
    "title": "red deer, stag, hind, deer herd, antler, grazing, rut, wildlife, mammal, autumn, meadow, g"
   },
-  "pb:134282": {
-   "url": "https://cdn.pixabay.com/video/2022/10/10/134282-759212576_medium.mp4",
-   "sec": 17,
-   "by": "stefaniejockschat",
-   "page": "https://pixabay.com/videos/id-134282/",
-   "title": "beech leaf, autumn leaf, forest, tree, foliage, branch, sunlight, backlight, close-up, nat"
-  },
-  "pb:134284": {
-   "url": "https://cdn.pixabay.com/video/2022/10/10/134284-759212588_medium.mp4",
-   "sec": 20,
-   "by": "stefaniejockschat",
-   "page": "https://pixabay.com/videos/id-134284/",
-   "title": "beech, leaf, autumn, fall-color, foliage, tree, forest, woodland, nature, wind, breeze, ba"
-  },
   "pb:134398": {
    "url": "https://cdn.pixabay.com/video/2022/10/11/134398-759734776_medium.mp4",
    "sec": 7,
@@ -1528,13 +1507,6 @@
    "page": "https://pixabay.com/videos/id-145151/",
    "title": "winter, snow, sun, sunlight, sunbeam, evergreen, conifer, forest, snow-covered, frost, bra"
   },
-  "pb:145166": {
-   "url": "https://cdn.pixabay.com/video/2023/01/03/145166-786132463_medium.mp4",
-   "sec": 59,
-   "by": "edcangri",
-   "page": "https://pixabay.com/videos/id-145166/",
-   "title": "Ganesha, Hinduism, Hindu deity, elephant god, figurine, statue, tree hollow, tree trunk, m"
-  },
   "pb:145313": {
    "url": "https://cdn.pixabay.com/video/2023/01/04/145313-786403425_medium.mp4",
    "sec": 35,
@@ -1590,13 +1562,6 @@
    "by": "Kanenori",
    "page": "https://pixabay.com/videos/id-152109/",
    "title": "snowfall, beech forest, winter, snow, tree, woodland, Japan, Tohoku, landscape, nature, sn"
-  },
-  "pb:155216": {
-   "url": "https://cdn.pixabay.com/video/2023/03/18/155216-809859980_medium.mp4",
-   "sec": 23,
-   "by": "Inus83",
-   "page": "https://pixabay.com/videos/id-155216/",
-   "title": "tree, leaf, sunlight, sun, green, canopy, branch, foliage, forest, nature, outdoors, backl"
   },
   "pb:155298": {
    "url": "https://cdn.pixabay.com/video/2023/03/19/155298-809619116_medium.mp4",
@@ -1800,13 +1765,6 @@
    "by": "Matthias_Groeneveld",
    "page": "https://pixabay.com/videos/id-178711/",
    "title": "forest, woodland, tree, forest-path, dirt-path, sunlight, sunbeam, lens-flare, shadow, gre"
-  },
-  "pb:178720": {
-   "url": "https://cdn.pixabay.com/video/2023/09/01/178720-860527351_medium.mp4",
-   "sec": 26,
-   "by": "Matthias_Groeneveld",
-   "page": "https://pixabay.com/videos/id-178720/",
-   "title": "forest, woodland, tree, deciduous, sunlight, sunbeam, backlight, forest-floor, leaf, branc"
   },
   "pb:178722": {
    "url": "https://cdn.pixabay.com/video/2023/09/01/178722-860527355_medium.mp4",
@@ -2107,13 +2065,6 @@
    "sec": 15,
    "by": "Matthias_Groeneveld",
    "page": "https://pixabay.com/videos/id-205255/",
-   "title": "national park, forest, netherlands, drenthe, winter, water, sun, glare, sunshine, nature"
-  },
-  "pb:205257": {
-   "url": "https://cdn.pixabay.com/video/2024/03/22/205257-926471389_medium.mp4",
-   "sec": 22,
-   "by": "Matthias_Groeneveld",
-   "page": "https://pixabay.com/videos/id-205257/",
    "title": "national park, forest, netherlands, drenthe, winter, water, sun, glare, sunshine, nature"
   },
   "pb:205700": {
@@ -2423,13 +2374,6 @@
    "by": "TonyDias7",
    "page": "https://pixabay.com/videos/id-234104/",
    "title": "fallen tree, tree trunk, hollow, tree cavity, wood, bark, deadwood, ant, insect, nature, f"
-  },
-  "pb:235064": {
-   "url": "https://cdn.pixabay.com/video/2024/10/07/235064_medium.mp4",
-   "sec": 18,
-   "by": "MountainDweller",
-   "page": "https://pixabay.com/videos/id-235064/",
-   "title": "forest, tree, conifer, pine, evergreen, sunlight, sunbeam, lens flare, backlight, woodland"
   },
   "pb:236237": {
    "url": "https://cdn.pixabay.com/video/2024/10/13/236237_medium.mp4",

@@ -305,7 +305,6 @@
    "pb:58728",
    "pb:109769",
    "pb:219980",
-   "pb:78",
    "pb:119414",
    "pb:52541",
    "pb:97831"
@@ -447,8 +446,6 @@
   "dark seabed": [
    "pb:128014",
    "pb:30364",
-   "pb:156149",
-   "pb:67438",
    "pb:248",
    "pb:10862",
    "pb:1081",
@@ -692,7 +689,10 @@
   "pb:216290",
   "nasa:GSFC_20171208_Archive_e001788",
   "pb:1085",
-  "pb:200245"
+  "pb:200245",
+  "pb:78",
+  "pb:156149",
+  "pb:67438"
  ],
  "clips": {
   "nasa:61a-040-0038": {
@@ -1716,13 +1716,6 @@
    "by": "Engin_Akyurt",
    "page": "https://pixabay.com/videos/id-155558/",
    "title": "tropical fish, coral reef, coral, aquarium, underwater, marine life, clownfish, blue tang,"
-  },
-  "pb:156149": {
-   "url": "https://cdn.pixabay.com/video/2023/03/26/156149-811878142_medium.mp4",
-   "sec": 30,
-   "by": "Engin_Akyurt",
-   "page": "https://pixabay.com/videos/id-156149/",
-   "title": "aquarium, angelfish, freshwater, fish, swimming, underwater, aquatic habitat, rock formati"
   },
   "pb:156151": {
    "url": "https://cdn.pixabay.com/video/2023/03/26/156151-811878150_medium.mp4",
@@ -3124,13 +3117,6 @@
    "page": "https://pixabay.com/videos/id-67420/",
    "title": "aquarium, tropical fish, coral reef, coral, marine life, underwater, swimming, saltwater, "
   },
-  "pb:67438": {
-   "url": "https://cdn.pixabay.com/video/2021/03/09/67438-522170597_medium.mp4",
-   "sec": 51,
-   "by": "Engin_Akyurt",
-   "page": "https://pixabay.com/videos/id-67438/",
-   "title": "moray eel, eel, fish, aquarium, underwater, marine, close-up, mouth, open-mouth, spotted, "
-  },
   "pb:70154": {
    "url": "https://cdn.pixabay.com/video/2021/04/06/70154-534725198_medium.mp4",
    "sec": 60,
@@ -3186,13 +3172,6 @@
    "by": "daniloriba",
    "page": "https://pixabay.com/videos/id-74888/",
    "title": "ocean, birds, waves, beach, sunset, sea, wildlife, horizon, seagulls, nature, sky, coast, "
-  },
-  "pb:78": {
-   "url": "https://cdn.pixabay.com/video/2015/08/08/78-135733055_medium.mp4",
-   "sec": 36,
-   "by": "DistillVideos",
-   "page": "https://pixabay.com/videos/id-78/",
-   "title": "rain, thunder, lightning, water, thunderstorm, dark, night, stormy, weather, splashing, dr"
   },
   "pb:797": {
    "url": "https://cdn.pixabay.com/video/2015/09/18/797-318214648_medium.mp4",
