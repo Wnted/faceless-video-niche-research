@@ -1,11 +1,11 @@
 """Makes the thumbnail subjects in assets/thumb_subjects (one object each, transparent WebP) with Blender. No downloads.
 
     blender -b --factory-startup -P tools/make_thumb_subjects.py -- <out dir> [name,name] [--px 900] [--samples 160]
-    python tools/make_thumb_subjects.py pack <out dir>        crop to the object, save as WebP in assets/thumb_subjects
+    python tools/make_thumb_subjects.py pack <out dir> [name,name]    crop to the object, save as WebP in assets/thumb_subjects
 
 Models, all built here from basic shapes: lighthouse, clock (three o'clock), colosseum, loaf, tree (four seasons), voyager, zipper,
-anglerfish, sun. The Moon and the cut-open Earth are the models of src/blender_scenes.py. "pack" also makes moon_gone (the
-Moon breaking up into squares) plus black_hole and saturn (frames of our own shots in assets/space) and copies quiz/ emoji if <out dir>/quiz has them (lungs, octopus: <out dir>/emoji).
+anglerfish, sun, eye, hourglass, microwave, plate, snake, cold_hand, tap, helmet, prism, movie_camera, voyager_away. The Moon and the cut-open Earth are the models of src/blender_scenes.py. "pack" also makes moon_gone (the
+Moon breaking up into squares) and eclipse (computed: a black disc in the light of the corona) plus black_hole and saturn (frames of our own shots in assets/space) and copies quiz/ emoji if <out dir>/quiz has them (lungs, octopus: <out dir>/emoji).
 Sources of every file: assets/thumb_subjects/SOURCES.md. Blender 4.0 (Ubuntu 24.04), Cycles on the CPU: 1 to 3 minutes each.
 """
 import math, random, sys
@@ -58,8 +58,22 @@ def fade_out(im, start=.5):
     return Image.fromarray(a, "RGBA")
 
 
-def pack(src):
-    from PIL import Image, ImageEnhance
+def eclipse(px=1000):
+    """The Sun hidden by the Moon: a black disc, the pale streamers of the corona around it, a thin pink rim and one last bright point."""
+    import numpy as np
+    from PIL import Image
+    rng = np.random.default_rng(5); y, x = (np.mgrid[0:px, 0:px] - px / 2) / (px / 2); r = np.hypot(x, y); t = np.arctan2(y, x); R0 = .53
+    ray = sum(rng.uniform(.4, 1) / k ** .6 * np.sin(k * t + rng.uniform(0, 6.3) + 1.2 * np.sin(2 * t + k)) for k in (2, 3, 5, 9, 14, 23, 37, 61)) / 4
+    h = np.maximum(r - R0, 0); long_ = 1 + .55 * np.cos(2 * t) + .75 * ray  # longer at the Sun's equator
+    c = .95 * np.exp(-h / .035) + .62 * np.exp(-h / (.11 * np.maximum(long_, .25))) * (1 + .5 * ray); c *= np.clip((1 - r) / .4, 0, 1) ** 1.5
+    rgb = np.array((.93, .96, 1.0))[None, None] * c[..., None] + np.array((1, .25, .35))[None, None] * (.8 * np.exp(-(h / .008) ** 2) * (.6 + ray).clip(0, 1))[..., None]
+    b = np.hypot(x - R0 * .74, y + R0 * .69); gem = (1.5 * np.exp(-(b / .045) ** 2) + .4 * np.exp(-b / .05))[..., None]
+    a = np.where(r < R0, 1, np.clip((rgb + gem).max(-1), 0, 1)); rgb = np.clip(np.where((r < R0)[..., None], gem, (rgb + gem) / np.maximum(a, .02)[..., None]), 0, 1)
+    return Image.fromarray((np.dstack([rgb, a]) * 255).astype(np.uint8), "RGBA")
+
+
+def pack(src, only=None):
+    from PIL import Image
     (OUT / "quiz").mkdir(parents=True, exist_ok=True)
     for p in sorted(Path(src).glob("quiz/*.png")): Image.open(p).convert("RGBA").save(OUT / "quiz" / f"{p.stem}.webp", quality=92, method=6)
     ims = {p.stem: Image.open(p).convert("RGBA") for p in sorted(Path(src).glob("*.png"))}
@@ -68,17 +82,24 @@ def pack(src):
         if (Path(src) / "emoji" / f"{n}.png").exists():
             im = Image.open(Path(src) / "emoji" / f"{n}.png").convert("RGBA"); im = im.resize((768, 768), Image.BICUBIC)
             im.putalpha(im.getchannel("A").point(lambda v: max(0, min(255, int((v - 128) * 3 + 128))))); ims[n] = im
-    ims["black_hole"] = shot("black_hole", 3, (.5, .525, .104, .185), 170); ims["saturn"] = shot("saturn", 1, (.4865, .481, .136, .253))
-    ims["black_hole"] = fade_out(cut(ims["black_hole"], .23, .165, .77, .885)); ims["saturn"] = ImageEnhance.Color(cut(ims["saturn"], .12, .10, .87, .99)).enhance(1.6)
+    ims["eclipse"] = eclipse()
+    if not only or {"black_hole", "saturn"} & set(only): space_shots(ims)
     for name, im in ims.items():
-        box = im.getchannel("A").point(lambda v: 255 if v > (2 if name == "black_hole" else 12) else 0).getbbox()  # the glow has to reach zero, 12 left a visible edge
+        if only and name not in only: continue
+        box = im.getchannel("A").point(lambda v: 255 if v > (2 if name in ("black_hole", "eclipse") else 12) else 0).getbbox()  # the glow has to reach zero, 12 left a visible edge
         im.crop(box).save(OUT / f"{name}.webp", quality=90, method=6)
         print(name, im.crop(box).size)
 
 
+def space_shots(ims):
+    from PIL import ImageEnhance
+    ims["black_hole"] = shot("black_hole", 3, (.5, .525, .104, .185), 170); ims["saturn"] = shot("saturn", 1, (.4865, .481, .136, .253))
+    ims["black_hole"] = fade_out(cut(ims["black_hole"], .23, .165, .77, .885)); ims["saturn"] = ImageEnhance.Color(cut(ims["saturn"], .12, .10, .87, .99)).enhance(1.6)
+
+
 if __name__ == "__main__" and "--" not in sys.argv:
-    if len(sys.argv) != 3 or sys.argv[1] != "pack": raise SystemExit(__doc__)
-    pack(sys.argv[2]); raise SystemExit
+    if len(sys.argv) not in (3, 4) or sys.argv[1] != "pack": raise SystemExit(__doc__)
+    pack(sys.argv[2], sys.argv[3].split(",") if sys.argv[3:] else None); raise SystemExit
 
 import bpy, bmesh
 from mathutils import Vector
@@ -394,7 +415,202 @@ def sun():
     camera((0, -8, 0), (0, 0, 0), 110)
 
 
-MODELS = dict(moon=moon, moons=moons, earth_core=earth_core, sun=sun, lighthouse=lighthouse, clock=clock, colosseum=colosseum, loaf=loaf, tree=tree, voyager=voyager, zipper=zipper, anglerfish=anglerfish)
+def eye():
+    """A wide open, bloodshot eyeball that looks at the viewer."""
+    white, iris, pup = mat("w", (0.93, 0.88, 0.84), .18), mat("i", (0.03, 0.20, 0.55), .3, col2=(0.25, 0.62, 0.85), scale=14), mat("p", (0, 0, 0), .05)
+    rim, red, lens = mat("r", (0.01, 0.04, 0.12), .3), mat("v", (0.62, 0.01, 0.01), .3), mat("g", (1, 1, 1), .02)
+    ball(white, 2, seg=128); F = (math.pi / 2, 0, 0); cap = lambda m, r, d: ball(m, 1, (0, -math.sqrt(4 - r * r), 0), (r, d, r), seg=96)
+    cap(rim, .94, .20); cap(iris, .86, .25); cap(pup, .40, .31)
+    for i in range(48):  # fibres of the iris
+        t = 2 * math.pi * i / 48; r1 = R.uniform(.66, .84); q = lambda r: (r * math.cos(t), -math.sqrt(4 - .74) - .25 * math.sqrt(max(0, 1 - (r / .86) ** 2)) - .008, r * math.sin(t)); rod(iris if i % 3 else rim, q(.42), q(r1), .012, .006, 6)
+    ball(mat("s", (1, 1, 1), .1, emit=5), .13, (-.24, -2.12, .32), (1, .3, 1.2))
+    def vein(a, r, w, n):  # wanders from the edge of the ball towards the iris and splits
+        pts = []
+        while r > R.uniform(1.0, 1.25) and len(pts) < n: pts.append((a, r)); r -= .06; a += R.uniform(-.05, .05)
+        at = lambda a, r: Vector((r * math.cos(a), -math.sqrt(max(0, 4 - r * r)), r * math.sin(a))) * 1.002
+        for k, (b, c) in enumerate(zip(pts, pts[1:])): rod(red, at(*b), at(*c), w * (1 - .7 * k / n), w * (1 - .7 * (k + 1) / n), 6); ball(red, w * (1 - .7 * k / n), at(*b), seg=8)
+        if w > .015 and len(pts) > 4:
+            for k, side in ((2, .05), (4, -.05)): vein(pts[k][0] + side, pts[k][1], w * .6, n - k)
+    for i in range(22): vein(2 * math.pi * i / 22 + R.uniform(-.1, .1), 1.9, R.uniform(.018, .034), 15)
+    three_lights(.8, (1, .95, .9)); camera((0, -13, 0), (0, 0, 0), 92)
+
+
+def hourglass():
+    wood, sand = mat("w", (0.36, 0.12, 0.03), .35, col2=(0.55, 0.22, 0.06), bump=.2, scale=3), mat("s", (0.98, 0.62, 0.14), .9, emit=.25, bump=.4, scale=40)
+    glass = bpy.data.materials.new("g"); glass.use_nodes = True; nt = glass.node_tree; nt.nodes.clear(); N = nt.nodes.new; L = nt.links.new
+    tr, gl, lw, mx, out = (N("ShaderNode" + k) for k in ("BsdfTransparent", "BsdfGlossy", "LayerWeight", "MixShader", "OutputMaterial"))
+    tr.inputs[0].default_value = (.80, .90, 1, 1); gl.inputs["Roughness"].default_value = .05; lw.inputs["Blend"].default_value = .45
+    L(lw.outputs["Facing"], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(gl.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs["Surface"])
+    rad = lambda z: .10 + 1.28 * math.sin(min(1, abs(z) / 1.75) * math.pi / 2) ** 1.25 * (1 if abs(z) < 1.75 else math.sqrt(max(0, 1 - ((abs(z) - 1.75) / .5) ** 2)) * .35 + .65)
+    zs = [-2.2 + 4.4 * i / 80 for i in range(81)]; lathe(glass, [(rad(z), z) for z in zs])
+    top = [z for z in zs if 0 <= z <= .95]; lathe(sand, [(rad(z) * .95, z) for z in top] + [(rad(.95) * .5, .86), (.01, .70)])
+    low = [z for z in zs if z <= -1.25]; lathe(sand, [(.01, -2.2)] + [(rad(z) * .95, z) for z in low] + [(.55, -.95), (.01, -.62)]); rod(sand, (0, 0, .1), (0, 0, -.8), .035)
+    for s in (-1, 1): cyl(wood, 1.75, .26, (0, 0, s * 2.35), bevel=.07); cyl(wood, 1.5, .16, (0, 0, s * 2.18), bevel=.05)
+    for i in range(3):
+        t = 2 * math.pi * i / 3 + .5; x, y = 1.52 * math.cos(t), 1.52 * math.sin(t); rod(wood, (x, y, -2.3), (x, y, 2.3), .085)
+        for z in (-1.1, 0, 1.1): ball(wood, .15, (x, y, z), (1, 1, 1.3), seg=24)
+    three_lights(1.2); camera((0, -14, 1.6), (0, 0, 0), 74)
+
+
+def microwave():
+    shell, dark, win = mat("s", (0.86, 0.86, 0.84), .35), mat("d", (0.02, 0.02, 0.025), .3), mat("i", (1.0, 0.55, 0.16), .7, emit=1.6)
+    steel, panel, led = mat("m", (0.75, 0.75, 0.78), .2, .95), mat("p", (0.10, 0.10, 0.12), .4), mat("l", (0.1, 1.0, 0.45), emit=8)
+    box(shell, (5.2, 2.8, .14), (0, 0, 1.5), bevel=.05); box(shell, (5.2, 2.8, .14), (0, 0, -1.5), bevel=.05); box(shell, (.14, 2.8, 3.0), (-2.55, 0, 0)); box(shell, (1.4, 2.8, 3.0), (1.9, 0, 0)); box(win, (3.8, .1, 3.0), (-.6, 1.3, 0))
+    for x, z, w, h in ((-.6, 1.25, 3.9, .5), (-.6, -1.25, 3.9, .5), (-2.35, 0, .4, 2.04), (1.1, 0, .5, 2.04)): box(shell, (w, .22, h), (x, -1.48, z), bevel=.04)
+    for i in range(1, 22): box(dark, (.018, .03, 2.0), (-2.15 + 3.0 * i / 22, -1.42, 0), bevel=0)  # the mesh in the window
+    for i in range(1, 15): box(dark, (3.0, .03, .018), (-.65, -1.42, -1.0 + 2.0 * i / 15), bevel=0)
+    rod(steel, (.98, -1.78, -1.05), (.98, -1.78, 1.05), .075)
+    for z in (-.9, .9): rod(steel, (.98, -1.78, z), (.98, -1.5, z), .06)
+    box(panel, (1.02, .1, 2.6), (1.96, -1.46, 0), bevel=.04); box(dark, (.84, .06, .42), (1.96, -1.52, .95), bevel=.02)
+    def digit(ch, x, z, k=.13):  # seven segment display
+        seg = {"a": (0, k, 1), "b": (k / 2, k / 2, 0), "c": (k / 2, -k / 2, 0), "d": (0, -k, 1), "e": (-k / 2, -k / 2, 0), "f": (-k / 2, k / 2, 0), "g": (0, 0, 1)}
+        for c in {"0": "abcdef", "1": "bc", "3": "abgcd"}[ch]: dx, dz, flat = seg[c]; box(led, (k if flat else .025, .02, .025 if flat else k), (x + dx, -1.56, z + dz), bevel=0)
+    for ch, x in (("1", 1.68), ("3", 2.04), ("0", 2.24)): digit(ch, x, .95)
+    for z in (.89, 1.01): box(led, (.03, .02, .03), (1.86, -1.56, z), bevel=0)
+    for r in range(4):
+        for c in range(3): box(steel, (.22, .06, .2), (1.67 + .29 * c, -1.52, .42 - .33 * r), bevel=.02)
+    box(steel, (.8, .06, .24), (1.96, -1.52, -1.0), bevel=.03)
+    cyl(mat("t", (0.75, 0.88, 0.95), .1), 1.15, .06, (-.65, -.1, -1.15)); mug = mat("c", (0.75, 0.05, 0.05), .3); cyl(mug, .42, .85, (-.65, -.3, -.68), bevel=.05); ring(mug, .26, .07, (-.18, -.3, -.68), (math.pi / 2, 0, 0))
+    for x in (-2.1, 2.1): cyl(dark, .16, .2, (x, -1.0, -1.65))
+    bpy.ops.object.light_add(type="POINT", location=(-.65, -.2, 1.1)); bpy.context.object.data.energy = 220; bpy.context.object.data.color = (1, .7, .35)
+    three_lights(1.0); camera((-3.2, -15, 3.0), (0, 0, -.05), 66)
+
+
+def plate():
+    """An empty plate with a fork and a knife, seen from above."""
+    china, steel, blue = mat("c", (0.90, 0.90, 0.88), .22), mat("s", (0.80, 0.80, 0.84), .22, 1.0), mat("b", (0.04, 0.16, 0.45), .3)
+    lathe(china, [(.01, .02), (1.25, .02), (1.42, .10), (1.95, .30), (2.02, .30), (2.02, .24), (1.45, 0), (.01, -.05)]); ring(blue, 1.88, .035, (0, 0, .29)); ring(blue, 1.36, .02, (0, 0, .075))
+    x = -2.72  # fork: four tines, a neck and a handle
+    for k in range(4): rod(steel, (x - .27 + .18 * k, .70, .16), (x - .27 + .18 * k, 1.75, .16), .055, .035, 12)
+    ball(steel, 1, (x, .62, .16), (.34, .34, .06), seg=48); rod(steel, (x, .45, .16), (x, -.35, .16), .07, .075); ball(steel, 1, (x, -1.15, .16), (.15, .95, .07), seg=48)
+    x = 2.72; bm = bmesh.new(); me = bpy.data.meshes.new("k")  # knife: a flat blade with a round tip
+    side = [(-.17, -.1), (-.19, 1.2), (-.10, 1.62), (.05, 1.78), (.16, 1.70), (.17, -.1)]
+    lo, hi = ([bm.verts.new((x + a, b, z)) for a, b in side] for z in (.12, .18)); bm.faces.new(lo[::-1]); bm.faces.new(hi)
+    for i in range(len(side)): j = (i + 1) % len(side); bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); o = bpy.data.objects.new("k", me); bpy.context.collection.objects.link(o); put(o, steel, False, .02); ball(steel, 1, (x, -1.05, .16), (.17, 1.05, .09), seg=48)
+    light((-4, 3, 8), 900, 4, (1, .95, .86)); light((5, -4, 6), 500, 3, (.6, .75, 1)); camera((0, -4.6, 14), (0, 0, 0), 84)
+
+
+def snake():
+    """A coiled snake with its head up and its tongue out."""
+    skin = mat("s", (0.10, 0.30, 0.03), .35, col2=(0.55, 0.62, 0.06), bump=.5, scale=4.5); belly = mat("b", (0.80, 0.76, 0.40), .4); eye_, pup, tongue = mat("e", (1.0, 0.65, 0.02), .1, emit=1.2), mat("p", (0, 0, 0), .1), mat("t", (0.85, 0.02, 0.05), .3)
+    pts = []  # (x, y, z, radius): tail, two and a half coils, then up in an S to the head
+    for i in range(121):
+        f = i / 120; t = -.6 + f * 2 * math.pi * 2.75; r = 2.25 - .95 * f; pts.append((r * math.cos(t), r * .85 * math.sin(t), -1.75 + 1.45 * f, .06 + .42 * min(1, f * 2.4)))
+    x0, y0, z0, _ = pts[-1]; end = Vector((-.62, -1.2, 2.15)); a, b = Vector((x0, y0, z0)), Vector((x0 + .2, y0 + .6, z0 + 1.0)); c = Vector((.75, -.1, 2.25))
+    for i in range(1, 41):
+        f = i / 40; p = a * (1 - f) ** 3 + b * 3 * f * (1 - f) ** 2 + c * 3 * f * f * (1 - f) + end * f ** 3; pts.append((*p, .48 - .14 * f))
+    cu = bpy.data.curves.new("c", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 1; cu.bevel_resolution = 8; cu.use_fill_caps = True; sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1)
+    for q, (x, y, z, r) in zip(sp.points, pts): q.co = (x, y, z, 1); q.radius = r
+    o = bpy.data.objects.new("c", cu); bpy.context.collection.objects.link(o); cu.materials.append(skin); sp.use_smooth = True
+    h = end + Vector((-.22, -.38, -.02)); root = bpy.data.objects.new("h", None); bpy.context.collection.objects.link(root); have = set(bpy.data.objects)
+    ball(skin, 1, (0, -.10, .05), (.50, .74, .34)); ball(belly, 1, (0, -.12, -.10), (.44, .68, .24)); ball(skin, 1, (0, -.62, .02), (.33, .36, .23))
+    for s in (-1, 1): ball(eye_, .135, (s * .34, -.42, .22)); ball(pup, 1, (s * .385, -.52, .235), (.035, .05, .11)); ball(pup, .03, (s * .12, -.95, .08))
+    rod(tongue, (0, -.85, -.10), (0, -1.35, -.16), .035)
+    for s in (-1, 1): rod(tongue, (0, -1.34, -.16), (s * .16, -1.66, -.10), .03, .008)
+    for o in set(bpy.data.objects) - have: o.parent = root
+    root.location = h; root.rotation_euler = (math.radians(8), 0, math.radians(-38)); root.scale = (1.15,) * 3
+    three_lights(1.2); camera((-1.0, -14, 3.2), (-.1, 0, .25), 72)
+
+
+def cold_hand():
+    """An open hand: the warm red is left in the palm, the fingers are blue and white with frost."""
+    mb = bpy.data.metaballs.new("h"); mb.resolution = mb.render_resolution = .05; mb.threshold = .2; o = bpy.data.objects.new("h", mb); bpy.context.collection.objects.link(o)
+    def limb(a, b, r0, r1, n=14):
+        a, b = Vector(a), Vector(b)
+        for i in range(n): f = i / (n - 1); e = mb.elements.new(); e.co = a.lerp(b, f); e.radius = (r0 + (r1 - r0) * f) * 1.42; e.stiffness = 3
+    for (x0, x1, z1, r) in ((-.72, -1.02, 2.20, .27), (-.25, -.32, 2.62, .29), (.22, .30, 2.46, .28), (.66, .92, 1.86, .24)): limb((x0, 0, .55), (x1, -.05, z1), r, r * .84)
+    limb((.72, -.05, -.75), (1.78, -.25, .62), .36, .25)
+    for x, r in ((-.58, .42), (-.18, .45), (.22, .45), (.56, .40)): limb((x * .8, 0, -.95), (x, 0, .52), r, r * .9, 10)
+    limb((0, .02, -1.0), (0, .06, -2.3), .56, .54, 10); limb((-.18, .02, -1.0), (-.16, .06, -2.3), .5, .5, 10); limb((.18, .02, -1.0), (.16, .06, -2.3), .5, .5, 10)
+    m = mat("skin", (0.8, 0.2, 0.12), .5, bump=.12, scale=9); nt = m.node_tree; N = nt.nodes.new; L = nt.links.new
+    tc, sx, mr, rp = (N("ShaderNode" + k) for k in ("TexCoord", "SeparateXYZ", "MapRange", "ValToRGB")); L(tc.outputs["Object"], sx.inputs[0]); L(sx.outputs["Z"], mr.inputs["Value"])
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = -1.6, 2.8; e = rp.color_ramp.elements; e[0].color, e[1].color = (.80, .06, .02, 1), (.70, .88, 1, 1)
+    for q, col in ((.38, (.86, .20, .10, 1)), (.56, (.42, .22, .50, 1)), (.72, (.05, .25, .80, 1))): n = e.new(q); n.color = col
+    L(mr.outputs[0], rp.inputs[0]); L(rp.outputs[0], nt.nodes["Principled BSDF"].inputs["Base Color"]); mb.materials.append(m)
+    ice = mat("ice", (0.88, 0.95, 1.0), .25)
+    for x, z in ((-1.02, 2.20), (-.32, 2.62), (.30, 2.46), (.92, 1.86), (1.78, .62)):  # frost on the finger tips
+        for _ in range(26):
+            t, q = R.uniform(0, 6.28), R.uniform(.35, 1); r = .25; ball(ice, R.uniform(.018, .05), (x + r * q * math.cos(t), -.10 - r * math.sqrt(max(0, 1 - q * q)), z - .12 + r * q * math.sin(t)), seg=8)
+    three_lights(.9, (1, .92, .85)); camera((0, -14, .1), (.15, 0, .05), 78)
+
+
+def tap():
+    """A water tap with one last drop."""
+    steel, red = mat("s", (0.80, 0.58, 0.24), .22, 1.0), mat("r", (0.75, 0.03, 0.03), .3); drop = mat("d", (0.10, 0.45, 0.95), .06, emit=.5)
+    F = (math.pi / 2, 0, 0); cyl(steel, .95, .22, (2.5, 0, .7), (0, math.pi / 2, 0), bevel=.05); cyl(steel, .46, 2.9, (1.1, 0, .7), (0, math.pi / 2, 0)); cyl(steel, .62, .35, (1.9, 0, .7), (0, math.pi / 2, 0), bevel=.05, v=6)
+    P = [(0, .7), (-.7, .7), (-1.35, .5), (-1.62, -.05), (-1.66, -.75)]; cu = bpy.data.curves.new("c", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = .44; cu.bevel_resolution = 12; sp = cu.splines.new("NURBS"); sp.points.add(len(P) - 1); sp.use_endpoint_u = True; sp.order_u = 4
+    for q, p in zip(sp.points, P): q.co = (p[0], 0, p[1], 1)
+    co = bpy.data.objects.new("c", cu); bpy.context.collection.objects.link(co); cu.materials.append(steel); cyl(steel, .54, .28, (-1.66, 0, -.80), bevel=.06); cyl(mat("k", (0, 0, 0), .8), .36, .04, (-1.66, 0, -.945))
+    ball(steel, .66, (.35, 0, .72)); cyl(steel, .40, .8, (.35, 0, 1.4), r2=.3); cyl(steel, .46, .2, (.35, 0, 1.35), bevel=.04, v=6); rod(steel, (.35, 0, 1.7), (.35, 0, 2.2), .13)
+    ring(red, .80, .15, (.35, 0, 2.25), (math.radians(14), 0, 0)); ball(red, .24, (.35, 0, 2.27))
+    for i in range(4): t = math.pi * i / 2 + .5; rod(red, (.35, 0, 2.25), (.35 + .8 * math.cos(t), .8 * math.sin(t), 2.25 + .2 * math.sin(t)), .085)
+    prof = [(.01, 1.0)] + [(.36 * math.sin(math.pi * f) * f ** .9 * 1.22 + .008, 1.0 - 1.15 * f) for f in [i / 40 for i in range(1, 40)]] + [(.01, -.15)]
+    o = lathe(drop, prof[::-1]); o.location = (-1.66, 0, -2.25); ball(mat("h", (1, 1, 1), .1, emit=4), .06, (-1.79, -.36, -1.98), (.8, .4, 1.5))
+    three_lights(1.2); camera((-1.5, -14, 1.6), (.3, 0, .08), 74)
+
+
+def helmet():
+    """A space helmet with a gold visor and a crack in it."""
+    white, grey, gold = mat("w", (0.88, 0.88, 0.87), .35), mat("g", (0.32, 0.33, 0.36), .4, .7), mat("v", (1.0, 0.50, 0.06), .09, .85, emit=.16); red, crack = mat("r", (0.75, 0.03, 0.03), .4), mat("c", (0.95, 0.97, 1.0), .6, emit=1.4)
+    ball(white, 2.0, (0, 0, .2), (1, 1, 1.02), seg=128); ball(grey, 1, (0, -.58, .22), (1.66, 1.54, 1.40), seg=128); ball(gold, 1, (0, -.70, .22), (1.52, 1.52, 1.26), seg=128)
+    for s in (-1, 1): cyl(grey, .56, .36, (s * 1.98, .1, .15), (0, math.pi / 2, 0), bevel=.08); cyl(red, .34, .2, (s * 2.18, .1, .15), (0, math.pi / 2, 0), bevel=.06)
+    cyl(grey, 1.45, .30, (0, 0, -1.72), bevel=.06); cyl(white, 1.62, .34, (0, 0, -2.0), bevel=.1); box(red, (.34, .3, 1.5), (0, -.02, 2.05), (0, 0, 0), .1)
+    box(white, (.55, .5, .36), (-1.45, -.75, 1.55), (0, math.radians(-28), 0), .07); ball(mat("l", (0.9, 0.95, 1), emit=12), .15, (-1.45, -1.05, 1.55), (1, .4, 1))
+    at = lambda x, z: Vector((x, -.70 - 1.525 * math.sqrt(max(0, 1 - (x / 1.525) ** 2 - ((z - .22) / 1.265) ** 2)), z)); c = (.42, .55)
+    for i in range(8):  # cracks run from one point
+        t = 2 * math.pi * i / 8 + R.uniform(-.2, .2); x, z = c; w = .034
+        for _ in range(R.randint(3, 6)):
+            t += R.uniform(-.45, .45); x1, z1 = x + .19 * math.cos(t), z + .19 * math.sin(t)
+            if (x1 / 1.45) ** 2 + ((z1 - .22) / 1.2) ** 2 > 1: break
+            rod(crack, at(x, z), at(x1, z1), w, w * .75, 6); x, z, w = x1, z1, w * .75
+    light((-5, -7, 6), 1100, 2.5, (1, .95, .88)); light((6, -2, 3), 700, 2, (.35, .6, 1)); light((-6, 5, 2), 500, 2, (.45, .65, 1)); light((3, -9, -4), 500, 5, (.9, .35, .15)); camera((-3.6, -13, 1.2), (0, 0, .05), 80)
+
+
+def prism():
+    """White light goes into a glass prism and comes out as a rainbow."""
+    ang = lambda k: 2 * math.pi * k / 3 + math.pi / 2; T = [(1.7 * math.cos(ang(k)), 1.7 * math.sin(ang(k))) for k in range(3)]
+    glass = bpy.data.materials.new("g"); glass.use_nodes = True; nt = glass.node_tree; nt.nodes.clear(); N = nt.nodes.new; L = nt.links.new
+    em, tr, gl, m1, m2, lw, out = (N("ShaderNode" + k) for k in ("Emission", "BsdfTransparent", "BsdfGlossy", "MixShader", "MixShader", "LayerWeight", "OutputMaterial"))
+    em.inputs[0].default_value = (.30, .55, .95, 1); em.inputs[1].default_value = .55; tr.inputs[0].default_value = (.75, .88, 1, 1); gl.inputs["Roughness"].default_value = .05; m1.inputs[0].default_value = .55; lw.inputs["Blend"].default_value = .3
+    L(em.outputs[0], m1.inputs[1]); L(tr.outputs[0], m1.inputs[2]); L(lw.outputs["Facing"], m2.inputs[0]); L(m1.outputs[0], m2.inputs[1]); L(gl.outputs[0], m2.inputs[2]); L(m2.outputs[0], out.inputs["Surface"])
+    def slab(m, poly, y0, y1):
+        me = bpy.data.meshes.new("p"); n = len(poly); me.from_pydata([(x, y, z) for y in (y0, y1) for x, z in poly], [], [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)])
+        o = bpy.data.objects.new("p", me); bpy.context.collection.objects.link(o); me.materials.append(m); return o
+    slab(glass, T, -.55, .55); edge = mat("e", (0.75, 0.9, 1.0), .2, emit=2.2)
+    for y in (-.55, .55):
+        for k in range(3): a, b = T[k], T[(k + 1) % 3]; rod(edge, (a[0], y, a[1]), (b[0], y, b[1]), .035); ball(edge, .036, (a[0], y, a[1]), seg=16)
+    for a in T: rod(edge, (a[0], -.55, a[1]), (a[0], .55, a[1]), .035)
+    beam = mat("w", (1, 1, 1), emit=5); slab(beam, [(-2.6, -.50), (-.70, .12), (-.70, .26), (-2.6, -.36)], -.06, .06)
+    cols = [(1, .02, .02), (1, .28, .0), (1, .80, .0), (.05, .80, .08), (.0, .35, 1), (.10, .05, .85), (.42, .02, .85)]
+    for i, c in enumerate(cols):  # red bends least, so it is on top
+        a0, a1, b0, b1 = .34 - .055 * i, .34 - .055 * (i + 1), .85 - .33 * i, .85 - .33 * (i + 1); slab(mat(f"c{i}", c, emit=2.0), [(.74, a1), (2.75, b1), (2.75, b0), (.74, a0)], -.05, .05)
+        slab(mat(f"d{i}", c, emit=.9), [(-.70, .19), (.74, a1), (.74, a0)], -.02, .02)
+    three_lights(.8); camera((-1.2, -14, 1.0), (.05, 0, .05), 86)
+
+
+def movie_camera():
+    """An old film camera with two reels on a tripod."""
+    body, dark, steel = mat("b", (0.10, 0.11, 0.13), .4, .3, bump=.15, scale=30), mat("d", (0.02, 0.02, 0.022), .35), mat("s", (0.78, 0.78, 0.80), .2, 1.0); reel, glass, red = mat("r", (0.72, 0.52, 0.20), .25, 1.0), mat("g", (0.05, 0.16, 0.42), .04, .3), mat("l", (1.0, 0.02, 0.02), emit=6)
+    F = (math.pi / 2, 0, 0); X = (0, math.pi / 2, 0); box(body, (2.7, 1.25, 1.7), (.35, 0, -.35), bevel=.1); box(steel, (2.72, 1.27, .08), (.35, 0, -.02), bevel=.01)
+    for x, z, r in ((-.42, 1.42, 1.02), (1.42, 1.30, .92)):
+        cyl(reel, r, .1, (x, -.34, z), F, bevel=.02); cyl(reel, r, .1, (x, .34, z), F, bevel=.02); cyl(dark, r * .84, .58, (x, 0, z), F); ring(steel, r, .05, (x, -.38, z), F); cyl(steel, .2, .2, (x, -.42, z), F, bevel=.03)
+        for k in range(5): t = 2 * math.pi * k / 5 + .3; cyl(dark, r * .235, .04, (x + r * .58 * math.cos(t), -.385, z + r * .58 * math.sin(t)), F)
+    cyl(steel, .56, .3, (-1.12, 0, -.35), X, bevel=.03); cyl(dark, .50, .8, (-1.55, 0, -.35), X, bevel=.04); cyl(steel, .55, .12, (-1.6, 0, -.35), X); cyl(dark, .78, .5, (-2.12, 0, -.35), X, r2=.52); ball(glass, .5, (-2.12, 0, -.35), (.4, 1, 1))
+    box(dark, (.9, .4, .34), (2.0, -.2, .15), bevel=.05); cyl(dark, .26, .2, (2.5, -.2, .15), X); ball(red, .09, (-.75, -.66, -.72)); cyl(steel, .3, .1, (1.1, -.66, -.55), F, bevel=.02); rod(steel, (1.1, -.72, -.55), (1.5, -.82, -.85), .05); ball(dark, .1, (1.5, -.88, -.85))
+    cyl(steel, .42, .3, (.35, 0, -1.33), bevel=.04)
+    for x, y in ((-1.15, -.5), (1.85, -.5), (.4, 1.4)): rod(dark, (.35, 0, -1.4), (x, y, -3.0), .11, .07); ball(steel, .1, (x, y, -3.0))
+    three_lights(1.6); camera((-4.6, -14, 1.2), (0, 0, -.25), 70)
+
+
+def voyager_away():
+    """The same Voyager from behind, flying away from us: the back of the dish and the ten-sided body."""
+    voyager(); root = bpy.data.objects["root"]; root.rotation_euler = (math.radians(62), math.radians(28), math.radians(200))
+    light((-7, -5, -2), 500, 3, (.45, .40, 1.0)); light((0, -9, 7), 700, 4)
+
+
+MODELS = dict(eye=eye, hourglass=hourglass, microwave=microwave, plate=plate, snake=snake, cold_hand=cold_hand, tap=tap, helmet=helmet, prism=prism, movie_camera=movie_camera,
+              voyager_away=voyager_away, moon=moon, moons=moons, earth_core=earth_core, sun=sun, lighthouse=lighthouse, clock=clock, colosseum=colosseum, loaf=loaf, tree=tree, voyager=voyager, zipper=zipper, anglerfish=anglerfish)
 
 
 def main(argv):

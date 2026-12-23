@@ -5,7 +5,8 @@
  "topic": "psychology and memory",
  "pattern": "why_people",
  "hook_text": "YOUR MEMORY IS EDITING ITSELF",
- "thumb_text": "Your Memory Is Lying",
+ "thumb_text": "NOT A RECORDING",
+ "thumb_subject": "movie_camera",
  "hook": "Every time you remember something, your brain rebuilds it, and it can change it a little. Scientists have led some adults to remember childhood events that never happened, with a few conversations. One witness, completely sure of what she saw, sent an innocent man to prison. So how much of what you remember actually happened?",
  "description": "Memory does not work like a video recording. This video explains the experiments that proved it, from a single word that changed what people saw in a car crash to a fake childhood trip to a shopping mall, a real wrongful conviction, and why a memory that rewrites itself might be a feature, not a bug.",
  "chapters": [

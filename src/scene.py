@@ -34,12 +34,16 @@ def dim(lk):
 
 
 def grab(clip, out):
-    """Full-frame W x H still of a clip at 2 s (its start if it is shorter)."""
+    """Full-frame W x H still of a clip at 2 s (its start if it is shorter). ffmpeg 6 ends without an error when there is no frame at
+    2 s, ffmpeg 8 (Ubuntu 26.04, the GitHub runners) with one: only a clip without any still raises."""
+    Path(out).unlink(missing_ok=True); err = ""
     for at in ("2", "0"):
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", at, "-i", str(clip), "-frames:v", "1",
-                        "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", str(out)], check=True, timeout=90)
-        if Path(out).exists(): break
-    return out
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", at, "-i", str(clip), "-frames:v", "1",
+                        "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", str(out)],
+                           capture_output=True, text=True, timeout=90)
+        if r.returncode == 0 and Path(out).exists(): return out
+        err = r.stderr.strip()[-200:]
+    raise RuntimeError(f"no still from {Path(clip).name}: {err}")
 
 
 def pinned_frame(clips, out):
