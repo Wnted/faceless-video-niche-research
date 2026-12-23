@@ -6,7 +6,7 @@
  "hook_text": "THE MOON COMES CLOSER",
  "pattern": "what_if",
  "hook_visual": "giant moon over earth",
- "claim": "If the Moon came within about 11,000 miles Earth's gravity would tear it apart into a ring",
+ "claim": "If the Moon came within about 11,000 miles Earth's gravity would start to tear it apart",
  "lines": [
   {
    "text": "At half the distance, it looks twice as wide, and it pulls the tides eight times harder.",
@@ -117,6 +117,7 @@
   "by": "another session, not the writer (every source page or paper opened on 2026-12-23)",
   "note": "Slate, Universe Today, ESA and Live Science could not be opened and were replaced. 11,000 miles is the limit for a loosely held Moon; a rigid one would last to about 5,900 miles, so keep 'about' and 'starts to'. 'A bright arch across the night sky' was cut: no opened page says it. The real Moon is moving away by about an inch a year.",
   "changed": [
+   "claim: 'would tear it apart into a ring' -> 'would start to tear it apart'",
    "line 6: 'this way, from a moon that came closer and closer' -> 'in a similar way, from a moon that strayed too close'",
    "line 3: 'By now, the tides are massive floods, and the pull is stressing the rock under our feet.' -> 'The tides are now pulled a thousand times harder. The sea floods far inland, and even the solid ground heaves up and down.'",
    "line 3: 'MASSIVE FLOODS' -> '1,000X TIDES'",
