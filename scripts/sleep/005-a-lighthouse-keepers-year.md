@@ -2,7 +2,8 @@
 order: 92
 title: One Year as a Lighthouse Keeper in the 1800s | {length} History Documentary for Sleep
 alt_title: Life Inside a Lighthouse in the 1800s | {length} History Documentary for Sleep
-thumb_text: LIGHTHOUSE KEEPER
+thumb_text: AWAKE ALL NIGHT
+thumb_subject: lighthouse
 intro: For most of its history, a lighthouse needed someone to stay awake. Tonight that someone will do the watching, winding the clockwork and tending the flame, while the sea moves below.
 intro_visual: lighthouse at dusk
 tags: lighthouse, lighthouse keeper, fresnel lens, victorian era, maritime history, history documentary, sea, history for sleep

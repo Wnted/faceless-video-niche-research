@@ -11,8 +11,9 @@ script of the other style than the last upload, else the first one left. Optiona
 the facts Shorts): never made outside that window, and inside it a dated script goes first, whatever its order or style.
 Second fact check: a script whose "fact_check" says pass 1 waits (needs_check) until another session has opened the sources and
 set pass 2 and "by". A script without a "fact_check" field is not held back.
-Thumbnail: thumbs.py style picked by the "thumb_style" arm (words_portrait uses the script's thumb_text); the title card below is the fallback.
-Its picture is the first still of the video, or a frame of the script's "thumb_clips" (specs as in clip_source.py, first that works).
+Thumbnail: thumbs.py style "subject": the script's "thumb_subject" (a picture in assets/thumb_subjects) or else a frame of its
+"thumb_clips" (specs as in clip_source.py, first that works), with "thumb_text" (0-3 words). A --dry or --test run stops at the start
+when a script has neither; a live run uses the old words_portrait style over the first still of the video and logs a warning.
 """
 import argparse, datetime as dt, json, random, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -20,7 +21,7 @@ import numpy as np
 from PIL import ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
-import facts, render as R
+import facts, thumbs, render as R
 from make_video import tts_factory
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -94,6 +95,8 @@ def main():
         if sc and needs_check(sc): sc = None  # also when it was named with --id
     if not sc:
         print("no unused explained scripts - skipping this run"); return
+    strict = a.test or a.dry
+    if strict: thumbs.check_subject(sc.get("thumb_subject") or sc.get("thumb_clips"), sc.get("thumb_text"))  # now, not after the render
     is_scene = sc.get("style") == "scene"
     chs = sc["chapters"][:2] if a.test else sc["chapters"]
     seed = random.randrange(10**9); rng = random.Random(seed); voice = rng.choice(VOICES)
@@ -121,17 +124,9 @@ def main():
     mp4, jpg = out / f"{base}.mp4", out / f"{base}.jpg"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     "-movflags", "+faststart", str(mp4)], check=True)
-    thumb_style = None
-    if sc.get("thumb_clips"):
-        import scene
-        clean = scene.pinned_frame(sc["thumb_clips"], tmp / "thumb-clip.jpg") or clean
-    try:
-        import thumbs
-        thumb_style = thumbs.pick_style(rng, "facts")  # arm: CTR decides the style over time
-        if not thumbs.safe_make(jpg, sc.get("thumb_text") or sc["title"], thumb_style, mp4, None, seed, tmp, thumb_text=sc.get("thumb_text"), frame=clean):
-            thumb_style = None
-    except Exception as e:
-        print("thumbs.py failed:", str(e)[:200]); thumb_style = None
+    thumb_style = thumbs.try_subject(jpg, sc.get("thumb_subject") or sc.get("thumb_clips"), sc.get("thumb_text"), tmp, strict=strict)
+    if not thumb_style:  # live run without a subject: the old style, never lose the upload
+        thumb_style = thumbs.safe_make(jpg, sc.get("thumb_text") or sc["title"], thumbs.pick_style(), mp4, None, seed, tmp, thumb_text=sc.get("thumb_text"), frame=clean)
     if not thumb_style: thumbnail(jpg, sc.get("thumb_text") or sc["title"], np.random.default_rng(seed))
     cr = facts.credit(); tags, hashes = labels(sc)
     desc = (sc.get("description", sc["hook"]) + "\n\nChapters:\n" + "\n".join(f"{ts(s)} {h}" for s, h in chapters)
