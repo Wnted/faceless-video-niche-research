@@ -1,0 +1,560 @@
+{
+ "animals-01": {
+  "pick": "Beaver",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e9f3f2c0b1b4",
+  "date": "2026-12-22",
+  "q": "Which animal builds dams across streams?"
+ },
+ "animals-02": {
+  "pick": "They cough up their own meal",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "They regurgitate blood to share with roostmates.",
+  "hash": "a3a8ff7e0a83",
+  "date": "2026-12-22",
+  "q": "How do vampire bats feed a hungry roostmate?",
+  "history": [
+   {
+    "pick": "Blood",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "The word 'vampire' gives the answer away.",
+    "hash": "cb0539432f48",
+    "date": "2026-12-22",
+    "q": "What do vampire bats drink?"
+   }
+  ]
+ },
+ "animals-03": {
+  "pick": "On his feet",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e9d852808b88",
+  "date": "2026-12-22",
+  "q": "Where does a male emperor penguin keep his egg?"
+ },
+ "animals-04": {
+  "pick": "Cool it down",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Blood vessels in the ears release heat, helped by flapping.",
+  "hash": "df73b11d6984",
+  "date": "2026-12-22",
+  "q": "What do an elephant's huge ears do besides hearing?",
+  "history": [
+   {
+    "pick": "To cool down",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "'On a hot day' gives the answer away.",
+    "hash": "d917d0e44fa3",
+    "date": "2026-12-22",
+    "q": "Why does an elephant flap its ears on a hot day?"
+   }
+  ]
+ },
+ "animals-05": {
+  "pick": "Tail",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1da07072f900",
+  "date": "2026-12-22",
+  "q": "Which body part can many lizards drop and grow back?"
+ },
+ "animals-06": {
+  "pick": "Moth",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Strictly, life starts as an egg, but no other option has a caterpillar stage.",
+  "hash": "0bf8661f2122",
+  "date": "2026-12-22",
+  "q": "Which insect starts life as a caterpillar?"
+ },
+ "animals-07": {
+  "pick": "Bat",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "694008e13ee6",
+  "date": "2026-12-22",
+  "q": "Which animal sleeps hanging upside down by its toes?"
+ },
+ "animals-08": {
+  "pick": "With a scent trail",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4a61e47f67cc",
+  "date": "2026-12-22",
+  "q": "How do many ants lead nestmates to food?"
+ },
+ "animals-09": {
+  "pick": "Silk threads",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4fe78d3ae67d",
+  "date": "2026-12-22",
+  "q": "What do small spiders use to sail through the air?"
+ },
+ "animals-10": {
+  "pick": "Eucalyptus leaves",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d912125c036b",
+  "date": "2026-12-22",
+  "q": "What do koalas mostly eat?"
+ },
+ "animals-11": {
+  "pick": "To pick up scents",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "40f6023803ea",
+  "date": "2026-12-22",
+  "q": "Why does a snake flick out its tongue?"
+ },
+ "animals-12": {
+  "pick": "Sea otter",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4c89f0ea6536",
+  "date": "2026-12-22",
+  "q": "Which sea animal uses tools to crack open shells?"
+ },
+ "animals-13": {
+  "pick": "A mirror-like layer",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The tapetum lucidum reflects light, so some light must be present; the eyes do not shine in total darkness.",
+  "hash": "c810d267c75e",
+  "date": "2026-12-22",
+  "q": "What makes a cat's eyes shine in the dark?"
+ },
+ "animals-14": {
+  "pick": "They dance",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e34fb7797f5a",
+  "date": "2026-12-22",
+  "q": "How do honeybees tell each other where food is?"
+ },
+ "animals-15": {
+  "pick": "It spits water",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6646210f2065",
+  "date": "2026-12-22",
+  "q": "How does an archerfish knock insects off leaves?"
+ },
+ "animals-16": {
+  "pick": "Mexico",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "True of the eastern North American population; many western monarchs winter in California, which is not an option.",
+  "hash": "cac8d4b0c106",
+  "date": "2026-12-22",
+  "q": "Where do millions of monarch butterflies fly each fall?"
+ },
+ "animals-17": {
+  "pick": "Cuckoo",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "True of many cuckoo species, not all.",
+  "hash": "c6accec50b97",
+  "date": "2026-12-22",
+  "q": "Which bird lays its eggs in other birds' nests?"
+ },
+ "animals-18": {
+  "pick": "Salmon",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "127eabeb6c09",
+  "date": "2026-12-22",
+  "q": "Which fish swims from the sea back to its birth river?"
+ },
+ "animals-19": {
+  "pick": "Oil from their own body",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Carotenoid-tinted preen oil. The shrimp and algae options are tempting because diet colors the feathers, but they are not spread on.",
+  "hash": "11a9599212d5",
+  "date": "2026-12-22",
+  "q": "What do flamingos spread on their feathers to look redder?"
+ },
+ "animals-20": {
+  "pick": "Each takes its own sample",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e5e16cd0ecce",
+  "date": "2026-12-22",
+  "q": "What do a dog's two nostrils do when it sniffs?"
+ },
+ "animals-21": {
+  "pick": "Millions of tiny hairs",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "718a05f4fa20",
+  "date": "2026-12-22",
+  "q": "What lets a gecko's toes grip a smooth wall?"
+ },
+ "animals-22": {
+  "pick": "Red and green",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "34db080d48e2",
+  "date": "2026-12-22",
+  "q": "Which two colors does a dog mix up?"
+ },
+ "animals-23": {
+  "pick": "Sweet",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a752abc4aa67",
+  "date": "2026-12-22",
+  "q": "Which taste are cats unable to enjoy?"
+ },
+ "animals-24": {
+  "pick": "Earth's magnetic field",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0d28dd5593ef",
+  "date": "2026-12-22",
+  "q": "What do sea turtles sense to find their home beach?"
+ },
+ "animals-25": {
+  "pick": "Their faces",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "54e23f460ea1",
+  "date": "2026-12-22",
+  "q": "What do crows remember about people who trap them?"
+ },
+ "animals-26": {
+  "pick": "It stops completely",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "'Frozen' hints at the answer.",
+  "hash": "3cee37a12570",
+  "date": "2026-12-22",
+  "q": "What does a wood frog's heart do while the frog is frozen?"
+ },
+ "animals-27": {
+  "pick": "While flying",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1692e8b6ed0c",
+  "date": "2026-12-22",
+  "q": "How do frigatebirds sleep on trips of many days at sea?"
+ },
+ "animals-28": {
+  "pick": "Hippo",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Hippos are semi-aquatic, but they are normally counted as land animals.",
+  "hash": "0eab415dad3b",
+  "date": "2026-12-22",
+  "q": "Which land animal is the closest living relative of whales?"
+ },
+ "animals-29": {
+  "pick": "Hot chemicals",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7ea688e7f2f0",
+  "date": "2026-12-22",
+  "q": "What does a bombardier beetle spray at attackers?"
+ },
+ "animals-30": {
+  "pick": "Her front feet",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "bc2dc22feb82",
+  "date": "2026-12-22",
+  "q": "What does a female swallowtail butterfly taste leaves with?"
+ },
+ "animals-31": {
+  "pick": "Body heat",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3ac416418f35",
+  "date": "2026-12-22",
+  "q": "What do the pits on a rattlesnake's face detect?"
+ },
+ "animals-32": {
+  "pick": "Chirp",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The chirps are ultrasonic, so people cannot hear them unaided.",
+  "hash": "50ad1d64abbe",
+  "date": "2026-12-22",
+  "q": "What do rats do when people tickle them?"
+ },
+ "animals-33": {
+  "pick": "At the tips of its arms",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "'It has none' is a common misconception, and the question wording already implies that eyes exist.",
+  "hash": "a88ee0b9f3ec",
+  "date": "2026-12-22",
+  "q": "Where are a starfish's eyes?"
+ },
+ "animals-34": {
+  "pick": "Its arms",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The suckers on the arms have chemical-sensing receptors.",
+  "hash": "e9c445d2e3f0",
+  "date": "2026-12-22",
+  "q": "Besides its mouth, what can an octopus taste with?",
+  "history": [
+   {
+    "pick": "Its arms",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "Specifically the suckers on the arms. 'Touches' hints at the answer.",
+    "hash": "222cc6f9738a",
+    "date": "2026-12-22",
+    "q": "Which part of an octopus can taste whatever it touches?"
+   }
+  ]
+ },
+ "animals-35": {
+  "pick": "Half its brain stays awake",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ecb8eed59404",
+  "date": "2026-12-22",
+  "q": "How does a dolphin keep breathing while it sleeps?"
+ },
+ "animals-36": {
+  "pick": "A collapsing bubble",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "'Two claws colliding' is a common misconception; one claw snaps shut and the cavitation bubble makes the sound.",
+  "hash": "e58271f41888",
+  "date": "2026-12-22",
+  "q": "What makes a snapping shrimp's loud snap?"
+ },
+ "animals-37": {
+  "pick": "It releases slime",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e042d4413d54",
+  "date": "2026-12-22",
+  "q": "How does a hagfish fight off a biting fish?"
+ },
+ "animals-38": {
+  "pick": "The nest's temperature",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "538568e0ce6a",
+  "date": "2026-12-22",
+  "q": "What decides if an alligator hatches male or female?"
+ },
+ "animals-39": {
+  "pick": "Sloth",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Manatees also break the rule but are not an option.",
+  "hash": "34516e9408cb",
+  "date": "2026-12-22",
+  "q": "Which animal breaks the mammal rule of seven neck bones?"
+ },
+ "animals-40": {
+  "pick": "Cuttlefish",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Chameleon is a strong lure, but chameleons have good color vision.",
+  "hash": "7bfdf0386fe6",
+  "date": "2026-12-22",
+  "q": "Which master of color disguise is color blind?"
+ },
+ "animals-41": {
+  "pick": "Their web",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Orb weavers use webs as an extended eardrum. [fix pass, separate Claude process that saw only the blind print]",
+  "hash": "70e197d50953",
+  "date": "2026-12-22",
+  "q": "What do some spiders use as a giant ear?",
+  "history": [
+   {
+    "pick": "Its web",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "'Orb-weaving' hints at the answer.",
+    "hash": "e0d5c4f71a45",
+    "date": "2026-12-22",
+    "q": "What does an orb-weaving spider use as a giant ear?"
+   },
+   {
+    "pick": "Its web",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "Orb-weavers have been shown to detect airborne sound through their webs.",
+    "hash": "3076f5f72a84",
+    "date": "2026-12-22",
+    "q": "What do some spiders use as a giant ear?"
+   }
+  ]
+ },
+ "animals-42": {
+  "pick": "Blue",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Gold is the summer color.",
+  "hash": "ff0c85fed477",
+  "date": "2026-12-22",
+  "q": "What color does a reindeer's eye reflector turn in winter?"
+ },
+ "animals-43": {
+  "pick": "The Milky Way",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "f644258fad29",
+  "date": "2026-12-22",
+  "q": "What do some dung beetles steer by on dark nights?"
+ },
+ "animals-44": {
+  "pick": "Greenland shark",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Estimated at roughly 270 years or more, ahead of giant tortoises at around 190.",
+  "hash": "ba20e677e296",
+  "date": "2026-12-22",
+  "q": "Which of these animals can live the longest?"
+ },
+ "animals-45": {
+  "pick": "18 minutes",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "They survive about 5 hours or more at 5% oxygen, so '6 hours' could tempt people, but not at zero oxygen.",
+  "hash": "a09444cda459",
+  "date": "2026-12-22",
+  "q": "How long can a naked mole-rat survive with zero oxygen?"
+ },
+ "animals-46": {
+  "pick": "In its liver",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a4d8bf500ece",
+  "date": "2026-12-22",
+  "q": "Where does a resting glassfrog hide its red blood cells?"
+ },
+ "animals-47": {
+  "pick": "In four-second naps",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "81452b6fc030",
+  "date": "2026-12-22",
+  "q": "How do nesting chinstrap penguins get their sleep?"
+ },
+ "animals-48": {
+  "pick": "They let their bodies go cold",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "96dc4f36e3fe",
+  "date": "2026-12-22",
+  "q": "How do high Andean hummingbirds save energy at night?"
+ },
+ "animals-49": {
+  "pick": "Dig",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "'Block bites' is the intuitive lure, but the leading hypothesis for early relatives such as Eunotosaurus is digging; 'likely' covers the uncertainty.",
+  "hash": "0e2816681375",
+  "date": "2026-12-22",
+  "q": "What did wide ribs likely help early turtle relatives do?"
+ },
+ "animals-50": {
+  "pick": "They release urine",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6ee56a9f6d72",
+  "date": "2026-12-22",
+  "q": "How do spiny lobsters show rivals who is boss?"
+ }
+}

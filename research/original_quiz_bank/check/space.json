@@ -1,0 +1,644 @@
+{
+ "space-01": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/moon/moonlight/",
+  "evidence": "NASA says the Moon reflects only about a tenth of the sunlight that hits it and absorbs the rest; moonlight itself is reflected sunlight.",
+  "note": "",
+  "hash": "e4c16c7b22f9",
+  "date": "2026-12-22",
+  "q": "Why does the Moon shine at night?"
+ },
+ "space-02": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/saturn/facts/",
+  "evidence": "The ring particles mostly range from tiny, dust-sized icy grains to chunks as big as a house. A few particles are as large as mountains.",
+  "note": "The facts page calls the particles chunks of ice and rock coated with dust; the 'primarily water ice' wording came from other NASA pages in the same search results.",
+  "hash": "7ee3792914d0",
+  "date": "2026-12-22",
+  "q": "What are Saturn's rings mostly made of?"
+ },
+ "space-03": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://spaceplace.nasa.gov/what-is-gravity/en/",
+  "evidence": "NASA Space Place pages say the Sun's gravity makes the planets orbit around it and holds the solar system together.",
+  "note": "The search summary gave the straight-line claim for an Earth-orbiting satellite without gravity, not for Earth itself, and did not say which Space Place page it came from (https://spaceplace.nasa.gov/orbits/en/ was also in the results). Applying it to Earth follows from Newton's first law, which the summary also cites.",
+  "hash": "daf5143738fb",
+  "date": "2026-12-22",
+  "q": "Which force keeps Earth circling the Sun?"
+ },
+ "space-04": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Have_we_been_wrong_about_why_Mars_is_red",
+  "evidence": "ESA notes that iron in Mars's rocks reacted with water and oxygen, and wind then spread the eroded dust across the planet.",
+  "note": "The 2025 study debates which iron oxide it is (ferrihydrite or hematite); both count as rust, so the answer stands.",
+  "hash": "f668dd673115",
+  "date": "2026-12-22",
+  "q": "What gives Mars its red color?"
+ },
+ "space-05": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://gracefo.jpl.nasa.gov/news/5/what-is-gravity/",
+  "evidence": "If the Sun ceased to exist, it would be about 8 minutes before Earth would stop being bathed in sunlight.",
+  "note": "",
+  "hash": "76b86bcd0dcb",
+  "date": "2026-12-22",
+  "q": "How long does sunlight take to reach Earth?"
+ },
+ "space-06": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/",
+  "evidence": "NASA excerpts: when meteoroids enter Earth's atmosphere at high speed and burn up they are called meteors, also referred to as 'shooting stars'; 'That bright streak is not actually the rock, but rather the glowing hot air'; meteoroids are 'typically pebble-sized, but could be a little smaller or a little larger'.",
+  "note": "The search summary combined several NASA pages without tying each quote to a URL. The given source (asteroid-or-meteor) did not appear in the results, so the NASA meteor facts page is given for the answer. The size and glowing-air claims are supported by the NASA-restricted results, but the exact page is not confirmed. A passing comet, a dying star and a falling satellite are not defensible as the usual cause. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "01bf3e7ac64a",
+  "date": "2026-12-22",
+  "q": "What is a shooting star usually?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://spaceplace.nasa.gov/asteroid-or-meteor/en/",
+    "evidence": "That bright streak is not actually the rock, but rather the glowing hot air as the hot rock zips through the atmosphere.",
+    "note": "The pebble size was not shown for the given source. A separate general search says most meteors are between a grain of sand and a small pebble, so 'pebble' is at the upper end; 'pebble-sized or smaller' would be safer. Other sources say vaporized rock also contributes to the glow, a harmless simplification here.",
+    "hash": "78e2d31c24c6",
+    "date": "2026-12-22",
+    "q": "What is a shooting star usually?"
+   },
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/",
+    "evidence": "NASA excerpts: when meteoroids enter Earth's atmosphere at high speed and burn up they are called meteors, also referred to as 'shooting stars'; 'That bright streak is not actually the rock, but rather the glowing hot air'; meteoroids are 'typically pebble-sized, but could be a little smaller or a little larger'.",
+    "note": "The search summary combined several NASA pages without tying each quote to a URL. The given source (asteroid-or-meteor) did not appear in the results, so the NASA meteor facts page is given for the answer. The size and glowing-air claims are supported by the NASA-restricted results, but the exact page is not confirmed. A passing comet, a dying star and a falling satellite are not defensible as the usual cause.",
+    "hash": "542561fc71af",
+    "date": "2026-12-22",
+    "q": "What is a shooting star usually?"
+   }
+  ]
+ },
+ "space-07": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.nasa.gov/centers-and-facilities/goddard/jupiters-great-red-spot-a-swirling-mystery/",
+  "evidence": "NASA pages in the search results describe the Great Red Spot as a storm large enough to swallow Earth, 1.3 times as wide as Earth, observed for at least 150 years.",
+  "note": "The summary did not tie each figure to a specific NASA page. The spot is shrinking; the width figures found (about 10,000 to 10,250 miles) still exceed Earth's diameter, but no 2025-2026 measurement was found.",
+  "hash": "e19c3273667f",
+  "date": "2026-12-22",
+  "q": "What is Jupiter's Great Red Spot?"
+ },
+ "space-08": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://spaceplace.nasa.gov/total-solar-eclipse/en/",
+  "evidence": "The Sun is about 400 times wider than the Moon and also about 400 times farther away, which makes the Sun and the Moon appear almost exactly the same size in our sky.",
+  "note": "Both 400 figures are approximate, and the apparent sizes are nearly rather than exactly equal; this is harmless simplification.",
+  "hash": "4f473d00de5f",
+  "date": "2026-12-22",
+  "q": "What blocks the Sun during a total solar eclipse?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/faq/",
+    "evidence": "The Sun is approximately 400 times wider than the Moon, but it is also approximately 400 times farther away, so they appear to be the same size in our sky.",
+    "note": "The search summary attributes this to NASA's eclipse FAQ, so that page is given instead of the original source, which also appeared in the results. The why line means apparent size; 'they look the same size' would be clearer.",
+    "hash": "bbdb16226bb3",
+    "date": "2026-12-22",
+    "q": "What blocks the Sun during a total solar eclipse?"
+   }
+  ]
+ },
+ "space-09": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://spaceplace.nasa.gov/comets/en/",
+  "evidence": "Comets are icy objects made of dust and ice that orbit the Sun, leftovers from the formation of the solar system 4.6 billion years ago.",
+  "note": "",
+  "hash": "401c7b15c04f",
+  "date": "2026-12-22",
+  "q": "What are comets mostly made of?"
+ },
+ "space-10": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.space.com/laika-space-dog",
+  "evidence": "Space.com results describe Laika as a stray husky-spitz mix from the streets of Moscow, picked for her size and temperament, who flew on Sputnik 2 on November 3, 1957.",
+  "note": "The word 'calm' was not shown in the Space.com results; a separate search supports it: Smithsonian calls her 'placid' and PETA quotes Vladimir Yazdovsky calling her 'quiet and charming'.",
+  "hash": "ab660f532f65",
+  "date": "2026-12-22",
+  "q": "What kind of animal was Laika, sent into orbit in 1957?"
+ },
+ "space-11": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://airandspace.si.edu/stories/editorial/what-was-sputnik-and-why-was-it-important-space-age-begins",
+  "evidence": "The airandspace.si.edu results, led by this page, say Sputnik launched on October 4, 1957, was a polished sphere about the size of a beach ball (58 cm), and sent beeping signals on frequencies amateur radio operators could hear around the globe.",
+  "note": "The search summary merged several airandspace.si.edu pages, so individual details could not be tied to this page alone. The Soviet launch itself was not spelled out in the summary, but it is well established.",
+  "hash": "9f74f5626d12",
+  "date": "2026-12-22",
+  "q": "Which country launched Sputnik, the first satellite, in 1957?"
+ },
+ "space-12": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.loc.gov/everyday-mysteries/astronomy/item/why-is-pluto-no-longer-a-planet/",
+  "evidence": "Pluto meets all the IAU criteria except one: it \"has not cleared its neighboring region of other objects\". Under the 2006 definition the solar system has eight planets.",
+  "note": "",
+  "hash": "92072d293c70",
+  "date": "2026-12-22",
+  "q": "How many planets are in our solar system?"
+ },
+ "space-13": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/universe/stories/quick-reads/discovering-the-universe-through-the-constellation-orion/",
+  "evidence": "NASA's article on the constellation Orion gives the belt stars' distances as about 800 (Alnitak), 1,300 (Alnilam) and 900 (Mintaka) light-years.",
+  "note": "URL changed. The given StarChild page supports Orion as a constellation whose stars are at \"VERY different distances from Earth\", but the search showed no belt star distances there. Published distances vary, but the sources that compare all three put Alnilam hundreds of light-years farther away. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "be83222b7a3d",
+  "date": "2026-12-22",
+  "q": "What is Orion in the night sky?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://science.nasa.gov/universe/stories/quick-reads/discovering-the-universe-through-the-constellation-orion/",
+    "evidence": "NASA's article on the constellation Orion gives the belt stars' distances as about 800 (Alnitak), 1,300 (Alnilam) and 900 (Mintaka) light-years.",
+    "note": "URL changed. The given StarChild page supports Orion as a constellation whose stars are at \"VERY different distances from Earth\", but the search showed no belt star distances there. Published distances vary, but the sources that compare all three put Alnilam hundreds of light-years farther away.",
+    "hash": "134ebcfea909",
+    "date": "2026-12-22",
+    "q": "What is Orion in the night sky?"
+   }
+  ]
+ },
+ "space-14": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://spaceplace.nasa.gov/light-year/en/",
+  "evidence": "A light-year is the distance light travels in one Earth year: \"One light-year is about 6 trillion miles (9 trillion km).\"",
+  "note": "The remark about keeping the numbers between stars short enough to use is not covered by the excerpt, but it is a fair explanation.",
+  "hash": "9c2d0838f767",
+  "date": "2026-12-22",
+  "q": "What does a light-year measure?"
+ },
+ "space-15": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://spaceplace.nasa.gov/craters/en/",
+  "evidence": "The Moon has almost no erosion because it has no atmosphere, so it has no wind, no weather and no plants. Lunar impact craters are depressions left after an asteroid, meteoroid or comet collides with the Moon.",
+  "note": "The definition of impact craters comes from the NASA-restricted results, probably science.nasa.gov/moon/lunar-craters/. The claim that some craters have barely changed since they formed is supported in substance (NASA material calls craters 'virtually permanent'), though later impacts slowly wear them and small craters have limited lifetimes. The word 'some' keeps the claim accurate.",
+  "hash": "18916c09d8c1",
+  "date": "2026-12-22",
+  "q": "What made most of the craters on the Moon?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://spaceplace.nasa.gov/craters/en/",
+    "evidence": "The Moon has almost no erosion because it has no atmosphere, so once something hits the Moon, that event becomes frozen in time.",
+    "note": "\"Untouched\" is a simplification. The source's \"frozen in time\" supports the idea, but NASA Earth Observatory says lunar craters are \"virtually permanent\" with some weathering from later impacts and the solar wind. Safer wording: \"some have barely changed since they formed\".",
+    "hash": "daec4c6bf56d",
+    "date": "2026-12-22",
+    "q": "What made most of the craters on the Moon?"
+   }
+  ]
+ },
+ "space-16": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://svs.gsfc.nasa.gov/11331",
+  "evidence": "For the first anniversary of Curiosity's August 5, 2012 landing on Mars, NASA Goddard engineers used the Sample Analysis at Mars (SAM) instrument to \"sing\" Happy Birthday to Curiosity.",
+  "note": "NASA's video demonstrates the tune on an identical test unit on Earth, but the rover did perform it: other search results quote its Twitter account, \"I only hummed 'Happy Birthday' to myself once, back in 2013.\"",
+  "hash": "dc4b65366bff",
+  "date": "2026-12-22",
+  "q": "Which planet does NASA's Curiosity rover explore?"
+ },
+ "space-17": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.usga.org/content/usga/home-page/articles/2021/02/shepard-moon-club-50th-anniversary-usga-museum.html",
+  "evidence": "Shepard's makeshift club was a Wilson Staff 6-iron head fitted to a collapsible tool designed to scoop lunar rock samples.",
+  "note": "Houston-area golf professional Jack Harden helped make the club, so \"he fixed\" slightly simplifies who built it.",
+  "hash": "3c9a7ec31f87",
+  "date": "2026-12-22",
+  "q": "Which sport did Alan Shepard play on the Moon in 1971?"
+ },
+ "space-18": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://spaceplace.nasa.gov/aurora/en/",
+  "evidence": "Auroras form when particles from the Sun collide with gases in Earth's atmosphere; oxygen gives off green and red light, while nitrogen glows blue and purple.",
+  "note": "Another NASA page in the results credits green to nitrogen, but the cited page and standard physics support oxygen.",
+  "hash": "fb2d392a8cc9",
+  "date": "2026-12-22",
+  "q": "What causes the northern lights?"
+ },
+ "space-19": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+  "evidence": "At the station's altitude, \"Earth's gravity is about 90 percent of what it is on the planet's surface\"; the spacecraft, its crew and any objects aboard are all falling toward but around Earth.",
+  "note": "",
+  "hash": "595920b4f3f3",
+  "date": "2026-12-22",
+  "q": "Why do astronauts float on the space station?"
+ },
+ "space-20": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://spaceplace.nasa.gov/seasons/en/",
+  "evidence": "Earth's tilted axis causes the seasons; perihelion, when we are closest to the Sun, occurs in January, during the Northern Hemisphere's winter.",
+  "note": "",
+  "hash": "272a16b62064",
+  "date": "2026-12-22",
+  "q": "What causes summer and winter?"
+ },
+ "space-21": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://solar-center.stanford.edu/sid/activities/GreenSun.html",
+  "evidence": "The Sun is essentially all colors mixed together, which appear to our eyes as white; photos from orbit show a white Sun.",
+  "note": "The search summary did not attribute text to individual pages. The given NASA GSFC page was also returned, but the all-colors wording matches the Stanford Solar Center page best. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "c73fc84887e6",
+  "date": "2026-12-22",
+  "q": "What color does the Sun look from space?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://solar-center.stanford.edu/sid/activities/GreenSun.html",
+    "evidence": "The Sun is essentially all colors mixed together, which appear to our eyes as white; photos from orbit show a white Sun.",
+    "note": "The search summary did not attribute text to individual pages. The given NASA GSFC page was also returned, but the all-colors wording matches the Stanford Solar Center page best.",
+    "hash": "358692bfbdbd",
+    "date": "2026-12-22",
+    "q": "What color does the Sun look from space?"
+   }
+  ]
+ },
+ "space-22": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/comets_answer.html",
+  "evidence": "As it travels away from the Sun, the tail is in front. This is due to the effects of the solar winds.",
+  "note": "Harmless simplification: solar wind drives the ion tail, while the dust tail is pushed mainly by sunlight pressure (from my own knowledge, not the search results) and curves gently, though still away from the Sun.",
+  "hash": "94ac634a598b",
+  "date": "2026-12-22",
+  "q": "Which way does a comet's tail point, coming or going?"
+ },
+ "space-23": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://spaceplace.nasa.gov/all-about-venus/en/",
+  "evidence": "Venus's backward rotation means the Sun comes up in the west; one rotation takes about 243 Earth days and one orbit about 225.",
+  "note": "The 243 and 225 day figures were attributed to NASA's Venus In Depth page (solarsystem.nasa.gov), not the given page. The why line is correct because it refers to one full turn; the sunrise-to-sunrise day is only about 117 Earth days.",
+  "hash": "e01efa0db3b6",
+  "date": "2026-12-22",
+  "q": "On which planet does the Sun rise in the west?"
+ },
+ "space-24": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/moon/tidal-locking/",
+  "evidence": "Earth's gravity distorts the Moon into a slight football shape, more strongly when it was closer and less solid; as energy dissipated as heat, its rotation slowed until its spin matched its orbit.",
+  "note": "",
+  "hash": "4b6e5fc3f5f9",
+  "date": "2026-12-22",
+  "q": "Why do we always see the same side of the Moon?"
+ },
+ "space-25": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://ntrs.nasa.gov/search.jsp?R=20110023150",
+  "evidence": "Participating crewmembers experienced growth up to 6% in seated height and up to 3% in stature; limited clearance between stacked Orion seats makes this a design concern.",
+  "note": "The 3 percent figure is standing height, which fits the question. Seated height, the measure relevant to seat headroom, grows by up to about 6 percent.",
+  "hash": "7928f979a5c4",
+  "date": "2026-12-22",
+  "q": "How can an astronaut's height change in orbit?"
+ },
+ "space-26": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+  "evidence": "Jupiter has the shortest day of any planet, taking about 9.9 hours to spin around once on its axis; its rapid rotation produces a notable bulge at the equator.",
+  "note": "The search summary did not say which NASA page the bulge statement came from.",
+  "hash": "1bc1225e3797",
+  "date": "2026-12-22",
+  "q": "Which planet has the shortest day?"
+ },
+ "space-27": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/",
+  "evidence": "Io is the most volcanically active body in the solar system, with hundreds of volcanoes, some throwing lava fountains dozens of miles high; pulls from Jupiter, Europa and Ganymede flex it, and the friction creates heat.",
+  "note": "The heating mechanism was confirmed across several NASA pages, not specifically attributed to the given one.",
+  "hash": "abd9ee391827",
+  "date": "2026-12-22",
+  "q": "Which moon has hundreds of active volcanoes?"
+ },
+ "space-28": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/",
+  "evidence": "The mirror flaw was 2.2 microns deep, 'roughly equal to one-fiftieth the thickness of a human hair'. Astronauts on STS-61 installed corrective optics (WFPC2 and COSTAR) in December 1993.",
+  "note": "The mirror itself was not repaired; its error was compensated for with corrective optics. 'Corrected it in orbit' is still fair, since NASA also says the new optics corrected the mirror's spherical aberration.",
+  "hash": "4ab773e5de0c",
+  "date": "2026-12-22",
+  "q": "What made the Hubble telescope's first images blurry?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/",
+    "evidence": "The mirror's outer edge was ground too flat by a depth of 2.2 microns, about one-fiftieth of a human hair's thickness; astronauts installed WFPC2 and COSTAR in December 1993.",
+    "note": "The given optics page was returned, but the summary attributed the hair-width figure to the Servicing Mission 1 page, so that URL is used. The mirror itself was not repaired; astronauts installed corrective optics, which is consistent with the why line.",
+    "hash": "9e7d0a5d8d6a",
+    "date": "2026-12-22",
+    "q": "What made the Hubble telescope's first images blurry?"
+   }
+  ]
+ },
+ "space-29": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+  "evidence": "At about -179 °C, water ice plays the role of rock on Titan, while flowing methane and ethane carves river channels and fills great lakes.",
+  "note": "The lakes also contain ethane, but no other option is defensible. The hardness claim is supported by https://astrobiology.nasa.gov/news/titans-rocks-of-ice/, where a planetary scientist describes the ice as being as hard as granite.",
+  "hash": "9fad7b7f0ddb",
+  "date": "2026-12-22",
+  "q": "What fills the lakes on Saturn's moon Titan?"
+ },
+ "space-30": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/mission/voyager/voyager-golden-record-overview/",
+  "evidence": "A 12-inch gold-plated copper disk containing sounds and images portraying life and culture on Earth, including spoken greetings in 55 languages.",
+  "note": "Whale songs and Chuck Berry's Johnny B. Goode were confirmed by other NASA results, not specifically the given page. Pre-launch NASA material from 1977 said 60 languages, but NASA's later pages say 55.",
+  "hash": "0b0e8a5bd6c8",
+  "date": "2026-12-22",
+  "q": "What do the Voyager probes carry as a message to aliens?"
+ },
+ "space-31": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/",
+  "evidence": "Polaris traces a very small circle over 24 hours, so it stays in roughly the same place and is a reliable way to find north; it lies near the point Earth's rotation axis points toward.",
+  "note": "The brightest-star option fails: Polaris is only about the 45th brightest star.",
+  "hash": "32592d6722a8",
+  "date": "2026-12-22",
+  "q": "Why is the North Star so useful for finding north?"
+ },
+ "space-32": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/image-article/apod-1996-december-02-orions-star-colors/",
+  "evidence": "Red stars are cool, with temperatures of around 3,000 kelvins (K), while blue stars are hotter and can have temperatures over 30,000 degrees K.",
+  "note": "",
+  "hash": "31ff66a39d09",
+  "date": "2026-12-22",
+  "q": "What color are the hottest stars?"
+ },
+ "space-33": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://nightsky.jpl.nasa.gov/media/documents/resources/ScaleAsteroidBelt.pdf",
+  "evidence": "The NASA/JPL handout says the four largest asteroids (Ceres, Pallas, Vesta and Hygiea) together make up about half the belt's mass. Other NASA results say the total mass of all asteroids combined is less than that of Earth's Moon.",
+  "note": "'Much lighter' is supported by a second search, where several sources put the belt at about 3 to 4% of the Moon's mass (e.g. https://www.universetoday.com/13506/asteroid-belt/). Sources give the four largest asteroids' share as about half to over 60%, so 'at least half' is consistent.",
+  "hash": "248cb46dc07d",
+  "date": "2026-12-22",
+  "q": "How heavy is the asteroid belt compared with our Moon?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://nightsky.jpl.nasa.gov/media/documents/resources/ScaleAsteroidBelt.pdf",
+    "evidence": "The four biggest asteroids make up half of all the mass in the Asteroid Belt; all the asteroids together are a lot smaller than Earth, even than our Moon.",
+    "note": "Newer estimates, as given on Wikipedia, put the four largest at about 60-62% of the belt's mass, so 'about half' is on the low side; 'more than half' would be safer. The belt's total is about 3-4% of the Moon's mass.",
+    "hash": "80b15f61fbbd",
+    "date": "2026-12-22",
+    "q": "How heavy is the asteroid belt compared with our Moon?"
+   }
+  ]
+ },
+ "space-34": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.nasa.gov/history/space-station-20th-food-on-iss/",
+  "evidence": "Bread crumbs could drift through the cabin and harm sensitive equipment or reach an astronaut's eyes or lungs; tortillas, unlike regular bread, didn't create crumbs.",
+  "note": "",
+  "hash": "804eeb1574a0",
+  "date": "2026-12-22",
+  "q": "What do space station crews eat instead of sliced bread?"
+ },
+ "space-35": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://heasarc.gsfc.nasa.gov/docs/objects/heapow/archive/compact_objects/sgra_eht.html",
+  "evidence": "The inner hole is so small that it would easily fit within the orbit of Mercury.",
+  "note": "The four-million-Sun mass was supported by a different page, the Event Horizon Telescope paper (about 4 x 10^6 solar masses): https://eventhorizontelescope.org/publications/first-sagittarius-event-horizon-telescope-results-i-shadow-supermassive-black-hole",
+  "hash": "496e491d59b6",
+  "date": "2026-12-22",
+  "q": "What sits at the center of the Milky Way?"
+ },
+ "space-36": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+  "evidence": "In 24 hours, the space station makes 16 orbits of Earth, traveling through 16 sunrises and sunsets, at five miles per second, orbiting about every 90 minutes.",
+  "note": "",
+  "hash": "9252ffc94666",
+  "date": "2026-12-22",
+  "q": "How many sunrises do space station crews see in 24 hours?"
+ },
+ "space-37": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.jpl.nasa.gov/images/pia24291-swatch-of-wright-brothers-flyer-1-attached-to-mars-helicopter/",
+  "evidence": "A small swatch of muslin material from the lower-left wing of the Wright Brothers Flyer 1 is attached to a cable on the underside of the helicopter's solar panel.",
+  "note": "The 1903 date and the 2021 first flight were not quoted in the search excerpts, but both are known to be true (Flyer 1 flew on 17 December 1903; Ingenuity first flew on 19 April 2021).",
+  "hash": "637cd0cef717",
+  "date": "2026-12-22",
+  "q": "What made its first flight on Mars in 2021?"
+ },
+ "space-38": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/resource/wrinkle-ridge-in-mare-crisium/",
+  "evidence": "The combined search summary, which listed this page first, says 'mare' (plural 'maria') is Latin for seas, early observers thought the smooth dark regions were bodies of water, and samples showed they are volcanic basalt.",
+  "note": "The summary did not tie each statement to a specific page, so attribution to this URL is likely but not certain. 'Dried up seas' is not defensible, because the maria never held water.",
+  "hash": "16be83af50fd",
+  "date": "2026-12-22",
+  "q": "What are the dark patches on the Moon?"
+ },
+ "space-39": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/",
+  "evidence": "The colors come from the fact that the very fine dust is the right size so that blue light penetrates the atmosphere slightly more efficiently.",
+  "note": "A 2015 APOD caption says the cause of the blue hue is not fully understood but is thought to be related to forward scattering by dust, which is consistent with this explanation.",
+  "hash": "d1f6ebbd76dc",
+  "date": "2026-12-22",
+  "q": "What color glow surrounds the setting Sun on Mars?"
+ },
+ "space-40": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.rmg.co.uk/stories/space-astronomy/astronomy/discovery-uranus",
+  "evidence": "On 13 March 1781 William Herschel, a German-born musician, saw an odd object through his homemade telescope in his Bath back garden and initially thought it might be a comet.",
+  "note": "",
+  "hash": "9c5a44e3249b",
+  "date": "2026-12-22",
+  "q": "What was William Herschel's job when he discovered Uranus?"
+ },
+ "space-41": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/people/venetia-burney-phair/",
+  "evidence": "NASA pages in the results say Venetia Burney, an 11-year-old in England, offered the name Pluto over breakfast with her mother and grandfather; he passed it to his friend Herbert Hall Turner, professor of astronomy at Oxford.",
+  "note": "The search summary pooled several NASA pages, so the individual details are not tied to this exact page.",
+  "hash": "9931618f1b00",
+  "date": "2026-12-22",
+  "q": "Who suggested the name Pluto in 1930?"
+ },
+ "space-42": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13644477/",
+  "evidence": "'Triton, Neptune's largest moon, is the only known large satellite in the Solar System with a retrograde orbit, strongly indicating its origin as a captured Kuiper Belt object'; it 'shares key attributes with Pluto'.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "b3f40ef0c0f1",
+  "date": "2026-12-22",
+  "q": "Which planet's largest moon orbits backward?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://science.nasa.gov/neptune/moons/triton/",
+    "evidence": "Triton is the largest of Neptune's moons and the only large moon that circles its planet against the planet's rotation; it is thought to be a captured Kuiper Belt Object with many similarities to Pluto.",
+    "note": "",
+    "hash": "326f75e2c419",
+    "date": "2026-12-22",
+    "q": "Which planet's largest moon orbits backward?"
+   }
+  ]
+ },
+ "space-43": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/uranus/moons/facts/",
+  "evidence": "Uranus's moons are called the \"literary moons\" because they are named for Shakespearean characters, along with a couple named for characters from the works of Alexander Pope; Belinda is listed among the Pope names.",
+  "note": "The given source (uranus/facts) did not appear in the results, so this related NASA page is cited instead. Puck, Juliet and Ophelia were confirmed as Shakespearean in the same search. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "620d839e4234",
+  "date": "2026-12-22",
+  "q": "Whose characters gave most of Uranus's moons their names?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://science.nasa.gov/uranus/moons/facts/",
+    "evidence": "Uranus's moons are called the \"literary moons\" because they are named for Shakespearean characters, along with a couple named for characters from the works of Alexander Pope; Belinda is listed among the Pope names.",
+    "note": "The given source (uranus/facts) did not appear in the results, so this related NASA page is cited instead. Puck, Juliet and Ophelia were confirmed as Shakespearean in the same search.",
+    "hash": "ba37c98ad5db",
+    "date": "2026-12-22",
+    "q": "Whose characters gave most of Uranus's moons their names?"
+   }
+  ]
+ },
+ "space-44": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/valentina_tereshkova_and_sally_ride_women_space_pioneers_nasa.pdf",
+  "evidence": "NASA results say she worked at a textile factory and was an amateur parachutist; Vostok cosmonauts ejected from the capsule and parachuted to the ground separately after reentry.",
+  "note": "The search summary pooled several NASA pages, so the individual details are not tied to this exact PDF.",
+  "hash": "fd37ebf52040",
+  "date": "2026-12-22",
+  "q": "What was Valentina Tereshkova's job before cosmonaut training?"
+ },
+ "space-45": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.nasa.gov/history/afj/ap12fj/01launch_to_earth_orbit.html",
+  "evidence": "NASA results give lightning strikes at about 36.5 and 52 seconds after lift-off; all three fuel cells were disconnected from the main power bus, and moving the SCE switch from Normal to Auxiliary restored flight telemetry.",
+  "note": "The search summary pooled several NASA pages. The switch restored only the data; power came back when the crew reconnected the fuel cells, which is consistent with the why line.",
+  "hash": "41fe67ae13e9",
+  "date": "2026-12-22",
+  "q": "What hit Apollo 12 less than a minute after launch?"
+ },
+ "space-46": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.nasa.gov/image-article/apollo-10-command-module-charlie-brown/",
+  "evidence": "The crew designated their CM Charlie Brown and the Lunar Module (LM) Snoopy, after characters in the Peanuts comic strip by Charles M. Schulz.",
+  "note": "",
+  "hash": "0626b1e36802",
+  "date": "2026-12-22",
+  "q": "What was Apollo 10's lunar module called?"
+ },
+ "space-47": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.guinnessworldrecords.com/world-records/114725-first-fine-for-littering-from-space",
+  "evidence": "The Shire of Esperance, Western Australia, fined NASA $400 for littering after Skylab's debris fell on 11 July 1979; no one was hurt, nor property damaged by falling debris.",
+  "note": "The joking nature is supported by the results: Guinness describes a mock ceremony, and another source calls the ticket a gag.",
+  "hash": "6ffbe324e529",
+  "date": "2026-12-22",
+  "q": "Where did pieces of the Skylab station crash down in 1979?"
+ },
+ "space-48": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13194380/",
+  "evidence": "Cassini 'was steered into Saturn's atmosphere to avoid contamination of Saturn's moons'; Enceladus has 'plumes emanating from a subsurface ocean'.",
+  "note": "The paper says contamination; that this means microbes from Earth rests on NASA's page (source2, search summary only). [source text read through NCBI E-utilities]",
+  "hash": "02f57faa6a8b",
+  "date": "2026-12-22",
+  "q": "Why did NASA crash its Cassini probe into Saturn in 2017?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://science.nasa.gov/mission/cassini/grand-finale/overview/",
+    "evidence": "Cassini was disposed of in Saturn's atmosphere to keep any viable Earth microbes aboard from contaminating the moons, mainly Enceladus, which may contain habitable or prebiotic environments.",
+    "note": "The excerpts did not explicitly mention Enceladus's hidden subsurface ocean; that detail is unverified here but known to be true. Titan was also being protected, which does not conflict with the answer.",
+    "hash": "340a4a2e90bf",
+    "date": "2026-12-22",
+    "q": "Why did NASA crash its Cassini probe into Saturn in 2017?"
+   }
+  ]
+ },
+ "space-49": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence/",
+  "evidence": "NASA's release on MESSENGER reports evidence for abundant water ice in Mercury's permanently shadowed polar craters; radar-bright features at both poles lie within shadowed regions.",
+  "note": "The 800 degrees Fahrenheit daytime figure is supported by a different page, https://science.nasa.gov/mercury/facts/ ('temperatures on the surface can reach 800 degrees Fahrenheit'). The ice is inferred from radar, neutron and thermal data, not directly sampled, but NASA describes the evidence as strong enough that no other option is defensible.",
+  "hash": "53cd6bca89be",
+  "date": "2026-12-22",
+  "q": "What is hidden in dark craters at Mercury's poles?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence/",
+    "evidence": "MESSENGER provided compelling support for the hypothesis that Mercury harbors abundant water ice within its permanently shadowed polar craters; pockets at the poles never see sunlight.",
+    "note": "The 800 degrees Fahrenheit daytime figure is supported by a different page, https://science.nasa.gov/mercury/facts/. It applies to Mercury's hottest sunlit surface, not the poles, so \"there\" is slightly ambiguous; \"Daytime on Mercury\" would be clearer.",
+    "hash": "01e59eb1a930",
+    "date": "2026-12-22",
+    "q": "What is hidden in dark craters at Mercury's poles?"
+   }
+  ]
+ },
+ "space-50": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://science.nasa.gov/universe/neutron-stars-are-weird/",
+  "evidence": "Neutron stars squeeze up to two solar masses into a city-size volume; one sugar cube of neutron star material would weigh about 1 trillion kilograms (or 1 billion tons) on Earth.",
+  "note": "One other NASA page reportedly gives 100 million tons, but the cited source states 1 billion tons.",
+  "hash": "cbbd6649b09a",
+  "date": "2026-12-22",
+  "q": "Which object squeezes a Sun's mass into a city's size?"
+ }
+}

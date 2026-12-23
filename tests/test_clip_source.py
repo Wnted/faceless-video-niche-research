@@ -138,7 +138,7 @@ def test_pinned_id_is_used_and_logged(world):
     out, log = build(world, script(clips=["px:1"]))
     c = log[-1]["clips"]; line1 = [x for x in c if x["line"].startswith("First")]
     assert [x["spec"] for x in line1] == ["px:1"] and line1[0]["how"] == "pinned" and line1[0]["creator"] == "maker1"
-    assert {x["how"] for x in c if not x["line"].startswith("First")} == {"searched"}
+    assert {x["how"] for x in c if not x["line"].startswith("First")} == {"searched", "loop"} and c[-1]["how"] == "loop" and c[-1]["spec"] == c[0]["spec"]
     assert ("https://api.pexels.com/videos/search", "dog") not in w.calls  # never searched for the pinned line
     assert log[-1]["script"] == "t1" and log[-1]["id"] == "v" and log[-1]["first"] == c[0]["spec"]
     assert (world.tmp / "v-sheet.jpg").exists() and Image.open(world.tmp / "v-sheet.jpg").width > 300
@@ -282,6 +282,17 @@ def test_ai_tagged_skipped(world):
     assert CS.ai_tagged("moon, ai generated, space") and CS.ai_tagged("made with AI") and CS.ai_tagged("x", True)
     assert CS.unfit("Venus, planet, green-screen, chroma-key") and CS.unfit("oil rig blue screen") and not CS.unfit("green forest, screen door")
     assert not CS.ai_tagged("thailand, rain, artificial intelligence, robot, maid art")
+
+
+def test_drawn_clips_skipped_on_facts_channels(world, monkeypatch):
+    for t in ("moon, vector, night", "cartoon planet", "brain clip-art", "heart illustration", "flat design sun", "icon, clock", "2d animation", "motion graphics, stars"):
+        assert CS.unfit(t), t
+    for t in ("space animation, 3d, planet", "earth 3d animation", "iconic bridge", "dog on a beach"): assert not CS.unfit(t), t
+    monkeypatch.setattr(sys, "argv", ["make_video.py", "--channel", "learn"]); assert not CS.unfit("cartoon planet")
+    monkeypatch.setattr(sys, "argv", ["src/longform_explained.py", "--out", "out"]); assert CS.unfit("cartoon planet")
+    world(search=[1, 2], tags={1: "vector cartoon planet"})
+    assert {CS.spec_of(find(random.Random(i))) for i in range(8)} == {"px:2"}
+    assert CS.resolve("px:1", 2, world.tmp, False)                                      # a pinned clip is never refused
 
 
 def test_repo_ban_file_is_valid():
