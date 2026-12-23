@@ -29,8 +29,7 @@
    "pb:232408",
    "pb:201015",
    "nasa:jsc2012e051505_alt",
-   "pb:10339",
-   "pb:176986"
+   "pb:10339"
   ],
   "star field space": [
    "nasa:GSFC_20171208_Archive_e000282",
@@ -333,7 +332,8 @@
    "pb:150540"
   ],
   "betelgeuse": [
-   "nasa:PIA16680"
+   "nasa:PIA16680",
+   "pb:120381"
   ],
   "observatory dome stars": [
    "nasa:PIA04494",
@@ -2598,12 +2598,6 @@
    "by": "ali_kizildag",
    "page": "https://pixabay.com/videos/id-137232/"
   },
-  "pb:176986": {
-   "url": "https://cdn.pixabay.com/video/2023/08/20/176986-856259237_medium.mp4",
-   "sec": 6,
-   "by": "BlenderTimer",
-   "page": "https://pixabay.com/videos/id-176986/"
-  },
   "nasa:ARC-2007-ACD07-0203-010": {
    "url": "https://images-assets.nasa.gov/image/ARC-2007-ACD07-0203-010/ARC-2007-ACD07-0203-010~large.jpg",
    "sec": 0,
@@ -2647,6 +2641,7 @@
   "pb:218098",
   "pb:223181",
   "pb:104753",
-  "pb:22555"
+  "pb:22555",
+  "pb:176986"
  ]
 }
