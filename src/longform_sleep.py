@@ -172,10 +172,11 @@ class Clips:
             from PIL import Image
             w = Image.open(jpg).width
             if w < 600: raise RuntimeError(f"only {w} px wide")
-            if "frame" in m: self.lay_out(jpg, m)
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-t", "20", "-i", str(jpg), "-vf",
-                            "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,format=yuv420p",
-                            "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", str(out)], check=True)
+            fill = "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,format=yuv420p"
+            if "frame" in m:  # read and scaled once, then the frame repeats (under half the work of the line below)
+                self.lay_out(jpg, m); how = ["-framerate", "30", "-i", str(jpg), "-vf", fill + ",loop=599:1", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-g", "600"]
+            else: how = ["-loop", "1", "-t", "20", "-i", str(jpg), "-vf", fill, "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16"]
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *how, str(out)], check=True)
         else:
             out.write_bytes(r.content)
         if facts._probe_ok(out): return out
