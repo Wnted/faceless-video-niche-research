@@ -1,19 +1,15 @@
-"""KDP paperback: fact book (6x9 in interior PDF + full wrap cover PDF) from the facts scripts.
+"""Shared parts for the 6x9 books: page numbers, cover size and the quiz book's cover.
 
-Run: python products/fact_book.py   ->  products/out/fact-book/interior.pdf, cover.pdf, info.json
-KDP rules used: 6x9 trim, no bleed inside, margins >= 0.375 in (we use 0.75), white paper,
-spine = pages * 0.002252 in, cover bleed 0.125 in, 300 dpi.
+This used to build "The Hidden Story Behind Everything". That title is retired (2026-12-22): it was read-aloud video
+text, and its best everyday-object stories are now rewritten, with sources, in "Why Does That Happen?" (fact_book2.py).
+KDP rules used: 6x9 trim, no bleed inside, white paper, spine = pages * 0.002252 in, cover bleed 0.125 in, 300 dpi.
 """
-import json
 from fpdf import FPDF
 from PIL import Image, ImageDraw, ImageFont
-from common import OUT, FONTS, load_facts
+from common import FONTS
 
-TITLE = "The Hidden Story Behind Everything"
-SUB = "{n} Mind-Blowing Facts About the Things You Use, Eat and See Every Day"
 AUTHOR = "Big Brain Facts"
-D = OUT / "fact-book"
-BG, ACCENT, BLURB = (18, 22, 38), (255, 196, 0), None  # fact_book2.py swaps these for its own look
+SPINE_IN_PER_PAGE = 0.002252   # white paper
 
 
 class Book(FPDF):
@@ -25,163 +21,74 @@ class Book(FPDF):
             self.cell(0, 0.2, str(self.page_no()), align="C")
 
 
-def interior(groups):
-    n = sum(len(v) for v in groups.values())
-    pdf = Book(unit="in", format=(6, 9))
-    pdf.set_margins(0.75, 0.75, 0.75)
-    pdf.set_auto_page_break(True, 0.8)
-    pdf.add_font("inter", "", str(FONTS / "Inter-SemiBold.otf"))
-    pdf.add_font("inter", "B", str(FONTS / "Inter-Black.otf"))
-
-    def blank():
-        pdf.add_page()
-
-    # 1 title page, 2 copyright, 3 contents, 4 blank
-    pdf.add_page(); pdf.set_y(2.6)
-    pdf.set_font("inter", "B", 24); pdf.multi_cell(0, 0.42, TITLE, align="C", new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(0.2); pdf.set_font("inter", "", 11); pdf.multi_cell(0, 0.22, SUB.format(n=n, new_x="LMARGIN", new_y="NEXT"), align="C")
-    pdf.set_y(7.4); pdf.multi_cell(0, 0.2, AUTHOR, align="C", new_x="LMARGIN", new_y="NEXT")
-    pdf.add_page(); pdf.set_y(6.6); pdf.set_font("inter", "", 7.5); pdf.set_text_color(90)
-    pdf.multi_cell(0, 0.16, f"{TITLE}\nCopyright 2026 {AUTHOR}. All rights reserved.\n"
-                   "No part of this book may be reproduced without permission, except short quotes in reviews.\n"
-                   "Facts are checked against public sources at the time of writing. Numbers are rounded.", new_x="LMARGIN", new_y="NEXT")
-    pdf.set_text_color(0)
-    pdf.add_page(); pdf.set_font("inter", "B", 16); pdf.cell(0, 0.4, "Contents", new_x="LMARGIN", new_y="NEXT")
-    toc_y = pdf.get_y()
-    blank()
-
-    starts = {}
-    for chap, facts in groups.items():
-        if not facts:
-            continue
-        if pdf.page_no() % 2:  # chapters start on a right-hand (odd) page
-            blank()
-        pdf.add_page(); starts[chap] = pdf.page_no()
-        pdf.set_y(3.4); pdf.set_font("inter", "B", 22); pdf.multi_cell(0, 0.4, chap, align="C", new_x="LMARGIN", new_y="NEXT")
-        pdf.set_font("inter", "", 10); pdf.multi_cell(0, 0.25, f"{len(facts)} facts", align="C", new_x="LMARGIN", new_y="NEXT")
-        pdf.add_page()
-        for i, f in enumerate(facts):
-            if pdf.get_y() > 6.2:
-                pdf.add_page()
-            elif i:
-                pdf.ln(0.25)
-            pdf.set_font("inter", "B", 13); pdf.multi_cell(0, 0.24, f["title"], new_x="LMARGIN", new_y="NEXT")
-            pdf.ln(0.06); pdf.set_font("inter", "B", 10); pdf.multi_cell(0, 0.2, f["hook"], new_x="LMARGIN", new_y="NEXT")
-            pdf.ln(0.06); pdf.set_font("inter", "", 10)
-            for line in f["body"]:
-                pdf.multi_cell(0, 0.2, line, new_x="LMARGIN", new_y="NEXT"); pdf.ln(0.05)
-    while pdf.page_no() % 2:  # even page count, and KDP needs at least 24
-        blank()
-    # contents page filled in last (page numbers known now)
-    pdf.page = 3; pdf.set_y(toc_y); pdf.set_font("inter", "", 11)
-    for chap, p in starts.items():
-        pdf.cell(4.0, 0.32, chap); pdf.cell(0.5, 0.32, str(p), align="R", new_x="LMARGIN", new_y="NEXT")
-    pdf.page = pdf.pages.__len__()
-    D.mkdir(parents=True, exist_ok=True)
-    pdf.output(str(D / "interior.pdf"))
-    return n, len(pdf.pages)
+def cover_size(pages, trim_w=6, trim_h=9, dpi=300, bleed=0.125):
+    """Full wrap cover in pixels: back + spine + front, with bleed on the outside."""
+    return round((2 * trim_w + pages * SPINE_IN_PER_PAGE + 2 * bleed) * dpi), round((trim_h + 2 * bleed) * dpi)
 
 
-def illustration(im, cx, cy, r, font):
-    """Bold central icon for the front cover (v2): glowing lightbulb with a '?' plus a ringed planet and stars,
-    drawn with Pillow only (no third-party art, no license questions). Reads at a 160 px wide thumbnail."""
-    import math
-    Y, NAVY = ACCENT, BG
-    glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
-    for k in range(10, 0, -1):  # soft halo
-        rr = r * (0.55 + 0.07 * k)
-        g.ellipse([cx - rr, cy - 0.25 * r - rr, cx + rr, cy - 0.25 * r + rr], fill=(*ACCENT, 10))
-    im.paste(glow, (0, 0), glow)
+def score_sheet(im, cx, cy, r, accent, bg):
+    """Front art: an answer sheet with ticks, one cross and an empty last box."""
     d = ImageDraw.Draw(im)
-    bx, by, br = cx, cy - 0.25 * r, 0.62 * r  # glass
-    for a in range(0, 360, 30):  # rays
-        t = math.radians(a)
-        if 60 < a < 120:
-            continue  # no rays behind the screw base
-        d.line([bx + math.cos(t) * br * 1.35, by + math.sin(t) * br * 1.35,
-                bx + math.cos(t) * br * 1.75, by + math.sin(t) * br * 1.75], fill=Y, width=int(r * 0.07))
-    d.polygon([(bx - br * 0.78, by + br * 0.62), (bx + br * 0.78, by + br * 0.62),
-               (bx + br * 0.42, by + br * 1.25), (bx - br * 0.42, by + br * 1.25)], fill=Y)
-    d.ellipse([bx - br, by - br, bx + br, by + br], fill=Y)
-    for i in range(3):  # screw base
-        y0 = by + br * (1.27 + 0.2 * i)
-        d.rounded_rectangle([bx - br * 0.45, y0, bx + br * 0.45, y0 + br * 0.16], radius=int(br * 0.06), fill=(205, 210, 222))
-    d.pieslice([bx - br * 0.2, by + br * 1.8, bx + br * 0.2, by + br * 2.1], 0, 180, fill=(205, 210, 222))
-    d.text((bx, by + br * 0.05), "?", font=font, fill=NAVY, anchor="mm")
-    # ringed planet (left) and stars (right)
-    px, py, pr = cx - 1.45 * r, cy - 0.85 * r, 0.24 * r
-    d.ellipse([px - pr, py - pr, px + pr, py + pr], fill=(70, 200, 210))
-    d.arc([px - pr * 1.9, py - pr * 0.55, px + pr * 1.9, py + pr * 0.55], 160, 380, fill=(235, 235, 235), width=int(r * 0.04))
-
-    def star(x, y, s):
-        pts = [(x + math.cos(math.radians(-90 + 36 * k)) * (s if k % 2 == 0 else s * 0.42),
-                y + math.sin(math.radians(-90 + 36 * k)) * (s if k % 2 == 0 else s * 0.42)) for k in range(10)]
-        d.polygon(pts, fill=(255, 255, 255))
-    star(cx + 1.4 * r, cy - 0.9 * r, 0.16 * r); star(cx + 1.15 * r, cy + 0.55 * r, 0.1 * r); star(cx - 1.25 * r, cy + 0.6 * r, 0.09 * r)
+    w, h = int(r * 1.5), int(r * 1.95)
+    d.rounded_rectangle([cx - w // 2 + 26, cy - h // 2 + 30, cx + w // 2 + 26, cy + h // 2 + 30], radius=36, fill=tuple(int(c * 0.55) for c in bg))
+    d.rounded_rectangle([cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2], radius=36, fill=(250, 248, 240))
+    row, lw = h / 5.4, int(r * 0.075)
+    for i in range(5):
+        y = cy - h / 2 + row * (0.72 + i)
+        b, x = row * 0.3, cx - w * 0.33
+        d.rounded_rectangle([x - b, y - b, x + b, y + b], radius=14, outline=bg, width=max(6, lw // 3))
+        if i == 2:
+            d.line([x - b * .55, y - b * .55, x + b * .55, y + b * .55], fill=(214, 64, 69), width=lw)
+            d.line([x - b * .55, y + b * .55, x + b * .55, y - b * .55], fill=(214, 64, 69), width=lw)
+        elif i < 4:
+            d.line([x - b * .7, y, x - b * .1, y + b * .6, x + b * 1.1, y - b * 1.0], fill=(64, 160, 60), width=lw, joint="curve")
+        d.rounded_rectangle([cx - w * 0.16, y - 13, cx + w * (0.36 if i % 2 else 0.24), y + 13], radius=13, fill=(200, 196, 208))
 
 
-def cover(n, pages):
-    dpi, bleed, spine = 300, 0.125, pages * 0.002252
-    W, H = int((2 * 6 + spine + 2 * bleed) * dpi), int((9 + 2 * bleed) * dpi)
-    im = Image.new("RGB", (W, H), BG)
+def cover(title, sub, out, bg, accent, blurb, pages):
+    dpi, bleed, spine = 300, 0.125, pages * SPINE_IN_PER_PAGE
+    W, H = cover_size(pages)
+    im = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(im)
     f = lambda w, s: ImageFont.truetype(str(FONTS / f"Inter-{w}.otf"), s)
     front_x = int((bleed + 6 + spine) * dpi)
     cx = front_x + 3 * dpi
 
     def centered(text, y, font, fill, width_in=5.0):
-        words, lines, cur = text.split(), [], ""
-        for w in words:
-            t = (cur + " " + w).strip()
-            if d.textlength(t, font=font) > width_in * dpi and cur:
-                lines.append(cur); cur = w
-            else:
-                cur = t
-        lines.append(cur)
-        for ln in lines:
+        def wrap(width):
+            lines, cur = [], ""
+            for w in text.split():
+                t = (cur + " " + w).strip()
+                if d.textlength(t, font=font) > width * dpi and cur:
+                    lines.append(cur); cur = w
+                else:
+                    cur = t
+            return lines + [cur]
+        n = len(wrap(width_in))
+        while len(wrap(width_in - 0.1)) == n and width_in > 1:   # lines of similar length, no lonely last word
+            width_in -= 0.1
+        for ln in wrap(width_in):
             d.text((cx, y), ln, font=font, fill=fill, anchor="ma"); y += int(font.size * 1.2)
         return y
 
-    d.rectangle([front_x, int(1.0 * dpi), W, int(1.08 * dpi)], fill=ACCENT)
-    y = centered(TITLE.upper(), int(1.55 * dpi), f("Black", 175), (255, 255, 255), 5.4)
-    y = centered(SUB.format(n=n), y + 70, f("SemiBold", 62), ACCENT, 4.6)
-    try:  # v2: big central illustration between subtitle and author; text-only cover if anything fails
-        illustration(im, cx, (y + int(7.9 * dpi)) // 2 + 40, int(1.15 * dpi), f("Black", 330))
-        d = ImageDraw.Draw(im)
-    except Exception as e:
-        print("cover illustration skipped:", e)
-    d.text((cx, int(8.2 * dpi)), AUTHOR, font=f("Bold", 70), fill=(255, 255, 255), anchor="ma")
-    # back cover blurb
-    bx = int((bleed + 3) * dpi)
-    blurb = BLURB.format(n=n) if BLURB else (f"Why is blood blue in an octopus? Who invented the microwave by accident? "
-             f"{n} short, true stories behind the things you see every day. "
-             "Perfect for curious minds, long trips and the bathroom shelf.")
-    words, line, y = blurb.split(), "", int(2.2 * dpi)
-    fb = f("SemiBold", 56)
-    for w in words + [""]:
+    d.rectangle([front_x, int(0.7 * dpi), W, int(0.78 * dpi)], fill=accent)
+    y = centered(title.upper(), int(1.1 * dpi), f("Black", 210), (255, 255, 255), 5.4)
+    y = centered(sub, y + 50, f("SemiBold", 62), accent, 4.6)
+    score_sheet(im, cx, (y + int(8.1 * dpi)) // 2 + 20, int((8.1 * dpi - y) / 2 * 0.86), accent, bg)
+    d.text((cx, int(8.35 * dpi)), AUTHOR, font=f("Bold", 70), fill=(255, 255, 255), anchor="ma")
+    bx, line, y, fb = int((bleed + 3) * dpi), "", int(2.2 * dpi), f("SemiBold", 56)
+    for w in blurb.split() + [""]:
         t = (line + " " + w).strip()
         if not w or d.textlength(t, font=fb) > 4.4 * dpi:
             d.text((bx, y), line, font=fb, fill=(235, 235, 235), anchor="ma"); y += 80; line = w
         else:
             line = t
-    # spine text only when KDP allows it (>= 79 pages)
-    if pages >= 79:
-        sp = Image.new("RGB", (int(9 * dpi), int(spine * dpi)), BG)
-        ImageDraw.Draw(sp).text((sp.width // 2, sp.height // 2), TITLE.upper(), font=f("Bold", int(spine * dpi * 0.45)),
-                                fill=(255, 255, 255), anchor="mm")
+    if pages > 79:   # KDP prints spine text above 79 pages
+        sp = Image.new("RGB", (int(9 * dpi), int(spine * dpi)), bg)
+        ImageDraw.Draw(sp).text((sp.width // 2, sp.height // 2), title.upper(), font=f("Bold", int(spine * dpi * 0.45)), fill=(255, 255, 255), anchor="mm")
         im.paste(sp.rotate(-90, expand=True), (int((bleed + 6) * dpi), int(bleed * dpi)))
-    im.save(D / "cover.pdf", resolution=dpi)
-    im.resize((W // 6, H // 6)).save(D / "cover-preview.png")
-    fr = im.crop((front_x, 0, W, H))  # Amazon search-result size check (160 px wide front)
-    fr.resize((160, round(160 * fr.height / fr.width)), Image.LANCZOS).save(D / "cover-thumb160.png")
+    im.save(out / "cover.pdf", resolution=dpi)
+    im.resize((W // 6, H // 6)).save(out / "cover-preview.png")
+    fr = im.crop((front_x, int(bleed * dpi), front_x + 6 * dpi, H - int(bleed * dpi)))
+    fr.resize((160, 240), Image.LANCZOS).save(out / "cover-thumb160.png")
     return W, H
-
-
-if __name__ == "__main__":
-    groups = load_facts()
-    n, pages = interior(groups)
-    w, h = cover(n, pages)
-    info = {"title": TITLE, "subtitle": SUB.format(n=n), "author": AUTHOR, "facts": n, "pages": pages,
-            "trim": "6x9", "paper": "white", "cover_px": [w, h], "price_usd": 9.99}
-    (D / "info.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
-    print(info)

@@ -1,7 +1,7 @@
 name: longform
-# Weekly 8:30-12:00 16:9 compilation of the week's quiz Shorts -> YouTube long-form (much higher pay per view).
+# 8:30-12:00 16:9 compilation of quiz Shorts -> YouTube long-form.
+# Manual only since 2026-12-22: it recuts old Shorts (YouTube "reused content" risk), so the Sunday schedule was removed.
 on:
-  schedule: [{cron: "23 16 * * 0"}]   # Sundays ~11am US Eastern
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}

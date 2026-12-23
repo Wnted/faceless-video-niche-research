@@ -1,5 +1,5 @@
 {
-  "_help": "Edit this file to change the site. Empty url = 'coming soon' slot. channel_id empty = build.py tries to resolve 'handle'. Amazon links get the tag added automatically.",
+  "_help": "Edit this file to change the site. A channel can have \"products\": [{title, desc, price, url}]; without a url a product is not shown. channel_id empty = build.py tries to resolve 'handle'. Amazon links get the tag added automatically.",
   "site_name": "Big Brain Network",
   "base_url": "https://wnted.github.io/faceless-video-niche-research/",
   "amazon_tag": "bigbrainqui04-20",
@@ -19,10 +19,6 @@
       "channel_id": "UCaJOLLFlesRVJciQd2w1LkQ",
       "handle": "@doubleduckyxp3201",
       "tiktok": "https://www.tiktok.com/@bigbrainquiz82",
-      "products": [
-        {"title": "Printable Trivia Night Pack", "desc": "100 questions, answer sheets and score cards. Print and play tonight.", "price": "", "url": ""},
-        {"title": "1000 Trivia Questions (PDF)", "desc": "Every quiz from the channel, sorted by category and difficulty.", "price": "", "url": ""}
-      ],
       "picks": [
         {"title": "Trivia board games", "desc": "The best party trivia games for game night.", "search": "trivia board game"},
         {"title": "Brain teaser puzzles", "desc": "Metal and wooden puzzles that keep your brain busy.", "search": "brain teaser puzzles for adults"},
@@ -42,59 +38,11 @@
       "channel_id": "UCIQk7ykuafIBLRhqVR0xE9Q",
       "handle": "",
       "tiktok": "",
-      "products": [
-        {"title": "Mind Blown Facts eBook", "desc": "365 facts, one for every day of the year.", "price": "", "url": ""},
-        {"title": "Facts for Kids (PDF)", "desc": "Printable fact cards for curious kids and classrooms.", "price": "", "url": ""}
-      ],
       "picks": [
         {"title": "Fact books", "desc": "Hours of weird and wonderful facts.", "search": "amazing facts book"},
         {"title": "Beginner telescopes", "desc": "See the craters on the Moon yourself.", "search": "telescope for beginners"},
         {"title": "Science kits", "desc": "Hands-on experiments for kids and adults.", "search": "science experiment kit"},
         {"title": "Scratch-off world map", "desc": "Track every country you visit.", "search": "scratch off world map"}
-      ]
-    },
-    {
-      "slug": "stoic",
-      "lang": "en",
-      "name": "The Old Stoa",
-      "tagline": "Daily Stoic wisdom from Marcus Aurelius, Seneca and Epictetus.",
-      "about": "Build discipline, calm and a strong mind, one short lesson at a time.",
-      "avatar": "stoic.webp",
-      "accent": "#C9A86A",
-      "bg": "#141210",
-      "channel_id": "",
-      "handle": "@TheOldStoa",
-      "tiktok": "",
-      "products": [
-        {"title": "30-Day Stoic Journal (PDF)", "desc": "One prompt and one quote a day. Print it or use it on a tablet.", "price": "", "url": ""},
-        {"title": "Stoic Phone Wallpapers", "desc": "20 minimalist quote wallpapers for your lock screen.", "price": "", "url": ""}
-      ],
-      "picks": [
-        {"title": "Meditations (Marcus Aurelius)", "desc": "The Gregory Hays translation is the easiest to read.", "search": "meditations marcus aurelius gregory hays"},
-        {"title": "Letters from a Stoic", "desc": "Seneca's practical advice on life and time.", "search": "letters from a stoic seneca"},
-        {"title": "The Daily Stoic Journal", "desc": "A question a day for reflection.", "search": "daily stoic journal"},
-        {"title": "Memento mori coin", "desc": "A pocket reminder of what matters.", "search": "memento mori coin"}
-      ]
-    },
-    {
-      "slug": "es",
-      "lang": "es",
-      "name": "Datos Increíbles",
-      "tagline": "Datos cortos, ciertos y sorprendentes cada día.",
-      "about": "Ciencia, historia, animales y el mundo en menos de un minuto.",
-      "avatar": "facts.webp",
-      "accent": "#FF7A4A",
-      "bg": "#2a0f0a",
-      "channel_id": "",
-      "handle": "",
-      "tiktok": "",
-      "products": [
-        {"title": "Pack de curiosidades (PDF)", "desc": "365 datos increíbles, uno para cada día.", "price": "", "url": ""}
-      ],
-      "picks": [
-        {"title": "Libros de curiosidades", "desc": "Horas de datos raros y fascinantes.", "search": "libro de curiosidades"},
-        {"title": "Juegos de preguntas", "desc": "Trivia para jugar en familia.", "search": "juego de preguntas trivia español"},
-        {"title": "Kits de ciencia", "desc": "Experimentos para hacer en casa.", "search": "kit de ciencia experimentos"}
       ]
     }
   ]
