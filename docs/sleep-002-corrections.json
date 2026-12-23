@@ -1,0 +1,1376 @@
+{
+ "episode": "sleep/002-how-stars-live-and-die",
+ "checked_text": {
+  "branch": "sprint/sleep-launch",
+  "commit": "9baa0ae",
+  "file": "scripts/sleep/002-how-stars-live-and-die.md"
+ },
+ "checked_on": "2026-12-23",
+ "how_to_use": "Replace 'old' with 'new'; each 'old' occurs once in the file at that commit. old_line and new_line give the whole line, with every correction for that line applied. 'Opened' means the passage was read on the page; passages have reference marks removed.",
+ "corrections": [
+  {
+   "line": 13,
+   "kind": "source line",
+   "old": "- ESA/Webb, Pillars of Creation: https://esawebb.org/news/weic2216/",
+   "new": "- NASA, Webb and the Pillars of Creation: https://www.nasa.gov/universe/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/",
+   "why": "The listed page is blocked for us and could not be opened. This one was opened and supports the same claim.",
+   "sources": [
+    {
+     "url": "https://www.nasa.gov/universe/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/",
+     "passage": "Newly formed stars are the scene-stealers in this image from Webb’s Near-Infrared Camera (NIRCam)."
+    }
+   ],
+   "old_line": "- ESA/Webb, Pillars of Creation: https://esawebb.org/news/weic2216/",
+   "new_line": "- NASA, Webb and the Pillars of Creation: https://www.nasa.gov/universe/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/"
+  },
+  {
+   "line": 14,
+   "kind": "source line",
+   "old": "- ESO, rings around the young star HL Tauri (ALMA): https://www.eso.org/public/news/eso1436/",
+   "new": "- ALMA, rings around the young star HL Tauri (paper): https://arxiv.org/abs/1503.02649",
+   "why": "The listed page is blocked for us and could not be opened. This one was opened and supports the same claim.",
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/1503.02649",
+     "passage": "with a pattern of bright and dark rings observed at all wavelengths"
+    }
+   ],
+   "old_line": "- ESO, rings around the young star HL Tauri (ALMA): https://www.eso.org/public/news/eso1436/",
+   "new_line": "- ALMA, rings around the young star HL Tauri (paper): https://arxiv.org/abs/1503.02649"
+  },
+  {
+   "line": 15,
+   "kind": "source line",
+   "old": "- ESA, the Gaia star-mapping mission: https://www.cosmos.esa.int/web/gaia/end-of-observations",
+   "new": "- ESA, the Gaia star-mapping mission: https://www.esa.int/Science_Exploration/Space_Science/Gaia/Last_starlight_for_ground-breaking_Gaia",
+   "why": "The listed page is blocked for us and could not be opened. This one was opened and supports the same claim.",
+   "sources": [
+    {
+     "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Last_starlight_for_ground-breaking_Gaia",
+     "passage": "more than three trillion observations of about two billion stars and other objects over the last decade"
+    }
+   ],
+   "old_line": "- ESA, the Gaia star-mapping mission: https://www.cosmos.esa.int/web/gaia/end-of-observations",
+   "new_line": "- ESA, the Gaia star-mapping mission: https://www.esa.int/Science_Exploration/Space_Science/Gaia/Last_starlight_for_ground-breaking_Gaia"
+  },
+  {
+   "line": 17,
+   "kind": "source line",
+   "old": "- ESO, why Betelgeuse dimmed: https://www.eso.org/public/news/eso2109/",
+   "new": "- NASA, why Betelgeuse dimmed: https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/",
+   "why": "The listed page is blocked for us and could not be opened. This one was opened and supports the same claim.",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/",
+     "passage": "most likely caused by an immense amount of hot material ejected into space, forming a dust cloud that blocked starlight coming from Betelgeuse's surface"
+    }
+   ],
+   "old_line": "- ESO, why Betelgeuse dimmed: https://www.eso.org/public/news/eso2109/",
+   "new_line": "- NASA, why Betelgeuse dimmed: https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/"
+  },
+  {
+   "line": 18,
+   "kind": "source line",
+   "old": "- ESO, first image of the black hole Sagittarius A*: https://www.eso.org/public/news/eso2208-eht-mw/",
+   "new": "- Event Horizon Telescope, first image of the black hole Sagittarius A* (paper): https://arxiv.org/abs/2311.08680",
+   "why": "The listed page is blocked for us and could not be opened. This one was opened and supports the same claim.",
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2311.08680",
+     "passage": "We present the first Event Horizon Telescope (EHT) observations of Sagittarius A*"
+    }
+   ],
+   "old_line": "- ESO, first image of the black hole Sagittarius A*: https://www.eso.org/public/news/eso2208-eht-mw/",
+   "new_line": "- Event Horizon Telescope, first image of the black hole Sagittarius A* (paper): https://arxiv.org/abs/2311.08680"
+  },
+  {
+   "line": 145,
+   "kind": "unsupported",
+   "old": "The sky would be filled with thousands of bright stars, many of them brighter than any star we see from Earth, all of them old and calm, slowly moving around one another in the deep quiet between the galaxies.",
+   "new": "The stars there are about a third of a light year apart, thirteen times closer than our nearest neighbor is to us, so the sky would be crowded with starlight, from stars that are old and calm, slowly moving around one another in the quiet outer reaches of our galaxy.",
+   "why": "No opened page gives the count or the brightness. The spacing is sourced. 'Between the galaxies' is wrong: these clusters are in the Milky Way's own halo.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Globular_cluster",
+     "passage": "at its core the separation between stars averages about a third of a light year – thirteen times closer than the Sun is to its nearest neighbor, Proxima Centauri."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Globular_cluster",
+     "passage": "A large majority of the Milky Way's globular clusters are found in the halo around the galactic core."
+    }
+   ],
+   "old_line": "If you could live on a planet near the center of a globular cluster, the night would never be truly dark. The sky would be filled with thousands of bright stars, many of them brighter than any star we see from Earth, all of them old and calm, slowly moving around one another in the deep quiet between the galaxies.",
+   "new_line": "If you could live on a planet near the center of a globular cluster, the night would never be truly dark. The stars there are about a third of a light year apart, thirteen times closer than our nearest neighbor is to us, so the sky would be crowded with starlight, from stars that are old and calm, slowly moving around one another in the quiet outer reaches of our galaxy."
+  },
+  {
+   "line": 181,
+   "kind": "wrong",
+   "old": "Sunspots are still very hot, but they are a little cooler than the gas around them, and so they look dark in comparison.",
+   "new": "Sunspots are still very hot, but they are more than a thousand degrees cooler than the gas around them, and so they look dark in comparison.",
+   "why": "The gap is about 1,300 to 2,800 degrees, not a little.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sunspot",
+     "passage": "The temperature of the umbra is roughly 3000–4500 K, in contrast to the surrounding material at about 5780 K"
+    }
+   ],
+   "old_line": "Here and there on the surface are darker patches called sunspots. They are places where the sun's magnetic field is tangled and strong, holding back some of the heat from below. Sunspots are still very hot, but they are a little cooler than the gas around them, and so they look dark in comparison. The number of sunspots rises and falls in a gentle rhythm that lasts about eleven years.",
+   "new_line": "Here and there on the surface are darker patches called sunspots. They are places where the sun's magnetic field is tangled and strong, holding back some of the heat from below. Sunspots are still very hot, but they are more than a thousand degrees cooler than the gas around them, and so they look dark in comparison. The number of sunspots rises and falls in a gentle rhythm that lasts about eleven years."
+  },
+  {
+   "line": 255,
+   "kind": "imprecise",
+   "old": "Among stars like the sun, roughly half have at least one companion star.",
+   "new": "Among stars like the sun, a little under half have at least one companion star.",
+   "why": "The survey found 56% single, so 44% with a companion.",
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/1007.0414",
+     "passage": "The overall observed fractions of single, double, triple, and higher order systems are 56% \\pm 2%, 33% \\pm 2%, 8% \\pm 1%, and 3% \\pm 1%, respectively"
+    }
+   ],
+   "old_line": "Our sun is a single star, but many stars are not. A great many of the stars in our galaxy live in pairs, or in groups of three or more, held together by gravity and circling each other. Among stars like the sun, roughly half have at least one companion star.",
+   "new_line": "Our sun is a single star, but many stars are not. A great many of the stars in our galaxy live in pairs, or in groups of three or more, held together by gravity and circling each other. Among stars like the sun, a little under half have at least one companion star."
+  },
+  {
+   "line": 312,
+   "kind": "wrong",
+   "old": "Each ring may mark a time when the old star puffed off another layer of gas, perhaps every few hundred or thousand years, before the final shell was released.",
+   "new": "Each ring may mark a time when the old star puffed off another layer of gas, about once every fifteen hundred years, before the final shell was released.",
+   "why": "NASA gives one interval for this nebula, 1,500 years.",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/asset/hubble/the-cats-eye-nebula-dying-star-creates-fantasy-like-sculpture-of-gas-and-dust/",
+     "passage": "Observations suggest the star ejected its mass in a series of pulses at 1,500-year intervals."
+    }
+   ],
+   "old_line": "Each ring may mark a time when the old star puffed off another layer of gas, perhaps every few hundred or thousand years, before the final shell was released.",
+   "new_line": "Each ring may mark a time when the old star puffed off another layer of gas, about once every fifteen hundred years, before the final shell was released."
+  },
+  {
+   "line": 330,
+   "kind": "wrong",
+   "old": "worked out on a long sea voyage to England that a white dwarf cannot be heavier than about one and four tenths times the mass of our sun. This is now called the Chandrasekhar limit.",
+   "new": "began to work out, on the long journey to England, that there is a weight above which a white dwarf cannot hold itself up. That weight is now known to be about one and four tenths times the mass of our sun, and it is called the Chandrasekhar limit.",
+   "why": "The 1.4 figure did not come out of the 1930 trip. The trip began the work, and his 1931 paper gave 0.91 solar masses.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chandrasekhar_limit",
+     "passage": "A series of papers published between 1931 and 1935 had its beginning on a trip from India to England in 1930"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/White_dwarf",
+     "passage": "in his 1931 paper, Chandrasekhar set the average molecular weight per electron"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/White_dwarf",
+     "passage": "equal to 2.5, giving a limit of 0.91 M☉"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/White_dwarf",
+     "passage": "approximately 1.44 times the mass of the Sun"
+    }
+   ],
+   "old_line": "What holds a white dwarf up, if there is no fire inside it to push against gravity, is the crowding of its electrons. The electrons are squeezed so tightly that they cannot be pressed any closer, and their resistance holds the star steady. But there is a limit to how much this can hold. In 1930, a young Indian student named Subrahmanyan Chandrasekhar, only nineteen years old, worked out on a long sea voyage to England that a white dwarf cannot be heavier than about one and four tenths times the mass of our sun. This is now called the Chandrasekhar limit. Decades later, in 1983, he shared the Nobel Prize in Physics for his work on the stars.",
+   "new_line": "What holds a white dwarf up, if there is no fire inside it to push against gravity, is the crowding of its electrons. The electrons are squeezed so tightly that they cannot be pressed any closer, and their resistance holds the star steady. But there is a limit to how much this can hold. In 1930, a young Indian student named Subrahmanyan Chandrasekhar, only nineteen years old, began to work out, on the long journey to England, that there is a weight above which a white dwarf cannot hold itself up. That weight is now known to be about one and four tenths times the mass of our sun, and it is called the Chandrasekhar limit. Decades later, in 1983, he shared the Nobel Prize in Physics for his work on the stars."
+  },
+  {
+   "line": 352,
+   "kind": "wrong",
+   "old": "And the last stage, the burning of silicon, may be over in about a day.",
+   "new": "And the last stage, the burning of silicon, may be over in a matter of days.",
+   "why": "Both opened pages say days, not one day (5 days for a star of 25 solar masses).",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/universe/stars/",
+     "passage": "By the time silicon fuses into iron, the star runs out of fuel in a matter of days."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Silicon-burning_process",
+     "passage": "for a 25-solar mass star, the period lasts 5 days"
+    }
+   ],
+   "old_line": "Each new stage goes faster than the one before. A great star may fuse hydrogen for millions of years, and helium for hundreds of thousands of years. But the later stages pass more and more quickly. Carbon may last for centuries. Oxygen may last only months. And the last stage, the burning of silicon, may be over in about a day.",
+   "new_line": "Each new stage goes faster than the one before. A great star may fuse hydrogen for millions of years, and helium for hundreds of thousands of years. But the later stages pass more and more quickly. Carbon may last for centuries. Oxygen may last only months. And the last stage, the burning of silicon, may be over in a matter of days."
+  },
+  {
+   "line": 370,
+   "kind": "attribution",
+   "old": "Scientists estimate that, at its brightest, it may have been bright enough to cast faint shadows at night.",
+   "new": "Some accounts say that, at its brightest, it was bright enough to cast shadows, and for a time it could be seen by day.",
+   "why": "The page credits the shadows to 'some sources', not to a scientific estimate. The daytime sighting is the firm part.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/SN_1006",
+     "passage": "Some sources state that the star was bright enough to cast shadows; it was certainly seen during daylight hours for some time."
+    }
+   ],
+   "old_line": "The brightest guest star in recorded history appeared in the spring of 1006, low in the southern sky, in the constellation of Lupus, the wolf. Records from China, Japan, Egypt, Iraq and Europe all describe it. Scientists estimate that, at its brightest, it may have been bright enough to cast faint shadows at night.",
+   "new_line": "The brightest guest star in recorded history appeared in the spring of 1006, low in the southern sky, in the constellation of Lupus, the wolf. Records from China, Japan, Egypt, Iraq and Europe all describe it. Some accounts say that, at its brightest, it was bright enough to cast shadows, and for a time it could be seen by day."
+  },
+  {
+   "line": 394,
+   "kind": "wrong",
+   "old": "that a single teaspoon of it would weigh about a billion tons.",
+   "new": "that a single teaspoon of it would weigh several billion tons.",
+   "why": "A teaspoon comes to 5.5 trillion kg, which is about 5.5 billion tonnes.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Neutron_star",
+     "passage": "A neutron star is so dense that one teaspoon (4.929 milliliters) of its material would have a mass over 5.5×1012 kg"
+    }
+   ],
+   "old_line": "The matter inside a neutron star is pressed so tightly that a single teaspoon of it would weigh about a billion tons. Its gravity is so strong that the surface is pulled almost perfectly smooth, and scientists estimate that its tallest mountains are less than a millimeter high.",
+   "new_line": "The matter inside a neutron star is pressed so tightly that a single teaspoon of it would weigh several billion tons. Its gravity is so strong that the surface is pulled almost perfectly smooth, and scientists estimate that its tallest mountains are less than a millimeter high."
+  },
+  {
+   "line": 415,
+   "kind": "imprecise",
+   "old": "it turns only a few suns' worth of gas into new stars each year.",
+   "new": "it turns only about two suns' worth of gas into new stars each year.",
+   "why": "The combined estimate is 1.65 solar masses a year.",
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/1407.1078",
+     "passage": "our analysis yields a SFR for the Galaxy of $\\dot{\\mathrm{M}}_\\star=1.65\\pm0.19$"
+    }
+   ],
+   "old_line": "New stars are still being born in our galaxy tonight. But the Milky Way is no longer as busy as it was when it was young. Long ago, it made stars far more quickly than it does today. Now, scientists estimate, it turns only a few suns' worth of gas into new stars each year. The galaxy is slowly settling into a calmer middle age, like our sun.",
+   "new_line": "New stars are still being born in our galaxy tonight. But the Milky Way is no longer as busy as it was when it was young. Long ago, it made stars far more quickly than it does today. Now, scientists estimate, it turns only about two suns' worth of gas into new stars each year. The galaxy is slowly settling into a calmer middle age, like our sun."
+  }
+ ],
+ "confirmed_opened": [
+  {
+   "line": 24,
+   "claim": "after about twenty or thirty minutes in true darkness",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Adaptation_%28eye%29",
+     "passage": "The eye takes approximately 20–30 minutes to fully adapt from bright sunlight to complete darkness"
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "claim": "can see a few thousand stars at once",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Naked_eye",
+     "passage": "the dark adapted human eye would see about 5,600 stars brighter than +6m"
+    }
+   ]
+  },
+  {
+   "line": 29,
+   "claim": "about halfway out from the center",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Milky_Way",
+     "passage": "at a radius of about 27,000 light-years (8.3 kpc) from the Galactic Center"
+    }
+   ]
+  },
+  {
+   "line": 32,
+   "claim": "takes more than four years to reach us",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/sun/facts/",
+     "passage": "red dwarf star Proxima Centauri is 4.24 light-years away"
+    }
+   ]
+  },
+  {
+   "line": 34,
+   "claim": "Stars low on the horizon twinkle the most",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Twinkling",
+     "passage": "Scintillation effects are always much more pronounced near the horizon than near the zenith"
+    }
+   ]
+  },
+  {
+   "line": 37,
+   "claim": "That is Polaris, the North Star",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Polaris",
+     "passage": "less than 1° away from the north celestial pole"
+    }
+   ]
+  },
+  {
+   "line": 43,
+   "claim": "thinner than the best vacuum we can make on Earth",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Interstellar_medium",
+     "passage": "usually far below that in the best laboratory vacuums"
+    }
+   ]
+  },
+  {
+   "line": 48,
+   "claim": "only about ten to twenty degrees above absolute zero",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Interstellar_medium",
+     "passage": "Molecular clouds< 1%8010–20"
+    }
+   ]
+  },
+  {
+   "line": 51,
+   "claim": "It lies about thirteen hundred light years away",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Orion_Nebula",
+     "passage": "It is 1,267.0 ± 5.4 light-years"
+    }
+   ]
+  },
+  {
+   "line": 54,
+   "claim": "they give off a soft red light",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Emission_nebula",
+     "passage": "many emission nebulae appear red due to strong emissions of the Balmer series"
+    }
+   ]
+  },
+  {
+   "line": 54,
+   "claim": "scatters blue starlight",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Reflection_nebula",
+     "passage": "the scattering is more efficient for blue light than red (this is the same scattering process that gives us blue skies and red sunsets)"
+    }
+   ]
+  },
+  {
+   "line": 59,
+   "claim": "two clouds might drift into each other",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Star_formation",
+     "passage": "Molecular clouds may collide with each other, or a nearby supernova explosion can be a trigger"
+    }
+   ]
+  },
+  {
+   "line": 63,
+   "claim": "about six to seven thousand light years away",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
+     "passage": "some 6,500–7,000 light-years"
+    },
+    {
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/",
+     "passage": "7,000 light-years"
+    }
+   ]
+  },
+  {
+   "line": 63,
+   "claim": "several light years from base to tip",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/",
+     "passage": "Stretching roughly 4 to 5 light-years tall, the Pillars of Creation"
+    }
+   ]
+  },
+  {
+   "line": 66,
+   "claim": "light and wind gently erode the cloud",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/",
+     "passage": "The winds from these stars are slowly eroding the towers of gas and dust."
+    }
+   ]
+  },
+  {
+   "line": 72,
+   "claim": "with young red stars glowing like small embers along their edges",
+   "sources": [
+    {
+     "url": "https://www.nasa.gov/universe/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/",
+     "passage": "These are the bright red orbs that typically have diffraction spikes and lie outside one of the dusty pillars."
+    }
+   ]
+  },
+  {
+   "line": 78,
+   "claim": "about six hundred light years away, blocking",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Coalsack_Nebula",
+     "passage": "Distance587 ly (180 pc)"
+    }
+   ]
+  },
+  {
+   "line": 78,
+   "claim": "an emu, or a llama",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Coalsack_Nebula",
+     "passage": "the Coalsack forms the head of the emu in the sky"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Dark_cloud_constellation",
+     "passage": "the eyes of the Llama are Alpha and Beta Centauri"
+    }
+   ]
+  },
+  {
+   "line": 81,
+   "claim": "after the astronomer Bart Bok",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bok_globule",
+     "passage": "Bok globules were first observed by astronomer Bart Bok in the 1940s."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Bok_globule",
+     "passage": "Bok globules most commonly result in the formation of double- or multiple-star systems."
+    }
+   ]
+  },
+  {
+   "line": 92,
+   "claim": "launched in 2021",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+     "passage": "infrared space telescope launched in 2021"
+    }
+   ]
+  },
+  {
+   "line": 95,
+   "claim": "around ten million degrees",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Stellar_evolution",
+     "passage": "the core temperature will eventually reach 10 million kelvin, initiating the proton–proton chain reaction"
+    }
+   ]
+  },
+  {
+   "line": 101,
+   "claim": "less than about eight percent of the mass of our sun",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Brown_dwarf",
+     "passage": "a value between 0.07–0.08 solar masses"
+    }
+   ]
+  },
+  {
+   "line": 108,
+   "claim": "Astronomers call many of these young sun-like stars T Tauri stars",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/T_Tauri_star",
+     "passage": "This class is named after the prototype, T Tauri, a young star in the Taurus star-forming region."
+    }
+   ]
+  },
+  {
+   "line": 111,
+   "claim": "These jets can stretch across a light year or more",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Herbig%E2%80%93Haro_object",
+     "passage": "Most of them lie within about one parsec (3.26 light-years) of the source"
+    }
+   ]
+  },
+  {
+   "line": 117,
+   "claim": "about four hundred and fifty light years away",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/HL_Tauri",
+     "passage": "approximately 450 light-years (140 pc) from Earth"
+    }
+   ]
+  },
+  {
+   "line": 123,
+   "claim": "beyond a line sometimes called the snow line",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Frost_line_%28astrophysics%29",
+     "passage": "The frost line therefore separates terrestrial planets from giant planets in the Solar System."
+    }
+   ]
+  },
+  {
+   "line": 126,
+   "claim": "confirmed more than six thousand planets",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/exoplanets/",
+     "passage": "We’ve confirmed more than 6,000 exoplanets"
+    },
+    {
+     "url": "https://arxiv.org/abs/1202.0903",
+     "passage": "stars are orbited by planets as a rule, rather than the exception"
+    }
+   ]
+  },
+  {
+   "line": 133,
+   "claim": "traveled around the center of the galaxy about twenty times",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/sun/facts/",
+     "passage": "it takes about 230 million years for the Sun to make one complete trip around the Milky Way"
+    }
+   ]
+  },
+  {
+   "line": 133,
+   "claim": "they have found a few possible candidates, though none is certain",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/HD_162826",
+     "passage": "other papers dispute this finding"
+    }
+   ]
+  },
+  {
+   "line": 136,
+   "claim": "about one hundred and fifty light years away",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Hyades_%28star_cluster%29",
+     "passage": "Aldebaran is unrelated to the Hyades, as it is located much closer to Earth (65 light-years)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hyades_%28star_cluster%29",
+     "passage": "Distance153 ly"
+    }
+   ]
+  },
+  {
+   "line": 139,
+   "claim": "about one hundred and fifty globular clusters",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Globular_cluster",
+     "passage": "The Milky Way has over 150 known globulars, and there may be more."
+    }
+   ]
+  },
+  {
+   "line": 142,
+   "claim": "It lies about seventeen thousand light years away",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-80/",
+     "passage": "is home to around 10 million stars. Located about 17,000 light-years away"
+    }
+   ]
+  },
+  {
+   "line": 156,
+   "claim": "about six hundred million tons of hydrogen",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Solar_core",
+     "passage": "roughly 600 million tonnes of hydrogen, are converted into helium nuclei every second"
+    }
+   ]
+  },
+  {
+   "line": 158,
+   "claim": "it may take tens of thousands of years, or even longer",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sun",
+     "passage": "Estimates of the photon travel time range between 10,000 and 170,000 years."
+    }
+   ]
+  },
+  {
+   "line": 164,
+   "claim": "A star like our sun lives about ten billion years",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Stellar_evolution",
+     "passage": "will remain on the main sequence for about 10 billion years"
+    }
+   ]
+  },
+  {
+   "line": 164,
+   "claim": "they may shine for trillions of years",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/universe/stars/",
+     "passage": "Some low-mass stars will shine for trillions of years"
+    }
+   ]
+  },
+  {
+   "line": 167,
+   "claim": "only about seventy percent of the brightness",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Faint_young_Sun_paradox",
+     "passage": "the Sun's output would have been only 70 percent as intense during that epoch"
+    }
+   ]
+  },
+  {
+   "line": 171,
+   "claim": "More than a million Earths could fit inside it",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/sun/facts/",
+     "passage": "it would take 1.3 million Earths to fill the Sun's volume"
+    }
+   ]
+  },
+  {
+   "line": 173,
+   "claim": "about fifteen million degrees Celsius",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/sun/facts/",
+     "passage": "27 million degrees Fahrenheit (15 million degrees Celsius)"
+    }
+   ]
+  },
+  {
+   "line": 173,
+   "claim": "many times denser than lead",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sun",
+     "passage": "It has a density of up to 150 g/cm3"
+    }
+   ]
+  },
+  {
+   "line": 176,
+   "claim": "roughly the outer third of the sun",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sun",
+     "passage": "out to about 0.7 solar radii"
+    }
+   ]
+  },
+  {
+   "line": 178,
+   "claim": "about fifteen hundred kilometers across",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Solar_granule",
+     "passage": "has a diameter on the order of 1,500 kilometres (930 mi) and lasts 8 to 20 minutes before dissipating"
+    }
+   ]
+  },
+  {
+   "line": 181,
+   "claim": "a gentle rhythm that lasts about eleven years",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sunspot",
+     "passage": "varies according to the approximately 11-year solar cycle"
+    }
+   ]
+  },
+  {
+   "line": 184,
+   "claim": "more than a million degrees",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/sun/facts/",
+     "passage": "The corona reaches up to 3.5 million °F (2 million °C)"
+    }
+   ]
+  },
+  {
+   "line": 191,
+   "claim": "three out of every four stars",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Red_dwarf",
+     "passage": "red dwarfs make up three-quarters of the fusing stars in the Milky Way"
+    }
+   ]
+  },
+  {
+   "line": 191,
+   "claim": "the very edge of what a sharp eye can see",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lacaille_8760",
+     "passage": "it may only be visible to the unaided eye under exceptionally good viewing conditions, under dark skies"
+    }
+   ]
+  },
+  {
+   "line": 196,
+   "claim": "it was not discovered until 1915",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+     "passage": "located 4.25 light-years (1.3 parsecs) away in the southern constellation of Centaurus. Discovered in 1915 by Robert Innes"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Proxima_Centauri_b",
+     "passage": "minimum mass of 1.06"
+    }
+   ]
+  },
+  {
+   "line": 199,
+   "claim": "all the way from the center to the surface",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Red_dwarf",
+     "passage": "red dwarfs less than 0.35 M☉ are fully convective"
+    }
+   ]
+  },
+  {
+   "line": 204,
+   "claim": "called TRAPPIST one",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/TRAPPIST-1",
+     "passage": "The seven planets take between 1.5 and 19 days to orbit the star"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/TRAPPIST-1",
+     "passage": "appear larger than Earth's Moon in the sky of Earth"
+    }
+   ]
+  },
+  {
+   "line": 217,
+   "claim": "about five and a half thousand degrees Celsius",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/sun/facts/",
+     "passage": "a relatively cool 10,000 °F (5,500 °C)"
+    }
+   ]
+  },
+  {
+   "line": 223,
+   "claim": "from the hottest to the coolest",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Stellar_classification",
+     "passage": "a sequence from the hottest (O-type) to the coolest (M-type)"
+    }
+   ]
+  },
+  {
+   "line": 226,
+   "claim": "she could sort about three stars a minute",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Annie_Jump_Cannon",
+     "passage": "with a total of around 350,000 stars"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Annie_Jump_Cannon",
+     "passage": "Cannon could classify three stars a minute just by looking at their spectral patterns"
+    }
+   ]
+  },
+  {
+   "line": 232,
+   "claim": "In 1925, a young astronomer named Cecilia Payne",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Cecilia_Payne-Gaposchkin",
+     "passage": "She determined that stars were composed primarily of hydrogen and helium in her 1925 doctoral thesis."
+    }
+   ]
+  },
+  {
+   "line": 242,
+   "claim": "in 1838, the German astronomer Friedrich Bessel",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/61_Cygni",
+     "passage": "In 1838, Friedrich Bessel measured its distance from Earth at about 10.4 light-years, very close to the actual value of about 11.4 light-years; this was the first distance estimate for any star other than the Sun"
+    }
+   ]
+  },
+  {
+   "line": 245,
+   "claim": "about nine and a half trillion kilometers",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Light-year",
+     "passage": "approximately 9.46 trillion kilometres"
+    }
+   ]
+  },
+  {
+   "line": 248,
+   "claim": "In 2013, the European Space Agency launched",
+   "sources": [
+    {
+     "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Last_starlight_for_ground-breaking_Gaia",
+     "passage": "Launched on 19 December 2013"
+    },
+    {
+     "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Last_starlight_for_ground-breaking_Gaia",
+     "passage": "about two billion stars and other objects"
+    }
+   ]
+  },
+  {
+   "line": 251,
+   "claim": "Over tens of thousands of years, the familiar patterns",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Constellation",
+     "passage": "After tens to hundreds of thousands of years, familiar outlines will become unrecognizable."
+    }
+   ]
+  },
+  {
+   "line": 257,
+   "claim": "about once every eighty years",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Alpha_Centauri",
+     "passage": "with an orbital period of 79 years"
+    }
+   ]
+  },
+  {
+   "line": 260,
+   "claim": "The two are called Mizar and Alcor",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mizar",
+     "passage": "Benedetto Castelli in 1617 asked Galileo Galilei to observe it"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Mizar",
+     "passage": "each of which is a spectroscopic binary"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Alcor_(star)",
+     "passage": "this star was used as a test of vision"
+    }
+   ]
+  },
+  {
+   "line": 263,
+   "claim": "Every two days and about twenty one hours",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Algol",
+     "passage": "2 days 20 hours 49 min"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Algol",
+     "passage": "roughly 10-hour-long partial eclipses"
+    }
+   ]
+  },
+  {
+   "line": 279,
+   "claim": "about thirty seven light years away",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Arcturus",
+     "passage": "36.7 light-years from the Sun"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Arcturus",
+     "passage": "has expanded to 25 times its size"
+    }
+   ]
+  },
+  {
+   "line": 282,
+   "claim": "swallow Mercury, and most likely Venus too",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/sun/facts/",
+     "passage": "will engulf Mercury and Venus, and possibly Earth as well"
+    }
+   ]
+  },
+  {
+   "line": 284,
+   "claim": "more than a hundred times wider than it is today",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sun",
+     "passage": "it will be about 256 times as big across as it is today"
+    }
+   ]
+  },
+  {
+   "line": 287,
+   "claim": "released within a few minutes",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Helium_flash",
+     "passage": "lasts only a few minutes"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Helium_flash",
+     "passage": "mostly undetectable by observation"
+    }
+   ]
+  },
+  {
+   "line": 290,
+   "claim": "perhaps around a hundred million years",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sun",
+     "passage": "approximately 120 million years' active life left"
+    }
+   ]
+  },
+  {
+   "line": 300,
+   "claim": "Early astronomers in the eighteenth century",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Planetary_nebula",
+     "passage": "As early as the 1780s, the English astronomer William Herschel described them as resembling planets"
+    }
+   ]
+  },
+  {
+   "line": 306,
+   "claim": "about six hundred and fifty light years away",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-63/",
+     "passage": "At 650 light-years away, the Helix is one of the nearest planetary nebulae to Earth."
+    }
+   ]
+  },
+  {
+   "line": 306,
+   "claim": "lined with thousands of small knots of gas",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Helix_Nebula",
+     "passage": "There are about 40,000 cometary knots in the Helix Nebula."
+    }
+   ]
+  },
+  {
+   "line": 315,
+   "claim": "After perhaps tens of thousands of years",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Planetary_nebula",
+     "passage": "lasting perhaps a few tens of millennia"
+    }
+   ]
+  },
+  {
+   "line": 324,
+   "claim": "packed into a ball roughly the size of the Earth",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/universe/stars/types/",
+     "passage": "A white dwarf is usually Earth-size"
+    },
+    {
+     "url": "https://science.nasa.gov/universe/stars/types/",
+     "passage": "A teaspoon of its material would weigh more than a pickup truck."
+    }
+   ]
+  },
+  {
+   "line": 330,
+   "claim": "in 1983, he shared the Nobel Prize",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chandrasekhar_limit",
+     "passage": "won the 1983 Nobel prize together with William Alfred Fowler"
+    }
+   ]
+  },
+  {
+   "line": 333,
+   "claim": "not seen through a telescope until 1862",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sirius",
+     "passage": "On 31 January 1862, American telescope-maker and astronomer Alvan Graham Clark first observed the faint companion"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sirius",
+     "passage": "50.1284±0.0043 yr"
+    }
+   ]
+  },
+  {
+   "line": 336,
+   "claim": "In 2019, astronomers studying data from the Gaia",
+   "sources": [
+    {
+     "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_reveals_how_Sun-like_stars_turn_solid_after_their_demise",
+     "passage": "has revealed for the first time how white dwarfs, the dead remnants of stars like our Sun, turn into solid spheres"
+    }
+   ]
+  },
+  {
+   "line": 339,
+   "claim": "not yet old enough for any black dwarfs",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Black_dwarf",
+     "passage": "no black dwarfs are expected to exist in the universe at the present time"
+    }
+   ]
+  },
+  {
+   "line": 345,
+   "claim": "A star at least eight times as heavy",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/universe/stars/types/",
+     "passage": "A neutron star forms when a main sequence star with between about eight and 20 times the Sun’s mass runs out of hydrogen in its core."
+    }
+   ]
+  },
+  {
+   "line": 352,
+   "claim": "Carbon may last for centuries. Oxygen may last only months.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Carbon-burning_process",
+     "passage": "the process will use up most of the carbon in the core in only 600 years"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Type_II_supernova",
+     "passage": "0.3 years"
+    }
+   ]
+  },
+  {
+   "line": 355,
+   "claim": "Fusing iron does not release energy",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/universe/stars/",
+     "passage": "fusing iron into some heavier element but doing so requires energy instead of releasing it"
+    }
+   ]
+  },
+  {
+   "line": 358,
+   "claim": "In less than a second, the core collapses",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Type_II_supernova",
+     "passage": "which proceeds over a timescale of milliseconds"
+    }
+   ]
+  },
+  {
+   "line": 358,
+   "claim": "as brightly as hundreds of millions of suns",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Supernova",
+     "passage": "The peak optical luminosity of a supernova can be comparable to that of an entire galaxy"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Supernova",
+     "passage": "II-Paround −161"
+    }
+   ]
+  },
+  {
+   "line": 361,
+   "claim": "Most of the energy of a supernova is not carried away as light",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Supernova",
+     "passage": "the vast majority of the energy is directed into neutrino emission"
+    }
+   ]
+  },
+  {
+   "line": 364,
+   "claim": "In the year 1054, astronomers in China",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/",
+     "passage": "for nearly a month, visible in the daytime sky"
+    }
+   ]
+  },
+  {
+   "line": 370,
+   "claim": "The brightest guest star in recorded history",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/SN_1006",
+     "passage": "was described by observers across China, Japan, modern-day Iraq, Egypt, and Europe"
+    }
+   ]
+  },
+  {
+   "line": 373,
+   "claim": "In November 1572",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/SN_1572",
+     "passage": "revealed that the object was more distant than the Moon"
+    }
+   ]
+  },
+  {
+   "line": 376,
+   "claim": "in 1604, another guest star appeared",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Supernova",
+     "passage": "the last to be observed was Kepler's Supernova in 1604"
+    }
+   ]
+  },
+  {
+   "line": 379,
+   "claim": "came from a white dwarf in a close pair of stars",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/SN_1572",
+     "passage": "was a supernova of Type Ia in the constellation Cassiopeia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Type_Ia_supernova",
+     "passage": "gradually accretes mass from a binary companion, or merges with a second white dwarf"
+    }
+   ]
+  },
+  {
+   "line": 382,
+   "claim": "In 1998, using them, two teams",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Accelerating_expansion_of_the_universe",
+     "passage": "was discovered in 1998 by two independent projects"
+    }
+   ]
+  },
+  {
+   "line": 385,
+   "claim": "about one hundred and sixty eight thousand light years away",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/SN_1987A",
+     "passage": "Closest recorded supernova since invention of telescope"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/SN_1987A",
+     "passage": "Approximately two to three hours before the visible light from SN 1987A reached Earth, a burst of neutrinos was observed"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/SN_1987A",
+     "passage": "12 antineutrinos were detected by Kamiokande II, 8 by IMB, and 5 by Baksan"
+    }
+   ]
+  },
+  {
+   "line": 388,
+   "claim": "within roughly the next hundred thousand years",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Betelgeuse",
+     "passage": "most likely within the next 100,000 years"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Betelgeuse",
+     "passage": "for more than three months; life on Earth will be unharmed"
+    }
+   ]
+  },
+  {
+   "line": 388,
+   "claim": "about five to seven hundred light years",
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2006.09837",
+     "passage": "168^ {+27}_{-15}$ pc"
+    },
+    {
+     "url": "https://arxiv.org/abs/2201.10551",
+     "passage": "roughly 220 parsecs, or 724 light years, away"
+    }
+   ]
+  },
+  {
+   "line": 392,
+   "claim": "only about twenty kilometers across",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Neutron_star",
+     "passage": "a radius on the order of 10 kilometers"
+    }
+   ]
+  },
+  {
+   "line": 394,
+   "claim": "less than a millimeter high",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Neutron_star",
+     "passage": "may only be fractions of a millimeter tall"
+    }
+   ]
+  },
+  {
+   "line": 397,
+   "claim": "some of them hundreds of times every second",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Neutron_star",
+     "passage": "716.35 times per second"
+    }
+   ]
+  },
+  {
+   "line": 397,
+   "claim": "The first one was discovered in 1967",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Pulsar",
+     "passage": "initially observed by Jocelyn Bell while analyzing data recorded on August 6, 1967"
+    }
+   ]
+  },
+  {
+   "line": 400,
+   "claim": "It spins about thirty times every second",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/",
+     "passage": "appear to pulse 30 times per second"
+    }
+   ]
+  },
+  {
+   "line": 405,
+   "claim": "called Cygnus X one",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+     "passage": "was the first such source widely accepted to be a black hole"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+     "passage": "includes a blue supergiant star"
+    }
+   ]
+  },
+  {
+   "line": 408,
+   "claim": "In September 2015, detectors",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/GW150914",
+     "passage": "The first direct observation of gravitational waves was made on 14 September 2015"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/GW150914",
+     "passage": "1.4 billion years ago"
+    }
+   ]
+  },
+  {
+   "line": 408,
+   "claim": "large share of the gold and platinum",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/GW170817",
+     "passage": "approximately 10 Earth masses just of the two elements gold and platinum"
+    }
+   ]
+  },
+  {
+   "line": 411,
+   "claim": "about four million times the mass of our sun",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sagittarius_A%2A",
+     "passage": "4.297±0.012 million solar masses"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sagittarius_A%2A",
+     "passage": "On May 12, 2022, the first image of Sagittarius A* was released"
+    }
+   ]
+  },
+  {
+   "line": 417,
+   "claim": "about two hundred and thirty kilometers every second",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Galactic_year",
+     "passage": "The Solar System is traveling at an average speed of 230 km/s"
+    }
+   ]
+  },
+  {
+   "line": 417,
+   "claim": "the first dinosaurs were only beginning to appear",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dinosaur",
+     "passage": "The oldest dinosaur fossils known from substantial remains date to the Carnian epoch of the Triassic period"
+    }
+   ]
+  },
+  {
+   "line": 420,
+   "claim": "about two and a half million light years away",
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/",
+     "passage": "2.5 million light-years"
+    },
+    {
+     "url": "https://arxiv.org/abs/2408.00064",
+     "passage": "a probability of close to 50% that there is no Milky Way - Andromeda merger during the next 10 billion years"
+    }
+   ]
+  }
+ ],
+ "not_opened": [
+  "Carl Sagan's words 'we are made of star stuff': a work title listed on Wikipedia repeats the phrase, but his own book or programme was not opened.",
+  "The snapshot of the first minutes of dark adaptation (pupils widening), ice coatings on dust grains, and the size of dust grains compared with smoke.",
+  "The jets' knots seen moving 'over decades', and dust clumping step by step into pebbles, rocks and planets.",
+  "The disc clearing 'after a few million years': the page opened says up to about 10 million, so the wording is on the short side but not contradicted.",
+  "People in the southern hemisphere watching the Coalsack 'for thousands of years'.",
+  "The Harvard team of women and the glass plates (Cannon's own numbers were opened).",
+  "Red giant layers 'much thinner than the air we breathe': the page opened only says tenuous.",
+  "Red dwarf flares becoming rarer with age.",
+  "The Milky Way making stars 'far more quickly' when young.",
+  "Great stars with 'hundreds of thousands of times' the light of the sun, and 'hundreds of smaller stars' for each of them.",
+  "The two far-future chapters (gas used up, red dwarfs last) and the general, unnumbered background sentences: no passage kept.",
+  "Highway driving for ten million years is our own arithmetic (9.46 trillion km at 100 km/h is 10.8 million years)."
+ ]
+}

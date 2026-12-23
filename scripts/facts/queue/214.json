@@ -9,7 +9,7 @@
  "claim": "Building the Brooklyn Bridge left chief engineer Washington Roebling paralyzed by caisson disease",
  "lines": [
   {
-   "text": "The designer, John Roebling, never saw it built. A ferry crushed his foot in 1869, and he died weeks later.",
+   "text": "The designer, John Roebling, never saw it built. A boat crushed his foot in 1869, and he died three weeks later.",
    "visual": "ferry boat",
    "label": "1869"
   },
@@ -29,16 +29,16 @@
    "label": "THE BENDS"
   },
   {
-   "text": "Washington got it too, and stayed partly paralyzed. So he watched the work through a telescope.",
+   "text": "Washington got it too, and stayed partly paralyzed. So he watched the work from home through a telescope.",
    "visual": "telescope window"
   },
   {
-   "text": "His wife Emily took over at the site until the bridge opened in 1883.",
+   "text": "His wife Emily carried on for him. She checked the plans, visited the site and met the contractors until the bridge opened in 1883.",
    "visual": "Brooklyn Bridge",
    "label": "EMILY"
   },
   {
-   "text": "The fix was coming up slowly. Divers still do it today.",
+   "text": "The fix came too late for him. Decades later, scientists worked out that you just have to come up slowly.",
    "visual": "scuba diver ascending"
   }
  ],
@@ -54,64 +54,65 @@
  "sources": [
   {
    "name": "HISTORY, Brooklyn Bridge",
-   "url": "https://www.history.com/topics/landmarks/brooklyn-bridge",
+   "url": "https://www.history.com/articles/brooklyn-bridge",
    "lines": [
     0,
+    1,
     2,
     3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "HISTORY, How Emily Roebling saved the Brooklyn Bridge",
+   "url": "https://www.history.com/articles/brooklyn-bridge-emily-roebling",
+   "lines": [
+    0,
+    1,
+    4,
     5,
     6
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "Linda Hall Library, Washington A. Roebling",
-   "url": "https://www.lindahall.org/about/news/scientist-of-the-day/washington-a-roebling/",
+   "name": "HISTORY, Construction of the Brooklyn Bridge took 14 years and multiple lives",
+   "url": "https://www.history.com/articles/brooklyn-bridge-construction-deaths",
    "lines": [
-    0,
     1,
     2,
     4,
     5
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "Engineers Ireland, Brooklyn Bridge construction",
-   "url": "https://www.engineersireland.ie/Engineers-Journal/Civil/brooklyn-bridge-construction-turning-tragedy-into-triumph",
+   "name": "Butler 2004, Undersea and Hyperbaric Medicine: caisson disease at the Eads and Brooklyn Bridges",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15686275/",
    "lines": [
-    0,
     2,
-    4,
-    5
+    4
    ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "US National Park Service, John Roebling",
-   "url": "https://www.nps.gov/upde/learn/historyculture/john-roebling.htm",
-   "lines": [
-    1
-   ],
-   "checked": "search excerpt"
-  },
-  {
-   "name": "StatPearls, Decompression sickness",
-   "url": "https://www.ncbi.nlm.nih.gov/books/NBK537264/",
-   "lines": [
-    4,
-    7
-   ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
-  "date": "2026-12-22",
-  "pass": 1,
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened",
   "changed": [
+   "'ferry' -> 'boat', 'weeks later' -> 'three weeks later'",
+   "Emily's part now says what the source says she did",
+   "'divers still do it today' cut (not on an opened page), replaced by when the fix was found",
+   "unopened pages replaced"
+  ],
+  "changed_pass_1": [
    "'paralyzed' -> 'partly paralyzed' in the story",
    "pressure calculated"
-  ],
-  "open": "5 of 5 sources were only seen as search excerpts: the second checker must open them"
+  ]
  }
 }
