@@ -416,7 +416,7 @@ def scene_stairs():
     stairs = Copies(step)
     # set A: the meadow at night, stairs going up and away to a big Moon
     ground = ball(60, mat((.10, .28, .06), .95), None, (0, 0, -60), seg=128); grass(700, 16, avoid=1.2)
-    M0 = moon(9, None, (2.5, 74, 45)); M0.rotation_euler = (.4, .3, 1.0)
+    M0 = moon(10.5, None, (3.2, 74, 41.5)); M0.rotation_euler = (.4, .3, 1.0)
     trees = []
     rng = random.Random(5)
     for i in range(16):
@@ -438,7 +438,7 @@ def scene_stairs():
         k = max(0.0, x); st = int(k); f = smooth(k - st, .25, .95); who["root"].location = (0, -.62 + (st + f) * RUN + (.30 if st + f > 0 else 0) * min(1, k), 0 if k <= 0 else RISE * (st + f + min(1, k)) - RISE * .0 + .05 * math.sin(f * math.pi)); who["root"].rotation_euler = (0, 0, math.pi)
         walk(who, k if k > 0 else 0, .5 if k > 0 else 0)
         y, z = who["root"].location[1], who["root"].location[2]
-        return ((.95 - .10 * t, y - 3.9 + .06 * t, z + .55), (.36, y + 1.2, z + 1.62), 31.)
+        return ((.95 - .10 * t, y - 3.9 + .06 * t, z + .55), (.36, y + 1.2, z + 1.92), 35.)
 
     def apply(t):
         i = line_at(t); dot.location = ring.location = (0, 0, -9000); line.set([]); hide(second["root"]); hero["head"].rotation_euler = (-.35, 0, 0)
