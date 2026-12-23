@@ -1,0 +1,15 @@
+name: tmp-tests
+# temporary, on this branch only: the whole test suite. Removed before the merge.
+on: {push: {branches: [sprint/simulated-whatif-shorts]}}
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji libfribidi0 libraqm0
+      - run: pip install -q -r requirements.txt pytest
+      - run: python -m pytest tests -q -x --maxfail=20

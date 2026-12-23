@@ -14,6 +14,8 @@ import facts as F
 
 ROOT = C.ROOT
 FPS, GAP = 30, .22
+VOICES = ["am_michael", "bf_emma", "am_adam"]  # the facts channel's own voices
+ROTATION_LIMIT = 27 * 60  # Blender seconds inside produce-facts (45 min job): past it the normal Short still has time to be made and posted
 TIME_LIMIT = 34 * 60  # Blender seconds; the whole Short must stay under 40 min in GitHub Actions
 YELLOW = (255, 221, 0)
 
@@ -151,7 +153,7 @@ def blender(plan_path, frames_dir, frames="::1", scale=2 / 3, samples=6, procs=1
     if any(codes): raise RuntimeError(f"blender stopped with {codes}")
 
 
-def build(script, voice, out_path, tts, seed=0, scale=2 / 3, samples=6, procs=1, keep=None):
+def build(script, voice, out_path, tts, seed=0, scale=2 / 3, samples=6, procs=1, keep=None, limit=TIME_LIMIT):
     """Renders the Short to out_path (1080x1920, 30 fps, -14 LUFS) and returns its length in seconds. Any fault raises: a Short with a
     missing frame or an unchecked number must not exist."""
     bad = C.check(script, final=False)
@@ -161,7 +163,7 @@ def build(script, voice, out_path, tts, seed=0, scale=2 / 3, samples=6, procs=1,
     beats = beats_of(script, [len(x) / R.SR for x in parts]); pl = plan(script, beats); (tmp / "plan.json").write_text(json.dumps(pl))
     if not 18 <= pl["total"] <= 38: raise ValueError(f"{script['id']} runs {pl['total']:.1f} s, want 20 to 35")
     af = audio(script, beats, parts, tmp / "a.wav", seed); fr = tmp / "frames"; t0 = time.time()
-    blender(tmp / "plan.json", fr, scale=scale, samples=samples, procs=procs); N = int(round(pl["total"] * FPS)); print(f"frames: {N} in {time.time() - t0:.0f} s")
+    blender(tmp / "plan.json", fr, scale=scale, samples=samples, procs=procs, limit=limit); N = int(round(pl["total"] * FPS)); print(f"frames: {N} in {time.time() - t0:.0f} s")
     miss = [k for k in range(N) if not (fr / f"{k:05d}.jpg").exists()]
     if miss: raise RuntimeError(f"{len(miss)} frames missing, first {miss[0]}")
     caps = captions(script, beats)

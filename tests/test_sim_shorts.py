@@ -1,0 +1,161 @@
+"""Simulated what-if Shorts: numbers, counter, rules, the switch and the place in make_video. No Blender, no voice."""
+import copy, json, random, sys
+from pathlib import Path
+from types import SimpleNamespace
+import pytest
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+import sim_core as C
+
+SCRIPTS = {p.stem: json.loads(p.read_text(encoding="utf-8")) for d in ("queue", "done") for p in sorted((C.QUEUE.parent / d).glob("*.json"))}
+COW = SCRIPTS["sim-001"]
+
+
+def checked(s):
+    s = copy.deepcopy(s); s["fact_check"] = {"date": "2026-12-24", "pass": 2, "by": "tester"}; return s
+
+
+@pytest.mark.parametrize("sid", sorted(SCRIPTS))
+def test_script_is_complete(sid):
+    s = SCRIPTS[sid]
+    assert s["id"] == sid and C.check(s, final=False) == []
+    assert C.check(checked(s)) == []
+
+
+def test_every_scene_has_code_and_one_script():
+    src = (ROOT / "src/sim_scenes.py").read_text(encoding="utf-8")
+    body = src[src.index("\nSCENES ="):].split("\n\n")[0]
+    assert all(f'"{x}"' in body for x in C.SCENES)
+    assert sorted(s["scene"] for s in SCRIPTS.values()) == sorted(C.SCENES)
+
+
+def test_unchecked_script_never_final():
+    s = copy.deepcopy(COW); s["fact_check"] = {"pass": 1, "by": "writer"}
+    assert any("second fact check" in x for x in C.check(s))
+
+
+def _bad(change):
+    s = checked(COW); change(s); return " ".join(C.check(s))
+
+
+def test_check_catches_wrong_numbers():
+    assert "calculation gives" in _bad(lambda s: s["calc"]["inputs"][3].update(value="900"))          # another cow, same text
+    assert "does not say" in _bad(lambda s: s["lines"][2].update(text="At 80,000 balloons her feet leave the grass."))
+    assert "is not 56000" in _bad(lambda s: (s["lines"][2].update(text="At 80,000 balloons her feet leave the grass."), s["calc"]["says"][3].update(phrase="80,000 balloons")))
+    assert "has no calculation" in _bad(lambda s: s["lines"][4].update(text="Down in the field, 7 more cows are already asking."))
+    assert "was not opened" in _bad(lambda s: s["sources"][0].update(checked="search"))
+    assert "dashes" in _bad(lambda s: s["lines"][4].update(text="Down in the field \u2014 the next cow is already asking."))
+    assert "must be the question" in _bad(lambda s: s.update(hook="This is how many balloons lift a cow."))
+
+
+def test_calc_is_plain_arithmetic():
+    assert C.calc("2 * sqrt(x) ** 2", {"x": 9}) == pytest.approx(18)
+    for e in ("__import__('os')", "x.real", "open('a')", "True"):
+        with pytest.raises((ValueError, KeyError)): C.calc(e, {"x": 1})
+
+
+@pytest.mark.parametrize("sid", sorted(SCRIPTS))
+def test_counter_runs_up_and_ends_on_the_spoken_number(sid):
+    s = SCRIPTS[sid]; plan = C.counter(s); beats = [[i * 5.0, i * 5.0 + 5] for i in range(len(plan))]
+    assert C.count_at(plan, beats, 0) is None or s.get("hook_num")   # the question owns the first second
+    for i, p in enumerate(plan):
+        if not p or p.get("hold"): continue
+        got = [C.count_at(plan, beats, i * 5 + k * .1)[1] for k in range(50)] + [C.count_at(plan, beats, i * 5 + 4.99999)[1]]
+        up = p["to"] >= p["from"]
+        assert all((b >= a - 1e-30) if up else (b <= a + 1e-30) for a, b in zip(got, got[1:])) and got[-1] == pytest.approx(p["to"], rel=1e-3)
+    said = {round(y["is"], 12) for y in s["calc"]["says"]}
+    ends = [p["to"] for p in plan if p and not p.get("hold")]
+    assert any(abs(e - x) <= .06 * abs(x) for e in ends for x in said if x), "no counter ends near a spoken number"
+
+
+def test_tiny_numbers_are_written_out():
+    assert C.fmt(2.531e-14, "tiny") == "0.000000000000025" and C.fmt(0, "tiny") == "0" and C.fmt(56000.4) == "56,000"
+
+
+# ---------------------------------------------------------------- the switch
+def _queue(tmp_path, *scripts):
+    for s in scripts: (tmp_path / f"{s['id']}.json").write_text(json.dumps(s))
+    return tmp_path
+
+
+def test_switch_file_names_its_rule():
+    d = json.loads(C.SWITCH.read_text(encoding="utf-8"))
+    assert isinstance(d["on"], bool) and d["gap"] >= 3 and d["max"] <= 6 and (ROOT / d["rule"]).exists()
+
+
+def test_off_means_nothing_is_picked(tmp_path):
+    q = _queue(tmp_path, checked(COW))
+    for cfg in ({"on": False}, {"on": "true"}, {"on": 1}, {"gap": 0}): assert C.pick([], cfg, q) is None
+    assert C.pick([], {"on": True, "gap": 4, "max": 6}, q)[1]["id"] == "sim-001"
+
+
+def test_gap_max_and_second_check(tmp_path):
+    on, sim, other = {"on": True, "gap": 4, "max": 2}, {"arms": {"format": "sim"}}, {"arms": {"voice": "x"}}
+    q = _queue(tmp_path, SCRIPTS["sim-001"] | {"fact_check": {"pass": 1, "by": "writer"}}, checked(SCRIPTS["sim-002"]))
+    assert C.pick([other], on, q)[1]["id"] == "sim-002"          # the one without a second check waits
+    assert C.pick([sim] + [other] * 3, on, q) is None and C.pick([sim] + [other] * 4, on, q)
+    assert C.pick([sim, sim] + [other] * 9, on, q) is None
+
+
+def _vids(sims, others, eng=(.4, .4)):
+    row = lambda i, v, fmt, e: {"published": f"2027-01-{i + 1:02d}T00:00:00+00:00", "views_24h": v, "eng_share": e, "arms": {"format": "sim"} if fmt else {}}
+    return [row(k, v, True, eng[0]) for k, v in enumerate(sims)] + [row(k, v, False, eng[1]) for k, v in enumerate(others)]
+
+
+def test_written_rule():
+    old = [{"published": "2026-12-20T00:00:00+00:00", "views_24h": 9999, "eng_share": .9, "arms": {}}] * 9   # before the test: never compared
+    w = lambda *a, **k: C.verdict(old + _vids(*a, **k))[0]
+    assert C.verdict(old)[0] == "WAIT" and w([900] * 6, [500] * 5) == "WAIT" and w([900] * 5, [500] * 9) == "WAIT"
+    assert w([900] * 6, [500] * 9) == "CONTINUE" and w([600] * 6, [500] * 9) == "STOP" and w([900] * 6, [500] * 9, eng=(.3, .4)) == "STOP"
+    assert w([100] * 3, [500] * 9) == "STOP" and w([100, 100, 300], [500] * 9) == "WAIT"
+
+
+# ---------------------------------------------------------------- make_video
+def _make(tmp_path, monkeypatch, picked, build):
+    import make_video as M, facts, learn, sim_shorts
+    monkeypatch.setattr(M, "ROOT", tmp_path); monkeypatch.setattr(M, "tts_factory", lambda *a, **k: None)
+    monkeypatch.setattr(learn, "sp", lambda name, ch: tmp_path / f"{name}_{ch}.json")
+    monkeypatch.setattr(facts, "next_script", lambda ch: (tmp_path / "x.json", {"id": "900", "title": "T", **NEXT}))
+    monkeypatch.setattr(C, "pick", lambda made: picked); monkeypatch.setattr(sim_shorts, "build", build)
+    monkeypatch.setattr(sim_shorts, "sheet", lambda *a, **k: None)
+    monkeypatch.setattr(learn, "choose", lambda *a, **k: (_ for _ in ()).throw(LookupError("normal Short")))
+    M.make_facts(SimpleNamespace(channel="facts", out="out"), 1, random.Random(1))
+
+
+NEXT = {}
+
+
+def _picked(tmp_path):
+    q = tmp_path / "scripts/facts_sim/queue"; q.mkdir(parents=True); s = checked(COW); p = q / "sim-001.json"; p.write_text(json.dumps(s)); return p, s
+
+
+def test_sim_short_is_recorded_and_its_script_moved(tmp_path, monkeypatch):
+    _make(tmp_path, monkeypatch, _picked(tmp_path), lambda sc, v, out, *a, **k: out.write_bytes(b"x") and 26.0)
+    meta = json.loads(next((tmp_path / "out").glob("*.json")).read_text()); made = json.loads((tmp_path / "made_facts.json").read_text())
+    assert meta["arms"]["format"] == made[0]["arms"]["format"] == "sim" and "voice" not in meta["arms"] and meta["script"] == "sim-001" and meta["duration"] == 26.0
+    assert (tmp_path / "scripts/facts_sim/done/sim-001.json").exists() and not (tmp_path / "scripts/facts_sim/queue/sim-001.json").exists()
+    assert len(meta["title"]) <= 100 and len(meta["description"]) < 5000 and "\u2014" not in meta["description"] and "pubmed" in meta["description"]
+
+
+def test_failed_render_falls_back_to_the_normal_short(tmp_path, monkeypatch):
+    def boom(sc, v, out, *a, **k): out.write_bytes(b"half"); raise RuntimeError("blender stopped")
+    with pytest.raises(LookupError): _make(tmp_path, monkeypatch, _picked(tmp_path), boom)
+    assert not list((tmp_path / "out").iterdir()) and not (tmp_path / "made_facts.json").exists() and (tmp_path / "scripts/facts_sim/queue/sim-001.json").exists()
+
+
+def test_dated_script_goes_before_a_sim(tmp_path, monkeypatch):
+    monkeypatch.setitem(NEXT, "post_until", "2026-12-25")
+    with pytest.raises(LookupError): _make(tmp_path, monkeypatch, _picked(tmp_path), lambda *a, **k: pytest.fail("built"))
+
+
+def test_every_description_is_postable():
+    import sim_shorts
+    for s in SCRIPTS.values():
+        d = sim_shorts.description(s)
+        assert len(d) < 4900 and not any(c in d for c in "<>\u2013\u2014") and all(x["url"] in d for x in s["sources"]) and "AI narration" in d
+
+
+def test_beats_leave_no_silence_at_the_loop():
+    import sim_shorts
+    b = sim_shorts.beats_of(COW, [2, 3, 3])
+    assert b[0][0] == 0 and all(x[1] == y[0] for x, y in zip(b, b[1:])) and b[-1][1] - b[-1][0] == pytest.approx(3.1)

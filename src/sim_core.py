@@ -159,8 +159,31 @@ def pick(made, cfg=None, queue=None):
     return None
 
 
-if __name__ == "__main__":  # python src/sim_core.py : checks every script and prints its calculation
+def verdict(videos):
+    """(word, reason) of the written rule in docs/sim-shorts.md. videos = state/videos_facts.json. Compares the simulated Shorts with the other
+    facts Shorts published from the first simulated one on: median views_24h, median engaged share."""
+    from statistics import median
+    rows = sorted((v for v in videos if isinstance(v, dict) and v.get("published")), key=lambda v: v["published"])
+    is_sim = lambda v: (v.get("arms") or {}).get("format") == "sim"
+    sims = [v for v in rows if is_sim(v)]
+    if not sims: return "WAIT", "no simulated Short is out"
+    ripe = lambda vs: [v for v in vs if v.get("views_24h") is not None]
+    a, b = ripe(sims), ripe([v for v in rows if not is_sim(v) and v["published"] >= sims[0]["published"]])
+    if len(b) < 6: return "WAIT", f"{len(b)} other facts Shorts have their 24 h views, 6 needed"
+    mb, line = median(v["views_24h"] for v in b), ""
+    if not a: return "WAIT", "no simulated Short has its 24 h views"
+    ma = median(v["views_24h"] for v in a); line = f"{len(a)} simulated: median {ma:.0f} views in 24 h, {len(b)} others: {mb:.0f}"
+    if len(a) >= 3 and all(v["views_24h"] < mb / 2 for v in a): return "STOP", line + ", and every one is under half"
+    if len(a) < 6: return "WAIT", line + ", 6 needed"
+    ea, eb = ([v["eng_share"] for v in x if v.get("eng_share") is not None] for x in (a, b))
+    if len(ea) < 6 or len(eb) < 6: return "WAIT", line + ", engaged share not complete"
+    line += f"; engaged share {median(ea):.0%} against {median(eb):.0%}"
+    return ("CONTINUE" if ma >= 1.25 * mb and median(ea) >= median(eb) else "STOP"), line
+
+
+if __name__ == "__main__":  # python src/sim_core.py : checks every script and prints its calculation; --verdict: the continue / stop rule
     import sys
+    if "--verdict" in sys.argv: print(*verdict(json.loads((ROOT / "state/videos_facts.json").read_text(encoding="utf-8"))), sep=": "); sys.exit()
     bad = 0
     for p in sorted(QUEUE.glob("*.json")):
         s = json.loads(p.read_text(encoding="utf-8")); er = check(s, final="--final" in sys.argv); bad += bool(er); v = values(s)
