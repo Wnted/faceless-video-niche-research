@@ -53,7 +53,7 @@ Even before winter has fully ended, there are signs that the forest is beginning
 
 The hazel flowers so early because it is pollinated by the wind, not by insects. In late winter, with no leaves on the branches, there is nothing to block the pollen as it drifts from one bush to another. If we look very closely along the twigs, we might find the female flowers too. They are tiny, no bigger than a bud, with a few bright crimson threads sticking out from the tip. Those threads catch pollen from the air. In autumn, each fertilized flower will become a hazelnut.
 
-From somewhere deeper in the trees comes a sudden rapid sound, like a drumroll on hollow wood. It is a woodpecker. In late winter and early spring, woodpeckers drum on dead branches and trunks, choosing wood that resonates well. This drumming is not about finding food. It is a signal, a way of announcing a territory and attracting a mate, and each species has its own rhythm. The great spotted woodpecker of European forests drums in short bursts, each lasting less than a second.
+From somewhere deeper in the trees comes a sudden rapid sound, like a drumroll on hollow wood. It is a woodpecker. In late winter and early spring, woodpeckers drum on dead branches and trunks, choosing wood that resonates well. This drumming is not about finding food. It is a signal, a way of announcing a territory and attracting a mate, and each species has its own rhythm. The great spotted woodpecker of European forests drums in short bursts, each lasting about a second.
 
 On a still night in this season, owls are calling too. The tawny owl is one of the most familiar voices of European woodland. The famous call that people often write as twit twoo is usually not made by a single bird. The sharp kee-wick is most often the call of the female, and the long, wavering hooting is the song of the male. When we hear them together, we are often listening to two owls answering one another across the dark.
 
@@ -70,11 +70,11 @@ As late winter turns toward spring, something begins to move inside the trees. W
 
 The most famous example is the sugar maple of eastern North America. Through the previous summer, the maple stored energy as starch in its roots and trunk. In late winter, it converts some of that starch into sugar, which dissolves in the water inside the wood. Then, when the nights freeze and the days thaw, pressure builds up inside the trunk. If the bark is tapped, the sap flows out, clear and only faintly sweet.
 
-Maple sap usually contains only around two percent sugar. To make maple syrup, people boil it down for many hours, letting the water slowly evaporate. It takes about forty liters of sap to make a single liter of syrup. The people of the eastern woodlands were making maple sugar long before Europeans arrived in North America, and the practice continues every spring in sugar bushes across the region.
+Maple sap usually contains only about two to five percent sugar. To make maple syrup, people boil it down for many hours, letting the water slowly evaporate. It takes many liters of sap to make a single liter of syrup. The people of the eastern woodlands were making maple sugar long before Europeans arrived in North America, and the practice continues every spring in sugar bushes across the region.
 
 The pattern of freezing nights and thawing days is important. Scientists who study maples have found that the freezing and thawing of the wood, together with gas bubbles and ice in the tiny spaces between cells, works almost like a pump, pushing sap through the trunk. When the nights stop freezing, the flow slows and eventually stops.
 
-Birches have their own season of sap. A little later in spring, often just before their leaves open, birches push large amounts of water up from their roots. In parts of northern and eastern Europe, people have long tapped birch trees to drink the sap, which is clear, watery, and only slightly sweet. In birches, this flow is driven mainly by pressure from the roots themselves, which push water upward into the trunk.
+Birches have their own season of sap. A little later in spring, often just before their leaves open, birches push large amounts of water up from their roots. In parts of northern and eastern Europe, people have long tapped birch trees to drink the sap, which is clear, watery, and only slightly sweet. In birches, pressure from the roots themselves helps to push the water upward into the trunk.
 
 All of this movement is invisible from the outside. The trees still look exactly as they did in winter, bare and grey. But inside, they are preparing. The sugars traveling up through the wood will feed the first burst of growth, the opening of buds and the unfolding of the first leaves, before those leaves are able to make food of their own.
 
@@ -91,7 +91,7 @@ The plants that live on the forest floor have learned to use this window. They g
 
 Many of these plants survive the rest of the year underground, as bulbs, corms, or thick creeping stems called rhizomes, which store energy through the summer, autumn and winter. When the soil warms in spring, they use that stored energy to push up leaves and flowers very quickly. Then, once the canopy closes and the forest floor falls into shade, their leaves wither and they disappear again until the following year.
 
-In the woods of Britain, the most famous of these flowers is the bluebell. In late April and May, whole woodlands can turn a deep, hazy blue, as if a mist of color has settled over the ground. Conservation groups estimate that about half of all the world's bluebells grow in the United Kingdom. Their soft blue color, and their faint, sweet scent, drift between the grey trunks on still spring mornings.
+In the woods of Britain, the most famous of these flowers is the bluebell. In late April and May, whole woodlands can turn a deep, hazy blue, as if a mist of color has settled over the ground. By some estimates, between a quarter and a half of all common bluebells grow in Britain and Ireland. Their soft blue color, and their faint, sweet scent, drift between the grey trunks on still spring mornings.
 
 Wood anemones are white, with a gentle star shape. They grow in drifts, often in old woodland that has stood for centuries, because they spread very slowly, mostly by creeping underground stems rather than by seed. When a patch of wood anemones is large, it can be a sign that the woodland has been there a very long time. Ecologists sometimes use such slow-spreading plants as clues to the age and history of a forest.
 
@@ -110,7 +110,7 @@ Most of the singing comes from male birds. Their songs carry two main messages. 
 
 Scientists have long wondered why birds sing so early, in the half-light, and they have offered several explanations, and more than one may be true at once. One older idea is that sound carries better in the still, cool air of dawn, though tests in real forests have given it little support. Another is that it is still too dark to search well for food, so the birds have time to spare. And a bird that sings strongly after a cold night is showing that it has energy left over, which may make its song especially convincing.
 
-The robin is often among the first to sing, sometimes well before sunrise. Its song is a thin, sweet, rippling phrase. The blackbird follows with a slow, rich, fluting melody that seems to wander as if it were being made up on the spot. The song thrush repeats each phrase two or three times before moving on to the next, as if making sure it has been heard. The wren, one of the smallest birds in the forest, has one of the loudest songs for its size, a fast, ringing trill that carries a long way through the trees.
+The robin is often among the first to sing, sometimes well before sunrise. Its song is a thin, sweet, rippling phrase. The blackbird follows with a slow, rich, fluting melody that seems to wander as if it were being made up on the spot. The song thrush repeats each phrase two, three or four times before moving on to the next, as if making sure it has been heard. The wren, one of the smallest birds in the forest, has one of the loudest songs for its size, a fast, ringing trill that carries a long way through the trees.
 
 In the forests of North America, the voices are different, but the pattern is the same. There may be wood thrushes, with their flute-like phrases that seem to echo, and vireos, and warblers, and the steady, sweet whistle of a cardinal. Many of the songbirds singing in these forests in spring have only just returned from their winter homes far to the south, sometimes in Central or South America.
 
@@ -127,11 +127,11 @@ Now, at last, the buds begin to open. The scales that protected them all winter 
 
 The color of new leaves is one of the most delicate greens of the year. Young beech leaves are almost translucent, a bright clear green edged with fine silky hairs. Young oak leaves sometimes have a reddish or bronze tint at first. In those first days, the forest looks as if it has been dusted with a thin green haze, still mostly sky and branch, but tinted with new life.
 
-Not every tree opens its leaves at the same moment. Each species has its own timing, and even trees of the same species may leaf out on different days, depending on their age, their position, and the warmth of the spring. Young trees in the understory often open their leaves a little earlier than the tall trees above them, catching some extra light before the canopy closes.
+Not every tree opens its leaves at the same moment. Each species has its own timing, and even trees of the same species may leaf out on different days, depending on their age, their position, and the warmth of the spring.
 
 People have recorded the timing of these events for a long time. In England, a landowner named Robert Marsham began writing down signs of spring on his estate in Norfolk in the year seventeen thirty six. He noted the first leaves of oak, birch and other trees, the first songs of certain birds, and the first appearances of butterflies. His family continued the records after his death, until the middle of the twentieth century, so that the whole series covers more than two hundred years. The study of the timing of these yearly natural events is called phenology, and long records like Marsham's help scientists understand how the seasons are changing.
 
-The new leaves grow quickly. A large oak may unfold a few hundred thousand leaves in only a few weeks, and a beech can be fully dressed in green within a matter of days once it starts. All of that growth is fed at first by the sugars and starches stored in the tree the previous year. Only when the leaves are fully formed do they begin to repay that investment, making sugar of their own from sunlight.
+The new leaves grow quickly. A large oak may unfold all of its many leaves in only a few weeks, and a beech can be fully dressed in green within a matter of days once it starts. All of that growth is fed at first by the sugars and starches stored in the tree the previous year. Only when the leaves are fully formed do they begin to repay that investment, making sugar of their own from sunlight.
 
 In the forest, the light begins to change. The sharp shadows of bare branches soften. The sunlight that reaches the ground becomes dappled, broken into moving patches by the leaves above, and it takes on a faint green tint, because the leaves absorb much of the red and blue light they need, and let more of the green pass through or reflect it.
 
@@ -144,9 +144,9 @@ visuals: forest canopy from below, sunbeams through trees, dappled sunlight fore
 
 By early summer, the canopy has closed. The tall trees spread their crowns until they almost touch one another, and the forest becomes a place of deep shade. Above, in the full sunshine, the upper leaves are busy turning light into sugar. Below, on the forest floor, the light is soft and dim and green.
 
-Only a small fraction of the sunlight that falls on the top of a summer forest reaches the ground. In a dense beech forest, it can be just a few percent. The rest is caught by the leaves along the way, layer by layer. Ecologists often describe a forest as having several layers stacked one above the other: the canopy at the top, then the understory of smaller trees and saplings, then a shrub layer, then the herbs and ferns of the forest floor, and finally the leaf litter and soil.
+Only a small fraction of the sunlight that falls on the top of a summer forest reaches the ground. In the deepest shade, it can be just a few percent. The rest is caught by the leaves along the way, layer by layer. Ecologists often describe a forest as having several layers stacked one above the other: the canopy at the top, then the understory of smaller trees and saplings, then a shrub layer, then the herbs and ferns of the forest floor, and finally the leaf litter and soil.
 
-Leaves in different parts of the same tree are not identical. Leaves in full sun at the top of the crown, called sun leaves, tend to be smaller, thicker, and more deeply lobed. Leaves lower down, in the shade, called shade leaves, are usually larger and thinner, spreading out to catch as much as possible of the little light that reaches them. A single tree shapes its leaves to fit the light where each one grows.
+Leaves in different parts of the same tree are not identical. Leaves in full sun at the top of the crown, called sun leaves, are built with several layers of the cells that catch light. Leaves lower down, in the shade, called shade leaves, are built more simply, with a single layer of those cells. A single tree shapes its leaves to fit the light where each one grows.
 
 On the forest floor, the brightest moments come as sunflecks. These are brief patches of direct sunlight that slip through gaps in the canopy and move slowly across the ground as the sun travels across the sky and the leaves stir in the wind. For plants growing in deep shade, sunflecks can supply a large share of the light they receive in a day. Some shade plants can respond to these brief flashes of light within seconds.
 
@@ -161,7 +161,7 @@ High above, the leaves move in the breeze, and the light shifts on the ground be
 ## How a tree drinks
 visuals: tall tree trunk looking up, rain on leaves, water droplets on leaf, tree roots forest, forest after rain
 
-A tall tree in summer moves a great deal of water. It draws water up from the soil through its roots, lifts it through its trunk, and releases most of it into the air through its leaves. On a warm day, a large tree can move hundreds of liters of water in this way. Over a whole forest, this quiet flow adds up to an enormous amount of water returning to the sky.
+A tall tree in summer moves a great deal of water. It draws water up from the soil through its roots, lifts it through its trunk, and releases most of it into the air through its leaves. On a warm day, a large tree can move a hundred liters of water or more in this way. Over a whole forest, this quiet flow adds up to an enormous amount of water returning to the sky.
 
 The leaves are covered in tiny pores called stomata, most of them on the underside of the leaf. Each pore is surrounded by two curved cells, called guard cells, which can swell or relax to open or close the opening. When the stomata are open, carbon dioxide from the air can enter the leaf, where it is used to make sugar. At the same time, water vapor escapes. This loss of water from the leaves is called transpiration.
 
@@ -169,7 +169,7 @@ As water evaporates from the leaves, it pulls on the water behind it. Inside the
 
 The tree must balance its needs carefully. Open stomata let in the carbon dioxide it needs to grow, but they also let water escape. On hot, dry days, many trees partly close their stomata in the middle of the day to save water, even though this means making less sugar. When rain returns, they open them wide again.
 
-Rain itself moves through a forest in stages. When a shower begins, the first drops land on the leaves of the canopy and cling there. Some of the water evaporates straight back into the air without ever touching the ground. Some drips from leaf to leaf, falling more slowly and gently than it would in the open. Some runs along the branches and down the trunk, in a thin flow that ecologists call stemflow. Only then does it reach the soil, where the thick layer of leaf litter and the spongy soil beneath soak it up.
+Rain itself moves through a forest in stages. When a shower begins, the first drops land on the leaves of the canopy and cling there. Some of the water evaporates straight back into the air without ever touching the ground. Some drips from leaf to leaf, and falls at last from the lowest branches. Some runs along the branches and down the trunk, in a thin flow that ecologists call stemflow. Only then does it reach the soil, where the thick layer of leaf litter and the spongy soil beneath soak it up.
 
 This is one reason forests are so good at holding water. Their soils are full of old root channels, burrows, and spaces left by decaying matter, and these let rainwater sink in rather than running off the surface. The water then seeps slowly into streams and springs, feeding them through dry spells.
 
@@ -180,7 +180,7 @@ The light returns slowly. Drops on the leaves catch the sun and shine for a mome
 ## The hidden half
 visuals: mushrooms forest floor, fungi on log, mycelium close up, tree roots soil, forest moss close up
 
-Beneath our feet, hidden in the soil, lies another forest. The roots of the trees spread out widely, often much further than the branches above, and most of them lie in the upper layers of soil, where water and nutrients are most plentiful. Wound among those roots are the threads of countless fungi.
+Beneath our feet, hidden in the soil, lies another forest. The roots of the trees branch and spread out widely, holding the trees in place and drawing up water and nutrients. Wound among those roots are the threads of countless fungi.
 
 A fungus is not a plant and not an animal. It belongs to its own kingdom of life. Most of a fungus is invisible to us. Its body is made of extremely fine threads called hyphae, often thinner than a human hair, which branch and spread through the soil, through dead leaves, and through wood. A whole mass of these threads together is called a mycelium. The mushroom that we see above ground is only the fruiting body, a temporary structure the fungus makes in order to release its spores, rather like an apple on a tree.
 
@@ -190,7 +190,7 @@ In a mycorrhizal partnership, the fungus spreads its fine threads far out into t
 
 There are two main kinds of mycorrhiza in temperate forests. In one kind, the fungus forms a sheath around the outside of the tree's finest roots and grows between the outer cells. This kind is common with oaks, beeches, birches, and pines. Many familiar woodland mushrooms, such as boletes, chanterelles, and the red and white fly agaric often found under birches, belong to fungi that form these partnerships. In the other kind, the fungus grows inside the root cells themselves. This kind is found with maples, ashes, and most herbs and grasses.
 
-Not every fungus is a partner. Many are decomposers, breaking down dead leaves and dead wood and returning their nutrients to the soil. Some are parasites that attack living trees. A famous example is a honey fungus in the Blue Mountains of Oregon, which genetic tests show to be a single individual spread through the soil over an area of close to ten square kilometers. Scientists estimate that it is somewhere between about two thousand and eight thousand years old, and it is often described as one of the largest living organisms known.
+Not every fungus is a partner. Many are decomposers, breaking down dead leaves and dead wood and returning their nutrients to the soil. Some are parasites that attack living trees. A famous example is a honey fungus in the Blue Mountains of Oregon, which genetic tests show to be a single individual spread through the soil over an area of close to ten square kilometers. It is estimated to be around eight thousand years old, and it is often described as one of the largest living organisms known.
 
 In late summer and autumn, after rain, the hidden fungi reveal themselves. Mushrooms push up through the leaf litter overnight, some tall and pale, some small and delicate, some bright orange or deep red. They stand for a few days, release their spores into the air, and then collapse quietly back into the soil.
 
@@ -214,9 +214,9 @@ visuals: butterfly in forest, beetle on leaf, caterpillar on leaf, bee on flower
 
 By midsummer, the forest is busy with insects. They crawl on the bark, chew the leaves, burrow in the soil, and fly in the shafts of sunlight between the trees. Most of them are small and easily overlooked, but together they are one of the great engines of forest life.
 
-The oak is especially rich in insect life. In Britain, scientists have counted roughly two thousand three hundred species that use native oaks in some way, including insects, spiders, fungi, lichens, mosses and birds. Several hundred of these are found on no other kind of tree. Many of them are caterpillars of moths, which feed on the leaves in spring and early summer.
+The oak is especially rich in insect life. In Britain, scientists have counted roughly two thousand three hundred species that use native oaks in some way, including insects, spiders, fungi, lichens, mosses and birds. Some of these are found on no other kind of tree. Many of them are caterpillars of moths, which feed on the leaves in spring and early summer.
 
-Those caterpillars feed many other animals. A pair of blue tits raising chicks in spring may bring food to their nest hundreds of times in a single day, much of it in the form of small green caterpillars gathered from the oak leaves. Birds time their breeding so that their chicks hatch just as the caterpillars are most abundant.
+Those caterpillars feed many other animals. A pair of blue tits raising chicks in spring may bring food to their nest again and again through the long day, much of it in the form of small green caterpillars gathered from the leaves. Birds time their breeding so that their chicks hatch just as the caterpillars are most abundant.
 
 Beetles are everywhere too, from tiny bark beetles to the large stag beetle, whose males carry enormous antler-like jaws. Stag beetle larvae live in rotting wood for several years, slowly eating and growing in the darkness, before turning into adults that live for only a few weeks in summer.
 
@@ -256,9 +256,9 @@ Hidden underneath the green, there were other pigments all along. These are the 
 
 The reds and purples are different. They come mainly from pigments called anthocyanins. Unlike the carotenoids, most of these are not present in the leaf through the summer. Trees such as red maples, sugar maples, and some oaks make them fresh in autumn, from sugars in the leaf. Scientists think they may act like a kind of sunscreen, protecting the leaf while the tree withdraws valuable nutrients from it. The brightest reds tend to appear after a run of sunny days and cool nights that stay above freezing, because those conditions help sugars build up in the leaves.
 
-The browns of autumn come largely from tannins, bitter compounds that remain in the leaf after other pigments have broken down. Many oaks turn a warm russet brown in late autumn, their leaves holding on longer than those of many other trees.
+The browns of autumn come late, from compounds that link together and darken as the cells of the leaf die. Many oaks turn a warm russet brown in late autumn, their leaves holding on longer than those of many other trees.
 
-As the colors change, the tree is quietly recovering what it can from its leaves before they fall. It breaks down the proteins and chlorophyll in the leaf and moves valuable nutrients, especially nitrogen and phosphorus, back into its twigs, trunk, and roots. Studies suggest that trees can reclaim around half of the nitrogen in their leaves in this way, saving it for next spring.
+As the colors change, the tree is quietly recovering what it can from its leaves before they fall. It breaks down the proteins and chlorophyll in the leaf and moves valuable nutrients, especially nitrogen and phosphorus, back into its twigs, trunk, and roots. What the tree can take back in this way, it saves for next spring.
 
 The forest is now a patchwork of color. Gold and orange and scarlet and bronze mix together on the hillsides. On a sunny autumn afternoon, the light shining through the yellow leaves of a beech or a birch fills the space beneath them with a warm, glowing color, as if the air itself has turned to amber.
 
@@ -275,7 +275,7 @@ Not every tree lets go completely. Young beeches and some young oaks often keep 
 
 On the forest floor, the fallen leaves gather into a thick, soft layer. This is the leaf litter, and it is the beginning of the soil. Over the coming months, it will be broken down by a great army of small creatures: earthworms, woodlice, millipedes, springtails, mites, and countless fungi and bacteria. Scientists estimate that a single handful of rich forest soil can contain more living organisms than there are people on Earth.
 
-Earthworms pull leaves down into their burrows to eat. Springtails, tiny insect-like animals often less than a couple of millimeters long, feed on fungi and decaying matter. Fungal threads grow through the leaves, softening them from within. Slowly, over a year or two, the leaves lose their shape, crumble, and become part of the dark, crumbly soil beneath.
+Earthworms pull leaves down into their burrows to eat. Springtails, tiny insect-like animals usually less than six millimeters long, feed on fungi and decaying matter. Fungal threads grow through the leaves, softening them from within. Slowly, over a year or two, the leaves lose their shape, crumble, and become part of the dark, crumbly soil beneath.
 
 In this way, the nutrients that the tree drew from the soil, and did not take back from its leaves before they fell, return to the ground. The roots of the same tree may take them up again next spring. Nothing in the forest is really wasted. It simply moves, slowly, from one form to another.
 
@@ -286,7 +286,7 @@ In autumn, the forest is full of food. Acorns drop from the oaks, beechnuts from
 
 Squirrels gather nuts and bury them, one at a time, in hundreds or thousands of separate hiding places scattered across the forest floor. This is called scatter hoarding. Squirrels relocate many of their buried nuts using memory and their sense of smell, but some are never recovered. Those forgotten nuts may sprout the following spring, so squirrels help to plant new trees.
 
-The jay does something similar with acorns. Naturalists estimate that a single jay may bury several thousand acorns in one autumn, often carrying them some distance from the parent tree. Because jays often bury them in open ground at the forest edge, they have helped oak woodlands spread across the land over many centuries.
+The jay does something similar with acorns. A single jay can bury more than a thousand acorns in one autumn, often carrying them some distance from the parent tree. Because jays often bury them in open ground at the forest edge, they have helped oak woodlands spread across the land over many centuries.
 
 Some years, the trees produce far more seeds than usual. In these years, called mast years, oaks or beeches across a whole region fruit heavily at the same time, and the ground becomes thickly covered with nuts. In other years, they produce very few. Scientists think that this pattern helps the trees, because in a mast year there are more seeds than the seed-eating animals can possibly eat, so some always survive to grow.
 
@@ -305,7 +305,7 @@ Winter returns. One grey afternoon, the first snowflakes drift down between the 
 
 Each snowflake begins high in a cloud, as a tiny crystal of ice forming around a speck of dust. As it falls, water vapor freezes onto it, and it grows. Because of the way water molecules fit together when they freeze, snow crystals almost always have six sides or six arms. Their exact shape depends on the temperature and humidity of the air they fall through, which is why there are so many different forms.
 
-Freshly fallen snow is mostly air. That trapped air makes it a good insulator, and it also absorbs sound. This is why a snowy forest feels so hushed. The small noises that usually fill the woods are softened and swallowed, and the silence seems to deepen with every flake.
+Freshly fallen snow is mostly air. That trapped air makes it a good insulator. A snowy forest also feels hushed. The small noises that usually fill the woods seem softened, and the silence seems to deepen with every flake.
 
 The snow also protects. Beneath a thick layer of snow, close to the ground, the temperature stays much steadier than in the open air above, often near freezing even on bitterly cold nights. Small mammals such as voles and shrews live through the winter in this hidden space between the snow and the soil, moving through tunnels, feeding on seeds, roots and insects, safe from the worst of the cold.
 
@@ -326,9 +326,9 @@ When a tree is cut, its trunk shows rings. Each ring is usually one year's growt
 
 Old trees offer homes that young trees cannot. Their rough bark shelters insects and lichens. Their hollows give nesting places to owls, bats, woodpeckers and many other animals. Many woodpeckers carve a fresh nest hole each year, and when they move on, those holes are used by birds that cannot excavate their own.
 
-Even after a tree dies, its life in the forest is far from over. A standing dead tree, or a fallen log, becomes food and shelter for an enormous range of living things. Beetles bore into the wood, fungi spread through it, and mosses and ferns grow over its surface. Scientists estimate that in European forests, perhaps a fifth or more of all woodland species depend on dead wood at some stage of their lives.
+Even after a tree dies, its life in the forest is far from over. A standing dead tree, or a fallen log, becomes food and shelter for an enormous range of living things. Beetles bore into the wood, fungi spread through it, and mosses and ferns grow over its surface. By some estimates, up to forty percent of all the animals of the forest depend on dead wood.
 
-A fallen log may take many decades to fully decay. Slowly it softens, crumbles, and sinks into the forest floor. Along the way, it holds water like a sponge, and seedlings sometimes take root in its soft, damp wood. Foresters call these nurse logs. In some forests, we can find lines of trees standing in a straight row, all of them having started their lives on the same fallen trunk, long since vanished.
+A fallen log decays slowly. Little by little it softens, crumbles, and sinks into the forest floor. Along the way, it holds water like a sponge, and seedlings sometimes take root in its soft, damp wood. Foresters call these nurse logs.
 
 So the old tree, and the dead tree, are both part of the forest's slow, continuous life. Nothing ends here so much as changes shape.
 
