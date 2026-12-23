@@ -287,6 +287,7 @@ As the outer layers of the old star drift away, they form a glowing shell of gas
 visuals: planetary nebula, nebula
 These glowing shells are called planetary nebulae. The name is a little misleading, because they have nothing to do with planets. Early astronomers in the eighteenth century, looking through small telescopes, thought these round, glowing objects looked a bit like the discs of planets, and the name stayed.
 
+visuals: ring nebula, planetary nebula
 Planetary nebulae come in many shapes. Some are round rings, like the Ring Nebula in the constellation of Lyra. Some look like an hourglass, or a butterfly, or an eye. Their shapes may be caused by the star's spin, by magnetic fields, or by a companion star nearby.
 
 visuals: helix nebula, planetary nebula
@@ -295,8 +296,10 @@ One of the nearest planetary nebulae is the Helix Nebula, in the constellation o
 visuals: cat's eye nebula, planetary nebula
 Another is the Cat's Eye Nebula, in the northern constellation of Draco. Pictures of it show layer upon layer of glowing shells, one inside another, like the rings inside a tree. Each ring may mark a time when the old star puffed off another layer of gas, perhaps every few hundred or thousand years, before the final shell was released.
 
+visuals: planetary nebula, star field space
 These glowing clouds do not last long, at least not by the standards of stars. After perhaps tens of thousands of years, the gas spreads out and fades into the darkness of space. But it is not lost. The material drifts away into the galaxy, carrying with it carbon and other elements that the star made during its life.
 
+visuals: sun closeup, planetary nebula
 Someday, many billions of years from now, our own sun will make a planetary nebula of its own. For a short time, by the measure of the universe, a soft, glowing shell will hang where our solar system once was, visible perhaps to astronomers in distant star systems, who might look up at it and see a small, quiet ring of colored light.
 
 ## White dwarfs

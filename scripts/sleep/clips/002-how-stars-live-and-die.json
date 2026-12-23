@@ -158,7 +158,9 @@
    "pb:133518"
   ],
   "bok globule": [
-   "nasa:GSFC_20171208_Archive_e000671"
+   "nasa:GSFC_20171208_Archive_e000671",
+   "nasa:GSFC_20171208_Archive_e001963",
+   "nasa:GSFC_20171208_Archive_e002152"
   ],
   "protostar": [
    "pb:208576",
@@ -299,8 +301,7 @@
    "nasa:iss072e487315"
   ],
   "boiling water closeup": [
-   "pb:267",
-   "pb:47980"
+   "pb:267"
   ],
   "sunspots": [
    "nasa:GSFC_20171208_Archive_e000923",
@@ -501,7 +502,8 @@
    "nasa:GSFC_20171208_Archive_e000054"
   ],
   "lighthouse beam night": [
-   "pb:216997"
+   "pb:216997",
+   "pb:174750"
   ],
   "black hole": [
    "pb:175323",
@@ -544,7 +546,9 @@
    "pb:37713"
   ],
   "big dipper": [
-   "pb:372885"
+   "pb:372885",
+   "pb:6962",
+   "pb:18492"
   ],
   "sirius star": [
    "pb:139105",
@@ -1640,12 +1644,6 @@
    "sec": 25,
    "by": "Life-Of-Vids",
    "page": "https://pixabay.com/videos/id-267/"
-  },
-  "pb:47980": {
-   "url": "https://cdn.pixabay.com/video/2020/08/24/47980-452600713_medium.mp4",
-   "sec": 13,
-   "by": "FuriousPhoenixAU",
-   "page": "https://pixabay.com/videos/id-47980/"
   },
   "nasa:NHQ201708210100": {
    "url": "https://images-assets.nasa.gov/image/NHQ201708210100/NHQ201708210100~large.jpg",
