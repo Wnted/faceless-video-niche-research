@@ -149,12 +149,12 @@ def test_no_catchup_dispatch_of_a_compilation_all_week(env, monkeypatch):
     assert hit == {"longform-quiz.yml", "longform-explained.yml", "longform-sleep.yml"}  # the others are still caught up
 
 
-def test_shorts_behaviour_unchanged(env, monkeypatch, capsys):
+def test_missed_short_is_dispatched(env, monkeypatch, capsys):
     at(monkeypatch, dt.datetime(2026, 12, 19, 23, 0, tzinfo=dt.timezone.utc))
     monkeypatch.setattr(catchup, "LIVE", {"quiz": ("produce.yml", "videos.json")})
     catchup.main()
     assert env["dispatches"]() == [("actions/workflows/produce.yml/dispatches", {"ref": "main"})]
-    assert "BEHIND" in capsys.readouterr().out
+    assert "MISSED" in capsys.readouterr().out
 
 
 FRI_SLEEP = dt.datetime(2026, 12, 18, 15, 23, tzinfo=dt.timezone.utc)  # longform-sleep cron (Fri 15:23)
@@ -292,12 +292,41 @@ def test_late_cron_guard(tmp_path, monkeypatch):
 def test_shorts_wait_for_late_cron(env, monkeypatch, capsys):
     # 12-20: facts 19:17 cron had not fired at 20:21; it fires 3-4 h late, so catchup must not dispatch yet
     monkeypatch.setattr(catchup, "LIVE", {"quiz": ("produce.yml", "videos.json")})
+    videos(env, "videos.json", [{"id": "n", "published": "2026-12-19T02:10:00+00:00"}])  # the 22:37 post of the day before
     at(monkeypatch, dt.datetime(2026, 12, 19, 15, 0, tzinfo=dt.timezone.utc))  # 11:07 + 3.9 h
     catchup.main()
     assert env["dispatches"]() == []
     at(monkeypatch, dt.datetime(2026, 12, 19, 16, 30, tzinfo=dt.timezone.utc))  # 11:07 + 5.4 h: really dropped
     catchup.main()
     assert env["dispatches"]() == [("actions/workflows/produce.yml/dispatches", {"ref": "main"})]
+
+
+def test_post_after_midnight_does_not_hide_a_dropped_run(env, monkeypatch):
+    """The 22:37 post lands at ~02 UTC. It counted for the new day, so a dropped 11:07 run looked like "1 of 1 posted"."""
+    monkeypatch.setattr(catchup, "LIVE", {"quiz": ("produce.yml", "videos.json")})
+    night = {"id": "n", "published": "2026-12-19T02:10:00+00:00"}
+    videos(env, "videos.json", [night])
+    fired = []
+    for h in range(3, 40):  # hourly from 03:29 on the 19th; the dispatched run posts 20 min later
+        now = dt.datetime(2026, 12, 19, 0, 29, tzinfo=dt.timezone.utc) + dt.timedelta(hours=h); at(monkeypatch, now)
+        env["calls"].clear(); catchup.main()
+        if env["dispatches"]():
+            fired.append(f"{now:%d %H:%M}")
+            videos(env, "videos.json", [night] + [{"id": str(k), "published": x} for k, x in enumerate(
+                [(now + dt.timedelta(minutes=20)).isoformat()])])
+    assert fired == ["19 16:29", "20 04:29"]  # 11:07 and 22:37, both dropped: one post each, 5 h after their time
+
+
+def test_shorts_green_or_running_run_blocks_a_second_dispatch(env, monkeypatch, capsys):
+    monkeypatch.setattr(catchup, "LIVE", {"quiz": ("produce.yml", "videos.json")})
+    videos(env, "videos.json", [{"id": "n", "published": "2026-12-19T09:00:00+00:00"}])
+    at(monkeypatch, dt.datetime(2026, 12, 19, 16, 29, tzinfo=dt.timezone.utc))
+    for r, want in ((run("2026-12-19T13:30:00Z"), 0), (run("2026-12-19T16:20:00Z", status="in_progress"), 0),   # skipped itself / going
+                    (run("2026-12-19T02:00:00Z"), 1), (run("2026-12-19T13:30:00Z", branch="sprint/x"), 1),    # before it / another branch
+                    ({**run("2026-12-19T13:30:00Z"), "conclusion": "failure"}, 1),                            # crashed: try again
+                    ({**run("2026-12-19T15:00:00Z", event="workflow_dispatch"), "conclusion": "failure"}, 0)):  # tried under 2 h ago
+        env["runs"] = [r]; env["calls"].clear(); catchup.main()
+        assert len(env["dispatches"]()) == want, r
 
 
 def test_facts_posts_twice_every_day_and_keeps_5h_apart(env, monkeypatch, capsys):
@@ -310,7 +339,7 @@ def test_facts_posts_twice_every_day_and_keeps_5h_apart(env, monkeypatch, capsys
             videos(env, "videos_facts.json", [{"id": "a", "published": (now - dt.timedelta(hours=h)).isoformat()}])
             env["calls"].clear(); catchup.main()
             assert len(env["dispatches"]()) == want, (day, h)
-            assert "due by now 2, uploaded today 1" in capsys.readouterr().out
+            assert "cron" in capsys.readouterr().out
 
 
 def test_short_workflows_use_the_5h_guard():

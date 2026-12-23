@@ -1,7 +1,7 @@
 name: catchup
 # GitHub drops scheduled runs sometimes; a dropped produce run = a missed post. Hourly check (several crons, in case one is dropped too):
-# if a live channel (quiz, facts) is behind its schedule today, dispatch its produce workflow once. Also long-form
-# (longform-quiz, longform-explained, longform-sleep): a cron time 2+ h old with no upload of that kind and no run
+# if a live channel (quiz, facts) has no upload after its newest cron time (5+ h old), dispatch its produce workflow once. Also long-form
+# (longform-quiz, longform-explained, longform-sleep): a cron time 6+ h old with no upload of that kind and no run
 # -> dispatch once with upload=true. From 08:00 UTC: report.yml / learn.yml with no run today -> dispatch once. See src/catchup.py.
 on:
   schedule: [{cron: "29 * * * *"}, {cron: "52 */2 * * *"}]

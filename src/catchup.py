@@ -1,6 +1,6 @@
 """Catch-up for live channels: GitHub drops scheduled runs (e.g. produce-facts 13:47 on 2026-12-18), which means a missed post.
-Hourly: if a live channel has fewer uploads today (UTC) than its crons should have fired by now (minus SHORT_GRACE_H),
-and its produce workflow is not running and the last upload is GAP_H+ h old, dispatch it once. Never above the daily cap.
+Hourly: if a live channel has no upload after its newest cron time that is SHORT_GRACE_H+ h old, and its produce workflow is
+not running and the last upload is GAP_H+ h old, dispatch it once. One post per cron time, so never above the daily cap.
 Long-form (longform()): a dropped weekly long-form costs a full week of watch hours, so for each long-form cron time in
 the last 24 h that is 6+ h old with no upload of that kind after it and no run created after it, dispatch the workflow once (upload=true).
 Daily (daily()): from 08:00 UTC, if report.yml / learn.yml has no main-branch run created since today's cron time, dispatch it once.
@@ -41,16 +41,6 @@ def api(path, data=None):
     return json.loads(r) if r else {}
 
 
-def due_today(crons, until):
-    start = NOW.replace(hour=0, minute=0, second=0, microsecond=0) - dt.timedelta(minutes=1)
-    n = 0
-    for c in crons:
-        t = cron_next(c, start)
-        while t and t <= until:
-            n += 1; t = cron_next(c, t)
-    return n
-
-
 def crons_of(wf):
     text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
     return re.findall(r'cron:\s*"([^"]+)"', text) + re.findall(r"cron:\s*'([^']+)'", text)
@@ -76,15 +66,9 @@ def longform():
     for wf, (vf, kind) in LONG.items():
         tag = f"[long {wf}]"
         try:
-            start, until = NOW - dt.timedelta(hours=LONG_WINDOW_H), NOW - dt.timedelta(hours=LONG_GRACE_H)
-            due = []
-            for c in crons_of(wf):
-                t = cron_next(c, start)
-                while t and t <= until:
-                    due.append(t); t = cron_next(c, t)
-            if not due:
+            t = last_slot(crons_of(wf), LONG_GRACE_H)  # newest slot only: at most one dispatch per workflow per check
+            if not t:
                 print(tag, f"no cron time {LONG_GRACE_H}-{LONG_WINDOW_H} h ago -> ok"); continue
-            t = max(due)  # newest slot only: at most one dispatch per workflow per check
             msg = f"{tag} cron {t:%a %H:%M} UTC ({(NOW - t).total_seconds() / 3600:.1f} h ago)"
             try: vids = json.loads((ROOT / "state" / vf).read_text(encoding="utf-8"))
             except Exception: vids = []
@@ -106,28 +90,43 @@ def longform():
             print(tag, "-> check failed:", e)
 
 
+def last_slot(crons, grace_h, window_h=LONG_WINDOW_H):
+    """Newest cron time that is grace_h to window_h hours old, or None."""
+    start, until, due = NOW - dt.timedelta(hours=window_h), NOW - dt.timedelta(hours=grace_h), []
+    for c in crons:
+        t = cron_next(c, start)
+        while t and t <= until:
+            due.append(t); t = cron_next(c, t)
+    return max(due, default=None)
+
+
 def main():
+    """Shorts: the newest cron time that is SHORT_GRACE_H+ h old needs an upload after it. (Counting uploads per UTC day hid a
+    dropped 11:07 run: the 22:37 post of the day before lands at ~02 UTC and counted for the new day. And a dropped 22:37 run was
+    never noticed, its grace ended after midnight.)"""
     for ch, (wf, vf) in LIVE.items():
-        crons = crons_of(wf)
-        due = due_today(crons, NOW - dt.timedelta(hours=SHORT_GRACE_H))
+        t = last_slot(crons_of(wf), SHORT_GRACE_H)
         try: vids = json.loads((ROOT / "state" / vf).read_text(encoding="utf-8"))
         except Exception: vids = []
-        pub = [dt.datetime.fromisoformat(v["published"].replace("Z", "+00:00")) for v in vids if v.get("published")]
-        today = sum(1 for p in pub if p.date() == NOW.date())
+        pub = [_ts(v["published"]) for v in vids if v.get("published")]
         last_h = min(((NOW - p).total_seconds() / 3600 for p in pub), default=99)
-        msg = f"[{ch}] due by now {due}, uploaded today {today}, last upload {last_h:.1f} h ago"
-        if today >= due or last_h < GAP_H:
+        msg = f"[{ch}] cron {t:%a %H:%M} UTC, last upload {last_h:.1f} h ago" if t else f"[{ch}] no cron time in the last {LONG_WINDOW_H} h"
+        if not t or any(p > t for p in pub) or last_h < GAP_H:
             print(msg, "-> ok"); continue
         try:
-            runs = api(f"actions/workflows/{wf}/runs?per_page=5").get("workflow_runs", [])
-            if any(r.get("status") in ("queued", "in_progress", "waiting", "pending") for r in runs):
+            runs = [r for r in api(f"actions/workflows/{wf}/runs?per_page=10&branch=main").get("workflow_runs", [])
+                    if r.get("head_branch", "main") == "main"]
+            if any(r.get("status") in ACTIVE for r in runs):
                 print(msg, "-> a run is already going"); continue
-            recent = [r for r in runs if r.get("event") == "workflow_dispatch" and
-                      (NOW - dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))).total_seconds() < 7200]
+            # a green run after the cron time without an upload skipped itself on purpose (it was under GAP_H after a post)
+            green = [r for r in runs if r.get("conclusion") == "success" and r.get("created_at") and _ts(r["created_at"]) > t]
+            if green:
+                print(msg, f"-> ran after it but no upload: check run {green[0].get('id')}"); continue
+            recent = [r for r in runs if r.get("event") == "workflow_dispatch" and (NOW - _ts(r["created_at"])).total_seconds() < 7200]
             if recent:
                 print(msg, "-> catch-up already tried in the last 2 h (check that run)"); continue
             api(f"actions/workflows/{wf}/dispatches", {"ref": "main"})
-            print(msg, "-> BEHIND, dispatched", wf)
+            print(msg, "-> MISSED (no upload after it), dispatched", wf)
         except Exception as e:
             print(msg, "-> dispatch failed:", e)
 

@@ -1,6 +1,6 @@
 """'Find the wrong flag' puzzle video: grid of one flag, one tile is subtly different.
 4 rounds (spec section 3), bigger grids + subtler changes each round; rendered by render.build (layer API)."""
-import json, math, random
+import functools, json, math, random
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -21,8 +21,11 @@ SAY = {"lookalike": "That one is actually {other}!", "mirror": "It's mirrored!",
 TW, TH = 150, 100  # base tile
 CD = 3.5  # seconds to search (was 6.0: the long search is where viewers swiped)
 CDS = (2.5, 3.2, 3.8)  # per round, voice included: the easiest, the one before the last, the last (round_cd)
-MAX_DIFF = 0.25  # a bigger change is seen at once: round 2 was a giveaway (blue Iceland among red Norway flags, 0.47) with 4 s to wait
-VERSION = "v3"  # arms["flags_version"]: capped difference + short searches; the Shorts without it are the older, longer ones
+KINDS = ("mirror", "vflip", "swap", "shade", "missing", "lookalike")
+# How easy the odd flag is to see, by visibility(): above MAX_VIS it jumps out of the grid (Lebanon without its tree 62, China in brown 65),
+# under MIN_VIS it is not findable in under 4 s on a phone (Saudi Arabia mirrored 4). Set on pictures of all 506 altered flags.
+MIN_VIS, MAX_VIS = 14, 44
+VERSION = "v4"  # arms["flags_version"]: v3 = short searches, capped by changed pixels; v4 = capped by visibility
 ASK = "Which round got you?"
 
 
@@ -32,6 +35,30 @@ def load(code, size):
 
 def _diff(a, b):
     return float(np.abs(np.asarray(a, np.int16) - np.asarray(b, np.int16)).mean() / 255)
+
+
+def _lab(im):
+    """CIELAB pixels: distances there are about as big as the eye sees them."""
+    a = np.asarray(im.convert("RGB"), np.float64) / 255
+    a = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+    x = a @ np.array([[0.4124, 0.2126, 0.0193], [0.3576, 0.7152, 0.1192], [0.1805, 0.0722, 0.9505]]) / np.array([0.9505, 1, 1.089])
+    f = np.where(x > 0.008856, np.cbrt(np.maximum(x, 1e-9)), 7.787 * x + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+
+
+def visibility(a, b):
+    """How much b stands out in a grid of a, as three things the eye catches before it searches (colour distance, about 0-140):
+    parts that differ (blurred to 18 x 12, strong local differences count more), 1.5 x the change of the whole tile's colour (a
+    brown tile), and up to 60 for lost or added detail (a missing coat of arms). _diff only counted changed pixels, so a small
+    but glaring change scored low."""
+    la, lb = (_lab(i.resize((18, 12), Image.BOX)) for i in (a, b))
+    part = float((np.linalg.norm(la - lb, axis=-1) ** 3).mean() ** (1 / 3))
+    tint = float(np.linalg.norm(la.mean((0, 1)) - lb.mean((0, 1))))
+    def detail(im):
+        x = _lab(im.resize((60, 40), Image.BOX))
+        return sum(float(np.linalg.norm(np.diff(x, axis=k), axis=-1).sum()) for k in (0, 1))
+    da, db = detail(a), detail(b)
+    return part + 1.5 * tint + 60 * abs(da - db) / max(da, db, 1e-9)
 
 
 # The true colours of every flag, as the names a viewer would use. Checked against the flat colours of assets/flags/*.png
@@ -97,7 +124,7 @@ def alter(code, kind, rng):
         a, b = rng.sample(names[:3], 2); pa, pb = main(a), main(b)
         detail = f"The {a} and {b} are swapped."; p[ids(a)] = pb; p[ids(b)] = pa
     elif kind == "shade":
-        cand = [n for n in names[:3] if n != "white"]  # white never shifts: it only read as a dirty tile
+        cand = [n for n in names[:3] if n not in ("white", "black")]  # white only read as a dirty tile, black as black
         if not cand: return None, None
         n = rng.choice(cand); detail = f"The {n} is the wrong shade."; shift = rng.choice([-1, 1]) * rng.randint(45, 70)
         p[ids(n)] = np.clip(p[ids(n)] + np.array([shift, -shift // 2, shift // 3]), 0, 255)
@@ -122,33 +149,48 @@ def round_cd(i, n):
     return CDS[0] + (CDS[1] - CDS[0]) * max(0, i - 2) / max(1, n - 3)
 
 
+def _rest(code, recent):
+    """0 = not used lately, else 1.. (higher = used more recently)."""
+    return len(recent) - recent[::-1].index(code) if code in recent else 0
+
+
+@functools.lru_cache(maxsize=None)
+def _vis(code, kind, pick):
+    """visibility() of one altered flag, or None if the trick does not work on it."""
+    odd, _ = alter(code, kind, random.Random(pick))
+    return None if odd is None else visibility(load(code, odd.size), odd)
+
+
+def find_round(kind, codes, rng):
+    """The first flag in `codes` where this trick can be found but not at a glance (MIN_VIS to MAX_VIS), as a round, or None."""
+    for code in codes:
+        if kind == "lookalike" and not any(code in p for p in LOOKALIKE): continue
+        for pick in rng.sample(range(6), 3) if kind in ("swap", "shade") else [0]:  # these two pick their colours at random
+            v = _vis(code, kind, pick)
+            if v is None or not MIN_VIS <= v <= MAX_VIS: continue
+            odd, other = alter(code, kind, random.Random(pick))
+            return {"code": code, "name": NAMES[code], "kind": kind, "odd": odd, "other": other, "vis": round(v, 1)}
+    return None
+
+
 def make_rounds(rng, n=4):
+    """n rounds, each trick once (a trick repeats only when n is above the number of tricks). Few flags have a fair "missing" or
+    "swap", so the tricks whose flags rested longest go first."""
     recent = json.loads(RECENT.read_text()) if RECENT.exists() else []
-    pool = [c for c in NAMES if c not in recent[-40:]] or list(NAMES)
-    rounds, big = [], []  # big: over MAX_DIFF, only used when n rounds cannot be found under it
-    tries = 0
-    # each trick at most once per video, so keep looking until n different ones have a candidate
-    kinds = lambda rs: len({r["kind"] for r in rs})
-    while (len(rounds) < n * 2 or kinds(rounds) < n) and tries < (400 if len(rounds) >= n else 1500):
-        tries += 1
-        code = rng.choice(pool)
-        tricks = ["mirror", "vflip", "swap", "shade", "missing"] + (["lookalike"] * 3 if any(code in p for p in LOOKALIKE) else [])
-        kind = rng.choice(tricks)
-        if any(r["code"] == code for r in rounds) or sum(r["kind"] == kind for r in rounds) > 2: continue  # leave flags for the rarer tricks
-        odd, other = alter(code, kind, rng)
-        if odd is None: continue
-        d = _diff(load(code, odd.size), odd)
-        if d < 0.025: continue  # invisible change
-        (big if d > MAX_DIFF else rounds).append({"code": code, "name": NAMES[code], "kind": kind, "odd": odd, "other": other, "diff": d})
-    rng.shuffle(rounds)
-    one_each = {}
-    for r in rounds: one_each.setdefault(r["kind"], r)
-    got = list(one_each.values()); got += [r for r in rounds if all(r is not x for x in got)]  # 6 rounds, rarely: a trick twice
-    got += sorted((r for r in big if r["code"] not in [x["code"] for x in rounds]), key=lambda r: r["diff"])
-    rounds = sorted(got[:n], key=lambda r: -r["diff"])  # obvious -> subtle
-    if len(rounds) > 2: rounds.insert(0, rounds.pop((n - 1) // 2))  # open on a medium one, then easy -> hard, end subtlest
+    codes = list(NAMES); rng.shuffle(codes); codes.sort(key=lambda c: _rest(c, recent))
+    rounds, found = [], {}
+    while len(rounds) < n:
+        kinds = [k for k in KINDS if k not in {r["kind"] for r in rounds}] or list(KINDS); rng.shuffle(kinds)
+        used = {r["code"] for r in rounds}
+        for k in kinds:
+            if k not in found or (found[k] or {}).get("code") in used: found[k] = find_round(k, [c for c in codes if c not in used], rng)
+        have = [found[k] for k in kinds if found[k]]
+        if not have: raise RuntimeError("no fair odd-flag round left")
+        rounds.append(min(have, key=lambda r: _rest(r["code"], recent)))
+    rounds.sort(key=lambda r: -r["vis"])  # easy to see -> hard to see
+    if len(rounds) > 2: rounds.insert(0, rounds.pop((n - 1) // 2))  # open on a medium one, then easy -> hard, the hardest to see last
     RECENT.parent.mkdir(exist_ok=True)
-    RECENT.write_text(json.dumps((recent + [r["code"] for r in rounds])[-60:]))
+    RECENT.write_text(json.dumps((recent + [r["code"] for r in rounds])[-120:]))
     return rounds
 
 
