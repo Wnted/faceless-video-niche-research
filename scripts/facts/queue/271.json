@@ -7,11 +7,20 @@
  "hook_text": "THERE IS NO GROUND",
  "pattern": "what_if",
  "hook_visual": "planet jupiter",
+ "hook_clips": [
+  "pb:55982",
+  "pb:42691"
+ ],
  "claim": "Jupiter has no solid ground to land on",
  "lines": [
   {
    "text": "Jupiter is a gas giant, made mostly of hydrogen and helium.",
    "visual": "jupiter clouds",
+   "clips": [
+    "pb:24858",
+    "pb:48563",
+    "pb:90182"
+   ],
    "label": "GAS GIANT"
   },
   {
