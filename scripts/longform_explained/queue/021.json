@@ -1,0 +1,1134 @@
+{
+ "id": "021",
+ "order": 60,
+ "post_from": "2027-03-14",
+ "post_until": "2027-08-02",
+ "title": "The 2027 Eclipse: Six Minutes of Night",
+ "topic": "space and earth science",
+ "pattern": "hidden_story",
+ "hook_text": "SIX MINUTES OF NIGHT",
+ "thumb_text": "DARK AT 1 PM",
+ "alt_title": "On August 2, 2027, the Day Goes Dark. Here Is Where and Why",
+ "hook": "On the second of August 2027, the Sun will go dark over Luxor, in Egypt, for more than six minutes in the middle of the day. Most total eclipses give you two or three. Here is where the shadow goes, why this one lasts so long, and how to look at it without hurting your eyes.",
+ "description": "On 2 August 2027 a total solar eclipse crosses southern Spain, North Africa, Saudi Arabia and Yemen. Near Luxor in Egypt, day turns to night for more than six minutes. We follow the shadow city by city, explain why this eclipse is so long, look at what animals do, and go through the eye safety rules step by step. Never look at the Sun without certified eclipse glasses, except during the short total phase inside the path.",
+ "tags": [
+  "2027 eclipse",
+  "total solar eclipse",
+  "august 2 2027",
+  "eclipse 2027",
+  "luxor",
+  "spain eclipse",
+  "solar eclipse",
+  "space",
+  "eclipse safety"
+ ],
+ "insight": {
+  "chapter": 4,
+  "line": 10,
+  "math": "384,400 km average - 357,400 km on 2 August = 27,000 km = 16,800 miles; / 12,756 km for one Earth = 2.1 Earths"
+ },
+ "chapters": [
+  {
+   "heading": "One o'clock in Luxor",
+   "lines": [
+    {
+     "text": "Let us start with the best seat. You are in Luxor, on the bank of the Nile.",
+     "visual": "luxor temple",
+     "visual2": "nile river"
+    },
+    {
+     "text": "It is one o'clock in the afternoon, in August, in one of the hottest and driest places on Earth. The Sun is almost straight above you.",
+     "visual": "desert sun",
+     "visual2": "luxor temple"
+    },
+    {
+     "text": "For more than an hour, something has been eating the Sun, bite by bite.",
+     "visual": "partial solar eclipse",
+     "visual2": "solar eclipse glasses"
+    },
+    {
+     "text": "Now the light turns strange. It is still day, but it is thin and silver, and the shadows look too sharp.",
+     "visual": "silver light landscape",
+     "visual2": "long shadows"
+    },
+    {
+     "text": "Then the last bright point goes out.",
+     "visual": "diamond ring eclipse",
+     "visual2": "total solar eclipse"
+    },
+    {
+     "text": "Where the Sun was, there is a black disc with a pale, silky crown around it.",
+     "visual": "total solar eclipse",
+     "visual2": "solar corona"
+    },
+    {
+     "text": "The air cools. Stars and planets come out. In every direction, the horizon glows like a sunset.",
+     "visual": "sunset horizon",
+     "visual2": "starry sky"
+    },
+    {
+     "text": "And it stays like that for more than six minutes.",
+     "visual": "total solar eclipse",
+     "visual2": "clock ticking"
+    },
+    {
+     "text": "For an eclipse, that is a very long time.",
+     "visual": "clock ticking",
+     "visual2": "total solar eclipse"
+    }
+   ]
+  },
+  {
+   "heading": "Where the shadow goes",
+   "lines": [
+    {
+     "text": "What you are standing in is the shadow of the Moon. It is a dark spot about 160 miles wide, and it races across the Earth.",
+     "visual": "earth from space",
+     "visual2": "moon surface"
+    },
+    {
+     "text": "Only people inside its narrow path see the Sun fully covered.",
+     "visual": "world map",
+     "visual2": "crowd looking up"
+    },
+    {
+     "text": "It touches down in the Atlantic Ocean, just after sunrise there, and heads east.",
+     "visual": "atlantic ocean sunrise",
+     "visual2": "open ocean waves"
+    },
+    {
+     "text": "A little before eleven in the morning, local time, it reaches the southern tip of Spain and the north of Morocco.",
+     "visual": "tarifa spain",
+     "visual2": "cadiz spain"
+    },
+    {
+     "text": "It crosses the Strait of Gibraltar, with Europe on one side and Africa on the other.",
+     "visual": "strait of gibraltar",
+     "visual2": "rock of gibraltar"
+    },
+    {
+     "text": "Then it runs along the north of Algeria, through Tunisia, and over the desert of Libya.",
+     "visual": "sahara desert",
+     "visual2": "tunisia coast"
+    },
+    {
+     "text": "After that comes Egypt, and this is where it lasts the longest.",
+     "visual": "nile river",
+     "visual2": "egypt desert"
+    },
+    {
+     "text": "It crosses the Red Sea, passes over the west of Saudi Arabia, and darkens Jeddah and Mecca.",
+     "visual": "red sea",
+     "visual2": "mecca"
+    },
+    {
+     "text": "Then it moves over Yemen, touches the tip of Somalia, and leaves the Earth over the Indian Ocean.",
+     "visual": "yemen mountains",
+     "visual2": "indian ocean"
+    },
+    {
+     "text": "If you live outside the path, you may still see part of it. Most of Europe will see a bite taken out of the Sun.",
+     "visual": "partial solar eclipse",
+     "visual2": "european city"
+    },
+    {
+     "text": "In London, a little less than half of the Sun will be covered. In New York, nothing will happen at all.",
+     "visual": "london skyline",
+     "visual2": "new york skyline"
+    }
+   ]
+  },
+  {
+   "heading": "The minutes, city by city",
+   "lines": [
+    {
+     "text": "Now the question everyone asks. How long do you get? It depends on where you stand, so here are the numbers.",
+     "visual": "stopwatch close up",
+     "visual2": "world map"
+    },
+    {
+     "text": "In Malaga, in Spain, the darkness lasts about one minute and fifty seconds.",
+     "visual": "malaga spain",
+     "visual2": "malaga beach"
+    },
+    {
+     "text": "Drive a couple of hours to Cadiz, and you get almost three minutes.",
+     "visual": "cadiz spain",
+     "visual2": "coastal road"
+    },
+    {
+     "text": "Cross the water to Ceuta, on the African side, and it is about four minutes and fifty seconds.",
+     "visual": "strait of gibraltar",
+     "visual2": "ferry boat"
+    },
+    {
+     "text": "Now you see how it works. The closer you are to the middle of the path, the longer it stays dark.",
+     "visual": "world map",
+     "visual2": "total solar eclipse"
+    },
+    {
+     "text": "Benghazi, on the coast of Libya, gets just over six minutes.",
+     "visual": "mediterranean coast",
+     "visual2": "sea coast city"
+    },
+    {
+     "text": "Luxor gets about six minutes and twenty seconds, starting just after one in the afternoon.",
+     "visual": "luxor temple",
+     "visual2": "valley of the kings"
+    },
+    {
+     "text": "Jeddah, on the Red Sea, gets about six minutes.",
+     "visual": "jeddah",
+     "visual2": "red sea"
+    },
+    {
+     "text": "Mecca, a short drive inland, gets a little more than five.",
+     "visual": "mecca",
+     "visual2": "desert road"
+    },
+    {
+     "text": "And Cairo, the biggest city in Egypt, misses out. It sees a deep partial eclipse, and it never goes fully dark.",
+     "visual": "cairo skyline",
+     "visual2": "pyramids"
+    },
+    {
+     "text": "Ninety five percent sounds like almost everything. It is not. Even a thin slice of the Sun is enough to keep the day alive.",
+     "visual": "partial solar eclipse",
+     "visual2": "daylight city"
+    },
+    {
+     "text": "With an eclipse, almost is a different event.",
+     "visual": "total solar eclipse",
+     "visual2": "partial solar eclipse"
+    }
+   ]
+  },
+  {
+   "heading": "Why this one is so long",
+   "lines": [
+    {
+     "text": "The very longest point, not far from Luxor, gets six minutes and twenty three seconds.",
+     "visual": "egypt desert",
+     "visual2": "stopwatch close up"
+    },
+    {
+     "text": "Now let us check the headlines. You may see it called the longest eclipse of the century. It is not.",
+     "visual": "newspaper",
+     "visual2": "magnifying glass"
+    },
+    {
+     "text": "NASA's catalogue gives that title to the eclipse of July 2009, with six minutes and thirty nine seconds.",
+     "visual": "book pages",
+     "visual2": "total solar eclipse"
+    },
+    {
+     "text": "But that one was longest over the open Pacific. This one is longest over the land of Egypt, where people can simply stand and watch.",
+     "visual": "open ocean waves",
+     "visual2": "nile river"
+    },
+    {
+     "text": "And no total eclipse can ever last much longer than seven and a half minutes. So six and a bit is close to the limit.",
+     "visual": "hourglass",
+     "visual2": "total solar eclipse"
+    },
+    {
+     "text": "Why does this one come so close? Because several things line up on the same day.",
+     "visual": "planets aligned",
+     "visual2": "moon and sun"
+    },
+    {
+     "text": "First, the Sun. The Earth's path around it is not a perfect circle.",
+     "visual": "solar system",
+     "visual2": "earth from space"
+    },
+    {
+     "text": "In early July we are at our farthest point, so four weeks later the Sun still looks slightly small. That makes it easier to cover.",
+     "visual": "sun close up",
+     "visual2": "bright sun sky"
+    },
+    {
+     "text": "Second, the Moon. It swings closer and farther every month. And only a few hours before this eclipse, it reaches its closest point.",
+     "visual": "full moon",
+     "visual2": "moon rising"
+    },
+    {
+     "text": "We worked out how much that matters. That day the Moon is about 17,000 miles nearer than average. You could fit two Earths into the difference.",
+     "visual": "moon and earth",
+     "visual2": "moon surface"
+    },
+    {
+     "text": "So a big Moon covers a small Sun, and there is plenty of overlap to spare.",
+     "visual": "total solar eclipse",
+     "visual2": "moon and sun"
+    },
+    {
+     "text": "Third, the ground. The shadow is fast, but the Earth is turning in the same direction.",
+     "visual": "rotating earth",
+     "visual2": "earth from space"
+    },
+    {
+     "text": "Near the equator the ground moves fastest, so there it keeps up with the shadow a little longer.",
+     "visual": "rotating earth",
+     "visual2": "egypt desert"
+    },
+    {
+     "text": "It is like walking next to a slow train. The train still passes you, but it takes more time.",
+     "visual": "train passing",
+     "visual2": "person walking platform"
+    },
+    {
+     "text": "Put all of that together, and two minutes becomes six.",
+     "visual": "clock ticking",
+     "visual2": "total solar eclipse"
+    }
+   ]
+  },
+  {
+   "heading": "The last minute, step by step",
+   "lines": [
+    {
+     "text": "So imagine you are standing there. What should you look for?",
+     "visual": "crowd looking up",
+     "visual2": "desert sun"
+    },
+    {
+     "text": "About a minute or two before the darkness, look at the ground, not at the sky.",
+     "visual": "sand ground",
+     "visual2": "person looking down"
+    },
+    {
+     "text": "On a white wall or a sheet, faint stripes of light and shadow may ripple past, like light on the floor of a swimming pool.",
+     "visual": "swimming pool light",
+     "visual2": "white wall sunlight"
+    },
+    {
+     "text": "Those are called shadow bands. They come from our own air, bending the last thin slice of sunlight.",
+     "visual": "swimming pool light",
+     "visual2": "partial solar eclipse"
+    },
+    {
+     "text": "Then look up, with your glasses on. The edge of the Sun breaks into a row of bright beads.",
+     "visual": "solar eclipse glasses",
+     "visual2": "diamond ring eclipse"
+    },
+    {
+     "text": "Those beads are sunlight, shining through the valleys on the edge of the Moon.",
+     "visual": "moon surface",
+     "visual2": "diamond ring eclipse"
+    },
+    {
+     "text": "One bead stays a moment longer than the rest. With the glow around it, it looks like a diamond ring.",
+     "visual": "diamond ring eclipse",
+     "visual2": "diamond ring"
+    },
+    {
+     "text": "When that last bead is gone, and only then, the glasses come off.",
+     "visual": "total solar eclipse",
+     "visual2": "person eclipse glasses"
+    },
+    {
+     "text": "And there is the crown. It is the outer atmosphere of the Sun, called the corona, and normally it is lost in the glare.",
+     "visual": "solar corona",
+     "visual2": "total solar eclipse"
+    },
+    {
+     "text": "It is more than a hundred times hotter than the surface below it. Scientists are still arguing about why.",
+     "visual": "solar corona",
+     "visual2": "sun close up"
+    },
+    {
+     "text": "You will have six minutes to look at it. Then the first bead comes back on the other side, and the glasses go on.",
+     "visual": "total solar eclipse",
+     "visual2": "diamond ring eclipse"
+    }
+   ]
+  },
+  {
+   "heading": "What the animals do",
+   "lines": [
+    {
+     "text": "People cheer at an eclipse. Animals do something more interesting.",
+     "visual": "crowd cheering",
+     "visual2": "birds flying sunset"
+    },
+    {
+     "text": "In 2017 the shadow crossed a zoo in South Carolina, and scientists watched 17 kinds of animals.",
+     "visual": "zoo animals",
+     "visual2": "giraffe"
+    },
+    {
+     "text": "Thirteen of them changed what they were doing. That is about three out of four.",
+     "visual": "giraffe",
+     "visual2": "zoo animals"
+    },
+    {
+     "text": "Most of them simply got ready for the night. They went to the places where they sleep.",
+     "visual": "birds roosting",
+     "visual2": "elephant walking"
+    },
+    {
+     "text": "Some looked nervous. But thousands of visitors were shouting at that moment, so it may not have been the Sun that scared them.",
+     "visual": "flamingos",
+     "visual2": "crowd cheering"
+    },
+    {
+     "text": "Bees gave the clearest answer of all. Volunteers put small microphones among flowers along the path of the shadow.",
+     "visual": "bees on flowers",
+     "visual2": "microphone"
+    },
+    {
+     "text": "While the Sun was only partly covered, the bees kept buzzing.",
+     "visual": "bees on flowers",
+     "visual2": "partial solar eclipse"
+    },
+    {
+     "text": "Then came the total phase, and they stopped flying. Almost every one of them, as if someone had turned a switch.",
+     "visual": "flower close up",
+     "visual2": "light switch off"
+    },
+    {
+     "text": "A bee does not wait for the evening. It seems to follow the light.",
+     "visual": "bee close up",
+     "visual2": "sunset field"
+    },
+    {
+     "text": "On the Nile the darkness will last more than twice as long as it did in 2017. Nobody knows yet what the animals will make of that.",
+     "visual": "nile river birds",
+     "visual2": "camel desert"
+    }
+   ]
+  },
+  {
+   "heading": "How to look without getting hurt",
+   "lines": [
+    {
+     "text": "Now the most important part of this video.",
+     "visual": "solar eclipse glasses",
+     "visual2": "warning sign"
+    },
+    {
+     "text": "Looking at the Sun can damage your eyes for good, and you will not feel it happen. There are no pain sensors in that part of the eye.",
+     "visual": "eye close up",
+     "visual2": "bright sun sky"
+    },
+    {
+     "text": "So here are the rules, and they come from NASA.",
+     "visual": "solar eclipse glasses",
+     "visual2": "nasa building"
+    },
+    {
+     "text": "Rule one. While any part of the bright Sun is showing, you look only through proper eclipse glasses or a handheld solar viewer.",
+     "visual": "solar eclipse glasses",
+     "visual2": "person eclipse glasses"
+    },
+    {
+     "text": "They have to meet the international safety standard, called ISO 12312-2. Check them first, and throw them away if they are scratched or torn.",
+     "visual": "solar eclipse glasses",
+     "visual2": "hands holding glasses"
+    },
+    {
+     "text": "Rule two. Sunglasses are not eclipse glasses. It does not matter how dark they are.",
+     "visual": "sunglasses",
+     "visual2": "bright sun sky"
+    },
+    {
+     "text": "Rule three. Never look through a camera, binoculars or a telescope with your eclipse glasses on.",
+     "visual": "binoculars",
+     "visual2": "telescope"
+    },
+    {
+     "text": "The lens focuses the sunlight, and it can burn straight through the filter and into your eye.",
+     "visual": "magnifying glass burning",
+     "visual2": "telescope"
+    },
+    {
+     "text": "Those need their own solar filter, fixed to the front.",
+     "visual": "telescope",
+     "visual2": "camera lens"
+    },
+    {
+     "text": "Rule four is the one people get wrong. You may take the glasses off only inside the path, and only while the Sun is completely covered.",
+     "visual": "total solar eclipse",
+     "visual2": "solar eclipse glasses"
+    },
+    {
+     "text": "As soon as you see the first bright bead of sunlight come back, the glasses go on again.",
+     "visual": "diamond ring eclipse",
+     "visual2": "person eclipse glasses"
+    },
+    {
+     "text": "And if you are outside the path, in London, Madrid or Cairo, there is no safe moment. The glasses stay on the whole time.",
+     "visual": "london skyline",
+     "visual2": "cairo skyline"
+    },
+    {
+     "text": "No glasses? Turn your back to the Sun, make a small hole in a piece of card, and let the light fall on the ground.",
+     "visual": "pinhole paper",
+     "visual2": "shadow on ground"
+    },
+    {
+     "text": "You will see a tiny Sun with a bite out of it. It is completely safe, and children love it.",
+     "visual": "crescent shadows ground",
+     "visual2": "child outdoors"
+    }
+   ]
+  },
+  {
+   "heading": "Should you go?",
+   "lines": [
+    {
+     "text": "If you want clear skies, the desert is hard to beat. In early August, it almost never clouds over in Luxor.",
+     "visual": "clear blue sky desert",
+     "visual2": "luxor temple"
+    },
+    {
+     "text": "Southern Spain is a good bet as well, although the coast can have cloud or fog in the morning.",
+     "visual": "cadiz spain",
+     "visual2": "fog coast"
+    },
+    {
+     "text": "But be honest about the heat. The best places are also some of the hottest on Earth in August.",
+     "visual": "desert sun",
+     "visual2": "thermometer hot"
+    },
+    {
+     "text": "You need shade, a lot of water and a plan for the hours before and after.",
+     "visual": "water bottle desert",
+     "visual2": "shade umbrella"
+    },
+    {
+     "text": "And this is a story that you do not have to travel for. Many observatories will probably show it live, and the Sun on a screen cannot hurt you.",
+     "visual": "telescope observatory",
+     "visual2": "person watching laptop"
+    },
+    {
+     "text": "But if you can stand in the shadow, do it. People who have seen one tend to say that no picture comes close.",
+     "visual": "crowd looking up",
+     "visual2": "total solar eclipse"
+    },
+    {
+     "text": "Think about what has to happen. The Sun is about 400 times wider than the Moon. And it is also about 400 times farther away.",
+     "visual": "sun close up",
+     "visual2": "full moon"
+    },
+    {
+     "text": "So in our sky they are almost exactly the same size, and one can hide the other.",
+     "visual": "moon and sun",
+     "visual2": "total solar eclipse"
+    },
+    {
+     "text": "It is a coincidence, and it will not last. The Moon is slowly moving away from us, and one day it will be too small to cover the Sun.",
+     "visual": "moon rising",
+     "visual2": "full moon"
+    },
+    {
+     "text": "We happen to live in the time when it fits.",
+     "visual": "person looking at sky",
+     "visual2": "total solar eclipse"
+    },
+    {
+     "text": "So on the second of August 2027, wherever you are, remember that a shadow is crossing the Earth. And that under it, for six minutes, it is night.",
+     "visual": "earth from space",
+     "visual2": "total solar eclipse"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "NASA GSFC, Eclipses During 2027, https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+  "NASA GSFC, Path of the Total Solar Eclipse of 2027 Aug 02, https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+  "EclipseWise (Fred Espenak), Total Solar Eclipse of 2027 Aug 02, https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Aug02Tprime.html",
+  "Instituto Geografico Nacional (Spain), Total solar eclipse, August 2, 2027, https://astronomia.ign.es/en/web/guest/eclipses-de-sol-y-luna/eclipse-total-sol-de-2-de-agosto-2027",
+  "Space.com, Total solar eclipse 2027, a complete guide, https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+  "Sky and Telescope, Plan for the 2027 eclipse, https://skyandtelescope.org/astronomy-news/plan-for-the-2027-eclipse-of-the-century-one-year-from-now/",
+  "NASA GSFC, Five Millennium Catalog of Solar Eclipses, 2001 to 2100, https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html",
+  "NASA GSFC, longest total eclipses, https://eclipse.gsfc.nasa.gov/SEcatmax/SEcatmax.html",
+  "NASA Science, Total Solar Eclipse Safety, https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+  "NASA Science, Eclipse Safety, https://science.nasa.gov/eclipses/safety/",
+  "NASA Science, What to Expect: A Solar Eclipse Guide, https://science.nasa.gov/feature/solar-eclipse-guide/",
+  "Hartstone-Rose et al., Total Eclipse of the Zoo, Animals, 2020, https://pmc.ncbi.nlm.nih.gov/articles/PMC7222787",
+  "Galen et al., Pollination on the Dark Side, Annals of the Entomological Society of America, 2019, https://bioone.org/journals/annals-of-the-entomological-society-of-america/volume-112/issue-1/say035",
+  "NASA, eclipse eye safety text by Ralph Chou in the Total Solar Eclipse of 2008 bulletin, https://eclipse.gsfc.nasa.gov/SEpubs/20080801/TP214149a.pdf",
+  "NASA, Parker Solar Probe and the Curious Case of the Hot Corona, https://www.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-and-the-curious-case-of-the-hot-corona/",
+  "Eclipsophile, weather and climate for August 2, 2027, https://eclipsophile.com/tse2027/"
+ ],
+ "evidence": [
+  {
+   "at": "1/2",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/2",
+   "url": "https://eclipsophile.com/tse2027/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/2",
+   "calc": "Sun 82 degrees high at Luxor at 10:01 UT, own ephemeris run"
+  },
+  {
+   "at": "1/3",
+   "calc": "first contact at Luxor 08:40 UT, totality 10:02 UT, own ephemeris run"
+  },
+  {
+   "at": "1/5",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/6",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/7",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/7",
+   "calc": "the glow is light from outside the shadow, a well known effect; stars and planets per source 11"
+  },
+  {
+   "at": "1/8",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/8",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/8",
+   "url": "https://skyandtelescope.org/astronomy-news/plan-for-the-2027-eclipse-of-the-century-one-year-from-now/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/9",
+   "url": "https://eclipse.gsfc.nasa.gov/SEcatmax/SEcatmax.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/9",
+   "calc": "see chapter 4"
+  },
+  {
+   "at": "2/1",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/1",
+   "calc": "258 km = 160 miles"
+  },
+  {
+   "at": "2/2",
+   "url": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/3",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/4",
+   "url": "https://astronomia.ign.es/en/web/guest/eclipses-de-sol-y-luna/eclipse-total-sol-de-2-de-agosto-2027",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/5",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/5",
+   "url": "https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Aug02Tprime.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/6",
+   "url": "https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Aug02Tprime.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/7",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/8",
+   "url": "https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Aug02Tprime.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/8",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/9",
+   "url": "https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Aug02Tprime.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/10",
+   "url": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/11",
+   "url": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/11",
+   "calc": "London 42 percent of the disc, New York no eclipse, own ephemeris run"
+  },
+  {
+   "at": "3/2",
+   "url": "https://astronomia.ign.es/en/web/guest/eclipses-de-sol-y-luna/eclipse-total-sol-de-2-de-agosto-2027",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/2",
+   "calc": "IGN 1 min 48 s, own run 1 min 51 s"
+  },
+  {
+   "at": "3/3",
+   "url": "https://astronomia.ign.es/en/web/guest/eclipses-de-sol-y-luna/eclipse-total-sol-de-2-de-agosto-2027",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/3",
+   "calc": "IGN 2 min 54 s, own run 2 min 53 s"
+  },
+  {
+   "at": "3/4",
+   "url": "https://astronomia.ign.es/en/web/guest/eclipses-de-sol-y-luna/eclipse-total-sol-de-2-de-agosto-2027",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/4",
+   "calc": "IGN 4 min 48 s, own run 4 min 51 s"
+  },
+  {
+   "at": "3/5",
+   "url": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/6",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/6",
+   "calc": "Space.com 6 min 9 s, own run 6 min 13 s"
+  },
+  {
+   "at": "3/7",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/7",
+   "url": "https://skyandtelescope.org/astronomy-news/plan-for-the-2027-eclipse-of-the-century-one-year-from-now/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/7",
+   "calc": "Space.com 6 min 20 s, Sky and Telescope about 6 min 22 s, own run 6 min 25 s"
+  },
+  {
+   "at": "3/8",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/8",
+   "calc": "Space.com 6 min 1 s, own run 6 min 2 s"
+  },
+  {
+   "at": "3/9",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/9",
+   "calc": "Space.com 5 min 5 s, own run 5 min 10 s"
+  },
+  {
+   "at": "3/10",
+   "url": "https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Aug02Tprime.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/10",
+   "calc": "Cairo 95 percent covered, own ephemeris run"
+  },
+  {
+   "at": "3/11",
+   "calc": "5 percent of sunlight is still thousands of lux, far brighter than indoor light"
+  },
+  {
+   "at": "4/1",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/2",
+   "url": "https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/3",
+   "url": "https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/4",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/4",
+   "url": "https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/5",
+   "url": "https://eclipse.gsfc.nasa.gov/SEcatmax/SEcatmax.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/6",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/7",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/8",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/8",
+   "calc": "aphelion 5 July 2027, 28 days before the eclipse, own ephemeris run"
+  },
+  {
+   "at": "4/9",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/9",
+   "calc": "perigee 2 August 06:25 UT, greatest eclipse 10:07 UT, 3.7 h later, own ephemeris run"
+  },
+  {
+   "at": "4/10",
+   "calc": "see the insight field; 27,000 km = 16,800 miles"
+  },
+  {
+   "at": "4/11",
+   "calc": "follows from the lines above"
+  },
+  {
+   "at": "4/12",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/13",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/14",
+   "calc": "our own image for relative speed"
+  },
+  {
+   "at": "4/15",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/2",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/3",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/4",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/5",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/6",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/7",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/8",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/8",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/9",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/9",
+   "url": "https://www.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-and-the-curious-case-of-the-hot-corona/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/10",
+   "url": "https://www.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-and-the-curious-case-of-the-hot-corona/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/10",
+   "calc": "2 million F / 10,000 F = 200"
+  },
+  {
+   "at": "5/11",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/11",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/11",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/2",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7222787",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/3",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7222787",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/3",
+   "calc": "13 / 17 = 76 percent"
+  },
+  {
+   "at": "6/4",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7222787",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/5",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7222787",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/6",
+   "url": "https://bioone.org/journals/annals-of-the-entomological-society-of-america/volume-112/issue-1/say035",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/7",
+   "url": "https://bioone.org/journals/annals-of-the-entomological-society-of-america/volume-112/issue-1/say035",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/8",
+   "url": "https://bioone.org/journals/annals-of-the-entomological-society-of-america/volume-112/issue-1/say035",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/9",
+   "calc": "our own reading of source 13"
+  },
+  {
+   "at": "6/10",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/10",
+   "calc": "longest totality in 2017 was 2 min 40 s (NASA); 6 min 23 s / 2 min 40 s = 2.4"
+  },
+  {
+   "at": "7/2",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpubs/20080801/TP214149a.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/3",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/3",
+   "url": "https://science.nasa.gov/eclipses/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/4",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/5",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/6",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/7",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/8",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/9",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/10",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/10",
+   "url": "https://science.nasa.gov/eclipses/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/11",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/11",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/12",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/12",
+   "url": "https://science.nasa.gov/eclipses/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/13",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/14",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/1",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/1",
+   "url": "https://eclipsophile.com/tse2027/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/2",
+   "url": "https://eclipsophile.com/tse2027/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/3",
+   "url": "https://eclipsophile.com/tse2027/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/7",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/7",
+   "calc": "NASA Science, Why Do Eclipses Happen?, https://science.nasa.gov/eclipses/geometry/"
+  },
+  {
+   "at": "8/8",
+   "url": "https://science.nasa.gov/feature/solar-eclipse-guide/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/8",
+   "calc": "same source as above"
+  },
+  {
+   "at": "8/9",
+   "calc": "Moon recedes 3.8 cm a year (NASA lunar laser ranging), same fact as in our script 012"
+  },
+  {
+   "at": "8/10",
+   "calc": "our own closing thought"
+  },
+  {
+   "at": "8/11",
+   "url": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/11",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+   "access": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "note": "Written from search excerpts: no source page could be opened from the build session. A second session must open every url in evidence before this is made."
+ }
+}

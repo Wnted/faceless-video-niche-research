@@ -1,0 +1,978 @@
+{
+ "id": "020",
+ "order": 50,
+ "title": "What Is Voyager 1 Flying Through Right Now?",
+ "topic": "space and earth science",
+ "pattern": "hidden_story",
+ "hook_text": "WHAT IS OUT THERE?",
+ "thumb_text": "IT ISN'T EMPTY",
+ "alt_title": "Voyager 1 Is One Light Day Away. This Is What Surrounds It",
+ "hook": "Voyager 1 is flying through a thin, hot cloud of electric gas between the stars. It has no camera running, and yet it knows this, because the gas makes a sound. So let us go one light day from home and look at what is really out there, from the hum to the magnetic wind.",
+ "description": "Voyager 1 is more than one light day from Earth, in the space between the stars. What is actually around it? A thin plasma that hums, a magnetic field that jumps when the Sun has a storm, cosmic rays that our own bubble normally keeps out, and a cloud of gas that the whole solar system is drifting through. We follow the last working instruments and explain what they measure.",
+ "tags": [
+  "voyager 1",
+  "interstellar space",
+  "space",
+  "nasa",
+  "voyager",
+  "heliosphere",
+  "plasma",
+  "solar system",
+  "space facts"
+ ],
+ "insight": {
+  "chapter": 3,
+  "line": 8,
+  "math": "one breath = 500 cm3 x 2.55e19 molecules per cm3 = 1.27e22; / 0.147 electrons per cm3 = 8.7e22 cm3 = a cube of 442 km = 275 miles on each side"
+ },
+ "chapters": [
+  {
+   "heading": "The farthest thing we ever made",
+   "lines": [
+    {
+     "text": "Voyager 1 left the Earth in 1977. It was built to visit Jupiter and Saturn, and then it simply never stopped.",
+     "visual": "rocket launch",
+     "visual2": "planet saturn"
+    },
+    {
+     "text": "On the eighteenth of November 2026, it reached a strange milestone. It was one light day from home.",
+     "visual": "deep space",
+     "visual2": "clock ticking"
+    },
+    {
+     "text": "That means a radio signal, moving at the speed of light, needs a full day to get there.",
+     "visual": "radio antenna",
+     "visual2": "satellite dish"
+    },
+    {
+     "text": "Say good morning to Voyager on Monday, and the reply arrives on Wednesday.",
+     "visual": "calendar pages",
+     "visual2": "satellite dish"
+    },
+    {
+     "text": "The distance is about sixteen billion miles. And it grows by roughly 38,000 miles every hour.",
+     "visual": "odometer",
+     "visual2": "starry sky"
+    },
+    {
+     "text": "At that speed you could fly from New York to London in about five and a half minutes.",
+     "visual": "airplane window sky",
+     "visual2": "city aerial"
+    },
+    {
+     "text": "So what does it see out there? Nothing. Its cameras have been switched off since 1990.",
+     "visual": "old camera",
+     "visual2": "black screen"
+    },
+    {
+     "text": "Voyager is a traveler in the dark. But it can still feel, and it can still listen.",
+     "visual": "radio waves",
+     "visual2": "dark night sky"
+    },
+    {
+     "text": "And what it hears tells us that the space between the stars is not empty at all.",
+     "visual": "milky way",
+     "visual2": "radio waves"
+    }
+   ]
+  },
+  {
+   "heading": "The bubble it had to leave",
+   "lines": [
+    {
+     "text": "To understand where Voyager is, you first need to know what it left behind.",
+     "visual": "solar system",
+     "visual2": "planet earth"
+    },
+    {
+     "text": "The Sun does not only shine. It also blows. A stream of electric particles leaves it in every direction, all the time.",
+     "visual": "sun close up",
+     "visual2": "solar flare"
+    },
+    {
+     "text": "That stream is called the solar wind, and it inflates a giant bubble around the Sun and all the planets.",
+     "visual": "soap bubble",
+     "visual2": "solar system"
+    },
+    {
+     "text": "Think of water from a tap, hitting the bottom of a sink. It spreads out in a smooth, fast sheet.",
+     "visual": "water tap sink",
+     "visual2": "water splash"
+    },
+    {
+     "text": "Then, some way out, it piles up into a rough ring, where the rest of the water pushes back.",
+     "visual": "water splash",
+     "visual2": "kitchen sink water"
+    },
+    {
+     "text": "The bubble has an edge as well. It is where the wind from the Sun is too weak to push any farther.",
+     "visual": "soap bubble",
+     "visual2": "sun close up"
+    },
+    {
+     "text": "On the twenty fifth of August 2012, Voyager 1 went through that edge. Nothing made by people had ever done that before.",
+     "visual": "deep space",
+     "visual2": "space probe"
+    },
+    {
+     "text": "There was no wall and no flash. In fact, for months the scientists could not agree that it had happened.",
+     "visual": "scientists talking",
+     "visual2": "control room"
+    },
+    {
+     "text": "The instrument that could have told them directly had stopped working in 1980.",
+     "visual": "old electronics",
+     "visual2": "broken machine"
+    },
+    {
+     "text": "What saved the day was a storm on the Sun.",
+     "visual": "solar flare",
+     "visual2": "sun close up"
+    },
+    {
+     "text": "In March 2012 the Sun threw out a huge burst of energy. Thirteen months later, it reached Voyager.",
+     "visual": "solar flare",
+     "visual2": "calendar pages"
+    },
+    {
+     "text": "The burst made the gas around the spacecraft ring like a bell. And from the pitch, you can work out how thick the gas is.",
+     "visual": "church bell",
+     "visual2": "sound waves"
+    },
+    {
+     "text": "It was about 40 times denser than inside the bubble. Voyager was not in the Sun's wind any more. It was out in the space between the stars.",
+     "visual": "milky way",
+     "visual2": "deep space"
+    }
+   ]
+  },
+  {
+   "heading": "Thinner than any vacuum on Earth",
+   "lines": [
+    {
+     "text": "So that is the first answer. Voyager is flying through gas.",
+     "visual": "gas clouds space",
+     "visual2": "space probe"
+    },
+    {
+     "text": "But the word gas may give you the wrong picture. You could not feel it, see it or breathe it.",
+     "visual": "dark night sky",
+     "visual2": "fog light"
+    },
+    {
+     "text": "The atoms in it have been torn apart into electrons and bare cores. That kind of electric gas is called a plasma.",
+     "visual": "plasma ball",
+     "visual2": "lightning"
+    },
+    {
+     "text": "You have seen plasma before. It is what glows inside a neon sign, and it is what a lightning bolt is made of.",
+     "visual": "neon sign",
+     "visual2": "lightning"
+    },
+    {
+     "text": "Out there, it is almost unbelievably thin. In the latest measurements there are about 147 electrons in every litre of space.",
+     "visual": "laboratory flask",
+     "visual2": "deep space"
+    },
+    {
+     "text": "A litre of the air in your room has more than twenty thousand billion billion molecules.",
+     "visual": "glass bottle",
+     "visual2": "living room window"
+    },
+    {
+     "text": "Here is a way to feel that. Take one normal breath, about half a litre of air.",
+     "visual": "person breathing outdoors",
+     "visual2": "person breathing"
+    },
+    {
+     "text": "Now spread it out until it is as thin as the plasma around Voyager. It would fill a cube 275 miles on each side.",
+     "visual": "earth from space",
+     "visual2": "aerial landscape"
+    },
+    {
+     "text": "One breath, from Washington to well past New York, and just as high.",
+     "visual": "city aerial",
+     "visual2": "earth from space"
+    },
+    {
+     "text": "So is it empty? By any human measure, yes. But when you fly through it for years, almost empty turns out to be full of events.",
+     "visual": "deep space",
+     "visual2": "starry sky"
+    }
+   ]
+  },
+  {
+   "heading": "The hum between the stars",
+   "lines": [
+    {
+     "text": "For a long time, Voyager could only measure that gas when the Sun had a storm and made it ring.",
+     "visual": "solar flare",
+     "visual2": "church bell"
+    },
+    {
+     "text": "In between, there was silence. Or so everyone thought.",
+     "visual": "quiet lake",
+     "visual2": "dark night sky"
+    },
+    {
+     "text": "In 2021 a student at Cornell University, Stella Ocker, looked more closely at the old data.",
+     "visual": "computer screen data",
+     "visual2": "library"
+    },
+    {
+     "text": "Under the storms she found something faint. A steady, narrow tone, always there, going on for years.",
+     "visual": "sound waves",
+     "visual2": "radio waves"
+    },
+    {
+     "text": "It was the plasma itself, trembling. Not because of the Sun. Just by being there.",
+     "visual": "plasma ball",
+     "visual2": "water ripples"
+    },
+    {
+     "text": "Her team compared the solar storms to lightning in a thunderstorm, and the quiet signal to a gentle rain.",
+     "visual": "rain drops window",
+     "visual2": "lightning"
+    },
+    {
+     "text": "If you could turn it straight into sound, it would be a low, flat hum of around three thousand waves a second.",
+     "visual": "sound waves",
+     "visual2": "piano keys"
+    },
+    {
+     "text": "That is close to the highest notes on a piano. Nobody would call it music. But it is the closest thing we have to the voice of the space between the stars.",
+     "visual": "piano keys",
+     "visual2": "milky way"
+    },
+    {
+     "text": "And it is useful. Because the hum never stops, scientists can now measure the gas all the way along the road, not only on stormy days.",
+     "visual": "long empty road",
+     "visual2": "computer screen data"
+    }
+   ]
+  },
+  {
+   "heading": "Hot, but it would freeze you",
+   "lines": [
+    {
+     "text": "Now the strangest part. That gas is hot.",
+     "visual": "fire close up",
+     "visual2": "plasma ball"
+    },
+    {
+     "text": "Voyager 1 cannot measure it, because that instrument is dead. But its twin, Voyager 2, crossed the edge in 2018 with a working one.",
+     "visual": "space probe",
+     "visual2": "old electronics"
+    },
+    {
+     "text": "It found the plasma just outside the bubble at somewhere between 30,000 and 50,000 degrees Celsius.",
+     "visual": "fire close up",
+     "visual2": "thermometer hot"
+    },
+    {
+     "text": "That is several times hotter than the surface of the Sun.",
+     "visual": "sun close up",
+     "visual2": "fire close up"
+    },
+    {
+     "text": "So why does Voyager not melt? Because temperature is not the same as heat.",
+     "visual": "melting ice",
+     "visual2": "metal glowing"
+    },
+    {
+     "text": "Think of the sparks from a sparkler. Each one is over a thousand degrees, but it barely stings, because it is so tiny.",
+     "visual": "sparkler",
+     "visual2": "sparks"
+    },
+    {
+     "text": "Out there every particle is fast, and there are almost none of them. They cannot warm anything up.",
+     "visual": "sparks",
+     "visual2": "deep space"
+    },
+    {
+     "text": "In fact Voyager's problem is the opposite. It is so cold that the team has to choose which heaters it can still afford.",
+     "visual": "frost close up",
+     "visual2": "control room"
+    }
+   ]
+  },
+  {
+   "heading": "The magnetic wind",
+   "lines": [
+    {
+     "text": "There is something else out there that you cannot see. A magnetic field.",
+     "visual": "compass",
+     "visual2": "magnetic field lines"
+    },
+    {
+     "text": "It is tiny, many thousands of times weaker than the one that turns your compass.",
+     "visual": "compass",
+     "visual2": "forest compass hand"
+    },
+    {
+     "text": "Voyager can still feel it, because its magnetic sensor sits on a long arm, away from the spacecraft's own electronics.",
+     "visual": "space probe",
+     "visual2": "compass"
+    },
+    {
+     "text": "The team expected this field to be calm. It is not.",
+     "visual": "calm sea",
+     "visual2": "stormy sea"
+    },
+    {
+     "text": "The Sun's storms do not stop at the edge of the bubble. They push on it from the inside, and the push goes on into the space beyond.",
+     "visual": "solar flare",
+     "visual2": "waves crashing"
+    },
+    {
+     "text": "In 2020 a new one arrived. The field around Voyager suddenly jumped by about a third.",
+     "visual": "compass",
+     "visual2": "waves crashing"
+    },
+    {
+     "text": "And here is what made people stare. The field did not drop back. It stayed high, as if Voyager had climbed onto a step.",
+     "visual": "stairs",
+     "visual2": "computer screen data"
+    },
+    {
+     "text": "Some of these waves send a warning ahead. Bursts of fast electrons race along the magnetic field and arrive days before the wave itself.",
+     "visual": "lightning",
+     "visual2": "radio waves"
+    },
+    {
+     "text": "So even out there, more than a light day away, Voyager still feels the moods of our own star.",
+     "visual": "sun close up",
+     "visual2": "space probe"
+    }
+   ]
+  },
+  {
+   "heading": "The rain we never feel",
+   "lines": [
+    {
+     "text": "Voyager also flies through a kind of rain.",
+     "visual": "rain drops window",
+     "visual2": "deep space"
+    },
+    {
+     "text": "These are cosmic rays. Pieces of atoms, thrown across the galaxy by exploding stars, at nearly the speed of light.",
+     "visual": "supernova",
+     "visual2": "milky way"
+    },
+    {
+     "text": "When Voyager left the bubble, their number jumped to the highest level of its whole journey.",
+     "visual": "computer screen data",
+     "visual2": "deep space"
+    },
+    {
+     "text": "That told us something about our own home. The Sun's bubble acts like a shield, and it keeps most of them out.",
+     "visual": "soap bubble",
+     "visual2": "planet earth"
+    },
+    {
+     "text": "You have lived your whole life under two roofs. The air is one. The breath of the Sun is the other.",
+     "visual": "atmosphere from space",
+     "visual2": "sun close up"
+    }
+   ]
+  },
+  {
+   "heading": "A cloud we are all inside",
+   "lines": [
+    {
+     "text": "Now zoom out. Because Voyager is not the only thing moving out there.",
+     "visual": "milky way",
+     "visual2": "starry sky"
+    },
+    {
+     "text": "The gas it flies through belongs to a wide, thin cloud that drifts between the stars.",
+     "visual": "gas clouds space",
+     "visual2": "nebula"
+    },
+    {
+     "text": "Astronomers have a wonderful name for it. They call it the Local Fluff.",
+     "visual": "fluffy clouds",
+     "visual2": "nebula"
+    },
+    {
+     "text": "And the Sun is inside that cloud as well, pulling the planets along with it. So are you, right now.",
+     "visual": "solar system",
+     "visual2": "planet earth"
+    },
+    {
+     "text": "Our bubble pushes the fluff aside, the way a boat pushes water, so we never touch it here on Earth.",
+     "visual": "boat bow wave",
+     "visual2": "soap bubble"
+    },
+    {
+     "text": "Astronomers think the Sun could leave the cloud again sometime in the next 10,000 years.",
+     "visual": "milky way",
+     "visual2": "nebula"
+    },
+    {
+     "text": "Voyager is our only way, together with its twin, to put a hand out of the window and feel it.",
+     "visual": "hand out car window",
+     "visual2": "space probe"
+    }
+   ]
+  },
+  {
+   "heading": "The last two senses",
+   "lines": [
+    {
+     "text": "But the hand is getting numb.",
+     "visual": "frost close up",
+     "visual2": "old electronics"
+    },
+    {
+     "text": "Voyager makes its power from the warmth of slowly fading plutonium, and it loses about four watts every year.",
+     "visual": "old electronics",
+     "visual2": "glowing metal"
+    },
+    {
+     "text": "So one by one, the instruments have been switched off to keep the rest alive.",
+     "visual": "light switch off",
+     "visual2": "control room"
+    },
+    {
+     "text": "Of the ten it was launched with, only two were still working in 2026. The one that feels the magnetic field, and the one that hears the plasma.",
+     "visual": "space probe",
+     "visual2": "radio waves"
+    },
+    {
+     "text": "In November 2026 even those fell silent. The radio signal still arrived, but there was no data in it.",
+     "visual": "radio static",
+     "visual2": "satellite dish"
+    },
+    {
+     "text": "The team worked out a fix, a restart of one old computer. Then they had to wait two days to find out if it had worked.",
+     "visual": "control room",
+     "visual2": "clock ticking"
+    },
+    {
+     "text": "In December the data started to come back. A machine from 1977 was talking to us again.",
+     "visual": "satellite dish",
+     "visual2": "control room"
+    }
+   ]
+  },
+  {
+   "heading": "So has it left the solar system?",
+   "lines": [
+    {
+     "text": "You have probably read that Voyager 1 has left the solar system. That depends on what you mean.",
+     "visual": "newspaper",
+     "visual2": "solar system"
+    },
+    {
+     "text": "It has left the Sun's wind. It has not left the Sun's gravity.",
+     "visual": "sun close up",
+     "visual2": "deep space"
+    },
+    {
+     "text": "Far out there is thought to be a huge shell of icy comets, all still held by the Sun.",
+     "visual": "comet",
+     "visual2": "deep space"
+    },
+    {
+     "text": "NASA says Voyager needs about 300 years to reach the inner edge of it, and maybe 30,000 to come out on the far side.",
+     "visual": "comet",
+     "visual2": "hourglass"
+    },
+    {
+     "text": "So the honest answer to our question is this. Right now, Voyager is in a doorway.",
+     "visual": "open door light",
+     "visual2": "deep space"
+    },
+    {
+     "text": "Behind it is everything you have ever known. Around it is thin, hot, humming gas, and a magnetic wind that still shakes when our Sun has a bad day.",
+     "visual": "planet earth",
+     "visual2": "milky way"
+    },
+    {
+     "text": "One day the last instrument will go quiet, and Voyager will not be able to tell us anything any more.",
+     "visual": "dark night sky",
+     "visual2": "old electronics"
+    },
+    {
+     "text": "But it will keep flying through it. For longer than there have been people to wonder about it.",
+     "visual": "starry sky",
+     "visual2": "space probe"
+    },
+    {
+     "text": "So next time you look up at the dark between two stars, remember that it is not nothing. It has a sound, and we have heard it.",
+     "visual": "starry sky",
+     "visual2": "person looking at stars"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "NASA, Voyager 1 one light day from Earth, 2026 news release, https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+  "NASA Science, Voyager, Interstellar Mission, https://science.nasa.gov/mission/voyager/interstellar-mission/",
+  "JPL, How Do We Know When Voyager Reaches Interstellar Space?, https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
+  "Gurnett et al., In Situ Observations of Interstellar Plasma with Voyager 1, Science, 2013, https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G/abstract",
+  "Kurth et al., Voyager 1 Electron Densities in the Very Local Interstellar Medium to beyond 160 au, ApJ Letters, 2024, https://iopscience.iop.org/article/10.3847/2041-8213/ad2617",
+  "Ocker et al., Persistent plasma waves in interstellar space detected by Voyager 1, Nature Astronomy, 2021, https://arxiv.org/abs/2105.04000",
+  "Richardson et al., Voyager 2 plasma observations of the heliopause and interstellar medium, Nature Astronomy, 2019, https://www.nature.com/articles/s41550-019-0929-2",
+  "Burlaga et al., Voyager 1 magnetic field observations beyond 149 au, Astrophysical Journal 911, 2021, https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
+  "University of Iowa, Voyager spacecraft detect new type of solar electron burst, 2020, https://now.uiowa.edu/2020/12/voyager-spacecraft-detect-new-type-solar-electron-burst",
+  "NASA, The Local Fluff, Astronomy Picture of the Day, 22 December 2024, https://apod.nasa.gov/apod/ap241222.html",
+  "NASA Science, Voyager blog, December 2026, https://science.nasa.gov/blogs/voyager/",
+  "NASA Science, First-Ever Solar System Family Portrait (cameras powered off in 1990), https://science.nasa.gov/resource/first-ever-solar-system-family-portrait-1990/",
+  "NASA Heliophysics Data, Voyager 1 (magnetometer boom), https://helio.data.nasa.gov/mission/Voyager1",
+  "NASA Science, Voyager 1, https://science.nasa.gov/mission/voyager/voyager-1/"
+ ],
+ "evidence": [
+  {
+   "at": "1/1",
+   "url": "https://science.nasa.gov/mission/voyager/voyager-1/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/2",
+   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/3",
+   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/4",
+   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/4",
+   "calc": "24 h out + 24 h back = 48 h"
+  },
+  {
+   "at": "1/5",
+   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/5",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/6",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/6",
+   "calc": "3,460 miles / 38,027 mph = 0.091 h = 5.5 minutes"
+  },
+  {
+   "at": "1/7",
+   "url": "https://science.nasa.gov/resource/first-ever-solar-system-family-portrait-1990/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/9",
+   "url": "https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G/abstract",
+   "access": "search excerpt"
+  },
+  {
+   "at": "1/9",
+   "url": "https://arxiv.org/abs/2105.04000",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/2",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/3",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/6",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/7",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/7",
+   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/8",
+   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/9",
+   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/10",
+   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/11",
+   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/12",
+   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/12",
+   "url": "https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G/abstract",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/13",
+   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "2/13",
+   "url": "https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G/abstract",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/1",
+   "url": "https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G/abstract",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/3",
+   "url": "https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G/abstract",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/4",
+   "calc": "standard textbook example"
+  },
+  {
+   "at": "3/5",
+   "url": "https://iopscience.iop.org/article/10.3847/2041-8213/ad2617",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/5",
+   "calc": "0.147 per cm3 x 1,000 cm3 = 147 per litre"
+  },
+  {
+   "at": "3/6",
+   "calc": "2.5e19 per cm3 x 1,000 = 2.5e22 per litre"
+  },
+  {
+   "at": "3/8",
+   "url": "https://iopscience.iop.org/article/10.3847/2041-8213/ad2617",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/8",
+   "calc": "see the insight field"
+  },
+  {
+   "at": "3/9",
+   "calc": "Washington to New York is about 205 miles in a straight line, so 275 miles goes about 70 miles past it"
+  },
+  {
+   "at": "4/1",
+   "url": "https://arxiv.org/abs/2105.04000",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/2",
+   "url": "https://arxiv.org/abs/2105.04000",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/3",
+   "url": "https://arxiv.org/abs/2105.04000",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/4",
+   "url": "https://arxiv.org/abs/2105.04000",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/5",
+   "url": "https://arxiv.org/abs/2105.04000",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/6",
+   "url": "https://arxiv.org/abs/2105.04000",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/7",
+   "url": "https://iopscience.iop.org/article/10.3847/2041-8213/ad2617",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/7",
+   "calc": "plasma frequency 3.44 kHz at 0.147 per cm3"
+  },
+  {
+   "at": "4/8",
+   "calc": "top C on a piano is 4,186 Hz, 3,440 Hz lies just below A7 (3,520 Hz), so among the last few keys"
+  },
+  {
+   "at": "4/9",
+   "url": "https://arxiv.org/abs/2105.04000",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/2",
+   "url": "https://www.nature.com/articles/s41550-019-0929-2",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/3",
+   "url": "https://www.nature.com/articles/s41550-019-0929-2",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/4",
+   "url": "https://www.nature.com/articles/s41550-019-0929-2",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/4",
+   "calc": "the visible surface of the Sun is about 5,500 C; 30,000 / 5,500 = 5.5 and 50,000 / 5,500 = 9"
+  },
+  {
+   "at": "5/6",
+   "calc": "everyday example, general physics"
+  },
+  {
+   "at": "5/7",
+   "calc": "heat carried is particle energy times the tiny number density"
+  },
+  {
+   "at": "5/8",
+   "url": "https://science.nasa.gov/blogs/voyager/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/1",
+   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/2",
+   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/2",
+   "calc": "Earth about 25,000 to 65,000 nT, Voyager 1 about 0.4 to 0.5 nT, a ratio of 50,000 or more"
+  },
+  {
+   "at": "6/3",
+   "url": "https://helio.data.nasa.gov/mission/Voyager1",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/4",
+   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/5",
+   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/5",
+   "url": "https://now.uiowa.edu/2020/12/voyager-spacecraft-detect-new-type-solar-electron-burst",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/6",
+   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/6",
+   "calc": "measured jump factor 1.35"
+  },
+  {
+   "at": "6/7",
+   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/8",
+   "url": "https://now.uiowa.edu/2020/12/voyager-spacecraft-detect-new-type-solar-electron-burst",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/9",
+   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/9",
+   "url": "https://now.uiowa.edu/2020/12/voyager-spacecraft-detect-new-type-solar-electron-burst",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/2",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/2",
+   "calc": "general knowledge, supernova remnants are the main accepted source"
+  },
+  {
+   "at": "7/3",
+   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/4",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/5",
+   "calc": "our own image for the two shields"
+  },
+  {
+   "at": "8/2",
+   "url": "https://apod.nasa.gov/apod/ap241222.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/3",
+   "url": "https://apod.nasa.gov/apod/ap241222.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/4",
+   "url": "https://apod.nasa.gov/apod/ap241222.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/5",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/5",
+   "url": "https://apod.nasa.gov/apod/ap241222.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/6",
+   "url": "https://apod.nasa.gov/apod/ap241222.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/7",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/2",
+   "url": "https://science.nasa.gov/blogs/voyager/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/3",
+   "url": "https://science.nasa.gov/blogs/voyager/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/4",
+   "url": "https://science.nasa.gov/blogs/voyager/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/5",
+   "url": "https://science.nasa.gov/blogs/voyager/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/6",
+   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/6",
+   "url": "https://science.nasa.gov/blogs/voyager/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/6",
+   "calc": "2 x 1 light day"
+  },
+  {
+   "at": "9/7",
+   "url": "https://science.nasa.gov/blogs/voyager/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/1",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/2",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/3",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/4",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/5",
+   "calc": "our own image"
+  },
+  {
+   "at": "10/6",
+   "calc": "summary of the chapters above"
+  },
+  {
+   "at": "10/7",
+   "url": "https://science.nasa.gov/blogs/voyager/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/8",
+   "calc": "nothing out there slows it in any meaningful way; modern humans are about 300,000 years old"
+  },
+  {
+   "at": "10/9",
+   "url": "https://arxiv.org/abs/2105.04000",
+   "access": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "note": "Written from search excerpts: no source page could be opened from the build session. A second session must open every url in evidence before this is made."
+ }
+}
