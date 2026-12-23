@@ -96,4 +96,5 @@ def test_fast_row1_only_moves_the_first_answer():
     a, b = (WS.timeline(pack["titles"][0], qs, "none", None, row1=r) for r in WS.ROW1)
     d = lambda tl: [s["dur"] for s in tl["segs"]]
     assert d(b)[0] < d(a)[0] and d(a)[1:] == d(b)[1:] and [t for _, t in a["said"]] == [t for _, t in b["said"]]
-    assert b["segs"][0]["dur"] - b["segs"][0]["cd_from"] <= WS.ROW1_AFTER + 1e-6
+    assert b["segs"][0]["dur"] == pytest.approx(max(WS.ROW1_MIN, b["segs"][0]["cd_from"] + WS.ROW1_AFTER), abs=.01)
+    q = WS.timeline(pack["titles"][0], qs, "none", None, "question_first", row1="fast")["segs"][0]["dur"]; assert q >= WS.ROW1_MIN - .01

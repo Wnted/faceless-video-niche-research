@@ -42,7 +42,7 @@ TIERS = {10: "0-4 Rookie · 5-7 Smart · 8-9 Great · 10 Perfect", 7: "0-2 Rooki
 WS_LOOPS = ["off", "real_test"]
 # row1 test (learn.OPENING_TESTS): "fast" cuts the think time of row 1 only, so the first answer is written in sooner
 ROW1 = ["std", "fast"]
-ROW1_AFTER = 1.0  # seconds of countdown left after the voice on a fast row 1
+ROW1_AFTER, ROW1_MIN = 1.0, 3.0  # fast row 1: countdown seconds left after the voice; never answered before ROW1_MIN s
 WORDS = {7: "seven", 10: "ten"}
 REAL_TEST_MAX_S = 1.2
 STAMP_TEXT = "THE REAL TEST"
@@ -526,7 +526,7 @@ def timeline(title, qs, voice, tts, hook_style="challenge", hook_say=None, ws_lo
         ql = say(q.get("say") or spoken(q["q"]), t + lead)
         dif = q.get("difficulty") if q.get("difficulty") in THINK else "medium"
         cdur = round(max(MIN_AFTER[dif], (q.get("think") or dict(geo(n).think))[dif] + (lead - 0.25) - (lead + ql)), 2)
-        if i == 0 and row1 == "fast": cdur = min(cdur, ROW1_AFTER)
+        if i == 0 and row1 == "fast": cdur = min(cdur, round(max(ROW1_AFTER, ROW1_MIN - lead - ql), 2))
         think = lead + ql + cdur
         k = think - 2.0
         while k > lead + ql - 1e-6:
