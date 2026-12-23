@@ -264,11 +264,12 @@ def hits_section():
     p = STATE / "hits.json"
     h = json.loads(p.read_text()) if p.exists() else {}
     if not h: return []
-    L = ["## Hit streak", "", "Hit = a Short with at least 3x its channel's median views (last 20 ripe). After a hit, the next 5 Shorts follow its format.", ""]
+    n = lambda x: f"{x['views']:,}" + (f", {x['engaged']:,} engaged" if x.get("engaged") is not None else "")
+    L = ["## Hit streak", "", "Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe; plain views while under 8 Shorts have engaged data). x = times that median. After a hit, the next 5 Shorts follow its format.", ""]
     for ch, d in h.items():
-        L.append(f"- **{ch}**: baseline {d.get('baseline', 0):,.0f} views, {d.get('ripe', 0)} ripe, {len(d.get('hits', []))} hits, {len(d.get('flops', []))} flops" + (" (needs 8 ripe Shorts before judging)" if not d.get("judged") else ""))
-        for x in d.get("hits", [])[-5:]: L.append(f"  - HIT {x['x']}x ({x['views']:,}): {x.get('title', x['id'])}")
-        for x in d.get("flops", [])[-3:]: L.append(f"  - flop {x['x']}x ({x['views']:,}): {x.get('title', x['id'])}")
+        L.append(f"- **{ch}**: baseline {d.get('baseline', 0):,.0f} views" + (f" / {d['baseline_engaged']:,.0f} engaged" if "baseline_engaged" in d else "") + f", {d.get('ripe', 0)} ripe, {len(d.get('hits', []))} hits, {len(d.get('flops', []))} flops" + (" (needs 8 ripe Shorts before judging)" if not d.get("judged") else ""))
+        for x in d.get("hits", [])[-5:]: L.append(f"  - HIT {x['x']}x ({n(x)}): {x.get('title', x['id'])}")
+        for x in d.get("flops", [])[-3:]: L.append(f"  - flop {x['x']}x ({n(x)}): {x.get('title', x['id'])}")
         if d.get("idea_switch"): L.append(f"  - IDEA SWITCH: {d['ripe']} ripe Shorts and zero hits. Change the idea, not the posting time.")
     return L + [""]
 

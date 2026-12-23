@@ -680,9 +680,12 @@ def scene_earth_core_cutaway(a, rng):
     root = bpy.data.objects.new("root", None); bpy.context.collection.objects.link(root)
     e = sphere("earth", 1.5, seg=128); e.parent = root
     bpy.ops.mesh.primitive_cube_add(size=2.0, location=(0, 0, 0))
-    cut = bpy.context.object; cut.name = "cutter"; cut.scale = (1.6, 1.6, 1.6); cut.location = (1.6, -1.6, 1.6); cut.parent = root
+    cut = bpy.context.object; cut.name = "cutter"; cut.scale = (1.6, 1.6, 1.6); cut.parent = root
     cut.hide_render = True; cut.display_type = "WIRE"
+    cut.location = (1.605, -1.605, 1.605)  # cut planes just off the sphere's own edges
     bm = e.modifiers.new("cut", "BOOLEAN"); bm.operation = "DIFFERENCE"; bm.object = cut; bm.solver = "EXACT"
+    # cut once: worked out again for every frame, a single frame could come out with dark spikes across the core
+    bpy.context.view_layer.update(); bpy.context.view_layer.objects.active = e; bpy.ops.object.modifier_apply(modifier="cut")
     # one material, coloured by distance from the centre: surface earth on the outside, layers on the cut faces
     m = planet_material("earth", a.seed, (-0.6, -1.0, 0.7)); nt = m.node_tree
     bsdf = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeBsdfPrincipled")
