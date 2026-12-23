@@ -3,7 +3,8 @@
 python src/check_quiz.py   -> prints counts, exits 1 on errors
 Checks: no duplicate questions, answer is among options, options unique (emoji: 4 distinct answers per category),
 flag names map to a PNG, lookalike flag codes exist, no invented statistics in titles / hooks / tags (claims_lint.py),
-unscramble rows are exact anagrams, clue countries have 3 clues and a flag, every emoji puzzle has 3 wrong answers that do not fit its emojis.
+unscramble rows are exact anagrams, clue countries have 3 clues and a flag, every emoji puzzle has 3 wrong answers that do not fit its emojis,
+find-it puzzles have one answer.
 """
 import ast, json, re, sys
 from pathlib import Path
@@ -181,6 +182,8 @@ def main():
     packs = json.loads(wp.read_text(encoding="utf-8"))["packs"] if wp.exists() else []
     errs.extend(worksheet_errors(packs))
     errs.extend(clue_errors(B.CLUES, names)); errs.extend(decoy_errors(B.CLOSE_DECOYS, B.EMOJI, B.ALSO_FITS))
+    import find_it
+    fe, fn = find_it.bank_errors(); errs.extend(fe); print(f"find it: {fn} puzzles checked, {len(find_it.OBJ)} drawn objects")
     lint, known = claims_lint.repo_errors(); errs.extend("claims: " + e for e in lint)
     print(f"claims lint: {len(lint)} errors, {len(known)} known lines in longform_quiz.py (quiz-longform-rebuild replaces them)")
     print(f"clues: {len(B.CLUES)} countries, emoji puzzles with wrong answers: {len(B.CLOSE_DECOYS)}")
