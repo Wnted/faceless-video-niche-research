@@ -287,16 +287,16 @@ class Scene:
 
     def claim(self, i, reveal):
         """Right-or-wrong round: the answer we give, and after the reveal the correct one."""
-        r, q = self.flat[i - 1]; th = self.cols[r]; w, h = 1680, 126
-        im = shape(w, h, 40, GREEN if reveal else th[3]); t = f"The answer is: {q['answer']}" if reveal else f"Our answer: {q['claim']}"
-        text_box(im, (60, 16, w - 30, 16 + h), t, "Black", 64, (255, 255, 255) if reveal else th[4], 1)
+        q = self.flat[i - 1][1]; w, h = 1680, 126  # dark, not the round's colour: that can be green, which would say "right"
+        im = shape(w, h, 40, GREEN if reveal else (28, 30, 52)); t = f"The answer is: {q['answer']}" if reveal else f"Our answer: {q['claim']}"
+        text_box(im, (60, 16, w - 30, 16 + h), t, "Black", 64, (255, 255, 255), 1)
         return A.Sprite(im, W / 2, OPT_Y + h / 2, key=(self.u, "claim", i, reveal))
 
     def why(self, i, text):
         r, _ = self.flat[i - 1]; th = self.cols[r]; w, h = 1680, 176
         im = shape(w, h, 40, (255, 255, 255)); d = ImageDraw.Draw(im)
         d.rounded_rectangle((44, 56, 214, 152), 30, fill=th[3]); d.text((129, 105), "FACT", font=font("Black", 52), fill=th[4], anchor="mm")
-        f, lines = fit_lines(text, "Bold", 54, w - 290, h - 24, 2)
+        f, lines = fit_lines(text, "Bold", 54, w - 290, h - 24, 2); lines = balanced(text, f, w - 290, len(lines))
         for k, l in enumerate(lines): d.text((250, 16 + h / 2 + (k - (len(lines) - 1) / 2) * f.size * 1.18), l, font=f, fill=(20, 20, 35), anchor="lm")
         return A.Sprite(im, W / 2, LOW_Y + h / 2, key=(self.u, "why", i))
 
@@ -471,6 +471,17 @@ def frames(sc, segs, total, no_easy=False):
         yield raw
 
 
+def loudness(wav, target=-16.0):
+    """ffmpeg filter that brings the track to the target: the voices differ by 4 LUFS (-24.6 to -20.7) and all are too quiet."""
+    try:
+        log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-af", "ebur128=framelog=quiet", "-f", "null", "-"],
+                             capture_output=True, text=True).stderr
+        gain = min(14.0, target - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1]))
+    except (IndexError, ValueError, OSError) as e:
+        print("loudness not measured:", str(e)[:100]); return "anull"
+    return f"volume={gain:.1f}dB,alimiter=limit=0.84:level=false"
+
+
 def build(rounds, theme, hook, voice, out_path, tts, seed, theme_i, no_easy=False, soon=None):
     """Render the episode. Returns (seconds, chapters)."""
     segs, clips, chapters, total = timeline(rounds, theme, hook, voice, tts, no_easy, soon)
@@ -481,7 +492,7 @@ def build(rounds, theme, hook, voice, out_path, tts, seed, theme_i, no_easy=Fals
     sc = Scene(rounds, theme, theme_i, seed, soon)
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                           "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
-                          "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
+                          "-af", loudness(wav), "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
     for raw in frames(sc, segs, total, no_easy): p.stdin.write(raw)
     p.stdin.close(); p.wait(); wav.unlink()
     if p.returncode: raise RuntimeError("ffmpeg failed")
@@ -497,7 +508,7 @@ def sources(rounds, most=5):
     from collections import Counter
     from urllib.parse import urlparse
     c = Counter(urlparse(q["source"]).netloc.removeprefix("www.") for r in rounds for q in r["qs"] if q.get("source"))
-    return [d for d, _ in c.most_common(most)]
+    return [d for d, _ in c.most_common() if "asset" not in d][:most]  # not the servers that only hold a site's pictures
 
 
 def description(rounds, theme, chapters, ts):
