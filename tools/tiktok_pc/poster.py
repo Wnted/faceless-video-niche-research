@@ -381,8 +381,9 @@ def main():
 if __name__ == "__main__":
     rc = main()
     if len(sys.argv) == 1 and rc in (0, 1):   # the scheduled run: also bring the profile up to date, once
-        import look, profile_page, saved
+        import look, profile_page, saved, watch
         profile_page.run(sys.modules["__main__"], Path(__file__).resolve().parents[2])
         look.run(sys.modules["__main__"])
         saved.run(sys.modules["__main__"], profile_page.KIT["handle"])
+        watch.run(sys.modules["__main__"])
     sys.exit(rc)
