@@ -6,8 +6,8 @@
   "alt_title": "How Long Can You Really Survive Without Water?",
   "hook": "Imagine it has been a long, hot day, and you have not had anything to drink. Your mouth feels dry, your head begins to ache, and somewhere deep inside you, a hidden system is working hard. Here is what it does, and how long it can really keep you going.",
   "hook_text": "NO WATER",
-  "thumb_text": "YOUR BLOOD THICKENS",
-  "description": "What your body does when you don't drink water: thirst signals, vasopressin, how your kidneys concentrate urine, thicker blood, headaches, mood and focus at mild dehydration, heat, how long people survive, and how rehydration works.",
+  "thumb_text": "YOUR BODY SAVES WATER",
+  "description": "What your body does when you don't drink water: thirst signals, vasopressin, how your kidneys concentrate urine, more concentrated blood, headaches, mood and focus at mild dehydration, heat, how long people survive, and how rehydration works.",
   "tags": [
     "dehydration",
     "water",
@@ -54,7 +54,7 @@
           "visual2": "glass of water"
         },
         {
-          "text": "Thirst is a smart, sensitive system. It usually kicks in when your body is only slightly short, long before anything is truly wrong.",
+          "text": "Thirst is a smart, sensitive system. In daily life you may hardly notice it, because you also drink with meals and out of habit, before you run short.",
           "visual": "clock ticking",
           "visual2": "thirsty person"
         },
@@ -74,7 +74,7 @@
           "visual2": "laboratory"
         },
         {
-          "text": "So even before you feel very thirsty, your body is already working in the background to save every drop it can.",
+          "text": "So while you are only starting to feel thirsty, your body is already working in the background to save water.",
           "visual": "water saving",
           "visual2": "calm person"
         }
@@ -104,7 +104,7 @@
           "visual2": "bathroom"
         },
         {
-          "text": "Doctors often look at urine color as a rough clue, though it is not perfect. Some vitamins, foods, and medicines can change it too.",
+          "text": "Doctors often look at urine color as a rough clue, though it is not perfect.",
           "visual": "doctor clipboard",
           "visual2": "vitamin pills"
         },
@@ -136,15 +136,15 @@
       ]
     },
     {
-      "heading": "Thicker blood and a heavy head",
+      "heading": "Concentrated blood and a heavy head",
       "lines": [
         {
-          "text": "As the hours pass, the water leaving your body has to come from somewhere. First it comes from your blood, and from the spaces between your cells.",
+          "text": "As the hours pass, the water leaving your body has to come from somewhere. It comes from your blood, from the spaces between your cells, and from the cells themselves.",
           "visual": "water bottle empty",
           "visual2": "blood cells"
         },
         {
-          "text": "Your blood volume drops a little, and your blood becomes slightly thicker. Your heart has to work a bit harder to push it around.",
+          "text": "Your blood volume drops a little, and your blood becomes more concentrated. Your heart has to work a bit harder to push it around.",
           "visual": "heart beating",
           "visual2": "blood flow"
         },
@@ -164,7 +164,7 @@
           "visual2": "pain head"
         },
         {
-          "text": "In some studies, drinking water helped ease certain headaches in people who were dehydrated, though not in everyone.",
+          "text": "In one trial of about a hundred headache patients, those told to drink more water felt better overall. But they did not have clearly fewer days with a headache.",
           "visual": "glass of water",
           "visual2": "medical study"
         },
@@ -209,12 +209,12 @@
           "visual2": "frustrated person"
         },
         {
-          "text": "Headaches were more common, and tasks that needed attention felt harder than they should.",
+          "text": "The women also reported more headaches, and tasks felt harder to them. The men made more mistakes on an attention test, and their working memory slowed down.",
           "visual": "computer work",
           "visual2": "blurry screen"
         },
         {
-          "text": "These effects are usually small, and they vary a lot from person to person. But they show that your brain is sensitive to the balance of water and salt around it.",
+          "text": "These were small studies, with about twenty five people each. But they suggest that your brain is sensitive to the balance of water and salt around it.",
           "visual": "brain scan",
           "visual2": "balance scale"
         },
@@ -224,7 +224,7 @@
           "visual2": "abstract water"
         },
         {
-          "text": "So your body protects the brain first. Blood flow to the brain is guarded, while other places make do with less.",
+          "text": "So your body works to protect the brain. When men cycled in the heat without drinking, less blood flowed to the brain, but the brain made up for it by taking more oxygen and sugar out of that blood.",
           "visual": "protective shield",
           "visual2": "blood flow"
         },
@@ -234,7 +234,7 @@
           "visual2": "dim room"
         },
         {
-          "text": "Older adults and young children are especially at risk, because they may not feel thirst as strongly, or cannot fetch a drink on their own.",
+          "text": "Older adults are especially at risk, because they may not feel thirst as strongly. Babies and small children cannot fetch a drink on their own.",
           "visual": "elderly person",
           "visual2": "child drinking"
         },
@@ -259,7 +259,7 @@
           "visual2": "hiker"
         },
         {
-          "text": "In a cool place, resting, some people may survive longer than three days. In a hot desert, working hard, a person can be in serious trouble in a day or less.",
+          "text": "A common estimate is three to five days on average. But a person working hard in great heat can sweat out two liters in an hour, so trouble can come much sooner.",
           "visual": "cool forest",
           "visual2": "desert heat"
         },
@@ -324,7 +324,7 @@
           "visual2": "kidney"
         },
         {
-          "text": "Your heart rate settles, the dizziness fades, and the headache, if you had one, often eases over the next hours.",
+          "text": "Your heart rate settles, the dizziness fades, and the headache, if you had one, may ease too.",
           "visual": "calm heart",
           "visual2": "resting person"
         },

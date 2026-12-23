@@ -120,6 +120,17 @@ def test_too_long_drops_the_easy_whys_first_then_questions_but_never_under_45(ca
     assert "no why" not in log[0] and log[1].startswith("plan: 50") and "no why" in log[1]
 
 
+def test_the_track_is_brought_to_minus_16(tmp_path):
+    import shutil, subprocess
+    if not shutil.which("ffmpeg"): pytest.skip("no ffmpeg")
+    t = np.arange(QT.SR * 8) / QT.SR; QT.write_wav(tmp_path / "a.wav", np.sin(2 * np.pi * 440 * t).astype(np.float32) * 0.05)
+    flt = QT.loudness(tmp_path / "a.wav"); assert flt.startswith("volume=")
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(tmp_path / "a.wav"), "-af", flt + ",ebur128=framelog=quiet", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    assert abs(float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1]) + 16) < 1
+    assert QT.loudness(tmp_path / "missing.wav") == "anull"
+
+
 def test_first_frame_shows_question_1_and_its_answers():
     rounds, (segs, _, _, total) = _episode()
     sc = QT.Scene(rounds, "Animals", 0, 1); first = next(QT.frames(sc, segs, total))

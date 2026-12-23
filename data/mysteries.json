@@ -245,12 +245,12 @@
     ]
    },
    "reveal": "It was Tess, in the Map Room, with the ladder. She thought the best dog in the building deserved a promotion.",
-   "fact": "The real Owney was a stray who settled into the post office in Albany, New York, in 1888. Railway mail clerks made him their unofficial mascot and fastened tags to his collar to mark his trips. In 1895 he traveled around the world.",
-   "short_fact": "The real Owney rode America's mail trains, and clerks hung tags on his collar. In 1895 he went around the world.",
+   "fact": "The real Owney was a mixed-breed dog who lived with the postal clerks of Albany, New York, from about 1888. He became the unofficial mascot of the Railway Mail Service, and post offices fastened tags to his collar to mark his visits. In 1895 he traveled around the world.",
+   "short_fact": "The real Owney rode America's mail trains, and post offices hung tags on his collar. In 1895 he went around the world.",
    "source": {
-    "title": "Smithsonian National Postal Museum: Owney, Mascot of the Railway Mail Service",
-    "url": "https://postalmuseum.si.edu/exhibition/mail-by-rail/owney-mascot-of-the-railway-mail-service",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "title": "Wikipedia: Owney (dog)",
+    "url": "https://en.wikipedia.org/wiki/Owney_(dog)",
+    "checked": "2026-12-23, page opened, supporting passage read"
    }
   },
   {
@@ -501,9 +501,16 @@
    "fact": "On 9 September 1947 a moth was found stuck in a relay of the Harvard Mark II computer. It was taped into the logbook beside the words: first actual case of bug being found. The word bug for a fault was already in use, and that is the joke.",
    "short_fact": "In 1947 a real moth was found in a Harvard computer. It was taped into the logbook as the first actual case of bug being found.",
    "source": {
-    "title": "Smithsonian, National Museum of American History: Log Book With Computer Bug",
-    "url": "https://www.si.edu/object/log-book-computer-bug:nmah_334663",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "title": "Wikipedia: Harvard Mark II",
+    "url": "https://en.wikipedia.org/wiki/Harvard_Mark_II",
+    "checked": "2026-12-23, page opened, supporting passage read",
+    "also": [
+     {
+      "title": "Wikipedia: Bug (engineering)",
+      "url": "https://en.wikipedia.org/wiki/Bug_(engineering)",
+      "checked": "2026-12-23, page opened, supporting passage read"
+     }
+    ]
    }
   },
   {
@@ -746,9 +753,9 @@
    "fact": "In 1991 computer scientists in Cambridge, England, pointed a camera at the lab's coffee pot so they could see from their desks if it was empty. It became famous as the first webcam. The camera was switched off on 22 August 2001.",
    "short_fact": "The first webcam watched a coffee pot in Cambridge, England, so scientists could see if it was empty.",
    "source": {
-    "title": "University of Cambridge Computer Laboratory: The Story of the Trojan Room Coffee Pot",
-    "url": "https://www.cl.cam.ac.uk/coffee/qsf/timeline.html",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "title": "Wikipedia: Trojan Room coffee pot",
+    "url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot",
+    "checked": "2026-12-23, page opened, supporting passage read"
    }
   },
   {
@@ -968,12 +975,12 @@
     ]
    },
    "reveal": "Hugo borrowed the cube. He was in the Fossil Room with the magnet, and he had rolled eleven sixes in a row, which he calls evidence of talent.",
-   "fact": "Wombats really do produce cube-shaped droppings. Researchers found that the wall of a wombat's intestine has two stiff regions and two stretchier ones, and those uneven squeezes shape the corners.",
-   "short_fact": "Wombats really do make cube-shaped droppings. Stiff and stretchy parts of the gut shape the corners.",
+   "fact": "Wombats really do produce cube-shaped droppings. Researchers found stiff and soft regions in the wall of a wombat's intestine, and their model suggests that the uneven squeezes shape the corners.",
+   "short_fact": "Wombats really do make cube-shaped droppings. Stiff and soft parts of the gut seem to shape the corners.",
    "source": {
-    "title": "Royal Society of Chemistry: Wombat research that's not to be sniffed at",
-    "url": "https://www.rsc.org/news-events/articles/2021/jan/wombat-poo/",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "title": "PubMed: Intestines of non-uniform stiffness mold the corners of wombat feces (Soft Matter, 2021)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33289747/",
+    "checked": "2026-12-23, abstract opened and read"
    }
   },
   {
@@ -1221,12 +1228,12 @@
     ]
    },
    "reveal": "Felix did it and slipped off to the Fire Hall with the gloves. He had always wondered if the switch worked. It does.",
-   "fact": "A light bulb in a fire station in Livermore, California, has been burning since 1901, apart from a few short interruptions. Guinness World Records lists it as the longest burning light bulb.",
-   "short_fact": "A light bulb in a California fire station has been burning since 1901, with only a few short breaks.",
+   "fact": "A light bulb at the fire department in Livermore, California, first lit up in 1901 and has been off only a few brief times since. It is recognized as the oldest known working light bulb.",
+   "short_fact": "A light bulb at a California fire department has been burning since 1901, with only a few short breaks.",
    "source": {
-    "title": "Guinness World Records: Longest burning light bulb",
-    "url": "https://www.guinnessworldrecords.com/world-records/longest-burning-light-bulb",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "title": "Wikipedia: Centennial Light",
+    "url": "https://en.wikipedia.org/wiki/Centennial_Light",
+    "checked": "2026-12-23, page opened, supporting passage read"
    }
   },
   {
@@ -1524,18 +1531,11 @@
     ]
    },
    "reveal": "Tess tickled the lever with the feather from the Shell Room. She wanted to know if anyone would still run to the window. Everyone did.",
-   "fact": "Dr George Merryweather of Whitby, England, showed his Tempest Prognosticator at the Great Exhibition of 1851. Twelve leeches sat in twelve glass bottles, and when bad weather made them climb, they were meant to ring a bell. He also proposed smaller versions for ports and harbors.",
+   "fact": "Dr George Merryweather of Whitby, England, showed his Tempest Prognosticator at the Great Exhibition of 1851. Twelve leeches sat in twelve small bottles, and when a coming storm made them climb, they were meant to ring a bell. He also planned a cheaper version for the government and for shipping.",
    "source": {
-    "title": "Dreweatts: The only working model of Dr Merryweather's 1851 Tempest Prognosticator",
-    "url": "https://www.dreweatts.com/news-videos/the-only-working-model-of-dr-merryweathers-famous-1851-tempest-prognosticator-set-to-go-to-auction-2-march-2022",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine",
-    "also": [
-     {
-      "title": "Met Office Library: Tempest Prognosticator",
-      "url": "https://library.metoffice.gov.uk/Portal/Default/en-GB/RecordView/Index/717656",
-      "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
-     }
-    ]
+    "title": "Wikipedia: Tempest prognosticator",
+    "url": "https://en.wikipedia.org/wiki/Tempest_prognosticator",
+    "checked": "2026-12-23, page opened, supporting passage read"
    }
   },
   {
@@ -1883,18 +1883,11 @@
     ]
    },
    "reveal": "Omar wrote it, in the Bindery, with the pencil. To a cook, every mystery is about soup.",
-   "fact": "The Voynich manuscript at Yale is written in a script nobody has convincingly read. Yale's catalog says that, despite several claims, the text for the most part remains an unsolved puzzle. Carbon dating puts its pages in the early fourteen hundreds.",
+   "fact": "The Voynich manuscript at Yale is written in a script nobody has convincingly read. Many people have proposed answers, and none has been independently confirmed. Carbon dating puts its pages in the early fourteen hundreds.",
    "source": {
-    "title": "Yale University, Beinecke Library: Cipher manuscript (MS 408)",
-    "url": "https://collections.library.yale.edu/catalog/2002046",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine",
-    "also": [
-     {
-      "title": "University of Arizona, Phys.org: Experts determine age of book nobody can read",
-      "url": "https://phys.org/news/2011-02-experts-age.html",
-      "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
-     }
-    ]
+    "title": "Wikipedia: Voynich manuscript",
+    "url": "https://en.wikipedia.org/wiki/Voynich_manuscript",
+    "checked": "2026-12-23, page opened, supporting passage read"
    }
   },
   {
@@ -2211,11 +2204,11 @@
     ]
    },
    "reveal": "Felix, in the Clock Room, hung the apron over the lens to stop the glare. Then he forgot about it. He had waited eleven years for that drop.",
-   "fact": "At the University of Queensland, a funnel of pitch has been dripping since an experiment set up in 1927. The university counts only nine drops so far. Pitch looks solid and still flows, very slowly.",
+   "fact": "At the University of Queensland, a funnel of pitch has been dripping since an experiment set up in 1927. By 2014 only nine drops had come down. Pitch looks solid and still flows, very slowly.",
    "source": {
-    "title": "University of Queensland, School of Mathematics and Physics: Pitch Drop experiment",
-    "url": "https://smp.uq.edu.au/pitch-drop-experiment",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "title": "Wikipedia: Pitch drop experiment",
+    "url": "https://en.wikipedia.org/wiki/Pitch_drop_experiment",
+    "checked": "2026-12-23, page opened, supporting passage read"
    }
   },
   {
@@ -2542,11 +2535,11 @@
     ]
    },
    "reveal": "Greta did it with her own sock, up in the Belfry. The ringing had been upsetting her ferns.",
-   "fact": "In Oxford's Clarendon Laboratory, a small electric bell carries a label saying it was set up in 1840, and its old dry battery still keeps it ringing. The sound is so muffled behind glass that visitors see it move but do not hear it.",
+   "fact": "In Oxford's Clarendon Laboratory, a small electric bell has been ringing almost nonstop since it was set up in 1840, and it still runs on its old dry batteries. It sits behind two layers of glass, so nobody can hear it.",
    "source": {
-    "title": "University of Oxford, Department of Physics: The Clarendon Dry Pile",
-    "url": "https://archwww.physics.ox.ac.uk/history/Exhibit1.html",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "title": "Wikipedia: Oxford Electric Bell",
+    "url": "https://en.wikipedia.org/wiki/Oxford_Electric_Bell",
+    "checked": "2026-12-23, page opened, supporting passage read"
    }
   },
   {
@@ -2843,11 +2836,11 @@
     ]
    },
    "reveal": "It was Nora, in the Sail Loft, with the pot of glue. She wanted to see how long a wrong map lasts. The answer was one school class.",
-   "fact": "Sandy Island appeared on sea maps, and even on Google Earth, between Australia and New Caledonia. In 2012 an Australian research ship sailed to the spot and found open ocean. The ship's own charts showed water about 1,400 meters deep.",
+   "fact": "Sandy Island appeared on sea charts, and even on Google Maps, near New Caledonia in the Pacific. In 2012 an Australian research ship sailed to the spot and found no island. The water there was never less than 1,300 meters deep.",
    "source": {
-    "title": "CSIRO: How can you un-discover something?",
-    "url": "https://blog.csiro.au/?p=4680",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "title": "Wikipedia: Sandy Island, New Caledonia",
+    "url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
+    "checked": "2026-12-23, page opened, supporting passage read"
    }
   },
   {
@@ -3178,18 +3171,11 @@
     ]
    },
    "reveal": "Iris did it with the fishing net, one load at a time, in the Fountain Court. All the ducks point at the clock, so that visitors will finally notice it.",
-   "fact": "In January 1992 a storm in the Pacific knocked containers off a cargo ship. One of them held 28,800 plastic bath toys: ducks, beavers, frogs and turtles. Scientists used the places where they washed up to test a computer model of ocean currents.",
+   "fact": "In January 1992 a storm in the Pacific knocked containers off a cargo ship. One of them held 28,800 plastic bath toys: ducks, beavers, frogs and turtles. Scientists tracked where they washed up to study ocean currents.",
    "source": {
-    "title": "Guinness World Records: Most bath toys lost at sea",
-    "url": "https://www.guinnessworldrecords.com/world-records/498037-most-bath-toys-lost-at-sea",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine",
-    "also": [
-     {
-      "title": "NOAA: Getting to Know OSCURS",
-      "url": "https://apps-afsc.fisheries.noaa.gov/Quarterly/Features/feature_amj97.pdf",
-      "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
-     }
-    ]
+    "title": "Wikipedia: Friendly Floatees spill",
+    "url": "https://en.wikipedia.org/wiki/Friendly_Floatees_spill",
+    "checked": "2026-12-23, page opened, supporting passage read"
    }
   },
   {
@@ -3492,7 +3478,14 @@
    "source": {
     "title": "History.com: How a Phony 18th-Century Chess Robot Fooled the World",
     "url": "https://www.history.com/articles/how-a-phony-18th-century-chess-robot-fooled-the-world",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "checked": "2026-12-23, page opened, supporting passage read",
+    "also": [
+     {
+      "title": "Wikipedia: Mechanical Turk",
+      "url": "https://en.wikipedia.org/wiki/Mechanical_Turk",
+      "checked": "2026-12-23, page opened, supporting passage read"
+     }
+    ]
    }
   },
   {
@@ -3812,11 +3805,11 @@
     ]
    },
    "reveal": "Hugo knits. He took his wool to the Coin Room, because it has the best chair. The glove is for his niece's bear.",
-   "fact": "More than a hundred Roman dodecahedrons have been dug up in Europe. One was found whole in the English village of Norton Disney in 2023. No surviving Roman text mentions them, and nobody knows what they were for.",
+   "fact": "More than a hundred Roman dodecahedrons have been found in Europe. One turned up in excellent condition in the English village of Norton Disney in 2023. No Roman text or picture that we know of mentions them, and nobody knows what they were for.",
    "source": {
-    "title": "NPR: Amateur archaeologists uncover a mysterious ancient Roman artifact in England",
-    "url": "https://www.npr.org/2024/01/24/1226575715/archaeologists-roman-empire-dodecahedron-england",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "title": "Wikipedia: Roman dodecahedron",
+    "url": "https://en.wikipedia.org/wiki/Roman_dodecahedron",
+    "checked": "2026-12-23, page opened, supporting passage read"
    }
   },
   {
@@ -4164,9 +4157,9 @@
    "reveal": "Hugo took the oil can to the Gear Room and turned the handle for most of the night. He wanted to know what day of the week his four hundredth birthday would be.",
    "fact": "The Antikythera mechanism came from an ancient shipwreck off a Greek island and was recovered in 1901. It is a hand-powered bronze machine, about two thousand years old, whose gears predicted eclipses and the positions of the sun and moon.",
    "source": {
-    "title": "University College London: Experts recreate a mechanical Cosmos for the world's first computer",
-    "url": "https://www.ucl.ac.uk/news/2021/mar/experts-recreate-mechanical-cosmos-worlds-first-computer",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+    "title": "Wikipedia: Antikythera mechanism",
+    "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism",
+    "checked": "2026-12-23, page opened, supporting passage read"
    }
   },
   {
@@ -4509,14 +4502,14 @@
    "reveal": "Nora wore the boots in the Barrel Room. She walked through the molasses on purpose, to see how slow it really is, and then she saw the biscuit tin.",
    "fact": "Slow molasses can be deadly. On 15 January 1919 a giant tank burst in the North End of Boston, and about 2.3 million gallons of molasses rushed through the streets. Twenty-one people were killed.",
    "source": {
-    "title": "NPR: A Look Back At Boston's Great Molasses Flood Of 1919",
-    "url": "https://www.npr.org/2019/01/13/684894921/after-100-years-a-look-back-at-bostons-great-molasses-flood-of-1919",
-    "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine",
+    "title": "History.com: The Great Molasses Flood",
+    "url": "https://www.history.com/articles/the-great-molasses-flood-of-1919",
+    "checked": "2026-12-23, page opened, supporting passage read",
     "also": [
      {
-      "title": "City of Boston: 100 Years Ago Today",
-      "url": "https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
-      "checked": "2026-12-22, web search excerpt of this page; the page itself could not be opened from the build machine"
+      "title": "Wikipedia: Great Molasses Flood",
+      "url": "https://en.wikipedia.org/wiki/Great_Molasses_Flood",
+      "checked": "2026-12-23, page opened, supporting passage read"
      }
     ]
    }

@@ -64,7 +64,7 @@
           "visual2": "cold hands"
         },
         {
-          "text": "Your nose and ears can get cold too, since they are thin and have little insulation, so they lose heat quickly.",
+          "text": "Your nose and ears can get cold too, since they sit far from your core and their blood supply is easily cut back.",
           "visual": "red nose cold",
           "visual2": "ear cold winter"
         },
@@ -99,7 +99,7 @@
           "visual2": "blanket wrapped"
         },
         {
-          "text": "At full effort, shivering can raise how much heat your body makes several times over. But it burns through fuel fast, mostly sugar from your blood and muscles.",
+          "text": "At its peak, shivering can raise your heat production to about five times the resting level. It burns fat and sugar to do it, and the harder you shiver, the more it draws on the sugar stored in your muscles.",
           "visual": "burning fire",
           "visual2": "sugar"
         },
@@ -159,12 +159,12 @@
           "visual2": "feet snow"
         },
         {
-          "text": "But after five or ten minutes in strong cold, the blood vessels in your fingers often open again for a while, letting warm blood through, and then close. This is believed to help protect the tissue from damage.",
+          "text": "But after five or ten minutes in strong cold, the blood vessels in your fingers often open again for a while, letting warm blood through, and then close. It has long been thought to protect the tissue, but scientists still debate that.",
           "visual": "warm water hands",
           "visual2": "blood pulse"
         },
         {
-          "text": "This is called the hunting response. It comes and goes while your hands are still cold, and it almost disappears once your whole body is badly chilled.",
+          "text": "This is called the hunting response. It comes and goes while your hands are still cold, and it fades when your whole body is chilled.",
           "visual": "tingling hands",
           "visual2": "hand warming"
         },
@@ -234,12 +234,12 @@
           "visual2": "dry clothes"
         },
         {
-          "text": "Do not rub their limbs, and do not give alcohol. If they are awake and able to swallow, warm sweet drinks can help.",
+          "text": "Do not rub skin that may be frozen, and do not give alcohol, because it makes the body lose heat. If they are awake and able to swallow, warm sweet drinks can help.",
           "visual": "warm tea",
           "visual2": "hot drink mug"
         },
         {
-          "text": "Doctors have a saying about it. Nobody is dead until they are warm and dead. People have been revived after being cold for long periods, so rescuers keep trying.",
+          "text": "Doctors have a saying about it. Nobody is dead until they are warm and dead. Some children have been revived more than an hour after losing consciousness in icy water, so rescuers keep trying.",
           "visual": "rescue team",
           "visual2": "hospital warm room"
         }
@@ -259,7 +259,7 @@
           "visual2": "coat on snow"
         },
         {
-          "text": "Researchers believe the blood vessels in the skin, tired from clamping down for so long, suddenly relax and open. A flood of warm blood reaches the skin, and it feels like heat.",
+          "text": "One explanation is that the muscles around the blood vessels, tired from clamping down for so long, suddenly relax. A flood of warm blood reaches the skin, and it feels like heat. Another is that the brain's own thermostat stops working properly.",
           "visual": "blood vessels relax",
           "visual2": "skin flushed"
         },
@@ -269,7 +269,7 @@
           "visual2": "brain abstract"
         },
         {
-          "text": "Another sign is something called terminal burrowing, where people crawl into small tight spaces. It may be an old instinct, like an animal seeking a den.",
+          "text": "Another sign is something called terminal burrowing, where people crawl into small tight spaces, such as under a bed. Researchers think it is an automatic behavior, driven by the brainstem.",
           "visual": "animal den",
           "visual2": "small cave"
         },
@@ -284,12 +284,12 @@
           "visual2": "bread food"
         },
         {
-          "text": "Light movement helps too, while hard exercise can drain you. Use a warm room, not a very hot bath, since sudden heat can be a shock on cold skin.",
+          "text": "Light movement helps too, if you are fully awake and steady on your feet. Warm up gently, in a warm room, with dry layers around you.",
           "visual": "fireplace",
           "visual2": "warm blanket"
         },
         {
-          "text": "As you warm, your fingers will sting and burn for a bit. That is the blood and the nerves waking back up.",
+          "text": "As you warm, your fingers may sting for a bit, and then the feeling returns.",
           "visual": "warm hands",
           "visual2": "hands near fire"
         },
