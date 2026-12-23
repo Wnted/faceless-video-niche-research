@@ -135,6 +135,37 @@ def decoy_errors(close, emoji, also_fits=None):
     return out
 
 
+def pack_choice_errors(packs, emoji=None, close=None):
+    """Errors in the emoji packs that also feed the emoji Shorts (packs with a "cat", quiz_formats.pack_puzzles): 30 rows, 10 per level, no
+    picture or answer that another emoji puzzle already has, three wrong "choices" that are no answer of any emoji Short round, the first one
+    is the worksheet fake-out of a medium row, and no answer here is a wrong answer of the older bank that would leave it under three."""
+    emoji = B.EMOJI if emoji is None else emoji; close = B.CLOSE_DECOYS if close is None else close
+    out = []; plain = lambda s: s.replace("\ufe0f", "").replace("\u200d", "")
+    rows = [(p, q) for p in packs if p.get("cat") for q in p["questions"]]
+    answers = {norm(a) for _, _, a in emoji} | {norm(q["a"]) for _, q in rows}
+    seen_a = {norm(a) for _, _, a in emoji}; seen_e = {plain(e) for _, e, _ in emoji}
+    for p in packs:
+        if p.get("cat"): continue
+        for q in p["questions"]:
+            if (q.get("img") or {}).get("emoji"): seen_a.add(norm(q["a"])); seen_e.add(plain(q["img"]["emoji"]))
+    for p in packs:
+        if p.get("cat") and [sum(q["difficulty"] == d for q in p["questions"]) for d in ("easy", "medium", "hard")] != [10, 10, 10]:
+            out.append(f"emoji pack {p['id']}: needs 10 easy, 10 medium, 10 hard rows")
+    for p, q in rows:
+        w = f"emoji pack {p['id']} {q['a']!r}"; e = plain((q.get("img") or {}).get("emoji", "")); c = q.get("choices") or []; ns = [norm(x) for x in c]
+        if norm(q["a"]) in seen_a: out.append(f"{w}: another emoji puzzle has this answer")
+        if e in seen_e: out.append(f"{w}: another emoji puzzle has the picture {e}")
+        seen_a.add(norm(q["a"])); seen_e.add(e)
+        if len(ns) != 3 or len(set(ns)) != 3 or "" in ns: out.append(f"{w}: needs 3 different choices")
+        for x in c:
+            if norm(x) in answers: out.append(f"{w}: choice {x!r} is the answer of an emoji puzzle")
+            if len(x) > 24: out.append(f"{w}: choice {x!r} is too long for a tile")
+        if q["difficulty"] == "medium" and q.get("wrong") != (c or [None])[0]: out.append(f"{w}: a medium row's fake-out is its first choice")
+    for a, d in close.items():
+        if len({norm(x) for x in d} - answers) < 3: out.append(f"decoys {a!r}: fewer than 3 are left next to the emoji packs")
+    return out
+
+
 def main():
     seen = {}
     for cat, em, ans in B.EMOJI:
@@ -182,6 +213,7 @@ def main():
     packs = json.loads(wp.read_text(encoding="utf-8"))["packs"] if wp.exists() else []
     errs.extend(worksheet_errors(packs))
     errs.extend(clue_errors(B.CLUES, names)); errs.extend(decoy_errors(B.CLOSE_DECOYS, B.EMOJI, B.ALSO_FITS))
+    errs.extend(pack_choice_errors(packs))
     import find_it
     fe, fn = find_it.bank_errors(); errs.extend(fe); print(f"find it: {fn} puzzles checked, {len(find_it.OBJ)} drawn objects")
     lint, known = claims_lint.repo_errors(); errs.extend("claims: " + e for e in lint)
@@ -190,6 +222,7 @@ def main():
     print(f"worksheet: {len(packs)} packs, {sum(len(p.get('questions', [])) for p in packs)} questions")
 
     print(f"emoji: {len(B.EMOJI)}, this-or-that: {len(B.THIS_OR_THAT)}, listfill: {sum(len(v[2]) for v in B.LISTFILL.values())}, flags: {len(names)}, lookalikes: {len(look)}, errors: {len(errs)}")
+    import voice_check; voice_check.warn("quiz")  # words the voice may read wrong: warnings only
     for e in errs: print(" -", e)
     sys.exit(1 if errs else 0)
 

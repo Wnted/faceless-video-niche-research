@@ -1,5 +1,5 @@
 {
- "_note": "Worksheet quiz packs (src/worksheet.py). Original questions, written + adversarially fact-checked 2026-12-19. q <= 40 chars, a <= 16. Titles, replaced openers and the unscramble / bible_* packs: 2026-12-23. \"ref\" = Bible verse the answer was checked against (ASV). shorts_only packs are not used in the worksheet long-form.",
+ "_note": "Worksheet quiz packs (src/worksheet.py). Original questions, written + adversarially fact-checked 2026-12-19. q <= 40 chars, a <= 16. Titles, replaced openers and the unscramble / bible_* packs: 2026-12-23. \"ref\" = Bible verse the answer was checked against (ASV). shorts_only packs are not used in the worksheet long-form. Packs with a \"cat\" (emoji_food to emoji_animals, 2026-12-23) are also rounds of the emoji Shorts: \"choices\" = the three wrong options there.",
  "packs": [
   {
    "id": "usa",
@@ -4473,6 +4473,2478 @@
      "img": {
       "emoji": "🦅🦜🕊️🐧"
      }
+    }
+   ]
+  },
+  {
+   "id": "emoji_food",
+   "name": "Emoji Food",
+   "cat": "food",
+   "titles": [
+    "Guess the Food From the Emojis",
+    "Can You Get All 10 Emoji Foods?",
+    "Are You a True Foodie? Decode These 10"
+   ],
+   "questions": [
+    {
+     "q": "Which food?",
+     "a": "Cheeseburger",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🧀🍔"
+     },
+     "choices": [
+      "Grilled cheese",
+      "Veggie burger",
+      "Mac and cheese"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Cheesecake",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🧀🍰"
+     },
+     "choices": [
+      "Pound cake",
+      "Shortcake",
+      "Cheese toast"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Carrot cake",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🥕🍰"
+     },
+     "choices": [
+      "Carrot soup",
+      "Pound cake",
+      "Red velvet cake"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Apple pie",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🍎🥧"
+     },
+     "choices": [
+      "Cherry pie",
+      "Apple sauce",
+      "Apple strudel"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Pumpkin pie",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🎃🥧"
+     },
+     "choices": [
+      "Pecan pie",
+      "Pumpkin soup",
+      "Cherry pie"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Banana bread",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🍌🍞"
+     },
+     "choices": [
+      "Banana muffin",
+      "Rye bread",
+      "Banana chips"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Garlic bread",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🧄🍞"
+     },
+     "choices": [
+      "Garlic soup",
+      "Rye bread",
+      "Pita bread"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Fish and chips",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐟🍟"
+     },
+     "choices": [
+      "Fish tacos",
+      "Fish soup",
+      "Chicken nuggets"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Bacon and eggs",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🥓🍳"
+     },
+     "choices": [
+      "Beans on toast",
+      "Ham and cheese",
+      "French toast"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Avocado toast",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🥑🍞"
+     },
+     "choices": [
+      "Guacamole",
+      "French toast",
+      "Rye bread"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Butter chicken",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧈🐔"
+     },
+     "wrong": "Chicken wings",
+     "choices": [
+      "Chicken wings",
+      "Butter beans",
+      "Chicken nuggets"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Rice pudding",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🍚🍮"
+     },
+     "wrong": "Rice cakes",
+     "choices": [
+      "Rice cakes",
+      "Fried rice",
+      "Custard tart"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Fortune cookie",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🔮🍪"
+     },
+     "wrong": "Gingerbread",
+     "choices": [
+      "Gingerbread",
+      "Brownie",
+      "Oatmeal cookie"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Meatball",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🥩⚽"
+     },
+     "wrong": "Meatloaf",
+     "choices": [
+      "Meatloaf",
+      "Pork chop",
+      "Beef stew"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Onion rings",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧅💍"
+     },
+     "wrong": "Onion soup",
+     "choices": [
+      "Onion soup",
+      "Spring onion",
+      "Donuts"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Candy corn",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🍬🌽"
+     },
+     "wrong": "Candy cane",
+     "choices": [
+      "Candy cane",
+      "Corn flakes",
+      "Corn soup"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Corn dog",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🌽🐶"
+     },
+     "wrong": "Corn flakes",
+     "choices": [
+      "Corn flakes",
+      "Corn soup",
+      "Chili dog"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Cornbread",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🌽🍞"
+     },
+     "wrong": "Corn soup",
+     "choices": [
+      "Corn soup",
+      "Rye bread",
+      "Corn flakes"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Potato salad",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🥔🥗"
+     },
+     "wrong": "Baked potato",
+     "choices": [
+      "Baked potato",
+      "Caesar salad",
+      "Potato soup"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Fishcake",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐟🎂"
+     },
+     "wrong": "Crab cake",
+     "choices": [
+      "Crab cake",
+      "Fish soup",
+      "Fish tacos"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Shepherd's pie",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👨🐑🥧"
+     },
+     "choices": [
+      "Pork pie",
+      "Lamb chops",
+      "Pecan pie"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Toad in the hole",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐸🕳️"
+     },
+     "choices": [
+      "Frog legs",
+      "Scotch egg",
+      "Beans on toast"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Bell pepper",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🔔🌶️"
+     },
+     "choices": [
+      "Black pepper",
+      "Chili sauce",
+      "Stuffed olive"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Banana split",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🍌🪓🍨"
+     },
+     "choices": [
+      "Banana chips",
+      "Banana muffin",
+      "Ice cream cone"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Pig in a blanket",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐷🛏️"
+     },
+     "choices": [
+      "Pulled pork",
+      "Pork chop",
+      "Hog roast"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Ghost pepper",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👻🌶️"
+     },
+     "choices": [
+      "Black pepper",
+      "Chili sauce",
+      "Dragon fruit"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Rock candy",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🪨🍬"
+     },
+     "choices": [
+      "Cotton candy",
+      "Candy cane",
+      "Jelly beans"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Monkey bread",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐒🍞"
+     },
+     "choices": [
+      "Rye bread",
+      "Pita bread",
+      "Banana muffin"
+     ]
+    },
+    {
+     "q": "Which food?",
+     "a": "Egg roll",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🥚🧻"
+     },
+     "choices": [
+      "Egg salad",
+      "Scotch egg",
+      "Spring roll"
+     ]
+    },
+    {
+     "q": "Name the food.",
+     "a": "Cottage cheese",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏡🧀"
+     },
+     "choices": [
+      "Cream cheese",
+      "Blue cheese",
+      "Cheddar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emoji_sports",
+   "name": "Emoji Sports",
+   "cat": "sport",
+   "titles": [
+    "Guess the Sport From the Emojis",
+    "Can You Get All 10 Emoji Sports?",
+    "True Sports Fan? Decode These 10"
+   ],
+   "questions": [
+    {
+     "q": "Which sport?",
+     "a": "Basketball",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⛹️🏀"
+     },
+     "choices": [
+      "Handball",
+      "Dodgeball",
+      "Softball"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Tennis",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🎾🏟️"
+     },
+     "choices": [
+      "Squash",
+      "Dodgeball",
+      "Lacrosse"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Boxing",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🥊🔔"
+     },
+     "choices": [
+      "Karate",
+      "Judo",
+      "Arm wrestling"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Golf",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🏌️⛳"
+     },
+     "choices": [
+      "Croquet",
+      "Lacrosse",
+      "Field hockey"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Surfing",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🏄🌊"
+     },
+     "choices": [
+      "Water skiing",
+      "Sailing",
+      "Rowing"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Bowling",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🎳👟"
+     },
+     "choices": [
+      "Croquet",
+      "Shuffleboard",
+      "Shot put"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Cycling",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🚴🏁"
+     },
+     "choices": [
+      "Motocross",
+      "Rowing",
+      "Speed skating"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Swimming",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🏊🥽"
+     },
+     "choices": [
+      "Water polo",
+      "Sailing",
+      "Rowing"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Beach volleyball",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🏐🏖️"
+     },
+     "choices": [
+      "Water polo",
+      "Dodgeball",
+      "Softball"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Table tennis",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🏓🏆"
+     },
+     "choices": [
+      "Squash",
+      "Air hockey",
+      "Softball"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Badminton",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🏸🪶"
+     },
+     "wrong": "Lacrosse",
+     "choices": [
+      "Lacrosse",
+      "Squash",
+      "Handball"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Skiing",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "⛷️🏔️"
+     },
+     "wrong": "Sledding",
+     "choices": [
+      "Sledding",
+      "Ice climbing",
+      "Speed skating"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Snowboarding",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🏂❄️"
+     },
+     "wrong": "Sledding",
+     "choices": [
+      "Sledding",
+      "Bobsled",
+      "Ski jumping"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Figure skating",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "⛸️💃"
+     },
+     "wrong": "Speed skating",
+     "choices": [
+      "Speed skating",
+      "Roller derby",
+      "Ballet"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Ice hockey",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧊🏒"
+     },
+     "wrong": "Speed skating",
+     "choices": [
+      "Speed skating",
+      "Field hockey",
+      "Lacrosse"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Fencing",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🤺⚔️"
+     },
+     "wrong": "Jousting",
+     "choices": [
+      "Jousting",
+      "Karate",
+      "Judo"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Archery",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🏹🎯"
+     },
+     "wrong": "Axe throwing",
+     "choices": [
+      "Axe throwing",
+      "Javelin",
+      "Hammer throw"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Rock climbing",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🪨🧗"
+     },
+     "wrong": "Ice climbing",
+     "choices": [
+      "Ice climbing",
+      "Caving",
+      "Hiking"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Horse racing",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🏇🏁"
+     },
+     "wrong": "Polo",
+     "choices": [
+      "Polo",
+      "Show jumping",
+      "Jousting"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Cricket",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🦗🏏"
+     },
+     "wrong": "Baseball",
+     "choices": [
+      "Baseball",
+      "Croquet",
+      "Softball"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Kickboxing",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🦵🥊"
+     },
+     "choices": [
+      "Judo",
+      "Arm wrestling",
+      "Karate"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Curling",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🧹🥌"
+     },
+     "choices": [
+      "Shuffleboard",
+      "Bobsled",
+      "Speed skating"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Disc golf",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🥏⛳"
+     },
+     "choices": [
+      "Discus throw",
+      "Croquet",
+      "Lacrosse"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Parkour",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏙️🤸🏃"
+     },
+     "choices": [
+      "Marathon",
+      "Hurdles",
+      "Hopscotch"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Triathlon",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏊🚴🏃"
+     },
+     "choices": [
+      "Decathlon",
+      "Marathon",
+      "Pentathlon"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Biathlon",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🎿🎯"
+     },
+     "choices": [
+      "Ski jumping",
+      "Decathlon",
+      "Pentathlon"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Gymnastics",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🤸🎀"
+     },
+     "choices": [
+      "Ballet",
+      "Hurdles",
+      "High jump"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Dog sledding",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐕🛷"
+     },
+     "choices": [
+      "Bobsled",
+      "Dog show",
+      "Dog agility"
+     ]
+    },
+    {
+     "q": "Which sport?",
+     "a": "Darts",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🎯🍺"
+     },
+     "choices": [
+      "Axe throwing",
+      "Snooker",
+      "Lawn bowls"
+     ]
+    },
+    {
+     "q": "Name the sport.",
+     "a": "Skydiving",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "✈️🪂"
+     },
+     "choices": [
+      "Hang gliding",
+      "Bungee jumping",
+      "Kitesurfing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emoji_jobs",
+   "name": "Emoji Jobs",
+   "cat": "job",
+   "titles": [
+    "Guess the Job From the Emojis",
+    "Can You Get All 10 Emoji Jobs?",
+    "What's Their Job? 10 Emoji Puzzles"
+   ],
+   "questions": [
+    {
+     "q": "Which job?",
+     "a": "Dentist",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🦷🪥"
+     },
+     "choices": [
+      "Surgeon",
+      "Optician",
+      "Nurse"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Teacher",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🏫🍎"
+     },
+     "choices": [
+      "Janitor",
+      "Gardener",
+      "Grocer"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Farmer",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🚜🌾"
+     },
+     "choices": [
+      "Truck driver",
+      "Gardener",
+      "Bus driver"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Police officer",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "👮🚓"
+     },
+     "choices": [
+      "Bodyguard",
+      "Paramedic",
+      "Bus driver"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Pilot",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "👨✈️"
+     },
+     "choices": [
+      "Truck driver",
+      "Bus driver",
+      "Sailor"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Astronaut",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "👩🚀🌕"
+     },
+     "choices": [
+      "Biologist",
+      "Lifeguard",
+      "Sailor"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Hairdresser",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "✂️💇"
+     },
+     "choices": [
+      "Makeup artist",
+      "Nurse",
+      "Butcher"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Mail carrier",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "📬✉️🚶"
+     },
+     "choices": [
+      "Cashier",
+      "Journalist",
+      "Dog walker"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Baker",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🍞🥐"
+     },
+     "choices": [
+      "Butcher",
+      "Waiter",
+      "Grocer"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Taxi driver",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🚕🧑"
+     },
+     "choices": [
+      "Truck driver",
+      "Bus driver",
+      "Racing driver"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Judge",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧑⚖️🔨"
+     },
+     "wrong": "Carpenter",
+     "choices": [
+      "Carpenter",
+      "Politician",
+      "Banker"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Librarian",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "📚🤫"
+     },
+     "wrong": "Journalist",
+     "choices": [
+      "Journalist",
+      "Spy",
+      "Historian"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Mechanic",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🔧🚗"
+     },
+     "wrong": "Racing driver",
+     "choices": [
+      "Racing driver",
+      "Welder",
+      "Bus driver"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Plumber",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🔧🚽"
+     },
+     "wrong": "Carpenter",
+     "choices": [
+      "Carpenter",
+      "Welder",
+      "Lifeguard"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Electrician",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💡🔌"
+     },
+     "wrong": "Welder",
+     "choices": [
+      "Welder",
+      "Carpenter",
+      "Roofer"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Vet",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐶💉"
+     },
+     "wrong": "Dog walker",
+     "choices": [
+      "Dog walker",
+      "Nurse",
+      "Dog trainer"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Photographer",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "📸👰"
+     },
+     "wrong": "Priest",
+     "choices": [
+      "Priest",
+      "Wedding planner",
+      "Makeup artist"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Astronomer",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🔭🌌"
+     },
+     "wrong": "Biologist",
+     "choices": [
+      "Biologist",
+      "Sailor",
+      "Historian"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Lumberjack",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🪓🌲"
+     },
+     "wrong": "Carpenter",
+     "choices": [
+      "Carpenter",
+      "Gardener",
+      "Park ranger"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Florist",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💐💵"
+     },
+     "wrong": "Gardener",
+     "choices": [
+      "Gardener",
+      "Park ranger",
+      "Wedding planner"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Lion tamer",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🎪🦁"
+     },
+     "choices": [
+      "Zookeeper",
+      "Clown",
+      "Acrobat"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Window cleaner",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🪟🧽"
+     },
+     "choices": [
+      "House painter",
+      "Glassblower",
+      "Lifeguard"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Chimney sweep",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏠💨🧹"
+     },
+     "choices": [
+      "Firefighter",
+      "Roofer",
+      "House painter"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Tailor",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🪡🧵👔"
+     },
+     "choices": [
+      "Shoemaker",
+      "Fashion model",
+      "Surgeon"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Jeweler",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "💎💍🔨"
+     },
+     "choices": [
+      "Watchmaker",
+      "Banker",
+      "Miner"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Archaeologist",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏺⛏️"
+     },
+     "choices": [
+      "Potter",
+      "Miner",
+      "Biologist"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Comedian",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🎤😂"
+     },
+     "choices": [
+      "Opera singer",
+      "Newsreader",
+      "Spy"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Architect",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "📐🏛️"
+     },
+     "choices": [
+      "Tour guide",
+      "Historian",
+      "Politician"
+     ]
+    },
+    {
+     "q": "Which job?",
+     "a": "Locksmith",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🔑🔒"
+     },
+     "choices": [
+      "Blacksmith",
+      "Watchmaker",
+      "Realtor"
+     ]
+    },
+    {
+     "q": "Name the job.",
+     "a": "Weather reporter",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "⛈️📺"
+     },
+     "choices": [
+      "Sailor",
+      "Film director",
+      "Opera singer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emoji_books",
+   "name": "Emoji Books",
+   "cat": "book",
+   "titles": [
+    "Guess the Book From the Emojis",
+    "Can You Get All 10 Emoji Books?",
+    "True Bookworm? Decode These 10"
+   ],
+   "questions": [
+    {
+     "q": "Which book?",
+     "a": "Moby-Dick",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⛵🐋"
+     },
+     "choices": [
+      "Kidnapped",
+      "Gulliver's Travels",
+      "The Odyssey"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "Treasure Island",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🏝️💰"
+     },
+     "choices": [
+      "Kidnapped",
+      "Lord of the Flies",
+      "The Great Gatsby"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "Dracula",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🧛🏰"
+     },
+     "choices": [
+      "Jane Eyre",
+      "Rapunzel",
+      "Wuthering Heights"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "Frankenstein",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⚡🧟"
+     },
+     "choices": [
+      "The Invisible Man",
+      "Percy Jackson",
+      "The Odyssey"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "Black Beauty",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🖤🐴"
+     },
+     "choices": [
+      "White Fang",
+      "War Horse",
+      "The Black Cat"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "Peter Rabbit",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐰🧥🥕"
+     },
+     "choices": [
+      "Watership Down",
+      "Fantastic Mr. Fox",
+      "The Velveteen Rabbit"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "The Hobbit",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🧙💍🐉"
+     },
+     "choices": [
+      "The Golden Compass",
+      "King Arthur",
+      "Gulliver's Travels"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "Goodnight Moon",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "😴🌙"
+     },
+     "choices": [
+      "The Snowy Day",
+      "The Snowman",
+      "A Wrinkle in Time"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "The Hunger Games",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🏹🔥👧"
+     },
+     "choices": [
+      "Divergent",
+      "The Maze Runner",
+      "Pippi Longstocking"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "Green Eggs & Ham",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🟢🥚🍖"
+     },
+     "choices": [
+      "The Grinch",
+      "Fox in Socks",
+      "Humpty Dumpty"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "Animal Farm",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐷🚜"
+     },
+     "wrong": "White Fang",
+     "choices": [
+      "White Fang",
+      "War Horse",
+      "The Wild Robot"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "Secret Garden",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🤫🌷"
+     },
+     "wrong": "Jane Eyre",
+     "choices": [
+      "Jane Eyre",
+      "The Secret Seven",
+      "Anne of Green Gables"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "Little Women",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "👧👧👧👧"
+     },
+     "wrong": "Emma",
+     "choices": [
+      "Emma",
+      "Jane Eyre",
+      "The Famous Five"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "Oliver Twist",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "👦🥣"
+     },
+     "wrong": "Goldilocks",
+     "choices": [
+      "Goldilocks",
+      "Tom Sawyer",
+      "David Copperfield"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "Jekyll and Hyde",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧪👹"
+     },
+     "wrong": "Dorian Gray",
+     "choices": [
+      "Dorian Gray",
+      "The Invisible Man",
+      "The Odyssey"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "The Time Machine",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🕰️⚙️"
+     },
+     "wrong": "Foundation",
+     "choices": [
+      "Foundation",
+      "Brave New World",
+      "The Invisible Man"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "Eat Pray Love",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🍝🙏❤️"
+     },
+     "wrong": "Chocolat",
+     "choices": [
+      "Chocolat",
+      "Bridget Jones",
+      "Julie & Julia"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "War and Peace",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "⚔️🕊️"
+     },
+     "wrong": "The Iliad",
+     "choices": [
+      "The Iliad",
+      "Anna Karenina",
+      "The Art of War"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "Little Prince",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🤴🪐"
+     },
+     "wrong": "Frog Prince",
+     "choices": [
+      "Frog Prince",
+      "A Wrinkle in Time",
+      "The Princess Bride"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "Of Mice and Men",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐭👨"
+     },
+     "wrong": "The Gruffalo",
+     "choices": [
+      "The Gruffalo",
+      "Watership Down",
+      "The Grapes of Wrath"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "Fahrenheit 451",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🌡️🔥📚"
+     },
+     "choices": [
+      "Brave New World",
+      "The Road",
+      "Slaughterhouse-Five"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "1984",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👁️📺"
+     },
+     "choices": [
+      "Brave New World",
+      "The Invisible Man",
+      "Catch-22"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "Dune",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏜️🪱"
+     },
+     "choices": [
+      "The Alchemist",
+      "Foundation",
+      "Ender's Game"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "The Kite Runner",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🪁🏃"
+     },
+     "choices": [
+      "The Maze Runner",
+      "Mary Poppins",
+      "The Alchemist"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "The Book Thief",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "📖🦹"
+     },
+     "choices": [
+      "The Lightning Thief",
+      "Inkheart",
+      "The Great Gatsby"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "The Shining",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏨👻❄️"
+     },
+     "choices": [
+      "Misery",
+      "Pet Sematary",
+      "The Snowman"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "Cloud Atlas",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "☁️🗺️"
+     },
+     "choices": [
+      "Into Thin Air",
+      "The Goldfinch",
+      "The Alchemist"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "Holes",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🕳️🕳️🏜️"
+     },
+     "choices": [
+      "Hatchet",
+      "The Alchemist",
+      "The Road"
+     ]
+    },
+    {
+     "q": "Which book?",
+     "a": "Call of the Wild",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "📞🌲🐺"
+     },
+     "choices": [
+      "White Fang",
+      "Into the Wild",
+      "Julie of the Wolves"
+     ]
+    },
+    {
+     "q": "Name the book.",
+     "a": "Wolf Hall",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐺🏛️"
+     },
+     "choices": [
+      "White Fang",
+      "The Pelican Brief",
+      "Ivanhoe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emoji_sayings",
+   "name": "Emoji Sayings",
+   "cat": "saying",
+   "titles": [
+    "Guess the Saying From the Emojis",
+    "Can You Get All 10 Emoji Sayings?",
+    "Say What You See: 10 Emoji Sayings"
+   ],
+   "questions": [
+    {
+     "q": "Which saying?",
+     "a": "Break the ice",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🔨🧊"
+     },
+     "choices": [
+      "On thin ice",
+      "Cool as ice",
+      "Break the bank"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Couch potato",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🛋️🥔"
+     },
+     "choices": [
+      "Small potatoes",
+      "Home sweet home",
+      "Armchair expert"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Cold feet",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🥶🦶"
+     },
+     "choices": [
+      "Cold shoulder",
+      "On thin ice",
+      "Two left feet"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Night owl",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🌃🦉"
+     },
+     "choices": [
+      "Wise old owl",
+      "Night shift",
+      "Bird brain"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Early bird",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⏰🐦"
+     },
+     "choices": [
+      "Bird brain",
+      "Free as a bird",
+      "Alarm bells"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Cat nap",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐱💤"
+     },
+     "choices": [
+      "Curious cat",
+      "Sleep tight",
+      "Cat got your tongue"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Sweet tooth",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🍬🦷"
+     },
+     "choices": [
+      "Eye candy",
+      "Tooth fairy",
+      "Long in the tooth"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Busy bee",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "📅🐝"
+     },
+     "choices": [
+      "Bee in your bonnet",
+      "Save the date",
+      "The bee's knees"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Brain freeze",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🧠🧊"
+     },
+     "choices": [
+      "Bird brain",
+      "Ice cold",
+      "On thin ice"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Time flies",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⏰🪰"
+     },
+     "choices": [
+      "Fly on the wall",
+      "Kill time",
+      "Alarm bells"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Break a leg",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🔨🦵"
+     },
+     "wrong": "Pull my leg",
+     "choices": [
+      "Pull my leg",
+      "Break the bank",
+      "Nail it"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Hold your horses",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "✋🐴"
+     },
+     "wrong": "Horse around",
+     "choices": [
+      "Horse around",
+      "Horseplay",
+      "High five"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Hot potato",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🔥🥔"
+     },
+     "wrong": "Small potatoes",
+     "choices": [
+      "Small potatoes",
+      "Hot stuff",
+      "Play with fire"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Cash cow",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💵🐄"
+     },
+     "wrong": "Holy cow",
+     "choices": [
+      "Holy cow",
+      "Cash in hand",
+      "Sacred cow"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Snail mail",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐌✉️"
+     },
+     "wrong": "Junk mail",
+     "choices": [
+      "Junk mail",
+      "Slow motion",
+      "Chain letter"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Smart cookie",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🎓🍪"
+     },
+     "wrong": "Tough cookie",
+     "choices": [
+      "Tough cookie",
+      "Cookie cutter",
+      "Bright spark"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Crocodile tears",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐊😭"
+     },
+     "wrong": "Cry me a river",
+     "choices": [
+      "Cry me a river",
+      "Blood and tears",
+      "See you later"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Monkey business",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐒💼"
+     },
+     "wrong": "Monkey see",
+     "choices": [
+      "Monkey see",
+      "Cheeky monkey",
+      "Business as usual"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Eagle eye",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🦅👁️"
+     },
+     "wrong": "Bird brain",
+     "choices": [
+      "Bird brain",
+      "Eye candy",
+      "Free as a bird"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Black sheep",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🖤🐑"
+     },
+     "wrong": "Black and white",
+     "choices": [
+      "Black and white",
+      "Counting sheep",
+      "Woolly thinking"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Love is blind",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "❤️🙈"
+     },
+     "choices": [
+      "Eye candy",
+      "Lovesick",
+      "Monkey see"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Rain check",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🌧️✅"
+     },
+     "choices": [
+      "Rain or shine",
+      "Save the date",
+      "Rainy day"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Dark horse",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🌑🐴"
+     },
+     "choices": [
+      "Horse around",
+      "In the dark",
+      "High horse"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Cry wolf",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "😭🐺"
+     },
+     "choices": [
+      "Big bad wolf",
+      "Cry me a river",
+      "Wolf it down"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Face the music",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🙂🎵"
+     },
+     "choices": [
+      "Change your tune",
+      "Poker face",
+      "Whistle a tune"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Money talks",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "💰🗣️"
+     },
+     "choices": [
+      "Small talk",
+      "Money pit",
+      "Cash in hand"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Bed of roses",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🛏️🌹"
+     },
+     "choices": [
+      "Bedhead",
+      "Rosy cheeks",
+      "Smell the roses"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Time is money",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "⏳💵"
+     },
+     "choices": [
+      "Kill time",
+      "Cash in hand",
+      "Loose change"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Top dog",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🔝🐶"
+     },
+     "choices": [
+      "Dog tired",
+      "Over the top",
+      "Dog days"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "White elephant",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "⬜🐘"
+     },
+     "choices": [
+      "White lie",
+      "Blank space",
+      "Elephant memory"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emoji_animals",
+   "name": "Emoji Animals",
+   "cat": "animal",
+   "titles": [
+    "Guess the Animal From 2 Emojis",
+    "Can You Get All 10 Emoji Animals?",
+    "10 Emoji Animals: Can You Decode Them?"
+   ],
+   "questions": [
+    {
+     "q": "Which animal?",
+     "a": "Polar bear",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "❄️🐻"
+     },
+     "choices": [
+      "Grizzly bear",
+      "Arctic fox",
+      "Penguin"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Sea lion",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🌊🦁"
+     },
+     "choices": [
+      "Sea otter",
+      "Walrus",
+      "Mountain lion"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "Tiger shark",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐯🦈"
+     },
+     "choices": [
+      "Whale shark",
+      "Bengal tiger",
+      "Great white"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Clownfish",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🤡🐟"
+     },
+     "choices": [
+      "Pufferfish",
+      "Goldfish",
+      "Lionfish"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "King penguin",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "👑🐧"
+     },
+     "choices": [
+      "Puffin",
+      "King crab",
+      "Rockhopper"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Blue whale",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🔵🐋"
+     },
+     "choices": [
+      "Dolphin",
+      "Blue jay",
+      "Beluga"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "Honeybee",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🍯🐝"
+     },
+     "choices": [
+      "Bumblebee",
+      "Wasp",
+      "Hornet"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Mountain goat",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⛰️🐐"
+     },
+     "choices": [
+      "Mountain lion",
+      "Billy goat",
+      "Llama"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "Tree frog",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🌳🐸"
+     },
+     "choices": [
+      "Toad",
+      "Tree snake",
+      "Poison dart frog"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Red panda",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🔴🐼"
+     },
+     "choices": [
+      "Raccoon",
+      "Red fox",
+      "Koala"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "Fire ant",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🔥🐜"
+     },
+     "wrong": "Termite",
+     "choices": [
+      "Termite",
+      "Army ant",
+      "Firefox"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Earthworm",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🌍🪱"
+     },
+     "wrong": "Silkworm",
+     "choices": [
+      "Silkworm",
+      "Glowworm",
+      "Tapeworm"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "Fruit bat",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🍇🦇"
+     },
+     "wrong": "Fruit fly",
+     "choices": [
+      "Fruit fly",
+      "Robin",
+      "Flying squirrel"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Vampire bat",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧛🦇"
+     },
+     "wrong": "Vampire squid",
+     "choices": [
+      "Vampire squid",
+      "Flying squirrel",
+      "Mosquito"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "King cobra",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "👑🐍"
+     },
+     "wrong": "Rattlesnake",
+     "choices": [
+      "Rattlesnake",
+      "King crab",
+      "Python"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Snow leopard",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "❄️🐆"
+     },
+     "wrong": "Cheetah",
+     "choices": [
+      "Cheetah",
+      "Arctic fox",
+      "Jaguar"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "Sheepdog",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐑🐶"
+     },
+     "wrong": "Husky",
+     "choices": [
+      "Husky",
+      "Poodle",
+      "Billy goat"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Bullfrog",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐂🐸"
+     },
+     "wrong": "Toad",
+     "choices": [
+      "Toad",
+      "Bison",
+      "Poison dart frog"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "Elephant seal",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐘🦭"
+     },
+     "wrong": "Walrus",
+     "choices": [
+      "Walrus",
+      "Manatee",
+      "Harp seal"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Hammerhead",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🔨🦈"
+     },
+     "wrong": "Great white",
+     "choices": [
+      "Great white",
+      "Whale shark",
+      "Swordfish"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "Spider monkey",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🕷️🐒"
+     },
+     "choices": [
+      "Howler monkey",
+      "Tarantula",
+      "Baboon"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Wolf spider",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐺🕷️"
+     },
+     "choices": [
+      "Black widow",
+      "Tarantula",
+      "Coyote"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "Honey badger",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🍯🦡"
+     },
+     "choices": [
+      "Skunk",
+      "Raccoon",
+      "Wolverine"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Reindeer",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🌧️🦌"
+     },
+     "choices": [
+      "Moose",
+      "Antelope",
+      "Rainbow trout"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "Electric eel",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "⚡🐍"
+     },
+     "choices": [
+      "Rattlesnake",
+      "Python",
+      "Stingray"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Horsefly",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐴🪰"
+     },
+     "choices": [
+      "Fruit fly",
+      "Mosquito",
+      "Zebra"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "Silverfish",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🥈🐟"
+     },
+     "choices": [
+      "Goldfish",
+      "Swordfish",
+      "Tuna"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Parrotfish",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🦜🐟"
+     },
+     "choices": [
+      "Flying fish",
+      "Pufferfish",
+      "Macaw"
+     ]
+    },
+    {
+     "q": "Which animal?",
+     "a": "Zebrafish",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🦓🐟"
+     },
+     "choices": [
+      "Lionfish",
+      "Pufferfish",
+      "Donkey"
+     ]
+    },
+    {
+     "q": "Name the animal.",
+     "a": "Angelfish",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👼🐟"
+     },
+     "choices": [
+      "Flying fish",
+      "Lionfish",
+      "Manta ray"
+     ]
     }
    ]
   },

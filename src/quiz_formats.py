@@ -432,21 +432,37 @@ def answer_slots(n, rng, k=4):
     return out
 
 
+WORKSHEET_PACKS = Path(__file__).resolve().parent.parent / "data" / "worksheet_packs.json"
+
+
+def pack_puzzles(packs=None):
+    """(category, emojis, answer, difficulty, wrong answers) of every row in the worksheet packs with a "cat" (emoji_food, emoji_jobs
+    ...): the same puzzles as rounds of an emoji Short. check_quiz.pack_choice_errors checks them."""
+    packs = packs if packs is not None else json.loads(WORKSHEET_PACKS.read_text(encoding="utf-8"))["packs"]
+    return [(p["cat"], q["img"]["emoji"].replace("\ufe0f", ""), q["a"], q["difficulty"], q["choices"])
+            for p in packs if p.get("cat") for q in p["questions"]]
+
+
 def emoji_questions(n, rng):
-    """n emoji puzzles, the hard ones last, each with three believable wrong answers (B.CLOSE_DECOYS)."""
-    bank = [x for x in B.EMOJI if emoji_ok(x[1])]
-    hard = [x for x in bank if x[2] in B.EMOJI_HARD]; rest = [x for x in bank if x[2] not in B.EMOJI_HARD]
-    nh = max(1, round(n / 3)) if hard else 0  # ~1/3 hard, always the last rounds
-    chosen = Q.pick_bank(rest, lambda x: "emoji:" + x[2], n - nh, rng)
-    chosen.sort(key=lambda x: x[2] in B.EMOJI_EASY)  # opener: a not-instant one; easy ones in the middle
-    if nh: chosen += Q.pick_bank(hard, lambda x: "emoji:" + x[2], nh, rng)
+    """n emoji puzzles, the hard ones last, each with three believable wrong answers. Half of the rounds come from the movie / country /
+    word bank the first emoji Shorts were made of (B.EMOJI, B.CLOSE_DECOYS), half from the worksheet packs (pack_puzzles)."""
+    lvl = lambda a: "hard" if a in B.EMOJI_HARD else "easy" if a in B.EMOJI_EASY else "medium"
+    old = [x + (lvl(x[2]), B.CLOSE_DECOYS[x[2]]) for x in B.EMOJI if emoji_ok(x[1])]
+    try: new = [x for x in pack_puzzles() if emoji_ok(x[1])]
+    except Exception as e: print("emoji packs skipped:", str(e)[:100]); new = []  # fail soft: the old bank alone
+    nh = max(1, round(n / 3))  # ~1/3 hard, always the last rounds
+    k = n // 2 if new else 0; kh = nh // 2 + (nh % 2 and rng.randrange(2)) if new else 0  # rounds from the packs; hard ones of them
+    def pick(bank, hard, m): return Q.pick_bank([x for x in bank if (x[3] == "hard") == hard], lambda x: "emoji:" + x[2], m, rng) if m else []
+    chosen = pick(old, False, n - nh - (k - kh)) + pick(new, False, k - kh); rng.shuffle(chosen)
+    chosen.sort(key=lambda x: x[3] == "easy")  # opener: a not-instant one; easy ones in the middle
+    last = pick(old, True, nh - kh) + pick(new, True, kh); rng.shuffle(last); chosen += last
     out = []; slots = answer_slots(len(chosen), rng)
     taken = {x[2] for x in chosen}  # never offer another round's answer as a wrong one (it gives that round away)
-    for (cat, em, ans), slot in zip(chosen, slots):
-        wrong = [a for a in B.CLOSE_DECOYS[ans] if a not in taken][:3]
+    for (cat, em, ans, diff, close), slot in zip(chosen, slots):
+        wrong = [a for a in close if a not in taken][:3]
         opts = rng.sample(wrong, len(wrong)); opts.insert(slot, ans)
         out.append({"q": f"Guess the {cat}: {em}", "say": f"Guess the {cat}.", "emoji": em, "cat": cat, "answer": ans,
-                    "options": opts, "difficulty": "hard" if ans in B.EMOJI_HARD else "easy" if ans in B.EMOJI_EASY else "medium"})
+                    "options": opts, "difficulty": diff})
     return out
 
 

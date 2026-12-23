@@ -1,0 +1,526 @@
+{
+ "sports-01": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Basketball",
+  "evidence": "Answer: Naismith wrote the basic rules and nailed a peach basket onto an elevated track. | Why line (Basketball): Naismith initially set up the peach basket with its bottom intact, which meant that the ball had to be retrieved manually after each \"basket\" or point scored.",
+  "note": "",
+  "hash": "d9bbaef68a99",
+  "date": "2026-12-23",
+  "q": "What did players throw the ball into in the first basketball game?"
+ },
+ "sports-02": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/General_classification_in_the_Tour_de_France",
+  "evidence": "Answer: Since 1919, the leader of the general classification has worn the yellow jersey | Why line (General_classification_in_the_Tour_de_France): Christophe disliked wearing it and complained that spectators imitated canaries whenever he passed.",
+  "note": "",
+  "hash": "4636e1a1bd67",
+  "date": "2026-12-23",
+  "q": "What color jersey does the leader of the Tour de France wear?"
+ },
+ "sports-03": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Strike_(bowling)",
+  "evidence": "Answer: a series of three is known as a \"turkey\" | Why line (Strike_(bowling)): A string of four straight strikes is also known as a \"hambone,\" a term invented by sports commentator Rob Stone.",
+  "note": "",
+  "hash": "fe0cc3aa03b6",
+  "date": "2026-12-23",
+  "q": "What do bowlers call three strikes in a row?"
+ },
+ "sports-04": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Tennis_scoring_system",
+  "evidence": "Answer: 'Zero', 'one', 'two', and 'three' may be substituted for 'Love', '15', '30', and '40'. | Why line (Tennis_scoring_system): One explanation is that it derives from the French expression for \"the egg\"",
+  "note": "",
+  "hash": "8df74fd06302",
+  "date": "2026-12-23",
+  "q": "What is a score of zero called in tennis?"
+ },
+ "sports-05": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Indianapolis_500",
+  "evidence": "Answer: Milk has been presented each year since then, apart from 1947 to 1955. | Why line (Indianapolis_500): At the 1993 Indianapolis 500, winner Emerson Fittipaldi, who owned and operated an orange grove, notoriously drank orange juice instead of milk during the televised winner's interview.",
+  "note": "",
+  "hash": "8f0995cab3e6",
+  "date": "2026-12-23",
+  "q": "What do Indianapolis 500 winners traditionally drink to celebrate?"
+ },
+ "sports-06": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Pickles_(dog)",
+  "evidence": "Answer: was a black and white collie dog, known for his role in finding the stolen Jules Rimet Trophy in March 1966 | Why line (Pickles_(dog)): wrapped in newspaper lying by the front wheel of a parked car in Beulah Hill, Upper Norwood, south London, by the four-year-old Pickles, while taking a walk with his owner",
+  "note": "",
+  "hash": "7b31278531a3",
+  "date": "2026-12-23",
+  "q": "Who found soccer's stolen World Cup trophy in 1966?"
+ },
+ "sports-07": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Masters_Tournament",
+  "evidence": "Answer: the tournament winner receives a green jacket, a tradition introduced in 1949 | Why line (Masters_Tournament): Augusta National members began wearing green jackets during the Masters in 1937 so patrons could identify them.",
+  "note": "",
+  "hash": "de30dd19d2f8",
+  "date": "2026-12-23",
+  "q": "What color jacket does the winner of golf's Masters receive?"
+ },
+ "sports-08": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Cooper%27s_Hill_Cheese-Rolling_and_Wake",
+  "evidence": "Answer: Participants race down the 200-yard (180 m) long hill chasing a wheel of Double Gloucester cheese. | Why line (Cooper%27s_Hill_Cheese-Rolling_and_Wake): Canadian competitor Delaney Irving won the ladies' race in 2023, despite finishing unconscious, and only learning of her victory in the medical enclosure.",
+  "note": "",
+  "hash": "4e6abe614e67",
+  "date": "2026-12-23",
+  "q": "What do racers chase down Cooper's Hill in England?"
+ },
+ "sports-09": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Boxing_ring",
+  "evidence": "Answer: A modern ring consists of a square raised platform with a post at each corner. | Why line (Boxing_ring): The name \"ring\" is a relic from when contests were fought in a roughly drawn circle on the ground.",
+  "note": "",
+  "hash": "a3b812260f67",
+  "date": "2026-12-23",
+  "q": "What shape is a boxing ring?"
+ },
+ "sports-10": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Golf_ball",
+  "evidence": "Answer: Dimpled balls fly farther than non-dimpled balls due to the combination of these two effects. | Why line (Golf_ball): it was discovered that nicks in the guttie from normal use actually provided a ball with a more consistent ball flight than a guttie with a perfectly smooth surface",
+  "note": "",
+  "hash": "e08c6bca4999",
+  "date": "2026-12-23",
+  "q": "Why do golf balls have dimples?"
+ },
+ "sports-11": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Jamaica_national_bobsleigh_team",
+  "evidence": "Answer: Disney released Cool Runnings, a film loosely based on and inspired by the team's experience in the four-man Bobsleigh at the 1988 Winter Olympics event. | Why line (Jamaica_national_bobsleigh_team): Critics were stunned when they finished in 14th place, ahead of the United States, Russia, Australia, and France.",
+  "note": "",
+  "hash": "99618f4ea4eb",
+  "date": "2026-12-23",
+  "q": "Which country's bobsled team inspired the movie Cool Runnings?"
+ },
+ "sports-12": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Haka_in_sports",
+  "evidence": "Answer: Haka, traditional dances of the Māori people, have been used in sports in New Zealand and overseas. Haka are performed to challenge opponents before matches. | Why line (Haka_in_sports): This haka was composed by Te Rauparaha of Ngāti Toa to commemorate his escape from death during an incident in 1810. Chased by his enemies, he hid in a food-storage pit",
+  "note": "",
+  "hash": "e11682ab850c",
+  "date": "2026-12-23",
+  "q": "What do New Zealand's All Blacks perform before a rugby match?"
+ },
+ "sports-13": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Cauliflower_ear",
+  "evidence": "Answer: the outer ear becomes permanently swollen and deformed, resembling a cauliflower, hence the name. ... The condition is common in sport wrestling | Why line (Cauliflower_ear): This separates the cartilage from the overlying perichondrium that supplies its nutrients, causing it to die and resulting in the formation of fibrous tissue in the overlying skin.",
+  "note": "",
+  "hash": "9bc231c14b35",
+  "date": "2026-12-23",
+  "q": "Which body part gets a \"cauliflower\" look from years of wrestling?"
+ },
+ "sports-14": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Kentucky_Derby",
+  "evidence": "Answer: any recorded account referred to draping roses on the Derby winner | Why line (kentucky-derby): In 1925, a New York sports columnist nicknamed the Derby the “Run for the Roses.”",
+  "note": "Fixer dropped '554 red blooms': only Wikipedia gives it, search extracts of kentuckyderby.com say 465 or 'more than 400'. History.com and Wikipedia agree on the 1925 nickname and the garland on the winner.",
+  "hash": "ae0d14444b6e",
+  "date": "2026-12-23",
+  "q": "Which flowers cover the horse that wins the Kentucky Derby?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://en.wikipedia.org/wiki/Kentucky_Derby",
+    "evidence": "Answer: The Derby is frequently referred to as \"The Run for the Roses\" | Why line (Kentucky_Derby): a lush blanket of 554 red roses is awarded to the Kentucky Derby winner each year",
+    "note": "",
+    "hash": "bb52bdf2e469",
+    "date": "2026-12-23",
+    "q": "Which flowers cover the horse that wins the Kentucky Derby?"
+   }
+  ]
+ },
+ "sports-15": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Caber_toss",
+  "evidence": "Answer: refers to a wooden beam, and the person tossing the caber is called a \"tosser\" or a \"thrower\" | Why line (Caber_toss): The primary objective is to toss the caber so that it turns end over end, falling away from the tosser. Ideally it should fall directly away from the tosser in the \"12 o'clock\" position.",
+  "note": "",
+  "hash": "8a1d36143de1",
+  "date": "2026-12-23",
+  "q": "What do athletes throw in the Scottish caber toss?"
+ },
+ "sports-16": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Sumo",
+  "evidence": "Answer: the tossing of salt into the ring by the wrestlers | Why line (Sumo): serves as a symbolic cleansing of the ring, and rinsing the mouth with chikara-mizu",
+  "note": "",
+  "hash": "1a52106ba253",
+  "date": "2026-12-23",
+  "q": "What do sumo wrestlers toss into the ring before a match?"
+ },
+ "sports-17": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Green_Monster",
+  "evidence": "Answer: The Green Monster is a popular nickname for the 37-foot-2-inch-high (11.33 m) left field wall at Fenway Park | Why line (Green_Monster): The wall was not painted green until 1947; before that, it was covered with advertisements.",
+  "note": "",
+  "hash": "1fc83b8ef261",
+  "date": "2026-12-23",
+  "q": "What is the Green Monster at Boston's Fenway Park?"
+ },
+ "sports-18": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Biathlon",
+  "evidence": "Answer: Winter sport of skiing and rifle shooting | Why line (Biathlon): Norwegian skiing regiments organized military skiing contests in the 18th century, divided into four classes: shooting at mark while skiing at top speed",
+  "note": "",
+  "hash": "19a993a49174",
+  "date": "2026-12-23",
+  "q": "Which two sports make up the winter biathlon?"
+ },
+ "sports-19": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Tennis_ball",
+  "evidence": "Answer: In 1972, the International Tennis Federation introduced yellow balls, as these were easier to see on television | Why line (Tennis_ball): Wimbledon continued using white balls until 1986.",
+  "note": "",
+  "hash": "c64b5d37dba4",
+  "date": "2026-12-23",
+  "q": "Why did tennis bring in yellow balls in 1972?"
+ },
+ "sports-20": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Muhammad_Ali",
+  "evidence": "Answer: Clay was first directed toward boxing by Louisville police officer and boxing coach Joe E. Martin, who encountered the 12-year-old fuming over a thief having taken his bicycle. | Why line (Muhammad_Ali): He told the officer he was going to \"whup\" the thief. The officer told Clay he had better learn how to box first.",
+  "note": "",
+  "hash": "efaf6c50ad30",
+  "date": "2026-12-23",
+  "q": "Muhammad Ali took up boxing after a thief stole what?"
+ },
+ "sports-21": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Olympic_medal",
+  "evidence": "Answer: First place (the gold medal): It is composed at least 92.5% of silver, plated with 6 grams of gold | Why line (Olympic_medal): First place (the gold medal): It is composed at least 92.5% of silver, plated with 6 grams of gold ... 1904 to 1912 the gold medals were made of solid gold.",
+  "note": "",
+  "hash": "0eb3025d3158",
+  "date": "2026-12-23",
+  "q": "What are modern Olympic gold medals mostly made of?"
+ },
+ "sports-22": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Volleyball",
+  "evidence": "Answer: Morgan intended the game, which he originally called \"mintonette\", to be an alternative to basketball that was less physically demanding. | Why line (Volleyball): invented the game for his clients at the YMCA, most of whom were middle-aged businessmen for whom the physical demands of basketball were too great",
+  "note": "",
+  "hash": "0ed24a0fec6e",
+  "date": "2026-12-23",
+  "q": "Which sport was first called Mintonette?"
+ },
+ "sports-23": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
+  "evidence": "Answer: Tug of war was contested as a team event in the Summer Olympics at the Games of every Olympiad from 1900 to 1920. | Why line (Tug_of_war_at_the_Summer_Olympics): The victorious City of London Police team that won the tug of war gold medal at the London Olympics in 1908.",
+  "note": "",
+  "hash": "dab4421851ff",
+  "date": "2026-12-23",
+  "q": "Which playground contest was an Olympic sport until 1920?"
+ },
+ "sports-24": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Huddle",
+  "evidence": "Answer: The first football huddle occurred in 1894 at Gallaudet University, a school for the deaf. | Why line (Huddle): Hubbard was worried that the other teams were stealing Gallaudet's plays because his signing was out in the open.",
+  "note": "",
+  "hash": "9a2d91c3d02b",
+  "date": "2026-12-23",
+  "q": "Why did a college football team invent the huddle in 1894?"
+ },
+ "sports-25": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Abebe_Bikila",
+  "evidence": "Answer: winning his first gold medal at the 1960 Summer Olympics in Rome while running barefoot | Why line (Abebe_Bikila): In Rome, Abebe purchased new running shoes, but they did not fit well and gave him blisters. He consequently decided to run barefoot instead.",
+  "note": "",
+  "hash": "c4cdef5b2109",
+  "date": "2026-12-23",
+  "q": "What was Abebe Bikila missing when he won the 1960 Olympic marathon?"
+ },
+ "sports-26": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Dick_Fosbury",
+  "evidence": "Answer: he had begun to go over the bar backward, head-first, curving his body over the bar | Why line (Dick_Fosbury): Sawdust, sand, or woodchip surfaces had been usable previously because jumpers using the scissors technique were able to clear the bar while upright and then land on their feet",
+  "note": "",
+  "hash": "175648d78178",
+  "date": "2026-12-23",
+  "q": "How did Dick Fosbury go over the high jump bar in 1968?"
+ },
+ "sports-27": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Nadia_Com%C4%83neci",
+  "evidence": "Answer: Comăneci's perfect 10 thus appeared as \"1.00\", the only means by which the judges could indicate that she had received a 10. | Why line (Nadia_Com%C4%83neci): had been led to believe that competitors could not receive a perfect 10, and had not programmed the scoreboard to display this score",
+  "note": "",
+  "hash": "635b1172c7cf",
+  "date": "2026-12-23",
+  "q": "What did the scoreboard show for Nadia Comaneci's perfect 10 in 1976?"
+ },
+ "sports-28": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Hat-trick",
+  "evidence": "Answer: The term was first used in 1858 in cricket, to describe H. H. Stephenson taking three wickets with three consecutive deliveries. | Why line (Hat-trick): Fans held a collection for Stephenson, and presented him with a hat bought with the proceeds.",
+  "note": "",
+  "hash": "1e1018a7f5d0",
+  "date": "2026-12-23",
+  "q": "Which sport gave us the term \"hat trick\"?"
+ },
+ "sports-29": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Slam_dunk",
+  "evidence": "Answer: Dunking was banned in the NCAA and high school sports from 1967 to 1976. | Why line (Slam_dunk): Many people have attributed the ban to the dominance of the college phenomenon Lew Alcindor (now known as Kareem Abdul-Jabbar)",
+  "note": "",
+  "hash": "807dd06c34b8",
+  "date": "2026-12-23",
+  "q": "Which basketball move did US colleges ban from 1967 to 1976?"
+ },
+ "sports-30": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Disco_Demolition_Night",
+  "evidence": "Answer: a crate filled with disco records was blown up on the field between games of the twi-night doubleheader between the Chicago White Sox and the Detroit Tigers | Why line (Disco_Demolition_Night): Many had come to see the explosion rather than the games and rushed onto the field ... Game 2 of Tigers/White Sox doubleheader forfeited to Detroit",
+  "note": "",
+  "hash": "a1e148925d24",
+  "date": "2026-12-23",
+  "q": "What was blown up during a Chicago White Sox doubleheader in 1979?"
+ },
+ "sports-31": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Los_Angeles_Lakers",
+  "evidence": "Answer: The Laker nickname came from the state of Minnesota being the Land of 10,000 Lakes. | Why line (Los_Angeles_Lakers): Inspired by Minnesota's nickname, \"Land of 10,000 Lakes\", the team rechristened themselves the Lakers. ... 1948–1960 (BAA/NBA) Los Angeles Lakers 1960–present",
+  "note": "",
+  "hash": "7e8e2950b203",
+  "date": "2026-12-23",
+  "q": "Which state's nickname gave the Los Angeles Lakers their name?"
+ },
+ "sports-32": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Golf",
+  "evidence": "Answer: the first written record of golf is James II's banning of the game in 1457, as an unwelcome distraction to learning archery | Why line (Golf): James IV lifted the ban in 1502 when he became a golfer himself",
+  "note": "",
+  "hash": "d99c8be8c41b",
+  "date": "2026-12-23",
+  "q": "Why did Scotland's king ban golf in 1457?"
+ },
+ "sports-33": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Olympic_flame",
+  "evidence": "Answer: a fire is kindled by the light of the Sun, its rays concentrated by a parabolic mirror | Why line (Olympic_flame): Where cloudy weather prevents the use of the parabolic mirror on the day of the ceremony (as in 2024), a backup flame is used that has been lit during a prior dress rehearsal.",
+  "note": "",
+  "hash": "c548c4298968",
+  "date": "2026-12-23",
+  "q": "What is used to light the Olympic flame in Greece?"
+ },
+ "sports-34": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Ken_Aston",
+  "evidence": "Answer: Aston realised that a colour-coding scheme based on the same amber/yellow ('stop if safe to do so') - red (Stop) principle as used on traffic lights would traverse language barriers | Why line (Ken_Aston): Following an incident in the England vs Argentina match in the 1966 World Cup ... Aston, driving from Wembley Stadium to Lancaster Gate that same evening, had Charlton's confusion in mind during the journey.",
+  "note": "",
+  "hash": "66aa713fdd68",
+  "date": "2026-12-23",
+  "q": "What inspired soccer's yellow and red cards?"
+ },
+ "sports-35": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Moonshine",
+  "evidence": "Answer: drivers called \"runners\" or \"bootleggers\" smuggled moonshine liquor across the region ... organized races, which led to the formation of the National Association for Stock Car Auto Racing | Why line (Moonshine): The cars were ordinary on the outside but modified with souped-up engines, extra interior room, and heavy-duty shock absorbers to support the weight of the illicit alcohol.",
+  "note": "",
+  "hash": "a9212319fa74",
+  "date": "2026-12-23",
+  "q": "Stock car racing grew out of drivers secretly hauling what?"
+ },
+ "sports-36": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Jackie_Robinson",
+  "evidence": "Answer: In 1997, MLB retired his uniform number, 42, across all Major League teams | Why line (Jackie_Robinson_Day): all players, coaches, and managers on both teams, and the umpires, wear Robinson's uniform number, 42",
+  "note": "Fixer dropped 'on April 15 since 2009': Jackie_Robinson_Day says no games were played on April 15, 2020 and the day was held on August 29.",
+  "hash": "c8cd06023417",
+  "date": "2026-12-23",
+  "q": "Which number did Major League Baseball retire for all teams in 1997?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://en.wikipedia.org/wiki/Jackie_Robinson",
+    "evidence": "Answer: In 1997, MLB retired his uniform number, 42, across all Major League teams | Why line (Jackie_Robinson): In 2009, all of MLB's uniformed personnel (including players) wore number 42 on April 15; this tradition has continued every year since on that date",
+    "note": "Checker changed the why line: the page's intro says every player wears 42 since 2004, but its own body dates that to 2009 (2007 and 2008 were partial).",
+    "hash": "717ce3c220d8",
+    "date": "2026-12-23",
+    "q": "Which number did Major League Baseball retire for all teams in 1997?"
+   }
+  ]
+ },
+ "sports-37": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Steagles",
+  "evidence": "Answer: the team created by the temporary merger of Pennsylvania's two National Football League (NFL) teams, the Pittsburgh Steelers and the Philadelphia Eagles, during the 1943 season | Why line (Steagles): due to both having many players leave for military service during World War II, were compelled to field a single combined team",
+  "note": "",
+  "hash": "1ef7fb5a04e3",
+  "date": "2026-12-23",
+  "q": "Which NFL team did the Pittsburgh Steelers merge with in 1943?"
+ },
+ "sports-38": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Referee_(association_football)",
+  "evidence": "Answer: Before the introduction of the whistle, referees indicated their decisions by waving a white handkerchief. | Why line (Referee_(association_football)): The whistles that were first adopted by referees were made by Joseph Hudson at Mills Munitions in Birmingham, England. The Acme Whistle Company (based at Mills Munitions Factory) first began to mass-produce pea whistles in the 1870s for the Metropolitan Police Force.",
+  "note": "",
+  "hash": "adb24a94a4f2",
+  "date": "2026-12-23",
+  "q": "What did soccer referees wave before they had whistles?"
+ },
+ "sports-39": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Shizo_Kanakuri",
+  "evidence": "Answer: On March 20, 1967, he finished the marathon. His unofficial time was 54 years, 8 months, 6 days, 5 hours, 32 minutes, and 20.3 seconds. | Why line (Shizo_Kanakuri): an exhausted Kanakuri left the course and desperately stumbled into a nearby garden party, where he drank orange juice for an hour. Embarrassed by his failure, he silently returned to Japan without notifying race officials.",
+  "note": "",
+  "hash": "5f449b496ba9",
+  "date": "2026-12-23",
+  "q": "When did Shizo Kanakuri finish the Olympic marathon he began in 1912?"
+ },
+ "sports-40": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Eddie_Gaedel",
+  "evidence": "Answer: His jersey, bearing the uniform number \" 1⁄8\", is displayed in the St. Louis Cardinals Baseball Hall of Fame and Museum. | Why line (Eddie_Gaedel): Gaedel made a single plate appearance and was walked with four consecutive balls before being replaced by a pinch-runner at first base.",
+  "note": "",
+  "hash": "c65e518a7ee2",
+  "date": "2026-12-23",
+  "q": "Which number did 3-foot-7 batter Eddie Gaedel wear in his 1951 game?"
+ },
+ "sports-41": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/AS_Adema_149%E2%80%930_SO_l%27Emyrne",
+  "evidence": "Answer: SOE's players took turns kicking the ball into their own net a total of 149 times | Why line (AS_Adema_149%E2%80%930_SO_l%27Emyrne): intentionally lost to rivals AS Adema in a self-orchestrated protest over unfavourable refereeing decisions in a previous match that cost them the national championship",
+  "note": "",
+  "hash": "e0d35123f5e0",
+  "date": "2026-12-23",
+  "q": "How did a Madagascar soccer team win 149 to 0 in 2002?"
+ },
+ "sports-42": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Shuhei_Nishida",
+  "evidence": "Answer: Nishida and Oe famously had their Olympic medals cut in half | Why line (Shuhei_Nishida): had a jeweler splice together two new “friendship medals”, half in bronze and half in silver",
+  "note": "",
+  "hash": "a3412505907e",
+  "date": "2026-12-23",
+  "q": "What did two Japanese pole vaulters do with their 1936 Olympic medals?"
+ },
+ "sports-43": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Man_o%27_War",
+  "evidence": "Answer: His only loss came at Saratoga Race Course, later nicknamed the Graveyard of Champions, where he lost by a neck to a colt named Upset. | Why line (Man_o%27_War): Man o' War made his three-year-old debut in the Preakness Stakes where he defeated Upset",
+  "note": "",
+  "hash": "667cb7c89135",
+  "date": "2026-12-23",
+  "q": "Which horse alone managed to beat the great Man o' War?"
+ },
+ "sports-44": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Equestrian_events_at_the_1956_Summer_Olympics",
+  "evidence": "Answer: The equestrian events at the 1956 Summer Olympics were held in Stockholm due to the Australian quarantine regulations | Why line (Equestrian_events_at_the_1956_Summer_Olympics): Australia had a strict six-month pre-shipment quarantine on horses. A meeting in 1953 by Australian federal authorities ruled that they would not change the quarantine laws for the Olympic horses. ... The competitions were held from 11 to 17 June 1956",
+  "note": "",
+  "hash": "f60525d74151",
+  "date": "2026-12-23",
+  "q": "Why were the 1956 Melbourne Olympics' horse events held in Sweden?"
+ },
+ "sports-45": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Ancient_Olympic_Games",
+  "evidence": "Answer: the winner was deemed to be the wealthy benefactor or trainer that funded the team rather than those controlling the chariot | Why line (Ancient_Olympic_Games): This allowed for horse trainer and spartan princess Cynisca to be the first female Olympic victor.",
+  "note": "",
+  "hash": "e6a3f5ab4ddd",
+  "date": "2026-12-23",
+  "q": "Who was named the winner of an ancient Olympic chariot race?"
+ },
+ "sports-46": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Heidi_Game",
+  "evidence": "Answer: decided to break away from its coverage on the East Coast to broadcast the television film Heidi, which caused many viewers to miss the Raiders' comeback | Why line (Heidi_Game): Oakland scored two touchdowns in the final minute to win the game 43–32",
+  "note": "",
+  "hash": "6a1aa0a56184",
+  "date": "2026-12-23",
+  "q": "Which TV movie cut off the ending of a 1968 Jets game?"
+ },
+ "sports-47": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/History_of_golf",
+  "evidence": "Answer: One played the holes out, turned around, and played the holes in, for a total of 22 holes. | Why line (History_of_golf): In 1764, several of the holes were deemed too short, and were therefore combined. The number of holes was thereby reduced from 11 to 9, so that a complete round of the links comprised 18 holes.",
+  "note": "",
+  "hash": "da8a86ab0d81",
+  "date": "2026-12-23",
+  "q": "How many holes did a round at St Andrews have before 1764?"
+ },
+ "sports-48": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Battle_of_the_Sexes_(tennis)",
+  "evidence": "Answer: Riggs presented King with a giant Sugar Daddy lollipop, and she responded by giving him a squealing piglet, symbolic of male chauvinism. | Why line (Battle_of_the_Sexes_(tennis)): Riggs presented King with a giant Sugar Daddy lollipop ... 55-year-old Bobby Riggs and 29-year-old Billie Jean King, which King won in three sets",
+  "note": "",
+  "hash": "3ed936b3077f",
+  "date": "2026-12-23",
+  "q": "What did Billie Jean King give Bobby Riggs before their 1973 match?"
+ },
+ "sports-49": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Harlem_Globetrotters",
+  "evidence": "Answer: The Harlem Globetrotters originated in 1926 at the Giles American Legion Post #87, on the South Side of Chicago | Why line (Harlem_Globetrotters): Saperstein selected the name Harlem because it was then considered the center of Black American culture",
+  "note": "",
+  "hash": "71f7455dcc7a",
+  "date": "2026-12-23",
+  "q": "In which city did the Harlem Globetrotters start out?"
+ },
+ "sports-50": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://en.wikipedia.org/wiki/Swimming_at_the_1900_Summer_Olympics_%E2%80%93_Men%27s_200_metre_obstacle_event",
+  "evidence": "Answer: Swimmers had to climb over the first two (a pole and a row of boats), and swim under the third (another row of boats). | Why line (Swimming_at_the_1900_Summer_Olympics): swimming took place on the Seine between the Courbevoie Bridge and the Asnières Bridge",
+  "note": "",
+  "hash": "ee2ab1e92ea2",
+  "date": "2026-12-23",
+  "q": "What did 1900 Olympic swimmers climb over in an obstacle race?"
+ }
+}

@@ -1,0 +1,502 @@
+{
+ "bible-01": {
+  "pick": "A serpent",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "05eb48960c10",
+  "date": "2026-12-23",
+  "q": "Which creature tempted Eve in the Garden of Eden?"
+ },
+ "bible-02": {
+  "pick": "The Red Sea",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7ea109606895",
+  "date": "2026-12-23",
+  "q": "Which sea parted so Moses's people could escape Egypt?"
+ },
+ "bible-03": {
+  "pick": "Manna",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "9623e573b528",
+  "date": "2026-12-23",
+  "q": "Which food appeared each morning for the Israelites in the desert?"
+ },
+ "bible-04": {
+  "pick": "The Ten Commandments",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "17a0eb4eacb9",
+  "date": "2026-12-23",
+  "q": "What did Moses carry down from Mount Sinai?"
+ },
+ "bible-05": {
+  "pick": "Jericho",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "5377eba66511",
+  "date": "2026-12-23",
+  "q": "Which city's walls fell after trumpets and a great shout?"
+ },
+ "bible-06": {
+  "pick": "A special coat",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "00e6037b8cac",
+  "date": "2026-12-23",
+  "q": "What did Jacob give his favorite son, Joseph?"
+ },
+ "bible-07": {
+  "pick": "A calf",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "767e0b12e4ec",
+  "date": "2026-12-23",
+  "q": "Which golden animal did the Israelites worship at Sinai?"
+ },
+ "bible-08": {
+  "pick": "Fisherman",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3b6a4b9c765e",
+  "date": "2026-12-23",
+  "q": "What was Peter's job before he followed Jesus?"
+ },
+ "bible-09": {
+  "pick": "30",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "de99db4110bf",
+  "date": "2026-12-23",
+  "q": "How many silver coins did Judas get for betraying Jesus?"
+ },
+ "bible-10": {
+  "pick": "3",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d7f124bddbb3",
+  "date": "2026-12-23",
+  "q": "How many times did Peter deny knowing Jesus?"
+ },
+ "bible-11": {
+  "pick": "Thorns",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e7926c0b1d96",
+  "date": "2026-12-23",
+  "q": "What was the crown made of that soldiers put on Jesus?"
+ },
+ "bible-12": {
+  "pick": "A donkey",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "dda638792cdd",
+  "date": "2026-12-23",
+  "q": "Which animal did Jesus ride into Jerusalem?"
+ },
+ "bible-13": {
+  "pick": "An olive leaf",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ae2e554dd118",
+  "date": "2026-12-23",
+  "q": "What did the dove bring back to Noah?"
+ },
+ "bible-14": {
+  "pick": "Their feet",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "fbf81410970a",
+  "date": "2026-12-23",
+  "q": "What did Jesus wash for his disciples the night before he died?"
+ },
+ "bible-15": {
+  "pick": "Shepherd",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ca1243e3172b",
+  "date": "2026-12-23",
+  "q": "What was David's job before he became king?"
+ },
+ "bible-16": {
+  "pick": "A fiery furnace",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "313cebd4b847",
+  "date": "2026-12-23",
+  "q": "What were Shadrach, Meshach and Abednego thrown into?"
+ },
+ "bible-17": {
+  "pick": "His rib",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "7da107c127fb",
+  "date": "2026-12-23",
+  "q": "In Genesis, which part of Adam was used to make Eve?"
+ },
+ "bible-18": {
+  "pick": "40",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "537df1ec0f22",
+  "date": "2026-12-23",
+  "q": "How many years did the Israelites wander in the desert?"
+ },
+ "bible-19": {
+  "pick": "A ladder",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "1b4deab4e62b",
+  "date": "2026-12-23",
+  "q": "What did Jacob dream of, reaching all the way up to heaven?"
+ },
+ "bible-20": {
+  "pick": "In reeds by the Nile",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "a80216084e0b",
+  "date": "2026-12-23",
+  "q": "Where did Moses's mother hide him as a baby?"
+ },
+ "bible-21": {
+  "pick": "A Samaritan",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7b8078f859b4",
+  "date": "2026-12-23",
+  "q": "Who helped the beaten man on the road to Jericho?"
+ },
+ "bible-22": {
+  "pick": "Speak to him",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "bf92f4d41a4e",
+  "date": "2026-12-23",
+  "q": "What did Balaam's donkey suddenly do?"
+ },
+ "bible-23": {
+  "pick": "Nineveh",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "9cb6d28f35d1",
+  "date": "2026-12-23",
+  "q": "Which city was the prophet Jonah sent to warn?"
+ },
+ "bible-24": {
+  "pick": "Locusts",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4d9c9a6b0987",
+  "date": "2026-12-23",
+  "q": "Which insects did John the Baptist eat in the wilderness?"
+ },
+ "bible-25": {
+  "pick": "A coin",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e7a518046a95",
+  "date": "2026-12-23",
+  "q": "What did Jesus tell Peter he would find in a fish's mouth?"
+ },
+ "bible-26": {
+  "pick": "Malta",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "576923a3d183",
+  "date": "2026-12-23",
+  "q": "On which island was Paul shipwrecked on his way to Rome?"
+ },
+ "bible-27": {
+  "pick": "Damascus",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "25b4eb7be10f",
+  "date": "2026-12-23",
+  "q": "Near which city did a light from heaven blind Saul?"
+ },
+ "bible-28": {
+  "pick": "Tax collector",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "90bbcef9669c",
+  "date": "2026-12-23",
+  "q": "What was Matthew's job when Jesus called him?"
+ },
+ "bible-29": {
+  "pick": "Two small coins",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "74c01e6f317a",
+  "date": "2026-12-23",
+  "q": "What did the poor widow give at the Temple?"
+ },
+ "bible-30": {
+  "pick": "Cut it in two",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "d87963182292",
+  "date": "2026-12-23",
+  "q": "What did Solomon order to settle a fight over a baby?"
+ },
+ "bible-31": {
+  "pick": "Feeding pigs",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7062f5a14ecf",
+  "date": "2026-12-23",
+  "q": "Which job did the prodigal son take when his money ran out?"
+ },
+ "bible-32": {
+  "pick": "Mustard",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7937d3981329",
+  "date": "2026-12-23",
+  "q": "Which tiny seed did Jesus compare to the Kingdom of Heaven?"
+ },
+ "bible-33": {
+  "pick": "The mountains of Ararat",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1926283a5b01",
+  "date": "2026-12-23",
+  "q": "Where did Noah's ark come to rest?"
+ },
+ "bible-34": {
+  "pick": "Blood",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b050c35a882a",
+  "date": "2026-12-23",
+  "q": "What did the Nile turn into during the first plague of Egypt?"
+ },
+ "bible-35": {
+  "pick": "Greek",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "8f85830446c4",
+  "date": "2026-12-23",
+  "q": "Which language was the New Testament written in?"
+ },
+ "bible-36": {
+  "pick": "Ravens",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a7065d17cd23",
+  "date": "2026-12-23",
+  "q": "Which birds brought food to Elijah by a brook?"
+ },
+ "bible-37": {
+  "pick": "Honey",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4a06ae706aea",
+  "date": "2026-12-23",
+  "q": "What did Samson find in the body of a dead lion?"
+ },
+ "bible-38": {
+  "pick": "14",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "9bbda45b0ac3",
+  "date": "2026-12-23",
+  "q": "How many years did Jacob agree to work for Rachel altogether?"
+ },
+ "bible-39": {
+  "pick": "Mount Nebo",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "175d9296060b",
+  "date": "2026-12-23",
+  "q": "From which mountain did Moses see the Promised Land?"
+ },
+ "bible-40": {
+  "pick": "By how they drank water",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "9eda7e65422b",
+  "date": "2026-12-23",
+  "q": "How did Gideon choose his final 300 men?"
+ },
+ "bible-41": {
+  "pick": "A tent peg",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b96ad7d9cb36",
+  "date": "2026-12-23",
+  "q": "What did Jael use to kill the general Sisera?"
+ },
+ "bible-42": {
+  "pick": "He was left-handed",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e056b01ca8cf",
+  "date": "2026-12-23",
+  "q": "Which trait helped Ehud hide a sword from King Eglon?"
+ },
+ "bible-43": {
+  "pick": "An oak tree",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "43d16e072ddf",
+  "date": "2026-12-23",
+  "q": "What caught Absalom by the head as he fled from battle?"
+ },
+ "bible-44": {
+  "pick": "Belshazzar",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "61c0f566c9ae",
+  "date": "2026-12-23",
+  "q": "Whose feast was interrupted by a hand writing on the wall?"
+ },
+ "bible-45": {
+  "pick": "7",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d7557355c5d6",
+  "date": "2026-12-23",
+  "q": "How many times did Naaman dip in the Jordan to be healed?"
+ },
+ "bible-46": {
+  "pick": "Royal cupbearer",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "786e413f86e6",
+  "date": "2026-12-23",
+  "q": "What was Nehemiah's job before he rebuilt Jerusalem's walls?"
+ },
+ "bible-47": {
+  "pick": "Endor",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ec84334d632a",
+  "date": "2026-12-23",
+  "q": "In which town did King Saul consult a medium?"
+ },
+ "bible-48": {
+  "pick": "Patmos",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d0a3aac7c443",
+  "date": "2026-12-23",
+  "q": "On which island did John see the visions of Revelation?"
+ },
+ "bible-49": {
+  "pick": "Matthias",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "2961ad2c8920",
+  "date": "2026-12-23",
+  "q": "Who was chosen to replace Judas as an apostle?"
+ },
+ "bible-50": {
+  "pick": "He fell asleep",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c10471c757b8",
+  "date": "2026-12-23",
+  "q": "Why did Eutychus fall out of a window in Acts?"
+ }
+}

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "facts-20261223-2112",
+  "script": "331",
+  "created": "2026-12-23T21:14:31+00:00",
+  "clips": [
+   {
+    "part": "facts-20261223-2112",
+    "spec": "3d:planet_spin:jupiter",
+    "how": "3d",
+    "line": "Jupiter doesn't orbit the center of the Sun.",
+    "t": 0.0,
+    "creator": "",
+    "url": ""
+   },
+   {
+    "part": "facts-20261223-2112",
+    "spec": "pb:108295",
+    "how": "pinned",
+    "line": "They both circle a shared point, on average about 29,000 miles above the Sun's surface.",
+    "t": 2.5,
+    "creator": "u_lt20l8pg77",
+    "url": "https://pixabay.com/videos/id-108295/",
+    "shows": "Sun, Star, Solar surface, Solar flare, Solar prominence, Plasma, Corona, Magnetic field, S"
+   },
+   {
+    "part": "facts-20261223-2112",
+    "spec": "pb:225937",
+    "how": "pinned",
+    "line": "They both circle a shared point, on average about 29,000 miles above the Sun's surface.",
+    "t": 5.24,
+    "creator": "AndreyС",
+    "url": "https://pixabay.com/videos/id-225937/",
+    "shows": "outer space, planet, star, sun, solar system, eclipse, planetary transit, orbit, celestial"
+   },
+   {
+    "part": "facts-20261223-2112",
+    "spec": "pb:55982",
+    "how": "pinned",
+    "line": "Its hail is slush. Scientists think storms there drop balls of ammonia and water, wrapped in a shell of ice.",
+    "t": 7.98,
+    "creator": "Sachingh",
+    "url": "https://pixabay.com/videos/id-55982/",
+    "shows": "Jupiter, planet, gas giant, solar system, astronomy, space, universe, science, celestial b"
+   },
+   {
+    "part": "facts-20261223-2112",
+    "spec": "pb:39332",
+    "how": "pinned",
+    "line": "Its hail is slush. Scientists think storms there drop balls of ammonia and water, wrapped in a shell of ice.",
+    "t": 10.0,
+    "creator": "TuJardínDesdeCero",
+    "url": "https://pixabay.com/videos/id-39332/",
+    "shows": "hail, hailstone, hailstorm, rain, rainfall, storm, weather, downpour, wet, tile, terracott"
+   },
+   {
+    "part": "facts-20261223-2112",
+    "spec": "pb:11579",
+    "how": "pinned",
+    "line": "Its hail is slush. Scientists think storms there drop balls of ammonia and water, wrapped in a shell of ice.",
+    "t": 12.01,
+    "creator": "5598375",
+    "url": "https://pixabay.com/videos/id-11579/",
+    "shows": "hail, hailstone, hailstorm, ice, precipitation, storm, rain, weather, severe weather, wet "
+   },
+   {
+    "part": "facts-20261223-2112",
+    "spec": "pb:101792",
+    "how": "pinned",
+    "line": "At its north pole, eight giant cyclones circle a ninth.",
+    "t": 14.03,
+    "creator": "Ceos_Stock",
+    "url": "https://pixabay.com/videos/id-101792/",
+    "shows": "Jupiter, spacecraft, space probe, planet, gas giant, solar system, space, astronomy, space"
+   },
+   {
+    "part": "facts-20261223-2112",
+    "spec": "pb:161333",
+    "how": "pinned",
+    "line": "And Jupiter's magnetic tail is so long that it reaches all the way out to the orbit of Saturn.",
+    "t": 17.35,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-161333/",
+    "shows": "Saturn, ring, planet, solar system, space, universe, astronomy, gas giant, celestial body,"
+   },
+   {
+    "part": "facts-20261223-2112",
+    "spec": "3d:planet_spin:jupiter",
+    "how": "loop",
+    "line": "And Jupiter's magnetic tail is so long that it reaches all the way out to the orbit of Saturn.",
+    "t": 20.3,
+    "creator": "",
+    "url": ""
+   }
+  ],
+  "first": "3d:planet_spin:jupiter"
+ }
+]

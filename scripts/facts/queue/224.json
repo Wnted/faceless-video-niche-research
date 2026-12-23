@@ -2,25 +2,25 @@
  "id": "224",
  "topic": "the human body and everyday science",
  "title": "What If You Stopped Blinking?",
- "hook": "If you stopped blinking, your eyes would soon start to sting.",
- "hook_text": "STINGING EYES",
+ "hook": "Try not to blink while you watch this.",
+ "hook_text": "DON'T BLINK",
  "pattern": "what_if",
  "hook_visual": "eye close up",
  "hook_clips": [
   "pb:199039",
   "pb:91698"
  ],
- "claim": "If you stopped blinking your eyes would soon sting because the tear film breaks up",
+ "claim": "If you stopped blinking your tears would thin out and your eyes would get more and more uncomfortable",
  "lines": [
   {
    "text": "You blink about 15 to 20 times a minute without thinking about it.",
    "visual": "eye blinking",
+   "label": "15-20/MIN",
    "clips": [
     "pb:77006",
     "pb:7806",
     "pb:171851"
-   ],
-   "label": "15-20/MIN"
+   ]
   },
   {
    "text": "Each blink spreads fresh tears over your eye and keeps the surface wet.",
@@ -32,7 +32,7 @@
    ]
   },
   {
-   "text": "Researchers even measure how long people can go without a blink before it gets uncomfortable.",
+   "text": "Stop, and those tears thin out. In one test, people kept one eye open as long as they could, and the discomfort kept climbing.",
    "visual": "person staring at camera",
    "clips": [
     "pb:44438",
@@ -43,21 +43,21 @@
   {
    "text": "At a computer, studies see it drop to about 4 to 6 blinks a minute.",
    "visual": "person staring at screen",
+   "label": "4-6/MIN",
    "clips": [
     "pb:137909",
     "pb:42305",
     "pb:223892"
-   ],
-   "label": "4-6/MIN"
+   ]
   },
   {
    "text": "So an eight hour day at a screen can skip about 4,800 blinks.",
    "visual": "tired eyes at computer",
+   "label": "4,800 BLINKS",
    "clips": [
     "pb:215751",
     "pb:27091"
-   ],
-   "label": "4,800 BLINKS"
+   ]
   },
   {
    "text": "That's one reason your eyes feel dry at night. So go ahead. Blink.",
@@ -79,6 +79,14 @@
   "b": "No"
  },
  "sources": [
+  {
+   "name": "Quantitative analysis of tear film fluorescence and discomfort during tear film instability and thinning (Invest Ophthalmol Vis Sci, 2013)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23532523/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
   {
    "name": "Real-Time Blink Detection as an Indicator of Computer Vision Syndrome in Real-Life Settings: An Exploratory Study (Int J Environ Res Public Health, 2023)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10001854/",
@@ -113,7 +121,10 @@
   "pass": 2,
   "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
-   "sources replaced by pages that were opened, text unchanged"
+   "sources replaced by pages that were opened, text unchanged",
+   "2026-12-23 stronger hook, facts unchanged: 'If you stopped blinking, your eyes would soon start to sting.' -> 'Try not to blink while you watch this.'",
+   "hook_text 'STINGING EYES' -> 'DON'T BLINK'",
+   "line 3 now answers the title: tears thin out and discomfort climbs (2013 test, abstract opened). 'Sting' dropped from the claim: the abstract reports rising discomfort, and lists stinging only as one of the rated feelings"
   ],
   "changed_pass_1": [
    "'in seconds' dropped, no opened source gave a number",
