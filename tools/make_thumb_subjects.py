@@ -1,11 +1,11 @@
 """Makes the thumbnail subjects in assets/thumb_subjects (one object each, transparent WebP) with Blender. No downloads.
 
     blender -b --factory-startup -P tools/make_thumb_subjects.py -- <out dir> [name,name] [--px 900] [--samples 160]
-    python tools/make_thumb_subjects.py pack <out dir>        crop to the object, save as WebP in assets/thumb_subjects
+    python tools/make_thumb_subjects.py pack <out dir> [name,name]    crop to the object, save as WebP in assets/thumb_subjects
 
 Models, all built here from basic shapes: lighthouse, clock (three o'clock), colosseum, loaf, tree (four seasons), voyager, zipper,
-anglerfish, sun. The Moon and the cut-open Earth are the models of src/blender_scenes.py. "pack" also makes moon_gone (the
-Moon breaking up into squares) plus black_hole and saturn (frames of our own shots in assets/space) and copies quiz/ emoji if <out dir>/quiz has them (lungs, octopus: <out dir>/emoji).
+anglerfish, sun, eye, hourglass, microwave, plate, snake, cold_hand, tap, helmet, prism, movie_camera, voyager_away. The Moon and the cut-open Earth are the models of src/blender_scenes.py. "pack" also makes moon_gone (the
+Moon breaking up into squares) and eclipse (computed: a black disc in the light of the corona) plus black_hole and saturn (frames of our own shots in assets/space) and copies quiz/ emoji if <out dir>/quiz has them (lungs, octopus: <out dir>/emoji).
 Sources of every file: assets/thumb_subjects/SOURCES.md. Blender 4.0 (Ubuntu 24.04), Cycles on the CPU: 1 to 3 minutes each.
 """
 import math, random, sys
@@ -58,8 +58,22 @@ def fade_out(im, start=.5):
     return Image.fromarray(a, "RGBA")
 
 
-def pack(src):
-    from PIL import Image, ImageEnhance
+def eclipse(px=1000):
+    """The Sun hidden by the Moon: a black disc, the pale streamers of the corona around it, a thin pink rim and one last bright point."""
+    import numpy as np
+    from PIL import Image
+    rng = np.random.default_rng(5); y, x = (np.mgrid[0:px, 0:px] - px / 2) / (px / 2); r = np.hypot(x, y); t = np.arctan2(y, x); R0 = .40
+    ray = sum(rng.uniform(.4, 1) / k ** .6 * np.sin(k * t + rng.uniform(0, 6.3) + 1.2 * np.sin(2 * t + k)) for k in (2, 3, 5, 9, 14, 23, 37, 61)) / 4
+    h = np.maximum(r - R0, 0); long_ = 1 + .55 * np.cos(2 * t) + .75 * ray  # longer at the Sun's equator
+    c = .95 * np.exp(-h / .035) + .62 * np.exp(-h / (.13 * np.maximum(long_, .25))) * (1 + .5 * ray); c *= np.clip((1 - r) / .35, 0, 1) ** 1.5
+    rgb = np.array((.93, .96, 1.0))[None, None] * c[..., None] + np.array((1, .25, .35))[None, None] * (.8 * np.exp(-(h / .008) ** 2) * (.6 + ray).clip(0, 1))[..., None]
+    b = np.hypot(x - R0 * .74, y + R0 * .69); rgb += (np.exp(-(b / .035) ** 2) * 1.6 + .5 * np.exp(-b / .05))[..., None]
+    a = np.clip(rgb.max(-1), 0, 1); hide = (r < R0) & (b > .05); a = np.where(hide, 1, a); rgb = np.where(hide[..., None], .008, np.clip(rgb / np.maximum(a, .02)[..., None], 0, 1))
+    return Image.fromarray((np.dstack([rgb, a]) * 255).astype(np.uint8), "RGBA")
+
+
+def pack(src, only=None):
+    from PIL import Image
     (OUT / "quiz").mkdir(parents=True, exist_ok=True)
     for p in sorted(Path(src).glob("quiz/*.png")): Image.open(p).convert("RGBA").save(OUT / "quiz" / f"{p.stem}.webp", quality=92, method=6)
     ims = {p.stem: Image.open(p).convert("RGBA") for p in sorted(Path(src).glob("*.png"))}
@@ -68,17 +82,24 @@ def pack(src):
         if (Path(src) / "emoji" / f"{n}.png").exists():
             im = Image.open(Path(src) / "emoji" / f"{n}.png").convert("RGBA"); im = im.resize((768, 768), Image.BICUBIC)
             im.putalpha(im.getchannel("A").point(lambda v: max(0, min(255, int((v - 128) * 3 + 128))))); ims[n] = im
-    ims["black_hole"] = shot("black_hole", 3, (.5, .525, .104, .185), 170); ims["saturn"] = shot("saturn", 1, (.4865, .481, .136, .253))
-    ims["black_hole"] = fade_out(cut(ims["black_hole"], .23, .165, .77, .885)); ims["saturn"] = ImageEnhance.Color(cut(ims["saturn"], .12, .10, .87, .99)).enhance(1.6)
+    ims["eclipse"] = eclipse()
+    if not only or {"black_hole", "saturn"} & set(only): space_shots(ims)
     for name, im in ims.items():
-        box = im.getchannel("A").point(lambda v: 255 if v > (2 if name == "black_hole" else 12) else 0).getbbox()  # the glow has to reach zero, 12 left a visible edge
+        if only and name not in only: continue
+        box = im.getchannel("A").point(lambda v: 255 if v > (2 if name in ("black_hole", "eclipse") else 12) else 0).getbbox()  # the glow has to reach zero, 12 left a visible edge
         im.crop(box).save(OUT / f"{name}.webp", quality=90, method=6)
         print(name, im.crop(box).size)
 
 
+def space_shots(ims):
+    from PIL import ImageEnhance
+    ims["black_hole"] = shot("black_hole", 3, (.5, .525, .104, .185), 170); ims["saturn"] = shot("saturn", 1, (.4865, .481, .136, .253))
+    ims["black_hole"] = fade_out(cut(ims["black_hole"], .23, .165, .77, .885)); ims["saturn"] = ImageEnhance.Color(cut(ims["saturn"], .12, .10, .87, .99)).enhance(1.6)
+
+
 if __name__ == "__main__" and "--" not in sys.argv:
-    if len(sys.argv) != 3 or sys.argv[1] != "pack": raise SystemExit(__doc__)
-    pack(sys.argv[2]); raise SystemExit
+    if len(sys.argv) not in (3, 4) or sys.argv[1] != "pack": raise SystemExit(__doc__)
+    pack(sys.argv[2], sys.argv[3].split(",") if sys.argv[3:] else None); raise SystemExit
 
 import bpy, bmesh
 from mathutils import Vector

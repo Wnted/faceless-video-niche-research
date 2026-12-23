@@ -8,11 +8,11 @@ Older styles, used when there is no subject and for worksheets and compilations:
   frame, split, words_portrait (2-4 huge words on the left, the clear frame on the right).
 
 SUBJECTS. thumb_subject in a sleep header or an explained JSON is a name in assets/thumb_subjects (made by
-tools/make_thumb_subjects.py), a picture path from the repo root, or a pinned clip ("px:123", "pb:456": its still at 2 s).
+tools/make_thumb_subjects.py) or in its folder quiz/ (emoji art), a picture path from the repo root, or a pinned clip ("px:123", "pb:456": its still at 2 s).
 No subject, an unknown one or more than 3 words: SubjectError in a dry or test run (strict), the old style plus a
 ::warning:: in a live run. No NASA pictures here: nasa_media.py quotes NASA's rule against promotional use.
 CLI: python src/thumbs.py out.jpg "NO SUNLIGHT HERE" --style subject --subject anglerfish
-     python src/thumbs.py out.jpg "WHICH STUMPS YOU?" --style quiz_grid --subject animals
+     python src/thumbs.py out.jpg "WHO IS HIDING?" --style quiz_grid --subject animals
 """
 import os, subprocess, sys
 from pathlib import Path
@@ -31,7 +31,17 @@ GRIDS = {"animals": ("lion", "octopus", "elephant", "owl"), "space": ("ringed_pl
          "body": ("brain", "anatomical_heart", "bone", "tooth"), "geography": ("mount_fuji", "world_map", "desert_island", "moai"),
          "history": ("moai", "crown", "crossed_swords", "amphora"), "inventions": ("light_bulb", "bicycle", "telephone", "camera"),
          "christmas": ("christmas_tree", "snowman", "wrapped_gift", "deer"), "mixed": ("lion", "ringed_planet", "pizza", "crown"),
-         "mixed2": ("rocket", "owl", "mount_fuji", "bicycle"), "mixed3": ("moai", "brain", "elephant", "telephone")}
+         "mixed2": ("rocket", "owl", "mount_fuji", "bicycle"), "mixed3": ("moai", "brain", "elephant", "telephone"),
+         "bible": ("ewe", "dove", "scroll", "bread"), "food": ("hamburger", "strawberry", "cheese_wedge", "doughnut"),
+         "music": ("guitar", "drum", "trumpet", "studio_microphone"), "screen": ("clapper_board", "popcorn", "television", "movie_camera"),
+         "sports": ("soccer_ball", "boxing_glove", "trophy", "basketball"), "everyday": ("umbrella", "toothbrush", "pencil", "scissors")}
+# the words of every quiz theme: its own line, so that a channel page does not repeat one text. A line promises nothing the quiz does not
+# have (no name, no score, no record). The mixed episode comes back again and again: five lines in turn over its three picture sets.
+GRID_LINES = {"animals": "WHO IS HIDING?", "space": "READY FOR LIFTOFF?", "body": "KNOW YOUR INSIDES?", "geography": "WHERE ON EARTH?",
+              "history": "THAT REALLY HAPPENED?", "inventions": "MADE FOR WHAT?", "christmas": "BEAT THE FAMILY", "bible": "KNOW THE STORIES?",
+              "food": "HUNGRY FOR ANSWERS?", "music": "HIT OR MISS?", "screen": "SEEN IT ALL?", "sports": "GOT GAME?", "everyday": "USED IT TODAY?"}
+MIXED_LINES = ("KNOW THEM ALL?", "GUESS OR KNOW?", "YOUR WEAK SPOT?", "TRUST YOUR GUT?", "STUCK ALREADY?")
+MIXED_LINES_ES = ("¿CUÁL TE FALLA?", "¿SABES O ADIVINAS?", "¿TU PUNTO DÉBIL?", "¿TE ATREVES?", "¿LAS SABES TODAS?")
 TILES = [(226, 48, 62), (24, 140, 220), (22, 160, 96), (70, 40, 130)]
 LAST_BOXES = []  # (left, top, right, bottom) of every line of text in the last thumbnail, for the tests
 
@@ -209,7 +219,7 @@ def find_subject(spec, tmp=None):
             p = scene.pinned_frame([x], Path(tmp) / "thumb-subject.jpg")
             if p: return Path(p)
             continue
-        for p in (SUBJECTS / f"{x}.webp", SUBJECTS.parent.parent / x, Path(x)):
+        for p in (SUBJECTS / f"{x}.webp", SUBJECTS / "quiz" / f"{x}.webp", SUBJECTS.parent.parent / x, Path(x)):
             if p.is_file(): return p
     return None
 
@@ -219,6 +229,12 @@ def grid_for(theme, n):
     in a row do not look the same. n = the episode number."""
     if theme not in GRIDS: theme = ("mixed", "mixed2", "mixed3")[n % 3]
     k = n % 4; return GRIDS[theme][k:] + GRIDS[theme][:k]
+
+
+def grid_line(theme, n, es=False):
+    """The words of quiz episode n: the theme's own line, else the next one of the mixed episode."""
+    lines = MIXED_LINES_ES if es else MIXED_LINES
+    return lines[n % len(lines)] if es or theme not in GRID_LINES else GRID_LINES[theme]
 
 
 def check_subject(spec, words):
@@ -271,6 +287,8 @@ def style_subject(text, subject, *_):
         if has_words: a[:, :160] = np.linspace(0, 255, 160, dtype=np.uint8)
         im = _backdrop(W * .7, H / 2); im.paste(pic, (W - pw, 0), Image.fromarray(a, "L")); left = W - pw + 60
     else:
+        if max(pic.size) <= 300:  # emoji art, drawn almost three times as large: with a hard edge again
+            pic = pic.resize((pic.width * 3, pic.height * 3), Image.BICUBIC); pic.putalpha(pic.getchannel("A").point(lambda v: max(0, min(255, int((v - 128) * 3 + 128)))))
         pic = pic.crop(pic.getchannel("A").getbbox()); s = min((716 if has_words else 1100) / pic.width, 672 / pic.height)
         pic = pic.resize((round(pic.width * s), round(pic.height * s)), Image.LANCZOS)
         left = W - 16 - pic.width if pic.width > 520 else W - 16 - 260 - pic.width // 2  # a narrow object stands in the right 41 %

@@ -8,8 +8,10 @@ title = a state the viewer is in ("What Your Brain Does When You Can't Sleep"), 
 "alt_title" (recommended): a second title with a different angle (curiosity question vs payoff), used once by funnel.py
 if the video has fewer views than the channel's long-form median after 6 days.
 Facts must come from reputable sources: list them in "sources" (>= 2).
-"thumb_text": 2-4 words, the consequence or payoff (not the title), e.g. "47 FACTORIES ONE LETTER"; the words_portrait
-thumbnail shows them huge with the last long word in red or yellow. Short words fit best (max 2 lines at 55 % width).
+"thumb_subject" (required): the one large object on the thumbnail, a thing everybody can name at the size of a phone. A picture in
+assets/thumb_subjects or assets/thumb_subjects/quiz, named without .webp ("microwave", "volcano"), or a pinned clip ("px:123"). Another
+one in every script of the queue. "thumb_text" (required): 1-3 true words, the consequence or payoff (not the title), e.g.
+"BORN FROM RADAR"; huge, the last long word in yellow. src/thumbs.py draws both.
 It may share at most ONE content word with the title: the title asks, the thumbnail adds something new.
 New scripts (id 019 and up): no "Explained", "Compilation" or "#" in title or alt_title, and one "insight": a line with our own
 calculation or conclusion that is not in the sources, as {"chapter": 5, "line": 12, "math": "63 / 6.36 = 9.9 times too thin"}
@@ -30,6 +32,7 @@ STOP = set("""a an the and or but if of in on at to for from by with through int
 don't can't won't isn't it's you're you your yours it its he she they we our us me my this that these those there here what when where which who whom whose why
 how not no never ever so than then just only very would could should will can may might about after before while get gets got have has had""".split())
 QUEUE = Path(__file__).resolve().parent.parent / "scripts" / "longform_explained" / "queue"
+SUBJECTS = Path(__file__).resolve().parent.parent / "assets" / "thumb_subjects"
 
 
 MAX_CHAPTER = 310  # words
@@ -46,6 +49,12 @@ def content_words(text):
         if w in STOP or w.removesuffix("'s") in STOP: continue
         w = w.removesuffix("'s"); out.add(re.sub(r"(ing|ed|es|s|e)$", "", w) if len(w) > 4 else w)
     return out
+
+
+def subject_ok(spec):
+    """Is there a picture? The same places as thumbs.find_subject (not imported: no Pillow in the writer workflow)."""
+    specs = [spec] if isinstance(spec, str) else spec if isinstance(spec, list) else []
+    return any(re.fullmatch(r"(px|pb):\d+", str(x)) or (re.fullmatch(r"[a-z0-9_/]+", str(x)) and any((d / f"{x}.webp").is_file() for d in (SUBJECTS, SUBJECTS / "quiz"))) for x in specs)
 
 
 def utc(v):
@@ -95,7 +104,9 @@ def check(path):
     for k, c in enumerate(chs, 1):  # one ffmpeg graph per chapter: 230-280 words measured 14-15.5 GB, a 528-word chapter killed the runner
         w = len(((s.get("hook", "") if k == 1 else "") + " " + " ".join(l.get("text", "") for l in c.get("lines", []))).split())  # the hook is spoken in chapter 1
         if w > MAX_CHAPTER: errs.append(f"chapter {k} has {w} words (max {MAX_CHAPTER}), split it")
-    if s.get("thumb_text") and not 1 <= len(str(s["thumb_text"]).split()) <= 5: errs.append("thumb_text must be 1-5 words (2-4 best)")
+    if not 1 <= len(str(s.get("thumb_text") or "").split()) <= 3: errs.append("thumb_text must be 1-3 words")
+    if not s.get("thumb_subject"): errs.append("missing thumb_subject: a picture in assets/thumb_subjects")
+    elif not subject_ok(s["thumb_subject"]): errs.append(f"thumb_subject {s['thumb_subject']!r} is not in assets/thumb_subjects")
     shared = content_words(s.get("thumb_text", "")) & content_words(s.get("title", ""))
     if len(shared) > 1: errs.append(f"thumb_text repeats the title ({', '.join(sorted(shared))}); at most 1 shared content word")
     if str(s.get("id", "")).isdigit() and int(s["id"]) >= NEW_FROM:
@@ -117,13 +128,15 @@ def check(path):
 
 
 def main():
-    files = sorted(QUEUE.glob("*.json")); bad, titles, wait = 0, {}, []
+    files = sorted(QUEUE.glob("*.json")); bad, titles, wait, subjects = 0, {}, [], {}
     for f in files:
         e = check(f)
         try:
             t = json.loads(f.read_text(encoding="utf-8")).get("title", "").lower()
             if t in titles: e.append(f"duplicate title of {titles[t]}")
-            titles[t] = f.name
+            titles[t] = f.name; sub = str(json.loads(f.read_text(encoding="utf-8")).get("thumb_subject") or f.name)
+            if sub in subjects: e.append(f"thumb_subject {sub!r} is already used by {subjects[sub]}")
+            subjects[sub] = f.name
             fc = json.loads(f.read_text(encoding="utf-8")).get("fact_check")
             if isinstance(fc, dict) and fc.get("pass") == 1: wait.append(f.stem)
         except Exception: pass

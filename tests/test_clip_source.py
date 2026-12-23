@@ -334,6 +334,25 @@ def test_scene_still_uses_pin_then_search(world):
     assert scene.LAST_PICK == (None, "gradient")
 
 
+def test_grab_takes_the_start_of_a_short_clip(tmp_path):
+    """ffmpeg 8 ends with an error when a clip has no frame at 2 s, ffmpeg 6 without one: both must give the still at 0 s."""
+    for dur in (1, 2, 5):
+        out = tmp_path / f"{dur}.jpg"; out.write_bytes(b"old")
+        assert Image.open(scene.grab(make_clip(tmp_path / f"{dur}.mp4", dur=dur), out)).size == (scene.W, scene.H)
+    (tmp_path / "bad.mp4").write_bytes(b"no video"); out.write_bytes(b"old")
+    with pytest.raises(RuntimeError, match="no still"): scene.grab(tmp_path / "bad.mp4", out)
+    assert not out.exists()
+
+
+def test_grab_survives_the_exit_code_of_ffmpeg_8(tmp_path, monkeypatch):
+    seen = []
+    def run(cmd, **k):
+        at = cmd[cmd.index("-ss") + 1]; seen.append(at); assert not k.get("check")
+        if at == "0": Path(cmd[-1]).write_bytes(b"jpg")
+        return subprocess.CompletedProcess(cmd, 0 if at == "0" else 234, "", "Non full-range YUV is non-standard")
+    monkeypatch.setattr(scene.subprocess, "run", run); assert Path(scene.grab("x.mp4", tmp_path / "a.jpg")).exists() and seen == ["2", "0"]
+
+
 def test_scene_still_repicks_dark_and_reports_pins(world, monkeypatch):
     world(search=[9, 2]); monkeypatch.setattr(CS, "choose", lambda items, *a, **k: items[0] if items else None)
     b = [2]; scene.still("dog", world.tmp, set(), random.Random(1), 0, None, None, b)
