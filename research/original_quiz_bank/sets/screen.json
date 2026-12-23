@@ -1,0 +1,862 @@
+[
+ {
+  "id": "screen-01",
+  "theme": "Movies and TV",
+  "q": "What does Dorothy click together to get home from Oz?",
+  "options": [
+   "Her fingers",
+   "Her heels",
+   "Her rings",
+   "Two coins"
+  ],
+  "answer": "Her heels",
+  "difficulty": 1,
+  "why": "Her famous shoes were silver in the book, but red looked better in early color film.",
+  "source": "https://en.wikipedia.org/wiki/Ruby_slippers",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-02",
+  "theme": "Movies and TV",
+  "q": "Which car becomes a time machine in Back to the Future?",
+  "options": [
+   "Cadillac",
+   "Corvette",
+   "DeLorean",
+   "Mustang"
+  ],
+  "answer": "DeLorean",
+  "difficulty": 1,
+  "why": "One early idea was a refrigerator, until Steven Spielberg worried that children might climb inside one.",
+  "source": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-03",
+  "theme": "Movies and TV",
+  "q": "What giant stomps through New York in Ghostbusters?",
+  "options": [
+   "A clay golem",
+   "A gingerbread man",
+   "A marshmallow man",
+   "A snow monster"
+  ],
+  "answer": "A marshmallow man",
+  "difficulty": 1,
+  "why": "The white goo that rains down on the crowd afterwards was really shaving cream.",
+  "source": "https://en.wikipedia.org/wiki/Ghostbusters",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-04",
+  "theme": "Movies and TV",
+  "q": "Which animals is Indiana Jones famously afraid of?",
+  "options": [
+   "Bats",
+   "Rats",
+   "Snakes",
+   "Spiders"
+  ],
+  "answer": "Snakes",
+  "difficulty": 1,
+  "why": "On the set of the first film, the cobras were kept behind clear plastic to protect everyone.",
+  "source": "https://en.wikipedia.org/wiki/Indiana_Jones_(character)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark"
+ },
+ {
+  "id": "screen-05",
+  "theme": "Movies and TV",
+  "q": "What kind of animal is Babe in the 1995 film?",
+  "options": [
+   "A duck",
+   "A goat",
+   "A lamb",
+   "A pig"
+  ],
+  "answer": "A pig",
+  "difficulty": 1,
+  "why": "Real piglets grow so quickly that the filmmakers needed 48 of them to play one star.",
+  "source": "https://en.wikipedia.org/wiki/Babe_(film)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-06",
+  "theme": "Movies and TV",
+  "q": "What becomes Tom Hanks's only friend in Cast Away?",
+  "options": [
+   "A coconut",
+   "A parrot",
+   "A sea turtle",
+   "A volleyball"
+  ],
+  "answer": "A volleyball",
+  "difficulty": 1,
+  "why": "The writer spent a week alone on a beach for research, and a stray ball washed ashore.",
+  "source": "https://en.wikipedia.org/wiki/Cast_Away",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-07",
+  "theme": "Movies and TV",
+  "q": "What are the little yellow helpers in Despicable Me called?",
+  "options": [
+   "Gremlins",
+   "Minions",
+   "Munchkins",
+   "Smurfs"
+  ],
+  "answer": "Minions",
+  "difficulty": 1,
+  "why": "Their babble mixes pure nonsense with real words from languages like Spanish, Korean and Italian.",
+  "source": "https://en.wikipedia.org/wiki/Minions_(Despicable_Me)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-08",
+  "theme": "Movies and TV",
+  "q": "What does Scrat keep chasing in the Ice Age films?",
+  "options": [
+   "A butterfly",
+   "A fish",
+   "A snowball",
+   "An acorn"
+  ],
+  "answer": "An acorn",
+  "difficulty": 1,
+  "why": "The squirrel never says a word, and his squeaks come from the first film's own director.",
+  "source": "https://en.wikipedia.org/wiki/Scrat",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-09",
+  "theme": "Movies and TV",
+  "q": "Which skyscraper does King Kong climb in the 1933 film?",
+  "options": [
+   "Chrysler Building",
+   "Empire State Building",
+   "Flatiron Building",
+   "Woolworth Building"
+  ],
+  "answer": "Empire State Building",
+  "difficulty": 1,
+  "why": "The mighty ape was really a small model, under two feet tall and covered in rabbit fur.",
+  "source": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-10",
+  "theme": "Movies and TV",
+  "q": "Which children's game does the giant doll lead in Squid Game?",
+  "options": [
+   "Duck, Duck, Goose",
+   "Musical Chairs",
+   "Red Light, Green Light",
+   "Simon Says"
+  ],
+  "answer": "Red Light, Green Light",
+  "difficulty": 1,
+  "why": "She was inspired by a girl from the covers of South Korean school books of the 1970s.",
+  "source": "https://en.wikipedia.org/wiki/Squid_Game",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-11",
+  "theme": "Movies and TV",
+  "q": "What is the Iron Throne in Game of Thrones made of?",
+  "options": [
+   "Anchors",
+   "Horseshoes",
+   "Shields",
+   "Swords"
+  ],
+  "answer": "Swords",
+  "difficulty": 1,
+  "why": "In the story, a conqueror took them from his beaten enemies and let a dragon melt them together.",
+  "source": "https://en.wikipedia.org/wiki/Iron_Throne_(A_Song_of_Ice_and_Fire)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-12",
+  "theme": "Movies and TV",
+  "q": "What does the time machine in Doctor Who look like?",
+  "options": [
+   "A grandfather clock",
+   "A hot air balloon",
+   "A police box",
+   "A red bus"
+  ],
+  "answer": "A police box",
+  "difficulty": 1,
+  "why": "It is meant to disguise itself wherever it lands, but the camouflage circuit is broken.",
+  "source": "https://en.wikipedia.org/wiki/TARDIS",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-13",
+  "theme": "Movies and TV",
+  "q": "What is Thing in The Addams Family?",
+  "options": [
+   "A bat",
+   "A ghost",
+   "A hand",
+   "A talking plant"
+  ],
+  "answer": "A hand",
+  "difficulty": 1,
+  "why": "In the 1964 series, the same actor usually played both Thing and the gloomy butler, Lurch.",
+  "source": "https://en.wikipedia.org/wiki/Thing_(The_Addams_Family)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-14",
+  "theme": "Movies and TV",
+  "q": "What is hidden in five of Willy Wonka's chocolate bars?",
+  "options": [
+   "Diamond rings",
+   "Golden tickets",
+   "Magic beans",
+   "Silver keys"
+  ],
+  "answer": "Golden tickets",
+  "difficulty": 1,
+  "why": "An oatmeal company paid for the 1971 film because it wanted to launch a candy bar.",
+  "source": "https://en.wikipedia.org/wiki/Willy_Wonka_%26_the_Chocolate_Factory",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-15",
+  "theme": "Movies and TV",
+  "q": "Which country does Paddington Bear come from?",
+  "options": [
+   "Brazil",
+   "Canada",
+   "India",
+   "Peru"
+  ],
+  "answer": "Peru",
+  "difficulty": 1,
+  "why": "His creator first picked Africa, until his agent pointed out that there are no bears there.",
+  "source": "https://en.wikipedia.org/wiki/Paddington_Bear",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-16",
+  "theme": "Movies and TV",
+  "q": "Whose museum steps does Rocky run up in the 1976 film?",
+  "options": [
+   "Boston's",
+   "Chicago's",
+   "New York's",
+   "Philadelphia's"
+  ],
+  "answer": "Philadelphia's",
+  "difficulty": 1,
+  "why": "It was one of the first big films to use a camera mount that stays smooth on stairs.",
+  "source": "https://en.wikipedia.org/wiki/Rocky_Steps",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-17",
+  "theme": "Movies and TV",
+  "q": "What do players ride in Harry Potter's Quidditch?",
+  "options": [
+   "Broomsticks",
+   "Dragons",
+   "Flying carpets",
+   "Winged horses"
+  ],
+  "answer": "Broomsticks",
+  "difficulty": 1,
+  "why": "Fans play a real version on foot, and in 2022 they renamed their sport quadball.",
+  "source": "https://en.wikipedia.org/wiki/Quidditch",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-18",
+  "theme": "Movies and TV",
+  "q": "What object hops across Pixar's opening logo?",
+  "options": [
+   "A desk lamp",
+   "A rubber duck",
+   "A toaster",
+   "A toy robot"
+  ],
+  "answer": "A desk lamp",
+  "difficulty": 1,
+  "why": "John Lasseter modeled it on his own lamp, with the proportions of a coworker's toddler.",
+  "source": "https://en.wikipedia.org/wiki/Luxo_Jr._(character)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-19",
+  "theme": "Movies and TV",
+  "q": "Which candy lures E.T. out to Elliott's house?",
+  "options": [
+   "Jelly Beans",
+   "M&M's",
+   "Reese's Pieces",
+   "Skittles"
+  ],
+  "answer": "Reese's Pieces",
+  "difficulty": 2,
+  "why": "The company behind another famous candy said no, fearing that the alien would scare children.",
+  "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "M&M's"
+ },
+ {
+  "id": "screen-20",
+  "theme": "Movies and TV",
+  "q": "What gave George Lucas the idea for Chewbacca?",
+  "options": [
+   "A circus bear",
+   "A gorilla suit",
+   "A shaggy rug",
+   "His dog"
+  ],
+  "answer": "His dog",
+  "difficulty": 2,
+  "why": "The big pet rode beside him in the car like a copilot, and her name was Indiana.",
+  "source": "https://en.wikipedia.org/wiki/Chewbacca",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-21",
+  "theme": "Movies and TV",
+  "q": "What did the crew of Jaws call their mechanical shark?",
+  "options": [
+   "Barney",
+   "Bruce",
+   "Duke",
+   "Walter"
+  ],
+  "answer": "Bruce",
+  "difficulty": 2,
+  "why": "It was a joke about Steven Spielberg's lawyer, who had the same first name.",
+  "source": "https://en.wikipedia.org/wiki/Jaws_(film)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-22",
+  "theme": "Movies and TV",
+  "q": "How quickly was the first Oscars ceremony over in 1929?",
+  "options": [
+   "15 minutes",
+   "3 hours",
+   "40 minutes",
+   "90 minutes"
+  ],
+  "answer": "15 minutes",
+  "difficulty": 2,
+  "why": "There was little suspense, because the winners had been announced three months earlier.",
+  "source": "https://en.wikipedia.org/wiki/1st_Academy_Awards",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-23",
+  "theme": "Movies and TV",
+  "q": "What was special about Walt Disney's Oscar for Snow White?",
+  "options": [
+   "It came with seven tiny ones",
+   "It could play music",
+   "It was made of glass",
+   "It was shaped like an apple"
+  ],
+  "answer": "It came with seven tiny ones",
+  "difficulty": 2,
+  "why": "Shirley Temple, only ten years old, handed him the whole set of eight.",
+  "source": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-24",
+  "theme": "Movies and TV",
+  "q": "What was surprising about the first movie Lassie?",
+  "options": [
+   "She was afraid of water",
+   "She was completely deaf",
+   "She was half wolf",
+   "She was played by a male"
+  ],
+  "answer": "She was played by a male",
+  "difficulty": 2,
+  "why": "His name was Pal, and he was the first in a long line of dogs to play her.",
+  "source": "https://en.wikipedia.org/wiki/Pal_(dog)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-25",
+  "theme": "Movies and TV",
+  "q": "What did the first official American TV ad sell in 1941?",
+  "options": [
+   "Cars",
+   "Cigarettes",
+   "Soap",
+   "Watches"
+  ],
+  "answer": "Watches",
+  "difficulty": 2,
+  "why": "For one minute, viewers waiting for a baseball game simply saw a clock face ticking.",
+  "source": "https://en.wikipedia.org/wiki/Bulova",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-26",
+  "theme": "Movies and TV",
+  "q": "Which of these lines is never said in Casablanca?",
+  "options": [
+   "\"Here's looking at you, kid\"",
+   "\"Play it again, Sam\"",
+   "\"Round up the usual suspects\"",
+   "\"We'll always have Paris\""
+  ],
+  "answer": "\"Play it again, Sam\"",
+  "difficulty": 2,
+  "why": "What Ilsa really asks the piano player for is to play it once, for old times' sake.",
+  "source": "https://en.wikipedia.org/wiki/Casablanca_(film)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-27",
+  "theme": "Movies and TV",
+  "q": "What was the Hollywood Sign first built to advertise?",
+  "options": [
+   "A film studio",
+   "A housing development",
+   "A movie premiere",
+   "A theme park"
+  ],
+  "answer": "A housing development",
+  "difficulty": 2,
+  "why": "It read Hollywoodland back then, and the last four letters came down in 1949.",
+  "source": "https://en.wikipedia.org/wiki/Hollywood_Sign",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A film studio"
+ },
+ {
+  "id": "screen-28",
+  "theme": "Movies and TV",
+  "q": "What rescued Toy Story 2 after its files were wiped?",
+  "options": [
+   "A copy at someone's home",
+   "A fan's pirate copy",
+   "A police raid",
+   "A retired hacker"
+  ],
+  "answer": "A copy at someone's home",
+  "difficulty": 2,
+  "why": "A technical director had been working from her house to be near her new baby.",
+  "source": "https://en.wikipedia.org/wiki/Toy_Story_2",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-29",
+  "theme": "Movies and TV",
+  "q": "What is the Wilhelm, a sound reused in many films?",
+  "options": [
+   "A creaking door",
+   "A scream",
+   "A thunderclap",
+   "A train whistle"
+  ],
+  "answer": "A scream",
+  "difficulty": 2,
+  "why": "It was first recorded for a 1951 scene in which an alligator grabs a soldier.",
+  "source": "https://en.wikipedia.org/wiki/Wilhelm_scream",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-30",
+  "theme": "Movies and TV",
+  "q": "Where did the old gangster film in Home Alone come from?",
+  "options": [
+   "A 1930s cinema hit",
+   "A lost TV series",
+   "A student film contest",
+   "The crew made it up"
+  ],
+  "answer": "The crew made it up",
+  "difficulty": 2,
+  "why": "They shot it in a single day, in black and white, with props from the 1940s.",
+  "source": "https://en.wikipedia.org/wiki/Home_Alone",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A 1930s cinema hit"
+ },
+ {
+  "id": "screen-31",
+  "theme": "Movies and TV",
+  "q": "Which trade did Harrison Ford work in before Star Wars?",
+  "options": [
+   "Baking",
+   "Carpentry",
+   "Plumbing",
+   "Tailoring"
+  ],
+  "answer": "Carpentry",
+  "difficulty": 2,
+  "why": "He taught himself to support his young family, and his customers included famous writers.",
+  "source": "https://en.wikipedia.org/wiki/Harrison_Ford",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-32",
+  "theme": "Movies and TV",
+  "q": "What did SpongeBob's creator teach before making cartoons?",
+  "options": [
+   "Cooking",
+   "Marine biology",
+   "Music",
+   "Swimming"
+  ],
+  "answer": "Marine biology",
+  "difficulty": 2,
+  "why": "He drew a comic about tide pools for his students, and its cohost was Bob the Sponge.",
+  "source": "https://en.wikipedia.org/wiki/Stephen_Hillenburg",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-33",
+  "theme": "Movies and TV",
+  "q": "What was the real James Bond, who gave 007 his name?",
+  "options": [
+   "A bird expert",
+   "A navy spy",
+   "A race car driver",
+   "A tailor"
+  ],
+  "answer": "A bird expert",
+  "difficulty": 2,
+  "why": "Ian Fleming, a keen bird watcher, found the name on a book and liked how plain it sounded.",
+  "source": "https://en.wikipedia.org/wiki/James_Bond_(ornithologist)",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A navy spy"
+ },
+ {
+  "id": "screen-34",
+  "theme": "Movies and TV",
+  "q": "What was recorded to make Darth Vader's breathing?",
+  "options": [
+   "A bicycle pump",
+   "A sleeping bear",
+   "A vacuum cleaner",
+   "Scuba gear"
+  ],
+  "answer": "Scuba gear",
+  "difficulty": 2,
+  "why": "That creepy sound is even a registered trademark in the United States.",
+  "source": "https://en.wikipedia.org/wiki/Darth_Vader",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-35",
+  "theme": "Movies and TV",
+  "q": "What do Monty Python's knights use in place of horses?",
+  "options": [
+   "Coconut shells",
+   "Pogo sticks",
+   "Shopping carts",
+   "Wooden cows"
+  ],
+  "answer": "Coconut shells",
+  "difficulty": 2,
+  "why": "Real horses cost too much, so the team borrowed an old radio trick for hoof sounds.",
+  "source": "https://en.wikipedia.org/wiki/Monty_Python_and_the_Holy_Grail",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-36",
+  "theme": "Movies and TV",
+  "q": "Whose feathers cover the Big Bird costume?",
+  "options": [
+   "Chickens'",
+   "Ostriches'",
+   "Swans'",
+   "Turkeys'"
+  ],
+  "answer": "Turkeys'",
+  "difficulty": 2,
+  "why": "The makers of Sesame Street are picky, and reportedly reject about nine out of ten feathers.",
+  "source": "https://en.wikipedia.org/wiki/Big_Bird",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Ostriches'"
+ },
+ {
+  "id": "screen-37",
+  "theme": "Movies and TV",
+  "q": "What was Woody in the first draft of Toy Story?",
+  "options": [
+   "A nutcracker",
+   "A tin soldier",
+   "A ventriloquist's dummy",
+   "A wind-up monkey"
+  ],
+  "answer": "A ventriloquist's dummy",
+  "difficulty": 2,
+  "why": "In that version he was the villain, and he bullied the other toys until they fought back.",
+  "source": "https://en.wikipedia.org/wiki/Woody_(Toy_Story)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-38",
+  "theme": "Movies and TV",
+  "q": "Which mask did the first Halloween film repaint for its killer?",
+  "options": [
+   "Captain Kirk",
+   "Elvis Presley",
+   "Frankenstein's monster",
+   "Richard Nixon"
+  ],
+  "answer": "Captain Kirk",
+  "difficulty": 2,
+  "why": "The crew bought it in a shop, widened the eyeholes and sprayed it white.",
+  "source": "https://en.wikipedia.org/wiki/Michael_Myers_(Halloween)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-39",
+  "theme": "Movies and TV",
+  "q": "What forced the first Tin Man actor out of The Wizard of Oz?",
+  "options": [
+   "A broken leg",
+   "A pay dispute",
+   "A studio fire",
+   "His metallic makeup"
+  ],
+  "answer": "His metallic makeup",
+  "difficulty": 3,
+  "why": "Its aluminum dust coated his lungs, so the next actor got a safer paste.",
+  "source": "https://en.wikipedia.org/wiki/Buddy_Ebsen",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-40",
+  "theme": "Movies and TV",
+  "q": "What were the Oscar statuettes made of during World War Two?",
+  "options": [
+   "Carved wood",
+   "Colored glass",
+   "Melted coins",
+   "Painted plaster"
+  ],
+  "answer": "Painted plaster",
+  "difficulty": 3,
+  "why": "Metal was scarce for three years, and winners could swap theirs for a real one later.",
+  "source": "https://en.wikipedia.org/wiki/Academy_Awards",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Carved wood"
+ },
+ {
+  "id": "screen-41",
+  "theme": "Movies and TV",
+  "q": "How do Simpsons scripts usually write Homer's famous D'oh?",
+  "options": [
+   "Angry burp",
+   "Annoyed grunt",
+   "Loud sigh",
+   "Stupid noise"
+  ],
+  "answer": "Annoyed grunt",
+  "difficulty": 3,
+  "why": "The actor based the sound on an old comedy star, Jimmy Finlayson, who used it in 1929.",
+  "source": "https://en.wikipedia.org/wiki/D%27oh!",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "Loud sigh"
+ },
+ {
+  "id": "screen-42",
+  "theme": "Movies and TV",
+  "q": "What was Mickey Mouse almost called?",
+  "options": [
+   "Marvin",
+   "Maximilian",
+   "Montgomery",
+   "Mortimer"
+  ],
+  "answer": "Mortimer",
+  "difficulty": 3,
+  "why": "Walt Disney had already chosen the name when his wife Lillian talked him out of it.",
+  "source": "https://en.wikipedia.org/wiki/Mickey_Mouse",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-43",
+  "theme": "Movies and TV",
+  "q": "What makes the time machine noise in Doctor Who?",
+  "options": [
+   "A key on piano strings",
+   "A saw on a metal pipe",
+   "A spoon on a radiator",
+   "A whistle in a bathtub"
+  ],
+  "answer": "A key on piano strings",
+  "difficulty": 3,
+  "why": "The key opened the home of the sound man's mother, and he later changed the tape speed.",
+  "source": "https://en.wikipedia.org/wiki/TARDIS",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-44",
+  "theme": "Movies and TV",
+  "q": "What was the very first Kermit puppet made from?",
+  "options": [
+   "A bath towel",
+   "A pool table cover",
+   "A tennis bag",
+   "An old coat"
+  ],
+  "answer": "An old coat",
+  "difficulty": 3,
+  "why": "It belonged to Jim Henson's mother, and the eyes were two halves of a ping pong ball.",
+  "source": "https://en.wikipedia.org/wiki/Kermit_the_Frog",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-45",
+  "theme": "Movies and TV",
+  "q": "Which famous scientist's features helped shape Yoda's face?",
+  "options": [
+   "Albert Einstein",
+   "Charles Darwin",
+   "Isaac Newton",
+   "Stephen Hawking"
+  ],
+  "answer": "Albert Einstein",
+  "difficulty": 3,
+  "why": "The puppet maker mixed them with his own, hoping they would make the character look wise.",
+  "source": "https://en.wikipedia.org/wiki/Yoda",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-46",
+  "theme": "Movies and TV",
+  "q": "What is A113, a code hidden in almost every Pixar movie?",
+  "options": [
+   "A classroom",
+   "A computer",
+   "A highway exit",
+   "A parking space"
+  ],
+  "answer": "A classroom",
+  "difficulty": 3,
+  "why": "Many top animators studied there in California, and they sneak the number in as a joke.",
+  "source": "https://en.wikipedia.org/wiki/A113",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A computer"
+ },
+ {
+  "id": "screen-47",
+  "theme": "Movies and TV",
+  "q": "What is the Emmy Award named after?",
+  "options": [
+   "A TV camera tube",
+   "A founder's daughter",
+   "A radio station",
+   "A silent film star"
+  ],
+  "answer": "A TV camera tube",
+  "difficulty": 3,
+  "why": "Engineers called the part an Immy, and the name was softened to suit the female statue.",
+  "source": "https://en.wikipedia.org/wiki/Emmy_Awards",
+  "checked": "2026-12-23",
+  "hard_to_guess": true,
+  "common_wrong": "A founder's daughter"
+ },
+ {
+  "id": "screen-48",
+  "theme": "Movies and TV",
+  "q": "When were movie trailers originally shown?",
+  "options": [
+   "After the film",
+   "At the interval",
+   "In shop windows",
+   "On the radio"
+  ],
+  "answer": "After the film",
+  "difficulty": 3,
+  "why": "They trailed behind it, which gave them their name, but people kept leaving too early.",
+  "source": "https://en.wikipedia.org/wiki/Trailer_(promotion)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-49",
+  "theme": "Movies and TV",
+  "q": "What inspired the Vulcan hand salute in Star Trek?",
+  "options": [
+   "A Jewish blessing",
+   "A chess signal",
+   "A sailors' greeting",
+   "A scout sign"
+  ],
+  "answer": "A Jewish blessing",
+  "difficulty": 3,
+  "why": "Leonard Nimoy, who played Mr. Spock, had seen it in a synagogue as a boy.",
+  "source": "https://en.wikipedia.org/wiki/Vulcan_salute",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ },
+ {
+  "id": "screen-50",
+  "theme": "Movies and TV",
+  "q": "What was rubbed on bass strings to make Godzilla's roar?",
+  "options": [
+   "A leather glove",
+   "A rubber boot",
+   "A wet sponge",
+   "A wooden spoon"
+  ],
+  "answer": "A leather glove",
+  "difficulty": 3,
+  "why": "The recording was then played back slowly, which made it sound like a huge beast.",
+  "source": "https://en.wikipedia.org/wiki/Godzilla_(1954_film)",
+  "checked": "2026-12-23",
+  "hard_to_guess": false
+ }
+]
