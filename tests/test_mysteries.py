@@ -178,7 +178,6 @@ def test_upload_refuses_the_hours_around_a_quiz_slot(monkeypatch):
 
 
 def test_workflow_saves_state_even_when_an_upload_fails():
-    import yaml
-    steps = yaml.safe_load((ROOT / ".github/workflows/mystery.yml").read_text())["jobs"]["make"]["steps"]
-    save = next(s for s in steps if s.get("name") == "Save state"); assert save["if"].startswith("always() &&")
-    assert "'main'" in steps[0]["with"]["ref"]  # a re-run must see what the first try already uploaded
+    y = (ROOT / ".github/workflows/mystery.yml").read_text(); save = y[y.index("- name: Save state"):]  # no yaml module in the CI job
+    assert re.search(r"^        if: always\(\) && env.UPLOAD == 'true'", save, re.M)
+    assert re.search(r"actions/checkout@v4\n +with: \{ref: .*'main'", y)  # a re-run must see what the first try already uploaded
