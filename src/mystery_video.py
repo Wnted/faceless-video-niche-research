@@ -1,6 +1,6 @@
 """Museum of True Oddities: deduction mysteries as video (data/mysteries.json, proven by products/mystery_gen.py).
 
-Long-form (1920x1080, 10-14 min): 6 cases. Story, clues read aloud, 20 s to think with two graded hints, then the case board
+Long-form (1920x1080, 10-14.8 min, under the 15 min limit): 6 cases. Story, clues read aloud, 20 to 30 s to think with two graded hints, then the case board
 fills in step by step (exactly the solver's steps), the culprit, and the true fact behind the exhibit.
 Short (1080x1920, 50-75 s): one easy case, solved and explained in the same video. The answer is never held back.
 Test format, manual dispatch only (.github/workflows/mystery.yml): no schedule, no bandit arm.
@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "products")
 import anim as A
 import mystery_gen as G
 import render as R
+import say_map
 import sfx as SFX
 
 FPS, SR = 24, R.SR
@@ -30,8 +31,8 @@ VIDEOS = {"short": ROOT / "state" / "videos.json", "long": ROOT / "state" / "vid
 LONG_IDS = ["coffee", "wombat", "leech", "pitch", "ducks", "turk"]  # easy -> hard; no overlap with the Shorts
 SHORT_IDS = ["owney", "moth", "bulb"]
 FORMATS = {"short": "mystery", "long": "mystery_long"}  # arms.format in the upload records
-THINK = {"long": 20.0, "short": 5.0}
-HINT_AT = (8.0, 14.0)  # long only: hint 1 and 2 appear while the clock runs
+THINK = {"easy": 20.0, "medium": 25.0, "hard": 30.0, "short": 5.0}  # four people in four rooms need longer than three in three
+HINT_AT = (0.4, 0.7)  # long only: hint 1 and 2 appear at this share of the clock
 WALL_T, WALL_B = (30, 52, 58), (13, 24, 29)
 CARD, INK, BRASS, GREEN = (245, 236, 215), (33, 30, 28), (222, 172, 74), (46, 146, 92)
 ROOM_C, OFF, OFF_T, RED = (200, 224, 230), (44, 62, 68), (122, 142, 147), (206, 74, 58)
@@ -57,8 +58,12 @@ RULES = {  # spoken before the clues: everything the clues rely on. tests/test_m
 THINK_SAY = ["Twenty seconds. Pause if you want longer.", "Your turn. Two hints are coming.", "The clock is running.", "Over to you.", "Pause here if you need to.", "Last one."]
 WITNESS_SAY = "Find the mistaken witness first."
 SOLVE_SAY = ["Here is how it falls into place.", "Time. Let us work it out.", "Right, pencils down.", "Let us see how you did.", "Time is up.", "And here is the way through."]
-INTRO = ["Welcome to the Museum of True Oddities.", "The staff are invented. The exhibits are inspired by real things.",
-         "Six small mysteries, from easy to hard. Can you name the culprit before I do?"]
+INTRO = ["Six small crimes in one museum. Can you name the culprit before I do?", "Every clue you need will be on the screen, and it gets harder each time.",
+         "The staff are invented. The exhibits are inspired by real things."]
+HOOK = {  # first spoken line of a Short: the challenge, with the three suspects on screen
+    "owney": "Which of these three climbed up to our postal dog last night?",
+    "moth": "Who pranked our guest book? One of these three did.",
+    "bulb": "One of these three switched off a lamp that must never go out."}
 OUTRO = ["That was the last case. Which one fooled you?", "Tell me in the comments, and count your culprits out of six."]
 
 
@@ -71,6 +76,9 @@ def _hand(size):
     try: f.set_variation_by_axes([700])
     except Exception: pass
     return f
+
+
+def think_time(case, long): return THINK[case["difficulty"] if long else "short"]
 
 
 def who(case):
@@ -169,8 +177,12 @@ def draw_exhibit(cid):
         d.rounded_rectangle((250, 40, 350, 150), 16, fill=(150, 116, 60)); [d.line((250, y, 350, y), fill=dk, width=6) for y in (70, 96, 122)]
         d.ellipse((180, 130, 420, 430), fill=(255, 224, 150)); d.polygon([(286, 424), (314, 424), (300, 462)], fill=(255, 224, 150)); d.line([(270, 150), (250, 300), (280, 350), (300, 280), (320, 350), (350, 300), (330, 150)], fill=(226, 104, 30), width=8, joint="curve")
     elif cid == "leech":
-        d.ellipse((60, 430, 540, 550), fill=(116, 82, 50)); [d.rounded_rectangle((x - 34, 280, x + 34, 470), 14, fill=(196, 224, 226), outline=(120, 160, 164), width=5) for x in (110, 205, 300, 395, 490)]
-        for x, k in ((110, 0), (205, 40), (300, 80), (395, 30), (490, 60)): d.line([(x - 10, 450 - k), (x + 10, 425 - k), (x - 8, 400 - k)], fill=(70, 50, 44), width=16, joint="curve"); d.line((x, 280, 300 + (x - 300) * 0.4, 180), fill=BRASS, width=6)
+        d.ellipse((20, 420, 580, 560), fill=(116, 82, 50))  # twelve bottles, as the fact text says: six behind, six in front
+        for n in range(12):
+            back = n < 6; x = 95 + n * 82 if back else 65 + (n - 6) * 94; y0, y1, w = (266, 400, 27) if back else (330, 505, 33); up = (n * 37) % 70
+            d.line((x, y0, 300 + (x - 300) * 0.4, 180), fill=BRASS, width=5)
+            d.rounded_rectangle((x - w, y0, x + w, y1), 12, fill=(170, 202, 206) if back else (196, 224, 226), outline=(120, 160, 164), width=5)
+            b = y1 - 14 - up; d.line([(x - 9, b), (x + 9, b - 20), (x - 7, b - 42)], fill=(70, 50, 44), width=13, joint="curve")
         d.pieslice((200, 60, 400, 290), 180, 360, fill=BRASS); d.rectangle((190, 170, 410, 194), fill=R.darken(BRASS, 0.2)); d.ellipse((282, 186, 318, 222), fill=dk)
     elif cid == "voynich":
         d.polygon([(50, 150), (300, 190), (300, 510), (50, 460)], fill=(232, 212, 166)); d.polygon([(550, 150), (300, 190), (300, 510), (550, 460)], fill=(220, 198, 150))
@@ -196,7 +208,7 @@ def draw_exhibit(cid):
         d.rounded_rectangle((70, 330, 530, 560), 12, fill=dk); [d.rounded_rectangle((x, 356, x + 130, 540), 8, fill=br) for x in (90, 236, 382)]; [d.ellipse((x, 440, x + 14, 454), fill=BRASS) for x in (200, 346, 390)]
         for i in range(8):
             for j in range(2): d.polygon([(110 + i * 48 + j * 0, 330 - j * 26), (158 + i * 48, 330 - j * 26), (158 + i * 46, 304 - j * 26), (112 + i * 46, 304 - j * 26)], fill=CARD if (i + j) % 2 else INK)
-        d.rounded_rectangle((250, 130, 370, 280), 40, fill=(140, 50, 50)); d.ellipse((264, 50, 356, 150), fill=(214, 168, 130)); d.ellipse((282, 92, 296, 106), fill=INK); d.ellipse((324, 92, 338, 106), fill=INK); d.line((360, 180, 440, 250), fill=(140, 50, 50), width=30); d.polygon([(430, 214), (454, 214), (462, 284), (422, 284)], fill=CARD); d.ellipse((426, 186, 458, 218), fill=CARD)
+        d.rounded_rectangle((250, 130, 370, 280), 40, fill=(140, 50, 50)); d.ellipse((264, 50, 356, 150), fill=(214, 168, 130)); d.ellipse((242, 14, 378, 86), fill=CARD); [d.arc((242 + 14 * j, 14 - 6 * j, 378 + 14 * j, 110 - 6 * j), 110, 250, fill=(206, 188, 148), width=5) for j in range(4)]; d.polygon([(300, 46), (322, 46), (330, -4), (311, -20), (292, -4)], fill=(86, 146, 120)); d.ellipse((297, 34, 325, 62), fill=BRASS); d.ellipse((282, 92, 296, 106), fill=INK); d.ellipse((324, 92, 338, 106), fill=INK); d.line((360, 180, 440, 250), fill=(140, 50, 50), width=30); d.polygon([(430, 214), (454, 214), (462, 284), (422, 284)], fill=CARD); d.ellipse((426, 186, 458, 218), fill=CARD)
     elif cid == "dodeca":
         o = _poly(300, 310, 220, 10, -math.pi / 2); i = _poly(300, 310, 130, 5, -math.pi / 2); d.polygon(o, fill=(108, 128, 96)); d.polygon(i, fill=(140, 158, 120))
         for k in range(5): d.line([i[k], o[k * 2]], fill=(70, 86, 62), width=8); d.line([i[k], i[(k + 1) % 5]], fill=(70, 86, 62), width=8)
@@ -224,6 +236,13 @@ def wall(w, h):
 
 
 @lru_cache(None)
+def flashlight(size):
+    """Soft round light spot (paste mask)."""
+    m = Image.new("L", (size, size), 0); q = size // 5; ImageDraw.Draw(m).ellipse((q, q, size - q, size - q), fill=62)
+    return m.filter(ImageFilter.GaussianBlur(size // 14))
+
+
+@lru_cache(None)
 def vitrine(size, label):
     """Glass display case with a handwritten placard (exhibit is pasted separately so it can sway)."""
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0)); d = ImageDraw.Draw(im); s = size
@@ -244,9 +263,9 @@ class Look:
         if self.long:
             self.board = (50, 122, 1190, 800); self.name_w = 210; self.answer = (50, 812, 1190, 882); self.links = (50, 894, 1190, 946)
             self.clues = (1225, 122, 1872, 946); self.cap = (50, 956, 1872, 1064); self.cap_f, self.clue_f, self.chip_f, self.tag_f = 42, 40, 36, 24
-        else:
+        else:  # clues and captions end at 960: the like and comment buttons cover the right edge
             self.board = (50, 306, 1030, 894); self.name_w = 180; self.answer = (50, 906, 1030, 984); self.links = None
-            self.clues = (50, 996, 1030, 1374); self.cap = (50, 1386, 1030, 1592); self.cap_f, self.clue_f, self.chip_f, self.tag_f = 54, 40, 38, 30
+            self.clues = (50, 996, 960, 1374); self.cap = (50, 1386, 960, 1592); self.cap_f, self.clue_f, self.chip_f, self.tag_f = 54, 40, 38, 34
 
 
 def text_box(d, box, text, weight, size, fill, max_lines, center=True, min_size=28, gap=1.2):
@@ -366,15 +385,16 @@ def plan_case(case, k, say, idx, total):
     def fx(name, at=0.0): say.fx.append((say.t + at, name))
 
     story = sentences(case["short_story"])
+    if not k.long: talk("hook", HOOK[case["id"]], 0.2)
     if k.long: fx("whoosh"); talk("title", f"Case {idx + 1}. {case['title']}.", 0.5)
     for i, s in enumerate(story): talk("story", s, 0.18 if i < len(story) - 1 else 0.35, i=i)
     fx("whoosh"); [talk("rule", x, 0.2) for x in sentences(RULES[case["id"]])]
     for i, c in enumerate(case["clues"]):
         fx("pop1"); talk("clue", c["text"].replace(' says: "', ' says, "'), 0.4 if k.long else 0.15, i=i)
-    q = f"{who(case)} {WITNESS_SAY if case['statements'] else THINK_SAY[idx]}" if k.long else "Who did it? Five seconds."
-    d = say(q); T = THINK["long" if k.long else "short"]
+    q = f"{who(case)} {WITNESS_SAY if case['statements'] else THINK_SAY[idx]}" if k.long else "Who did it? Pause now, or take five seconds."
+    d = say(q); T = think_time(case, k.long)
     for s in range(int(T) - 5, int(T)): say.fx.append((say.t + d + s, "tick" if s < T - 1 else "tick_hi"))
-    if k.long: [say.fx.append((say.t + d + h, "pop3")) for h in HINT_AT]
+    if k.long: [say.fx.append((say.t + d + h * T, "pop3")) for h in HINT_AT]
     seg("think", d + T, text=q, lead=d, T=T)
     if k.long: talk("solve", SOLVE_SAY[idx], 0.3)
     for i, tx in enumerate(texts):
@@ -397,6 +417,8 @@ class Say:
 
     def __call__(self, text):
         if self.tts is None: return 0.25 + len(text.split()) / SAY_WORDS
+        text = re.sub(r"\b[A-Z]{3,}\b", lambda m: m[0].capitalize(), text)  # GOOD BOY was spelled out: "B O Y"
+        text = re.sub(r"\bof (1[5-9]\d\d)\b", lambda m: "of " + say_map.year(m[1]), text)  # "the Exhibition of 1851": say_map reads it as a count
         a = self.tts(re.sub(r"\bA\.M\.|[\"]", "", text), VOICE); r = R._rms_db(a) if len(a) else -99
         if r > -60: a = a * 10 ** ((R.VOICE_RMS_DB - r) / 20)
         self.clips.append((self.t + 0.08, a)); return len(a) / SR + 0.08
@@ -405,12 +427,11 @@ class Say:
 def plan(cases, k, tts):
     say = Say(tts); segs = []; marks = []
     if k.long:
-        for i, s in enumerate(INTRO): d = say(s); segs.append(dict(kind="intro", dur=d + 0.3, text=s, i=i, cases=cases)); say.t += d + 0.3
-        marks.append((0.0, "Intro"))
+        for i, s in enumerate(INTRO): d = say(s); segs.append(dict(kind="intro", dur=d + 0.3, text=s, i=i, cases=cases)); say.t += d + 0.3  # the first chapter must start at 0:00 and last 10 s: the short intro belongs to case 1
     for i, c in enumerate(cases):
-        marks.append((say.t, f"Case {i + 1}: {c['title']} ({c['difficulty']})")); segs += plan_case(c, k, say, i, len(cases))
+        marks.append((say.t if i else 0.0, f"Case {i + 1}: {c['title']} ({c['difficulty']})")); segs += plan_case(c, k, say, i, len(cases))
     if k.long:
-        for i, s in enumerate(OUTRO): d = say(s); segs.append(dict(kind="outro", dur=d + (0.3 if i < len(OUTRO) - 1 else 5.0), text=s, i=i, cases=cases)); say.t += segs[-1]["dur"]
+        for i, s in enumerate(OUTRO): d = say(s); segs.append(dict(kind="outro", dur=d + (0.3 if i < len(OUTRO) - 1 else 3.5), text=s, i=i, cases=cases)); say.t += segs[-1]["dur"]
     t = 0.0
     for s in segs: s["start"] = t; t += s["dur"]
     return segs, marks, say, t
@@ -429,7 +450,8 @@ class Painter:
             d.rounded_rectangle((w, 40, w + 170, 86), 23, fill=col); d.text((w + 85, 63), c["difficulty"].upper(), font=R.font("Black", 28), fill=INK, anchor="mm")
             for i in range(self.N): d.ellipse((1872 - (self.N - i) * 36, 52, 1872 - (self.N - i) * 36 + 22, 74), fill=BRASS if i <= seg["idx"] else (52, 74, 80))
         else:
-            text_box(d, (60, 150, 870 if seg["kind"] == "think" else 1020, 296), "Who did it?".upper() if seg["kind"] == "think" else c["title"].upper(), "Black", 76, BRASS, 2, min_size=50, gap=1.06)
+            t = "WHO DID IT?" if seg["kind"] == "think" else who(c).upper(); size = next((q for q in range(76, 55, -2) if R.font("Black", q).getlength(t) <= 960), 76)  # one line if it fits
+            text_box(d, (60, 150, 870 if seg["kind"] == "think" else 1020, 296), t, "Black", size, BRASS, 2, min_size=50, gap=1.06)
 
     def caption(self, im, text, color=(255, 255, 255), box=None):
         k = self.k; b = box or k.cap; d = ImageDraw.Draw(im); d.rounded_rectangle((b[0] - 8, b[1], b[2] + 4, b[3]), 18, fill=(10, 18, 22))
@@ -496,7 +518,7 @@ class Painter:
         d.text((cx, ty + 640), by[s]["name"], font=R.font("Black", 100), fill=(255, 255, 255), anchor="mm")
         for j, (x, col) in enumerate(((r, ROOM_C), (o, CARD))):
             b = (900 + j * 485, 210, 1365 + j * 485, 320) if k.long else (70 + j * 480, 980, 530 + j * 480, 1090)
-            d.rounded_rectangle(b, 22, fill=col); text_box(d, (b[0] + 16, b[1], b[2] - 16, b[3]), by[x]["name"], "Black", 52, INK, 1, min_size=30)
+            d.rounded_rectangle(b, 22, fill=col); text_box(d, (b[0] + 16, b[1], b[2] - 16, b[3]), by[x]["name"][0].upper() + by[x]["name"][1:], "Black", 52, INK, 1, min_size=30)
         text_box(d, (900, 380, 1850, 880) if k.long else (60, 1130, 1020, 1580), seg["text"], "Bold", 70 if k.long else 66, (255, 255, 255), 6, min_size=44)
         return im
 
@@ -514,13 +536,13 @@ class Painter:
         for q in [q for q in self.cache if isinstance(q, tuple) and q[0] < seg["start"] - 30]: del self.cache[q]
         kd = seg["kind"]
         if kd in ("intro", "outro"): im = self.hall(seg)
-        elif kd in ("title", "story", "fact"): im = self.scene(seg)
+        elif kd in ("hook", "title", "story", "fact"): im = self.scene(seg)
         elif kd == "reveal": im = self.reveal(seg)
         elif kd == "rule": im = self.case_frame(seg, 0, ())
         elif kd == "clue": im = self.case_frame(seg, seg["i"] + 1, (seg["i"] + 1,))
         elif kd == "solve": im = self.case_frame(seg, 99, ())
         elif kd == "think":
-            c = seg["case"]; cap = c["question"] if state == 0 else f"HINT {state}: {c['hints'][state - 1]}"
+            c = seg["case"]; cap = f"HINT {state}: {c['hints'][state - 1]}" if state else c["question"] if self.k.long else seg["text"]  # Shorts: the words that are spoken
             im = self.case_frame(seg, 99, (), cap=cap, capcol=(255, 255, 255) if state == 0 else (255, 220, 140))
         else: im = self.case_frame(seg, 99, seg["uses"], after=bool(state))
         self.cache[key] = im
@@ -529,14 +551,20 @@ class Painter:
     def frame(self, seg, lt, T, total, prev):
         """One frame. prev = last frame of the previous segment (short cross-fade)."""
         k, kd = self.k, seg["kind"]; state = 0
-        if kd == "think" and k.long: state = sum(lt - seg["lead"] >= h for h in HINT_AT)
+        if kd == "think" and k.long: state = sum(lt - seg["lead"] >= h * seg["T"] for h in HINT_AT)
         if kd == "step": state = int(lt >= seg["at"] and (bool(seg["new"]) or seg["last"]))
         im = self.base(seg, state)
         if kd == "step" and state and lt < seg["at"] + 0.25: im = Image.blend(self.base(seg, 0), im, A.prog(lt, seg["at"], 0.25))
         elif prev is not None and lt < 0.22: im = Image.blend(prev, im, A.prog(lt, 0, 0.22))
         im = im.copy()
-        if kd in ("title", "story", "fact"):
-            x, y, s = self.case_pos(); e = exhibit(seg["case"]["id"], int(s * 0.68)); im.paste(e, (int(x + s * 0.16), int(y + s * 0.075 + 9 * math.sin(T * 1.7) - (0 if k.long else 110 * (1 - A.ease_out_back(A.prog(T, 0, 0.6)))))), e)
+        if kd == "hook":  # from the first frame: a flashlight sweeps over the case, a red ring jumps from suspect to suspect and the lit one pops up
+            im.paste((255, 236, 180), (int(540 + 330 * math.sin(lt * 1.9 - 0.9)) - 480, 150), flashlight(960))
+            S = seg["case"]["suspects"]; n = len(S); q = int(lt / 0.5) % n; cx = int(40 + 1000 * (q + 0.5) / n); z = int(170 + 26 * A.ease_out_back(A.prog(lt % 0.5, 0, 0.2))) // 2 * 2
+            a = avatar(S[q]["id"], z); im.paste(a, (cx - z // 2, 1492 - z), a); ImageDraw.Draw(im).ellipse((cx - z // 2 - 12, 1480 - z, cx + z // 2 + 12, 1504), outline=RED, width=14)
+        if kd in ("intro", "outro"):  # the light moves over the six exhibits
+            i = int(T / 0.6) % len(seg["cases"]); x, y = 330 + (i % 3) * 430, 180 + (i // 3) * 385; ImageDraw.Draw(im).rounded_rectangle((x + 14, y, x + 356, y + 304), 16, outline=RED, width=10)
+        if kd in ("hook", "title", "story", "fact"):
+            x, y, s = self.case_pos(); e = exhibit(seg["case"]["id"], (z := int(s * (0.68 + (0.05 * A.prog(lt, 0, seg["dur"]) if kd == "hook" else 0.05 * (1 - A.prog(lt, 0, 0.5)) if prev is not None and not k.long and kd == "story" and seg["i"] == 0 else 0))))); im.paste(e, (int(x + (s - z) / 2), int(y + s * 0.075 + 9 * math.sin(T * 1.7) - (0 if k.long else 50 * (1 - A.ease_out_back(A.prog(T, 0, 0.6)))))), e)
         if kd == "step" and state and lt < seg["at"] + 0.7:  # new matches pulse once
             d = ImageDraw.Draw(im); g = int(26 * (1 - A.prog(lt, seg["at"], 0.7)))
             for s, x in seg["new"]:
@@ -596,7 +624,7 @@ def render(cases, kind, path, tts, seed=0):
 def thumbnail(cases, path):
     im = wall(1280, 720).copy(); d = ImageDraw.Draw(im); c = cases[-1]; v = vitrine(560, c["exhibit"]); im.paste(v, (690, 80), v); e = exhibit(c["id"], 380); im.paste(e, (780, 122), e)
     d.text((60, 150), "WHO", font=R.font("Black", 170), fill=(255, 255, 255), anchor="lm", stroke_width=8, stroke_fill=INK); d.text((60, 320), "DID IT?", font=R.font("Black", 170), fill=BRASS, anchor="lm", stroke_width=8, stroke_fill=INK)
-    for i, s in enumerate(c["suspects"]): a = avatar(s["id"], 190); im.paste(a, (40 + i * 160, 470), a)
+    for i, s in enumerate(c["suspects"]): a = avatar(s["id"], 158); im.paste(a, (44 + i * 162, 490), a)
     im.save(path, quality=92)
 
 
@@ -609,11 +637,11 @@ def meta(cases, kind, mp4, total, marks, jpg=None):
     src = "\n".join(f"{c['title']}: {links(c)}" for c in cases)
     if kind == "long":
         return {**base, "thumbnail": jpg.name, "title": "Can You Solve These 6 Museum Mysteries? (Easy to Hard Logic Puzzles)", "alt_title": "6 Logic Mysteries: Find the Culprit Before the Clock Runs Out",
-                "description": "Six short deduction puzzles with fair clues, 20 seconds to think, two hints each and a full explanation. The museum and its staff are made up. The fact at the end of each case is true.\n\nChapters:\n"
+                "description": "Six short deduction puzzles with fair clues, 20 to 30 seconds to think, two hints each and a full explanation. The museum and its staff are made up. The fact at the end of each case is true.\n\nChapters:\n"
                 + "\n".join(f"{ts(t)} {n}" for t, n in marks) + "\n\nSources:\n" + src + "\n\n#logicpuzzle #mystery #brainteaser",
                 "chapters": [[round(t, 1), n] for t, n in marks], "tags": ["logic puzzle", "mystery", "deduction", "brain teaser", "riddles", "whodunit", "detective puzzle", "quiz"]}
     c = cases[0]
-    return {**base, "title": f"Who Did It? {c['title']} #shorts", "description": f"{c['question']} Four clues, five seconds, and the full solution in the video.\n\nThe true part: {c['short_fact']}\nSource: {links(c)}\n\n#logicpuzzle #mystery #shorts",
+    return {**base, "title": f"{who(c)} 4 clues, 1 culprit #shorts", "description": f"{c['question']} Four clues, five seconds, and the full solution in the video.\n\nThe true part: {c['short_fact']}\nSource: {links(c)}\n\n#logicpuzzle #mystery #shorts",
             "tags": ["logic puzzle", "mystery", "brain teaser", "riddle", "whodunit", "shorts"], "tiktok_caption": f"{c['title']}: who did it? #logicpuzzle #riddle"}
 
 
@@ -630,7 +658,7 @@ def stills(cases, kind, d):
     want = {}
     for s in segs: want[(s.get("idx", -1), s["kind"])] = s  # last segment of each kind per case
     for s in sorted(want.values(), key=lambda s: s["start"]):
-        P.frame(s, s["dur"] - 0.05 if s["kind"] != "think" else s["lead"] + 15 * (s["T"] > 9) + 1, s["start"], total, None).save(d / f"{kind}-{n:02}-{s['kind']}.png"); n += 1
+        P.frame(s, s["dur"] - 0.05 if s["kind"] != "think" else s["lead"] + (0.75 * s["T"] if s["T"] > 9 else 0) + 1, s["start"], total, None).save(d / f"{kind}-{n:02}-{s['kind']}.png"); n += 1
 
 
 def uploaded(kind):
@@ -655,13 +683,23 @@ def slot_clash(kind, now):
     return min((t for t in ts if t and t <= now + h(before)), default=None)
 
 
+def short_wait(now, vids):
+    """Why a mystery Short has to wait (or None). The quiz crons fire 2 to 11 h late, and a late one skips itself when any Short went
+    out under 5 h before: so the newest quiz slot must have its video first, and two Shorts keep catchup.GAP_H between them."""
+    import catchup
+    old = [t for c in catchup.crons_of("produce.yml") if (t := catchup.cron_next(c, now - dt.timedelta(hours=24))) and t <= now]
+    pub = [(catchup._ts(v["published"]), (v.get("arms") or {}).get("format")) for v in vids if v.get("published")]
+    if old and not any(p > max(old) and f != FORMATS["short"] for p, f in pub): return f"the quiz Short of the {max(old):%a %H:%M} UTC slot is not out yet"
+    if pub and (now - max(pub)[0]) < dt.timedelta(hours=catchup.GAP_H): return f"the last Short is under {catchup.GAP_H} h old ({max(pub)[0]:%H:%M} UTC)"
+
+
 def pick(kind, ids, allc):
     """The cases to render, or SystemExit when the set does not fit the script."""
     if bad := [i for i in ids if i not in allc]: sys.exit(f"unknown case id: {bad}; known: {sorted(allc)}")
     if len(set(ids)) != len(ids): sys.exit("a case id is listed twice")
     cases = [allc[i] for i in ids]
     if kind == "short":
-        if any("short_steps" not in c for c in cases): sys.exit("a Short needs an easy case with short_steps")
+        if any("short_steps" not in c or c["id"] not in HOOK for c in cases): sys.exit("a Short needs an easy case with short_steps and a line in HOOK")
         return cases
     cases.sort(key=lambda c: ["easy", "medium", "hard"].index(c["difficulty"]))  # stable: the given order inside a level
     if len(cases) != 6 or cases[0]["difficulty"] != "easy" or cases[-1]["difficulty"] != "hard":
@@ -677,10 +715,12 @@ def main():
     ids = [x.strip() for x in a.id.split(",") if x.strip()] or (LONG_IDS if a.kind == "long" else SHORT_IDS); cases = pick(a.kind, ids, allc)
     if a.fresh:
         if t := slot_clash(a.kind, dt.datetime.now(dt.timezone.utc)): sys.exit(f"not now: the {t:%a %H:%M} UTC quiz slot ({QUIET[a.kind][0]}) would skip itself after this upload. Try again later.")
+        if a.kind == "short" and (w := short_wait(dt.datetime.now(dt.timezone.utc), json.loads(VIDEOS["short"].read_text()))): sys.exit(f"not now: {w}. Try again later.")
         done = uploaded(a.kind) & set(ids); print("already uploaded:", sorted(done) or "none")
         if done and a.kind == "long": sys.exit("a case of this long-form is already on the channel")
         cases = [c for c in cases if c["id"] not in done]
         if not cases: sys.exit("nothing left to upload")
+        if a.kind == "short": cases = cases[:1]  # one Short per run, the next one on another day: close pairs split the views
     bad = {c["id"]: p for c in cases if (p := G.check_case(c))}
     if bad: sys.exit(f"unproven case: {bad}")
     jobs = [cases] if a.kind == "long" else [[c] for c in cases]
@@ -694,7 +734,7 @@ def main():
         name = "mystery-long" if a.kind == "long" else f"mystery-short-{j[0]['id']}"; mp4 = out / f"{name}.mp4"; jpg = None
         total, marks = render(j, a.kind, mp4, tts)
         if a.kind == "long": jpg = out / f"{name}.jpg"; thumbnail(j, jpg)
-        lo, hi = (600, 840) if a.kind == "long" else (50, 75)
+        lo, hi = (600, 890) if a.kind == "long" else (50, 75)
         if not lo <= total <= hi: print(f"::warning::{name} is {total:.0f} s, wanted {lo}-{hi}")
         (out / f"{name}.json").write_text(json.dumps(meta(j, a.kind, mp4, total, marks, jpg), indent=2))
         if a.sheet: sheet(mp4, out / f"{name}-sheet.jpg", 12 if a.kind == "long" else 3)

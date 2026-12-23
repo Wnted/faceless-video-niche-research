@@ -7,36 +7,69 @@
  "hook_text": "YOUR SPIT BOILS",
  "pattern": "what_if",
  "hook_visual": "mars surface",
+ "hook_clips": [
+  "pb:106237"
+ ],
  "claim": "On Mars the water on your tongue would boil because the air is too thin",
  "lines": [
   {
    "text": "The air on Mars has less than one percent of the pressure you're feeling now.",
    "visual": "mars surface dust",
+   "clips": [
+    "nasa:JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD",
+    "pb:10217",
+    "pb:170153"
+   ],
    "label": "UNDER 1%"
   },
   {
    "text": "At body temperature, water boils when the pressure drops below about 63 millibars. Mars has about six.",
    "visual": "boiling water",
+   "clips": [
+    "pb:199840",
+    "pb:199838",
+    "pb:208206"
+   ],
    "label": "10X TOO THIN"
   },
   {
    "text": "Doctors call it ebullism. Your saliva and your tears start to boil, even though they aren't hot.",
    "visual": "astronaut face helmet",
+   "clips": [
+    "pb:123988",
+    "pb:62150",
+    "pb:105688"
+   ],
    "label": "EBULLISM"
   },
   {
    "text": "In a vacuum, people pass out within about ten seconds. And Mars is almost a vacuum.",
    "visual": "astronaut on mars",
+   "clips": [
+    "pb:150604",
+    "pb:186198",
+    "pb:191254"
+   ],
    "label": "10 SECONDS"
   },
   {
    "text": "There's nothing to breathe either. Martian air is about 95 percent carbon dioxide.",
    "visual": "mars landscape",
+   "clips": [
+    "nasa:JPL-20210816-MSLf-0001-2160",
+    "pb:149029",
+    "pb:184344"
+   ],
    "label": "95% CO2"
   },
   {
    "text": "So the first thing every Mars traveler needs is not food. It's pressure.",
-   "visual": "mars astronaut suit"
+   "visual": "mars astronaut suit",
+   "clips": [
+    "pb:169017",
+    "pb:71654",
+    "pb:184345"
+   ]
   }
  ],
  "insight": {

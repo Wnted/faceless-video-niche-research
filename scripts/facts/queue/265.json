@@ -5,25 +5,48 @@
  "hook": "One of Saturn's moons sprays water into space.",
  "hook_text": "MOON SPRAYS WATER",
  "hook_visual": "enceladus moon plume",
+ "hook_clips": [
+  "pb:197850"
+ ],
  "claim": "Saturn's moon Enceladus sprays salty water into space",
  "lines": [
   {
    "text": "Its name is Enceladus. It's covered in ice so bright that no other moon of Saturn reflects more sunlight.",
    "visual": "enceladus moon",
+   "clips": [
+    "nasa:PIA06254",
+    "pb:145231",
+    "pb:223763"
+   ],
    "label": "ENCELADUS"
   },
   {
    "text": "Near its south pole, cracks in the ice blast water vapor and ice grains far out into space.",
-   "visual": "enceladus geysers plume"
+   "visual": "enceladus geysers plume",
+   "clips": [
+    "pb:110975",
+    "pb:95689",
+    "pb:147533"
+   ]
   },
   {
    "text": "Scientists found salt in those grains. That points to a salty ocean hiding under the ice.",
    "visual": "cassini spacecraft saturn",
+   "clips": [
+    "pb:145736",
+    "pb:89785",
+    "pb:110974"
+   ],
    "label": "SALTY OCEAN"
   },
   {
    "text": "To leave this moon for good, you need about 535 miles per hour. The gas shoots out at least twice that fast, so it never falls back.",
    "visual": "enceladus plume space",
+   "clips": [
+    "pb:8",
+    "pb:232",
+    "pb:115430"
+   ],
    "label": "2X ESCAPE SPEED"
   }
  ],

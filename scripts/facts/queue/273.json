@@ -6,30 +6,59 @@
  "hook_text": "STOP = 1,000 MPH",
  "pattern": "what_if",
  "hook_visual": "earth spinning",
+ "hook_clips": [
+  "pb:64349",
+  "pb:82651"
+ ],
  "claim": "If Earth stopped spinning suddenly everything would keep moving at up to 1,000 mph",
  "lines": [
   {
    "text": "At the equator, the ground carries you east at about 1,000 miles per hour. You just don't feel it.",
    "visual": "earth equator",
+   "clips": [
+    "pb:72298",
+    "pb:84588",
+    "pb:182161"
+   ],
    "label": "1,000 MPH"
   },
   {
    "text": "Stop the planet in an instant, and the air and oceans would keep going.",
-   "visual": "giant ocean wave"
+   "visual": "giant ocean wave",
+   "clips": [
+    "pb:283533",
+    "pb:368",
+    "pb:160767"
+   ]
   },
   {
    "text": "On the equator, that wind would be about four times stronger than the strongest gust any weather station has recorded.",
    "visual": "hurricane palm trees",
+   "clips": [
+    "pb:122448",
+    "pb:7619",
+    "pb:59535"
+   ],
    "label": "4X RECORD WIND"
   },
   {
    "text": "New York moves slower, at about 790 miles per hour. That's still faster than the speed of sound.",
    "visual": "new york skyline",
+   "clips": [
+    "pb:231405",
+    "pb:47335",
+    "pb:272517"
+   ],
    "label": "NYC 790 MPH"
   },
   {
    "text": "And right at the poles, you'd barely feel the stop. You'd just quit turning on the spot.",
    "visual": "north pole ice",
+   "clips": [
+    "pb:74821",
+    "pb:316",
+    "pb:74822"
+   ],
    "label": "POLES: 0 MPH"
   }
  ],
