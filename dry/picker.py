@@ -126,9 +126,18 @@ def frame(p,at):
     except Exception: return None
 def verify(j,name):
     land=j["land"]; tmp=Path(tempfile.mkdtemp()); specs=list(dict.fromkeys(s for r in j["rows"] for s in r["specs"])); res={}
+    INFO={}
+    def viaurl(s):  # same path as longform_sleep.Clips: the stored url, one API call per clip
+        i=INFO[s]=pbinfo(s)
+        if not i: return None
+        for k in range(4):
+            r=requests.get(i["url"],timeout=90)
+            if r.ok: q=tmp/(re.sub(r"\W","_",s)+".mp4"); q.write_bytes(r.content); return q
+            time.sleep(20)
     def one(s):
         for k in range(3):
-            pace(s); p=CS.resolve(s,6,tmp,land)
+            if j.get("pbinfo") and s.startswith("pb:"): p=viaurl(s)
+            else: pace(s); p=CS.resolve(s,6,tmp,land)
             if p: break
             time.sleep(65 if s.startswith("pb:") else 10)
         if not p: return s,None
@@ -146,7 +155,7 @@ def verify(j,name):
             for k,f in enumerate(fr): r["cells"].append({"im":crop(f,land) if f else None,"lab":(s[:16] if k==0 else f"L{lk[0]:.0f}{dk}" if lk else "?")})
     sheet(name,j["rows"],land)
     dead=[s for s in specs if not res[s]]
-    (OUT/f"{name}.json").write_text(json.dumps({"checked":len(specs),"dead":dead,"info":{s:{"luma":v[1] and round(v[1][0],1),"probe":v[2]} for s,v in res.items() if v},"pb":{s:pbinfo(s) for s in specs if j.get("pbinfo")},"notes":{s:CS.NOTES.get(s) for s in specs}},indent=0,ensure_ascii=False))
+    (OUT/f"{name}.json").write_text(json.dumps({"checked":len(specs),"dead":dead,"info":{s:{"luma":v[1] and round(v[1][0],1),"probe":v[2]} for s,v in res.items() if v},"pb":INFO,"notes":{s:CS.NOTES.get(s) for s in specs}},indent=0,ensure_ascii=False))
     print("VERIFY",name,"checked",len(specs),"dead",dead)
 for p in [R/"dry/jobs"/f"{sys.argv[1]}.json"]:
     j=json.loads(p.read_text()); {"search":search,"verify":verify,"nasa":nasa}[j["mode"]](j,p.stem)
