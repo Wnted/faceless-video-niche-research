@@ -94,10 +94,10 @@ def test_compilations_without_schedule_are_not_flagged(tmp_path):
     up = lambda i, d, f: {"id": i, "published": (now - dt.timedelta(days=d)).isoformat(), "arms": {"format": f}}
     q, f = tmp_path / "q.json", tmp_path / "f.json"
     q.write_text(json.dumps([up("Q1", 2, "longform_native"), up("Q2", 5, "longform_native")]))
-    f.write_text(json.dumps([up("E1", 1, "longform_explained"), up("E2", 4, "longform_scene"), up("S1", 3, "longform_sleep")]))
+    f.write_text(json.dumps([up("E1", 1, "longform_explained"), up("E2", 4, "longform_scene"), up("S1", 3, "longform_sleep"), up("S2", 6, "longform_sleep")]))
     out = "\n".join(report.cadence_section(now, None, {"quiz": q, "facts": f}, last_run=lambda w: "-", created=lambda w: None))
     assert "| longform.yml | quiz | 0 | 0 |" in out and "| longform-facts.yml | facts | 0 | 0 |" in out
-    assert "Plan quiz: 2/week · scheduled 2 · uploaded 2" in out and "Plan facts: 3/week · scheduled 3 · uploaded 3" in out
+    assert "Plan quiz: 2/week · scheduled 2 · uploaded 2" in out and f"Plan facts: {report.PLAN_WEEK['facts']}/week · scheduled 4 · uploaded 4" in out  # explained Sun + Thu, sleep Tue + Fri
     assert "SHORT" not in out
 
 

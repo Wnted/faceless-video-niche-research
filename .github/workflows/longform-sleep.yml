@@ -1,19 +1,37 @@
 name: longform-sleep
-# Monthly 60-90 min "facts to fall asleep to" compilation on the Facts channel (src/longform_sleep.py; exits 0 until done + parked scripts fill 60 min).
+# Sleep documentaries on the Facts channel: one written episode (scripts/sleep/*.md) per run, lowest `order` first.
+# src/longform_sleep.py exits 0 without a video when every episode has been used. Dry run: upload=false, optional episode=002;
+# the 720p copy, contact sheets and loudness table go to a DRAFT release "sleep-dry-<run id>" (cloud sessions cannot download artifacts).
 on:
-  schedule: [{cron: "23 15 * * 5"}]   # weekly Fri: 6 written ~64-min episodes queued, then the Shorts mix
+  schedule: [{cron: "23 15 * * 2,5"}]   # Tue + Fri
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
       test: {description: "'true' = smoke render: never uploads, never saves state", default: 'false', type: string}
-      upload: {description: "'false' = render only: no upload, no state save, mp4 kept as a run artifact", default: 'true', type: string}
+      episode: {description: "id or its start (002); an upload refuses a used one; empty = next unused episode", default: '', type: string}
+      candidates: {description: "'true' = no render: clip candidate sheets for `episode` on a draft release", default: 'false', type: string}
+      only: {description: "candidates: regex, only these search terms; 'pins' = the clips already pinned", default: '', type: string}
+      upload: {description: "'false' = render only: no upload, no state save, review files on a draft release", default: 'true', type: string}
 permissions: {contents: write}
-concurrency: {group: "${{ (inputs.upload == 'false' || inputs.test == 'true') && format('dry-{0}', github.run_id) || 'state-longform-sleep' }}"}
+concurrency: {group: "${{ (inputs.upload == 'false' || inputs.test == 'true' || inputs.candidates == 'true') && format('dry-{0}', github.run_id) || 'state-longform-sleep' }}"}
 env:
   CHANNEL: facts_long
   TEST: ${{ inputs.test == 'true' }}
   DRY: ${{ inputs.upload == 'false' }}
 jobs:
+  candidates:   # contact sheets of possible clips per search term, to pick scripts/sleep/clips/<episode>.json from
+    if: inputs.candidates == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}", EP: "${{ inputs.episode }}", ONLY: "${{ inputs.only }}"}
+        run: python src/sleep_review.py candidates "$EP" --only "$ONLY" --out out
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "sleep-cand-${{ github.run_id }}" out/* --draft --title "sleep candidates ${{ github.run_id }}" --notes "review files, safe to delete"
   gate:   # only run once Pexels + this channel's YouTube login exist (saves scripts and Actions minutes)
     runs-on: ubuntu-latest
     outputs: {go: "${{ steps.g.outputs.go }}", recent: "${{ steps.r.outputs.skip }}"}
@@ -34,7 +52,7 @@ jobs:
           else echo "Not set up yet (needs PEXELS_API_KEY or PIXABAY_API_KEY + youtube-auth for facts) - skipping"; echo go=false >> $GITHUB_OUTPUT; fi
   make:
     needs: gate
-    if: (needs.gate.outputs.go == 'true' || inputs.test == 'true' || inputs.upload == 'false') && needs.gate.outputs.recent != 'true' && vars.PAUSED != 'true' && vars.PAUSED_FACTS != 'true'
+    if: inputs.candidates != 'true' && (needs.gate.outputs.go == 'true' || inputs.test == 'true' || inputs.upload == 'false') && needs.gate.outputs.recent != 'true' && vars.PAUSED != 'true' && vars.PAUSED_FACTS != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -50,12 +68,18 @@ jobs:
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
       - name: Render
-        env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
-        run: python src/longform_sleep.py --out out ${{ env.TEST == 'true' && '--test' || '' }}
-      - name: Keep test render
+        env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}", EP: "${{ inputs.episode }}"}
+        run: |
+          set -o pipefail
+          python src/longform_sleep.py --out out ${{ env.TEST == 'true' && '--test' || '' }} ${{ env.TEST != 'true' && env.DRY != 'true' && '--unused' || '' }} ${EP:+--episode "$EP"} 2>&1 | tee render.log
+      - name: Keep test render (contact sheets, loudness, 720p copy) on a draft release
         if: env.TEST == 'true' || env.DRY == 'true'
-        uses: actions/upload-artifact@v4
-        with: {name: longform-sleep-test, path: "out/*", retention-days: 7}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          V=$(ls out/sleep-*.mp4 | head -1); python src/sleep_review.py review "$V"
+          # the 1080p file is over GitHub's 2 GB asset limit: the 720p copy is the one to watch
+          gh release create "sleep-dry-${{ github.run_id }}" out/*-720p.mp4 out/*.jpg out/*.json render.log --draft \
+            --title "sleep dry run ${{ github.run_id }}" --notes "review files, safe to delete"
       - name: Upload to YouTube
         if: env.TEST != 'true' && env.DRY != 'true' && hashFiles('out/*.json') != ''
         env:

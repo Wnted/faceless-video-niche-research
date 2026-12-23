@@ -1,15 +1,25 @@
 {
  "quiz": {
-  "baseline": 1041,
-  "ripe": 15,
+  "baseline": 1076,
+  "ripe": 17,
   "judged": true,
   "hits": [],
   "flops": [
    {
+    "id": "Fz84t1vnk9E",
+    "title": "",
+    "script_id": null,
+    "views": 789,
+    "engaged": 166,
+    "x": 0.5,
+    "published": "2026-12-16T22:35:39.381543+00:00"
+   },
+   {
     "id": "EsW7CZozwt0",
     "title": "",
     "script_id": null,
-    "views": 490,
+    "views": 491,
+    "engaged": 175,
     "x": 0.5,
     "published": "2026-12-17T02:48:24.474716+00:00"
    },
@@ -17,33 +27,29 @@
     "id": "tdbiuF8O4LA",
     "title": "",
     "script_id": null,
-    "views": 353,
-    "x": 0.3,
+    "views": 354,
+    "engaged": 46,
+    "x": 0.1,
     "published": "2026-12-17T14:35:40.526910+00:00"
-   },
-   {
-    "id": "Cco8qaiD3_s",
-    "title": "",
-    "script_id": null,
-    "views": 518,
-    "x": 0.5,
-    "published": "2026-12-17T19:40:09.003674+00:00"
    },
    {
     "id": "7ll8h5_pm9A",
     "title": "",
     "script_id": null,
-    "views": 436,
-    "x": 0.4,
+    "views": 442,
+    "engaged": 170,
+    "x": 0.5,
     "published": "2026-12-17T22:29:24.451134+00:00"
    }
   ],
   "idea_switch": false,
-  "last_updated": "2026-12-22T12:44:02.220439+00:00"
+  "judged_on": "engaged",
+  "baseline_engaged": 352,
+  "last_updated": "2026-12-23T10:38:51.910450+00:00"
  },
  "facts": {
-  "baseline": 516.5,
-  "ripe": 10,
+  "baseline": 576,
+  "ripe": 13,
   "judged": true,
   "hits": [
    {
@@ -51,8 +57,27 @@
     "title": "",
     "script_id": null,
     "views": 1989,
-    "x": 3.9,
+    "engaged": 895,
+    "x": 8.5,
     "published": "2026-12-17T22:49:24.801274+00:00"
+   },
+   {
+    "id": "a2tj1Spg3x8",
+    "title": "How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts",
+    "script_id": "182",
+    "views": 1109,
+    "engaged": 564,
+    "x": 5.3,
+    "published": "2026-12-19T06:06:02.017954+00:00"
+   },
+   {
+    "id": "ZUzYZ5g9kM0",
+    "title": "You're Moving Faster Than a Bullet Right Now #spacefacts #shorts",
+    "script_id": "146",
+    "views": 1002,
+    "engaged": 387,
+    "x": 3.7,
+    "published": "2026-12-20T20:23:14.006331+00:00"
    }
   ],
   "flops": [
@@ -61,6 +86,7 @@
     "title": "",
     "script_id": null,
     "views": 5,
+    "engaged": 3,
     "x": 0.0,
     "published": "2026-12-17T18:19:04.765901+00:00"
    },
@@ -69,45 +95,32 @@
     "title": "Foods you've been eating wrong your whole life #foodfacts #shorts",
     "script_id": "006",
     "views": 5,
+    "engaged": 2,
     "x": 0.0,
     "published": "2026-12-18T13:48:27.856597+00:00"
-   },
-   {
-    "id": "turWI9JCyeM",
-    "title": "Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shorts",
-    "script_id": "181",
-    "views": 237,
-    "x": 0.5,
-    "published": "2026-12-18T20:27:03.371609+00:00"
-   },
-   {
-    "id": "B0ApEDx5-Ts",
-    "title": "Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts",
-    "script_id": "184",
-    "views": 243,
-    "x": 0.5,
-    "published": "2026-12-19T22:06:54.890877+00:00"
    }
   ],
   "idea_switch": false,
-  "last_updated": "2026-12-22T12:44:02.648115+00:00"
+  "judged_on": "engaged",
+  "baseline_engaged": 105.5,
+  "last_updated": "2026-12-23T10:38:52.210644+00:00"
  },
  "quiz_long": {
-  "baseline": 0,
-  "ripe": 1,
-  "judged": false,
-  "hits": [],
-  "flops": [],
-  "idea_switch": false,
-  "last_updated": "2026-12-22T12:44:02.813221+00:00"
- },
- "facts_long": {
   "baseline": 0,
   "ripe": 2,
   "judged": false,
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-22T12:44:02.930390+00:00"
+  "last_updated": "2026-12-23T10:38:52.275283+00:00"
+ },
+ "facts_long": {
+  "baseline": 0,
+  "ripe": 3,
+  "judged": false,
+  "hits": [],
+  "flops": [],
+  "idea_switch": false,
+  "last_updated": "2026-12-23T10:38:52.408289+00:00"
  }
 }

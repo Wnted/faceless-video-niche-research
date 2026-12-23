@@ -47,7 +47,7 @@ Watched on Jacob's PC (yt-dlp <=480p, ffmpeg frames 4 fps first 3 s + every 2 s 
 - **facts_de:** both DE winners are animated (low-poly 3D town, AI cat stills), 1-2 word sentence-case captions, fix-chain story or numbered list ("Erstens ... Sechstens").
 - **facts_ja:** two-line black text on a white top band with the key word in red, one AI still per sentence, structure "X is not Y. Then what is it?" (reveal).
 - **TikTok:** biggest reachable facts TikToks are participation tests ("I doubt you will pass this lung capacity test", 11.3M, breathing circle timer) and listy "random facts" (8.3M); philosophy text (653k) uses one serif word at a time over anime stills in a rounded card. Participation test = candidate quiz/TikTok format.
-- **Posting:** outlier Shorts come from channels posting 0.48/day vs 0.50/day for the rest: frequency is not the driver. 54 % of the 112 EN/DE/JA/FR outliers were published 11-18 UTC; facts' 01:07 UTC slot is outside that.
+- **Posting:** outlier Shorts come from channels posting 0.48/day vs 0.50/day for the rest: frequency is not the driver. 54 % of the 112 EN/DE/JA/FR outliers were published 11-18 UTC; our crons fire 3-6 h late, so facts posts land at ~06-07 and ~20 UTC and quiz posts at ~15 and ~02 UTC: only the 11:07 quiz run lands inside that window (checked 2026-12-23).
 
 ### Production aspects: winners vs us (counts = videos watched with that trait)
 | Aspect | Top performers do | We do now | Change (A/B arm) |
@@ -65,7 +65,7 @@ Watched on Jacob's PC (yt-dlp <=480p, ffmpeg frames 4 fps first 3 s + every 2 s 
 | Loop / ending | Object loop 4, comment question 4, moral card 1, subscribe card 2 | loop, no CTA in Shorts | `ending`: loop vs comment_q (2-option question + two pills, last 2 s) |
 | Long-form thumbnails | 2-4 huge words in 7/9, one red or yellow word 6/9, a face/portrait 5/9, text = consequence not title 5/9 | thumbs.py frame/split: video frame + bold text + number badge | `thumb_style` add words_portrait |
 | Long-form titles / opener | Second-person state or "Signs you've ...", "X explained"; opener = scene the viewer lives, direct address ("pay attention to this next sentence") inside 15 s; chapters in 2/4 | explained format with chapters | Writer rule for long-form: first sentence puts the viewer in a scene, no intro |
-| Posting | 0.48 uploads/day median for outliers (same as rest); 54 % published 11-18 UTC | facts 13:47, 19:17, 01:07 UTC | `slot`: test moving 01:07 to 16:07 UTC |
+| Posting | 0.48 uploads/day median for outliers (same as rest); 54 % published 11-18 UTC | 2 a day each since 2026-12: facts crons 01:07 + 16:07 (land ~06-07 and ~20 UTC), quiz 11:07 + 22:37 (land ~15 and ~02 UTC) | none: 2 posts a day are too few to test a slot (`slot` is frozen in learn.py) |
 
 
 ## 2026-12-18 (run 1)

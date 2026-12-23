@@ -8,10 +8,12 @@
    "topic": "animals"
   },
   "views": 5,
-  "reward": 1.454,
+  "reward": 1.386,
   "dud": true,
-  "avg_s": 18.0,
-  "avg_pct": 29.1
+  "avg_s": 35.0,
+  "avg_pct": 54.5,
+  "engaged": 3,
+  "eng_share": 0.6
  },
  {
   "id": "lSIYnTpoFvk",
@@ -22,9 +24,11 @@
    "topic": "space"
   },
   "views": 1989,
-  "reward": 10.18,
+  "reward": 8.347,
   "avg_s": 18.0,
-  "avg_pct": 80.3
+  "avg_pct": 80.2,
+  "engaged": 895,
+  "eng_share": 0.451
  },
  {
   "id": "RR4PVyz_5YA",
@@ -51,10 +55,12 @@
    0
   ],
   "age_24h": 43.0,
-  "reward": 0.964,
+  "reward": 1.243,
   "dud": true,
-  "avg_s": 5.0,
-  "avg_pct": 17.8
+  "avg_s": 33.0,
+  "avg_pct": 106.1,
+  "engaged": 2,
+  "eng_share": 0.4
  },
  {
   "id": "uH-rK_eFiC4",
@@ -84,9 +90,11 @@
    0
   ],
   "age_24h": 38.4,
-  "reward": 6.207,
+  "reward": 3.995,
   "avg_s": 13.0,
-  "avg_pct": 46.7
+  "avg_pct": 47.9,
+  "engaged": 127,
+  "eng_share": 0.217
  },
  {
   "id": "turWI9JCyeM",
@@ -116,9 +124,11 @@
    0
   ],
   "age_24h": 36.3,
-  "reward": 6.393,
+  "reward": 4.03,
   "avg_s": 15.0,
-  "avg_pct": 63.9
+  "avg_pct": 63.9,
+  "engaged": 65,
+  "eng_share": 0.274
  },
  {
   "id": "a2tj1Spg3x8",
@@ -148,9 +158,11 @@
    0
   ],
   "age_24h": 26.7,
-  "reward": 7.022,
+  "reward": 5.194,
   "avg_s": 14.0,
-  "avg_pct": 51.1
+  "avg_pct": 48.9,
+  "engaged": 564,
+  "eng_share": 0.509
  },
  {
   "id": "dekamDzoWmk",
@@ -181,9 +193,11 @@
    0
   ],
   "age_24h": 37.8,
-  "reward": 5.745,
-  "avg_s": 14.0,
-  "avg_pct": 43.1
+  "reward": 4.29,
+  "avg_s": 13.0,
+  "avg_pct": 38.6,
+  "engaged": 116,
+  "eng_share": 0.292
  },
  {
   "id": "B0ApEDx5-Ts",
@@ -214,9 +228,11 @@
    0
   ],
   "age_24h": 35.3,
-  "reward": 5.488,
-  "avg_s": 12.0,
-  "avg_pct": 47.5
+  "reward": 3.624,
+  "avg_s": 13.0,
+  "avg_pct": 49.0,
+  "engaged": 63,
+  "eng_share": 0.284
  },
  {
   "id": "JJqHo7KHKxQ",
@@ -240,16 +256,18 @@
   },
   "script": "185",
   "title": "Why Does Honey Never Go Bad? #everydayobjectsfacts #shorts",
-  "views": 574,
+  "views": 576,
   "views_24h": 477,
   "eng_24h": [
    10,
    0
   ],
   "age_24h": 27.3,
-  "reward": 7.256,
-  "avg_s": 15.0,
-  "avg_pct": 64.0
+  "reward": 4.781,
+  "avg_s": 17.0,
+  "avg_pct": 68.4,
+  "engaged": 95,
+  "eng_share": 0.198
  },
  {
   "id": "ZUzYZ5g9kM0",
@@ -272,14 +290,18 @@
   },
   "script": "146",
   "title": "You're Moving Faster Than a Bullet Right Now #spacefacts #shorts",
-  "views": 997,
+  "views": 1002,
   "views_24h": 997,
   "eng_24h": [
    22,
    1
   ],
   "age_24h": 36.9,
-  "reward": 6.956
+  "reward": 11.393,
+  "avg_s": 53.0,
+  "avg_pct": 177.7,
+  "engaged": 387,
+  "eng_share": 0.419
  },
  {
   "id": "OXtD_lvlfoE",
@@ -303,7 +325,14 @@
    "first_clip": "full moon rising"
   },
   "script": "149",
-  "title": "Why This Christmas Eve Moon Looks Bigger #spacefacts #shorts"
+  "title": "Why This Christmas Eve Moon Looks Bigger #spacefacts #shorts",
+  "views": 781,
+  "views_24h": 781,
+  "eng_24h": [
+   7,
+   0
+  ],
+  "age_24h": 35.7
  },
  {
   "id": "69IToXxRiC0",
@@ -326,7 +355,14 @@
    "first_clip": "sun rays"
   },
   "script": "150",
-  "title": "The Sunlight on Your Face Is 8 Minutes Old #spacefacts #shorts"
+  "title": "The Sunlight on Your Face Is 8 Minutes Old #spacefacts #shorts",
+  "views": 452,
+  "views_24h": 452,
+  "eng_24h": [
+   4,
+   0
+  ],
+  "age_24h": 33.2
  },
  {
   "id": "WpOcK3sbS44",
@@ -349,7 +385,14 @@
    "first_clip": "blue planet space"
   },
   "script": "152",
-  "title": "On This Planet It Rains Glass Sideways #spacefacts #shorts"
+  "title": "On This Planet It Rains Glass Sideways #spacefacts #shorts",
+  "views": 842,
+  "views_24h": 842,
+  "eng_24h": [
+   5,
+   0
+  ],
+  "age_24h": 27.1
  },
  {
   "id": "sE_lIANWiEM",

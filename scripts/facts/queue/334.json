@@ -1,0 +1,132 @@
+{
+ "id": "334",
+ "topic": "space, Earth and extreme nature",
+ "order": 153.5,
+ "title": "Neutron Stars Can Show You Their Far Side",
+ "hook": "A neutron star can show you its far side.",
+ "hook_text": "YOU CAN SEE ITS FAR SIDE",
+ "follows": "lSIYnTpoFvk",
+ "hook_visual": "neutron star",
+ "hook_clips": [
+  "pb:211787"
+ ],
+ "claim": "A neutron star bends light so strongly that part of its far side is visible from the front",
+ "lines": [
+  {
+   "text": "Its gravity is so strong that it bends light from the back around to the front.",
+   "visual": "neutron star",
+   "visual2": "pulsar star",
+   "label": "BENDS LIGHT",
+   "clips": [
+    "pb:379155",
+    "pb:192906"
+   ]
+  },
+  {
+   "text": "When two of these stars crash, the blast is thought to make gold, and platinum too.",
+   "visual": "explosion in space",
+   "visual2": "gold bars",
+   "label": "MAKES GOLD",
+   "clips": [
+    "pb:174453",
+    "pb:69279",
+    "pb:277099"
+   ]
+  },
+  {
+   "text": "A neutron star's atmosphere is usually just a few inches thick, or less.",
+   "visual": "hand ruler measuring",
+   "visual2": "glowing star",
+   "label": "A FEW INCHES",
+   "clips": [
+    "pb:4974",
+    "pb:131327",
+    "pb:4973"
+   ]
+  },
+  {
+   "text": "And the first one we found beeped so steadily, about 65,000 times a day, that it got the nickname Little Green Men.",
+   "visual": "radio telescope",
+   "visual2": "pulsar",
+   "label": "65,000 A DAY",
+   "clips": [
+    "pb:179780",
+    "pb:348708",
+    "pb:179775"
+   ]
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "The first pulsar beeps every 1.3373 seconds: 86,400 / 1.3373 = 64,608 times a day."
+ },
+ "sources": [
+  {
+   "name": "NASA, NICER Lensing",
+   "url": "https://science.nasa.gov/svs/nicer-lensing/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Kilonovae (Living Reviews in Relativity, 2020)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31885490/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Spectroscopic identification of r-process nucleosynthesis in a double neutron-star merger (Nature, 2017)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29094694/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Thermal emission from isolated neutron stars (arXiv astro-ph/0702426)",
+   "url": "https://arxiv.org/html/astro-ph/0702426",
+   "lines": [
+    0,
+    1,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Modeling Neutron Star Atmospheres (arXiv astro-ph/0206025)",
+   "url": "https://arxiv.org/pdf/astro-ph/0206025",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Hubble: Pulsars",
+   "url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-pulsars/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Pulsars and Isolated Neutron Stars (arXiv astro-ph/0208356)",
+   "url": "https://arxiv.org/pdf/astro-ph/0208356",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened again (page, abstract, or the PDF behind the arXiv/NTRS page)",
+  "changed": [
+   "gold line moved up, so the loop back to the hook no longer hides the gold picture; platinum added, both sources name it"
+  ]
+ }
+}

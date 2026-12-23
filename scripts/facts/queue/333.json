@@ -1,0 +1,146 @@
+{
+ "id": "333",
+ "topic": "space, Earth and extreme nature",
+ "order": 152.5,
+ "title": "On Venus the Rain Never Reaches the Ground",
+ "hook": "On Venus, the rain never reaches the ground.",
+ "hook_text": "RAIN THAT NEVER LANDS",
+ "follows": "lSIYnTpoFvk",
+ "hook_visual": "planet venus",
+ "claim": "Sulfuric acid rain on Venus evaporates in the heat before it reaches the ground",
+ "lines": [
+  {
+   "text": "The drops are sulfuric acid, and the air below is so hot that they evaporate on the way down.",
+   "visual": "rain drops falling dark",
+   "visual2": "planet venus clouds",
+   "label": "ACID RAIN",
+   "clips": [
+    "pb:223788",
+    "pb:211721",
+    "pb:254323"
+   ]
+  },
+  {
+   "text": "That air presses as hard as the ocean does 3,000 feet down. That's about 1,350 pounds on every square inch.",
+   "visual": "deep ocean dark water",
+   "visual2": "pressure gauge",
+   "label": "1,350 POUNDS",
+   "clips": [
+    "pb:364463",
+    "pb:37712",
+    "pb:227584"
+   ]
+  },
+  {
+   "text": "The clouds race around the whole planet in just four days.",
+   "visual": "planet venus clouds",
+   "label": "4 DAYS",
+   "clips": [
+    "pb:385259",
+    "pb:87888"
+   ]
+  },
+  {
+   "text": "And the lander that survived longest on the surface, Venera 13, lasted 127 minutes.",
+   "visual": "lava ground close up",
+   "visual2": "stopwatch",
+   "label": "127 MINUTES",
+   "clips": [
+    "pb:165041",
+    "pb:165042",
+    "pb:262905"
+   ]
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "Surface pressure is 92 times ours: 92 x 14.7 = 1,352 pounds per square inch."
+ },
+ "sources": [
+  {
+   "name": "NASA Glenn, Cook, Crush, Choke: Testing Components Before Launching to Venus",
+   "url": "https://www.nasa.gov/centers-and-facilities/glenn/cook-crush-choke-testing-components-before-launching-to-venus/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The Venusian Lower Atmosphere Haze (Astrobiology, 2021): sinking cloud droplets evaporate, leaving haze 33 to 48 km up",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32787733/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Venus Cloud Research: Progress and Perspectives (arXiv 2506.06164): acid droplets fall and evaporate at the cloud base",
+   "url": "https://arxiv.org/html/2506.06164v1",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Venus facts",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "ESA, Venus's surface",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Venus_s_surface",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "ESA, Chasing clouds on Venus",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Chasing_clouds_on_Venus",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "ESA, Complex meteorology at Venus",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/Complex_meteorology_at_Venus",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Long Duration Venus Probes and Landers (NASA Technical Reports Server)",
+   "url": "https://ntrs.nasa.gov/citations/20190029198",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Proximal Exploration of Venus Volcanism (arXiv 2303.02104)",
+   "url": "https://arxiv.org/abs/2303.02104",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened again (page, abstract, or the PDF behind the arXiv/NTRS page)",
+  "changed": [
+   "clearer second source that the rain evaporates high above the ground; parked script 141 (same pressure, acid and lander lines, never posted) retired"
+  ]
+ },
+ "hook_clips": [
+  "pb:353193"
+ ]
+}

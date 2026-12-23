@@ -1,20 +1,32 @@
-"""60-90 min "facts to fall asleep to" 16:9 compilation (lf_len arm option "sleep"; longform_facts.py is "std").
+"""Sleep long-forms for the facts channel (lf_len arm option "sleep"; longform_facts.py is "std").
 
-Every posted or parked facts script (scripts/facts/done + parked, oldest first), one chapter each: a title card with the
-script's title, then the lines read slowly (voice speed 0.9), no word captions, no whoosh, calm dark grade.
-Skips (exit 0) until the scripts fill MIN_SEC. Meant to run once a month (watch hours: one 70-min view = 7 views of a 10-min video).
+Written episodes: scripts/sleep/*.md, one calm 60+ min topic each, used once, lowest `order` first. File format:
+    # Name of the story
+    order: 2                      lower runs first (default 50)
+    not_before: 2026-12-25        no automatic upload before this UTC day; the queue waits for it, nothing jumps ahead
+    title: Promise | {length} Space Documentary for Sleep     {length} = the real duration ("1 Hour"); this is the YouTube title
+    alt_title: ...                swapped in by funnel.py if the video flops
+    thumb_text: STARS DIE TOO     2-4 words
+    intro: Two or three spoken sentences.
+    intro_visual: milky way timelapse
+    tags: stars, astronomy
+    sources: then one "- Name, page: https://..." per line (goes into the description)
+    ## Chapter
+    visuals: term a, term b       search terms for the paragraphs below, until the next visuals: line
+    Paragraphs ...
+All fields are optional (see defaults()). scripts/sleep/clips/<file name>.json holds the hand-approved clips (see Clips);
+an episode without that file is never uploaded on its own (stock search put a soldier and a paella in the ocean episode).
+--mix: the old compilation of done + parked Shorts, 60-90 min; never automatic. No unused episode = exit 0, no video.
 Writes out/sleep-<stamp>.mp4/.jpg/.json for upload_youtube.py; state/longform_sleep.json keeps the made list.
---test: 2 chapters, no state.  --min-sec / --max-sec override the length window.
-Sleep episodes first: scripts/sleep/*.md (one calm 60-75 min topic each, format in load_episode) are used once each,
-oldest file first; the done + parked Shorts mix is the fallback when every episode has been used.
+--test: 2 chapters, no state.  --episode ID: that episode, used or not (with --unused: only if it was never uploaded).  --min-sec / --max-sec: length window of the mix.
 """
-import argparse, datetime as dt, json, random, re, subprocess, sys, tempfile
+import argparse, datetime as dt, json, random, re, subprocess, sys, tempfile, zlib
 from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-import facts, thumbs, render as R
-from longform_facts import cached, ts
+import facts, thumbs, render as R, clip_source as CS
+from longform_facts import cached
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state" / "longform_sleep.json"
@@ -26,53 +38,190 @@ INTRO = "Get comfortable and relax. Here are {k} calm stories about the world ar
 
 SLEEP_DIR = ROOT / "scripts" / "sleep"
 GAP = 1.4  # seconds of quiet after each line in a sleep episode
-EP_MIN = 2400  # a written episode under 40 min is skipped (falls back to the mix)
+EP_WORDS = 6000  # a written episode under ~40 min (about 147 words a minute) is not worth a sleep upload
 PART = 6  # lines per ffmpeg render: facts.build opens every clip at once, so a 30-line chapter in one call runs out of memory
 
 
+HEADERS = ("order", "not_before", "title", "alt_title", "thumb_text", "intro", "intro_visual", "tags", "sources")
+
+
 def load_episode(path):
-    """'# Title', then '## Chapter' blocks: a 'visuals: a, b, c' line (Pexels search terms) and plain paragraphs.
-    Each paragraph is split into lines of 1-2 sentences; visuals cycle through the chapter's list."""
-    ep = {"id": path.stem, "title": "", "chapters": []}
-    cur = None
+    """Parse an episode file (format: module docstring). Paragraphs are split into lines of 1-2 sentences; each line
+    takes the next search term of the `visuals:` line above it. "name" = the '# ' heading, "title" = the YouTube title."""
+    ep, cur, field = {"id": path.stem, "name": "", "chapters": []}, None, None
     for raw in path.read_text(encoding="utf-8").splitlines():
         ln = raw.strip()
         if ln.startswith("## "):
-            cur = {"title": ln[3:].strip(), "visuals": [], "paras": []}; ep["chapters"].append(cur)
-        elif ln.startswith("# "):
-            ep["title"] = ln[2:].strip()
-        elif cur is not None and ln.lower().startswith("visuals:"):
-            cur["visuals"] = [v.strip() for v in ln.split(":", 1)[1].split(",") if v.strip()]
-        elif cur is not None and ln:
-            cur["paras"].append(ln)
+            cur = {"title": ln[3:].strip(), "groups": []}; ep["chapters"].append(cur)
+        elif cur is None:
+            m = re.match(r"([a-z_]+):\s*(.*)$", ln)
+            if ln.startswith("# "): ep["name"] = ln[2:].strip()
+            elif m and m[1] in HEADERS: field = m[1]; ep[field] = m[2].strip()
+            elif ln and field: ep[field] = f"{ep[field]}\n{ln}".strip()  # continuation line (sources list, long intro)
+        elif ln.lower().startswith("visuals:"):
+            cur["groups"].append(([v.strip() for v in ln.split(":", 1)[1].split(",") if v.strip()], []))
+        elif ln:
+            if not cur["groups"]: cur["groups"].append(([], []))
+            cur["groups"][-1][1].append(ln)
     chapters = []
     for c in ep["chapters"]:
-        sents = [x for p in c["paras"] for x in re.split(r"(?<=[.!?])\s+", p) if x]
-        lines, buf = [], ""
-        for x in sents:  # pair short sentences so each clip lasts 6-15 s
-            buf = (buf + " " + x).strip()
-            if len(buf) > 110:
-                lines.append(buf); buf = ""
-        if buf:
-            lines.append(buf)
-        vis = c["visuals"] or ["calm night sky"]
-        lines = [{"text": t, "visual": vis[i % len(vis)]} for i, t in enumerate(lines)]
+        lines, vis0 = [], next((v for v, _ in c["groups"] if v), ["calm night sky"])
+        for vis, paras in c["groups"]:
+            texts, buf = [], ""
+            for x in (x for p in paras for x in re.split(r"(?<=[.!?])\s+", p) if x):  # pair short sentences: clips of 6-15 s
+                buf = (buf + " " + x).strip()
+                if len(buf) > 110:
+                    texts.append(buf); buf = ""
+            if buf:
+                texts.append(buf)
+            vis = vis or vis0
+            lines += [{"text": t, "visual": vis[i % len(vis)]} for i, t in enumerate(texts)]
         if len(lines) < 2:
             continue
         chapters.append({"topic": "calm", "title": c["title"], "hook": c["title"].rstrip(".?!") + ".",
-                         "hook_text": c["title"].upper(), "hook_visual": vis[0], "lines": lines})
+                         "hook_text": c["title"].upper(), "hook_visual": lines[0]["visual"], "lines": lines})
     ep["chapters"] = chapters
+    return defaults(ep)
+
+
+def defaults(ep):
+    """Fill the optional header fields with neutral values and parse order / tags / sources."""
+    name = ep["name"] or re.sub(r"^\d+-", "", ep["id"]).replace("-", " ").capitalize()
+    ep["name"] = name
+    try: ep["order"] = int(ep.get("order", 50))
+    except ValueError: print(f"::warning::{ep['id']}: order is not a number"); ep["order"] = 50
+    ep["title"] = ep.get("title") or f"{name} | {{length}} Documentary for Sleep"
+    ep["alt_title"] = ep.get("alt_title") or ""
+    ep["thumb_text"] = ep.get("thumb_text") or thumbs.short_text(name, 4).strip(" ,.:;")
+    ep["intro"] = " ".join((ep.get("intro") or f"{name}. A story told slowly, in {len(ep['chapters'])} chapters.").split())
+    ep["intro_visual"] = ep.get("intro_visual") or (ep["chapters"][0]["hook_visual"] if ep["chapters"] else "calm night sky")
+    ep["tags"] = [t.strip() for t in ep.get("tags", "").split(",") if t.strip()]
+    ep["sources"] = [x.strip().lstrip("-* ").strip() for x in ep.get("sources", "").splitlines() if x.strip()]
     return ep
 
 
-def next_episode():
-    used = {m.get("episode") for m in (json.loads(STATE.read_text()).get("made", []) if STATE.exists() else [])}
-    for p in sorted(SLEEP_DIR.glob("*.md")):
-        if p.stem not in used:
-            ep = load_episode(p)
-            if ep["chapters"]:
-                return ep
+def length_word(sec):
+    """Length for a title, from the real duration: "45 Minute", "1 Hour", "2 Hour". Rounded to 5 min below 55 min."""
+    if sec < 55 * 60:
+        return f"{round(sec / 300) * 5} Minute"
+    half = round(sec / 1800) / 2
+    return f"{half:g} Hour"
+
+
+def episodes():
+    """All usable episodes, lowest order first, then file name."""
+    eps = [load_episode(p) for p in SLEEP_DIR.glob("*.md")]
+    return sorted((e for e in eps if e["chapters"]), key=lambda e: (e["order"], e["id"]))
+
+
+def used_episodes():
+    return {m.get("episode") for m in (json.loads(STATE.read_text()).get("made", []) if STATE.exists() else [])} - {None}
+
+
+def next_episode(today=None, test=False):
+    """First unused episode that may go out today. test = ignore the date and the clips file (never uploaded)."""
+    used, today = used_episodes(), str(today or dt.datetime.now(dt.timezone.utc).date())
+    for e in episodes():
+        if e["id"] in used: continue
+        words = sum(len(l["text"].split()) for c in e["chapters"] for l in c["lines"])
+        if words >= EP_WORDS:
+            if test: return e
+            if not (SLEEP_DIR / "clips" / f"{e['id']}.json").exists():
+                print(f"::warning::sleep episode {e['id']} has no approved clips (scripts/sleep/clips), not uploaded"); continue
+            if e.get("not_before", "") <= today: return e
+            print(f"sleep: {e['id']} waits until {e['not_before']}"); return None
+        print(f"::warning::sleep episode {e['id']} has only {words} words (< {EP_WORDS}), skipped")  # never stall the queue on it
     return None
+
+
+class Clips:
+    """Stands in for facts.pexels_clip while an episode renders, so the pictures a reviewer approved are the ones uploaded.
+    scripts/sleep/clips/<episode>.json: {"pins": {"search term": ["px:1", "nasa:x", ...]}, "avoid": ["px:9", ...],
+    "clips": {"px:1": {"url": ..., "sec": 20, "by": ..., "page": ...}}}. A term with pins takes the least used pin (long enough
+    for the cut first); a term without pins, or whose pins all fail to download, falls back to the stock search, which skips
+    `avoid` and the clips this episode already showed. log = every cut's term and clip id."""
+    def __init__(self, episode, tmp, search=None):
+        p = SLEEP_DIR / "clips" / f"{episode}.json"
+        d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        self.pins, self.clips, self.avoid = d.get("pins", {}), d.get("clips", {}), {tuple(x.split(":", 1)) for x in d.get("avoid", [])}
+        self.dir = Path(tmp) / "clips"; self.dir.mkdir(exist_ok=True)
+        self.search, self.n, self.shown, self.dead, self.log = search or facts.pexels_clip, 0, {}, set(), []
+        self.avoid = {(k, int(v)) if v.isdigit() else (k, v) for k, v in self.avoid}
+
+    def fetch(self, cid):
+        out = self.dir / (re.sub(r"\W", "_", cid) + ".mp4")
+        if out.exists(): return out
+        url = self.clips[cid]["url"]
+        for u in dict.fromkeys(url.replace("~large.", f"~{size}.") for size in ("large", "orig", "medium")):  # NASA has no ~large for smaller pictures
+            r = facts.requests.get(u, timeout=90)
+            if r.ok: break
+        r.raise_for_status()
+        if cid.startswith("nasa:"):  # a still: 20 s of video, build() adds the slow zoom
+            jpg = out.with_suffix(".jpg"); jpg.write_bytes(r.content)
+            from PIL import Image
+            w = Image.open(jpg).width
+            if w < 600: raise RuntimeError(f"only {w} px wide")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-t", "20", "-i", str(jpg), "-vf",
+                            "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,format=yuv420p",
+                            "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", str(out)], check=True)
+        else:
+            out.write_bytes(r.content)
+        if facts._probe_ok(out): return out
+        out.unlink(missing_ok=True); raise RuntimeError("not a playable video")
+
+    def __call__(self, query, dur, tmp, used, *a, **k):
+        self.n += 1
+        ids = [c for c in self.pins.get(query, []) if c in self.clips and c not in self.dead]
+        short = lambda c: 0 < self.clips[c].get("sec", 0) < dur
+        for c in sorted(ids, key=lambda c: (self.n - self.shown[c][1] < 4 if c in self.shown else False, short(c),
+                                            self.shown.get(c, (0, 0))[0], self.shown.get(c, (0, 0))[1])):
+            try: path = self.fetch(c)
+            except Exception as e:
+                print(f"::warning::pinned clip {c} failed ({str(e)[:100]})"); self.dead.add(c); continue
+            self.shown[c] = (self.shown.get(c, (0, 0))[0] + 1, self.n)
+            self.log.append({"q": query, "id": c, "sec": round(dur, 1), "how": "pinned"})
+            m = self.clips[c]; CS.note(c, m.get("by"), m.get("page"), m.get("title")); return CS.register(path, c)  # ids for state/clips_<channel>.json
+        used |= self.avoid | {tuple(x["_u"]) for x in self.log if "_u" in x}
+        before = set(used); path = self.search(query, dur, tmp, used, *a, **k)
+        new = [u for u in used - before]
+        self.log.append({"q": query, "id": ":".join(map(str, new[-1])) if path and new else None, "sec": round(dur, 1), "how": "searched",
+                         **({"_u": new[-1]} if path and new else {})})
+        print("clip searched:", query, "->", self.log[-1]["id"])
+        return path
+
+    def install(self):
+        """facts.build takes its clips from here. With pins there are no automatic re-picks: a dark night
+        sky was approved by eye, a second pick would replace it and shift every later cut away from the reviewed render.
+        An episode without a pins file keeps the normal re-picks of near-black and repeated stock clips."""
+        facts.pexels_clip = self
+        if self.pins: CS.REPICK_BUDGET = 0
+        return self
+
+    def credit(self):
+        ids = [x["id"] for x in self.log if x["id"]]
+        stock = [n for k, n in (("px:", "Pexels"), ("pb:", "Pixabay")) if any(i.startswith(k) for i in ids)]
+        by = sorted({self.clips[i].get("by", "") for i in ids if i.startswith("nasa:")} - {""})
+        return "\n".join(([f"Stock video: {' and '.join(stock)}."] if stock else []) +
+                         (["Space images from NASA's image library. Some are artist's concepts, not photographs. No endorsement implied. "
+                           "Credits: " + "; ".join(by) + "."] if by else []))
+
+
+def stamp_of(sec):
+    """0:00, 5:07, 1:04:09 (YouTube wants hours split off above 59:59)."""
+    sec = int(sec); h, m, s = sec // 3600, sec % 3600 // 60, sec % 60
+    return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
+
+
+def describe(ep, chapters, credit=""):
+    """Description of a written episode: opening, chapters, sources, how it was made, footage credit."""
+    src, tags = "\n".join(f"- {s}" for s in ep["sources"]), "#sleep #documentary"
+    text = "\n\n".join(x for x in (
+        ep["intro"], "Chapters:\n" + "\n".join(f"{stamp_of(s)} {h}" for s, h in chapters),
+        "Sources and further reading:\n" + src if src else "",
+        "The narration is an AI voice. The script was researched and checked before recording. Spotted a mistake? Tell us in the comments.") if x)
+    room = 4500 - len((text + tags).encode()) - 4  # YouTube allows 5,000 bytes and upload_youtube.py adds an affiliate line: shorten the credits, never the chapters or sources
+    if len(credit.encode()) > room: credit = credit.encode()[:max(room - 20, 0)].decode("utf-8", "ignore").rsplit(";", 1)[0] + " and others."
+    return "\n\n".join(x for x in (text, credit, tags) if x)
 
 
 def pool():
@@ -103,7 +252,7 @@ def parts_of(ch):
     continuations (their first line is spoken as the 'hook' seg, with no card). Yields (script, hook_card)."""
     groups = [ch["lines"][i:i + PART] for i in range(0, len(ch["lines"]), PART)]
     if len(groups) > 1 and len(groups[-1]) < 2:
-        groups[-2] += groups.pop()
+        last = groups.pop(); groups[-1] = groups[-1] + last  # not groups[-2] += groups.pop(): after the pop, -2 is one group too early
     yield dict(ch, lines=groups[0]), True
     for g in groups[1:]:
         yield {"topic": ch.get("topic"), "hook": g[0]["text"], "hook_visual": g[0]["visual"], "hook_text": "",
@@ -112,6 +261,8 @@ def parts_of(ch):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out"); ap.add_argument("--test", action="store_true")
+    ap.add_argument("--episode", default="", help="id or its start, e.g. 002"); ap.add_argument("--mix", action="store_true")
+    ap.add_argument("--unused", action="store_true", help="refuse an --episode that was uploaded before")
     ap.add_argument("--min-sec", type=float, default=MIN_SEC); ap.add_argument("--max-sec", type=float, default=MAX_SEC)
     a = ap.parse_args()
     try:
@@ -120,23 +271,26 @@ def main():
             print("sleep: facts channel cannot upload > 15 min yet (state/long_uploads.json:", long_uploads.status("facts"), ") - skipping"); return
     except Exception as e: print("long upload status skipped:", str(e)[:200])
     from make_video import tts_factory
-    seed = random.randrange(10**9); rng = random.Random(seed); voice = rng.choice(VOICES)
-    ep = next_episode()
+    if a.episode:
+        ep = next((e for e in episodes() if e["id"].startswith(a.episode)), None)
+        if not ep: sys.exit(f"no sleep episode starts with {a.episode!r}")
+        if a.unused and ep["id"] in used_episodes(): sys.exit(f"{ep['id']} was uploaded before: not making a second upload of it")
+    else: ep = None if a.mix else next_episode(test=a.test)
+    if not ep and not a.mix:
+        print("sleep: no unused episode is due - skipping (write a new one in scripts/sleep, or --mix)"); return
+    # a written episode always gets the same seed and voice: the upload is the render that was reviewed
+    seed = zlib.crc32(ep["id"].encode()) % 10**9 if ep else random.randrange(10**9)
+    rng = random.Random(seed); voice = rng.choice(VOICES)
     tts = cached(tts_factory(0.85 if ep else 0.9))  # episodes: a touch slower, with a long breath after each line
     lo, hi = (0, 1e9) if a.test else (a.min_sec, a.max_sec)
     picked, t = [], 8.0
-    if ep:  # a written sleep episode, in order, whole (its length was planned when it was written)
+    if ep:  # whole, in order: its length was planned when it was written, EP_WORDS is its only floor
         chs = ep["chapters"][:2] if a.test else ep["chapters"]
         picked = [dict(c, _ready=True) for c in chs]
-        t += sum(est(c, tts, voice, GAP) for c in picked)
+        t += sum(est(c, tts, voice, GAP) for c in picked); lo = 0
         print(f"sleep episode {ep['id']}: {len(picked)} chapters, ~{t / 60:.0f} min")
-        lo = 0  # an episode's length was planned when it was written; EP_MIN is its only floor
-        if not a.test and t < EP_MIN:  # too short to be worth a sleep upload: never stall the monthly run on it
-            print(f"sleep episode {ep['id']} is only {t / 60:.0f} min (< {EP_MIN / 60:.0f}), using the Shorts mix instead")
-            ep, picked, t, lo = None, [], 8.0, a.min_sec
-            tts = cached(tts_factory(0.9))
-    if not ep:
-        scripts = pool(); rng.shuffle(scripts)  # different order every month
+    else:
+        scripts = pool(); rng.shuffle(scripts)  # different order every time
         for sc in scripts:
             d = est(chapter(sc), tts, voice)
             if t + d > hi: continue
@@ -147,10 +301,15 @@ def main():
     out = ROOT / a.out; out.mkdir(exist_ok=True); tmp = Path(tempfile.mkdtemp())
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     kw = dict(badge=None, grade=GRADE, size=(1920, 1080), cta=False, captions=False, whoosh=False, gap=GAP if ep else 0.25, fast=True)  # fast: 1x zoompan, 10 s cuts, veryfast (backlog: renders took 1.5x realtime)
-    hook = (f"Get comfortable and relax. Tonight: {ep['title'].lower()}, in {len(picked)} calm chapters. "
-            "Close your eyes whenever you like.") if ep else INTRO.format(k=len(picked))
-    intro = {"topic": "calm", "hook": hook, "hook_text": "FACTS TO FALL ASLEEP TO",
-             "hook_visual": "night sky stars", "lines": [{"text": "Let's begin.", "visual": "calm ocean waves night"}]}
+    if ep:
+        clips = Clips(ep["id"], tmp).install()
+        # the episode's own opening: first sentence = title card, the rest over the same calm picture
+        say = [x for x in re.split(r"(?<=[.!?])\s+", ep["intro"]) if x]
+        intro = {"topic": "calm", "hook": say[0], "hook_text": ep["name"].upper(), "hook_visual": ep["intro_visual"],
+                 "lines": [{"text": x, "visual": ep["intro_visual"]} for x in say[1:]]}
+    else:
+        intro = {"topic": "calm", "hook": INTRO.format(k=len(picked)), "hook_text": "FACTS TO FALL ASLEEP TO",
+                 "hook_visual": "night sky stars", "lines": [{"text": "Let's begin.", "visual": "calm ocean waves night"}]}
     parts, chapters, t = [tmp / "intro.mp4"], [(0.0, "Intro")], 0.0
     t += facts.build(intro, voice, 0, parts[0], tts, seed, **kw)
     clean = getattr(facts, "LAST_FRAME", None)
@@ -170,23 +329,28 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     "-movflags", "+faststart", str(mp4)], check=True)
     mins = round(t / 60)
-    thumbs.safe_make(jpg, "Facts to fall asleep to", "words_portrait", mp4, None, seed, tmp,
-                     thumb_text=f"{mins} MINUTES OF CALM", frame=clean)
+    thumbs.safe_make(jpg, ep["name"] if ep else "Facts to fall asleep to", "words_portrait", mp4, None, seed, tmp,
+                     thumb_text=ep["thumb_text"] if ep else f"{mins} MINUTES OF CALM", frame=clean)
+    arms = {"voice": voice, "format": "longform_sleep", "lf_len": "sleep", "thumb_style": "words_portrait"}
     if ep:
-        title = f"{ep['title']} | Calm Facts to Fall Asleep To ({mins} min, no music)"[:100]
-        about = f"one calm, true story: {ep['title'].lower()}, told slowly in {len(picked)} chapters"
+        name = lambda x: x.replace("{length}", length_word(t))[:100]
+        title, desc = name(ep["title"]), describe(ep, chapters, clips.credit())
+        tags = ep["tags"] + ["documentary for sleep", "sleep documentary", "calm documentary"]
+        arms["episode"] = ep["id"]
     else:
-        title = f"{len(picked)} Fascinating Facts to Fall Asleep To ({mins} min, no music)"[:100]
-        about = f"{len(picked)} calm, true stories about everyday things, read slowly"
-    desc = (f"Relax and drift off to {about}. No music, no loud sounds.\n\n"
-            "Chapters:\n" + "\n".join(f"{ts(s)} {h}" for s, h in chapters)
-            + "\n\nNew facts every day on this channel.\n\n" + (facts.credit() + "\n\n" if facts.credit() else "")
-            + "#sleep #facts #relax #asmr #bedtime")
+        title = f"{len(picked)} Fascinating Facts to Fall Asleep To ({mins} min)"
+        desc = (f"{len(picked)} calm, true stories about everyday things, read slowly.\n\n"
+                "Chapters:\n" + "\n".join(f"{stamp_of(s)} {h}" for s, h in chapters)
+                + "\n\n" + (facts.credit() + "\n\n" if facts.credit() else "") + "#sleep #facts")
+        tags = ["facts to fall asleep to", "sleep", "facts", "relaxing", "bedtime stories", "calm"]
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title, "description": desc, "category": "Education",
-            "seed": seed, "arms": {"voice": voice, "format": "longform_sleep", "lf_len": "sleep", "thumb_style": "words_portrait"},
-            "duration": round(t, 1), "chapters": [[round(s, 1), h] for s, h in chapters],
-            "tags": ["facts to fall asleep to", "sleep", "facts", "relaxing", "bedtime stories", "calm", "did you know"],
-            "tiktok_caption": "Facts to fall asleep to #sleep #facts"}
+            "seed": seed, "arms": arms, "duration": round(t, 1), "chapters": [[round(s, 1), h] for s, h in chapters], "tags": tags,
+            "tiktok_caption": f"{title} #sleep #facts"}
+    if ep:
+        if ep["alt_title"]: meta["alt_title"] = name(ep["alt_title"])
+        meta["clips"] = [{k: v for k, v in x.items() if k != "_u"} for x in clips.log]
+        print(f"clips: {len(clips.log)} cuts, {sum(x['how'] == 'pinned' for x in clips.log)} pinned, "
+              f"{sum(not x['id'] for x in clips.log)} without a clip")
     (out / f"sleep-{stamp}.json").write_text(json.dumps(meta, indent=2))
     if not a.test:
         st = json.loads(STATE.read_text()) if STATE.exists() else {"made": []}

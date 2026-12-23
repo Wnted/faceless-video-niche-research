@@ -4,7 +4,7 @@
 - Almost all runs succeed. Real failures: tiktok-post (`unaudited_client_can_only_post_to_private_accounts`, TikTok app not audited), tiktok-auth (`invalid_client`, wrong client key/secret), one smoke-test run that never started (workflow-file error), one produce-facts run cancelled mid-render.
 - 8 runs were **cancelled by the shared `concurrency: state` group** (longform-facts x3, longform-facts-es, funnel-refresh, trends, tiktok-post, produce). GitHub keeps only ONE pending run per group and cancels the rest, so with ~20 workflows on one lock a scheduled upload could be silently dropped.
 - **Silent push failure**: `for i in 1 2 3; do pull --rebase && push && break; sleep 5; done` ends with `sleep` (exit 0). If all 3 tries failed, state (made.json, videos, script moved to done) was not saved, the step was green, and the next run re-made and re-uploaded the same script. No rebase abort either.
-- Quota: one upload = ~1600 units, 10k/day per Google project. Quiz 4/day uses project main; facts+motivation share _FACTS; es+motivation_es use _ES. Per-project load is below 6 uploads/day today, so no exhaustion seen. A failed upload step skips Save state, so the script stays queued (good, no duplicate).
+- Quota: one upload = ~1600 units, 10k/day per Google project. Quiz 2/day uses project main; facts+motivation share _FACTS; es+motivation_es use _ES. Per-project load is below 6 uploads/day today, so no exhaustion seen. A failed upload step skips Save state, so the script stays queued (good, no duplicate).
 - Queues: all channels > 7 days (lowest: facts_hi 10 days, facts_fr/pt/motivation_es 15). Quiz uses the question bank, not a queue.
 
 ## Fixes

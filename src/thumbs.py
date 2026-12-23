@@ -116,7 +116,9 @@ def style_split(text, frame, n, rng, cutout):
     im.paste(pic, (bx, by), mask)
     if cutout and (c := _cut(cutout, 620)):
         im.paste(c, (bx + bw - c.width + 30, H - c.height), c)
-    f, lines = _lines(d, text, 170, 640, 4)
+    for size in range(170, 90, -10):  # four lines at 170 px ran off the top and bottom edge
+        f, lines = _lines(d, text, size, 640, 4)
+        if len(lines) * f.size * 1.08 <= H - (160 if n else 100): break
     h = len(lines) * f.size * 1.08
     y = _left_text(d, lines, f, 40, (H - h) / 2 - (60 if n else 0), (255, 255, 255), 12)
     if n:
