@@ -92,3 +92,9 @@ def test_space_first_alternates_and_partitions():
 def titles_ok(h):
     import titles
     return titles.avoid_free(h) and len(h) < 60
+
+
+def test_intro_never_promises_that_every_fact_is_true():
+    import longform_facts as LF
+    for ch, L in LF.LANG.items():
+        assert not any(w in L["intro"].lower() for w in ("is true", "are true", "son reales", "est vrai", "verdadeiros", "stimmt")), ch

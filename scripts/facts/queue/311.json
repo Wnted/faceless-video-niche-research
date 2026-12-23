@@ -1,0 +1,94 @@
+{
+ "id": "311",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If the Sun Never Set?",
+ "hook": "The Sun stops in the sky, and it never sets again.",
+ "hook_text": "THE SUN NEVER SETS",
+ "pattern": "what_if",
+ "hook_visual": "midnight sun horizon sky",
+ "claim": "If one side of Earth always faced the Sun there would be a ring of endless sunset around the planet",
+ "lines": [
+  {
+   "text": "That happens if Earth stands upright and always keeps the same side to the Sun. One half gets a day with no end. The other half gets a night with no end.",
+   "visual": "earth from space day night",
+   "label": "DAY OR NIGHT"
+  },
+  {
+   "text": "On the bright side, the ground never gets a night to cool down. The land there could turn into one huge desert.",
+   "visual": "cracked dry desert sun",
+   "label": "ENDLESS DAY"
+  },
+  {
+   "text": "On the dark side, snow falls and doesn't melt. On land, it could build up into ice over 6,000 feet thick.",
+   "visual": "antarctica ice sheet",
+   "visual2": "snow falling night",
+   "label": "ENDLESS NIGHT"
+  },
+  {
+   "text": "But the air and oceans fight back. Winds and currents carry heat into the dark, and could keep the air itself from freezing solid.",
+   "visual": "ocean current underwater",
+   "label": "HEAT MOVES"
+  },
+  {
+   "text": "In between lies a ring of endless sunset, almost 25,000 miles around.",
+   "visual": "sunset horizon ocean",
+   "label": "24,900 MILES"
+  },
+  {
+   "text": "Walk from there toward the bright side, and the Sun climbs one degree every 69 miles. Stand still, and it never sets.",
+   "visual": "person walking toward sunset",
+   "label": "1°/69 MILES"
+  }
+ ],
+ "insight": {
+  "line": 6,
+  "math": "The line between day and night is a full circle around the globe: 24,901 miles. 24,901 miles / 360 degrees = 69 miles per degree. This assumes Earth has no tilt. With today's tilt the Sun would rise and set once a year along much of the ring.",
+  "also": [
+   5
+  ]
+ },
+ "sources": [
+  {
+   "name": "Role of ocean heat transport in climates of tidally locked exoplanets around M dwarf stars (PNAS, 2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3896211/",
+   "lines": [
+    0,
+    1,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Exoplanetary Atmospheres-Chemistry, Formation Conditions, and Habitability (Space Sci Rev, 2016)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5207327/",
+   "lines": [
+    0,
+    1,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Water Versus Land on Temperate Rocky Planets (Space Science Reviews, 2026)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12783251/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session (claims) and third session (sources opened through NCBI eutils)",
+  "changed": [
+   "line 1: 'That happens if Earth turns only once a year.' -> 'That happens if Earth stands upright and always keeps the same side to the Sun.'",
+   "math: \"This leaves out Earth's tilt, which would make the Sun drift slowly up and down over the year.\" -> \"This assumes Earth has no tilt. With today's tilt the Sun would rise and set once a year along much of the ring.\"",
+   "line 2: 'On the bright side, it gets hotter and hotter. Plants die, and the land dries and cracks.' -> 'On the bright side, the ground never gets a night to cool down. The land there could turn into one huge desert.'",
+   "line 3: 'it could build up into ice thousands of feet thick' -> 'it could build up into ice over 6,000 feet thick'",
+   "line 4: 'But the oceans fight back. Currents carry' -> 'But the air and oceans fight back. Winds and currents carry'",
+   "line 4: 'OCEAN HEAT' -> 'HEAT MOVES'"
+  ]
+ },
+ "order": 263.5
+}

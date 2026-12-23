@@ -1,0 +1,103 @@
+{
+ "id": "315",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If Earth Had Twice the Oxygen?",
+ "hook": "If Earth had twice the oxygen, the forests would burn.",
+ "hook_text": "OXYGEN x2",
+ "pattern": "what_if",
+ "hook_visual": "forest fire",
+ "claim": "If the air held twice the oxygen wildfires would burn far more easily and wipe out much of the forest",
+ "lines": [
+  {
+   "text": "Today, 21 percent of the air is oxygen. Double it to 42, and damp plants that barely burn today could catch fire.",
+   "visual": "forest trees fog",
+   "label": "21% TO 42%"
+  },
+  {
+   "text": "Lightning flashes about 45 times every second around the world. That's almost four million flashes a day.",
+   "visual": "lightning storm night",
+   "label": "45 PER SECOND"
+  },
+  {
+   "text": "Too much oxygen also makes it harder for plants to grow. Add the fires, and one model lost 86 percent of the world's plant mass, at only 35 percent oxygen.",
+   "visual": "burned forest aerial",
+   "label": "86% GONE"
+  },
+  {
+   "text": "Wait millions of years, and insects might grow huge. When oxygen was high around 300 million years ago, some had wings over two feet across.",
+   "visual": "dragonfly close up",
+   "label": "2 FOOT WINGS"
+  },
+  {
+   "text": "Yet that air probably held only about one and a half times today's oxygen. Double it for real, and the forests would burn.",
+   "visual": "wildfire flames night",
+   "label": "1.5X, NOT 2X"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "45 flashes x 86,400 seconds = 3.9 million flashes a day (cloud and ground flashes together). 21 x 2 = 42 percent. Ancient peak 30 to 35 percent: 30 / 21 = 1.4 and 35 / 21 = 1.7, so about 1.5 times. 70 cm = 2.3 feet.",
+  "also": [
+   5
+  ]
+ },
+ "sources": [
+  {
+   "name": "Increased fire activity under high atmospheric oxygen concentrations is compatible with the presence of forests (Nature Communications, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9701189/",
+   "lines": [
+    0,
+    1,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Variation of lightning-ignited wildfire patterns under climate change (Nat Commun, 2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9918523/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Combined effects of photorespiration and fire strongly regulate atmospheric oxygen levels (Science Advances, 2026)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12778039/",
+   "lines": [
+    0,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The impact of fire on the Late Paleozoic Earth system (Frontiers in Plant Science, 2015)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4585212/",
+   "lines": [
+    1,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Environmental and biotic controls on the evolutionary history of insect body size (PNAS, 2012)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22665762/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session (claims) and third session (sources opened through NCBI eutils)",
+  "changed": [
+   "line 2: 'about 44 times' -> 'about 45 times'",
+   "line 2: '44 PER SECOND' -> '45 PER SECOND'",
+   "math: '44 flashes x 86,400 seconds = 3.8 million' -> '45 flashes x 86,400 seconds = 3.9 million'",
+   "line 3: 'One model removed 86 percent of all plant life, and that was at only 35 percent oxygen.' -> \"Add the fires, and one model lost 86 percent of the world's plant mass, at only 35 percent oxygen.\""
+  ],
+  "note": "Line 2 was only seen as a search excerpt (check the ntrs page). Experts disagree: the 2022 paper says very wet fuel still does not burn at 35 percent and forests survive in the wettest places, so the script says damp, never wet, and never claims all forests go. The oxygen link to giant insects is debated, hence 'might'. No line about breathing: long exposure to 42 percent oxygen was not sourced."
+ },
+ "order": 260.5
+}
