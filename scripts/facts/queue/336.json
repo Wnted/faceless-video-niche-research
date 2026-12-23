@@ -1,0 +1,115 @@
+{
+ "id": "336",
+ "topic": "space, Earth and extreme nature",
+ "order": 155.5,
+ "title": "On Mars, High Notes Travel Faster Than Low Ones",
+ "hook": "On Mars, high notes travel faster than low ones.",
+ "hook_text": "ON MARS, HIGH NOTES ARE FASTER",
+ "follows": "lSIYnTpoFvk",
+ "hook_visual": "planet mars",
+ "claim": "On Mars high-pitched sounds travel faster than low-pitched ones",
+ "lines": [
+  {
+   "text": "Low sounds move at 537 miles per hour, high ones at 559. The thin, cold air does that.",
+   "visual": "mars rover",
+   "visual2": "sound waves",
+   "label": "559 MPH"
+  },
+  {
+   "text": "It snows dry ice there, enough to cross in snowshoes.",
+   "visual": "dry ice fog",
+   "visual2": "snow falling red",
+   "label": "DRY ICE SNOW"
+  },
+  {
+   "text": "The moon Phobos laps Mars so fast that it rises in the west. Then it comes up again, about 11 hours later.",
+   "visual": "planet mars surface",
+   "visual2": "asteroid space",
+   "label": "RISES IN WEST"
+  },
+  {
+   "text": "And one canyon on Mars would stretch from California to New York.",
+   "visual": "canyon aerial",
+   "visual2": "planet mars",
+   "label": "2,400 MILES"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "Phobos orbits in 7.65 hours, Mars turns in 24.62: 1 / (1/7.65 - 1/24.62) = 11.1 hours from one rise to the next."
+ },
+ "sources": [
+  {
+   "name": "In situ recording of Mars soundscape (Nature, 2022)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35364602/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, What Sounds Captured by Perseverance Reveal About Mars",
+   "url": "https://www.nasa.gov/solar-system/what-sounds-captured-by-nasas-perseverance-rover-reveal-about-mars/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, NASA Explores a Winter Wonderland on Mars",
+   "url": "https://www.nasa.gov/missions/mars-reconnaissance-orbiter/nasa-explores-a-winter-wonderland-on-mars/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Atmospheric CO2 Ice in the Martian Polar Regions (arXiv 2509.02897)",
+   "url": "https://arxiv.org/html/2509.02897",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Two Moons and the Pleiades from Mars",
+   "url": "https://science.nasa.gov/photojournal/two-moons-and-the-pleiades-from-mars/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, The Shadow of Phobos",
+   "url": "https://science.nasa.gov/image-article/apod-2003-march-29-the-shadow-of-phobos/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Mars facts",
+   "url": "https://science.nasa.gov/mars/facts/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Mars: Valles Marineris",
+   "url": "https://science.nasa.gov/3d-resources/mars-valles-marineris/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "the writer (space-followups): two sources opened per fact, one of them the paper or a second agency page where there is one",
+  "changed": []
+ }
+}
