@@ -94,3 +94,18 @@ def test_checker_rules(tmp_path, change, err):
 def test_old_scripts_keep_their_title_and_need_no_insight(tmp_path):
     f = tmp_path / "001.json"; f.write_text(json.dumps(script(id="001", title="The Zipper, Explained", insight=None)))
     assert not C.check(f)
+
+
+def test_sky_events_have_two_sources_and_match_their_shorts():
+    ev = json.loads((ROOT / "data" / "sky_events_2027.json").read_text(encoding="utf-8"))["events"]
+    assert len([e for e in ev if not e.get("extra")]) == 6
+    for e in ev:
+        assert len({s["url"] for s in e["sources"]}) >= 2 and any(s["authority"] for s in e["sources"]), e["id"]
+        if "eclipse" in e["id"]: assert "ISO 12312-2" in e["eye_safety"]
+        day = dt.date.fromisoformat(e["time_utc"][:10]); a, b = dt.date.fromisoformat(e["post_from"]), dt.date.fromisoformat(e["post_until"])
+        assert a <= b < day
+        if not e.get("extra"): assert 7 <= (day - b).days <= (day - a).days <= 10, e["id"]
+        name = Path(e["short"]).name  # the second check moves it: to_check -> queue -> done
+        p = next((ROOT / "scripts" / "facts" / d / name for d in ("to_check", "queue", "done", "parked") if (ROOT / "scripts" / "facts" / d / name).exists()), None)
+        if p:
+            s = json.loads(p.read_text(encoding="utf-8")); assert (s["post_from"], s["post_until"]) == (e["post_from"], e["post_until"]), name

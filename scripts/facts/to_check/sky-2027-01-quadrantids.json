@@ -1,0 +1,86 @@
+{
+ "id": "sky-2027-01-quadrantids",
+ "topic": "space, Earth and extreme nature",
+ "title": "The Quadrantids Peak on January 3: When to Look",
+ "hook": "The year's first shooting stars come fast.",
+ "hook_text": "FIRST SHOOTING STARS",
+ "pattern": "hidden_story",
+ "hook_visual": "shooting star night sky",
+ "claim": "The Quadrantid meteor shower peaks in the night of 3 to 4 January 2027 and its strongest part lasts only a few hours",
+ "post_from": "2026-12-30",
+ "post_until": "2027-01-01",
+ "lines": [
+  {
+   "text": "The Quadrantids peak in the night of January third. Most showers stay strong for days. This one is strong for only a few hours.",
+   "visual": "meteor shower",
+   "visual2": "shooting star night sky",
+   "label": "A FEW HOURS"
+  },
+  {
+   "text": "If you live in the northern half of the world, look after midnight. The far south will see almost none.",
+   "visual": "starry sky north",
+   "visual2": "night sky trees",
+   "label": "AFTER MIDNIGHT"
+  },
+  {
+   "text": "The Moon helps this time. It is a thin sliver, with about seven eighths of it dark.",
+   "visual": "crescent moon",
+   "visual2": "dark night sky",
+   "label": "DARK SKY"
+  },
+  {
+   "text": "And most shooting stars come from comets. These seem to come from an asteroid, called 2003 EH1.",
+   "visual": "asteroid in space",
+   "visual2": "shooting star night sky",
+   "label": "ASTEROID DUST"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "Moon on 4 January, 04:00 UTC: 12 to 14 percent lit (own ephemeris run), so 100 - 13 = 87 percent dark = about 7/8"
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Quadrantids",
+   "url": "https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/",
+   "lines": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "International Meteor Organization, 2027 meteor shower calendar",
+   "url": "https://www.imo.net/files/data/calendar/cal2027.pdf",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "American Meteor Society, Meteor shower calendar",
+   "url": "https://www.amsmeteors.org/calendar/",
+   "lines": [
+    1
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "US Naval Observatory, Phases of the Moon 2027",
+   "url": "https://aa.usno.navy.mil/calculated/moon/phases?year=2027",
+   "lines": [
+    3
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "changed": [],
+  "open": "All sources were only seen as search excerpts: the second checker must open them. Dates and times were also run with our own ephemeris (astronomy-engine); see data/sky_events_2027.json. NASA's page expects fewer than 10 an hour for most people, so no big number is promised."
+ }
+}

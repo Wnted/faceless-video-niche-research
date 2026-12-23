@@ -1,0 +1,96 @@
+{
+ "id": "sky-2027-05-eta-aquariids",
+ "topic": "space, Earth and extreme nature",
+ "title": "Halley's Comet Dust Falls on May 6",
+ "hook": "Pieces of Halley's Comet hit Earth in May.",
+ "hook_text": "HALLEY IS FALLING",
+ "pattern": "hidden_story",
+ "hook_visual": "meteor shower",
+ "claim": "The eta Aquariid meteors, made of dust from Halley's Comet, peak on 5 to 6 May 2027 under a new Moon",
+ "post_from": "2027-04-26",
+ "post_until": "2027-04-29",
+ "lines": [
+  {
+   "text": "Halley's Comet will not be back until 2061. But the dust it left behind burns up over your head every May.",
+   "visual": "comet",
+   "visual2": "shooting star night sky",
+   "label": "BACK IN 2061"
+  },
+  {
+   "text": "These are the eta Aquariids, and in 2027 they peak in the night of May fifth. The Moon is new, so the sky is dark.",
+   "visual": "meteor shower",
+   "visual2": "dark night sky",
+   "label": "MAY 5"
+  },
+  {
+   "text": "The south sees them best, up to 50 an hour. In the north, expect about 10, just before dawn.",
+   "visual": "southern sky stars",
+   "visual2": "sunrise stars",
+   "label": "50 AN HOUR"
+  },
+  {
+   "text": "Each speck hits our air at 41 miles a second. That is New York to Los Angeles in one minute.",
+   "visual": "shooting star night sky",
+   "visual2": "earth from space",
+   "label": "41 MILES/SEC"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "New York to Los Angeles is about 2,450 miles; 2,450 / 41 miles per second = 60 seconds"
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Eta Aquarids",
+   "url": "https://science.nasa.gov/solar-system/meteors-meteorites/eta-aquarids/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA Science, 1P/Halley",
+   "url": "https://science.nasa.gov/solar-system/comets/1p-halley/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "International Meteor Organization, 2027 meteor shower calendar",
+   "url": "https://www.imo.net/files/data/calendar/cal2027.pdf",
+   "lines": [
+    2,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "American Meteor Society, Meteor shower calendar",
+   "url": "https://www.amsmeteors.org/calendar/",
+   "lines": [
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "US Naval Observatory, Phases of the Moon 2027",
+   "url": "https://aa.usno.navy.mil/calculated/moon/phases?year=2027",
+   "lines": [
+    2
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "changed": [],
+  "open": "All sources were only seen as search excerpts: the second checker must open them. Dates and times were also run with our own ephemeris (astronomy-engine); see data/sky_events_2027.json."
+ }
+}
