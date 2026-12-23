@@ -90,7 +90,7 @@ def test_video_board_ends_on_the_solution(kind, ids):
     segs, marks, _, total = V.plan(cases, k, None); V.prepare(segs); P = V.Painter(k, len(cases))
     assert abs(sum(s["dur"] for s in segs) - total) < 1e-6
     for c in cases:
-        mine = [s for s in segs if s.get("case") is c]; think = next(s for s in mine if s["kind"] == "think"); assert think["T"] == V.THINK[kind]
+        mine = [s for s in segs if s.get("case") is c]; think = next(s for s in mine if s["kind"] == "think"); assert think["T"] == V.THINK[c["difficulty"] if kind == "long" else "short"]
         assert [s["text"] for s in mine if s["kind"] == "clue"] == [x["text"].replace(' says: "', ' says, "') for x in c["clues"]]
         steps = [s for s in mine if s["kind"] == "step"]; first, last = P.marks(steps[0], False), P.marks(steps[-1], True)
         assert first == (set(), set())
@@ -181,3 +181,29 @@ def test_workflow_saves_state_even_when_an_upload_fails():
     y = (ROOT / ".github/workflows/mystery.yml").read_text(); save = y[y.index("- name: Save state"):]  # no yaml module in the CI job
     assert re.search(r"^        if: always\(\) && env.UPLOAD == 'true'", save, re.M)
     assert re.search(r"actions/checkout@v4\n +with: \{ref: .*'main'", y)  # a re-run must see what the first try already uploaded
+
+
+# ---- launch pass 2026-12-23 ----
+def test_shorts_open_with_the_challenge_and_long_chapters_are_valid():
+    for i in V.SHORT_IDS:
+        segs, *_ = V.plan([BY[i]], V.Look("short"), None); assert segs[0]["kind"] == "hook" and segs[0]["text"] == V.HOOK[i]
+        assert not any(x["name"] in V.HOOK[i] for x in BY[i]["suspects"])  # no spoiler
+    assert set(V.HOOK) == {i for i in BY if "short_steps" in BY[i]} & set(V.HOOK) >= set(V.SHORT_IDS)
+    _, marks, _, total = V.plan([BY[i] for i in V.LONG_IDS], V.Look("long"), None); t = [m[0] for m in marks]
+    assert t[0] == 0 and len(t) == 6 and all(b - a >= 10 for a, b in zip(t, t[1:] + [total]))  # YouTube's chapter rules
+
+
+def test_a_short_without_its_own_hook_is_refused():
+    for i in BY:
+        if "short_steps" in BY[i] and i not in V.HOOK:
+            with pytest.raises(SystemExit): V.pick("short", [i], BY)
+
+
+def test_a_mystery_short_waits_for_the_quiz_short_of_the_last_slot(monkeypatch):
+    import datetime as dt, catchup
+    monkeypatch.setattr(catchup, "crons_of", lambda wf: ["7 11 * * *", "37 22 * * *"])
+    now = dt.datetime(2026, 12, 26, 8, 0, tzinfo=dt.timezone.utc); v = lambda t, f="flags": {"published": t, "arms": {"format": f}}
+    assert "slot is not out" in V.short_wait(now, [v("2026-12-25T20:00:00+00:00")])
+    assert "slot is not out" in V.short_wait(now, [v("2026-12-26T01:00:00+00:00", "mystery")])
+    assert "under 5 h" in V.short_wait(now, [v("2026-12-26T04:00:00+00:00")])
+    assert V.short_wait(now, [v("2026-12-26T02:30:00+00:00")]) is None
