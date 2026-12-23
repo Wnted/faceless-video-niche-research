@@ -32,6 +32,7 @@ def avoid_free(text: str) -> bool:
 def pick(templates: dict, rng, channel: str, **kw) -> tuple:
     """(arm key, title <= 100 chars). Fail soft: any error gives the default (first) template."""
     keys = list(templates)
+    if "about" in kw: kw["about"] = kw["about"].replace(" And ", " and ").replace(" Tv", " TV")  # callers use str.title()
     try:
         key = learn.choose({"lt_title": keys}, rng, channel=channel)["lt_title"]
         return key, templates[key].format(**kw)[:100]

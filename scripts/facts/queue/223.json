@@ -3,7 +3,7 @@
  "topic": "the human body and everyday science",
  "order": 246,
  "title": "What If You Drank Too Much Water?",
- "hook": "Yes, you can drink so much water that it becomes dangerous.",
+ "hook": "Too much water, too fast, can leave your blood dangerously low on salt.",
  "hook_text": "TOO MUCH WATER",
  "pattern": "what_if",
  "hook_visual": "glass of water",
@@ -121,7 +121,8 @@
   "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
    "sources replaced by pages that were opened",
-   "'three stay in your body' is our calculation, sweat ignored"
+   "'three stay in your body' is our calculation, sweat ignored",
+   "2026-12-23 stronger hook, facts unchanged: 'Yes, you can drink so much water that it becomes dangerous.' -> 'Too much water, too fast, can leave your blood dangerously low on salt.'"
   ],
   "changed_pass_1": [
    "brain swelling and seizure details cut, sources opened did not state them",

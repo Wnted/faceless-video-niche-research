@@ -6,7 +6,7 @@ Sheets 2, 5, 8 are picture packs (flags, real-or-fake flags, emoji movies) when 
 Each sheet is a YouTube chapter. Native content (not recut Shorts), so no reused-content risk.
 Called by longform_quiz.py (lq_len arm "worksheet"); `python src/worksheet_long.py out/x.mp4 --sheets 2` = local preview.
 """
-import math, random, subprocess, tempfile, time
+import itertools, math, random, subprocess, tempfile, time
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -434,12 +434,20 @@ def pick_sheets(rng, n_sheets=10, per=WS.N_Q, pictures=True):
 PICTURE_HOOKS = ["Guess {n} Flags and Emojis", "Can You Score {n}/{n}?", "Can You Get {g}+ Right?"]
 
 
+TITLE_PACKS = {"flags_by_sight", "flags_world", "real_or_fake_flags", "emoji_movies"}
+
+
 def pick_picture_sheets(rng, n_sheets=8, per=WS.N_Q, min_sheets=None):
     """lq_len "picture": every sheet a picture pack (flags / real-or-fake flags / emoji). Each pack is split into as many
     sheets as it has questions for, no question twice; packs alternate (round robin) so two sheets of one pack never
     follow each other when avoidable. Raises if fewer than min_sheets (default: n_sheets // 2, >= 1) render."""
     pics = [p for p in WS.load_packs() if WS.is_picture_pack(p) and WS._renderable(p)]
     rng.shuffle(pics)
+    # The episode is called "Guess the Flag & Emoji Quiz" / "Flags, Fake Flags & Emoji Movies": with more packs than sheets, the packs the
+    # titles name are always in it (2026-12-23, 13 picture packs for 8 sheets), spread between the others.
+    named = [p for p in pics if p["id"] in TITLE_PACKS]; rest = [p for p in pics if p["id"] not in TITLE_PACKS]
+    fill = rest[: max(0, n_sheets - len(named))]; later = rest[len(fill):]
+    pics = [p for pair in itertools.zip_longest(named, fill) for p in pair if p] + later
     per_pack = []
     for p in pics:
         left, sheets = list(p["questions"]), []
@@ -452,8 +460,11 @@ def pick_picture_sheets(rng, n_sheets=8, per=WS.N_Q, min_sheets=None):
     while len(out) < n_sheets and any(len(sh) > k for _, sh in per_pack):
         for name, sh in per_pack:
             if len(sh) > k and len(out) < n_sheets:
-                out.append((name if len(sh) == 1 else f"{name} {k + 1}", sh[k]))
+                out.append((name, sh[k]))
         k += 1
+    names, nth = [t for t, _ in out], {}
+    for i, (t, qs) in enumerate(out):  # "World Flags 1" only when the episode has a second sheet of that pack
+        if names.count(t) > 1: nth[t] = nth.get(t, 0) + 1; out[i] = (f"{t} {nth[t]}", qs)
     need = max(1, n_sheets // 2) if min_sheets is None else min_sheets
     if len(out) < need: raise ValueError(f"only {len(out)} picture sheets render (need {need})")
     return out
