@@ -17,7 +17,8 @@
    "visual": "planet mercury orbit sun",
    "clips": [
     "pb:281917",
-    "nasa:GSFC_20160509_Mercury_m12235_Transit2016"
+    "nasa:GSFC_20160509_Mercury_m12235_Transit2016",
+    "pb:209205"
    ],
    "label": "88 DAYS"
   },

@@ -15,7 +15,8 @@
    "visual": "international space station orbit",
    "clips": [
     "nasa:s134e010593",
-    "pb:238"
+    "pb:238",
+    "pb:2118"
    ],
    "label": "90 MINUTES"
   },
@@ -43,7 +44,8 @@
    "visual": "astronaut inside space station",
    "clips": [
     "pb:197658",
-    "pb:175333"
+    "pb:175333",
+    "pb:84843"
    ],
    "label": "GMT"
   },

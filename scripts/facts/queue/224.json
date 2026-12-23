@@ -17,7 +17,8 @@
    "visual": "eye blinking",
    "clips": [
     "pb:77006",
-    "pb:7806"
+    "pb:7806",
+    "pb:39015"
    ],
    "label": "15-20/MIN"
   },
@@ -44,7 +45,8 @@
    "visual": "person staring at screen",
    "clips": [
     "pb:137909",
-    "pb:42305"
+    "pb:42305",
+    "pb:223892"
    ],
    "label": "4-6/MIN"
   },
@@ -62,7 +64,8 @@
    "visual": "rubbing eyes",
    "clips": [
     "pb:44647",
-    "pb:272667"
+    "pb:272667",
+    "pb:80615"
    ]
   }
  ],
