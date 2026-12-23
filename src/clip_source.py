@@ -29,7 +29,7 @@ TO ADD A PROVIDER write the module named above with
 
 LOG  state/clips_<channel>.json, a list with one entry per video:
       {"id", "script", "created", "first": spec of the first clip, "clips": [{spec, how, line, creator, url, query, t, ...}]}
-      how = pinned | searched | 3d | gradient. The newest FULL videos keep "clips"; older ones only keep "ids".
+      how = pinned | searched | 3d | gradient | loop (the hook clip again, at the end of a Short). The newest FULL videos keep "clips"; older ones only keep "ids".
   A search skips every id in the channel's last RECENT videos (if no other clip fits the words as well: the one used
   longest ago, marked "repeat" in the log, because a repeated clip is a smaller fault than a wrong picture),
   every id in data/clip_bans.json and every clip whose tags say it is AI-generated.
@@ -205,10 +205,14 @@ AI = re.compile(r"\bai[\s_-]*(generated|generative|created|made|art|artwork|imag
 
 KEYED = re.compile(r"\b(green|blue)[\s_-]?screen\b|\bchroma[\s_-]?key", re.I)
 
+# Drawn clips look cheap between real footage. Plain "animation" and "3d" stay allowed: good space clips carry those tags.
+DRAWN = re.compile(r"\b(vectors?|cartoons?|clip[\s_-]?arts?|illustrat(ions?|ed)|flat[\s_-]design|icons?|2d[\s_-]animat(ions?|ed)|motion[\s_-]graphics?)\b", re.I)
+
 
 def unfit(text, ai_flag=None):
-    """A search may not use it: tagged as AI-generated, or shot on a green/blue key background."""
-    return ai_tagged(text, ai_flag) or bool(KEYED.search(str(text or "")))
+    """A search may not use it: tagged as AI-generated, shot on a green/blue key background, or (facts channels) drawn."""
+    t = str(text or "")
+    return ai_tagged(t, ai_flag) or bool(KEYED.search(t)) or (channel().startswith("facts") and bool(DRAWN.search(t)))
 
 
 def ai_tagged(text, flag=None):

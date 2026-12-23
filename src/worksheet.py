@@ -26,12 +26,13 @@ TITLE_CX, SCORE_X0 = 458, 725  # title centre; left edge of the printed "SCORE:"
 TITLE_W = 700  # widest title line: ends left of the red counter circle (x 826, 819 at its pop)
 NUM_X, Q_X, Q_MAXW, ANS_X, TICK_X = 92, 140, 740, 172, 972  # question text ends by x 880 (ring / tick column)
 # v1.1 (fake-viewer panel): think time by difficulty (easy rows go fast, the slow part is where it is hard)
-THINK = {"easy": 3.6, "medium": 4.4, "hard": 5.4}      # minimum think time from the question's first frame
+THINK = {"easy": 3.0, "medium": 4.4, "hard": 5.4}      # minimum think time from the question's first frame
 MIN_AFTER = {"easy": 1.8, "medium": 2.2, "hard": 2.8}  # at least this much countdown after the voice
 DIFF_TAG = {"easy": ("EASY", (22, 163, 74)), "medium": ("MED", (217, 119, 6)), "hard": ("HARD", RED_INK)}
+LETTER_PX, LETTER_STEP = 60, 92  # "letters" packs (unscramble): one big letter per LETTER_STEP px, less when the row is too short
 MOVE = 0.35          # pen glide to the next row
 LOOP_FADE = 0.3
-CLOSING = "How many did you get? Comment your score!"
+CLOSING, CLOSING_NOTE = "Which row got you?", "Which row got you? Comment it!"  # spoken / on the sticky note
 CTA_SUB = "Tap our channel name"  # end_cta "on": sticky note sub-line under render.CTA_TEXT
 TIERS = "0-4 Rookie · 5-7 Smart · 8-9 Great · 10 Perfect"
 # ws_loop arm (worksheet only): "real_test" = open loop from frame 0. Row 10 (the hardest) carries a red rubber stamp
@@ -227,11 +228,18 @@ def page(title, qs, highlight=False, loop="off"):  # sets page.title_bottom (y) 
         pic = row_img(q)
         if pic is not None:
             im.paste(pic, (img_x(pic), y + (ROW_H - pic.height) // 2), pic)
-        fq = fit_font(d, q["q"], "Bold", 46, stamp_qmax() if stamped and pic is None else q_maxw(q), 32)
-        d.text((Q_X, y + 36), q["q"], font=fq, fill=INK, anchor="lm")
+        maxw = stamp_qmax() if stamped and pic is None else q_maxw(q)
+        if q.get("letters"): draw_letters(d, q["q"], y, maxw)
+        else: d.text((Q_X, y + 36), q["q"], font=fit_font(d, q["q"], "Bold", 46, maxw, 32), fill=INK, anchor="lm")
         for x in range(ANS_X - 8, 820 if pic is None else img_x(pic) - 30, 22):  # dotted answer line
             d.line((x, y + 108, x + 11, y + 108), fill=(150, 156, 178), width=3)
     return im
+
+
+def draw_letters(d, text, y, max_w):
+    """An unscramble row: every letter on its own, LETTER_PX high, spread over the row; clear of the answer line under it."""
+    n = len(text); size = LETTER_PX; step = min(LETTER_STEP, (max_w - size * 0.8) / max(1, n - 1))
+    for k, ch in enumerate(text): d.text((Q_X + size * 0.4 + k * step, y + 30), ch, font=R.font("Black", size), fill=INK, anchor="mm")
 
 
 def answer_img(text):
@@ -457,7 +465,7 @@ def timeline(title, qs, voice, tts, hook_style="challenge", hook_say=None, ws_lo
         if i == n - 1: fx("stamp", t + 0.05)
         ql = say(q.get("say") or spoken(q["q"]), t + lead)
         dif = q.get("difficulty") if q.get("difficulty") in THINK else "medium"
-        cdur = round(max(MIN_AFTER[dif], THINK[dif] + (lead - 0.25) - (lead + ql)), 2); think = lead + ql + cdur
+        cdur = round(max(MIN_AFTER[dif], (q.get("think") or THINK)[dif] + (lead - 0.25) - (lead + ql)), 2); think = lead + ql + cdur
         k = think - 2.0
         while k > lead + ql - 1e-6:
             fx("tick", t + k); k -= 1.0
@@ -537,6 +545,7 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
     for j, q in enumerate(qs):
         a = answer_img(q["a"])
         amax = min(ans_maxw(q), stamp_ans_max()) if j == srow and row_img(q) is None else ans_maxw(q)
+        if q.get("letters"): a = a.resize((int(a.width * 0.85), int(a.height * 0.85)), Image.LANCZOS)  # clear of the big letters
         if a.width > amax:  # never write under the stamp / over the picture
             k = amax / a.width; a = a.resize((amax, int(a.height * k)), Image.LANCZOS)
         if j == fj:
@@ -654,7 +663,7 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
                 if s_ > 0.02: sprites.append(A.Sprite(sticky(R.CTA_TEXT, sub=CTA_SUB), 455, 228, scale=s_))
             else:
                 s_ = A.ease_out_back(A.prog(lt, 0.15, 0.3))
-                if s_ > 0.02: sprites.append(A.Sprite(sticky(CLOSING), 455, 228, scale=s_))
+                if s_ > 0.02: sprites.append(A.Sprite(sticky(CLOSING_NOTE), 455, 228, scale=s_))
         return A.compose(img, sprites + top)
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
@@ -694,11 +703,12 @@ def gives_away(a, b):
     return any(len(norm(x["a"])) > 2 and re.search(rf"\b{re.escape(norm(x['a']))}s?\b", norm(y["q"])) for x, y in ((a, b), (b, a)))
 
 
-def pick_questions(pack, rng, n=N_Q):
-    """10 questions easy -> hard: 3 easy, 4 medium, 3 hard (fewer of a level = filled from the neighbours)."""
+def pick_questions(pack, rng, n=N_Q, opener=False):
+    """10 questions easy -> hard: 3 easy, 4 medium, 3 hard (fewer of a level = filled from the neighbours).
+    opener (the Shorts): row 1 is a medium one, so the first question is no giveaway: medium, 2 easy, 4 medium, 3 hard."""
     by = {d: [q for q in pack["questions"] if q.get("difficulty") == d] for d in ("easy", "medium", "hard")}
     for v in by.values(): rng.shuffle(v)
-    want = {"easy": 3, "medium": 4, "hard": 3}
+    want = {"easy": 2, "medium": 5, "hard": 3} if opener else {"easy": 3, "medium": 4, "hard": 3}
     out = []
     for d in ("easy", "medium", "hard"):
         for q in by[d]:
@@ -710,7 +720,10 @@ def pick_questions(pack, rng, n=N_Q):
     if pack.get("balance"): out = _balance(pack, out, rng)
     order = {"easy": 0, "medium": 1, "hard": 2}
     out = sorted(out, key=lambda q: order.get(q.get("difficulty"), 1))
-    return out
+    k = next((i for i, q in enumerate(out) if q.get("difficulty") == "medium"), 0)
+    if opener: out.insert(0, out.pop(k))
+    extra = {k: pack[k] for k in ("letters", "think") if k in pack}  # unscramble: big letters, longer think times
+    return [{**q, **extra} for q in out] if extra else out
 
 
 def _balance(pack, out, rng, lo=0.4, hi=0.6):
@@ -800,7 +813,7 @@ def choose_pack(rng, recent=(), today=None, prefix=None):
 
 def meta(pack, title, qs):
     tag = "".join(ch for ch in pack["name"].lower() if ch.isalnum()) or "trivia"
-    desc = (f"{title}: 10 {pack['name']} questions, easy to hard, the whole worksheet on one screen. "
+    desc = (f"{title}: 10 {pack['name']} questions, the hardest ones last, the whole worksheet on one screen. "
             "Pause, write your answers, then check them. Comment your score!\n\n"
             f"#quiz #{tag} #trivia #shorts")
     cap = f"{title if title[-1] in '.!?' else title + '.'} Comment your score 👇 #quiz #{tag} #fyp"
