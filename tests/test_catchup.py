@@ -16,11 +16,12 @@ def env(tmp_path, monkeypatch):
               "produce-facts.yml", "report.yml", "learn.yml"):
         shutil.copy(REPO / ".github" / "workflows" / f, wf / f)
     monkeypatch.setattr(catchup, "ROOT", tmp_path)
-    st = {"runs": [], "since": [], "calls": []}
+    st = {"runs": [], "since": [], "calls": [], "jobs": []}
 
     def api(path, data=None):
         st["calls"].append((path, data))
         if data is not None: return {}
+        if path.startswith("actions/runs/"): return {"jobs": st["jobs"]}
         if "created=" in path: return {"workflow_runs": st["since"]}
         return {"workflow_runs": st["runs"]}
     monkeypatch.setattr(catchup, "api", api)
@@ -41,7 +42,7 @@ def videos(st, name, recs):
 def test_quiz_cron_7h_ago_no_record_no_run_dispatches_once(env, monkeypatch, capsys):
     at(monkeypatch, SAT_14 + dt.timedelta(hours=7), ["longform-quiz.yml"])
     catchup.longform()
-    assert env["dispatches"]() == [("actions/workflows/longform-quiz.yml/dispatches", {"ref": "main", "inputs": {"upload": "true"}})]
+    assert env["dispatches"]() == [("actions/workflows/longform-quiz.yml/dispatches", {"ref": "main", "inputs": {"upload": "true", "catchup": "true"}})]
     assert "dispatched" in capsys.readouterr().out
 
 
@@ -153,7 +154,7 @@ def test_missed_short_is_dispatched(env, monkeypatch, capsys):
     at(monkeypatch, dt.datetime(2026, 12, 19, 23, 0, tzinfo=dt.timezone.utc))
     monkeypatch.setattr(catchup, "LIVE", {"quiz": ("produce.yml", "videos.json")})
     catchup.main()
-    assert env["dispatches"]() == [("actions/workflows/produce.yml/dispatches", {"ref": "main"})]
+    assert env["dispatches"]() == [("actions/workflows/produce.yml/dispatches", {"ref": "main", "inputs": {"slot": "2026-12-19T11:07Z"}})]
     assert "MISSED" in capsys.readouterr().out
 
 
@@ -180,11 +181,17 @@ def test_sleep_workflow_checked(env, monkeypatch):
     at(monkeypatch, FRI_SLEEP + dt.timedelta(hours=7), ["longform-sleep.yml"])
     videos(env, "videos_facts_long.json", [{"id": "c", "published": "2026-12-18T17:00:00+00:00", "arms": {"format": "longform_facts"}}])
     catchup.longform()  # a compilation after the sleep slot is not a sleep upload
-    assert env["dispatches"]() == [("actions/workflows/longform-sleep.yml/dispatches", {"ref": "main", "inputs": {"upload": "true"}})]
+    assert env["dispatches"]() == [("actions/workflows/longform-sleep.yml/dispatches", {"ref": "main", "inputs": {"upload": "true", "catchup": "true"}})]
     env["calls"].clear()
     videos(env, "videos_facts_long.json", [{"id": "s", "published": "2026-12-18T17:00:00+00:00", "arms": {"format": "longform_sleep"}}])
     catchup.longform()
     assert env["dispatches"]() == []
+
+
+def make(conclusion="success", **steps):
+    """The make job of a run as the API lists it: make(upload="success", save="success")."""
+    names = {"upload": "Upload to YouTube", "save": "Save state"}
+    return {"name": "make", "conclusion": conclusion, "steps": [{"name": names[k], "conclusion": v} for k, v in steps.items()]}
 
 
 def run(created, event="schedule", branch="main", status="completed"):
@@ -298,7 +305,7 @@ def test_shorts_wait_for_late_cron(env, monkeypatch, capsys):
     assert env["dispatches"]() == []
     at(monkeypatch, dt.datetime(2026, 12, 19, 16, 30, tzinfo=dt.timezone.utc))  # 11:07 + 5.4 h: really dropped
     catchup.main()
-    assert env["dispatches"]() == [("actions/workflows/produce.yml/dispatches", {"ref": "main"})]
+    assert env["dispatches"]() == [("actions/workflows/produce.yml/dispatches", {"ref": "main", "inputs": {"slot": "2026-12-19T11:07Z"}})]
 
 
 def test_post_after_midnight_does_not_hide_a_dropped_run(env, monkeypatch):
@@ -321,7 +328,8 @@ def test_shorts_green_or_running_run_blocks_a_second_dispatch(env, monkeypatch, 
     monkeypatch.setattr(catchup, "LIVE", {"quiz": ("produce.yml", "videos.json")})
     videos(env, "videos.json", [{"id": "n", "published": "2026-12-19T09:00:00+00:00"}])
     at(monkeypatch, dt.datetime(2026, 12, 19, 16, 29, tzinfo=dt.timezone.utc))
-    for r, want in ((run("2026-12-19T13:30:00Z"), 0), (run("2026-12-19T16:20:00Z", status="in_progress"), 0),   # skipped itself / going
+    env["jobs"] = [make("skipped")]  # paused by a repo variable: a dispatch would skip itself too
+    for r, want in ((run("2026-12-19T13:30:00Z"), 0), (run("2026-12-19T16:20:00Z", status="in_progress"), 0),   # paused / going
                     (run("2026-12-19T02:00:00Z"), 1), (run("2026-12-19T13:30:00Z", branch="sprint/x"), 1),    # before it / another branch
                     ({**run("2026-12-19T13:30:00Z"), "conclusion": "failure"}, 1),                            # crashed: try again
                     ({**run("2026-12-19T15:00:00Z", event="workflow_dispatch"), "conclusion": "failure"}, 0)):  # tried under 2 h ago
@@ -356,8 +364,94 @@ def test_facts_posts_twice_every_day_and_keeps_5h_apart(env, monkeypatch, capsys
             assert "cron" in capsys.readouterr().out
 
 
-def test_short_workflows_use_the_5h_guard():
-    for wf in ("produce.yml", "produce-facts.yml"):
+def test_short_workflows_check_their_own_slot():
+    import yaml
+    for wf, vf in catchup.LIVE.values():
         text = (REPO / ".github" / "workflows" / wf).read_text(encoding="utf-8")
-        assert 'recent "$RUNNER_TEMP/v.json" 5 >>' in text and "id: recent" in text and "github.event.schedule }}" not in text
+        assert f'short "$RUNNER_TEMP/v.json" {wf} "$CRON" >>' in text and '"${{ inputs.slot || github.event.schedule }}"' in text
+        assert "slot" in yaml.safe_load(text)[True]["workflow_dispatch"]["inputs"]
     assert catchup.GAP_H == 5
+    for wf in catchup.LONG:  # catchup sends this input: an undeclared one is a 422 and no upload
+        assert "catchup" in yaml.safe_load((REPO / ".github" / "workflows" / wf).read_text(encoding="utf-8"))[True]["workflow_dispatch"]["inputs"]
+
+
+def test_a_run_that_waited_in_the_queue_reads_the_newest_state():
+    """checkout without ref takes the commit of the trigger: a run that waited behind another one would pick the same script again."""
+    import yaml
+    for wf in [w for w, _ in catchup.LIVE.values()] + list(catchup.LONG):
+        steps = yaml.safe_load((REPO / ".github" / "workflows" / wf).read_text(encoding="utf-8"))["jobs"]["make"]["steps"]
+        assert steps[0]["uses"].startswith("actions/checkout") and steps[0]["with"]["ref"] == "${{ github.ref }}", wf
+
+
+U = dt.timezone.utc
+FACTS = ["7 1 * * *", "7 16 * * *"]
+
+
+def test_a_late_short_belongs_to_the_slot_before_it():
+    """12-22: the 16:07 facts Short landed at 01:22, after the next cron time. That one still needs its own."""
+    now = dt.datetime(2026, 12, 22, 7, 28, tzinfo=U)
+    before = [dt.datetime(2026, 12, d, h, 30, tzinfo=U) for d, h in ((19, 6), (19, 20), (20, 6), (20, 20), (21, 6))]
+    late = dt.datetime(2026, 12, 22, 1, 22, tzinfo=U)
+    assert catchup.open_slots(FACTS, before + [late], now)[-1:] == [dt.datetime(2026, 12, 22, 1, 7, tzinfo=U)]
+    assert catchup.open_slots(FACTS, before + [late, now], now) == []
+
+
+def test_late_cron_of_a_covered_slot_does_not_post_a_third_time(tmp_path, monkeypatch):
+    """Quiz 11:07 landed at 22:28 on 12-21. With a catchup post at 16:20 the old 5 h check let it through: three posts that day."""
+    f = tmp_path / "v.json"; monkeypatch.setattr(catchup, "NOW", dt.datetime(2026, 12, 21, 22, 28, tzinfo=U))
+    f.write_text(json.dumps([{"published": "2026-12-21T01:33:00+00:00"}, {"published": "2026-12-21T16:20:00+00:00"}]))
+    assert catchup.recent(str(f), 5) == "skip=false"  # the old check
+    assert catchup.short_due(str(f), "produce.yml", "7 11 * * *") == "skip=true"
+    assert catchup.short_due(str(f), "produce.yml", "2026-12-21T11:07Z") == "skip=true"  # the same as a catchup run
+    f.write_text(json.dumps([{"published": "2026-12-21T01:33:00+00:00"}]))
+    assert catchup.short_due(str(f), "produce.yml", "7 11 * * *") == "skip=false"
+    f.write_text(json.dumps([{"published": "2026-12-21T01:33:00+00:00"}, {"published": "2026-12-21T19:00:00+00:00"}]))
+    monkeypatch.setattr(catchup, "NOW", dt.datetime(2026, 12, 21, 23, 30, tzinfo=U))
+    assert catchup.short_due(str(f), "produce.yml", "37 22 * * *") == "skip=true"  # its slot is open, but 4.5 h after a post
+    assert catchup.short_due(str(tmp_path / "none.json"), "produce.yml", "7 11 * * *") == "skip=false"  # fails open
+
+
+def test_short_cli_prints_only_the_output_line(tmp_path):
+    import subprocess, sys
+    f = tmp_path / "v.json"; f.write_text("[]")
+    r = subprocess.run([sys.executable, str(REPO / "src" / "catchup.py"), "short", str(f), "produce.yml", "7 11 * * *"], capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0 and r.stdout == "skip=false\n"
+
+
+def test_a_short_that_skipped_itself_is_posted_after_the_gap(env, monkeypatch):
+    """The 22:37 run lands under 5 h after the 11:07 one and skips. It ended green, and catchup took that as done: a lost post."""
+    monkeypatch.setattr(catchup, "LIVE", {"quiz": ("produce.yml", "videos.json")})
+    videos(env, "videos.json", [{"id": "a", "published": "2026-12-19T01:40:00+00:00"}, {"id": "b", "published": "2026-12-19T22:30:00+00:00"}])
+    env["runs"] = [run("2026-12-20T02:50:00Z")]; env["jobs"] = [make(upload="skipped", save="skipped")]
+    at(monkeypatch, dt.datetime(2026, 12, 20, 5, 29, tzinfo=U)); catchup.main()
+    assert [d["inputs"]["slot"] for _, d in env["dispatches"]()] == ["2026-12-19T22:37Z"]
+    env["calls"].clear(); env["jobs"] = [make("failure", upload="success", save="failure")]; catchup.main()
+    assert env["dispatches"]() == []  # it uploaded and lost its state: never a second one
+
+
+def test_dry_runs_and_one_crash_do_not_end_a_long_form_slot(env, monkeypatch, capsys):
+    """12-23: three candidate / dry runs from main after a slot would have cost that week's sleep episode."""
+    at(monkeypatch, FRI_SLEEP + dt.timedelta(hours=7), ["longform-sleep.yml"])
+    r = {"id": 7, "event": "workflow_dispatch", "status": "completed", "conclusion": "success", "created_at": "2026-12-18T16:00:00Z"}
+    bad = {**r, "id": 8, "conclusion": "failure"}
+    off = {"name": "make", "conclusion": "skipped"}
+    for runs, jobs, want in (([r], [make(upload="skipped", save="skipped")], 1),                       # dry run
+                             ([r], [{"name": "candidates", "conclusion": "success"}, off], 1),         # candidate sheets
+                             ([r], [off], 0), ([r], [make(upload="skipped", save="success")], 0),      # paused / no episode due
+                             ([bad], [make("failure")], 1), ([bad, bad], [make("failure")], 0),        # one crash: again, two: stop
+                             ([bad], [make("failure", upload="success", save="failure")], 0)):         # uploaded, state lost
+        env["since"], env["jobs"] = runs, jobs; env["calls"].clear(); catchup.longform()
+        assert len(env["dispatches"]()) == want, (runs, jobs)
+    assert "UPLOADED, but the video is not in the state file" in capsys.readouterr().out
+
+
+def test_two_weeks_with_late_dropped_and_failed_runs():
+    """The real code against a fake GitHub, 23 December to 6 January with Christmas and New Year (tools/schedule_sim.py)."""
+    sys.path.insert(0, str(REPO / "tools"))
+    import schedule_sim as sim
+    a, b = dt.datetime(2026, 12, 23, tzinfo=U), dt.datetime(2027, 1, 7, tzinfo=U)
+    for r in sim.total(a, b, 4).values(): assert r["lost"] == r["double"] == r["close"] == 0, r
+    rs = sim.total(a, b, 4, drop=.1, fail=.05).values()
+    assert not any(r["double"] or r["close"] for r in rs) and sum(r["lost"] for r in rs) <= .02 * sum(r["slots"] for r in rs), rs
+    r = sim.simulate(a, b, 1, pause=("produce.yml",))
+    assert r["produce.yml"]["posts"] == 0 and r["produce-facts.yml"]["lost"] == 0

@@ -67,14 +67,14 @@ def _counts(rec, kind):
     return _kind(fmt) == kind
 
 
-def attempt(run_id):
+def attempt(run):
     """What a finished run did, from its jobs: uploaded | failed (no upload) | nothing (it ran, no video was due) |
     off (paused, not set up, or skipped by its gate) | skipped (dry run, candidate sheets, or a Short that was too close to the last)."""
-    jobs = {j.get("name"): j for j in api(f"actions/runs/{run_id}/jobs?per_page=30").get("jobs", [])}
+    jobs = {j.get("name"): j for j in api(f"actions/runs/{run['id']}/jobs?per_page=30").get("jobs", [])}
     make = jobs.get("make") or {}
     step = {str(x.get("name")): x.get("conclusion") for x in make.get("steps") or []}
     if any(c == "success" for n, c in step.items() if n.startswith("Upload to YouTube")): return "uploaded"
-    if any(j.get("conclusion") in ("failure", "timed_out", "cancelled") for j in jobs.values()): return "failed"
+    if any(x.get("conclusion") in ("failure", "timed_out", "cancelled", "startup_failure") for x in [run, *jobs.values()]): return "failed"
     if make.get("conclusion") in (None, "skipped"):
         return "skipped" if (jobs.get("candidates") or {}).get("conclusion") == "success" else "off"
     return "nothing" if step.get("Save state") == "success" else "skipped"
@@ -99,7 +99,7 @@ def longform():
                 print(msg, "-> a run is going"); continue
             since = api(f"actions/workflows/{wf}/runs?per_page=20&branch=main&created=%3E{t:%Y-%m-%dT%H:%M:%SZ}").get("workflow_runs", [])
             since = [r for r in on_main(since) if r.get("event") != "push" and r.get("created_at") and _ts(r["created_at"]) > t]
-            did = [(attempt(r["id"]), r) for r in since]
+            did = [(attempt(r), r) for r in since]
             stop = next(((k, r) for k, r in did if k in ("uploaded", "nothing", "off")), None)  # never loop on a starved script queue
             if stop:
                 lost = "UPLOADED, but the video is not in the state file" if stop[0] == "uploaded" else f"no upload ({stop[0]})"
@@ -169,7 +169,7 @@ def main():
             # after another post) left the slot open: until 2026-12-23 that lost the post
             # (an upload that IS in the state file belongs to the slot before: the 16:07 facts Short can land at 01:22)
             known = lambda r: any(_ts(r["created_at"]) <= p <= _ts(r.get("updated_at") or r["created_at"]) for p in pub)
-            did = [(attempt(r["id"]), r) for r in runs if r.get("created_at") and _ts(r["created_at"]) > t and not known(r)]
+            did = [(attempt(r), r) for r in runs if r.get("created_at") and _ts(r["created_at"]) > t and not known(r)]
             stop = next(((k, r) for k, r in did if k in ("uploaded", "off", "nothing")), None)
             if stop:
                 print(msg, f"-> ran after it: {stop[0]}, but no upload in the state file: check run {stop[1].get('id')}"); continue

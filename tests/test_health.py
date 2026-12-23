@@ -1,0 +1,62 @@
+"""health.py: missed uploads, refused thumbnails, dead logins and real queue lengths are visible in the daily report. No network."""
+import datetime as dt, json, sys
+from pathlib import Path
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "src"))
+import health
+
+NOW = dt.datetime(2026, 12, 30, 12, 0, tzinfo=dt.timezone.utc)
+
+
+def tree(tmp_path, monkeypatch):
+    (tmp_path / "state").mkdir(); monkeypatch.setattr(health, "ROOT", tmp_path); return tmp_path / "state"
+
+
+def test_missed_uploads_are_listed(tmp_path, monkeypatch):
+    st = tree(tmp_path, monkeypatch)
+    short = [{"published": f"2026-12-{d}T{h}:00:00+00:00"} for d in (26, 27, 28, 29, 30) for h in ("02", "19")]
+    (st / "videos.json").write_text(json.dumps([v for v in short if v["published"] != "2026-12-29T19:00:00+00:00"]))
+    (st / "videos_facts.json").write_text(json.dumps([{"published": v["published"].replace("T02", "T07").replace("T19", "T21")} for v in short]))
+    out = "\n".join(health.missed_lines(NOW))
+    assert "MISSED quiz Short of Tue 29 Dec 11:07" in out and out.count("Short of") == 1
+    assert "MISSED longform-sleep of Fri 25 Dec 15:23" in out and "longform-quiz of Wed 30 Dec" not in out  # the 30th is not due yet
+
+
+def test_refused_thumbnail_is_listed_until_it_is_set(tmp_path, monkeypatch):
+    st = tree(tmp_path, monkeypatch); v = {"id": "abc", "published": "2026-12-28T15:00:00+00:00", "thumb_error": "HttpError 403"}
+    (st / "videos_facts_long.json").write_text(json.dumps([v, {**v, "id": "old", "published": "2026-12-01T15:00:00+00:00"}]))
+    assert [("abc" in x) for x in health.thumb_lines(NOW)] == [True]
+    (st / "videos_facts_long.json").write_text(json.dumps([{**v, "thumb_set": "2026-12-29"}]))
+    assert health.thumb_lines(NOW) == []
+
+
+def test_dead_or_ending_login(monkeypatch):
+    for ch in ("QUIZ", "FACTS"):
+        for k in ("CLIENT_ID", "CLIENT_SECRET", "REFRESH_TOKEN"): monkeypatch.setenv(f"{ch}_{k}", "x")
+    import yt_auth; monkeypatch.setattr(yt_auth, "load", lambda ch, sec: "tok")
+    answers = iter([{"error": "invalid_grant"}, {"access_token": "a", "refresh_token_expires_in": 172800}])
+    monkeypatch.setattr(health.requests, "post", lambda *a, **k: type("R", (), {"json": lambda s: next(answers)})())
+    a, b = health.token_lines()
+    assert "quiz is DEAD (invalid_grant)" in a and "facts ends in 2.0 days" in b
+
+
+def test_failed_runs_are_asked_for_by_status_on_main(monkeypatch):
+    """The newest 100 runs of all branches were read: 476 runs in 24 h on 12-23, so a failed upload early in the day was invisible."""
+    monkeypatch.setenv("GITHUB_TOKEN", "t"); monkeypatch.setenv("GITHUB_REPOSITORY", "o/r"); seen = []
+    class R:
+        def __init__(s, p): s.p = p
+        def raise_for_status(s): pass
+        def json(s):
+            hit = [{"name": "produce", "event": "schedule", "created_at": "x", "html_url": "u"}] if s.p.get("status") == "failure" else []
+            return {"total_count": 476, "workflow_runs": hit}
+    monkeypatch.setattr(health.requests, "get", lambda url, params=None, **k: seen.append(params) or R(params))
+    out = health.failed_runs()
+    assert "476 runs on main" in out[0] and "FAILED produce" in out[1] and all(p["branch"] == "main" for p in seen)
+
+
+def test_queue_counts_only_scripts_that_can_go_out(tmp_path, monkeypatch):
+    st = tree(tmp_path, monkeypatch); q = tmp_path / "scripts/facts/queue"; q.mkdir(parents=True); (st / "yt_facts.enc").write_text("x")
+    for i, s in enumerate(({"fact_check": {"pass": 2}}, {"fact_check": {"pass": 1}}, {}, {"fact_check": {"pass": 2}, "post_until": "2026-12-26"})):
+        (q / f"{i}.json").write_text(json.dumps(s))
+    out = "\n".join(health.queue_lines(NOW))
+    assert "| facts | 1 | 2 | 0 **LOW, refill** |" in out and "motivation" not in out and "facts sleep" in out
