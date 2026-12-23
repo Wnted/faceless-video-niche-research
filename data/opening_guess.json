@@ -1,0 +1,33 @@
+{
+ "note": "Scripts whose spoken hook is a plain checked fact, so 'Real or fake?' + 'It's real.' is true (facts.guess_ok). Read one by one on 2026-12-23. Not listed: what-ifs, 'probably', sky events on a coming date, advice about danger. A changed hook drops out by itself.",
+ "hooks": {
+  "156": "That fluffy white cloud above you can weigh as much as 60 elephants.",
+  "157": "Every year, the Moon drifts about an inch and a half farther from Earth.",
+  "159": "Saturn's rings are raining down onto the planet.",
+  "207": "Window glass is made by floating it on molten metal.",
+  "208": "A 660 tonne steel ball hangs inside Taipei 101.",
+  "213": "A lighthouse lens is a giant magnifying glass cut into rings.",
+  "219": "Eat enough carrots and your skin can actually turn orange.",
+  "225": "In space, your spine can stretch until you are seven centimeters taller.",
+  "236": "Drinking seawater makes you thirstier, not less.",
+  "238": "Your fingernails grow about 4 centimeters a year.",
+  "256": "On Mercury, one day lasts two years.",
+  "257": "On Venus, the Sun rises in the west.",
+  "258": "On Mars, the sunset is blue.",
+  "260": "Astronauts on the space station see about 16 sunrises every day.",
+  "262": "In 1883, a volcano made a sound heard about 3,000 miles away.",
+  "263": "Since we discovered Pluto, it hasn't even finished one trip around the Sun.",
+  "264": "Saturn's main rings are only about 30 feet thick.",
+  "265": "One of Saturn's moons sprays water into space.",
+  "266": "One dead star spins 716 times every second.",
+  "269": "The Sahara Desert used to be green, and home to hippos.",
+  "272": "Most of your body was made inside stars.",
+  "275": "The Sun's core is about 15 million degrees Celsius.",
+  "331": "Jupiter doesn't orbit the center of the Sun.",
+  "332": "The Moon is rusting.",
+  "333": "On Venus, the rain never reaches the ground.",
+  "334": "A neutron star can show you its far side.",
+  "335": "Two of Saturn's moons swap places every four years.",
+  "336": "On Mars, high notes travel faster than low ones."
+ }
+}
