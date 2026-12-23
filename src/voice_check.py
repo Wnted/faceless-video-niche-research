@@ -1,19 +1,19 @@
 """Finds words the English voices may read wrong, before anything is rendered. Fixes go into src/say_map.py, the one shared list.
 
-python src/voice_check.py                  -> warns about every unknown word in the English scripts and quiz banks (never fails a build)
-python src/voice_check.py --channel facts  -> only that part (facts, facts_psych, motivation, explained, sleep, quiz, code)
-python src/voice_check.py --phonemes "Io"  -> what both voices make of a text, before and after say_map (needs kokoro-onnx, no model files)
-python src/voice_check.py --build cmudict.dict us_gold.json gb_gold.json ... -> rebuild data/voice_known_words.txt.gz
+python src/voice_check.py                  -> one warning per unknown word in the English scripts and quiz banks (never fails a build)
+python src/voice_check.py --channel sleep  -> only that part: facts, facts_psych, motivation, explained, sleep, quiz
+check_scripts.py, check_explained.py and check_quiz.py print the same warnings, and every render prints them for the text it is about to
+speak (make_video.tts_factory), which also covers sleep episodes and live quiz questions.
 
 A word is KNOWN when it is one of
-  1. in data/voice_known_words.txt.gz: ordinary words where espeak, which feeds the Kokoro voices, agrees with a pronunciation dictionary
-     (CMUdict, or the misaki dictionaries for American and British English) for the American AND the British voice
-  2. respelled in say_map.WORDS or covered by a say_map.PHRASES rule
+  1. in data/voice_known_words.txt.gz: words where espeak, which feeds the Kokoro voices, agrees with a pronunciation dictionary
+     (CMUdict or the misaki dictionaries) for the American AND the British voice; rebuilt with tools/voice_words.py build
+  2. in data/voice_respellings.tsv, or covered by a rule in src/say_map.py
   3. in data/voice_checked.json: looked at by hand; the voice was right, or the odd reading was judged harmless
-Anything else is only a warning: look up how it is said (dictionary, Wikipedia), compare with --phonemes, then respell it or add it to 3.
-Nobody has to listen for that, but phonemes are not sound: a respelling should also survive a speech-to-text round trip (tools/voice_roundtrip.py).
+Anything else is only a warning. Look up how the word is said (dictionary, Wikipedia) and compare it with tools/voice_words.py say WORD, then
+add it to 2 or 3. Phonemes are not sound: a respelling should also survive the speech-to-text round trip in tools/voice_roundtrip.py.
 """
-import ast, gzip, json, re, sys
+import gzip, json, re, sys
 from functools import lru_cache
 from pathlib import Path
 
@@ -55,7 +55,8 @@ def is_known(w):
 
 def unknown(text):
     """Words in a text nobody has checked for the English voices. Everything a say_map phrase replaces counts as handled."""
-    for rx, new in say_map.PHRASES: text = re.sub(rx, " ", str(text), flags=re.I)
+    text = say_map._ROMAN_RX.sub(lambda m: " " if say_map._roman(m) != m[0] else m[0], str(text))
+    for rx, new in say_map.PHRASES: text = re.sub(rx, " ", text, flags=re.I)
     return sorted({w for w in words(text) if not is_known(w)})
 
 
@@ -88,13 +89,13 @@ def quiz_texts():
             yield f.name, p.get("name") or p.get("theme") or ""
     for f, get in (("quiz_why_short.json", lambda d: [v["short"] for v in d.values() if isinstance(v, dict)]),
                    ("flag_hints.json", lambda d: [x for v in d["flags"].values() for x in (v["name"], v["hint"])]),
-                   ("worksheet_packs.json", lambda d: [x for p in d["packs"] for q in p["questions"] for x in (q["q"], str(q["a"]))]),
+                   ("worksheet_packs.json", lambda d: [x for p in d["packs"] for q in p["questions"] for x in (q.get("say") or q["q"], str(q["a"]))]),
                    ("mysteries.json", lambda d: [x for c in d["cases"] for x in _mystery(c)])):
         if (ROOT / "data" / f).exists(): yield from ((f, t) for t in get(_load(ROOT / "data" / f)))
     yield from (("flags names.json", n) for n in _load(ROOT / "assets/flags/names.json").values())
     if (ROOT / "data/flags_master.json").exists():
         d = _load(ROOT / "data/flags_master.json")
-        yield from (("flags_master.json", c.get("say") or c["name"]) for k, v in d.items() if isinstance(v, list) for c in v if isinstance(c, dict) and c.get("name"))
+        yield from (("flags_master.json", c["name"]) for c in d.get("flags", []) if not c.get("say"))  # a "say" there is already a respelling
     yield from (("quiz_bank EMOJI", a) for _, _, a in B.EMOJI)
     yield from (("quiz_bank THIS_OR_THAT", x) for t in B.THIS_OR_THAT for i, x in enumerate(t) if i != 3)
     for q, s, items in B.LISTFILL.values():
@@ -134,7 +135,9 @@ def spoken(ch):
 def report(ch):
     """{unknown word: [where, ...]} for a channel."""
     out = {}
-    for where, t in spoken(ch):
+    try: lines = list(spoken(ch))
+    except Exception as e: print(f"voice: {ch} not checked, its texts do not load ({type(e).__name__}: {e})"); return out  # the real checks report that
+    for where, t in lines:
         for w in unknown(t): out.setdefault(w, []); where in out[w] or out[w].append(where)
     return out
 
@@ -144,5 +147,25 @@ def warn(ch, head="::warning::"):
     r = report(ch) if (KNOWN.exists() and ch in CHANNELS) else {}
     for w, at in sorted(r.items()):
         print(f'{head}voice: "{w}" is not a word the voice is known to read right ({", ".join(at[:3])}{"..." if len(at) > 3 else ""}): '
-              f'python src/voice_check.py --phonemes "{w}", then src/say_map.py or data/voice_checked.json')
+              f'python tools/voice_words.py say "{w}", then data/voice_respellings.tsv or data/voice_checked.json')
     return r
+
+
+_SEEN = set()
+
+
+def hear(text):
+    """Called for every line that is about to be spoken: warns once per unknown word, never stops a render."""
+    try: new = set(unknown(text)) - _SEEN if KNOWN.exists() else ()
+    except Exception: return
+    for w in sorted(new): _SEEN.add(w); print(f'::warning::voice: "{w}" is not a word the English voice is known to read right (see src/voice_check.py)')
+
+
+def main():
+    todo = [sys.argv[sys.argv.index("--channel") + 1]] if "--channel" in sys.argv else CHANNELS
+    if any(c not in CHANNELS for c in todo): sys.exit(f"channel must be one of {', '.join(CHANNELS)}")
+    for c in todo: print(f"{c}: {len(warn(c))} words nobody has checked for the English voices")
+
+
+if __name__ == "__main__":
+    main()

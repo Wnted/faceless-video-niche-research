@@ -190,6 +190,7 @@ def main():
     print(f"worksheet: {len(packs)} packs, {sum(len(p.get('questions', [])) for p in packs)} questions")
 
     print(f"emoji: {len(B.EMOJI)}, this-or-that: {len(B.THIS_OR_THAT)}, listfill: {sum(len(v[2]) for v in B.LISTFILL.values())}, flags: {len(names)}, lookalikes: {len(look)}, errors: {len(errs)}")
+    import voice_check; voice_check.warn("quiz")  # words the voice may read wrong: warnings only
     for e in errs: print(" -", e)
     sys.exit(1 if errs else 0)
 

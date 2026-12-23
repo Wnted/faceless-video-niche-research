@@ -16,7 +16,7 @@ def test_words_keep_capitals_and_neighbours():
 def test_words_with_two_readings_change_only_in_their_phrase():
     assert say("much denser than lead, though") == "much denser than led, though"
     assert say("Scientists estimate that astronomers use the same one") == "Scientists estimait that astronomers yooze the same one"
-    for t in ("Pipes made of lead", "an estimate", "the use of ice", "where do bears live", "Who read it?"): assert say(t) == t
+    for t in ("The lead singer", "an estimate", "the use of ice", "where do bears live", "Who read it?"): assert say(t) == t
 
 
 def test_years_and_decades():
@@ -48,3 +48,20 @@ def test_bank_respellings_from_the_voice_test():
     say_fields = {q.get(k) for f in ("easter", "stpatricks") for p in json.loads((ROOT / f"data/{f}_trivia.json").read_text(encoding="utf-8"))
                   for q in p["questions"] for k in ("say", "say_answer")}
     assert {"Carrantooal", "slawncha", "nineteen sixteen"} <= say_fields and any("poska-krim" in str(x) for x in say_fields)
+
+
+def test_live_lead_read_and_other_words_with_two_sounds():
+    for a, b in {"Small animals live on these nodules.": "Small animals liv on these nodules.", "hot enough to melt lead": "hot enough to melt led",
+                 "Pipes made of lead": "Pipes made of led", "They read Homer": "They red Homer", "a cell lives about four months": "a cell livz about four months",
+                 "Close this video now": "cloze this video now", "turn to desert": "turn to dezzert", "The brain uses it": "The brain yoozes it"}.items():
+        assert say(a) == b
+    for t in ("Watch it live on Sunday", "a live volcano", "their lives in Rome", "She got the lead role", "the lead to win", "close to the sea", "no use at all",
+              "He could read it", "the desert is dry", "strong winds"): assert say(t) == t
+
+
+def test_roman_numerals_are_read_as_people_say_them():
+    for a, b in {"Super Bowl LVIII halftime": "Super Bowl fifty eight halftime", "World War II": "World War two", "Henry VIII": "Henry the eighth",
+                 "Pope Gregory XIII": "Pope Gregory the thirteenth", "Louis XX": "Louis the twentieth", "Super Bowl XLIX?": "Super Bowl forty nine?"}.items():
+        assert say(a) == b
+    for t in ("Explorer, or MMX, landed", "like LX?", "Super Bowl IIII"): assert say(t) == t
+    assert say("in AD 79") == "in A.D. 79" and say("At UC Berkeley") == "At U-C Berkeley"

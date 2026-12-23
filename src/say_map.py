@@ -1,22 +1,24 @@
 """Respellings for words the English voices (Kokoro + espeak) read wrong. Only the sound changes: on-screen text stays as written.
 
-say(text) runs inside make_video.tts_factory for every English voice. Keep the list small: a word goes in only when its
-phonemes were checked before and after (voice test 2026-12-23). A line's own "say" field still works and is read first.
+say(text) runs inside make_video.tts_factory for every English voice, so this is the one shared place for every channel and format.
+A line's own "say" field still works and is read first.
+  data/voice_respellings.tsv   whole words: word, respelling, the sound it must have (American IPA) and where that sound comes from
+  PHRASES below                words that are only wrong in one sense ("melt lead") or phrase
+Add a word only after comparing phonemes: python tools/voice_words.py say WORD, then respell WORD IPA. tests/test_voice_check.py
+re-reads every row with both voices. src/voice_check.py warns about words nobody has checked yet.
 """
 import re
+from pathlib import Path
 
-# whole words, any capitalisation
-WORDS = {
-    "adenosine": "uh-denna-seen", "aldebaran": "Al-debberan", "chandrasekhar": "Chandra-shaykar", "ophiuchus": "Offy-yookus",
-    "friedrich": "Friedrick", "johannes": "Joe-hanniss", "jocelyn": "Josslin", "sagan": "Saygan", "supernovae": "supernovee",
-    "mizar": "Myzar", "arcturus": "Ark-toorus", "ekirch": "Eekirch", "drowsy": "drowzy", "carrauntoohil": "Carrantooal",
-    "leinster": "Lenster", "connacht": "con-ut", "narcissus": "nar-sissus"}
+# whole words, any capitalisation: {word: respelling}
+ROWS = [l.split("\t") for l in (Path(__file__).resolve().parent.parent / "data/voice_respellings.tsv").read_text(encoding="utf-8").splitlines()[1:]]
+WORDS = {r[0]: r[1] for r in ROWS}
 # words that are only wrong in one sense or phrase
 _WHO = r"\b(scientists|researchers|astronomers|experts|geologists|historians usually)"
 PHRASES = [(r"\bTycho Brahe\b", "Tycho Brah-hee"), (r"\bSagittarius A star\b", "Sagittarius A-star"),
            (r"\bpeople read (on a glowing|a paper)\b", r"people red \1"), (r"\bpeople who read (on a glowing|a paper)\b", r"people who red \1"),
            (_WHO + r" estimate\b", r"\1 estimait"), (r"\bestimates (it|they|that|the) (has|have|had)\b", r"estimaits \1 \2"),
-           (r"\bAD (?=\d)", "A.D. "), (r"\bDia dos\b", "Dee-ah doss"), (r"\bCosta Rica(n?)\b", r"Coasta Reeka\1"), (r"\bTimor-Leste\b", "Teemor Lestay"),
+           (r"\bAD (?=\d)", "A.D. "), (r"\bDia dos\b", "Dee-ah doss"), (r"\bUC (?=Berkeley|Davis|San|Los|Irvine)", "U-C "), (r"\bCosta Rica(n?)\b", r"Coasta Reeka\1"), (r"\bTimor-Leste\b", "Teemor Lestay"),
            # one spelling, two sounds: the verb or the noun is respelled where espeak picks the other one
            (r"\b(\w+ )live (?=(?:on|in|at|under|among|for|near|nearby|through|out|by|with|to|and|naturally|commonly|deeper|longer|close|here|there|beside|fewer|the shortest)\b)",
             lambda m: m[0] if m[1].lower().strip() in _SHOWN else m[1] + "liv "),
