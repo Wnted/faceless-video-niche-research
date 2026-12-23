@@ -31,6 +31,17 @@ def test_packs_are_clean_and_the_checker_catches_bad_rows():
 
 
 @no_font
+def test_crossed_out_wrong_answer_stays_readable():
+    """"The Secret Seven / Secret Garden" next to three emojis shrank to 31% (2026-12-23)."""
+    for pid in NEW:
+        for q in WS.find_pack(pid)["questions"]:
+            for n in (7, 10):
+                right = WS.answer_img(q["a"]); k = min(1, WS.ans_maxw(q, n) / right.width)
+                if q.get("wrong"): k = WS.fit_pair(WS.answer_img(q["wrong"]), right, WS.ans_maxw(q, n))[1].width / right.width
+                assert k >= 0.4, (pid, q["a"], n, k)
+
+
+@no_font
 @pytest.mark.parametrize("n", [4, 6])
 def test_half_of_an_emoji_short_is_new(n):
     new = {a: d for _, _, a, d, _ in QF.pack_puzzles()}; old = {a for _, _, a in B.EMOJI}; first = []

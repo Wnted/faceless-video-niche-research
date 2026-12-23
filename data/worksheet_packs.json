@@ -5531,10 +5531,10 @@
      "img": {
       "emoji": "📸👰"
      },
-     "wrong": "Wedding planner",
+     "wrong": "Priest",
      "choices": [
-      "Wedding planner",
       "Priest",
+      "Wedding planner",
       "Makeup artist"
      ]
     },
@@ -5857,12 +5857,12 @@
      "a": "Animal Farm",
      "difficulty": "medium",
      "img": {
-      "emoji": "🐷🐴🚜"
+      "emoji": "🐷🚜"
      },
-     "wrong": "War Horse",
+     "wrong": "White Fang",
      "choices": [
-      "War Horse",
       "White Fang",
+      "War Horse",
       "The Wild Robot"
      ]
     },
@@ -5871,13 +5871,13 @@
      "a": "Secret Garden",
      "difficulty": "medium",
      "img": {
-      "emoji": "🤫🌷🔑"
+      "emoji": "🤫🌷"
      },
-     "wrong": "The Secret Seven",
+     "wrong": "Jane Eyre",
      "choices": [
+      "Jane Eyre",
       "The Secret Seven",
-      "Anne of Green Gables",
-      "Jane Eyre"
+      "Anne of Green Gables"
      ]
     },
     {
@@ -5887,11 +5887,11 @@
      "img": {
       "emoji": "👧👧👧👧"
      },
-     "wrong": "The Famous Five",
+     "wrong": "Emma",
      "choices": [
-      "The Famous Five",
+      "Emma",
       "Jane Eyre",
-      "Emma"
+      "The Famous Five"
      ]
     },
     {
@@ -5913,7 +5913,7 @@
      "a": "Jekyll and Hyde",
      "difficulty": "medium",
      "img": {
-      "emoji": "🧪👨👹"
+      "emoji": "🧪👹"
      },
      "wrong": "Dorian Gray",
      "choices": [
@@ -5927,13 +5927,13 @@
      "a": "Sherlock Holmes",
      "difficulty": "medium",
      "img": {
-      "emoji": "🔎🎻🎩"
+      "emoji": "🔎🎻"
      },
-     "wrong": "Miss Marple",
+     "wrong": "Nancy Drew",
      "choices": [
-      "Miss Marple",
+      "Nancy Drew",
       "Hercule Poirot",
-      "Nancy Drew"
+      "Miss Marple"
      ]
     },
     {
@@ -5943,10 +5943,10 @@
      "img": {
       "emoji": "🍝🙏❤️"
      },
-     "wrong": "Bridget Jones",
+     "wrong": "Chocolat",
      "choices": [
-      "Bridget Jones",
       "Chocolat",
+      "Bridget Jones",
       "Julie & Julia"
      ]
     },
@@ -5957,10 +5957,10 @@
      "img": {
       "emoji": "⚔️🕊️"
      },
-     "wrong": "Anna Karenina",
+     "wrong": "The Iliad",
      "choices": [
-      "Anna Karenina",
       "The Iliad",
+      "Anna Karenina",
       "The Art of War"
      ]
     },
@@ -5969,11 +5969,11 @@
      "a": "Little Prince",
      "difficulty": "medium",
      "img": {
-      "emoji": "🤴🌹🪐"
+      "emoji": "🤴🪐"
      },
-     "wrong": "The Frog Prince",
+     "wrong": "Frog Prince",
      "choices": [
-      "The Frog Prince",
+      "Frog Prince",
       "A Wrinkle in Time",
       "The Princess Bride"
      ]
@@ -5985,10 +5985,10 @@
      "img": {
       "emoji": "🐭👨"
      },
-     "wrong": "Watership Down",
+     "wrong": "The Gruffalo",
      "choices": [
-      "Watership Down",
       "The Gruffalo",
+      "Watership Down",
       "The Grapes of Wrath"
      ]
     },
