@@ -23,12 +23,13 @@ https://www.nasa.gov/nasa-brand-center/images-and-media/
     (cover art and promotional content may need clearance when a logo or a NASA employee is in it).
   - "NASA should be acknowledged as the source of the material": the credit line of the description. Nothing may suggest that NASA endorses us.
   - Copyright-protected pictures of others are marked with the owner's name and are not ours to use: THIRD, OTHERS and stranger() below.
-  - The insignia, logotype and identifiers "are not in the public domain", and the insignia may not appear with AI-made imagery: INSIGNIA.
+  - The page says that the insignia, logotype, identifiers "and imagery are not in the public domain", and that imagery is "available for use
+    consistent with" these rules. So never call the pictures public domain. The insignia may not appear with AI-made imagery: INSIGNIA.
   - A person who can be identified may have to give permission for commercial use, also in a space suit, when a name tag or
     "the historical context of the photo" gives the name away. So nobody recognisable is listed, and a caption that speaks of people
     needs "people_ok_because": what the reviewer saw (PEOPLE).
-  - An AI product may state that it includes NASA material, but not "according to NASA" for what the AI wrote. That is a rule for the
-    scripts, no program here checks it.
+  - An AI product (the page says "SI") may state that it includes NASA material, but not "according to NASA" for what the AI wrote, and NASA
+    "strongly encourages" a mark that the product is AI-made. Rules for the scripts and the upload, no program here checks them.
 
 ENTRY  {"title", "shows" (one line, what it really shows), "credit", "center", "caption" (NASA's full text), "file" (url on
 images-assets.nasa.gov), "media_type": image|video, "orientation": landscape|portrait|square, "w", "h", "is_artist_concept": true|false,
@@ -333,7 +334,7 @@ def docs(dest=ROOT / "docs" / "space-library.md"):
          "**How to use:** put the spec on the line it belongs to: `\"clips\": [\"blender:saturn\"]` (rules in src/clip_source.py). A line over about 4 seconds has 2 or 3 cuts, so give it 2 or 3 specs. "
          "Never pin an artist's concept in a \"scene\" style long-form: its background is blurred and hides the label. "
          "If nothing here shows the subject of the line, use a stock clip or a drawing. Never let one object stand for another.", "",
-         "**NASA's own rules** (its page Images and Media, read 23 Dec 2026): use its pictures only to show what the line is about, never in an ad, on a product or as a thumbnail. "
+         "**NASA's own rules** (its page Images and Media, read 23 Dec 2026): use its pictures only to show what the line is about, never in an ad, on a product or as a thumbnail. Never call them public domain: the page says they are not. "
          "Never suggest that NASA backs us or the video, and never write \"according to NASA\" over something an AI wrote: name the page or the paper instead.", "",
          "## Our own 3D shots", "", "Drawings made by our own code, not photos. Never call them footage.", "", "| Spec | Shows |", "|---|---|"]
     o += [f"| `blender:{k}` | {v['shows']} |" for k, v in B.SHOTS.items() if (B.FILES / f"{k}.mp4").exists()]

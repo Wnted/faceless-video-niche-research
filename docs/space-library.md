@@ -4,7 +4,7 @@ Made by `python src/nasa_media.py docs` from data/nasa_assets.json and src/blend
 
 **How to use:** put the spec on the line it belongs to: `"clips": ["blender:saturn"]` (rules in src/clip_source.py). A line over about 4 seconds has 2 or 3 cuts, so give it 2 or 3 specs. Never pin an artist's concept in a "scene" style long-form: its background is blurred and hides the label. If nothing here shows the subject of the line, use a stock clip or a drawing. Never let one object stand for another.
 
-**NASA's own rules** (its page Images and Media, read 23 Dec 2026): use its pictures only to show what the line is about, never in an ad, on a product or as a thumbnail. Never suggest that NASA backs us or the video, and never write "according to NASA" over something an AI wrote: name the page or the paper instead.
+**NASA's own rules** (its page Images and Media, read 23 Dec 2026): use its pictures only to show what the line is about, never in an ad, on a product or as a thumbnail. Never call them public domain: the page says they are not. Never suggest that NASA backs us or the video, and never write "according to NASA" over something an AI wrote: name the page or the paper instead.
 
 ## Our own 3D shots
 
@@ -30,7 +30,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:GSFC_20160624_SDO_m12292_Bursts` | Video, 19.7 s. The left edge of the Sun in red ultraviolet light, small bursts of material leaping off (landscape) | NASA/Goddard Space Flight Center/SDO |
 | `nasa:GSFC_20150211_SDO_m11762_5Years` | Video, 50 s. Time lapse of the whole Sun turning, in several false colours of ultraviolet light (landscape) | NASA/Goddard Space Flight Center/SDO |
 | `nasa:GSFC_20140911_SDO_m11651_Flare` | Video, 13 s. The face of the Sun in golden ultraviolet light: a flare brightens in the middle (landscape) | NASA/Goddard Space Flight Center/SDO |
-| `nasa:PIA03149` | The whole Sun in orange ultraviolet light with a huge handle-shaped arch of gas at the upper right (square) | ESA/NASA/SOHO |
+| `nasa:PIA03149` | The Sun in orange ultraviolet light with a huge handle-shaped arch of gas at the upper right, 1999 (square) | ESA/NASA/SOHO |
 | `nasa:GSFC_20171208_Archive_e001517` | One year of the Sun in one picture: 25 ultraviolet images blended, bright active belts on both sides of the equator (square) | NASA/Goddard Space Flight Center/SDO |
 | `nasa:PIA21208` | The lower part of the Sun in bronze ultraviolet light with a large dark coronal hole at the lower left (landscape) | NASA/GSFC/Solar Dynamics Observatory |
 | `nasa:double-photobomb_21389400576_o` | The Sun in golden ultraviolet light, partly covered by the Moon (left) and by the blurred edge of Earth (top) (square) | NASA/Goddard Space Flight Center/SDO |
@@ -70,7 +70,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | Spec | Shows | Credit |
 |---|---|---|
 | `nasa:GSFC_20160509_Mercury_m12235_Transit2016` | Video, 11.9 s. Mercury as a small black dot crossing in front of the orange Sun, May 2016 (landscape) | NASA/Goddard Space Flight Center/SDO |
-| `nasa:PIA10398` | Almost the whole of Mercury in natural-looking colour, from MESSENGER (landscape) | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington |
+| `nasa:PIA10398` | Almost the whole of Mercury from MESSENGER, in false colour that includes infrared; the eye would not see these colours (landscape) | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington |
 | `nasa:PIA03104` | Half of Mercury in black and white, put together from Mariner 10 pictures, seams visible (portrait) | NASA/JPL |
 | `nasa:PIA17386` | Flat map of all of Mercury in strongly enhanced colours that show different rock types (landscape) | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington |
 | `nasa:PIA12998` | Mercury's cratered surface with the double-ringed Rachmaninoff basin, black and white (landscape) | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington |
@@ -94,15 +94,15 @@ Drawings made by our own code, not photos. Never call them footage.
 | Spec | Shows | Credit |
 |---|---|---|
 | `nasa:JPL-20210816-MSLf-0001-2160` | Video, 10.6 s. Real panorama from the Curiosity rover: camera pans over dark sand and rocky hills on Mars (landscape) | NASA/JPL-Caltech/MSSS |
-| `nasa:JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover` | Video, 5.4 s. Real panorama from the Perseverance rover in enhanced colour: rocky ground and hills of Jezero Crater, the sky looks blue (landscape) | NASA/JPL-Caltech |
+| `nasa:JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover` | Video, 5.4 s. Real panorama from the Perseverance rover in enhanced colour: rocky ground and hills of Jezero Crater; the sky looks blue here, but would look pinkish to the eye (landscape) | NASA/JPL-Caltech/ASU/MSSS |
 | `nasa:JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD` | Video, 21 s. Real panorama from the Perseverance rover: camera pans from open sand to layered rocks on Mars (landscape) | NASA/JPL-Caltech |
-| `nasa:PIA00407` | The whole globe of Mars with a white polar cap and the long Valles Marineris canyon, from Viking pictures (square) | NASA/JPL/USGS |
+| `nasa:PIA00407` | The whole globe of Mars with the north polar cap and the long Valles Marineris canyon, from Viking pictures, contrast strengthened (square) | NASA/JPL/USGS |
 | `nasa:PIA00003` | Most of one side of Mars with the Valles Marineris canyon across the middle, jagged edge below, from Viking pictures (square) | NASA/JPL/USGS |
 | `nasa:PIA18244` | Reddish sand dunes and pale rock on Mars from orbit, enhanced colour (landscape) | NASA/JPL-Caltech/University of Arizona |
 | `nasa:PIA25704` | Dark blue sand dunes on Mars from orbit, enhanced colour (landscape) | NASA/JPL-Caltech/University of Arizona |
 | `nasa:PIA11181` | Red sand dunes with fine ripples near the north pole of Mars, from orbit (landscape) | NASA/JPL-Caltech/University of Arizona |
-| `nasa:PIA24461` | A big Martian dune with bright blue-white frost patches, from orbit, enhanced colour (landscape) | NASA/JPL-Caltech/University of Arizona |
-| `nasa:PIA26517` | Dark frosty dunes like beans on pale cracked ground on Mars, from orbit (landscape) | NASA/JPL-Caltech/University of Arizona |
+| `nasa:PIA24461` | A big Martian dune with pale rippled patches of dust or other material, from orbit in late summer, strongly enhanced colour; the blue is sand, there is no frost (landscape) | NASA/JPL-Caltech/University of Arizona |
+| `nasa:PIA26517` | Dark, bean-shaped dunes on pale cracked ground in the north of Mars, from orbit in September 2022 (landscape) | NASA/JPL-Caltech/University of Arizona |
 | `nasa:PIA26574` | The Perseverance rover on Mars with a tiny dust devil far behind it (landscape) | NASA/JPL-Caltech/MSSS |
 | `nasa:PIA24542` | The Perseverance rover on Mars, the small Ingenuity helicopter behind it at the left (landscape) | NASA/JPL-Caltech/MSSS |
 | `nasa:PIA22486` | The Curiosity rover on Mars under an orange, dusty sky during the 2018 dust storm (landscape) | NASA/JPL-Caltech/MSSS |
@@ -179,10 +179,10 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:PIA21046` | Whole Saturn with rings seen from above in 2016, the north pole hexagon in sunlight (landscape) | NASA/JPL-Caltech/Space Science Institute |
 | `nasa:PIA11667` | Whole Saturn at equinox in 2009, with the rings seen from above and only a thin ring shadow on the planet (landscape) | NASA/JPL/Space Science Institute |
 | `nasa:PIA11142` | Close view of a stretch of Saturn's rings, beige and brown bands with dark gaps (landscape) | NASA/JPL/Space Science Institute |
-| `nasa:PIA21624` | Two views of Saturn's moon Titan: orange haze as an eye would see it, and infrared with the surface showing (landscape) | NASA/JPL-Caltech/Space Science Institute |
-| `nasa:PIA06254` | Saturn's icy moon Enceladus, white, with cracks and craters (portrait) | NASA/JPL/Space Science Institute |
+| `nasa:PIA21624` | Two views of Saturn's moon Titan: yellow haze in natural colour, and false colour with infrared that shows the surface (landscape) | NASA/JPL-Caltech/Space Science Institute |
+| `nasa:PIA06254` | Saturn's icy moon Enceladus with cracks and craters, in false colour: the long cracks look blue (portrait) | NASA/JPL/Space Science Institute |
 | `nasa:PIA12570` | Saturn's moon Mimas with the huge Herschel crater (square) | NASA/JPL-Caltech/Space Science Institute |
-| `nasa:PIA08384` | Saturn's moon Iapetus: the bright side with a giant crater and the dark edge (square) | NASA/JPL/Space Science Institute |
+| `nasa:PIA08384` | Saturn's moon Iapetus: the bright side with a giant crater and the dark edge, in false colour that makes the dark material redder than it is (square) | NASA/JPL/Space Science Institute |
 | `nasa:PIA07763` | Saturn's moon Rhea, almost whole and full of craters, grey (square) | NASA/JPL/Space Science Institute |
 
 ### Comets and asteroids (8)
@@ -219,7 +219,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:GSFC_20181002_SMBH_m13043_Simulation` | **Artist concept.** Video, 6.6 s. Computer simulation: two supermassive black holes circle each other in a ring of glowing gas, seen from above (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:GSFC_20181129_FERMI_m13104_Starlight` | **Artist concept.** Video, 6 s. Animation: the glowing disk around a supermassive black hole in a galaxy's centre, with a jet shooting out (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:PIA16695` | **Artist concept.** Drawing of a supermassive black hole with a bright disk of gas and a jet (landscape) | NASA/JPL-Caltech |
-| `nasa:PIA22085` | **Artist concept.** Drawing of a black hole beside a star, with a glowing disk and a thin purple jet of hot gas (landscape) | NASA/JPL-Caltech |
+| `nasa:PIA22085` | **Artist concept.** Drawing of a black hole beside a star, with a glowing disk and a thin purple jet of hot gas; an upright frame shows only the black hole and its disk (landscape) | NASA/JPL-Caltech |
 
 ### Supernovae and neutron stars (6)
 
@@ -228,7 +228,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:GSFC_20190110_AT2018COW_m12855_4k` | **Artist concept.** Video, 16 s. Animation: one idea for the 2018 blast nicknamed the Cow, a bright ball of debris with two jets (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:GSFC_20181010_FERMI_m13058_Pulsar4K` | **Artist concept.** Video, 14.5 s. Animation: a pulsar, a spinning neutron star, sweeps two thin beams around (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:PIA17838` | The exploded star Cassiopeia A in X-rays, blue, green and red clouds (square) | NASA/JPL-Caltech/CXC/SAO |
-| `nasa:PIA13119` | Infrared sky field full of stars and dust; the red ring at upper left is Tycho's supernova remnant (square) | NASA/JPL-Caltech/UCLA |
+| `nasa:PIA13119` | Infrared sky field full of stars and dust; the red ring at the left is Tycho's supernova remnant (square) | NASA/JPL-Caltech/UCLA |
 | `nasa:PIA14884` | Puppis A, the red dusty remains of an exploded star, in infrared (portrait) | NASA/JPL-Caltech/UCLA |
 | `nasa:PIA26274` | **Artist concept.** Drawing of a magnetar, a neutron star with green magnetic field lines, throwing out material (landscape) | NASA/JPL-Caltech |
 
@@ -258,7 +258,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:PIA01384` | Jupiter's Great Red Spot and the swirling clouds beside it, close up, from Voyager 1 (landscape) | NASA/JPL |
 | `nasa:PIA02873` | Whole Jupiter with the small dark shadow of its moon Europa; four Cassini images laid on a globe (landscape) | NASA/JPL/University of Arizona |
 | `nasa:PIA21771` | **Artist concept.** Drawing of the Juno spacecraft over Jupiter; the south pole itself shows best in an upright frame (portrait) | NASA/JPL-Caltech |
-| `nasa:PIA01081` | Jupiter's volcanic moon Io, yellow and spotted, with a plume from an active volcano at the edge (portrait) | NASA/JPL/University of Arizona |
+| `nasa:PIA01081` | Jupiter's volcanic moon Io, yellow and spotted, with a blue plume from an active volcano at the edge; the colours include infrared (portrait) | NASA/JPL/University of Arizona |
 | `nasa:PIA19048` | Jupiter's icy moon Europa with long red-brown cracks, natural colour, from Galileo images (landscape) | NASA/JPL-Caltech/SETI Institute |
 | `nasa:PIA24681` | Jupiter's largest moon Ganymede in black and white, craters and bright streaks, from Juno in 2021 (portrait) | NASA/JPL-Caltech/SwRI/MSSS |
 | `nasa:PIA00080` | Jupiter's moon Callisto covered in bright craters, a mosaic of Voyager images with straight cut edges on one side (square) | NASA/JPL |
@@ -269,8 +269,8 @@ Drawings made by our own code, not photos. Never call them footage.
 |---|---|---|
 | `nasa:PIA18182` | Uranus as a smooth pale blue ball, from Voyager 2 in 1986 (square) | NASA/JPL-Caltech |
 | `nasa:PIA01490` | Uranus's moon Miranda, grey with ridges and grooves, from Voyager 2 in 1986 (portrait) | NASA/JPL/USGS |
-| `nasa:PIA01492` | Neptune, deep blue, with the Great Dark Spot and white clouds, from Voyager 2 in 1989 (landscape) | NASA/JPL |
-| `nasa:PIA00317` | The lit part of Neptune's largest moon Triton: pinkish ice cap with dark streaks, from Voyager 2 in 1989 (landscape) | NASA/JPL/USGS |
+| `nasa:PIA01492` | Neptune with the Great Dark Spot and white clouds, from Voyager 2 in 1989; the deep blue is exaggerated, the real planet is a much paler blue (landscape) | NASA/JPL |
+| `nasa:PIA00317` | The lit part of Neptune's largest moon Triton: pinkish ice cap with dark streaks, from Voyager 2 in 1989; the colours include ultraviolet (landscape) | NASA/JPL/USGS |
 
 ### Pluto and Charon (4)
 

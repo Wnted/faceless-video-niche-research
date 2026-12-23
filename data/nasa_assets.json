@@ -1,5 +1,5 @@
 {
- "about": "NASA pictures and videos that scripts may use as nasa:<id>. Rules, fields and checks: src/nasa_media.py. Readable list: docs/space-library.md. A frame of every entry was looked at (Dec 2026). Merged from nasa_assets_a.json and nasa_assets_b.json; edit this file, not the parts.",
+ "about": "NASA pictures and videos that scripts may use as nasa:<id>. Rules, fields and checks: src/nasa_media.py. Readable list: docs/space-library.md. A frame of every entry was looked at, and every title, credit and caption compared with NASA's own record, by two reviewers (Dec 2026).",
  "assets": {
   "GSFC_20160426_SDO_m12224_SolarFlare": {
    "title": "NASA’s SDO Captures Stunning View of April 17 Solar Flare",
@@ -124,7 +124,7 @@
   },
   "PIA03149": {
    "title": "Handle-shaped Prominence",
-   "shows": "The whole Sun in orange ultraviolet light with a huge handle-shaped arch of gas at the upper right",
+   "shows": "The Sun in orange ultraviolet light with a huge handle-shaped arch of gas at the upper right, 1999",
    "credit": "ESA/NASA/SOHO",
    "center": "JPL",
    "caption": "NASA Extreme Ultraviolet Imaging Telescope aboard ESA’s SOHO spacecraft took this image of a huge, handle-shaped prominence in 1999. Prominences are huge clouds of relatively cool dense plasma suspended in the Sun hot, thin corona.",
@@ -507,7 +507,7 @@
   },
   "PIA10398": {
    "title": "Mercury Shows its True Colors",
-   "shows": "Almost the whole of Mercury in natural-looking colour, from MESSENGER",
+   "shows": "Almost the whole of Mercury from MESSENGER, in false colour that includes infrared; the eye would not see these colours",
    "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
    "center": "JPL",
    "caption": "Mercury Shows its True Colors",
@@ -850,8 +850,8 @@
   },
   "JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover": {
    "title": "Explore Mars' Jezero Crater with NASA’s Perseverance Rover",
-   "shows": "Real panorama from the Perseverance rover in enhanced colour: rocky ground and hills of Jezero Crater, the sky looks blue",
-   "credit": "NASA/JPL-Caltech",
+   "shows": "Real panorama from the Perseverance rover in enhanced colour: rocky ground and hills of Jezero Crater; the sky looks blue here, but would look pinkish to the eye",
+   "credit": "NASA/JPL-Caltech/ASU/MSSS",
    "center": "JPL",
    "caption": "This guided tour of Mars' Jezero Crater from NASA’s Perseverance rover provides a glimpse of the Martian landscape from the rover's highest vantage point yet in the “Séítah” region. Perseverance Project Scientist Ken Farley points out highlights in this Martian panorama from the rover's Mastcam-Z instrument, including mountains that make up the crater rim, remnants of an ancient river delta that could preserve signs of ancient life, volcanic rocks, and boulders likely carried into the crater by the river in the distant past. The enhanced-color panorama was created from images taken on Nov. 28, 2021. The color enhancement exaggerates small changes in color from place to place in the scene. This makes it easier for the science team to use their everyday experience to interpret the landscape. The sky on Mars would not actually look blue to a human explorer on the Red Planet, but pinkish. Perseverance touched down on Mars on Feb. 18, 2021. For more information on this panorama is available at https://photojournal.jpl.nasa.gov/catalog/PIA25022. For more information on the Perseverance rover, visit https://mars.nasa.gov/perseverance. Credit: NASA/JPL-Caltech/ASU/MSSS",
    "file": "https://images-assets.nasa.gov/video/JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover/JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover~large.mp4",
@@ -892,7 +892,7 @@
   },
   "PIA00407": {
    "title": "Global Color Views of Mars",
-   "shows": "The whole globe of Mars with a white polar cap and the long Valles Marineris canyon, from Viking pictures",
+   "shows": "The whole globe of Mars with the north polar cap and the long Valles Marineris canyon, from Viking pictures, contrast strengthened",
    "credit": "NASA/JPL/USGS",
    "center": "JPL",
    "caption": "Global Color Views of Mars http://photojournal.jpl.nasa.gov/catalog/PIA00407",
@@ -902,7 +902,8 @@
    "w": 6787,
    "h": 6787,
    "is_artist_concept": false,
-   "group": "Mars"
+   "group": "Mars",
+   "fit": "pad"
   },
   "PIA00003": {
    "title": "Valles Marineris Hemisphere",
@@ -979,7 +980,7 @@
   },
   "PIA24461": {
    "title": "Bright and Dark Dunes",
-   "shows": "A big Martian dune with bright blue-white frost patches, from orbit, enhanced colour",
+   "shows": "A big Martian dune with pale rippled patches of dust or other material, from orbit in late summer, strongly enhanced colour; the blue is sand, there is no frost",
    "credit": "NASA/JPL-Caltech/University of Arizona",
    "center": "JPL",
    "caption": "This image shows a large sand dune with bright patches. Martian dunes near the poles often have bright patches in the spring, when seasonal frost is lingering. However, this image is from late summer, when frost is long gone. What is going on here? A close-up look with HiRISE provides some clues. The bright patches are made up of large ridges that look like wind-blown bedforms. Additionally, the bright patches are yellowish in the infrared-red-blue image. In enhanced color, most sand on Mars is blue but dust is yellow. This suggests that the bright bedforms are either built from, or covered by, dust or material with a different composition. https://photojournal.jpl.nasa.gov/catalog/PIA24461",
@@ -997,7 +998,7 @@
   },
   "PIA26517": {
    "title": "MRO's HiRISE Views Frosty Martian Dunes",
-   "shows": "Dark frosty dunes like beans on pale cracked ground on Mars, from orbit",
+   "shows": "Dark, bean-shaped dunes on pale cracked ground in the north of Mars, from orbit in September 2022",
    "credit": "NASA/JPL-Caltech/University of Arizona",
    "center": "JPL",
    "caption": "These Martian dunes in Mars' northern hemisphere were captured from above by NASA's Mars Reconnaissance Orbiter using its High-Resolution Imaging Science Experiment (HiRISE) camera on Sept. 8, 2022. Scientists use such images to track the amount of frost that settles on the landforms and then disappears as the weather warms in spring. Martian dunes migrate just like dunes on Earth, with wind blowing away sand on one side of the dune and building up on another. Recent research has shown that winter frost stops the movement of sand grains, locking the dunes in place until the spring thaw. https://photojournal.jpl.nasa.gov/catalog/PIA26517",
@@ -2168,7 +2169,7 @@
   },
   "PIA01081": {
    "title": "Color Mosaic and Active Volcanic Plumes on Io",
-   "shows": "Jupiter's volcanic moon Io, yellow and spotted, with a plume from an active volcano at the edge",
+   "shows": "Jupiter's volcanic moon Io, yellow and spotted, with a blue plume from an active volcano at the edge; the colours include infrared",
    "credit": "NASA/JPL/University of Arizona",
    "center": "JPL",
    "caption": "Color Mosaic and Active Volcanic Plumes on Io",
@@ -2295,7 +2296,7 @@
   },
   "PIA21624": {
    "title": "Two Titans",
-   "shows": "Two views of Saturn's moon Titan: orange haze as an eye would see it, and infrared with the surface showing",
+   "shows": "Two views of Saturn's moon Titan: yellow haze in natural colour, and false colour with infrared that shows the surface",
    "credit": "NASA/JPL-Caltech/Space Science Institute",
    "center": "JPL",
    "caption": "These two views of Saturn's moon Titan exemplify how NASA's Cassini spacecraft has revealed the surface of this fascinating world. Cassini carried several instruments to pierce the veil of hydrocarbon haze that enshrouds Titan. The mission's imaging cameras also have several spectral filters sensitive to specific wavelengths of infrared light that are able to make it through the haze to the surface and back into space. These \"spectral windows\" have enable the imaging cameras to map nearly the entire surface of Titan. In addition to Titan's surface, images from both the imaging cameras and VIMS have provided windows into the moon's ever-changing atmosphere, chronicling the appearance and movement of hazes and clouds over the years. A large, bright and feathery band of summer clouds can be seen arcing across high northern latitudes in the view at right. These views were obtained with the Cassini spacecraft narrow-angle camera on March 21, 2017. Images taken using red, green and blue spectral filters were combined to create the natural-color view at left. The false-color view at right was made by substituting an infrared image (centered at 938 nanometers) for the red color channel. The views were acquired at a distance of approximately 613,000 miles (986,000 kilometers) from Titan. Image scale is about 4 miles (6 kilometers) per pixel. https://photojournal.jpl.nasa.gov/catalog/PIA21624",
@@ -2309,7 +2310,7 @@
   },
   "PIA06254": {
    "title": "Zooming In On Enceladus Mosaic",
-   "shows": "Saturn's icy moon Enceladus, white, with cracks and craters",
+   "shows": "Saturn's icy moon Enceladus with cracks and craters, in false colour: the long cracks look blue",
    "credit": "NASA/JPL/Space Science Institute",
    "center": "JPL",
    "caption": "Zooming In On Enceladus Mosaic",
@@ -2338,7 +2339,7 @@
   },
   "PIA08384": {
    "title": "The Other Side of Iapetus",
-   "shows": "Saturn's moon Iapetus: the bright side with a giant crater and the dark edge",
+   "shows": "Saturn's moon Iapetus: the bright side with a giant crater and the dark edge, in false colour that makes the dark material redder than it is",
    "credit": "NASA/JPL/Space Science Institute",
    "center": "JPL",
    "caption": "The Other Side of Iapetus",
@@ -2395,7 +2396,7 @@
   },
   "PIA01492": {
    "title": "Neptune with the Great Dark Spot",
-   "shows": "Neptune, deep blue, with the Great Dark Spot and white clouds, from Voyager 2 in 1989",
+   "shows": "Neptune with the Great Dark Spot and white clouds, from Voyager 2 in 1989; the deep blue is exaggerated, the real planet is a much paler blue",
    "credit": "NASA/JPL",
    "center": "JPL",
    "caption": "This picture of Neptune was produced from the last whole planet images taken through the green and orange filters on NASA's Voyager 2 narrow angle camera. The images were taken at a range of 4.4 million miles from the planet, 4 days and 20 hours before closest approach. The picture shows the Great Dark Spot and its companion bright smudge; on the west limb the fast moving bright feature called Scooter and the little dark spot are visible. These clouds were seen to persist for as long as Voyager's cameras could resolve them. North of these, a bright cloud band similar to the south polar streak may be seen. http://photojournal.jpl.nasa.gov/catalog/PIA01492",
@@ -2409,7 +2410,7 @@
   },
   "PIA00317": {
    "title": "Global Color Mosaic of Triton",
-   "shows": "The lit part of Neptune's largest moon Triton: pinkish ice cap with dark streaks, from Voyager 2 in 1989",
+   "shows": "The lit part of Neptune's largest moon Triton: pinkish ice cap with dark streaks, from Voyager 2 in 1989; the colours include ultraviolet",
    "credit": "NASA/JPL/USGS",
    "center": "JPL",
    "caption": "Global color mosaic of Triton, taken in 1989 by Voyager 2 during its flyby of the Neptune system. Color was synthesized by combining high-resolution images taken through orange, violet, and ultraviolet filters; these images were displayed as red, green, and blue images and combined to create this color version. With a radius of 1,350 (839 mi), about 22% smaller than Earth's moon, Triton is by far the largest satellite of Neptune. It is one of only three objects in the Solar System known to have a nitrogen-dominated atmosphere (the others are Earth and Saturn's giant moon, Titan). Triton has the coldest surface known anywhere in the Solar System (38 K, about -391 degrees Fahrenheit); it is so cold that most of Triton's nitrogen is condensed as frost, making it the only satellite in the Solar System known to have a surface made mainly of nitrogen ice. The pinkish deposits constitute a vast south polar cap believed to contain methane ice, which would have reacted under sunlight to form pink or red compounds. The dark streaks overlying these pink ices are believed to be an icy and perhaps carbonaceous dust deposited from huge geyser-like plumes, some of which were found to be active during the Voyager 2 flyby. The bluish-green band visible in this image extends all the way around Triton near the equator; it may consist of relatively fresh nitrogen frost deposits. The greenish areas includes what is called the cantaloupe terrain, whose origin is unknown, and a set of \"cryovolcanic\" landscapes apparently produced by icy-cold liquids (now frozen) erupted from Triton's interior. http://photojournal.jpl.nasa.gov/catalog/PIA00317",
@@ -2632,7 +2633,7 @@
   },
   "PIA22085": {
    "title": "Black Hole With Jet (Artist's Concept)",
-   "shows": "Drawing of a black hole beside a star, with a glowing disk and a thin purple jet of hot gas",
+   "shows": "Drawing of a black hole beside a star, with a glowing disk and a thin purple jet of hot gas; an upright frame shows only the black hole and its disk",
    "credit": "NASA/JPL-Caltech",
    "center": "JPL",
    "caption": "This artist's concept shows a black hole with an accretion disk -- a flat structure of material orbiting the black hole -- and a jet of hot gas, called plasma. Using NASA's NuSTAR space telescope and a fast camera called ULTRACAM on the William Herschel Observatory in La Palma, Spain, scientists have been able to measure the distance that particles in jets travel before they \"turn on\" and become bright sources of light. This distance is called the \"acceleration zone.\" https://photojournal.jpl.nasa.gov/catalog/PIA22085",
@@ -2666,7 +2667,7 @@
   },
   "PIA13119": {
    "title": "Tycho Supernova Remnant",
-   "shows": "Infrared sky field full of stars and dust; the red ring at upper left is Tycho's supernova remnant",
+   "shows": "Infrared sky field full of stars and dust; the red ring at the left is Tycho's supernova remnant",
    "credit": "NASA/JPL-Caltech/UCLA",
    "center": "JPL",
    "caption": "This image from NASA Wide-field Infrared Survey Explorer takes in several interesting objects in the constellation Cassiopeia which are not easily seen in visible light. The red circle visible at upper left is SN 1572, often called Tycho Supernova.",
