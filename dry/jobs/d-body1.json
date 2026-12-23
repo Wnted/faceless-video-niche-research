@@ -1,0 +1,283 @@
+{
+"mode": "search",
+"land": false,
+"per": 12,
+"cap": 28,
+"rows": [
+{
+"key": "216-0",
+"text": "After 24 hours awake, your brain works about as badly as a drunk one.",
+"q": [
+"awake in bed night",
+"insomnia",
+"tired woman eyes",
+"exhausted"
+]
+},
+{
+"key": "216-6",
+"text": "So your body never pays back every lost hour.",
+"q": [
+"waking up morning",
+"coffee mug desk",
+"man sleeping"
+]
+},
+{
+"key": "218-1",
+"text": "The urge to breathe isn't just about running out of oxygen. Rising carbon dioxide in your blood does a lot of the pushing.",
+"q": [
+"co2 molecule",
+"oxygen molecule",
+"blood cells",
+"man face underwater"
+]
+},
+{
+"key": "218-2",
+"text": "Studies find that normal people can't even hold it until they pass out. A reflex takes over and forces a breath first.",
+"q": [
+"gasping air",
+"swimmer coming up for breath",
+"breathing out cold"
+]
+},
+{
+"key": "218-3",
+"text": "Trained freedivers can push past that, and it's dangerous. Black out underwater without help, and you will likely drown.",
+"q": [
+"freediver",
+"free diving",
+"apnea diving"
+]
+},
+{
+"key": "218-4",
+"text": "In 2021, the official freediving record stood at 11 minutes and 35 seconds.",
+"q": [
+"freediving man",
+"diver without tank",
+"stopwatch"
+]
+},
+{
+"key": "218-5",
+"text": "At a normal 15 breaths a minute, that's about 174 breaths skipped in a row.",
+"q": [
+"stopwatch",
+"timer countdown",
+"chronometer"
+]
+},
+{
+"key": "219-0",
+"text": "Eat enough carrots and your skin can actually turn orange.",
+"q": [
+"carrots",
+"carrot harvest",
+"bunch of carrots"
+]
+},
+{
+"key": "219-1",
+"text": "Carrots are full of beta carotene, the pigment that makes them orange.",
+"q": [
+"carrot peeling",
+"carrot salad",
+"blood vessels"
+]
+},
+{
+"key": "219-2",
+"text": "Eat a lot, and it shows up where your skin is thickest. Palms, soles, and the folds around your nose.",
+"q": [
+"open hand palm",
+"hands palms",
+"feet soles"
+]
+},
+{
+"key": "219-3",
+"text": "Doctors call it carotenemia. A review puts the line at more than 20 milligrams a day, for weeks or months.",
+"q": [
+"carrot juice",
+"carrot juice glass",
+"smoothie orange"
+]
+},
+{
+"key": "219-6",
+"text": "Cut back on the carrots, and the color fades.",
+"q": [
+"vegetables plate",
+"salad eating",
+"healthy meal"
+]
+},
+{
+"key": "222-0",
+"text": "One doctor cracked the knuckles on one hand for 50 years to see if his parents were right.",
+"q": [
+"knuckles",
+"fist hand",
+"cracking fingers",
+"hands stretching fingers"
+]
+},
+{
+"key": "222-1",
+"text": "Donald Unger's parents warned him that cracking his knuckles would give him arthritis.",
+"q": [
+"parent child",
+"grandmother child",
+"man hands"
+]
+},
+{
+"key": "222-3",
+"text": "After 50 years, that hand had been cracked about 36,500 times. That's twice a day.",
+"q": [
+"hand fist close up",
+"hands old man",
+"clenched fist"
+]
+},
+{
+"key": "222-5",
+"text": "One man proves little, but a study of 215 people found no link either.",
+"q": [
+"hand x-ray",
+"bubbles bursting",
+"skeleton hand"
+]
+},
+{
+"key": "222-7",
+"text": "His one-man test won him an Ig Nobel Prize in 2009.",
+"q": [
+"trophy",
+"award ceremony",
+"laughing people"
+]
+},
+{
+"key": "223-0",
+"text": "Yes, you can drink so much water that it becomes dangerous.",
+"q": [
+"kidneys",
+"water pitcher glass",
+"pouring water into glass"
+]
+},
+{
+"key": "223-1",
+"text": "Your kidneys can only get rid of about one liter of water per hour.",
+"q": [
+"kidney organ",
+"water faucet glass",
+"filling glass"
+]
+},
+{
+"key": "223-2",
+"text": "Drink much faster than that, and the extra water dilutes the salt in your blood.",
+"q": [
+"pouring water glass",
+"salt crystals",
+"blood stream"
+]
+},
+{
+"key": "223-6",
+"text": "The simple fix researchers suggest is to drink when you feel thirsty, not by the clock.",
+"q": [
+"man drinking water",
+"woman drinking water",
+"drinking water bottle"
+]
+},
+{
+"key": "224-0",
+"text": "If you stopped blinking, your eyes would soon start to sting.",
+"q": [
+"eye close up woman",
+"human eye macro",
+"blue eye"
+]
+},
+{
+"key": "224-2",
+"text": "Each blink spreads fresh tears over your eye and keeps the surface wet.",
+"q": [
+"eye blink",
+"teardrop",
+"eye iris macro"
+]
+},
+{
+"key": "224-6",
+"text": "That's one reason your eyes feel dry at night. So go ahead. Blink.",
+"q": [
+"closing eyes",
+"woman sleeping",
+"eyes closed"
+]
+},
+{
+"key": "236-0",
+"text": "Drinking seawater makes you thirstier, not less.",
+"q": [
+"glass of water sea",
+"drinking water sea",
+"man drinking water",
+"thirsty"
+]
+},
+{
+"key": "236-1",
+"text": "Your kidneys flush out extra salt with urine. But they can only make urine that's less salty than seawater.",
+"q": [
+"kidneys",
+"kidney organ",
+"medical body scan"
+]
+},
+{
+"key": "236-3",
+"text": "And there's a lot of it. One liter of seawater holds about 35 grams of salt.",
+"q": [
+"salt",
+"salt crystals",
+"spoon salt",
+"salt grains"
+]
+},
+{
+"key": "236-4",
+"text": "That's a whole week of the most salt the World Health Organization says you should eat.",
+"q": [
+"salt shaker",
+"salting food",
+"fries salt"
+]
+},
+{
+"key": "236-5",
+"text": "Keep drinking, and you die of dehydration, surrounded by water.",
+"q": [
+"raft sea",
+"man alone boat ocean",
+"desert island"
+]
+},
+{
+"key": "237-0",
+"text": "Staring at the sun can damage your eye without any pain.",
+"q": [
+"looking at sun",
+"man sun eyes",
+"bright sun"
+]
+}
+]
+}

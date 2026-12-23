@@ -67,6 +67,49 @@ def search(j,name):
         r["sub"]=" / ".join(r["q"])
     sheet(name,rows,land,cw=j.get('cw')); (OUT/f"{name}.json").write_text(json.dumps(idx,indent=0,ensure_ascii=False))
     print(name,len(rows),"rows",n,"candidates")
+def nasa(j,name):
+    import urllib.parse as U
+    n=0; idx={}; rows=[]
+    STOP=set("image photograph photo nasa of the a and art graphic view amateur full closest approaching".split())
+    def hits(q):
+        for k in range(5):
+            try:
+                r=requests.get("https://images-api.nasa.gov/search?"+U.urlencode({"q":q,"media_type":"image","page_size":40}),timeout=30)
+                if r.ok: return r.json()["collection"]["items"]
+                if r.status_code in(400,404): return []
+            except Exception: pass
+            time.sleep(3*2**k)
+        return []
+    for r in j["rows"]:
+        w=[x for x in r["key"].replace("'s","").split() if x.lower() not in STOP and not (x.isdigit() and len(x)==4)]
+        w=["artist concept" if x.lower() in("illustration","diagram") else x for x in w]; items=[]; seen=set(); tried=[]
+        cand=[" ".join(w)]+[" ".join(w[:k]) for k in range(len(w)-1,1,-1)]
+        for q in dict.fromkeys(cand+r.get("q",[])):
+            tried.append(q)
+            for h in hits(q)[:12]:
+                d=h["data"][0]
+                if d["nasa_id"] not in seen and h.get("links"): seen.add(d["nasa_id"]); items.append((d,h["links"][0]["href"]))
+            if len(items)>=10: break
+        r["items"]=items[:10]; r["sub"]=" / ".join(tried); rows.append(r)
+    urls=list({u for r in rows for _,u in r["items"]})
+    with ThreadPoolExecutor(6) as ex: pics=dict(zip(urls,ex.map(still,urls)))
+    for r in rows:
+        r["cells"]=[]
+        for d,u in r["items"]:
+            n+=1; t=pics[u]; idx[n]={"spec":"nasa:"+d["nasa_id"],"title":d.get("title"),"center":d.get("center"),"credit":d.get("secondary_creator") or d.get("photographer"),"desc":(d.get("description") or "")[:300],"href":u,"size":t.size if t else None}
+            r["cells"].append({"im":crop(t,True) if t else None,"lab":f"{n} {(d.get('title') or '')[:18]}"})
+    sheet(name,rows,True,cw=148); (OUT/f"{name}.json").write_text(json.dumps(idx,indent=0,ensure_ascii=False)); print(name,n)
+def pbinfo(s):
+    if not s.startswith("pb:"): return None
+    for k in range(4):
+        try:
+            r=requests.get("https://pixabay.com/api/videos/",params={"key":os.environ["PIXABAY_API_KEY"],"id":s[3:]},timeout=20)
+            if r.ok:
+                h=r.json()["hits"]; h=h[0] if h else None
+                return h and {"url":(h["videos"].get("medium") or h["videos"]["small"])["url"].split("?")[0],"sec":h["duration"],"by":h["user"],"page":h["pageURL"],"title":h["tags"][:80]}
+        except Exception as e: print(type(e).__name__)
+        time.sleep(15)
+    return None
 def frame(p,at):
     r=subprocess.run(["ffmpeg","-v","error","-ss",str(at),"-i",str(p),"-frames:v","1","-vf","scale=640:-2","-f","image2pipe","-c:v","mjpeg","-"],capture_output=True)
     try: return Image.open(io.BytesIO(r.stdout)).convert("RGB")
@@ -92,7 +135,7 @@ def verify(j,name):
             for k,f in enumerate(fr): r["cells"].append({"im":crop(f,land) if f else None,"lab":(s[:16] if k==0 else f"L{lk[0]:.0f}{dk}" if lk else "?")})
     sheet(name,j["rows"],land)
     dead=[s for s in specs if not res[s]]
-    (OUT/f"{name}.json").write_text(json.dumps({"checked":len(specs),"dead":dead,"info":{s:{"luma":v[1] and round(v[1][0],1),"probe":v[2]} for s,v in res.items() if v},"notes":{s:CS.NOTES.get(s) for s in specs}},indent=0,ensure_ascii=False))
+    (OUT/f"{name}.json").write_text(json.dumps({"checked":len(specs),"dead":dead,"info":{s:{"luma":v[1] and round(v[1][0],1),"probe":v[2]} for s,v in res.items() if v},"pb":{s:pbinfo(s) for s in specs if j.get("pbinfo")},"notes":{s:CS.NOTES.get(s) for s in specs}},indent=0,ensure_ascii=False))
     print("VERIFY",name,"checked",len(specs),"dead",dead)
 for p in [R/"dry/jobs"/f"{sys.argv[1]}.json"]:
-    j=json.loads(p.read_text()); {"search":search,"verify":verify}[j["mode"]](j,p.stem)
+    j=json.loads(p.read_text()); {"search":search,"verify":verify,"nasa":nasa}[j["mode"]](j,p.stem)

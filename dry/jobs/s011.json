@@ -1,0 +1,693 @@
+{
+"mode": "nasa",
+"rows": [
+{
+"key": "Voyager spacecraft artist concept",
+"text": "(INTRO) Far beyond the planets, a machine about as heavy as a small car is coasting through the dark, and it is still calling home. Tonight we will follow it, and its twin, from the first sketch on paper to the quiet between the stars. There is no hurry in this story, because nothing in it can be hurried."
+},
+{
+"key": "Voyager 1 interstellar space artist concept",
+"text": "(A Voice One Day Away) Begin with a radio signal. It leaves a small transmitter in a place where there is no air, no ground, and no warmth to speak of."
+},
+{
+"key": "Deep Space Network Canberra dish night",
+"text": "(A Voice One Day Away) The transmitter uses about as much power as the bulb inside a refrigerator. The signal spreads out as it goes, thinner and thinner, and it moves at the speed of light."
+},
+{
+"key": "Goldstone antenna Mojave Desert",
+"text": "(A Voice One Day Away) A few seconds pass, and then a few minutes. An hour goes by, and it has not yet come close to anything. Morning turns to evening on the world it is heading for."
+},
+{
+"key": "Voyager 1 position diagram heliosphere",
+"text": "(A Voice One Day Away) People eat, work, wash the dishes, and go to bed. The signal is still on its way. Only after a whole day has passed does it arrive."
+},
+{
+"key": "Madrid Deep Space Station antenna",
+"text": "(A Voice One Day Away) By then it has crossed about sixteen billion miles. It falls on a wide white dish that has been turned, very patiently, toward one spot in the sky."
+},
+{
+"key": "Milky Way over Goldstone",
+"text": "(A Voice One Day Away) By now it carries only a fraction of a billion billionth of a watt. And yet the dish hears it. This is Voyager One, and on the eighteenth of November, twenty twenty-six, it became the first human-made object to travel one light-day from Earth."
+},
+{
+"key": "Voyager spacecraft model JPL",
+"text": "(A Voice One Day Away) That is the distance light itself covers between one breakfast and the next. When the people who look after this spacecraft say good morning to it, the greeting needs a full day to get there."
+},
+{
+"key": "Jet Propulsion Laboratory Pasadena 1960s",
+"text": "(A Summer Problem in Pasadena) In the summer of nineteen sixty-five, a graduate student named Gary Flandro was working at the Jet Propulsion Laboratory, in the hills above Pasadena, California."
+},
+{
+"key": "Gary Flandro Grand Tour",
+"text": "(A Summer Problem in Pasadena) His task sounded dull. He was to look into ways of reaching the outer planets. The difficulty was time. The outer solar system is very large, and rockets are not very strong."
+},
+{
+"key": "Grand Tour NASA poster outer planets",
+"text": "(A Summer Problem in Pasadena) A spacecraft sent straight to Neptune, coasting all the way, would need about thirty years to arrive. Few machines had ever been asked to work for so long."
+},
+{
+"key": "Jupiter Saturn Uranus Neptune alignment diagram",
+"text": "(A Summer Problem in Pasadena) No one wanted to plan a mission that would be finished by the grandchildren of the people who began it. But another student, Michael Minovitch, had already been thinking about a curious trick."
+},
+{
+"key": "Mariner spacecraft JPL assembly",
+"text": "(A Summer Problem in Pasadena) When a spacecraft falls toward a planet, it speeds up, just as a ball does when it rolls into a dip. If the planet stood still, the ball would roll out of the far side and lose everything it had gained."
+},
+{
+"key": "Voyager trajectory diagram NASA",
+"text": "(A Summer Problem in Pasadena) But a planet does not stand still. It is travelling around the Sun, and it can pull a small visitor along with it."
+},
+{
+"key": "JPL engineers computers 1965",
+"text": "(A Summer Problem in Pasadena) The visitor leaves in a new direction, and moving faster around the Sun than before. The planet pays for this. It slows down by an amount so tiny that nobody could ever measure it."
+},
+{
+"key": "Voyager spacecraft assembly JPL 1977",
+"text": "(Building the Travellers) Picture a clean, bright room, with a very high ceiling. People in white coats and caps move about slowly, because nothing here should be done quickly."
+},
+{
+"key": "Voyager high gain antenna dish",
+"text": "(Building the Travellers) In the middle of the floor stands a machine that looks, at first, like a large white bowl on a stand. The bowl is an antenna."
+},
+{
+"key": "Voyager magnetometer boom",
+"text": "(Building the Travellers) It is a little over twelve feet across, about the width of a small room, and it is the first thing you see and the most important."
+},
+{
+"key": "Voyager RTG power source",
+"text": "(Building the Travellers) Its whole purpose is to face the Earth. For as long as the spacecraft lives, that dish must keep looking back over its shoulder at home."
+},
+{
+"key": "Voyager scan platform cameras",
+"text": "(Building the Travellers) Beneath the dish is the body, a flat ring with ten sides. Each side is a compartment packed with electronics. Somewhere inside is the hydrazine, the fuel for the small thrusters that turn and steady the craft."
+},
+{
+"key": "Voyager clean room technicians",
+"text": "(Building the Travellers) From the body, long thin arms reach out in several directions. One arm is a pale, delicate lattice, and it is forty-three feet long."
+},
+{
+"key": "Voyager proof test model space simulator",
+"text": "(Building the Travellers) It carries instruments that feel for magnetic fields. They sit far out at the end so that the spacecraft's own faint magnetism will not confuse them, the way you might step away from a noisy room to listen for an owl."
+},
+{
+"key": "Pioneer 10 at Jupiter illustration",
+"text": "(Building the Travellers) A second arm holds the cameras and their companions, on a platform that can swivel and tilt. This is the part that behaves like a head."
+},
+{
+"key": "Voyager Golden Record cover",
+"text": "(A Record Made of Gold) It was a phonograph record. It was twelve inches across, made of copper, and plated with gold. If you had held it, it would have felt cool and rather heavy."
+},
+{
+"key": "Golden Record gold plated disc",
+"text": "(A Record Made of Gold) It came with a cover, and tucked in beside it were a cartridge and a needle to play it with. The idea was simple, and also a little shy."
+},
+{
+"key": "Carl Sagan Golden Record",
+"text": "(A Record Made of Gold) The Voyagers would leave the solar system in the end. They would go on for a very long time. It seemed impolite to send them out with nothing to say."
+},
+{
+"key": "Golden Record mounted on Voyager",
+"text": "(A Record Made of Gold) A small committee was gathered, with the astronomer Carl Sagan at its head. They had to decide what a planet sounds like."
+},
+{
+"key": "Golden Record pulsar map diagram",
+"text": "(A Record Made of Gold) It is an odd question to be asked, and they had only a short time to answer it. They began with sounds. The record has wind on it, and surf, and thunder."
+},
+{
+"key": "Humpback whale breaching Hawaii",
+"text": "(A Record Made of Gold) It has birds. It has the songs of whales. There is the sound of somebody laughing. Then came the voices. People were asked to say a greeting, each in their own language, in whatever words they liked."
+},
+{
+"key": "Javanese gamelan orchestra Java",
+"text": "(A Record Made of Gold) There are fifty-five languages in all. They begin with Akkadian, which was spoken in Sumer some six thousand years ago, and they end with Wu, a modern Chinese dialect."
+},
+{
+"key": "Golden Record images Earth from space",
+"text": "(A Record Made of Gold) Someone who spoke in Akkadian said, more or less, may all be very well. The speaker of Wu sent best wishes to everyone."
+},
+{
+"key": "Voyager 2 launch Titan IIIE Centaur August 1977",
+"text": "(Two Mornings in Florida) The second one went first. That is the small joke at the start of this voyage, and it has confused people ever since."
+},
+{
+"key": "Voyager 1 launch September 5 1977",
+"text": "(Two Mornings in Florida) Voyager Two was launched on the twentieth of August, nineteen seventy-seven, at twenty-nine minutes past ten in the morning."
+},
+{
+"key": "Cape Canaveral Launch Complex 41",
+"text": "(Two Mornings in Florida) It rose from Cape Canaveral on top of a Titan rocket, with a Centaur stage above it to give the final push. It was the very first day it could have gone, and the countdown ran less than five minutes late."
+},
+{
+"key": "Titan Centaur rocket on pad",
+"text": "(Two Mornings in Florida) Its twin would leave sixteen days afterwards, on a faster and shorter path. It would pass its sister somewhere along the way, and get to Jupiter ahead of her."
+},
+{
+"key": "Voyager encapsulated in shroud Kennedy",
+"text": "(Two Mornings in Florida) So the planners had given the number one to the spacecraft that would arrive first, and not to the one that would depart first."
+},
+{
+"key": "Florida Atlantic coast Cape Canaveral",
+"text": "(Two Mornings in Florida) The first hours of Voyager Two were not restful. The spacecraft had been shaken by the rocket, and its computers were cautious by design."
+},
+{
+"key": "Centaur upper stage illustration",
+"text": "(Two Mornings in Florida) One of the computers that kept the craft steady gave trouble, and the spare took over in its place. On the ground, people watched the numbers come in and tried to understand what the machine was worried about."
+},
+{
+"key": "Voyager 1 first Earth and Moon image 1977",
+"text": "(The Quiet Crossing) Thirteen days out, Voyager One turned its camera around. It was the eighteenth of September, nineteen seventy-seven, and the spacecraft was a little over seven million miles from home."
+},
+{
+"key": "Asteroid belt illustration NASA",
+"text": "(The Quiet Crossing) It took a picture of the place it had come from. The photograph shows a pair of crescents on a black ground. The larger one is blue and white."
+},
+{
+"key": "Voyager 2 radio receiver diagram",
+"text": "(The Quiet Crossing) The smaller one, above it, is dim and grey. They are the Earth and the Moon, together, and it was the first time a spacecraft had caught them both in a single frame."
+},
+{
+"key": "Canberra Deep Space antenna 1978",
+"text": "(The Quiet Crossing) At that moment Voyager was standing directly over Mount Everest, on the night side of the planet. Down there it was dark, and climbers, if there were any, were asleep."
+},
+{
+"key": "Pioneer 10 asteroid belt art",
+"text": "(The Quiet Crossing) Then the camera was turned away again. There was a long road ahead and nothing much to photograph. By December both spacecraft had come to the asteroid belt."
+},
+{
+"key": "Canopus star field",
+"text": "(The Quiet Crossing) Voyager One entered it on the tenth of that month. In drawings, the belt is a crowd of tumbling boulders. In truth it is mostly emptiness, with a rock here and there, far off, minding its own business."
+},
+{
+"key": "Voyager cruise illustration stars",
+"text": "(The Quiet Crossing) Pioneer Ten had gone through before them and come out unharmed. The Voyagers did the same. Somewhere inside the belt, on the fifteenth of December, the faster twin overtook the slower."
+},
+{
+"key": "Jupiter Voyager 1 approach image",
+"text": "(Jupiter Fills the Window) On the sixth of January, nineteen seventy-nine, Voyager One began to watch Jupiter in earnest. The planet was still about thirty-six million miles away."
+},
+{
+"key": "Jupiter Great Red Spot Voyager 1",
+"text": "(Jupiter Fills the Window) In the pictures it was a small striped ball, no more alarming than a marble on a black cloth. The camera took one image each time Jupiter turned around, which is about every ten hours."
+},
+{
+"key": "Voyager 1 blue movie Jupiter",
+"text": "(Jupiter Fills the Window) Because the pictures were always taken at the same point in the turn, the planet seemed to stand still while its weather moved."
+},
+{
+"key": "Jupiter cloud belts Voyager",
+"text": "(Jupiter Fills the Window) The scientists ran the frames together into a film. It has no sound. The bands slide past each other, some to the east and some to the west."
+},
+{
+"key": "Amalthea Voyager 1 image",
+"text": "(Jupiter Fills the Window) Small white storms drift along, catch up with one another, touch, and curl away. Nobody had ever seen the weather of another world moving like that."
+},
+{
+"key": "Jupiter ring Voyager 1 discovery",
+"text": "(Jupiter Fills the Window) It looked less like a planet than like milk being stirred very slowly into coffee, over and over, by somebody with nothing else to do."
+},
+{
+"key": "Jupiter lightning night side Voyager",
+"text": "(Jupiter Fills the Window) By the third of February the distance had shrunk to about nineteen million miles. Jupiter grew until it no longer fitted into a single picture."
+},
+{
+"key": "Voyager control room JPL 1979",
+"text": "(Jupiter Fills the Window) The Great Red Spot came up around the edge and passed beneath, and came up again. It turned out to be an enormous, intricate storm, wheeling the opposite way from the hands of a clock."
+},
+{
+"key": "Io volcanic plume Morabito discovery image",
+"text": "(A Cloud Above Io) Friday the ninth of March was a calm day at the laboratory. The great encounter had been over since Monday. Many people had gone to catch up on their rest."
+},
+{
+"key": "Io Voyager 1 global mosaic",
+"text": "(A Cloud Above Io) A young engineer named Linda Morabito came to her desk at a quarter past nine that morning. Her job was navigation."
+},
+{
+"key": "Io Pele plume Voyager",
+"text": "(A Cloud Above Io) She was not looking for discoveries. She worked with a particular kind of picture, one that had been taken on purpose with too much light, so that faint stars would show up behind a moon."
+},
+{
+"key": "Io Loki plume limb",
+"text": "(A Cloud Above Io) By measuring the moon against the stars, she could tell exactly where Voyager was. The picture in front of her had been taken the day before."
+},
+{
+"key": "Linda Morabito JPL",
+"text": "(A Cloud Above Io) It showed Io as a crescent, from more than two and a half million miles away. She adjusted the brightness, looking for a star that ought to be there."
+},
+{
+"key": "Io surface sulfur Voyager",
+"text": "(A Cloud Above Io) And at the edge of the moon she saw something else. It was a pale, curved shape, standing up from the rim, like another small moon peeping out from behind the first one."
+},
+{
+"key": "Io crescent Voyager 1",
+"text": "(A Cloud Above Io) She looked at it for a while. Then she asked a colleague to look. They went about it the proper way, which is the slow way."
+},
+{
+"key": "Jupiter and Io Voyager",
+"text": "(A Cloud Above Io) Could it be a fault in the camera? It was not. Could it be a moon that nobody had known about? It would have to be very large, and somebody would have seen it long ago."
+},
+{
+"key": "Europa Voyager 2 closest approach",
+"text": "(The Second Visitor) Four months later, in July, the other traveller arrived. Voyager Two had the advantage of coming second. People knew by now what to look for, and where to point."
+},
+{
+"key": "Ganymede Voyager 2 grooved terrain",
+"text": "(The Second Visitor) It made its closest approach to Jupiter on the ninth of July, nineteen seventy-nine, and it kept a more respectful distance, of about four hundred thousand miles."
+},
+{
+"key": "Callisto Valhalla basin Voyager",
+"text": "(The Second Visitor) The storms had changed. The Great Red Spot had shifted in colour and shape since earlier spacecraft had seen it."
+},
+{
+"key": "Jupiter ring backlit Voyager 2",
+"text": "(The Second Visitor) In four months the bands around it had rearranged themselves, like bedclothes in the night. On its way in, Voyager Two passed the outer moons."
+},
+{
+"key": "Jupiter Voyager 2 approach",
+"text": "(The Second Visitor) Callisto came first, at a distance of about one hundred and thirty-three thousand miles. Callisto is dark, and it is covered with craters from one side to the other."
+},
+{
+"key": "Adrastea moon Voyager 2",
+"text": "(The Second Visitor) Almost nothing seems to have happened there for a very long time, except for the slow arrival of stones. On one side is a pale patch with rings around it, one inside another, like the rings in the stump of a very old tree."
+},
+{
+"key": "Ganymede Voyager 1 image",
+"text": "(The Second Visitor) It is called Valhalla. Something large struck there once, and the shock went out through the ice like a ripple in a pond, and then it stayed."
+},
+{
+"key": "Europa linear features",
+"text": "(The Second Visitor) Next was Ganymede, a good deal closer, at under forty thousand miles. From far off it looks a bit like our own Moon, with dark areas and light ones."
+},
+{
+"key": "Voyager 1 cruise phase artist concept",
+"text": "(An Ordinary Day in the Dark) Between the planets there are no events, and so they are usually left out. Let us not leave them out. Most of this voyage has been made of days like the one that follows."
+},
+{
+"key": "Canopus and Alpha Centauri southern sky",
+"text": "(An Ordinary Day in the Dark) It is some time in the autumn of nineteen seventy-nine. Jupiter is far behind Voyager One, and Saturn is a year ahead."
+},
+{
+"key": "Voyager star tracker diagram",
+"text": "(An Ordinary Day in the Dark) Nothing can be heard, because there is no air. Nothing seems to move. The stars are very sharp and do not twinkle."
+},
+{
+"key": "Voyager hydrazine thruster firing art",
+"text": "(An Ordinary Day in the Dark) The Sun is a small, fierce point on one side, throwing a clean shadow across the white dish. The spacecraft is not quite still."
+},
+{
+"key": "Madrid Deep Space Station 63",
+"text": "(An Ordinary Day in the Dark) It drifts, a very little, the way a boat drifts at its mooring. It has a sense for telling how it lies, and really it has two."
+},
+{
+"key": "Voyager digital tape recorder",
+"text": "(An Ordinary Day in the Dark) One of them looks for the Sun. The other looks for a single bright star, chosen in advance. With those points it can always work out which way is up, though up is only a manner of speaking."
+},
+{
+"key": "Hot blue stars Orion ultraviolet",
+"text": "(An Ordinary Day in the Dark) When it has leaned too far to one side, a small jet gives a puff. Then it leans back the other way, as slowly as before, until another jet on the other side answers with a puff of its own."
+},
+{
+"key": "Saturn Voyager 1 approach full disk",
+"text": "(Rings Within Rings) It took Voyager One twenty months to go from Jupiter to Saturn. Children who had watched the pictures of Io grew two shoe sizes in that time."
+},
+{
+"key": "Saturn rings Voyager 1 close up",
+"text": "(Rings Within Rings) It began to watch the planet on the twenty-second of August, nineteen eighty, from sixty-eight million miles away."
+},
+{
+"key": "Saturn B ring spokes Voyager",
+"text": "(Rings Within Rings) Everyone knows what Saturn looks like. It is the one that children draw. But from the Earth, all that anyone had been able to make out was a few broad rings, smooth and plain, with a gap or so between them."
+},
+{
+"key": "Saturn F ring braided Voyager 1",
+"text": "(Rings Within Rings) That is what people expected to see again, only larger. Instead the rings came apart in front of them. Each broad band turned out to be made of narrower bands, and those were made of narrower ones still."
+},
+{
+"key": "Prometheus Pandora shepherd moons",
+"text": "(Rings Within Rings) There were thousands of ringlets, some wide, some thin. It looked like the grooves of a gramophone record. Voyager, with its own golden record bolted to its side, was photographing another one, larger than a world."
+},
+{
+"key": "Mimas Herschel crater Voyager",
+"text": "(Rings Within Rings) What are they made of? They are made of ice, for the most part, with some rock, in pieces that run from grains as fine as dust up to lumps as big as a house."
+},
+{
+"key": "Tethys Ithaca Chasma Voyager",
+"text": "(Rings Within Rings) Each piece is a tiny moon in its own orbit. From a distance they blend into a sheet. If you could float among them, moving along with them, it might be rather peaceful."
+},
+{
+"key": "Saturn crescent Voyager 1 departing",
+"text": "(Rings Within Rings) There would be white boulders in slow company, hardly stirring, with the great yellow planet filling the sky on one side."
+},
+{
+"key": "Titan haze layers Voyager 1",
+"text": "(The Price of Titan) Titan is the largest of Saturn's moons. Even before the Voyagers, astronomers knew that it was strange, because it has air."
+},
+{
+"key": "Titan orange disk Voyager 1",
+"text": "(The Price of Titan) That made it a place of special interest, and the planners bent the whole route so as to pass close beside it. It also made for a difficult choice."
+},
+{
+"key": "Titan Huygens landing site surface",
+"text": "(The Price of Titan) To see Titan properly, Voyager One would have to pass very close to it, and from a certain direction. And if it did that, Saturn would then fling it upward, out of the flat plane in which the planets travel."
+},
+{
+"key": "Titan methane lakes Cassini radar",
+"text": "(The Price of Titan) There would be no Uranus, and no Neptune. There would be no Pluto, either, although Pluto might have been reached."
+},
+{
+"key": "Voyager 1 trajectory ecliptic diagram",
+"text": "(The Price of Titan) The visit to Titan would be the last visit of all. If Voyager One failed there, then Voyager Two, coming nine months behind, would have to give up its own future and try again."
+},
+{
+"key": "Titan crescent atmosphere",
+"text": "(The Price of Titan) So a good deal hung on that one meeting. They chose Titan. It is easy to see why. A bird in the hand is worth a good deal, when the bush is so very far away."
+},
+{
+"key": "Titan blue haze limb Voyager",
+"text": "(The Price of Titan) On that November day the spacecraft came in to just over four thousand miles. At Io, the nearest of its earlier meetings, the gap had been about three times as wide."
+},
+{
+"key": "Saturn Voyager 2 image August 1981",
+"text": "(The Arm That Stopped) Voyager Two came to Saturn in the last week of August, nineteen eighty-one. It had a list of things to look at more carefully, drawn up by people who had been puzzling over the earlier pictures ever since they came in."
+},
+{
+"key": "Enceladus Voyager 2 mosaic",
+"text": "(The Arm That Stopped) One experiment was very simple and very clever. There is a star called Delta Scorpii. As seen from the spacecraft, it was going to pass behind the rings."
+},
+{
+"key": "Saturn rings Voyager 2 color",
+"text": "(The Arm That Stopped) An instrument that measures brightness was pointed at the star and told to watch it flicker. When a dense ringlet crossed in front, the star would dim."
+},
+{
+"key": "Voyager 2 scan platform illustration",
+"text": "(The Arm That Stopped) When there was a gap, it would shine out. As the rings slid by, the star would read them aloud, line by line, like a needle in a groove."
+},
+{
+"key": "Saturn ring occultation Delta Scorpii",
+"text": "(The Arm That Stopped) It showed detail far finer than any photograph. The rings were full of structure, right down to the limit of what could be measured."
+},
+{
+"key": "Phoebe Saturn moon Voyager 2",
+"text": "(The Arm That Stopped) There were hardly any true gaps. There were waves, too, wound up tightly in spirals, set going by the pull of moons far outside."
+},
+{
+"key": "Enceladus plume Cassini",
+"text": "(The Arm That Stopped) And at several places the edge of the sheet was found to be less than two hundred metres thick. Imagine something wider than any world you have ever stood on, and no thicker than a short walk to the corner."
+},
+{
+"key": "Saturn rings dark side",
+"text": "(The Arm That Stopped) Voyager Two also went closer to a moon called Enceladus, passing at about fifty-four thousand miles. Enceladus is small, around three hundred miles across, and it is extremely white."
+},
+{
+"key": "Deep Space Network Canberra 70 meter antenna",
+"text": "(Teaching an Old Machine) While Voyager Two was crossing the empty miles, the people at home were busy with a difficulty. The spacecraft had been built for Jupiter and Saturn."
+},
+{
+"key": "Parkes radio telescope Australia",
+"text": "(Teaching an Old Machine) Uranus is about twice as far from the Sun as Saturn is, and everything is harder there. First, it is dim. The light that falls on Uranus is only about a quarter as strong as the light at Saturn."
+},
+{
+"key": "Voyager 2 cruise to Uranus art",
+"text": "(Teaching an Old Machine) A camera in poor light must hold its shutter open for longer, as anyone knows who has tried to photograph a candlelit room."
+},
+{
+"key": "JPL Voyager control room 1985",
+"text": "(Teaching an Old Machine) At Uranus, some exposures would need to last fifteen seconds. But the spacecraft would be hurtling past, and in that time everything would smear."
+},
+{
+"key": "Goldstone 70 meter antenna construction",
+"text": "(Teaching an Old Machine) Second, it is far. The signal reaching the Earth would be about four times weaker than it had been from Saturn."
+},
+{
+"key": "Uranus Voyager 2 approach 1985",
+"text": "(Teaching an Old Machine) A weak signal has to be read slowly, and reading slowly means fewer pictures. The visit itself would last only a few hours."
+},
+{
+"key": "Kuiper Airborne Observatory C-141",
+"text": "(Teaching an Old Machine) It seemed a pity to go so far for a handful of blurred snapshots. And besides all this, nobody could touch the machine."
+},
+{
+"key": "Uranus Voyager 2 true color",
+"text": "(The Planet on Its Side) It happened in January of nineteen eighty-six, on the twenty-fourth. At one minute to six in the evening, Greenwich time, Voyager Two passed about fifty thousand miles above the clouds of Uranus."
+},
+{
+"key": "Uranus crescent Voyager 2 departing",
+"text": "(The Planet on Its Side) It is a peculiar planet, and the first peculiar thing about it is how it lies. Most planets spin more or less upright, like tops."
+},
+{
+"key": "Miranda Voyager 2 mosaic",
+"text": "(The Planet on Its Side) Uranus has fallen over. Its axis is tipped by about ninety-eight degrees, so that it rolls around the Sun on its side."
+},
+{
+"key": "Miranda chevron Inverness Corona",
+"text": "(The Planet on Its Side) One pole faces the light for years at a time while the other waits in the dark. A full circuit takes eighty-four years."
+},
+{
+"key": "Ariel Voyager 2 image",
+"text": "(The Planet on Its Side) So a person born at the pole, at sunrise, would be middle-aged before the first evening. When Voyager arrived, one of the poles was turned almost straight toward the Sun, and the spacecraft came in like a dart toward a target."
+},
+{
+"key": "Titania Voyager 2 image",
+"text": "(The Planet on Its Side) The moons and rings were laid out around the planet in circles. It could not visit them one after another. It had to go through the bullseye, and see everything within the space of a few hours."
+},
+{
+"key": "Uranus rings Voyager 2",
+"text": "(The Planet on Its Side) Uranus itself was very quiet. It was a smooth, pale, blue-green globe, with almost nothing on it. It gave the cameras very little to work with."
+},
+{
+"key": "Verona Rupes cliff Miranda",
+"text": "(The Planet on Its Side) But there is something restful in a planet that keeps its thoughts to itself. Beneath that blank face there were winds of up to four hundred and fifty miles an hour."
+},
+{
+"key": "Umbriel Voyager 2 image",
+"text": "(The Planet on Its Side) The sunlit pole and the dark pole were found to be nearly the same temperature, which was a surprise, since one of them lay in a night that lasts for decades."
+},
+{
+"key": "Neptune Voyager 2 full disk",
+"text": "(The Last Planet) Neptune is about two thousand eight hundred million miles from the Sun. Light itself takes four hours to make the crossing."
+},
+{
+"key": "Neptune Great Dark Spot Voyager 2",
+"text": "(The Last Planet) At noon there, the day is about as bright as a dim twilight here. It is the sort of light in which you might put down your book and think about switching on a lamp."
+},
+{
+"key": "Neptune Scooter cloud",
+"text": "(The Last Planet) It took a little over three and a half more years to get there. The team used the time as they had used it before."
+},
+{
+"key": "Neptune ring arcs Adams",
+"text": "(The Last Planet) More dishes were added to the great shared ear. In New Mexico there is a radio observatory called the Very Large Array, with twenty-seven antennas standing together on a plain."
+},
+{
+"key": "Proteus moon Voyager 2",
+"text": "(The Last Planet) It was linked to the stations in California, so that all of them, together, could catch the whisper from Neptune."
+},
+{
+"key": "Neptune cirrus clouds shadows Voyager",
+"text": "(The Last Planet) Working as one, they could take in the pictures more than twice as fast as the California dishes could have done by themselves."
+},
+{
+"key": "Very Large Array New Mexico",
+"text": "(The Last Planet) In the summer of nineteen eighty-nine, the blue dot began to open. Uranus had shown them a blank face. But Neptune had weather."
+},
+{
+"key": "Neptune south polar image Voyager",
+"text": "(The Last Planet) There was a great dark oval in the south, large enough to hold the whole Earth. They called it the Great Dark Spot."
+},
+{
+"key": "Triton Voyager 2 color mosaic",
+"text": "(Triton at Dusk) Five hours after Neptune, Voyager Two came to Triton. It passed at a distance of about twenty-five thousand miles."
+},
+{
+"key": "Triton cantaloupe terrain",
+"text": "(Triton at Dusk) This was the last solid world that it would ever see. Triton is a little smaller than our own Moon, at sixteen hundred and eighty miles across."
+},
+{
+"key": "Triton south polar cap plumes",
+"text": "(Triton at Dusk) It goes around Neptune the wrong way. All the other large moons travel in the same direction as their planet turns, as though they had been spun from the same thread."
+},
+{
+"key": "Neptune and Triton crescents Voyager 2",
+"text": "(Triton at Dusk) Triton travels backward. So it was very likely not born there. It seems to be a wanderer from the dark region beyond Neptune, which came too close, long ago, and was caught."
+},
+{
+"key": "Triton geyser streaks",
+"text": "(Triton at Dusk) It is also extraordinarily cold. When Voyager measured it, the surface was at thirty-eight degrees above absolute zero, and no colder ground had ever been measured anywhere."
+},
+{
+"key": "Triton limb haze Voyager",
+"text": "(Triton at Dusk) The air we breathe is mostly nitrogen. On Triton nitrogen lies on the ground as frost. In the pictures there is a broad, pinkish southern cap, a little ragged at the edge."
+},
+{
+"key": "Chuck Berry and Carl Sagan JPL 1989",
+"text": "(Triton at Dusk) North of it the land is dimpled all over in a pattern that looks just like the skin of a melon. The scientists, who were tired and happy by that time, called it cantaloupe terrain, and the name has stuck."
+},
+{
+"key": "Pale Blue Dot Voyager 1 1990",
+"text": "(A Portrait of Home) Voyager One had been climbing all this while. Nine quiet years had gone by since Titan. It still had its cameras, and they still worked, though there was nothing in front of them."
+},
+{
+"key": "Pale Blue Dot Revisited 2020",
+"text": "(A Portrait of Home) Carl Sagan had been turning over an idea since nineteen eighty-one. He wanted the spacecraft to look around, once, before its eyes were closed, and take a picture of the Earth."
+},
+{
+"key": "Solar System Family Portrait Voyager mosaic",
+"text": "(A Portrait of Home) It would not be a picture to measure things by. The Earth would be far too small to show anything. He thought that people ought to see it all the same."
+},
+{
+"key": "Carl Sagan Pale Blue Dot",
+"text": "(A Portrait of Home) It was not an easy thing to arrange. The Earth, from there, is very near to the Sun, and to point a camera so close to the Sun might ruin it."
+},
+{
+"key": "Voyager 1 narrow angle camera",
+"text": "(A Portrait of Home) There were always more pressing jobs. The request was made, and turned down, and made again. In the end it took six requests, over eight years, to have it approved."
+},
+{
+"key": "Venus Voyager 1 family portrait",
+"text": "(A Portrait of Home) So it came to the thirteenth and fourteenth of February, nineteen ninety. Voyager One was beyond the distance of Neptune, about three point seven billion miles from the Sun, and high above the plane of the planets."
+},
+{
+"key": "Voyager 1 looking back art",
+"text": "(A Portrait of Home) From up there it could look down on the solar system as you might look down from a hill at the lights of a village."
+},
+{
+"key": "Heliosphere diagram Voyager 1 Voyager 2",
+"text": "(The Edge of the Wind) On the first day of nineteen ninety the mission had been given a new name. It was now the Voyager Interstellar Mission."
+},
+{
+"key": "Termination shock heliosheath illustration",
+"text": "(The Edge of the Wind) The aim was to go on until they came to the end of the Sun's country, and to find out what lay on the other side."
+},
+{
+"key": "Solar wind Sun SOHO",
+"text": "(The Edge of the Wind) The Sun has a wind. It is a thin, hot breath of charged particles, streaming away in all directions, at around a million miles an hour."
+},
+{
+"key": "Voyager 1 passes Pioneer 10 graphic",
+"text": "(The Edge of the Wind) It blows past the Earth, and past Jupiter, and past Neptune, and it keeps on going. As it goes it pushes back the thin gas that lies between the stars."
+},
+{
+"key": "Pioneer 10 deep space art",
+"text": "(The Edge of the Wind) So the Sun sits inside a great bubble of its own making. The bubble is called the heliosphere, and all the planets are deep inside it."
+},
+{
+"key": "Heliopause artist concept NASA",
+"text": "(The Edge of the Wind) A bubble must have a skin. But nobody knew how far out it was. As the spacecraft flew on, there were only guesses to go by."
+},
+{
+"key": "Voyager plasma wave antennas",
+"text": "(The Edge of the Wind) It might be so distant that the power would fail long before. There was nothing for it but to keep going, and keep feeling for a change."
+},
+{
+"key": "Voyager 1 enters interstellar space art",
+"text": "(Between the Stars) In the summer of two thousand and twelve, the numbers from Voyager One began to flicker. There are two kinds of particle that it could count."
+},
+{
+"key": "Voyager 2 enters interstellar space illustration",
+"text": "(Between the Stars) Some come from inside the bubble, and have to do with the Sun. Others, the cosmic rays, come from outside, from far away among the stars."
+},
+{
+"key": "Interstellar plasma Orion Nebula",
+"text": "(Between the Stars) On the twenty-eighth of July, the inside kind dropped, and the outside kind rose. Then, after a little while, everything went back to how it had been."
+},
+{
+"key": "Voyager cosmic ray instrument",
+"text": "(Between the Stars) Then it happened again. It was as though the spacecraft were standing in a doorway with a curtain blowing in and out."
+},
+{
+"key": "Heliopause crossing diagram Voyager",
+"text": "(Between the Stars) On the twenty-fifth of August the curtain blew aside, and did not come back. The particles from the Sun all but disappeared."
+},
+{
+"key": "Ed Stone Voyager project scientist",
+"text": "(Between the Stars) The cosmic rays climbed, and stayed high. Was that it? No one liked to say. There was one instrument that could have settled the matter straight away, by measuring the gas outside."
+},
+{
+"key": "Milky Way ESO panorama",
+"text": "(Between the Stars) But on Voyager One it had stopped working in nineteen eighty. And the magnetic field, which ought to have swung round to a new direction, had hardly turned at all."
+},
+{
+"key": "Voyager thrusters diagram JPL",
+"text": "(Keeping the Lights On) Every year, each of the Voyagers has about four watts less to live on than it had the year before. That is all that the fading plutonium and the ageing metal will allow."
+},
+{
+"key": "Voyager team celebrates 2024 JPL",
+"text": "(Keeping the Lights On) That much would run a small night light. But when you had only four hundred and seventy to begin with, and nearly fifty years have passed, every one of them counts."
+},
+{
+"key": "Voyager flight data subsystem",
+"text": "(Keeping the Lights On) So the people on the ground have been turning things off. They do it the way you might go round a large house at bedtime, room by room."
+},
+{
+"key": "Canberra Deep Space Station 43 upgrade",
+"text": "(Keeping the Lights On) First went the cameras, and then other instruments whose work was done. After that came the heaters. This was more worrying, because the instruments were never meant to get so cold."
+},
+{
+"key": "Suzanne Dodd Voyager project manager",
+"text": "(Keeping the Lights On) And yet five of them went on working in the chill, far below the temperatures at which they had been tested. Some things wear out."
+},
+{
+"key": "Voyager power RTG cutaway",
+"text": "(Keeping the Lights On) The little thrusters that keep the dish pointed at home had been firing in tiny puffs for decades, and by twenty fourteen those on Voyager One were getting tired."
+},
+{
+"key": "Voyager instruments status chart",
+"text": "(Keeping the Lights On) It needed more and more puffs to do the same work. Someone remembered that there was another set, meant for steering past planets."
+},
+{
+"key": "Voyager 1 one light-day graphic NASA",
+"text": "(One Light-Day) And so we come to the present, or very near it. This is being told in the last days of twenty twenty-six. All through that year the team had their eyes on a particular morning in November."
+},
+{
+"key": "Voyager 1 distance visualization SVS",
+"text": "(One Light-Day) It had no importance for the spacecraft. No line was painted there. But it was pleasing, in the way that round numbers are."
+},
+{
+"key": "Canberra Deep Space antenna sunrise",
+"text": "(One Light-Day) On that morning Voyager One would be exactly as far from the Earth as light can travel in a day. In October there was a small fright."
+},
+{
+"key": "Earth from Voyager 1 pale dot art",
+"text": "(One Light-Day) For a couple of days no signal could be found, and then it came back. On the fourteenth of November, with only four days left to go, it happened in another way."
+},
+{
+"key": "Voyager 1 carrier signal plot",
+"text": "(One Light-Day) The dish at Canberra found the spacecraft and locked on. The carrier wave was there, clear and steady, like the breathing of someone in the next room."
+},
+{
+"key": "JPL Voyager mission control 2026",
+"text": "(One Light-Day) But there were no words in it at all. So when the morning came, on the eighteenth, Voyager One was not speaking."
+},
+{
+"key": "Constellation Ophiuchus star field",
+"text": "(One Light-Day) It was only humming a single note. The engineers used that note, and their knowledge of the path, to be sure of where it was."
+},
+{
+"key": "Gliese 445 star field Voyager 1 heading",
+"text": "(Forty Thousand Years) One day, not very far off, there will not be enough power to run even a single instrument. A little later the transmitter will fade."
+},
+{
+"key": "Ross 248 Andromeda constellation",
+"text": "(Forty Thousand Years) A dish somewhere will be pointed at the right part of the sky, and there will be nothing there except the sky. That will be the end of the mission."
+},
+{
+"key": "Sirius Hubble image",
+"text": "(Forty Thousand Years) It will not be the end of the journey. Nothing is going to stop them. There is no air to slow them down. There is no ground to land on."
+},
+{
+"key": "Milky Way galaxy illustration Sun position",
+"text": "(Forty Thousand Years) Voyager One will go on toward the constellation of Ophiuchus. In every year it covers a stretch more than three and a half times as long as the one that lies between us and the Sun."
+},
+{
+"key": "Oort Cloud illustration NASA",
+"text": "(Forty Thousand Years) Voyager Two will go on, a little slower, in the direction of Sagittarius and Pavo. They are leaving in different directions, one above and one below, and they are never going to meet."
+},
+{
+"key": "Voyager Golden Record in space art",
+"text": "(Forty Thousand Years) The cold will settle into them. The last warmth of the plutonium will leak away. The white dish will still be facing the way it was facing on the last day."
+},
+{
+"key": "Voyager 1 silhouette stars artist concept",
+"text": "(Forty Thousand Years) The arms will still be held out. In three hundred years or so, the first few sleeping comets of the Oort Cloud will be somewhere near, though near, out there, is still too far to see."
+}
+]
+}
