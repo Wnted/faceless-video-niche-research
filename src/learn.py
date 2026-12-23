@@ -152,7 +152,8 @@ def opening_read(dim, vids):
     for v in vids:
         o = (v.get("arms") or {}).get(dim)
         if o in g and not v.get("dud") and isinstance(v.get("eng_share"), (int, float)):
-            g[o].append((min(1.0, v["eng_share"]), min(1.0, v["eng_share"]) * float(v.get("avg_s") or 0)))
+            sec = v["view_s"] if isinstance(v.get("view_s"), (int, float)) else min(1.0, v["eng_share"]) * float(v.get("avg_s") or 0)
+            g[o].append((min(1.0, v["eng_share"]), sec))  # view_s = watch minutes / views (report.py); without it a slightly low estimate
     if not g[a] and not g[b]: return None
     mean = lambda xs: sum(xs) / len(xs) if xs else None
     out = {"n": {o: len(x) for o, x in g.items()}, "need": t["n"], "share": {o: mean([y[0] for y in x]) for o, x in g.items()},
@@ -168,6 +169,18 @@ def opening_read(dim, vids):
     return out
 
 
+def opening_mix(dim, vids):
+    """How often each other arm option sits in each version (measured Shorts), only options that differ by 3 or more: with 12
+    against 12 such a lopsided arm can make a false verdict."""
+    t = OPENING_TESTS[dim]; a, b = t["versions"]; n = {}
+    for v in vids:
+        arms = v.get("arms") or {}
+        if arms.get(dim) not in (a, b) or v.get("dud") or not isinstance(v.get("eng_share"), (int, float)): continue
+        for k, o in arms.items():
+            if k != dim and k not in ("topic", "hook", "slot"): n.setdefault(f"{k}={o}", {a: 0, b: 0})[arms[dim]] += 1
+    return [f"{k} ({a} {c[a]}, {b} {c[b]})" for k, c in sorted(n.items()) if abs(c[a] - c[b]) >= 3]
+
+
 def opening_lines(dim, vids, made_of=load_made):
     """Markdown lines about one opening test for state/report.md."""
     t = OPENING_TESTS[dim]; c = opening_counts(dim, made_of(t["channel"])); r = opening_read(dim, vids)
@@ -176,6 +189,11 @@ def opening_lines(dim, vids, made_of=load_made):
         for v in t["versions"]:
             if r["n"][v]: out.append(f"  - {v}: engaged share {r['share'][v]:.0%}, {r['sec'][v]:.1f} s watched per view (n={r['n'][v]})")
         out.append(f"  - verdict: {r['verdict']}" + (f" (difference {r['diff']:+.0%} for {t['versions'][1]}, p={r['p']:.2f})" if r["p"] is not None else ""))
+        mix = opening_mix(dim, vids)
+        if mix: out.append("  - uneven other arms, check before trusting the verdict: " + ", ".join(mix))
+        if r["verdict"] != "waiting" and dim not in FROZEN:
+            keep = r["verdict"][5:] if r["verdict"].startswith("keep ") else t["versions"][0]
+            out.append(f'  - to do: add "{dim}": "{keep}" to FROZEN in src/learn.py; until then both versions keep being made')
     return out
 
 

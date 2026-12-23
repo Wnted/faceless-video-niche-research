@@ -375,7 +375,7 @@ def ending_ok(script):
 
 
 OPENINGS = ["std", "guess"]  # opening test (learn.OPENING_TESTS): today's start / "Real or fake?" on the hook, answered before line 1
-GUESS_OK = ROOT / "data/opening_guess.json"  # ids of scripts whose hook is a plain fact, read one by one: no what-ifs, no maybes, no dates
+GUESS_OK = ROOT / "data/opening_guess.json"  # ids of scripts whose hook is a plain fact, read one by one: no what-ifs, no maybes, no dated sky events
 GUESS_ASK, GUESS_ANSWER = "Real or fake?", "It's real."
 
 

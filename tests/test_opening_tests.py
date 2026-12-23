@@ -98,3 +98,21 @@ def test_fast_row1_only_moves_the_first_answer():
     assert d(b)[0] < d(a)[0] and d(a)[1:] == d(b)[1:] and [t for _, t in a["said"]] == [t for _, t in b["said"]]
     assert b["segs"][0]["dur"] == pytest.approx(max(WS.ROW1_MIN, b["segs"][0]["cd_from"] + WS.ROW1_AFTER), abs=.01)
     q = WS.timeline(pack["titles"][0], qs, "none", None, "question_first", row1="fast")["segs"][0]["dur"]; assert q >= WS.ROW1_MIN - .01
+
+
+def test_seconds_per_view_prefer_measured_minutes():
+    r = learn.opening_read("opening", [{**vid("std", .3), "view_s": 9.0}, vid("guess", .5)])
+    assert r["sec"] == {"std": 9.0, "guess": 10.0}
+
+
+def test_report_names_uneven_arms_and_says_what_to_do():
+    def lines(gap, on): return "\n".join(learn.opening_lines("opening", [{**vid(o, s + i * .01), "arms": {"opening": o, "visual_3d": "on" if o == "guess" and i < on else "off"}}
+                                         for o, s in (("std", .3), ("guess", .3 + gap)) for i in range(12)], store(FACTS_DONE)))
+    a = lines(.15, 6); assert "visual_3d=on (std 0, guess 6)" in a and '"opening": "guess" to FROZEN' in a
+    b = lines(.005, 2); assert "uneven" not in b and '"opening": "std" to FROZEN' in b
+
+
+def test_frozen_winner_stops_the_draw(monkeypatch):
+    monkeypatch.setitem(learn.FROZEN, "opening", "guess")
+    assert {learn.opening_arm("opening", random.Random(s), store(FACTS_DONE)) for s in range(20)} == {"guess"}
+    assert not any("to do" in l for l in learn.opening_lines("opening", [vid(o, .3) for o in ("std", "guess")] * 12, store(FACTS_DONE)))

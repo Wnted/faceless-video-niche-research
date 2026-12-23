@@ -1,5 +1,5 @@
 {
- "note": "Scripts whose spoken hook is a plain checked fact, so 'Real or fake?' + 'It's real.' is true (facts.guess_ok). Read one by one on 2026-12-23. Not listed: what-ifs, 'probably', dates, advice about danger. A changed hook drops out by itself.",
+ "note": "Scripts whose spoken hook is a plain checked fact, so 'Real or fake?' + 'It's real.' is true (facts.guess_ok). Read one by one on 2026-12-23. Not listed: what-ifs, 'probably', sky events on a coming date, advice about danger. A changed hook drops out by itself.",
  "hooks": {
   "156": "That fluffy white cloud above you can weigh as much as 60 elephants.",
   "157": "Every year, the Moon drifts about an inch and a half farther from Earth.",
