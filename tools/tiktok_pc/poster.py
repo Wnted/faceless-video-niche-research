@@ -59,7 +59,7 @@ def report(msg, picture=None):
                                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         files = [STATUS]
         if picture and Path(picture).exists():
-            files.append(str(Path(STATUS).with_name("TIKTOK-profile.png").as_posix()))
+            files.append(str(Path(STATUS).with_name("TIKTOK-" + Path(picture).name).as_posix()))
             (VAULT / files[1]).write_bytes(Path(picture).read_bytes())
         git("add", "--", *files)
         git("commit", "-q", "-m", "tiktok poster status", "--", *files)
@@ -380,6 +380,7 @@ def main():
 if __name__ == "__main__":
     rc = main()
     if len(sys.argv) == 1 and rc in (0, 1):   # the scheduled run: also bring the profile up to date, once
-        import profile_page
+        import look, profile_page
         profile_page.run(sys.modules["__main__"], Path(__file__).resolve().parents[2])
+        look.run(sys.modules["__main__"])
     sys.exit(rc)
