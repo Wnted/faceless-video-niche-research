@@ -16,7 +16,7 @@ jobs:
     strategy: {fail-fast: false, matrix: {name: "${{ fromJson(needs.plan.outputs.m) }}"}}
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq blender libegl1 python3-numpy ffmpeg
+      - run: for i in 1 2 3; do sudo timeout 150 apt-get update -qq && sudo timeout 240 apt-get install -y -qq blender libegl1 python3-numpy ffmpeg && break; done
       - run: blender -b --factory-startup -P tools/make_thumb_subjects.py -- out ${{ matrix.name }} ${{ needs.plan.outputs.args }} | tail -5
       - uses: actions/upload-artifact@v4
         with: {name: "bl-${{ strategy.job-index }}", path: "out/*.png", retention-days: 5}
