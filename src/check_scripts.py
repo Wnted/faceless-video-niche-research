@@ -7,6 +7,9 @@ python src/check_scripts.py --titles -> also prints all used titles (queue + don
 Facts writer rules (Shorts are 25-45 s, retention decides reach):
 - 3-5 lines, 60-110 words in total (hook + lines). No cta needed for facts (it is not spoken in Shorts).
   Exception: pattern "what_if" = 3-7 lines, 60-150 words (30-60 s).
+  Exception: pattern "map_story" (EN facts, topic "maps and places") = 4-7 lines, 75-185 words (30-65 s; up to 75 s as a test). Every line
+  and the hook show a drawn map (clips "map:<key>", the scene is written out in the script's own "maps"; src/map_scenes.py). Physical
+  and historical oddities only: no disputed borders, no current conflicts. Keep rule: docs/backlog.md.
   Exception: pattern "fix_chain" (EN facts / facts_psych) = 4-8 lines, aim 150-220 words (45-90 s, like the 4.8-6.8M winners; 85 is the hard minimum).
 - Hook = the single most shocking concrete claim, under 1.5 s of speech (about 4-7 words), e.g. "An octopus has three hearts."
   Never "X facts that sound fake. Here's why." Then the strongest remaining facts, best first.
@@ -75,7 +78,7 @@ HOOK_MAX = 16 if CH == "facts_ja" else 40  # on-screen hook_text characters
 FORMATS = ("quote", "list", "story")
 # EN fix_chain Shorts run 45-90 s (biggest watched winners), so they get their own (lines, words) range.
 # what_if: 2026-12-19 winners ran 30-92 s (deer 6.9M at 92 s, lizard 5.2M at 71 s), so it may run 30-60 s.
-PATTERN_LIMITS = {"fix_chain": ((3, 8), (85, 220)), "what_if": ((3, 7), (60, 150))}
+PATTERN_LIMITS = {"fix_chain": ((3, 8), (85, 220)), "what_if": ((3, 7), (60, 150)), "map_story": ((4, 7), (75, 185))}
 # Daily winners loop (src/winners.py -> docs/winners.md) writes per-channel patterns; writers follow them.
 _WP = ROOT / "data" / "winning_patterns.json"
 PATTERNS = (json.loads(_WP.read_text(encoding="utf-8")).get(CH, {}) if _WP.exists() else {})
@@ -148,6 +151,25 @@ def check_second(s):
     return errs
 
 
+def check_drawn(s):
+    """Maps and cards a script draws itself: every "map:" / "card:" spec must be defined in it, and a map_story shows a map all through."""
+    errs, ls = [], s.get("lines") or []
+    rows = [s.get("hook_clips")] + [l.get("clips") for l in ls]
+    for i, v in enumerate(rows):
+        v = [v] if isinstance(v, str) else v or []
+        for c in v:
+            m = re.match(r"(map|card):([^@/]+)(@[23])?$", str(c))
+            if m and m[2] not in (s.get(m[1] + "s") or {}): errs.append(f"line {i} asks for {m[1]}:{m[2]}, which is not in \"{m[1]}s\"")
+        if s.get("pattern") == "map_story" and not (v and str(v[0]).startswith("map:")): errs.append(f"line {i} of a map_story needs a map clip (0 = hook)")
+    if s.get("maps"):
+        import map_scenes
+        errs += [f"map {k}: {e}" for k, m in s["maps"].items() for e in map_scenes.problems(m)]
+    if s.get("cards"):
+        import fact_cards
+        errs += [f"card {k}: {e}" for k, c in s["cards"].items() for e in fact_cards.problems(c)]
+    return errs
+
+
 _INDEX = None
 def check_repeat(s, path):
     """Block a main claim the channel already posted or already has in the queue."""
@@ -205,7 +227,7 @@ def check(path):
     if not lim[1][0] <= n <= lim[1][1]:
         errs.append(f"{n} words (want {lim[1][0]}-{lim[1][1]})")
     if CH == "facts" and path.parent.name in ("queue", "to_check"):   # parked and done scripts predate these rules
-        errs += check_facts_sources(s) + check_repeat(s, path)
+        errs += check_facts_sources(s) + check_repeat(s, path) + check_drawn(s)
         if path.parent.name == "queue": errs += check_second(s)
     return errs
 

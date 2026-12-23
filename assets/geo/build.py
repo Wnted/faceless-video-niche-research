@@ -2,7 +2,7 @@
 
   python assets/geo/build.py <directory with the ne_*.geojson files>
 
-Contents: {"version", "countries": {code: {"name", "area_km2", "polys"}}, "lakes": [polys], "states": {code: polys}, "detail": {box: {...}}}
+Contents: {"version", "countries": {code: {"name", "area_km2", "polys"}}, "lakes": [polys], "states": {code: polys}, "dateline": [flat lines], "detail": {box: {...}}}
 A poly is a list of rings (outer ring first, then holes); a ring is a flat list lon, lat, lon, lat ... in 1/1000 degree.
 Detail boxes hold the finer 1:10m coast and lakes, cut to the box, for the few places a scene zooms into.
 """
@@ -12,8 +12,8 @@ from pathlib import Path
 VERSION = "5.1.2"
 # name: (west, south, east, north), only where a map scene goes closer than the 1:50m data can stand
 BOXES = {"bering": (-173.0, 64.0, -164.0, 68.0), "woods": (-98.5, 46.5, -91.5, 51.0), "luzon": (118.5, 12.0, 123.5, 17.5), "california": (-126.0, 21.0, -103.0, 43.5)}
-# id fields of ne_10m_admin_1: California and the two Mexican states of the Baja California peninsula
-STATES = {"US-CA": "CAL", "MX-BCN": "BCN", "MX-BCS": "BCS"}
+# id fields of ne_10m_admin_1: Minnesota, California and the two Mexican states of the Baja California peninsula
+STATES = {"US-MN": "MIN", "US-CA": "CAL", "MX-BCN": "BCN", "MX-BCS": "BCS"}
 
 
 def polys(g):
@@ -26,6 +26,11 @@ def area(ring):
     for (x1, y1, *_), (x2, y2, *_) in zip(ring, ring[1:] + ring[:1]):
         s += math.radians(x2 - x1) * (2 + math.sin(math.radians(y1)) + math.sin(math.radians(y2)))
     return abs(s / 2) * 6371.0088 ** 2
+
+
+def phantom(ring):
+    """Sandy Island (19.22 S, 159.93 E), which does not exist, is still in Natural Earth as part of New Caledonia. Left out."""
+    return all(159.5 < p[0] < 160.4 and -19.6 < p[1] < -18.8 for p in ring)
 
 
 def flat(ring, scale=1000):
@@ -64,11 +69,19 @@ def dense(ring, box):
     return out
 
 
+def smooth(ring, box, limit=60):
+    """Rounds the corners of a small, coarse ring (Chaikin, twice) that lies fully inside the box."""
+    if len(ring) > limit or any(p[0] in (box[0], box[2]) or p[1] in (box[1], box[3]) for p in ring): return ring
+    ring = ring[:-1] if ring[0] == ring[-1] else ring
+    for _ in range(2): ring = [q for a, b in zip(ring, ring[1:] + ring[:1]) for q in ([.75 * a[0] + .25 * b[0], .75 * a[1] + .25 * b[1]], [.25 * a[0] + .75 * b[0], .25 * a[1] + .75 * b[1]])]
+    return ring
+
+
 def cut(ps, box):
     out = []
     for p in ps:
         rs = [c for c in (clip([q[:2] for q in r], box) for r in p) if len(c) > 2]
-        if rs and len(clip([q[:2] for q in p[0]], box)) > 2: out.append([dense(r, box) for r in rs])
+        if rs and len(clip([q[:2] for q in p[0]], box)) > 2: out.append([smooth(dense(r, box), box) for r in rs])
     return out
 
 
@@ -77,7 +90,7 @@ def main(src):
     world = {"version": VERSION, "countries": {}, "lakes": [], "states": {}, "detail": {}}
     for f in load("50m_admin_0_countries"):
         p, ps = f["properties"], polys(f["geometry"])
-        world["countries"][p["ADM0_A3"]] = {"name": p["NAME_EN"], "area_km2": round(sum(area([q[:2] for q in r]) * (1 if i == 0 else -1) for x in ps for i, r in enumerate(x))), "polys": pack(ps)}
+        world["countries"][p["ADM0_A3"]] = {"name": p["NAME_EN"], "area_km2": round(sum(area([q[:2] for q in r]) * (1 if i == 0 else -1) for x in ps for i, r in enumerate(x))), "polys": pack([x for x in ps if not phantom(x[0])])}
     for f in load("50m_lakes"):
         if (f["properties"].get("scalerank") or 0) <= 4: world["lakes"] += pack(polys(f["geometry"]))
     for f in load("10m_admin_1_states_provinces"):
@@ -87,6 +100,8 @@ def main(src):
     land = [p for n in ("10m_land", "10m_minor_islands") for f in load(n) for p in polys(f["geometry"])]
     lakes = [p for f in load("10m_lakes") for p in polys(f["geometry"])]
     for k, b in BOXES.items(): world["detail"][k] = {"box": b, "land": pack(cut(land, b)), "lakes": pack(cut(lakes, b))}
+    line = next(f for f in load("10m_geographic_lines") if "Date" in f["properties"]["name"])["geometry"]
+    world["dateline"] = [flat(p) for p in (line["coordinates"] if line["type"] == "MultiLineString" else [line["coordinates"]])]
     out = Path(__file__).with_name("world.json.gz")
     with open(out, "wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", compresslevel=9, mtime=0) as z: z.write(json.dumps(world, separators=(",", ":"), ensure_ascii=False).encode())
     print(out, out.stat().st_size, {k: (len(v["land"]), len(v["lakes"])) for k, v in world["detail"].items()})

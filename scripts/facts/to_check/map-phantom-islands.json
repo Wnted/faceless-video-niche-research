@@ -1,0 +1,372 @@
+{
+ "id": "map-phantom-islands",
+ "topic": "maps and places",
+ "title": "The Island on Google Maps That Did Not Exist",
+ "hook": "This island was on Google Maps. It isn't real.",
+ "hook_text": "THIS ISLAND DOES NOT EXIST",
+ "pattern": "map_story",
+ "hook_visual": "map of the pacific ocean",
+ "hook_clips": [
+  "map:phantom-hook"
+ ],
+ "claim": "Sandy Island in the South Pacific stood on maps for more than a century, and scientists found no island there in 2012",
+ "lines": [
+  {
+   "text": "Sandy Island was drawn here, in the South Pacific. Captain Cook's logs noted a sandy island in the 1770s.",
+   "visual": "map of the pacific ocean",
+   "clips": [
+    "map:phantom-sandy",
+    "map:phantom-sandy@2",
+    "map:phantom-sandy@3"
+   ]
+  },
+  {
+   "text": "In 2012, Australian scientists went to look for it. They found no island there.",
+   "visual": "map of the pacific ocean",
+   "clips": [
+    "map:phantom-gone",
+    "map:phantom-gone@2",
+    "map:phantom-gone@3"
+   ]
+  },
+  {
+   "text": "It was not the only one. This one, Hy-Brasil, stood west of Ireland on maps for about five hundred years.",
+   "visual": "map of the pacific ocean",
+   "clips": [
+    "map:phantom-brasil",
+    "map:phantom-brasil@2",
+    "map:phantom-brasil@3"
+   ]
+  },
+  {
+   "text": "And Bermeja, in the Gulf of Mexico, was still in an atlas in 1921. In 2009, ships could not find it.",
+   "visual": "map of the pacific ocean",
+   "clips": [
+    "map:phantom-bermeja",
+    "map:phantom-bermeja@2",
+    "map:phantom-bermeja@3"
+   ]
+  },
+  {
+   "text": "Mapmakers copied each other, and nobody wanted to be the one to erase an island.",
+   "visual": "map of the pacific ocean",
+   "clips": [
+    "map:phantom-copy",
+    "map:phantom-copy@2",
+    "map:phantom-copy@3"
+   ]
+  },
+  {
+   "text": "So Sandy Island lasted more than 230 years. And it is not dead yet: the free map data behind this video still had it. We deleted it.",
+   "visual": "map of the pacific ocean",
+   "clips": [
+    "map:phantom-years",
+    "map:phantom-years@2",
+    "map:phantom-years@3"
+   ]
+  }
+ ],
+ "maps": {
+  "phantom-hook": {
+   "scene": "zoom",
+   "to": [
+    -19.22,
+    159.93
+   ],
+   "from": [
+    -25,
+    140
+   ],
+   "start_km": 6500,
+   "km": 900,
+   "items": [
+    {
+     "t": "circle",
+     "at": [
+      -19.22,
+      159.93
+     ],
+     "km": 45,
+     "fill": 1,
+     "rough": 0.22,
+     "color": "yellow"
+    }
+   ]
+  },
+  "phantom-sandy": {
+   "scene": "zoom",
+   "to": [
+    -19.22,
+    159.93
+   ],
+   "from": [
+    -30,
+    130
+   ],
+   "km": 2600,
+   "items": [
+    {
+     "t": "circle",
+     "at": [
+      -19.22,
+      159.93
+     ],
+     "km": 70,
+     "fill": 1,
+     "rough": 0.22,
+     "color": "yellow",
+     "name": "SANDY ISLAND"
+    },
+    {
+     "t": "text",
+     "at": [
+      -23,
+      146.5
+     ],
+     "name": "AUSTRALIA",
+     "when": 0.6
+    }
+   ],
+   "label": {
+    "text": "1770s",
+    "sub": "in Captain Cook's logs"
+   },
+   "note": "DRAWN LARGER THAN ON THE MAPS"
+  },
+  "phantom-gone": {
+   "scene": "borders",
+   "at": [
+    -19.22,
+    159.93
+   ],
+   "km": 1500,
+   "items": [
+    {
+     "t": "circle",
+     "at": [
+      -19.22,
+      159.93
+     ],
+     "km": 45,
+     "fill": 1,
+     "rough": 0.22,
+     "color": "yellow",
+     "until": 0.35
+    },
+    {
+     "t": "circle",
+     "at": [
+      -19.22,
+      159.93
+     ],
+     "km": 45,
+     "color": "red",
+     "width": 6,
+     "when": 0.45,
+     "name": "NOTHING HERE"
+    }
+   ],
+   "label": {
+    "text": "2012",
+    "sub": "scientists go and look"
+   }
+  },
+  "phantom-brasil": {
+   "scene": "zoom",
+   "to": [
+    53.2,
+    -11.5
+   ],
+   "from": [
+    48,
+    10
+   ],
+   "start_km": 6000,
+   "km": 1300,
+   "items": [
+    {
+     "t": "circle",
+     "at": [
+      53,
+      -13.5
+     ],
+     "km": 45,
+     "fill": 1,
+     "rough": 0.22,
+     "color": "yellow",
+     "name": "HY-BRASIL",
+     "when": 0.3
+    },
+    {
+     "t": "text",
+     "at": [
+      53.2,
+      -7.8
+     ],
+     "name": "IRELAND",
+     "when": 0.5
+    }
+   ],
+   "label": {
+    "num": 500,
+    "unit": "YEARS",
+    "sub": "on maps, 14th to 19th century"
+   },
+   "note": "PLACE IS APPROXIMATE"
+  },
+  "phantom-bermeja": {
+   "scene": "borders",
+   "at": [
+    24.5,
+    -91
+   ],
+   "km": 2100,
+   "items": [
+    {
+     "t": "circle",
+     "at": [
+      22.55,
+      -91.37
+     ],
+     "km": 45,
+     "fill": 1,
+     "rough": 0.22,
+     "color": "yellow",
+     "name": "BERMEJA",
+     "until": 0.6
+    },
+    {
+     "t": "circle",
+     "at": [
+      22.55,
+      -91.37
+     ],
+     "km": 45,
+     "color": "red",
+     "width": 6,
+     "when": 0.7
+    },
+    {
+     "t": "text",
+     "at": [
+      20.3,
+      -97.9
+     ],
+     "name": "MEXICO"
+    }
+   ],
+   "label": {
+    "text": "1921",
+    "sub": "still in an atlas"
+   }
+  },
+  "phantom-copy": {
+   "scene": "zoom",
+   "out": true,
+   "to": [
+    23,
+    -60
+   ],
+   "from": [
+    20,
+    -60
+   ],
+   "km": 6000,
+   "start_km": 13800,
+   "items": [
+    {
+     "t": "circle",
+     "at": [
+      53,
+      -13.5
+     ],
+     "km": 130,
+     "color": "red",
+     "width": 6
+    },
+    {
+     "t": "circle",
+     "at": [
+      22.55,
+      -91.37
+     ],
+     "km": 130,
+     "color": "red",
+     "width": 6
+    }
+   ],
+   "label": {
+    "text": "COPY, COPY",
+    "sub": "map after map"
+   }
+  },
+  "phantom-years": {
+   "scene": "zoom",
+   "out": true,
+   "to": [
+    -19.22,
+    159.93
+   ],
+   "from": [
+    -15,
+    165
+   ],
+   "km": 1500,
+   "items": [
+    {
+     "t": "circle",
+     "at": [
+      -19.22,
+      159.93
+     ],
+     "km": 22,
+     "fill": 1,
+     "rough": 0.22,
+     "color": "yellow",
+     "until": 0.35
+    },
+    {
+     "t": "circle",
+     "at": [
+      -19.22,
+      159.93
+     ],
+     "km": 60,
+     "color": "red",
+     "width": 6
+    }
+   ],
+   "label": {
+    "num": 230,
+    "unit": "YEARS",
+    "sub": "from log book to check"
+   }
+  }
+ },
+ "insight": {
+  "line": 6,
+  "math": "2012 - 1779 (the last year of the 1770s) = 233 years. Our own check: Natural Earth 5.1.2, the public domain data these maps are drawn from, has a 6-point shape at 19.2 S, 159.95 E, listed under New Caledonia; assets/geo/build.py leaves it out"
+ },
+ "sources": [
+  {
+   "name": "History.com, 8 phantom places that appeared on maps (Sandy Island, Hy-Brasil, Bermeja, and why mapmakers kept them)",
+   "url": "https://www.history.com/articles/phantom-islands-mythical-places",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "note": "One source for all lines. History.com dates Cook's log to the 1770s and says 'more than a century' for the maps; 230 years is from the log to the 2012 search. The second check should look for another source for Sandy Island."
+ }
+}

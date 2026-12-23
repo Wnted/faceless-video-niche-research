@@ -1,0 +1,352 @@
+{
+ "id": "map-lake-island-lake",
+ "topic": "maps and places",
+ "title": "An Island in a Lake on an Island in a Lake on an Island",
+ "hook": "This island hides four more layers.",
+ "hook_text": "ISLAND, LAKE, ISLAND, LAKE, ISLAND",
+ "pattern": "map_story",
+ "hook_visual": "volcano island in a lake",
+ "hook_clips": [
+  "map:lake-island-hook"
+ ],
+ "claim": "Vulcan Point is an island in a lake on an island in a lake on an island",
+ "lines": [
+  {
+   "text": "Layer one is Luzon, in the Philippines, an ordinary island in the ordinary sea.",
+   "visual": "volcano island in a lake",
+   "clips": [
+    "map:lake-island-luzon",
+    "map:lake-island-luzon@2",
+    "map:lake-island-luzon@3"
+   ]
+  },
+  {
+   "text": "Now zoom in on its south. Layer two is Taal Lake, which fills part of an old volcano.",
+   "visual": "volcano island in a lake",
+   "clips": [
+    "map:lake-island-taal",
+    "map:lake-island-taal@2",
+    "map:lake-island-taal@3"
+   ]
+  },
+  {
+   "text": "Layer three is Volcano Island, three miles wide, in the middle of that lake.",
+   "visual": "volcano island in a lake",
+   "clips": [
+    "map:lake-island-volcano",
+    "map:lake-island-volcano@2",
+    "map:lake-island-volcano@3"
+   ]
+  },
+  {
+   "text": "Layer four: its old crater is filled by a lake of its own, Main Crater Lake.",
+   "visual": "volcano island in a lake",
+   "clips": [
+    "map:lake-island-crater",
+    "map:lake-island-crater@2",
+    "map:lake-island-crater@3"
+   ]
+  },
+  {
+   "text": "And layer five is a rock that NASA pictured in that lake, called Vulcan Point.",
+   "visual": "volcano island in a lake",
+   "clips": [
+    "map:lake-island-vulcan",
+    "map:lake-island-vulcan@2",
+    "map:lake-island-vulcan@3"
+   ]
+  },
+  {
+   "text": "So that is three islands and two lakes, one inside the other. The largest one of this kind is a nameless speck in Arctic Canada, a thousand feet wide.",
+   "visual": "volcano island in a lake",
+   "clips": [
+    "map:lake-island-victoria",
+    "map:lake-island-victoria@2",
+    "map:lake-island-victoria@3"
+   ]
+  }
+ ],
+ "maps": {
+  "lake-island-hook": {
+   "scene": "zoom",
+   "to": [
+    14.01,
+    120.995
+   ],
+   "from": [
+    10,
+    150
+   ],
+   "km": 60,
+   "detail": "luzon"
+  },
+  "lake-island-luzon": {
+   "scene": "zoom",
+   "to": [
+    15.6,
+    121.2
+   ],
+   "from": [
+    14,
+    150
+   ],
+   "km": 1500,
+   "items": [
+    {
+     "t": "text",
+     "at": [
+      16.9,
+      121.3
+     ],
+     "name": "LUZON",
+     "when": 0.5,
+     "size": 60
+    }
+   ],
+   "label": {
+    "text": "1",
+    "sub": "an island in the sea"
+   }
+  },
+  "lake-island-taal": {
+   "scene": "zoom",
+   "to": [
+    14.01,
+    120.995
+   ],
+   "from": [
+    15.6,
+    121.2
+   ],
+   "start_km": 1500,
+   "km": 75,
+   "detail": "luzon",
+   "items": [
+    {
+     "t": "text",
+     "at": [
+      13.93,
+      120.99
+     ],
+     "name": "TAAL LAKE",
+     "when": 0.75,
+     "side": "b",
+     "size": 50
+    }
+   ],
+   "label": {
+    "text": "2",
+    "sub": "a lake on that island"
+   },
+   "note": "SIMPLIFIED COASTS"
+  },
+  "lake-island-volcano": {
+   "scene": "borders",
+   "at": [
+    14.01,
+    120.995
+   ],
+   "km": 42,
+   "detail": "luzon",
+   "items": [
+    {
+     "t": "circle",
+     "at": [
+      14.01,
+      120.995
+     ],
+     "km": 2.5,
+     "fill": 1,
+     "rough": 0.16,
+     "color": [
+      146,
+      190,
+      140
+     ],
+     "name": "VOLCANO ISLAND",
+     "when": 0.1
+    }
+   ],
+   "label": {
+    "text": "3",
+    "sub": "an island in that lake"
+   },
+   "note": "SIMPLIFIED SHAPES"
+  },
+  "lake-island-crater": {
+   "scene": "zoom",
+   "to": [
+    14.01,
+    120.995
+   ],
+   "from": [
+    14.01,
+    120.995
+   ],
+   "start_km": 42,
+   "km": 11,
+   "detail": "luzon",
+   "items": [
+    {
+     "t": "circle",
+     "at": [
+      14.01,
+      120.995
+     ],
+     "km": 2.5,
+     "fill": 1,
+     "rough": 0.16,
+     "color": [
+      146,
+      190,
+      140
+     ]
+    },
+    {
+     "t": "circle",
+     "at": [
+      14.01,
+      120.995
+     ],
+     "km": 0.9,
+     "fill": 1,
+     "rough": 0.12,
+     "color": [
+      64,
+      150,
+      205
+     ],
+     "name": "CRATER LAKE",
+     "when": 0.35
+    }
+   ],
+   "label": {
+    "text": "4",
+    "sub": "a lake on that island"
+   },
+   "note": "SIMPLIFIED SHAPES"
+  },
+  "lake-island-vulcan": {
+   "scene": "zoom",
+   "to": [
+    14.01,
+    120.995
+   ],
+   "from": [
+    14.01,
+    120.995
+   ],
+   "start_km": 11,
+   "km": 4.6,
+   "detail": "luzon",
+   "items": [
+    {
+     "t": "circle",
+     "at": [
+      14.01,
+      120.995
+     ],
+     "km": 2.5,
+     "fill": 1,
+     "rough": 0.16,
+     "color": [
+      146,
+      190,
+      140
+     ]
+    },
+    {
+     "t": "circle",
+     "at": [
+      14.01,
+      120.995
+     ],
+     "km": 0.9,
+     "fill": 1,
+     "rough": 0.12,
+     "color": [
+      64,
+      150,
+      205
+     ]
+    },
+    {
+     "at": [
+      14.01,
+      120.995
+     ],
+     "name": "VULCAN POINT",
+     "side": "b",
+     "color": "red",
+     "when": 0.35
+    }
+   ],
+   "label": {
+    "text": "5",
+    "sub": "an island in that lake"
+   },
+   "note": "SIMPLIFIED SHAPES"
+  },
+  "lake-island-victoria": {
+   "scene": "zoom",
+   "to": [
+    70,
+    -110
+   ],
+   "from": [
+    30,
+    -150
+   ],
+   "km": 3600,
+   "items": [
+    {
+     "at": [
+      69.8,
+      -108.3
+     ],
+     "name": "VICTORIA ISLAND",
+     "side": "b",
+     "when": 0.5
+    }
+   ],
+   "label": {
+    "num": 1000,
+    "unit": "FEET",
+    "sub": "the largest one known, in 2014"
+   }
+  }
+ },
+ "insight": {
+  "line": 6,
+  "math": "Luzon + Volcano Island + Vulcan Point = 3 islands; Taal Lake + Main Crater Lake = 2 lakes; 3 + 2 = 5 layers"
+ },
+ "sources": [
+  {
+   "name": "NASA Earth Observatory, Volcano Island of Taal",
+   "url": "https://science.nasa.gov/earth/earth-observatory/volcano-island-of-taal-85670/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Earth Observatory, Island in a Lake on an Island in a Lake on an Island (Victoria Island, Nunavut)",
+   "url": "https://science.nasa.gov/earth/earth-observatory/island-in-a-lake-on-an-island-in-a-lake-on-an-island-85342/",
+   "lines": [
+    6
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "note": "The 2020 eruption nearly emptied the crater lake; NASA (an-ash-damaged-island-in-the-philippines-146444) says water came back in 2020. Whether Vulcan Point is an island today was not found, so line 5 says 'NASA pictured'. Volcano Island is drawn as a circle 5 km wide (NASA's width); the crater lake circle is a sketch."
+ }
+}

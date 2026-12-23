@@ -1,0 +1,309 @@
+{
+ "id": "map-africa-1960",
+ "topic": "maps and places",
+ "title": "The Year 17 African Countries Became Independent",
+ "hook": "In one single year, 17 new countries appeared.",
+ "hook_text": "17 NEW COUNTRIES IN ONE YEAR",
+ "pattern": "map_story",
+ "hook_visual": "map of africa",
+ "hook_clips": [
+  "map:africa1960-hook"
+ ],
+ "claim": "Seventeen African countries became independent in 1960",
+ "lines": [
+  {
+   "text": "It happened in 1960. Watch them light up, one by one. Cameroon was the first, on New Year's Day.",
+   "visual": "map of africa",
+   "clips": [
+    "map:africa1960-fill",
+    "map:africa1960-fill@2",
+    "map:africa1960-fill@3"
+   ]
+  },
+  {
+   "text": "Most of them had been French colonies, like Senegal, Mali, Niger, Chad and Madagascar.",
+   "visual": "map of africa",
+   "clips": [
+    "map:africa1960-french",
+    "map:africa1960-french@2",
+    "map:africa1960-french@3"
+   ]
+  },
+  {
+   "text": "This one is huge. The former Belgian Congo is today's Democratic Republic of the Congo.",
+   "visual": "map of africa",
+   "clips": [
+    "map:africa1960-congo",
+    "map:africa1960-congo@2",
+    "map:africa1960-congo@3"
+   ]
+  },
+  {
+   "text": "And on the first of October came Nigeria, which had been British until then.",
+   "visual": "map of africa",
+   "clips": [
+    "map:africa1960-nigeria",
+    "map:africa1960-nigeria@2",
+    "map:africa1960-nigeria@3"
+   ]
+  },
+  {
+   "text": "That is a new country every three weeks. That is why 1960 is known as the Year of Africa.",
+   "visual": "map of africa",
+   "clips": [
+    "map:africa1960-year",
+    "map:africa1960-year@2",
+    "map:africa1960-year@3"
+   ]
+  }
+ ],
+ "maps": {
+  "africa1960-hook": {
+   "scene": "fill",
+   "ids": [
+    "CMR",
+    "SEN",
+    "TGO",
+    "MDG",
+    "COD",
+    "SOMALIA",
+    "BEN",
+    "NER",
+    "BFA",
+    "CIV",
+    "TCD",
+    "CAF",
+    "COG",
+    "GAB",
+    "MLI",
+    "NGA",
+    "MRT"
+   ],
+   "at": [
+    9,
+    17.5
+   ],
+   "km": 8300,
+   "names": false
+  },
+  "africa1960-fill": {
+   "scene": "fill",
+   "ids": [
+    "CMR",
+    "SEN",
+    "TGO",
+    "MDG",
+    "COD",
+    "SOMALIA",
+    "BEN",
+    "NER",
+    "BFA",
+    "CIV",
+    "TCD",
+    "CAF",
+    "COG",
+    "GAB",
+    "MLI",
+    "NGA",
+    "MRT"
+   ],
+   "at": [
+    9,
+    17.5
+   ],
+   "km": 8300,
+   "label": {
+    "count": true,
+    "sub": "new countries in 1960"
+   }
+  },
+  "africa1960-french": {
+   "scene": "fill",
+   "ids": [
+    "SEN",
+    "MLI",
+    "NER",
+    "TCD",
+    "MDG"
+   ],
+   "at": [
+    9,
+    17.5
+   ],
+   "km": 8300,
+   "color": "cyan",
+   "label": {
+    "text": "FROM FRANCE"
+   }
+  },
+  "africa1960-congo": {
+   "scene": "zoom",
+   "to": [
+    -3,
+    23
+   ],
+   "from": [
+    8,
+    14
+   ],
+   "start_km": 7600,
+   "km": 4200,
+   "glow": [
+    "COD"
+   ],
+   "label": {
+    "text": "DR CONGO",
+    "sub": "the former Belgian Congo"
+   }
+  },
+  "africa1960-nigeria": {
+   "scene": "zoom",
+   "to": [
+    9,
+    8
+   ],
+   "from": [
+    -3,
+    23
+   ],
+   "start_km": 4600,
+   "km": 3000,
+   "glow": [
+    "NGA"
+   ],
+   "label": {
+    "text": "OCTOBER 1",
+    "sub": "Nigeria, from Britain"
+   }
+  },
+  "africa1960-year": {
+   "scene": "zoom",
+   "out": true,
+   "to": [
+    6,
+    14
+   ],
+   "from": [
+    8,
+    20
+   ],
+   "km": 6500,
+   "start_km": 13500,
+   "glow": [
+    "CMR",
+    "SEN",
+    "TGO",
+    "MDG",
+    "COD",
+    "SOMALIA",
+    "BEN",
+    "NER",
+    "BFA",
+    "CIV",
+    "TCD",
+    "CAF",
+    "COG",
+    "GAB",
+    "MLI",
+    "NGA",
+    "MRT"
+   ],
+   "label": {
+    "num": 17,
+    "unit": "IN 1960",
+    "sub": "the year of Africa"
+   }
+  }
+ },
+ "insight": {
+  "line": 5,
+  "math": "366 days in 1960 / 17 countries = 21.5 days = about 3 weeks"
+ },
+ "sources": [
+  {
+   "name": "Decolonizing African history (Journal of Eastern African Studies, 2022): 17 African countries, including the former Belgian Congo, in 1960, the 'Year of Africa'",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9744179/",
+   "lines": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Decolonizing Health Governance (Health and Human Rights, 2021), table of independence dates",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8233017/",
+   "lines": [
+    1,
+    2,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Cameroon's Anglophone crisis (Journal of International Humanitarian Action, 2022): independence on January 1, 1960",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8784587/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Death patterns among Nigerian leaders (2010): independence from Great Britain on 1 October 1960",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3134907/",
+   "lines": [
+    1,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Disease in Ghana and Cote d'Ivoire (PLoS One, 2025): French West Africa with Mauritania, Mali, Niger and Senegal, independent in 1960",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12352650/",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Clinical Ethics in Gabon (PLoS One, 2015): independence in 1960",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4498757/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Neglected tropical diseases in the Republic of the Congo (2022): independence in 1960",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9302787/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Rebuilding research capacity (Global Health Action, 2017): Somalia, independence in 1960",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5645673/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Mosquitoes in Mauritania (Parasites and Vectors, 2017): independence in 1960",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5248481/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "note": "The 17 on the map: Benin, Burkina Faso, Cameroon, Central African Republic, Chad, Congo, DR Congo, Cote d'Ivoire, Gabon, Madagascar, Mali, Mauritania, Niger, Nigeria, Senegal, Somalia, Togo. Each has a listed source. Read through NCBI's own full-text service, because pmc.ncbi.nlm.nih.gov refuses this machine. The order in which they light up follows the dates of 1960 as generally known (not claimed in the script). Today's borders are drawn; the Somali Republic of 1960 covered two shapes."
+ }
+}

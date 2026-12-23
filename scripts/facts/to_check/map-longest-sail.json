@@ -1,0 +1,399 @@
+{
+ "id": "map-longest-sail",
+ "topic": "maps and places",
+ "title": "The Longest Straight Line You Can Sail on Earth",
+ "hook": "Pakistan to Russia by boat, in one straight line.",
+ "hook_text": "PAKISTAN TO RUSSIA, STRAIGHT",
+ "pattern": "map_story",
+ "hook_visual": "cargo ship open ocean",
+ "hook_clips": [
+  "map:sail-hook"
+ ],
+ "claim": "The longest straight line on water runs 32,090 km from Pakistan to Kamchatka in Russia",
+ "lines": [
+  {
+   "text": "Start on the coast of Pakistan, point the ship southwest, and never turn the wheel.",
+   "visual": "cargo ship open ocean",
+   "clips": [
+    "map:sail-start",
+    "map:sail-start@2",
+    "map:sail-start@3"
+   ]
+  },
+  {
+   "text": "The line slips between Africa and Madagascar, and it still touches no land.",
+   "visual": "cargo ship open ocean",
+   "clips": [
+    "map:sail-africa",
+    "map:sail-africa@2",
+    "map:sail-africa@3"
+   ]
+  },
+  {
+   "text": "Then it threads the gap between Antarctica and the tip of South America.",
+   "visual": "cargo ship open ocean",
+   "clips": [
+    "map:sail-drake",
+    "map:sail-drake@2",
+    "map:sail-drake@3"
+   ]
+  },
+  {
+   "text": "Now comes the whole Pacific, from bottom to top, until you hit Kamchatka in Russia.",
+   "visual": "cargo ship open ocean",
+   "clips": [
+    "map:sail-pacific",
+    "map:sail-pacific@2",
+    "map:sail-pacific@3"
+   ]
+  },
+  {
+   "text": "That is almost twenty thousand miles, or 80 percent of the way around the planet.",
+   "visual": "cargo ship open ocean",
+   "clips": [
+    "map:sail-total",
+    "map:sail-total@2",
+    "map:sail-total@3"
+   ]
+  },
+  {
+   "text": "On a flat map it looks bent. On the globe it is dead straight. Two researchers let a computer prove it.",
+   "visual": "cargo ship open ocean",
+   "clips": [
+    "map:sail-flat",
+    "map:sail-flat@2",
+    "map:sail-flat@3"
+   ]
+  }
+ ],
+ "maps": {
+  "sail-hook": {
+   "scene": "route",
+   "still": true,
+   "at": [
+    18,
+    95
+   ],
+   "km": 13500,
+   "paths": [
+    {
+     "from": [
+      25.2833,
+      66.6667
+     ],
+     "to": [
+      58.6167,
+      162.2333
+     ],
+     "long": true,
+     "color": "yellow",
+     "part": [
+      0,
+      0.12
+     ]
+    }
+   ],
+   "items": [
+    {
+     "at": [
+      25.2833,
+      66.6667
+     ],
+     "name": "PAKISTAN",
+     "side": "t"
+    },
+    {
+     "at": [
+      58.6167,
+      162.2333
+     ],
+     "name": "RUSSIA",
+     "side": "b"
+    }
+   ]
+  },
+  "sail-start": {
+   "scene": "route",
+   "still": true,
+   "at": [
+    12,
+    60
+   ],
+   "km": 8000,
+   "paths": [
+    {
+     "from": [
+      25.2833,
+      66.6667
+     ],
+     "to": [
+      58.6167,
+      162.2333
+     ],
+     "long": true,
+     "color": "yellow",
+     "part": [
+      0,
+      0.13
+     ]
+    }
+   ],
+   "items": [
+    {
+     "at": [
+      25.2833,
+      66.6667
+     ],
+     "name": "PAKISTAN",
+     "side": "t"
+    }
+   ],
+   "label": {
+    "count": true,
+    "round": 50
+   }
+  },
+  "sail-africa": {
+   "scene": "route",
+   "still": true,
+   "at": [
+    -20,
+    42
+   ],
+   "km": 5600,
+   "paths": [
+    {
+     "from": [
+      25.2833,
+      66.6667
+     ],
+     "to": [
+      58.6167,
+      162.2333
+     ],
+     "long": true,
+     "color": "yellow",
+     "part": [
+      0.1,
+      0.25
+     ]
+    }
+   ],
+   "items": [
+    {
+     "t": "text",
+     "at": [
+      -19.5,
+      46.7
+     ],
+     "name": "MADAGASCAR",
+     "size": 36
+    },
+    {
+     "t": "text",
+     "at": [
+      -15,
+      31
+     ],
+     "name": "AFRICA"
+    }
+   ],
+   "label": {
+    "count": true,
+    "round": 50
+   }
+  },
+  "sail-drake": {
+   "scene": "route",
+   "still": true,
+   "at": [
+    -56,
+    -45
+   ],
+   "km": 7000,
+   "paths": [
+    {
+     "from": [
+      25.2833,
+      66.6667
+     ],
+     "to": [
+      58.6167,
+      162.2333
+     ],
+     "long": true,
+     "color": "yellow",
+     "part": [
+      0.3,
+      0.56
+     ]
+    }
+   ],
+   "items": [
+    {
+     "t": "text",
+     "at": [
+      -40,
+      -67
+     ],
+     "name": "SOUTH AMERICA",
+     "size": 38
+    },
+    {
+     "t": "text",
+     "at": [
+      -76,
+      -60
+     ],
+     "name": "ANTARCTICA",
+     "size": 38
+    }
+   ],
+   "label": {
+    "count": true,
+    "round": 50
+   }
+  },
+  "sail-pacific": {
+   "scene": "route",
+   "km": 14500,
+   "paths": [
+    {
+     "from": [
+      25.2833,
+      66.6667
+     ],
+     "to": [
+      58.6167,
+      162.2333
+     ],
+     "long": true,
+     "color": "yellow",
+     "part": [
+      0.55,
+      1
+     ]
+    }
+   ],
+   "items": [
+    {
+     "at": [
+      58.6167,
+      162.2333
+     ],
+     "name": "KAMCHATKA",
+     "side": "t",
+     "when": 0.6
+    }
+   ],
+   "label": {
+    "count": true,
+    "round": 10
+   }
+  },
+  "sail-total": {
+   "scene": "route",
+   "km": 14500,
+   "paths": [
+    {
+     "from": [
+      25.2833,
+      66.6667
+     ],
+     "to": [
+      58.6167,
+      162.2333
+     ],
+     "long": true,
+     "color": "yellow"
+    }
+   ],
+   "items": [
+    {
+     "at": [
+      25.2833,
+      66.6667
+     ]
+    },
+    {
+     "at": [
+      58.6167,
+      162.2333
+     ]
+    }
+   ],
+   "label": {
+    "num": 80,
+    "unit": "%",
+    "sub": "of the way around the planet"
+   }
+  },
+  "sail-flat": {
+   "scene": "route",
+   "proj": "flat",
+   "at": [
+    0,
+    -10
+   ],
+   "km": 41000,
+   "paths": [
+    {
+     "from": [
+      25.2833,
+      66.6667
+     ],
+     "to": [
+      58.6167,
+      162.2333
+     ],
+     "long": true,
+     "color": "yellow"
+    }
+   ],
+   "items": [
+    {
+     "at": [
+      25.2833,
+      66.6667
+     ]
+    },
+    {
+     "at": [
+      58.6167,
+      162.2333
+     ]
+    }
+   ],
+   "label": {
+    "text": "LOOKS BENT",
+    "sub": "but only on a flat map"
+   }
+  }
+ },
+ "insight": {
+  "line": 5,
+  "math": "32,090 km / 1.609 = 19,940 miles; 288.6 degrees of a full circle of 360 degrees = 0.80 = 80%"
+ },
+ "sources": [
+  {
+   "name": "Chabukswar and Mukherjee, Longest Straight Line Paths on Water or Land on the Earth (arXiv 1804.07389)",
+   "url": "https://arxiv.org/pdf/1804.07389",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "note": "The paper follows sea level in a 1.85 km grid; wind, ice and small rocks are left out. 'Never turn the wheel' means a great circle: the compass reading changes along the way. Our drawn great circle between the paper's end points measures 32,091 km."
+ }
+}

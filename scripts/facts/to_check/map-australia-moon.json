@@ -1,0 +1,236 @@
+{
+ "id": "map-australia-moon",
+ "topic": "maps and places",
+ "title": "Australia Is Wider Than the Moon",
+ "hook": "Australia is wider than the Moon.",
+ "hook_text": "WIDER THAN THE MOON",
+ "pattern": "map_story",
+ "hook_visual": "full moon",
+ "hook_clips": [
+  "map:moon-hook"
+ ],
+ "claim": "Australia measures almost 4,000 km from west to east, the Moon is about 3,480 km across",
+ "lines": [
+  {
+   "text": "Put the Moon on the map at the same scale. The coast sticks out on both sides.",
+   "visual": "full moon",
+   "clips": [
+    "map:moon-slide",
+    "map:moon-slide@2",
+    "map:moon-slide@3"
+   ]
+  },
+  {
+   "text": "Coast to coast, Australia is almost 2,500 miles wide. Let's draw that line.",
+   "visual": "full moon",
+   "clips": [
+    "map:moon-width",
+    "map:moon-width@2",
+    "map:moon-width@3"
+   ]
+  },
+  {
+   "text": "The Moon is 2,160 miles across. That is more than 300 miles less.",
+   "visual": "full moon",
+   "clips": [
+    "map:moon-gap",
+    "map:moon-gap@2",
+    "map:moon-gap@3"
+   ]
+  },
+  {
+   "text": "But the Moon is a ball. Peel off its surface, and it would cover Australia almost five times.",
+   "visual": "full moon",
+   "clips": [
+    "map:moon-area",
+    "map:moon-area@2",
+    "map:moon-area@3"
+   ]
+  },
+  {
+   "text": "And it only looks small because it is far away. Thirty Earths would fit in the gap.",
+   "visual": "full moon",
+   "clips": [
+    "map:moon-far",
+    "map:moon-far@2",
+    "map:moon-far@3"
+   ]
+  }
+ ],
+ "maps": {
+  "moon-hook": {
+   "scene": "size",
+   "move": {
+    "circle_km": 3480,
+    "name": "MOON"
+   },
+   "over": [
+    "AUS"
+   ],
+   "at": [
+    -22,
+    133.5
+   ],
+   "to": [
+    -25.6,
+    133.4
+   ],
+   "km": 4900
+  },
+  "moon-slide": {
+   "scene": "size",
+   "move": {
+    "circle_km": 3480,
+    "name": "THE MOON"
+   },
+   "over": [
+    "AUS"
+   ],
+   "at": [
+    -20,
+    133.5
+   ],
+   "to": [
+    -26,
+    133.4
+   ],
+   "km": 4900,
+   "color": "white"
+  },
+  "moon-width": {
+   "scene": "route",
+   "still": true,
+   "at": [
+    -22,
+    133.5
+   ],
+   "km": 4900,
+   "glow": [
+    "AUS"
+   ],
+   "paths": [
+    {
+     "from": [
+      -26.15,
+      113.3
+     ],
+     "to": [
+      -26.6,
+      153.1
+     ],
+     "color": "red"
+    }
+   ],
+   "label": {
+    "num": 2480,
+    "unit": "MILES",
+    "sub": "west to east"
+   }
+  },
+  "moon-gap": {
+   "scene": "size",
+   "move": {
+    "circle_km": 3480,
+    "name": "2,160 MILES"
+   },
+   "still": true,
+   "over": [
+    "AUS"
+   ],
+   "at": [
+    -22,
+    133.5
+   ],
+   "to": [
+    -26,
+    133.4
+   ],
+   "km": 4900,
+   "color": "white",
+   "label": {
+    "num": 320,
+    "unit": "MILES",
+    "sub": "narrower than Australia"
+   }
+  },
+  "moon-area": {
+   "scene": "zoom",
+   "out": true,
+   "to": [
+    -25,
+    134
+   ],
+   "from": [
+    -20,
+    140
+   ],
+   "km": 4900,
+   "glow": [
+    "AUS"
+   ],
+   "label": {
+    "num": 4.9,
+    "unit": "x",
+    "sub": "the Moon's surface, in Australias"
+   }
+  },
+  "moon-far": {
+   "scene": "zoom",
+   "out": true,
+   "to": [
+    -24,
+    134
+   ],
+   "from": [
+    -10,
+    150
+   ],
+   "km": 12000,
+   "start_km": 26000,
+   "glow": [
+    "AUS"
+   ],
+   "label": {
+    "num": 30,
+    "unit": "EARTHS",
+    "sub": "fit between here and the Moon"
+   }
+  }
+ },
+ "insight": {
+  "line": 4,
+  "also": [
+   3
+  ],
+  "math": "Moon radius 1,740 km: diameter 3,480 km = 2,162 miles; surface 4 x pi x 1,740 squared = 38.0 million square km; 38.0 / 7.7 million square km (Australia) = 4.9. Width of Australia almost 4,000 km = 2,485 miles; 2,485 - 2,162 = 323 miles"
+ },
+ "sources": [
+  {
+   "name": "ESA, 10 remarkable facts about Earth (Australia is actually wider than the Moon; almost 4,000 km east to west)",
+   "url": "https://www.esa.int/Applications/Observing_the_Earth/10_remarkable_facts_about_Earth",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Moon Facts (radius 1,740 km; 30 Earth-sized planets fit in between)",
+   "url": "https://science.nasa.gov/moon/facts/",
+   "lines": [
+    1,
+    3,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "note": "ESA rounds the Moon to 3,400 km; the script uses NASA's radius. Our own map shapes give 3,970 to 4,000 km for Australia, depending on the two coast points. Australia's 7.7 million square km: our shape measures 7.71."
+ }
+}

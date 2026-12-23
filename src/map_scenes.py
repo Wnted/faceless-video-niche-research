@@ -9,14 +9,16 @@ scene, for example in a long-form. Keys must differ between scripts: the clip lo
 SCENES (all take "label", "items", "glow", "borders", "names")
   zoom     from the whole globe to one place             {"to": [lat, lon], "km": 600, "from": [lat, lon], "start_km": 14000, "out": true = backwards}
   fill     countries fill with colour one after another  {"ids": ["CMR", ...], "at": [lat, lon], "km": 8000}
-  route    a route being drawn, distance counted along   {"paths": [{"from", "to", "how": "arc"|"straight", "long": true, "when", "until"}], "proj": "globe"|"flat", "at", "km"}
+  route    a route being drawn, distance counted along   {"paths": [{"from", "to", "how": "arc"|"straight", "long": true, "when", "until", "part": [0, 0.5] = this stretch}], "proj": "globe"|"flat", "at", "km"}
            arc = the shortest way over the globe ("long": the other way round), straight = a straight line on a Mercator map
   size     true size: both start as a Mercator wall map shows them, then the mover slides over the other at one scale, equal area
            {"move": "GRL", "over": ["AUS"]|"AFRICA", "at": [lat, lon], "km": 9500}; "move": {"circle_km": 3474, "name": "THE MOON"} = a disc
   borders  things fade in or out on a still view         {"at", "km", "items": [...]} plus "shift": {"km": [east, north], "when", "until", "back"}
            (shift: California and Baja California leave the coast, as old maps drew them)
-ITEMS  each has "when" / "until" (0-1 of the action): pin {"at", "name", "side": "r"|"l"|"t"|"b"}, line {"pts" (great-circle pieces), "dash", "name"},
-  circle {"at", "km" radius, "fill", "name"}, area {"id" country}, border {"ids"} (country outlines).
+NOTE   "note": "SIMPLIFIED SHAPES" = a small line at the bottom.
+ITEMS  each has "when" / "until" (0-1 of the action): dateline (the international date line), text {"at", "name"}, state {"id": "MIN"} (Minnesota,
+  only with "detail": "woods"), pin {"at", "name", "side": "r"|"l"|"t"|"b"}, line {"pts" (great-circle pieces), "dash", "name"},
+  circle {"at", "km" radius, "fill", "name", "rough": 0.2 = an uneven shore}, area {"id" country}, border {"ids"} (country outlines).
 LABEL  the big text on top: {"num": 2688, "unit": "KM", "sub": "to the nearest land"} counts up, {"text": "1 DAY"} does not.
 Shapes: Natural Earth, public domain (assets/geo/README.md). They hold no heights, so there is no sea-level scene. Outlines of
 countries appear only when a scene names them: leave out borders that are disputed. Sizes are checked against published
@@ -38,7 +40,7 @@ KM = 6371.0088
 FPS, SS = 30, 2
 # text stays inside: clear of the Shorts buttons and of the title / hook / captions of facts.py, also after its slow zoom (up to 1.1x)
 SAFE = {False: (100, 350, 890, 1500), True: (110, 190, 1810, 760)}
-FOCUS = {False: (540, 860), True: (960, 520)}
+FOCUS = {False: (540, 880), True: (960, 520)}
 SEA, SEA2, GRID, SHORE, LAND, LAKE, EDGE = (17, 56, 100), (9, 32, 64), (30, 74, 122), (40, 104, 158), (112, 150, 126), (26, 78, 128), (52, 82, 70)
 COL = {"yellow": (255, 205, 50), "red": (255, 92, 82), "cyan": (70, 222, 240), "white": (255, 255, 255), "green": (94, 220, 130), "orange": (255, 150, 50), "land": LAND, "sea": SEA}
 RAMP = [(255, 205, 50), (255, 158, 64), (255, 110, 86), (232, 92, 140), (160, 110, 226), (84, 150, 246), (60, 205, 200)]
@@ -73,7 +75,7 @@ def world():
     w = json.loads(gzip.decompress(GEO.read_bytes()))
     c = w["countries"]; order = sorted(c, key=lambda k: -c[k]["area_km2"])   # small on top of large: Lesotho sits in a hole of South Africa
     w["land"] = Shapes([(k, p) for k in order for p in c[k]["polys"]]); w["water"] = Shapes([("lake", p) for p in w["lakes"]])
-    w["split"] = Shapes([(k, p) for k, ps in w["states"].items() for p in ps])
+    w["split"] = Shapes([(k, p) for k, ps in w["states"].items() if k != "MIN" for p in ps]); w["state"] = {k: Shapes([(k, p) for p in ps]) for k, ps in w["states"].items()}
     for d in w["detail"].values(): d["coast"] = Shapes([("land", p) for p in d["land"]]); d["water"] = Shapes([("lake", p) for p in d["lakes"]])
     return w
 
@@ -229,23 +231,27 @@ def shade(d):
 
 
 def sea(page, cam):
-    """Water, the globe's rim and a faint grid."""
+    """Water and the globe's rim."""
     s = page.s
     if cam.kind == "globe" and cam.k < 1.4 * page.h:
         (cx, cy), r = cam.focus, cam.k
         for i in (3, 2, 1): page.disc((cx, cy), r + 14 * i, fill=(24 - 5 * i + 9, 78 - 14 * i, 138 - 22 * i))   # air
         page.disc((cx, cy), r, fill=SEA)
     else: page.d.rectangle((0, 0, page.im.width, page.im.height), fill=SEA)
-    if cam.kind == "true": return
-    deg = page.w / cam.k * 57.3; step = next((v for v in (1, 2, 5, 10, 15, 30) if deg / v < 9), 30)
-    if deg < 6: return
+
+
+def grid(page, cam):
+    """Faint lines of latitude and longitude, over the water and the land."""
+    deg = page.w / cam.k * 57.3; step = next((v for v in (1, 2, 5, 10, 15, 30) if deg / v < 9), 30); c = (190, 220, 245, 26)
+    if deg < 3: return
     la, lo = np.linspace(-85, 85, 86), np.linspace(-180, 180, 181)
+    if deg < 60: la, lo = np.linspace(max(-85, cam.lat - 2.2 * deg), min(85, cam.lat + 2.2 * deg), 60), np.linspace(cam.lon - 2 * deg, cam.lon + 2 * deg, 60)
     for m in range(-180, 180, step):
         if step >= 10 or abs((m - cam.lon + 180) % 360 - 180) < deg * 2:
-            for q in visible(cam, np.stack([np.full(86, float(m)), la], 1)): page.line(q, GRID, 1.5)
+            for q in visible(cam, np.stack([np.full(len(la), float(m)), la], 1)): page.line(q, c, 2)
     for p in range(-90 + step, 90, step):
-        if step >= 10 or abs(p - cam.lat) < deg * 2:
-            for q in ([cam.xy(np.stack([lo + cam.lon, np.full(181, float(p))], 1))[0]] if cam.kind == "flat" else visible(cam, np.stack([lo, np.full(181, float(p))], 1))): page.line(q, GRID, 1.5)
+        if step >= 10 or abs(p - cam.lat) < deg * 2.2:
+            for q in ([cam.xy(np.stack([np.linspace(-180, 180, 181) + cam.lon, np.full(181, float(p))], 1))[0]] if cam.kind == "flat" else visible(cam, np.stack([lo, np.full(len(lo), float(p))], 1))): page.line(q, c, 2)
 
 
 def detail_for(cam, page, spec):
@@ -253,7 +259,7 @@ def detail_for(cam, page, spec):
     k = spec.get("detail"); return world()["detail"][k] if k else None
 
 
-def land(page, cam, colors=None, edges=(), fade=1.0, detail=None, hide=()):
+def land(page, cam, colors=None, edges=(), fade=1.0, detail=None, states=()):
     """Coast, land, lakes. colors: {country code: rgb}, edges: country codes whose outline is drawn, or {code: opacity}."""
     colors = colors or {}; w = world(); edges = edges if isinstance(edges, dict) else {k: 1.0 for k in edges}
     mix = lambda c: tuple(round(SEA[i] + (c[i] - SEA[i]) * fade) for i in range(3)) if fade < 1 else c
@@ -262,15 +268,18 @@ def land(page, cam, colors=None, edges=(), fade=1.0, detail=None, hide=()):
         if len(q) > 5: page.poly(q, None, mix(SHORE), 8)
     for k, _, q in rs:
         c = mix(colors.get(k, LAND)); page.poly(q, c, mix(EDGE) if k in colors else c, 2 if k in colors else 1.2)
+    for _, h, q in rings(w["water"], cam, page): page.poly(q, mix(LAND) if h else mix(LAKE))
     if detail:  # cover the coarse coast inside the box by the fine one
-        x0, y0, x1, y1 = detail["box"]; n = np.linspace(0, 1, 80); sh = detail["coast"]
+        (x0, y0, x1, y1), g = detail["box"], .004; x0, y0, x1, y1 = x0 + g, y0 + g, x1 - g, y1 - g; n = np.linspace(0, 1, 80); sh = detail["coast"]
         rim = np.concatenate([np.stack([x0 + (x1 - x0) * n, y0 + 0 * n], 1), np.stack([x1 + 0 * n, y0 + (y1 - y0) * n], 1), np.stack([x1 - (x1 - x0) * n, y1 + 0 * n], 1), np.stack([x0 + 0 * n, y1 - (y1 - y0) * n], 1)])
         page.poly(cam.xy(rim)[0], SEA)
         for i in range(len(sh)): shore(page, cam, sh.pts[sh.cut[i]:sh.cut[i + 1]], detail["box"])
-        for _, h, q in rings(sh, cam, page): page.poly(q, SEA if h else LAND, SEA if h else LAND, 1 if h else 2.5)
+        for _, h, q in rings(sh, cam, page): page.poly(q, SEA if h else LAND)
+        for k, c, a in states:
+            for _, h, q in rings(w["state"][k], cam, page): page.poly(q, (*c, round(255 * a)), (255, 255, 255, round(200 * a)), 3)
         for _, h, q in rings(detail["water"], cam, page): page.poly(q, LAND if h else LAKE)
-    else:
-        for _, h, q in rings(w["water"], cam, page): page.poly(q, mix(LAND) if h else mix(LAKE))
+        for k, c, a in states:
+            for _, h, q in rings(w["state"][k], cam, page): page.poly(q, None, (255, 255, 255, round(130 * a)), 3)
     for k, _, q in rs:
         if edges.get(k, 0) > .02: page.poly(q, None, (255, 255, 255, round(210 * edges[k])), 3)
 
@@ -289,11 +298,16 @@ def shore(page, cam, p, box):
 def rgb(c, i=0): return COL.get(c, RAMP[i % len(RAMP)]) if isinstance(c, str) or c is None else tuple(c)
 
 
+def when(it, u):
+    """How visible an item is: comes at "when", goes at "until"."""
+    a = ease(span(u, it["when"], it["when"] + .14)) if it.get("when") else 1.0
+    return a * (1 - ease(span(u, it["until"], it["until"] + .16))) if "until" in it else a
+
+
 def items(page, cam, its, u, t):
     """Pins, lines and circles that appear at "when" and go at "until" (0-1 of the action)."""
     for i, it in enumerate(its or []):
-        a = ease(span(u, it.get("when", 0) - .0001, it.get("when", 0) + .12)) if it.get("when") else 1.0
-        if "until" in it: a *= 1 - ease(span(u, it["until"], it["until"] + .15))
+        a = when(it, u)
         if a <= .02: continue
         c = rgb(it.get("color", "yellow")); kind = it.get("t", "pin"); A = lambda v: (*c, round(v * a))
         if kind == "line":
@@ -303,12 +317,18 @@ def items(page, cam, its, u, t):
             if it.get("name"):
                 q = visible(cam, np.concatenate(seg)[:, ::-1])
                 if q: m = max(q, key=len); p = m[int(len(m) * it.get("name_at", .5))]; put_name(page, p, it, a, c)
+        elif kind == "dateline":
+            for l in world()["dateline"]:
+                for q in visible(cam, np.array(l).reshape(-1, 2) / 1000): page.line(q, (6, 14, 28, round(150 * a)), 13); page.line(q, A(255), 7)
+        elif kind == "text":
+            xy, hid = cam.xy([it["at"][::-1]])
+            if not hid[0]: put_name(page, xy[0], {"side": "c", **it}, a, rgb(it.get("color", "white")))
         elif kind == "circle":
-            la, lo = it["at"]; r = it["km"] / KM; b = np.linspace(0, 2 * np.pi, 73)[:-1]; p = vec((la, lo)); e = np.array([-math.sin(math.radians(lo)), math.cos(math.radians(lo)), 0]); n = np.cross(p, e)
-            q = latlon(p * math.cos(r) + (e * np.cos(b)[:, None] + n * np.sin(b)[:, None]) * math.sin(r)); xy, hid = cam.xy(q[:, ::-1])
+            la, lo = it["at"]; r = it["km"] / KM; b = np.linspace(0, 2 * np.pi, 145)[:-1]; p = vec((la, lo)); ro = it.get("rough", 0); r = r * (1 + ro * (.5 * np.sin(2 * b + 1) + .35 * np.sin(3 * b + 2.2) + .25 * np.sin(5 * b)))[:, None] if ro else r; e = np.array([-math.sin(math.radians(lo)), math.cos(math.radians(lo)), 0]); n = np.cross(p, e)
+            q = latlon(p * np.cos(r) + (e * np.cos(b)[:, None] + n * np.sin(b)[:, None]) * np.sin(r)); xy, hid = cam.xy(q[:, ::-1])
             if hid.all(): continue
             page.poly(xy, A(it.get("fill", 0) * 255) if it.get("fill") else None, A(255), it.get("width", 5))
-            if it.get("name"): put_name(page, xy[np.argmin(xy[:, 1])], {"side": "t", **it}, a, c)
+            if it.get("name"): put_name(page, xy[np.argmin(xy[:, 1])], {"side": "t", **it}, a, (255, 255, 255))
         elif kind == "pin":
             xy, hid = cam.xy([it["at"][::-1]])
             if hid[0]: continue
@@ -321,6 +341,9 @@ def put_name(page, q, it, a, col):
     if not (-20 < q[0] < page.w + 20 and -20 < q[1] < page.h + 20): return
     dx, dy, an = {"r": (32, 0, "lm"), "l": (-32, 0, "rm"), "t": (0, -44, "mm"), "b": (0, 48, "mm"), "c": (0, 0, "mm")}[it.get("side", "r")]
     page.text(it["name"], (q[0] + dx, q[1] + dy), it.get("size", 42), col if it.get("t") != "pin" else (255, 255, 255), an, "Bold", a)
+
+
+def note(page, s, a=1.0): page.text(s, (495, 1450) if not page.land else (112, 430), 40, COL["cyan"], "mm" if not page.land else "lm", "Bold", a)
 
 
 def number(v, like):
@@ -353,7 +376,9 @@ def view(page, s, zoom, t, kind="globe", km=None):
 def zoom_cam(page, s, u, t, zoom):
     e = ease(1 - u if s.get("out") else u); a, b = s.get("from") or [s["to"][0] * .3, s["to"][1] - 55], s["to"]
     k = math.exp((1 - e) * math.log(px(page, s.get("start_km", 14500))) + e * math.log(px(page, s["km"])))
-    g = ease(min(1, e * 1.5)); p = arc(a, b, 100)[0][round(99 * g)] if a != b else b   # turn first, so the place is in the middle before it is close
+    if tuple(a) == tuple(b): p = b
+    else:  # turn first: the place is never further from the middle than 0.3 of the picture's width
+        q, far = arc(a, b, 400); u_ = 1 - u if s.get("out") else u; left = min(far * (1 - ease(u_ / .6)), .3 * page.w / k * KM); f = (1 - left / far) * 399; i = min(398, int(f)); p = q[i] + (q[i + 1] - q[i]) * (f - i)
     c = Cam("globe", p[0], p[1], k * (1 + (zoom - 1) * e) * drift(t), FOCUS[page.land])
     return c
 
@@ -365,16 +390,18 @@ def base(page, cam, s, u, t, colors=None):
     """World + what every scene may show."""
     its = s.get("items") or []; colors = {**highlights(s), **(colors or {})}; edges = {k: 1.0 for k in codes(s.get("borders"))}
     for it in its:
-        a = (ease(span(u, it.get("when", 0) - .0001, it.get("when", 0) + .15)) if it.get("when") else 1.0) * (1 - ease(span(u, it["until"], it["until"] + .2)) if "until" in it else 1)
+        a = when(it, u)
         if it.get("t") == "area":
             for k in codes(it["id"]): c = rgb(it.get("color", "yellow")); colors[k] = tuple(round(LAND[i] + (c[i] - LAND[i]) * a) for i in range(3))
         if it.get("t") == "border": edges.update({k: a for k in codes(it["ids"])})
-    sea(page, cam); land(page, cam, colors, edges, detail=detail_for(cam, page, s))
+    st = [(i["id"], rgb(i.get("color", "yellow")), when(i, u)) for i in its if i.get("t") == "state"]
+    sea(page, cam); land(page, cam, colors, edges, detail=detail_for(cam, page, s), states=st); grid(page, cam)
     if s.get("shift"): shifted(page, cam, s["shift"], u)
     dim = min(1.0, max(0.0, (1.3 - cam.k / page.h) / .7)) if cam.kind == "globe" else 0
     if dim > .02:  # the ball's shadow fades while the camera comes closer
         d = round(2 * cam.k * page.s); m = shade(round(d / 8)).resize((d, d)).point(lambda v: v * dim); page.im.paste((2, 8, 22), (round(cam.focus[0] * page.s - d / 2), round(cam.focus[1] * page.s - d / 2)), m); page.d = ImageDraw.Draw(page.im, "RGBA")
-    items(page, cam, [i for i in its if i.get("t", "pin") not in ("area", "border")], u, t)
+    items(page, cam, [i for i in its if i.get("t", "pin") not in ("area", "border", "state")], u, t)
+    if s.get("note"): note(page, s["note"])
 
 
 def scene_zoom(page, s, u, t, zoom): base(page, zoom_cam(page, s, u, t, zoom), s, u, t); label(page, s.get("label"), u, t)
@@ -403,15 +430,21 @@ def short(k): return {"COD": "DR Congo", "COG": "Rep. of the Congo", "CAF": "Cen
 def path_of(p): return straight(p["from"], p["to"]) if p.get("how") == "straight" else arc(p["from"], p["to"], long=p.get("long", False))
 
 
+def piece(p):
+    """The path, or its stretch "part": [0.3, 0.6], the km before it and the km of it."""
+    q, km = path_of(p); a, b = p.get("part", (0, 1)); n = len(q) - 1; i, j = round(a * n), round(b * n)
+    return q[i:j + 1], km * i / n, km * (j - i) / n
+
+
 def scene_route(page, s, u, t, zoom):
-    ps = [(p, *path_of(p)) for p in s["paths"]]; flat = s.get("proj") == "flat"; n = len(ps); at = []
-    for i, (p, _, _) in enumerate(ps): a, b = p.get("when", i / n), p.get("until", (i + 1) / n); at.append(ease(span(u, a, b)))
+    ps = [(p, *piece(p)) for p in s["paths"]]; flat = s.get("proj") == "flat"; n = len(ps); at = []
+    for i, (p, *_) in enumerate(ps): a, b = p.get("when", i / n), p.get("until", (i + 1) / n); at.append(ease(span(u, a, b)))
     now = max((i for i in range(n) if at[i] > 0), default=0); pts = ps[now][1]
     if flat or s.get("still"): cam = view(page, s, zoom, t, "flat" if flat else "globe")
     else:  # the globe turns along with the tip of the line
         h = min(1, at[now] * .94 + .03); la, lo = pts[round(h * (len(pts) - 1))]; cam = Cam("globe", float(la) * .8, float(lo), px(page, s.get("km", 14500)) * zoom * drift(t), FOCUS[page.land])
     base(page, cam, s, u, t); shown = 0.0
-    for i, (p, q, km) in enumerate(ps):
+    for i, (p, q, km0, km) in enumerate(ps):
         if at[i] <= 0: continue
         c = rgb(p.get("color"), i); m = at[i] * (len(q) - 1); j = int(m); part = q[: j + 1]
         if j < len(q) - 1: part = np.vstack([part, q[j] + (q[j + 1] - q[j]) * (m - j)]) if abs(q[j + 1][1] - q[j][1]) < 90 else part
@@ -419,7 +452,9 @@ def scene_route(page, s, u, t, zoom):
             for v in visible(cam, part[:, ::-1]): page.line(v, (6, 14, 28, 170), 20); page.line(v, c, 12)
             run = visible(cam, part[:, ::-1]); xy = run[-1][-1] if run and not cam.xy(part[-1:, ::-1])[1][0] else None
             if xy is not None and at[i] < 1: page.disc(xy, 24, fill=(255, 255, 255)); page.disc(xy, 15, fill=c)
-        if i == now: shown = km * at[i]
+        if p.get("part", (0, 1))[0] > 0:
+            for v in visible(cam, path_of(p)[0][: round(p["part"][0] * 239) + 1, ::-1]): page.line(v, (6, 14, 28, 170), 20); page.line(v, c, 12)
+        if i == now: shown = km0 + km * at[i]
         if p.get("name") and at[i] > .55:
             run = visible(cam, q[:, ::-1])
             if run: m = max(run, key=len); put_name(page, m[int(len(m) * p.get("name_at", .5))], {"side": p.get("side", "t"), "name": p["name"], "t": "line"}, ease(span(at[i], .55, .75)), c)
@@ -442,28 +477,44 @@ def size_shapes(s, page_w, page_h, land_, zoom=1.0):
     for r in rs(over): out.append(("over", flat.xy(r)[0], end.xy(r)[0]))
     if isinstance(mv, dict):  # a disc, true to scale at the end, coming from above
         r = mv["circle_km"] / 2 / KM; b = np.linspace(0, 2 * np.pi, 181)[:-1]; to = s.get("to") or cen; c = end.xy([to[::-1]])[0][0]
-        q = np.stack([c[0] + np.cos(b) * r * k2, c[1] + np.sin(b) * r * k2], 1); out.append(("move", q - (0, page_h * .75), q))
+        q = np.stack([c[0] + np.cos(b) * r * k2, c[1] + np.sin(b) * r * k2], 1); out.append(("move", q if s.get("still") else q - (0, page_h * .4), q))
     else:
         big = [r for r in rs(codes(mv))]; main = max(big, key=lambda r: np.ptp(r[:, 0]) * np.ptp(r[:, 1])); mid = (float(main[:, 1].min() + main[:, 1].max()) / 2, float(main[:, 0].min() + main[:, 0].max()) / 2)
         for r in big: out.append(("move", flat.xy(r)[0], end.xy(move_on_globe(r, mid, s.get("to") or cen))[0]))
     return out, k2, flat
 
 
+def moon(page, q):
+    """A grey disc with a few darker plains, see-through enough for the coast below."""
+    lo, hi = q.min(0), q.max(0); c, r = (lo + hi) / 2, float(hi[0] - lo[0]) / 2; page.disc(c, r, fill=(222, 224, 232, 226))
+    for x, y, s_, a in ((-.38, -.42, .27, 90), (.08, -.46, .16, 90), (.32, -.2, .2, 95), (.5, .06, .15, 85), (-.55, -.02, .24, 80), (-.3, .3, .15, 75), (.62, -.32, .1, 90), (-.12, -.1, .1, 60), (.12, .62, .06, 60), (-.02, .78, .04, 50)):
+        page.disc(c + (x * r, y * r), s_ * r, fill=(150, 156, 176, a))
+    page.disc(c, r, edge=(255, 255, 255), width=6)
+
+
 def scene_size(page, s, u, t, zoom):
     parts, k2, flat = size_shapes(s, page.w, page.h, page.land, zoom); disc = isinstance(s["move"], dict); e = ease(span(u, .0 if disc else .22, .85)); g = drift(t); f = np.array(FOCUS[page.land])
     if disc: sea(page, Cam("true", *s["at"], k2, tuple(f)))
-    else: sea(page, flat); land(page, flat, fade=1 - ease(span(u, .15, .4)))
+    else:
+        sea(page, flat); land(page, flat, fade=1 - ease(span(u, .15, .4)))
+        if u < .4: grid(page, flat)
     c1, c2 = LAND, rgb(s.get("color", "yellow")); hi = tuple(min(255, v + 26) for v in c1)
     for which, a, b in parts:
         if which == "over": q = b if disc else a + (b - a) * e; page.poly(f + (q - f) * g, hi, hi, 1.2)
     for which, a, b in parts:
-        if which == "move": q = f + (a + (b - a) * e - f) * g; page.poly(q, (*c2, 205 if e > .02 else 255), (255, 255, 255), 4)
+        if which == "move":
+            q = f + (a + (b - a) * e - f) * g
+            if disc: moon(page, q)
+            else: page.poly(q, (*c2, 205 if e > .02 else 255), (255, 255, 255), 4)
+    if disc:
+        for which, a, b in parts:
+            if which == "over": page.poly(f + (b - f) * g, None, (20, 60, 50, 220), 4)
     for which, txt in (("over", s.get("over_name")), ("move", s["move"].get("name") if disc else s.get("move_name"))):
         q = max((f + ((a + (b - a) * e if not disc or which == "move" else b) - f) * g for w_, a, b in parts if w_ == which), key=lambda r: np.ptp(r[:, 0]) * np.ptp(r[:, 1])); mid = (q.min(0) + q.max(0)) / 2
         off = np.array(s.get(f"{which}_off", (0, 0))) * e
         if txt and 0 < mid[1] < page.h: page.text(txt, tuple(mid + off), 50, (255, 255, 255), "mm", "Black", 1.0, 8)
-    page.text(s.get("note_end", "SAME SCALE, TRUE SIZE") if u > .85 else s.get("note", "AS A WALL MAP SHOWS IT") if u < .2 and not disc else "", (495, 1450) if not page.land else (112, 430), 40, COL["cyan"], "mm" if not page.land else "lm", "Bold")
-    lb = s.get("label"); label(page, lb, span(u, .4, 1), t if disc or not lb else max(0, t - .35 * (t / max(u, 1e-6)) if u else 0))
+    note(page, "SAME SCALE, TRUE SIZE" if u > .85 or disc else "AS A WALL MAP SHOWS IT" if u < .2 else "")
+    lb = s.get("label"); label(page, lb, span(u, .4, 1), t if s.get("still") else (0 if u < .7 else 9 if u > .8 else (u - .7) * 5))
 
 
 def scene_borders(page, s, u, t, zoom): base(page, view(page, s, zoom, t, s.get("proj", "globe")), s, u, t); label(page, s.get("label"), u, t)
@@ -494,6 +545,24 @@ DEMO = {
 
 
 # ---------- provider ----------
+
+NEED = {"zoom": ("to", "km"), "fill": ("ids", "at", "km"), "route": ("paths",), "size": ("move", "over", "at", "km"), "borders": ("at", "km")}
+
+
+def problems(s):
+    """What is wrong with a scene, in words (used by check_scripts.py). Empty = it can be drawn."""
+    if s.get("scene") not in SCENES: return [f"scene must be one of {sorted(SCENES)}"]
+    out = [f"{s['scene']} needs {k}" for k in NEED[s["scene"]] if k not in s]
+    try:
+        codes(s.get("borders")); codes([k for k in (s.get("glow") or [])]); codes(s.get("ids"))
+        if s["scene"] == "size":
+            codes(s.get("over")); bad = [k for k in ([] if isinstance(s.get("move"), dict) else [s.get("move")]) + [k for k in ([s["over"]] if isinstance(s["over"], str) else s["over"]) if k != "AFRICA"] if k not in SIZE_OK]
+            if bad: out.append(f"size of {bad} is not checked against a published area (SIZE_OK)")
+        if s.get("detail") and s["detail"] not in world()["detail"]: out.append(f"no detail box {s['detail']}")
+        if not out: frame(s, .5, 2.0, 1080, 1920, scale=.25)
+    except Exception as e: out.append(f"cannot be drawn: {str(e)[:120]}")
+    return out
+
 
 def find(name):
     """The scene behind a key: in the script being rendered, "<script id>/<key>" from its file, or a demo."""
