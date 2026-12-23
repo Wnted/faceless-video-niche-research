@@ -202,7 +202,7 @@ def test_main_makes_the_themed_episode(monkeypatch, tmp_path, style):
     assert "Open Trivia" not in meta["description"] and "General Knowledge" not in json.dumps(meta) and "0:00 Round 1" in meta["description"]
     assert meta["arms"]["quiz_theme"] == "animals" and meta["arms"]["thumb_style"] == ("frame" if style == "frame" else "words_portrait")
     assert Image.open(tmp_path / meta["thumbnail"]).size == (1280, 720)
-    assert len(Q.load_used()) == 50 and QT.next_themes()[0] == "Space" and len(built) == 1
+    assert len(Q.used_original()) == 50 and Q.load_used() == set() and QT.next_themes()[0] == "Space" and len(built) == 1
 
 
 def test_asking_for_a_theme_wins_over_the_picture_turn(monkeypatch, tmp_path):
@@ -217,7 +217,7 @@ def test_a_failed_themed_render_uses_no_questions_and_falls_back(monkeypatch, tm
     monkeypatch.setattr(QT, "build", boom); monkeypatch.setattr(L, "build", lambda *a, **k: (600, [(0, "Round 1: Science")]))
     monkeypatch.setattr(Q, "pick", lambda *a: [{"q": "Q?", "answer": "a", "options": list("abcd"), "difficulty": "easy"} for _ in range(10)])
     meta, = _main(monkeypatch, tmp_path)
-    assert meta["title"].startswith("Mixed Trivia Quiz") and "Open Trivia Database" in meta["description"] and Q.load_used() == set()
+    assert meta["title"].startswith("Mixed Trivia Quiz") and "Open Trivia Database" in meta["description"] and Q.used_original() == set()
     with pytest.raises(RuntimeError): _main(monkeypatch, tmp_path, "--theme", "Space")
 
 

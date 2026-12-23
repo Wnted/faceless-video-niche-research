@@ -50,10 +50,10 @@ def test_facts_titles_avoid_phrases(seed, monkeypatch):
     assert titles.avoid_free(psych["title"].format(hook=rng.choice(psych["hooks"]), ep=2))
 
 
-def test_quiz_titles_read_with_rounded_counts():
-    for key, tpl in titles.QUIZ.items():
-        t = tpl.format(n=titles.clean_count(96), hook="Test Your Brain", ep=7)
-        assert "90+" in t and "All 90+" not in t and "100" not in t and len(t) <= 100, (key, t)
+def test_quiz_titles_give_the_exact_count():
+    for key, tpl in list(titles.QUIZ.items()) + list(titles.QUIZ_MIX.items()):
+        t = tpl.format(n=48, g=38, theme="Human Body", about="the Human Body")
+        assert "48" in t and "+" not in t and "#" not in t and len(t) <= 100, (key, t)
 
 
 def test_facts_lead_never_truncates_episode(monkeypatch):
