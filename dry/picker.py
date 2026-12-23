@@ -99,8 +99,18 @@ def nasa(j,name):
             n+=1; t=pics[u]; idx[n]={"spec":"nasa:"+d["nasa_id"],"title":d.get("title"),"center":d.get("center"),"credit":d.get("secondary_creator") or d.get("photographer"),"desc":(d.get("description") or "")[:300],"href":u,"size":t.size if t else None}
             r["cells"].append({"im":crop(t,True) if t else None,"lab":f"{n} {(d.get('title') or '')[:18]}"})
     sheet(name,rows,True,cw=148); (OUT/f"{name}.json").write_text(json.dumps(idx,indent=0,ensure_ascii=False)); print(name,n)
+import threading
+_L=threading.Lock(); _T=[0.0]
+def pace(s):
+    """One Pixabay API request per 2.4 s in this job: the key is shared with the real renders (100 a minute)."""
+    if not s.startswith("pb:"): return
+    with _L:
+        w=_T[0]+2.4-time.time()
+        if w>0: time.sleep(w)
+        _T[0]=time.time()
 def pbinfo(s):
     if not s.startswith("pb:"): return None
+    pace(s)
     for k in range(4):
         try:
             r=requests.get("https://pixabay.com/api/videos/",params={"key":os.environ["PIXABAY_API_KEY"],"id":s[3:]},timeout=20)
@@ -118,8 +128,9 @@ def verify(j,name):
     land=j["land"]; tmp=Path(tempfile.mkdtemp()); specs=list(dict.fromkeys(s for r in j["rows"] for s in r["specs"])); res={}
     def one(s):
         for k in range(3):
-            p=CS.resolve(s,6,tmp,land)
+            pace(s); p=CS.resolve(s,6,tmp,land)
             if p: break
+            time.sleep(65 if s.startswith("pb:") else 10)
         if not p: return s,None
         fr=[frame(p,t) for t in(0.1,2.4)]; lk=CS.look(p,land)
         d=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration:stream=width,height","-of","csv=p=0",str(p)],capture_output=True,text=True).stdout.split()
