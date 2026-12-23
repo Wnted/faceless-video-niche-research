@@ -68,10 +68,10 @@ There is no fifth. New voices, looks or hook lines cannot be measured at 2 Short
 ## Before and after
 Same script and picture, frames at 0, 1, 2, 3, 4, 5 and 6 s. Local renders: NASA pictures (PIA19400, PIA24622) stand in for the stock clips.
 
-Facts, std (top) and guess (bottom):
+Facts, std (top) and guess (bottom, 2.3 s longer in this sample):
 
 ![facts](img/retention-facts-before-after.jpg)
 
-Worksheet, std (top) and fast (bottom), same moments:
+Worksheet, std (top, first answer at 5.2 s) and fast (bottom, at 3.8 s), same moments:
 
 ![worksheet](img/retention-row1-before-after.jpg)
