@@ -1,6 +1,6 @@
 """Upload a rendered video to YouTube and record it for the learning loop.
 Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, optional YT_PRIVACY (public|unlisted|private)."""
-import datetime as dt, json, os, sys, time
+import datetime as dt, json, os, re, sys, time
 from pathlib import Path
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
@@ -43,12 +43,57 @@ def credentials():
     return mk(os.environ.get("YT_REFRESH_TOKEN"))
 
 
+DESC_BYTES, TAG_CHARS = 5000, 500  # YouTube answers 400 above these, and the same script would then fail again on every run
+CHAPTER = re.compile(r"^\d{1,2}:\d{2}(:\d{2})? ", re.M)
+SAME_TITLE_H = 72  # a script or long-form with a title that went up this recently is the same video again
+
+
+def fit_desc(desc, limit=DESC_BYTES):
+    """Description YouTube accepts: no < or >, at most `limit` bytes. Too long: the longest block without chapters (the source list) is
+    cut at its last whole entry. Chapters, links on top and hashtags stay."""
+    desc = desc.replace("<", "").replace(">", "")
+    size = lambda x: len(x.encode())
+    while size(desc) > limit:
+        blocks = desc.split("\n\n")
+        i = max((k for k in range(len(blocks)) if not CHAPTER.search(blocks[k])), key=lambda k: size(blocks[k]), default=None)
+        room = size(blocks[i]) - (size(desc) - limit) - 20 if i is not None else 0
+        if room < 40: return desc.encode()[:limit].decode("utf-8", "ignore")
+        cut = blocks[i].encode()[:room].decode("utf-8", "ignore")
+        at = max(cut.rfind("\n"), cut.rfind("; "), cut.rfind(". ") + 1)
+        blocks[i] = (cut[:at] if at > room // 3 else cut.rsplit(" ", 1)[0]).rstrip(" ;,") + " (shortened)"
+        desc = "\n\n".join(blocks)
+    return desc
+
+
+def fit_tags(tags):
+    """Tags up to YouTube's 500 characters (a tag with a space or comma counts two more for its quotes)."""
+    out, n = [], 0
+    for t in dict.fromkeys(str(t).replace("<", "").replace(">", "").strip() for t in tags):
+        n += len(t) + (2 if " " in t or "," in t else 0) + (1 if out else 0)
+        if t and n <= TAG_CHARS: out.append(t)
+        else: n -= len(t) + (2 if " " in t or "," in t else 0) + (1 if out else 0)
+    return out
+
+
+def set_thumbnail(yt, vid, path, tries=3):
+    """None when the custom thumbnail is on the video, else the error text (kept on the record, shown by health.py)."""
+    for i in range(tries):
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(path))).execute(); return None
+        except Exception as e:
+            err = str(e)[:200].replace("\n", " ")
+            if "403" in err or isinstance(e, FileNotFoundError): break  # channel not verified / no picture: trying again changes nothing
+            if i + 1 < tries: time.sleep(10 * (i + 1))
+    return err
+
+
 def recent_upload(yt, title, minutes=30):
     """Id of a video on the channel's uploads playlist with this exact title, added in the last `minutes`, or None.
-    Used when the upload itself errored: the video may still exist, and an untracked ghost video is worse than a lost one."""
+    Used when the upload itself errored: the video may still exist, and an untracked ghost video is worse than a lost one.
+    And before a script or long-form goes up, in case the run before uploaded it and then lost its state."""
     try:
         up = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-        items = yt.playlistItems().list(part="snippet", playlistId=up, maxResults=10).execute().get("items", [])
+        items = yt.playlistItems().list(part="snippet", playlistId=up, maxResults=50).execute().get("items", [])
         cut = dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=minutes)
         for it in items:
             sn = it["snippet"]
@@ -98,8 +143,9 @@ def main(meta_path):
         meta["description"] = funnel.watch_next(meta, VIDS, yt)
     except Exception as e:
         print("watch-next line skipped:", str(e)[:200])
+    meta["title"] = meta["title"].replace("<", "").replace(">", "")[:100]; meta["description"] = fit_desc(meta["description"])
     body = {"snippet": {"title": meta["title"], "description": meta["description"], "categoryId": os.environ.get("YT_CATEGORY", "27"),
-                        "tags": meta.get("tags") or ["quiz", "trivia", "flags", "geography", meta["category"].lower(), "brain teaser", "shorts"],
+                        "tags": fit_tags(meta.get("tags") or ["quiz", "trivia", "flags", "geography", meta["category"].lower(), "brain teaser", "shorts"]),
                         "defaultLanguage": os.environ.get("YT_LANG", "en"), "defaultAudioLanguage": os.environ.get("YT_LANG", "en")},
             "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"), "selfDeclaredMadeForKids": False}}
     try:  # long-upload guard: > 15 min on a channel without long uploads = a rejected video + 1600 units for nothing
@@ -116,22 +162,23 @@ def main(meta_path):
     except Exception as e:
         print("long upload check skipped:", str(e)[:200])
     media = MediaFileUpload(str(Path(meta_path).with_name(meta["file"])), mimetype="video/mp4", resumable=True)
-    resp = upload(yt, body, media)
-    thumb_ok = True
-    if meta.get("thumbnail"):  # custom thumbnails need a phone-verified channel; skip quietly if not allowed
-        try:
-            yt.thumbnails().set(videoId=resp["id"], media_body=MediaFileUpload(str(Path(meta_path).with_name(meta["thumbnail"])))).execute()
-        except Exception as e:
-            print("::warning::thumbnail not set (thumb_style arm dropped for this video):", str(e)[:200].replace("\n", " "))
-            thumb_ok = False
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
+    twin = recent_upload(yt, meta["title"], SAME_TITLE_H * 60) if meta.get("script") or CH.endswith("_long") else None  # 3 units
+    if twin and any(v.get("id") == twin for v in vids):
+        print(f"::error::NOT uploaded: {twin} on this channel has the same title and is under {SAME_TITLE_H} h old"); return
+    if twin: print(f"::warning::{twin} is already on the channel (a run lost its state after the upload): recording it, no second upload")
+    resp = {"id": twin} if twin else upload(yt, body, media)
+    thumb_err = None
+    if meta.get("thumbnail"):  # custom thumbnails need a phone-verified channel
+        thumb_err = set_thumbnail(yt, resp["id"], Path(meta_path).with_name(meta["thumbnail"]))
+        if thumb_err: print("::warning::thumbnail not set (thumb_style arm dropped for this video):", thumb_err)
     now = dt.datetime.now(dt.timezone.utc)
     arms = dict(meta["arms"])  # the stored record gets the real publish slot; meta (and guard's fingerprint) do not
     try: arms["slot"] = slot_bucket(now)
     except Exception as e: print("slot arm skipped:", str(e)[:100])
-    if not thumb_ok:
+    if thumb_err:
         arms.pop("thumb_style", None)  # the style never showed: the bandit must not learn from it
-    vids.append({"id": resp["id"], "published": now.isoformat(), "arms": arms, "fp": meta.get("fp"),
+    vids.append({"id": resp["id"], "published": now.isoformat(), "arms": arms, "fp": meta.get("fp"), **({"thumb_error": thumb_err} if thumb_err else {}),
                  **({"script": meta["script"]} if meta.get("script") else {}), "title": meta["title"],
                  **({"alt_title": meta["alt_title"][:100]} if meta.get("alt_title") else {})})  # funnel.retitle swaps to it if the video flops
     VIDS.write_text(json.dumps(vids, indent=1))

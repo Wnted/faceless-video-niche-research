@@ -1,8 +1,10 @@
 """Catch-up for live channels: GitHub drops scheduled runs (e.g. produce-facts 13:47 on 2026-12-18), which means a missed post.
-Hourly: if a live channel has no upload after its newest cron time that is SHORT_GRACE_H+ h old, and its produce workflow is
-not running and the last upload is GAP_H+ h old, dispatch it once. One post per cron time, so never above the daily cap.
+Shorts (main()): every cron time ("slot") needs one upload, matched by open_slots(). A slot that is SHORT_GRACE_H to MAX_LATE_H h old
+and still open is dispatched when the workflow is not running and the last upload is GAP_H+ h old. The workflow's own late cron
+uses the same matching (`short`), so a slot that catchup covered is not posted a second time.
 Long-form (longform()): a dropped weekly long-form costs a full week of watch hours, so for each long-form cron time in
-the last 24 h that is 6+ h old with no upload of that kind after it and no run created after it, dispatch the workflow once (upload=true).
+the last 24 h that is 6+ h old with no upload of that kind after it, dispatch the workflow (upload=true), unless a run after it
+really tried: a dry run or a candidate sheet from main does not count, a run that failed before the upload is tried once more.
 Daily (daily()): from 08:00 UTC, if report.yml / learn.yml has no main-branch run created since today's cron time, dispatch it once.
 Env: GH_TOKEN, GITHUB_REPOSITORY. Stdlib only."""
 import datetime as dt, json, os, re, sys, urllib.request
@@ -26,7 +28,9 @@ SHORT_GRACE_H = 5  # Shorts crons fire 3-6 h late too (12-20: 15:07 -> 19:13, 16
 # a slot whose late cron then posted again
 GAP_H = 5  # hours between two Shorts of a channel, here and in the workflows' `recent` step. In all 3 pairs of facts Shorts under
 # 3 h apart the second got about half the views (584/237, 458/243, 781/422; n=3, weak but free)
+MAX_LATE_H = 13  # a Shorts cron landed up to 11.4 h late (quiz 11:07 on 12-21): an upload counts for a slot at most this many hours after it
 MAX_TRIES = 3  # dispatches per missed Shorts slot, 2 h apart
+LONG_FAILS = 2  # long-form runs that failed before the upload, per slot, before catchup stops trying
 DAILY = ("report.yml", "learn.yml")  # once-a-day workflows: GitHub drops these crons too
 DAILY_FROM_H, DAILY_DEFAULT_H = 8, 6  # check from 08:00 UTC; window start when a workflow has no readable cron
 ACTIVE = ("queued", "in_progress", "waiting", "pending", "requested")
@@ -63,6 +67,19 @@ def _counts(rec, kind):
     return _kind(fmt) == kind
 
 
+def attempt(run_id):
+    """What a finished run did, from its jobs: uploaded | failed (no upload) | nothing (it ran, no video was due) |
+    off (paused, not set up, or skipped by its gate) | skipped (dry run, candidate sheets, or a Short that was too close to the last)."""
+    jobs = {j.get("name"): j for j in api(f"actions/runs/{run_id}/jobs?per_page=30").get("jobs", [])}
+    make = jobs.get("make") or {}
+    step = {str(x.get("name")): x.get("conclusion") for x in make.get("steps") or []}
+    if any(c == "success" for n, c in step.items() if n.startswith("Upload to YouTube")): return "uploaded"
+    if any(j.get("conclusion") in ("failure", "timed_out", "cancelled") for j in jobs.values()): return "failed"
+    if make.get("conclusion") in (None, "skipped"):
+        return "skipped" if (jobs.get("candidates") or {}).get("conclusion") == "success" else "off"
+    return "nothing" if step.get("Save state") == "success" else "skipped"
+
+
 def longform():
     for wf, (vf, kind) in LONG.items():
         tag = f"[long {wf}]"
@@ -82,13 +99,40 @@ def longform():
                 print(msg, "-> a run is going"); continue
             since = api(f"actions/workflows/{wf}/runs?per_page=20&branch=main&created=%3E{t:%Y-%m-%dT%H:%M:%SZ}").get("workflow_runs", [])
             since = [r for r in on_main(since) if r.get("event") != "push" and r.get("created_at") and _ts(r["created_at"]) > t]
-            if since:  # it ran (maybe skipped quietly, e.g. a starved script queue): never loop on that
-                r = since[0]
-                print(msg, f"-> ran after it ({r.get('event')}, {r.get('conclusion') or r.get('status')}) but no upload: check run {r.get('id')}"); continue
-            api(f"actions/workflows/{wf}/dispatches", {"ref": "main", "inputs": {"upload": "true"}})
-            print(msg, "-> MISSED (no run, no upload), dispatched", wf, "upload=true")
+            did = [(attempt(r["id"]), r) for r in since]
+            stop = next(((k, r) for k, r in did if k in ("uploaded", "nothing", "off")), None)  # never loop on a starved script queue
+            if stop:
+                lost = "UPLOADED, but the video is not in the state file" if stop[0] == "uploaded" else f"no upload ({stop[0]})"
+                print(msg, f"-> ran after it ({stop[1].get('event')}), {lost}: check run {stop[1].get('id')}"); continue
+            fails = [r for k, r in did if k == "failed"]
+            if len(fails) >= LONG_FAILS:
+                print(msg, f"-> {len(fails)} runs failed since then, giving up on this slot: check run {fails[0].get('id')}"); continue
+            api(f"actions/workflows/{wf}/dispatches", {"ref": "main", "inputs": {"upload": "true", "catchup": "true"}})
+            print(msg, f"-> MISSED (no upload, {len(fails)} failed), dispatched", wf, "upload=true")
         except Exception as e:
             print(tag, "-> check failed:", e)
+
+
+def slots(crons, start, until):
+    """All cron times after `start` up to `until`, oldest first."""
+    out = []
+    for c in crons:
+        t = cron_next(c, start)
+        while t and t <= until:
+            out.append(t); t = cron_next(c, t)
+    return sorted(out)
+
+
+def open_slots(crons, published, now=None):
+    """Cron times of the last 3 days without an upload. Uploads are matched in order: each covers the oldest slot that is still open
+    and at most MAX_LATE_H h older. (Asking for "any upload after the newest slot" counted the 16:07 facts Short that landed at 01:22
+    as the 01:07 one.)"""
+    now = now or NOW
+    free = slots(crons, now - dt.timedelta(hours=72), now)
+    for p in sorted(published):
+        hit = next((t for t in free if t <= p <= t + dt.timedelta(hours=MAX_LATE_H)), None)
+        if hit: free.remove(hit)
+    return free
 
 
 def last_slot(crons, grace_h, window_h=LONG_WINDOW_H):
@@ -102,34 +146,41 @@ def last_slot(crons, grace_h, window_h=LONG_WINDOW_H):
 
 
 def main():
-    """Shorts: the newest cron time that is SHORT_GRACE_H+ h old needs an upload after it. (Counting uploads per UTC day hid a
+    """Shorts: the newest open slot that is SHORT_GRACE_H to MAX_LATE_H h old gets one dispatch. (Counting uploads per UTC day hid a
     dropped 11:07 run: the 22:37 post of the day before lands at ~02 UTC and counted for the new day. And a dropped 22:37 run was
     never noticed, its grace ended after midnight.)"""
     for ch, (wf, vf) in LIVE.items():
-        t = last_slot(crons_of(wf), SHORT_GRACE_H)
         try: vids = json.loads((ROOT / "state" / vf).read_text(encoding="utf-8"))
         except Exception: vids = []
         pub = [_ts(v["published"]) for v in vids if v.get("published")]
         last_h = min(((NOW - p).total_seconds() / 3600 for p in pub), default=99)
-        msg = f"[{ch}] cron {t:%a %H:%M} UTC, last upload {last_h:.1f} h ago" if t else f"[{ch}] no cron time in the last {LONG_WINDOW_H} h"
-        if not t or any(p > t for p in pub) or last_h < GAP_H:
-            print(msg, "-> ok"); continue
+        t = max((x for x in open_slots(crons_of(wf), pub) if SHORT_GRACE_H <= (NOW - x).total_seconds() / 3600 < MAX_LATE_H), default=None)
+        if not t:
+            print(f"[{ch}] no open cron time {SHORT_GRACE_H}-{MAX_LATE_H} h ago, last upload {last_h:.1f} h ago -> ok"); continue
+        msg = f"[{ch}] cron {t:%a %H:%M} UTC open, last upload {last_h:.1f} h ago"
+        if last_h < GAP_H:
+            print(msg, f"-> waits for the {GAP_H} h gap"); continue
         try:
             runs = [r for r in api(f"actions/workflows/{wf}/runs?per_page=10&branch=main").get("workflow_runs", [])
                     if r.get("head_branch", "main") == "main"]
             if any(r.get("status") in ACTIVE for r in runs):
                 print(msg, "-> a run is already going"); continue
-            # a green run after the cron time without an upload skipped itself on purpose (it was under GAP_H after a post)
-            green = [r for r in runs if r.get("conclusion") == "success" and r.get("created_at") and _ts(r["created_at"]) > t]
-            if green:
-                print(msg, f"-> ran after it but no upload: check run {green[0].get('id')}"); continue
+            # one that uploaded (state lost) or was paused is not repeated. One that skipped itself (its cron landed under GAP_H
+            # after another post) left the slot open: until 2026-12-23 that lost the post
+            # (an upload that IS in the state file belongs to the slot before: the 16:07 facts Short can land at 01:22)
+            known = lambda r: any(_ts(r["created_at"]) <= p <= _ts(r.get("updated_at") or r["created_at"]) for p in pub)
+            did = [(attempt(r["id"]), r) for r in runs if r.get("created_at") and _ts(r["created_at"]) > t and not known(r)]
+            stop = next(((k, r) for k, r in did if k in ("uploaded", "off", "nothing")), None)
+            if stop:
+                print(msg, f"-> ran after it: {stop[0]}, but no upload in the state file: check run {stop[1].get('id')}"); continue
             recent = [r for r in runs if r.get("event") == "workflow_dispatch" and (NOW - _ts(r["created_at"])).total_seconds() < 7200]
             tries = [r for r in runs if r.get("event") == "workflow_dispatch" and _ts(r["created_at"]) > t]
             if len(tries) >= MAX_TRIES:  # broken or paused: every further try would end the same way
                 print(msg, f"-> {len(tries)} tries since then without an upload, giving up on this slot: check run {tries[0].get('id')}"); continue
             if recent:
                 print(msg, "-> catch-up already tried in the last 2 h (check that run)"); continue
-            api(f"actions/workflows/{wf}/dispatches", {"ref": "main"})
+            # slot: the run checks again when it starts, because the late cron can fire in the same minute
+            api(f"actions/workflows/{wf}/dispatches", {"ref": "main", "inputs": {"slot": f"{t:%Y-%m-%dT%H:%MZ}"}})
             print(msg, "-> MISSED (no upload after it), dispatched", wf)
         except Exception as e:
             print(msg, "-> dispatch failed:", e)
@@ -189,6 +240,22 @@ def recent(path, hours=2.0, kind=None):
     return f"skip={'true' if age < hours else 'false'}"
 
 
+def short_due(path, wf, cron):
+    """Shorts workflows, scheduled and catchup runs: 'skip=true' when this run's own slot already has an upload (`cron` = github.event.schedule,
+    or the slot time from catchup; catchup posted it and this is the late cron, or the other way round) or the last upload is under GAP_H h old (catchup posts the slot once the gap is over).
+    Before 2026-12-23 only the gap was checked: catchup at 16:15 and the 11:07 cron at 22:28 made three posts in a day. Fails open."""
+    try:
+        vids = json.loads(Path(path).read_text(encoding="utf-8"))
+        pub = [_ts(v["published"]) for v in vids if isinstance(v, dict) and v.get("published")]
+        age = min(((NOW - p).total_seconds() / 3600 for p in pub), default=99)
+        all_ = [_ts(cron)] if re.match(r"\d{4}-", cron) else slots([cron] if cron else crons_of(wf), NOW - dt.timedelta(hours=LONG_WINDOW_H), NOW)
+        covered = bool(all_) and all_[-1] not in open_slots(crons_of(wf), pub)
+    except Exception as e:
+        print("short check failed:", e, file=sys.stderr); return "skip=false"
+    print(f"newest upload {age:.1f} h ago, own slot {all_[-1] if all_ else None}: {'has an upload' if covered else 'open'}", file=sys.stderr)
+    return f"skip={'true' if covered or age < GAP_H else 'false'}"
+
+
 def late_cron(path, wf, kind=None, slack_h=1.0):
     """Long-form workflows, scheduled runs only: 'skip=true' if a record of this kind was published after this cron's
     newest slot (minus slack_h): catchup or a manual dispatch already covered the slot, and this is the late cron (= double
@@ -231,6 +298,8 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["late"]:  # python src/catchup.py late VIDEOS_FILE WORKFLOW [kind] >> $GITHUB_OUTPUT
         a = sys.argv[2:]
         print(late_cron(a[0], a[1], a[2] if len(a) > 2 else None)); sys.exit(0)
+    if sys.argv[1:2] == ["short"]:  # python src/catchup.py short VIDEOS_FILE WORKFLOW "CRON" >> $GITHUB_OUTPUT
+        print(short_due(*(sys.argv[2:] + [""])[:3])); sys.exit(0)
     if sys.argv[1:2] == ["recent"]:  # python src/catchup.py recent state/videos.json [hours] [kind] >> $GITHUB_OUTPUT
         a = sys.argv[2:]
         print(recent(a[0], float(a[1]) if len(a) > 1 else 2.0, a[2] if len(a) > 2 else None)); sys.exit(0)
