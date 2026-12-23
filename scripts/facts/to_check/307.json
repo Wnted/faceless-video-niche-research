@@ -1,5 +1,5 @@
 {
- "id": "281",
+ "id": "307",
  "topic": "space, Earth and extreme nature",
  "title": "What If Saturn Replaced the Moon?",
  "hook": "Put Saturn where the Moon is, and it looks 35 times wider.",
@@ -14,12 +14,12 @@
    "label": "70+ MOONS WIDE"
   },
   {
-   "text": "Saturn weighs far more than our Moon, so it pulls the tides over 7,000 times harder. Within hours, the sea floods the coasts.",
+   "text": "Saturn weighs far more than our Moon, so it pulls the tides over 7,000 times harder. Within hours, the sea sweeps far inland.",
    "visual": "huge waves flooding coast",
    "label": "7,000X TIDES"
   },
   {
-   "text": "Then the ground moves. Jupiter's pull lifts the solid surface of its moon Io by up to 330 feet, and that keeps Io's volcanoes hot.",
+   "text": "The ground moves too. Jupiter's pull lifts the solid surface of its moon Io by up to 330 feet, and that keeps Io's volcanoes hot.",
    "visual": "volcano lava eruption",
    "visual2": "io moon jupiter volcano",
    "label": "330 FEET"
@@ -67,7 +67,8 @@
    "name": "Slate, Bad Astronomy: What if Saturn swung by Earth?",
    "url": "https://slate.com/technology/2014/05/close-encounter-what-if-saturn-swung-by-earth.html",
    "lines": [
-    2
+    2,
+    3
    ],
    "checked": "search excerpt"
   },
@@ -92,6 +93,10 @@
   "date": "2026-12-23",
   "pass": 1,
   "by": "the writer",
-  "open": "Sources marked search excerpt were only seen as search excerpts: the second checker must open them. The Nature paper was opened and supports the tidal heating of Io's volcanoes, not the 330 feet (NASA Io facts, excerpt). Check on the Slate page that floods come at the Moon's distance. All sizes, the period and the tide factor are our own arithmetic from the NASA figures."
+  "open": "Second check done from search excerpts on 2026-12-23: arithmetic redone, corrections applied. Still pass 1: every source marked search excerpt must be opened before this moves to queue. Sources marked search excerpt were only seen as search excerpts: the second checker must open them. The Nature paper was opened and supports the tidal heating of Io's volcanoes, not the 330 feet (NASA Io facts, excerpt). Check on the Slate page that floods come at the Moon's distance. All sizes, the period and the tide factor are our own arithmetic from the NASA figures.",
+  "changed": [
+   "line 2: 'the sea floods the coasts' -> 'the sea sweeps far inland'",
+   "line 3: 'Then the ground moves.' -> 'The ground moves too.'"
+  ]
  }
 }

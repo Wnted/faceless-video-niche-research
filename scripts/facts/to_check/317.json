@@ -1,12 +1,12 @@
 {
- "id": "291",
+ "id": "317",
  "topic": "space, Earth and extreme nature",
  "title": "What If All the Continents Joined Together?",
- "hook": "If all the continents joined together, most of the land would be too hot for us.",
+ "hook": "If all the continents joined together, most of the land could become too hot for us.",
  "hook_text": "ONE GIANT CONTINENT",
  "pattern": "what_if",
  "hook_visual": "world map globe continents",
- "claim": "If all the continents joined into one supercontinent most of the land would become too hot for mammals",
+ "claim": "If all the continents joined into one supercontinent most of the land could become too hot for mammals",
  "lines": [
   {
    "text": "First, the beaches vanish. Merge seven equal round islands into one, and over 60 percent of the coastline is gone.",
@@ -19,9 +19,9 @@
    "label": "HALF DESERT"
   },
   {
-   "text": "Volcanoes add carbon dioxide, the Sun slowly brightens, and the heat climbs. Whole months could average 104 to 122 degrees Fahrenheit.",
+   "text": "Volcanoes add carbon dioxide, the Sun slowly brightens, and the heat climbs. Most of the land could regularly pass 104 degrees Fahrenheit.",
    "visual": "volcano eruption",
-   "label": "104-122 F"
+   "label": "OVER 104 F"
   },
   {
    "text": "Today, mammals can live on about 66 percent of the land. On the giant continent, that drops to between 8 and 25.",
@@ -34,14 +34,14 @@
    "label": "PANGAEA"
   },
   {
-   "text": "Scientists expect the next one in about 250 million years, when all the continents join together again.",
+   "text": "Some scientists expect the next one in about 250 million years, when all the continents join together again.",
    "visual": "earth from space",
    "label": "IN 250M YEARS"
   }
  ],
  "insight": {
   "line": 1,
-  "math": "Coast of n equal round islands: n x 2 x pi x r. One island with the same area has radius r x square root of n. Ratio = 1 / square root of 7 = 0.38, so 62 percent of the coast is gone. 40 C = 104 F, 50 C = 122 F."
+  "math": "Coast of n equal round islands: n x 2 x pi x r. One island with the same area has radius r x square root of n. Ratio = 1 / square root of 7 = 0.38, so 62 percent of the coast is gone. 40 C = 104 F."
  },
  "sources": [
   {
@@ -95,6 +95,14 @@
  "fact_check": {
   "date": "2026-12-23",
   "pass": 1,
-  "open": "Only the 2026 paper was opened (arid belts were broader while Pangaea was together); the rest were search excerpts. The heat also comes from a Sun about 2.5 percent brighter in 250 million years, so joining the continents today would be milder; line 3 names the Sun for that reason. 'Too hot for us' = too hot for mammals to live in that study."
+  "open": "Second check done from search excerpts on 2026-12-23: arithmetic redone, corrections applied. Still pass 1: every source marked search excerpt must be opened before this moves to queue. Only the 2026 paper was opened (arid belts were broader while Pangaea was together); the rest were search excerpts. The heat also comes from a Sun about 2.5 percent brighter in 250 million years, so joining the continents today would be milder; line 3 names the Sun for that reason. 'Too hot for us' = too hot for mammals to live in that study.",
+  "changed": [
+   "hook: 'most of the land would be too hot for us' -> 'most of the land could become too hot for us'",
+   "claim: 'would become too hot' -> 'could become too hot'",
+   "line 3: 'Whole months could average 104 to 122 degrees Fahrenheit.' -> 'Most of the land could regularly pass 104 degrees Fahrenheit.'",
+   "line 3: '104-122 F' -> 'OVER 104 F'",
+   "line 6: 'Scientists expect the next one' -> 'Some scientists expect the next one'",
+   "math: ' 40 C = 104 F, 50 C = 122 F.' -> ' 40 C = 104 F.'"
+  ]
  }
 }

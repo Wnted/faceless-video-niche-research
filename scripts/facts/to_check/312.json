@@ -1,5 +1,5 @@
 {
- "id": "286",
+ "id": "312",
  "topic": "space, Earth and extreme nature",
  "title": "What If Earth Spun Backwards?",
  "hook": "If Earth spun backwards, the Sahara would turn green.",
@@ -80,11 +80,21 @@
     5
    ],
    "checked": "search excerpt"
+  },
+  {
+   "name": "The Weather Company, Your climate if Earth rotated the other direction",
+   "url": "https://weather.com/news/climate/news/2018-04-17-your-climate-if-earth-rotated-other-direction",
+   "lines": [
+    2,
+    5
+   ],
+   "checked": "search excerpt"
   }
  ],
  "fact_check": {
   "date": "2026-12-23",
   "pass": 1,
-  "open": "All 3 sources seen only as search excerpts. Check: southern Brazil and Argentina wording, 7,000 model years, 11 million square km less desert, and which page says the cold winds come from Russia (Eos or space.com). Stock globes turn the normal way: play the hook clip in reverse if the renderer allows it."
+  "open": "Second check done from search excerpts on 2026-12-23: arithmetic redone, corrections applied. Still pass 1: every source marked search excerpt must be opened before this moves to queue. All 3 sources seen only as search excerpts. Check: southern Brazil and Argentina wording, 7,000 model years, 11 million square km less desert, and which page says the cold winds come from Russia (Eos or space.com). Stock globes turn the normal way: play the hook clip in reverse if the renderer allows it.",
+  "changed": []
  }
 }

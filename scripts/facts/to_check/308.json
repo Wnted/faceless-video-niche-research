@@ -1,5 +1,5 @@
 {
- "id": "282",
+ "id": "308",
  "topic": "space, Earth and extreme nature",
  "title": "What If the Moon Kept Getting Closer?",
  "hook": "The Moon comes closer every night, until Earth tears it apart.",
@@ -36,7 +36,7 @@
    "label": "EARTH'S RING"
   },
   {
-   "text": "Saturn may have got its rings this way, from a moon that came closer and closer.",
+   "text": "Saturn may have got its rings in a similar way, from a moon that strayed too close.",
    "visual": "saturn rings close up"
   }
  ],
@@ -98,6 +98,9 @@
   "date": "2026-12-23",
   "pass": 1,
   "by": "the writer",
-  "open": "Sources marked search excerpt were only seen as search excerpts: the second checker must open them. Slate gives 11,470 miles for the break-up. Other pages give 9,500 km (solid Moon) to 19,900 km, so keep 'about'. The real Moon is moving away, and nothing is known that would bring it back."
+  "open": "Second check done from search excerpts on 2026-12-23: arithmetic redone, corrections applied. Still pass 1: every source marked search excerpt must be opened before this moves to queue. Sources marked search excerpt were only seen as search excerpts: the second checker must open them. Slate gives 11,470 miles for the break-up. Other pages give 9,500 km (solid Moon) to 19,900 km, so keep 'about'. The real Moon is moving away, and nothing is known that would bring it back.",
+  "changed": [
+   "line 6: 'this way, from a moon that came closer and closer' -> 'in a similar way, from a moon that strayed too close'"
+  ]
  }
 }

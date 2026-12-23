@@ -1,5 +1,5 @@
 {
- "id": "283",
+ "id": "309",
  "topic": "space, Earth and extreme nature",
  "title": "What If the Sun Became a Black Hole?",
  "hook": "Turn the Sun into a black hole, and it's under four miles wide.",
@@ -19,13 +19,13 @@
    "label": "STARS AT NOON"
   },
   {
-   "text": "Look where the Sun was, and you see nothing. Spotting that black hole would be like spotting a penny from 300 miles away.",
+   "text": "Look where the Sun was, and you see nothing. Spotting something that small would be like spotting a penny from 300 miles away.",
    "visual": "penny coin",
    "visual2": "night sky stars",
    "label": "PENNY, 300 MILES"
   },
   {
-   "text": "Without light, photosynthesis stops. Plants fade first, then almost everything that eats them.",
+   "text": "Without light, photosynthesis stops and the cold sets in. Plants fade, and so does almost everything that eats them.",
    "visual": "dead dry plants field",
    "label": "NO PHOTOSYNTHESIS"
   },
@@ -50,7 +50,6 @@
    "lines": [
     0,
     1,
-    4,
     5,
     6
    ],
@@ -89,12 +88,24 @@
     2
    ],
    "checked": "search excerpt"
+  },
+  {
+   "name": "IFLScience, If the Sun turned into a black hole, Earth would continue its orbit",
+   "url": "https://www.iflscience.com/if-the-sun-turned-into-a-black-hole-earth-would-continue-its-orbit-73947",
+   "lines": [
+    4
+   ],
+   "checked": "search excerpt"
   }
  ],
  "fact_check": {
   "date": "2026-12-23",
   "pass": 1,
   "by": "the writer",
-  "open": "Sources marked search excerpt were only seen as search excerpts: the second checker must open them. Check that the NASA pages give the width (3 km radius was seen in coverage of NASA's answer) and the line about photosynthesis stopping."
+  "open": "Second check done from search excerpts on 2026-12-23: arithmetic redone, corrections applied. Still pass 1: every source marked search excerpt must be opened before this moves to queue. Sources marked search excerpt were only seen as search excerpts: the second checker must open them. Check that the NASA pages give the width (3 km radius was seen in coverage of NASA's answer) and the line about photosynthesis stopping.",
+  "changed": [
+   "line 3: 'Spotting that black hole' -> 'Spotting something that small'",
+   "line 4: 'photosynthesis stops. Plants fade first, then almost everything that eats them.' -> 'photosynthesis stops and the cold sets in. Plants fade, and so does almost everything that eats them.'"
+  ]
  }
 }

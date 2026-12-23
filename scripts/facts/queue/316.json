@@ -1,20 +1,20 @@
 {
- "id": "290",
+ "id": "316",
  "topic": "space, Earth and extreme nature",
  "title": "What If Gravity Doubled?",
- "hook": "If gravity doubled, you would instantly weigh twice as much.",
+ "hook": "If gravity doubled, just standing up would feel like carrying another you.",
  "hook_text": "GRAVITY x2",
  "pattern": "what_if",
  "hook_visual": "person standing on scale",
  "claim": "If gravity doubled everything would weigh twice as much, from your blood to the mountains",
  "lines": [
   {
-   "text": "If you weigh 150 pounds, standing up now feels like carrying another you.",
+   "text": "If you weigh 150 pounds, the scale now says 300.",
    "visual": "man carrying heavy backpack",
    "label": "NOW 300 LB"
   },
   {
-   "text": "Within seconds, your blood is heavier too. Just lifting it from your heart to your brain takes twice the pressure.",
+   "text": "Your blood is instantly heavier too. Just lifting it from your heart to your brain takes twice the pressure.",
    "visual": "human heart animation",
    "label": "2X PRESSURE"
   },
@@ -25,7 +25,7 @@
    "visual2": "bone x-ray"
   },
   {
-   "text": "Over the years, the tallest trees run dry at the top. Gravity already helps cap them at about 425 feet.",
+   "text": "Over the years, the tallest trees run dry at the top. Gravity already helps cap them at around 400 to 425 feet.",
    "visual": "giant redwood trees looking up",
    "label": "425 FEET MAX"
   },
@@ -35,13 +35,13 @@
    "label": "HALF AN EVEREST"
   },
   {
-   "text": "The whole world gets lower and heavier. And you still weigh twice as much.",
+   "text": "The whole world gets lower and heavier. And you're still carrying another you.",
    "visual": "person tired sitting down"
   }
  ],
  "insight": {
-  "line": 2,
-  "math": "Weight = mass x gravity: 150 x 2 = 300 pounds. Heart to brain about 30 cm: 1,060 x 9.8 x 0.30 = 3,100 pascals = 23 mmHg today, 23 x 2 = 47 mmHg in double gravity. Mountain limit goes as 1 / gravity: 8.8 km / 2 = 4.4 km. Trees: 130 m = 427 feet.",
+  "line": 5,
+  "math": "Weight = mass x gravity: 150 x 2 = 300 pounds. Heart to brain about 30 cm: 1,060 x 9.8 x 0.30 = 3,100 pascals = 23 mmHg today, 23 x 2 = 47 mmHg in double gravity. Mountain limit goes as 1 / gravity: 8.8 km / 2 = 4.4 km. Trees: 122 to 130 m = 400 to 427 feet.",
   "also": [
    1,
    6
@@ -84,7 +84,16 @@
  ],
  "fact_check": {
   "date": "2026-12-23",
-  "pass": 1,
-  "open": "Line 5 was only seen as a search excerpt. It gives the principle (a mountain's strength must carry its weight; Mars has weaker gravity and a volcano over twice as high as Everest). The factor of one half is our own scaling and other things limit mountains too, hence 'about'. The hook is the definition of weight; the 1997 abstract only supports that blood flow to the brain falls as g rises. Triple gravity thinned the outer bone layer and slowed bone growth."
- }
+  "pass": 2,
+  "by": "second session (claims) and third session (sources opened through NCBI eutils)",
+  "changed": [
+   "hook: 'you would instantly weigh twice as much' -> 'just standing up would feel like carrying another you'",
+   "line 1: 'standing up now feels like carrying another you' -> 'the scale now says 300'",
+   "line 6: 'And you still weigh twice as much.' -> \"And you're still carrying another you.\"",
+   "line 2: 'Within seconds, your blood is heavier too.' -> 'Your blood is instantly heavier too.'",
+   "line 4: 'at about 425 feet' -> 'at around 400 to 425 feet'",
+   "math: 'Trees: 130 m = 427 feet.' -> 'Trees: 122 to 130 m = 400 to 427 feet.'"
+  ]
+ },
+ "order": 158
 }

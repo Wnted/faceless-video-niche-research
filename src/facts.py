@@ -40,11 +40,13 @@ def hook_visual(script):
 
 def next_script(channel="facts", now=None):
     """(path, script) for the next Short: 1) a timely script whose window is open, 2) a follow-up of a recent hit,
-    3) facts only: the topic bucket furthest below its TOPIC_MIX weight, 4) file order. Expired or not-yet-due
+    3) facts only: the topic bucket furthest below its TOPIC_MIX weight, 4) file order
+    (or the script's "order" number, see queue_order). Expired or not-yet-due
     scripts are never returned, nor (facts) a script without a second fact check."""
     files = sorted((ROOT / "scripts" / channel / "queue").glob("*.json"))
     now = now or dt.datetime.now(dt.timezone.utc)
     scripts = [(f, json.loads(f.read_text(encoding="utf-8"))) for f in files]
+    scripts.sort(key=queue_order)
     gates = {f: date_gate(sc, now) for f, sc in scripts}
     scripts = [fs for fs in scripts if gates[fs[0]] in ("due", "open")]
     unchecked = [f.name for f, sc in scripts if channel == "facts" and not second_checked(sc)]
@@ -68,6 +70,15 @@ def next_script(channel="facts", now=None):
     if follow:
         return follow[0]
     return _weighted_topic(channel, scripts) if channel in TOPIC_MIX else scripts[0]
+
+
+def queue_order(fs):
+    """File order, unless the script has an optional "order" number: it then sits where a file with that id would.
+    "order": 157.5 = right after 157.json. Dated scripts and hit follow-ups still go first."""
+    o = fs[1].get("order", fs[0].stem)
+    try: n = float(o)
+    except (TypeError, ValueError): n = float("inf")
+    return n, fs[0].name
 
 
 def second_checked(sc):

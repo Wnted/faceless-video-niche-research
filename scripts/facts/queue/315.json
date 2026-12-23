@@ -1,5 +1,5 @@
 {
- "id": "289",
+ "id": "315",
  "topic": "space, Earth and extreme nature",
  "title": "What If Earth Had Twice the Oxygen?",
  "hook": "If Earth had twice the oxygen, the forests would burn.",
@@ -14,12 +14,12 @@
    "label": "21% TO 42%"
   },
   {
-   "text": "Lightning flashes about 44 times every second around the world. That's almost four million flashes a day.",
+   "text": "Lightning flashes about 45 times every second around the world. That's almost four million flashes a day.",
    "visual": "lightning storm night",
-   "label": "44 PER SECOND"
+   "label": "45 PER SECOND"
   },
   {
-   "text": "Too much oxygen also makes it harder for plants to grow. One model removed 86 percent of all plant life, and that was at only 35 percent oxygen.",
+   "text": "Too much oxygen also makes it harder for plants to grow. Add the fires, and one model lost 86 percent of the world's plant mass, at only 35 percent oxygen.",
    "visual": "burned forest aerial",
    "label": "86% GONE"
   },
@@ -36,7 +36,7 @@
  ],
  "insight": {
   "line": 2,
-  "math": "44 flashes x 86,400 seconds = 3.8 million flashes a day (cloud and ground flashes together). 21 x 2 = 42 percent. Ancient peak 30 to 35 percent: 30 / 21 = 1.4 and 35 / 21 = 1.7, so about 1.5 times. 70 cm = 2.3 feet.",
+  "math": "45 flashes x 86,400 seconds = 3.9 million flashes a day (cloud and ground flashes together). 21 x 2 = 42 percent. Ancient peak 30 to 35 percent: 30 / 21 = 1.4 and 35 / 21 = 1.7, so about 1.5 times. 70 cm = 2.3 feet.",
   "also": [
    5
   ]
@@ -53,12 +53,12 @@
    "checked": "opened"
   },
   {
-   "name": "Global frequency and distribution of lightning as observed from space (Journal of Geophysical Research, 2003)",
-   "url": "https://ntrs.nasa.gov/citations/20020051098",
+   "name": "Variation of lightning-ignited wildfire patterns under climate change (Nat Commun, 2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9918523/",
    "lines": [
     2
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
    "name": "Combined effects of photorespiration and fire strongly regulate atmospheric oxygen levels (Science Advances, 2026)",
@@ -89,7 +89,15 @@
  ],
  "fact_check": {
   "date": "2026-12-23",
-  "pass": 1,
-  "open": "Line 2 was only seen as a search excerpt (check the ntrs page). Experts disagree: the 2022 paper says very wet fuel still does not burn at 35 percent and forests survive in the wettest places, so the script says damp, never wet, and never claims all forests go. The oxygen link to giant insects is debated, hence 'might'. No line about breathing: long exposure to 42 percent oxygen was not sourced."
- }
+  "pass": 2,
+  "by": "second session (claims) and third session (sources opened through NCBI eutils)",
+  "changed": [
+   "line 2: 'about 44 times' -> 'about 45 times'",
+   "line 2: '44 PER SECOND' -> '45 PER SECOND'",
+   "math: '44 flashes x 86,400 seconds = 3.8 million' -> '45 flashes x 86,400 seconds = 3.9 million'",
+   "line 3: 'One model removed 86 percent of all plant life, and that was at only 35 percent oxygen.' -> \"Add the fires, and one model lost 86 percent of the world's plant mass, at only 35 percent oxygen.\""
+  ],
+  "note": "Line 2 was only seen as a search excerpt (check the ntrs page). Experts disagree: the 2022 paper says very wet fuel still does not burn at 35 percent and forests survive in the wettest places, so the script says damp, never wet, and never claims all forests go. The oxygen link to giant insects is debated, hence 'might'. No line about breathing: long exposure to 42 percent oxygen was not sourced."
+ },
+ "order": 260.5
 }
