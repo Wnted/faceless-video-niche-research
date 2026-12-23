@@ -1,6 +1,6 @@
 """Museum of True Oddities: deduction mysteries as video (data/mysteries.json, proven by products/mystery_gen.py).
 
-Long-form (1920x1080, 10-14 min): 6 cases. Story, clues read aloud, 20 to 30 s to think with two graded hints, then the case board
+Long-form (1920x1080, 10-14.8 min, under the 15 min limit): 6 cases. Story, clues read aloud, 20 to 30 s to think with two graded hints, then the case board
 fills in step by step (exactly the solver's steps), the culprit, and the true fact behind the exhibit.
 Short (1080x1920, 50-75 s): one easy case, solved and explained in the same video. The answer is never held back.
 Test format, manual dispatch only (.github/workflows/mystery.yml): no schedule, no bandit arm.
@@ -61,9 +61,9 @@ SOLVE_SAY = ["Here is how it falls into place.", "Time. Let us work it out.", "R
 INTRO = ["Six small crimes in one museum. Can you name the culprit before I do?", "Every clue you need will be on the screen, and it gets harder each time.",
          "The staff are invented. The exhibits are inspired by real things."]
 HOOK = {  # first spoken line of a Short: the challenge, with the three suspects on screen
-    "owney": "One of these three gave our postal dog a present in the night. Can you work out who?",
-    "moth": "One of these three pranked our guest book. Four clues will tell you who.",
-    "bulb": "One of these three switched off a lamp that must never go out. Can you prove who?"}
+    "owney": "Which of these three climbed up to our postal dog last night?",
+    "moth": "Who pranked our guest book? One of these three did.",
+    "bulb": "One of these three switched off a lamp that must never go out."}
 OUTRO = ["That was the last case. Which one fooled you?", "Tell me in the comments, and count your culprits out of six."]
 
 
@@ -406,6 +406,7 @@ class Say:
 
     def __call__(self, text):
         if self.tts is None: return 0.25 + len(text.split()) / SAY_WORDS
+        text = re.sub(r"\b[A-Z]{3,}\b", lambda m: m[0].capitalize(), text)  # GOOD BOY was spelled out: "B O Y"
         text = re.sub(r"\bof (1[5-9]\d\d)\b", lambda m: "of " + say_map.year(m[1]), text)  # "the Exhibition of 1851": say_map reads it as a count
         a = self.tts(re.sub(r"\bA\.M\.|[\"]", "", text), VOICE); r = R._rms_db(a) if len(a) else -99
         if r > -60: a = a * 10 ** ((R.VOICE_RMS_DB - r) / 20)
@@ -720,7 +721,7 @@ def main():
         name = "mystery-long" if a.kind == "long" else f"mystery-short-{j[0]['id']}"; mp4 = out / f"{name}.mp4"; jpg = None
         total, marks = render(j, a.kind, mp4, tts)
         if a.kind == "long": jpg = out / f"{name}.jpg"; thumbnail(j, jpg)
-        lo, hi = (600, 840) if a.kind == "long" else (50, 75)
+        lo, hi = (600, 890) if a.kind == "long" else (50, 75)
         if not lo <= total <= hi: print(f"::warning::{name} is {total:.0f} s, wanted {lo}-{hi}")
         (out / f"{name}.json").write_text(json.dumps(meta(j, a.kind, mp4, total, marks, jpg), indent=2))
         if a.sheet: sheet(mp4, out / f"{name}-sheet.jpg", 12 if a.kind == "long" else 3)
