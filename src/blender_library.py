@@ -57,7 +57,7 @@ def join(name, d):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(raw)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "1", "-i", str(raw), "-vf",
                     f"framerate=fps=30:interp_start=0:interp_end=255:scene=100,trim=duration={SECONDS},format=yuv420p",
-                    "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-aq-mode", "3", "-g", str(KEY * 30), "-keyint_min", str(KEY * 30), "-sc_threshold", "0", "-movflags", "+faststart", str(out)], check=True)
+                    "-an", "-c:v", "libx264", "-preset", "slower", "-crf", "23", "-aq-mode", "3", "-g", str(KEY * 30), "-keyint_min", str(KEY * 30), "-sc_threshold", "0", "-movflags", "+faststart", str(out)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out), "-vf", f"fps=12/{SECONDS},scale=960:-2,tile=3x4:padding=4", "-frames:v", "1", "-q:v", "3", str(d / f"{name}-12.jpg")], check=True)
     # the loop: last frame, first frame, and four times their difference
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.05", "-i", str(out), "-i", str(out), "-filter_complex",
