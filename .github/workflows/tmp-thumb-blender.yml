@@ -19,7 +19,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq blender libegl1 python3-numpy ffmpeg
       - run: blender -b --factory-startup -P tools/make_thumb_subjects.py -- out ${{ matrix.name }} ${{ needs.plan.outputs.args }} | tail -5
       - uses: actions/upload-artifact@v4
-        with: {name: "bl-${{ matrix.name }}", path: "out/*.png", retention-days: 5}
+        with: {name: "bl-${{ strategy.job-index }}", path: "out/*.png", retention-days: 5}
   collect:
     needs: render
     if: always()
