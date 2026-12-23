@@ -1,0 +1,98 @@
+{
+ "id": "280",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If the Sun Went Out?",
+ "hook": "If the Sun went out, nobody would know for eight minutes.",
+ "hook_text": "THE SUN GOES OUT",
+ "pattern": "what_if",
+ "hook_visual": "total solar eclipse sky",
+ "claim": "If the Sun went out the light would last another eight minutes and the deep ocean would stay liquid for centuries",
+ "lines": [
+  {
+   "text": "Sunlight needs 8 minutes and 20 seconds to get here. Until then, the sky stays blue.",
+   "visual": "blue sky sun",
+   "label": "8 MINUTES"
+  },
+  {
+   "text": "Then day turns to night. Within three seconds the Moon goes dark too, because it only reflects sunlight. Jupiter keeps shining for over an hour.",
+   "visual": "full moon dark night sky",
+   "visual2": "jupiter planet",
+   "label": "MOON: 3 SECONDS"
+  },
+  {
+   "text": "Within a week, the average surface drops below zero Fahrenheit.",
+   "visual": "frozen city snow",
+   "label": "WEEK 1: 0°F"
+  },
+  {
+   "text": "After a year, it's about minus 100. Ice closes over the oceans.",
+   "visual": "frozen ocean ice aerial",
+   "label": "YEAR 1: -100°F"
+  },
+  {
+   "text": "But ice is a good lid. Underneath, the deepest water could stay liquid for a thousand years.",
+   "visual": "under ice ocean water",
+   "label": "1,000 YEARS"
+  },
+  {
+   "text": "And down there, some microbes live on heat and chemicals from the rock. They might never know the Sun went out.",
+   "visual": "hydrothermal vent deep sea"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "Light covers the Earth to Moon distance in 384,400 km / 299,792 km per second = 1.28 s. At full Moon sunlight passes us, goes out and comes back: 2 x 1.28 = 2.6 s, so under 3 seconds. Jupiter is 5.2 AU from the Sun. At its closest the path Sun, Jupiter, Earth is 5.2 + 4.2 = 9.4 AU, and 9.4 - 1 = 8.4 AU extra x 8.32 minutes = 70 minutes after our sunlight stops (up to 86 minutes at its farthest)."
+ },
+ "sources": [
+  {
+   "name": "NASA, Voyager 1: What is a light-day?",
+   "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA, Why can you see the Moon during the day?",
+   "url": "https://www.nasa.gov/feature/episode-19-we-asked-a-nasa-scientist-why-can-you-see-the-moon-during-the-day",
+   "lines": [
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Popular Science, If the Sun went out, how long would life on Earth survive?",
+   "url": "https://www.popsci.com/science/article/2013-07/if-sun-went-out-how-long-could-life-earth-survive/",
+   "lines": [
+    3,
+    4,
+    5
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Caltech, Question of the month: if the Sun ceased to exist",
+   "url": "https://experts.caltech.edu/news/caltech-question-month-if-sun-ceased-exist-right-now-how-long-would-mankind-survive-would",
+   "lines": [
+    4,
+    5
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Live Science, What would happen to Earth if the Sun suddenly vanished?",
+   "url": "https://www.livescience.com/planet-earth/what-would-happen-to-earth-if-the-sun-suddenly-vanished",
+   "lines": [
+    6
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "the writer",
+  "open": "Sources marked search excerpt were only seen as search excerpts: the second checker must open them. One other article gives minus 75 C (minus 103 F) after a year, which agrees. Popular Science gives a far longer time for the deep ocean than Caltech's 1,000 years, so 'could stay liquid for a thousand years' is the low figure. The Sun cannot really switch off."
+ }
+}
