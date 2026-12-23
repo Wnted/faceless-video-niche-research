@@ -8,7 +8,8 @@ python src/sleep_review.py candidates 002-how-stars-live-and-die --only pins --o
     with the search terms it stands for; lists the pins that no longer download. Shows every clip, the 20 s contact sheet does not.
 python src/sleep_review.py review out/sleep-X.mp4
     From a finished render: contact-NN.jpg (one frame every 20 s, timestamped), a 720p copy small enough for a GitHub
-    release (sleep-X-720p.mp4) and review.json (duration, loudness per chapter and its spread).
+    release (sleep-X-720p.mp4) and review.json (duration, loudness per chapter and its spread, moments that flash).
+Both pins and review name every stretch where the brightness jumps up and down (lightning, strobing): nothing may flash in a dark bedroom.
 Stdlib + requests + Pillow + ffmpeg. No state, no upload."""
 import argparse, io, json, math, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -28,6 +29,30 @@ def _font(n): return ImageFont.load_default(n)
 
 def hms(sec):
     sec = int(sec); return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}"
+
+
+def flash_times(lum, fps):
+    """[(second, swings)] where the mean brightness (0-255) turns up and down again 3 times or more within 3 s, each swing
+    15 levels or more and done within half a second. One cut is one swing, a lightning clip is many."""
+    turns, lo, hi, a, b = [], lum[0] if lum else 0, lum[0] if lum else 0, 0, 0
+    way = 0  # +1 = last swing went up; lo/hi = the extreme since then, a/b = when it was last there
+    for i, v in enumerate(lum):
+        if v <= lo: lo, a = v, i
+        if v >= hi: hi, b = v, i
+        up = way < 1 and v - lo >= 15 and i - a <= fps / 2
+        down = way > -1 and hi - v >= 15 and i - b <= fps / 2
+        if up or down: turns.append(i / fps); way = 1 if up else -1; lo = hi = v; a = b = i
+    out = []
+    for t in turns:
+        n = sum(t <= x < t + 3 for x in turns)
+        if n >= 3 and (not out or t - out[-1][0] >= 3): out.append((round(t, 1), n))
+    return out
+
+
+def flashes(path, fps=15):
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-an", "-vf", f"fps={fps},scale=32:18,format=gray", "-f", "rawvideo", "-"],
+                       capture_output=True).stdout
+    return flash_times([sum(r[i:i + 576]) / 576 for i in range(0, len(r) - 575, 576)], fps)
 
 
 # ------------------------------------------------------------------ candidates
@@ -116,10 +141,12 @@ def pins(episode, out):
     import tempfile, longform_sleep as L
     ep = L.load_episode(next(L.SLEEP_DIR.glob(f"{episode}*.md"))); c = L.Clips(ep["id"], tempfile.mkdtemp())
     terms = {i: [q for q, ids in c.pins.items() if i in ids] for i in c.clips}
-    ids = [i for i in dict.fromkeys(i for v in c.pins.values() for i in v)]; tw, th, cols, per = 320, 180, 6, 60; bad = {}
+    ids = [i for i in dict.fromkeys(i for v in c.pins.values() for i in v)]; tw, th, cols, per = 320, 180, 6, 60; bad, flash = {}, {}
 
     def load(i):
         try:
+            f = flashes(c.fetch(i)) if c.clips[i].get("sec") and not i.startswith("nasa:") else []
+            if f: flash[i] = f
             r = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", "3", "-i", str(c.fetch(i)), "-frames:v", "1", "-vf",
                                 f"scale={tw}:{th}:force_original_aspect_ratio=increase,crop={tw}:{th}", "-f", "image2pipe", "-c:v", "png", "-"],
                                capture_output=True, check=True).stdout
@@ -135,7 +162,8 @@ def pins(episode, out):
             d.text((x + 3, y + th + 1), i.replace("GSFC_20171208_Archive_", "GSFC ")[:44], fill=(200, 255, 200), font=_font(12))
             d.text((x + 3, y + th + 16), ", ".join(terms[i])[:52], fill=(255, 220, 0), font=_font(12))
         im.save(out / f"pins-{s // per:02d}.jpg", quality=80)
-    (out / "pins.json").write_text(json.dumps({"checked": len(ids), "failed": bad}, indent=1)); print(len(ids), "pins,", len(bad), "failed", bad)
+    (out / "pins.json").write_text(json.dumps({"checked": len(ids), "failed": bad, "flashes": flash}, indent=1))
+    print(len(ids), "pins,", len(bad), "failed", bad, "| flashing:", flash)
 
 
 # ------------------------------------------------------------------ review
@@ -153,7 +181,8 @@ def review(mp4):
     rows = [{"start": hms(s), "title": t, "lufs": loudness(mp4, s, e)} for (s, t), e in zip(ch, ends)]
     vals = [r["lufs"] for r in rows if r["lufs"] is not None]
     info = {"title": meta["title"], "duration_min": round(dur / 60, 1), "chapters": rows,
-            "loudness_spread_lu": round(max(vals) - min(vals), 1) if vals else None}
+            "loudness_spread_lu": round(max(vals) - min(vals), 1) if vals else None,
+            "flashes": [f"{hms(t)} ({n} swings)" for t, n in flashes(mp4)]}
     (out / "review.json").write_text(json.dumps(info, indent=1)); print(json.dumps(info, indent=1), flush=True)
     small = out / f"{mp4.stem}-720p.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-vf", "scale=1280:720", "-c:v", "libx264", "-preset", "veryfast",
