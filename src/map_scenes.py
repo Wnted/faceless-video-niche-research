@@ -41,7 +41,7 @@ FPS, SS = 30, 2
 # text stays inside: clear of the Shorts buttons and of the title / hook / captions of facts.py, also after its slow zoom (up to 1.1x)
 SAFE = {False: (100, 350, 890, 1500), True: (110, 190, 1810, 760)}
 FOCUS = {False: (540, 800), True: (960, 520)}
-CAPTIONS = (1050, 1425)   # portrait: the spoken words of facts.py, big or small, stand here; no name may
+CAPTIONS = (1000, 1425)   # portrait: the spoken words of facts.py, big or small, stand here; no name may
 SEA, SEA2, GRID, SHORE, LAND, LAKE, EDGE = (17, 56, 100), (9, 32, 64), (30, 74, 122), (40, 104, 158), (112, 150, 126), (26, 78, 128), (52, 82, 70)
 COL = {"yellow": (255, 205, 50), "red": (255, 92, 82), "cyan": (70, 222, 240), "white": (255, 255, 255), "green": (94, 220, 130), "orange": (255, 150, 50), "land": LAND, "sea": SEA}
 RAMP = [(255, 205, 50), (255, 158, 64), (255, 110, 86), (232, 92, 140), (160, 110, 226), (84, 150, 246), (60, 205, 200)]
