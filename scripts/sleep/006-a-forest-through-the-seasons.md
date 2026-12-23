@@ -8,10 +8,18 @@ intro: A forest never stands still, although it can look that way. Over the next
 intro_visual: misty forest morning
 tags: forest, trees, seasons, nature documentary, autumn leaves, woodland, fungi, nature for sleep
 sources:
-- US Forest Service, science of fall colors: https://www.fs.usda.gov/visit/fall-colors/science-of-fall-colors
-- Harvard Forest, how leaves change color: https://harvardforest.fas.harvard.edu/education-opportunities/classic-outreach-resources/autumn-foliage-color/leaf-science/leaf-process/
-- US National Park Service, eastern deciduous forest: https://www.nps.gov/im/ncrn/eastern-deciduous-forest.htm
-- University of Alberta, what is really known about fungal networks: https://www.ualberta.ca/en/folio/2023/02/do-trees-really-talk-to-each-other-through-underground-fungal-networks.html
+- Wikipedia, temperate deciduous forest: https://en.wikipedia.org/wiki/Temperate_deciduous_forest
+- Wikipedia, dormancy: https://en.wikipedia.org/wiki/Dormancy
+- Wikipedia, maple syrup: https://en.wikipedia.org/wiki/Maple_syrup
+- Wikipedia, dawn chorus: https://en.wikipedia.org/wiki/Dawn_chorus_(birds)
+- Wikipedia, phenology and the Marsham record: https://en.wikipedia.org/wiki/Phenology
+- Wikipedia, sunflecks: https://en.wikipedia.org/wiki/Sunfleck
+- Wikipedia, mycorrhiza: https://en.wikipedia.org/wiki/Mycorrhiza
+- Karst et al. 2023, what is known about fungal networks in forests: https://pubmed.ncbi.nlm.nih.gov/36782032/
+- Wikipedia, autumn leaf color: https://en.wikipedia.org/wiki/Autumn_leaf_color
+- Wikipedia, abscission: https://en.wikipedia.org/wiki/Abscission
+- Wikipedia, snowflake: https://en.wikipedia.org/wiki/Snowflake
+- Wikipedia, English oak: https://en.wikipedia.org/wiki/Quercus_robur
 
 ## The stillness of late winter
 visuals: misty forest morning, bare trees
@@ -222,7 +230,7 @@ The new leaves grow quickly. A large oak may unfold all of its many leaves in on
 
 visuals: dappled light, young beech wood
 
-In the forest, the light begins to change. The sharp shadows of bare branches soften. The sunlight that reaches the ground becomes dappled, broken into moving patches by the leaves above, and it takes on a faint green tint, because the leaves absorb much of the red and blue light they need, and let more of the green pass through or reflect it.
+In the forest, the light begins to change. The sharp shadows of bare branches soften. The sunlight that reaches the ground becomes dappled, broken into moving patches by the leaves above. It takes on a faint green tint, because the leaves absorb much of the red and blue light they need, and let more of the green pass through or reflect it.
 
 visuals: caterpillar, blue tit, new leaves in the light
 
@@ -239,7 +247,7 @@ By early summer, the canopy has closed. The tall trees spread their crowns until
 
 visuals: dappled light, looking up through leaves
 
-Only a small fraction of the sunlight that falls on the top of a summer forest reaches the ground. In the deepest shade, it can be just a few percent. The rest is caught by the leaves along the way, layer by layer. Ecologists often describe a forest as having several layers stacked one above the other: the canopy at the top, then the understory of smaller trees and saplings, then a shrub layer, then the herbs and ferns of the forest floor, and finally the leaf litter and soil.
+Only a small fraction of the sunlight that falls on the top of a summer forest reaches the ground. In the deepest shade, it can be just a few percent. The rest is caught by the leaves along the way, layer by layer. Ecologists often describe a forest as having several layers stacked one above the other. The canopy is at the top, then the understory of smaller trees and saplings, then a shrub layer. Below that come the herbs and ferns of the forest floor, and finally the leaf litter and soil.
 
 visuals: green leaves, leaf close up
 

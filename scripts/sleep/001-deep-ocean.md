@@ -9,11 +9,17 @@ intro_visual: sunlight under the sea
 tags: deep sea, ocean documentary, mariana trench, bioluminescence, hydrothermal vents, sperm whale, sea creatures, ocean for sleep
 sources:
 - NOAA, how deep is the ocean: https://oceanservice.noaa.gov/facts/oceandepth.html
-- NOAA Ocean Exploration, bioluminescence fact sheet: https://oceanexplorer.noaa.gov/wp-content/uploads/2025/04/bioluminescence-fact-sheet.pdf
-- WHOI, the discovery of hydrothermal vents in 1977: https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1977.html
-- NOAA Ocean Exploration, chemosynthesis fact sheet: https://oceanexplorer.noaa.gov/wp-content/uploads/2023/02/chemosynthesis-fact-sheet.pdf
-- NOAA Fisheries, sperm whale: https://www.fisheries.noaa.gov/species/sperm-whale
-- Nielsen et al. 2016, age of the Greenland shark: https://pubmed.ncbi.nlm.nih.gov/27516602/
+- NOAA, how far does light travel in the ocean: https://oceanservice.noaa.gov/facts/light_travel.html
+- NOAA, hydrothermal vents: https://oceanservice.noaa.gov/facts/vents.html
+- NOAA, the mid-ocean ridge: https://oceanservice.noaa.gov/facts/midoceanridge.html
+- NOAA, marine snow: https://oceanservice.noaa.gov/facts/marinesnow.html
+- NOAA, the Sargasso Sea: https://oceanservice.noaa.gov/facts/sargassosea.html
+- NOAA, pressure in the ocean: https://oceanservice.noaa.gov/facts/pressure.html
+- Wikipedia, bioluminescence: https://en.wikipedia.org/wiki/Bioluminescence
+- Wikipedia, sperm whale: https://en.wikipedia.org/wiki/Sperm_whale
+- Wikipedia, Greenland shark: https://en.wikipedia.org/wiki/Greenland_shark
+- Wikipedia, Challenger expedition: https://en.wikipedia.org/wiki/Challenger_expedition
+- Wikipedia, Challenger Deep: https://en.wikipedia.org/wiki/Challenger_Deep
 
 ## Leaving the surface
 visuals: open sea swell, calm sea horizon
@@ -22,7 +28,7 @@ We begin at the surface of the open ocean, far from any coast. The water here is
 
 visuals: earth and its oceans, sea surface close
 
-The ocean covers about seventy one percent of the surface of the Earth. Most of that water is deep. The average depth of the ocean is a little over three and a half kilometers, which means that if you could drain it away, most of the planet's surface would be a vast, dark plain sitting far below the land we know.
+The ocean covers about seventy one percent of the surface of the Earth. Most of that water is deep. The average depth of the ocean is a little over three and a half kilometers. If you could drain it away, most of the planet's surface would be a vast, dark plain sitting far below the land we know.
 
 visuals: salt crust, river reaches the sea, rain clouds over the sea
 
@@ -228,7 +234,7 @@ The anglerfish is one of the best known. The female carries a long spine on her 
 
 visuals: night sea, light in dark water, falling specks in the dark
 
-Just above this darkness, in the dim water at the bottom of the twilight zone, live giant squid, animals that were known for centuries only from stories and from bodies washed up on beaches. The first photographs of a living giant squid in the wild were taken in 2004, and the first video in its deep home was filmed in 2012. Its eyes are among the largest in the animal kingdom, about the size of a dinner plate, made for gathering the faintest traces of light in the dark.
+Just above this darkness, in the dim water at the bottom of the twilight zone, live giant squid, animals that were known for centuries only from stories and from bodies washed up on beaches. The first photographs of a living giant squid in the wild were taken in two thousand four, and the first video in its deep home was filmed in twenty twelve. Its eyes are among the largest in the animal kingdom, about the size of a dinner plate, made for gathering the faintest traces of light in the dark.
 
 visuals: dark blue water, drifting specks
 
@@ -253,7 +259,7 @@ There is a gentle exception. A few deep sea dragonfish have learned to make red 
 
 visuals: dim blue rays, falling specks in the dark
 
-In the dim water at the top of the deep, there lives a fish called the barreleye. The top of its head is a clear, rounded shield, like the canopy of a small aircraft, and inside it are two green eyes shaped like tubes. For a long time, people thought these eyes could only look straight up. Then, in 2008, scientists studying a living barreleye saw that it can turn its eyes inside its clear head, gazing upward to spot food and then forward to eat it.
+In the dim water at the top of the deep, there lives a fish called the barreleye. The top of its head is a clear, rounded shield, like the canopy of a small aircraft, and inside it are two green eyes shaped like tubes. For a long time, people thought these eyes could only look straight up. Then, in two thousand eight, scientists studying a living barreleye saw that it can turn its eyes inside its clear head, gazing upward to spot food and then forward to eat it.
 
 visuals: drifting specks, dark blue water
 
@@ -307,11 +313,11 @@ In the middle of the eighteen hundreds, some scientists believed that nothing at
 
 visuals: old sailing ships, open sea swell, calm sea horizon
 
-Between 1872 and 1876, a British ship called HMS Challenger sailed around the world to study the ocean. It was a slow, careful voyage of about three and a half years. The scientists on board measured depths, recorded temperatures, and hauled up animals, mud and rocks from the seafloor. They found thousands of species that no one had ever described before, and their reports filled dozens of large volumes. Many people think of this voyage as the beginning of modern ocean science. The deepest point on Earth, the Challenger Deep, is named after the ship.
+Between eighteen seventy-two and eighteen seventy-six, a British ship called HMS Challenger sailed around the world to study the ocean. It was a slow, careful voyage of about three and a half years. The scientists on board measured depths, recorded temperatures, and hauled up animals, mud and rocks from the seafloor. They found thousands of species that no one had ever described before, and their reports filled dozens of large volumes. Many people think of this voyage as the beginning of modern ocean science. The deepest point on Earth, the Challenger Deep, is named after the ship.
 
 visuals: bermuda from orbit, dim blue rays, glowing jellyfish in the dark
 
-In 1934, two men named William Beebe and Otis Barton went down into the sea off the coast of Bermuda inside a hollow steel ball called the bathysphere. It had small, thick windows made of quartz, and it hung from a ship by a long steel cable. They reached a depth of about nine hundred and twenty meters. Through the little window, Beebe watched glowing animals drift past in the darkness, and he described them over a telephone line to people waiting on the ship above.
+In nineteen thirty-four, two men named William Beebe and Otis Barton went down into the sea off the coast of Bermuda inside a hollow steel ball called the bathysphere. It had small, thick windows made of quartz, and it hung from a ship by a long steel cable. They reached a depth of about nine hundred and twenty meters. Through the little window, Beebe watched glowing animals drift past in the darkness, and he described them over a telephone line to people waiting on the ship above.
 
 visuals: research submarine, research ship
 
@@ -323,7 +329,7 @@ Even now, every dive into the deep is a quiet event. A small vessel sinks slowly
 
 visuals: research submarine, research ship, dark seabed
 
-One of the best known of these small submarines is Alvin, which first went into service in 1964. It carries a pilot and two observers in a small sphere, with thick windows to look through. Over the years it has been rebuilt and improved many times, and it has made thousands of dives, to the vents, the seeps, the coral gardens and the wide abyssal plains.
+One of the best known of these small submarines is Alvin, which first went into service in nineteen sixty-four. It carries a pilot and two observers in a small sphere, with thick windows to look through. Over the years it has been rebuilt and improved many times, and it has made thousands of dives, to the vents, the seeps, the coral gardens and the wide abyssal plains.
 
 ## The abyssal plains
 visuals: sandy seabed, dark seabed
@@ -352,7 +358,7 @@ When a whale dies and sinks to the bottom, its body becomes a feast that can las
 
 visuals: dark seabed, drifting specks
 
-Some of the animals at a whale fall live on the skeleton itself. One group, sometimes called bone worms, was first found in 2002 on the bones of a gray whale off California. These worms have no mouth and no gut. They send soft roots into the bones, and bacteria living inside them help them feed on what is held there. Whale falls are scattered across the seafloor like stepping stones, and some animals may travel from one to the next over many generations.
+Some of the animals at a whale fall live on the skeleton itself. One group, sometimes called bone worms, was first found in two thousand two on the bones of a gray whale off California. These worms have no mouth and no gut. They send soft roots into the bones, and bacteria living inside them help them feed on what is held there. Whale falls are scattered across the seafloor like stepping stones, and some animals may travel from one to the next over many generations.
 
 ## Treasures of the abyss
 visuals: round stones, dark seabed
@@ -386,7 +392,7 @@ Rising up from the abyssal plains, here and there, are lonely underwater mountai
 
 visuals: hawaii from orbit, open sea swell
 
-Some ocean mountains are very tall indeed. The volcano Mauna Kea, in Hawaii, rises only a little over four thousand meters above sea level. But measured from its base on the seafloor, it stands more than nine thousand meters tall, which is more than the height of Mount Everest above the sea.
+Some ocean mountains are very tall indeed. The volcano Mauna Kea, in Hawaii, rises only a little over four thousand meters above sea level. But measured from its base on the seafloor, it stands more than nine thousand meters tall, which is taller than Mount Everest.
 
 visuals: reef slope, school of fish, sharks
 
@@ -423,7 +429,7 @@ Along the ridge, the Earth's crust is slowly pulling apart. Hot rock rises from 
 
 visuals: galapagos from orbit, research submarine, mussels
 
-In 1977, scientists aboard Alvin were exploring a ridge near the Galapagos Islands when they found something no one expected. Warm water was flowing out of cracks in the seafloor, heated by the rock below. And around these vents was a crowd of life: giant tube worms, clams, mussels, crabs and fish.
+In nineteen seventy-seven, scientists aboard Alvin were exploring a ridge near the Galapagos Islands when they found something no one expected. Warm water was flowing out of cracks in the seafloor, heated by the rock below. And around these vents was a crowd of life: giant tube worms, clams, mussels, crabs and fish.
 
 visuals: bubbles in dark water, falling specks in the dark
 
@@ -439,7 +445,7 @@ The life around these vents does not depend on sunlight. Instead, bacteria use c
 
 visuals: atlantic islands from orbit, falling specks in the dark, research ship
 
-Not every vent field looks the same. In the middle of the Atlantic, in the year 2000, scientists found a field of pale, white towers rising from the seafloor. They called it the Lost City. Its chimneys are made largely of the same mineral as limestone, and the water flowing from them, though hot, is far cooler than the water of a black smoker. The tallest tower is about sixty meters high, and the field is thought to have been active for more than a hundred thousand years.
+Not every vent field looks the same. In the middle of the Atlantic, in the year two thousand, scientists found a field of pale, white towers rising from the seafloor. They called it the Lost City. Its chimneys are made largely of the same mineral as limestone, and the water flowing from them, though hot, is far cooler than the water of a black smoker. The tallest tower is about sixty meters high, and the field is thought to have been active for more than a hundred thousand years.
 
 visuals: drifting specks, icy moon of saturn
 
@@ -497,15 +503,15 @@ The deepest part of the ocean, below about six thousand meters, is called the ha
 
 visuals: sea surface close, dark blue water, bubbles in dark water
 
-In 1960, two men, Jacques Piccard and Don Walsh, sank to the bottom of the Challenger Deep in a vessel called the Trieste. The descent took almost five hours. They stayed on the bottom for about twenty minutes, and the sediment they stirred up clouded the water so much that they could see very little. Then they began the long, slow climb back to the light.
+In nineteen sixty, two men, Jacques Piccard and Don Walsh, sank to the bottom of the Challenger Deep in a vessel called the Trieste. The descent took almost five hours. They stayed on the bottom for about twenty minutes, and the sediment they stirred up clouded the water so much that they could see very little. Then they began the long, slow climb back to the light.
 
 visuals: light in dark water, falling specks in the dark
 
-No one returned to the bottom for more than fifty years. In 2012, the filmmaker James Cameron made the dive alone in a small submarine. Since 2019, others have followed, and the deepest point on Earth has now been visited by a small number of people, far fewer than have traveled into space.
+No one returned to the bottom for more than fifty years. In twenty twelve, the filmmaker James Cameron made the dive alone in a small submarine. Since twenty nineteen, others have followed, and the deepest point on Earth has now been visited by a small number of people, far fewer than have traveled into space.
 
 visuals: southern ocean from orbit, arctic water, calm sea horizon
 
-Between the end of 2018 and the summer of 2019, an explorer named Victor Vescovo went further still. In a single expedition, he dived to the deepest point of each of the five oceans, from the Southern Ocean near Antarctica to the icy waters of the Arctic. His small submarine was built to go down again and again, carrying its passengers to the bottom and safely back up to the light.
+Between the end of twenty eighteen and the summer of twenty nineteen, an explorer named Victor Vescovo went further still. In a single expedition, he dived to the deepest point of each of the five oceans, from the Southern Ocean near Antarctica to the icy waters of the Arctic. His small submarine was built to go down again and again, carrying its passengers to the bottom and safely back up to the light.
 
 visuals: sunlight under the sea, dim blue rays, falling specks in the dark
 
