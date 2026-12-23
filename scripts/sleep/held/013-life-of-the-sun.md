@@ -448,7 +448,7 @@ Even so, a single trip around lasts something like two hundred and thirty millio
 
 When the Sun was last in this part of the circle, the first dinosaurs were just finding their feet. The forests had been there before them. The oldest one that we know of stood in what is now the west of England, some three hundred and ninety million years ago. That is not quite four years back, as the Sun counts. People came yesterday.
 
-By chance, we are passing through a hollow. About fourteen million years ago, a run of massive stars began to burst, one after another, and they blew a great bubble in the gas between the stars. It is about a thousand light years across. The Sun was not there then. It wandered in later on, about five million years ago, and today it is somewhere near the middle. It will wander out again in its own time.
+By chance, we are passing through a hollow. About fourteen million years ago, a run of massive stars began to burst, one after another, and they blew a great bubble in the gas between the stars. It is about a thousand light years across. The Sun was not there then. It wandered in later on, about five million years ago, and it is still inside today. It will wander out again in its own time.
 
 New stars are forming along the walls of the bubble, where the gas was swept up into a shell. So around our quiet middle-aged Sun, a good way off, there is a ring of nurseries. I think that is a nice place to be in late summer. You can hear the children, but they are at the end of the road.
 
