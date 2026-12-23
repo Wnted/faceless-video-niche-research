@@ -7,5 +7,6 @@ The English voices guess unknown words from their spelling. This is what keeps t
 - A new name: look up how it is said, then `python tools/voice_words.py say NAME`. If it is wrong, `python tools/voice_words.py respell name "IPA"` suggests spellings; add the best one to the table. If it is right, add it to `data/voice_checked.json`.
 - `tools/voice_roundtrip.py` lets a free offline speech-to-text model listen to samples before and after.
 
-Nobody has listened to the respellings yet. They were checked by phonemes, and a sample by speech-to-text (2026-12-23).
+Nobody has listened to the respellings yet. They were checked by phonemes (both voices) and by a speech-to-text model (docs/voice-roundtrip.tsv, 2026-12-23).
 "own judgement" in the table marks sounds without a dictionary or Wikipedia entry behind them.
+Read the speech-to-text table with care: the model writes the spelling it knows, so "Maki Maki" for Makemake or "Karen" for Charon is the right sound under another spelling, and "heard only BEFORE" is often that.

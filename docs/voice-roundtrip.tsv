@@ -1,0 +1,759 @@
+word	voice	result	heard_before	heard_after
+absalom	am_michael	heard only after	epsalom	absalom
+absalom	bf_emma	heard only after	epsalum	absalom
+abuja	am_michael	heard only BEFORE	abuja	a bucha
+abuja	bf_emma	heard only after	abutia	abuja
+adenosine	am_michael	heard both	adenosine	adenosine
+adenosine	bf_emma	heard both	adenosine	adenosine
+adrastea	am_michael	further after	adrastia	edrestia
+adrastea	bf_emma	further after	adrastia	adrestia
+aeneas	am_michael	closer after	enias	aenea
+aeneas	bf_emma	heard only after	enius	aeneas
+aeneid	am_michael	heard only after	enid	aeneid
+aeneid	bf_emma	heard only after	enid	aeneid
+agaric	am_michael	heard both	agaric	agaric
+agaric	bf_emma	heard both	agaric	agaric
+aglet	am_michael	closer after	an eglat	aglat
+aglet	bf_emma	closer after	an oglette	aglat
+agrippa	am_michael	heard both	agrippa	agrippa
+agrippa	bf_emma	heard both	agrippa	agrippa
+agrippinus	am_michael	heard both	agrippinus	agrippinus
+agrippinus	bf_emma	heard both	agrippinus	agrippinus
+agulhas	am_michael	closer after	agelhes	a gulus
+agulhas	bf_emma	further after	agelhes	a gallus
+aldebaran	am_michael	heard both	aldebaran	aldebaran
+aldebaran	bf_emma	heard both	aldebaran	aldebaran
+algae	am_michael	heard both	algae	algae
+algae	bf_emma	heard both	algae	algae
+allende	am_michael	heard only after	allen	allende
+allende	bf_emma	heard only after	allenned	allende
+amalthea	am_michael	heard both	amalthea	amalthea
+amalthea	bf_emma	heard only after	amalthia	amalthea
+amygdalae	am_michael	further after	amigdali	emigle
+amygdalae	bf_emma	closer after	amygdali	amygdalie
+anatomist	am_michael	heard both	anatomist	anatomist
+anatomist	bf_emma	heard both	anatomist	anatomist
+andorra	am_michael	heard both	andorra	andorra
+andorra	bf_emma	heard only BEFORE	andorra	and dora
+anthocyanins	am_michael	heard both	anthocyanins	anthocyanins
+anthocyanins	bf_emma	heard both	anthocyanins	anthocyanins
+antikythera	am_michael	heard both	antikythera	antikythera
+antikythera	bf_emma	heard both	antikythera	antikythera
+antoninus	am_michael	heard both	antoninus	antoninus
+antoninus	bf_emma	heard both	antoninus	antoninus
+apicius	am_michael	further after	apisius	epitius
+apicius	bf_emma	further after	apisius	epitius
+aquariids	am_michael	no change	aquariads	aquariads
+aquariids	bf_emma	no change	aquariads	aquariads
+arcturus	am_michael	heard only BEFORE	arcturus	arctaurus
+arcturus	bf_emma	heard both	arcturus	arcturus
+artach	am_michael	further after	dubardach	around the
+artach	bf_emma	further after	dubartach	around the
+asaph	am_michael	further after	a saf	asif hall
+asaph	bf_emma	further after	asaf	asif hall
+augustus	am_michael	heard both	augustus	augustus
+augustus	bf_emma	heard both	augustus	augustus
+autophagy	am_michael	heard both	autophagy	autophagy
+autophagy	bf_emma	heard both	autophagy	autophagy
+baikal	am_michael	further after	bacal	by kyle
+baikal	bf_emma	further after	bacal	bicol
+bajau	am_michael	further after	bajao	bajiao
+bajau	bf_emma	heard both	bajau	bajau
+baku	am_michael	heard both	baku	baku
+baku	bf_emma	heard both	baku	baku
+bastet	am_michael	heard both	bastet	bastet
+bastet	bf_emma	heard both	bastet	bastet
+bathsheba	am_michael	heard both	bathsheba	bathsheba
+bathsheba	bf_emma	heard only after	bascheba	bathsheba
+beebe	am_michael	heard only after	beeb	beebe
+beebe	bf_emma	heard only after	beeb	beebe
+beeswax	am_michael	heard both	beeswax	beeswax
+beeswax	bf_emma	heard both	beeswax	beeswax
+benedictus	am_michael	heard both	benedictus	benedictus
+benedictus	bf_emma	heard both	benedictus	benedictus
+benghazi	am_michael	heard both	benghazi	benghazi
+benghazi	bf_emma	heard both	benghazi	benghazi
+benin	am_michael	further after	bennen	bini
+benin	bf_emma	heard only after	bennon	benin
+benz	am_michael	no change	bents	bends
+benz	bf_emma	no change	bents	bends
+bethe	am_michael	heard only after	beth	bethe
+bethe	bf_emma	heard only after	beths	bethe
+beyonce	am_michael	heard only after	bayons	beyonce
+beyonce	bf_emma	heard only after	baience	beyonce
+beyoncé	am_michael	heard only after	baen seh	beyonce
+beyoncé	bf_emma	heard only after	bayon	beyonce
+bindery	am_michael	heard only after	binduri	bindery
+bindery	bf_emma	heard only after	binduri	bindery
+borborygmi	am_michael	further after	borboring me	borberigme
+borborygmi	bf_emma	further after	borborigmi	borberigme
+bosnia	am_michael	heard only after	basnia	bosnia
+bosnia	bf_emma	heard both	bosnia	bosnia
+brahe	am_michael	heard both	brahe	brahe
+brahe	bf_emma	heard only after	brahmous	brahe
+buffon	am_michael	heard both	buffon	buffon
+buffon	bf_emma	heard both	buffon	buffon
+bullseye	am_michael	heard both	bullseye	bullseye
+bullseye	bf_emma	heard both	bullseye	bullseye
+bûche	am_michael	further after	booch	the
+bûche	bf_emma	further after	booch	the
+cacao	am_michael	heard only BEFORE	cacao	cut cow
+cacao	bf_emma	heard both	cacao	cacao
+caelian	am_michael	heard only BEFORE	caelian	celian
+caelian	bf_emma	heard only BEFORE	caelian	celian
+caloris	am_michael	heard only after	callorus	caloris
+caloris	bf_emma	heard only after	calaris	caloris
+canaveral	am_michael	heard both	canaveral	canaveral
+canaveral	bf_emma	heard both	canaveral	canaveral
+canopus	am_michael	heard both	canopus	canopus
+canopus	bf_emma	heard both	canopus	canopus
+capella	am_michael	heard both	capella	capella
+capella	bf_emma	heard both	capella	capella
+capitoline	am_michael	heard both	capitoline	capitoline
+capitoline	bf_emma	heard both	capitoline	capitoline
+capsaicin	am_michael	heard both	capsaicin	capsaicin
+capsaicin	bf_emma	heard both	capsaicin	capsaicin
+carotenoids	am_michael	heard both	carotenoids	carotenoids
+carotenoids	bf_emma	heard both	carotenoids	carotenoids
+carrauntoohil	am_michael	no change	karen two hill	karen tool
+carrauntoohil	bf_emma	no change	carron to hill	carantool
+casquets	am_michael	closer after	case the	caskets
+casquets	bf_emma	closer after	case the	caskets
+cassiopeia	am_michael	heard both	cassiopeia	cassiopeia
+cassiopeia	bf_emma	heard both	cassiopeia	cassiopeia
+cato	am_michael	heard only after	cotto	cato
+cato	bf_emma	further after	carto	control
+celine	am_michael	further after	cell line	selline
+celine	bf_emma	heard only BEFORE	celine	seline
+centaurus	am_michael	heard both	centaurus	centaurus
+centaurus	bf_emma	heard both	centaurus	centaurus
+cepheid	am_michael	heard only after	cephe	cepheid
+cepheid	bf_emma	heard both	cepheid	cepheid
+ceti	am_michael	further after	capacetti	capicidae is
+ceti	bf_emma	closer after	capacetti	capaceti
+ceuta	am_michael	no change	souda	minutes and
+ceuta	bf_emma	closer after	minutes and	sayuta
+chandrasekhar	am_michael	closer after	chundres car	chandrashaykar
+chandrasekhar	bf_emma	heard only after	chandraskar	chandrasekhar
+charlene	am_michael	heard both	charlene	charlene
+charlene	bf_emma	heard both	charlene	charlene
+charon	am_michael	further after	sharon	karen
+charon	bf_emma	heard only BEFORE	charon	karen
+chlorophyll	am_michael	heard both	chlorophyll	chlorophyll
+chlorophyll	bf_emma	heard both	chlorophyll	chlorophyll
+christiaan	am_michael	no change	christian	christian
+christiaan	bf_emma	no change	christian	christian
+chrysippus	am_michael	heard only after	chrycipus	chrysippus
+chrysippus	bf_emma	further after	chrysopus	cracippus
+cicero	am_michael	heard only after	card is cysro	cicero
+cicero	bf_emma	heard only after	card is sysro	cicero
+claus	am_michael	heard both	claus	claus
+claus	bf_emma	heard both	claus	claus
+cleanthes	am_michael	heard only after	cleen this	cleanthes
+cleanthes	bf_emma	heard only after	clean this	cleanthes
+cleopatra	am_michael	heard both	cleopatra	cleopatra
+cleopatra	bf_emma	heard both	cleopatra	cleopatra
+cloaca	am_michael	closer after	clochamaxima	chloaca
+cloaca	bf_emma	heard only after	cloaker	cloaca
+clydesdale	am_michael	heard both	clydesdale	clydesdale
+clydesdale	bf_emma	heard both	clydesdale	clydesdale
+cochrane	am_michael	heard both	cochrane	cochrane
+cochrane	bf_emma	heard both	cochrane	cochrane
+colcannon	am_michael	closer after	potatoes	culcannon
+colcannon	bf_emma	no change	culcannon	culcannon
+colonnade	am_michael	heard both	colonnade	colonnade
+colonnade	bf_emma	heard both	colonnade	colonnade
+commodus	am_michael	heard only after	comatas	commodus
+commodus	bf_emma	heard only after	commodis	commodus
+comoros	am_michael	closer after	camorros	comeros
+comoros	bf_emma	closer after	kamoros	comeros
+coney	am_michael	heard only after	machine	coney
+coney	bf_emma	heard only after	machine	coney
+conifers	am_michael	heard both	conifers	conifers
+conifers	bf_emma	heard both	conifers	conifers
+connacht	am_michael	closer after	knaft	connaught
+connacht	bf_emma	closer after	can act	connaught
+coriolis	am_michael	heard both	coriolis	coriolis
+coriolis	bf_emma	heard both	coriolis	coriolis
+coronae	am_michael	no change	corony	coroni
+coronae	bf_emma	no change	corony	coroni
+counterfeit	am_michael	heard both	counterfeit	counterfeit
+counterfeit	bf_emma	heard both	counterfeit	counterfeit
+craic	am_michael	closer after	crayon	crack
+craic	bf_emma	closer after	crayok	crack
+crimson	am_michael	heard both	crimson	crimson
+crimson	bf_emma	heard both	crimson	crimson
+croesus	am_michael	further after	crosis	creases
+croesus	bf_emma	closer after	crosis	creasus
+cuvier	am_michael	closer after	quieter	cuviers
+cuvier	bf_emma	no change	quieter	quieter
+cyrene	am_michael	heard only after	siren	cyrene
+cyrene	bf_emma	heard only after	siren	cyrene
+daphnis	am_michael	heard only after	daphnes	daphnis
+daphnis	bf_emma	heard only after	daphnes	daphnis
+debussy	am_michael	heard both	debussy	debussy
+debussy	bf_emma	heard both	debussy	debussy
+deimos	am_michael	heard only BEFORE	deimos	dimus
+deimos	bf_emma	further after	deimus	die miss
+demesne	am_michael	heard only BEFORE	demesne	domain lies
+demesne	bf_emma	further after	demesni	domain lies
+dinar	am_michael	heard only after	dnr	dinar
+dinar	bf_emma	heard only after	dinner	dinar
+diogenes	am_michael	heard both	dio genes	diogenes
+diogenes	bf_emma	heard only after	deogenes	diogenes
+dissolve	am_michael	heard both	dissolve	dissolve
+dissolve	bf_emma	heard both	dissolve	dissolve
+dissolved	am_michael	heard both	dissolved	dissolved
+dissolved	bf_emma	heard both	dissolved	dissolved
+dissolves	am_michael	heard both	dissolves	dissolves
+dissolves	bf_emma	heard both	dissolves	dissolves
+domesday	am_michael	heard only BEFORE	domesday	doomsday
+domesday	bf_emma	heard only BEFORE	domesday	doomsday
+drowsy	am_michael	heard both	drowsy	drowsy
+drowsy	bf_emma	heard both	drowsy	drowsy
+dscovr	am_michael	closer after	dieskover	discover
+dscovr	bf_emma	closer after	dieskover	discover
+dubai	am_michael	heard only after	do by	dubai
+dubai	bf_emma	heard both	dubai	dubai
+dubh	am_michael	further after	dubardach	red band
+dubh	bf_emma	further after	dubartach	red band
+earthen	am_michael	heard both	earthen	earthen
+earthen	bf_emma	heard both	earthen	earthen
+ebenezer	am_michael	heard both	ebenezer	ebenezer
+ebenezer	bf_emma	heard both	ebenezer	ebenezer
+ekirch	am_michael	closer after	eckertch	ekerch
+ekirch	bf_emma	closer after	eckertch	ekerch
+elaiosome	am_michael	closer after	aleosome	alliosome
+elaiosome	bf_emma	closer after	aleosome	aliosome
+eli	am_michael	heard only after	illie	eli
+eli	bf_emma	heard only after	is	eli
+elisha	am_michael	heard only after	otis had	elisha
+elisha	bf_emma	heard only after	otis had	elisha
+elysium	am_michael	heard both	elysium	elysium
+elysium	bf_emma	heard both	elysium	elysium
+epictetus	am_michael	heard both	epictetus	epictetus
+epictetus	bf_emma	heard both	epictetus	epictetus
+epimetheus	am_michael	heard both	epimetheus	epimetheus
+epimetheus	bf_emma	heard both	epimetheus	epimetheus
+esau	am_michael	closer after	s	eso
+esau	bf_emma	closer after	s	eso
+esquiline	am_michael	heard only after	esquilene	esquiline
+esquiline	bf_emma	heard both	esquiline	esquiline
+eurysaces	am_michael	further after	urosaesus	uricices
+eurysaces	bf_emma	no change	urosaesus	uressa cs
+eyas	am_michael	no change	aias	aias
+eyas	bf_emma	no change	ias	ias
+faberge	am_michael	heard only after	fabriage	faberge
+faberge	bf_emma	heard only after	fabbage	faberge
+fabergé	am_michael	heard both	faberge	faberge
+fabergé	bf_emma	heard only after	fabagay	faberge
+farthing	am_michael	heard both	farthing	farthing
+farthing	bf_emma	heard both	farthing	farthing
+feliciano	am_michael	heard both	feliciano	feliciano
+feliciano	bf_emma	heard both	feliciano	feliciano
+feta	am_michael	heard both	feta	feta
+feta	bf_emma	heard both	feta	feta
+fraunhofer	am_michael	heard both	fraunhofer	fraunhofer
+fraunhofer	bf_emma	heard both	fraunhofer	fraunhofer
+frederic	am_michael	no change	frederick	frederick
+frederic	bf_emma	no change	frederick	frederick
+fresnel	am_michael	heard both	fresnel	fresnel
+fresnel	bf_emma	heard both	fresnel	fresnel
+freyssinet	am_michael	no change	freisen at	fracine
+freyssinet	bf_emma	no change	frasonette	fracine
+friedrich	am_michael	heard both	friedrich	friedrich
+friedrich	bf_emma	heard both	friedrich	friedrich
+frontinus	am_michael	closer after	frontenas	fron tinas
+frontinus	bf_emma	heard only after	frontenas	frontinus
+fungi	am_michael	heard both	fungi	fungi
+fungi	bf_emma	heard both	fungi	fungi
+gabon	am_michael	heard only BEFORE	gabon	gub on
+gabon	bf_emma	heard only after	gabbun	gabon
+gagarin	am_michael	heard both	gagarin	gagarin
+gagarin	bf_emma	heard both	gagarin	gagarin
+galapagos	am_michael	heard only BEFORE	galapagos	gullapagos
+galapagos	bf_emma	heard only BEFORE	galapagos	gulapagos
+galoshes	am_michael	heard both	galoshes	galoshes
+galoshes	bf_emma	heard only BEFORE	galoshes	galashis
+geiger	am_michael	heard only after	jiger	geiger
+geiger	bf_emma	heard only after	jiger	geiger
+geosmin	am_michael	heard only after	geosmen	geosmin
+geosmin	bf_emma	heard both	geosmin	geosmin
+gethsemane	am_michael	heard both	gethsemane	gethsemane
+gethsemane	bf_emma	heard only after	gethsamine	gethsemane
+ghrelin	am_michael	heard only after	g relin	ghrelin
+ghrelin	bf_emma	heard only after	g relin	ghrelin
+gironde	am_michael	closer after	giand	girond
+gironde	bf_emma	closer after	in france	girond
+giuseppe	am_michael	heard both	giuseppe	giuseppe
+giuseppe	bf_emma	heard both	giuseppe	giuseppe
+gosling	am_michael	heard both	gosling	gosling
+gosling	bf_emma	heard both	gosling	gosling
+grenada	am_michael	heard only after	granada	grenada
+grenada	bf_emma	heard both	grenada	grenada
+gutenberg	am_michael	heard both	gutenberg	gutenberg
+gutenberg	bf_emma	heard both	gutenberg	gutenberg
+hadal	am_michael	closer after	hades	hatal
+hadal	bf_emma	no change	hadil	hadel
+hagar	am_michael	heard both	hagar	hagar
+hagar	bf_emma	heard both	hagar	hagar
+handkerchief	am_michael	heard both	handkerchief	handkerchief
+handkerchief	bf_emma	heard both	handkerchief	handkerchief
+hast	am_michael	heard both	hast	hast
+hast	bf_emma	heard both	hast	hast
+hatteras	am_michael	heard both	hatteras	hatteras
+hatteras	bf_emma	heard both	hatteras	hatteras
+haumea	am_michael	no change	the	howmaya
+haumea	bf_emma	no change	the	howmaya
+heinrich	am_michael	heard both	heinrich	heinrich
+heinrich	bf_emma	heard both	heinrich	heinrich
+helene	am_michael	heard both	helene	helene
+helene	bf_emma	heard both	helene	helene
+heraclitus	am_michael	heard both	heraclitus	heraclitus
+heraclitus	bf_emma	heard both	heraclitus	heraclitus
+herzegovina	am_michael	heard only BEFORE	herzegovina	hertzagovina
+herzegovina	bf_emma	heard only after	hersigovina	herzegovina
+hippocampus	am_michael	heard both	hippocampus	hippocampus
+hippocampus	bf_emma	heard both	hippocampus	hippocampus
+hokusai	am_michael	heard both	hokusai	hokusai
+hokusai	bf_emma	heard both	hokusai	hokusai
+hosea	am_michael	heard only after	hosia	hosea
+hosea	bf_emma	heard only after	hocia	hosea
+husband	am_michael	heard both	husband	husband
+husband	bf_emma	heard both	husband	husband
+husbands	am_michael	heard both	husbands	husbands
+husbands	bf_emma	heard both	husbands	husbands
+huygens	am_michael	heard only after	hygens	huygens
+huygens	bf_emma	heard only after	hygens	huygens
+hyades	am_michael	heard only after	aids	hyades
+hyades	bf_emma	heard only after	aids	hyades
+hydrazine	am_michael	heard both	hydrazine	hydrazine
+hydrazine	bf_emma	heard both	hydrazine	hydrazine
+hypocaust	am_michael	further after	hypo cost	hypercost
+hypocaust	bf_emma	no change	hyper cost	hypercost
+iapetus	am_michael	heard only after	i appear this	iapetus
+iapetus	bf_emma	heard both	iapetus	iapetus
+inge	am_michael	heard only after	n g	inge
+inge	bf_emma	closer after	n g	inger
+injera	am_michael	heard only after	angira	injera
+injera	bf_emma	heard both	injera	injera
+inkstand	am_michael	heard both	ink stand	inkstand
+inkstand	bf_emma	heard both	ink stand	inkstand
+inkwell	am_michael	heard only after	inquell	inkwell
+inkwell	bf_emma	heard only after	inquell	inkwell
+inky	am_michael	heard only after	in kai	inky
+inky	bf_emma	heard only after	in kai	inky
+io	am_michael	heard only after	cloud	io
+io	bf_emma	heard only after	eo	io
+iona	am_michael	heard only after	inlaid	iona
+iona	bf_emma	heard both	iona	iona
+isaac	am_michael	heard both	isaac	isaac
+isaac	bf_emma	heard both	isaac	isaac
+janus	am_michael	heard both	janus	janus
+janus	bf_emma	heard both	janus	janus
+jersey	am_michael	heard both	jersey	jersey
+jersey	bf_emma	heard both	jersey	jersey
+jezero	am_michael	heard only BEFORE	jezero	yeziro
+jezero	bf_emma	heard only after	gisero	jezero
+jocelyn	am_michael	heard both	jocelyn	jocelyn
+jocelyn	bf_emma	heard both	jocelyn	jocelyn
+johan	am_michael	heard only BEFORE	johan	johann
+johan	bf_emma	heard only BEFORE	johan	johann
+johannes	am_michael	heard only after	johans	johannes
+johannes	bf_emma	heard only after	johans	johannes
+jonas	am_michael	heard both	jonas	jonas
+jonas	bf_emma	heard both	jonas	jonas
+josephine	am_michael	heard both	josephine	josephine
+josephine	bf_emma	heard both	josephine	josephine
+judas	am_michael	heard both	judas	judas
+judas	bf_emma	heard both	judas	judas
+karim	am_michael	heard only BEFORE	karim	kareem
+karim	bf_emma	heard only BEFORE	karim	kareem
+kazakhstan	am_michael	heard both	kazakhstan	kazakhstan
+kazakhstan	bf_emma	heard both	kazakhstan	kazakhstan
+ketone	am_michael	heard both	ketone	ketone
+ketone	bf_emma	heard only after	ketun	ketone
+ketones	am_michael	heard both	ketones	ketones
+ketones	bf_emma	heard both	ketones	ketones
+khalifa	am_michael	no change	kalifa	kalifa
+khalifa	bf_emma	further after	kalifa	caleifer
+kibbutz	am_michael	heard both	kibbutz	kibbutz
+kibbutz	bf_emma	heard both	kibbutz	kibbutz
+kimchi	am_michael	heard both	kim chi	kimchi
+kimchi	bf_emma	heard both	kimchi	kimchi
+kiribati	am_michael	heard both	kiribati	kiribati
+kiribati	bf_emma	heard only BEFORE	kiribati	kiribas
+krone	am_michael	closer after	chrome	krona
+krone	bf_emma	no change	crone	krona
+kuiper	am_michael	heard only after	kewper	kuiper
+kuiper	bf_emma	heard only after	ice	kuiper
+kush	am_michael	heard both	kush	kush
+kush	bf_emma	heard both	kush	kush
+laika	am_michael	heard only after	laca	laika
+laika	bf_emma	closer after	laker	like a
+lammas	am_michael	further after	llamas	lamis
+lammas	bf_emma	further after	lamars	lamis
+laos	am_michael	heard both	laos	laos
+laos	bf_emma	heard both	laos	laos
+lascaux	am_michael	heard only after	lascox	lascaux
+lascaux	bf_emma	heard both	lascaux	lascaux
+laszlo	am_michael	heard both	laszlo	laszlo
+laszlo	bf_emma	heard only BEFORE	laszlo	laslubairo
+ledoux	am_michael	no change	called	called
+ledoux	bf_emma	heard only BEFORE	ledoux	called
+leibniz	am_michael	heard only after	lavenes	leibniz
+leibniz	bf_emma	heard only after	labnez	leibniz
+leighton	am_michael	heard only BEFORE	leighton	layton
+leighton	bf_emma	heard only BEFORE	leighton	layton
+leinster	am_michael	heard only after	lainster	leinster
+leinster	bf_emma	heard only after	lainster	leinster
+levi	am_michael	closer after	levees	levis
+levi	bf_emma	closer after	levees	levis
+ligeia	am_michael	no change	ligia	ligia
+ligeia	bf_emma	no change	ligia	ligia
+limón	am_michael	heard both	limon	limon
+limón	bf_emma	heard both	limon	limon
+lisbon	am_michael	heard only after	lispin	lisbon
+lisbon	bf_emma	heard only after	lispon	lisbon
+longacre	am_michael	heard only after	longeka	longacre
+longacre	bf_emma	heard only after	longaka	long acre
+luther	am_michael	heard both	luther	luther
+luther	bf_emma	heard both	luther	luther
+lyon	am_michael	heard both	lyon	lyon
+lyon	bf_emma	heard both	lyon	lyon
+macellum	am_michael	heard both	macellum	macellum
+macellum	bf_emma	heard only BEFORE	macellum	maselim
+makemake	am_michael	heard only BEFORE	make make	maki maki
+makemake	bf_emma	heard only BEFORE	make make	maki maki
+malaga	am_michael	heard both	malaga	malaga
+malaga	bf_emma	heard both	malaga	malaga
+maldives	am_michael	heard only after	maldiv	maldives
+maldives	bf_emma	heard only after	maldive	maldives
+mantis	am_michael	further after	manti	manta
+mantis	bf_emma	heard only after	manti	mantis
+marineris	am_michael	heard both	marineris	marineris
+marineris	bf_emma	heard both	marineris	marineris
+martius	am_michael	further after	marius	marshes
+martius	bf_emma	heard only BEFORE	martius	marshes
+maslin	am_michael	heard both	maslin	maslin
+maslin	bf_emma	heard both	maslin	maslin
+mattel	am_michael	heard only after	mattle	mattel
+mattel	bf_emma	heard only after	mattle	mattel
+mayen	am_michael	heard both	mayen	mayen
+mayen	bf_emma	heard both	mayen	mayen
+medici	am_michael	heard only after	medeci	medici
+medici	bf_emma	heard only after	medecai	medici
+medieval	am_michael	heard both	medieval	medieval
+medieval	bf_emma	heard both	medieval	medieval
+melatonin	am_michael	heard both	melatonin	melatonin
+melatonin	bf_emma	heard both	melatonin	melatonin
+methuselah	am_michael	heard both	methuselah	methuselah
+methuselah	bf_emma	heard only after	methucellar	methuselah
+mimas	am_michael	heard only BEFORE	mimas	mimus
+mimas	bf_emma	closer after	memus	mimus
+mira	am_michael	heard only BEFORE	mira	myra
+mira	bf_emma	heard only BEFORE	mira	myra
+mizar	am_michael	heard only BEFORE	mizar	mysar
+mizar	bf_emma	heard only BEFORE	mizar	mysar
+moana	am_michael	heard only after	mona	moana
+moana	bf_emma	heard only after	mona	moana
+moher	am_michael	heard only BEFORE	moher	maher
+moher	bf_emma	further after	mohr	muhur
+monadnock	am_michael	heard both	monadnock	monadnock
+monadnock	bf_emma	no change	monodnock	munadnock
+monier	am_michael	closer after	munnier	monnier
+monier	bf_emma	heard only after	munier	monier
+montpelier	am_michael	heard both	montpelier	montpelier
+montpelier	bf_emma	heard both	montpelier	montpelier
+montserrat	am_michael	heard both	montserrat	montserrat
+montserrat	bf_emma	heard both	montserrat	montserrat
+mosaic	am_michael	heard both	mosaic	mosaic
+mosaic	bf_emma	heard both	mosaic	mosaic
+moses	am_michael	heard both	moses	moses
+moses	bf_emma	heard both	moses	moses
+multiply	am_michael	heard both	multiply	multiply
+multiply	bf_emma	heard both	multiply	multiply
+mycorrhiza	am_michael	heard both	mycorrhiza	mycorrhiza
+mycorrhiza	bf_emma	no change	mycorrhizae	mycorrhizae
+mycorrhizal	am_michael	heard only BEFORE	mycorrhizal	micorrhizal
+mycorrhizal	bf_emma	heard both	mycorrhizal	mycorrhizal
+myristicin	am_michael	heard both	myristicin	myristicin
+myristicin	bf_emma	heard both	myristicin	myristicin
+málaga	am_michael	heard both	malaga	malaga
+málaga	bf_emma	heard both	malaga	malaga
+namath	am_michael	heard both	namath	namath
+namath	bf_emma	heard both	namath	namath
+narcissus	am_michael	heard both	narcissus	narcissus
+narcissus	bf_emma	heard both	narcissus	narcissus
+natalis	am_michael	heard only after	etalis	natalis
+natalis	bf_emma	heard only BEFORE	natalis	nautilus
+navidad	am_michael	closer after	navadad	navi daud
+navidad	bf_emma	heard only BEFORE	navidad	navidod
+naypyidaw	am_michael	further after	nape i dol	nepidol
+naypyidaw	bf_emma	no change	napiador	napidor
+nebuchadnezzar	am_michael	heard both	nebuchadnezzar	nebuchadnezzar
+nebuchadnezzar	bf_emma	heard both	nebuchadnezzar	nebuchadnezzar
+nereid	am_michael	closer after	on the card	niriad
+nereid	bf_emma	closer after	on the card	niriad
+nike	am_michael	heard only after	night	nike
+nike	bf_emma	heard only after	night	nike
+noel	am_michael	heard only after	nol	noel
+noel	bf_emma	heard only after	null	noel
+noël	am_michael	heard only after	nile	noel
+noël	bf_emma	heard only BEFORE	noel	noelle
+oberon	am_michael	heard both	oberon	oberon
+oberon	bf_emma	heard both	oberon	oberon
+oman	am_michael	heard both	o man	oman
+oman	bf_emma	heard both	oman	oman
+oort	am_michael	heard only after	ouit	oort
+oort	bf_emma	heard only after	ooit	oort
+openers	am_michael	heard both	openers	openers
+openers	bf_emma	heard only after	canopeners	openers
+ophiuchus	am_michael	heard only after	of afyachas	ophiuchus
+ophiuchus	bf_emma	heard both	ophiuchus	ophiuchus
+ostia	am_michael	heard only after	astia	ostia
+ostia	bf_emma	heard both	ostia	ostia
+oumuamua	am_michael	closer after	almuamua	oumu mua
+oumuamua	bf_emma	closer after	aumuamua	oumu mua
+outgoing	am_michael	heard both	outgoing	outgoing
+outgoing	bf_emma	heard both	outgoing	outgoing
+oxytocin	am_michael	heard only after	oxitosin	oxytocin
+oxytocin	bf_emma	heard both	oxytocin	oxytocin
+palatine	am_michael	heard both	palatine	palatine
+palatine	bf_emma	heard both	palatine	palatine
+panettone	am_michael	heard only after	panettin	panettone
+panettone	bf_emma	heard both	panettone	panettone
+patella	am_michael	heard only after	patela	patella
+patella	bf_emma	heard only after	patela	patella
+pele	am_michael	closer after	peel	pelle
+pele	bf_emma	closer after	peel	pelle
+perseid	am_michael	heard only after	percy	perseid
+perseid	bf_emma	heard only after	persaid	perseid
+perseids	am_michael	heard both	perseids	perseids
+perseids	bf_emma	heard only after	persades	perseids
+petrichor	am_michael	heard only after	petriture	petrichor
+petrichor	bf_emma	heard only after	petriture	petrichor
+peugeot	am_michael	no change	pugeot	pugeot
+peugeot	bf_emma	further after	pugiot	pugio
+phineas	am_michael	heard only after	finnias	phineas
+phineas	bf_emma	heard only after	finias	phineas
+phobos	am_michael	heard both	phobos	phobos
+phobos	bf_emma	heard only after	fobuz low	phobos
+piazzi	am_michael	heard both	piazzi	piazzi
+piazzi	bf_emma	heard both	piazzi	piazzi
+piccard	am_michael	heard only after	pickard	piccard
+piccard	bf_emma	heard only after	pickard	piccard
+picchu	am_michael	heard only after	is here	picchu
+picchu	bf_emma	heard both	picchu	picchu
+pikachu	am_michael	heard only BEFORE	pikachu	peek at you
+pikachu	bf_emma	heard both	pikachu	pikachu
+pilate	am_michael	closer after	pilly	pilot
+pilate	bf_emma	further after	pillate	pilot
+pileus	am_michael	heard only after	pilius	pileus
+pileus	bf_emma	no change	pilius	pilius
+pinocchio	am_michael	closer after	pinacchios	pinocchios
+pinocchio	bf_emma	no change	pinocchios	pinocchios
+plato	am_michael	heard both	plato	plato
+plato	bf_emma	heard only after	plateau	plato
+playstation	am_michael	heard both	playstation	playstation
+playstation	bf_emma	heard both	playstation	playstation
+pliny	am_michael	heard both	pliny	pliny
+pliny	bf_emma	heard both	pliny	pliny
+pokedex	am_michael	further after	poke decks	pulkaydex
+pokedex	bf_emma	heard both	pokedex	pokedex
+pompeii	am_michael	heard both	pompeii	pompeii
+pompeii	bf_emma	heard both	pompeii	pompeii
+popeye	am_michael	heard only after	pol pie	popeye
+popeye	bf_emma	further after	popay	pop
+poughkeepsie	am_michael	heard only after	pokeepsie	poughkeepsie
+poughkeepsie	bf_emma	heard only after	pokiepsy	poughkeepsie
+poutine	am_michael	no change	pouting	putin
+poutine	bf_emma	heard both	poutine	poutine
+poveglia	am_michael	heard both	poveglia	poveglia
+poveglia	bf_emma	heard only after	povglia	poveglia
+prochlorococcus	am_michael	heard only after	proclorococcus	prochlorococcus
+prochlorococcus	bf_emma	heard only after	proclorococcus	prochlorococcus
+príncipe	am_michael	closer after	print	principae
+príncipe	bf_emma	closer after	print sape	principae
+pueblito	am_michael	closer after	publido	puablito
+pueblito	bf_emma	further after	publito	puablito
+qixi	am_michael	further after	kixi	chishi
+qixi	bf_emma	further after	kixi	is
+quadrantid	am_michael	no change	quadranted	quad ranted
+quadrantid	bf_emma	no change	quadranted	quadranted
+quadrantids	am_michael	no change	quadrant its	quadrant its
+quadrantids	bf_emma	heard both	quadrantids	quadrantids
+quaoar	am_michael	no change	quayar	qua war
+quaoar	bf_emma	further after	quaera	word
+qwerty	am_michael	heard only after	q wordy	qwerty
+qwerty	bf_emma	heard both	qwerty	qwerty
+rabat	am_michael	heard only after	rabbit	rabat
+rabat	bf_emma	further after	rabbit	robot
+rachmaninoff	am_michael	heard both	rachmaninoff	rachmaninoff
+rachmaninoff	bf_emma	heard only BEFORE	rachmaninoff	rokmaninoff
+rahab	am_michael	heard both	rahab	rahab
+rahab	bf_emma	heard both	rahab	rahab
+rapunzel	am_michael	heard only after	rapins	rapunzel
+rapunzel	bf_emma	heard both	rapunzel	rapunzel
+rechtschaffen	am_michael	closer after	richchaffin	rechshaufen
+rechtschaffen	bf_emma	further after	richchaffen	rechshofan
+rematch	am_michael	heard both	rematch	rematch
+rematch	bf_emma	heard both	rematch	rematch
+remy	am_michael	closer after	remind	remi
+remy	bf_emma	closer after	ramai	remi
+resistance	am_michael	heard both	resistance	resistance
+resistance	bf_emma	heard both	resistance	resistance
+resurrection	am_michael	heard both	resurrection	resurrection
+resurrection	bf_emma	heard both	resurrection	resurrection
+reykjavik	am_michael	heard only after	rakjevic	reykjavik
+reykjavik	bf_emma	heard only after	reykjevic	reykjavik
+reykjavík	am_michael	heard both	reykjavik	reykjavik
+reykjavík	bf_emma	heard only after	reykjevic	reykjavik
+rhea	am_michael	no change	replane	ria
+rhea	bf_emma	closer after	re	rear
+ringed	am_michael	heard both	ringed	ringed
+ringed	bf_emma	heard both	ringed	ringed
+romanum	am_michael	heard only BEFORE	romanum	romonum
+romanum	bf_emma	heard only after	romannum	romanum
+rupee	am_michael	heard both	rupee	rupee
+rupee	bf_emma	heard both	rupee	rupee
+rupes	am_michael	closer after	roops	rupees
+rupes	bf_emma	closer after	roops	rupees
+sabrage	am_michael	further after	sabriage	subrage
+sabrage	bf_emma	no change	sabridge	sabraj
+sagan	am_michael	heard both	sagan	sagan
+sagan	bf_emma	heard both	sagan	sagan
+salk	am_michael	heard only BEFORE	salk	sulk
+salk	bf_emma	heard both	salk	salk
+saltpeter	am_michael	heard only after	salt patter	salt peter
+saltpeter	bf_emma	further after	salt pettor	salt pita
+sargassum	am_michael	heard only after	sargasso	sargassum
+sargassum	bf_emma	heard only after	sargasso	sargassum
+scheiner	am_michael	heard only after	schaner	scheiner
+scheiner	bf_emma	heard only after	schane	scheiner
+schott	am_michael	further after	scott	shot
+schott	bf_emma	further after	scott	shot
+schwabe	am_michael	heard only BEFORE	schwabe	schwabber
+schwabe	bf_emma	heard only BEFORE	schwabe	schwabber
+scissors	am_michael	heard both	scissors	scissors
+scissors	bf_emma	heard only after	sisters	scissors
+sheba	am_michael	heard both	sheba	sheba
+sheba	bf_emma	heard both	sheba	sheba
+sievert	am_michael	further after	siver	seiver
+sievert	bf_emma	heard only after	sivert	sievert
+siffre	am_michael	further after	siffer	sifra
+siffre	bf_emma	closer after	siffer	sifre
+sinoatrial	am_michael	further after	synotrial	sign away trio
+sinoatrial	bf_emma	closer after	synotrial	sinuatrial
+siphonophores	am_michael	heard both	siphonophores	siphonophores
+siphonophores	bf_emma	heard both	siphonophores	siphonophores
+sofar	am_michael	heard only after	safar	sofar
+sofar	bf_emma	heard both	sofar	sofar
+songhai	am_michael	heard only BEFORE	songhai	songai
+songhai	bf_emma	heard only BEFORE	songhai	sangai
+soyuz	am_michael	heard only after	soyas	soyuz
+soyuz	bf_emma	heard only after	sawyers	soyuz
+spongebob	am_michael	heard both	spongebob	spongebob
+spongebob	bf_emma	heard both	spongebob	spongebob
+stapes	am_michael	heard both	stapes	stapes
+stapes	bf_emma	heard both	stapes	stapes
+staten	am_michael	heard both	staten	staten
+staten	bf_emma	heard both	staten	staten
+strauss	am_michael	heard only after	stross	strauss
+strauss	bf_emma	heard only after	stross	strauss
+stromatolites	am_michael	heard both	stromatolites	stromatolites
+stromatolites	bf_emma	heard both	stromatolites	stromatolites
+supernovae	am_michael	heard only after	supernova	supernovae
+supernovae	bf_emma	heard only after	supernova	supernovae
+tambora	am_michael	heard both	tambora	tambora
+tambora	bf_emma	heard only after	tambor	tambora
+tchaikovsky	am_michael	heard only after	tchikovsky	tchaikovsky
+tchaikovsky	bf_emma	heard only after	teachakovsky	tchaikovsky
+telesto	am_michael	heard only BEFORE	telesto	tolesto
+telesto	bf_emma	heard only BEFORE	telesto	tolesto
+testaccio	am_michael	heard only after	testaxio	testaccio
+testaccio	bf_emma	heard only after	testaxio	testaccio
+tethys	am_michael	heard both	tethys	tethys
+tethys	bf_emma	heard both	tethys	tethys
+thebe	am_michael	heard both	thebe	thebe
+thebe	bf_emma	heard only after	theeb	thebe
+theses	am_michael	heard only after	the seas	theses
+theses	bf_emma	heard only after	the seas	theses
+thuillier	am_michael	closer after	the illness	tuilliers
+thuillier	bf_emma	further after	thuelier	tuillez
+toblerone	am_michael	heard both	toblerone	toblerone
+toblerone	bf_emma	heard only BEFORE	toblerone	tobleromba
+tombaugh	am_michael	heard only BEFORE	tombaugh	tombow
+tombaugh	bf_emma	heard only BEFORE	tombaugh	tombow
+trajan	am_michael	closer after	tragions	trajans
+trajan	bf_emma	closer after	tragions	trajans
+trieste	am_michael	heard only after	tri st	trieste
+trieste	bf_emma	heard only after	triest	trieste
+triumphal	am_michael	heard both	triumphal	triumphal
+triumphal	bf_emma	heard both	triumphal	triumphal
+tunguska	am_michael	heard both	tunguska	tunguska
+tunguska	bf_emma	heard both	tunguska	tunguska
+turquoise	am_michael	heard both	turquoise	turquoise
+turquoise	bf_emma	heard both	turquoise	turquoise
+tuvalu	am_michael	closer after	to value	tuvalo
+tuvalu	bf_emma	heard only after	tu value	tuvalu
+tvashtar	am_michael	closer after	tvaster	to vashtar
+tvashtar	bf_emma	further after	tvashta	tvoshta
+tyree	am_michael	heard both	tyree	tyree
+tyree	bf_emma	heard both	tyree	tyree
+tzatziki	am_michael	heard only BEFORE	tzatziki	sat seeking
+tzatziki	bf_emma	heard both	tzatziki	tzatziki
+umami	am_michael	heard only after	yumami	umami
+umami	bf_emma	heard both	umami	umami
+unger	am_michael	closer after	undures	ungers
+unger	bf_emma	further after	ungers	donaldingers
+urbain	am_michael	heard both	urbain	urbain
+urbain	bf_emma	heard both	urbain	urbain
+vagus	am_michael	heard only BEFORE	vagus	vegas
+vagus	bf_emma	heard only BEFORE	vagus	vegas
+valles	am_michael	heard only after	vals	valles
+valles	bf_emma	heard only after	valleys	valles
+valsalva	am_michael	heard both	valsalva	valsalva
+valsalva	bf_emma	heard both	valsalva	valsalva
+vasilopita	am_michael	heard only BEFORE	vasilopita	vasalopita
+vasilopita	bf_emma	closer after	vasilopeter a	vasalopita
+vasoconstriction	am_michael	heard both	vasoconstriction	vasoconstriction
+vasoconstriction	bf_emma	heard both	vasoconstriction	vasoconstriction
+vasopressin	am_michael	heard both	vasopressin	vasopressin
+vasopressin	bf_emma	heard both	vasopressin	vasopressin
+velours	am_michael	further after	velors	valour
+velours	bf_emma	closer after	velas for	valour
+venera	am_michael	heard both	venera	venera
+venera	bf_emma	heard only BEFORE	venera	vinera
+verus	am_michael	no change	varys	viris
+verus	bf_emma	heard only BEFORE	verus	viris
+vigiles	am_michael	heard only BEFORE	vigiles	vigilees
+vigiles	bf_emma	heard only BEFORE	vigiles	vigilis
+vinci	am_michael	heard both	vinci	vinci
+vinci	bf_emma	heard both	vinci	vinci
+vireos	am_michael	further after	viros	virios
+vireos	bf_emma	closer after	virus	virios
+volvo	am_michael	heard both	volvo	volvo
+volvo	bf_emma	heard both	volvo	volvo
+wiseman	am_michael	heard only after	weissman	wiseman
+wiseman	bf_emma	heard only after	weissman	wiseman
+wisest	am_michael	heard both	wisest	wisest
+wisest	bf_emma	heard both	wisest	wisest
+wojtek	am_michael	further after	watch deck	void eck
+wojtek	bf_emma	heard only BEFORE	wojtek	voitec
+woodlice	am_michael	heard only after	woodless	wood lice
+woodlice	bf_emma	heard only after	woodless	wood lice
+wort	am_michael	heard both	wort	wort
+wort	bf_emma	heard both	wort	wort
+xenophyophore	am_michael	no change	xenophiophore	xenophilophore
+xenophyophore	bf_emma	heard only BEFORE	xenophyophore	xenophilophore
+xochimilco	am_michael	heard only after	of zachimilco	xochimilco
+xochimilco	bf_emma	heard both	xochimilco	xochimilco
+yamauchi	am_michael	heard only after	yamachi	yamauchi
+yamauchi	bf_emma	heard only BEFORE	yamauchi	yamaruchi
+yoshida	am_michael	heard both	yoshida	yoshida
+yoshida	bf_emma	heard both	yoshida	yoshida
+zacchaeus	am_michael	heard both	zacchaeus	zacchaeus
+zacchaeus	bf_emma	heard both	zacchaeus	zacchaeus
+zufall	am_michael	closer after	zufo had	zufal
+zufall	bf_emma	no change	zufoel	keizufal
