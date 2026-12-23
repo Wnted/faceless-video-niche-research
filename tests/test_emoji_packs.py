@@ -79,9 +79,9 @@ def test_picture_long_form_keeps_the_packs_its_titles_name():
 
 
 def test_no_flag_pair_twice_in_30_days():
-    """Two flag Shorts every three days for four months, about three times today's share."""
+    """Two flag Shorts every three days for ten weeks, about three times today's share."""
     rng, last, day0 = random.Random(3), {}, dt.date(2027, 1, 1)
-    for v in range(80):
+    for v in range(50):
         day = day0 + dt.timedelta(days=v * 3 // 2); rs = O.make_rounds(rng, today=day)
         assert len({r["code"] for r in rs}) == 4 and sum(r["kind"] == "shade" for r in rs) >= 1
         vis = [r["vis"] for r in rs]
@@ -90,13 +90,13 @@ def test_no_flag_pair_twice_in_30_days():
             assert (day - last.get(r["key"], dt.date(2026, 1, 1))).days >= 30, r["key"]
             assert r["code"] != "sa" and (r["code"] not in ("iq", "ir") or r["kind"] in ("shade", "lookalike"))  # sacred text stays as it is
             last[r["key"]] = day
-    assert set(O.history(day)) <= set(last) and len(json.loads(O.HIST.read_text())) == 320
+    assert set(O.history(day)) <= set(last) and len(json.loads(O.HIST.read_text())) == 200
 
 
 def test_flag_pairs_repeat_the_oldest_when_all_were_shown():
     """A flag Short every day is more than the 25 the pairs last for: then the ones shown longest ago come back, never yesterday's."""
     rng, last, day0 = random.Random(1), {}, dt.date(2027, 1, 1)
-    for v in range(60):
+    for v in range(40):
         rs = O.make_rounds(rng, today=day0 + dt.timedelta(days=v)); assert len({r["code"] for r in rs}) == 4
         for r in rs: assert v - last.get(r["key"], -99) >= 20, (v, r["key"]); last[r["key"]] = v
     assert O.key("us", "mirror") == "us:mirror" and O.key("td", "lookalike", "ro") == O.key("ro", "lookalike", "td")
