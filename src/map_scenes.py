@@ -233,7 +233,7 @@ def shade(d):
 def sea(page, cam):
     """Water and the globe's rim."""
     s = page.s
-    if cam.kind == "globe" and cam.k < 1.4 * page.h:
+    if cam.kind == "globe" and cam.k < math.hypot(max(cam.focus[0], page.w - cam.focus[0]), max(cam.focus[1], page.h - cam.focus[1])):   # its rim is in the picture
         (cx, cy), r = cam.focus, cam.k
         for i in (3, 2, 1): page.disc((cx, cy), r + 14 * i, fill=(24 - 5 * i + 9, 78 - 14 * i, 138 - 22 * i))   # air
         page.disc((cx, cy), r, fill=SEA)
@@ -401,7 +401,10 @@ def base(page, cam, s, u, t, colors=None):
     if s.get("shift"): shifted(page, cam, s["shift"], u)
     dim = min(1.0, max(0.0, (1.3 - cam.k / page.h) / .7)) if cam.kind == "globe" else 0
     if dim > .02:  # the ball's shadow fades while the camera comes closer
-        d = round(2 * cam.k * page.s); m = shade(round(d / 8)).resize((d, d)).point(lambda v: v * dim); page.im.paste((2, 8, 22), (round(cam.focus[0] * page.s - d / 2), round(cam.focus[1] * page.s - d / 2)), m); page.d = ImageDraw.Draw(page.im, "RGBA")
+        d = 2 * cam.k * page.s; m = shade(512); x, y = cam.focus[0] * page.s - d / 2, cam.focus[1] * page.s - d / 2
+        a, b, c, e = max(0, round(x)), max(0, round(y)), min(page.im.width, round(x + d)), min(page.im.height, round(y + d))   # only the part in the picture
+        m = m.resize((c - a, e - b), Image.BILINEAR, box=[min(512, max(0, v * 512 / d)) for v in (a - x, b - y, c - x, e - y)]).point(lambda v: v * dim)
+        page.im.paste((2, 8, 22), (a, b), m); page.d = ImageDraw.Draw(page.im, "RGBA")
     items(page, cam, [i for i in its if i.get("t", "pin") not in ("area", "border", "state")], u, t)
     if s.get("note"): note(page, s["note"])
 
