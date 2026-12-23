@@ -248,13 +248,13 @@ def main():
             print(f"{fmt} failed, making a flag quiz instead:", repr(e))  # a new format must never block the upload
             fmt, test = "flags", None
     if fmt == "flags":
-        import flags
+        import flags, odd_flags
         arms = ab_arms(fresh({"hook": FLAG_HOOKS}, ["hook"]), False)
         arms["end_cta"] = end_cta()
         fp = quiz_guard(arms, fmt, FLAG_HOOKS, seed, recent)
         n = 4; hook, voice = arms["hook"].format(n=n), arms["voice"]
-        arms["flags_version"] = flags.VERSION  # not a random arm: marks the new flag Shorts for comparing by hand
-        dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, n=n, music=arms["music"], hook_style=arms["hook_style"],
+        arms["flags_version"] = odd_flags.VERSION  # not a random arm: marks the new flag Shorts for comparing by hand
+        dur, rounds = odd_flags.build(hook, voice, mp4, tts_factory(), seed, n=n, music=arms["music"], hook_style=arms["hook_style"],
                                   end_cta=arms["end_cta"])
         title = flag_title(hook)
         desc = ("Find the odd flag out in every round. The last round is the hardest. "
