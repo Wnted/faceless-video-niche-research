@@ -14,8 +14,8 @@
    "visual2": "bird beak open",
    "label": "1,291 YAWNS",
    "clips": [
+    "pb:151911",
     "pb:264375",
-    "pb:264363",
     "pb:142088"
    ]
   },
@@ -37,7 +37,8 @@
    "label": "COOLING?",
    "clips": [
     "pb:44647",
-    "pb:206173"
+    "pb:206173",
+    "pb:180693"
    ]
   },
   {
@@ -47,7 +48,8 @@
    "label": "21 OF 29",
    "clips": [
     "pb:233504",
-    "pb:237988"
+    "pb:237988",
+    "pb:132257"
    ],
    "needs_visual": "No free clip shows it: a yawning dog"
   }
@@ -88,6 +90,6 @@
   "changed": []
  },
  "hook_clips": [
-  "pb:117749"
+  "pb:264363"
  ]
 }

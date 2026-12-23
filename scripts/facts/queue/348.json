@@ -15,8 +15,7 @@
    "label": "30 TRILLION",
    "clips": [
     "pb:21617",
-    "pb:353619",
-    "pb:26799"
+    "pb:353619"
    ]
   },
   {
@@ -26,7 +25,7 @@
    "clips": [
     "pb:6583",
     "pb:40781",
-    "pb:174944"
+    "pb:116513"
    ],
    "needs_visual": "No free clip shows it: a red blood cell pushing out its nucleus"
   },
@@ -36,6 +35,7 @@
    "visual2": "breathing fresh air",
    "clips": [
     "pb:35461",
+    "pb:189681",
     "pb:184538"
    ]
   },
@@ -56,8 +56,7 @@
    "visual2": "person portrait",
    "clips": [
     "pb:104536",
-    "pb:171044",
-    "pb:218955"
+    "pb:171044"
    ]
   }
  ],

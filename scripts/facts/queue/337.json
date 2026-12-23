@@ -15,8 +15,8 @@
    "label": "SWEAT PORES",
    "clips": [
     "pb:38115",
-    "pb:33221",
-    "pb:8283"
+    "pb:162503",
+    "pb:34818"
    ]
   },
   {
@@ -25,8 +25,9 @@
    "visual2": "doctor vintage",
    "label": "SMOOTH FINGERS",
    "clips": [
-    "pb:106885",
-    "pb:34730"
+    "pb:49815",
+    "pb:34730",
+    "pb:34211"
    ],
    "needs_visual": "No free clip shows it: a 1930s clinic, or a nerve test on a hand"
   },
@@ -48,8 +49,7 @@
    "label": "1 : 1",
    "clips": [
     "pb:197489",
-    "pb:262464",
-    "pb:192281"
+    "pb:262464"
    ]
   }
  ],

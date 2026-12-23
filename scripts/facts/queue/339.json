@@ -14,8 +14,8 @@
    "visual2": "brown eyes face",
    "label": "MELANIN = BROWN",
    "clips": [
-    "pb:41073",
-    "pb:34848"
+    "pb:34848",
+    "pb:122389"
    ]
   },
   {
@@ -25,7 +25,7 @@
    "clips": [
     "pb:171851",
     "pb:158384",
-    "pb:9825"
+    "pb:216058"
    ]
   },
   {
@@ -45,7 +45,7 @@
    "visual2": "family tree old photos",
    "label": "162 PEOPLE",
    "clips": [
-    "pb:10667",
+    "pb:26920",
     "pb:137573",
     "pb:202753"
    ]

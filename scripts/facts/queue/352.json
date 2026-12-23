@@ -36,8 +36,9 @@
    "visual2": "runner sweating",
    "label": "10X THE SWEAT",
    "clips": [
-    "pb:20106",
-    "pb:20112"
+    "pb:20107",
+    "pb:20108",
+    "pb:66993"
    ]
   },
   {
@@ -46,8 +47,8 @@
    "visual2": "chimpanzee sitting",
    "clips": [
     "pb:66992",
-    "pb:151911",
-    "pb:43631"
+    "pb:305125",
+    "pb:45285"
    ]
   }
  ],
@@ -75,6 +76,6 @@
   "changed": []
  },
  "hook_clips": [
-  "pb:305125"
+  "pb:151911"
  ]
 }
