@@ -21,7 +21,7 @@
    ]
   },
   {
-   "text": "Now slide it over at the same scale. It shrinks, and Africa is about fourteen times larger.",
+   "text": "Now slide it over at the same scale. It shrinks, and Africa is about fourteen times larger. And this is still the largest island in the world.",
    "visual": "old world map",
    "clips": [
     "map:greenland-slide",
@@ -30,7 +30,7 @@
    ]
   },
   {
-   "text": "It is the map's fault. The farther a country is from the equator, the bigger it is drawn.",
+   "text": "It is the map's fault. The farther a country is from the equator, the bigger it is drawn. This far north, areas come out about ten times too large.",
    "visual": "old world map",
    "clips": [
     "map:greenland-why",
@@ -248,6 +248,7 @@
  "insight": {
   "line": 2,
   "also": [
+   3,
    4
   ],
   "math": "Africa 30.34 million square km / Greenland 2.17 million square km = 14.0. Areas of our own drawn shapes: 29.99 / 2.155 = 13.9. Australia 7.7 / 2.17 = 3.5. Mercator draws areas at 72 degrees north 1 / cos(72) squared = 10.5 times too large"
@@ -258,7 +259,8 @@
    "url": "https://www.esa.int/Applications/Observing_the_Earth/Earth_from_Space_Greenland_s_east_coast",
    "lines": [
     0,
-    1
+    1,
+    2
    ],
    "checked": "opened"
   },

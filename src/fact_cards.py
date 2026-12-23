@@ -191,7 +191,7 @@ def picture(s, t, j): return frame(s, (j["t0"] + t) / j["end"], j["t0"] + t, j["
 
 def clip(s, seconds, out, landscape=False, part=1, parts=1, extra=0.0):
     w, h = (1920, 1080) if landscape else (1080, 1920)
-    return M.encode(s, seconds + extra, out, w, h, module="fact_cards", t0=(part - 1) * seconds, end=seconds * (.82 if parts < 2 else 1.7))
+    return M.encode(s, seconds + extra, out, w, h, module="fact_cards", t0=(part - 1) * seconds, end=M.action_end(seconds, parts))
 
 
 def fetch(name, seconds, tmp, landscape):

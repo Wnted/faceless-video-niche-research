@@ -30,7 +30,7 @@
    ]
   },
   {
-   "text": "The Moon is 2,160 miles across. That is more than 300 miles less.",
+   "text": "The Moon is 2,160 miles across. That is more than 300 miles less, and less than a third of the width of Earth.",
    "visual": "full moon",
    "clips": [
     "map:moon-gap",
@@ -48,7 +48,7 @@
    ]
   },
   {
-   "text": "And it only looks small because it is far away. Thirty Earths would fit in the gap.",
+   "text": "And it only looks small because it is 238,855 miles away on average. Thirty Earths would fit in the gap.",
    "visual": "full moon",
    "clips": [
     "map:moon-far",
