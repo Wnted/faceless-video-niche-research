@@ -161,6 +161,13 @@ def test_no_text_leaves_its_box(theme, monkeypatch):
     for m in QT.ROUND_MODES: assert all(QT.OPT_Y <= y and y + h <= QT.OPT_Y + QT.OPT_H for _, y, _, h in sc.slots(m, 4))
 
 
+def test_sliding_tiles_never_touch_the_clock(monkeypatch):
+    rounds, _ = _episode(); sc = QT.Scene(rounds, "Animals", 0, 1); low = []; real = QT.A.compose
+    monkeypatch.setattr(QT.A, "compose", lambda bg, sp: low.append(max(s.cy + s.dy + s.img.height / 2 - 16 for s in sp)) or real(bg, sp))
+    for i in (2, 12, 22, 32, 42): sc.question(i, "q", 0.0)
+    assert len(low) == 5 and max(low) <= QT.LOW_Y + 46 + 22 - 62  # the top of the clock's circle
+
+
 def test_titles_name_the_theme_and_claim_nothing(monkeypatch):
     for tpl in (titles.QUIZ, titles.QUIZ_MIX):
         monkeypatch.setattr(titles.learn, "choose", lambda o, rng, channel=None: {"lt_title": rng.choice(o["lt_title"])})

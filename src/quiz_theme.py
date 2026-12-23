@@ -323,7 +323,7 @@ class Scene:
         else: sp += self.tiles(i, lambda k: "on", "on")
         if phase == "q" and i > 1:  # slides in; question 1 is simply there in the first frame
             for k, s in enumerate(sp):
-                e = A.ease_out_cubic(A.prog(lt, 0.03 * k, IN)); s = sp[k] = s.moved(0, (1 - e) * 70); s.alpha = 0.35 + 0.65 * e
+                e = A.ease_out_cubic(A.prog(lt, 0.03 * k, IN)); s = sp[k] = s.moved(0, (1 - e) * 34); s.alpha = 0.35 + 0.65 * e
         elif phase == "count" and mode == "late":
             for k in range(n_fixed, len(sp)):
                 s = sp[k] = sp[k].moved(); s.scale = A.lerp(0.7, 1, A.ease_out_back(A.prog(lt, 0.05 * (k - n_fixed), 0.28)))
