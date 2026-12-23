@@ -2,7 +2,8 @@
 order: 91
 title: How Bread Was Made 1,000 Years Ago | {length} History Documentary for Sleep
 alt_title: From Field to Loaf in a Medieval Village | {length} History Documentary for Sleep
-thumb_text: MEDIEVAL BREAD
+thumb_text: MONTHS OF WORK
+thumb_subject: loaf
 intro: A loaf of bread once took a whole village and most of a year. This is the story of that loaf, told at walking pace, from the plough to the oven.
 intro_visual: countryside dawn
 tags: medieval life, history of bread, middle ages, medieval village, watermill, history documentary, history for sleep
