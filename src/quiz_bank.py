@@ -196,10 +196,10 @@ LISTFILL = {
 CLUES = [  # (country, difficulty, clue 1 vague -> clue 3 giveaway)
     ("Egypt", "easy", "It borders Libya and Sudan", "The Suez Canal runs through it", "The pyramids of Giza are here"),
     ("Japan", "easy", "It has no land borders", "Its currency is the yen", "Its highest peak is Mount Fuji"),
-    ("Brazil", "easy", "Biggest country in South America", "People here speak Portuguese", "Rio de Janeiro is one of its cities"),
+    ("Brazil", "easy", "It borders ten countries or territories", "People here speak Portuguese", "Rio de Janeiro is one of its cities"),
     ("Australia", "easy", "It has no land borders", "Its capital is Canberra", "The Great Barrier Reef is here"),
     ("Italy", "easy", "It borders Austria and Slovenia", "It surrounds two tiny countries", "It is shaped like a boot"),
-    ("Canada", "easy", "Second largest country by area", "English and French are official", "A maple leaf is on its flag"),
+    ("Canada", "easy", "It has the world's longest coastline", "English and French are official", "A maple leaf is on its flag"),
     ("India", "easy", "It borders Nepal and Bangladesh", "Its currency is the rupee", "The Taj Mahal is here"),
     ("Mexico", "easy", "It borders Guatemala and Belize", "Its currency is the peso", "Chichen Itza is here"),
     ("Switzerland", "medium", "Landlocked, with five neighbors", "It has four national languages", "Its flag is a square"),
@@ -219,6 +219,11 @@ CLUES = [  # (country, difficulty, clue 1 vague -> clue 3 giveaway)
     ("Slovenia", "hard", "It borders Italy and Croatia", "It uses the euro", "Its capital is Ljubljana"),
     ("Ethiopia", "hard", "It borders Kenya and Somalia", "It has no coast", "Its capital is Addis Ababa"),
 ]
+
+
+# The country a clues video opens on: clue 1 is on screen from frame 0 and must make people think. Never one it gives away
+# (it was "Biggest country in South America") nor the bare "It has no land borders", which fits dozens of countries.
+CLUE_OPENERS = ["South Africa", "Egypt", "Italy", "India", "Mexico", "Brazil", "Switzerland"]
 
 
 # Emoji decoys (arm decoys = close / old). "old" draws them at random from the category, which made these answers obvious

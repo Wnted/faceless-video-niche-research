@@ -1,0 +1,550 @@
+{
+ "inventions-01": {
+  "pick": "Burrs",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "bb7271dbbbe1",
+  "date": "2026-12-22",
+  "q": "What stuck to a dog's fur and inspired Velcro?"
+ },
+ "inventions-02": {
+  "pick": "Wallpaper",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Textured wallpaper, 1957.",
+  "hash": "4caab7133f11",
+  "date": "2026-12-22",
+  "q": "What was Bubble Wrap first meant to be?"
+ },
+ "inventions-03": {
+  "pick": "A US president",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Theodore Roosevelt.",
+  "hash": "70aca6c18ade",
+  "date": "2026-12-22",
+  "q": "Who was the teddy bear named after?"
+ },
+ "inventions-04": {
+  "pick": "Play well",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "From 'leg godt'.",
+  "hash": "d35671cc3b72",
+  "date": "2026-12-22",
+  "q": "What do the Danish words behind the name LEGO mean?"
+ },
+ "inventions-05": {
+  "pick": "A young boy",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Frank Epperson, aged 11.",
+  "hash": "3ced3d2a9a8e",
+  "date": "2026-12-22",
+  "q": "Who accidentally invented the Popsicle in 1905?"
+ },
+ "inventions-06": {
+  "pick": "Graphite and clay",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Quotation marks around 'lead' rule out the lead option, but only mildly.",
+  "hash": "c1d0f968379b",
+  "date": "2026-12-22",
+  "q": "What is the \"lead\" in a pencil really made of?"
+ },
+ "inventions-07": {
+  "pick": "A candy bar",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The Percy Spencer story; accounts differ on the type of candy, but 'reportedly' covers this.",
+  "hash": "c93023888d54",
+  "date": "2026-12-22",
+  "q": "What reportedly melted in a pocket and inspired the microwave?",
+  "history": [
+   {
+    "pick": "A candy bar",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "Often said to be a chocolate or peanut cluster bar; still a candy bar.",
+    "hash": "dd4a7eebcb41",
+    "date": "2026-12-22",
+    "q": "What melted in Percy Spencer's pocket and inspired the microwave oven?"
+   }
+  ]
+ },
+ "inventions-08": {
+  "pick": "Pie tins",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Frisbie Pie Company tins.",
+  "hash": "eb83f043751e",
+  "date": "2026-12-22",
+  "q": "What did students toss around before plastic Frisbees existed?"
+ },
+ "inventions-09": {
+  "pick": "A glue that was too weak",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Spencer Silver was seeking a strong adhesive and got a weak, reusable one. The answer is fairly guessable from how sticky notes behave.",
+  "hash": "794826a981b1",
+  "date": "2026-12-22",
+  "q": "What accident made sticky notes possible?",
+  "history": [
+   {
+    "pick": "A glue that was too weak",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "The word 'sticky' in the question hints at glue.",
+    "hash": "673c42c84f55",
+    "date": "2026-12-22",
+    "q": "What accident made sticky notes possible?"
+   }
+  ]
+ },
+ "inventions-10": {
+  "pick": "Watches",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Often called a coin pocket today, but it was made for pocket watches.",
+  "hash": "2d087061ed78",
+  "date": "2026-12-22",
+  "q": "What was the tiny extra pocket on jeans made for?"
+ },
+ "inventions-11": {
+  "pick": "Wood",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a769c7af6fb8",
+  "date": "2026-12-22",
+  "q": "What was the first computer mouse's case made of?"
+ },
+ "inventions-12": {
+  "pick": "Wallpaper",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Removed coal soot from wallpaper.",
+  "hash": "e9210ca03227",
+  "date": "2026-12-22",
+  "q": "What was Play-Doh's dough first sold to clean?"
+ },
+ "inventions-13": {
+  "pick": "Waffle iron",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3962f03e994d",
+  "date": "2026-12-22",
+  "q": "Which kitchen gadget shaped the soles of early Nike running shoes?"
+ },
+ "inventions-14": {
+  "pick": "Pedals",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Draisines had a seat, steering and wooden-spoked wheels.",
+  "hash": "f774a3d28fa5",
+  "date": "2026-12-22",
+  "q": "What were the first two-wheeled bikes of 1817 missing?"
+ },
+ "inventions-15": {
+  "pick": "Hammer and chisel",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ac672cfb7931",
+  "date": "2026-12-22",
+  "q": "How did people open the first tin cans?"
+ },
+ "inventions-16": {
+  "pick": "In prisons",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a03491c60e65",
+  "date": "2026-12-22",
+  "q": "Where did Britain put people on treadmills in the 1800s?"
+ },
+ "inventions-17": {
+  "pick": "A dentist",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4e39a1e96062",
+  "date": "2026-12-22",
+  "q": "What was William Morrison, co-inventor of the cotton candy machine?"
+ },
+ "inventions-18": {
+  "pick": "Typewriter",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Checked letter by letter; the other three all use letters outside the top row.",
+  "hash": "261980f4c5f4",
+  "date": "2026-12-22",
+  "q": "Which word uses only the top letter row of a QWERTY keyboard?"
+ },
+ "inventions-19": {
+  "pick": "A coffee pot",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Trojan Room coffee pot, Cambridge.",
+  "hash": "9d7dbaf28738",
+  "date": "2026-12-22",
+  "q": "What was the world's first webcam pointed at?"
+ },
+ "inventions-20": {
+  "pick": "Merry Christmas",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6b4d619c50f5",
+  "date": "2026-12-22",
+  "q": "What did the first text message say in 1992?"
+ },
+ "inventions-21": {
+  "pick": "Playing cards",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Hanafuda cards.",
+  "hash": "ef9f1b4a05e1",
+  "date": "2026-12-22",
+  "q": "What did Nintendo make when it started in 1889?"
+ },
+ "inventions-22": {
+  "pick": "Windshield wipers",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "adbed81ce405",
+  "date": "2026-12-22",
+  "q": "What did Mary Anderson patent after a snowy streetcar ride?"
+ },
+ "inventions-23": {
+  "pick": "Chewing gum",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Wrigley's Juicy Fruit, UPC scan in Troy, Ohio. 'Orange juice' could catch people half-remembering 'Juicy Fruit', but it is wrong.",
+  "hash": "e372c7cb4210",
+  "date": "2026-12-22",
+  "q": "What was the first shop item scanned by bar code in 1974?"
+ },
+ "inventions-24": {
+  "pick": "Water displacement",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6c8344e1dd51",
+  "date": "2026-12-22",
+  "q": "What does the WD in WD-40 stand for?"
+ },
+ "inventions-25": {
+  "pick": "For riding horses",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Heels held the foot in the stirrup.",
+  "hash": "40dbe97fbd4a",
+  "date": "2026-12-22",
+  "q": "Why did Persian men wear high heels centuries ago?"
+ },
+ "inventions-26": {
+  "pick": "Childbirth",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Late 18th-century surgical tool for symphysiotomy.",
+  "hash": "a3d07c16ad9a",
+  "date": "2026-12-22",
+  "q": "What was the earliest chainsaw designed to help with?"
+ },
+ "inventions-27": {
+  "pick": "Synthetic rubber",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d0814006789f",
+  "date": "2026-12-22",
+  "q": "Silly Putty came from a failed attempt to make what?"
+ },
+ "inventions-28": {
+  "pick": "The Pringles can",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b85f8842e0b5",
+  "date": "2026-12-22",
+  "q": "Fredric Baur's ashes were partly buried in his invention. What was it?"
+ },
+ "inventions-29": {
+  "pick": "Car tires",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Vests are the famous use but came later.",
+  "hash": "556a98b502e6",
+  "date": "2026-12-22",
+  "q": "What was Kevlar first developed to strengthen?"
+ },
+ "inventions-30": {
+  "pick": "Gas",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ef1d53ad42c2",
+  "date": "2026-12-22",
+  "q": "What lit London's first traffic light in 1868?"
+ },
+ "inventions-31": {
+  "pick": "Car parts",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Denso Wave, 1994.",
+  "hash": "8d7b9e9e22b7",
+  "date": "2026-12-22",
+  "q": "What were QR codes invented to keep track of?"
+ },
+ "inventions-32": {
+  "pick": "The inventor's wife",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Josephine Dickson.",
+  "hash": "afe7c2844274",
+  "date": "2026-12-22",
+  "q": "Who was the Band-Aid invented to help?"
+ },
+ "inventions-33": {
+  "pick": "Architecture or design",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Taught architecture and design in Budapest in 1974. [fix pass, separate Claude process that saw only the blind print]",
+  "hash": "70ffe6190110",
+  "date": "2026-12-22",
+  "q": "What did Erno Rubik teach when he invented his cube?",
+  "history": [
+   {
+    "pick": "Architecture",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "Sometimes described as design or interior design, but no other option fits.",
+    "hash": "7ce764991798",
+    "date": "2026-12-22",
+    "q": "What did Erno Rubik teach when he invented his cube?"
+   }
+  ]
+ },
+ "inventions-34": {
+  "pick": "Newspaper ink",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1f1b89ed88e9",
+  "date": "2026-12-22",
+  "q": "Which fast-drying ink gave Laszlo Biro his ballpoint pen idea?"
+ },
+ "inventions-35": {
+  "pick": "Ammunition boxes",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Air ducts is a fair decoy; that use came after the war.",
+  "hash": "67f137e2d0fc",
+  "date": "2026-12-22",
+  "q": "What was World War Two's new duct tape made to seal?"
+ },
+ "inventions-36": {
+  "pick": "On oil rigs",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "'Rod wax' on Pennsylvania oil well equipment.",
+  "hash": "79264df0c4d0",
+  "date": "2026-12-22",
+  "q": "Where was the goo that became Vaseline first found?"
+ },
+ "inventions-37": {
+  "pick": "Let rival carmakers use it",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "22c0cd8a7c54",
+  "date": "2026-12-22",
+  "q": "What did Volvo do with its 1959 seat belt patent?"
+ },
+ "inventions-38": {
+  "pick": "At a seaside pier",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Reno's inclined elevator at Coney Island's Old Iron Pier, 1896. The Harrods department store installation came later, in 1898.",
+  "hash": "5bbd2575867b",
+  "date": "2026-12-22",
+  "q": "Where did the public ride the first working escalator in the 1890s?"
+ },
+ "inventions-39": {
+  "pick": "Plastic gun sights",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4b40fe9f2b49",
+  "date": "2026-12-22",
+  "q": "What was Kodak's team making when super glue was discovered in 1942?"
+ },
+ "inventions-40": {
+  "pick": "Go",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "fa01642c1556",
+  "date": "2026-12-22",
+  "q": "Which game helped inspire the pattern of the QR code?"
+ },
+ "inventions-41": {
+  "pick": "To pay off a debt",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ef46a6953cd6",
+  "date": "2026-12-22",
+  "q": "Why did Walter Hunt invent the safety pin in 1849?"
+ },
+ "inventions-42": {
+  "pick": "Rolled-up paper",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Laennec soon made wooden versions, and those were the first purpose-built instruments, but the 1816 date points to paper.",
+  "hash": "d9c0b6edb5cd",
+  "date": "2026-12-22",
+  "q": "What was the first stethoscope made of in 1816?"
+ },
+ "inventions-43": {
+  "pick": "A toothbrush",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Nylon-bristle toothbrush, 1938, before stockings.",
+  "hash": "0a0bddf1fef0",
+  "date": "2026-12-22",
+  "q": "What was the first product sold with nylon in it?"
+ },
+ "inventions-44": {
+  "pick": "A fax machine",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Alexander Bain, 1843, versus the telephone in 1876.",
+  "hash": "69efbe2ef0ac",
+  "date": "2026-12-22",
+  "q": "Which of these was patented before the telephone?"
+ },
+ "inventions-45": {
+  "pick": "The lighter",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Döbereiner's lamp dates from 1823. The postage stamp (1840), the zipper (1851 at the earliest) and the telephone (1876) are all later. Some sources date Walker's match to 1827, when sales began, which does not change the answer.",
+  "hash": "a45c492ef8ce",
+  "date": "2026-12-22",
+  "q": "Which of these is older than John Walker's 1826 friction match?",
+  "history": [
+   {
+    "pick": "The lighter",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "Döbereiner's lamp, 1823, versus John Walker's match, 1826.",
+    "hash": "04435921357e",
+    "date": "2026-12-22",
+    "q": "Which of these is older than the friction match?"
+   }
+  ]
+ },
+ "inventions-46": {
+  "pick": "He paid models to push them",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7bdb00b1ea37",
+  "date": "2026-12-22",
+  "q": "How did Sylvan Goldman get people to use his new shopping carts?"
+ },
+ "inventions-47": {
+  "pick": "Sliced bread",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "31056c4b1858",
+  "date": "2026-12-22",
+  "q": "Which everyday food did the US ban from sale in early 1943?"
+ },
+ "inventions-48": {
+  "pick": "Rubber boots",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "B.F. Goodrich galoshes.",
+  "hash": "3cc25ca1d66b",
+  "date": "2026-12-22",
+  "q": "What was sold in 1923 under the brand name \"Zipper\"?"
+ },
+ "inventions-49": {
+  "pick": "Round",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Peter Cooper expected a round elevator to be the best design.",
+  "hash": "5f78e4ba7895",
+  "date": "2026-12-22",
+  "q": "What shape was the elevator shaft built into New York's Cooper Union?"
+ },
+ "inventions-50": {
+  "pick": "A heat pump",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Rocket engine is a tempting decoy because he was a NASA engineer, but the accounts agree on a heat pump.",
+  "hash": "996258eae0a0",
+  "date": "2026-12-22",
+  "q": "What was Lonnie Johnson building when he dreamed up the Super Soaker?"
+ }
+}

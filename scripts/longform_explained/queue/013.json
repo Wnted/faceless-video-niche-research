@@ -32,8 +32,8 @@
       "lines": [
         {
           "text": "From the moment you woke up this morning, a chemical called adenosine has been piling up in your brain.",
-          "visual": "morning sunrise window",
-          "visual2": "brain neurons"
+          "visual": "person awake in bed at night",
+          "visual2": "alarm clock dark bedroom"
         },
         {
           "text": "Every hour you stay awake, there is a little more of it. It is the leftover of your brain cells burning energy all day.",
@@ -42,7 +42,7 @@
         },
         {
           "text": "Scientists first showed this in cats. Keep them awake for hours, and adenosine rises in the part of the brain that keeps you alert.",
-          "visual": "cat sleeping",
+          "visual": "dim bedroom lamp",
           "visual2": "laboratory"
         },
         {
@@ -57,7 +57,7 @@
         },
         {
           "text": "By bedtime, that pressure should be strong enough to pull you under in about ten to twenty minutes.",
-          "visual": "person lying in bed",
+          "visual": "person lying in bed at night",
           "visual2": "dim bedroom"
         },
         {
@@ -72,12 +72,12 @@
         },
         {
           "text": "And caffeine leaves slowly. For most adults, about half of it is still in your blood five hours later.",
-          "visual": "afternoon coffee cup",
+          "visual": "bedroom window at night",
           "visual2": "wall clock"
         },
         {
           "text": "So a coffee at four in the afternoon can still be blocking a part of your sleep pressure right now, while you lie here wondering why you are not tired.",
-          "visual": "night clock",
+          "visual": "bedside clock at night",
           "visual2": "person awake in bed"
         },
         {
@@ -92,7 +92,7 @@
       "lines": [
         {
           "text": "Deep in your brain, just above the place where your optic nerves cross, sits a tiny cluster of about twenty thousand nerve cells.",
-          "visual": "human eye closeup",
+          "visual": "clock ticking at night",
           "visual2": "brain scan"
         },
         {
@@ -102,12 +102,12 @@
         },
         {
           "text": "It learns the time of day from special cells in your eyes that do very little to help you see. Their main job is to measure light, especially bluish light.",
-          "visual": "blue light",
+          "visual": "dark bedroom window",
           "visual2": "eye macro"
         },
         {
           "text": "When the light fades in the evening, the clock tells a small gland in the middle of your brain to release melatonin.",
-          "visual": "evening sky",
+          "visual": "dark room lamp",
           "visual2": "dark room lamp"
         },
         {
@@ -117,7 +117,7 @@
         },
         {
           "text": "This is also why jet lag feels so strange. Your clock is still running on the old time zone, and it only shifts by about an hour or so each day.",
-          "visual": "airplane window",
+          "visual": "city window at night",
           "visual2": "airport night"
         },
         {
@@ -137,7 +137,7 @@
         },
         {
           "text": "Your eyes told your clock it was still daytime. And your clock believed them.",
-          "visual": "bright screen dark room",
+          "visual": "warm lamp dark bedroom",
           "visual2": "city lights night"
         },
         {
@@ -152,7 +152,7 @@
       "lines": [
         {
           "text": "The moment the room goes quiet, the thoughts arrive. The thing you said at work. The bill you forgot. Something from ten years ago.",
-          "visual": "dark ceiling",
+          "visual": "quiet dark bedroom",
           "visual2": "person thinking in bed"
         },
         {
@@ -162,12 +162,12 @@
         },
         {
           "text": "And to the oldest parts of your brain, a worry looks a lot like a threat.",
-          "visual": "storm clouds",
+          "visual": "rain on window at night",
           "visual2": "lightning"
         },
         {
           "text": "So your body does what it always does with threats. It releases stress hormones like cortisol and adrenaline, your heart beats a little faster, and your muscles tighten.",
-          "visual": "heartbeat monitor",
+          "visual": "person restless in bed",
           "visual2": "tense hands"
         },
         {
@@ -177,7 +177,7 @@
         },
         {
           "text": "Scientists who study insomnia call this hyperarousal. Many people who sleep badly run a little faster and more alert, even during the day.",
-          "visual": "busy mind",
+          "visual": "person thinking in bed at night",
           "visual2": "person stressed desk"
         },
         {
@@ -192,17 +192,17 @@
         },
         {
           "text": "But sleep is one of the few things that gets harder the more effort you put in. Trying hard is a form of being alert.",
-          "visual": "clock hands moving",
+          "visual": "wall clock at night",
           "visual2": "staring at ceiling"
         },
         {
           "text": "And the more nights this happens, the more your brain links your bed with being awake. Just walking into the bedroom can start to switch on the alarm.",
-          "visual": "bedroom door",
+          "visual": "bedroom door at night",
           "visual2": "dark hallway"
         },
         {
           "text": "And if you do lose the night, the next day your brain's alarm center reacts more strongly. In one study, it was about sixty percent more reactive after a night without sleep.",
-          "visual": "stressed person morning",
+          "visual": "moon through window",
           "visual2": "coffee tired morning"
         }
       ]
@@ -212,7 +212,7 @@
       "lines": [
         {
           "text": "Maybe you did fall asleep. And then, at three in the morning, your eyes snap open. It feels random. Usually it is not.",
-          "visual": "eyes opening dark",
+          "visual": "digital clock at night",
           "visual2": "digital clock 3 am"
         },
         {
@@ -242,7 +242,7 @@
         },
         {
           "text": "Historian Roger Ekirch found hundreds of old records that talk about a first sleep and a second sleep, with a quiet hour of waking in between.",
-          "visual": "old books library",
+          "visual": "candle in dark room",
           "visual2": "candle light old house"
         },
         {
@@ -252,7 +252,7 @@
         },
         {
           "text": "And the hours before dawn are when your body temperature is at its lowest, so you may feel cold, small, and a little more anxious than you would in daylight.",
-          "visual": "dawn sky",
+          "visual": "dark sky before dawn",
           "visual2": "blanket"
         },
         {
@@ -267,7 +267,7 @@
       "lines": [
         {
           "text": "You fall asleep most easily while your core body temperature is falling. Over the night it drops by about one degree Celsius, and your hands and feet release that heat.",
-          "visual": "thermometer",
+          "visual": "open bedroom window night",
           "visual2": "bare feet bed"
         },
         {
@@ -277,12 +277,12 @@
         },
         {
           "text": "Strangely, a warm bath or shower one to two hours before bed helps too. It sends blood to your skin, and afterwards your body cools down faster.",
-          "visual": "bath tub",
+          "visual": "warm bath candles",
           "visual2": "shower water"
         },
         {
           "text": "If tomorrow keeps circling in your head, write a short to do list before bed. In one study, people who did that fell asleep faster than people who wrote about what they had already done.",
-          "visual": "writing in notebook",
+          "visual": "writing in notebook at night",
           "visual2": "pen and paper"
         },
         {
@@ -302,7 +302,7 @@
         },
         {
           "text": "This teaches your brain that your bed is a place for sleep, not a place for wrestling with your thoughts.",
-          "visual": "made bed",
+          "visual": "cozy bedroom at night",
           "visual2": "cozy bedroom"
         },
         {
@@ -317,8 +317,8 @@
         },
         {
           "text": "You do not have to do anything else tonight. Your body is ready to sleep the moment you stop trying to make it.",
-          "visual": "afternoon nap",
-          "visual2": "couch nap"
+          "visual": "person sleeping at night",
+          "visual2": "quiet bedroom at night"
         }
       ]
     }
