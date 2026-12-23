@@ -1,0 +1,105 @@
+{
+ "id": "207",
+ "topic": "everyday objects and technology",
+ "title": "How Is Window Glass So Perfectly Flat?",
+ "hook": "Window glass is made by floating it on molten metal.",
+ "hook_text": "GLASS FLOATS ON METAL",
+ "pattern": "fix_chain",
+ "hook_visual": "wavy old glass window",
+ "claim": "Window glass is made by floating molten glass on molten tin",
+ "lines": [
+  {
+   "text": "Old window glass was blown into a bubble and spun into a disc. It came out with a thick lump in the middle.",
+   "visual": "glass blowing"
+  },
+  {
+   "text": "That lump, the bullseye, went into cheaper windows.",
+   "visual": "bullseye glass window",
+   "label": "BULLSEYE"
+  },
+  {
+   "text": "In the 1950s, Alastair Pilkington tried something strange. He poured molten glass onto a bath of molten tin.",
+   "visual": "molten glass",
+   "label": "MOLTEN TIN"
+  },
+  {
+   "text": "Tin is almost three times heavier than glass, so the glass floats like a ship, about two thirds of it above the metal.",
+   "visual": "ship floating on calm water",
+   "label": "GLASS FLOATS"
+  },
+  {
+   "text": "But hot tin reacts with air, so the bath is sealed under nitrogen and hydrogen gas.",
+   "visual": "glass production line"
+  },
+  {
+   "text": "It took seven years of work before they could announce it.",
+   "visual": "glass factory worker",
+   "label": "7 YEARS"
+  },
+  {
+   "text": "That was 1959. Floating on tin still gives us flat glass today.",
+   "visual": "glass skyscraper windows",
+   "label": "1959"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Glass about 2.5 g per cm3, molten tin about 7. Share under the surface 2.5 / 7 = 36%, so 64% above."
+ },
+ "question": {
+  "text": "Which way was stranger?",
+  "a": "Spinning a disc",
+  "b": "Floating on tin"
+ },
+ "sources": [
+  {
+   "name": "MRS Bulletin, historical note on float glass",
+   "url": "https://link.springer.com/content/pdf/10.1557/mrs2006.181.pdf",
+   "lines": [
+    0,
+    3,
+    5,
+    6,
+    7
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Pilkington, The float process",
+   "url": "https://www.pilkington.com/en/global/knowledge-base/glass-technology/the-float-process",
+   "lines": [
+    0,
+    3,
+    5
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Pilkington, Crown process",
+   "url": "https://www.pilkington.com/en/gbl/about-us/pilkington-history/crown-process",
+   "lines": [
+    1
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Museum of Fine Arts Boston, CAMEO: crown glass",
+   "url": "https://cameo.mfa.org/wiki/Crown_glass",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 1,
+  "changed": [
+   "ground plate glass, 'old pubs' and 'nearly every window' dropped, not confirmed",
+   "7 million pounds added",
+   "'seven million pounds' cut: a reviewer read 28 million on Pilkington's own page, so the amount is not settled"
+  ],
+  "open": "4 of 4 sources were only seen as search excerpts: the second checker must open them"
+ }
+}

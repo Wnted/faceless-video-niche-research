@@ -1,33 +1,68 @@
 {
-  "id": "261",
-  "topic": "space, Earth and extreme nature",
-  "title": "What If You Jumped on the Moon?",
-  "hook": "On the Moon, you could jump about six times higher.",
-  "hook_text": "JUMP 6X HIGHER",
-  "pattern": "what_if",
-  "hook_visual": "astronaut jumping on moon",
-  "lines": [
-    {
-      "text": "The Moon's gravity is only about one sixth of Earth's.",
-      "visual": "moon surface",
-      "label": "1/6 GRAVITY"
-    },
-    {
-      "text": "So a jump that lifts you half a meter here could lift you about three meters there.",
-      "visual": "person jumping high",
-      "label": "~3 METERS"
-    },
-    {
-      "text": "You'd also stay in the air about six times longer, drifting down in slow motion.",
-      "visual": "slow motion jump"
-    },
-    {
-      "text": "Apollo astronauts found it easier to hop like kangaroos than to walk.",
-      "visual": "apollo astronaut moon walk"
-    },
-    {
-      "text": "But land wrong, and your stiff spacesuit makes it very hard to get back up.",
-      "visual": "astronaut falling moon"
-    }
+ "id": "261",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If You Jumped on the Moon?",
+ "hook": "On the Moon, you could jump about six times higher.",
+ "hook_text": "JUMP 6X HIGHER",
+ "pattern": "what_if",
+ "hook_visual": "astronaut jumping on moon",
+ "claim": "On the Moon you could jump about six times higher",
+ "lines": [
+  {
+   "text": "The Moon's gravity is only about one sixth of Earth's.",
+   "visual": "moon surface",
+   "label": "1/6 GRAVITY"
+  },
+  {
+   "text": "So a jump that lifts you half a meter here could lift you about three meters there.",
+   "visual": "person jumping high",
+   "label": "3 METERS"
+  },
+  {
+   "text": "Here you'd be back down in about six tenths of a second. There, you'd float for almost four.",
+   "visual": "astronaut jumping on moon",
+   "label": "4 SECONDS"
+  },
+  {
+   "text": "The Apollo astronauts didn't really walk up there. They mostly loped, skipped and hopped.",
+   "visual": "apollo astronaut moon walk"
+  },
+  {
+   "text": "And in those stiff suits, they fell, or almost fell, a lot.",
+   "visual": "apollo astronaut falling moon"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "v = sqrt(2 x 9.81 x 0.5 m) = 3.13 m/s. Earth: 2 x 3.13 / 9.81 = 0.64 s. Moon (1.62 m/s2): height 0.5 x 9.81 / 1.62 = 3.0 m, time 2 x 3.13 / 1.62 = 3.9 s. Same push, no spacesuit weight.",
+  "also": [
+   2
   ]
+ },
+ "sources": [
+  {
+   "name": "Human Locomotion in Hypogravity: From Basic Research to Clinical Applications (Front Physiol, 2017)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5682019/",
+   "lines": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
+  "changed": [
+   "line 4 rewritten: the opened source says the crews mostly loped, skipped and hopped",
+   "visuals name the Apollo astronauts"
+  ],
+  "changed_pass_1": [
+   "wrong: 'astronauts found it easier to hop like kangaroos'. NASA history says Apollo 11 tried it and went back to walking",
+   "'very hard to get back up' -> 'took a lot of falls'"
+  ]
+ }
 }

@@ -1,29 +1,78 @@
 {
-  "id": "275",
-  "topic": "space, Earth and extreme nature",
-  "title": "How Hot Is the Sun's Core?",
-  "hook": "The center of the Sun is about 15 million degrees Celsius.",
-  "hook_text": "15 MILLION °C",
-  "hook_visual": "sun surface flares",
-  "lines": [
-    {
-      "text": "Down there, the Sun squeezes hydrogen so hard that it fuses into helium.",
-      "visual": "sun core fusion",
-      "label": "H → HELIUM"
-    },
-    {
-      "text": "Every second it turns about 4 million tons of its own mass into energy.",
-      "visual": "solar flare",
-      "label": "4M TONS/SEC"
-    },
-    {
-      "text": "That energy can take many thousands of years to work its way out to the surface.",
-      "visual": "plasma glowing"
-    },
-    {
-      "text": "And it has enough hydrogen left to keep shining for about five billion more years.",
-      "visual": "sun shining sky",
-      "label": "5 BILLION YEARS"
-    }
+ "id": "275",
+ "topic": "space, Earth and extreme nature",
+ "title": "How Hot Is the Sun's Core?",
+ "hook": "The Sun's core is about 15 million degrees Celsius.",
+ "hook_text": "15 MILLION °C",
+ "hook_visual": "sun surface flares",
+ "claim": "The Sun's core is about 15 million degrees Celsius",
+ "lines": [
+  {
+   "text": "Down there, the Sun squeezes hydrogen so hard that it fuses into helium.",
+   "visual": "sun core fusion",
+   "label": "H TO HELIUM"
+  },
+  {
+   "text": "Every second, that turns about four million tons of the Sun into pure energy.",
+   "visual": "solar flare",
+   "label": "4M TONS/SEC"
+  },
+  {
+   "text": "Most of that energy needs tens of thousands of years to reach the surface.",
+   "visual": "sun surface plasma",
+   "label": "SLOW LIGHT"
+  },
+  {
+   "text": "But tiny particles called neutrinos escape in two seconds, and hit Earth eight minutes later.",
+   "visual": "sun and earth space",
+   "label": "2 SECONDS"
+  },
+  {
+   "text": "In those eight minutes, the Sun has already lost another two billion tons.",
+   "visual": "sun surface flares",
+   "label": "2 BILLION TONS"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "Sunlight 3.83e26 joules per second / (3.0e8 m/s)^2 = 4.26e9 kg = 4.3 million tons per second. 4.26 million tons x 480 seconds = 2.0 billion tons.",
+  "also": [
+   2
   ]
+ },
+ "sources": [
+  {
+   "name": "Materials to Be Used in Future Magnetic Confinement Fusion Reactors: A Review (Materials (Basel), 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9572402/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The Sun, neutrinos and Super-Kamiokande (Proc Jpn Acad Ser B Phys Biol Sci, 2020)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7298169/",
+   "lines": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
+  "changed": [
+   "170,000 years, 5 billion years and 0.03 percent cut (no source could be opened)",
+   "neutrino line and eight-minute weight loss added",
+   "hook reworded (same number) so it does not echo the posted script 153"
+  ],
+  "changed_pass_1": [
+   "'many thousands of years' -> NASA's 170,000 years"
+  ]
+ }
 }

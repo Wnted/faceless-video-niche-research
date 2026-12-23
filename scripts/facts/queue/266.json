@@ -1,28 +1,75 @@
 {
-  "id": "266",
-  "topic": "space, Earth and extreme nature",
-  "title": "A Spinning Star Faster Than a Blender",
-  "hook": "One dead star spins 716 times every second.",
-  "hook_text": "716 SPINS A SECOND",
-  "hook_visual": "neutron star pulsar",
-  "lines": [
-    {
-      "text": "It's a neutron star, the crushed core left behind when a giant star explodes.",
-      "visual": "supernova explosion"
-    },
-    {
-      "text": "It packs more mass than our Sun into a ball about the size of a city.",
-      "visual": "city aerial view",
-      "label": "CITY-SIZED"
-    },
-    {
-      "text": "The fastest one we know of turns 716 times every second.",
-      "visual": "pulsar beams spinning",
-      "label": "716 PER SEC"
-    },
-    {
-      "text": "A kitchen blender manages a few hundred. A spot on this star's equator moves at about a quarter of the speed of light.",
-      "visual": "kitchen blender spinning"
-    }
+ "id": "266",
+ "topic": "space, Earth and extreme nature",
+ "title": "This Star Spins 716 Times a Second",
+ "hook": "One dead star spins 716 times every second.",
+ "hook_text": "716 SPINS A SECOND",
+ "hook_visual": "neutron star pulsar",
+ "claim": "One neutron star spins 716 times every second",
+ "lines": [
+  {
+   "text": "It's a neutron star, the crushed core left behind when a giant star collapses.",
+   "visual": "supernova explosion"
+  },
+  {
+   "text": "It packs more mass than our Sun into a ball about the size of a city.",
+   "visual": "city aerial view",
+   "label": "CITY SIZED"
+  },
+  {
+   "text": "When astronomers found it, it broke a spin record that had stood for 24 years.",
+   "visual": "radio telescope green bank",
+   "label": "716 PER SEC"
+  },
+  {
+   "text": "If it weighs less than two Suns, it can't be wider than about 32 kilometers. At that size, its equator would move at a quarter of the speed of light.",
+   "visual": "neutron star pulsar",
+   "label": "1/4 LIGHT SPEED"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Radius under 16 km (Hessels 2006), so width under 32 km. 2 x pi x 16 km x 716 per second = 72,000 km/s = 0.24 of light speed. A 12 km radius gives 0.18."
+ },
+ "sources": [
+  {
+   "name": "A radio pulsar spinning at 716 Hz (Science, 2006)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16410486/",
+   "lines": [
+    0,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Compact stars with non-uniform relativistic polytrope (Sci Rep, 2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11247101/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The Evolution of Compact Binary Star Systems (Living Rev Relativ, 2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5255895/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
+  "changed": [
+   "size limit now carries its condition: only if the star weighs less than two Suns",
+   "claim no longer says fastest 'known', the opened paper is from 2006"
+  ],
+  "changed_pass_1": [
+   "blender comparison dropped, no source for blender speeds",
+   "quarter light speed is now stated as the upper limit it is"
   ]
+ }
 }
