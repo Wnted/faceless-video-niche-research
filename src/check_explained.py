@@ -21,9 +21,6 @@ only made inside that window. "length_test": true (only for a planned length tes
 import datetime as dt, json, re, sys
 from pathlib import Path
 
-import facts  # date_gate: the same date rule as the facts Shorts
-
-NOW = dt.datetime.now(dt.timezone.utc)
 NEW_FROM = 19  # rules for new scripts start at this id; 001 "The Hidden History of the Zipper, Explained" is already live
 BANNED = re.compile(r"\b(explained|compilation)\b|#", re.I)
 STOP = set("""a an the and or but if of in on at to for from by with through into over under up down out off as is are was were be been do does did
@@ -43,6 +40,20 @@ def content_words(text):
         if w in STOP or w.removesuffix("'s") in STOP: continue
         w = w.removesuffix("'s"); out.add(re.sub(r"(ing|ed|es|s|e)$", "", w) if len(w) > 4 else w)
     return out
+
+
+def utc(v):
+    """Same reading as facts._utc (not imported: the writer workflow runs this checker without numpy and Pillow)."""
+    d = dt.datetime.fromisoformat(str(v).strip().replace("Z", "+00:00"))
+    return d.replace(tzinfo=dt.timezone.utc) if d.tzinfo is None else d.astimezone(dt.timezone.utc)
+
+
+def check_dates(s):
+    try:
+        a, b = (utc(s[k]) if s.get(k) else None for k in ("post_from", "post_until"))
+    except ValueError:
+        return ["post_from / post_until: use YYYY-MM-DD or YYYY-MM-DDTHH:MM (UTC)"]
+    return ["post_from is after post_until"] if a and b and a > b else []
 
 
 def check_insight(s):
@@ -75,8 +86,7 @@ def check(path):
         errs += [f"{k} may not contain Explained, Compilation or #" for k in ("title", "alt_title") if BANNED.search(str(s.get(k, "")))]
         errs += check_insight(s)
     if "order" in s and (isinstance(s["order"], bool) or not isinstance(s["order"], (int, float))): errs.append("order must be a number")
-    if facts.date_gate(s, NOW) == "bad": errs.append("post_from / post_until: use YYYY-MM-DD or YYYY-MM-DDTHH:MM (UTC)")
-    elif s.get("post_from") and s.get("post_until") and str(s["post_from"]) > str(s["post_until"]): errs.append("post_from is after post_until")
+    errs += check_dates(s)
     for i, c in enumerate(chs, 1):
         if not c.get("heading"): errs.append(f"chapter {i} needs heading")
         if not c.get("lines"): errs.append(f"chapter {i} has no lines")
