@@ -31,3 +31,10 @@ import json
 r = hits.analyse(json.loads((Path(__file__).resolve().parent / "fixtures" / "engaged_1223.json").read_text())["facts"])
 assert [h["id"] for h in r["hits"]] == ["lSIYnTpoFvk", "a2tj1Spg3x8", "ZUzYZ5g9kM0"], r["hits"]
 print("test_hits engaged OK")
+# YouTube Analytics runs 1-2 days behind: engaged views counted on half of today's views are not judged (no false flop)
+v = mk([1000] * 9 + [2000])
+for x in v: x.update(engaged=400, eng_share=0.4)
+v[9]["engaged"] = 160                                                             # 400 of its 2000 views counted so far
+r = hits.analyse(v); assert r["baseline_engaged"] == 400 and not r["flops"] and not r["hits"], r["flops"]
+v[9]["engaged"] = 800; r = hits.analyse(v); assert not r["flops"]                 # all counted: 2x, neither
+print("test_hits lag OK")

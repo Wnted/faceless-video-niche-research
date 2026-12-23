@@ -9,6 +9,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HITS = ROOT / "state" / "hits.json"
 WINDOW, MIN_RIPE, HIT_X, FLOP_X, SWITCH_AT, RECENT_DAYS = 20, 8, 3.0, 0.5, 25, 14
+COVER = 0.8
+
+
+def engaged_views(v):
+    """Engaged views, or None when unknown or when YouTube Analytics (1-2 days behind) has counted under COVER of the views yet:
+    a day-old Short with half its views in would look like a flop."""
+    e, share = v.get("engaged"), v.get("eng_share")
+    return None if e is not None and share and e / share < COVER * v["views"] else e
 
 
 def analyse(vids, now=None):
@@ -18,12 +26,12 @@ def analyse(vids, now=None):
     if len(vids) < MIN_RIPE: return out
     base = statistics.median(v["views"] for v in vids[-WINDOW:])
     out.update(baseline=base, judged=True, judged_on="views")
-    known = [v["engaged"] for v in vids if v.get("engaged") is not None]
+    known = [e for e in map(engaged_views, vids) if e is not None]
     if len(known) >= MIN_RIPE:
         base = statistics.median(known[-WINDOW:]); out.update(judged_on="engaged", baseline_engaged=base)
     if base <= 0: return out
     for v in vids:
-        n = v["views"] if out["judged_on"] == "views" else v.get("engaged")
+        n = v["views"] if out["judged_on"] == "views" else engaged_views(v)
         if n is None:  # no engaged number yet: it can only be a flop already (engaged is never above views)
             if v["views"] > FLOP_X * base: continue
             n = v["views"]
