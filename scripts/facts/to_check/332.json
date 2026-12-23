@@ -1,0 +1,114 @@
+{
+ "id": "332",
+ "topic": "space, Earth and extreme nature",
+ "order": 151.5,
+ "title": "The Moon Is Rusting",
+ "hook": "The Moon is rusting.",
+ "hook_text": "THE MOON IS RUSTING",
+ "follows": "lSIYnTpoFvk",
+ "hook_visual": "full moon close up",
+ "claim": "The Moon has rust near its poles and the oxygen for it may come from Earth",
+ "lines": [
+  {
+   "text": "Rust normally needs oxygen and water, and the Moon has almost no air. The oxygen may be drifting over from Earth.",
+   "visual": "rusty metal close up",
+   "visual2": "earth from space",
+   "label": "OXYGEN FROM EARTH"
+  },
+  {
+   "text": "It also has a tail, like a comet. Around every new moon, about twelve times a year, it sweeps past Earth.",
+   "visual": "comet tail",
+   "visual2": "moon orbit earth",
+   "label": "12X A YEAR"
+  },
+  {
+   "text": "It's slowly shrinking too, and its crust cracks as it cools down.",
+   "visual": "moon surface craters",
+   "label": "SHRINKING"
+  },
+  {
+   "text": "And when the Moon shakes, it can keep ringing for an hour.",
+   "visual": "seismograph",
+   "visual2": "full moon",
+   "label": "1 HOUR"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "One new moon every 29.53 days: 365.25 / 29.53 = 12.4 a year."
+ },
+ "sources": [
+  {
+   "name": "Widespread hematite at high latitudes of the Moon (Science Advances, 2020)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32917587/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, The Moon Is Rusting, and Researchers Want to Know Why",
+   "url": "https://www.nasa.gov/solar-system/moon/the-moon-is-rusting-and-researchers-want-to-know-why/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The Sodium Tail of the Moon (NASA Technical Reports Server)",
+   "url": "https://ntrs.nasa.gov/citations/20110004923",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Sodium Atoms in the Lunar Exotail (arXiv 1204.0762)",
+   "url": "https://arxiv.org/abs/1204.0762",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Shrinking Moon May Be Generating Moonquakes",
+   "url": "https://www.nasa.gov/news-release/shrinking-moon-may-be-generating-moonquakes/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Shallow Lunar Seismic Activity and the Current Stress State of the Moon (NASA Technical Reports Server)",
+   "url": "https://ntrs.nasa.gov/citations/20170002471",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Interior of the Moon, R. C. Weber (NASA Technical Reports Server)",
+   "url": "https://ntrs.nasa.gov/api/citations/20130013896/downloads/20130013896.pdf",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Houston We Have a Podcast: Moonquakes",
+   "url": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/moonquakes/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "the writer (space-followups): two sources opened per fact, one of them the paper or a second agency page where there is one",
+  "changed": []
+ }
+}

@@ -39,7 +39,8 @@ def hook_visual(script):
 
 
 def next_script(channel="facts", now=None):
-    """(path, script) for the next Short: 1) a timely script whose window is open, 2) a follow-up of a recent hit,
+    """(path, script) for the next Short: 1) a timely script whose window is open, 2) a follow-up of a recent hit
+    (not within FOLLOW_GAP uploads of the last one),
     3) facts only: the topic bucket furthest below its TOPIC_MIX weight, 4) file order
     (or the script's "order" number, see queue_order). Expired or not-yet-due
     scripts are never returned, nor (facts) a script without a second fact check."""
@@ -67,9 +68,24 @@ def next_script(channel="facts", now=None):
     # hit streak: follow-ups of a recent hit post first. Without a follow-up in the queue the topic weights still apply
     # (before 2026-12-22 any recent hit switched the topic mix off, so space Shorts ran back to back in file order).
     follow = [fs for fs in scripts if str(fs[1].get("follows", "")).strip().lower() in recent]
-    if follow:
+    if follow and not _followed_lately(channel):
         return follow[0]
+    scripts = [fs for fs in scripts if fs not in follow] or scripts
     return _weighted_topic(channel, scripts) if channel in TOPIC_MIX else scripts[0]
+
+
+FOLLOW_GAP = 3  # uploads between two hit follow-ups, so six lists about the same kind of thing do not run back to back
+
+
+def _followed_lately(channel, n=FOLLOW_GAP):
+    """True when one of the last n uploads was itself a follow-up of a hit (its script in done/ has "follows")."""
+    try:
+        v = json.loads((ROOT / "state" / f"videos_{channel}.json").read_text(encoding="utf-8"))
+        v = sorted((r for r in v if isinstance(r, dict)), key=lambda r: str(r.get("published") or ""))[-n:]
+        done = [ROOT / "scripts" / channel / "done" / f"{r['script']}.json" for r in v if r.get("script")]
+        return any(str(json.loads(p.read_text(encoding="utf-8")).get("follows", "")).strip() for p in done if p.exists())
+    except Exception:
+        return False
 
 
 def queue_order(fs):

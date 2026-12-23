@@ -1,0 +1,115 @@
+{
+ "id": "331",
+ "topic": "space, Earth and extreme nature",
+ "order": 150.5,
+ "title": "Jupiter Doesn't Orbit the Center of the Sun",
+ "hook": "Jupiter doesn't orbit the center of the Sun.",
+ "hook_text": "JUPITER DOESN'T ORBIT THE SUN'S CENTER",
+ "follows": "lSIYnTpoFvk",
+ "hook_visual": "planet jupiter",
+ "claim": "Jupiter and the Sun circle a shared center of mass that lies just outside the Sun",
+ "lines": [
+  {
+   "text": "They both circle a shared point, on average about 29,000 miles above the Sun's surface.",
+   "visual": "sun surface close up",
+   "visual2": "solar system planets orbit sun",
+   "label": "29,000 MILES"
+  },
+  {
+   "text": "Its hail is slush. Scientists think storms there drop balls of ammonia and water, wrapped in a shell of ice.",
+   "visual": "planet jupiter clouds",
+   "visual2": "hailstones falling",
+   "label": "SLUSH HAIL"
+  },
+  {
+   "text": "At its north pole, eight giant cyclones circle a ninth.",
+   "visual": "hurricane eye from space",
+   "visual2": "planet jupiter clouds",
+   "label": "8 AROUND 1"
+  },
+  {
+   "text": "And Jupiter's magnetic tail is so long that it reaches all the way out to the orbit of Saturn.",
+   "visual": "planet saturn",
+   "visual2": "magnetic field lines",
+   "label": "REACHES SATURN"
+  }
+ ],
+ "insight": {
+  "line": 1,
+  "math": "Jupiter's share of the Sun's offset is 1.0673 solar radii (arXiv table). 0.0673 x 695,700 km = 46,800 km = 29,100 miles above the surface. Check: 778.5 million km / 1,048 = 742,800 km from the Sun's center. Average distance; the other planets and Jupiter's oval orbit move the point in and out."
+ },
+ "sources": [
+  {
+   "name": "Oblateness and barycenter of the Sun, table of each planet's effect (arXiv 2008.02802)",
+   "url": "https://arxiv.org/html/2008.02802",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Looking for astrometric signals below 20 m/s (arXiv 2105.03244)",
+   "url": "https://arxiv.org/pdf/2105.03244",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Shallow Lightning and Mushballs Reveal Ammonia to Juno Scientists",
+   "url": "https://www.nasa.gov/missions/juno/shallow-lightning-and-mushballs-reveal-ammonia-to-nasas-juno-scientists/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Storms and the Depletion of Ammonia in Jupiter II (arXiv 2012.14316)",
+   "url": "https://arxiv.org/abs/2012.14316",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Clusters of cyclones encircling Jupiter's poles (Nature, 2018)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29516997/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Cyclones Encircle Jupiter's North Pole",
+   "url": "https://science.nasa.gov/resource/cyclones-encircle-jupiters-north-pole/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Juno mission",
+   "url": "https://science.nasa.gov/mission/juno/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Voyager fact sheet",
+   "url": "https://science.nasa.gov/mission/voyager/fact-sheet/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "the writer (space-followups): two sources opened per fact, one of them the paper or a second agency page where there is one",
+  "changed": []
+ }
+}

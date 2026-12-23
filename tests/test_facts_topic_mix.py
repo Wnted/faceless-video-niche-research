@@ -88,6 +88,17 @@ def test_hit_follow_up_goes_first(tmp_path, monkeypatch):
     assert facts.next_script("facts")[1]["id"] == "102"
 
 
+def test_follow_ups_are_spread_out(tmp_path, monkeypatch):
+    f = {"follows": "HIT"}
+    _setup(tmp_path, monkeypatch, [BODY], [("101", SPACE), ("102", SPACE), ("201", BODY), ("202", BODY), ("203", BODY), ("204", BODY),
+                                           ("331", SPACE, f), ("332", SPACE, f)], hits_=["hit"])
+    v = tmp_path / "state" / "videos_facts.json"; done = tmp_path / "scripts" / "facts" / "done"; done.mkdir(); got = []
+    for i in range(8):
+        p, sc = facts.next_script("facts"); got.append(sc["id"]); p.rename(done / p.name)
+        v.write_text(json.dumps(json.loads(v.read_text()) + [{"published": f"2026-12-20T0{i}", "arms": {"topic": sc["topic"]}, "script": sc["id"]}]))
+    assert got == ["331", "201", "101", "202", "332", "203", "102", "204"]
+
+
 @pytest.mark.parametrize("hours,want", [(-1, "101"), (0, "102"), (5, "102"), (6, "101"), (500, "101")])
 def test_date_gate_before_during_after(tmp_path, monkeypatch, hours, want):
     _setup(tmp_path, monkeypatch, [BODY], [("101", SPACE), ("102", BODY, {"post_from": "2026-12-24T12:00", "post_until": "2026-12-24T18:00Z"})])
