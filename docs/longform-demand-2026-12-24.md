@@ -163,7 +163,7 @@ For 3 to 10 no source has been opened yet. The claims in other people's titles w
 
 ## 6. Open
 
-- Second fact check of 022 and 023, then move them to `queue/` (their order numbers 25 and 28 put them behind 019 and 020).
+- Second fact check of 022 and 023, then move them to `queue/` (their order numbers 25 and 28 put them behind 019 and 020). Names the voice is not checked for yet: Dabbahu, Gabho, Hayli Gubbi, Erta Ale, Krafla, Envisat, SuitSat (`python tools/voice_words.py say ...`).
 - Judge 019 and the first Bible quiz after 14 days. If the Bible quiz passes 100 views, make the next one from the same theme before other themes.
 - Test one mixed five-round pub quiz against the one-theme quiz (Quizink's numbers above).
 - Impressions: switch on the Reporting API (`local-tasks/011`).
