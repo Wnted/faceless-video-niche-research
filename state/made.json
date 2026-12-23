@@ -330,5 +330,26 @@
    "first_clip": null
   },
   "created": "2026-12-23T02:55:07.724424+00:00"
+ },
+ {
+  "ep": 20,
+  "title": "Guess the Opposites: Number 6 is the hardest \ud83d\udd25",
+  "arms": {
+   "hook": "Number {k} is the hardest",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "challenge",
+   "end_cta": "off",
+   "format": "listfill"
+  },
+  "fp": {
+   "title_pattern": "listfill number k|L1",
+   "hook_layout": "Number {k} is the hardest|challenge",
+   "caption_look": "listfill",
+   "voice": "af_bella",
+   "theme_format": "grape",
+   "first_clip": null
+  },
+  "created": "2026-12-23T18:08:18.724702+00:00"
  }
 ]
