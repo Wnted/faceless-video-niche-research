@@ -2,7 +2,7 @@
  "id": "213",
  "topic": "everyday objects and technology",
  "title": "Why Are Lighthouse Lenses Covered in Rings?",
- "hook": "A lighthouse lens is a giant magnifying glass cut into rings.",
+ "hook": "Lighthouses wasted half their light, until someone cut the lens into rings.",
  "hook_text": "A LENS CUT INTO RINGS",
  "pattern": "fix_chain",
  "hook_visual": "lighthouse lens",
@@ -76,7 +76,8 @@
    "'only half the light got through' was about mirrors, not thick lenses: corrected",
    "'more than 20 miles at Cordouan' -> the 1821 test at 50 miles, as in the opened source",
    "horizon check redone for 50 miles (the 67 m tower height was not opened)",
-   "12 feet tall lens cut (only Wikipedia could be opened)"
+   "12 feet tall lens cut (only Wikipedia could be opened)",
+   "2026-12-23 stronger hook, facts unchanged: 'A lighthouse lens is a giant magnifying glass cut into rings.' -> 'Lighthouses wasted half their light, until someone cut the lens into rings.'"
   ],
   "changed_pass_1": [
    "'1822', 'the glass inside does nothing', tarnished mirrors and traffic lights dropped, not confirmed",

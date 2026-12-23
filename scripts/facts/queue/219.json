@@ -3,7 +3,7 @@
  "topic": "the human body and everyday science",
  "order": 245,
  "title": "What If You Ate Carrots Every Day?",
- "hook": "Eat enough carrots and your skin can actually turn orange.",
+ "hook": "About three carrots a day can slowly turn your skin orange.",
  "hook_text": "ORANGE SKIN",
  "pattern": "what_if",
  "hook_visual": "pile of carrots",
@@ -76,7 +76,8 @@
   "pass": 2,
   "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
-   "sources replaced by pages that were opened; the 60 g carrot is marked as our assumption"
+   "sources replaced by pages that were opened; the 60 g carrot is marked as our assumption",
+   "2026-12-23 stronger hook, facts unchanged: 'Eat enough carrots and your skin can actually turn orange.' -> 'About three carrots a day can slowly turn your skin orange.'"
   ],
   "changed_pass_1": [
    "'several carrots a day' replaced by the review's threshold and our own carrot count",

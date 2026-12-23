@@ -2,7 +2,7 @@
  "id": "157",
  "topic": "space, Earth and extreme nature",
  "title": "The Moon Is Slowly Running Away From Us",
- "hook": "Every year, the Moon drifts about an inch and a half farther from Earth.",
+ "hook": "The Moon is leaving us, an inch and a half every year.",
  "hook_text": "THE MOON IS LEAVING",
  "hook_visual": "full moon close up",
  "claim": "The Moon drifts about 1.5 inches (3.8 cm) farther from Earth every year",
@@ -79,7 +79,8 @@
   "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
    "footprints line cut (no source opened)",
-   "lifetime comparison added"
+   "lifetime comparison added",
+   "2026-12-23 stronger hook, facts unchanged: 'Every year, the Moon drifts about an inch and a half farther from Earth.' -> 'The Moon is leaving us, an inch and a half every year.'"
   ],
   "changed_pass_1": [
    "'mirrors' -> reflectors",

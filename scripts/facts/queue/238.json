@@ -3,8 +3,8 @@
  "topic": "the human body and everyday science",
  "order": 247,
  "title": "What If You Never Cut Your Nails?",
- "hook": "Your fingernails grow about 4 centimeters a year.",
- "hook_text": "4 CM A YEAR",
+ "hook": "Never cut your nails, and in 70 years each one could be almost three meters long.",
+ "hook_text": "ALMOST 3 METERS",
  "pattern": "what_if",
  "hook_visual": "fingernails close up",
  "claim": "Fingernails grow about four centimeters a year",
@@ -29,7 +29,7 @@
    "visual": "hand close up"
   },
   {
-   "text": "So if you never cut them and they never broke, in 70 years each fingernail would be almost three meters long.",
+   "text": "That adds up to four centimeters a year. So in 70 years, if they never broke, almost three meters each.",
    "visual": "very long nails",
    "label": "3 METERS"
   },
@@ -64,7 +64,9 @@
   "pass": 2,
   "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
-   "checked against the study abstract, text unchanged"
+   "checked against the study abstract, text unchanged",
+   "2026-12-23 stronger hook, facts unchanged: 'Your fingernails grow about 4 centimeters a year.' -> 'Never cut your nails, and in 70 years each one could be almost three meters long.'",
+   "hook_text '4 CM A YEAR' -> 'ALMOST 3 METERS'"
   ],
   "changed_pass_1": [
    "'clipping never hurts, dead keratin' dropped, not checked",

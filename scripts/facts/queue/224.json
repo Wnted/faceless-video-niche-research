@@ -2,8 +2,8 @@
  "id": "224",
  "topic": "the human body and everyday science",
  "title": "What If You Stopped Blinking?",
- "hook": "If you stopped blinking, your eyes would soon start to sting.",
- "hook_text": "STINGING EYES",
+ "hook": "Try not to blink while you watch this.",
+ "hook_text": "DON'T BLINK",
  "pattern": "what_if",
  "hook_visual": "eye close up",
  "claim": "If you stopped blinking your eyes would soon sting because the tear film breaks up",
@@ -80,7 +80,9 @@
   "pass": 2,
   "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
-   "sources replaced by pages that were opened, text unchanged"
+   "sources replaced by pages that were opened, text unchanged",
+   "2026-12-23 stronger hook, facts unchanged: 'If you stopped blinking, your eyes would soon start to sting.' -> 'Try not to blink while you watch this.'",
+   "hook_text 'STINGING EYES' -> 'DON'T BLINK'"
   ],
   "changed_pass_1": [
    "'in seconds' dropped, no opened source gave a number",

@@ -2,7 +2,7 @@
  "id": "222",
  "topic": "the human body and everyday science",
  "title": "What If You Cracked Your Knuckles Every Day for 50 Years?",
- "hook": "One doctor cracked the knuckles on one hand for 50 years to see if his parents were right.",
+ "hook": "A doctor cracked his knuckles for 50 years, but only on one hand.",
  "hook_text": "50 YEARS",
  "pattern": "what_if",
  "hook_visual": "hands cracking knuckles",
@@ -105,7 +105,8 @@
   "changed": [
    "60 years -> 50 years and 44,000 -> 36,500 cracks, as in the opened paper",
    "'mother' -> 'parents'",
-   "the cause of the pop is still disputed: now said"
+   "the cause of the pop is still disputed: now said",
+   "2026-12-23 stronger hook, facts unchanged: 'One doctor cracked the knuckles on one hand for 50 years to see if his parents were right.' -> 'A doctor cracked his knuckles for 50 years, but only on one hand.'"
   ],
   "changed_pass_1": [
    "one man is weak evidence: now said, and the 215-person study named",
