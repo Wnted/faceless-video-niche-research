@@ -6,7 +6,7 @@
  "hook": "Two of Saturn's moons swap places every four years.",
  "hook_text": "THESE MOONS SWAP PLACES",
  "follows": "lSIYnTpoFvk",
- "hook_visual": "saturn moons",
+ "hook_visual": "planet saturn",
  "claim": "Saturn's moons Janus and Epimetheus trade orbits every four years",
  "lines": [
   {
@@ -37,7 +37,7 @@
    "visual2": "saturn rings close up",
    "label": "PAN",
    "clips": [
-    "pb:145230",
+    "pb:339357",
     "pb:67639"
    ]
   },
