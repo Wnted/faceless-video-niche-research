@@ -35,6 +35,9 @@ CLOSING = {"emoji": "How many did you get?", "thisorthat": "How many did you get
            "clues": "How many did you get?"}
 COUNTDOWN = {"emoji": 3.0, "thisorthat": 3.0, "genius": 5.0, "fakeflag": 3.5, "listfill": 3.0, "clues": 3.0}  # spec section 3
 ROUNDS = {"emoji": 5, "thisorthat": 4, "genius": 1, "fakeflag": 4, "listfill": 6, "clues": 3}  # default; the count arm (4|6) overrides
+# The last line, spoken and on screen: one easy question instead of "comment your score" twice (9 comments on 16,004 views).
+ASK = {"emoji": "Which one got you?", "fakeflag": "Which fake fooled you?", "listfill": "Which number got you?",
+       "clues": "Which clue did you need?"}
 GENIUS_CATS = [9, 17, 22, 23]  # general, science, geography, history: hard but answerable
 ACCENT_RED = (239, 68, 68)
 
@@ -321,7 +324,7 @@ def listfill_visual(q, size):
 class CluesScene(R.Scene):
     """Card "Which country is it?" + 3 clue panels. Clue 1 is there from frame 0, clues 2 and 3 open as they are read out
     (their numbered slots are visible from the start). Reveal: the flag and the name where the timer was."""
-    fmt, karaoke, has_options, min_after = "clues", False, False, 3.0
+    fmt, karaoke, has_options, min_after = "clues", False, False, 2.0
     Y0, ROW_H, GAP = 545, 250, 24  # card 340-~505, panels 545-1343, timer 1370-1590
 
     def clue_panel(self, k, text):
@@ -417,6 +420,15 @@ def listfill_questions(n, rng):
 
 
 # ---------------- content ----------------
+def answer_slots(n, rng, k=4):
+    """Tile index of the right answer per round: never the same twice in a row, at most twice in a video (up to 8 rounds)."""
+    out = []
+    for _ in range(n):
+        free = [s for s in range(k) if s not in out[-1:] and out.count(s) < max(2, -(-n // k))]
+        out.append(rng.choice(free or [s for s in range(k) if s not in out[-1:]]))
+    return out
+
+
 def emoji_questions(n, rng, decoys="old"):
     """decoys "close": items in B.CLOSE_DECOYS get their three believable wrong answers; "old": random from the category."""
     bank = [x for x in B.EMOJI if emoji_ok(x[1])]
@@ -425,14 +437,14 @@ def emoji_questions(n, rng, decoys="old"):
     chosen = Q.pick_bank(rest, lambda x: "emoji:" + x[2], n - nh, rng)
     chosen.sort(key=lambda x: x[2] in B.EMOJI_EASY)  # opener: a not-instant one; easy ones in the middle
     if nh: chosen += Q.pick_bank(hard, lambda x: "emoji:" + x[2], nh, rng)
-    out = []
-    for cat, em, ans in chosen:
+    out = []; slots = answer_slots(len(chosen), rng)
+    for (cat, em, ans), slot in zip(chosen, slots):
         taken = {x[2] for x in chosen}  # never offer another round's answer as a distractor (it gives that round away)
         wrong = rng.sample([a for c, _, a in bank if c == cat and a not in taken], 3)
         if decoys == "close" and ans in B.CLOSE_DECOYS:
             close = [a for a in B.CLOSE_DECOYS[ans] if a not in taken]
             wrong = (close + [w for w in wrong if w not in close])[:3]
-        opts = [ans] + wrong; rng.shuffle(opts)
+        opts = rng.sample(wrong, len(wrong)); opts.insert(slot, ans)
         out.append({"q": f"Guess the {cat}: {em}", "say": f"Guess the {cat}.", "emoji": em, "cat": cat, "answer": ans,
                     "options": opts, "difficulty": "hard" if ans in B.EMOJI_HARD else "easy" if ans in B.EMOJI_EASY else "medium"})
     return out
@@ -473,7 +485,6 @@ def fakeflag_questions(n, rng):
         sm = np.asarray(img.resize((60, 40), Image.LANCZOS), np.int16)
         if any(np.abs(sm - v).mean() / 255 < 0.04 for c, v in small.items() if c != fake): continue  # fake = a real flag (Guinea swapped = Mali)
         used.update(codes); kinds_used.append(kind)
-        rng.shuffle(codes)
         rounds.append({"codes": codes, "fake": fake, "img": img, "kind": kind, "diff": diff, "detail": detail})
     rng.shuffle(rounds)
     rounds = sorted(rounds[:n], key=lambda r: -r["diff"])  # obvious -> subtle
@@ -481,25 +492,29 @@ def fakeflag_questions(n, rng):
     F.RECENT.parent.mkdir(exist_ok=True)
     F.RECENT.write_text(json.dumps((recent + [c for r in rounds for c in r["codes"]])[-60:]))
     diffs = ["medium", "easy", "medium", "hard"] + ["hard"] * n
+    for r, slot in zip(rounds, answer_slots(len(rounds), rng)):  # was a free shuffle: the fake was tile A three times in a row
+        r["codes"].remove(r["fake"]); r["codes"].insert(slot, r["fake"])
     out = []
     for i, r in enumerate(rounds):
         names = [F.NAMES[c] for c in r["codes"]]; fname = F.NAMES[r["fake"]]
         fl = [(F.NAMES[c], r["img"] if c == r["fake"] else F.load(c, r["img"].size)) for c in r["codes"]]
         out.append({"q": f"Which flag is fake? {', '.join(names)}", "say": "Which flag is fake?", "options": names,
                     "answer": fname, "flags": fl, "why": f"{fname}: {r['detail'] or FAKE_KINDS[r['kind']]}",
-                    "say_answer": f"{fname} is fake. {r['detail'] or FAKE_KINDS[r['kind']]}", "difficulty": diffs[i], "kind": r["kind"]})
+                    "say_answer": f"{fname} is fake." + (f" {r['detail'] or FAKE_KINDS[r['kind']]}" if i < len(rounds) - 1 else ""), "difficulty": diffs[i], "kind": r["kind"]})  # last round: the card says why, the voice asks the question
     return out
 
 
 def clues_questions(n, rng):
-    """n countries, easy -> hard (1 / 1 / 1 for 3), each with its 3 clues; no country repeats until the bank is empty."""
+    """n countries, each with its 3 clues: one of B.CLUE_OPENERS, then the other easy / medium ones, a hard one last.
+    No country repeats until its part of the bank is empty."""
     import flags as F
-    code = {v: c for c, v in F.NAMES.items()}; plan = [n // 3 + (n % 3 > k) for k in (1, 0, 2)]
+    code = {v: c for c, v in F.NAMES.items()}; nh = max(1, n // 3); first = lambda x: x[0] in B.CLUE_OPENERS
     out = []
-    for diff, k in zip(("easy", "medium", "hard"), plan):
-        for c in Q.pick_bank([x for x in B.CLUES if x[1] == diff], lambda x: "clue:" + x[0], k, rng) if k else []:
+    for part, k in (([x for x in B.CLUES if first(x)], 1), ([x for x in B.CLUES if x[1] != "hard" and not first(x)], n - 1 - nh),
+                    ([x for x in B.CLUES if x[1] == "hard"], nh)):
+        for c in Q.pick_bank(part, lambda x: "clue:" + x[0], k, rng) if k else []:
             out.append({"q": "Which country is it?", "say": ". ".join(c[2:]) + ".", "clues": list(c[2:]), "answer": c[0],
-                        "options": [], "code": code[c[0]], "difficulty": diff})
+                        "options": [], "code": code[c[0]], "difficulty": c[1]})
     return out
 
 
@@ -528,5 +543,5 @@ def make(fmt, hook_tpl, voice, out_path, tts, seed, theme, rng, n=None, music="b
     else: (qs, category), scene = genius_question(rng), type("Genius", (R.Scene,), {"fmt": "genius"})
     hook = hook_tpl.format(n=len(qs), k=k if fmt == "listfill" else len(qs))
     dur = R.build(qs, category, hook, voice, out_path, tts, seed, scene_cls=scene, cd=COUNTDOWN[fmt],
-                  closing=CLOSING[fmt], fmt=fmt, music=music, hook_style=hook_style, end_cta=end_cta)
+                  closing=ASK.get(fmt, CLOSING[fmt]), ask=ASK.get(fmt), fmt=fmt, music=music, hook_style=hook_style, end_cta=end_cta)
     return dur, qs, category, hook
