@@ -6,7 +6,7 @@
  "pattern": "why_people",
  "hook_text": "YOUR MEMORY IS EDITING ITSELF",
  "thumb_text": "Your Memory Is Lying",
- "hook": "Every time you remember something, your brain rebuilds it, and it can change it a little. Scientists have planted complete childhood memories in adults with a few conversations. One witness, completely sure of what she saw, sent an innocent man to prison. So how much of what you remember actually happened?",
+ "hook": "Every time you remember something, your brain rebuilds it, and it can change it a little. Scientists have led some adults to remember childhood events that never happened, with a few conversations. One witness, completely sure of what she saw, sent an innocent man to prison. So how much of what you remember actually happened?",
  "description": "Memory does not work like a video recording. This video explains the experiments that proved it, from a single word that changed what people saw in a car crash to a fake childhood trip to a shopping mall, a real wrongful conviction, and why a memory that rewrites itself might be a feature, not a bug.",
  "chapters": [
   {
@@ -108,12 +108,12 @@
      "visual2": "highway traffic"
     },
     {
-     "text": "One word added roughly eight miles per hour to a crash that everyone had watched with their own eyes.",
+     "text": "One word added about nine miles per hour to a crash that everyone had watched with their own eyes.",
      "visual": "dashboard",
      "visual2": "car speed"
     },
     {
-     "text": "Then came the part that made this study famous. A week later, the researchers called some of the students back.",
+     "text": "Then came the part that made this study famous. In a second experiment, a new group watched a crash, and came back a week later.",
      "visual": "phone ringing",
      "visual2": "calendar"
     },
@@ -183,7 +183,7 @@
      "visual2": "notebook"
     },
     {
-     "text": "About a quarter of the participants came to remember the fake event, either partly or fully.",
+     "text": "About a quarter of the 24 participants came to remember the fake event, partly or fully. A larger repeat in 2023 found about a third, though critics argue some of them really had been lost as children.",
      "visual": "person thinking",
      "visual2": "remembering"
     },
@@ -273,7 +273,7 @@
      "visual2": "detective desk"
     },
     {
-     "text": "But wait. Why would a brain this powerful be built in such a fragile way?",
+     "text": "But what is actually happening inside the brain when a memory changes? One clue came from rats.",
      "visual": "detective desk",
      "visual2": "police station"
     }
@@ -298,17 +298,17 @@
      "visual2": "brain scan"
     },
     {
-     "text": "Scientists call this reconsolidation. Every time you recall a memory, you take it out, use it, and save it again.",
+     "text": "Scientists call this reconsolidation. The idea is that recalling a memory can open it up for changes before it is saved again. How often that happens in people is still debated.",
      "visual": "computer saving",
      "visual2": "file folder"
     },
     {
-     "text": "And every time you save it, whatever you feel and know right now can leak into it.",
+     "text": "And if a memory is open, whatever you feel and know right now may leak into it.",
      "visual": "water drop",
      "visual2": "ink spreading"
     },
     {
-     "text": "That explains a famous study about the space shuttle Challenger, which exploded in January 1986.",
+     "text": "You can see how far memories drift in a famous study about the space shuttle Challenger, which was destroyed in January 1986.",
      "visual": "space shuttle launch",
      "visual2": "rocket launch"
     },
@@ -378,12 +378,12 @@
      "visual2": "south africa"
     },
     {
-     "text": "When huge numbers of people share the same wrong memory, it is usually because they share the same expectations, and their brains filled the same gap in the same way.",
+     "text": "When huge numbers of people share the same wrong memory, one likely reason is that they share the same expectations, though researchers have not fully explained it.",
      "visual": "crowd people",
      "visual2": "city crowd"
     },
     {
-     "text": "So what can you actually do about it? Write important things down soon after they happen. Your notes do not reconsolidate.",
+     "text": "So what can you actually do about it? Write important things down soon after they happen. Your notes do not change when you read them.",
      "visual": "journal writing",
      "visual2": "diary"
     },
@@ -403,7 +403,7 @@
      "visual2": "old classroom"
     },
     {
-     "text": "It feels as clear as ever. But you have opened it and saved it again so many times, you cannot know how much of it is the original.",
+     "text": "It feels as clear as ever. But you have rebuilt it so many times, you cannot know how much of it is the original.",
      "visual": "old photograph",
      "visual2": "fading picture"
     },
@@ -418,6 +418,7 @@
  "sources": [
   "Loftus, E. F. and Palmer, J. C., Reconstruction of automobile destruction, Journal of Verbal Learning and Verbal Behavior, 1974",
   "Loftus, E. F. and Pickrell, J. E., The formation of false memories, Psychiatric Annals, 1995",
+  "Murphy, G. et al., Lost in the mall again, Memory, 2023",
   "Bartlett, F. C., Remembering, Cambridge University Press, 1932",
   "Nader, K., Schafe, G. E. and LeDoux, J. E., Nature, 2000",
   "Neisser, U. and Harsch, N., Phantom flashbulbs, 1992",
@@ -433,5 +434,5 @@
   "brain",
   "how memory works"
  ],
- "alt_title": "Your Brain Rewrites Your Memories Every Time You Remember"
+ "alt_title": "Your Brain Can Rewrite a Memory When You Remember It"
 }

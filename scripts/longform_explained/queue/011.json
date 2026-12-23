@@ -6,7 +6,7 @@
  "pattern": "why_question",
  "hook_text": "THE SKY SHOULD BE VIOLET",
  "thumb_text": "Your Eyes Trick You",
- "hook": "By the physics, the sky should look violet, not blue. Air scatters violet light even more strongly than blue. And on Mars the colours flip completely, with a butterscotch sky by day and blue sunsets. The real reason we see blue is part physics and part a trick in your own eyes. Here it is.",
+ "hook": "By the simple rule in most textbooks, the sky should look violet, not blue. Air scatters violet light even more strongly than blue. And on Mars the colours flip completely, with a butterscotch sky by day and blue sunsets. The real reason we see blue is part physics and part a trick in your own eyes. Here it is.",
  "description": "Why is the sky blue, and not violet? This video explains how sunlight is split, how a Victorian physicist found the rule behind the blue sky, why sunsets turn red, how a volcano made people call the fire brigade, why clouds are white, why Mars has blue sunsets, and the surprising part your own eyes play.",
  "chapters": [
   {
@@ -23,7 +23,7 @@
      "visual2": "family outdoors"
     },
     {
-     "text": "Because the full answer leads somewhere unexpected. The sky, by the physics, should look violet.",
+     "text": "Because the full answer leads somewhere unexpected. If scattering were the whole story, the sky should look violet.",
      "visual": "violet sky",
      "visual2": "purple light"
     },
@@ -48,7 +48,7 @@
      "visual2": "light beam"
     },
     {
-     "text": "It sounds simple now. In Newton's time, many people believed colours were added to light by the glass. His second prism proved that the colours were there all along.",
+     "text": "Many people thought the glass added the colours. Newton proved they were there all along.",
      "visual": "old laboratory",
      "visual2": "candle light"
     },
@@ -213,12 +213,12 @@
      "visual2": "sun close up"
     },
     {
-     "text": "Look straight up at sunset and the sky above you is often still blue. The light up there did not travel as far through the low, thick air near the ground.",
+     "text": "Look straight up at sunset and the sky above you is often still blue. Most of that blue has a different cause. High in the atmosphere, the ozone layer soaks up some of the orange and red light.",
      "visual": "looking up sky",
      "visual2": "twilight"
     },
     {
-     "text": "Dust, smoke and tiny droplets in the air can make sunsets even more intense.",
+     "text": "You may have heard that dust and pollution make better sunsets. Usually they make them duller. The big exception is a fine veil of particles very high up, and a volcano can make one.",
      "visual": "wildfire smoke",
      "visual2": "hazy sunset"
     },
@@ -253,7 +253,7 @@
    "heading": "Why clouds are white, and Mars is upside down",
    "lines": [
     {
-     "text": "Cloud droplets are much bigger than air molecules. They are about the same size as the waves of light, or larger.",
+     "text": "Cloud droplets are far bigger than air molecules. A typical one is about twenty times wider than a wave of visible light.",
      "visual": "clouds close up",
      "visual2": "water droplets"
     },
@@ -263,7 +263,7 @@
      "visual2": "fluffy clouds"
     },
     {
-     "text": "When a cloud is very thick, less light gets through it, so its base looks grey. That is a rain cloud.",
+     "text": "When a cloud is very thick, less light gets through it, so its base looks grey. That is why rain clouds look so dark.",
      "visual": "storm clouds",
      "visual2": "grey sky"
     },
@@ -298,7 +298,7 @@
      "visual2": "nasa rover"
     },
     {
-     "text": "Wait. Think about that. Red skies by day and blue sunsets. On Mars, our colours are upside down.",
+     "text": "Wait. Think about that. Tan skies by day and blue sunsets. On Mars, our colours are upside down.",
      "visual": "planet mars",
      "visual2": "space"
     },
@@ -391,7 +391,8 @@
   "Royal Society, Krakatoa Committee report, The Eruption of Krakatoa and Subsequent Phenomena, 1888",
   "NASA Jet Propulsion Laboratory, Curiosity rover sunset at Gale Crater, 2015",
   "Met Office, Why is the sky blue?",
-  "Deutscher, G., Through the Language Glass, 2010"
+  "Deutscher, G., Through the Language Glass, 2010",
+  "Hulburt, E. O., Explanation of the brightness and color of the sky, particularly the twilight sky, Journal of the Optical Society of America, 1953"
  ],
  "tags": [
   "why is the sky blue",

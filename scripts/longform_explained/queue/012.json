@@ -7,7 +7,7 @@
  "hook_text": "THE MOON IS GONE. NOW WHAT?",
  "thumb_text": "No More Moon",
  "hook": "If the Moon vanished tonight, you would not notice much at first. The night would get darker and the tides would shrink. But over millions of years, the Earth would start to wobble in a way that could scramble the seasons. And the Moon is already leaving us, a few centimetres every year.",
- "description": "What would really happen if the Moon disappeared? This video explains what changes in the first night, the first month and the next million years: smaller tides, darker nights, confused animals, a planet that could tilt wildly, days that stop getting longer, and the end of total solar eclipses.",
+ "description": "What would really happen if the Moon disappeared? This video explains what changes in the first night, the first month and the next million years: smaller tides, darker nights, confused animals, a planet that could tilt wildly, days that lengthen more slowly, and the end of total solar eclipses.",
  "chapters": [
   {
    "heading": "The first night",
@@ -33,7 +33,7 @@
      "visual2": "milky way"
     },
     {
-     "text": "For astronomers, that would be good news. Every night would be as dark as a night with no Moon is today.",
+     "text": "For astronomers, that would be good news. Moonlight would never again wash out the faint stars.",
      "visual": "telescope",
      "visual2": "observatory"
     },
@@ -190,7 +190,7 @@
    ]
   },
   {
-   "heading": "The days that stop growing",
+   "heading": "The brake on our days",
    "lines": [
     {
      "text": "Here is something most people never learn in school. The day is getting longer.",
@@ -213,7 +213,7 @@
      "visual2": "sediment"
     },
     {
-     "text": "And the energy does not disappear. It is handed to the Moon, which slowly moves farther away from us.",
+     "text": "Most of that energy ends up as heat in the oceans. But a small share is handed to the Moon, and that pushes it slowly farther away from us.",
      "visual": "moon orbit",
      "visual2": "space moon"
     },
@@ -238,7 +238,7 @@
      "visual2": "planet rotation"
     },
     {
-     "text": "Our days would almost stop getting longer.",
+     "text": "Our days would still get longer, but only at a fraction of today's pace.",
      "visual": "clock face",
      "visual2": "sunset"
     },
@@ -348,12 +348,12 @@
      "visual2": "meteor shower"
     },
     {
-     "text": "Some of the pieces could fall on Earth as a shower of meteors. That is a different video.",
+     "text": "Pieces of it could rain down on Earth as meteors. Compared with that, a quiet disappearance is the gentle version.",
      "visual": "meteor",
      "visual2": "shooting stars"
     },
     {
-     "text": "In reality, the Moon is not going anywhere soon. But it is leaving, slowly, about 3.8 centimetres every year.",
+     "text": "In reality, the Moon is not going anywhere soon. It will still be up there long after all of us are gone.",
      "visual": "moon rise",
      "visual2": "night sky moon"
     },

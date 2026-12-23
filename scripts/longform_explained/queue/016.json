@@ -4,7 +4,7 @@
   "style": "scene",
   "topic": "the brain",
   "title": "What Your Brain Does When You're Scared",
-  "alt_title": "Why Does Time Slow Down When You're Scared?",
+  "alt_title": "Why Does Time Seem to Slow Down When You're Scared?",
   "hook": "You are alone in a dark hallway when something moves behind you. Before you can think, your heart is already pounding. Here is what your brain does in the next few seconds, and why it happens so fast.",
   "hook_text": "WHEN YOU'RE SCARED",
   "thumb_text": "YOUR BRAIN ACTS FIRST",
@@ -22,6 +22,7 @@
     "LeDoux 2000, Annual Review of Neuroscience: emotion circuits in the brain",
     "Stetson et al. 2007, PLoS ONE: does time really slow down during a frightening event?",
     "Feinstein et al. 2011, Current Biology: the human amygdala and the induction and experience of fear",
+    "Feinstein et al. 2013, Nature Neuroscience: fear and panic in humans with bilateral amygdala damage",
     "Roelofs 2017, Philosophical Transactions of the Royal Society B: freeze for action, neurobiological mechanisms in animal and human freezing",
     "Milad & Quirk 2012, Annual Review of Psychology: fear extinction as a model for translational neuroscience"
   ],
@@ -30,12 +31,12 @@
       "heading": "The first fraction of a second",
       "lines": [
         {
-          "text": "Something moves at the edge of your vision. Before you even know what it is, your body has already reacted.",
+          "text": "It starts with a scrap of information. A shape, a shadow, a sound that should not be there.",
           "visual": "dark hallway",
           "visual2": "shadow moving"
         },
         {
-          "text": "Light enters your eyes and becomes a signal. It travels to a relay station deep in your brain called the thalamus.",
+          "text": "Say it is a shape. Light enters your eyes and becomes a signal. It travels to a relay station deep in your brain called the thalamus.",
           "visual": "eye closeup",
           "visual2": "brain scan"
         },
@@ -55,7 +56,7 @@
           "visual2": "brain animation"
         },
         {
-          "text": "Researcher Joseph LeDoux called this the low road. It is quick and rough, and it can trigger a reaction before you are consciously aware of anything.",
+          "text": "Researcher Joseph LeDoux called this the low road. It is quick and rough, and it was mapped mostly in rats. Scientists still argue about how much it matters in human vision, but your body can clearly react before you know what you saw.",
           "visual": "scientist lab",
           "visual2": "brain scan"
         },
@@ -65,7 +66,7 @@
           "visual2": "dark forest"
         },
         {
-          "text": "If the answer might be yes, it sounds the alarm, and it prefers to be wrong a hundred times than to be wrong once.",
+          "text": "If the answer might be yes, it sounds the alarm, and it would rather give a hundred false alarms than miss one real danger.",
           "visual": "warning siren",
           "visual2": "smoke alarm"
         },
@@ -80,7 +81,7 @@
           "visual2": "person relieved"
         },
         {
-          "text": "A patient known as S M, who lost both amygdalae to a rare disease, shows how important this alarm is. She has been found to feel almost no fear in situations that frighten most people.",
+          "text": "A patient known as S M, who lost both amygdalae to a rare disease, met live snakes and toured a haunted house with almost no fear. Yet when three patients with this kind of damage breathed air rich in carbon dioxide, they panicked. So the amygdala guards against threats outside you, but it is not the only source of fear.",
           "visual": "medical research",
           "visual2": "brain mri"
         }
@@ -165,7 +166,7 @@
           "visual2": "eye tracker"
         },
         {
-          "text": "This is not weakness, and it is not a choice. It is a deep part of your brain, near the brainstem, putting you on pause.",
+          "text": "This is not weakness, and it is not a choice. It is a deep, old part of your brain, in the brainstem, putting you on pause.",
           "visual": "brainstem",
           "visual2": "brain model"
         },
@@ -175,7 +176,7 @@
           "visual2": "crossroads"
         },
         {
-          "text": "Your heart is racing and slowing at the same time, with the two parts of your nervous system pulling in opposite directions.",
+          "text": "Inside, two parts of your nervous system pull in opposite directions. One is getting you ready to run, while the other acts like a brake, and for a moment the brake wins and your heart slows.",
           "visual": "heart rate graph",
           "visual2": "tug of war"
         },
@@ -185,7 +186,7 @@
           "visual2": "therapist talk"
         },
         {
-          "text": "And just as the body can freeze, it can also snap out of it. The moment the brain decides it is safe to move, the pause ends.",
+          "text": "Then the pause breaks, and you move. But ask people about that moment later, and many describe something that sounds impossible.",
           "visual": "person walking",
           "visual2": "city street"
         }
@@ -225,12 +226,12 @@
           "visual2": "brain animation"
         },
         {
-          "text": "What changes is your memory. Fear makes your amygdala stamp the moment with extra detail, and your brain lays down a richer, denser record.",
+          "text": "What seems to change is your memory. The researchers suggested that fear makes your brain lay down a richer, denser record of the moment.",
           "visual": "memory brain",
           "visual2": "film strip"
         },
         {
-          "text": "Later, when you look back, there is so much stored that the moment seems stretched. It is a trick of memory, not of perception.",
+          "text": "Later, when you look back, there is so much stored that the moment seems stretched. If they are right, it is a trick of memory, not of perception.",
           "visual": "old photographs",
           "visual2": "rewind film"
         },
@@ -265,7 +266,7 @@
           "visual2": "coffee cup"
         },
         {
-          "text": "Your body gives you a clear signal when this ends. Often a deep sigh, a laugh, or a shiver that lets the tension go.",
+          "text": "Some people let out a deep sigh, laugh, or shiver as the tension goes.",
           "visual": "deep sigh",
           "visual2": "laughing friends"
         },
@@ -305,7 +306,7 @@
       "heading": "The gentle ending",
       "lines": [
         {
-          "text": "Fear is not a flaw. It is one of the oldest systems you have, shared with almost every animal on Earth.",
+          "text": "Fear is not a flaw. It is built on some of the oldest systems you have, and other mammals share the same basic alarm.",
           "visual": "animals nature",
           "visual2": "wildlife"
         },
@@ -335,7 +336,7 @@
           "visual2": "sunset lake"
         },
         {
-          "text": "You are safe, and you were safe all along. Your brain was simply looking out for you.",
+          "text": "Right now, you can rest. Your brain was simply looking out for you.",
           "visual": "peaceful forest",
           "visual2": "night sky stars"
         }

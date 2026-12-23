@@ -4,10 +4,10 @@
  "title": "What If You Fell Through a Hole in the Earth?",
  "topic": "science and physics",
  "pattern": "what_if",
- "hook_text": "JUMP IN. COME OUT IN 42 MINUTES",
+ "hook_text": "JUMP IN. COME OUT IN 42 MINUTES?",
  "thumb_text": "42 Minutes Down",
- "hook": "If you jumped into a hole drilled straight through the Earth, you would pop out on the other side in about forty two minutes. Not days. Minutes. And that number hides a strange secret, because it is almost exactly the time a satellite needs for half a lap around the planet. Here is why.",
- "description": "What would really happen if you jumped into a tunnel through the centre of the Earth? This video follows the fall layer by layer, from the deepest hole humans ever drilled to the iron core, and explains why the trip takes about 42 minutes no matter where the tunnel goes.",
+ "hook": "If you jumped into a hole drilled straight through the Earth, the classic physics answer says you would pop out on the other side in about forty two minutes. Not days. Minutes. And that number hides a strange secret, because it is almost exactly the time a satellite needs for half a lap around the planet. Here is why.",
+ "description": "What would really happen if you jumped into a tunnel through the centre of the Earth? This video follows the fall layer by layer, from the deepest hole humans ever drilled to the iron core, and explains why, on a perfectly even planet, the trip takes about 42 minutes no matter where the tunnel goes.",
  "chapters": [
   {
    "heading": "The jump",
@@ -58,7 +58,7 @@
      "visual2": "world map"
     },
     {
-     "text": "Before we answer, we need to know what you would be falling through. Because the hole itself is the first impossible part.",
+     "text": "Before we answer, look at the closest anyone has ever come to digging this hole. The rock fought back.",
      "visual": "drill bit",
      "visual2": "construction digging"
     }
@@ -183,12 +183,12 @@
      "visual2": "steel factory"
     },
     {
-     "text": "Wait. Pause on that. A metal hotter than the Sun's surface, and it is solid. That is how heavy the planet above it is.",
+     "text": "Wait. Pause on that. A metal about as hot as the Sun's surface, and it is solid. That is how heavy the planet above it is.",
      "visual": "molten iron",
      "visual2": "foundry"
     },
     {
-     "text": "So back to our fall. If the planet is pulling on you from every side, what happens to your weight as you go deeper?",
+     "text": "So back to our fall. You would expect to get lighter the whole way down. You do not.",
      "visual": "foundry",
      "visual2": "molten iron"
     }
@@ -233,7 +233,7 @@
      "visual2": "floating astronaut"
     },
     {
-     "text": "By then you would be moving at at least eight kilometres every second. That is fast enough to cross a large city in a few seconds.",
+     "text": "By then you would be moving at nearly ten kilometres every second. That is fast enough to cross a large city in a few seconds.",
      "visual": "city aerial",
      "visual2": "bullet train"
     },
@@ -278,12 +278,12 @@
      "visual2": "spain landscape"
     },
     {
-     "text": "Now the problems. Our imaginary tunnel had no air. With air in it, you would hit a top speed of around 200 kilometres per hour and stay there.",
+     "text": "Now the problems. Our imaginary tunnel had no air. With air in it, you would top out at around 200 kilometres per hour, and then slow down as the air got thicker.",
      "visual": "skydiving",
      "visual2": "wind tunnel"
     },
     {
-     "text": "Air resistance would steal your energy. You would bounce back and forth, each swing shorter, until you came to rest at the centre.",
+     "text": "Air resistance would steal your energy. Instead of shooting out the other side, you would sink for more than a day, slower and slower as the air got thicker, and never come out.",
      "visual": "pendulum swing",
      "visual2": "bouncing ball"
     },
@@ -313,7 +313,7 @@
      "visual2": "fire flames"
     },
     {
-     "text": "So forget engineering for a second and treat it as pure physics. A thought experiment, the way Newton would have.",
+     "text": "So forget the engineering, and let the physics run.",
      "visual": "isaac newton",
      "visual2": "old books"
     },
@@ -333,7 +333,7 @@
      "visual2": "quill writing"
     },
     {
-     "text": "In 1966, a physicist named Paul Cooper worked out a full answer and called it a gravity train.",
+     "text": "In 1966, a researcher named Paul Cooper worked out a full answer. Today the idea is known as the gravity train.",
      "visual": "train tunnel",
      "visual2": "subway"
     },
@@ -420,5 +420,5 @@
   "kola superdeep borehole",
   "physics explained"
  ],
- "alt_title": "You'd Fall Through the Earth in 42 Minutes. Here's Why"
+ "alt_title": "Could You Fall Through the Earth in 42 Minutes?"
 }

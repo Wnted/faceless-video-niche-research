@@ -19,11 +19,11 @@
     "biology"
   ],
   "sources": [
-    "Castellani & Young 2016, Comprehensive Physiology: human physiological responses to cold exposure",
+    "Castellani & Young 2016, Autonomic Neuroscience: human physiological responses to cold exposure",
     "van Marken Lichtenbelt et al. 2009, New England Journal of Medicine: cold-activated brown adipose tissue in healthy men",
     "Brown et al. 2012, New England Journal of Medicine: accidental hypothermia",
     "Wilderness Medical Society 2019: clinical practice guidelines for the prevention and treatment of frostbite",
-    "Rothschild & Schneider 1995, Forensic Science International: paradoxical undressing in hypothermia"
+    "Rothschild & Schneider 1995, International Journal of Legal Medicine: terminal burrowing behaviour, a phenomenon of lethal hypothermia"
   ],
   "chapters": [
     {
@@ -45,7 +45,7 @@
           "visual2": "thermostat dial"
         },
         {
-          "text": "Your thermostat is set to about thirty seven degrees Celsius inside your body. It does not care how cold you feel. It cares about your core, and it will do almost anything to protect it.",
+          "text": "Your thermostat is set to about thirty seven degrees Celsius inside your body. It listens to your skin as an early warning, so it can act before your core has cooled at all. Protecting that core is its main job.",
           "visual": "thermometer",
           "visual2": "human silhouette"
         },
@@ -115,7 +115,7 @@
           "visual2": "fat cells microscope"
         },
         {
-          "text": "Adults keep some brown fat too, mostly around the neck and upper back, and researchers have found it switches on when we spend time in the cold.",
+          "text": "Adults keep some brown fat too, mostly in the neck, above the collarbones, and along the spine, and researchers have found it switches on when we spend time in the cold.",
           "visual": "scientist laboratory",
           "visual2": "winter scarf neck"
         },
@@ -160,12 +160,12 @@
           "visual2": "feet snow"
         },
         {
-          "text": "But sometimes, every few minutes, the blood vessels in your fingers briefly open again, letting a rush of warm blood through. This pulse helps protect the tissue from damage.",
+          "text": "But after five or ten minutes in strong cold, the blood vessels in your fingers often open again for a while, letting warm blood through, and then close. This is believed to help protect the tissue from damage.",
           "visual": "warm water hands",
           "visual2": "blood pulse"
         },
         {
-          "text": "This is called the hunting response, and it explains why cold hands sometimes burn and tingle as they come back.",
+          "text": "This is called the hunting response. It comes and goes while your hands are still cold, and it almost disappears once your whole body is badly chilled.",
           "visual": "tingling hands",
           "visual2": "hand warming"
         },
@@ -180,7 +180,7 @@
           "visual2": "warm indoors"
         },
         {
-          "text": "Even above freezing, wet and wind speed everything up. Water pulls heat from your body far faster than air does, and wind strips away the thin warm layer around your skin.",
+          "text": "Even above freezing, water and wind make you lose heat much faster. Water pulls heat from your body far faster than air does, and wind strips away the thin warm layer around your skin.",
           "visual": "rain wet jacket",
           "visual2": "wind blowing snow"
         },
@@ -315,7 +315,7 @@
           "visual2": "winter hat gloves"
         },
         {
-          "text": "Listen to the early signs, and do not push through them. Clumsy hands, confusion, and stopping shivering are all signals to get warm now.",
+          "text": "Listen to the early signs, and do not push through them. Hard shivering and clumsy hands mean get warm now. Confusion, or shivering that stops while you are still cold, means call for emergency help.",
           "visual": "winter path",
           "visual2": "warning sign"
         },

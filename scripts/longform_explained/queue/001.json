@@ -125,7 +125,7 @@
    "heading": "How a zipper works",
    "lines": [
     {
-     "text": "Let us look inside one. Here is the clever bit, and it is worth slowing down for. A zipper has two rows of teeth, and a small slider with a Y shaped channel that moves along them.",
+     "text": "Now look inside one. A zipper has two rows of teeth, and a small slider with a Y shaped channel that moves along them.",
      "visual": "zipper closing macro",
      "visual2": "zipper opening"
     },
@@ -135,7 +135,7 @@
      "visual2": "metal slider"
     },
     {
-     "text": "The teeth do not hold by tension, like a drawstring. They lock because each tooth is slightly springy, and it snaps around its neighbor.",
+     "text": "The teeth do not hold by tension, like a drawstring. They lock because the bump on each tooth sits in the hollow of the next, and the slider tilts them into place one by one.",
      "visual": "teeth interlocking",
      "visual2": "zipper detail"
     },
@@ -145,7 +145,7 @@
      "visual2": "zipper tape"
     },
     {
-     "text": "Small stops at the top and the bottom keep the slider from running off the end. Only the slider can open it, because only the slider forces the rows apart in the right direction.",
+     "text": "Small stops at the top and the bottom keep the slider from running off the end. When everything is lined up, the slider is what opens it, because it tilts the teeth apart one at a time.",
      "visual": "zipper bottom",
      "visual2": "zipper stop"
     },
@@ -185,7 +185,7 @@
      "visual2": "army"
     },
     {
-     "text": "The company was reorganized in 1917 as the Hookless Fastener Company, with Lewis Walker as its president.",
+     "text": "The company behind it was now called the Hookless Fastener Company. It had taken that name in 1913, when it moved to Meadville, Pennsylvania.",
      "visual": "factory production",
      "visual2": "sewing factory"
     }
@@ -195,7 +195,7 @@
    "heading": "How it got its name",
    "lines": [
     {
-     "text": "The name came six years later. In 1923, the B.F. Goodrich company used the fastener on a line of rubber boots, called galoshes.",
+     "text": "The word zipper came later. In 1923, the B.F. Goodrich company used the fastener on a line of rubber boots, called galoshes.",
      "visual": "rubber boots",
      "visual2": "galoshes"
     },
@@ -210,7 +210,7 @@
      "visual2": "factory worker"
     },
     {
-     "text": "In 1925, a New York company called Schott began putting zippers on leather jackets. It is often described as the first use of zippers in clothing.",
+     "text": "In 1925, a New York company called Schott began putting zippers on jackets. Schott says it was the first company to do it.",
      "visual": "leather jacket",
      "visual2": "motorcycle jacket"
     },
@@ -250,7 +250,7 @@
      "visual2": "japanese city"
     },
     {
-     "text": "By the 1980s, YKK held around forty five percent of the world market, according to a Forbes report cited by Wikipedia.",
+     "text": "Today YKK is the world's largest zipper maker, with a market share usually put at around forty percent.",
      "visual": "zipper factory",
      "visual2": "zipper production"
     },
@@ -260,7 +260,7 @@
      "visual2": "metal alloy"
     },
     {
-     "text": "NASA also developed airtight zippers, first for high altitude pressure suits and later for space suits.",
+     "text": "Airtight zippers came later too, for high altitude pressure suits and then for space suits.",
      "visual": "astronaut",
      "visual2": "space suit"
     },
@@ -295,7 +295,7 @@
      "visual2": "old sewing machine"
     },
     {
-     "text": "Others name Whitcomb Judson, who built the first working slide fastener and showed it to the world in 1893. But it jammed, and it was never used in clothing.",
+     "text": "Others name Whitcomb Judson, who built the first working slide fastener and showed it to the world in 1893. But it jammed and popped open, and clothing makers mostly stayed away.",
      "visual": "whitcomb judson",
      "visual2": "vintage inventor"
     },

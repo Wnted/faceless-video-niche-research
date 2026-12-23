@@ -5,7 +5,7 @@
   "topic": "the human body",
   "title": "What Your Body Does When You Don't Drink Water",
   "alt_title": "How Long Can You Really Survive Without Water?",
-  "hook": "Imagine it has been a long, hot day, and you have not had anything to drink. Your mouth feels dry, your head begins to ache, and somewhere deep inside you, a hidden system is working hard. Here is what it does.",
+  "hook": "Imagine it has been a long, hot day, and you have not had anything to drink. Your mouth feels dry, your head begins to ache, and somewhere deep inside you, a hidden system is working hard. Here is what it does, and how long it can really keep you going.",
   "hook_text": "NO WATER",
   "thumb_text": "YOUR BLOOD THICKENS",
   "description": "What your body does when you don't drink water: thirst signals, vasopressin, how your kidneys concentrate urine, thicker blood, headaches, mood and focus at mild dehydration, heat, how long people survive, and how rehydration works.",
@@ -95,7 +95,7 @@
           "visual2": "pale glass"
         },
         {
-          "text": "When you are short on water, they turn the dial the other way. They reabsorb more water, and your urine becomes smaller in amount and more concentrated.",
+          "text": "When you are short on water, vasopressin turns the dial the other way, and your urine becomes smaller in amount and more concentrated.",
           "visual": "tap dripping",
           "visual2": "measuring cup"
         },
@@ -170,7 +170,7 @@
           "visual2": "medical study"
         },
         {
-          "text": "Your muscles can suffer too. If you are sweating a lot, you also lose salts, and cramps and weakness can show up.",
+          "text": "Your muscles can suffer too, and hard work feels harder. Many people blame dehydration for muscle cramps, but studies of athletes have mostly not backed that up.",
           "visual": "muscle cramp",
           "visual2": "athlete tired"
         },
@@ -195,17 +195,17 @@
       "heading": "Your brain on a little less water",
       "lines": [
         {
-          "text": "Here is something that surprises many people. Your brain notices a small loss of water long before your body shows any sign of trouble.",
+          "text": "Here is something that surprises many people. You do not have to be badly dehydrated for your mood and focus to slip.",
           "visual": "brain neurons",
           "visual2": "office worker"
         },
         {
-          "text": "In studies where healthy volunteers lost around one to two percent of their body weight in water, through exercise or heat, their mood and focus got worse.",
+          "text": "In two studies, healthy young volunteers walked or exercised until they had lost between one and two percent of their body weight in water. Their mood got worse, although most of the women's thinking tests did not change.",
           "visual": "laboratory volunteers",
           "visual2": "scale weight"
         },
         {
-          "text": "They reported feeling more tired, more tense, and more irritable, and they had a harder time concentrating on tasks.",
+          "text": "In one study, young women felt more tired, less energetic, and less able to concentrate. In another, young men felt more tired and more tense.",
           "visual": "tired worker",
           "visual2": "frustrated person"
         },
@@ -270,7 +270,7 @@
           "visual2": "water glass"
         },
         {
-          "text": "Over those days, the body does everything it can. It shrinks urine to almost nothing, thickens the blood, and keeps the heart and brain going.",
+          "text": "Over those days, the body does everything it can. It shrinks urine to a small, dark trickle, pulls water out of its own cells to top up the blood, and keeps the heart and brain going.",
           "visual": "body anatomy",
           "visual2": "heart brain"
         },
@@ -345,7 +345,7 @@
           "visual2": "weather forecast"
         },
         {
-          "text": "For most healthy people, drinking when you are thirsty, and having drinks with meals, is enough.",
+          "text": "For most healthy people, drinking when you are thirsty, and having drinks with meals, is enough. Older adults, and anyone working in the heat, should not wait for thirst.",
           "visual": "dinner table",
           "visual2": "water carafe"
         },

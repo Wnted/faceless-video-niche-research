@@ -5,7 +5,7 @@
    "heading": "A glue that failed",
    "lines": [
     {
-     "text": "There is a pad of sticky notes within reach of almost every desk on earth. It is one of the most useful things in an office, and it came out of a mistake.",
+     "text": "There is probably a pad of sticky notes within reach of your desk right now. It is one of the most useful things in an office, and it came out of a mistake.",
      "visual": "sticky notes wall",
      "visual2": "post it notes"
     },
@@ -180,7 +180,7 @@
    "heading": "Why people loved it",
    "lines": [
     {
-     "text": "Once Post-it Notes reached stores, they spread fast. They were cheap, small, and easy to understand within seconds.",
+     "text": "Today it is easy to see why Post-it Notes work. They are cheap, small, and easy to understand within seconds.",
      "visual": "office workers",
      "visual2": "busy office"
     },
@@ -210,7 +210,7 @@
    "heading": "The software fight",
    "lines": [
     {
-     "text": "The Post-it idea was so well known that it even crossed into software. one account says that in 1997, 3M sued Microsoft over an electronic sticky note in Office 97.",
+     "text": "The Post-it idea was so well known that it even crossed into software. In January 1997, 3M sued Microsoft, saying the electronic sticky notes in Office 97 infringed its Post-it trademark.",
      "visual": "software computer",
      "visual2": "computer screen"
     },
@@ -230,7 +230,7 @@
    "heading": "The early flop",
    "lines": [
     {
-     "text": "In 1977, 3M tested Press n' Peel in a few major cities. The results were disappointing.",
+     "text": "But go back to the beginning, because none of that was certain. In 1977, 3M tested Press n' Peel in a few major cities. The results were disappointing.",
      "visual": "market test",
      "visual2": "city street"
     },
@@ -315,12 +315,12 @@
      "visual2": "united states"
     },
     {
-     "text": "The product team received awards from 3M the following year, including the Golden Step Award and the Outstanding New Product Award.",
+     "text": "The product team also received awards from 3M itself, including the Golden Step Award and the Outstanding New Product Award.",
      "visual": "award trophy",
      "visual2": "award"
     },
     {
-     "text": "Fry received a patent in 1993 for a repositionable pressure sensitive adhesive sheet material. It expired in 1997, but the trademarks stayed.",
+     "text": "Fry received a patent in 1993 for a repositionable pressure sensitive adhesive sheet material. That patent has since expired, but the trademarks stayed.",
      "visual": "patent papers",
      "visual2": "legal documents"
     },
@@ -404,7 +404,7 @@
  "title": "The Hidden History of the Post-it Note, Explained",
  "hook_text": "THE ADHESIVE THAT FAILED",
  "thumb_text": "The Post-it Note, Explained",
- "hook": "The Post-it note started as a failure. A 3M chemist was trying to make the strongest glue ever and made one that barely held. For years nobody knew what it was for. The answer came from a man whose bookmark kept falling out of his hymn book in church.",
- "description": "The Post-it note began as a failed super glue. This video explains how a weak adhesive sat unused for years, how a hymn book gave it a purpose, why early tests flopped, how free samples in Boise turned it around, and why the notes are yellow.",
- "alt_title": "The Post-it Note Was a Failed Super Glue"
+ "hook": "The Post-it note started as a failure. A 3M chemist was trying to make a very strong glue and made one that barely held. For years nobody knew what it was for. The answer came from a man whose bookmark kept falling out of his hymn book in church.",
+ "description": "The Post-it note began as a failed attempt at a strong glue. This video explains how a weak adhesive sat unused for years, how a hymn book gave it a purpose, why early tests flopped, how free samples in Boise turned it around, and why the notes are yellow.",
+ "alt_title": "The Post-it Note Was a Glue That Failed"
 }

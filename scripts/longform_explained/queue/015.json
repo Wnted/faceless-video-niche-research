@@ -30,7 +30,7 @@
       "heading": "The first hours",
       "lines": [
         {
-          "text": "Your last meal is still being digested. Right now, sugar from it is flowing into your blood.",
+          "text": "Let's go back to the moment you put down your fork. Your last meal is being digested, and sugar from it is flowing into your blood.",
           "visual": "digesting food",
           "visual2": "blood sugar test"
         },
@@ -220,7 +220,7 @@
           "visual2": "sparing protein"
         },
         {
-          "text": "This is how humans survived famines and long winters. It is a designed feature, not a flaw.",
+          "text": "This helped humans survive famines and long winters. It is a feature, not a flaw.",
           "visual": "winter forest",
           "visual2": "ancient village"
         },
@@ -265,7 +265,7 @@
           "visual2": "healthy meal"
         },
         {
-          "text": "Your body does also begin to clear out worn parts of its cells during a fast, a process called autophagy. Much of the evidence for it comes from animals, though, and in humans it is still being worked out.",
+          "text": "Your cells are always clearing out their worn parts, a process called autophagy. In animals, fasting speeds it up. In humans, how much and how soon is still being worked out.",
           "visual": "cell animation",
           "visual2": "microscope"
         },
@@ -315,7 +315,7 @@
           "visual2": "cells animation"
         },
         {
-          "text": "Ghrelin falls, and other hormones, such as leptin, tell your brain that food has arrived.",
+          "text": "Ghrelin falls, and other hormones released by your gut tell your brain that food has arrived.",
           "visual": "brain signal",
           "visual2": "hormone molecule"
         },
