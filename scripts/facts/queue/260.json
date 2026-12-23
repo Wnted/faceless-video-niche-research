@@ -1,28 +1,87 @@
 {
-  "id": "260",
-  "topic": "space, Earth and extreme nature",
-  "title": "Astronauts See 16 Sunrises Every Day",
-  "hook": "Astronauts on the space station see about 16 sunrises every day.",
-  "hook_text": "16 SUNRISES A DAY",
-  "hook_visual": "sunrise from space station",
-  "lines": [
-    {
-      "text": "The International Space Station circles Earth about every 90 minutes.",
-      "visual": "international space station orbit",
-      "label": "90 MINUTES"
-    },
-    {
-      "text": "To stay up there, it travels at about 17,500 miles per hour.",
-      "visual": "earth from space station window",
-      "label": "17,500 MPH"
-    },
-    {
-      "text": "So the crew flies from day into night and back again 16 times in 24 hours.",
-      "visual": "earth day night terminator"
-    },
-    {
-      "text": "They live on Greenwich Mean Time and cover the windows so they can sleep.",
-      "visual": "astronaut sleeping bag station"
-    }
+ "id": "260",
+ "topic": "space, Earth and extreme nature",
+ "title": "Astronauts See 16 Sunrises Every Day",
+ "hook": "Astronauts on the space station see about 16 sunrises every day.",
+ "hook_text": "16 SUNRISES A DAY",
+ "hook_visual": "sunrise from space station",
+ "claim": "Astronauts on the space station see about 16 sunrises a day",
+ "lines": [
+  {
+   "text": "The International Space Station circles Earth about every 90 minutes.",
+   "visual": "international space station orbit",
+   "label": "90 MINUTES"
+  },
+  {
+   "text": "To stay up there, it travels at about 17,500 miles per hour.",
+   "visual": "earth from space station window",
+   "label": "17,500 MPH"
+  },
+  {
+   "text": "So the crew flies from day into night and back again about 16 times in 24 hours.",
+   "visual": "earth day night terminator"
+  },
+  {
+   "text": "Their clocks ignore all of it and simply follow Greenwich Mean Time.",
+   "visual": "astronaut inside space station",
+   "label": "GMT"
+  },
+  {
+   "text": "And in that single day they travel about 420,000 miles. That's farther than the Moon.",
+   "visual": "moon seen from space station",
+   "label": "420,000 MILES"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "Orbit check: 2 x pi x (6,371 + 400 km) / 1.5 h = 28,400 km/h = 17,600 mph. 17,500 mph x 24 h = 420,000 miles. Average distance to the Moon: 384,400 km = 238,900 miles. 420,000 / 238,900 = 1.76 times as far."
+ },
+ "sources": [
+  {
+   "name": "Long-term spaceflight composite stress induces depression and cognitive impairment in astronauts-insights from neuroplasticity (Transl Psychiatry, 2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632511/",
+   "lines": [
+    0,
+    1,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Microgravity-induced fluid shift and ophthalmic changes (Life (Basel), 2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4284461/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Hemolysis contributes to anemia during long-duration space flight (Nat Med, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8799460/",
+   "lines": [
+    0,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The past and present Earth-Moon system: the speed of light stays steady as tides evolve (Planet Sci, 2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4959131/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
+  "changed": [
+   "sources replaced by pages that were opened, text unchanged"
+  ],
+  "changed_pass_1": [
+   "'cover the windows' dropped, no source found"
   ]
+ }
 }

@@ -8,8 +8,9 @@ Exact pictures (optional, src/clip_source.py): a line may carry "clips": ["px:12
 visual / visual2 searches are the fallback. Every pick is logged in state/clips_<channel>.json and drawn on a contact sheet.
 Lines longer than ~4 s get 2-3 different clips (a cut every 2-3 s); every clip has a slow zoom in or out.
 """
+import datetime as dt
 import math
-import json, os, random, shutil, subprocess, tempfile, time
+import json, os, random, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 import numpy as np
 import requests
@@ -37,48 +38,109 @@ def hook_visual(script):
     return v
 
 
-def next_script(channel="facts"):
+def next_script(channel="facts", now=None):
+    """(path, script) for the next Short: 1) a timely script whose window is open, 2) a follow-up of a recent hit,
+    3) facts only: the topic bucket furthest below its TOPIC_MIX weight, 4) file order. Expired or not-yet-due
+    scripts are never returned, nor (facts) a script without a second fact check."""
     files = sorted((ROOT / "scripts" / channel / "queue").glob("*.json"))
-    if not files:
-        raise SystemExit(f"{channel} queue empty - weekly Claude writer must refill scripts/{channel}/queue")
-    scripts = [(f, json.loads(f.read_text())) for f in files]
+    now = now or dt.datetime.now(dt.timezone.utc)
+    scripts = [(f, json.loads(f.read_text(encoding="utf-8"))) for f in files]
+    gates = {f: date_gate(sc, now) for f, sc in scripts}
+    scripts = [fs for fs in scripts if gates[fs[0]] in ("due", "open")]
+    unchecked = [f.name for f, sc in scripts if channel == "facts" and not second_checked(sc)]
+    if unchecked:
+        print(f"skipped, no second fact check: {', '.join(unchecked)}", file=sys.stderr)
+        scripts = [fs for fs in scripts if fs[0].name not in unchecked]
+    if not scripts:
+        raise SystemExit(f"{channel} queue empty - weekly Claude writer must refill scripts/{channel}/queue"
+                         + (f" ({len(files) - len(unchecked)} scripts are outside their post_from/post_until window, {len(unchecked)} wait for a second fact check)" if files else ""))
+    due = [fs for fs in scripts if gates[fs[0]] == "due"]
+    if due:  # the window that closes first wins
+        return min(due, key=lambda fs: (_utc(fs[1].get("post_until")) or dt.datetime.max.replace(tzinfo=dt.timezone.utc), fs[0].name))
     try:
         import hits
         recent = hits.recent_hit_keys(channel)
     except Exception:
         recent = set()
-    if recent:  # hit streak: follow-ups of a recent hit post first (stable, keeps file order otherwise)
-        scripts.sort(key=lambda fs: 0 if str(fs[1].get("follows", "")).strip().lower() in recent else 1)
-    elif channel in TOPIC_MIX:
-        scripts = _alternate_topic(channel, scripts)
-    return scripts[0]
+    # hit streak: follow-ups of a recent hit post first. Without a follow-up in the queue the topic weights still apply
+    # (before 2026-12-22 any recent hit switched the topic mix off, so space Shorts ran back to back in file order).
+    follow = [fs for fs in scripts if str(fs[1].get("follows", "")).strip().lower() in recent]
+    if follow:
+        return follow[0]
+    return _weighted_topic(channel, scripts) if channel in TOPIC_MIX else scripts[0]
 
 
-# Jacob 2026-12-20: mix topics on facts (only facts Short >1k views was space, 1,926; everyday objects avg ~300).
-# The next Short takes a different topic than the last upload when the queue has one, so topics alternate 1:1
-# and the per-arm "topic" row in report.md compares them.
-TOPIC_MIX = {"facts"}
+def second_checked(sc):
+    """True when a second session opened the sources (fact_check pass 2 or higher; rules in src/check_scripts.py)."""
+    p = (sc.get("fact_check") or {}).get("pass")
+    return isinstance(p, int) and p >= 2
 
 
-def _last_topic(channel):
+def _utc(v):
+    """'2026-12-24', '2026-12-24T18:00' or a full ISO time -> aware UTC datetime (no zone = UTC); None when empty."""
+    if not v: return None
+    d = dt.datetime.fromisoformat(str(v).strip().replace("Z", "+00:00"))
+    return d.replace(tzinfo=dt.timezone.utc) if d.tzinfo is None else d.astimezone(dt.timezone.utc)
+
+
+def date_gate(sc, now):
+    """Optional post_from / post_until (UTC): open = no gate, due = inside the window (from <= now < until),
+    early = before it, expired = after it, bad = unreadable date (never posted; check_scripts.py reports it)."""
     try:
-        v = json.loads((ROOT / "state" / f"videos_{channel}.json").read_text())
+        a, b = _utc(sc.get("post_from")), _utc(sc.get("post_until"))
+        if b and re.fullmatch(r"\d{4}-\d\d-\d\d", str(sc["post_until"]).strip()): b += dt.timedelta(days=1)  # a bare date counts to its end
+    except ValueError:
+        return "bad"
+    if not a and not b: return "open"
+    if a and now < a: return "early"
+    return "expired" if b and now >= b else "due"
+
+
+# Share of facts Shorts per topic bucket. Jacob asked for a mix on 2026-12-20, so space never runs alone.
+# Maps take 30% from the other buckets, only while map scripts are queued. An empty bucket's share goes to the rest.
+TOPIC_MIX = {"facts": {"space": 0.50, "body": 0.35, "other": 0.15}}
+MAP_SHARE = 0.30
+MIX_WINDOW = 20  # the pick looks at the last 20 uploads
+
+
+def topic_bucket(topic):
+    """Bucket of a script's topic field: map, space, body (body + what-if) or other (everyday objects, food, history)."""
+    t = str(topic or "").lower()
+    if re.search(r"\bmaps?\b", t): return "map"
+    if "space" in t: return "space"
+    if re.search(r"\b(body|brain)\b|what[ -]?if", t): return "body"
+    return "other"
+
+
+def topic_weights(channel, available):
+    """Weights of the buckets that have a script, scaled to sum to 1."""
+    w = dict(TOPIC_MIX[channel])
+    if "map" in available:
+        w = {k: v * (1 - MAP_SHARE) for k, v in w.items()}; w["map"] = MAP_SHARE
+    w = {k: v for k, v in w.items() if k in available}
+    total = sum(w.values())
+    return {k: v / total for k, v in w.items()}
+
+
+def _last_topic(channel, n=MIX_WINDOW):
+    """Topic buckets of the last n uploads, oldest first ([] when the state file is missing)."""
+    try:
+        v = json.loads((ROOT / "state" / f"videos_{channel}.json").read_text(encoding="utf-8"))
         v = v if isinstance(v, list) else list(v.values())
         v = [r for r in v if isinstance(r, dict) and (r.get("arms") or {}).get("topic")]
         v.sort(key=lambda r: str(r.get("published") or ""))
-        return v[-1]["arms"]["topic"] if v else None
+        return [topic_bucket(r["arms"]["topic"]) for r in v[-n:]]
     except Exception:
-        return None
+        return []
 
 
-def _alternate_topic(channel, scripts):
-    last = _last_topic(channel)
-    if not last:
-        return scripts
-    other = [fs for fs in scripts if fs[1].get("topic") and fs[1].get("topic") != last]
-    if not other:
-        return scripts
-    return [other[0]] + [fs for fs in scripts if fs is not other[0]]
+def _weighted_topic(channel, scripts):
+    """First script (file order) of the bucket that is furthest below its share of the recent uploads."""
+    first = {}
+    for fs in scripts: first.setdefault(topic_bucket(fs[1].get("topic")), fs)
+    w, recent = topic_weights(channel, first), _last_topic(channel)
+    gap = {k: w[k] * (len(recent) + 1) - recent.count(k) for k in w}
+    return first[max(gap, key=lambda k: (round(gap[k], 6), w[k]))]
 
 
 def mark_done(path):

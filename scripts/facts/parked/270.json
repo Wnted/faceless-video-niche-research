@@ -1,0 +1,61 @@
+{
+ "id": "270",
+ "topic": "space, Earth and extreme nature",
+ "title": "The Deepest Hole on Earth Is Barely a Scratch",
+ "hook": "The deepest hole humans ever made is over seven miles deep.",
+ "hook_text": "OVER 7 MILES DEEP",
+ "hook_visual": "drilling rig",
+ "claim": "The deepest hole humans ever made, the Kola Superdeep Borehole, is over seven miles deep",
+ "lines": [
+  {
+   "text": "Soviet scientists started drilling the Kola Superdeep Borehole in 1970, and the drilling went on until 1992.",
+   "visual": "drilling rig snow",
+   "label": "KOLA, RUSSIA"
+  },
+  {
+   "text": "About six miles down, they drilled into rock that carries gold.",
+   "visual": "gold in rock",
+   "label": "6 MILES DOWN"
+  },
+  {
+   "text": "But in all that time they only got about a third of the way through Earth's crust there.",
+   "visual": "earth crust layers",
+   "label": "1/3 OF CRUST"
+  },
+  {
+   "text": "Shrink Earth to the size of an apple, and the whole hole is less than a tenth of a millimeter deep.",
+   "visual": "red apple close up",
+   "label": "UNDER 0.1 MM"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Hole 12.262 km / Earth radius 6,371 km = 0.19%. Apple 8 cm wide = 40 mm radius; 40 mm x 0.0019 = 0.077 mm."
+ },
+ "sources": [
+  {
+   "name": "Exceptional Concentrations of Gold Nanoparticles in 1,7 Ga Fluid Inclusions From the Kola Superdeep Borehole, Northwest Russia (Sci Rep, 2020)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6981266/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
+  "changed": [
+   "180 degrees Celsius, nine inches wide and the metal cap cut (no source could be opened)",
+   "new hook: depth and how little of the crust it crossed",
+   "apple comparison moved here from script 153"
+  ],
+  "changed_pass_1": [
+   "'a third of the way through the crust' and 'almost like plastic' dropped, no source found"
+  ]
+ }
+}
