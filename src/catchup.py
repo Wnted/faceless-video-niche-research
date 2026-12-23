@@ -13,12 +13,12 @@ from dashboard import cron_next  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LIVE = {"quiz": ("produce.yml", "videos.json"), "facts": ("produce-facts.yml", "videos_facts.json")}
-# live long-form workflows -> (videos file, which records count). Not longform.yml (Shorts recut compilation) and not
-# parked channels. All facts workflows write videos_facts_long.json: arms.format tells them apart (longform_facts.py writes
+# live long-form workflows -> (videos file, which records count). Not longform.yml / longform-facts.yml (recut Shorts,
+# manual only since 2026-12-22: never dispatched from here) and not parked channels.
+# All facts workflows write videos_facts_long.json: arms.format tells them apart (longform_facts.py writes
 # longform_<ch> = compilation, longform_explained.py longform_explained/longform_scene, longform_sleep.py longform_sleep).
 KIND_FORMATS = {"explained": ("longform_explained", "longform_scene"), "sleep": ("longform_sleep",)}
 LONG = {"longform-quiz.yml": ("videos_quiz_long.json", None),
-        "longform-facts.yml": ("videos_facts_long.json", "compilation"),
         "longform-explained.yml": ("videos_facts_long.json", "explained"),
         "longform-sleep.yml": ("videos_facts_long.json", "sleep")}
 LONG_GRACE_H, LONG_WINDOW_H = 6, 24  # long-form crons fire 3-4 h late here (12-19), so wait 6 h; the late cron also skips itself via `recent` (no double post)
