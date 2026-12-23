@@ -135,7 +135,7 @@ All of this movement is invisible from the outside. The trees still look exactly
 
 visuals: melting snow, forest stream
 
-The snow is melting now from the forest floor. It lingers longest on north-facing slopes and in the shade of the evergreen trees, where the sun reaches least. Small streams run fuller than usual, carrying meltwater down through the forest, and the soil becomes soft and dark and wet. The smell of the forest changes too. There is the scent of damp earth, of moss, of the first green things beginning to grow.
+The snow is melting now from the forest floor. It lingers on north-facing slopes and in the shade of the evergreen trees, where little sun reaches. Small streams run fuller than usual, carrying meltwater down through the forest, and the soil becomes soft and dark and wet. The smell of the forest changes too. There is the scent of damp earth, of moss, of the first green things beginning to grow.
 
 visuals: bumblebee, bees on early flowers
 
@@ -156,7 +156,7 @@ Many of these plants survive the rest of the year underground, as bulbs, corms, 
 
 visuals: bluebells
 
-In the woods of Britain, the most famous of these flowers is the bluebell. In late April and May, whole woodlands can turn a deep, hazy blue, as if a mist of color has settled over the ground. By some estimates, between a quarter and a half of all common bluebells grow in Britain and Ireland. Their soft blue color, and their faint, sweet scent, drift between the grey trunks on still spring mornings.
+In the woods of Britain, the most famous of these flowers is the bluebell. In spring, whole woodlands can turn a deep, hazy blue, as if a mist of color has settled over the ground. By some estimates, between a quarter and a half of all common bluebells grow in Britain and Ireland. Their soft blue color, and their faint, sweet scent, drift between the grey trunks on still spring mornings.
 
 visuals: wood anemones, carpet of anemones
 
@@ -474,7 +474,7 @@ On the forest floor, the fallen leaves gather into a thick, soft layer. This is 
 
 visuals: earthworms, small mushrooms
 
-Earthworms pull leaves down into their burrows to eat. Springtails, tiny insect-like animals usually less than six millimeters long, feed on fungi and decaying matter. Fungal threads grow through the leaves, softening them from within. Slowly, over a year or two, the leaves lose their shape, crumble, and become part of the dark, crumbly soil beneath.
+Earthworms pull leaves down into their burrows to eat. Springtails, tiny insect-like animals usually less than six millimeters long, feed on fungi and decaying matter. Fungal threads grow through the leaves, softening them from within. Slowly, in some trees within months and in others over several years, the leaves lose their shape, crumble, and become part of the dark, crumbly soil beneath.
 
 visuals: tree roots, autumn forest, leaves on the ground
 

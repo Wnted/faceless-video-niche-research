@@ -189,7 +189,7 @@ Farther out, the great whales sing. Male humpback whales sing long, slow songs m
 
 visuals: open sea swell, dim blue rays
 
-Blue whales make calls so deep that people can barely hear them. These low sounds travel a long way through the water, and scientists think they can be heard by other whales hundreds of kilometers away.
+Blue whales make calls so deep that people can barely hear them. These low sounds travel a long way through the water, and scientists have picked them up from as far as two hundred kilometers away.
 
 visuals: dim blue rays, dark blue water
 
@@ -549,7 +549,7 @@ We rest here now, at the lowest point of our journey. Nearly eleven kilometers o
 ## The quiet of the deep
 visuals: the moon, dark blue water, dark seabed
 
-Much of the deep ocean has never been seen by human eyes. Scientists have mapped the surface of the Moon and Mars in more detail than large parts of our own seafloor. Less than a third of the ocean floor has been mapped in detail using modern sonar. Every expedition into the deep still finds animals that no one has ever described before.
+Much of the deep ocean has never been seen by human eyes. Even the surface of Mars is better mapped than many parts of our own seafloor. Less than a third of the ocean floor has been mapped in detail using modern sonar. Every expedition into the deep still finds animals that no one has ever described before.
 
 visuals: arctic water, icebergs
 
