@@ -255,8 +255,10 @@ def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, 
             rd = max(2.0, al + 0.7)
             segs.append((t, rd, "reveal", qi)); t += rd
             if qi == 1 and cold:
-                kd = say(f"One point if you got it! Keep score: {n} questions, {len(rounds)} rounds, and every round goes "
-                         f"from easy to hard.{' ' + hook if hook.endswith('?') else ''}", t) + 0.5
+                lv = [[list(CDS).index(x["difficulty"]) for x in rq] for _, rq in rounds]  # the fallback source marks all "medium"
+                rise = ", and every round goes from easy to hard" if all(v == sorted(v) and v[0] < v[-1] for v in lv) else ""
+                kd = say(f"One point if you got it! Keep score: {n} questions, {len(rounds)} rounds{rise}."
+                         f"{' ' + hook if hook.endswith('?') else ''}", t) + 0.5
                 segs.append((t, kd, "score", qi)); t += kd
     chapters.append((t, es["chap_final"] if es else "Final score"))
     od = say(es["say_out"] if es else "That's the end of the quiz! How many did you get? Comment your score below, "

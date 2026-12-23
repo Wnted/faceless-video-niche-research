@@ -200,7 +200,7 @@
     "source": "Wikipedia 'Times Square Ball': not lowered in 1942 and 1943 because of wartime blackouts (moment of silence and chimes instead)"
    },
    {
-    "q": "The Times Square ball is covered in crystal panels from which company?",
+    "q": "The Times Square ball is covered in crystals from which company?",
     "answer": "Waterford",
     "options": [
      "Swarovski",
@@ -209,7 +209,7 @@
      "Baccarat"
     ],
     "difficulty": "medium",
-    "source": "Wikipedia 'Times Square Ball': Waterford Crystal triangles since 2000 (2008 LED ball 2,688 panels)"
+    "source": "https://www.timeout.com/newyork/news/first-look-the-2026-new-years-eve-ball-is-bigger-and-more-beautiful-than-ever-112425 (2026 ball: 5,280 round Waterford crystals, before that triangles)"
    },
    {
     "q": "What was Times Square called before 1904?",
@@ -399,7 +399,7 @@
      "Goblet"
     ],
     "difficulty": "easy",
-    "source": "https://www.loveandlemons.com/mimosa-recipe/ (champagne flute)"
+    "source": "Wikipedia 'Champagne glass': the flute is a stem glass with a tall, narrow bowl"
    },
    {
     "q": "A mimosa is sparkling wine mixed with which juice?",
@@ -677,7 +677,7 @@
     "source": "Wikipedia 'Reveillon at Copacabana'"
    },
    {
-    "q": "Which landmark was the site of Berlin's huge New Year's Eve parties for decades?",
+    "q": "At which landmark does Berlin hold its big New Year's Eve party?",
     "answer": "Brandenburg Gate",
     "options": [
      "Brandenburg Gate",
@@ -686,7 +686,7 @@
      "Alexanderplatz TV tower"
     ],
     "difficulty": "medium",
-    "source": "https://www.berliner-kurier.de/article/aus-fuer-berlins-rauschende-silvester-party-am-brandenburger-tor-2345608 (the old party ended in 2025, so past tense)"
+    "source": "https://www.berlin.de/events/3303144-2229501-silvester-am-brandenburger-tor-2026.html (party on 31 Dec 2026, free with ticket)"
    },
    {
     "q": "Which is the first major city to see midnight each year?",

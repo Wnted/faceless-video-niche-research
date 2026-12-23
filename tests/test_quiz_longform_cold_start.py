@@ -36,6 +36,13 @@ def test_a_hook_that_is_no_question_is_not_spoken(tmp_path):
     assert _build(tmp_path, None, hook="Test Your Brain")[2][2].endswith("easy to hard.")
 
 
+def test_easy_to_hard_is_only_said_when_every_round_does_that(tmp_path):
+    rounds = _rounds()
+    for q in rounds[1][1]: q["difficulty"] = "medium"  # what the fallback question source gives
+    said = _build(tmp_path, None, rounds=rounds)[2]
+    assert said[2] == "One point if you got it! Keep score: 6 questions, 2 rounds. Who Wins?"
+
+
 def test_spanish_keeps_its_intro_and_five_seconds(tmp_path):
     total, chapters, said = _build(tmp_path, L.ES)
     assert said[0].startswith("¡Bienvenido") and "de fácil a difícil" in said[0]
