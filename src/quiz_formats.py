@@ -7,6 +7,7 @@ with the hook in the banner, last reveal ends on the same layout with the closin
   fakeflag   four labelled flags, one is altered (mirrored, flipped, colors swapped ...)
   clues      guess the country from 3 clues, vague -> giveaway, the reveal shows its flag (no options)
   listfill   "GUESS THE 6 {THING}": one screen, 6 numbered slots, each answer fills its slot in green (easy -> hard)
+  findit     one picture puzzle, 12-15 s: odd one out / hidden object / what moved (drawn and timed by find_it.py)
 """
 import json, random
 from pathlib import Path
@@ -16,8 +17,9 @@ from PIL import Image, ImageDraw, ImageFont
 import render as R
 import questions as Q
 import quiz_bank as B
+import find_it as FI
 
-FORMATS = ["emoji", "thisorthat", "genius", "fakeflag", "listfill", "clues"]
+FORMATS = ["emoji", "thisorthat", "genius", "fakeflag", "listfill", "clues", "findit"]
 HOOKS = {  # honest: each one is true by construction (claims_lint.py); the last round is always the hardest one
     "emoji": ["Guess it from the emojis", "Can you read these emojis?", "The last one is the hardest",
               "Can you get all {n} from emojis?"],
@@ -29,12 +31,13 @@ HOOKS = {  # honest: each one is true by construction (claims_lint.py); the last
     "listfill": ["Number {k} is the hardest", "Can you get all {n}?", "Can you get number {k}?", "Hardest one last"],
     "clues": ["Guess the country from 3 clues", "Can you get it from clue 1?", "Three clues, one country",
               "How many clues do you need?"],
+    "findit": FI.all_titles(),  # each puzzle picks from its own 3 titles (find_it.words)
 }
 CLOSING = {"emoji": "How many did you get?", "thisorthat": "How many did you get?",
            "genius": "Did you get it?", "fakeflag": "How many did you spot?", "listfill": "Comment your score!",
-           "clues": "How many did you get?"}
-COUNTDOWN = {"emoji": 3.0, "thisorthat": 3.0, "genius": 5.0, "fakeflag": 3.5, "listfill": 3.0, "clues": 3.0}  # spec section 3
-ROUNDS = {"emoji": 5, "thisorthat": 4, "genius": 1, "fakeflag": 4, "listfill": 6, "clues": 3}  # default; the count arm (4|6) overrides
+           "clues": "How many did you get?", "findit": ""}
+COUNTDOWN = {"emoji": 3.0, "thisorthat": 3.0, "genius": 5.0, "fakeflag": 3.5, "listfill": 3.0, "clues": 3.0, "findit": 10.5}  # spec section 3
+ROUNDS = {"emoji": 5, "thisorthat": 4, "genius": 1, "fakeflag": 4, "listfill": 6, "clues": 3, "findit": 1}  # default; the count arm (4|6) overrides
 GENIUS_CATS = [9, 17, 22, 23]  # general, science, geography, history: hard but answerable
 ACCENT_RED = (239, 68, 68)
 # The last line, spoken and on screen: one easy question instead of "comment your score" twice (9 comments on 16,004 views).
@@ -528,9 +531,13 @@ def genius_question(rng):
 
 
 def make(fmt, hook_tpl, voice, out_path, tts, seed, theme, rng, n=None, music="bed", hook_style="challenge", end_cta="off",
-         decoys="old"):
+         decoys="old", puzzle=None):
     """Build one video of a new format. Returns (duration, questions, category, hook).
-    theme: ignored (the look is fixed per format, render.FORMAT_THEME). n: rounds (count arm), default ROUNDS[fmt]."""
+    theme: ignored (the look is fixed per format, render.FORMAT_THEME). n: rounds (count arm), default ROUNDS[fmt].
+    puzzle (findit): the puzzle from find_it.nth, or None for a new one from `seed`."""
+    if fmt == "findit":  # one round on its own clock, not render.build's question timeline
+        p = puzzle or FI.make(FI.KINDS[seed % 3], seed)
+        return FI.build(p, voice, out_path, tts, seed, music=music), [{"q": p["say"], "answer": p["reason"], "kind": p["kind"]}], "Find It", hook_tpl
     n = ROUNDS[fmt] if fmt in ("genius", "listfill", "clues") or not n else int(n)
     category = {"emoji": "Emoji", "thisorthat": "This or That", "fakeflag": "Flags", "clues": "Countries"}.get(fmt)
     if fmt == "emoji": qs, scene = emoji_questions(n, rng, decoys), EmojiScene
