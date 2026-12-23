@@ -16,7 +16,7 @@ jobs:
         run: gh release create "clip-pin-render-$GITHUB_RUN_ID" --draft --title "clip-pin-render $GITHUB_RUN_ID" --notes "TEMP dry renders, delete when done"
   render:   # no upload, no state saved
     needs: list
-    strategy: {fail-fast: false, max-parallel: 2, matrix: {id: "${{ fromJSON(needs.list.outputs.m) }}"}}
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {id: "${{ fromJSON(needs.list.outputs.m) }}"}}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
