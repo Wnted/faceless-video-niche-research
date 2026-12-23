@@ -1,0 +1,1787 @@
+{
+ "about": "NASA pictures and videos of the Sun, Moon, Mercury, Venus, Earth, Mars, eclipses, aurora, launches, Apollo and the space station, part A. Same entry format and checks as nasa_assets.json: src/nasa_media.py. A frame of every pick was looked at.",
+ "assets": {
+  "GSFC_20160426_SDO_m12224_SolarFlare": {
+   "title": "NASA’s SDO Captures Stunning View of April 17 Solar Flare",
+   "shows": "Close view of the Sun's edge in ultraviolet light: a bright solar flare flashes on the right",
+   "credit": "NASA/Goddard Space Flight Center/SDO",
+   "center": "GSFC",
+   "caption": "On April 17, 2016, an active region on the sun’s right side released a mid-level solar flare, captured here by NASA’s Solar Dynamics Observatory. This solar flare caused moderate radio blackouts, according to NOAA’s Space Weather Prediction Center. Scientists study active regions – which are areas of intense magnetism – to better understand why they sometimes erupt with such flares. This video was captured in several wavelengths of extreme ultraviolet light, a type of light that is typically invisible to our eyes, but is color-coded in SDO images for easy viewing.",
+   "file": "https://images-assets.nasa.gov/video/GSFC_20160426_SDO_m12224_SolarFlare/GSFC_20160426_SDO_m12224_SolarFlare~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Sun",
+   "focus": [
+    0.7,
+    0.45
+   ],
+   "start": 23.7,
+   "length": 15,
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "GSFC_20150630_SDO_m11908_ArchingEruption": {
+   "title": "Arching Eruption",
+   "shows": "The Sun's edge in ultraviolet light: a red arch of hot gas rises and breaks away",
+   "credit": "NASA/Goddard Space Flight Center/SDO",
+   "center": "GSFC",
+   "caption": "NASA’s Solar Dynamics Observatory caught this image of an eruption on the side of the sun over June 18, 2015. The eruption ultimately escaped the sun, growing into a substantial coronal mass ejection, or CME — a giant cloud of solar material traveling through space. This imagery is shown in the 304 angstrom wavelength of extreme ultraviolet light, a wavelength that highlights material in the low parts of the sun’s atmosphere and that is typically colorized in red. The video clip covers about four hours of the event.",
+   "file": "https://images-assets.nasa.gov/video/GSFC_20150630_SDO_m11908_ArchingEruption/GSFC_20150630_SDO_m11908_ArchingEruption~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Sun",
+   "focus": [
+    0.6,
+    0.5
+   ],
+   "start": 24,
+   "length": 20
+  },
+  "GSFC_20160624_SDO_m12292_TwistingSolarMaterial": {
+   "title": "Solar Highlights of 2016/2017: Twisting Solar Material",
+   "shows": "The upper right edge of the Sun in red ultraviolet light, dark material moving along the rim",
+   "credit": "NASA/Goddard Space Flight Center/SDO",
+   "center": "GSFC",
+   "caption": "Solar material twists above the sun’s surface in this close-up captured by NASA’s Solar Dynamics Observatory on June 7-8, 2016, showcasing the turbulence caused by combative magnetic forces on the sun. This spinning cloud of solar material is part of a dark filament angling down from the upper left of the frame. Filaments are long, unstable clouds of solar material suspended above the sun’s surface by magnetic forces. SDO captured this video in wavelengths of extreme ultraviolet light, which is typically invisible to our eyes, but is colorized here in red for easy viewing.",
+   "file": "https://images-assets.nasa.gov/video/GSFC_20160624_SDO_m12292_TwistingSolarMaterial/GSFC_20160624_SDO_m12292_TwistingSolarMaterial~orig.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Sun",
+   "focus": [
+    0.6,
+    0.5
+   ],
+   "start": 0.3,
+   "length": 13.7
+  },
+  "GSFC_20160624_SDO_m12292_Bursts": {
+   "title": "Solar Highlights of 2016/2017: Bursts of Solar Material",
+   "shows": "The left edge of the Sun in red ultraviolet light, small bursts of material leaping off",
+   "credit": "NASA/Goddard Space Flight Center/SDO",
+   "center": "GSFC",
+   "caption": "Solar material repeatedly bursts from the sun in this close-up captured on July 9-10, 2016, by NASA’s Solar Dynamics Observatory, or SDO. The sun is composed of plasma, a gas in which the negative electrons move freely around the positive ions, forming a powerful mix of charged particles. Each burst of plasma licks out from the surface only to withdraw back into the active region – a dance commanded by complex magnetic forces above the sun. SDO captured this video in wavelengths of extreme ultraviolet light, which are typically invisible to our eyes. The imagery is colorized here in red for easy viewing.",
+   "file": "https://images-assets.nasa.gov/video/GSFC_20160624_SDO_m12292_Bursts/GSFC_20160624_SDO_m12292_Bursts~orig.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Sun",
+   "focus": [
+    0.4,
+    0.5
+   ],
+   "start": 0.3,
+   "length": 19.7
+  },
+  "GSFC_20150211_SDO_m11762_5Years": {
+   "title": "Five Year Time-lapse of SDO",
+   "shows": "Time lapse of the whole Sun turning, in several false colours of ultraviolet light",
+   "credit": "NASA/Goddard Space Flight Center/SDO",
+   "center": "GSFC",
+   "caption": "The Solar Dynamics Observatory (SDO) celebrates its 5th anniversary since it launched on February 11, 2010. This time-lapse video captures one frame every 8 hours starting when data became available in June 2010 and finishing February 8, 2015. The different colors represent the various wavelengths (sometimes blended, sometimes alone) in which SDO observes the sun.",
+   "file": "https://images-assets.nasa.gov/video/GSFC_20150211_SDO_m11762_5Years/GSFC_20150211_SDO_m11762_5Years~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Sun",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 88,
+   "length": 50
+  },
+  "GSFC_20140911_SDO_m11651_Flare": {
+   "title": "September 10, 2014 X1.6 flare",
+   "shows": "The face of the Sun in golden ultraviolet light: a flare brightens in the middle",
+   "credit": "NASA/Goddard Space Flight Center/SDO",
+   "center": "GSFC",
+   "caption": "The sun emitted a significant solar flare, peaking at 1:48 p.m. EDT on Sept. 10, 2014. NASA's Solar Dynamics Observatory captured images of the event. Solar flares are powerful bursts of radiation. Harmful radiation from a flare cannot pass through Earth's atmosphere to physically affect humans on the ground. However — when intense enough — they can disturb the atmosphere in the layer where GPS and communications signals travel. This flare is classified as an X1.6 class flare. \"X-class\" denotes the most intense flares, while the number provides more information about its strength. An X2 is twice as intense as an X1, an X3 is three times as intense, etc.",
+   "file": "https://images-assets.nasa.gov/video/GSFC_20140911_SDO_m11651_Flare/GSFC_20140911_SDO_m11651_Flare~orig.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Sun",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 0.3,
+   "length": 13
+  },
+  "PIA03149": {
+   "title": "Handle-shaped Prominence",
+   "shows": "The whole Sun in orange ultraviolet light with a huge handle-shaped arch of gas at the upper right",
+   "credit": "ESA/NASA/SOHO",
+   "center": "JPL",
+   "caption": "NASA Extreme Ultraviolet Imaging Telescope aboard ESA’s SOHO spacecraft took this image of a huge, handle-shaped prominence in 1999. Prominences are huge clouds of relatively cool dense plasma suspended in the Sun hot, thin corona.",
+   "file": "https://images-assets.nasa.gov/image/PIA03149/PIA03149~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 2100,
+   "h": 2034,
+   "is_artist_concept": false,
+   "group": "Sun",
+   "focus": [
+    0.55,
+    0.45
+   ]
+  },
+  "GSFC_20171208_Archive_e001517": {
+   "title": "The Sun: One Year in One Image",
+   "shows": "One year of the Sun in one picture: 25 ultraviolet images blended, bright active belts on both sides of the equator",
+   "credit": "NASA/Goddard Space Flight Center/SDO",
+   "center": "GSFC",
+   "caption": "Image released: April 22, 2013 In the three years since it first provided images of the sun in the spring of 2010, NASA’s Solar Dynamics Observatory has had virtually unbroken coverage of the sun's rise toward solar maximum, the peak of solar activity in its regular 11-year cycle. This image is a composite of 25 separate images spanning the period of April 16, 2012, to April 15, 2013. It uses the SDO AIA wavelength of 171 angstroms and reveals the zones on the sun where active regions are most common during this part of the solar cycle. Credit: NASA/GSFC/SDO Learn more about this image.",
+   "file": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001517/GSFC_20171208_Archive_e001517~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 4096,
+   "h": 4096,
+   "is_artist_concept": false,
+   "group": "Sun",
+   "rights_ok_because": "The words after NASA/SDO in the credit line are only a web link; the picture is NASA's own."
+  },
+  "PIA21208": {
+   "title": "Coronal Hole Coming Around",
+   "shows": "The lower part of the Sun in bronze ultraviolet light with a large dark coronal hole at the lower left",
+   "credit": "NASA/GSFC/Solar Dynamics Observatory",
+   "center": "JPL",
+   "caption": "A substantial coronal hole began to rotate into view over the past few days (Dec. 1-2, 2016). Coronal holes are magnetically open areas of the sun's magnetic field structure that spew streams of high speed solar wind into space. In about a week or so that coronal hole might send streams of particles in the direction of Earth. Often times these streams can interact with Earth's magnetosphere and generate aurora. The images were taken in a wavelength of extreme ultraviolet light. Movies are available at http://photojournal.jpl.nasa.gov/catalog/PIA21208",
+   "file": "https://images-assets.nasa.gov/image/PIA21208/PIA21208~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 2400,
+   "h": 1350,
+   "is_artist_concept": false,
+   "group": "Sun",
+   "focus": [
+    0.4,
+    0.5
+   ],
+   "rights_ok_because": "Solar Dynamics Observatory is NASA's own spacecraft; no other owner is named."
+  },
+  "double-photobomb_21389400576_o": {
+   "title": "Double Photobomb",
+   "shows": "The Sun in golden ultraviolet light, partly covered by the Moon (left) and by the blurred edge of Earth (top)",
+   "credit": "NASA/Goddard Space Flight Center/SDO",
+   "center": "GSFC",
+   "caption": "NASA’s Solar Dynamics Observatory captured this image of Earth and the moon transiting the sun together on Sept. 13, 2015. The edge of Earth, visible near the top of the frame, appears fuzzy because Earth’s atmosphere blocks different amounts of light at different altitudes. On the left, the moon’s edge is perfectly crisp, because it has no atmosphere. This image was taken in extreme ultraviolet wavelengths of 171 angstroms. Though this light is invisible to our eyes, it is typically colorized in gold. Credits: NASA/SDO",
+   "file": "https://images-assets.nasa.gov/image/double-photobomb_21389400576_o/double-photobomb_21389400576_o~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 4096,
+   "h": 3949,
+   "is_artist_concept": false,
+   "group": "Sun"
+  },
+  "iss031e089012": {
+   "title": "Solar Observations taken during the Transit of Venus (Between Second and Third Contacts)",
+   "shows": "The Sun with Venus as a small black dot crossing in front of it, June 2012, seen from the space station",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "ISS031-E-089012 (5 June 2012) --- Transit of Venus across the sun observed from the International Space Station on June 5, 2012. Observations of the transit of Venus during the 17th, 18th and 19th centuries allowed scientists to calculate the distance between Earth and the sun, as well as providing insight into the existence of Venus’ atmosphere. Since the previous pair of transits of Venus occurred in 1874 and 1882, humanity developed the ability to view the phenomena from space – both directly from low Earth orbit, and remotely from sensors on spacecraft collecting scientific data about the sun. NASA astronaut Don Pettit, Expedition 31 flight engineer, was particularly keen to take imagery of the event from the orbital perspective – even bringing a solar camera filter aboard for the event. This image, taken during the first half of the 2012 transit, is one of hundreds of the event taken from the space station Cupola, a windowed module that provides the crew unparalleled views of both Earth and astronomical phenomena. In fact, history will record the station as the first orbital, crewed spacecraft from which the transit of Venus was observed. In addition to the dark circle of Venus visible at lower right, several smaller sunspots visible at center. The transit of Venus across the sun is one of only two such planetary crossings—the other being the transit of Mercury—that are visible from Earth. While transits of Mercury occur 13 times each century, Venus is observed to transit the sun only twice over the same time period (the first transit of the current pair occurred in 2004). Unless you are fortunate enough to be at locations on Earth where the transit is visible both times, this makes the transit of Venus a true “once in a lifetime” event.",
+   "file": "https://images-assets.nasa.gov/image/iss031e089012/iss031e089012~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 3216,
+   "h": 2136,
+   "is_artist_concept": false,
+   "group": "Venus",
+   "focus": [
+    0.53,
+    0.45
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "mission_1min_2160p30": {
+   "title": "Simulated Artemis II Lunar Flyby",
+   "shows": "Computer view made from real Moon map data: the Moon grows and turns to a thin crescent, a tiny Earth passes behind it",
+   "credit": "NASA/Goddard Space Flight Center/Scientific Visualization Studio",
+   "center": "GSFC",
+   "caption": "This visualization follows the trajectory of the Orion spacecraft during the April 6 flyby, showing the expected illumination conditions as the crew conducts lunar observations. Lighting will shift throughout the pass based on the positions of the Sun, Moon, and spacecraft—revealing both familiar nearside terrain and portions of the farside not visible from Earth, and helping guide real-time scientific observations.",
+   "file": "https://images-assets.nasa.gov/video/mission_1min_2160p30/mission_1min_2160p30~orig.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 3840,
+   "h": 2160,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 0.3,
+   "length": 42,
+   "rights_ok_because": "Made by Ernie Wright at NASA's own Scientific Visualization Studio.",
+   "not_concept_because": "Not an artist's drawing: computed from real spacecraft measurements, and the one-line description says so."
+  },
+  "a2_flyby_1min_2160p30": {
+   "title": "Simulated Artemis II Lunar Flyby Visualization",
+   "shows": "Computer view made from real Moon map data: the Moon swells to a full disc and shrinks again, as on a fly-by",
+   "credit": "NASA/Goddard Space Flight Center/Scientific Visualization Studio",
+   "center": "GSFC",
+   "caption": "This visualization simulates what the crew of Artemis II might see out the window on the day of their closest approach to the Moon. It compresses 36 hours into a little more than a minute as it flies the virtual camera on a realistic trajectory that swings the spacecraft around the Moon's far side. This sample trajectory is timed so that the far side is fully illuminated when the astronauts fly by, but other lighting conditions are possible depending on when Artemis II actually launches. Credits: NASA's Scientific Visualization Studio/Ernie Wright",
+   "file": "https://images-assets.nasa.gov/video/a2_flyby_1min_2160p30/a2_flyby_1min_2160p30~orig.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 3840,
+   "h": 2160,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 12,
+   "length": 50,
+   "rights_ok_because": "Made by Ernie Wright at NASA's own Scientific Visualization Studio.",
+   "not_concept_because": "Not an artist's drawing: computed from real spacecraft measurements, and the one-line description says so.",
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "GSFC_20190513_m4714_Lee_Lincoln_Scarp_Moon_Flyover": {
+   "title": "Lee Lincoln Scarp at the Apollo 17 Landing Site",
+   "shows": "Flight over the Moon's Taurus-Littrow valley and its low cliff, built from real orbiter pictures and heights",
+   "credit": "NASA/Goddard Space Flight Center/Scientific Visualization Studio",
+   "center": "GSFC",
+   "caption": "The Lee Lincoln scarp is a low ridge or step about 80 meters high and running north-south through the western end of the Taurus-Littrow valley, site of the Apollo 17 Moon landing. This lobate scarp marks the location of a relatively young, low-angle thrust fault. The land west of the fault was forced up and over the eastern side as the lunar crust contracted. In a May 2019 paper published in Nature Geoscience, Thomas Watters and his coauthors provide evidence that this fault and others like it are still active and producing moonquakes today. Seismometers left on the Moon by Apollo astronauts recorded hundreds of events between 1969 and 1977, including 28 shallow moonquakes. The study narrowed the locations of these quakes and found that many of them occurred near scarps, implying that the forces creating the scarps also caused the quakes, and they continue to shape the lunar surface. The Lee Lincoln scarp was only about 13 kilometers from one of the epicenters identified by the scientists. The Apollo 17 astronauts drove their lunar rover onto the scarp during their second day on the lunar surface, and this remains the only extraterrestrial scarp visited by humans.",
+   "file": "https://images-assets.nasa.gov/video/GSFC_20190513_m4714_Lee_Lincoln_Scarp_Moon_Flyover/GSFC_20190513_m4714_Lee_Lincoln_Scarp_Moon_Flyover~orig.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 0.3,
+   "length": 29,
+   "rights_ok_because": "Made by NASA's own Scientific Visualization Studio from Lunar Reconnaissance Orbiter data.",
+   "not_concept_because": "Not an artist's drawing: computed from real spacecraft measurements, and the one-line description says so.",
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "MAF_20250113_LunarMarsOcc": {
+   "title": "Full Wolf Moon “Eats” Mars",
+   "shows": "The full Moon, very bright, on a black sky, filmed from New Orleans",
+   "credit": "NASA/Michael DeMocker",
+   "center": "MAF",
+   "caption": "This time lapse video shows the Lunar Occultation of Mars visible from New Orleans, Louisiana, on Monday evening, Jan. 13, 2025. The Wolf Moon, also known as the Ice or Cold Moon, was full at 5:27 p.m. EST. This first full moon of the year also blocked the planet Mars for around an hour between 9:00 p.m. EST and 9:58 p.m. EST on Monday, Jan. 13. This rare event occurred just as Mars reached its closest point to Earth since December 2022. New Orleans is home to NASA’s Michoud Assembly Facility, where several pieces of hardware for the SLS (Space Launch system) are being built.",
+   "file": "https://images-assets.nasa.gov/video/MAF_20250113_LunarMarsOcc/MAF_20250113_LunarMarsOcc~orig.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 4096,
+   "h": 2160,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 1.2,
+   "length": 5.4,
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Michael DeMocker); no other owner is named."
+  },
+  "ART-SAW2_2022_325_1230B_SHARED_art001m1203251230B": {
+   "title": "Flight Day 6: Orion Captures Earthset",
+   "shows": "Real video from the Orion capsule: tiny Earth goes down behind the large Moon, part of the capsule at the left",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "art001m1203251230B (Nov. 21, 2022) – A camera mounted on one of Orion’s solar array wings captures Earth as it sets behind the Moon ahead of the outbound powered flyby, an approximately 2 minute, 30 second burn that committed the spacecraft to a distant retrograde orbit.",
+   "file": "https://images-assets.nasa.gov/video/ART-SAW2_2022_325_1230B_SHARED_art001m1203251230B/ART-SAW2_2022_325_1230B_SHARED_art001m1203251230B~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.65,
+    0.5
+   ],
+   "start": 2,
+   "length": 76
+  },
+  "ART-SAW4_2022_325_1305_SHARED_art001m1203251305": {
+   "title": "Earth Rise as Seen from Orion Spacecraft",
+   "shows": "Real video from the Orion capsule: a small Earth in black space under the capsule's red solar wing",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "art001m1203251305 Nov. 21, 2022 – Earth rises from behind the Moon in this video captured by a camera on one of Orion’s solar array wings. The video was taken at 8:05 a.m. EST on flight day six of the 25.5 day mission, shortly after the outbound powered flyby and six minutes after the spacecraft regained connection with NASA’s Deep Space Network.",
+   "file": "https://images-assets.nasa.gov/video/ART-SAW4_2022_325_1305_SHARED_art001m1203251305/ART-SAW4_2022_325_1305_SHARED_art001m1203251305~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.55,
+    0.6
+   ],
+   "start": 24,
+   "length": 110,
+   "rights_ok_because": "Taken on NASA's Orion spacecraft; the caption names only the crew or the camera, no other owner."
+  },
+  "art002e012216": {
+   "title": "Across the Moon’s Near Side and Far Side -- art002e012216",
+   "shows": "The Moon's surface close up, bright cratered land and dark plains, from Artemis II",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "art002e012216 (April 6, 2026) – The Artemis II crew captured this view across the transition between the Moon’s near side and far side during their lunar flyby. Bright, densely cratered terrain contrasts with darker volcanic plains, while lighter streaks and markings extend across portions of the surface. The image includes the Reiner Gamma region, known for its distinctive bright, swirling surface patterns. Credit: NASA",
+   "file": "https://images-assets.nasa.gov/image/art002e012216/art002e012216~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 5568,
+   "h": 3712,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  "art002e009057": {
+   "title": "The Nearside of the Moon",
+   "shows": "The whole full Moon on black, from Artemis II",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "art002e009057 (April 4, 2026) - A view of the nearside of the Moon, the side we always see from Earth. Some of the far side is visible, as well, on the left edge, just beyond the black patch that is Orientale basin, a nearly 600-mile-wide crater that straddles the Moon’s near and far sides and is partly visible from Earth. The dark areas in the center and right side of the disk are ancient lava flows, which are unique to the near side of the Moon. The white dot at the bottom of the disk, with white rays shooting out from it, is Tycho crater, one of the younger craters on the Moon at 108 million years old.",
+   "file": "https://images-assets.nasa.gov/image/art002e009057/art002e009057~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 8256,
+   "h": 5504,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.54,
+    0.55
+   ]
+  },
+  "art002e009288": {
+   "title": "Earthset",
+   "shows": "Crescent Earth going down behind the cratered edge of the Moon, from Artemis II",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "art002e009288 (April 6, 2026) – Earthset captured through the Orion spacecraft window at 6:41 p.m. EDT, April 6, 2026, during the Artemis II crew’s flyby of the Moon. A muted blue Earth with bright white clouds sets behind the cratered lunar surface. The dark portion of Earth is experiencing nighttime. On Earth’s day side, swirling clouds are visible over the Australia and Oceania region. In the foreground, Ohm crater has terraced edges and a flat floor interrupted by central peaks—formed when the surface rebounded upward during the impact that created the crater.",
+   "file": "https://images-assets.nasa.gov/image/art002e009288/art002e009288~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 5568,
+   "h": 3712,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.47,
+    0.62
+   ]
+  },
+  "art002e009287": {
+   "title": "A New View of the Moon",
+   "shows": "The curved edge of the Moon with a small crescent Earth setting at the upper left, from Artemis II",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "art002e009287 (April 6, 2026) – Earth sets at 6:41 p.m. EDT, April 6, 2026, over the Moon’s curved limb in this photo captured by the Artemis II crew during their journey around the far side of the Moon. Orientale basin is perched on the edge of the visible lunar surface. Hertzsprung Basin appears as two subtle concentric rings, which are interrupted by Vavilov, a younger crater superimposed over the older structure. The lines of indentations are secondary crater chains formed by ejecta from the massive impact that created Orientale. The dark portion of Earth is experiencing nighttime. On Earth’s day side, swirling clouds are visible over the Australia and Oceania region.",
+   "file": "https://images-assets.nasa.gov/image/art002e009287/art002e009287~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 5568,
+   "h": 3712,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.35,
+    0.4
+   ],
+   "rights_ok_because": "Taken on NASA's Orion spacecraft; the caption names only the crew or the camera, no other owner."
+  },
+  "as08-14-2383": {
+   "title": "Apollo 8 Mission image, Earth over the horizon of the moon",
+   "shows": "Earthrise from Apollo 8: a half-lit Earth above the grey edge of the Moon",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "AS08-14-2383 (24 Dec. 1968) --- The rising Earth is about five degrees above the lunar horizon in this telephoto view taken from the Apollo 8 spacecraft near 110 degrees east longitude. The horizon, about 570 kilometers (350 statute miles) from the spacecraft, is near the eastern limb of the moon as viewed from Earth. Width of the view at the horizon is about 150 kilometers (95 statute miles). On Earth 240,000 statute miles away the sunset terminator crosses Africa. The crew took the photo around 10:40 a.m. Houston time on the morning of Dec. 24, and that would make it 15:40 GMT on the same day. The South Pole is in the white area near the left end of the terminator. North and South America are under the clouds.",
+   "file": "https://images-assets.nasa.gov/image/as08-14-2383/as08-14-2383~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 3000,
+   "h": 3000,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.55,
+    0.6
+   ]
+  },
+  "as11-44-6553": {
+   "title": "Apollo 11 Mission image - View of moon limb,with Earth on the horizon,Mare Smythii Region",
+   "shows": "Earth above the horizon of the Moon, from Apollo 11 in lunar orbit",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "View of Moon limb with Earth on the horizon,Mare Smythii Region. Earth rise. This image was taken before separation of the LM and the Command Module during Apollo 11 Mission. Original film magazine was labeled V. Film Type: S0-368 Color taken with a 250mm lens. Approximate photo scale 1:1,300,000. Principal Point Latitude was 3 North by Longitude 85 East. Foward overlap is 90%. Sun angle is High. Approximate Tilt minimum is 65 degrees,maximum is 69. Tilt direction is West (W).",
+   "file": "https://images-assets.nasa.gov/image/as11-44-6553/as11-44-6553~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 4136,
+   "h": 4136,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  "as17-152-23272": {
+   "title": "Apollo 17, Earthrise over Moon",
+   "shows": "A crescent Earth coming up behind the steep edge of the Moon, from Apollo 17",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "AS17-152-23272 (7-19 Dec. 1972) --- The crescent Earth rises above the lunar horizon in this photograph taken from the Apollo 17 spacecraft in lunar orbit during National Aeronautics and Space Administration's (NASA) final lunar landing mission in the Apollo program. While astronauts Eugene A. Cernan, commander, and Harrison H. Schmitt, lunar module pilot, descended in the Lunar Module (LM) \"Challenger\" to explore the Taurus-Littrow region of the moon, astronaut Ronald E. Evans, command module pilot, remained with the Command and Service Modules (CSM) \"America\" in lunar orbit.",
+   "file": "https://images-assets.nasa.gov/image/as17-152-23272/as17-152-23272~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 3000,
+   "h": 3000,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "NHQ202501130001": {
+   "title": "Full “Wolf” Moon Rise",
+   "shows": "A yellow full Moon over a stone bridge and the Lincoln Memorial in Washington at dusk",
+   "credit": "NASA/Bill Ingalls",
+   "center": "HQ",
+   "caption": "The full Moon, also known in January as the Wolf Moon, rises above the Lincoln Memorial and the Memorial Bridge, Monday, Jan. 13, 2025, as seen from Arlington, Virginia. Photo Credit: (NASA/Bill Ingalls)",
+   "file": "https://images-assets.nasa.gov/image/NHQ202501130001/NHQ202501130001~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 7926,
+   "h": 4491,
+   "is_artist_concept": false,
+   "group": "Moon",
+   "focus": [
+    0.38,
+    0.4
+   ],
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Bill Ingalls); no other owner is named."
+  },
+  "GSFC_20160509_Mercury_m12235_Transit2016": {
+   "title": "2016 Mercury Transit Timelapse",
+   "shows": "Mercury as a small black dot crossing in front of the orange Sun, May 2016",
+   "credit": "NASA/Goddard Space Flight Center/SDO",
+   "center": "GSFC",
+   "caption": "Around 13 times per century, Mercury passes between Earth and the sun in a rare astronomical event known as a planetary transit. Mercury orbits in a plane that is tilted from Earth’s orbit, moving above or below our line of sight to the sun. The 2016 Mercury transit occurred on May 9th, between about 7:12 a.m. and 2:42 p.m. EDT. The images in this video are from NASA's Solar Dynamics Observatory, or SDO. Transits provide a great opportunity to study the way planets and stars move in space– information that has been used throughout the ages to better understand the solar system and which still helps scientists today calibrate their instruments.",
+   "file": "https://images-assets.nasa.gov/video/GSFC_20160509_Mercury_m12235_Transit2016/GSFC_20160509_Mercury_m12235_Transit2016~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Mercury",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 20.1,
+   "length": 11.9,
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "PIA10398": {
+   "title": "Mercury Shows its True Colors",
+   "shows": "Almost the whole of Mercury in natural-looking colour, from MESSENGER",
+   "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+   "center": "JPL",
+   "caption": "Mercury Shows its True Colors",
+   "file": "https://images-assets.nasa.gov/image/PIA10398/PIA10398~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 3000,
+   "h": 2025,
+   "is_artist_concept": false,
+   "group": "Mercury",
+   "focus": [
+    0.55,
+    0.5
+   ]
+  },
+  "PIA03104": {
+   "title": "Photomosaic of Mercury - Outbound View",
+   "shows": "Half of Mercury in black and white, put together from Mariner 10 pictures, seams visible",
+   "credit": "NASA/JPL",
+   "center": "JPL",
+   "caption": "After passing on the darkside of the planet, NASA Mariner 10 photographed the other, somewhat more illuminated hemisphere of Mercury. The north pole is at the top, two-thirds down from which is the equator.",
+   "file": "https://images-assets.nasa.gov/image/PIA03104/PIA03104~orig.jpg",
+   "media_type": "image",
+   "orientation": "portrait",
+   "w": 2209,
+   "h": 3303,
+   "is_artist_concept": false,
+   "group": "Mercury",
+   "focus": [
+    0.45,
+    0.5
+   ]
+  },
+  "PIA17386": {
+   "title": "Enhanced Color Mercury Map",
+   "shows": "Flat map of all of Mercury in strongly enhanced colours that show different rock types",
+   "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+   "center": "JPL",
+   "caption": "Enhanced Color Mercury Map",
+   "file": "https://images-assets.nasa.gov/image/PIA17386/PIA17386~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4096,
+   "h": 2048,
+   "is_artist_concept": false,
+   "group": "Mercury",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fit": "cover"
+  },
+  "PIA12998": {
+   "title": "Rachmaninoff in Concert with Recently Named Craters on Mercury",
+   "shows": "Mercury's cratered surface with the double-ringed Rachmaninoff basin, black and white",
+   "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+   "center": "JPL",
+   "caption": "This NASA MESSENGER 3rd Mercury flyby image was quickly identified as a feature of high scientific interest, because of its fresh appearance, its distinctively colored interior plains, and extensional troughs on its floor.",
+   "file": "https://images-assets.nasa.gov/image/PIA12998/PIA12998~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 1908,
+   "h": 1391,
+   "is_artist_concept": false,
+   "group": "Mercury",
+   "focus": [
+    0.55,
+    0.5
+   ]
+  },
+  "PIA19247": {
+   "title": "Hot and Cold",
+   "shows": "The north pole region of Mercury coloured by temperature: red is hot, blue and purple crater floors stay cold",
+   "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+   "center": "JPL",
+   "caption": "This view shows Mercury's north polar region, colored by the maximum biannual surface temperature, which ranges from >400 K (red) to 50 K (purple). As expected for the Solar System's innermost planet, areas of Mercury's surface that are sunlit reach high temperatures, and hence most of this image is colored red! In contrast, some craters near Mercury's poles have regions that remain permanently in shadow, and in these regions even the maximum temperatures can be extremely low. Evidence from MESSENGER and Earth-based observations indicate that water ice deposits are present in these cold craters. The craters nearest Mercury' poles have surface temperatures less than 100 K (-173°C, -280°F), and water ice is stable on the surface, such as in Prokofiev. However, many craters near but somewhat farther from Mercury's poles have cold, permanently shadowed interiors, but the maximum temperature is too high for water ice to persist at the surface. In these craters, water ice is present but is buried beneath a thin, low-reflectance volatile layer likely consisting of organic-rich material, such as in Berlioz crater. http://photojournal.jpl.nasa.gov/catalog/PIA19247",
+   "file": "https://images-assets.nasa.gov/image/PIA19247/PIA19247~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 2044,
+   "h": 1550,
+   "is_artist_concept": false,
+   "group": "Mercury",
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  "PIA00104": {
+   "title": "Venus - Computer Simulated Global View Centered at 180 Degrees East Longitude",
+   "shows": "The whole globe of Venus without its clouds, computer view made from real radar data, orange colour added",
+   "credit": "NASA/JPL",
+   "center": "JPL",
+   "caption": "This global view from NASA's Magellan spacecraft is of the surface of Venus is centered at 180 degrees east longitude. http://photojournal.jpl.nasa.gov/catalog/PIA00104",
+   "file": "https://images-assets.nasa.gov/image/PIA00104/PIA00104~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 4096,
+   "h": 4096,
+   "is_artist_concept": false,
+   "group": "Venus",
+   "not_concept_because": "Real radar data of NASA's Magellan orbiter, only computed into this view; the description says so."
+  },
+  "PIA00252": {
+   "title": "Venus - Computer Simulated Global View of Northern Hemisphere",
+   "shows": "Venus seen from above its north pole without clouds, computer view made from real radar data; the smooth patch in the middle has no data",
+   "credit": "NASA/JPL",
+   "center": "JPL",
+   "caption": "The northern hemisphere is displayed in this global view of the surface of Venus. NASA Magellan synthetic aperture radar mosaics from the first cycle of Magellan mapping were mapped onto a computer-simulated globe to create this image. http://photojournal.jpl.nasa.gov/catalog/PIA00252",
+   "file": "https://images-assets.nasa.gov/image/PIA00252/PIA00252~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 4096,
+   "h": 4096,
+   "is_artist_concept": false,
+   "group": "Venus",
+   "not_concept_because": "Real radar data of NASA's Magellan orbiter, only computed into this view; the description says so."
+  },
+  "PIA00103": {
+   "title": "Venus - 3-D Perspective View of Lavinia Planitia",
+   "shows": "Three impact craters on a plain of Venus, computer view made from real radar data, orange colour added",
+   "credit": "NASA/JPL",
+   "center": "JPL",
+   "caption": "Three impact craters are displayed in this three-dimensional perspective view from NASA's Magellan spacecraft of the surface of Venus. The center of the image is located in the northwestern portion of Lavinia Planitia. http://photojournal.jpl.nasa.gov/catalog/PIA00103",
+   "file": "https://images-assets.nasa.gov/image/PIA00103/PIA00103~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 5000,
+   "h": 4000,
+   "is_artist_concept": false,
+   "group": "Venus",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "not_concept_because": "Real radar data of NASA's Magellan orbiter, only computed into this view; the description says so."
+  },
+  "PIA00106": {
+   "title": "Venus - 3-D Perspective View of Maat Mons",
+   "shows": "The volcano Maat Mons on Venus, computer view made from real radar data, heights exaggerated and orange colour added",
+   "credit": "NASA/JPL",
+   "center": "JPL",
+   "caption": "Maat Mons is displayed in this computer generated three-dimensional perspective of the surface of Venus. This NASA's Magellan image was released on April 22, 1992. http://photojournal.jpl.nasa.gov/catalog/PIA00106",
+   "file": "https://images-assets.nasa.gov/image/PIA00106/PIA00106~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4000,
+   "h": 3000,
+   "is_artist_concept": false,
+   "group": "Venus",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "not_concept_because": "Real radar data of NASA's Magellan orbiter, only computed into this view; the description says so."
+  },
+  "PIA00246": {
+   "title": "Venus - 3-D Perspective View of Eastern Edge of Alpha Regio",
+   "shows": "Raised, flat-topped domes on Venus, computer view made from real radar data, orange colour added",
+   "credit": "NASA/JPL",
+   "center": "JPL",
+   "caption": "A portion of the eastern edge of Alpha Regio is displayed in this three-dimensional perspective view of the surface of Venus from NASA Magellan spacecraft. http://photojournal.jpl.nasa.gov/catalog/PIA00246",
+   "file": "https://images-assets.nasa.gov/image/PIA00246/PIA00246~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 5000,
+   "h": 4000,
+   "is_artist_concept": false,
+   "group": "Venus",
+   "focus": [
+    0.45,
+    0.35
+   ],
+   "not_concept_because": "Real radar data of NASA's Magellan orbiter, only computed into this view; the description says so."
+  },
+  "PIA18033": {
+   "title": "Earth",
+   "shows": "The whole Earth with North America, the Blue Marble picture made from satellite data",
+   "credit": "NASA",
+   "center": "JPL",
+   "caption": "Behold one of the more detailed images of the Earth yet created. This Blue Marble Earth montage shown above -- created from photographs taken by the Visible/Infrared Imager Radiometer Suite (VIIRS) instrument on board the new Suomi NPP satellite -- shows many stunning details of our home planet. The Suomi NPP satellite was launched last October and renamed last week after Verner Suomi, commonly deemed the father of satellite meteorology. The composite was created from the data collected during four orbits of the robotic satellite taken earlier this month and digitally projected onto the globe. Many features of North America and the Western Hemisphere are particularly visible on a high resolution version of the image. http://photojournal.jpl.nasa.gov/catalog/PIA18033",
+   "file": "https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 8000,
+   "h": 8000,
+   "is_artist_concept": false,
+   "group": "Earth",
+   "not_concept_because": "Real satellite pictures joined into one globe, no drawing."
+  },
+  "as17-148-22727": {
+   "title": "View of the Earth seen by the Apollo 17 crew traveling toward the moon",
+   "shows": "The whole Earth with Africa and Antarctica, the photo taken by Apollo 17 in 1972",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "AS17-148-22727 (7 Dec. 1972) --- This view of Earth was seen by the Apollo 17 crew as they traveled toward the moon on their NASA lunar landing mission. This outstanding trans-lunar coast photograph extends from the Mediterranean Sea area to the Antarctica south polar ice cap. This is the first time the Apollo trajectory made it possible to photograph the south polar ice cap. Note the heavy cloud cover in the Southern Hemisphere. Almost the entire coastline of Africa is clearly visible. The Arabian Peninsula can be seen at the northeastern edge of Africa. The large island off the coast of Africa is the Malagasy Republic. The Asian mainland is on the horizon toward the northeast. The Apollo 17 crew consisted of astronauts Eugene A. Cernan, mission commander; Ronald E. Evans, command module pilot; and Harrison H. Schmitt, lunar module pilot. While astronauts Cernan and Schmitt descended in the Lunar Module (LM) to explore the moon, astronaut Evans remained with the Command and Service Modules (CSM) in lunar orbit.",
+   "file": "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 4579,
+   "h": 4579,
+   "is_artist_concept": false,
+   "group": "Earth",
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "GSFC_20171208_Archive_e001587": {
+   "title": "Black Marble - Americas",
+   "shows": "The night side of Earth with the city lights of the Americas, made from satellite data",
+   "credit": "NASA/Goddard Space Flight Center",
+   "center": "GSFC",
+   "caption": "NASA image acquired April 18 - October 23, 2012 This image of North and South America at night is a composite assembled from data acquired by the Suomi NPP satellite in April and October 2012. The new data was mapped over existing Blue Marble imagery of Earth to provide a realistic view of the planet. The nighttime view was made possible by the new satellite’s “day-night band” of the Visible Infrared Imaging Radiometer Suite. VIIRS detects light in a range of wavelengths from green to near-infrared and uses filtering techniques to observe dim signals such as city lights, gas flares, auroras, wildfires, and reflected moonlight. In this case, auroras, fires, and other stray light have been removed to emphasize the city lights. “Artificial lighting is a excellent remote sensing observable and proxy for human activity,” says Chris Elvidge, who leads the Earth Observation Group at NOAA’s National Geophysical Data Center. Social scientists and demographers have used night lights to model the spatial distribution of economic activity, of constructed surfaces, and of populations. Planners and environmental groups have used maps of lights to select sites for astronomical observatories and to monitor human development around parks and wildlife refuges. Electric power companies, emergency managers, and news media turn to night lights to observe blackouts. Named for satellite meteorology pioneer Verner Suomi, NPP flies over any given point on Earth's surface twice each day at roughly 1:30 a.m. and p.m. The polar-orbiting satellite flies 824 kilometers (512 miles) above the surface, sending its data once per orbit to a ground station in Svalbard, Norway, and continuously to local direct broadcast users distributed around the world. The mission is managed by NASA with operational support from NOAA and its Joint Polar Satellite System, which manages the satellite's ground system. NASA Earth Observatory image by Robert Simmon, using Suomi NPP VIIRS data provided courtesy of Chris Elvidge (NOAA National Geophysical Data Center). Suomi NPP is the result of a partnership between NASA, NOAA, and the Department of Defense. Caption by Mike Carlowicz. Instrument: Suomi NPP - VIIRS Credit: NASA Earth Observatory Click here to view all of the Earth at Night 2012 images Click here to read more about this image",
+   "file": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001587/GSFC_20171208_Archive_e001587~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 8192,
+   "h": 8192,
+   "is_artist_concept": false,
+   "group": "Earth",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera.",
+   "rights_ok_because": "Made by NASA's Earth Observatory (Robert Simmon) from NASA and NOAA satellite data."
+  },
+  "art002e023506": {
+   "title": "Earth in View",
+   "shows": "The bright day side of Earth against black space, from Artemis II",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "art002e023506 (April 2, 2026) - Earth is illuminated against the blackness of space in this photo taken by an Artemis II crew member through an Orion spacecraft window on the second day of the mission. Credit: NASA",
+   "file": "https://images-assets.nasa.gov/image/art002e023506/art002e023506~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 5568,
+   "h": 3712,
+   "is_artist_concept": false,
+   "group": "Earth",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera.",
+   "rights_ok_because": "Taken on NASA's Orion spacecraft; the caption names only the crew or the camera, no other owner."
+  },
+  "iss072e029017": {
+   "title": "Hurricane Milton in the Gulf of Mexico",
+   "shows": "Hurricane Milton from above with its small, sharp eye",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "iss072e029017 (Oct. 7, 2024) --- While orbiting 257 miles above the Gulf of Mexico, an external camera on the International Space Station captured this image of Hurricane Milton, a Category 5 storm packing winds of 175 miles an hour at the time of this photograph, and its well-defined eye.",
+   "file": "https://images-assets.nasa.gov/image/iss072e029017/iss072e029017~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4928,
+   "h": 2768,
+   "is_artist_concept": false,
+   "group": "Earth",
+   "focus": [
+    0.3,
+    0.5
+   ]
+  },
+  "iss071e245377": {
+   "title": "iss071e245377",
+   "shows": "Straight down into the eye of Hurricane Beryl",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "iss071e245377 (July 1, 2024) --- The eye of Hurricane Beryl, a Category 4 storm off the coast of Grenada in the Caribbean Sea, is pictured as the International Space Station orbited 263 miles above.",
+   "file": "https://images-assets.nasa.gov/image/iss071e245377/iss071e245377~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 8256,
+   "h": 5504,
+   "is_artist_concept": false,
+   "group": "Earth",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  "iss074e0779393": {
+   "title": "A bright orange sunburst illuminates Earth's atmosphere during an orbital sunrise",
+   "shows": "Orange sunrise behind the thin blue line of Earth's atmosphere, from the space station",
+   "credit": "NASA/Chris Williams",
+   "center": "JSC",
+   "caption": "iss074e0779393 (June 26, 2026) --- A bright orange sunburst illuminates Earth's atmosphere during an orbital sunrise in this photograph from the International Space Station as it orbited 264 miles above the Caucasus Mountains. Credit: NASA/Chris Williams",
+   "file": "https://images-assets.nasa.gov/image/iss074e0779393/iss074e0779393~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 8256,
+   "h": 5504,
+   "is_artist_concept": false,
+   "group": "Earth",
+   "focus": [
+    0.42,
+    0.58
+   ],
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Chris Williams); no other owner is named."
+  },
+  "iss072e189824": {
+   "title": "iss072e189824",
+   "shows": "Florida at night from the space station, golden city lights and clouds",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "iss072e189824 (Nov. 17, 2024) -- As the International Space Station soared 257 miles above, NASA astronaut Suni Williams captured this image of Florida at night. City lights illuminate the state and both the Gulf and Atlantic coasts are visible in this image.",
+   "file": "https://images-assets.nasa.gov/image/iss072e189824/iss072e189824~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 8256,
+   "h": 5504,
+   "is_artist_concept": false,
+   "group": "Earth",
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "JPL-20210816-MSLf-0001-2160": {
+   "title": "NASA’s Curiosity Mars Rover Finds A Changing Landscape",
+   "shows": "Real panorama from the Curiosity rover: camera pans over dark sand and rocky hills on Mars",
+   "credit": "NASA/JPL-Caltech/MSSS",
+   "center": "JPL",
+   "caption": "NASA’s Curiosity rover explores Mount Sharp, a 5-mile-tall (8-kilometer-tall) mountain within the basin of Gale Crater on Mars. Curiosity’s Deputy Project Scientist, Abigail Fraeman of NASA’s Jet Propulsion Laboratory in Southern California, gives viewers a descriptive tour of Curiosity's location. The panorama was captured by the rover’s Mast Camera, or Mastcam, on July 3, 2021, the 3,167th Martian day, or sol, of its mission. Curiosity landed nine years ago on August 5, 2012, with a mission to study whether different Martian environments could have supported microbial life in the ancient past, when long-lived lakes and groundwater existed within Gale Crater. For more about Curiosity, visit https://mars.nasa.gov/msl/home/ and https://nasa.gov/msl/ Credit: NASA/JPL-Caltech",
+   "file": "https://images-assets.nasa.gov/video/JPL-20210816-MSLf-0001-2160/JPL-20210816-MSLf-0001-2160~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 29.8,
+   "length": 10.6,
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover": {
+   "title": "Explore Mars' Jezero Crater with NASA’s Perseverance Rover",
+   "shows": "Real panorama from the Perseverance rover in enhanced colour: rocky ground and hills of Jezero Crater, the sky looks blue",
+   "credit": "NASA/JPL-Caltech",
+   "center": "JPL",
+   "caption": "This guided tour of Mars' Jezero Crater from NASA’s Perseverance rover provides a glimpse of the Martian landscape from the rover's highest vantage point yet in the “Séítah” region. Perseverance Project Scientist Ken Farley points out highlights in this Martian panorama from the rover's Mastcam-Z instrument, including mountains that make up the crater rim, remnants of an ancient river delta that could preserve signs of ancient life, volcanic rocks, and boulders likely carried into the crater by the river in the distant past. The enhanced-color panorama was created from images taken on Nov. 28, 2021. The color enhancement exaggerates small changes in color from place to place in the scene. This makes it easier for the science team to use their everyday experience to interpret the landscape. The sky on Mars would not actually look blue to a human explorer on the Red Planet, but pinkish. Perseverance touched down on Mars on Feb. 18, 2021. For more information on this panorama is available at https://photojournal.jpl.nasa.gov/catalog/PIA25022. For more information on the Perseverance rover, visit https://mars.nasa.gov/perseverance. Credit: NASA/JPL-Caltech/ASU/MSSS",
+   "file": "https://images-assets.nasa.gov/video/JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover/JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 67.2,
+   "length": 5.4,
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD": {
+   "title": "Perseverance Explores the Jezero Crater Delta",
+   "shows": "Real panorama from the Perseverance rover: camera pans from open sand to layered rocks on Mars",
+   "credit": "NASA/JPL-Caltech",
+   "center": "JPL",
+   "caption": "NASA’s Perseverance Mars Rover has arrived at an ancient delta in Jezero Crater, one of the best places on the Red Planet to search for potential signs of ancient life. The delta is an area where scientists surmise that a river once flowed billions of years ago into a lake and deposited sediments in a fan shape. Rachel Kronyak, a member of the Perseverance science operations team, guides the viewer through this Martian panorama and its intriguing sedimentary rocks. It’s the most detailed view ever returned from the Martian surface, consisting of 2.5 billion pixels and generated from 1,118 individual Mastcam-Z images. Those images were acquired on June 12, 13, 16, 17, and 20, 2022 (the 466th, 467th, 470th, 471st, and 474th Martian day, or sol, of Perseverance’s mission). In this panorama, an area called Hogwallow Flats is visible, as is Skinner Ridge, where two rock core samples were taken. The color enhancement in this image improves the visual contrast and accentuates color differences. This makes it easier for the science team to use their everyday experience to interpret the landscape. For more information on the Perseverance rover, visit https://mars.nasa.gov/perseverance. Credit: NASA/JPL-Caltech/ASU/MSSS",
+   "file": "https://images-assets.nasa.gov/video/JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD/JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 48,
+   "length": 21,
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "PIA00407": {
+   "title": "Global Color Views of Mars",
+   "shows": "The whole globe of Mars with a white polar cap and the long Valles Marineris canyon, from Viking pictures",
+   "credit": "NASA/JPL/USGS",
+   "center": "JPL",
+   "caption": "Global Color Views of Mars http://photojournal.jpl.nasa.gov/catalog/PIA00407",
+   "file": "https://images-assets.nasa.gov/image/PIA00407/PIA00407~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 6787,
+   "h": 6787,
+   "is_artist_concept": false,
+   "group": "Mars"
+  },
+  "PIA00003": {
+   "title": "Valles Marineris Hemisphere",
+   "shows": "Most of one side of Mars with the Valles Marineris canyon across the middle, jagged edge below, from Viking pictures",
+   "credit": "NASA/JPL/USGS",
+   "center": "JPL",
+   "caption": "Mosaic composed of 102 Viking Orbiter images of Mars, covering nearly a full hemisphere of the planet (approximate latitude -55 to 60 degrees, longitude 30 to 130 degrees). The mosaic is in a point-perspective projection with a scale of about 1 km/pixel. The color variations have been enhanced by a factor of about two, and the large-scale brightness variations (mostly due to sun-angle variations) have been normalized by large-scale filtering. The center of the scene shows the entire Valles Marineris canyon system, over 3,000 km long and up to 8 km deep, extending from Noctis Labyrinthus, the arcuate system of graben to the west, to the chaotic terrain to the east. Bright white layers of material in the eastern canyons may consist of carbonates deposited in ancient lakes. Huge ancient river channels begin from the chaotic terrain and from north-central canyons and run north. Many of the channels flowed into a basin called Acidalia Planitia, which is the dark area in the extreme north of this picture. The Viking 1 landing site (Mutch Memorial Station) is located in Chryse Planitia, south of Acidalia Planitia. The three Tharsis volcanoes (dark red spots), each about 25 km high, are visible to the west. The large crater with two prominent rings located at the bottom of this image is named Lowell, after the Flagstaff astronomer. The images were acquired by Viking Orbiter 1 in 1980 during early northern summer on Mars (Ls = 70 degrees); the atmosphere was relatively dust-free. A variety of clouds appear as bright blue streaks and hazes, and probably consist of water ice. Long, linear clouds north of central Valles Marineris appear to emanate from impact craters. http://photojournal.jpl.nasa.gov/catalog/PIA00003",
+   "file": "https://images-assets.nasa.gov/image/PIA00003/PIA00003~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 6736,
+   "h": 6359,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  "PIA18244": {
+   "title": "The Active Dunes of Nili Patera",
+   "shows": "Reddish sand dunes and pale rock on Mars from orbit, enhanced colour",
+   "credit": "NASA/JPL-Caltech/University of Arizona",
+   "center": "JPL",
+   "caption": "Nili Patera is one of the most active dune fields on Mars. Continuously monitored by the HiRise instrument onboard NASA Mars Reconnaissance Orbiter, a new image is acquired about every six weeks.",
+   "file": "https://images-assets.nasa.gov/image/PIA18244/PIA18244~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 2880,
+   "h": 1800,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  "PIA25704": {
+   "title": "Dunes in Hellas",
+   "shows": "Dark blue sand dunes on Mars from orbit, enhanced colour",
+   "credit": "NASA/JPL-Caltech/University of Arizona",
+   "center": "JPL",
+   "caption": "This beautiful dune field is located along the western margin of Hellas Planitia, the floor of a giant depression in the Southern Hemisphere of Mars. Scientists on the HiRISE team take multiple pictures of the same dune fields on the Red Planet to see if they can detect subtle changes that would indicate if the dunes are moving. Some Martian dune fields do shift and move under the present day environmental conditions, but at a rate that is typically much slower than dunes move on Earth. https://photojournal.jpl.nasa.gov/catalog/PIA25704",
+   "file": "https://images-assets.nasa.gov/image/PIA25704/PIA25704~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 2880,
+   "h": 1800,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "PIA11181": {
+   "title": "Dunes in Northern Summer",
+   "shows": "Red sand dunes with fine ripples near the north pole of Mars, from orbit",
+   "credit": "NASA/JPL-Caltech/University of Arizona",
+   "center": "JPL",
+   "caption": "This dune field formed near the base of the North Polar cap. Dunes require a source of loose particulate material to form. The source of the northern dune fields around the polar cap may be from the layers of dusty ice that are eroded by strong polar winds. This image was taken during the Martian northern summer, so there is no frost present on the dunes. The dunes closest to the base of the polar cap are long and parallel, indicating strong winds from the direction of the cap. As they get farther away from the polar cap, they start to form more crescent shaped dunes, called barchan dunes. Repeated observations by HiRISE of dunes like these show measurable changes in some locations. This discovery adds to the growing evidence that there are active processes happening all over the surface of Mars today. http://photojournal.jpl.nasa.gov/catalog/PIA11181",
+   "file": "https://images-assets.nasa.gov/image/PIA11181/PIA11181~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 2880,
+   "h": 1800,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.6,
+    0.4
+   ]
+  },
+  "PIA24461": {
+   "title": "Bright and Dark Dunes",
+   "shows": "A big Martian dune with bright blue-white frost patches, from orbit, enhanced colour",
+   "credit": "NASA/JPL-Caltech/University of Arizona",
+   "center": "JPL",
+   "caption": "This image shows a large sand dune with bright patches. Martian dunes near the poles often have bright patches in the spring, when seasonal frost is lingering. However, this image is from late summer, when frost is long gone. What is going on here? A close-up look with HiRISE provides some clues. The bright patches are made up of large ridges that look like wind-blown bedforms. Additionally, the bright patches are yellowish in the infrared-red-blue image. In enhanced color, most sand on Mars is blue but dust is yellow. This suggests that the bright bedforms are either built from, or covered by, dust or material with a different composition. https://photojournal.jpl.nasa.gov/catalog/PIA24461",
+   "file": "https://images-assets.nasa.gov/image/PIA24461/PIA24461~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 2880,
+   "h": 1800,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.45,
+    0.5
+   ]
+  },
+  "PIA26517": {
+   "title": "MRO's HiRISE Views Frosty Martian Dunes",
+   "shows": "Dark frosty dunes like beans on pale cracked ground on Mars, from orbit",
+   "credit": "NASA/JPL-Caltech/University of Arizona",
+   "center": "JPL",
+   "caption": "These Martian dunes in Mars' northern hemisphere were captured from above by NASA's Mars Reconnaissance Orbiter using its High-Resolution Imaging Science Experiment (HiRISE) camera on Sept. 8, 2022. Scientists use such images to track the amount of frost that settles on the landforms and then disappears as the weather warms in spring. Martian dunes migrate just like dunes on Earth, with wind blowing away sand on one side of the dune and building up on another. Recent research has shown that winter frost stops the movement of sand grains, locking the dunes in place until the spring thaw. https://photojournal.jpl.nasa.gov/catalog/PIA26517",
+   "file": "https://images-assets.nasa.gov/image/PIA26517/PIA26517~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 2560,
+   "h": 1920,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "PIA26574": {
+   "title": "Dust Devil Photobombs Perseverance's Selfie",
+   "shows": "The Perseverance rover on Mars with a tiny dust devil far behind it",
+   "credit": "NASA/JPL-Caltech/MSSS",
+   "center": "JPL",
+   "caption": "NASA's Perseverance rover took this selfie on May 10, 2025, marking its 1,500th Martian day, or sol, exploring the Red Planet. A dust devil twirls in the background, about 3 miles (5 kilometers) away, to the left of the rover. The small dark hole in the rock in front of the rover is the borehole made when Perseverance collected a sample dubbed \"Bell Island.\" The selfie is composed of 59 images taken by the WATSON (Wide Angle Topographic Sensor for Operations and eNgineering) camera on the end of the rover's robotic arm. The images were stitched together after being sent back to Earth. The selfie was further processed to improve visual contrast and accentuate color differences. https://photojournal.jpl.nasa.gov/catalog/PIA26574",
+   "file": "https://images-assets.nasa.gov/image/PIA26574/PIA26574~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 12033,
+   "h": 7168,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.72,
+    0.5
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera.",
+   "rights_ok_because": "The name after 'by' is the rover's own camera, run for NASA by Malin Space Science Systems (in the credit)."
+  },
+  "PIA24542": {
+   "title": "Perseverance's Selfie with Ingenuity",
+   "shows": "The Perseverance rover on Mars, the small Ingenuity helicopter behind it at the left",
+   "credit": "NASA/JPL-Caltech/MSSS",
+   "center": "JPL",
+   "caption": "NASA's Perseverance Mars rover took a selfie with the Ingenuity helicopter, seen here about 13 feet (3.9 meters) from the rover in this image taken April 6, 2021, the 46th Martian day, or sol, of the mission by the WATSON (Wide Angle Topographic Sensor for Operations and eNgineering) camera on the SHERLOC (Scanning Habitable Environments with Raman and Luminescence for Organics and Chemicals) instrument, located at the end of the rover's long robotic arm. Perseverance's selfie with Ingenuity is made up of 62 individual images stitched together once they are sent back to Earth; they were taken in sequence while the rover was looking at the helicopter, then again while it was looking at the WATSON camera. The Curiosity rover takes similar selfies using a camera on its robotic arm. Movie available at https://photojournal.jpl.nasa.gov/catalog/PIA24542",
+   "file": "https://images-assets.nasa.gov/image/PIA24542/PIA24542~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 12341,
+   "h": 9076,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.65,
+    0.5
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "PIA22486": {
+   "title": "Curiosity's Dusty Selfie",
+   "shows": "The Curiosity rover on Mars under an orange, dusty sky during the 2018 dust storm",
+   "credit": "NASA/JPL-Caltech/MSSS",
+   "center": "JPL",
+   "caption": "A self-portrait of NASA's Curiosity rover taken on Sol 2082 (June 15, 2018). A Martian dust storm has reduced sunlight and visibility at the rover's location in Gale Crater. Self-portraits are created using images taken by Curiosity's Mars Hands Lens Imager (MAHLI). https://photojournal.jpl.nasa.gov/catalog/PIA22486",
+   "file": "https://images-assets.nasa.gov/image/PIA22486/PIA22486~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 14259,
+   "h": 10925,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.65,
+    0.45
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera.",
+   "rights_ok_because": "The name after 'by' is the rover's own camera, run for NASA by Malin Space Science Systems (in the credit)."
+  },
+  "PIA19808": {
+   "title": "Looking Up at Mars Rover Curiosity in Buckskin Selfie",
+   "shows": "The Curiosity rover on Mars seen from below",
+   "credit": "NASA/JPL-Caltech/MSSS",
+   "center": "JPL",
+   "caption": "This low-angle self-portrait of NASA's Curiosity Mars rover shows the vehicle at the site from which it reached down to drill into a rock target called \"Buckskin\" on lower Mount Sharp. The selfie combines several component images taken by Curiosity's Mars Hand Lens Imager (MAHLI) on Aug. 5, 2015, during the 1,065th Martian day, or sol, of the rover's work on Mars. For scale, the rover's wheels are 20 inches (50 centimeters) in diameter and about 16 inches (40 centimeters) wide. This view is a portion of a larger panorama available at PIA19807. A close look reveals a small rock stuck onto Curiosity's left middle wheel (on the right in this head-on view). The rock had been seen previously during periodic monitoring of wheel condition about three weeks earlier, in the MAHLI raw image at http://mars.nasa.gov/msl/multimedia/raw/?rawid=1046MH0002640000400290E01_DXXX&s=1046. MAHLI is mounted at the end of the rover's robotic arm. For this self-portrait, the rover team positioned the camera lower in relation to the rover body than for any previous full self-portrait of Curiosity. This yielded a view that includes the rover's \"belly,\" as in a partial self-portrait (/catalog/PIA16137) taken about five weeks after Curiosity's August 2012 landing inside Mars' Gale Crater. The selfie at Buckskin does not include the rover's robotic arm beyond a portion of the upper arm held nearly vertical from the shoulder joint. With the wrist motions and turret rotations used in pointing the camera for the component images, the arm was positioned out of the shot in the frames or portions of frames used in this mosaic. This process was used previously in acquiring and assembling Curiosity self-portraits taken at sample-collection sites \"Rocknest\" (PIA16468), \"John Klein\" (PIA16937), \"Windjana\" (PIA18390) and \"Mojave\" (PIA19142). MAHLI was built by Malin Space Science Systems, San Diego. NASA's Jet Propulsion Laboratory, a division of the California Institute of Technology in Pasadena, manages the Mars Science Laboratory Project for the NASA Science Mission Directorate, Washington. JPL designed and built the project's Curiosity rover. MAHLI was built by Malin Space Science Systems, San Diego. NASA's Jet Propulsion Laboratory, a division of the California Institute of Technology in Pasadena, manages the Mars Science Laboratory Project for the NASA Science Mission Directorate, Washington. JPL designed and built the project's Curiosity rover. http://photojournal.jpl.nasa.gov/catalog/PIA19808",
+   "file": "https://images-assets.nasa.gov/image/PIA19808/PIA19808~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4841,
+   "h": 2949,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.65,
+    0.5
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera.",
+   "rights_ok_because": "The name after 'by' is the rover's own camera, run for NASA by Malin Space Science Systems (in the credit)."
+  },
+  "PIA20316": {
+   "title": "Curiosity Self-Portrait at Martian Sand Dune",
+   "shows": "The Curiosity rover beside a dark Martian sand dune, tall picture",
+   "credit": "NASA/JPL-Caltech/MSSS",
+   "center": "JPL",
+   "caption": "This self-portrait of NASA's Curiosity Mars rover shows the vehicle at \"Namib Dune,\" where the rover's activities included scuffing into the dune with a wheel and scooping samples of sand for laboratory analysis. The scene combines 57 images taken on Jan. 19, 2016, during the 1,228th Martian day, or sol, of Curiosity's work on Mars. The camera used for this is the Mars Hand Lens Imager (MAHLI) at the end of the rover's robotic arm. Namib Dune is part of the dark-sand \"Bagnold Dune Field\" along the northwestern flank of Mount Sharp. Images taken from orbit have shown that dunes in the Bagnold field move as much as about 3 feet (1 meter) per Earth year. The location of Namib Dune is show on a map of Curiosity's route at http://mars.nasa.gov/msl/multimedia/images/?ImageID=7640. The relationship of Bagnold Dune Field to the lower portion of Mount Sharp is shown in a map at PIA16064. The view does not include the rover's arm. Wrist motions and turret rotations on the arm allowed MAHLI to acquire the mosaic's component images. The arm was positioned out of the shot in the images, or portions of images, that were used in this mosaic. This process was used previously in acquiring and assembling Curiosity self-portraits taken at sample-collection sites, including \"Rocknest\" (PIA16468), \"Windjana\" (PIA18390) and \"Buckskin\" (PIA19807). For scale, the rover's wheels are 20 inches (50 centimeters) in diameter and about 16 inches (40 centimeters) wide. Other Curiosity self-portraits are available at http://photojournal.jpl.nasa.gov/catalog/PIA20316",
+   "file": "https://images-assets.nasa.gov/image/PIA20316/PIA20316~orig.jpg",
+   "media_type": "image",
+   "orientation": "portrait",
+   "w": 5623,
+   "h": 6000,
+   "is_artist_concept": false,
+   "group": "Mars",
+   "focus": [
+    0.65,
+    0.45
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "TIME WARP TOTAL SOLAR ECLIPSE TIMELAPSE_HD": {
+   "title": "Total Solar Eclipse: Official NASA Broadcast, Mazatlán Location",
+   "shows": "Total solar eclipse filmed close up: diamond ring, white corona around the black Moon, second diamond ring",
+   "credit": "NASA/Mike Toillion",
+   "center": "ARC",
+   "caption": "On April 8, 2024, NASA conducted a live broadcast of the total solar eclipse across North America. This video is a time-lapse of the phenomenon as seen from Mazatlán, Mexico. This video was shot on a Blackmagic Pocket Cinema 6K Camera, with a Canon 400mm lens, and a star tracker.",
+   "file": "https://images-assets.nasa.gov/video/TIME WARP TOTAL SOLAR ECLIPSE TIMELAPSE_HD/TIME WARP TOTAL SOLAR ECLIPSE TIMELAPSE_HD~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Eclipses",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 17,
+   "length": 58,
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Mike Toillion); no other owner is named."
+  },
+  "MAF_20260303_LunarEclipse-Broll": {
+   "title": "Total Lunar Eclipse 2026 – New Orleans",
+   "shows": "The Moon during a lunar eclipse, Earth's shadow creeping over its upper edge",
+   "credit": "NASA/Eric Bordelon",
+   "center": "MAF",
+   "caption": "A total lunar eclipse rises over New Orleans, home of NASA’s Michoud Assembly Facility, in the early morning hours of Tuesday, March 3. A lunar eclipse occurs when Earth passes directly between the Sun and Moon, casting a huge shadow across the Moon’s surface. The Moon appears dark red or orange as the Sun’s light filters through Earth’s atmosphere.",
+   "file": "https://images-assets.nasa.gov/video/MAF_20260303_LunarEclipse-Broll/MAF_20260303_LunarEclipse-Broll~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Eclipses",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "start": 10.8,
+   "length": 11.4,
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Eric Bordelon); no other owner is named."
+  },
+  "AFRC2017-0233-009": {
+   "title": "2017 Total Solar Eclipse",
+   "shows": "Diamond ring of the 2017 total solar eclipse on a black sky",
+   "credit": "NASA/Carla Thomas",
+   "center": "AFRC",
+   "caption": "The diamond-ring effect occurred at the beginning and end of totality during a total solar eclipse. As the last bits of sunlight pass through the valleys on the moon's limb, and the faint corona around the sun is just becoming visible, it looks like a ring with glittering diamonds on it. Credit: (NASA/Carla Thomas)",
+   "file": "https://images-assets.nasa.gov/image/AFRC2017-0233-009/AFRC2017-0233-009~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 5046,
+   "h": 3364,
+   "is_artist_concept": false,
+   "group": "Eclipses",
+   "focus": [
+    0.49,
+    0.5
+   ],
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Carla Thomas); no other owner is named."
+  },
+  "AFRC2017-0233-005": {
+   "title": "2017 Total Solar Eclipse",
+   "shows": "Total solar eclipse 2017: black Moon with the white corona around it",
+   "credit": "NASA/Carla Thomas",
+   "center": "AFRC",
+   "caption": "During the total solar eclipse, the Sun’s corona, only visible during the total eclipse, is shown as a crown of white flares from the surface. The red spots called Bailey's beads occurs where the moon grazes by the Sun and the rugged lunar limb topography allows beads of sunlight to shine through in some areas as photographed from NASA Armstrong’s Gulfstream III. Photo Credit: (NASA/Carla Thomas)",
+   "file": "https://images-assets.nasa.gov/image/AFRC2017-0233-005/AFRC2017-0233-005~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 5303,
+   "h": 3535,
+   "is_artist_concept": false,
+   "group": "Eclipses",
+   "focus": [
+    0.52,
+    0.49
+   ],
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Carla Thomas); no other owner is named."
+  },
+  "art002e010782": {
+   "title": "A Solar Eclipse Like No Other",
+   "shows": "Solar eclipse from behind the Moon: dark edge of the Moon with the Sun's glow, from Artemis II",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "art002e010782 (April 6, 2026) - In this view captured by the Artemis II crew on the Orion spacecraft, a wedge of the Moon in nighttime is visible in the foreground, as the Sun is setting on the opposite side. This image captures the beginning of a total solar eclipse that astronauts were able to observe at the end of their lunar observation period during Orion’s closest approach to the Moon on April 6, 2026. Unlike minutes-long eclipses as viewed from Earth, the Artemis II crew witnessed the Sun hide behind the Moon for nearly an hour. Because the astronauts were so near the Moon, it appeared much larger than the Sun; because of this, it took longer for the Sun to make its transit across the Moon and peek out the other side. From Earth, in contrast, the Moon and Sun appear about the same size, so even small changes in their alignment quickly bring the Sun back into view, making totality much shorter. The bright rays of light, or streamers, that are running outward towards the bottom of the Moon disk are part of the Sun's corona. The corona is the outermost layer of the Sun's atmosphere and is only visible during a total solar eclipse. It is normally hidden by the bright light of the Sun's surface. In addition, the jagged edge of the Moon visible in this image reveals the topography of backlit mountains on the horizon.",
+   "file": "https://images-assets.nasa.gov/image/art002e010782/art002e010782~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 5568,
+   "h": 3712,
+   "is_artist_concept": false,
+   "group": "Eclipses",
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "NHQ202106100003": {
+   "title": "Partial Solar Eclipse",
+   "shows": "Partial solar eclipse at sunrise over calm water with a lighthouse",
+   "credit": "NASA/Aubrey Gemignani",
+   "center": "HQ",
+   "caption": "A partial solar eclipse is seen as the sun rises behind the Delaware Breakwater Lighthouse, Thursday, June 10, 2021, at Lewes Beach in Delaware. The annular or “ring of fire” solar eclipse is only visible to some parts of Greenland, Northern Russia, and Canada. Photo Credit: (NASA/Aubrey Gemignani)",
+   "file": "https://images-assets.nasa.gov/image/NHQ202106100003/NHQ202106100003~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 5508,
+   "h": 3672,
+   "is_artist_concept": false,
+   "group": "Eclipses",
+   "focus": [
+    0.31,
+    0.5
+   ],
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Aubrey Gemignani); no other owner is named."
+  },
+  "NHQ201708210202": {
+   "title": "2017 Total Solar Eclipse - ISS Transit",
+   "shows": "Partial solar eclipse with the space station crossing the Sun as a row of tiny dots, seven frames in one picture",
+   "credit": "NASA/Joel Kowsky",
+   "center": "HQ",
+   "caption": "This composite image, made from seven frames, shows the International Space Station, with a crew of six onboard, as it transits the Sun at roughly five miles per second during a partial solar eclipse, Monday, Aug. 21, 2017 near Banner, Wyoming. Onboard as part of Expedition 52 are: NASA astronauts Peggy Whitson, Jack Fischer, and Randy Bresnik; Russian cosmonauts Fyodor Yurchikhin and Sergey Ryazanskiy; and ESA (European Space Agency) astronaut Paolo Nespoli. A total solar eclipse swept across a narrow portion of the contiguous United States from Lincoln Beach, Oregon to Charleston, South Carolina. A partial solar eclipse was visible across the entire North American continent along with parts of South America, Africa, and Europe. Photo Credit: (NASA/Joel Kowsky)",
+   "file": "https://images-assets.nasa.gov/image/NHQ201708210202/NHQ201708210202~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 2584,
+   "h": 2584,
+   "is_artist_concept": false,
+   "group": "Eclipses",
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Joel Kowsky); no other owner is named.",
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "MAF_20260303_LunarEclipse_01": {
+   "title": "Total Lunar Eclipse 2026 – New Orleans",
+   "shows": "The red Moon of a total lunar eclipse on a dark blue sky",
+   "credit": "NASA/Michael DeMocker",
+   "center": "MAF",
+   "caption": "A total lunar eclipse rises over New Orleans, home of NASA’s Michoud Assembly Facility, in the early morning hours of Tuesday, March 3. A lunar eclipse occurs when Earth passes directly between the Sun and Moon, casting a huge shadow across the Moon’s surface. The Moon appears dark red or orange as the Sun’s light filters through Earth’s atmosphere. Image credit: NASA/Michael DeMocker",
+   "file": "https://images-assets.nasa.gov/image/MAF_20260303_LunarEclipse_01/MAF_20260303_LunarEclipse_01~orig.JPG",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4991,
+   "h": 3327,
+   "is_artist_concept": false,
+   "group": "Eclipses",
+   "focus": [
+    0.48,
+    0.5
+   ],
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Michael DeMocker); no other owner is named."
+  },
+  "GRC-2025-C-01619": {
+   "title": "Total Lunar Eclipse and Bloodmoon 2025",
+   "shows": "All phases of a lunar eclipse set in a circle, 17 pictures in one, the red Moon at the bottom",
+   "credit": "NASA/Sara Lowthian-Hanna",
+   "center": "GRC",
+   "caption": "A composite photo made from 17 images of the lunar eclipse. These photographs were taken at NASA’s Glenn Research Center at Neil Armstrong Test Facility in Sandusky, Ohio, during the early hours of March 14, 2025. Photo Credit: (NASA/Sara Lowthian-Hanna)",
+   "file": "https://images-assets.nasa.gov/image/GRC-2025-C-01619/GRC-2025-C-01619~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 5400,
+   "h": 5400,
+   "is_artist_concept": false,
+   "group": "Eclipses",
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Sara Lowthian-Hanna); no other owner is named."
+  },
+  "iss072e159172": {
+   "title": "The aurora borealis blankets the Earth",
+   "shows": "Green aurora with a red upper glow along Earth's edge, over Canada, from the space station",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "iss072e159172 (Oct. 30, 2024) --- The aurora borealis blankets the Earth in this photograph from the International Space Station as it soared 257 miles above Canada's province of Manitoba.",
+   "file": "https://images-assets.nasa.gov/image/iss072e159172/iss072e159172~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 8256,
+   "h": 5504,
+   "is_artist_concept": false,
+   "group": "Aurora",
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  "iss072e147641": {
+   "title": "iss072e147641",
+   "shows": "Streaks of green and red aurora over Earth at night, from the space station",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "iss072e147641 (Nov. 9, 2024) -- A green and red aurora streaks through Earth's atmosphere as the International Space Station orbited 258 miles above Winnipeg.",
+   "file": "https://images-assets.nasa.gov/image/iss072e147641/iss072e147641~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 8256,
+   "h": 5504,
+   "is_artist_concept": false,
+   "group": "Aurora",
+   "focus": [
+    0.6,
+    0.45
+   ]
+  },
+  "iss052e007904": {
+   "title": "iss052e007904",
+   "shows": "Pale green aurora sheets along Earth's edge with stars above, from the space station",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "iss052e007904 (06/25/2017) --- This image of the Earths aurora was take on board the International Space Station on June 25, 2017. NASA Photograph",
+   "file": "https://images-assets.nasa.gov/image/iss052e007904/iss052e007904~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4928,
+   "h": 3280,
+   "is_artist_concept": false,
+   "group": "Aurora",
+   "focus": [
+    0.45,
+    0.5
+   ]
+  },
+  "iss062e140329": {
+   "title": "iss062e140329",
+   "shows": "A bright green aurora ribbon over clouds, parts of the space station in front",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "iss062e140329 (April 8, 2020) --- The \"aurora australis\" is pictured near the southern-most point of the International Space Station's orbital trek above the Indian Ocean.",
+   "file": "https://images-assets.nasa.gov/image/iss062e140329/iss062e140329~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4928,
+   "h": 2768,
+   "is_artist_concept": false,
+   "group": "Aurora",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  "iss074e0672767": {
+   "title": "The aurora australis blankets Earth during an active solar event",
+   "shows": "Green aurora covering a wide stretch of Earth, red at the horizon, during a solar storm",
+   "credit": "NASA/Jessica Meir",
+   "center": "JSC",
+   "caption": "iss074e0672767 (June 5, 2026) --- The aurora australis blankets Earth during an active solar event in this photograph taken at approximately 2:41 a.m. local time from the International Space Station as it orbited 273 miles above the Indian Ocean south of Tasmania, Australia’s island state. Credit: NASA/Jessica Meir",
+   "file": "https://images-assets.nasa.gov/image/iss074e0672767/iss074e0672767~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 8256,
+   "h": 5504,
+   "is_artist_concept": false,
+   "group": "Aurora",
+   "focus": [
+    0.6,
+    0.5
+   ],
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Jessica Meir); no other owner is named."
+  },
+  "iss074e0491096": {
+   "title": "A wispy aurora australis arcs across the Indian Ocean benaeth the Milky Way",
+   "shows": "The Milky Way standing above a thin green aurora at Earth's edge",
+   "credit": "NASA/Chris Williams",
+   "center": "JSC",
+   "caption": "iss074e0491096 (April 17, 2026) --- A wispy aurora australis arcs across the Indian Ocean as the Milky Way protrudes above Earth’s atmosphere in this photograph taken at approximately 8:55 p.m. local time from the International Space Station as it orbited 270 miles above the planet. Credit: NASA/Chris Williams",
+   "file": "https://images-assets.nasa.gov/image/iss074e0491096/iss074e0491096~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 8256,
+   "h": 5504,
+   "is_artist_concept": false,
+   "group": "Aurora",
+   "focus": [
+    0.55,
+    0.45
+   ],
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Chris Williams); no other owner is named."
+  },
+  "iss044e012986": {
+   "title": "Earth observations taken by Expedition 44 crewmember",
+   "shows": "Strong green aurora curls with a red sky above, from the space station",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "ISS044E012986 (07/13/2015) --- This Night Earth Observation of an Aurora Borealis was captured by NASA astronaut Scott Kelly of Expedition 44 on the International Space Station.",
+   "file": "https://images-assets.nasa.gov/image/iss044e012986/iss044e012986~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4928,
+   "h": 3280,
+   "is_artist_concept": false,
+   "group": "Aurora",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "KSC-04012026-C4829": {
+   "title": "Artemis II Launch from OSB II Balcony - Slo Mo",
+   "shows": "Artemis II lifts off in slow motion, daylight, orange fire and large smoke clouds",
+   "credit": "NASA/Brandon Hancock",
+   "center": "KSC",
+   "caption": "Four astronauts aboard NASA’s Orion spacecraft atop the SLS (Space Launch System) rocket launch on the agency’s Artemis II test flight, Wednesday, April 1 from Launch Complex 39B at NASA’s Kennedy Space Center in Florida. Artemis II lifted off at 6:35 p.m. ET. Artemis II is the first crewed mission of the agency’s Artemis campaign. The mission will send NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch and CSA (Canadian Space Agency) astronaut Jeremy Hansen on an approximately 10-day journey around the Moon and back to Earth.",
+   "file": "https://images-assets.nasa.gov/video/KSC-04012026-C4829/KSC-04012026-C4829~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Rocket launches",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 36,
+   "length": 60,
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Brandon Hancock); no other owner is named.",
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "GX010506": {
+   "title": "Artemis I Launch from NASA Causeway (Slo Mo)",
+   "shows": "Artemis I lifts off at night in slow motion and lights up the sky",
+   "credit": "NASA/Brandon Hancock",
+   "center": "MSFC",
+   "caption": "NASA’s Space Launch System (SLS) rocket with the Orion spacecraft atop launches the agency’s Artemis I flight test, Wednesday, Nov. 16 from Launch Complex 39B at NASA’s Kennedy Space Center in Florida. The Moon rocket and spacecraft lifted off at 1:47 a.m. ET. The Artemis I mission is the first integrated test of the agency’s deep space exploration systems: the Space Launch System rocket, Orion spacecraft, and supporting ground systems. The mission is the first in a series of increasingly complex missions to the Moon. With Artemis missions, NASA will land the first woman and first person of color on the Moon, using innovative technologies to explore more of the lunar surface than ever before",
+   "file": "https://images-assets.nasa.gov/video/GX010506/GX010506~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Rocket launches",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 37,
+   "length": 42,
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Brandon Hancock); no other owner is named."
+  },
+  "KSC-20220519-MH-MTD01-0001-Boeing_OFT_2_Isolated_Launch_Views-DRONE_NOAUDIO-3302909": {
+   "title": "NASA's Boeing OFT-2 Isolated Launch Views - 4K DRONE",
+   "shows": "An Atlas V rocket climbs from its coastal launch pad, filmed from a drone",
+   "credit": "NASA/Mike Downs",
+   "center": "KSC",
+   "caption": "A United Launch Alliance Atlas V rocket with Boeing’s CST-100 Starliner spacecraft launches from Space Launch Complex-41 at Cape Canaveral Space Force Station in Florida, 6:54 p.m. EDT May 19, 2022. The uncrewed OFT-2 is Starliner’s second flight for NASA’s Commercial Crew Program. The mission will serve as an end-to-end test of the system's capabilities.",
+   "file": "https://images-assets.nasa.gov/video/KSC-20220519-MH-MTD01-0001-Boeing_OFT_2_Isolated_Launch_Views-DRONE_NOAUDIO-3302909/KSC-20220519-MH-MTD01-0001-Boeing_OFT_2_Isolated_Launch_Views-DRONE_NOAUDIO-3302909~large.mp4",
+   "media_type": "video",
+   "orientation": "landscape",
+   "w": 1920,
+   "h": 1080,
+   "is_artist_concept": false,
+   "group": "Rocket launches",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "start": 12,
+   "length": 24,
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Mike Downs); no other owner is named."
+  },
+  "SLS_MAF_20260401_ArtemisIILaunch_07": {
+   "title": "Artemis II launch",
+   "shows": "The Artemis II rocket rising on a long flame above smoke",
+   "credit": "NASA/Michael DeMocker",
+   "center": "MAF",
+   "caption": "Four astronauts aboard NASA’s Orion spacecraft atop the SLS (Space Launch System) rocket launch on the agency’s Artemis II test flight, Wednesday, April 1 from Launch Complex 39B at NASA’s Kennedy Space Center in Florida. Artemis II lifted off at 6:35 p.m. ET. Artemis II is the first crewed mission of the agency’s Artemis campaign. The mission will send NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch and CSA (Canadian Space Agency) astronaut Jeremy Hansen on an approximately 10-day journey around the Moon and back to Earth. Image credit: NASA/Michael DeMocker",
+   "file": "https://images-assets.nasa.gov/image/SLS_MAF_20260401_ArtemisIILaunch_07/SLS_MAF_20260401_ArtemisIILaunch_07~orig.JPG",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 7737,
+   "h": 5158,
+   "is_artist_concept": false,
+   "group": "Rocket launches",
+   "focus": [
+    0.51,
+    0.45
+   ],
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Michael DeMocker); no other owner is named.",
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "NHQ202211160002": {
+   "title": "Artemis I Launch",
+   "shows": "The Artemis I rocket leaving its launch pad at night",
+   "credit": "NASA/Joel Kowsky",
+   "center": "HQ",
+   "caption": "NASA’s Space Launch System rocket carrying the Orion spacecraft launches on the Artemis I flight test, Wednesday, Nov. 16, 2022, from Launch Complex 39B at NASA’s Kennedy Space Center in Florida. NASA’s Artemis I mission is the first integrated flight test of the agency’s deep space exploration systems: the Orion spacecraft, Space Launch System (SLS) rocket, and ground systems. SLS and Orion launched at 1:47 a.m. EST, from Launch Pad 39B at the Kennedy Space Center. Photo Credit: (NASA/Joel Kowsky)",
+   "file": "https://images-assets.nasa.gov/image/NHQ202211160002/NHQ202211160002~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 7752,
+   "h": 4818,
+   "is_artist_concept": false,
+   "group": "Rocket launches",
+   "focus": [
+    0.6,
+    0.5
+   ],
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Joel Kowsky); no other owner is named."
+  },
+  "NHQ202211160104": {
+   "title": "Artemis I Launch",
+   "shows": "A rocket's smoke trail and bright flame in the night sky with a small light at the right, Artemis I",
+   "credit": "NASA/Keegan Barber",
+   "center": "HQ",
+   "caption": "NASA’s Space Launch System rocket carrying the Orion spacecraft launches on the Artemis I flight test, Wednesday, Nov. 16, 2022, from Launch Complex 39B at NASA’s Kennedy Space Center in Florida. NASA’s Artemis I mission is the first integrated flight test of the agency’s deep space exploration systems: the Orion spacecraft, Space Launch System (SLS) rocket, and ground systems. SLS and Orion launched at 1:47 a.m. EST, from Launch Pad 39B at the Kennedy Space Center. Photo Credit: (NASA/Keegan Barber)",
+   "file": "https://images-assets.nasa.gov/image/NHQ202211160104/NHQ202211160104~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 8256,
+   "h": 5504,
+   "is_artist_concept": false,
+   "group": "Rocket launches",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "rights_ok_because": "The credit is NASA's own photographer or crew member (Keegan Barber); no other owner is named."
+  },
+  "6901000": {
+   "title": "Saturn Apollo Program",
+   "shows": "The Saturn V rocket of Apollo 11 lifting off in July 1969, tall picture",
+   "credit": "NASA",
+   "center": "MSFC",
+   "caption": "The Apollo 11 mission, the first manned lunar mission, launched from the Kennedy Space Center, Florida via the Marshall Space Flight Center (MSFC) developed Saturn V launch vehicle on July 16, 1969 and safely returned to Earth on July 24, 1969. The Saturn V vehicle produced a holocaust of flames as it rose from its pad at Launch complex 39. The 363 foot tall, 6,400,000 pound rocket hurled the spacecraft into Earth parking orbit and then placed it on the trajectory to the moon for man’s first lunar landing. Aboard the space craft were astronauts Neil A. Armstrong, commander; Michael Collins, Command Module pilot; and Edwin E. Aldrin Jr., Lunar Module pilot. With the success of Apollo 11, the national objective to land men on the Moon and return them safely to Earth had been accomplished.",
+   "file": "https://images-assets.nasa.gov/image/6901000/6901000~orig.jpg",
+   "media_type": "image",
+   "orientation": "portrait",
+   "w": 2703,
+   "h": 3000,
+   "is_artist_concept": false,
+   "group": "Rocket launches",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "sts071-s-003": {
+   "title": "Launch of the STS-71 space shuttle Atlantis",
+   "shows": "Space shuttle Atlantis leaving the launch pad in white smoke, 1995",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "STS071-S-003 (27 June 1995) --- At the Kennedy Space Center's (KSC) Launch Pad 39A, the 100th United States human space launch gets underway at 3:32:19 p.m. (EDT) on June 27, 1995. Onboard the Space Shuttle Atlantis are five NASA astronauts and two Russian cosmonauts. In two days, the crew will join up with astronaut Norman E. Thagard and two Russian cosmonauts who have been onboard Russia's Mir Space Station since March of this year. That pair - Vladimir N. Dezhurov and Gennadiy M. Strekalov - will return to Earth aboard the Space Shuttle Atlantis with Thagard and the short-term United States visitors, while Anatoly Y. Solovyev and Nikolai M. Budarin - the two cosmonauts launched today aboard the Space Shuttle Atlantis - will remain aboard Mir for a longer tour of duty.",
+   "file": "https://images-assets.nasa.gov/image/sts071-s-003/sts071-s-003~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 4119,
+   "h": 4144,
+   "is_artist_concept": false,
+   "group": "Rocket launches",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "sts068-s-027": {
+   "title": "Launch of STS-68 Space Shuttle Endeavour",
+   "shows": "A space shuttle climbing far away into a dawn sky, thin smoke trail, 1994",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "STS068-S-027 (30 September 1994) --- The Space Shuttle Endeavour, with six NASA astronauts and a battery of Earth-monitoring systems aboard, heads toward Earth orbit. Launch occurred at 7:16 a.m. (EDT), September 30, 1994. The view was photographed from the Shuttle Training Aircraft (STA) by astronaut Robert D. Cabana, who was piloting the aircraft and monitoring environmental conditions for launch.",
+   "file": "https://images-assets.nasa.gov/image/sts068-s-027/sts068-s-027~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 4078,
+   "h": 4095,
+   "is_artist_concept": false,
+   "group": "Rocket launches",
+   "focus": [
+    0.55,
+    0.6
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "as17-134-20435": {
+   "title": "Wide-angle view of Apollo 17 lunar landing site",
+   "shows": "Apollo 17 landing site with the lander and the rover far away, the photographer's shadow in front",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "AS17-134-20435 (10 Dec. 1972) --- Wide-angle view of the Apollo 17 Taurus-Littrow lunar landing site. To the left in the background is the Lunar Module. To the right in the background is the Lunar Roving vehicle. An Apollo 17 crewmember is photographed between the two points. The shadow of the astronaut taking the photograph can be seen in the right foreground.",
+   "file": "https://images-assets.nasa.gov/image/as17-134-20435/as17-134-20435~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 4095,
+   "h": 4095,
+   "is_artist_concept": false,
+   "group": "Astronauts on the Moon",
+   "focus": [
+    0.6,
+    0.45
+   ],
+   "people_ok_because": "Nobody can be recognised: only the shadow of the photographer and, very small, a figure in a closed suit far away."
+  },
+  "as12-47-6918": {
+   "title": "Apollo 12 Mission image - View of part of the deployed Apollo Lunar Surface Experiment Package (ALSEP)",
+   "shows": "Apollo 12 instruments on the Moon beside the long shadow of an astronaut",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "AS12-47-6918 (19 Nov. 1969) --- Astronaut Alan L. Bean, lunar module pilot, took this photograph of three of the components of the Apollo Lunar Surface Experiments Package (ALSEP) which was deployed on the moon during the first Apollo 12 extravehicular activity (EVA). The Passive Seismic Experiment (PSE) is in the center foreground. The largest object is the Central Station; and the white object on legs is the Suprathermal Ion Detector Experiment (SIDE). A portion of the shadow of astronaut Charles Conrad Jr., commander, can be seen at the left center edge of the picture. Astronaut Richard F. Gordon Jr., command module pilot, remained with the Apollo 12 Command and Service Modules (CSM) in lunar orbit while Conrad and Bean descended in the Lunar Module (LM) to explore the moon.",
+   "file": "https://images-assets.nasa.gov/image/as12-47-6918/as12-47-6918~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 4080,
+   "h": 3947,
+   "is_artist_concept": false,
+   "group": "Astronauts on the Moon",
+   "focus": [
+    0.4,
+    0.6
+   ],
+   "people_ok_because": "Nobody can be recognised: only a dark shadow on the ground."
+  },
+  "as14-64-9127": {
+   "title": "Close-up view of lunar soil and boot prints made by Apollo 14 crew",
+   "shows": "Boot prints in the dust of the Moon, black and white, Apollo 14",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "AS14-64-9127 (5-6 Feb. 1971) --- A close-up view of lunar soil, showing bootprints made by the Apollo 14 astronauts during extravehicular activity (EVA) on the lunar surface. Also visible are tracks made by the modularized equipment transporter (MET) and deployed gnomon. Astronauts Alan B. Shepard Jr., commander, and Edgar D. Mitchell, lunar module pilot, descended in the Apollo 14 Lunar Module (LM) to explore the moon, while astronaut Stuart A. Roosa, command module pilot, remained with the Command and Service Modules (CSM) in lunar orbit.",
+   "file": "https://images-assets.nasa.gov/image/as14-64-9127/as14-64-9127~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 3927,
+   "h": 3945,
+   "is_artist_concept": false,
+   "group": "Astronauts on the Moon",
+   "focus": [
+    0.45,
+    0.65
+   ],
+   "people_ok_because": "Only boot prints and stones, no person in the picture."
+  },
+  "as17-145-22162": {
+   "title": "Apollo 17,Sta 5,Panoramic",
+   "shows": "Moon boulders under a low Sun with lens flare, the rover tiny in the distance, Apollo 17",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "AS17-145-22162 (7-19 Dec. 1972) --- One of the Apollo 17 crew photographed this view during lunar surface extravehicular activities (EVA) at the Taurus-Littrow landing site. The Lunar Rover Vehicle (LRV), which was used extensively by astronauts Eugene A. Cernan and Harrison H. Schmitt, is visible in the background.",
+   "file": "https://images-assets.nasa.gov/image/as17-145-22162/as17-145-22162~orig.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 3880,
+   "h": 3894,
+   "is_artist_concept": false,
+   "group": "Astronauts on the Moon",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "as17-140-21494": {
+   "title": "View of Lunar Roving Vehicle parked at Station 6 by Apollo 16 astronauts",
+   "shows": "The lunar rover parked beside a big rock on the Moon, Apollo 17",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "AS17-140-21494 (13 Dec. 1972) --- This view shows the Lunar Roving Vehicle (LRV) parked by an outcrop of rocks by astronauts Eugene A. Cernan and Harrison H. (Jack) Schmitt during their visit to extravehicular activity Station 6 (Henry Crater).",
+   "file": "https://images-assets.nasa.gov/image/as17-140-21494/as17-140-21494~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 3272,
+   "h": 3000,
+   "is_artist_concept": false,
+   "group": "Astronauts on the Moon",
+   "focus": [
+    0.55,
+    0.6
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
+  },
+  "s134e010137": {
+   "title": "Overall view of ISS taken afer STS-134 Undocking",
+   "shows": "The whole space station above clouds and the edge of Earth, 2011",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "S134-E-010137 (29 May 2011) --- The International Space Station is featured in this image photographed by an STS-134 crew member on the space shuttle Endeavour after the station and shuttle began their post-undocking relative separation. Undocking of the two spacecraft occurred at 11:55 p.m. (EDT) on May 29, 2011. Endeavour spent 11 days, 17 hours and 41 minutes attached to the orbiting laboratory. Photo credit: NASA",
+   "file": "https://images-assets.nasa.gov/image/s134e010137/s134e010137~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4288,
+   "h": 2848,
+   "is_artist_concept": false,
+   "group": "International Space Station",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera.",
+   "rights_ok_because": "Taken by the shuttle crew; the caption ends with Photo credit: NASA."
+  },
+  "s134e010593": {
+   "title": "View of ISS taken during STS-134 Flyaround",
+   "shows": "The whole space station against blue Earth, 2011",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "S134-E-010593 (29 May 2011) --- Backdropped by Earth?s horizon and the blackness of space, the International Space Station is featured in this image photographed by an STS-134 crew member on the space shuttle Endeavour after the station and shuttle began their post-undocking relative separation. Undocking of the two spacecraft occurred at 11:55 p.m. (EDT) on May 29, 2011. Endeavour spent 11 days, 17 hours and 41 minutes attached to the orbiting laboratory. Photo credit: NASA",
+   "file": "https://images-assets.nasa.gov/image/s134e010593/s134e010593~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4288,
+   "h": 2848,
+   "is_artist_concept": false,
+   "group": "International Space Station",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera.",
+   "rights_ok_because": "Taken by the shuttle crew; the caption ends with Photo credit: NASA."
+  },
+  "s134e010772": {
+   "title": "View of ISS taken during STS-134 Flyaround",
+   "shows": "The space station high over green land and clouds, 2011",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "S134-E-010772 (29 May 2011) --- Backdropped by a colorful part of Earth, the International Space Station is featured in this image photographed by an STS-134 crew member on the space shuttle Endeavour after the station and shuttle began their post-undocking relative separation. Undocking of the two spacecraft occurred at 11:55 p.m. (EDT) on May 29, 2011. Endeavour spent 11 days, 17 hours and 41 minutes attached to the orbiting laboratory. Photo credit: NASA",
+   "file": "https://images-assets.nasa.gov/image/s134e010772/s134e010772~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4288,
+   "h": 2848,
+   "is_artist_concept": false,
+   "group": "International Space Station",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera.",
+   "rights_ok_because": "Taken by the shuttle crew; the caption ends with Photo credit: NASA."
+  },
+  "s134e011533": {
+   "title": "Overall view of ISS",
+   "shows": "The whole space station against black space, one wing shining gold, 2011",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "S134-E-011533 (29 May 2011) --- Backdropped by the blackness of space, the International Space Station is featured in this image photographed by an STS-134 crew member on the space shuttle Endeavour after the station and shuttle began their post-undocking relative separation. Undocking of the two spacecraft occurred at 11:55 p.m. (EDT) on May 29, 2011. Endeavour spent 11 days, 17 hours and 41 minutes attached to the orbiting laboratory. Photo credit: NASA",
+   "file": "https://images-assets.nasa.gov/image/s134e011533/s134e011533~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4288,
+   "h": 2848,
+   "is_artist_concept": false,
+   "group": "International Space Station",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera.",
+   "rights_ok_because": "Taken by the shuttle crew; the caption ends with Photo credit: NASA."
+  },
+  "s134e011413": {
+   "title": "Overall view of ISS",
+   "shows": "The space station's golden solar wings with the Sun flashing behind it, 2011",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "S134-E-011413 (29 May 2011) --- Backdropped by the blackness of space and Earth?s horizon, the International Space Station is featured in this image photographed by an STS-134 crew member on the space shuttle Endeavour after the station and shuttle began their post-undocking relative separation. Undocking of the two spacecraft occurred at 11:55 p.m. (EDT) on May 29, 2011. Endeavour spent 11 days, 17 hours and 41 minutes attached to the orbiting laboratory. Photo credit: NASA",
+   "file": "https://images-assets.nasa.gov/image/s134e011413/s134e011413~orig.jpg",
+   "media_type": "image",
+   "orientation": "landscape",
+   "w": 4288,
+   "h": 2848,
+   "is_artist_concept": false,
+   "group": "International Space Station",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera.",
+   "rights_ok_because": "Taken by the shuttle crew; the caption ends with Photo credit: NASA."
+  }
+ }
+}
