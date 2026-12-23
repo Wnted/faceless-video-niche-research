@@ -7,7 +7,7 @@
  "hook_text": "WHAT IS OUT THERE?",
  "thumb_text": "IT ISN'T EMPTY",
  "alt_title": "Voyager 1 Is One Light Day Away. This Is What Surrounds It",
- "hook": "Voyager 1 is flying through a thin, hot cloud of electric gas between the stars. It has no camera running, and yet it knows this, because the gas makes a sound. So let us go one light day from home and look at what is really out there, from the hum to the magnetic wind.",
+ "hook": "Voyager 1 is flying through a thin, hot cloud of electric gas between the stars. It has no camera running, and yet it knows this, because the gas rings, and Voyager can pick up the note. So let us go one light day from home and look at what is really out there, from the hum to the magnetic wind.",
  "description": "Voyager 1 is more than one light day from Earth, in the space between the stars. What is actually around it? A thin plasma that hums, a magnetic field that jumps when the Sun has a storm, cosmic rays that our own bubble normally keeps out, and a cloud of gas that the whole solar system is drifting through. We follow the last working instruments and explain what they measure.",
  "tags": [
   "voyager 1",
@@ -23,7 +23,7 @@
  "insight": {
   "chapter": 3,
   "line": 8,
-  "math": "one breath = 500 cm3 x 2.55e19 molecules per cm3 = 1.27e22; / 0.147 electrons per cm3 = 8.7e22 cm3 = a cube of 442 km = 275 miles on each side"
+  "math": "one breath = 500 cm3 x 2.55e19 molecules per cm3 = 1.27e22; / 0.15 electrons per cm3 = 8.5e22 cm3 = a cube of 440 km = 273 miles on each side"
  },
  "chapters": [
   {
@@ -75,7 +75,7 @@
      ]
     },
     {
-     "text": "The distance is about sixteen billion miles. And it grows by roughly 38,000 miles every hour.",
+     "text": "The distance is about sixteen billion miles. And Voyager races on at roughly 38,000 miles every hour.",
      "visual": "odometer",
      "visual2": "starry sky",
      "clips": [
@@ -232,7 +232,7 @@
      ]
     },
     {
-     "text": "In March 2012 the Sun threw out a huge burst of energy. Thirteen months later, it reached Voyager.",
+     "text": "In March 2012 the Sun threw out a huge cloud of hot gas. Thirteen months later, its effects reached Voyager.",
      "visual": "solar flare",
      "visual2": "calendar pages",
      "clips": [
@@ -242,7 +242,7 @@
      ]
     },
     {
-     "text": "The burst made the gas around the spacecraft ring like a bell. And from the pitch, you can work out how thick the gas is.",
+     "text": "The gas around the spacecraft began to ring, like a plucked string. And from the pitch, you can work out how thick the gas is.",
      "visual": "church bell",
      "visual2": "sound waves",
      "clips": [
@@ -252,7 +252,7 @@
      ]
     },
     {
-     "text": "It was about 40 times denser than inside the bubble. Voyager was not in the Sun's wind any more. It was out in the space between the stars.",
+     "text": "It was more than 40 times denser than inside the bubble. Voyager was not in the Sun's wind any more. It was out in the space between the stars.",
      "visual": "milky way",
      "visual2": "deep space",
      "clips": [
@@ -309,7 +309,7 @@
      ]
     },
     {
-     "text": "Out there, it is almost unbelievably thin. In the latest measurements there are about 147 electrons in every litre of space.",
+     "text": "Out there, it is almost unbelievably thin. In the latest published measurements there are only about 150 electrons in every litre of space.",
      "visual": "laboratory flask",
      "visual2": "deep space",
      "clips": [
@@ -339,7 +339,7 @@
      ]
     },
     {
-     "text": "Now spread it out until it is as thin as the plasma around Voyager. It would fill a cube 275 miles on each side.",
+     "text": "Now spread it out until it is as thin as the plasma around Voyager. It would fill a cube more than 270 miles on each side.",
      "visual": "earth from space",
      "visual2": "aerial landscape",
      "clips": [
@@ -395,7 +395,7 @@
      ]
     },
     {
-     "text": "In 2021 a student at Cornell University, Stella Ocker, looked more closely at the old data.",
+     "text": "In 2021 a student at Cornell University, Stella Ocker, published something new. She had looked more closely at Voyager's data.",
      "visual": "computer screen data",
      "visual2": "library",
      "clips": [
@@ -405,7 +405,7 @@
      ]
     },
     {
-     "text": "Under the storms she found something faint. A steady, narrow tone, always there, going on for years.",
+     "text": "Under the storms she found something faint. A single, narrow tone, going on for years.",
      "visual": "sound waves",
      "visual2": "radio waves",
      "clips": [
@@ -415,7 +415,7 @@
      ]
     },
     {
-     "text": "It was the plasma itself, trembling. Not because of the Sun. Just by being there.",
+     "text": "It came from the plasma itself, trembling. No storm was needed. What keeps it going, nobody knows for sure.",
      "visual": "plasma ball",
      "visual2": "water ripples",
      "clips": [
@@ -425,7 +425,7 @@
      ]
     },
     {
-     "text": "Her team compared the solar storms to lightning in a thunderstorm, and the quiet signal to a gentle rain.",
+     "text": "The storm signals turn up about once a year. This one is barely louder than the noise, and it almost never stops.",
      "visual": "rain drops window",
      "visual2": "lightning",
      "clips": [
@@ -491,7 +491,7 @@
      ]
     },
     {
-     "text": "It found the plasma just outside the bubble at somewhere between 30,000 and 50,000 degrees Celsius.",
+     "text": "It found the plasma just outside the bubble at around 70,000 degrees Fahrenheit. That was hotter than anyone expected.",
      "visual": "fire close up",
      "visual2": "thermometer hot",
      "clips": [
@@ -501,7 +501,7 @@
      ]
     },
     {
-     "text": "That is several times hotter than the surface of the Sun.",
+     "text": "The surface of the Sun is about 10,000.",
      "visual": "sun close up",
      "visual2": "fire close up",
      "clips": [
@@ -520,7 +520,7 @@
      ]
     },
     {
-     "text": "Think of the sparks from a sparkler. Each one is over a thousand degrees, but it barely stings, because it is so tiny.",
+     "text": "Think of a sparkler. It burns at 1,800 degrees or more, but one tiny spark holds very little heat, because there is so little of it.",
      "visual": "sparkler",
      "visual2": "sparks",
      "clips": [
@@ -540,7 +540,7 @@
      ]
     },
     {
-     "text": "In fact Voyager's problem is the opposite. It is so cold that the team has to choose which heaters it can still afford.",
+     "text": "In fact Voyager's problem is the opposite. It is so cold out there that the team has to work out which heaters it can still afford.",
      "visual": "frost close up",
      "visual2": "control room",
      "clips": [
@@ -588,7 +588,7 @@
      ]
     },
     {
-     "text": "The team expected this field to be calm. It is not.",
+     "text": "So far from home, you might expect this field to be calm. It is not.",
      "visual": "calm sea",
      "visual2": "stormy sea",
      "clips": [
@@ -627,7 +627,7 @@
      ]
     },
     {
-     "text": "Some of these waves send a warning ahead. Bursts of fast electrons race along the magnetic field and arrive days before the wave itself.",
+     "text": "Some of these waves even send a warning ahead. Fast electrons race out in front, and they make the gas ring before the wave itself arrives.",
      "visual": "lightning",
      "visual2": "radio waves",
      "clips": [
@@ -673,7 +673,7 @@
      ]
     },
     {
-     "text": "When Voyager left the bubble, their number jumped to the highest level of its whole journey.",
+     "text": "When Voyager left the bubble, their number jumped up, and it stayed up.",
      "visual": "computer screen data",
      "visual2": "deep space",
      "clips": [
@@ -741,7 +741,7 @@
      ]
     },
     {
-     "text": "And the Sun is inside that cloud as well, pulling the planets along with it. So are you, right now.",
+     "text": "And the Sun is inside that cloud as well, close to its edge, pulling the planets along with it. So are you, right now.",
      "visual": "solar system",
      "visual2": "planet earth",
      "clips": [
@@ -751,7 +751,7 @@
      ]
     },
     {
-     "text": "Our bubble pushes the fluff aside, the way a boat pushes water, so very little of it ever reaches us here on Earth.",
+     "text": "Our bubble pushes the electric part of the fluff aside, the way a boat pushes water. But a thin breeze of whole atoms drifts straight through, all the way in to us.",
      "visual": "boat bow wave",
      "visual2": "soap bubble",
      "clips": [
@@ -771,7 +771,7 @@
      ]
     },
     {
-     "text": "Voyager is our only way, together with its twin, to put a hand out of the window and feel it.",
+     "text": "Only Voyager and its twin have ever put a hand out of the window to feel it.",
      "visual": "hand out car window",
      "visual2": "voyager spacecraft",
      "clips": [
@@ -817,7 +817,7 @@
      ]
     },
     {
-     "text": "Of the ten it was launched with, only two were still working in 2026. The one that feels the magnetic field, and the one that hears the plasma.",
+     "text": "Of the ten it was launched with, only two were still working by the summer of 2026. The one that feels the magnetic field, and the one that hears the plasma.",
      "visual": "voyager spacecraft",
      "visual2": "radio waves",
      "clips": [
@@ -837,7 +837,7 @@
      ]
     },
     {
-     "text": "The team worked out a fix, a restart of one old computer. Then they had to wait two days to find out if it had worked.",
+     "text": "The team worked out a fix, a reset of one old computer. Every command takes a day to get there, and the answer takes another day to come back.",
      "visual": "control room",
      "visual2": "clock ticking",
      "clips": [
@@ -935,7 +935,7 @@
      ]
     },
     {
-     "text": "But it will keep flying through it. For longer than there have been people to wonder about it.",
+     "text": "But it will keep flying, long after everyone who built it is gone.",
      "visual": "starry sky",
      "visual2": "voyager spacecraft",
      "clips": [
@@ -958,42 +958,73 @@
   }
  ],
  "sources": [
-  "NASA, Voyager 1 one light day from Earth, 2026 news release, https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+  "NASA, Voyager 1 Makes History Reaching One Light-Day From Earth, 19 November 2026, https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+  "NASA Science, Voyager 1, https://science.nasa.gov/mission/voyager/voyager-1/",
   "NASA Science, Voyager, Interstellar Mission, https://science.nasa.gov/mission/voyager/interstellar-mission/",
-  "JPL, How Do We Know When Voyager Reaches Interstellar Space?, https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
-  "Gurnett et al., In Situ Observations of Interstellar Plasma with Voyager 1, Science, 2013, https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G/abstract",
-  "Kurth et al., Voyager 1 Electron Densities in the Very Local Interstellar Medium to beyond 160 au, ApJ Letters, 2024, https://iopscience.iop.org/article/10.3847/2041-8213/ad2617",
-  "Ocker et al., Persistent plasma waves in interstellar space detected by Voyager 1, Nature Astronomy, 2021, https://arxiv.org/abs/2105.04000",
-  "Richardson et al., Voyager 2 plasma observations of the heliopause and interstellar medium, Nature Astronomy, 2019, https://www.nature.com/articles/s41550-019-0929-2",
-  "Burlaga et al., Voyager 1 magnetic field observations beyond 149 au, Astrophysical Journal 911, 2021, https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
-  "University of Iowa, Voyager spacecraft detect new type of solar electron burst, 2020, https://now.uiowa.edu/2020/12/voyager-spacecraft-detect-new-type-solar-electron-burst",
-  "NASA, The Local Fluff, Astronomy Picture of the Day, 22 December 2024, https://apod.nasa.gov/apod/ap241222.html",
-  "NASA Science, Voyager 1 sending data to Earth again, 10 December 2026, https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
-  "NASA Science, Voyager 1 returns science data to Earth again, 22 December 2026, https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
-  "NASA Science, First-Ever Solar System Family Portrait (cameras powered off in 1990), https://science.nasa.gov/resource/first-ever-solar-system-family-portrait-1990/",
-  "NASA Heliophysics Data, Voyager 1 (magnetometer boom), https://helio.data.nasa.gov/mission/Voyager1",
-  "NASA Science, Voyager 1, https://science.nasa.gov/mission/voyager/voyager-1/"
+  "NASA Science, Voyager Frequently Asked Questions, https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+  "NASA Science, First-Ever Solar System Family Portrait, 1990, https://science.nasa.gov/resource/first-ever-solar-system-family-portrait-1990/",
+  "NASA, Spacecraft Embarks on Historic Journey into Interstellar Space, 2013, https://www.nasa.gov/news-release/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/",
+  "NASA Science, The Sounds of Interstellar Space, 2013, https://science.nasa.gov/science-research/planetary-science/01nov_ismsounds/",
+  "NASA, As Voyager 1 Surveys Interstellar Space, Its Density Measurements Are Making Waves, 2021, https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+  "Ocker et al., Persistent plasma waves in interstellar space detected by Voyager 1, Nature Astronomy, 2021, https://arxiv.org/pdf/2105.04000",
+  "Fraternale et al., Constraining the Properties of the Multicomponent Local Interstellar Medium, ApJ Letters, 2024, https://ntrs.nasa.gov/api/citations/20250006764/downloads/Fraternale_2024_ApJL_974_L15.pdf",
+  "Ocker et al., Heliosphere Meets Interstellar Medium, white paper, 2022 (temperature measured by Voyager 2), https://arxiv.org/pdf/2208.11804",
+  "NASA, Voyager 2 Illuminates Boundary of Interstellar Space, 2019, https://www.nasa.gov/solar-system/voyager-2-illuminates-boundary-of-interstellar-space/",
+  "NASA, Parker Solar Probe and the Curious Case of the Hot Corona (surface of the Sun), https://www.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-and-the-curious-case-of-the-hot-corona/",
+  "Shocks, compressible perturbations, and intermittency in the very local interstellar medium, 2026, https://arxiv.org/html/2602.10446v2",
+  "Dynamics of the Upwind Heliosphere, 2026 (magnetic field jump of 1.35 in 2020), https://arxiv.org/html/2603.14714",
+  "NASA Science, Basics of Space Flight, Science Instruments, https://science.nasa.gov/learn/basics-of-space-flight/chapter12-1/",
+  "NASA Science, IBEX Reveals New Observations of Interstellar Matter, https://science.nasa.gov/svs/nasas-ibex-spacecraft-reveals-new-observations-of-interstellar-matter/",
+  "NASA, The Local Fluff, Astronomy Picture of the Day, 22 December 2024, https://science.nasa.gov/image-article/apod-2024-december-22-the-local-fluff/",
+  "NASA Science, Oort Cloud Facts, https://science.nasa.gov/solar-system/oort-cloud/facts/",
+  "NASA Science, NASA Shuts Off Instrument on Voyager 1, 17 April 2026, https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
+  "NASA Science, Voyager 1 Conserves Power, 29 October 2026, https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/",
+  "NASA Science, Voyager 1 Engineers Analyze Data Issue, 18 November 2026, https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/",
+  "NASA Science, Voyager 1 Sending Data to Earth Again, 10 December 2026, https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
+  "NASA Science, Voyager 1 Returns Science Data to Earth Again, 22 December 2026, https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
+  "Wikipedia, Plasma (physics), https://en.wikipedia.org/wiki/Plasma_(physics)",
+  "Wikipedia, Loschmidt constant, https://en.wikipedia.org/wiki/Loschmidt_constant",
+  "Wikipedia, Tidal volume, https://en.wikipedia.org/wiki/Tidal_volume",
+  "Wikipedia, Piano key frequencies, https://en.wikipedia.org/wiki/Piano_key_frequencies",
+  "Wikipedia, Sparkler, https://en.wikipedia.org/wiki/Sparkler",
+  "Wikipedia, Earth's magnetic field, https://en.wikipedia.org/wiki/Earth%27s_magnetic_field",
+  "Wikipedia, Cosmic ray, https://en.wikipedia.org/wiki/Cosmic_ray"
  ],
  "evidence": [
   {
    "at": "1/1",
    "url": "https://science.nasa.gov/mission/voyager/voyager-1/",
-   "access": "search excerpt"
+   "access": "opened"
   },
   {
    "at": "1/2",
    "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
-   "access": "search excerpt"
+   "access": "opened"
+  },
+  {
+   "at": "1/2",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
+   "access": "opened"
   },
   {
    "at": "1/3",
    "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
-   "access": "search excerpt"
+   "access": "opened"
+  },
+  {
+   "at": "1/3",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/",
+   "access": "opened"
   },
   {
    "at": "1/4",
    "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
-   "access": "search excerpt"
+   "access": "opened"
+  },
+  {
+   "at": "1/4",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/",
+   "access": "opened"
   },
   {
    "at": "1/4",
@@ -1002,133 +1033,198 @@
   {
    "at": "1/5",
    "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
-   "access": "search excerpt"
+   "access": "opened"
   },
   {
    "at": "1/5",
-   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
+   "access": "opened"
+  },
+  {
+   "at": "1/5",
+   "calc": "38,000 mph is the speed away from the Sun. The distance to Earth also swings with our own orbit (it even shrinks a little from late January to late April), so the line gives a speed and no growth per hour"
   },
   {
    "at": "1/6",
-   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "access": "opened"
   },
   {
    "at": "1/6",
-   "calc": "3,460 miles / 38,027 mph = 0.091 h = 5.5 minutes"
+   "calc": "3,460 miles / 38,000 mph = 0.091 h = 5.5 minutes"
   },
   {
    "at": "1/7",
    "url": "https://science.nasa.gov/resource/first-ever-solar-system-family-portrait-1990/",
-   "access": "search excerpt"
+   "access": "opened"
+  },
+  {
+   "at": "1/7",
+   "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+   "access": "opened"
+  },
+  {
+   "at": "1/8",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
+   "access": "opened"
   },
   {
    "at": "1/9",
-   "url": "https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G/abstract",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+   "access": "opened"
   },
   {
    "at": "1/9",
-   "url": "https://arxiv.org/abs/2105.04000",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/science-research/planetary-science/01nov_ismsounds/",
+   "access": "opened"
+  },
+  {
+   "at": "2/1",
+   "calc": "our own transition"
   },
   {
    "at": "2/2",
    "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "access": "opened"
+  },
+  {
+   "at": "2/2",
+   "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+   "access": "opened"
   },
   {
    "at": "2/3",
    "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "access": "opened"
+  },
+  {
+   "at": "2/3",
+   "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+   "access": "opened"
+  },
+  {
+   "at": "2/4",
+   "calc": "our own picture for the termination shock"
+  },
+  {
+   "at": "2/5",
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "opened"
+  },
+  {
+   "at": "2/5",
+   "calc": "our own picture; the solar wind slows down suddenly at the termination shock"
   },
   {
    "at": "2/6",
    "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "access": "opened"
   },
   {
    "at": "2/7",
    "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "access": "opened"
   },
   {
    "at": "2/7",
-   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/mission/voyager/voyager-1/",
+   "access": "opened"
   },
   {
    "at": "2/8",
-   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "opened"
   },
   {
    "at": "2/9",
-   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "opened"
   },
   {
    "at": "2/10",
-   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/news-release/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/",
+   "access": "opened"
   },
   {
    "at": "2/11",
-   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/news-release/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/",
+   "access": "opened"
   },
   {
    "at": "2/12",
-   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/news-release/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/",
+   "access": "opened"
   },
   {
    "at": "2/12",
-   "url": "https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G/abstract",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+   "access": "opened"
   },
   {
    "at": "2/13",
-   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "2/13",
-   "url": "https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G/abstract",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/news-release/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/",
+   "access": "opened"
   },
   {
    "at": "3/1",
-   "url": "https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G/abstract",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/news-release/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/",
+   "access": "opened"
+  },
+  {
+   "at": "3/2",
+   "calc": "follows from the density in line 5"
   },
   {
    "at": "3/3",
-   "url": "https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G/abstract",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/solar-system/voyager-2-illuminates-boundary-of-interstellar-space/",
+   "access": "opened"
+  },
+  {
+   "at": "3/3",
+   "url": "https://en.wikipedia.org/wiki/Plasma_(physics)",
+   "access": "opened"
   },
   {
    "at": "3/4",
-   "calc": "standard textbook example"
+   "url": "https://en.wikipedia.org/wiki/Plasma_(physics)",
+   "access": "opened"
   },
   {
    "at": "3/5",
-   "url": "https://iopscience.iop.org/article/10.3847/2041-8213/ad2617",
-   "access": "search excerpt"
+   "url": "https://ntrs.nasa.gov/api/citations/20250006764/downloads/Fraternale_2024_ApJL_974_L15.pdf",
+   "access": "opened"
   },
   {
    "at": "3/5",
-   "calc": "0.147 per cm3 x 1,000 cm3 = 147 per litre"
+   "calc": "about 0.15 per cm3 from 150 to 162 au x 1,000 cm3 = 150 per litre"
   },
   {
    "at": "3/6",
-   "calc": "2.5e19 per cm3 x 1,000 = 2.5e22 per litre"
+   "url": "https://en.wikipedia.org/wiki/Loschmidt_constant",
+   "access": "opened"
+  },
+  {
+   "at": "3/6",
+   "calc": "2.55e19 per cm3 at room pressure x 1,000 = 2.55e22 per litre = 25 thousand billion billion"
+  },
+  {
+   "at": "3/7",
+   "url": "https://en.wikipedia.org/wiki/Tidal_volume",
+   "access": "opened"
+  },
+  {
+   "at": "3/7",
+   "calc": "about 500 ml"
   },
   {
    "at": "3/8",
-   "url": "https://iopscience.iop.org/article/10.3847/2041-8213/ad2617",
-   "access": "search excerpt"
+   "url": "https://ntrs.nasa.gov/api/citations/20250006764/downloads/Fraternale_2024_ApJL_974_L15.pdf",
+   "access": "opened"
+  },
+  {
+   "at": "3/8",
+   "url": "https://en.wikipedia.org/wiki/Loschmidt_constant",
+   "access": "opened"
   },
   {
    "at": "3/8",
@@ -1136,299 +1232,533 @@
   },
   {
    "at": "3/9",
-   "calc": "Washington to New York is about 205 miles in a straight line, so 275 miles goes about 70 miles past it"
+   "calc": "Washington to New York is about 205 miles in a straight line, so 273 miles goes about 70 miles past it"
+  },
+  {
+   "at": "3/10",
+   "calc": "our own conclusion; the events are in chapters 4 to 7"
   },
   {
    "at": "4/1",
-   "url": "https://arxiv.org/abs/2105.04000",
-   "access": "search excerpt"
+   "url": "https://arxiv.org/pdf/2105.04000",
+   "access": "opened"
+  },
+  {
+   "at": "4/1",
+   "url": "https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+   "access": "opened"
   },
   {
    "at": "4/2",
-   "url": "https://arxiv.org/abs/2105.04000",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+   "access": "opened"
   },
   {
    "at": "4/3",
-   "url": "https://arxiv.org/abs/2105.04000",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+   "access": "opened"
+  },
+  {
+   "at": "4/3",
+   "url": "https://arxiv.org/pdf/2105.04000",
+   "access": "opened"
   },
   {
    "at": "4/4",
-   "url": "https://arxiv.org/abs/2105.04000",
-   "access": "search excerpt"
+   "url": "https://arxiv.org/pdf/2105.04000",
+   "access": "opened"
+  },
+  {
+   "at": "4/4",
+   "url": "https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+   "access": "opened"
+  },
+  {
+   "at": "4/4",
+   "calc": "found from 2017 to 2020 = almost three years"
   },
   {
    "at": "4/5",
-   "url": "https://arxiv.org/abs/2105.04000",
-   "access": "search excerpt"
+   "url": "https://arxiv.org/pdf/2105.04000",
+   "access": "opened"
+  },
+  {
+   "at": "4/5",
+   "calc": "the paper lists possible mechanisms and does not settle on one"
   },
   {
    "at": "4/6",
-   "url": "https://arxiv.org/abs/2105.04000",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+   "access": "opened"
   },
   {
    "at": "4/7",
-   "url": "https://iopscience.iop.org/article/10.3847/2041-8213/ad2617",
-   "access": "search excerpt"
+   "url": "https://arxiv.org/pdf/2105.04000",
+   "access": "opened"
   },
   {
    "at": "4/7",
-   "calc": "plasma frequency 3.44 kHz at 0.147 per cm3"
+   "calc": "3.06 to 3.15 kHz in 2017; 8.98 kHz x square root of 0.15 = 3.5 kHz for the later density"
   },
   {
    "at": "4/8",
-   "calc": "top C on a piano is 4,186 Hz, 3,440 Hz lies just below A7 (3,520 Hz), so among the last few keys"
+   "url": "https://en.wikipedia.org/wiki/Piano_key_frequencies",
+   "access": "opened"
+  },
+  {
+   "at": "4/8",
+   "calc": "the top note of a piano is 4,186 Hz, 3,060 Hz lies between F sharp 7 (2,960) and G7 (3,136) = among the last seven keys"
   },
   {
    "at": "4/9",
-   "url": "https://arxiv.org/abs/2105.04000",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+   "access": "opened"
+  },
+  {
+   "at": "4/9",
+   "url": "https://arxiv.org/pdf/2105.04000",
+   "access": "opened"
+  },
+  {
+   "at": "5/1",
+   "url": "https://arxiv.org/pdf/2208.11804",
+   "access": "opened"
   },
   {
    "at": "5/2",
-   "url": "https://www.nature.com/articles/s41550-019-0929-2",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "opened"
+  },
+  {
+   "at": "5/2",
+   "url": "https://www.nasa.gov/solar-system/voyager-2-illuminates-boundary-of-interstellar-space/",
+   "access": "opened"
   },
   {
    "at": "5/3",
-   "url": "https://www.nature.com/articles/s41550-019-0929-2",
-   "access": "search excerpt"
+   "url": "https://arxiv.org/pdf/2208.11804",
+   "access": "opened"
+  },
+  {
+   "at": "5/3",
+   "url": "https://www.nasa.gov/solar-system/voyager-2-illuminates-boundary-of-interstellar-space/",
+   "access": "opened"
+  },
+  {
+   "at": "5/3",
+   "calc": "40,000 K = 39,700 C = 71,500 F; twice the expected value in the paper, NASA says slightly warmer than expected"
   },
   {
    "at": "5/4",
-   "url": "https://www.nature.com/articles/s41550-019-0929-2",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-and-the-curious-case-of-the-hot-corona/",
+   "access": "opened"
   },
   {
-   "at": "5/4",
-   "calc": "the visible surface of the Sun is about 5,500 C; 30,000 / 5,500 = 5.5 and 50,000 / 5,500 = 9"
+   "at": "5/5",
+   "calc": "general physics, heat needs particles to carry it"
   },
   {
    "at": "5/6",
-   "calc": "everyday example, general physics"
+   "url": "https://en.wikipedia.org/wiki/Sparkler",
+   "access": "opened"
+  },
+  {
+   "at": "5/6",
+   "calc": "1,000 C or more = 1,800 F or more; the small heat of one spark is general physics"
   },
   {
    "at": "5/7",
-   "calc": "heat carried is particle energy times the tiny number density"
+   "url": "https://ntrs.nasa.gov/api/citations/20250006764/downloads/Fraternale_2024_ApJL_974_L15.pdf",
+   "access": "opened"
+  },
+  {
+   "at": "5/7",
+   "calc": "150 electrons per litre against 2.5e22 molecules in air"
   },
   {
    "at": "5/8",
-   "url": "https://science.nasa.gov/blogs/voyager/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
+   "access": "opened"
+  },
+  {
+   "at": "5/8",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/",
+   "access": "opened"
   },
   {
    "at": "6/1",
-   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "opened"
+  },
+  {
+   "at": "6/1",
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter12-1/",
+   "access": "opened"
   },
   {
    "at": "6/2",
-   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
-   "access": "search excerpt"
+   "url": "https://arxiv.org/html/2602.10446v2",
+   "access": "opened"
   },
   {
    "at": "6/2",
-   "calc": "Earth about 25,000 to 65,000 nT, Voyager 1 about 0.4 to 0.5 nT, a ratio of 50,000 or more"
+   "url": "https://en.wikipedia.org/wiki/Earth%27s_magnetic_field",
+   "access": "opened"
+  },
+  {
+   "at": "6/2",
+   "calc": "Earth 25 to 65 microtesla, Voyager 1 about 0.4 nanotesla (4 microgauss) before the 2020 wave: 25,000 nT / 0.4 nT = 60,000 times"
   },
   {
    "at": "6/3",
-   "url": "https://helio.data.nasa.gov/mission/Voyager1",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter12-1/",
+   "access": "opened"
+  },
+  {
+   "at": "6/3",
+   "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+   "access": "opened"
   },
   {
    "at": "6/4",
-   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+   "access": "opened"
+  },
+  {
+   "at": "6/4",
+   "calc": "NASA: one might imagine a calm environment, that would be a mistake"
   },
   {
    "at": "6/5",
-   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+   "access": "opened"
   },
   {
    "at": "6/5",
-   "url": "https://now.uiowa.edu/2020/12/voyager-spacecraft-detect-new-type-solar-electron-burst",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "access": "opened"
+  },
+  {
+   "at": "6/5",
+   "url": "https://arxiv.org/html/2602.10446v2",
+   "access": "opened"
   },
   {
    "at": "6/6",
-   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
-   "access": "search excerpt"
+   "url": "https://arxiv.org/html/2603.14714",
+   "access": "opened"
   },
   {
    "at": "6/6",
-   "calc": "measured jump factor 1.35"
+   "url": "https://arxiv.org/html/2602.10446v2",
+   "access": "opened"
+  },
+  {
+   "at": "6/6",
+   "calc": "factor 1.35 = up by about a third"
   },
   {
    "at": "6/7",
-   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
-   "access": "search excerpt"
+   "url": "https://arxiv.org/html/2602.10446v2",
+   "access": "opened"
   },
   {
    "at": "6/8",
-   "url": "https://now.uiowa.edu/2020/12/voyager-spacecraft-detect-new-type-solar-electron-burst",
-   "access": "search excerpt"
+   "url": "https://arxiv.org/pdf/2105.04000",
+   "access": "opened"
+  },
+  {
+   "at": "6/8",
+   "url": "https://arxiv.org/pdf/2208.11804",
+   "access": "opened"
   },
   {
    "at": "6/9",
-   "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...911...61B/abstract",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "access": "opened"
   },
   {
    "at": "6/9",
-   "url": "https://now.uiowa.edu/2020/12/voyager-spacecraft-detect-new-type-solar-electron-burst",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+   "access": "opened"
+  },
+  {
+   "at": "7/1",
+   "calc": "our own picture"
   },
   {
    "at": "7/2",
-   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/solar-system/voyager-2-illuminates-boundary-of-interstellar-space/",
+   "access": "opened"
   },
   {
    "at": "7/2",
-   "calc": "general knowledge, supernova remnants are the main accepted source"
+   "url": "https://en.wikipedia.org/wiki/Cosmic_ray",
+   "access": "opened"
   },
   {
    "at": "7/3",
-   "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+   "access": "opened"
+  },
+  {
+   "at": "7/3",
+   "url": "https://www.nasa.gov/solar-system/voyager-2-illuminates-boundary-of-interstellar-space/",
+   "access": "opened"
   },
   {
    "at": "7/4",
-   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/solar-system/voyager-2-illuminates-boundary-of-interstellar-space/",
+   "access": "opened"
+  },
+  {
+   "at": "7/4",
+   "calc": "more than 70 percent"
   },
   {
    "at": "7/5",
-   "calc": "our own image for the two shields"
+   "url": "https://en.wikipedia.org/wiki/Cosmic_ray",
+   "access": "opened"
+  },
+  {
+   "at": "7/5",
+   "url": "https://www.nasa.gov/solar-system/voyager-2-illuminates-boundary-of-interstellar-space/",
+   "access": "opened"
+  },
+  {
+   "at": "7/5",
+   "calc": "our own picture"
+  },
+  {
+   "at": "8/1",
+   "calc": "our own transition"
   },
   {
    "at": "8/2",
-   "url": "https://apod.nasa.gov/apod/ap241222.html",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/image-article/apod-2024-december-22-the-local-fluff/",
+   "access": "opened"
+  },
+  {
+   "at": "8/2",
+   "url": "https://arxiv.org/pdf/2105.04000",
+   "access": "opened"
+  },
+  {
+   "at": "8/2",
+   "calc": "the density Voyager measured fits that of the Local Interstellar Cloud"
   },
   {
    "at": "8/3",
-   "url": "https://apod.nasa.gov/apod/ap241222.html",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/image-article/apod-2024-december-22-the-local-fluff/",
+   "access": "opened"
   },
   {
    "at": "8/4",
-   "url": "https://apod.nasa.gov/apod/ap241222.html",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/svs/nasas-ibex-spacecraft-reveals-new-observations-of-interstellar-matter/",
+   "access": "opened"
+  },
+  {
+   "at": "8/4",
+   "url": "https://science.nasa.gov/image-article/apod-2024-december-22-the-local-fluff/",
+   "access": "opened"
   },
   {
    "at": "8/5",
-   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "8/5",
-   "url": "https://apod.nasa.gov/apod/ap241222.html",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/svs/nasas-ibex-spacecraft-reveals-new-observations-of-interstellar-matter/",
+   "access": "opened"
   },
   {
    "at": "8/6",
-   "url": "https://apod.nasa.gov/apod/ap241222.html",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/image-article/apod-2024-december-22-the-local-fluff/",
+   "access": "opened"
   },
   {
    "at": "8/7",
    "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "access": "opened"
+  },
+  {
+   "at": "8/7",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/",
+   "access": "opened"
+  },
+  {
+   "at": "9/1",
+   "calc": "our own transition"
   },
   {
    "at": "9/2",
-   "url": "https://science.nasa.gov/blogs/voyager/",
-   "access": "search excerpt"
+   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "access": "opened"
+  },
+  {
+   "at": "9/2",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
+   "access": "opened"
   },
   {
    "at": "9/3",
-   "url": "https://science.nasa.gov/blogs/voyager/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
+   "access": "opened"
+  },
+  {
+   "at": "9/3",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/",
+   "access": "opened"
   },
   {
    "at": "9/4",
    "url": "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
-   "access": "search excerpt"
+   "access": "opened"
+  },
+  {
+   "at": "9/4",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/",
+   "access": "opened"
+  },
+  {
+   "at": "9/4",
+   "calc": "10 instruments, seven shut off by 2025, the eighth on 17 April 2026 = two left"
+  },
+  {
+   "at": "9/5",
+   "url": "https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/",
+   "access": "opened"
   },
   {
    "at": "9/5",
    "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
-   "access": "search excerpt"
+   "access": "opened"
   },
   {
    "at": "9/6",
    "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
-   "access": "search excerpt"
+   "access": "opened"
   },
   {
    "at": "9/6",
-   "calc": "2 x 1 light day"
-  },
-  {
-   "at": "9/7",
-   "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/",
+   "access": "opened"
   },
   {
    "at": "9/7",
    "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
-   "access": "search excerpt"
+   "access": "opened"
   },
   {
    "at": "9/7",
-   "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-returns-science-data-to-earth-again/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
+   "access": "opened"
   },
   {
    "at": "10/1",
-   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+   "access": "opened"
   },
   {
    "at": "10/2",
-   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+   "access": "opened"
   },
   {
    "at": "10/3",
-   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/solar-system/oort-cloud/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "10/3",
+   "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+   "access": "opened"
   },
   {
    "at": "10/4",
-   "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+   "access": "opened"
   },
   {
    "at": "10/5",
-   "calc": "our own image"
+   "calc": "our own picture"
   },
   {
    "at": "10/6",
-   "calc": "summary of the chapters above"
+   "url": "https://ntrs.nasa.gov/api/citations/20250006764/downloads/Fraternale_2024_ApJL_974_L15.pdf",
+   "access": "opened"
+  },
+  {
+   "at": "10/6",
+   "url": "https://arxiv.org/pdf/2208.11804",
+   "access": "opened"
+  },
+  {
+   "at": "10/6",
+   "url": "https://arxiv.org/pdf/2105.04000",
+   "access": "opened"
+  },
+  {
+   "at": "10/6",
+   "url": "https://arxiv.org/html/2602.10446v2",
+   "access": "opened"
   },
   {
    "at": "10/7",
-   "url": "https://science.nasa.gov/blogs/voyager/",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/",
+   "access": "opened"
   },
   {
    "at": "10/8",
-   "calc": "nothing out there slows it in any meaningful way; modern humans are about 300,000 years old"
+   "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+   "access": "opened"
+  },
+  {
+   "at": "10/8",
+   "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+   "access": "opened"
+  },
+  {
+   "at": "10/8",
+   "calc": "30,000 years to pass the Oort cloud"
   },
   {
    "at": "10/9",
-   "url": "https://arxiv.org/abs/2105.04000",
-   "access": "search excerpt"
+   "url": "https://science.nasa.gov/science-research/planetary-science/01nov_ismsounds/",
+   "access": "opened"
+  },
+  {
+   "at": "10/9",
+   "url": "https://www.nasa.gov/science-research/heliophysics/as-nasas-voyager-1-surveys-interstellar-space-its-density-measurements-are-making-waves/",
+   "access": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-23",
-  "pass": 1,
-  "note": "Written from search excerpts: no source page could be opened from the build session. A second session must open every url in evidence before this is made. Voyager 1 status as of 23 December 2026: NASA (22 December) says science data is back since 19 December, the third computer still has to be read out and the clock still has to be set right in early 2027. Read the newest posts on https://science.nasa.gov/blogs/voyager/ again right before this is made, and correct chapters 6, 9 and 10 if anything changed."
+  "pass": 2,
+  "by": "second session, not the writer: every page in evidence read on 2026-12-23, among them all six Voyager posts of 2026 up to 22 December",
+  "changed": [
+   "1/5: was \"The distance is about sixteen billion miles. And it grows by roughly 38,000 miles every hour.\"",
+   "2/11: was \"In March 2012 the Sun threw out a huge burst of energy. Thirteen months later, it reached Voyager.\"",
+   "2/12: was \"The burst made the gas around the spacecraft ring like a bell. And from the pitch, you can work out how thick the gas is.\"",
+   "2/13: was \"It was about 40 times denser than inside the bubble. Voyager was not in the Sun's wind any more. It was out in the space between the stars.\"",
+   "3/5: was \"Out there, it is almost unbelievably thin. In the latest measurements there are about 147 electrons in every litre of space.\"",
+   "3/8: was \"Now spread it out until it is as thin as the plasma around Voyager. It would fill a cube 275 miles on each side.\"",
+   "4/3: was \"In 2021 a student at Cornell University, Stella Ocker, looked more closely at the old data.\"",
+   "4/4: was \"Under the storms she found something faint. A steady, narrow tone, always there, going on for years.\"",
+   "4/5: was \"It was the plasma itself, trembling. Not because of the Sun. Just by being there.\"",
+   "4/6: was \"Her team compared the solar storms to lightning in a thunderstorm, and the quiet signal to a gentle rain.\"",
+   "5/3: was \"It found the plasma just outside the bubble at somewhere between 30,000 and 50,000 degrees Celsius.\"",
+   "5/4: was \"That is several times hotter than the surface of the Sun.\"",
+   "5/6: was \"Think of the sparks from a sparkler. Each one is over a thousand degrees, but it barely stings, because it is so tiny.\"",
+   "5/8: was \"In fact Voyager's problem is the opposite. It is so cold that the team has to choose which heaters it can still afford.\"",
+   "6/4: was \"The team expected this field to be calm. It is not.\"",
+   "6/8: was \"Some of these waves send a warning ahead. Bursts of fast electrons race along the magnetic field and arrive days before the wave itself.\"",
+   "7/3: was \"When Voyager left the bubble, their number jumped to the highest level of its whole journey.\"",
+   "8/4: was \"And the Sun is inside that cloud as well, pulling the planets along with it. So are you, right now.\"",
+   "8/5: was \"Our bubble pushes the fluff aside, the way a boat pushes water, so very little of it ever reaches us here on Earth.\"",
+   "8/7: was \"Voyager is our only way, together with its twin, to put a hand out of the window and feel it.\"",
+   "9/4: was \"Of the ten it was launched with, only two were still working in 2026. The one that feels the magnetic field, and the one that hears the plasma.\"",
+   "9/6: was \"The team worked out a fix, a restart of one old computer. Then they had to wait two days to find out if it had worked.\"",
+   "10/8: was \"But it will keep flying through it. For longer than there have been people to wonder about it.\"",
+   "hook: was \"Voyager 1 is flying through a thin, hot cloud of electric gas between the stars. It has no camera running, and yet it knows this, because the gas makes a sound. So let us go one light day from home and look at what is really out there, from the hum to the magnetic wind.\""
+  ],
+  "note": "NASA's newest Voyager post on 23 December 2026 is the one of 22 December: science data is back since 19 December, the memory readout of the third computer still has to follow and the clocks are to be set right in early 2027. The script says nothing about those open points, so it stays true unless Voyager fails or an instrument changes: look at https://science.nasa.gov/blogs/voyager/ once more before this is made (chapters 6, 9 and 10). The papers of Kurth 2024, Burlaga 2021, Richardson 2019 and Gurnett 2021 and the Cornell and Iowa releases could not be opened: their numbers are used only where an opened paper repeats them; the quote about lightning and gentle rain and the 30,000 to 50,000 degrees were cut."
  }
 }
