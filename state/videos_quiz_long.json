@@ -7,14 +7,14 @@
    "voice": "bm_george",
    "theme": "2",
    "format": "longform_native",
-   "thumb_style": "frame",
+   "thumb_style": "quiz_grid",
    "lq_len": "std",
    "slot": "12-17"
   },
   "fp": null,
   "title": "49 Trivia Questions - Can You Beat the Average Score? | General Knowledge Quiz #1",
   "alt_title": "How Many of These 49 Questions Can You Answer? | General Knowledge Quiz #1",
-  "thumb_set": "2026-12-21",
+  "thumb_set": "2026-12-23",
   "views": 15,
   "reward": 4.22,
   "avg_s": 262.0,
@@ -23,7 +23,8 @@
    "NO_LINK_OTHER": 2,
    "RELATED_VIDEO": 13
   },
-  "watch_min": 67.0
+  "watch_min": 67.0,
+  "thumb_round": 2
  },
  {
   "id": "9BgcRsURKWA",
