@@ -1,0 +1,526 @@
+{
+ "geography-01": {
+  "pick": "Antarctica",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "da50f6827e38",
+  "date": "2026-12-22",
+  "q": "Which continent has no countries on it?"
+ },
+ "geography-02": {
+  "pick": "Istanbul",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "bcd73cf53af7",
+  "date": "2026-12-22",
+  "q": "Which famous city sits on two continents?"
+ },
+ "geography-03": {
+  "pick": "Nile",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "8abf0d0072a1",
+  "date": "2026-12-22",
+  "q": "Which river do nearly all Egyptians live close to?"
+ },
+ "geography-04": {
+  "pick": "Alaska",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "eaaee69eb177",
+  "date": "2026-12-22",
+  "q": "Which US state is closest to Russia?"
+ },
+ "geography-05": {
+  "pick": "The equator",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The prime meridian is only a half circle running pole to pole, so it does not compete.",
+  "hash": "e55199a3a412",
+  "date": "2026-12-22",
+  "q": "Which line circles the middle of the Earth?"
+ },
+ "geography-06": {
+  "pick": "Panama Canal",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "daa4324cf6af",
+  "date": "2026-12-22",
+  "q": "Which canal joins the Atlantic and Pacific oceans?"
+ },
+ "geography-07": {
+  "pick": "Dead Sea",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Technically a salt lake, but the name makes the question fair.",
+  "hash": "5217abab42d0",
+  "date": "2026-12-22",
+  "q": "In which sea do swimmers float without even trying?"
+ },
+ "geography-08": {
+  "pick": "Australia",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6bf0c8fb8cb1",
+  "date": "2026-12-22",
+  "q": "Which country shares its name with a whole continent?"
+ },
+ "geography-09": {
+  "pick": "Greenland",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "86b6baef8842",
+  "date": "2026-12-22",
+  "q": "What is the world's largest island?"
+ },
+ "geography-10": {
+  "pick": "Netherlands",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "About 26% is below sea level, so the premise holds.",
+  "hash": "6bcfc099ad3c",
+  "date": "2026-12-22",
+  "q": "A quarter of which country lies below sea level?"
+ },
+ "geography-11": {
+  "pick": "Japan",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "74fc101f71a4",
+  "date": "2026-12-22",
+  "q": "Mount Fuji is in which country?"
+ },
+ "geography-12": {
+  "pick": "Indian Ocean",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d163212e4ed9",
+  "date": "2026-12-22",
+  "q": "Which ocean lies between Africa and Australia?"
+ },
+ "geography-13": {
+  "pick": "Venice",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Refers to the historic centre; the mainland part of the municipality (Mestre) has cars and buses.",
+  "hash": "8f34fedabfc5",
+  "date": "2026-12-22",
+  "q": "Which Italian city uses boats instead of cars and buses?"
+ },
+ "geography-14": {
+  "pick": "Canada",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0bb4902a676f",
+  "date": "2026-12-22",
+  "q": "Niagara Falls lies between the US and which country?"
+ },
+ "geography-15": {
+  "pick": "Peru",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ea9565540d95",
+  "date": "2026-12-22",
+  "q": "Machu Picchu is found in which country?"
+ },
+ "geography-16": {
+  "pick": "Chile",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "183130fc820e",
+  "date": "2026-12-22",
+  "q": "Which country is a long, thin strip beside the Pacific Ocean?"
+ },
+ "geography-17": {
+  "pick": "Greece",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6a3e1b4af4ff",
+  "date": "2026-12-22",
+  "q": "Crete and Santorini are islands in which country?"
+ },
+ "geography-18": {
+  "pick": "The Pyrenees",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "261c4e3e371f",
+  "date": "2026-12-22",
+  "q": "Which mountains separate Spain from France?"
+ },
+ "geography-19": {
+  "pick": "Atlantic Ocean",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "743706516e66",
+  "date": "2026-12-22",
+  "q": "Which ocean does the Amazon River flow into?"
+ },
+ "geography-20": {
+  "pick": "Canada",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Counts depend on the minimum lake size, but Canada is the standard answer and leads these options.",
+  "hash": "a204874af0fe",
+  "date": "2026-12-22",
+  "q": "Which country has the most lakes?"
+ },
+ "geography-21": {
+  "pick": "South Africa",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d789f60ee784",
+  "date": "2026-12-22",
+  "q": "Which country completely surrounds Lesotho?"
+ },
+ "geography-22": {
+  "pick": "Saudi Arabia",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "'Without a river' should say 'permanent river', since Saudi Arabia has seasonal wadis. Libya also has no permanent river but is smaller.",
+  "hash": "3e6e4e472d64",
+  "date": "2026-12-22",
+  "q": "What is the largest country in the world without a river?"
+ },
+ "geography-23": {
+  "pick": "Kazakhstan",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "It borders the Caspian Sea but is still classed as landlocked.",
+  "hash": "937f6e3af757",
+  "date": "2026-12-22",
+  "q": "What is the largest landlocked country in the world?"
+ },
+ "geography-24": {
+  "pick": "Antarctica",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Australia is the driest inhabited continent, a common mix-up, but the question does not say 'inhabited'.",
+  "hash": "fd45b981dd6a",
+  "date": "2026-12-22",
+  "q": "What is the driest continent?"
+ },
+ "geography-25": {
+  "pick": "Reykjavik",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Nuuk is slightly farther north overall only if Greenland is counted, but it is not a sovereign country and is not an option.",
+  "hash": "dc4d0f473662",
+  "date": "2026-12-22",
+  "q": "Which city is the northernmost capital of any country?"
+ },
+ "geography-26": {
+  "pick": "Lake Baikal",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c88896039dd3",
+  "date": "2026-12-22",
+  "q": "Which lake is the deepest in the world?"
+ },
+ "geography-27": {
+  "pick": "A tree",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Brazilwood is the standard explanation.",
+  "hash": "13df7eaeef36",
+  "date": "2026-12-22",
+  "q": "What is Brazil named after?"
+ },
+ "geography-28": {
+  "pick": "Venice",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Traditional 'Little Venice' etymology; the similar spelling is a strong hint.",
+  "hash": "71131dded113",
+  "date": "2026-12-22",
+  "q": "Which European city is Venezuela named after?"
+ },
+ "geography-29": {
+  "pick": "One",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Xinjiang time is used locally, but the word 'official' covers this.",
+  "hash": "a64f08666f82",
+  "date": "2026-12-22",
+  "q": "How many official time zones does China use?"
+ },
+ "geography-30": {
+  "pick": "Thailand",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "62868121f393",
+  "date": "2026-12-22",
+  "q": "Which country used to be called Siam?"
+ },
+ "geography-31": {
+  "pick": "Caspian Sea",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Largest by both area and volume. Lake Superior is only the largest freshwater lake by area and Baikal the largest freshwater lake by volume, so neither fits 'inland body of water'.",
+  "hash": "68c3fafcaf91",
+  "date": "2026-12-22",
+  "q": "What is the largest inland body of water in the world?",
+  "history": [
+   {
+    "pick": "Caspian Sea",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": "Lake Superior",
+    "note": "The Caspian's status as a lake is disputed, and Superior is widely cited as the largest freshwater lake by area. Wording such as 'largest inland body of water' would fix it.",
+    "hash": "84e9d7edd31a",
+    "date": "2026-12-22",
+    "q": "What is the largest lake in the world?"
+   }
+  ]
+ },
+ "geography-32": {
+  "pick": "London",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "London is about 51.5°N, Ulaanbaatar about 47.9°N.",
+  "hash": "ea9d744e65b7",
+  "date": "2026-12-22",
+  "q": "Which of these capital cities is the farthest north?"
+ },
+ "geography-33": {
+  "pick": "Indonesia",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "It has land borders on shared islands but is still made up only of islands.",
+  "hash": "47278b205621",
+  "date": "2026-12-22",
+  "q": "What is the largest country made up only of islands?"
+ },
+ "geography-34": {
+  "pick": "A captain in a novel",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Captain Nemo, from Jules Verne.",
+  "hash": "a838bc447b34",
+  "date": "2026-12-22",
+  "q": "Point Nemo, the ocean spot farthest from land, is named after whom?"
+ },
+ "geography-35": {
+  "pick": "Under the ocean",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Denmark Strait cataract. Viewers may think of Angel Falls (South America) as the tallest on land, but the question says 'on Earth' and 'largest'.",
+  "hash": "0bd000b3a056",
+  "date": "2026-12-22",
+  "q": "Where is the largest waterfall on Earth?"
+ },
+ "geography-36": {
+  "pick": "Maine",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b1eb2174ea5e",
+  "date": "2026-12-22",
+  "q": "Which US state is closest to Africa?"
+ },
+ "geography-37": {
+  "pick": "Tanzania",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "f2be928cd948",
+  "date": "2026-12-22",
+  "q": "Mount Kilimanjaro is in which country?"
+ },
+ "geography-38": {
+  "pick": "Sudan",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "09c234d5ff06",
+  "date": "2026-12-22",
+  "q": "Which country has more ancient pyramids than Egypt?"
+ },
+ "geography-39": {
+  "pick": "Equatorial Guinea",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The equator passes between its mainland and Annobón island, crossing only its waters.",
+  "hash": "9ad9de3a2bd2",
+  "date": "2026-12-22",
+  "q": "Which of these countries has no land on the equator?"
+ },
+ "geography-40": {
+  "pick": "Kiribati",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Fiji crosses the 180° meridian but lies entirely in the south.",
+  "hash": "380d5134f4b7",
+  "date": "2026-12-22",
+  "q": "Which country lies in all four hemispheres?"
+ },
+ "geography-41": {
+  "pick": "Uzbekistan",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Relies on Kazakhstan and Turkmenistan counting as landlocked despite the Caspian, which is standard.",
+  "hash": "5e2b4e45703c",
+  "date": "2026-12-22",
+  "q": "Which country is surrounded only by landlocked countries?"
+ },
+ "geography-42": {
+  "pick": "Cape Agulhas",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7880127d096f",
+  "date": "2026-12-22",
+  "q": "What is the southernmost point of Africa?"
+ },
+ "geography-43": {
+  "pick": "Chimborazo",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7bfa8f574aa2",
+  "date": "2026-12-22",
+  "q": "Which mountain's peak is farthest from the center of the Earth?"
+ },
+ "geography-44": {
+  "pick": "Prawn",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "From the Portuguese 'Rio dos Camarões'; also translated as 'shrimp'.",
+  "hash": "3a7ac783d13c",
+  "date": "2026-12-22",
+  "q": "Which sea creature gave Cameroon its name?"
+ },
+ "geography-45": {
+  "pick": "Denmark",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Hans Island split, via Greenland. [fix pass, separate Claude process that saw only the blind print]",
+  "hash": "3693cbb00af5",
+  "date": "2026-12-22",
+  "q": "Besides the US, which country has a land border with Canada?",
+  "history": [
+   {
+    "pick": "Denmark",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "Through the division of Hans Island between Canada and Greenland, part of the Danish realm.",
+    "hash": "adb9b8b43806",
+    "date": "2026-12-22",
+    "q": "Which country gained a land border with Canada in 2022?"
+   }
+  ]
+ },
+ "geography-46": {
+  "pick": "Baku",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "About 28 m below sea level.",
+  "hash": "ba301686897f",
+  "date": "2026-12-22",
+  "q": "Which capital city is the lowest in the world?"
+ },
+ "geography-47": {
+  "pick": "Capital city",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Some viewers may recall 'white' from the older name Akmola, but that is a different name.",
+  "hash": "92e1040c4a9a",
+  "date": "2026-12-22",
+  "q": "What does Astana, the name of a city in Kazakhstan, mean?"
+ },
+ "geography-48": {
+  "pick": "Namibia",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Named after the Namib; the similar spelling is a hint.",
+  "hash": "d5652fe1583e",
+  "date": "2026-12-22",
+  "q": "Which country is named after a desert?"
+ },
+ "geography-49": {
+  "pick": "Mali",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "144cd19e468d",
+  "date": "2026-12-22",
+  "q": "Timbuktu is a real city in which country?"
+ },
+ "geography-50": {
+  "pick": "Georgia",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The caves are in Abkhazia, a breakaway region internationally recognised as part of Georgia. The ranking could change with new exploration.",
+  "hash": "daed7667d9ab",
+  "date": "2026-12-22",
+  "q": "Which country has the world's four deepest known caves?"
+ }
+}

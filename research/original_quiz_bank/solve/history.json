@@ -1,0 +1,514 @@
+{
+ "history-01": {
+  "pick": "Emus",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The Great Emu War.",
+  "hash": "e74cf782ad0e",
+  "date": "2026-12-22",
+  "q": "What did Australia's army fight with machine guns in 1932?"
+ },
+ "history-02": {
+  "pick": "A volcanic eruption",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Mount Vesuvius.",
+  "hash": "267920d27451",
+  "date": "2026-12-22",
+  "q": "What buried the Roman city of Pompeii in the year 79?"
+ },
+ "history-03": {
+  "pick": "Greek soldiers",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c22424cc2d5e",
+  "date": "2026-12-22",
+  "q": "What was hidden inside the legendary Trojan Horse?"
+ },
+ "history-04": {
+  "pick": "Tea",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Boston Tea Party.",
+  "hash": "c84881f0ea75",
+  "date": "2026-12-22",
+  "q": "What did angry colonists dump into Boston Harbor in 1773?"
+ },
+ "history-05": {
+  "pick": "Stale urine",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Fullers used its ammonia for cleaning.",
+  "hash": "9e0706357783",
+  "date": "2026-12-22",
+  "q": "What did ancient Romans use to help wash their clothes?"
+ },
+ "history-06": {
+  "pick": "Molasses",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Great Molasses Flood.",
+  "hash": "4f077de2127b",
+  "date": "2026-12-22",
+  "q": "What sticky liquid flooded a Boston neighborhood in 1919?"
+ },
+ "history-07": {
+  "pick": "The Berlin Wall opened",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Schabowski's press conference. The year alone rules out the other options, which date to 1990-1991.",
+  "hash": "9b452eeaf37b",
+  "date": "2026-12-22",
+  "q": "What happened after a spokesman's press conference mix-up in 1989?"
+ },
+ "history-08": {
+  "pick": "Dried herbs",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0ac31ff4f81e",
+  "date": "2026-12-22",
+  "q": "What did plague doctors stuff into their beaked masks?"
+ },
+ "history-09": {
+  "pick": "Cats",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The other animals were mummified too, but for other gods.",
+  "hash": "71983d98eafd",
+  "date": "2026-12-22",
+  "q": "Which animals were mummified for the Egyptian goddess Bastet?"
+ },
+ "history-10": {
+  "pick": "The Eiffel Tower",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Victor Lustig. Con men also 'sold' the Brooklyn Bridge and reputedly Big Ben, but the 1925 scrap sale is specific to the Eiffel Tower.",
+  "hash": "32f62923a91a",
+  "date": "2026-12-22",
+  "q": "Which landmark did a con man \"sell\" for scrap in 1925?"
+ },
+ "history-11": {
+  "pick": "Mona Lisa",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The other paintings are not associated with the Louvre.",
+  "hash": "e3db4dd83081",
+  "date": "2026-12-22",
+  "q": "Which famous painting was stolen from the Louvre in 1911?"
+ },
+ "history-12": {
+  "pick": "Nothing at all",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Charioteers wore tunics and some runners raced in armor, but 'usually' covers this.",
+  "hash": "5775b29125d7",
+  "date": "2026-12-22",
+  "q": "What did athletes usually wear at the ancient Greek Olympics?"
+ },
+ "history-13": {
+  "pick": "Horned helmets",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "acd861a795d4",
+  "date": "2026-12-22",
+  "q": "Which of these did real Vikings probably never use?"
+ },
+ "history-14": {
+  "pick": "Tulips",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Tulip mania.",
+  "hash": "93e7adfcc3a7",
+  "date": "2026-12-22",
+  "q": "Which flower bulbs sold for wild prices in 1630s Holland?"
+ },
+ "history-15": {
+  "pick": "Pigeons",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "581adc2b8807",
+  "date": "2026-12-22",
+  "q": "Which birds carried army messages in World War One?"
+ },
+ "history-16": {
+  "pick": "A bakery",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Thomas Farriner's bakery on Pudding Lane.",
+  "hash": "784b8583c1ef",
+  "date": "2026-12-22",
+  "q": "Where did the Great Fire of London start in 1666?"
+ },
+ "history-17": {
+  "pick": "Alcohol sales",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Prohibition.",
+  "hash": "42eb516cc6df",
+  "date": "2026-12-22",
+  "q": "What did the United States ban nationwide in 1920?"
+ },
+ "history-18": {
+  "pick": "Dance",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Dancing plague of 1518.",
+  "hash": "c07d5e00f3bf",
+  "date": "2026-12-22",
+  "q": "What did crowds in Strasbourg do for weeks in 1518?"
+ },
+ "history-19": {
+  "pick": "Pineapple",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Pineapples were costly status symbols and were reportedly rented as table centrepieces.",
+  "hash": "ea6c8331caf6",
+  "date": "2026-12-22",
+  "q": "Which fruit did people in Georgian Britain rent for dinner parties?",
+  "history": [
+   {
+    "pick": "Pineapple",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "",
+    "hash": "3cde92802758",
+    "date": "2026-12-22",
+    "q": "Which fruit did people in 1700s Britain rent for dinner parties?"
+   }
+  ]
+ },
+ "history-20": {
+  "pick": "Britain",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Anglo-Zanzibar War.",
+  "hash": "a331b83aece8",
+  "date": "2026-12-22",
+  "q": "Which country fought an 1896 war with Zanzibar lasting under an hour?"
+ },
+ "history-21": {
+  "pick": "Ear",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "War of Jenkins' Ear.",
+  "hash": "f7f87c12229d",
+  "date": "2026-12-22",
+  "q": "Which body part gave a 1739 British war with Spain its name?"
+ },
+ "history-22": {
+  "pick": "Cat",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Project Acoustic Kitty.",
+  "hash": "d8d0db0dfabf",
+  "date": "2026-12-22",
+  "q": "Which animal did the CIA wire for sound in the 1960s?"
+ },
+ "history-23": {
+  "pick": "Stop counterfeit money",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Presidential protection came later.",
+  "hash": "f72b6207a9d4",
+  "date": "2026-12-22",
+  "q": "What was the US Secret Service first created to do in 1865?"
+ },
+ "history-24": {
+  "pick": "Fanta",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Sprite also has West German origins, but from 1959, not the Nazi era.",
+  "hash": "b871e6847557",
+  "date": "2026-12-22",
+  "q": "Which soft drink was invented in Nazi Germany?"
+ },
+ "history-25": {
+  "pick": "A corpse",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Cadaver Synod, trying the body of Pope Formosus.",
+  "hash": "86934979fc36",
+  "date": "2026-12-22",
+  "q": "What did Pope Stephen VI put on trial in 897?"
+ },
+ "history-26": {
+  "pick": "A pig",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The sow of Falaise.",
+  "hash": "118ca1572a73",
+  "date": "2026-12-22",
+  "q": "Which animal was tried and hanged in Falaise, France, in 1386?"
+ },
+ "history-27": {
+  "pick": "Australia",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Harold Holt.",
+  "hash": "a9a7987a2c0a",
+  "date": "2026-12-22",
+  "q": "Which country's prime minister vanished while swimming in 1967?"
+ },
+ "history-28": {
+  "pick": "Britain",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Switch to the Gregorian calendar. The other three countries had switched in 1582.",
+  "hash": "42fc34bc56b0",
+  "date": "2026-12-22",
+  "q": "Which country jumped from September 2 to September 14 in 1752?"
+ },
+ "history-29": {
+  "pick": "A penguin",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Nils Olav, a king penguin.",
+  "hash": "d9ef972b8e4b",
+  "date": "2026-12-22",
+  "q": "Which animal at Edinburgh Zoo did Norway knight in 2008?"
+ },
+ "history-30": {
+  "pick": "A bear",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Wojtek.",
+  "hash": "417329c1abd4",
+  "date": "2026-12-22",
+  "q": "Which animal did Polish soldiers enlist in World War Two?"
+ },
+ "history-31": {
+  "pick": "A terrible stink",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The Great Stink.",
+  "hash": "62d8ad7b52a2",
+  "date": "2026-12-22",
+  "q": "What pushed Britain's Parliament to fix the Thames in 1858?"
+ },
+ "history-32": {
+  "pick": "Beer",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "London Beer Flood.",
+  "hash": "b55a59797b07",
+  "date": "2026-12-22",
+  "q": "What flooded a London neighborhood and killed eight in 1814?"
+ },
+ "history-33": {
+  "pick": "Bats",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Project X-Ray. The British exploding-rat plan was a different scheme and not a firebomb carrier test by the US.",
+  "hash": "b911b3d3d18e",
+  "date": "2026-12-22",
+  "q": "Which animals did the US test as firebomb carriers in the 1940s?"
+ },
+ "history-34": {
+  "pick": "Wake people for work",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The name hints at the answer, but not unfairly.",
+  "hash": "8a7c0d46a872",
+  "date": "2026-12-22",
+  "q": "What were Britain's \"knocker-ups\" paid to do?"
+ },
+ "history-35": {
+  "pick": "Green",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Scheele's green and Paris green.",
+  "hash": "ef756594d91f",
+  "date": "2026-12-22",
+  "q": "Which Victorian dress color came from mixing copper and arsenic?"
+ },
+ "history-36": {
+  "pick": "Egyptian mummies",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Mummy brown.",
+  "hash": "139270cf9c0d",
+  "date": "2026-12-22",
+  "q": "What was ground up to make a brown paint for Victorian artists?"
+ },
+ "history-37": {
+  "pick": "His horse",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Incitatus.",
+  "hash": "d0b3dae051a3",
+  "date": "2026-12-22",
+  "q": "What did Emperor Caligula reportedly want to make a consul?"
+ },
+ "history-38": {
+  "pick": "He said it was too low",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Per Plutarch, he told the pirates to ask for 50 talents instead of 20.",
+  "hash": "93413dee7896",
+  "date": "2026-12-22",
+  "q": "How did Julius Caesar react to the ransom his kidnappers set?"
+ },
+ "history-39": {
+  "pick": "The first Moon landing",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "About 2,000 years after her, versus roughly 2,500 years before her for the Great Pyramid.",
+  "hash": "b34fc20761c9",
+  "date": "2026-12-22",
+  "q": "Which event was closest in time to Cleopatra's life?"
+ },
+ "history-40": {
+  "pick": "Teaching at Oxford",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Teaching is attested by 1096. The other options date to the 1300s and 1400s.",
+  "hash": "04cffab3bc81",
+  "date": "2026-12-22",
+  "q": "Which of these already existed in the year 1100?"
+ },
+ "history-41": {
+  "pick": "Sticky rice",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ec6257e8aff2",
+  "date": "2026-12-22",
+  "q": "Which food strengthened the mortar in parts of the Great Wall?"
+ },
+ "history-42": {
+  "pick": "In a car",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1288b46714c9",
+  "date": "2026-12-22",
+  "q": "How did Fred Lorz cover part of the 1904 Olympic marathon?"
+ },
+ "history-43": {
+  "pick": "Bird droppings",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Guano Islands Act.",
+  "hash": "0feb285fa3ed",
+  "date": "2026-12-22",
+  "q": "What could Americans claim islands for under an 1856 law?"
+ },
+ "history-44": {
+  "pick": "Indonesia",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Mount Tambora, which erupted in 1815 in what is now Indonesia.",
+  "hash": "748dade1416d",
+  "date": "2026-12-22",
+  "q": "Where was the volcano behind 1816's \"year without a summer\"?"
+ },
+ "history-45": {
+  "pick": "A fake Paris",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "45cde63503f9",
+  "date": "2026-12-22",
+  "q": "What did France start building in 1918 to fool German bombers?"
+ },
+ "history-46": {
+  "pick": "Radar",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Airborne interception radar. The question would be clearer if it said British or RAF pilots.",
+  "hash": "5a90aa7c6ffc",
+  "date": "2026-12-22",
+  "q": "WWII pilots' night hits were credited to carrots. What really helped?"
+ },
+ "history-47": {
+  "pick": "El Salvador",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a53a678776e6",
+  "date": "2026-12-22",
+  "q": "Which country fought Honduras in the 1969 \"Football War\"?"
+ },
+ "history-48": {
+  "pick": "Sunlight on clouds",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The Petrov incident. The rising Moon caused a US false alarm in 1960, not this one.",
+  "hash": "c068918d09da",
+  "date": "2026-12-22",
+  "q": "What did a Soviet warning system mistake for missiles in 1983?"
+ },
+ "history-49": {
+  "pick": "Beer and bread",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Jars for beer and bread were found in the workers' tombs.",
+  "hash": "8a3eafe196ff",
+  "date": "2026-12-22",
+  "q": "What was left in Giza pyramid builders' tombs for the afterlife?"
+ },
+ "history-50": {
+  "pick": "A wheel of cheese",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "About 1,400 pounds of cheddar.",
+  "hash": "583afdf96bd0",
+  "date": "2026-12-22",
+  "q": "What giant food did President Andrew Jackson serve guests in 1837?"
+ }
+}

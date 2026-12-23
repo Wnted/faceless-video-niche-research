@@ -1,0 +1,620 @@
+{
+ "geography-01": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/antarctica/ay.json",
+  "evidence": "\"56 countries have signed the 1959 Antarctic Treaty\"; as of December 2024 there are 58 member nations; the treaty \"prohibits any measures of a military nature, such as the establishment of military bases and fortifications\".",
+  "note": "[raw Factbook file read]",
+  "hash": "a6c8923db917",
+  "date": "2026-12-22",
+  "q": "Which continent has no countries on it?"
+ },
+ "geography-02": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+  "evidence": "\"the 3% of Turkish territory north of the Straits lies in Europe\"; \"Istanbul, which straddles the Bosporus, is the only metropolis in the world located on two continents\".",
+  "note": "[raw Factbook file read]",
+  "hash": "acb14b0b4c21",
+  "date": "2026-12-22",
+  "q": "Which famous city sits on two continents?"
+ },
+ "geography-03": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/eg.json",
+  "evidence": "\"approximately 95% of the population lives within 20 km (12 mi) of the Nile River and its delta; vast areas of the country remain sparsely populated or uninhabited\"; climate is \"desert; hot, dry summers\".",
+  "note": "[raw Factbook file read]",
+  "hash": "82c2ec3b50d6",
+  "date": "2026-12-22",
+  "q": "Which river do nearly all Egyptians live close to?"
+ },
+ "geography-04": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://earthobservatory.nasa.gov/images/91638/yesterday-and-tomorrow-islands",
+  "evidence": "NASA Earth Observatory: just 3.8 kilometers (2.4 miles) separate Big Diomede Island (Russia) and Little Diomede Island (U.S.).",
+  "note": "Same NASA article as the given source; the search returned it at this address. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "fd8c40a3da80",
+  "date": "2026-12-22",
+  "q": "Which US state is closest to Russia?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://earthobservatory.nasa.gov/images/91638/yesterday-and-tomorrow-islands",
+    "evidence": "NASA Earth Observatory: just 3.8 kilometers (2.4 miles) separate Big Diomede Island (Russia) and Little Diomede Island (U.S.).",
+    "note": "Same NASA article as the given source; the search returned it at this address.",
+    "hash": "8b23ba291271",
+    "date": "2026-12-22",
+    "q": "Which US state is closest to Russia?"
+   }
+  ]
+ },
+ "geography-05": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ec.json",
+  "evidence": "\"the name is the Spanish word for \\\"equator,\\\" referring to its geographic position\"; Ecuador is located \"at the Equator\".",
+  "note": "[raw Factbook file read]",
+  "hash": "ae5dbadf32a8",
+  "date": "2026-12-22",
+  "q": "Which line circles the middle of the Earth?"
+ },
+ "geography-06": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://pancanal.com/en/design-of-the-locks/",
+  "evidence": "Panama Canal Authority: Gatun Locks has three steps or pairs of chambers, Pedro Miguel one and Miraflores two. Another result on the same site gives the lift to the lake as 26 m, about 85 feet.",
+  "note": "The 85-foot (26 m) figure came from the combined search summary for pancanal.com, not clearly from this exact page.",
+  "hash": "336857161223",
+  "date": "2026-12-22",
+  "q": "Which canal joins the Atlantic and Pacific oceans?"
+ },
+ "geography-07": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/jo.json",
+  "evidence": "Dead Sea is an \"endorheic hypersaline lake; 9.6 times saltier than the ocean; lake shore is 431 meters below sea level\"; it is \"the lowest point in Asia\".",
+  "note": "The passages read do not mention effortless floating; it is well known to be true and follows from the extreme salinity. [raw Factbook file read]",
+  "hash": "6ed5ad851b0b",
+  "date": "2026-12-22",
+  "q": "In which sea do swimmers float without even trying?"
+ },
+ "geography-08": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/as.json",
+  "evidence": "\"world's smallest continent but sixth-largest country; the largest country in Oceania ... and the largest country without land borders\".",
+  "note": "[raw Factbook file read]",
+  "hash": "7713e9ab865a",
+  "date": "2026-12-22",
+  "q": "Which country shares its name with a whole continent?"
+ },
+ "geography-09": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/gl.json",
+  "evidence": "\"Greenland, the world's largest island, is about 80% ice capped\"; ice sheet covers \"about 79% of the island\"; \"sparse population confined to small settlements along coast\".",
+  "note": "[raw Factbook file read]",
+  "hash": "6d0c909bb95d",
+  "date": "2026-12-22",
+  "q": "What is the world's largest island?"
+ },
+ "geography-10": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/nl.json",
+  "evidence": "\"about a quarter of the country lies below sea level\"; highest point is \"Mount Scenery (on the island of Saba in the Caribbean, now considered an integral part of the Netherlands...)\".",
+  "note": "[raw Factbook file read]",
+  "hash": "6abb65fcfdfb",
+  "date": "2026-12-22",
+  "q": "A quarter of which country lies below sea level?"
+ },
+ "geography-11": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.nippon.com/en/japan-data/h01615/",
+  "evidence": "Nippon.com reports that the Geospatial Information Authority of Japan's first recount in 36 years put the number of islands at 14,125, up from 6,852, due to better surveying technology rather than newly discovered islands.",
+  "note": "The given source supports the island recount in the why line, not the location of Mount Fuji. That was confirmed by a separate search: Japan's highest peak, on the Shizuoka/Yamanashi border (https://www.japan.travel/en/fuji-guide/mt-fuji-more-than-a-mountain/). No other option is defensible.",
+  "hash": "b583ad285b80",
+  "date": "2026-12-22",
+  "q": "Mount Fuji is in which country?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.nippon.com/en/japan-data/h01615",
+    "evidence": "Headline: \"Japan's Islands Double to 14,125 Following New Survey\"; the earlier count was 6,852, from a 1987 survey.",
+    "note": "URL changed: the given NPR source predates the official release and reports only an expected count of 14,125, while this page covers the result. That Mount Fuji is in Japan was not covered by the search results but is known to be true.",
+    "hash": "07059f59655d",
+    "date": "2026-12-22",
+    "q": "Mount Fuji is in which country?"
+   }
+  ]
+ },
+ "geography-12": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/oceans/xo.json",
+  "evidence": "\"body of water between Africa, the Southern Ocean, Asia, and Australia\"; \"a distinctive annual reversal of surface currents occurs in the northern Indian Ocean\", linked to the southwest and northeast monsoons.",
+  "note": "[raw Factbook file read]",
+  "hash": "3b1b87136720",
+  "date": "2026-12-22",
+  "q": "Which ocean lies between Africa and Australia?"
+ },
+ "geography-13": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://ancientengrtech.wisc.edu/venice/venice-content/",
+  "evidence": "The University of Wisconsin page says Venetian piles were driven through soft sediment into firmer clay, and that the oxygen-free environment around the submerged pilings stopped fungi from rotting the wood.",
+  "note": "The source excerpt does not cover the lack of cars and buses. A separate search confirmed that no cars are allowed in the centre and that vaporetti fill the bus role (https://www.lonelyplanet.com/articles/getting-around-venice was among the results). Road vehicles do reach Piazzale Roma at the edge of the city, a harmless simplification. Studies show anoxic bacteria still slowly decay the piles, but 'partly' and 'little oxygen' keep the why line accurate. 'Lasted centuries' is not explicitly stated in the source excerpt, but is well established.",
+  "hash": "0861c6f143af",
+  "date": "2026-12-22",
+  "q": "Which Italian city uses boats instead of cars and buses?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://ancientengrtech.wisc.edu/venice/venice-content/",
+    "evidence": "\"Two factors contributed to the preservation of the wood pilings throughout Venice's existence, an anaerobic environment and excessive amount of sediment.\"",
+    "note": "The why line is simplified: the source also credits sediment, and newer research (Ceccato, Simonini and others) shows bacteria slowly decay the piles even without oxygen. Safer wording: 'have lasted centuries partly because so little oxygen reaches them in the mud'. That Venice uses boats instead of cars and buses was not covered by the search results but is known to be true.",
+    "hash": "af6a4316a83a",
+    "date": "2026-12-22",
+    "q": "Which Italian city uses boats instead of cars and buses?"
+   }
+  ]
+ },
+ "geography-14": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.dvidshub.net/news/326866/buffalo-district-recalls-dewatering-american-falls",
+  "evidence": "Army Corps Buffalo District: a cofferdam completed June 12, 1969 diverted water from the American Falls to the Horseshoe Falls for geological surveys, and was removed November 25, 1969.",
+  "note": "Same article as the given source, at its non-printable address. That the falls lie on the US-Canada border was not stated in the search results but is known to be true. [Fix pass: the shipped link is now the page this verdict rests on. Link changed only, page still not opened.]",
+  "hash": "e8ba1d8088c5",
+  "date": "2026-12-22",
+  "q": "Niagara Falls lies between the US and which country?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.dvidshub.net/news/326866/buffalo-district-recalls-dewatering-american-falls",
+    "evidence": "Army Corps Buffalo District: a cofferdam completed June 12, 1969 diverted water from the American Falls to the Horseshoe Falls for geological surveys, and was removed November 25, 1969.",
+    "note": "Same article as the given source, at its non-printable address. That the falls lie on the US-Canada border was not stated in the search results but is known to be true.",
+    "hash": "c1933dcc441a",
+    "date": "2026-12-22",
+    "q": "Niagara Falls lies between the US and which country?"
+   }
+  ]
+ },
+ "geography-15": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.history.com/articles/machu-picchu-construction",
+  "evidence": "History.com: the main walls at Machu Picchu are made without mortar, using stones cut to fit together, though a few small structures at the site do use mortar.",
+  "note": "Keep the word 'main', since the claim would be false for the whole site.",
+  "hash": "8a286692a025",
+  "date": "2026-12-22",
+  "q": "Machu Picchu is found in which country?"
+ },
+ "geography-16": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ci.json",
+  "evidence": "\"Chile is the longest country north-to-south in the world, extending across 39 degrees of latitude\"; it borders the South Pacific Ocean.",
+  "note": "The \"more than a fifth\" comparison is not in the source but is correct arithmetic: 39 of 180 degrees is about 21.7%. [raw Factbook file read]",
+  "hash": "998a32d7b5e5",
+  "date": "2026-12-22",
+  "q": "Which country is a long, thin strip beside the Pacific Ocean?"
+ },
+ "geography-17": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gr.json",
+  "evidence": "Greece entry: Santorini \"has been deemed a Decade Volcano... worthy of study due to its explosive history and close proximity to human populations\"; Kriti (Crete) is listed among Greece's regions.",
+  "note": "[raw Factbook file read]",
+  "hash": "91820cc8a003",
+  "date": "2026-12-22",
+  "q": "Crete and Santorini are islands in which country?"
+ },
+ "geography-18": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/an.json",
+  "evidence": "Andorra's location: \"Southwestern Europe, Pyrenees mountains, on the border between France and Spain\"; landlocked, with borders of France 55 km and Spain 63 km.",
+  "note": "[raw Factbook file read]",
+  "hash": "2f3efb7d911a",
+  "date": "2026-12-22",
+  "q": "Which mountains separate Spain from France?"
+ },
+ "geography-19": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/pe.json",
+  "evidence": "The Amazon is listed under \"Atlantic Ocean drainage\"; a remote slope of Nevado Mismi, a 5,316-m peak in Peru, \"is the ultimate source of the Amazon River\"; length 6,400 km, with the mouth in Brazil.",
+  "note": "Unverified in the source: that the headwaters lie near the opposite (Pacific) coast and that the river crosses nearly the whole continent. Both are true from general knowledge. [raw Factbook file read]",
+  "hash": "aaefd5d83d7f",
+  "date": "2026-12-22",
+  "q": "Which ocean does the Amazon River flow into?"
+ },
+ "geography-20": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+  "evidence": "\"Canada has at least 2 million and possibly over 3 million lakes, more than all other countries combined\"",
+  "note": "[raw Factbook file read]",
+  "hash": "f9332d6b5810",
+  "date": "2026-12-22",
+  "q": "Which country has the most lakes?"
+ },
+ "geography-21": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/lt.json",
+  "evidence": "Lesotho is \"an enclave of South Africa\", \"landlocked, surrounded by South Africa\"; lowest point: \"junction of the Orange and Makhaleng Rivers 1,400 m\".",
+  "note": "[raw Factbook file read]",
+  "hash": "1a4381e7e4b8",
+  "date": "2026-12-22",
+  "q": "Which country completely surrounds Lesotho?"
+ },
+ "geography-22": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+  "evidence": "\"Saudi Arabia is the largest country in the world without a river\"; water withdrawal is 3.392 + 1.4 + 21.2 billion cubic meters against total renewable water resources of 2.4 billion cubic meters (2022 est.).",
+  "note": "The \"over ten times\" figure is derived, not stated in the source: 25.992 / 2.4 is about 10.8. [raw Factbook file read]",
+  "hash": "a8ac9a074b56",
+  "date": "2026-12-22",
+  "q": "What is the largest country in the world without a river?"
+ },
+ "geography-23": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/kz.json",
+  "evidence": "\"world's largest landlocked country\"; Baikonur Cosmodrome \"is leased and administered by Russia until 2050\" and \"is the site of the World's first successful satellite launch (Sputnik) in 1957\".",
+  "note": "[raw Factbook file read]",
+  "hash": "f717fed2eea0",
+  "date": "2026-12-22",
+  "q": "What is the largest landlocked country in the world?"
+ },
+ "geography-24": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/antarctica/ay.json",
+  "evidence": "\"the coldest, windiest, highest (on average), and driest continent\"; its ice sheet contains \"almost 62% of the world's fresh water\".",
+  "note": "Australia is the driest inhabited continent, but the question does not say inhabited, so Antarctica stands. [raw Factbook file read]",
+  "hash": "fec2465fcceb",
+  "date": "2026-12-22",
+  "q": "What is the driest continent?"
+ },
+ "geography-25": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ic.json",
+  "evidence": "\"Reykjavik is the northernmost national capital in the world; more land covered by glaciers than in all of continental Europe\"",
+  "note": "[raw Factbook file read]",
+  "hash": "e7fdad5ffbc8",
+  "date": "2026-12-22",
+  "q": "Which city is the northernmost capital of any country?"
+ },
+ "geography-26": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json",
+  "evidence": "Lake Baikal, the deepest lake in the world, is estimated to hold one fifth of the world's fresh surface water",
+  "note": "The qualifier \"unfrozen\" is not in the source text, but it is correct and makes the claim more accurate, since ice sheets are excluded from the one-fifth figure. [raw Factbook file read]",
+  "hash": "c5e6fe46e9b1",
+  "date": "2026-12-22",
+  "q": "Which lake is the deepest in the world?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json",
+    "evidence": "\"Lake Baikal, the deepest lake in the world, is estimated to hold one fifth of the world's fresh surface water\"",
+    "note": "The one-fifth figure conventionally refers to unfrozen (liquid) fresh surface water, excluding ice sheets; the wording matches the source, so this is a harmless simplification, though adding \"unfrozen\" would be more precise. [raw Factbook file read]",
+    "hash": "d08680d841b3",
+    "date": "2026-12-22",
+    "q": "Which lake is the deepest in the world?"
+   }
+  ]
+ },
+ "geography-27": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/br.json",
+  "evidence": "the country name derives from the brazil tree that used to grow plentifully along the coast of Brazil and that was used to produce a deep red dye",
+  "note": "[raw Factbook file read]",
+  "hash": "cb3d52aa6350",
+  "date": "2026-12-22",
+  "q": "What is Brazil named after?"
+ },
+ "geography-28": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ve.json",
+  "evidence": "in 1499, the stilt-houses built on Lake Maracaibo reminded explorers Alonso de OJEDA and Amerigo VESPUCCI of buildings in Venice, Italy, and they named the region \"Venezuola,\" meaning \"Little Venice\"",
+  "note": "The source says the houses recalled buildings in Venice and does not mention canals; harmless simplification. [raw Factbook file read]",
+  "hash": "4164e6fc2013",
+  "date": "2026-12-22",
+  "q": "Which European city is Venezuela named after?"
+ },
+ "geography-29": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json",
+  "evidence": "China is the largest country (in terms of area) with just one time zone; before 1949 it was divided into five",
+  "note": "Xinjiang time (UTC+6) is also used locally, but the question and why line both say 'official', so the answer holds. [raw Factbook file read]",
+  "hash": "81d98d4463aa",
+  "date": "2026-12-22",
+  "q": "How many official time zones does China use?"
+ },
+ "geography-30": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/th.json",
+  "evidence": "Conventional short form Thailand, former: Siam; the people's name comes from the Thai word tha, meaning \"to be free\"",
+  "note": "[raw Factbook file read]",
+  "hash": "d09755c92666",
+  "date": "2026-12-22",
+  "q": "Which country used to be called Siam?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/th.json",
+    "evidence": "Former name listed as \"Siam\"; the people's name comes from the Thai word tha, meaning \"to be free\"",
+    "note": "The source supports the 'to be free' etymology, but from background knowledge some linguists instead derive Thai/Tai from a word meaning 'people'. [raw Factbook file read]",
+    "hash": "9e3348fb43cb",
+    "date": "2026-12-22",
+    "q": "Which country used to be called Siam?"
+   }
+  ]
+ },
+ "geography-31": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/world/xx.json",
+  "evidence": "top ten largest natural lakes: Caspian Sea (Azerbaijan, Iran, Kazakhstan, Russia, Turkmenistan) 374,000 sq km; Lake Superior 82,100 sq km; by water volume, the Caspian Sea would still be first",
+  "note": "Unverified in the passages read: that the water is salty. Known to be true (it is brackish, about a third as salty as seawater). [raw Factbook file read]",
+  "hash": "90170b514493",
+  "date": "2026-12-22",
+  "q": "What is the largest inland body of water in the world?"
+ },
+ "geography-32": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/uk.json",
+  "evidence": "London's coordinates are 51 30 N, 0 05 W; climate is temperate; moderated by prevailing southwest winds over the North Atlantic Current",
+  "note": "Latitudes of the other capitals were not checked in a source; from background knowledge Ulaanbaatar is about 47.9 N, Ottawa 45.4 N and Beijing 39.9 N, all south of London. [raw Factbook file read]",
+  "hash": "560dec1d5c65",
+  "date": "2026-12-22",
+  "q": "Which of these capital cities is the farthest north?"
+ },
+ "geography-33": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json",
+  "evidence": "13,466 islands are in the archipelago, of which 922 are permanently inhabited; Indonesia is the world's largest country composed solely of islands",
+  "note": "Other island counts exist (often about 17,000), but 'more than thirteen thousand' is still true. [raw Factbook file read]",
+  "hash": "baf0c4476180",
+  "date": "2026-12-22",
+  "q": "What is the largest country made up only of islands?"
+ },
+ "geography-34": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.history.com/articles/most-remote-place-on-earth-point-nemo",
+  "evidence": "History.com: the name is a nod to Captain Nemo in Jules Verne's 20,000 Leagues Under the Sea, and astronauts passing overhead can be the closest people to you.",
+  "note": "The word 'often' is not confirmed by this source's excerpt, but a spacedaily.com result says the closest humans 'are often the astronauts aboard the International Space Station passing overhead'.",
+  "hash": "e86e65ca1d4a",
+  "date": "2026-12-22",
+  "q": "Point Nemo, the ocean spot farthest from land, is named after whom?"
+ },
+ "geography-35": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://oceanservice.noaa.gov/facts/largest-waterfall.html",
+  "evidence": "NOAA: the Denmark Strait cataract, between Iceland and Greenland, is about 11,500 feet high, against 3,212 feet for the largest waterfall on land; cold water sinks below warmer water.",
+  "note": "The ratio is about 3.6, so 'over three times' holds. The search summary did not show NOAA naming Angel Falls, but 3,212 feet is its known height.",
+  "hash": "db27d29de85e",
+  "date": "2026-12-22",
+  "q": "Where is the largest waterfall on Earth?"
+ },
+ "geography-36": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.sciencealert.com/which-us-state-is-closest-to-africa",
+  "evidence": "ScienceAlert: West Quoddy Head, Maine is about 3,154 miles from El Beddouza, Morocco; Cape Hatteras, North Carolina is about 3,625 miles from Tarfaya, Morocco; Florida's easternmost point is about 4,085 miles from Guerguerat, Western Sahara.",
+  "note": "The Florida figure is measured to Western Sahara, not to Morocco proper; the 'hundreds of miles farther' claim still holds.",
+  "hash": "0bd3f828ecee",
+  "date": "2026-12-22",
+  "q": "Which US state is closest to Africa?"
+ },
+ "geography-37": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/tz.json",
+  "evidence": "Kilimanjaro is the highest point in Africa and one of only three mountain ranges on the continent that has glaciers (the others are Mount Kenya in Kenya and the Ruwenzori Mountains)",
+  "note": "Unverified in the passages read: that it stands close to the equator. Known to be true (about 3 degrees south). [raw Factbook file read]",
+  "hash": "542a97af77a2",
+  "date": "2026-12-22",
+  "q": "Mount Kilimanjaro is in which country?"
+ },
+ "geography-38": {
+  "verdict": "ok",
+  "level": "search_excerpt",
+  "url": "https://www.guinnessworldrecords.com/world-records/779653-most-ancient-pyramids-country",
+  "evidence": "Guinness World Records lists Sudan as having the most ancient pyramids still standing, at least 230 and by some estimates 255, against 120 to 140 in Egypt; they date from the Kushite period and are much smaller with steeper sides.",
+  "note": "",
+  "hash": "fa49857a58a8",
+  "date": "2026-12-22",
+  "q": "Which country has more ancient pyramids than Egypt?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.guinnessworldrecords.com/world-records/779653-most-ancient-pyramids-country",
+    "evidence": "Guinness: at least 230 (some say up to 255) pyramids still stand in Sudan, against 120 to 140 in Egypt; Kushite pyramids were on the whole much smaller and typically had steeper sides.",
+    "note": "URL changed because this page covers both country counts, the size and the steepness. Counts vary: BBC History Magazine estimates perhaps 180 or more in Sudan, still about double its Egypt figure. Not verified by the excerpts: that kings alone built them; queens and nobles also had pyramids, so 'The rulers of Kush' or 'The kingdom of Kush' would be safer.",
+    "hash": "2506071d5aa6",
+    "date": "2026-12-22",
+    "q": "Which country has more ancient pyramids than Egypt?"
+   }
+  ]
+ },
+ "geography-39": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ek.json",
+  "evidence": "despite its name, no part of the equator passes through Equatorial Guinea -- the mainland part of the country is located just north of the equator",
+  "note": "That the equator crosses land in Gabon, Republic of the Congo and Kenya was not checked in a source, but is known to be true. [raw Factbook file read]",
+  "hash": "bb168a0eac81",
+  "date": "2026-12-22",
+  "q": "Which of these countries has no land on the equator?"
+ },
+ "geography-40": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/kr.json",
+  "evidence": "Kiribati is the only country in the world to fall into all four hemispheres (northern, southern, eastern, and western); Kiribati has three time zones: UTC+12, UTC+13 and UTC+14",
+  "note": "[raw Factbook file read]",
+  "hash": "aa8fd6834a8b",
+  "date": "2026-12-22",
+  "q": "Which country lies in all four hemispheres?"
+ },
+ "geography-41": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/uz.json",
+  "evidence": "\"along with Liechtenstein, one of the only two doubly landlocked countries in the world\"",
+  "note": "[raw Factbook file read]",
+  "hash": "1d5ff1461a90",
+  "date": "2026-12-22",
+  "q": "Which country is surrounded only by landlocked countries?"
+ },
+ "geography-42": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json",
+  "evidence": "\"Cape Agulhas, the meeting point of the Atlantic and Indian Oceans, is the southernmost point of the African continent\"; the Cape of Good Hope is described as only the southwestern-most point",
+  "note": "[raw Factbook file read]",
+  "hash": "51c862508aa6",
+  "date": "2026-12-22",
+  "q": "What is the southernmost point of Africa?"
+ },
+ "geography-43": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ec.json",
+  "evidence": "\"because the earth is not a perfect sphere and has an equatorial bulge, the highest point on the planet farthest from its center is Mount Chimborazo not Mount Everest\"",
+  "note": "[raw Factbook file read]",
+  "hash": "e76359b9c3bf",
+  "date": "2026-12-22",
+  "q": "Which mountain's peak is farthest from the center of the Earth?"
+ },
+ "geography-44": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cm.json",
+  "evidence": "\"Portuguese explorers named an estuary near the mouth of the Wouri River the Rio dos Camaroes (River of Prawns) after the abundant shrimp in the water; the name Camaroes evolved into 'Cameroon'\"",
+  "note": "[raw Factbook file read]",
+  "hash": "a3e7fadde6ff",
+  "date": "2026-12-22",
+  "q": "Which sea creature gave Cameroon its name?"
+ },
+ "geography-45": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+  "evidence": "Canada, land boundaries: 'US 8,891 km (includes 2,475 km with Alaska); Denmark (Greenland) 1.3 km'. The Greenland file says 'part of the Kingdom of Denmark'.",
+  "note": "Question rewritten so that an opened source backs all of it. Every other option is ruled out by the same list. [raw Factbook files read]",
+  "hash": "19f484970860",
+  "date": "2026-12-22",
+  "q": "Besides the US, which country has a land border with Canada?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://blogs.loc.gov/law/2022/06/the-hans-island-peace-agreement-between-canada-denmark-and-greenland/",
+    "evidence": "The LOC post says the June 14, 2022 agreement splits Hans Island along a ridge, with about 60% going to Denmark and the rest to Canada, creating the first land border between the two countries. Both militaries had occasionally raised their flag there and left a bottle of Canadian Club whiskey or aquavit.",
+    "note": "No other option is defensible. The border is with the Kingdom of Denmark, via Greenland. The agreement was signed in 2022; the searches did not show when it formally entered into force. 'For decades' fits: the post traces the bottle tradition to 1984, though the visits were only occasional.",
+    "hash": "7028c548d339",
+    "date": "2026-12-22",
+    "q": "Which country gained a land border with Canada in 2022?"
+   }
+  ]
+ },
+ "geography-46": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/aj.json",
+  "evidence": "\"at approximately 28 m below sea level, Baku's elevation makes it the lowest capital city in the world\"; its name may refer to \"its windy location on the shore of the Caspian Sea\"",
+  "note": "[raw Factbook file read]",
+  "hash": "329f0aa833e6",
+  "date": "2026-12-22",
+  "q": "Which capital city is the lowest in the world?"
+ },
+ "geography-47": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/kz.json",
+  "evidence": "\"the name means 'capital city' in Kazakh\"; the note lists repeated renamings, including Nur-Sultan in 2019 \"to honor a former president, who subsequently fell out of favor\"",
+  "note": "[raw Factbook file read]",
+  "hash": "5bef1b9817bd",
+  "date": "2026-12-22",
+  "q": "What does Astana, the name of a city in Kazakhstan, mean?"
+ },
+ "geography-48": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/wa.json",
+  "evidence": "\"named for the coastal Namib Desert; the word namib comes from the local Nama language and means 'an area where there is nothing'\"; the desert \"is considered to be the oldest desert in the world\"",
+  "note": "[raw Factbook file read]",
+  "hash": "d15d0ce9a4bc",
+  "date": "2026-12-22",
+  "q": "Which country is named after a desert?"
+ },
+ "geography-49": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ml.json",
+  "evidence": "Mali, background: 'Under Songhai rule, Timbuktu became a large commercial center, well-known for its scholarship and religious teaching.'",
+  "note": "Why line replaced so that an opened source backs all of it. [raw Factbook file read]",
+  "hash": "f44005d916f3",
+  "date": "2026-12-22",
+  "q": "Timbuktu is a real city in which country?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.nationalgeographic.com/history/article/badass-librarians-joshua-hammer-timbuktu-manuscript-al-qaeda",
+    "evidence": "The National Geographic Q&A says jihadists overran northern Mali, including Timbuktu, in 2012. Library staff moved manuscripts at night in boxes by donkey cart to storage rooms, vehicles later carried them toward Bamako, and after the French intervention books went by boat up the Niger River.",
+    "note": "No other option is defensible. The timing and transport are simplified: the donkey carts took manuscripts to hiding places within the city, road vehicles were also used to get them out, and the boat phase came after the French intervention (January 2013, a date from my own knowledge). Another search result dates the whole operation June 2012 to January 2013. More precise wording: 'Starting in 2012 ... by cart, car and boat'.",
+    "hash": "d4a54dee2778",
+    "date": "2026-12-22",
+    "q": "Timbuktu is a real city in which country?"
+   },
+   {
+    "verdict": "ok",
+    "level": "search_excerpt",
+    "url": "https://www.nationalgeographic.com/history/article/badass-librarians-joshua-hammer-timbuktu-manuscript-al-qaeda",
+    "evidence": "National Geographic's coverage says that after jihadists overran northern Mali in 2012, manuscripts were moved at night to basements and storage rooms, then driven out of Timbuktu by vehicle and later taken by boat on the Niger River toward Bamako.",
+    "note": "",
+    "hash": "5ccd24e372ad",
+    "date": "2026-12-22",
+    "q": "Timbuktu is a real city in which country?"
+   }
+  ]
+ },
+ "geography-50": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/gg.json",
+  "evidence": "\"the world's four deepest caves are all in Georgia\", including Veryovkina Cave at -2,212 m and Krubera Cave at -2,197 m",
+  "note": "Unverified in the source: the Eiffel Tower comparison. It holds arithmetically, since the tower is about 330 m tall and six make about 1,980 m, less than 2,212 m. [raw Factbook file read]",
+  "hash": "5464bd8e3f95",
+  "date": "2026-12-22",
+  "q": "Which country has the world's four deepest known caves?"
+ }
+}

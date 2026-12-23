@@ -1,0 +1,654 @@
+{
+ "body-01": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7312198/",
+  "evidence": "Dental tissues have no or very limited capacity for self-regeneration; \"Specifically, enamel becomes acellular after it is formed\".",
+  "note": "The explicit \"hardest tissue in the human body\" wording was read in the second file, PMC12297108, which also says natural enamel cannot regenerate due to the absence of ameloblasts. [source text read through NCBI E-utilities]",
+  "hash": "d7904dba39e3",
+  "date": "2026-12-22",
+  "q": "What is the hardest tissue in the human body?"
+ },
+ "body-02": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30855813/",
+  "evidence": "Episodes result from \"sudden, involuntary contractions of the diaphragm and intercostal muscles, followed by abrupt glottic closure that produces the characteristic 'hic' sound\".",
+  "note": "Intercostal muscles also contract, but they are not among the options. [source text read through NCBI E-utilities]",
+  "hash": "9754303d1b66",
+  "date": "2026-12-22",
+  "q": "Which muscle jerks when you get the hiccups?"
+ },
+ "body-03": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/31424787/",
+  "evidence": "The foramen ovale lets blood flow from the right atrium to the left atrium during fetal development, shunted away from the pulmonic circulation \"as the lungs are collapsed and not functioning\".",
+  "note": "The four-chamber count was read in the other file, PubMed 29262022 (\"It consists of four chambers\"). The shunt diverts much of the blood, not all of it; harmless simplification. [source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "fe49c157b3af",
+  "date": "2026-12-22",
+  "q": "How many chambers does the human heart have?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31424787/",
+    "evidence": "The foramen ovale lets blood flow from the right atrium to the left atrium during fetal development, shunted away from the pulmonic circulation \"as the lungs are collapsed and not functioning\".",
+    "note": "The four-chamber count was read in the other file, PubMed 29262022 (\"It consists of four chambers\"). The shunt diverts much of the blood, not all of it; harmless simplification. [source text read through NCBI E-utilities]",
+    "hash": "8eda92352d4c",
+    "date": "2026-12-22",
+    "q": "How many chambers does the human heart have?"
+   }
+  ]
+ },
+ "body-04": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4234300/",
+  "evidence": "\"The glenohumeral joint is the most mobile joint in the human body due to the shallowness of the glenoid socket. This unique anatomy also makes it the most dislocated joint in humans.\"",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "59cdcfe1f19a",
+  "date": "2026-12-22",
+  "q": "Which big joint pops out of its socket most often?"
+ },
+ "body-05": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13199440/",
+  "evidence": "The gallbladder is viewed as an organ for bile storage and concentration; \"Following cholecystectomy, bile flows continuously and in a diluted state into the duodenum\".",
+  "note": "Not found stated outright in the passages read: that storage happens between meals, and that people can live without a gallbladder. Both are well-established facts. The source does suggest possible metabolic effects of removal, which does not contradict the line. [source text read through NCBI E-utilities]",
+  "hash": "732084161d87",
+  "date": "2026-12-22",
+  "q": "Which organ stores bile between meals?"
+ },
+ "body-06": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/39878938/",
+  "evidence": "Erythropoiesis generates \"the daily quota of red blood cells (approximately 280 ± 20 billion cells per day)\".",
+  "note": "The per-second figure is not in the source but the arithmetic holds: 280 billion / 86,400 s is about 3.24 million. Bone marrow production was read in the other file, PubMed 31194329 (reticulocytes are \"produced in the bone marrow\"). [source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "95bffd67f007",
+  "date": "2026-12-22",
+  "q": "Where do adults make their red blood cells?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39878938/",
+    "evidence": "Erythropoiesis generates \"the daily quota of red blood cells (approximately 280 ± 20 billion cells per day)\".",
+    "note": "The per-second figure is not in the source but the arithmetic holds: 280 billion / 86,400 s is about 3.24 million. Bone marrow production was read in the other file, PubMed 31194329 (reticulocytes are \"produced in the bone marrow\"). [source text read through NCBI E-utilities]",
+    "hash": "65a126dbbc56",
+    "date": "2026-12-22",
+    "q": "Where do adults make their red blood cells?"
+   }
+  ]
+ },
+ "body-07": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/34698034/",
+  "evidence": "\"In its effect, vitamin D is more like a hormone. In the classic view, a vitamin is an essential nutrient, which cannot be synthesized independently in the body\"; skin provitamin D3 is photoconverted by solar UVB.",
+  "note": "The source frames the definition as the \"classic view\"; some vitamins, such as niacin, can be made in limited amounts. Harmless simplification. [source text read through NCBI E-utilities]",
+  "hash": "d991879ee621",
+  "date": "2026-12-22",
+  "q": "Which vitamin does your skin make in sunlight?"
+ },
+ "body-08": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30114294/",
+  "evidence": "\"Keratin is the structural protein in hair, nails, feathers and horns.\"",
+  "note": "Simplification: feathers contain a different keratin type (beta) from hair and nails (alpha), and many animal horns are a keratin sheath over a bony core. The source groups them all as keratin. [source text read through NCBI E-utilities]",
+  "hash": "83d3b8750227",
+  "date": "2026-12-22",
+  "q": "Which protein are hair and nails mainly made of?"
+ },
+ "body-09": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/31194354/",
+  "evidence": "Skull bones begin unfused, leaving gaps known as fontanelles, \"often referred to as 'soft spots'\"; sutures facilitate \"movement and molding of the cranium through the birth canal during labor\".",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "e2c54e5f009b",
+  "date": "2026-12-22",
+  "q": "What are the soft spots on a baby's skull called?"
+ },
+ "body-10": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/31082013/",
+  "evidence": "\"The body cannot synthesize iron, but macrophages can recycle and reuse it from senescent erythrocytes\"; iron facilitates transport of oxygen in the bloodstream via hemoglobin.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "4f8b07d2e359",
+  "date": "2026-12-22",
+  "q": "Which metal lets your blood carry oxygen?"
+ },
+ "body-11": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29262226/",
+  "evidence": "\"The venules and veins returning blood to the heart\"; \"One can also find one-way valves inside veins that allow for blood flow, toward the heart, in a forward direction.\"",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "638ac513162c",
+  "date": "2026-12-22",
+  "q": "Which blood vessels carry blood back to the heart?"
+ },
+ "body-12": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32491439/",
+  "evidence": "\"The adrenal glands are paired retroperitoneal structures located superior to the kidneys\"; \"The adrenal medulla secretes epinephrine and norepinephrine\", linked to stress reactions.",
+  "note": "Unverified in the source: that adrenaline surges specifically when something scares you (it only mentions stress reactions). This is well-established knowledge. [source text read through NCBI E-utilities]",
+  "hash": "46b6e010cc28",
+  "date": "2026-12-22",
+  "q": "Which hormone surges when something scares you?"
+ },
+ "body-13": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6566792/",
+  "evidence": "\"Vital compounds in the human milk provide a specific taste, such as lactose for the sweet taste, glutamate for the umami or savory taste\". The second file (PMC12114395) says free L-Glu is \"particularly abundant in tomatoes, cheese, cured ham, vegetables, kelp, and human breast milk\".",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "6aaf9657937b",
+  "date": "2026-12-22",
+  "q": "What does the taste called umami mean?"
+ },
+ "body-14": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/25883107/",
+  "evidence": "\"The worldwide rate of agenesis was found to be 22.63% (95% confidence interval = 20.64% to 24.76%)\"; agenesis of 1 or 2 third molars was most common.",
+  "note": "Unverified in the abstract: that third molars are called wisdom teeth. This is standard, universally accepted terminology. [source text read through NCBI E-utilities]",
+  "hash": "d0d11fbf729f",
+  "date": "2026-12-22",
+  "q": "What is another name for your third molars?"
+ },
+ "body-15": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11552272/",
+  "evidence": "Gastric juice \"contains concentrated hydrochloric acid\"; the mucosa stays undamaged \"mainly due to the presence of the mucus-bicarbonate barrier\"; the mucous layer \"is 0.25–0.5 mm thick\".",
+  "note": "Harmless simplification: bicarbonate in the mucus and rapid cell renewal also protect the stomach. [source text read through NCBI E-utilities]",
+  "hash": "0b0fe3b91c02",
+  "date": "2026-12-22",
+  "q": "Which acid does your stomach make to digest food?"
+ },
+ "body-16": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/14632200/",
+  "evidence": "The source describes the \"supranuclear melanin cap or 'microparasol'\" in keratinocytes, which helps \"protect the nucleus from ultraviolet-induced DNA damage\".",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "482e8e08b8c9",
+  "date": "2026-12-22",
+  "q": "Which pigment do skin cells collect during a suntan?"
+ },
+ "body-17": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7665117/",
+  "evidence": "\"As presented in the myth of Prometheus in ancient Greek mythology, the liver is an organ... with a rapid and abundant regenerative capacity. Even when almost two-thirds of the liver is surgically removed, the remaining liver can rapidly restore its original size.\"",
+  "note": "Unverified in the passages read: the myth detail that Prometheus's liver repeatedly grew back. This is the well-known version of the story. [source text read through NCBI E-utilities]",
+  "hash": "2ff7f97118aa",
+  "date": "2026-12-22",
+  "q": "Which organ can regrow after surgeons remove half of it?"
+ },
+ "body-18": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12094828/",
+  "evidence": "\"After rotation stops, the endolymph continues to move briefly due to inertia, producing the illusion of continued rotation.\" The other file (PubMed 30855919) says the inner ear \"perceives sound and maintains balance and spatial orientation\".",
+  "note": "[source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "54f28bbdf942",
+  "date": "2026-12-22",
+  "q": "Which body part holds the sensors that keep you balanced?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12094828/",
+    "evidence": "\"After rotation stops, the endolymph continues to move briefly due to inertia, producing the illusion of continued rotation.\" The other file (PubMed 30855919) says the inner ear \"perceives sound and maintains balance and spatial orientation\".",
+    "note": "[source text read through NCBI E-utilities]",
+    "hash": "9c2c2c945d74",
+    "date": "2026-12-22",
+    "q": "Which body part holds the sensors that keep you balanced?"
+   }
+  ]
+ },
+ "body-19": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8690994/",
+  "evidence": "\"the cornea is unique in oxygen consumption by acquiring oxygen from the atmosphere\"; \"With maintaining transparency as the major function, the cornea developed several mechanisms: (1) being avascular\".",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "a52c433e8db8",
+  "date": "2026-12-22",
+  "q": "Which part of your eye takes oxygen straight from the air?"
+ },
+ "body-20": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4665550/",
+  "evidence": "The table of exhaled breath concentrations lists nitrogen 78.04%, oxygen 16% and carbon dioxide 4%–5%. The second file (PMC7904359) states the assumption that nitrogen \"is physiologically inert. Therefore, the volume of inspired nitrogen must equal the volume of expired nitrogen.\"",
+  "note": "PMC7904359 presents equal inspired and expired nitrogen as an assumption used in calorimetry; it is an acceptable simplification for a quiz. [source text read through NCBI E-utilities]",
+  "hash": "29c2cb002ae1",
+  "date": "2026-12-22",
+  "q": "Which gas makes up most of the air you breathe out?"
+ },
+ "body-21": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30855912/",
+  "evidence": "The thoracic cage generally contains 12 pairs of ribs; floating ribs lack sternal articulation and classically include the 11th and 12th ribs.",
+  "note": "The source adds that the 10th rib is often floating too (more than 50% of specimens in one cadaver study), but the classic description of the lowest two pairs stands. [source text read through NCBI E-utilities]",
+  "hash": "b0c2acd81530",
+  "date": "2026-12-22",
+  "q": "How many pairs of ribs do people normally have?"
+ },
+ "body-22": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/33443310/",
+  "evidence": "Giraffes maintain the usual mammalian cervical number of seven vertebrae.",
+  "note": "Unverified in the source abstract but known to be true: that each giraffe neck vertebra is far longer than a human one. The human count is covered only through 'usual mammalian number'. [source text read through NCBI E-utilities]",
+  "hash": "aa3069834ecd",
+  "date": "2026-12-22",
+  "q": "How many vertebrae are in the human neck?"
+ },
+ "body-23": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11999649/",
+  "evidence": "Salivary α-amylase hydrolyzes exposed starch into maltose and dextrins; perceived sweetness of rice increased linearly during 0–18 s of chewing, and bread sweetness also rose significantly.",
+  "note": "[source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "f51ce71cd00c",
+  "date": "2026-12-22",
+  "q": "What does the enzyme amylase in your saliva break down?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11999649/",
+    "evidence": "Salivary α-amylase hydrolyzes exposed starch into maltose and dextrins; perceived sweetness of rice increased linearly during 0–18 s of chewing, and bread sweetness also rose significantly.",
+    "note": "[source text read through NCBI E-utilities]",
+    "hash": "b4ebb66a475f",
+    "date": "2026-12-22",
+    "q": "What does the enzyme amylase in your saliva break down?"
+   }
+  ]
+ },
+ "body-24": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355126/",
+  "evidence": "In a healthy fetus, the clavicle is the first bone to ossify; textbooks suggest complete fusion by 21–22 years, as these are the last bones to fuse, and some authors say up to age 26.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "d15fe5ca3356",
+  "date": "2026-12-22",
+  "q": "What is the medical name for your collarbone?"
+ },
+ "body-25": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9476617/",
+  "evidence": "Cubital tunnel syndrome is compression of the ulnar nerve near the elbow at the location called the 'funny bone', and is the most commonly diagnosed mononeuropathy after carpal tunnel syndrome.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "51ec5656f461",
+  "date": "2026-12-22",
+  "q": "Which nerve tingles when you hit your funny bone?"
+ },
+ "body-26": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/16463025/",
+  "evidence": "The human diploid number was correctly determined as 46 by Tjio and Levan in December 1955 and published in April 1956, ending more than 30 years when the number had been thought to be 48.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "629a9f59405c",
+  "date": "2026-12-22",
+  "q": "How many chromosomes are in a typical human skin cell?"
+ },
+ "body-27": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5445702/",
+  "evidence": "Primary (baby) teeth start to form in utero between the sixth and eighth weeks.",
+  "note": "The count of 20 is confirmed by the other file, PMC10808204: 'all 20 primary teeth had erupted'. [source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "75f5929fc39a",
+  "date": "2026-12-22",
+  "q": "How many teeth are in a full set of baby teeth?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5445702/",
+    "evidence": "Primary (baby) teeth start to form in utero between the sixth and eighth weeks.",
+    "note": "The count of 20 is confirmed by the other file, PMC10808204: 'all 20 primary teeth had erupted'. [source text read through NCBI E-utilities]",
+    "hash": "dc3963847b76",
+    "date": "2026-12-22",
+    "q": "How many teeth are in a full set of baby teeth?"
+   }
+  ]
+ },
+ "body-28": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5585988/",
+  "evidence": "Vitamin K was discovered by Henrick Dam, who named the molecule vitamin K according to the Danish word for blood clotting, koagulation.",
+  "note": "Some other accounts credit the German or Scandinavian spelling, Koagulation, but this source directly supports the Danish one. [source text read through NCBI E-utilities]",
+  "hash": "8805da44dc1c",
+  "date": "2026-12-22",
+  "q": "Which vitamin does your blood need to clot?"
+ },
+ "body-29": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5288342/",
+  "evidence": "Erythroblasts extrude their nuclei, which are phagocytosed by macrophages; RBCs have a life span of approximately 120 days.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "823fac2e9910",
+  "date": "2026-12-22",
+  "q": "What does a red blood cell throw out as it matures?"
+ },
+ "body-30": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11210724/",
+  "evidence": "There are three lobes on the right and two on the left; the left lung is narrower and smaller than the right lung and has a cardiac notch on its anterior border.",
+  "note": "The heart's role is supported by the other file, PMC13222489: the left lung is smaller than the right, and the position of the heart influences lung width. [source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "6e6ea9c080a4",
+  "date": "2026-12-22",
+  "q": "Which organ makes your left lung smaller than your right?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11210724/",
+    "evidence": "There are three lobes on the right and two on the left; the left lung is narrower and smaller than the right lung and has a cardiac notch on its anterior border.",
+    "note": "The heart's role is supported by the other file, PMC13222489: the left lung is smaller than the right, and the position of the heart influences lung width. [source text read through NCBI E-utilities]",
+    "hash": "28d68b026edd",
+    "date": "2026-12-22",
+    "q": "Which organ makes your left lung smaller than your right?"
+   }
+  ]
+ },
+ "body-31": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782691/",
+  "evidence": "Over 90% of body mass is made by just three elements, 'oxygen (65%), carbon (18%), and hydrogen (10%)'; the body is about 64% water.",
+  "note": "Unverified in source but true: oxygen supplies most of the weight of water (about 89%). [source text read through NCBI E-utilities]",
+  "hash": "24855797acdb",
+  "date": "2026-12-22",
+  "q": "Which element makes up most of your body weight?"
+ },
+ "body-32": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/16709916/",
+  "evidence": "The gluteus maximus is 'mostly quiescent with low levels of activity during level and uphill walking, but increases substantially in activity' during running. The other file, PMC6670060, says it 'is the largest and most powerful in the human body'.",
+  "note": "'Only really fires up when you run' is a simplification: the muscle also works hard in other efforts such as climbing or rising from a squat (not covered in the passages read). It is fair as a walk versus run contrast. [source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "e6ce853b92f5",
+  "date": "2026-12-22",
+  "q": "Which is the largest single muscle in your body?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16709916/",
+    "evidence": "The gluteus maximus is 'mostly quiescent with low levels of activity during level and uphill walking, but increases substantially in activity' during running. The other file, PMC6670060, says it 'is the largest and most powerful in the human body'.",
+    "note": "'Only really fires up when you run' is a simplification: the muscle also works hard in other efforts such as climbing or rising from a squat (not covered in the passages read). It is fair as a walk versus run contrast. [source text read through NCBI E-utilities]",
+    "hash": "82b893484d8f",
+    "date": "2026-12-22",
+    "q": "Which is the largest single muscle in your body?"
+   }
+  ]
+ },
+ "body-33": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/17034833/",
+  "evidence": "With one eye we do not notice the 'receptor-free area of the visual field where the optic nerve leaves the eye'; we perceive 'the brightness, color, and texture of the adjacent area'.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "1eafea4fc6a2",
+  "date": "2026-12-22",
+  "q": "What leaves the eyeball at your blind spot?"
+ },
+ "body-34": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29677510/",
+  "evidence": "Natural selection on PDE10A variants has 'increased spleen size in the Bajau, providing them with a larger reservoir of oxygenated red blood cells'; they are Sea Nomads of Southeast Asia who live by breath-hold diving.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "875c9ece4357",
+  "date": "2026-12-22",
+  "q": "Which organ holds a reserve of red blood cells?"
+ },
+ "body-35": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3592606/",
+  "evidence": "The outdated \"tongue map\" is \"based on an incorrect translation of nineteenth century German research\", and \"all areas of the tongue are responsive to each of the primary tastes\".",
+  "note": "The second source, PMC6872973, agrees: \"all 5 prototypical taste qualities are sensed over the entire tongue\". It adds only that intensity may vary subtly by region, which does not make any 'only' option correct. The source says 'incorrect translation' and the why line says 'misreading', which is a harmless simplification. [source text read through NCBI E-utilities]",
+  "hash": "930c4188ca73",
+  "date": "2026-12-22",
+  "q": "Where on your tongue can you taste sweet things?",
+  "history": [
+   {
+    "verdict": "disputed",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3592606/",
+    "evidence": "The outdated tongue map 'is based on an incorrect translation of nineteenth century German research (Smith and Margolskee, 2001)'. The other file, PMC6872973, says all 5 taste qualities 'are sensed over the entire tongue'.",
+    "note": "The answer is correct. The problem is the why line: the cited file does say 'incorrect translation', but from background knowledge, not from the files, the usual historical account is a misinterpretation. Hänig (1901) found small sensitivity differences, and Boring's 1942 replotting of the data made them look absolute. Suggested fix: 'came from a misreading of a German study'. [source text read through NCBI E-utilities]",
+    "hash": "ea528f48bbc7",
+    "date": "2026-12-22",
+    "q": "Where on your tongue can you taste sweet things?"
+   }
+  ]
+ },
+ "body-36": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725032/",
+  "evidence": "Unger cracked his left-hand knuckles daily while never cracking his right; after 50 years he 'had not developed arthritis in either hand'. The other file, PMC4398549, links cracking to rapid cavity inception, 'creating sustained gas cavities'.",
+  "note": "The MRI paper calls it a gas cavity, described by some as a bubble; no other option is defensible. [source text read through NCBI E-utilities] [Fix pass: both pages opened again through NCBI; source is now the page behind the why line, source2 the one behind the answer.]",
+  "hash": "61bdd41c1337",
+  "date": "2026-12-22",
+  "q": "What forms inside a knuckle when it cracks?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725032/",
+    "evidence": "Unger cracked his left-hand knuckles daily while never cracking his right; after 50 years he 'had not developed arthritis in either hand'. The other file, PMC4398549, links cracking to rapid cavity inception, 'creating sustained gas cavities'.",
+    "note": "The MRI paper calls it a gas cavity, described by some as a bubble; no other option is defensible. [source text read through NCBI E-utilities]",
+    "hash": "ae5995e8eb49",
+    "date": "2026-12-22",
+    "q": "What forms inside a knuckle when it cracks?"
+   }
+  ]
+ },
+ "body-37": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/15095056/",
+  "evidence": "Water immersion wrinkling 'is an indicator of limb sympathetic function'; increased vasomotor firing causes vasoconstriction, and the loss of digit volume pulls down the overlying skin, which wrinkles.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "288bc697f007",
+  "date": "2026-12-22",
+  "q": "What shrinks inside wet fingertips to make them wrinkle?"
+ },
+ "body-38": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12128343/",
+  "evidence": "The appendix 'hangs on to the cecum' and serves 'as a \"safe house\" for beneficial, desired gut bacteria', helping replenish them after disruptions such as diarrheal illness.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "f03ac6522108",
+  "date": "2026-12-22",
+  "q": "Which small pouch hangs from the large intestine?"
+ },
+ "body-39": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30969548/",
+  "evidence": "The hyoid 'remains unconnected to adjacent bones' and is anchored in the neck 'via muscles originating from the larynx, pharynx, tongue, and floor of the mouth'.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "6bc48d3c92b7",
+  "date": "2026-12-22",
+  "q": "Which of these bones touches no other bone?"
+ },
+ "body-40": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/34360695/",
+  "evidence": "'Approximately 95% of 5-HT in the body is synthesized and secreted by enterochromaffin (EC) cells' in the gastrointestinal tract. The other file, 32479926, says 5-HT 'cannot readily cross the blood-brain barrier'.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "bc4775b5e3f6",
+  "date": "2026-12-22",
+  "q": "Where does your body make most of its serotonin?"
+ },
+ "body-41": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5674916/",
+  "evidence": "Arantius named it hippocampus, 'as to his mind it bore resemblance to a seahorse ... or rather, to a white silkworm'; 'his perception of a seahorse or of a silkworm remained rather unclear'.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "fc921147896d",
+  "date": "2026-12-22",
+  "q": "Which part of your brain is named after the seahorse?"
+ },
+ "body-42": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9877075/",
+  "evidence": "The olfactory system 'is the only sensory system to bypass the thalamus, the relay station of the diencephalon', and has 'robust, reciprocal projections to the amygdala', which subserves emotional learning and memory.",
+  "note": "Unverified in the passages read: that a whiff can bring back a childhood moment specifically. It is well known to be true. The second source, PMC5958215, supports the direct links to emotion and memory areas and mentions autobiographical memory. [source text read through NCBI E-utilities]",
+  "hash": "37ad105e2b8f",
+  "date": "2026-12-22",
+  "q": "Which sense skips the thalamus, the brain's relay station?"
+ },
+ "body-43": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9093220/",
+  "evidence": "'The word vagus is Latin for wandering'; the nerve is 'composed of 20% efferent fibers and 80% afferent fibers' and is a bidirectional communicator between the brain and body, including the gastrointestinal system.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "e610c4e9d6f4",
+  "date": "2026-12-22",
+  "q": "Which nerve gets its name from the Latin for wandering?"
+ },
+ "body-44": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30085539/",
+  "evidence": "Deoxygenated blood flows from the right ventricle 'into the pulmonary artery before being delivered to the lungs'; once fully saturated with oxygen it is 'transported via the pulmonary vein into the left atrium'.",
+  "note": "Unverified in the source: that the renal, carotid and coronary arteries carry oxygen-rich blood, which is standard anatomy. [source text read through NCBI E-utilities]",
+  "hash": "d05145d2df80",
+  "date": "2026-12-22",
+  "q": "Which artery carries oxygen-poor blood?"
+ },
+ "body-45": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3710196/",
+  "evidence": "\"the highest density on the volar surfaces of the fingers (530 glands.cm −2)\"; the table of eccrine gland densities lists Axilla 93 (22), Chest (non-specific) 91 and Back (scapula) 106.",
+  "note": "The review text gives 530 for the volar fingers and its table averages 350 for the fingertip; the line now gives that range against the axilla mean of 93. Eccrine glands only. [source text read again through NCBI E-utilities]",
+  "hash": "afdfd723bc8b",
+  "date": "2026-12-22",
+  "q": "Where are your sweat glands packed most tightly?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3710196/",
+    "evidence": "'the highest density on the volar surfaces of the fingers (530 glands.cm-2)'; Table 1 lists axilla 93, chest (non-specific) 91 and back (scapula) 106 glands per square cm.",
+    "note": "The 530 figure applies only to the volar (palm-side) surface of the fingers; the dorsal finger sites are listed at 126 to 261. The counts are for eccrine glands. The answer is unaffected. [source text read through NCBI E-utilities]",
+    "hash": "4bb1b1a443af",
+    "date": "2026-12-22",
+    "q": "Where are your sweat glands packed most tightly?"
+   },
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3710196/",
+    "evidence": "\"the highest density on the volar surfaces of the fingers (530 glands.cm −2)\"; the table of eccrine gland densities lists Axilla 93 (22), Chest (non-specific) 91 and Back (scapula) 106.",
+    "note": "The same review's table gives a lower mean of 350 per cm2 for the volar fingertip (distal phalanx), so 530 is the high figure, consistent with 'can hold about 530'. Fingers still rank above armpit, chest and back either way. The figures cover eccrine glands only. [source text read through NCBI E-utilities]",
+    "hash": "816ef645664d",
+    "date": "2026-12-22",
+    "q": "Where are your sweat glands packed most tightly?"
+   }
+  ]
+ },
+ "body-46": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
+  "evidence": "\"The cell count is dominated by red blood cells (84%), among the smallest cell types in the human body with a volume of about 100 μm3. In contrast, 75% of total cell mass is composed of two cell types, fat cells (adipocytes) and...\" The paper also says the body has only 3·10^12 non-blood human cells, about 10% of the human cell count, which rules out skin, fat and nerve cells.",
+  "note": "The 84 percent is a share of human cells only, for a 70 kg reference man. The paper estimates a similar number of bacteria (3.8·10^13 against 3.0·10^13 human cells), but bacteria are not an option. I did not find a direct quote giving red blood cell weight. The 84% count and 100 μm3 volume imply roughly 2.5 kg of about 46 kg total cell mass, which fits 'little weight'. [source text read through NCBI E-utilities]",
+  "hash": "e7afc53b52a7",
+  "date": "2026-12-22",
+  "q": "Which type of cell is the most common in your body?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
+    "evidence": "'The cell count is dominated by red blood cells (84%), among the smallest cell types in the human body'; in contrast, 75% of total cell mass is fat cells and muscle cells.",
+    "note": "The 84 percent is a share of human cells, not counting bacteria. [source text read through NCBI E-utilities]",
+    "hash": "765072f64c3e",
+    "date": "2026-12-22",
+    "q": "Which type of cell is the most common in your body?"
+   },
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
+    "evidence": "\"The cell count is dominated by red blood cells (84%), among the smallest cell types in the human body with a volume of about 100 μm3\", with a \"discordance between contributors to total cell mass and to cell number\".",
+    "note": "The 84 percent is an estimate of human cells in a 70 kg reference man and excludes bacteria. The wording 'so tiny that they make up 84 percent' loosely implies that small size causes the high count; the source supports small size only as the reason for their low share of mass. This is a style issue, not a factual error. [source text read through NCBI E-utilities]",
+    "hash": "7f89bccaeda0",
+    "date": "2026-12-22",
+    "q": "Which type of cell is the most common in your body?"
+   }
+  ]
+ },
+ "body-47": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6755313/",
+  "evidence": "Fat is broken down 'into CO2 (84% of mass) and water (16% of mass; Meerman and Brown, 2014). CO2 is exhaled through the lungs, while water is released by both breathing and physiological excretion.'",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "e1d66898c86a",
+  "date": "2026-12-22",
+  "q": "How does most of the fat you lose leave your body?"
+ },
+ "body-48": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4337919/",
+  "evidence": "'Calcium is the most abundant mineral in the body with 99% found in teeth and bone. Only 1% is found in serum.'",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "2158932e1a2c",
+  "date": "2026-12-22",
+  "q": "Which mineral is the most abundant in your body?"
+ },
+ "body-49": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/41619396/",
+  "evidence": "Photic sneeze reflex, or ACHOO syndrome, is 'an autosomal dominant condition characterized by paroxysmal sneezing in response to bright light'; for a delivery worker on a scooter, 'This was his third MVA in three months, all linked to photic transitions'.",
+  "note": "[source text read through NCBI E-utilities]",
+  "hash": "fade81d52d74",
+  "date": "2026-12-22",
+  "q": "What makes people with ACHOO syndrome sneeze?"
+ },
+ "body-50": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13677432/",
+  "evidence": "'The gastrointestinal tract generates sounds (borborygmi)'; in the fasted state the migrating motor complex 'serves a housekeeping function, and ... is associated with rumbling and growling gastric sounds', described as 'a very slow cyclical pattern'.",
+  "note": "Borborygmi can also occur during digestion after eating, so between-meal contractions are not the only cause; the why line does not claim they are. [source text read through NCBI E-utilities]",
+  "hash": "4e41a5558074",
+  "date": "2026-12-22",
+  "q": "What is borborygmi the medical word for?"
+ }
+}
