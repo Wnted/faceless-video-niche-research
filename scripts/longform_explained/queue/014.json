@@ -79,7 +79,7 @@
           "visual2": "warning sign"
         },
         {
-          "text": "Doctors call this feeling air hunger, and in a healthy person it is one of the strongest urges the body can produce.",
+          "text": "Doctors call this feeling air hunger, and it is very hard to ignore.",
           "visual": "gasping for air",
           "visual2": "person surfacing water"
         }
@@ -89,7 +89,7 @@
       "heading": "The fight",
       "lines": [
         {
-          "text": "For most people, somewhere between thirty seconds and a minute and a half, the urge becomes hard to ignore.",
+          "text": "Most people who have never trained cannot hold on for more than a minute or two before the urge wins.",
           "visual": "stopwatch",
           "visual2": "person holding breath"
         },
@@ -109,7 +109,7 @@
           "visual2": "underwater diver"
         },
         {
-          "text": "Your heart may even begin to slow down, your face may feel hot, and every thought narrows down to one word. Air.",
+          "text": "Your heart may even begin to slow down, and every thought narrows down to one word. Air.",
           "visual": "heartbeat monitor",
           "visual2": "red face"
         },
@@ -124,7 +124,7 @@
           "visual2": "deep breath"
         },
         {
-          "text": "If you ever did black out on dry land, the control centers in your brainstem would normally take over and start your breathing again on their own.",
+          "text": "As carbon dioxide climbs, the control centers in your brainstem push harder and harder, until you can no longer hold them back and you take a breath.",
           "visual": "brain stem",
           "visual2": "person breathing"
         },
@@ -159,22 +159,22 @@
           "visual2": "dolphin underwater"
         },
         {
-          "text": "Babies show a version of it too. Many infants hold their breath by reflex when their face goes under water, a response that fades as they grow.",
+          "text": "Babies show a version of it too. Many infants hold their breath by reflex when their face goes under water, a response that fades after about six months.",
           "visual": "baby swimming underwater",
           "visual2": "baby pool"
         },
         {
-          "text": "Some seals can stay underwater for over an hour using the same reflex, turned up to the extreme.",
+          "text": "Some seals can stay underwater for up to an hour using the same reflex, turned up to the extreme.",
           "visual": "seal underwater",
           "visual2": "elephant seal"
         },
         {
-          "text": "Cold water on your face is detected by nerves around your eyes and nose. Within seconds, your heart starts beating more slowly.",
+          "text": "Cold water on your face is detected by a nerve that serves your face and nose. It signals your brain, and your heart starts beating more slowly.",
           "visual": "water drops face",
           "visual2": "heart rate"
         },
         {
-          "text": "A seal's muscles are packed with a protein that stores oxygen, so much of it that seal meat looks almost black.",
+          "text": "A seal's muscles are packed with myoglobin, a protein that stores oxygen for the dive.",
           "visual": "seal on ice",
           "visual2": "antarctic seal"
         },
@@ -184,7 +184,7 @@
           "visual2": "hands underwater"
         },
         {
-          "text": "In trained divers, the heart can slow down dramatically, sometimes far below its normal resting rate. Doctors have also recorded irregular heartbeats during very long holds.",
+          "text": "In people, the heart slows by about ten to twenty five percent. In some seals it can drop from about 125 beats a minute to as few as ten. Doctors have also recorded irregular heartbeats in divers during very long holds.",
           "visual": "diver underwater slow",
           "visual2": "heart rate monitor"
         },
@@ -204,7 +204,7 @@
           "visual2": "cold lake"
         },
         {
-          "text": "This is also why splashing cold water on your face can calm you down when you panic. You are flipping the same switch.",
+          "text": "Doctors even use this switch. Cold water on the face is one way to slow down a certain kind of racing heart, especially in children.",
           "visual": "splashing face sink",
           "visual2": "cold water"
         }
@@ -214,7 +214,7 @@
       "heading": "The people who push it further",
       "lines": [
         {
-          "text": "In Southeast Asia, the Bajau people have lived on the sea for generations, diving for fish with nothing but goggles.",
+          "text": "In Southeast Asia, the Bajau people have lived on the sea for generations, diving for their food.",
           "visual": "fishing boat ocean",
           "visual2": "tropical sea"
         },
@@ -224,7 +224,7 @@
           "visual2": "diver spearfishing"
         },
         {
-          "text": "Some of them spend hours a day underwater, on dives that can go far deeper than most of us would ever try.",
+          "text": "Some of them spend more than five hours a day underwater, one dive after another.",
           "visual": "deep blue ocean",
           "visual2": "diver descending"
         },
@@ -249,22 +249,22 @@
           "visual2": "underwater pool"
         },
         {
-          "text": "Training changes the body too. Free divers learn to relax every muscle they do not need, because a tense muscle burns oxygen.",
+          "text": "Training changes the body too. In one study, eight weeks of breath hold training made people's spleens bigger, by about a quarter.",
           "visual": "relaxed swimmer",
           "visual2": "floating in water"
         },
         {
-          "text": "Most of them did not start out very different from you. They trained their bodies to stay calm through the fight that you felt in the first minute.",
+          "text": "Part of the training is in the mind. Divers learn to tolerate the same urge that you felt in the first minute.",
           "visual": "calm diver",
           "visual2": "meditation"
         },
         {
-          "text": "Before a dive, they breathe slowly and calmly, never fast, to keep their heart rate low.",
+          "text": "Before a dive, the safe rule is to breathe calmly, and never fast.",
           "visual": "calm breathing",
           "visual2": "diver preparing"
         },
         {
-          "text": "The record holders describe the same thing. The hard part is not the lungs. It is the mind, and learning to let the alarm ring without answering it.",
+          "text": "The alarm still rings for them. They have learned to stay calm for longer while it does.",
           "visual": "meditation calm",
           "visual2": "underwater silence"
         },
@@ -294,12 +294,12 @@
           "visual2": "alarm"
         },
         {
-          "text": "The swimmer simply blacks out underwater, often with no warning at all. It is called shallow water blackout, and it kills strong swimmers every year.",
+          "text": "The swimmer simply blacks out underwater, often with no warning at all. It is called shallow water blackout, and many of its victims are fit, strong swimmers.",
           "visual": "empty pool",
           "visual2": "lifeguard"
         },
         {
-          "text": "Lifeguards say it often looks like nothing at all. No splashing, no shouting. A swimmer just stays down a little too long.",
+          "text": "It often looks like nothing at all. No splashing, no shouting. A swimmer just stays down a little too long.",
           "visual": "lifeguard watching pool",
           "visual2": "pool underwater"
         },
@@ -319,7 +319,7 @@
           "visual2": "sunrise ocean"
         },
         {
-          "text": "And on dry land, never play breath holding or choking games. People have died trying them.",
+          "text": "And on dry land, never play breath holding or choking games. In the United States, health officials counted 82 young people who died from choking games between 1995 and 2007.",
           "visual": "warning sign",
           "visual2": "friends talking"
         },
