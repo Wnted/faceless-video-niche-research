@@ -165,7 +165,7 @@
   ],
   "answer": "Pufferfish",
   "difficulty": 1,
-  "why": "Its organs hold a deadly poison, so training takes two or three years.",
+  "why": "Its organs hold a deadly poison, so learning to prepare it safely takes years.",
   "source": "https://en.wikipedia.org/wiki/Fugu",
   "checked": "2026-12-23",
   "hard_to_guess": false
@@ -775,7 +775,7 @@
  {
   "id": "food-46",
   "theme": "Food and Drink",
-  "q": "What was chicle meant for before it became chewing gum?",
+  "q": "What did Mexico's General Santa Anna hope chicle would be used for?",
   "options": [
    "Candle wax",
    "Carriage wheels",
@@ -784,7 +784,7 @@
   ],
   "answer": "Carriage wheels",
   "difficulty": 3,
-  "why": "Santa Anna, the Mexican general, took a load to New York but made no money from gum.",
+  "why": "Chicle went into chewing gum instead, and the general made no money from it.",
   "source": "https://en.wikipedia.org/wiki/Antonio_López_de_Santa_Anna",
   "checked": "2026-12-23",
   "hard_to_guess": false

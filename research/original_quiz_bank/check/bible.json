@@ -24,10 +24,22 @@
   "level": "opened",
   "url": "https://en.wikipedia.org/wiki/Manna",
   "evidence": "Answer: arriving with the dew during the night. Exodus adds that it had to be collected before it was melted by the heat of the Sun | Why line (Manna): Exodus states that raw manna tasted like wafers that had been made with honey",
-  "note": "",
-  "hash": "19f554af30ee",
+  "note": "Fixer: dropped 'before baking', the page says raw manna.",
+  "hash": "b20a5d9fab37",
   "date": "2026-12-23",
-  "q": "Which food appeared each morning for the Israelites in the desert?"
+  "q": "Which food appeared each morning for the Israelites in the desert?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://en.wikipedia.org/wiki/Manna",
+    "evidence": "Answer: arriving with the dew during the night. Exodus adds that it had to be collected before it was melted by the heat of the Sun | Why line (Manna): Exodus states that raw manna tasted like wafers that had been made with honey",
+    "note": "",
+    "hash": "19f554af30ee",
+    "date": "2026-12-23",
+    "q": "Which food appeared each morning for the Israelites in the desert?"
+   }
+  ]
  },
  "bible-04": {
   "verdict": "ok",

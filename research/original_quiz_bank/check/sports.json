@@ -133,11 +133,23 @@
   "verdict": "ok",
   "level": "opened",
   "url": "https://en.wikipedia.org/wiki/Kentucky_Derby",
-  "evidence": "Answer: The Derby is frequently referred to as \"The Run for the Roses\" | Why line (Kentucky_Derby): a lush blanket of 554 red roses is awarded to the Kentucky Derby winner each year",
-  "note": "",
-  "hash": "bb52bdf2e469",
+  "evidence": "Answer: any recorded account referred to draping roses on the Derby winner | Why line (kentucky-derby): In 1925, a New York sports columnist nicknamed the Derby the “Run for the Roses.”",
+  "note": "Fixer dropped '554 red blooms': only Wikipedia gives it, search extracts of kentuckyderby.com say 465 or 'more than 400'. History.com and Wikipedia agree on the 1925 nickname and the garland on the winner.",
+  "hash": "ae0d14444b6e",
   "date": "2026-12-23",
-  "q": "Which flowers cover the horse that wins the Kentucky Derby?"
+  "q": "Which flowers cover the horse that wins the Kentucky Derby?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://en.wikipedia.org/wiki/Kentucky_Derby",
+    "evidence": "Answer: The Derby is frequently referred to as \"The Run for the Roses\" | Why line (Kentucky_Derby): a lush blanket of 554 red roses is awarded to the Kentucky Derby winner each year",
+    "note": "",
+    "hash": "bb52bdf2e469",
+    "date": "2026-12-23",
+    "q": "Which flowers cover the horse that wins the Kentucky Derby?"
+   }
+  ]
  },
  "sports-15": {
   "verdict": "ok",
@@ -353,11 +365,23 @@
   "verdict": "ok",
   "level": "opened",
   "url": "https://en.wikipedia.org/wiki/Jackie_Robinson",
-  "evidence": "Answer: In 1997, MLB retired his uniform number, 42, across all Major League teams | Why line (Jackie_Robinson): In 2009, all of MLB's uniformed personnel (including players) wore number 42 on April 15; this tradition has continued every year since on that date",
-  "note": "Checker changed the why line: the page's intro says every player wears 42 since 2004, but its own body dates that to 2009 (2007 and 2008 were partial).",
-  "hash": "717ce3c220d8",
+  "evidence": "Answer: In 1997, MLB retired his uniform number, 42, across all Major League teams | Why line (Jackie_Robinson_Day): all players, coaches, and managers on both teams, and the umpires, wear Robinson's uniform number, 42",
+  "note": "Fixer dropped 'on April 15 since 2009': Jackie_Robinson_Day says no games were played on April 15, 2020 and the day was held on August 29.",
+  "hash": "c8cd06023417",
   "date": "2026-12-23",
-  "q": "Which number did Major League Baseball retire for all teams in 1997?"
+  "q": "Which number did Major League Baseball retire for all teams in 1997?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://en.wikipedia.org/wiki/Jackie_Robinson",
+    "evidence": "Answer: In 1997, MLB retired his uniform number, 42, across all Major League teams | Why line (Jackie_Robinson): In 2009, all of MLB's uniformed personnel (including players) wore number 42 on April 15; this tradition has continued every year since on that date",
+    "note": "Checker changed the why line: the page's intro says every player wears 42 since 2004, but its own body dates that to 2009 (2007 and 2008 were partial).",
+    "hash": "717ce3c220d8",
+    "date": "2026-12-23",
+    "q": "Which number did Major League Baseball retire for all teams in 1997?"
+   }
+  ]
  },
  "sports-37": {
   "verdict": "ok",

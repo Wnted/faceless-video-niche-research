@@ -158,12 +158,12 @@
  "sports-14": {
   "answer": {
    "result": "found",
-   "hash": "43802913418e",
+   "hash": "d65971699d49",
    "date": "2026-12-23"
   },
   "why": {
    "result": "found",
-   "hash": "bad85004139a",
+   "hash": "cf821bd2f135",
    "date": "2026-12-23"
   }
  },
@@ -427,7 +427,7 @@
   },
   "why": {
    "result": "found",
-   "hash": "507326d5fb75",
+   "hash": "ef2201117c36",
    "date": "2026-12-23"
   }
  },

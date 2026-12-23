@@ -93,11 +93,23 @@
   "verdict": "ok",
   "level": "opened",
   "url": "https://en.wikipedia.org/wiki/Fugu",
-  "evidence": "Answer: Since 1958, fugu chefs must earn a license to prepare and sell fugu to the public. | Why line (Fugu): Fugu contains lethal amounts of the poison tetrodotoxin in its organs ... This involves a two- or three-year apprenticeship.",
-  "note": "",
-  "hash": "e89e050099f0",
+  "evidence": "Answer: Since 1958, fugu chefs must earn a license to prepare and sell fugu to the public. | Why line (Fugu): This involves a two- or three-year apprenticeship ... only chefs who have qualified after three or more years of rigorous training",
+  "note": "Fixer: the page gives two or three years in one place and three or more in another, so the line says 'takes years'.",
+  "hash": "15d2c31ad0a3",
   "date": "2026-12-23",
-  "q": "Which fish do Japanese chefs need a license to prepare?"
+  "q": "Which fish do Japanese chefs need a license to prepare?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://en.wikipedia.org/wiki/Fugu",
+    "evidence": "Answer: Since 1958, fugu chefs must earn a license to prepare and sell fugu to the public. | Why line (Fugu): Fugu contains lethal amounts of the poison tetrodotoxin in its organs ... This involves a two- or three-year apprenticeship.",
+    "note": "",
+    "hash": "e89e050099f0",
+    "date": "2026-12-23",
+    "q": "Which fish do Japanese chefs need a license to prepare?"
+   }
+  ]
  },
  "food-11": {
   "verdict": "ok",
@@ -454,10 +466,22 @@
   "level": "opened",
   "url": "https://en.wikipedia.org/wiki/Antonio_López_de_Santa_Anna",
   "evidence": "Answer: Santa Anna traveled to New York City with a shipment of chicle, which he intended to sell for use in making carriage wheels | Why line (Antonio_López_de_Santa_Anna): Although he introduced chewing gum to the U.S., Santa Anna did not make any money from the product.",
-  "note": "The page backs Santa Anna's plan for carriage wheels in the 1850s. It is about the US story of chicle, not older chewing of it in Mexico.",
-  "hash": "5b878d7a7c3c",
+  "note": "Fixer named Santa Anna in the question: the Chicle page says Aztecs and Maya chewed it long before. Solved blind again (separate Sonnet run without tools).",
+  "hash": "047822ec48e9",
   "date": "2026-12-23",
-  "q": "What was chicle meant for before it became chewing gum?"
+  "q": "What did Mexico's General Santa Anna hope chicle would be used for?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://en.wikipedia.org/wiki/Antonio_López_de_Santa_Anna",
+    "evidence": "Answer: Santa Anna traveled to New York City with a shipment of chicle, which he intended to sell for use in making carriage wheels | Why line (Antonio_López_de_Santa_Anna): Although he introduced chewing gum to the U.S., Santa Anna did not make any money from the product.",
+    "note": "The page backs Santa Anna's plan for carriage wheels in the 1850s. It is about the US story of chicle, not older chewing of it in Mexico.",
+    "hash": "5b878d7a7c3c",
+    "date": "2026-12-23",
+    "q": "What was chicle meant for before it became chewing gum?"
+   }
+  ]
  },
  "food-47": {
   "verdict": "ok",

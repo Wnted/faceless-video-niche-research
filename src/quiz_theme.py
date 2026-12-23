@@ -35,7 +35,7 @@ INFO = {"Animals": dict(slug="animals", adj="Animal", thumb="Animal Quiz", about
         "Music": dict(slug="music", adj="Music", thumb="Music Quiz", about="music"),
         "Everyday Inventions": dict(slug="inventions", adj="Invention", thumb="Invention Quiz", about="everyday inventions"),
         "Sports": dict(slug="sports", adj="Sports", thumb="Sports Quiz", about="sports"),
-        "Inventions and Everyday Things": dict(slug="everyday", adj="Everyday Things", thumb="Everyday Things Quiz", about="everyday things")}
+        "Inventions and Everyday Things": dict(slug="everyday", adj="Everyday Things", thumb="Everyday Things Quiz", about="everyday things", low="everyday trivia")}
 ORDER = list(INFO)
 CURVE = [(7, 3, 0), (5, 5, 0), (4, 5, 1), (2, 4, 4), (0, 3, 7)]  # easy, medium, hard per round of 10 = the bank's 18 / 20 / 12
 # mode: (name on screen and in the chapters, rule on the round card, the same rule spoken)

@@ -454,10 +454,22 @@
   "agrees": true,
   "confidence": 3,
   "ambiguous": null,
-  "note": "",
-  "hash": "8b2276dad809",
+  "note": "Santa Anna hoped chicle could serve as a cheap rubber substitute for carriage tires, but Thomas Adams ended up turning it into chewing gum.",
+  "hash": "6c96ceb701cb",
   "date": "2026-12-23",
-  "q": "What was chicle meant for before it became chewing gum?"
+  "q": "What did Mexico's General Santa Anna hope chicle would be used for?",
+  "history": [
+   {
+    "pick": "Carriage wheels",
+    "agrees": true,
+    "confidence": 3,
+    "ambiguous": null,
+    "note": "",
+    "hash": "8b2276dad809",
+    "date": "2026-12-23",
+    "q": "What was chicle meant for before it became chewing gum?"
+   }
+  ]
  },
  "food-47": {
   "pick": "Chicken Feed",

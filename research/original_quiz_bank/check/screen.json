@@ -84,10 +84,22 @@
   "level": "opened",
   "url": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)",
   "evidence": "Answer: with Ann in his grasp and begins climbing the Empire State Building | Why line (King_Kong_(1933_film)): These models were about 14 to 18 inches (36 to 46 cm) in height. They were made of metal armatures padded with cotton, latex, and rabbit fur",
-  "note": "The small models did the climbing scenes; height range on the page is 14 to 18 inches.",
-  "hash": "f7c9893bc48d",
+  "note": "Fixer: 'in many shots', because the page says close-ups used a full-size head and shoulders and a large arm.",
+  "hash": "d1d5c2480ff3",
   "date": "2026-12-23",
-  "q": "Which skyscraper does King Kong climb in the 1933 film?"
+  "q": "Which skyscraper does King Kong climb in the 1933 film?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)",
+    "evidence": "Answer: with Ann in his grasp and begins climbing the Empire State Building | Why line (King_Kong_(1933_film)): These models were about 14 to 18 inches (36 to 46 cm) in height. They were made of metal armatures padded with cotton, latex, and rabbit fur",
+    "note": "The small models did the climbing scenes; height range on the page is 14 to 18 inches.",
+    "hash": "f7c9893bc48d",
+    "date": "2026-12-23",
+    "q": "Which skyscraper does King Kong climb in the 1933 film?"
+   }
+  ]
  },
  "screen-10": {
   "verdict": "ok",

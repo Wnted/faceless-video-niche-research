@@ -5329,7 +5329,7 @@
   ],
   "answer": "Manna",
   "difficulty": 1,
-  "why": "Exodus says that before baking it tasted like wafers made with honey.",
+  "why": "Exodus says it tasted like wafers made with honey.",
   "source": "https://en.wikipedia.org/wiki/Manna",
   "checked": "2026-12-23",
   "hard_to_guess": false
@@ -6316,7 +6316,7 @@
   ],
   "answer": "Pufferfish",
   "difficulty": 1,
-  "why": "Its organs hold a deadly poison, so training takes two or three years.",
+  "why": "Its organs hold a deadly poison, so learning to prepare it safely takes years.",
   "source": "https://en.wikipedia.org/wiki/Fugu",
   "checked": "2026-12-23",
   "hard_to_guess": false
@@ -6926,7 +6926,7 @@
  {
   "id": "food-46",
   "theme": "Food and Drink",
-  "q": "What was chicle meant for before it became chewing gum?",
+  "q": "What did Mexico's General Santa Anna hope chicle would be used for?",
   "options": [
    "Shoe polish",
    "Roof tiles",
@@ -6935,7 +6935,7 @@
   ],
   "answer": "Carriage wheels",
   "difficulty": 3,
-  "why": "Santa Anna, the Mexican general, took a load to New York but made no money from gum.",
+  "why": "Chicle went into chewing gum instead, and the general made no money from it.",
   "source": "https://en.wikipedia.org/wiki/Antonio_López_de_Santa_Anna",
   "checked": "2026-12-23",
   "hard_to_guess": false
@@ -7192,7 +7192,7 @@
   ],
   "answer": "A cannon",
   "difficulty": 1,
-  "why": "A comic version by Malcolm Arnold features rifles, vacuum cleaners and a floor polisher.",
+  "why": "A parody by Malcolm Arnold features rifles, vacuum cleaners and a floor polisher.",
   "source": "https://en.wikipedia.org/wiki/1812_Overture",
   "checked": "2026-12-23",
   "hard_to_guess": false
@@ -8020,7 +8020,7 @@
   ],
   "answer": "Empire State Building",
   "difficulty": 1,
-  "why": "The mighty ape was really a small model, under two feet tall and covered in rabbit fur.",
+  "why": "In many shots the mighty ape was a small model, under two feet tall with rabbit fur.",
   "source": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)",
   "checked": "2026-12-23",
   "hard_to_guess": false
@@ -8964,10 +8964,11 @@
   ],
   "answer": "Roses",
   "difficulty": 1,
-  "why": "The winner's blanket is made with 554 red blooms, and the race is nicknamed after it.",
+  "why": "A New York columnist nicknamed the race the Run for the Roses in 1925.",
   "source": "https://en.wikipedia.org/wiki/Kentucky_Derby",
   "checked": "2026-12-23",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://www.history.com/articles/kentucky-derby"
  },
  {
   "id": "sports-15",
@@ -9342,10 +9343,11 @@
   ],
   "answer": "42",
   "difficulty": 2,
-  "why": "It honors Jackie Robinson, and every player has worn it on April 15 since 2009.",
+  "why": "It honors Jackie Robinson, and every player wears it on the yearly Jackie Robinson Day.",
   "source": "https://en.wikipedia.org/wiki/Jackie_Robinson",
   "checked": "2026-12-23",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Jackie_Robinson_Day"
  },
  {
   "id": "sports-37",
@@ -10336,10 +10338,11 @@
   ],
   "answer": "It only rang at 4 a.m.",
   "difficulty": 3,
-  "why": "Levi Hutchins, a New Hampshire clockmaker, built it only for himself, to get up for his job.",
+  "why": "Levi Hutchins, a New Hampshire clockmaker, built it only for himself and never patented it.",
   "source": "https://en.wikipedia.org/wiki/Alarm_clock",
   "checked": "2026-12-23",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://www.history.com/articles/who-invented-alarm-clock"
  },
  {
   "id": "everyday-45",

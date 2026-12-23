@@ -232,10 +232,11 @@
   ],
   "answer": "Roses",
   "difficulty": 1,
-  "why": "The winner's blanket is made with 554 red blooms, and the race is nicknamed after it.",
+  "why": "A New York columnist nicknamed the race the Run for the Roses in 1925.",
   "source": "https://en.wikipedia.org/wiki/Kentucky_Derby",
   "checked": "2026-12-23",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://www.history.com/articles/kentucky-derby"
  },
  {
   "id": "sports-15",
@@ -610,10 +611,11 @@
   ],
   "answer": "42",
   "difficulty": 2,
-  "why": "It honors Jackie Robinson, and every player has worn it on April 15 since 2009.",
+  "why": "It honors Jackie Robinson, and every player wears it on the yearly Jackie Robinson Day.",
   "source": "https://en.wikipedia.org/wiki/Jackie_Robinson",
   "checked": "2026-12-23",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://en.wikipedia.org/wiki/Jackie_Robinson_Day"
  },
  {
   "id": "sports-37",

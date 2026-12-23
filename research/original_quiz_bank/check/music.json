@@ -103,11 +103,23 @@
   "verdict": "ok",
   "level": "opened",
   "url": "https://en.wikipedia.org/wiki/1812_Overture",
-  "evidence": "Answer: is best known for its climactic volley of cannon fire, ringing chimes, and a brass fanfare finale | Why line (1812_Overture): The piece was parodied by composer Malcolm Arnold in A Grand, Grand Overture which features four rifles, three Hoover vacuum cleaners",
-  "note": "",
-  "hash": "4266c4fd9643",
+  "evidence": "Answer: is best known for its climactic volley of cannon fire, ringing chimes, and a brass fanfare finale | Why line (1812_Overture): The piece was parodied by composer Malcolm Arnold in A Grand, Grand Overture which features four rifles, three Hoover vacuum cleaners ... and an electric floor polisher",
+  "note": "Fixer: 'a comic version' is now 'a parody', as on the page.",
+  "hash": "fd8dba67e2cc",
   "date": "2026-12-23",
-  "q": "Which weapon is fired in Tchaikovsky's 1812 Overture?"
+  "q": "Which weapon is fired in Tchaikovsky's 1812 Overture?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://en.wikipedia.org/wiki/1812_Overture",
+    "evidence": "Answer: is best known for its climactic volley of cannon fire, ringing chimes, and a brass fanfare finale | Why line (1812_Overture): The piece was parodied by composer Malcolm Arnold in A Grand, Grand Overture which features four rifles, three Hoover vacuum cleaners",
+    "note": "",
+    "hash": "4266c4fd9643",
+    "date": "2026-12-23",
+    "q": "Which weapon is fired in Tchaikovsky's 1812 Overture?"
+   }
+  ]
  },
  "music-12": {
   "verdict": "ok",

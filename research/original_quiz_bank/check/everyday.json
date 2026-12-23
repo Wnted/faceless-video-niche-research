@@ -433,11 +433,23 @@
   "verdict": "ok",
   "level": "opened",
   "url": "https://en.wikipedia.org/wiki/Alarm_clock",
-  "evidence": "Answer: it only rang at 4 am, to wake him for his job | Why line (Alarm_clock): The first American alarm clock was created in 1787 by Levi Hutchins in Concord, New Hampshire. This device he made only for himself",
-  "note": "",
-  "hash": "65b3e04f0a3f",
+  "evidence": "Answer: it only rang at 4 am, to wake him for his job | Why line (who-invented-alarm-clock): Hutchins didn’t patent his invention, which is just as well",
+  "note": "Fixer dropped the reason 'for his job' from the why line: History.com says 4 a.m. was his preferred time. The patent detail is on History.com.",
+  "hash": "171d554486c2",
   "date": "2026-12-23",
-  "q": "What was odd about an American alarm clock built in 1787?"
+  "q": "What was odd about an American alarm clock built in 1787?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://en.wikipedia.org/wiki/Alarm_clock",
+    "evidence": "Answer: it only rang at 4 am, to wake him for his job | Why line (Alarm_clock): The first American alarm clock was created in 1787 by Levi Hutchins in Concord, New Hampshire. This device he made only for himself",
+    "note": "",
+    "hash": "65b3e04f0a3f",
+    "date": "2026-12-23",
+    "q": "What was odd about an American alarm clock built in 1787?"
+   }
+  ]
  },
  "everyday-45": {
   "verdict": "ok",

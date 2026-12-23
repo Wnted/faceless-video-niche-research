@@ -746,10 +746,11 @@
   ],
   "answer": "It only rang at 4 a.m.",
   "difficulty": 3,
-  "why": "Levi Hutchins, a New Hampshire clockmaker, built it only for himself, to get up for his job.",
+  "why": "Levi Hutchins, a New Hampshire clockmaker, built it only for himself and never patented it.",
   "source": "https://en.wikipedia.org/wiki/Alarm_clock",
   "checked": "2026-12-23",
-  "hard_to_guess": false
+  "hard_to_guess": false,
+  "source2": "https://www.history.com/articles/who-invented-alarm-clock"
  },
  {
   "id": "everyday-45",
