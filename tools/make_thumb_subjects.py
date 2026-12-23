@@ -62,13 +62,13 @@ def eclipse(px=1000):
     """The Sun hidden by the Moon: a black disc, the pale streamers of the corona around it, a thin pink rim and one last bright point."""
     import numpy as np
     from PIL import Image
-    rng = np.random.default_rng(5); y, x = (np.mgrid[0:px, 0:px] - px / 2) / (px / 2); r = np.hypot(x, y); t = np.arctan2(y, x); R0 = .40
+    rng = np.random.default_rng(5); y, x = (np.mgrid[0:px, 0:px] - px / 2) / (px / 2); r = np.hypot(x, y); t = np.arctan2(y, x); R0 = .53
     ray = sum(rng.uniform(.4, 1) / k ** .6 * np.sin(k * t + rng.uniform(0, 6.3) + 1.2 * np.sin(2 * t + k)) for k in (2, 3, 5, 9, 14, 23, 37, 61)) / 4
     h = np.maximum(r - R0, 0); long_ = 1 + .55 * np.cos(2 * t) + .75 * ray  # longer at the Sun's equator
-    c = .95 * np.exp(-h / .035) + .62 * np.exp(-h / (.13 * np.maximum(long_, .25))) * (1 + .5 * ray); c *= np.clip((1 - r) / .35, 0, 1) ** 1.5
+    c = .95 * np.exp(-h / .035) + .62 * np.exp(-h / (.11 * np.maximum(long_, .25))) * (1 + .5 * ray); c *= np.clip((1 - r) / .4, 0, 1) ** 1.5
     rgb = np.array((.93, .96, 1.0))[None, None] * c[..., None] + np.array((1, .25, .35))[None, None] * (.8 * np.exp(-(h / .008) ** 2) * (.6 + ray).clip(0, 1))[..., None]
-    b = np.hypot(x - R0 * .74, y + R0 * .69); rgb += (np.exp(-(b / .035) ** 2) * 1.6 + .5 * np.exp(-b / .05))[..., None]
-    a = np.clip(rgb.max(-1), 0, 1); hide = (r < R0) & (b > .05); a = np.where(hide, 1, a); rgb = np.where(hide[..., None], .008, np.clip(rgb / np.maximum(a, .02)[..., None], 0, 1))
+    b = np.hypot(x - R0 * .74, y + R0 * .69); gem = (1.5 * np.exp(-(b / .045) ** 2) + .4 * np.exp(-b / .05))[..., None]
+    a = np.where(r < R0, 1, np.clip((rgb + gem).max(-1), 0, 1)); rgb = np.clip(np.where((r < R0)[..., None], gem, (rgb + gem) / np.maximum(a, .02)[..., None]), 0, 1)
     return Image.fromarray((np.dstack([rgb, a]) * 255).astype(np.uint8), "RGBA")
 
 
@@ -426,12 +426,12 @@ def eye():
     ball(mat("s", (1, 1, 1), .1, emit=5), .13, (-.24, -2.12, .32), (1, .3, 1.2))
     def vein(a, r, w, n):  # wanders from the edge of the ball towards the iris and splits
         pts = []
-        while r > R.uniform(1.0, 1.25) and len(pts) < n: pts.append((a, r)); r -= .09; a += R.uniform(-.11, .11)
+        while r > R.uniform(1.0, 1.25) and len(pts) < n: pts.append((a, r)); r -= .06; a += R.uniform(-.05, .05)
         at = lambda a, r: Vector((r * math.cos(a), -math.sqrt(max(0, 4 - r * r)), r * math.sin(a))) * 1.002
         for k, (b, c) in enumerate(zip(pts, pts[1:])): rod(red, at(*b), at(*c), w * (1 - .7 * k / n), w * (1 - .7 * (k + 1) / n), 6); ball(red, w * (1 - .7 * k / n), at(*b), seg=8)
         if w > .015 and len(pts) > 4:
-            for k in (2, 4): vein(pts[k][0] + .05, pts[k][1], w * .6, n - k)
-    for i in range(22): vein(2 * math.pi * i / 22 + R.uniform(-.1, .1), 1.9, R.uniform(.018, .034), 12)
+            for k, side in ((2, .05), (4, -.05)): vein(pts[k][0] + side, pts[k][1], w * .6, n - k)
+    for i in range(22): vein(2 * math.pi * i / 22 + R.uniform(-.1, .1), 1.9, R.uniform(.018, .034), 15)
     three_lights(.8, (1, .95, .9)); camera((0, -13, 0), (0, 0, 0), 92)
 
 
@@ -456,7 +456,7 @@ def microwave():
     shell, dark, win = mat("s", (0.86, 0.86, 0.84), .35), mat("d", (0.02, 0.02, 0.025), .3), mat("i", (1.0, 0.55, 0.16), .7, emit=1.6)
     steel, panel, led = mat("m", (0.75, 0.75, 0.78), .2, .95), mat("p", (0.10, 0.10, 0.12), .4), mat("l", (0.1, 1.0, 0.45), emit=8)
     box(shell, (5.2, 2.8, .14), (0, 0, 1.5), bevel=.05); box(shell, (5.2, 2.8, .14), (0, 0, -1.5), bevel=.05); box(shell, (.14, 2.8, 3.0), (-2.55, 0, 0)); box(shell, (1.4, 2.8, 3.0), (1.9, 0, 0)); box(win, (3.8, .1, 3.0), (-.6, 1.3, 0))
-    for x, z, w, h in ((-.6, 1.25, 3.9, .5), (-.6, -1.25, 3.9, .5), (-2.35, 0, .4, 3.0), (1.1, 0, .5, 3.0)): box(shell, (w, .22, h), (x, -1.48, z), bevel=.04)
+    for x, z, w, h in ((-.6, 1.25, 3.9, .5), (-.6, -1.25, 3.9, .5), (-2.35, 0, .4, 2.04), (1.1, 0, .5, 2.04)): box(shell, (w, .22, h), (x, -1.48, z), bevel=.04)
     for i in range(1, 22): box(dark, (.018, .03, 2.0), (-2.15 + 3.0 * i / 22, -1.42, 0), bevel=0)  # the mesh in the window
     for i in range(1, 15): box(dark, (3.0, .03, .018), (-.65, -1.42, -1.0 + 2.0 * i / 15), bevel=0)
     rod(steel, (.98, -1.78, -1.05), (.98, -1.78, 1.05), .075)
@@ -532,7 +532,7 @@ def cold_hand():
     for x, z in ((-1.02, 2.20), (-.32, 2.62), (.30, 2.46), (.92, 1.86), (1.78, .62)):  # frost on the finger tips
         for _ in range(26):
             t, q = R.uniform(0, 6.28), R.uniform(.35, 1); r = .25; ball(ice, R.uniform(.018, .05), (x + r * q * math.cos(t), -.10 - r * math.sqrt(max(0, 1 - q * q)), z - .12 + r * q * math.sin(t)), seg=8)
-    three_lights(.9, (1, .92, .85)); camera((0, -14, .3), (.15, 0, .3), 82)
+    three_lights(.9, (1, .92, .85)); camera((0, -14, .1), (.15, 0, .05), 78)
 
 
 def tap():
@@ -552,7 +552,7 @@ def tap():
 
 def helmet():
     """A space helmet with a gold visor and a crack in it."""
-    white, grey, gold = mat("w", (0.88, 0.88, 0.87), .35), mat("g", (0.32, 0.33, 0.36), .4, .7), mat("v", (0.95, 0.52, 0.10), .07, 1.0); red, crack = mat("r", (0.75, 0.03, 0.03), .4), mat("c", (0.015, 0.012, 0.012), .6)
+    white, grey, gold = mat("w", (0.88, 0.88, 0.87), .35), mat("g", (0.32, 0.33, 0.36), .4, .7), mat("v", (1.0, 0.50, 0.06), .09, .85, emit=.16); red, crack = mat("r", (0.75, 0.03, 0.03), .4), mat("c", (0.95, 0.97, 1.0), .6, emit=1.4)
     ball(white, 2.0, (0, 0, .2), (1, 1, 1.02), seg=128); ball(grey, 1, (0, -.58, .22), (1.66, 1.54, 1.40), seg=128); ball(gold, 1, (0, -.70, .22), (1.52, 1.52, 1.26), seg=128)
     for s in (-1, 1): cyl(grey, .56, .36, (s * 1.98, .1, .15), (0, math.pi / 2, 0), bevel=.08); cyl(red, .34, .2, (s * 2.18, .1, .15), (0, math.pi / 2, 0), bevel=.06)
     cyl(grey, 1.45, .30, (0, 0, -1.72), bevel=.06); cyl(white, 1.62, .34, (0, 0, -2.0), bevel=.1); box(red, (.34, .3, 1.5), (0, -.02, 2.05), (0, 0, 0), .1)
@@ -581,12 +581,12 @@ def prism():
     for y in (-.55, .55):
         for k in range(3): a, b = T[k], T[(k + 1) % 3]; rod(edge, (a[0], y, a[1]), (b[0], y, b[1]), .035); ball(edge, .036, (a[0], y, a[1]), seg=16)
     for a in T: rod(edge, (a[0], -.55, a[1]), (a[0], .55, a[1]), .035)
-    beam = mat("w", (1, 1, 1), emit=5); slab(beam, [(-3.3, -.72), (-.70, .12), (-.70, .26), (-3.3, -.58)], -.06, .06)
+    beam = mat("w", (1, 1, 1), emit=5); slab(beam, [(-2.6, -.50), (-.70, .12), (-.70, .26), (-2.6, -.36)], -.06, .06)
     cols = [(1, .02, .02), (1, .28, .0), (1, .80, .0), (.05, .80, .08), (.0, .35, 1), (.10, .05, .85), (.42, .02, .85)]
     for i, c in enumerate(cols):  # red bends least, so it is on top
-        a0, a1, b0, b1 = .34 - .055 * i, .34 - .055 * (i + 1), .75 - .34 * i, .75 - .34 * (i + 1); slab(mat(f"c{i}", c, emit=2.0), [(.74, a1), (3.3, b1), (3.3, b0), (.74, a0)], -.05, .05)
+        a0, a1, b0, b1 = .34 - .055 * i, .34 - .055 * (i + 1), .85 - .33 * i, .85 - .33 * (i + 1); slab(mat(f"c{i}", c, emit=2.0), [(.74, a1), (2.75, b1), (2.75, b0), (.74, a0)], -.05, .05)
         slab(mat(f"d{i}", c, emit=.9), [(-.70, .19), (.74, a1), (.74, a0)], -.02, .02)
-    three_lights(.8); camera((-1.2, -14, 1.0), (0, 0, .05), 76)
+    three_lights(.8); camera((-1.2, -14, 1.0), (.05, 0, .05), 86)
 
 
 def movie_camera():
