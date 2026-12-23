@@ -34,6 +34,7 @@ sources:
 
 
 
+
 ## The Lamp in the Middle
 visuals: SDO whole Sun in ultraviolet light
 
@@ -176,7 +177,7 @@ Every so often, Venus passes directly between the Earth and the Sun. When it doe
 
 In seventeen sixteen, the astronomer Edmond Halley explained what such a dot could be good for. If people in widely separated places all timed the crossing, they would each get a slightly different answer, because each would be looking from a slightly different angle. From those differences you could work out how far away the Sun is. At that time nobody really knew. Halley had watched Mercury cross the Sun in sixteen seventy-seven, and that is what gave him the idea.
 
-visuals: James Cook ship at sea and Tahiti shore
+visuals: James Cook at sea and Tahiti shore
 
 When the crossings came, dozens of expeditions went out to meet them. One of the ships that went was the Endeavour, with Captain James Cook in command. The ship sailed to Tahiti, on the other side of the world. The crew set up their instruments by the shore, at a place that is still called Point Venus. On the third of June, seventeen sixty-nine, they put their eyes to the telescopes, and watched a black dot cross from one side of the Sun to the other.
 
