@@ -1052,7 +1052,8 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
     rest = [t for t in QT.next_themes() if t != theme]
     soon = f"{QT.info(rest[0])['adj']} Quiz" if rest else None
     hook_t, voice, theme_i = rng.choice(QT.HOOKS), rng.choice(VOICES), rng.randrange(len(THEMES))
-    hook = lambda n: hook_t.format(n=n, g=round(n * 0.8), adj=inf["adj"].lower())
+    goal = lambda rs: dict(n=sum(len(r["qs"]) for r in rs), p=QT.points(rs), g=round(QT.points(rs) * 0.8))
+    hook = lambda rs: hook_t.format(adj=inf["adj"].lower(), **goal(rs))
     raw, memo = tts_factory(1.1), {}
     def tts(text, v):
         if (text, v) not in memo: memo[(text, v)] = raw(text, v)
@@ -1063,7 +1064,7 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
     qs = [q for r in rounds for q in r["qs"]]; n = len(qs)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4, jpg = out / f"longquiz-{stamp}.mp4", out / f"longquiz-{stamp}.jpg"
-    dur, chapters = QT.build(rounds, theme, hook(n), voice, mp4, tts, seed, theme_i, no_easy, soon)
+    dur, chapters = QT.build(rounds, theme, hook(rounds), voice, mp4, tts, seed, theme_i, no_easy, soon)
     style = thumbs.pick_style(rng, "quiz")
     if style == "split": style = "words_portrait"  # split cuts the text off at the edges
     still = theme_still(theme, style); own = None
@@ -1073,7 +1074,7 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
     if not thumbs.safe_make(jpg, inf["thumb"], style, None, n, seed, thumb_text=inf["thumb"], frame=still):
         thumbnail(jpg, inf["thumb"], n, THEMES[theme_i], np.random.default_rng(seed))
     if own: own.unlink(missing_ok=True)
-    lt, title = titles.pick(titles.QUIZ, rng, "quiz_long", n=n, g=round(n * 0.8), theme=inf["adj"], about=inf["about"].title().replace("The ", "the "))
+    lt, title = titles.pick(titles.QUIZ, rng, "quiz_long", **goal(rounds), theme=inf["adj"], about=inf["about"].title().replace("The ", "the "))
     arms = {"hook": hook_t, "voice": voice, "theme": str(theme_i), "format": "longform_native", "thumb_style": style,
             "lq_len": "std", "lt_title": lt, "quiz_theme": slug}
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title,
@@ -1082,7 +1083,7 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
             "duration": round(dur, 1), "rounds": [r["name"] for r in rounds], "question_ids": [q["id"] for q in qs],
             "tags": [f"{inf['adj'].lower()} quiz", f"{inf['adj'].lower()} trivia", f"{inf['adj'].lower()} questions and answers",
                      "trivia quiz", f"{n} trivia questions", "quiz with answers", "quiz", "trivia", "easy to hard quiz"],
-            "tiktok_caption": f"{inf['adj']} quiz: can you get {round(n * 0.8)} of {n}? #quiz #trivia #fyp"}
+            "tiktok_caption": f"{inf['adj']} quiz: can you score {goal(rounds)['g']} of {goal(rounds)['p']} points? #quiz #trivia #fyp"}
     (out / f"longquiz-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     Q.mark_used(qs)
     made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})

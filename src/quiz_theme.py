@@ -18,6 +18,7 @@ from render import font, wrap, center_text, tone, whoosh, pad, write_wav, THEMES
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1920, 1080, 24
 CDS = {"easy": 3.0, "medium": 4.0, "hard": 6.0}  # countdown seconds; the two-choice round always gets 3
+LATE_MIN = 4.0      # think-first round: the four answers appear with the clock, so an easy question gets 4 s too
 WHY_MAX = 4.0       # a why line stays (or is spoken) this long at most
 LIMIT = 840         # 14 min: past it the easy questions lose their why, then questions go (never under MIN_Q)
 MIN_Q = 45
@@ -39,7 +40,7 @@ MODES = {"pick": ("Warm-Up", "FOUR ANSWERS, ONE IS RIGHT", ""),
          "double": ("Double Points", "2 POINTS FOR EVERY ANSWER", "Every answer is worth two points.")}
 ROUND_MODES = ["pick", "judge", "two", "late", "double"]
 TIERS = ["Keep practicing", "Not bad", "Smart", "Genius", "Trivia legend"]
-OTHERS = re.compile(r"\bof these\b", re.I)  # a question that needs its four options on screen
+OTHERS = re.compile(r"\bof these\b|^Which (event|word)\b", re.I)  # a question that needs its four options on screen
 NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
 
 
@@ -98,7 +99,7 @@ def prepare(q, mode, rng, truth=True):
     else:
         q["show"] = [q["answer"], trap] if mode == "two" else list(q["options"])
         rng.shuffle(q["show"]); q["right"] = q["show"].index(q["answer"])
-    q["cd"] = 3.0 if mode == "two" else CDS[q["difficulty"]]
+    q["cd"] = 3.0 if mode == "two" else max(LATE_MIN if mode == "late" else 0, CDS[q["difficulty"]])
     q["picture"] = picture(q)
     return q
 
@@ -383,7 +384,7 @@ class Scene:
             d.text((124, y + 49), band, font=font("Black", 56), fill=th[4], anchor="lm"); d.text((880, y + 49), label, font=font("Bold", 50), fill=th[4], anchor="rm")
         from longform_quiz import pill
         pill(d, 500, 880, "COMMENT YOUR SCORE", font("Black", 56), th[3], th[4], 44, 104)
-        t = f"Coming soon: the {self.soon}" if self.soon else "Subscribe for the next quiz"
+        t = f"Next in this series: the {self.soon}" if self.soon else "Subscribe for the next quiz"
         d.text((500, 990), t, font=fit_lines(t, "Bold", 48, 860, 80, 1)[0], fill=(255, 255, 255), anchor="mm")
         return im
 
@@ -430,7 +431,7 @@ def timeline(rounds, theme, hook, voice, tts, no_easy=False, soon=None):
                 segs.append((t, du, "score", i)); t += du
     chapters.append((t, "Final score"))
     end = say(f"That was question {n}! Add up your points. How many did you get, out of {points(rounds)}?", t + 0.3)
-    last = f"Tell us your score in the comments.{f' Coming soon: the {soon}.' if soon else ' And subscribe for the next quiz.'}"
+    last = f"Tell us your score in the comments.{f' Next in this series: the {soon}.' if soon else ' And subscribe for the next quiz.'}"
     a = tts(last, voice); du = max(12.0, end - t + 0.6 + len(a) / SR + 0.6)
     clips.append((t + du - 0.6 - len(a) / SR, a)); segs.append((t, du, "outro", None)); t += du  # the voice ends 0.6 s before the video
     return segs, clips, chapters, t
@@ -440,7 +441,7 @@ def fit(rounds, theme, hook, voice, tts, max_sec=LIMIT, soon=None):
     """(rounds, no_easy, seconds): over max_sec the easy questions lose their why, then questions go, never under MIN_Q."""
     rounds = [dict(r, qs=list(r["qs"])) for r in rounds]; no_easy = False
     while True:
-        n = sum(len(r["qs"]) for r in rounds); est = timeline(rounds, theme, hook(n), voice, tts, no_easy, soon)[3]
+        n = sum(len(r["qs"]) for r in rounds); est = timeline(rounds, theme, hook(rounds), voice, tts, no_easy, soon)[3]
         print(f"plan: {n} questions = {est:.0f} s{' (no why on easy ones)' if no_easy else ''}")
         if est <= max_sec: return rounds, no_easy, est
         if not no_easy: no_easy = True; continue
@@ -500,7 +501,8 @@ def build(rounds, theme, hook, voice, out_path, tts, seed, theme_i, no_easy=Fals
 
 
 # ---------------- texts ----------------
-HOOKS = ["{n} {adj} questions. Can you get {g} right?", "How many of these {n} {adj} questions can you get?"]
+# {p} = points in the episode (the last round counts double), {g} = 80% of them: the "Genius" band of the score table
+HOOKS = ["{n} {adj} questions, {p} points. Can you score {g}?", "How many of these {n} {adj} questions can you get?"]
 
 
 def sources(rounds, most=5):
