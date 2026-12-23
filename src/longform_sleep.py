@@ -20,7 +20,7 @@ an episode without that file is never uploaded on its own (stock search put a so
 Writes out/sleep-<stamp>.mp4/.jpg/.json for upload_youtube.py; state/longform_sleep.json keeps the made list.
 --test: 2 chapters, no state.  --episode ID: that episode, used or not (with --unused: only if it was never uploaded).  --min-sec / --max-sec: length window of the mix.
 """
-import argparse, datetime as dt, json, random, re, subprocess, sys, tempfile, zlib
+import argparse, datetime as dt, json, random, re, subprocess, sys, tempfile, time, zlib
 from pathlib import Path
 import numpy as np
 
@@ -138,7 +138,8 @@ class Clips:
     """Stands in for facts.pexels_clip while an episode renders, so the pictures a reviewer approved are the ones uploaded.
     scripts/sleep/clips/<episode>.json: {"pins": {"search term": ["px:1", "nasa:x", ...]}, "avoid": ["px:9", ...],
     "clips": {"px:1": {"url": ..., "sec": 20, "by": ..., "page": ...}}}. A term with pins takes the least used pin (long enough
-    for the cut first); a term without pins, or whose pins all fail to download, falls back to the stock search, which skips
+    for the cut first). If all its pins fail to download, a clip shown a moment ago comes back; a term without pins, or a failure
+    right at the start, falls back to the stock search, which skips
     `avoid` and the clips this episode already showed. log = every cut's term and clip id.
     A NASA clip may also carry "frame": {} (how the picture is laid out: "crop" [x0, y0, x1, y1] as shares of the picture, "fit" pad or
     cover, "focus", "grow", see nasa_media.frame_picture, and "lift", a gamma over 1 for a dim picture that GRADE would turn black), so a
@@ -157,7 +158,10 @@ class Clips:
         if out.exists(): return out
         url = self.clips[cid]["url"]
         for u in dict.fromkeys(url.replace("~large.", f"~{size}.") for size in ("large", "orig", "medium")):  # NASA has no ~large for smaller pictures
-            r = facts.requests.get(u, timeout=90)
+            for wait in (10, 30, 60, 0):  # Pixabay answers 429 when one run asks for many clips: wait, do not lose an approved picture
+                r = facts.requests.get(u, timeout=90)
+                if getattr(r, "status_code", 200) not in (429, 500, 502, 503, 504) or not wait: break
+                time.sleep(wait)
             if r.ok: break
         r.raise_for_status()
         m = self.clips[cid]
@@ -207,6 +211,13 @@ class Clips:
             self.shown[c] = (self.shown.get(c, (0, 0))[0] + 1, self.n)
             self.log.append({"q": query, "id": c, "sec": round(dur, 1), "how": "pinned"})
             m = self.clips[c]; CS.note(c, m.get("by"), m.get("page"), m.get("title")); return CS.register(path, c)  # ids for state/clips_<channel>.json
+        old = sorted((v[1], c) for c, v in self.shown.items() if self.n - v[1] >= 4 and c not in self.dead and not short(c)) if self.pins.get(query) else []
+        for _, c in old[:-4:-1]:  # every pin of this term failed: an approved picture from a moment ago, not a stock search nobody looked at
+            try: path = self.fetch(c)
+            except Exception: continue
+            self.shown[c] = (self.shown[c][0] + 1, self.n)
+            self.log.append({"q": query, "id": c, "sec": round(dur, 1), "how": "pinned again"})
+            m = self.clips[c]; CS.note(c, m.get("by"), m.get("page"), m.get("title")); return CS.register(path, c)
         used |= self.avoid | {tuple(x["_u"]) for x in self.log if "_u" in x}
         before = set(used); path = self.search(query, dur, tmp, used, *a, **k)
         new = [u for u in used - before]

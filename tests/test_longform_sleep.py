@@ -211,6 +211,27 @@ def test_dead_pin_falls_back_to_search_without_banned_or_repeated_clips(box, mon
     assert [x["how"] for x in c.log] == ["searched", "searched"]
 
 
+def test_term_with_only_dead_pins_reuses_an_approved_picture(box, monkeypatch):
+    m = lambda i: {"url": "u", "sec": 0, "by": "NASA"}
+    c, calls = clips(box, monkeypatch, {"pins": {"mars": [f"nasa:{i}" for i in range(6)], "road": ["pb:1"]},
+                                        "clips": {**{f"nasa:{i}": m(i) for i in range(6)}, "pb:1": {"url": "u", "sec": 20}}}, dead={"pb:1"})
+    for _ in range(6): c("mars", 9, box, set())
+    assert str(c("road", 9, box, set())) == "nasa:2" and not calls  # not one of the last three cuts, and no stock search
+    assert c.log[-1]["how"] == "pinned again" and c.log[-1]["id"] == "nasa:2"
+
+
+def test_busy_clip_server_is_asked_again(box, monkeypatch):
+    waits, codes = [], [429, 429, 200]
+    class R:
+        content = b"x"
+        def __init__(self, code): self.status_code, self.ok = code, code == 200
+        def raise_for_status(self): assert self.ok
+    monkeypatch.setattr(L.facts.requests, "get", lambda u, **k: R(codes.pop(0))); monkeypatch.setattr(L.time, "sleep", waits.append)
+    monkeypatch.setattr(L.facts, "_probe_ok", lambda p: True)
+    (box / "clips").mkdir(exist_ok=True); (box / "clips" / "ep.json").write_text(json.dumps({"clips": {"pb:1": {"url": "https://x/1", "sec": 9}}}))
+    assert L.Clips("ep", box).fetch("pb:1").read_bytes() == b"x" and waits == [10, 30]
+
+
 def test_nasa_still_falls_back_to_the_original_size(box, monkeypatch):
     url = "https://images-assets.nasa.gov/image/A/A~large.jpg"
     (box / "clips").mkdir(exist_ok=True); (box / "clips" / "ep.json").write_text(json.dumps({"clips": {"nasa:A": {"url": url}}}))
