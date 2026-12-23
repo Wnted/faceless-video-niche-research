@@ -82,7 +82,7 @@
   ],
   "answer": "Jericho",
   "difficulty": 1,
-  "why": "The army marched around it once a day for six days, then seven times.",
+  "why": "The army circled it once a day for six days, then seven times on the seventh.",
   "source": "https://en.wikipedia.org/wiki/Battle_of_Jericho",
   "checked": "2026-12-23",
   "hard_to_guess": false,
@@ -237,7 +237,7 @@
   ],
   "answer": "Their feet",
   "difficulty": 1,
-  "why": "Peter refused at first, so the task was interrupted before it could be finished.",
+  "why": "Peter refused at first, but then he was willing to have his whole body washed.",
   "source": "https://en.wikipedia.org/wiki/John_13",
   "checked": "2026-12-23",
   "hard_to_guess": false
@@ -625,7 +625,7 @@
  {
   "id": "bible-37",
   "theme": "The Bible",
-  "q": "What did Samson find in the body of the lion he had killed?",
+  "q": "What did Samson find in the body of a dead lion?",
   "options": [
    "Gold coins",
    "Honey",
@@ -862,7 +862,7 @@
   ],
   "answer": "He fell asleep",
   "difficulty": 3,
-  "why": "Paul had been preaching for a very long time in a building with three storeys.",
+  "why": "Paul had been preaching for a very long time in a building three floors high.",
   "source": "https://en.wikipedia.org/wiki/Eutychus",
   "checked": "2026-12-23",
   "hard_to_guess": false
