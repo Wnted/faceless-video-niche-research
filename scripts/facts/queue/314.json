@@ -16,7 +16,8 @@
    "visual": "sunny city street people",
    "clips": [
     "pb:3630",
-    "pb:103558"
+    "pb:103558",
+    "pb:371577"
    ],
    "label": "DAY 1: NOTHING"
   },
@@ -46,7 +47,8 @@
    "visual": "solar flare sun",
    "clips": [
     "pb:56995",
-    "pb:191326"
+    "pb:191326",
+    "pb:160401"
    ],
    "label": "SOLAR WIND"
   },
@@ -66,7 +68,8 @@
    "visual": "old compass close up",
    "clips": [
     "pb:176024",
-    "pb:40154"
+    "pb:40154",
+    "pb:28446"
    ]
   }
  ],

@@ -36,7 +36,8 @@
    "visual": "mercury planet surface craters",
    "clips": [
     "nasa:PIA12998",
-    "nasa:PIA19247"
+    "nasa:PIA19247",
+    "pb:287865"
    ],
    "label": "OVER 400°C"
   },

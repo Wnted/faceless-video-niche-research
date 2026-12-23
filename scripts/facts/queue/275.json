@@ -16,7 +16,8 @@
    "visual": "sun core fusion",
    "clips": [
     "pb:130911",
-    "pb:188306"
+    "pb:188306",
+    "pb:24859"
    ],
    "label": "H TO HELIUM"
   },
@@ -25,7 +26,8 @@
    "visual": "solar flare",
    "clips": [
     "pb:144769",
-    "pb:191326"
+    "pb:191326",
+    "pb:108295"
    ],
    "label": "4M TONS/SEC"
   },
@@ -34,7 +36,8 @@
    "visual": "sun surface plasma",
    "clips": [
     "pb:53882",
-    "pb:53877"
+    "pb:53877",
+    "pb:53881"
    ],
    "label": "SLOW LIGHT"
   },
@@ -43,7 +46,8 @@
    "visual": "sun and earth space",
    "clips": [
     "pb:201404",
-    "pb:232050"
+    "pb:232050",
+    "pb:204738"
    ],
    "label": "2 SECONDS"
   },
@@ -52,7 +56,8 @@
    "visual": "sun surface flares",
    "clips": [
     "pb:56995",
-    "pb:160401"
+    "pb:160401",
+    "pb:139107"
    ],
    "label": "2 BILLION TONS"
   }

@@ -16,7 +16,8 @@
    "visual": "parent scolding child",
    "clips": [
     "pb:237643",
-    "pb:205216"
+    "pb:205216",
+    "pb:253997"
    ]
   },
   {
@@ -24,7 +25,9 @@
    "visual": "left hand",
    "clips": [
     "pb:4921",
-    "pb:168341"
+    "pb:168341",
+    "pb:32185",
+    "pb:32187"
    ],
    "label": "LEFT HAND ONLY"
   },
@@ -59,7 +62,8 @@
    "visual": "joint x-ray",
    "clips": [
     "pb:37712",
-    "pb:304525"
+    "pb:304525",
+    "pb:390014"
    ],
    "label": "GAS BUBBLE"
   },

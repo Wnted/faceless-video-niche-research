@@ -17,7 +17,8 @@
    "visual": "kidney anatomy",
    "clips": [
     "pb:136458",
-    "pb:357549"
+    "pb:357549",
+    "pb:21617"
    ],
    "label": "KIDNEY LIMIT"
   },
@@ -26,7 +27,8 @@
    "visual": "pouring water glass",
    "clips": [
     "pb:209665",
-    "pb:81173"
+    "pb:81173",
+    "pb:2290"
    ]
   },
   {
@@ -34,7 +36,8 @@
    "visual": "pile of salt",
    "clips": [
     "pb:79896",
-    "pb:89785"
+    "pb:89785",
+    "pb:128114"
    ],
    "label": "35 GRAMS"
   },

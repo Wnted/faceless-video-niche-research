@@ -35,7 +35,8 @@
      "visual": "space vacuum",
      "clips": [
       "pb:216826",
-      "pb:170275"
+      "pb:170275",
+      "pb:146516"
      ],
      "visual2": "empty tunnel"
     },
@@ -54,7 +55,8 @@
      "visual": "falling phone",
      "clips": [
       "pb:38084",
-      "pb:202987"
+      "pb:202987",
+      "pb:73916"
      ],
      "visual2": "skydiver falling"
     },
@@ -73,7 +75,8 @@
      "visual": "earth from space",
      "clips": [
       "pb:204738",
-      "pb:135988"
+      "pb:135988",
+      "pb:212499"
      ],
      "visual2": "planet rotating"
     },
@@ -82,7 +85,8 @@
      "visual": "tug of war",
      "clips": [
       "pb:239680",
-      "pb:136345"
+      "pb:136345",
+      "pb:50109"
      ],
      "visual2": "rope pulling"
     },
@@ -146,7 +150,8 @@
      "visual": "mount everest",
      "clips": [
       "pb:307398",
-      "pb:22512"
+      "pb:22512",
+      "pb:277097"
      ],
      "visual2": "mountain peak"
     },
@@ -155,7 +160,8 @@
      "visual": "dinner plate",
      "clips": [
       "pb:11676",
-      "pb:182932"
+      "pb:182932",
+      "pb:11679"
      ],
      "visual2": "narrow pipe"
     },
@@ -164,7 +170,8 @@
      "visual": "hot rock",
      "clips": [
       "pb:211700",
-      "pb:165400"
+      "pb:165400",
+      "pb:144678"
      ],
      "visual2": "glowing metal"
     },
@@ -193,7 +200,8 @@
      "visual": "water droplets",
      "clips": [
       "pb:1439",
-      "pb:159688"
+      "pb:159688",
+      "pb:17013"
      ],
      "visual2": "crystal rock"
     },
@@ -212,7 +220,8 @@
      "visual": "earth cross section",
      "clips": [
       "pb:8947",
-      "pb:55990"
+      "pb:55990",
+      "pb:9184"
      ],
      "visual2": "measuring tape"
     },
@@ -221,7 +230,8 @@
      "visual": "measuring tape",
      "clips": [
       "pb:149810",
-      "pb:9183"
+      "pb:9183",
+      "pb:149809"
      ],
      "visual2": "earth cross section"
     }
@@ -235,7 +245,8 @@
      "visual": "earthquake damage",
      "clips": [
       "pb:9183",
-      "pb:189046"
+      "pb:189046",
+      "pb:9184"
      ],
      "visual2": "seismograph"
     },
@@ -244,7 +255,8 @@
      "visual": "seismograph reading",
      "clips": [
       "pb:160767",
-      "pb:135658"
+      "pb:135658",
+      "pb:344380"
      ],
      "visual2": "ocean waves"
     },
@@ -263,7 +275,8 @@
      "visual": "earth core",
      "clips": [
       "pb:138113",
-      "pb:1236"
+      "pb:1236",
+      "pb:6268"
      ],
      "visual2": "metal sphere"
     },
@@ -272,7 +285,8 @@
      "visual": "continental crust",
      "clips": [
       "pb:88703",
-      "pb:215709"
+      "pb:215709",
+      "pb:307130"
      ],
      "visual2": "ocean floor"
     },
@@ -301,7 +315,8 @@
      "visual": "full moon",
      "clips": [
       "nasa:art002e009057",
-      "pb:199816"
+      "pb:199816",
+      "pb:75968"
      ],
      "visual2": "metal ball"
     },
@@ -310,7 +325,8 @@
      "visual": "sun surface",
      "clips": [
       "pb:56995",
-      "pb:2172"
+      "pb:2172",
+      "pb:44698"
      ],
      "visual2": "solar flare"
     },
@@ -319,7 +335,8 @@
      "visual": "hydraulic press",
      "clips": [
       "pb:6739",
-      "pb:37712"
+      "pb:37712",
+      "pb:111585"
      ],
      "visual2": "pressure gauge"
     },
@@ -347,7 +364,8 @@
      "visual": "foundry",
      "clips": [
       "pb:126663",
-      "pb:126662"
+      "pb:126662",
+      "pb:143016"
      ],
      "visual2": "molten iron"
     }
@@ -371,7 +389,8 @@
      "visual": "scale weight",
      "clips": [
       "pb:211700",
-      "pb:234084"
+      "pb:234084",
+      "pb:111585"
      ],
      "visual2": "bathroom scale"
     },
@@ -380,7 +399,8 @@
      "visual": "iron block",
      "clips": [
       "pb:40054",
-      "pb:199816"
+      "pb:199816",
+      "pb:203506"
      ],
      "visual2": "heavy metal"
     },
@@ -388,7 +408,9 @@
      "text": "As you get closer to all that heavy metal, its pull on you grows, even though rock above you is pulling the other way.",
      "visual": "magnet attraction",
      "clips": [
-      "pb:239680"
+      "pb:239680",
+      "pb:11578",
+      "pb:144678"
      ],
      "visual2": "magnet"
     },
@@ -397,7 +419,8 @@
      "visual": "glowing core",
      "clips": [
       "pb:138113",
-      "pb:165400"
+      "pb:165400",
+      "pb:159410"
      ],
      "visual2": "earth layers"
     },
@@ -416,7 +439,8 @@
      "visual": "space station",
      "clips": [
       "pb:126663",
-      "pb:189455"
+      "pb:189455",
+      "pb:233053"
      ],
      "visual2": "floating astronaut"
     },
@@ -435,7 +459,8 @@
      "visual": "rocket launch",
      "clips": [
       "pb:165234",
-      "pb:8"
+      "pb:8",
+      "pb:5715"
      ],
      "visual2": "speed blur"
     },
@@ -454,7 +479,8 @@
      "visual": "pendulum",
      "clips": [
       "pb:63040",
-      "pb:1236"
+      "pb:1236",
+      "pb:145367"
      ],
      "visual2": "ball thrown up"
     }
@@ -498,7 +524,8 @@
      "visual": "new zealand",
      "clips": [
       "pb:32606",
-      "pb:47162"
+      "pb:47162",
+      "pb:29982"
      ],
      "visual2": "spain landscape"
     },
@@ -507,7 +534,8 @@
      "visual": "skydiving",
      "clips": [
       "pb:81945",
-      "pb:9005"
+      "pb:9005",
+      "pb:204006"
      ],
      "visual2": "wind tunnel"
     },
@@ -585,7 +613,8 @@
      "visual": "old books",
      "clips": [
       "pb:15629",
-      "pb:21222"
+      "pb:21222",
+      "pb:172747"
      ],
      "visual2": "isaac newton"
     }
@@ -639,7 +668,8 @@
      "visual": "satellite orbit",
      "clips": [
       "pb:37713",
-      "pb:73425"
+      "pb:73425",
+      "pb:189457"
      ],
      "visual2": "space station"
     },
@@ -648,7 +678,8 @@
      "visual": "satellite earth",
      "clips": [
       "pb:174708",
-      "pb:55990"
+      "pb:55990",
+      "pb:192936"
      ],
      "visual2": "orbit animation"
     },
@@ -657,7 +688,8 @@
      "visual": "pendulum",
      "clips": [
       "pb:377162",
-      "pb:63040"
+      "pb:63040",
+      "pb:145367"
      ],
      "visual2": "spring oscillation"
     }
@@ -671,7 +703,8 @@
      "visual": "map route",
      "clips": [
       "pb:43026",
-      "pb:62004"
+      "pb:62004",
+      "pb:146516"
      ],
      "visual2": "straight line"
     },
@@ -740,7 +773,8 @@
      "visual": "earth night lights",
      "clips": [
       "pb:5194",
-      "pb:201404"
+      "pb:201404",
+      "pb:20623"
      ],
      "visual2": "sunrise earth"
     }

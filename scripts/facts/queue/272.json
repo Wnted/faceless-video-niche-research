@@ -24,7 +24,8 @@
    "visual": "star core fusion",
    "clips": [
     "pb:130911",
-    "pb:138113"
+    "pb:138113",
+    "pb:188306"
    ],
    "label": "OXYGEN + CARBON"
   },
@@ -33,7 +34,8 @@
    "visual": "supernova explosion",
    "clips": [
     "pb:115477",
-    "pb:213484"
+    "pb:213484",
+    "pb:173216"
    ]
   },
   {
@@ -42,7 +44,8 @@
    "clips": [
     "pb:207540",
     "pb:180380",
-    "pb:234172"
+    "pb:234172",
+    "pb:257464"
    ],
    "label": "13.8 BILLION"
   },
@@ -51,7 +54,8 @@
    "visual": "person standing on scale",
    "clips": [
     "pb:177206",
-    "pb:192937"
+    "pb:192937",
+    "pb:204926"
    ],
    "label": "63 KG STARS"
   }

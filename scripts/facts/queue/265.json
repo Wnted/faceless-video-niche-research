@@ -15,7 +15,8 @@
    "visual": "enceladus moon",
    "clips": [
     "nasa:PIA06254",
-    "pb:133519"
+    "pb:145230",
+    "pb:223763"
    ],
    "label": "ENCELADUS"
   },
@@ -24,7 +25,8 @@
    "visual": "enceladus geysers plume",
    "clips": [
     "pb:110975",
-    "pb:95689"
+    "pb:95689",
+    "pb:147533"
    ]
   },
   {
@@ -41,9 +43,9 @@
    "text": "To leave this moon for good, you need about 535 miles per hour. The gas shoots out at least twice that fast, so it never falls back.",
    "visual": "enceladus plume space",
    "clips": [
-    "pb:95689",
-    "pb:197850",
-    "pb:8"
+    "pb:8",
+    "pb:232",
+    "pb:115430"
    ],
    "label": "2X ESCAPE SPEED"
   }
