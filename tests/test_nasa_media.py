@@ -148,6 +148,9 @@ def test_every_blender_shot_has_its_file_and_loops():
         a, p = first(B.FILES / f"{k}.mp4").astype(int), B.FILES / f"{k}.mp4"; assert a.shape == (1080, 1920)
         z = subprocess.run(["ffmpeg", "-v", "error", "-sseof", "-0.05", "-i", str(p), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
         assert np.abs(a - np.frombuffer(z, np.uint8).reshape(1080, 1920)).mean() < 2, k
+        v = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-vf", "scale=8:6:flags=area", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
+        v = np.frombuffer(v, np.uint8).reshape(-1, 6, 8).astype(int); assert len(v) == B.SECONDS * 30
+        assert np.abs(v[12:] - v[:-12]).max() < 30, f"{k}: a part of the picture blinks"   # 0.4 s; a rejected star shot had 120, the good ones 3 to 16
 
 
 def test_blender_fetch(tmp_path):

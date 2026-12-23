@@ -7,9 +7,6 @@ on:
   workflow_dispatch:
     inputs:
       shots: {description: 'Names, comma separated (empty = all)', default: '', type: string}
-  push:   # TEMP while building
-    branches: [sprint/space-visual-library]
-    paths: [.github/space-shots.txt]
 permissions: {contents: write}
 jobs:
   plan:
@@ -18,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: r
-        env: {SHOTS: "${{ inputs.shots || 'saturn' }}"}
+        env: {SHOTS: "${{ inputs.shots }}"}
         run: |
           pip install -q requests numpy
           python3 - <<'P' >> "$GITHUB_OUTPUT"

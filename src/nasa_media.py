@@ -8,6 +8,8 @@ goes on to the next spec or to stock search.
   video  -> the approved stretch ("start", "length") of the file, no sound.
 An entry with is_artist_concept = true always gets the words "Artist's concept" burned into the clip AND into the credit
 line of the description. There is no way to switch that off, and an entry that does not say true or false is refused.
+Limit: src/scene.py (the "scene" style of the explained long-forms) blurs its background, which blurs the words too. There only
+the description names the concept, so do not pin concepts in scene-style scripts.
 
 The checks a program can make are in problem(); tests/test_nasa_media.py runs them over the whole file. Every name in the credit,
 and after "credit:", "courtesy of" or "image by" in the caption, has to be on the short list OWN; an unknown name is refused.
@@ -317,6 +319,7 @@ def docs(dest=ROOT / "docs" / "space-library.md"):
     n = lambda k: sum(1 for e in lib.values() if k(e))
     o = ["# Space picture library", "", "Made by `python src/nasa_media.py docs` from data/nasa_assets.json and src/blender_library.py. Do not edit by hand.", "",
          "**How to use:** put the spec on the line it belongs to: `\"clips\": [\"blender:saturn\"]` (rules in src/clip_source.py). A line over about 4 seconds has 2 or 3 cuts, so give it 2 or 3 specs. "
+         "Never pin an artist's concept in a \"scene\" style long-form: its background is blurred and hides the label. "
          "If nothing here shows the subject of the line, use a stock clip or a drawing. Never let one object stand for another.", "",
          "## Our own 3D shots", "", "Drawings made by our own code, not photos. Never call them footage.", "", "| Spec | Shows |", "|---|---|"]
     o += [f"| `blender:{k}` | {v['shows']} |" for k, v in B.SHOTS.items() if (B.FILES / f"{k}.mp4").exists()]

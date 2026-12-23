@@ -1,7 +1,7 @@
 """Slow landscape 3D shots of our own: the provider for "blender:<name>" specs (interface: src/clip_source.py).
 
 They were rendered once from the scenes in src/blender_scenes.py (1920x1080, 60 s, the end runs into the start) by
-.github/workflows/space-library.yml and are kept in assets/space/<name>.mp4 (6 to 14 MB each), not on a GitHub release: the produce
+.github/workflows/space-library.yml and are kept in assets/space/<name>.mp4 (7 to 13 MB each), not on a GitHub release: the produce
 workflows delete all but the newest 40 releases. fetch() hands out a stretch of a shot. A Short gets the same landscape file, which the
 caller crops to the centre strip. A name that is not in SHOTS or has no file is None, so the caller goes on to stock search.
 

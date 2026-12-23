@@ -2,7 +2,7 @@
 
 Made by `python src/nasa_media.py docs` from data/nasa_assets.json and src/blender_library.py. Do not edit by hand.
 
-**How to use:** put the spec on the line it belongs to: `"clips": ["blender:saturn"]` (rules in src/clip_source.py). A line over about 4 seconds has 2 or 3 cuts, so give it 2 or 3 specs. If nothing here shows the subject of the line, use a stock clip or a drawing. Never let one object stand for another.
+**How to use:** put the spec on the line it belongs to: `"clips": ["blender:saturn"]` (rules in src/clip_source.py). A line over about 4 seconds has 2 or 3 cuts, so give it 2 or 3 specs. Never pin an artist's concept in a "scene" style long-form: its background is blurred and hides the label. If nothing here shows the subject of the line, use a stock clip or a drawing. Never let one object stand for another.
 
 ## Our own 3D shots
 
