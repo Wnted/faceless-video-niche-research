@@ -56,9 +56,9 @@
    "text": "Doctors call it hyponatremia. It has hit marathon runners who drank too much on the way.",
    "visual": "marathon runners",
    "clips": [
-    "pb:19822",
     "pb:8025",
-    "pb:15741"
+    "pb:15741",
+    "pb:15748"
    ],
    "label": "HYPONATREMIA"
   },

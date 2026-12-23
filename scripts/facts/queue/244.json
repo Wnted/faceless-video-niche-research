@@ -25,8 +25,12 @@
   {
    "text": "Doctors say less than one tablespoon can already poison you.",
    "visual": "tablespoon ground nutmeg",
-   "needs_visual": "No ground nutmeg or spoon of brown spice in two searches (only paprika, turmeric and coffee)",
-   "label": "UNDER 1 TBSP"
+   "clips": [
+    "pb:143988",
+    "pb:49814"
+   ],
+   "label": "UNDER 1 TBSP",
+   "needs_visual": "No ground nutmeg or spoon of brown spice in two searches (only paprika, turmeric and coffee); neutral pictures pinned instead"
   },
   {
    "text": "At first nothing happens. Symptoms can take one to eight hours to start.",
