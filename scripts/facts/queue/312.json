@@ -1,108 +1,138 @@
 {
- "id": "312",
- "topic": "space, Earth and extreme nature",
- "title": "What If Earth Spun Backwards?",
- "hook": "If Earth spun backwards, a year would have 367 days.",
- "hook_text": "367 DAYS A YEAR",
- "pattern": "what_if",
- "hook_visual": "earth rotating from space",
- "claim": "If Earth spun backwards at the same speed a year would have about 367 days instead of 365",
- "lines": [
-  {
-   "text": "First, the Sun comes up in the west.",
-   "visual": "sunrise time lapse horizon",
-   "label": "SUN: WEST"
-  },
-  {
-   "text": "Earth turns once in 23 hours and 56 minutes. But we also move around the Sun, so a full day takes four minutes longer.",
-   "visual": "earth from space",
-   "visual2": "earth orbit sun",
-   "label": "23H 56MIN"
-  },
-  {
-   "text": "Spin the other way at the same speed, and those four minutes come off instead. A day lasts 23 hours and 52 minutes, so two more fit into a year.",
-   "visual": "clock face close up",
-   "visual2": "alarm clock ticking",
-   "label": "23H 52MIN"
-  },
-  {
-   "text": "Storms flip too. North of the equator, hurricanes turn counterclockwise, because Earth's spin bends the wind. Now they'd turn clockwise.",
-   "visual": "hurricane satellite",
-   "visual2": "hurricane eye from space",
-   "label": "STORMS FLIP"
-  },
-  {
-   "text": "Even the trade winds turn around. They blow from east to west, and once helped sailing ships cross to the Americas. Now they'd blow against them.",
-   "visual": "sailing ship ocean",
-   "visual2": "tall ship sails",
-   "label": "WINDS FLIP"
-  },
-  {
-   "text": "Same planet, same Sun. Just two more mornings every year.",
-   "visual": "sunrise over ocean"
-  }
- ],
- "insight": {
-  "line": 3,
-  "also": [
-   1,
-   6
+  "id": "312",
+  "topic": "space, Earth and extreme nature",
+  "title": "What If Earth Spun Backwards?",
+  "hook": "If Earth spun backwards, a year would have 367 days.",
+  "hook_text": "367 DAYS A YEAR",
+  "pattern": "what_if",
+  "hook_visual": "earth rotating from space",
+  "claim": "If Earth spun backwards at the same speed a year would have about 367 days instead of 365",
+  "lines": [
+    {
+      "text": "First, the Sun comes up in the west.",
+      "visual": "sunrise time lapse horizon",
+      "label": "SUN: WEST",
+      "clips": [
+        "pb:30848"
+      ]
+    },
+    {
+      "text": "Earth turns once in 23 hours and 56 minutes. But we also move around the Sun, so a full day takes four minutes longer.",
+      "visual": "earth from space",
+      "visual2": "earth orbit sun",
+      "label": "23H 56MIN",
+      "clips": [
+        "pb:51560",
+        "pb:65310",
+        "pb:20623"
+      ]
+    },
+    {
+      "text": "Spin the other way at the same speed, and those four minutes come off instead. A day lasts 23 hours and 52 minutes, so two more fit into a year.",
+      "visual": "clock face close up",
+      "visual2": "alarm clock ticking",
+      "label": "23H 52MIN",
+      "clips": [
+        "pb:202770",
+        "pb:68135",
+        "pb:178664"
+      ]
+    },
+    {
+      "text": "Storms flip too. North of the equator, hurricanes turn counterclockwise, because Earth's spin bends the wind. Now they'd turn clockwise.",
+      "visual": "hurricane satellite",
+      "visual2": "hurricane eye from space",
+      "label": "STORMS FLIP",
+      "clips": [
+        "pb:24372",
+        "pb:101631",
+        "pb:145367"
+      ]
+    },
+    {
+      "text": "Even the trade winds turn around. They blow from east to west, and once helped sailing ships cross to the Americas. Now they'd blow against them.",
+      "visual": "sailing ship ocean",
+      "visual2": "tall ship sails",
+      "label": "WINDS FLIP",
+      "clips": [
+        "pb:374656",
+        "pb:200245",
+        "pb:360429"
+      ]
+    },
+    {
+      "text": "Same planet, same Sun. Just two more mornings every year.",
+      "visual": "sunrise over ocean",
+      "clips": [
+        "pb:172942",
+        "pb:167817"
+      ]
+    }
   ],
-  "math": "One turn = 23 h 56 min 4 s = 23.934 h, so 8,766 h / 23.934 h = 366.25 turns a year. Now the trip around the Sun takes one sunrise away: 366.25 - 1 = 365.25 days. Backwards it adds one: 366.25 + 1 = 367.25 days. 8,766 / 367.25 = 23.87 h = 23 h 52 min. Lines 4 and 5: the sources give today's direction and its cause (the spin); turned around by us, because the bend changes side when the spin does."
- },
- "sources": [
-  {
-   "name": "NASA, Basics of Space Flight, chapter 2 (one turn is 3 minutes 56.55 seconds shorter than a solar day, one extra turn a year)",
-   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/",
-   "lines": [
-    0,
-    2
-   ],
-   "checked": "opened"
+  "insight": {
+    "line": 3,
+    "also": [
+      1,
+      6
+    ],
+    "math": "One turn = 23 h 56 min 4 s = 23.934 h, so 8,766 h / 23.934 h = 366.25 turns a year. Now the trip around the Sun takes one sunrise away: 366.25 - 1 = 365.25 days. Backwards it adds one: 366.25 + 1 = 367.25 days. 8,766 / 367.25 = 23.87 h = 23 h 52 min. Lines 4 and 5: the sources give today's direction and its cause (the spin); turned around by us, because the bend changes side when the spin does."
   },
-  {
-   "name": "NASA, Earth facts (23.9 hours, 365.25 days)",
-   "url": "https://science.nasa.gov/earth/facts/",
-   "lines": [
-    0,
-    2
-   ],
-   "checked": "opened"
+  "sources": [
+    {
+      "name": "NASA, Basics of Space Flight, chapter 2 (one turn is 3 minutes 56.55 seconds shorter than a solar day, one extra turn a year)",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/",
+      "lines": [
+        0,
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA, Earth facts (23.9 hours, 365.25 days)",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "lines": [
+        0,
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Earth Observatory, Hurricanes: the greatest storms on Earth (why they turn counterclockwise)",
+      "url": "https://science.nasa.gov/earth/earth-observatory/hurricanes-the-greatest-storms-on-earth/",
+      "lines": [
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NOAA, What are the trade winds (Earth's spin makes them blow from east to west)",
+      "url": "https://oceanservice.noaa.gov/facts/tradewinds.html",
+      "lines": [
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NOAA, Surface ocean currents (ships used the trade winds between Europe and the Americas)",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html",
+      "lines": [
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-23",
+    "pass": 2,
+    "by": "facts-to-check-leftovers team, second fact checker (not the writer)",
+    "changed": [
+      "hook and claim: green Sahara (climate model paper blocked here, no other page has it) -> 367 days in a year, our own calculation from NASA numbers",
+      "cut: Sahara, deserts in Brazil and Argentina, cold air from Russia, Pacific current, 7,000 model years, less desert than the United States",
+      "new: day of 23 h 52 min, hurricanes and trade winds the other way round, from opened NASA and NOAA pages",
+      "Max Planck, Eos, Earth System Dynamics and The Weather Company removed: blocked, never opened"
+    ]
   },
-  {
-   "name": "NASA Earth Observatory, Hurricanes: the greatest storms on Earth (why they turn counterclockwise)",
-   "url": "https://science.nasa.gov/earth/earth-observatory/hurricanes-the-greatest-storms-on-earth/",
-   "lines": [
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NOAA, What are the trade winds (Earth's spin makes them blow from east to west)",
-   "url": "https://oceanservice.noaa.gov/facts/tradewinds.html",
-   "lines": [
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NOAA, Surface ocean currents (ships used the trade winds between Europe and the Americas)",
-   "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html",
-   "lines": [
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-23",
-  "pass": 2,
-  "by": "facts-to-check-leftovers team, second fact checker (not the writer)",
-  "changed": [
-   "hook and claim: green Sahara (climate model paper blocked here, no other page has it) -> 367 days in a year, our own calculation from NASA numbers",
-   "cut: Sahara, deserts in Brazil and Argentina, cold air from Russia, Pacific current, 7,000 model years, less desert than the United States",
-   "new: day of 23 h 52 min, hurricanes and trade winds the other way round, from opened NASA and NOAA pages",
-   "Max Planck, Eos, Earth System Dynamics and The Weather Company removed: blocked, never opened"
+  "hook_clips": [
+    "pb:41882"
   ]
- }
 }
