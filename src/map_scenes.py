@@ -168,7 +168,7 @@ class Page:
             for a in np.arange(0, at[-1], 2 * dash):
                 t = np.linspace(a, min(a + dash, at[-1]), 4); self.line(np.stack([np.interp(t, at, xy[:, 0]), np.interp(t, at, xy[:, 1])], 1), col, width)
             return
-        self.d.line([tuple(q) for q in (xy * self.s).tolist()], fill=col, width=max(1, round(width * self.s)), joint="curve")
+        self.d.line([tuple(q) for q in (xy * self.s).tolist()], fill=col, width=max(1, round(width * self.s)), joint="curve" if len(xy) < 60 else None)   # rounded corners are slow, and a dense line has none
 
     def disc(self, c, r, fill=None, edge=None, width=4):
         b = [(c[0] - r) * self.s, (c[1] - r) * self.s, (c[0] + r) * self.s, (c[1] + r) * self.s]
@@ -288,6 +288,8 @@ def shore(page, cam, p, box):
     """Light water along a coast, but not along the cut edge of a detail box."""
     x0, y0, x1, y1 = box; near = (abs(p[:, 0] - x0) < .002) | (abs(p[:, 0] - x1) < .002) | (abs(p[:, 1] - y0) < .002) | (abs(p[:, 1] - y1) < .002)
     q = cam.xy(p)[0]; run = []
+    if q[:, 0].max() < 0 or q[:, 1].max() < 0 or q[:, 0].min() > page.w or q[:, 1].min() > page.h: return
+    g = np.round(q); keep = np.ones(len(q), bool); keep[1:] = (g[1:] != g[:-1]).any(1); q, near = q[keep], near[keep]
     for i in range(len(q) + 1):
         i %= len(q)
         if near[i]: page.line(np.array(run), SHORE, 8); run = []
@@ -540,7 +542,7 @@ DEMO = {
     "demo-fill": {"scene": "fill", "ids": ["MRT", "SEN", "MLI", "NER", "TCD", "CMR", "GAB"], "at": [9, 8], "km": 7400, "label": {"count": True, "sub": "countries"}},
     "demo-route": {"scene": "route", "proj": "flat", "at": [44, -147], "km": 19500, "paths": [{"from": [40.64, -73.78], "to": [35.55, 139.78], "how": "straight", "color": "red"}, {"from": [40.64, -73.78], "to": [35.55, 139.78], "color": "yellow"}], "label": {"count": True, "unit": "MILES"}},
     "demo-size": {"scene": "size", "move": "GRL", "over": "AFRICA", "at": [9, 17], "to": [6, 21], "km": 9800, "start": {"at": [42, 0], "km": 19500}, "label": {"text": "14x", "sub": "Africa against Greenland"}},
-    "demo-borders": {"scene": "borders", "at": [32, -114], "km": 3000, "detail": "california", "shift": {"km": [-330, 40], "when": .05, "until": .7}, "label": {"text": "1650", "sub": "California, an island"}},
+    "demo-borders": {"scene": "borders", "at": [32, -114], "km": 3000, "detail": "california", "shift": {"km": [-330, 40], "when": .05, "until": .7}, "label": {"text": "1653", "sub": "California, an island"}},
 }
 
 
