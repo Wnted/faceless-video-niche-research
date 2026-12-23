@@ -1,0 +1,15 @@
+name: tmp-voice-video
+on: {push: {branches: [sprint/voice-quiz-leftovers], paths: [.github/workflows/tmp-voice-video.yml]}}
+permissions: {contents: read, actions: read}
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -r requirements.txt faster-whisper
+      - uses: actions/download-artifact@v4
+        with: {pattern: "mystery-*", path: heard, merge-multiple: true, run-id: "51465166052", github-token: "${{ github.token }}"}
+      - run: python tools/voice_listen.py heard/*.mp4 --cases 1 --out voice-listen.tsv
