@@ -6,7 +6,8 @@ Written episodes: scripts/sleep/*.md, one calm 60+ min topic each, used once, lo
     not_before: 2026-12-25        no automatic upload before this UTC day; the queue waits for it, nothing jumps ahead
     title: Promise | {length} Space Documentary for Sleep     {length} = the real duration ("1 Hour"); this is the YouTube title
     alt_title: ...                swapped in by funnel.py if the video flops
-    thumb_text: STARS DIE TOO     2-4 words
+    thumb_text: SOME END HERE     2-3 words, the consequence, not the title
+    thumb_subject: black_hole     the one object on the thumbnail: a picture in assets/thumb_subjects (or px:/pb: clip), see thumbs.py
     intro: Two or three spoken sentences.
     intro_visual: milky way timelapse
     tags: stars, astronomy
@@ -42,7 +43,7 @@ EP_WORDS = 6000  # a written episode under ~40 min (about 147 words a minute) is
 PART = 6  # lines per ffmpeg render: facts.build opens every clip at once, so a 30-line chapter in one call runs out of memory
 
 
-HEADERS = ("order", "not_before", "title", "alt_title", "thumb_text", "intro", "intro_visual", "tags", "sources")
+HEADERS = ("order", "not_before", "title", "alt_title", "thumb_text", "thumb_subject", "intro", "intro_visual", "tags", "sources")
 
 
 def load_episode(path):
@@ -93,6 +94,7 @@ def defaults(ep):
     ep["title"] = ep.get("title") or f"{name} | {{length}} Documentary for Sleep"
     ep["alt_title"] = ep.get("alt_title") or ""
     ep["thumb_text"] = ep.get("thumb_text") or thumbs.short_text(name, 4).strip(" ,.:;")
+    ep["thumb_subject"] = ep.get("thumb_subject") or ""
     ep["intro"] = " ".join((ep.get("intro") or f"{name}. A story told slowly, in {len(ep['chapters'])} chapters.").split())
     ep["intro_visual"] = ep.get("intro_visual") or (ep["chapters"][0]["hook_visual"] if ep["chapters"] else "calm night sky")
     ep["tags"] = [t.strip() for t in ep.get("tags", "").split(",") if t.strip()]
@@ -284,6 +286,8 @@ def main():
     tts = cached(tts_factory(0.85 if ep else 0.9))  # episodes: a touch slower, with a long breath after each line
     lo, hi = (0, 1e9) if a.test else (a.min_sec, a.max_sec)
     picked, t = [], 8.0
+    strict = a.test or thumbs.strict_run()
+    if ep and strict: thumbs.check_subject(ep["thumb_subject"], ep["thumb_text"])  # now, not after an hour of rendering
     if ep:  # whole, in order: its length was planned when it was written, EP_WORDS is its only floor
         chs = ep["chapters"][:2] if a.test else ep["chapters"]
         picked = [dict(c, _ready=True) for c in chs]
@@ -329,9 +333,11 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     "-movflags", "+faststart", str(mp4)], check=True)
     mins = round(t / 60)
-    thumbs.safe_make(jpg, ep["name"] if ep else "Facts to fall asleep to", "words_portrait", mp4, None, seed, tmp,
-                     thumb_text=ep["thumb_text"] if ep else f"{mins} MINUTES OF CALM", frame=clean)
-    arms = {"voice": voice, "format": "longform_sleep", "lf_len": "sleep", "thumb_style": "words_portrait"}
+    style = thumbs.try_subject(jpg, ep["thumb_subject"], ep["thumb_text"], tmp, strict=strict) if ep else None
+    if not style:  # the old mix, or a live run without a subject
+        style = thumbs.safe_make(jpg, ep["name"] if ep else "Facts to fall asleep to", "words_portrait", mp4, None, seed, tmp,
+                                 thumb_text=ep["thumb_text"] if ep else f"{mins} MINUTES OF CALM", frame=clean)
+    arms = {"voice": voice, "format": "longform_sleep", "lf_len": "sleep", "thumb_style": style or "words_portrait"}
     if ep:
         name = lambda x: x.replace("{length}", length_word(t))[:100]
         title, desc = name(ep["title"]), describe(ep, chapters, clips.credit())

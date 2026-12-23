@@ -1,7 +1,8 @@
 # Voyager: The Long Way Out of the Solar System
 title: Voyager: The Long Way Out of the Solar System | {length} Space Documentary for Sleep
 alt_title: The Voyager Story, From Launch Pad to Interstellar Space | {length} Space Documentary for Sleep
-thumb_text: VOYAGER DRIFTS ON
+thumb_text: NEVER COMING BACK
+thumb_subject: voyager
 order: 11
 intro: Far beyond the planets, a machine about as heavy as a small car is coasting through the dark, and it is still calling home. Tonight we will follow it, and its twin, from the first sketch on paper to the quiet between the stars. There is no hurry in this story, because nothing in it can be hurried.
 intro_visual: Voyager spacecraft artist concept

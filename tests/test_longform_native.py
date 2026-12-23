@@ -66,10 +66,11 @@ def test_facts_lead_never_truncates_episode(monkeypatch):
         assert arm == want and title.endswith("| #123") and len(title) <= 100, title
 
 
-@pytest.mark.parametrize("style", ["frame", "split", "words_portrait"])
+@pytest.mark.parametrize("style", ["frame", "words_portrait"])
 @pytest.mark.parametrize("lang", ["en", "es"])
 def test_standard_thumbnail_uses_clean_still_not_video(lang, style, monkeypatch, tmp_path):
-    """The old thumbnail grabbed the video at 8 s = the intro card, so text was printed on text."""
+    """The old thumbnail grabbed the video at 8 s = the intro card, so text was printed on text. The old styles are still
+    the fallback of a live run whose quiz_grid pictures are missing."""
     import learn, make_video
     import numpy as np
     from PIL import Image
@@ -80,7 +81,7 @@ def test_standard_thumbnail_uses_clean_still_not_video(lang, style, monkeypatch,
     monkeypatch.setattr(make_video, "tts_factory", lambda sp: lambda t, v: np.zeros(10))
     monkeypatch.setattr(lq, "build", lambda *a, **k: (600, [(0, "Intro")]))
     monkeypatch.setattr(learn, "sp", lambda *a: tmp_path / "made.json")
-    monkeypatch.setattr(thumbs, "pick_style", lambda *a: style)
+    monkeypatch.setattr(thumbs, "pick_style", lambda *a: style); monkeypatch.delenv("DRY", raising=False); monkeypatch.setattr(thumbs, "SUBJECTS", tmp_path / "none")
     monkeypatch.setattr(thumbs, "video_frame", lambda *a, **k: pytest.fail("grabbed a video frame"))
     seen, real = [], thumbs.safe_make
     def spy(path, text, st, video=None, *a, frame=None, **k):
@@ -98,7 +99,7 @@ def test_standard_thumbnail_uses_clean_still_not_video(lang, style, monkeypatch,
     assert len(jpg) == 1 and Image.open(jpg[0]).size == (1280, 720) and not (tmp_path / "lq-still.jpg").exists()
     import json
     meta = [json.loads(p.read_text(encoding="utf-8")) for p in tmp_path.glob("longquiz-*.json")]
-    assert meta[0]["arms"]["thumb_style"] == ("frame" if style == "frame" else "words_portrait")  # the style really shown
+    assert meta[0]["arms"]["thumb_style"] == style  # the style really shown
 
 
 @pytest.mark.parametrize("style", ["frame", "words_portrait"])
