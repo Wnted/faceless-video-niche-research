@@ -205,6 +205,13 @@ def test_main_makes_the_themed_episode(monkeypatch, tmp_path, style):
     assert len(Q.load_used()) == 50 and QT.next_themes()[0] == "Space" and len(built) == 1
 
 
+def test_asking_for_a_theme_wins_over_the_picture_turn(monkeypatch, tmp_path):
+    (tmp_path / "made.json").write_text('[{"ep": 1}, {"ep": 2}, {"ep": 3}]'); built = []  # episode 4 = the picture arm's turn
+    monkeypatch.setattr(L, "make_worksheet", lambda *a, **k: pytest.fail("made a worksheet"))
+    monkeypatch.setattr(QT, "build", lambda rounds, theme, *a, **k: built.append(theme) or (700, [(0, "Round 1: Warm-Up")]))
+    _main(monkeypatch, tmp_path, "--len", "auto", "--theme", "Space"); assert built == ["Space"]
+
+
 def test_a_failed_themed_render_uses_no_questions_and_falls_back(monkeypatch, tmp_path):
     def boom(*a, **k): raise RuntimeError("ffmpeg failed")
     monkeypatch.setattr(QT, "build", boom); monkeypatch.setattr(L, "build", lambda *a, **k: (600, [(0, "Round 1: Science")]))

@@ -1149,7 +1149,7 @@ def main():
             for f in (ROOT / a.out).glob(f"longquiz-{sp['prefix']}-*"): f.unlink()
         ep = len(made) + 1
     custom = any(v is not None for v in (a.rounds, a.per_round, a.min_sec, a.max_sec))
-    length = a.length if a.length != "auto" else (
+    length = a.length if a.length != "auto" else "std" if a.theme != "auto" else (  # --theme asks for the standard episode
         "worksheet" if lang == "en" and not custom and ep % 3 == 0 else
         "picture" if lang == "en" and not custom and (ep % 6 == 4 or ep % 12 == 7) else  # 114 picture q (flags_world): 3 in 12
         "long" if lang == "en" and not custom and ep % 2 == 0 else "std")
