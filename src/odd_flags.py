@@ -2,7 +2,7 @@
 
 flags.make_rounds only rests flags, not pairs, and its rare tricks have few fair flags (mirrored 9, upside down 9, swapped 3, lookalike 4), so
 the same pair came back after 4 videos (measured over 40 x 60 videos, 2026-12-23). Here every video has two rounds from the rare tricks and two
-with a wrong shade (69 fair flags), plus two more sources: a flag turned by 180 degrees and Egypt / Iraq as lookalikes.
+with a wrong shade (about 65 fair flags), plus two more sources: a flag turned by 180 degrees and Egypt / Iraq as lookalikes.
 State: state/recent_odd_flags.json, strings "2026-12-23 us:mirror" (scripts/merge_state.py joins such lists).
 """
 import datetime as dt, json

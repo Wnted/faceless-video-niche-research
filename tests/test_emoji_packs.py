@@ -94,7 +94,7 @@ def test_no_flag_pair_twice_in_30_days():
 
 
 def test_flag_pairs_repeat_the_oldest_when_all_were_shown():
-    """A flag Short every day is more than the 25 the pairs last for: then the ones shown longest ago come back, never yesterday's."""
+    """A flag Short every day is more than the 24 the pairs last for: then the ones shown longest ago come back, never yesterday's."""
     rng, last, day0 = random.Random(1), {}, dt.date(2027, 1, 1)
     for v in range(40):
         rs = O.make_rounds(rng, today=day0 + dt.timedelta(days=v)); assert len({r["code"] for r in rs}) == 4
@@ -115,4 +115,5 @@ def test_turned_flags_are_a_picture_of_their_own():
     for c in O.TURN:
         im = F.load(c, (300, 200)); t = im.transpose(Image.Transpose.ROTATE_180)
         assert min(F._diff(t, im.transpose(x)) for x in (Image.Transpose.FLIP_LEFT_RIGHT, Image.Transpose.FLIP_TOP_BOTTOM)) > 0.01, c
+        assert F.real_match(t, c) is None, c  # no other country's flag, no plain civil flag
         assert O.find("turn", [c], set(), random.Random(1))["other"] == O.TURN_SAY
