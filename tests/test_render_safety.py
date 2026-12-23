@@ -172,7 +172,7 @@ def test_a_hung_mirror_is_dropped_and_the_next_try_works(tmp_path):
 
 
 def test_apt_gives_up_loudly(tmp_path):
-    r, log, *_ = apt(tmp_path, "exit 100"); assert r.returncode == 1 and "::error::" in r.stdout and log.count("update") == 3
+    r, log, *_ = apt(tmp_path, "exit 100"); assert r.returncode == 1 and "::error::" in r.stdout and log.count("\napt-get ") + log.startswith("apt-get ") == 3
 
 
 def test_every_workflow_uses_the_limited_install():
