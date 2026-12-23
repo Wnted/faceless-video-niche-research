@@ -61,7 +61,7 @@ def plate(text, label, small):
     im = Image.new("RGBA", (1080, 330), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     f = fit(small, "Bold", 42, 860); d.text((540, 28), small, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(8, 10, 20))
     if text is None: return im
-    n = fit(text, "Black", 128, 880); w = max(420, n.getlength(text) + 90)
+    n = fit(text, "Black", 128, 880); w = max(420, min(890, sum(max(n.getlength(x) for x in "0123456789") if c.isdigit() else n.getlength(c) for c in text)) + 90)
     d.rounded_rectangle((540 - w / 2, 66, 540 + w / 2, 286), 44, fill=(10, 14, 28, 222), outline=(255, 255, 255, 60), width=3)
     mono(d, text, 540, 150, n); d.text((540, 246), label, font=fit(label, "Bold", 40, w - 50), fill=YELLOW, anchor="mm"); return im
 

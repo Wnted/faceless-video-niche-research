@@ -6,7 +6,7 @@ A script (scripts/facts_sim/queue/sim-NNN.json) asks one absurd question; every 
   says:   [{"line": 0 = hook, "phrase", "value": name, "is": spoken number, "tol": allowed relative gap}]
 check(script) recalculates all of it, so a wrong number in the text or on the counter is an error and never renders.
 A line's "num" runs the on-screen counter: {"label", "to": name or number, "from", "sig", "fmt": int | tiny, "at": [a, b], "ease": lin | in | out | exp}.
-Rounding ("sig") only touches the last value shown."""
+"sig" rounds the number the counter ends on, the way the voice says it."""
 import ast, json, math, operator, re
 from pathlib import Path
 
@@ -66,7 +66,7 @@ def counter(script):
         if n is None: out.append({**prev, "from": prev["to"], "hold": True} if prev else None); continue
         if n.get("hide"): prev = None; out.append(None); continue
         get = lambda v: vals[v] if isinstance(v, str) else v
-        p = {"label": n["label"], "to": get(n["to"]), "sig": n.get("sig"), "fmt": n.get("fmt", "int"), "at": n.get("at", [0.05, 0.85]), "ease": n.get("ease", "in")}
+        p = {"label": n["label"], "to": sig(get(n["to"]), n.get("sig")), "sig": n.get("sig"), "fmt": n.get("fmt", "int"), "at": n.get("at", [0.05, 0.85]), "ease": n.get("ease", "in")}
         p["from"] = get(n["from"]) if "from" in n else (prev["to"] if prev and prev["label"] == p["label"] else 0)
         out.append(p); prev = p
     return out
@@ -79,7 +79,7 @@ def count_at(plan, beats, t):
     a, b = p["at"]; x = (t - beats[i][0]) / max(1e-6, beats[i][1] - beats[i][0])
     x = 1.0 if p.get("hold") else ease((x - a) / max(1e-6, b - a), p["ease"])
     v = p["from"] + (p["to"] - p["from"]) * x
-    if x >= 1: v = sig(p["to"], p["sig"])
+    if x >= 1: v = p["to"]
     elif p["fmt"] == "tiny" and v < p["to"] * 1e-3: v = 0
     return p["label"], v, fmt(v, p["fmt"])
 
