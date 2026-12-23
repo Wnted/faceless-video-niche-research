@@ -1,0 +1,886 @@
+[
+ {
+  "id": "space-01",
+  "theme": "Space",
+  "q": "Why does the Moon shine at night?",
+  "options": [
+   "It glows from inner heat",
+   "It burns gas",
+   "It reflects city lights",
+   "It reflects sunlight"
+  ],
+  "answer": "It reflects sunlight",
+  "difficulty": 1,
+  "why": "Its surface is so dark that it bounces back only about a tenth of what hits it.",
+  "source": "https://science.nasa.gov/moon/moonlight/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-02",
+  "theme": "Space",
+  "q": "What are Saturn's rings mostly made of?",
+  "options": [
+   "Hot gas",
+   "Solid iron",
+   "Water ice",
+   "Molten rock"
+  ],
+  "answer": "Water ice",
+  "difficulty": 1,
+  "why": "The pieces mostly range from tiny grains to chunks as big as a house.",
+  "source": "https://science.nasa.gov/saturn/facts/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-03",
+  "theme": "Space",
+  "q": "Which force keeps Earth circling the Sun?",
+  "options": [
+   "Magnetism",
+   "Gravity",
+   "Friction",
+   "Electricity"
+  ],
+  "answer": "Gravity",
+  "difficulty": 1,
+  "why": "Without it, our planet would fly off through space in a straight line.",
+  "source": "https://spaceplace.nasa.gov/what-is-gravity/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🌍"
+ },
+ {
+  "id": "space-04",
+  "theme": "Space",
+  "q": "What gives Mars its red color?",
+  "options": [
+   "Rust in its dust",
+   "Hot lava",
+   "Red plants",
+   "Copper in its rocks"
+  ],
+  "answer": "Rust in its dust",
+  "difficulty": 1,
+  "why": "Iron in the rocks reacted with water and oxygen, then wind spread the powder everywhere.",
+  "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Have_we_been_wrong_about_why_Mars_is_red",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-05",
+  "theme": "Space",
+  "q": "How long does sunlight take to reach Earth?",
+  "options": [
+   "About 8 seconds",
+   "About 8 hours",
+   "About 8 days",
+   "About 8 minutes"
+  ],
+  "answer": "About 8 minutes",
+  "difficulty": 1,
+  "why": "If the Sun suddenly vanished, we would still see it shining until that last light arrived.",
+  "source": "https://gracefo.jpl.nasa.gov/news/5/what-is-gravity/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-06",
+  "theme": "Space",
+  "q": "What is a shooting star usually?",
+  "options": [
+   "A dying star",
+   "A passing comet",
+   "A space rock burning up",
+   "A falling satellite"
+  ],
+  "answer": "A space rock burning up",
+  "difficulty": 1,
+  "why": "Most are pebble sized or smaller, and the bright streak is glowing hot air.",
+  "source": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-07",
+  "theme": "Space",
+  "q": "What is Jupiter's Great Red Spot?",
+  "options": [
+   "A huge volcano",
+   "A giant storm",
+   "A deep crater",
+   "A red ocean"
+  ],
+  "answer": "A giant storm",
+  "difficulty": 1,
+  "why": "It is wider than our whole planet, and astronomers have watched it for at least 150 years.",
+  "source": "https://www.nasa.gov/centers-and-facilities/goddard/jupiters-great-red-spot-a-swirling-mystery/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-08",
+  "theme": "Space",
+  "q": "What blocks the Sun during a total solar eclipse?",
+  "options": [
+   "The Moon",
+   "Venus",
+   "Mercury",
+   "A thick cloud"
+  ],
+  "answer": "The Moon",
+  "difficulty": 1,
+  "why": "The Sun is 400 times wider but also 400 times farther away, so both look equally big.",
+  "source": "https://spaceplace.nasa.gov/total-solar-eclipse/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-09",
+  "theme": "Space",
+  "q": "What are comets mostly made of?",
+  "options": [
+   "Solid iron",
+   "Molten rock",
+   "Burning gas",
+   "Ice and dust"
+  ],
+  "answer": "Ice and dust",
+  "difficulty": 1,
+  "why": "They are frozen leftovers from the time the planets formed, about 4.6 billion years ago.",
+  "source": "https://spaceplace.nasa.gov/comets/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-10",
+  "theme": "Space",
+  "q": "What kind of animal was Laika, sent into orbit in 1957?",
+  "options": [
+   "Monkey",
+   "Cat",
+   "Dog",
+   "Mouse"
+  ],
+  "answer": "Dog",
+  "difficulty": 1,
+  "why": "She was a small, calm stray picked up from the streets of Moscow.",
+  "source": "https://www.space.com/laika-space-dog",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🚀"
+ },
+ {
+  "id": "space-11",
+  "theme": "Space",
+  "q": "Which country launched Sputnik, the first satellite, in 1957?",
+  "options": [
+   "United States",
+   "Soviet Union",
+   "Germany",
+   "China"
+  ],
+  "answer": "Soviet Union",
+  "difficulty": 1,
+  "why": "It was only the size of a beach ball, yet radio hobbyists around the world heard it beeping.",
+  "source": "https://airandspace.si.edu/stories/editorial/what-was-sputnik-and-why-was-it-important-space-age-begins",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-12",
+  "theme": "Space",
+  "q": "How many planets are in our solar system?",
+  "options": [
+   "8",
+   "7",
+   "9",
+   "10"
+  ],
+  "answer": "8",
+  "difficulty": 1,
+  "why": "There were nine until 2006, when astronomers agreed on a definition that Pluto did not meet.",
+  "source": "https://www.loc.gov/everyday-mysteries/astronomy/item/why-is-pluto-no-longer-a-planet/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "9",
+  "image_key": "emoji:🔭"
+ },
+ {
+  "id": "space-13",
+  "theme": "Space",
+  "q": "What is Orion in the night sky?",
+  "options": [
+   "A giant planet",
+   "A spiral galaxy",
+   "A bright comet",
+   "A constellation"
+  ],
+  "answer": "A constellation",
+  "difficulty": 1,
+  "why": "Its belt stars look like neighbors, yet one is hundreds of light years farther away.",
+  "source": "https://science.nasa.gov/universe/stories/quick-reads/discovering-the-universe-through-the-constellation-orion/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-14",
+  "theme": "Space",
+  "q": "What does a light-year measure?",
+  "options": [
+   "Time",
+   "Speed",
+   "Distance",
+   "Brightness"
+  ],
+  "answer": "Distance",
+  "difficulty": 1,
+  "why": "One equals about six trillion miles, which keeps the numbers between stars short enough to use.",
+  "source": "https://spaceplace.nasa.gov/light-year/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Time"
+ },
+ {
+  "id": "space-15",
+  "theme": "Space",
+  "q": "What made most of the craters on the Moon?",
+  "options": [
+   "Exploding volcanoes",
+   "Space rocks hitting it",
+   "Moonquakes",
+   "Ancient rivers"
+  ],
+  "answer": "Space rocks hitting it",
+  "difficulty": 1,
+  "why": "With no wind or rain to wear them down, some have barely changed since they formed.",
+  "source": "https://spaceplace.nasa.gov/craters/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-16",
+  "theme": "Space",
+  "q": "Which planet does NASA's Curiosity rover explore?",
+  "options": [
+   "Mars",
+   "Venus",
+   "Mercury",
+   "Jupiter"
+  ],
+  "answer": "Mars",
+  "difficulty": 1,
+  "why": "After one year there, it hummed Happy Birthday to itself with a soil testing instrument.",
+  "source": "https://svs.gsfc.nasa.gov/11331",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-17",
+  "theme": "Space",
+  "q": "Which sport did Alan Shepard play on the Moon in 1971?",
+  "options": [
+   "Tennis",
+   "Baseball",
+   "Basketball",
+   "Golf"
+  ],
+  "answer": "Golf",
+  "difficulty": 1,
+  "why": "He fixed a six iron head onto the handle of a tool made for scooping up rocks.",
+  "source": "https://www.usga.org/content/usga/home-page/articles/2021/02/shepard-moon-club-50th-anniversary-usga-museum.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🚀"
+ },
+ {
+  "id": "space-18",
+  "theme": "Space",
+  "q": "What causes the northern lights?",
+  "options": [
+   "Moonlight on ice",
+   "Glowing volcanic ash",
+   "Particles from the Sun",
+   "Distant lightning"
+  ],
+  "answer": "Particles from the Sun",
+  "difficulty": 1,
+  "why": "Oxygen high above us glows green or red, while nitrogen glows blue and purple.",
+  "source": "https://spaceplace.nasa.gov/aurora/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-19",
+  "theme": "Space",
+  "q": "Why do astronauts float on the space station?",
+  "options": [
+   "There is no gravity up there",
+   "They are always falling",
+   "The air is too thin",
+   "The Moon pulls them up"
+  ],
+  "answer": "They are always falling",
+  "difficulty": 2,
+  "why": "Earth still pulls on them almost as hard as on the ground, only about ten percent less.",
+  "source": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "There is no gravity up there",
+  "image_key": "emoji:🚀"
+ },
+ {
+  "id": "space-20",
+  "theme": "Space",
+  "q": "What causes summer and winter?",
+  "options": [
+   "Earth's tilted axis",
+   "Distance from the Sun",
+   "Changes in the Sun's heat",
+   "The pull of the Moon"
+  ],
+  "answer": "Earth's tilted axis",
+  "difficulty": 2,
+  "why": "We are actually closest to the Sun in January, in the middle of the northern winter.",
+  "source": "https://spaceplace.nasa.gov/seasons/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Distance from the Sun"
+ },
+ {
+  "id": "space-21",
+  "theme": "Space",
+  "q": "What color does the Sun look from space?",
+  "options": [
+   "Yellow",
+   "Orange",
+   "Red",
+   "White"
+  ],
+  "answer": "White",
+  "difficulty": 2,
+  "why": "It sends out every color at once, and our eyes blend them all together.",
+  "source": "https://solar-center.stanford.edu/sid/activities/GreenSun.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Yellow"
+ },
+ {
+  "id": "space-22",
+  "theme": "Space",
+  "q": "Which way does a comet's tail point, coming or going?",
+  "options": [
+   "Toward the Sun",
+   "Straight behind the comet",
+   "Away from the Sun",
+   "Toward the nearest planet"
+  ],
+  "answer": "Away from the Sun",
+  "difficulty": 2,
+  "why": "The solar wind pushes it, so a departing comet actually travels with its tail in front.",
+  "source": "https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/comets_answer.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Straight behind the comet"
+ },
+ {
+  "id": "space-23",
+  "theme": "Space",
+  "q": "On which planet does the Sun rise in the west?",
+  "options": [
+   "Mars",
+   "Venus",
+   "Jupiter",
+   "Saturn"
+  ],
+  "answer": "Venus",
+  "difficulty": 2,
+  "why": "It spins backward, and so slowly that one full turn takes longer than its year.",
+  "source": "https://spaceplace.nasa.gov/all-about-venus/en/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🌅"
+ },
+ {
+  "id": "space-24",
+  "theme": "Space",
+  "q": "Why do we always see the same side of the Moon?",
+  "options": [
+   "Its spin matches its orbit",
+   "It never spins at all",
+   "Its far side is always dark",
+   "It only comes out at night"
+  ],
+  "answer": "Its spin matches its orbit",
+  "difficulty": 2,
+  "why": "Earth's pull stretched the young Moon and slowed it down until the two movements locked together.",
+  "source": "https://science.nasa.gov/moon/tidal-locking/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "It never spins at all"
+ },
+ {
+  "id": "space-25",
+  "theme": "Space",
+  "q": "How can an astronaut's height change in orbit?",
+  "options": [
+   "Up to 3 percent shorter",
+   "Up to 15 percent taller",
+   "Up to 15 percent shorter",
+   "Up to 3 percent taller"
+  ],
+  "answer": "Up to 3 percent taller",
+  "difficulty": 2,
+  "why": "With no weight pressing down, the spine stretches, so spacecraft seats need extra headroom.",
+  "source": "https://ntrs.nasa.gov/search.jsp?R=20110023150",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🚀"
+ },
+ {
+  "id": "space-26",
+  "theme": "Space",
+  "q": "Which planet has the shortest day?",
+  "options": [
+   "Mercury",
+   "Earth",
+   "Jupiter",
+   "Mars"
+  ],
+  "answer": "Jupiter",
+  "difficulty": 2,
+  "why": "The biggest planet spins once in under ten hours, which makes its middle bulge outward.",
+  "source": "https://science.nasa.gov/jupiter/jupiter-facts/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Mercury"
+ },
+ {
+  "id": "space-27",
+  "theme": "Space",
+  "q": "Which moon has hundreds of active volcanoes?",
+  "options": [
+   "Europa",
+   "Io",
+   "Callisto",
+   "Titan"
+  ],
+  "answer": "Io",
+  "difficulty": 2,
+  "why": "Jupiter and two neighboring moons keep tugging it out of shape, and that friction heats its insides.",
+  "source": "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🌋"
+ },
+ {
+  "id": "space-28",
+  "theme": "Space",
+  "q": "What made the Hubble telescope's first images blurry?",
+  "options": [
+   "A misshapen mirror",
+   "A dirty lens",
+   "A loose camera",
+   "A solar storm"
+  ],
+  "answer": "A misshapen mirror",
+  "difficulty": 2,
+  "why": "The error was a fiftieth of a hair's width, and astronauts later corrected it in orbit.",
+  "source": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🔭"
+ },
+ {
+  "id": "space-29",
+  "theme": "Space",
+  "q": "What fills the lakes on Saturn's moon Titan?",
+  "options": [
+   "Liquid water",
+   "Molten lava",
+   "Sulfuric acid",
+   "Liquid methane"
+  ],
+  "answer": "Liquid methane",
+  "difficulty": 2,
+  "why": "It is so cold there that ordinary ice is as hard as rock.",
+  "source": "https://science.nasa.gov/saturn/moons/titan/facts/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Liquid water"
+ },
+ {
+  "id": "space-30",
+  "theme": "Space",
+  "q": "What do the Voyager probes carry as a message to aliens?",
+  "options": [
+   "A silver coin",
+   "A steel time capsule",
+   "A golden record",
+   "A glass globe"
+  ],
+  "answer": "A golden record",
+  "difficulty": 2,
+  "why": "It plays greetings in 55 languages, whale songs and a Chuck Berry hit.",
+  "source": "https://science.nasa.gov/mission/voyager/voyager-golden-record-overview/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:👽"
+ },
+ {
+  "id": "space-31",
+  "theme": "Space",
+  "q": "Why is the North Star so useful for finding north?",
+  "options": [
+   "It is the brightest star",
+   "It barely seems to move",
+   "It is the closest star",
+   "It shines only in winter"
+  ],
+  "answer": "It barely seems to move",
+  "difficulty": 2,
+  "why": "Our planet's axis points almost straight at it, so the other stars appear to circle around it.",
+  "source": "https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "It is the brightest star"
+ },
+ {
+  "id": "space-32",
+  "theme": "Space",
+  "q": "What color are the hottest stars?",
+  "options": [
+   "Blue",
+   "Red",
+   "Yellow",
+   "Orange"
+  ],
+  "answer": "Blue",
+  "difficulty": 2,
+  "why": "Red ones are actually the coolest, at only about a tenth of the temperature.",
+  "source": "https://science.nasa.gov/image-article/apod-1996-december-02-orions-star-colors/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Red"
+ },
+ {
+  "id": "space-33",
+  "theme": "Space",
+  "q": "How heavy is the asteroid belt compared with our Moon?",
+  "options": [
+   "About the same",
+   "10 times heavier",
+   "100 times heavier",
+   "Much lighter"
+  ],
+  "answer": "Much lighter",
+  "difficulty": 2,
+  "why": "Just four giant asteroids hold at least half of everything floating out there.",
+  "source": "https://nightsky.jpl.nasa.gov/media/documents/resources/ScaleAsteroidBelt.pdf",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "100 times heavier"
+ },
+ {
+  "id": "space-34",
+  "theme": "Space",
+  "q": "What do space station crews eat instead of sliced bread?",
+  "options": [
+   "Croissants",
+   "Bagels",
+   "Tortillas",
+   "Rice cakes"
+  ],
+  "answer": "Tortillas",
+  "difficulty": 2,
+  "why": "Loose crumbs float around the cabin and could damage equipment or get into someone's eyes.",
+  "source": "https://www.nasa.gov/history/space-station-20th-food-on-iss/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-35",
+  "theme": "Space",
+  "q": "What sits at the center of the Milky Way?",
+  "options": [
+   "A huge blue star",
+   "A giant black hole",
+   "A neutron star",
+   "An empty bubble"
+  ],
+  "answer": "A giant black hole",
+  "difficulty": 2,
+  "why": "It weighs as much as four million Suns, yet it would fit inside Mercury's orbit.",
+  "source": "https://heasarc.gsfc.nasa.gov/docs/objects/heapow/archive/compact_objects/sgra_eht.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-36",
+  "theme": "Space",
+  "q": "How many sunrises do space station crews see in 24 hours?",
+  "options": [
+   "16",
+   "2",
+   "6",
+   "60"
+  ],
+  "answer": "16",
+  "difficulty": 2,
+  "why": "They circle Earth every 90 minutes, moving about five miles every single second.",
+  "source": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🌅"
+ },
+ {
+  "id": "space-37",
+  "theme": "Space",
+  "q": "What made its first flight on Mars in 2021?",
+  "options": [
+   "A hot air balloon",
+   "A robot glider",
+   "A jet plane",
+   "A small helicopter"
+  ],
+  "answer": "A small helicopter",
+  "difficulty": 2,
+  "why": "It carried a scrap of wing fabric from the airplane the Wright brothers flew in 1903.",
+  "source": "https://www.jpl.nasa.gov/images/pia24291-swatch-of-wright-brothers-flyer-1-attached-to-mars-helicopter/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-38",
+  "theme": "Space",
+  "q": "What are the dark patches on the Moon?",
+  "options": [
+   "Dried up seas",
+   "Permanent shadows",
+   "Plains of old lava",
+   "Ancient forests"
+  ],
+  "answer": "Plains of old lava",
+  "difficulty": 2,
+  "why": "Early astronomers mistook them for oceans, so they still carry the Latin word for seas.",
+  "source": "https://science.nasa.gov/resource/wrinkle-ridge-in-mare-crisium/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Dried up seas"
+ },
+ {
+  "id": "space-39",
+  "theme": "Space",
+  "q": "What color glow surrounds the setting Sun on Mars?",
+  "options": [
+   "Red",
+   "Blue",
+   "Green",
+   "Purple"
+  ],
+  "answer": "Blue",
+  "difficulty": 3,
+  "why": "Martian dust grains are just the right size to let that part of the light through best.",
+  "source": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Red"
+ },
+ {
+  "id": "space-40",
+  "theme": "Space",
+  "q": "What was William Herschel's job when he discovered Uranus?",
+  "options": [
+   "Musician",
+   "Clockmaker",
+   "Priest",
+   "Doctor"
+  ],
+  "answer": "Musician",
+  "difficulty": 3,
+  "why": "He spotted it from his garden with a homemade telescope and first reported it as a comet.",
+  "source": "https://www.rmg.co.uk/stories/space-astronomy/astronomy/discovery-uranus",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🔭"
+ },
+ {
+  "id": "space-41",
+  "theme": "Space",
+  "q": "Who suggested the name Pluto in 1930?",
+  "options": [
+   "Walt Disney",
+   "Albert Einstein",
+   "A Catholic priest",
+   "An English schoolgirl"
+  ],
+  "answer": "An English schoolgirl",
+  "difficulty": 3,
+  "why": "Venetia Burney, aged eleven, said it over breakfast, and her grandfather told an astronomer.",
+  "source": "https://science.nasa.gov/people/venetia-burney-phair/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Walt Disney"
+ },
+ {
+  "id": "space-42",
+  "theme": "Space",
+  "q": "Which planet's largest moon orbits backward?",
+  "options": [
+   "Saturn",
+   "Uranus",
+   "Neptune",
+   "Jupiter"
+  ],
+  "answer": "Neptune",
+  "difficulty": 3,
+  "why": "Triton was probably an icy wanderer like Pluto until the planet's gravity captured it.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13644477/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Uranus"
+ },
+ {
+  "id": "space-43",
+  "theme": "Space",
+  "q": "Whose characters gave most of Uranus's moons their names?",
+  "options": [
+   "Charles Dickens",
+   "William Shakespeare",
+   "Homer",
+   "Geoffrey Chaucer"
+  ],
+  "answer": "William Shakespeare",
+  "difficulty": 3,
+  "why": "Puck, Juliet and Ophelia circle there, while Belinda comes from a poem by Alexander Pope.",
+  "source": "https://science.nasa.gov/uranus/moons/facts/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-44",
+  "theme": "Space",
+  "q": "What was Valentina Tereshkova's job before cosmonaut training?",
+  "options": [
+   "Textile worker",
+   "Fighter pilot",
+   "Doctor",
+   "Schoolteacher"
+  ],
+  "answer": "Textile worker",
+  "difficulty": 3,
+  "why": "Her hobby was parachuting, and Vostok crews had to eject and land outside their capsules.",
+  "source": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/valentina_tereshkova_and_sally_ride_women_space_pioneers_nasa.pdf",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Fighter pilot"
+ },
+ {
+  "id": "space-45",
+  "theme": "Space",
+  "q": "What hit Apollo 12 less than a minute after launch?",
+  "options": [
+   "A flock of birds",
+   "A weather balloon",
+   "A small meteor",
+   "Lightning"
+  ],
+  "answer": "Lightning",
+  "difficulty": 3,
+  "why": "It struck twice and knocked out the main power, but flipping one switch restored the data.",
+  "source": "https://www.nasa.gov/history/afj/ap12fj/01launch_to_earth_orbit.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🚀"
+ },
+ {
+  "id": "space-46",
+  "theme": "Space",
+  "q": "What was Apollo 10's lunar module called?",
+  "options": [
+   "Eagle",
+   "Intrepid",
+   "Snoopy",
+   "Aquarius"
+  ],
+  "answer": "Snoopy",
+  "difficulty": 3,
+  "why": "The crew called their other spacecraft Charlie Brown, after the same newspaper comic strip.",
+  "source": "https://www.nasa.gov/image-article/apollo-10-command-module-charlie-brown/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Eagle"
+ },
+ {
+  "id": "space-47",
+  "theme": "Space",
+  "q": "Where did pieces of the Skylab station crash down in 1979?",
+  "options": [
+   "Northern Canada",
+   "Western Australia",
+   "Southern Argentina",
+   "Eastern Siberia"
+  ],
+  "answer": "Western Australia",
+  "difficulty": 3,
+  "why": "Nobody was hurt, and a local council jokingly fined NASA 400 dollars for littering.",
+  "source": "https://www.guinnessworldrecords.com/world-records/114725-first-fine-for-littering-from-space",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-48",
+  "theme": "Space",
+  "q": "Why did NASA crash its Cassini probe into Saturn in 2017?",
+  "options": [
+   "To protect Saturn's moons",
+   "To sample Saturn's core",
+   "To avoid hitting a comet",
+   "To test a new engine"
+  ],
+  "answer": "To protect Saturn's moons",
+  "difficulty": 3,
+  "why": "Hitchhiking microbes from Earth might have contaminated the hidden ocean on Enceladus.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13194380/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "To sample Saturn's core",
+  "source2": "https://science.nasa.gov/mission/cassini/grand-finale/overview/"
+ },
+ {
+  "id": "space-49",
+  "theme": "Space",
+  "q": "What is hidden in dark craters at Mercury's poles?",
+  "options": [
+   "Molten lava",
+   "Salt lakes",
+   "Living microbes",
+   "Water ice"
+  ],
+  "answer": "Water ice",
+  "difficulty": 3,
+  "why": "Daytime on Mercury can reach 800 degrees Fahrenheit, but those crater floors never see the Sun.",
+  "source": "https://www.jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "space-50",
+  "theme": "Space",
+  "q": "Which object squeezes a Sun's mass into a city's size?",
+  "options": [
+   "White dwarf",
+   "Red giant",
+   "Neutron star",
+   "Brown dwarf"
+  ],
+  "answer": "Neutron star",
+  "difficulty": 3,
+  "why": "A sugar cube of its material would weigh about a billion tons on Earth.",
+  "source": "https://science.nasa.gov/universe/neutron-stars-are-weird/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "White dwarf"
+ }
+]
