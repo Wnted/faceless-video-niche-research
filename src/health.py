@@ -9,6 +9,7 @@ WF = ROOT / ".github/workflows"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 LIVE = ("quiz", "facts")
 THUMB_DAYS = 14
+LONG_FROM = dt.datetime(2026, 12, 23, tzinfo=dt.timezone.utc)  # the long-form cron days are newer than some dates before this (last change 12-22 22:23)
 
 
 def _json(path, default):
@@ -42,7 +43,7 @@ def missed_lines(now=None):
     for wf, (vf, kind) in C.LONG.items():
         pub = [C._ts(v["published"]) for v in _json(f"state/{vf}", []) if v.get("published") and C._counts(v, kind)]
         L += [f"- MISSED {wf[:-4]} of {t:%a %d %b %H:%M} UTC (no upload within a day; also when no script was ready)"
-              for t in C.slots(C.crons_of(wf), now - dt.timedelta(days=8), now - dt.timedelta(hours=C.LONG_WINDOW_H))
+              for t in C.slots(C.crons_of(wf), max(now - dt.timedelta(days=8), LONG_FROM), now - dt.timedelta(hours=C.LONG_WINDOW_H))
               if not any(t - dt.timedelta(hours=1) < p <= t + dt.timedelta(hours=30) for p in pub)]
     return L or ["No missed uploads: every Short of the last 60 h and every long-form of the last 8 days went up."]
 
