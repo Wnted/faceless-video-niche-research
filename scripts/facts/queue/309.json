@@ -46,9 +46,9 @@
    "text": "Without light, photosynthesis stops and the cold sets in. Plants fade, and so does almost everything that eats them.",
    "visual": "dead dry plants field",
    "clips": [
-    "pb:83710",
     "pb:137595",
-    "pb:188911"
+    "pb:188911",
+    "pb:217738"
    ],
    "label": "NO PHOTOSYNTHESIS"
   },
@@ -56,8 +56,8 @@
    "text": "Yet the planets carry on. Frozen Earth still takes one year to go around.",
    "visual": "earth from space dark",
    "clips": [
-    "pb:26070",
-    "pb:204738"
+    "pb:204738",
+    "pb:26070"
    ],
    "label": "STILL 1 YEAR"
   },

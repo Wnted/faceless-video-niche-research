@@ -21,12 +21,12 @@
       "pb:20837"
      ],
      "hook_clips": [
-      "pb:112016",
-      "pb:137358",
-      "pb:126662",
-      "pb:37713",
       "pb:8947",
-      "pb:51560"
+      "pb:8066",
+      "pb:126662",
+      "pb:51560",
+      "pb:37713",
+      "pb:137358"
      ],
      "visual2": "deep shaft"
     },
@@ -81,8 +81,8 @@
      "text": "Think of it like a tug of war where both teams keep changing size as you move.",
      "visual": "tug of war",
      "clips": [
-      "pb:109413",
-      "pb:239680"
+      "pb:239680",
+      "pb:136345"
      ],
      "visual2": "rope pulling"
     },
@@ -100,9 +100,9 @@
      "text": "So what happens to your weight on the way down, and where would you actually come out?",
      "visual": "globe spinning",
      "clips": [
+      "pb:1236",
       "pb:18491",
-      "pb:84589",
-      "pb:1236"
+      "pb:55990"
      ],
      "visual2": "world map"
     },
@@ -155,7 +155,7 @@
      "visual": "dinner plate",
      "clips": [
       "pb:11676",
-      "pb:73977"
+      "pb:182932"
      ],
      "visual2": "narrow pipe"
     },
@@ -211,8 +211,8 @@
      "text": "Now here is the number that changes how you see the whole project. 12 kilometres is only about 0.2 percent of the way to the centre of the Earth.",
      "visual": "earth cross section",
      "clips": [
-      "pb:112016",
-      "pb:8947"
+      "pb:8947",
+      "pb:55990"
      ],
      "visual2": "measuring tape"
     },
@@ -235,7 +235,7 @@
      "visual": "earthquake damage",
      "clips": [
       "pb:9183",
-      "pb:177382"
+      "pb:189046"
      ],
      "visual2": "seismograph"
     },
@@ -244,8 +244,7 @@
      "visual": "seismograph reading",
      "clips": [
       "pb:160767",
-      "pb:135658",
-      "pb:112016"
+      "pb:135658"
      ],
      "visual2": "ocean waves"
     },
@@ -263,8 +262,8 @@
      "text": "Her conclusion was bold. Inside the liquid core, there had to be a second, solid core. She was right.",
      "visual": "earth core",
      "clips": [
-      "pb:112016",
-      "pb:138113"
+      "pb:138113",
+      "pb:1236"
      ],
      "visual2": "metal sphere"
     },
@@ -301,8 +300,8 @@
      "text": "And finally the inner core, a ball of solid metal about 70 percent as wide as the Moon.",
      "visual": "full moon",
      "clips": [
-      "pb:199816",
-      "pb:205561"
+      "nasa:art002e009057",
+      "pb:199816"
      ],
      "visual2": "metal ball"
     },
@@ -371,8 +370,8 @@
      "text": "It actually gets a little stronger for most of the trip through the mantle.",
      "visual": "scale weight",
      "clips": [
-      "pb:148212",
-      "pb:148202"
+      "pb:211700",
+      "pb:234084"
      ],
      "visual2": "bathroom scale"
     },
@@ -397,8 +396,8 @@
      "text": "Gravity peaks around the boundary between the mantle and the core, about 2,900 kilometres down.",
      "visual": "glowing core",
      "clips": [
-      "pb:112016",
-      "pb:138113"
+      "pb:138113",
+      "pb:165400"
      ],
      "visual2": "earth layers"
     },
@@ -435,9 +434,8 @@
      "text": "Nothing stops you, so you shoot straight past the centre and start climbing toward the other side.",
      "visual": "rocket launch",
      "clips": [
-      "pb:228",
-      "pb:8",
-      "pb:165234"
+      "pb:165234",
+      "pb:8"
      ],
      "visual2": "speed blur"
     },
@@ -479,9 +477,9 @@
      "text": "Most land on Earth sits opposite water. The point exactly on the other side is called the antipode.",
      "visual": "world map",
      "clips": [
-      "pb:10854",
+      "pb:1236",
       "pb:189046",
-      "pb:1236"
+      "pb:10854"
      ],
      "visual2": "globe close up"
     },
@@ -578,7 +576,7 @@
      "visual": "isaac newton",
      "clips": [
       "pb:63040",
-      "pb:111280"
+      "pb:278200"
      ],
      "visual2": "old books"
     },
@@ -587,7 +585,7 @@
      "visual": "old books",
      "clips": [
       "pb:15629",
-      "pb:115930"
+      "pb:21222"
      ],
      "visual2": "isaac newton"
     }
@@ -641,8 +639,7 @@
      "visual": "satellite orbit",
      "clips": [
       "pb:37713",
-      "pb:73425",
-      "pb:2611"
+      "pb:73425"
      ],
      "visual2": "space station"
     },
@@ -660,8 +657,7 @@
      "visual": "pendulum",
      "clips": [
       "pb:377162",
-      "pb:63040",
-      "pb:177382"
+      "pb:63040"
      ],
      "visual2": "spring oscillation"
     }
@@ -675,7 +671,6 @@
      "visual": "map route",
      "clips": [
       "pb:43026",
-      "pb:366410",
       "pb:62004"
      ],
      "visual2": "straight line"
@@ -744,9 +739,8 @@
      "text": "In about the time it takes to go halfway around the world, a falling person would have gone straight through it.",
      "visual": "earth night lights",
      "clips": [
-      "pb:201404",
-      "pb:2611",
-      "pb:5194"
+      "pb:5194",
+      "pb:201404"
      ],
      "visual2": "sunrise earth"
     }

@@ -7,7 +7,6 @@
  "pattern": "what_if",
  "hook_visual": "earth core cutaway",
  "hook_clips": [
-  "pb:112016",
   "pb:210675"
  ],
  "claim": "If Earth's core went cold its magnetic field would fade away and compasses would stop finding north",
@@ -55,9 +54,9 @@
    "text": "Mars lost its field about four billion years ago, and much of its air since. But Venus has no field like ours either, and its air still presses down about 90 times harder than ours.",
    "visual": "planet mars",
    "clips": [
-    "pb:170153",
     "pb:208206",
-    "pb:144478"
+    "pb:170153",
+    "pb:87888"
    ],
    "label": "VENUS KEPT AIR",
    "visual2": "planet venus"

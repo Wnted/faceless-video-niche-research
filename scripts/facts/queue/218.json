@@ -44,8 +44,7 @@
    "text": "In 2021, the official freediving record stood at 11 minutes and 35 seconds.",
    "visual": "freediver underwater",
    "clips": [
-    "pb:139253",
-    "pb:44034"
+    "pb:139253"
    ],
    "label": "11:35"
   },
@@ -53,8 +52,8 @@
    "text": "At a normal 15 breaths a minute, that's about 174 breaths skipped in a row.",
    "visual": "stopwatch",
    "clips": [
-    "pb:7515",
-    "pb:89404"
+    "pb:89404",
+    "pb:7515"
    ],
    "label": "174 BREATHS"
   },

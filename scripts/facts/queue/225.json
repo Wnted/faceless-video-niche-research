@@ -35,9 +35,9 @@
    "text": "Fluid also moves up into an astronaut's head, and it may be what blurs some astronauts' vision.",
    "visual": "astronaut face space station",
    "clips": [
-    "pb:222",
     "pb:57691",
-    "pb:206173"
+    "pb:206173",
+    "pb:51560"
    ]
   },
   {
@@ -54,8 +54,8 @@
    "text": "The good news? After he landed, most of the changes in his body went back to normal.",
    "visual": "astronaut landing capsule",
    "clips": [
-    "pb:241",
-    "pb:8947"
+    "pb:8947",
+    "pb:64349"
    ]
   }
  ],

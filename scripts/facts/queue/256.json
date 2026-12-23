@@ -16,9 +16,8 @@
    "text": "Mercury races all the way around the Sun in just 88 Earth days.",
    "visual": "planet mercury orbit sun",
    "clips": [
-    "pb:184209",
-    "nasa:GSFC_20160509_Mercury_m12235_Transit2016",
-    "pb:281917"
+    "pb:281917",
+    "nasa:GSFC_20160509_Mercury_m12235_Transit2016"
    ],
    "label": "88 DAYS"
   },

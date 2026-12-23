@@ -37,8 +37,8 @@
             "pb:21617"
           ],
           "hook_clips": [
-            "pb:204490",
-            "pb:168342"
+            "pb:168342",
+            "pb:204490"
           ],
           "visual2": "blood sugar test"
         },
@@ -168,7 +168,7 @@
           "text": "Even more interesting, ghrelin follows your habits. It tends to peak around the times you usually eat, such as breakfast, lunch and dinner.",
           "visual": "clock on wall",
           "clips": [
-            "pb:5436",
+            "pb:21222",
             "pb:2339"
           ],
           "visual2": "dinner table"
@@ -213,8 +213,7 @@
           "text": "Your body is still not in danger. It has plenty of stored fuel, and it knows exactly where to find it.",
           "visual": "storage shelves",
           "clips": [
-            "pb:197209",
-            "pb:36656"
+            "pb:197209"
           ],
           "visual2": "calm person"
         }
@@ -332,7 +331,7 @@
           "visual": "brain energy",
           "clips": [
             "pb:362487",
-            "pb:143600"
+            "pb:16530"
           ],
           "visual2": "glowing neurons"
         },
@@ -394,8 +393,8 @@
           "text": "Your breath can change too. Some people notice a faint fruity or metallic smell, which comes from a ketone called acetone.",
           "visual": "breathing closeup",
           "clips": [
-            "pb:47452",
-            "pb:45286"
+            "pb:234416",
+            "pb:47452"
           ],
           "visual2": "person smelling"
         },

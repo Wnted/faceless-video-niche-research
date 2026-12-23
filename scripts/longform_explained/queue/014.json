@@ -109,8 +109,7 @@
           "text": "Here is the surprising part. The urge you feel is not mainly your body running low on oxygen. It is your body detecting too much carbon dioxide.",
           "visual": "person underwater",
           "clips": [
-            "pb:234416",
-            "pb:13704"
+            "pb:234416"
           ],
           "visual2": "air bubbles"
         },
@@ -141,8 +140,7 @@
           "text": "Most people who have never trained cannot hold on for more than a minute or two before the urge wins.",
           "visual": "stopwatch",
           "clips": [
-            "pb:43295",
-            "pb:7515"
+            "pb:43295"
           ],
           "visual2": "person holding breath"
         },
@@ -150,8 +148,8 @@
           "text": "Your chest feels tight, your throat wants to open, and a small voice in your head keeps asking how much longer. That voice is not weakness. It is chemistry.",
           "visual": "tight chest",
           "clips": [
-            "pb:61292",
-            "pb:148048"
+            "pb:148048",
+            "pb:61292"
           ],
           "visual2": "person concentrating"
         },
@@ -227,7 +225,6 @@
           "text": "Hold your breath while lifting something heavy, and your chest pressure rises so high that some people get dizzy or even faint. Doctors call it the Valsalva maneuver.",
           "visual": "weightlifting",
           "clips": [
-            "pb:148197",
             "pb:329298"
           ],
           "visual2": "heavy lifting gym"

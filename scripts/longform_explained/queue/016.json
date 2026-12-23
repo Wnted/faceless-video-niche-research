@@ -295,8 +295,7 @@
           "text": "Inside, two parts of your nervous system pull in opposite directions. One is getting you ready to run, while the other acts like a brake, and for a moment the brake wins and your heart slows.",
           "visual": "heart rate graph",
           "clips": [
-            "pb:4170",
-            "pb:22102"
+            "pb:4170"
           ],
           "visual2": "tug of war"
         },
@@ -327,8 +326,8 @@
           "text": "People in car crashes, falls and other emergencies often say the same thing. Time seemed to slow down.",
           "visual": "car dashboard",
           "clips": [
-            "pb:35124",
-            "pb:133698"
+            "pb:62672",
+            "pb:43295"
           ],
           "visual2": "falling leaf"
         },
@@ -360,7 +359,6 @@
           "text": "But they could not see any more detail than usual. A fast flickering display on their wrist was just as hard to read in the fall as on the ground.",
           "visual": "wristwatch display",
           "clips": [
-            "pb:229271",
             "pb:10853"
           ],
           "visual2": "flicker screen"

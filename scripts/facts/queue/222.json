@@ -23,8 +23,8 @@
    "text": "So he cracked only his left hand, every day. The right hand was the comparison.",
    "visual": "left hand",
    "clips": [
-    "pb:83546",
-    "pb:4921"
+    "pb:4921",
+    "pb:168341"
    ],
    "label": "LEFT HAND ONLY"
   },
@@ -49,8 +49,8 @@
    "text": "One man proves little, but a study of 215 people found no link either.",
    "visual": "x-ray of hand",
    "clips": [
-    "pb:100933",
-    "pb:177206"
+    "pb:177206",
+    "pb:49812"
    ],
    "label": "215 PEOPLE"
   },
@@ -59,8 +59,7 @@
    "visual": "joint x-ray",
    "clips": [
     "pb:37712",
-    "pb:304525",
-    "pb:4041"
+    "pb:304525"
    ],
    "label": "GAS BUBBLE"
   },

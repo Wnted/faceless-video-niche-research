@@ -14,9 +14,9 @@
    "text": "The main rings stretch about 170,000 miles from edge to edge.",
    "visual": "saturn planet rings",
    "clips": [
-    "pb:147239",
     "pb:161333",
-    "pb:145736"
+    "pb:145736",
+    "pb:147239"
    ],
    "label": "170,000 MILES"
   },

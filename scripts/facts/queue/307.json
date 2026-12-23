@@ -7,8 +7,7 @@
  "pattern": "what_if",
  "hook_visual": "saturn rings close up",
  "hook_clips": [
-  "pb:145230",
-  "pb:74916"
+  "pb:161333"
  ],
  "claim": "Saturn at the Moon's distance would look about 35 times wider than the Moon and make Earth one of its moons",
  "lines": [
@@ -16,8 +15,8 @@
    "text": "Seen from the right angle, its rings would stretch across more than 70 full moons of sky.",
    "visual": "saturn rings",
    "clips": [
-    "pb:147239",
-    "pb:161333"
+    "pb:64798",
+    "pb:147239"
    ],
    "label": "70+ MOONS WIDE"
   },
@@ -46,8 +45,8 @@
    "text": "And Earth no longer leads the dance. Saturn is 95 times heavier, so we circle it, once in less than three days.",
    "visual": "saturn planet",
    "clips": [
-    "pb:9053",
-    "pb:212499"
+    "pb:212499",
+    "pb:389190"
    ],
    "label": "95X HEAVIER"
   },
@@ -55,8 +54,8 @@
    "text": "So Earth is now one of Saturn's moons, under a planet that looks 35 times wider than our old Moon.",
    "visual": "saturn from space",
    "clips": [
-    "pb:161333",
-    "pb:129938"
+    "pb:129938",
+    "pb:145231"
    ]
   }
  ],

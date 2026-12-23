@@ -21,9 +21,9 @@
       "pb:2142"
      ],
      "hook_clips": [
+      "pb:8016",
       "pb:158384",
       "pb:143502",
-      "pb:8016",
       "pb:2142",
       "pb:131037",
       "pb:91698"
@@ -75,8 +75,7 @@
      "visual": "glass prism",
      "clips": [
       "pb:3220",
-      "pb:220701",
-      "pb:365857"
+      "pb:220701"
      ],
      "visual2": "light spectrum"
     },
@@ -85,8 +84,7 @@
      "visual": "prism rainbow",
      "clips": [
       "pb:364909",
-      "pb:250447",
-      "pb:69070"
+      "pb:365857"
      ],
      "visual2": "light beam"
     },
@@ -104,8 +102,7 @@
      "visual": "light waves",
      "clips": [
       "pb:6266",
-      "pb:165202",
-      "pb:218490"
+      "pb:165202"
      ],
      "visual2": "wave animation"
     },
@@ -148,8 +145,7 @@
      "visual": "dust in light",
      "clips": [
       "pb:105127",
-      "pb:121183",
-      "pb:137666"
+      "pb:121183"
      ],
      "visual2": "floating particles"
     },
@@ -178,8 +174,7 @@
      "visual": "color spectrum",
      "clips": [
       "pb:21460",
-      "pb:140579",
-      "pb:203336"
+      "pb:365857"
      ],
      "visual2": "blue red"
     },
@@ -293,7 +288,6 @@
      "visual": "brain colors",
      "clips": [
       "pb:362487",
-      "pb:61190",
       "pb:260163"
      ],
      "visual2": "colour mixing"
@@ -635,7 +629,7 @@
      "visual": "egyptian art",
      "clips": [
       "pb:37997",
-      "pb:110728"
+      "pb:216058"
      ],
      "visual2": "ancient painting"
     },

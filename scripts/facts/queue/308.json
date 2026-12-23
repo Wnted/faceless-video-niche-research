@@ -26,9 +26,9 @@
    "text": "At a tenth, it laps Earth in 21 hours. That's faster than we spin, so the Moon now rises in the west.",
    "visual": "moon orbit earth",
    "clips": [
-    "pb:211986",
     "pb:58290",
-    "pb:65103"
+    "pb:65103",
+    "pb:25663"
    ],
    "label": "RISES IN WEST"
   },
@@ -66,8 +66,8 @@
    "text": "Saturn may have got its rings in a similar way, from a moon that strayed too close.",
    "visual": "saturn rings close up",
    "clips": [
-    "pb:147239",
-    "pb:74916"
+    "pb:389190",
+    "pb:64798"
    ]
   }
  ],
