@@ -111,3 +111,8 @@ def test_short_clip_through_the_provider(tmp_path, wide):
 def test_ten_seconds_render_in_under_90(tmp_path, name):
     import time
     t = time.time(); M.clip(M.DEMO[name], 10, tmp_path / "a.mp4"); took = time.time() - t; print(f"TIMING map {name} {took:.1f} s"); assert took < 90
+
+
+def test_a_line_shown_in_one_piece_ends_its_action_there():
+    assert M.action_end(4.1, 3) < 4.1 and M.action_end(2.4, 1) < 2.4   # one long piece, or the last line of a script
+    assert 2.4 < M.action_end(2.4, 3) < 4.8                            # cut into pieces: ends in the second one

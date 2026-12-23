@@ -639,9 +639,15 @@ def encode(scene, seconds, out, w, h, module="map_scenes", **job):
 def picture(s, t, j): return frame(s, (j["t0"] + t) / j["end"], j["t0"] + t, j["w"], j["h"], j["zoom"]).done()
 
 
+def action_end(seconds, parts):
+    """When the action is done, in seconds from the start of the first piece. facts.build cuts a line over 4.2 s into pieces of at most
+    ~3.6 s; a piece of 3.4 s or more is usually a line that fitted in one piece, so nothing comes after it."""
+    return seconds * (.82 if parts < 2 or seconds >= 3.4 else 1.7)
+
+
 def clip(s, seconds, out, landscape=False, part=1, parts=1, extra=0.0):
     w, h = (1920, 1080) if landscape else (1080, 1920)
-    return encode(s, seconds + extra, out, w, h, t0=(part - 1) * seconds, end=seconds * (.82 if parts < 2 else 1.7), zoom=1.12 if part == 2 else 1.0)
+    return encode(s, seconds + extra, out, w, h, t0=(part - 1) * seconds, end=action_end(seconds, parts), zoom=1.12 if part == 2 else 1.0)
 
 
 def fetch(name, seconds, tmp, landscape):
