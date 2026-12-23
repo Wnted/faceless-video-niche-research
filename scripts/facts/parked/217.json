@@ -95,11 +95,12 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "pass": 1,
   "changed": [
    "confirmed, factor calculated"
   ],
-  "open": "4 of 5 sources were only seen as search excerpts: the second checker must open them"
- }
+  "open": "second check: only Milov et al. 1998 opened. Mayo Clinic, Duke, Cleveland Clinic and Scientific American are blocked from this session."
+ },
+ "parked_reason": "Weak for a stranger: a myth most people already know is false, with a hook that only says something does not happen. No openable page follows swallowed gum itself through the body; the transit and gum base sources that open support it only indirectly."
 }

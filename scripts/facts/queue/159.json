@@ -8,7 +8,7 @@
  "claim": "Saturn is losing its rings, which rain down onto the planet",
  "lines": [
   {
-   "text": "Scientists call it ring rain. Ice from the rings is falling into Saturn as water.",
+   "text": "Scientists call it ring rain. Ice from the rings is pulled down into Saturn, where it turns to vapor.",
    "visual": "saturn rings close up",
    "label": "RING RAIN"
   },
@@ -18,12 +18,12 @@
    "label": "POOL EVERY 30MIN"
   },
   {
-   "text": "At that rate the rings are gone in about 300 million years. Count everything the Cassini probe saw falling in, and it could be under 100 million.",
+   "text": "At that rate the rings are gone in about 300 million years. Add what the Cassini probe measured falling in, and it's under 100 million.",
    "visual": "planet rings space",
    "label": "300M YEARS"
   },
   {
-   "text": "That sounds slow. But squeeze Saturn's whole life into one day, and the rings have between half an hour and an hour and a half left.",
+   "text": "That sounds slow. But squeeze Saturn's whole life into one day, and the rings have about an hour and a half left. Maybe only half an hour.",
    "visual": "saturn planet"
   }
  ],
@@ -41,16 +41,29 @@
     2,
     3
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Saturn facts (formed about 4.5 billion years ago)",
+   "url": "https://science.nasa.gov/saturn/facts/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
-  "date": "2026-12-22",
-  "pass": 1,
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened",
   "changed": [
+   "'falling into Saturn as water' -> the ice falls in and turns to vapor",
+   "one day comparison: the low end is 'under' half an hour, so 'between' became 'maybe only'",
+   "source added for Saturn's age"
+  ],
+  "changed_pass_1": [
    "old main claim (Saturn would float) was already posted in script 002: rewritten around ring rain",
    "ring size and thickness left to script 264"
-  ],
-  "open": "1 of 1 sources were only seen as search excerpts: the second checker must open them"
+  ]
  }
 }

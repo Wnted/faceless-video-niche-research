@@ -1,0 +1,111 @@
+{
+ "id": "207",
+ "topic": "everyday objects and technology",
+ "title": "How Is Window Glass So Perfectly Flat?",
+ "hook": "Window glass is made by floating it on molten metal.",
+ "hook_text": "GLASS FLOATS ON METAL",
+ "pattern": "fix_chain",
+ "hook_visual": "molten glass",
+ "claim": "Window glass is made by floating molten glass on molten tin",
+ "lines": [
+  {
+   "text": "Really flat glass used to be ground and polished by the sheet. That wasted about 20 percent of the glass.",
+   "visual": "glass polishing factory",
+   "label": "20% WASTED"
+  },
+  {
+   "text": "So in 1950s Britain, Alastair Pilkington's team poured molten glass onto a bath of molten tin.",
+   "visual": "molten glass",
+   "label": "MOLTEN TIN"
+  },
+  {
+   "text": "Tin is almost three times heavier than glass, so the glass floats like a ship, about two thirds of it above the metal.",
+   "visual": "ship floating on calm water",
+   "label": "GLASS FLOATS"
+  },
+  {
+   "text": "It spreads out by itself and cools with nothing solid touching either side. So both faces come out almost perfectly flat.",
+   "visual": "glass production line"
+  },
+  {
+   "text": "But simple was not easy. By Pilkington's own count, it took seven years and four million pounds to make any glass they could sell.",
+   "visual": "glass factory worker",
+   "label": "7 YEARS"
+  },
+  {
+   "text": "And seven million pounds before it could replace the old way.",
+   "visual": "british pound notes",
+   "label": "7 MILLION POUNDS"
+  },
+  {
+   "text": "It paid off. A 2021 study says nothing better for making flat glass has been found since.",
+   "visual": "glass skyscraper windows"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "Glass about 2.5 g per cm3, molten tin about 7. 7 / 2.5 = 2.8 times. Share under the surface 2.5 / 7 = 36%, so 64% above."
+ },
+ "question": {
+  "text": "Which way was smarter?",
+  "a": "Grind it flat",
+  "b": "Float it on tin"
+ },
+ "sources": [
+  {
+   "name": "Belancon et al. 2021, solar cover glass study with the history of float glass and Pilkington's own 1969 account",
+   "url": "https://arxiv.org/pdf/2109.09116",
+   "lines": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    7
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Materials 2023, soda-lime glass study: Alastair Pilkington and the 1950s breakthrough",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9822069/",
+   "lines": [
+    2,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Glass fragment study: density of molten tin (about 7) and glass (2 to 3)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9030928/",
+   "lines": [
+    0,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Sarlat et al. 2006, European Physical Journal: how float glass gets its flat surface",
+   "url": "https://arxiv.org/pdf/cond-mat/0610875",
+   "lines": [
+    0,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened",
+  "changed": [
+   "spun disc and bullseye lines cut (only Wikipedia could be opened) and replaced by ground and polished plate glass, which float glass really replaced",
+   "nitrogen and hydrogen line and the 1959 date cut (no accepted page opened)",
+   "cost settled from Pilkington's own 1969 lecture, quoted in the opened paper: 4 million pounds to the first saleable glass, 7 million in all"
+  ],
+  "changed_pass_1": [
+   "ground plate glass, 'old pubs' and 'nearly every window' dropped, not confirmed",
+   "7 million pounds added",
+   "'seven million pounds' cut: a reviewer read 28 million on Pilkington's own page, so the amount is not settled"
+  ]
+ }
+}

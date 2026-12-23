@@ -1,0 +1,95 @@
+{
+ "id": "156",
+ "topic": "space, Earth and extreme nature",
+ "title": "A Single Cloud Can Weigh as Much as 60 Elephants",
+ "hook": "That fluffy white cloud above you can weigh as much as 60 elephants.",
+ "hook_text": "60 ELEPHANTS",
+ "claim": "A cumulus cloud one kilometer on each side holds about 300 tonnes of water",
+ "lines": [
+  {
+   "text": "Take a puffy cloud about 0.6 miles wide, long and tall. It holds roughly 660,000 pounds of water.",
+   "visual": "cumulus clouds",
+   "label": "660,000 LB"
+  },
+  {
+   "text": "So why doesn't it drop on you? The water is split into tiny droplets, and each one sinks only about half an inch a second.",
+   "visual": "water droplets mist close up",
+   "label": "HALF AN INCH"
+  },
+  {
+   "text": "Air inside the cloud moves up and down about 100 times faster, so it keeps them up.",
+   "visual": "clouds timelapse",
+   "label": "100X FASTER"
+  },
+  {
+   "text": "And the air in that same space weighs about 3,000 times more than the water.",
+   "visual": "aerial view above clouds",
+   "label": "3,000X"
+  },
+  {
+   "text": "It only falls when droplets merge. One raindrop takes about a million of them.",
+   "visual": "raindrops falling",
+   "label": "1 MILLION"
+  }
+ ],
+ "insight": {
+  "line": 1,
+  "math": "0.3 g water per m3 x 1 billion m3 (1 km cube, 0.62 miles a side) = 300,000 kg = 661,000 lb. 300 tonnes / 5 tonnes per big elephant = 60. Air moving 1 to 2 m/s / droplet fall speed 0.014 m/s = 71 to 143, about 100. Air about 1 kg per m3 x 1 billion m3 = 1 billion kg / 300,000 kg = 3,300.",
+  "also": [
+   4
+  ]
+ },
+ "sources": [
+  {
+   "name": "Sekhar 2023, Entropy: typical water content of cloud types (cumulus 0.25 to 0.30 g per m3)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10742505/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA contractor report 1972, Cloud microstructure studies (0.1 to 0.5 g per m3 without rain)",
+   "url": "https://ntrs.nasa.gov/api/citations/19730006923/downloads/19730006923.pdf",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Journal of Experimental Biology 2010: elephants weigh up to five tons",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20154184/",
+   "lines": [
+    0
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Wilkinson, Large deviations and rain showers",
+   "url": "https://arxiv.org/pdf/1506.02807",
+   "lines": [
+    2,
+    3,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened",
+  "changed": [
+   "1.1 million pounds -> 660,000 pounds and 100 elephants -> 60: opened sources give 0.25 to 0.30 g per m3 for cumulus, 0.5 is the top of the range",
+   "air 2,000 times -> 3,000 times heavier (follows from the lower water figure)",
+   "'droplets barely add any weight' replaced by the real fall speed against the updraft",
+   "thunderstorm and white color lines cut (no page opened)"
+  ],
+  "changed_pass_1": [
+   "floating explanation corrected: the water is a tiny share of the air's mass"
+  ]
+ },
+ "hook_visual": "cumulus clouds"
+}
