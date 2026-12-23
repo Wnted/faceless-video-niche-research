@@ -11,6 +11,7 @@
 
 kinds: shorts (scripts/<channel>), explained (scripts/longform_explained), sleep (scripts/sleep, one row per chapter visual).
 pins.json: {"153": {"hook": ["px:1"], "lines": [["px:2", "pb:3"], ["px:4"], ...]}}  (see src/clip_source.py for the fields)
+           optional "text": [hook, line 1, ...] = the words the clips were picked for; pins are refused if the script changed since
 Pexels allows 200 searches an hour, shared with the live renders, so this stops at --per-hour (150), waits up to --max-wait
 minutes, then saves what it has. Searches are cached in --cache: run it again and only the missing ones are asked.
 """
@@ -249,6 +250,8 @@ def with_pins(sc, pins):
     import clip_source as CS
     sc = json.loads(json.dumps(sc)); ln = pins.get("lines", [])
     if len(ln) > len(sc["lines"]): raise SystemExit(f"{sc['id']}: pins for {len(ln)} lines, the script has {len(sc['lines'])}")
+    spoken = [sc["hook"]] + [l["text"] for l in sc["lines"]]
+    if pins.get("text") and pins["text"] != spoken: raise SystemExit(f"{sc['id']}: the script was reworded after these clips were picked, pick them again")
     for x in [pins.get("hook", [])] + ln:
         if CS.specs(x) != list(x): raise SystemExit(f"{sc['id']}: not a clip spec in {x}")
     if pins.get("hook"): sc["hook_clips"] = pins["hook"]

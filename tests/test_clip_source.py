@@ -395,9 +395,10 @@ def test_with_pins():
         with pytest.raises(SystemExit): CC.with_pins(script(), bad)
 
 
-def test_proof_pins_fit_their_scripts():
-    p = json.loads((CS.ROOT / "tests/fixtures/clip_pins_space5.json").read_text())
-    for id_, pins in p.items():
-        try: path = CC.find("shorts", id_)
-        except SystemExit: continue  # script moved or posted since
-        s = CC.with_pins(json.loads(path.read_text()), pins); assert s["hook_clips"] and all(l["clips"] for l in s["lines"])
+def test_proof_pins_belong_to_their_words():
+    p = json.loads((CS.ROOT / "tests/fixtures/clip_pins_space5.json").read_text(encoding="utf-8"))
+    for id_, pins in p.items():  # the queue scripts may be reworded since, so check against the words the clips were picked for
+        sc = {"id": id_, "hook": pins["text"][0], "lines": [{"text": t} for t in pins["text"][1:]]}
+        s = CC.with_pins(sc, pins); assert s["hook_clips"] and all(l["clips"] for l in s["lines"])
+        sc["lines"][0]["text"] += " Reworded."
+        with pytest.raises(SystemExit): CC.with_pins(sc, pins)
