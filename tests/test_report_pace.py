@@ -84,8 +84,21 @@ def test_cadence_counts(tmp_path):
     assert "| longform-sleep.yml | facts | 0 | 0 | - | - |" in out
     assert "| (unattributed) | facts | - | 1 | - | - |" in out
     assert "Plan quiz: 2/week · scheduled 3 · uploaded 2" in out and "uploaded 2 SHORT" not in out  # Sunday compilation paused
-    assert "Plan facts: 4/week · scheduled 4 · uploaded 3 SHORT" in out
+    assert "Plan facts: 3/week · scheduled 4 · uploaded 3" in out and "uploaded 3 SHORT" not in out
     assert report.cron_fires("0 14 * * 6", NOW - dt.timedelta(days=7), NOW) == 1
+
+
+def test_compilations_without_schedule_are_not_flagged(tmp_path):
+    """Real workflow files, a week with only the planned native uploads: the recut compilations show 0 scheduled and nothing is SHORT."""
+    now = dt.datetime(2027, 1, 4, 6, 0, tzinfo=UTC)
+    up = lambda i, d, f: {"id": i, "published": (now - dt.timedelta(days=d)).isoformat(), "arms": {"format": f}}
+    q, f = tmp_path / "q.json", tmp_path / "f.json"
+    q.write_text(json.dumps([up("Q1", 2, "longform_native"), up("Q2", 5, "longform_native")]))
+    f.write_text(json.dumps([up("E1", 1, "longform_explained"), up("E2", 4, "longform_scene"), up("S1", 3, "longform_sleep"), up("S2", 6, "longform_sleep")]))
+    out = "\n".join(report.cadence_section(now, None, {"quiz": q, "facts": f}, last_run=lambda w: "-", created=lambda w: None))
+    assert "| longform.yml | quiz | 0 | 0 |" in out and "| longform-facts.yml | facts | 0 | 0 |" in out
+    assert "Plan quiz: 2/week · scheduled 2 · uploaded 2" in out and f"Plan facts: {report.PLAN_WEEK['facts']}/week · scheduled 4 · uploaded 4" in out  # explained Sun + Thu, sleep Tue + Fri
+    assert "SHORT" not in out
 
 
 def test_cadence_clamps_to_workflow_created_and_ignores_future(tmp_path):

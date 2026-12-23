@@ -257,5 +257,27 @@
   },
   "script": "152",
   "created": "2026-12-22T07:32:26.633833+00:00"
+ },
+ {
+  "ep": 14,
+  "title": "Earth's Core Is as Hot as the Sun's Surface #spacefacts #shorts",
+  "arms": {
+   "voice": "bf_emma",
+   "style": "1",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "persistent",
+   "cap_size": "small",
+   "visual_3d": "on"
+  },
+  "fp": {
+   "title_pattern": "earth's core is|L2",
+   "hook_layout": "1|persistent",
+   "caption_look": "small",
+   "voice": "bf_emma",
+   "theme_format": "1",
+   "first_clip": "molten lava"
+  },
+  "script": "153",
+  "created": "2026-12-22T23:51:29.593392+00:00"
  }
 ]

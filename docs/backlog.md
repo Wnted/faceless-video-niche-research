@@ -9,6 +9,8 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 ## Usage sprint 2026-12-22 to 24 (claim usage-sprint-1222)
 17 ranked items with full specs in docs/sprint-1222.json (queue[].slug). Branches are sprint/<slug>. Do not start these from another chat or the pacer while the claim is held.
 - [ ] **Sleep documentary gate** (sprint/sleep-launch; uploads Tue + Fri 15:23 UTC from 2026-12-25, order 002, 001, 006, then 010-019, history 003-005 last). Judge 14 days after the 6th sleep upload, from state/videos_facts_long.json (arms.format longform_sleep, arms.episode) and Analytics. CONTINUE if any episode has 300+ views, or average view duration is 12+ min on 50+ total views. PAUSE if all six have under 50 views (remove the schedule line in longform-sleep.yml). Anything between: 4 more uploads, then judge again. A pause is provisional, not proof that the format fails. When no unused episode is left the workflow skips, it no longer falls back to the Shorts mix.
+- [x] 2026-12-22 (sprint/quiz-thumb-fix) **Quiz long-form thumbnail (FIRST COMMIT of quiz-longform-rebuild only):** clean brain still instead of a grabbed text card, complete short hooks, split style off here. The rebuild itself (steps 1-7) is still open.
+- [x] 2026-12-23 (sprint/compilation-crons-off) **Recut compilation schedules off (FIRST COMMIT of quiz-shorts-honest only):** longform.yml and longform-facts.yml are manual dispatch only, catchup and report no longer expect them. Points 1-8 of quiz-shorts-honest are still open.
 
 ## Money levers 2026-12-21 (cloud chat: 4 analysts + skeptic, 13 ideas, 4 built; merged by claim money-check-1221)
 - [x] 2026-12-21 (pacer/seasonal-longform-lead-time) **Seasonal long-forms earlier:** SEASONS table in longform_quiz.py (Christmas Nov 15-Dec 24, NYE Dec 21-Jan 1, Valentine's Jan 10-Feb 14; tag once per cycle). Wed Dec 23 cron makes the NYE episode (was Sat Dec 26). data/valentines_trivia.json 60 q fact-checked, VAL_SPEC pink/hearts. Next: Super Bowl / Easter / Halloween / Thanksgiving specs ~5 weeks before each peak.
@@ -87,7 +89,7 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 - [x] 2026-12-19 (pacer/fact-book-2; products/fact_book2.py "Why Does That Happen?": 18 explained + 30 psych study stories, 27k words, 110 pages, teal/coral cover, lines already in book 1 dropped, in build_all; also fixed both books to start chapters on right-hand pages) Fact book #2 (products/fact_book.py): a different topic from book 1 (e.g. "Hidden Story" on science/history only, 100+ facts, own cover colours), so KDP sees no near-duplicate. Launch is 2027-07-11 (no parents), so build it for the stockpile now.
 - [x] 2026-12-18 (pacer/quiz-kids; quiz-night-kids.pdf, 4 kids-only rounds in products/kids_bank.py + 4 easy bank rounds, 14 pages; info.json lists both variants) Quiz pack price/variant test (products/quiz_pack.py): add a "Kids & Family" 8-round pack at $3.99 next to the $4.99 adult pack, to compare units on Payhip.
 
-## LAUNCH DAY 2027-07-11 (Jacob turns 18; AdSense, KDP, Redbubble all need 18, no parents)
+## LAUNCH DAY 2027-07-11 (AdSense, KDP, Redbubble go live)
 Everything converges on that day. Channel goal: be YPP-eligible by then (from 2027-02-01: 8,000 long-form watch hours or 20M Shorts views in 90 d, plus 1,000 subs), so long-form watch time beats Shorts volume. Product goal: a tested stockpile ready to upload that day.
 
 ## MAXED-OUT RULE (Jacob 2026-12-18, overrides everything below)
