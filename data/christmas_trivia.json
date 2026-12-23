@@ -12,7 +12,7 @@
      "Marv"
     ],
     "difficulty": "easy",
-    "source": "Home Alone (1990), main character Kevin McCallister; IMDb"
+    "source": "https://en.wikipedia.org/wiki/Home_Alone"
    },
    {
     "q": "What is the name of Will Ferrell's character in Elf?",
@@ -24,7 +24,7 @@
      "Walter"
     ],
     "difficulty": "easy",
-    "source": "Elf (2003), IMDb cast list"
+    "source": "https://en.wikipedia.org/wiki/Elf_(film)"
    },
    {
     "q": "Which film stars Jack Skellington, the Pumpkin King?",
@@ -48,7 +48,7 @@
      "Chevy Chase"
     ],
     "difficulty": "medium",
-    "source": "The Santa Clause (1994), IMDb cast list"
+    "source": "https://en.wikipedia.org/wiki/The_Santa_Clause"
    },
    {
     "q": "Who voices the conductor in The Polar Express (2004)?",
@@ -60,7 +60,7 @@
      "Danny DeVito"
     ],
     "difficulty": "medium",
-    "source": "The Polar Express (2004), IMDb cast list"
+    "source": "https://en.wikipedia.org/wiki/The_Polar_Express_(film)"
    },
    {
     "q": "Who plays Scrooge in The Muppet Christmas Carol (1992)?",
@@ -72,7 +72,7 @@
      "Bill Murray"
     ],
     "difficulty": "medium",
-    "source": "The Muppet Christmas Carol (1992), IMDb cast list"
+    "source": "https://en.wikipedia.org/wiki/The_Muppet_Christmas_Carol"
    },
    {
     "q": "In It's a Wonderful Life, what is the name of the angel trying to earn his wings?",
@@ -84,7 +84,7 @@
      "Michael"
     ],
     "difficulty": "medium",
-    "source": "It's a Wonderful Life (1946), Clarence Odbody, angel second class; Wikipedia 'Clarence Odbody'"
+    "source": "https://en.wikipedia.org/wiki/It's_a_Wonderful_Life"
    },
    {
     "q": "In Miracle on 34th Street (1947), Kris works at which store?",
@@ -96,7 +96,7 @@
      "Saks"
     ],
     "difficulty": "hard",
-    "source": "Miracle on 34th Street (1947) plot, Wikipedia / IMDb"
+    "source": "https://en.wikipedia.org/wiki/Miracle_on_34th_Street"
    },
    {
     "q": "What town does George Bailey live in, in It's a Wonderful Life?",
@@ -108,7 +108,7 @@
      "Hill Valley"
     ],
     "difficulty": "hard",
-    "source": "It's a Wonderful Life (1946) plot, Wikipedia / IMDb"
+    "source": "https://en.wikipedia.org/wiki/It's_a_Wonderful_Life"
    },
    {
     "q": "In which 1942 film does Bing Crosby sing White Christmas?",
@@ -120,7 +120,7 @@
      "Christmas Eve"
     ],
     "difficulty": "hard",
-    "source": "Holiday Inn (released Aug 1942); White Christmas (1954) came later. Song premiered on Crosby's radio show 25 Dec 1941. Wikipedia 'White Christmas (song)'"
+    "source": "https://en.wikipedia.org/wiki/Holiday_Inn_(film)"
    }
   ]
  },
@@ -149,7 +149,7 @@
      "Madonna"
     ],
     "difficulty": "easy",
-    "source": "Mariah Carey, Merry Christmas album (1994); Wikipedia"
+    "source": "https://en.wikipedia.org/wiki/All_I_Want_for_Christmas_Is_You"
    },
    {
     "q": "In the song Frosty the Snowman, what kind of nose does Frosty have?",
@@ -173,7 +173,7 @@
      "Eurythmics"
     ],
     "difficulty": "medium",
-    "source": "Wham!, Last Christmas (1984); Official Charts / Wikipedia"
+    "source": "https://en.wikipedia.org/wiki/Last_Christmas"
    },
    {
     "q": "In The Twelve Days of Christmas, what is given on day five?",
@@ -185,7 +185,7 @@
      "Five maids a-milking"
     ],
     "difficulty": "medium",
-    "source": "Twelve Days of Christmas: day 5 gold (golden) rings, day 6 geese a-laying, day 7 swans, day 8 maids; Wikipedia"
+    "source": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)"
    },
    {
     "q": "Who wrote and sang Feliz Navidad (1970)?",
@@ -197,7 +197,7 @@
      "Carlos Santana"
     ],
     "difficulty": "medium",
-    "source": "Written and first recorded by José Feliciano, RCA single 9 November 1970; Wikipedia / NPR"
+    "source": "https://en.wikipedia.org/wiki/Feliz_Navidad_(song)"
    },
    {
     "q": "Do They Know It's Christmas? (1984) was by which charity supergroup?",
@@ -209,7 +209,7 @@
      "The Traveling Wilburys"
     ],
     "difficulty": "medium",
-    "source": "Band Aid, Do They Know It's Christmas? (1984); Live Aid was the 1985 concert; Wikipedia"
+    "source": "https://en.wikipedia.org/wiki/Do_They_Know_It's_Christmas%3F"
    },
    {
     "q": "Silent Night was first written in which language?",
@@ -221,7 +221,7 @@
      "Italian"
     ],
     "difficulty": "hard",
-    "source": "Stille Nacht, Joseph Mohr and Franz Xaver Gruber, Austria 1818; Wikipedia"
+    "source": "https://en.wikipedia.org/wiki/Silent_Night"
    },
    {
     "q": "Which band sang Fairytale of New York with Kirsty MacColl?",
@@ -233,7 +233,7 @@
      "The Cranberries"
     ],
     "difficulty": "hard",
-    "source": "The Pogues feat. Kirsty MacColl (1987); Official Charts / Wikipedia"
+    "source": "https://en.wikipedia.org/wiki/Fairytale_of_New_York"
    },
    {
     "q": "In the carol, Good King Wenceslas looked out on the Feast of which saint?",
@@ -245,7 +245,7 @@
      "George"
     ],
     "difficulty": "hard",
-    "source": "Good King Wenceslas lyrics (J. M. Neale, 1853): 'on the Feast of Stephen' (26 December)"
+    "source": "https://en.wikipedia.org/wiki/Good_King_Wenceslas"
    }
   ]
  },
@@ -286,7 +286,7 @@
      "Finland"
     ],
     "difficulty": "easy",
-    "source": "Westminster City Council / Visit London; gift from Oslo since 1947"
+    "source": "https://en.wikipedia.org/wiki/Trafalgar_Square_Christmas_tree"
    },
    {
     "q": "In Ukraine, what creature's web inspires a classic tree decoration?",
@@ -298,7 +298,7 @@
      "Butterfly"
     ],
     "difficulty": "medium",
-    "source": "Ukrainian spider-web ornament tradition (pavuchky); Britannica / Ukrainian cultural sites"
+    "source": "https://en.wikipedia.org/wiki/Legend_of_the_Christmas_Spider"
    },
    {
     "q": "Which Mexican tradition re-enacts Mary and Joseph seeking shelter?",
@@ -310,7 +310,7 @@
      "La Quinceañera"
     ],
     "difficulty": "medium",
-    "source": "Britannica, 'Las Posadas'"
+    "source": "https://en.wikipedia.org/wiki/Las_Posadas"
    },
    {
     "q": "On what date is St Lucia's Day celebrated in Sweden?",
@@ -322,7 +322,7 @@
      "6 January"
     ],
     "difficulty": "medium",
-    "source": "sweden.se, 'Lucia'"
+    "source": "https://en.wikipedia.org/wiki/Saint_Lucy's_Day"
    },
    {
     "q": "What are the star-shaped Christmas lanterns of the Philippines called?",
@@ -334,7 +334,7 @@
      "Kandil"
     ],
     "difficulty": "medium",
-    "source": "Britannica / Philippine Department of Tourism; San Fernando Giant Lantern Festival"
+    "source": "https://en.wikipedia.org/wiki/Parol"
    },
    {
     "q": "Iceland's tradition of giving books on Christmas Eve is called what?",
@@ -346,7 +346,7 @@
      "Julebord"
     ],
     "difficulty": "hard",
-    "source": "Visit Iceland, 'Book flood'; Wikipedia, 'Icelandic Christmas book flood'"
+    "source": "https://en.wikipedia.org/wiki/Jolabokaflod"
    },
    {
     "q": "Which Catalan log is 'fed' then tapped with sticks to give treats?",
@@ -358,7 +358,7 @@
      "Befana"
     ],
     "difficulty": "hard",
-    "source": "Catalan Tió de Nadal tradition; Catalan government culture pages / Britannica"
+    "source": "https://en.wikipedia.org/wiki/Ti%C3%B3_de_Nadal"
    },
    {
     "q": "Which Finnish city declares 'Christmas Peace' every 24 December?",
@@ -370,7 +370,7 @@
      "Oulu"
     ],
     "difficulty": "hard",
-    "source": "City of Turku, turku.fi/en/christmas-city; University of Turku, 'Declaration of Christmas Peace'"
+    "source": "https://en.wikipedia.org/wiki/Declaration_of_Christmas_Peace"
    }
   ]
  },
@@ -387,7 +387,7 @@
      "Boer War"
     ],
     "difficulty": "easy",
-    "source": "Imperial War Museums, 'The Christmas Truce'"
+    "source": "https://en.wikipedia.org/wiki/Christmas_truce"
    },
    {
     "q": "Which royal helped make Christmas trees popular in Victorian Britain?",
@@ -399,7 +399,7 @@
      "Prince Philip"
     ],
     "difficulty": "medium",
-    "source": "Royal Collection Trust; 1848 Illustrated London News engraving"
+    "source": "https://en.wikipedia.org/wiki/Christmas_tree"
    },
    {
     "q": "Which space mission broadcast from Moon orbit on Christmas Eve 1968?",
@@ -411,7 +411,7 @@
      "Apollo 13"
     ],
     "difficulty": "medium",
-    "source": "NASA, 'Apollo 8: Christmas at the Moon'"
+    "source": "https://en.wikipedia.org/wiki/Apollo_8"
    },
    {
     "q": "Which king gave the first royal Christmas broadcast in 1932?",
@@ -423,7 +423,7 @@
      "Edward VIII"
     ],
     "difficulty": "medium",
-    "source": "royal.uk, history of the Christmas Broadcast"
+    "source": "https://en.wikipedia.org/wiki/Royal_Christmas_Message"
    },
    {
     "q": "Which US president lit the first National Christmas Tree in 1923?",
@@ -435,7 +435,7 @@
      "Franklin Roosevelt"
     ],
     "difficulty": "medium",
-    "source": "National Park Service, National Christmas Tree history"
+    "source": "https://en.wikipedia.org/wiki/National_Christmas_Tree_(United_States)"
    },
    {
     "q": "Who commissioned the world's first commercial Christmas card?",
@@ -447,7 +447,7 @@
      "Robert Peel"
     ],
     "difficulty": "hard",
-    "source": "Victoria and Albert Museum, 'The first Christmas card'"
+    "source": "https://en.wikipedia.org/wiki/Christmas_card"
    },
    {
     "q": "Which London sweet-maker is traditionally credited with inventing the Christmas cracker?",
@@ -459,10 +459,10 @@
      "Henry Tate"
     ],
     "difficulty": "hard",
-    "source": "V&A 'The Christmas cracker'; Historic England; National Archives (Tom Smith, Clerkenwell, c.1847)"
+    "source": "https://en.wikipedia.org/wiki/Christmas_cracker"
    },
    {
-    "q": "In 1882, an Edison partner lit the first electric Christmas tree. Who?",
+    "q": "In 1882, one of Edison's business partners lit the first electric Christmas tree. Who?",
     "answer": "Edward H. Johnson",
     "options": [
      "Nikola Tesla",
@@ -471,7 +471,7 @@
      "Alexander G. Bell"
     ],
     "difficulty": "hard",
-    "source": "Library of Congress blog; Guinness World Records (22 Dec 1882, 80 bulbs, New York)"
+    "source": "https://en.wikipedia.org/wiki/Edward_Hibberd_Johnson"
    },
    {
     "q": "Which American colony banned Christmas celebrations from 1659 to 1681?",
@@ -483,7 +483,7 @@
      "Pennsylvania"
     ],
     "difficulty": "hard",
-    "source": "History.com; Mass Moments (5-shilling fine, repealed 1681)"
+    "source": "https://www.history.com/articles/when-massachusetts-banned-christmas"
    },
    {
     "q": "In which year did a US federal law first make Christmas a holiday?",
@@ -495,7 +495,7 @@
      "1901"
     ],
     "difficulty": "hard",
-    "source": "CRS 'Federal Holidays: Evolution and Application'; act signed by President Grant, 28 June 1870"
+    "source": "https://en.wikipedia.org/wiki/Federal_holidays_in_the_United_States"
    }
   ]
  },
@@ -536,7 +536,7 @@
      "Rice"
     ],
     "difficulty": "easy",
-    "source": "Britannica: eggnog"
+    "source": "https://en.wikipedia.org/wiki/Eggnog"
    },
    {
     "q": "Today's sweet mince pies are filled mostly with what?",
@@ -548,7 +548,7 @@
      "Cheese"
     ],
     "difficulty": "medium",
-    "source": "Britannica / BBC Good Food: mincemeat"
+    "source": "https://en.wikipedia.org/wiki/Mince_pie"
    },
    {
     "q": "Marzipan is made mainly from sugar and which ground nut?",
@@ -560,7 +560,7 @@
      "Cashews"
     ],
     "difficulty": "medium",
-    "source": "Britannica: marzipan"
+    "source": "https://en.wikipedia.org/wiki/Marzipan"
    },
    {
     "q": "What is traditionally warmed, poured over a Christmas pudding and set alight?",
@@ -572,7 +572,7 @@
      "Olive oil"
     ],
     "difficulty": "medium",
-    "source": "delicious. magazine / Tesco Real Food flaming guides; brandy is the classic choice (rum/whisky also used, but not among options)"
+    "source": "https://en.wikipedia.org/wiki/Christmas_pudding"
    },
    {
     "q": "Stollen, a sugar-dusted fruit bread, comes from which country?",
@@ -584,7 +584,7 @@
      "Brazil"
     ],
     "difficulty": "medium",
-    "source": "Wikipedia / EU PGI 'Dresdner Christstollen' (Dresden, Germany)"
+    "source": "https://en.wikipedia.org/wiki/Stollen"
    },
    {
     "q": "Panettone, a tall sweet Christmas bread, comes from which country?",
@@ -596,7 +596,7 @@
      "Japan"
     ],
     "difficulty": "medium",
-    "source": "Smithsonian Magazine / Wikipedia: panettone (Milan, Italy)"
+    "source": "https://en.wikipedia.org/wiki/Panettone"
    },
    {
     "q": "What is the French name for a Christmas Yule log cake?",
@@ -608,7 +608,7 @@
      "Pain au chocolat"
     ],
     "difficulty": "hard",
-    "source": "Britannica / Larousse: bûche de Noël"
+    "source": "https://en.wikipedia.org/wiki/Yule_log_(cake)"
    },
    {
     "q": "In which country is KFC a popular Christmas dinner?",
@@ -620,7 +620,7 @@
      "Australia"
     ],
     "difficulty": "hard",
-    "source": "Smithsonian Magazine; KFC Global 'Kentucky for Christmas' campaign began 1974"
+    "source": "https://en.wikipedia.org/wiki/KFC_Japan"
    }
   ]
  },
@@ -685,7 +685,7 @@
      "Mister Snow"
     ],
     "difficulty": "medium",
-    "source": "Britannica: Father Christmas"
+    "source": "https://en.wikipedia.org/wiki/Father_Christmas"
    },
    {
     "q": "By legend, what do naughty kids get in their stocking?",
@@ -721,7 +721,7 @@
      "Twelve"
     ],
     "difficulty": "medium",
-    "source": "'A Visit from St. Nicholas' (1823) text, poets.org ('eight tiny reindeer')"
+    "source": "https://en.wikipedia.org/wiki/A_Visit_from_St._Nicholas"
    },
    {
     "q": "In real reindeer, which ones grow antlers?",
@@ -733,7 +733,7 @@
      "Neither"
     ],
     "difficulty": "hard",
-    "source": "PBS Nature reindeer fact sheet; Smithsonian National Zoo; FDA reindeer facts"
+    "source": "https://en.wikipedia.org/wiki/Reindeer"
    },
    {
     "q": "Rudolph first appeared in a 1939 booklet for which US store?",
@@ -745,7 +745,7 @@
      "Target"
     ],
     "difficulty": "hard",
-    "source": "Smithsonian: 1939 Montgomery Ward booklet by copywriter Robert L. May"
+    "source": "https://en.wikipedia.org/wiki/Rudolph_the_Red-Nosed_Reindeer"
    }
   ]
  },
@@ -762,7 +762,7 @@
      "12"
     ],
     "difficulty": "easy",
-    "source": "Ice crystals are hexagonal, so snowflakes have six-fold symmetry: Kenneth Libbrecht, Caltech (snowcrystals.com); NOAA"
+    "source": "https://en.wikipedia.org/wiki/Snowflake"
    },
    {
     "q": "Which gas do fir trees soak up to make food from sunlight?",
@@ -786,7 +786,7 @@
      "Glaciers"
     ],
     "difficulty": "easy",
-    "source": "Mistletoe is a hemiparasite living on the branches of host trees: Britannica 'mistletoe'"
+    "source": "https://en.wikipedia.org/wiki/Mistletoe"
    },
    {
     "q": "In the Northern Hemisphere, the shortest day falls around which date?",
@@ -798,7 +798,7 @@
      "January 1"
     ],
     "difficulty": "medium",
-    "source": "Winter solstice falls on December 21 or 22: NOAA / Royal Museums Greenwich"
+    "source": "https://en.wikipedia.org/wiki/Winter_solstice"
    },
    {
     "q": "The poinsettia plant is native to which country?",
@@ -810,7 +810,7 @@
      "Egypt"
     ],
     "difficulty": "medium",
-    "source": "Euphorbia pulcherrima native range Mexico to Guatemala (none of the distractors): Kew Plants of the World Online; National Geographic"
+    "source": "https://en.wikipedia.org/wiki/Poinsettia"
    },
    {
     "q": "Pine, fir and spruce trees belong to which plant group?",
@@ -834,7 +834,7 @@
      "Frogs"
     ],
     "difficulty": "medium",
-    "source": "Annual red crab migration, over 100 million crabs (Nov 2026): Parks Australia / christmasislandnationalpark.gov.au"
+    "source": "https://en.wikipedia.org/wiki/Christmas_Island_red_crab"
    },
    {
     "q": "What causes the Northern Lights seen in Lapland?",
@@ -846,7 +846,7 @@
      "City lights"
     ],
     "difficulty": "medium",
-    "source": "Aurora borealis: charged solar-wind particles hitting the upper atmosphere; NOAA Space Weather Prediction Center. Replaces a duplicate of the History round's Apollo 8 question."
+    "source": "https://en.wikipedia.org/wiki/Aurora"
    },
    {
     "q": "Which scientist was born on Christmas Day 1642 (old calendar)?",
@@ -858,7 +858,7 @@
      "Albert Einstein"
     ],
     "difficulty": "hard",
-    "source": "Newton born 25 Dec 1642 (Julian calendar): Britannica 'Isaac Newton'"
+    "source": "https://en.wikipedia.org/wiki/Isaac_Newton"
    },
    {
     "q": "Kepler linked the Star of Bethlehem to a 7 BC conjunction of Saturn and which planet?",
@@ -870,7 +870,7 @@
      "Mercury"
     ],
     "difficulty": "hard",
-    "source": "Johannes Kepler (1614) proposed the 7 BC Jupiter-Saturn triple conjunction; Britannica 'Star of Bethlehem'. Replaces a near-duplicate of the History round's 1882 electric tree question."
+    "source": "https://en.wikipedia.org/wiki/Star_of_Bethlehem"
    }
   ]
  },
@@ -887,7 +887,7 @@
      "John F. Kennedy"
     ],
     "difficulty": "easy",
-    "source": "Named for Theodore 'Teddy' Roosevelt, 1902: Library of Congress; National Park Service"
+    "source": "https://en.wikipedia.org/wiki/Teddy_bear"
    },
    {
     "q": "How many colors are on a classic Rubik's Cube?",
@@ -899,7 +899,7 @@
      "8"
     ],
     "difficulty": "easy",
-    "source": "Six faces, six colors: rubiks.com; Britannica 'Rubik's Cube'"
+    "source": "https://en.wikipedia.org/wiki/Rubik's_Cube"
    },
    {
     "q": "The Etch A Sketch toy has how many knobs?",
@@ -911,7 +911,7 @@
      "4"
     ],
     "difficulty": "easy",
-    "source": "Two knobs (horizontal and vertical): Spin Master/Ohio Art product info; National Toy Hall of Fame"
+    "source": "https://en.wikipedia.org/wiki/Etch_A_Sketch"
    },
    {
     "q": "Which company made the Game Boy?",
@@ -923,7 +923,7 @@
      "Atari"
     ],
     "difficulty": "easy",
-    "source": "Nintendo Game Boy, released 1989: Nintendo; Britannica"
+    "source": "https://en.wikipedia.org/wiki/Game_Boy"
    },
    {
     "q": "Which toy company makes Hot Wheels cars?",
@@ -935,7 +935,7 @@
      "Kenner"
     ],
     "difficulty": "medium",
-    "source": "Hot Wheels launched by Mattel in 1968: mattel.com; National Toy Hall of Fame. Fisher-Price distractor replaced with Kenner because Fisher-Price is a Mattel subsidiary."
+    "source": "https://en.wikipedia.org/wiki/Hot_Wheels"
    },
    {
     "q": "Play-Doh was first sold as a cleaner for what?",
@@ -947,7 +947,7 @@
      "Cars"
     ],
     "difficulty": "medium",
-    "source": "Kutol Products wallpaper cleaner, relaunched as a toy by Rainbow Crafts in 1956: Smithsonian Magazine; Strong Museum of Play"
+    "source": "https://en.wikipedia.org/wiki/Play-Doh"
    },
    {
     "q": "Tamagotchi digital pets first came from which country?",
@@ -959,7 +959,7 @@
      "China"
     ],
     "difficulty": "medium",
-    "source": "Released by Bandai in Japan, 23 November 1996: nippon.com; Mental Floss"
+    "source": "https://en.wikipedia.org/wiki/Tamagotchi"
    },
    {
     "q": "In which year was the first Barbie doll launched?",
@@ -971,7 +971,7 @@
      "1979"
     ],
     "difficulty": "hard",
-    "source": "Debuted at the American Toy Fair, New York, 9 March 1959: History.com; CBS News"
+    "source": "https://en.wikipedia.org/wiki/Barbie"
    },
    {
     "q": "In English Scrabble, how many points is the letter Q worth?",
@@ -983,7 +983,7 @@
      "12"
     ],
     "difficulty": "hard",
-    "source": "Standard English tile values (Q = 10, same as Z): Hasbro/Mattel Scrabble rules"
+    "source": "https://en.wikipedia.org/wiki/Scrabble_letter_distributions"
    },
    {
     "q": "The name LEGO comes from Danish words meaning what?",
@@ -995,7 +995,7 @@
      "Have fun"
     ],
     "difficulty": "hard",
-    "source": "From Danish 'leg godt' = play well: lego.com 'A 90 year history of the LEGO name'"
+    "source": "https://en.wikipedia.org/wiki/Lego"
    }
   ]
  },
@@ -1012,7 +1012,7 @@
      "Jane Austen"
     ],
     "difficulty": "easy",
-    "source": "Britannica: A Christmas Carol (published December 1843)"
+    "source": "https://en.wikipedia.org/wiki/A_Christmas_Carol"
    },
    {
     "q": "In the Dr. Seuss book, who tries to steal Christmas?",
@@ -1072,7 +1072,7 @@
      "Young Tom"
     ],
     "difficulty": "medium",
-    "source": "A Christmas Carol, Stave Three; Wikipedia: Bob Cratchit (text also has two unnamed 'smaller Cratchits', so 'youngest' was dropped)"
+    "source": "https://en.wikipedia.org/wiki/A_Christmas_Carol"
    },
    {
     "q": "In the Grinch book, what is the name of the Grinch's dog?",
@@ -1084,7 +1084,7 @@
      "Rex"
     ],
     "difficulty": "medium",
-    "source": "How the Grinch Stole Christmas! (Dr. Seuss, 1957)"
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!"
    },
    {
     "q": "Which author wrote the short story The Gift of the Magi?",
@@ -1096,7 +1096,7 @@
      "Herman Melville"
     ],
     "difficulty": "hard",
-    "source": "First published in New York Sunday World, 10 December 1905; History.com, Wikipedia"
+    "source": "https://en.wikipedia.org/wiki/The_Gift_of_the_Magi"
    },
    {
     "q": "The word 'Noel' comes from Latin natalis, meaning 'of or relating to' what?",
@@ -1120,7 +1120,7 @@
      "Omega"
     ],
     "difficulty": "hard",
-    "source": "Merriam-Webster: 'Xmas' usage note (X = chi, first letter of Christos)"
+    "source": "https://en.wikipedia.org/wiki/Xmas"
    }
   ]
  },
@@ -1137,7 +1137,7 @@
      "Chopin"
     ],
     "difficulty": "easy",
-    "source": "Pyotr Ilyich Tchaikovsky, The Nutcracker (1892); Britannica 'The Nutcracker'. Replaces a duplicate of the Traditions round's Trafalgar tree question."
+    "source": "https://en.wikipedia.org/wiki/The_Nutcracker"
    },
    {
     "q": "What is the first name of Scrooge's cheerful nephew?",
@@ -1149,7 +1149,7 @@
      "Dick"
     ],
     "difficulty": "medium",
-    "source": "A Christmas Carol, Project Gutenberg"
+    "source": "https://en.wikipedia.org/wiki/Ebenezer_Scrooge"
    },
    {
     "q": "In The Gift of the Magi, what does Jim sell to buy a gift?",
@@ -1161,7 +1161,7 @@
      "His violin"
     ],
     "difficulty": "medium",
-    "source": "The Gift of the Magi text, Project Gutenberg"
+    "source": "https://en.wikipedia.org/wiki/The_Gift_of_the_Magi"
    },
    {
     "q": "'Twas the Night Before Christmas is the popular name of which poem?",
@@ -1173,7 +1173,7 @@
      "The Sleigh Bells"
     ],
     "difficulty": "medium",
-    "source": "Troy Sentinel, 23 Dec 1823 (printed as 'Account of a Visit from St. Nicholas'); Wikipedia / Poetry Foundation"
+    "source": "https://en.wikipedia.org/wiki/A_Visit_from_St._Nicholas"
    },
    {
     "q": "In which year did the famous WWI Christmas Truce happen?",
@@ -1185,7 +1185,7 @@
      "1940"
     ],
     "difficulty": "medium",
-    "source": "Imperial War Museums: The Christmas Truce 1914"
+    "source": "https://en.wikipedia.org/wiki/Christmas_truce"
    },
    {
     "q": "In which year was A Christmas Carol first published?",
@@ -1197,7 +1197,7 @@
      "1901"
     ],
     "difficulty": "hard",
-    "source": "British Library: published 19 December 1843"
+    "source": "https://en.wikipedia.org/wiki/A_Christmas_Carol"
    },
    {
     "q": "Who wrote the story The Nutcracker and the Mouse King?",
@@ -1209,7 +1209,7 @@
      "Charles Perrault"
     ],
     "difficulty": "hard",
-    "source": "Britannica: E.T.A. Hoffmann (1816)"
+    "source": "https://en.wikipedia.org/wiki/The_Nutcracker_and_the_Mouse_King"
    },
    {
     "q": "Which paper printed 'Yes, Virginia, there is a Santa Claus'?",
@@ -1221,7 +1221,7 @@
      "Chicago Tribune"
     ],
     "difficulty": "hard",
-    "source": "Britannica: New York Sun editorial by Francis Church, 1897"
+    "source": "https://en.wikipedia.org/wiki/Yes,_Virginia,_there_is_a_Santa_Claus"
    },
    {
     "q": "How many gifts in total are given in The Twelve Days of Christmas?",
@@ -1233,7 +1233,7 @@
      "365"
     ],
     "difficulty": "hard",
-    "source": "Sum of 1+3+6+...+78 (cumulative gifts over 12 days) = 364; Wikipedia 'The Twelve Days of Christmas (song)'. Replaces a duplicate of the History round's Henry Cole question."
+    "source": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)"
    },
    {
     "q": "In which year was How the Grinch Stole Christmas! published?",
@@ -1245,7 +1245,7 @@
      "1975"
     ],
     "difficulty": "hard",
-    "source": "Random House, 1957 (Wikipedia, HathiTrust catalog)"
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!"
    }
   ]
  }

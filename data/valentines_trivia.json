@@ -96,7 +96,7 @@
      "Clara Barton"
     ],
     "difficulty": "hard",
-    "source": "https://en.wikipedia.org/wiki/Esther_Howland"
+    "source": "https://www.history.com/articles/history-of-valentines-day"
    },
    {
     "q": "The oldest known valentine letter in English, from 1477, was written by Margery Brews to whom?",
@@ -137,7 +137,7 @@
      "Blue"
     ],
     "difficulty": "easy",
-    "source": "https://www.nybg.org/?p=67310"
+    "source": "https://en.wikipedia.org/wiki/Rose_symbolism"
    },
    {
     "q": "Chocolate is made from the beans of which tree?",
@@ -157,7 +157,7 @@
     "options": [
      "Sweethearts",
      "Skittles",
-     "Smarties",
+     "Tootsie Rolls",
      "Jelly Beans"
     ],
     "difficulty": "easy",
@@ -185,10 +185,10 @@
      "Danger"
     ],
     "difficulty": "medium",
-    "source": "https://hgic.clemson.edu/the-secret-language-of-flowers-for-valentines-day/"
+    "source": "https://en.wikipedia.org/wiki/Rose_symbolism"
    },
    {
-    "q": "Which ancient people drank bitter chocolate and used cacao beans as money?",
+    "q": "Which people drank chocolate and used cacao beans as money, long before Europeans did?",
     "answer": "The Aztecs",
     "options": [
      "The Aztecs",
@@ -197,7 +197,7 @@
      "The Egyptians"
     ],
     "difficulty": "medium",
-    "source": "https://www.worldhistory.org/Chocolate_in_Mesoamerica/"
+    "source": "https://en.wikipedia.org/wiki/History_of_chocolate"
    },
    {
     "q": "Which British chocolate company is credited with the first heart-shaped box of chocolates, in 1868?",
@@ -209,7 +209,7 @@
      "Thorntons"
     ],
     "difficulty": "medium",
-    "source": "https://www.guinnessworldrecords.com/world-records/100099-earliest-box-of-valentine%E2%80%99s-day-chocolates"
+    "source": "https://en.wikipedia.org/wiki/Cadbury"
    },
    {
     "q": "Which country grows the most cocoa beans in the world?",
@@ -224,16 +224,17 @@
     "source": "https://en.wikipedia.org/wiki/List_of_countries_by_cocoa_production"
    },
    {
-    "q": "Which country exports more cut flowers than any other?",
+    "q": "The world's largest flower market is in the town of Aalsmeer. In which country is that?",
     "answer": "Netherlands",
     "options": [
      "Netherlands",
-     "Kenya",
-     "Colombia",
-     "Ecuador"
+     "Belgium",
+     "Denmark",
+     "Germany"
     ],
     "difficulty": "hard",
-    "source": "https://oec.world/en/profile/bilateral-product/cut-flowers/reporter/nld"
+    "source": "https://en.wikipedia.org/wiki/Cut_flowers",
+    "say": "The world's largest flower market is in the town of Ahls-meer. In which country is that?"
    },
    {
     "q": "In what year were Hershey's Kisses first made?",
@@ -274,7 +275,7 @@
      "Meatloaf"
     ],
     "difficulty": "easy",
-    "source": "https://cinema.cornell.edu/lady-and-tramp"
+    "source": "https://en.wikipedia.org/wiki/Lady_and_the_Tramp"
    },
    {
     "q": "In the 'Shrek' films, which princess does Shrek marry?",
@@ -346,7 +347,7 @@
      "Milan"
     ],
     "difficulty": "hard",
-    "source": "https://www.sparknotes.com/shakespeare/romeojuliet/setting/"
+    "source": "https://en.wikipedia.org/wiki/Romeo_and_Juliet"
    },
    {
     "q": "In 'Wuthering Heights', who is Catherine Earnshaw's great love?",
@@ -370,7 +371,7 @@
      "Never give up"
     ],
     "difficulty": "hard",
-    "source": "https://en.wikiquote.org/wiki/The_Princess_Bride"
+    "source": "https://en.wikipedia.org/wiki/The_Princess_Bride_(film)"
    }
   ]
  },
@@ -390,7 +391,7 @@
     "source": "https://en.wikipedia.org/wiki/My_Heart_Will_Go_On"
    },
    {
-    "q": "Which Disney film features the love song 'Tale as Old as Time'?",
+    "q": "Which Disney film features a love song with the words 'Tale as old as time'?",
     "answer": "Beauty and the Beast",
     "options": [
      "Beauty and the Beast",
@@ -402,7 +403,7 @@
     "source": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_song)"
    },
    {
-    "q": "Which singer released the wedding favourite 'Perfect' in 2017?",
+    "q": "Which singer released the love song 'Perfect' in 2017?",
     "answer": "Ed Sheeran",
     "options": [
      "Ed Sheeran",
@@ -450,7 +451,7 @@
     "source": "https://en.wikipedia.org/wiki/I_Will_Always_Love_You"
    },
    {
-    "q": "In 'Frozen', which duet do Anna and Prince Hans sing when they first meet?",
+    "q": "In 'Frozen', which duet do Anna and Prince Hans sing on the day they meet?",
     "answer": "Love Is an Open Door",
     "options": [
      "Love Is an Open Door",
@@ -483,7 +484,7 @@
      "Unchained Melody"
     ],
     "difficulty": "hard",
-    "source": "https://www.bmi.com/news/entry/19991214_bmi_announces_top_100_songs_of_the_century"
+    "source": "https://en.wikipedia.org/wiki/You've_Lost_That_Lovin'_Feelin'"
    },
    {
     "q": "'Unchained Melody' plays during the pottery wheel scene of which 1990 film?",
@@ -515,16 +516,16 @@
     "source": "https://en.wikipedia.org/wiki/Heart"
    },
    {
-    "q": "Which graceful birds usually stay with one partner for life and can form a heart shape with their necks?",
+    "q": "Which graceful birds usually stay with one partner for life?",
     "answer": "Swans",
     "options": [
      "Swans",
-     "Pigeons",
-     "Flamingos",
-     "Seagulls"
+     "Peacocks",
+     "Ostriches",
+     "Hummingbirds"
     ],
     "difficulty": "easy",
-    "source": "https://community.rspb.org.uk/ourwork/b/scotland/posts/five-facts-you-need-to-know-about-mute-swans"
+    "source": "https://en.wikipedia.org/wiki/Swan"
    },
    {
     "q": "What is a normal resting heart rate for an adult, in beats per minute?",
@@ -536,7 +537,7 @@
      "180 to 200"
     ],
     "difficulty": "easy",
-    "source": "https://www.healthlinkbc.ca/healthwise/heart-and-its-electrical-system"
+    "source": "https://en.wikipedia.org/wiki/Heart_rate"
    },
    {
     "q": "Which hormone is nicknamed the 'love hormone' and is released when we hug?",
@@ -548,7 +549,7 @@
      "Melatonin"
     ],
     "difficulty": "medium",
-    "source": "https://www.health.harvard.edu/mind-and-mood/oxytocin-the-love-hormone"
+    "source": "https://en.wikipedia.org/wiki/Oxytocin"
    },
    {
     "q": "Which sea creature has three hearts?",
@@ -560,7 +561,7 @@
      "Starfish"
     ],
     "difficulty": "medium",
-    "source": "https://www.livescience.com/how-many-hearts-does-an-octopus-have"
+    "source": "https://en.wikipedia.org/wiki/Octopus"
    },
    {
     "q": "What is the biggest artery in the body, which carries blood out of the heart?",
@@ -584,7 +585,7 @@
      "Hippo"
     ],
     "difficulty": "medium",
-    "source": "https://www.livescience.com/49795-strange-animal-hearts.html"
+    "source": "https://en.wikipedia.org/wiki/Blue_whale"
    },
    {
     "q": "Which penguins are known for giving pebbles to a mate to help build the nest?",
@@ -596,7 +597,7 @@
      "Little blue penguins"
     ],
     "difficulty": "hard",
-    "source": "https://oceana.org/marine-life/gentoo-penguin/"
+    "source": "https://en.wikipedia.org/wiki/Gentoo_penguin"
    },
    {
     "q": "What is the name of the heart's natural pacemaker?",
@@ -637,7 +638,7 @@
      "Pets"
     ],
     "difficulty": "easy",
-    "source": "https://finland.fi/life-society/treasure-friendship/"
+    "source": "https://en.wikipedia.org/wiki/Valentine's_Day"
    },
    {
     "q": "Until 2015, couples in Paris attached what to the Pont des Arts bridge?",
@@ -649,7 +650,7 @@
      "Photos"
     ],
     "difficulty": "easy",
-    "source": "https://www.guinnessworldrecords.com/world-records/723230-most-love-locks-removed-from-a-bridge"
+    "source": "https://en.wikipedia.org/wiki/Pont_des_Arts"
    },
    {
     "q": "In Japan, women give chocolates on February 14. What happens on 'White Day', March 14?",
@@ -688,16 +689,16 @@
     "source": "https://en.wikipedia.org/wiki/Dwynwen"
    },
    {
-    "q": "In Denmark, friends and sweethearts send pressed white flowers called what?",
-    "answer": "Snowdrops",
+    "q": "In Norfolk, England, which character knocks on doors and leaves Valentine's sweets for children?",
+    "answer": "Jack Valentine",
     "options": [
-     "Snowdrops",
-     "Daisies",
-     "Lilies",
-     "Tulips"
+     "Jack Valentine",
+     "Tom Valentine",
+     "Will Valentine",
+     "Sam Valentine"
     ],
     "difficulty": "medium",
-    "source": "https://www.grunge.com/752625/how-denmark-celebrates-valentines-day"
+    "source": "https://en.wikipedia.org/wiki/Valentine's_Day"
    },
    {
     "q": "Which US state is home to Loveland, the 'Sweetheart City' that re-mails valentines with a special postmark?",
@@ -705,11 +706,11 @@
     "options": [
      "Colorado",
      "Texas",
-     "Ohio",
+     "Nevada",
      "Oregon"
     ],
     "difficulty": "medium",
-    "source": "https://about.usps.com/news/state-releases/co/2015/co_2015_0202.htm"
+    "source": "https://en.wikipedia.org/wiki/Loveland,_Colorado"
    },
    {
     "q": "In South Korea, single people eat black bean noodles on 'Black Day'. What is the dish called?",
@@ -736,16 +737,17 @@
     "source": "https://en.wikipedia.org/wiki/Black_Day_(South_Korea)"
    },
    {
-    "q": "Valentine's Day became popular in Denmark in the 1990s. Which country did the custom come from?",
-    "answer": "United States",
+    "q": "China's Qixi Festival is often compared to Valentine's Day. It tells of the love between a weaver girl and whom?",
+    "answer": "A cowherd",
     "options": [
-     "United States",
-     "France",
-     "Germany",
-     "Italy"
+     "A cowherd",
+     "A fisherman",
+     "An emperor",
+     "A soldier"
     ],
     "difficulty": "hard",
-    "source": "https://www.kb.dk/en/inspiration/valentines-day"
+    "source": "https://en.wikipedia.org/wiki/Qixi_Festival",
+    "say": "China's chee-shee Festival is often compared to Valentine's Day. It tells of the love between a weaver girl and whom?"
    }
   ]
  }
