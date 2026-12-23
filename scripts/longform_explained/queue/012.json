@@ -18,9 +18,10 @@
      "clips": [
       "pb:183279",
       "pb:283431",
-      "pb:148100"
+      "pb:169951"
      ],
      "hook_clips": [
+      "pb:148100",
       "pb:169951",
       "pb:24216",
       "pb:172942",
@@ -44,8 +45,8 @@
      "visual": "moonlit landscape",
      "clips": [
       "pb:111416",
-      "pb:11721",
-      "pb:102905"
+      "pb:102905",
+      "pb:148100"
      ],
      "visual2": "forest night"
     },
@@ -128,7 +129,7 @@
      "text": "Tides are caused mostly by the Moon's gravity. It pulls a little harder on the side of the Earth that faces it than on the far side.",
      "visual": "ocean tide",
      "clips": [
-      "pb:32023",
+      "pb:25663",
       "pb:24216",
       "pb:283533"
      ],
@@ -283,9 +284,8 @@
      "text": "In 1993, a team led by the French astronomer Jacques Laskar worked out what the Earth's tilt could do without a Moon.",
      "visual": "computer simulation",
      "clips": [
-      "pb:2619",
       "pb:18492",
-      "nasa:PIA13316"
+      "pb:64349"
      ],
      "visual2": "astronomer"
     },
@@ -314,7 +314,6 @@
      "visual": "data screen",
      "clips": [
       "pb:49470",
-      "pb:27706",
       "pb:65103"
      ],
      "visual2": "research team"
@@ -354,7 +353,7 @@
      "visual": "alien planet",
      "clips": [
       "pb:237553",
-      "pb:32023",
+      "pb:108302",
       "pb:15629"
      ],
      "visual2": "exoplanet"
@@ -408,8 +407,8 @@
      "visual": "moon orbit",
      "clips": [
       "pb:25663",
-      "pb:32023",
-      "pb:217115"
+      "pb:217115",
+      "pb:108302"
      ],
      "visual2": "space moon"
     },
@@ -429,7 +428,7 @@
      "clips": [
       "pb:145599",
       "pb:54755",
-      "pb:205561"
+      "pb:160944"
      ],
      "visual2": "measuring tape"
     },
@@ -484,7 +483,7 @@
      "clips": [
       "pb:370344",
       "pb:186849",
-      "pb:32023"
+      "nasa:art002e009057"
      ],
      "visual2": "solar system"
     },
@@ -551,9 +550,9 @@
      "text": "But here is the twist. Even with the Moon, total eclipses will not last forever. Because the Moon keeps drifting away, it will slowly look smaller in our sky.",
      "visual": "moon distance",
      "clips": [
-      "pb:11721",
-      "pb:7093",
-      "pb:12127"
+      "pb:160944",
+      "pb:12127",
+      "pb:108302"
      ],
      "visual2": "shrinking moon"
     },
@@ -596,7 +595,6 @@
      "visual": "ancient calendar",
      "clips": [
       "pb:145179",
-      "pb:144121",
       "pb:83436"
      ],
      "visual2": "stone circle"
@@ -646,7 +644,7 @@
      "visual": "moon forming",
      "clips": [
       "pb:55856",
-      "pb:32023",
+      "pb:140398",
       "pb:215696"
      ],
      "visual2": "space dust"
@@ -656,8 +654,8 @@
      "visual": "moon explosion",
      "clips": [
       "pb:211789",
-      "pb:10065",
-      "pb:10871"
+      "pb:10871",
+      "pb:140398"
      ],
      "visual2": "meteor shower"
     },
