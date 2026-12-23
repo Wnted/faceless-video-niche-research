@@ -8,6 +8,7 @@ Cost: videos.list part=statistics,snippet,status,contentDetails, 50 ids per call
 Writes state/report.md and state/report_history.json ({date: {channel: {video_id: views}}}; long-form watch minutes
 under "_watch_<ch>_long": {video_id: minutes}, which learn.py uses as the long-form reward; retention per video under
 "_ret_<ch>": {video_id: {"avg_s", "avg_pct"}}, which learn.py copies onto state/videos*.json records, not into the reward;
+engaged share per video under "_eng_<ch>" (watchtime.engaged); impressions live in state/reach_<ch>.json (reach.py);
 long-form traffic sources under "_src_<ch>_long" (watchtime.sources), which learn.py copies onto the records as "src").
 """
 import datetime as dt, json, os, re, sys
@@ -15,7 +16,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-import yt_auth, watchtime
+import yt_auth, watchtime, reach
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state"
@@ -23,6 +24,7 @@ CHANNELS = ["quiz", "facts", "motivation", "facts_es", "facts_fr", "facts_de", "
 HIST = STATE / "report_history.json"
 API = "https://www.googleapis.com/youtube/v3/videos"
 KEEP_DAYS = 90
+ARM_MIN_N = 8  # per-arm averages of fewer videos are noise: hidden
 
 
 def vids_path(ch):
@@ -168,9 +170,34 @@ def _avg(xs, fmt):
     return fmt.format(sum(xs) / len(xs)) if xs else "-"
 
 
-def channel_section(ch, vids, stats, hist, today, watch=None):
-    watch = watch or {}
-    rows = [{**v, **stats[v["id"]], **watch.get(v["id"], {})} for v in vids if v["id"] in stats]
+def longform_section(rows, data, now=None):
+    """Views, impressions, click rate, minutes, % watched and age per long-form + one sentence at day 7 / day 28.
+    rows: records merged with stats and watch time. data: state/reach_<ch>.json ({} = impressions unknown, no verdicts)."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    st = (data or {}).get("status") or {}
+    L = ["**Long-form reach**", "",
+         "| Views | Impressions | Click rate | Avg min | % watched | Age (d) | Title |", "|---:|---:|---:|---:|---:|---:|---|"]
+    notes = []
+    for r in sorted(rows, key=lambda r: str(r["published"]), reverse=True):
+        t = reach.totals(data, r["id"], r["published"])
+        age = (now - dt.datetime.fromisoformat(r["published"].replace("Z", "+00:00"))).days
+        title = f"[{r['title'].replace('|', '/')[:70]}](https://youtube.com/watch?v={r['id']})"
+        L.append(f"| {r['views']:,} | {'-' if not t else format(t['impressions'], ',') + ('' if t['complete'] else '+')} | {reach.pct(t['ctr']) if t and t['impressions'] else '-'} | "
+                 f"{_avg([r['avg_s'] / 60 if r.get('avg_s') is not None else None], '{:.1f}')} | {_avg([r.get('avg_pct')], '{:.0f}%')} | {age} | {title} |")
+        notes += [f"- {title}, {s}" for s in reach.sentences(r, data, now)]
+    L += ["", f"Impressions source: {(data or {}).get('source') or 'none yet'}. A + means some days are missing; impressions run a few days behind views, so a day 7 verdict shows up around day 10.", ""]
+    L += [f"- {k.capitalize()} API: {v}" for k, v in st.items()] + ([""] if st else [])
+    if notes:
+        L += notes + ["", f"\"Not shown\" = under {reach.MIN_IMPRESSIONS} impressions, \"shown but not clicked\" = under {reach.MIN_CTR:.0%} clicked. "
+                      "These thresholds are our own guesses, not YouTube numbers.", ""]
+    else: L += ["No long-form is 7 days old yet, so no verdicts.", ""]
+    return L
+
+
+def channel_section(ch, vids, stats, hist, today, watch=None, eng=None, reach_data=None):
+    watch, eng, is_long = watch or {}, eng or {}, ch.endswith("_long")
+    rows = [{**v, **stats[v["id"]], **watch.get(v["id"], {}),
+             **({"eng": eng[v["id"]]["share"]} if v["id"] in eng else {})} for v in vids if v["id"] in stats]
     missing = len(vids) - len(rows)
     total = sum(r["views"] for r in rows)
     gain, since = views_7d(ch, {r["id"]: r["views"] for r in rows}, hist, today)
@@ -186,13 +213,17 @@ def channel_section(ch, vids, stats, hist, today, watch=None):
         if any("subs" in r for r in rows):
             sv = [r for r in rows if "subs" in r]; sub = sum(r["subs"] for r in sv)
             L.append(f"- Subscribers gained from these videos: {sub:,} ({sub * 1000 / max(1, sum(r['views'] for r in sv)):.1f} per 1k views)")
+    if eng: L.append(f"- Engaged share: {sum(x['engaged'] for x in eng.values()) / max(1, sum(x['views'] for x in eng.values())):.0%} of views "
+                     f"({len(eng)} videos). The rest is roughly people who swiped away.")
     L.append("")
     if not rows: return L
+    if is_long: L += longform_section(rows, reach_data)
     rows.sort(key=lambda r: r["views"], reverse=True)
     def table(title, rs):
-        out = [f"**{title}**", "", "| Views | Likes | Avg % viewed | Avg s | Title | Arms |", "|---:|---:|---:|---:|---|---|"]
+        eh, es = ("", "") if is_long else (" Engaged |", "---:|")  # swipe-away is a Shorts question
+        out = [f"**{title}**", "", f"| Views | Likes | Avg % viewed | Avg s |{eh} Title | Arms |", f"|---:|---:|---:|---:|{es}---|---|"]
         for r in rs:
-            out.append(f"| {r['views']:,} | {r['likes']} | {_avg([r.get('avg_pct')], '{:.0f}%')} | {_avg([r.get('avg_s')], '{:.0f}')} | [{r['title'].replace('|', '/')[:70]}]({video_url(ch, r)}) | {arm_label(r.get('arms', {}))} |")
+            out.append(f"| {r['views']:,} | {r['likes']} | {_avg([r.get('avg_pct')], '{:.0f}%')} | {_avg([r.get('avg_s')], '{:.0f}')} | {'' if is_long else _avg([r.get('eng')], '{:.0%}') + ' | '}[{r['title'].replace('|', '/')[:70]}]({video_url(ch, r)}) | {arm_label(r.get('arms', {}))} |")
         return out + [""]
     L += table("Best 5", rows[:5])
     if len(rows) > 5: L += table("Worst 5", rows[::-1][:5])
@@ -202,22 +233,26 @@ def channel_section(ch, vids, stats, hist, today, watch=None):
     acc = {}
     for r in ripe:
         for dim, opt in r.get("arms", {}).items():
-            acc.setdefault(dim, {}).setdefault(str(opt), []).append((r["views"], r.get("minutes"), r.get("subs"), r.get("avg_pct"), r.get("avg_s")))
+            acc.setdefault(dim, {}).setdefault(str(opt), []).append((r["views"], r.get("minutes"), r.get("subs"), r.get("avg_pct"), r.get("avg_s"), r.get("eng")))
         if r.get("script") and not ch.startswith("quiz"):  # writer pattern (fix_chain 45-90 s vs 35 s hidden_story ...)
-            acc.setdefault("pattern", {}).setdefault(script_pattern(ch, r["script"]), []).append((r["views"], r.get("minutes"), r.get("subs"), r.get("avg_pct"), r.get("avg_s")))
+            acc.setdefault("pattern", {}).setdefault(script_pattern(ch, r["script"]), []).append((r["views"], r.get("minutes"), r.get("subs"), r.get("avg_pct"), r.get("avg_s"), r.get("eng")))
     L.append(f"**Per arm (avg views, videos older than 48 h: {len(ripe)})**")
     L.append("")
     if not acc: return L + ["_No video older than 48 h yet._", ""]
-    L += ["| Dimension | Option | Videos | Avg views | Avg watch min | Subs per 1k views | Avg % viewed | Avg s |",
-          "|---|---|---:|---:|---:|---:|---:|---:|"]
+    hidden = sum(len(vs) < ARM_MIN_N for o in acc.values() for vs in o.values())
+    acc = {d: keep for d, o in acc.items() if (keep := {k: vs for k, vs in o.items() if len(vs) >= ARM_MIN_N})}
+    note = f"{hidden} rows with fewer than {ARM_MIN_N} videos hidden (too few to compare)."
+    if acc:
+        L += [f"| Dimension | Option | Videos | Avg views | Avg watch min | Subs per 1k views | Avg % viewed | Avg s |{'' if is_long else ' Engaged |'}",
+              f"|---|---|---:|---:|---:|---:|---:|---:|{'' if is_long else '---:|'}"]
     for dim in sorted(acc):
         for opt, vs in sorted(acc[dim].items(), key=lambda kv: -sum(v[0] for v in kv[1]) / len(kv[1])):
             m = [x[1] for x in vs if x[1] is not None]
             sv = [(x[0], x[2]) for x in vs if x[2] is not None]
             spk = f"{sum(s for _, s in sv) * 1000 / max(1, sum(v for v, _ in sv)):.1f}" if sv else "-"
             L.append(f"| {dim} | {opt.replace('|', '/')[:50]} | {len(vs)} | {sum(v[0] for v in vs) / len(vs):,.0f} | "
-                     f"{f'{sum(m) / len(m):,.0f}' if m else '-'} | {spk} | {_avg([x[3] for x in vs], '{:.0f}%')} | {_avg([x[4] for x in vs], '{:.0f}')} |")
-    L.append("")
+                     f"{f'{sum(m) / len(m):,.0f}' if m else '-'} | {spk} | {_avg([x[3] for x in vs], '{:.0f}%')} | {_avg([x[4] for x in vs], '{:.0f}')} |{'' if is_long else ' ' + _avg([x[5] for x in vs], '{:.0%}') + ' |'}")
+    L += ([""] if acc else []) + [note, ""]
     if ch == "quiz_long":
         try: L += watchtime.format_verdict(rows)
         except Exception as e: print("format verdict skipped:", str(e)[:150])
@@ -242,7 +277,8 @@ def hits_section():
 LAUNCH = dt.date(2027, 7, 11)          # launch day: AdSense can switch on from here
 YPP_SUBS, OFF_TRACK_RATIO = 1000, 0.7
 LIVE = ("quiz", "facts")
-PLAN_WEEK = {"quiz": 2, "facts": 4}    # long-form uploads per week (quiz: native Wed+Sat; Sunday recut compilation paused 2026-12-20)
+PLAN_WEEK = {"quiz": 2, "facts": 3}    # long-form uploads per week (quiz: native Wed+Sat; facts: explained Sun+Thu, sleep Fri).
+# The recut-Shorts compilations (longform.yml, longform-facts.yml) are manual only since 2026-12-22, so they are not in the plan.
 LONG_WF = {"longform-quiz.yml": "quiz", "longform.yml": "quiz", "longform-facts.yml": "facts",
            "longform-explained.yml": "facts", "longform-sleep.yml": "facts"}
 FORMAT_WF = {"longform": "longform.yml", "longform_native": "longform-quiz.yml", "longform_explained": "longform-explained.yml",
@@ -587,7 +623,7 @@ def main():
     out = [f"# Channel report {today}", "", f"Generated {now:%Y-%m-%d %H:%M} UTC", "",
            "Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.", ""]
     summary = ["| Channel | Videos | Total views | Views 7 d |", "|---|---:|---:|---:|"]
-    sections, snap, ypp_data, watch_by, stats_by, vids_by, titles_by, full_by = {}, {}, {}, {}, {}, {}, {}, {}
+    sections, snap, ypp_data, watch_by, stats_by, vids_by, titles_by, full_by, reach_by = {}, {}, {}, {}, {}, {}, {}, {}, {}
     for ch in CHANNELS:
         vids = json.loads(vids_path(ch).read_text()) if vids_path(ch).exists() else []
         vids_by[ch] = vids
@@ -613,7 +649,14 @@ def main():
             ret = retention_snap(watch)
             if ret: snap["_ret_" + ch] = ret  # learn.py copies onto video records (not the reward)
         watch_by[ch] = watch
-        sections[ch] = channel_section(ch, vids, stats, hist, today, watch)
+        eng = {}
+        if token and not ch.endswith("_long"):  # own call, fails soft to {}
+            eng = watchtime.engaged([v["id"] for v in vids], token)
+            if eng: snap["_eng_" + ch] = eng
+        base = ch[:-5] if ch.endswith("_long") else ""
+        if base in LIVE:  # impressions + click rate (reach.py), never raises
+            reach_by[ch] = reach.update(base, token, vids, [v["id"] for v in vids_by.get(base, [])], state=STATE)
+        sections[ch] = channel_section(ch, vids, stats, hist, today, watch, eng, reach_by.get(ch))
         if ch.endswith("_long") and token:  # where long-form views come from (fails soft to no section)
             try:
                 live = sorted((v for v in vids if v.get("id") and not v.get("dead")), key=lambda v: str(v.get("published") or ""))
