@@ -384,6 +384,8 @@ def update(channel="quiz"):
         ids = ",".join(v["id"] for v in ripe[i:i + 50])
         r = requests.get("https://www.googleapis.com/youtube/v3/videos",
                          params={"part": "statistics", "id": ids, "key": key}, timeout=30).json()
+        if "error" in r:  # quota or key trouble: writing now would empty the weights and every pick would fall back to chance
+            print(f"::error::[{channel}] YouTube gave no statistics, weights and records left as they are:", str(r["error"])[:200]); return
         for it in r.get("items", []):
             s = it["statistics"]
             raw[it["id"]] = int(s.get("viewCount", 0))  # kept for the hit rule (>= 3x channel median) and audits
