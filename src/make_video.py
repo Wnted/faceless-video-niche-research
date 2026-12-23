@@ -252,13 +252,13 @@ def main():
             print(f"{fmt} failed, making a flag quiz instead:", repr(e))  # a new format must never block the upload
             fmt, test = "flags", None
     if fmt == "flags":
-        import flags
+        import flags, odd_flags
         arms = ab_arms(fresh({"hook": FLAG_HOOKS}, ["hook"]), False)
         arms["end_cta"] = end_cta()
         fp = quiz_guard(arms, fmt, FLAG_HOOKS, seed, recent)
         n = 4; hook, voice = arms["hook"].format(n=n), arms["voice"]
-        arms["flags_version"] = flags.VERSION  # not a random arm: marks the new flag Shorts for comparing by hand
-        dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, n=n, music=arms["music"], hook_style=arms["hook_style"],
+        arms["flags_version"] = odd_flags.VERSION  # not a random arm: marks the new flag Shorts for comparing by hand
+        dur, rounds = odd_flags.build(hook, voice, mp4, tts_factory(), seed, n=n, music=arms["music"], hook_style=arms["hook_style"],
                                   end_cta=arms["end_cta"])
         title = flag_title(hook)
         desc = ("Find the odd flag out in every round. The last round is the hardest. "
@@ -321,7 +321,7 @@ def format_meta(fmt, hook, name, qs, rng):
         return (f"{prefixed('Emoji Quiz', hook)} {rng.choice(EMOJI)}"[:100],
                 f"Guess the {' / '.join(cats)} from the emojis. {ask}\n\n#emojiquiz #quiz #shorts",
                 f"{ended(hook)} {ask} 👇 #emojiquiz #quiz #fyp",
-                ["emoji quiz", "guess the movie", "emoji challenge", "quiz", "trivia", "brain teaser", "shorts"])
+                ["emoji quiz"] + [f"guess the {c}" for c in cats] + ["emoji challenge", "quiz", "trivia", "brain teaser", "shorts"])
     if fmt == "thisorthat":
         return (f"{prefixed('This or That', hook)} 🤔"[:100],
                 f"Pick one before the timer runs out. Every answer is fact-checked. {ask}\n\n#thisorthat #facts #quiz #shorts",
@@ -437,6 +437,7 @@ def make_facts(a, seed, rng):
         arms["cap_size"] = a.cap_size or learn.choose({"cap_size": facts.CAP_SIZES}, rng, ch)["cap_size"]
     if ch == "facts" and "space" in str(sc.get("topic", "")).lower() and facts.has_3d(sc):  # A/B: Blender 3D space shots vs stock only
         arms["visual_3d"] = getattr(a, "visual_3d", None) or learn.choose({"visual_3d": ["off", "on"]}, rng, ch)["visual_3d"]
+    if ch == "facts": arms["pinned"] = facts.CS.pin_arm(sc)  # hand-picked clips or search: recorded for the reports, never randomised
     if ch == "facts":  # first-seconds test (learn.OPENING_TESTS): today's start vs "Real or fake?", only on scripts that fit both
         op = getattr(a, "opening", None) or (learn.opening_arm("opening", random.Random(f"opening:{seed}")) if facts.guess_ok(sc) else None)
         if op: arms["opening"] = op

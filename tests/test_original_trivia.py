@@ -121,6 +121,7 @@ def test_checker_page_must_be_a_shipped_source():
 def test_gate_holds_back_a_set_until_its_sources_are_opened(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(C, "WORK", tmp_path); monkeypatch.setattr(C, "BANK", tmp_path / "bank.json"); monkeypatch.setattr(C, "ROOT", tmp_path)
     monkeypatch.setattr(C, "worksheet_overlap", lambda *a: []); monkeypatch.setattr(C, "used_database_errors", lambda *a: [])
+    monkeypatch.setattr(C, "SHORT", tmp_path / "short.json"); monkeypatch.setattr(C, "THEMES", C.SETS_1)
     for s in C.THEMES:
         items = fake_set(s); C.save(tmp_path / "sets" / f"{s}.json", items)
         log = lambda kind, row: C.record(kind, s, items, {it["id"]: row(it) for it in items})[0]
@@ -136,6 +137,77 @@ def test_gate_holds_back_a_set_until_its_sources_are_opened(tmp_path, monkeypatc
     assert any("differs from the set files" in m for m in C.shipped_errors(swapped))
     monkeypatch.setattr(C, "WAIVED", {"space": "owner, 2026-12-22"})
     assert C.main(["merge"]) == 0 and len(C.load(tmp_path / "bank.json")) == 300
+
+
+# ---- the second six sets: evidence, quotes, short lines, no overlap ----
+def second_set(tmp_path, monkeypatch, slug="bible"):
+    """Writes a complete fake set with all its files. Returns (items, evidence, short lines)."""
+    for k, v in {"WORK": tmp_path, "BANK": tmp_path / "bank.json", "SHORT": tmp_path / "short.json", "ROOT": tmp_path, "CACHE": tmp_path / "cache"}.items(): monkeypatch.setattr(C, k, v)
+    monkeypatch.setattr(C, "existing_rows", lambda: []); monkeypatch.setattr(C, "worksheet_overlap", lambda *a: [])
+    items = fake_set(slug); url = ITEM["source"]
+    ev = {it["id"]: {"answer": {"url": url, "quote": "Uranus lies on its side as it goes"}, "why": {"url": url, "quote": "a giant collision ... probably knocked it over"}} for it in items}
+    short = {it["id"]: "A giant collision probably knocked it over." for it in items[-20:]}
+    page = "<p>The planet <b>Uranus</b> lies on its side<sup class=\"reference\"><a>[1]</a></sup> as it goes.</p><p>Long ago a giant collision, it seems, probably knocked it over.</p>"
+    monkeypatch.setattr(C, "fetch", lambda u: page)
+    log = lambda kind, row: C.record(kind, slug, items, {it["id"]: row(it) for it in items})[0]
+    C.save(tmp_path / "sets" / f"{slug}.json", items); C.save(tmp_path / "evidence" / f"{slug}.json", ev); C.save(tmp_path / "why_short" / f"{slug}.json", short)
+    C.save(tmp_path / "solve" / f"{slug}.json", log("solve", lambda it: {"pick": it["answer"]}))
+    C.save(tmp_path / "check" / f"{slug}.json", log("check", lambda it: {"verdict": "ok", "url": url, "evidence": "The page says exactly this fact", "level": "opened"}))
+    return items, ev, short
+
+
+def test_second_set_ships_with_its_short_lines_and_the_others_wait(tmp_path, monkeypatch, capsys):
+    items, ev, short = second_set(tmp_path, monkeypatch); monkeypatch.setattr(C, "fit_errors", lambda *a: [])
+    C.save(C.SHORT, {"space-01": {"short": "Old.", "why": "x"}})
+    assert any("run quotes" in m for m in C.set_blockers("bible", items))
+    assert C.main(["quotes", "bible"]) == 0 and C.set_blockers("bible", items) == []
+    assert C.main(["merge"]) == 0 and "HELD BACK food" in capsys.readouterr().out
+    assert len(C.load(C.BANK)) == 50 and C.shipped_errors(C.load(C.BANK)) == []
+    got = C.load(C.SHORT); assert len(got) == 21 and got["space-01"]["short"] == "Old." and got["bible-50"]["short"] == short["bible-50"]
+    C.save(C.SHORT, {}); assert any("short why lines differ" in m for m in C.shipped_errors(C.load(C.BANK)))
+    log = C.load(tmp_path / "check" / "bible.json"); log["bible-01"]["level"] = "search_excerpt"; C.save(tmp_path / "check" / "bible.json", log)
+    assert any("did not open" in m for m in C.set_blockers("bible", items))  # half is not enough here
+
+
+def test_quotes_must_be_on_the_page(tmp_path, monkeypatch):
+    items, ev, _ = second_set(tmp_path, monkeypatch); x = ev["bible-01"]["answer"]
+    assert C.find_quote(x) == "found" and C.find_quote(ev["bible-01"]["why"]) == "found"
+    assert "not on the page" in C.find_quote({**x, "quote": "Uranus rolls on its side as it goes"})
+    assert C.find_quote({**x, "quote": "Uranus rolls on its side as it goes", "manual": "PDF"}) == "manual"
+    log = C.look_up(ev); assert C.quote_errors(items, ev, log) == []
+    ev["bible-01"]["answer"] = {**x, "quote": "Uranus lies on its side as it goes on"}
+    assert any("run quotes" in m for m in C.quote_errors(items, ev, log))
+    def refuse(u): raise OSError("403")
+    monkeypatch.setattr(C, "fetch", refuse); assert "not opened" in C.find_quote(x)
+
+
+def test_evidence_and_short_line_mistakes(tmp_path, monkeypatch):
+    items, ev, short = second_set(tmp_path, monkeypatch); one = items[:1]; row = ev["bible-01"]
+    assert C.evidence_errors(items, ev) == [] and C.short_errors(items, short) == []
+    bad = lambda r: C.evidence_errors(one, {"bible-01": r})
+    assert "exactly" in bad({"answer": row["answer"]})[0] and "needs 5-60" in bad({**row, "why": {**row["why"], "quote": "Too short"}})[0]
+    assert "not the item's" in bad({**row, "why": {**row["why"], "url": "https://example.org/other"}})[0]
+    assert "backs nothing" in C.evidence_errors([{**one[0], "source2": "https://example.org/b"}], {"bible-01": row})[0]
+    sh = lambda i, t: C.short_errors(items, {**short, i: t})
+    assert any("words" in m for m in sh("bible-50", "This line is far too long to be said within four short seconds."))
+    assert any("number 40" in m for m in sh("bible-50", "It took 40 years.")) and any("needs 20" in m for m in sh("bible-01", "It fell over long ago."))
+    assert any("hard question" in m for m in C.short_errors(items, {k: v for k, v in short.items() if k != "bible-50"}))
+
+
+def test_no_question_of_our_other_banks_comes_back():
+    rows = C.existing_rows(); where = {w.split("-")[0] if w[0] != "p" else w for w, _, _ in rows}
+    assert len(rows) > 1500 and {"space", "pack bible", "pack sports", "christmas special", "easter special", "book Bible", "this or that"} <= where
+    noah = {**ITEM, "id": "bible-01", "theme": "The Bible", "q": "Who built the ark?", "options": ["Noah", "Moses", "Abraham", "Lot"], "answer": "Noah"}
+    assert C.overlap_errors([noah], [("pack bible", "Built the ark?", "Noah")]) and C.near([noah], [("x", "Who left the ark last?", "Noah")])
+    assert not C.overlap_errors([noah], [("x", "Who left the ark last?", "Ham")])
+
+
+def test_second_six_warn_about_facts_that_age_and_refuse_long_quotations():
+    it = {**ITEM, "id": "sports-01", "theme": "Sports"}
+    assert C.item_errors(it) == ([], [])
+    assert any("out of date" in m for m in C.item_errors({**it, "q": "Which planet holds the record for sideways spin?"})[1])
+    assert not any("out of date" in m for m in C.item_errors({**it, "q": "By 2024, which planet held the record for sideways spin?"})[1])
+    assert any("quotation" in m for m in C.item_errors({**it, "why": 'He sang "one two three four five six seven eight nine ten" right there.'})[0])
 
 
 @pytest.mark.parametrize("opts", [[1, 2, 3, 4], [{"a": 1}, "Mars", "Venus", "Saturn"], None])

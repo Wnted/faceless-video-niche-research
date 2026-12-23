@@ -2,38 +2,71 @@
  "id": "237",
  "topic": "the human body and everyday science",
  "title": "What If You Stared at the Sun?",
- "hook": "Staring at the sun can damage your eye without any pain.",
+ "hook": "The sun can damage your eye, and you won't feel a thing.",
  "hook_text": "NO PAIN, REAL DAMAGE",
  "pattern": "what_if",
  "hook_visual": "sun in sky",
+ "hook_clips": [
+  "pb:171851"
+ ],
  "claim": "Staring at the sun can damage your retina without any pain",
  "lines": [
   {
    "text": "Your eye works like a magnifying glass. It focuses sunlight onto the retina, a thin layer at the back.",
-   "visual": "magnifying glass sunlight"
+   "visual": "magnifying glass sunlight",
+   "clips": [
+    "pb:4753",
+    "pb:199039",
+    "pb:90233"
+   ]
   },
   {
    "text": "With a tiny two millimeter pupil, that light lands on a spot about 160 times smaller in area. That's 160 times more intense.",
    "visual": "bright sun",
+   "clips": [
+    "pb:6851",
+    "pb:159409",
+    "pb:3257"
+   ],
    "label": "160X"
   },
   {
    "text": "Your retina has no pain receptors, so nothing warns you while it happens.",
    "visual": "eye close up",
+   "clips": [
+    "pb:34848",
+    "pb:77006",
+    "pb:7806"
+   ],
    "label": "NO PAIN SIGNAL"
   },
   {
    "text": "Doctors call it solar retinopathy. Hours later, you may notice blurry vision or a blind spot right where you look.",
    "visual": "blurry vision",
+   "clips": [
+    "pb:6403",
+    "pb:3633",
+    "pb:148"
+   ],
    "label": "HOURS LATER"
   },
   {
    "text": "Most people recover within six months. Some keep the blind spot for years.",
-   "visual": "eye doctor exam"
+   "visual": "eye doctor exam",
+   "clips": [
+    "pb:78820",
+    "pb:21114",
+    "pb:49814"
+   ]
   },
   {
    "text": "So never look at the sun without proper eclipse glasses.",
-   "visual": "person shading eyes"
+   "visual": "person shading eyes",
+   "clips": [
+    "pb:129896",
+    "pb:370344",
+    "nasa:NHQ202106100003"
+   ]
   }
  ],
  "insight": {
@@ -101,7 +134,8 @@
    "line 3 label: '0 PAIN NERVES' -> 'NO PAIN SIGNAL'",
    "line 4: 'Doctors call it solar retinopathy. Within hours, you may notice blurry vision or a blind spot right where you look.' -> 'Doctors call it solar retinopathy. Hours later, you may notice blurry vision or a blind spot right where you look.'",
    "line 5: 'Many people recover over months. Some keep the blind spot for good.' -> 'Most people recover within six months. Some keep the blind spot for years.'",
-   "sources not opened and replaced: https://eyewiki.aao.org/Solar_Retinopathy, https://www.cbsnews.com/news/did-the-solar-eclipse-damage-your-eyes-heres-how-to-tell"
+   "sources not opened and replaced: https://eyewiki.aao.org/Solar_Retinopathy, https://www.cbsnews.com/news/did-the-solar-eclipse-damage-your-eyes-heres-how-to-tell",
+   "2026-12-23 stronger hook, facts unchanged: 'Staring at the sun can damage your eye without any pain.' -> 'The sun can damage your eye, and you won't feel a thing.'"
   ],
   "changed_pass_1": [
    "'a few seconds is enough' dropped, no threshold found",

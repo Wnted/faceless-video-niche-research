@@ -5,30 +5,58 @@
  "hook": "Astronauts on the space station see about 16 sunrises every day.",
  "hook_text": "16 SUNRISES A DAY",
  "hook_visual": "sunrise from space station",
+ "hook_clips": [
+  "pb:41559"
+ ],
  "claim": "Astronauts on the space station see about 16 sunrises a day",
  "lines": [
   {
    "text": "The International Space Station circles Earth about every 90 minutes.",
    "visual": "international space station orbit",
+   "clips": [
+    "nasa:s134e010593",
+    "pb:238",
+    "pb:2118"
+   ],
    "label": "90 MINUTES"
   },
   {
    "text": "To stay up there, it travels at about 17,500 miles per hour.",
    "visual": "earth from space station window",
+   "clips": [
+    "pb:145367",
+    "pb:192936",
+    "pb:204738"
+   ],
    "label": "17,500 MPH"
   },
   {
    "text": "So the crew flies from day into night and back again about 16 times in 24 hours.",
-   "visual": "earth day night terminator"
+   "visual": "earth day night terminator",
+   "clips": [
+    "pb:215598",
+    "pb:30878",
+    "pb:2611"
+   ]
   },
   {
    "text": "Their clocks ignore all of it and simply follow Greenwich Mean Time.",
    "visual": "astronaut inside space station",
+   "clips": [
+    "pb:197658",
+    "pb:175333",
+    "pb:84843"
+   ],
    "label": "GMT"
   },
   {
    "text": "And in that single day they travel about 420,000 miles. That's farther than the Moon.",
    "visual": "moon seen from space station",
+   "clips": [
+    "pb:58290",
+    "pb:140728",
+    "nasa:s134e011533"
+   ],
    "label": "420,000 MILES"
   }
  ],

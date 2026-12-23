@@ -6,37 +6,71 @@
  "hook_text": "THE SUN NEVER SETS",
  "pattern": "what_if",
  "hook_visual": "midnight sun horizon sky",
+ "hook_clips": [
+  "pb:132932",
+  "pb:206272"
+ ],
  "claim": "If one side of Earth always faced the Sun there would be a ring of endless sunset around the planet",
  "lines": [
   {
    "text": "That happens if Earth stands upright and always keeps the same side to the Sun. One half gets a day with no end. The other half gets a night with no end.",
    "visual": "earth from space day night",
+   "clips": [
+    "pb:27168",
+    "pb:314082",
+    "pb:188442"
+   ],
    "label": "DAY OR NIGHT"
   },
   {
    "text": "On the bright side, the ground never gets a night to cool down. The land there could turn into one huge desert.",
    "visual": "cracked dry desert sun",
+   "clips": [
+    "pb:26085",
+    "pb:89771",
+    "pb:70968"
+   ],
    "label": "ENDLESS DAY"
   },
   {
    "text": "On the dark side, snow falls and doesn't melt. On land, it could build up into ice over 6,000 feet thick.",
    "visual": "antarctica ice sheet",
+   "clips": [
+    "pb:147540",
+    "pb:53906",
+    "pb:316"
+   ],
    "visual2": "snow falling night",
    "label": "ENDLESS NIGHT"
   },
   {
    "text": "But the air and oceans fight back. Winds and currents carry heat into the dark, and could keep the air itself from freezing solid.",
    "visual": "ocean current underwater",
+   "clips": [
+    "pb:204035",
+    "pb:161880",
+    "pb:50642"
+   ],
    "label": "HEAT MOVES"
   },
   {
    "text": "In between lies a ring of endless sunset, almost 25,000 miles around.",
    "visual": "sunset horizon ocean",
+   "clips": [
+    "pb:140111",
+    "pb:201308",
+    "pb:365737"
+   ],
    "label": "24,900 MILES"
   },
   {
    "text": "Walk from there toward the bright side, and the Sun climbs one degree every 69 miles. Stand still, and it never sets.",
    "visual": "person walking toward sunset",
+   "clips": [
+    "pb:38921",
+    "pb:236326",
+    "pb:35421"
+   ],
    "label": "1°/69 MILES"
   }
  ],

@@ -3,39 +3,70 @@
  "topic": "the human body and everyday science",
  "order": 245,
  "title": "What If You Ate Carrots Every Day?",
- "hook": "Eat enough carrots and your skin can actually turn orange.",
+ "hook": "About three carrots a day can slowly turn your skin orange.",
  "hook_text": "ORANGE SKIN",
  "pattern": "what_if",
  "hook_visual": "pile of carrots",
+ "hook_clips": [
+  "pb:105097"
+ ],
  "claim": "Eating a lot of carrots can turn your skin orange",
  "lines": [
   {
    "text": "Carrots are full of beta carotene, the pigment that makes them orange.",
    "visual": "sliced carrots",
+   "clips": [
+    "pb:197190",
+    "pb:79891",
+    "pb:2642"
+   ],
    "label": "BETA CAROTENE"
   },
   {
    "text": "Eat a lot, and it shows up where your skin is thickest. Palms, soles, and the folds around your nose.",
    "visual": "palms of hands",
+   "clips": [
+    "pb:130395",
+    "pb:83546",
+    "pb:63116"
+   ],
    "label": "PALMS FIRST"
   },
   {
    "text": "Doctors call it carotenemia. A review puts the line at more than 20 milligrams a day, for weeks or months.",
    "visual": "carrot juice",
+   "clips": [
+    "pb:350127",
+    "pb:11547",
+    "pb:61678"
+   ],
    "label": "20 MG DAILY"
   },
   {
    "text": "That's only about three medium carrots, every single day.",
    "visual": "three carrots",
+   "clips": [
+    "pb:56237",
+    "pb:10646",
+    "pb:241708"
+   ],
    "label": "3 CARROTS"
   },
   {
    "text": "It's harmless. And unlike jaundice, the whites of your eyes stay white.",
-   "visual": "eye close up"
+   "visual": "eye close up",
+   "clips": [
+    "pb:6851",
+    "pb:209855",
+    "pb:148082"
+   ]
   },
   {
    "text": "Cut back on the carrots, and the color fades.",
-   "visual": "carrots on table"
+   "visual": "carrots on table",
+   "clips": [
+    "pb:262898"
+   ]
   }
  ],
  "insight": {
@@ -76,7 +107,8 @@
   "pass": 2,
   "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
-   "sources replaced by pages that were opened; the 60 g carrot is marked as our assumption"
+   "sources replaced by pages that were opened; the 60 g carrot is marked as our assumption",
+   "2026-12-23 stronger hook, facts unchanged: 'Eat enough carrots and your skin can actually turn orange.' -> 'About three carrots a day can slowly turn your skin orange.'"
   ],
   "changed_pass_1": [
    "'several carrots a day' replaced by the review's threshold and our own carrot count",

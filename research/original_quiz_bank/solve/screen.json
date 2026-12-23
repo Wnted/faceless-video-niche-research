@@ -1,0 +1,502 @@
+{
+ "screen-01": {
+  "pick": "Her heels",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "dc1e9bdfcd65",
+  "date": "2026-12-23",
+  "q": "What does Dorothy click together to get home from Oz?"
+ },
+ "screen-02": {
+  "pick": "DeLorean",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "36cb2f7c0345",
+  "date": "2026-12-23",
+  "q": "Which car becomes a time machine in Back to the Future?"
+ },
+ "screen-03": {
+  "pick": "A marshmallow man",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ee792621a33a",
+  "date": "2026-12-23",
+  "q": "What giant stomps through New York in Ghostbusters?"
+ },
+ "screen-04": {
+  "pick": "Snakes",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "2165ac2e877e",
+  "date": "2026-12-23",
+  "q": "Which animals is Indiana Jones famously afraid of?"
+ },
+ "screen-05": {
+  "pick": "A pig",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d35b39726607",
+  "date": "2026-12-23",
+  "q": "What kind of animal is Babe in the 1995 film?"
+ },
+ "screen-06": {
+  "pick": "A volleyball",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "2d7a1793d909",
+  "date": "2026-12-23",
+  "q": "What becomes Tom Hanks's only friend in Cast Away?"
+ },
+ "screen-07": {
+  "pick": "Minions",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7b55707e465d",
+  "date": "2026-12-23",
+  "q": "What are the little yellow helpers in Despicable Me called?"
+ },
+ "screen-08": {
+  "pick": "An acorn",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a47fa67fa0dd",
+  "date": "2026-12-23",
+  "q": "What does Scrat keep chasing in the Ice Age films?"
+ },
+ "screen-09": {
+  "pick": "Empire State Building",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d245ea434c33",
+  "date": "2026-12-23",
+  "q": "Which skyscraper does King Kong climb in the 1933 film?"
+ },
+ "screen-10": {
+  "pick": "Red Light, Green Light",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0a74f203cddc",
+  "date": "2026-12-23",
+  "q": "Which children's game does the giant doll lead in Squid Game?"
+ },
+ "screen-11": {
+  "pick": "Swords",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "28d9d21f21c0",
+  "date": "2026-12-23",
+  "q": "What is the Iron Throne in Game of Thrones made of?"
+ },
+ "screen-12": {
+  "pick": "A police box",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "58b1ff7d806b",
+  "date": "2026-12-23",
+  "q": "What does the time machine in Doctor Who look like?"
+ },
+ "screen-13": {
+  "pick": "A hand",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b7199d8003d3",
+  "date": "2026-12-23",
+  "q": "What is Thing in The Addams Family?"
+ },
+ "screen-14": {
+  "pick": "Golden tickets",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "560f72fd8924",
+  "date": "2026-12-23",
+  "q": "What is hidden in five of Willy Wonka's chocolate bars?"
+ },
+ "screen-15": {
+  "pick": "Peru",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3ef058476a10",
+  "date": "2026-12-23",
+  "q": "Which country does Paddington Bear come from?"
+ },
+ "screen-16": {
+  "pick": "Philadelphia",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "5b3e77548a51",
+  "date": "2026-12-23",
+  "q": "Which city's museum steps does Rocky run up in 1976?"
+ },
+ "screen-17": {
+  "pick": "Broomsticks",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "8acac68e6e0c",
+  "date": "2026-12-23",
+  "q": "What do players ride in Harry Potter's Quidditch?"
+ },
+ "screen-18": {
+  "pick": "A desk lamp",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6973c366e8c4",
+  "date": "2026-12-23",
+  "q": "What object hops across Pixar's opening logo?"
+ },
+ "screen-19": {
+  "pick": "Reese's Pieces",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ed3efca24b4f",
+  "date": "2026-12-23",
+  "q": "Which candy lures E.T. out to Elliott's house?"
+ },
+ "screen-20": {
+  "pick": "His dog",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b6337d6d236c",
+  "date": "2026-12-23",
+  "q": "What gave George Lucas the idea for Chewbacca?"
+ },
+ "screen-21": {
+  "pick": "Bruce",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "f37f9ad5bde2",
+  "date": "2026-12-23",
+  "q": "What did the crew of Jaws call their mechanical shark?"
+ },
+ "screen-22": {
+  "pick": "15 minutes",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3395a5aa44fc",
+  "date": "2026-12-23",
+  "q": "How quickly was the first Oscars ceremony over in 1929?"
+ },
+ "screen-23": {
+  "pick": "It came with seven tiny ones",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "451de061d7f5",
+  "date": "2026-12-23",
+  "q": "What was special about Walt Disney's Oscar for Snow White?"
+ },
+ "screen-24": {
+  "pick": "She was played by a male",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "f9854ad88e3c",
+  "date": "2026-12-23",
+  "q": "What was surprising about the first movie Lassie?"
+ },
+ "screen-25": {
+  "pick": "Watches",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "90cb41ae2dd2",
+  "date": "2026-12-23",
+  "q": "What did the first official American TV ad sell in 1941?"
+ },
+ "screen-26": {
+  "pick": "\"Play it again, Sam\"",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "46d24cdcd25c",
+  "date": "2026-12-23",
+  "q": "Which of these lines is never said in Casablanca?"
+ },
+ "screen-27": {
+  "pick": "A housing development",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3ec023887afa",
+  "date": "2026-12-23",
+  "q": "What was the Hollywood Sign first built to advertise?"
+ },
+ "screen-28": {
+  "pick": "A copy at someone's home",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "676575078d53",
+  "date": "2026-12-23",
+  "q": "What rescued Toy Story 2 after its files were wiped?"
+ },
+ "screen-29": {
+  "pick": "A scream",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4d81441a8246",
+  "date": "2026-12-23",
+  "q": "What is the Wilhelm, a sound reused in many films?"
+ },
+ "screen-30": {
+  "pick": "The crew made it up",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "58db813c2038",
+  "date": "2026-12-23",
+  "q": "Where did the old gangster film in Home Alone come from?"
+ },
+ "screen-31": {
+  "pick": "Carpentry",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d9695c986404",
+  "date": "2026-12-23",
+  "q": "Which trade did Harrison Ford work in before Star Wars?"
+ },
+ "screen-32": {
+  "pick": "Marine biology",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4a8f61e50cb9",
+  "date": "2026-12-23",
+  "q": "What did SpongeBob's creator teach before making cartoons?"
+ },
+ "screen-33": {
+  "pick": "A bird expert",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "aacf78f169be",
+  "date": "2026-12-23",
+  "q": "What was the real James Bond, who gave 007 his name?"
+ },
+ "screen-34": {
+  "pick": "Scuba gear",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1ec148f4e425",
+  "date": "2026-12-23",
+  "q": "What was recorded to make Darth Vader's breathing?"
+ },
+ "screen-35": {
+  "pick": "Coconut shells",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "bfc84f47244d",
+  "date": "2026-12-23",
+  "q": "What do Monty Python's knights use in place of horses?"
+ },
+ "screen-36": {
+  "pick": "Turkeys'",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "0030af103fb6",
+  "date": "2026-12-23",
+  "q": "Whose feathers cover the Big Bird costume?"
+ },
+ "screen-37": {
+  "pick": "A ventriloquist's dummy",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "2802914e5eae",
+  "date": "2026-12-23",
+  "q": "What was Woody in the first draft of Toy Story?"
+ },
+ "screen-38": {
+  "pick": "Captain Kirk",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ef28b4da5b45",
+  "date": "2026-12-23",
+  "q": "Which mask did the first Halloween film repaint for its killer?"
+ },
+ "screen-39": {
+  "pick": "His metallic makeup",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "c031fb2c9275",
+  "date": "2026-12-23",
+  "q": "What forced the first Tin Man out of The Wizard of Oz?"
+ },
+ "screen-40": {
+  "pick": "Painted plaster",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "68a1a7cc5930",
+  "date": "2026-12-23",
+  "q": "What were the Oscar statuettes made of during World War Two?"
+ },
+ "screen-41": {
+  "pick": "Annoyed grunt",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "1e27990fbba2",
+  "date": "2026-12-23",
+  "q": "How do Simpsons scripts usually write Homer's famous D'oh?"
+ },
+ "screen-42": {
+  "pick": "Mortimer",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "bc5962bebed2",
+  "date": "2026-12-23",
+  "q": "What was Mickey Mouse almost called?"
+ },
+ "screen-43": {
+  "pick": "A key on piano strings",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "029881c0cea6",
+  "date": "2026-12-23",
+  "q": "What makes the time machine noise in Doctor Who?"
+ },
+ "screen-44": {
+  "pick": "An old coat",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "9c5ff5fdf128",
+  "date": "2026-12-23",
+  "q": "What was the very first Kermit puppet made from?"
+ },
+ "screen-45": {
+  "pick": "Albert Einstein",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "218232db6eda",
+  "date": "2026-12-23",
+  "q": "Which famous scientist's features helped shape Yoda's face?"
+ },
+ "screen-46": {
+  "pick": "A classroom",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b2eede1265ac",
+  "date": "2026-12-23",
+  "q": "What is A113, a code hidden in almost every Pixar movie?"
+ },
+ "screen-47": {
+  "pick": "A TV camera tube",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7d37d70d6fc0",
+  "date": "2026-12-23",
+  "q": "What is the Emmy Award named after?"
+ },
+ "screen-48": {
+  "pick": "After the film",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "56a68b227217",
+  "date": "2026-12-23",
+  "q": "When were movie trailers originally shown?"
+ },
+ "screen-49": {
+  "pick": "A Jewish blessing",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c0e03cd84319",
+  "date": "2026-12-23",
+  "q": "What inspired the Vulcan hand salute in Star Trek?"
+ },
+ "screen-50": {
+  "pick": "A leather glove",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "5952835a3221",
+  "date": "2026-12-23",
+  "q": "What was rubbed on bass strings to make Godzilla's roar?"
+ }
+}

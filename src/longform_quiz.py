@@ -184,8 +184,6 @@ def thumbnail(path, hook, n, theme, rng, label="{n} QUESTIONS"):
 
 
 # Complete short wordings for the words_portrait thumbnail, which shows at most 5 words (it cut "CAN YOU BEAT"); others fit whole.
-# thumbs.style_quiz_grid, by episode number
-GRID_TEXT, GRID_TEXT_ES = ("WHICH STUMPS YOU?", "KNOW THEM ALL?"), ("¿CUÁL TE FALLA?", "¿LAS SABES TODAS?")
 THUMB_WORDS = {"Pon a prueba tu cerebro": "Prueba tu cerebro"}
 
 
@@ -1057,7 +1055,7 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
     soon = f"{QT.info(rest[0])['adj']} Quiz" if rest else None
     hook_t, voice, theme_i = rng.choice(QT.HOOKS), rng.choice(VOICES), rng.randrange(len(THEMES))
     goal = lambda rs: dict(n=sum(len(r["qs"]) for r in rs), p=QT.points(rs), g=round(QT.points(rs) * 0.8))
-    hook = lambda rs: hook_t.format(adj=inf["adj"].lower(), **goal(rs))
+    hook = lambda rs: hook_t.format(adj=inf.get("low", inf["adj"].lower()), **goal(rs))
     raw, memo = tts_factory(1.1), {}
     def tts(text, v):
         if (text, v) not in memo: memo[(text, v)] = raw(text, v)
@@ -1069,7 +1067,7 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     mp4, jpg = out / f"longquiz-{stamp}.mp4", out / f"longquiz-{stamp}.jpg"
     dur, chapters = QT.build(rounds, theme, hook(rounds), voice, mp4, tts, seed, theme_i, no_easy, soon)
-    style = thumbs.try_subject(jpg, thumbs.grid_for(slug, ep), GRID_TEXT[ep % len(GRID_TEXT)], style="quiz_grid")
+    style = thumbs.try_subject(jpg, thumbs.grid_for(slug, ep), thumbs.grid_line(slug, ep), style="quiz_grid")
     if not style:  # live run, pictures missing: the old style
         style = thumbs.pick_style(); still = theme_still(theme, style); own = None
         if still is None:  # a new theme without a picture yet
@@ -1241,8 +1239,7 @@ def main():
             raise SystemExit(f"could not fit {a.min_sec}-{a.max_sec} s (last plan {est:.0f} s)")
     n = sum(len(q) for _, q in rounds)
     dur, chapters = build(rounds, hook, voice, mp4, tts, seed, theme, es=es)
-    grid_text = GRID_TEXT_ES if es else GRID_TEXT
-    thumb_style = thumbs.try_subject(jpg, thumbs.grid_for(None, ep), grid_text[ep % len(grid_text)], style="quiz_grid")
+    thumb_style = thumbs.try_subject(jpg, thumbs.grid_for(None, ep), thumbs.grid_line(None, ep, bool(es)), style="quiz_grid")
     if not thumb_style:  # live run, pictures missing: the old style
         thumb_style, still = thumbs.pick_style(), out / "lq-still.jpg"
         try: thumb_still(still, THEMES[theme % len(THEMES)], np.random.default_rng(seed), thumb_style)

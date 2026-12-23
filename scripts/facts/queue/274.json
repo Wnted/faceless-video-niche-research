@@ -1,0 +1,105 @@
+{
+  "id": "274",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Flamingos Nest in One of the Harshest Lakes on Earth",
+  "hook": "This lake can be almost as harsh as ammonia, and flamingos raise their chicks there.",
+  "hook_text": "ALMOST LIKE AMMONIA",
+  "hook_visual": "flamingos flock lake",
+  "claim": "Lake Natron is almost as alkaline as ammonia and lesser flamingos breed there because predators stay away",
+  "lines": [
+    {
+      "text": "It's Lake Natron in Tanzania. NASA once called it the most caustic body of water in the world.",
+      "visual": "salt lake aerial",
+      "visual2": "pink lake aerial",
+      "label": "LAKE NATRON",
+      "clips": [
+        "pb:239675",
+        "pb:381987",
+        "pb:314360"
+      ]
+    },
+    {
+      "text": "The water can reach pH 10.5. Each step on that scale is ten times, so that's about 3,000 times more alkaline than pure water.",
+      "visual": "pink lake",
+      "visual2": "red lake salt",
+      "label": "PH 10.5",
+      "clips": [
+        "pb:314355",
+        "pb:206379",
+        "pb:381413"
+      ]
+    },
+    {
+      "text": "The mud can heat up to 122 degrees Fahrenheit.",
+      "visual": "salt flat ground",
+      "visual2": "cracked mud ground",
+      "label": "122 F",
+      "clips": [
+        "pb:79894",
+        "pb:128114"
+      ]
+    },
+    {
+      "text": "But that keeps predators away from the nests. It's the only breeding place for the valley's 2.5 million lesser flamingos.",
+      "visual": "flamingos flock lake",
+      "visual2": "flamingo flying",
+      "label": "2.5 MILLION",
+      "clips": [
+        "pb:214630",
+        "pb:120394",
+        "pb:134527"
+      ]
+    },
+    {
+      "text": "They still have to be careful. This lake can turn deadly even for a flamingo.",
+      "visual": "flamingo close up",
+      "visual2": "flamingo walking water",
+      "clips": [
+        "pb:26816",
+        "pb:215070",
+        "pb:135407"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 2,
+    "math": "pH 7 to pH 10.5 = 3.5 steps. 10^3.5 = 3,160 times more hydroxide."
+  },
+  "sources": [
+    {
+      "name": "NASA Earth Observatory, Lake Natron (pH 9 to 10.5, mud up to 50 C, only breeding area for 2.5 million lesser flamingos)",
+      "url": "https://science.nasa.gov/earth/earth-observatory/lake-natron-tanzania-3042/",
+      "lines": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Earth Observatory, Lake Natron (world's most caustic body of water, predators stay away, deadly even to flamingos)",
+      "url": "https://science.nasa.gov/earth/earth-observatory/lake-natron-tanzania-5465/",
+      "lines": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-23",
+    "pass": 2,
+    "by": "facts-to-check-leftovers team, second fact checker (not the writer)",
+    "changed": [
+      "hook, title and claim: birds turned into stone, the hard crust on dead birds and photographer Nick Brandt cut: no page about them can be opened here",
+      "rebuilt on what two opened NASA pages say: almost as alkaline as ammonia, most caustic body of water, hot mud, predators stay away, deadly even to flamingos",
+      "National Geographic and Live Science removed: blocked, never opened"
+    ]
+  },
+  "hook_clips": [
+    "pb:109019"
+  ]
+}

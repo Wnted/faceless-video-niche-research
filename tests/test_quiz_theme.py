@@ -179,6 +179,15 @@ def test_titles_name_the_theme_and_claim_nothing(monkeypatch):
     assert not claims_lint.lint_items(claims_lint.code_items(QT.__file__))
 
 
+def test_theme_names_read_well_in_titles_and_in_the_hook():
+    for name, i in QT.INFO.items():
+        for seed in range(12):
+            _, t = titles.pick(titles.QUIZ, random.Random(seed), "quiz_long", n=50, g=48, p=60, theme=i["adj"], about=i["about"].title().replace("The ", "the "))
+            assert len(t) <= 70 and " And " not in t and " Tv" not in t, t
+        assert "tv" not in i.get("low", i["adj"].lower()).split(), name
+    assert QT.INFO["The Bible"]["low"] == "Bible" and len({i["slug"] for i in QT.INFO.values()}) == len(QT.INFO) == 12
+
+
 def test_themes_are_used_up_one_by_one_then_the_old_quiz_takes_over():
     seen = []
     while ready := QT.next_themes():

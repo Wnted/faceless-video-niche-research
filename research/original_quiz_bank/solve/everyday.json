@@ -1,0 +1,502 @@
+{
+ "everyday-01": {
+  "pick": "Bread",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a0ad612c78fb",
+  "date": "2026-12-23",
+  "q": "Which food once worked as a pencil eraser?"
+ },
+ "everyday-02": {
+  "pick": "To make choking less deadly",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d79e418463b6",
+  "date": "2026-12-23",
+  "q": "Why do many Bic pens have a hole in the cap?"
+ },
+ "everyday-03": {
+  "pick": "Removing face cream",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7a9463f63450",
+  "date": "2026-12-23",
+  "q": "What were Kleenex tissues first sold for in 1924?"
+ },
+ "everyday-04": {
+  "pick": "A body",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "8df5e10a15b1",
+  "date": "2026-12-23",
+  "q": "What was missing from the first Mr. Potato Head kits?"
+ },
+ "everyday-05": {
+  "pick": "Shade from the sun",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d55e3418b8ea",
+  "date": "2026-12-23",
+  "q": "What were early umbrellas mainly used for?"
+ },
+ "everyday-06": {
+  "pick": "They copy sundial shadows",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1d16184e5696",
+  "date": "2026-12-23",
+  "q": "Why do clock hands turn clockwise?"
+ },
+ "everyday-07": {
+  "pick": "Woke them in the morning",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "e6cd5ad8a2d1",
+  "date": "2026-12-23",
+  "q": "What did a knocker-up do for British workers?"
+ },
+ "everyday-08": {
+  "pick": "Bright orange",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "45c3019d9b8f",
+  "date": "2026-12-23",
+  "q": "What color is an airplane's black box?"
+ },
+ "everyday-09": {
+  "pick": "Ahoy",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "2bdaf3e182f7",
+  "date": "2026-12-23",
+  "q": "How did Alexander Graham Bell want people to answer the phone?"
+ },
+ "everyday-10": {
+  "pick": "The Slinky",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "278b6c706fa6",
+  "date": "2026-12-23",
+  "q": "Which toy began with a spring falling off a shelf?"
+ },
+ "everyday-11": {
+  "pick": "Maps",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "fad9c7d69151",
+  "date": "2026-12-23",
+  "q": "What did the first jigsaw puzzles show?"
+ },
+ "everyday-12": {
+  "pick": "With scissors",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "bc5a1f4f81f8",
+  "date": "2026-12-23",
+  "q": "How did people separate the first postage stamps?"
+ },
+ "everyday-13": {
+  "pick": "A floppy disk",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "62ef1ba4c34f",
+  "date": "2026-12-23",
+  "q": "Which old object do many save icons show?"
+ },
+ "everyday-14": {
+  "pick": "A Viking king",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b90a06401b46",
+  "date": "2026-12-23",
+  "q": "What kind of ruler was Bluetooth named after?"
+ },
+ "everyday-15": {
+  "pick": "Glass jars",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e75e9ac5a2e1",
+  "date": "2026-12-23",
+  "q": "What did Colgate sell its first toothpaste in?"
+ },
+ "everyday-16": {
+  "pick": "Pig hair",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "78b6371f883a",
+  "date": "2026-12-23",
+  "q": "What were the first toothbrush bristles made of?"
+ },
+ "everyday-17": {
+  "pick": "The cat",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6c6a2991c05b",
+  "date": "2026-12-23",
+  "q": "Which animal gave shiny reflectors in the road their name?"
+ },
+ "everyday-18": {
+  "pick": "Quality",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c8ebb4914619",
+  "date": "2026-12-23",
+  "q": "What does the Q in Q-tips stand for?"
+ },
+ "everyday-19": {
+  "pick": "Women",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "fe23e8f11bae",
+  "date": "2026-12-23",
+  "q": "Who mostly wore the first wristwatches?"
+ },
+ "everyday-20": {
+  "pick": "Any numbers to call",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "27cf9efea297",
+  "date": "2026-12-23",
+  "q": "What did the very first phone book leave out?"
+ },
+ "everyday-21": {
+  "pick": "At a pharmacy",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b6165d272c93",
+  "date": "2026-12-23",
+  "q": "Where did Bertha Benz buy fuel on the first long car trip?"
+ },
+ "everyday-22": {
+  "pick": "Oily chalk",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "2198d57b05d8",
+  "date": "2026-12-23",
+  "q": "What is the meaning behind the name Crayola?"
+ },
+ "everyday-23": {
+  "pick": "To hide their expressions",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "cf40bec48ddd",
+  "date": "2026-12-23",
+  "q": "Why did judges in old China wear smoky quartz glasses?"
+ },
+ "everyday-24": {
+  "pick": "An egg timer",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "47f4c0a2b050",
+  "date": "2026-12-23",
+  "q": "What gave the inventor of the lava lamp his idea?"
+ },
+ "everyday-25": {
+  "pick": "Car painters",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "2a830e93cdcc",
+  "date": "2026-12-23",
+  "q": "Which workers was masking tape invented to help?"
+ },
+ "everyday-26": {
+  "pick": "X-ray machines",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "065e201dfbf1",
+  "date": "2026-12-23",
+  "q": "What did many shoe stores once use to check the fit?"
+ },
+ "everyday-27": {
+  "pick": "A refrigerator",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "060c191cb27c",
+  "date": "2026-12-23",
+  "q": "Which kitchen appliance did Albert Einstein co-invent?"
+ },
+ "everyday-28": {
+  "pick": "A kitchen blender",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d53c5238e33f",
+  "date": "2026-12-23",
+  "q": "What did Liquid Paper's inventor use to mix early batches?"
+ },
+ "everyday-29": {
+  "pick": "A shower curtain",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "70338148b253",
+  "date": "2026-12-23",
+  "q": "What did Marion Donovan turn into a waterproof diaper cover?"
+ },
+ "everyday-30": {
+  "pick": "To stop people stealing metal",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "266c8eb691a0",
+  "date": "2026-12-23",
+  "q": "Why did old silver and gold coins get ridged edges?"
+ },
+ "everyday-31": {
+  "pick": "In beach sand",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "13d131a81fae",
+  "date": "2026-12-23",
+  "q": "Where did a barcode inventor first draw his lines?"
+ },
+ "everyday-32": {
+  "pick": "A rival engineer",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1c5454509f17",
+  "date": "2026-12-23",
+  "q": "Who got the first handheld cell phone call in 1973?"
+ },
+ "everyday-33": {
+  "pick": "In a fire station",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "545c68cbf001",
+  "date": "2026-12-23",
+  "q": "Where did a light bulb mark 100 years of use in 2001?"
+ },
+ "everyday-34": {
+  "pick": "He was blind",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "84a8b8478fb5",
+  "date": "2026-12-23",
+  "q": "What was unusual about the inventor of cruise control?"
+ },
+ "everyday-35": {
+  "pick": "His wife forgot longer ones",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "986b7377f5c9",
+  "date": "2026-12-23",
+  "q": "Why did one cash machine inventor settle on four-digit codes?"
+ },
+ "everyday-36": {
+  "pick": "Paper clips",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "539caddb8e31",
+  "date": "2026-12-23",
+  "q": "What did people in Norway wear to defy Nazi rule?"
+ },
+ "everyday-37": {
+  "pick": "A mirror",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3ac45f5766bc",
+  "date": "2026-12-23",
+  "q": "What did an early roller skate inventor crash into at a party?"
+ },
+ "everyday-38": {
+  "pick": "Poison gas",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4d3471da7093",
+  "date": "2026-12-23",
+  "q": "What was the device that led to smoke detectors meant to find?"
+ },
+ "everyday-39": {
+  "pick": "Water freezing",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "55f4818bd1a2",
+  "date": "2026-12-23",
+  "q": "What did 100 degrees mean on Celsius's original scale?"
+ },
+ "everyday-40": {
+  "pick": "Yellow",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3219e01a5053",
+  "date": "2026-12-23",
+  "q": "What color were official US stop signs from 1924 to 1954?"
+ },
+ "everyday-41": {
+  "pick": "A corkscrew",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "8195519628cd",
+  "date": "2026-12-23",
+  "q": "What did the Swiss Army's original 1891 soldier knife lack?"
+ },
+ "everyday-42": {
+  "pick": "A propeller counter",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "b67f13230eb4",
+  "date": "2026-12-23",
+  "q": "What on a steamship inspired the first cash register?"
+ },
+ "everyday-43": {
+  "pick": "The trash can",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "cc9fdf1cf841",
+  "date": "2026-12-23",
+  "q": "Which everyday thing did France name after Eugene Poubelle?"
+ },
+ "everyday-44": {
+  "pick": "It only rang at 4 a.m.",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "126498d1845b",
+  "date": "2026-12-23",
+  "q": "What was odd about an American alarm clock built in 1787?"
+ },
+ "everyday-45": {
+  "pick": "Malaria medicine",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7b28cd316e2f",
+  "date": "2026-12-23",
+  "q": "What was a teenager trying to make when he found purple dye?"
+ },
+ "everyday-46": {
+  "pick": "Gun barrels",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "dda7b2ba8f43",
+  "date": "2026-12-23",
+  "q": "What was Harry Brearley improving when he found stainless steel?"
+ },
+ "everyday-47": {
+  "pick": "A printing company",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e9fbc685917d",
+  "date": "2026-12-23",
+  "q": "Which business got Willis Carrier's first air conditioner?"
+ },
+ "everyday-48": {
+  "pick": "Fortune telling",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a364f1dcaeca",
+  "date": "2026-12-23",
+  "q": "What was the compass first used for in ancient China?"
+ },
+ "everyday-49": {
+  "pick": "Holy water",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solver had seen the writer's handoff note on this question, so not fully blind.",
+  "hash": "329944f68204",
+  "date": "2026-12-23",
+  "q": "What did an ancient coin machine described by Hero give out?"
+ },
+ "everyday-50": {
+  "pick": "Airplane propellers",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "70914ea2e0d3",
+  "date": "2026-12-23",
+  "q": "What did the Jacuzzi brothers make long before hot tubs?"
+ }
+}

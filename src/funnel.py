@@ -160,6 +160,13 @@ def watch_next(meta, vids_path, yt=None):
     vids = [v for v in json.loads(Path(vids_path).read_text()) if v.get("id") and v.get("title") and not v.get("dead")]
     if not vids:
         return desc
+    try:  # a Christmas or New Year quiz has the most views in January, but nobody wants it then: link it only in its own season
+        import channel_layout
+        now = dt.datetime.now(dt.timezone.utc); inside = set(channel_layout.season_tags(now))
+        tag = lambda v: (v.get("arms") or {}).get("special")
+        vids = [v for v in vids if not tag(v) or tag(v) in inside] or vids
+    except Exception as e:
+        print("watch-next: season check skipped:", str(e)[:200])
     try:  # only link a live long-form (1 unit); on API errors keep the old pick
         s = check(yt or client(), [v["id"] for v in vids][-50:])
         mark_dead(vids_path, [i for i, x in s.items() if x == "dead"])

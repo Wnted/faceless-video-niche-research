@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
+      catchup: {description: "'true' = set by catchup.py: skips itself if the late cron posted meanwhile", default: '', type: string}
       upload: {description: "'false' = render only: no upload, no state save, mp4 kept as a run artifact", default: 'true', type: string}
       test: {description: "'true' = short smoke render (2 rounds x 3 questions): never uploads or saves state", default: 'false', type: string}
       special: {description: "seasonal episode: auto (by date) | christmas | newyear | superbowl | valentines | stpatricks | easter | none", default: 'auto', type: string}
@@ -31,7 +32,7 @@ jobs:
         with: {sparse-checkout: "state\nsrc\n.github"}
       - name: Skip a late cron if this kind already posted since the slot time (catchup or manual dispatch + late cron = double post)
         id: r
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.catchup == 'true'
         continue-on-error: true   # fail open
         run: |
           git fetch -q --depth=1 origin main && git show origin/main:state/videos_quiz_long.json > "$RUNNER_TEMP/v.json" || cp state/videos_quiz_long.json "$RUNNER_TEMP/v.json" || echo '[]' > "$RUNNER_TEMP/v.json"
@@ -43,6 +44,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with: {ref: "${{ github.ref }}"}   # the branch as it is now: a run that waited in the queue must not reuse a script the run before it posted
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg

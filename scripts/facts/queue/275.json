@@ -2,34 +2,63 @@
  "id": "275",
  "topic": "space, Earth and extreme nature",
  "title": "How Hot Is the Sun's Core?",
- "hook": "The Sun's core is about 15 million degrees Celsius.",
+ "hook": "The Sun's core is 15 million degrees Celsius, and four million tons vanish there every second.",
  "hook_text": "15 MILLION °C",
  "hook_visual": "sun surface flares",
+ "hook_clips": [
+  "pb:159409",
+  "pb:44698"
+ ],
  "claim": "The Sun's core is about 15 million degrees Celsius",
  "lines": [
   {
    "text": "Down there, the Sun squeezes hydrogen so hard that it fuses into helium.",
    "visual": "sun core fusion",
+   "clips": [
+    "pb:130911",
+    "pb:188306",
+    "pb:24859"
+   ],
    "label": "H TO HELIUM"
   },
   {
    "text": "Every second, that turns about four million tons of the Sun into pure energy.",
    "visual": "solar flare",
+   "clips": [
+    "pb:144769",
+    "pb:191326",
+    "pb:108295"
+   ],
    "label": "4M TONS/SEC"
   },
   {
    "text": "Most of that energy needs tens of thousands of years to reach the surface.",
    "visual": "sun surface plasma",
+   "clips": [
+    "pb:53882",
+    "pb:53877",
+    "pb:53881"
+   ],
    "label": "SLOW LIGHT"
   },
   {
    "text": "But tiny particles called neutrinos escape in two seconds, and hit Earth eight minutes later.",
    "visual": "sun and earth space",
+   "clips": [
+    "pb:201404",
+    "pb:232050",
+    "pb:204738"
+   ],
    "label": "2 SECONDS"
   },
   {
    "text": "In those eight minutes, the Sun has already lost another two billion tons.",
    "visual": "sun surface flares",
+   "clips": [
+    "pb:56995",
+    "pb:160401",
+    "pb:139107"
+   ],
    "label": "2 BILLION TONS"
   }
  ],
@@ -69,7 +98,8 @@
   "changed": [
    "170,000 years, 5 billion years and 0.03 percent cut (no source could be opened)",
    "neutrino line and eight-minute weight loss added",
-   "hook reworded (same number) so it does not echo the posted script 153"
+   "hook reworded (same number) so it does not echo the posted script 153",
+   "2026-12-23 stronger hook, facts unchanged: 'The Sun's core is about 15 million degrees Celsius.' -> 'The Sun's core is 15 million degrees Celsius, and four million tons vanish there every second.'"
   ],
   "changed_pass_1": [
    "'many thousands of years' -> NASA's 170,000 years"

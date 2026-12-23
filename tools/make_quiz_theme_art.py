@@ -5,7 +5,7 @@ subject in the middle ~580 px, the part that style shows. Sources, all free to u
   animals   great horned or long-eared owl on a launch pad, NASA/KSC, KSC-05pd2449
   space     Saturn from Cassini, NASA/JPL/Space Science Institute, PIA06193
   geography Blue Marble 2012, NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring, GSFC_20171208_Archive_e001386
-  body, history, inventions   Noto Emoji drawings (Google, Apache 2.0)
+  all the others   Noto Emoji drawings (Google, Apache 2.0)
 Usage: python tools/make_quiz_theme_art.py <download dir>   (downloads what is missing, then draws)
 """
 import subprocess, sys
@@ -22,7 +22,10 @@ PHOTOS = {"animals": ("KSC-05pd2449", 0.47, 0.43, 0.80), "space": ("PIA06193", 0
           "geography": ("GSFC_20171208_Archive_e001386", 0.5, 0.5, 1.06)}
 FRAME = {"animals": ((930, 235), 1.05), "space": ((760, 250), 0.86), "geography": ((1000, 270), 0.88)}  # centre, zoom
 DRAWN = {"body": ("1fac0", (32, 70, 150), (8, 16, 60)), "history": ("1f5ff", (214, 120, 30), (90, 30, 8)),
-         "inventions": ("1f4a1", (70, 40, 160), (18, 8, 60))}
+         "inventions": ("1f4a1", (70, 40, 160), (18, 8, 60)), "bible": ("1f54a", (40, 90, 170), (10, 24, 70)),
+         "food": ("1f354", (200, 50, 50), (80, 10, 20)), "music": ("1f3b8", (20, 130, 140), (5, 40, 60)),
+         "screen": ("1f37f", (50, 50, 80), (10, 10, 24)), "sports": ("1f3c6", (20, 120, 70), (4, 44, 28)),
+         "everyday": ("1f511", (150, 50, 130), (50, 10, 50))}
 
 
 def get(url, path):

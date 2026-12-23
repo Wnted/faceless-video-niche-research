@@ -2,43 +2,79 @@
  "id": "222",
  "topic": "the human body and everyday science",
  "title": "What If You Cracked Your Knuckles Every Day for 50 Years?",
- "hook": "One doctor cracked the knuckles on one hand for 50 years to see if his parents were right.",
+ "hook": "A doctor cracked his knuckles for 50 years, but only on one hand.",
  "hook_text": "50 YEARS",
  "pattern": "what_if",
  "hook_visual": "hands cracking knuckles",
+ "hook_clips": [
+  "pb:168341"
+ ],
  "claim": "Cracking your knuckles for decades did not cause arthritis",
  "lines": [
   {
    "text": "Donald Unger's parents warned him that cracking his knuckles would give him arthritis.",
-   "visual": "parent scolding child"
+   "visual": "parent scolding child",
+   "clips": [
+    "pb:237643",
+    "pb:205216",
+    "pb:253997"
+   ]
   },
   {
    "text": "So he cracked only his left hand, every day. The right hand was the comparison.",
    "visual": "left hand",
+   "clips": [
+    "pb:4921",
+    "pb:168341",
+    "pb:32185",
+    "pb:32187"
+   ],
    "label": "LEFT HAND ONLY"
   },
   {
    "text": "After 50 years, that hand had been cracked about 36,500 times. That's twice a day.",
    "visual": "hands cracking knuckles",
+   "clips": [
+    "pb:121288",
+    "pb:186703",
+    "pb:50803"
+   ],
    "label": "36,500 CRACKS"
   },
   {
    "text": "Then he compared. No arthritis in either hand.",
-   "visual": "old hands"
+   "visual": "old hands",
+   "clips": [
+    "pb:34730"
+   ]
   },
   {
    "text": "One man proves little, but a study of 215 people found no link either.",
    "visual": "x-ray of hand",
+   "clips": [
+    "pb:177206",
+    "pb:49812",
+    "pb:177208"
+   ],
    "label": "215 PEOPLE"
   },
   {
    "text": "The pop comes from a gas bubble in the joint fluid. Scientists still argue whether it's the bubble forming or collapsing.",
    "visual": "joint x-ray",
+   "clips": [
+    "pb:37712",
+    "pb:304525",
+    "pb:390014"
+   ],
    "label": "GAS BUBBLE"
   },
   {
    "text": "His one-man test won him an Ig Nobel Prize in 2009.",
    "visual": "award ceremony",
+   "clips": [
+    "pb:96946",
+    "pb:1630"
+   ],
    "label": "2009"
   }
  ],
@@ -105,7 +141,8 @@
   "changed": [
    "60 years -> 50 years and 44,000 -> 36,500 cracks, as in the opened paper",
    "'mother' -> 'parents'",
-   "the cause of the pop is still disputed: now said"
+   "the cause of the pop is still disputed: now said",
+   "2026-12-23 stronger hook, facts unchanged: 'One doctor cracked the knuckles on one hand for 50 years to see if his parents were right.' -> 'A doctor cracked his knuckles for 50 years, but only on one hand.'"
   ],
   "changed_pass_1": [
    "one man is weak evidence: now said, and the 215-person study named",

@@ -5,26 +5,49 @@
  "hook": "Saturn's rings are raining down onto the planet.",
  "hook_text": "SATURN IS LOSING ITS RINGS",
  "hook_visual": "saturn rings",
+ "hook_clips": [
+  "pb:129938"
+ ],
  "claim": "Saturn is losing its rings, which rain down onto the planet",
  "lines": [
   {
    "text": "Scientists call it ring rain. Ice from the rings is pulled down into Saturn, where it turns to vapor.",
    "visual": "saturn rings close up",
+   "clips": [
+    "pb:339357",
+    "pb:64798",
+    "pb:145231"
+   ],
    "label": "RING RAIN"
   },
   {
    "text": "It could fill an Olympic swimming pool every half hour.",
    "visual": "olympic swimming pool",
+   "clips": [
+    "pb:1343",
+    "pb:34283"
+   ],
    "label": "POOL EVERY 30MIN"
   },
   {
    "text": "At that rate the rings are gone in about 300 million years. Add what the Cassini probe measured falling in, and it's under 100 million.",
    "visual": "planet rings space",
+   "clips": [
+    "pb:161333",
+    "pb:223763",
+    "pb:64798",
+    "pb:66522"
+   ],
    "label": "300M YEARS"
   },
   {
    "text": "That sounds slow. But squeeze Saturn's whole life into one day, and the rings have about an hour and a half left. Maybe only half an hour.",
-   "visual": "saturn planet"
+   "visual": "saturn planet",
+   "clips": [
+    "pb:113733",
+    "pb:9053",
+    "pb:26452"
+   ]
   }
  ],
  "insight": {

@@ -46,6 +46,8 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
 - SOUND-OFF FIRST FRAME: set "hook_visual" = a concrete clip search that literally shows the hook's strange claim
   (e.g. hook "Bubble wrap was first meant to be wallpaper." -> "bubble wrap"), so frame 1 reads with the sound off.
   Without it the first line's visual is used. Hook = the craziest moment first; explain it later.
+- EXACT CLIPS (warning only): "hook_clips" and each line's "clips" name the exact pictures, picked by eye from a candidate
+  sheet (tools/clip_candidates.py, src/clip_source.py); one spec per cut. Nothing fits: "needs_visual": "why" on that line.
 - LABELS: give a short "label" (<= 3 words or a number, e.g. "35 MPH", "SAND = SUPPORT", "1853") to 2+ lines that carry
   a number or a name; it shows as an on-screen chip while that line is spoken (A/B arm "labels"). Max 18 characters.
 - QUESTION (fix_chain / story scripts): add "question": {"text": "Which fix was smarter?", "a": "<= 18 chars",
@@ -218,6 +220,24 @@ def print_hits():
     if h.get("idea_switch"): print("  IDEA SWITCH: 25+ Shorts and no hit, change the idea")
 
 
+def unpinned(s):
+    """Lines (0 = hook) with neither exact clips nor a "needs_visual" reason (src/clip_source.py). A warning, never an error."""
+    has = lambda v: any(re.match(r"(px|pb|nasa|blender|card|map):\S", str(x)) for x in ([v] if isinstance(v, str) else v or []))
+    ls = s.get("lines") or [{}]
+    rows = [has(s.get("hook_clips") or ls[0].get("hook_clips"))] + [has(l.get("clips")) or bool(str(l.get("needs_visual") or "").strip()) for l in ls]
+    return [i for i, ok in enumerate(rows) if not ok]
+
+
+def print_unpinned(files):
+    todo = {}
+    for f in files:
+        try: todo[f.stem] = unpinned(json.loads(f.read_text(encoding="utf-8")))
+        except Exception: continue
+    whole = [k for k, v in todo.items() if v]
+    if whole: print(f"unpinned (warning only): {len(whole)} of {len(todo)} scripts have lines without exact clips or a needs_visual reason: "
+                    + " ".join(f"{k}({len(todo[k])})" for k in whole[:60]) + (" ..." if len(whole) > 60 else ""))
+
+
 def print_patterns():
     if not PATTERNS: return
     print(f"winning patterns ({CH}, data/winning_patterns.json; new scripts set \"pattern\"):")
@@ -260,6 +280,7 @@ def main():
                 bad += 1; print(f"{files[i].name}: 4+ {fm[i]!r} scripts in a row, mix formats")
         if len(files) >= 6 and len(set(fm) & set(FORMATS)) < 3:
             bad += 1; print("queue needs all 3 formats (quote, list, story)")
+    if CH == "facts": print_unpinned(files)
     parked = list((QUEUE.parent / "parked").glob("*.json")) if CH == "facts" else []  # their ids are taken too
     ids = [int(f.stem) for f in files + waiting + sorted(DONE.glob("*.json")) + parked if f.stem.isdigit()]
     print(f"queue: {len(files)} scripts, " + (f"to_check: {len(waiting)}, " if CH == "facts" else "") + f"next free id: {max(ids, default=0) + 1:03d}, errors: {bad}")
