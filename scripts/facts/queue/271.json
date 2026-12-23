@@ -17,21 +17,39 @@
   {
    "text": "As you sank, the gas would slowly give way to liquid hydrogen. No surface, no landing.",
    "visual": "jupiter atmosphere storm",
+   "clips": [
+    "pb:186981",
+    "pb:26740"
+   ],
    "label": "NO SURFACE"
   },
   {
    "text": "Even deeper, hydrogen gets squeezed so hard that it turns into a metal.",
    "visual": "liquid metal mercury",
+   "clips": [
+    "pb:74457",
+    "pb:22008"
+   ],
    "label": "METAL HYDROGEN"
   },
   {
    "text": "In 1995 NASA's Galileo probe fell in, through winds of about 380 miles per hour. Its signal died at 21 times the air pressure on Earth.",
    "visual": "galileo space probe jupiter",
+   "clips": [
+    "pb:55982",
+    "pb:256756",
+    "pb:147155"
+   ],
    "label": "380 MPH WIND"
   },
   {
    "text": "It had covered less than one percent of the way to the center. In an elevator ride of a hundred floors, that's not even one floor.",
    "visual": "elevator floor numbers",
+   "clips": [
+    "pb:2334",
+    "pb:3735",
+    "pb:171138"
+   ],
    "label": "UNDER 1%"
   }
  ],

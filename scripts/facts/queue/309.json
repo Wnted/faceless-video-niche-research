@@ -6,37 +6,69 @@
  "hook_text": "THE SUN: 4 MILES WIDE",
  "pattern": "what_if",
  "hook_visual": "black hole",
+ "hook_clips": [
+  "pb:175323",
+  "pb:140733"
+ ],
  "claim": "If the Sun became a black hole of the same mass Earth would keep orbiting and not be pulled in",
  "lines": [
   {
    "text": "You'd expect it to swallow us. It wouldn't. It weighs the same as before, so its pull on Earth stays the same.",
    "visual": "black hole accretion",
+   "clips": [
+    "pb:200708",
+    "pb:159048"
+   ],
    "label": "SAME PULL"
   },
   {
    "text": "Eight minutes later, the light stops. At noon, the sky is full of stars.",
    "visual": "milky way night sky timelapse",
+   "clips": [
+    "pb:234080",
+    "pb:1099",
+    "pb:119213"
+   ],
    "label": "STARS AT NOON"
   },
   {
    "text": "Look where the Sun was, and you see nothing. Spotting something that small would be like spotting a penny from 300 miles away.",
    "visual": "penny coin",
+   "clips": [
+    "pb:18492",
+    "pb:12751",
+    "pb:91679"
+   ],
    "visual2": "night sky stars",
    "label": "PENNY, 300 MILES"
   },
   {
    "text": "Without light, photosynthesis stops and the cold sets in. Plants fade, and so does almost everything that eats them.",
    "visual": "dead dry plants field",
+   "clips": [
+    "pb:83710",
+    "pb:137595",
+    "pb:188911"
+   ],
    "label": "NO PHOTOSYNTHESIS"
   },
   {
    "text": "Yet the planets carry on. Frozen Earth still takes one year to go around.",
    "visual": "earth from space dark",
+   "clips": [
+    "pb:26070",
+    "pb:204738"
+   ],
    "label": "STILL 1 YEAR"
   },
   {
    "text": "The real Sun is far too light to ever do this. But if it did, eight planets would keep circling a dark dot under four miles wide.",
-   "visual": "black hole in space"
+   "visual": "black hole in space",
+   "clips": [
+    "pb:212024",
+    "pb:281917",
+    "blender:black_hole"
+   ]
   }
  ],
  "insight": {
