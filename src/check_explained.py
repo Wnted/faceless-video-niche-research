@@ -83,7 +83,7 @@ def check(path):
     lo, hi, min_ch = (1250, 1650, 4) if scene else (3000, 4300, 9) if s.get("length_test") is True else (1500, 2000, 5)
     if s.get("style") not in (None, "explained", "scene"): errs.append("style must be explained or scene")
     if len(chs) < min_ch: errs.append(f"{len(chs)} chapters (want >= {min_ch})")
-    for k, c in enumerate(chs, 1):  # facts.build decodes a whole chapter at once: 528 words (90 clips) ran a 16 GB runner out of memory
+    for k, c in enumerate(chs, 1):  # facts.build decodes a whole chapter at once: the runner died in a render with a 528-word chapter (90 clips)
         w = len(" ".join(l.get("text", "") for l in c.get("lines", [])).split())
         if w > MAX_CHAPTER: errs.append(f"chapter {k} has {w} words (max {MAX_CHAPTER}), split it")
     if s.get("thumb_text") and not 1 <= len(str(s["thumb_text"]).split()) <= 5: errs.append("thumb_text must be 1-5 words (2-4 best)")
