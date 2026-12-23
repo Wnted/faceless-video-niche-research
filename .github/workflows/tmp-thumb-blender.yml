@@ -20,3 +20,14 @@ jobs:
       - run: blender -b --factory-startup -P tools/make_thumb_subjects.py -- out ${{ matrix.name }} ${{ needs.plan.outputs.args }} | tail -5
       - uses: actions/upload-artifact@v4
         with: {name: "bl-${{ matrix.name }}", path: "out/*.png", retention-days: 5}
+  collect:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "bl-*", merge-multiple: true, path: out}
+      - run: |
+          cd out; git init -q -b o; git config user.name tmp; git config user.email tmp@users.noreply.github.com; git add -A; git commit -qm "TEMP renders ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" o:sprint/thumb-subjects-and-stills-out
