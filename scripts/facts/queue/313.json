@@ -46,11 +46,11 @@
    "text": "Meanwhile, the rain fails almost everywhere. About 86 percent of the water that rises into the air comes from the ocean.",
    "visual": "dry riverbed drought",
    "clips": [
+    "card:313-vapor",
+    "card:313-vapor@2",
     "pb:89837",
-    "pb:168983",
-    "pb:89772"
-   ],
-   "label": "86% OF VAPOR"
+    "pb:168983"
+   ]
   },
   {
    "text": "With no sea to even out the heat, the whole planet swings like a desert, hot by day and cold by night.",
@@ -143,5 +143,32 @@
    "math: '= 68 m = 222 feet.' -> '= 68 m = 222 feet. Cross-check: 1.4e21 kg of seawater x 3.5 percent salt / 2,170 kg per cubic m / 361 million square km = 63 m = 205 feet, so about 200.'"
   ]
  },
- "order": 150
+ "order": 150,
+ "cards": {
+  "313-vapor": {
+   "card": "share",
+   "unit": "%",
+   "parts": [
+    {
+     "name": "from the ocean",
+     "num": 86,
+     "color": [
+      84,
+      150,
+      246
+     ]
+    },
+    {
+     "name": "from land",
+     "num": 14,
+     "color": "orange"
+    }
+   ],
+   "label": {
+    "num": 86,
+    "unit": "%",
+    "sub": "of all water that evaporates"
+   }
+  }
+ }
 }

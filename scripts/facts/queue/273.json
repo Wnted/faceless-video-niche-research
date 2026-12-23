@@ -45,11 +45,11 @@
    "text": "New York moves slower, at about 790 miles per hour. That's still faster than the speed of sound.",
    "visual": "new york skyline",
    "clips": [
+    "card:273-speed",
+    "card:273-speed@2",
     "pb:231405",
-    "pb:47335",
-    "pb:272517"
-   ],
-   "label": "NYC 790 MPH"
+    "pb:47335"
+   ]
   },
   {
    "text": "And right at the poles, you'd barely feel the stop. You'd just quit turning on the spot.",
@@ -120,5 +120,32 @@
    "'almost five times' -> about four times: the WMO record gust is 253 mph, 1,040 / 253 = 4.1"
   ],
   "note": "History.com notes tornado winds may top 300 mph, but those are radar estimates, so the line says 'weather station'."
+ },
+ "cards": {
+  "273-speed": {
+   "card": "size",
+   "shape": "bar",
+   "unit": "MPH",
+   "items": [
+    {
+     "name": "New York",
+     "num": 790
+    },
+    {
+     "name": "Speed of sound",
+     "num": 761,
+     "color": [
+      110,
+      130,
+      175
+     ]
+    }
+   ],
+   "label": {
+    "num": 790,
+    "unit": "MPH",
+    "sub": "New York, moving east"
+   }
+  }
  }
 }

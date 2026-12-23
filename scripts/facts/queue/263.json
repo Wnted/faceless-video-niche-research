@@ -50,11 +50,11 @@
    "text": "And we stopped calling it a planet in 2006, before it had even finished a third of that lap.",
    "visual": "pluto new horizons",
    "clips": [
+    "card:263-lap",
+    "card:263-lap@2",
     "nasa:PIA19952",
-    "pb:175210",
-    "pb:131503"
-   ],
-   "label": "2006"
+    "pb:175210"
+   ]
   }
  ],
  "insight": {
@@ -97,5 +97,31 @@
    "Neptune line cut (not checked)",
    "percent and end year calculated"
   ]
+ },
+ "cards": {
+  "263-lap": {
+   "card": "share",
+   "unit": "YEARS",
+   "parts": [
+    {
+     "name": "1930 to 2006",
+     "num": 76
+    },
+    {
+     "name": "still to go in 2006",
+     "num": 172,
+     "color": [
+      110,
+      130,
+      175
+     ]
+    }
+   ],
+   "label": {
+    "num": 31,
+    "unit": "%",
+    "sub": "of one trip around the Sun"
+   }
+  }
  }
 }

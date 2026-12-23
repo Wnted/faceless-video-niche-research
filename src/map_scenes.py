@@ -47,8 +47,8 @@ RAMP = [(255, 205, 50), (255, 158, 64), (255, 110, 86), (232, 92, 140), (160, 11
 AFRICA = ("DZA AGO BEN BWA BFA BDI CMR CPV CAF TCD COM COD COG CIV DJI EGY GNQ ERI SWZ ETH GAB GMB GHA GIN GNB KEN LSO LBR LBY MDG MWI MLI MRT MUS MAR MOZ NAM NER "
           "NGA RWA STP SEN SYC SLE SOM SOL ZAF SDS SDN TZA TGO TUN UGA SAH ZMB ZWE").split()
 # published land area, thousand square km (CIA World Factbook figures as listed by Wikipedia, "List of countries and dependencies by
-# area", read 2026-12-23). Our shapes are within 3% of these. Not here, because they are further off: Saudi Arabia, Libya, Ethiopia, France (overseas parts).
-SIZE_OK = {"GRL": 2166.086, "AUS": 7682.3, "BRA": 8460.415, "ARG": 2736.69, "DZA": 2381.741, "MNG": 1557.507, "MEX": 1943.95, "MDG": 581.54, "ZAF": 1214.47,
+# area", read 2026-12-23). Our shapes are within 3% of these. Not here, because they are further off: Saudi Arabia, Libya, Ethiopia, France (overseas parts), South Africa (its outline goes around Lesotho).
+SIZE_OK = {"GRL": 2166.086, "AUS": 7682.3, "BRA": 8460.415, "ARG": 2736.69, "DZA": 2381.741, "MNG": 1557.507, "MEX": 1943.95, "MDG": 581.54,
            "EGY": 995.45, "AFG": 652.23, "CHL": 743.812, "PER": 1279.996, "TUR": 769.632, "BOL": 1083.3, "IRN": 1622.5}
 GROUPS = {"AFRICA": AFRICA, "SOMALIA": ["SOM", "SOL"]}   # the 1960 Somali Republic covered both shapes
 
@@ -343,7 +343,7 @@ def put_name(page, q, it, a, col):
     page.text(it["name"], (q[0] + dx, q[1] + dy), it.get("size", 42), col if it.get("t") != "pin" else (255, 255, 255), an, "Bold", a)
 
 
-def note(page, s, a=1.0): page.text(s, (495, 1450) if not page.land else (112, 430), 40, COL["cyan"], "mm" if not page.land else "lm", "Bold", a)
+def note(page, s, a=1.0): page.text(s, (495, 1450) if not page.land else (112, 732), 40, COL["cyan"], "mm" if not page.land else "lm", "Bold", a)
 
 
 def number(v, like):
@@ -559,9 +559,16 @@ def problems(s):
             codes(s.get("over")); bad = [k for k in ([] if isinstance(s.get("move"), dict) else [s.get("move")]) + [k for k in ([s["over"]] if isinstance(s["over"], str) else s["over"]) if k != "AFRICA"] if k not in SIZE_OK]
             if bad: out.append(f"size of {bad} is not checked against a published area (SIZE_OK)")
         if s.get("detail") and s["detail"] not in world()["detail"]: out.append(f"no detail box {s['detail']}")
-        if not out: frame(s, .5, 2.0, 1080, 1920, scale=.25)
+        if not out:
+            for size in ((1080, 1920), (1920, 1080)): out += crossed(frame(s, 1.0, 5.0, *size, scale=.25))
     except Exception as e: out.append(f"cannot be drawn: {str(e)[:120]}")
     return out
+
+
+def crossed(page):
+    """Names of texts that lie on top of each other."""
+    b = page.texts; hit = lambda a, c: min(a[2], c[2]) - max(a[0], c[0]) > 8 and min(a[3], c[3]) - max(a[1], c[1]) > 14
+    return [f'"{b[i][0]}" and "{b[j][0]}" overlap' for i in range(len(b)) for j in range(i) if hit(b[i][1], b[j][1])]
 
 
 def find(name):

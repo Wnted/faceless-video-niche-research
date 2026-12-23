@@ -32,7 +32,11 @@
    "text": "Even on its best night it is 405 million miles away. The light you see left it 36 minutes ago.",
    "visual": "planet jupiter",
    "visual2": "deep space",
-   "label": "36 MINUTES OLD"
+   "clips": [
+    "card:jupiter27-light",
+    "card:jupiter27-light@2",
+    "card:jupiter27-light@3"
+   ]
   }
  ],
  "insight": {
@@ -98,5 +102,24 @@
    "insight: arithmetic redone with JPL DE421 values",
    "sources: pages that could not be opened were replaced by pages that were read"
   ]
+ },
+ "cards": {
+  "jupiter27-light": {
+   "card": "distance",
+   "from": {
+    "name": "Jupiter",
+    "look": "jupiter"
+   },
+   "to": {
+    "name": "Earth",
+    "look": "earth"
+   },
+   "num": 405,
+   "label": {
+    "num": 36,
+    "unit": "MINUTES",
+    "sub": "405 million miles at light speed"
+   }
+  }
  }
 }

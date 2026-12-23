@@ -32,7 +32,11 @@
    "text": "In August 2003 it was less than 35 million. So this time it is almost twice as far, and its disc looks about half as wide.",
    "visual": "mars surface",
    "visual2": "telescope night",
-   "label": "HALF AS WIDE"
+   "clips": [
+    "card:mars27-distance",
+    "card:mars27-distance@2",
+    "card:mars27-distance@3"
+   ]
   }
  ],
  "insight": {
@@ -80,5 +84,30 @@
    "insight: arithmetic redone with JPL DE421 values",
    "sources: pages that could not be opened were replaced by pages that were read"
   ]
+ },
+ "cards": {
+  "mars27-distance": {
+   "card": "distance",
+   "from": {
+    "name": "Earth",
+    "look": "earth"
+   },
+   "to": {
+    "name": "Mars 2027",
+    "look": "mars"
+   },
+   "num": 63,
+   "marks": [
+    {
+     "num": 34.65,
+     "name": "2003"
+    }
+   ],
+   "label": {
+    "count": true,
+    "unit": "MILLION MILES",
+    "sub": "at its closest in 2027"
+   }
+  }
  }
 }

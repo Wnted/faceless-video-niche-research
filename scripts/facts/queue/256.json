@@ -26,11 +26,11 @@
    "text": "But it spins so slowly that one sunrise to the next takes 176 Earth days.",
    "visual": "mercury planet rotating",
    "clips": [
+    "card:256-day",
+    "card:256-day@2",
     "pb:33065",
-    "pb:226216",
-    "nasa:PIA03104"
-   ],
-   "label": "176 DAYS"
+    "pb:226216"
+   ]
   },
   {
    "text": "The surface can hit more than 400 degrees Celsius in the day, and drop below minus 150 at night.",
@@ -97,5 +97,32 @@
   "changed_pass_1": [
    "confirmed, insight added"
   ]
+ },
+ "cards": {
+  "256-day": {
+   "card": "size",
+   "shape": "bar",
+   "unit": "DAYS",
+   "items": [
+    {
+     "name": "One year",
+     "num": 88,
+     "color": [
+      110,
+      130,
+      175
+     ]
+    },
+    {
+     "name": "One day",
+     "num": 176
+    }
+   ],
+   "label": {
+    "num": 176,
+    "unit": "DAYS",
+    "sub": "from sunrise to sunrise"
+   }
+  }
  }
 }
