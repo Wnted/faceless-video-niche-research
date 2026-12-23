@@ -61,7 +61,7 @@ jobs:
         if: env.TEST == 'true'
         env: {GH_TOKEN: "${{ github.token }}", PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: |
-          python tools/clip_candidates.py sheets --kind explained --ids "$(cat cand.txt)" --out out
+          mkdir -p out; python tools/tmp_check.py 272656,272619,206173,729,61290
           gh release create "thu-dry-$GITHUB_RUN_ID" out/* --draft --title "thursday cand $GITHUB_RUN_ID" --notes "Draft for review, delete when done."
       - name: Render
         if: env.TEST != 'true'
