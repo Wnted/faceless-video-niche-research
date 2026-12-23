@@ -1,10 +1,10 @@
 # Where the next month of work earns the most (24 December 2026)
 
-Marks: **[M]** measured by us, 18-23 Dec. **[S]** outside source, read only as a search excerpt: YouTube, Amazon and the other linked sites are blocked from our cloud machine. **[O]** source opened. **[G]** guess.
+Marks: **[M]** measured by us, 18-23 Dec. **[S]** outside source, read only as a search excerpt: YouTube, Amazon and the other linked sites are blocked from our cloud machine. **[O]** source opened. **[G]** guess. Our numbers: state/report.md and state/report_history.json of 23 December.
 
 ## Short answer
 - **Expect $0 in January.** Nothing we run can pay yet: no sales, no product live, no channel near a YouTube threshold [M].
-- **Best use of the month: long videos on the facts channel.** Only long videos build the watch hours YouTube asks for. This is a bet: our 5 long videos have 22 views together [M].
+- **Best use of the month: long videos on the facts channel.** Only long videos build the watch hours YouTube asks for. This is a bet: our first 5 live long videos have 22 views together [M].
 - **Second: the finished book.** It needs no subscribers first. Whether anyone buys it is unknown.
 - **More Shorts is not an income plan.** They would pay $3-10 a month even inside YouTube's program.
 
@@ -59,7 +59,7 @@ AIR sells services to creators, so treat its rates as rough. It also saw rates f
 | Amazon book (KDP) | **Best fit**, book ready | 18, or a parent or guardian is the publisher [S: [KDP](https://kdp.amazon.com/terms-and-conditions)] |
 | Printables (Payhip) | Fits, ready, 5% fee | Payhip's own rule not found. Payout: PayPal 18, Stripe from 13 with a guardian [S: [PayPal](https://www.paypal.com/us/legalhub/paypal/useragreement-full), [Stripe](https://support.stripe.com/questions/age-requirement-to-create-a-stripe-account)] |
 | Shirts (Redbubble) | Weak fit | 18; a parent can sell from their own account [S: [Redbubble](https://www.redbubble.com/agreement)] |
-| Amazon links | Already in use. Needs 3 sales in 180 days. Links in Shorts cannot be clicked, so few people can use ours [S: [Amazon](https://affiliate-program.amazon.com/help/node/topic/G8TW5AE9XL2VX9VM), [YouTube](https://support.google.com/youtube/answer/13748639?hl=en)] | Adults only: minors are excluded [S: [agreement](https://affiliate-program.amazon.com/help/operating/agreement)] |
+| Amazon links | Already in use. Without 3 sales in the first 180 days Amazon can withdraw the application; our start date is not in this repo. Links in Shorts cannot be clicked, so few people can use ours [S: [Amazon](https://affiliate-program.amazon.com/help/node/topic/G8TW5AE9XL2VX9VM), [YouTube](https://support.google.com/youtube/answer/13748639?hl=en)] | Adults only: minors are excluded [S: [agreement](https://affiliate-program.amazon.com/help/operating/agreement)] |
 | Stock video licensing | **No.** Pond5 and Shutterstock refuse AI-made clips [S: [Pond5](https://www.pond5.com/help/en/articles/10086182-does-pond5-allow-ai-generated-content-for-licensing), [Shutterstock](https://submit.shutterstock.com/help/en/articles/10594622-content-policy-updates-ai-generated-content)], and we may not resell the stock clips we use [G] | Not checked |
 | TikTok rewards | No: needs 10,000 followers and an eligible country [S: [TikTok](https://www.tiktok.com/creator-academy/article/eligibility)] | 18 |
 
@@ -76,7 +76,7 @@ AIR sells services to creators, so treat its rates as rough. It also saw rates f
 | 8 | Stop the items below, then recount this page on 31 January | Less noise, Claude budget for 1 and 2 | Under an hour [G] | Below |
 
 **Stop now**
-- **Schedules of the 17 workflows for channels that are not live** (other languages, psychology, motivation). About 26 starts a day; the latest scheduled run of each skipped the video job [M]. This saves clutter, not money.
+- **Schedules of the 17 workflows for channels that are paused or not live** (other languages, psychology, motivation). About 26 starts a day; the latest scheduled run of each skipped the video job [M]. This saves clutter, not money.
 - **The weekly money-research chat,** until a product is live. It learns from sales and there are none [M].
 - **The Pinterest schedule,** three starts a day. The latest run skipped every posting step [M]. Restart it when the login works.
 - **New products, languages, channels and extra Shorts.** Keep the daily report, the winners list and the "Real or fake?" test.
