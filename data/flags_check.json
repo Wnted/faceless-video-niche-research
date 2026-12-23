@@ -1,0 +1,3152 @@
+{
+ "_note": "Check of data/flags_master.json and assets/flags/world, done on 2026-12-23 by the builder of this item (Claude), not by an independent person; for the second look see independent_check. Every flag was looked at next to the flag-icons drawing, and the 40 largest differences also next to the world-countries drawing; all other pairs differ less than 0.036 there. Every 'tell' line was read next to its flag and up to four look-alikes. diff = mean colour difference from 0 to 1 at 90 x 60 px (flag-icons is 4:3, so the best of a stretch and three crops); high values are different shades of the same colour or the reason in 'note'.",
+ "sources": {
+  "flag-icons": "https://github.com/lipis/flag-icons 7.9.0 (2026-12-17)",
+  "world-countries": "https://www.npmjs.com/package/world-countries 5.1.0 (2025-02-26): names, UN membership, drawings",
+  "CIA World Factbook text": "https://github.com/factbook/factbook.json commit 144d6977b2b01ac1cbd220de754c0a005616760b, flag descriptions"
+ },
+ "membership": "All 193 UN members of world-countries and of the Wikipedia member table are in the list and no others; world-countries also marks Vatican City as a member, which is wrong (it is an observer state).",
+ "not_checked": "un.org and Wikimedia Commons could not be opened from the build machine, and Wikipedia stopped answering after the first pages. Exact official shades and proportions were not checked against national laws.",
+ "independent_check": {
+  "date": "2026-12-23",
+  "by": "a second reviewer (another Claude agent, not the builder and not a person), logged by the fixer from that reviewer's report",
+  "source": "flag-icons 7.9.0, downloaded again by the reviewer",
+  "flags": 195,
+  "result": "All 195 pictures seen side by side with the flag-icons drawing and name: the same country's flag every time. Differences are shades, proportions and versions with or without a coat of arms (Peru, Costa Rica). Ten names differ only in short or formal style.",
+  "tell_lines": "A random 45 lines were compared with the flag texts of the archived CIA World Factbook: the 42 whose text could be read agree.",
+  "since_then": "The lines of El Salvador and Nicaragua were rewritten and read next to both flags by the fixer."
+ },
+ "flags": {
+  "us": {
+   "name": "United States",
+   "name_ok": true,
+   "name_in_world_countries": "United States",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.049,
+   "world_countries_diff": 0.006,
+   "ratio_here": 1.9,
+   "ratio_world_countries": 1.899,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ca": {
+   "name": "Canada",
+   "name_ok": true,
+   "name_in_world_countries": "Canada",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.048,
+   "world_countries_diff": 0.098,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "gb": {
+   "name": "United Kingdom",
+   "name_ok": true,
+   "name_in_world_countries": "United Kingdom",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.092,
+   "world_countries_diff": 0.017,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "jp": {
+   "name": "Japan",
+   "name_ok": true,
+   "name_in_world_countries": "Japan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.011,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "fr": {
+   "name": "France",
+   "name_ok": true,
+   "name_in_world_countries": "France",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.038,
+   "world_countries_diff": 0.038,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "de": {
+   "name": "Germany",
+   "name_ok": true,
+   "name_in_world_countries": "Germany",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "it": {
+   "name": "Italy",
+   "name_ok": true,
+   "name_in_world_countries": "Italy",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.014,
+   "world_countries_diff": 0.014,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "br": {
+   "name": "Brazil",
+   "name_ok": true,
+   "name_in_world_countries": "Brazil",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.102,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.4286,
+   "ratio_world_countries": 1.429,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "cn": {
+   "name": "China",
+   "name_ok": true,
+   "name_in_world_countries": "China",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.065,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "in": {
+   "name": "India",
+   "name_ok": true,
+   "name_in_world_countries": "India",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.012,
+   "world_countries_diff": 0.016,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mx": {
+   "name": "Mexico",
+   "name_ok": true,
+   "name_in_world_countries": "Mexico",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.013,
+   "world_countries_diff": 0.003,
+   "ratio_here": 1.75,
+   "ratio_world_countries": 1.748,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "es": {
+   "name": "Spain",
+   "name_ok": true,
+   "name_in_world_countries": "Spain",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.047,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "au": {
+   "name": "Australia",
+   "name_ok": true,
+   "name_in_world_countries": "Australia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.056,
+   "world_countries_diff": 0.08,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ch": {
+   "name": "Switzerland",
+   "name_ok": true,
+   "name_in_world_countries": "Switzerland",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.144,
+   "world_countries_diff": 0.111,
+   "ratio_here": 1.0,
+   "ratio_world_countries": 1.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "kr": {
+   "name": "South Korea",
+   "name_ok": true,
+   "name_in_world_countries": "South Korea",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.003,
+   "world_countries_diff": 0.01,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "se": {
+   "name": "Sweden",
+   "name_ok": true,
+   "name_in_world_countries": "Sweden",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.04,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.6,
+   "ratio_world_countries": 1.599,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "tr": {
+   "name": "Turkey",
+   "name_ok": true,
+   "name_in_world_countries": "Türkiye",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "gr": {
+   "name": "Greece",
+   "name_ok": true,
+   "name_in_world_countries": "Greece",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.002,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ar": {
+   "name": "Argentina",
+   "name_ok": true,
+   "name_in_world_countries": "Argentina",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.6,
+   "ratio_world_countries": 1.599,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "jm": {
+   "name": "Jamaica",
+   "name_ok": true,
+   "name_in_world_countries": "Jamaica",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.053,
+   "world_countries_diff": 0.099,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "za": {
+   "name": "South Africa",
+   "name_ok": true,
+   "name_in_world_countries": "South Africa",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.014,
+   "world_countries_diff": 0.013,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "il": {
+   "name": "Israel",
+   "name_ok": true,
+   "name_in_world_countries": "Israel",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.071,
+   "world_countries_diff": 0.002,
+   "ratio_here": 1.375,
+   "ratio_world_countries": 1.374,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ua": {
+   "name": "Ukraine",
+   "name_ok": true,
+   "name_in_world_countries": "Ukraine",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.007,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "pt": {
+   "name": "Portugal",
+   "name_ok": true,
+   "name_in_world_countries": "Portugal",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.017,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ru": {
+   "name": "Russia",
+   "name_ok": true,
+   "name_in_world_countries": "Russia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.01,
+   "world_countries_diff": 0.01,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "nl": {
+   "name": "Netherlands",
+   "name_ok": true,
+   "name_in_world_countries": "Netherlands",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "be": {
+   "name": "Belgium",
+   "name_ok": true,
+   "name_in_world_countries": "Belgium",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.043,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.1538,
+   "ratio_world_countries": 1.154,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ie": {
+   "name": "Ireland",
+   "name_ok": true,
+   "name_in_world_countries": "Ireland",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.053,
+   "world_countries_diff": 0.006,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "dk": {
+   "name": "Denmark",
+   "name_ok": true,
+   "name_in_world_countries": "Denmark",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.011,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.3214,
+   "ratio_world_countries": 1.32,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "no": {
+   "name": "Norway",
+   "name_ok": true,
+   "name_in_world_countries": "Norway",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.002,
+   "world_countries_diff": 0.075,
+   "ratio_here": 1.375,
+   "ratio_world_countries": 1.374,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "fi": {
+   "name": "Finland",
+   "name_ok": true,
+   "name_in_world_countries": "Finland",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.036,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.6364,
+   "ratio_world_countries": 1.636,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "pl": {
+   "name": "Poland",
+   "name_ok": true,
+   "name_in_world_countries": "Poland",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.6,
+   "ratio_world_countries": 1.599,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "sa": {
+   "name": "Saudi Arabia",
+   "name_ok": true,
+   "name_in_world_countries": "Saudi Arabia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.089,
+   "world_countries_diff": 0.038,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "eg": {
+   "name": "Egypt",
+   "name_ok": true,
+   "name_in_world_countries": "Egypt",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "vn": {
+   "name": "Vietnam",
+   "name_ok": true,
+   "name_in_world_countries": "Vietnam",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.004,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "pk": {
+   "name": "Pakistan",
+   "name_ok": true,
+   "name_in_world_countries": "Pakistan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.079,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "cu": {
+   "name": "Cuba",
+   "name_ok": true,
+   "name_in_world_countries": "Cuba",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.015,
+   "world_countries_diff": 0.0,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "cl": {
+   "name": "Chile",
+   "name_ok": true,
+   "name_in_world_countries": "Chile",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.004,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "nz": {
+   "name": "New Zealand",
+   "name_ok": true,
+   "name_in_world_countries": "New Zealand",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.035,
+   "world_countries_diff": 0.028,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "co": {
+   "name": "Colombia",
+   "name_ok": true,
+   "name_in_world_countries": "Colombia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.03,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "is": {
+   "name": "Iceland",
+   "name_ok": true,
+   "name_in_world_countries": "Iceland",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.033,
+   "world_countries_diff": 0.033,
+   "ratio_here": 1.3889,
+   "ratio_world_countries": 1.389,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "at": {
+   "name": "Austria",
+   "name_ok": true,
+   "name_in_world_countries": "Austria",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.064,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "hu": {
+   "name": "Hungary",
+   "name_ok": true,
+   "name_in_world_countries": "Hungary",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.007,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "sg": {
+   "name": "Singapore",
+   "name_ok": true,
+   "name_in_world_countries": "Singapore",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.013,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "my": {
+   "name": "Malaysia",
+   "name_ok": true,
+   "name_in_world_countries": "Malaysia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.023,
+   "world_countries_diff": 0.009,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ma": {
+   "name": "Morocco",
+   "name_ok": true,
+   "name_in_world_countries": "Morocco",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.038,
+   "world_countries_diff": 0.038,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ke": {
+   "name": "Kenya",
+   "name_ok": true,
+   "name_in_world_countries": "Kenya",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ng": {
+   "name": "Nigeria",
+   "name_ok": true,
+   "name_in_world_countries": "Nigeria",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.003,
+   "world_countries_diff": 0.0,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ph": {
+   "name": "Philippines",
+   "name_ok": true,
+   "name_in_world_countries": "Philippines",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.004,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "th": {
+   "name": "Thailand",
+   "name_ok": true,
+   "name_in_world_countries": "Thailand",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.011,
+   "world_countries_diff": 0.063,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "cz": {
+   "name": "Czechia",
+   "name_ok": true,
+   "name_in_world_countries": "Czechia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "hr": {
+   "name": "Croatia",
+   "name_ok": true,
+   "name_in_world_countries": "Croatia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.071,
+   "world_countries_diff": 0.07,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "pe": {
+   "name": "Peru",
+   "name_ok": true,
+   "name_in_world_countries": "Peru",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.034,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true,
+   "note": "State flag with the coat of arms, as in the CIA text; flag-icons shows the plain civil flag."
+  },
+  "dz": {
+   "name": "Algeria",
+   "name_ok": true,
+   "name_in_world_countries": "Algeria",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "tn": {
+   "name": "Tunisia",
+   "name_ok": true,
+   "name_in_world_countries": "Tunisia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.002,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "lb": {
+   "name": "Lebanon",
+   "name_ok": true,
+   "name_in_world_countries": "Lebanon",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.023,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ir": {
+   "name": "Iran",
+   "name_ok": true,
+   "name_in_world_countries": "Iran",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.028,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.75,
+   "ratio_world_countries": 1.748,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "iq": {
+   "name": "Iraq",
+   "name_ok": true,
+   "name_in_world_countries": "Iraq",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.003,
+   "world_countries_diff": 0.02,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "bd": {
+   "name": "Bangladesh",
+   "name_ok": true,
+   "name_in_world_countries": "Bangladesh",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "gh": {
+   "name": "Ghana",
+   "name_ok": true,
+   "name_in_world_countries": "Ghana",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "qa": {
+   "name": "Qatar",
+   "name_ok": true,
+   "name_in_world_countries": "Qatar",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.014,
+   "world_countries_diff": 0.008,
+   "ratio_here": 2.5455,
+   "ratio_world_countries": 2.542,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ae": {
+   "name": "United Arab Emirates",
+   "name_ok": true,
+   "name_in_world_countries": "United Arab Emirates",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.015,
+   "world_countries_diff": 0.048,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "jo": {
+   "name": "Jordan",
+   "name_ok": true,
+   "name_in_world_countries": "Jordan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.002,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "kp": {
+   "name": "North Korea",
+   "name_ok": true,
+   "name_in_world_countries": "North Korea",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.034,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "np": {
+   "name": "Nepal",
+   "name_ok": true,
+   "name_in_world_countries": "Nepal",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.593,
+   "world_countries_diff": 0.01,
+   "ratio_here": 0.8203,
+   "ratio_world_countries": 0.82,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true,
+   "note": "Not rectangular: difference values mean nothing here, compared by eye."
+  },
+  "lk": {
+   "name": "Sri Lanka",
+   "name_ok": true,
+   "name_in_world_countries": "Sri Lanka",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.1,
+   "world_countries_diff": 0.073,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "al": {
+   "name": "Albania",
+   "name_ok": true,
+   "name_in_world_countries": "Albania",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.009,
+   "world_countries_diff": 0.108,
+   "ratio_here": 1.4,
+   "ratio_world_countries": 1.4,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "et": {
+   "name": "Ethiopia",
+   "name_ok": true,
+   "name_in_world_countries": "Ethiopia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.05,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "cm": {
+   "name": "Cameroon",
+   "name_ok": true,
+   "name_in_world_countries": "Cameroon",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "sn": {
+   "name": "Senegal",
+   "name_ok": true,
+   "name_in_world_countries": "Senegal",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.004,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ci": {
+   "name": "Ivory Coast",
+   "name_ok": true,
+   "name_in_world_countries": "Ivory Coast",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.019,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ve": {
+   "name": "Venezuela",
+   "name_ok": true,
+   "name_in_world_countries": "Venezuela",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true,
+   "note": "Civil flag, as in flag-icons and world-countries; the CIA text describes the state flag with a coat of arms."
+  },
+  "ec": {
+   "name": "Ecuador",
+   "name_ok": true,
+   "name_in_world_countries": "Ecuador",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.134,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "uy": {
+   "name": "Uruguay",
+   "name_ok": true,
+   "name_in_world_countries": "Uruguay",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.007,
+   "world_countries_diff": 0.007,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "kz": {
+   "name": "Kazakhstan",
+   "name_ok": true,
+   "name_in_world_countries": "Kazakhstan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.071,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "rs": {
+   "name": "Serbia",
+   "name_ok": true,
+   "name_in_world_countries": "Serbia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.077,
+   "world_countries_diff": 0.061,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "pa": {
+   "name": "Panama",
+   "name_ok": true,
+   "name_in_world_countries": "Panama",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.069,
+   "world_countries_diff": 0.056,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "lu": {
+   "name": "Luxembourg",
+   "name_ok": true,
+   "name_in_world_countries": "Luxembourg",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.01,
+   "world_countries_diff": 0.01,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "sk": {
+   "name": "Slovakia",
+   "name_ok": true,
+   "name_in_world_countries": "Slovakia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.034,
+   "world_countries_diff": 0.046,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "si": {
+   "name": "Slovenia",
+   "name_ok": true,
+   "name_in_world_countries": "Slovenia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.095,
+   "world_countries_diff": 0.067,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "bg": {
+   "name": "Bulgaria",
+   "name_ok": true,
+   "name_in_world_countries": "Bulgaria",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ee": {
+   "name": "Estonia",
+   "name_ok": true,
+   "name_in_world_countries": "Estonia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.05,
+   "ratio_here": 1.5714,
+   "ratio_world_countries": 1.571,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "lv": {
+   "name": "Latvia",
+   "name_ok": true,
+   "name_in_world_countries": "Latvia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.013,
+   "world_countries_diff": 0.02,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "lt": {
+   "name": "Lithuania",
+   "name_ok": true,
+   "name_in_world_countries": "Lithuania",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.025,
+   "world_countries_diff": 0.025,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "cy": {
+   "name": "Cyprus",
+   "name_ok": true,
+   "name_in_world_countries": "Cyprus",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.028,
+   "world_countries_diff": 0.034,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mt": {
+   "name": "Malta",
+   "name_ok": true,
+   "name_in_world_countries": "Malta",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.034,
+   "world_countries_diff": 0.009,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ge": {
+   "name": "Georgia",
+   "name_ok": true,
+   "name_in_world_countries": "Georgia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.014,
+   "world_countries_diff": 0.04,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "az": {
+   "name": "Azerbaijan",
+   "name_ok": true,
+   "name_in_world_countries": "Azerbaijan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.11,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "am": {
+   "name": "Armenia",
+   "name_ok": true,
+   "name_in_world_countries": "Armenia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "bh": {
+   "name": "Bahrain",
+   "name_ok": true,
+   "name_in_world_countries": "Bahrain",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.03,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "kw": {
+   "name": "Kuwait",
+   "name_ok": true,
+   "name_in_world_countries": "Kuwait",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.0,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "om": {
+   "name": "Oman",
+   "name_ok": true,
+   "name_in_world_countries": "Oman",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.074,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ps": {
+   "name": "Palestine",
+   "name_ok": true,
+   "name_in_world_countries": "Palestine",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing"
+   ],
+   "flag_icons_diff": 0.037,
+   "world_countries_diff": 0.0,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true,
+   "note": "No CIA flag text; compared with the two drawing sets."
+  },
+  "sd": {
+   "name": "Sudan",
+   "name_ok": true,
+   "name_in_world_countries": "Sudan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.0,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ye": {
+   "name": "Yemen",
+   "name_ok": true,
+   "name_in_world_countries": "Yemen",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.037,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "sy": {
+   "name": "Syria",
+   "name_ok": true,
+   "name_in_world_countries": "Syria",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.179,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true,
+   "note": "world-countries (Feb 2025) still has the old red-white-black flag; flag-icons, the CIA text and Wikipedia have green, white, black with three red stars."
+  },
+  "ly": {
+   "name": "Libya",
+   "name_ok": true,
+   "name_in_world_countries": "Libya",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mn": {
+   "name": "Mongolia",
+   "name_ok": true,
+   "name_in_world_countries": "Mongolia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.022,
+   "world_countries_diff": 0.048,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "kh": {
+   "name": "Cambodia",
+   "name_ok": true,
+   "name_in_world_countries": "Cambodia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.003,
+   "world_countries_diff": 0.002,
+   "ratio_here": 1.5625,
+   "ratio_world_countries": 1.562,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mm": {
+   "name": "Myanmar",
+   "name_ok": true,
+   "name_in_world_countries": "Myanmar",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.004,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "la": {
+   "name": "Laos",
+   "name_ok": true,
+   "name_in_world_countries": "Laos",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.013,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mv": {
+   "name": "Maldives",
+   "name_ok": true,
+   "name_in_world_countries": "Maldives",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.011,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "af": {
+   "name": "Afghanistan",
+   "name_ok": true,
+   "name_in_world_countries": "Afghanistan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.117,
+   "world_countries_diff": 0.695,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true,
+   "note": "world-countries shows the Taliban flag; ours is the Islamic Republic flag of the UN seat, as in flag-icons and the CIA text."
+  },
+  "bo": {
+   "name": "Bolivia",
+   "name_ok": true,
+   "name_in_world_countries": "Bolivia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.058,
+   "world_countries_diff": 0.056,
+   "ratio_here": 1.4667,
+   "ratio_world_countries": 1.466,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "py": {
+   "name": "Paraguay",
+   "name_ok": true,
+   "name_in_world_countries": "Paraguay",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.004,
+   "world_countries_diff": 0.003,
+   "ratio_here": 1.8182,
+   "ratio_world_countries": 1.818,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "cr": {
+   "name": "Costa Rica",
+   "name_ok": true,
+   "name_in_world_countries": "Costa Rica",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.067,
+   "world_countries_diff": 0.017,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true,
+   "note": "State flag with the coat of arms, as in the CIA text; flag-icons shows the plain civil flag."
+  },
+  "do": {
+   "name": "Dominican Republic",
+   "name_ok": true,
+   "name_in_world_countries": "Dominican Republic",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.02,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.599,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true,
+   "note": "world-countries is 5:8, ours 2:3; same design."
+  },
+  "ht": {
+   "name": "Haiti",
+   "name_ok": true,
+   "name_in_world_countries": "Haiti",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.006,
+   "world_countries_diff": 0.004,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "gt": {
+   "name": "Guatemala",
+   "name_ok": true,
+   "name_in_world_countries": "Guatemala",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.013,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.6,
+   "ratio_world_countries": 1.599,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "bs": {
+   "name": "Bahamas",
+   "name_ok": true,
+   "name_in_world_countries": "Bahamas",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.011,
+   "world_countries_diff": 0.1,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "bb": {
+   "name": "Barbados",
+   "name_ok": true,
+   "name_in_world_countries": "Barbados",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.006,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "tt": {
+   "name": "Trinidad and Tobago",
+   "name_ok": true,
+   "name_in_world_countries": "Trinidad and Tobago",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.071,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ug": {
+   "name": "Uganda",
+   "name_ok": true,
+   "name_in_world_countries": "Uganda",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.038,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "tz": {
+   "name": "Tanzania",
+   "name_ok": true,
+   "name_in_world_countries": "Tanzania",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "zw": {
+   "name": "Zimbabwe",
+   "name_ok": true,
+   "name_in_world_countries": "Zimbabwe",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.009,
+   "world_countries_diff": 0.066,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "va": {
+   "name": "Vatican City",
+   "name_ok": true,
+   "name_in_world_countries": "Vatican City",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.025,
+   "world_countries_diff": 0.002,
+   "ratio_here": 1.0,
+   "ratio_world_countries": 1.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "cg": {
+   "name": "Republic of the Congo",
+   "name_ok": true,
+   "name_in_world_countries": "Republic of the Congo",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.049,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "cd": {
+   "name": "DR Congo",
+   "name_ok": true,
+   "name_in_world_countries": "DR Congo",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.3333,
+   "ratio_world_countries": 1.333,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "by": {
+   "name": "Belarus",
+   "name_ok": true,
+   "name_in_world_countries": "Belarus",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.047,
+   "world_countries_diff": 0.091,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ba": {
+   "name": "Bosnia and Herzegovina",
+   "name_ok": true,
+   "name_in_world_countries": "Bosnia and Herzegovina",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.176,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "me": {
+   "name": "Montenegro",
+   "name_ok": true,
+   "name_in_world_countries": "Montenegro",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.022,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mk": {
+   "name": "North Macedonia",
+   "name_ok": true,
+   "name_in_world_countries": "North Macedonia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.101,
+   "world_countries_diff": 0.093,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "li": {
+   "name": "Liechtenstein",
+   "name_ok": true,
+   "name_in_world_countries": "Liechtenstein",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "sm": {
+   "name": "San Marino",
+   "name_ok": true,
+   "name_in_world_countries": "San Marino",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.081,
+   "world_countries_diff": 0.009,
+   "ratio_here": 1.3333,
+   "ratio_world_countries": 1.333,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ad": {
+   "name": "Andorra",
+   "name_ok": true,
+   "name_in_world_countries": "Andorra",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.005,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.4286,
+   "ratio_world_countries": 1.429,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "uz": {
+   "name": "Uzbekistan",
+   "name_ok": true,
+   "name_in_world_countries": "Uzbekistan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.002,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "tm": {
+   "name": "Turkmenistan",
+   "name_ok": true,
+   "name_in_world_countries": "Turkmenistan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.004,
+   "world_countries_diff": 0.141,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "tj": {
+   "name": "Tajikistan",
+   "name_ok": true,
+   "name_in_world_countries": "Tajikistan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.002,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "kg": {
+   "name": "Kyrgyzstan",
+   "name_ok": true,
+   "name_in_world_countries": "Kyrgyzstan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.111,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true,
+   "note": "country-flags had the wavy rays of before December 2023 and was replaced; ours is the flag-icons drawing, world-countries also has straight rays and 3:5."
+  },
+  "bt": {
+   "name": "Bhutan",
+   "name_ok": true,
+   "name_in_world_countries": "Bhutan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.005,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "bn": {
+   "name": "Brunei",
+   "name_ok": true,
+   "name_in_world_countries": "Brunei",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.029,
+   "world_countries_diff": 0.002,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "fj": {
+   "name": "Fiji",
+   "name_ok": true,
+   "name_in_world_countries": "Fiji",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.088,
+   "world_countries_diff": 0.018,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "pg": {
+   "name": "Papua New Guinea",
+   "name_ok": true,
+   "name_in_world_countries": "Papua New Guinea",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.039,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.3333,
+   "ratio_world_countries": 1.333,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ao": {
+   "name": "Angola",
+   "name_ok": true,
+   "name_in_world_countries": "Angola",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.04,
+   "world_countries_diff": 0.035,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mz": {
+   "name": "Mozambique",
+   "name_ok": true,
+   "name_in_world_countries": "Mozambique",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.02,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "na": {
+   "name": "Namibia",
+   "name_ok": true,
+   "name_in_world_countries": "Namibia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.128,
+   "world_countries_diff": 0.002,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "bw": {
+   "name": "Botswana",
+   "name_ok": true,
+   "name_in_world_countries": "Botswana",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.089,
+   "world_countries_diff": 0.018,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "rw": {
+   "name": "Rwanda",
+   "name_ok": true,
+   "name_in_world_countries": "Rwanda",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mg": {
+   "name": "Madagascar",
+   "name_ok": true,
+   "name_in_world_countries": "Madagascar",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mr": {
+   "name": "Mauritania",
+   "name_ok": true,
+   "name_in_world_countries": "Mauritania",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.076,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ne": {
+   "name": "Niger",
+   "name_ok": true,
+   "name_in_world_countries": "Niger",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.004,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.1667,
+   "ratio_world_countries": 1.166,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ml": {
+   "name": "Mali",
+   "name_ok": true,
+   "name_in_world_countries": "Mali",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "gn": {
+   "name": "Guinea",
+   "name_ok": true,
+   "name_in_world_countries": "Guinea",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ga": {
+   "name": "Gabon",
+   "name_ok": true,
+   "name_in_world_countries": "Gabon",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.3333,
+   "ratio_world_countries": 1.333,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "gm": {
+   "name": "Gambia",
+   "name_ok": true,
+   "name_in_world_countries": "Gambia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.132,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "gy": {
+   "name": "Guyana",
+   "name_ok": true,
+   "name_in_world_countries": "Guyana",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.099,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "sr": {
+   "name": "Suriname",
+   "name_ok": true,
+   "name_in_world_countries": "Suriname",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.052,
+   "world_countries_diff": 0.052,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "bz": {
+   "name": "Belize",
+   "name_ok": true,
+   "name_in_world_countries": "Belize",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.002,
+   "world_countries_diff": 0.215,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true,
+   "note": "world-countries is 2:3 with a larger disk; flag-icons and the CIA text agree with ours on the design. Ratio 3:5 not checked further."
+  },
+  "hn": {
+   "name": "Honduras",
+   "name_ok": true,
+   "name_in_world_countries": "Honduras",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.003,
+   "world_countries_diff": 0.192,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true,
+   "note": "world-countries (Feb 2025) and the CIA text have the turquoise of 2022-2026; flag-icons (Dec 2026) and Wikipedia have dark blue again since 27 January 2026."
+  },
+  "sv": {
+   "name": "El Salvador",
+   "name_ok": true,
+   "name_in_world_countries": "El Salvador",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.021,
+   "world_countries_diff": 0.02,
+   "ratio_here": 1.7725,
+   "ratio_world_countries": 1.772,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ni": {
+   "name": "Nicaragua",
+   "name_ok": true,
+   "name_in_world_countries": "Nicaragua",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "zm": {
+   "name": "Zambia",
+   "name_ok": true,
+   "name_in_world_countries": "Zambia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.008,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "so": {
+   "name": "Somalia",
+   "name_ok": true,
+   "name_in_world_countries": "Somalia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.091,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mu": {
+   "name": "Mauritius",
+   "name_ok": true,
+   "name_in_world_countries": "Mauritius",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.01,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "sc": {
+   "name": "Seychelles",
+   "name_ok": true,
+   "name_in_world_countries": "Seychelles",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.008,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "tg": {
+   "name": "Togo",
+   "name_ok": true,
+   "name_in_world_countries": "Togo",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.012,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.618,
+   "ratio_world_countries": 1.616,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "bj": {
+   "name": "Benin",
+   "name_ok": true,
+   "name_in_world_countries": "Benin",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "gw": {
+   "name": "Guinea-Bissau",
+   "name_ok": true,
+   "name_in_world_countries": "Guinea-Bissau",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.008,
+   "world_countries_diff": 0.0,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "bf": {
+   "name": "Burkina Faso",
+   "name_ok": true,
+   "name_in_world_countries": "Burkina Faso",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "gq": {
+   "name": "Equatorial Guinea",
+   "name_ok": true,
+   "name_in_world_countries": "Equatorial Guinea",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.012,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "dj": {
+   "name": "Djibouti",
+   "name_ok": true,
+   "name_in_world_countries": "Djibouti",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.013,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "bi": {
+   "name": "Burundi",
+   "name_ok": true,
+   "name_in_world_countries": "Burundi",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.041,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "cf": {
+   "name": "Central African Republic",
+   "name_ok": true,
+   "name_in_world_countries": "Central African Republic",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.004,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "sl": {
+   "name": "Sierra Leone",
+   "name_ok": true,
+   "name_in_world_countries": "Sierra Leone",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.002,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ss": {
+   "name": "South Sudan",
+   "name_ok": true,
+   "name_in_world_countries": "South Sudan",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.087,
+   "world_countries_diff": 0.002,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "er": {
+   "name": "Eritrea",
+   "name_ok": true,
+   "name_in_world_countries": "Eritrea",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.025,
+   "world_countries_diff": 0.046,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ls": {
+   "name": "Lesotho",
+   "name_ok": true,
+   "name_in_world_countries": "Lesotho",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.001,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mw": {
+   "name": "Malawi",
+   "name_ok": true,
+   "name_in_world_countries": "Malawi",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.066,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "lr": {
+   "name": "Liberia",
+   "name_ok": true,
+   "name_in_world_countries": "Liberia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.01,
+   "world_countries_diff": 0.003,
+   "ratio_here": 1.9,
+   "ratio_world_countries": 1.899,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "st": {
+   "name": "São Tomé and Príncipe",
+   "name_ok": true,
+   "name_in_world_countries": "São Tomé and Príncipe",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.025,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "cv": {
+   "name": "Cape Verde",
+   "name_ok": true,
+   "name_in_world_countries": "Cape Verde",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.093,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.7,
+   "ratio_world_countries": 1.698,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true,
+   "note": "CIA text and our drawing agree; flag-icons uses a darker blue."
+  },
+  "km": {
+   "name": "Comoros",
+   "name_ok": true,
+   "name_in_world_countries": "Comoros",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.117,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "sz": {
+   "name": "Eswatini",
+   "name_ok": true,
+   "name_in_world_countries": "Eswatini",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.021,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "vc": {
+   "name": "Saint Vincent and the Grenadines",
+   "name_ok": true,
+   "name_in_world_countries": "Saint Vincent and the Grenadines",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.043,
+   "world_countries_diff": 0.1,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "lc": {
+   "name": "Saint Lucia",
+   "name_ok": true,
+   "name_in_world_countries": "Saint Lucia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.011,
+   "world_countries_diff": 0.0,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "kn": {
+   "name": "Saint Kitts and Nevis",
+   "name_ok": true,
+   "name_in_world_countries": "Saint Kitts and Nevis",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.051,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "gd": {
+   "name": "Grenada",
+   "name_ok": true,
+   "name_in_world_countries": "Grenada",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.033,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "dm": {
+   "name": "Dominica",
+   "name_ok": true,
+   "name_in_world_countries": "Dominica",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.069,
+   "world_countries_diff": 0.002,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ag": {
+   "name": "Antigua and Barbuda",
+   "name_ok": true,
+   "name_in_world_countries": "Antigua and Barbuda",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.02,
+   "world_countries_diff": 0.001,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "tl": {
+   "name": "Timor-Leste",
+   "name_ok": true,
+   "name_in_world_countries": "Timor-Leste",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.065,
+   "world_countries_diff": 0.009,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "to": {
+   "name": "Tonga",
+   "name_ok": true,
+   "name_in_world_countries": "Tonga",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.049,
+   "world_countries_diff": 0.0,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ws": {
+   "name": "Samoa",
+   "name_ok": true,
+   "name_in_world_countries": "Samoa",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.011,
+   "world_countries_diff": 0.0,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "vu": {
+   "name": "Vanuatu",
+   "name_ok": true,
+   "name_in_world_countries": "Vanuatu",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.029,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.6667,
+   "ratio_world_countries": 1.667,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "sb": {
+   "name": "Solomon Islands",
+   "name_ok": true,
+   "name_in_world_countries": "Solomon Islands",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.039,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "tv": {
+   "name": "Tuvalu",
+   "name_ok": true,
+   "name_in_world_countries": "Tuvalu",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.092,
+   "world_countries_diff": 0.137,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ki": {
+   "name": "Kiribati",
+   "name_ok": true,
+   "name_in_world_countries": "Kiribati",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.189,
+   "world_countries_diff": 0.134,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mh": {
+   "name": "Marshall Islands",
+   "name_ok": true,
+   "name_in_world_countries": "Marshall Islands",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.097,
+   "world_countries_diff": 0.022,
+   "ratio_here": 1.9,
+   "ratio_world_countries": 1.899,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "nr": {
+   "name": "Nauru",
+   "name_ok": true,
+   "name_in_world_countries": "Nauru",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.045,
+   "world_countries_diff": 0.001,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "pw": {
+   "name": "Palau",
+   "name_ok": true,
+   "name_in_world_countries": "Palau",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.16,
+   "world_countries_diff": 0.153,
+   "ratio_here": 1.6,
+   "ratio_world_countries": 1.599,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "fm": {
+   "name": "Micronesia",
+   "name_ok": true,
+   "name_in_world_countries": "Micronesia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.063,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.9,
+   "ratio_world_countries": 1.899,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "id": {
+   "name": "Indonesia",
+   "name_ok": true,
+   "name_in_world_countries": "Indonesia",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.027,
+   "world_countries_diff": 0.068,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "mc": {
+   "name": "Monaco",
+   "name_ok": true,
+   "name_in_world_countries": "Monaco",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.035,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.25,
+   "ratio_world_countries": 1.25,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "md": {
+   "name": "Moldova",
+   "name_ok": true,
+   "name_in_world_countries": "Moldova",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.073,
+   "world_countries_diff": 0.015,
+   "ratio_here": 2.0,
+   "ratio_world_countries": 2.0,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "ro": {
+   "name": "Romania",
+   "name_ok": true,
+   "name_in_world_countries": "Romania",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.0,
+   "world_countries_diff": 0.0,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  },
+  "td": {
+   "name": "Chad",
+   "name_ok": true,
+   "name_in_world_countries": "Chad",
+   "compared_with": [
+    "flag-icons drawing",
+    "world-countries drawing",
+    "CIA World Factbook text"
+   ],
+   "flag_icons_diff": 0.013,
+   "world_countries_diff": 0.011,
+   "ratio_here": 1.5,
+   "ratio_world_countries": 1.5,
+   "same_flag_by_eye": true,
+   "tell_line_seen_with_lookalikes": true
+  }
+ }
+}

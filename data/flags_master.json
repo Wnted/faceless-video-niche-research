@@ -1,0 +1,4366 @@
+{
+ "_meta": {
+  "definition": "195 countries: the 193 member states of the United Nations plus its two observer states, Vatican City (Holy See) and Palestine.",
+  "definition_sources": [
+   "https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations (193 members counted in the table, 2026-12-23)",
+   "https://en.wikipedia.org/wiki/Enlargement_of_the_United_Nations (193 as of 17 Sep 2026, search excerpt only; un.org could not be opened from the build machine)"
+  ],
+  "art": {
+   "files": "assets/flags/world/<code>.png, 1200 px wide (Nepal 800 px high, transparent outside the flag)",
+   "source": "https://github.com/hampusborgos/country-flags",
+   "version": "c09927e63705529bbf59ca6684cd9b23225dddad (2026-03-10)",
+   "license": "PD per its package.json; its README: flags are in the public domain, drawings from Wikimedia Commons",
+   "exceptions": {
+    "kg": "https://github.com/lipis/flag-icons 7.9.0 (2026-12-17), MIT License, Copyright (c) 2013 Panayiotis Lipiridis. country-flags still shows the wavy sun rays Kyrgyzstan replaced in December 2023; the field is widened from 4:3 to 3:5"
+   }
+  },
+  "second_source": "data/flags_check.json",
+  "levels": "1 easy to 5 impossible, 39 flags each: our own estimate, not measured",
+  "checked": "2026-12-23",
+  "recheck": "Flags change: recheck June 2027 (last changes found: Honduras January 2026, Syria December 2024, Kyrgyzstan December 2023)",
+  "notes": {
+   "af": "The black, red and green flag of the Islamic Republic, the government before August 2021. The Taliban, who run the country, fly a white flag. Before publishing, recheck which one the UN uses (its credentials decision for the 2026 session was not found).",
+   "hn": "Dark blue again since January 2026 (Wikipedia; no government decree opened). Recheck before publishing.",
+   "pe": "State flag with the coat of arms; the civil flag is plain red, white, red.",
+   "cr": "State flag with the coat of arms; the civil flag has none.",
+   "bo": "State flag with the coat of arms.",
+   "ht": "State flag with the coat of arms.",
+   "ve": "Civil flag; the state flag adds a coat of arms in the corner.",
+   "sv": "State flag with the coat of arms.",
+   "ec": "State flag with the coat of arms."
+  },
+  "say": "'say' is a respelling for the English voice only, never on screen; phonemes checked 2026-12-23, nobody listened"
+ },
+ "flags": [
+  {
+   "code": "us",
+   "name": "United States",
+   "accepted": [
+    "USA",
+    "America",
+    "United States of America"
+   ],
+   "status": "UN member",
+   "ratio": 1.9,
+   "colors": [
+    "red",
+    "white",
+    "blue"
+   ],
+   "lookalikes": [
+    "lr",
+    "my"
+   ],
+   "tell": "Fifty white stars fill the blue corner, next to thirteen red and white stripes.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json"
+   ],
+   "art": "country-flags/svg/us.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ca",
+   "name": "Canada",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "One red maple leaf stands on white between two red bands.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json"
+   ],
+   "art": "country-flags/svg/ca.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "gb",
+   "name": "United Kingdom",
+   "accepted": [
+    "UK",
+    "Britain",
+    "Great Britain"
+   ],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "au",
+    "nz"
+   ],
+   "tell": "Three crosses lie on top of each other, two of them red and one white.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/uk.json"
+   ],
+   "art": "country-flags/svg/gb.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "jp",
+   "name": "Japan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "lookalikes": [
+    "bd",
+    "pw"
+   ],
+   "tell": "A plain red circle sits right in the center of white.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json"
+   ],
+   "art": "country-flags/svg/jp.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "fr",
+   "name": "France",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "blue",
+    "white",
+    "red"
+   ],
+   "lookalikes": [],
+   "tell": "Three upright stripes start with blue on the left, then white, then red.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/fr.json"
+   ],
+   "art": "country-flags/svg/fr.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "de",
+   "name": "Germany",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "black",
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [
+    "be"
+   ],
+   "tell": "The stripes lie flat, while Belgium's stand up. Black is on top.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gm.json"
+   ],
+   "art": "country-flags/svg/de.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "it",
+   "name": "Italy",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "white",
+    "red"
+   ],
+   "lookalikes": [
+    "ie",
+    "mx"
+   ],
+   "tell": "Green, white and red stand upright, with no eagle in the middle as on Mexico's flag.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/it.json"
+   ],
+   "art": "country-flags/svg/it.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "br",
+   "name": "Brazil",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.4286,
+   "colors": [
+    "green",
+    "yellow",
+    "blue",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A yellow diamond on green holds a blue globe full of white stars.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/br.json"
+   ],
+   "art": "country-flags/svg/br.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "cn",
+   "name": "China",
+   "accepted": [
+    "People's Republic of China"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [
+    "vn"
+   ],
+   "tell": "One big yellow star has four small ones curving around it.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json"
+   ],
+   "art": "country-flags/svg/cn.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "in",
+   "name": "India",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "orange",
+    "white",
+    "green",
+    "blue"
+   ],
+   "lookalikes": [
+    "ne"
+   ],
+   "tell": "A blue wheel with 24 spokes sits in the middle, where Niger has an orange circle.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json"
+   ],
+   "art": "country-flags/svg/in.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "mx",
+   "name": "Mexico",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.75,
+   "colors": [
+    "green",
+    "white",
+    "red"
+   ],
+   "lookalikes": [
+    "it"
+   ],
+   "tell": "An eagle on a cactus holds a snake in the middle. Italy has no emblem.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json"
+   ],
+   "art": "country-flags/svg/mx.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "es",
+   "name": "Spain",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "The yellow middle stripe is double height, with a coat of arms toward the left.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sp.json"
+   ],
+   "art": "country-flags/svg/es.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "au",
+   "name": "Australia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "white",
+    "red"
+   ],
+   "lookalikes": [
+    "gb",
+    "nz"
+   ],
+   "tell": "All its stars are white, and one big star sits under the Union Jack.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/as.json"
+   ],
+   "art": "country-flags/svg/au.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ch",
+   "name": "Switzerland",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.0,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A white cross floats on a red square, and its arms never touch the edges.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sz.json"
+   ],
+   "art": "country-flags/svg/ch.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "kr",
+   "name": "South Korea",
+   "accepted": [
+    "Republic of Korea",
+    "Korea"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "white",
+    "red",
+    "blue",
+    "black"
+   ],
+   "lookalikes": [],
+   "tell": "A red and blue circle sits in the middle, with black bars in all four corners.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ks.json"
+   ],
+   "art": "country-flags/svg/kr.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "se",
+   "name": "Sweden",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6,
+   "colors": [
+    "blue",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "A golden yellow cross on blue, shifted to the left.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sw.json"
+   ],
+   "art": "country-flags/svg/se.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "tr",
+   "name": "Turkey",
+   "accepted": [
+    "Türkiye"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "tn"
+   ],
+   "tell": "The white moon and star sit straight on red. Tunisia puts them in a white circle.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json"
+   ],
+   "art": "country-flags/svg/tr.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "gr",
+   "name": "Greece",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "lookalikes": [
+    "uy"
+   ],
+   "tell": "Nine blue and white stripes, with a white cross in the top left corner.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gr.json"
+   ],
+   "art": "country-flags/svg/gr.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ar",
+   "name": "Argentina",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6,
+   "colors": [
+    "light blue",
+    "white",
+    "yellow"
+   ],
+   "lookalikes": [
+    "uy"
+   ],
+   "tell": "A golden sun with a human face shines between two sky blue stripes.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ar.json"
+   ],
+   "art": "country-flags/svg/ar.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "jm",
+   "name": "Jamaica",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "yellow",
+    "green",
+    "black"
+   ],
+   "lookalikes": [],
+   "tell": "A yellow diagonal cross makes two green and two black triangles.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/jm.json"
+   ],
+   "art": "country-flags/svg/jm.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "za",
+   "name": "South Africa",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "blue",
+    "green",
+    "black",
+    "yellow",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A green shape like a Y on its side runs between five other colors.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json"
+   ],
+   "art": "country-flags/svg/za.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "il",
+   "name": "Israel",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.375,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "lookalikes": [],
+   "tell": "A blue six-pointed star sits between two blue stripes on white.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/is.json"
+   ],
+   "art": "country-flags/svg/il.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ua",
+   "name": "Ukraine",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "blue",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "Think of a blue sky above a yellow field of grain.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/up.json"
+   ],
+   "art": "country-flags/svg/ua.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "pt",
+   "name": "Portugal",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "Green takes less room than red, and the coat of arms sits where they meet.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/po.json"
+   ],
+   "art": "country-flags/svg/pt.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ru",
+   "name": "Russia",
+   "accepted": [
+    "Russian Federation"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "white",
+    "blue",
+    "red"
+   ],
+   "lookalikes": [
+    "rs",
+    "si",
+    "sk"
+   ],
+   "tell": "White, blue and red lie flat, with no coat of arms.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json"
+   ],
+   "art": "country-flags/svg/ru.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "nl",
+   "name": "Netherlands",
+   "accepted": [
+    "Holland"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white",
+    "blue"
+   ],
+   "lookalikes": [
+    "lu",
+    "py"
+   ],
+   "tell": "The bottom stripe is dark blue. Luxembourg uses a much lighter shade.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/nl.json"
+   ],
+   "art": "country-flags/svg/nl.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "be",
+   "name": "Belgium",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.1538,
+   "colors": [
+    "black",
+    "yellow",
+    "red"
+   ],
+   "lookalikes": [
+    "de"
+   ],
+   "tell": "The stripes stand up, with black on the left. Germany's lie flat.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/be.json"
+   ],
+   "art": "country-flags/svg/be.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ie",
+   "name": "Ireland",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "green",
+    "white",
+    "orange"
+   ],
+   "lookalikes": [
+    "ci",
+    "it"
+   ],
+   "tell": "Green is on the left. Ivory Coast starts with orange.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ei.json"
+   ],
+   "art": "country-flags/svg/ie.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "dk",
+   "name": "Denmark",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.3214,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A white cross on plain red reaches every edge and leans to the left.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/da.json"
+   ],
+   "art": "country-flags/svg/dk.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "no",
+   "name": "Norway",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.375,
+   "colors": [
+    "red",
+    "blue",
+    "white"
+   ],
+   "lookalikes": [
+    "is"
+   ],
+   "tell": "A blue cross on red. Iceland is the other way around.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/no.json"
+   ],
+   "art": "country-flags/svg/no.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "fi",
+   "name": "Finland",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6364,
+   "colors": [
+    "white",
+    "blue"
+   ],
+   "lookalikes": [],
+   "tell": "A blue cross on white, shifted to the left.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/fi.json"
+   ],
+   "art": "country-flags/svg/fi.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "pl",
+   "name": "Poland",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "lookalikes": [
+    "id",
+    "mc"
+   ],
+   "tell": "White is on top. Indonesia and Monaco have red on top.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/pl.json"
+   ],
+   "art": "country-flags/svg/pl.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sa",
+   "name": "Saudi Arabia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "White Arabic writing runs above a sword on green.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json"
+   ],
+   "art": "country-flags/svg/sa.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "eg",
+   "name": "Egypt",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white",
+    "black",
+    "yellow"
+   ],
+   "lookalikes": [
+    "iq",
+    "sy",
+    "ye"
+   ],
+   "tell": "A golden eagle stands in the white stripe. Yemen has nothing there.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/eg.json"
+   ],
+   "art": "country-flags/svg/eg.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "vn",
+   "name": "Vietnam",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [
+    "cn",
+    "ma"
+   ],
+   "tell": "One single yellow star sits in the middle of red. China has five, in the corner.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/vm.json"
+   ],
+   "art": "country-flags/svg/vn.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "pk",
+   "name": "Pakistan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A white band runs down the left, beside a white moon and star on green.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/pk.json"
+   ],
+   "art": "country-flags/svg/pk.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "cu",
+   "name": "Cuba",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "white",
+    "red"
+   ],
+   "lookalikes": [],
+   "tell": "A red triangle with one white star points into blue and white stripes.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/cu.json"
+   ],
+   "art": "country-flags/svg/cu.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "cl",
+   "name": "Chile",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "white",
+    "red",
+    "blue"
+   ],
+   "lookalikes": [],
+   "tell": "One white star sits in a blue square, next to white and above red.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ci.json"
+   ],
+   "art": "country-flags/svg/cl.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "nz",
+   "name": "New Zealand",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "au",
+    "gb"
+   ],
+   "tell": "It has only four stars, and they are red. Australia's are white.",
+   "level": 1,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/nz.json"
+   ],
+   "art": "country-flags/svg/nz.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "co",
+   "name": "Colombia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "yellow",
+    "blue",
+    "red"
+   ],
+   "lookalikes": [
+    "ec",
+    "ve"
+   ],
+   "tell": "The yellow stripe is double height, and there is no coat of arms as on Ecuador's flag.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/co.json"
+   ],
+   "art": "country-flags/svg/co.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "is",
+   "name": "Iceland",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.3889,
+   "colors": [
+    "blue",
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "no"
+   ],
+   "tell": "A red cross on blue. Norway is the other way around.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ic.json"
+   ],
+   "art": "country-flags/svg/is.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "at",
+   "name": "Austria",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "lv"
+   ],
+   "tell": "Red, white and red stripes of equal height. Latvia is darker, with a thin white stripe.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/au.json"
+   ],
+   "art": "country-flags/svg/at.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "hu",
+   "name": "Hungary",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "white",
+    "green"
+   ],
+   "lookalikes": [
+    "bg",
+    "ir",
+    "tj"
+   ],
+   "tell": "Red on top, then white, then green, with nothing on it.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/hu.json"
+   ],
+   "art": "country-flags/svg/hu.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sg",
+   "name": "Singapore",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "id"
+   ],
+   "tell": "A white moon and five small stars sit in the red half.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/sn.json"
+   ],
+   "art": "country-flags/svg/sg.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "my",
+   "name": "Malaysia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "white",
+    "blue",
+    "yellow"
+   ],
+   "lookalikes": [
+    "lr",
+    "us"
+   ],
+   "tell": "The blue corner holds a yellow moon and one big star. The US has fifty white stars.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/my.json"
+   ],
+   "art": "country-flags/svg/my.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ma",
+   "name": "Morocco",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "green"
+   ],
+   "lookalikes": [
+    "vn"
+   ],
+   "tell": "The green star is only an outline, on plain red.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mo.json"
+   ],
+   "art": "country-flags/svg/ma.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ke",
+   "name": "Kenya",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "black",
+    "red",
+    "green",
+    "white"
+   ],
+   "lookalikes": [
+    "mw",
+    "ss"
+   ],
+   "tell": "A warrior's shield with two crossed spears covers the stripes.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ke.json"
+   ],
+   "art": "country-flags/svg/ke.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ng",
+   "name": "Nigeria",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "green",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "Two green stripes stand on either side of a white one, with no emblem at all.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ni.json"
+   ],
+   "art": "country-flags/svg/ng.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ph",
+   "name": "Philippines",
+   "accepted": [
+    "The Philippines"
+   ],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "red",
+    "white",
+    "yellow"
+   ],
+   "lookalikes": [
+    "cz"
+   ],
+   "tell": "A white triangle holds a yellow sun, with a small star in each corner.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/rp.json"
+   ],
+   "art": "country-flags/svg/ph.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "th",
+   "name": "Thailand",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white",
+    "blue"
+   ],
+   "lookalikes": [
+    "cr"
+   ],
+   "tell": "The wide middle stripe is blue. On Costa Rica's flag it is red.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/th.json"
+   ],
+   "art": "country-flags/svg/th.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "cz",
+   "name": "Czechia",
+   "accepted": [
+    "Czech Republic"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "white",
+    "red",
+    "blue"
+   ],
+   "lookalikes": [
+    "ph"
+   ],
+   "tell": "A plain blue triangle points into white over red.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ez.json"
+   ],
+   "art": "country-flags/svg/cz.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "hr",
+   "name": "Croatia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "white",
+    "blue"
+   ],
+   "lookalikes": [
+    "rs",
+    "si",
+    "sk"
+   ],
+   "tell": "Look for the red and white checkerboard shield.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/hr.json"
+   ],
+   "art": "country-flags/svg/hr.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "pe",
+   "name": "Peru",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "Two red bands stand around a white one with a coat of arms.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/pe.json"
+   ],
+   "art": "country-flags/svg/pe.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "dz",
+   "name": "Algeria",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "white",
+    "red"
+   ],
+   "lookalikes": [],
+   "tell": "A red moon and star sit where green meets white.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ag.json"
+   ],
+   "art": "country-flags/svg/dz.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "tn",
+   "name": "Tunisia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "tr"
+   ],
+   "tell": "A white circle holds the red moon and star. Turkey has no circle.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ts.json"
+   ],
+   "art": "country-flags/svg/tn.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "lb",
+   "name": "Lebanon",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white",
+    "green"
+   ],
+   "lookalikes": [],
+   "tell": "A green cedar tree stands between two red stripes.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/le.json"
+   ],
+   "art": "country-flags/svg/lb.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ir",
+   "name": "Iran",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.75,
+   "colors": [
+    "green",
+    "white",
+    "red"
+   ],
+   "lookalikes": [
+    "hu",
+    "tj"
+   ],
+   "tell": "A red emblem sits on white, and white writing runs along the edges of the stripes.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ir.json"
+   ],
+   "art": "country-flags/svg/ir.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "iq",
+   "name": "Iraq",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white",
+    "black",
+    "green"
+   ],
+   "lookalikes": [
+    "eg",
+    "sy",
+    "ye"
+   ],
+   "tell": "Green Arabic writing runs across the white stripe.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/iz.json"
+   ],
+   "art": "country-flags/svg/iq.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bd",
+   "name": "Bangladesh",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "green",
+    "red"
+   ],
+   "lookalikes": [
+    "jp",
+    "pw"
+   ],
+   "tell": "A red circle on green, sitting a little closer to the left.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/bg.json"
+   ],
+   "art": "country-flags/svg/bd.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "gh",
+   "name": "Ghana",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "yellow",
+    "green",
+    "black"
+   ],
+   "lookalikes": [
+    "bo",
+    "et"
+   ],
+   "tell": "A black star sits in the middle of red, yellow and green stripes.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/gh.json"
+   ],
+   "art": "country-flags/svg/gh.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "qa",
+   "name": "Qatar",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.5455,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "lookalikes": [
+    "bh"
+   ],
+   "tell": "Dark maroon with nine white points. Bahrain is bright red with five.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/qa.json"
+   ],
+   "art": "country-flags/svg/qa.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ae",
+   "name": "United Arab Emirates",
+   "accepted": [
+    "UAE",
+    "Emirates"
+   ],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "green",
+    "white",
+    "black",
+    "red"
+   ],
+   "lookalikes": [
+    "kw"
+   ],
+   "tell": "A tall red band stands on the left. Kuwait has a black shape there.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ae.json"
+   ],
+   "art": "country-flags/svg/ae.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "jo",
+   "name": "Jordan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "black",
+    "white",
+    "green",
+    "red"
+   ],
+   "lookalikes": [
+    "ps",
+    "sd"
+   ],
+   "tell": "A small white star sits in the red triangle. Palestine's triangle is empty.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/jo.json"
+   ],
+   "art": "country-flags/svg/jo.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "kp",
+   "name": "North Korea",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "red",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A red star in a white circle sits left of the middle.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/kn.json"
+   ],
+   "art": "country-flags/svg/kp.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "np",
+   "name": "Nepal",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 0.8203,
+   "colors": [
+    "red",
+    "blue",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "The only national flag that is not a rectangle or a square.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json"
+   ],
+   "art": "country-flags/svg/np.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "lk",
+   "name": "Sri Lanka",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "yellow",
+    "green",
+    "orange",
+    "maroon"
+   ],
+   "lookalikes": [],
+   "tell": "A golden lion holds a sword, next to a green and an orange stripe.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/ce.json"
+   ],
+   "art": "country-flags/svg/lk.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "al",
+   "name": "Albania",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.4,
+   "colors": [
+    "red",
+    "black"
+   ],
+   "lookalikes": [
+    "me"
+   ],
+   "tell": "A black eagle with two heads on plain red.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/al.json"
+   ],
+   "art": "country-flags/svg/al.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "et",
+   "name": "Ethiopia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "green",
+    "yellow",
+    "red",
+    "light blue"
+   ],
+   "lookalikes": [
+    "bo",
+    "gh"
+   ],
+   "tell": "A blue circle with a yellow star outline sits on green, yellow and red.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/et.json"
+   ],
+   "art": "country-flags/svg/et.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "cm",
+   "name": "Cameroon",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [
+    "ml",
+    "sn"
+   ],
+   "tell": "One yellow star sits in the red stripe in the middle. Senegal's star is green.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cm.json"
+   ],
+   "art": "country-flags/svg/cm.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sn",
+   "name": "Senegal",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "yellow",
+    "red"
+   ],
+   "lookalikes": [
+    "cm",
+    "gn",
+    "ml"
+   ],
+   "tell": "A small green star sits in the yellow stripe. Mali has no star.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sg.json"
+   ],
+   "art": "country-flags/svg/sn.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ci",
+   "name": "Ivory Coast",
+   "accepted": [
+    "Côte d'Ivoire"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "orange",
+    "white",
+    "green"
+   ],
+   "lookalikes": [
+    "ie"
+   ],
+   "tell": "Orange is on the left. Ireland starts with green.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/iv.json"
+   ],
+   "art": "country-flags/svg/ci.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ve",
+   "name": "Venezuela",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "yellow",
+    "blue",
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "co",
+    "ec"
+   ],
+   "tell": "Eight white stars curve in an arc across the blue stripe.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ve.json"
+   ],
+   "art": "country-flags/svg/ve.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ec",
+   "name": "Ecuador",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "yellow",
+    "blue",
+    "red"
+   ],
+   "lookalikes": [
+    "co",
+    "ve"
+   ],
+   "tell": "A coat of arms with a big bird sits in the middle. Colombia has none.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ec.json"
+   ],
+   "art": "country-flags/svg/ec.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "uy",
+   "name": "Uruguay",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "white",
+    "blue",
+    "yellow"
+   ],
+   "lookalikes": [
+    "ar",
+    "gr"
+   ],
+   "tell": "A golden sun with a face sits in the corner of blue and white stripes.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/uy.json"
+   ],
+   "art": "country-flags/svg/uy.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "kz",
+   "name": "Kazakhstan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "yellow",
+    "light blue"
+   ],
+   "lookalikes": [],
+   "tell": "A golden eagle flies under a sun on sky blue.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/kz.json"
+   ],
+   "art": "country-flags/svg/kz.svg",
+   "checked": "2026-12-23",
+   "say": "Kazakstan"
+  },
+  {
+   "code": "rs",
+   "name": "Serbia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "blue",
+    "white"
+   ],
+   "lookalikes": [
+    "hr",
+    "ru",
+    "si",
+    "sk"
+   ],
+   "tell": "Red is on top, and the shield with a white eagle wears a crown.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ri.json"
+   ],
+   "art": "country-flags/svg/rs.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "pa",
+   "name": "Panama",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "white",
+    "blue",
+    "red"
+   ],
+   "lookalikes": [],
+   "tell": "Four boxes, two of them white with one star each, one blue and one red.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/pm.json"
+   ],
+   "art": "country-flags/svg/pa.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "lu",
+   "name": "Luxembourg",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "red",
+    "white",
+    "light blue"
+   ],
+   "lookalikes": [
+    "nl",
+    "py"
+   ],
+   "tell": "The bottom stripe is light blue. The Dutch one is much darker.",
+   "level": 2,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lu.json"
+   ],
+   "art": "country-flags/svg/lu.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sk",
+   "name": "Slovakia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "white",
+    "blue",
+    "red"
+   ],
+   "lookalikes": [
+    "hr",
+    "rs",
+    "ru",
+    "si"
+   ],
+   "tell": "A big red shield shows a white cross with two bars on blue hills.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lo.json"
+   ],
+   "art": "country-flags/svg/sk.svg",
+   "checked": "2026-12-23",
+   "say": "Slo-vakia"
+  },
+  {
+   "code": "si",
+   "name": "Slovenia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "white",
+    "blue",
+    "red"
+   ],
+   "lookalikes": [
+    "hr",
+    "rs",
+    "ru",
+    "sk"
+   ],
+   "tell": "A small blue shield with a white mountain sits near the top left.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/si.json"
+   ],
+   "art": "country-flags/svg/si.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bg",
+   "name": "Bulgaria",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "white",
+    "green",
+    "red"
+   ],
+   "lookalikes": [
+    "hu"
+   ],
+   "tell": "White on top, then green, then red, with nothing on it.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bu.json"
+   ],
+   "art": "country-flags/svg/bg.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ee",
+   "name": "Estonia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5714,
+   "colors": [
+    "blue",
+    "black",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "Blue, black and white lie flat, with blue on top.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/en.json"
+   ],
+   "art": "country-flags/svg/ee.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "lv",
+   "name": "Latvia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "maroon",
+    "white"
+   ],
+   "lookalikes": [
+    "at"
+   ],
+   "tell": "The red is dark, and the white stripe is thinner than the others.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lg.json"
+   ],
+   "art": "country-flags/svg/lv.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "lt",
+   "name": "Lithuania",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "yellow",
+    "green",
+    "red"
+   ],
+   "lookalikes": [
+    "mm"
+   ],
+   "tell": "Yellow, green and red lie flat, with nothing on them. Myanmar has a white star.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/lh.json"
+   ],
+   "art": "country-flags/svg/lt.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "cy",
+   "name": "Cyprus",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "orange",
+    "white",
+    "green"
+   ],
+   "lookalikes": [],
+   "tell": "The shape of the island itself stands above two olive branches.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/cy.json"
+   ],
+   "art": "country-flags/svg/cy.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "mt",
+   "name": "Malta",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "lookalikes": [],
+   "tell": "A small cross with a red edge sits in the top left corner of the white half.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mt.json"
+   ],
+   "art": "country-flags/svg/mt.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ge",
+   "name": "Georgia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "white",
+    "red"
+   ],
+   "lookalikes": [],
+   "tell": "One big red cross, with four small red crosses around it.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/gg.json"
+   ],
+   "art": "country-flags/svg/ge.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "az",
+   "name": "Azerbaijan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "light blue",
+    "red",
+    "green",
+    "white"
+   ],
+   "lookalikes": [
+    "uz"
+   ],
+   "tell": "A white moon and an eight-pointed star sit in the red stripe.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/aj.json"
+   ],
+   "art": "country-flags/svg/az.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "am",
+   "name": "Armenia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "blue",
+    "orange"
+   ],
+   "lookalikes": [],
+   "tell": "Red, blue and orange lie flat, with orange at the bottom.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/am.json"
+   ],
+   "art": "country-flags/svg/am.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bh",
+   "name": "Bahrain",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "qa"
+   ],
+   "tell": "Five white points on bright red. Qatar has nine on dark maroon.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ba.json",
+    "https://en.wikipedia.org/wiki/Flag_of_Bahrain"
+   ],
+   "art": "country-flags/svg/bh.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "kw",
+   "name": "Kuwait",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "green",
+    "white",
+    "red",
+    "black"
+   ],
+   "lookalikes": [
+    "ae"
+   ],
+   "tell": "A black shape with slanted sides sits on the left. The Emirates have a red band.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ku.json"
+   ],
+   "art": "country-flags/svg/kw.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "om",
+   "name": "Oman",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "white",
+    "red",
+    "green"
+   ],
+   "lookalikes": [],
+   "tell": "A white dagger and two swords sit in the top left, on a red band.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/mu.json"
+   ],
+   "art": "country-flags/svg/om.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ps",
+   "name": "Palestine",
+   "accepted": [
+    "State of Palestine"
+   ],
+   "status": "UN observer",
+   "ratio": 2.0,
+   "colors": [
+    "black",
+    "white",
+    "green",
+    "red"
+   ],
+   "lookalikes": [
+    "jo",
+    "sd"
+   ],
+   "tell": "The red triangle has no star. Jordan has a white one.",
+   "level": 3,
+   "source": [
+    "https://en.wikipedia.org/wiki/Flag_of_Palestine"
+   ],
+   "art": "country-flags/svg/ps.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sd",
+   "name": "Sudan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "white",
+    "black",
+    "green"
+   ],
+   "lookalikes": [
+    "jo",
+    "ps"
+   ],
+   "tell": "The triangle is green, and red is on top.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/su.json"
+   ],
+   "art": "country-flags/svg/sd.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ye",
+   "name": "Yemen",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white",
+    "black"
+   ],
+   "lookalikes": [
+    "eg",
+    "iq",
+    "sy"
+   ],
+   "tell": "Red, white and black, with nothing on the white stripe.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ym.json"
+   ],
+   "art": "country-flags/svg/ye.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sy",
+   "name": "Syria",
+   "accepted": [
+    "Syrian Arab Republic"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "white",
+    "black",
+    "red"
+   ],
+   "lookalikes": [
+    "eg",
+    "iq",
+    "ye"
+   ],
+   "tell": "Three red stars stand in a row. Since the change in 2024, green is on top.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sy.json",
+    "https://en.wikipedia.org/wiki/Flag_of_Syria"
+   ],
+   "art": "country-flags/svg/sy.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ly",
+   "name": "Libya",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "black",
+    "green",
+    "white"
+   ],
+   "lookalikes": [
+    "mw"
+   ],
+   "tell": "The black stripe is double height and holds a white moon and star.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ly.json"
+   ],
+   "art": "country-flags/svg/ly.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "mn",
+   "name": "Mongolia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "blue",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "A yellow symbol with a flame on top stands in the red band on the left.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/mg.json"
+   ],
+   "art": "country-flags/svg/mn.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "kh",
+   "name": "Cambodia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5625,
+   "colors": [
+    "blue",
+    "red",
+    "white",
+    "black"
+   ],
+   "lookalikes": [],
+   "tell": "A white temple with three towers stands in the middle.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/cb.json"
+   ],
+   "art": "country-flags/svg/kh.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "mm",
+   "name": "Myanmar",
+   "accepted": [
+    "Burma"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "yellow",
+    "green",
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "lt"
+   ],
+   "tell": "One big white star covers yellow, green and red stripes.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/bm.json"
+   ],
+   "art": "country-flags/svg/mm.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "la",
+   "name": "Laos",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "blue",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A white circle sits on a wide blue stripe between two red ones.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/la.json"
+   ],
+   "art": "country-flags/svg/la.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "mv",
+   "name": "Maldives",
+   "accepted": [
+    "The Maldives"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "green",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A green box with a white moon sits inside a red frame.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/mv.json"
+   ],
+   "art": "country-flags/svg/mv.svg",
+   "checked": "2026-12-23",
+   "say": "Mawldeevz"
+  },
+  {
+   "code": "af",
+   "name": "Afghanistan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "black",
+    "red",
+    "green",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A white emblem with a mosque sits on black, red and green.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/af.json",
+    "https://en.wikipedia.org/wiki/Flag_of_Afghanistan"
+   ],
+   "art": "country-flags/svg/af.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bo",
+   "name": "Bolivia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.4667,
+   "colors": [
+    "red",
+    "yellow",
+    "green"
+   ],
+   "lookalikes": [
+    "et",
+    "gh"
+   ],
+   "tell": "A coat of arms sits in the yellow stripe. Ghana has a black star there.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/bl.json"
+   ],
+   "art": "country-flags/svg/bo.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "py",
+   "name": "Paraguay",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.8182,
+   "colors": [
+    "red",
+    "white",
+    "blue"
+   ],
+   "lookalikes": [
+    "lu",
+    "nl"
+   ],
+   "tell": "A small round emblem sits in the middle. The Dutch flag has none.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/pa.json"
+   ],
+   "art": "country-flags/svg/py.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "cr",
+   "name": "Costa Rica",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "blue",
+    "white",
+    "red"
+   ],
+   "lookalikes": [
+    "th"
+   ],
+   "tell": "The middle is red and the edges are blue. Thailand is the other way around.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/cs.json"
+   ],
+   "art": "country-flags/svg/cr.svg",
+   "checked": "2026-12-23",
+   "say": "Coasta Reeka"
+  },
+  {
+   "code": "do",
+   "name": "Dominican Republic",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "blue",
+    "red",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A white cross splits it into blue and red boxes, with a small emblem in the center.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/dr.json"
+   ],
+   "art": "country-flags/svg/do.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ht",
+   "name": "Haiti",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "blue",
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "li"
+   ],
+   "tell": "A white box with a palm tree sits where blue meets red.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/ha.json"
+   ],
+   "art": "country-flags/svg/ht.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "gt",
+   "name": "Guatemala",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6,
+   "colors": [
+    "light blue",
+    "white"
+   ],
+   "lookalikes": [
+    "hn",
+    "ni",
+    "sv"
+   ],
+   "tell": "The light blue stripes stand up, and a green bird sits in the emblem.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/gt.json"
+   ],
+   "art": "country-flags/svg/gt.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bs",
+   "name": "Bahamas",
+   "accepted": [
+    "The Bahamas"
+   ],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "yellow",
+    "black"
+   ],
+   "lookalikes": [],
+   "tell": "A black triangle points into blue-green and gold stripes.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/bf.json"
+   ],
+   "art": "country-flags/svg/bs.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bb",
+   "name": "Barbados",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "blue",
+    "yellow",
+    "black"
+   ],
+   "lookalikes": [
+    "vc"
+   ],
+   "tell": "A black trident head stands on gold between two dark blue bands.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/bb.json"
+   ],
+   "art": "country-flags/svg/bb.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "tt",
+   "name": "Trinidad and Tobago",
+   "accepted": [
+    "Trinidad"
+   ],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "red",
+    "white",
+    "black"
+   ],
+   "lookalikes": [],
+   "tell": "A black band with white edges runs from the top left down to the right, on red.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/td.json"
+   ],
+   "art": "country-flags/svg/tt.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ug",
+   "name": "Uganda",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "black",
+    "yellow",
+    "red",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A crane stands in a white circle in the middle of six stripes.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ug.json"
+   ],
+   "art": "country-flags/svg/ug.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "tz",
+   "name": "Tanzania",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "black",
+    "green",
+    "light blue",
+    "yellow"
+   ],
+   "lookalikes": [
+    "cd",
+    "kn",
+    "na"
+   ],
+   "tell": "A black band with yellow edges splits green from light blue.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/tz.json"
+   ],
+   "art": "country-flags/svg/tz.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "zw",
+   "name": "Zimbabwe",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "green",
+    "yellow",
+    "red",
+    "black",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A yellow bird stands on a red star, inside a white triangle.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/zi.json"
+   ],
+   "art": "country-flags/svg/zw.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "va",
+   "name": "Vatican City",
+   "accepted": [
+    "Holy See",
+    "Vatican"
+   ],
+   "status": "UN observer",
+   "ratio": 1.0,
+   "colors": [
+    "yellow",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "Two crossed keys sit on the white half of a yellow and white square.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/vt.json",
+    "https://en.wikipedia.org/wiki/Flag_of_Vatican_City"
+   ],
+   "art": "country-flags/svg/va.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "cg",
+   "name": "Republic of the Congo",
+   "accepted": [
+    "Congo",
+    "Congo-Brazzaville"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "yellow",
+    "green",
+    "red"
+   ],
+   "lookalikes": [
+    "cd"
+   ],
+   "tell": "A plain yellow band runs up between green and red, with no star.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cf.json"
+   ],
+   "art": "country-flags/svg/cg.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "cd",
+   "name": "DR Congo",
+   "accepted": [
+    "Democratic Republic of the Congo",
+    "Congo-Kinshasa"
+   ],
+   "status": "UN member",
+   "ratio": 1.3333,
+   "colors": [
+    "light blue",
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [
+    "cg",
+    "tz"
+   ],
+   "tell": "One yellow star sits in the corner of a bright blue flag with a red diagonal band.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cg.json"
+   ],
+   "art": "country-flags/svg/cd.svg",
+   "checked": "2026-12-23",
+   "say": "D R Congo"
+  },
+  {
+   "code": "by",
+   "name": "Belarus",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "green",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A red and white pattern runs down the left side.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bo.json"
+   ],
+   "art": "country-flags/svg/by.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ba",
+   "name": "Bosnia and Herzegovina",
+   "accepted": [
+    "Bosnia"
+   ],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "yellow",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "White stars run down the long side of a yellow triangle.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bk.json"
+   ],
+   "art": "country-flags/svg/ba.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "me",
+   "name": "Montenegro",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [
+    "al"
+   ],
+   "tell": "A golden eagle with two heads, inside a golden border.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mj.json"
+   ],
+   "art": "country-flags/svg/me.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "mk",
+   "name": "North Macedonia",
+   "accepted": [
+    "Macedonia"
+   ],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [
+    "kg"
+   ],
+   "tell": "A yellow sun sends eight wide rays to the edges.",
+   "level": 3,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mk.json"
+   ],
+   "art": "country-flags/svg/mk.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "li",
+   "name": "Liechtenstein",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "blue",
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [
+    "ht"
+   ],
+   "tell": "A gold crown sits in the blue half. Haiti has a white box in the middle.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ls.json"
+   ],
+   "art": "country-flags/svg/li.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sm",
+   "name": "San Marino",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.3333,
+   "colors": [
+    "white",
+    "light blue"
+   ],
+   "lookalikes": [],
+   "tell": "White over light blue, with a crown and three towers in the middle.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sm.json"
+   ],
+   "art": "country-flags/svg/sm.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ad",
+   "name": "Andorra",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.4286,
+   "colors": [
+    "blue",
+    "yellow",
+    "red"
+   ],
+   "lookalikes": [
+    "md",
+    "ro",
+    "td"
+   ],
+   "tell": "A shield in four parts sits in the yellow. Moldova has an eagle.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/an.json"
+   ],
+   "art": "country-flags/svg/ad.svg",
+   "checked": "2026-12-23",
+   "say": "An-dora"
+  },
+  {
+   "code": "uz",
+   "name": "Uzbekistan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "white",
+    "green",
+    "red"
+   ],
+   "lookalikes": [
+    "az"
+   ],
+   "tell": "A white moon and twelve small stars sit in the blue stripe.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/uz.json"
+   ],
+   "art": "country-flags/svg/uz.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "tm",
+   "name": "Turkmenistan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "red",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A red band with five carpet patterns runs down the left on green.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/tx.json"
+   ],
+   "art": "country-flags/svg/tm.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "tj",
+   "name": "Tajikistan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "white",
+    "green",
+    "yellow"
+   ],
+   "lookalikes": [
+    "hu",
+    "ir"
+   ],
+   "tell": "A gold crown sits under seven gold stars in the white stripe.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/ti.json",
+    "https://en.wikipedia.org/wiki/Flag_of_Tajikistan"
+   ],
+   "art": "country-flags/svg/tj.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "kg",
+   "name": "Kyrgyzstan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [
+    "mk"
+   ],
+   "tell": "A yellow sun on red has crossed lines in its center, like the roof of a yurt.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/kg.json",
+    "https://en.wikipedia.org/wiki/Flag_of_Kyrgyzstan"
+   ],
+   "art": "flag-icons/flags/4x3/kg.svg, field widened to 3:5",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bt",
+   "name": "Bhutan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "yellow",
+    "orange",
+    "black",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A white dragon lies across yellow and orange.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/bt.json"
+   ],
+   "art": "country-flags/svg/bt.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bn",
+   "name": "Brunei",
+   "accepted": [
+    "Brunei Darussalam"
+   ],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "yellow",
+    "white",
+    "black",
+    "red"
+   ],
+   "lookalikes": [],
+   "tell": "A white and a black band cross yellow behind a red emblem.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/bx.json"
+   ],
+   "art": "country-flags/svg/bn.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "fj",
+   "name": "Fiji",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "light blue",
+    "red",
+    "white",
+    "blue"
+   ],
+   "lookalikes": [
+    "tv"
+   ],
+   "tell": "A shield sits on light blue next to the Union Jack. Tuvalu has yellow stars.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/fj.json"
+   ],
+   "art": "country-flags/svg/fj.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "pg",
+   "name": "Papua New Guinea",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.3333,
+   "colors": [
+    "red",
+    "yellow",
+    "black",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A yellow bird of paradise flies above five white stars.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/pp.json"
+   ],
+   "art": "country-flags/svg/pg.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ao",
+   "name": "Angola",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "black",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "A yellow half gearwheel and a machete sit on red and black.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ao.json"
+   ],
+   "art": "country-flags/svg/ao.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "mz",
+   "name": "Mozambique",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "black",
+    "yellow",
+    "red",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A rifle, a hoe and an open book sit on a yellow star.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mz.json"
+   ],
+   "art": "country-flags/svg/mz.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "na",
+   "name": "Namibia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white",
+    "blue",
+    "yellow",
+    "green"
+   ],
+   "lookalikes": [
+    "kn",
+    "tz"
+   ],
+   "tell": "A yellow sun sits in the blue corner, above a red band with white edges.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/wa.json"
+   ],
+   "art": "country-flags/svg/na.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bw",
+   "name": "Botswana",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "light blue",
+    "white",
+    "black"
+   ],
+   "lookalikes": [],
+   "tell": "Light blue, with one black stripe edged in white across the middle.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/bc.json"
+   ],
+   "art": "country-flags/svg/bw.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "rw",
+   "name": "Rwanda",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "light blue",
+    "yellow",
+    "green"
+   ],
+   "lookalikes": [],
+   "tell": "A small golden sun sits in the right corner of the wide blue stripe.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/rw.json"
+   ],
+   "art": "country-flags/svg/rw.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "mg",
+   "name": "Madagascar",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "green",
+    "white"
+   ],
+   "lookalikes": [
+    "bj"
+   ],
+   "tell": "A white band stands on the left, beside red over green.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ma.json"
+   ],
+   "art": "country-flags/svg/mg.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "mr",
+   "name": "Mauritania",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "A yellow moon lies on its back under a star, between two thin red stripes.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mr.json"
+   ],
+   "art": "country-flags/svg/mr.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ne",
+   "name": "Niger",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.1667,
+   "colors": [
+    "orange",
+    "white",
+    "green"
+   ],
+   "lookalikes": [
+    "in"
+   ],
+   "tell": "An orange circle sits in the white stripe. India has a blue wheel there.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ng.json"
+   ],
+   "art": "country-flags/svg/ne.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ml",
+   "name": "Mali",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "yellow",
+    "red"
+   ],
+   "lookalikes": [
+    "cm",
+    "gn",
+    "sn"
+   ],
+   "tell": "Green is on the left. Guinea starts with red, and Senegal has a star.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ml.json"
+   ],
+   "art": "country-flags/svg/ml.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "gn",
+   "name": "Guinea",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "yellow",
+    "green"
+   ],
+   "lookalikes": [
+    "ml",
+    "sn"
+   ],
+   "tell": "Red is on the left. Mali starts with green.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/gv.json"
+   ],
+   "art": "country-flags/svg/gn.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ga",
+   "name": "Gabon",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.3333,
+   "colors": [
+    "green",
+    "yellow",
+    "blue"
+   ],
+   "lookalikes": [
+    "sl"
+   ],
+   "tell": "Green, yellow and blue lie flat, with green on top.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/gb.json"
+   ],
+   "art": "country-flags/svg/ga.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "gm",
+   "name": "Gambia",
+   "accepted": [
+    "The Gambia"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "blue",
+    "white",
+    "green"
+   ],
+   "lookalikes": [],
+   "tell": "A blue stripe with white edges runs between red and green.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ga.json"
+   ],
+   "art": "country-flags/svg/gm.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "gy",
+   "name": "Guyana",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "green",
+    "red",
+    "yellow",
+    "black",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A long yellow arrowhead points right on green, with a red triangle on top.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/gy.json"
+   ],
+   "art": "country-flags/svg/gy.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sr",
+   "name": "Suriname",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "white",
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "One yellow star sits on a wide red stripe with white edges.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ns.json"
+   ],
+   "art": "country-flags/svg/sr.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bz",
+   "name": "Belize",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "blue",
+    "red",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "Two workers stand by a tree in the emblem, and thin red stripes run along the edges.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/bh.json"
+   ],
+   "art": "country-flags/svg/bz.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "hn",
+   "name": "Honduras",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "lookalikes": [
+    "gt",
+    "ni",
+    "sv"
+   ],
+   "tell": "Five blue stars form an X. El Salvador and Nicaragua have an emblem there.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/ho.json",
+    "https://en.wikipedia.org/wiki/Flag_of_Honduras"
+   ],
+   "art": "country-flags/svg/hn.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sv",
+   "name": "El Salvador",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.7725,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "lookalikes": [
+    "gt",
+    "hn",
+    "ni"
+   ],
+   "tell": "A green wreath surrounds the emblem, and the blue is darker than Nicaragua's.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/es.json"
+   ],
+   "art": "country-flags/svg/sv.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ni",
+   "name": "Nicaragua",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "blue",
+    "white"
+   ],
+   "lookalikes": [
+    "gt",
+    "hn",
+    "sv"
+   ],
+   "tell": "The emblem is a triangle in a ring of words, without El Salvador's green wreath.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/nu.json"
+   ],
+   "art": "country-flags/svg/ni.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "zm",
+   "name": "Zambia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "orange",
+    "red",
+    "black"
+   ],
+   "lookalikes": [],
+   "tell": "An orange eagle flies over red, black and orange bands in the right corner.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/za.json"
+   ],
+   "art": "country-flags/svg/zm.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "so",
+   "name": "Somalia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "light blue",
+    "white"
+   ],
+   "lookalikes": [
+    "fm"
+   ],
+   "tell": "One big white star sits alone on light blue. Micronesia has four.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/so.json"
+   ],
+   "art": "country-flags/svg/so.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "mu",
+   "name": "Mauritius",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "blue",
+    "yellow",
+    "green"
+   ],
+   "lookalikes": [],
+   "tell": "Four plain stripes, red, blue, yellow and green from top to bottom.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mp.json"
+   ],
+   "art": "country-flags/svg/mu.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sc",
+   "name": "Seychelles",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "yellow",
+    "red",
+    "white",
+    "green"
+   ],
+   "lookalikes": [],
+   "tell": "Five colors spread out like a fan from the bottom left corner.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/se.json"
+   ],
+   "art": "country-flags/svg/sc.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "tg",
+   "name": "Togo",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.618,
+   "colors": [
+    "green",
+    "yellow",
+    "white",
+    "red"
+   ],
+   "lookalikes": [
+    "lr"
+   ],
+   "tell": "A white star sits in a red corner, beside green and yellow stripes.",
+   "level": 4,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/to.json"
+   ],
+   "art": "country-flags/svg/tg.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bj",
+   "name": "Benin",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "yellow",
+    "red",
+    "green"
+   ],
+   "lookalikes": [
+    "gw",
+    "mg"
+   ],
+   "tell": "A green band stands on the left, beside yellow over red, with no star.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/bn.json"
+   ],
+   "art": "country-flags/svg/bj.svg",
+   "checked": "2026-12-23",
+   "say": "Be-neen"
+  },
+  {
+   "code": "gw",
+   "name": "Guinea-Bissau",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "yellow",
+    "green",
+    "red",
+    "black"
+   ],
+   "lookalikes": [
+    "bj"
+   ],
+   "tell": "A black star sits on a red band, beside yellow over green.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/pu.json"
+   ],
+   "art": "country-flags/svg/gw.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bf",
+   "name": "Burkina Faso",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "green",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "One yellow star sits where red meets green.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/uv.json"
+   ],
+   "art": "country-flags/svg/bf.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "gq",
+   "name": "Equatorial Guinea",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "white",
+    "red",
+    "blue"
+   ],
+   "lookalikes": [],
+   "tell": "A blue triangle on the left, and a gray shield with a tree in the white.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ek.json"
+   ],
+   "art": "country-flags/svg/gq.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "dj",
+   "name": "Djibouti",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "light blue",
+    "green",
+    "white",
+    "red"
+   ],
+   "lookalikes": [],
+   "tell": "A red star sits in a white triangle, beside light blue over green.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/dj.json"
+   ],
+   "art": "country-flags/svg/dj.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "bi",
+   "name": "Burundi",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "white",
+    "red",
+    "green"
+   ],
+   "lookalikes": [],
+   "tell": "Three red stars sit in a white circle, in the center of a white cross.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/by.json"
+   ],
+   "art": "country-flags/svg/bi.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "cf",
+   "name": "Central African Republic",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "blue",
+    "white",
+    "green",
+    "yellow",
+    "red"
+   ],
+   "lookalikes": [],
+   "tell": "One red band runs down across four flat stripes, blue, white, green and yellow.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ct.json"
+   ],
+   "art": "country-flags/svg/cf.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sl",
+   "name": "Sierra Leone",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "green",
+    "white",
+    "light blue"
+   ],
+   "lookalikes": [
+    "ga"
+   ],
+   "tell": "Green, white and blue lie flat. Gabon has yellow in the middle.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sl.json"
+   ],
+   "art": "country-flags/svg/sl.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ss",
+   "name": "South Sudan",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "black",
+    "red",
+    "green",
+    "white",
+    "yellow",
+    "blue"
+   ],
+   "lookalikes": [
+    "ke"
+   ],
+   "tell": "A gold star sits in a blue triangle, beside black, red and green.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/od.json"
+   ],
+   "art": "country-flags/svg/ss.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "er",
+   "name": "Eritrea",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "green",
+    "blue",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "A gold wreath sits in a red triangle that reaches the right edge.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/er.json"
+   ],
+   "art": "country-flags/svg/er.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ls",
+   "name": "Lesotho",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "blue",
+    "white",
+    "green",
+    "black"
+   ],
+   "lookalikes": [],
+   "tell": "The black shape in the middle is a traditional straw hat.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/lt.json"
+   ],
+   "art": "country-flags/svg/ls.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "mw",
+   "name": "Malawi",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "black",
+    "red",
+    "green"
+   ],
+   "lookalikes": [
+    "ke",
+    "ly"
+   ],
+   "tell": "A red sun rises in the black stripe at the top.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mi.json"
+   ],
+   "art": "country-flags/svg/mw.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "lr",
+   "name": "Liberia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.9,
+   "colors": [
+    "red",
+    "white",
+    "blue"
+   ],
+   "lookalikes": [
+    "my",
+    "tg",
+    "us"
+   ],
+   "tell": "Only one white star sits in the blue corner. The US has fifty.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/li.json"
+   ],
+   "art": "country-flags/svg/lr.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "st",
+   "name": "São Tomé and Príncipe",
+   "accepted": [
+    "Sao Tome and Principe"
+   ],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "green",
+    "yellow",
+    "black",
+    "red"
+   ],
+   "lookalikes": [],
+   "tell": "Two black stars sit side by side on a wide yellow stripe.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/tp.json"
+   ],
+   "art": "country-flags/svg/st.svg",
+   "checked": "2026-12-23",
+   "say": "Sow Tommay and Princeypay"
+  },
+  {
+   "code": "cv",
+   "name": "Cape Verde",
+   "accepted": [
+    "Cabo Verde"
+   ],
+   "status": "UN member",
+   "ratio": 1.7,
+   "colors": [
+    "blue",
+    "white",
+    "red",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "Ten yellow stars form a circle around a thin red stripe on blue.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cv.json"
+   ],
+   "art": "country-flags/svg/cv.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "km",
+   "name": "Comoros",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "yellow",
+    "white",
+    "red",
+    "blue",
+    "green"
+   ],
+   "lookalikes": [],
+   "tell": "A moon and four stars sit in a green triangle, beside four stripes.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cn.json"
+   ],
+   "art": "country-flags/svg/km.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sz",
+   "name": "Eswatini",
+   "accepted": [
+    "Swaziland"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "blue",
+    "red",
+    "yellow",
+    "black",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A black and white shield lies on its side over two spears.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/wz.json"
+   ],
+   "art": "country-flags/svg/sz.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "vc",
+   "name": "Saint Vincent and the Grenadines",
+   "accepted": [
+    "Saint Vincent"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "blue",
+    "yellow",
+    "green"
+   ],
+   "lookalikes": [
+    "bb"
+   ],
+   "tell": "Three green diamonds form the letter V.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/vc.json"
+   ],
+   "art": "country-flags/svg/vc.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "lc",
+   "name": "Saint Lucia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "light blue",
+    "yellow",
+    "black",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A gold triangle sits in front of a black one, on light blue.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/st.json"
+   ],
+   "art": "country-flags/svg/lc.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "kn",
+   "name": "Saint Kitts and Nevis",
+   "accepted": [
+    "Saint Kitts"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "black",
+    "white",
+    "yellow",
+    "green",
+    "red"
+   ],
+   "lookalikes": [
+    "na",
+    "tz"
+   ],
+   "tell": "Two white stars sit on a black band between green and red.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/sc.json"
+   ],
+   "art": "country-flags/svg/kn.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "gd",
+   "name": "Grenada",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "yellow",
+    "green",
+    "red"
+   ],
+   "lookalikes": [],
+   "tell": "A nutmeg pod sits in the green triangle on the left.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/gj.json"
+   ],
+   "art": "country-flags/svg/gd.svg",
+   "checked": "2026-12-23",
+   "say": "Grenaida"
+  },
+  {
+   "code": "dm",
+   "name": "Dominica",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "green",
+    "yellow",
+    "black",
+    "white",
+    "red"
+   ],
+   "lookalikes": [],
+   "tell": "A parrot stands in a red circle with ten green stars.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/do.json"
+   ],
+   "art": "country-flags/svg/dm.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ag",
+   "name": "Antigua and Barbuda",
+   "accepted": [
+    "Antigua"
+   ],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "black",
+    "light blue",
+    "white",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "A yellow sun rises on black, above light blue and white.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/ac.json"
+   ],
+   "art": "country-flags/svg/ag.svg",
+   "checked": "2026-12-23",
+   "say": "Antigua and Bar-booda"
+  },
+  {
+   "code": "tl",
+   "name": "Timor-Leste",
+   "accepted": [
+    "East Timor"
+   ],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "black",
+    "yellow",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A tilted white star sits in a black triangle, with yellow behind it, on red.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/tt.json"
+   ],
+   "art": "country-flags/svg/tl.svg",
+   "checked": "2026-12-23",
+   "say": "Teemor Lestay"
+  },
+  {
+   "code": "to",
+   "name": "Tonga",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A red cross sits in a white box in the corner.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/tn.json"
+   ],
+   "art": "country-flags/svg/to.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ws",
+   "name": "Samoa",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "blue",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "Five white stars sit in the blue corner of a red flag.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/ws.json"
+   ],
+   "art": "country-flags/svg/ws.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "vu",
+   "name": "Vanuatu",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6667,
+   "colors": [
+    "red",
+    "green",
+    "black",
+    "yellow"
+   ],
+   "lookalikes": [],
+   "tell": "A yellow boar's tusk curls inside the black triangle.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/nh.json"
+   ],
+   "art": "country-flags/svg/vu.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "sb",
+   "name": "Solomon Islands",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "yellow",
+    "blue",
+    "white",
+    "green"
+   ],
+   "lookalikes": [],
+   "tell": "A thin yellow line splits blue from green, with five white stars in the corner.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/bp.json"
+   ],
+   "art": "country-flags/svg/sb.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "tv",
+   "name": "Tuvalu",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "light blue",
+    "yellow",
+    "red",
+    "white",
+    "blue"
+   ],
+   "lookalikes": [
+    "fj"
+   ],
+   "tell": "Nine yellow stars lie beside the Union Jack, on light blue.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/tv.json"
+   ],
+   "art": "country-flags/svg/tv.svg",
+   "checked": "2026-12-23",
+   "say": "Tuvaloo"
+  },
+  {
+   "code": "ki",
+   "name": "Kiribati",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "red",
+    "yellow",
+    "blue",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "A yellow bird flies over a rising sun and wavy white stripes.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/kr.json"
+   ],
+   "art": "country-flags/svg/ki.svg",
+   "checked": "2026-12-23",
+   "say": "Kiribass"
+  },
+  {
+   "code": "mh",
+   "name": "Marshall Islands",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.9,
+   "colors": [
+    "blue",
+    "orange",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "An orange and a white stripe widen toward the top right, under a white star.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/rm.json"
+   ],
+   "art": "country-flags/svg/mh.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "nr",
+   "name": "Nauru",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "yellow",
+    "white"
+   ],
+   "lookalikes": [],
+   "tell": "One white star sits just under a thin yellow line on blue.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/nr.json"
+   ],
+   "art": "country-flags/svg/nr.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "pw",
+   "name": "Palau",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.6,
+   "colors": [
+    "light blue",
+    "yellow"
+   ],
+   "lookalikes": [
+    "bd",
+    "jp"
+   ],
+   "tell": "A yellow circle on light blue, a little to the left of the middle.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/ps.json"
+   ],
+   "art": "country-flags/svg/pw.svg",
+   "checked": "2026-12-23",
+   "say": "Pah-lau"
+  },
+  {
+   "code": "fm",
+   "name": "Micronesia",
+   "accepted": [
+    "Federated States of Micronesia"
+   ],
+   "status": "UN member",
+   "ratio": 1.9,
+   "colors": [
+    "light blue",
+    "white"
+   ],
+   "lookalikes": [
+    "so"
+   ],
+   "tell": "Four white stars form a diamond on light blue.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/fm.json"
+   ],
+   "art": "country-flags/svg/fm.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "id",
+   "name": "Indonesia",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "mc",
+    "pl",
+    "sg"
+   ],
+   "tell": "Red over white like Monaco, but Indonesia's flag is longer.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json"
+   ],
+   "art": "country-flags/svg/id.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "mc",
+   "name": "Monaco",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.25,
+   "colors": [
+    "red",
+    "white"
+   ],
+   "lookalikes": [
+    "id",
+    "pl"
+   ],
+   "tell": "Red over white like Indonesia, but shorter and closer to a square.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mn.json"
+   ],
+   "art": "country-flags/svg/mc.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "md",
+   "name": "Moldova",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 2.0,
+   "colors": [
+    "blue",
+    "yellow",
+    "red"
+   ],
+   "lookalikes": [
+    "ad",
+    "ro",
+    "td"
+   ],
+   "tell": "An eagle sits in the yellow stripe. Romania and Chad have nothing there.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/md.json"
+   ],
+   "art": "country-flags/svg/md.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "ro",
+   "name": "Romania",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "blue",
+    "yellow",
+    "red"
+   ],
+   "lookalikes": [
+    "ad",
+    "md",
+    "td"
+   ],
+   "tell": "Blue, yellow and red with no emblem. The blue is a bit lighter than Chad's.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ro.json"
+   ],
+   "art": "country-flags/svg/ro.svg",
+   "checked": "2026-12-23"
+  },
+  {
+   "code": "td",
+   "name": "Chad",
+   "accepted": [],
+   "status": "UN member",
+   "ratio": 1.5,
+   "colors": [
+    "blue",
+    "yellow",
+    "red"
+   ],
+   "lookalikes": [
+    "ad",
+    "md",
+    "ro"
+   ],
+   "tell": "It looks almost exactly like Romania's flag, but the blue is darker.",
+   "level": 5,
+   "source": [
+    "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cd.json"
+   ],
+   "art": "country-flags/svg/td.svg",
+   "checked": "2026-12-23"
+  }
+ ]
+}

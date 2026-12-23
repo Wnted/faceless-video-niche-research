@@ -107,7 +107,71 @@ def color_name(rgb, code):
     return n if dist[n] <= COLOR_TOL else None
 
 
+WORLD = FL / "world"  # all 195 current flags (data/flags_master.json); this file's own puzzles use FL/*.png
+# A changed flag passes for another country's real one when at most this share of its pixels differ clearly (any colour channel
+# by more than REAL_STEP). Two reds or two blues of one flag family count as the same, Egypt without a visible eagle as Yemen.
+# So a flag that already equals another one (Colombia = Ecuador without arms) gets no small shade fake.
+REAL_SHARE, REAL_STEP = 0.02, 55
+
+
+# Countries that also fly their flag without the emblem (the plain civil flag, or a form without the sun for Argentina), while WORLD
+# has it with the emblem. Painted out here: "h" / "v" = stripes, "cross" = the white cross. A fake may not be one of these either:
+# Thailand with red and blue swapped is Costa Rica's civil flag. A doubtful one only costs a fake, so the list is generous.
+PLAIN = {"ad": "v", "ar": "h", "bo": "h", "cr": "h", "do": "cross", "ec": "h", "es": "h", "gt": "v", "ht": "h", "pe": "v",
+         "rs": "h", "sm": "h", "sv": "h"}
+
+
+def plain(code):
+    """WORLD's flag of a PLAIN country without its emblem."""
+    a = np.array(Image.open(WORLD / f"{code}.png").convert("RGB")); h, w = a.shape[:2]
+    if PLAIN[code] == "h": a[:] = a[:, [-w // 40]]
+    elif PLAIN[code] == "v": a[:] = a[[h // 40]]
+    else: a[int(h * .4):int(h * .6), int(w * .42):int(w * .58)] = 255
+    return Image.fromarray(a)
+
+
+def _small(im):
+    im = im.convert("RGBA"); b = Image.new("RGBA", im.size, (255, 255, 255, 255)); b.alpha_composite(im)
+    return np.asarray(b.convert("RGB").resize((90, 60), Image.BOX), np.int16)
+
+
+def _shares(img, stack):
+    return (np.abs(stack - _small(img)).max(-1) > REAL_STEP).mean((1, 2))
+
+
+@functools.lru_cache(maxsize=1)
+def _world():
+    fs = sorted(WORLD.glob("*.png")); return [f.stem for f in fs], np.stack([_small(Image.open(f)) for f in fs])
+
+
+@functools.lru_cache(maxsize=1)
+def _plains():
+    return list(PLAIN), np.stack([_small(plain(c)) for c in PLAIN])
+
+
+def real_match(img, code):
+    """The country whose current flag this picture shows, with or without its emblem (Ireland mirrored = Ivory Coast), or None.
+    `code` itself comes back only when the change turned its flag into its own plain version (Spain without the arms)."""
+    codes, stack = _world(); share = _shares(img, stack)
+    hit = next((codes[k] for k in np.argsort(share) if codes[k] != code and share[k] <= REAL_SHARE), None)
+    if hit: return hit
+    codes, stack = _plains(); share = _shares(img, stack)
+    for k in np.argsort(share):
+        if share[k] > REAL_SHARE: return None
+        if codes[k] != code: return codes[k]
+        own = FL / f"{code}.png"  # a small emblem is under the limit anyway: then the untouched flag matches too, and nothing is wrong
+        if _shares(Image.open(own if own.exists() else WORLD / own.name), stack[[k]])[0] > REAL_SHARE: return code
+    return None
+
+
 def alter(code, kind, rng):
+    """_alter(), but (None, None) when the "fake" is some country's real flag, plain civil flags included. A lookalike is one on purpose."""
+    img, detail = _alter(code, kind, rng)
+    if img is not None and kind != "lookalike" and real_match(img, code): return None, None
+    return img, detail
+
+
+def _alter(code, kind, rng):
     """Returns (altered image, detail): detail is the lookalike country's name, or for swap / shade / missing a
     specific one-line reason ("The yellow detail is missing.") so the reveal says WHAT changed (panel).
     (None, None) when the trick does not work on this flag or is not allowed on it (SACRED)."""
