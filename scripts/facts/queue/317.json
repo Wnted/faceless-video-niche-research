@@ -11,30 +11,36 @@
   {
    "text": "First, the beaches shrink. Merge seven equal round islands into one, and over 60 percent of the coastline is gone.",
    "visual": "aerial coastline beach",
+   "visual2": "island aerial",
    "label": "60% LESS COAST"
   },
   {
    "text": "Then the ice. In a NASA scientist's climate model, snow and ice cover about 9 percent of today's Earth.",
-   "visual": "antarctica ice sheet aerial",
+   "visual": "antarctica ice",
+   "visual2": "iceberg aerial",
    "label": "TODAY: 9%"
   },
   {
    "text": "Put one giant continent near the equator, 250 million years from now, and it drops to under 2 percent.",
-   "visual": "world map globe continents",
+   "visual": "globe spinning map",
+   "visual2": "desert dunes aerial",
    "label": "UNDER 2%"
   },
   {
    "text": "The Sun will be a little brighter by then. But there's also hardly any land near the poles to hold the snow.",
-   "visual": "melting glacier ice"
+   "visual": "melting glacier ice",
+   "visual2": "sun close up"
   },
   {
    "text": "Push most of the land up around the North Pole instead, and the snow piles up again. Ice covers up to 10 percent.",
    "visual": "snow covered land aerial",
+   "visual2": "ice sheet aerial",
    "label": "UP TO 10%"
   },
   {
    "text": "It happened before. Pangaea started breaking up about 180 million years ago. Next time, where the continents join decides if the ice survives.",
    "visual": "lava flow",
+   "visual2": "globe spinning map",
    "label": "PANGAEA"
   }
  ],

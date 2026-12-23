@@ -9,16 +9,19 @@
  "lines": [
   {
    "text": "Earth's spin is slowly braking. The Moon and the Sun keep tugging on it.",
-   "visual": "ocean tide waves"
+   "visual": "full moon ocean",
+   "visual2": "ocean tide waves"
   },
   {
    "text": "Old layers of rock still carry the rhythm of Earth's wobble. From that, scientists worked out a day 245 million years ago: about 22.6 hours.",
-   "visual": "rock layers cliff",
+   "visual": "rock layers canyon",
+   "visual2": "canyon strata aerial",
    "label": "22.6 HOURS"
   },
   {
    "text": "A year is about 8,766 hours. Split that into days that short, and you get about 388 of them.",
    "visual": "clock face close up",
+   "visual2": "clock ticking",
    "label": "388 DAYS"
   },
   {
