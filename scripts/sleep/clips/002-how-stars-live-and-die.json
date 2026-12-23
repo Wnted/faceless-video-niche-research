@@ -101,7 +101,8 @@
    "nasa:PIA01322",
    "nasa:GSFC_20171208_Archive_e002105",
    "pb:120381",
-   "pb:308739"
+   "pb:308739",
+   "nasa:PIA22089"
   ],
   "nebula": [
    "nasa:PIA05062",
@@ -239,12 +240,13 @@
    "nasa:hubble-uncovering-the-secrets-of-the-quintuplet-cluster_19779352405_o",
    "pb:18741",
    "nasa:GSFC_20171208_Archive_e000282",
-   "nasa:GSFC_20171208_Archive_e001789",
-   "nasa:PIA10372"
+   "nasa:GSFC_20171208_Archive_e001789"
   ],
   "pleiades": [
    "pb:394349",
-   "nasa:PIA09262"
+   "nasa:PIA09262",
+   "nasa:PIA09263",
+   "nasa:PIA13121"
   ],
   "herbig haro jet": [
    "nasa:potw1853a",
@@ -269,7 +271,6 @@
   "exoplanet": [
    "pb:211785",
    "pb:370137",
-   "nasa:PIA13347",
    "nasa:PIA21468",
    "nasa:PIA21751"
   ],
@@ -283,9 +284,7 @@
    "nasa:GSFC_20171208_Archive_e001017",
    "nasa:GSFC_20171208_Archive_e000191",
    "nasa:hubble-sees-a-youthful-cluster_20330747093_o",
-   "nasa:hubble-checks-out-a-home-for-old-stars_23521659649_o",
-   "nasa:PIA10372",
-   "nasa:PIA13125"
+   "nasa:hubble-checks-out-a-home-for-old-stars_23521659649_o"
   ],
   "sunlight meadow": [
    "pb:62390",
@@ -390,8 +389,8 @@
   ],
   "binary star": [
    "nasa:PIA22353",
-   "nasa:PIA17848",
-   "nasa:PIA09931",
+   "nasa:PIA09229",
+   "nasa:PIA16689",
    "nasa:PIA09219"
   ],
   "red giant star": [
@@ -570,6 +569,28 @@
    "pb:163990",
    "pb:169991",
    "pb:346395"
+  ],
+  "trappist planets": [
+   "nasa:PIA22093",
+   "nasa:PIA21751",
+   "nasa:PIA22097",
+   "nasa:PIA21468"
+  ],
+  "omega centauri": [
+   "nasa:PIA10372",
+   "nasa:PIA13125"
+  ],
+  "supernova 1987a": [
+   "nasa:GSFC_20171208_Archive_e001986",
+   "nasa:0400393",
+   "nasa:stsci-h-p1708c-m-2000x2000",
+   "nasa:GSFC_20171208_Archive_e001896"
+  ],
+  "kepler remnant": [
+   "nasa:PIA06908",
+   "nasa:PIA06907",
+   "nasa:PIA06910",
+   "nasa:PIA06909"
   ]
  },
  "clips": {
@@ -1516,13 +1537,6 @@
    "by": "Najart321",
    "page": "https://pixabay.com/videos/id-370137/"
   },
-  "nasa:PIA13347": {
-   "url": "https://images-assets.nasa.gov/image/PIA13347/PIA13347~large.jpg",
-   "sec": 0,
-   "by": "NASA/JPL-Caltech",
-   "page": "https://images.nasa.gov/details/PIA13347",
-   "title": "Before the Smashup Artist Concept"
-  },
   "nasa:PIA21468": {
    "url": "https://images-assets.nasa.gov/image/PIA21468/PIA21468~large.jpg",
    "sec": 0,
@@ -1952,20 +1966,6 @@
    "by": "NASA/JPL-Caltech",
    "page": "https://images.nasa.gov/details/PIA22353",
    "title": "Kepler Beyond Planets: Finding Exploding Stars (Type Ia Supernova from a White Dwarf Merger)"
-  },
-  "nasa:PIA17848": {
-   "url": "https://images-assets.nasa.gov/image/PIA17848/PIA17848~large.jpg",
-   "sec": 0,
-   "by": "NASA",
-   "page": "https://images.nasa.gov/details/PIA17848",
-   "title": "Star System Bonanza Illustration"
-  },
-  "nasa:PIA09931": {
-   "url": "https://images-assets.nasa.gov/image/PIA09931/PIA09931~large.jpg",
-   "sec": 0,
-   "by": "NASA/JPL-Caltech",
-   "page": "https://images.nasa.gov/details/PIA09931",
-   "title": "Birth of an Earth-like Planet Artist Xoncept"
   },
   "nasa:PIA09219": {
    "url": "https://images-assets.nasa.gov/image/PIA09219/PIA09219~large.jpg",
@@ -2567,6 +2567,83 @@
    "sec": 11,
    "by": "JoshuaWoroniecki",
    "page": "https://pixabay.com/videos/id-346395/"
+  },
+  "nasa:PIA22089": {
+   "url": "https://images-assets.nasa.gov/image/PIA22089/PIA22089~large.jpg",
+   "sec": 0,
+   "page": "https://images.nasa.gov/details/PIA22089",
+   "title": "Hubble Space Telescope,Spitzer Space Telescope",
+   "by": "NASA/ESA, F. Summers, G. Bacon, Z. Levay, J. DePasquale, L. Frattare, M. Robberto and M. Gennaro (STScI), and R. Hurt (Caltech/IPAC)"
+  },
+  "nasa:PIA09263": {
+   "url": "https://images-assets.nasa.gov/image/PIA09263/PIA09263~large.jpg",
+   "sec": 0,
+   "page": "https://images.nasa.gov/details/PIA09263",
+   "title": "The Seven Sisters Pose for Spitzer",
+   "by": "NASA/JPL-Caltech"
+  },
+  "nasa:PIA13121": {
+   "url": "https://images-assets.nasa.gov/image/PIA13121/PIA13121~large.jpg",
+   "sec": 0,
+   "page": "https://images.nasa.gov/details/PIA13121",
+   "title": "Seven Sisters Get WISE",
+   "by": "NASA/JPL-Caltech/UCLA"
+  },
+  "nasa:PIA09229": {
+   "url": "https://images-assets.nasa.gov/image/PIA09229/PIA09229~large.jpg",
+   "sec": 0,
+   "page": "https://images.nasa.gov/details/PIA09229",
+   "title": "Two Suns Raise Family of Planetary Bodies Artist Animation",
+   "by": "NASA/JPL-Caltech/Univ. of Ariz."
+  },
+  "nasa:PIA16689": {
+   "url": "https://images-assets.nasa.gov/image/PIA16689/PIA16689~large.jpg",
+   "sec": 0,
+   "page": "https://images.nasa.gov/details/PIA16689",
+   "title": "Artist Impression of Pulsating Object LRLL 54361",
+   "by": "NASA/ESA/JPL-Caltech"
+  },
+  "nasa:PIA22093": {
+   "url": "https://images-assets.nasa.gov/image/PIA22093/PIA22093~large.jpg",
+   "sec": 0,
+   "page": "https://images.nasa.gov/details/PIA22093",
+   "title": "TRAPPIST-1 Planet Lineup - Updated Feb. 2018",
+   "by": "NASA/JPL-Caltech"
+  },
+  "nasa:PIA22097": {
+   "url": "https://images-assets.nasa.gov/image/PIA22097/PIA22097~large.jpg",
+   "sec": 0,
+   "page": "https://images.nasa.gov/details/PIA22097",
+   "title": "Illustration of TRAPPIST-1 Planets as of Feb. 2018",
+   "by": "NASA/JPL-Caltech"
+  },
+  "nasa:GSFC_20171208_Archive_e001986": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001986/GSFC_20171208_Archive_e001986~large.jpg",
+   "sec": 0,
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001986",
+   "title": "New Hubble Observations of Supernova 1987A Trace Shock Wave",
+   "by": "GSFC"
+  },
+  "nasa:0400393": {
+   "url": "https://images-assets.nasa.gov/image/0400393/0400393~large.jpg",
+   "sec": 0,
+   "page": "https://images.nasa.gov/details/0400393",
+   "title": "History of Hubble Space Telescope (HST)",
+   "by": "MSFC"
+  },
+  "nasa:stsci-h-p1708c-m-2000x2000": {
+   "url": "https://images-assets.nasa.gov/image/stsci-h-p1708c-m-2000x2000/stsci-h-p1708c-m-2000x2000~large.jpg",
+   "sec": 0,
+   "page": "https://images.nasa.gov/details/stsci-h-p1708c-m-2000x2000",
+   "title": "The Dawn of a New Era for Supernova 1987A",
+   "by": "Space Telescope Science Institute Office of Public Outreach"
+  },
+  "nasa:PIA06909": {
+   "url": "https://images-assets.nasa.gov/image/PIA06909/PIA06909~large.jpg",
+   "sec": 0,
+   "page": "https://images.nasa.gov/details/PIA06909",
+   "title": "Kepler Supernova Remnant: A View from Hubble Space Telescope",
+   "by": "NASA/ESA/Johns Hopkins University"
   }
  },
  "avoid": [

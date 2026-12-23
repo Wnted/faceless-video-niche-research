@@ -46,7 +46,7 @@ The dust is finer still. Each grain is far smaller than a grain of sand, more li
 visuals: molecular cloud nebula, dark nebula
 But in some places, the gas gathers into vast, cold clouds. These are called molecular clouds, because in them, the atoms of hydrogen have joined into pairs, forming molecules. They can be many light years across, holding enough material to make thousands of stars. They are very cold, only about ten to twenty degrees above absolute zero, the coldest temperature possible. That is far colder than the coldest winter night anywhere on Earth.
 
-visuals: orion nebula, nebula
+visuals: orion nebula
 Some of these clouds can be seen in photographs taken by telescopes, glowing in soft reds, pinks and blues. We call them nebulae, from the Latin word for mist or cloud. One of the most famous is the Orion Nebula, which can be found below the three bright stars of Orion's belt. On a dark night, it can even be seen without a telescope, as a faint, fuzzy patch of light in the sword of the hunter. It lies about thirteen hundred light years away, and it is one of the closest places to us where many new stars are being born right now.
 
 visuals: red nebula, orion nebula
@@ -67,7 +67,7 @@ These pillars are slowly being worn away. Nearby, a group of young, very hot sta
 visuals: pillars of creation, eagle nebula
 At the very tips of the pillars are small, dense knots of gas. Some of these knots are places where new stars are forming, tucked away inside, shielded for now from the light around them. In 2022, the James Webb Space Telescope looked at the pillars again, and in its picture, the dusty columns became softer and more see through, with young red stars glowing like small embers along their edges.
 
-visuals: horsehead nebula, orion nebula
+visuals: horsehead nebula
 There are dark clouds closer to home as well. In the constellation of Orion, there is a small, dark shape against a glowing red background that looks very much like the head of a horse. It is called the Horsehead Nebula. It is a thick cloud of cold dust and gas, and we see its outline only because there is brighter gas behind it.
 
 visuals: milky way dark lanes, milky way timelapse
@@ -96,7 +96,7 @@ At that moment, a star is truly born. The energy from fusion pushes outward, bal
 visuals: brown dwarf, star field space
 Not every ball of gas becomes a star. If a collapsing clump is too small, with less than about eight percent of the mass of our sun, its center never grows hot enough for hydrogen fusion to begin. It glows faintly for a while and then slowly cools. These failed stars are called brown dwarfs. They are larger than the planet Jupiter in mass, but far smaller than a true star, quiet in between, never quite catching fire.
 
-visuals: pleiades, star cluster
+visuals: star cluster, pleiades
 Stars are rarely born alone. A single large cloud can give birth to hundreds or thousands of stars at roughly the same time, forming a cluster. The Pleiades, also called the Seven Sisters, is one such cluster, a small group of young blue stars that can be seen easily on winter evenings in the northern hemisphere.
 
 ## Young stars and their discs
@@ -131,8 +131,10 @@ Some star families are still easy to see. The Hyades, in the constellation of Ta
 visuals: globular cluster, star cluster
 There is another, very different kind of star family. Around the Milky Way, like bees around a hive, there are about one hundred and fifty globular clusters. Each one is a round, tightly packed ball of stars, holding hundreds of thousands, sometimes millions, of stars. They are some of the oldest things in the galaxy. Most of the stars in them are more than ten billion years old, formed when the Milky Way itself was young.
 
+visuals: omega centauri
 The largest of these is called Omega Centauri. It lies about seventeen thousand light years away, in the southern sky, and it holds roughly ten million stars. To the naked eye, it looks like a single fuzzy star. In a telescope, it opens up into a glittering swarm, so dense near the middle that the stars blend together into a soft, bright glow.
 
+visuals: globular cluster, star field space
 If you could live on a planet near the center of a globular cluster, the night would never be truly dark. The sky would be filled with thousands of bright stars, many of them brighter than any star we see from Earth, all of them old and calm, slowly moving around one another in the deep quiet between the galaxies.
 
 ## The long, quiet middle
@@ -191,7 +193,7 @@ Inside the smallest red dwarfs, the gas rises and sinks all the way from the cen
 
 Red dwarfs are not always peaceful. Many of them, especially when they are young, give off sudden flares, bursts of energy from their surface that can make the star brighten for minutes or hours. Over time, as they age, these flares become less frequent, and the stars settle into a calm, steady glow that can last far beyond any other kind of star.
 
-visuals: exoplanet, red dwarf star
+visuals: trappist planets
 About forty light years away, there is a small red dwarf called TRAPPIST one. In 2017, astronomers announced that it has seven planets, all of them roughly the size of the Earth, all circling very close to their small, dim star. Their years are very short, lasting from about a day and a half to about nineteen days. From the surface of one of them, the other planets would sometimes appear in the sky larger than the moon appears to us, drifting slowly across a deep red sky.
 
 visuals: star field space, night sky stars
@@ -290,7 +292,7 @@ These glowing shells are called planetary nebulae. The name is a little misleadi
 visuals: ring nebula, planetary nebula
 Planetary nebulae come in many shapes. Some are round rings, like the Ring Nebula in the constellation of Lyra. Some look like an hourglass, or a butterfly, or an eye. Their shapes may be caused by the star's spin, by magnetic fields, or by a companion star nearby.
 
-visuals: helix nebula, planetary nebula
+visuals: helix nebula
 One of the nearest planetary nebulae is the Helix Nebula, in the constellation of Aquarius, about six hundred and fifty light years away. In photographs, it looks like a great glowing eye, blue green at the center and red around the edges. Seen up close with large telescopes, its inner edge is lined with thousands of small knots of gas, like the soft trailing tails of comets, all pointing away from the dying star at the center.
 
 visuals: cat's eye nebula, planetary nebula
@@ -345,7 +347,7 @@ In less than a second, the core collapses. Then the outer layers come crashing i
 visuals: star field space, earth from space
 Most of the energy of a supernova is not carried away as light. It escapes as a flood of tiny, ghostly particles called neutrinos, which pass through almost anything, even whole planets, without stopping. Right now, as you rest, countless neutrinos from the sun are passing gently through your body, through the bed, and through the Earth beneath you, without touching anything at all.
 
-visuals: crab nebula, supernova remnant
+visuals: crab nebula
 In the year 1054, astronomers in China recorded a new star that appeared in the constellation we call Taurus. It was so bright that it could be seen during the day for weeks. Today, when we point a telescope at that spot, we see the Crab Nebula, the expanding cloud of gas left behind by that ancient explosion, still spreading outward almost a thousand years later.
 
 ## Guest stars
@@ -357,13 +359,13 @@ The brightest guest star in recorded history appeared in the spring of 1006, low
 visuals: old star map, night sky stars
 In November 1572, a young Danish astronomer named Tycho Brahe noticed a brilliant new star in the constellation of Cassiopeia. In those days, many people believed that the heavens beyond the moon were perfect and unchanging. Tycho measured the new star carefully, night after night, and showed that it did not move against the other stars the way something close to Earth would. It was truly far away, among the stars, which meant that the heavens could change after all.
 
-visuals: supernova remnant, milky way timelapse
+visuals: kepler remnant, milky way timelapse
 Only thirty two years later, in 1604, another guest star appeared, this time in the constellation of Ophiuchus. It was studied by the astronomer Johannes Kepler. It is the last supernova in our own galaxy that people are known to have seen with their own eyes.
 
 visuals: binary star, galaxy
 Not every supernova comes from a single great star. The supernova Tycho saw came from a white dwarf in a close pair of stars. As the white dwarf slowly drew gas from its companion, it grew heavier and heavier, until it neared that limit Chandrasekhar had worked out. Then it exploded completely, leaving nothing behind. Because explosions like these all reach roughly the same brightness, astronomers use them to measure the distances to faraway galaxies. In 1998, using them, two teams of scientists found that the expansion of the universe is speeding up, a discovery that was later honored with a Nobel Prize.
 
-visuals: magellanic cloud, supernova
+visuals: magellanic cloud, supernova 1987a
 In February 1987, a supernova appeared in the Large Magellanic Cloud, a small galaxy close to our own, about one hundred and sixty eight thousand light years away. It was the nearest supernova seen since the invention of the telescope. A few hours before the star began to brighten, detectors deep underground in Japan and the United States caught a small burst of neutrinos from it, about two dozen in all, the first ever recorded from beyond our solar system.
 
 visuals: orion constellation, betelgeuse
@@ -398,8 +400,11 @@ New stars are still being born in our galaxy tonight. But the Milky Way is no lo
 
 Our sun, with all its planets, travels around the center of the galaxy at about two hundred and thirty kilometers every second. Even at that speed, one full circle takes about two hundred and thirty million years. The last time the solar system was at this point in its journey, the first dinosaurs were only beginning to appear on Earth.
 
-visuals: andromeda galaxy, galaxies
-Our nearest large neighbor galaxy, the Andromeda Galaxy, is about two and a half million light years away, and it is slowly coming closer. On a very dark autumn night, it can be seen without a telescope, as a small, soft smudge of light. That faint glow is the light of hundreds of billions of stars, and the light reaching your eyes from it left those stars long before anyone like us walked the Earth. For a long time, it was thought certain that Andromeda and the Milky Way would one day merge. More recent studies suggest that it is far from certain, and that it may or may not happen over the next several billion years. If it does, the stars themselves are so far apart that they will almost never collide. The two galaxies would simply pass through each other, slowly mingling into one.
+visuals: andromeda galaxy
+Our nearest large neighbor galaxy, the Andromeda Galaxy, is about two and a half million light years away, and it is slowly coming closer. On a very dark autumn night, it can be seen without a telescope, as a small, soft smudge of light. That faint glow is the light of hundreds of billions of stars, and the light reaching your eyes from it left those stars long before anyone like us walked the Earth. For a long time, it was thought certain that Andromeda and the Milky Way would one day merge. More recent studies suggest that it is far from certain, and that it may or may not happen over the next several billion years.
+
+visuals: galaxies
+If it does, the stars themselves are so far apart that they will almost never collide. The two galaxies would simply pass through each other, slowly mingling into one.
 
 visuals: star field space, glowing embers
 Far, far into the future, the gas between the stars will slowly be used up. Fewer and fewer new stars will form. The great bright stars will have ended their short lives, and stars like the sun will have become white dwarfs. The sky will be lit more and more by the small red dwarfs, the patient ones, still glowing softly long after all the others have gone.
