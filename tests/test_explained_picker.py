@@ -74,8 +74,8 @@ def test_parked_scripts_are_out_of_the_queue():
 def script(**kw):
     line = {"text": "word " * 32, "visual": "sky"}
     return {"id": "019", "topic": "space", "title": "What Would Kill You First on Every Planet?", "hook": "word " * 30, "thumb_text": "15 Seconds Left",
-            "chapters": [{"heading": "h", "lines": [line] * 9} for _ in range(6)], "sources": ["a", "b"],
-            "insight": {"chapter": 5, "line": 9, "math": "63 / 6.36 = 9.9"}, **kw}
+            "chapters": [{"heading": "h", "lines": [line] * 8} for _ in range(6)], "sources": ["a", "b"],
+            "insight": {"chapter": 5, "line": 8, "math": "63 / 6.36 = 9.9"}, **kw}
 
 
 @pytest.mark.parametrize("change,err", [
@@ -84,7 +84,7 @@ def script(**kw):
     ({"insight": None}, "needs an insight"), ({"insight": {"chapter": 7, "line": 1, "math": "1 = 1"}}, "does not exist"),
     ({"insight": {"chapter": 0, "line": 1, "math": "1 = 1"}}, "does not exist"), ({"insight": {"chapter": 1, "line": 1, "math": "because"}}, "math"),
     ({"order": "10"}, "order must be"), ({"post_from": "soon"}, "post_from / post_until"), ({"post_from": "2027-03-02", "post_until": "2027-03-01"}, "after post_until"),
-    ({"chapters": [{"heading": "h", "lines": [{"text": "word " * 32, "visual": "sky"}] * 11}] + [{"heading": "h", "lines": [{"text": "word " * 32, "visual": "sky"}] * 10}] * 4}, "chapter 1 has 352 words"),
+    ({"chapters": [{"heading": "h", "lines": [{"text": "word " * 32, "visual": "sky"}] * 11}] + [{"heading": "h", "lines": [{"text": "word " * 32, "visual": "sky"}] * 10}] * 4}, "chapter 1 has 382 words"),
     ({"length_test": True}, "words (want 3000-4300)")])
 def test_checker_rules(tmp_path, change, err):
     f = tmp_path / "019.json"; f.write_text(json.dumps(script(**change)))

@@ -46,7 +46,12 @@
      "text": "Most of the time, the rebuild is close enough. But sometimes it is not even close. And you cannot tell the difference from the inside.",
      "visual": "foggy road",
      "visual2": "blurred city"
-    },
+    }
+   ]
+  },
+  {
+   "heading": "The war of the ghosts",
+   "lines": [
     {
      "text": "The first person to show this clearly was a British psychologist named Frederic Bartlett.",
      "visual": "library books",
