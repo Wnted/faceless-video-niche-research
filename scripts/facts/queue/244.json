@@ -4,11 +4,11 @@
  "order": 249,
  "title": "What If You Ate a Spoonful of Nutmeg?",
  "hook": "A spoonful of nutmeg can make you hallucinate.",
- "hook_text": "ONE SPOONFUL",
+ "hook_text": "NUTMEG CAN MAKE YOU HALLUCINATE",
  "pattern": "what_if",
  "hook_visual": "ground nutmeg spoon",
  "hook_clips": [
-  "pb:312400"
+  "pb:20524"
  ],
  "claim": "Around one tablespoon of nutmeg can make you hallucinate",
  "lines": [
@@ -47,10 +47,10 @@
    "text": "Then come a pounding heart, a feeling of doom, and sometimes hallucinations. People end up in the emergency room.",
    "visual": "dizzy person",
    "clips": [
-    "pb:312400",
     "pb:27385",
-    "pb:40353",
-    "pb:7013"
+    "pb:17141",
+    "pb:7013",
+    "pb:40353"
    ]
   },
   {

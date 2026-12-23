@@ -3,11 +3,11 @@
  "topic": "the human body and everyday science",
  "title": "What If You Ate Raw Kidney Beans?",
  "hook": "Just four or five raw kidney beans can make you sick.",
- "hook_text": "4 RAW BEANS",
+ "hook_text": "4 RAW KIDNEY BEANS = SICK",
  "pattern": "what_if",
  "hook_visual": "raw kidney beans",
  "hook_clips": [
-  "pb:168342"
+  "pb:149713"
  ],
  "claim": "As few as four or five raw red kidney beans can make you sick",
  "lines": [
@@ -58,10 +58,11 @@
    "visual": "slow cooker",
    "clips": [
     "pb:267",
-    "pb:146",
-    "pb:24473"
+    "pb:1036",
+    "pb:62150"
    ],
-   "label": "SLOW COOKER"
+   "label": "SLOW COOKER",
+   "needs_visual": "No slow cooker or pot of beans in three searches; meat or vegetable stews would show the wrong food; neutral pots pinned instead"
   },
   {
    "text": "So soak them for at least five hours, pour that water out, and boil them for at least 30 minutes.",
