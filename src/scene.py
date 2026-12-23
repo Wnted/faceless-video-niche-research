@@ -23,21 +23,26 @@ def sentences(text):
     return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
 
 
-def still(visual, tmp, used, rng, n, clips=None):
+def still(visual, tmp, used, rng, n, clips=None, prev=None, budget=None):
     """Blurred, darkened 1920x1080 frame of a stock clip: the line's pinned `clips` (clip_source.py), else a search for
-    `visual`; gradient if no clip. LAST_PICK = (clip, how) for the log."""
-    global LAST_PICK
-    LAST_PICK = (None, "gradient")
+    `visual`; gradient if no clip. A searched clip that is near-black or looks like the one before (`prev`, a CS.look) is
+    picked again while `budget` lasts. LAST_PICK = (clip, how) for the log, LAST_LOOK = (its look, warning or None)."""
+    global LAST_PICK, LAST_LOOK
+    LAST_PICK, LAST_LOOK = (None, "gradient"), (None, None)
     try:
         clip = CS.pinned(clips, 6, tmp, used, True, reuse=True); how = "pinned"
-        if not clip: clip, how = facts.pexels_clip(visual, 6, tmp, used, rng, landscape=True), "searched"
+        search = lambda: facts.pexels_clip(visual, 6, tmp, used, rng, landscape=True)
+        if clip: lk = CS.look(clip, True); warn = CS.fault(lk, prev)  # a pinned clip is only reported
+        else:
+            clip, how = search(), "searched"
+            if clip: clip, lk, warn = CS.vet(clip, prev, search, budget if budget is not None else [0], True)
         if clip:
             fp = Path(tmp) / f"still{n}.jpg"
             for at in ("2", "0"):  # a pinned clip can be shorter than 2 s
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", at, "-i", str(clip), "-frames:v", "1",
                                 "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", str(fp)], check=True, timeout=90)
                 if fp.exists(): break
-            im = Image.open(fp).convert("RGB"); LAST_PICK = (clip, how)
+            im = Image.open(fp).convert("RGB"); LAST_PICK, LAST_LOOK = (clip, how), (lk, warn)
             return Image.blend(im.filter(ImageFilter.GaussianBlur(6)), Image.new("RGB", (W, H)), 0.35), fp
     except Exception as e:
         print("scene still failed:", visual, str(e)[:120])
@@ -73,11 +78,11 @@ def build(script, voice, out_path, tts, seed, heading=None):
     segs = [(script["hook"], script["lines"][0]["visual"], bool(heading), CS.hook_clips(script))]
     segs += [(s, l["visual"], False, l.get("clips")) for l in script["lines"] for s in sentences(l["text"])]
     audio, frames, t, since, bg, first = [], [], 0.0, STILL_S, None, None
-    rows, CS.CONTEXT["script"] = [], script
+    rows, CS.CONTEXT["script"], prev, budget = [], script, None, [CS.REPICK_BUDGET]
     for n, (text, visual, is_head, clips) in enumerate(segs):
         if since >= STILL_S or bg is None:
-            bg, fp = still(visual, tmp, used, rng, n, clips); since = 0.0; first = first or fp
-            rows.append(CS.row(*LAST_PICK, text, t, visual))
+            bg, fp = still(visual, tmp, used, rng, n, clips, prev, budget); since = 0.0; first = first or fp
+            prev = LAST_LOOK[0] or prev; rows.append(CS.row(*LAST_PICK, text, t, visual, LAST_LOOK[1]))
         a = tts(text, voice); d = len(a) / R.SR
         audio.append((t, a)); words = text.split()
         starts = word_times(words, d) + [d + GAP]
@@ -107,5 +112,5 @@ def build(script, voice, out_path, tts, seed, heading=None):
     return total
 
 
-LAST_PICK = (None, "gradient")
+LAST_PICK, LAST_LOOK = (None, "gradient"), (None, None)
 LAST_FRAME = None  # clean (unblurred) first still of the last build(), for the thumbnail

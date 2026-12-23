@@ -30,7 +30,8 @@ TO ADD A PROVIDER write the module named above with
 LOG  state/clips_<channel>.json, a list with one entry per video:
       {"id", "script", "created", "first": spec of the first clip, "clips": [{spec, how, line, creator, url, query, t, ...}]}
       how = pinned | searched | 3d | gradient. The newest FULL videos keep "clips"; older ones only keep "ids".
-  A search skips every id in the channel's last RECENT videos (if nothing else is left: the one used longest ago),
+  A search skips every id in the channel's last RECENT videos (if no other clip fits the words as well: the one used
+  longest ago, marked "repeat" in the log, because a repeated clip is a smaller fault than a wrong picture),
   every id in data/clip_bans.json and every clip whose tags say it is AI-generated.
 """
 import datetime as dt
@@ -50,12 +51,14 @@ DARK = 14.5          # mean brightness (0-255) below this AND ...
 PEAK = 100.0         # ... the brightest 3% below this = dark. The 9 unreadable stills had 0.2-14.3 and 2-89; Saturn on black,
                      # which reads fine, has a mean of only 13-17 but a peak of 139-183
 SAME = 7.0           # mean difference (0-255) of two 24x24 grey pictures. Closest pair of DIFFERENT clips: 11.3
+LIFT = 80.0          # space clips with a mean below this are brightened; daylight, ice and cloud clips would lose their highlights
 MAX_REPICK = 2       # extra searches per cut
 REPICK_BUDGET = 2    # extra searches per build(): each costs ~2 s, a Short may take at most 25% longer than before
 
 NOTES = {}     # spec -> {"creator", "url", "title", "source"}
 PATHS = {}     # str(path) -> spec
 CONTEXT = {"script": None}
+REPEATS = set()  # specs a search had to take although the channel used them recently
 SOURCES = []   # credit names used by this process (one process = one video), in order
 
 
@@ -188,7 +191,8 @@ def pinned(clips, seconds, tmp, used, landscape, reuse=False):
 
 def hook_clips(script):
     ls = script.get("lines") or [{}]
-    own = specs(script.get("hook_clips")) or specs(ls[0].get("hook_clips"))
+    # long-forms copy only facts.hook_visual(script), a string that carries the pins of the script it came from
+    own = specs(script.get("hook_clips")) or specs(ls[0].get("hook_clips")) or specs(getattr(script.get("hook_visual"), "clips", None))
     return own or ([] if str(script.get("hook_visual") or "").strip() else specs(ls[0].get("clips")))
 
 
@@ -219,15 +223,19 @@ def bans():
     return {str(k): str(v) for k, v in b.items()} if isinstance(b, dict) else {str(k): "" for k in b}
 
 
-def choose(items, spec_fn, rng, top=6):
+def choose(items, spec_fn, rng, top=6, prefer=None):
     """One of the first `top` search results that is allowed: not banned, and not in the channel's last RECENT videos.
-    If all of them were used recently: the one used longest ago (a repeat beats an empty background). None if none."""
+    prefer(item) = nice to have (the right orientation); a fresh clip without it beats a repeat with it.
+    `items` must all fit the words equally well: if all were used recently, the one used longest ago is shown again
+    (better than a clip that fits worse, or an empty background). None if nothing is left."""
     ban = bans(); items = [i for i in items if spec_fn(i) not in ban]
     if not items: return None
     seen = recent()
     fresh = [i for i in items if spec_fn(i) not in seen]
-    if fresh: return rng.choice(fresh[:top])
-    return min(items, key=lambda i: seen[spec_fn(i)])
+    if fresh: return rng.choice(([i for i in fresh if prefer(i)] if prefer else [])[:top] or fresh[:top])
+    old = min(items, key=lambda i: seen[spec_fn(i)]); REPEATS.add(spec_fn(old))
+    print("clip repeated, no other fits as well:", spec_fn(old))
+    return old
 
 
 # ---------- picture checks (warnings only) ----------
@@ -276,12 +284,14 @@ def vet(clip, prev, search, budget, landscape=False):
     return best
 
 
-def space_grade(grade, topic):
-    """Space footage is dark already: lift it instead of darkening it further (black stays black, gamma raises the mids)."""
-    if "space" not in str(topic or "").lower() or not str(grade).startswith("eq="): return grade
-    kv = dict(p.split("=") for p in grade[3:].split(":"))
+def space_grade(grade, topic, lk=None):
+    """Space footage is dark already: lift it instead of darkening it further (black stays black, gamma raises the mids).
+    lk = look() of the clip: one that is bright anyway keeps the normal grade. Filters after the eq are left alone."""
+    if "space" not in str(topic or "").lower() or not str(grade).startswith("eq=") or (lk and lk[0] >= LIFT): return grade
+    eq, comma, rest = grade.partition(",")
+    kv = dict(p.split("=") for p in eq[3:].split(":"))
     kv["brightness"] = f"{max(0.0, float(kv.get('brightness', 0))):.3f}"; kv.setdefault("gamma", "1.2")
-    return "eq=" + ":".join(f"{k}={v}" for k, v in kv.items())
+    return "eq=" + ":".join(f"{k}={v}" for k, v in kv.items()) + comma + rest
 
 
 # ---------- log ----------
@@ -357,6 +367,7 @@ def row(clip, how, line, t, query=None, warn=None):
     r = {"spec": s, "how": how, "line": " ".join(str(line).split())[:220], "t": round(t, 2), "creator": n.get("creator", ""), "url": n.get("url", "")}
     if n.get("title"): r["shows"] = n["title"][:90]
     if how == "searched": r["query"] = query
+    if how == "searched" and s in REPEATS: r["repeat"] = True
     if warn: r["warn"] = warn
     return r
 

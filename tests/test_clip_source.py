@@ -51,6 +51,7 @@ def stock(tmp_path_factory):
 def world(tmp_path, monkeypatch, stock):
     monkeypatch.setattr(CS, "STATE", tmp_path / "state"); monkeypatch.setattr(CS, "BANS", tmp_path / "bans.json")
     for d in ("NOTES", "PATHS"): monkeypatch.setattr(CS, d, {})
+    monkeypatch.setattr(CS, "REPEATS", set())
     monkeypatch.setattr(CS, "SOURCES", []); monkeypatch.setattr(CS, "_run", {})
     monkeypatch.setattr(sys, "argv", ["make_video.py", "--channel", "facts"]); monkeypatch.delenv("CLIP_CHANNEL", raising=False)
     monkeypatch.setenv("PEXELS_API_KEY", "k"); monkeypatch.delenv("PIXABAY_API_KEY", raising=False)
@@ -171,6 +172,21 @@ def test_hook_pins(world):
     assert [x["spec"] for x in log[-1]["clips"]][:2] == ["px:1", "px:1"] and log[-1]["clips"][1]["warn"] == "same"
 
 
+def test_hook_pins_survive_a_long_form_that_copies_only_the_search_text(world):
+    world(search=[4]); src = script(); src["hook_clips"] = ["px:3", "px:2"]
+    sc = script(); sc["hook_visual"] = facts.hook_visual(src)                            # as longform_facts.cold_open does
+    assert CS.hook_clips(sc) == ["px:3", "px:2"] and CS.hook_clips({**sc, "hook_visual": "cat"}) == []
+    _, log = build(world, sc); assert log[-1]["first"] == "px:3" and log[-1]["clips"][0]["how"] == "pinned"
+
+
+def test_only_dark_space_clips_are_lifted(world, monkeypatch):
+    world(search=[1, 2, 3]); looks = iter([(30.0, np.zeros((24, 24)), 200.0), (150.0, np.full((24, 24), 90), 250.0), (30.0, np.zeros((24, 24)), 200.0)])
+    monkeypatch.setattr(CS, "look", lambda *a: next(looks)); got = []; real = CS.space_grade
+    monkeypatch.setattr(CS, "space_grade", lambda *a: got.append(real(*a)) or got[-1])
+    build(world, {**script(), "topic": "space"})
+    assert ["gamma=1.2" in g for g in got] == [True, False, True]
+
+
 def test_build_without_keys(world, monkeypatch):
     w = world(); monkeypatch.delenv("PEXELS_API_KEY")
     _, log = build(world, script(clips=["px:1", "nasa:x"]))
@@ -229,6 +245,29 @@ def test_all_used_recently_takes_the_oldest(world):
     assert CS.spec_of(find()) == "px:2"
 
 
+def pixabay(monkeypatch, clips, query="planet uranus"):
+    """Which clip facts._pixabay takes; clips = [(id, tags, portrait)]."""
+    hits = [{"id": i, "duration": 9, "tags": t, "videos": {"medium": {"url": f"file:{i}", "width": 9 if p else 16, "height": 16 if p else 9}}} for i, t, p in clips]
+    monkeypatch.setattr(CS.requests, "get", lambda url, **k: Resp({"hits": hits}))
+    monkeypatch.setattr(facts, "_download", lambda url, tmp, used: Path(tmp) / url.replace(":", "-"))
+    return {CS.spec_of(facts._pixabay(query, 3, CS.STATE.parent, set(), random.Random(s), False, "k")) for s in range(12)}
+
+
+def test_pixabay_never_takes_a_worse_match_to_avoid_a_repeat(world, monkeypatch):
+    world(); good = [(1, "planet, uranus", False), (2, "uranus, planet", False)]; bad = [(3, "planet, space", True), (4, "ocean", True)]
+    assert pixabay(monkeypatch, bad + good) == {"pb:1", "pb:2"}
+    history(1, ["pb:1"], old=1); assert pixabay(monkeypatch, bad + good) == {"pb:2"}     # skips the recent one inside the best tier
+    history(1, ["pb:2"], old=1); CS.log_path("facts").write_text(json.dumps([{"id": "a", "ids": ["pb:2"]}, {"id": "b", "ids": ["pb:1"]}]))
+    assert pixabay(monkeypatch, bad + good) == {"pb:2"} and "pb:2" in CS.REPEATS         # all used: the oldest, never pb:3
+    p = CS.register("x.mp4", "pb:2"); assert CS.row(p, "searched", "l", 0, "q")["repeat"] and "repeat" not in CS.row(p, "pinned", "l", 0)
+
+
+def test_pixabay_prefers_portrait_but_fresh_first(world, monkeypatch):
+    world(); c = [(1, "planet, uranus", True), (2, "planet, uranus", False)]
+    assert pixabay(monkeypatch, c) == {"pb:1"}
+    history(1, ["pb:1"], old=1); assert pixabay(monkeypatch, c) == {"pb:2"}
+
+
 def test_ban_list(world):
     world(search=[1, 2]); CS.BANS.write_text(json.dumps({"bans": {"px:1": "wrong planet"}}))
     assert {CS.spec_of(find(random.Random(i))) for i in range(8)} == {"px:2"}
@@ -265,6 +304,9 @@ def test_log_one_entry_per_longform_and_compacts(world, monkeypatch, tmp_path):
 def test_space_grade():
     g = CS.space_grade("eq=brightness=-0.06:saturation=1.15", "space, Earth and extreme nature")
     assert "brightness=0.000" in g and "gamma=1.2" in g and "saturation=1.15" in g
+    assert CS.space_grade("eq=brightness=-0.06,vignette=PI/5", "space") == "eq=brightness=0.000:gamma=1.2,vignette=PI/5"
+    lk = lambda v: (v, None, 200.0)                                                     # a bright clip is not lifted
+    assert CS.space_grade("eq=brightness=-0.06", "space", lk(150.0)) == "eq=brightness=-0.06" and "gamma" in CS.space_grade("eq=brightness=-0.06", "space", lk(30.0))
     assert CS.space_grade("eq=brightness=-0.06", "food") == "eq=brightness=-0.06" and "gamma=1.2" in facts._jitter(g, random.Random(1))
 
 
@@ -278,6 +320,16 @@ def test_scene_still_uses_pin_then_search(world):
     assert CS.spec_of(scene.LAST_PICK[0]) == "px:2" and scene.LAST_PICK[1] == "searched"
     scene.still("dog", world.tmp, {("px", 2)}, random.Random(1), 2)
     assert scene.LAST_PICK == (None, "gradient")
+
+
+def test_scene_still_repicks_dark_and_reports_pins(world, monkeypatch):
+    world(search=[9, 2]); monkeypatch.setattr(CS, "choose", lambda items, *a, **k: items[0] if items else None)
+    b = [2]; scene.still("dog", world.tmp, set(), random.Random(1), 0, None, None, b)
+    assert CS.spec_of(scene.LAST_PICK[0]) == "px:2" and scene.LAST_LOOK[1] is None and b == [1]
+    scene.still("dog", world.tmp, set(), random.Random(1), 1, None, None, [0])
+    assert CS.spec_of(scene.LAST_PICK[0]) == "px:9" and scene.LAST_LOOK[1] == "dark"     # no searches left: kept, only a warning
+    scene.still("dog", world.tmp, set(), random.Random(1), 2, ["px:9"], None, [2])
+    assert scene.LAST_PICK[1] == "pinned" and scene.LAST_LOOK[1] == "dark"
 
 
 # ---------- tools/clip_candidates.py ----------

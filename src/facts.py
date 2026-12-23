@@ -25,14 +25,15 @@ STYLES_PSYCH = [((190, 130, 255), (20, 0, 40)), ((0, 220, 255), (0, 15, 35)), ((
 
 
 class Visual(str):
-    """A search text that also knows the exact clip pinned for it (guard.py compares that id, not the words)."""
-    spec = None
+    """A search text that also knows the exact clips pinned for it: `spec` is the first (guard.py compares that id, not the
+    words), `clips` all of them (a long-form that copies only this text still opens on the pinned clip)."""
+    spec, clips = None, ()
 
 
 def hook_visual(script):
     """Sound-off first frame: the hook clip shows the hook's claim (hook_visual), else the first line's visual."""
     v = Visual((script.get("hook_visual") or "").strip() or script["lines"][0]["visual"])
-    v.spec = next(iter(CS.hook_clips(script)), None)
+    v.clips = CS.hook_clips(script); v.spec = next(iter(v.clips), None)
     return v
 
 
@@ -128,15 +129,12 @@ def _pixabay(query, dur, tmp, used, rng, landscape, key):
     hits = [h for h in r.get("hits", []) if ("pb", h["id"]) not in used and h.get("duration", 0) >= min(dur, 4)
             and not CS.unfit(h.get("tags"), h.get("isAiGenerated")) and f"pb:{h['id']}" not in CS.bans()]
     if not hits: return None
-    seen = CS.recent(); hits = [h for h in hits if f"pb:{h['id']}" not in seen] or hits
     def portrait(h): v = h["videos"].get("large") or h["videos"]["medium"]; return v.get("height", 0) > v.get("width", 1)
     words = {w for w in query.lower().split() if len(w) > 2}
     def match(h): return len(words & {w for t in h.get("tags", "").lower().split(",") for w in t.split()})
     hits.sort(key=match, reverse=True)  # QA #4: clips tagged with the query's words first, so the clip shows what the line says
     best = match(hits[0]); hits = [h for h in hits if match(h) == best] if best else hits
-    pref = [h for h in hits if portrait(h) != landscape]
-    h = CS.choose(pref or hits, lambda h: f"pb:{h['id']}", rng)
-    if not h: return None
+    h = CS.choose(hits, lambda h: f"pb:{h['id']}", rng, prefer=lambda h: portrait(h) != landscape)  # never a worse match just to avoid a repeat
     used.add(("pb", h["id"])); CS.note_pb(h)
     for size in ("medium", "small", "large"):  # medium = 1080p; large is often 4K and ten 4K decoders OOM the runner
         v = h["videos"].get(size) or {}
@@ -355,7 +353,6 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     vr = random.Random(f"look{seed}")  # separate stream: anti-template variety never shifts clip picks
     cap_look, hook_look = looks(seed); vr.randrange(3); vr.randrange(3); cap_pos = vr.uniform(0.55, 0.65)
     cut_len = vr.choice((2.4, 3.0, 3.6)); pan = vr.choice((0.0, 0.0, -0.15, 0.15))  # cut length (s), horizontal zoom anchor
-    if not fast: grade = CS.space_grade(grade, script.get("topic"))  # sleep episodes stay dim on purpose
     grade = _jitter(grade, vr)
     tmp = tempfile.mkdtemp()
     segs = [{"text": script["hook"], "say": script.get("hook_say"), "visual": str(hook_visual(script)), "clips": CS.hook_clips(script), "kind": "hook"}]
@@ -398,7 +395,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         queries = [s["visual"], s.get("visual2") or s["visual"], s["visual"]]
         queries += [s["visual"]] * max(0, n - len(queries))
         for pi in range(n):
-            pd = dur / n; clip = None; how, query, warn = "gradient", queries[pi], None
+            pd = dur / n; clip = lk = None; how, query, warn = "gradient", queries[pi], None
             if pi == 0 and si in LAST_3D:
                 cap = min(B3D_BUDGET, B3D_LAND_LEFT) if land else B3D_BUDGET
                 if b3d_spent < cap:
@@ -431,11 +428,12 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
                 bg = Path(tmp) / f"bg{k}.png"; R.gradient((20, 20, 40), (60, 30, 90), np.random.default_rng(k)).save(bg)
                 inputs += ["-loop", "1", "-t", f"{pd:.3f}", "-i", str(bg)]
             LAST_CLIPS.append(CS.row(clip, how, s["text"], s["start"] + pi * pd, query, warn))
+            g = grade if fast or not clip else CS.space_grade(grade, script.get("topic"), lk)  # dark space clips only; sleep stays dim
             frames = int(pd * 30) + 1; rate = 0.0006 * rng.uniform(0.8, 1.3)
             if fast: rate *= 0.5  # longer cuts: same total drift, calmer
             z = f"1+{rate:.5f}*on" if rng.random() < 0.6 else f"{1 + rate * frames:.4f}-{rate:.5f}*on"  # zoom in or out
             filters.append(f"[{k}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
-                           f"setsar=1,{grade},scale=out_range=tv,trim=duration={pd:.3f},setpts=PTS-STARTPTS,"
+                           f"setsar=1,{g},scale=out_range=tv,trim=duration={pd:.3f},setpts=PTS-STARTPTS,"
                            + ("" if fast else f"scale={2 * W}:{2 * H},")
                            + f"zoompan=z='{z}':x='iw/2-iw/zoom/2+{pan}*iw*(1-1/zoom)':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps=30,"
                            f"setsar=1[v{k}]")
