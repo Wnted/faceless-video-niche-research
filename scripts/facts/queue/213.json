@@ -1,0 +1,86 @@
+{
+ "id": "213",
+ "topic": "everyday objects and technology",
+ "title": "Why Are Lighthouse Lenses Covered in Rings?",
+ "hook": "A lighthouse lens is a giant magnifying glass cut into rings.",
+ "hook_text": "A LENS CUT INTO RINGS",
+ "pattern": "fix_chain",
+ "hook_visual": "lighthouse lens",
+ "claim": "A lighthouse lens is a magnifying glass cut into rings",
+ "lines": [
+  {
+   "text": "Old lighthouses used polished mirrors. They threw back only about half of the light.",
+   "visual": "old lighthouse lamp",
+   "label": "HALF THE LIGHT"
+  },
+  {
+   "text": "England tried big glass lenses instead. They did little, probably because the glass was so thick.",
+   "visual": "thick magnifying glass"
+  },
+  {
+   "text": "So French physicist Augustin Fresnel cut the lens into thin rings, made one by one. Each ring is curved to bend the light the same way.",
+   "visual": "fresnel lens",
+   "label": "FRESNEL"
+  },
+  {
+   "text": "Now nine tenths of the light got through.",
+   "visual": "light through prism",
+   "label": "90%"
+  },
+  {
+   "text": "In a test in 1821, one lens could be seen with the naked eye from 50 miles away.",
+   "visual": "lighthouse beam at night",
+   "label": "50 MILES"
+  },
+  {
+   "text": "At sea, Earth itself gets in the way first. To be seen that far, the lamp would have to sit about 1,400 feet up.",
+   "visual": "ocean horizon",
+   "label": "EARTH'S CURVE"
+  },
+  {
+   "text": "The first big one was lit in July 1823, at Cordouan lighthouse in France. And lighthouse lenses have worn rings ever since.",
+   "visual": "old stone lighthouse sea",
+   "label": "1823"
+  }
+ ],
+ "insight": {
+  "line": 6,
+  "math": "Horizon with normal air bending: distance in km = 3.86 x sqrt(height in m). 50 miles = 80.5 km, so height = (80.5 / 3.86)^2 = 435 m = 1,427 feet, for an eye at sea level."
+ },
+ "question": {
+  "text": "Which fix was smarter?",
+  "a": "Better mirrors",
+  "b": "Thin rings"
+ },
+ "sources": [
+  {
+   "name": "Duleau 1828, obituary for Augustin Fresnel, annotated translation by G. Putland",
+   "url": "https://arxiv.org/pdf/2603.02821",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened",
+  "changed": [
+   "'only half the light got through' was about mirrors, not thick lenses: corrected",
+   "'more than 20 miles at Cordouan' -> the 1821 test at 50 miles, as in the opened source",
+   "horizon check redone for 50 miles (the 67 m tower height was not opened)",
+   "12 feet tall lens cut (only Wikipedia could be opened)"
+  ],
+  "changed_pass_1": [
+   "'1822', 'the glass inside does nothing', tarnished mirrors and traffic lights dropped, not confirmed",
+   "horizon check added"
+  ]
+ }
+}

@@ -41,37 +41,40 @@
  ],
  "insight": {
   "line": 3,
-  "math": "Black hole width: 2 x 2GM/c squared = 2 x 2.95 km = 5.9 km = 3.7 miles. Seen from 149.6 million km: 5.9 / 149,600,000 = 0.0000000395. A penny is 19.05 mm wide: 0.01905 m / 0.0000000395 = 482,000 m = 300 miles."
+  "math": "Black hole width: 2 x 2GM/c squared = 4 x 1.327e20 / (2.998e8 squared) = 5,906 m = 5.9 km = 3.7 miles. Seen from 149.6 million km: 5.9 / 149,600,000 = 0.0000000395. A penny is 19.05 mm wide: 0.01905 m / 0.0000000395 = 482,000 m = 300 miles.",
+  "also": [
+   0
+  ]
  },
  "sources": [
   {
    "name": "NASA, 10 questions you might have about black holes",
    "url": "https://science.nasa.gov/universe/10-questions-you-might-have-about-black-holes/",
    "lines": [
-    0,
     1,
+    4,
     5,
     6
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
    "name": "NASA, What is a black hole? (grades 5-8)",
-   "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-black-hole-grades-5-8/",
+   "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-black-hole/",
    "lines": [
     1,
     5,
     6
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
    "name": "NASA, Why the Sun won't become a black hole",
-   "url": "https://www.nasa.gov/image-article/why-sun-wont-become-black-hole",
+   "url": "https://www.nasa.gov/image-article/why-sun-wont-become-black-hole/",
    "lines": [
     6
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
    "name": "NASA, Voyager 1: What is a light-day?",
@@ -79,33 +82,34 @@
    "lines": [
     2
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "Caltech Cool Cosmos, Why do stars only come out at night?",
-   "url": "https://coolcosmos.ipac.caltech.edu/ask/212-Why-do-stars-only-come-out-at-night-",
+   "name": "NASA, Why can you see the Moon during the day?",
+   "url": "https://www.nasa.gov/solar-system/why-can-you-see-the-moon-during-the-day-we-asked-a-nasa-scientist-episode-19/",
    "lines": [
     2
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "IFLScience, If the Sun turned into a black hole, Earth would continue its orbit",
-   "url": "https://www.iflscience.com/if-the-sun-turned-into-a-black-hole-earth-would-continue-its-orbit-73947",
+   "name": "On transient climate change at the Cretaceous-Paleogene boundary due to atmospheric soot injections (PNAS, 2017), abstract",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5594694/",
    "lines": [
     4
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-23",
-  "pass": 1,
-  "by": "the writer",
-  "open": "Second check done from search excerpts on 2026-12-23: arithmetic redone, corrections applied. Still pass 1: every source marked search excerpt must be opened before this moves to queue. Sources marked search excerpt were only seen as search excerpts: the second checker must open them. Check that the NASA pages give the width (3 km radius was seen in coverage of NASA's answer) and the line about photosynthesis stopping.",
+  "pass": 2,
+  "by": "another session, not the writer (every source page or paper opened on 2026-12-23)",
+  "note": "No spoken line changed. The NASA pages do not give the width: under four miles is our own calculation, written out in math. Photosynthesis stopping and the food chain collapsing come from the opened PNAS abstract (a model with near-total darkness). Caltech Cool Cosmos and IFLScience could not be opened and were replaced.",
   "changed": [
    "line 3: 'Spotting that black hole' -> 'Spotting something that small'",
    "line 4: 'photosynthesis stops. Plants fade first, then almost everything that eats them.' -> 'photosynthesis stops and the cold sets in. Plants fade, and so does almost everything that eats them.'"
   ]
- }
+ },
+ "order": 269.5
 }

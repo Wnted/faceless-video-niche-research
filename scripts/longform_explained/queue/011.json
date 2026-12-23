@@ -37,17 +37,17 @@
      "visual2": "rainbow"
     },
     {
-     "text": "In the 1660s, Isaac Newton showed this with a glass prism. He let a thin beam of sunlight into a dark room and split it into a band of colours.",
+     "text": "In the 1660s, Isaac Newton started buying glass prisms. He sent sunlight through one and split it into a band of colours.",
      "visual": "glass prism",
      "visual2": "light spectrum"
     },
     {
-     "text": "Then he used a second prism to mix the colours back into white light. White, he showed, is all of them together.",
+     "text": "Then he used a lens to bring the colours back together on a sheet of paper. Where they mixed, the paper turned white again.",
      "visual": "prism rainbow",
      "visual2": "light beam"
     },
     {
-     "text": "Many people thought the glass added the colours. Newton proved they were there all along.",
+     "text": "So the glass does not add the colours. They are in the white light all along.",
      "visual": "old laboratory",
      "visual2": "candle light"
     },
@@ -67,17 +67,17 @@
    "heading": "The rule behind the blue",
    "lines": [
     {
-     "text": "In the 1800s, the Irish physicist John Tyndall shone light through tubes filled with a very fine mist.",
+     "text": "In 1869, the Irish physicist John Tyndall shone a bright light through air that held extremely fine particles.",
      "visual": "science experiment",
      "visual2": "glass tube"
     },
     {
-     "text": "Seen from the side, the mist glowed a delicate blue. The light coming straight through the tube looked more orange.",
+     "text": "The light scattered by the particles was faintly blue. You can see the same thing in cloudy, milky glass. It looks blue from the side, and the light that comes straight through is orange.",
      "visual": "blue light",
      "visual2": "glowing glass"
     },
     {
-     "text": "Tyndall thought the blue sky came from tiny particles of dust and water in the air. He was close, but not quite right.",
+     "text": "Tyndall thought tiny particles in the air could explain the blue sky. He was close, but dust alone could not make the sky that bright.",
      "visual": "dust in light",
      "visual2": "floating particles"
     },
@@ -102,9 +102,9 @@
      "visual2": "bouncing balls"
     },
     {
-     "text": "Later, Rayleigh and other scientists, including Albert Einstein, showed that the air molecules themselves do this. Not just dust. Nitrogen and oxygen.",
-     "visual": "albert einstein",
-     "visual2": "molecules"
+     "text": "In 1899, Rayleigh showed that single molecules can do this too. No dust is needed. The nitrogen and oxygen in the air are enough.",
+     "visual": "molecules",
+     "visual2": "clear sky"
     },
     {
      "text": "So when sunlight crosses the air, the blue part gets bounced around the whole sky. The red, orange and yellow parts mostly go straight through.",
@@ -127,22 +127,22 @@
    "heading": "The violet problem",
    "lines": [
     {
-     "text": "There are three reasons, and the last one is the most surprising.",
+     "text": "There are two reasons, and the second one is the most surprising.",
      "visual": "question mark",
      "visual2": "violet light"
     },
     {
-     "text": "First, the sun gives off less violet light than blue light to begin with. Its light is strongest in the middle of the rainbow.",
+     "text": "First, there is less violet light than blue light in sunlight to begin with.",
      "visual": "sun spectrum",
      "visual2": "bright sun"
     },
     {
-     "text": "Second, some of the shortest waves are absorbed high in the atmosphere before they ever reach you.",
-     "visual": "upper atmosphere",
-     "visual2": "earth atmosphere"
+     "text": "And violet sits right at the edge of what we can see. Beyond it comes ultraviolet, which is invisible to us.",
+     "visual": "violet light",
+     "visual2": "light spectrum"
     },
     {
-     "text": "The third reason is you. Your eyes have three kinds of colour sensors, called cones. They are tuned roughly to red, green and blue light.",
+     "text": "The second reason is you. Your eyes have three kinds of colour sensors, called cones. They are tuned roughly to red, green and blue light.",
      "visual": "human eye",
      "visual2": "eye close up"
     },
@@ -217,7 +217,7 @@
      "visual2": "twilight"
     },
     {
-     "text": "You may have heard that dust and pollution make better sunsets. Usually they make them duller. The big exception is a fine veil of particles very high up, and a volcano can make one.",
+     "text": "Particles in the air can change a sunset too. A veil of fine particles very high up can make it far more vivid, and a volcano can make one.",
      "visual": "wildfire smoke",
      "visual2": "hazy sunset"
     },
@@ -232,7 +232,7 @@
      "visual2": "dramatic sunset"
     },
     {
-     "text": "In late 1883, in New York State and in Connecticut, people saw the glowing evening sky and thought a big fire was burning in the distance. Fire engines were called out.",
+     "text": "In New York, in Poughkeepsie and in New Haven, Connecticut, people saw the glowing evening sky and thought a big fire was burning. Fire engines were called out.",
      "visual": "fire engine",
      "visual2": "old fire truck"
     },
@@ -252,7 +252,7 @@
    "heading": "Why clouds are white, and Mars is upside down",
    "lines": [
     {
-     "text": "Cloud droplets are far bigger than air molecules. A typical one is about twenty times wider than a wave of visible light.",
+     "text": "Cloud droplets are far bigger than air molecules. A typical one is about two hundredths of a millimetre across. That is more than twenty times wider than a wave of visible light.",
      "visual": "clouds close up",
      "visual2": "water droplets"
     },
@@ -282,12 +282,12 @@
      "visual2": "red planet"
     },
     {
-     "text": "The dust soaks up blue light and scatters the warmer colours. So during the day, the Martian sky looks pale butterscotch, a dusty tan.",
+     "text": "So during the day, the Martian sky is anything from a pinkish red to a yellow brown that scientists like to call butterscotch.",
      "visual": "mars landscape",
      "visual2": "desert dust"
     },
     {
-     "text": "But at sunset, everything flips. The dust grains scatter blue light forward, close to the direction of the sun.",
+     "text": "But at sunset, everything flips. The fine dust lets blue light through a little better than the other colours, and keeps it close to the direction of the sun.",
      "visual": "mars sunset",
      "visual2": "rover"
     },
@@ -322,17 +322,17 @@
      "visual2": "old manuscript"
     },
     {
-     "text": "He noticed something odd. Homer described the sea as wine dark. And in all those long poems, there was no clear word for blue.",
+     "text": "He noticed something odd. Homer described the sea as wine dark. And in his long poems, Gladstone could not find blue anywhere in the scenery. One word that later meant blue seems to have meant only dark.",
      "visual": "dark sea",
      "visual2": "wine glass"
     },
     {
-     "text": "A German scholar called Lazarus Geiger later found the same pattern in other ancient texts. Blue tended to show up late in many languages.",
+     "text": "In the 1860s, a German scholar called Lazarus Geiger looked at other ancient texts, like the Hebrew Bible and the Indian Vedas. He could not find blue there either.",
      "visual": "old books",
      "visual2": "ancient text"
     },
     {
-     "text": "Ancient Egyptians were an exception. They had a word for blue, and they made one of the first artificial blue pigments, now called Egyptian blue.",
+     "text": "But the ancient Egyptians clearly loved the colour. They made a blue pigment, now called Egyptian blue, which is considered the first artificial pigment in history.",
      "visual": "egyptian art",
      "visual2": "ancient painting"
     },
@@ -342,7 +342,7 @@
      "visual2": "human eye"
     },
     {
-     "text": "The point is subtler. Blue is rare in nature as a solid thing you can hold. Few plants, few animals, very few minerals.",
+     "text": "The point is subtler. Blue is fairly rare as a thing you can hold. Very few animals, for example, make a blue pigment.",
      "visual": "blue flower",
      "visual2": "blue butterfly"
     },
@@ -372,7 +372,7 @@
      "visual2": "kids outdoors"
     },
     {
-     "text": "It is blue because air scatters short waves, because the sun sends us less violet, and because your eyes are built the way they are.",
+     "text": "It is blue because air scatters short waves, because sunlight holds less violet than blue, and because your eyes are built the way they are.",
      "visual": "blue sky",
      "visual2": "eye close up"
     },
@@ -391,7 +391,9 @@
   "NASA Jet Propulsion Laboratory, Curiosity rover sunset at Gale Crater, 2015",
   "Met Office, Why is the sky blue?",
   "Deutscher, G., Through the Language Glass, 2010",
-  "Hulburt, E. O., Explanation of the brightness and color of the sky, particularly the twilight sky, Journal of the Optical Society of America, 1953"
+  "Hulburt, E. O., Explanation of the brightness and color of the sky, particularly the twilight sky, Journal of the Optical Society of America, 1953",
+  "NASA Science, Sunset Sequence in Mars' Gale Crater, 2015",
+  "Wikipedia, Rayleigh scattering, Wine-dark sea (Homer), Egyptian blue and 1883 eruption of Krakatoa"
  ],
  "tags": [
   "why is the sky blue",

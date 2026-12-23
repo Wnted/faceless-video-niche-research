@@ -23,7 +23,12 @@
     "Yoo et al. 2007, Current Biology: amygdala reactivity after sleep deprivation",
     "Ekirch 2001, American Historical Review: Sleep We Have Lost",
     "Haghayegh et al. 2019, Sleep Medicine Reviews: warm bathing before bedtime",
-    "American Academy of Sleep Medicine: stimulus control for insomnia",
+    "Drake et al. 2013, Journal of Clinical Sleep Medicine: caffeine 0, 3 or 6 hours before bed",
+    "Phillips et al. 2019, PNAS: sensitivity of the human circadian system to evening light",
+    "Tang et al. 2007, Journal of Behavior Therapy and Experimental Psychiatry: clock monitoring and insomnia",
+    "Ebrahim et al. 2013, Alcoholism: Clinical and Experimental Research: alcohol and normal sleep",
+    "Bonnet and Arand 2010, Sleep Medicine Reviews: hyperarousal and insomnia",
+    "Edinger et al. 2021, American Academy of Sleep Medicine guideline: behavioral treatments for insomnia",
     "Scullin et al. 2018, Journal of Experimental Psychology: General: writing a to-do list before bed"
   ],
   "chapters": [
@@ -46,7 +51,7 @@
           "visual2": "laboratory"
         },
         {
-          "text": "Adenosine is what sleep scientists call sleep pressure. The more of it there is, the heavier your eyelids feel.",
+          "text": "Adenosine is thought to be a big part of what sleep scientists call sleep pressure. The more of it there is, the heavier your eyelids feel.",
           "visual": "tired person yawning",
           "visual2": "heavy eyelids"
         },
@@ -56,7 +61,7 @@
           "visual2": "clock at night"
         },
         {
-          "text": "By bedtime, that pressure should be strong enough to pull you under in about ten to twenty minutes.",
+          "text": "By bedtime, that pressure should be strong enough to pull you under without a fight.",
           "visual": "person lying in bed at night",
           "visual2": "dim bedroom"
         },
@@ -71,12 +76,12 @@
           "visual2": "espresso shot"
         },
         {
-          "text": "And caffeine leaves slowly. For most adults, about half of it is still in your blood five hours later.",
+          "text": "And caffeine leaves slowly. In a healthy adult, on average, about half of it is still in your blood five hours later.",
           "visual": "bedroom window at night",
           "visual2": "wall clock"
         },
         {
-          "text": "So a coffee at four in the afternoon can still be blocking a part of your sleep pressure right now, while you lie here wondering why you are not tired.",
+          "text": "So an afternoon coffee can still be blocking a part of your sleep pressure right now. In one study, a large dose taken six hours before bed still cut into people's sleep.",
           "visual": "bedside clock at night",
           "visual2": "person awake in bed"
         },
@@ -126,12 +131,12 @@
           "visual2": "person scrolling phone in bed"
         },
         {
-          "text": "Probably in front of a bright screen. But even a dim lamp can delay your clock, because it is far more sensitive to light at night than in the middle of the day.",
+          "text": "Probably in front of a bright screen. But even ordinary room light can delay your clock. In one study, evening light at typical indoor levels was enough to cut melatonin by half in the average person.",
           "visual": "lamp at night",
           "visual2": "bedside lamp"
         },
         {
-          "text": "In one study, people who read on a glowing tablet before bed released melatonin later and took longer to fall asleep than people who read a paper book.",
+          "text": "In another study, when people read on a glowing screen before bed, they released less melatonin and took longer to fall asleep than when they read a paper book.",
           "visual": "reading tablet in bed",
           "visual2": "reading paper book"
         },
@@ -141,7 +146,7 @@
           "visual2": "city lights night"
         },
         {
-          "text": "And the strongest reset of all is morning daylight. A few minutes outside after waking tells your clock that the day has begun.",
+          "text": "And morning daylight pulls the other way. Light soon after you wake up shifts your clock earlier, so you get sleepy earlier the next evening.",
           "visual": "morning walk sunlight",
           "visual2": "sunrise park"
         }
@@ -161,12 +166,12 @@
           "visual2": "rain on window"
         },
         {
-          "text": "And to the oldest parts of your brain, a worry looks a lot like a threat.",
+          "text": "And your body can react to a worry much as it reacts to a real threat.",
           "visual": "rain on window at night",
           "visual2": "lightning"
         },
         {
-          "text": "So your body does what it always does with threats. It releases stress hormones like cortisol and adrenaline, your heart beats a little faster, and your muscles tighten.",
+          "text": "When it senses a threat, it releases stress hormones like cortisol and adrenaline, your heart beats a little faster, and your muscles tighten.",
           "visual": "person restless in bed",
           "visual2": "tense hands"
         },
@@ -201,7 +206,7 @@
           "visual2": "dark hallway"
         },
         {
-          "text": "And if you do lose the night, the next day your brain's alarm center reacts more strongly. In one study, it was about sixty percent more reactive after a night without sleep.",
+          "text": "And if you do lose the night, your brain's alarm center gets jumpier. In one study, it reacted about sixty percent more strongly to upsetting pictures in people who had been kept awake all night.",
           "visual": "moon through window",
           "visual2": "coffee tired morning"
         }
@@ -221,17 +226,17 @@
           "visual2": "sleep cycle"
         },
         {
-          "text": "A night is usually four to six of those cycles, and between them, your brain rises close to the surface.",
+          "text": "A night is usually four or five of those cycles, and between them, your brain rises close to the surface.",
           "visual": "person sleeping",
           "visual2": "underwater light"
         },
         {
-          "text": "Almost everyone wakes up briefly between cycles. Most of the time, you fall back asleep so fast that you never remember it.",
+          "text": "Short spells of being awake are normal. In one study, sleepers were awake for about three percent of the first cycle, and thirteen percent or more of the fifth. Most of it came just after dreaming sleep.",
           "visual": "night bedroom",
           "visual2": "sleeping peacefully"
         },
         {
-          "text": "Your deepest sleep comes mostly in the first half of the night. Later cycles hold more dreaming sleep, which is lighter and easier to wake from.",
+          "text": "Your deepest sleep comes mostly in the first half of the night. Later cycles hold more dreaming sleep, and more of those moments awake.",
           "visual": "deep sleep",
           "visual2": "dreaming abstract"
         },
@@ -241,7 +246,7 @@
           "visual2": "calculator"
         },
         {
-          "text": "Historian Roger Ekirch found hundreds of old records that talk about a first sleep and a second sleep, with a quiet hour of waking in between.",
+          "text": "Historian Roger Ekirch collected more than five hundred old references to sleeping in two parts, a first sleep and a second sleep, with about an hour of waking in between.",
           "visual": "candle in dark room",
           "visual2": "candle light old house"
         },
@@ -251,7 +256,7 @@
           "visual2": "old village night"
         },
         {
-          "text": "And the hours before dawn are when your body temperature is at its lowest, so you may feel cold, small, and a little more anxious than you would in daylight.",
+          "text": "And the hours before dawn are when your body temperature is at its lowest. For most people the bottom comes somewhere between four and six in the morning.",
           "visual": "dark sky before dawn",
           "visual2": "blanket"
         },
@@ -266,12 +271,12 @@
       "heading": "What actually helps",
       "lines": [
         {
-          "text": "You fall asleep most easily while your core body temperature is falling. Over the night it drops by about one degree Celsius, and your hands and feet release that heat.",
+          "text": "You fall asleep most easily while your core body temperature is falling. It starts to drop around your normal bedtime, and your hands and feet help release that heat.",
           "visual": "open bedroom window night",
           "visual2": "bare feet bed"
         },
         {
-          "text": "That is why a cool room helps. Sleep experts often suggest somewhere around eighteen degrees Celsius.",
+          "text": "That fits the standard advice for a bedroom. Keep it cool, quiet and very dark.",
           "visual": "bedroom window open",
           "visual2": "air conditioner"
         },
@@ -286,7 +291,7 @@
           "visual2": "pen and paper"
         },
         {
-          "text": "Turn the clock away from you. Every glance at it restarts the countdown in your head.",
+          "text": "Turn the clock away from you. In one experiment, people told to watch the clock worried more and took longer to fall asleep, even the good sleepers.",
           "visual": "alarm clock turned",
           "visual2": "bedside table"
         },
@@ -306,7 +311,7 @@
           "visual2": "cozy bedroom"
         },
         {
-          "text": "Keep the same wake up time every morning, even after a bad night. It is one of the strongest signals your master clock gets. If you nap, keep it short and early in the afternoon.",
+          "text": "Keep the same wake up time every morning, even after a bad night. It is a standard part of insomnia therapy. If you nap, keep it short.",
           "visual": "morning sunlight",
           "visual2": "sunrise window"
         },

@@ -18,7 +18,7 @@
    "label": "30 FEET"
   },
   {
-   "text": "They're made of chunks of ice and rock, from grains of dust to pieces as big as houses.",
+   "text": "They're made of chunks of ice and rock. Most range from grains of dust to pieces as big as a house.",
    "visual": "ice chunks floating"
   },
   {
@@ -29,10 +29,7 @@
  ],
  "insight": {
   "line": 4,
-  "math": "Main rings reach 136,780 km from Saturn's center (outer edge of the A ring): 2 x 136,780 = 273,560 km wide = 170,000 miles. Thickness 10 m, so 27.4 million to 1. Paper 0.1 mm x 27.4 million = 2.7 km = 1.7 miles.",
-  "also": [
-   1
-  ]
+  "math": "NASA gives the A ring's outer edge a diameter of 273,550 km = 170,000 miles. Thickness 10 m, so 27.4 million to 1. Paper 0.1 mm x 27.4 million = 2.7 km = 1.7 miles."
  },
  "sources": [
   {
@@ -40,11 +37,10 @@
    "url": "https://science.nasa.gov/saturn/facts/",
    "lines": [
     0,
-    1,
     2,
     3
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
    "name": "NASA, Cassini FAQ (main rings about 10 meters thick or less)",
@@ -53,17 +49,29 @@
     0,
     2
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Saturn-Earth comparison (A ring outer edge 169,980 miles across)",
+   "url": "https://science.nasa.gov/resource/saturn-earth-comparison/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
-  "date": "2026-12-22",
-  "pass": 1,
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every listed source opened and the passage read",
   "changed": [
+   "line 3: 'They're made of chunks of ice and rock, from grains of dust to pieces as big as houses.' -> 'They're made of chunks of ice and rock. Most range from grains of dust to pieces as big as a house.'"
+  ],
+  "changed_pass_1": [
    "'mostly' -> 'typically' and 'main rings' as NASA words it",
    "ring loss moved to script 159",
    "paper comparison mixed the whole ring system's width with the main rings' thickness: 3.5 miles -> 1.7 miles, line 1 now gives the main rings' width"
   ],
-  "open": "2 of 2 sources were only seen as search excerpts: the second checker must open them"
+  "note": "Height is 'typically about 30 feet' (NASA facts) and '33 feet or less' (Cassini FAQ). Bending waves can rise about a kilometer, so 'typically' stays in line 2."
  }
 }

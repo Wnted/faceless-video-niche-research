@@ -84,18 +84,27 @@
    "checked": "opened"
   },
   {
-   "name": "US National Park Service, Supercontinent Pangea",
-   "url": "https://www.nps.gov/subjects/fossils/supercontinent-pangea.htm",
+   "name": "The supercontinent cycle and Earth's long-term climate (Annals of the New York Academy of Sciences, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9796656/",
    "lines": [
     5
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, The Climates of Earth's Next Supercontinent (Geochemistry, Geophysics, Geosystems, 2021)",
+   "url": "https://ntrs.nasa.gov/citations/20210018702",
+   "lines": [
+    5,
+    6
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-23",
   "pass": 1,
-  "open": "Second check done from search excerpts on 2026-12-23: arithmetic redone, corrections applied. Still pass 1: every source marked search excerpt must be opened before this moves to queue. Only the 2026 paper was opened (arid belts were broader while Pangaea was together); the rest were search excerpts. The heat also comes from a Sun about 2.5 percent brighter in 250 million years, so joining the continents today would be milder; line 3 names the Sun for that reason. 'Too hot for us' = too hot for mammals to live in that study.",
+  "open": "Not moved on 2026-12-23. Lines 5 and 6 are now opened (Pangaea about 325 to 200 million years ago, breaking up about 180 million in the NASA paper; next one in 200 to 250 million years). Still not opened: the Nature Geoscience paper, Harvard and NPR, which carry the hook, line 2 (nearly half desert), line 3 (over 104 F) and line 4 (66 percent, 8 to 25 percent). Also weigh this: the opened NASA paper models a low-latitude supercontinent with pre-industrial CO2 and finds it the most habitable of its runs (by where water stays liquid), so the hot result depends on the extra CO2 and must stay 'could'. The opened 2026 paper supports broader arid belts while Pangaea was together, not 'nearly half'.",
   "changed": [
    "hook: 'most of the land would be too hot for us' -> 'most of the land could become too hot for us'",
    "claim: 'would become too hot' -> 'could become too hot'",
