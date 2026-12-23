@@ -2,7 +2,8 @@
 
 python src/check_quiz.py   -> prints counts, exits 1 on errors
 Checks: no duplicate questions, answer is among options, options unique (emoji: 4 distinct answers per category),
-flag names map to a PNG, lookalike flag codes exist.
+flag names map to a PNG, lookalike flag codes exist, no invented statistics in titles / hooks / tags (claims_lint.py),
+unscramble rows are exact anagrams, clue countries have 3 clues and a flag, close decoys are 3 other answers.
 """
 import ast, json, re, sys
 from pathlib import Path
@@ -10,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quiz_bank as B
+import claims_lint
 
 errs = []
 def bad(m): errs.append(m)
@@ -46,6 +48,8 @@ def worksheet_errors(packs):
             key = norm(q["q"]) + json.dumps(q.get("img"), sort_keys=True)
             if key in seen_q: bad(f"worksheet {pid}: duplicate {q['q']!r}")
             seen_q.add(key)
+            if str(pid).startswith("unscramble_") and (sorted(norm(q["q"])) != sorted(norm(q["a"])) or norm(q["q"]) == norm(q["a"])):
+                bad(f"worksheet {pid}: {q['q']!r} is not a scramble of {q['a']!r}")
             if len(q["q"]) > 40: bad(f"worksheet {pid}: question too long {q['q']!r}")
             if len(q["a"]) > 16: bad(f"worksheet {pid}: answer too long {q['a']!r}")
             if q.get("difficulty") not in ("easy", "medium", "hard"): bad(f"worksheet {pid}: bad difficulty {q}")
@@ -95,6 +99,34 @@ def img_errors(img, answer, names, WS=None):
 
 
 
+def clue_errors(clues, names):
+    """Errors in quiz_bank.CLUES: unique countries that have a flag, 3 different clues that never name the country."""
+    out, seen = [], set(); have = set(names.values())
+    for c in clues:
+        n, diff, cl = c[0], c[1], c[2:]
+        if n in seen: out.append(f"clues: duplicate {n}")
+        seen.add(n)
+        if n not in have: out.append(f"clues {n}: no flag with that name in assets/flags/names.json")
+        if diff not in ("easy", "medium", "hard"): out.append(f"clues {n}: bad difficulty {diff!r}")
+        if len(cl) != 3 or len({norm(x) for x in cl}) != 3: out.append(f"clues {n}: needs 3 different clues")
+        for x in cl:
+            if norm(n) in norm(x): out.append(f"clues {n}: clue names the country: {x!r}")
+            if len(x) > 40: out.append(f"clues {n}: clue too long {x!r}")
+    for d in ("easy", "medium", "hard"):
+        if sum(c[1] == d for c in clues) < 4: out.append(f"clues: needs 4+ {d} countries")
+    return out
+
+
+def decoy_errors(close, emoji):
+    """Errors in quiz_bank.CLOSE_DECOYS: at most 20 known answers, each with 3 different decoys that are not the answer."""
+    out = [] if len(close) <= 20 else [f"decoys: {len(close)} items, at most 20"]
+    answers = {a for _, _, a in emoji}
+    for a, d in close.items():
+        if a not in answers: out.append(f"decoys: {a!r} is not an emoji answer")
+        if len({norm(x) for x in d} | {norm(a)}) != 4: out.append(f"decoys {a!r}: needs 3 different wrong answers")
+    return out
+
+
 def main():
     seen = {}
     for cat, em, ans in B.EMOJI:
@@ -141,6 +173,10 @@ def main():
     wp = ROOT / "data" / "worksheet_packs.json"
     packs = json.loads(wp.read_text(encoding="utf-8"))["packs"] if wp.exists() else []
     errs.extend(worksheet_errors(packs))
+    errs.extend(clue_errors(B.CLUES, names)); errs.extend(decoy_errors(B.CLOSE_DECOYS, B.EMOJI))
+    lint, known = claims_lint.repo_errors(); errs.extend("claims: " + e for e in lint)
+    print(f"claims lint: {len(lint)} errors, {len(known)} known lines in longform_quiz.py (quiz-longform-rebuild replaces them)")
+    print(f"clues: {len(B.CLUES)} countries, close decoys: {len(B.CLOSE_DECOYS)}")
     print(f"worksheet: {len(packs)} packs, {sum(len(p.get('questions', [])) for p in packs)} questions")
 
     print(f"emoji: {len(B.EMOJI)}, this-or-that: {len(B.THIS_OR_THAT)}, listfill: {sum(len(v[2]) for v in B.LISTFILL.values())}, flags: {len(names)}, lookalikes: {len(look)}, errors: {len(errs)}")
