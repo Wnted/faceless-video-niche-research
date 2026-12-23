@@ -593,10 +593,11 @@ def find(name):
 
 
 def parts_of(name):
-    """How many pieces of this scene the script lists on one line: the action must end within the first two of them."""
-    sc = clip_source.CONTEXT.get("script") or {}; best = 1
-    for l in [{"clips": sc.get("hook_clips")}] + list(sc.get("lines") or []): best = max(best, sum(1 for c in clip_source.specs(l.get("clips")) if c.split(":", 1)[1].split("@")[0] == name))
-    return best
+    """How many pieces of this scene the script lists on one line: the action must end within the first two of them. On the last line
+    it must end in the first one, because facts.build shows the hook again over the end of that line."""
+    sc = clip_source.CONTEXT.get("script") or {}; ls = list(sc.get("lines") or [])
+    count = lambda l: sum(1 for c in clip_source.specs(l.get("clips")) if ":" in c and c.split(":", 1)[1].split("@")[0] == name)
+    return 1 if ls and count(ls[-1]) else max([1] + [count(l) for l in [{"clips": sc.get("hook_clips")}] + ls])
 
 
 def frame(s, u, t, w, h, zoom=1.0, scale=1.0):

@@ -92,10 +92,11 @@ def test_phantom_island_is_not_in_the_shapes():
 def test_parts_follow_each_other(monkeypatch, tmp_path):
     d = STORIES["map-point-nemo"]; monkeypatch.setitem(clip_source.CONTEXT, "script", d); calls = []
     monkeypatch.setattr(M, "encode", lambda s, secs, out, w, h, **j: calls.append((j["t0"], j["end"], j["zoom"], w, h)) or Path(out).write_bytes(b"x"))
-    key = next(l["clips"][0].split(":")[1] for l in d["lines"] if len(l["clips"]) == 3)
+    key = next(l["clips"][0].split(":")[1] for l in d["lines"][:-1] if len(l["clips"]) == 3)
     for p in ("", "@2", "@3"): assert M.fetch(key + p, 3.0, tmp_path, False)
     assert [c[0] for c in calls] == [0, 3.0, 6.0] and {c[1] for c in calls} == {5.1} and calls[1][2] > 1
     assert M.fetch("not-there", 3.0, tmp_path, False) is None
+    calls.clear(); assert M.fetch(d["lines"][-1]["clips"][0].split(":")[1], 3.0, tmp_path, False) and calls[0][1] < 3   # the hook comes back over the end of the last line
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg missing")
