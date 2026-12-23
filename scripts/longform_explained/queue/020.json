@@ -121,7 +121,7 @@
      "clips": [
       "pb:19641",
       "pb:156078",
-      "pb:134308"
+      "pb:121799"
      ]
     }
    ]
@@ -134,9 +134,12 @@
      "visual": "solar system",
      "visual2": "planet earth",
      "clips": [
-      "pb:37695",
+      "pb:281915",
       "pb:145367",
-      "pb:281915"
+      "pb:131468"
+     ],
+     "hook_clips": [
+      "pb:37695"
      ]
     },
     {
@@ -155,8 +158,8 @@
      "visual2": "solar system",
      "clips": [
       "pb:7141",
-      "pb:131468",
-      "pb:150344"
+      "pb:150344",
+      "pb:7101"
      ]
     },
     {
@@ -174,9 +177,9 @@
      "visual": "water splash",
      "visual2": "kitchen sink water",
      "clips": [
-      "pb:25310",
       "pb:38116",
-      "pb:15133"
+      "pb:5629",
+      "pb:136086"
      ]
     },
     {
@@ -184,9 +187,9 @@
      "visual": "soap bubble",
      "visual2": "sun close up",
      "clips": [
-      "pb:7101",
+      "pb:63160",
       "pb:24859",
-      "pb:63160"
+      "pb:54074"
      ]
     },
     {
@@ -194,9 +197,9 @@
      "visual": "deep space",
      "visual2": "voyager spacecraft",
      "clips": [
-      "pb:121799",
+      "pb:5",
       "pb:385798",
-      "pb:215697"
+      "pb:217933"
      ]
     },
     {
@@ -224,7 +227,7 @@
      "visual": "solar flare",
      "visual2": "sun close up",
      "clips": [
-      "pb:54074"
+      "pb:56995"
      ]
     },
     {
@@ -232,9 +235,9 @@
      "visual": "solar flare",
      "visual2": "calendar pages",
      "clips": [
-      "pb:56995",
       "pb:9085",
-      "pb:2172"
+      "pb:197974",
+      "pb:197973"
      ]
     },
     {
@@ -253,8 +256,8 @@
      "visual2": "deep space",
      "clips": [
       "pb:19641",
-      "pb:133518",
-      "pb:169951"
+      "pb:134308",
+      "pb:133518"
      ]
     }
    ]
@@ -267,8 +270,11 @@
      "visual": "gas clouds space",
      "visual2": "voyager spacecraft",
      "clips": [
-      "pb:215696",
+      "pb:169872",
       "pb:20042"
+     ],
+     "hook_clips": [
+      "pb:215696"
      ]
     },
     {
@@ -307,7 +313,7 @@
      "visual2": "deep space",
      "clips": [
       "pb:197483",
-      "pb:121799",
+      "pb:215697",
       "pb:216233"
      ]
     },
@@ -356,9 +362,9 @@
      "visual": "deep space",
      "visual2": "starry sky",
      "clips": [
-      "pb:134308",
+      "pb:121799",
       "pb:10339",
-      "pb:215697"
+      "pb:5"
      ]
     }
    ]
@@ -374,6 +380,9 @@
       "pb:44698",
       "pb:133840",
       "pb:186849"
+     ],
+     "hook_clips": [
+      "pb:2172"
      ]
     },
     {
@@ -431,7 +440,7 @@
      "clips": [
       "pb:156078",
       "pb:6876",
-      "pb:142815"
+      "pb:134486"
      ]
     },
     {
@@ -439,9 +448,9 @@
      "visual": "piano keys",
      "visual2": "milky way",
      "clips": [
-      "pb:134486",
-      "pb:19641",
-      "pb:16178"
+      "pb:16178",
+      "pb:169951",
+      "pb:19641"
      ]
     },
     {
@@ -464,6 +473,9 @@
      "visual": "fire close up",
      "visual2": "plasma ball",
      "clips": [
+      "pb:215009"
+     ],
+     "hook_clips": [
       "pb:206890"
      ]
     },
@@ -482,9 +494,9 @@
      "visual": "fire close up",
      "visual2": "thermometer hot",
      "clips": [
-      "pb:215009",
+      "pb:140380",
       "pb:168788",
-      "pb:140380"
+      "pb:1971"
      ]
     },
     {
@@ -492,8 +504,8 @@
      "visual": "sun close up",
      "visual2": "fire close up",
      "clips": [
-      "pb:24859",
-      "pb:1971"
+      "pb:6350",
+      "pb:257593"
      ]
     },
     {
@@ -521,9 +533,9 @@
      "visual": "sparks",
      "visual2": "deep space",
      "clips": [
-      "pb:12543",
-      "pb:133518",
-      "pb:135849"
+      "pb:217933",
+      "pb:134308",
+      "pb:215697"
      ]
     },
     {
@@ -546,9 +558,12 @@
      "visual": "compass",
      "visual2": "magnetic field lines",
      "clips": [
-      "pb:28446",
+      "pb:176024",
       "pb:239829",
-      "pb:176024"
+      "pb:30089"
+     ],
+     "hook_clips": [
+      "pb:28446"
      ]
     },
     {
@@ -556,9 +571,9 @@
      "visual": "compass",
      "visual2": "forest compass hand",
      "clips": [
-      "pb:30089",
-      "pb:28446",
-      "pb:176024"
+      "pb:168380",
+      "pb:239680",
+      "pb:133518"
      ]
     },
     {
@@ -567,8 +582,8 @@
      "visual2": "compass",
      "clips": [
       "pb:385798",
-      "pb:30089",
-      "pb:20042"
+      "pb:20042",
+      "pb:389188"
      ]
     },
     {
@@ -585,9 +600,9 @@
      "visual": "solar flare",
      "visual2": "waves crashing",
      "clips": [
-      "pb:54074",
+      "pb:24859",
       "pb:31377",
-      "pb:56995"
+      "pb:54074"
      ]
     },
     {
@@ -595,9 +610,9 @@
      "visual": "compass",
      "visual2": "waves crashing",
      "clips": [
-      "pb:28446",
       "pb:217115",
-      "pb:176024"
+      "pb:35119",
+      "pb:121799"
      ]
     },
     {
@@ -625,9 +640,9 @@
      "visual": "sun close up",
      "visual2": "voyager spacecraft",
      "clips": [
-      "pb:2172",
-      "pb:389188",
-      "pb:44698"
+      "pb:56995",
+      "pb:256758",
+      "pb:6350"
      ]
     }
    ]
@@ -640,6 +655,9 @@
      "visual": "rain drops window",
      "visual2": "deep space",
      "clips": [
+      "pb:364656"
+     ],
+     "hook_clips": [
       "pb:126816"
      ]
     },
@@ -659,7 +677,7 @@
      "visual2": "deep space",
      "clips": [
       "pb:36784",
-      "pb:121799",
+      "pb:5",
       "pb:41263"
      ]
     },
@@ -679,7 +697,7 @@
      "visual2": "sun close up",
      "clips": [
       "pb:51560",
-      "pb:186849",
+      "pb:2172",
       "pb:5194"
      ]
     }
@@ -693,9 +711,12 @@
      "visual": "milky way",
      "visual2": "starry sky",
      "clips": [
-      "pb:19641",
+      "pb:134308",
       "pb:10339",
-      "pb:134308"
+      "pb:133518"
+     ],
+     "hook_clips": [
+      "pb:19641"
      ]
     },
     {
@@ -703,9 +724,9 @@
      "visual": "gas clouds space",
      "visual2": "nebula",
      "clips": [
-      "pb:169872",
       "pb:201294",
-      "pb:217932"
+      "pb:217932",
+      "pb:211486"
      ]
     },
     {
@@ -714,7 +735,7 @@
      "visual2": "nebula",
      "clips": [
       "pb:1154",
-      "pb:211486",
+      "pb:220256",
       "pb:158384"
      ]
     },
@@ -743,9 +764,9 @@
      "visual": "milky way",
      "visual2": "nebula",
      "clips": [
-      "pb:133518",
-      "pb:220256",
-      "pb:169951"
+      "pb:169951",
+      "pb:215696",
+      "pb:169872"
      ]
     },
     {
@@ -754,7 +775,7 @@
      "visual2": "voyager spacecraft",
      "clips": [
       "pb:1101",
-      "pb:256758",
+      "pb:385798",
       "pb:133699"
      ]
     }
@@ -768,6 +789,9 @@
      "visual": "frost close up",
      "visual2": "old electronics",
      "clips": [
+      "pb:190370"
+     ],
+     "hook_clips": [
       "pb:7105"
      ]
     },
@@ -796,9 +820,9 @@
      "visual": "voyager spacecraft",
      "visual2": "radio waves",
      "clips": [
-      "pb:385798",
-      "pb:156078",
-      "pb:20042"
+      "pb:20042",
+      "pb:142815",
+      "pb:389188"
      ]
     },
     {
@@ -841,9 +865,12 @@
      "visual": "newspaper",
      "visual2": "solar system",
      "clips": [
-      "pb:174030",
+      "pb:174330",
       "pb:131468",
-      "pb:174330"
+      "pb:99856"
+     ],
+     "hook_clips": [
+      "pb:174030"
      ]
     },
     {
@@ -851,9 +878,9 @@
      "visual": "sun close up",
      "visual2": "deep space",
      "clips": [
-      "pb:24859",
-      "pb:215697",
-      "pb:54074"
+      "pb:44698",
+      "pb:217933",
+      "pb:186849"
      ]
     },
     {
@@ -862,7 +889,7 @@
      "visual2": "deep space",
      "clips": [
       "pb:141783",
-      "pb:121799",
+      "pb:215697",
       "pb:134308"
      ]
     },
@@ -871,9 +898,9 @@
      "visual": "comet",
      "visual2": "hourglass",
      "clips": [
-      "pb:141783",
       "pb:26452",
-      "pb:134308"
+      "pb:113733",
+      "pb:326934"
      ]
     },
     {
@@ -882,7 +909,7 @@
      "visual2": "deep space",
      "clips": [
       "pb:6714",
-      "pb:133518",
+      "pb:121799",
       "pb:20837"
      ]
     },
@@ -912,7 +939,7 @@
      "visual2": "voyager spacecraft",
      "clips": [
       "pb:202877",
-      "pb:389188",
+      "pb:256758",
       "pb:10339"
      ]
     },
@@ -923,7 +950,7 @@
      "clips": [
       "pb:169951",
       "pb:31569",
-      "pb:183279"
+      "pb:5"
      ]
     }
    ]

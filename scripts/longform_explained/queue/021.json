@@ -52,8 +52,8 @@
      "visual2": "hieroglyphs",
      "clips": [
       "pb:70970",
-      "pb:37997",
-      "pb:26085"
+      "pb:26085",
+      "pb:94821"
      ]
     },
     {
@@ -81,7 +81,7 @@
      "visual": "diamond ring eclipse",
      "visual2": "total solar eclipse",
      "clips": [
-      "pb:239445"
+      "pb:6219"
      ]
     },
     {
@@ -89,9 +89,9 @@
      "visual": "total solar eclipse",
      "visual2": "solar corona",
      "clips": [
-      "pb:54707",
-      "pb:229659",
-      "pb:208574"
+      "pb:208574",
+      "pb:186849",
+      "pb:2172"
      ]
     },
     {
@@ -109,7 +109,7 @@
      "visual": "total solar eclipse",
      "visual2": "clock ticking",
      "clips": [
-      "pb:6219"
+      "pb:43295"
      ]
     },
     {
@@ -117,7 +117,7 @@
      "visual": "clock ticking",
      "visual2": "total solar eclipse",
      "clips": [
-      "pb:43295"
+      "pb:21222"
      ]
     }
    ]
@@ -130,9 +130,12 @@
      "visual": "earth from space",
      "visual2": "moon surface",
      "clips": [
-      "pb:145367",
+      "pb:204738",
       "pb:140728",
-      "pb:204738"
+      "pb:2611"
+     ],
+     "hook_clips": [
+      "pb:145367"
      ]
     },
     {
@@ -171,7 +174,7 @@
      "clips": [
       "pb:198528",
       "pb:119181",
-      "pb:198528"
+      "pb:16139"
      ]
     },
     {
@@ -179,9 +182,9 @@
      "visual": "sahara desert",
      "visual2": "tunisia coast",
      "clips": [
-      "pb:16139",
+      "pb:284566",
       "pb:133542",
-      "pb:284566"
+      "pb:128663"
      ]
     },
     {
@@ -211,7 +214,7 @@
      "clips": [
       "pb:132581",
       "pb:84588",
-      "pb:132581"
+      "pb:234531"
      ]
     },
     {
@@ -221,7 +224,7 @@
      "clips": [
       "pb:370268",
       "pb:282814",
-      "pb:370344"
+      "pb:373843"
      ]
     },
     {
@@ -244,8 +247,11 @@
      "visual": "stopwatch close up",
      "visual2": "world map",
      "clips": [
-      "pb:21222",
+      "pb:21844",
       "pb:5194",
+      "pb:43613"
+     ],
+     "hook_clips": [
       "pb:7416"
      ]
     },
@@ -294,8 +300,8 @@
      "visual": "mediterranean coast",
      "visual2": "sea coast city",
      "clips": [
-      "pb:367098",
-      "pb:58398"
+      "pb:58398",
+      "pb:172155"
      ]
     },
     {
@@ -303,9 +309,9 @@
      "visual": "hieroglyphs",
      "visual2": "hieroglyphs",
      "clips": [
-      "pb:86267",
       "pb:37997",
-      "pb:86267"
+      "pb:86267",
+      "pb:16139"
      ]
     },
     {
@@ -340,9 +346,9 @@
      "visual": "partial solar eclipse",
      "visual2": "daylight city",
      "clips": [
-      "pb:61159",
+      "pb:6350",
       "pb:39836",
-      "pb:11503"
+      "pb:4753"
      ]
     },
     {
@@ -363,9 +369,12 @@
      "visual": "egypt desert",
      "visual2": "stopwatch close up",
      "clips": [
-      "pb:135131",
-      "pb:21844",
-      "pb:55718"
+      "pb:55718",
+      "pb:21952",
+      "pb:1565"
+     ],
+     "hook_clips": [
+      "pb:135131"
      ]
     },
     {
@@ -384,7 +393,7 @@
      "visual2": "total solar eclipse",
      "clips": [
       "pb:84005",
-      "pb:208574",
+      "pb:54707",
       "pb:207982"
      ]
     },
@@ -393,9 +402,9 @@
      "visual": "open ocean waves",
      "visual2": "nile river",
      "clips": [
-      "pb:234531",
+      "pb:33194",
       "pb:161392",
-      "pb:33194"
+      "pb:135658"
      ]
     },
     {
@@ -404,7 +413,7 @@
      "visual2": "total solar eclipse",
      "clips": [
       "pb:26452",
-      "pb:6219",
+      "pb:229659",
       "pb:113733"
      ]
     },
@@ -414,7 +423,7 @@
      "visual2": "moon and sun",
      "clips": [
       "pb:82982",
-      "pb:370344",
+      "pb:234880",
       "pb:37695"
      ]
     },
@@ -424,7 +433,7 @@
      "visual2": "earth from space",
      "clips": [
       "pb:281915",
-      "pb:2611",
+      "pb:20763",
       "pb:131468"
      ]
     },
@@ -433,9 +442,9 @@
      "visual": "sun close up",
      "visual2": "bright sun sky",
      "clips": [
-      "pb:2172",
-      "pb:4753",
-      "pb:44698"
+      "pb:44698",
+      "pb:22441",
+      "pb:24859"
      ]
     },
     {
@@ -463,9 +472,9 @@
      "visual": "total solar eclipse",
      "visual2": "moon and sun",
      "clips": [
-      "pb:54707",
-      "pb:6219",
-      "pb:229659"
+      "pb:208574",
+      "pb:72540",
+      "pb:6219"
      ]
     },
     {
@@ -474,7 +483,7 @@
      "visual2": "earth from space",
      "clips": [
       "pb:56751",
-      "pb:20763",
+      "pb:8947",
       "pb:74821"
      ]
     },
@@ -483,9 +492,9 @@
      "visual": "rotating earth",
      "visual2": "egypt desert",
      "clips": [
+      "pb:37665",
       "pb:84588",
-      "pb:1565",
-      "pb:56751"
+      "pb:145367"
      ]
     },
     {
@@ -503,7 +512,7 @@
      "visual": "clock ticking",
      "visual2": "total solar eclipse",
      "clips": [
-      "pb:43613"
+      "pb:37006"
      ]
     }
    ]
@@ -516,8 +525,11 @@
      "visual": "crowd looking up",
      "visual2": "desert sun",
      "clips": [
-      "pb:6387",
-      "pb:94821"
+      "pb:19608",
+      "pb:70970"
+     ],
+     "hook_clips": [
+      "pb:6387"
      ]
     },
     {
@@ -525,9 +537,9 @@
      "visual": "sand ground",
      "visual2": "crowd looking up",
      "clips": [
-      "pb:16139",
-      "pb:19608",
-      "pb:284566"
+      "pb:284566",
+      "pb:39836",
+      "pb:16139"
      ]
     },
     {
@@ -545,9 +557,9 @@
      "visual": "swimming pool light",
      "visual2": "partial solar eclipse",
      "clips": [
-      "pb:223716",
-      "pb:370268",
-      "pb:83059"
+      "pb:370344",
+      "pb:61159",
+      "pb:11503"
      ]
     },
     {
@@ -555,9 +567,9 @@
      "visual": "solar eclipse glasses",
      "visual2": "diamond ring eclipse",
      "clips": [
-      "pb:61159",
+      "pb:283841",
       "pb:239445",
-      "pb:11503"
+      "pb:370268"
      ]
     },
     {
@@ -575,9 +587,9 @@
      "visual": "diamond ring eclipse",
      "visual2": "diamond ring",
      "clips": [
-      "pb:239445",
       "pb:19253",
-      "pb:6219"
+      "pb:8703",
+      "pb:128663"
      ]
     },
     {
@@ -585,9 +597,9 @@
      "visual": "total solar eclipse",
      "visual2": "solar corona",
      "clips": [
-      "pb:208574",
-      "pb:186849",
-      "pb:54707"
+      "pb:54707",
+      "pb:56995",
+      "pb:229659"
      ]
     },
     {
@@ -595,9 +607,9 @@
      "visual": "solar corona",
      "visual2": "total solar eclipse",
      "clips": [
-      "pb:229659",
-      "pb:6219",
-      "pb:186849"
+      "pb:186849",
+      "pb:208574",
+      "pb:2172"
      ]
     },
     {
@@ -605,9 +617,9 @@
      "visual": "solar corona",
      "visual2": "sun close up",
      "clips": [
-      "pb:186849",
       "pb:24859",
-      "pb:54707"
+      "pb:54074",
+      "pb:44698"
      ]
     },
     {
@@ -615,9 +627,9 @@
      "visual": "total solar eclipse",
      "visual2": "diamond ring eclipse",
      "clips": [
-      "pb:208574",
-      "pb:239445",
-      "pb:229659"
+      "pb:26085",
+      "pb:94821",
+      "pb:302098"
      ]
     }
    ]
@@ -630,6 +642,9 @@
      "visual": "crowd cheering",
      "visual2": "birds flying sunset",
      "clips": [
+      "pb:1630"
+     ],
+     "hook_clips": [
       "pb:29322"
      ]
     },
@@ -669,8 +684,8 @@
      "visual2": "crowd cheering",
      "clips": [
       "pb:120394",
-      "pb:1630",
-      "pb:49459"
+      "pb:49459",
+      "pb:79749"
      ]
     },
     {
@@ -689,7 +704,7 @@
      "visual2": "partial solar eclipse",
      "clips": [
       "pb:59483",
-      "pb:370268"
+      "pb:373843"
      ]
     },
     {
@@ -732,7 +747,10 @@
      "visual": "solar eclipse glasses",
      "visual2": "bright sun sky",
      "clips": [
-      "pb:370344"
+      "pb:6350"
+     ],
+     "hook_clips": [
+      "pb:283841"
      ]
     },
     {
@@ -741,8 +759,8 @@
      "visual2": "bright sun sky",
      "clips": [
       "pb:80615",
-      "pb:22441",
-      "pb:80615"
+      "pb:4753",
+      "pb:22441"
      ]
     },
     {
@@ -750,7 +768,7 @@
      "visual": "solar eclipse glasses",
      "visual2": "rocket launch pad",
      "clips": [
-      "pb:61159"
+      "pb:370344"
      ]
     },
     {
@@ -758,9 +776,9 @@
      "visual": "solar eclipse glasses",
      "visual2": "person eclipse glasses",
      "clips": [
+      "pb:61159",
       "pb:11503",
-      "pb:370268",
-      "pb:370344"
+      "pb:370268"
      ]
     },
     {
@@ -768,9 +786,9 @@
      "visual": "solar eclipse glasses",
      "visual2": "partial solar eclipse",
      "clips": [
-      "pb:61159",
-      "pb:11503",
-      "pb:370268"
+      "pb:373843",
+      "pb:284566",
+      "pb:128663"
      ]
     },
     {
@@ -779,8 +797,8 @@
      "visual2": "bright sun sky",
      "clips": [
       "pb:149479",
-      "pb:6350",
-      "pb:85212"
+      "pb:85212",
+      "pb:168213"
      ]
     },
     {
@@ -808,7 +826,7 @@
      "visual": "telescope",
      "visual2": "camera lens",
      "clips": [
-      "pb:12"
+      "pb:27594"
      ]
     },
     {
@@ -816,9 +834,9 @@
      "visual": "total solar eclipse",
      "visual2": "solar corona",
      "clips": [
-      "pb:208574",
-      "pb:186849",
-      "pb:54707"
+      "pb:54707",
+      "pb:56995",
+      "pb:229659"
      ]
     },
     {
@@ -827,8 +845,8 @@
      "visual2": "person eclipse glasses",
      "clips": [
       "pb:239445",
-      "pb:370344",
-      "pb:6219"
+      "pb:6219",
+      "pb:16139"
      ]
     },
     {
@@ -856,9 +874,9 @@
      "visual": "partial solar eclipse",
      "visual2": "child outdoors",
      "clips": [
-      "pb:61159",
       "pb:91853",
-      "pb:11503"
+      "pb:74278",
+      "pb:70970"
      ]
     }
    ]
@@ -871,9 +889,12 @@
      "visual": "clear blue sky desert",
      "visual2": "hieroglyphs",
      "clips": [
-      "pb:184734",
+      "pb:111179",
       "pb:37997",
-      "pb:111179"
+      "pb:70970"
+     ],
+     "hook_clips": [
+      "pb:184734"
      ]
     },
     {
@@ -891,9 +912,9 @@
      "visual": "desert sun",
      "visual2": "thermometer hot",
      "clips": [
-      "pb:70970",
+      "pb:26085",
       "pb:168788",
-      "pb:26085"
+      "pb:94821"
      ]
     },
     {
@@ -903,7 +924,7 @@
      "clips": [
       "pb:8281",
       "pb:136387",
-      "pb:8281"
+      "pb:136386"
      ]
     },
     {
@@ -922,7 +943,7 @@
      "visual2": "total solar eclipse",
      "clips": [
       "pb:6387",
-      "pb:229659",
+      "pb:208574",
       "pb:19608"
      ]
     },
@@ -933,7 +954,7 @@
      "clips": [
       "pb:54074",
       "pb:46260",
-      "pb:56995"
+      "pb:2172"
      ]
     },
     {
@@ -941,9 +962,9 @@
      "visual": "moon and sun",
      "visual2": "total solar eclipse",
      "clips": [
-      "pb:370344",
-      "pb:208574",
-      "pb:6219"
+      "pb:234880",
+      "pb:54707",
+      "pb:72540"
      ]
     },
     {
@@ -969,9 +990,9 @@
      "visual": "earth from space",
      "visual2": "total solar eclipse",
      "clips": [
-      "pb:8947",
-      "pb:54707",
-      "pb:15299"
+      "pb:15299",
+      "pb:229659",
+      "pb:204738"
      ]
     }
    ]

@@ -23,7 +23,7 @@
   "space explained"
  ],
  "insight": {
-  "chapter": 5,
+  "chapter": 7,
   "line": 13,
   "math": "body water boils at body temperature below 47 mm Hg = 63 millibars; Mars has 6.36 millibars; 63 / 6.36 = 9.9 times too thin"
  },
@@ -91,7 +91,7 @@
      "clips": [
       "pb:158368",
       "pb:132347",
-      "pb:216826"
+      "pb:170275"
      ]
     },
     {
@@ -126,8 +126,8 @@
      "visual2": "water boiling close up",
      "clips": [
       "pb:37712",
-      "pb:199840",
-      "pb:161162"
+      "pb:161162",
+      "pb:134308"
      ]
     },
     {
@@ -178,9 +178,12 @@
      "visual": "planet mercury",
      "visual2": "sun close up",
      "clips": [
-      "pb:25795",
+      "pb:33065",
       "pb:2172",
-      "pb:33065"
+      "pb:162916"
+     ],
+     "hook_clips": [
+      "pb:25795"
      ]
     },
     {
@@ -208,7 +211,7 @@
      "visual": "planet mercury",
      "visual2": "cratered surface",
      "clips": [
-      "pb:162916"
+      "pb:226216"
      ]
     },
     {
@@ -217,8 +220,8 @@
      "visual2": "planet mercury",
      "clips": [
       "pb:287865",
-      "pb:25795",
-      "pb:288329"
+      "pb:288329",
+      "pb:215697"
      ]
     },
     {
@@ -227,7 +230,7 @@
      "visual2": "vacuum chamber",
      "clips": [
       "pb:207863",
-      "pb:137085",
+      "pb:216826",
       "pb:66522"
      ]
     },
@@ -264,15 +267,23 @@
      "clips": [
       "pb:287865"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "heading": "Mercury, round two",
+   "lines": [
     {
-     "text": "Round two. We give you a tank of oxygen and a suit that holds pressure, but it has no cooling and no heating.",
+     "text": "We give you a tank of oxygen and a suit that holds pressure, but it has no cooling and no heating.",
      "visual": "astronaut suit close up",
      "visual2": "oxygen tank",
      "clips": [
-      "pb:170275",
+      "pb:126663",
       "pb:187135",
-      "pb:126663"
+      "pb:126662"
+     ],
+     "hook_clips": [
+      "pb:25795"
      ]
     },
     {
@@ -310,9 +321,9 @@
      "visual": "sunrise over horizon space",
      "visual2": "planet mercury",
      "clips": [
-      "pb:226216",
+      "pb:162916",
       "pb:33065",
-      "pb:226216"
+      "pb:133518"
      ]
     },
     {
@@ -320,9 +331,9 @@
      "visual": "slow rotating planet",
      "visual2": "clock time lapse",
      "clips": [
-      "pb:25795",
       "pb:25429",
-      "pb:33065"
+      "pb:197658",
+      "pb:207863"
      ]
     },
     {
@@ -331,8 +342,8 @@
      "visual2": "sunrise over horizon space",
      "clips": [
       "pb:4722",
-      "pb:226216",
-      "pb:129251"
+      "pb:129251",
+      "pb:3171"
      ]
     },
     {
@@ -340,9 +351,9 @@
      "visual": "walking feet desert",
      "visual2": "person walking sunrise",
      "clips": [
-      "pb:3171",
+      "pb:284566",
       "pb:139362",
-      "pb:4722"
+      "pb:16139"
      ]
     },
     {
@@ -350,9 +361,9 @@
      "visual": "person walking sunrise",
      "visual2": "walking feet desert",
      "clips": [
-      "pb:139362",
-      "pb:129251",
-      "pb:139362"
+      "pb:26085",
+      "pb:70970",
+      "pb:126788"
      ]
     },
     {
@@ -372,7 +383,7 @@
      "clips": [
       "pb:287865",
       "pb:45341",
-      "pb:288329"
+      "pb:19641"
      ]
     },
     {
@@ -381,8 +392,8 @@
      "visual2": "walking feet desert",
      "clips": [
       "pb:209665",
-      "pb:3171",
-      "pb:79637"
+      "pb:79637",
+      "pb:8281"
      ]
     },
     {
@@ -405,9 +416,12 @@
      "visual": "planet venus",
      "visual2": "planet venus clouds",
      "clips": [
-      "pb:87888",
       "pb:353193",
-      "pb:254323"
+      "pb:254323",
+      "pb:385259"
+     ],
+     "hook_clips": [
+      "pb:87888"
      ]
     },
     {
@@ -415,9 +429,9 @@
      "visual": "planet venus clouds",
      "visual2": "thick orange fog",
      "clips": [
-      "pb:385259",
       "pb:22441",
-      "pb:87888"
+      "pb:1469",
+      "pb:2344"
      ]
     },
     {
@@ -435,9 +449,9 @@
      "visual": "planet venus",
      "visual2": "planet mercury",
      "clips": [
-      "pb:353193",
-      "pb:162916",
-      "pb:254323"
+      "pb:25795",
+      "pb:33065",
+      "pb:162916"
      ]
     },
     {
@@ -445,9 +459,9 @@
      "visual": "thick orange fog",
      "visual2": "greenhouse glass",
      "clips": [
-      "pb:1469",
+      "pb:101441",
       "pb:55",
-      "pb:2344"
+      "pb:306"
      ]
     },
     {
@@ -483,7 +497,7 @@
      "clips": [
       "pb:267",
       "pb:90996",
-      "pb:2396"
+      "pb:1971"
      ]
     },
     {
@@ -491,9 +505,9 @@
      "visual": "thick orange fog",
      "visual2": "dense smoke",
      "clips": [
-      "pb:101441",
+      "pb:199558",
       "pb:98025",
-      "pb:22441"
+      "pb:192274"
      ]
     },
     {
@@ -502,8 +516,8 @@
      "visual2": "hand near heat",
      "clips": [
       "pb:94687",
-      "pb:1971",
-      "pb:192274"
+      "pb:140380",
+      "pb:7558"
      ]
     },
     {
@@ -512,7 +526,7 @@
      "visual2": "boiling water pot",
      "clips": [
       "pb:1261",
-      "pb:105688",
+      "pb:199840",
       "pb:17177"
      ]
     },
@@ -523,7 +537,7 @@
      "clips": [
       "pb:28243",
       "pb:66519",
-      "pb:28243"
+      "pb:26452"
      ]
     },
     {
@@ -532,8 +546,8 @@
      "visual2": "thick orange fog",
      "clips": [
       "pb:219833",
-      "pb:1469",
-      "pb:152085"
+      "pb:152085",
+      "pb:152174"
      ]
     },
     {
@@ -541,9 +555,9 @@
      "visual": "stopwatch close up",
      "visual2": "gas mask",
      "clips": [
-      "pb:26452",
+      "pb:113733",
       "pb:141102",
-      "pb:113733"
+      "pb:68062"
      ]
     },
     {
@@ -560,18 +574,26 @@
      "visual2": "lava close up",
      "clips": [
       "pb:206890",
-      "pb:152174",
-      "pb:215009"
+      "pb:215009",
+      "pb:257593"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "heading": "Venus, round two",
+   "lines": [
     {
-     "text": "Round two. We give you a suit that keeps you cool and gives you air.",
+     "text": "We give you a suit that keeps you cool and gives you air.",
      "visual": "astronaut suit close up",
      "visual2": "oxygen tank",
      "clips": [
-      "pb:126662",
+      "pb:132347",
       "pb:187138",
-      "pb:132347"
+      "pb:170275"
+     ],
+     "hook_clips": [
+      "pb:87888"
      ]
     },
     {
@@ -611,7 +633,7 @@
      "clips": [
       "pb:248",
       "pb:918",
-      "pb:130236"
+      "pb:13704"
      ]
     },
     {
@@ -619,9 +641,9 @@
      "visual": "deep ocean dark",
      "visual2": "crushed can",
      "clips": [
-      "pb:37712",
-      "pb:35094",
-      "pb:364463"
+      "pb:45954",
+      "pb:85580",
+      "pb:37712"
      ]
     },
     {
@@ -629,9 +651,9 @@
      "visual": "venera",
      "visual2": "broken machine",
      "clips": [
-      "pb:385259",
+      "pb:353193",
       "pb:8453",
-      "pb:87888"
+      "pb:254323"
      ]
     },
     {
@@ -639,9 +661,9 @@
      "visual": "venera",
      "visual2": "radio antenna",
      "clips": [
-      "pb:353193",
+      "pb:385259",
       "pb:179775",
-      "pb:254323"
+      "pb:42065"
      ]
     },
     {
@@ -649,9 +671,9 @@
      "visual": "venera",
      "visual2": "thick metal door",
      "clips": [
-      "pb:385259",
+      "pb:113115",
       "pb:20837",
-      "pb:87888"
+      "pb:216826"
      ]
     },
     {
@@ -659,9 +681,9 @@
      "visual": "planet venus clouds",
      "visual2": "above the clouds",
      "clips": [
-      "pb:353193",
       "pb:18390",
-      "pb:254323"
+      "pb:204006",
+      "pb:25780"
      ]
     },
     {
@@ -669,9 +691,9 @@
      "visual": "above the clouds",
      "visual2": "hot air balloon clouds",
      "clips": [
-      "pb:204006",
+      "pb:1154",
       "pb:186845",
-      "pb:25780"
+      "pb:64767"
      ]
     },
     {
@@ -681,7 +703,7 @@
      "clips": [
       "pb:184737",
       "pb:93305",
-      "pb:186845"
+      "pb:158384"
      ]
     },
     {
@@ -690,8 +712,8 @@
      "visual2": "planet venus clouds",
      "clips": [
       "pb:364656",
-      "pb:385259",
-      "pb:11722"
+      "pb:11722",
+      "pb:126816"
      ]
     },
     {
@@ -699,9 +721,9 @@
      "visual": "above the clouds",
      "visual2": "hot air balloon clouds",
      "clips": [
-      "pb:1154",
-      "pb:184737",
-      "pb:64767"
+      "pb:9825",
+      "pb:3186",
+      "pb:121799"
      ]
     },
     {
@@ -724,9 +746,12 @@
      "visual": "earth from space",
      "visual2": "open door light",
      "clips": [
-      "pb:20763",
+      "pb:56751",
       "pb:6714",
-      "pb:56751"
+      "pb:8947"
+     ],
+     "hook_clips": [
+      "pb:20763"
      ]
     },
     {
@@ -744,7 +769,7 @@
      "visual": "deep ocean dark",
      "visual2": "underwater blue",
      "clips": [
-      "pb:121213",
+      "pb:364463",
       "pb:13704"
      ]
     },
@@ -764,8 +789,8 @@
      "visual2": "person underwater bubbles",
      "clips": [
       "pb:908",
-      "pb:37712",
-      "pb:1085"
+      "pb:130239",
+      "pb:751"
      ]
     },
     {
@@ -805,7 +830,7 @@
      "clips": [
       "pb:345020",
       "pb:98979",
-      "pb:63281"
+      "pb:106086"
      ]
     },
     {
@@ -814,7 +839,7 @@
      "visual2": "earth from space",
      "clips": [
       "pb:26452",
-      "pb:8947",
+      "pb:15299",
       "pb:113733"
      ]
     },
@@ -879,6 +904,9 @@
       "pb:387175",
       "pb:127428",
       "pb:150605"
+     ],
+     "hook_clips": [
+      "pb:32990"
      ]
     },
     {
@@ -888,7 +916,7 @@
      "clips": [
       "pb:70898",
       "pb:186200",
-      "pb:387175"
+      "pb:131037"
      ]
     },
     {
@@ -897,8 +925,8 @@
      "visual2": "red desert",
      "clips": [
       "pb:21146",
-      "pb:127428",
-      "pb:246894"
+      "pb:246894",
+      "pb:7105"
      ]
     },
     {
@@ -906,7 +934,7 @@
      "visual": "red desert",
      "visual2": "person breathing cold air",
      "clips": [
-      "pb:70898"
+      "pb:150604"
      ]
     },
     {
@@ -922,9 +950,9 @@
      "visual": "planet mars",
      "visual2": "gas mask",
      "clips": [
-      "pb:32990",
+      "pb:65129",
       "pb:141102",
-      "pb:65129"
+      "pb:110868"
      ]
     },
     {
@@ -933,8 +961,8 @@
      "visual2": "planet mars surface",
      "clips": [
       "pb:128663",
-      "pb:131037",
-      "pb:16139"
+      "pb:70899",
+      "pb:220155"
      ]
     },
     {
@@ -943,8 +971,8 @@
      "visual2": "planet mars surface",
      "clips": [
       "pb:209885",
-      "pb:150605",
-      "pb:121213"
+      "pb:121213",
+      "pb:35094"
      ]
     },
     {
@@ -953,7 +981,7 @@
      "visual2": "empty desert wind",
      "clips": [
       "pb:119095",
-      "pb:70899",
+      "pb:16139",
       "pb:124078"
      ]
     },
@@ -962,7 +990,7 @@
      "visual": "dust storm",
      "visual2": "red desert",
      "clips": [
-      "pb:119095"
+      "pb:70899"
      ]
     },
     {
@@ -979,8 +1007,8 @@
      "visual2": "pressure gauge",
      "clips": [
       "pb:161162",
-      "pb:35094",
-      "pb:105688"
+      "pb:105688",
+      "pb:37712"
      ]
     },
     {
@@ -988,9 +1016,9 @@
      "visual": "pressure gauge",
      "visual2": "planet mars",
      "clips": [
-      "pb:209885",
-      "pb:110868",
-      "pb:121213"
+      "pb:191254",
+      "pb:208206",
+      "pb:149029"
      ]
     },
     {
@@ -998,19 +1026,26 @@
      "visual": "stopwatch close up",
      "visual2": "arizona desert",
      "clips": [
-      "pb:68062",
+      "pb:7374",
       "pb:87253",
-      "pb:7374"
+      "pb:43295"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "heading": "Mars, round two",
+   "lines": [
     {
-     "text": "Round two. We give you a pressure suit and air, but no heater.",
+     "text": "We give you a pressure suit and air, but no heater.",
      "visual": "astronaut suit close up",
      "visual2": "oxygen tank",
      "clips": [
-      "pb:170275",
-      "pb:234416",
-      "pb:126663"
+      "pb:126663",
+      "pb:234416"
+     ],
+     "hook_clips": [
+      "pb:32990"
      ]
     },
     {
@@ -1018,7 +1053,7 @@
      "visual": "sunset desert",
      "visual2": "red desert sunset",
      "clips": [
-      "pb:26085"
+      "pb:38921"
      ]
     },
     {
@@ -1045,7 +1080,7 @@
      "visual2": "frost close up",
      "clips": [
       "pb:234080",
-      "pb:7105"
+      "pb:190370"
      ]
     },
     {
@@ -1053,9 +1088,9 @@
      "visual": "planet mars",
      "visual2": "astronaut red planet",
      "clips": [
-      "pb:191254",
-      "pb:150604",
-      "pb:208206"
+      "pb:65129",
+      "pb:186198",
+      "pb:110868"
      ]
     },
     {
@@ -1112,7 +1147,7 @@
      "visual2": "planet mars",
      "clips": [
       "pb:326934",
-      "pb:149029",
+      "pb:191254",
       "pb:66519"
      ]
     },
@@ -1121,9 +1156,9 @@
      "visual": "planet mars",
      "visual2": "rocket launch",
      "clips": [
-      "pb:32990",
+      "pb:208206",
       "pb:228",
-      "pb:65129"
+      "pb:149029"
      ]
     },
     {
@@ -1144,9 +1179,12 @@
      "visual": "planet jupiter",
      "visual2": "outer space stars",
      "clips": [
-      "pb:48563",
+      "pb:160398",
       "pb:215697",
-      "pb:160398"
+      "pb:55982"
+     ],
+     "hook_clips": [
+      "pb:48563"
      ]
     },
     {
@@ -1154,7 +1192,7 @@
      "visual": "planet jupiter",
      "visual2": "magnetic field lines",
      "clips": [
-      "pb:55982"
+      "pb:113440"
      ]
     },
     {
@@ -1182,9 +1220,9 @@
      "visual": "gas clouds",
      "visual2": "pressure gauge",
      "clips": [
-      "pb:9825",
+      "pb:64759",
       "pb:209885",
-      "pb:158384"
+      "pb:111179"
      ]
     },
     {
@@ -1192,9 +1230,9 @@
      "visual": "frozen thermometer",
      "visual2": "antarctica snow storm",
      "clips": [
-      "pb:142579",
+      "pb:63281",
       "pb:185273",
-      "pb:151214"
+      "pb:142579"
      ]
     },
     {
@@ -1202,9 +1240,9 @@
      "visual": "skydiver falling",
      "visual2": "falling through clouds",
      "clips": [
-      "pb:64759",
       "pb:25780",
-      "pb:204006"
+      "pb:16135",
+      "pb:9825"
      ]
     },
     {
@@ -1212,9 +1250,9 @@
      "visual": "skydiver falling",
      "visual2": "planet jupiter clouds",
      "clips": [
+      "pb:204006",
       "pb:1154",
-      "pb:113440",
-      "pb:64767"
+      "pb:158384"
      ]
     },
     {
@@ -1222,9 +1260,9 @@
      "visual": "gas clouds",
      "visual2": "person gasping",
      "clips": [
-      "pb:9825",
+      "pb:64767",
       "pb:187136",
-      "pb:158384"
+      "pb:3186"
      ]
     },
     {
@@ -1233,8 +1271,8 @@
      "visual2": "gas clouds",
      "clips": [
       "pb:353619",
-      "pb:64759",
-      "pb:21617"
+      "pb:21617",
+      "pb:131701"
      ]
     },
     {
@@ -1242,9 +1280,9 @@
      "visual": "stopwatch close up",
      "visual2": "gas mask",
      "clips": [
-      "pb:43295",
+      "pb:21222",
       "pb:141102",
-      "pb:21222"
+      "pb:7416"
      ]
     },
     {
@@ -1252,9 +1290,9 @@
      "visual": "vacuum chamber",
      "visual2": "stopwatch close up",
      "clips": [
-      "pb:158368",
-      "pb:7416",
-      "pb:216826"
+      "pb:137085",
+      "pb:21844",
+      "pb:158368"
      ]
     },
     {
@@ -1263,7 +1301,7 @@
      "visual2": "red blood cells",
      "clips": [
       "pb:159049",
-      "pb:131701",
+      "pb:26799",
       "pb:37422"
      ]
     },
@@ -1273,16 +1311,24 @@
      "visual2": "stopwatch close up",
      "clips": [
       "pb:150243",
-      "pb:21844",
+      "pb:43613",
       "pb:42691"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "heading": "Jupiter, round two",
+   "lines": [
     {
-     "text": "Round two. You have oxygen, and you keep falling.",
+     "text": "You have oxygen, and you keep falling.",
      "visual": "skydiver falling",
      "visual2": "oxygen tank",
      "clips": [
-      "pb:126662"
+      "pb:64759"
+     ],
+     "hook_clips": [
+      "pb:24858"
      ]
     },
     {
@@ -1290,7 +1336,7 @@
      "visual": "warm light clouds",
      "visual2": "thermometer hot",
      "clips": [
-      "pb:199558"
+      "pb:22441"
      ]
     },
     {
@@ -1300,7 +1346,7 @@
      "clips": [
       "pb:256756",
       "pb:101792",
-      "pb:256756"
+      "pb:55982"
      ]
     },
     {
@@ -1308,9 +1354,9 @@
      "visual": "thermometer hot",
      "visual2": "pressure gauge",
      "clips": [
-      "pb:140380",
-      "pb:35094",
-      "pb:168788"
+      "pb:168788",
+      "pb:209885",
+      "pb:140380"
      ]
     },
     {
@@ -1318,9 +1364,9 @@
      "visual": "warm light clouds",
      "visual2": "gas clouds",
      "clips": [
-      "pb:22441",
-      "pb:25780",
-      "pb:1469"
+      "pb:1469",
+      "pb:111179",
+      "pb:199558"
      ]
     },
     {
@@ -1338,9 +1384,9 @@
      "visual": "scuba diver",
      "visual2": "deep sea diver",
      "clips": [
+      "pb:130236",
       "pb:314749",
-      "pb:130239",
-      "pb:751"
+      "pb:248"
      ]
     },
     {
@@ -1348,9 +1394,9 @@
      "visual": "warm light clouds",
      "visual2": "skydiver falling",
      "clips": [
-      "pb:199558",
-      "pb:9825",
-      "pb:204006"
+      "pb:204006",
+      "pb:126662",
+      "pb:25780"
      ]
     },
     {
@@ -1368,9 +1414,9 @@
      "visual": "gas clouds",
      "visual2": "molten metal",
      "clips": [
-      "pb:1154",
-      "pb:234084",
-      "pb:158384"
+      "pb:9825",
+      "pb:165041",
+      "pb:1154"
      ]
     },
     {
@@ -1379,7 +1425,7 @@
      "visual2": "molten metal",
      "clips": [
       "pb:118787",
-      "pb:219833",
+      "pb:234084",
       "pb:58013"
      ]
     },
@@ -1388,9 +1434,9 @@
      "visual": "molten metal",
      "visual2": "falling through clouds",
      "clips": [
-      "pb:152174",
-      "pb:64767",
-      "pb:144678"
+      "pb:219833",
+      "pb:16135",
+      "pb:152174"
      ]
     },
     {
@@ -1411,6 +1457,9 @@
      "visual": "planet saturn rings",
      "visual2": "planet saturn",
      "clips": [
+      "pb:129938"
+     ],
+     "hook_clips": [
       "pb:147239"
      ]
     },
@@ -1419,7 +1468,7 @@
      "visual": "gas clouds",
      "visual2": "open door light",
      "clips": [
-      "pb:64759",
+      "pb:158384",
       "pb:6714"
      ]
     },
@@ -1429,7 +1478,7 @@
      "visual2": "planet saturn",
      "clips": [
       "pb:119600",
-      "pb:129938",
+      "pb:10754",
       "pb:133435"
      ]
     },
@@ -1438,7 +1487,7 @@
      "visual": "frozen thermometer",
      "visual2": "frozen ice close up",
      "clips": [
-      "pb:53906"
+      "pb:151214"
      ]
     },
     {
@@ -1468,7 +1517,7 @@
      "clips": [
       "pb:234784",
       "pb:122448",
-      "pb:151214"
+      "pb:225766"
      ]
     },
     {
@@ -1477,7 +1526,7 @@
      "visual2": "falling through clouds",
      "clips": [
       "pb:3258",
-      "pb:25780",
+      "pb:64767",
       "pb:390823"
      ]
     },
@@ -1486,9 +1535,9 @@
      "visual": "falling through clouds",
      "visual2": "gas clouds",
      "clips": [
-      "pb:9825",
-      "pb:204006",
-      "pb:1154"
+      "pb:64759",
+      "pb:111179",
+      "pb:3186"
      ]
     },
     {
@@ -1496,9 +1545,9 @@
      "visual": "gas clouds",
      "visual2": "person gasping",
      "clips": [
-      "pb:158384",
+      "pb:25780",
       "pb:187135",
-      "pb:64767"
+      "pb:9825"
      ]
     },
     {
@@ -1506,9 +1555,9 @@
      "visual": "planet saturn rings",
      "visual2": "blurred vision",
      "clips": [
-      "pb:10754",
+      "pb:389190",
       "pb:78820",
-      "pb:389190"
+      "pb:223763"
      ]
     },
     {
@@ -1525,7 +1574,7 @@
      "visual2": "frozen thermometer",
      "clips": [
       "pb:327101",
-      "pb:32082",
+      "pb:53906",
       "pb:185273"
      ]
     },
@@ -1535,8 +1584,8 @@
      "visual2": "frost close up",
      "clips": [
       "pb:126662",
-      "pb:190370",
-      "pb:64759"
+      "pb:21146",
+      "pb:204006"
      ]
     },
     {
@@ -1544,9 +1593,9 @@
      "visual": "warm light clouds",
      "visual2": "pressure gauge",
      "clips": [
-      "pb:199558",
-      "pb:209885",
-      "pb:22441"
+      "pb:22441",
+      "pb:35094",
+      "pb:1469"
      ]
     },
     {
@@ -1555,7 +1604,7 @@
      "visual2": "planet saturn",
      "clips": [
       "pb:145736",
-      "pb:223763",
+      "pb:161333",
       "pb:48852"
      ]
     },
@@ -1565,8 +1614,8 @@
      "visual2": "planet saturn rings",
      "clips": [
       "pb:133519",
-      "pb:161333",
-      "pb:133519"
+      "pb:124488",
+      "pb:350577"
      ]
     },
     {
@@ -1574,9 +1623,9 @@
      "visual": "planet saturn rings",
      "visual2": "cassini",
      "clips": [
-      "pb:147239",
-      "pb:145736",
-      "pb:129938"
+      "pb:5",
+      "pb:217933",
+      "pb:133518"
      ]
     },
     {
@@ -1584,9 +1633,9 @@
      "visual": "planet saturn rings",
      "visual2": "open door light",
      "clips": [
-      "pb:10754",
       "pb:20837",
-      "pb:389190"
+      "pb:216826",
+      "pb:19641"
      ]
     }
    ]
@@ -1599,9 +1648,12 @@
      "visual": "titan moon",
      "visual2": "orange haze",
      "clips": [
-      "pb:132363",
       "pb:132365",
+      "pb:73428",
       "pb:161328"
+     ],
+     "hook_clips": [
+      "pb:132363"
      ]
     },
     {
@@ -1609,9 +1661,9 @@
      "visual": "titan moon",
      "visual2": "planet mercury",
      "clips": [
-      "pb:73428",
-      "pb:162916",
-      "pb:132363"
+      "pb:226216",
+      "pb:25795",
+      "pb:33065"
      ]
     },
     {
@@ -1620,8 +1672,8 @@
      "visual2": "orange haze",
      "clips": [
       "pb:209885",
-      "pb:1469",
-      "pb:35094"
+      "pb:22441",
+      "pb:121213"
      ]
     },
     {
@@ -1629,9 +1681,9 @@
      "visual": "scuba diver",
      "visual2": "swimming pool underwater",
      "clips": [
-      "pb:248",
+      "pb:130236",
       "pb:83059",
-      "pb:130236"
+      "pb:314749"
      ]
     },
     {
@@ -1639,9 +1691,9 @@
      "visual": "orange haze",
      "visual2": "space suit empty",
      "clips": [
-      "pb:22441",
+      "pb:1469",
       "pb:132347",
-      "pb:132365"
+      "pb:126662"
      ]
     },
     {
@@ -1649,9 +1701,9 @@
      "visual": "orange haze",
      "visual2": "gas mask",
      "clips": [
-      "pb:73428",
       "pb:187140",
-      "pb:1469"
+      "pb:187136",
+      "pb:141102"
      ]
     },
     {
@@ -1659,7 +1711,7 @@
      "visual": "stopwatch close up",
      "visual2": "orange haze",
      "clips": [
-      "pb:43613"
+      "pb:21952"
      ]
     },
     {
@@ -1667,9 +1719,9 @@
      "visual": "frozen thermometer",
      "visual2": "frozen ice close up",
      "clips": [
-      "pb:385077",
+      "pb:32082",
       "pb:236893",
-      "pb:345020"
+      "pb:385077"
      ]
     },
     {
@@ -1677,9 +1729,9 @@
      "visual": "methane lake",
      "visual2": "rain on water",
      "clips": [
-      "pb:161328",
       "pb:119064",
-      "pb:73428"
+      "pb:8258",
+      "pb:126816"
      ]
     },
     {
@@ -1689,7 +1741,7 @@
      "clips": [
       "pb:187138",
       "pb:329674",
-      "pb:187136"
+      "pb:187135"
      ]
     },
     {
@@ -1708,8 +1760,8 @@
      "visual2": "titan moon",
      "clips": [
       "pb:47601",
-      "pb:132363",
-      "pb:73144"
+      "pb:73144",
+      "pb:121799"
      ]
     },
     {
@@ -1718,8 +1770,8 @@
      "visual2": "titan moon",
      "clips": [
       "pb:126412",
-      "pb:132365",
-      "pb:119278"
+      "pb:119278",
+      "pb:241"
      ]
     },
     {
@@ -1742,9 +1794,12 @@
      "visual": "planet uranus",
      "visual2": "planet uranus rings",
      "clips": [
-      "pb:37695",
       "pb:382004",
-      "pb:226381"
+      "pb:226381",
+      "pb:5"
+     ],
+     "hook_clips": [
+      "pb:37695"
      ]
     },
     {
@@ -1753,8 +1808,8 @@
      "visual2": "planet uranus",
      "clips": [
       "pb:29342",
-      "pb:37695",
-      "pb:144178"
+      "pb:144178",
+      "pb:26967"
      ]
     },
     {
@@ -1771,8 +1826,8 @@
      "visual2": "telescope observatory",
      "clips": [
       "pb:30706",
-      "pb:26967",
-      "pb:220476"
+      "pb:220476",
+      "pb:28243"
      ]
     },
     {
@@ -1780,9 +1835,9 @@
      "visual": "frost close up",
      "visual2": "person gasping",
      "clips": [
-      "pb:21146",
+      "pb:246894",
       "pb:61292",
-      "pb:246894"
+      "pb:7105"
      ]
     },
     {
@@ -1790,7 +1845,7 @@
      "visual": "stopwatch close up",
      "visual2": "planet uranus",
      "clips": [
-      "pb:21952"
+      "pb:37006"
      ]
     },
     {
@@ -1798,9 +1853,9 @@
      "visual": "gas clouds",
      "visual2": "person gasping",
      "clips": [
-      "pb:25780",
+      "pb:1154",
       "pb:366577",
-      "pb:9825"
+      "pb:158384"
      ]
     },
     {
@@ -1808,9 +1863,9 @@
      "visual": "frozen thermometer",
      "visual2": "frozen ice close up",
      "clips": [
-      "pb:63281",
+      "pb:345020",
       "pb:7491",
-      "pb:142579"
+      "pb:63281"
      ]
     },
     {
@@ -1820,7 +1875,7 @@
      "clips": [
       "pb:2344",
       "pb:234416",
-      "pb:7558"
+      "pb:98025"
      ]
     },
     {
@@ -1828,9 +1883,9 @@
      "visual": "liquid nitrogen",
      "visual2": "frozen ice close up",
      "clips": [
-      "pb:98025",
+      "pb:7558",
       "pb:213424",
-      "pb:2344"
+      "pb:27983"
      ]
     },
     {
@@ -1838,9 +1893,9 @@
      "visual": "planet uranus",
      "visual2": "frozen thermometer",
      "clips": [
-      "pb:382004",
-      "pb:53906",
-      "pb:226381"
+      "pb:142579",
+      "pb:151214",
+      "pb:53906"
      ]
     },
     {
@@ -1849,8 +1904,8 @@
      "visual2": "planet uranus",
      "clips": [
       "pb:183279",
-      "pb:37695",
-      "pb:202877"
+      "pb:202877",
+      "pb:169951"
      ]
     },
     {
@@ -1859,8 +1914,8 @@
      "visual2": "planet uranus rings",
      "clips": [
       "pb:191565",
-      "pb:382004",
-      "pb:103801"
+      "pb:103801",
+      "pb:385077"
      ]
     },
     {
@@ -1869,8 +1924,8 @@
      "visual2": "long dark winter",
      "clips": [
       "pb:91853",
-      "pb:385077",
-      "pb:91853"
+      "pb:212511",
+      "pb:139362"
      ]
     },
     {
@@ -1879,7 +1934,7 @@
      "visual2": "planet uranus",
      "clips": [
       "pb:28067",
-      "pb:226381"
+      "pb:3127"
      ]
     },
     {
@@ -1899,7 +1954,7 @@
      "clips": [
       "pb:6152",
       "pb:50040",
-      "pb:3122"
+      "pb:398"
      ]
     },
     {
@@ -1907,9 +1962,9 @@
      "visual": "dark clouds lightning",
      "visual2": "deep ocean dark",
      "clips": [
-      "pb:3127",
+      "pb:16160",
       "pb:918",
-      "pb:16160"
+      "pb:45954"
      ]
     },
     {
@@ -1917,9 +1972,9 @@
      "visual": "planet neptune",
      "visual2": "deep space",
      "clips": [
-      "pb:398",
-      "pb:133518",
-      "pb:186980"
+      "pb:186980",
+      "pb:217933",
+      "pb:390869"
      ]
     }
    ]
@@ -1932,8 +1987,11 @@
      "visual": "planet neptune",
      "visual2": "deep space",
      "clips": [
-      "pb:390869",
-      "pb:19641"
+      "pb:398",
+      "pb:134308"
+     ],
+     "hook_clips": [
+      "pb:50040"
      ]
     },
     {
@@ -1942,7 +2000,7 @@
      "visual2": "planet neptune",
      "clips": [
       "pb:201308",
-      "pb:50040",
+      "pb:186980",
       "pb:22183"
      ]
     },
@@ -1952,8 +2010,8 @@
      "visual2": "planet neptune",
      "clips": [
       "pb:30217",
-      "pb:398",
-      "pb:16135"
+      "pb:390869",
+      "pb:215347"
      ]
     },
     {
@@ -1962,7 +2020,7 @@
      "visual2": "falling through clouds",
      "clips": [
       "pb:102513",
-      "pb:204006",
+      "pb:16135",
       "pb:3258"
      ]
     },
@@ -1971,9 +2029,9 @@
      "visual": "gas clouds",
      "visual2": "person gasping",
      "clips": [
-      "pb:1154",
-      "pb:187135",
-      "pb:158384"
+      "pb:64767",
+      "pb:187138",
+      "pb:64759"
      ]
     },
     {
@@ -1981,7 +2039,7 @@
      "visual": "frozen ice close up",
      "visual2": "frozen thermometer",
      "clips": [
-      "pb:27983"
+      "pb:47614"
      ]
     },
     {
@@ -1989,9 +2047,9 @@
      "visual": "planet neptune",
      "visual2": "glowing embers",
      "clips": [
-      "pb:186980",
       "pb:239511",
-      "pb:390869"
+      "pb:211718",
+      "pb:140380"
      ]
     },
     {
@@ -2000,7 +2058,7 @@
      "visual2": "deep space",
      "clips": [
       "pb:143016",
-      "pb:121799",
+      "pb:215697",
       "pb:126663"
      ]
     },
@@ -2010,8 +2068,8 @@
      "visual2": "planet neptune",
      "clips": [
       "pb:18740",
-      "pb:50040",
-      "pb:398"
+      "pb:183279",
+      "pb:169951"
      ]
     },
     {
@@ -2019,9 +2077,9 @@
      "visual": "radio antenna",
      "visual2": "satellite dish",
      "clips": [
-      "pb:42065",
       "pb:40041",
-      "pb:179775"
+      "pb:179775",
+      "pb:42065"
      ]
     },
     {
@@ -2030,8 +2088,8 @@
      "visual2": "clock ticking",
      "clips": [
       "pb:144178",
-      "pb:37006",
-      "pb:42065"
+      "pb:122810",
+      "pb:201528"
      ]
     },
     {
@@ -2040,8 +2098,8 @@
      "visual2": "planet neptune",
      "clips": [
       "pb:385798",
-      "pb:186980",
-      "pb:20042"
+      "pb:20042",
+      "pb:389188"
      ]
     },
     {
@@ -2050,8 +2108,8 @@
      "visual2": "deep space",
      "clips": [
       "pb:126662",
-      "pb:134308",
-      "pb:143016"
+      "pb:133518",
+      "pb:19641"
      ]
     }
    ]
@@ -2065,6 +2123,9 @@
      "visual2": "stopwatch close up",
      "clips": [
       "pb:8256"
+     ],
+     "hook_clips": [
+      "pb:281915"
      ]
     },
     {
@@ -2072,9 +2133,9 @@
      "visual": "cratered surface",
      "visual2": "planet mars surface",
      "clips": [
-      "pb:287865",
-      "pb:186200",
-      "pb:288329"
+      "pb:288329",
+      "pb:387175",
+      "pb:287865"
      ]
     },
     {
@@ -2082,9 +2143,9 @@
      "visual": "planet jupiter",
      "visual2": "planet neptune",
      "clips": [
-      "pb:24858",
-      "pb:390869",
-      "pb:48563"
+      "pb:48563",
+      "pb:50040",
+      "pb:160398"
      ]
     },
     {
@@ -2102,8 +2163,8 @@
      "visual": "planet mars",
      "visual2": "planet saturn",
      "clips": [
-      "pb:110868",
-      "pb:223763"
+      "pb:32990",
+      "pb:147239"
      ]
     },
     {
@@ -2111,9 +2172,9 @@
      "visual": "cratered surface",
      "visual2": "planet venus",
      "clips": [
-      "pb:287865",
+      "pb:226216",
       "pb:254323",
-      "pb:288329"
+      "pb:385259"
      ]
     },
     {
@@ -2122,8 +2183,8 @@
      "visual2": "molten metal",
      "clips": [
       "pb:31569",
-      "pb:234084",
-      "pb:169951"
+      "pb:165041",
+      "pb:234080"
      ]
     },
     {
@@ -2131,9 +2192,9 @@
      "visual": "frozen ice close up",
      "visual2": "planet neptune",
      "clips": [
-      "pb:47614",
-      "pb:50040",
-      "pb:7141"
+      "pb:7141",
+      "pb:398",
+      "pb:236893"
      ]
     },
     {
@@ -2141,9 +2202,9 @@
      "visual": "earth from space",
      "visual2": "atmosphere from space",
      "clips": [
-      "pb:15299",
+      "pb:232205",
       "pb:51560",
-      "pb:232205"
+      "pb:2611"
      ]
     },
     {
@@ -2162,8 +2223,8 @@
      "visual2": "planet mars",
      "clips": [
       "pb:10339",
-      "pb:191254",
-      "pb:183279"
+      "pb:65129",
+      "pb:202877"
      ]
     },
     {
@@ -2171,9 +2232,9 @@
      "visual": "planet jupiter",
      "visual2": "planet uranus",
      "clips": [
-      "pb:160398",
+      "pb:113440",
       "pb:37695",
-      "pb:55982"
+      "pb:150243"
      ]
     },
     {
@@ -2181,9 +2242,9 @@
      "visual": "planet saturn",
      "visual2": "earth from space",
      "clips": [
-      "pb:161333",
-      "pb:2611",
-      "pb:147239"
+      "pb:129938",
+      "pb:20763",
+      "pb:10754"
      ]
     }
    ]
@@ -2337,1105 +2398,690 @@
    "access": "search excerpt"
   },
   {
-   "at": "2/12",
+   "at": "3/2",
    "url": "https://science.nasa.gov/mercury/facts/",
    "access": "search excerpt"
   },
   {
-   "at": "2/12",
+   "at": "3/2",
    "calc": "800 F is within the 700 to 900 F range of wood fired pizza ovens, everyday comparison"
   },
   {
-   "at": "2/14",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "2/16",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "2/17",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "2/17",
-   "calc": "circumference 9,526 miles / (176 x 24 h = 4,224 h) = 2.3 mph"
-  },
-  {
-   "at": "2/18",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "2/18",
-   "calc": "2.3 mph is below a normal walking speed of about 3 mph"
-  },
-  {
-   "at": "2/19",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "2/19",
-   "calc": "one full day and night cycle at the speed of the terminator"
-  },
-  {
-   "at": "2/20",
-   "url": "https://www.jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "2/21",
-   "url": "https://www.jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "2/22",
-   "calc": "our own remark; heat, cold and ice are each sourced above"
-  },
-  {
-   "at": "2/23",
-   "calc": "our own conclusion"
-  },
-  {
-   "at": "3/1",
-   "url": "https://science.nasa.gov/venus/venus-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/3",
-   "url": "https://science.nasa.gov/venus/venus-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/3",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
-   "access": "search excerpt"
-  },
-  {
    "at": "3/4",
    "url": "https://science.nasa.gov/mercury/facts/",
    "access": "search excerpt"
   },
   {
-   "at": "3/4",
-   "url": "https://science.nasa.gov/venus/venus-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/5",
-   "url": "https://science.nasa.gov/venus/venus-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/5",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "at": "3/6",
+   "url": "https://science.nasa.gov/mercury/facts/",
    "access": "search excerpt"
   },
   {
    "at": "3/7",
-   "url": "https://publicdomainreview.org/collection/experiments-and-observations-in-a-heated-room-1774/",
+   "url": "https://science.nasa.gov/mercury/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "3/7",
+   "calc": "circumference 9,526 miles / (176 x 24 h = 4,224 h) = 2.3 mph"
+  },
+  {
+   "at": "3/8",
+   "url": "https://science.nasa.gov/mercury/facts/",
    "access": "search excerpt"
   },
   {
    "at": "3/8",
-   "url": "https://publicdomainreview.org/collection/experiments-and-observations-in-a-heated-room-1774/",
+   "calc": "2.3 mph is below a normal walking speed of about 3 mph"
+  },
+  {
+   "at": "3/9",
+   "url": "https://science.nasa.gov/mercury/facts/",
    "access": "search excerpt"
   },
   {
    "at": "3/9",
-   "calc": "standard physics, heat transfer to skin rises with gas density"
+   "calc": "one full day and night cycle at the speed of the terminator"
   },
   {
    "at": "3/10",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "url": "https://www.jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence/",
    "access": "search excerpt"
-  },
-  {
-   "at": "3/10",
-   "calc": "65 kg per cubic metre / 1.2 = 54"
   },
   {
    "at": "3/11",
-   "calc": "standard physics, convective heating rises with density"
+   "url": "https://www.jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence/",
+   "access": "search excerpt"
   },
   {
    "at": "3/12",
-   "calc": "everyday comparison"
+   "calc": "our own remark; heat, cold and ice are each sourced above"
   },
   {
-   "at": "3/15",
-   "url": "https://stacks.cdc.gov/view/cdc/19367/cdc_19367_DS1.pdf",
-   "access": "search excerpt"
+   "at": "3/13",
+   "calc": "our own conclusion"
   },
   {
-   "at": "3/16",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/16",
-   "url": "https://stacks.cdc.gov/view/cdc/19367/cdc_19367_DS1.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/16",
-   "calc": "96.5 / 27.9 = 3.5"
-  },
-  {
-   "at": "3/17",
-   "calc": "our own estimate, said as a guess in line 12"
-  },
-  {
-   "at": "3/19",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/20",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/20",
-   "calc": "91 extra bars x 10 m of seawater per bar = about 910 m = 2,990 feet"
-  },
-  {
-   "at": "3/21",
-   "url": "https://www.guinnessworldrecords.com/world-records/119005-deepest-dive-in-a-hyperbaric-chamber",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/22",
-   "url": "https://www.guinnessworldrecords.com/world-records/119005-deepest-dive-in-a-hyperbaric-chamber",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/22",
-   "calc": "701 m = 2,300 feet; 701 / 10 + 1 = 71 atmospheres"
-  },
-  {
-   "at": "3/23",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/23",
-   "url": "https://www.guinnessworldrecords.com/world-records/119005-deepest-dive-in-a-hyperbaric-chamber",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/23",
-   "calc": "92 is more than 71"
-  },
-  {
-   "at": "3/24",
-   "url": "https://solarsystem.nasa.gov/missions/venera-13/in-depth/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/25",
-   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-060A",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/26",
-   "url": "https://solarsystem.nasa.gov/missions/venera-13/in-depth/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/26",
-   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-060A",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/26",
-   "calc": "23 to 127 minutes"
-  },
-  {
-   "at": "3/28",
-   "url": "https://ntrs.nasa.gov/api/citations/20205008515/downloads/Venus_cities-AIAA-ASCEND-smaller.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/28",
-   "calc": "56 km = 34.8 miles; 20 C = 68 F; 0.56 bar"
-  },
-  {
-   "at": "3/29",
-   "url": "https://ntrs.nasa.gov/citations/19930027379",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/30",
+   "at": "4/1",
    "url": "https://science.nasa.gov/venus/venus-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/31",
-   "url": "https://ntrs.nasa.gov/api/citations/20205008515/downloads/Venus_cities-AIAA-ASCEND-smaller.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "3/31",
-   "calc": "our own judgement"
-  },
-  {
-   "at": "4/2",
-   "url": "https://science.nasa.gov/earth/explore/the-global-ocean/",
    "access": "search excerpt"
   },
   {
    "at": "4/3",
-   "url": "https://science.nasa.gov/earth/explore/the-global-ocean/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/4",
-   "url": "https://www.weather.gov/safety/coldwater",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/5",
-   "url": "https://www.weather.gov/safety/coldwater",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/6",
-   "url": "https://science.nasa.gov/earth/explore/the-global-ocean/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/6",
-   "url": "https://www.weather.gov/safety/coldwater",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/6",
-   "calc": "follows from the 71 percent"
-  },
-  {
-   "at": "4/7",
-   "url": "https://wmo.int/asu-map?map=Temp_020",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/8",
-   "url": "https://wmo.int/asu-map?map=Temp_020",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/8",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/8",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/8",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/8",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/8",
-   "calc": "Jupiter at 1 bar is minus 162 F, Saturn minus 218 F, Uranus minus 323 F, Neptune minus 330 F"
-  },
-  {
-   "at": "4/10",
-   "calc": "our own judgement"
-  },
-  {
-   "at": "4/12",
-   "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/Intro_Aviation_Physiology.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/13",
-   "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/Intro_Aviation_Physiology.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "4/13",
-   "calc": "63,000 / 5,280 = 11.9 miles; at 48 mph that is 15 minutes"
-  },
-  {
-   "at": "4/14",
-   "calc": "Everest at 29,032 feet is less than half of 63,000 feet"
-  },
-  {
-   "at": "5/1",
-   "url": "https://science.nasa.gov/mars/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/2",
-   "url": "https://science.nasa.gov/mars/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/3",
-   "url": "https://science.nasa.gov/mars/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/4",
-   "calc": "our own remark"
-  },
-  {
-   "at": "5/6",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/7",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/7",
-   "calc": "follows from the pressure in the next lines"
-  },
-  {
-   "at": "5/8",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/9",
-   "url": "https://www.nasa.gov/solar-system/the-fact-and-fiction-of-martian-dust-storms/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/10",
-   "calc": "density about 0.016 kg per cubic metre against 1.2 at sea level, so wind force is about 75 times weaker"
-  },
-  {
-   "at": "5/11",
-   "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/Intro_Aviation_Physiology.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/11",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/12",
-   "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/Intro_Aviation_Physiology.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/12",
-   "calc": "47 mm Hg = 63 millibars"
-  },
-  {
-   "at": "5/13",
-   "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/Intro_Aviation_Physiology.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/13",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/13",
-   "calc": "63 / 6.36 = 9.9"
-  },
-  {
-   "at": "5/14",
-   "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/14",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/17",
-   "url": "https://science.nasa.gov/mars/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/18",
-   "url": "https://science.nasa.gov/mars/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/19",
-   "url": "https://science.nasa.gov/mars/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/19",
-   "calc": "our own conclusion"
-  },
-  {
-   "at": "5/22",
-   "url": "https://www.swri.org/newsroom/press-releases/swri-scientists-publish-first-radiation-measurements-the-surface-of-mars",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/24",
-   "url": "https://www.swri.org/newsroom/press-releases/swri-scientists-publish-first-radiation-measurements-the-surface-of-mars",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/24",
-   "calc": "1,000 / 0.67 = 1,493 days = 4.1 years"
-  },
-  {
-   "at": "5/25",
-   "url": "https://www.jpl.nasa.gov/news/data-from-nasa-rovers-voyage-to-mars-aids-planning/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "5/26",
-   "calc": "summary of this chapter"
-  },
-  {
-   "at": "5/27",
-   "calc": "our own judgement"
-  },
-  {
-   "at": "5/28",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/2",
-   "url": "https://www.esa.int/articles/jupiter-s-radiation-belts-and-how-to-survive-them",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/3",
-   "url": "https://www.esa.int/articles/jupiter-s-radiation-belts-and-how-to-survive-them",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/5",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/6",
-   "url": "https://wmo.int/asu-map?map=Temp_020",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/6",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/6",
-   "calc": "165 K = minus 108 C = minus 162 F"
-  },
-  {
-   "at": "6/7",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/8",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/8",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/8",
-   "calc": "2.36 to 2.64 times"
-  },
-  {
-   "at": "6/9",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/10",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/11",
-   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/12",
-   "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/12",
-   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/13",
-   "calc": "mechanism, the last oxygenated blood reaches the brain within that time"
-  },
-  {
-   "at": "6/14",
-   "calc": "Jupiter is the largest planet and mostly hydrogen and helium gas"
-  },
-  {
-   "at": "6/16",
-   "url": "https://arxiv.org/pdf/1610.05506",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/17",
-   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/18",
-   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/18",
-   "url": "https://arxiv.org/pdf/1610.05506",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/18",
-   "calc": "428 K = 155 C = 311 F"
-  },
-  {
-   "at": "6/19",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/19",
-   "url": "https://arxiv.org/pdf/1610.05506",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/19",
-   "calc": "temperature rises steadily from 165 K to 428 K"
-  },
-  {
-   "at": "6/20",
-   "calc": "T rises as P to the power 0.31 (from 165 K at 1 bar to 428 K at 22 bar), so 293 K falls at (293/165)^(1/0.31) = 6.5 bar"
-  },
-  {
-   "at": "6/21",
-   "calc": "(6.5 minus 1) x 10 m = 55 m = 180 feet; far below the 71 atmosphere record of source 9"
-  },
-  {
-   "at": "6/22",
-   "calc": "follows from the two lines above"
-  },
-  {
-   "at": "6/23",
-   "url": "https://arxiv.org/pdf/1610.05506",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/24",
-   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/25",
-   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/26",
-   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "6/26",
-   "calc": "our own conclusion"
-  },
-  {
-   "at": "7/3",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "7/3",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "7/3",
-   "calc": "0.92 to 1.14 times, depending on the definition"
-  },
-  {
-   "at": "7/4",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "7/4",
-   "calc": "134 K = minus 139 C = minus 218 F"
-  },
-  {
-   "at": "7/5",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "7/5",
-   "calc": "400 m/s x 2.237 = 895 mph"
-  },
-  {
-   "at": "7/7",
-   "calc": "mechanism, force depends on relative speed"
-  },
-  {
-   "at": "7/8",
-   "calc": "drag brings a falling body to the speed of the air around it"
-  },
-  {
-   "at": "7/9",
-   "calc": "same mechanism"
-  },
-  {
-   "at": "7/10",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "7/11",
-   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "7/11",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "7/13",
-   "url": "https://wmo.int/asu-map?map=Temp_020",
-   "access": "search excerpt"
-  },
-  {
-   "at": "7/13",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "7/13",
-   "calc": "minus 218 minus (minus 128.6) = 89 degrees Fahrenheit"
-  },
-  {
-   "at": "7/14",
-   "calc": "same effect as wind chill"
-  },
-  {
-   "at": "7/15",
-   "calc": "all four giant planets get hotter with depth, see source 24"
-  },
-  {
-   "at": "7/16",
-   "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "7/17",
-   "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "7/18",
-   "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "8/1",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "8/2",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "8/3",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "8/4",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "8/4",
-   "calc": "15 m is within ordinary recreational diving depth"
-  },
-  {
-   "at": "8/5",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "8/5",
-   "calc": "1.5 to 1.6 bar is a pressure people live with when diving"
-  },
-  {
-   "at": "8/6",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "8/7",
-   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "8/8",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "8/9",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "8/10",
-   "calc": "our own conclusion from pressure, air and temperature"
-  },
-  {
-   "at": "8/11",
-   "calc": "same"
-  },
-  {
-   "at": "8/12",
-   "calc": "compared over the places in this video"
-  },
-  {
-   "at": "8/13",
-   "url": "https://science.nasa.gov/missions/dragonfly/nasas-dragonfly-rotorcraft-mission-to-saturns-moon-titan-confirmed/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/1",
-   "url": "https://science.nasa.gov/uranus/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/2",
-   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/3",
-   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/4",
-   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/5",
-   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/6",
-   "calc": "our own remark"
-  },
-  {
-   "at": "9/7",
-   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/7",
-   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/7",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/8",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/8",
-   "calc": "76 K = minus 197 C = minus 323 F"
-  },
-  {
-   "at": "9/9",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/9",
-   "calc": "at 1 bar oxygen condenses at 90 K and nitrogen at 77 K, both above 76 K"
-  },
-  {
-   "at": "9/10",
-   "calc": "follows from the line above"
-  },
-  {
-   "at": "9/11",
-   "url": "https://science.nasa.gov/uranus/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/11",
-   "calc": "49 K = minus 224.2 C = minus 371 F"
-  },
-  {
-   "at": "9/12",
-   "url": "https://science.nasa.gov/uranus/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/13",
-   "url": "https://science.nasa.gov/uranus/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/14",
-   "url": "https://science.nasa.gov/uranus/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/14",
-   "calc": "21 years"
-  },
-  {
-   "at": "9/16",
-   "url": "https://www6.slac.stanford.edu/news/2017-08-21-scientists-create-diamond-rain-forms-interior-icy-giant-planets",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/17",
-   "url": "https://www6.slac.stanford.edu/news/2017-08-21-scientists-create-diamond-rain-forms-interior-icy-giant-planets",
-   "access": "search excerpt"
-  },
-  {
-   "at": "9/18",
-   "url": "https://www6.slac.stanford.edu/news/2017-08-21-scientists-create-diamond-rain-forms-interior-icy-giant-planets",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/1",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/2",
-   "url": "https://science.nasa.gov/photojournal/neptunes-stormy-disposition/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/2",
-   "calc": "full daylight about 100,000 lux / 900 = 110 lux, ordinary lamp light indoors"
-  },
-  {
-   "at": "10/3",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/4",
-   "calc": "same mechanism as in the Saturn chapter"
-  },
-  {
-   "at": "10/5",
-   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/5",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/6",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/6",
-   "calc": "72 K = minus 201 C = minus 330 F"
-  },
-  {
-   "at": "10/7",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/7",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/7",
-   "calc": "72 K against 76 K at the 1 bar level"
-  },
-  {
-   "at": "10/9",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/9",
-   "calc": "900 times dimmer, still far brighter than any other star"
-  },
-  {
-   "at": "10/10",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/11",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/11",
-   "calc": "4 + 4 = 8 hours"
-  },
-  {
-   "at": "10/12",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "10/13",
-   "calc": "our own closing thought"
-  },
-  {
-   "at": "11/2",
-   "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/2",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/2",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/3",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/3",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/3",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/3",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/3",
-   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/4",
-   "calc": "our own estimate from the Venus chapter"
-  },
-  {
-   "at": "11/6",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/6",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/6",
-   "url": "https://www.guinnessworldrecords.com/world-records/119005-deepest-dive-in-a-hyperbaric-chamber",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/7",
-   "calc": "summary of the Mars and Jupiter chapters"
-  },
-  {
-   "at": "11/8",
-   "url": "https://wmo.int/asu-map?map=Temp_020",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/8",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/8",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/8",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
-   "access": "search excerpt"
-  },
-  {
-   "at": "11/9",
-   "calc": "summary"
-  },
-  {
-   "at": "11/10",
-   "calc": "standard composition of air, 20.95 percent, NASA NSSDCA Earth Fact Sheet"
-  },
-  {
-   "at": "11/11",
    "url": "https://science.nasa.gov/venus/venus-facts/",
    "access": "search excerpt"
   },
   {
-   "at": "11/11",
+   "at": "4/3",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/4",
+   "url": "https://science.nasa.gov/mercury/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/4",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/5",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/5",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/7",
+   "url": "https://publicdomainreview.org/collection/experiments-and-observations-in-a-heated-room-1774/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/8",
+   "url": "https://publicdomainreview.org/collection/experiments-and-observations-in-a-heated-room-1774/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/9",
+   "calc": "standard physics, heat transfer to skin rises with gas density"
+  },
+  {
+   "at": "4/10",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/10",
+   "calc": "65 kg per cubic metre / 1.2 = 54"
+  },
+  {
+   "at": "4/11",
+   "calc": "standard physics, convective heating rises with density"
+  },
+  {
+   "at": "4/12",
+   "calc": "everyday comparison"
+  },
+  {
+   "at": "4/15",
+   "url": "https://stacks.cdc.gov/view/cdc/19367/cdc_19367_DS1.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/16",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/16",
+   "url": "https://stacks.cdc.gov/view/cdc/19367/cdc_19367_DS1.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "4/16",
+   "calc": "96.5 / 27.9 = 3.5"
+  },
+  {
+   "at": "4/17",
+   "calc": "our own estimate, said as a guess in line 12"
+  },
+  {
+   "at": "5/2",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/3",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/3",
+   "calc": "91 extra bars x 10 m of seawater per bar = about 910 m = 2,990 feet"
+  },
+  {
+   "at": "5/4",
+   "url": "https://www.guinnessworldrecords.com/world-records/119005-deepest-dive-in-a-hyperbaric-chamber",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/5",
+   "url": "https://www.guinnessworldrecords.com/world-records/119005-deepest-dive-in-a-hyperbaric-chamber",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/5",
+   "calc": "701 m = 2,300 feet; 701 / 10 + 1 = 71 atmospheres"
+  },
+  {
+   "at": "5/6",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/6",
+   "url": "https://www.guinnessworldrecords.com/world-records/119005-deepest-dive-in-a-hyperbaric-chamber",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/6",
+   "calc": "92 is more than 71"
+  },
+  {
+   "at": "5/7",
+   "url": "https://solarsystem.nasa.gov/missions/venera-13/in-depth/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/8",
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-060A",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/9",
+   "url": "https://solarsystem.nasa.gov/missions/venera-13/in-depth/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/9",
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-060A",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/9",
+   "calc": "23 to 127 minutes"
+  },
+  {
+   "at": "5/11",
+   "url": "https://ntrs.nasa.gov/api/citations/20205008515/downloads/Venus_cities-AIAA-ASCEND-smaller.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/11",
+   "calc": "56 km = 34.8 miles; 20 C = 68 F; 0.56 bar"
+  },
+  {
+   "at": "5/12",
+   "url": "https://ntrs.nasa.gov/citations/19930027379",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/13",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/14",
+   "url": "https://ntrs.nasa.gov/api/citations/20205008515/downloads/Venus_cities-AIAA-ASCEND-smaller.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "5/14",
+   "calc": "our own judgement"
+  },
+  {
+   "at": "6/2",
+   "url": "https://science.nasa.gov/earth/explore/the-global-ocean/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/3",
+   "url": "https://science.nasa.gov/earth/explore/the-global-ocean/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/4",
+   "url": "https://www.weather.gov/safety/coldwater",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/5",
+   "url": "https://www.weather.gov/safety/coldwater",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/6",
+   "url": "https://science.nasa.gov/earth/explore/the-global-ocean/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/6",
+   "url": "https://www.weather.gov/safety/coldwater",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/6",
+   "calc": "follows from the 71 percent"
+  },
+  {
+   "at": "6/7",
+   "url": "https://wmo.int/asu-map?map=Temp_020",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/8",
+   "url": "https://wmo.int/asu-map?map=Temp_020",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/8",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/8",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/8",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/8",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/8",
+   "calc": "Jupiter at 1 bar is minus 162 F, Saturn minus 218 F, Uranus minus 323 F, Neptune minus 330 F"
+  },
+  {
+   "at": "6/10",
+   "calc": "our own judgement"
+  },
+  {
+   "at": "6/12",
+   "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/Intro_Aviation_Physiology.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/13",
+   "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/Intro_Aviation_Physiology.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "6/13",
+   "calc": "63,000 / 5,280 = 11.9 miles; at 48 mph that is 15 minutes"
+  },
+  {
+   "at": "6/14",
+   "calc": "Everest at 29,032 feet is less than half of 63,000 feet"
+  },
+  {
+   "at": "7/1",
+   "url": "https://science.nasa.gov/mars/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/2",
+   "url": "https://science.nasa.gov/mars/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/3",
+   "url": "https://science.nasa.gov/mars/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/4",
+   "calc": "our own remark"
+  },
+  {
+   "at": "7/6",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
    "access": "search excerpt"
   },
   {
-   "at": "11/11",
+   "at": "7/7",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/7",
+   "calc": "follows from the pressure in the next lines"
+  },
+  {
+   "at": "7/8",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/9",
+   "url": "https://www.nasa.gov/solar-system/the-fact-and-fiction-of-martian-dust-storms/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/10",
+   "calc": "density about 0.016 kg per cubic metre against 1.2 at sea level, so wind force is about 75 times weaker"
+  },
+  {
+   "at": "7/11",
+   "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/Intro_Aviation_Physiology.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/11",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/12",
+   "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/Intro_Aviation_Physiology.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/12",
+   "calc": "47 mm Hg = 63 millibars"
+  },
+  {
+   "at": "7/13",
+   "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/Intro_Aviation_Physiology.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/13",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/13",
+   "calc": "63 / 6.36 = 9.9"
+  },
+  {
+   "at": "7/14",
+   "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "7/14",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/3",
+   "url": "https://science.nasa.gov/mars/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/4",
+   "url": "https://science.nasa.gov/mars/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/5",
+   "url": "https://science.nasa.gov/mars/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/5",
+   "calc": "our own conclusion"
+  },
+  {
+   "at": "8/8",
+   "url": "https://www.swri.org/newsroom/press-releases/swri-scientists-publish-first-radiation-measurements-the-surface-of-mars",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/10",
+   "url": "https://www.swri.org/newsroom/press-releases/swri-scientists-publish-first-radiation-measurements-the-surface-of-mars",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/10",
+   "calc": "1,000 / 0.67 = 1,493 days = 4.1 years"
+  },
+  {
+   "at": "8/11",
+   "url": "https://www.jpl.nasa.gov/news/data-from-nasa-rovers-voyage-to-mars-aids-planning/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "8/12",
+   "calc": "summary of this chapter"
+  },
+  {
+   "at": "8/13",
+   "calc": "our own judgement"
+  },
+  {
+   "at": "8/14",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/2",
+   "url": "https://www.esa.int/articles/jupiter-s-radiation-belts-and-how-to-survive-them",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/3",
+   "url": "https://www.esa.int/articles/jupiter-s-radiation-belts-and-how-to-survive-them",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/5",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/6",
+   "url": "https://wmo.int/asu-map?map=Temp_020",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/6",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/6",
+   "calc": "165 K = minus 108 C = minus 162 F"
+  },
+  {
+   "at": "9/7",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/8",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/8",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/8",
+   "calc": "2.36 to 2.64 times"
+  },
+  {
+   "at": "9/9",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/10",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/11",
+   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/12",
+   "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/12",
+   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "9/13",
+   "calc": "mechanism, the last oxygenated blood reaches the brain within that time"
+  },
+  {
+   "at": "9/14",
+   "calc": "Jupiter is the largest planet and mostly hydrogen and helium gas"
+  },
+  {
+   "at": "10/2",
+   "url": "https://arxiv.org/pdf/1610.05506",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/3",
+   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/4",
+   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/4",
+   "url": "https://arxiv.org/pdf/1610.05506",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/4",
+   "calc": "428 K = 155 C = 311 F"
+  },
+  {
+   "at": "10/5",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/5",
+   "url": "https://arxiv.org/pdf/1610.05506",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/5",
+   "calc": "temperature rises steadily from 165 K to 428 K"
+  },
+  {
+   "at": "10/6",
+   "calc": "T rises as P to the power 0.31 (from 165 K at 1 bar to 428 K at 22 bar), so 293 K falls at (293/165)^(1/0.31) = 6.5 bar"
+  },
+  {
+   "at": "10/7",
+   "calc": "(6.5 minus 1) x 10 m = 55 m = 180 feet; far below the 71 atmosphere record of source 9"
+  },
+  {
+   "at": "10/8",
+   "calc": "follows from the two lines above"
+  },
+  {
+   "at": "10/9",
+   "url": "https://arxiv.org/pdf/1610.05506",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/10",
+   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/11",
+   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/12",
+   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "10/12",
+   "calc": "our own conclusion"
+  },
+  {
+   "at": "11/3",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "11/3",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "11/3",
+   "calc": "0.92 to 1.14 times, depending on the definition"
+  },
+  {
+   "at": "11/4",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "11/4",
+   "calc": "134 K = minus 139 C = minus 218 F"
+  },
+  {
+   "at": "11/5",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "11/5",
+   "calc": "400 m/s x 2.237 = 895 mph"
+  },
+  {
+   "at": "11/7",
+   "calc": "mechanism, force depends on relative speed"
+  },
+  {
+   "at": "11/8",
+   "calc": "drag brings a falling body to the speed of the air around it"
+  },
+  {
+   "at": "11/9",
+   "calc": "same mechanism"
+  },
+  {
+   "at": "11/10",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "11/11",
+   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
    "access": "search excerpt"
   },
   {
@@ -3444,12 +3090,427 @@
    "access": "search excerpt"
   },
   {
-   "at": "11/11",
+   "at": "11/13",
+   "url": "https://wmo.int/asu-map?map=Temp_020",
+   "access": "search excerpt"
+  },
+  {
+   "at": "11/13",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "11/13",
+   "calc": "minus 218 minus (minus 128.6) = 89 degrees Fahrenheit"
+  },
+  {
+   "at": "11/14",
+   "calc": "same effect as wind chill"
+  },
+  {
+   "at": "11/15",
+   "calc": "all four giant planets get hotter with depth, see source 24"
+  },
+  {
+   "at": "11/16",
+   "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "11/17",
+   "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "11/18",
+   "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "12/1",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "12/2",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "12/3",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "12/4",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "12/4",
+   "calc": "15 m is within ordinary recreational diving depth"
+  },
+  {
+   "at": "12/5",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "12/5",
+   "calc": "1.5 to 1.6 bar is a pressure people live with when diving"
+  },
+  {
+   "at": "12/6",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "12/7",
+   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "12/8",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "12/9",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "12/10",
+   "calc": "our own conclusion from pressure, air and temperature"
+  },
+  {
+   "at": "12/11",
+   "calc": "same"
+  },
+  {
+   "at": "12/12",
+   "calc": "compared over the places in this video"
+  },
+  {
+   "at": "12/13",
+   "url": "https://science.nasa.gov/missions/dragonfly/nasas-dragonfly-rotorcraft-mission-to-saturns-moon-titan-confirmed/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/1",
+   "url": "https://science.nasa.gov/uranus/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/2",
+   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/3",
+   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/4",
+   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/5",
+   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/6",
+   "calc": "our own remark"
+  },
+  {
+   "at": "13/7",
+   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/7",
+   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/7",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
    "access": "search excerpt"
   },
   {
-   "at": "11/11",
+   "at": "13/8",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/8",
+   "calc": "76 K = minus 197 C = minus 323 F"
+  },
+  {
+   "at": "13/9",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/9",
+   "calc": "at 1 bar oxygen condenses at 90 K and nitrogen at 77 K, both above 76 K"
+  },
+  {
+   "at": "13/10",
+   "calc": "follows from the line above"
+  },
+  {
+   "at": "13/11",
+   "url": "https://science.nasa.gov/uranus/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/11",
+   "calc": "49 K = minus 224.2 C = minus 371 F"
+  },
+  {
+   "at": "13/12",
+   "url": "https://science.nasa.gov/uranus/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/13",
+   "url": "https://science.nasa.gov/uranus/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/14",
+   "url": "https://science.nasa.gov/uranus/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/14",
+   "calc": "21 years"
+  },
+  {
+   "at": "13/16",
+   "url": "https://www6.slac.stanford.edu/news/2017-08-21-scientists-create-diamond-rain-forms-interior-icy-giant-planets",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/17",
+   "url": "https://www6.slac.stanford.edu/news/2017-08-21-scientists-create-diamond-rain-forms-interior-icy-giant-planets",
+   "access": "search excerpt"
+  },
+  {
+   "at": "13/18",
+   "url": "https://www6.slac.stanford.edu/news/2017-08-21-scientists-create-diamond-rain-forms-interior-icy-giant-planets",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/1",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/2",
+   "url": "https://science.nasa.gov/photojournal/neptunes-stormy-disposition/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/2",
+   "calc": "full daylight about 100,000 lux / 900 = 110 lux, ordinary lamp light indoors"
+  },
+  {
+   "at": "14/3",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/4",
+   "calc": "same mechanism as in the Saturn chapter"
+  },
+  {
+   "at": "14/5",
+   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/5",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/6",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/6",
+   "calc": "72 K = minus 201 C = minus 330 F"
+  },
+  {
+   "at": "14/7",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/7",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/7",
+   "calc": "72 K against 76 K at the 1 bar level"
+  },
+  {
+   "at": "14/9",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/9",
+   "calc": "900 times dimmer, still far brighter than any other star"
+  },
+  {
+   "at": "14/10",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/11",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/11",
+   "calc": "4 + 4 = 8 hours"
+  },
+  {
+   "at": "14/12",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "14/13",
+   "calc": "our own closing thought"
+  },
+  {
+   "at": "15/2",
+   "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/2",
+   "url": "https://science.nasa.gov/mercury/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/2",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/3",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/3",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/3",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/3",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/3",
+   "url": "https://www.osha.gov/sites/default/files/publications/SHIB042704.pdf",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/4",
+   "calc": "our own estimate from the Venus chapter"
+  },
+  {
+   "at": "15/6",
+   "url": "https://science.nasa.gov/mercury/facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/6",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/6",
+   "url": "https://www.guinnessworldrecords.com/world-records/119005-deepest-dive-in-a-hyperbaric-chamber",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/7",
+   "calc": "summary of the Mars and Jupiter chapters"
+  },
+  {
+   "at": "15/8",
+   "url": "https://wmo.int/asu-map?map=Temp_020",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/8",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/8",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/8",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/9",
+   "calc": "summary"
+  },
+  {
+   "at": "15/10",
+   "calc": "standard composition of air, 20.95 percent, NASA NSSDCA Earth Fact Sheet"
+  },
+  {
+   "at": "15/11",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/11",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/11",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/11",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/11",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+   "access": "search excerpt"
+  },
+  {
+   "at": "15/11",
    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
    "access": "search excerpt"
   }
