@@ -8,6 +8,7 @@ State: state/longform_explained.json (ids already uploaded). Writes out/explaine
 still per ~30 s, sentence box with a yellow karaoke word, voice speed 0.8; a chapter that fails falls back to facts.build.
 The picker alternates styles: the next unused script of the other style than the last upload, else the first unused one.
 Thumbnail: thumbs.py style picked by the "thumb_style" arm (words_portrait uses the script's thumb_text); the title card below is the fallback.
+Its picture is the first still of the video, or a frame of the script's "thumb_clips" (specs as in clip_source.py, first that works).
 """
 import argparse, datetime as dt, json, random, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -100,6 +101,9 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     "-movflags", "+faststart", str(mp4)], check=True)
     thumb_style = None
+    if sc.get("thumb_clips"):
+        import scene
+        clean = scene.pinned_frame(sc["thumb_clips"], tmp / "thumb-clip.jpg") or clean
     try:
         import thumbs
         thumb_style = thumbs.pick_style(rng, "facts")  # arm: CTR decides the style over time
