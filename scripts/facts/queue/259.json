@@ -1,7 +1,7 @@
 {
  "id": "259",
  "topic": "space, Earth and extreme nature",
- "title": "Why Space Is Completely Silent",
+ "title": "Why Space Is Silent",
  "hook": "If a star exploded near you in space, you would hear nothing.",
  "hook_text": "TOTAL SILENCE",
  "pattern": "why_question",
@@ -23,14 +23,14 @@
    "label": "RADIO ONLY"
   },
   {
-   "text": "And if air did fill the gap? Sound is so slow that the Sun's roar would take about 14 years to reach us.",
+   "text": "And if air did fill the gap? Sound is so slow that a noise from the Sun would take about 14 years to reach us.",
    "visual": "sun surface flares",
    "label": "14 YEARS"
   }
  ],
  "insight": {
   "line": 4,
-  "math": "150 million km / 343 m/s = 437 million s = 13.9 years. Light covers the same distance in about 8 minutes."
+  "math": "150 million km / 340 m/s = 441 million s = 14.0 years."
  },
  "sources": [
   {
@@ -42,23 +42,46 @@
     2,
     3
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "NASA, Depending on others (spacewalk radio)",
+   "name": "NASA, Depending on others (space as an almost perfect vacuum, spacewalk radio)",
    "url": "https://www.nasa.gov/wp-content/uploads/2017/05/esfl_es_depending_on_others.pdf",
    "lines": [
+    1,
+    2,
     3
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Sun facts (150 million km away)",
+   "url": "https://science.nasa.gov/sun/facts/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Speed of sound (340 m/s at sea level, 15 C)",
+   "url": "https://www.nasa.gov/wp-content/uploads/2018/07/speed_of_sound_9-12.pdf",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
-  "date": "2026-12-22",
-  "pass": 1,
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every listed source opened and the passage read",
   "changed": [
+   "title: 'Why Space Is Completely Silent' -> 'Why Space Is Silent'",
+   "line 4: 'And if air did fill the gap? Sound is so slow that the Sun's roar would take about 14 years to reach us.' -> 'And if air did fill the gap? Sound is so slow that a noise from the Sun would take about 14 years to reach us.'"
+  ],
+  "changed_pass_1": [
    "movie line replaced with a calculation"
   ],
-  "open": "2 of 2 sources were only seen as search excerpts: the second checker must open them"
+  "note": "'Completely' dropped: NASA calls space an almost perfect vacuum, not a perfect one."
  }
 }

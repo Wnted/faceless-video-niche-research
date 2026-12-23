@@ -94,7 +94,7 @@ def test_concept_label_stays_readable_on_a_real_short(lib, tmp_path, monkeypatch
     {"caption": "Animated flyover created from data"}, {"caption": "Image credit: ESO/M. Kornmesser", "credit": "NASA"}, {"credit": "NASA/John Smith Photography"},
     {"caption": "Photo courtesy of Fred Espenak"}, {"caption": "This artwork shows a black hole"}, {"caption": "An artist imagines the surface"}, {"caption": "Seen with the Keck telescope."},
     {"caption": "Image by Jane Doe"}, {"caption": "Credit: NASA/JPL\nCredit: Jane Doe"}, {"caption": "Credits: "}, {"w": 1000, "h": 1000}, {"w": "2000"}, {"w": None}, {"credit": 5}, {"title": ["x"]},
-    {"focus": "middle"}, {"focus": [2, 0]}, {"grow": "x"}, {"rights_ok_because": True}, {"not_concept_because": "yes", "caption": "Artwork"},
+    {"caption": "Astronaut John Doe floats outside."}, {"caption": "A crew member works during a spacewalk", "people_ok_because": True}, {"focus": "middle"}, {"focus": [2, 0]}, {"grow": "x"}, {"rights_ok_because": True}, {"not_concept_because": "yes", "caption": "Artwork"},
     {"media_type": "video", "length": "9"}, {"media_type": "video", "length": True}, {"media_type": "video", "length": 9, "start": "0"}, {"media_type": "video", "length": 9, "w": 1280, "h": 720}])
 def test_what_the_reviewers_got_through_is_refused(change):
     assert N.problem("T1", {**BASE, **change})
@@ -104,6 +104,8 @@ def test_normal_nasa_captions_pass_and_reasons_are_limited():
     ok = lambda **c: N.problem("T1", {**BASE, **c})
     assert ok(caption="Taken by Voyager 2. Image credit: NASA/JPL-Caltech/Space Science Institute") is None and ok(credit="NASA, ESA, CSA, and STScI") is None
     assert ok(caption="Image courtesy of NASA/JPL-Caltech") is None and ok(caption="A simulated view.", not_concept_because="real mosaic, colours only stretched") is None
+    assert ok(caption="Seen during a spacewalk.", people_ok_because="empty truss, nobody in the picture") is None and N.problem("Full Moon’s 2", BASE) is None
+    assert all(N.problem(i, BASE) for i in ("../x", "a/b", "a  b", " a", "..", ".a")) and N.page("FD 20 3").endswith("/FD%2020%203")
     names = "NASA, ESA, J. Hester and A. Loll (Arizona State University)"; why = "both names are the Hubble observers"
     assert "J. Hester" in ok(credit=names) and ok(credit=names, rights_ok_because=why) is None
     assert ok(credit="NASA/ESO", rights_ok_because=why) and ok(caption="Credit: ESO", rights_ok_because=why) and ok(caption="(c) Jane", rights_ok_because=why)   # no excuse for these

@@ -1,0 +1,115 @@
+{
+ "id": "222",
+ "topic": "the human body and everyday science",
+ "title": "What If You Cracked Your Knuckles Every Day for 50 Years?",
+ "hook": "One doctor cracked the knuckles on one hand for 50 years to see if his parents were right.",
+ "hook_text": "50 YEARS",
+ "pattern": "what_if",
+ "hook_visual": "hands cracking knuckles",
+ "claim": "Cracking your knuckles for decades did not cause arthritis",
+ "lines": [
+  {
+   "text": "Donald Unger's parents warned him that cracking his knuckles would give him arthritis.",
+   "visual": "parent scolding child"
+  },
+  {
+   "text": "So he cracked only his left hand, every day. The right hand was the comparison.",
+   "visual": "left hand",
+   "label": "LEFT HAND ONLY"
+  },
+  {
+   "text": "After 50 years, that hand had been cracked about 36,500 times. That's twice a day.",
+   "visual": "hands cracking knuckles",
+   "label": "36,500 CRACKS"
+  },
+  {
+   "text": "Then he compared. No arthritis in either hand.",
+   "visual": "old hands"
+  },
+  {
+   "text": "One man proves little, but a study of 215 people found no link either.",
+   "visual": "x-ray of hand",
+   "label": "215 PEOPLE"
+  },
+  {
+   "text": "The pop comes from a gas bubble in the joint fluid. Scientists still argue whether it's the bubble forming or collapsing.",
+   "visual": "joint x-ray",
+   "label": "GAS BUBBLE"
+  },
+  {
+   "text": "His one-man test won him an Ig Nobel Prize in 2009.",
+   "visual": "award ceremony",
+   "label": "2009"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "36,500 / (50 x 365) = 2 cracks a day."
+ },
+ "question": {
+  "text": "Do you crack your knuckles?",
+  "a": "All the time",
+  "b": "Never"
+ },
+ "sources": [
+  {
+   "name": "Ecker et al. 2020, Cognitive Research: retells Unger's experiment (50 years, 36,500 cracks, Ig Nobel 2009)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725032/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Unger 1998, Arthritis and Rheumatism (record of the original letter)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9588755/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "deWeber et al. 2011: knuckle cracking and hand osteoarthritis, 215 people",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21383216/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Kawchuk et al. 2015, PLOS ONE: the pop comes with the bubble forming",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549/",
+   "lines": [
+    6
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Chandran Suja and Barakat 2018, Scientific Reports: the pop comes from the bubble collapsing",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876406/",
+   "lines": [
+    6
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened",
+  "changed": [
+   "60 years -> 50 years and 44,000 -> 36,500 cracks, as in the opened paper",
+   "'mother' -> 'parents'",
+   "the cause of the pop is still disputed: now said"
+  ],
+  "changed_pass_1": [
+   "one man is weak evidence: now said, and the 215-person study named",
+   "'go ahead and crack' dropped"
+  ]
+ }
+}
