@@ -13,6 +13,7 @@ PARA = "This is a calm first sentence about the thing itself. " * 6
 
 
 def write(d, name, head="", body=None):
+    (d / "clips").mkdir(exist_ok=True); (d / "clips" / f"{name}.json").write_text("{}")
     p = d / f"{name}.md"
     p.write_text(f"# The {name} story\n{head}\n## One\nvisuals: a b, c d\n\n{body or PARA}\n\n## Two\nvisuals: e f\n\n{PARA}\n", encoding="utf-8")
     return p
@@ -64,8 +65,13 @@ def test_order_then_file_name_and_used_skip(box):
 def test_not_before_holds_the_queue_and_lets_nothing_jump_ahead(box):
     write(box, "001-a", "order: 9"); write(box, "002-b", "order: 2\nnot_before: 2026-12-25")
     assert L.next_episode("2026-12-23") is None and L.next_episode("2026-12-24") is None  # catchup.py on merge day finds nothing
-    assert L.next_episode("2026-12-25")["id"] == "002-b" and L.next_episode("9999")["id"] == "002-b"
+    assert L.next_episode("2026-12-25")["id"] == "002-b" and L.next_episode("2026-12-23", test=True)["id"] == "002-b"
     L.STATE.write_text(json.dumps({"made": [{"episode": "002-b"}]})); assert L.next_episode("2026-12-23")["id"] == "001-a"
+
+
+def test_episode_without_approved_clips_is_never_picked(box):
+    write(box, "001-a", "order: 1"); write(box, "002-b", "order: 2"); (box / "clips" / "001-a.json").unlink()
+    assert L.next_episode()["id"] == "002-b" and L.next_episode(test=True)["id"] == "001-a"
 
 
 def test_upload_refuses_a_used_episode(box, monkeypatch):
@@ -150,7 +156,7 @@ def test_every_real_chapter_is_read_whole():
 
 
 def clips(box, monkeypatch, data, dead=()):
-    (box / "clips").mkdir(); (box / "clips" / "ep.json").write_text(json.dumps(data))
+    (box / "clips").mkdir(exist_ok=True); (box / "clips" / "ep.json").write_text(json.dumps(data))
     calls = []
 
     def search(q, dur, tmp, used, *a):
@@ -199,7 +205,7 @@ def test_dead_pin_falls_back_to_search_without_banned_or_repeated_clips(box, mon
 
 def test_nasa_still_falls_back_to_the_original_size(box, monkeypatch):
     url = "https://images-assets.nasa.gov/image/A/A~large.jpg"
-    (box / "clips").mkdir(); (box / "clips" / "ep.json").write_text(json.dumps({"clips": {"nasa:A": {"url": url}}}))
+    (box / "clips").mkdir(exist_ok=True); (box / "clips" / "ep.json").write_text(json.dumps({"clips": {"nasa:A": {"url": url}}}))
     asked = []
 
     class R:

@@ -14,7 +14,8 @@ Written episodes: scripts/sleep/*.md, one calm 60+ min topic each, used once, lo
     ## Chapter
     visuals: term a, term b       search terms for the paragraphs below, until the next visuals: line
     Paragraphs ...
-All fields are optional (see defaults()). scripts/sleep/clips/<file name>.json holds the hand-approved clips (see Clips).
+All fields are optional (see defaults()). scripts/sleep/clips/<file name>.json holds the hand-approved clips (see Clips);
+an episode without that file is never uploaded on its own (stock search put a soldier and a paella in the ocean episode).
 --mix: the old compilation of done + parked Shorts, 60-90 min; never automatic. No unused episode = exit 0, no video.
 Writes out/sleep-<stamp>.mp4/.jpg/.json for upload_youtube.py; state/longform_sleep.json keeps the made list.
 --test: 2 chapters, no state.  --episode ID: that episode, used or not (with --unused: only if it was never uploaded).  --min-sec / --max-sec: length window of the mix.
@@ -117,12 +118,16 @@ def used_episodes():
     return {m.get("episode") for m in (json.loads(STATE.read_text()).get("made", []) if STATE.exists() else [])} - {None}
 
 
-def next_episode(today=None):
+def next_episode(today=None, test=False):
+    """First unused episode that may go out today. test = ignore the date and the clips file (never uploaded)."""
     used, today = used_episodes(), str(today or dt.datetime.now(dt.timezone.utc).date())
     for e in episodes():
         if e["id"] in used: continue
         words = sum(len(l["text"].split()) for c in e["chapters"] for l in c["lines"])
         if words >= EP_WORDS:
+            if test: return e
+            if not (SLEEP_DIR / "clips" / f"{e['id']}.json").exists():
+                print(f"::warning::sleep episode {e['id']} has no approved clips (scripts/sleep/clips), not uploaded"); continue
             if e.get("not_before", "") <= today: return e
             print(f"sleep: {e['id']} waits until {e['not_before']}"); return None
         print(f"::warning::sleep episode {e['id']} has only {words} words (< {EP_WORDS}), skipped")  # never stall the queue on it
@@ -270,7 +275,7 @@ def main():
         ep = next((e for e in episodes() if e["id"].startswith(a.episode)), None)
         if not ep: sys.exit(f"no sleep episode starts with {a.episode!r}")
         if a.unused and ep["id"] in used_episodes(): sys.exit(f"{ep['id']} was uploaded before: not making a second upload of it")
-    else: ep = None if a.mix else next_episode("9999" if a.test else None)
+    else: ep = None if a.mix else next_episode(test=a.test)
     if not ep and not a.mix:
         print("sleep: no unused episode is due - skipping (write a new one in scripts/sleep, or --mix)"); return
     # a written episode always gets the same seed and voice: the upload is the render that was reviewed
