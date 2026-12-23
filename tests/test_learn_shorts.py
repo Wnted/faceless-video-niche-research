@@ -148,7 +148,7 @@ def test_cosmetic_arms_are_frozen(monkeypatch, tmp_path):
 
 def test_content_tests_run_one_after_another(monkeypatch):
     """Bible theme gets ~30% until 8 were made, then unscramble, then clues, then none; an "only" test runs next to them."""
-    made, rng = [], random.Random(4)
+    made, rng = [], random.Random(4); monkeypatch.delitem(learn.TESTS, "find_it", raising=False)
     shares = lambda: {t: k / 10000 for t, k in collections.Counter(learn.pick_test(made, rng) for _ in range(10000)).items() if t}
     for t in ("bible_theme", "unscramble", "clues"):
         got = shares(); assert set(got) == {t} and abs(got[t] - 0.30) < 0.02
