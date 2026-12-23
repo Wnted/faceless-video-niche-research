@@ -1,0 +1,109 @@
+{
+ "id": "sky-2027-01-full-moon",
+ "topic": "space, Earth and extreme nature",
+ "title": "The Closest Full Moon of 2027 Is on January 22",
+ "hook": "This full Moon comes closer than the rest.",
+ "hook_text": "CLOSEST OF 2027",
+ "pattern": "hidden_story",
+ "hook_visual": "full moon rising",
+ "claim": "The full Moon of 22 January 2027 is the closest full Moon of that year",
+ "post_from": "2027-01-12",
+ "post_until": "2027-01-15",
+ "lines": [
+  {
+   "text": "On January twenty second, the Moon is full and only about 222,000 miles away. No other full Moon in 2027 is closer.",
+   "visual": "full moon close up",
+   "visual2": "full moon rising",
+   "label": "222,000 MILES"
+  },
+  {
+   "text": "The Moon's path is not a circle. Once a month it swings close, and this time that is less than a day before it is full.",
+   "visual": "moon and earth",
+   "visual2": "moon orbit",
+   "label": "JAN 21"
+  },
+  {
+   "text": "So how much bigger does it look? About seven percent wider than an average full Moon.",
+   "visual": "full moon close up",
+   "visual2": "moon surface",
+   "label": "7% WIDER"
+  },
+  {
+   "text": "You can see it from almost everywhere on Earth. Look east around sunset, while it is still low.",
+   "visual": "moonrise horizon",
+   "visual2": "full moon city",
+   "label": "LOOK EAST"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "also": [
+   0
+  ],
+  "math": "384,400 km average / 357,647 km at the full Moon of 22 January 2027 (JPL DE421, 12:18 UTC) = 1.075, so it looks about 7 percent wider. 357,647 km = 222,230 miles. The other full Moons of 2027 are at 363,300 km (20 February) or more. Closest point of the orbit: 21 January 21:50 UTC, 14.5 hours before full"
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Daily Moon Guide (entries for 2027)",
+   "url": "https://science.nasa.gov/moon/daily-moon-guide/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Supermoons",
+   "url": "https://science.nasa.gov/moon/supermoons/",
+   "lines": [
+    0,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Supermoons: In Depth (less than 8 percent larger than at the average distance)",
+   "url": "https://science.nasa.gov/solar-system/skywatching/what-is-a-supermoon/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Moon Facts",
+   "url": "https://science.nasa.gov/moon/facts/",
+   "lines": [
+    1,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Top Moon Questions",
+   "url": "https://science.nasa.gov/moon/top-moon-questions/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, What's Up: November 2026 (look east around sunset; supermoons in November, December and January)",
+   "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-november-2026-skywatching-tips-from-nasa/",
+   "lines": [
+    0,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer: every listed page read on 2026-12-23; dates, distances and angles recomputed with two independent ephemerides (JPL DE421 and astronomy-engine)",
+  "note": "The distance and the ranking are computed, no reachable page prints them. The full Moon of 24 December 2026 is closer (356,737 km), so never say 'closest in years'.",
+  "changed": [
+   "line 4: 'You can see it from everywhere on Earth. Look east around sunset, while it is still low.' -> 'You can see it from almost everywhere on Earth. Look east around sunset, while it is still low.'",
+   "insight: arithmetic redone with JPL DE421 values",
+   "sources: pages that could not be opened were replaced by pages that were read"
+  ]
+ }
+}

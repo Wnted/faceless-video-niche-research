@@ -1,0 +1,76 @@
+{
+ "id": "sky-2027-01-quadrantids",
+ "topic": "space, Earth and extreme nature",
+ "title": "The Quadrantids Peak on January 3 to 4: When to Look",
+ "hook": "The first big meteor shower of the year peaks fast.",
+ "hook_text": "FIRST SHOOTING STARS",
+ "pattern": "hidden_story",
+ "hook_visual": "shooting star night sky",
+ "claim": "The Quadrantid meteor shower peaks in the night of 3 to 4 January 2027 and its strongest part lasts only a few hours",
+ "post_from": "2026-12-30",
+ "post_until": "2027-01-01",
+ "lines": [
+  {
+   "text": "The Quadrantids peak in the night of January third to fourth. Most showers have a two-day peak. This one lasts only a few hours.",
+   "visual": "meteor shower",
+   "visual2": "shooting star night sky",
+   "label": "A FEW HOURS"
+  },
+  {
+   "text": "If you live in the northern half of the world, look after midnight, until dawn. The far south sees none.",
+   "visual": "starry sky north",
+   "visual2": "night sky trees",
+   "label": "AFTER MIDNIGHT"
+  },
+  {
+   "text": "The Moon helps this time. It is a thin sliver, with about seven eighths of it dark.",
+   "visual": "crescent moon",
+   "visual2": "dark night sky",
+   "label": "DARK SKY"
+  },
+  {
+   "text": "And most shooting stars come from comets. These seem to come from an asteroid, called 2003 EH1.",
+   "visual": "asteroid in space",
+   "visual2": "shooting star night sky",
+   "label": "ASTEROID DUST"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "Moon on 4 January 2027: 12 percent lit at 04:00 UTC and 10 percent at 12:00 UTC (JPL DE421), so 100 - 12 = 88 percent dark = about 7/8"
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Quadrantids",
+   "url": "https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/",
+   "lines": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, What's Up: January 2025 (look after midnight, best from the Northern Hemisphere)",
+   "url": "https://science.nasa.gov/solar-system/skywatching/whats-up-january-2025-skywatching-tips-from-nasa/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer: every listed page read on 2026-12-23; dates, distances and angles recomputed with two independent ephemerides (JPL DE421 and astronomy-engine)",
+  "note": "NASA: visible north of 51 degrees south, so the far south sees none. NASA prints up to 120 or 200 an hour under perfect skies; the Short promises no number.",
+  "changed": [
+   "hook: 'The year's first shooting stars come fast.' -> 'The first big meteor shower of the year peaks fast.'",
+   "line 1: 'The Quadrantids peak in the night of January third to fourth. Most showers stay strong for days. This one is strong for only a few hours.' -> 'The Quadrantids peak in the night of January third to fourth. Most showers have a two-day peak. This one lasts only a few hours.'",
+   "line 2: 'If you live in the northern half of the world, look after midnight. The far south will see almost none.' -> 'If you live in the northern half of the world, look after midnight, until dawn. The far south sees none.'",
+   "insight: arithmetic redone with JPL DE421 values",
+   "sources: pages that could not be opened were replaced by pages that were read"
+  ]
+ }
+}
