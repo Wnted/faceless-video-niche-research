@@ -1,4 +1,18 @@
 # A Slow Journey to the Bottom of the Ocean
+order: 3
+title: What Lives at the Bottom of the Ocean | {length} Ocean Documentary for Sleep
+alt_title: A Slow Dive to the Deepest Place on Earth | {length} Ocean Documentary for Sleep
+thumb_text: BOTTOM OF THE OCEAN
+intro: The deepest part of the sea lies almost eleven kilometers under the waves. We are going there slowly, past the last of the sunlight, past glowing fish and sleeping whales. By the end, we will have come all the way back up to the surface.
+intro_visual: sunlight underwater
+tags: deep sea, ocean documentary, mariana trench, bioluminescence, hydrothermal vents, sperm whale, sea creatures, ocean for sleep
+sources:
+- NOAA, how deep is the ocean: https://oceanservice.noaa.gov/facts/oceandepth.html
+- NOAA Ocean Exploration, bioluminescence fact sheet: https://oceanexplorer.noaa.gov/wp-content/uploads/2025/04/bioluminescence-fact-sheet.pdf
+- WHOI, the discovery of hydrothermal vents in 1977: https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1977.html
+- NOAA Ocean Exploration, chemosynthesis fact sheet: https://oceanexplorer.noaa.gov/wp-content/uploads/2023/02/chemosynthesis-fact-sheet.pdf
+- NOAA Fisheries, sperm whale: https://www.fisheries.noaa.gov/species/sperm-whale
+- Nielsen et al. 2016, age of the Greenland shark: https://pubmed.ncbi.nlm.nih.gov/27516602/
 
 ## Leaving the surface
 visuals: calm ocean surface, sunlight underwater, gentle waves sea, blue water rays, ocean horizon calm
