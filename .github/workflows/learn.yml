@@ -14,8 +14,9 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -q requests
       - env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
-        run: python src/learn.py | tee -a $GITHUB_STEP_SUMMARY
-      - run: |
+        run: set -o pipefail; python src/learn.py | tee -a $GITHUB_STEP_SUMMARY
+      - if: ${{ !cancelled() }}   # keep the channels that were scored before a crash
+        run: |
           git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
           git add state; git commit -qm "learn: update weights" || exit 0
           bash scripts/push_state.sh

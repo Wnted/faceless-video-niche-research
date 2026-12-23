@@ -14,6 +14,7 @@ jobs:
       - run: pip install -q requests
       - env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
         run: |
+          set -o pipefail
           if [ "${{ github.ref_name }}" = main ]; then python src/trends.py; else python src/trends.py --dry; fi | tee -a $GITHUB_STEP_SUMMARY
       - if: github.ref_name == 'main'
         run: |

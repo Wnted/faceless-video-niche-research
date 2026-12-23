@@ -236,7 +236,7 @@ def test_two_crons_a_week_reach_catchup_and_report(monkeypatch):
         monkeypatch.setattr(catchup, "LONG", {"longform-sleep.yml": ("none.json", "sleep")})
         monkeypatch.setattr(catchup, "api", lambda path, data=None: sent.append((path, data)) if data else {"workflow_runs": []})
         catchup.longform()
-        assert sent == [("actions/workflows/longform-sleep.yml/dispatches", {"ref": "main", "inputs": {"upload": "true"}})]
+        assert sent == [("actions/workflows/longform-sleep.yml/dispatches", {"ref": "main", "inputs": {"upload": "true", "catchup": "true"}})]
     start = dt.datetime(2026, 12, 21, tzinfo=dt.timezone.utc)
     wf = report.WF_DIR / "longform-sleep.yml"
     assert sum(report.cron_fires(c, start, start + dt.timedelta(days=7)) for c in report.workflow_crons(wf)) == 2
