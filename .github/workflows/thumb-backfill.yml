@@ -10,14 +10,16 @@ on:
       channel: {description: 'quiz or facts', required: true, default: 'quiz', type: choice, options: [quiz, facts]}
       dry: {description: "'plan' = render only (artifact); 'false' = set thumbnails + save state", default: 'plan', type: choice, options: [plan, 'false']}
       before: {description: 'Only videos published before this ISO date (later uploads already got their own thumbnail)', default: '2026-12-21', type: string}
+      round: {description: '2 = the new subject / quiz_grid thumbnails of ROUND2 in tools/thumb_backfill.py, each set once', default: '2', type: choice, options: ['1', '2']}
   push:   # smoke test: always dry=plan for both channels (renders, never writes)
     branches: [main, pacer/thumb-backfill]
-    paths: [tools/thumb_backfill.py, src/thumbs.py, .github/workflows/thumb-backfill.yml]
+    paths: [tools/thumb_backfill.py, src/thumbs.py, "assets/thumb_subjects/**", .github/workflows/thumb-backfill.yml]
 permissions: {contents: write}
 concurrency: {group: "${{ github.event_name == 'workflow_dispatch' && inputs.dry == 'false' && 'state-thumb-backfill' || format('dry-{0}', github.run_id) }}"}
 env:
   DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || 'plan' }}
   BEFORE: ${{ github.event_name == 'workflow_dispatch' && inputs.before || '2026-12-21' }}
+  ROUND: ${{ github.event_name == 'workflow_dispatch' && inputs.round || '2' }}
 jobs:
   backfill:
     runs-on: ubuntu-latest
@@ -39,10 +41,10 @@ jobs:
           YT_REFRESH_TOKEN: ${{ env.DRY == 'false' && (matrix.channel == 'quiz' && secrets.YT_REFRESH_TOKEN || matrix.channel == 'facts' && secrets.YT_REFRESH_TOKEN_FACTS || '') || '' }}
           YT_CLIENT_ID: ${{ env.DRY == 'false' && (matrix.channel == 'quiz' && secrets.YT_CLIENT_ID || secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID) || '' }}
           YT_CLIENT_SECRET: ${{ env.DRY == 'false' && (matrix.channel == 'quiz' && secrets.YT_CLIENT_SECRET || secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET) || '' }}
-        run: python tools/thumb_backfill.py ${{ matrix.channel }} --dry "$DRY" --before "$BEFORE" --out out/thumb-backfill
+        run: python tools/thumb_backfill.py ${{ matrix.channel }} --dry "$DRY" --before "$BEFORE" --round "$ROUND" --out out/thumb-backfill
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "thumb-backfill-${{ matrix.channel }}-${{ env.DRY }}", path: "out/thumb-backfill/**/*.jpg", retention-days: 14, if-no-files-found: warn}
+        with: {name: "thumb-backfill-${{ matrix.channel }}-${{ env.DRY }}-round${{ env.ROUND }}", path: "out/thumb-backfill/**/*.jpg", retention-days: 14, if-no-files-found: warn}
       - name: Save state
         if: always() && env.DRY == 'false'   # keep marks saved before a crash
         run: |

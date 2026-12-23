@@ -12,10 +12,13 @@ renders a 1280x720 JPG (< 2 MB) with the SAME generator its kind uses at upload 
 The original mp4 is gone, so the frame is the video's own YouTube still (maxresdefault, else hqdefault).
 A missing arms.thumb_style is picked like the uploader does (thumbs.pick_style) and stored only after a successful set.
 
+--round 2 (2026-12-23): the five long-forms in ROUND2 get one more thumbnail in the new styles (thumbs.py subject / quiz_grid) over
+a clean picture instead of YouTube's still, which already had text. Each is set once: a record with "thumb_round": 2 is skipped.
+
 --dry plan (default): render only, no YouTube client, no state change.
 --dry false: yt.thumbnails().set(...) per video; on success record["thumb_set"] = <iso date> (+ arms.thumb_style when it
 was missing). Fail soft per video (::warning:: and continue). The workflow commits state with scripts/push_state.sh.
-Usage: python tools/thumb_backfill.py quiz|facts [--dry plan|false] [--out out/thumb-backfill]
+Usage: python tools/thumb_backfill.py quiz|facts [--round 1|2] [--dry plan|false] [--out out/thumb-backfill]
 """
 import argparse, datetime as dt, json, re, sys, urllib.request, zlib
 from pathlib import Path
@@ -25,6 +28,15 @@ sys.path.insert(0, str(ROOT / "src"))
 STATE = ROOT / "state"
 MAX_BYTES = 2_000_000
 VERIFIED = "2026-12-21"  # both channels verified: uploads from here on set their own custom thumbnail at upload time
+
+
+ROUND2 = {  # video id: (style, picture or grid, words)
+    "bQq_ktoKkbQ": ("quiz_grid", "mixed", "WHICH STUMPS YOU?"),
+    "alTppdOlvhk": ("quiz_grid", "christmas", "BEAT THE FAMILY"),
+    "_s57BpzHYS0": ("subject", "zipper", "FAILED 20 YEARS"),
+    "TazmYvCIlg4": ("subject", "octopus", "THREE HEARTS"),
+    "ZEbYhM6pZ-0": ("subject", "lighthouse", "RINGS OF GLASS"),
+}
 
 
 def state_path(ch):
@@ -37,6 +49,17 @@ def todo(records, before=VERIFIED):
     maxresdefault IS that thumbnail, so re-rendering it would stack new text on the old thumbnail."""
     return [r for r in records if r.get("id") and not r.get("dead") and "thumb_set" not in r
             and str(r.get("published") or "9999") < before]
+
+
+def todo2(records):
+    """Live records of ROUND2 that did not get their second thumbnail yet."""
+    return [r for r in records if r.get("id") in ROUND2 and not r.get("dead") and r.get("thumb_round") != 2]
+
+
+def render2(rec, out):
+    import thumbs
+    style, subject, words = ROUND2[rec["id"]]; jpg = Path(out) / f"{rec['id']}.jpg"
+    return jpg, thumbs.try_subject(jpg, subject, words, out, style, strict=True)  # never the old style: then the live one stays
 
 
 def seed_of(vid):
@@ -144,7 +167,7 @@ def set_thumb(yt, vid, jpg):
 
 
 def run(ch, dry="plan", out="out/thumb-backfill", yt=None, path=None, frame_fn=yt_frame, setter=set_thumb, today=None,
-        before=VERIFIED):
+        before=VERIFIED, rnd=1):
     """Returns {"rendered": [...], "set": [...], "failed": [...]}."""
     path = Path(path or state_path(ch))
     out = Path(out) / ch; out.mkdir(parents=True, exist_ok=True)
@@ -152,8 +175,8 @@ def run(ch, dry="plan", out="out/thumb-backfill", yt=None, path=None, frame_fn=y
     res = {"rendered": [], "set": [], "failed": []}
     if dry not in ("plan", "false"):
         raise SystemExit(f"--dry must be plan or false, not {dry!r}")
-    items = todo(records, before)
-    print(f"thumb_backfill {ch}: {len(items)} of {len(records)} records need a custom thumbnail (dry={dry}, published < {before})")
+    items = todo2(records) if rnd == 2 else todo(records, before)
+    print(f"thumb_backfill {ch}: {len(items)} of {len(records)} records need a custom thumbnail (round {rnd}, dry={dry}" + ("" if rnd == 2 else f", published < {before}") + ")")
     if dry == "false" and items and yt is None:
         import os
         os.environ.setdefault("CHANNEL", ch)
@@ -162,7 +185,7 @@ def run(ch, dry="plan", out="out/thumb-backfill", yt=None, path=None, frame_fn=y
     for rec in items:
         vid = rec["id"]
         try:
-            jpg, style = render(ch, rec, out, frame_fn)
+            jpg, style = render2(rec, out) if rnd == 2 else render(ch, rec, out, frame_fn)
             res["rendered"].append(vid)
             print(f"rendered {vid} kind={kind_of(ch, rec)} style={style} bytes={Path(jpg).stat().st_size} -> {jpg}")
         except Exception as e:
@@ -175,7 +198,8 @@ def run(ch, dry="plan", out="out/thumb-backfill", yt=None, path=None, frame_fn=y
             print(f"::warning::thumb_backfill {ch} {vid}: thumbnails.set failed: {str(e)[:200]}"); res["failed"].append(vid); continue
         rec["thumb_set"] = (today or dt.date.today()).isoformat()
         arms = rec.setdefault("arms", {})
-        arms.setdefault("thumb_style", style)
+        if rnd == 2: rec["thumb_round"] = 2; arms["thumb_style"] = style
+        else: arms.setdefault("thumb_style", style)
         res["set"].append(vid)
         print(f"thumb set {vid} (style {style})")
         path.write_text(json.dumps(records, indent=1), encoding="utf-8")  # save per success
@@ -189,8 +213,9 @@ def main():
     ap.add_argument("--dry", default="plan", choices=["plan", "false"])
     ap.add_argument("--out", default=str(ROOT / "out" / "thumb-backfill"))
     ap.add_argument("--before", default=VERIFIED, help="only videos published before this ISO date/time (default: verification day)")
+    ap.add_argument("--round", type=int, default=1, choices=[1, 2], help="2 = the new thumbnails of ROUND2")
     a = ap.parse_args()
-    run(a.channel, a.dry, a.out, before=a.before)
+    run(a.channel, a.dry, a.out, before=a.before, rnd=a.round)
 
 
 if __name__ == "__main__":

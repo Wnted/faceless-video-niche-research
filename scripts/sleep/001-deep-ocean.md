@@ -2,7 +2,8 @@
 order: 3
 title: What Lives at the Bottom of the Ocean | {length} Ocean Documentary for Sleep
 alt_title: A Slow Dive to the Deepest Place on Earth | {length} Ocean Documentary for Sleep
-thumb_text: BOTTOM OF THE OCEAN
+thumb_text: NO SUNLIGHT HERE
+thumb_subject: anglerfish
 intro: The deepest part of the sea lies almost eleven kilometers under the waves. We are going there slowly, past the last of the sunlight, past glowing fish and sleeping whales. By the end, we will have come all the way back up to the surface.
 intro_visual: sunlight underwater
 tags: deep sea, ocean documentary, mariana trench, bioluminescence, hydrothermal vents, sperm whale, sea creatures, ocean for sleep
