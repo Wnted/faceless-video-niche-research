@@ -2,7 +2,8 @@
 order: 6
 title: One Year in the Life of a Forest | {length} Nature Documentary for Sleep
 alt_title: What Trees Do in Every Season | {length} Nature Documentary for Sleep
-thumb_text: A FOREST YEAR
+thumb_text: NEVER STANDS STILL
+thumb_subject: tree
 intro: A forest never stands still, although it can look that way. Over the next hour we will stay in one quiet wood while a whole year goes by, from the last frost to the first snow.
 intro_visual: misty woodland morning
 tags: forest, trees, seasons, nature documentary, autumn leaves, woodland, fungi, nature for sleep
