@@ -332,6 +332,7 @@ def docs(dest=ROOT / "docs" / "space-library.md"):
     n = lambda k: sum(1 for e in lib.values() if k(e))
     o = ["# Space picture library", "", "Made by `python src/nasa_media.py docs` from data/nasa_assets.json and src/blender_library.py. Do not edit by hand.", "",
          "**How to use:** put the spec on the line it belongs to: `\"clips\": [\"blender:saturn\"]` (rules in src/clip_source.py). A line over about 4 seconds has 2 or 3 cuts, so give it 2 or 3 specs. "
+         "A video always starts at the beginning of its stretch, so a 3 second cut shows only its first 3 seconds. "
          "Never pin an artist's concept in a \"scene\" style long-form: its background is blurred and hides the label. "
          "If nothing here shows the subject of the line, use a stock clip or a drawing. Never let one object stand for another.", "",
          "**NASA's own rules** (its page Images and Media, read 23 Dec 2026): use its pictures only to show what the line is about, never in an ad, on a product or as a thumbnail. Never call them public domain: the page says they are not. "

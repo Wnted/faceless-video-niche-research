@@ -2,7 +2,7 @@
 
 Made by `python src/nasa_media.py docs` from data/nasa_assets.json and src/blender_library.py. Do not edit by hand.
 
-**How to use:** put the spec on the line it belongs to: `"clips": ["blender:saturn"]` (rules in src/clip_source.py). A line over about 4 seconds has 2 or 3 cuts, so give it 2 or 3 specs. Never pin an artist's concept in a "scene" style long-form: its background is blurred and hides the label. If nothing here shows the subject of the line, use a stock clip or a drawing. Never let one object stand for another.
+**How to use:** put the spec on the line it belongs to: `"clips": ["blender:saturn"]` (rules in src/clip_source.py). A line over about 4 seconds has 2 or 3 cuts, so give it 2 or 3 specs. A video always starts at the beginning of its stretch, so a 3 second cut shows only its first 3 seconds. Never pin an artist's concept in a "scene" style long-form: its background is blurred and hides the label. If nothing here shows the subject of the line, use a stock clip or a drawing. Never let one object stand for another.
 
 **NASA's own rules** (its page Images and Media, read 23 Dec 2026): use its pictures only to show what the line is about, never in an ad, on a product or as a thumbnail. Never call them public domain: the page says they are not. Never suggest that NASA backs us or the video, and never write "according to NASA" over something an AI wrote: name the page or the paper instead.
 
@@ -25,7 +25,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | Spec | Shows | Credit |
 |---|---|---|
 | `nasa:GSFC_20160426_SDO_m12224_SolarFlare` | Video, 15 s. Close view of the Sun's edge in ultraviolet light: a bright solar flare flashes on the right (landscape) | NASA/Goddard Space Flight Center/SDO |
-| `nasa:GSFC_20150630_SDO_m11908_ArchingEruption` | Video, 20 s. The Sun's edge in ultraviolet light: a red arch of hot gas rises and breaks away (landscape) | NASA/Goddard Space Flight Center/SDO |
+| `nasa:GSFC_20150630_SDO_m11908_ArchingEruption` | Video, 14.5 s. The Sun's edge in ultraviolet light: a red arch of hot gas rises and breaks away (landscape) | NASA/Goddard Space Flight Center/SDO |
 | `nasa:GSFC_20160624_SDO_m12292_TwistingSolarMaterial` | Video, 13.7 s. The upper right edge of the Sun in red ultraviolet light, dark material moving along the rim (landscape) | NASA/Goddard Space Flight Center/SDO |
 | `nasa:GSFC_20160624_SDO_m12292_Bursts` | Video, 19.7 s. The left edge of the Sun in red ultraviolet light, small bursts of material leaping off (landscape) | NASA/Goddard Space Flight Center/SDO |
 | `nasa:GSFC_20150211_SDO_m11762_5Years` | Video, 50 s. Time lapse of the whole Sun turning, in several false colours of ultraviolet light (landscape) | NASA/Goddard Space Flight Center/SDO |
@@ -50,8 +50,8 @@ Drawings made by our own code, not photos. Never call them footage.
 
 | Spec | Shows | Credit |
 |---|---|---|
-| `nasa:mission_1min_2160p30` | Video, 42 s. Computer view made from real Moon map data: the Moon grows and turns to a thin crescent, a tiny Earth passes behind it (landscape) | NASA/Goddard Space Flight Center/Scientific Visualization Studio |
-| `nasa:a2_flyby_1min_2160p30` | Video, 50 s. Computer view made from real Moon map data: the Moon swells to a full disc and shrinks again, as on a fly-by (landscape) | NASA/Goddard Space Flight Center/Scientific Visualization Studio |
+| `nasa:mission_1min_2160p30` | Video, 9.3 s. Computer view made from real Moon map data: the Moon as a crescent that gets thinner, a tiny Earth passes behind it (landscape) | NASA/Goddard Space Flight Center/Scientific Visualization Studio |
+| `nasa:a2_flyby_1min_2160p30` | Video, 30 s. Computer view made from real Moon map data: the Moon swells to a full disc and shrinks again, as on a fly-by (landscape) | NASA/Goddard Space Flight Center/Scientific Visualization Studio |
 | `nasa:GSFC_20190513_m4714_Lee_Lincoln_Scarp_Moon_Flyover` | Video, 29 s. Flight over the Moon's Taurus-Littrow valley and its low cliff, built from real orbiter pictures and heights (landscape) | NASA/Goddard Space Flight Center/Scientific Visualization Studio |
 | `nasa:MAF_20250113_LunarMarsOcc` | Video, 5.4 s. The full Moon, very bright, on a black sky, filmed from New Orleans (landscape) | NASA/Michael DeMocker |
 | `nasa:ART-SAW2_2022_325_1230B_SHARED_art001m1203251230B` | Video, 76 s. Real video from the Orion capsule: tiny Earth goes down behind the large Moon, part of the capsule at the left (landscape) | NASA |
@@ -95,7 +95,7 @@ Drawings made by our own code, not photos. Never call them footage.
 |---|---|---|
 | `nasa:JPL-20210816-MSLf-0001-2160` | Video, 10.6 s. Real panorama from the Curiosity rover: camera pans over dark sand and rocky hills on Mars (landscape) | NASA/JPL-Caltech/MSSS |
 | `nasa:JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover` | Video, 5.4 s. Real panorama from the Perseverance rover in enhanced colour: rocky ground and hills of Jezero Crater; the sky looks blue here, but would look pinkish to the eye (landscape) | NASA/JPL-Caltech/ASU/MSSS |
-| `nasa:JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD` | Video, 21 s. Real panorama from the Perseverance rover: camera pans from open sand to layered rocks on Mars (landscape) | NASA/JPL-Caltech |
+| `nasa:JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD` | Video, 12.6 s. Real panorama from the Perseverance rover: camera pans over a slope with layered rocks on Mars (landscape) | NASA/JPL-Caltech |
 | `nasa:PIA00407` | The whole globe of Mars with the north polar cap and the long Valles Marineris canyon, from Viking pictures, contrast strengthened (square) | NASA/JPL/USGS |
 | `nasa:PIA00003` | Most of one side of Mars with the Valles Marineris canyon across the middle, jagged edge below, from Viking pictures (square) | NASA/JPL/USGS |
 | `nasa:PIA18244` | Reddish sand dunes and pale rock on Mars from orbit, enhanced colour (landscape) | NASA/JPL-Caltech/University of Arizona |
@@ -113,7 +113,7 @@ Drawings made by our own code, not photos. Never call them footage.
 
 | Spec | Shows | Credit |
 |---|---|---|
-| `nasa:TIME WARP TOTAL SOLAR ECLIPSE TIMELAPSE_HD` | Video, 58 s. Total solar eclipse filmed close up: diamond ring, white corona around the black Moon, second diamond ring (landscape) | NASA/Mike Toillion |
+| `nasa:TIME WARP TOTAL SOLAR ECLIPSE TIMELAPSE_HD` | Video, 39 s. Total solar eclipse filmed close up: the white corona around the black Moon; only the last seconds show a diamond ring (landscape) | NASA/Mike Toillion |
 | `nasa:MAF_20260303_LunarEclipse-Broll` | Video, 11.4 s. The Moon during a lunar eclipse, Earth's shadow creeping over its upper edge (landscape) | NASA/Eric Bordelon |
 | `nasa:AFRC2017-0233-009` | Diamond ring of the 2017 total solar eclipse on a black sky (landscape) | NASA/Carla Thomas |
 | `nasa:AFRC2017-0233-005` | Total solar eclipse 2017: black Moon with the white corona around it (landscape) | NASA/Carla Thomas |
@@ -139,9 +139,9 @@ Drawings made by our own code, not photos. Never call them footage.
 
 | Spec | Shows | Credit |
 |---|---|---|
-| `nasa:KSC-04012026-C4829` | Video, 60 s. Artemis II lifts off in slow motion, daylight, orange fire and large smoke clouds (landscape) | NASA/Brandon Hancock |
-| `nasa:GX010506` | Video, 42 s. Artemis I lifts off at night in slow motion and lights up the sky (landscape) | NASA/Brandon Hancock |
-| `nasa:KSC-20220519-MH-MTD01-0001-Boeing_OFT_2_Isolated_Launch_Views-DRONE_NOAUDIO-3302909` | Video, 24 s. An Atlas V rocket climbs from its coastal launch pad, filmed from a drone (landscape) | NASA/Mike Downs |
+| `nasa:KSC-04012026-C4829` | Video, 47 s. Artemis II lifts off in slow motion, daylight, orange fire and large smoke clouds (landscape) | NASA/Brandon Hancock |
+| `nasa:GX010506` | Video, 32 s. Artemis I lifts off at night in slow motion and lights up the sky (landscape) | NASA/Brandon Hancock |
+| `nasa:KSC-20220519-MH-MTD01-0001-Boeing_OFT_2_Isolated_Launch_Views-DRONE_NOAUDIO-3302909` | Video, 19 s. An Atlas V rocket climbs from its coastal launch pad, filmed from a drone (landscape) | NASA/Mike Downs |
 | `nasa:SLS_MAF_20260401_ArtemisIILaunch_07` | The Artemis II rocket rising on a long flame above smoke (landscape) | NASA/Michael DeMocker |
 | `nasa:NHQ202211160002` | The Artemis I rocket leaving its launch pad at night (landscape) | NASA/Joel Kowsky |
 | `nasa:NHQ202211160104` | A rocket's smoke trail and bright flame in the night sky with a small light at the right, Artemis I (landscape) | NASA/Keegan Barber |
@@ -173,7 +173,7 @@ Drawings made by our own code, not photos. Never call them footage.
 
 | Spec | Shows | Credit |
 |---|---|---|
-| `nasa:GSFC_20181217_Saturn_m12672_Rings` | **Artist concept.** Video, 18.5 s. Animation: the camera pulls back from Saturn's night side until the whole planet and its rings are in view (landscape) | NASA/Goddard Space Flight Center |
+| `nasa:GSFC_20181217_Saturn_m12672_Rings` | **Artist concept.** Video, 11.5 s. Animation: the camera pulls back from Saturn until the whole planet and its rings are in view (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:GSFC_20170728_Titan_m12467_Discovery_4k` | **Artist concept.** Video, 6.2 s. Animation: a lake on Titan with hills on the shore, under a hazy yellow sky (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:PIA17172` | Saturn from its night side with the sun behind it and all rings glowing; Earth is a tiny dot at lower right (landscape) | NASA/JPL-Caltech/SSI |
 | `nasa:PIA21046` | Whole Saturn with rings seen from above in 2016, the north pole hexagon in sunlight (landscape) | NASA/JPL-Caltech/Space Science Institute |
@@ -189,7 +189,7 @@ Drawings made by our own code, not photos. Never call them footage.
 
 | Spec | Shows | Credit |
 |---|---|---|
-| `nasa:GSFC_20131121_ISON_m11384_Comet` | **Artist concept.** Video, 9 s. Animation: a dark comet nucleus starts to steam near the sun and grows a cloud and a tail (landscape) | NASA/Goddard Space Flight Center |
+| `nasa:GSFC_20131121_ISON_m11384_Comet` | **Artist concept.** Video, 7.5 s. Animation: a comet nucleus steams near the sun and grows a cloud and a tail (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:GSFC_20200226_M4795_BennuGlobal` | **Artist concept.** Video, 40 s. Computer model of asteroid Bennu turning, built from OSIRIS-REx images and laser data; not direct footage (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:GSFC_20210511_M13857_OREx_Imagery` | Video, 10.4 s. Real OSIRIS-REx images of asteroid Bennu in a row, growing as the spacecraft gets closer (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:GSFC_20210415_M13837_Flyover` | Video, 5 s. Real OSIRIS-REx image of boulders and gravel on the surface of asteroid Bennu, with a very slow move (landscape) | NASA/Goddard Space Flight Center |
@@ -205,7 +205,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel` | Video, 9.6 s. Real footage of the gold main mirror of the Webb telescope in a clean room, no people (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:RomansSpacecraftIntegratedPayloadAssemblyTimelapse_1080` | Video, 13.6 s. Real time-lapse: technicians in white suits around the Roman space telescope in the clean room, faces covered (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:GSFC_20190626_WFIRST_m13235_WideField_60` | **Artist concept.** Video, 6.3 s. Animation: the Roman space telescope (called WFIRST then) turns in space and shows its solar panels (landscape) | NASA/Goddard Space Flight Center |
-| `nasa:GSFC_20190626_WFIRST_m13235_widefield_Animation` | **Artist concept.** Video, 15.5 s. Animation: light enters the Roman space telescope (called WFIRST then) and bounces off its mirrors (landscape) | NASA/Goddard Space Flight Center |
+| `nasa:GSFC_20190626_WFIRST_m13235_widefield_Animation` | **Artist concept.** Video, 7.5 s. Animation: light enters the Roman space telescope (called WFIRST then) and bounces off its mirrors (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:Evolution_of_Galaxies_H264` | **Artist concept.** Video, 5.2 s. Animation: the Webb telescope in space with open gold mirror and sunshield (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:GSFC_20190725_TESS_m13238_First_Year` | **Artist concept.** Video, 5 s. Animation: the planet-hunting space telescope TESS turns in space (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:PIA18165` | The Hubble telescope in space against the edge of the Earth, 1997 (landscape) | NASA |
@@ -236,7 +236,7 @@ Drawings made by our own code, not photos. Never call them footage.
 
 | Spec | Shows | Credit |
 |---|---|---|
-| `nasa:ARC-20190417-AAV3194-SOFIA-HeHMolecule-NarratedAnimation-NASAWeb` | **Artist concept.** Video, 7 s. Animation: a flight past many galaxies until a spiral galaxy like the Milky Way slides into view (landscape) | NASA/Ames Research Center |
+| `nasa:ARC-20190417-AAV3194-SOFIA-HeHMolecule-NarratedAnimation-NASAWeb` | **Artist concept.** Video, 7 s. Animation: a flight past many small galaxies; a big spiral galaxy slides into view only after 5 seconds (landscape) | NASA/Ames Research Center |
 | `nasa:PIA15416` | The Andromeda galaxy in ultraviolet, blue-white rings of hot young stars (landscape) | NASA/JPL-Caltech |
 | `nasa:PIA26276` | The Andromeda galaxy in infrared, red dust rings around a blue centre (landscape) | NASA/JPL-Caltech |
 | `nasa:PIA15226` | The Sombrero galaxy from the side, bright centre and dark dust lane, from Hubble (landscape) | NASA/STScI/AURA |

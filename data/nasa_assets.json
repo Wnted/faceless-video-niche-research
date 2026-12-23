@@ -39,8 +39,8 @@
     0.6,
     0.5
    ],
-   "start": 24,
-   "length": 20
+   "start": 29.5,
+   "length": 14.5
   },
   "GSFC_20160624_SDO_m12292_TwistingSolarMaterial": {
    "title": "Solar Highlights of 2016/2017: Twisting Solar Material",
@@ -209,7 +209,7 @@
   },
   "mission_1min_2160p30": {
    "title": "Simulated Artemis II Lunar Flyby",
-   "shows": "Computer view made from real Moon map data: the Moon grows and turns to a thin crescent, a tiny Earth passes behind it",
+   "shows": "Computer view made from real Moon map data: the Moon as a crescent that gets thinner, a tiny Earth passes behind it",
    "credit": "NASA/Goddard Space Flight Center/Scientific Visualization Studio",
    "center": "GSFC",
    "caption": "This visualization follows the trajectory of the Orion spacecraft during the April 6 flyby, showing the expected illumination conditions as the crew conducts lunar observations. Lighting will shift throughout the pass based on the positions of the Sun, Moon, and spacecraft—revealing both familiar nearside terrain and portions of the farside not visible from Earth, and helping guide real-time scientific observations.",
@@ -224,8 +224,8 @@
     0.5,
     0.5
    ],
-   "start": 0.3,
-   "length": 42,
+   "start": 33,
+   "length": 9.3,
    "rights_ok_because": "Made by Ernie Wright at NASA's own Scientific Visualization Studio.",
    "not_concept_because": "Not an artist's drawing: computed from real spacecraft measurements, and the one-line description says so."
   },
@@ -246,8 +246,8 @@
     0.5,
     0.5
    ],
-   "start": 12,
-   "length": 50,
+   "start": 32,
+   "length": 30,
    "rights_ok_because": "Made by Ernie Wright at NASA's own Scientific Visualization Studio.",
    "not_concept_because": "Not an artist's drawing: computed from real spacecraft measurements, and the one-line description says so.",
    "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
@@ -871,7 +871,7 @@
   },
   "JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD": {
    "title": "Perseverance Explores the Jezero Crater Delta",
-   "shows": "Real panorama from the Perseverance rover: camera pans from open sand to layered rocks on Mars",
+   "shows": "Real panorama from the Perseverance rover: camera pans over a slope with layered rocks on Mars",
    "credit": "NASA/JPL-Caltech",
    "center": "JPL",
    "caption": "NASA’s Perseverance Mars Rover has arrived at an ancient delta in Jezero Crater, one of the best places on the Red Planet to search for potential signs of ancient life. The delta is an area where scientists surmise that a river once flowed billions of years ago into a lake and deposited sediments in a fan shape. Rachel Kronyak, a member of the Perseverance science operations team, guides the viewer through this Martian panorama and its intriguing sedimentary rocks. It’s the most detailed view ever returned from the Martian surface, consisting of 2.5 billion pixels and generated from 1,118 individual Mastcam-Z images. Those images were acquired on June 12, 13, 16, 17, and 20, 2022 (the 466th, 467th, 470th, 471st, and 474th Martian day, or sol, of Perseverance’s mission). In this panorama, an area called Hogwallow Flats is visible, as is Skinner Ridge, where two rock core samples were taken. The color enhancement in this image improves the visual contrast and accentuates color differences. This makes it easier for the science team to use their everyday experience to interpret the landscape. For more information on the Perseverance rover, visit https://mars.nasa.gov/perseverance. Credit: NASA/JPL-Caltech/ASU/MSSS",
@@ -886,8 +886,8 @@
     0.5,
     0.5
    ],
-   "start": 48,
-   "length": 21,
+   "start": 56.4,
+   "length": 12.6,
    "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
   },
   "PIA00407": {
@@ -1115,7 +1115,7 @@
   },
   "TIME WARP TOTAL SOLAR ECLIPSE TIMELAPSE_HD": {
    "title": "Total Solar Eclipse: Official NASA Broadcast, Mazatlán Location",
-   "shows": "Total solar eclipse filmed close up: diamond ring, white corona around the black Moon, second diamond ring",
+   "shows": "Total solar eclipse filmed close up: the white corona around the black Moon; only the last seconds show a diamond ring",
    "credit": "NASA/Mike Toillion",
    "center": "ARC",
    "caption": "On April 8, 2024, NASA conducted a live broadcast of the total solar eclipse across North America. This video is a time-lapse of the phenomenon as seen from Mazatlán, Mexico. This video was shot on a Blackmagic Pocket Cinema 6K Camera, with a Canon 400mm lens, and a star tracker.",
@@ -1130,8 +1130,8 @@
     0.5,
     0.5
    ],
-   "start": 17,
-   "length": 58,
+   "start": 36,
+   "length": 39,
    "rights_ok_because": "The credit is NASA's own photographer or crew member (Mike Toillion); no other owner is named."
   },
   "MAF_20260303_LunarEclipse-Broll": {
@@ -1427,8 +1427,8 @@
     0.5,
     0.5
    ],
-   "start": 36,
-   "length": 60,
+   "start": 49,
+   "length": 47,
    "rights_ok_because": "The credit is NASA's own photographer or crew member (Brandon Hancock); no other owner is named.",
    "people_ok_because": "No person is in the picture; the caption only names people behind the mission or the camera."
   },
@@ -1449,8 +1449,8 @@
     0.5,
     0.5
    ],
-   "start": 37,
-   "length": 42,
+   "start": 47,
+   "length": 32,
    "rights_ok_because": "The credit is NASA's own photographer or crew member (Brandon Hancock); no other owner is named."
   },
   "KSC-20220519-MH-MTD01-0001-Boeing_OFT_2_Isolated_Launch_Views-DRONE_NOAUDIO-3302909": {
@@ -1470,8 +1470,8 @@
     0.5,
     0.5
    ],
-   "start": 12,
-   "length": 24,
+   "start": 17,
+   "length": 19,
    "rights_ok_because": "The credit is NASA's own photographer or crew member (Mike Downs); no other owner is named."
   },
   "SLS_MAF_20260401_ArtemisIILaunch_07": {
@@ -1786,7 +1786,7 @@
   },
   "GSFC_20181217_Saturn_m12672_Rings": {
    "title": "Saturn's Rings Are Disappearing",
-   "shows": "Animation: the camera pulls back from Saturn's night side until the whole planet and its rings are in view",
+   "shows": "Animation: the camera pulls back from Saturn until the whole planet and its rings are in view",
    "credit": "NASA/Goddard Space Flight Center",
    "center": "GSFC",
    "caption": "This video explores how Saturn is losing its rings at a rapid rate, and what that also reveals about the planet's history. Infrared observations of Saturn were recorded using the 10-meter diameter Keck telescope in Hawaii. Through a careful analysis, Dr. James O'Donoghue and his team found a series of unusual bright and dark bands extending around the planet's upper atmosphere. It was found that these bands are linked to Saturn's rings by magnetic field lines, indicating that water ice from the rings is \"raining\" into the planet. This mechanism is called \"ring rain,\" and was discovered using Voyager spacecraft data in the 1980s by study co-author Dr. Jack Connerney. In this process, electrically charged icy dust in Saturn's rings is pulled into the planet along magnetic field lines by gravity. Modeling work by study co-author Dr. Luke Moore shows that if there is a small amount of rain, the ionosphere glows, while if there is a large amount of rain, it becomes dark. In this new study, the rate of water flow into the planet is estimated to be one Olympic sized swimming pool every half an hour, meaning Saturn's rings will be gone in under 300 million years. This is short relative to the 4.5 billion-year age of the solar system. The findings suggest that giant planetary ring systems are not built to last forever.",
@@ -1797,8 +1797,8 @@
    "h": 1080,
    "is_artist_concept": true,
    "group": "Saturn and its moons",
-   "start": 1.0,
-   "length": 18.5,
+   "start": 8,
+   "length": 11.5,
    "rights_ok_because": "Animation made by NASA Goddard; the caption names the Keck telescope only for the measurements behind the story. This stretch shows no other credit on screen.",
    "focus": [
     0.42,
@@ -1824,7 +1824,7 @@
   },
   "GSFC_20131121_ISON_m11384_Comet": {
    "title": "How to Cook a Comet",
-   "shows": "Animation: a dark comet nucleus starts to steam near the sun and grows a cloud and a tail",
+   "shows": "Animation: a comet nucleus steams near the sun and grows a cloud and a tail",
    "credit": "NASA/Goddard Space Flight Center",
    "center": "GSFC",
    "caption": "A comet's journey through the solar syste is perilous and violent. Before it reaches Mars - at some 230 million miles away from the sun - the radiation of the sun begins to cook off the frozen water ice directly into gas. This is called sublimation. It is the first step toward breaking the comet apart. If it survives this, the intense radiation and pressure closer to the sun could destroy it altogether. Animators at NASA's Goddard Space Flight Center in Greenbelt, Md. created this short movie showing how the sun can cook a comet. Such a journey is currently being made by Comet ISON. It began its trip from the Oort cloud region of our solar system and is now traveling toward the sun. The comet will reach its closest approach to the sun on Thanksgiving Day — Nov. 28, 2013 — skimming just 730,000 miles above the sun’s surface. If it comes around the sun without breaking up, the comet will be visible in the Northern Hemisphere with the naked eye, and from what we see now, ISON is predicted to be a particularly bright and beautiful comet. Even if the comet does not survive, tracking its journey will help scientists understand what the comet is made of, how it reacts to its environment, and what this explains about the origins of the solar system. Closer to the sun, watching how the comet and its tail interact with the vast solar atmosphere can teach scientists more about the sun itself.",
@@ -1835,8 +1835,8 @@
    "h": 1080,
    "is_artist_concept": true,
    "group": "Comets and asteroids",
-   "start": 41.8,
-   "length": 9.0,
+   "start": 43.3,
+   "length": 7.5,
    "people_ok_because": "No person in this stretch, looked at frame by frame at two frames a second; the caption only tells what scientists found.",
    "focus": [
     0.27,
@@ -1959,8 +1959,8 @@
    "h": 1080,
    "is_artist_concept": true,
    "group": "Space telescopes",
-   "start": 18.5,
-   "length": 15.5,
+   "start": 26.5,
+   "length": 7.5,
    "focus": [
     0.4,
     0.5
@@ -2067,7 +2067,7 @@
   },
   "ARC-20190417-AAV3194-SOFIA-HeHMolecule-NarratedAnimation-NASAWeb": {
    "title": "Flight past galaxies, from The Universe's First Molecule Is Found at Last",
-   "shows": "Animation: a flight past many galaxies until a spiral galaxy like the Milky Way slides into view",
+   "shows": "Animation: a flight past many small galaxies; a big spiral galaxy slides into view only after 5 seconds",
    "credit": "NASA/Ames Research Center",
    "center": "ARC",
    "caption": "Scientists on the airborne observatory SOFIA detected the first type of molecule that ever formed in the universe. They found the combination of helium and hydrogen, called helium hydride, in a planetary nebula near the constellation Cygnus. This discovery confirms a key part of our basic understanding of the early universe and how it evolved over billions of years into the complex chemistry of today. Learn more: www.nasa.gov/sofia Video Credit: NASA/Ames Research Center",
