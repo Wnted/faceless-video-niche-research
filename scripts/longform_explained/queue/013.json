@@ -44,8 +44,8 @@
           "visual": "person awake in bed at night",
           "visual2": "alarm clock dark bedroom",
           "hook_clips": [
-            "pb:272656",
-            "pb:729"
+            "pb:729",
+            "pb:272656"
           ],
           "clips": [
             "pb:68135"
@@ -193,6 +193,7 @@
           "visual": "lamp at night",
           "visual2": "bedside lamp",
           "clips": [
+            "pb:215189",
             "pb:173336"
           ]
         },
@@ -432,6 +433,7 @@
           "visual": "writing in notebook at night",
           "visual2": "pen and paper",
           "clips": [
+            "pb:41146",
             "pb:131993"
           ]
         },
@@ -457,8 +459,8 @@
           "visual": "dim lamp reading",
           "visual2": "armchair at night",
           "clips": [
-            "pb:84005",
-            "pb:111281"
+            "pb:111281",
+            "pb:84005"
           ]
         },
         {
@@ -489,8 +491,7 @@
           "visual": "person sleeping at night",
           "visual2": "quiet bedroom at night",
           "clips": [
-            "pb:42966",
-            "pb:729"
+            "pb:42966"
           ]
         }
       ]
