@@ -328,7 +328,7 @@ visuals: dim blue rays, falling specks in the dark, light in dark water
 
 Even now, every dive into the deep is a quiet event. A small vessel sinks slowly through the blue, then through the dark, with only its own lights to show the way. The people inside sit close together in a small round cabin, watching marine snow drift past the window, waiting for the seafloor to appear out of the darkness below.
 
-visuals: research submarine, research ship, dark seabed
+visuals: research ship, light in dark water, dark seabed
 
 One of the best known of these small submarines is Alvin, which first went into service in nineteen sixty-four. It carries a pilot and two observers in a small sphere, with thick windows to look through. Over the years it has been rebuilt and improved many times, and it has made thousands of dives, to the vents, the seeps, the coral gardens and the wide abyssal plains.
 
@@ -428,7 +428,7 @@ visuals: lava, rocky shallows
 
 Along the ridge, the Earth's crust is slowly pulling apart. Hot rock rises from below and cools to form new seafloor. The ocean floor is always being made new in these places, and the oldest parts of the seafloor are much younger than the oldest rocks on land. The spreading is very slow, often only a few centimeters each year, about as fast as a fingernail grows.
 
-visuals: galapagos from orbit, research submarine, mussels
+visuals: galapagos from orbit, light in dark water, mussels
 
 In nineteen seventy-seven, scientists aboard Alvin were exploring a ridge near the Galapagos Islands when they found something no one expected. Warm water was flowing out of cracks in the seafloor, heated by the rock below. And around these vents was a crowd of life: giant tube worms, clams, mussels, crabs and fish.
 
