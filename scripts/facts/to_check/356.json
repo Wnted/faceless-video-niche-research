@@ -12,25 +12,44 @@
    "text": "Scientists timed 1,291 yawns from 101 kinds of animals, from chimps and lions to birds.",
    "visual": "chimpanzee yawning",
    "visual2": "bird beak open",
-   "label": "1,291 YAWNS"
+   "label": "1,291 YAWNS",
+   "clips": [
+    "pb:264375",
+    "pb:264363",
+    "pb:142088"
+   ]
   },
   {
    "text": "Bigger brains came with longer yawns. So did more brain cells. And mammals out yawned birds, even when their brains were the same size.",
    "visual": "lion yawning close up",
    "visual2": "owl yawning",
-   "label": "MAMMALS WIN"
+   "label": "MAMMALS WIN",
+   "clips": [
+    "pb:94744",
+    "pb:143567",
+    "pb:222030"
+   ]
   },
   {
    "text": "One idea is that a yawn cools the brain. You take a deep breath and stretch your jaw, and a big brain needs more cooling.",
    "visual": "man yawning",
    "visual2": "brain model",
-   "label": "COOLING?"
+   "label": "COOLING?",
+   "clips": [
+    "pb:44647",
+    "pb:206173"
+   ]
   },
   {
    "text": "Yawns even jump between species. In one test, 21 of 29 dogs yawned after watching a person do it. That's almost three in four.",
    "visual": "dog yawning",
    "visual2": "person yawning with dog",
-   "label": "21 OF 29"
+   "label": "21 OF 29",
+   "clips": [
+    "pb:233504",
+    "pb:237988"
+   ],
+   "needs_visual": "No free clip shows it: a yawning dog"
   }
  ],
  "insight": {
@@ -67,5 +86,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:117749"
+ ]
 }

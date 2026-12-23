@@ -11,25 +11,45 @@
   {
    "text": "Most of your body keeps swapping old material for new. The lens can't. It's sealed off, with no blood vessels inside.",
    "visual": "skin close up",
-   "visual2": "eye pupil macro"
+   "visual2": "eye pupil macro",
+   "clips": [
+    "pb:42963",
+    "pb:6851",
+    "pb:34848"
+   ]
   },
   {
    "text": "Nuclear bombs gave it away. Tests between 1955 and 1963 put extra radioactive carbon in the air, and it got into everyone's food.",
    "visual": "nuclear explosion",
    "visual2": "vegetables field",
-   "label": "1955 TO 1963"
+   "label": "1955 TO 1963",
+   "clips": [
+    "pb:140732",
+    "pb:184061",
+    "pb:130226"
+   ]
   },
   {
    "text": "That carbon works like a date stamp. The lens alone showed what year someone was born, give or take three years.",
    "visual": "date stamp",
    "visual2": "calendar",
-   "label": "WITHIN 3 YEARS"
+   "label": "WITHIN 3 YEARS",
+   "clips": [
+    "pb:197976",
+    "pb:197974",
+    "pb:41073"
+   ]
   },
   {
    "text": "So someone who turns 70 in 2027 still looks through material made around 1957, in the middle of those tests.",
    "visual": "old woman eyes",
    "visual2": "1950s street",
-   "label": "MADE IN 1957"
+   "label": "MADE IN 1957",
+   "clips": [
+    "pb:95606",
+    "pb:247664",
+    "pb:247675"
+   ]
   }
  ],
  "insight": {
@@ -53,5 +73,9 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:91698",
+  "pb:199039"
+ ]
 }

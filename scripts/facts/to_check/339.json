@@ -12,24 +12,43 @@
    "text": "The main pigment in every eye is melanin, and melanin is dark brown.",
    "visual": "brown eye close up",
    "visual2": "brown eyes face",
-   "label": "MELANIN = BROWN"
+   "label": "MELANIN = BROWN",
+   "clips": [
+    "pb:41073",
+    "pb:34848"
+   ]
   },
   {
    "text": "Blue eyes have very little of it. Light bounces around inside the iris, and mostly blue comes back out. The sky is blue for the same reason.",
    "visual": "blue eyes",
-   "visual2": "blue sky"
+   "visual2": "blue sky",
+   "clips": [
+    "pb:171851",
+    "pb:158384",
+    "pb:9825"
+   ]
   },
   {
    "text": "They may even share one origin. A study found the same stretch of DNA in 155 blue eyed people from Denmark.",
    "visual": "dna strand",
    "visual2": "copenhagen people",
-   "label": "155 PEOPLE"
+   "label": "155 PEOPLE",
+   "clips": [
+    "pb:174944",
+    "pb:85278",
+    "pb:85272"
+   ]
   },
   {
    "text": "And in seven more from Turkey and Jordan. That's 162 people in three countries, and it may all go back to one single person.",
    "visual": "istanbul people",
    "visual2": "family tree old photos",
-   "label": "162 PEOPLE"
+   "label": "162 PEOPLE",
+   "clips": [
+    "pb:10667",
+    "pb:137573",
+    "pb:202753"
+   ]
   }
  ],
  "insight": {
@@ -75,5 +94,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:91698"
+ ]
 }

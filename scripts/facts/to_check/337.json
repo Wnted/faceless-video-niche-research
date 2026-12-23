@@ -12,25 +12,45 @@
    "text": "Water gets into your sweat pores, and your nerves tell the tiny blood vessels in your fingertips to tighten. The skin above them sinks into valleys.",
    "visual": "hand under water",
    "visual2": "fingertip close up",
-   "label": "SWEAT PORES"
+   "label": "SWEAT PORES",
+   "clips": [
+    "pb:38115",
+    "pb:33221",
+    "pb:8283"
+   ]
   },
   {
    "text": "In the 1930s, doctors saw that fingers with a damaged nerve stayed smooth in water.",
    "visual": "hospital hand examination",
    "visual2": "doctor vintage",
-   "label": "SMOOTH FINGERS"
+   "label": "SMOOTH FINGERS",
+   "clips": [
+    "pb:106885",
+    "pb:34730"
+   ],
+   "needs_visual": "No free clip shows it: a 1930s clinic, or a nerve test on a hand"
   },
   {
    "text": "In a museum test with 516 people, wrinkled fingers held a wet object with less squeezing than smooth wet ones.",
    "visual": "hand holding wet glass",
    "visual2": "museum visitors",
-   "label": "516 PEOPLE"
+   "label": "516 PEOPLE",
+   "clips": [
+    "pb:170470",
+    "pb:57082",
+    "pb:170467"
+   ]
   },
   {
    "text": "But do they make you faster? One lab said yes. Another lab found no difference. So it's one all.",
    "visual": "hand picking up marbles",
    "visual2": "scientist laboratory",
-   "label": "1 : 1"
+   "label": "1 : 1",
+   "clips": [
+    "pb:197489",
+    "pb:262464",
+    "pb:192281"
+   ]
   }
  ],
  "insight": {
@@ -77,5 +97,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:34091"
+ ]
 }

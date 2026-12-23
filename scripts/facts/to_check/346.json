@@ -12,24 +12,44 @@
    "text": "Dogs and cats point their ears at a noise. We lost that. But the old wiring is still there.",
    "visual": "dog ears moving",
    "visual2": "cat ears",
-   "label": "OLD WIRING"
+   "label": "OLD WIRING",
+   "clips": [
+    "pb:185938",
+    "pb:167029",
+    "pb:111268"
+   ]
   },
   {
    "text": "Scientists stuck sensors around people's ears and gave them a boring text to read. Then they played a crying baby, traffic or footsteps from different sides.",
    "visual": "person reading",
-   "visual2": "crying baby"
+   "visual2": "crying baby",
+   "clips": [
+    "pb:43459",
+    "pb:23712",
+    "pb:22694"
+   ]
   },
   {
    "text": "The muscles around the ear closest to the sound became more active. On video, the ear even moved a tiny bit.",
    "visual": "ear close up",
    "visual2": "electrodes on head",
-   "label": "A TINY MOVE"
+   "label": "A TINY MOVE",
+   "clips": [
+    "pb:143999",
+    "pb:139997"
+   ],
+   "needs_visual": "No free clip shows it: sensors stuck around an ear"
   },
   {
    "text": "The brain has kept this up for about 25 million years. That's around a million generations of ears that hardly move.",
    "visual": "monkey face",
    "visual2": "family generations",
-   "label": "25 MILLION YEARS"
+   "label": "25 MILLION YEARS",
+   "clips": [
+    "pb:82213",
+    "pb:156403",
+    "pb:363828"
+   ]
   }
  ],
  "insight": {
@@ -69,5 +89,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:80817"
+ ]
 }

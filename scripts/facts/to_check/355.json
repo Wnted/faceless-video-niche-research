@@ -12,24 +12,44 @@
    "text": "It happens when you step out of a dark place into the sun. It's called the photic sneeze reflex.",
    "visual": "person walking out door sunlight",
    "visual2": "bright sun",
-   "label": "PHOTIC SNEEZE"
+   "label": "PHOTIC SNEEZE",
+   "clips": [
+    "pb:203363",
+    "pb:113915",
+    "pb:34533"
+   ]
   },
   {
    "text": "Aristotle already wondered about it, more than 2,000 years ago. He thought the heat tickled your nose.",
    "visual": "aristotle statue",
    "visual2": "ancient greece",
-   "label": "ARISTOTLE"
+   "label": "ARISTOTLE",
+   "clips": [
+    "pb:269310",
+    "pb:35649",
+    "pb:30096"
+   ]
   },
   {
    "text": "It runs in families, and scientists have found spots in our DNA that go with it. But nobody knows exactly how it works.",
    "visual": "family outside sun",
-   "visual2": "dna strand"
+   "visual2": "dna strand",
+   "clips": [
+    "pb:174944",
+    "pb:363828",
+    "pb:141412"
+   ]
   },
   {
    "text": "In a study of 3,417 people in China, 874 had it. So on a bus with 40 people, about ten would sneeze when it leaves a tunnel into the sun.",
    "visual": "bus passengers",
    "visual2": "tunnel exit light",
-   "label": "10 PER BUS"
+   "label": "10 PER BUS",
+   "clips": [
+    "pb:134436",
+    "pb:142755",
+    "pb:30222"
+   ]
   }
  ],
  "insight": {
@@ -85,5 +105,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:34534"
+ ]
 }

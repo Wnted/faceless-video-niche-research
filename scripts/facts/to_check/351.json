@@ -12,30 +12,55 @@
    "text": "Scientists recorded 30 French and 30 German babies shortly after birth.",
    "visual": "newborn baby hospital",
    "visual2": "microphone recording",
-   "label": "30 VS 30"
+   "label": "30 VS 30",
+   "clips": [
+    "pb:173394",
+    "pb:29482",
+    "pb:47179"
+   ]
   },
   {
    "text": "The French cries mostly went up. The German cries mostly went down.",
    "visual": "baby crying close up",
    "visual2": "sound wave",
-   "label": "UP VS DOWN"
+   "label": "UP VS DOWN",
+   "clips": [
+    "pb:6431",
+    "pb:73613",
+    "pb:153239"
+   ]
   },
   {
    "text": "They seem to pick it up before birth. In the last three months, a baby can already remember melodies it hears from outside.",
    "visual": "pregnant woman belly",
-   "visual2": "pregnant woman talking"
+   "visual2": "pregnant woman talking",
+   "clips": [
+    "pb:304083",
+    "pb:245204",
+    "pb:136699"
+   ]
   },
   {
    "text": "Later, others compared Chinese and German babies. The Chinese cries went up and down more, just like the language.",
    "visual": "chinese baby",
    "visual2": "chinese family",
-   "label": "CHINESE VS GERMAN"
+   "label": "CHINESE VS GERMAN",
+   "clips": [
+    "pb:134438",
+    "pb:390431",
+    "pb:47177"
+   ]
   },
   {
    "text": "That took 6,480 cries from 102 babies. About 64 each.",
    "visual": "baby crying",
    "visual2": "headphones listening",
-   "label": "6,480 CRIES"
+   "label": "6,480 CRIES",
+   "clips": [
+    "pb:304230",
+    "pb:115458",
+    "pb:132614"
+   ]
   }
  ],
  "insight": {
@@ -69,5 +94,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:66601"
+ ]
 }

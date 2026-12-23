@@ -12,24 +12,44 @@
    "text": "Wet earwax is sticky and common in Europe and Africa. Dry earwax is flaky and common in East Asia.",
    "visual": "cotton swab",
    "visual2": "world map",
-   "label": "WET OR DRY"
+   "label": "WET OR DRY",
+   "clips": [
+    "pb:29649",
+    "pb:4782",
+    "pb:143363"
+   ]
   },
   {
    "text": "The switch is a single spot in one gene, where you carry either a G or an A. You need two A's to get the dry kind.",
    "visual": "dna strand",
    "visual2": "dna sequence letters",
-   "label": "AA = DRY"
+   "label": "AA = DRY",
+   "clips": [
+    "pb:48958",
+    "pb:218955",
+    "pb:102615"
+   ]
   },
   {
    "text": "So two parents with wet earwax can have a child with dry earwax. If each carries one hidden A, the chance is one in four.",
    "visual": "parents with child",
    "visual2": "baby ear",
-   "label": "1 IN 4"
+   "label": "1 IN 4",
+   "clips": [
+    "pb:79155",
+    "pb:253998",
+    "pb:33631"
+   ]
   },
   {
    "text": "The same gene affects your armpits. People with dry earwax rarely have a strong sweat smell.",
    "visual": "man armpit sweat",
-   "visual2": "running sweat"
+   "visual2": "running sweat",
+   "clips": [
+    "pb:20112",
+    "pb:160702",
+    "pb:66992"
+   ]
   }
  ],
  "insight": {
@@ -62,5 +82,10 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:174944",
+  "pb:143999",
+  "pb:80817"
+ ]
 }

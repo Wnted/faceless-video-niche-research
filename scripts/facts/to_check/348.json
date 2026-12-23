@@ -12,28 +12,53 @@
    "text": "You have about 30 trillion cells, and most of them are red blood cells.",
    "visual": "blood cells flowing",
    "visual2": "crowd people",
-   "label": "30 TRILLION"
+   "label": "30 TRILLION",
+   "clips": [
+    "pb:21617",
+    "pb:353619",
+    "pb:26799"
+   ]
   },
   {
    "text": "A young red blood cell starts out with a nucleus, the part that holds the DNA. Before it goes to work, it pushes it out.",
    "visual": "red blood cells close up",
-   "visual2": "dna strand"
+   "visual2": "dna strand",
+   "clips": [
+    "pb:6583",
+    "pb:40781",
+    "pb:174944"
+   ],
+   "needs_visual": "No free clip shows it: a red blood cell pushing out its nucleus"
   },
   {
    "text": "What's left is mostly a bag of hemoglobin, the stuff that carries your oxygen.",
    "visual": "blood drop",
-   "visual2": "breathing fresh air"
+   "visual2": "breathing fresh air",
+   "clips": [
+    "pb:35461",
+    "pb:184538"
+   ]
   },
   {
    "text": "Count the platelets too, and 26 of your 30 trillion cells have no nucleus. That's 87 percent.",
    "visual": "blood test tubes",
    "visual2": "blood cells microscope",
-   "label": "87 PERCENT"
+   "label": "87 PERCENT",
+   "clips": [
+    "pb:144023",
+    "pb:262188",
+    "pb:5452"
+   ]
   },
   {
    "text": "So only about three trillion of your cells still carry the full plan of you.",
    "visual": "dna strand rotating",
-   "visual2": "person portrait"
+   "visual2": "person portrait",
+   "clips": [
+    "pb:104536",
+    "pb:171044",
+    "pb:218955"
+   ]
   }
  ],
  "insight": {
@@ -66,5 +91,8 @@
   "date": "2026-12-23",
   "pass": 1,
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:131701"
+ ]
 }
