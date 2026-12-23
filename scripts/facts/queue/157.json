@@ -1,14 +1,89 @@
 {
-  "id": "157",
-  "topic": "space, Earth and extreme nature",
-  "title": "The Moon Is Slowly Running Away From Us",
-  "hook": "Every year, the Moon drifts about an inch and a half farther from Earth.",
-  "hook_text": "THE MOON IS LEAVING",
-  "lines": [
-    {"text": "Scientists measure it by bouncing lasers off mirrors that Apollo astronauts left on the surface.", "visual": "full moon"},
-    {"text": "The Moon's pull is also slowly making Earth's days a tiny bit longer.", "visual": "moon rising"},
-    {"text": "We always see the same side of the Moon, because it spins exactly once each time it circles us.", "visual": "moon surface"},
-    {"text": "And astronaut footprints up there could last for millions of years, since there's no wind to erase them.", "visual": "astronaut moon"}
+ "id": "157",
+ "topic": "space, Earth and extreme nature",
+ "title": "The Moon Is Slowly Running Away From Us",
+ "hook": "Every year, the Moon drifts about an inch and a half farther from Earth.",
+ "hook_text": "THE MOON IS LEAVING",
+ "claim": "The Moon drifts about 1.5 inches (3.8 cm) farther from Earth every year",
+ "lines": [
+  {
+   "text": "Scientists measure it by bouncing lasers off reflectors that Apollo astronauts left on the surface.",
+   "visual": "laser beam observatory night sky"
+  },
+  {
+   "text": "Since Apollo 11 landed in 1969, it has moved about seven feet farther away.",
+   "visual": "moon orbit earth",
+   "label": "7 FEET"
+  },
+  {
+   "text": "The tides cause it. They slow Earth's spin and push the Moon outward.",
+   "visual": "ocean tide waves"
+  },
+  {
+   "text": "That makes our days longer too, by about two thousandths of a second every century.",
+   "visual": "clock close up"
+  },
+  {
+   "text": "So if you live to eighty, the Moon will be ten feet farther away than on the day you were born.",
+   "visual": "full moon close up",
+   "label": "10 FEET"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "3.8 cm per year x 80 years = 304 cm = 10.0 feet. 3.8 cm x 57 years (1969 to 2026) = 217 cm = 7.1 feet.",
+  "also": [
+   2
+  ]
+ },
+ "sources": [
+  {
+   "name": "The past and present Earth-Moon system: the speed of light stays steady as tides evolve (Planet Sci, 2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4959131/",
+   "lines": [
+    0,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Tests of Gravity Using Lunar Laser Ranging (Living Rev Relativ, 2010)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5253913/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Milankovitch cycles in banded iron formations constrain the Earth-Moon system 2.46 billion years ago (Proc Natl Acad Sci U S A, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546617/",
+   "lines": [
+    0,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Measurement of the Earth's rotation: 720 BC to AD 2015 (Proc Math Phys Eng Sci, 2016)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5247521/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
+  "changed": [
+   "footprints line cut (no source opened)",
+   "lifetime comparison added"
   ],
-  "cta": "Follow for more."
+  "changed_pass_1": [
+   "'mirrors' -> reflectors",
+   "day lengthening now has a number (2.3 ms per century)",
+   "same-side line cut"
+  ]
+ }
 }

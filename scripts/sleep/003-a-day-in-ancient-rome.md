@@ -30,9 +30,9 @@ The top floors had no running water and no kitchens. Cooking over open fire in t
 
 In many homes, rich or poor, there was a small household shrine called a lararium. It might be a little painted niche in the wall, or a small cabinet shaped like a temple. Inside stood tiny figures of the Lares, the gods who watched over the family and the house. In the morning, or on special days, a member of the household might stop there for a moment, say a short prayer, and leave a small offering of food, wine or incense.
 
-A Roman getting up in the morning did not take long to get ready. Many slept in their tunic, a simple garment of wool or linen. They would wash their face and hands with water from a bowl, and perhaps tie on their sandals. Bathing would come later in the day, at the public baths.
+A Roman getting up in the morning did not take long to get ready. They would wash their face and hands with water from a bowl, and perhaps tie on their sandals. Bathing would come later in the day, at the public baths.
 
-Many families also kept animals in the house. Dogs guarded the doors of homes and shops, and some were clearly loved as pets. At Pompeii, in the entrance of one house, a floor mosaic shows a dark dog on a chain, with the Latin words cave canem, which means beware of the dog. Romans also kept birds in cages, and later, cats became more common in Roman homes, curled up quietly in a patch of morning sun.
+Many families also kept animals in the house. Dogs guarded the doors of homes and shops, and some were clearly loved as pets. At Pompeii, in the entrance of one house, a floor mosaic shows a dark dog on a chain, with a Latin inscription that means beware of the dog. Romans also kept birds in cages, and later, cats became more common in Roman homes, curled up quietly in a patch of morning sun.
 
 ## Dressing for the day
 visuals: white linen fabric, wool cloth folds, leather sandals, ancient roman statue, draped cloth
@@ -58,11 +58,11 @@ Breakfast in Rome was small and simple. It was called the ientaculum, and it mig
 
 Bread was the heart of the Roman diet. In the early days, families ground their own grain and baked at home. By the time of the empire, Rome was full of bakeries. At Pompeii, the town buried by the eruption of Mount Vesuvius in the year 79, archaeologists found more than thirty bakeries, some with their large stone mills and ovens still in place. In one oven, they found eighty one loaves of bread, turned to charcoal but still holding their shape, most of them scored into eight segments so they could be easily broken and shared.
 
-In Rome itself, one baker was so proud of his trade that he built a large tomb for himself just outside the city gates. It belonged to a freed slave named Eurysaces, and it still stands today. Its walls are pierced with rows of round openings that seem to show the mixing bowls or measuring vessels of a bakery, and around the top runs a carved band showing each stage of the work: grain being weighed, ground, sifted, kneaded into dough, shaped into loaves and carried to the oven.
+In Rome itself, one baker was so proud of his trade that he built a large tomb for himself just outside the city gates. It belonged to a man named Eurysaces, who was probably a freed slave, and it still stands today. Its walls are pierced with rows of round openings that seem to show the mixing bowls or measuring vessels of a bakery, and around the top runs a carved band showing each stage of the work: grain being weighed, ground, sifted, kneaded into dough, shaped into loaves and carried to the oven.
 
 The mills in these bakeries were shaped like a large hourglass of grey volcanic stone, set on top of a cone. Grain was poured in at the top, and as the upper stone turned, flour trickled out at the bottom. The work was slow and heavy, and the mills were often turned by donkeys walking patiently in a circle, around and around, through the early hours of the morning.
 
-The Roman state also gave free grain to many of its citizens. This was called the grain dole, and at its height, around two hundred thousand people in Rome received a monthly ration. Most of this grain was shipped across the Mediterranean from Egypt and North Africa, on large merchant ships that sailed into the port of Ostia, near the mouth of the river Tiber.
+The Roman state also gave free grain to many of its citizens. This was called the grain dole, and under the emperors, around two hundred thousand people in Rome received a monthly ration. Most of this grain was shipped across the Mediterranean from Egypt and North Africa, on large merchant ships that sailed into the port of Ostia, near the mouth of the river Tiber.
 
 For wealthy and important men, the morning had a ritual of its own. It was called the salutatio, the greeting. Clients, people who depended on a powerful patron for help and support, would gather at the patron's door early in the morning. They would wait in the atrium to greet him, ask for favors, or simply be seen. In return, they might receive a small gift of food or money, and the patron gained a following of supporters who would walk with him through the city later in the day.
 
@@ -75,9 +75,9 @@ There were no grand school buildings. A primary teacher usually rented a small r
 
 Children wrote on wax tablets. These were small wooden boards with a shallow hollow, filled with a thin layer of dark wax. Pupils scratched their letters into the wax with a stylus, a pointed tool of bone or metal. The other end of the stylus was flat, so that a mistake could be smoothed away and the tablet used again and again. For counting, they used their fingers, small pebbles, and the abacus.
 
-Numbers were written with letters. The letter I stood for one, V for five, X for ten, L for fifty, C for one hundred, D for five hundred, and M for one thousand. Children learned to put these letters together to make larger numbers, and to read them on coins, on milestones and on the inscriptions carved into public buildings. We still use these same numerals today, on clock faces, in the names of kings, and at the end of old films.
+Numbers were written with letters. The letter I stood for one, V for five, X for ten, L for fifty, C for one hundred, and D for five hundred. One thousand had a special sign of its own, and the letter M only became common for it in the Middle Ages. Children learned to put these letters together to make larger numbers, and to read them on coins, on milestones and on the inscriptions carved into public buildings. We still use these numerals today, on clock faces, in the names of kings, and at the end of old films.
 
-Lessons were mostly memory and repetition. Children copied letters, recited them aloud together, and learned simple sayings and lines of poetry by heart. Older pupils from wealthier families went on to a teacher called a grammaticus, who taught them literature, both Greek and Latin. They read Homer, and later Virgil, whose poem the Aeneid told the story of the founding of Rome. After that, some young men studied with a teacher of rhetoric, learning the art of public speaking, which was the path into law and politics.
+Lessons were mostly memory and repetition. Children copied letters, recited them aloud together, and learned simple sayings and lines of poetry by heart. Older pupils from wealthier families went on to a teacher called a grammaticus, who taught them literature, both Greek and Latin. They read Homer, and later Virgil, whose poem the Aeneid told how the hero Aeneas sailed from Troy to Italy, where his descendants would one day found Rome. After that, some young men studied with a teacher of rhetoric, learning the art of public speaking, which was the path into law and politics.
 
 School was not free, and many children from poorer families never went at all. They learned instead at home or at work, helping in a family shop, in a workshop, or in the fields outside the city. Girls in many families were taught at home, learning to manage a household, to spin and weave, and sometimes to read and write as well.
 
@@ -126,20 +126,20 @@ Potters shaped bowls, cups and lamps on spinning wheels. A favorite tableware of
 
 Glassmakers worked beside their glowing furnaces. Glassblowing, the technique of blowing air through a long tube into a blob of molten glass, was invented in the eastern Mediterranean in the first century before our era. Within a few generations, it had spread across the Roman world. Glass, which had once been a luxury, became ordinary, and Romans drank from glass cups and stored food in glass bottles and jars.
 
-Metalworkers hammered bronze into pots, lamps, mirrors and the pieces of furniture. Leatherworkers cut and stitched shoes and belts. Weavers worked their looms, and in many homes, women spun wool into thread with a spindle, a quiet task done by hand for hours at a time.
+Metalworkers hammered bronze into pots, lamps, mirrors and fittings for furniture. Leatherworkers cut and stitched shoes and belts. Weavers worked their looms, and in many homes, women spun wool into thread with a spindle, a quiet task done by hand for hours at a time.
 
-One of the busiest trades was that of the fullers, who cleaned and finished cloth. In their workshops, clothing was placed in large tubs with water and a cleaning mixture, and workers stood inside the tubs, treading the cloth with their feet for hours. One of the ingredients was human urine, which contains ammonia and helps lift dirt and grease. Fullers collected it from large pots set out in the streets. The emperor Vespasian even placed a tax on this urine trade, and when his son complained, he is said to have held up a coin and remarked that money does not smell.
+One of the busiest trades was that of the fullers, who cleaned and finished cloth. In their workshops, clothing was placed in large tubs with water and a cleaning mixture, and workers stood inside the tubs, treading the cloth with their feet for hours. One of the ingredients was stale urine, which contains ammonia and helps lift dirt and grease. The emperor Vespasian even placed a tax on urine, and when his son complained, he is said to have held up a coin and remarked that money does not smell.
 
 As the morning goes on, the sounds of the workshops blend together: the soft roar of a furnace, the tapping of small hammers, the creak of a loom, the splash of water in the fullers' tubs. It is the sound of a great city quietly making the things it needs, one small object at a time.
 
-Builders were at work too. The Romans built with bricks, stone and a strong concrete made with lime and a volcanic ash found near the Bay of Naples. This concrete could even set under water, which made it ideal for harbors and bridges. Many bricks were stamped by the brickyards that made them, and some stamps name the consuls of the year, so archaeologists can sometimes tell almost exactly when a wall was built. Day by day, these small red bricks were laid by hand, one upon another, until whole new quarters of the city rose into the sky.
+Builders were at work too. The Romans built with bricks, stone and a strong concrete made with lime and volcanic ash, much of it dug close to the city. With ash from the Bay of Naples, the concrete could even set under water, which made it ideal for harbors. Many bricks were stamped by the brickyards that made them, and some stamps name the consuls of the year, so archaeologists can sometimes tell almost exactly when a wall was built. Day by day, these thin red bricks were laid by hand, one upon another, until whole new quarters of the city rose into the sky.
 
 ## Water for a million people
 visuals: roman aqueduct, stone arches water, fountain old city, clear water flowing, ancient stone fountain
 
 One of the most remarkable things about Rome was its water.
 
-To supply a city of perhaps a million people, the Romans built aqueducts, channels that carried fresh water from springs and rivers in the hills, sometimes from more than ninety kilometers away. By the third century, Rome was fed by eleven major aqueducts.
+To supply a city of perhaps a million people, the Romans built aqueducts, channels that carried fresh water from springs and rivers in the hills. The longest wound across the countryside for around ninety kilometers. By the third century, Rome was fed by eleven major aqueducts.
 
 Most of an aqueduct actually ran underground, in covered channels cut through the earth. The famous rows of tall stone arches were used only where the water had to cross a valley or low ground. The whole system worked by gravity alone. The channel sloped down very gently, often by just a few centimeters every hundred meters, so the water flowed steadily all the way to the city.
 
@@ -160,11 +160,11 @@ By mid morning, many Romans would make their way to the Forum, the old heart of 
 
 The Forum Romanum lay in a low valley between the hills. In the earliest days of Rome, it had been a marshy area, but it was drained and paved, and over the centuries it became the center of public life. Temples stood here, along with law courts, meeting halls and monuments.
 
-Here, people came to do business, to hear speeches, to watch trials and to meet friends. Lawyers argued cases in large covered halls called basilicas. Senators met in a building called the Curia, which still stands today. Merchants made deals, and people simply walked and talked, catching up on the news of the day.
+Here, people came to do business, to hear speeches, to watch trials and to meet friends. Lawyers argued cases in large covered halls called basilicas. Senators met in a building called the Curia. It was rebuilt after a fire in the third century, and that later building still stands today. Merchants made deals, and people simply walked and talked, catching up on the news of the day.
 
 Through the Forum ran the Sacred Way, the most famous street in Rome. It was the route of the great triumphal processions, when a victorious general rode through the city in a chariot, followed by soldiers, captives and treasure, on the way up to the temple of Jupiter. At the top of the Sacred Way stands the Arch of Titus, built after the death of that emperor, its marble carvings showing his procession after the war in Judaea. The arch still stands, and people still walk beneath it every day.
 
-At one end of the Forum stood a raised speaker's platform called the Rostra. It was named after the bronze rams, the rostra, taken from the prows of enemy ships in an ancient sea battle and fixed to its front. From here, politicians spoke to the crowds below. Nearby stood a marker called the golden milestone, set up by Augustus, which may have listed the distances from Rome to the great cities of the empire, though no one today knows exactly what was written on it.
+At one end of the Forum stood a raised speaker's platform called the Rostra. It was named after the bronze rams, the rostra, taken from the prows of captured enemy ships and fixed to its front. From here, politicians spoke to the crowds below. Nearby stood a marker called the golden milestone, set up by Augustus, which may have listed the distances from Rome to the great cities of the empire, though no one today knows exactly what was written on it.
 
 There were no newspapers, but there was a kind of public notice board. Official news, such as decisions of the Senate and important events, was written up and posted in public places. People would gather to read the latest announcements, or to have them read aloud by someone who could.
 
@@ -211,7 +211,7 @@ On certain days of the year, a low roar would rise from one part of the city and
 
 The most famous place for the games was the great amphitheater we now call the Colosseum. It was begun by the emperor Vespasian and opened by his son Titus in the year 80. Historians estimate that it could hold somewhere between fifty and eighty thousand spectators. They entered through numbered arches, and their tickets showed where to go, so the huge crowd could find their seats and leave again quite quickly.
 
-The Romans did not call it the Colosseum. To them, it was the Flavian Amphitheater, named after the family of Vespasian and Titus. The name Colosseum came later, and it probably comes from a giant bronze statue, a colossus, that once stood close by. The building rose in four levels of arches and columns, faced with pale travertine stone, and it was built on the site of an artificial lake that had belonged to the palace of the emperor Nero.
+The Romans did not call it the Colosseum. To them, it was the Flavian Amphitheater, named after the family of Vespasian and Titus. The name Colosseum came later, and it probably comes from a giant bronze statue, a colossus, that once stood close by. The building rose in three levels of arches, with a solid fourth level above them, all faced with pale travertine stone, and it was built on the site of an artificial lake that had belonged to the palace of the emperor Nero.
 
 On hot days, a vast awning could be stretched over much of the seating to give shade. It was worked by sailors from the Roman fleet, who were used to handling ropes and sails. From high up in the top rows, the people would have looked down at the arena floor, covered in sand, and up at the sky through the open center of the awning.
 
@@ -336,7 +336,7 @@ Out in the streets, the carts begin to roll again, bringing goods into the city 
 
 Down by the river, the boats lie still against the quays. In the Forum, the temples stand pale and silent, and only the sacred fire of Vesta still glows, tended through the night. Up on the hills, the gardens are dark and cool, and the fountains go on flowing, as they do all night long, the water falling softly into their stone basins.
 
-Above the city, the stars come out, the same stars we see today. Most of the star names we use today came later, from Arabic, but a few are Latin, such as Spica, the ear of wheat, and Capella, the little she-goat. They looked up at the same moon, the same planets, the same pale band of the Milky Way, which they called the via lactea, the milky road.
+Above the city, the stars come out, the same stars we see today. Most of the star names we use today came later, from Arabic, but a few are Latin, such as Spica, the ear of wheat, and Capella, the little she-goat. The Romans looked up at the same moon, the same planets, the same pale band of the Milky Way, which they called the via lactea, the milky road.
 
 The Romans also watched the moon closely. Their calendar had once followed its phases, and even in the time of the empire, the first day of each month was called the kalends, the day when, long ago, the new moon had been announced. Our word calendar comes from it. Tonight, the moon rises slowly over the Esquiline hill, pale and calm, and its light falls softly across the tiled roofs and the empty squares.
 

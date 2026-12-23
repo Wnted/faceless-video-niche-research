@@ -10,6 +10,7 @@
 
 4. Weekly too (same run): long-form title swap. A long-form 6+ days old with fewer views than its channel's long-form
    median (or < 300 views while fewer than 3 are ripe) gets the writer's `alt_title` once (videos.update, 50 units).
+   Never under 200 impressions (nobody saw the title, reach.py), and not before day 28 while impressions are unknown.
    Stored on the video in state/videos_<ch>_long.json as "retitled" {at, views_before, old_title} so learn/report can judge.
 
 5. Dead long-form guard: a long-form YouTube deleted/rejected (or never returned) must not be linked. short_desc, refresh
@@ -295,8 +296,12 @@ def retitle(ch, yt=None, min_age_days=6, now=None):
         vids = json.loads(vf.read_text()) if vf.exists() else []
         now = now or dt.datetime.now(dt.timezone.utc)
         ripe = [v for v in vids if not v.get("dead") and (now - dt.datetime.fromisoformat(v["published"])).days >= min_age_days]
-        if not any(v.get("alt_title") and not v.get("retitled") for v in ripe):
-            return 0
+        sys.path.insert(0, str(Path(__file__).parent))
+        import reach
+        seen = reach.load(ch, VDIR)
+        allowed = {v["id"] for v in ripe if v.get("alt_title") and not v.get("retitled") and reach.retitle_ok(v, seen, now)}
+        if not allowed:
+            print(f"retitle: nothing to swap on {ch} (needs {reach.MIN_IMPRESSIONS} impressions, or 28 days when unknown)"); return 0
         yt = yt or client(); stats = {}
         ids = [v["id"] for v in ripe]
         for i in range(0, len(ids), 50):
@@ -307,7 +312,7 @@ def retitle(ch, yt=None, min_age_days=6, now=None):
         done = 0
         for v in ripe:
             it = stats.get(v["id"])
-            if not it or not v.get("alt_title") or v.get("retitled"): continue
+            if not it or v["id"] not in allowed: continue
             n, sn = int(it.get("statistics", {}).get("viewCount", 0)), it["snippet"]
             if n >= bar or sn.get("title") == v["alt_title"]: continue
             body = {"id": v["id"], "snippet": {k: sn[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage",
@@ -373,6 +378,12 @@ def selftest():
         {"id": "L1", "published": old, "title": "a", "alt_title": "A2"}, {"id": "L2", "published": old, "title": "b", "alt_title": "B2"},
         {"id": "L3", "published": old, "title": "c"}, {"id": "L4", "published": new, "title": "d", "alt_title": "D2"}]))
     fake.views.update(L1=50, L2=900, L3=400, L4=0); n0 = len(fake.updates)
+    assert retitle("quiz", fake) == 0 and len(fake.updates) == n0  # 10 days old, impressions unknown: title not judged yet
+    seen = {"covered": [(dt.date.fromisoformat(old[:10]) + dt.timedelta(days=i)).isoformat() for i in range(8)]}
+    rf = VDIR / "reach_quiz.json"
+    rf.write_text(json.dumps({**seen, "days": {"L1": {old[:10]: [199, 1]}}}))
+    assert retitle("quiz", fake) == 0  # hardly shown: a new title would not help
+    rf.write_text(json.dumps({**seen, "days": {i: {old[:10]: [900, 9]} for i in ("L1", "L2")}}))
     assert retitle("quiz", fake) == 1 and fake.titles["L1"] == "A2" and len(fake.updates) == n0 + 1  # only the flop, not the young one
     assert retitle("quiz", fake) == 0  # once per video
     assert json.loads(videos_file("quiz_long").read_text())[0]["retitled"]["views_before"] == 50

@@ -1,4 +1,4 @@
-"""Worksheet long-form (quiz_long, native 16:9): 10 themed worksheets x 10 questions = "Only 1% get 100/100", ~12-14 min.
+"""Worksheet long-form (quiz_long, native 16:9): 10 themed worksheets x 10 questions = "Can You Score 100/100?", ~12-14 min.
 
 The Shorts worksheet (src/worksheet.py) on one wide paper sheet: two columns of 5 rows, all 10 questions visible,
 row highlight, countdown ring, the pen flies in and hand-writes the answer, red tick, one fake-out row per sheet.
@@ -32,7 +32,7 @@ TRAVEL = 0.28  # pen flight from its rest corner to the answer line
 REST = (1868, 1060)  # pen rests in the bottom-right corner (tip only, barrel off-screen): never covers a question
 VOICES = ["am_michael", "af_heart", "am_adam", "bm_george"]
 TIERS100 = "0-49 Rookie · 50-69 Smart · 70-89 Brainiac · 90-99 Genius · 100 Legend"
-HOOKS = ["Only 1% Get {n}/{n}", "Can You Score {n}/{n}?", "Only Geniuses Get {g}+", "Can You Beat the Average Score?"]
+HOOKS = ["Can You Score {n}/{n}?", "Can You Get {g}+ Right?", "How Many of {n} Can You Get?"]
 
 
 def hook_text(h, n): return h.format(n=n, g=round(n * 0.9))
@@ -414,7 +414,7 @@ def picture_ok(qs):
 def pick_sheets(rng, n_sheets=10, per=WS.N_Q, pictures=True):
     """n_sheets different packs, each easy -> hard, order random. With pictures, sheets 2, 5, 8 (every PICTURE_EVERY-th,
     from the 2nd) are picture packs (flags / real-or-fake flags / emoji) when they render; else text packs."""
-    packs = [p for p in WS.load_packs() if len(p["questions"]) >= per and _in_season(p)]
+    packs = [p for p in WS.load_packs() if len(p["questions"]) >= per and _in_season(p) and not p.get("shorts_only")]
     text = [p for p in packs if not WS.is_picture_pack(p)]
     pics = [p for p in packs if WS.is_picture_pack(p) and WS._renderable(p)] if pictures else []
     rng.shuffle(pics)
@@ -431,7 +431,7 @@ def pick_sheets(rng, n_sheets=10, per=WS.N_Q, pictures=True):
     return out
 
 
-PICTURE_HOOKS = ["Guess {n} Flags and Emojis", "Only 1% Get {n}/{n}", "Can You Score {n}/{n}?"]
+PICTURE_HOOKS = ["Guess {n} Flags and Emojis", "Can You Score {n}/{n}?", "Can You Get {g}+ Right?"]
 
 
 def pick_picture_sheets(rng, n_sheets=8, per=WS.N_Q, min_sheets=None):

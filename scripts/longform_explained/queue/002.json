@@ -20,7 +20,7 @@
      "visual2": "auto assembly line"
     },
     {
-     "text": "Toyota ran on a just in time system, called kanban. Parts arrived exactly when they were needed, and that meant every box had to be tracked closely.",
+     "text": "Toyota ran on a just in time system, controlled with cards called kanban. Parts arrived exactly when they were needed, and that meant every box had to be tracked closely.",
      "visual": "warehouse boxes",
      "visual2": "factory warehouse"
     },
@@ -110,7 +110,7 @@
      "visual2": "scanner reading"
     },
     {
-     "text": "A smaller square near the fourth corner helps the scanner straighten the image, even if the code is on a curved bottle or a crumpled sheet.",
+     "text": "On all but the smallest codes, a smaller square near the fourth corner helps the scanner straighten the image, even on a curved bottle. Bigger codes have several.",
      "visual": "small square",
      "visual2": "code alignment"
     }
@@ -155,7 +155,7 @@
    "heading": "How much can a square hold",
    "lines": [
     {
-     "text": "The next question is size. How much can one of these squares really store?",
+     "text": "So how much can one of these squares really store? More than most people guess.",
      "visual": "large qr code",
      "visual2": "qr code poster"
     },
@@ -225,7 +225,7 @@
      "visual2": "legal paper"
     },
     {
-     "text": "The main patents expired later anyway. The Japanese one ran out in March 2014, and the American one in March 2015.",
+     "text": "The American patent ran out in March 2015 anyway.",
      "visual": "calendar years",
      "visual2": "clock calendar"
     },
@@ -255,12 +255,12 @@
      "visual2": "checkerboard"
     },
     {
-     "text": "That scrambling is deliberate. The code applies one of eight mask patterns so that it never has big blocks of plain black or white, which would confuse a scanner.",
+     "text": "That scrambling is deliberate. The code applies one of eight mask patterns to break up big blocks of plain black or white, which could confuse a scanner.",
      "visual": "mask pattern",
      "visual2": "pixel pattern"
     },
     {
-     "text": "Finally it reads the data squares, uses the repair data to fill any gaps, and hands you the result. All of this happens before you can blink.",
+     "text": "Finally it reads the data squares, uses the repair data to fill any gaps, and hands you the result. All of that, from one quick look.",
      "visual": "digital data",
      "visual2": "computer screen"
     }
@@ -373,7 +373,7 @@
  "title": "The Hidden History of the QR Code, Explained",
  "hook_text": "THE QR CODE'S SECRET",
  "thumb_text": "The QR Code, Explained",
- "hook": "That black and white square on every menu and boat ticket was not made for you. It was built in Japan in the 1990s to track car parts. Its designer found the key pattern while thinking about a board game, and then the company gave away the right to charge for it.",
+ "hook": "That black and white square on every menu and boat ticket was not made for you. It was built in Japan in the 1990s to track car parts. Its designer got the idea for the grid from a board game, and then the company chose not to charge anyone for using it.",
  "description": "The QR code was invented to track car parts at a Toyota supplier. This video explains why a board game shaped its design, how it survives damage, why it holds so much, and why its owners chose not to cash in.",
  "alt_title": "The QR Code Was Made for Car Parts, Not for You"
 }

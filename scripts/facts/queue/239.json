@@ -1,38 +1,89 @@
 {
-  "id": "239",
-  "topic": "the human body and everyday science",
-  "title": "What If You Drank Coffee All Day?",
-  "hook": "Coffee six hours before bed still steals your sleep.",
-  "hook_text": "6 HOURS LATER",
-  "pattern": "what_if",
-  "hook_visual": "cup of coffee",
-  "lines": [
-    {
-      "text": "The FDA says about 400 milligrams of caffeine a day is usually fine for healthy adults. That is roughly four or five cups of coffee.",
-      "visual": "coffee cups",
-      "label": "400 MG"
-    },
-    {
-      "text": "Caffeine blocks adenosine, the chemical that builds up during the day and makes you sleepy.",
-      "visual": "tired person yawning"
-    },
-    {
-      "text": "But your body clears it slowly. Hours after your cup, much of that caffeine is still in your blood.",
-      "visual": "clock ticking"
-    },
-    {
-      "text": "In one study, a big dose taken six hours before bed still cut people's sleep.",
-      "visual": "person awake in bed",
-      "label": "6 HOURS"
-    },
-    {
-      "text": "Take a huge amount fast, and the FDA warns of seizures. That risk comes mostly from pure caffeine powders.",
-      "visual": "white powder"
-    },
-    {
-      "text": "So your afternoon coffee may be why you feel tired the next morning.",
-      "visual": "coffee mug morning"
-    }
+ "id": "239",
+ "topic": "the human body and everyday science",
+ "title": "What If You Drank Coffee All Day?",
+ "hook": "Caffeine six hours before bed still steals your sleep.",
+ "hook_text": "6 HOURS LATER",
+ "pattern": "what_if",
+ "hook_visual": "cup of coffee",
+ "claim": "Caffeine six hours before bed still disturbs your sleep",
+ "lines": [
+  {
+   "text": "The FDA says up to about 400 milligrams a day is usually fine for healthy adults. That's about four cups of coffee.",
+   "visual": "coffee cups",
+   "label": "400 MG"
+  },
+  {
+   "text": "In a sleep study, people took that much six hours before bed. It still hurt their sleep.",
+   "visual": "person awake in bed",
+   "label": "6 HOURS"
+  },
+  {
+   "text": "Here's why. Your body needs about five hours to clear just half of it.",
+   "visual": "clock ticking",
+   "label": "HALF: 5 HOURS"
+  },
+  {
+   "text": "So six hours later, about 170 milligrams are still in you. That's like more than a cup and a half of coffee at bedtime.",
+   "visual": "coffee cup at night",
+   "label": "170 MG LEFT"
+  },
+  {
+   "text": "For some people it takes almost twice as long.",
+   "visual": "tired person yawning"
+  },
+  {
+   "text": "So your afternoon coffee may be why you feel tired tomorrow.",
+   "visual": "coffee mug morning"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "400 mg x 0.5^(6 / 5) = 174 mg. 400 mg / 4 cups = 100 mg per cup. 174 / 100 = 1.7 cups.",
+  "also": [
+   6
+  ]
+ },
+ "sources": [
+  {
+   "name": "Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed (J Clin Sleep Med, 2013)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24235903/",
+   "lines": [
+    0,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Common questions and misconceptions about caffeine supplementation: what does the scientific evidence really show? (J Int Soc Sports Nutr, 2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10930107/",
+   "lines": [
+    3,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Longitudinal Effects of Lifetime Caffeine Consumption on Levels of Depression, Anxiety, and Stress: A Comprehensive Review (Curr Nutr Rep, 2025)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785678/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-22",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
+  "changed": [
+   "'two to three large cups' -> about four cups (opened source)",
+   "'fresh cup' -> more than a cup and a half",
+   "hook says caffeine: the study gave caffeine, not coffee"
   ],
-  "cta": "Follow for more."
+  "changed_pass_1": [
+   "wrong: '400 mg is four or five cups'. FDA says two to three 12 ounce cups",
+   "adenosine and powder lines cut"
+  ]
+ }
 }

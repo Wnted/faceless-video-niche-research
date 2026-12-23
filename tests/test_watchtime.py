@@ -36,27 +36,66 @@ def test_verdict():
 
 def test_report_section_with_watch():
     pub = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=9)).isoformat()
-    vids = [{"id": f"V{i}", "published": pub, "arms": {"format": f}} for i, f in enumerate(["longform"] * 4 + ["longform_native"] * 4)]
+    vids = [{"id": f"V{i}", "published": pub, "arms": {"format": f}} for i, f in enumerate(["longform"] * 8 + ["longform_native"] * 8)]
     stats = {v["id"]: {"title": "t", "views": 10, "likes": 0, "comments": 0} for v in vids}
-    watch = {v["id"]: {"minutes": 30.0 if i < 4 else 90.0, "subs": 0 if i < 4 else 1} for i, v in enumerate(vids)}
+    watch = {v["id"]: {"minutes": 30.0 if i < 8 else 90.0, "subs": 0 if i < 8 else 1} for i, v in enumerate(vids)}
     out = "\n".join(report.channel_section("quiz_long", vids, stats, {}, dt.date.today().isoformat(), watch))
-    assert "Avg watch min" in out and "| format | longform_native | 4 | 10 | 90 | 100.0 |" in out and "NATIVE wins" in out
-    assert "Watch time: 8.0 h" in out and "Subscribers gained from these videos: 4 (50.0 per 1k views)" in out
+    assert "Avg watch min" in out and "| format | longform_native | 8 | 10 | 90 | 100.0 |" in out and "NATIVE wins" in out
+    assert "Watch time: 16.0 h" in out and "Subscribers gained from these videos: 8 (50.0 per 1k views)" in out
     out = "\n".join(report.channel_section("facts", vids, stats, {}, dt.date.today().isoformat()))
     assert "| 10 | - | - |" in out and "Compilation" not in out
 
 
-def test_retention_columns_and_snap():
+def shorts(n_a=8, n_b=8, extra=None):
     pub = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=3)).isoformat()
-    vids = [{"id": f"S{i}", "published": pub, "arms": {"voice": "a" if i < 3 else "b"}} for i in range(6)]
-    stats = {v["id"]: {"title": "t", "views": 100 * (i + 1), "likes": 1, "comments": 0} for i, v in enumerate(vids)}
-    # fake Analytics rows as watchtime.per_video returns them; S5 has no retention fields (fails soft to "-")
-    watch = {v["id"]: {"minutes": 5.0, "avg_s": 10.0 + i, "avg_pct": 50.0 + 10 * i, "subs": 0} for i, v in enumerate(vids[:5])}
-    watch["S5"] = {"minutes": 5.0}
+    vids = [{"id": f"S{i}", "published": pub, "arms": {"voice": "a" if i < n_a else "b", **(extra or {}).get(i, {})}} for i in range(n_a + n_b)]
+    return vids, {v["id"]: {"title": "t", "views": 100 * (i + 1), "likes": 1, "comments": 0} for i, v in enumerate(vids)}
+
+
+def test_retention_columns_and_snap():
+    vids, stats = shorts()
+    # fake Analytics rows as watchtime.per_video returns them; S15 has no retention fields (fails soft to "-")
+    watch = {v["id"]: {"minutes": 5.0, "avg_s": 10.0 + i, "avg_pct": 50.0 + i, "subs": 0} for i, v in enumerate(vids[:15])}
+    watch["S15"] = {"minutes": 5.0}
     out = "\n".join(report.channel_section("facts", vids, stats, {}, dt.date.today().isoformat(), watch))
-    assert "| Views | Likes | Avg % viewed | Avg s | Title | Arms |" in out
-    assert "| 500 | 1 | 90% | 14 |" in out and "| 600 | 1 | - | - |" in out  # Best 5 rows
-    assert "Avg % viewed | Avg s |" in out.split("Per arm")[1]
-    assert "| voice | a | 3 | 200 | 5 | 0.0 | 60% | 11 |" in out and "| voice | b | 3 | 500 | 5 | 0.0 | 85% | 14 |" in out
-    assert report.retention_snap(watch) == {f"S{i}": {"avg_s": 10.0 + i, "avg_pct": 50.0 + 10 * i} for i in range(5)}
+    assert "| Views | Likes | Avg % viewed | Avg s | Engaged | Title | Arms |" in out
+    assert "| 1,500 | 1 | 64% | 24 | - |" in out and "| 1,600 | 1 | - | - | - |" in out  # Best 5 rows
+    assert "Avg % viewed | Avg s | Engaged |" in out.split("Per arm")[1]
+    assert "| voice | a | 8 | 450 | 5 | 0.0 | 54% | 14 | - |" in out and "| voice | b | 8 | 1,250 | 5 | 0.0 | 61% | 21 | - |" in out
+    assert report.retention_snap(watch) == {f"S{i}": {"avg_s": 10.0 + i, "avg_pct": 50.0 + i} for i in range(15)}
     assert report.retention_snap(None) == {}
+
+
+def test_engaged_separate_call_and_refusal(monkeypatch, capsys):
+    calls = []
+    def get(url, params=None, **k):
+        calls.append(params["metrics"])
+        if "engagedViews" in params["metrics"]:
+            return Resp({"error": {"message": "Unknown identifier (engagedViews)"}}) if refuse else Resp({"rows": [["A", 40, 100], ["B", 0, 0]]})
+        return Resp({"rows": [["A", 120, 300, 40.5, 3]]})
+    monkeypatch.setattr(watchtime.requests, "get", get)
+    refuse = False
+    assert watchtime.engaged(["A", "B"], "tok") == {"A": {"engaged": 40, "views": 100, "share": 0.4}}
+    refuse = True
+    assert watchtime.engaged(["A"], "tok") == {} and "engagedViews unavailable: Unknown identifier" in capsys.readouterr().out
+    assert watchtime.per_video(["A"], "tok")["A"]["minutes"] == 120.0  # old call still works
+    assert calls.count("engagedViews,views") == 2 and not any("engagedViews" in c and "Watched" in c for c in calls)
+    assert watchtime.engaged(["A"], None) == {} == watchtime.engaged([], "tok")
+
+
+def test_engaged_columns():
+    vids, stats = shorts()
+    eng = {f"S{i}": {"engaged": 40, "views": 100, "share": 0.4 if i < 8 else 0.6} for i in range(16)}
+    out = "\n".join(report.channel_section("quiz", vids, stats, {}, dt.date.today().isoformat(), {}, eng))
+    assert "Engaged share: 40% of views (16 videos)" in out
+    assert "| 1,600 | 1 | - | - | 60% |" in out and "| voice | a | 8 | 450 | - | - | - | - | 40% |" in out
+
+
+def test_small_arms_hidden_and_counted():
+    vids, stats = shorts(8, 7, {0: {"x": "1"}, 1: {"x": "2"}})
+    out = "\n".join(report.channel_section("quiz", vids, stats, {}, dt.date.today().isoformat()))
+    assert "| voice | a | 8 |" in out and "| voice | b |" not in out and "| x |" not in out
+    assert "3 rows with fewer than 8 videos hidden" in out
+    vids, stats = shorts(3, 0)
+    out = "\n".join(report.channel_section("quiz", vids, stats, {}, dt.date.today().isoformat()))
+    assert "| Dimension |" not in out and "1 rows with fewer than 8 videos hidden" in out
