@@ -17,7 +17,8 @@
    "visual": "whole nutmeg",
    "clips": [
     "pb:54039",
-    "pb:119670"
+    "pb:119670",
+    "pb:143567"
    ],
    "label": "MYRISTICIN"
   },
@@ -31,7 +32,9 @@
    "text": "At first nothing happens. Symptoms can take one to eight hours to start.",
    "visual": "clock",
    "clips": [
-    "pb:15604"
+    "pb:15604",
+    "pb:197658",
+    "pb:172747"
    ],
    "label": "1-8 HOURS"
   },
@@ -40,7 +43,9 @@
    "visual": "dizzy person",
    "clips": [
     "pb:312400",
-    "pb:27385"
+    "pb:27385",
+    "pb:40353",
+    "pb:7013"
    ]
   },
   {

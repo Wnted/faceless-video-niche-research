@@ -17,7 +17,8 @@
    "visual": "big full moon",
    "clips": [
     "pb:42422",
-    "pb:201766"
+    "pb:201766",
+    "pb:144543"
    ],
    "visual2": "high tide waves",
    "label": "8X TIDES"
@@ -38,7 +39,8 @@
    "clips": [
     "pb:350841",
     "pb:205011",
-    "pb:201766"
+    "pb:201766",
+    "pb:350884"
    ],
    "label": "1,000X TIDES"
   },
@@ -57,7 +59,8 @@
    "visual": "meteor shower night sky",
    "clips": [
     "pb:131927",
-    "pb:133151"
+    "pb:133151",
+    "pb:129938"
    ],
    "visual2": "planet rings",
    "label": "EARTH'S RING"
@@ -67,7 +70,8 @@
    "visual": "saturn rings close up",
    "clips": [
     "pb:389190",
-    "pb:64798"
+    "pb:64798",
+    "pb:145231"
    ]
   }
  ],

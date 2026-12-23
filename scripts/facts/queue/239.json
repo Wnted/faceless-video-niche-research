@@ -28,7 +28,8 @@
    "visual": "person awake in bed",
    "clips": [
     "pb:233390",
-    "pb:120483"
+    "pb:120483",
+    "pb:224421"
    ],
    "label": "6 HOURS"
   },
@@ -36,7 +37,8 @@
    "text": "Here's why. Your body needs about five hours to clear just half of it.",
    "visual": "clock ticking",
    "clips": [
-    "pb:178664"
+    "pb:178664",
+    "pb:104275"
    ],
    "label": "HALF: 5 HOURS"
   },
@@ -63,7 +65,8 @@
    "visual": "coffee mug morning",
    "clips": [
     "pb:368791",
-    "pb:44647"
+    "pb:44647",
+    "pb:272667"
    ]
   }
  ],

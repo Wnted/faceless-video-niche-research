@@ -26,7 +26,8 @@
    "visual": "man gasping for air",
    "clips": [
     "pb:61292",
-    "pb:113675"
+    "pb:113675",
+    "pb:64729"
    ],
    "label": "REFLEX"
   },
@@ -44,7 +45,9 @@
    "text": "In 2021, the official freediving record stood at 11 minutes and 35 seconds.",
    "visual": "freediver underwater",
    "clips": [
-    "pb:139253"
+    "pb:139253",
+    "pb:908",
+    "pb:340813"
    ],
    "label": "11:35"
   },
@@ -53,7 +56,8 @@
    "visual": "stopwatch",
    "clips": [
     "pb:89404",
-    "pb:7515"
+    "pb:7515",
+    "pb:64759"
    ],
    "label": "174 BREATHS"
   },

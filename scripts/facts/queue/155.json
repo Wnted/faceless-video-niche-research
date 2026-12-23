@@ -20,7 +20,8 @@
    "visual": "black hole event horizon",
    "clips": [
     "pb:159048",
-    "pb:136933"
+    "pb:136933",
+    "pb:200708"
    ]
   },
   {
@@ -38,7 +39,8 @@
    "clips": [
     "pb:207172",
     "pb:117552",
-    "pb:65959"
+    "pb:65959",
+    "pb:185454"
    ],
    "label": "20 MILLION G"
   },
@@ -57,7 +59,8 @@
    "visual": "black hole",
    "clips": [
     "pb:175323",
-    "pb:137698"
+    "pb:137698",
+    "pb:10"
    ],
    "label": "13 SECONDS"
   }

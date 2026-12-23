@@ -17,7 +17,8 @@
    "visual": "fingernails close up",
    "clips": [
     "pb:121285",
-    "pb:121290"
+    "pb:121290",
+    "pb:121287"
    ],
    "label": "22 PEOPLE"
   },
@@ -34,7 +35,9 @@
    "text": "Toenails took their time. Only about 1.6 millimeters, less than half as fast.",
    "visual": "toenails",
    "clips": [
-    "pb:218820"
+    "pb:218820",
+    "pb:121300",
+    "pb:4722"
    ],
    "label": "1.6 MM/MONTH"
   },
@@ -50,7 +53,9 @@
    "visual": "very long nails",
    "clips": [
     "pb:12794",
-    "pb:219228"
+    "pb:219228",
+    "pb:121293",
+    "pb:232538"
    ],
    "label": "3 METERS"
   },

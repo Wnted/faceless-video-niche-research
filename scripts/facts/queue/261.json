@@ -25,7 +25,8 @@
    "visual": "person jumping high",
    "clips": [
     "pb:122440",
-    "pb:5647"
+    "pb:5647",
+    "pb:208442"
    ],
    "label": "3 METERS"
   },
@@ -34,7 +35,8 @@
    "visual": "astronaut jumping on moon",
    "clips": [
     "pb:158369",
-    "pb:126662"
+    "pb:126662",
+    "pb:233053"
    ],
    "label": "4 SECONDS"
   },

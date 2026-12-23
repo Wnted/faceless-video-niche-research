@@ -28,7 +28,8 @@
    "visual": "jupiter atmosphere storm",
    "clips": [
     "pb:186981",
-    "pb:26740"
+    "pb:26740",
+    "pb:103610"
    ],
    "label": "NO SURFACE"
   },
@@ -37,7 +38,8 @@
    "visual": "liquid metal mercury",
    "clips": [
     "pb:74457",
-    "pb:22008"
+    "pb:22008",
+    "pb:1085"
    ],
    "label": "METAL HYDROGEN"
   },
@@ -47,7 +49,8 @@
    "clips": [
     "pb:55982",
     "pb:256756",
-    "pb:147155"
+    "pb:147155",
+    "pb:160178"
    ],
    "label": "380 MPH WIND"
   },

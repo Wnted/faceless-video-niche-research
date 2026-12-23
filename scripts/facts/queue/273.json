@@ -17,7 +17,8 @@
    "visual": "earth equator",
    "clips": [
     "pb:72298",
-    "pb:84588"
+    "pb:84588",
+    "pb:182161"
    ],
    "label": "1,000 MPH"
   },
@@ -26,7 +27,8 @@
    "visual": "giant ocean wave",
    "clips": [
     "pb:283533",
-    "pb:368"
+    "pb:368",
+    "pb:160767"
    ]
   },
   {
@@ -34,7 +36,8 @@
    "visual": "hurricane palm trees",
    "clips": [
     "pb:122448",
-    "pb:7619"
+    "pb:7619",
+    "pb:59535"
    ],
    "label": "4X RECORD WIND"
   },
@@ -53,7 +56,8 @@
    "visual": "north pole ice",
    "clips": [
     "pb:74821",
-    "pb:316"
+    "pb:316",
+    "pb:74822"
    ],
    "label": "POLES: 0 MPH"
   }

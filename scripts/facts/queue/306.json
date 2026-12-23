@@ -17,7 +17,8 @@
    "visual": "blue sky sun",
    "clips": [
     "pb:4753",
-    "pb:156138"
+    "pb:156138",
+    "pb:6350"
    ],
    "label": "8 MINUTES"
   },
@@ -47,7 +48,8 @@
    "visual": "frozen ocean ice aerial",
    "clips": [
     "pb:112643",
-    "pb:147533"
+    "pb:147533",
+    "pb:14966"
    ],
    "label": "OCEAN: 20°F COLDER"
   },

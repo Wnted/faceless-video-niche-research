@@ -16,7 +16,8 @@
    "visual": "saturn rings",
    "clips": [
     "pb:64798",
-    "pb:147239"
+    "pb:147239",
+    "pb:10754"
    ],
    "label": "70+ MOONS WIDE"
   },
@@ -46,7 +47,8 @@
    "visual": "saturn planet",
    "clips": [
     "pb:212499",
-    "pb:389190"
+    "pb:389190",
+    "pb:48852"
    ],
    "label": "95X HEAVIER"
   },
@@ -55,7 +57,8 @@
    "visual": "saturn from space",
    "clips": [
     "pb:129938",
-    "pb:145231"
+    "pb:145231",
+    "pb:339357"
    ]
   }
  ],
