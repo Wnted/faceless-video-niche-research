@@ -1,10 +1,10 @@
-"""Read the owner's own Favorites and Liked tabs after a run, at most every 5 hours, and list the videos in the private
+"""Read the owner's own Favorites and Liked tabs after a run, on every 2-hourly run, and list the videos in the private
 vault, so the cloud chat can study which formats and hooks the owner picked by hand. Reads only: it opens a tab and
 scrolls, it never likes, follows or saves anything, and no video is downloaded."""
 import re, time
 from datetime import date
 
-EVERY = 5 * 3600
+EVERY = 90 * 60   # so every 2-hourly run reads it
 MAX_SCROLL = 12
 NOTE = "Faceless Video Business/TikTok favourites.md"
 HEAD = ("# TikTok favourites\n\nVideos Jacob saved or liked by hand on @bigbrainquiz82 (since 23 December 2026), as examples of "
