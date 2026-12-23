@@ -206,12 +206,13 @@ def _main(monkeypatch, tmp_path, *args):
     return [json.loads(p.read_text(encoding="utf-8")) for p in tmp_path.glob("longquiz-*.json")]
 
 
-@pytest.mark.parametrize("style", ["frame", "split", "words_portrait"])
+@pytest.mark.parametrize("style", ["quiz_grid", "words_portrait"])  # words_portrait = a live run without the grid pictures
 def test_main_makes_the_themed_episode(monkeypatch, tmp_path, style):
     from PIL import Image
     built = []
     monkeypatch.setattr(QT, "build", lambda rounds, *a, **k: built.append(rounds) or (700, [(0, "Round 1: Warm-Up")]))
-    monkeypatch.setattr(L.thumbs, "pick_style", lambda *a: style)
+    monkeypatch.delenv("TEST", raising=False); monkeypatch.delenv("DRY", raising=False)
+    if style != "quiz_grid": monkeypatch.setattr(L.thumbs, "SUBJECTS", tmp_path / "none")
     monkeypatch.setattr(L.thumbs, "video_frame", lambda *a, **k: pytest.fail("grabbed a video frame"))
     monkeypatch.setattr(Q, "pick", lambda *a: pytest.fail("asked OpenTDB"))
     monkeypatch.setattr(L.learn if hasattr(L, "learn") else titles.learn, "choose", lambda o, rng, channel=None: {k: v[0] for k, v in o.items()})
@@ -220,7 +221,7 @@ def test_main_makes_the_themed_episode(monkeypatch, tmp_path, style):
     assert meta["tiktok_caption"].startswith("Animal quiz: can you score 48 of 60 points?")  # 48 = where "Genius" starts
     assert QT.score_bands(60)[3] == ("48-55", "Genius") and all(h.format(n=50, p=60, g=48, adj="animal") for h in QT.HOOKS)
     assert "Open Trivia" not in meta["description"] and "General Knowledge" not in json.dumps(meta) and "0:00 Round 1" in meta["description"]
-    assert meta["arms"]["quiz_theme"] == "animals" and meta["arms"]["thumb_style"] == ("frame" if style == "frame" else "words_portrait")
+    assert meta["arms"]["quiz_theme"] == "animals" and meta["arms"]["thumb_style"] == style
     assert Image.open(tmp_path / meta["thumbnail"]).size == (1280, 720)
     assert len(Q.used_original()) == 50 and Q.load_used() == set() and QT.next_themes()[0] == "Space" and len(built) == 1
 

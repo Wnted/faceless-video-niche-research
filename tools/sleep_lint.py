@@ -236,7 +236,7 @@ def lint_script(ep, err, warn, soft):
     for n, ln in ep["stray"]: err(f"line {n}: not a 'key: value' header line: {ln[:60]}")
     for k in FIELDS:
         if not h.get(k): err(f"header field missing: {k}")
-    for k in set(h) - set(FIELDS): err(f"unknown header field: {k}")
+    for k in set(h) - set(FIELDS) - {"thumb_subject"}: err(f"unknown header field: {k}")
     for k in ("title", "alt_title"):
         x = h.get(k, "")
         if x and "{length}" not in x: err(f"{k}: must contain {{length}}, the renderer fills in the real one")
