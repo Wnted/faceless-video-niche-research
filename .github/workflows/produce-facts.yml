@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
+      slot: {description: 'set by catchup.py: the missed cron time, checked again before the render', default: '', type: string}
 permissions: {contents: write}
 concurrency: {group: state-produce-facts}
 env:
@@ -29,13 +30,15 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Skip if this channel posted under 5 h ago (catchup dispatch + late cron = double post; close pairs split the views)
+        with: {ref: "${{ github.ref }}"}   # the branch as it is now: a run that waited in the queue must not reuse a script the run before it posted
+      - name: Skip if catchup already posted this cron's Short, or the last one is under 5 h old (close pairs split the views)
         id: recent
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.slot != ''
         continue-on-error: true   # fail open: a broken check never blocks the post
+        env: {CRON: "${{ inputs.slot || github.event.schedule }}"}   # which cron time this run belongs to
         run: |
           git fetch -q --depth=1 origin main && git show origin/main:state/videos_facts.json > "$RUNNER_TEMP/v.json" || cp state/videos_facts.json "$RUNNER_TEMP/v.json"
-          python3 src/catchup.py recent "$RUNNER_TEMP/v.json" 5 >> $GITHUB_OUTPUT
+          python3 src/catchup.py short "$RUNNER_TEMP/v.json" produce-facts.yml "$CRON" >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5
         if: steps.recent.outputs.skip != 'true'
         with: {python-version: "3.12", cache: pip}
@@ -55,6 +58,7 @@ jobs:
         if: steps.recent.outputs.skip != 'true'
         run: python src/make_video.py --channel facts --out out
       - name: Upload to YouTube   # 2nd Google project (_FACTS secrets) carries facts + motivation quota
+        id: up   # new=false: it found this video on the channel already, so nothing below may post it again
         if: steps.recent.outputs.skip != 'true'
         env:
           YT_REFRESH_TOKEN: ${{ 'facts' == 'facts' && secrets.YT_REFRESH_TOKEN_FACTS || '' }}
@@ -65,14 +69,14 @@ jobs:
           YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
         run: python src/upload_youtube.py out/*.json
       - name: Send to TikTok inbox (tap Post in the app)
-        if: steps.recent.outputs.skip != 'true' && env.TIKTOK_CLIENT_KEY != '' && hashFiles('state/tiktok_facts.enc') != ''
+        if: steps.recent.outputs.skip != 'true' && steps.up.outputs.new != 'false' && env.TIKTOK_CLIENT_KEY != '' && hashFiles('state/tiktok_facts.enc') != ''
         continue-on-error: true
         env:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
         run: python src/tiktok.py post out/*.json facts
       - name: Publish release (download on phone -> post to TikTok)
-        if: steps.recent.outputs.skip != 'true'
+        if: steps.recent.outputs.skip != 'true' && steps.up.outputs.new != 'false'
         continue-on-error: true   # a failed release must never skip Save state (would re-upload the same script)
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
@@ -81,7 +85,7 @@ jobs:
           gh release create "$TAG" out/*.mp4 out/tiktok_caption.txt $(ls out/*-sheet.jpg 2>/dev/null) --title "$(jq -r .title "$META")" --notes-file out/tiktok_caption.txt
           gh release list --limit 200 --json tagName -q '.[40:][].tagName' | xargs -r -n1 gh release delete -y --cleanup-tag
       - name: Post Reel to Instagram + Facebook
-        if: steps.recent.outputs.skip != 'true' && env.META_PAGE_TOKEN != '' && vars.META_OFF != 'true'
+        if: steps.recent.outputs.skip != 'true' && steps.up.outputs.new != 'false' && env.META_PAGE_TOKEN != '' && vars.META_OFF != 'true'
         continue-on-error: true
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID_FACTS }}

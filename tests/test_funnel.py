@@ -102,3 +102,19 @@ def test_report_marks_not_returned_long_dead(tmp_path, monkeypatch):
     monkeypatch.setattr(report, "vids_path", lambda ch: p)
     report.mark_dead_long([("quiz_long", "A", "t", None), ("quiz_long", "B", "t", {"upload": "processed"}), ("quiz", "S", "t", None)])
     assert [v.get("dead") for v in json.loads(p.read_text())] == [True, None]
+
+
+def test_watch_next_skips_a_special_outside_its_season(tmp_path, monkeypatch):
+    """In January the Christmas quiz can still be the most viewed long-form. Every new description linked it."""
+    monkeypatch.setenv("CHANNEL", "quiz_long"); monkeypatch.setenv("YT_LANG", "en")
+    import datetime as dt, channel_layout
+    vf = tmp_path / "videos_quiz_long.json"
+    xmas = {"id": "X", "published": "2026-12-20T14:00:00+00:00", "title": "Christmas", "views": 900, "arms": {"special": "christmas-2026"}}
+    vf.write_text(json.dumps([xmas, {"id": "N", "published": "2026-12-26T14:00:00+00:00", "title": "Animals", "views": 5}]))
+    meta = {"duration": 900, "description": "Intro\n\n0:00 A\n\n#quiz"}
+    monkeypatch.setattr(channel_layout, "season_tags", lambda now: [])
+    assert "youtu.be/N" in funnel.watch_next(meta, vf, YT())
+    monkeypatch.setattr(channel_layout, "season_tags", lambda now: ["christmas-2026"])
+    assert "youtu.be/X" in funnel.watch_next(meta, vf, YT())
+    monkeypatch.setattr(channel_layout, "season_tags", lambda now: []); vf.write_text(json.dumps([xmas]))
+    assert "youtu.be/X" in funnel.watch_next(meta, vf, YT())  # nothing else: better than no link
