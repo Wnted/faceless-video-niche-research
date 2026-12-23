@@ -105,6 +105,30 @@ def test_description(box):
     assert len(long.encode()) <= 4900 and long.endswith("and others.\n\n#sleep #documentary") and "- NASA:" in long
 
 
+def spoken(ch):
+    """What a chapter says after its title card, in render order."""
+    out = []
+    for part, card in L.parts_of(ch):
+        out += ([] if card else [{"text": part["hook"], "visual": part["hook_visual"]}]) + part["lines"]
+    return [(l["text"], l["visual"]) for l in out]
+
+
+@pytest.mark.parametrize("n", range(2, 3 * L.PART + 3))
+def test_parts_keep_every_line_once_and_in_order(n):
+    ch = {"topic": "calm", "title": "T", "hook": "T.", "hook_text": "T", "hook_visual": "v0",
+          "lines": [{"text": f"line {i}", "visual": f"v{i}"} for i in range(n)]}
+    parts = [p for p, _ in L.parts_of(ch)]
+    assert spoken(ch) == [(f"line {i}", f"v{i}") for i in range(n)]
+    assert all(p["lines"] for p in parts) and all(len(p["lines"]) <= L.PART + 1 for p in parts)
+    assert [c for _, c in L.parts_of(ch)] == [True] + [False] * (len(parts) - 1)
+
+
+def test_every_real_chapter_is_read_whole():
+    for e in L.episodes():
+        for c in e["chapters"]:
+            assert spoken(c) == [(l["text"], l["visual"]) for l in c["lines"]], (e["id"], c["title"])
+
+
 def clips(box, monkeypatch, data, dead=()):
     (box / "clips").mkdir(); (box / "clips" / "ep.json").write_text(json.dumps(data))
     calls = []
@@ -137,6 +161,12 @@ def test_approved_clips_are_never_repicked_and_keep_their_id(box, monkeypatch):
     path = c("night", 9, box, set()); budget = [CS.REPICK_BUDGET]
     got = CS.vet(path, None, lambda: c("night", 9, box, set()), budget)
     assert got[0] == path and len(c.log) == 1 and CS.spec_of(path) == "pb:1" and CS.NOTES["pb:1"]["creator"] == "A"
+
+
+def test_episode_without_pins_keeps_the_normal_repicks(box, monkeypatch):
+    monkeypatch.setattr(L.facts, "pexels_clip", None); monkeypatch.setattr(L.CS, "REPICK_BUDGET", 2)
+    c = L.Clips("no-file", box, lambda *a: None).install()
+    assert L.facts.pexels_clip is c and L.CS.REPICK_BUDGET == 2
 
 
 def test_dead_pin_falls_back_to_search_without_banned_or_repeated_clips(box, monkeypatch):

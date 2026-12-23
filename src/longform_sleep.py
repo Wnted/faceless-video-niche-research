@@ -178,9 +178,12 @@ class Clips:
         return path
 
     def install(self):
-        """facts.build takes its clips from here. No automatic re-picks: a dark night sky was approved by eye, a second
-        pick would replace it and shift every later cut away from the reviewed render."""
-        facts.pexels_clip = self; CS.REPICK_BUDGET = 0; return self
+        """facts.build takes its clips from here. With pins there are no automatic re-picks: a dark night
+        sky was approved by eye, a second pick would replace it and shift every later cut away from the reviewed render.
+        An episode without a pins file keeps the normal re-picks of near-black and repeated stock clips."""
+        facts.pexels_clip = self
+        if self.pins: CS.REPICK_BUDGET = 0
+        return self
 
     def credit(self):
         ids = [x["id"] for x in self.log if x["id"]]
@@ -237,7 +240,7 @@ def parts_of(ch):
     continuations (their first line is spoken as the 'hook' seg, with no card). Yields (script, hook_card)."""
     groups = [ch["lines"][i:i + PART] for i in range(0, len(ch["lines"]), PART)]
     if len(groups) > 1 and len(groups[-1]) < 2:
-        groups[-2] += groups.pop()
+        last = groups.pop(); groups[-1] = groups[-1] + last  # not groups[-2] += groups.pop(): after the pop, -2 is one group too early
     yield dict(ch, lines=groups[0]), True
     for g in groups[1:]:
         yield {"topic": ch.get("topic"), "hook": g[0]["text"], "hook_visual": g[0]["visual"], "hook_text": "",
