@@ -1,0 +1,7 @@
+{
+ "status": {
+  "analytics": "refused, not_supported (HTTP 400): The query is not supported. Check the documentation at https://developers.google.com/youtube/analytics/v2/available_reports for a list of supported queries.",
+  "reporting": "refused, API not enabled (HTTP 403), enable it here: https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=354998244978"
+ },
+ "updated": "2026-12-23"
+}
