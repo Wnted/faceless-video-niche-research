@@ -448,7 +448,7 @@ class Scene:
             text_layer(im, (cx, cy), "ABCD"[k % 4], font("Black", 50), (255, 255, 255))
             d = ImageDraw.Draw(im)
             f, lines = wrap(d, text, "Black", 70, w - 310, 1, min_size=54)  # text stops before the reveal check mark
-            if len(lines) > 1: f, lines = wrap(d, text, "Black", 54, w - 310, 2, min_size=34)  # long: 2 lines, not tiny letters
+            if len(lines) > 1: f, lines = wrap(d, text, "Black", 54 if h >= 140 else 48, w - 310, 2, min_size=34)  # long: 2 lines, not tiny letters
             for j, l in enumerate(lines):
                 text_layer(im, (20 + 140, cy + (j - (len(lines) - 1) / 2) * f.size * 1.08), l, f, (255, 255, 255), anchor="lm", shadow=3)
             return im
