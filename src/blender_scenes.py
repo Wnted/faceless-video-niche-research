@@ -32,6 +32,11 @@ def parse(argv):
                                                          "legacy (Blender 4.0/4.1), 8 on EEVEE Next (4.2+/5.x, ~2x slower per frame)")
     ap.add_argument("--engine", choices=["eevee", "cycles"], default="eevee")
     ap.add_argument("--samples", type=int, default=0, help="0 = engine default")
+    ap.add_argument("--loop", action="store_true", help="long library shot (src/blender_library.py): the camera goes out and comes back, spins are\n"
+                    "whole turns, so the last frame runs into the first one")
+    ap.add_argument("--cam", default="", help="other camera path for the scene: x,y,z;x,y,z;target x,y,z;lens mm")
+    ap.add_argument("--speed", type=float, default=1.0, help="share of the normal motion per second (spin, flight); with --loop spins round to whole turns")
+    ap.add_argument("--piece", default="", help="i/n: render only this part of the frames, encoded as they are (join in blender_library.py finishes them)")
     ap.add_argument("--frame", type=float, default=None, help="render only this point (0-1) of the clip to --out as PNG")
     return ap.parse_args(argv)
 
@@ -212,6 +217,7 @@ def reset(a):
         sset(e, use_gtao=False, use_ssr=False, use_soft_shadows=False, shadow_cube_size="512", shadow_cascade_size="1024",
              volumetric_tile_size="8", volumetric_samples=32, use_volumetric_shadows=False,
              use_raytracing=False, use_fast_gi=False)
+        if a.loop: sset(e, shadow_cascade_size="4096", use_soft_shadows=True)   # library shots are seen at full 1080p for a long time: no stair steps in shadows
         if not legacy_eevee():  # EEVEE Next on llvmpipe: the shadow pipeline doubles the frame time; planets light fine without
             sset(e, use_shadows=False)
     else:
@@ -285,10 +291,28 @@ def camera(loc, target=(0, 0, 0), lens=50):
     return c, tgt
 
 
-def key(obj, path, frames_values, linear=False):
-    """Keyframes; linear or the default auto-clamped bezier (eases in and out). Interpolation is set through the
+LOOP = False   # --loop
+
+
+def there_and_back(frames_values):
+    """--loop: v0 -> v1 -> v0, so a move ends where it began."""
+    if not LOOP or len(frames_values) != 2: return frames_values
+    (f0, v0), (f1, v1) = frames_values
+    return [(f0, v0), ((f0 + f1) / 2, v1), (f1, v0)]
+
+
+def spin(a, per5s):
+    """Angle turned over the whole clip; `per5s` = radians in 5 s at normal speed. --loop: whole turns, at least one."""
+    ang = per5s * a.seconds / 5 * a.speed
+    return math.copysign(2 * math.pi * max(1, round(abs(ang) / (2 * math.pi))), ang) if a.loop else ang
+
+
+def key(obj, path, frames_values, linear=False, turn=False):
+    """turn = a spin that --loop has already made whole turns. Other keyframes return to their start with --loop (eased).
+    Keyframes; linear or the default auto-clamped bezier (eases in and out). Interpolation is set through the
     preference for new keys, which works with 4.0 actions and 5.x slotted actions alike."""
     import bpy
+    if not turn: frames_values = there_and_back(frames_values); linear = linear and len(frames_values) == 2 and not LOOP
     ed = bpy.context.preferences.edit; old = ed.keyframe_new_interpolation_type
     ed.keyframe_new_interpolation_type = "LINEAR" if linear else "BEZIER"
     try:
@@ -303,9 +327,9 @@ def key_node(sock, frames_values, data):
     """Keyframe a node input default_value (linear)."""
     import bpy
     ed = bpy.context.preferences.edit; old = ed.keyframe_new_interpolation_type
-    ed.keyframe_new_interpolation_type = "LINEAR"
+    ed.keyframe_new_interpolation_type = "BEZIER" if LOOP else "LINEAR"
     try:
-        for f, v in frames_values:
+        for f, v in there_and_back(frames_values):
             sock.default_value = v; sock.keyframe_insert("default_value", frame=f)
     finally:
         ed.keyframe_new_interpolation_type = old
@@ -370,8 +394,12 @@ def planet_material(kind, seed, sun_dir=SUN_DIR):
     else:  # gas giants + the blue "glass rain" planet + neptune: banded clouds
         w = N(nt, "ShaderNodeTexWave", Vector=p, Scale=2.6 if kind != "saturn" else 2.2, Distortion=3.0 if kind == "jupiter" else 1.2,
               Detail=6.0, Detail_Scale=1.2 if kind == "jupiter" else 0.6, attr__bands_direction="Z")
+        band = w.outputs[1]
+        if LOOP and kind == "saturn":   # uneven soft bands (noise by height only) instead of even stripes
+            w = N(nt, "ShaderNodeTexNoise", Vector=N(nt, "ShaderNodeCombineXYZ", Z=zsep).outputs[0], Scale=4.0, Detail=4.0, Roughness=0.6)
+            band = N(nt, "ShaderNodeMapRange", Value=w.outputs[0], From_Min=0.25, From_Max=0.75, To_Min=0.1, To_Max=0.75).outputs[0]
         n2 = N(nt, "ShaderNodeTexNoise", Vector=p, Scale=6.0, Detail=10.0)
-        f = math_(nt, "ADD", math_(nt, "MULTIPLY", w.outputs[1], 0.8), math_(nt, "MULTIPLY", n2.outputs[0], 0.2))
+        f = math_(nt, "ADD", math_(nt, "MULTIPLY", band, 0.8), math_(nt, "MULTIPLY", n2.outputs[0], 0.2))
         pal = {"jupiter": [(0.15, (0.35, 0.18, 0.08)), (0.35, (0.75, 0.55, 0.35)), (0.5, (0.92, 0.85, 0.72)), (0.62, (0.62, 0.32, 0.14)), (0.8, (0.88, 0.78, 0.6))],
                "saturn": [(0.15, (0.5, 0.36, 0.16)), (0.4, (0.82, 0.66, 0.38)), (0.6, (0.95, 0.84, 0.58)), (0.85, (0.72, 0.55, 0.28))],
                "blue": [(0.15, (0.005, 0.03, 0.2)), (0.45, (0.02, 0.12, 0.5)), (0.65, (0.08, 0.28, 0.75)), (0.85, (0.02, 0.06, 0.35))],
@@ -429,7 +457,7 @@ def rings(planet_r, seed):
     a = N(nt, "ShaderNodeSeparateColor", Color=alpha).outputs[0]
     mx = N(nt, "ShaderNodeMixShader", _1=t.outputs[0], _2=b.outputs[0]); L(nt, math_(nt, "MULTIPLY", a, 0.92), mx.inputs[0])
     out_mat(nt, mx.outputs[0]); o.data.materials.append(m)
-    sset(m, shadow_method="HASHED", use_transparent_shadow=True)
+    sset(m, shadow_method="NONE" if LOOP else "HASHED", use_transparent_shadow=True)   # long shot: hashed is grain on the planet, a solid shadow makes it look dented
     return o
 
 
@@ -447,7 +475,7 @@ def make_planet(kind, r, seed, loc=(0, 0, 0), sun_dir=SUN_DIR):
         a = atmosphere(r * 1.02, (1.0, 0.5, 0.3), sun_dir, 1.2, 4.0); a.parent = root
     elif kind == "venus":
         a = atmosphere(r * 1.03, (1.0, 0.85, 0.55), sun_dir, 2.5, 3.0); a.parent = root
-    elif kind in ("jupiter", "saturn"):
+    elif kind == "jupiter" or kind == "saturn" and not LOOP:   # up close the haze shell is a second outline
         a = atmosphere(r * 1.02, (1.0, 0.85, 0.65), sun_dir, 1.2, 4.0); a.parent = root
     if kind == "saturn":
         rg = rings(r, seed); rg.parent = root
@@ -463,10 +491,10 @@ def scene_planet_spin(a, rng):
     root, parts = make_planet(kind, 1.0, a.seed)
     tilt = {"saturn": 0.47, "jupiter": 0.05, "earth": 0.41, "neptune": 0.5}.get(kind, rng.uniform(0.05, 0.3))
     root.rotation_euler = (tilt, rng.uniform(-0.2, 0.2), 0)
-    spin = rng.choice((-1, 1)) * (0.45 if kind != "moon" else 0.25) * a.seconds / 5
+    ang = spin(a, rng.choice((-1, 1)) * (0.45 if kind != "moon" else 0.25))
     for p in parts:
         p.rotation_euler = (0, 0, rng.uniform(0, 6.28))
-        key(p, "rotation_euler", [(1, (0, 0, p.rotation_euler[2])), (f1, (0, 0, p.rotation_euler[2] + spin * (1.15 if p.name == "clouds" else 1)))], linear=True)
+        key(p, "rotation_euler", [(1, (0, 0, p.rotation_euler[2])), (f1, (0, 0, p.rotation_euler[2] + ang * (1.15 if p.name == "clouds" and not a.loop else 1)))], linear=True, turn=True)
     dist = 11.0 if kind == "saturn" else 5.6
     side = rng.choice((-1, 1))
     if a.shot == "close":  # low pass over the lit limb: planet fills the lower frame, curved horizon, space above
@@ -485,17 +513,24 @@ def scene_starfield_fly(a, rng):
     f1 = bpy.context.scene.frame_end
     me = bpy.data.meshes.new("stars"); bm = bmesh.new()
     n, length = 2600, 160.0
+    travel = 22.0 * a.seconds / 5 * 2.2 * a.speed
+    if a.loop: n = int(n * travel / (length + 5))   # the same stars again every `travel` units: the end looks like the start
     cols = []
     for i in range(n):
         x, z = rng.uniform(-14, 14), rng.uniform(-24, 24)
         if abs(x) < 0.6 and abs(z) < 0.6: x += 1.2
-        y = rng.uniform(-5, length)
+        y = rng.uniform(-5, length) if not a.loop else rng.uniform(-5, travel - 5)
         r = rng.uniform(0.012, 0.04) * (3 if rng.random() < 0.03 else 1)
-        res = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
-        for v in res["verts"]: v.co.x += x; v.co.y += y; v.co.z += z
+        while a.loop and max(abs(x) / 0.75, abs(z) / 0.4219) < 160 * r:   # that is the distance at which it leaves the frame: never more than 16 px wide
+            x, z = rng.uniform(-14, 14), rng.uniform(-24, 24)
+        copies = [y + j * travel for j in range(int(math.ceil((length + travel) / travel)) + 1)] if a.loop else [y]
+        nv = 0
+        for cy in copies:
+            res = bmesh.ops.create_icosphere(bm, subdivisions=3 if a.loop and r > 0.05 else 1, radius=r); nv += len(res["verts"])
+            for v in res["verts"]: v.co.x += x; v.co.y += cy; v.co.z += z
         t = rng.random()
         c = (1.0, 0.75, 0.5) if t < 0.15 else (0.6, 0.75, 1.0) if t < 0.45 else (1.0, 1.0, 1.0)
-        cols.append((c, rng.uniform(0.6, 1.0) ** 2 * (5 if r > 0.05 else 1), len(res["verts"])))
+        cols.append((c, rng.uniform(0.6, 1.0) ** 2 * (5 if r > 0.05 else 1), nv))
     bm.to_mesh(me); bm.free()
     attr = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); k = 0
     for c, b, nv in cols:
@@ -503,11 +538,17 @@ def scene_starfield_fly(a, rng):
     o = bpy.data.objects.new("stars", me); bpy.context.collection.objects.link(o)
     m = mat("star"); nt = nodes(m)
     ca = N(nt, "ShaderNodeVertexColor", attr__layer_name="Col")
-    out_mat(nt, N(nt, "ShaderNodeEmission", Color=ca.outputs[0], Strength=40.0).outputs[0]); me.materials.append(m)
-    speed = 22.0 * a.seconds / 5
+    power = 40.0
+    if a.loop:  # the glow of a star vanishes when the star leaves the frame, which looks like a light going out: fade every star near the edge
+        v = N(nt, "ShaderNodeSeparateXYZ", Vector=N(nt, "ShaderNodeCameraData").outputs["View Vector"]).outputs
+        side = lambda o, half: math_(nt, "DIVIDE", math_(nt, "ABSOLUTE", math_(nt, "DIVIDE", o, v[2])), half)   # 1.0 = edge of a 16:9 frame at 24 mm
+        edge = math_(nt, "MAXIMUM", side(v[0], 0.75), side(v[1], 0.4219))
+        power = N(nt, "ShaderNodeMapRange", attr__interpolation_type="SMOOTHSTEP", Value=edge, From_Min=0.7, From_Max=0.97, To_Min=power, To_Max=0.0).outputs[0]
+    out_mat(nt, N(nt, "ShaderNodeEmission", Color=ca.outputs[0], Strength=power).outputs[0]); me.materials.append(m)
     cam, tgt = camera((0, -4, 0), (0, 50, 0), lens=24)
     cam.constraints.clear(); cam.rotation_euler = (math.radians(90), 0, 0)
-    key(cam, "location", [(1, (0, -4, 0)), (f1, (0, -4 + speed * 2.2, 0))], linear=True)
+    if a.loop: cam.data.clip_end = length   # so the far edge of the field is the same at every moment
+    key(cam, "location", [(1, (0, -4, 0)), (f1, (0, -4 + travel, 0))], linear=True, turn=True)
     cam.rotation_euler = (math.radians(90), math.radians(rng.uniform(-8, 8)), 0)  # fixed roll: rolling blurred stars into crosses
     sc = bpy.context.scene
     motion_blur(sc, 0.9)
@@ -518,8 +559,8 @@ def scene_black_hole(a, rng):
     world_stars(a.seed, density=1.1, nebula=0.12, tint=(0.4, 0.15, 0.05), tint2=(0.1, 0.05, 0.3))
     f1 = bpy.context.scene.frame_end
     sc = bpy.context.scene
-    bloom(sc, 0.05, 1.2, 5.0)
-    hole = sphere("horizon", 1.0, seg=64)
+    bloom(sc, 0.025 if a.loop else 0.05, 1.2, 5.0)
+    hole = sphere("horizon", 1.05 if a.loop else 1.0, seg=128 if a.loop else 64)   # --loop: black right up to the ring, or the cut end of the disk shows in between
     hm = mat("black"); hnt = nodes(hm); out_mat(hnt, N(hnt, "ShaderNodeEmission", Color=(0, 0, 0, 1), Strength=0).outputs[0]); hole.data.materials.append(hm)
 
     def disk_mat(name, inner, outer, gain, seed_off):
@@ -543,7 +584,7 @@ def scene_black_hole(a, rng):
 
     bpy.ops.mesh.primitive_circle_add(vertices=128, radius=6.0, fill_type="NGON")
     disk = bpy.context.object; disk.data.materials.append(disk_mat("disk", 1.5, 6.0, 5.0, a.seed % 7))
-    key(disk, "rotation_euler", [(1, (0, 0, 0)), (f1, (0, 0, -1.1 * a.seconds / 5))], linear=True)
+    key(disk, "rotation_euler", [(1, (0, 0, 0)), (f1, (0, 0, spin(a, -1.1)))], linear=True, turn=True)
     # camera a few degrees above the disk plane
     elev = math.radians(rng.uniform(5, 8)); dist = 15.0
     cam, tgt = camera((0, -dist * math.cos(elev), dist * math.sin(elev)), (0, 0, 0.35), lens=50)
@@ -556,7 +597,11 @@ def scene_black_hole(a, rng):
     # photon ring
     bpy.ops.mesh.primitive_torus_add(major_radius=1.06, minor_radius=0.018, major_segments=128, minor_segments=8)
     ring = bpy.context.object; ring.rotation_euler = (math.radians(90) - elev, 0, 0); ring.location = (0, 0.05, 0)
-    rm = mat("photon", "BLEND"); rnt = nodes(rm); out_mat(rnt, emit_add(rnt, (1.0, 0.85, 0.6, 1), 12.0)); ring.data.materials.append(rm)
+    rm = mat("photon", "BLEND"); rnt = nodes(rm); glow = 12.0
+    if a.loop:  # the front of the disk lies over the lower part of the ring: fade the ring out there
+        z = N(rnt, "ShaderNodeSeparateXYZ", Vector=N(rnt, "ShaderNodeNewGeometry").outputs["Position"]).outputs[2]
+        glow = math_(rnt, "MULTIPLY", N(rnt, "ShaderNodeMapRange", attr__interpolation_type="SMOOTHSTEP", Value=z, From_Min=-0.35, From_Max=0.1).outputs[0], glow)
+    out_mat(rnt, emit_add(rnt, (1.0, 0.85, 0.6, 1), glow)); ring.data.materials.append(rm)
 
 
 def scene_sun_surface(a, rng):
@@ -635,9 +680,12 @@ def scene_earth_core_cutaway(a, rng):
     root = bpy.data.objects.new("root", None); bpy.context.collection.objects.link(root)
     e = sphere("earth", 1.5, seg=128); e.parent = root
     bpy.ops.mesh.primitive_cube_add(size=2.0, location=(0, 0, 0))
-    cut = bpy.context.object; cut.name = "cutter"; cut.scale = (1.6, 1.6, 1.6); cut.location = (1.6, -1.6, 1.6); cut.parent = root
+    cut = bpy.context.object; cut.name = "cutter"; cut.scale = (1.6, 1.6, 1.6); cut.parent = root
     cut.hide_render = True; cut.display_type = "WIRE"
+    cut.location = (1.605, -1.605, 1.605)  # cut planes just off the sphere's own edges
     bm = e.modifiers.new("cut", "BOOLEAN"); bm.operation = "DIFFERENCE"; bm.object = cut; bm.solver = "EXACT"
+    # cut once: worked out again for every frame, a single frame could come out with dark spikes across the core
+    bpy.context.view_layer.update(); bpy.context.view_layer.objects.active = e; bpy.ops.object.modifier_apply(modifier="cut")
     # one material, coloured by distance from the centre: surface earth on the outside, layers on the cut faces
     m = planet_material("earth", a.seed, (-0.6, -1.0, 0.7)); nt = m.node_tree
     bsdf = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeBsdfPrincipled")
@@ -797,15 +845,27 @@ def encode(frames_dir, fps, seconds, out, landscape=False):
     subprocess.run(cmd, check=True)
 
 
+def other_camera(sc, spec):
+    """--cam: replace the scene's camera with a slow move from one point to another, always looking at the target."""
+    p0, p1, tgt, lens = spec.split(";"); v = lambda t: tuple(float(x) for x in t.split(","))
+    cam, _ = camera(v(p0), v(tgt), float(lens))
+    key(cam, "location", [(1, v(p0)), (sc.frame_end, v(p1))])
+
+
 def main(argv):
     import bpy
-    a = parse(argv); a.out = os.path.abspath(a.out)
+    global LOOP
+    a = parse(argv); a.out = os.path.abspath(a.out); LOOP = a.loop
     if not a.fps: a.fps = 12 if a.engine == "cycles" or legacy_eevee() else 8
     rng = random.Random(f"{a.scene}|{a.planet}|{a.seed}")
     t0 = time.time()
     reset(a)
     globals()[f"scene_{a.scene}"](a, rng)
     sc = bpy.context.scene
+    if a.cam: other_camera(sc, a.cam)
+    if a.piece:
+        i, n = map(int, a.piece.split("/")); total = sc.frame_end - 1   # the last frame repeats the first one
+        sc.frame_start, sc.frame_end = 1 + total * i // n, total * (i + 1) // n
     try: sc.render.threads_mode = "AUTO"
     except Exception: pass
     t1 = time.time()
@@ -820,7 +880,10 @@ def main(argv):
         bpy.ops.render.render(animation=True)
         # blender names frames f0001.png ...
         t2 = time.time()
-        encode(tmp, a.fps, a.seconds, a.out, a.landscape)
+        if a.piece:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.fps), "-start_number", str(sc.frame_start), "-i", os.path.join(tmp, "f%04d.png"),
+                            "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-pix_fmt", "yuv444p", a.out], check=True)
+        else: encode(tmp, a.fps, a.seconds, a.out, a.landscape)
         print(f"BLENDER_SCENES ok {a.scene} frames {sc.frame_end} build {t1 - t0:.1f}s render {t2 - t1:.1f}s encode {time.time() - t2:.1f}s")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

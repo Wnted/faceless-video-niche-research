@@ -443,7 +443,7 @@
    "titles": [
     "Can You Name These 10 Capitals?",
     "Can You Get 10/10 On This Capitals Quiz?",
-    "10 Capitals, Easy to Hard: Your Score?",
+    "10 Capitals, Hardest Ones Last",
     "Name the Capital: How Many Can You Get?"
    ],
    "questions": [
@@ -3188,7 +3188,7 @@
    "name": "World Flags",
    "titles": [
     "Can You Name These 10 Flags?",
-    "Name These World Flags: Easy to Expert",
+    "Name These 10 World Flags",
     "Can You Get 10/10 On These Flags?"
    ],
    "questions": [
@@ -4480,6 +4480,12 @@
    "id": "unscramble_countries",
    "name": "Unscramble Countries",
    "shorts_only": true,
+   "letters": true,
+   "think": {
+    "easy": 3.6,
+    "medium": 5.0,
+    "hard": 7.0
+   },
    "titles": [
     "Unscramble These 10 Countries",
     "Can You Unscramble All 10 Countries?",

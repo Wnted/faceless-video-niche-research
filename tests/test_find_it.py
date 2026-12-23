@@ -86,6 +86,15 @@ def test_launch_puzzles_differ():
     later = F.nth(6, 3); assert later["kind"] == "odd" and F.nth(6, 3, later["titles"])["titles"] != later["titles"]
 
 
+def test_first_uploads_have_80_changed_pixels(monkeypatch):
+    assert (F.FIRST_N, F.FIRST_PX) == (15, 80)
+    for k in range(F.FIRST_N):
+        for seed in ((0,) if k < len(F.LAUNCH) else range(15)): assert F.nth(k, seed)["px"] >= 80, (k, seed)
+    px = {0: 79, 1: 80}; monkeypatch.setattr(F, "make", lambda kind, seed: dict(px=px.get(seed, 99), seed=seed, titles=["t"]))
+    assert F.nth(6, 0)["seed"] == 1 and F.nth(F.FIRST_N, 0)["seed"] == 0  # 79 is skipped at first, allowed later
+    assert F.nth(6, 0, ["t"])["px"] >= 80
+
+
 def test_words():
     titles = F.all_titles(); assert len(titles) == len(set(titles)) > 80
     for t in titles: assert not claims_lint.claims(t) and len(t) <= 60

@@ -1,6 +1,6 @@
 name: produce
 on:
-  schedule: [{cron: "7 15 * * *"}, {cron: "37 22 * * *"}]   # ~10am + ~5:30pm US Eastern. Cut from 4/day 2026-12-18: YouTube 2026 inauthentic-content rules hit high-volume templated Shorts; effort goes to long-form
+  schedule: [{cron: "7 11 * * *"}, {cron: "37 22 * * *"}]   # GitHub fires them 3-4 h late: lands ~15 and ~02 UTC (~10am + ~9pm US Eastern). Cut from 4/day 2026-12-18: YouTube 2026 inauthentic-content rules hit high-volume templated Shorts; effort goes to long-form
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
@@ -18,13 +18,13 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Skip if this channel posted under 2 h ago (catchup dispatch + late cron = double post)
+      - name: Skip if this channel posted under 5 h ago (catchup dispatch + late cron = double post; close pairs split the views)
         id: recent
         if: github.event_name == 'schedule'
         continue-on-error: true   # fail open: a broken check never blocks the post
         run: |
           git fetch -q --depth=1 origin main && git show origin/main:state/videos.json > "$RUNNER_TEMP/v.json" || cp state/videos.json "$RUNNER_TEMP/v.json"
-          python3 src/catchup.py recent "$RUNNER_TEMP/v.json" >> $GITHUB_OUTPUT
+          python3 src/catchup.py recent "$RUNNER_TEMP/v.json" 5 >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5
         if: steps.recent.outputs.skip != 'true'
         with: {python-version: "3.12", cache: pip}

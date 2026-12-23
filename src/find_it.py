@@ -30,6 +30,7 @@ CARD = (60, 350, 980, 1470)   # the picture; x 60-980, y 350-1470
 SAFE = (70, 340, 960, 1480)   # the answer must sit inside: right of 960 are the like / comment buttons, below 1600 the caption
 PHONE_W = 360
 MIN_PX = {"odd": 70, "hidden": 220, "moved": 220}  # changed pixels at 360 px width, checked for every puzzle
+FIRST_N, FIRST_PX = 15, 80  # the first 15 uploads (until the format is judged) only use puzzles with at least 80 changed pixels
 STEP = 40          # a pixel counts as changed when a colour channel moves by more than this (0-255)
 INK = (43, 32, 54)
 
@@ -719,9 +720,13 @@ def nth(k, seed, avoid=()):
     """Puzzle for the k-th find-it upload (0-based): the launch list first, then new ones, taking the three kinds in turn.
     avoid: titles of recent uploads, so the same object or place does not come back at once."""
     if k < len(LAUNCH): kind, s, fixed = LAUNCH[k]; return make(kind, s, **fixed)
-    for i in range(12):
-        p = make(KINDS[k % 3], seed + i)
-        if not set(p["titles"]) & set(avoid): break
+    p = None
+    for i in range(40):
+        q = make(KINDS[k % 3], seed + i)
+        if k < FIRST_N and q["px"] < FIRST_PX: continue
+        p = q
+        if i >= 11 or not set(p["titles"]) & set(avoid): break
+    if p is None: raise RuntimeError(f"no puzzle with {FIRST_PX} changed pixels from seed {seed}")
     return p
 
 

@@ -24,8 +24,9 @@ SHORT_AGE_H = 24  # Shorts are judged at 24 h: the Shorts feed decides by then, 
 CAPTURE_MAX_H = 54  # views_24h is only taken from a first sighting in [24, 54) h (daily learn run + cron slack); older = no backfill
 DUD_VIEWS, DUD_SHARE = 20, 3  # a Short under 20 views at ripeness is a dud; duds count for an option only once 3+ share it
 PRIOR_N = 4  # a dim prior steers picks until every prior option has this many ripe samples
-# quiz "format" prior. listfill .35 so it reaches PRIOR_N ripe samples in ~1 week, not ~5.
-FORMAT_PRIOR = {"worksheet": 0.80, "emoji": 0.45, "flags": 0.45, "listfill": 0.35}  # worksheet ~39%: A/B vs the slide formats (quiz-design.md 0)
+# quiz "format" prior: shares until every option has PRIOR_N ripe samples.
+# 2026-12-23: engaged share of views emoji 45-55% (n=4), flags 21-42% (n=4): a direction, not proof.
+FORMAT_PRIOR = {"emoji": 0.65, "worksheet": 0.60, "listfill": 0.45, "flags": 0.25}
 # quiz channel "format" arm: untested formats get 2 tries each first, then Thompson sampling + EXPLORE
 QUIZ_FORMATS = ["flags", "emoji", "fakeflag", "listfill", "worksheet", "clues", "findit"]
 # Retired 2026-12-23, never offered to the loop, so exploration cannot pick them either: trivia averaged 529 views (n=5)
@@ -43,11 +44,13 @@ QUIZ_ARMS = {"voice": ["af_bella", "af_heart"],                   # house voice 
              "music": ["bed", "none"],                            # frozen at bed (FROZEN)
              "hook_style": ["question_first", "challenge"]}       # Q1 is the hook vs spoken "Can you get all 5?"
 QUIZ_DEFAULTS = {"voice": "af_bella", "count": "4", "music": "bed", "hook_style": "challenge"}
-# Content tests (research/report-2026-12-22.md): each line gets `share` of the quiz Shorts until `n` were made, then it stops
-# and competes like any other pack / format. Judge it then. The two untested ideas get 0.1 so most uploads stay proven formats. The upload carries arms["test"], so weights.json scores it.
-TESTS = {"bible_theme": dict(share=0.2, n=8, format="worksheet", packs="bible_"),        # Bible with a named theme, ~1 in 5
-         "unscramble": dict(share=0.1, n=8, format="worksheet", packs="unscramble_"),    # unscramble 10 countries
-         "clues": dict(share=0.1, n=8, format="clues", packs=None),                      # guess the country from 3 clues
+# Content tests (research/report-2026-12-22.md): one at a time, in this order. Each gets `share` of the quiz Shorts until `n`
+# were made, then the next one starts and it competes like any other pack / format. Judge it then. At 2 Shorts a day three tests
+# at once took a month each. A test with "only" runs next to them with its own share. The upload carries arms["test"], so
+# weights.json scores it.
+TESTS = {"bible_theme": dict(share=0.3, n=8, format="worksheet", packs="bible_"),        # Bible with a named theme
+         "unscramble": dict(share=0.3, n=8, format="worksheet", packs="unscramble_"),    # unscramble 10 countries
+         "clues": dict(share=0.3, n=8, format="clues", packs=None),                      # guess the country from 3 clues
          "find_it": dict(share=0.15, n=8, format="findit", packs=None, only=True)}       # one-round picture puzzles (find_it.py)
 # "only": the format is not in the normal draw until its n Shorts were made, or "untested first" would push it past its share.
 # find_it is judged by hand at 15 uploads: drop it if no Short passed 3,000 views at 72 h AND its engaged share is below emoji's,
@@ -84,13 +87,19 @@ def _prior_pick(dim, opts, prior, stats, rng):
     return list(pw)[-1]
 
 
+def running_tests(made):
+    """The first test in TESTS that is not done yet, plus every unfinished "only" test."""
+    done = [(m.get("arms") or {}).get("test") for m in made]
+    left = [k for k, t in TESTS.items() if done.count(k) < t["n"]]
+    return [k for k in left if not TESTS[k].get("only")][:1] + [k for k in left if TESTS[k].get("only")]
+
+
 def pick_test(made, rng=random):
     """Name of the content test (TESTS) this video belongs to, or None. made = state/made.json records."""
-    done = [(m.get("arms") or {}).get("test") for m in made]
-    x = rng.random(); lo = 0.0
-    for name, t in TESTS.items():
-        if lo <= x < lo + t["share"]: return name if done.count(name) < t["n"] else None
-        lo += t["share"]
+    x = rng.random()
+    for name in running_tests(made):
+        if x < TESTS[name]["share"]: return name
+        x -= TESTS[name]["share"]
     return None
 
 
@@ -200,6 +209,17 @@ def retention(channel):
     return {}
 
 
+def engaged(channel):
+    """Latest {id: {"engaged", "views", "share"}} from report.py (report_history "_eng_<ch>"), or {}. A Shorts view counts every
+    start, so quick swipes too; the engaged share takes them out of the Shorts reward and of the hit rule (hits.py)."""
+    try:
+        h = json.loads((ROOT / "state" / "report_history.json").read_text())
+        for d in sorted(h, reverse=True):
+            if h[d].get("_eng_" + channel): return h[d]["_eng_" + channel]
+    except Exception as e: print(f"[{channel}] engaged views unavailable: {str(e)[:100]}")
+    return {}
+
+
 def traffic(channel):
     """Latest long-form traffic-source mix per video {id: {type: views}} from report.py (report_history "_src_<ch>"), or {}.
     Copied onto the records as "src" (not in the reward)."""
@@ -212,10 +232,10 @@ def traffic(channel):
     return {}
 
 
-def reward(views, likes=0, comments=0, ret=1.0):
-    """Shorts reward: log views x retention factor (ret_factor, 1.0 = unknown/median), bonus for engagement
-    (likes+comments drive the Shorts feed)."""
-    return math.log1p(views) * ret + 2 * (likes + 3 * comments) / max(1, views)
+def reward(views, likes=0, comments=0, ret=1.0, share=1.0):
+    """Shorts reward: log engaged views (views x engaged share, 1.0 = unknown) x retention factor (ret_factor, 1.0 =
+    unknown/median), bonus for engagement (likes+comments drive the Shorts feed)."""
+    return math.log1p(views * share) * ret + 2 * (likes + 3 * comments) / max(1, views)
 
 
 def _pct(r):
@@ -286,6 +306,10 @@ def update(channel="quiz"):
         if isinstance(r, dict):
             for k in ("avg_s", "avg_pct"):
                 if r.get(k) is not None: v[k] = r[k]
+    engd = engaged(channel) if short else {}
+    if engd: print(f"[{channel}] reward and hits on engaged views ({len(engd)} videos)")
+    for v in vids:
+        if isinstance(engd.get(v["id"]), dict): v["engaged"], v["eng_share"] = engd[v["id"]]["engaged"], engd[v["id"]]["share"]
     if not short:  # long-form: where the views came from (search, suggested, Shorts, external), for judging levers
         src = traffic(channel)
         for v in vids:
@@ -308,15 +332,15 @@ def update(channel="quiz"):
             else: vw, (lk, cm) = raw[v["id"]], eng[v["id"]]
             if v.get("views_24h", v["views"]) < DUD_VIEWS: v["dud"] = True
             else: v.pop("dud", None)  # derived flag: a no-24h video that later passes 20 views is no longer a dud
-            if med is not None and v["id"] not in ret and not v.get("dud"):
-                # the channel has retention data but this video does not yet: leave it out until it does (it was "neutral").
+            if ((med is not None and v["id"] not in ret) or (engd and v["id"] not in engd)) and not v.get("dud"):
+                # the channel has retention / engaged data but this video does not yet: leave it out until it does (it was "neutral").
                 # Duds stay in: YouTube reports no retention for ~0 views, and DUD_SHARE already guards them.
                 v.pop("reward", None); waiting.append(v["id"]); continue
             f = ret_factor(v.get("avg_pct"), ret_median(ret, v["id"])) if v["id"] in ret else 1.0
-            v["reward"] = round(reward(vw, lk, cm, f), 3)
+            v["reward"] = round(reward(vw, lk, cm, f, min(1.0, v["eng_share"]) if v["id"] in engd else 1.0), 3)  # share: fair to the 24 h views
         else: v["reward"] = round(views[v["id"]], 3)
         scored.append(v)
-    if waiting: print(f"[{channel}] waiting for retention, not scored yet: {len(waiting)}")
+    if waiting: print(f"[{channel}] waiting for retention / engaged views, not scored yet: {len(waiting)}")
     duds = [v for v in scored if v.get("dud")]
     if short: print(f"[{channel}] duds: {len(duds)}" + (f" ({', '.join(v['id'] for v in duds)})" if duds else ""))
     dud_n = {}  # (dim, option) -> number of duds sharing it

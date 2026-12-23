@@ -206,7 +206,7 @@ def main():
                 learn.choose({"ws_loop": WS.WS_LOOPS}, random.Random(f"ws_loop:{seed}"))["ws_loop"]
             arms["end_cta"] = end_cta()
             fp = quiz_guard(arms, fmt, pack["titles"], seed, recent)
-            qs = WS.pick_questions(pack, rng)
+            qs = WS.pick_questions(pack, rng, opener=True)
             dur = WS.build(arms["hook"], qs, arms["voice"], mp4, tts_factory(), seed, music=arms["music"],
                            hook_style=arms["hook_style"], ws_loop=arms["ws_loop"], end_cta=arms["end_cta"])
             title, desc, cap, tags = WS.meta(pack, arms["hook"], qs)
@@ -252,6 +252,7 @@ def main():
         arms["end_cta"] = end_cta()
         fp = quiz_guard(arms, fmt, FLAG_HOOKS, seed, recent)
         n = 4; hook, voice = arms["hook"].format(n=n), arms["voice"]
+        arms["flags_version"] = flags.VERSION  # not a random arm: marks the new flag Shorts for comparing by hand
         dur, rounds = flags.build(hook, voice, mp4, tts_factory(), seed, n=n, music=arms["music"], hook_style=arms["hook_style"],
                                   end_cta=arms["end_cta"])
         title = flag_title(hook)
@@ -327,7 +328,7 @@ def format_meta(fmt, hook, name, qs, rng):
                 ["quiz", f"{thing} quiz", "guess the answer", "trivia", "brain teaser", "general knowledge", "shorts"])
     if fmt == "fakeflag":
         return (f"{hook} 🚩"[:100],
-                "One flag in every round is fake. Can you spot it? Comment your score!\n\n#flags #geography #shorts",
+                "One flag in every round is fake. Can you spot it? Which one fooled you?\n\n#flags #geography #shorts",
                 f"{ended(hook)} How many did you spot? 👇 #flags #geography #fyp",
                 ["flags", "fake flag", "flag quiz", "geography", "spot the difference", "brain teaser", "shorts"])
     if fmt == "clues":

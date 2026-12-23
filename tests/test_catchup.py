@@ -292,9 +292,29 @@ def test_late_cron_guard(tmp_path, monkeypatch):
 def test_shorts_wait_for_late_cron(env, monkeypatch, capsys):
     # 12-20: facts 19:17 cron had not fired at 20:21; it fires 3-4 h late, so catchup must not dispatch yet
     monkeypatch.setattr(catchup, "LIVE", {"quiz": ("produce.yml", "videos.json")})
-    at(monkeypatch, dt.datetime(2026, 12, 19, 19, 0, tzinfo=dt.timezone.utc))  # 15:07 + 3.9 h
+    at(monkeypatch, dt.datetime(2026, 12, 19, 15, 0, tzinfo=dt.timezone.utc))  # 11:07 + 3.9 h
     catchup.main()
     assert env["dispatches"]() == []
-    at(monkeypatch, dt.datetime(2026, 12, 19, 20, 30, tzinfo=dt.timezone.utc))  # 15:07 + 5.4 h: really dropped
+    at(monkeypatch, dt.datetime(2026, 12, 19, 16, 30, tzinfo=dt.timezone.utc))  # 11:07 + 5.4 h: really dropped
     catchup.main()
     assert env["dispatches"]() == [("actions/workflows/produce.yml/dispatches", {"ref": "main"})]
+
+
+def test_facts_posts_twice_every_day_and_keeps_5h_apart(env, monkeypatch, capsys):
+    """Both facts crons count on odd and even days; a missed slot waits until the last Short is 5 h old."""
+    assert catchup.crons_of("produce-facts.yml") == ["7 1 * * *", "7 16 * * *"] and catchup.crons_of("produce.yml") == ["7 11 * * *", "37 22 * * *"]
+    monkeypatch.setattr(catchup, "LIVE", {"facts": ("produce-facts.yml", "videos_facts.json")})
+    for day in (21, 22):
+        now = dt.datetime(2026, 12, day, 21, 30, tzinfo=dt.timezone.utc); at(monkeypatch, now)
+        for h, want in ((4.5, 0), (5.5, 1)):  # one post today, the 16:07 one is missing
+            videos(env, "videos_facts.json", [{"id": "a", "published": (now - dt.timedelta(hours=h)).isoformat()}])
+            env["calls"].clear(); catchup.main()
+            assert len(env["dispatches"]()) == want, (day, h)
+            assert "due by now 2, uploaded today 1" in capsys.readouterr().out
+
+
+def test_short_workflows_use_the_5h_guard():
+    for wf in ("produce.yml", "produce-facts.yml"):
+        text = (REPO / ".github" / "workflows" / wf).read_text(encoding="utf-8")
+        assert 'recent "$RUNNER_TEMP/v.json" 5 >>' in text and "id: recent" in text and "github.event.schedule }}" not in text
+    assert catchup.GAP_H == 5
