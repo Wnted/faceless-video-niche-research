@@ -96,3 +96,39 @@ def test_scene_labels_have_no_history():
 def test_first_picture_of_a_sleepless_night_is_a_night():
     l0 = json.loads((QUEUE / "013.json").read_text(encoding="utf-8"))["chapters"][0]["lines"][0]
     assert "night" in l0["visual"] and "morning" not in l0["visual"] + l0["visual2"]
+
+
+def test_pinned_lines_decide_where_the_picture_changes(run):
+    s = _script()
+    for i in (0, 1, 4): s["lines"][i]["clips"] = [f"pb:{i}"]
+    for sec in (2.0, 9.0):  # a fast and a slow voice: the same pictures with the same words
+        stills, _, said, _ = run(s, sec=sec)
+        assert [n for _, n in stills] == [0, 3, 5, 11] and said[5] == "Line 1 a." and said[11] == "Line 4 a."
+    del s["lines"][0]["clips"]; s["lines"][0]["hook_clips"] = ["pb:9"]
+    stills, *_ = run(s, heading="Two", part=(2, 5))
+    assert [n for _, n in stills] == [0, 3, 9]  # the heading's picture stays through the first line
+
+
+def test_dark_pictures_are_dimmed_less():
+    assert scene.dim(None) == scene.dim((120, None, 200)) == scene.DIM and scene.dim((15, None, 90)) == pytest.approx(scene.DIM / 4)
+
+
+def test_013_is_directed_from_start_to_end():
+    import clip_source as CS
+    sc = json.loads((QUEUE / "013.json").read_text(encoding="utf-8")); assert CS.specs(sc["thumb_clips"])
+    first = []
+    for ch in sc["chapters"]:
+        ls = ch["lines"]; assert CS.specs(ls[0]["hook_clips"]); first.append(ls[0]["hook_clips"][0])
+        pins = [bool(CS.specs(l.get("clips"))) for l in ls[1:]]
+        assert any(pins) and all(a or b for a, b in zip(pins, pins[1:]))  # no picture stays for three lines
+        first += [l["clips"][0] for l in ls if l.get("clips")]
+    assert len(first) == len(set(first))  # no picture twice
+    pins = [l[k] for ch in sc["chapters"] for l in ch["lines"] for k in ("hook_clips", "clips") if l.get(k)]
+    assert all(len(set(p)) > 1 for p in pins)  # a clip Pixabay removes has a second one, never a random search
+
+
+def test_long_split_thumbnail_stays_inside_the_edges(tmp_path):
+    import thumbs
+    im = np.asarray(Image.open(thumbs.make(tmp_path / "t.jpg", "YOUR BRAIN AT 3 AM", "split")).convert("L"), int)[:, 40:640]
+    rows = np.flatnonzero((im > 245).sum(1) > 20)
+    assert rows[0] > 30 and rows[-1] < 690
