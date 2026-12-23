@@ -9,7 +9,7 @@ still per ~30 s, sentence box with a yellow karaoke word, voice speed 0.8; a cha
 The picker alternates styles: the next unused script of the other style than the last upload, else the first unused one.
 Thumbnail: thumbs.py style picked by the "thumb_style" arm (words_portrait uses the script's thumb_text); the title card below is the fallback.
 """
-import argparse, datetime as dt, json, random, subprocess, sys, tempfile
+import argparse, datetime as dt, json, random, re, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import ImageDraw
@@ -25,6 +25,16 @@ VOICES = ["am_michael", "bf_emma", "am_adam"]
 GRADE = "eq=brightness=-0.05:saturation=1.1"
 TAGS = ["explained", "history", "hidden history", "how it works", "everyday objects", "documentary", "did you know",
         "invention history", "education"]
+
+
+def labels(sc):
+    """(tags, hashtags). Scene scripts are about the reader's own body or mind: only their own tags plus neutral ones."""
+    own = sc.get("tags", [])
+    if sc.get("style") != "scene": return TAGS + own, "#explained #history #didyouknow #education"
+    topic = str(sc.get("topic", "")).lower()
+    kind = ["psychology"] if "brain" in topic or "mind" in topic else ["human body"] if "body" in topic else []
+    hashes = [re.sub(r"\W", "", t.lower()) for t in own]
+    return list(dict.fromkeys(own + ["explained", *kind, "science", "education"])), " ".join("#" + h for h in dict.fromkeys(hashes[:3] or ["explained"]))
 
 
 def ts(sec):
@@ -75,7 +85,8 @@ def main():
         if is_scene:
             try:
                 import scene
-                d = scene.build(chapter_script(sc, i, ch), voice, p, tts, seed + i, heading=ch["heading"] if i else None)
+                d = scene.build(chapter_script(sc, i, ch), voice, p, tts, seed + i, heading=ch["heading"] if i else None,
+                                part=(i + 1, len(sc["chapters"])))
                 if i == 0: clean = scene.LAST_FRAME
             except Exception as e:
                 print(f"scene chapter {i} failed, normal render instead:", str(e)[:200])
@@ -97,14 +108,14 @@ def main():
     except Exception as e:
         print("thumbs.py failed:", str(e)[:200]); thumb_style = None
     if not thumb_style: thumbnail(jpg, sc.get("thumb_text") or sc["title"], np.random.default_rng(seed))
-    cr = facts.credit()
+    cr = facts.credit(); tags, hashes = labels(sc)
     desc = (sc.get("description", sc["hook"]) + "\n\nChapters:\n" + "\n".join(f"{ts(s)} {h}" for s, h in chapters)
             + "\n\nNew explained videos every week, plus daily Shorts. Subscribe so you don't miss one.\n\n"
             + ("Sources: " + "; ".join(sc["sources"]) + "\n\n" if sc.get("sources") else "") + (cr + "\n\n" if cr else "")
-            + "#explained #history #didyouknow #education")
+            + hashes)
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": sc["title"][:100], "alt_title": sc.get("alt_title", ""), "description": desc, "category": "Education",
             "seed": seed, "arms": {"voice": voice, "format": "longform_scene" if is_scene else "longform_explained", "script": sc["id"], **({"thumb_style": thumb_style} if thumb_style else {})}, "duration": round(t, 1),
-            "chapters": [[round(s, 1), h] for s, h in chapters], "tags": TAGS + sc.get("tags", []),
+            "chapters": [[round(s, 1), h] for s, h in chapters], "tags": tags,
             "tiktok_caption": sc["title"] + " #explained #didyouknow"}
     (out / f"{base}.json").write_text(json.dumps(meta, indent=2))
     if not (a.test or a.dry):
