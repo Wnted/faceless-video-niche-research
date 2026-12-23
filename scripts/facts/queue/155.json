@@ -8,29 +8,57 @@
  "lines": [
   {
    "text": "Gravity pulls much harder on your feet than on your head. Scientists really call it spaghettification.",
-   "visual": "black hole"
+   "visual": "black hole",
+   "clips": [
+    "pb:318",
+    "pb:314066",
+    "pb:65959"
+   ]
   },
   {
    "text": "Cross the edge, called the event horizon, and nothing gets out. Not even light.",
-   "visual": "black hole event horizon"
+   "visual": "black hole event horizon",
+   "clips": [
+    "pb:136933",
+    "pb:159048"
+   ]
   },
   {
    "text": "To someone watching from far away, you'd seem to slow down and freeze just short of it.",
-   "visual": "clock ticking close up"
+   "visual": "clock ticking close up",
+   "clips": [
+    "pb:97979",
+    "pb:84844",
+    "pb:126662"
+   ]
   },
   {
    "text": "But size changes everything. At a black hole of ten Suns, the stretch at the edge is about 20 million times Earth's gravity.",
    "visual": "black hole accretion disk",
+   "clips": [
+    "pb:207172",
+    "pb:175324",
+    "pb:117552"
+   ],
    "label": "20 MILLION G"
   },
   {
    "text": "At the giant one in our galaxy, it's one ten thousandth of Earth's gravity. You'd cross that edge in one piece.",
    "visual": "milky way center",
+   "clips": [
+    "pb:134308",
+    "pb:19641",
+    "pb:129936"
+   ],
    "label": "4 MILLION SUNS"
   },
   {
    "text": "Then the stretching catches up. In NASA's simulation, that takes about 13 seconds.",
    "visual": "black hole",
+   "clips": [
+    "pb:175323",
+    "pb:137698"
+   ],
    "label": "13 SECONDS"
   }
  ],
@@ -87,5 +115,8 @@
   ]
  },
  "pattern": "what_if",
- "hook_visual": "black hole"
+ "hook_visual": "black hole",
+ "hook_clips": [
+  "pb:140733"
+ ]
 }

@@ -6,35 +6,61 @@
  "hook_text": "BURNS IN 2 HOURS",
  "pattern": "what_if",
  "hook_visual": "button battery",
+ "hook_clips": [
+  "pb:144005"
+ ],
  "claim": "A swallowed button battery can burn the throat within two hours",
  "lines": [
   {
    "text": "Button batteries are the flat round ones inside toys, watches and remote controls.",
-   "visual": "coin battery remote"
+   "visual": "coin battery remote",
+   "needs_visual": "No button battery inside a toy or remote in two searches (Pixabay has none)"
   },
   {
    "text": "If one gets stuck in the throat, it sends a current through the wet tissue and starts splitting water.",
    "visual": "throat anatomy",
+   "clips": [
+    "pb:177207",
+    "pb:1085",
+    "pb:34684"
+   ],
    "label": "IT SPLITS WATER"
   },
   {
    "text": "Splitting water takes about 1.2 volts. A lithium coin cell has three.",
    "visual": "button battery",
+   "clips": [
+    "pb:72712",
+    "pb:205944"
+   ],
    "label": "3 VOLTS"
   },
   {
    "text": "That leaves a strong alkali burning the throat. Serious damage can happen within two hours.",
    "visual": "ambulance",
+   "clips": [
+    "pb:165252",
+    "pb:40353"
+   ],
    "label": "2 HOURS"
   },
   {
    "text": "So go straight to the emergency room. On the way, honey can slow the burn, but only for kids over one with no honey allergy, who swallowed it less than 12 hours ago.",
    "visual": "spoon of honey",
+   "clips": [
+    "pb:262866",
+    "pb:5459",
+    "pb:39117"
+   ],
    "label": "ER FIRST"
   },
   {
    "text": "Honey is not a cure, so never lose time looking for it. And keep those batteries locked away.",
    "visual": "button batteries",
+   "clips": [
+    "pb:20459",
+    "pb:125777"
+   ],
    "label": "DON'T WAIT"
   }
  ],

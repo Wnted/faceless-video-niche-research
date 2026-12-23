@@ -9,26 +9,49 @@
   {
    "text": "Take a puffy cloud about 0.6 miles wide, long and tall. It holds roughly 660,000 pounds of water.",
    "visual": "cumulus clouds",
+   "clips": [
+    "pb:1154",
+    "pb:64767",
+    "pb:47918"
+   ],
    "label": "660,000 LB"
   },
   {
    "text": "So why doesn't it drop on you? The water is split into tiny droplets, and each one sinks only about half an inch a second.",
    "visual": "water droplets mist close up",
+   "clips": [
+    "pb:217379",
+    "pb:83880",
+    "pb:260397"
+   ],
    "label": "HALF AN INCH"
   },
   {
    "text": "Air inside the cloud moves up and down about 100 times faster, so it keeps them up.",
    "visual": "clouds timelapse",
+   "clips": [
+    "pb:1844",
+    "pb:9825"
+   ],
    "label": "100X FASTER"
   },
   {
    "text": "And the air in that same space weighs about 3,000 times more than the water.",
    "visual": "aerial view above clouds",
+   "clips": [
+    "pb:6524",
+    "pb:129748",
+    "pb:175493"
+   ],
    "label": "3,000X"
   },
   {
    "text": "It only falls when droplets merge. One raindrop takes about a million of them.",
    "visual": "raindrops falling",
+   "clips": [
+    "pb:152801",
+    "pb:165056"
+   ],
    "label": "1 MILLION"
   }
  ],
@@ -91,5 +114,8 @@
    "floating explanation corrected: the water is a tiny share of the air's mass"
   ]
  },
- "hook_visual": "cumulus clouds"
+ "hook_visual": "cumulus clouds",
+ "hook_clips": [
+  "pb:42526"
+ ]
 }

@@ -6,30 +6,54 @@
  "hook_text": "JUMP 6X HIGHER",
  "pattern": "what_if",
  "hook_visual": "astronaut jumping on moon",
+ "hook_clips": [
+  "pb:251867"
+ ],
  "claim": "On the Moon you could jump about six times higher",
  "lines": [
   {
    "text": "The Moon's gravity is only about one sixth of Earth's.",
    "visual": "moon surface",
+   "clips": [
+    "pb:140728",
+    "pb:71663"
+   ],
    "label": "1/6 GRAVITY"
   },
   {
    "text": "So a jump that lifts you half a meter here could lift you about three meters there.",
    "visual": "person jumping high",
+   "clips": [
+    "pb:122440",
+    "pb:5647"
+   ],
    "label": "3 METERS"
   },
   {
    "text": "Here you'd be back down in about six tenths of a second. There, you'd float for almost four.",
    "visual": "astronaut jumping on moon",
+   "clips": [
+    "pb:158369",
+    "pb:126662"
+   ],
    "label": "4 SECONDS"
   },
   {
    "text": "The Apollo astronauts didn't really walk up there. They mostly loped, skipped and hopped.",
-   "visual": "apollo astronaut moon walk"
+   "visual": "apollo astronaut moon walk",
+   "clips": [
+    "pb:41332",
+    "nasa:as14-64-9127",
+    "nasa:as17-140-21494"
+   ]
   },
   {
    "text": "And in those stiff suits, they fell, or almost fell, a lot.",
-   "visual": "apollo astronaut falling moon"
+   "visual": "apollo astronaut falling moon",
+   "clips": [
+    "nasa:as17-134-20435",
+    "nasa:as17-145-22162"
+   ]
   }
  ],
  "insight": {

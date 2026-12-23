@@ -5,25 +5,46 @@
  "hook": "On Venus, the Sun rises in the west.",
  "hook_text": "SUN RISES IN THE WEST",
  "hook_visual": "planet venus",
+ "hook_clips": [
+  "pb:254323"
+ ],
  "claim": "On Venus the Sun rises in the west and sets in the east",
  "lines": [
   {
    "text": "Venus spins backwards compared to Earth.",
    "visual": "planet venus rotating",
+   "clips": [
+    "pb:87888",
+    "pb:385285"
+   ],
    "label": "BACKWARDS"
   },
   {
    "text": "So if you could stand there and see through the clouds, the Sun would come up in the west and set in the east.",
-   "visual": "planet venus clouds"
+   "visual": "planet venus clouds",
+   "clips": [
+    "nasa:PIA00106",
+    "pb:353193",
+    "pb:8451"
+   ]
   },
   {
    "text": "And it would take its time. From one sunrise to the next is about 117 Earth days.",
    "visual": "planet venus",
+   "clips": [
+    "pb:251412",
+    "nasa:iss031e089012"
+   ],
    "label": "117 DAYS"
   },
   {
    "text": "That's so slow that on the equator, a cyclist could keep up with the Sun and never see it set.",
    "visual": "cyclist riding at sunset",
+   "clips": [
+    "pb:377597",
+    "pb:32624",
+    "pb:267863"
+   ],
    "label": "13.5 KM/H"
   }
  ],

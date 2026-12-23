@@ -5,25 +5,48 @@
  "hook": "One dead star spins 716 times every second.",
  "hook_text": "716 SPINS A SECOND",
  "hook_visual": "neutron star pulsar",
+ "hook_clips": [
+  "pb:348708"
+ ],
  "claim": "One neutron star spins 716 times every second",
  "lines": [
   {
    "text": "It's a neutron star, the crushed core left behind when a giant star collapses.",
-   "visual": "supernova explosion"
+   "visual": "supernova explosion",
+   "clips": [
+    "pb:118251",
+    "pb:173216",
+    "pb:217490"
+   ]
   },
   {
    "text": "It packs more mass than our Sun into a ball about the size of a city.",
    "visual": "city aerial view",
+   "clips": [
+    "pb:379155",
+    "pb:185341",
+    "pb:111970"
+   ],
    "label": "CITY SIZED"
   },
   {
    "text": "When astronomers found it, it broke a spin record that had stood for 24 years.",
    "visual": "radio telescope green bank",
+   "clips": [
+    "pb:179780",
+    "pb:179775",
+    "pb:60027"
+   ],
    "label": "716 PER SEC"
   },
   {
    "text": "If it weighs less than two Suns, it can't be wider than about 32 kilometers. At that size, its equator would move at a quarter of the speed of light.",
    "visual": "neutron star pulsar",
+   "clips": [
+    "nasa:GSFC_20181010_FERMI_m13058_Pulsar4K",
+    "pb:208281",
+    "pb:131327"
+   ],
    "label": "1/4 LIGHT SPEED"
   }
  ],

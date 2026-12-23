@@ -6,30 +6,52 @@
  "hook_text": "MORE THIRSTY",
  "pattern": "what_if",
  "hook_visual": "ocean waves",
+ "hook_clips": [
+  "pb:133507",
+  "pb:304019"
+ ],
  "claim": "Drinking seawater makes you lose more water than you drink",
  "lines": [
   {
    "text": "Your kidneys flush out extra salt with urine. But they can only make urine that's less salty than seawater.",
    "visual": "kidney anatomy",
+   "clips": [
+    "pb:136458",
+    "pb:357549"
+   ],
    "label": "KIDNEY LIMIT"
   },
   {
    "text": "So to get rid of the salt from one glass, you pee out more water than you drank.",
-   "visual": "pouring water glass"
+   "visual": "pouring water glass",
+   "clips": [
+    "pb:209665",
+    "pb:81173",
+    "pb:8253"
+   ]
   },
   {
    "text": "And there's a lot of it. One liter of seawater holds about 35 grams of salt.",
    "visual": "pile of salt",
+   "clips": [
+    "pb:79896",
+    "pb:89785"
+   ],
    "label": "35 GRAMS"
   },
   {
    "text": "That's a whole week of the most salt the World Health Organization says you should eat.",
    "visual": "glass of salt water",
+   "needs_visual": "No salt shaker, spoon of salt or salted food in two searches (Pixabay); the salt crust of the line before stays the closest",
    "label": "7 DAYS' SALT"
   },
   {
    "text": "Keep drinking, and you die of dehydration, surrounded by water.",
-   "visual": "lifeboat at sea"
+   "visual": "lifeboat at sea",
+   "clips": [
+    "pb:49500",
+    "pb:234492"
+   ]
   }
  ],
  "insight": {

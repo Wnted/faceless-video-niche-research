@@ -6,30 +6,57 @@
  "hook_text": "UP TO 7 CM TALLER",
  "pattern": "what_if",
  "hook_visual": "astronaut in space station",
+ "hook_clips": [
+  "pb:126662"
+ ],
  "claim": "In space astronauts can grow up to seven centimeters taller because the spine stretches",
  "lines": [
   {
    "text": "One NASA astronaut spent 340 days in orbit while his identical twin stayed on Earth.",
    "visual": "international space station",
+   "clips": [
+    "pb:238",
+    "pb:175333",
+    "pb:145367"
+   ],
    "label": "340 DAYS"
   },
   {
    "text": "Without gravity pressing down, the spine stretches out. A night in bed does it too, but only by about a centimeter.",
    "visual": "human spine",
+   "clips": [
+    "pb:34662",
+    "pb:84709",
+    "pb:304265"
+   ],
    "label": "SPINE STRETCHES"
   },
   {
    "text": "Fluid also moves up into an astronaut's head, and it may be what blurs some astronauts' vision.",
-   "visual": "astronaut face space station"
+   "visual": "astronaut face space station",
+   "clips": [
+    "pb:222",
+    "pb:57691",
+    "pb:206173"
+   ]
   },
   {
    "text": "To protect muscle and bone, crews get two and a half hours a day for exercise. In 340 days, that adds up to about 35 full days.",
    "visual": "astronaut exercising treadmill",
+   "clips": [
+    "pb:108690",
+    "pb:197848",
+    "pb:233053"
+   ],
    "label": "35 FULL DAYS"
   },
   {
    "text": "The good news? After he landed, most of the changes in his body went back to normal.",
-   "visual": "astronaut landing capsule"
+   "visual": "astronaut landing capsule",
+   "clips": [
+    "pb:241",
+    "pb:8947"
+   ]
   }
  ],
  "insight": {

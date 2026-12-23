@@ -7,35 +7,60 @@
  "hook_text": "ONE SPOONFUL",
  "pattern": "what_if",
  "hook_visual": "ground nutmeg spoon",
+ "hook_clips": [
+  "pb:312400"
+ ],
  "claim": "Around one tablespoon of nutmeg can make you hallucinate",
  "lines": [
   {
    "text": "Nutmeg contains myristicin, a chemical that affects your brain in large doses.",
    "visual": "whole nutmeg",
+   "clips": [
+    "pb:54039",
+    "pb:119670"
+   ],
    "label": "MYRISTICIN"
   },
   {
    "text": "Doctors say less than one tablespoon can already poison you.",
    "visual": "tablespoon ground nutmeg",
+   "needs_visual": "No ground nutmeg or spoon of brown spice in two searches (only paprika, turmeric and coffee)",
    "label": "UNDER 1 TBSP"
   },
   {
    "text": "At first nothing happens. Symptoms can take one to eight hours to start.",
    "visual": "clock",
+   "clips": [
+    "pb:15604",
+    "pb:8503"
+   ],
    "label": "1-8 HOURS"
   },
   {
    "text": "Then come a pounding heart, a feeling of doom, and sometimes hallucinations. People end up in the emergency room.",
-   "visual": "dizzy person"
+   "visual": "dizzy person",
+   "clips": [
+    "pb:8449",
+    "pb:312400"
+   ]
   },
   {
    "text": "Your pie is safe. With a quarter teaspoon in each, one tablespoon is the nutmeg of twelve whole pies.",
    "visual": "pumpkin pie",
+   "clips": [
+    "pb:233024",
+    "pb:140933",
+    "pb:323759"
+   ],
    "label": "12 PIES"
   },
   {
    "text": "So keep the nutmeg for the pie.",
-   "visual": "grating nutmeg"
+   "visual": "grating nutmeg",
+   "clips": [
+    "pb:54039",
+    "pb:100315"
+   ]
   }
  ],
  "insight": {

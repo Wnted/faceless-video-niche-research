@@ -32,56 +32,104 @@
         {
           "text": "Right now, your lungs are holding a few liters of air, and your blood is still carrying plenty of oxygen.",
           "visual": "person holding breath",
+          "clips": [
+            "pb:57695",
+            "pb:315193"
+          ],
+          "hook_clips": [
+            "pb:290920",
+            "pb:1049"
+          ],
           "visual2": "deep breath"
         },
         {
           "text": "Every breath you normally take swaps out only a small part of the air in your lungs, about half a liter at rest.",
           "visual": "breathing slowly",
+          "clips": [
+            "pb:290916",
+            "pb:134469"
+          ],
           "visual2": "lungs model"
         },
         {
           "text": "Take a moment to notice it. Your chest is still. The room is quiet. For a few seconds, it feels easy, almost peaceful.",
           "visual": "still water",
+          "clips": [
+            "pb:184261",
+            "pb:134649"
+          ],
           "visual2": "quiet room"
         },
         {
           "text": "In fact, for the first stretch of a breath hold, nothing is running out at all. You could go much longer than it feels like you can.",
           "visual": "calm water surface",
+          "clips": [
+            "pb:286278",
+            "pb:304019"
+          ],
           "visual2": "person holding breath"
         },
         {
           "text": "Every cell in your body is still burning fuel. Your brain alone uses about a fifth of all the oxygen you take in.",
           "visual": "brain neurons",
+          "clips": [
+            "pb:159049",
+            "pb:143567"
+          ],
           "visual2": "blood cells"
         },
         {
           "text": "And every cell makes a waste gas as it works. Carbon dioxide.",
           "visual": "bubbles rising",
+          "clips": [
+            "pb:49883",
+            "pb:26067"
+          ],
           "visual2": "exhaling breath cold"
         },
         {
           "text": "Normally you breathe it out without a thought. Now it has nowhere to go, so it starts to build up in your blood.",
           "visual": "blood flow",
+          "clips": [
+            "pb:21617",
+            "pb:189681"
+          ],
           "visual2": "veins closeup"
         },
         {
           "text": "In the base of your brain, sensors are tasting your blood all the time. Carbon dioxide makes blood slightly more acidic, and they notice.",
           "visual": "brain scan",
+          "clips": [
+            "pb:94744",
+            "pb:206173"
+          ],
           "visual2": "laboratory test tube"
         },
         {
           "text": "Here is the surprising part. The urge you feel is not mainly your body running low on oxygen. It is your body detecting too much carbon dioxide.",
           "visual": "person underwater",
+          "clips": [
+            "pb:234416",
+            "pb:13704"
+          ],
           "visual2": "air bubbles"
         },
         {
           "text": "That is why the first wave of panic arrives long before you are in any real danger. Your body sounds the alarm early, on purpose, to keep a wide margin of safety.",
           "visual": "alarm light",
+          "clips": [
+            "pb:62672",
+            "pb:68135"
+          ],
           "visual2": "warning sign"
         },
         {
           "text": "Doctors call this feeling air hunger, and it is very hard to ignore.",
           "visual": "gasping for air",
+          "clips": [
+            "pb:148048",
+            "pb:221724"
+          ],
           "visual2": "person surfacing water"
         }
       ]
@@ -92,56 +140,96 @@
         {
           "text": "Most people who have never trained cannot hold on for more than a minute or two before the urge wins.",
           "visual": "stopwatch",
+          "clips": [
+            "pb:43295",
+            "pb:7515"
+          ],
           "visual2": "person holding breath"
         },
         {
           "text": "Your chest feels tight, your throat wants to open, and a small voice in your head keeps asking how much longer. That voice is not weakness. It is chemistry.",
           "visual": "tight chest",
+          "clips": [
+            "pb:61292",
+            "pb:148048"
+          ],
           "visual2": "person concentrating"
         },
         {
           "text": "Then something strange starts. Your diaphragm, the big muscle under your lungs, begins to jerk on its own.",
           "visual": "chest breathing",
+          "clips": [
+            "pb:315193",
+            "pb:57692"
+          ],
           "visual2": "muscle contraction"
         },
         {
           "text": "Free divers call these contractions. Your body is trying to breathe for you, whether you agree or not.",
           "visual": "free diver",
+          "clips": [
+            "pb:364463",
+            "pb:248"
+          ],
           "visual2": "underwater diver"
         },
         {
           "text": "Your heart may even begin to slow down, and every thought narrows down to one word. Air.",
           "visual": "heartbeat monitor",
+          "clips": [
+            "pb:4170",
+            "pb:1210"
+          ],
           "visual2": "red face"
         },
         {
           "text": "Some people swallow, some clench their jaw, some start counting. All of it is the same thing: your mind trying to distract itself from a reflex that will not stop.",
           "visual": "clenched jaw",
+          "needs_visual": "No jaw, swallowing or counting shot that fits (only dental drawings and money); the picture of the line before stays",
           "visual2": "counting fingers"
         },
         {
           "text": "This is why you cannot simply decide to stop breathing for good.",
           "visual": "person on couch",
+          "clips": [
+            "pb:1049"
+          ],
           "visual2": "deep breath"
         },
         {
           "text": "As carbon dioxide climbs, the control centers in your brainstem push harder and harder, until you can no longer hold them back and you take a breath.",
           "visual": "brain stem",
+          "clips": [
+            "pb:32267",
+            "pb:206173"
+          ],
           "visual2": "person breathing"
         },
         {
           "text": "If your thoughts slow or your vision dims, you have already gone too far. Breathe long before that, because low oxygen does not always give a warning.",
           "visual": "blurry vision",
+          "clips": [
+            "pb:28860",
+            "pb:135126"
+          ],
           "visual2": "dizzy person"
         },
         {
           "text": "Your conscious mind is allowed to pause your breathing. It is never allowed to switch it off.",
           "visual": "calm lake",
+          "clips": [
+            "pb:1700",
+            "pb:188595"
+          ],
           "visual2": "sunrise sky"
         },
         {
           "text": "Hold your breath while lifting something heavy, and your chest pressure rises so high that some people get dizzy or even faint. Doctors call it the Valsalva maneuver.",
           "visual": "weightlifting",
+          "clips": [
+            "pb:148197",
+            "pb:329298"
+          ],
           "visual2": "heavy lifting gym"
         }
       ]
@@ -152,61 +240,107 @@
         {
           "text": "Now imagine you hold your breath with your face in cold water. Something older than you takes control.",
           "visual": "face in water",
+          "clips": [
+            "pb:1085",
+            "pb:120306"
+          ],
           "visual2": "cold water splash"
         },
         {
           "text": "It is called the dive reflex, and humans share it with seals, whales and dolphins.",
           "visual": "seal swimming",
+          "clips": [
+            "pb:273316",
+            "pb:273311"
+          ],
           "visual2": "dolphin underwater"
         },
         {
           "text": "Babies show a version of it too. Many infants hold their breath by reflex when their face goes under water, a response that fades after about six months.",
           "visual": "baby swimming underwater",
+          "clips": [
+            "pb:120994",
+            "pb:30973"
+          ],
           "visual2": "baby pool"
         },
         {
           "text": "Some seals can stay underwater for up to an hour using the same reflex, turned up to the extreme.",
           "visual": "seal underwater",
+          "clips": [
+            "pb:273311",
+            "pb:171604"
+          ],
           "visual2": "elephant seal"
         },
         {
           "text": "Cold water on your face is detected by a nerve that serves your face and nose. It signals your brain, and your heart starts beating more slowly.",
           "visual": "water drops face",
+          "clips": [
+            "pb:145344",
+            "pb:144006"
+          ],
           "visual2": "heart rate"
         },
         {
           "text": "A seal's muscles are packed with myoglobin, a protein that stores oxygen for the dive.",
           "visual": "seal on ice",
+          "clips": [
+            "pb:205259",
+            "pb:3344"
+          ],
           "visual2": "antarctic seal"
         },
         {
           "text": "Blood vessels in your arms and legs tighten, so more of your blood stays around your heart and your brain.",
           "visual": "blood vessels",
+          "clips": [
+            "pb:57691",
+            "pb:57692"
+          ],
           "visual2": "hands underwater"
         },
         {
           "text": "In people, the heart slows by about ten to twenty five percent. In some seals it can drop from about 125 beats a minute to as few as ten. Doctors have also recorded irregular heartbeats in divers during very long holds.",
           "visual": "diver underwater slow",
+          "clips": [
+            "pb:32265"
+          ],
           "visual2": "heart rate monitor"
         },
         {
           "text": "Your body is rationing oxygen, sending it only where it matters most.",
           "visual": "underwater light rays",
+          "clips": [
+            "pb:63559",
+            "pb:121213"
+          ],
           "visual2": "diver underwater"
         },
         {
           "text": "Your spleen joins in. It squeezes, and pushes a reserve of oxygen carrying red blood cells into your bloodstream.",
           "visual": "red blood cells",
+          "clips": [
+            "pb:21617",
+            "pb:131701"
+          ],
           "visual2": "anatomy model"
         },
         {
           "text": "The reflex works best in cold water. A face in cold water slows the heart more than simply holding your breath in the air.",
           "visual": "ice water",
+          "clips": [
+            "pb:213424",
+            "pb:213351"
+          ],
           "visual2": "cold lake"
         },
         {
           "text": "Doctors even use this switch. Cold water on the face is one way to slow down a certain kind of racing heart, especially in children.",
           "visual": "splashing face sink",
+          "clips": [
+            "pb:220943"
+          ],
           "visual2": "cold water"
         }
       ]
@@ -217,61 +351,107 @@
         {
           "text": "In Southeast Asia, the Bajau people have lived on the sea for generations, diving for their food.",
           "visual": "fishing boat ocean",
+          "clips": [
+            "pb:236316",
+            "pb:182082"
+          ],
           "visual2": "tropical sea"
         },
         {
           "text": "Scientists found that their spleens are about fifty percent larger than those of their neighbors on land.",
           "visual": "coral reef",
+          "clips": [
+            "pb:51594",
+            "pb:265140"
+          ],
           "visual2": "diver spearfishing"
         },
         {
           "text": "Some of them spend more than five hours a day underwater, one dive after another.",
           "visual": "deep blue ocean",
+          "clips": [
+            "pb:364463",
+            "pb:233739"
+          ],
           "visual2": "diver descending"
         },
         {
           "text": "Their bodies did not just learn this. Researchers found genetic changes linked to that bigger spleen, passed down over many generations.",
           "visual": "dna strand",
+          "clips": [
+            "pb:141412",
+            "pb:48958"
+          ],
           "visual2": "family village sea"
         },
         {
           "text": "And down there, the water itself presses on them. Just ten meters down, the pressure has doubled, and the air in their lungs is squeezed into half the space.",
           "visual": "ocean depth",
+          "clips": [
+            "pb:55845",
+            "pb:5385"
+          ],
           "visual2": "pressure gauge"
         },
         {
           "text": "Trained free divers have held a single breath, lying still in a pool, for more than eleven minutes.",
           "visual": "swimming pool",
+          "clips": [
+            "pb:78059",
+            "pb:30973"
+          ],
           "visual2": "free diver pool"
         },
         {
           "text": "One diver who first breathed pure oxygen held his breath for just over twenty nine minutes.",
           "visual": "oxygen tank",
+          "clips": [
+            "pb:234416"
+          ],
           "visual2": "underwater pool"
         },
         {
           "text": "Training changes the body too. In one study, eight weeks of breath hold training made people's spleens bigger, by about a quarter.",
           "visual": "relaxed swimmer",
+          "clips": [
+            "pb:1343",
+            "pb:43518"
+          ],
           "visual2": "floating in water"
         },
         {
           "text": "Part of the training is in the mind. Divers learn to tolerate the same urge that you felt in the first minute.",
           "visual": "calm diver",
+          "clips": [
+            "pb:290916",
+            "pb:290920"
+          ],
           "visual2": "meditation"
         },
         {
           "text": "Before a dive, the safe rule is to breathe calmly, and never fast.",
           "visual": "calm breathing",
+          "clips": [
+            "pb:290914",
+            "pb:206169"
+          ],
           "visual2": "diver preparing"
         },
         {
           "text": "The alarm still rings for them. They have learned to stay calm for longer while it does.",
           "visual": "meditation calm",
+          "clips": [
+            "pb:30902"
+          ],
           "visual2": "underwater silence"
         },
         {
           "text": "Most of us will never dive like that. But you carry the same reflexes, the same spleen and the same alarm. You were simply never asked to use them.",
           "visual": "people swimming beach",
+          "clips": [
+            "pb:374338",
+            "pb:24448"
+          ],
           "visual2": "ocean surface"
         }
       ]
@@ -282,56 +462,99 @@
         {
           "text": "Many swimmers learn a trick. Breathe fast and hard before going under, and you can stay down much longer.",
           "visual": "swimmer breathing",
+          "clips": [
+            "pb:221724",
+            "pb:223691"
+          ],
           "visual2": "swimming pool"
         },
         {
           "text": "It works, but not for the reason they think. Fast breathing does not store extra oxygen. It blows off carbon dioxide.",
           "visual": "bubbles underwater",
+          "clips": [
+            "pb:49883",
+            "pb:26067"
+          ],
           "visual2": "lungs"
         },
         {
           "text": "With less carbon dioxide in the blood, the alarm comes much later. And oxygen can run out before the alarm ever rings.",
           "visual": "dark water",
+          "clips": [
+            "pb:21222",
+            "pb:15629"
+          ],
           "visual2": "alarm"
         },
         {
           "text": "The swimmer simply blacks out underwater, often with no warning at all. It is called shallow water blackout, and many of its victims are fit, strong swimmers.",
           "visual": "empty pool",
+          "clips": [
+            "pb:30973",
+            "pb:25905"
+          ],
           "visual2": "lifeguard"
         },
         {
           "text": "It often looks like nothing at all. No splashing, no shouting. A swimmer just stays down a little too long.",
           "visual": "lifeguard watching pool",
+          "clips": [
+            "pb:83059",
+            "pb:120994"
+          ],
           "visual2": "pool underwater"
         },
         {
           "text": "So never breathe hard before a breath hold in water, and never hold your breath underwater alone.",
           "visual": "lifeguard tower",
+          "clips": [
+            "pb:210270",
+            "pb:29872"
+          ],
           "visual2": "friends swimming"
         },
         {
           "text": "If you want to practise holding your breath, do it on land, sitting or lying down, with someone next to you.",
           "visual": "person sitting calmly",
+          "clips": [
+            "pb:222279",
+            "pb:40401"
+          ],
           "visual2": "yoga breathing"
         },
         {
           "text": "That burning urge you felt at the start is not your enemy. It is a guard that has kept every one of your ancestors alive.",
           "visual": "family beach",
+          "clips": [
+            "pb:297858",
+            "pb:168353"
+          ],
           "visual2": "sunrise ocean"
         },
         {
           "text": "And on dry land, never play breath holding or choking games. In the United States, health officials counted 82 young people who died from choking games between 1995 and 2007.",
           "visual": "warning sign",
+          "clips": [
+            "pb:40821"
+          ],
           "visual2": "friends talking"
         },
         {
           "text": "And if you ever see a swimmer lying still at the bottom, act right away. Get them to the surface, call for help, and start rescue breathing if you know how.",
           "visual": "lifeguard rescue",
+          "clips": [
+            "pb:4702",
+            "pb:132971"
+          ],
           "visual2": "emergency call"
         },
         {
           "text": "So take one more deep breath, hold it for a few seconds, and let it out. Feel how fast your body takes the next one in. That is the guard, doing its job.",
           "visual": "exhaling relief",
+          "clips": [
+            "pb:74888",
+            "pb:33194"
+          ],
           "visual2": "calm ocean waves"
         }
       ]

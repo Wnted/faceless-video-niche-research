@@ -5,31 +5,55 @@
  "hook": "Since we discovered Pluto, it hasn't even finished one trip around the Sun.",
  "hook_text": "NOT ONE FULL ORBIT",
  "hook_visual": "pluto dwarf planet",
+ "hook_clips": [
+  "pb:188989"
+ ],
  "claim": "Pluto has not finished one orbit of the Sun since it was discovered in 1930",
  "lines": [
   {
    "text": "An astronomer named Clyde Tombaugh found Pluto in 1930.",
    "visual": "telescope observatory night",
+   "clips": [
+    "pb:242406",
+    "pb:29342"
+   ],
    "label": "1930"
   },
   {
    "text": "But one Pluto year lasts about 248 Earth years.",
    "visual": "pluto orbit solar system",
+   "clips": [
+    "pb:346712",
+    "pb:348927"
+   ],
    "label": "248 YEARS"
   },
   {
    "text": "So today it's only about 39 percent of the way around.",
    "visual": "pluto dwarf planet",
+   "clips": [
+    "nasa:PIA19857"
+   ],
    "label": "39%"
   },
   {
    "text": "Its first lap since we found it ends around the year 2178. Almost nobody alive today will be there to see it.",
    "visual": "pluto planet space",
+   "clips": [
+    "pb:150724",
+    "nasa:PIA19948",
+    "pb:197658"
+   ],
    "label": "2178"
   },
   {
    "text": "And we stopped calling it a planet in 2006, before it had even finished a third of that lap.",
    "visual": "pluto new horizons",
+   "clips": [
+    "nasa:PIA19952",
+    "pb:175210",
+    "pb:131503"
+   ],
    "label": "2006"
   }
  ],
