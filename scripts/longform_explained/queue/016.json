@@ -115,8 +115,7 @@
           "text": "That is why you jump at a curled stick that looks like a snake. A false alarm costs you a heartbeat. A missed snake could cost far more.",
           "visual": "stick on trail",
           "clips": [
-            "pb:282995",
-            "pb:3171"
+            "pb:282995"
           ],
           "visual2": "hiking path"
         },
@@ -312,8 +311,7 @@
           "text": "Then the pause breaks, and you move. But ask people about that moment later, and many describe something that sounds impossible.",
           "visual": "person walking",
           "clips": [
-            "pb:999",
-            "pb:3171"
+            "pb:999"
           ],
           "visual2": "city street"
         }

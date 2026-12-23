@@ -16,7 +16,7 @@
    "visual": "red kidney beans",
    "clips": [
     "pb:21476",
-    "pb:127735"
+    "pb:72834"
    ],
    "label": "TOXIN: PHA"
   },
@@ -35,8 +35,8 @@
    "text": "Raw beans carry at least 50 times more of it than fully cooked ones.",
    "visual": "dry kidney beans",
    "clips": [
-    "pb:127734",
-    "pb:34556"
+    "pb:72835",
+    "pb:72833"
    ],
    "label": "50X MORE",
    "needs_visual": "No raw or dried beans in two searches, only coffee beans, which would be wrong; neutral pictures pinned instead"
