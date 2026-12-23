@@ -123,6 +123,8 @@ def test_013_is_directed_from_start_to_end():
         assert any(pins) and all(a or b for a, b in zip(pins, pins[1:]))  # no picture stays for three lines
         first += [l["clips"][0] for l in ls if l.get("clips")]
     assert len(first) == len(set(first))  # no picture twice
+    pins = [l[k] for ch in sc["chapters"] for l in ch["lines"] for k in ("hook_clips", "clips") if l.get(k)]
+    assert all(len(set(p)) > 1 for p in pins)  # a clip Pixabay removes has a second one, never a random search
 
 
 def test_long_split_thumbnail_stays_inside_the_edges(tmp_path):
