@@ -166,10 +166,10 @@
   "angle-itasca": {
    "scene": "borders",
    "at": [
-    48.6,
-    -95.6
+    48.42,
+    -95.2
    ],
-   "km": 460,
+   "km": 650,
    "detail": "woods",
    "items": [
     {
@@ -216,7 +216,7 @@
       -95.21
      ],
      "name": "LAKE ITASCA",
-     "side": "b",
+     "side": "r",
      "color": "cyan",
      "when": 0.3
     }

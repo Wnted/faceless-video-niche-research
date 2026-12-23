@@ -217,10 +217,10 @@
   "phantom-bermeja": {
    "scene": "borders",
    "at": [
-    24.5,
+    23.6,
     -91
    ],
-   "km": 2100,
+   "km": 2300,
    "items": [
     {
      "t": "circle",

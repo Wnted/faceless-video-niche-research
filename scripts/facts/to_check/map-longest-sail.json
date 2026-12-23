@@ -207,10 +207,10 @@
    "scene": "route",
    "still": true,
    "at": [
-    -56,
-    -45
+    -60,
+    -48
    ],
-   "km": 7000,
+   "km": 7600,
    "paths": [
     {
      "from": [
@@ -233,8 +233,8 @@
     {
      "t": "text",
      "at": [
-      -44,
-      -66
+      -49,
+      -64
      ],
      "name": "SOUTH AMERICA",
      "size": 38
@@ -242,8 +242,8 @@
     {
      "t": "text",
      "at": [
-      -76,
-      -60
+      -73,
+      -62
      ],
      "name": "ANTARCTICA",
      "size": 38

@@ -40,7 +40,8 @@ KM = 6371.0088
 FPS, SS = 30, 2
 # text stays inside: clear of the Shorts buttons and of the title / hook / captions of facts.py, also after its slow zoom (up to 1.1x)
 SAFE = {False: (100, 350, 890, 1500), True: (110, 190, 1810, 760)}
-FOCUS = {False: (540, 880), True: (960, 520)}
+FOCUS = {False: (540, 800), True: (960, 520)}
+CAPTIONS = (1050, 1425)   # portrait: the spoken words of facts.py, big or small, stand here; no name may
 SEA, SEA2, GRID, SHORE, LAND, LAKE, EDGE = (17, 56, 100), (9, 32, 64), (30, 74, 122), (40, 104, 158), (112, 150, 126), (26, 78, 128), (52, 82, 70)
 COL = {"yellow": (255, 205, 50), "red": (255, 92, 82), "cyan": (70, 222, 240), "white": (255, 255, 255), "green": (94, 220, 130), "orange": (255, 150, 50), "land": LAND, "sea": SEA}
 RAMP = [(255, 205, 50), (255, 158, 64), (255, 110, 86), (232, 92, 140), (160, 110, 226), (84, 150, 246), (60, 205, 200)]
@@ -151,7 +152,7 @@ def move_on_globe(p, frm, to):
 class Page:
     """One frame: shapes at twice the size, then text at full size. Every text box is kept in .texts for the safe-area test."""
     def __init__(self, w, h, scale=1.0):
-        self.w, self.h, self.land, self.s, self.texts = w, h, w > h, SS * scale, []
+        self.w, self.h, self.land, self.s, self.texts = w, h, w > h, SS * scale, []; self.moved = []
         self.im = Image.new("RGB", (round(w * self.s), round(h * self.s)), SEA2); self.d = ImageDraw.Draw(self.im, "RGBA"); self.late = []
 
     def poly(self, xy, fill, edge=None, width=0):
@@ -174,13 +175,18 @@ class Page:
         b = [(c[0] - r) * self.s, (c[1] - r) * self.s, (c[0] + r) * self.s, (c[1] + r) * self.s]
         self.d.ellipse(b, fill=fill, outline=edge, width=max(1, round(width * self.s)))
 
-    def text(self, s, xy, size, col=(255, 255, 255), anchor="mm", weight="Bold", alpha=1.0, stroke=6):
+    def text(self, s, xy, size, col=(255, 255, 255), anchor="mm", weight="Bold", alpha=1.0, stroke=6, tied=False):
         """Kept inside SAFE: moved, and made smaller when it is too wide."""
         if alpha <= 0.02 or not str(s).strip(): return
         x0, y0, x1, y1 = SAFE[self.land]; f = R.font(weight, size); d = ImageDraw.Draw(self.im)
         box = lambda f: d.textbbox((0, 0), s, font=f, anchor=anchor, stroke_width=stroke)
         while size > 24 and box(f)[2] - box(f)[0] > x1 - x0: size -= 2; f = R.font(weight, size)
         b = box(f); x = min(max(xy[0], x0 - b[0]), x1 - b[2]); y = min(max(xy[1], y0 - b[1]), y1 - b[3])
+        if not self.land and y + b[3] > CAPTIONS[0] and y + b[1] < CAPTIONS[1]: y = CAPTIONS[0] - b[3]
+        far = math.hypot(x - xy[0], y - xy[1])
+        if far > 45: self.moved.append(s)
+        if tied: alpha *= min(1, max(0, 2 - far / 45))   # the name of a place fades out before it stands somewhere else
+        if alpha <= 0.02: return
         self.texts.append((s, (x + b[0], y + b[1], x + b[2], y + b[3]))); self.late.append((s, x, y, f, col, anchor, alpha, stroke))
 
     def done(self):
@@ -342,7 +348,7 @@ def items(page, cam, its, u, t):
 def put_name(page, q, it, a, col):
     if not (-20 < q[0] < page.w + 20 and -20 < q[1] < page.h + 20): return
     dx, dy, an = {"r": (32, 0, "lm"), "l": (-32, 0, "rm"), "t": (0, -44, "mm"), "b": (0, 48, "mm"), "c": (0, 0, "mm")}[it.get("side", "r")]
-    page.text(it["name"], (q[0] + dx, q[1] + dy), it.get("size", 42), col if it.get("t") != "pin" else (255, 255, 255), an, "Bold", a)
+    page.text(it["name"], (q[0] + dx, q[1] + dy), it.get("size", 42), col if it.get("t") != "pin" else (255, 255, 255), an, "Bold", a, tied=True)
 
 
 def note(page, s, a=1.0): page.text(s, (495, 1450) if not page.land else (112, 732), 40, COL["cyan"], "mm" if not page.land else "lm", "Bold", a)
@@ -566,6 +572,7 @@ def problems(s):
         if s.get("detail") and s["detail"] not in world()["detail"]: out.append(f"no detail box {s['detail']}")
         if not out:
             for size in ((1080, 1920), (1920, 1080)): out += crossed(frame(s, 1.0, 5.0, *size, scale=.25))
+            out += [f'"{n}" does not fit where it belongs (captions or the edge are in the way)' for n in frame(s, 1.0, 5.0, 1080, 1920, scale=.25).moved]
     except Exception as e: out.append(f"cannot be drawn: {str(e)[:120]}")
     return out
 

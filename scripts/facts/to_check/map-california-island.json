@@ -3,7 +3,7 @@
  "topic": "maps and places",
  "title": "Why Old Maps Drew California as an Island",
  "hook": "Maps once showed California as an island.",
- "hook_text": "CALIFORNIA WAS AN ISLAND",
+ "hook_text": "THE ISLAND OF CALIFORNIA",
  "pattern": "map_story",
  "hook_visual": "old map california",
  "hook_clips": [
@@ -61,7 +61,7 @@
   "california-island-hook": {
    "scene": "borders",
    "at": [
-    33.5,
+    33,
     -114.5
    ],
    "km": 3200,
@@ -78,7 +78,7 @@
   "california-island-1653": {
    "scene": "borders",
    "at": [
-    33.5,
+    33,
     -114.5
    ],
    "km": 3200,
@@ -112,8 +112,8 @@
   "california-island-gulf": {
    "scene": "zoom",
    "to": [
-    29.5,
-    -111.5
+    28.8,
+    -109.8
    ],
    "from": [
     36,
@@ -147,7 +147,7 @@
      "when": 0.35,
      "name": "GULF OF CALIFORNIA",
      "side": "r",
-     "name_at": 0.55
+     "name_at": 0.4
     }
    ],
    "label": {
@@ -204,7 +204,7 @@
   "california-island-back": {
    "scene": "borders",
    "at": [
-    33.5,
+    33,
     -114.5
    ],
    "km": 3200,
