@@ -56,7 +56,9 @@
      "clips": [
       "pb:169951",
       "pb:283431",
-      "pb:183279"
+      "pb:183279",
+      "pb:285663",
+      "pb:22555"
      ],
      "visual2": "milky way"
     },
@@ -116,7 +118,8 @@
      "clips": [
       "pb:146397",
       "pb:28268",
-      "pb:24216"
+      "pb:24216",
+      "pb:388064"
      ],
      "visual2": "dung beetle"
     }
@@ -201,7 +204,8 @@
      "clips": [
       "pb:53845",
       "pb:92545",
-      "pb:9891"
+      "pb:9891",
+      "pb:210737"
      ],
      "visual2": "crab beach"
     },
@@ -231,7 +235,8 @@
      "clips": [
       "pb:24216",
       "pb:140728",
-      "pb:8947"
+      "pb:8947",
+      "pb:5194"
      ],
      "visual2": "rock pool"
     }
@@ -285,7 +290,8 @@
      "visual": "computer simulation",
      "clips": [
       "pb:18492",
-      "pb:64349"
+      "pb:64349",
+      "pb:6268"
      ],
      "visual2": "astronomer"
     },
@@ -295,7 +301,9 @@
      "clips": [
       "pb:64349",
       "pb:48597",
-      "pb:213424"
+      "pb:213424",
+      "pb:182161",
+      "pb:56751"
      ],
      "visual2": "wobbling"
     },
@@ -305,7 +313,8 @@
      "clips": [
       "pb:185273",
       "pb:70968",
-      "pb:213424"
+      "pb:213424",
+      "pb:213351"
      ],
      "visual2": "desert sun"
     },
@@ -314,7 +323,9 @@
      "visual": "data screen",
      "clips": [
       "pb:49470",
-      "pb:65103"
+      "pb:65103",
+      "pb:10822",
+      "pb:77826"
      ],
      "visual2": "research team"
     },
@@ -388,7 +399,9 @@
      "visual": "stopwatch",
      "clips": [
       "pb:43295",
-      "pb:197658"
+      "pb:197658",
+      "pb:15604",
+      "pb:207865"
      ],
      "visual2": "atomic clock"
     },
@@ -408,7 +421,8 @@
      "clips": [
       "pb:25663",
       "pb:217115",
-      "pb:108302"
+      "pb:108302",
+      "pb:58290"
      ],
      "visual2": "space moon"
     },
@@ -438,7 +452,9 @@
      "clips": [
       "pb:108302",
       "pb:160944",
-      "pb:169882"
+      "pb:169882",
+      "pb:153554",
+      "pb:62422"
      ],
      "visual2": "moon horizon"
     },
@@ -458,7 +474,9 @@
      "clips": [
       "pb:197658",
       "pb:302098",
-      "pb:30850"
+      "pb:30850",
+      "pb:30218",
+      "pb:28975"
      ],
      "visual2": "sunset"
     },
@@ -468,7 +486,8 @@
      "clips": [
       "pb:140728",
       "pb:302098",
-      "pb:24216"
+      "pb:24216",
+      "pb:204565"
      ],
      "visual2": "clock face"
     }
@@ -512,7 +531,9 @@
      "visual": "solar corona",
      "clips": [
       "nasa:AFRC2017-0233-005",
-      "pb:229659"
+      "pb:229659",
+      "pb:61159",
+      "pb:11503"
      ],
      "visual2": "eclipse ring"
     },
@@ -522,7 +543,9 @@
      "clips": [
       "nasa:AFRC2017-0233-005",
       "pb:186849",
-      "pb:55627"
+      "pb:55627",
+      "pb:44698",
+      "pb:108295"
      ],
      "visual2": "helium balloon"
     },
@@ -532,7 +555,8 @@
      "clips": [
       "pb:159050",
       "pb:18492",
-      "nasa:AFRC2017-0233-009"
+      "nasa:AFRC2017-0233-009",
+      "pb:148593"
      ],
      "visual2": "stars"
     },
@@ -552,7 +576,8 @@
      "clips": [
       "pb:160944",
       "pb:12127",
-      "pb:108302"
+      "pb:108302",
+      "pb:38900"
      ],
      "visual2": "shrinking moon"
     },
@@ -561,7 +586,8 @@
      "visual": "annular eclipse",
      "clips": [
       "pb:129896",
-      "pb:184857"
+      "pb:184857",
+      "pb:67333"
      ],
      "visual2": "ring of fire"
     },
@@ -571,7 +597,9 @@
      "clips": [
       "pb:184857",
       "pb:129896",
-      "pb:229659"
+      "pb:229659",
+      "pb:7215",
+      "pb:139107"
      ],
      "visual2": "annular eclipse"
     }
@@ -595,7 +623,8 @@
      "visual": "ancient calendar",
      "clips": [
       "pb:145179",
-      "pb:83436"
+      "pb:83436",
+      "pb:9011"
      ],
      "visual2": "stone circle"
     },
@@ -655,7 +684,8 @@
      "clips": [
       "pb:211789",
       "pb:10871",
-      "pb:140398"
+      "pb:140398",
+      "pb:222271"
      ],
      "visual2": "meteor shower"
     },
@@ -665,7 +695,9 @@
      "clips": [
       "pb:141783",
       "pb:10871",
-      "pb:211789"
+      "pb:211789",
+      "pb:107019",
+      "pb:212499"
      ],
      "visual2": "shooting stars"
     },
@@ -695,7 +727,8 @@
      "clips": [
       "pb:169882",
       "pb:75968",
-      "pb:160944"
+      "pb:160944",
+      "pb:136322"
      ],
      "visual2": "horizon night"
     },
@@ -715,7 +748,9 @@
      "clips": [
       "pb:140398",
       "pb:75968",
-      "pb:140728"
+      "pb:140728",
+      "pb:58290",
+      "pb:119318"
      ],
      "visual2": "total eclipse"
     }
