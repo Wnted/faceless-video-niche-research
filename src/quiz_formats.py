@@ -35,11 +35,11 @@ CLOSING = {"emoji": "How many did you get?", "thisorthat": "How many did you get
            "clues": "How many did you get?"}
 COUNTDOWN = {"emoji": 3.0, "thisorthat": 3.0, "genius": 5.0, "fakeflag": 3.5, "listfill": 3.0, "clues": 3.0}  # spec section 3
 ROUNDS = {"emoji": 5, "thisorthat": 4, "genius": 1, "fakeflag": 4, "listfill": 6, "clues": 3}  # default; the count arm (4|6) overrides
+GENIUS_CATS = [9, 17, 22, 23]  # general, science, geography, history: hard but answerable
+ACCENT_RED = (239, 68, 68)
 # The last line, spoken and on screen: one easy question instead of "comment your score" twice (9 comments on 16,004 views).
 ASK = {"emoji": "Which one got you?", "fakeflag": "Which fake fooled you?", "listfill": "Which number got you?",
        "clues": "Which clue did you need?"}
-GENIUS_CATS = [9, 17, 22, 23]  # general, science, geography, history: hard but answerable
-ACCENT_RED = (239, 68, 68)
 
 # ---------------- emoji drawing ----------------
 EMOJI_FONTS = ["/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", "/usr/share/fonts/noto/NotoColorEmoji.ttf",
