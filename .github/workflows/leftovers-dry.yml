@@ -1,0 +1,54 @@
+name: leftovers-dry
+# dry branch only: renders the five second-checked Shorts and runs all tests. No upload, no state saved.
+on:
+  push: {branches: [sprint/facts-to-check-leftovers-dry], paths: [dry/go.txt]}
+permissions: {contents: write}
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libfribidi0 libraqm0 fonts-noto-color-emoji
+      - run: pip install -q -r requirements.txt pytest pypdf pypdfium2 pytest-xdist
+      - run: python -m pytest -q -n 4 tests
+  render:
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {id: ["229", "268", "274", "312", "317"]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libfribidi0 libraqm0
+      - uses: actions/cache@v4
+        with: {path: models, key: kokoro-v1.0-int8}
+      - run: |
+          mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
+          [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
+      - run: pip install -q -r requirements.txt
+      - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}", ID: "${{ matrix.id }}"}
+        run: |
+          set -o pipefail
+          find scripts/facts/queue -name '*.json' ! -name "$ID.json" -delete
+          python src/make_video.py --channel facts --out out 2>&1 | tee $ID.log
+          V=$(ls out/*.mp4 | head -1); mkdir sheet; mv $ID.log sheet/; cp out/*.json sheet/$ID.meta.json
+          L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V"); echo "duration $L" >> sheet/$ID.log
+          ffmpeg -v error -y -i "$V" -vf "fps=1/2,scale=216:-1,tile=10x3" -frames:v 1 -q:v 4 sheet/$ID.jpg
+      - uses: actions/upload-artifact@v4
+        with: {name: "sheet-${{ matrix.id }}", path: sheet, retention-days: 3}
+  save:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: dry/sheets, merge-multiple: true}
+      - run: |
+          git config user.name dry; git config user.email dry@users.noreply.github.com
+          git add dry/sheets; git commit -qm "dry sheets"; git push
