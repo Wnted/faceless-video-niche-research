@@ -5,7 +5,7 @@ the same pair came back after 4 videos (measured over 40 x 60 videos, 2026-12-23
 with a wrong shade (about 65 fair flags), plus two more sources: a flag turned by 180 degrees and Egypt / Iraq as lookalikes.
 State: state/recent_odd_flags.json, strings "2026-12-23 us:mirror" (scripts/merge_state.py joins such lists).
 """
-import datetime as dt, json
+import datetime as dt, functools, json
 from pathlib import Path
 from PIL import Image
 import flags as F
@@ -34,24 +34,27 @@ def key(code, kind, other=None):
     return f"{'-'.join(sorted((code, other)))}:lookalike" if kind == "lookalike" else f"{code}:{kind}"
 
 
-def _picture(code, odd, kind, other=None, say=None):
-    v = F.visibility(F.load(code, odd.size), odd)
+@functools.lru_cache(maxsize=None)
+def _picture(code, kind, other=None):
+    """A round with the flag of `other` (lookalike) or the flag itself turned by 180 degrees, or None if it is too easy or too hard to see."""
+    size = (F.TW * 2, F.TH * 2); odd = F.load(other, size) if other else F.load(code, size).transpose(Image.Transpose.ROTATE_180)
+    v = F.visibility(F.load(code, size), odd)
     if not F.MIN_VIS <= v <= F.MAX_VIS: return None
-    return {"code": code, "name": F.NAMES[code], "kind": kind, "odd": odd, "other": say, "vis": round(v, 1), "key": key(code, kind, other)}
+    return {"code": code, "name": F.NAMES[code], "kind": kind, "odd": odd, "other": F.NAMES[other] if other else TURN_SAY,
+            "vis": round(v, 1), "key": key(code, kind, other)}
 
 
 def find(kind, codes, seen, rng):
     """The first of `codes` with a fair round of this trick that is not in `seen`, or None."""
-    size = (F.TW * 2, F.TH * 2)
     for c in codes:
         if kind == "lookalike":
             for o in [b if a == c else a for a, b in LOOKALIKE if c in (a, b)]:
-                r = key(c, kind, o) not in seen and _picture(c, F.load(o, size), kind, o, F.NAMES[o])
-                if r: return r
+                r = key(c, kind, o) not in seen and _picture(c, kind, o)
+                if r: return dict(r)
         elif key(c, kind) in seen: continue
         elif kind == "turn":
-            r = c in TURN and _picture(c, F.load(c, size).transpose(Image.Transpose.ROTATE_180), kind, say=TURN_SAY)
-            if r: return r
+            r = c in TURN and _picture(c, kind)
+            if r: return dict(r)
         else:
             r = F.find_round(kind, [c], rng)
             if r: return {**r, "key": key(c, kind)}
