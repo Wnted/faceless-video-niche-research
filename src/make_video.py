@@ -437,13 +437,10 @@ def make_facts(a, seed, rng):
         arms["cap_size"] = a.cap_size or learn.choose({"cap_size": facts.CAP_SIZES}, rng, ch)["cap_size"]
     if ch == "facts" and "space" in str(sc.get("topic", "")).lower() and facts.has_3d(sc):  # A/B: Blender 3D space shots vs stock only
         arms["visual_3d"] = getattr(a, "visual_3d", None) or learn.choose({"visual_3d": ["off", "on"]}, rng, ch)["visual_3d"]
-<<<<<<< HEAD
     if ch == "facts": arms["pinned"] = facts.CS.pin_arm(sc)  # hand-picked clips or search: recorded for the reports, never randomised
-=======
     if ch == "facts":  # first-seconds test (learn.OPENING_TESTS): today's start vs "Real or fake?", only on scripts that fit both
         op = getattr(a, "opening", None) or (learn.opening_arm("opening", random.Random(f"opening:{seed}")) if facts.guess_ok(sc) else None)
         if op: arms["opening"] = op
->>>>>>> origin/main
     def fp_of(p):
         cap, hook = facts.looks(p["seed"])
         if arms.get("cap_size") == "small": cap = "small"
