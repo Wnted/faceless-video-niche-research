@@ -54,7 +54,7 @@ There is no hurry here. The forest measures time in seasons, and in years, and i
 ## The sleeping trees
 visuals: tree buds
 
-If we look closely at the tip of a bare twig, we find a small, tight bud. It might be brown and pointed, like the long slender buds of a beech, or round and clustered, like the buds at the end of an oak twig. Each one is wrapped in overlapping scales, folded like tiny shingles on a roof. These bud scales protect what lies inside from cold, from drying winds, and from hungry insects.
+If we look closely at the tip of a bare twig, we find a small, tight bud. It might be brown and pointed, like the long slender buds of a beech, or round and clustered, like the buds at the end of an oak twig. Each one is wrapped in overlapping scales, folded like tiny shingles on a roof. These bud scales protect the delicate parts inside until spring comes.
 
 visuals: tree buds, bare branches and sky
 
@@ -157,11 +157,11 @@ Many of these plants survive the rest of the year underground, as bulbs, corms, 
 
 visuals: bluebells
 
-In the woods of Britain, the most famous of these flowers is the bluebell. In spring, whole woodlands can turn a deep, hazy blue, as if a mist of color has settled over the ground. By some estimates, between a quarter and a half of all common bluebells grow in Britain and Ireland. Their soft blue color, and their faint, sweet scent, drift between the grey trunks on still spring mornings.
+In the woods of Britain, the most famous of these flowers is the bluebell. In spring, whole woodlands can turn a deep, hazy blue, as if a mist of color has settled over the ground. By some estimates, between a quarter and a half of all common bluebells grow in Britain and Ireland. Their soft blue color, and their sweet scent, drift between the grey trunks on still spring mornings.
 
 visuals: wood anemones, carpet of anemones
 
-Wood anemones are white, with a gentle star shape. They grow in drifts, often in old woodland that has stood for centuries, because they spread very slowly, mostly by creeping underground stems rather than by seed. When a patch of wood anemones is large, it can be a sign that the woodland has been there a very long time. Ecologists sometimes use such slow-spreading plants as clues to the age and history of a forest.
+Wood anemones are white, with a gentle star shape. They grow in drifts, often in old woodland that has stood for centuries, because they spread very slowly, from creeping underground stems. When a patch of wood anemones is large, it can be a sign that the woodland has been there a very long time. Ecologists sometimes use such slow-spreading plants as clues to the age and history of a forest.
 
 visuals: bees on early flowers, wood anemones, bumblebee
 
@@ -178,7 +178,7 @@ The light on the forest floor will not last. Above us, the buds are swelling, an
 ## The dawn chorus
 visuals: dawn through trees, small songbirds
 
-In spring, the forest wakes before the sun. In the grey light of early morning, while it is still almost dark beneath the trees, a single bird begins to sing. Then another joins, and another, until the whole woodland is filled with overlapping songs. This is the dawn chorus, and in temperate forests it is at its fullest from about April into early summer.
+In spring, the forest wakes before the sun. In the grey light of early morning, while it is still almost dark beneath the trees, a single bird begins to sing. Then another joins, and another, until the whole woodland is filled with overlapping songs. This is the dawn chorus, and in temperate forests it is at its fullest in spring.
 
 visuals: small songbirds, blackbird
 
@@ -190,11 +190,11 @@ Scientists have long wondered why birds sing so early, in the half-light, and th
 
 visuals: robin, blackbird
 
-The robin is often among the first to sing, sometimes well before sunrise. Its song is a thin, sweet, rippling phrase. The blackbird follows with a slow, rich, fluting melody that seems to wander as if it were being made up on the spot. The song thrush repeats each phrase two, three or four times before moving on to the next, as if making sure it has been heard. The wren, one of the smallest birds in the forest, has one of the loudest songs for its size, a fast, ringing trill that carries a long way through the trees.
+The robin is often among the first to sing, sometimes well before sunrise. Its song is a thin, sweet, rippling phrase. The blackbird follows with a slow, rich, fluting melody that seems to wander as if it were being made up on the spot. The song thrush repeats each phrase two, three or four times before moving on to the next, as if making sure it has been heard. The wren, one of the smallest birds in the forest, has a remarkably loud song for its size, a fast, ringing trill that carries a long way through the trees.
 
 visuals: dawn through trees, sun rays in the forest
 
-In the forests of North America, the voices are different, but the pattern is the same. There may be wood thrushes, with their flute-like phrases that seem to echo, and vireos, and warblers, and the steady, sweet whistle of a cardinal. Many of the songbirds singing in these forests in spring have only just returned from their winter homes far to the south, sometimes in Central or South America.
+In the forests of North America, the voices are different, but the pattern is the same. There may be wood thrushes, with their flute-like phrases that seem to echo, and vireos, and warblers, and the steady, sweet whistle of a cardinal. Many of the songbirds singing in these forests in spring have only just returned from their winter homes far to the south, some of them in Central America.
 
 visuals: birds nest, small songbirds
 
@@ -289,7 +289,7 @@ As water evaporates from the leaves, it pulls on the water behind it. Inside the
 
 visuals: green leaves, sun rays in the forest
 
-The tree must balance its needs carefully. Open stomata let in the carbon dioxide it needs to grow, but they also let water escape. On hot, dry days, many trees partly close their stomata in the middle of the day to save water, even though this means making less sugar. When rain returns, they open them wide again.
+The tree must balance its needs carefully. Open stomata let in the carbon dioxide it needs to grow, but they also let water escape. In dry spells, when water runs short, trees can partly close their stomata to save it, even though this means making less sugar. When rain returns, they open them wide again.
 
 visuals: rain on leaves, rain on a forest path
 
@@ -322,7 +322,7 @@ Many forest fungi live in a close partnership with tree roots. This partnership 
 
 visuals: forest soil, tree roots, small mushrooms
 
-In a mycorrhizal partnership, the fungus spreads its fine threads far out into the soil, reaching into tiny spaces that roots cannot enter. It gathers water and nutrients, especially phosphorus and nitrogen, and passes some of them to the tree. In return, the tree gives the fungus sugars made in its leaves. Studies suggest that trees pass a real share of the carbon they capture down to their fungal partners, though estimates vary widely, from a few percent to a fifth or more in some forests.
+In a mycorrhizal partnership, the fungus spreads its fine threads far out into the soil, reaching into tiny spaces that roots cannot enter. It gathers water and nutrients, especially phosphorus and nitrogen, and passes some of them to the tree. In return, the tree gives the fungus sugars made in its leaves. Studies suggest that trees pass a real share of the carbon they capture down to their fungal partners, by some estimates up to about a fifth.
 
 visuals: mushrooms, mushroom gills
 

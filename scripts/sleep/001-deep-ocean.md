@@ -111,7 +111,7 @@ Sea turtles glide through this layer too, rowing slowly with their front flipper
 
 visuals: blue jellyfish, drifting jellyfish
 
-Here and there, a jellyfish drifts by. Jellyfish have no brain and no heart. Their bodies are mostly water, often more than ninety five percent. They pulse gently to move, and for the most part they simply go where the ocean carries them. They have been drifting through the seas for more than five hundred million years.
+Here and there, a jellyfish drifts by. Jellyfish have no brain and no heart. Their bodies are mostly water, around ninety five percent. They pulse gently to move, and for the most part they simply go where the ocean carries them. They have been drifting through the seas for more than five hundred million years.
 
 ## Drifting gardens of the open sea
 visuals: sargassum from orbit, calm sea horizon
@@ -136,7 +136,7 @@ Across the warm surface of the open ocean, flying fish skim through the air. The
 
 visuals: open blue water, open sea swell
 
-Below them, the ocean sunfish drifts quietly. It is one of the heaviest bony fish in the world. Large ones can weigh more than two tonnes. Its body is tall and round and flat, as if the back half of a fish had been gently cut away. Sunfish dive into cold, deeper water to feed, and then return to lie on their sides at the surface, warming themselves in the sun.
+Below them, the ocean sunfish drifts quietly. It is one of the heaviest bony fish in the world. Large ones can weigh more than two tonnes. Its body is tall and round and flat, as if the back half of a fish had been gently cut away. Sunfish dive into cold, deeper water to feed, and then return to lie on their sides at the surface, warming themselves up again.
 
 visuals: wind waves, calm sea horizon
 
@@ -182,7 +182,7 @@ Light fades quickly in the ocean, but sound does not. Sound travels through seaw
 
 visuals: small shrimp, rocky shallows, bubbles in dark water
 
-The ocean is not a silent place. Near the shore, there is a constant soft crackling, like fat sizzling in a pan. Much of it is made by snapping shrimp. Each one has a large claw that it snaps shut so quickly that it forms a tiny bubble, and when that bubble collapses, it makes a sharp popping sound. Millions of them together fill the shallow waters with a gentle, endless crackle.
+The ocean is not a silent place. Near the shore, there is a constant soft crackling, like fat sizzling in a pan. Much of it is made by snapping shrimp. Each one has a large claw that it snaps shut so quickly that it forms a tiny bubble, and when that bubble collapses, it makes a sharp popping sound. Together, they fill the shallow waters with a gentle, endless crackle.
 
 visuals: humpback whale, open blue water
 
@@ -314,7 +314,7 @@ In the middle of the eighteen hundreds, some scientists believed that nothing at
 
 visuals: old sailing ships, open sea swell, calm sea horizon
 
-Between eighteen seventy-two and eighteen seventy-six, a British ship called HMS Challenger sailed around the world to study the ocean. It was a slow, careful voyage of about three and a half years. The scientists on board measured depths, recorded temperatures, and hauled up animals, mud and rocks from the seafloor. They found thousands of species that no one had ever described before, and their reports filled dozens of large volumes. Many people think of this voyage as the beginning of modern ocean science. The deepest point on Earth, the Challenger Deep, is named after the ship.
+Between eighteen seventy-two and eighteen seventy-six, a British ship called HMS Challenger sailed around the world to study the ocean. It was a slow, careful voyage of about three and a half years. The scientists on board measured depths, recorded temperatures, and hauled up animals, mud and rocks from the seafloor. They found thousands of species that no one had ever described before, and their reports filled dozens of large volumes. Many people think of this voyage as the beginning of modern ocean science. The deepest point on Earth, the Challenger Deep, carries the ship's name.
 
 visuals: bermuda from orbit, dim blue rays, glowing jellyfish in the dark
 
@@ -409,7 +409,7 @@ Some of these cold water corals build real reefs. Off the coast of Norway, in wa
 
 visuals: fan corals and sponges, soft corals
 
-Other deep corals grow like trees or fans, in soft shades of pink, orange, gold and white. Bamboo corals, with branches that look like jointed stalks, can live for hundreds of years. In the beam of a submarine's lights, a slope covered in these corals looks like a quiet garden, with sea stars, sponges and drifting fish moving among the branches.
+Other deep corals grow like trees or fans, in soft shades of pink, orange, gold and white. Bamboo corals, with branches that look like jointed stalks, can live for a hundred years or more. In the beam of a submarine's lights, a slope covered in these corals looks like a quiet garden, with sea stars, sponges and drifting fish moving among the branches.
 
 visuals: fan corals and sponges, small shrimp
 

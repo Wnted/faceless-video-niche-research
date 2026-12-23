@@ -34,14 +34,13 @@ def hms(sec):
 def flash_times(lum, fps):
     """[(second, swings)] where the mean brightness (0-255) turns up and down again 3 times or more within 3 s, each swing
     15 levels or more and done within half a second. One cut is one swing, a lightning clip is many."""
-    turns, lo, hi, a, b = [], lum[0] if lum else 0, lum[0] if lum else 0, 0, 0
-    way = 0  # +1 = last swing went up; lo/hi = the extreme since then, a/b = when it was last there
+    turns, way, last = [], 0, 0  # way: +1 = the last swing went up; last = when, a swing is measured from there on
     for i, v in enumerate(lum):
-        if v <= lo: lo, a = v, i
-        if v >= hi: hi, b = v, i
-        up = way < 1 and v - lo >= 15 and i - a <= fps / 2
-        down = way > -1 and hi - v >= 15 and i - b <= fps / 2
-        if up or down: turns.append(i / fps); way = 1 if up else -1; lo = hi = v; a = b = i
+        w = lum[max(last, i - round(fps / 2)):i + 1]
+        if way < 1 and v - min(w) >= 15: way = 1
+        elif way > -1 and max(w) - v >= 15: way = -1
+        else: continue
+        turns.append(i / fps); last = i
     out = []
     for t in turns:
         n = sum(t <= x < t + 3 for x in turns)
