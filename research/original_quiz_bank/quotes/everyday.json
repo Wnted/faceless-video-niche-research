@@ -1,0 +1,602 @@
+{
+ "everyday-01": {
+  "answer": {
+   "result": "found",
+   "hash": "fc90c0838870",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "e77e383fc8c8",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-02": {
+  "answer": {
+   "result": "found",
+   "hash": "7963e4ed98d1",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "194cab516628",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-03": {
+  "answer": {
+   "result": "found",
+   "hash": "677764528a58",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "080c1ef74d68",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-04": {
+  "answer": {
+   "result": "found",
+   "hash": "359fd9f1b05f",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "94b41e7aba62",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-05": {
+  "answer": {
+   "result": "found",
+   "hash": "bef9f4061204",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "5818985faedc",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-06": {
+  "answer": {
+   "result": "found",
+   "hash": "f9ddbccfa626",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "4903b3c146e3",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-07": {
+  "answer": {
+   "result": "found",
+   "hash": "bcae913820d3",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "02ffa67d4b14",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-08": {
+  "answer": {
+   "result": "found",
+   "hash": "e9e52b47f970",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "1f4cd643244b",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-09": {
+  "answer": {
+   "result": "found",
+   "hash": "613d9e24bf0e",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "fb10063bc984",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-10": {
+  "answer": {
+   "result": "found",
+   "hash": "4cb40b0aa452",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f577f0dc2aa9",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-11": {
+  "answer": {
+   "result": "found",
+   "hash": "32b0175846b1",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "01c2ab39a25d",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-12": {
+  "answer": {
+   "result": "found",
+   "hash": "a76c3d270851",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "61469c41f266",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-13": {
+  "answer": {
+   "result": "found",
+   "hash": "babc9b0d4c80",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "9be634253896",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-14": {
+  "answer": {
+   "result": "found",
+   "hash": "2a6003c909be",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "0e501b7a927b",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-15": {
+  "answer": {
+   "result": "found",
+   "hash": "8638606660d5",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "35465d0e9caf",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-16": {
+  "answer": {
+   "result": "found",
+   "hash": "34d42b30347c",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "c202649d4d48",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-17": {
+  "answer": {
+   "result": "found",
+   "hash": "9044a2c888c5",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "aa54f41b7475",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-18": {
+  "answer": {
+   "result": "found",
+   "hash": "ec2704b77c81",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "60f8794e53d1",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-19": {
+  "answer": {
+   "result": "found",
+   "hash": "bd7af1ad8a91",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f705643e32c2",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-20": {
+  "answer": {
+   "result": "found",
+   "hash": "48479fecff45",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "77188cf940a4",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-21": {
+  "answer": {
+   "result": "found",
+   "hash": "78095a7b7032",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "1e81a1af52ca",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-22": {
+  "answer": {
+   "result": "found",
+   "hash": "e1281c8e468f",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "217856135b71",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-23": {
+  "answer": {
+   "result": "found",
+   "hash": "14a6e7d394a6",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "fb28a2d1f6ad",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-24": {
+  "answer": {
+   "result": "found",
+   "hash": "0d3d51a842f3",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "2fc731020df4",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-25": {
+  "answer": {
+   "result": "found",
+   "hash": "7b7ad1827018",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "c70f584dc6fb",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-26": {
+  "answer": {
+   "result": "found",
+   "hash": "3ab60b6cba00",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "545798b9a172",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-27": {
+  "answer": {
+   "result": "found",
+   "hash": "8d2d40e82491",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f8d9491d8434",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-28": {
+  "answer": {
+   "result": "found",
+   "hash": "265da8e5b17c",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "c2dadea86dac",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-29": {
+  "answer": {
+   "result": "found",
+   "hash": "98b09acae9c1",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "c2dfeccbe1b4",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-30": {
+  "answer": {
+   "result": "found",
+   "hash": "7ef1592b2470",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "bf05b6fe0453",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-31": {
+  "answer": {
+   "result": "found",
+   "hash": "e5d7721b56ae",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "a8307ec9153a",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-32": {
+  "answer": {
+   "result": "found",
+   "hash": "25a815ea6024",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "0e9950614a3f",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-33": {
+  "answer": {
+   "result": "found",
+   "hash": "7e7295587343",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "7f3755678ba9",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-34": {
+  "answer": {
+   "result": "found",
+   "hash": "c9105681dfe2",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "eed0d536cb86",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-35": {
+  "answer": {
+   "result": "found",
+   "hash": "99172e4228b1",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "2b7986e07677",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-36": {
+  "answer": {
+   "result": "found",
+   "hash": "4644bc07ec6d",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "2c091705f044",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-37": {
+  "answer": {
+   "result": "found",
+   "hash": "f92528a2bb43",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "1af7d69e6c21",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-38": {
+  "answer": {
+   "result": "found",
+   "hash": "8479b8ef3032",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "5f80ae1305fd",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-39": {
+  "answer": {
+   "result": "found",
+   "hash": "fd7a5d57fd7e",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "cef6b4f5c4a0",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-40": {
+  "answer": {
+   "result": "found",
+   "hash": "7e0a763a2f1b",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "4d149ea29ce8",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-41": {
+  "answer": {
+   "result": "found",
+   "hash": "1a121b38c3d1",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "abb220528767",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-42": {
+  "answer": {
+   "result": "found",
+   "hash": "7248b9baab72",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "0586b205f503",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-43": {
+  "answer": {
+   "result": "found",
+   "hash": "975a19fde51b",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "20d2dbdf7713",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-44": {
+  "answer": {
+   "result": "found",
+   "hash": "53c32930b07c",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f8feeb8000a8",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-45": {
+  "answer": {
+   "result": "found",
+   "hash": "3e6f60070cb4",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "ccfa2f22afd5",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-46": {
+  "answer": {
+   "result": "found",
+   "hash": "56648fd12c9a",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "e7bd33a15fe3",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-47": {
+  "answer": {
+   "result": "found",
+   "hash": "72ad6ab4a4ea",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "e42df01c8f66",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-48": {
+  "answer": {
+   "result": "found",
+   "hash": "a1afead7e70d",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "8e3fda7f9bf7",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-49": {
+  "answer": {
+   "result": "found",
+   "hash": "22c8d524992e",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "864726c258ec",
+   "date": "2026-12-23"
+  }
+ },
+ "everyday-50": {
+  "answer": {
+   "result": "found",
+   "hash": "c25326bc4283",
+   "date": "2026-12-23"
+  },
+  "why": {
+   "result": "found",
+   "hash": "42af434875fb",
+   "date": "2026-12-23"
+  }
+ }
+}
