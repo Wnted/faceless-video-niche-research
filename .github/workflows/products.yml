@@ -3,7 +3,7 @@ name: products
 on:
   push:
     branches: [main]
-    paths: ["products/**", "scripts/facts/**", "src/quiz_bank.py"]
+    paths: ["products/**", "scripts/facts/**", "src/quiz_bank.py", "data/worksheet_packs.json"]
   schedule: [{cron: "5 4 1 * *"}]
   workflow_dispatch:
 jobs:
@@ -13,7 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q fpdf2 pillow
-      - run: set -o pipefail; python products/build_all.py | tee -a $GITHUB_STEP_SUMMARY
+      - run: pip install -q fpdf2 pillow pypdf pypdfium2 pytest
+      - run: set -o pipefail; python products/build_all.py --check | tee -a $GITHUB_STEP_SUMMARY
+      - run: python -m pytest -q tests/test_products.py
       - uses: actions/upload-artifact@v4
         with: {name: products, path: products/out, retention-days: 90}

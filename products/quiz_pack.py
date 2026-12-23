@@ -1,8 +1,8 @@
 """Payhip/Gumroad product: printable quiz night pack (US Letter PDF) from src/quiz_bank.py.
 
 Run: python products/quiz_pack.py  ->  products/out/quiz-pack/quiz-night.pdf (+ kids, movies-tv, sports), info.json
-Two variants for a Payhip price test: adult pack ($4.99, all bank rounds) and "Kids & Family" (8 rounds, $3.99:
-4 rounds only in this pack from kids_bank.py + 4 easy rounds from the bank).
+Two variants for a Payhip price test: adult pack ($4.99) and "Kids & Family" (8 rounds, $3.99: the rounds of
+kids_bank.py, only in this pack, + easy rounds from the bank). "Opposite of hot?" lists are left out: they are filler.
 Rounds of 10, one page per round, a blank answer sheet, answer key with short explanations at the back.
 """
 import json, random
@@ -15,6 +15,7 @@ from theme_bank import MOVIE_ROUNDS, SPORTS_ROUNDS
 TITLE = "Big Brain Quiz Night"
 D = OUT / "quiz-pack"
 PER = 10
+FILLER = {"opposites"}
 
 
 def rounds():
@@ -25,6 +26,8 @@ def rounds():
         qs = [(f"{q} {a} or {b}?", a if c == "a" else b, why) for q, a, b, c, why in tot[i:i + PER]]
         out.append(("This or That", qs))
     for cat, (tmpl, _, items) in B.LISTFILL.items():
+        if cat in FILLER:
+            continue
         items = sorted(items, key=lambda x: ["easy", "medium", "hard"].index(x[2]) if x[2] in ("easy", "medium", "hard") else 1)
         for i in range(0, len(items) - PER + 1, PER):
             qs = [(tmpl.format(p=p), ans, "") for p, ans, _ in items[i:i + PER]]
@@ -34,10 +37,10 @@ def rounds():
 
 
 def kids_rounds():
-    """8 rounds: the 4 kids-only rounds + easiest opposites (2), baby animals and capitals from the bank."""
+    """8 rounds: the 6 kids-only rounds + the easiest baby animals and capitals from the bank."""
     out = list(KIDS_ROUNDS)
     lvl = {"easy": 0, "medium": 1, "hard": 2}
-    for cat, n in (("opposites", 2), ("baby animals", 1), ("capitals", 1)):
+    for cat, n in (("baby animals", 1), ("capitals", 1)):
         tmpl, _, items = B.LISTFILL[cat]
         items = sorted(items, key=lambda x: lvl.get(x[2], 1))
         for k in range(n):
@@ -81,7 +84,9 @@ def build(rs=None, title=TITLE, fname="quiz-night.pdf", price=4.99, blurb="Print
 
     pdf.add_page(); pdf.set_font("inter", "B", 22); pdf.cell(0, 0.5, "Answer key", **L)
     for n, (name, qs) in enumerate(rs, 1):
-        if pdf.get_y() > 8.6:
+        pdf.set_font("inter", "", 10)
+        lines = sum(1 + int(pdf.get_string_width(f"{i}. {a}  ({why})") / 6.6) for i, (_, a, why) in enumerate(qs, 1))
+        if pdf.get_y() + 0.35 + 0.2 * lines > 10.15:   # a round never runs over to the next page
             pdf.add_page()
         pdf.set_font("inter", "B", 13); pdf.cell(0, 0.35, f"Round {n}: {name}", **L)
         pdf.set_font("inter", "", 10)
