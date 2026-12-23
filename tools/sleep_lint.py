@@ -51,8 +51,9 @@ CHECK_COLS = ["claim_id", "checker", "result", "quote", "before", "note"]
 FIELDS = ["title", "alt_title", "thumb_text", "order", "intro", "intro_visual", "tags", "sources"]
 KINDS = {"number", "date", "superlative", "fact", "quote", "narrative"}
 WORDS, MINUTES, MIN_CHAPTERS, MIN_SOURCES, MIN_CHECKS = (16000, 20000), (110, 135), 12, 12, 80
-# Kokoro at speed 0.85, measured 22 Dec 2026 on 14 lines of episode 002. src/longform_sleep.py picks the voice from the file name.
-WPM = {"bf_emma": 178, "am_michael": 144, "af_heart": 160}   # GAP and SPLIT mirror src/longform_sleep.py
+# Kokoro at speed 0.85. af_heart: the full dry render of 010 (run 51197568130, 113.5 min). The other two: only 14 lines of
+# episode 002, and that sample was 10% too slow for af_heart, so expect up to 10% less. longform_sleep.py picks the voice from the file name.
+WPM = {"bf_emma": 178, "am_michael": 144, "af_heart": 177}   # GAP and SPLIT mirror src/longform_sleep.py
 GAP, SPLIT = 1.4, 110
 SHARED = 8    # words in a row that no two episodes, and no two places in one episode, may share
 SHARED_OLD = 10  # same against the facts and explained scripts
