@@ -65,7 +65,10 @@ visuals: eagle nebula, desert rock pillars
 These pillars are slowly being worn away. Nearby, a group of young, very hot stars pours out strong light and a steady wind of particles. This light and wind gently erode the cloud, the way wind and rain carve tall rocks in a desert. The thickest parts of the cloud resist the longest, and so they are left standing as columns, while the thinner gas around them is blown away.
 
 visuals: pillars of creation, eagle nebula
-At the very tips of the pillars are small, dense knots of gas. Some of these knots are places where new stars are forming, tucked away inside, shielded for now from the light around them. In 2022, the James Webb Space Telescope looked at the pillars again, and in its picture, the dusty columns became softer and more see through, with young red stars glowing like small embers along their edges.
+At the very tips of the pillars are small, dense knots of gas. Some of these knots are places where new stars are forming, tucked away inside, shielded for now from the light around them.
+
+visuals: webb pillars
+In 2022, the James Webb Space Telescope looked at the pillars again, and in its picture, the dusty columns became softer and more see through, with young red stars glowing like small embers along their edges.
 
 visuals: horsehead nebula
 There are dark clouds closer to home as well. In the constellation of Orion, there is a small, dark shape against a glowing red background that looks very much like the head of a horse. It is called the Horsehead Nebula. It is a thick cloud of cold dust and gas, and we see its outline only because there is brighter gas behind it.
@@ -109,8 +112,11 @@ Some young stars send out narrow jets of gas from their poles, shooting out in t
 visuals: protoplanetary disk, asteroid field space
 The disc of gas and dust around a young star is where planets are made. At first, the tiny grains of dust stick together, as fluffy clumps, the way dust gathers into soft balls under a bed. Clumps grow into pebbles, pebbles into larger rocks, and rocks into bodies a few kilometers across. These collide and merge, and over millions of years, a few grow large enough to become planets.
 
-visuals: radio telescope dishes, protoplanetary disk
-In 2014, astronomers used a large group of radio dishes set high in the dry Atacama Desert in Chile to look at a young star called HL Tauri, about four hundred and fifty light years away. The picture showed its disc in fine detail for the first time. It was a set of bright rings with dark gaps between them, like the grooves on an old record. Many astronomers think those gaps may be paths cleared by young planets as they sweep around their star.
+visuals: atacama hl tauri, protoplanetary disk
+In 2014, astronomers used a large group of radio dishes set high in the dry Atacama Desert in Chile to look at a young star called HL Tauri, about four hundred and fifty light years away. The picture showed its disc in fine detail for the first time. It was a set of bright rings with dark gaps between them, like the grooves on an old record.
+
+visuals: protoplanetary disk
+Many astronomers think those gaps may be paths cleared by young planets as they sweep around their star.
 
 visuals: protoplanetary disk, jupiter planet
 In the inner part of a disc, close to the young star, it is warm, and only rock and metal can stay solid. Farther out, beyond a line sometimes called the snow line, it is cold enough for water to freeze into ice. Out there, there is more solid material to build with, and planets can grow larger. This is one reason why, in our own solar system, the small rocky planets lie close to the sun, while the great giants, Jupiter and Saturn, lie farther out.
@@ -287,7 +293,10 @@ visuals: planetary nebula, ring nebula
 As the outer layers of the old star drift away, they form a glowing shell of gas around the hot core that is left behind. The core gives off strong ultraviolet light, which makes the drifting gas glow in beautiful colors: green from oxygen, red from hydrogen and nitrogen, and soft blues.
 
 visuals: planetary nebula, nebula
-These glowing shells are called planetary nebulae. The name is a little misleading, because they have nothing to do with planets. Early astronomers in the eighteenth century, looking through small telescopes, thought these round, glowing objects looked a bit like the discs of planets, and the name stayed.
+These glowing shells are called planetary nebulae. The name is a little misleading, because they have nothing to do with planets.
+
+visuals: round planetary nebula
+Early astronomers in the eighteenth century, looking through small telescopes, thought these round, glowing objects looked a bit like the discs of planets, and the name stayed.
 
 visuals: ring nebula, planetary nebula
 Planetary nebulae come in many shapes. Some are round rings, like the Ring Nebula in the constellation of Lyra. Some look like an hourglass, or a butterfly, or an eye. Their shapes may be caused by the star's spin, by magnetic fields, or by a companion star nearby.
@@ -296,7 +305,10 @@ visuals: helix nebula
 One of the nearest planetary nebulae is the Helix Nebula, in the constellation of Aquarius, about six hundred and fifty light years away. In photographs, it looks like a great glowing eye, blue green at the center and red around the edges. Seen up close with large telescopes, its inner edge is lined with thousands of small knots of gas, like the soft trailing tails of comets, all pointing away from the dying star at the center.
 
 visuals: cat's eye nebula, planetary nebula
-Another is the Cat's Eye Nebula, in the northern constellation of Draco. Pictures of it show layer upon layer of glowing shells, one inside another, like the rings inside a tree. Each ring may mark a time when the old star puffed off another layer of gas, perhaps every few hundred or thousand years, before the final shell was released.
+Another is the Cat's Eye Nebula, in the northern constellation of Draco. Pictures of it show layer upon layer of glowing shells, one inside another, like the rings inside a tree.
+
+visuals: cats eye rings
+Each ring may mark a time when the old star puffed off another layer of gas, perhaps every few hundred or thousand years, before the final shell was released.
 
 visuals: planetary nebula, star field space
 These glowing clouds do not last long, at least not by the standards of stars. After perhaps tens of thousands of years, the gas spreads out and fades into the darkness of space.
@@ -394,7 +406,7 @@ A black hole cannot be seen directly, but it can be noticed by what it does to t
 visuals: black hole merger, water ripples closeup
 Sometimes, two of these dense remains circle each other, slowly spiraling closer, until they merge. When they do, they send out gentle ripples in space itself, called gravitational waves. In September 2015, detectors in the United States picked up such ripples for the first time, from two black holes that had merged more than a billion years ago. In 2017, detectors caught the ripples from two neutron stars colliding, and telescopes around the world saw the light of the collision too. In its glowing debris, astronomers found signs of heavy elements being made, and many scientists think that collisions like this one made a large share of the gold and platinum in the universe, though some suspect that other rare explosions helped too.
 
-visuals: milky way center, black hole
+visuals: milky way center, sagittarius a star
 At the center of our own galaxy, about twenty six thousand light years away, there is a giant black hole called Sagittarius A star. It holds about four million times the mass of our sun. In 2022, astronomers released the first image of it, a soft ring of glowing gas around a dark center.
 
 ## The long future of the night sky

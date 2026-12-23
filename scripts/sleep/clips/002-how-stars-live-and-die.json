@@ -17,23 +17,22 @@
   ],
   "person looking at stars": [
    "pb:31569",
-   "pb:14955",
-   "pb:169951"
+   "pb:169951",
+   "pb:104753"
   ],
   "night sky stars": [
    "pb:18492",
    "pb:183279",
-   "pb:6961",
-   "pb:14955",
    "pb:119213",
-   "pb:2381",
    "pb:6962",
    "pb:281618",
    "pb:174750",
    "pb:232408",
-   "pb:372885",
    "pb:201015",
-   "nasa:jsc2012e051505_alt"
+   "nasa:jsc2012e051505_alt",
+   "pb:10339",
+   "pb:22555",
+   "pb:176986"
   ],
   "star field space": [
    "nasa:GSFC_20171208_Archive_e000282",
@@ -48,7 +47,6 @@
    "nasa:PIA20468",
    "nasa:GSFC_20171208_Archive_e000123",
    "nasa:hubble-uncovering-the-secrets-of-the-quintuplet-cluster_19779352405_o",
-   "pb:2381",
    "pb:18741"
   ],
   "milky way timelapse": [
@@ -62,16 +60,16 @@
   "milky way over mountains": [
    "pb:169951",
    "pb:232408",
-   "pb:283431",
-   "pb:14955"
+   "pb:283431"
   ],
   "star trails": [
-   "pb:141072",
+   "pb:30356",
+   "nasa:jsc2012e039800_alt",
    "nasa:jsc2012e051505_alt",
-   "nasa:jsc2012e039800_alt"
+   "pb:137232"
   ],
   "polaris star trails": [
-   "pb:141072",
+   "pb:137232",
    "nasa:jsc2012e051505_alt"
   ],
   "dust particles dark": [
@@ -257,11 +255,6 @@
    "nasa:PIA07096",
    "pb:197388"
   ],
-  "radio telescope dishes": [
-   "pb:179780",
-   "pb:179775",
-   "pb:60028"
-  ],
   "jupiter planet": [
    "pb:24858",
    "pb:160398",
@@ -348,7 +341,7 @@
    "nasa:PIA04494",
    "pb:29342",
    "nasa:PIA22354",
-   "pb:179780",
+   "nasa:ARC-2007-ACD07-0203-010",
    "nasa:NHQ20261211_admin_0004"
   ],
   "old books library": [
@@ -380,7 +373,8 @@
    "nasa:PIA22354",
    "nasa:PIA20901",
    "nasa:PIA04494",
-   "pb:29342"
+   "pb:29342",
+   "pb:104753"
   ],
   "highway night driving": [
    "pb:1042",
@@ -453,7 +447,6 @@
    "pb:115477",
    "pb:114337",
    "nasa:GSFC_20171208_Archive_e002134",
-   "nasa:GSFC_20171208_Archive_e001552",
    "nasa:PIA03519",
    "nasa:PIA06908",
    "nasa:PIA04609",
@@ -531,9 +524,9 @@
    "pb:150540"
   ],
   "orion constellation": [
+   "nasa:PIA16680",
    "pb:120381",
    "pb:308739",
-   "pb:14955",
    "pb:18492"
   ],
   "rainbow light": [
@@ -544,9 +537,9 @@
    "pb:37713"
   ],
   "big dipper": [
-   "pb:372885",
    "pb:6962",
-   "pb:18492"
+   "pb:18492",
+   "pb:183279"
   ],
   "sirius star": [
    "pb:139105",
@@ -589,6 +582,27 @@
    "nasa:PIA06907",
    "nasa:PIA06910",
    "nasa:PIA06909"
+  ],
+  "webb pillars": [
+   "nasa:GSFC_20171208_Archive_e000357",
+   "nasa:GSFC_20171208_Archive_e000842",
+   "nasa:GSFC_20171208_Archive_e000356"
+  ],
+  "atacama hl tauri": [
+   "nasa:iss074e0791011",
+   "nasa:GSFC_20171208_Archive_e000913"
+  ],
+  "round planetary nebula": [
+   "nasa:GSFC_20171208_Archive_e000675",
+   "nasa:GSFC_20171208_Archive_e001540"
+  ],
+  "cats eye rings": [
+   "nasa:GSFC_20171208_Archive_e001464",
+   "pb:20834"
+  ],
+  "sagittarius a star": [
+   "nasa:0300607",
+   "pb:175324"
   ]
  },
  "clips": {
@@ -662,12 +676,6 @@
    "by": "Relaxing_Guru",
    "page": "https://pixabay.com/videos/id-31569/"
   },
-  "pb:14955": {
-   "url": "https://cdn.pixabay.com/video/2018/03/12/14955-260176883_medium.mp4",
-   "sec": 17,
-   "by": "adege",
-   "page": "https://pixabay.com/videos/id-14955/"
-  },
   "pb:18492": {
    "url": "https://cdn.pixabay.com/video/2018/09/30/18492-292594998_medium.mp4",
    "sec": 10,
@@ -680,23 +688,11 @@
    "by": "TIMETORELAXSCREENSAVER",
    "page": "https://pixabay.com/videos/id-183279/"
   },
-  "pb:6961": {
-   "url": "https://cdn.pixabay.com/video/2016/12/31/6961-197634411_medium.mp4",
-   "sec": 6,
-   "by": "TeeFarm",
-   "page": "https://pixabay.com/videos/id-6961/"
-  },
   "pb:119213": {
    "url": "https://cdn.pixabay.com/video/2022/06/04/119213-717347087_medium.mp4",
    "sec": 13,
    "by": "atsushi1984",
    "page": "https://pixabay.com/videos/id-119213/"
-  },
-  "pb:2381": {
-   "url": "https://cdn.pixabay.com/video/2016/03/05/2381-157901992_medium.mp4",
-   "sec": 25,
-   "by": "TH-DARK-Media",
-   "page": "https://pixabay.com/videos/id-2381/"
   },
   "pb:6962": {
    "url": "https://cdn.pixabay.com/video/2016/12/31/6962-197634410_medium.mp4",
@@ -709,12 +705,6 @@
    "sec": 13,
    "by": "Kanenori",
    "page": "https://pixabay.com/videos/id-232408/"
-  },
-  "pb:372885": {
-   "url": "https://cdn.pixabay.com/video/2026/08/27/372885_medium.mp4",
-   "sec": 28,
-   "by": "Javiermirapeidro",
-   "page": "https://pixabay.com/videos/id-372885/"
   },
   "nasa:jsc2012e051505_alt": {
    "url": "https://images-assets.nasa.gov/image/jsc2012e051505_alt/jsc2012e051505_alt~large.jpg",
@@ -823,12 +813,6 @@
    "sec": 7,
    "by": "Savix99",
    "page": "https://pixabay.com/videos/id-242810/"
-  },
-  "pb:141072": {
-   "url": "https://cdn.pixabay.com/video/2022/11/30/141072-776752929_medium.mp4",
-   "sec": 17,
-   "by": "tramp963",
-   "page": "https://pixabay.com/videos/id-141072/"
   },
   "nasa:jsc2012e039800_alt": {
    "url": "https://images-assets.nasa.gov/image/jsc2012e039800_alt/jsc2012e039800_alt~large.jpg",
@@ -1485,24 +1469,6 @@
    "sec": 29,
    "by": "UniverseUnique",
    "page": "https://pixabay.com/videos/id-197388/"
-  },
-  "pb:179780": {
-   "url": "https://cdn.pixabay.com/video/2023/09/09/179780-862771702_medium.mp4",
-   "sec": 30,
-   "by": "Matthias_Groeneveld",
-   "page": "https://pixabay.com/videos/id-179780/"
-  },
-  "pb:179775": {
-   "url": "https://cdn.pixabay.com/video/2023/09/09/179775-862771690_medium.mp4",
-   "sec": 46,
-   "by": "Matthias_Groeneveld",
-   "page": "https://pixabay.com/videos/id-179775/"
-  },
-  "pb:60028": {
-   "url": "https://cdn.pixabay.com/video/2020/12/22/60028-493952396_medium.mp4",
-   "sec": 29,
-   "by": "Matthias_Groeneveld",
-   "page": "https://pixabay.com/videos/id-60028/"
   },
   "pb:24858": {
    "url": "https://cdn.pixabay.com/video/2019/06/30/24858-346096129_medium.mp4",
@@ -2216,13 +2182,6 @@
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002134",
    "title": "Supernova Remnant W49B"
   },
-  "nasa:GSFC_20171208_Archive_e001552": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001552/GSFC_20171208_Archive_e001552~large.jpg",
-   "sec": 0,
-   "by": "NASA's Goddard Space Flight Center",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001552",
-   "title": "NASA's Fermi Proves Supernova Remnants Produce Cosmic Rays"
-  },
   "nasa:PIA03519": {
    "url": "https://images-assets.nasa.gov/image/PIA03519/PIA03519~large.jpg",
    "sec": 0,
@@ -2622,6 +2581,76 @@
    "page": "https://images.nasa.gov/details/PIA06909",
    "title": "Kepler Supernova Remnant: A View from Hubble Space Telescope",
    "by": "NASA/ESA/Johns Hopkins University"
+  },
+  "pb:10339": {
+   "url": "https://cdn.pixabay.com/video/2017/06/28/10339-865412856_medium.mp4",
+   "sec": 13,
+   "by": "5239640",
+   "page": "https://pixabay.com/videos/id-10339/"
+  },
+  "nasa:GSFC_20171208_Archive_e000913": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000913/GSFC_20171208_Archive_e000913~large.jpg",
+   "sec": 0,
+   "by": "GSFC",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000913",
+   "title": "Hubble Catches Jets, Bubbles, Bursts of Light in Taurus"
+  },
+  "pb:137232": {
+   "url": "https://cdn.pixabay.com/video/2022/10/31/137232-766326149_medium.mp4",
+   "sec": 26,
+   "by": "ali_kizildag",
+   "page": "https://pixabay.com/videos/id-137232/"
+  },
+  "pb:176986": {
+   "url": "https://cdn.pixabay.com/video/2023/08/20/176986-856259237_medium.mp4",
+   "sec": 6,
+   "by": "BlenderTimer",
+   "page": "https://pixabay.com/videos/id-176986/"
+  },
+  "nasa:ARC-2007-ACD07-0203-010": {
+   "url": "https://images-assets.nasa.gov/image/ARC-2007-ACD07-0203-010/ARC-2007-ACD07-0203-010~large.jpg",
+   "sec": 0,
+   "by": "John Schultz",
+   "page": "https://images.nasa.gov/details/ARC-2007-ACD07-0203-010",
+   "title": "ARC-2007-ACD07-0203-010"
+  },
+  "nasa:iss074e0791011": {
+   "url": "https://images-assets.nasa.gov/image/iss074e0791011/iss074e0791011~large.jpg",
+   "sec": 0,
+   "by": "JSC",
+   "page": "https://images.nasa.gov/details/iss074e0791011",
+   "title": "Laguna Verde sits in Chile’s northern Atacama Region in the Andes Mountains"
+  },
+  "pb:104753": {
+   "url": "https://cdn.pixabay.com/video/2022/01/17/104753-667912746_medium.mp4",
+   "sec": 8,
+   "by": "Tolmachev_Alexander",
+   "page": "https://pixabay.com/videos/id-104753/"
+  },
+  "pb:175324": {
+   "url": "https://cdn.pixabay.com/video/2023/08/09/175324-853193720_medium.mp4",
+   "sec": 14,
+   "by": "olenchic",
+   "page": "https://pixabay.com/videos/id-175324/"
+  },
+  "pb:30356": {
+   "url": "https://cdn.pixabay.com/video/2019/12/19/30356-380729027_medium.mp4",
+   "sec": 7,
+   "by": "llz502374737",
+   "page": "https://pixabay.com/videos/id-30356/"
+  },
+  "pb:22555": {
+   "url": "https://cdn.pixabay.com/video/2019/04/03/22555-328624767_medium.mp4",
+   "sec": 17,
+   "by": "adege",
+   "page": "https://pixabay.com/videos/id-22555/"
+  },
+  "nasa:0300607": {
+   "url": "https://images-assets.nasa.gov/image/0300607/0300607~large.jpg",
+   "sec": 0,
+   "by": "MSFC",
+   "page": "https://images.nasa.gov/details/0300607",
+   "title": "History of Chandra X-Ray Observatory"
   }
  },
  "avoid": [
