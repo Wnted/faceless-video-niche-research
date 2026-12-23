@@ -436,7 +436,7 @@ class Painter:
             d.rounded_rectangle((w, 40, w + 170, 86), 23, fill=col); d.text((w + 85, 63), c["difficulty"].upper(), font=R.font("Black", 28), fill=INK, anchor="mm")
             for i in range(self.N): d.ellipse((1872 - (self.N - i) * 36, 52, 1872 - (self.N - i) * 36 + 22, 74), fill=BRASS if i <= seg["idx"] else (52, 74, 80))
         else:
-            t = "WHO DID IT?" if seg["kind"] == "think" else who(c).upper(); size = next((q for q in range(76, 59, -2) if R.font("Black", q).getlength(t) <= 960), 76)  # one line if it fits
+            t = "WHO DID IT?" if seg["kind"] == "think" else who(c).upper(); size = next((q for q in range(76, 55, -2) if R.font("Black", q).getlength(t) <= 960), 76)  # one line if it fits
             text_box(d, (60, 150, 870 if seg["kind"] == "think" else 1020, 296), t, "Black", size, BRASS, 2, min_size=50, gap=1.06)
 
     def caption(self, im, text, color=(255, 255, 255), box=None):
@@ -548,7 +548,7 @@ class Painter:
         if kd == "intro":  # the light moves over the six exhibits
             i = int(T / 0.6) % len(seg["cases"]); x, y = 330 + (i % 3) * 430, 180 + (i // 3) * 385; ImageDraw.Draw(im).rounded_rectangle((x + 14, y, x + 356, y + 304), 16, outline=RED, width=10)
         if kd in ("hook", "title", "story", "fact"):
-            x, y, s = self.case_pos(); e = exhibit(seg["case"]["id"], int(s * 0.68)); im.paste(e, (int(x + s * 0.16), int(y + s * 0.075 + 9 * math.sin(T * 1.7) - (0 if k.long else 110 * (1 - A.ease_out_back(A.prog(T, 0, 0.6)))))), e)
+            x, y, s = self.case_pos(); e = exhibit(seg["case"]["id"], int(s * 0.68)); im.paste(e, (int(x + s * 0.16), int(y + s * 0.075 + 9 * math.sin(T * 1.7) - (0 if k.long else 50 * (1 - A.ease_out_back(A.prog(T, 0, 0.6)))))), e)
         if kd == "step" and state and lt < seg["at"] + 0.7:  # new matches pulse once
             d = ImageDraw.Draw(im); g = int(26 * (1 - A.prog(lt, seg["at"], 0.7)))
             for s, x in seg["new"]:
