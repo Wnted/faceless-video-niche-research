@@ -199,7 +199,7 @@ The first thing anyone notices is the blue. About seventy-one percent of the Ear
 
 On the seventh of December, nineteen seventy-two, three men on their way to the Moon looked back and took a photograph of it. They were the crew of Apollo Seventeen, and the Sun was behind them, so the whole face was lit. You can see nearly all the coast of Africa in the picture, and the Mediterranean, and at the bottom the white of the Antarctic ice. The photograph is known as the Blue Marble, and there is a good chance you have seen it.
 
-These days a camera does that job without anyone on board. It rides on a satellite called DSCOVR, a million miles from here, on the sunward side, at a place where the pull of the Earth and the pull of the Sun balance out. From there it always looks at noon. It takes a new picture of the full sunlit Earth every hour or two, and the pictures are put up for everyone to see. Somewhere in the ones from today there is a cloud that passed over your house.
+Many years later a camera was sent out to do that job without anyone on board. It rode on a satellite called DSCOVR, a million miles from here, on the sunward side, at a place where the pull of the Earth and the pull of the Sun balance out. From there it always looked at noon. It took a new picture of the full sunlit Earth every hour or two, and the pictures were put up for everyone to see. There are a great many of them by now, and somewhere among them there must be a cloud that passed over your house.
 
 We drift around to the night side. Here the continents are drawn in light. The coasts are bright, and the rivers have beads along them, and the deserts and the high mountains are dark. Somewhere down there is a window with a lamp behind it, or a phone lying face down on a table, and you.
 
@@ -353,7 +353,7 @@ You notice the size slowly. At first Jupiter is a disk the width of a coin, then
 
 And it is turning so quickly that you can see it move. A day on Jupiter lasts a little under ten hours. A cloud that is just coming into the light on the left will be across the middle and gone again before a night's sleep is over. The striped clouds are pulled out long and thin by the speed of it.
 
-A year is another matter. Jupiter needs almost twelve of ours to go around the Sun. If you lived on one of its moons, and counted by sunrises seen from the cloud tops, there would be more than ten thousand days in every year. There would be no summer to look forward to, as Jupiter stands nearly straight up, leaning only about three degrees.
+A year is another matter. Jupiter needs almost twelve of ours to go around the Sun. If you lived up among the cloud tops, and counted by sunrises, there would be more than ten thousand days in every year. There would be no summer to look forward to, as Jupiter stands nearly straight up, leaning only about three degrees.
 
 What we are looking at is all weather. There is no ground here, no coast, nothing to stand on. Jupiter is mostly hydrogen and helium, the same simple stuff that the Sun is made from, and the colors belong to a thin skin of cloud on top. The pale stripes are called zones, and the darker, browner ones are called belts. The winds in them blow in opposite directions, one stripe to the east and the next to the west, and where they rub together the edges curl into scallops and feathers and long, slow braids.
 
@@ -395,7 +395,7 @@ We come up again gently, through the black, and the brown, and the long hanging 
 ## Four Sparks in a Row
 visuals: Galilean moons Galileo spacecraft montage, Io Jupiter Voyager, Europa surface Galileo, Ganymede Juno image, Callisto Voyager, Jupiter rings Galileo image, Europa Clipper illustration
 
-Jupiter does not travel alone. By the summer of twenty twenty-six it had a hundred and fifteen moons that had been officially recognised, and there will certainly be others. Most are small, only a few miles across, and go around a long way out. But there are four that could pass for planets.
+Jupiter does not travel alone. By the summer of twenty twenty-six it had more than a hundred moons that had been officially recognised, and there will certainly be others. Most are small, only a few miles across, and go around a long way out. But there are four that could pass for planets.
 
 They were first seen in sixteen ten. Galileo had made himself a telescope, and pointed it at Jupiter, and saw little stars lined up beside it. On other nights the little stars had changed their places. They were going around Jupiter. At that time most people believed that everything in the sky went around the Earth, and here, plainly, were four things that did not. It must have been a strange walk home.
 
@@ -608,8 +608,8 @@ And between the white one and the red one there is a blue one. That is where you
 
 We go back a good deal faster than we came. It is always shorter, going home. The planets go by on either side like stations in the night, with their lamps lit and nobody on the platform. The ice goes past, and the stripes, and the long empty mile after mile of rubble. The Sun grows a shape again, and then a warmth. The blue light opens into a ball with white on it. We come down on the dark side, over the sea, and over the coast with its beads of light. Then it is your own town, and your own street, and your own window.
 
-There is one more thing about the sunlight. All the while we have been on our way home, it has been going out. The light that left the Sun as we set out has long since passed the Earth and Mars and Jupiter. By now it is somewhere out beyond Saturn, and it will come to Neptune later on, while you are asleep. It does not need us to keep it company. It knows the road.
+There is one more thing about the sunlight. All the while we have been on our way home, it has been going out. The light that left the Sun as we set out has long since passed the Earth and Mars and Jupiter. By now it is somewhere out beyond Saturn, and it will come to Neptune later on, while you are asleep. It does not need us to keep it company, and it will not have noticed that we turned back.
 
 And the light that will come through your curtains in the morning has not even started out. It is still in the Sun. It will leave about eight minutes before you see it, and come straight here, past the grey world and the white one, and land on the wall.
 
-There is nothing you need to do about it. The planets will keep to their paths tonight, all eight of them, just as they did last night. The house is quiet. The chair is in its place. Good night.
+The planets will keep to their paths tonight, all eight of them, just as they did last night. The house is quiet. The chair is in its place. We are back where we started, and the trip is over, and you are already lying down.

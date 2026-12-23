@@ -141,7 +141,7 @@ Can any of them be found again? In twenty fourteen, a group led by an astronomer
 
 One star passed both tests. It has a plain catalog name, H D one six two eight two six. It is a hundred and ten light years away, in the constellation Hercules, not far in the sky from the bright star Vega. It is about fifteen percent heavier than the Sun. You cannot quite see it with your eyes alone, but a small pair of binoculars will show it.
 
-Family resemblance is not proof, and other astronomers may yet decide that the match is only a likeness. But it is a pleasant thought to take outside on a summer evening. That faint point, just there, may have shared a cradle with the Sun.
+Family resemblance is not proof, and other astronomers have since doubted that this one is a relation at all. But it is a pleasant thought to take outside on a summer evening. That faint point, just there, may have shared a cradle with the Sun.
 
 There is another surprise in the family history. The Sun does not seem to have been born in this neighborhood at all.
 
@@ -201,7 +201,7 @@ Children run, and so did the Sun. Today it turns on its axis at a stately pace, 
 
 We know this mostly from watching other people's children. There are stars in the sky that weigh about what the Sun weighs, but are far younger, and nearly all of them are quick on their feet.
 
-A good example is a star called Kappa Ceti, in the constellation of the whale. It is about thirty light years away, and you can see it without a telescope if the night is dark. It is thought to be somewhere between four hundred and six hundred million years old. On our small calendar, that is a child of four, or five, or six. It goes around once in about nine days.
+A good example is a star called Kappa Ceti, in the constellation of the whale. It is about thirty light years away, and you can see it without a telescope if the night is dark. It is thought to be something like six hundred million years old, though the estimates do not agree. On our small calendar, that is a child of about six. It goes around once in about nine days.
 
 A spinning star makes trouble for itself. The gas in its outer layers churns and turns, and the gas carries electric charge, and so the whole thing behaves like a dynamo. The faster the spin, the stronger the magnetism. And magnetism in a star is like static in a woolen blanket. It builds and builds, and then it snaps.
 
@@ -683,7 +683,7 @@ This was worked out on paper about fifty years before anybody could check it. Th
 
 The astronomers reckoned that the Sun will get to this point about ten billion years from now. It will be a crystal sphere, about as large as the Earth, with a faint glow coming out of it. There is no one to see it by then, as far as we know. But I am glad to have been told.
 
-The sky around it will have altered, too. The galaxy may have joined with its neighbor in Andromeda, or it may not. Astronomers used to be sure of it, and now they put the chance at about even. The constellations will have come undone long ago. There will be other stars, new ones, with worlds of their own, and other mornings going on.
+The sky around it will have altered, too. The galaxy may have joined with its neighbor in Andromeda, or it may not. Astronomers used to be sure of it. Then a study in twenty twenty-five put the chance at about even, and they have not finished arguing. The constellations will have come undone long ago. There will be other stars, new ones, with worlds of their own, and other mornings going on.
 
 And the small white light grows yellow, and the yellow light grows orange, and the orange grows red.
 
@@ -701,6 +701,6 @@ It is tonight. The Sun is forty-six. It is on the other side of the world just n
 
 Some of the light that will come through your window in the morning has already been on its way for a hundred thousand years. It has come nearly all of that distance. It is close to the surface now. A little before dawn it will come out into the clear, and then it will have only eight minutes left to go.
 
-You do not need to wait up for it. It knows the way.
+You do not need to wait up for it. It will be there on the windowsill when you wake.
 
 Good night.

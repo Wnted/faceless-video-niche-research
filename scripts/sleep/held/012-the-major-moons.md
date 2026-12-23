@@ -32,7 +32,7 @@ visuals: Full Moon Lunar Reconnaissance Orbiter, Mare Tranquillitatis LRO image,
 
 Pull back the curtain, if the sky is clear, and there is the first address on our list. It needs no telescope. It has been in the window all your life, and because of that it is easy to forget that it is a place, with hills you could climb and ground that would take the print of your shoe.
 
-Before we go, a word about the notebook. The planets and Pluto have, as of the autumn of twenty twenty-six, four hundred and sixty-one moons that have been officially recognized. We could not visit them all in a night, and many are only rubble with a number. So the list has been cut to the large and the peculiar. One moon, one evening, one line written down before we leave.
+Before we go, a word about the notebook. The planets and Pluto have, as of the autumn of twenty twenty-six, well over four hundred moons that have been officially recognized. We could not visit them all in a night, and many are only rubble with a number. So the list has been cut to the large and the peculiar. One moon, one evening, one line written down before we leave.
 
 The Moon keeps an average distance from us of a little under two hundred and thirty-nine thousand miles. It is less than a third as wide as the Earth. It takes a little over twenty-seven days to go around us, and it turns once in just the same time, so the same gray face is always toward the window. Everyone who has ever looked up has seen that face, and nobody on the ground has seen the other.
 
@@ -280,7 +280,7 @@ So there is an ocean here, and this time it is more than probable. The ice shell
 
 It is salt water. In grains of it that Cassini had collected years before, chemists later found phosphorus, which every living thing on Earth requires. It was at least a hundred times as concentrated, by their reckoning, as in our own seas. I would not want to make too much of this. Nobody has found anything alive. All that can be said is that beneath your chair there is water, and salt, and warmth, and useful chemistry, in the dark, and that it has been left undisturbed.
 
-Warm is a matter of opinion, of course. Along the stripes it has been measured at two hundred and sixty-one degrees below zero. That is a good forty degrees milder than the plain around it, and by local standards it is practically a hearth.
+Warm is a matter of opinion, of course. At the warmest spot that Cassini found, down in one of the stripes, it was about a hundred and twenty degrees below zero. The plain round about is a good hundred and eighty degrees colder, so by local standards it is practically a hearth.
 
 In more recent years the Webb telescope looked this way from its place near the Earth. The moon was no more than a single speck in the picture, but the water around it spread for more than six thousand miles. That is about twenty times the width of the moon itself. It is pouring out seventy-nine gallons every second, which would fill an Olympic swimming pool in a couple of hours. About a third of it stays near the orbit in a great soft wreath, and the rest wanders off among the rings and the other moons. So whatever moon we go to next, a little of Enceladus will have got there first.
 
@@ -662,5 +662,3 @@ You need not get up to look. It will be there tomorrow, a hair farther off, and 
 So close the notebook. The pencil can go inside it, to keep the place. Put it down somewhere within reach, or let it slide, and never mind where it lands.
 
 The house is still. The light is on the floor. All the moons are out, going around in the dark, each at its own pace, and there is nothing whatever that you have to do about it.
-
-Good night.

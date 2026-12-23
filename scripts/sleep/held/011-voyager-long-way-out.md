@@ -656,7 +656,7 @@ That is around a hundred and seventy times as far as the Sun is from us. Sunligh
 
 The people who had been waiting for the day were glad, and were also worried, both at once. They sat down with what they had. It appeared that a list of settings in one of the computers had become muddled. They worked out how to put the settings right, and sent the correction out. It took one day to arrive. Then they waited while the answer spent another day on its way home.
 
-On the eighth of December it began to talk again. First came the plain engineering numbers, how warm it was, how much power it had, how it was holding itself. On the seventeenth they asked it to send its science once more. On the nineteenth, the first of it reached the ground. The scientists are still looking for the reason behind it all. There are clocks on board that no longer quite agree with each other, and they plan to set those right early in the new year.
+On the eighth of December it began to talk again. First came the plain engineering numbers, how warm it was, how much power it had, how it was holding itself. On the seventeenth they asked it to send its science once more. A few days later, the first of it reached the ground. The scientists are still looking for the reason behind it all. There are clocks on board that no longer quite agree with each other, and they plan to set those right early in the new year.
 
 So as this is written it is awake, and it is listening, and it is telling us about the gas between the stars. You may hear this in some later year. By then things may have changed. NASA has said that at least one instrument might be kept going into the twenty thirties, if nothing unexpected happens. But unexpected things do happen, and they are careful to say that also.
 

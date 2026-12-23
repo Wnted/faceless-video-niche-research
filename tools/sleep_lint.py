@@ -8,7 +8,10 @@
     python tools/sleep_lint.py --final --allow-excerpts   # accept rows read only as search excerpts (said loudly)
 Exit 0 = pass, 1 = errors, 2 = bad arguments.
 
-SCRIPT  scripts/sleep/<nnn-slug>.md
+HELD    scripts/sleep/held/ is where a finished script waits for its pictures. longform_sleep.py only looks at scripts/sleep/*.md,
+        so nothing in held/ can be uploaded. Move the .md up one folder in the same commit that adds its pins, never before:
+        a 010+ script in scripts/sleep without enough pins fails here and in tests/test_sleep_lint.py.
+SCRIPT  scripts/sleep/held/<nnn-slug>.md, later scripts/sleep/<nnn-slug>.md
     # Episode Title
     title: Concrete promise | {length} Space Documentary for Sleep     keep {length} as is, the renderer fills in "2 Hour"
     alt_title: a second, different promise in the same shape
@@ -58,6 +61,7 @@ GAP, SPLIT = 1.4, 110
 SHARED = 8    # words in a row that no two episodes, and no two places in one episode, may share
 SHARED_OLD = 10  # same against the facts and explained scripts
 MAX_SENT, NARRATIVE_MAX = 40, 0.20
+PINNED_MIN = 0.85  # share of an episode's visuals with a reviewed clip before it may leave held/ (same bar as clip-pinning-pass)
 HOSTS = ("nasa.gov", "esa.int", "usgs.gov", "noaa.gov", "stsci.edu", "hubblesite.org", "webbtelescope.org", "eso.org",
          "noirlab.edu", "nrao.edu", "iau.org", "caltech.edu", "jhuapl.edu", "swri.org", "si.edu", "jaxa.jp", "isas.jaxa.jp",
          "esahubble.org", "esawebb.org", "cosmos.esa.int", "doi.org", "nature.com", "science.org", "arxiv.org",
@@ -107,7 +111,7 @@ def parse(path):
         ln = norm(raw)
         if not ln: continue
         if ln.startswith("## "):
-            cur = {"n": len(ep["chapters"]) + 1, "title": ln[3:].strip(), "visuals": None, "paras": []}
+            cur = {"n": len(ep["chapters"]) + 1, "title": ln[3:].strip(), "visuals": None, "clips": False, "paras": []}
             ep["chapters"].append(cur)
         elif cur is None:
             m = re.match(r"([a-z_]+):\s*(.*)$", ln)
@@ -117,7 +121,8 @@ def parse(path):
             else: ep["stray"].append((n, ln))
         elif ln.lower().startswith("visuals:"):
             cur["visuals"] = (cur["visuals"] or []) + [v.strip() for v in ln.split(":", 1)[1].split(",") if v.strip()]
-        elif not re.match(r"clips:", ln, re.I):
+        elif re.match(r"clips:", ln, re.I): cur["clips"] = bool(ln.split(":", 1)[1].strip())
+        else:
             cur["paras"].append(ln)
     return ep
 
@@ -199,6 +204,22 @@ def good_host(url):
     p = urlparse(url); h = (p.hostname or "").lower()
     return p.scheme == "https" and len(p.path + p.query) > 1 and (any(h == x or h.endswith("." + x) for x in HOSTS)
                                     or h.endswith((".edu", ".gov", ".ac.uk")))
+
+
+def unpinned(ep, sleep_dir):
+    """Visuals (chapter, term) without a reviewed clip: no pin in clips/<id>.json and no 'clips:' line in the chapter."""
+    p = sleep_dir / "clips" / f"{ep['id']}.json"
+    pins = {k.lower() for k, v in json.loads(p.read_text(encoding="utf-8")).get("pins", {}).items() if v} if p.exists() else set()
+    return [(c["n"], v) for c in ep["chapters"] if not c["clips"] for v in c["visuals"] or [] if v.lower() not in pins]
+
+
+def lint_pins(ep, sleep_dir, err):
+    """The upload gate: a script the picker can see must have its pictures chosen by hand."""
+    total = sum(len(c["visuals"] or []) for c in ep["chapters"]); left = unpinned(ep, sleep_dir)
+    done = 1 - len(left) / max(1, total)
+    if ep["path"].parent.name != "held" and done < PINNED_MIN:
+        err(f"only {done:.0%} of its visuals are pinned (need {PINNED_MIN:.0%}), so the picker would upload stock-search pictures: move it to scripts/sleep/held")
+    return f"pictures {done:.0%} pinned" + (", held back from upload" if ep["path"].parent.name == "held" else "")
 
 
 def lint_script(ep, err, warn, soft):
@@ -357,7 +378,8 @@ def main(argv=None, root=ROOT):
     ap.add_argument("ids", nargs="*", help="episode numbers, e.g. 010 (default: every 010+ file)")
     for f in ("draft", "final", "missing", "stub", "allow-excerpts"): ap.add_argument("--" + f, action="store_true")
     a = ap.parse_args(argv)
-    files = sorted((root / "scripts/sleep").glob("[0-9][0-9][0-9]-*.md"))
+    home = root / "scripts/sleep"
+    files = sorted([*home.glob("[0-9][0-9][0-9]-*.md"), *(home / "held").glob("[0-9][0-9][0-9]-*.md")], key=lambda p: p.name)
     pick = [p for p in files if (p.stem[:3] in a.ids or p.stem in a.ids if a.ids else p.stem[:3] >= "010")]
     if not pick or any(not any(i in (p.stem, p.stem[:3]) for p in pick) for i in a.ids):
         print("no such episode in scripts/sleep:", " ".join(a.ids) or "010+"); return 2
@@ -381,7 +403,7 @@ def main(argv=None, root=ROOT):
             if a.missing: print(f"{p.stem}: {len(gaps)} sentences with an unsourced number, date or superlative")
             bad += bool(gaps) and a.missing
             continue
-        info = [lint_script(ep, err, warn, soft)]
+        info = [lint_script(ep, err, warn, soft), lint_pins(ep, home, err)]
         lint_repeats(ep, [o for q, o in eps.items() if q != p], old, err)
         info.append(lint_sources(ep, rows, err, soft, a.allow_excerpts, a.final))
         if gaps: soft(f"{len(gaps)} sentences hold a number, date or superlative without a row (list them with --missing)")

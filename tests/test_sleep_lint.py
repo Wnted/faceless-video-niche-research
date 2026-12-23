@@ -1,5 +1,5 @@
 """tools/sleep_lint.py: a clean 2-hour episode passes, and each rule catches its own fault."""
-import random, sys
+import json, random, sys
 from pathlib import Path
 import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -27,11 +27,11 @@ def make(root, num="010", seed=1, edit=None, head=None, rows=(), final=True):
          "intro": f"Tonight we {SY[seed]} leave. We {SY[seed + 9]} go slowly.", "intro_visual": "Earth from orbit",
          "tags": "a, b, c, d, e", "sources": "".join(f"\n- NASA {i}: {URL % i}" for i in range(12))}
     h.update(head or {})
-    d = root / "scripts/sleep"; (d / "sources").mkdir(parents=True, exist_ok=True)
+    d = root / "scripts/sleep"; (d / "sources").mkdir(parents=True, exist_ok=True); (d / "held").mkdir(exist_ok=True)
     md = "# T\n" + "".join(f"{k}: {v}\n" for k, v in h.items() if v is not None)
     for t, ps in chs:
         md += f"\n## {t}\nvisuals: {', '.join(f'Io view {chr(97 + i)}' for i in range(6))}\n\n" + "\n\n".join(ps) + "\n"
-    (d / f"{num}-x.md").write_text(md)
+    (d / "held" / f"{num}-x.md").write_text(md)
     tab = [[f"{num}-c01-01", "1", "found in sixteen ten", "date", "NASA 0", URL % 0, "Discovered January 1610", "opened"]]
     tab += [[f"{num}-c01-{i + 2:02d}", "1", chs[0][1][1 + i // 5].split(". ")[i % 5].rstrip("."), "fact", "NASA", URL % (i % 12), "source says so", "opened"] for i in range(80)]
     tab += list(rows)
@@ -122,3 +122,31 @@ def test_old_episodes_share_nothing():
     eps = [S.parse(p) for p in sorted((root / "scripts/sleep").glob("00*.md"))]
     g = [set(S.grams(e, S.SHARED)) for e in eps]
     assert not any(g[i] & g[j] for i in range(len(g)) for j in range(i))
+
+
+def test_unpinned_script_fails_outside_held(tmp_path, capsys):
+    d = make(tmp_path); code, out = run(tmp_path, capsys, "010")
+    assert code == 0 and "held back from upload" in out
+    (d / "held/010-x.md").rename(d / "010-x.md"); code, out = run(tmp_path, capsys, "010")
+    assert code == 1 and "only 0% of its visuals are pinned" in out
+    (d / "clips").mkdir()
+    (d / "clips/010-x.json").write_text(json.dumps({"pins": {f"Io view {chr(97 + i)}": ["nasa:x"] for i in range(5)}}))
+    assert run(tmp_path, capsys, "010")[0] == 1  # 5 of 6 terms = 83%
+    (d / "clips/010-x.json").write_text(json.dumps({"pins": {f"Io view {chr(97 + i)}": ["nasa:x"] for i in range(6)}}))
+    assert run(tmp_path, capsys, "010")[0] == 0
+
+
+def test_real_queue_has_no_unpinned_space_episode():
+    """The gate for the live upload queue: longform_sleep.py uploads whatever 010+ script lies directly in scripts/sleep."""
+    home = S.ROOT / "scripts/sleep"; errs = []
+    for p in home.glob("0[1-9][0-9]-*.md"): S.lint_pins(S.parse(p), home, lambda m, p=p: errs.append(f"{p.name}: {m}"))
+    assert not errs
+
+
+def test_picker_does_not_see_held_scripts():
+    sys.path.insert(0, str(S.ROOT / "src"))
+    import longform_sleep as L
+    held = {p.stem for p in (S.ROOT / "scripts/sleep/held").glob("*.md")}
+    assert not held & {p.stem for p in L.SLEEP_DIR.glob("*.md")}
+    ep = L.next_episode()
+    assert ep is None or ep["id"] not in held
