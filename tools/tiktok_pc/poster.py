@@ -46,7 +46,7 @@ def log(msg):
         f.write(line + "\n")
 
 
-def report(msg, picture=None):
+def report(msg, picture=None, extra=()):
     """Log it, and push the last lines (and a picture) to the private vault so the cloud chat can see how it goes."""
     log(msg)
     if not (VAULT / ".git").exists():
@@ -61,6 +61,7 @@ def report(msg, picture=None):
         if picture and Path(picture).exists():
             files.append(str(Path(STATUS).with_name("TIKTOK-" + Path(picture).name).as_posix()))
             (VAULT / files[1]).write_bytes(Path(picture).read_bytes())
+        files += extra   # other notes in the vault that this run already wrote
         git("add", "--", *files)
         git("commit", "-q", "-m", "tiktok poster status", "--", *files)
         for _ in range(3):
@@ -380,7 +381,8 @@ def main():
 if __name__ == "__main__":
     rc = main()
     if len(sys.argv) == 1 and rc in (0, 1):   # the scheduled run: also bring the profile up to date, once
-        import look, profile_page
+        import look, profile_page, saved
         profile_page.run(sys.modules["__main__"], Path(__file__).resolve().parents[2])
         look.run(sys.modules["__main__"])
+        saved.run(sys.modules["__main__"], profile_page.KIT["handle"])
     sys.exit(rc)
