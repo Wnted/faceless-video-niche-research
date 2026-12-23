@@ -141,7 +141,8 @@ class Clips:
     for the cut first); a term without pins, or whose pins all fail to download, falls back to the stock search, which skips
     `avoid` and the clips this episode already showed. log = every cut's term and clip id.
     A NASA clip may also carry "frame": {} (how the picture is laid out: "crop" [x0, y0, x1, y1] as shares of the picture, "fit" pad or
-    cover, "focus", "grow", see nasa_media.frame_picture), so a planet on a black sky stays whole; "concept": true (puts the
+    cover, "focus", "grow", see nasa_media.frame_picture, and "lift", a gamma over 1 for a dim picture that GRADE would turn black), so a
+    planet on a black sky stays whole and visible; "concept": true (puts the
     "Artist's concept" plate on it); and "video": true with "start" and "sec" for an approved stretch of a NASA video."""
     def __init__(self, episode, tmp, search=None):
         p = SLEEP_DIR / "clips" / f"{episode}.json"
@@ -188,6 +189,7 @@ class Clips:
         if f.get("crop"):
             x0, y0, x1, y1 = f["crop"]; im = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
         im = N.frame_picture(im, 1920, 1080, f, over=1.0)
+        if f.get("lift"): im = im.point([round(255 * (v / 255) ** (1 / f["lift"])) for v in range(256)] * 3)
         if m.get("concept"):
             lab = N.label_layer(1920, 1080); im.paste(lab, (0, 0), lab)
         im.save(jpg, "JPEG", quality=95)

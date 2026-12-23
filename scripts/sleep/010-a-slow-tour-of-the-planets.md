@@ -32,6 +32,8 @@ sources:
 
 
 
+
+
 ## The Lamp in the Middle
 visuals: SDO whole Sun in ultraviolet light
 
@@ -160,7 +162,7 @@ visuals: Milky Way seen from Earth orbit
 
 Between Mercury and the next planet there are about thirty million miles, and nothing much in them. This is a good time to talk about how empty the road is. On most drawings of the solar system the planets are shown close together, like beads on a string, because otherwise they would not fit on the page. The real thing is almost entirely gap. You could sail from one world to another a thousand times and never see a third.
 
-visuals: Venus and the Moon at dusk
+visuals: Venus and a dusk sky
 
 But there is one light ahead that keeps growing. It is steady and white, and it is brighter than any star. We know it well from home. People see it in the west after sunset, or in the east before sunrise, and sometimes take it for an airplane with its landing lights on. It is Venus.
 
