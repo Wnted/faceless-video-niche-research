@@ -16,17 +16,26 @@ and after "credit:", "courtesy of" or "image by" in the caption, has to be on th
 What a program cannot check is a person's or reviewer's job: the caption names the right object, no recognisable people, no logos
 in the picture itself.
 
-RULES ARE PROVISIONAL: they follow search excerpts of NASA's media usage page. Nobody has opened that page yet
-(https://www.nasa.gov/nasa-brand-center/images-and-media/). Read it before the first id is listed.
-
-STATUS 2026-12-23: the list is EMPTY, so every nasa: spec is refused and stock search is used. The assets still have to be
-picked from NASA's own captions and pictures; NASA's hosts are not reachable from the cloud session that wrote this.
+RULES, from NASA's page "Images and Media", opened and read 23 Dec 2026 (page last updated 27 Oct 2026):
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+  - NASA content "generally" is "not subject to copyright in the United States" and "can be generally used editorially within
+    published works that are not promotional in nature". So: only to show what the line is about, never in an ad, a product or a thumbnail
+    (cover art and promotional content may need clearance when a logo or a NASA employee is in it).
+  - "NASA should be acknowledged as the source of the material": the credit line of the description. Nothing may suggest that NASA endorses us.
+  - Copyright-protected pictures of others are marked with the owner's name and are not ours to use: THIRD, OTHERS and stranger() below.
+  - The insignia, logotype and identifiers "are not in the public domain", and the insignia may not appear with AI-made imagery: INSIGNIA.
+  - A person who can be identified may have to give permission for commercial use, also in a space suit, when a name tag or
+    "the historical context of the photo" gives the name away. So nobody recognisable is listed, and a caption that speaks of people
+    needs "people_ok_because": what the reviewer saw (PEOPLE).
+  - An AI product may state that it includes NASA material, but not "according to NASA" for what the AI wrote. That is a rule for the
+    scripts, no program here checks it.
 
 ENTRY  {"title", "shows" (one line, what it really shows), "credit", "center", "caption" (NASA's full text), "file" (url on
 images-assets.nasa.gov), "media_type": image|video, "orientation": landscape|portrait|square, "w", "h", "is_artist_concept": true|false,
  optional: "group", "focus": [x, y] 0-1 (what a crop keeps), "fit": pad|cover, "grow",
  "not_concept_because" (the caption has a word like "simulated", but this is a real picture: say why),
  "rights_ok_because" (an unknown name in the credit or caption, for example the astronomers of a Hubble picture: say what was checked),
+ "people_ok_because" (the caption speaks of astronauts, a crew or a spacewalk: say what is really in the picture),
  videos: "start", "length" (approved seconds)}
 
   python src/nasa_media.py check   every listed entry against problem()
@@ -47,7 +56,7 @@ FILES = "https://images-assets.nasa.gov"
 UA = {"User-Agent": "faceless-video-library/1.0"}
 FPS = 30
 LABEL = "Artist's concept"
-MAX_BYTES = 120_000_000
+MAX_BYTES = 260_000_000   # the largest reviewed video has 252 MB
 LONG, SHORT = 1500, 1000   # least pixels of the long and the short side of a still. A crop that fills 1920x1080 enlarges such a
                            # picture 1.46 times at the widest point, so pick bigger ones where NASA has them
 Image.MAX_IMAGE_PIXELS = 400_000_000   # NASA mosaics are large; every id is hand-picked
@@ -66,6 +75,7 @@ OWN = {"nasa", "jpl", "jpl-caltech", "caltech", "gsfc", "goddard", "goddard spac
 # Where a caption names the owner. The rest of the sentence is read as a credit.
 NAMED = re.compile(r"\b(?:credits?\s*(?::|to\b)|courtesy(?:\s+of)?\b:?|(?:image|images|photo|photos|photograph|photography|picture|mosaic|animation|video|artwork|illustration|painting)\s+(?:\w+\s+)?by\b)\s*([^\n]*)", re.I)
 INSIGNIA = re.compile(r"\binsignia\b|\bmeatball\b|\blogo(s|type|types)?\b|\bemblem\b|\b(mission|crew|nasa) (patch|seal)\b|\bworm logo", re.I)
+PEOPLE = re.compile(r"\b(astronauts?|cosmonauts?|crew ?(members?|mates?|man|men)|spacewalk(s|er|ers|ing)?|extravehicular|EVA|commander|pilot|scientists?|engineers?|spectators?|employees|portrait|selfie)\b", re.I)
 ARTIST = re.compile(r"\bartists?\b|\bartist\W|\bartistic|\bartwork|\bpaint(ing|ed|er)|\billustrat|\bdrawing\b|\bdrawn\b|\bconcept(ual)?\b|\banimat|\bcomputer[- ](generated|model|graphic)|"
                     r"\bsimulat|\bvisuali[sz]|\brender(ing|ed|ition)?s?\b|\bdepict|\bimpression\b", re.I)
 
@@ -103,10 +113,10 @@ def problem(aid, e):
 
 def _problem(aid, e):
     if not isinstance(e, dict): return "not an entry"
-    if not re.fullmatch(r"[\w.()+-]+", str(aid)): return "odd id"
+    if not re.fullmatch(r"[\w(][\w.()+’-]*( [\w.()+’-]+)*", str(aid)): return "odd id"
     for k in ("title", "shows", "credit", "center", "caption", "file"):
         if not isinstance(e.get(k), str) or not e[k].strip(): return f"no {k}"
-    for k in ("not_concept_because", "rights_ok_because"):
+    for k in ("not_concept_because", "rights_ok_because", "people_ok_because"):
         if k in e and not (isinstance(e[k], str) and len(e[k].split()) >= 3): return f"{k} gives no reason"
     if e.get("media_type") not in ("image", "video"): return "media_type is not image or video"
     if e.get("orientation") not in ("landscape", "portrait", "square"): return "no orientation"
@@ -131,6 +141,8 @@ def _problem(aid, e):
             if not re.search(r"\bNASA\b", c): return f"a credit without NASA: {c[:60]}"
     if ARTIST.search(words) and not e["is_artist_concept"] and not e.get("not_concept_because"):
         return "caption sounds like an artist concept, but the entry does not say so"
+    m = PEOPLE.search(words)
+    if m and not e.get("people_ok_because"): return f"caption speaks of people ({m[0]}): look at the picture, then say in people_ok_because why nobody can be recognised"
     if not (_number(e.get("w")) and _number(e.get("h"))): return "no w and h"
     lo, hi = sorted((e["w"], e["h"]))
     if e["media_type"] == "image" and (lo < SHORT or hi < LONG): return "too small"
@@ -158,7 +170,7 @@ def credit_name(e):
     return f"{c} (artist's concept)" if e["is_artist_concept"] else c
 
 
-def page(aid): return f"https://images.nasa.gov/details/{aid}"
+def page(aid): return "https://images.nasa.gov/details/" + requests.utils.quote(aid)
 
 
 # ---------- download ----------
@@ -321,6 +333,8 @@ def docs(dest=ROOT / "docs" / "space-library.md"):
          "**How to use:** put the spec on the line it belongs to: `\"clips\": [\"blender:saturn\"]` (rules in src/clip_source.py). A line over about 4 seconds has 2 or 3 cuts, so give it 2 or 3 specs. "
          "Never pin an artist's concept in a \"scene\" style long-form: its background is blurred and hides the label. "
          "If nothing here shows the subject of the line, use a stock clip or a drawing. Never let one object stand for another.", "",
+         "**NASA's own rules** (its page Images and Media, read 23 Dec 2026): use its pictures only to show what the line is about, never in an ad, on a product or as a thumbnail. "
+         "Never suggest that NASA backs us or the video, and never write \"according to NASA\" over something an AI wrote: name the page or the paper instead.", "",
          "## Our own 3D shots", "", "Drawings made by our own code, not photos. Never call them footage.", "", "| Spec | Shows |", "|---|---|"]
     o += [f"| `blender:{k}` | {v['shows']} |" for k, v in B.SHOTS.items() if (B.FILES / f"{k}.mp4").exists()]
     o += ["", "## NASA pictures", ""]
