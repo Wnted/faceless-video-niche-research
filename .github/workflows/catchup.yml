@@ -16,4 +16,4 @@ jobs:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "state\nsrc\n.github/workflows", sparse-checkout-cone-mode: false}
       - env: {GH_TOKEN: "${{ github.token }}"}
-        run: python src/catchup.py | tee -a $GITHUB_STEP_SUMMARY
+        run: set -o pipefail; python src/catchup.py | tee -a $GITHUB_STEP_SUMMARY

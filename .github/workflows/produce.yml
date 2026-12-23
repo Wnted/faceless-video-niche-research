@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
+      slot: {description: 'set by catchup.py: the missed cron time, checked again before the render', default: '', type: string}
       format: {description: 'trivia, flags, emoji, thisorthat, genius or fakeflag (blank = learning loop picks)', default: '', type: string}
 permissions: {contents: write}
 concurrency: {group: state-quiz}
@@ -18,13 +19,15 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Skip if this channel posted under 5 h ago (catchup dispatch + late cron = double post; close pairs split the views)
+        with: {ref: "${{ github.ref }}"}   # the branch as it is now: a run that waited in the queue must not reuse a script the run before it posted
+      - name: Skip if catchup already posted this cron's Short, or the last one is under 5 h old (close pairs split the views)
         id: recent
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.slot != ''
         continue-on-error: true   # fail open: a broken check never blocks the post
+        env: {CRON: "${{ inputs.slot || github.event.schedule }}"}   # which cron time this run belongs to
         run: |
           git fetch -q --depth=1 origin main && git show origin/main:state/videos.json > "$RUNNER_TEMP/v.json" || cp state/videos.json "$RUNNER_TEMP/v.json"
-          python3 src/catchup.py recent "$RUNNER_TEMP/v.json" 5 >> $GITHUB_OUTPUT
+          python3 src/catchup.py short "$RUNNER_TEMP/v.json" produce.yml "$CRON" >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5
         if: steps.recent.outputs.skip != 'true'
         with: {python-version: "3.12", cache: pip}
