@@ -1,6 +1,6 @@
 # Voyager: The Long Way Out of the Solar System
-title: Voyager: The Long Way Out of the Solar System | {length} Space Documentary for Sleep
-alt_title: The Voyager Story, From Launch Pad to Interstellar Space | {length} Space Documentary for Sleep
+title: What Voyager Found on the Long Way Out of the Solar System | {length} Space Documentary for Sleep
+alt_title: Voyager: The Long Way Out of the Solar System | {length} Space Documentary for Sleep
 thumb_text: NEVER COMING BACK
 thumb_subject: voyager
 order: 11

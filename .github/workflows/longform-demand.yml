@@ -4,9 +4,6 @@ name: longform-demand
 # No schedule: change plan.json, then Actions > longform-demand > Run workflow. Never uploads anything.
 on:
   workflow_dispatch:
-  push:   # TEMP: only until this file is on main
-    branches: [sprint/longform-demand-pass]
-    paths: [research/longform-demand/plan.json]
 permissions: {contents: write}
 concurrency: {group: longform-demand}
 jobs:
