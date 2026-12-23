@@ -118,7 +118,23 @@ def test_checker_page_must_be_a_shipped_source():
     assert any("same page" in m for m in C.item_errors({**ITEM, "source2": ITEM["source"]})[0])
 
 
+def test_a_question_with_an_unchecked_word_is_refused(tmp_path, monkeypatch, capsys):
+    """Every place a new question passes: set, the merge gate and the shipped bank."""
+    monkeypatch.setattr(C, "WORK", tmp_path)
+    assert C.voice_errors("space", [ITEM]) == []
+    for k in ("q", "answer", "why"):
+        e = C.voice_errors("space", [{**ITEM, k: "The Vexiqqa of old Uranus"}]); assert len(e) == 1 and e[0].startswith("space-01") and '"vexiqqa"' in e[0]
+    assert C.voice_errors("space", [{**ITEM, "options": ["Uranus", "Vexiqqa", "Mars", "Venus"]}]) == []  # wrong options are only shown
+    odd = [{**ITEM, "why": "The Vexiqqa knocked it over."}]; C.save(tmp_path / "sets" / "space.json", odd)
+    assert any("vexiqqa" in m for m in C.set_blockers("space", odd))
+    assert C.main(["set", "space"]) == 1 and '"vexiqqa"' in capsys.readouterr().out
+    C.save(tmp_path / "why_short" / "bible.json", {"bible-01": "The Vexiqqa did it."})
+    assert C.voice_errors("bible", [{**ITEM, "id": "bible-01"}])[0].startswith("bible-01")
+    assert C.voice_errors("space", [{"id": "space-01"}, "x"]) == []  # a broken row is reported by the other checks
+
+
 def test_gate_holds_back_a_set_until_its_sources_are_opened(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(C, "voice_errors", lambda *a: [])  # the fake questions are made of invented words
     monkeypatch.setattr(C, "WORK", tmp_path); monkeypatch.setattr(C, "BANK", tmp_path / "bank.json"); monkeypatch.setattr(C, "ROOT", tmp_path)
     monkeypatch.setattr(C, "worksheet_overlap", lambda *a: []); monkeypatch.setattr(C, "used_database_errors", lambda *a: [])
     monkeypatch.setattr(C, "SHORT", tmp_path / "short.json"); monkeypatch.setattr(C, "THEMES", C.SETS_1)
@@ -144,6 +160,7 @@ def second_set(tmp_path, monkeypatch, slug="bible"):
     """Writes a complete fake set with all its files. Returns (items, evidence, short lines)."""
     for k, v in {"WORK": tmp_path, "BANK": tmp_path / "bank.json", "SHORT": tmp_path / "short.json", "ROOT": tmp_path, "CACHE": tmp_path / "cache"}.items(): monkeypatch.setattr(C, k, v)
     monkeypatch.setattr(C, "existing_rows", lambda: []); monkeypatch.setattr(C, "worksheet_overlap", lambda *a: [])
+    monkeypatch.setattr(C, "voice_errors", lambda *a: [])  # the fake questions are made of invented words
     items = fake_set(slug); url = ITEM["source"]
     ev = {it["id"]: {"answer": {"url": url, "quote": "Uranus lies on its side as it goes"}, "why": {"url": url, "quote": "a giant collision ... probably knocked it over"}} for it in items}
     short = {it["id"]: "A giant collision probably knocked it over." for it in items[-20:]}
