@@ -9,7 +9,7 @@ MAX_SCROLL = 12
 NOTE = "Faceless Video Business/TikTok favourites.md"
 HEAD = ("# TikTok favourites\n\nVideos Jacob saved or liked by hand on @bigbrainquiz82 (since 23 December 2026), as examples of "
         "what works. Use them to learn formats and hooks, never to copy a video. Filled in by the PC.\n\n")
-TABS = (("saved", r"^\s*Favou?rites\s*$"), ("liked", r"^\s*Liked?s?\s*$"))
+TABS = (("saved", r"^\s*Favou?rites\s*$"), ("liked", r"^\s*Liked\s*$"))
 GRID = """() => [...document.querySelectorAll('main a[href*="/video/"], main a[href*="/photo/"], [data-e2e*="item"] a[href*="/video/"]')].map(a => ({
   url: a.href.split('?')[0], views: (a.querySelector('[data-e2e="video-views"], strong') || {}).innerText || '',
   text: (a.querySelector('img') || {}).alt || '' }))"""
