@@ -80,7 +80,7 @@ jobs:
           ffmpeg -hide_banner -nostats -i "$M" -af silencedetect=noise=-45dB:d=1.2 -vf blackdetect=d=0.1:pix_th=0.03 -f null - > out/silence.txt 2>&1
           ffmpeg -v error -y -i "$M" -vf "fps=1/5,scale=480:-2,drawtext=text='%{pts\\:hms}':fontsize=20:fontcolor=yellow:box=1:boxcolor=black:x=2:y=2,tile=4x7" -q:v 3 out/sheet-%02d.jpg
           ffmpeg -v error -y -i "$M" -vf "fps=2,trim=end=6,scale=640:-2,tile=3x4" -frames:v 1 out/open.jpg
-          C=$(ls /tmp/scene-clean-*.jpg | head -1); cp "$C" out/clean.jpg
-          for st in frame split words_portrait; do python src/thumbs.py out/th-$st.jpg "YOUR BRAIN AT 3 AM" --style $st --frame "$C" --thumb-text "YOUR BRAIN AT 3 AM"; done
+          C=out/clean.jpg; python -c "import sys;sys.path.insert(0,'src');import scene;print(scene.pinned_frame(['pb:206173'],'out/clean.jpg'))"
+          for st in frame split words_portrait; do python src/thumbs.py out/th-$st.jpg "YOUR BRAIN AT 3 AM" --style $st --frame "$C" --thumb-text "YOUR BRAIN AT 3 AM"; done; ls -la out
           cp state/clips_*.json out/ || true
           gh release create "thu-dry-$GITHUB_RUN_ID" out/* --draft --title "thursday dry $GITHUB_RUN_ID" --notes "Draft for review, delete when done."
