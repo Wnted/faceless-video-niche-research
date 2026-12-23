@@ -165,7 +165,7 @@ def main():
     # content tests first (learn.TESTS, fixed share until n were made), then the format prior; only when --format is not given.
     # Own rng, so the shared one gives the same video as before when no test is drawn.
     test = None if a.format or a.pack else learn.pick_test(made, random.Random(f"test:{seed}"))
-    fmt = a.format or (learn.TESTS[test]["format"] if test else None) or ("worksheet" if a.pack else None) or learn.choose({"format": [f for f in learn.QUIZ_FORMATS if QF.available(f)]}, rng,
+    fmt = a.format or (learn.TESTS[test]["format"] if test else None) or ("worksheet" if a.pack else None) or learn.choose({"format": [f for f in learn.draw_formats(made) if QF.available(f)]}, rng,
                                    prior={"format": learn.FORMAT_PRIOR})["format"]
     out = ROOT / a.out; out.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
@@ -212,7 +212,21 @@ def main():
         except Exception as e:  # a new format must never block the upload
             if a.format == "worksheet": raise  # smoke test: show the real error
             print("worksheet failed, making a flag quiz instead:", repr(e)); fmt, test = "flags", None
-    if fmt in QF.FORMATS:
+    if fmt == "findit":  # one-round picture puzzle, 12-15 s (find_it.py)
+        try:
+            import find_it as FI
+            k = sum((m.get("arms") or {}).get("format") == "findit" for m in made)
+            p = FI.make(forced["puzzle"], seed) if forced.get("puzzle") in FI.KINDS else FI.nth(k, seed, {r.get("hook") for r in recent})
+            arms = ab_arms({"hook": rng.choice(p["titles"]), "puzzle": p["kind"]}, False)
+            arms.pop("hook_style")  # the prompt is always spoken and on screen
+            fp = quiz_guard(arms, fmt, p["titles"], seed, recent)
+            dur, qs, name, hook = QF.make(fmt, arms["hook"], arms["voice"], mp4, tts_factory(), seed, 0, rng, music=arms["music"], puzzle=p)
+            title, desc, cap, tags = format_meta(fmt, hook, name, qs, rng)
+            extra = {"questions": [p["say"]], "answers": [p["reason"]], "puzzle": {x: p[x] for x in ("kind", "seed", "px")}}
+        except Exception as e:  # a new format must never block the upload
+            if a.format: raise
+            print("findit failed, making a flag quiz instead:", repr(e)); fmt, test = "flags", None
+    elif fmt in QF.FORMATS:
         arms = ab_arms(fresh({"hook": QF.HOOKS[fmt]}, ["hook"]), fmt in COUNT_FORMATS)
         arms["end_cta"] = end_cta()
         if fmt == "emoji":  # own rng, like end_cta
@@ -319,6 +333,9 @@ def format_meta(fmt, hook, name, qs, rng):
                 "Three clues per country, the easiest clue last. Which clue did you need? Comment your score!\n\n#geography #quiz #shorts",
                 f"{ended(hook)} Which clue gave it away? 👇 #geography #quiz #fyp",
                 ["guess the country", "geography quiz", "country quiz", "quiz", "geography", "brain teaser", "shorts"])
+    if fmt == "findit":
+        import find_it
+        return find_it.meta(qs[0].get("kind", "odd"), hook)
     tag = TAGS.get(name, "trivia")
     return (f"{hook} {name} 🧠"[:100],
             f"One hard {name} question, 5 seconds on the clock. Comment your answer!\n\n#quiz #{tag} #shorts\n\n"
