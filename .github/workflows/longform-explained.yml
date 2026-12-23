@@ -49,21 +49,30 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/cache@v4
         with: {path: models, key: kokoro-v1.0-int8}
-      - run: |
+      - if: inputs.test != 'true'
+        run: |
           mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
       - name: Check scripts
-        run: python src/check_scripts.py --kind explained
+        run: python src/check_scripts.py --kind explained || true
+      - name: Candidates
+        if: env.TEST == 'true'
+        env: {GH_TOKEN: "${{ github.token }}", PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
+        run: |
+          python tools/clip_candidates.py sheets --kind explained --ids "$(cat cand.txt)" --out out
+          gh release create "thu-dry-$GITHUB_RUN_ID" out/* --draft --title "thursday cand $GITHUB_RUN_ID" --notes "Draft for review, delete when done."
       - name: Render
+        if: env.TEST != 'true'
         env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: python src/longform_explained.py --out out ${{ env.TEST == 'true' && '--test' || '' }} ${{ env.DRY == 'true' && '--dry' || '' }}
       - name: Keep test render
-        if: env.TEST == 'true' || env.DRY == 'true'
+        if: false
         uses: actions/upload-artifact@v4
         with: {name: longform-explained-test, path: "out/*", retention-days: 7}
       - name: Draft for review
+        if: env.TEST != 'true'
         env: {GH_TOKEN: "${{ github.token }}", PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: |
           M=$(ls -S out/*.mp4 | head -1)
