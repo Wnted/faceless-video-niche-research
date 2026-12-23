@@ -6,32 +6,60 @@
  "hook_text": "SATURN = NEW MOON",
  "pattern": "what_if",
  "hook_visual": "saturn rings close up",
+ "hook_clips": [
+  "pb:161333"
+ ],
  "claim": "Saturn at the Moon's distance would look about 35 times wider than the Moon and make Earth one of its moons",
  "lines": [
   {
    "text": "Seen from the right angle, its rings would stretch across more than 70 full moons of sky.",
    "visual": "saturn rings",
+   "clips": [
+    "pb:64798",
+    "pb:147239",
+    "pb:10754"
+   ],
    "label": "70+ MOONS WIDE"
   },
   {
    "text": "Saturn weighs far more than our Moon, so it pulls the tides over 7,000 times harder. On paper, a three-foot tide becomes one over four miles high.",
    "visual": "huge waves flooding coast",
+   "clips": [
+    "pb:201766",
+    "pb:337395",
+    "pb:74888"
+   ],
    "label": "7,000X TIDES"
   },
   {
    "text": "The ground moves too. The pull of Jupiter makes the solid surface of its moon Io bulge by up to 330 feet, and that keeps Io's volcanoes hot.",
    "visual": "volcano lava eruption",
+   "clips": [
+    "pb:152085",
+    "pb:234084",
+    "pb:8731"
+   ],
    "visual2": "io moon jupiter volcano",
    "label": "330 FEET"
   },
   {
    "text": "And Earth no longer leads the dance. Saturn is 95 times heavier, so we circle it, once in less than three days.",
    "visual": "saturn planet",
+   "clips": [
+    "pb:212499",
+    "pb:389190",
+    "pb:48852"
+   ],
    "label": "95X HEAVIER"
   },
   {
    "text": "So Earth is now one of Saturn's moons, under a planet that looks 35 times wider than our old Moon.",
-   "visual": "saturn from space"
+   "visual": "saturn from space",
+   "clips": [
+    "pb:129938",
+    "pb:145231",
+    "pb:339357"
+   ]
   }
  ],
  "insight": {

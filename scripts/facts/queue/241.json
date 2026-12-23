@@ -3,39 +3,75 @@
  "topic": "the human body and everyday science",
  "title": "What If You Ate Raw Kidney Beans?",
  "hook": "Just four or five raw kidney beans can make you sick.",
- "hook_text": "4 RAW BEANS",
+ "hook_text": "4 RAW KIDNEY BEANS = SICK",
  "pattern": "what_if",
  "hook_visual": "raw kidney beans",
+ "hook_clips": [
+  "pb:149713"
+ ],
  "claim": "As few as four or five raw red kidney beans can make you sick",
  "lines": [
   {
    "text": "Red kidney beans contain a natural toxin called phytohaemagglutinin.",
    "visual": "red kidney beans",
+   "clips": [
+    "pb:21476",
+    "pb:72834",
+    "pb:72833"
+   ],
    "label": "TOXIN: PHA"
   },
   {
    "text": "Eat as few as four or five raw ones, and within one to three hours you can be hit by severe vomiting.",
    "visual": "stomach ache",
+   "clips": [
+    "pb:122368",
+    "pb:168342",
+    "pb:83875",
+    "pb:47159"
+   ],
    "label": "1-3 HOURS"
   },
   {
    "text": "Raw beans carry at least 50 times more of it than fully cooked ones.",
    "visual": "dry kidney beans",
-   "label": "50X MORE"
+   "clips": [
+    "pb:72835",
+    "pb:199840"
+   ],
+   "label": "50X MORE",
+   "needs_visual": "No raw or dried beans in two searches, only coffee beans, which would be wrong; neutral pictures pinned instead"
   },
   {
    "text": "So by toxin, four raw beans count like at least 200 cooked ones.",
    "visual": "bowl of cooked kidney beans",
-   "label": "4 = 200"
+   "clips": [
+    "pb:123988",
+    "pb:105688",
+    "pb:153663"
+   ],
+   "label": "4 = 200",
+   "needs_visual": "No cooked kidney beans or bean stew in two searches; other stews would show the wrong food; neutral pictures pinned instead"
   },
   {
    "text": "A slow cooker can make it worse. Beans that only get warm can be more toxic than raw ones.",
    "visual": "slow cooker",
-   "label": "SLOW COOKER"
+   "clips": [
+    "pb:267",
+    "pb:199838",
+    "pb:105688"
+   ],
+   "label": "SLOW COOKER",
+   "needs_visual": "No slow cooker or pot of beans in three searches; meat or vegetable stews would show the wrong food; neutral pots pinned instead"
   },
   {
    "text": "So soak them for at least five hours, pour that water out, and boil them for at least 30 minutes.",
    "visual": "boiling pot kidney beans",
+   "clips": [
+    "pb:109879",
+    "pb:62150",
+    "pb:199840"
+   ],
    "label": "BOIL 30 MIN"
   }
  ],

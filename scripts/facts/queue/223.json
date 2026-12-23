@@ -7,35 +7,70 @@
  "hook_text": "TOO MUCH WATER",
  "pattern": "what_if",
  "hook_visual": "glass of water",
+ "hook_clips": [
+  "pb:209665",
+  "pb:118041"
+ ],
  "claim": "Drinking too much water too fast can dilute your blood salt dangerously",
  "lines": [
   {
    "text": "Your kidneys can only get rid of about one liter of water per hour.",
    "visual": "kidneys diagram",
+   "clips": [
+    "pb:136458",
+    "pb:147074",
+    "pb:109879"
+   ],
    "label": "1 LITER/HOUR"
   },
   {
    "text": "Drink much faster than that, and the extra water dilutes the salt in your blood.",
-   "visual": "pouring water"
+   "visual": "pouring water",
+   "clips": [
+    "pb:3697",
+    "pb:81172",
+    "pb:21617"
+   ]
   },
   {
    "text": "Say you drink five liters in two hours. About three stay in your body.",
    "visual": "water bottles",
+   "clips": [
+    "pb:118041",
+    "pb:133507",
+    "pb:81173"
+   ],
    "label": "3 LITERS STAY"
   },
   {
    "text": "That alone drags your blood sodium from a normal 140 down to about 131. Trouble starts below 135.",
    "visual": "blood test tube",
+   "clips": [
+    "pb:197489",
+    "pb:189681",
+    "pb:21617",
+    "pb:131701"
+   ],
    "label": "140 → 131"
   },
   {
    "text": "Doctors call it hyponatremia. It has hit marathon runners who drank too much on the way.",
    "visual": "marathon runners",
+   "clips": [
+    "pb:8025",
+    "pb:15741",
+    "pb:120450"
+   ],
    "label": "HYPONATREMIA"
   },
   {
    "text": "The simple fix researchers suggest is to drink when you feel thirsty, not by the clock.",
-   "visual": "drinking water"
+   "visual": "drinking water",
+   "clips": [
+    "pb:8281",
+    "pb:19258",
+    "pb:223122"
+   ]
   }
  ],
  "insight": {

@@ -3,38 +3,73 @@
  "topic": "the human body and everyday science",
  "title": "What If You Swallowed a Button Battery?",
  "hook": "A swallowed button battery can burn your throat in two hours.",
- "hook_text": "BURNS IN 2 HOURS",
+ "hook_text": "SWALLOWED BATTERY BURNS IN 2 HOURS",
  "pattern": "what_if",
  "hook_visual": "button battery",
+ "hook_clips": [
+  "pb:5459"
+ ],
  "claim": "A swallowed button battery can burn the throat within two hours",
  "lines": [
   {
    "text": "Button batteries are the flat round ones inside toys, watches and remote controls.",
-   "visual": "coin battery remote"
+   "visual": "coin battery remote",
+   "clips": [
+    "pb:105760",
+    "pb:5404",
+    "pb:43295"
+   ],
+   "needs_visual": "No button battery inside a toy or remote in two searches (Pixabay has none); neutral pictures pinned instead"
   },
   {
    "text": "If one gets stuck in the throat, it sends a current through the wet tissue and starts splitting water.",
    "visual": "throat anatomy",
+   "clips": [
+    "pb:177207",
+    "pb:1085",
+    "pb:34684"
+   ],
    "label": "IT SPLITS WATER"
   },
   {
    "text": "Splitting water takes about 1.2 volts. A lithium coin cell has three.",
    "visual": "button battery",
-   "label": "3 VOLTS"
+   "clips": [
+    "pb:37712",
+    "pb:37582",
+    "pb:11414"
+   ],
+   "label": "3 VOLTS",
+   "needs_visual": "No coin cell in four searches (Pixabay has only cylinder batteries, which would be the wrong object); neutral water and electricity pictures pinned instead"
   },
   {
    "text": "That leaves a strong alkali burning the throat. Serious damage can happen within two hours.",
    "visual": "ambulance",
+   "clips": [
+    "pb:40353",
+    "pb:15604",
+    "pb:66598"
+   ],
    "label": "2 HOURS"
   },
   {
    "text": "So go straight to the emergency room. On the way, honey can slow the burn, but only for kids over one with no honey allergy, who swallowed it less than 12 hours ago.",
    "visual": "spoon of honey",
+   "clips": [
+    "pb:27385",
+    "pb:262866",
+    "pb:39117"
+   ],
    "label": "ER FIRST"
   },
   {
    "text": "Honey is not a cure, so never lose time looking for it. And keep those batteries locked away.",
    "visual": "button batteries",
+   "clips": [
+    "pb:20459",
+    "pb:125777",
+    "pb:217072"
+   ],
    "label": "DON'T WAIT"
   }
  ],

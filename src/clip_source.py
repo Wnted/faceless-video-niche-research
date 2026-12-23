@@ -13,6 +13,9 @@ WHERE SPECS GO (every field is optional; without them a video is made exactly as
                        Without it (and without hook_visual) the hook uses line 1's clips.
   The spoken cta / question at the end reuses the last line's clips.
   A line that has clips never gets an automatic visual_3d shot.
+  line["needs_visual"] "why"   nobody found a fitting picture (tried by hand): the search stays the fallback. Only for people and
+                       check_scripts.py, the renderer ignores it.
+  pin_arm(script)      "yes" / "no" for the upload record (arm "pinned"): recorded, never randomised.
 
 INTERFACE
   resolve(spec, seconds, tmp, landscape) -> Path of a video file, or None. Never raises.
@@ -70,6 +73,21 @@ def specs(v):
     """A "clips" value as a clean list (a single string is fine; anything that is not a spec is dropped)."""
     v = [v] if isinstance(v, str) else v if isinstance(v, (list, tuple)) else []
     return [s.strip() for s in v if is_spec(s)]
+
+
+def pin_state(script):
+    """(all lines, lines with exact clips, lines with neither clips nor a needs_visual reason). The hook counts as a line."""
+    if script.get("chapters"): script = {"lines": [l for c in script["chapters"] for l in c.get("lines", [])]}  # long-form: hook = its first line
+    ls = script.get("lines") or []
+    rows = [(hook_clips(script), "")] + [(specs(l.get("clips")), str(l.get("needs_visual") or "").strip()) for l in ls]
+    return len(rows), sum(bool(c) for c, _ in rows), sum(not c and not why for c, why in rows)
+
+
+def pin_arm(script):
+    """"yes" when the hook and at least 85% of the lines use hand-picked clips. A label for the upload record, not a test arm."""
+    n, k, _ = pin_state(script)
+    if script.get("chapters"): script = {"lines": [l for c in script["chapters"] for l in c.get("lines", [])]}
+    return "yes" if hook_clips(script) and k >= 0.85 * n else "no"
 
 
 def key(spec):
