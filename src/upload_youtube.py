@@ -45,7 +45,19 @@ def credentials():
 
 DESC_BYTES, TAG_CHARS = 5000, 500  # YouTube answers 400 above these, and the same script would then fail again on every run
 CHAPTER = re.compile(r"^\d{1,2}:\d{2}(:\d{2})? ", re.M)
-SAME_TITLE_H = 72  # a script or long-form with a title that went up this recently is the same video again
+SAME_TITLE_H = 240  # a script made again after a lost state has the same title; the next long-form cron is up to 4 days later
+
+
+def once_only(meta):
+    """True for videos made from one script or for one holiday. Normal quizzes have new questions each time: their titles may repeat."""
+    a = meta.get("arms") or {}
+    return bool(meta.get("script") or a.get("script") or a.get("episode") or a.get("special") or a.get("format") == "longform_sleep")
+
+
+def in_other_list(vid):
+    """The Short and the long-form on one topic can share a title: a video in another state list is not a lost upload of this one."""
+    lists = [json.loads(f.read_text()) for f in VIDS.parent.glob("videos*.json") if f != VIDS]
+    return any(isinstance(v, dict) and v.get("id") == vid for l in lists if isinstance(l, list) for v in l)
 
 
 def fit_desc(desc, limit=DESC_BYTES):
@@ -163,7 +175,8 @@ def main(meta_path):
         print("long upload check skipped:", str(e)[:200])
     media = MediaFileUpload(str(Path(meta_path).with_name(meta["file"])), mimetype="video/mp4", resumable=True)
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
-    twin = recent_upload(yt, meta["title"], SAME_TITLE_H * 60) if meta.get("script") or CH.endswith("_long") else None  # 3 units
+    twin = recent_upload(yt, meta["title"], SAME_TITLE_H * 60) if once_only(meta) else None  # 2 units
+    if twin and in_other_list(twin): twin = None
     if twin and any(v.get("id") == twin for v in vids):
         print(f"::error::NOT uploaded: {twin} on this channel has the same title and is under {SAME_TITLE_H} h old"); return
     if twin: print(f"::warning::{twin} is already on the channel (a run lost its state after the upload): recording it, no second upload")

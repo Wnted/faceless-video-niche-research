@@ -175,6 +175,14 @@ def test_a_script_whose_state_was_lost_is_not_uploaded_twice(one, monkeypatch, c
     assert [v["id"] for v in run()] == ["first", "vid1"]  # a quiz Short has new questions each time: its title may repeat
 
 
+def test_only_a_lost_upload_of_the_same_video_counts(one, monkeypatch, tmp_path):
+    yt, run = one; monkeypatch.setattr(up, "recent_upload", lambda y, t, m=30: "other")
+    (tmp_path / "videos_facts_long.json").write_text('[{"id": "other"}]')
+    assert [v["id"] for v in run(script="155")] == ["vid1"]  # the long-form on the topic has this title, the Short still goes up
+    assert not up.once_only({"arms": {"format": "longform_native"}})  # two quizzes, Wed and Sat, may share a title
+    for a in ({"script": "012"}, {"special": "newyear-2027"}, {"format": "longform_sleep"}): assert up.once_only({"arms": a})
+
+
 def test_thumbnail_is_tried_again_and_the_refusal_is_kept(one):
     yt, run = one; ex = yt.thumbnails.return_value.set.return_value.execute
     ex.side_effect = [RuntimeError("503 backend"), None]
