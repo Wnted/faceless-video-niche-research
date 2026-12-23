@@ -2,7 +2,7 @@
  "id": "342",
  "topic": "the human body and everyday science",
  "title": "Is Your Earwax Wet or Dry?",
- "hook": "One letter of your DNA decides if your earwax is wet or dry.",
+ "hook": "One letter of your DNA makes your earwax wet or dry.",
  "hook_text": "WET OR DRY?",
  "pattern": "hidden_story",
  "hook_visual": "ear close up",
@@ -18,7 +18,7 @@
    "text": "The switch is a single spot in one gene, where you carry either a G or an A. You need two A's to get the dry kind.",
    "visual": "dna strand",
    "visual2": "dna sequence letters",
-   "label": "TWO A'S = DRY"
+   "label": "AA = DRY"
   },
   {
    "text": "So two parents with wet earwax can have a child with dry earwax. If each carries one hidden A, the chance is one in four.",
