@@ -2,10 +2,10 @@
  "id": "275",
  "topic": "space, Earth and extreme nature",
  "title": "How Hot Is the Sun's Core?",
- "hook": "The center of the Sun is about 15 million degrees Celsius.",
+ "hook": "The Sun's core is about 15 million degrees Celsius.",
  "hook_text": "15 MILLION °C",
  "hook_visual": "sun surface flares",
- "claim": "The center of the Sun is about 15 million degrees Celsius",
+ "claim": "The Sun's core is about 15 million degrees Celsius",
  "lines": [
   {
    "text": "Down there, the Sun squeezes hydrogen so hard that it fuses into helium.",
@@ -68,7 +68,8 @@
   "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
   "changed": [
    "170,000 years, 5 billion years and 0.03 percent cut (no source could be opened)",
-   "neutrino line and eight-minute weight loss added"
+   "neutrino line and eight-minute weight loss added",
+   "hook reworded (same number) so it does not echo the posted script 153"
   ],
   "changed_pass_1": [
    "'many thousands of years' -> NASA's 170,000 years"

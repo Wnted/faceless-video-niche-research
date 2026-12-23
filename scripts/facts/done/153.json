@@ -1,89 +1,26 @@
 {
- "id": "153",
- "topic": "space, Earth and extreme nature",
- "title": "Earth's Core Is as Hot as the Sun's Surface",
- "hook": "The center of Earth is about as hot as the surface of the Sun.",
- "hook_text": "EARTH'S CORE IS SUN HOT",
- "claim": "Earth's inner core is about as hot as the surface of the Sun but stays solid",
- "lines": [
-  {
-   "text": "Where the solid inner core begins, it's roughly 6,000 degrees Celsius. The Sun's surface is about 5,500.",
-   "visual": "earth core cutaway",
-   "label": "6,000°C"
-  },
-  {
-   "text": "Yet the inner core is solid iron, because the crushing pressure keeps it from melting.",
-   "visual": "earth layers"
-  },
-  {
-   "text": "How crushing? More than three million times the air pressure you feel right now.",
-   "visual": "earth inner core",
-   "label": "3 MILLION X"
-  },
-  {
-   "text": "Around it, liquid iron keeps flowing, and that motion creates Earth's magnetic field.",
-   "visual": "molten iron flowing"
-  },
-  {
-   "text": "That same field guides the particles that light up the northern lights.",
-   "visual": "northern lights"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "Pressure at the inner core boundary 330 GPa. Air pressure at sea level 101,325 Pa. 330,000,000,000 / 101,325 = 3.26 million."
- },
- "sources": [
-  {
-   "name": "Melting of iron at Earth's inner core boundary based on fast X-ray diffraction (Science, 2013)",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/23620049/",
-   "lines": [
-    0,
-    1,
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Solar irradiance measurements (Living Rev Sol Phys, 2025)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12254092/",
-   "lines": [
-    0,
-    1
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Equatorial auroral records reveal dynamics of the paleo-West Pacific geomagnetic anomaly (Proc Natl Acad Sci U S A, 2021)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8157951/",
-   "lines": [
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Wandering of the auroral oval 41,000 years ago (Sci Adv, 2025)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12002135/",
-   "lines": [
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-22",
-  "pass": 2,
-  "by": "second session, not the writer; every source opened (PubMed abstract or PMC full text)",
-  "changed": [
-   "core temperature now given at the edge of the inner core (about 6,000 C), next to the Sun's 5,500 C",
-   "Kola hole and apple lines cut (script 270 uses them)",
-   "pressure comparison added"
+  "id": "153",
+  "topic": "space, Earth and extreme nature",
+  "title": "Earth's Core Is as Hot as the Sun's Surface",
+  "hook": "The center of Earth is about as hot as the surface of the Sun.",
+  "hook_text": "EARTH'S CORE IS SUN HOT",
+  "lines": [
+    {
+      "text": "The inner core is roughly 9,000 to 10,000 degrees Fahrenheit.",
+      "visual": "molten lava"
+    },
+    {
+      "text": "But it's solid metal, because the pressure down there is so crushing that the iron can't melt.",
+      "visual": "earth layers"
+    },
+    {
+      "text": "Liquid iron swirling around it creates Earth's magnetic field, which shields us and steers solar particles into the northern lights.",
+      "visual": "northern lights"
+    },
+    {
+      "text": "And the deepest hole humans ever dug only reached about 7.5 miles down.",
+      "visual": "drilling rig"
+    }
   ],
-  "changed_pass_1": [
-   "'9,000 to 10,000 F' -> NASA's 9,800 F",
-   "hole depth 7.5 -> 7.6 miles (12,262 m)",
-   "'shields us' cut"
-  ]
- },
- "hook_visual": "earth core cutaway"
+  "cta": "Follow for more."
 }
