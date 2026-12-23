@@ -48,6 +48,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "mystery-${{ matrix.kind }}", path: "out/*", retention-days: 14}
+      - name: Dry run, copy for review on a DRAFT release (cloud sessions cannot download artifacts)
+        if: env.UPLOAD != 'true'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "mystery-dry-${{ github.run_id }}-${{ matrix.kind }}" out/* --draft --title "mystery dry run ${{ github.run_id }} ${{ matrix.kind }}" --notes "review files, safe to delete"
       - name: Upload to YouTube
         if: env.UPLOAD == 'true'
         env:
