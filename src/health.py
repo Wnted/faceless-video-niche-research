@@ -49,15 +49,10 @@ def missed_lines(now=None):
 
 def token_lines(now=None):
     """Can each live channel still log in to YouTube? A login that Google limits to 7 days (project in "Testing") is flagged before it dies."""
-    import yt_auth
     L = []
     for ch in LIVE:
-        e = ch.upper(); cid, sec = os.environ.get(f"{e}_CLIENT_ID"), os.environ.get(f"{e}_CLIENT_SECRET")
-        if not (cid and sec): continue
-        try: tok = yt_auth.load(ch, sec) or os.environ.get(f"{e}_REFRESH_TOKEN")
-        except Exception: tok = os.environ.get(f"{e}_REFRESH_TOKEN")
-        r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data=dict(
-            client_id=cid, client_secret=sec, refresh_token=tok, grant_type="refresh_token")).json()
+        r = _login(ch)
+        if r is None: continue
         left = r.get("refresh_token_expires_in")
         if "access_token" not in r:
             L.append(f"- **YouTube login of {ch} is DEAD ({r.get('error')}): no uploads until youtube-auth.yml is run again for it**")
@@ -75,6 +70,77 @@ def thumb_lines(now=None):
             if v.get("thumb_error") and not v.get("thumb_set") and (now - dt.datetime.fromisoformat(v["published"])).days < THUMB_DAYS:
                 L.append(f"- **No custom thumbnail on https://youtu.be/{v['id']}** ({ch}): {v['thumb_error'][:120]}")
     return L
+
+
+CHAPTER = re.compile(r"^(?:(\d+):)?(\d{1,2}):(\d{2}) \S", re.M)
+OURS = re.compile(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|shorts/))([\w-]{11})")
+
+
+def chapter_fault(desc, seconds):
+    """'' when YouTube can show the chapters of this description (from 0:00, three or more, rising, each 10 s or longer), else why not."""
+    ts = [int(h or 0) * 3600 + int(m) * 60 + int(s) for h, m, s in CHAPTER.findall(desc)]
+    if not ts: return "no chapters"
+    if ts[0]: return "the first chapter is not at 0:00"
+    if len(ts) < 3: return f"only {len(ts)} chapters"
+    if min(b - a for a, b in zip(ts, ts[1:] + [seconds])) < 10: return "a chapter is under 10 s, out of order or after the end"
+    return ""
+
+
+def live_lines(now=None, get=None):
+    """Asks YouTube: videos in our playlists or linked from our descriptions that nobody can open, and long-forms without working chapters.
+    About 1 unit per 50 videos."""
+    L, seen = [], [0, 0, 0]
+    for ch in LIVE:
+        call = get or _reader(ch)
+        if not call: continue
+        lists = {t: call("playlistItems", part="snippet", playlistId=i, maxResults=50) for t, i in _json(f"state/playlists_{ch}.json", {}).get("playlists", {}).items()}
+        where = {}
+        for t, items in lists.items():
+            for x in items: where.setdefault(x["snippet"]["resourceId"]["videoId"], f"playlist {t}")
+        seen[0] += len(lists)
+        mine = [v["id"] for f in (f"state/videos{'' if ch == 'quiz' else '_' + ch}.json", f"state/videos_{ch}_long.json") for v in _json(f, []) if v.get("id")]
+        longs = {v["id"] for v in _json(f"state/videos_{ch}_long.json", [])}
+        def info(ids): return {x["id"]: x for i in range(0, len(ids), 50) for x in call("videos", part="snippet,status,contentDetails", id=",".join(ids[i:i + 50]))}
+        got = info(sorted({*mine, *where})); seen[1] += len(got)
+        shown = {k: x for k, x in got.items() if x["status"].get("privacyStatus") == "public"}
+        for k, x in shown.items():
+            for link in OURS.findall(x["snippet"].get("description", "")): where.setdefault(link, f"the description of https://youtu.be/{k}")
+        got.update(info(sorted(set(where) - set(got))))
+        for k, w in where.items():
+            s = (got.get(k) or {}).get("status")
+            if not s or s.get("privacyStatus") != "public" and not s.get("publishAt") or s.get("uploadStatus") in ("rejected", "failed", "deleted"):
+                L.append(f"- **Dead video {k}** ({ch}) in {w}: {s.get('privacyStatus') + ', ' + s.get('uploadStatus', '') if s else 'does not exist any more'}")
+        for k in longs & set(shown):
+            d = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", shown[k]["contentDetails"].get("duration", "")); seen[2] += 1
+            why = chapter_fault(shown[k]["snippet"].get("description", ""), sum(int(x or 0) * m for x, m in zip(d.groups(), (3600, 60, 1))) if d else 10 ** 9)
+            if why: L.append(f"- Chapters of https://youtu.be/{k} ({ch}) do not work: {why}")
+    return L + [f"Links checked on YouTube: {seen[0]} playlists, {seen[1]} videos, chapters of {seen[2]} long-forms, {len(L)} faults."] if seen[1] else []
+
+
+def _login(ch):
+    """Google's answer to a login with the channel's saved token, or None without the keys."""
+    import yt_auth
+    e = ch.upper(); cid, sec = os.environ.get(f"{e}_CLIENT_ID"), os.environ.get(f"{e}_CLIENT_SECRET")
+    if not (cid and sec): return None
+    try: tok = yt_auth.load(ch, sec) or os.environ.get(f"{e}_REFRESH_TOKEN")
+    except Exception: tok = os.environ.get(f"{e}_REFRESH_TOKEN")
+    return requests.post("https://oauth2.googleapis.com/token", timeout=30, data=dict(
+        client_id=cid, client_secret=sec, refresh_token=tok, grant_type="refresh_token")).json()
+
+
+def _reader(ch):
+    """call(resource, **params) -> all items (read only), or None when the channel cannot log in (token_lines says so)."""
+    tok = (_login(ch) or {}).get("access_token")
+    if not tok: return None
+    def call(what, **q):
+        items, page = [], None
+        while True:
+            r = requests.get(f"https://www.googleapis.com/youtube/v3/{what}", timeout=30, headers={"Authorization": f"Bearer {tok}"},
+                             params={**q, **({"pageToken": page} if page else {})})
+            if not r.ok: raise RuntimeError(f"{what} {r.status_code} {r.text[:80]}")
+            j = r.json(); items += j.get("items", []); page = j.get("nextPageToken")
+            if not page: return items
+    return call
 
 
 def ready(sc, today):
@@ -117,7 +183,7 @@ def failed_runs():
 
 def section():
     out = ["", "## Health", ""]
-    for fn in (missed_lines, token_lines, thumb_lines, failed_runs, queue_lines):
+    for fn in (missed_lines, token_lines, thumb_lines, live_lines, failed_runs, queue_lines):
         try:
             got = fn(); out += got + [""] if got else []
         except Exception as e: out += [f"_{fn.__name__} failed: {str(e)[:150]}_", ""]

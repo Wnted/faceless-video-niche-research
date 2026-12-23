@@ -4,7 +4,7 @@ and still open is dispatched when the workflow is not running and the last uploa
 uses the same matching (`short`), so a slot that catchup covered is not posted a second time.
 Long-form (longform()): a dropped weekly long-form costs a full week of watch hours, so for each long-form cron time in
 the last 24 h that is 6+ h old with no upload of that kind after it, dispatch the workflow (upload=true), unless a run after it
-really tried: a dry run or a candidate sheet from main does not count, a run that failed before the upload is tried once more.
+really tried: a dry run or a candidate sheet from main does not count, an automatic run that failed before the upload is tried once more.
 Daily (daily()): from 08:00 UTC, if report.yml / learn.yml has no main-branch run created since today's cron time, dispatch it once.
 Env: GH_TOKEN, GITHUB_REPOSITORY. Stdlib only."""
 import datetime as dt, json, os, re, sys, urllib.request
@@ -29,6 +29,7 @@ SHORT_GRACE_H = 5  # Shorts crons fire 3-6 h late too (12-20: 15:07 -> 19:13, 16
 GAP_H = 5  # hours between two Shorts of a channel, here and in the workflows' `recent` step. In all 3 pairs of facts Shorts under
 # 3 h apart the second got about half the views (584/237, 458/243, 781/422; n=3, weak but free)
 MAX_LATE_H = 13  # a Shorts cron landed up to 11.4 h late (quiz 11:07 on 12-21): an upload counts for a slot at most this many hours after it
+BOT = "github-actions[bot]"  # who started a run that catchup dispatched
 MAX_TRIES = 3  # dispatches per missed Shorts slot, 2 h apart
 LONG_FAILS = 2  # long-form runs that failed before the upload, per slot, before catchup stops trying
 DAILY = ("report.yml", "learn.yml")  # once-a-day workflows: GitHub drops these crons too
@@ -68,12 +69,13 @@ def _counts(rec, kind):
 
 
 def attempt(run):
-    """What a finished run did, from its jobs: uploaded | failed (no upload) | nothing (it ran, no video was due) |
+    """What a finished run did, from its jobs: uploaded | recorded (its upload step ended well and the state was saved: when the state file
+    has no new video for it, it refused a twin or found a lost upload) | failed (no upload) | nothing (it ran, no video was due) |
     off (paused, not set up, or skipped by its gate) | skipped (dry run, candidate sheets, or a Short that was too close to the last)."""
     jobs = {j.get("name"): j for j in api(f"actions/runs/{run['id']}/jobs?per_page=30").get("jobs", [])}
     make = jobs.get("make") or {}
     step = {str(x.get("name")): x.get("conclusion") for x in make.get("steps") or []}
-    if any(c == "success" for n, c in step.items() if n.startswith("Upload to YouTube")): return "uploaded"
+    if any(c == "success" for n, c in step.items() if n.startswith("Upload to YouTube")): return "recorded" if step.get("Save state") == "success" else "uploaded"
     if any(x.get("conclusion") in ("failure", "timed_out", "cancelled", "startup_failure") for x in [run, *jobs.values()]): return "failed"
     if make.get("conclusion") in (None, "skipped"):
         return "skipped" if (jobs.get("candidates") or {}).get("conclusion") == "success" else "off"
@@ -104,11 +106,12 @@ def longform():
             if stop:
                 lost = "UPLOADED, but the video is not in the state file" if stop[0] == "uploaded" else f"no upload ({stop[0]})"
                 print(msg, f"-> ran after it ({stop[1].get('event')}), {lost}: check run {stop[1].get('id')}"); continue
-            fails = [r for k, r in did if k == "failed"]
+            # only the workflow's own cron and catchup's runs count: a crashed dry run looks the same as a crashed real one, but a person started it
+            fails = [r for k, r in did if k in ("failed", "recorded") and (r.get("event") == "schedule" or (r.get("actor") or {}).get("login") == BOT)]
             if len(fails) >= LONG_FAILS:
-                print(msg, f"-> {len(fails)} runs failed since then, giving up on this slot: check run {fails[0].get('id')}"); continue
+                print(msg, f"-> {len(fails)} runs since then put no video up, giving up on this slot: check run {fails[0].get('id')}"); continue
             api(f"actions/workflows/{wf}/dispatches", {"ref": "main", "inputs": {"upload": "true", "catchup": "true"}})
-            print(msg, f"-> MISSED (no upload, {len(fails)} failed), dispatched", wf, "upload=true")
+            print(msg, f"-> MISSED (no upload, {len(fails)} runs without a video), dispatched", wf, "upload=true")
         except Exception as e:
             print(tag, "-> check failed:", e)
 

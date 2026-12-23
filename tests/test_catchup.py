@@ -425,6 +425,8 @@ def test_a_short_that_skipped_itself_is_posted_after_the_gap(env, monkeypatch):
     env["runs"] = [run("2026-12-20T02:50:00Z")]; env["jobs"] = [make(upload="skipped", save="skipped")]
     at(monkeypatch, dt.datetime(2026, 12, 20, 5, 29, tzinfo=U)); catchup.main()
     assert [d["inputs"]["slot"] for _, d in env["dispatches"]()] == ["2026-12-19T22:37Z"]
+    env["calls"].clear(); env["jobs"] = [make(upload="success", save="success")]; catchup.main()
+    assert len(env["dispatches"]()) == 1  # its upload step only found a video that was up already: the slot is still empty
     env["calls"].clear(); env["jobs"] = [make("failure", upload="success", save="failure")]; catchup.main()
     assert env["dispatches"]() == []  # it uploaded and lost its state: never a second one
 
@@ -433,12 +435,16 @@ def test_dry_runs_and_one_crash_do_not_end_a_long_form_slot(env, monkeypatch, ca
     """12-23: three candidate / dry runs from main after a slot would have cost that week's sleep episode."""
     at(monkeypatch, FRI_SLEEP + dt.timedelta(hours=7), ["longform-sleep.yml"])
     r = {"id": 7, "event": "workflow_dispatch", "status": "completed", "conclusion": "success", "created_at": "2026-12-18T16:00:00Z"}
-    bad = {**r, "id": 8, "conclusion": "failure"}
+    bad = {**r, "id": 8, "conclusion": "failure", "event": "schedule"}; again = {**bad, "event": "workflow_dispatch", "actor": {"login": catchup.BOT}}
+    hand = {**again, "actor": {"login": "someone"}}
     off = {"name": "make", "conclusion": "skipped"}
     for runs, jobs, want in (([r], [make(upload="skipped", save="skipped")], 1),                       # dry run
                              ([r], [{"name": "candidates", "conclusion": "success"}, off], 1),         # candidate sheets
                              ([r], [off], 0), ([r], [make(upload="skipped", save="success")], 0),      # paused / no episode due
-                             ([bad], [make("failure")], 1), ([bad, bad], [make("failure")], 0),        # one crash: again, two: stop
+                             ([bad], [make("failure")], 1), ([bad, again], [make("failure")], 0),      # one crash: again, two: stop
+                             ([hand, hand, bad], [make("failure")], 1),                                # dry runs that crashed: started by hand
+                             ([hand, hand], [{"name": "candidates", "conclusion": "failure"}, off], 1),
+                             ([bad], [make(upload="success", save="success")], 1),                     # refused a twin: next script
                              ([bad], [make("failure", upload="success", save="failure")], 0)):         # uploaded, state lost
         env["since"], env["jobs"] = runs, jobs; env["calls"].clear(); catchup.longform()
         assert len(env["dispatches"]()) == want, (runs, jobs)

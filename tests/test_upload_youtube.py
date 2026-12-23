@@ -135,6 +135,14 @@ def test_a_description_over_5000_bytes_is_shortened_not_refused():
     assert len(up.fit_desc("é" * 4000).encode()) <= 5000
 
 
+def test_wikipedia_addresses_go_before_whole_sources_do():
+    """Cut from the end, 019 lost every source of Uranus, Neptune and Triton."""
+    s = json.loads(next((Path(up.ROOT) / "scripts/longform_explained").glob("*/019.json")).read_text(encoding="utf-8"))["sources"]
+    d = up.fit_desc("x" * 1000 + "\n\nSources: " + "; ".join(s) + "\n\n#a")
+    assert "; Wikipedia: Space exposure, " in d and "https://science.nasa.gov/neptune/moons/triton/" in d and "Neptune" in d.split("Wikipedia: ")[1]
+    assert up.fit_desc("Sources: " + "; ".join(s[:3])).count("https") == 3  # short enough: nothing changes
+
+
 def test_every_queued_long_form_fits_after_the_upload_adds_its_lines():
     import longform_explained as X
     for p in sorted((Path(up.ROOT) / "scripts/longform_explained/queue").glob("*.json")):
@@ -166,17 +174,21 @@ def one(env, monkeypatch, tmp_path):
     return yt, run
 
 
-def test_a_script_whose_state_was_lost_is_not_uploaded_twice(one, monkeypatch, capsys):
+def test_a_script_whose_state_was_lost_is_not_uploaded_twice(one, monkeypatch, capsys, tmp_path):
     """12-19: the state push failed after the upload, so the next run would have made the same script again."""
-    yt, run = one; monkeypatch.setattr(up, "recent_upload", lambda y, t, m=30: "first")
+    yt, run = one; monkeypatch.setattr(up, "recent_upload", lambda y, t, m=30: ("first", up.dt.datetime(2026, 12, 19, 14, 17, tzinfo=up.dt.timezone.utc)))
+    out = tmp_path / "gh.txt"; monkeypatch.setenv("GITHUB_OUTPUT", str(out))
     assert [v["id"] for v in run(script="155")] == ["first"] and not yt.videos.return_value.insert.called
     assert [v["id"] for v in run(script="155")] == ["first"] and not yt.videos.return_value.insert.called  # known by now: no second record
     assert "::error::NOT uploaded" in capsys.readouterr().out
+    rec = json.loads((tmp_path / "videos.json").read_text())[0]
+    assert rec["published"] == "2026-12-19T14:17:00+00:00" and rec["arms"]["slot"] == "12-17"  # its own slot and hour, not the retry's
+    assert out.read_text() == "new=false\n" * 2  # release, TikTok and Reel steps stay off
     assert [v["id"] for v in run()] == ["first", "vid1"]  # a quiz Short has new questions each time: its title may repeat
 
 
 def test_only_a_lost_upload_of_the_same_video_counts(one, monkeypatch, tmp_path):
-    yt, run = one; monkeypatch.setattr(up, "recent_upload", lambda y, t, m=30: "other")
+    yt, run = one; monkeypatch.setattr(up, "recent_upload", lambda y, t, m=30: ("other", up.dt.datetime.now(up.dt.timezone.utc)))
     (tmp_path / "videos_facts_long.json").write_text('[{"id": "other"}]')
     assert [v["id"] for v in run(script="155")] == ["vid1"]  # the long-form on the topic has this title, the Short still goes up
     assert not up.once_only({"arms": {"format": "longform_native"}})  # two quizzes, Wed and Sat, may share a title

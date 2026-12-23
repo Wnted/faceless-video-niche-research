@@ -60,3 +60,18 @@ def test_queue_counts_only_scripts_that_can_go_out(tmp_path, monkeypatch):
         (q / f"{i}.json").write_text(json.dumps(s))
     out = "\n".join(health.queue_lines(NOW))
     assert "| facts | 1 | 2 | 0 **LOW, refill** |" in out and "motivation" not in out and "facts sleep" in out
+
+
+def test_dead_playlist_videos_dead_links_and_broken_chapters_are_listed(monkeypatch):
+    state = {"state/playlists_facts.json": {"playlists": {"P": "PL1"}}, "state/videos_facts.json": [{"id": "s" * 11}], "state/videos_facts_long.json": [{"id": "l" * 11}]}
+    monkeypatch.setattr(health, "LIVE", ("facts",)); monkeypatch.setattr(health, "_json", lambda p, d: state.get(p, d))
+    ok = {"privacyStatus": "public", "uploadStatus": "processed"}
+    vid = lambda i, desc, st=ok: {"id": i, "status": st, "snippet": {"description": desc}, "contentDetails": {"duration": "PT10M5S"}}
+    have = {"s" * 11: vid("s" * 11, "Full: https://youtu.be/" + "d" * 11), "l" * 11: vid("l" * 11, "0:00 A\n1:00 B\n10:00 C"), "p" * 11: vid("p" * 11, "", {"privacyStatus": "private"})}
+    def get(what, **q):
+        if what == "playlistItems": return [{"snippet": {"resourceId": {"videoId": i}}} for i in ("s" * 11, "p" * 11)]
+        return [have[i] for i in q["id"].split(",") if i in have]
+    out = "\n".join(health.live_lines(get=get))
+    assert f"Dead video {'p' * 11}** (facts) in playlist P: private" in out and f"Dead video {'d' * 11}** (facts) in the description of" in out
+    assert "a chapter is under 10 s" in out and "1 playlists, 3 videos, chapters of 1 long-forms, 3 faults" in out
+    assert health.chapter_fault("0:00 A\n1:00 B\n9:00 C", 605) == "" and health.chapter_fault("text", 9) == "no chapters"

@@ -2,8 +2,8 @@
 """Runs the real scheduling code (src/catchup.py) against a fake GitHub for days on end, no network.
 
 Every cron of the live channels fires late (delays seen on main 2026-12-18 to 23, table DELAY_H) or is dropped with probability
---drop. catchup itself also fires only every 0.2 to 7.7 h, as seen. Each run holds its concurrency group, applies its own gate,
-"uploads" and saves state. Out: per channel the posts, the lost slots, the slots with two posts and pairs under 5 h.
+--drop. catchup itself also fires only every 0.2 to 7.7 h, as seen. Each run holds its concurrency group (one more may wait, GitHub cancels
+the older waiting one), applies its own gate, "uploads" and saves state. Out: per channel the posts, the lost slots, the slots with two posts and pairs under 5 h.
 Usage: python tools/schedule_sim.py [--from 2026-12-23] [--to 2027-01-07] [--runs 50] [--drop 0.1] [--fail 0.05]
 """
 import argparse, bisect, contextlib, datetime as dt, heapq, importlib.util, io, itertools, json, random, re, shutil, tempfile
@@ -22,6 +22,7 @@ FORMAT = {"longform-explained.yml": "longform_explained", "longform-sleep.yml": 
 
 
 _TIMES = {}
+LAST = {"cancelled": 0}   # runs GitHub would have cancelled in the last simulate()
 
 
 def fast_next(real, start, end):
@@ -53,7 +54,9 @@ def simulate(start, end, seed, drop=0.0, fail=0.0, module=None, pause=()):
         files = {**SHORTS, **{w: f for w, (f, _k) in c.LONG.items()}}
         store = {f: [] for f in files.values()}
         runs, jobs, ev, n, busy = {w: [] for w in files}, {}, [], itertools.count(1), {}
+        waiting = {}  # concurrency group -> the one run that waits for it
         group = {w: "quiz" if w in ("produce.yml", "longform-quiz.yml") else w for w in files}
+        cancelled = []
         push = lambda t, kind, *a: heapq.heappush(ev, (t, next(n), kind, a))
         iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -101,8 +104,13 @@ def simulate(start, end, seed, drop=0.0, fail=0.0, module=None, pause=()):
                 elif kind == "cron": new_run(a[0], "schedule", a[1], t)
                 elif kind == "start":
                     wf, r, cron = a; g = group[wf]
+                    if r["status"] == "completed": continue  # cancelled while it waited
                     if busy.get(g, t) > t:
-                        push(busy[g] + dt.timedelta(seconds=5), "start", wf, r, cron); continue
+                        old = waiting.get(g)
+                        if old and old is not r:
+                            old.update(status="completed", conclusion="cancelled", updated_at=iso(t)); cancelled.append(t)
+                        waiting[g] = r; push(busy[g] + dt.timedelta(seconds=5), "start", wf, r, cron); continue
+                    if waiting.get(g) is r: del waiting[g]
                     go = "off" if wf in pause else gate(wf, cron, t)
                     bad = go == "go" and rng.random() < fail
                     end_t = t + dt.timedelta(minutes=MINUTES[wf] * rng.uniform(.8, 1.3) if go == "go" and not bad else 1)
@@ -129,6 +137,7 @@ def simulate(start, end, seed, drop=0.0, fail=0.0, module=None, pause=()):
             inside = lambda ts: [x for x in ts if first <= x < last]
             res[wf] = {"slots": len(inside(want)), "posts": len(inside(pub)), "lost": len(inside(free)), "double": len(inside(extra)),
                        "close": sum(b - a < H(4.95) for a, b in zip(pub, pub[1:]) if first <= a < last), "lost_at": [f"{x:%m-%d %H:%M}" for x in inside(free)]}
+        LAST["cancelled"] = len(cancelled)
         return res
     finally: shutil.rmtree(tmp, ignore_errors=True)
 
@@ -142,7 +151,8 @@ def _slots(c, cron, start, end):
 def total(start, end, runs, **kw):
     out = {}
     for i in range(runs):
-        for wf, r in simulate(start, end, i, **kw).items():
+        res = simulate(start, end, i, **kw); LAST["total"] = LAST.get("total", 0) + LAST["cancelled"]
+        for wf, r in res.items():
             o = out.setdefault(wf, dict.fromkeys(("slots", "posts", "lost", "double", "close"), 0))
             for k in o: o[k] += r[k]
     return out
@@ -157,3 +167,4 @@ if __name__ == "__main__":
     print(f"{a.runs} runs, {a.a:%Y-%m-%d} to {a.b:%Y-%m-%d}, {a.drop:.0%} dropped, {a.fail:.0%} failed")
     for wf, r in total(a.a, a.b, a.runs, drop=a.drop, fail=a.fail, module=a.module).items():
         print(f"{wf:24} slots {r['slots']:5} posts {r['posts']:5} lost {r['lost']:4} double {r['double']:4} under 5 h {r['close']:4}")
+    print(f"{LAST['total']} waiting runs cancelled by a newer one of their group")
