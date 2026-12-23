@@ -1,0 +1,169 @@
+"""Simulated what-if Shorts: the numbers, the running counter and the rules. Standard library only, because Blender imports it too.
+
+A script (scripts/facts_sim/queue/sim-NNN.json) asks one absurd question; every spoken number comes from its "calc" block:
+  inputs: [{"name", "value", "unit", "source": index in "sources" or "assumption", "quote": words on the page / why we assume it}]
+  steps:  [{"name", "expr", "unit"}]          plain arithmetic over earlier names (+ - * / ** and sqrt, pi)
+  says:   [{"line": 0 = hook, "phrase", "value": name, "is": spoken number, "tol": allowed relative gap}]
+check(script) recalculates all of it, so a wrong number in the text or on the counter is an error and never renders.
+A line's "num" runs the on-screen counter: {"label", "to": name or number, "from", "sig", "fmt": int | tiny, "at": [a, b], "ease": lin | in | out | exp}.
+Rounding ("sig") only touches the last value shown."""
+import ast, json, math, operator, re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+QUEUE = ROOT / "scripts" / "facts_sim" / "queue"
+SWITCH = ROOT / "data" / "sim_shorts.json"
+SCENES = ("cow", "stairs", "jump", "ocean", "box", "pizza")
+_OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow, ast.USub: operator.neg}
+
+
+def calc(expr, names):
+    """Value of a plain arithmetic expression. Nothing but numbers, known names, + - * / **, sqrt() and pi."""
+    def ev(n):
+        if isinstance(n, ast.Expression): return ev(n.body)
+        if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool): return n.value
+        if isinstance(n, ast.Name): return math.pi if n.id == "pi" else names[n.id]
+        if isinstance(n, ast.BinOp) and type(n.op) in _OPS: return _OPS[type(n.op)](ev(n.left), ev(n.right))
+        if isinstance(n, ast.UnaryOp) and type(n.op) in _OPS: return _OPS[type(n.op)](ev(n.operand))
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "sqrt" and len(n.args) == 1: return math.sqrt(ev(n.args[0]))
+        raise ValueError(f"not plain arithmetic: {expr!r}")
+    return ev(ast.parse(str(expr), mode="eval"))
+
+
+def values(script):
+    """{name: number} of all inputs and steps."""
+    out = {}
+    for x in script["calc"]["inputs"]: out[x["name"]] = calc(x["value"], {})
+    for x in script["calc"]["steps"]: out[x["name"]] = calc(x["expr"], out)
+    return out
+
+
+def sig(x, n):
+    """x rounded to n significant digits."""
+    return x if not x or not n else round(x, n - 1 - math.floor(math.log10(abs(x))))
+
+
+def fmt(v, kind="int"):
+    if kind == "tiny":  # 0.000000000000025: every zero counts
+        if v <= 0: return "0"
+        d = 1 - math.floor(math.log10(v)); return f"{v:.{max(0, d)}f}"
+    return f"{int(round(v)):,}"
+
+
+def ease(x, kind):
+    x = min(1.0, max(0.0, x))
+    if kind == "in": return x ** 3
+    if kind == "out": return 1 - (1 - x) ** 3
+    if kind == "exp": return (math.exp(9 * x) - 1) / (math.exp(9) - 1)
+    return x
+
+
+def counter(script):
+    """Counter plan per line (0 = hook): {"label", "from", "to", "sig", "fmt", "at", "ease"} or None while nothing is counted."""
+    vals, out, prev = values(script), [], None
+    for ln in [{"num": script.get("hook_num")}] + script["lines"]:
+        n = ln.get("num")
+        if n is None: out.append({**prev, "from": prev["to"], "hold": True} if prev else None); continue
+        if n.get("hide"): prev = None; out.append(None); continue
+        get = lambda v: vals[v] if isinstance(v, str) else v
+        p = {"label": n["label"], "to": get(n["to"]), "sig": n.get("sig"), "fmt": n.get("fmt", "int"), "at": n.get("at", [0.05, 0.85]), "ease": n.get("ease", "in")}
+        p["from"] = get(n["from"]) if "from" in n else (prev["to"] if prev and prev["label"] == p["label"] else 0)
+        out.append(p); prev = p
+    return out
+
+
+def count_at(plan, beats, t):
+    """(label, value, text) on the counter at t seconds, or None. beats = [[start, end], ...] per line, 0 = hook."""
+    i = max((k for k, b in enumerate(beats) if b[0] <= t + 1e-6), default=0); p = plan[i]
+    if not p: return None
+    a, b = p["at"]; x = (t - beats[i][0]) / max(1e-6, beats[i][1] - beats[i][0])
+    x = 1.0 if p.get("hold") else ease((x - a) / max(1e-6, b - a), p["ease"])
+    v = p["from"] + (p["to"] - p["from"]) * x
+    if x >= 1: v = sig(p["to"], p["sig"])
+    elif p["fmt"] == "tiny" and v < p["to"] * 1e-3: v = 0
+    return p["label"], v, fmt(v, p["fmt"])
+
+
+# ---------------------------------------------------------------- rules
+_NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def check(s, final=True):
+    """List of errors. final: also asks for the second fact check that a queued script needs before it may post."""
+    e, n = [], len(s.get("lines") or [])
+    for k in ("id", "topic", "title", "hook", "hook_text", "claim", "scene", "note", "lines", "calc", "sources", "surprise"):
+        if not s.get(k): e.append(f"missing {k}")
+    if e: return e
+    if s["scene"] not in SCENES: e.append(f"unknown scene {s['scene']}")
+    if not s["hook"].rstrip().endswith("?"): e.append("the hook must be the question")
+    if len(s["hook"].split()) > 12: e.append("hook over 12 words: the question must land in the first seconds")
+    if not 4 <= n <= 6: e.append(f"{n} lines (want 4-6)")
+    text = [s["hook"]] + [l["text"] for l in s["lines"]]; w = sum(len(t.split()) for t in text)
+    if not 52 <= w <= 95: e.append(f"{w} words (want 52-95, 20 to 35 s)")
+    if re.search("[\u2013\u2014]", json.dumps([s[k] for k in ("title", "hook", "hook_text", "claim", "note", "lines", "sources")], ensure_ascii=False)): e.append("no em or en dashes")
+    if not (isinstance(s["surprise"], int) and 2 <= s["surprise"] <= n): e.append("surprise = the line number of the twist, not the first line")
+    try: vals = values(s)
+    except Exception as x: return e + [f"calc does not compute: {x}"]
+    for x in s["calc"]["inputs"]:
+        src = x.get("source")
+        if not str(x.get("quote") or "").strip(): e.append(f"input {x['name']}: no quote or reason")
+        if src == "assumption": continue
+        if not isinstance(src, int) or not 0 <= src < len(s["sources"]): e.append(f"input {x['name']}: source must be an index or 'assumption'"); continue
+        if s["sources"][src].get("checked") != "opened": e.append(f"input {x['name']}: its source was not opened")
+    for x in s["sources"]:
+        if not re.match(r"https://\S+$", str(x.get("url"))) or not x.get("name"): e.append("source needs a name and an https url")
+    covered = {}
+    for y in s["calc"].get("says") or []:
+        i = y["line"]; v = vals.get(y["value"])
+        if v is None: e.append(f"says: unknown value {y['value']}"); continue
+        if not 0 <= i <= n or y["phrase"] not in text[i]: e.append(f"line {i} does not say {y['phrase']!r}"); continue
+        if abs(y["is"] - v) > y.get("tol", 0.02) * abs(v): e.append(f"line {i} says {y['is']}, the calculation gives {v:.6g}")
+        covered.setdefault(i, []).append(y["phrase"])
+        m = _NUM.search(y["phrase"])  # digits in the phrase must be the number we compared (with its million / billion / trillion)
+        if m:
+            k = next((f for word, f in (("million", 1e6), ("billion", 1e9), ("trillion", 1e12)) if word in y["phrase"]), 1)
+            if abs(float(m[0].replace(",", "")) * k - y["is"]) > 1e-6 * abs(y["is"]): e.append(f"line {i}: {y['phrase']!r} is not {y['is']}")
+    for i, t in enumerate(text):  # every written number needs its calculation
+        for m in _NUM.finditer(t):
+            if not any(t.find(p) <= m.start() < t.find(p) + len(p) for p in covered.get(i, [])): e.append(f"line {i}: {m[0]} has no calculation (says)")
+    try: counter(s)
+    except Exception as x: e.append(f"counter: {x!r}")
+    if not any(c for c in ([s.get("hook_num")] + [l.get("num") for l in s["lines"]])): e.append("no running number")
+    fc = s.get("fact_check") or {}
+    if final and not (isinstance(fc.get("pass"), int) and fc["pass"] >= 2 and str(fc.get("by") or "").strip()): e.append("no second fact check (fact_check pass 2, by someone who did not write it)")
+    return e
+
+
+# ---------------------------------------------------------------- the test in the facts rotation (OFF until the lead sets "on": true)
+def switch():
+    try: d = json.loads(SWITCH.read_text(encoding="utf-8"))
+    except Exception: return {"on": False}
+    return d if isinstance(d, dict) else {"on": False}
+
+
+def pick(made, cfg=None, queue=None):
+    """(path, script) when the next facts Short should be a simulation, else None. made = state/made_facts.json records.
+    Only with the switch on, never while fewer than "gap" other Shorts were made since the last one, never past "max", and only a script with
+    a second fact check that passes check()."""
+    cfg = cfg or switch()
+    if cfg.get("on") is not True: return None
+    fmts = [str((m.get("arms") or {}).get("format") or "") for m in made if isinstance(m, dict)]
+    if fmts.count("sim") >= int(cfg.get("max", 6)): return None
+    since = next((i for i, f in enumerate(reversed(fmts)) if f == "sim"), None)
+    if since is not None and since < int(cfg.get("gap", 4)): return None
+    for p in sorted(Path(queue or QUEUE).glob("*.json")):
+        try: s = json.loads(p.read_text(encoding="utf-8")); bad = check(s)
+        except Exception as x: s, bad = None, [str(x)]
+        if not bad: return p, s
+        print(f"sim script {p.name} skipped: {bad[0]}")
+    return None
+
+
+if __name__ == "__main__":  # python src/sim_core.py : checks every script and prints its calculation
+    import sys
+    bad = 0
+    for p in sorted(QUEUE.glob("*.json")):
+        s = json.loads(p.read_text(encoding="utf-8")); er = check(s, final="--final" in sys.argv); bad += bool(er); v = values(s)
+        print(f"{p.name} {'ERROR ' + '; '.join(er) if er else 'ok'}  {s['title']}")
+        for x in s["calc"]["steps"]: print(f"    {x['name']} = {x['expr']} = {v[x['name']]:.6g} {x.get('unit', '')}")
+    sys.exit(bool(bad))

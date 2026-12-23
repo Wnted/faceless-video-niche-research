@@ -1,0 +1,224 @@
+{
+ "id": "sim-003",
+ "topic": "simulated what-if",
+ "scene": "jump",
+ "title": "What If All 8 Billion of Us Jumped at Once?",
+ "hook": "What if all 8 billion of us jumped at once?",
+ "hook_text": "WHAT IF 8 BILLION PEOPLE JUMPED?",
+ "claim": "If all 8 billion people jumped one foot in the same spot, Earth would move about 14,000 times less than the width of an air molecule",
+ "note": "CROWD AND PLANET NOT TO SCALE",
+ "surprise": 4,
+ "lines": [
+  {
+   "text": "Everybody in one spot. One foot high. Three, two, one.",
+   "num": {
+    "label": "PEOPLE",
+    "from": 0,
+    "to": "people",
+    "sig": 2,
+    "at": [
+     0,
+     0.7
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "That's 496 million tonnes of people pushing off one planet.",
+   "num": {
+    "label": "TONNES",
+    "from": 0,
+    "to": "tonnes",
+    "sig": 3,
+    "at": [
+     0,
+     0.6
+    ],
+    "ease": "out"
+   },
+   "sfx": [
+    [
+     0.0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "text": "And Earth does move. 14,000 times less than the width of one air molecule.",
+   "num": {
+    "label": "METERS EARTH MOVES",
+    "from": 0,
+    "to": "moved",
+    "fmt": "tiny",
+    "at": [
+     0.05,
+     0.5
+    ],
+    "ease": "out"
+   }
+  },
+  {
+   "text": "Then we land, and Earth moves right back. The total is zero.",
+   "num": {
+    "label": "METERS EARTH MOVES",
+    "from": "moved",
+    "to": 0,
+    "fmt": "tiny",
+    "at": [
+     0.15,
+     0.4
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.12,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "text": "Except somebody always jumps late. So, everyone, again.",
+   "num": {
+    "hide": true
+   },
+   "sfx": [
+    [
+     0.42,
+     "pop2"
+    ]
+   ]
+  }
+ ],
+ "calc": {
+  "inputs": [
+   {
+    "name": "people",
+    "value": "8e9",
+    "unit": "people",
+    "source": 0,
+    "quote": "The daily activities of ≈8 billion people occupy exactly 24 h per day"
+   },
+   {
+    "name": "body",
+    "value": "62",
+    "unit": "kg",
+    "source": 1,
+    "quote": "World row: 4630 million adults, average body mass 62.0 kg. Children weigh less, so this is on the high side"
+   },
+   {
+    "name": "gm",
+    "value": "3.9862216e14",
+    "unit": "cubic metres per second squared",
+    "source": 2,
+    "quote": "The corresponding value of GM is GM = 3.9862216 x 10^14 meters 3 sec-2"
+   },
+   {
+    "name": "g_big",
+    "value": "6.674184e-11",
+    "unit": "cubic metres per kg per second squared",
+    "source": 3,
+    "quote": "We obtain G values of 6.674184 x 10-11 and 6.674484 x 10-11"
+   },
+   {
+    "name": "molecule",
+    "value": "3.65e-10",
+    "unit": "m",
+    "source": 4,
+    "quote": "The mean effective collision diameter (= 3.65 x 10-10 m) of molecules"
+   },
+   {
+    "name": "height",
+    "value": "0.3048",
+    "unit": "m",
+    "source": "assumption",
+    "quote": "everyone rises one foot, our rule for the question"
+   }
+  ],
+  "steps": [
+   {
+    "name": "mass",
+    "expr": "people * body",
+    "unit": "kg"
+   },
+   {
+    "name": "tonnes",
+    "expr": "mass / 1000",
+    "unit": "tonnes"
+   },
+   {
+    "name": "earth",
+    "expr": "gm / g_big",
+    "unit": "kg, mass of Earth"
+   },
+   {
+    "name": "moved",
+    "expr": "mass * height / earth",
+    "unit": "m (the shared centre of mass stays put, spin and tides left out)"
+   },
+   {
+    "name": "smaller",
+    "expr": "molecule / moved",
+    "unit": "times smaller than an air molecule"
+   },
+   {
+    "name": "foot",
+    "expr": "height / 0.3048",
+    "unit": "foot"
+   }
+  ],
+  "says": [
+   {
+    "line": 0,
+    "phrase": "8 billion",
+    "value": "people",
+    "is": 8000000000.0
+   },
+   {
+    "line": 2,
+    "phrase": "496 million",
+    "value": "tonnes",
+    "is": 496000000.0
+   },
+   {
+    "line": 3,
+    "phrase": "14,000",
+    "value": "smaller",
+    "is": 14000,
+    "tol": 0.035
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "PNAS 2023, The global human day (abstract)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37307470/",
+   "checked": "opened"
+  },
+  {
+   "name": "BMC Public Health 2012, The weight of nations, table of regions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3408371/",
+   "checked": "opened"
+  },
+  {
+   "name": "U.S. Standard Atmosphere 1962, NASA, US Air Force and Weather Bureau",
+   "url": "https://ntrs.nasa.gov/citations/19630003300",
+   "checked": "opened"
+  },
+  {
+   "name": "Nature 2018, Measurements of the gravitational constant (abstract)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30158607/",
+   "checked": "opened"
+  },
+  {
+   "name": "U.S. Standard Atmosphere 1976, NOAA, NASA and US Air Force, pages 2 to 4",
+   "url": "https://ntrs.nasa.gov/citations/19770009539",
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "simulated-whatif-shorts builder (writer)"
+ }
+}

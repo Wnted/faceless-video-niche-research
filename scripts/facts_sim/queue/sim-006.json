@@ -1,0 +1,223 @@
+{
+ "id": "sim-006",
+ "topic": "simulated what-if",
+ "scene": "pizza",
+ "title": "How Many Pizzas Would Cover the Moon?",
+ "hook": "How many pizzas would it take to cover the Moon?",
+ "hook_text": "COVER THE MOON IN PIZZA?",
+ "claim": "Covering the Moon takes about 472 trillion 12 inch pizzas, or 59,000 for every person on Earth",
+ "note": "PIZZAS DRAWN MUCH TOO BIG",
+ "surprise": 4,
+ "lines": [
+  {
+   "text": "12 inches each, edge to edge, no stacking.",
+   "num": {
+    "label": "PIZZAS",
+    "from": 0,
+    "to": 40,
+    "at": [
+     0,
+     1
+    ],
+    "ease": "in"
+   },
+   "sfx": [
+    [
+     0.1,
+     "pop1"
+    ],
+    [
+     0.35,
+     "pop2"
+    ],
+    [
+     0.6,
+     "pop3"
+    ]
+   ]
+  },
+  {
+   "text": "1 million pizzas don't even cover a tenth of one square kilometer.",
+   "num": {
+    "label": "PIZZAS",
+    "from": 40,
+    "to": 1000000,
+    "at": [
+     0,
+     0.35
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "The whole Moon needs 472 trillion.",
+   "num": {
+    "label": "PIZZAS",
+    "from": 1000000,
+    "to": "pizzas",
+    "sig": 3,
+    "at": [
+     0,
+     0.8
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "Share them out, and every human gets 59,000. One a day, that's dinner for 161 years.",
+   "num": {
+    "label": "PIZZAS PER PERSON",
+    "from": 0,
+    "to": "each",
+    "sig": 2,
+    "at": [
+     0.05,
+     0.55
+    ],
+    "ease": "out"
+   },
+   "sfx": [
+    [
+     0.0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "text": "Then the last slice is gone, the Moon is bare, and you're hungry again.",
+   "num": {
+    "hide": true
+   }
+  }
+ ],
+ "calc": {
+  "inputs": [
+   {
+    "name": "people",
+    "value": "8e9",
+    "unit": "people",
+    "source": 0,
+    "quote": "The daily activities of ≈8 billion people occupy exactly 24 h per day"
+   },
+   {
+    "name": "moon_r",
+    "value": "1738000",
+    "unit": "m",
+    "source": 1,
+    "quote": "With a radius of 1,080 miles (1,738 kilometers), the Moon"
+   },
+   {
+    "name": "year_days",
+    "value": "365.25",
+    "unit": "days",
+    "source": 1,
+    "quote": "Length of Year 365.25 days"
+   },
+   {
+    "name": "wide",
+    "value": "12 * 0.0254",
+    "unit": "m",
+    "source": "assumption",
+    "quote": "a 12 inch round pizza"
+   }
+  ],
+  "steps": [
+   {
+    "name": "moon",
+    "expr": "4 * pi * moon_r ** 2",
+    "unit": "square metres, a smooth Moon"
+   },
+   {
+    "name": "spot",
+    "expr": "wide ** 2 * sqrt(3) / 2",
+    "unit": "square metres per pizza in the tightest flat pattern, gaps included"
+   },
+   {
+    "name": "pizzas",
+    "expr": "moon / spot",
+    "unit": "pizzas"
+   },
+   {
+    "name": "million",
+    "expr": "1000000",
+    "unit": "pizzas"
+   },
+   {
+    "name": "million_km2",
+    "expr": "million * spot / 1000000",
+    "unit": "square km"
+   },
+   {
+    "name": "each",
+    "expr": "pizzas / people",
+    "unit": "pizzas per person"
+   },
+   {
+    "name": "years",
+    "expr": "each / year_days",
+    "unit": "years at one a day"
+   },
+   {
+    "name": "inches",
+    "expr": "wide / 0.0254",
+    "unit": "inches"
+   }
+  ],
+  "says": [
+   {
+    "line": 1,
+    "phrase": "12 inches",
+    "value": "inches",
+    "is": 12
+   },
+   {
+    "line": 2,
+    "phrase": "1 million",
+    "value": "million",
+    "is": 1000000.0
+   },
+   {
+    "line": 2,
+    "phrase": "a tenth",
+    "value": "million_km2",
+    "is": 0.1,
+    "tol": 0.3
+   },
+   {
+    "line": 3,
+    "phrase": "472 trillion",
+    "value": "pizzas",
+    "is": 472000000000000.0
+   },
+   {
+    "line": 4,
+    "phrase": "59,000",
+    "value": "each",
+    "is": 59000
+   },
+   {
+    "line": 4,
+    "phrase": "161 years",
+    "value": "years",
+    "is": 161
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "PNAS 2023, The global human day (abstract)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37307470/",
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Earth facts",
+   "url": "https://science.nasa.gov/earth/facts/",
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "simulated-whatif-shorts builder (writer)"
+ }
+}
