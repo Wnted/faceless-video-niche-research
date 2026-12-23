@@ -9,6 +9,7 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 ## Usage sprint 2026-12-22 to 24 (claim usage-sprint-1222)
 17 ranked items with full specs in docs/sprint-1222.json (queue[].slug). Branches are sprint/<slug>. Do not start these from another chat or the pacer while the claim is held.
 - [x] 2026-12-22 (sprint/quiz-thumb-fix) **Quiz long-form thumbnail (FIRST COMMIT of quiz-longform-rebuild only):** clean brain still instead of a grabbed text card, complete short hooks, split style off here. The rebuild itself (steps 1-7) is still open.
+- [x] 2026-12-23 (sprint/compilation-crons-off) **Recut compilation schedules off (FIRST COMMIT of quiz-shorts-honest only):** longform.yml and longform-facts.yml are manual dispatch only, catchup and report no longer expect them. Points 1-8 of quiz-shorts-honest are still open.
 
 ## Money levers 2026-12-21 (cloud chat: 4 analysts + skeptic, 13 ideas, 4 built; merged by claim money-check-1221)
 - [x] 2026-12-21 (pacer/seasonal-longform-lead-time) **Seasonal long-forms earlier:** SEASONS table in longform_quiz.py (Christmas Nov 15-Dec 24, NYE Dec 21-Jan 1, Valentine's Jan 10-Feb 14; tag once per cycle). Wed Dec 23 cron makes the NYE episode (was Sat Dec 26). data/valentines_trivia.json 60 q fact-checked, VAL_SPEC pink/hearts. Next: Super Bowl / Easter / Halloween / Thanksgiving specs ~5 weeks before each peak.
