@@ -2,7 +2,7 @@
 
 A script defines its cards itself: "cards": {"sun-light": {"card": "distance", ...}}, and a line asks for one with
 "clips": ["card:sun-light", "card:sun-light@2", <footage>]. "@2" and "@3" go on where the part before stopped (facts.build cuts a line
-over ~4 s into 2-3 pieces); the movement ends within the first two, so give a line of 13 words or more both. A card shows its own big
+over ~4 s into 2-3 pieces); the movement ends within the first two (on the last line in the first), so give a line of 13 words or more both. A card shows its own big
 number: leave out the line's "label", which would lie on top of it. "card:<script id>/<key>" uses another script's card.
 
 CARDS (all take "label": {"num"|"text", "unit", "sub"}, "note", "scale")
