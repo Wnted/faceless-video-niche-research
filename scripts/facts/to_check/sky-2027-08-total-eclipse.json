@@ -1,0 +1,118 @@
+{
+ "id": "sky-2027-08-total-eclipse",
+ "topic": "space, Earth and extreme nature",
+ "title": "August 2, 2027: Six Minutes of Darkness",
+ "hook": "Luxor goes dark for six minutes.",
+ "hook_text": "DARK AT 1 PM",
+ "pattern": "hidden_story",
+ "hook_visual": "total solar eclipse",
+ "claim": "On 2 August 2027 a total solar eclipse brings up to 6 minutes 23 seconds of darkness near Luxor in Egypt",
+ "post_from": "2027-07-23",
+ "post_until": "2027-07-26",
+ "lines": [
+  {
+   "text": "On August second, 2027, the Moon covers the Sun for up to six minutes and twenty three seconds. That spot is in Egypt.",
+   "visual": "total solar eclipse",
+   "visual2": "egypt desert",
+   "label": "6M 23S"
+  },
+  {
+   "text": "Who sees full darkness? Southern Spain, North Africa, western Saudi Arabia and Yemen. Most of Europe gets a partial eclipse.",
+   "visual": "strait of gibraltar",
+   "visual2": "sahara desert",
+   "label": "WHO SEES IT"
+  },
+  {
+   "text": "Why so long? That day the Moon is about 17,000 miles nearer than average, so it looks extra large.",
+   "visual": "full moon close up",
+   "visual2": "moon and sun",
+   "label": "A BIGGER MOON"
+  },
+  {
+   "text": "Wear certified eclipse glasses. Take them off only inside the path, and only while the Sun is completely covered.",
+   "visual": "solar eclipse glasses",
+   "visual2": "person eclipse glasses",
+   "label": "GLASSES ON"
+  },
+  {
+   "text": "When the first bright bead returns, put them back on.",
+   "visual": "diamond ring eclipse",
+   "visual2": "solar eclipse glasses"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "384,400 km average - 357,400 km on 2 August (own ephemeris run) = 27,000 km = 16,800 miles"
+ },
+ "sources": [
+  {
+   "name": "NASA GSFC, Eclipses During 2027",
+   "url": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA GSFC, Path of the Total Solar Eclipse of 2027 Aug 02",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "EclipseWise, Total Solar Eclipse of 2027 Aug 02",
+   "url": "https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Aug02Tprime.html",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Space.com, Total solar eclipse 2027 guide",
+   "url": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+   "lines": [
+    0,
+    1,
+    3
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "Instituto Geografico Nacional, Total solar eclipse, August 2, 2027",
+   "url": "https://astronomia.ign.es/en/web/guest/eclipses-de-sol-y-luna/eclipse-total-sol-de-2-de-agosto-2027",
+   "lines": [
+    2
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA Science, Eclipse Safety",
+   "url": "https://science.nasa.gov/eclipses/safety/",
+   "lines": [
+    4,
+    5
+   ],
+   "checked": "search excerpt"
+  },
+  {
+   "name": "NASA Science, Total Solar Eclipse Safety",
+   "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/",
+   "lines": [
+    4,
+    5
+   ],
+   "checked": "search excerpt"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "changed": [],
+  "open": "All sources were only seen as search excerpts: the second checker must open them. Dates and times were also run with our own ephemeris (astronomy-engine); see data/sky_events_2027.json."
+ }
+}

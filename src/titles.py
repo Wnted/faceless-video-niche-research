@@ -2,9 +2,10 @@
 minutes) learns which title template earns the most. English quiz + facts only; other languages keep their title."""
 import learn
 
-# One theme per episode, no episode number, nothing about what other people score. {g} = 80% of {n}.
+# One theme per episode, no episode number, nothing about what other people score. {p} = points (the last
+# round counts double), {g} = 80% of them; in QUIZ_MIX, without points, {g} = 80% of {n}.
 QUIZ = {"easyhard": "{theme} Quiz: {n} Questions, Easy to Hard",  # default; true: the rounds follow quiz_theme.CURVE
-        "canyou": "{theme} Quiz: Can You Get {g} of {n} Right?",
+        "canyou": "{theme} Quiz: Can You Score {g} of {p} Points?",
         "howmuch": "How Much Do You Know About {about}? {n} Question Quiz"}
 # The old mixed episode (the bank has no unused theme left, or the long arm). It keeps the questions' source difficulty, so it
 # never says "easy to hard".

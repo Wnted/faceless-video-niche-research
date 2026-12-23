@@ -1,5 +1,6 @@
 {
  "id": "009",
+ "order": 70,
  "title": "What Happens to Your Brain If You Stop Sleeping?",
  "topic": "science and the human body",
  "pattern": "what_if",
@@ -45,7 +46,12 @@
      "text": "Randy wanted to prove that bad things did not happen if you went without sleep. But there was real concern that he might never be the same again.",
      "visual": "doctor worried",
      "visual2": "hospital corridor"
-    },
+    }
+   ]
+  },
+  {
+   "heading": "Eleven days awake",
+   "lines": [
     {
      "text": "But the doctor saw something else. Randy became moody. He had trouble concentrating, and his short term memory began to fail.",
      "visual": "tired eyes",

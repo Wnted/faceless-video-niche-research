@@ -21,7 +21,7 @@ def no_state(monkeypatch, tmp_path):
 
 def _episode(theme="Animals", seed=1, **kw):
     rounds = QT.pick_rounds(theme, random.Random(seed), used=set(), **kw)
-    return rounds, QT.timeline(rounds, theme, "50 questions. Can you get 40?", "v", voice, soon="Space Quiz")
+    return rounds, QT.timeline(rounds, theme, "50 questions, 60 points. Can you score 48?", "v", voice, soon="Space Quiz")
 
 
 def test_curve_uses_the_bank_as_it_is_and_only_rises():
@@ -56,7 +56,7 @@ def test_rounds_are_played_differently():
         for q in r["qs"]:
             if r["mode"] == "judge": assert (q["claim"] == q["answer"]) == (q["right"] == 0) and q["claim"] in q["options"]
             else: assert q["show"][q["right"]] == q["answer"] and q["show"].count(q["answer"]) == 1 and set(q["show"]) <= set(q["options"])
-            assert q["cd"] == (3 if r["mode"] == "two" else QT.CDS[q["difficulty"]])
+            assert q["cd"] == (3 if r["mode"] == "two" else max(4, QT.CDS[q["difficulty"]]) if r["mode"] == "late" else QT.CDS[q["difficulty"]])
     assert sum(q["right"] == 0 for q in by["judge"]) == 5
     assert QT.points(rounds) == 60 and QT.score_bands(60)[-1] == ("56-60", "Trivia legend")
     assert len({c[:2] for c in QT.Scene(rounds, "Animals", 2, 1).cols}) == 5  # five backgrounds
@@ -66,7 +66,7 @@ def test_which_of_these_keeps_its_options():
     for theme in THEMES:
         for seed in range(20):
             for r in QT.pick_rounds(theme, random.Random(seed), used=set()):
-                if r["mode"] in ("judge", "late"): assert not any(QT.OTHERS.search(q["q"]) for q in r["qs"])
+                if r["mode"] in ("judge", "late"): assert not any(QT.OTHERS.search(q["q"]) or q["id"] in ("history-39", "inventions-18") for q in r["qs"])
 
 
 def test_why_line_is_in_the_timing_and_short_when_spoken():
@@ -113,7 +113,7 @@ def test_picture_is_never_a_hint(monkeypatch):
 
 def test_too_long_drops_the_easy_whys_first_then_questions_but_never_under_45(capsys):
     rounds, _ = _episode(); slow = lambda t, v: np.zeros(int(QT.SR * (1 + len(t.split()) / 1.9)))
-    got, no_easy, _ = QT.fit(rounds, "Animals", lambda n: f"{n}", "v", slow)
+    got, no_easy, _ = QT.fit(rounds, "Animals", lambda rs: "Hook.", "v", slow)
     n = sum(len(r["qs"]) for r in got)
     assert no_easy and 45 <= n <= 50 and sum(len(r["qs"]) for r in rounds) == 50
     log = capsys.readouterr().out.splitlines()
@@ -161,12 +161,19 @@ def test_no_text_leaves_its_box(theme, monkeypatch):
     for m in QT.ROUND_MODES: assert all(QT.OPT_Y <= y and y + h <= QT.OPT_Y + QT.OPT_H for _, y, _, h in sc.slots(m, 4))
 
 
+def test_sliding_tiles_never_touch_the_clock(monkeypatch):
+    rounds, _ = _episode(); sc = QT.Scene(rounds, "Animals", 0, 1); low = []; real = QT.A.compose
+    monkeypatch.setattr(QT.A, "compose", lambda bg, sp: low.append(max(s.cy + s.dy + s.img.height / 2 - 16 for s in sp)) or real(bg, sp))
+    for i in (2, 12, 22, 32, 42): sc.question(i, "q", 0.0)
+    assert len(low) == 5 and max(low) <= QT.LOW_Y + 46 + 22 - 62  # the top of the clock's circle
+
+
 def test_titles_name_the_theme_and_claim_nothing(monkeypatch):
     for tpl in (titles.QUIZ, titles.QUIZ_MIX):
         monkeypatch.setattr(titles.learn, "choose", lambda o, rng, channel=None: {"lt_title": rng.choice(o["lt_title"])})
         for seed in range(200):
             theme = QT.info(THEMES[seed % len(THEMES)])
-            _, t = titles.pick(tpl, random.Random(seed), "quiz_long", n=50, g=40, theme=theme["adj"], about=theme["about"])
+            _, t = titles.pick(tpl, random.Random(seed), "quiz_long", n=50, g=48 if tpl is titles.QUIZ else 40, p=60, theme=theme["adj"], about=theme["about"])
             assert "general knowledge" not in t.lower() and "#" not in t and "{" not in t and len(t) <= 70 and not claims_lint.claims(t)
             if tpl is titles.QUIZ: assert theme["adj"].lower() in t.lower() or theme["about"].lower() in t.lower()
     assert not claims_lint.lint_items(claims_lint.code_items(QT.__file__))
@@ -210,6 +217,8 @@ def test_main_makes_the_themed_episode(monkeypatch, tmp_path, style):
     monkeypatch.setattr(L.learn if hasattr(L, "learn") else titles.learn, "choose", lambda o, rng, channel=None: {k: v[0] for k, v in o.items()})
     meta, = _main(monkeypatch, tmp_path)
     assert meta["title"] == "Animal Quiz: 50 Questions, Easy to Hard" and "#" not in meta["alt_title"]
+    assert meta["tiktok_caption"].startswith("Animal quiz: can you score 48 of 60 points?")  # 48 = where "Genius" starts
+    assert QT.score_bands(60)[3] == ("48-55", "Genius") and all(h.format(n=50, p=60, g=48, adj="animal") for h in QT.HOOKS)
     assert "Open Trivia" not in meta["description"] and "General Knowledge" not in json.dumps(meta) and "0:00 Round 1" in meta["description"]
     assert meta["arms"]["quiz_theme"] == "animals" and meta["arms"]["thumb_style"] == ("frame" if style == "frame" else "words_portrait")
     assert Image.open(tmp_path / meta["thumbnail"]).size == (1280, 720)

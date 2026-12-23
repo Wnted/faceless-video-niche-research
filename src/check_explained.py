@@ -10,15 +10,74 @@ if the video has fewer views than the channel's long-form median after 6 days.
 Facts must come from reputable sources: list them in "sources" (>= 2).
 "thumb_text": 2-4 words, the consequence or payoff (not the title), e.g. "47 FACTORIES ONE LETTER"; the words_portrait
 thumbnail shows them huge with the last long word in red or yellow. Short words fit best (max 2 lines at 55 % width).
+It may share at most ONE content word with the title: the title asks, the thumbnail adds something new.
+New scripts (id 019 and up): no "Explained", "Compilation" or "#" in title or alt_title, and one "insight": a line with our own
+calculation or conclusion that is not in the sources, as {"chapter": 5, "line": 12, "math": "63 / 6.36 = 9.9 times too thin"}
+(1-based; the first line of chapter 1 is 1/1; "math" shows the working with numbers and "=").
+"order" (number, optional): lower is made first (default 1000). "post_from" / "post_until" (UTC date or time, optional): the video is
+only made inside that window. "length_test": true (only for a planned length test): 3,000-4,300 words, about 18-25 min.
+A chapter has at most 310 words, the hook counted in the first one: the renderer holds one chapter in memory (about 15 GB for 270 words on a 16 GB runner).
+"fact_check": {"date": "2026-12-23", "pass": 1, "note": ...}: written, but not checked by a second session. The picker never makes it.
+A second session opens every page in "evidence", corrects the lines and sets {"pass": 2, "by": "who checked it", "changed": [...]}.
+"evidence" (optional, for the fact checker; never spoken): [{"at": "2/3", "url": ..., "access": "opened" | "search excerpt"} or {"at": ..., "calc": ...}].
 """
-import json, sys
+import datetime as dt, json, re, sys
 from pathlib import Path
 
+NEW_FROM = 19  # rules for new scripts start at this id; 001 "The Hidden History of the Zipper, Explained" is already live
+BANNED = re.compile(r"\b(explained|compilation)\b|#", re.I)
+STOP = set("""a an the and or but if of in on at to for from by with through into over under up down out off as is are was were be been do does did
+don't can't won't isn't it's you're you your yours it its he she they we our us me my this that these those there here what when where which who whom whose why
+how not no never ever so than then just only very would could should will can may might about after before while get gets got have has had""".split())
 QUEUE = Path(__file__).resolve().parent.parent / "scripts" / "longform_explained" / "queue"
+
+
+MAX_CHAPTER = 310  # words
 
 
 def words(s):
     return len((s.get("hook", "") + " " + " ".join(l.get("text", "") + " " for c in s.get("chapters", []) for l in c.get("lines", []))).split())
+
+
+def content_words(text):
+    """Content words of a title or thumb_text, with plural s and -ing/-ed/-s endings cut so 'Speeds' matches 'Speed'."""
+    out = set()
+    for w in re.findall(r"[a-z0-9']+", str(text).lower().replace("\u2019", "'")):
+        if w in STOP or w.removesuffix("'s") in STOP: continue
+        w = w.removesuffix("'s"); out.add(re.sub(r"(ing|ed|es|s|e)$", "", w) if len(w) > 4 else w)
+    return out
+
+
+def utc(v):
+    """Same reading as facts._utc (not imported: the writer workflow runs this checker without numpy and Pillow)."""
+    d = dt.datetime.fromisoformat(str(v).strip().replace("Z", "+00:00"))
+    return d.replace(tzinfo=dt.timezone.utc) if d.tzinfo is None else d.astimezone(dt.timezone.utc)
+
+
+def check_dates(s):
+    try:
+        a, b = (utc(s[k]) if s.get(k) else None for k in ("post_from", "post_until"))
+    except ValueError:
+        return ["post_from / post_until: use YYYY-MM-DD or YYYY-MM-DDTHH:MM (UTC)"]
+    return ["post_from is after post_until"] if a and b and a > b else []
+
+
+def check_insight(s):
+    x = s.get("insight")
+    if not isinstance(x, dict): return ["needs an insight {chapter, line, math}: one own calculation or conclusion"]
+    try:
+        line = s["chapters"][x["chapter"] - 1]["lines"][x["line"] - 1] if x["chapter"] > 0 and x["line"] > 0 else None
+    except (KeyError, IndexError, TypeError): line = None
+    errs = [] if line else ["insight chapter/line does not exist"]
+    if not (re.search(r"\d", str(x.get("math", ""))) and "=" in str(x.get("math", ""))): errs.append('insight needs "math" with numbers and "="')
+    return errs
+
+
+def check_fact_check(s):
+    if "fact_check" not in s: return []
+    fc = s["fact_check"]; p = fc.get("pass") if isinstance(fc, dict) else None
+    if isinstance(p, bool) or not isinstance(p, int) or p < 1: return ["fact_check needs pass: 1 (first session) or 2 (checked by a second session)"]
+    return ['fact_check pass 2 needs "by": who opened the sources'] if p >= 2 and not str(fc.get("by") or "").strip() else []
 
 
 def check(path):
@@ -30,10 +89,20 @@ def check(path):
     if s.get("id") and s["id"] != path.stem: errs.append(f"id {s['id']!r} != file name {path.stem!r}")
     chs = s.get("chapters", [])
     scene = s.get("style") == "scene"
-    lo, hi, min_ch = (1250, 1650, 4) if scene else (1500, 2000, 5)
+    lo, hi, min_ch = (1250, 1650, 4) if scene else (3000, 4300, 9) if s.get("length_test") is True else (1500, 2000, 5)
     if s.get("style") not in (None, "explained", "scene"): errs.append("style must be explained or scene")
     if len(chs) < min_ch: errs.append(f"{len(chs)} chapters (want >= {min_ch})")
+    for k, c in enumerate(chs, 1):  # one ffmpeg graph per chapter: 230-280 words measured 14-15.5 GB, a 528-word chapter killed the runner
+        w = len(((s.get("hook", "") if k == 1 else "") + " " + " ".join(l.get("text", "") for l in c.get("lines", []))).split())  # the hook is spoken in chapter 1
+        if w > MAX_CHAPTER: errs.append(f"chapter {k} has {w} words (max {MAX_CHAPTER}), split it")
     if s.get("thumb_text") and not 1 <= len(str(s["thumb_text"]).split()) <= 5: errs.append("thumb_text must be 1-5 words (2-4 best)")
+    shared = content_words(s.get("thumb_text", "")) & content_words(s.get("title", ""))
+    if len(shared) > 1: errs.append(f"thumb_text repeats the title ({', '.join(sorted(shared))}); at most 1 shared content word")
+    if str(s.get("id", "")).isdigit() and int(s["id"]) >= NEW_FROM:
+        errs += [f"{k} may not contain Explained, Compilation or #" for k in ("title", "alt_title") if BANNED.search(str(s.get(k, "")))]
+        errs += check_insight(s)
+    if "order" in s and (isinstance(s["order"], bool) or not isinstance(s["order"], (int, float))): errs.append("order must be a number")
+    errs += check_dates(s) + check_fact_check(s)
     for i, c in enumerate(chs, 1):
         if not c.get("heading"): errs.append(f"chapter {i} needs heading")
         if not c.get("lines"): errs.append(f"chapter {i} has no lines")
@@ -48,16 +117,19 @@ def check(path):
 
 
 def main():
-    files = sorted(QUEUE.glob("*.json")); bad, titles = 0, {}
+    files = sorted(QUEUE.glob("*.json")); bad, titles, wait = 0, {}, []
     for f in files:
         e = check(f)
         try:
             t = json.loads(f.read_text(encoding="utf-8")).get("title", "").lower()
             if t in titles: e.append(f"duplicate title of {titles[t]}")
             titles[t] = f.name
+            fc = json.loads(f.read_text(encoding="utf-8")).get("fact_check")
+            if isinstance(fc, dict) and fc.get("pass") == 1: wait.append(f.stem)
         except Exception: pass
         if e: bad += 1
         print(f"{f.name}: " + ("; ".join(e) if e else f"ok, {words(json.loads(f.read_text(encoding='utf-8')))} words"))
+    if wait: print("waiting for the second fact check (never made before it): " + ", ".join(wait))
     print(f"explained queue: {len(files)} scripts, errors: {bad}")
     sys.exit(1 if bad else 0)
 
