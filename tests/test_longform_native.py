@@ -50,10 +50,10 @@ def test_facts_titles_avoid_phrases(seed, monkeypatch):
     assert titles.avoid_free(psych["title"].format(hook=rng.choice(psych["hooks"]), ep=2))
 
 
-def test_quiz_titles_read_with_rounded_counts():
-    for key, tpl in titles.QUIZ.items():
-        t = tpl.format(n=titles.clean_count(96), hook="Test Your Brain", ep=7)
-        assert "90+" in t and "All 90+" not in t and "100" not in t and len(t) <= 100, (key, t)
+def test_quiz_titles_give_the_exact_count():
+    for key, tpl in list(titles.QUIZ.items()) + list(titles.QUIZ_MIX.items()):
+        t = tpl.format(n=48, g=46, p=58, theme="Human Body", about="the Human Body")
+        assert ("46 of 58 Points" if key == "canyou" else "48") in t and "+" not in t and "#" not in t and len(t) <= 100, (key, t)
 
 
 def test_facts_lead_never_truncates_episode(monkeypatch):
@@ -89,7 +89,7 @@ def test_standard_thumbnail_uses_clean_still_not_video(lang, style, monkeypatch,
     monkeypatch.setattr(thumbs, "safe_make", spy)
     for card in ("intro", "question"):
         monkeypatch.setattr(lq.Scene, card, lambda *a, **k: pytest.fail("a text card in the still"))
-    monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path), "--seed", "5", "--len", "std", "--lang", lang, "--special", "none"])
+    monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path), "--seed", "5", "--len", "std", "--lang", lang, "--special", "none", "--theme", "none"])
     lq.main()
     assert len(seen) == 1 and seen[0].shape == (720, 1280, 3)
     pink = (seen[0][..., 0] > 200) & (seen[0][..., 1] > 90) & (seen[0][..., 1] < 215) & (seen[0][..., 0] - seen[0][..., 1] > 40)

@@ -82,7 +82,7 @@ def _fallback(cat_name: str) -> list:
         ans = next((l[2:] for l in lines if l.startswith("^ ")), None)
         opts = [l[2:] for l in lines if re.match(r"^[A-D] ", l)]
         if ans and len(opts) == 4 and ans in opts:
-            out.append({"q": q, "answer": ans, "options": opts, "difficulty": "medium"})
+            out.append({"q": q, "answer": ans, "options": opts, "difficulty": "medium", "unchecked": True})
     return out
 
 
@@ -123,6 +123,46 @@ def pick_bank(items, keyf, n, rng=random):
     used |= {_key(keyf(x)) for x in chosen}
     save_used(used)
     return chosen
+
+
+# ---- our own bank, one theme per episode (data/original_trivia.json; only sets that passed every check are in it) ----
+def load_original() -> list:
+    """The bank in renderer format: difficulty in words, plus theme, why, source, image_key, common_wrong and why_short, the
+    spoken line from data/quiz_why_short.json (left out when the bank's why line has changed since it was written)."""
+    bank = json.loads((DATA / "original_trivia.json").read_text(encoding="utf-8"))
+    p = DATA / "quiz_why_short.json"; short = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    out = []
+    for it in bank:
+        q = dict(it, difficulty={1: "easy", 2: "medium", 3: "hard"}[it["difficulty"]], options=list(it["options"]))
+        s = short.get(it["id"])
+        if s and s["why"] == hashlib.sha1(it["why"].encode()).hexdigest()[:10]: q["why_short"] = s["short"]
+        out.append(q)
+    return out
+
+
+def _original_state() -> Path:
+    """Its own file: check_original_trivia.py reports a bank question found in used_questions.json as copied from OpenTDB."""
+    return STATE.with_name("used_questions_original.json")
+
+
+def used_original() -> set:
+    p = _original_state(); return set(json.loads(p.read_text())) if p.exists() else set()
+
+
+def theme_pool(used=None) -> dict:
+    """{theme: [unused questions]} from the original bank; {} when the file is missing or broken, so callers fall back."""
+    try: bank = load_original()
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print("original bank unreadable:", str(e)[:200]); return {}
+    used, pool = used_original() if used is None else used, {}
+    for q in bank:
+        if _key(q["q"]) not in used: pool.setdefault(q["theme"], []).append(q)
+    return pool
+
+
+def mark_used(qs) -> None:
+    p = _original_state(); p.parent.mkdir(exist_ok=True)
+    p.write_text(json.dumps(sorted(used_original() | {_key(q["q"]) for q in qs})))
 
 
 # ---- local, pre-verified question banks (data/questions_<lang>.json), e.g. the Spanish quiz_es channel ----

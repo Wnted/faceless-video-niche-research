@@ -1,5 +1,5 @@
 name: longform-quiz
-# Native 16:9 trivia quiz, Wed + Sat (the Sunday longform.yml is the Shorts compilation) (~50 questions, fitted to 8:30-12:00) on the quiz channel.
+# Native 16:9 trivia quiz, Wed + Sat (the Sunday longform.yml is the Shorts compilation) (50 questions on one theme, ~13 min, src/quiz_theme.py) on the quiz channel.
 # Long-form RPM is ~50-100x Shorts and >8 min allows mid-roll ads.
 on:
   schedule: [{cron: "0 14 * * 3,6"}]   # Wed + Sat ~9am US Eastern (Sat = weekend long-form peak; Wed = +50% quiz long-form, OpenTDB runway is years)
@@ -11,9 +11,10 @@ on:
       upload: {description: "'false' = render only: no upload, no state save, mp4 kept as a run artifact", default: 'true', type: string}
       test: {description: "'true' = short smoke render (2 rounds x 3 questions): never uploads or saves state", default: 'false', type: string}
       special: {description: "seasonal episode: auto (by date) | christmas | newyear | superbowl | valentines | stpatricks | easter | none", default: 'auto', type: string}
+      theme: {description: "standard episode: a theme of data/original_trivia.json, e.g. Space (auto = next unused, none = old mixed quiz)", default: 'auto', type: string}
   push:   # smoke test: short render, no upload, video kept as a run artifact
     branches: [main]
-    paths: [src/longform_quiz.py, .github/workflows/longform-quiz.yml]
+    paths: [src/longform_quiz.py, src/quiz_theme.py, .github/workflows/longform-quiz.yml]
 permissions: {contents: write}
 concurrency: {group: "${{ (github.event_name == 'push' || inputs.test == 'true' || inputs.upload == 'false') && format('dry-{0}', github.run_id) || 'state-quiz' }}"}   # test/dry runs never hold or cancel the state lock
 env:
@@ -53,10 +54,10 @@ jobs:
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
       - name: Render
-        env: {SPECIAL: "${{ inputs.special || 'auto' }}"}
+        env: {SPECIAL: "${{ inputs.special || 'auto' }}", THEME: "${{ inputs.theme || 'auto' }}"}
         run: |
-          if [ "$TEST" = "true" ]; then python src/longform_quiz.py --out out --rounds 2 --per-round 3 --min-sec 0 --special "$SPECIAL"
-          else python src/longform_quiz.py --out out --special "$SPECIAL"; fi
+          if [ "$TEST" = "true" ]; then python src/longform_quiz.py --out out --rounds 2 --per-round 3 --min-sec 0 --special "$SPECIAL" --theme "$THEME"
+          else python src/longform_quiz.py --out out --special "$SPECIAL" --theme "$THEME"; fi
       - name: Keep test render
         if: env.TEST == 'true' || env.DRY == 'true'
         uses: actions/upload-artifact@v4
