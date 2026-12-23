@@ -1,0 +1,126 @@
+{
+ "id": "308",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If the Moon Kept Getting Closer?",
+ "hook": "The Moon comes closer every night, until Earth tears it apart.",
+ "hook_text": "THE MOON COMES CLOSER",
+ "pattern": "what_if",
+ "hook_visual": "giant moon over earth",
+ "claim": "If the Moon came within about 11,000 miles Earth's gravity would tear it apart into a ring",
+ "lines": [
+  {
+   "text": "At half the distance, it looks twice as wide, and it pulls the tides eight times harder.",
+   "visual": "big full moon",
+   "visual2": "high tide waves",
+   "label": "8X TIDES"
+  },
+  {
+   "text": "At a tenth, it laps Earth in 21 hours. That's faster than we spin, so the Moon now rises in the west.",
+   "visual": "moon orbit earth",
+   "label": "RISES IN WEST"
+  },
+  {
+   "text": "The tides are now pulled a thousand times harder. The sea floods far inland, and even the solid ground heaves up and down.",
+   "visual": "flood waves storm",
+   "label": "1,000X TIDES"
+  },
+  {
+   "text": "Then, about 11,000 miles out, Earth pulls so much harder on the near side that the Moon starts to break apart.",
+   "visual": "moon surface craters close",
+   "label": "11,000 MILES"
+  },
+  {
+   "text": "Some pieces could rain down. The rest could spread out into a ring around Earth, like Saturn's.",
+   "visual": "meteor shower night sky",
+   "visual2": "planet rings",
+   "label": "EARTH'S RING"
+  },
+  {
+   "text": "Saturn may have got its rings in a similar way, from a moon that strayed too close.",
+   "visual": "saturn rings close up"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "Tides grow with 1 / distance cubed: 2 x 2 x 2 = 8. Orbit time shrinks with distance to the power 1.5: 27.32 days / 31.6 = 0.86 days = 20.7 hours, shorter than Earth's 23.9 hour spin, so the Moon overtakes the ground and rises in the west, as Phobos does on Mars. At a tenth: 10 x 10 x 10 = 1,000, so on paper a 3 foot tide becomes 3,000 feet. Break-up distance: 2.9 Earth radii x 6,378 km = 18,500 km = 11,500 miles from Earth's center.",
+  "also": [
+   1,
+   3
+  ]
+ },
+ "sources": [
+  {
+   "name": "Immediate origin of the Moon as a post-impact satellite (Astrophysical Journal Letters, 2022), Roche limit",
+   "url": "https://arxiv.org/abs/2210.01814",
+   "lines": [
+    0,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NOAA National Ocean Service, What causes tides?",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+   "lines": [
+    1,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Moon facts",
+   "url": "https://science.nasa.gov/moon/facts/",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, The Moons of Mars (Phobos circles Mars three times a day and may break up into a ring)",
+   "url": "https://science.nasa.gov/mars/moons/",
+   "lines": [
+    2,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Tides",
+   "url": "https://science.nasa.gov/moon/tides/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Saturn facts",
+   "url": "https://science.nasa.gov/saturn/facts/",
+   "lines": [
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Loss of a satellite could explain Saturn's obliquity and young rings (Science, 2022)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36107998/",
+   "lines": [
+    6
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "another session, not the writer (every source page or paper opened on 2026-12-23)",
+  "note": "Slate, Universe Today, ESA and Live Science could not be opened and were replaced. 11,000 miles is the limit for a loosely held Moon; a rigid one would last to about 5,900 miles, so keep 'about' and 'starts to'. 'A bright arch across the night sky' was cut: no opened page says it. The real Moon is moving away by about an inch a year.",
+  "changed": [
+   "line 6: 'this way, from a moon that came closer and closer' -> 'in a similar way, from a moon that strayed too close'",
+   "line 3: 'By now, the tides are massive floods, and the pull is stressing the rock under our feet.' -> 'The tides are now pulled a thousand times harder. The sea floods far inland, and even the solid ground heaves up and down.'",
+   "line 3: 'MASSIVE FLOODS' -> '1,000X TIDES'",
+   "line 5: 'Some pieces rain down. The rest spread out into a ring, a bright arch across the night sky.' -> 'Some pieces could rain down. The rest could spread out into a ring around Earth, like Saturn's.'"
+  ]
+ }
+}
