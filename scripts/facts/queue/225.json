@@ -15,9 +15,9 @@
    "text": "One NASA astronaut spent 340 days in orbit while his identical twin stayed on Earth.",
    "visual": "international space station",
    "clips": [
-    "pb:238",
     "pb:175333",
-    "pb:145367"
+    "pb:145367",
+    "pb:238"
    ],
    "label": "340 DAYS"
   },
