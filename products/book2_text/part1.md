@@ -233,7 +233,7 @@ Peter Durand patented the tin can in England in 1810. The first American patent 
 
 This was less foolish than it sounds. Early cans were made of thick iron plate, coated with tin and soldered by hand, and some weighed more than the food inside. No small kitchen gadget would have cut through one. They were made for armies and ships' crews, who had tools. A neat household opener only made sense once the walls of the can had become thin.
 
-Even then the first one was a brute. Ezra Warner's 1858 design, from Waterbury, Connecticut, has been described as part bayonet and part sickle. You stabbed the lid and sawed your way around. It was thought too dangerous for the home, and store clerks often opened cans before customers carried them away.
+Even then the first American one was a brute. Ezra Warner's 1858 design, from Waterbury, Connecticut, has been described as part bayonet and part sickle. You stabbed the lid and sawed your way around. It was thought too dangerous for the home, and store clerks often opened cans before customers carried them away.
 
 In 1870 William Lyman, also of Connecticut, patented an opener with a wheel that rolled around the rim and cut as it turned.[1] Later versions added a second, toothed wheel to grip the can and drive it along. That arrangement is still in your kitchen drawer.
 @refs
