@@ -50,7 +50,7 @@ def test_planted_line_in_code_is_found(tmp_path):
 def test_whole_repo_passes():
     errs, known = CL.repo_errors()
     assert errs == []
-    assert all(k.startswith("longform_quiz.py") for k in known)  # only the file quiz-longform-rebuild owns
+    assert known == []
 
 
 def test_check_quiz_has_no_errors(capsys):

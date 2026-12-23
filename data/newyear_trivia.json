@@ -15,25 +15,25 @@
     "source": "Twelve Grapes (uvas de la suerte), one per clock chime; Wikipedia 'Twelve Grapes'"
    },
    {
-    "q": "In which city is the famous Times Square ball drop?",
-    "answer": "New York City",
+    "q": "Which food do many people in the American South eat on New Year's Day for luck?",
+    "answer": "Black-eyed peas",
     "options": [
-     "Chicago",
-     "Los Angeles",
-     "New York City",
-     "Boston"
+     "Black-eyed peas",
+     "Pumpkin pie",
+     "Fried catfish",
+     "Peach cobbler"
     ],
     "difficulty": "easy",
-    "source": "Times Square Ball, Manhattan, New York City; Wikipedia 'Times Square Ball'"
+    "source": "https://www.npr.org/2022/01/01/1069611037/no-new-years-celebration-is-complete-without-black-eyed-peas"
    },
    {
     "q": "Which old song is sung at midnight in many English-speaking countries?",
     "answer": "Auld Lang Syne",
     "options": [
-     "Jingle Bells",
      "Auld Lang Syne",
-     "Silent Night",
-     "Danny Boy"
+     "Danny Boy",
+     "Loch Lomond",
+     "Amazing Grace"
     ],
     "difficulty": "easy",
     "source": "Wikipedia 'Auld Lang Syne': traditionally sung at the stroke of midnight on New Year's Eve"
@@ -75,7 +75,7 @@
     "source": "Italian tradition of red underwear (mutande rosse) at Capodanno; Wikipedia 'New Year's Eve' (Italy)"
    },
    {
-    "q": "In Denmark, what do people throw at friends' front doors on New Year's Eve?",
+    "q": "In Denmark, what do people throw at front doors on New Year's Eve for luck?",
     "answer": "Old plates",
     "options": [
      "Old plates",
@@ -128,16 +128,16 @@
   "name": "Times Square & the Ball Drop",
   "questions": [
    {
-    "q": "What do crowds shout together at the stroke of midnight on New Year's Eve?",
-    "answer": "Happy New Year",
+    "q": "People write wishes for the Wishing Wall in Times Square. What do the wishes become at midnight?",
+    "answer": "Confetti",
     "options": [
-     "Happy New Year",
-     "Merry Christmas",
-     "Trick or treat",
-     "Surprise"
+     "Confetti",
+     "Balloons",
+     "Fireworks",
+     "Ornaments"
     ],
     "difficulty": "easy",
-    "source": "Common knowledge: the midnight cheer"
+    "source": "https://www.timessquarenyc.org/nye/wishing-wall"
    },
    {
     "q": "The Times Square ball drops for how long before midnight?",
@@ -164,16 +164,16 @@
     "source": "Wikipedia 'Times Square', Midtown Manhattan"
    },
    {
-    "q": "Times Square is named after which newspaper?",
-    "answer": "The New York Times",
+    "q": "About how much confetti falls on Times Square at midnight?",
+    "answer": "3,000 pounds",
     "options": [
-     "The New York Times",
-     "The Times of London",
-     "The Wall Street Journal",
-     "The Washington Post"
+     "30 pounds",
+     "300 pounds",
+     "3,000 pounds",
+     "30,000 pounds"
     ],
     "difficulty": "medium",
-    "source": "Wikipedia 'Times Square': renamed in 1904 after The New York Times moved there"
+    "source": "https://www.timessquarenyc.org/news-and-press-releases/wishing-wall-2026"
    },
    {
     "q": "Time balls, the idea behind the ball drop, first helped whom set their clocks?",
@@ -265,28 +265,28 @@
     "source": "Wikipedia 'January' / 'Janus': god of beginnings, gates, doorways"
    },
    {
-    "q": "How many days are in a leap year?",
-    "answer": "366",
+    "q": "Which of these years is a leap year?",
+    "answer": "2028",
     "options": [
-     "364",
-     "365",
-     "366",
-     "367"
+     "2027",
+     "2028",
+     "2029",
+     "2030"
     ],
     "difficulty": "easy",
-    "source": "Wikipedia 'Leap year'"
+    "source": "Gregorian rule: divisible by 4, 2028 / 4 = 507"
    },
    {
-    "q": "About how many weeks are in one year?",
-    "answer": "52",
+    "q": "What is the zodiac sign of a baby born on January 1?",
+    "answer": "Capricorn",
     "options": [
-     "48",
-     "50",
-     "52",
-     "54"
+     "Capricorn",
+     "Aquarius",
+     "Sagittarius",
+     "Pisces"
     ],
     "difficulty": "easy",
-    "source": "365 / 7 = 52.1 weeks"
+    "source": "https://www.almanac.com/capricorn-zodiac-sign (December 22 to January 19)"
    },
    {
     "q": "Which calendar do most countries in the world use today?",
@@ -301,28 +301,28 @@
     "source": "Wikipedia 'Gregorian calendar': most widely used civil calendar"
    },
    {
-    "q": "The Julian calendar is named after which Roman?",
-    "answer": "Julius Caesar",
+    "q": "In the earliest Roman calendar, which month started the year?",
+    "answer": "March",
     "options": [
-     "Julius Caesar",
-     "Augustus",
-     "Nero",
-     "Constantine"
+     "January",
+     "March",
+     "June",
+     "September"
     ],
     "difficulty": "medium",
-    "source": "Wikipedia 'Julian calendar': proposed by Julius Caesar in 46 BC"
+    "source": "https://www.nationalgeographic.com/history/article/the-new-year-once-started-in-march-heres-why"
    },
    {
-    "q": "How many seconds are there in one hour?",
-    "answer": "3,600",
+    "q": "The name September comes from the Latin word for which number?",
+    "answer": "Seven",
     "options": [
-     "360",
-     "1,000",
-     "3,600",
-     "6,000"
+     "Six",
+     "Seven",
+     "Eight",
+     "Nine"
     ],
     "difficulty": "medium",
-    "source": "60 x 60 = 3,600"
+    "source": "https://en.wikipedia.org/wiki/September_(Roman_month) (septem, seventh of ten months)"
    },
    {
     "q": "Which country is the first to welcome the New Year, in the UTC+14 time zone?",
@@ -341,9 +341,9 @@
     "answer": "Pope Gregory XIII",
     "options": [
      "Pope Gregory I",
+     "Pope Gregory VII",
      "Pope Gregory XIII",
-     "Pope Pius IX",
-     "Pope Leo X"
+     "Pope Gregory XVI"
     ],
     "difficulty": "hard",
     "source": "Wikipedia 'Gregorian calendar': papal bull Inter gravissimas, Gregory XIII"
@@ -390,28 +390,28 @@
     "source": "Wikipedia 'Fireworks': invented in ancient China"
    },
    {
-    "q": "Which gas makes party balloons float?",
-    "answer": "Helium",
+    "q": "What is the tall, narrow glass for sparkling wine called?",
+    "answer": "Flute",
     "options": [
-     "Helium",
-     "Oxygen",
-     "Carbon dioxide",
-     "Nitrogen"
+     "Flute",
+     "Tumbler",
+     "Snifter",
+     "Goblet"
     ],
     "difficulty": "easy",
-    "source": "Helium is lighter than air; Wikipedia 'Helium'"
+    "source": "https://www.loveandlemons.com/mimosa-recipe/ (champagne flute)"
    },
    {
-    "q": "Which French sparkling wine is popped at many New Year's parties?",
-    "answer": "Champagne",
+    "q": "A mimosa is sparkling wine mixed with which juice?",
+    "answer": "Orange juice",
     "options": [
-     "Champagne",
-     "Merlot",
-     "Sherry",
-     "Port"
+     "Orange juice",
+     "Cranberry juice",
+     "Peach juice",
+     "Pineapple juice"
     ],
     "difficulty": "easy",
-    "source": "Wikipedia 'Champagne'"
+    "source": "https://en.wikipedia.org/wiki/Mimosa_(cocktail)"
    },
    {
     "q": "Which element gives fireworks a bright red color?",
@@ -450,16 +450,16 @@
     "source": "Wikipedia 'Sparkling wine': CO2 from fermentation"
    },
    {
-    "q": "Why do you see a firework burst before you hear the bang?",
-    "answer": "Light travels faster than sound",
+    "q": "You see a firework, and the bang reaches you 3 seconds later. About how far away is it?",
+    "answer": "0.6 miles",
     "options": [
-     "Light travels faster than sound",
-     "Sound is blocked by smoke",
-     "Ears react slower than eyes",
-     "The bang comes later"
+     "0.1 miles",
+     "0.6 miles",
+     "3 miles",
+     "10 miles"
     ],
     "difficulty": "medium",
-    "source": "Light ~300,000 km/s vs sound ~343 m/s in air"
+    "source": "Sound travels about 343 m/s in air: 3 s = 1,029 m = 0.64 miles"
    },
    {
     "q": "Which element is used to make blue fireworks?",
@@ -503,28 +503,28 @@
   "name": "Resolutions, Songs & TV",
   "questions": [
    {
-    "q": "A promise to change a habit in the new year is called a New Year's what?",
-    "answer": "Resolution",
+    "q": "Which Irish band released the song New Year's Day in 1983?",
+    "answer": "U2",
     "options": [
-     "Resolution",
-     "Wish",
-     "Toast",
-     "Pledge card"
+     "U2",
+     "The Cranberries",
+     "Thin Lizzy",
+     "The Corrs"
     ],
     "difficulty": "easy",
-    "source": "Wikipedia 'New Year's resolution'"
+    "source": "https://www.u2.com/music/album/4025"
    },
    {
-    "q": "In the Dry January challenge, people give up what for a month?",
-    "answer": "Alcohol",
+    "q": "Which sitcom has an episode called The One with All the Resolutions?",
+    "answer": "Friends",
     "options": [
-     "Sugar",
-     "Alcohol",
-     "Coffee",
-     "Meat"
+     "Friends",
+     "Seinfeld",
+     "Frasier",
+     "Will & Grace"
     ],
     "difficulty": "easy",
-    "source": "Wikipedia 'Dry January'"
+    "source": "https://www.rottentomatoes.com/tv/friends/s05/e11 (season 5, episode 11)"
    },
    {
     "q": "Which Swedish band sang the song Happy New Year?",
@@ -628,37 +628,37 @@
   "name": "Midnight Around the World",
   "questions": [
    {
-    "q": "Which Australian city's Harbour Bridge fireworks are one of the first big shows each year?",
-    "answer": "Sydney",
+    "q": "When it is midnight in New York, what time is it in Los Angeles?",
+    "answer": "9 p.m.",
     "options": [
-     "Sydney",
-     "Perth",
-     "Darwin",
-     "Adelaide"
+     "8 p.m.",
+     "9 p.m.",
+     "10 p.m.",
+     "11 p.m."
     ],
     "difficulty": "easy",
-    "source": "Sydney New Year's Eve, Sydney Harbour Bridge; Wikipedia"
+    "source": "Eastern Time UTC-5, Pacific Time UTC-8: 3 hours apart"
    },
    {
-    "q": "Which famous London bell chimes in the New Year on TV?",
-    "answer": "Big Ben",
+    "q": "London's New Year fireworks are launched from the river and from which landmark?",
+    "answer": "The London Eye",
     "options": [
-     "Big Ben",
+     "The London Eye",
      "Tower Bridge",
-     "London Eye",
-     "St Paul's"
+     "The Shard",
+     "Buckingham Palace"
     ],
     "difficulty": "easy",
-    "source": "Big Ben (Great Bell, Elizabeth Tower) chimes at midnight, BBC coverage; Wikipedia"
+    "source": "https://en.wikipedia.org/wiki/New_Year%27s_Eve_in_London (barges on the Thames and the London Eye)"
    },
    {
     "q": "Which Dubai skyscraper, the world's tallest, hosts a giant fireworks show?",
     "answer": "Burj Khalifa",
     "options": [
      "Burj Khalifa",
-     "Eiffel Tower",
-     "CN Tower",
-     "Taipei 101"
+     "Burj Al Arab",
+     "Princess Tower",
+     "Cayan Tower"
     ],
     "difficulty": "easy",
     "source": "Wikipedia 'Burj Khalifa': New Year's Eve fireworks"
@@ -703,25 +703,25 @@
     "q": "Which U.S. state is the last to welcome the New Year?",
     "answer": "Hawaii",
     "options": [
-     "Alaska",
      "Hawaii",
+     "Oregon",
      "California",
      "Washington"
     ],
     "difficulty": "medium",
-    "source": "Hawaii UTC-10, Alaska UTC-9 (territories like American Samoa are later but are not states)"
+    "source": "Hawaii UTC-10 (Alaska is not an option: its western Aleutian islands share UTC-10)"
    },
    {
-    "q": "Which skyscraper in Taiwan is famous for New Year's fireworks?",
-    "answer": "Taipei 101",
+    "q": "Which island country skipped December 30, 2011, by moving across the International Date Line?",
+    "answer": "Samoa",
     "options": [
-     "Taipei 101",
-     "Petronas Towers",
-     "Shanghai Tower",
-     "Lotte World Tower"
+     "Samoa",
+     "Fiji",
+     "Tonga",
+     "Tuvalu"
     ],
     "difficulty": "hard",
-    "source": "Wikipedia 'Taipei 101': New Year's Eve fireworks"
+    "source": "https://en.wikipedia.org/wiki/Time_in_Samoa"
    },
    {
     "q": "About how many hours pass between the first and last places on Earth reaching midnight?",
