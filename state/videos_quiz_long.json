@@ -68,5 +68,21 @@
   "views": 3,
   "watch_min": 3.0,
   "reward": 1.386
+ },
+ {
+  "id": "PrT51RfKpaQ",
+  "published": "2026-12-23T15:28:07.510178+00:00",
+  "arms": {
+   "special": "newyear-2027",
+   "lq_len": "newyear",
+   "format": "longform_native",
+   "theme": "newyear",
+   "voice": "am_adam",
+   "thumb_style": "newyear",
+   "slot": "12-17"
+  },
+  "fp": null,
+  "title": "60 New Year's Eve Trivia Questions | Family New Year Quiz 2027",
+  "alt_title": "New Year's Quiz 2027: 60 New Year's Eve Trivia Questions and Answers"
  }
 ]

@@ -39,5 +39,19 @@
   },
   "special": "christmas-2026",
   "created": "2026-12-20T14:04:58.502562+00:00"
+ },
+ {
+  "ep": 4,
+  "title": "60 New Year's Eve Trivia Questions | Family New Year Quiz 2027",
+  "arms": {
+   "special": "newyear-2027",
+   "lq_len": "newyear",
+   "format": "longform_native",
+   "theme": "newyear",
+   "voice": "am_adam",
+   "thumb_style": "newyear"
+  },
+  "special": "newyear-2027",
+  "created": "2026-12-23T15:23:23.554161+00:00"
  }
 ]
