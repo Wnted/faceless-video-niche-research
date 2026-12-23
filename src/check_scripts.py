@@ -284,6 +284,7 @@ def main():
     parked = list((QUEUE.parent / "parked").glob("*.json")) if CH == "facts" else []  # their ids are taken too
     ids = [int(f.stem) for f in files + waiting + sorted(DONE.glob("*.json")) + parked if f.stem.isdigit()]
     print(f"queue: {len(files)} scripts, " + (f"to_check: {len(waiting)}, " if CH == "facts" else "") + f"next free id: {max(ids, default=0) + 1:03d}, errors: {bad}")
+    import voice_check; voice_check.warn(CH)  # words the English voice may read wrong: warnings only
     if "--titles" in sys.argv:
         print("used titles:", "; ".join(sorted(titles)))
     sys.exit(1 if bad else 0)
