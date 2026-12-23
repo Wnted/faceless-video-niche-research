@@ -30,12 +30,16 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
-      - run: |   # only this script in the queue
-          cp scripts/facts/*/"$ID".json /tmp/one.json; rm scripts/facts/queue/*.json; cp /tmp/one.json scripts/facts/queue/"$ID".json
-          python - <<'P'
-          import json, os; p = f"scripts/facts/queue/{os.environ['ID']}.json"; d = json.load(open(p)); d.pop("post_from", None); d.pop("post_until", None); json.dump(d, open(p, "w"))
+      - run: |   # private preview of one named script (also one that still waits for its second fact check); nothing can be posted from here
+          cat > /tmp/preview.py <<'P'
+          import glob, json, os, sys; from pathlib import Path
+          sys.path.insert(0, "src"); import facts, make_video
+          f = Path(glob.glob(f"scripts/facts/*/{os.environ['ID']}.json")[0]); q = Path("scripts/facts/queue") / f.name
+          if f.parent.name != "queue": f = f.rename(q)
+          facts.next_script = lambda ch="facts", now=None: (f, json.loads(f.read_text(encoding="utf-8")))
+          sys.argv = ["make_video.py", "--channel", "facts", "--out", "out", "--opening", "std", "--visual-3d", "off"]; make_video.main()
           P
-          time python src/make_video.py --channel facts --out out --opening std --visual-3d off
+          time python /tmp/preview.py
           V=$(ls out/*.mp4 | head -1); D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V"); echo "LENGTH $ID $D"
           ffmpeg -y -loglevel error -i "$V" -vf "fps=24/$D,scale=270:-2,tile=8x3:padding=6" -frames:v 1 -q:v 3 "out/$ID-frames.jpg"; mv "$V" "out/$ID.mp4"
         env: {ID: "${{ matrix.id }}", PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
