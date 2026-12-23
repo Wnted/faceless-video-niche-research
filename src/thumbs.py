@@ -262,9 +262,9 @@ def style_subject(text, subject, *_):
         if has_words: a[:, :160] = np.linspace(0, 255, 160, dtype=np.uint8)
         im = _backdrop(W * .7, H / 2); im.paste(pic, (W - pw, 0), Image.fromarray(a, "L")); left = W - pw + 60
     else:
-        pic = pic.crop(pic.getchannel("A").getbbox()); s = min((760 if has_words else 1100) / pic.width, 672 / pic.height)
+        pic = pic.crop(pic.getchannel("A").getbbox()); s = min((716 if has_words else 1100) / pic.width, 672 / pic.height)
         pic = pic.resize((round(pic.width * s), round(pic.height * s)), Image.LANCZOS)
-        left = W - 28 - pic.width if pic.width > 520 else W - 28 - 260 - pic.width // 2  # a narrow object stands in the right 41 %
+        left = W - 16 - pic.width if pic.width > 520 else W - 16 - 260 - pic.width // 2  # a narrow object stands in the right 41 %
         if not has_words: left = (W - pic.width) // 2
         top = (H - pic.height) // 2; im = _backdrop(left + pic.width / 2, H / 2); im.paste(pic, (left, top), pic)
     _stack(ImageDraw.Draw(im), text, 44, left - 44 - 26)

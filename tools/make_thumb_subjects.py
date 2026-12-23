@@ -46,8 +46,18 @@ def shot(name, sec, disc, fade=0):
     return Image.fromarray(np.dstack([rgb, al * 255]).astype(np.uint8), "RGBA")
 
 
-def pack(src):
+def cut(im, l, t, r, b): return im.crop((int(l * im.width), int(t * im.height), int(r * im.width), int(b * im.height)))
+
+
+def fade_sides(im, px=150):
+    import numpy as np
     from PIL import Image
+    a = np.asarray(im).copy(); x = np.arange(im.width); a[..., 3] = a[..., 3] * np.clip(np.minimum(x, im.width - 1 - x) / px, 0, 1)
+    return Image.fromarray(a, "RGBA")
+
+
+def pack(src):
+    from PIL import Image, ImageEnhance
     (OUT / "quiz").mkdir(parents=True, exist_ok=True)
     for p in sorted(Path(src).glob("quiz/*.png")): Image.open(p).convert("RGBA").save(OUT / "quiz" / f"{p.stem}.webp", quality=92, method=6)
     ims = {p.stem: Image.open(p).convert("RGBA") for p in sorted(Path(src).glob("*.png"))}
@@ -57,6 +67,8 @@ def pack(src):
             im = Image.open(Path(src) / "emoji" / f"{n}.png").convert("RGBA"); im = im.resize((768, 768), Image.BICUBIC)
             im.putalpha(im.getchannel("A").point(lambda v: max(0, min(255, int((v - 128) * 3 + 128))))); ims[n] = im
     ims["black_hole"] = shot("black_hole", 3, (.5, .525, .104, .185), 170); ims["saturn"] = shot("saturn", 1, (.4865, .481, .136, .253))
+    ims["black_hole"] = fade_sides(cut(ims["black_hole"], .17, .16, .83, .88)); ims["saturn"] = ImageEnhance.Color(cut(ims["saturn"], .12, .10, .87, .99)).enhance(1.6)
+    if "voyager" in ims: ims["voyager"] = cut(ims["voyager"], 0, 0, 1, .80)  # one thin antenna runs out of the picture
     for name, im in ims.items():
         box = im.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox()
         im.crop(box).save(OUT / f"{name}.webp", quality=90, method=6)
@@ -177,7 +189,7 @@ def lighthouse():
 
 def clock():
     red, white = mat("r", (0.80, 0.03, 0.03), 0.25, 0.1), mat("w", (0.95, 0.93, 0.86), 0.5)
-    chrome, black = mat("c", (0.85, 0.85, 0.88), 0.15, 1.0), mat("b", (0.01, 0.01, 0.012), 0.4)
+    chrome, black = mat("c", (0.95, 0.62, 0.16), 0.42, .7), mat("b", (0.01, 0.01, 0.012), 0.4)
     F = (math.pi / 2, 0, 0)
     cyl(red, 2.0, 1.1, (0, 0, 0), F, bevel=.12); ring(chrome, 1.92, .13, (0, -.56, 0), F); cyl(white, 1.82, .05, (0, -.57, 0), F, v=96)
     for i in range(60):
@@ -292,7 +304,7 @@ def voyager():
     for o in list(bpy.context.collection.objects):
         if o is not root and o.type == "MESH": o.parent = root
     root.rotation_euler = (math.radians(58), math.radians(-24), math.radians(12))
-    three_lights(1.2); camera((0, -15, 1.4), (.25, 0, .1), 64)
+    three_lights(1.2); camera((0, -15, 1.4), (.1, 0, .1), 56)
 
 
 def zipper():
@@ -364,7 +376,7 @@ def moons():
     L(tc.outputs["Object"], ad.inputs[0]); L(no.outputs["Color"], ad.inputs[1]); L(ad.outputs[0], vo.inputs["Vector"]); L(vo.outputs["Distance"], rp.inputs["Fac"])
     rp.color_ramp.elements[0].color, rp.color_ramp.elements[1].color = (.36, .12, .05, 1), (.86, .87, .88, 1); rp.color_ramp.elements[1].position = .07
     L(rp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"]); ball(ice, .48, (-.95, -1.3, -.74))
-    camera((0, -10, 0), (.12, 0, 0), 104)
+    camera((0, -10, 0), (.12, 0, 0), 97)
 
 
 def earth_core():

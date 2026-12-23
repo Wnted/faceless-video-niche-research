@@ -2,7 +2,7 @@
 order: 90
 title: What an Ordinary Day in Ancient Rome Was Like | {length} History Documentary for Sleep
 alt_title: Ancient Rome, Hour by Hour | {length} History Documentary for Sleep
-thumb_text: A MILLION NEIGHBORS
+thumb_text: A MILLION PEOPLE
 thumb_subject: colosseum
 intro: Nearly two thousand years ago, a million people woke up in Rome and went about their day. We will walk beside them from the first light to the last lamp. Nothing important has to happen.
 intro_visual: rome skyline morning
