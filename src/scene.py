@@ -134,7 +134,7 @@ def build(script, voice, out_path, tts, seed, heading=None, part=None):
                    + f"file '{frames[-1][0]}'\nduration {frames[-1][1] + 0.4:.3f}\nfile '{frames[-1][0]}'\n")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(wav),
                     "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
-                    "-color_range", "tv", "-af", R.LOUDNORM, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k",
+                    "-color_range", "tv", *facts.master(wav), "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k",
                     "-shortest", "-movflags", "+faststart", str(out_path)], check=True)
     CS.finish(out_path, script, rows)
     global LAST_FRAME
