@@ -374,6 +374,39 @@ def ending_ok(script):
     return script.get("pattern") in LONG_PATTERNS or n >= 90
 
 
+OPENINGS = ["std", "guess"]  # opening test (learn.OPENING_TESTS): today's start / "Real or fake?" on the hook, answered before line 1
+GUESS_OK = ROOT / "data/opening_guess.json"  # ids of scripts whose hook is a plain fact, read one by one: no what-ifs, no maybes, no dates
+GUESS_ASK, GUESS_ANSWER = "Real or fake?", "It's real."
+
+
+def guess_ok(script):
+    """The opening test only runs on scripts where both openings are true: the hook as written is a checked fact (id listed in
+    GUESS_OK with the exact hook, so an edited hook drops out) and at least one source was opened."""
+    try: ok = json.loads(GUESS_OK.read_text(encoding="utf-8"))["hooks"]
+    except Exception as e: print("opening_guess.json unreadable:", str(e)[:100]); return False
+    return ok.get(str(script.get("id"))) == script.get("hook") and any(x.get("checked") == "opened" for x in script.get("sources") or [])
+
+
+def guess_png(path):
+    """Opening "guess": REAL | FAKE pills with "or" between them, on screen while the hook is spoken."""
+    im = Image.new("RGBA", (1000, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = R.font("Black", 64); cx = 460
+    for x0, text, col in ((cx - 350, "REAL", (22, 163, 74)), (cx + 60, "FAKE?", (220, 38, 38))):
+        d.rounded_rectangle((x0, 15, x0 + 290, 135), 40, fill=col, outline=(255, 255, 255), width=6)
+        d.text((x0 + 145, 75), text, font=f, fill=(255, 255, 255), anchor="mm")
+    d.text((cx, 75), "OR", font=R.font("Black", 44), fill=(255, 255, 255), anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
+    im.save(path)
+
+
+def stamp_png(path, scale=1.0):
+    """Opening "guess": the REAL stamp that answers the question, tilted, green on white."""
+    im = Image.new("RGBA", (640, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im); g = (22, 163, 74)
+    d.rounded_rectangle((20, 20, 620, 240), 36, fill=(255, 255, 255), outline=g, width=16)
+    d.text((385, 130), "REAL", font=R.font("Black", 140), fill=g, anchor="mm")
+    d.line([(75, 135), (115, 178), (185, 85)], fill=g, width=26, joint="curve")
+    im = im.resize((round(640 * scale), round(260 * scale)), Image.LANCZOS).rotate(7, expand=True, resample=Image.BICUBIC)
+    out = Image.new("RGBA", (1000, 460), (0, 0, 0, 0)); out.alpha_composite(im, (460 - im.width // 2, 230 - im.height // 2)); out.save(path)
+
+
 def choice_png(text, tag, path, color):
     """One A/B pill (ending "comment_q"): 470 px wide, dark fill, coloured letter badge, white 50 px Black text."""
     im = Image.new("RGBA", (480, 200), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -475,7 +508,7 @@ def stretch(clip, need, always=False):
 
 def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq=brightness=-0.06:saturation=1.15", size=(1080, 1920),
           cta=True, lang="en", styles=None, cap_size="big", title_bar="hook_card", labels="off",
-          captions=True, whoosh=True, ending="loop", gap=0.25, hook_card=True, fast=False, visual_3d="off"):
+          captions=True, whoosh=True, ending="loop", gap=0.25, hook_card=True, fast=False, visual_3d="off", opening="std"):
     """badge=None hides the 'FACT n/N' pill; cta=False drops the spoken call to action (Shorts).
     lang="ja": Noto Sans JP captions chunked by characters. Optional "hook_say"/line "say" = TTS reading override.
     captions=False / whoosh=False: no word captions / no cut whoosh (sleep compilations). gap = silence after each line (s).
@@ -489,7 +522,9 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     visual_3d="on" (portrait): segments whose visual matches a Blender scene (src/blender3d.py: black hole, Saturn, Earth's
     core, ...) open with a rendered 3D clip instead of a stock clip: the hook + at most 2 lines, <= B3D_BUDGET s of rendering.
     Portrait hooks stay on ONE clip (3D or stock); > 5 s they cut to the same clip closer in. ending="loop": the last ~2 s show
-    that clip again, so the replay starts where the video ended. Any Blender failure falls back to the stock clip."""
+    that clip again, so the replay starts where the video ended. Any Blender failure falls back to the stock clip.
+    opening="guess" (portrait, English): "Real or fake?" is asked right after the hook, REAL / FAKE pills are up from frame 0, and
+    "It's real." with a stamp answers it before line 1. Only for scripts that pass guess_ok()."""
     W, H = size; land = W > H; X = (W - 1000) // 2  # overlays are 1000 px wide
     rng = random.Random(seed); styles = styles or STYLES; style = styles[style_idx % len(styles)]
     vr = random.Random(f"look{seed}")  # separate stream: anti-template variety never shifts clip picks
@@ -499,6 +534,11 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     tmp = tempfile.mkdtemp()
     segs = [{"text": script["hook"], "say": script.get("hook_say"), "visual": str(hook_visual(script)), "clips": CS.hook_clips(script), "kind": "hook"}]
     segs += [{**l, "kind": "fact", "n": i} for i, l in enumerate(script["lines"], 1)]
+    guess = opening == "guess" and not land and lang == "en"
+    if guess:
+        segs[0]["text"] = f"{segs[0]['text']} {GUESS_ASK}"; segs[1]["text"] = f"{GUESS_ANSWER} {segs[1]['text']}"
+        for x, new in ((segs[0], f"{segs[0].get('say') or ''} {GUESS_ASK}"), (segs[1], f"{GUESS_ANSWER} {segs[1].get('say') or ''}")):
+            if x.get("say"): x["say"] = new.strip()
     if cta and script.get("cta"):
         segs.append({"text": script["cta"], "visual": script["lines"][-1]["visual"], "clips": script["lines"][-1].get("clips"), "kind": "cta"})
     cq = question(script) if ending == "comment_q" and not land else None
@@ -517,6 +557,11 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     mix = R.pad(total + 1, np.random.default_rng(seed)) * 0.7
     if whoosh:
         for s in segs[1:]: audio.append((s["start"] - 0.1, R.whoosh(vol=0.08)))
+    if guess:  # the ding of the quiz reveals, on the stamp
+        try:
+            import sfx
+            x = sfx.load("correct"); audio.append((segs[1]["start"], np.interp(np.arange(0, len(x) / R.SR_MIX, 1 / R.SR), np.arange(len(x)) / R.SR_MIX, x).astype(np.float32) * 0.25))
+        except Exception as e: print("guess ding skipped:", str(e)[:100])
     for at, a in audio:
         i = int(max(0, at) * R.SR); e = min(len(mix), i + len(a)); mix[i:e] += a[: e - i]
     wav = Path(tmp) / "a.wav"; R.write_wav(wav, mix[: int(total * R.SR)])
@@ -600,12 +645,17 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         nonlocal n_in
         inputs.extend(["-i", str(path)]); overlays.append((n_in, x, y, a, b)); n_in += 1
     hook_end = max(2.5, segs[0]["start"] + segs[0]["dur"])
+    if guess: hook_end = segs[1]["start"]  # the card makes room for the answer
     if labels == "on" and not land: hook_end = segs[1]["start"] if len(segs) > 1 else hook_end  # never over the first label pill
     if land and not fast: hook_end = min(hook_end, 4.0)  # a long spoken hook: the card makes room for the pictures
     if hook_card and (land or title_bar != "none"):  # title_bar "none": frame 1 = clip + first caption only
         hp = Path(tmp) / "hook.png"; hook_png(script["hook_text"], hp, *((500, 940, 0) if land else (460, 800, hook_look)), lang=lang); add_png(hp, X, 140 if land else 330, 0, hook_end)
     if title_bar == "persistent" and not land and lang != "ja" and script.get("title"):
         tp = Path(tmp) / "title.png"; title_png(script["title"], tp, style[0]); add_png(tp, X, 150, hook_end, total + 1)
+    if guess:
+        gp = Path(tmp) / "guess.png"; guess_png(gp); add_png(gp, X, 170, 0, segs[1]["start"])
+        for j, (sc_, a_, b_) in enumerate(((1.35, 0, .05), (1.12, .05, .1), (1.0, .1, 1.3))):  # slams down on "It's real."
+            sp_ = Path(tmp) / f"stamp{j}.png"; stamp_png(sp_, sc_); add_png(sp_, X, int(0.38 * H) - 230, segs[1]["start"] + a_, segs[1]["start"] + b_)
     nfacts = len(script["lines"]); small = cap_size == "small" and not land and lang != "ja"
     for s in segs:
         if s["kind"] == "fact" and badge:
@@ -613,9 +663,10 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
             add_png(bp, X, 50 if land else 260, s["start"], s["start"] + s["dur"])
         if labels == "on" and s["kind"] == "fact" and not land and str(s.get("label", "")).strip():
             steps = (0.8, 0.87, 0.94, 1.0)  # pop-in 0.8 -> 1 over 0.15 s
+            t_l = s["start"] + (1.3 if guess and s["n"] == 1 else 0)  # after the REAL stamp
             for j, sc_ in enumerate(steps):
                 lp = Path(tmp) / f"l{s['n']}_{j}.png"; label_png(str(s["label"]).strip(), lp, sc_)
-                a_ = s["start"] + j * 0.05; b_ = s["start"] + (j + 1) * 0.05 if j < len(steps) - 1 else s["start"] + s["dur"]
+                a_ = t_l + j * 0.05; b_ = t_l + (j + 1) * 0.05 if j < len(steps) - 1 else s["start"] + s["dur"]
                 add_png(lp, X, int(0.30 * H) - 70, a_, b_)
         if s["kind"] == "question":  # pills A / B side by side at 0.45 H, at least the last 2 s
             a_ = max(s["start"], total - max(2.0, s["dur"]))

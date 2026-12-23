@@ -40,6 +40,9 @@ TIERS = {10: "0-4 Rookie · 5-7 Smart · 8-9 Great · 10 Perfect", 7: "0-2 Rooki
 # ws_loop arm (worksheet only): "real_test" = open loop from frame 0. Row 10 (the hardest) carries a red rubber stamp
 # instead of its HARD tag, and the hook slot says real_test_say(n). Avg view time was 3.4-15.7 s on 30-65 s Shorts.
 WS_LOOPS = ["off", "real_test"]
+# row1 test (learn.OPENING_TESTS): "fast" cuts the think time of row 1 only, so the first answer is written in sooner
+ROW1 = ["std", "fast"]
+ROW1_AFTER = 1.0  # seconds of countdown left after the voice on a fast row 1
 WORDS = {7: "seven", 10: "ten"}
 REAL_TEST_MAX_S = 1.2
 STAMP_TEXT = "THE REAL TEST"
@@ -487,7 +490,7 @@ def hook_line(tts, voice, text, max_s=REAL_TEST_MAX_S):
     return a
 
 
-def timeline(title, qs, voice, tts, hook_style="challenge", hook_say=None, ws_loop="off", end_cta="off"):
+def timeline(title, qs, voice, tts, hook_style="challenge", hook_say=None, ws_loop="off", end_cta="off", row1="std"):
     """The frame plan: segments, voice clips, SFX, scribbles. ws_loop="real_test" speaks real_test_say in the hook
     slot (instead of the title read) and marks the last row with the stamp; "off" is the plain worksheet."""
     n = len(qs); no_voice = voice in (None, "none")
@@ -522,7 +525,9 @@ def timeline(title, qs, voice, tts, hook_style="challenge", hook_say=None, ws_lo
         if i == n - 1: fx("stamp", t + 0.05)
         ql = say(q.get("say") or spoken(q["q"]), t + lead)
         dif = q.get("difficulty") if q.get("difficulty") in THINK else "medium"
-        cdur = round(max(MIN_AFTER[dif], (q.get("think") or dict(geo(n).think))[dif] + (lead - 0.25) - (lead + ql)), 2); think = lead + ql + cdur
+        cdur = round(max(MIN_AFTER[dif], (q.get("think") or dict(geo(n).think))[dif] + (lead - 0.25) - (lead + ql)), 2)
+        if i == 0 and row1 == "fast": cdur = min(cdur, ROW1_AFTER)
+        think = lead + ql + cdur
         k = think - 2.0
         while k > lead + ql - 1e-6:
             fx("tick", t + k); k -= 1.0
@@ -562,15 +567,15 @@ def timeline(title, qs, voice, tts, hook_style="challenge", hook_say=None, ws_lo
 
 
 def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challenge", hook_say=None, ws_loop="off",
-          end_cta="off"):
+          end_cta="off", row1="std"):
     """Render one worksheet Short. qs: [{"q", "a"}] (10 or 7). Returns the duration in seconds."""
     t_start = time.time()
     n, g = len(qs), geo(len(qs))
-    tl = timeline(title, qs, voice, tts, hook_style, hook_say, ws_loop, end_cta)
+    tl = timeline(title, qs, voice, tts, hook_style, hook_say, ws_loop, end_cta, row1)
     segs, vclips, sfx, extra, total, hook_end, fj = (tl[k] for k in ("segs", "vclips", "sfx", "extra", "total", "hook_end", "fj"))
     end = segs[-1]["dur"]
     print(f"worksheet timeline: hook {hook_end:.1f} (over Q1) | " + " ".join(f"Q{s['i'] + 1} {s['dur']:.1f}" for s in segs if s["kind"] == "q")
-          + f" | end {end:.1f} = {total:.1f} s | row {n} at {segs[-3]['start']:.2f} s | ws_loop {ws_loop}")
+          + f" | end {end:.1f} = {total:.1f} s | row {n} at {segs[-3]['start']:.2f} s | ws_loop {ws_loop} | first answer {segs[1]['start']:.1f} s")
 
     # ---- audio ----
     import sfx as SFX
