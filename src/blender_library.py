@@ -19,9 +19,10 @@ import clip_source
 ROOT = Path(__file__).resolve().parent.parent
 FILES = ROOT / "assets" / "space"
 SECONDS, FPS, PIECES = 60, 15, 6
+KEY = 5   # seconds between key frames: a fresh key frame is a faint pulse in the grain of a slow dark shot, so as few as a cut allows
 # args = options for src/blender_scenes.py
 SHOTS = {
-    "saturn": {"shows": "Saturn with its rings, the camera slowly passing in front of the rings",
+    "saturn": {"shows": "Saturn with its rings seen from above, the camera slowly circling closer and back again",
                "args": ["--scene", "planet_spin", "--planet", "saturn", "--speed", "0.5", "--cam=-4.5,-8,1.6;3.5,-7,2.4;0,0,0;50"]},
     "black_hole": {"shows": "A black hole with a glowing orange disk of gas turning around it", "args": ["--scene", "black_hole", "--speed", "0.5"]},
     "stars": {"shows": "A slow flight through a field of stars, a faint blue haze behind", "args": ["--scene", "starfield_fly", "--speed", "0.08"]},
@@ -32,12 +33,12 @@ def fetch(name, seconds, tmp, landscape):
     """A stretch of the shot (another one per script), or the whole shot when `seconds` needs it: that one loops cleanly."""
     src = FILES / f"{name}.mp4"
     if name not in SHOTS or not src.exists(): print(f"blender:{name} is not in the library, refused"); return None
-    out = Path(tmp) / f"blender-{name}-{round(seconds * 100)}.mp4"; need = seconds + 3   # a copy starts at a key frame, up to 2 s earlier
+    out = Path(tmp) / f"blender-{name}-{round(seconds * 100)}.mp4"; need = seconds + KEY + 1   # a copy starts at a key frame, up to KEY s earlier
     room = SECONDS - need
     at = random.Random(f"{(clip_source.CONTEXT.get('script') or {}).get('id')}|{name}").uniform(0, room) if room > 0 else 0
     cut = ["-ss", f"{at:.2f}", "-t", f"{need:.2f}"] if room > 0 else []
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *cut, "-i", str(src), "-an", "-c", "copy", "-movflags", "+faststart", str(out)], check=True, timeout=120)
-    clip_source.note(f"blender:{name}", creator="own 3D render", title=SHOTS[name]["shows"])
+    clip_source.note(f"blender:{name}", creator="own 3D render", title=SHOTS[name]["shows"], source="our own 3D drawings")   # in the description, so nobody takes it for a photo
     return out
 
 
@@ -56,7 +57,7 @@ def join(name, d):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(raw)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "1", "-i", str(raw), "-vf",
                     f"framerate=fps=30:interp_start=0:interp_end=255:scene=100,trim=duration={SECONDS},format=yuv420p",
-                    "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-aq-mode", "3", "-g", "60", "-movflags", "+faststart", str(out)], check=True)
+                    "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-aq-mode", "3", "-g", str(KEY * 30), "-keyint_min", str(KEY * 30), "-sc_threshold", "0", "-movflags", "+faststart", str(out)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out), "-vf", f"fps=12/{SECONDS},scale=960:-2,tile=3x4:padding=4", "-frames:v", "1", "-q:v", "3", str(d / f"{name}-12.jpg")], check=True)
     # the loop: last frame, first frame, and four times their difference
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.05", "-i", str(out), "-i", str(out), "-filter_complex",

@@ -1,13 +1,16 @@
 name: space-library
 # Renders the slow 3D shots of src/blender_library.py once, in parallel pieces. Never uploads a video to YouTube.
-# Result: shot, 12-frame sheet and loop check (last frame | first frame | 4x difference) on a DRAFT release space-library-<run id>.
-# After review (7/10 or better) commit the shot to assets/space/ and delete the draft.
+# Result: artifact space-library with the shot, a 12-frame sheet and a loop check (last frame | first frame | 4x difference).
+# After review (7/10 or better, also played in motion) commit the shot to assets/space/.
 # ubuntu-24.04 on purpose: its Blender 4.0 is the version the shots were judged with.
 on:
   workflow_dispatch:
     inputs:
       shots: {description: 'Names, comma separated (empty = all)', default: '', type: string}
-permissions: {contents: write}
+  push:   # TEMP while building
+    branches: [sprint/space-visual-library]
+    paths: [.github/space-shots.txt]
+permissions: {contents: read}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -45,7 +48,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: out, merge-multiple: true}
       - run: for s in $(echo '${{ needs.plan.outputs.shots }}' | tr -d '[]",'); do /usr/bin/python3 src/blender_library.py join $s out; done
-      - env: {GH_TOKEN: "${{ github.token }}"}
-        run: |
-          rm out/*-[0-9].mp4
-          gh release create "space-library-$GITHUB_RUN_ID" out/* --repo "$GITHUB_REPOSITORY" --draft --title "Slow 3D shots for review" --notes "Draft for review, delete when done."
+      - run: rm out/*-[0-9].mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: space-library, path: out/, retention-days: 30}

@@ -36,7 +36,7 @@ def parse(argv):
                     "whole turns, so the last frame runs into the first one")
     ap.add_argument("--cam", default="", help="other camera path for the scene: x,y,z;x,y,z;target x,y,z;lens mm")
     ap.add_argument("--speed", type=float, default=1.0, help="share of the normal motion per second (spin, flight); with --loop spins round to whole turns")
-    ap.add_argument("--piece", default="", help="i/n: render only this part of the frames, encoded as they are (join_pieces in blender_library.py finishes them)")
+    ap.add_argument("--piece", default="", help="i/n: render only this part of the frames, encoded as they are (join in blender_library.py finishes them)")
     ap.add_argument("--frame", type=float, default=None, help="render only this point (0-1) of the clip to --out as PNG")
     return ap.parse_args(argv)
 
@@ -217,7 +217,7 @@ def reset(a):
         sset(e, use_gtao=False, use_ssr=False, use_soft_shadows=False, shadow_cube_size="512", shadow_cascade_size="1024",
              volumetric_tile_size="8", volumetric_samples=32, use_volumetric_shadows=False,
              use_raytracing=False, use_fast_gi=False)
-        if a.loop: sset(e, shadow_cascade_size="4096")   # library shots are seen at full 1080p for a long time: no stair steps in shadows
+        if a.loop: sset(e, shadow_cascade_size="4096", use_soft_shadows=True)   # library shots are seen at full 1080p for a long time: no stair steps in shadows
         if not legacy_eevee():  # EEVEE Next on llvmpipe: the shadow pipeline doubles the frame time; planets light fine without
             sset(e, use_shadows=False)
     else:
@@ -394,8 +394,12 @@ def planet_material(kind, seed, sun_dir=SUN_DIR):
     else:  # gas giants + the blue "glass rain" planet + neptune: banded clouds
         w = N(nt, "ShaderNodeTexWave", Vector=p, Scale=2.6 if kind != "saturn" else 2.2, Distortion=3.0 if kind == "jupiter" else 1.2,
               Detail=6.0, Detail_Scale=1.2 if kind == "jupiter" else 0.6, attr__bands_direction="Z")
+        band = w.outputs[1]
+        if LOOP and kind == "saturn":   # uneven soft bands (noise by height only) instead of even stripes
+            w = N(nt, "ShaderNodeTexNoise", Vector=N(nt, "ShaderNodeCombineXYZ", Z=zsep).outputs[0], Scale=4.0, Detail=4.0, Roughness=0.6)
+            band = N(nt, "ShaderNodeMapRange", Value=w.outputs[0], From_Min=0.25, From_Max=0.75, To_Min=0.1, To_Max=0.75).outputs[0]
         n2 = N(nt, "ShaderNodeTexNoise", Vector=p, Scale=6.0, Detail=10.0)
-        f = math_(nt, "ADD", math_(nt, "MULTIPLY", w.outputs[1], 0.8), math_(nt, "MULTIPLY", n2.outputs[0], 0.2))
+        f = math_(nt, "ADD", math_(nt, "MULTIPLY", band, 0.8), math_(nt, "MULTIPLY", n2.outputs[0], 0.2))
         pal = {"jupiter": [(0.15, (0.35, 0.18, 0.08)), (0.35, (0.75, 0.55, 0.35)), (0.5, (0.92, 0.85, 0.72)), (0.62, (0.62, 0.32, 0.14)), (0.8, (0.88, 0.78, 0.6))],
                "saturn": [(0.15, (0.5, 0.36, 0.16)), (0.4, (0.82, 0.66, 0.38)), (0.6, (0.95, 0.84, 0.58)), (0.85, (0.72, 0.55, 0.28))],
                "blue": [(0.15, (0.005, 0.03, 0.2)), (0.45, (0.02, 0.12, 0.5)), (0.65, (0.08, 0.28, 0.75)), (0.85, (0.02, 0.06, 0.35))],
@@ -453,7 +457,7 @@ def rings(planet_r, seed):
     a = N(nt, "ShaderNodeSeparateColor", Color=alpha).outputs[0]
     mx = N(nt, "ShaderNodeMixShader", _1=t.outputs[0], _2=b.outputs[0]); L(nt, math_(nt, "MULTIPLY", a, 0.92), mx.inputs[0])
     out_mat(nt, mx.outputs[0]); o.data.materials.append(m)
-    sset(m, shadow_method="HASHED", use_transparent_shadow=True)
+    sset(m, shadow_method="CLIP" if LOOP else "HASHED", alpha_threshold=0.25, use_transparent_shadow=True)   # hashed = grain on the planet, visible in a long shot
     return o
 
 
@@ -471,7 +475,7 @@ def make_planet(kind, r, seed, loc=(0, 0, 0), sun_dir=SUN_DIR):
         a = atmosphere(r * 1.02, (1.0, 0.5, 0.3), sun_dir, 1.2, 4.0); a.parent = root
     elif kind == "venus":
         a = atmosphere(r * 1.03, (1.0, 0.85, 0.55), sun_dir, 2.5, 3.0); a.parent = root
-    elif kind in ("jupiter", "saturn"):
+    elif kind == "jupiter" or kind == "saturn" and not LOOP:   # up close the haze shell is a second outline
         a = atmosphere(r * 1.02, (1.0, 0.85, 0.65), sun_dir, 1.2, 4.0); a.parent = root
     if kind == "saturn":
         rg = rings(r, seed); rg.parent = root
@@ -515,9 +519,10 @@ def scene_starfield_fly(a, rng):
     for i in range(n):
         x, z = rng.uniform(-14, 14), rng.uniform(-24, 24)
         if abs(x) < 0.6 and abs(z) < 0.6: x += 1.2
-        if a.loop and abs(x) < 2.2 and abs(z) < 1.5: x += math.copysign(2.4, x)   # at slow speed a star next to the camera is a blob
         y = rng.uniform(-5, length) if not a.loop else rng.uniform(-5, travel - 5)
         r = rng.uniform(0.012, 0.04) * (3 if rng.random() < 0.03 else 1)
+        while a.loop and max(abs(x) / 0.75, abs(z) / 0.4219) < 160 * r:   # that is the distance at which it leaves the frame: never more than 16 px wide
+            x, z = rng.uniform(-14, 14), rng.uniform(-24, 24)
         copies = [y + j * travel for j in range(int(math.ceil((length + travel) / travel)) + 1)] if a.loop else [y]
         nv = 0
         for cy in copies:
@@ -533,7 +538,13 @@ def scene_starfield_fly(a, rng):
     o = bpy.data.objects.new("stars", me); bpy.context.collection.objects.link(o)
     m = mat("star"); nt = nodes(m)
     ca = N(nt, "ShaderNodeVertexColor", attr__layer_name="Col")
-    out_mat(nt, N(nt, "ShaderNodeEmission", Color=ca.outputs[0], Strength=40.0).outputs[0]); me.materials.append(m)
+    power = 40.0
+    if a.loop:  # the glow of a star vanishes when the star leaves the frame, which looks like a light going out: fade every star near the edge
+        v = N(nt, "ShaderNodeSeparateXYZ", Vector=N(nt, "ShaderNodeCameraData").outputs["View Vector"]).outputs
+        side = lambda o, half: math_(nt, "DIVIDE", math_(nt, "ABSOLUTE", math_(nt, "DIVIDE", o, v[2])), half)   # 1.0 = edge of a 16:9 frame at 24 mm
+        edge = math_(nt, "MAXIMUM", side(v[0], 0.75), side(v[1], 0.4219))
+        power = N(nt, "ShaderNodeMapRange", attr__interpolation_type="SMOOTHSTEP", Value=edge, From_Min=0.7, From_Max=0.97, To_Min=power, To_Max=0.0).outputs[0]
+    out_mat(nt, N(nt, "ShaderNodeEmission", Color=ca.outputs[0], Strength=power).outputs[0]); me.materials.append(m)
     cam, tgt = camera((0, -4, 0), (0, 50, 0), lens=24)
     cam.constraints.clear(); cam.rotation_euler = (math.radians(90), 0, 0)
     if a.loop: cam.data.clip_end = length   # so the far edge of the field is the same at every moment
@@ -548,8 +559,8 @@ def scene_black_hole(a, rng):
     world_stars(a.seed, density=1.1, nebula=0.12, tint=(0.4, 0.15, 0.05), tint2=(0.1, 0.05, 0.3))
     f1 = bpy.context.scene.frame_end
     sc = bpy.context.scene
-    bloom(sc, 0.05, 1.2, 5.0)
-    hole = sphere("horizon", 1.0, seg=64)
+    bloom(sc, 0.025 if a.loop else 0.05, 1.2, 5.0)
+    hole = sphere("horizon", 1.05 if a.loop else 1.0, seg=128 if a.loop else 64)   # --loop: black right up to the ring, or the cut end of the disk shows in between
     hm = mat("black"); hnt = nodes(hm); out_mat(hnt, N(hnt, "ShaderNodeEmission", Color=(0, 0, 0, 1), Strength=0).outputs[0]); hole.data.materials.append(hm)
 
     def disk_mat(name, inner, outer, gain, seed_off):
@@ -586,7 +597,11 @@ def scene_black_hole(a, rng):
     # photon ring
     bpy.ops.mesh.primitive_torus_add(major_radius=1.06, minor_radius=0.018, major_segments=128, minor_segments=8)
     ring = bpy.context.object; ring.rotation_euler = (math.radians(90) - elev, 0, 0); ring.location = (0, 0.05, 0)
-    rm = mat("photon", "BLEND"); rnt = nodes(rm); out_mat(rnt, emit_add(rnt, (1.0, 0.85, 0.6, 1), 12.0)); ring.data.materials.append(rm)
+    rm = mat("photon", "BLEND"); rnt = nodes(rm); glow = 12.0
+    if a.loop:  # the front of the disk lies over the lower part of the ring: fade the ring out there
+        z = N(rnt, "ShaderNodeSeparateXYZ", Vector=N(rnt, "ShaderNodeNewGeometry").outputs["Position"]).outputs[2]
+        glow = math_(rnt, "MULTIPLY", N(rnt, "ShaderNodeMapRange", attr__interpolation_type="SMOOTHSTEP", Value=z, From_Min=-0.35, From_Max=0.1).outputs[0], glow)
+    out_mat(rnt, emit_add(rnt, (1.0, 0.85, 0.6, 1), glow)); ring.data.materials.append(rm)
 
 
 def scene_sun_surface(a, rng):
