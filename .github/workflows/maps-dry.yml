@@ -2,7 +2,7 @@ name: maps-dry
 # throwaway: dry renders and timing for sprint/drawn-visuals-maps. No upload, no state saved.
 on:
   push: {branches: [sprint/drawn-visuals-maps-dry]}
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   timing:
     runs-on: ubuntu-latest
@@ -68,3 +68,14 @@ jobs:
         env: {PART: "${{ matrix.part }}"}
       - uses: actions/upload-artifact@v4
         with: {name: "scene-sheets-${{ matrix.part }}", path: "out/*.jpg", retention-days: 14}
+  review:   # private draft release with the review copies, like the other dry runs
+    needs: [short, sheets]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: all}
+      - run: |
+          mkdir -p sheets; cp all/scene-sheets-*/*.jpg sheets/; (cd sheets && zip -q ../scene-sheets.zip *.jpg); mkdir f; cp all/dry-*/*-frames.jpg f/; (cd f && zip -q ../short-frames.zip *.jpg)
+          gh release create "maps-dry-$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" --draft --title "maps dry run $GITHUB_RUN_ID (review only)" --notes "Dry renders of sprint/drawn-visuals-maps. Not for upload." scene-sheets.zip short-frames.zip $(ls all/dry-*/*.mp4)
+        env: {GH_TOKEN: "${{ github.token }}"}
