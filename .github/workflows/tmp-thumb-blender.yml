@@ -1,0 +1,22 @@
+name: TEMP thumb blender (never merge)
+on:
+  push: {branches: [sprint/thumb-subjects-and-stills-dry], paths: [tools/make_thumb_subjects.py, .github/tmp/blender.json]}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.x.outputs.m }}", args: "${{ steps.x.outputs.args }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: echo "m=$(jq -c .names .github/tmp/blender.json)" >> $GITHUB_OUTPUT; echo "args=$(jq -r .args .github/tmp/blender.json)" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {name: "${{ fromJson(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq blender libegl1 python3-numpy ffmpeg
+      - run: blender -b --factory-startup -P tools/make_thumb_subjects.py -- out ${{ matrix.name }} ${{ needs.plan.outputs.args }} | tail -5
+      - uses: actions/upload-artifact@v4
+        with: {name: "bl-${{ matrix.name }}", path: "out/*.png", retention-days: 5}
