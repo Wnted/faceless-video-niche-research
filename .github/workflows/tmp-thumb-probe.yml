@@ -3,7 +3,6 @@ on:
   push: {branches: [sprint/thumb-subjects-and-stills-dry], paths: [.github/tmp/**]}
 jobs:
   stills:
-    if: hashFiles('.github/tmp/none') == ''
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

@@ -25,3 +25,4 @@ for land in (True, False):
         if not c: print("no clip", q); continue
         r = old(c, out / f"real-{n}.jpg"); n += 1; bad += not r[1]; print("real", q, "landscape" if land else "portrait", "->", r, info(c))
 print(f"real clips: {n}, without a still: {bad}")
+
