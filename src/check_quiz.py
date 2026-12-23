@@ -3,7 +3,8 @@
 python src/check_quiz.py   -> prints counts, exits 1 on errors
 Checks: no duplicate questions, answer is among options, options unique (emoji: 4 distinct answers per category),
 flag names map to a PNG, lookalike flag codes exist, no invented statistics in titles / hooks / tags (claims_lint.py),
-unscramble rows are exact anagrams, clue countries have 3 clues and a flag, find-it puzzles have one answer, close decoys are 3 other answers.
+unscramble rows are exact anagrams, clue countries have 3 clues and a flag, every emoji puzzle has 3 wrong answers that do not fit its emojis,
+find-it puzzles have one answer.
 """
 import ast, json, re, sys
 from pathlib import Path
@@ -117,13 +118,20 @@ def clue_errors(clues, names):
     return out
 
 
-def decoy_errors(close, emoji):
-    """Errors in quiz_bank.CLOSE_DECOYS: at most 20 known answers, each with 3 different decoys that are not the answer."""
-    out = [] if len(close) <= 20 else [f"decoys: {len(close)} items, at most 20"]
-    answers = {a for _, _, a in emoji}
+def decoy_errors(close, emoji, also_fits=None):
+    """Errors in quiz_bank.CLOSE_DECOYS: every emoji answer has a list of different wrong answers, three of them no answer of any
+    puzzle (so three are always left, whatever else is in the video), and none that fits the emojis as well (ALSO_FITS)."""
+    out, also_fits = [], also_fits or {}
+    answers = {a for _, _, a in emoji}; norms = {norm(a) for a in answers}
+    out += [f"decoys: no wrong answers for {a!r}" for a in sorted(answers - set(close))]
+    out += [f"decoys: {a!r} is not an emoji answer" for a in list(close) + list(also_fits) if a not in answers]
     for a, d in close.items():
-        if a not in answers: out.append(f"decoys: {a!r} is not an emoji answer")
-        if len({norm(x) for x in d} | {norm(a)}) != 4: out.append(f"decoys {a!r}: needs 3 different wrong answers")
+        ns = [norm(x) for x in d]
+        if len(set(ns)) != len(ns) or norm(a) in ns: out.append(f"decoys {a!r}: a wrong answer is there twice or is the answer")
+        if len(set(ns) - norms) < 3: out.append(f"decoys {a!r}: needs 3 wrong answers that are no answer of another puzzle")
+        for x in d:
+            if norm(x) in {norm(y) for y in also_fits.get(a, ())}: out.append(f"decoys {a!r}: {x!r} fits the emojis too")
+            if len(x) > 24: out.append(f"decoys {a!r}: {x!r} is too long for a tile")
     return out
 
 
@@ -173,12 +181,12 @@ def main():
     wp = ROOT / "data" / "worksheet_packs.json"
     packs = json.loads(wp.read_text(encoding="utf-8"))["packs"] if wp.exists() else []
     errs.extend(worksheet_errors(packs))
-    errs.extend(clue_errors(B.CLUES, names)); errs.extend(decoy_errors(B.CLOSE_DECOYS, B.EMOJI))
+    errs.extend(clue_errors(B.CLUES, names)); errs.extend(decoy_errors(B.CLOSE_DECOYS, B.EMOJI, B.ALSO_FITS))
     import find_it
     fe, fn = find_it.bank_errors(); errs.extend(fe); print(f"find it: {fn} puzzles checked, {len(find_it.OBJ)} drawn objects")
     lint, known = claims_lint.repo_errors(); errs.extend("claims: " + e for e in lint)
     print(f"claims lint: {len(lint)} errors, {len(known)} known lines in longform_quiz.py (quiz-longform-rebuild replaces them)")
-    print(f"clues: {len(B.CLUES)} countries, close decoys: {len(B.CLOSE_DECOYS)}")
+    print(f"clues: {len(B.CLUES)} countries, emoji puzzles with wrong answers: {len(B.CLOSE_DECOYS)}")
     print(f"worksheet: {len(packs)} packs, {sum(len(p.get('questions', [])) for p in packs)} questions")
 
     print(f"emoji: {len(B.EMOJI)}, this-or-that: {len(B.THIS_OR_THAT)}, listfill: {sum(len(v[2]) for v in B.LISTFILL.values())}, flags: {len(names)}, lookalikes: {len(look)}, errors: {len(errs)}")
