@@ -14,8 +14,8 @@
    "text": "The International Space Station circles Earth about every 90 minutes.",
    "visual": "international space station orbit",
    "clips": [
-    "pb:238",
-    "nasa:s134e010593"
+    "nasa:s134e010593",
+    "pb:238"
    ],
    "label": "90 MINUTES"
   },
@@ -34,8 +34,8 @@
    "visual": "earth day night terminator",
    "clips": [
     "pb:215598",
-    "pb:2611",
-    "pb:30878"
+    "pb:30878",
+    "pb:2611"
    ]
   },
   {
@@ -43,7 +43,7 @@
    "visual": "astronaut inside space station",
    "clips": [
     "pb:197658",
-    "pb:222"
+    "pb:175333"
    ],
    "label": "GMT"
   },
@@ -51,9 +51,9 @@
    "text": "And in that single day they travel about 420,000 miles. That's farther than the Moon.",
    "visual": "moon seen from space station",
    "clips": [
-    "nasa:s134e011533",
     "pb:58290",
-    "pb:140728"
+    "pb:140728",
+    "nasa:s134e011533"
    ],
    "label": "420,000 MILES"
   }
