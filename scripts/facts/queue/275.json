@@ -2,7 +2,7 @@
  "id": "275",
  "topic": "space, Earth and extreme nature",
  "title": "How Hot Is the Sun's Core?",
- "hook": "The Sun's core is 15 million degrees, and four million tons vanish there every second.",
+ "hook": "The Sun's core is 15 million degrees Celsius, and four million tons vanish there every second.",
  "hook_text": "15 MILLION °C",
  "hook_visual": "sun surface flares",
  "claim": "The Sun's core is about 15 million degrees Celsius",
@@ -70,7 +70,7 @@
    "170,000 years, 5 billion years and 0.03 percent cut (no source could be opened)",
    "neutrino line and eight-minute weight loss added",
    "hook reworded (same number) so it does not echo the posted script 153",
-   "2026-12-23 stronger hook, facts unchanged: 'The Sun's core is about 15 million degrees Celsius.' -> 'The Sun's core is 15 million degrees, and four million tons vanish there every second.'"
+   "2026-12-23 stronger hook, facts unchanged: 'The Sun's core is about 15 million degrees Celsius.' -> 'The Sun's core is 15 million degrees Celsius, and four million tons vanish there every second.'"
   ],
   "changed_pass_1": [
    "'many thousands of years' -> NASA's 170,000 years"

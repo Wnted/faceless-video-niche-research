@@ -19,8 +19,8 @@
   },
   {
    "text": "But hit a wall at 30 miles an hour and stop within four inches, and your body takes about 90 times the force of gravity.",
-   "visual": "car wreck",
-   "visual2": "crash test dummy",
+   "visual": "car crash",
+   "visual2": "crash test",
    "label": "90 G",
    "clips": [
     "pb:16937",
@@ -30,8 +30,8 @@
   },
   {
    "text": "So engineers let parts of the car give way. The metal folds up and soaks up the energy of the crash.",
-   "visual": "damaged car front",
-   "visual2": "crumpled metal car",
+   "visual": "car body repair",
+   "visual2": "damaged car",
    "label": "SOFT FRONT",
    "clips": [
     "pb:28544",
@@ -41,8 +41,8 @@
   },
   {
    "text": "Folding also stretches the stop. Take two feet instead of four inches, and the 90 drops to about 15.",
-   "visual": "car accident damage",
-   "visual2": "wrecked car",
+   "visual": "car accident",
+   "visual2": "tow truck car",
    "label": "15 G",
    "clips": [
     "pb:252251",
@@ -74,8 +74,8 @@
   },
   {
    "text": "So when a modern car looks wrecked after a crash, the crumpling did its job.",
-   "visual": "wrecked car",
-   "visual2": "car junkyard",
+   "visual": "broken car accident",
+   "visual2": "car collision",
    "clips": [
     "pb:356946",
     "pb:356947"

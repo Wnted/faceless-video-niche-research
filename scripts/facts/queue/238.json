@@ -29,7 +29,7 @@
    "visual": "hand close up"
   },
   {
-   "text": "That adds up to four centimeters a year. So in 70 years, if they never broke, almost three meters each.",
+   "text": "Fingernails add up to about four centimeters a year. So in 70 years, if they never broke, almost three meters each.",
    "visual": "very long nails",
    "label": "3 METERS"
   },
@@ -66,7 +66,8 @@
   "changed": [
    "checked against the study abstract, text unchanged",
    "2026-12-23 stronger hook, facts unchanged: 'Your fingernails grow about 4 centimeters a year.' -> 'Never cut your nails, and in 70 years each one could be almost three meters long.'",
-   "hook_text '4 CM A YEAR' -> 'ALMOST 3 METERS'"
+   "hook_text '4 CM A YEAR' -> 'ALMOST 3 METERS'",
+   "line 5: 'That adds up' -> 'Fingernails add up', because the line before is about the little finger"
   ],
   "changed_pass_1": [
    "'clipping never hurts, dead keratin' dropped, not checked",
