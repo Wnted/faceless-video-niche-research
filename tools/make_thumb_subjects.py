@@ -604,9 +604,9 @@ def movie_camera():
 
 
 def voyager_away():
-    """The same Voyager, seen from the other side in the light of a far Sun, with a glow of thin gas around it."""
-    voyager(); root = bpy.data.objects["root"]; root.rotation_euler = (math.radians(118), math.radians(18), math.radians(-28))
-    light((-6, -4, -3), 900, 4, (.75, .30, 1.0)); light((6, -6, 5), 700, 3, (.25, .75, 1.0))
+    """The same Voyager from behind, flying away from us: the back of the dish and the ten-sided body."""
+    voyager(); root = bpy.data.objects["root"]; root.rotation_euler = (math.radians(62), math.radians(28), math.radians(200))
+    light((-7, -5, -2), 500, 3, (.45, .40, 1.0)); light((0, -9, 7), 700, 4)
 
 
 MODELS = dict(eye=eye, hourglass=hourglass, microwave=microwave, plate=plate, snake=snake, cold_hand=cold_hand, tap=tap, helmet=helmet, prism=prism, movie_camera=movie_camera,
