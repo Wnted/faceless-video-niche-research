@@ -189,18 +189,20 @@ def text_layer(im, xy, text, f, fill, anchor="mm", stroke=0, stroke_fill=(0, 0, 
 
 
 def text_img(text, weight, size, fill=(255, 255, 255), stroke=6, stroke_fill=(0, 0, 0), max_w=960, max_lines=2,
-             min_size=44, gap=1.08):
-    """Tight RGBA image of centred, wrapped, stroked text."""
+             min_size=44, gap=1.08, balance=False):
+    """Tight RGBA image of centred, wrapped, stroked text. balance: 2 lines break where their widths are most equal."""
     def make():
         d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
         f, lines = wrap(d, text, weight, size, max_w, max_lines, min_size=min_size)
+        if balance and len(lines) == 2:
+            ws = text.split(); lines = min(((" ".join(ws[:k]), " ".join(ws[k:])) for k in range(1, len(ws))), key=lambda p: max(d.textlength(l, font=f) for l in p))
         lh = int(f.size * gap); w = int(max(d.textlength(l, font=f) for l in lines)) + 2 * stroke + 8
         im = Image.new("RGBA", (w, lh * len(lines) + 2 * stroke + int(f.size * 0.3)), (0, 0, 0, 0))
         dd = ImageDraw.Draw(im)
         for k, l in enumerate(lines):
             dd.text((w / 2, stroke + 2 + k * lh), l, font=f, fill=fill, anchor="ma", stroke_width=stroke, stroke_fill=stroke_fill)
         return im.crop(im.getbbox() or (0, 0, 1, 1))
-    return cached(("txt", text, weight, size, fill, stroke, stroke_fill, max_w, max_lines, min_size, gap), make)
+    return cached(("txt", text, weight, size, fill, stroke, stroke_fill, max_w, max_lines, min_size, gap, balance), make)
 
 
 def pill(text, size, bg, fg=INK, padx=28, h=None):
@@ -483,7 +485,7 @@ class Scene:
             word = self.ui.get("hard" if hard else "last", "LAST")
             chip = cached(("chipfinal", p.i, p.n, word), lambda: pill(f"Q{p.i}/{p.n} {word}", 44, RED, (255, 255, 255)))
         ccx = CHIP_X + chip.width / 2
-        if p.kind == "reveal" and p.n >= 4 and p.i == p.n // 2 and not p.last:  # mid-video comment beat
+        if p.kind == "reveal" and p.n >= 4 and p.i == p.n // 2 and not p.last and not getattr(p, "ask", None):  # mid-video comment beat
             k = A.ease_out_back(A.prog(p.lt, 0.35, 0.22))
             if k > 0:
                 out.append(A.Sprite(self.strip_text(self.ui.get("mid", "Keeping score? Comment it!")), W / 2,
@@ -516,7 +518,7 @@ class Scene:
     def strip_text(self, text):
         """Hook / closing line in the accent colour, sized to fit the 150-325 strip (2 lines never touch the card)."""
         def make():
-            img = text_img(text.upper(), "Black", 92, fill=self.acc, stroke=7, max_w=940, min_size=56)  # 60 px side margins
+            img = text_img(text.upper(), "Black", 92, fill=self.acc, stroke=7, max_w=940, min_size=56, balance=True)  # 60 px side margins
             s = min(1.0, 170 / img.height); return img if s >= 1 else A.scaled(img, s)
         return cached(("strip", text, self.acc), make)
 
@@ -715,7 +717,7 @@ def read_time(text):
 
 def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_cls=None, cd=CD,
           closing=None, lang="en", title_bar="hook_card", ending=None, *, fmt=None, music="bed",
-          hook_style="challenge", reveal_min=1.6, end_cta="off"):
+          hook_style="challenge", reveal_min=1.6, end_cta="off", ask=None):
     """Render one quiz Short. Returns its duration in seconds.
     scene_cls/cd/closing let other quiz formats (quiz_formats.py, flags.py) reuse this timeline.
     A question may carry "say" (spoken question), "say_answer" (spoken reveal) and "why" (fact card at the reveal).
@@ -723,6 +725,9 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_
     music "bed" | "none"; hook_style "challenge" (hook spoken + shown over Q1) | "question_first" (Q1 is the hook).
     ending (trivia comment_q arm): {"text", "a", "b"} spoken comment question + A / B pills at y 1320-1520.
     theme: legacy int arm / name / dict; the look is fixed per format (FORMAT_THEME). title_bar: ignored (legacy).
+    ask: the format's own closing question, on screen in the last reveal instead of "Comment your score!"; the mid-video
+    "Keeping score?" strip is then left out. None (es / pt, trivia) = as before.
+    A question may also carry "cd": its own think time instead of cd.
     end_cta "on" (English, not with `ending`): CTA_SAY after the closing line + CTA_TEXT in the strip (END_CTAS)."""
     t_start = time.time()
     rng = np.random.default_rng(seed); prng = random.Random(seed); ui = UI[lang]
@@ -767,7 +772,7 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_
         words = word_times(q["q"], lead, ql) if sc.karaoke and not no_voice and q.get("say", q["q"]) == q["q"] else []
         # v2.2: cd = minimum think time from the first frame of the question (ring drains from there);
         # after the voice there is always at least sc.min_after s of countdown.
-        cdur = round(max(sc.min_after, cd - qd), 2); think = qd + cdur
+        cdur = round(max(sc.min_after, q.get("cd", cd) - qd), 2); think = qd + cdur
         if i == n and n > 1: fx("stamp", t + 0.05)  # sting on the final (hard) question
         segs.append(dict(start=t, dur=qd, kind="q", i=i, opts_at=oa, words=words, lead=lead, think=think, qd=qd)); t += qd
         k = cdur - 2.0
@@ -793,7 +798,7 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_
                     al = cta_at - 0.4 + say(CTA_SAY, t + cta_at)
                 except Exception as e:
                     print("end_cta skipped:", str(e)[:120]); cta_at = None
-        rd = max(reveal_min, 0.4 + al + 0.35, 0.65 + read_time(q.get("why"))) + (LOOP_FADE if last else 0.0)
+        rd = max(reveal_min, 0.4 + al + (0.15 if last and ask else 0.35), 0.65 + read_time(q.get("why"))) + (LOOP_FADE if last else 0.0)
         segs.append(dict(start=t, dur=rd, kind="reveal", i=i, pills_at=pills_at, cta_at=cta_at)); t += rd
     total = t
     print("timeline: " + " | ".join(f"Q{segs[k]['i']} {segs[k]['dur']:.1f}+{segs[k + 1]['dur']:.1f}+{segs[k + 2]['dur']:.1f}"
@@ -843,7 +848,7 @@ def build(questions, category, hook, voice, out_path, tts, seed, theme=0, scene_
         return P(kind=sg["kind"], i=sg["i"], n=n, q=q, lt=lt, T=T, dur=sg["dur"], cd=cd, hook=show_hook,
                  hook_until=hook_until, words=sg.get("words", []), opts_at=sg.get("opts_at", 0), lead=sg.get("lead", 0),
                  think=sg.get("think", cd), qd=sg.get("qd", 0.0),
-                 last=sg["i"] == n, closing_text=ending["text"] if ending else (ui["comment"] if n > 1 else closing),
+                 last=sg["i"] == n, closing_text=ending["text"] if ending else ask or (ui["comment"] if n > 1 else closing), ask=ask,
                  cta_at=sg.get("cta_at"))
     seg_q = {(s["kind"], s["i"]): s for s in segs}
     try:

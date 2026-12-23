@@ -1,6 +1,6 @@
 name: produce-facts
 on:
-  schedule: [{cron: "17 19 * * *"}, {cron: "7 1 * * *"}, {cron: "7 16 * * *"}]   # ~2pm US Eastern + one A/B slot (cut from 3/day 2026-12-18, inauthentic-content risk); slot A/B: 01:07 runs on even days, 16:07 on odd days (one of the two per day)
+  schedule: [{cron: "7 1 * * *"}, {cron: "7 16 * * *"}]   # 2 a day, both every day; GitHub fires them hours late, so they land ~06-07 and ~20 UTC (cut from 3/day 2026-12-18, inauthentic-content risk; the 19:17 slot landed within 3 h of the 16:07 one)
   workflow_dispatch:
     inputs:
       privacy: {description: 'YouTube privacy for this run', default: '', type: string}
@@ -18,14 +18,8 @@ jobs:
       - uses: actions/checkout@v4
         with: {sparse-checkout: state}
       - id: g
-        env: {P: "${{ secrets.PEXELS_API_KEY || secrets.PIXABAY_API_KEY }}", T: "${{ secrets.YT_REFRESH_TOKEN_FACTS }}", S: "${{ github.event.schedule }}"}
+        env: {P: "${{ secrets.PEXELS_API_KEY || secrets.PIXABAY_API_KEY }}", T: "${{ secrets.YT_REFRESH_TOKEN_FACTS }}"}
         run: |
-          # slot A/B (docs/winners.md): '7 1' runs on even days, '7 16' on odd days. Gate on which cron fired, not the clock
-          # hour: crons fire hours late, so an hour check let both slots through (3 posts/day instead of 2). Dispatches always run.
-          D=$(( 10#$(date -u +%d) % 2 ))
-          if [ "$S" = "7 16 * * *" ] && [ $(( 10#$(date -u +%H) )) -lt 16 ]; then D=$(( 10#$(date -u -d yesterday +%d) % 2 )); fi   # fired after midnight: use its own day
-          if { [ "$S" = "7 1 * * *" ] && [ $D = 1 ]; } || { [ "$S" = "7 16 * * *" ] && [ $D = 0 ]; }; then
-            echo "slot A/B: not this slot's day - skipping"; echo go=false >> $GITHUB_OUTPUT; exit 0; fi
           if [ -n "$P" ] && { [ -f state/yt_facts.enc ] || { [ "facts" = facts ] && [ -n "$T" ]; }; }; then echo go=true >> $GITHUB_OUTPUT
           else echo "Not set up yet (needs PEXELS_API_KEY or PIXABAY_API_KEY + youtube-auth for facts) - skipping"; echo go=false >> $GITHUB_OUTPUT; fi
   make:
@@ -35,13 +29,13 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Skip if this channel posted under 2 h ago (catchup dispatch + late cron = double post)
+      - name: Skip if this channel posted under 5 h ago (catchup dispatch + late cron = double post; close pairs split the views)
         id: recent
         if: github.event_name == 'schedule'
         continue-on-error: true   # fail open: a broken check never blocks the post
         run: |
           git fetch -q --depth=1 origin main && git show origin/main:state/videos_facts.json > "$RUNNER_TEMP/v.json" || cp state/videos_facts.json "$RUNNER_TEMP/v.json"
-          python3 src/catchup.py recent "$RUNNER_TEMP/v.json" >> $GITHUB_OUTPUT
+          python3 src/catchup.py recent "$RUNNER_TEMP/v.json" 5 >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5
         if: steps.recent.outputs.skip != 'true'
         with: {python-version: "3.12", cache: pip}

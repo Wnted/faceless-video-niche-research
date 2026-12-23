@@ -1,7 +1,7 @@
 """The "scene" long-form chapter renderer (docs/winners.md 2026-12-18 #1: second-person psychology/body videos, 7-9 min).
 
-One blurred still per 20-60 s (a frame of the line's stock clip), the spoken sentence in a rounded dark box, the word
-being spoken in yellow (karaoke, timing estimated from word length), calm voice (tts at speed 0.8, 0.6 s between sentences, ~2.6 words/s), no whoosh, no cuts.
+One blurred still per 24-40 s (a frame of the line's stock clip; it only changes where a new line starts, see new_still), the
+spoken sentence in a rounded dark box, the word being spoken in yellow (karaoke, timing estimated from word length), calm voice (tts at speed 0.8, 0.6 s between sentences, ~2.6 words/s), no whoosh, no cuts.
 build(...) returns the chapter duration; output matches facts.build's encode (1920x1080, 30 fps, h264, aac 48 kHz) so
 longform_explained.py can concat scene and normal chapters with -c copy. Any failure -> caller falls back to facts.build.
 """
@@ -15,7 +15,9 @@ import facts, render as R
 
 W, H = 1920, 1080
 YELLOW, WHITE = (255, 214, 0), (255, 255, 255)
-STILL_S = 30.0   # a new background still after about this many seconds (at a line break)
+STILL_S = 24.0   # a new background still at the first line start after this many seconds
+EARLY_S = 10.0   # chapter 1 only: the still after the hook may already change after this many seconds
+TITLE_S = 3.5    # hook_text stays on screen this long at the start of chapter 1
 GAP = 0.6        # silence between sentences (calm pace: ~2.6 words/s with tts speed 0.8)
 
 
@@ -55,9 +57,31 @@ def word_times(words, dur):
     return list(c / w.sum() * dur)
 
 
-def frame(bg, words, k, heading=False):
-    """bg + rounded dark box (bottom third) with the sentence; word k yellow (all yellow for a chapter heading)."""
+def new_still(starts_line, since, shown, opening):
+    """A still belongs to a whole line, so it never changes inside one. since = seconds the current still is up, shown = stills so
+    far, opening = chapter 1: there the picture also changes right after the hook and once more after EARLY_S, then it stays calm."""
+    if not shown: return True
+    return starts_line and since >= ({1: 0.0, 2: EARLY_S}.get(shown, STILL_S) if opening else STILL_S)
+
+
+def big_text(d, text, cy, size, fill):
+    """Large outlined text centred on height cy, at most 3 lines; returns its top."""
+    f, lines = R.wrap(d, text, "Black", size, 1640, 3); top = cy - len(lines) * f.size * 1.18 / 2
+    R.center_text(d, lines, f, W / 2, top, fill, stroke=8, stroke_fill=(0, 0, 0))
+    return top
+
+
+def heading_card(bg, text, part=None):
+    """Chapter start: the heading large in the middle, "2 / 5" above it."""
+    im = bg.copy(); d = ImageDraw.Draw(im); top = big_text(d, text.rstrip("."), H / 2, 120, YELLOW)
+    if part: d.text((W / 2, top - 50), f"{part[0]} / {part[1]}", font=R.font("Bold", 60), fill=WHITE, anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
+    return im
+
+
+def frame(bg, words, k, title=None):
+    """bg + rounded dark box (bottom third) with the sentence; word k yellow. title = hook_text, large in the upper half."""
     im = bg.copy(); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    if title: big_text(d, title, 310, 150, WHITE)
     f, lines = R.wrap(d, " ".join(words), "Bold", 64, 1500, 3, min_size=44)
     lh = f.size * 1.3; bh = len(lines) * lh + 70; top = H - 110 - bh
     bw = max(d.textlength(ln, font=f) for ln in lines) + 110
@@ -66,30 +90,39 @@ def frame(bg, words, k, heading=False):
     for j, ln in enumerate(lines):
         x = (W - d.textlength(ln, font=f)) / 2; y = top + 35 + j * lh
         for wd in ln.split():
-            d.text((x, y), wd, font=f, fill=YELLOW if heading or i == k else WHITE)
+            d.text((x, y), wd, font=f, fill=YELLOW if i == k else WHITE)
             x += d.textlength(wd + " ", font=f); i += 1
     im.paste(ov, (0, 0), ov)
     return im
 
 
-def build(script, voice, out_path, tts, seed, heading=None):
-    """script = {"hook": str, "lines": [{"text", "visual"}]} (as longform_explained.chapter_script). Returns seconds."""
+def build(script, voice, out_path, tts, seed, heading=None, part=None):
+    """script = {"hook": str, "lines": [{"text", "visual"}]} (as longform_explained.chapter_script). Returns seconds.
+    heading = the spoken chapter title (None = chapter 1, which opens with the video hook); part = (chapter number, chapters)."""
     rng = random.Random(seed); tmp = tempfile.mkdtemp(); used = CS.reserve(script)
-    segs = [(script["hook"], script["lines"][0]["visual"], bool(heading), CS.hook_clips(script))]
-    segs += [(s, l["visual"], False, l.get("clips")) for l in script["lines"] for s in sentences(l["text"])]
-    audio, frames, t, since, bg, first = [], [], 0.0, STILL_S, None, None
+    # (sentence, searches, pinned clips, first sentence of its line, kind)
+    l0 = script["lines"][0]; hook = [script["hook"]] if heading else sentences(script["hook"])
+    segs = [(s, (l0["visual"],), CS.hook_clips(script), i == 0, "heading" if heading else "hook") for i, s in enumerate(hook)]
+    segs += [(s, (l["visual"], l.get("visual2")), l.get("clips"), i == 0, "line") for l in script["lines"] for i, s in enumerate(sentences(l["text"]))]
+    audio, frames, t, since, bg, first, shown, last = [], [], 0.0, 0.0, None, None, 0, None
     rows, CS.CONTEXT["script"], prev, budget = [], script, None, [CS.REPICK_BUDGET]
-    for n, (text, visual, is_head, clips) in enumerate(segs):
-        if since >= STILL_S or bg is None:
-            bg, fp = still(visual, tmp, used, rng, n, clips, prev, budget); since = 0.0; first = first or fp
+    def add(im, dur):
+        p = Path(tmp) / f"f{len(frames):05d}.jpg"; im.save(p, quality=88); frames.append((p, dur))
+    for n, (text, visuals, clips, starts_line, kind) in enumerate(segs):
+        if new_still(starts_line, since, shown, not heading):
+            visual = visuals[1] if visuals[0] == last and visuals[1:] and visuals[1] else visuals[0]  # line 1 after the hook: its 2nd search
+            bg, fp = still(visual, tmp, used, rng, n, clips, prev, budget); since = 0.0; first = first or fp; shown += 1; last = visual
             prev = LAST_LOOK[0] or prev; rows.append(CS.row(*LAST_PICK, text, t, visual, LAST_LOOK[1]))
         a = tts(text, voice); d = len(a) / R.SR
         audio.append((t, a)); words = text.split()
-        starts = word_times(words, d) + [d + GAP]
-        for k in range(len(words)):
-            p = Path(tmp) / f"f{len(frames):05d}.jpg"
-            frame(bg, words, k, is_head).save(p, quality=88)
-            frames.append((p, starts[k + 1] - starts[k]))
+        if kind == "heading": add(heading_card(bg, text, part), d + GAP)
+        else:
+            starts = word_times(words, d) + [d + GAP]
+            for k in range(len(words)):
+                x, y = starts[k], starts[k + 1]; title = script.get("hook_text") if kind == "hook" else None
+                cut = min(max(TITLE_S - t, x), y) if title else x  # the title goes away in the middle of a word if need be
+                if cut > x: add(frame(bg, words, k, title), cut - x)
+                if y > cut: add(frame(bg, words, k), y - cut)
         t += d + GAP; since += d + GAP
     total = t + 0.4
     mix = R.pad(total + 1, np.random.default_rng(seed)) * 0.5
@@ -101,7 +134,7 @@ def build(script, voice, out_path, tts, seed, heading=None):
                    + f"file '{frames[-1][0]}'\nduration {frames[-1][1] + 0.4:.3f}\nfile '{frames[-1][0]}'\n")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(wav),
                     "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
-                    "-color_range", "tv", "-af", R.LOUDNORM, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k",
+                    "-color_range", "tv", *facts.master(wav), "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k",
                     "-shortest", "-movflags", "+faststart", str(out_path)], check=True)
     CS.finish(out_path, script, rows)
     global LAST_FRAME

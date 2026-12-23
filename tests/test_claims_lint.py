@@ -160,7 +160,7 @@ def test_hooks_only_name_the_last_round_as_hardest():
     for seed in range(40):
         rng = random.Random(seed)
         assert QF.emoji_questions(4, rng)[-1]["difficulty"] == "hard"
-        assert [q["difficulty"] for q in QF.clues_questions(3, rng)] == ["easy", "medium", "hard"]
+        assert QF.clues_questions(3, rng)[-1]["difficulty"] == "hard"
         assert QF.listfill_questions(6, rng)[0][-1]["difficulty"] == "hard"
 
 

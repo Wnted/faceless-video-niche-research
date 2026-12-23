@@ -1,0 +1,867 @@
+[
+ {
+  "id": "inventions-01",
+  "theme": "Everyday Inventions",
+  "q": "What stuck to a dog's fur and inspired Velcro?",
+  "options": [
+   "Burrs",
+   "Feathers",
+   "Pine needles",
+   "Spider webs"
+  ],
+  "answer": "Burrs",
+  "difficulty": 1,
+  "why": "Under a microscope, George de Mestral saw tiny hooks that could grab loops of fabric.",
+  "source": "https://lemelson.mit.edu/resources/george-de-mestral",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-02",
+  "theme": "Everyday Inventions",
+  "q": "What was Bubble Wrap first meant to be?",
+  "options": [
+   "A mattress",
+   "A pool cover",
+   "A raincoat",
+   "Wallpaper"
+  ],
+  "answer": "Wallpaper",
+  "difficulty": 1,
+  "why": "Its inventors had sealed two plastic shower curtains together and trapped air in between.",
+  "source": "https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-03",
+  "theme": "Everyday Inventions",
+  "q": "Who was the teddy bear named after?",
+  "options": [
+   "A US president",
+   "A circus owner",
+   "A famous boxer",
+   "A zoo keeper"
+  ],
+  "answer": "A US president",
+  "difficulty": 1,
+  "why": "On a 1902 hunt, Theodore Roosevelt refused to shoot a bear that had been tied up.",
+  "source": "https://www.nps.gov/thrb/learn/historyculture/storyofteddybear.htm",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-04",
+  "theme": "Everyday Inventions",
+  "q": "What do the Danish words behind the name LEGO mean?",
+  "options": [
+   "Build high",
+   "Happy child",
+   "Play well",
+   "Small bricks"
+  ],
+  "answer": "Play well",
+  "difficulty": 1,
+  "why": "The name is older than the bricks, because the company started out with wooden toys.",
+  "source": "https://www.lego.com/en-us/aboutus/lego-group/the-lego-group-history",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-05",
+  "theme": "Everyday Inventions",
+  "q": "Who accidentally invented the Popsicle in 1905?",
+  "options": [
+   "A dairy farmer",
+   "A hotel chef",
+   "A school nurse",
+   "A young boy"
+  ],
+  "answer": "A young boy",
+  "difficulty": 1,
+  "why": "As the story goes, Frank Epperson left his soda outside overnight with the stirring stick in it.",
+  "source": "https://www.npr.org/sections/thesalt/2015/07/22/425294957/how-an-11-year-old-boy-invented-the-popsicle",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-06",
+  "theme": "Everyday Inventions",
+  "q": "What is the \"lead\" in a pencil really made of?",
+  "options": [
+   "Charcoal and glue",
+   "Graphite and clay",
+   "Iron and chalk",
+   "Lead and wax"
+  ],
+  "answer": "Graphite and clay",
+  "difficulty": 1,
+  "why": "People once mistook the dark mineral for a kind of metal, and the wrong name stuck.",
+  "source": "https://www.npr.org/sections/ed/2016/10/11/492999969/origin-of-pencil-lead",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-07",
+  "theme": "Everyday Inventions",
+  "q": "What reportedly melted in a pocket and inspired the microwave?",
+  "options": [
+   "A candy bar",
+   "A crayon",
+   "A stick of butter",
+   "A wax candle"
+  ],
+  "answer": "A candy bar",
+  "difficulty": 1,
+  "why": "The first model sold was about six feet tall and weighed roughly 750 pounds.",
+  "source": "https://en.wikipedia.org/wiki/Microwave_oven",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-08",
+  "theme": "Everyday Inventions",
+  "q": "What did students toss around before plastic Frisbees existed?",
+  "options": [
+   "Hubcaps",
+   "Paper plates",
+   "Pie tins",
+   "Vinyl records"
+  ],
+  "answer": "Pie tins",
+  "difficulty": 1,
+  "why": "Many came from the Frisbie bakery in Connecticut, and its name stuck to the flying toy.",
+  "source": "https://en.wikipedia.org/wiki/Frisbie_Pie_Company",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-09",
+  "theme": "Everyday Inventions",
+  "q": "What accident made sticky notes possible?",
+  "options": [
+   "A glue that was too weak",
+   "A glue that was too strong",
+   "A glue that dried too slowly",
+   "A glue that changed color"
+  ],
+  "answer": "A glue that was too weak",
+  "difficulty": 1,
+  "why": "The idea for using it came from a singer whose bookmarks kept falling out of his hymn book.",
+  "source": "https://lemelson.mit.edu/resources/art-fry-spencer-silver",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-10",
+  "theme": "Everyday Inventions",
+  "q": "What was the tiny extra pocket on jeans made for?",
+  "options": [
+   "Coins",
+   "Keys",
+   "Pencils",
+   "Watches"
+  ],
+  "answer": "Watches",
+  "difficulty": 1,
+  "why": "Levi's was already sewing it onto work pants in the 1870s, decades before wristwatches became common.",
+  "source": "https://www.levistrauss.com/2021/05/03/the-story-behind-the-official-fifth-pocket/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Coins"
+ },
+ {
+  "id": "inventions-11",
+  "theme": "Everyday Inventions",
+  "q": "What was the first computer mouse's case made of?",
+  "options": [
+   "Glass",
+   "Rubber",
+   "Steel",
+   "Wood"
+  ],
+  "answer": "Wood",
+  "difficulty": 1,
+  "why": "Its cord looked like a tail, but the inventor said nobody remembered who first named it.",
+  "source": "https://www.computerhistory.org/revolution/input-output/14/350",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-12",
+  "theme": "Everyday Inventions",
+  "q": "What was Play-Doh's dough first sold to clean?",
+  "options": [
+   "Carpets",
+   "Silverware",
+   "Wallpaper",
+   "Windows"
+  ],
+  "answer": "Wallpaper",
+  "difficulty": 1,
+  "why": "Coal fires left soot all over homes, and sales sank once people switched to cleaner heating.",
+  "source": "https://www.smithsonianmag.com/innovation/accidental-invention-play-doh-180973527/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-13",
+  "theme": "Everyday Inventions",
+  "q": "Which kitchen gadget shaped the soles of early Nike running shoes?",
+  "options": [
+   "Cheese grater",
+   "Muffin tin",
+   "Pasta maker",
+   "Waffle iron"
+  ],
+  "answer": "Waffle iron",
+  "difficulty": 1,
+  "why": "Coach Bill Bowerman forgot to grease it before pouring in the melted urethane, so it glued shut.",
+  "source": "https://about.nike.com/en/stories/bill-bowerman-nike-s-original-innovator",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-14",
+  "theme": "Everyday Inventions",
+  "q": "What were the first two-wheeled bikes of 1817 missing?",
+  "options": [
+   "Pedals",
+   "Seats",
+   "Spokes",
+   "Steering"
+  ],
+  "answer": "Pedals",
+  "difficulty": 1,
+  "why": "Riders pushed along the ground with their feet, like a toddler on a balance bike.",
+  "source": "https://en.wikipedia.org/wiki/Push-bike",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-15",
+  "theme": "Everyday Inventions",
+  "q": "How did people open the first tin cans?",
+  "options": [
+   "Drill and hook",
+   "Hammer and chisel",
+   "Key and lever",
+   "Saw and pliers"
+  ],
+  "answer": "Hammer and chisel",
+  "difficulty": 1,
+  "why": "The first can opener patents came more than 40 years after the can itself.",
+  "source": "https://www.smithsonianmag.com/smart-news/why-can-opener-wasnt-invented-until-almost-50-years-after-can-180964590/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-16",
+  "theme": "Everyday Inventions",
+  "q": "Where did Britain put people on treadmills in the 1800s?",
+  "options": [
+   "In army camps",
+   "In hospitals",
+   "In prisons",
+   "In schools"
+  ],
+  "answer": "In prisons",
+  "difficulty": 1,
+  "why": "They climbed the steps of a huge turning wheel, which could mill corn or pump water.",
+  "source": "https://www.open.edu/openlearn/history-the-arts/history/the-legacy-the-victorian-prison-treadmill",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-17",
+  "theme": "Everyday Inventions",
+  "q": "What was William Morrison, co-inventor of the cotton candy machine?",
+  "options": [
+   "A beekeeper",
+   "A dentist",
+   "A pastry chef",
+   "A pharmacist"
+  ],
+  "answer": "A dentist",
+  "difficulty": 1,
+  "why": "Visitors to the 1904 World's Fair bought more than 65,000 boxes under the name fairy floss.",
+  "source": "https://en.wikipedia.org/wiki/Cotton_candy",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-18",
+  "theme": "Everyday Inventions",
+  "q": "Which word uses only the top letter row of a QWERTY keyboard?",
+  "options": [
+   "Dictionary",
+   "Newspaper",
+   "Telephone",
+   "Typewriter"
+  ],
+  "answer": "Typewriter",
+  "difficulty": 1,
+  "why": "Legend says it helped salesmen show off the new machine, but nobody has ever proved that.",
+  "source": "https://en.wikipedia.org/wiki/QWERTY",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-19",
+  "theme": "Everyday Inventions",
+  "q": "What was the world's first webcam pointed at?",
+  "options": [
+   "A bird nest",
+   "A coffee pot",
+   "A fish tank",
+   "A parking lot"
+  ],
+  "answer": "A coffee pot",
+  "difficulty": 2,
+  "why": "Cambridge computer scientists were tired of walking over for a cup and finding it empty.",
+  "source": "https://www.cl.cam.ac.uk/coffee/qsf/coffee.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-20",
+  "theme": "Everyday Inventions",
+  "q": "What did the first text message say in 1992?",
+  "options": [
+   "Can you hear me",
+   "Happy birthday",
+   "Hello world",
+   "Merry Christmas"
+  ],
+  "answer": "Merry Christmas",
+  "difficulty": 2,
+  "why": "It was typed on a computer, and the phone that got it had no way to reply.",
+  "source": "https://www.npr.org/2017/12/04/568393428/the-first-text-messages-celebrates-25-years",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-21",
+  "theme": "Everyday Inventions",
+  "q": "What did Nintendo make when it started in 1889?",
+  "options": [
+   "Music boxes",
+   "Paper lanterns",
+   "Playing cards",
+   "Wooden puzzles"
+  ],
+  "answer": "Playing cards",
+  "difficulty": 2,
+  "why": "Founder Fusajiro Yamauchi sold hanafuda decks in Kyoto, which show flowers instead of numbers.",
+  "source": "https://en.wikipedia.org/wiki/Fusajiro_Yamauchi",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-22",
+  "theme": "Everyday Inventions",
+  "q": "What did Mary Anderson patent after a snowy streetcar ride?",
+  "options": [
+   "Fog lights",
+   "Heated seats",
+   "Snow tires",
+   "Windshield wipers"
+  ],
+  "answer": "Windshield wipers",
+  "difficulty": 2,
+  "why": "A company turned her down in 1905, saying the gadget had too little commercial value.",
+  "source": "https://www.npr.org/2017/07/25/536835744/alabama-woman-stuck-in-nyc-traffic-in-1902-invented-the-windshield-wiper",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-23",
+  "theme": "Everyday Inventions",
+  "q": "What was the first shop item scanned by bar code in 1974?",
+  "options": [
+   "Canned soup",
+   "Chewing gum",
+   "Corn flakes",
+   "Orange juice"
+  ],
+  "answer": "Chewing gum",
+  "difficulty": 2,
+  "why": "The shopper said he chose it to show that a code could fit on something tiny.",
+  "source": "https://www.smithsonianmag.com/innovation/history-of-bar-code-180956704/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-24",
+  "theme": "Everyday Inventions",
+  "q": "What does the WD in WD-40 stand for?",
+  "options": [
+   "Water displacement",
+   "Wax dissolver",
+   "Weather defense",
+   "Wheel degreaser"
+  ],
+  "answer": "Water displacement",
+  "difficulty": 2,
+  "why": "The formula took 40 tries to get right, and it first kept Atlas missiles from rusting.",
+  "source": "https://www.wd40.com/history",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-25",
+  "theme": "Everyday Inventions",
+  "q": "Why did Persian men wear high heels centuries ago?",
+  "options": [
+   "For climbing walls",
+   "For court dances",
+   "For crossing mud",
+   "For riding horses"
+  ],
+  "answer": "For riding horses",
+  "difficulty": 2,
+  "why": "They kept feet steady in the stirrups, so a soldier could stand up and shoot arrows.",
+  "source": "https://www.pbs.org/video/when-men-wore-high-heels-zgvmob",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-26",
+  "theme": "Everyday Inventions",
+  "q": "What was the earliest chainsaw designed to help with?",
+  "options": [
+   "Childbirth",
+   "Cutting ice",
+   "Felling trees",
+   "Shipbuilding"
+  ],
+  "answer": "Childbirth",
+  "difficulty": 2,
+  "why": "In the 1780s, a Scottish doctor pictured a small handheld version for cutting the pelvis in difficult births.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/15209147/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Felling trees"
+ },
+ {
+  "id": "inventions-27",
+  "theme": "Everyday Inventions",
+  "q": "Silly Putty came from a failed attempt to make what?",
+  "options": [
+   "Dental cement",
+   "Modeling clay",
+   "Synthetic rubber",
+   "Window sealant"
+  ],
+  "answer": "Synthetic rubber",
+  "difficulty": 2,
+  "why": "Apollo 8 astronauts later flew it around the Moon and used it to hold down tools.",
+  "source": "https://content.time.com/time/specials/packages/article/0,28804,2049243_2048654_2049046,00.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-28",
+  "theme": "Everyday Inventions",
+  "q": "Fredric Baur's ashes were partly buried in his invention. What was it?",
+  "options": [
+   "The Pringles can",
+   "The cookie tin",
+   "The milk carton",
+   "The pizza box"
+  ],
+  "answer": "The Pringles can",
+  "difficulty": 2,
+  "why": "In 2008 his children stopped at a store to buy one on the way to his funeral.",
+  "source": "https://time.com/archive/6904379/the-man-buried-in-a-pringles-can",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-29",
+  "theme": "Everyday Inventions",
+  "q": "What was Kevlar first developed to strengthen?",
+  "options": [
+   "Boat sails",
+   "Car tires",
+   "Police vests",
+   "Space suits"
+  ],
+  "answer": "Car tires",
+  "difficulty": 2,
+  "why": "Chemist Stephanie Kwolek's cloudy mixture was nearly never spun, because a technician feared for his equipment.",
+  "source": "https://lemelson.mit.edu/resources/stephanie-kwolek",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Police vests"
+ },
+ {
+  "id": "inventions-30",
+  "theme": "Everyday Inventions",
+  "q": "What lit London's first traffic light in 1868?",
+  "options": [
+   "Candles",
+   "Electricity",
+   "Gas",
+   "Whale oil"
+  ],
+  "answer": "Gas",
+  "difficulty": 2,
+  "why": "Within weeks a leak made it explode, injuring the policeman who worked it by hand.",
+  "source": "https://en.wikipedia.org/wiki/J._P._Knight",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-31",
+  "theme": "Everyday Inventions",
+  "q": "What were QR codes invented to keep track of?",
+  "options": [
+   "Airline bags",
+   "Car parts",
+   "Hospital drugs",
+   "Library books"
+  ],
+  "answer": "Car parts",
+  "difficulty": 2,
+  "why": "They can hold about 200 times as much information as ordinary bar codes, and scan just as quickly.",
+  "source": "https://www.jpo.go.jp/e/news/koho/innovation/01_qrcode_e.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-32",
+  "theme": "Everyday Inventions",
+  "q": "Who was the Band-Aid invented to help?",
+  "options": [
+   "A baseball player",
+   "A school nurse",
+   "A wounded soldier",
+   "The inventor's wife"
+  ],
+  "answer": "The inventor's wife",
+  "difficulty": 2,
+  "why": "Josephine Dickson kept cutting and burning herself in the kitchen, so Earle made strips she could apply alone.",
+  "source": "https://lemelson.mit.edu/resources/earle-dickson",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-33",
+  "theme": "Everyday Inventions",
+  "q": "What did Erno Rubik teach when he invented his cube?",
+  "options": [
+   "Architecture or design",
+   "Math or statistics",
+   "Physics or chemistry",
+   "Music or theater"
+  ],
+  "answer": "Architecture or design",
+  "difficulty": 2,
+  "why": "Once he had scrambled the colors, he needed about a month to solve his own puzzle.",
+  "source": "https://en.wikipedia.org/wiki/Ern%C5%91_Rubik",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Math or statistics",
+  "source2": "https://www.smithsonianmag.com/innovation/brief-history-rubiks-cube-180975911/"
+ },
+ {
+  "id": "inventions-34",
+  "theme": "Everyday Inventions",
+  "q": "Which fast-drying ink gave Laszlo Biro his ballpoint pen idea?",
+  "options": [
+   "Banknote ink",
+   "Map ink",
+   "Newspaper ink",
+   "Typewriter ink"
+  ],
+  "answer": "Newspaper ink",
+  "difficulty": 2,
+  "why": "It was too thick to flow through a normal nib, so he used a tiny rolling ball.",
+  "source": "https://www.smithsonianmag.com/smart-news/the-story-of-laszlo-biro-the-man-who-invented-the-ballpoint-pen-30631082/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-35",
+  "theme": "Everyday Inventions",
+  "q": "What was World War Two's new duct tape made to seal?",
+  "options": [
+   "Air ducts",
+   "Ammunition boxes",
+   "Food parcels",
+   "Fuel tanks"
+  ],
+  "answer": "Ammunition boxes",
+  "difficulty": 2,
+  "why": "Factory worker Vesta Stoudt, with two sons in the Navy, pitched it in a letter to President Roosevelt.",
+  "source": "https://en.wikipedia.org/wiki/Vesta_Stoudt",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Air ducts"
+ },
+ {
+  "id": "inventions-36",
+  "theme": "Everyday Inventions",
+  "q": "Where was the goo that became Vaseline first found?",
+  "options": [
+   "In beehives",
+   "In coal mines",
+   "In fish factories",
+   "On oil rigs"
+  ],
+  "answer": "On oil rigs",
+  "difficulty": 2,
+  "why": "The man who bottled it claimed to eat a spoonful daily, and he lived to 96.",
+  "source": "https://en.wikipedia.org/wiki/Robert_Chesebrough",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-37",
+  "theme": "Everyday Inventions",
+  "q": "What did Volvo do with its 1959 seat belt patent?",
+  "options": [
+   "Kept it secret for years",
+   "Let rival carmakers use it",
+   "Lost it in a court case",
+   "Sold it to a US carmaker"
+  ],
+  "answer": "Let rival carmakers use it",
+  "difficulty": 2,
+  "why": "Designer Nils Bohlin had worked on ejection seats for planes before he turned to cars.",
+  "source": "https://lemelson.mit.edu/resources/nils-bohlin",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-38",
+  "theme": "Everyday Inventions",
+  "q": "Where did the public ride the first working escalator in the 1890s?",
+  "options": [
+   "At a grand hotel",
+   "At a seaside pier",
+   "In a department store",
+   "In a subway station"
+  ],
+  "answer": "At a seaside pier",
+  "difficulty": 2,
+  "why": "It was a Coney Island attraction, and about 75,000 people tried it in two weeks.",
+  "source": "https://www.invent.org/inductees/jesse-wilford-reno",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "In a department store"
+ },
+ {
+  "id": "inventions-39",
+  "theme": "Everyday Inventions",
+  "q": "What was Kodak's team making when super glue was discovered in 1942?",
+  "options": [
+   "Aircraft tires",
+   "Camera lenses",
+   "Plastic gun sights",
+   "Waterproof film"
+  ],
+  "answer": "Plastic gun sights",
+  "difficulty": 3,
+  "why": "Researchers rejected it because it stuck to everything, and only saw its value years later.",
+  "source": "https://lemelson.mit.edu/resources/harry-coover",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Camera lenses"
+ },
+ {
+  "id": "inventions-40",
+  "theme": "Everyday Inventions",
+  "q": "Which game helped inspire the pattern of the QR code?",
+  "options": [
+   "Checkers",
+   "Chess",
+   "Go",
+   "Sudoku"
+  ],
+  "answer": "Go",
+  "difficulty": 3,
+  "why": "Its engineer played on lunch breaks and saw that nudged black and white stones stay readable.",
+  "source": "https://spectrum.ieee.org/how-a-board-game-and-skyscrapers-inspired-the-development-of-the-qr-code",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-41",
+  "theme": "Everyday Inventions",
+  "q": "Why did Walter Hunt invent the safety pin in 1849?",
+  "options": [
+   "To pay off a debt",
+   "To protect his baby",
+   "To repair a sail",
+   "To win a bet"
+  ],
+  "answer": "To pay off a debt",
+  "difficulty": 3,
+  "why": "He owed 15 dollars, then sold the patent for 400 and missed out on a fortune.",
+  "source": "https://lemelson.mit.edu/resources/walter-hunt",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "To protect his baby"
+ },
+ {
+  "id": "inventions-42",
+  "theme": "Everyday Inventions",
+  "q": "What was the first stethoscope made of in 1816?",
+  "options": [
+   "Animal horn",
+   "Carved wood",
+   "Rolled-up paper",
+   "Thin brass"
+  ],
+  "answer": "Rolled-up paper",
+  "difficulty": 3,
+  "why": "A French doctor improvised it so he would not have to press his ear to a woman's chest.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5336737/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Carved wood"
+ },
+ {
+  "id": "inventions-43",
+  "theme": "Everyday Inventions",
+  "q": "What was the first product sold with nylon in it?",
+  "options": [
+   "A fishing net",
+   "A pair of stockings",
+   "A parachute",
+   "A toothbrush"
+  ],
+  "answer": "A toothbrush",
+  "difficulty": 3,
+  "why": "The new bristles of 1938 replaced stiff hairs that came from the backs of hogs' necks.",
+  "source": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-the-toothbrush-and-when-was-it-invented/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "A pair of stockings",
+  "source2": "https://aoghs.org/products/petroleum-product-nylon-fiber/"
+ },
+ {
+  "id": "inventions-44",
+  "theme": "Everyday Inventions",
+  "q": "Which of these was patented before the telephone?",
+  "options": [
+   "A fax machine",
+   "A radio",
+   "A record player",
+   "A television"
+  ],
+  "answer": "A fax machine",
+  "difficulty": 3,
+  "why": "Alexander Bain's version came in 1843, and by 1865 a rival's service was linking Paris and Lyon.",
+  "source": "https://en.wikipedia.org/wiki/Alexander_Bain_(inventor)",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "A record player"
+ },
+ {
+  "id": "inventions-45",
+  "theme": "Everyday Inventions",
+  "q": "Which of these is older than John Walker's 1826 friction match?",
+  "options": [
+   "The lighter",
+   "The postage stamp",
+   "The telephone",
+   "The zipper"
+  ],
+  "answer": "The lighter",
+  "difficulty": 3,
+  "why": "A German chemist's 1823 device made its own hydrogen gas, which burst into flame on platinum.",
+  "source": "https://en.wikipedia.org/wiki/D%C3%B6bereiner%27s_lamp",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-46",
+  "theme": "Everyday Inventions",
+  "q": "How did Sylvan Goldman get people to use his new shopping carts?",
+  "options": [
+   "He gave away free food",
+   "He gave carts names",
+   "He hid the hand baskets",
+   "He paid models to push them"
+  ],
+  "answer": "He paid models to push them",
+  "difficulty": 3,
+  "why": "Men thought the carts were unmanly, and women said it felt like pushing another baby carriage.",
+  "source": "https://www.npr.org/2025/03/29/nx-s1-5340722/the-history-of-the-shopping-cart",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "source2": "https://www.history.com/articles/shopping-cart-inventor-sylvan-goldman-supermarkets"
+ },
+ {
+  "id": "inventions-47",
+  "theme": "Everyday Inventions",
+  "q": "Which everyday food did the US ban from sale in early 1943?",
+  "options": [
+   "Boxed cereal",
+   "Ketchup",
+   "Peanut butter",
+   "Sliced bread"
+  ],
+  "answer": "Sliced bread",
+  "difficulty": 3,
+  "why": "Officials hoped to save wax paper, but angry shoppers got it back in about seven weeks.",
+  "source": "https://www.smithsonianmag.com/smart-news/the-ridiculous-reason-why-the-us-enacted-a-wartime-ban-on-sliced-bread-salesand-why-it-didnt-last-long-180985834/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-48",
+  "theme": "Everyday Inventions",
+  "q": "What was sold in 1923 under the brand name \"Zipper\"?",
+  "options": [
+   "Flight jackets",
+   "Leather purses",
+   "Rubber boots",
+   "Sleeping bags"
+  ],
+  "answer": "Rubber boots",
+  "difficulty": 3,
+  "why": "Stories differ on who thought of it, but the company wanted a name full of action.",
+  "source": "https://www.worldwidewords.org/tw-zip1.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "inventions-49",
+  "theme": "Everyday Inventions",
+  "q": "What shape was the elevator shaft built into New York's Cooper Union?",
+  "options": [
+   "Round",
+   "Six-sided",
+   "Square",
+   "Triangular"
+  ],
+  "answer": "Round",
+  "difficulty": 3,
+  "why": "It was started in 1853, four years before the city got its first passenger elevator.",
+  "source": "https://www.smithsonianmag.com/smart-news/first-passenger-elevator-was-built-four-years-after-first-elevator-shaft-180962598/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Square"
+ },
+ {
+  "id": "inventions-50",
+  "theme": "Everyday Inventions",
+  "q": "What was Lonnie Johnson building when he dreamed up the Super Soaker?",
+  "options": [
+   "A fire hose",
+   "A heat pump",
+   "A lawn sprinkler",
+   "A rocket engine"
+  ],
+  "answer": "A heat pump",
+  "difficulty": 3,
+  "why": "He tested a homemade nozzle at his bathroom sink, and a jet of water shot across the room.",
+  "source": "https://en.wikipedia.org/wiki/Lonnie_Johnson_(inventor)",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ }
+]

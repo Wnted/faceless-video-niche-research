@@ -1,0 +1,2652 @@
+[
+ {
+  "id": "geography-01",
+  "theme": "World Geography",
+  "q": "Which continent has no countries on it?",
+  "options": [
+   "Australia",
+   "Europe",
+   "Antarctica",
+   "South America"
+  ],
+  "answer": "Antarctica",
+  "difficulty": 1,
+  "why": "More than fifty nations have signed a treaty that keeps it peaceful and bans military bases there.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/antarctica/ay.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-02",
+  "theme": "World Geography",
+  "q": "Which famous city sits on two continents?",
+  "options": [
+   "Dubai",
+   "Cairo",
+   "Istanbul",
+   "Athens"
+  ],
+  "answer": "Istanbul",
+  "difficulty": 1,
+  "why": "Only about three percent of Turkey lies in Europe, and this city straddles the dividing strait.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-03",
+  "theme": "World Geography",
+  "q": "Which river do nearly all Egyptians live close to?",
+  "options": [
+   "Congo",
+   "Jordan",
+   "Niger",
+   "Nile"
+  ],
+  "answer": "Nile",
+  "difficulty": 1,
+  "why": "Most of the country is so dry that huge areas have almost nobody living there.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/eg.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "flag:eg"
+ },
+ {
+  "id": "geography-04",
+  "theme": "World Geography",
+  "q": "Which US state is closest to Russia?",
+  "options": [
+   "Hawaii",
+   "Washington",
+   "Alaska",
+   "California"
+  ],
+  "answer": "Alaska",
+  "difficulty": 1,
+  "why": "Two islands there, one on each side of the border, sit less than three miles apart.",
+  "source": "https://earthobservatory.nasa.gov/images/91638/yesterday-and-tomorrow-islands",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "flag:us"
+ },
+ {
+  "id": "geography-05",
+  "theme": "World Geography",
+  "q": "Which line circles the middle of the Earth?",
+  "options": [
+   "The equator",
+   "The Arctic Circle",
+   "The prime meridian",
+   "The Tropic of Cancer"
+  ],
+  "answer": "The equator",
+  "difficulty": 1,
+  "why": "One country is simply named after it, because Ecuador is the Spanish word for it.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ec.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-06",
+  "theme": "World Geography",
+  "q": "Which canal joins the Atlantic and Pacific oceans?",
+  "options": [
+   "Kiel Canal",
+   "Suez Canal",
+   "Panama Canal",
+   "Corinth Canal"
+  ],
+  "answer": "Panama Canal",
+  "difficulty": 1,
+  "why": "Ships climb eighty five feet up giant water steps, cross a lake, then go back down.",
+  "source": "https://pancanal.com/en/design-of-the-locks/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🚢"
+ },
+ {
+  "id": "geography-07",
+  "theme": "World Geography",
+  "q": "In which sea do swimmers float without even trying?",
+  "options": [
+   "Red Sea",
+   "Dead Sea",
+   "Black Sea",
+   "Baltic Sea"
+  ],
+  "answer": "Dead Sea",
+  "difficulty": 1,
+  "why": "It is almost ten times saltier than the ocean, and its shore is Asia's lowest land.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/jo.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-08",
+  "theme": "World Geography",
+  "q": "Which country shares its name with a whole continent?",
+  "options": [
+   "Brazil",
+   "Canada",
+   "Australia",
+   "India"
+  ],
+  "answer": "Australia",
+  "difficulty": 1,
+  "why": "It is also the largest country in the world without a single land border.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/as.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-09",
+  "theme": "World Geography",
+  "q": "What is the world's largest island?",
+  "options": [
+   "Madagascar",
+   "Borneo",
+   "Greenland",
+   "Iceland"
+  ],
+  "answer": "Greenland",
+  "difficulty": 1,
+  "why": "About four fifths of it lies under one giant ice sheet, so towns cling to the coast.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/gl.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-10",
+  "theme": "World Geography",
+  "q": "A quarter of which country lies below sea level?",
+  "options": [
+   "Netherlands",
+   "Ireland",
+   "Norway",
+   "Poland"
+  ],
+  "answer": "Netherlands",
+  "difficulty": 1,
+  "why": "Its highest mountain is an ocean away, on a small island in the Caribbean.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/nl.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-11",
+  "theme": "World Geography",
+  "q": "Mount Fuji is in which country?",
+  "options": [
+   "South Korea",
+   "Japan",
+   "China",
+   "Thailand"
+  ],
+  "answer": "Japan",
+  "difficulty": 1,
+  "why": "In 2023 mapmakers there recounted the islands and found twice as many as they thought.",
+  "source": "https://www.nippon.com/en/japan-data/h01615",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🗻"
+ },
+ {
+  "id": "geography-12",
+  "theme": "World Geography",
+  "q": "Which ocean lies between Africa and Australia?",
+  "options": [
+   "Atlantic Ocean",
+   "Indian Ocean",
+   "Arctic Ocean",
+   "Pacific Ocean"
+  ],
+  "answer": "Indian Ocean",
+  "difficulty": 1,
+  "why": "In its northern part, the surface currents turn around every year when the monsoon winds change.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/oceans/xo.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-13",
+  "theme": "World Geography",
+  "q": "Which Italian city uses boats instead of cars and buses?",
+  "options": [
+   "Venice",
+   "Rome",
+   "Florence",
+   "Milan"
+  ],
+  "answer": "Venice",
+  "difficulty": 1,
+  "why": "It stands on wooden stakes that have lasted centuries, partly because little oxygen reaches them in the mud.",
+  "source": "https://ancientengrtech.wisc.edu/venice/venice-content/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-14",
+  "theme": "World Geography",
+  "q": "Niagara Falls lies between the US and which country?",
+  "options": [
+   "Cuba",
+   "Bahamas",
+   "Mexico",
+   "Canada"
+  ],
+  "answer": "Canada",
+  "difficulty": 1,
+  "why": "In 1969 engineers shut off the American side for months to study the bare rock.",
+  "source": "https://www.dvidshub.net/news/326866/buffalo-district-recalls-dewatering-american-falls",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "flag:us"
+ },
+ {
+  "id": "geography-15",
+  "theme": "World Geography",
+  "q": "Machu Picchu is found in which country?",
+  "options": [
+   "Colombia",
+   "Mexico",
+   "Chile",
+   "Peru"
+  ],
+  "answer": "Peru",
+  "difficulty": 1,
+  "why": "Its main walls use no mortar at all, just stones cut to fit tightly together.",
+  "source": "https://www.history.com/articles/machu-picchu-construction",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-16",
+  "theme": "World Geography",
+  "q": "Which country is a long, thin strip beside the Pacific Ocean?",
+  "options": [
+   "Bolivia",
+   "Colombia",
+   "Chile",
+   "Ecuador"
+  ],
+  "answer": "Chile",
+  "difficulty": 1,
+  "why": "It stretches across 39 degrees of latitude, more than a fifth of the way from pole to pole.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ci.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-17",
+  "theme": "World Geography",
+  "q": "Crete and Santorini are islands in which country?",
+  "options": [
+   "Spain",
+   "Italy",
+   "Croatia",
+   "Greece"
+  ],
+  "answer": "Greece",
+  "difficulty": 1,
+  "why": "One of them is a volcano with such an explosive past that scientists still study it closely.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gr.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-18",
+  "theme": "World Geography",
+  "q": "Which mountains separate Spain from France?",
+  "options": [
+   "The Andes",
+   "The Pyrenees",
+   "The Alps",
+   "The Carpathians"
+  ],
+  "answer": "The Pyrenees",
+  "difficulty": 1,
+  "why": "A whole tiny country, Andorra, sits up there, squeezed in between its two big neighbors.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/an.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-19",
+  "theme": "World Geography",
+  "q": "Which ocean does the Amazon River flow into?",
+  "options": [
+   "Pacific Ocean",
+   "Indian Ocean",
+   "Atlantic Ocean",
+   "Southern Ocean"
+  ],
+  "answer": "Atlantic Ocean",
+  "difficulty": 2,
+  "why": "It begins high in Peru, near the opposite coast, then crosses nearly the whole continent.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/pe.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Pacific Ocean"
+ },
+ {
+  "id": "geography-20",
+  "theme": "World Geography",
+  "q": "Which country has the most lakes?",
+  "options": [
+   "Finland",
+   "United States",
+   "Sweden",
+   "Canada"
+  ],
+  "answer": "Canada",
+  "difficulty": 2,
+  "why": "It has at least two million, which is thought to beat all other countries put together.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Finland"
+ },
+ {
+  "id": "geography-21",
+  "theme": "World Geography",
+  "q": "Which country completely surrounds Lesotho?",
+  "options": [
+   "Botswana",
+   "South Africa",
+   "Mozambique",
+   "Namibia"
+  ],
+  "answer": "South Africa",
+  "difficulty": 2,
+  "why": "Little Lesotho is so high that even its lowest point is 1,400 meters above the sea.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/lt.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-22",
+  "theme": "World Geography",
+  "q": "What is the largest country in the world without a river?",
+  "options": [
+   "Kuwait",
+   "Saudi Arabia",
+   "United Arab Emirates",
+   "Libya"
+  ],
+  "answer": "Saudi Arabia",
+  "difficulty": 2,
+  "why": "It uses over ten times more water each year than its land naturally replaces.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Libya"
+ },
+ {
+  "id": "geography-23",
+  "theme": "World Geography",
+  "q": "What is the largest landlocked country in the world?",
+  "options": [
+   "Mongolia",
+   "Chad",
+   "Bolivia",
+   "Kazakhstan"
+  ],
+  "answer": "Kazakhstan",
+  "difficulty": 2,
+  "why": "The first satellite, Sputnik, took off from there in 1957, and Russia still rents the site.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/kz.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Mongolia"
+ },
+ {
+  "id": "geography-24",
+  "theme": "World Geography",
+  "q": "What is the driest continent?",
+  "options": [
+   "Antarctica",
+   "Africa",
+   "Asia",
+   "Australia"
+  ],
+  "answer": "Antarctica",
+  "difficulty": 2,
+  "why": "Even so, its ice holds more than half of all the fresh water on Earth.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/antarctica/ay.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Africa"
+ },
+ {
+  "id": "geography-25",
+  "theme": "World Geography",
+  "q": "Which city is the northernmost capital of any country?",
+  "options": [
+   "Reykjavik",
+   "Helsinki",
+   "Oslo",
+   "Stockholm"
+  ],
+  "answer": "Reykjavik",
+  "difficulty": 2,
+  "why": "Glaciers cover more ground in its country than in all of mainland Europe combined.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ic.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Oslo"
+ },
+ {
+  "id": "geography-26",
+  "theme": "World Geography",
+  "q": "Which lake is the deepest in the world?",
+  "options": [
+   "Lake Superior",
+   "Lake Baikal",
+   "Lake Titicaca",
+   "Lake Victoria"
+  ],
+  "answer": "Lake Baikal",
+  "difficulty": 2,
+  "why": "This one Russian lake holds about a fifth of all the unfrozen fresh surface water on Earth.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Lake Superior"
+ },
+ {
+  "id": "geography-27",
+  "theme": "World Geography",
+  "q": "What is Brazil named after?",
+  "options": [
+   "A tree",
+   "A river",
+   "A saint",
+   "A king"
+  ],
+  "answer": "A tree",
+  "difficulty": 2,
+  "why": "It once grew thickly along the coast, and people used it to make a deep red dye.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/br.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "flag:br"
+ },
+ {
+  "id": "geography-28",
+  "theme": "World Geography",
+  "q": "Which European city is Venezuela named after?",
+  "options": [
+   "Venice",
+   "Vienna",
+   "Verona",
+   "Valencia"
+  ],
+  "answer": "Venice",
+  "difficulty": 2,
+  "why": "In 1499 explorers saw houses standing on stilts in a lake and thought of its canals.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ve.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "flag:ve"
+ },
+ {
+  "id": "geography-29",
+  "theme": "World Geography",
+  "q": "How many official time zones does China use?",
+  "options": [
+   "Five",
+   "One",
+   "Three",
+   "Two"
+  ],
+  "answer": "One",
+  "difficulty": 2,
+  "why": "Before 1949 the country was split into five, but now everybody officially shares Beijing's clock.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Five",
+  "image_key": "flag:cn"
+ },
+ {
+  "id": "geography-30",
+  "theme": "World Geography",
+  "q": "Which country used to be called Siam?",
+  "options": [
+   "Myanmar",
+   "Sri Lanka",
+   "Thailand",
+   "Vietnam"
+  ],
+  "answer": "Thailand",
+  "difficulty": 2,
+  "why": "Its people's name is said to come from a word that means to be free.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/th.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-31",
+  "theme": "World Geography",
+  "q": "What is the largest inland body of water in the world?",
+  "options": [
+   "Lake Superior",
+   "Lake Victoria",
+   "Lake Baikal",
+   "Caspian Sea"
+  ],
+  "answer": "Caspian Sea",
+  "difficulty": 2,
+  "why": "Its name fools people, but its salty water is completely ringed by the land of five countries.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/world/xx.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Lake Superior"
+ },
+ {
+  "id": "geography-32",
+  "theme": "World Geography",
+  "q": "Which of these capital cities is the farthest north?",
+  "options": [
+   "London",
+   "Beijing",
+   "Ulaanbaatar",
+   "Ottawa"
+  ],
+  "answer": "London",
+  "difficulty": 2,
+  "why": "Winds off a warm stretch of the Atlantic keep it mild despite sitting so high on the map.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/uk.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Ottawa"
+ },
+ {
+  "id": "geography-33",
+  "theme": "World Geography",
+  "q": "What is the largest country made up only of islands?",
+  "options": [
+   "Japan",
+   "Indonesia",
+   "New Zealand",
+   "Philippines"
+  ],
+  "answer": "Indonesia",
+  "difficulty": 2,
+  "why": "It has more than thirteen thousand of them, but people live on fewer than a thousand.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Philippines"
+ },
+ {
+  "id": "geography-34",
+  "theme": "World Geography",
+  "q": "Point Nemo, the ocean spot farthest from land, is named after whom?",
+  "options": [
+   "A captain in a novel",
+   "A Dutch explorer",
+   "A cartoon fish",
+   "A Roman sea god"
+  ],
+  "answer": "A captain in a novel",
+  "difficulty": 2,
+  "why": "The closest people to it are often astronauts, passing overhead in the space station.",
+  "source": "https://www.history.com/articles/most-remote-place-on-earth-point-nemo",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "A cartoon fish"
+ },
+ {
+  "id": "geography-35",
+  "theme": "World Geography",
+  "q": "Where is the largest waterfall on Earth?",
+  "options": [
+   "In South America",
+   "In southern Africa",
+   "In North America",
+   "Under the ocean"
+  ],
+  "answer": "Under the ocean",
+  "difficulty": 2,
+  "why": "Cold water sinks beneath warmer water near Greenland and drops over three times as far as Angel Falls.",
+  "source": "https://oceanservice.noaa.gov/facts/largest-waterfall.html",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "In South America"
+ },
+ {
+  "id": "geography-36",
+  "theme": "World Geography",
+  "q": "Which US state is closest to Africa?",
+  "options": [
+   "North Carolina",
+   "Florida",
+   "Maine",
+   "New York"
+  ],
+  "answer": "Maine",
+  "difficulty": 2,
+  "why": "Its coast juts far out to the east, which leaves Florida hundreds of miles farther from Morocco.",
+  "source": "https://www.sciencealert.com/which-us-state-is-closest-to-africa",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Florida"
+ },
+ {
+  "id": "geography-37",
+  "theme": "World Geography",
+  "q": "Mount Kilimanjaro is in which country?",
+  "options": [
+   "Kenya",
+   "Tanzania",
+   "Uganda",
+   "Ethiopia"
+  ],
+  "answer": "Tanzania",
+  "difficulty": 2,
+  "why": "It is one of only three places in Africa with glaciers, despite standing close to the equator.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/tz.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Kenya"
+ },
+ {
+  "id": "geography-38",
+  "theme": "World Geography",
+  "q": "Which country has more ancient pyramids than Egypt?",
+  "options": [
+   "Sudan",
+   "Libya",
+   "Iraq",
+   "Ethiopia"
+  ],
+  "answer": "Sudan",
+  "difficulty": 2,
+  "why": "The kingdom of Kush built more than two hundred, usually smaller and steeper than the famous ones.",
+  "source": "https://www.guinnessworldrecords.com/world-records/779653-most-ancient-pyramids-country",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "flag:eg"
+ },
+ {
+  "id": "geography-39",
+  "theme": "World Geography",
+  "q": "Which of these countries has no land on the equator?",
+  "options": [
+   "Republic of the Congo",
+   "Gabon",
+   "Equatorial Guinea",
+   "Kenya"
+  ],
+  "answer": "Equatorial Guinea",
+  "difficulty": 3,
+  "why": "It was named for being near the line, and its mainland stops just short of it.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ek.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Kenya"
+ },
+ {
+  "id": "geography-40",
+  "theme": "World Geography",
+  "q": "Which country lies in all four hemispheres?",
+  "options": [
+   "Ecuador",
+   "Fiji",
+   "Kiribati",
+   "Indonesia"
+  ],
+  "answer": "Kiribati",
+  "difficulty": 3,
+  "why": "Its small islands are scattered so widely that they need three different time zones.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/kr.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Indonesia"
+ },
+ {
+  "id": "geography-41",
+  "theme": "World Geography",
+  "q": "Which country is surrounded only by landlocked countries?",
+  "options": [
+   "Switzerland",
+   "Uzbekistan",
+   "Paraguay",
+   "Mongolia"
+  ],
+  "answer": "Uzbekistan",
+  "difficulty": 3,
+  "why": "Only tiny Liechtenstein is in the same position, at least two borders away from any ocean.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/uz.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Mongolia"
+ },
+ {
+  "id": "geography-42",
+  "theme": "World Geography",
+  "q": "What is the southernmost point of Africa?",
+  "options": [
+   "Cape Town",
+   "Cape Point",
+   "Cape of Good Hope",
+   "Cape Agulhas"
+  ],
+  "answer": "Cape Agulhas",
+  "difficulty": 3,
+  "why": "It is also the place where the Atlantic and Indian oceans meet.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sf.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Cape of Good Hope"
+ },
+ {
+  "id": "geography-43",
+  "theme": "World Geography",
+  "q": "Which mountain's peak is farthest from the center of the Earth?",
+  "options": [
+   "Chimborazo",
+   "Mount Everest",
+   "Kilimanjaro",
+   "Denali"
+  ],
+  "answer": "Chimborazo",
+  "difficulty": 3,
+  "why": "Our planet bulges around its waist, and this peak in Ecuador stands right on the bulge.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/ec.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Mount Everest"
+ },
+ {
+  "id": "geography-44",
+  "theme": "World Geography",
+  "q": "Which sea creature gave Cameroon its name?",
+  "options": [
+   "Crab",
+   "Shark",
+   "Turtle",
+   "Prawn"
+  ],
+  "answer": "Prawn",
+  "difficulty": 3,
+  "why": "Portuguese explorers found so many in one river mouth that they named the river after them.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cm.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-45",
+  "theme": "World Geography",
+  "q": "Besides the US, which country has a land border with Canada?",
+  "options": [
+   "Denmark",
+   "Russia",
+   "Iceland",
+   "Norway"
+  ],
+  "answer": "Denmark",
+  "difficulty": 3,
+  "why": "The line is only 1.3 kilometers long, and it exists because Greenland belongs to the Danish kingdom.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Russia",
+  "image_key": "flag:ca",
+  "source2": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/gl.json"
+ },
+ {
+  "id": "geography-46",
+  "theme": "World Geography",
+  "q": "Which capital city is the lowest in the world?",
+  "options": [
+   "Bangkok",
+   "Baku",
+   "Amsterdam",
+   "Cairo"
+  ],
+  "answer": "Baku",
+  "difficulty": 3,
+  "why": "It sits about twenty eight meters below the sea, on the windy shore of the Caspian Sea.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/aj.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Amsterdam"
+ },
+ {
+  "id": "geography-47",
+  "theme": "World Geography",
+  "q": "What does Astana, the name of a city in Kazakhstan, mean?",
+  "options": [
+   "Capital city",
+   "White city",
+   "Cold river",
+   "Golden gate"
+  ],
+  "answer": "Capital city",
+  "difficulty": 3,
+  "why": "It has been renamed again and again, once to honor a president who later fell from favor.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/kz.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-48",
+  "theme": "World Geography",
+  "q": "Which country is named after a desert?",
+  "options": [
+   "Niger",
+   "Sudan",
+   "Botswana",
+   "Namibia"
+  ],
+  "answer": "Namibia",
+  "difficulty": 3,
+  "why": "The name means an area where there is nothing, and that desert may be the world's oldest.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/wa.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-49",
+  "theme": "World Geography",
+  "q": "Timbuktu is a real city in which country?",
+  "options": [
+   "Morocco",
+   "Mali",
+   "Ethiopia",
+   "Egypt"
+  ],
+  "answer": "Mali",
+  "difficulty": 3,
+  "why": "Under the Songhai Empire it was a big trading city, known for its scholars and religious teaching.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ml.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "geography-50",
+  "theme": "World Geography",
+  "q": "Which country has the world's four deepest known caves?",
+  "options": [
+   "Mexico",
+   "Slovenia",
+   "Vietnam",
+   "Georgia"
+  ],
+  "answer": "Georgia",
+  "difficulty": 3,
+  "why": "The deepest drops more than two kilometers, enough to stack six Eiffel Towers inside.",
+  "source": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/gg.json",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Vietnam"
+ },
+ {
+  "id": "body-01",
+  "theme": "The Human Body",
+  "q": "What is the hardest tissue in the human body?",
+  "options": [
+   "Bone",
+   "Cartilage",
+   "Tooth enamel",
+   "Fingernail"
+  ],
+  "answer": "Tooth enamel",
+  "difficulty": 1,
+  "why": "Once a tooth has formed, no living cells are left in this layer, so it never grows back.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7312198/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-02",
+  "theme": "The Human Body",
+  "q": "Which muscle jerks when you get the hiccups?",
+  "options": [
+   "Biceps",
+   "Trapezius",
+   "Diaphragm",
+   "Hamstring"
+  ],
+  "answer": "Diaphragm",
+  "difficulty": 1,
+  "why": "Right after the jerk your vocal cords snap shut, and that is what makes the hic sound.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30855813/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-03",
+  "theme": "The Human Body",
+  "q": "How many chambers does the human heart have?",
+  "options": [
+   "3",
+   "2",
+   "6",
+   "4"
+  ],
+  "answer": "4",
+  "difficulty": 1,
+  "why": "Before birth, a small opening between two of them lets blood skip the lungs, which are still unused.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31424787/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "source2": "https://pubmed.ncbi.nlm.nih.gov/29262022/"
+ },
+ {
+  "id": "body-04",
+  "theme": "The Human Body",
+  "q": "Which big joint pops out of its socket most often?",
+  "options": [
+   "Elbow",
+   "Knee",
+   "Shoulder",
+   "Hip"
+  ],
+  "answer": "Shoulder",
+  "difficulty": 1,
+  "why": "It moves more freely than any other joint, and a very shallow socket is the price for that.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4234300/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-05",
+  "theme": "The Human Body",
+  "q": "Which organ stores bile between meals?",
+  "options": [
+   "Kidney",
+   "Gallbladder",
+   "Spleen",
+   "Pancreas"
+  ],
+  "answer": "Gallbladder",
+  "difficulty": 1,
+  "why": "People can live without it, because bile then simply trickles from the liver straight into the gut.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13199440/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-06",
+  "theme": "The Human Body",
+  "q": "Where do adults make their red blood cells?",
+  "options": [
+   "Bone marrow",
+   "Stomach",
+   "Heart",
+   "Lungs"
+  ],
+  "answer": "Bone marrow",
+  "difficulty": 1,
+  "why": "The daily quota is around 280 billion new ones, which works out at about three million every second.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/39878938/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "source2": "https://pubmed.ncbi.nlm.nih.gov/31194329/"
+ },
+ {
+  "id": "body-07",
+  "theme": "The Human Body",
+  "q": "Which vitamin does your skin make in sunlight?",
+  "options": [
+   "Vitamin D",
+   "Vitamin A",
+   "Vitamin C",
+   "Vitamin B12"
+  ],
+  "answer": "Vitamin D",
+  "difficulty": 1,
+  "why": "It really acts more like a hormone, because a true vitamin is something your body cannot make.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34698034/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-08",
+  "theme": "The Human Body",
+  "q": "Which protein are hair and nails mainly made of?",
+  "options": [
+   "Collagen",
+   "Hemoglobin",
+   "Insulin",
+   "Keratin"
+  ],
+  "answer": "Keratin",
+  "difficulty": 1,
+  "why": "Feathers and the horns of animals are built from this same tough material.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30114294/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-09",
+  "theme": "The Human Body",
+  "q": "What are the soft spots on a baby's skull called?",
+  "options": [
+   "Fontanelles",
+   "Tonsils",
+   "Follicles",
+   "Ventricles"
+  ],
+  "answer": "Fontanelles",
+  "difficulty": 1,
+  "why": "They sit between loose skull plates, which can shift so the head fits through the birth canal.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31194354/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-10",
+  "theme": "The Human Body",
+  "q": "Which metal lets your blood carry oxygen?",
+  "options": [
+   "Copper",
+   "Iron",
+   "Silver",
+   "Zinc"
+  ],
+  "answer": "Iron",
+  "difficulty": 1,
+  "why": "Your body cannot make any, so it salvages the supply inside worn-out blood cells and uses it again.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31082013/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-11",
+  "theme": "The Human Body",
+  "q": "Which blood vessels carry blood back to the heart?",
+  "options": [
+   "Arteries",
+   "Veins",
+   "Capillaries",
+   "Arterioles"
+  ],
+  "answer": "Veins",
+  "difficulty": 1,
+  "why": "Many of them contain one-way valves, so blood climbing up your legs cannot slide back down.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29262226/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-12",
+  "theme": "The Human Body",
+  "q": "Which hormone surges when something scares you?",
+  "options": [
+   "Estrogen",
+   "Insulin",
+   "Adrenaline",
+   "Melatonin"
+  ],
+  "answer": "Adrenaline",
+  "difficulty": 1,
+  "why": "It pours out of two small glands that sit right on top of your kidneys.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32491439/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-13",
+  "theme": "The Human Body",
+  "q": "What does the taste called umami mean?",
+  "options": [
+   "Spicy",
+   "Savory",
+   "Sour",
+   "Bitter"
+  ],
+  "answer": "Savory",
+  "difficulty": 1,
+  "why": "Human breast milk is naturally rich in it, so many babies meet this flavor right after birth.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6566792/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-14",
+  "theme": "The Human Body",
+  "q": "What is another name for your third molars?",
+  "options": [
+   "Buck teeth",
+   "Eye teeth",
+   "Wisdom teeth",
+   "Milk teeth"
+  ],
+  "answer": "Wisdom teeth",
+  "difficulty": 1,
+  "why": "Worldwide, more than one person in five never grows a full set, because some simply never form.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25883107/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-15",
+  "theme": "The Human Body",
+  "q": "Which acid does your stomach make to digest food?",
+  "options": [
+   "Hydrochloric acid",
+   "Sulfuric acid",
+   "Citric acid",
+   "Lactic acid"
+  ],
+  "answer": "Hydrochloric acid",
+  "difficulty": 1,
+  "why": "A layer of mucus less than a millimeter thick is what keeps it from burning the stomach itself.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11552272/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-16",
+  "theme": "The Human Body",
+  "q": "Which pigment do skin cells collect during a suntan?",
+  "options": [
+   "Hemoglobin",
+   "Carotene",
+   "Bilirubin",
+   "Melanin"
+  ],
+  "answer": "Melanin",
+  "difficulty": 1,
+  "why": "Skin cells pile it above their nucleus like a tiny parasol, to shield the DNA from the sun.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/14632200/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-17",
+  "theme": "The Human Body",
+  "q": "Which organ can regrow after surgeons remove half of it?",
+  "options": [
+   "Liver",
+   "Heart",
+   "Pancreas",
+   "Lung"
+  ],
+  "answer": "Liver",
+  "difficulty": 1,
+  "why": "The ancient Greeks had a myth about it, in which Prometheus kept growing his back.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7665117/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-18",
+  "theme": "The Human Body",
+  "q": "Which body part holds the sensors that keep you balanced?",
+  "options": [
+   "Throat",
+   "Inner ear",
+   "Tongue",
+   "Nose"
+  ],
+  "answer": "Inner ear",
+  "difficulty": 1,
+  "why": "Fluid in there keeps moving after you stop spinning, so the world still seems to turn.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12094828/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "source2": "https://pubmed.ncbi.nlm.nih.gov/30855919/"
+ },
+ {
+  "id": "body-19",
+  "theme": "The Human Body",
+  "q": "Which part of your eye takes oxygen straight from the air?",
+  "options": [
+   "Optic nerve",
+   "Iris",
+   "Retina",
+   "Cornea"
+  ],
+  "answer": "Cornea",
+  "difficulty": 2,
+  "why": "It has no blood vessels to feed it, and that is partly why it stays see-through.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8690994/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-20",
+  "theme": "The Human Body",
+  "q": "Which gas makes up most of the air you breathe out?",
+  "options": [
+   "Water vapor",
+   "Carbon dioxide",
+   "Oxygen",
+   "Nitrogen"
+  ],
+  "answer": "Nitrogen",
+  "difficulty": 2,
+  "why": "Your body has no use for it, so it flows out in the same amount it came in.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4665550/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Carbon dioxide",
+  "image_key": "emoji:💨"
+ },
+ {
+  "id": "body-21",
+  "theme": "The Human Body",
+  "q": "How many pairs of ribs do people normally have?",
+  "options": [
+   "10",
+   "14",
+   "12",
+   "8"
+  ],
+  "answer": "12",
+  "difficulty": 2,
+  "why": "The lowest two pairs are called floating, because they never reach the breastbone at the front.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30855912/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-22",
+  "theme": "The Human Body",
+  "q": "How many vertebrae are in the human neck?",
+  "options": [
+   "7",
+   "9",
+   "12",
+   "5"
+  ],
+  "answer": "7",
+  "difficulty": 2,
+  "why": "A giraffe has the same number in its neck, only each one is far longer.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33443310/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦒"
+ },
+ {
+  "id": "body-23",
+  "theme": "The Human Body",
+  "q": "What does the enzyme amylase in your saliva break down?",
+  "options": [
+   "Protein",
+   "Fat",
+   "Fiber",
+   "Starch"
+  ],
+  "answer": "Starch",
+  "difficulty": 2,
+  "why": "That is why plain rice or bread starts to taste slightly sweet if you keep chewing it.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11999649/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "source2": "https://pubmed.ncbi.nlm.nih.gov/30855909/"
+ },
+ {
+  "id": "body-24",
+  "theme": "The Human Body",
+  "q": "What is the medical name for your collarbone?",
+  "options": [
+   "Sternum",
+   "Clavicle",
+   "Humerus",
+   "Scapula"
+  ],
+  "answer": "Clavicle",
+  "difficulty": 2,
+  "why": "It is the first bone to harden in the womb, yet among the last to finish growing.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355126/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-25",
+  "theme": "The Human Body",
+  "q": "Which nerve tingles when you hit your funny bone?",
+  "options": [
+   "Sciatic nerve",
+   "Ulnar nerve",
+   "Median nerve",
+   "Radial nerve"
+  ],
+  "answer": "Ulnar nerve",
+  "difficulty": 2,
+  "why": "It squeezes through a tunnel at the elbow, the second most common place to get a trapped nerve.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9476617/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-26",
+  "theme": "The Human Body",
+  "q": "How many chromosomes are in a typical human skin cell?",
+  "options": [
+   "48",
+   "44",
+   "23",
+   "46"
+  ],
+  "answer": "46",
+  "difficulty": 2,
+  "why": "For more than thirty years scientists believed it was 48, until a careful count was published in 1956.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16463025/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-27",
+  "theme": "The Human Body",
+  "q": "How many teeth are in a full set of baby teeth?",
+  "options": [
+   "28",
+   "24",
+   "20",
+   "16"
+  ],
+  "answer": "20",
+  "difficulty": 2,
+  "why": "They start forming only six to eight weeks into pregnancy, long before the first one shows.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5445702/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "source2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10808204/"
+ },
+ {
+  "id": "body-28",
+  "theme": "The Human Body",
+  "q": "Which vitamin does your blood need to clot?",
+  "options": [
+   "Vitamin E",
+   "Vitamin K",
+   "Vitamin D",
+   "Vitamin A"
+  ],
+  "answer": "Vitamin K",
+  "difficulty": 2,
+  "why": "Its letter comes from koagulation, the Danish spelling chosen by the scientist who discovered it.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5585988/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-29",
+  "theme": "The Human Body",
+  "q": "What does a red blood cell throw out as it matures?",
+  "options": [
+   "Its iron",
+   "Its hemoglobin",
+   "Its nucleus",
+   "Its cell wall"
+  ],
+  "answer": "Its nucleus",
+  "difficulty": 2,
+  "why": "Other cells swallow the discarded part, and the emptied cell then works for about 120 days.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5288342/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-30",
+  "theme": "The Human Body",
+  "q": "Which organ makes your left lung smaller than your right?",
+  "options": [
+   "Stomach",
+   "Heart",
+   "Spleen",
+   "Liver"
+  ],
+  "answer": "Heart",
+  "difficulty": 2,
+  "why": "The left one also has only two lobes instead of three, plus a notch in its front edge.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11210724/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "source2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222489/"
+ },
+ {
+  "id": "body-31",
+  "theme": "The Human Body",
+  "q": "Which element makes up most of your body weight?",
+  "options": [
+   "Oxygen",
+   "Hydrogen",
+   "Calcium",
+   "Carbon"
+  ],
+  "answer": "Oxygen",
+  "difficulty": 2,
+  "why": "You are roughly two thirds water, and this gas supplies most of the weight of water.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782691/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-32",
+  "theme": "The Human Body",
+  "q": "Which is the largest single muscle in your body?",
+  "options": [
+   "Buttock (gluteus maximus)",
+   "Calf (gastrocnemius)",
+   "Shoulder (deltoid)",
+   "Chest (pectoralis major)"
+  ],
+  "answer": "Buttock (gluteus maximus)",
+  "difficulty": 2,
+  "why": "It mostly rests during a gentle walk and only really fires up when you run.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16709916/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "source2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670060/"
+ },
+ {
+  "id": "body-33",
+  "theme": "The Human Body",
+  "q": "What leaves the eyeball at your blind spot?",
+  "options": [
+   "An eyelid muscle",
+   "The tear duct",
+   "The lens",
+   "The optic nerve"
+  ],
+  "answer": "The optic nerve",
+  "difficulty": 2,
+  "why": "Your brain paints over the gap with the colors and textures around it, so you never notice.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/17034833/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-34",
+  "theme": "The Human Body",
+  "q": "Which organ holds a reserve of red blood cells?",
+  "options": [
+   "Gallbladder",
+   "Thyroid",
+   "Pancreas",
+   "Spleen"
+  ],
+  "answer": "Spleen",
+  "difficulty": 2,
+  "why": "The Bajau people of Southeast Asia evolved unusually big ones, which helps them on long dives.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29677510/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-35",
+  "theme": "The Human Body",
+  "q": "Where on your tongue can you taste sweet things?",
+  "options": [
+   "Only at the tip",
+   "All over it",
+   "Only at the sides",
+   "Only at the back"
+  ],
+  "answer": "All over it",
+  "difficulty": 2,
+  "why": "The tongue map in old textbooks came from a misreading of a German study.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3592606/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Only at the tip"
+ },
+ {
+  "id": "body-36",
+  "theme": "The Human Body",
+  "q": "What forms inside a knuckle when it cracks?",
+  "options": [
+   "A gas bubble",
+   "A tiny fracture",
+   "A blood clot",
+   "A salt crystal"
+  ],
+  "answer": "A gas bubble",
+  "difficulty": 2,
+  "why": "One doctor cracked only his left hand every day for fifty years, and neither hand got arthritis.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725032/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "source2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549/"
+ },
+ {
+  "id": "body-37",
+  "theme": "The Human Body",
+  "q": "What shrinks inside wet fingertips to make them wrinkle?",
+  "options": [
+   "Sweat glands",
+   "Bones",
+   "Fat cells",
+   "Blood vessels"
+  ],
+  "answer": "Blood vessels",
+  "difficulty": 2,
+  "why": "Nerves control it, so doctors can use a soak in water to test whether those nerves still work.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/15095056/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🛁"
+ },
+ {
+  "id": "body-38",
+  "theme": "The Human Body",
+  "q": "Which small pouch hangs from the large intestine?",
+  "options": [
+   "Duodenum",
+   "Appendix",
+   "Spleen",
+   "Gallbladder"
+  ],
+  "answer": "Appendix",
+  "difficulty": 2,
+  "why": "It may be a safe house where good gut bacteria hide, ready to return after an illness.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12128343/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-39",
+  "theme": "The Human Body",
+  "q": "Which of these bones touches no other bone?",
+  "options": [
+   "Collarbone",
+   "Coccyx",
+   "Hyoid",
+   "Breastbone"
+  ],
+  "answer": "Hyoid",
+  "difficulty": 3,
+  "why": "It hangs in the front of your neck from muscles that also run to your tongue and throat.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30969548/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-40",
+  "theme": "The Human Body",
+  "q": "Where does your body make most of its serotonin?",
+  "options": [
+   "In the gut",
+   "In the skin",
+   "In the heart",
+   "In the brain"
+  ],
+  "answer": "In the gut",
+  "difficulty": 3,
+  "why": "Around 95 percent comes from there, but it cannot easily cross over into the brain.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34360695/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "In the brain"
+ },
+ {
+  "id": "body-41",
+  "theme": "The Human Body",
+  "q": "Which part of your brain is named after the seahorse?",
+  "options": [
+   "Hippocampus",
+   "Thalamus",
+   "Amygdala",
+   "Cerebellum"
+  ],
+  "answer": "Hippocampus",
+  "difficulty": 3,
+  "why": "The anatomist who named it could not decide, and also said it looked like a white silkworm.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5674916/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-42",
+  "theme": "The Human Body",
+  "q": "Which sense skips the thalamus, the brain's relay station?",
+  "options": [
+   "Hearing",
+   "Touch",
+   "Smell",
+   "Sight"
+  ],
+  "answer": "Smell",
+  "difficulty": 3,
+  "why": "It feeds straight into areas for emotion and memory, so one whiff can bring back a childhood moment.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9877075/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-43",
+  "theme": "The Human Body",
+  "q": "Which nerve gets its name from the Latin for wandering?",
+  "options": [
+   "Facial nerve",
+   "Femoral nerve",
+   "Vagus nerve",
+   "Sciatic nerve"
+  ],
+  "answer": "Vagus nerve",
+  "difficulty": 3,
+  "why": "It roams from the brain to the gut, and about 80 percent of its fibers report back up.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9093220/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-44",
+  "theme": "The Human Body",
+  "q": "Which artery carries oxygen-poor blood?",
+  "options": [
+   "Carotid artery",
+   "Pulmonary artery",
+   "Renal artery",
+   "Coronary artery"
+  ],
+  "answer": "Pulmonary artery",
+  "difficulty": 3,
+  "why": "Its partner breaks the usual rule too, because the vein back from the lungs carries oxygen-rich blood.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30085539/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-45",
+  "theme": "The Human Body",
+  "q": "Where are your sweat glands packed most tightly?",
+  "options": [
+   "On your chest",
+   "On your back",
+   "On your fingers",
+   "In your armpits"
+  ],
+  "answer": "On your fingers",
+  "difficulty": 3,
+  "why": "On the palm side, a square centimeter holds 350 to 530, against around 90 in an armpit.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3710196/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "In your armpits"
+ },
+ {
+  "id": "body-46",
+  "theme": "The Human Body",
+  "q": "Which type of cell is the most common in your body?",
+  "options": [
+   "Nerve cells",
+   "Red blood cells",
+   "Skin cells",
+   "Fat cells"
+  ],
+  "answer": "Red blood cells",
+  "difficulty": 3,
+  "why": "They make up 84 percent of your cells, but they are so tiny that they add little weight.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-47",
+  "theme": "The Human Body",
+  "q": "How does most of the fat you lose leave your body?",
+  "options": [
+   "In your sweat",
+   "In your urine",
+   "In your stool",
+   "In your breath"
+  ],
+  "answer": "In your breath",
+  "difficulty": 3,
+  "why": "Burning it turns about 84 percent of its mass into carbon dioxide, and the rest into water.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6755313/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-48",
+  "theme": "The Human Body",
+  "q": "Which mineral is the most abundant in your body?",
+  "options": [
+   "Calcium",
+   "Potassium",
+   "Iron",
+   "Magnesium"
+  ],
+  "answer": "Calcium",
+  "difficulty": 3,
+  "why": "About 99 percent of it is locked up in your bones and teeth.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4337919/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-49",
+  "theme": "The Human Body",
+  "q": "What makes people with ACHOO syndrome sneeze?",
+  "options": [
+   "Loud noise",
+   "Being tickled",
+   "Fast spinning",
+   "Bright light"
+  ],
+  "answer": "Bright light",
+  "difficulty": 3,
+  "why": "It runs in families, and one scooter rider crashed three times in three months because of it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/41619396/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "body-50",
+  "theme": "The Human Body",
+  "q": "What is borborygmi the medical word for?",
+  "options": [
+   "Stomach rumbling",
+   "Snoring",
+   "Hiccups",
+   "Cracking knuckles"
+  ],
+  "answer": "Stomach rumbling",
+  "difficulty": 3,
+  "why": "Between meals, your gut squeezes in slow waves that do the housekeeping and make the noise.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13677432/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-01",
+  "theme": "Animals",
+  "q": "Which animal builds dams across streams?",
+  "options": [
+   "Otter",
+   "Muskrat",
+   "Beaver",
+   "Water vole"
+  ],
+  "answer": "Beaver",
+  "difficulty": 1,
+  "why": "On English streams, their dams delayed and lowered the flood peaks that follow heavy rain.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33678948/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-02",
+  "theme": "Animals",
+  "q": "How do vampire bats feed a hungry roostmate?",
+  "options": [
+   "They carry food in their wings",
+   "They store food in the roost",
+   "They cough up their own meal",
+   "They lead it to a sleeping cow"
+  ],
+  "answer": "They cough up their own meal",
+  "difficulty": 1,
+  "why": "In tests, bats that had fed more unrelated neighbors got more help when they went hungry themselves.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/26582031/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦇"
+ },
+ {
+  "id": "animals-03",
+  "theme": "Animals",
+  "q": "Where does a male emperor penguin keep his egg?",
+  "options": [
+   "Under his wing",
+   "On his feet",
+   "In a pebble nest",
+   "In a snow hole"
+  ],
+  "answer": "On his feet",
+  "difficulty": 1,
+  "why": "With no nest to meet at, partners find each other by calls made with two voices.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/10885512/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐧"
+ },
+ {
+  "id": "animals-04",
+  "theme": "Animals",
+  "q": "What do an elephant's huge ears do besides hearing?",
+  "options": [
+   "Store water",
+   "Cool it down",
+   "Keep out rain",
+   "Help it swim"
+  ],
+  "answer": "Cool it down",
+  "difficulty": 1,
+  "why": "In theory, flapping them and widening their blood vessels can shed all the spare heat an elephant makes.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/1351443/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐘"
+ },
+ {
+  "id": "animals-05",
+  "theme": "Animals",
+  "q": "Which body part can many lizards drop and grow back?",
+  "options": [
+   "Tail",
+   "Tongue",
+   "Front leg",
+   "Lower jaw"
+  ],
+  "answer": "Tail",
+  "difficulty": 1,
+  "why": "The new one has no separate backbone pieces inside, mostly just one long tube of cartilage.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25596336/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦎"
+ },
+ {
+  "id": "animals-06",
+  "theme": "Animals",
+  "q": "Which insect starts life as a caterpillar?",
+  "options": [
+   "Cricket",
+   "Moth",
+   "Grasshopper",
+   "Dragonfly"
+  ],
+  "answer": "Moth",
+  "difficulty": 1,
+  "why": "In one experiment, adults still avoided a smell they had learned to fear as caterpillars.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/18320055/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐛"
+ },
+ {
+  "id": "animals-07",
+  "theme": "Animals",
+  "q": "Which animal sleeps hanging upside down by its toes?",
+  "options": [
+   "Owl",
+   "Squirrel",
+   "Bat",
+   "Koala"
+  ],
+  "answer": "Bat",
+  "difficulty": 1,
+  "why": "A ratchet in the toe tendons locks the grip, so hanging on takes very little effort.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/8515478/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-08",
+  "theme": "Animals",
+  "q": "How do many ants lead nestmates to food?",
+  "options": [
+   "With a line of silk",
+   "With a scent trail",
+   "By humming a tune",
+   "By stacking pebbles"
+  ],
+  "answer": "With a scent trail",
+  "difficulty": 1,
+  "why": "They also share news by touch, tapping each other with their antennae.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32425852/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐜"
+ },
+ {
+  "id": "animals-09",
+  "theme": "Animals",
+  "q": "What do small spiders use to sail through the air?",
+  "options": [
+   "Papery wings",
+   "Folded legs",
+   "Silk threads",
+   "Tiny air sacs"
+  ],
+  "answer": "Silk threads",
+  "difficulty": 1,
+  "why": "Electric fields in the sky can launch them, and some have turned up four kilometers high.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29983315/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-10",
+  "theme": "Animals",
+  "q": "What do koalas mostly eat?",
+  "options": [
+   "Eucalyptus leaves",
+   "Fern roots",
+   "Bamboo shoots",
+   "Wild figs"
+  ],
+  "answer": "Eucalyptus leaves",
+  "difficulty": 1,
+  "why": "Those leaves contain toxic compounds, and microbes in the gut help break them down.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29576947/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐨"
+ },
+ {
+  "id": "animals-11",
+  "theme": "Animals",
+  "q": "Why does a snake flick out its tongue?",
+  "options": [
+   "To cool its mouth",
+   "To pick up scents",
+   "To sting its prey",
+   "To clean its teeth"
+  ],
+  "answer": "To pick up scents",
+  "difficulty": 1,
+  "why": "The two tips sample two spots at once, showing which way a trail leads.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/17744784/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐍"
+ },
+ {
+  "id": "animals-12",
+  "theme": "Animals",
+  "q": "Which sea animal uses tools to crack open shells?",
+  "options": [
+   "Manatee",
+   "Sea turtle",
+   "Harbor seal",
+   "Sea otter"
+  ],
+  "answer": "Sea otter",
+  "difficulty": 1,
+  "why": "Tool users damage their teeth less and can eat bigger, harder prey.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38753790/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-13",
+  "theme": "Animals",
+  "q": "What makes a cat's eyes shine in the dark?",
+  "options": [
+   "Tiny light cells",
+   "A glowing liquid",
+   "Extra tears",
+   "A mirror-like layer"
+  ],
+  "answer": "A mirror-like layer",
+  "difficulty": 1,
+  "why": "Light that slips past the sensors bounces back, giving the cat a second chance to see it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/7386574/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-14",
+  "theme": "Animals",
+  "q": "How do honeybees tell each other where food is?",
+  "options": [
+   "They dance",
+   "They stack pollen",
+   "They flash light",
+   "They draw in wax"
+  ],
+  "answer": "They dance",
+  "difficulty": 1,
+  "why": "Bees that never get to follow a dancer first will signal distances wrongly for life.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36893231/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐝"
+ },
+ {
+  "id": "animals-15",
+  "theme": "Animals",
+  "q": "How does an archerfish knock insects off leaves?",
+  "options": [
+   "It gives a shock",
+   "It shakes the stem",
+   "It spits water",
+   "It throws pebbles"
+  ],
+  "answer": "It spits water",
+  "difficulty": 1,
+  "why": "In a lab, these fish also learned to pick out human faces.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27272551/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐟"
+ },
+ {
+  "id": "animals-16",
+  "theme": "Animals",
+  "q": "Where do millions of monarch butterflies fly each fall?",
+  "options": [
+   "Brazil",
+   "Cuba",
+   "Alaska",
+   "Mexico"
+  ],
+  "answer": "Mexico",
+  "difficulty": 1,
+  "why": "They steer by the Sun, and clocks in their antennae correct for the time of day.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30205052/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦋"
+ },
+ {
+  "id": "animals-17",
+  "theme": "Animals",
+  "q": "Which bird lays its eggs in other birds' nests?",
+  "options": [
+   "Cuckoo",
+   "Swan",
+   "Barn owl",
+   "Woodpecker"
+  ],
+  "answer": "Cuckoo",
+  "difficulty": 1,
+  "why": "Reed warblers fight back by pecking and throwing out eggs that stand out.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33763752/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🥚"
+ },
+ {
+  "id": "animals-18",
+  "theme": "Animals",
+  "q": "Which fish swims from the sea back to its birth river?",
+  "options": [
+   "Salmon",
+   "Tuna",
+   "Clownfish",
+   "Cod"
+  ],
+  "answer": "Salmon",
+  "difficulty": 1,
+  "why": "Young ones memorize the smell of their home stream and follow it back years later.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/39238479/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-19",
+  "theme": "Animals",
+  "q": "What do flamingos spread on their feathers to look redder?",
+  "options": [
+   "Crushed pink shrimp",
+   "Oil from their own body",
+   "Juice from red algae",
+   "Mud from the lake bed"
+  ],
+  "answer": "Oil from their own body",
+  "difficulty": 2,
+  "why": "Sunlight bleaches the pigment, so without fresh makeup the color fades.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34707816/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Crushed pink shrimp",
+  "image_key": "emoji:🦩"
+ },
+ {
+  "id": "animals-20",
+  "theme": "Animals",
+  "q": "What do a dog's two nostrils do when it sniffs?",
+  "options": [
+   "One breathes in, one out",
+   "They take turns resting",
+   "Only the left one smells",
+   "Each takes its own sample"
+  ],
+  "answer": "Each takes its own sample",
+  "difficulty": 2,
+  "why": "Comparing the two sides may help the dog work out where a scent comes from.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/20007171/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐶"
+ },
+ {
+  "id": "animals-21",
+  "theme": "Animals",
+  "q": "What lets a gecko's toes grip a smooth wall?",
+  "options": [
+   "Little suction cups",
+   "A sticky glue",
+   "Hooked claws",
+   "Millions of tiny hairs"
+  ],
+  "answer": "Millions of tiny hairs",
+  "difficulty": 2,
+  "why": "The grip is strong yet releases instantly, so it can climb over a meter per second.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/18192170/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Little suction cups",
+  "image_key": "emoji:🦎"
+ },
+ {
+  "id": "animals-22",
+  "theme": "Animals",
+  "q": "Which two colors does a dog mix up?",
+  "options": [
+   "Red and green",
+   "Black and white",
+   "Blue and red",
+   "Blue and yellow"
+  ],
+  "answer": "Red and green",
+  "difficulty": 2,
+  "why": "Scientists found out with a version of the eye test used for color blind people.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29291080/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Black and white",
+  "image_key": "emoji:🐕"
+ },
+ {
+  "id": "animals-23",
+  "theme": "Animals",
+  "q": "Which taste are cats unable to enjoy?",
+  "options": [
+   "Sweet",
+   "Bitter",
+   "Meaty",
+   "Sour"
+  ],
+  "answer": "Sweet",
+  "difficulty": 2,
+  "why": "One of their taste genes is broken, and tigers and cheetahs carry the same fault.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16103917/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐱"
+ },
+ {
+  "id": "animals-24",
+  "theme": "Animals",
+  "q": "What do sea turtles sense to find their home beach?",
+  "options": [
+   "The North Star",
+   "Earth's magnetic field",
+   "The Moon's pull",
+   "Passing whale songs"
+  ],
+  "answer": "Earth's magnetic field",
+  "difficulty": 2,
+  "why": "When that invisible signal drifts slightly along the coast, their nesting spots shift with it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25601546/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐢"
+ },
+ {
+  "id": "animals-25",
+  "theme": "Animals",
+  "q": "What do crows remember about people who trap them?",
+  "options": [
+   "Their names",
+   "Their faces",
+   "Their shoes",
+   "Their car colors"
+  ],
+  "answer": "Their faces",
+  "difficulty": 2,
+  "why": "A single encounter is enough, and the memory can last for several years.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/22984177/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-26",
+  "theme": "Animals",
+  "q": "What does a wood frog's heart do while the frog is frozen?",
+  "options": [
+   "It stops completely",
+   "It beats once an hour",
+   "It beats twice as fast",
+   "It beats once a day"
+  ],
+  "answer": "It stops completely",
+  "difficulty": 2,
+  "why": "As much as two thirds of its body water turns to ice, and it still survives.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/8736122/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "It beats once an hour",
+  "image_key": "emoji:🐸"
+ },
+ {
+  "id": "animals-27",
+  "theme": "Animals",
+  "q": "How do frigatebirds sleep on trips of many days at sea?",
+  "options": [
+   "Floating on the waves",
+   "Standing on ships",
+   "While flying",
+   "Riding on whales"
+  ],
+  "answer": "While flying",
+  "difficulty": 2,
+  "why": "Brain recordings show they get less than an hour a day up there.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27485308/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Floating on the waves"
+ },
+ {
+  "id": "animals-28",
+  "theme": "Animals",
+  "q": "Which land animal is the closest living relative of whales?",
+  "options": [
+   "Horse",
+   "Bear",
+   "Hippo",
+   "Elephant"
+  ],
+  "answer": "Hippo",
+  "difficulty": 2,
+  "why": "Oddly, their skin suggests the two groups adapted to water separately, millions of years apart.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33798433/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Elephant",
+  "image_key": "emoji:🐋"
+ },
+ {
+  "id": "animals-29",
+  "theme": "Animals",
+  "q": "What does a bombardier beetle spray at attackers?",
+  "options": [
+   "Sticky glue",
+   "Liquid silk",
+   "Blinding dust",
+   "Hot chemicals"
+  ],
+  "answer": "Hot chemicals",
+  "difficulty": 2,
+  "why": "Toads that swallowed one sometimes threw it up alive, even more than an hour later.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29438051/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🪲"
+ },
+ {
+  "id": "animals-30",
+  "theme": "Animals",
+  "q": "What does a female swallowtail butterfly taste leaves with?",
+  "options": [
+   "Her eyes",
+   "Her tail",
+   "Her front feet",
+   "Her wing tips"
+  ],
+  "answer": "Her front feet",
+  "difficulty": 2,
+  "why": "She drums on a leaf to check it is the right plant for her eggs.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/22086342/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦋"
+ },
+ {
+  "id": "animals-31",
+  "theme": "Animals",
+  "q": "What do the pits on a rattlesnake's face detect?",
+  "options": [
+   "Sound waves",
+   "Body heat",
+   "Magnetic fields",
+   "Changes in air pressure"
+  ],
+  "answer": "Body heat",
+  "difficulty": 2,
+  "why": "They give the snake something like a thermal picture of the animals around it.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/20228791/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐍"
+ },
+ {
+  "id": "animals-32",
+  "theme": "Animals",
+  "q": "What do rats do when people tickle them?",
+  "options": [
+   "Faint",
+   "Chirp",
+   "Hiss",
+   "Sneeze"
+  ],
+  "answer": "Chirp",
+  "difficulty": 2,
+  "why": "The sound is too high for human ears, and scientists use it to measure happiness.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32961155/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐀"
+ },
+ {
+  "id": "animals-33",
+  "theme": "Animals",
+  "q": "Where are a starfish's eyes?",
+  "options": [
+   "Around its mouth",
+   "It has none",
+   "In the middle of its back",
+   "At the tips of its arms"
+  ],
+  "answer": "At the tips of its arms",
+  "difficulty": 2,
+  "why": "They are slow and color blind, yet one reef species needs them to get home.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/24403344/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "It has none",
+  "image_key": "emoji:⭐"
+ },
+ {
+  "id": "animals-34",
+  "theme": "Animals",
+  "q": "Besides its mouth, what can an octopus taste with?",
+  "options": [
+   "Its arms",
+   "Its eyes",
+   "Its head",
+   "Its siphon"
+  ],
+  "answer": "Its arms",
+  "difficulty": 2,
+  "why": "Special sensors there pick up chemicals from prey that barely dissolve in water.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33125889/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐙"
+ },
+ {
+  "id": "animals-35",
+  "theme": "Animals",
+  "q": "How does a dolphin keep breathing while it sleeps?",
+  "options": [
+   "It breathes through its skin",
+   "Its calf holds it up",
+   "It sleeps on the seabed",
+   "Half its brain stays awake"
+  ],
+  "answer": "Half its brain stays awake",
+  "difficulty": 2,
+  "why": "Manatees and eared seals can do this too, and so can some birds.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27471418/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐬"
+ },
+ {
+  "id": "animals-36",
+  "theme": "Animals",
+  "q": "What makes a snapping shrimp's loud snap?",
+  "options": [
+   "Grinding teeth",
+   "A collapsing bubble",
+   "Two claws colliding",
+   "A cracking shell"
+  ],
+  "answer": "A collapsing bubble",
+  "difficulty": 2,
+  "why": "The same event gives off a flash of light and briefly reaches thousands of degrees.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/11586346/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Two claws colliding",
+  "image_key": "emoji:🦐"
+ },
+ {
+  "id": "animals-37",
+  "theme": "Animals",
+  "q": "How does a hagfish fight off a biting fish?",
+  "options": [
+   "It puffs up",
+   "It squirts ink",
+   "It gives a shock",
+   "It releases slime"
+  ],
+  "answer": "It releases slime",
+  "difficulty": 2,
+  "why": "The stuff clogs the attacker's gills, even though it is almost entirely water.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36987615/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-38",
+  "theme": "Animals",
+  "q": "What decides if an alligator hatches male or female?",
+  "options": [
+   "The mother's age",
+   "The father's genes",
+   "The nest's temperature",
+   "The size of the egg"
+  ],
+  "answer": "The nest's temperature",
+  "difficulty": 2,
+  "why": "Eggs kept at 33 degrees Celsius give males, while those below 30 give females.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/26677944/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "The father's genes",
+  "image_key": "emoji:🐊"
+ },
+ {
+  "id": "animals-39",
+  "theme": "Animals",
+  "q": "Which animal breaks the mammal rule of seven neck bones?",
+  "options": [
+   "Camel",
+   "Giraffe",
+   "Sloth",
+   "Horse"
+  ],
+  "answer": "Sloth",
+  "difficulty": 3,
+  "why": "One type has more than seven, while the other type has fewer.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37909076/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Giraffe"
+ },
+ {
+  "id": "animals-40",
+  "theme": "Animals",
+  "q": "Which master of color disguise is color blind?",
+  "options": [
+   "Chameleon",
+   "Cuttlefish",
+   "Mountain gorilla",
+   "Goldfish"
+  ],
+  "answer": "Cuttlefish",
+  "difficulty": 3,
+  "why": "Its skin still matches the seabed closely, using pigment cells of just yellow, orange and dark brown.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/18414874/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Chameleon"
+ },
+ {
+  "id": "animals-41",
+  "theme": "Animals",
+  "q": "What do some spiders use as a giant ear?",
+  "options": [
+   "Their belly",
+   "A curled leaf",
+   "Their web",
+   "Their egg sac"
+  ],
+  "answer": "Their web",
+  "difficulty": 3,
+  "why": "Every other known animal hears with body parts, which limits how big its ears can be.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35349337/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-42",
+  "theme": "Animals",
+  "q": "What color does a reindeer's eye reflector turn in winter?",
+  "options": [
+   "Blue",
+   "Red",
+   "Gold",
+   "Green"
+  ],
+  "answer": "Blue",
+  "difficulty": 3,
+  "why": "It is gold and turquoise in summer, and the switch matches the long Arctic twilight.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35765837/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Gold",
+  "image_key": "emoji:🦌"
+ },
+ {
+  "id": "animals-43",
+  "theme": "Animals",
+  "q": "What do some dung beetles steer by on dark nights?",
+  "options": [
+   "The North Star",
+   "The planet Venus",
+   "Glowing mushrooms",
+   "The Milky Way"
+  ],
+  "answer": "The Milky Way",
+  "difficulty": 3,
+  "why": "They compare how bright different parts of the band look, even when the light is extremely dim.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28193823/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "The North Star",
+  "image_key": "emoji:🪲"
+ },
+ {
+  "id": "animals-44",
+  "theme": "Animals",
+  "q": "Which of these animals can live the longest?",
+  "options": [
+   "African elephant",
+   "Blue whale",
+   "Greenland shark",
+   "Giant tortoise"
+  ],
+  "answer": "Greenland shark",
+  "difficulty": 3,
+  "why": "Females are only ready to breed at around 150 years old.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27516602/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Giant tortoise"
+ },
+ {
+  "id": "animals-45",
+  "theme": "Animals",
+  "q": "How long can a naked mole-rat survive with zero oxygen?",
+  "options": [
+   "18 minutes",
+   "90 seconds",
+   "2 days",
+   "6 hours"
+  ],
+  "answer": "18 minutes",
+  "difficulty": 3,
+  "why": "Its brain switches to burning fructose, the sugar best known from fruit.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28428423/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "90 seconds"
+ },
+ {
+  "id": "animals-46",
+  "theme": "Animals",
+  "q": "Where does a resting glassfrog hide its red blood cells?",
+  "options": [
+   "In its eyes",
+   "In its throat pouch",
+   "In its feet",
+   "In its liver"
+  ],
+  "answer": "In its liver",
+  "difficulty": 3,
+  "why": "With about nine tenths of them packed away, it becomes two to three times more transparent.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36548427/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐸"
+ },
+ {
+  "id": "animals-47",
+  "theme": "Animals",
+  "q": "How do nesting chinstrap penguins get their sleep?",
+  "options": [
+   "In one long night nap",
+   "In four-second naps",
+   "In hour-long shifts",
+   "Only while swimming"
+  ],
+  "answer": "In four-second naps",
+  "difficulty": 3,
+  "why": "They nod off over ten thousand times a day, which adds up to eleven hours.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38033080/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🐧"
+ },
+ {
+  "id": "animals-48",
+  "theme": "Animals",
+  "q": "How do high Andean hummingbirds save energy at night?",
+  "options": [
+   "They let their bodies go cold",
+   "They fly to warm valleys",
+   "They flap in their sleep",
+   "They sip nectar in the dark"
+  ],
+  "answer": "They let their bodies go cold",
+  "difficulty": 3,
+  "why": "One was measured at just over three degrees Celsius, close to the freezing point.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32898456/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false
+ },
+ {
+  "id": "animals-49",
+  "theme": "Animals",
+  "q": "What did wide ribs likely help early turtle relatives do?",
+  "options": [
+   "Dig",
+   "Breathe faster",
+   "Attract mates",
+   "Block bites"
+  ],
+  "answer": "Dig",
+  "difficulty": 3,
+  "why": "Broad ribs appeared about fifty million years before turtles had a complete shell.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27426515/",
+  "checked": "2026-12-22",
+  "hard_to_guess": true,
+  "common_wrong": "Block bites",
+  "image_key": "emoji:🐢"
+ },
+ {
+  "id": "animals-50",
+  "theme": "Animals",
+  "q": "How do spiny lobsters show rivals who is boss?",
+  "options": [
+   "They stack stones",
+   "They change color",
+   "They flash lights",
+   "They release urine"
+  ],
+  "answer": "They release urine",
+  "difficulty": 3,
+  "why": "When scientists blocked this signal, the animals fought more often and for longer.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/19617440/",
+  "checked": "2026-12-22",
+  "hard_to_guess": false,
+  "image_key": "emoji:🦞"
+ }
+]

@@ -1,0 +1,502 @@
+{
+ "body-01": {
+  "pick": "Tooth enamel",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "f414cd119310",
+  "date": "2026-12-22",
+  "q": "What is the hardest tissue in the human body?"
+ },
+ "body-02": {
+  "pick": "Diaphragm",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "6e63ac30777a",
+  "date": "2026-12-22",
+  "q": "Which muscle jerks when you get the hiccups?"
+ },
+ "body-03": {
+  "pick": "4",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a6e8d77ef8a9",
+  "date": "2026-12-22",
+  "q": "How many chambers does the human heart have?"
+ },
+ "body-04": {
+  "pick": "Shoulder",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c6855fdd3a5e",
+  "date": "2026-12-22",
+  "q": "Which big joint pops out of its socket most often?"
+ },
+ "body-05": {
+  "pick": "Gallbladder",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "499f36c85333",
+  "date": "2026-12-22",
+  "q": "Which organ stores bile between meals?"
+ },
+ "body-06": {
+  "pick": "Bone marrow",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "4dc81e281242",
+  "date": "2026-12-22",
+  "q": "Where do adults make their red blood cells?"
+ },
+ "body-07": {
+  "pick": "Vitamin D",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c8b3e8baa66b",
+  "date": "2026-12-22",
+  "q": "Which vitamin does your skin make in sunlight?"
+ },
+ "body-08": {
+  "pick": "Keratin",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "8f83ed4d5bad",
+  "date": "2026-12-22",
+  "q": "Which protein are hair and nails mainly made of?"
+ },
+ "body-09": {
+  "pick": "Fontanelles",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "018a1f685165",
+  "date": "2026-12-22",
+  "q": "What are the soft spots on a baby's skull called?"
+ },
+ "body-10": {
+  "pick": "Iron",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "1708a71d2d3b",
+  "date": "2026-12-22",
+  "q": "Which metal lets your blood carry oxygen?"
+ },
+ "body-11": {
+  "pick": "Veins",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "3c2ef1d0649f",
+  "date": "2026-12-22",
+  "q": "Which blood vessels carry blood back to the heart?"
+ },
+ "body-12": {
+  "pick": "Adrenaline",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "088047b3b9de",
+  "date": "2026-12-22",
+  "q": "Which hormone surges when something scares you?"
+ },
+ "body-13": {
+  "pick": "Savory",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Literal Japanese sense is closer to 'deliciousness', but savory is the standard gloss.",
+  "hash": "823a883661ca",
+  "date": "2026-12-22",
+  "q": "What does the taste called umami mean?"
+ },
+ "body-14": {
+  "pick": "Wisdom teeth",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "07f782285063",
+  "date": "2026-12-22",
+  "q": "What is another name for your third molars?"
+ },
+ "body-15": {
+  "pick": "Hydrochloric acid",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "79e3bb7283ea",
+  "date": "2026-12-22",
+  "q": "Which acid does your stomach make to digest food?"
+ },
+ "body-16": {
+  "pick": "Melanin",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "f5200b0b9815",
+  "date": "2026-12-22",
+  "q": "Which pigment do skin cells collect during a suntan?"
+ },
+ "body-17": {
+  "pick": "Liver",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The remaining liver enlarges to restore mass; the removed lobes do not regrow in their original shape.",
+  "hash": "abdb055fe4da",
+  "date": "2026-12-22",
+  "q": "Which organ can regrow after surgeons remove half of it?"
+ },
+ "body-18": {
+  "pick": "Inner ear",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "d49241d95b43",
+  "date": "2026-12-22",
+  "q": "Which body part holds the sensors that keep you balanced?"
+ },
+ "body-19": {
+  "pick": "Cornea",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "e49587b295ee",
+  "date": "2026-12-22",
+  "q": "Which part of your eye takes oxygen straight from the air?"
+ },
+ "body-20": {
+  "pick": "Nitrogen",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Carbon dioxide is a common wrong answer, but it is only about 4-5% of exhaled air.",
+  "hash": "0902ca23238a",
+  "date": "2026-12-22",
+  "q": "Which gas makes up most of the air you breathe out?"
+ },
+ "body-21": {
+  "pick": "12",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "21261fa3dc40",
+  "date": "2026-12-22",
+  "q": "How many pairs of ribs do people normally have?"
+ },
+ "body-22": {
+  "pick": "7",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "a7f7d6eb0c15",
+  "date": "2026-12-22",
+  "q": "How many vertebrae are in the human neck?"
+ },
+ "body-23": {
+  "pick": "Starch",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "c9423a87ac3f",
+  "date": "2026-12-22",
+  "q": "What does the enzyme amylase in your saliva break down?"
+ },
+ "body-24": {
+  "pick": "Clavicle",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "093068cae5ed",
+  "date": "2026-12-22",
+  "q": "What is the medical name for your collarbone?"
+ },
+ "body-25": {
+  "pick": "Ulnar nerve",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0402d2de46b2",
+  "date": "2026-12-22",
+  "q": "Which nerve tingles when you hit your funny bone?"
+ },
+ "body-26": {
+  "pick": "46",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Dead outermost skin cells have no nucleus, but 'typical' covers this.",
+  "hash": "9741bf0f8fad",
+  "date": "2026-12-22",
+  "q": "How many chromosomes are in a typical human skin cell?"
+ },
+ "body-27": {
+  "pick": "20",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "11b55b744ed7",
+  "date": "2026-12-22",
+  "q": "How many teeth are in a full set of baby teeth?"
+ },
+ "body-28": {
+  "pick": "Vitamin K",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "548ead9c8fbc",
+  "date": "2026-12-22",
+  "q": "Which vitamin does your blood need to clot?"
+ },
+ "body-29": {
+  "pick": "Its nucleus",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "849884c2e948",
+  "date": "2026-12-22",
+  "q": "What does a red blood cell throw out as it matures?"
+ },
+ "body-30": {
+  "pick": "Heart",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "8c7169e70f1f",
+  "date": "2026-12-22",
+  "q": "Which organ makes your left lung smaller than your right?"
+ },
+ "body-31": {
+  "pick": "Oxygen",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "About 65% by mass; hydrogen leads only by atom count, and the question says weight.",
+  "hash": "689e7bee8513",
+  "date": "2026-12-22",
+  "q": "Which element makes up most of your body weight?"
+ },
+ "body-32": {
+  "pick": "Buttock (gluteus maximus)",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "7eb033813691",
+  "date": "2026-12-22",
+  "q": "Which is the largest single muscle in your body?"
+ },
+ "body-33": {
+  "pick": "The optic nerve",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "0ce0eb3f5cb4",
+  "date": "2026-12-22",
+  "q": "What leaves the eyeball at your blind spot?"
+ },
+ "body-34": {
+  "pick": "Spleen",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The human reserve is modest compared with that of some other mammals, but the answer stands.",
+  "hash": "39e6b372b1f0",
+  "date": "2026-12-22",
+  "q": "Which organ holds a reserve of red blood cells?"
+ },
+ "body-35": {
+  "pick": "All over it",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Slightly loose, since the middle of the tongue has few taste buds, but the 'only' options are all false.",
+  "hash": "fd31ef9dc3c6",
+  "date": "2026-12-22",
+  "q": "Where on your tongue can you taste sweet things?"
+ },
+ "body-36": {
+  "pick": "A gas bubble",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Whether the sound comes from the bubble forming or collapsing is debated, but no other option fits.",
+  "hash": "3e4bcef13824",
+  "date": "2026-12-22",
+  "q": "What forms inside a knuckle when it cracks?"
+ },
+ "body-37": {
+  "pick": "Blood vessels",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "fbdfd7d00cf0",
+  "date": "2026-12-22",
+  "q": "What shrinks inside wet fingertips to make them wrinkle?"
+ },
+ "body-38": {
+  "pick": "Appendix",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "38dd75fbe618",
+  "date": "2026-12-22",
+  "q": "Which small pouch hangs from the large intestine?"
+ },
+ "body-39": {
+  "pick": "Hyoid",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "da93171c9cd6",
+  "date": "2026-12-22",
+  "q": "Which of these bones touches no other bone?"
+ },
+ "body-40": {
+  "pick": "In the gut",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "ca66e7c4055c",
+  "date": "2026-12-22",
+  "q": "Where does your body make most of its serotonin?"
+ },
+ "body-41": {
+  "pick": "Hippocampus",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The 'hippo-' root is a mild hint, not a giveaway.",
+  "hash": "9d6b54d589bf",
+  "date": "2026-12-22",
+  "q": "Which part of your brain is named after the seahorse?"
+ },
+ "body-42": {
+  "pick": "Smell",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Strictly, smell skips the thalamus only on its first route to the cortex; later pathways do involve it.",
+  "hash": "496fe9359bce",
+  "date": "2026-12-22",
+  "q": "Which sense skips the thalamus, the brain's relay station?"
+ },
+ "body-43": {
+  "pick": "Vagus nerve",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "71bd8de02f6f",
+  "date": "2026-12-22",
+  "q": "Which nerve gets its name from the Latin for wandering?"
+ },
+ "body-44": {
+  "pick": "Pulmonary artery",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "5f5ea07b9fdc",
+  "date": "2026-12-22",
+  "q": "Which artery carries oxygen-poor blood?"
+ },
+ "body-45": {
+  "pick": "On your fingers",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Armpits are a tempting wrong answer, but gland density is highest on the palms, fingers and soles.",
+  "hash": "0bb906cb379c",
+  "date": "2026-12-22",
+  "q": "Where are your sweat glands packed most tightly?"
+ },
+ "body-46": {
+  "pick": "Red blood cells",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "True by count; fat cells rank high by mass, but 'most common' implies count.",
+  "hash": "d32cd9374f42",
+  "date": "2026-12-22",
+  "q": "Which type of cell is the most common in your body?"
+ },
+ "body-47": {
+  "pick": "In your breath",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "About 84% leaves as exhaled carbon dioxide, the rest as water.",
+  "hash": "fd57fcc5f1de",
+  "date": "2026-12-22",
+  "q": "How does most of the fat you lose leave your body?"
+ },
+ "body-48": {
+  "pick": "Calcium",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "653d7b3d551f",
+  "date": "2026-12-22",
+  "q": "Which mineral is the most abundant in your body?"
+ },
+ "body-49": {
+  "pick": "Bright light",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "",
+  "hash": "633ad86f41f1",
+  "date": "2026-12-22",
+  "q": "What makes people with ACHOO syndrome sneeze?"
+ },
+ "body-50": {
+  "pick": "Stomach rumbling",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "The sounds come mostly from the intestines, but this is the usual lay phrase.",
+  "hash": "3a3b7fb93003",
+  "date": "2026-12-22",
+  "q": "What is borborygmi the medical word for?"
+ }
+}
