@@ -1,6 +1,6 @@
 # Corrections for videos that are already live (23 December 2026)
 
-Status: **nothing here has been applied.** This is the list to work from. It comes from a read-only audit of 39 upload records.
+Status: **applied 23 Dec 2026** with `tools/fix_live.py` and `live-corrections-2026-12-23.json` (12 videos; the wombat and Triceratops note, the pinned comments and two optional rows were not done; RR4PVyz_5YA, TazmYvCIlg4 and ZEbYhM6pZ-0 are unlisted). This is the list to work from. It comes from a read-only audit of 39 upload records.
 YouTube could not be opened during the audit, so the "now" titles come from `state/`. Read the live title and description first,
 change only the parts named here, and keep the rest (links, hashtags, sources).
 
