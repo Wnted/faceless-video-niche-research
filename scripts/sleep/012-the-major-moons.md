@@ -605,7 +605,7 @@ Downwind, notice. There is an atmosphere, though it is some twenty thousand time
 
 Voyager came in August of nineteen eighty-nine. Triton was the last solid place that it would ever visit. After all that time on the road, past Jupiter and Saturn and Uranus, there was this pink world, and then there were only the stars. It took its pictures. Many years later someone cleaned them, and joined them up, and made the best map we have. Less than half of the globe is on it. The rest has never been seen.
 
-So from the chair, everything toward the north is unknown country. You could be the first person ever to walk over that ridge, and set down what is there. But the light is very weak now, and Neptune has come up, or perhaps it has always been there. It is a deep, soft blue. It is a good deal larger than anything in our own sky. The pink ice has taken on a little of the blue, and the streaks have gone violet.
+So from the chair, everything toward the north is unknown country. You could be the first person ever to walk over that ridge, and set down what is there. But the light is very weak now, and Neptune has come up, or perhaps it has always been there. It is a soft, pale blue. It is a good deal larger than anything in our own sky. The pink ice has taken on a little of the blue, and the streaks have gone violet.
 
 The ground may be young. It has hardly any craters, and it could still be changing. You can feel nothing, however. There's a very slight wind, about enough to turn a page.
 

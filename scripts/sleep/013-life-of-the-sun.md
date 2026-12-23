@@ -520,7 +520,7 @@ Follow the curve of the handle of the Big Dipper, away from the bowl, until you 
 
 I would like you to notice how mild it seems. The word giant sounds alarming, and so does the word red. But there is Arcturus, over the hedge, over the neighbor's chimney. It is a lovely soft color. People have steered boats by it and told stories about it. No one has ever been afraid of it.
 
-A red giant is mostly emptiness. The Sun will have the same amount of stuff in it that it had before, or rather less, and it will be spread out through a space that is hundreds of thousands of times larger. Its outer parts will be thinner than the air in this room. You could not say where it ends. It would be like trying to find the edge of a mist.
+A red giant is mostly emptiness. The Sun will have the same amount of stuff in it that it had before, or rather less, and it will be spread out through a space that is millions of times larger. Its outer parts will be thinner than the air in this room. You could not say where it ends. It would be like trying to find the edge of a mist.
 
 And it will be slow. Great soft cells of gas will heave up out of it and roll over, each of them wider than the whole of the present Sun. There will be no crisp small granules now, simmering away in their crowds. There will be a few vast ones, taking their time.
 

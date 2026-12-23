@@ -39,7 +39,7 @@ Only after a whole day has passed does it arrive. By then it has crossed about s
 
 This is Voyager One, and on the eighteenth of November, twenty twenty-six, it became the first human-made object to travel one light-day from Earth. That is the distance light itself covers between one breakfast and the next. When the people who look after this spacecraft say good morning to it, the greeting needs a full day to get there. The reply needs another.
 
-Somewhere else, in a different part of the southern sky, there is a second machine built to the same plan. Its name is Voyager Two. It is closer to us, though closer is a strange word for something so remote. It should reach its own light-day in about twenty thirty-five.
+Somewhere else, far down in the southern sky, there is a second machine built to the same plan. Its name is Voyager Two. It is closer to us, though closer is a strange word for something so remote. It should reach its own light-day in about twenty thirty-five.
 
 Both of them left Florida in the late summer of nineteen seventy-seven. They were built to visit Jupiter and Saturn. Everything after that was extra. Between them they went past four giant planets and dozens of moons, and then they simply kept going.
 
@@ -354,7 +354,7 @@ Titan is the largest of Saturn's moons. Even before the Voyagers, astronomers kn
 
 It also made for a difficult choice. To see Titan properly, Voyager One would have to pass very close to it, and from a certain direction. And if it did that, Saturn would then fling it upward, out of the flat plane in which the planets travel. There would be no Uranus, and no Neptune. There would be no Pluto, either, although Pluto might have been reached. The visit to Titan would be the last visit of all.
 
-If Voyager One failed there, then Voyager Two, coming nine months behind, would have to give up its own future and try again. So a good deal hung on that one afternoon.
+If Voyager One failed there, then Voyager Two, coming nine months behind, would have to give up its own future and try again. So a good deal hung on that one meeting.
 
 They chose Titan. It is easy to see why. A bird in the hand is worth a good deal, when the bush is so very far away.
 

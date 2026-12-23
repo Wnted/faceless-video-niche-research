@@ -66,7 +66,7 @@ From down there, the Sun would look more than three times as wide as it does fro
 
 Without air, nothing holds the warmth in place. In the daytime the ground can reach eight hundred degrees Fahrenheit. At night it can fall to two hundred and ninety below zero. The heat simply leaves, straight up into the dark, and no blanket of cloud sends any of it back.
 
-Mercury was named for the messenger of the Roman gods, who wore wings and carried news. It is a good name for a quick planet. Mercury goes around the Sun once every eighty-eight days, moving at nearly twenty-nine miles every second. No other planet travels so fast. In the time it takes to boil a kettle, it has moved farther than its own width many times over.
+Mercury was named for the messenger of the Roman gods, who wore wings and carried news. It is a good name for a quick planet. Mercury goes around the Sun once every eighty-eight days, moving at nearly twenty-nine miles every second. No other planet travels so fast. In the time it takes to boil a kettle, it has moved farther than its own width.
 
 But if the year here is short, the day is long. Mercury turns on its axis very slowly, once in about fifty-nine of our days. Put that slow turning together with the quick circling, and something odd happens to the Sun. From one sunrise to the next takes a hundred and seventy-six Earth days. That is two of Mercury's years. A person born there at dawn would be two years old before the next dawn came.
 
@@ -506,7 +506,7 @@ Something is odd about the way that it sits. Every world we have passed so far h
 
 Nobody saw how that happened. It may be that, long ago, something about the size of the Earth ran into it and knocked it over, and that it has been lying where it fell ever since. The moons and the rings lie over with it, circling around its middle, so that at times the whole arrangement faces us like a target on a wall.
 
-Think of what it does to the seasons. For a quarter of the long year one of the poles points almost straight at the Sun, and there is no night there. The other pole is turned away. It has twenty-one years of winter, all of it dark. Then things swing slowly around, and there comes a time, as there did in two thousand and seven, when the Sun stands over the equator, and day and night take turns as they do for us. After that the other pole has its summer. The north is having its turn now, and its midsummer comes around twenty twenty-eight.
+Think of what it does to the seasons. For a quarter of the long year one of the poles points almost straight at the Sun, and there is no night there. The other pole is turned away. It has twenty-one years of winter, all of it dark. Then things swing slowly around, and there comes a time, as there did in two thousand and seven, when the Sun stands over the equator, and day and night take turns as they do for us. After that the other pole has its summer. The north is having its turn now, and its midsummer comes around the end of this decade.
 
 In between, the planet turns once in a little over seventeen hours. For a long time that number was slightly wrong. Then a team of scientists went back over more than ten years of pictures from the Hubble telescope, and followed the auroras around and around the planet, and came up with a better one. A day on Uranus is seventeen hours, fourteen minutes and fifty-two seconds. It is twenty-eight seconds longer than we used to believe.
 
