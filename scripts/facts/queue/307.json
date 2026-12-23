@@ -1,0 +1,121 @@
+{
+ "id": "307",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If Saturn Replaced the Moon?",
+ "hook": "Put Saturn where the Moon is, and it looks 35 times wider.",
+ "hook_text": "SATURN = NEW MOON",
+ "pattern": "what_if",
+ "hook_visual": "saturn rings close up",
+ "claim": "Saturn at the Moon's distance would look about 35 times wider than the Moon and make Earth one of its moons",
+ "lines": [
+  {
+   "text": "Seen from the right angle, its rings would stretch across more than 70 full moons of sky.",
+   "visual": "saturn rings",
+   "label": "70+ MOONS WIDE"
+  },
+  {
+   "text": "Saturn weighs far more than our Moon, so it pulls the tides over 7,000 times harder. On paper, a three-foot tide becomes one over four miles high.",
+   "visual": "huge waves flooding coast",
+   "label": "7,000X TIDES"
+  },
+  {
+   "text": "The ground moves too. The pull of Jupiter makes the solid surface of its moon Io bulge by up to 330 feet, and that keeps Io's volcanoes hot.",
+   "visual": "volcano lava eruption",
+   "visual2": "io moon jupiter volcano",
+   "label": "330 FEET"
+  },
+  {
+   "text": "And Earth no longer leads the dance. Saturn is 95 times heavier, so we circle it, once in less than three days.",
+   "visual": "saturn planet",
+   "label": "95X HEAVIER"
+  },
+  {
+   "text": "So Earth is now one of Saturn's moons, under a planet that looks 35 times wider than our old Moon.",
+   "visual": "saturn from space"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Same distance, more mass: 27.32 days x square root of (1.0123 / 96.16) = 2.80 days. Width in the sky: 2 x asin(60,268 / 384,400) = 18.0 degrees against 0.52 for the Moon = 35 times. Rings: 2 x atan(136,770 / 384,400) = 39.2 degrees, / 0.52 = 75 Moon widths. Tides at the same distance scale with mass: 95.16 / 0.0123 Earth masses = 7,700. 3 feet x 7,700 = 23,100 feet = 4.4 miles (simple scaling; a real ocean is not that deep everywhere).",
+  "also": [
+   1,
+   5
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA, Saturn facts",
+   "url": "https://science.nasa.gov/saturn/facts/",
+   "lines": [
+    0,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "What confines the rings of Saturn? (Astrophysical Journal Supplement, 2017)",
+   "url": "https://arxiv.org/abs/1710.08462",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "SEEDS: Strategic explorations of exoplanets and disks with the Subaru Telescope (2016), planet masses",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4906811/",
+   "lines": [
+    2,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NOAA National Ocean Service, What causes tides?",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Io facts",
+   "url": "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Io's tidal response precludes a shallow magma ocean (Nature, 2025)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798835/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Moon facts",
+   "url": "https://science.nasa.gov/moon/facts/",
+   "lines": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "another session, not the writer (every source page or paper opened on 2026-12-23)",
+  "note": "The Slate page could not be opened, so its flood line was replaced by our own scaling from the NOAA tide rule. Sizes, period and tide factor are our arithmetic from the opened figures.",
+  "changed": [
+   "line 2: 'the sea floods the coasts' -> 'the sea sweeps far inland'",
+   "line 3: 'Then the ground moves.' -> 'The ground moves too.'",
+   "line 2: 'Saturn weighs far more than our Moon, so it pulls the tides over 7,000 times harder. Within hours, the sea sweeps far inland.' -> 'Saturn weighs far more than our Moon, so it pulls the tides over 7,000 times harder. On paper, a three-foot tide becomes one over four miles high.'",
+   "line 3: 'The ground moves too. Jupiter's pull lifts the solid surface of its moon Io by up to 330 feet, and that keeps Io's volcanoes hot.' -> 'The ground moves too. The pull of Jupiter makes the solid surface of its moon Io bulge by up to 330 feet, and that keeps Io's volcanoes hot.'"
+  ]
+ },
+ "order": 272.5
+}

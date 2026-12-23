@@ -88,12 +88,12 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "pass": 1,
   "changed": [
    "'built stiff so they could look fine' -> 'people used to think a safe car had to be stiff' (DPMA)",
    "crash forces calculated"
   ],
-  "open": "3 of 3 sources were only seen as search excerpts: the second checker must open them"
+  "open": "Second check not finished: none of the 3 sources can be opened from this session (dpma.de, physicstoday.aip.org, tuev-nord.de are not reachable). Read on Wikipedia (Crumple zone, Bela Barenyi), which the checker does not accept as a source, and in line with lines 1, 3, 5 and 6: Barenyi questioned that a safe car had to be rigid, three sections, patent 854157 granted 1952, W111 in 1959 the first Mercedes developed with it. Arithmetic for lines 2 and 4 redone, correct. Move to queue once one of the 3 pages, or a Mercedes-Benz page, is opened."
  }
 }

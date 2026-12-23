@@ -94,7 +94,7 @@
  "fact_check": {
   "date": "2026-12-23",
   "pass": 1,
-  "open": "Second check done from search excerpts on 2026-12-23: arithmetic redone, corrections applied. Still pass 1: every source marked search excerpt must be opened before this moves to queue. All 3 sources seen only as search excerpts. Check: southern Brazil and Argentina wording, 7,000 model years, 11 million square km less desert, and which page says the cold winds come from Russia (Eos or space.com). Stock globes turn the normal way: play the hook clip in reverse if the renderer allows it.",
+  "open": "Not moved on 2026-12-23: none of the 4 pages (Max Planck, Eos, Earth System Dynamics, The Weather Company) can be opened from the cloud network, and no NASA, arXiv or PMC page with these results was found. Only line 1 (Sun in the west) is safe, as our own reasoning. Still to check: southern Brazil and Argentina wording, 7,000 model years, 11 million square km less desert, the Pacific current, and which page says the cold winds come from Russia. The open-access paper esd.copernicus.org/articles/9/1191/2018/ would settle most of it. Stock globes turn the normal way: play the hook clip in reverse if the renderer allows it.",
   "changed": []
  }
 }

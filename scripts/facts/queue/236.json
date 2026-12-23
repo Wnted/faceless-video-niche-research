@@ -34,7 +34,7 @@
  ],
  "insight": {
   "line": 4,
-  "math": "35 g per liter / 5 g per day (WHO limit) = 7 days."
+  "math": "Seawater is about 35 g salt per kg, and a liter weighs about 1.03 kg, so about 35 to 36 g per liter. 35 g / 5 g per day (WHO limit) = 7 days."
  },
  "sources": [
   {
@@ -46,31 +46,35 @@
     2,
     5
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "University of Hawaii, Measuring salinity",
-   "url": "https://manoa.hawaii.edu/exploringourfluidearth/node/56",
+   "name": "NOAA, Why is the ocean salty? (about 35 parts per thousand)",
+   "url": "https://oceanservice.noaa.gov/facts/whysalty.html",
    "lines": [
     3
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   },
   {
-   "name": "WHO, Sodium and salt reduction",
-   "url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction",
+   "name": "Nutrients 2022, salt intake study: WHO recommends less than 5 g of salt a day",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9504939/",
    "lines": [
     4
    ],
-   "checked": "search excerpt"
+   "checked": "opened"
   }
  ],
  "fact_check": {
-  "date": "2026-12-22",
-  "pass": 1,
+  "date": "2026-12-23",
+  "pass": 2,
+  "by": "second session, not the writer; every source opened",
   "changed": [
-   "confirmed, salt amount added"
+   "all lines confirmed on opened pages, wording unchanged",
+   "unopened WHO and Hawaii pages replaced by a study that states the WHO limit and by NOAA"
   ],
-  "open": "3 of 3 sources were only seen as search excerpts: the second checker must open them"
+  "changed_pass_1": [
+   "confirmed, salt amount added"
+  ]
  }
 }

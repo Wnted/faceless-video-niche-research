@@ -7,25 +7,29 @@ intro: Tonight we are going visiting, and we will be in no hurry about it. Each 
 intro_visual: Earth Moon rising over horizon Apollo
 tags: major moons, moons of the solar system, space documentary for sleep, sleep documentary, Europa, Titan, Enceladus, Triton, calm narration, astronomy for sleep
 sources:
-- NASA Science, Moon Facts: https://science.nasa.gov/moon/facts/
-- NASA Science, Phobos: https://science.nasa.gov/mars/moons/phobos/
-- NASA Science, Deimos: https://science.nasa.gov/mars/moons/deimos/
-- NASA Science, Io Facts: https://science.nasa.gov/jupiter/jupiter-moons/io/facts/
-- JPL, Juno Uncovers Heart of Jovian Moon's Volcanic Rage: https://www.jpl.nasa.gov/news/nasas-juno-mission-uncovers-heart-of-jovian-moons-volcanic-rage/
-- NASA Science, Europa Facts: https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/
-- NASA Science, Europa Clipper: https://science.nasa.gov/mission/europa-clipper/
-- NASA Science, Ganymede Facts: https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/
-- NASA Science, Callisto Facts: https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/
-- Nature, A recently formed ocean inside Saturn's moon Mimas: https://www.nature.com/articles/s41586-023-06975-9
-- NASA Science, Enceladus: https://science.nasa.gov/saturn/moons/enceladus/
-- NASA Science, Titan Facts: https://science.nasa.gov/saturn/moons/titan/facts/
-- NASA Science, Hyperion: https://science.nasa.gov/saturn/moons/hyperion/
-- NASA Science, Iapetus: https://science.nasa.gov/saturn/moons/iapetus/
-- NASA Science, Uranus Moons Facts: https://science.nasa.gov/uranus/moons/facts/
-- NASA Science, Miranda: https://science.nasa.gov/uranus/moons/miranda/
-- NASA Science, Triton: https://science.nasa.gov/neptune/moons/triton/
-- NASA Science, Charon: https://science.nasa.gov/dwarf-planets/pluto/moons/charon/
-- NASA, Charon's Night Side: https://science.nasa.gov/photojournal/charons-night-side/
+- NASA, Moon Facts: https://science.nasa.gov/moon/facts/
+- NASA, Phobos: https://science.nasa.gov/mars/moons/phobos/
+- NASA, Deimos: https://science.nasa.gov/mars/moons/deimos/
+- NASA, Io Facts: https://science.nasa.gov/jupiter/jupiter-moons/io/facts/
+- NASA, Europa Facts: https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/
+- NASA, Europa Clipper: https://science.nasa.gov/mission/europa-clipper/
+- NASA, Ganymede Facts: https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/
+- NASA, Callisto Facts: https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/
+- NASA, Mimas: https://science.nasa.gov/saturn/moons/mimas/
+- NASA, Enceladus: https://science.nasa.gov/saturn/moons/enceladus/
+- NASA, Tethys: https://science.nasa.gov/saturn/moons/tethys/
+- NASA, Dione: https://science.nasa.gov/saturn/moons/dione/
+- NASA, Rhea: https://science.nasa.gov/saturn/moons/rhea/
+- NASA, Titan Facts: https://science.nasa.gov/saturn/moons/titan/facts/
+- NASA, Hyperion: https://science.nasa.gov/saturn/moons/hyperion/
+- NASA, Iapetus: https://science.nasa.gov/saturn/moons/iapetus/
+- NASA, Miranda: https://science.nasa.gov/uranus/moons/miranda/
+- NASA, Ariel: https://science.nasa.gov/uranus/moons/ariel/
+- NASA, Uranus Moons Facts: https://science.nasa.gov/uranus/moons/facts/
+- NASA, New Study of Uranus' Large Moons: https://www.nasa.gov/centers-and-facilities/jpl/new-study-of-uranus-large-moons-shows-4-may-hold-water/
+- NASA, Triton: https://science.nasa.gov/neptune/moons/triton/
+- Yuan et al. 2024, Atmosphere of Triton: https://arxiv.org/abs/2403.09464
+- NASA, Charon: https://science.nasa.gov/dwarf-planets/pluto/moons/charon/
 
 ## The Moon Outside the Window
 visuals: Full Moon Lunar Reconnaissance Orbiter, Mare Tranquillitatis LRO image, Tycho crater LRO, Apollo 11 laser reflector Tranquility Base, Earthrise Apollo 8, Apollo 17 Taurus Littrow valley, Earthshine crescent Moon photo, Lunar south pole Shackleton crater LRO
@@ -40,7 +44,7 @@ Set the chair down on one of the dark patches. From home these patches make the 
 
 The rock has a story older than the lava. Something large struck the young Earth, some four and a half billion years back, and threw molten and vaporized rock into space. That debris gathered, and cooled, and became the thing in the window. Samples carried home by the Apollo crews are part of how we know, since they show that the Moon was once molten. So the ground here and the ground at home are kin. They were parted early, and they have kept each other company since.
 
-It is very still. There is no air to speak of, so there is no wind, and without wind nothing is ever tidied away. When a spacecraft photographed the Apollo sites in two thousand and ten, the tracks of astronauts who had walked there thirty-nine years earlier were still plain to see. Unless a stray meteorite lands on them, those footprints will probably last for millions of years. You might think about that as you take your own few steps. Whatever you do here, do it neatly.
+It is very still. There is no air to speak of, so there is no wind, and without wind nothing is ever tidied away. When a spacecraft photographed the Apollo sites in two thousand and ten, the tracks of astronauts who had walked there thirty-nine years earlier were still plain to see. Those footprints are as fresh as the day they were made. You might think about that as you take your own few steps. Whatever you do here, do it neatly.
 
 Twelve people have walked on this ground, and the last of them left in December of nineteen seventy-two. Then for a long time nobody came near. In April of twenty twenty-six, four travelers aboard Artemis Two flew around the far side and home again. On the way they went farther from Earth than any people before them, a little more than two hundred and fifty-two thousand miles. They did not land. They looked for a while, took pictures, and came back down into the Pacific.
 
@@ -75,7 +79,7 @@ All along the ground run shallow grooves, side by side, like the marks a fork le
 
 That same pull is drawing the moon down. In every hundred years Phobos settles nearer to Mars by some six feet. That is roughly the height of a door frame, in the time it takes for a family to forget the names of its great grandparents. At that rate it has something like fifty million years left, after which it will either strike the planet or be pulled apart into a thin ring. If it becomes a ring, Mars will be, for a while, a very elegant sight. There is no need to plan around it.
 
-There may be visitors sooner than that. In October of twenty twenty-six the Japanese space agency launched a mission called Martian Moons Exploration, or MMX, from the island of Tanegashima. The plan is to land here, gather at least ten grams of the powder, about as much as a heaped spoonful, and have it back on Earth in twenty thirty-one. Then someone in a clean room will be able to say where this moon came from. It may be a captured asteroid. It may be rubble from some old collision with Mars. For now either answer is allowed.
+There may be visitors sooner than that. In October of twenty twenty-six the Japanese space agency launched a mission called Martian Moons Exploration, or MMX, from the island of Tanegashima. The plan is to land here, gather at least ten grams of the powder, and have it back on Earth in twenty thirty-one. Then someone in a clean room will be able to say where this moon came from. It may be a captured asteroid. It may be rubble from some old collision with Mars. For now either answer is allowed.
 
 While you have been sitting, you have been carried most of the way around the planet. The great canyon has come into view and gone. The shadow line is creeping toward the chair, and with it the cold.
 
@@ -86,13 +90,13 @@ visuals: Deimos Mars Reconnaissance Orbiter HiRISE color, Deimos and Phobos size
 
 After all that rushing about, the second moon of Mars is a relief. Deimos is farther out and half the size, about seven and a half miles across, and it takes some thirty hours to go around. Nothing here is in a hurry. It is the sort of place where a clock would seem impolite.
 
-The path it follows is very nearly a perfect circle, twelve and a half thousand miles above the ground. That is far enough to see Mars whole. The planet hangs in front of the chair, a warm orange globe with a white cap, and you can find the great volcanoes on it as small round stains. In thirty hours Mars has turned once beneath you, and a little more. So for somebody down on the plains, Deimos rises, and then lingers in the sky for days before it sets. A guest who is slow to leave, and no trouble at all.
+The path it follows is very nearly a perfect circle, well out from the ground. It is far enough to see Mars whole. The planet hangs in front of the chair, a warm orange globe with a white cap, and you can find the great volcanoes on it as small round stains. In thirty hours Mars has turned once beneath you, and a little more. So for somebody down on the plains, Deimos rises, and then lingers in the sky for days before it sets. A guest who is slow to leave, and no trouble at all.
 
 The two brothers were made of much the same stuff, by the look of them, but they have aged differently. Phobos is all grooves and bruises. Deimos is smooth. Its loose soil has filled the craters nearly to the brim, so that the ground seems to be lying under a drift of old snow. In places that blanket may be more than three hundred feet thick. Press your hand to it and the print would stay, soft edged and exact.
 
 How did so small a moon hold on to so much dust? It has almost no gravity to hold it with. The usual thought is that whatever is knocked loose here does not go far. It drifts off into orbit around Mars, keeps company with the moon for a time, and is gathered up again on some later lap. A tidy household, in other words, where things that go missing turn up in the end.
 
-The craters are few enough that two of them have proper names, and the names are a small literary joke. They are called Swift and Voltaire. Swift had put a pair of moons around Mars in one of his stories, more than a hundred and fifty years before anybody saw them. He was guessing. He happened to guess right. The larger of the marks on Deimos is not much more than a mile across, which would make it a pleasant evening walk, if walking were possible.
+The craters are few enough that two of them have proper names, and the names are a small literary joke. They are called Swift and Voltaire. Swift had put a pair of moons around Mars in one of his stories, more than a hundred and fifty years before anybody saw them. He was guessing. He happened to guess right. The largest of the marks on Deimos is not quite a mile and a half across, which would make it a pleasant evening walk, if walking were possible.
 
 Walking is the difficulty. A good jump would carry you up so high, and bring you back so slowly, that you would have time to regret it. The proper way to cross Deimos would be to pull yourself along with your fingertips, as one moves about in a dark room, making as little fuss as possible.
 
@@ -113,11 +117,11 @@ You will smell this one before you see it, or you would if there were any air in
 
 It is only slightly larger than our own Moon, and at first that makes it seem as though it ought to behave in the same way. Our Moon is old and finished. Io is never finished. There are about four hundred volcanoes on it, and no other world in the solar system erupts so much.
 
-So choose where to set the chair with a little care. The plains are mostly safe. They are very flat, and they are being resurfaced so often that you will not find a single impact crater on them. Everything that lands here gets buried. The white patches are frost, made of frozen sulfur dioxide, and the yellows and reds are other kinds of sulfur. Here and there a mountain stands up alone from the plain, and some of them stand as tall as anything on Earth.
+So choose where to set the chair with a little care. The plains are mostly safe. They are very flat, and they are being resurfaced so often that you will not find a single impact crater on them. Everything that lands here gets buried. The white and yellow patches are thought to be sulfur, and frozen sulfur dioxide. Here and there a mountain stands up from the plain, and one of them, called Tohil, is about eighteen thousand feet high.
 
 And over all this hangs Jupiter. It takes up an enormous piece of the sky, banded in cream and rust, and it never sets, because Io keeps one face toward it always. Io goes around it once in forty-two and a half hours. In that time you will see Jupiter pass through all its phases, from thin bright sickle to full and back again, without moving from its place above the hill.
 
-People had known of Io for nearly three hundred and seventy years before they found out what it was like. Galileo saw it in January of sixteen ten. He had pointed a homemade telescope at Jupiter and noticed some little stars beside it, drawn up in a line. Night after night they changed places. By the middle of the month he had understood that they were going around the planet, and that not everything in the heavens goes around us. He named them for his patrons, the Medici, which was prudent. The names we use came from another astronomer, Simon Marius, who had them from Johannes Kepler.
+People had known of Io for nearly three hundred and seventy years before they found out what it was like. Galileo saw it in January of sixteen ten. He had pointed a homemade telescope at Jupiter and noticed some little stars beside it, drawn up in a line. Night after night they changed places. By the middle of the month he had understood that they were going around the planet, and that not everything in the heavens goes around us. He named them for his patrons, the Medici, which was prudent. The names we use were suggested by another astronomer, Johannes Kepler, in sixteen fourteen, and took more than two hundred years to catch on.
 
 For all the years since, Io was a dot. Then in the first days of March, nineteen seventy-nine, three scientists published a short paper about what happens to a moon caught between Jupiter on one side and its large neighbors on the other. Such a moon would be squeezed and let go, over and over, and the kneading would make heat. They suggested that a great part of the inside of Io might have melted.
 
@@ -125,9 +129,9 @@ The timing was wonderfully close. Voyager One was already nearly there. It flew 
 
 You can watch one from the chair, if the wind is not a concern, and it never is. A plume here does not billow like smoke. With so little air to stop it, the gas and dust go up in a clean curve, spread at the top like a fountain, and come down in a ring. A spacecraft passing on its way to Pluto caught one from the volcano Tvashtar that stood a hundred and ninety miles high. From the ground it would be a pale umbrella over half the sky, falling without any sound.
 
-Some of the volcanoes seem to wander. At a place called Prometheus, the plume was found about sixty miles west of where Voyager had first seen it. The lava had crept across the frosty plain, and wherever the hot edge met the frost, the frost went up as gas. So the fountain had moved house, following the flow, rather like steam that follows an iron across a damp shirt.
+Some of the volcanoes seem to wander. At a place called Prometheus, the plume was found some fifty miles west of where Voyager had first seen it. The lava had crept across the frosty plain, and wherever the hot edge met the frost, the frost went up as gas. So the fountain had moved house, following the flow, rather like steam that follows an iron across a damp shirt.
 
-Other volcanoes simply sit and simmer. The great one is Loki, a lake of lava a hundred and twenty-seven miles long. When the spacecraft Juno came by, it found islands in the middle of the lake, and a rim of glowing lava around its shore. Parts of it were so smooth that they shone like glass. Over the hottest vents on Io the lava may be a good deal hotter than anything that comes out of the ground in Hawaii today.
+Other volcanoes simply sit and simmer. The great one is Loki, a lake of lava a hundred and twenty-seven miles long. When the spacecraft Juno came by, it found islands in the middle of the lake, and a rim of glowing lava around its shore. Parts of it were so smooth that they shone like glass. Some of the lava on Io is probably hotter than any basalt that comes out of the ground on Earth today.
 
 What drives it all is under the chair. As Io goes around, the pull of Jupiter grows and slackens, while Europa and Ganymede tug from the other side. The solid ground itself rises and falls with that tide, by as much as three hundred and thirty feet. You would not feel it. The whole horizon goes with you, up and down, like a sleeper's chest.
 
@@ -140,7 +144,7 @@ It does this on every lap, and has done it through all the years we did not know
 ## Europa, the Smooth One
 visuals: Europa full disk Galileo spacecraft, Europa Conamara Chaos close up, Europa Juno flyby 2022 image, Europa ridges and lineae Galileo, Europa Clipper spacecraft illustration, Pwyll crater Europa, Europa Clipper vault plate Ada Limón, Europa crossing Jupiter Voyager, Europa Clipper launch Falcon Heavy
 
-From a distance Europa looks like a ball of ivory that someone has scratched with a fine red pen. Closer, it is ice, bright and hard, and very nearly level in all directions. Nothing here stands more than a few miles high, and it counts as one of the smoothest objects in the solar system.
+From a distance Europa looks like a ball of ivory that someone has scratched with a fine red pen. Closer, it is ice, bright and hard, and very nearly level in all directions. There are few tall mountains and no deep basins to speak of, and it counts as the smoothest body in the solar system.
 
 This makes for easy walking. The Sun, though, is a long way behind us now. Its light takes about forty-five minutes to reach Europa, and by then it is twenty-five times fainter than the light at home. That is still plenty to read by. It is about the light of a sitting room in the late afternoon, before anyone has thought to switch on a lamp. The ice takes it and throws it back, so that the ground seems a little brighter than the sky ought to allow.
 
@@ -191,7 +195,7 @@ If they are right, there is an ocean below you about sixty miles deep. It lies u
 
 You may find it pleasant to hear the place as well. When Juno flew by in June of twenty twenty-one it passed about six hundred and forty-five miles over the ground. One of its instruments was recording radio waves, and afterward the team shifted them down to where the human ear could catch them. The recording lasts fifty seconds. There is a sort of hollow whistling in it, with chirps, and partway along the pitch jumps upward, just as the spacecraft crosses into a different part of the moon's magnetic neighborhood. It is like hearing somebody walk from a hallway into a tiled room.
 
-This moon is soon to have a lodger. The European Space Agency's Juice left the Earth in April of twenty twenty-three. Its route is roundabout. It has been past our own Moon, and past Venus, and it calls at the Earth more than once to pick up speed. It should come to Jupiter in the summer of twenty thirty-one. Then, late in twenty thirty-four, it will settle into orbit around Ganymede and stay. No spacecraft has ever done that at a moon other than ours.
+This moon is soon to have a lodger. The European Space Agency's Juice left the Earth in April of twenty twenty-three. Its route is roundabout. It has been past our own Moon, and past Venus, and it calls at the Earth more than once to pick up speed. It should come to Jupiter in the summer of twenty thirty-one. Then, in twenty thirty-four, it will settle into orbit around Ganymede and stay. No spacecraft has ever done that at a moon other than ours.
 
 It will go round and round, mapping the grooves, weighing the ice, and listening for the water. If someone had offered Galileo that news he would have wanted to know, first of all, how the lenses were ground.
 
@@ -208,15 +212,15 @@ The result is a world with no room left. It has more craters on it than anything
 
 It is large, too, nearly three thousand miles across, the third largest moon of all. It keeps well back from Jupiter, at something like one million two hundred thousand miles. That distance has made all the difference. The inner moons are caught up together in a kind of dance, pulling at one another in step, and the pulling warms them. Callisto was never asked to join. It goes around by itself in about seventeen days, in the cold, and it has never been properly warmed through.
 
-You can feel that history in the ground. The spacecraft that measured Callisto found that its ice and rock had only partly settled apart. In a moon that has once been hot, the heavy rock sinks to the middle and the ice floats up. Here they are still largely stirred together, like a fruit cake that was mixed and never quite baked.
+You can feel that history in the ground. The measurements suggest that its ice and rock never properly settled apart, and may be mixed together all the way to the center. In a moon that has once been hot, the heavy rock sinks to the middle and the ice floats up. Here they are still largely stirred together, like a fruit cake that was mixed and never quite baked.
 
-There are quiet pleasures in a place like this. The chair stands on dark dust, very fine and quite deep. Around it rise bright knobs of ice, some of them as tall as church towers. They may be pieces thrown out by some great impact. They are being worn down by nothing more than time and sunlight, as the ice in them turns to vapor and the dust that it held comes sliding to the foot. It takes a very long time to wear away a hill by sunlight. Callisto has had it.
+There are quiet pleasures in a place like this. The chair stands on dark dust, very fine and quite deep. Around it rise bright knobs of ice, some of them as tall as church towers. They may be pieces thrown out by some great impact. They are being worn down, very slowly, as the ice in them erodes and the dust that it held comes sliding to the foot. It takes a very long time to wear away a hill like that. Callisto has had it.
 
-On the far side of that ridge is the edge of Valhalla. It is the great landmark here, a pale plain about three hundred and seventy miles across, with ring after ring of cracks and low cliffs around it. The outer rings lie far beyond the horizon. It looks as if somebody had dropped a stone in a pond, and the pond had frozen before the ripples could reach the bank. Something struck here long ago, broke through to cleaner ice, and cracked the crust in circles for hundreds upon hundreds of miles. There is a second such pattern called Asgard, about a thousand miles wide.
+On the far side of that ridge is the edge of Valhalla. It is the great landmark here, a pale plain about three hundred and seventy miles across, with ring after ring of cracks and low cliffs around it. The rings go on far beyond the horizon. It looks as if somebody had dropped a stone in a pond, and the pond had frozen before the ripples could reach the bank. Something struck here long ago, broke through to cleaner ice, and cracked the crust in circles for hundreds upon hundreds of miles. There is a second such pattern called Asgard, about a thousand miles wide.
 
 If you walked to the exact opposite side of the moon, you would find nothing odd at all, and this is odder than it sounds. On other worlds a very great blow on one side sends a shock right through, and shakes up the ground at the far end. Callisto shows no such trace. One explanation is that a layer of water lies in between and softened the shock. That would put an ocean here as well, perhaps a hundred and fifty-five miles down. It may also be that no ocean exists. The people who study it say so quite openly, and are waiting to find out.
 
-There is air of a kind, a trace of carbon dioxide. It is so thin that the molecules drift about without ever bumping into each other. You could not breathe it, or feel it, or hear anything by it. It is less an atmosphere than a rumor of one.
+There is air of a kind, a trace of carbon dioxide. It is extremely thin, and nobody knew of it for certain until nineteen ninety-nine. You could not breathe it, or feel it, or hear anything by it. It is less an atmosphere than a rumor of one.
 
 In the old story Callisto was a young woman who was turned into a bear. The bear, some say, was afterward set in the sky, where she goes round and round the pole and never sets. So there is a moon with her name at Jupiter, and a pattern of stars that may be her as well. If you look up from the chair you can find that pattern without trouble. The constellations are exactly the same here as at home. We have come hundreds of millions of miles and not one star has moved enough to notice.
 
@@ -260,7 +264,7 @@ If you turn the chair outward from Saturn you will see a very bright point, much
 ## Enceladus and Its Fountains
 visuals: Enceladus plume backlit Cassini image, Enceladus tiger stripes south pole Cassini, Enceladus full disk Cassini mosaic, Enceladus in Saturn E ring Cassini, Enceladus plume Webb NIRSpec image, Enceladus ocean cutaway illustration NASA, Baghdad Sulcus Enceladus close up, Cassini flying through Enceladus plume illustration
 
-Someone has been putting down fresh snow. I cannot think how else to describe the first sight of Enceladus. Every other moon at Saturn is a shade of gray or cream, and this one is white, whiter than paper. It sends back over ninety percent of the sunlight that falls on it, more than anything else in the solar system.
+Someone has been putting down fresh snow. I cannot think how else to describe the first sight of Enceladus. Every other moon at Saturn is a shade of gray or cream, and this one is white, whiter than paper. It sends back very nearly all of the sunlight that falls on it, and nothing else in the solar system is so white.
 
 Bring dark glasses for once. The moon itself is little, only about three hundred and thirteen miles across. You could set it down upon Arizona and have it nearly covered. It goes around Saturn in just under thirty-three hours, keeping between Mimas on the inside and Tethys on the outside. William Herschel found it a few weeks before he found Mimas, in the summer of seventeen eighty-nine. His son named it for another giant. For nearly two centuries after that it was a point of light, and nothing whatever was known about it except that it was bright.
 
@@ -274,7 +278,7 @@ Whatever does not fall back goes off to Saturn. The finest grains escape altoget
 
 Nobody knew any of this until quite lately. Cassini came to Saturn in the summer of two thousand and four, and the plume was not on its list of things to study. The first hint was a small bend in Saturn's magnetic field near the moon, as though there were something there to push against. Then came the pictures with the Sun behind, and there it was. The people who had built the instruments had not designed them for flying through a fountain, but the spacecraft was asked to do it anyway, again and again.
 
-On the lowest dive of all, in October of twenty fifteen, it passed only thirty miles above the ice. It went straight through the spray and tasted it. The gas was nearly all water, with about one percent of hydrogen. That small amount of hydrogen caused a good deal of excitement, of the restrained scientific sort. It is what you would expect if hot rock and water were meeting somewhere far below.
+On its deepest dive through the fountains, in October of twenty fifteen, it passed only thirty miles above the ice. It went straight through the spray and tasted it. The gas was nearly all water, with about one percent of hydrogen. That small amount of hydrogen caused a good deal of excitement, of the restrained scientific sort. It is what you would expect if hot rock and water were meeting somewhere far below.
 
 So there is an ocean here, and this time it is more than probable. The ice shell wobbles slightly as the moon goes around, and it wobbles too freely to be fastened to the rock beneath. The whole crust is afloat. Scientists were confident of that by the autumn of twenty fifteen. The fountains are ocean water that has found a way up, through miles of ice, and burst out into empty space.
 
@@ -297,15 +301,15 @@ It has been known for a long time. Giovanni Cassini found it from Paris, in the 
 
 The landscape has a couple of large features and a great many small ones. The first of the large ones is a basin called Odysseus. It is about two hundred and fifty miles across. That is wider than the entire body of Mimas, dent and all. You might expect a hole of such a size to be a fearful sight. In fact you could stand in it and not be sure that you were in a hole. The rim has slumped and the middle has risen, until the floor follows the curve of the moon. The ice must have been a little soft when the blow came, or for a while afterward, and it eased itself back into shape.
 
-The second is a valley. It is called Ithaca Chasma, after the island that Odysseus was trying to get home to. It goes nearly three quarters of the way around Tethys, from up near the north pole down toward the south. In places it is sixty miles from one side to the other. Let us put the chair at the edge of it, on the lip of the cliff.
+The second is a valley. It is called Ithaca Chasma, after the island that Odysseus was trying to get home to. It runs all the way from up near the north pole down toward the south. In places it is sixty miles from one side to the other. Let us put the chair at the edge of it, on the lip of the cliff.
 
 You cannot see across. The far wall is under the horizon, since the ground on so small a world curves away quickly. What you see is a slope of pale ice going down in steps, terrace after terrace, into a blue shadow, and beyond that the black sky, coming down much lower than you would expect. The floor is a couple of miles below. If this were a valley on Earth there would be a river in it, and roads, and a town. Here there is only the light, moving slowly from one terrace down to the next.
 
 How it came to be is not settled. One idea is that Tethys once had water inside it, and that as the water froze it swelled, as ice does in a bottle, and split the shell. Another is that the blow that made Odysseus did it, since the valley lies on the opposite side of the moon. Either way there was one long night, or perhaps a great many of them, when the ice was tearing open from pole to pole, without a sound.
 
-There is a small mystery as well, of a more decorative kind. In April of twenty fifteen Cassini took a set of color pictures and found thin red lines on the northern plains. They are curved, like marks made by a pencil against the edge of a plate. They are only a few miles wide but run for hundreds of miles. They go straight across the older craters, up one side and down the other, so they must be fairly new. And no one knows what made them. They may be stained ice from some crack too narrow to see. Few things on the moons of Saturn are red at all, and here somebody seems to have been correcting the map.
+There is a small mystery as well, of a more decorative kind. In April of twenty fifteen Cassini took a set of color pictures and found thin red lines on the northern plains. They are curved, like marks made by a pencil against the edge of a plate. They are only a few miles wide but run for hundreds of miles. They go up the mountains and down into the craters without turning aside, and no crack can be seen beneath them. And no one knows what made them. They may be stained ice from some crack too narrow to see. Few things on the moons of Saturn are red at all, and here somebody seems to have been correcting the map.
 
-Look along the orbit, now, in the direction we are traveling. A good way ahead, keeping always the same distance, there is a very small moon called Telesto. Behind, at an equal distance, there is another, called Calypso. They share the path with Tethys and never catch it up or fall back. Their places are a sixth of the circle away on either side, where the pull of the planet and the pull of the moon come into balance, and an object can rest there indefinitely. Telesto is a smooth little thing, with its craters half buried under a coat of fine ice. Much of that coat, very likely, drifted out from Enceladus.
+Look along the orbit, now, in the direction we are traveling. A good way ahead, keeping always the same distance, there is a very small moon called Telesto. Behind, at an equal distance, there is another, called Calypso. They share the path with Tethys and never catch it up or fall back. Their places are a sixth of the circle away on either side, where the pull of the planet and the pull of the moon come into balance, and an object can rest there indefinitely. Telesto is a smooth little thing, without the heavy cratering of so many of its neighbors.
 
 It is companionable, in a distant fashion. Three of them on the same road, going the same speed, none ever saying a word.
 
@@ -330,7 +334,7 @@ Something large lies under the plain to the east. It is a long low ridge, five h
 
 There may be one still. Some calculations put a layer of water about forty miles deep in there, beneath sixty miles or so of ice. You will have noticed by now how often this happens. We set out to visit a row of frozen stones, and almost everyone turns out to have something liquid in the cellar.
 
-The air is worth a mention too, though not a deep breath. Cassini passed through a trace of oxygen here in the spring of twenty ten. It was as thin as our own atmosphere is three hundred miles overhead, up where satellites go. It does not come from any green thing. Saturn's radiation strikes the ice, and knocks the water apart, and the oxygen drifts free. A little is always being made and a little is always leaving.
+The air is worth a mention too, though not a deep breath. Cassini passed through a trace of oxygen here on one of its visits. It was so thin that two thirds of a cubic inch held a single particle of it. It does not come from any green thing. Saturn's radiation strikes the ice, and knocks the water apart, and the oxygen drifts free. A little is always being made and a little is always leaving.
 
 Dione has companions, just as Tethys does. Far ahead on the same path goes Helene, some twenty miles long, which was found in nineteen eighty. Far behind comes Polydeuces, which is only about two miles across, small enough to walk around before lunch. Nobody noticed that one until two thousand and four, when it turned up in the background of some pictures. One sympathizes. There are people like that at every gathering, who have been there all along, near the bookcase.
 
@@ -345,17 +349,17 @@ So let the notebook say, not frost. Walls. Stood under them for an evening and n
 ## Rhea, Plain and Large
 visuals: Rhea full disk Cassini image, Rhea crescent Cassini, Rhea and Saturn rings Cassini, Rhea wispy fractures Cassini, Inktomi crater Rhea, Rhea blue streaks equator Cassini, Rhea and Titan together Cassini, Rhea rings artist concept NASA
 
-What do you say about a moon that has no special trick? Rhea has no fountains, no great dent, no stripes to speak of. It is round and gray, and thoroughly cratered, and it is nine hundred and forty-nine miles across. That makes it second in size among the moons of Saturn, but the first is so much larger that Rhea is generally mentioned in passing, on the way to somewhere else.
+What do you say about a moon that has no special trick? Rhea has no fountains, no great dent, no stripes to speak of. It is round and gray, and thoroughly cratered, and it is about nine hundred and fifty miles across. That makes it second in size among the moons of Saturn, but the first is so much larger that Rhea is generally mentioned in passing, on the way to somewhere else.
 
 I think it deserves its evening all the same. Bring the chair, and we will be the ones who came on purpose.
 
-It is ice, three parts in four, and the fourth part is rock. The ice is so cold that it behaves as stone does, and you could build a house of it, with a good firm step at the door. The plain around you rolls a little, like farmland seen after harvest. Every hollow is an old crater, and in the hollows there are smaller ones. A spacecraft engineer who wrote about a visit here admitted that the place was heavily cratered, with no very obvious signs of activity. It has the frankness of a postcard from a seaside town in winter.
+It is ice, three parts in four, and the fourth part is rock. The ice is so cold that it behaves as stone does, and you could build a house of it, with a good firm step at the door. The plain around you rolls a little, like farmland seen after harvest. Every hollow is an old crater, and in the hollows there are smaller ones. The page that NASA keeps about it remarks that it is more heavily cratered than Dione or Tethys, and leaves it at that. It has the frankness of a postcard from a seaside town in winter.
 
 Giovanni Cassini found it two days before Christmas, in sixteen seventy-two. He had already found another of Saturn's moons a year before, and would find a pair more. So he must have gone home through the winter streets of Paris knowing something that no one else in the city knew, and wondering whom he should tell first.
 
 There are bright cracks on one side, much like the cliffs on Dione. There is a trace of air, oxygen and carbon dioxide, so slight that it was not noticed until twenty ten. The oxygen comes from the ice, worked loose by particles that ride around in Saturn's magnetic field. And there is a story about rings.
 
-It began in November of two thousand and five. Cassini flew behind the moon and counted the electrons on either side. The count dropped away sooner than it should have, and then there were some sharper drops, as though something thin stood in the way. It might have been a wide disk of pebbles and dust, with narrow rings in it. A moon with rings of its own would have been a very fine discovery, and nothing of the kind had been seen before.
+It began with somebody counting electrons as Cassini went by. Near the moon there were fewer of them than there should have been, as though something thin stood in the way. It might have been a wide disk of pebbles and dust, with narrow rings in it. A moon with rings of its own would have been a very fine discovery, and nothing of the kind had been seen before.
 
 So other people on the mission went to look. They pointed the cameras at the place where the rings ought to be, with the light coming from in front and then from behind. The cameras found nothing at all, and by twenty ten the matter of the rings was more or less closed. There are some small bluish patches along the equator where old ring material may have come down and chipped the ground, exposing fresh ice. But as for the rings themselves, the sky over Rhea appears to be clear.
 
@@ -378,7 +382,7 @@ A Dutchman, Christiaan Huygens, had picked it out beside Saturn in the March of 
 
 So we shall have to go down through it, and I suggest we follow the route of a small machine that went before us. It was named for Huygens as well. The European Space Agency built it, and Cassini carried it all the way out, and in January of two thousand and five it fell into the top of the haze and opened its parachute.
 
-The descent took nearly two and a half hours. Imagine it with the sound turned down. The light goes from black to tan, then from tan to a deep amber. There is nothing to see on any side. The haze goes on for mile after mile, much lower than people had expected, and it is only in the last nineteen miles or so that the ground comes into view.
+The descent took nearly two and a half hours. Imagine it with the sound turned down. The light goes from black to tan, then from tan to a deep amber. There is nothing to see on any side. The haze goes on for mile after mile, all the way down, which nobody had expected, and only toward the end is it clear enough for the ground to show through.
 
 And there, beneath the parachute, are rivers. The pictures showed pale hills with dark channels winding down between them, joining and widening, and running out to what appeared to be a shore. It might have been a stretch of coast photographed from an airplane on a dull day. All the scientists in the room, who had spent years preparing themselves for something strange, were looking at something familiar.
 
@@ -392,7 +396,7 @@ The light is odd, but you get used to it. The Sun is so distant that its light s
 
 You weigh very little, about a seventh of what you did this morning. The air, though, is four times as thick. Put those facts together and you have a place that is easier to fly in than the Earth is. If you strapped a pair of wide wings to your arms and ran down a slope, you might very well leave the ground, and go off flapping over the dark plain like a large, contented owl.
 
-Before too long something will fly here. NASA is building a machine called Dragonfly. It is as big as a car, and has eight rotors, and draws its power from a small nuclear source, since there is not enough sunlight to run on. It is due to leave in July of twenty twenty-eight, and to come down through this same haze late in twenty thirty-four. It will hop from place to place over the dunes, sniffing at the ground.
+Before too long something will fly here. NASA is building a machine called Dragonfly. It is as big as a car, and has eight rotors in four pairs, and draws its power from a small nuclear source. It is due to leave in July of twenty twenty-eight, and to come down through this same haze late in twenty thirty-four. It will hop from place to place over the dunes, sniffing at the ground.
 
 There is no way of knowing if it will come near the old probe. I hope that somebody has thought of it. It would be pleasant to have a visitor, after so long.
 
@@ -405,7 +409,7 @@ It is raining on Titan, and the rain is in no hurry. The drops come down far mor
 
 The rain is methane, the same gas that burns with a blue flame on a kitchen stove. Here it is so cold that it falls as a liquid. It wets the ground, and runs off into gullies, and the gullies meet and make rivers, and the rivers go down to the sea. Later it rises again, and makes clouds, and falls. Only the Earth and Titan, of all the worlds we have looked at, have rivers and lakes and seas lying open under the sky.
 
-We are far up in the north, where most of the liquid is. The shore in front of the chair belongs to Kraken Mare, which is the largest of the seas. It covers about as much ground as the Caspian. Toward the middle it is thought to be at least a thousand feet deep. At its northern end there is an inlet, like the mouth of a drowned river, where the bottom was measured at about two hundred and eighty feet. That measuring was done by bouncing radar off the sea floor from a passing spacecraft, straight down through the liquid, as clear as gin.
+We are far up in the north, where most of the liquid is. The shore in front of the chair belongs to Kraken Mare, which is the largest of the seas. It covers about as much ground as the Caspian and Lake Superior put together. Along its eastern shore, near the mouth of a drowned river valley, the bottom was measured at between sixty-six and a hundred and fifteen feet down. That measuring was done by bouncing radar off the sea floor from a passing spacecraft, straight down through the liquid, as clear as gin.
 
 The waves are very small. In many of the pictures the surface looked as flat as a table. What little swell there is would move slowly, like something seen in a dream, and break upon the pebbles with a sound rather lower than you expect. You would hear it perfectly well. This is the first place since we left home where sound carries, and it is worth stopping talking for a moment, to listen to the rain on the sea.
 
@@ -442,7 +446,7 @@ It was found in eighteen forty-eight, and it was found twice. William Bond and h
 
 We'll meet William Lassell again farther out. He had a good eye for faint things.
 
-The nearest look we have had came in September of two thousand and five, when Cassini went past at a little over three hundred miles. It felt the tiny pull of the moon, just enough to bend its course by a hair. From that small bend people worked out how much Hyperion weighs, and from the weight they learned that it was mostly holes. It is satisfying to think of weighing something by how slightly it turns your head.
+The nearest look we have had came in September of two thousand and five, when Cassini went past. It felt the tiny pull of the moon, just enough to bend its course by a hair. From that small bend people worked out how much Hyperion weighs, and from the weight they learned that it was mostly holes. It is satisfying to think of weighing something by how slightly it turns your head.
 
 What is there to see from here? Everything, eventually. For a while Saturn is overhead, with its rings showing as a fine bright line. Then it has slid down behind a wall of pits and the Sun has come up out of some place where it has never come up before. Titan drifts through, orange and calm. You could sit for a year and not see the same evening again.
 
@@ -463,7 +467,7 @@ We are a long way out here, over two million miles from Saturn. The moon takes m
 
 Set the chair on the boundary, with a leg on each color. Close to, the line is not a line. There are black patches lying in the hollows of the white country, and white patches on the cold slopes of the black, like the last snow in a spring field. There is hardly any gray. Something here either is dark or isn't.
 
-It took a while to work out why. Far beyond Iapetus there is another moon, Phoebe, small and very black. Dust that is knocked off it has spread into an enormous faint ring, much larger than any of the famous ones, and quite invisible to the eye. Iapetus travels along the inside edge of that ring, and the dust falls on the side that leads the way, as flies collect on the front of a car.
+It took a while to work out why. Far beyond Iapetus there is another moon, Phoebe, small and very black. Dust that is knocked off it has spread into an enormous faint ring, much larger than any of the famous ones, and quite invisible to the eye. Little by little it drifts inward, and a good part of it falls on the side of Iapetus that leads the way, as flies collect on the front of a car.
 
 That would only make it a bit dingy, though. The rest was done by the Sun. A dingy surface takes in a little more warmth than a clean one, and the days here are very long, so it has plenty of time to warm. The ice in it begins to evaporate. The vapor drifts across and settles on the bright side, where it is colder. So the dark side loses ice and grows darker, and the bright side gains frost and grows brighter, and each makes the other more so. Give it a long enough time and you have a moon in evening dress.
 
@@ -484,11 +488,11 @@ Uranus lies on its side, and it had its south pole toward the Sun on the day. So
 
 Miranda is the innermost of the five, and the smallest, only about three hundred miles across. Gerard Kuiper found it on a photograph taken in Texas, in the winter of nineteen forty-eight. It was expected to be dull. A thing of that size ought to be a cold plain ball with craters on it.
 
-The pictures came in, and it was as though someone had made a moon from the scraps of several others. NASA's own description says that it looks pieced together from parts that did not quite merge. There is rolling, cratered country, very old. Then there is a sharp edge, and beyond the edge the ground is plowed into long parallel ridges, which turn a square corner and go off another way. There are three of these great patches. They are named after places in Shakespeare, a forest, and a pair of castles.
+The pictures came in, and it was as though someone had made a moon from the scraps of several others. NASA's own description says that it looks pieced together from parts that did not quite merge. There is rolling, cratered country, very old. Then there is a sharp edge, and beyond the edge the ground is plowed into long parallel ridges, which turn a square corner and go off another way. There are three of these great patches. They are called Arden, Inverness and Elsinore.
 
-The seams are quite distinct. You can stand with a boot on either side of one. How did it come about? People used to say that the moon had been smashed to pieces, and had fallen back together with the insides facing out. It made a good story. These days a slower one is preferred, in which the ice below grew warm and rose in great soft lumps, and wrinkled the ground above it. Miranda may even have had a deep ocean for a time, within the last few hundred million years.
+The seams are quite distinct. You can stand with a boot on either side of one. How did it come about? People used to say that the moon had been smashed to pieces, and had fallen back together with the insides facing out. It made a good story. A likelier one, by NASA's account, is that great meteorites struck the ice and partly melted it, and slush welled up from below, time after time, and froze again. Whether there was ever an ocean underneath it, nobody can yet say.
 
-Now we shall go to the cliff, and I would ask you to put the chair well back from the edge. It is called Verona Rupes. It is thought to be the tallest cliff known anywhere. How tall is hard to say, from a few pictures taken in a hurry. The cautious figure is more than six miles, and some have said twelve. The face is pale and grooved, and it goes down, and down, and the bottom is in shadow.
+Now we shall go to the cliff, and I would ask you to put the chair well back from the edge. It is called Verona Rupes. It is thought to be the tallest cliff known anywhere. How tall is hard to say, from a few pictures taken in a hurry. The cautious figure is at least three miles, and some have said twelve. The face is pale and grooved, and it goes down, and down, and the bottom is in shadow.
 
 If you let a stone go from here it would take about ten minutes to land. There would be time to put your hands in your pockets, and talk about something else, and then remember it. You would never hear it touch.
 
@@ -509,7 +513,7 @@ They are broad valleys with straight sides, where a strip of ground has dropped 
 
 We'll have the chair on the floor of one of these. The walls stand a good way off, bright at the top. There are few large craters here and plenty of small ones, a sign that the older marks have been wiped away. It is a tidy moon, and somebody has been over it with a cloth.
 
-The name comes out of The Tempest, where Ariel is a spirit who carries messages and stirs up the wind, and is promised his freedom at the end. All the moons of Uranus have names of this sort, from Shakespeare, or from the poet Pope. It was John Herschel who began it, and everybody since has kept it up. It gives the whole neighborhood the air of a small theater, out of season, with the scenery still standing.
+The name comes out of The Tempest, where Ariel is a spirit who serves a magician, after being let out of a tree where a witch had shut him up. All the moons of Uranus have names of this sort, from Shakespeare, or from the poet Pope. It was John Herschel who began it, and everybody since has kept it up. It gives the whole neighborhood the air of a small theater, out of season, with the scenery still standing.
 
 Nobody has been to Ariel since that one visit, but it can be looked at from a distance. In twenty twenty-four the Webb telescope found a good deal of carbon dioxide ice on it, spread over the side that trails behind. The layer may be four tenths of an inch thick, or more. It ought not to last. So far from the Sun it is cold, but not so cold that this kind of ice would stay put forever. Something has to be topping it up.
 
@@ -532,7 +536,7 @@ The name is the name of a gloomy sprite in a poem by Alexander Pope, a rather il
 
 And there is a surprise in it. Near the equator, up at the very edge of the picture that Voyager took, there is a bright ring lying on the dark ground, about ninety miles wide. It sits inside a crater called Wunda. Nothing else on the whole moon looks like that. It is as if somebody had put down a white saucer on a slate table and gone out.
 
-The likeliest guess is that it's frost, of the kind we call dry ice. The gas would hop about on the surface, a little at a time, over a great many years, until it found somewhere too cold to leave. The deep floor of the crater would do nicely. The walls and the central hill keep the warmth away, and once a thick enough layer had collected there it could lie for as long as the solar system has lasted.
+The likeliest guess is that it's frost, of the kind we call dry ice. The gas would hop about on the surface, a little at a time, over a great many years, until it found somewhere too cold to leave. The deep floor of the crater would do nicely. One idea is that dry ice made elsewhere on the ground wanders into the crater, which is a cold place even for here, and never gets out again.
 
 So the whole of this dim moon has been slowly gathering what brightness it has and keeping it in one bowl. I think that is worth coming to see.
 
@@ -555,7 +559,7 @@ Here too there may be some water that has not yet frozen. In twenty twenty-three
 
 Four oceans, perhaps, where a generation ago there were supposed to be none. It seems to be the natural state of a moon to have something going on that it doesn't mention.
 
-Then there is the dust. The Hubble telescope was used not long ago to compare the front and back of each of these moons, the side that leads and the side that follows. On Titania the front was the darker. A number of small, ragged moons go around much farther out, and dust gets knocked off them, and drifts inward, and Titania and Oberon run into it as they go. They collect it on their faces, like people walking in a light rain. The inner moons are sheltered behind them and stay clean. One is reminded of the elder children in a family, going first through the wet grass.
+Then there is the dust. Astronomers have compared the front and back of each of these moons, the side that leads and the side that follows. On Titania and Oberon the front has a reddish stain. A number of small, ragged moons go around much farther out, and it may be that dust gets knocked off them, and drifts inward, and that Titania and Oberon run into it as they go. They collect it on their faces, like people walking in a light rain. The inner moons show much less of it. One is reminded of the elder children in a family, going first through the wet grass.
 
 You will feel none of this. A grain of it might come down near the chair every now and then. In a week or so, when Titania has gone once around, there might be a few more on the page of the notebook. It takes eight days and seventeen hours, if you would like to be exact.
 
@@ -589,7 +593,7 @@ visuals: Triton Voyager 2 global color mosaic, Triton cantaloupe terrain Voyager
 
 It is pink. After so much gray, that is a small shock. Triton has a great cap of ice across the south, the faint pink of the inside of a shell, and north of that the ground is cooler in color, puckered all over like the skin of a melon.
 
-People do call it that. It is the cantaloupe terrain, and nothing else like it has been seen anywhere. It is made of low mounds a few miles wide, packed side by side, with ridges in between. It seems that the crust turned itself over, very slowly, as the lighter ice underneath rose up in lumps through the heavier ice on top. You may have seen something of the sort in a pan of thick soup.
+People do call it that. It is the cantaloupe terrain, and nothing like it was seen at Jupiter or Saturn or Uranus. It is made of low mounds a few miles wide, packed side by side, with ridges in between. It seems that the crust turned itself over, very slowly, as the lighter ice underneath rose up in lumps through the heavier ice on top. You may have seen something of the sort in a pan of thick soup.
 
 Set the chair where the pink begins. You are on the only moon we know whose surface is mainly frozen nitrogen. At home nitrogen is the air. It is most of what you have been breathing in and out this whole time. Here it is so cold that the air has fallen down and is lying on the ground. It is three hundred and ninety-one degrees below zero, as cold a surface as any that has been measured.
 
@@ -599,9 +603,9 @@ And it goes backward. Neptune turns one way, and Triton travels around it the ot
 
 It must have been a violent business at first, with the path long and stretched, and the tides kneading the ice until most of it melted. But it settled. The orbit now is as round as a plate, and Triton goes along it calmly in less than six days. You would never guess, to look at it, that it had come from somewhere else. You might say the same of a good many people in any quiet town.
 
-There are thin dark streaks across the pink ice, perhaps fifty of them, all pointing more or less the same way. Those are from the geysers. Even here, there are geysers. A little weak sunlight goes down through clear ice, and warms what lies under it, and pressure builds until it lets go. Voyager Two caught one of them at it. It was a dark, narrow column five miles high, that bent over at the top and trailed away downwind for almost ninety miles.
+There are thin dark streaks across the pink ice, perhaps fifty of them, all pointing more or less the same way. Those are from the geysers. Even here, there are geysers. A little weak sunlight goes down through clear ice, and warms what lies under it, and pressure builds until it lets go. Voyager Two caught one of them at it. It was a dark, narrow column five miles high, that bent over at the top and trailed away downwind for more than sixty miles.
 
-Downwind, notice. There is an atmosphere, though it is some twenty thousand times thinner than ours. It is made by the ice as the Sun touches it. A season here lasts more than forty years, and the southern summer has been a long and good one, so some of the ice has been turning back to air. It has thickened a bit since Voyager's day.
+Downwind, notice. There is an atmosphere, though it is some seventy thousand times thinner than ours. It is made by the ice as the Sun touches it. A season here lasts more than forty years, and the pressure of the air has changed very little from one measurement to the next. It is much the same as it was in Voyager's day.
 
 Voyager came in August of nineteen eighty-nine. Triton was the last solid place that it would ever visit. After all that time on the road, past Jupiter and Saturn and Uranus, there was this pink world, and then there were only the stars. It took its pictures. Many years later someone cleaned them, and joined them up, and made the best map we have. Less than half of the globe is on it. The rest has never been seen.
 
@@ -622,7 +626,7 @@ We will take the side that has the view. Put the chair down facing it. There is 
 
 This moon was found by a man who noticed a bump. In June of nineteen seventy-eight James Christy was measuring photographs of Pluto, trying to improve the figures for its orbit. The little round image had a bulge on one side. In other photographs the bulge had moved. It went around every six days or so, in time with Pluto's own turning. The bad pictures had been put aside as faulty. They were not faulty. There was somebody else in the picture.
 
-He wanted to call it after his wife, whose name was Charlene, and whom everyone called Char. He thought of putting a few letters on the end. Then he looked in the dictionary and found that there was a Charon already. It was the old ferryman who took souls across the river, in the kingdom of the underworld, which was Pluto's kingdom. So the scholars were satisfied, and so was she. Some people say the name with a hard beginning, as the Greeks did. Christy himself says it with a soft one, for Char.
+He wanted to call it after his wife, whose name was Charlene, and whom everyone called Char. He thought of putting a few letters on the end. Then he looked in the dictionary and found that there was a Charon already. It was the old ferryman who took souls across the river, in the kingdom of the underworld, which was Pluto's kingdom. So the scholars were satisfied, and so was she.
 
 One spacecraft has been here. New Horizons came through in July of twenty fifteen, after more than nine years on the way, and it had time only to look. It saw gray plains and old craters, and a belt of canyons, a thousand miles long and more, running across the middle. In places they go twice as deep as the Grand Canyon. The likely cause is familiar to us by now. There was an ocean, once, inside, and it froze, and in freezing it swelled, and it split its house from wall to wall.
 
