@@ -195,6 +195,8 @@ def main():
             import worksheet as WS
             pack = WS.find_pack(a.pack) if a.pack else WS.choose_pack(rng, recent, prefix=learn.TESTS[test]["packs"] if test else None)
             arms = ab_arms({"category": pack["name"]}, False)
+            # a test pack from the normal draw belongs to its test too, or the test would run past its n uploads
+            if not a.pack: test = test or next((k for k, t in learn.TESTS.items() if t["packs"] and pack["id"].startswith(t["packs"])), None)
             arms["hook"] = rng.choice(pack["titles"])
             # ws_loop arm (worksheet only, docs/quiz-design.md section 0): "real_test" = row 10 stamp + spoken open loop.
             # Own rng: the shared one must not move, so ws_loop=off picks the same questions as before the arm existed.
@@ -239,7 +241,7 @@ def main():
         title = flag_title(hook)
         desc = ("Find the odd flag out in every round. The last round is the hardest. Comment your score!\n\n"
                 "#flags #geography #shorts")
-        cap = f"{hook} How many did you find? 👇 #flags #geography #fyp"
+        cap = f"{ended(hook)} How many did you find? 👇 #flags #geography #fyp"
         tags = ["flags", "flag quiz", "geography", "spot the difference", "puzzle", "brain teaser", "shorts"]
         extra = {"rounds": [f"{r['name']} ({r['kind']})" for r in rounds]}
     elif fmt not in QF.FORMATS and fmt != "worksheet":  # trivia (retired, only with --format trivia)
@@ -269,7 +271,7 @@ def main():
         desc = (f"{name} trivia quiz: {n} questions from easy to hard. Comment your score!\n\n"
                 f"#quiz #{tag} #shorts\n\n"
                 "Questions from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.")
-        cap = f"{hook} Comment your score 👇 #quiz #{tag} #fyp"
+        cap = f"{ended(hook)} Comment your score 👇 #quiz #{tag} #fyp"
         tags = quiz_tags(name)
         extra = {"questions": [q["q"] for q in qs]}
     arms["format"] = fmt
@@ -283,40 +285,45 @@ def main():
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}))
 
 
+def ended(hook):
+    """The hook as a full sentence, so a caption does not run on: "Round 4 is the hardest. How many did you find?"  """
+    return hook if hook.rstrip()[-1:] in ".!?" else hook.rstrip() + "."
+
+
 def format_meta(fmt, hook, name, qs, rng):
     """title, description, TikTok caption, tags for the quiz_formats.py formats."""
     if fmt == "emoji":
         cats = sorted({q["cat"] for q in qs})
         return (f"{prefixed('Emoji Quiz', hook)} {rng.choice(EMOJI)}"[:100],
                 f"Guess the {' / '.join(cats)} from the emojis. Comment your score!\n\n#emojiquiz #quiz #shorts",
-                f"{hook} Comment your score 👇 #emojiquiz #quiz #fyp",
+                f"{ended(hook)} Comment your score 👇 #emojiquiz #quiz #fyp",
                 ["emoji quiz", "guess the movie", "emoji challenge", "quiz", "trivia", "brain teaser", "shorts"])
     if fmt == "thisorthat":
         return (f"{prefixed('This or That', hook)} 🤔"[:100],
                 "Pick one before the timer runs out. Every answer is fact-checked. Comment your score!\n\n#thisorthat #facts #quiz #shorts",
-                f"{hook} Comment your score 👇 #thisorthat #quiz #fyp",
+                f"{ended(hook)} Comment your score 👇 #thisorthat #quiz #fyp",
                 ["this or that", "which is bigger", "facts", "quiz", "trivia", "would you guess", "shorts"])
     if fmt == "listfill":
         thing = qs[0]["thing"]; k = "" if str(len(qs)) in hook else f"{len(qs)} "  # the number once per title
         return (f"Guess the {k}{thing.title()}: {hook} {rng.choice(EMOJI)}"[:100],
                 f"Fill all {len(qs)} {thing} before the timer runs out. The hardest one is last. Comment your score!\n\n#quiz #{thing.replace(' ', '')} #shorts",
-                f"{hook} Comment your score 👇 #quiz #{thing.replace(' ', '')} #fyp",
+                f"{ended(hook)} Comment your score 👇 #quiz #{thing.replace(' ', '')} #fyp",
                 ["quiz", f"{thing} quiz", "guess the answer", "trivia", "brain teaser", "general knowledge", "shorts"])
     if fmt == "fakeflag":
         return (f"{hook} 🚩"[:100],
                 "One flag in every round is fake. Can you spot it? Comment your score!\n\n#flags #geography #shorts",
-                f"{hook} How many did you spot? 👇 #flags #geography #fyp",
+                f"{ended(hook)} How many did you spot? 👇 #flags #geography #fyp",
                 ["flags", "fake flag", "flag quiz", "geography", "spot the difference", "brain teaser", "shorts"])
     if fmt == "clues":
         return (f"{prefixed('Guess the Country', hook)} 🌍"[:100],
                 "Three clues per country, the easiest clue last. Which clue did you need? Comment your score!\n\n#geography #quiz #shorts",
-                f"{hook} Which clue gave it away? 👇 #geography #quiz #fyp",
+                f"{ended(hook)} Which clue gave it away? 👇 #geography #quiz #fyp",
                 ["guess the country", "geography quiz", "country quiz", "quiz", "geography", "brain teaser", "shorts"])
     tag = TAGS.get(name, "trivia")
     return (f"{hook} {name} 🧠"[:100],
             f"One hard {name} question, 5 seconds on the clock. Comment your answer!\n\n#quiz #{tag} #shorts\n\n"
             "Question from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.",
-            f"{hook} Comment your answer 👇 #quiz #{tag} #fyp", quiz_tags(name))
+            f"{ended(hook)} Comment your answer 👇 #quiz #{tag} #fyp", quiz_tags(name))
 
 
 # Spanish / Brazilian Portuguese trivia (quiz_es, quiz_pt): questions from the verified local bank data/questions_<lang>.json

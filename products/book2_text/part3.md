@@ -21,7 +21,7 @@ In 1984 a college student in North Carolina, Jennifer Thompson, was raped by a m
 Thompson had told the truth as she knew it. Each time she saw Cotton's face, in the photograph, in the lineup and in the courtroom, it became more firmly the face in her memory. The two later became friends and wrote a book together. According to the Innocence Project, mistaken identification by witnesses played a part in 69 percent of the first 375 American convictions overturned by DNA evidence.[5]
 
 ## Open, edit, save
-In 2000 a team in New York trained rats to fear a sound. They played the sound again, to bring back the memory, and then blocked the brain from making new proteins. The rats no longer reacted to it. The same drug without the reminder did nothing.[6] Recalling a memory seems to unlock it, and for a few hours it has to be stored all over again.
+In 2000 a team in New York trained rats to fear a sound. They played the sound again, to bring back the memory, and then blocked the brain from making new proteins. Afterward the rats reacted to it far less. The same drug without the reminder did nothing.[6] Recalling a memory seems to unlock it, and for a few hours it has to be stored all over again.
 
 {fig memoryloop}
 
@@ -34,7 +34,7 @@ When it matters, write things down soon after they happen. A diary does not revi
 @refs
 - Bergman, E. T. and Roediger, H. L. Can Bartlett's repeated reproduction experiments be replicated? Memory & Cognition 27 (1999): 937-947. | o
 - Loftus, E. F. and Palmer, J. C. Reconstruction of automobile destruction. Journal of Verbal Learning and Verbal Behavior 13 (1974): 585-589. | m
-- Murphy, G., et al. Lost in the mall again: a preregistered replication and extension of Loftus & Pickrell (1995). Memory 31 (2023). (The journal printed the paper twice by mistake and withdrew one copy.) | o
+- Murphy, G., et al. Lost in the mall again: a preregistered replication and extension of Loftus & Pickrell (1995). Memory 31 (2023): 818-830, doi 10.1080/09658211.2023.2198327. (The journal printed the paper twice by mistake and withdrew the other copy.) | o
 - Wade, K. A., et al. A picture is worth a thousand lies: using false photographs to create false childhood memories. Psychonomic Bulletin & Review 9 (2002): 597-603. | o
 - Innocence Project (innocenceproject.org). Case page: Ronald Cotton; and DNA Exonerations in the United States, 1989-2020. | m
 - Nader, K., Schafe, G. E. and LeDoux, J. E. Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval. Nature 406 (2000): 722-726. | o
@@ -49,7 +49,7 @@ The record he wanted to beat was 260 hours. Two classmates took turns keeping hi
 
 Within a few days Gardner was moody and forgetful, and at one point he believed that he was Paul Lowe, a star running back for the San Diego Chargers.[1] He could still play a decent game of pinball near the end. When it was over he slept for a little more than fourteen hours, woke up and seemed well.
 
-That happy ending can mislead. In 1959 a New York disc jockey, Peter Tripp, had stayed awake for 201 hours in a glass booth in Times Square to raise money for charity. He had vivid hallucinations, needed stimulants to get through the last days and for a time did not believe that he was Peter Tripp. People react to losing sleep in very different ways. Guinness World Records stopped accepting attempts in the 1990s because of the danger.
+That happy ending can mislead. In 1959 a New York disc jockey, Peter Tripp, had stayed awake for 201 hours in a glass booth in Times Square to raise money for charity. He had vivid hallucinations, needed stimulants to get through the last days and for a time did not believe that he was Peter Tripp. Dement, who had watched over him too, later said that the stimulants were far more likely to blame for that than the lost sleep.[8] Even so, Guinness World Records stopped accepting attempts in the 1990s because of the danger.[8]
 
 ## Sleep taken by force
 Neither man was truly awake the whole time. A brain that has been kept up too long starts taking sleep in scraps. These microsleeps last a few seconds, sometimes with the eyes open, and the sleeper often has no idea that anything has happened. At a desk that is harmless. At the wheel of a car it is not.
@@ -76,6 +76,7 @@ Gardner did not have to repay eleven nights hour for hour. After a long stretch 
 - Xie, L., et al. Sleep drives metabolite clearance from the adult brain. Science 342 (2013): 373-377. | o
 - Shokri-Kojori, E., et al. Beta-amyloid accumulation in the human brain after one night of sleep deprivation. PNAS 115 (2018): 4483-4488. | o
 - Yoo, S. S., et al. The human emotional brain without sleep: a prefrontal amygdala disconnect. Current Biology 17 (2007): R877-R878. | o
+- Guinness World Records, January 2023. What's the limit to how long a human can stay awake? | m
 
 @@ time | Why the Years Speed Up
 @index time, perception of; Siffre, Michel; Hoagland, Hudson; Eagleman, David; holiday paradox; James, William
@@ -86,7 +87,7 @@ One old explanation is a matter of arithmetic. To a ten-year-old, a year is a te
 ## The clock inside
 The body does keep a rough clock, and it can be pushed around. In the 1930s Hudson Hoagland's wife was in bed with influenza. When he came back from a short errand she insisted that he had been gone for ages. Hoagland, a physiologist, asked her to count to sixty at one count per second and timed her. The higher her fever, the faster she counted.[1] It is a charming finding, and it rests on only a few people.
 
-In 1962 a young French geologist, Michel Siffre, camped alone in an icy cave in the Alps for two months with no clock and no daylight. When his team called down on September 14 to say that the experiment was over, he thought it was August 20.[2] He had lost more than three weeks. Without a sunrise to correct it, the inner clock had run slow, and he had never noticed.
+In 1962 a young French geologist, Michel Siffre, camped alone in an icy cave in the Alps for two months with no clock and no daylight. When his team called down on September 14 to say that the experiment was over, he thought it was August 20.[2] He had lost more than three weeks. His body had kept surprisingly good time all the while, sleeping and waking on a day of about twenty-four and a half hours. It was his own estimate of the hours that had shrunk, and he had never noticed.
 
 ## The tower
 People who have been in accidents often say that everything went into slow motion. In 2007 David Eagleman and his colleagues tested that by dropping volunteers backward off a tower, 31 meters into a net. Each wore a wrist display that flickered slightly too fast to read. If the brain really sped up in terror, the numbers should have become readable on the way down.[3]
@@ -101,7 +102,7 @@ A childhood summer is packed with firsts. An adult year can consist largely of t
 ## What the surveys say
 It is an appealing explanation, but the evidence is thinner than most books admit. In 2005 Marc Wittmann and Sandra Lehnhoff asked about 500 people aged 14 to 94 how fast time was passing. For the last week, month and year, age made hardly any difference. Nearly everybody said "fast." Only when people looked back over ten years did the older ones say it had gone faster, and even there age accounted for a small part of the differences between people.[4] A larger study in 2010 found the same, and it pointed to a simpler cause: people feel that time is racing when they never have enough of it.[5]
 
-So there is a modest effect of age, seen mostly over decades, and a strong one of being busy. Nobody can add a day to the year, but you can put things in it that you will be able to tell apart afterward, such as a different route, a new skill you are bad at or a weekend somewhere you have never been. Those are the weeks that will still be there when you look back.
+So there is a modest effect of age, seen mostly over decades, and a clearer one of being busy. Nobody can add a day to the year, but you can put things in it that you will be able to tell apart afterward, such as a different route, a new skill you are bad at or a weekend somewhere you have never been. Those are the weeks that will still be there when you look back.
 @refs
 - Hoagland, H. The physiological control of judgments of duration: evidence for a chemical clock. Journal of General Psychology 9 (1933): 267-287. | m
 - Cabinet Magazine 30 (2008). Caveman: an interview with Michel Siffre, by Joshua Foer. | m
@@ -132,7 +133,7 @@ All day long, tasks and noise hold your attention. In a dark, quiet room nothing
 ## Waking in the dark
 Sleep comes in cycles of about ninety minutes, four to six of them a night, and most people surface briefly between them. Usually you turn over and remember nothing. The deepest sleep comes early, so the second half of the night is lighter and easier to break.
 
-The historian Roger Ekirch has collected hundreds of old references to a "first sleep" and a "second sleep," with an hour or so of quiet wakefulness between them, and he argues that this was once the normal pattern in Europe. Another historian has recently challenged that reading, and the two have been arguing about it in print.[3] Whoever is right, a wakeful hour at three in the morning is common, and it is no sign that something is broken.
+The historian Roger Ekirch has collected hundreds of old references to a "first sleep" and a "second sleep," with an hour or so of quiet wakefulness between them, and he argues that this was once the normal pattern in Europe. Another scholar, Niall Boyce, has recently challenged that reading, and the two have been arguing about it in print.[3][6] Whoever is right, a wakeful hour at three in the morning is common, and it is no sign that something is broken.
 
 ## What helps
 Some of the usual advice has been tested. Falling asleep goes with a small drop in body temperature, so a cool room helps. Oddly, so does a warm bath or shower one or two hours before bed. It brings blood to the skin, and the body then cools faster. When researchers combined the results of the available studies, people who did this fell asleep sooner, and ten minutes in the water was enough.[4]
@@ -146,6 +147,7 @@ If you have been awake for what feels like twenty minutes, sleep specialists sug
 - Ekirch, A. R. Reflections on "Have we lost sleep?" Medical History 68 (2024): 254-262. | o
 - Haghayegh, S., et al. Before-bedtime passive body heating by warm shower or bath to improve sleep: a systematic review and meta-analysis. Sleep Medicine Reviews 46 (2019): 124-135. | o
 - Scullin, M. K., et al. The effects of bedtime writing on difficulty falling asleep. Journal of Experimental Psychology: General 147 (2018): 139-146. | o
+- Boyce, N. Have we lost sleep? A reconsideration of segmented sleep in early modern England. Medical History 67 (2023): 91-108. | o
 
 @@ breath | Holding Your Breath
 @index breath-holding; carbon dioxide; dive reflex =diving reflex; Bajau people =Bajau; shallow water blackout =consciousness underwater; free diving =free diver
@@ -219,10 +221,10 @@ In the 1980s and 1990s the neuroscientist Joseph LeDoux traced how an alarming s
 
 It is one of the most repeated ideas in popular psychology, and it comes with a warning. Whether the shortcut does much in people, and especially for things we see, is disputed. Other researchers argue that the ordinary visual routes are fast enough and that the human brain uses many of them at once.[2] What nobody disputes is the order of events: the reaction can begin before you are aware of its cause.
 
-A woman known in the scientific literature as S.M. shows what the amygdala contributes. A rare disease destroyed hers on both sides. Researchers took her to a shop full of live snakes and spiders and through a haunted house, and showed her frightening films. She was curious and often amused. She showed no fear.[3]
+A woman known in the scientific literature as S.M. shows what the amygdala contributes. A rare disease destroyed hers on both sides. Researchers took her to a shop full of live snakes and spiders and through a haunted house, and showed her frightening films. She was curious and often amused. She showed no fear.[3] That does not make the amygdala the only source of it. When researchers from the same group later had three people with this kind of damage breathe air rich in carbon dioxide, all three felt fear and had panic attacks.[6]
 
 ## The body gets ready
-Once the alarm sounds, the adrenal glands above the kidneys release adrenaline. The heart speeds up. The airways widen and the pupils open. The liver lets sugar into the blood. Blood is directed to the large muscles and away from the gut, which is why your mouth goes dry and your stomach drops. A slower hormone, cortisol, follows and reaches its peak some tens of minutes later.
+Once the alarm sounds, the adrenal glands above the kidneys release adrenaline. The heart speeds up. The airways widen and the pupils open. The liver lets sugar into the blood. Blood is directed to the large muscles and away from the gut, which may be why your stomach seems to drop. The nerves that keep saliva flowing are held back, so your mouth goes dry. A slower hormone, cortisol, follows and reaches its peak some tens of minutes later.
 
 This is called fight or flight, and the name leaves out the commonest first step. Very often a frightened animal stands still. People do it as well. When volunteers are shown threatening pictures they sway less, and their hearts slow for a moment.[4] Freezing makes you harder to notice, and it seems to be a time when the brain gathers information and prepares to act. People who have frozen in an emergency are often ashamed of it afterward. It is not a decision, and it is no reason for shame.
 
@@ -238,6 +240,7 @@ This is the principle behind exposure therapy, in which a person approaches the 
 - Feinstein, J. S., et al. The human amygdala and the induction and experience of fear. Current Biology 21 (2011): 34-38. | o
 - Roelofs, K. Freeze for action: neurobiological mechanisms in animal and human freezing. Philosophical Transactions of the Royal Society B 372 (2017): 20160206. | o
 - Milad, M. R. and Quirk, G. J. Fear extinction as a model for translational neuroscience: ten years of progress. Annual Review of Psychology 63 (2012): 129-151. | o
+- Feinstein, J. S., et al. Fear and panic in humans with bilateral amygdala damage. Nature Neuroscience 16 (2013): 270-272. | o
 
 @@ cold | What the Cold Does to You
 @index cold; shivering; brown fat; hypothermia; goosebumps; frostbite =frostbitten; paradoxical undressing =undressing
@@ -271,10 +274,10 @@ Doctors who treat such cases have a rule that nobody is dead until they are warm
 - van Marken Lichtenbelt, W. D., et al. Cold-activated brown adipose tissue in healthy men. New England Journal of Medicine 360 (2009): 1500-1508. | o
 - Brown, D. J. A., et al. Accidental hypothermia. New England Journal of Medicine 367 (2012): 1930-1938. | o
 - Rothschild, M. A. and Schneider, V. "Terminal burrowing behaviour": a phenomenon of lethal hypothermia. International Journal of Legal Medicine 107 (1995): 250-256. | o
-- McIntosh, S. E., et al. Wilderness Medical Society clinical practice guidelines for the prevention and treatment of frostbite: 2019 update. Wilderness & Environmental Medicine 30 (2019): S19-S32. | o
+- McIntosh, S. E., et al. Wilderness Medical Society clinical practice guidelines for the prevention and treatment of frostbite: 2024 update. Wilderness & Environmental Medicine 35 (2024): 183-197. | o
 
 @@ thirst | A Day Without Water
-@index thirst; vasopressin; dehydration; kidneys; water, how much to drink
+@index thirst; vasopressin; dehydration; kidneys; water, how much to drink =glasses
 You can go without food for weeks. Without water you have days. The body keeps no spare tank, so it watches its supply very closely and starts saving long before you are in trouble.
 
 ## The two messages

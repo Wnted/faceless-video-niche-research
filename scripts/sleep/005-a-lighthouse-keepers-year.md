@@ -39,7 +39,7 @@ This kind of lens is named after Augustin Fresnel, a French physicist who studie
 
 Around the central part of the lens, Fresnel added rings of glass prisms above and below. These prisms catch light that would otherwise escape upward into the sky or downward toward the ground. Inside each prism, the light reflects and turns, and it leaves travelling outward, level with the sea. In this way, most of the light from a single flame could be gathered together and sent out toward the horizon, where sailors needed it.
 
-The first of these lenses was installed in eighteen twenty three at the Cordouan lighthouse, which stands at the mouth of the Gironde estuary in France. Over the following decades, Fresnel lenses spread to lighthouses around the world. They were a great improvement on the older systems of mirrors and reflectors. A reflector could lose well over half of the lamp's light, while a good Fresnel lens lost only a small part of it, so the same flame could be seen much further out at sea.
+The first of these lenses was installed in eighteen twenty three at the Cordouan lighthouse, which stands at the mouth of the Gironde estuary in France. Over the following decades, Fresnel lenses spread to lighthouses around the world. They were a great improvement on the older systems of mirrors and reflectors. A reflector could lose a large part of the lamp's light, while a good Fresnel lens lost only a small part of it, so the same flame could be seen much further out at sea.
 
 Fresnel lenses were made in several sizes, called orders. The first order lenses were the largest, used for major coastal lights that had to be seen far out at sea. The inside of a first order lens was wide enough for a person to stand within it. Smaller orders, down to the sixth, were used in harbors, rivers, and bays, where ships came closer and a smaller light was enough.
 
@@ -52,7 +52,7 @@ In the middle of the lens, exactly where the light needs to be, sits the lamp. I
 
 The design of these lamps came from earlier work by a Swiss inventor named Aimé Argand, who in the seventeen eighties created a lamp with a hollow, circular wick. Air could flow up through the middle of the wick as well as around the outside, so the flame burned hotter, cleaner, and much brighter than an ordinary flat wick. A glass chimney above the flame drew the air upward and kept the flame steady.
 
-The fuel changed over the century. Early on, many lights burned whale oil, especially oil from the sperm whale. As whale oil became scarce and expensive, lighthouse services tried other fuels. In Europe, colza oil, pressed from the seeds of a plant related to rapeseed, was widely used. In the United States, lard oil was used for a time. Then, from the eighteen seventies and eighteen eighties, mineral oil, which we call kerosene or paraffin, became the main fuel in many places, because it was cheaper and burned brightly.
+The fuel changed over the century. Early on, many lights burned whale oil, especially oil from the sperm whale. As whale oil became scarce and expensive, lighthouse services tried other fuels. In Europe, colza oil, pressed from the seeds of the rape plant, was widely used. In the United States, lard oil was used for a time. Then, from the eighteen seventies and eighteen eighties, mineral oil, which we call kerosene or paraffin, became the main fuel in many places, because it was cheaper and burned brightly.
 
 The wick was the keeper's constant concern. As it burned, a hard crust of carbon would build up on its edge, and the flame would become uneven, smoky, and dim. So the keepers trimmed the wicks carefully with special scissors, cutting them level so that the flame would burn evenly all the way around. It was such a central part of the job that in the United States, keepers were sometimes affectionately called wickies.
 
@@ -73,7 +73,7 @@ As the sun touched the horizon, the keeper lit the wicks, one ring at a time. At
 
 Down below, the evening was settling over the coast. The sea had turned from silver to deep blue grey. Gulls were drifting back to the cliffs to roost. In a fishing village a few miles along the shore, someone might glance out of a window and see the light appear on the headland, the way it appeared every evening, as regular as the tide.
 
-Far out at sea, on the deck of a passing ship, a watchman would see it too. At first it was a small point on the edge of the world. As the ship came closer, the point would grow into a clear, steady signal. For the people on board, it meant that they knew where they were. It meant the rocks were there, and the safe water was here, and they could hold their course through the night.
+Far out at sea, on the deck of a passing ship, a watchman would see it too. At first it was a small point on the edge of the world. As the ship came closer, the point would grow into a clear, regular flash. For the people on board, it meant that they knew where they were. It meant the rocks were there, and the safe water was here, and they could hold their course through the night.
 
 The keeper wrote the time of lighting in the logbook, and then settled into the watch room below. The night had begun.
 
@@ -107,7 +107,7 @@ On a cold night, the glass of the lantern could fog or frost on the inside, as t
 
 Between these tasks, there were long, quiet stretches. A keeper might read by a small lamp in the watch room, or write a letter, or mend a piece of clothing, or carve a small object from wood. Some kept diaries of their own alongside the official log. In the United States, from eighteen seventy six, the Lighthouse Board sent out small libraries of books that travelled from station to station in wooden cases, so that keepers would have something new to read over the months.
 
-Sleep was something the keepers learned to fit in when they could. The sound of the sea, the steady ticking of the clockwork, and the soft hiss of the lamp became the background of their lives. Many keepers said that they woke at once if any of those familiar sounds changed, if the clockwork slowed or the wind shifted or the light flickered, as if part of their mind stayed on watch even while they slept.
+Sleep was something the keepers learned to fit in when they could. The sound of the sea, the steady ticking of the clockwork, and the soft hiss of the lamp became the background of their lives. A keeper might wake at once if any of those familiar sounds changed, if the clockwork slowed or the wind shifted or the light flickered, as if part of the mind stayed on watch even in sleep.
 
 Slowly, toward the end of the night, the sky in the east would begin to lighten. First a faint grey, then a pale blue, then a line of soft color along the edge of the sea. The stars faded one by one. The beam of the lighthouse grew paler against the brightening sky.
 
@@ -125,8 +125,6 @@ The windows of the lantern were cleaned inside and out. Salt spray, carried by t
 The brass fittings of the lamp, the clockwork, and the lantern were polished until they shone. This was partly for good order, and partly because clean, polished metal showed at once if anything was wrong, if oil was leaking, if something had worked loose, or if rust had begun to form. A lighthouse that was clean and bright was a lighthouse where problems were noticed early.
 
 Finally, the linen curtains were drawn closed around the lantern, shading the lens from the sun for the day. The lantern room fell into a soft, quiet light, glowing faintly through the fabric. The keeper climbed back down the stairs, perhaps for breakfast, perhaps for a few hours of sleep, while the tower stood silent and white above the morning sea.
-
-This same routine was repeated every single day of the year. Light at sunset, watch through the night, extinguish at sunrise, clean and prepare. It was not exciting work, but it was important, and the best keepers took great pride in doing it perfectly, day after day, for years at a time.
 
 ## The logbook
 visuals: old handwritten journal, fountain pen writing, ink bottle desk, barometer close up, weather vane wind
@@ -160,7 +158,7 @@ The supply boat sometimes brought another visitor, one who was greeted with a li
 
 Inspectors could be very strict. They looked for dust on the lens, fingerprints on the brass, untidy stores, and gaps in the log. A clean, well kept station earned a good report, and in some services, keepers whose stations were especially well kept received awards or marks of merit. A poor report could mean a reprimand, or in serious cases, the loss of a keeper's position.
 
-Because of this, keepers often kept their stations in a state of constant readiness. The brass was always polished. The floors were always swept. Every tool hung in its proper place. When the tender finally steamed away again, and the station returned to its usual quiet, the keeper could breathe out, and go back to the long, steady rhythm of the year.
+When the tender finally steamed away again, and the station returned to its usual quiet, the keeper could breathe out, and go back to the long, steady rhythm of the year.
 
 ## Spring and summer on the station
 visuals: green grass cliffs, vegetable garden rows, summer sea calm, wildflowers on coast, children on beach
@@ -173,7 +171,7 @@ Spring was also a time for repairs. After the storms of winter, there was always
 
 Summer brought the gentlest season of the year. The sea could lie calm and blue for days. The sun rose early and set late, and in the far north, the nights were so short that the light might burn for only a few hours. Keepers could spend more time outdoors, fishing from the rocks, tending their gardens, or simply sitting in the long evening light.
 
-Some lighthouses, especially those near towns, began to receive visitors in summer. People came to walk on the cliffs and see the tower. Keepers were sometimes allowed to show visitors up the stairs to the lantern room, where they could look at the great lens and out over the sea. Many visitors were surprised by how small the flame was, sitting inside such a large and complicated piece of glass.
+Some lighthouses, especially those near towns, began to receive visitors in summer. People came to walk on the cliffs and see the tower. Keepers were sometimes allowed to show visitors up the stairs to the lantern room, where they could look at the great lens and out over the sea. The flame itself could be surprisingly small, sitting inside such a large and complicated piece of glass.
 
 For children on the station, summer was a time of freedom. They explored the rocks at low tide, looking into pools for crabs, anemones, and small fish. They watched the seals that hauled out on nearby rocks. They learned the names of the ships that passed and the birds that nested on the cliffs. The sea was both their playground and something they learned to respect, because they saw every day how quickly it could change.
 
@@ -190,7 +188,7 @@ The sound of a seabird colony is constant through the breeding season. A soft, e
 
 The light itself had a strange relationship with birds. On dark, cloudy nights, especially during the spring and autumn migrations, birds travelling over the sea were sometimes drawn toward the beam. Many would circle the lantern in the light, and some would strike the glass. On certain nights, keepers might find many birds on the gallery in the morning, small songbirds as well as seabirds, far from where anyone would expect to see them.
 
-In the late nineteenth century, naturalists in Britain realized that lighthouse keepers were in a perfect position to record bird migration. Beginning in eighteen seventy nine, keepers at many lighthouses and lightships were sent forms and asked to note the birds they saw each day, along with the weather and the wind. Some even sent in the wings or bodies of birds that had died at the lantern, so that experts could identify them. The records gathered over these years helped scientists understand when and where birds migrate, and how weather affects their journeys.
+In the late nineteenth century, naturalists in Britain realized that lighthouse keepers were in a perfect position to record bird migration. Beginning in eighteen seventy nine, keepers at many lighthouses and lightships were sent forms and asked to note the birds they saw each day, along with the weather and the wind. The records gathered over these years helped scientists understand when and where birds migrate, and how weather affects their journeys.
 
 Later, from around nineteen thirteen, the Royal Society for the Protection of Birds had perches fitted around the lanterns of some British lighthouses, so that tired birds circling the light could land and rest instead of striking the glass. Today, many old lighthouse stations have become bird observatories and nature reserves, where people still count and study the birds that pass along the coast.
 
@@ -218,7 +216,7 @@ There were some nights when even the brightest light was not enough. In thick fo
 
 The earliest fog signals were simple. Some stations used bells, which were rung by hand, and later by clockwork machines that struck the bell at regular intervals. A few used cannons or guns, fired every so often through the fog. The sound of a bell carried some distance across calm water, but in wind or heavy fog, it could be hard to hear.
 
-During the nineteenth century, louder fog signals were developed. Some used horns or trumpets driven by compressed air. Others used steam whistles, rather like those of a locomotive. Later, sirens became common, and in the first years of the next century, a powerful horn called the diaphone was developed, which gave out a deep, rising sound followed by a low grunt that many people who lived near the coast came to know well.
+During the nineteenth century, louder fog signals were developed. Some used horns or trumpets driven by compressed air. Others used steam whistles, rather like those of a locomotive. Later, sirens became common, and in the first years of the next century, a powerful horn called the diaphone was developed, which gave out a deep, steady note that ended in a low grunt that many people who lived near the coast came to know well.
 
 Many of these signals needed steam or compressed air, and that meant engines and boilers. Before fog came in, or as soon as it did, the keepers had to light the fires under the boiler and wait for the pressure to build. Then they had to keep the fires fed with coal, sometimes for many hours, or even days, while the signal sounded through the fog. In some foggy places, fog signals sounded for hundreds of hours in a single year, and the work of shoveling coal was long and tiring.
 
@@ -233,7 +231,7 @@ visuals: snow on coast, frozen sea ice, winter lighthouse snow, fireplace burnin
 
 In winter, the lighthouse year reached its longest nights. In northern places, the light might be lit in the middle of the afternoon and not put out until well into the next morning. The lamp burned for many hours, the oil stores went down more quickly, and the keepers climbed the stairs again and again through the dark to tend the flame and wind the clockwork.
 
-Cold was a constant problem. Oil thickens in the cold, and some fuels, such as lard oil and colza oil, could become stiff and hard to burn on freezing nights. Keepers sometimes had to warm the oil on a stove before carrying it up the tower, and some lantern rooms had small heaters to keep the oil flowing. A lamp that ran short of oil or burned poorly in the cold could dim the light just when ships needed it most.
+Cold was a constant problem. Oil thickens in the cold, and some fuels, such as lard oil, could become stiff and hard to burn on freezing nights. Keepers sometimes had to warm the oil on a stove before carrying it up the tower, and some lantern rooms had small heaters to keep the oil flowing. A lamp that ran short of oil or burned poorly in the cold could dim the light just when ships needed it most.
 
 On the outside of the tower, ice could form on the gallery and on the lantern glass. Snow drifted against the panes. On the coldest stations, in places like the Great Lakes of North America or the far north of Scotland and Scandinavia, keepers might face weeks of hard frost, with ice forming along the shore and even on the sea itself. Some lights on the Great Lakes were closed for the winter when the lakes froze and shipping stopped, and the keepers left the station until spring.
 
@@ -309,6 +307,6 @@ Out on the sea, a ship is passing, far away. Someone on deck sees the flash, and
 
 The keeper writes the time in the log and goes down to the watch room. The tower is quiet now. The clockwork ticks softly overhead. The sea whispers against the rocks below. The beam goes around and around, slow and patient, over the sleeping coast and out across the waves, and back again.
 
-There is nothing more that needs to be done tonight except to let the light keep turning. The stars come out one by one above the sea. The waves rise and fall, rise and fall, in their long, unhurried rhythm. Somewhere far away, a fog bell rings once, very softly, and is silent.
+There is nothing more that needs to be done tonight except to let the light keep turning. The stars come out one by one above the sea. The waves rise and fall, rise and fall, in their long, unhurried rhythm. Somewhere far away, a bell buoy rocks on the swell, very softly, and is silent.
 
 The light turns. The sea breathes. The night is long and calm and gentle, and the light will keep its watch until morning. You can rest now. Everything is taken care of. The light is turning, slowly, slowly, out across the quiet water, and all is well.

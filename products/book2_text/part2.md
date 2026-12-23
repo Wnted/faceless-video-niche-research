@@ -45,9 +45,9 @@ Plenty of people can explain why the sky is blue. Air scatters short waves of li
 ## Light knocked sideways
 Sunlight looks white, and it is a mixture of every color. Isaac Newton showed that in the 1660s by spreading a sunbeam into a band with one prism and gathering it back into white with another. Each color is a wave of a different length, red the longest we can see and violet the shortest.
 
-In the 1860s the Irish physicist John Tyndall shone a light through very fine mist and saw it glow blue from the side, while the beam that came straight through looked orange. A few years later Lord Rayleigh worked out why. When light meets something much smaller than its own wavelength, it is scattered in all directions, and short waves are scattered far more strongly. Halving the wavelength makes the scattering sixteen times stronger. Blue is scattered several times as much as red. Tyndall had thought that dust was doing it. The molecules of the air are enough by themselves, as Albert Einstein confirmed in detail in 1911.[1]
+In the 1860s the Irish physicist John Tyndall shone a light through very fine mist and saw it glow blue from the side, while the beam that came straight through looked orange. A few years later Lord Rayleigh worked out why. When light meets something much smaller than its own wavelength, it is scattered in all directions, and short waves are scattered far more strongly. Halving the wavelength makes the scattering sixteen times stronger. Blue is scattered several times as much as red. Tyndall had thought that fine particles floating in the air were doing it, and at first Rayleigh thought so too. In fact the molecules of the air are enough by themselves,[1] as Albert Einstein helped to show in 1910.[5]
 
-So the red and yellow parts of sunlight mostly pass straight through the air, while the blue is bounced from molecule to molecule until it reaches you from every part of the sky.
+So the red and yellow parts of sunlight mostly pass straight through the air, while a good share of the blue is knocked aside on the way down. That stray blue reaches you from every part of the sky.
 
 ## Where the violet goes
 There are three reasons we do not see a violet sky. The Sun sends out less violet than blue in the first place. Some of the shortest waves are absorbed high in the atmosphere. And the human eye is a poor judge of violet.[1]
@@ -59,9 +59,9 @@ At noon sunlight comes down through a fairly thin layer of air. At sunset it rea
 
 {fig sunset}
 
-Fine particles high in the air make the effect stronger. After the volcano Krakatoa exploded in Indonesia in August 1883, the sunsets around the world were so fierce that fire companies in New York, Poughkeepsie and New Haven turned out to fight fires that were not there.[2] Some scholars think a sky like that lies behind Edvard Munch's painting *The Scream*. It is a theory, and others doubt it.
+Fine particles high in the air make the effect stronger. After the volcano Krakatoa exploded in Indonesia in August 1883, the sunsets around the world were so fierce that fire companies in Poughkeepsie, New York, and New Haven, Connecticut, turned out to fight fires that were not there.[2] Some scholars think a sky like that lies behind Edvard Munch's painting *The Scream*. It is a theory, and others doubt it.
 
-Clouds are white for a related reason. Their droplets are much larger than the waves of light, so they scatter all colors about equally, and all colors together make white. Milk is white because of its tiny globules of fat.
+Clouds are white for a related reason. Their droplets are much larger than the waves of light, so they scatter all colors about equally, and all colors together make white. Milk is white for much the same reason: it is full of tiny clumps of protein and globules of fat, and between them they scatter every color.
 
 ## A planet with the colors reversed
 The air on Mars is thin and full of fine dust, which gives the daytime sky a yellowish brown color. At sunset the dust lets blue light through more easily in the direction of the Sun. In April 2015 the Curiosity rover photographed the result from Gale Crater: a dusty sky with a small Sun going down in a patch of cold blue.[3] On the Moon, with no air at all, the sky is black at midday.
@@ -73,6 +73,7 @@ In 1858 William Gladstone, who later became prime minister of Britain, published
 - Library of Congress, Headlines and Heroes blog, by Heather Thomas, March 2022. Krakatoa: Fire in the Skies. | m
 - NASA Jet Propulsion Laboratory. Sunset in Mars' Gale Crater, image from the Curiosity rover, 2015. | m
 - Gladstone, W. E. Studies on Homer and the Homeric Age. Oxford, 1858. | m
+- Einstein, A. Theorie der Opaleszenz (theory of opalescence). Annalen der Physik 33 (1910): 1275-1298. | m
 
 @@ moon | If the Moon Vanished Tonight
 @index Moon; tides; seasons; Laskar, Jacques; eclipses; coral spawning =coral; day, length of
@@ -91,7 +92,7 @@ So the tides would shrink to about a third of today's highest ones, and the fort
 ## A planet that might tip over
 The Earth leans at an angle of about 23 degrees, and that lean gives us seasons. The other planets tug at it constantly. The Moon's pull steadies it, so that the angle wanders by only a degree or so either way.
 
-In 1993 the French astronomer Jacques Laskar and his colleagues calculated what would happen without the Moon. The tilt could drift chaotically anywhere between zero and 85 degrees.[4] At 85 degrees the planet would be lying on its side, with one pole in sunlight for months while the other froze. A later study, in 2012, ran the simulation over longer times and found something milder. The tilt would wander more than it does today, though not nearly as fast or as far as had been feared.[5] Either way the change would take millions of years. Nobody alive today would notice it.
+In 1993 the French astronomer Jacques Laskar and his colleagues calculated what would happen without the Moon. The tilt could drift chaotically anywhere between zero and 85 degrees.[4] At 85 degrees the planet would be lying on its side, with one pole in sunlight for months while the other froze. A later study, in 2012, ran the simulation over longer times and found something milder. The tilt would wander more than it does today, though not nearly as fast or as far as had been feared.[5] Either way the change would take many thousands of years at the least, and the largest swings would take millions. Nobody alive today would notice it.
 
 ## The brake
 Tides rub against the sea floor and against coastlines, and the friction slows the spinning Earth. The day grows longer by a couple of thousandths of a second each century. Over geological time that adds up. Layers of tidal sediment in Australia, laid down about 620 million years ago, suggest that a day then lasted about 22 hours.[6]

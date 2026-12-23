@@ -58,7 +58,7 @@ jobs:
               elapsed = 1 - (reset - now).total_seconds() / (7 * 86400)
               target = 85 * min(max(elapsed, 0), 1)
               gap = target - used
-              night = 23 <= now.hour or now.hour < 7   # 00-08 Copenhagen
+              night = 23 <= now.hour or now.hour < 7   # local night
               items = 0 if gap <= 0 or (five >= 90 and not night) else min(6, max(1, round(gap / 1.5)))
               print(f"weekly {used}% target {target:.1f}% gap {gap:.1f} 5h {five}% -> items {items}")
           except Exception as e:

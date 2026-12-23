@@ -44,10 +44,10 @@ QUIZ_ARMS = {"voice": ["af_bella", "af_heart"],                   # house voice 
              "hook_style": ["question_first", "challenge"]}       # Q1 is the hook vs spoken "Can you get all 5?"
 QUIZ_DEFAULTS = {"voice": "af_bella", "count": "4", "music": "bed", "hook_style": "challenge"}
 # Content tests (research/report-2026-12-22.md): each line gets `share` of the quiz Shorts until `n` were made, then it stops
-# and competes like any other pack / format. Judge it then. The upload carries arms["test"], so weights.json scores it.
+# and competes like any other pack / format. Judge it then. The two untested ideas get 0.1 so most uploads stay proven formats. The upload carries arms["test"], so weights.json scores it.
 TESTS = {"bible_theme": dict(share=0.2, n=8, format="worksheet", packs="bible_"),        # Bible with a named theme, ~1 in 5
-         "unscramble": dict(share=0.2, n=8, format="worksheet", packs="unscramble_"),    # unscramble 10 countries
-         "clues": dict(share=0.2, n=8, format="clues", packs=None)}                      # guess the country from 3 clues
+         "unscramble": dict(share=0.1, n=8, format="worksheet", packs="unscramble_"),    # unscramble 10 countries
+         "clues": dict(share=0.1, n=8, format="clues", packs=None)}                      # guess the country from 3 clues
 LEN_BAND, LEN_PEERS = 1.35, 3  # retention is compared with videos of 1/1.35 to 1.35x the length, if at least 3 have data
 
 

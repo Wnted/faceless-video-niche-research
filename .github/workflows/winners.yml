@@ -4,7 +4,7 @@ name: winners
 # The run goes RED when that entry is missing (20-22 Dec 2026: three green runs, nothing written). state/report.md warns when
 # the data or the write-up is old. Scripts are refilled by writer.yml. A manual run always does the write-up.
 on:
-  schedule: [{cron: "10 4 * * *"}]   # daily 05:10 Copenhagen
+  schedule: [{cron: "10 4 * * *"}]   # daily
   workflow_dispatch:
     inputs:
       collect_only: {description: "only collect + watch, upload watch/ as artifact, skip Claude", type: boolean, default: false}

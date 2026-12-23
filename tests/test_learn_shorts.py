@@ -145,9 +145,9 @@ def test_cosmetic_arms_are_frozen(monkeypatch, tmp_path):
 
 
 def test_content_tests_share_and_stop():
-    """bible_theme / unscramble / clues each get ~1 in 5 Shorts until 8 were made, then none."""
+    """bible_theme gets ~1 in 5 Shorts, unscramble and clues ~1 in 10 each, until 8 were made, then none."""
     rng = random.Random(4); got = [learn.pick_test([], rng) for _ in range(5000)]
-    for t in ("bible_theme", "unscramble", "clues"): assert 0.17 < got.count(t) / 5000 < 0.23
+    for t, share in (("bible_theme", 0.2), ("unscramble", 0.1), ("clues", 0.1)): assert abs(got.count(t) / 5000 - share) < 0.03
     made = [{"arms": {"test": "clues"}}] * 8 + [{"title": "no arms"}]
     got = [learn.pick_test(made, rng) for _ in range(3000)]
     assert "clues" not in got and "unscramble" in got

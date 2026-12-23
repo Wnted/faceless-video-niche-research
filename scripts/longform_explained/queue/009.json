@@ -5,8 +5,8 @@
  "pattern": "what_if",
  "hook_text": "11 DAYS WITHOUT SLEEP",
  "thumb_text": "No Sleep for 11 Days",
- "hook": "In 1964, a seventeen year old stayed awake for eleven days straight for a school science fair. By the end, he believed he was a famous football player. But the strangest discovery was not what broke in his brain. It was what your brain secretly does every night, that he skipped.",
- "description": "What really happens when a human stops sleeping? This video follows Randy Gardner's 11 day record, the radio host who saw things that were not there, the lab rats that never woke up, and the 2013 discovery that your brain runs a cleaning system almost only while you sleep.",
+ "hook": "In 1964, a seventeen year old stayed awake for eleven days straight for a school science fair. By day four, he believed he was a famous football player. But the strangest discovery was not what broke in his brain. It was what your brain secretly does every night, that he skipped.",
+ "description": "What really happens when a human stops sleeping? This video follows Randy Gardner's 11 day record, the radio host who saw things that were not there, the lab rats that never woke up, and the 2013 mouse study suggesting that the brain cleans itself much faster during sleep, and why scientists still argue about it.",
  "chapters": [
   {
    "heading": "The science fair experiment",
@@ -32,7 +32,7 @@
      "visual2": "bowling alley"
     },
     {
-     "text": "After a few days, news spread. A young sleep researcher from Stanford University named William Dement flew down to watch.",
+     "text": "After a few days, news spread. A young sleep researcher from Stanford University named William Dement drove down to watch.",
      "visual": "newspaper",
      "visual2": "university campus"
     },
@@ -112,7 +112,7 @@
      "visual2": "hospital"
     },
     {
-     "text": "The two stories are very different. Randy was a young teenager surrounded by friends. Tripp was older, under pressure and on air.",
+     "text": "The two stories are very different. Randy was seventeen and surrounded by friends. Tripp was older, on air, and on stimulants. Dement later said the drugs were a likelier cause of his visions than the lack of sleep.",
      "visual": "two portraits",
      "visual2": "comparison"
     },
@@ -187,7 +187,7 @@
      "visual2": "research lab"
     },
     {
-     "text": "After 17 to 19 hours awake, people did as badly on most tests as someone with a blood alcohol level of 0.05 percent.",
+     "text": "After 17 to 19 hours awake, people did as badly on some tests as they did with a blood alcohol level of 0.05 percent, or even worse.",
      "visual": "drunk driving",
      "visual2": "breathalyzer"
     },
@@ -197,7 +197,7 @@
      "visual2": "late night city"
     },
     {
-     "text": "So a long day can make you as impaired as a drink or two. But what happens if sleep loss goes on for weeks?",
+     "text": "So on some tasks, a very long day can slow you down as much as alcohol does. But what happens if sleep loss goes on for weeks?",
      "visual": "late night city",
      "visual2": "night clock"
     }
@@ -237,7 +237,7 @@
      "visual2": "sad lab"
     },
     {
-     "text": "That is still one of the deepest mysteries in the field. Total sleep loss killed the animals, and nobody could point to a single cause.",
+     "text": "Decades later, scientists are still arguing about what killed them.",
      "visual": "question mark",
      "visual2": "microscope lab"
     },
@@ -277,7 +277,7 @@
      "visual2": "medical illustration"
     },
     {
-     "text": "But the brain does not seem to have one. So how does it clean itself?",
+     "text": "But inside the brain itself, nobody could find one. So how does it clean itself?",
      "visual": "brain illustration",
      "visual2": "brain model"
     },
@@ -292,17 +292,17 @@
      "visual2": "flowing water"
     },
     {
-     "text": "They named it the glymphatic system. And here is the surprise. It was far more active during sleep than when the mice were awake.",
+     "text": "They had named it the glymphatic system a year earlier. And here is the surprise. In their mice, it was far more active during sleep than when they were awake.",
      "visual": "night sky",
      "visual2": "sleeping mouse"
     },
     {
-     "text": "During sleep, the spaces between brain cells grew by about 60 percent, letting fluid wash through more easily.",
+     "text": "During sleep, the spaces between brain cells grew by about 60 percent, letting fluid wash through more easily. But in 2024, a team in London measured it another way and found the opposite, so scientists are still arguing.",
      "visual": "cells microscope",
      "visual2": "brain cells"
     },
     {
-     "text": "One of the waste products it clears is called beta amyloid. It is a protein that builds up in the brains of people with Alzheimer's disease.",
+     "text": "One of the waste products the brain has to clear is called beta amyloid. It is a protein that builds up in the brains of people with Alzheimer's disease.",
      "visual": "alzheimer brain",
      "visual2": "elderly person"
     },
@@ -327,7 +327,7 @@
      "visual2": "stress"
     },
     {
-     "text": "So the brain uses sleep to clean, to calm and to store memories. Which brings us back to Randy. How did he come out fine?",
+     "text": "So the brain seems to use sleep to calm its emotions, and perhaps to clean itself. Which brings us back to Randy. How did he come out fine?",
      "visual": "stress",
      "visual2": "car brakes"
     }
@@ -367,7 +367,7 @@
      "visual2": "highway lights"
     },
     {
-     "text": "Most adults need about seven to nine hours a night. Teenagers need even more.",
+     "text": "And your brain wants a lot of it. Most adults need seven to nine hours a night, and teenagers need even more.",
      "visual": "alarm clock",
      "visual2": "teen sleeping"
     },
@@ -382,7 +382,7 @@
      "visual2": "scrolling phone"
     },
     {
-     "text": "A night shift crew that washes your brain, calms your emotions and saves your day to memory.",
+     "text": "A night shift crew that calms your emotions, saves your day to memory, and may even wash your brain.",
      "visual": "sleeping peacefully",
      "visual2": "night stars"
     },
@@ -399,6 +399,7 @@
   "Rechtschaffen, A. et al., Physiological correlates of prolonged sleep deprivation in rats, Science, 1983",
   "Williamson, A. M. and Feyer, A. M., Occupational and Environmental Medicine, 2000",
   "Xie, L. et al., Sleep drives metabolite clearance from the adult brain, Science, 2013",
+  "Miao, A. et al., Brain clearance is reduced during sleep and anesthesia, Nature Neuroscience, 2024",
   "Shokri Kojori, E. et al., PNAS, 2018",
   "Yoo, S. S. et al., The human emotional brain without sleep, Current Biology, 2007",
   "Lugaresi, E. et al., Fatal familial insomnia, New England Journal of Medicine, 1986"

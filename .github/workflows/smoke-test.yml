@@ -3,7 +3,7 @@ name: smoke-test
 on:
   push:
     branches: [main]
-    paths: [src/facts.py, src/make_video.py, src/render.py, src/anim.py, src/sfx.py, "assets/audio/**", tools/quiz_qa.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/worksheet.py, data/worksheet_packs.json, src/check_scripts.py, src/check_quiz.py, src/claims_lint.py, src/learn.py, "scripts/facts_psych/queue/**", "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_de/queue/**", src/piper_tts.py, "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", "scripts/facts_ja/queue/**", src/ja_g2p.py, src/blender3d.py, src/blender_scenes.py, "scripts/motivation_pt/queue/**", data/questions_es.json, data/questions_pt.json, .github/workflows/smoke-test.yml]
+    paths: [src/facts.py, src/clip_source.py, src/guard.py, tools/contact_sheet.py, data/clip_bans.json, src/make_video.py, src/render.py, src/anim.py, src/sfx.py, "assets/audio/**", tools/quiz_qa.py, src/questions.py, src/quiz_formats.py, src/quiz_bank.py, src/flags.py, src/worksheet.py, data/worksheet_packs.json, src/check_scripts.py, src/check_quiz.py, src/claims_lint.py, src/learn.py, "scripts/facts_psych/queue/**", "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_de/queue/**", src/piper_tts.py, "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", "scripts/facts_ja/queue/**", src/ja_g2p.py, src/blender3d.py, src/blender_scenes.py, "scripts/motivation_pt/queue/**", data/questions_es.json, data/questions_pt.json, .github/workflows/smoke-test.yml]
   workflow_dispatch:
 jobs:
   render:

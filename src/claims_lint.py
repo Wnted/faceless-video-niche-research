@@ -13,6 +13,12 @@ RULES = [("invented share", rf"\bonly\s+{N}\s*(?:%|percent\b)"),
          ("invented share", rf"\btop\s+{N}\s*(?:%|percent\b)"),
          ("invented share", rf"{N}\s*(?:%|percent)\s+of\b"),
          ("invented share", rf"\b{N}\s+(?:out of|in)\s+{N}\s+(?:people|adults|viewers|americans)\b"),
+         ("invented share", rf"{N}\s*(?:%|percent)\s+(?:can(?:not|'t)?|fail|pass|miss|get|know|solve|quit|find|spot|score|stop)"),
+         ("invented share", rf"\b(?:only|less than|fewer than|under|over|more than)\s+(?:{N}\s*(?:%|percent\b)|{N}\s+(?:out of|in)\s+{N})"),
+         ("invented share", rf"\b(?:{N}|one)\s+(?:out of|in)\s+(?:{N}|ten|a\s+hundred|a\s+thousand|a\s+million)\s+(?:can(?:not|'t)?|fails?|pass(?:es)?|miss(?:es)?|gets?|knows?|solves?|finds?|spots?)\b"),
+         ("claim about people", r"\b(?:most|few)\s+of\s+(?:you|us|them)\b"),
+         ("claim about people", r"\b(?:doctors|teachers|adults|kids|geniuses|experts)\s+(?:pass|fail|miss|get)\b"),
+         ("unmeasured average", r"\b(?:the\s+)?average\s+(?:score|person|viewer|player)\s+(?:is|gets?|scores?|fails?|misses)\b"),
          ("claim about people", r"\b(?:most|few|no)\s+(?:people|adults|americans|viewers|players|kids|teachers|doctors)\b"),
          ("claim about people", r"\b(?:nobody|no one|everyone|everybody)\s+(?:can|gets?|passes|fails|misses)\b"),
          ("only X can", r"\bonly\s+(?:(?:a|the|true|real|\w+)\s+){0,2}(?:genius(?:es)?|experts?|fans?|readers|americans|kids|foodies|lovers|buffs|people)\b"),
@@ -20,7 +26,7 @@ RULES = [("invented share", rf"\bonly\s+{N}\s*(?:%|percent\b)"),
          ("only X can (es/pt)", r"\bs(?:olo|ó|o)\s+(?:los\s+|os\s+)?g[eéê]nios\b")]
 RX = [(name, re.compile(p, re.I)) for name, p in RULES]
 # modules whose text strings end up in titles, hooks, tags, captions or speech of quiz videos
-CODE = ["make_video.py", "quiz_formats.py", "flags.py", "worksheet.py", "worksheet_long.py", "titles.py", "longform_quiz.py", "render.py"]
+CODE = ["make_video.py", "quiz_formats.py", "flags.py", "worksheet.py", "worksheet_long.py", "titles.py", "longform_quiz.py", "longform.py", "render.py"]
 # Known lines in files another sprint item owns (quiz-longform-rebuild): printed as warnings until that item replaces them.
 # Exact strings only, so a new claim in the same file still fails. Delete an entry once its line is gone.
 PENDING = {"longform_quiz.py": {"Only Geniuses Score 40+", "Can You Beat the Average Score?", "Are You Smarter Than Average?",

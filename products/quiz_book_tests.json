@@ -34,7 +34,7 @@
     ["Lizzie McGuire's little brother?", "Matt", "medium"],
     ["Site where Tom was your friend?", "MySpace", "medium"],
     ["Halo's armored hero?", "Master Chief", "medium"],
-    ["Fairly OddParents' kid?", "Timmy Turner", "hard"],
+    ["Original Fairly OddParents kid?", "Timmy Turner", "hard"],
     ["Zack and Cody's hotel?", "Tipton", "hard"],
     ["Jimmy Neutron's robot dog?", "Goddard", "hard"],
     ["Year the first iPhone came out?", "2007", "hard"],
@@ -242,7 +242,7 @@
   ]},
   {"name": "Inventors", "questions": [
     ["Wright brothers invented the?", "Airplane", "easy"],
-    ["Steve Jobs co-founded what?", "Apple", "easy"],
+    ["Steve Jobs and Steve Wozniak's company?", "Apple", "easy"],
     ["Microsoft co-founder Bill...?", "Gates", "easy"],
     ["Who wrote E = mc²?", "Einstein", "easy"],
     ["Model T car maker Henry...?", "Ford", "easy"],
@@ -258,7 +258,7 @@
     ["Inventor of the web, Tim...?", "Berners-Lee", "hard"],
     ["Inventor of the cotton gin?", "Eli Whitney", "hard"],
     ["Edison was the Wizard of...?", "Menlo Park", "hard"],
-    ["First polio vaccine maker?", "Jonas Salk", "hard"]
+    ["Made the first widely used polio vaccine?", "Jonas Salk", "hard"]
   ]},
   {"name": "Geography", "questions": [
     ["Largest ocean on Earth?", "Pacific", "easy"],
@@ -273,7 +273,7 @@
     ["River that flows through London?", "Thames", "medium"],
     ["Largest hot desert?", "Sahara", "medium"],
     ["Smallest country in the world?", "Vatican City", "medium"],
-    ["Mountain range with Everest?", "Himalayas", "medium"],
+    ["Mountain range that crosses Nepal?", "Himalayas", "medium"],
     ["Strait between Asia and Alaska?", "Bering Strait", "hard"],
     ["Lake Titicaca: Peru and...?", "Bolivia", "hard"],
     ["Deepest ocean trench?", "Mariana Trench", "hard"],
@@ -393,7 +393,7 @@
     ["Element for red fireworks?", "Strontium", "medium"],
     ["Seconds in one hour?", "3,600", "medium"],
     ["Rio's famous New Year beach?", "Copacabana", "medium"],
-    ["Poet who wrote down Auld Lang Syne?", "Robert Burns", "medium"],
+    ["Scottish poet behind the midnight song?", "Robert Burns", "medium"],
     ["Year of the first Times Square ball?", "1907", "hard"],
     ["Year the Gregorian calendar began?", "1582", "hard"],
     ["Element for blue fireworks?", "Copper", "hard"],
@@ -433,11 +433,11 @@
     ["Past tense of 'catch'?", "Caught", "medium"],
     ["Past tense of 'bring'?", "Brought", "medium"],
     ["Plural of 'ox'?", "Oxen", "medium"],
-    ["Silent letter in 'knife'?", "K", "medium"],
+    ["Silent first letter in 'knife'?", "K", "medium"],
     ["Plural of 'crisis'?", "Crises", "hard"],
     ["Plural of 'phenomenon'?", "Phenomena", "hard"],
     ["Past tense of 'seek'?", "Sought", "hard"],
-    ["Word that reads the same backward?", "Palindrome", "hard"],
+    ["Term for a word that reads the same backward?", "Palindrome", "hard"],
     ["Plural of 'criterion'?", "Criteria", "hard"]
   ]},
   {"name": "Ocean", "questions": [
@@ -446,7 +446,7 @@
     ["Arms on an octopus?", "8", "easy"],
     ["Nemo is what kind of fish?", "Clownfish", "easy"],
     ["Ocean between US and Europe?", "Atlantic", "easy"],
-    ["The shark in 'Jaws'?", "Great white", "easy"],
+    ["Shark species in 'Jaws'?", "Great white", "easy"],
     ["Smallest ocean?", "Arctic", "medium"],
     ["What causes most of the tides?", "The Moon", "medium"],
     ["Dory's fish species?", "Blue tang", "medium"],

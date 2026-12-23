@@ -9,7 +9,7 @@ Of the forty men in the first published experiment, twenty-six went all the way.
 
 Milgram ran more than twenty versions. When the experimenter gave his orders by telephone, only about one in five obeyed to the end. When two other "teachers," also actors, refused to go on, few continued.[2]
 
-The usual summary, that two-thirds of us will do anything we are told, does not fit that range. Pooled across all versions the figure was 44 percent.[2] The archives also show that some volunteers doubted the shocks were real. Milgram's result is still disturbing. A better summary might be that people are swayed by who is standing next to them.
+The usual summary, that two-thirds of us will do anything we are told, does not fit that range. Pooled across twenty-one of the versions, 740 people in all, the figure was 44 percent.[2] The archives also show that some volunteers doubted the shocks were real. Milgram's result is still disturbing. A better summary might be that people are swayed by who is standing next to them.
 @refs
 - Milgram, S. Behavioral study of obedience. Journal of Abnormal and Social Psychology 67 (1963): 371-378. | o
 - Haslam, N., Loughnan, S. and Perry, G. Meta-Milgram: an empirical synthesis of the obedience experiments. PLoS ONE 9 (2014): e93927. | o
@@ -69,9 +69,10 @@ Do people who have never seen anything see in their sleep? A Danish team tried t
 
 The people who had been blind from birth reported no pictures. Their dreams were full of sound, touch, smell and taste, more so than the dreams of the sighted. In those who had gone blind later, images remained, but the longer they had been blind, the fewer and duller the pictures were.
 
-In most other ways the dreams were alike, with much the same emotions, friends and strangeness. One difference stood out. Those blind from birth had nightmares in about a quarter of their dreams, compared with about 6 percent for the sighted. Many were about ordinary dangers, such as being hit by a car or losing a guide dog. The researchers suggest that nightmares may be a rehearsal for threats, and that a person who cannot see meets more of them in a day. With only eleven people in the group, that remains a guess.
+In most other ways the dreams were alike, with much the same emotions, friends and strangeness. One difference stood out. Those blind from birth had nightmares in about a quarter of their dreams, compared with about 6 percent for the sighted. Many were about ordinary dangers, such as being hit by a car or losing a guide dog. The researchers suggest that nightmares may be a rehearsal for threats, and that a person who cannot see meets more of them in a day. With only eleven people in the group, that remains a guess. The missing pictures are open to question too. When another team read 180 dream reports from seven people blind from birth, in 2023, they did find some visual images in them.[2]
 @refs
 - Meaidi, A., et al. The sensory construction of dreams and nightmare frequency in congenitally blind and late blind individuals. Sleep Medicine 15 (2014): 586-595. | o
+- Kang, J., et al. Mental imagery in dreams of congenitally blind people. Brain Sciences 13 (2023): 1394. | o
 
 @@ dunning-kruger | Too Unskilled to Know It
 @index Dunning-Kruger effect; Kruger, Justin; overconfidence =above average
@@ -146,7 +147,7 @@ Looking feels like seeing everything. In fact attention picks out what it was to
 
 @@ costly-placebo | The Expensive Sugar Pill
 @index placebo effect =sugar pill; prices
-In 2008 eighty-two volunteers received a series of mild electric shocks on the wrist, took a new painkiller and then had the shocks again. A brochure told half of them that the pill cost $2.50 a dose. The other half read that the price had been cut to 10 cents, with no reason given.
+In a study published in 2008, eighty-two volunteers received a series of electric shocks on the wrist, going up to the strongest that each of them could tolerate. They took what they were told was a new painkiller and then had the shocks again. A brochure told half of them that the pill cost $2.50 a dose. The other half read that the price had been cut to 10 cents, with no reason given.
 
 Every pill was a sugar pill. Of the people with the expensive one, 85 percent reported less pain afterward. With the cheap one it was 61 percent.[1]
 
@@ -185,13 +186,14 @@ These were test cases, and nobody went to prison because of the dice. But first 
 @index sleep and colds =cold; common cold
 It is hard to prove that tired people catch more colds, since tired people may also have small children, long hours and crowded trains. So researchers in Pittsburgh took the direct approach. They measured the sleep of 164 healthy adults for a week, using a device worn on the wrist. Then they put a cold virus up everyone's nose and kept them in a hotel for five days to see who fell ill.
 
-People who had been sleeping less than six hours a night were more than four times as likely to develop a cold as those who slept more than seven.[1] The link held after the researchers allowed for age, stress, smoking and the season. Between six and seven hours there was no clear difference.
+The odds of developing a cold were more than four times as high for people who had been sleeping less than six hours a night as for those who slept more than seven.[1] The lead author put it more plainly on the radio: about 39 percent of those who slept six hours or less caught one, against 18 percent of those who slept longer.[2] The link held after the researchers allowed for age, stress, smoking and the season. Between six and seven hours there was no clear difference.
 
 The size of the effect is less certain than it sounds. Only a small number of people were very short sleepers, so the true figure could be much lower or higher. And the study measured how people normally slept, without changing it, so something else about them might be part of the cause.
 
 As advice, though, it is hard to beat. You cannot avoid every virus on the bus. You may have some say over what your body is like when it meets one.
 @refs
 - Prather, A. A., et al. Behaviorally assessed sleep and susceptibility to the common cold. Sleep 38 (2015): 1353-1359. | o
+- NPR, September 1, 2015. Aim for at least 7 hours of sleep nightly to fend off a cold. | m
 
 @@ bystander | Will Anybody Help?
 @index bystander effect; Darley, John; Latané, Bibb
@@ -224,7 +226,7 @@ People describe being left out in the language of injury. They talk of hurt feel
 
 Volunteers in a brain scanner played a simple computer game, tossing a ball with two other players. After a while the others stopped throwing it to them. The other players were in fact a program. While people were being left out, a region called the anterior cingulate cortex became more active, and it is also active when people are in physical pain. The more upset they said they were, the stronger the response.[1]
 
-In 2010 another team gave sixty-two students either acetaminophen, the painkiller in Tylenol, or a dummy pill every day for three weeks. The ones on the painkiller reported fewer hurt feelings.[2]
+In 2010 another team gave either acetaminophen, the painkiller in Tylenol, or a dummy pill to sixty-two students every day for three weeks. The ones on the painkiller reported fewer hurt feelings.[2]
 
 That is suggestive, and it is not proof that the two kinds of pain are one. The brain region in question responds to many things, including surprise and conflict, and a 2014 study found that the detailed patterns for rejection and for physical pain can be told apart.[3] Nobody recommends pills for a bad breakup. But a child who says that being left out hurts is not exaggerating.
 @refs
@@ -236,7 +238,7 @@ That is suggestive, and it is not proof that the two kinds of pain are one. The 
 @index Barnum effect; Forer, Bertram; horoscopes
 You have a great need for other people to like and admire you. You tend to be critical of yourself. At times you have serious doubts about whether you have made the right decision.
 
-Does that sound like you? In 1948 the psychologist Bertram Forer gave his students a personality test and, a week later, handed each of them a written result. He asked them to rate how well it described them, from 0 to 5. The average was 4.26. Then he had one student read hers aloud. They had all been given the same page, and Forer had taken much of it from a book on astrology.[1]
+Does that sound like you? In 1948 the psychologist Bertram Forer gave his students a personality test and, a week later, handed each of them a written result. He asked them to rate how well it described them, from 0 to 5. The average was 4.26. Only afterward did they learn that they had all been given the same page. Forer had taken much of it from a book on astrology.[1]
 
 It works because the statements are true of nearly everybody while sounding as if they were chosen for you. Being mildly flattering helps, and so does the feeling that an expert wrote it. Repeats of the demonstration have given similar scores for decades.
 
@@ -315,7 +317,7 @@ So there are two practical remedies. Ask how long this kind of thing took last t
 @index placebo effect, open-label =placebo; Kaptchuk, Ted; irritable bowel syndrome
 Everyone knows how a placebo works. The patient believes that it is real medicine, and the belief does the rest. So what happens if you tell the truth?
 
-In 2010 Ted Kaptchuk and his colleagues in Boston recruited eighty patients with irritable bowel syndrome and gave about half of them a bottle labeled "placebo pills." They explained that the pills contained nothing active, like sugar pills, and that they had been shown in studies to help some people through self-healing processes. The other patients got the same amount of attention and no pills.
+In a study published in 2010, Ted Kaptchuk and his colleagues in Boston recruited eighty patients with irritable bowel syndrome and gave about half of them a bottle labeled "placebo pills." They explained that the pills contained nothing active, like sugar pills, and that they had been shown in studies to help some people through self-healing processes. The other patients got the same amount of attention and no pills.
 
 Three weeks later 59 percent of the pill takers said that they had adequate relief, against 35 percent of the others.[1]
 

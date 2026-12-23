@@ -266,9 +266,13 @@ def fit_pair(wrong, right, max_w=720, gap=40):
 
 def fake_row(qs):
     """The one row (around Q5-6) where the pen first writes the common wrong answer, crosses it out and corrects it
-    (fake-viewer panel: mid-video pattern break). None if no question there has a "wrong" field."""
+    (fake-viewer panel: mid-video pattern break). None if no question there has a "wrong" field. Never a wrong answer that is
+    another row's right answer: writing "Nathan" on row 5 gave away "Prophet who confronted David?" on row 10."""
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", str(s).lower())
     for j in (4, 5, 3, 6):
-        if j < len(qs) and str(qs[j].get("wrong") or "").strip() and qs[j]["wrong"].strip().lower() != qs[j]["a"].lower():
+        wrong = norm(qs[j].get("wrong") or "") if j < len(qs) else ""
+        others = set() if j < len(qs) and str(qs[j]["a"]).upper().startswith(("REAL", "FAKE")) else {norm(q["a"]) for q in qs}
+        if wrong and wrong != norm(qs[j]["a"]) and wrong not in others:
             return j
     return None
 
@@ -799,7 +803,7 @@ def meta(pack, title, qs):
     desc = (f"{title}: 10 {pack['name']} questions, easy to hard, the whole worksheet on one screen. "
             "Pause, write your answers, then check them. Comment your score!\n\n"
             f"#quiz #{tag} #trivia #shorts")
-    cap = f"{title} Comment your score 👇 #quiz #{tag} #fyp"
+    cap = f"{title if title[-1] in '.!?' else title + '.'} Comment your score 👇 #quiz #{tag} #fyp"
     tags = ["quiz", f"{pack['name'].lower()} quiz", "trivia", "general knowledge", "test yourself", "shorts"]
     return f"{title} 📝"[:100], desc, cap, tags
 

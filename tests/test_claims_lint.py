@@ -1,7 +1,9 @@
 """claims_lint (no invented statistics), and the quiz Shorts rules of 2026-12-23: flag rounds, titles, decoys, clues."""
 import json, random, re, sys
 from pathlib import Path
+import numpy as np
 import pytest
+from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import claims_lint as CL, check_quiz as CQ, flags as F, learn, make_video as MV, quiz_bank as B, quiz_formats as QF
@@ -10,9 +12,12 @@ import worksheet as WS, worksheet_long as WL
 BAD = ["Only 1% Can Pass This Quiz", "only 3 % get this", "Most people stop at number 6", "90% of adults fail this", "Top 1% only",
        "Only {n}% Get This", "9 out of 10 people miss this", "Only geniuses get all 5", "Only true Disney fans get 10/10",
        "Only true Christmas experts can pass", "Are you smarter than average?", "Can You Beat the Average Score?", "Most Adults Fail This Quiz",
-       "Nobody gets 10/10", "Solo los genios aciertan las 5", "Só gênios acertam as 5", "Top 5 percent quiz"]
+       "Nobody gets 10/10", "Solo los genios aciertan las 5", "Só gênios acertam as 5", "Top 5 percent quiz",
+       "99% fail this", "Only 1 in 10 can pass", "1 out of 100 can do it", "Less than 5% pass", "Most of you fail", "Doctors Pass This Quiz. Can You?",
+       "Average score is 6"]
 GOOD = ["Can you get 10/10?", "8 or more is a great score", "Round 4 is the hardest", "10 Capitals, Easy to Hard: Your Score?",
-        "Are You a True Foodie? Prove It", "How many can you get?", "Can You Name These Bible Kings and Prophets?"]
+        "Are You a True Foodie? Prove It", "How many can you get?", "How Well Do You Know the Bible Kings and Prophets?", "All 10 in 60 seconds",
+        "1 in 4 flags is wrong. Which one?", "Only one flag is fake"]
 
 
 @pytest.fixture(autouse=True)
@@ -72,6 +77,63 @@ def test_200_flag_videos(monkeypatch, tmp_path):
             pos = F.odd_pos(cols, rows, rng)
             assert 0 < pos % cols < cols - 1 and pos < cols * rows, (seed, pos, cols)
     assert shades and not [s for s in shades if s and re.search(r"\bwhite\b", s, re.I)]
+
+
+def test_flag_colours_are_the_flags_own():
+    """"The black is the wrong shade" was shown for France (navy) and "green and light blue" for Saudi Arabia (no light blue)."""
+    import colorsys
+    assert set(F.FLAG_COLORS) == set(F.NAMES)
+    hue = {"red": (335, 16), "maroon": (330, 350), "orange": (17, 36), "yellow": (38, 62), "green": (80, 175), "blue": (195, 255), "light blue": (190, 212)}
+    for code, cols in F.FLAG_COLORS.items():
+        im = Image.open(F.FL / f"{code}.png").convert("RGB"); n = im.width * im.height
+        flat = {rgb: k / n for k, rgb in im.getcolors(1 << 24)}
+        assert not [c for c, s in flat.items() if s > 0.05 and c not in cols.values()], code  # every big area is in the list
+        for name, rgb in cols.items():
+            assert flat.get(rgb, 0) > 0.005, (code, name)  # a flat area of the real flag, not a blurred edge
+            h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in rgb)); h *= 360
+            if name == "white": assert s < 0.05 and v > 0.9, code
+            elif name == "black": assert v < 0.2, code
+            else:
+                lo, hi = hue[name]; assert (lo <= h <= hi) if lo < hi else (h >= lo or h <= hi), (code, name, h)
+    assert "black" not in F.FLAG_COLORS["fr"] and "light blue" not in F.FLAG_COLORS["fi"]
+
+
+def test_reveal_line_names_only_colours_the_flag_has():
+    n = 0
+    for code in F.NAMES:
+        for kind in ("swap", "shade", "missing"):
+            for seed in range(6):
+                img, detail = F.alter(code, kind, random.Random(seed))
+                if img is None: continue
+                n += 1; m = re.fullmatch(r"The (.+?)(?: and (.+?) are swapped| is the wrong shade| (?:part|detail) is missing)\.", detail)
+                assert m and all(c in F.FLAG_COLORS[code] for c in m.groups() if c), (code, detail)
+                if kind == "swap":  # the picture really shows it: the two biggest-area colours trade places
+                    a, b = (F.FLAG_COLORS[code][c] for c in m.groups()); src, out = np.asarray(F.load(code, img.size)), np.asarray(img)
+                    at = (src == a).all(2)
+                    assert at.any() and np.abs(out[at].astype(int) - b).max(1).mean() < 25, (code, detail)
+    assert n > 500
+
+
+def test_fake_out_never_writes_another_rows_answer():
+    qs = [{"q": str(i), "a": f"A{i}"} for i in range(10)]
+    qs[4]["wrong"], qs[5]["wrong"] = "a9", "Nope"
+    assert WS.fake_row(qs) == 5
+    for p in WS.load_packs():
+        for seed in range(30):
+            q = WS.pick_questions(p, random.Random(seed)); j = WS.fake_row(q)
+            if j is not None and not q[j]["a"].startswith(("REAL", "FAKE")):
+                assert q[j]["wrong"].lower() not in {x["a"].lower() for x in q}, (p["id"], seed)
+
+
+def test_captions_are_full_sentences():
+    q = {"cat": "Movies", "thing": "baby animals"}; rng = random.Random(1)
+    assert MV.ended("Round 4 is the hardest") == "Round 4 is the hardest." and MV.ended("All 4?") == "All 4?"
+    for fmt in QF.FORMATS:
+        for h in QF.HOOKS[fmt]:
+            cap = MV.format_meta(fmt, h.format(n=4, k=4), "Science", [q] * 4, rng)[2]
+            assert re.search(r"[.!?] (Comment|How|Which)", cap), cap
+    pack = WS.load_packs()[0]
+    assert "hardest. Comment" in WS.meta(pack, "Number 6 is the hardest", [])[2]
 
 
 def _words(title): return re.findall(r"[a-z0-9]+", title.lower())

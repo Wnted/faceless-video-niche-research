@@ -19,7 +19,7 @@ Claude may click through Google Cloud / YouTube for him only with his explicit O
 - **TikTok**: `src/tiktok.py` inbox mode; waiting on TikTok developer app.
 
 ## Scheduled cloud tasks (Claude, RemoteTrigger)
-- `trig_01Vo6Wko91F3T9xyYsouCfJ9` "Weekly script writer (facts + motivation)": Sun 18:00 Europe/Copenhagen, Sonnet, repo as source, no connectors; per channel skips if queue ≥30, uses `python src/check_scripts.py --channel <ch> [--titles]`. First run 2026-12-20.
+- `trig_01Vo6Wko91F3T9xyYsouCfJ9` "Weekly script writer (facts + motivation)": Sun 18:00 local time, Sonnet, repo as source, no connectors; per channel skips if queue ≥30, uses `python src/check_scripts.py --channel <ch> [--titles]`. First run 2026-12-20.
 - `trig_01M4he2kuaU2pMa4au1pb48D` weekly research review: **Mon 11:12 UTC**; also fixes failed Actions runs. Has no repo source (uses add_repo); check its first run.
 
 ## Quota (10k units/day/project, upload = 1600)
