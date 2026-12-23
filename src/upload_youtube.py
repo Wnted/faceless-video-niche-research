@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # longform-explained.yml sets only YT_TOKEN_CHANNEL=facts: record it as facts_long, never in quiz's state/videos.json
 CH = os.environ.get("CHANNEL") or (os.environ["YT_TOKEN_CHANNEL"] + "_long" if os.environ.get("YT_TOKEN_CHANNEL") else "quiz")
 VIDS = ROOT / "state" / ("videos.json" if CH == "quiz" else f"videos_{CH}.json")
+CHAPTER = re.compile(r"^\d{1,2}:\d{2}(:\d{2})? ", re.M)
 
 
 def slot_bucket(t):
@@ -44,7 +45,6 @@ def credentials():
 
 
 DESC_BYTES, TAG_CHARS = 5000, 500  # YouTube answers 400 above these, and the same script would then fail again on every run
-CHAPTER = re.compile(r"^\d{1,2}:\d{2}(:\d{2})? ", re.M)
 SAME_TITLE_H = 240  # a script made again after a lost state has the same title; the next long-form cron is up to 4 days later
 
 
