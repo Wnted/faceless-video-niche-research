@@ -6,7 +6,7 @@ Cheap to render: the page (paper, questions, highlight version) is drawn once; t
 11 cached base pages; per frame only the current row's highlight, the writing, the ring, the score and the pen are
 pasted. Audio reuses render.master_audio (voice chain, sidechain-ducked bed, 2-pass loudnorm).
 """
-import json, math, random, subprocess, tempfile, time
+import json, math, random, re, subprocess, tempfile, time
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -23,6 +23,7 @@ ROW_Y0, ROW_H = 352, 123
 PAPER_COL, INK, BLUE_INK, RED_INK = (253, 251, 245), (22, 27, 52), (28, 70, 190), (214, 36, 36)
 RULE, MARGIN, HILITE = (186, 208, 236), (240, 150, 150), (255, 233, 64)
 TITLE_CX, SCORE_X0 = 458, 725  # title centre; left edge of the printed "SCORE:" (right-aligned at 835)
+TITLE_W = 700  # widest title line: ends left of the red counter circle (x 826, 819 at its pop)
 NUM_X, Q_X, Q_MAXW, ANS_X, TICK_X = 92, 140, 740, 172, 972  # question text ends by x 880 (ring / tick column)
 # v1.1 (fake-viewer panel): think time by difficulty (easy rows go fast, the slow part is where it is hard)
 THINK = {"easy": 3.6, "medium": 4.4, "hard": 5.4}      # minimum think time from the question's first frame
@@ -204,7 +205,7 @@ def page(title, qs, highlight=False, loop="off"):  # sets page.title_bottom (y) 
         d.line((x0 + 20, row_y(j) - 1, x1 - 20, row_y(j) - 1), fill=RULE, width=3)
     d.line((x0 + 92, y0 + 22, x0 + 92, y1 - 22), fill=MARGIN, width=3)
     # title (2 lines max, left of the score circle)
-    f, lines = R.wrap(d, title.upper(), "Black", 62, 760, 2, min_size=44)
+    f, lines = R.wrap(d, title.upper(), "Black", 62, TITLE_W, 2, min_size=44)
     ty = 232 - (len(lines) - 1) * f.size * 0.58
     for k, ln in enumerate(lines):
         d.text((TITLE_CX, ty + k * f.size * 1.12), ln, font=f, fill=INK, anchor="mm")
@@ -629,7 +630,7 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
         # red circle: question counter, "?/10" at the end (the viewer's own score)
         cur = f"Q{sg['i'] + 1}" if kind in ("q", "reveal") else "?"
         sc_pop = 1.0
-        if kind == "q": sc_pop = 1 + 0.2 * (1 - A.ease_out_cubic(A.prog(lt, 0, 0.3)))
+        if kind == "q": sc_pop = 1 + 0.06 * (1 - A.ease_out_cubic(A.prog(lt, 0, 0.3)))
         if kind == "end": sc_pop = 1 + 0.25 * math.sin(math.pi * A.prog(lt, 0.0, 0.5))
         sprites = [A.Sprite(score_img(cur, n), 930, 212, scale=sc_pop)]
         if srow is not None:  # real_test stamp, pulses as the pen arrives on row 10
@@ -683,6 +684,12 @@ def load_packs():
     return json.loads(PACKS.read_text())["packs"]
 
 
+def gives_away(a, b):
+    """True when one question prints the other's answer (all 10 are on screen at once): "Vitamin skin makes?" / "Skin"."""
+    norm = lambda s: re.sub(r"[^a-z0-9 ]", "", str(s).lower())
+    return any(len(norm(x["a"])) > 2 and re.search(rf"\b{re.escape(norm(x['a']))}s?\b", norm(y["q"])) for x, y in ((a, b), (b, a)))
+
+
 def pick_questions(pack, rng, n=N_Q):
     """10 questions easy -> hard: 3 easy, 4 medium, 3 hard (fewer of a level = filled from the neighbours)."""
     by = {d: [q for q in pack["questions"] if q.get("difficulty") == d] for d in ("easy", "medium", "hard")}
@@ -690,9 +697,11 @@ def pick_questions(pack, rng, n=N_Q):
     want = {"easy": 3, "medium": 4, "hard": 3}
     out = []
     for d in ("easy", "medium", "hard"):
-        out += by[d][: want[d]]
+        for q in by[d]:
+            if sum(x.get("difficulty") == d for x in out) < want[d] and not any(gives_away(q, x) for x in out): out.append(q)
     rest = [q for d in ("easy", "medium", "hard") for q in by[d] if q not in out]
-    out += rest[: n - len(out)]
+    rest.sort(key=lambda q: any(gives_away(q, x) for x in out))  # stable: leaking ones only when nothing else is left
+    out += rest[: max(0, n - len(out))]
     out = out[:n]
     if pack.get("balance"): out = _balance(pack, out, rng)
     order = {"easy": 0, "medium": 1, "hard": 2}

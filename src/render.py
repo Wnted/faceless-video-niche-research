@@ -447,7 +447,7 @@ class Scene:
             im.alpha_composite(badge, (int(cx - 42), int(cy - 42)))
             text_layer(im, (cx, cy), "ABCD"[k % 4], font("Black", 50), (255, 255, 255))
             d = ImageDraw.Draw(im)
-            f, lines = wrap(d, text, "Black", 70, w - 260, 1, min_size=44)  # text stops before the reveal check mark
+            f, lines = wrap(d, text, "Black", 70, w - 310, 1, min_size=44)  # text stops before the reveal check mark
             text_layer(im, (20 + 140, cy), lines[0] if len(lines) == 1 else text, f, (255, 255, 255), anchor="lm", shadow=3)
             return im
         return cached(("opt", k, text, col, w, h), make)

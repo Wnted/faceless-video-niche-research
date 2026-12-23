@@ -896,13 +896,13 @@
      "wrong": "Lungs"
     },
     {
-     "q": "Which organ has a cornea?",
-     "a": "Eye",
+     "q": "Chambers in the human heart?",
+     "a": "4",
      "difficulty": "medium",
-     "wrong": "Ear"
+     "wrong": "2"
     },
     {
-     "q": "Vitamin skin makes in sunlight?",
+     "q": "Vitamin you make in sunlight?",
      "a": "Vitamin D",
      "difficulty": "medium",
      "wrong": "Vitamin C"

@@ -329,12 +329,13 @@ class CluesScene(R.Scene):
             on = text is not None
             im = R.panel(960, self.ROW_H, (255, 255, 255) if on else (24, 28, 66), radius=36, grad=False,
                          outline=None if on else (255, 255, 255, 60), shadow=0.5 if on else 0.3)
-            b = R.pill(f"CLUE {k + 1}", 38, self.acc if on else (70, 76, 120), R.INK if on else (170, 176, 210), padx=22, h=62)
-            im.alpha_composite(b, (20 + 26, 20 + 20))
+            b = R.pill(f"CLUE {k + 1}", 38, self.acc if on else (70, 76, 120), R.INK if on else (170, 176, 210), padx=22, h=56)
+            im.alpha_composite(b, (20 + 24, 20 + 12))
             d = ImageDraw.Draw(im)
             if on:
                 f, lines = R.wrap(d, text, "Black", 66, 960 - 90, 2, min_size=48)
-                lh = f.size * 1.14; y0 = 20 + 90 + (self.ROW_H - 105) / 2 - lh * (len(lines) - 1) / 2
+                if len(lines) > 1: f, lines = R.wrap(d, text, "Black", 58, 960 - 90, 2, min_size=48)  # clear of the "CLUE 1" pill
+                lh = f.size * 1.1; y0 = 20 + 84 + (self.ROW_H - 100) / 2 - lh * (len(lines) - 1) / 2
                 for j, l in enumerate(lines): R.text_layer(im, (im.width / 2, y0 + j * lh), l, f, R.INK)
             else:
                 R.text_layer(im, (im.width / 2, 20 + 90 + (self.ROW_H - 105) / 2), "?", R.font("Black", 96), (120, 128, 175))

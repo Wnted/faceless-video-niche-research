@@ -144,6 +144,18 @@ def test_title_underline_stays_clear_of_the_score():
             WS.page(t, p["questions"][:10])
             x, w = WS.underline_box(WS.page.title_w)
             assert w > 100 and x + w <= WS.SCORE_X0 - 10, t
+            assert WS.TITLE_CX + WS.page.title_w / 2 <= 815, t  # left of the red counter circle
+
+
+def test_worksheet_rows_never_print_another_rows_answer():
+    """All 10 rows are visible at once, so "Vitamin skin makes in sunlight?" gave away "Largest organ? Skin"."""
+    assert WS.gives_away({"q": "Largest organ?", "a": "Skin"}, {"q": "Vitamin skin makes?", "a": "Vitamin D"})
+    for p in WS.load_packs():
+        for seed in range(30):
+            qs = WS.pick_questions(p, random.Random(seed))
+            assert len(qs) == 10
+            leaks = [(a["q"], b["q"]) for i, a in enumerate(qs) for b in qs[i + 1:] if WS.gives_away(a, b)]
+            assert not leaks, (p["id"], seed, leaks)
 
 
 def test_shorts_end_without_channel_pointer():
