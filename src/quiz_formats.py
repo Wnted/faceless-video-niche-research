@@ -483,6 +483,13 @@ FAKE_KINDS = {"swap": "The colors are swapped.", "vflip": "It's upside down.", "
               "missing": "A detail is missing."}  # no "shade": nobody can judge a tint without the real flag next to it (odd_flags still has it)
 
 
+# Changes that end on another real flag (too close in colour for the pixel check) or that nobody can see at tile size.
+UNFAIR_FAKES = {(c, k) for c in ("id", "sg", "mc") for k in ("vflip", "swap")} | {  # white over red: the flag of Poland
+    ("is", "swap"), ("no", "swap"),  # each turns into the other one
+    ("ph", "vflip"), ("ph", "swap"),  # red on top: the Philippines' own flag in time of war
+}
+
+
 def fakeflag_questions(n, rng):
     import flags as F
     recent = json.loads(F.RECENT.read_text()) if F.RECENT.exists() else []
@@ -497,7 +504,7 @@ def fakeflag_questions(n, rng):
         fake = codes[0]
         fresh = [k for k in FAKE_KINDS if kinds_used.count(k) < 1] or list(FAKE_KINDS)  # panel: "every fake is swapped"
         kind = rng.choice(fresh)
-        if fake in ("id", "sg", "mc") and kind in ("vflip", "swap"): continue  # white over red is the real flag of Poland
+        if (fake, kind) in UNFAIR_FAKES or (fake, kind) in F.TOO_HARD: continue
         img, detail = F.alter(fake, kind, rng)
         if img is None: continue
         diff = F._diff(F.load(fake, img.size), img)
