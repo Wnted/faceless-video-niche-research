@@ -364,15 +364,16 @@ def grade(p, bloom=.35, sat=1.12, vig=.16):   # glow around bright things, a lit
     ImageEnhance.Color(Image.fromarray((np.clip(a, 0, 1) * 255).astype("uint8"))).enhance(sat).save(p)
 
 
-def caption(p, words, y=1010, size=104, hot=None, hot_color="#ffd23c", cx=520):
-    """One to three words in the round font, white with a dark edge; the word in `hot` is bigger and coloured."""
+def caption(p, words, y=1375, size=104, hot=None, hot_color="#ffd23c", cx=520, swear=None):
+    """One to three words in the round font, white with a dark edge; the word in `hot` is bigger and coloured, the one in `swear` red, in capitals, bigger still and tilted."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
-    im = Image.open(p).convert("RGBA"); k = im.width / 1080; F = lambda s: (lambda f: (f.set_variation_by_axes([800]), f)[1])(ImageFont.truetype(str(FONTS / "Baloo2-Variable.ttf"), int(s * k)))
-    ws = [(w, F(size * (1.28 if w == hot else 1)), hot_color if w == hot else "#ffffff") for w in words.split()]; gap = size * .24 * k; L = [f.getlength(w) for w, f, _ in ws]; x = cx * k - (sum(L) + gap * (len(L) - 1)) / 2
-    lay = Image.new("RGBA", im.size); sh = Image.new("RGBA", im.size)
-    for (w, f, c), l in zip(ws, L):
-        ImageDraw.Draw(sh).text((x, y * k + 9 * k), w, font=f, fill="#000000", anchor="ls", stroke_width=int(13 * k), stroke_fill="#000000"); ImageDraw.Draw(lay).text((x, y * k), w, font=f, fill=c, anchor="ls", stroke_width=int(10 * k), stroke_fill="#1a1024"); x += l + gap
-    sh = sh.filter(ImageFilter.GaussianBlur(9 * k)); sh.putalpha(sh.getchannel("A").point(lambda v: int(v * .55))); Image.alpha_composite(Image.alpha_composite(im, sh), lay).convert("RGB").save(p)
+    im = Image.open(p).convert("RGBA"); k = im.width / 1080; F = lambda s: (lambda f: (f.set_variation_by_axes([800]), f)[1])(ImageFont.truetype(str(FONTS / "Baloo2-Variable.ttf"), int(s * k))); W = []
+    for w in words.split():   # every word is its own little picture, so one of them can be tilted
+        bad = w == swear; f = F(size * (1.50 if bad else 1.28 if w == hot else 1)); t = w.upper() if bad else w; c = "#ff2338" if bad else hot_color if w == hot else "#ffffff"; m = int(40 * k); l = f.getlength(t); q = Image.new("RGBA", (int(l) + 2 * m, int(size * 2.4 * k))); by = int(size * 1.6 * k)
+        ImageDraw.Draw(q).text((m, by), t, font=f, fill=c, anchor="ls", stroke_width=int(10 * k), stroke_fill="#1a1024"); W.append((q.rotate(4.5, Image.BICUBIC, center=(q.width / 2, by)) if bad else q, l, m, by))
+    gap = size * .24 * k; x = cx * k - (sum(w[1] for w in W) + gap * (len(W) - 1)) / 2; lay = Image.new("RGBA", im.size)
+    for q, l, m, by in W: lay.alpha_composite(q, (max(0, int(x - m)), max(0, int(y * k - by)))); x += l + gap
+    sh = Image.new("RGBA", im.size); sh.paste((0, 0, 0, 150), (0, int(9 * k)), lay.getchannel("A").point(lambda v: v * 150 // 255)); sh = sh.filter(ImageFilter.GaussianBlur(9 * k)); Image.alpha_composite(Image.alpha_composite(im, sh), lay).convert("RGB").save(p)
 
 
 # ---------------------------------------------------------------- pictures of one character
@@ -390,15 +391,15 @@ def sheet(out, d, back="#101018"):
     p = Image.new("RGB", (540, 540), "white"); s = silhouette(d / "clear.png"); p.paste(s, ((540 - s.width) // 2, (540 - s.height) // 2)); im.paste(p, (g + 1650, g + 970)); im.save(out)
 
 
-def run(shots, name):
+def run(shots, name, big=("frame", "face"), final=sheet):
     """python src/series_X.py --out DIR [--only frame,face] [--scale .4] [--samples 16]. Each shot sets its own scene and gives (width, height, options)."""
     import argparse; a = argparse.ArgumentParser(); a.add_argument("--out", required=True); a.add_argument("--only", default=""); a.add_argument("--scale", type=float, default=1); a.add_argument("--samples", type=int, default=0); a = a.parse_args()
     d = Path(a.out); tmp = d / f"parts-{name}"; tmp.mkdir(parents=True, exist_ok=True); only = a.only.split(",") if a.only else list(shots) + ["sheet"]
     for k, f in shots.items():
         if k not in only: continue
-        reset(); t = time.time(); w, h, o = f(); print(f"BUILD {name} {k} {time.time() - t:.0f}s", flush=True); cp = o.pop("caption", None); big = k in ("frame", "face"); p = d / f"{name}-{k}.png" if big else tmp / f"{k}.png"
-        o.setdefault("samples", 20 if big else 24)
+        reset(); t = time.time(); w, h, o = f(); print(f"BUILD {name} {k} {time.time() - t:.0f}s", flush=True); cp = o.pop("caption", None); top = k in big; p = d / f"{name}-{k}.png" if top else tmp / f"{k}.png"
+        o.setdefault("samples", 20 if top else 24)
         if a.samples: o["samples"] = a.samples
         render(p, w, h, scale=a.scale, **o)
         if cp: caption(p, **cp)
-    if "sheet" in only: sheet(d / f"{name}-sheet.png", tmp)
+    if "sheet" in only: final(d / f"{name}-sheet.png", tmp)
