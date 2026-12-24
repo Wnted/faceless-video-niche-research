@@ -6,7 +6,7 @@ subject in the middle ~580 px, the part that style shows. Sources, all free to u
   space     Saturn from Cassini, NASA/JPL/Space Science Institute, PIA06193
   geography Blue Marble 2012, NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring, GSFC_20171208_Archive_e001386
   all the others   Noto Emoji drawings (Google, Apache 2.0)
-Usage: python tools/make_quiz_theme_art.py <download dir>   (downloads what is missing, then draws)
+Usage: python tools/make_quiz_theme_art.py <download dir> [slug ...]   (downloads what is missing, then draws; no slug = all)
 """
 import subprocess, sys
 from pathlib import Path
@@ -25,7 +25,8 @@ DRAWN = {"body": ("1fac0", (32, 70, 150), (8, 16, 60)), "history": ("1f5ff", (21
          "inventions": ("1f4a1", (70, 40, 160), (18, 8, 60)), "bible": ("1f54a", (40, 90, 170), (10, 24, 70)),
          "food": ("1f354", (200, 50, 50), (80, 10, 20)), "music": ("1f3b8", (20, 130, 140), (5, 40, 60)),
          "screen": ("1f37f", (50, 50, 80), (10, 10, 24)), "sports": ("1f3c6", (20, 120, 70), (4, 44, 28)),
-         "everyday": ("1f511", (150, 50, 130), (50, 10, 50))}
+         "everyday": ("1f511", (150, 50, 130), (50, 10, 50)), "bibleeasy": ("26f5", (20, 120, 150), (6, 34, 66)),
+         "biblepeople": ("1f451", (110, 50, 150), (32, 10, 64)), "biblehard": ("1f525", (60, 60, 90), (14, 12, 30))}
 
 
 def get(url, path):
@@ -58,12 +59,14 @@ def drawn(emoji, top, bottom, at, size):
 
 
 if __name__ == "__main__":
-    tmp = Path(sys.argv[1]); tmp.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
+    tmp, only = Path(sys.argv[1]), sys.argv[2:]; tmp.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
     for slug, (nid, cx, cy, share) in PHOTOS.items():
+        if only and slug not in only: continue
         src = get(NASA.format(nid), tmp / f"{nid}.jpg")
         photo(src, cx, cy, share, *FRAME[slug], mirror=slug == "animals").save(OUT / f"{slug}_frame.jpg", quality=90)
         photo(src, cx, cy, share, (640, 360), 1.0 if slug != "space" else 0.8).save(OUT / f"{slug}_portrait.jpg", quality=90)
     for slug, (code, top, bottom) in DRAWN.items():
+        if only and slug not in only: continue
         e = get(NOTO.format(code), tmp / f"emoji_u{code}.png")
         drawn(e, top, bottom, (1040, 230), 420).save(OUT / f"{slug}_frame.jpg", quality=90)
         drawn(e, top, bottom, (640, 360), 540).save(OUT / f"{slug}_portrait.jpg", quality=90)
