@@ -1,0 +1,502 @@
+{
+ "biblehard-01": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 37:28: Midianites who were merchants passed by, and they drew and lifted up Joseph out of the pit, and sold Joseph to the Ishmaelites for twenty pieces of silver. The merchants brought Joseph into Egypt. | Why line, genesis 37:25: They sat down to eat bread, and they lifted up their eyes and looked, and saw a caravan of Ishmaelites was coming from Gilead, with their camels bearing spices and balm and myrrh, going to carry it down to Egypt.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "4851ea14de09",
+  "date": "2026-12-24",
+  "q": "For how many pieces of silver was Joseph sold?"
+ },
+ "biblehard-02": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "evidence": "World English Bible, exodus 16:13: In the evening, quail came up and covered the camp; and in the morning the dew lay around the camp. | Why line, exodus 16:13-15: quail came up and covered the camp; and in the morning the dew lay around the camp. ... small as the frost on the ground.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "99f038a98918",
+  "date": "2026-12-24",
+  "q": "Which birds covered the camp in the desert one evening?"
+ },
+ "biblehard-03": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+  "evidence": "World English Bible, 1kings 5:6: Now therefore command that cedar trees be cut for me out of Lebanon. My servants will be with your servants; and I will give you wages for your servants according to all that you say. For you know that there is nobody among us who knows how to cut timber like the Sidonians.” | Why line, 1kings 5:9-11: My servants will bring them down from Lebanon to the sea. ... So Hiram gave Solomon cedar timber and cypress timber according to all his desire. ... Solomon gave Hiram twenty thousand cors of wheat for food to his household, and twenty cors of pure oil.",
+  "note": "King James Version read for the same verses, it agrees (also fir or cypress from Lebanon, neither is an option). Checked by the session that wrote it.",
+  "hash": "3596e8a42715",
+  "date": "2026-12-24",
+  "q": "Which wood from Lebanon did Solomon order for the Temple?"
+ },
+ "biblehard-04": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/deuteronomy.json",
+  "evidence": "World English Bible, deuteronomy 34:7: Moses was one hundred twenty years old when he died. His eye was not dim, nor his strength gone. | Why line, deuteronomy 34:7: Moses was one hundred twenty years old when he died. His eye was not dim, nor his strength gone.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "a885bb0e4c70",
+  "date": "2026-12-24",
+  "q": "How old was Moses when he died?"
+ },
+ "biblehard-05": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 22:13: Abraham lifted up his eyes, and looked, and saw that behind him was a ram caught in the thicket by his horns. Abraham went and took the ram, and offered him up for a burnt offering instead of his son. | Why line, genesis 22:13: Abraham lifted up his eyes, and looked, and saw that behind him was a ram caught in the thicket by his horns. Abraham went and took the ram, and offered him up for a burnt offering instead of his son.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "b47d9a80a2ed",
+  "date": "2026-12-24",
+  "q": "What did Abraham sacrifice in place of his son?"
+ },
+ "biblehard-06": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "evidence": "World English Bible, exodus 25:18-19: You shall make two cherubim of hammered gold. You shall make them at the two ends of the mercy seat. ... Make one cherub at the one end, and one cherub at the other end. You shall make the cherubim on its two ends of one piece with the mercy seat. | Why line, exodus 25:18;exodus 25:20: You shall make two cherubim of hammered gold. You shall make them at the two ends of the mercy seat. ... The cherubim shall spread out their wings upward, covering the mercy seat with their wings, with their faces toward one another. The faces of the cherubim shall be toward the mercy seat.",
+  "note": "King James Version read for the same verses, it agrees (KJV cherubims, mercy seat = the lid). Checked by the session that wrote it.",
+  "hash": "75ff57aa0d79",
+  "date": "2026-12-24",
+  "q": "What stood on the lid of the Ark of the Covenant?"
+ },
+ "biblehard-07": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+  "evidence": "World English Bible, numbers 13:2;deuteronomy 1:23: “Send men, that they may spy out the land of Canaan, which I give to the children of Israel. Of every tribe of their fathers, you shall send a man, every one a prince among them.” | Why line, numbers 13:31-33: We were in our own sight as grasshoppers,",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "43d8fb41e13b",
+  "date": "2026-12-24",
+  "q": "How many men did Moses send to scout out Canaan?"
+ },
+ "biblehard-08": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+  "evidence": "World English Bible, judges 15:15: He found a fresh jawbone of a donkey, put out his hand, took it, and struck a thousand men with it. | Why line, judges 15:18-19: He was very thirsty, ... and now shall I die of thirst, ... But God split the hollow place that is in Lehi,",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "a27779dae0f8",
+  "date": "2026-12-24",
+  "q": "What did Samson use to strike down a thousand men?"
+ },
+ "biblehard-09": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+  "evidence": "World English Bible, 2kings 9:32-33: He lifted up his face to the window, and said, “Who is on my side? Who?” ... Two or three eunuchs looked out at him. ... He said, “Throw her down!” ... So they threw her down; and some of her blood was sprinkled on the wall, and on the horses. Then he trampled her under foot. | Why line, 2kings 9:30-33: and she painted her eyes, ... and looked out at the window. ... He lifted up his face to the window, ... “Throw her down!”",
+  "note": "King James Version read for the same verses, it agrees (WEB painted her eyes, KJV her face). Checked by the session that wrote it.",
+  "hash": "4e7553088720",
+  "date": "2026-12-24",
+  "q": "How did Queen Jezebel die?"
+ },
+ "biblehard-10": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+  "evidence": "World English Bible, daniel 4:33: This was fulfilled the same hour on Nebuchadnezzar. He was driven from men, and ate grass as oxen, and his body was wet with the dew of the sky, until his hair had grown like eagles’ feathers, and his nails like birds’ claws. | Why line, daniel 4:33-34: and ate grass as oxen, ... until his hair had grown like eagles’ feathers, and his nails like birds’ claws.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "16de5052bc66",
+  "date": "2026-12-24",
+  "q": "What did King Nebuchadnezzar eat after losing his mind?"
+ },
+ "biblehard-11": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+  "evidence": "World English Bible, daniel 1:8;daniel 1:12: But Daniel purposed in his heart that he would not defile himself with the king’s dainties, nor with the wine which he drank. Therefore he requested of the prince of the eunuchs that he might not defile himself. ... “Test your servants, I beg you, ten days; and let them give us vegetables to eat, and water to drink. | Why line, daniel 1:15: At the end of ten days, their faces appeared fairer, and they were fatter in flesh, than all the youths who ate of the king’s dainties.",
+  "note": "King James Version read for the same verses, it agrees (KJV says pulse, plant food; no other option is one). Checked by the session that wrote it.",
+  "hash": "5b65bcc273d4",
+  "date": "2026-12-24",
+  "q": "What did Daniel ask to eat instead of the king's food?"
+ },
+ "biblehard-12": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "evidence": "World English Bible, matthew 27:50-51: Jesus cried again with a loud voice, and yielded up his spirit. ... Behold, the veil of the temple was torn in two from the top to the bottom. The earth quaked and the rocks were split. | Why line, matthew 27:51: Behold, the veil of the temple was torn in two from the top to the bottom. The earth quaked and the rocks were split.",
+  "note": "King James Version read for the same verses, it agrees (KJV and WEB say veil). Checked by the session that wrote it.",
+  "hash": "6ad43a21bb22",
+  "date": "2026-12-24",
+  "q": "What tore in two when Jesus died?"
+ },
+ "biblehard-13": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "evidence": "World English Bible, luke 24:13;luke 24:15: Behold, two of them were going that very day to a village named Emmaus, which was sixty stadia from Jerusalem. ... While they talked and questioned together, Jesus himself came near, and went with them. | Why line, luke 24:30-31: When he had sat down at the table with them, he took the bread and gave thanks. Breaking it, he gave it to them. ... Their eyes were opened and they recognized him, then he vanished out of their sight.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "d594daff32f9",
+  "date": "2026-12-24",
+  "q": "To which village were two disciples walking when Jesus joined them?"
+ },
+ "biblehard-14": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "evidence": "World English Bible, matthew 21:19: Seeing a fig tree by the road, he came to it, and found nothing on it but leaves. He said to it, “Let there be no fruit from you forever!” ... Immediately the fig tree withered away. | Why line, matthew 21:18-19: Now in the morning, as he returned to the city, he was hungry. ... Seeing a fig tree by the road, he came to it, and found nothing on it but leaves. He said to it, “Let there be no fruit from you forever!” ... Immediately the fig tree withered away.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "5307fbed7e32",
+  "date": "2026-12-24",
+  "q": "Which kind of tree withered after Jesus spoke to it?"
+ },
+ "biblehard-15": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+  "evidence": "World English Bible, mark 5:9;mark 5:12-13: “My name is Legion, ... “Send us into the pigs, ... At once Jesus gave them permission. The unclean spirits came out and entered into the pigs. | Why line, mark 5:13: At once Jesus gave them permission. The unclean spirits came out and entered into the pigs. The herd of about two thousand rushed down the steep bank into the sea, and they were drowned in the sea.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "2e27c8ae4c51",
+  "date": "2026-12-24",
+  "q": "Into which animals did Jesus send a legion of unclean spirits?"
+ },
+ "biblehard-16": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "evidence": "World English Bible, acts 2:1;acts 2:3: Now when the day of Pentecost had come, they were all with one accord in one place. ... Tongues like fire appeared and were distributed to them, and one sat on each of them. | Why line, acts 2:4;acts 2:6: They were all filled with the Holy Spirit, and began to speak with other languages, as the Spirit gave them the ability to speak. ... When this sound was heard, the multitude came together and were bewildered, because everyone heard them speaking in his own language.",
+  "note": "King James Version read for the same verses, it agrees (KJV cloven tongues like as of fire). Checked by the session that wrote it.",
+  "hash": "b0483d3ce1b4",
+  "date": "2026-12-24",
+  "q": "What seemed to sit on each believer at Pentecost?"
+ },
+ "biblehard-17": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "evidence": "World English Bible, acts 17:22-23: Paul stood in the middle of the Areopagus, and said, “You men of Athens, I perceive that you are very religious in all things. ... For as I passed along and observed the objects of your worship, I also found an altar with this inscription: ‘TO AN UNKNOWN GOD.’ What therefore you worship in ignorance, I announce to you. | Why line, acts 17:22-23: Paul stood in the middle of the Areopagus, and said, “You men of Athens, I perceive that you are very religious in all things. ... For as I passed along and observed the objects of your worship, I also found an altar with this inscription: ‘TO AN UNKNOWN GOD.’ What therefore you worship in ignorance, I announce to you.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "427b0e5bb6b8",
+  "date": "2026-12-24",
+  "q": "In which city did Paul find an altar to an unknown god?"
+ },
+ "biblehard-18": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/revelation.json",
+  "evidence": "World English Bible, revelation 1:4: John, to the seven assemblies that are in Asia: Grace to you and peace from God, who is and who was and who is to come; and from the seven Spirits who are before his throne; | Why line, revelation 3:14-16: “To the angel of the assembly in Laodicea write: ... “The Amen, the Faithful and True Witness, the Beginning of God’s creation, says these things: ... “I know your works, that you are neither cold nor hot. I wish you were cold or hot. ... So, because you are lukewarm, and neither hot nor cold, I will vomit you out of my mouth.",
+  "note": "King James Version read for the same verses, it agrees (WEB assemblies, KJV churches). Checked by the session that wrote it.",
+  "hash": "eb7015233661",
+  "date": "2026-12-24",
+  "q": "To how many churches in Asia is Revelation addressed?"
+ },
+ "biblehard-19": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 24:19-20: When she had finished giving him a drink, she said, “I will also draw for your camels, until they have finished drinking.” ... She hurried, and emptied her pitcher into the trough, and ran again to the well to draw, and drew for all his camels. | Why line, genesis 24:12;genesis 24:14: the God of my master Abraham, ... and show kindness to my master Abraham. ... and I will also give your camels a drink,’—let her be the one you have appointed for your servant Isaac.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "029466d77e33",
+  "date": "2026-12-24",
+  "q": "Which thirsty animals did Rebekah draw water for?"
+ },
+ "biblehard-20": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "evidence": "World English Bible, 1samuel 24:3-4: where there was a cave; and Saul went in to relieve himself. Now David and his men were staying in the innermost parts of the cave. ... David’s men said to him, ... Then David arose, and cut off the skirt of Saul’s robe secretly. | Why line, 1samuel 24:4-6: David’s men said to him, ... Then David arose, and cut off the skirt of Saul’s robe secretly. ... David’s heart struck him,",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "9e0faa42cc4a",
+  "date": "2026-12-24",
+  "q": "What did David secretly cut from King Saul in a cave?"
+ },
+ "biblehard-21": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 44:2;genesis 44:12: Put my cup, the silver cup, in the sack’s mouth of the youngest, with his grain money.” He did according to the word that Joseph had spoken. ... He searched, beginning with the oldest, and ending at the youngest. The cup was found in Benjamin’s sack. | Why line, genesis 44:12: He searched, beginning with the oldest, and ending at the youngest. The cup was found in Benjamin’s sack.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "f5ac709ba242",
+  "date": "2026-12-24",
+  "q": "In whose sack was Joseph's silver cup found?"
+ },
+ "biblehard-22": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 21:5: Abraham was one hundred years old when his son, Isaac, was born to him. | Why line, genesis 18:10;genesis 18:12: He said, “I will certainly return to you at about this time next year; and behold, Sarah your wife will have a son.” ... Sarah heard in the tent door, which was behind him. ... Sarah laughed within herself, saying, “After I have grown old will I have pleasure, my lord being old also?”",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "ab880b7f7edf",
+  "date": "2026-12-24",
+  "q": "How old was Abraham when his son Isaac was born?"
+ },
+ "biblehard-23": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 9:20: Noah began to be a farmer, and planted a vineyard. | Why line, genesis 9:21;genesis 9:24: He drank of the wine and got drunk. He was uncovered within his tent. ... Noah awoke from his wine, and knew what his youngest son had done to him.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "e6ae8c43ac56",
+  "date": "2026-12-24",
+  "q": "What did Noah plant after the flood?"
+ },
+ "biblehard-24": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "evidence": "World English Bible, acts 9:24-25: but their plot became known to Saul. They watched the gates both day and night that they might kill him, ... but his disciples took him by night and let him down through the wall, lowering him in a basket. | Why line, acts 9:24-25: but their plot became known to Saul. They watched the gates both day and night that they might kill him, ... but his disciples took him by night and let him down through the wall, lowering him in a basket.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "dffca8c97886",
+  "date": "2026-12-24",
+  "q": "In what did Paul escape over the wall of Damascus?"
+ },
+ "biblehard-25": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "evidence": "World English Bible, exodus 14:21: Moses stretched out his hand over the sea, and Yahweh caused the sea to go back by a strong east wind all night, and made the sea dry land, and the waters were divided. | Why line, exodus 14:27-28: The waters returned, and covered the chariots and the horsemen, even all Pharaoh’s army that went in after them into the sea.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "78b6f2088721",
+  "date": "2026-12-24",
+  "q": "What pushed back the sea all night before Israel crossed?"
+ },
+ "biblehard-26": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+  "evidence": "World English Bible, 2kings 22:3;2kings 22:8: In the eighteenth year of king Josiah, the king sent Shaphan, the son of Azaliah the son of Meshullam, the scribe, to Yahweh’s house, saying, ... Hilkiah the high priest said to Shaphan the scribe, “I have found the book of the law in Yahweh’s house.” Hilkiah delivered the book to Shaphan, and he read it. | Why line, 2kings 22:1;2kings 22:10-11: Josiah was eight years old when he began to reign, ... Shaphan the scribe told the king, ... Then Shaphan read it before the king. ... When the king had heard the words of the book of the law, he tore his clothes.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "e81b1c61892a",
+  "date": "2026-12-24",
+  "q": "Under which king was the lost Book of the Law found?"
+ },
+ "biblehard-27": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 5:24: Enoch walked with God, and he was not found, for God took him. | Why line, genesis 5:21-23;genesis 5:27: Enoch lived sixty-five years, then became the father of Methuselah. ... After Methuselah’s birth, Enoch walked with God for three hundred years, and became the father of more sons and daughters. ... All the days of Enoch were three hundred sixty-five years. ... All the days of Methuselah were nine hundred sixty-nine years, then he died.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "93cef48bb271",
+  "date": "2026-12-24",
+  "q": "Who walked with God until God took him, in Genesis?"
+ },
+ "biblehard-28": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 10:8-9: Cush became the father of Nimrod. He began to be a mighty one in the earth. ... He was a mighty hunter before Yahweh. Therefore it is said, “like Nimrod, a mighty hunter before Yahweh”. | Why line, genesis 10:10: The beginning of his kingdom was Babel, Erech, Accad, and Calneh, in the land of Shinar.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "33538318ca82",
+  "date": "2026-12-24",
+  "q": "Whom does Genesis call a mighty hunter?"
+ },
+ "biblehard-29": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "evidence": "World English Bible, john 1:48: Nathanael said to him, “How do you know me?” ... Jesus answered him, “Before Philip called you, when you were under the fig tree, I saw you.” | Why line, john 1:46: Nathanael said to him, “Can any good thing come out of Nazareth?” ... Philip said to him, “Come and see.”",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "358e7cd82258",
+  "date": "2026-12-24",
+  "q": "Which disciple had Jesus seen under a fig tree?"
+ },
+ "biblehard-30": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+  "evidence": "World English Bible, numbers 17:8: On the next day, Moses went into the Tent of the Testimony; and behold, Aaron’s rod for the house of Levi had sprouted, budded, produced blossoms, and bore ripe almonds. | Why line, numbers 17:2-3;numbers 17:5;numbers 17:8: one for each fathers’ house, ... There shall be one rod for each head of their fathers’ houses. ... and bore ripe almonds.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "f9222c1f9c42",
+  "date": "2026-12-24",
+  "q": "What grew on Aaron's staff overnight?"
+ },
+ "biblehard-31": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+  "evidence": "World English Bible, judges 7:16: He divided the three hundred men into three companies, and he put into the hands of all them trumpets and empty pitchers, with torches within the pitchers. | Why line, judges 7:20-21: The three companies blew the trumpets, broke the pitchers, and held the torches in their left hands and the trumpets in their right hands with which to blow; and they shouted, “The sword of Yahweh and of Gideon!” ... They each stood in his place around the camp, and all the army ran; and they shouted, and put them to flight.",
+  "note": "King James Version read for the same verses, it agrees (KJV says lamps). Checked by the session that wrote it.",
+  "hash": "23a7c9f09ff4",
+  "date": "2026-12-24",
+  "q": "What did Gideon's men hide inside empty jars?"
+ },
+ "biblehard-32": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+  "evidence": "World English Bible, 2kings 6:4-6: When they came to the Jordan, ... the ax head fell into the water. ... and made the iron float. | Why line, 2kings 6:5: But as one was cutting down a tree, the ax head fell into the water. Then he cried, and said, “Alas, my master! For it was borrowed.”",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "f5a34bbc7704",
+  "date": "2026-12-24",
+  "q": "What did Elisha make float in the Jordan?"
+ },
+ "biblehard-33": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+  "evidence": "World English Bible, 2kings 2:24: He looked behind him and saw them, and cursed them in Yahweh’s name. Then two female bears came out of the woods, and mauled forty-two of those youths. | Why line, 2kings 2:23: He went up from there to Bethel. As he was going up by the way, some youths came out of the city and mocked him, and said to him, “Go up, you baldy! Go up, you baldy!”",
+  "note": "King James Version read for the same verses, it agrees (WEB youths, KJV little children: the question says a group). Checked by the session that wrote it.",
+  "hash": "0f4081a06990",
+  "date": "2026-12-24",
+  "q": "Which animals attacked a group that made fun of Elisha?"
+ },
+ "biblehard-34": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+  "evidence": "World English Bible, 2kings 20:9-11: “This will be the sign to you from Yahweh, ... should the shadow go forward ten steps, ... Hezekiah answered, “It is a light thing for the shadow to go forward ten steps. ... but let the shadow return backward ten steps.” ... and he brought the shadow ten steps backward, | Why line, 2kings 20:1;2kings 20:8: In those days Hezekiah was sick and dying. ... What will be the sign that Yahweh will heal me",
+  "note": "King James Version read for the same verses, it agrees (WEB steps, KJV degrees). Checked by the session that wrote it.",
+  "hash": "868fac3ce977",
+  "date": "2026-12-24",
+  "q": "What moved backward as a sign for King Hezekiah?"
+ },
+ "biblehard-35": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+  "evidence": "World English Bible, daniel 2:31;daniel 2:33: “You, O king, saw, and behold, a great image. This image, which was mighty, and whose brightness was excellent, stood before you; and its appearance was terrifying. ... its legs of iron, its feet part of iron, and part of clay. | Why line, daniel 2:34-35: You saw until a stone was cut out without hands, which struck the image on its feet that were of iron and clay, and broke them in pieces. ... Then the iron, the clay, ... and the gold were broken in pieces together, ... The stone that struck the image became a great mountain, and filled the whole earth.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "8b31803d11e1",
+  "date": "2026-12-24",
+  "q": "What were the feet of Nebuchadnezzar's dream statue made of?"
+ },
+ "biblehard-36": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/jonah.json",
+  "evidence": "World English Bible, jonah 4:7: But God prepared a worm at dawn the next day, and it chewed on the vine, so that it withered. | Why line, jonah 4:8: When the sun arose, God prepared a sultry east wind; and the sun beat on Jonah’s head, so that he fainted, and requested for himself that he might die, and said, “It is better for me to die than to live.”",
+  "note": "King James Version read for the same verses, it agrees (WEB vine, KJV gourd: the question says plant). Checked by the session that wrote it.",
+  "hash": "599699bad3f7",
+  "date": "2026-12-24",
+  "q": "What destroyed the plant that gave Jonah shade?"
+ },
+ "biblehard-37": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "evidence": "World English Bible, john 19:19-20: Pilate wrote a title also, and put it on the cross. There was written, “JESUS OF NAZARETH, THE KING OF THE JEWS.” ... Therefore many of the Jews read this title, for the place where Jesus was crucified was near the city; and it was written in Hebrew, in Latin, and in Greek. | Why line, john 19:20: Therefore many of the Jews read this title, for the place where Jesus was crucified was near the city; and it was written in Hebrew, in Latin, and in Greek.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "7323b6d82cba",
+  "date": "2026-12-24",
+  "q": "In how many languages was the sign on Jesus's cross?"
+ },
+ "biblehard-38": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "evidence": "World English Bible, acts 2:41: Then those who gladly received his word were baptized. There were added that day about three thousand souls. | Why line, acts 2:13-15: For these aren’t drunken, ... seeing it is only the third hour of the day.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "812c31035a0e",
+  "date": "2026-12-24",
+  "q": "About how many people were baptized on the day of Pentecost?"
+ },
+ "biblehard-39": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "evidence": "World English Bible, acts 11:26: When he had found him, he brought him to Antioch. For a whole year they were gathered together with the assembly, and taught many people. The disciples were first called Christians in Antioch. | Why line, acts 11:25-26: Barnabas went out to Tarsus to look for Saul. ... When he had found him, he brought him to Antioch. For a whole year they were gathered together with the assembly, and taught many people. The disciples were first called Christians in Antioch.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "d6f6827f7dc7",
+  "date": "2026-12-24",
+  "q": "In which city were the disciples first called Christians?"
+ },
+ "biblehard-40": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "evidence": "World English Bible, acts 8:27-28: He arose and went; and behold, there was a man of Ethiopia, a eunuch of great authority under Candace, queen of the Ethiopians, who was over all her treasure, who had come to Jerusalem to worship. ... He was returning and sitting in his chariot, and was reading the prophet Isaiah. | Why line, acts 8:30;acts 8:35-38: Philip ran to him, and heard him reading Isaiah the prophet, ... Philip opened his mouth, ... What is keeping me from being baptized?” ... both Philip and the eunuch, and he baptized him.",
+  "note": "King James Version read for the same verses, it agrees (KJV spells Esaias). Checked by the session that wrote it.",
+  "hash": "026911e0097f",
+  "date": "2026-12-24",
+  "q": "Which prophet was the Ethiopian official reading in his chariot?"
+ },
+ "biblehard-41": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/revelation.json",
+  "evidence": "World English Bible, revelation 21:21: The twelve gates were twelve pearls. Each one of the gates was made of one pearl. The street of the city was pure gold, like transparent glass. | Why line, revelation 21:21: The twelve gates were twelve pearls. Each one of the gates was made of one pearl. The street of the city was pure gold, like transparent glass.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "56188d91f6a2",
+  "date": "2026-12-24",
+  "q": "What are the gates of the holy city made of in Revelation?"
+ },
+ "biblehard-42": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 31:30;genesis 31:34: Now, you want to be gone, because you greatly longed for your father’s house, but why have you stolen my gods?” ... Now Rachel had taken the teraphim, put them in the camel’s saddle, and sat on them. Laban felt around all the tent, but didn’t find them. | Why line, genesis 31:34-35: Now Rachel had taken the teraphim, put them in the camel’s saddle, and sat on them. Laban felt around all the tent, but didn’t find them. ... She said to her father, “Don’t let my lord be angry that I can’t rise up before you; for I’m having my period.” He searched, but didn’t find the teraphim.",
+  "note": "King James Version read for the same verses, it agrees (WEB teraphim, KJV images and gods). Checked by the session that wrote it.",
+  "hash": "43c134b32986",
+  "date": "2026-12-24",
+  "q": "What did Rachel hide in her camel's saddle?"
+ },
+ "biblehard-43": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/deuteronomy.json",
+  "evidence": "World English Bible, deuteronomy 3:11: (For only Og king of Bashan remained of the remnant of the Rephaim. Behold, his bedstead was a bedstead of iron. Isn’t it in Rabbah of the children of Ammon? Nine cubits was its length, and four cubits its width, after the cubit of a man.) | Why line, deuteronomy 3:11: (For only Og king of Bashan remained of the remnant of the Rephaim. Behold, his bedstead was a bedstead of iron. Isn’t it in Rabbah of the children of Ammon? Nine cubits was its length, and four cubits its width, after the cubit of a man.)",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "8fe2f274beb9",
+  "date": "2026-12-24",
+  "q": "What was the bed of the giant King Og made of?"
+ },
+ "biblehard-44": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2samuel.json",
+  "evidence": "World English Bible, 2samuel 6:6-7: When they came to the threshing floor of Nacon, Uzzah reached for God’s ark, and took hold of it; for the cattle stumbled. ... Yahweh’s anger burned against Uzzah; and God struck him there for his error; and he died there by God’s ark. | Why line, 2samuel 6:3;2samuel 6:6: They set God’s ark on a new cart, and brought it out of Abinadab’s house that was on the hill; and Uzzah and Ahio, the sons of Abinadab, drove the new cart. ... When they came to the threshing floor of Nacon, Uzzah reached for God’s ark, and took hold of it; for the cattle stumbled.",
+  "note": "King James Version read for the same verses, it agrees (WEB the cattle stumbled, KJV the oxen shook it). Checked by the session that wrote it.",
+  "hash": "faa6da68814a",
+  "date": "2026-12-24",
+  "q": "Who died after reaching out to steady the ark of God?"
+ },
+ "biblehard-45": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "evidence": "World English Bible, john 2:6-7;john 2:9: Now there were six water pots of stone set there after the Jews’ way of purifying, ... Jesus said to them, “Fill the water pots with water.” ... When the ruler of the feast tasted the water now become wine, and didn’t know where it came from (but the servants who had drawn the water knew), | Why line, john 2:9-10: When the ruler of the feast tasted the water now become wine, ... the ruler of the feast called the bridegroom ... You have kept the good wine until now!”",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "de8070ee6077",
+  "date": "2026-12-24",
+  "q": "How many stone jars of water did Jesus turn into wine?"
+ },
+ "biblehard-46": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "evidence": "World English Bible, john 21:11: Simon Peter went up, and drew the net to land, full of one hundred fifty-three great fish. Even though there were so many, the net wasn’t torn. | Why line, john 21:11: Simon Peter went up, and drew the net to land, full of one hundred fifty-three great fish. Even though there were so many, the net wasn’t torn.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "f9b171c50921",
+  "date": "2026-12-24",
+  "q": "How many fish were in Peter's net at the end of John?"
+ },
+ "biblehard-47": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "evidence": "World English Bible, john 4:5-6: So he came to a city of Samaria, called Sychar, near the parcel of ground that Jacob gave to his son, Joseph. ... Jacob’s well was there. Jesus therefore, being tired from his journey, sat down by the well. It was about the sixth hour. | Why line, john 4:17-18: The woman answered, “I have no husband.” ... Jesus said to her, “You said well, ‘I have no husband,’ ... for you have had five husbands; and he whom you now have is not your husband. This you have said truly.”",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "5f50f8fbef89",
+  "date": "2026-12-24",
+  "q": "Whose well did Jesus rest beside in Samaria?"
+ },
+ "biblehard-48": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+  "evidence": "World English Bible, 1kings 11:3: He had seven hundred wives, princesses, and three hundred concubines. His wives turned his heart away. | Why line, 1kings 11:3-4: He had seven hundred wives, princesses, and three hundred concubines. His wives turned his heart away. ... When Solomon was old, his wives turned away his heart after other gods; and his heart was not perfect with Yahweh his God, as the heart of David his father was.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "6b13c226472c",
+  "date": "2026-12-24",
+  "q": "How many wives did King Solomon have, according to First Kings?"
+ },
+ "biblehard-49": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 11:31: Terah took Abram his son, Lot the son of Haran, his son’s son, and Sarai his daughter-in-law, his son Abram’s wife. They went from Ur of the Chaldees, to go into the land of Canaan. They came to Haran and lived there. | Why line, genesis 11:31-32: Terah took Abram his son, Lot the son of Haran, his son’s son, and Sarai his daughter-in-law, his son Abram’s wife. They went from Ur of the Chaldees, to go into the land of Canaan. They came to Haran and lived there. ... The days of Terah were two hundred five years. Terah died in Haran.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "91e29da4b1fb",
+  "date": "2026-12-24",
+  "q": "Which city did Abraham's family leave to go to Canaan?"
+ },
+ "biblehard-50": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/jonah.json",
+  "evidence": "World English Bible, jonah 3:7-8: He made a proclamation and published through Nineveh by the decree of the king and his nobles, ... “Let neither man nor animal, ... but let them be covered with sackcloth, both man and animal, | Why line, jonah 3:6: The news reached the king of Nineveh, and he arose from his throne, and took off his royal robe, covered himself with sackcloth, and sat in ashes.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "f8685f05eccb",
+  "date": "2026-12-24",
+  "q": "What did the king of Nineveh order people and animals to wear?"
+ }
+}

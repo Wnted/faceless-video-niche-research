@@ -1079,7 +1079,8 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
         if not thumbs.safe_make(jpg, inf["thumb"], style, None, n, seed, thumb_text=inf["thumb"], frame=still):
             thumbnail(jpg, inf["thumb"], n, THEMES[theme_i], np.random.default_rng(seed))
         if own: own.unlink(missing_ok=True)
-    lt, title = titles.pick(titles.QUIZ, rng, "quiz_long", **goal(rounds), theme=inf["adj"], about=inf["about"].title().replace("The ", "the "))
+    lt, title = titles.pick(titles.QUIZ, rng, "quiz_long", **goal(rounds), theme=inf["adj"], about=inf["about"].title().replace("The ", "the "),
+                             span=inf.get("span", titles.EASY_HARD))
     arms = {"hook": hook_t, "voice": voice, "theme": str(theme_i), "format": "longform_native", "thumb_style": style,
             "lq_len": "std", "lt_title": lt, "quiz_theme": slug}
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title,
@@ -1087,7 +1088,7 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
             "description": QT.description(rounds, theme, chapters, ts), "category": "Trivia", "seed": seed, "arms": arms,
             "duration": round(dur, 1), "rounds": [r["name"] for r in rounds], "question_ids": [q["id"] for q in qs],
             "tags": [f"{inf['adj'].lower()} quiz", f"{inf['adj'].lower()} trivia", f"{inf['adj'].lower()} questions and answers",
-                     "trivia quiz", f"{n} trivia questions", "quiz with answers", "quiz", "trivia", "easy to hard quiz"],
+                     "trivia quiz", f"{n} trivia questions", "quiz with answers", "quiz", "trivia", "easy to hard quiz" if "curve" not in inf else "50 question quiz"],
             "tiktok_caption": f"{inf['adj']} quiz: can you score {goal(rounds)['g']} of {goal(rounds)['p']} points? #quiz #trivia #fyp"}
     (out / f"longquiz-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     Q.mark_used(qs)

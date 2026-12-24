@@ -6,13 +6,16 @@ reads the bank can publish it. To accept a set on search summaries alone, the ow
 
 STATUS 2026-12-23: the first six sets (SETS_1) shipped, 300 of 300, every question of space, history and inventions with an
 opened source. The second six (SETS_2: bible food music screen sports everyday) shipped the same day, 300 of 300: 600 in all.
+Three more Bible sets joined SETS_2 on 2026-12-24 (bibleeasy biblepeople biblehard), 750 in all.
 A set that is not finished is held back, it never blocks the others. `check` and the tests must always pass on main.
 
 Work files, one per set so people can work in parallel (R = research/original_quiz_bank):
-  R/sets/<set>.json    writer    list of items (schema below), sorted easy to hard: 18 x 1, 20 x 2, 12 x 3
+  R/sets/<set>.json    writer    list of items (schema below), sorted easy to hard: 18 x 1, 20 x 2, 12 x 3 (or PLANS)
   R/solve/<set>.json   blind solver log, only written by `solve-record`
   R/check/<set>.json   adversarial checker log, only written by `check-record`
-<set>: space geography body history animals inventions | bible food music screen sports everyday
+<set>: space geography body history animals inventions | bible food music screen sports everyday | bibleeasy biblepeople biblehard
+The easy and the hard Bible set have their own mix of levels (PLANS). Their source pages are the books of the World English Bible, a public
+domain translation, as plain text; the checker also reads the verse in the King James Version, so no answer hangs on one translation.
 
 The second six have stricter rules (SETS_2) and three more files per set:
   R/evidence/<set>.json   writer   {id: {"answer": {"url", "quote"}, "why": {"url", "quote"}}}: the passage you read, copied word for
@@ -69,10 +72,13 @@ CACHE = ROOT / ".cache" / "quiz_pages"
 SETS_1 = {"space": "Space", "geography": "World Geography", "body": "The Human Body",
           "history": "History's Strange Moments", "animals": "Animals", "inventions": "Everyday Inventions"}
 SETS_2 = {"bible": "The Bible", "food": "Food and Drink", "music": "Music", "screen": "Movies and TV",
-          "sports": "Sports", "everyday": "Inventions and Everyday Things"}
+          "sports": "Sports", "everyday": "Inventions and Everyday Things",
+          # 2026-12-24: three more Bible episodes, every line checked against the World English Bible and the King James Version
+          "bibleeasy": "The Bible: Easy Mix", "biblepeople": "The Bible: Characters", "biblehard": "The Bible: Hard"}
 THEMES = {**SETS_1, **SETS_2}
 SHORT_N, SHORT_WORDS = 20, 10   # spoken why lines per set (all hard questions + 8 others), words in each at most
 PLAN = {1: 18, 2: 20, 3: 12}
+PLANS = {"bibleeasy": {1: 34, 2: 16, 3: 0}, "biblehard": {1: 0, 2: 25, 3: 25}}  # the others: PLAN. Must be the sums of the theme's curve in quiz_theme.py
 SET_SIZE = sum(PLAN.values())
 MAX_Q_CHARS, MAX_Q_WORDS, MAX_OPT = 70, 12, 30  # same limits as questions.py: the long-form renderer needs them
 WHY_WORDS = (8, 18)
@@ -347,7 +353,7 @@ def set_errors(slug, items):
     e, w, good = _rows(items, slug)
     if len(items) != SET_SIZE: e.append(f"{len(items)} questions, needs {SET_SIZE}")
     d = [it["difficulty"] for it in good]
-    for k, n in PLAN.items():
+    for k, n in PLANS.get(slug, PLAN).items():
         if d.count(k) != n: e.append(f"difficulty {k}: {d.count(k)} questions, needs {n}")
     if [x for x in d if x in PLAN] != sorted(x for x in d if x in PLAN): e.append("questions are not sorted easy to hard")
     if len(good) == len(items) and [it["id"] for it in items] != [f"{slug}-{i:02d}" for i in range(1, len(items) + 1)]:
@@ -487,7 +493,8 @@ def short_errors(items, short):
     by, e = {it["id"]: it for it in items}, []
     e += [f"{i}: short line for a question that is not in the set" for i in short if i not in by]
     e += [f"{i}: hard question without a short line" for i, it in by.items() if it["difficulty"] == 3 and i not in short]
-    if len(short) != SHORT_N: e.append(f"{len(short)} short lines, needs {SHORT_N} (all hard questions + others)")
+    need = max(SHORT_N, sum(it["difficulty"] == 3 for it in items))
+    if len(short) != need: e.append(f"{len(short)} short lines, needs {need} (all hard questions + others)")
     for i, t in short.items():
         if i not in by: continue
         if not isinstance(t, str): e.append(f"{i}: short line must be text"); continue

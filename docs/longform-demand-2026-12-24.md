@@ -133,7 +133,7 @@ Dates, cron lines, upload counts, live videos and sleep 001, 002, 006 and 010 we
 | 5 | 017 | 5 | same |
 | 6 | 016 | 4 | same |
 
-**Quiz themes:** The Bible, Animals, World Geography, The Human Body, Space, Food and Drink, Sports, Movies and TV, Music, History's Strange Moments, Everyday Inventions, Inventions and Everyday Things. The standard title is now "Bible Quiz: 50 Questions and Answers, Easy to Hard", because "questions and answers" is what people type.
+**Quiz themes:** The Bible, Animals, The Bible: Easy Mix, World Geography, The Human Body, The Bible: Characters, Space, Food and Drink, Sports, The Bible: Hard, Movies and TV, Music, History's Strange Moments, Everyday Inventions, Inventions and Everyday Things. The standard title is now "Bible Quiz: 50 Questions and Answers, Easy to Hard", because "questions and answers" is what people type.
 
 **Sleep:** 003 moves up behind 012, 013 goes behind 003 and before 004. New titles:
 
@@ -175,6 +175,6 @@ For 3 to 10 no source has been opened yet. The claims in other people's titles w
 
 - Second fact check of 022 and 023, then move them to `queue/` (their order numbers 25 and 28 put them behind 019 and 020). The voice now says Hayli Gubbi and Erta Ale the way Wikipedia writes them. For Dabbahu, Gabho and Krafla we found no English pronunciation, so those readings are unverified.
 - The names in the Bible quiz (Shadrach, Balaam, Eutychus, Israelites and 14 more) were read wrong by the voice until 24 December. The respellings and their speech-to-text check come from sprint/voice-quiz-leftovers. A machine listened, no person did: hear the first Bible episode when it is up on 26 December.
-- Judge 019 and the first Bible quiz after 14 days. If the Bible quiz passes 100 views, write a second set of Bible questions first: the bank has exactly 50, and the first episode uses all of them.
+- Judge 019 and the first Bible quiz after 14 days. Three more Bible sets of 50 new questions are ready (sprint/bible-quiz-2): Easy Mix, Characters and Hard. By the simulation of 24 December they come on 23 January, 6 March and 1 May 2027. If the first Bible quiz stays under 100 views, move them down in ORDER of `src/quiz_theme.py`.
 - Test one quiz with five clearly different rounds against our plain list of 50 questions, on one theme or mixed (Quizink's numbers above: the variety of the rounds matters more than the theme).
 - Impressions: switch on the Reporting API (`local-tasks/011`).

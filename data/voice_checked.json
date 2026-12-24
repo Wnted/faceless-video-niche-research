@@ -93,6 +93,7 @@
   "leonardo",
   "literature",
   "litre",
+  "lois",
   "louvre",
   "lovin",
   "mariana",
@@ -158,8 +159,10 @@
   "superior",
   "supernova",
   "svalbard",
+  "tambourine",
   "tanzania",
   "temporary",
+  "tertius",
   "th",
   "thanksgiving",
   "they're",
@@ -210,6 +213,7 @@
   "aurelius",
   "aventine",
   "avidius",
+  "baal",
   "barreleye",
   "barényi",
   "bedstone",
@@ -324,6 +328,7 @@
   "meteoroids",
   "microsleep",
   "microsleeps",
+  "midian",
   "mintonette",
   "mmx",
   "mpemba",
@@ -339,6 +344,7 @@
   "neopoints",
   "nestmates",
   "newcomen",
+  "nicodemus",
   "nunchucks",
   "oceania",
   "oddparents",
@@ -428,6 +434,7 @@
   "ykk",
   "zebrafish",
   "zimbardo",
+  "zipporah",
   "zootopia"
  ],
  "respellings_inside_scripts": [
@@ -453,6 +460,7 @@
   "zhay"
  ],
  "no_source_found_reading_unverified": [
+  "bartimaeus",
   "bepicolombo",
   "bette",
   "bowerman",
@@ -471,12 +479,14 @@
   "krafla",
   "matinicus",
   "minovitch",
+  "nabal",
   "namorados",
   "puls",
   "skerryvore",
   "symkyn",
   "tarroom",
   "terront",
+  "uzzah",
   "valya",
   "ystävänpäivä"
  ]
