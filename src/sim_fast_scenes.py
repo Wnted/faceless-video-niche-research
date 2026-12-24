@@ -209,7 +209,7 @@ def scene_stairs():
 
     def leap(t):
         """Between the last step and the Moon, in slow motion. t = 0 is the first frame of the video and the end of the last shot."""
-        ahead(.5); space((.42, .44, .60)); steps(-60, 1); S.show(big, MOON, (.3, 0, .4 + .02 * t)); S.show(E1, (-95, 10, -78)); p = V3(0, .95 + .62 * t, .95 + .42 * t - .04 * t * t); S.show(old, p, (-.18 + .10 * osc(t, .4), 0, math.pi - .35 - .30 * smooth(t, 0, .8)))
+        space((.50, .52, .66)); steps(-60, 1); S.show(big, MOON, (.3, 0, .4 + .02 * t)); S.show(E1, (-95, 10, -78)); p = V3(0, .95 + .62 * t, .95 + .42 * t - .04 * t * t); S.show(old, p, (-.18 + .10 * osc(t, .4), 0, math.pi - .35 - .30 * smooth(t, 0, .8)))
         pose(old, L=(.4 * osc(t, 1.7), 1.7 + .5 * osc(t, 1.3), 0), R=(.4 * osc(t, 1.7, .5), 1.7 - .5 * osc(t, 1.3), 0), legs=(1.0 + .35 * osc(t, 1.5), -.9 - .35 * osc(t, 1.5)), head=(-.10, 0, -.45)); face(old, look=(.1, .3), wide=1.3, small=.75, brow=1, mouth=(1.2, 1.1))
         c = chin(old); whisk(old, [c] + [c + V3(.10 * math.sin(k * .8 + t * 3), -.42 * k, -.10 * k - .16 * math.sin(k * .5 - t * 2.4)) for k in range(1, 9)], r=.95); return V3(3.1 - .20 * t, .95 + .50 * t, .75 + .15 * t), V3(0, .85 + .60 * t, 1.66 + .34 * t), 33., .06 * osc(t, .25) - .05
 
@@ -292,7 +292,7 @@ def scene_stairs():
 
     @S.view("gullmoon")
     def _(s, u, d):  # it was faster
-        space((.46, .48, .62)); S.show(ground, (0, 0, -16.0)); S.show(E1, (-55, 165, 38), (0, .3, 0)); pk = max(0, osc(s, 1.7)); S.show(bird, (0, 0, .235), (0, 0, 2.45), 1.25); flap(bird, s, 1, 0, fold=True); bird["head"].rotation_euler = (0, -.35 * pk, -.1 + .75 * smooth(s, .5, .7)); prey.scale = (.85 * (1 - .25 * smooth(u, .3, .8)),) * 3; S.show(flag, (.75, .7, -.05), (0, .06, -.3), .75)
+        space((.46, .48, .62)); S.show(ground, (0, 0, -16.0)); S.show(E1, (-55, 165, 38), (0, .3, 0)); pk = max(0, osc(s, 1.7)); S.show(bird, (0, 0, .235), (0, 0, 2.45), 1.25); flap(bird, s, 1, 0, fold=True); bird["head"].rotation_euler = (0, -.35 * pk, -.40 * smooth(s, .5, .7)); prey.scale = (.85 * (1 - .25 * smooth(u, .3, .8)),) * 3; S.show(flag, (.75, .7, -.05), (0, .06, -.3), .75)
         return V3(-.10 + .25 * u, -1.65 + .30 * u, .50), V3(.12, 0, .36), 28., -.05 + .08 * u
 
     def now(s): sh = [x for x in P["shots"] if x["view"] == "gap"][0]; return sh["start"] + s
