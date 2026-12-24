@@ -15,7 +15,7 @@ Nothing that a child can copy and be hurt by, however silly the story is: nobody
 ## Files
 | What | Where |
 |---|---|
-| Scripts: lines, shots, sounds | scripts/absurd/queue/abs-001, 002 and 004 (003 is out) |
+| Scripts: lines, shots, sounds | scripts/absurd/queue/abs-001 (fast), 002 and 004 (003 is out) |
 | Rules, switch, verdict | src/absurd_core.py |
 | 61 shots | src/absurd_scenes.py |
 | Figures, animals, things, rooms | src/absurd_kit.py, on top of src/sim_scenes.py |
@@ -68,7 +68,7 @@ abs-001 and abs-002 come from run 51568037818, abs-004 from run 51575654718, all
 
 | Story | Length | Shots | Words | Builder's opinion, not a test with viewers |
 |---|---|---|---|---|
-| abs-001 Grandma Returned Gravity | 49.5 s | 21 | 123 | Most jokes per second and a strong end |
+| abs-001 Grandma Returned Gravity (calm version, now replaced) | 49.5 s | 21 | 123 | Most jokes per second and a strong end |
 | abs-002 Our Internet Is a Chicken | 45.8 s | 20 | 116 | Clearest first second. The family eats the chicken at the end: funny for a teenager, sad for a small child |
 | abs-004 My Shadow Got a Better Job | 50.5 s | 20 | 119 | Most original picture and the best last line. The duck, giraffe and cow part is slower than the rest |
 

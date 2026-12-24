@@ -290,25 +290,21 @@
     [
      0,
      "boing",
-     0.4
-    ],
-    [
-     0.12,
-     "bark",
-     0.5
+     0.2
     ],
     [
      0.55,
      "rise",
-     0.35
+     0.25
     ],
     [
-     0.7,
-     "cluck",
-     0.25
+     0.72,
+     "bark",
+     0.4
     ]
    ],
    "hot": "dog",
+   "up": 2,
    "say": "Then the DOG left!",
    "how": "Surprised, fast, higher.",
    "voice": {
@@ -505,31 +501,27 @@
    "sfx": [
     [
      0,
-     "moo",
-     0.35
+     "whip",
+     0.2
     ],
     [
      0.6,
      "whip",
-     0.35
+     0.2
     ],
     [
-     0.66,
-     "fall",
-     0.25
-    ],
-    [
-     0.9,
-     "cluck",
-     0.25
-    ],
-    [
-     1.1,
+     1.05,
      "rise",
+     0.25
+    ],
+    [
+     1.2,
+     "cluck",
      0.3
     ]
    ],
    "hot": "amazing",
+   "up": 4,
    "say": "I feel AMAZING!!",
    "how": "Overjoyed, almost singing.",
    "voice": {
@@ -744,25 +736,21 @@
     [
      0.03,
      "slam",
-     0.6
+     0.35
     ],
     [
-     0.1,
+     0.3,
      "rise",
-     0.45
+     0.3
     ],
     [
-     0.5,
-     "shiver",
-     0.25
-    ],
-    [
-     0.7,
+     0.8,
      "creak",
-     0.25
+     0.3
     ]
    ],
    "hot": "garden",
+   "up": 3,
    "say": "So the GARDEN left!!",
    "how": "Exasperated, voice cracking.",
    "voice": {
@@ -1024,10 +1012,21 @@
     [
      0.35,
      "boing",
-     0.5
+     0.4
+    ],
+    [
+     0.56,
+     "zip_up",
+     0.4
+    ],
+    [
+     0.8,
+     "bell",
+     0.35
     ]
    ],
    "hot": "gimme",
+   "up": 2,
    "say": "GIMME that!",
    "how": "Snarling, short.",
    "voice": {
@@ -1169,30 +1168,26 @@
     [
      0,
      "whip",
-     0.35
+     0.25
     ],
     [
      0.05,
      "fall",
-     0.35
+     0.2
     ],
     [
      0.28,
      "splat",
-     0.95
+     0.6
     ],
     [
-     0.32,
-     "splash",
-     0.5
-    ],
-    [
-     0.95,
+     1.18,
      "squeak",
      0.25
     ]
    ],
    "hot": "soup",
+   "up": 5,
    "say": "Including the soup.",
    "how": "Bone dry, flat, tired.",
    "voice": {
@@ -1262,15 +1257,16 @@
     [
      0,
      "whip",
-     0.4
+     0.25
     ],
     [
-     0.1,
+     1.1,
      "fall",
-     0.3
+     0.2
     ]
    ],
    "hot": "nooo",
+   "up": 4,
    "say": "Grandpa, NOOO!",
    "how": "Screaming in slow motion.",
    "voice": {
@@ -1282,7 +1278,7 @@
   {
    "who": "G",
    "text": "How much did you get?",
-   "beats": 4.5,
+   "beats": 4,
    "shots": [
     [
      "en_dark",
@@ -1311,7 +1307,8 @@
      0.3
     ]
    ],
-   "wait": 0.5,
+   "wait": 0.35,
+   "up": 2,
    "say": "How much did you get?",
    "how": "Quiet, suddenly very interested.",
    "voice": {

@@ -327,10 +327,10 @@ def _():
 def _():
     o, p = base("buy_back"); box((60, 2.6, .04), M("pave", .9), None, (0, -.45, .005)); f, fk = face(p.g), face(p.k); p.note.scale = (0, 0, 0)
     def look(u, s):
-        o(.4, 2.4); p.note.scale = (0, 0, 0); x = smooth(s, .30, .38); p.b.location = (lerp(.02, -.36, x), -.32, .44 + .10 * x); p.b.scale = (1.1,) * 3; g, k = p.g["root"], p.k["root"]; pull = .10 * math.sin(s * 40) * (1 - x); g.location.x = -.45 + pull; k.location.x = .45 + pull + .5 * out((s - .34) / .4); k.location.z = .5 * math.sin(min(PI, max(0, s - .34) * 7)); k.rotation_euler = (0, 3.0 * out((s - .34) / .4), -.6); squash(g, 1.12 - .1 * math.sin(s * 30)); f(.8, .065, talk(s), .8); p.g["brows"](1.9, 0); fk(1.35, .05, .06, .45)
-        reach(p.g, 1.4, 1.4); flail(p.k, s * 4) if x else reach(p.k, 1.4, 1.4)
+        o(.4, 2.4); p.note.scale = (0, 0, 0); x = smooth(s, .30, .38); p.b.location = (lerp(.02, -.36, x), -.32, .44 + .10 * x); up = pop((s - .52) / .22) if s > .52 else 0; p.b.location = (lerp(p.b.location.x, -.10, up), lerp(-.32, -.10, up), p.b.location.z + .86 * up); p.b.scale = (1.1,) * 3; g, k = p.g["root"], p.k["root"]; pull = .10 * math.sin(s * 40) * (1 - x); g.location.x = lerp(-.45 + pull, -.10, up); g.location.z = .25 * math.sin(min(PI, max(0, s - .52) * 6)); k.location.x = .45 + pull + .5 * out((s - .34) / .4); k.location.z = .5 * math.sin(min(PI, max(0, s - .34) * 7)); k.rotation_euler = (0, 3.0 * out((s - .34) / .4), -.6); squash(g, 1.12 - .1 * math.sin(s * 30)); f(.8, .065, talk(s), .8); p.g["brows"](1.9, 0); fk(1.35, .05, .06, .45)
+        reach(p.g, lerp(1.4, 2.9, up), lerp(1.4, 2.9, up), .3, .3); flail(p.k, s * 4) if x else reach(p.k, 1.4, 1.4)
         for q in p.coins: q.scale = (0, 0, 0)
-        return cam(s, (.4, -2.2, .75), (.10, -1.75, .95), .7, (.05, 0, .60), (-.10, 0, .66), 27, None, [(.34, .14)])
+        c, t, z = cam(s, (.4, -2.2, .75), (.10, -1.75, .95), .7, (.05, 0, .60), (-.10, 0, .66), 27, None, [(.34, .14)]); return (c[0] - .1 * up, c[1] - .15 * up, c[2] - .25 * up), (t[0], t[1], t[2] + .30 * up), z   # up it goes, like a cup that was won
     return look
 
 

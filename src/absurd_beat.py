@@ -1,7 +1,8 @@
 """The fast kind of absurd story: a script with "bpm". Every line has a fixed length in beats, so the picture is cut to the music and does not
 depend on the voice; another voice needs no new frames as long as it fits its lines. Used by src/absurd_shorts.py, format in docs/absurd-shorts.md.
   line: who, text, beats, shots [[name, start as a share of the line, "whip" | "flash" | "lines" ...]], sfx [[seconds since the start of the line, name, volume]],
-        hot = the word that is shown big and yellow, wait = seconds before the voice starts, spill = seconds the voice may run into the next line
+        hot = the word that is shown big and yellow, wait = seconds before the voice starts, spill = seconds the voice may run into the next line,
+        up = dB for a line that music and effects cover
   script: music [[beat, level 0 to 4]], voice = folder under scripts/absurd/voice/<id>/ with NN.ogg and takes.json"""
 import json, math, random, re, subprocess, tempfile
 from functools import lru_cache
@@ -135,8 +136,8 @@ def mix(s, pl, parts, wav, sr):
     import facts as F, absurd_sfx as X
     n = int(pl["total"] * sr); out = np.zeros(n + 3 * sr, np.float32); voice = np.zeros_like(out)
     def put(o, x, t, v): i = int(max(0, t) * sr); e = min(len(o), i + len(x)); o[i:e] += x[:e - i] * v
-    for (a, _b, _e), p in zip(pl["lines"], parts):
-        if p is not None: put(voice, p, a, 1.0)
+    for (a, _b, _e), p, l in zip(pl["lines"], parts, s["lines"]):
+        if p is not None: put(voice, p, a, 10 ** (l.get("up", 0) / 20))
     env = np.convolve(np.abs(voice[::480]), np.ones(12) / 12, "same"); duck = 1 - .58 * np.clip(np.interp(np.arange(len(out)) / 480, np.arange(len(env)), env) / .06, 0, 1); m = drive(s, pl["total"]); out[:len(m)] += m * .24 * duck[:len(m)]; t = 0.0; fx = np.zeros_like(out)
     for l in s["lines"]:
         for at, name, vol in l.get("sfx") or []: put(fx, X.load(name), t + at, vol)
