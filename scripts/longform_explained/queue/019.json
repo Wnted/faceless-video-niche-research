@@ -9,8 +9,8 @@
  "thumb_text": "OUT IN SECONDS",
  "thumb_subject": "helmet",
  "alt_title": "You'd Pass Out Within 20 Seconds on Most Planets. Here's Why",
- "hook": "On six of the seven other planets, the same thing would kill you first, and you would be unconscious in seconds. It is not the heat, the cold or the radiation. It is the missing oxygen. Only Venus breaks the rule. So here is every planet in two rounds: what gets you first, and what gets you next.",
- "description": "How long would you survive on Mercury, Venus, Mars, Jupiter, Saturn, Uranus and Neptune, and what would kill you first? We visit every planet in order, in two rounds. Round one: no suit, just your clothes. Round two: we fix the first killer and see what is waiting behind it. Where nobody has measured something, such as the race on Venus, we say so and mark it as our own estimate.",
+ "hook": "In 1966 a man's space suit lost its air inside a NASA vacuum chamber. He was awake for about 14 seconds. On Mercury you would get the same. On Mars, the same. One planet would probably burn you first. And at one stop on this trip, all you would need is a mask and a very warm coat.",
+ "description": "How long would you survive on Mercury, Venus, Mars, Jupiter, Saturn, Uranus and Neptune, and what would get you first? Every planet in order, in two rounds. Round one: just the clothes you are wearing. Round two: we fix the first problem and see what is waiting behind it. Where nobody has measured something, such as the race on Venus, we say so and mark it as our own estimate. The pictures of the vacuum chamber show a later NASA suit test, not the one of 1966.",
  "tags": [
   "what if",
   "planets",
@@ -24,107 +24,181 @@
   "space explained"
  ],
  "insight": {
-  "chapter": 7,
-  "line": 14,
+  "chapter": 6,
+  "line": 8,
   "math": "body water boils at body temperature below 47 mm Hg = 63 millibars; Mars has 6.36 millibars; 63 / 6.36 = 9.9 times too thin"
+ },
+ "cards": {
+  "clock": {
+   "card": "size",
+   "shape": "bar",
+   "unit": "SECONDS",
+   "items": [
+    {
+     "name": "Awake",
+     "num": 14
+    },
+    {
+     "name": "Can still be saved",
+     "num": 90
+    }
+   ],
+   "label": {
+    "num": 90,
+    "unit": "SECONDS",
+    "sub": "to get the air back"
+   }
+  },
+  "walk": {
+   "card": "size",
+   "shape": "bar",
+   "unit": "MILES",
+   "items": [
+    {
+     "name": "One marathon",
+     "num": 26
+    },
+    {
+     "name": "One day's walk",
+     "num": 54
+    }
+   ],
+   "label": {
+    "num": 54,
+    "unit": "MILES A DAY",
+    "sub": "to stay in the dawn"
+   }
+  },
+  "dive": {
+   "card": "size",
+   "shape": "bar",
+   "unit": "TIMES",
+   "items": [
+    {
+     "name": "Deepest dive ever",
+     "num": 71
+    },
+    {
+     "name": "Ground of Venus",
+     "num": 93
+    }
+   ],
+   "label": {
+    "num": 93,
+    "unit": "TIMES",
+    "sub": "the pressure at home"
+   }
+  },
+  "mars": {
+   "card": "size",
+   "shape": "bar",
+   "unit": "MILLIBARS",
+   "items": [
+    {
+     "name": "Safe line",
+     "num": 63
+    },
+    {
+     "name": "Mars",
+     "num": 6
+    }
+   ],
+   "label": {
+    "num": 10,
+    "unit": "TIMES",
+    "sub": "too thin for your body"
+   }
+  },
+  "gas": {
+   "card": "size",
+   "shape": "bar",
+   "unit": "SECONDS",
+   "items": [
+    {
+     "name": "No air",
+     "num": 14
+    },
+    {
+     "name": "Wrong air",
+     "num": 20
+    }
+   ],
+   "label": {
+    "num": 20,
+    "unit": "SECONDS",
+    "sub": "at most, without oxygen"
+   }
+  },
+  "call": {
+   "card": "distance",
+   "from": {
+    "name": "Neptune"
+   },
+   "to": {
+    "name": "Earth",
+    "look": "earth"
+   },
+   "num": 4,
+   "marks": [],
+   "label": {
+    "count": true,
+    "unit": "HOURS",
+    "sub": "at the speed of light"
+   }
+  },
+  "air": {
+   "card": "share",
+   "unit": "%",
+   "parts": [
+    {
+     "name": "Oxygen",
+     "num": 21
+    },
+    {
+     "name": "all the rest",
+     "num": 79
+    }
+   ],
+   "label": {
+    "num": 21,
+    "unit": "%",
+    "sub": "of the air is oxygen"
+   }
+  }
  },
  "chapters": [
   {
-   "heading": "The rules",
+   "heading": "14 seconds",
    "lines": [
     {
-     "text": "Here are the rules. You step through a door and you are standing on another planet, in the clothes you are wearing now.",
-     "visual": "open door light",
-     "visual2": "person walking through door",
-     "clips": [
-      "pb:6714",
-      "pb:137085",
-      "pb:20837"
-     ],
-     "hook_clips": [
-      "pb:37695",
-      "pb:55982",
-      "pb:149029"
-     ]
-    },
-    {
-     "text": "Round one asks a simple question. What makes you black out first?",
-     "visual": "stopwatch close up",
-     "visual2": "clock ticking",
-     "clips": [
-      "pb:43295",
-      "pb:21222",
-      "pb:7416"
-     ]
-    },
-    {
-     "text": "Then we rewind. We fix that one problem, and only that one, and send you back.",
-     "visual": "rewind tape",
-     "visual2": "open door light",
-     "clips": [
-      "pb:107140",
-      "pb:216826",
-      "pb:8573"
-     ]
-    },
-    {
-     "text": "Round two shows what was waiting behind it.",
-     "visual": "silhouette in fog",
-     "visual2": "dark corridor",
-     "clips": [
-      "pb:103840"
-     ]
-    },
-    {
-     "text": "We need one real number before we start, because it will come back again and again.",
-     "visual": "countdown timer",
-     "visual2": "stopwatch close up",
-     "clips": [
-      "pb:21844",
-      "pb:43613",
-      "pb:21952"
-     ]
-    },
-    {
-     "text": "In 1966 an engineer was testing a space suit in a NASA vacuum chamber when the suit lost its pressure.",
+     "text": "His name was Jim LeBlanc, an engineer. He was testing a suit when the air hose came loose.",
      "visual": "vacuum chamber",
      "visual2": "astronaut suit testing",
      "clips": [
-      "pb:158368",
       "pb:126662",
-      "pb:171362"
+      "pb:171362",
+      "pb:187138"
+     ],
+     "hook_clips": [
+      "nasa:jsc2022e045240",
+      "pb:21222",
+      "nasa:PIA12998",
+      "nasa:JPL-20210816-MSLf-0001-2160",
+      "nasa:PIA00254",
+      "nasa:PIA08113"
      ]
     },
     {
-     "text": "He stayed conscious for about 14 seconds.",
-     "visual": "stopwatch close up",
-     "visual2": "man fainting",
-     "clips": [
-      "pb:37006",
-      "pb:366577"
-     ]
-    },
-    {
-     "text": "The last thing he remembered was the water on his tongue starting to boil.",
+     "text": "The last thing he remembered was the spit on his tongue starting to bubble.",
      "visual": "water boiling close up",
      "visual2": "boiling water",
      "clips": [
       "pb:199840",
-      "pb:105688",
-      "pb:267"
+      "pb:105688"
      ]
     },
     {
-     "text": "The team let the air back in, and he survived.",
-     "visual": "hospital oxygen mask",
-     "visual2": "air valve",
-     "clips": [
-      "pb:144006",
-      "pb:187140"
-     ]
-    },
-    {
-     "text": "That boiling was not heat. Water boils when the pressure around it drops low enough, even at body temperature.",
+     "text": "He was not hot. Water boils when the pressure around it drops low enough, even at body temperature.",
      "visual": "bubbles in water",
      "visual2": "water boiling close up",
      "clips": [
@@ -134,41 +208,61 @@
      ]
     },
     {
-     "text": "A rough estimate says a person can survive this if the air comes back within about 90 seconds.",
-     "visual": "oxygen mask",
-     "visual2": "stopwatch close up",
+     "text": "They let the air back in, and he was fine almost at once. All he had was an earache.",
+     "visual": "hospital oxygen mask",
+     "visual2": "air valve",
      "clips": [
-      "pb:187136",
-      "pb:122810",
-      "pb:187135"
+      "pb:144006",
+      "pb:187140",
+      "pb:187136"
      ]
     },
     {
-     "text": "Not everyone got the air back. In 1971 a valve opened by accident in the Soyuz 11 capsule, and three men died within two minutes.",
+     "text": "In 1971 three men did not get their air back. A valve opened by accident in the Soyuz 11 capsule, and they died within two minutes.",
      "visual": "space capsule",
-     "visual2": "candle blown out smoke",
+     "visual2": "soyuz",
      "clips": [
-      "pb:241",
+      "nasa:iss056e055758",
       "pb:12659",
       "pb:3"
      ]
     },
     {
-     "text": "So keep that number in your head. About 14 seconds awake. About a minute and a half to be saved.",
+     "text": "So that is our clock. About 14 seconds awake, and roughly a minute and a half in which somebody could still save you.",
      "visual": "sand timer",
      "visual2": "stopwatch close up",
      "clips": [
-      "pb:326934",
-      "pb:197658",
-      "pb:201528"
+      "card:clock",
+      "card:clock@2",
+      "pb:326934"
      ]
     },
     {
-     "text": "Now open the first door.",
+     "text": "Now the trip. A door opens onto every planet, and you step through in the clothes you are wearing.",
      "visual": "open door light",
      "visual2": "person walking through door",
      "clips": [
-      "pb:6714"
+      "pb:6714",
+      "pb:137085",
+      "pb:20837"
+     ]
+    },
+    {
+     "text": "Round one is what gets you first. Then we fix that one problem, send you back, and see what gets you second.",
+     "visual": "stopwatch close up",
+     "visual2": "rewind tape",
+     "clips": [
+      "pb:43295",
+      "pb:107140",
+      "pb:7416"
+     ]
+    },
+    {
+     "text": "First door.",
+     "visual": "planet mercury",
+     "visual2": "open door light",
+     "clips": [
+      "nasa:PIA15164"
      ]
     }
    ]
@@ -181,32 +275,21 @@
      "visual": "planet mercury",
      "visual2": "sun close up",
      "clips": [
-      "pb:33065",
-      "pb:2172",
-      "pb:162916"
+      "nasa:GSFC_20160509_Mercury_m12235_Transit2016",
+      "nasa:PIA15164"
      ],
      "hook_clips": [
-      "pb:25795"
+      "nasa:PIA10398"
      ]
     },
     {
-     "text": "From here the Sun looks more than three times as wide as it does at home.",
+     "text": "The Sun looks more than three times as wide as it does at home, and the ground at midday reaches about 800 degrees Fahrenheit.",
      "visual": "sun close up",
-     "visual2": "bright sun sky",
+     "visual2": "cracked dry desert ground",
      "clips": [
-      "pb:44698",
-      "pb:4753",
-      "pb:186849"
-     ]
-    },
-    {
-     "text": "The light can be seven times brighter. The ground at midday reaches about 800 degrees Fahrenheit.",
-     "visual": "cracked dry desert ground",
-     "visual2": "thermometer hot",
-     "clips": [
+      "nasa:GSFC_20150211_SDO_m11762_5Years",
       "pb:89835",
-      "pb:168788",
-      "pb:190466"
+      "pb:168788"
      ]
     },
     {
@@ -214,125 +297,71 @@
      "visual": "planet mercury",
      "visual2": "cratered surface",
      "clips": [
-      "pb:226216"
+      "nasa:PIA12998"
      ]
     },
     {
-     "text": "Look up, and the sky is black, even at noon. There is not enough air to make it blue.",
+     "text": "Look up. The sky is black, even at noon. There is almost no air here at all, just a few stray atoms.",
      "visual": "outer space stars",
-     "visual2": "sun close up",
+     "visual2": "cratered surface",
      "clips": [
+      "nasa:PIA03104",
       "pb:215697",
-      "pb:24859",
-      "pb:133518"
-     ]
-    },
-    {
-     "text": "Mercury has almost no air at all. Just a few stray atoms, knocked off the ground by the Sun and by tiny meteoroids.",
-     "visual": "cratered surface",
-     "visual2": "planet mercury",
-     "clips": [
-      "pb:287865",
-      "pb:288329",
-      "pb:19641"
+      "nasa:PIA19410"
      ]
     },
     {
      "text": "So this is the vacuum chamber again. You have about 14 seconds.",
      "visual": "stopwatch close up",
-     "visual2": "vacuum chamber",
+     "visual2": "clock ticking",
      "clips": [
       "pb:207863",
-      "pb:216826",
-      "pb:66522"
+      "pb:216826"
      ]
     },
     {
-     "text": "One warning. Do not hold your breath.",
+     "text": "One warning. Do not hold your breath. With no pressure outside, the air in your chest expands, and it can tear your lungs.",
      "visual": "person holding breath",
-     "visual2": "lungs animation",
+     "visual2": "balloon inflating",
      "clips": [
-      "pb:44034"
-     ]
-    },
-    {
-     "text": "With no pressure outside, the air trapped in your chest expands, and it can tear your lungs.",
-     "visual": "balloon inflating",
-     "visual2": "lungs animation",
-     "clips": [
+      "pb:44034",
       "pb:2271",
-      "pb:26799",
-      "pb:62348"
+      "pb:26799"
      ]
     },
     {
-     "text": "Breathe out, and you get your few seconds.",
-     "visual": "person breathing out cold air",
-     "visual2": "stopwatch close up",
-     "clips": [
-      "pb:61292"
-     ]
-    },
-    {
-     "text": "Round one goes to the missing air.",
-     "visual": "cratered surface",
-     "visual2": "planet mercury",
-     "clips": [
-      "pb:287865"
-     ]
-    }
-   ]
-  },
-  {
-   "heading": "Mercury, round two",
-   "lines": [
-    {
-     "text": "We give you a tank of oxygen and a suit that holds pressure, but it has no cooling and no heating.",
+     "text": "Round two. We give you oxygen and a suit that holds pressure, but no cooling and no heating.",
      "visual": "astronaut suit close up",
-     "visual2": "oxygen tank",
+     "visual2": "astronaut",
      "clips": [
       "pb:126662",
       "pb:187138",
       "pb:137085"
-     ],
-     "hook_clips": [
-      "pb:25795"
      ]
     },
     {
      "text": "Now the ground matters. Your boots are standing on rock as hot as a pizza oven.",
      "visual": "pizza oven fire",
-     "visual2": "hot rocks",
+     "visual2": "cracked dry desert ground",
      "clips": [
       "pb:17177",
-      "pb:91363",
-      "pb:331674"
+      "pb:91363"
      ]
     },
     {
-     "text": "So you walk to the night side. That is a mistake too.",
+     "text": "So you run for the night side. With no air to hold the warmth, it falls to minus 290 degrees there.",
      "visual": "night desert walking",
-     "visual2": "moon surface dark",
+     "visual2": "frozen ice close up",
      "clips": [
+      "nasa:PIA17386",
       "pb:234080",
-      "pb:226216",
-      "pb:31569"
+      "pb:7491"
      ]
     },
     {
-     "text": "With no air to hold the warmth, the night side falls to minus 290 degrees.",
-     "visual": "frozen ice close up",
-     "visual2": "thermometer freezing",
-     "clips": [
-      "pb:7491",
-      "pb:345020",
-      "pb:213424"
-     ]
-    },
-    {
-     "text": "Between those two is a narrow strip of dawn. And here Mercury has a strange gift for you.",
+     "text": "Between the oven and the freezer is a narrow strip of dawn, and here Mercury has a strange gift for you.",
      "visual": "sunrise over horizon space",
-     "visual2": "planet mercury",
+     "visual2": "sunrise",
      "clips": [
       "pb:162916",
       "pb:33065",
@@ -340,37 +369,17 @@
      ]
     },
     {
-     "text": "It turns so slowly that one day and night there takes 176 Earth days.",
+     "text": "One day and night there takes 176 Earth days. At the equator, the line between dark and light creeps along at a little over two miles an hour.",
      "visual": "slow rotating planet",
-     "visual2": "clock time lapse",
+     "visual2": "walking feet desert",
      "clips": [
       "pb:25429",
-      "pb:197658",
-      "pb:207863"
-     ]
-    },
-    {
-     "text": "From some places there, the Sun comes up, sinks back down, and then rises again in the same long morning.",
-     "visual": "sunrise over horizon space",
-     "visual2": "sun close up",
-     "clips": [
-      "pb:54074",
-      "pb:56995",
-      "pb:6350"
-     ]
-    },
-    {
-     "text": "At the equator, the line between day and night creeps along at a little over two miles an hour.",
-     "visual": "walking feet desert",
-     "visual2": "sunrise over horizon space",
-     "clips": [
       "pb:4722",
-      "pb:129251",
-      "pb:3171"
+      "pb:129251"
      ]
     },
     {
-     "text": "That is a slow walk. In theory you could stay in the dawn for as long as you could keep walking.",
+     "text": "That is a slow walk. In theory you could stay in the dawn, neither burned nor frozen, for as long as you kept walking.",
      "visual": "walking feet desert",
      "visual2": "person walking sunrise",
      "clips": [
@@ -380,53 +389,31 @@
      ]
     },
     {
-     "text": "You would need to walk for 176 days without stopping to get around.",
+     "text": "But the dawn never waits. To stay with it you would have to cover about 54 miles a day. That is two marathons, every single day.",
      "visual": "person walking sunrise",
-     "visual2": "walking feet desert",
+     "visual2": "running marathon",
      "clips": [
-      "pb:26085",
-      "pb:70970",
-      "pb:126788"
+      "card:walk",
+      "card:walk@2",
+      "pb:26085"
      ]
     },
     {
-     "text": "There is even ice here, on the hottest looking rock you can imagine.",
-     "visual": "frozen ice close up",
+     "text": "So on Mercury the missing air gets you in 14 seconds. With a good suit, what gets you is the first time you fall asleep.",
+     "visual": "tired person",
      "visual2": "cratered surface",
      "clips": [
-      "pb:27983",
-      "pb:288329",
-      "pb:47614"
-     ]
-    },
-    {
-     "text": "Some craters near the poles are so deep that sunlight never reaches the floor, and a NASA spacecraft found signs of water ice inside.",
-     "visual": "cratered surface",
-     "visual2": "dark cave light",
-     "clips": [
-      "pb:287865",
-      "pb:45341",
-      "pb:5"
-     ]
-    },
-    {
-     "text": "So the planet next to the Sun could burn you, freeze you and maybe even give you something to drink.",
-     "visual": "glass of ice water",
-     "visual2": "walking feet desert",
-     "clips": [
-      "pb:209665",
-      "pb:79637",
-      "pb:8281"
-     ]
-    },
-    {
-     "text": "So on Mercury the missing air gets you first, and sleep gets you second. The next planet is the only one that breaks the pattern.",
-     "visual": "tired person",
-     "visual2": "planet venus",
-     "clips": [
+      "nasa:PIA19247",
       "pb:61292",
-      "pb:385259",
-      "pb:366577"
+      "pb:385259"
+     ]
+    },
+    {
+     "text": "The next planet is the only one that breaks the pattern.",
+     "visual": "planet venus",
+     "visual2": "planet venus clouds",
+     "clips": [
+      "nasa:PIA00104"
      ]
     }
    ]
@@ -437,86 +424,58 @@
     {
      "text": "From space, Venus looks soft. A bright ball, wrapped in cloud from pole to pole.",
      "visual": "planet venus",
-     "visual2": "planet venus clouds",
+     "visual2": "clouds",
      "clips": [
       "pb:353193",
-      "pb:254323",
-      "pb:385259"
+      "pb:254323"
      ],
      "hook_clips": [
-      "pb:87888"
+      "nasa:PIA00106"
      ]
     },
     {
-     "text": "You open the door, and there is plenty of air here. That is the problem.",
+     "text": "You open the door, and there is plenty of air. That is the problem.",
      "visual": "planet venus clouds",
      "visual2": "thick orange fog",
      "clips": [
       "pb:22441",
-      "pb:1469",
-      "pb:2344"
+      "nasa:PIA00102"
      ]
     },
     {
-     "text": "The surface is about 870 degrees Fahrenheit. That is hot enough to melt lead.",
+     "text": "It is about 870 degrees Fahrenheit, hot enough to melt lead. That is hotter than Mercury, although Venus is almost twice as far from the Sun.",
      "visual": "molten metal",
-     "visual2": "lava close up",
+     "visual2": "planet venus",
      "clips": [
       "pb:144678",
       "pb:262905",
-      "pb:234084"
-     ]
-    },
-    {
-     "text": "It is hotter than Mercury, although Venus is almost twice as far from the Sun.",
-     "visual": "planet venus",
-     "visual2": "planet mercury",
-     "clips": [
-      "pb:25795",
-      "pb:33065",
-      "pb:162916"
+      "nasa:PIA00107"
      ]
     },
     {
      "text": "The air is about 96 percent carbon dioxide, and it traps heat like a blanket that never comes off.",
      "visual": "thick orange fog",
-     "visual2": "greenhouse glass",
+     "visual2": "planet venus",
      "clips": [
+      "nasa:PIA00200",
       "pb:101441",
-      "pb:55",
-      "pb:199558"
+      "pb:55"
      ]
     },
     {
-     "text": "Now, people have stood in very hot air before.",
-     "visual": "sauna hot stones",
-     "visual2": "man in sauna",
+     "text": "But hot air alone is not instant. In 1775 a doctor named Charles Blagden showed that a person can stand in a room heated to about 260 degrees.",
+     "visual": "old fireplace",
+     "visual2": "sauna hot stones",
      "clips": [
+      "pb:62461",
+      "pb:11186",
       "pb:2396"
      ]
     },
     {
-     "text": "In 1775 a doctor named Charles Blagden showed that a person can stand in a room heated to about 260 degrees.",
-     "visual": "old fireplace",
-     "visual2": "antique thermometer",
-     "clips": [
-      "pb:62461",
-      "pb:11186",
-      "pb:136334"
-     ]
-    },
-    {
-     "text": "Sweat keeps you cool in there. And the air helps too, because it is dry and thin.",
-     "visual": "roast beef cooking",
-     "visual2": "old house interior",
-     "clips": [
-      "pb:127253"
-     ]
-    },
-    {
-     "text": "Air at normal pressure moves heat into your skin slowly.",
+     "text": "That works because normal air is thin. It moves heat into your skin slowly, and your sweat keeps up.",
      "visual": "sauna steam",
-     "visual2": "hand near heat",
+     "visual2": "sweat on skin",
      "clips": [
       "pb:267",
       "pb:90996",
@@ -524,29 +483,19 @@
      ]
     },
     {
-     "text": "The air on Venus is not thin. It is more than 50 times as dense as the air in your room.",
+     "text": "The air on Venus is more than 50 times as dense as the air in your room. Every second, far more hot gas touches you.",
      "visual": "thick orange fog",
      "visual2": "dense smoke",
      "clips": [
       "pb:192274",
       "pb:98025",
-      "pb:94687"
+      "pb:140380"
      ]
     },
     {
-     "text": "That density is what makes it so dangerous. More gas touches you every second, and every bit of it brings heat.",
-     "visual": "dense smoke",
-     "visual2": "hand near heat",
-     "clips": [
-      "pb:140380",
-      "pb:217933",
-      "pb:134308"
-     ]
-    },
-    {
-     "text": "Think of the difference between a hot oven and hot water. Your hand can stay in the oven for a moment. It cannot stay in the pot.",
+     "text": "Think of a hot oven and a pot of boiling water. Your hand can stay in the oven for a moment. It cannot stay in the pot.",
      "visual": "oven door open",
-     "visual2": "boiling water pot",
+     "visual2": "boiling water",
      "clips": [
       "pb:1261",
       "pb:199840",
@@ -554,51 +503,32 @@
      ]
     },
     {
-     "text": "So here is our best guess, and it is a guess, because nobody has ever timed this race.",
-     "visual": "question mark light",
-     "visual2": "stopwatch close up",
-     "clips": [
-      "pb:28243",
-      "pb:66519",
-      "pb:26452"
-     ]
-    },
-    {
-     "text": "Three things are coming for you at once. The heat, the gas and the pressure.",
-     "visual": "lava close up",
-     "visual2": "thick orange fog",
-     "clips": [
-      "pb:219833",
-      "pb:152085",
-      "pb:152174"
-     ]
-    },
-    {
-     "text": "The gas is quick. Doctors say that air with more than 30 percent carbon dioxide knocks people out in seconds.",
-     "visual": "stopwatch close up",
-     "visual2": "gas mask",
-     "clips": [
-      "pb:113733",
-      "pb:141102",
-      "pb:68062"
-     ]
-    },
-    {
-     "text": "Venus has more than three times that much.",
+     "text": "And the gas is racing the heat. Doctors say that air with more than 30 percent carbon dioxide knocks people out in seconds. Venus has more than three times that much.",
      "visual": "gas mask",
-     "visual2": "thick orange fog",
+     "visual2": "dense smoke",
      "clips": [
-      "pb:187140"
+      "pb:187140",
+      "pb:113733",
+      "pb:141102"
      ]
     },
     {
-     "text": "But burns from that dense, hot air would start at once. So on Venus, the heat wins round one.",
+     "text": "Nobody has ever timed this race, so here is our best guess. You burn from the very first second, and a few seconds later you are gone.",
      "visual": "fire close up",
      "visual2": "lava close up",
      "clips": [
       "pb:206890",
       "pb:215009",
-      "pb:257593"
+      "nasa:PIA00254"
+     ]
+    },
+    {
+     "text": "No 14 seconds here. Of all the planets, Venus is probably the fastest.",
+     "visual": "planet venus",
+     "visual2": "lava close up",
+     "clips": [
+      "nasa:PIA00103",
+      "pb:219833"
      ]
     }
    ]
@@ -607,32 +537,21 @@
    "heading": "Venus, round two",
    "lines": [
     {
-     "text": "We give you a suit that keeps you cool and gives you air.",
+     "text": "We give you a suit that keeps you cool and gives you air. Now you meet the pressure.",
      "visual": "astronaut suit close up",
-     "visual2": "oxygen tank",
+     "visual2": "deep sea diver",
      "clips": [
       "pb:171362",
-      "pb:234416",
-      "pb:126662"
+      "pb:234416"
      ],
      "hook_clips": [
-      "pb:87888"
+      "nasa:PIA00246"
      ]
     },
     {
-     "text": "Now you meet the pressure. It is about 93 times what you feel at home.",
-     "visual": "deep sea diver",
-     "visual2": "submarine underwater",
-     "clips": [
-      "pb:130236",
-      "pb:35094",
-      "pb:314749"
-     ]
-    },
-    {
-     "text": "On Earth you would have to go more than 3,000 feet under the sea to feel that.",
+     "text": "It is about 93 times what you feel at home. On Earth you would have to go more than 3,000 feet under the sea to feel that.",
      "visual": "deep ocean dark",
-     "visual2": "submarine underwater",
+     "visual2": "deep sea diver",
      "clips": [
       "pb:364463",
       "pb:154540",
@@ -640,79 +559,47 @@
      ]
     },
     {
-     "text": "The deepest dive a human has ever done, if only in a test chamber, was in 1992.",
+     "text": "The deepest dive a human has ever done, in a test chamber in 1992, matched 2,300 feet. That is about 71 times normal pressure.",
      "visual": "deep sea diver",
      "visual2": "diving helmet",
      "clips": [
-      "pb:130239",
-      "pb:908",
-      "pb:751"
-     ]
-    },
-    {
-     "text": "The pressure matched a depth of 2,300 feet. That is about 71 times normal pressure.",
-     "visual": "diving helmet",
-     "visual2": "deep ocean dark",
-     "clips": [
-      "pb:248",
-      "pb:918",
-      "pb:13704"
+      "pb:130236",
+      "card:dive",
+      "card:dive@2"
      ]
     },
     {
      "text": "So Venus is past the edge of anything a human body has been tested for.",
      "visual": "deep ocean dark",
-     "visual2": "crushed can",
+     "visual2": "planet venus",
      "clips": [
       "pb:37712",
-      "pb:85580",
-      "pb:215697"
+      "nasa:PIA00252"
      ]
     },
     {
-     "text": "Machines do not do much better. The Soviet lander Venera 13 was one of the toughest, and it lasted 127 minutes.",
+     "text": "Machines do not last either. The Soviet lander Venera 13 was built for this place, and it survived for 127 minutes.",
      "visual": "venera",
-     "visual2": "broken machine",
+     "visual2": "planet venus",
      "clips": [
       "pb:353193",
       "pb:8453",
-      "pb:254323"
+      "pb:113115"
      ]
     },
     {
-     "text": "The first machine to send a signal from the ground there was Venera 7, in 1970. It whispered for 23 minutes.",
-     "visual": "venera",
-     "visual2": "radio antenna",
-     "clips": [
-      "pb:385259",
-      "pb:179775",
-      "pb:42065"
-     ]
-    },
-    {
-     "text": "Those landers were built to take the heat and the pressure, and even the best of them had only about two hours.",
-     "visual": "venera",
-     "visual2": "thick metal door",
-     "clips": [
-      "pb:113115",
-      "pb:20837",
-      "pb:216826"
-     ]
-    },
-    {
-     "text": "There is one kind place on Venus, and it is not on the ground.",
+     "text": "But Venus has one kind place, and it is not on the ground.",
      "visual": "planet venus clouds",
      "visual2": "above the clouds",
      "clips": [
       "pb:18390",
-      "pb:204006",
-      "pb:25780"
+      "pb:204006"
      ]
     },
     {
-     "text": "About 35 miles up, among the clouds, it is close to 70 degrees Fahrenheit, with about half the pressure you know.",
+     "text": "About 35 miles up, among the clouds, it is close to 70 degrees, with about half the pressure you know.",
      "visual": "above the clouds",
-     "visual2": "hot air balloon clouds",
+     "visual2": "clouds",
      "clips": [
       "pb:1154",
       "pb:186845",
@@ -722,15 +609,14 @@
     {
      "text": "In 1985 two Soviet balloons floated near that height for almost two days.",
      "visual": "hot air balloon clouds",
-     "visual2": "weather balloon",
+     "visual2": "above the clouds",
      "clips": [
       "pb:184737",
-      "pb:93305",
-      "pb:158384"
+      "pb:93305"
      ]
     },
     {
-     "text": "The clouds around you would be made of sulfuric acid, so you would want a good raincoat.",
+     "text": "The clouds are made of sulfuric acid, so bring a good raincoat. And you still could not breathe.",
      "visual": "rain drops window",
      "visual2": "planet venus clouds",
      "clips": [
@@ -740,19 +626,9 @@
      ]
     },
     {
-     "text": "At least that rain never lands. It dries up in the heat, high above the ground.",
-     "visual": "rain drops window",
-     "visual2": "thick orange fog",
-     "clips": [
-      "pb:22441",
-      "pb:1469",
-      "pb:2344"
-     ]
-    },
-    {
-     "text": "You still could not breathe there. But of all the places in this video, it may be the softest landing.",
-     "visual": "above the clouds",
-     "visual2": "hot air balloon clouds",
+     "text": "But hang under a balloon up there, with air on your back, and the worst planet on this list turns into one of the kindest.",
+     "visual": "hot air balloon clouds",
+     "visual2": "above the clouds",
      "clips": [
       "pb:9825",
       "pb:3186",
@@ -760,13 +636,11 @@
      ]
     },
     {
-     "text": "Next door is the one planet that is trying to keep you alive. Mostly.",
+     "text": "The next door should be easy. It leads home.",
      "visual": "earth from space",
-     "visual2": "blue planet",
+     "visual2": "open door light",
      "clips": [
-      "pb:145367",
-      "pb:204738",
-      "pb:2611"
+      "nasa:PIA18033"
      ]
     }
    ]
@@ -775,34 +649,24 @@
    "heading": "Earth, the control test",
    "lines": [
     {
-     "text": "To be fair, we have to test Earth by the same rules. The door opens at a random spot.",
+     "text": "To be fair, Earth gets the same test. One random door, and no time to prepare.",
      "visual": "earth from space",
      "visual2": "open door light",
      "clips": [
       "pb:56751",
-      "pb:6714",
-      "pb:8947"
+      "pb:6714"
      ],
      "hook_clips": [
-      "pb:20763"
+      "nasa:as17-148-22727"
      ]
     },
     {
-     "text": "There is a 71 percent chance that you are now in the ocean.",
+     "text": "There is a 71 percent chance that you are now in the ocean, with more than two miles of water under you, on average.",
      "visual": "open ocean waves",
-     "visual2": "aerial ocean",
+     "visual2": "deep ocean dark",
      "clips": [
       "pb:129169",
       "pb:314643",
-      "pb:114962"
-     ]
-    },
-    {
-     "text": "Under you is more than two miles of water, on average.",
-     "visual": "deep ocean dark",
-     "visual2": "underwater blue",
-     "clips": [
-      "pb:364463",
       "pb:13704"
      ]
     },
@@ -812,14 +676,13 @@
      "visual2": "splash underwater",
      "clips": [
       "pb:1085",
-      "pb:44034",
-      "pb:201766"
+      "pb:44034"
      ]
     },
     {
      "text": "Sudden cold makes you breathe in hard, and if your head is under, you breathe in water.",
      "visual": "splash underwater",
-     "visual2": "person underwater bubbles",
+     "visual2": "cold water plunge",
      "clips": [
       "pb:908",
       "pb:130239",
@@ -827,17 +690,7 @@
      ]
     },
     {
-     "text": "So on Earth, the random door is most likely to try to drown you.",
-     "visual": "stormy sea",
-     "visual2": "open ocean waves",
-     "clips": [
-      "pb:223270",
-      "pb:234531",
-      "pb:283533"
-     ]
-    },
-    {
-     "text": "On land, it could still go badly. The coldest air ever measured was in Antarctica, at minus 128 degrees Fahrenheit.",
+     "text": "On land it could still go badly. The coldest air ever measured was in Antarctica, at minus 128 degrees Fahrenheit.",
      "visual": "antarctica snow storm",
      "visual2": "frozen thermometer",
      "clips": [
@@ -852,34 +705,13 @@
      "visual2": "snow storm",
      "clips": [
       "pb:142579",
-      "pb:49443",
-      "pb:151214"
+      "pb:49443"
      ]
     },
     {
-     "text": "Even an ordinary winter would be a problem in the wrong clothes. People need shelter on most of this planet for part of the year.",
-     "visual": "snow storm",
-     "visual2": "wooden cabin snow",
-     "clips": [
-      "pb:345020",
-      "pb:98979",
-      "pb:106086"
-     ]
-    },
-    {
-     "text": "So our own planet does not pass every test. It just gives you time, and time is what every other door takes away.",
-     "visual": "hourglass",
-     "visual2": "earth from space",
-     "clips": [
-      "pb:26452",
-      "pb:15299",
-      "pb:113733"
-     ]
-    },
-    {
-     "text": "But here is the strangest part. You do not need a rocket to reach a deadly planet.",
+     "text": "And you do not even need a rocket to reach a deadly planet. Go straight up from your own street.",
      "visual": "mountain summit clouds",
-     "visual2": "airplane window sky",
+     "visual2": "high altitude earth view",
      "clips": [
       "pb:277097",
       "pb:995",
@@ -887,9 +719,9 @@
      ]
     },
     {
-     "text": "Go straight up from your own street. At about 63,000 feet, the pressure is so low that water boils at body temperature.",
+     "text": "At about 63,000 feet, water boils at body temperature. That is the same thing Jim LeBlanc felt on his tongue.",
      "visual": "high altitude earth view",
-     "visual2": "stratosphere balloon",
+     "visual2": "water boiling close up",
      "clips": [
       "pb:170946",
       "pb:5194",
@@ -897,9 +729,9 @@
      ]
     },
     {
-     "text": "That is only twelve miles. If the road went up, you could drive it in a quarter of an hour.",
+     "text": "It is only twelve miles away. If the road went up, you could drive it in a quarter of an hour.",
      "visual": "highway driving",
-     "visual2": "high altitude earth view",
+     "visual2": "atmosphere from space",
      "clips": [
       "pb:1101",
       "pb:145367",
@@ -907,22 +739,20 @@
      ]
     },
     {
-     "text": "Everything we call the world, every city and every forest, sits inside that thin skin of air.",
+     "text": "Every city and every forest sits inside that thin skin of air. Earth can kill you too. But it gives you time, and time is what every other door takes away.",
      "visual": "atmosphere from space",
-     "visual2": "city aerial",
+     "visual2": "earth from space",
      "clips": [
-      "pb:51560",
-      "pb:91744",
-      "pb:204738"
+      "nasa:iss074e0779393",
+      "pb:51560"
      ]
     },
     {
-     "text": "Now walk to the planet everyone wants to move to.",
+     "text": "Next, the planet people want to move to.",
      "visual": "planet mars",
-     "visual2": "earth from space",
+     "visual2": "planet mars surface",
      "clips": [
-      "pb:149029",
-      "pb:232205"
+      "nasa:PIA00407"
      ]
     }
    ]
@@ -935,16 +765,16 @@
      "visual": "planet mars surface",
      "visual2": "red desert",
      "clips": [
-      "pb:387175",
-      "pb:127428",
-      "pb:150605"
+      "nasa:JPL-20210816-MSLf-0001-2160",
+      "nasa:PIA19912",
+      "nasa:PIA16032"
      ],
      "hook_clips": [
-      "pb:32990"
+      "nasa:PIA24813"
      ]
     },
     {
-     "text": "Gravity is only a bit more than a third of what you know, so your first steps would feel like a game.",
+     "text": "Gravity is a bit more than a third of what you know, so your first steps would feel like a game.",
      "visual": "astronaut red planet",
      "visual2": "planet mars surface",
      "clips": [
@@ -954,102 +784,48 @@
      ]
     },
     {
-     "text": "At noon near the equator, the ground at your feet can be about 75 degrees Fahrenheit.",
+     "text": "At noon near the equator, the ground at your feet can be about 75 degrees. At the height of your head it would be close to freezing.",
      "visual": "red desert",
-     "visual2": "planet mars surface",
+     "visual2": "frost close up",
      "clips": [
+      "nasa:PIA16099",
       "pb:70898",
-      "pb:131037",
-      "pb:145733"
+      "pb:21146"
      ]
     },
     {
-     "text": "At the height of your head it would be close to freezing.",
-     "visual": "frost close up",
-     "visual2": "red desert",
-     "clips": [
-      "pb:21146",
-      "pb:70899",
-      "pb:246894"
-     ]
-    },
-    {
-     "text": "So for one breath, it might even feel pleasant.",
-     "visual": "red desert",
-     "visual2": "person breathing cold air",
-     "clips": [
-      "pb:387175"
-     ]
-    },
-    {
-     "text": "Then you notice that the breath did nothing.",
+     "text": "So for one breath, it might even feel pleasant. Then you notice that the breath did nothing.",
      "visual": "person gasping",
-     "visual2": "lungs animation",
+     "visual2": "planet mars surface",
      "clips": [
-      "pb:187136"
+      "nasa:JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD",
+      "pb:187136",
+      "nasa:PIA22207"
      ]
     },
     {
-     "text": "The air on Mars is 95 percent carbon dioxide. So you might expect the gas to kill you, like on Venus.",
+     "text": "The air is 95 percent carbon dioxide, much like on Venus. But there is hardly any of it.",
      "visual": "planet mars",
-     "visual2": "gas mask",
+     "visual2": "empty desert wind",
      "clips": [
-      "pb:65129",
-      "pb:141102",
-      "pb:110868"
+      "nasa:PIA00003",
+      "nasa:PIA18244"
      ]
     },
     {
-     "text": "It does not get the chance, because there is hardly any gas there.",
-     "visual": "empty desert wind",
-     "visual2": "planet mars surface",
-     "clips": [
-      "pb:128663",
-      "pb:220155",
-      "pb:16139"
-     ]
-    },
-    {
-     "text": "The pressure is about six millibars. At home you live under about a thousand.",
-     "visual": "pressure gauge",
-     "visual2": "planet mars surface",
-     "clips": [
-      "pb:209885",
-      "pb:121213",
-      "pb:35094"
-     ]
-    },
-    {
-     "text": "That is why the famous dust storms are weaker than the films show. The strongest winds reach about 60 miles an hour, but there is almost nothing in them.",
+     "text": "That is why the famous dust storms are weaker than the films show. The strongest winds reach about 60 miles an hour, and your sleeve would hardly move.",
      "visual": "dust storm",
      "visual2": "empty desert wind",
      "clips": [
+      "nasa:PIA22486",
       "pb:119095",
-      "pb:284566",
-      "pb:124078"
+      "nasa:PIA26574"
      ]
     },
     {
-     "text": "Your sleeve would hardly move.",
-     "visual": "dust storm",
-     "visual2": "red desert",
-     "clips": [
-      "pb:70899"
-     ]
-    },
-    {
-     "text": "To your body, this is almost the same as space.",
-     "visual": "outer space stars",
-     "visual2": "astronaut in space",
-     "clips": [
-      "pb:19641",
-      "pb:170275"
-     ]
-    },
-    {
-     "text": "Let us check that with numbers. Water boils at body temperature when the pressure falls below about 63 millibars.",
+     "text": "Here is the number that matters. Water boils at body temperature when the pressure falls below about 63 millibars.",
      "visual": "bubbles in water",
-     "visual2": "pressure gauge",
+     "visual2": "water boiling close up",
      "clips": [
       "pb:161162",
       "pb:105688",
@@ -1057,23 +833,22 @@
      ]
     },
     {
-     "text": "Mars has six. So Mars does not just miss the safe line. It is ten times too thin.",
+     "text": "Mars has six. So it does not just miss the safe line. It is ten times too thin.",
      "visual": "pressure gauge",
      "visual2": "planet mars",
      "clips": [
-      "pb:191254",
-      "pb:208206",
-      "pb:149029"
+      "card:mars",
+      "card:mars@2"
      ]
     },
     {
-     "text": "Round one is the vacuum chamber again. About a quarter of a minute, on ground that looks like Arizona.",
-     "visual": "stopwatch close up",
-     "visual2": "arizona desert",
+     "text": "To your body, this is the vacuum chamber with a view. About 14 seconds, on ground that looks like Arizona.",
+     "visual": "planet mars surface",
+     "visual2": "stopwatch close up",
      "clips": [
-      "pb:7374",
-      "pb:87253",
-      "pb:43295"
+      "nasa:JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover",
+      "pb:387175",
+      "nasa:PIA19808"
      ]
     }
    ]
@@ -1082,139 +857,79 @@
    "heading": "Mars, round two",
    "lines": [
     {
-     "text": "We give you a pressure suit and air, but no heater.",
+     "text": "We give you a pressure suit and air, but no heater. You have an afternoon.",
      "visual": "astronaut suit close up",
-     "visual2": "oxygen tank",
+     "visual2": "sunset desert",
      "clips": [
       "pb:137085",
       "pb:187135"
      ],
      "hook_clips": [
-      "pb:32990"
+      "nasa:PIA19912"
      ]
     },
     {
-     "text": "You have an afternoon. Then the Sun goes down.",
+     "text": "Then the Sun goes down. Thin air cannot hold the day's heat, and Mars can drop to minus 225 degrees.",
      "visual": "sunset desert",
-     "visual2": "red desert sunset",
-     "clips": [
-      "pb:38921"
-     ]
-    },
-    {
-     "text": "Thin air cannot hold the day's heat, and the temperature falls fast.",
-     "visual": "frozen thermometer",
      "visual2": "night desert stars",
      "clips": [
-      "pb:32082",
-      "pb:169951",
-      "pb:385077"
-     ]
-    },
-    {
-     "text": "Mars can drop to minus 225 degrees.",
-     "visual": "frozen ice close up",
-     "visual2": "planet mars",
-     "clips": [
-      "pb:7141",
-      "pb:65129"
+      "pb:38921",
+      "pb:32082"
      ]
     },
     {
      "text": "So the cold gets you second, on your very first night.",
      "visual": "night desert stars",
-     "visual2": "frost close up",
+     "visual2": "frozen ice close up",
      "clips": [
-      "pb:234080",
-      "pb:7105"
+      "pb:234080"
      ]
     },
     {
-     "text": "Mars is the only planet where it makes sense to ask for a round three.",
-     "visual": "planet mars",
-     "visual2": "astronaut red planet",
-     "clips": [
-      "pb:110868",
-      "pb:120151",
-      "pb:191254"
-     ]
-    },
-    {
-     "text": "Say you have a warm house, a suit and enough food. What gets you then?",
+     "text": "But Mars is the only planet where a round three makes sense. Say you have a warm house, a suit and enough food. What gets you then?",
      "visual": "camping tent night",
-     "visual2": "space habitat",
+     "visual2": "planet mars",
      "clips": [
-      "pb:31466",
       "pb:186199",
-      "pb:31346"
+      "pb:31466",
+      "pb:110868"
      ]
     },
     {
      "text": "There is no thick air above you to stop radiation. The Curiosity rover measured about two thirds of a millisievert every day.",
      "visual": "mars rover",
-     "visual2": "radiation sign",
+     "visual2": "planet mars surface",
      "clips": [
       "pb:160402",
-      "pb:172657",
-      "pb:160383"
+      "nasa:PIA19808"
      ]
     },
     {
-     "text": "That sounds tiny. But it does not stop.",
+     "text": "That sounds tiny, and it never stops. After about four years you would pass one sievert.",
      "visual": "calendar pages",
-     "visual2": "radiation sign",
+     "visual2": "mars rover",
      "clips": [
-      "pb:197974"
-     ]
-    },
-    {
-     "text": "After about four years on the surface you would pass one sievert.",
-     "visual": "calendar pages",
-     "visual2": "geiger counter",
-     "clips": [
-      "pb:197973",
-      "pb:359952",
-      "pb:9085"
+      "pb:197974",
+      "pb:359952"
      ]
     },
     {
      "text": "A dose like that is linked to about a five percent higher risk of dying from cancer.",
      "visual": "hospital scan",
-     "visual2": "geiger counter",
+     "visual2": "doctor",
      "clips": [
       "pb:49809",
-      "pb:139040",
-      "pb:40353"
+      "pb:139040"
      ]
     },
     {
-     "text": "And do not lick the ground. The soil holds salts called perchlorates, about half a percent or more.",
+     "text": "And do not lick the ground. The soil holds salts called perchlorates, which disturb your thyroid, the gland that helps set the speed of your body.",
      "visual": "planet mars surface",
-     "visual2": "mars rover",
+     "visual2": "brain animation",
      "clips": [
+      "nasa:PIA11181",
       "pb:127428",
-      "pb:186200",
-      "pb:150605"
-     ]
-    },
-    {
-     "text": "They disturb your thyroid, the gland that helps set the speed of your body.",
-     "visual": "brain animation",
-     "visual2": "planet mars surface",
-     "clips": [
-      "pb:159049",
-      "pb:131037",
-      "pb:37422"
-     ]
-    },
-    {
-     "text": "The dust is sticky as well, and it gets into everything that moves. A NASA scientist looked at pictures of a rover there and called it filthy.",
-     "visual": "dust storm",
-     "visual2": "space habitat",
-     "clips": [
-      "pb:119095",
-      "pb:150604",
-      "pb:124078"
+      "pb:159049"
      ]
     },
     {
@@ -1224,26 +939,23 @@
      "clips": [
       "pb:326934",
       "pb:208206",
-      "pb:66519"
+      "nasa:PIA00407"
      ]
     },
     {
-     "text": "That is why people keep looking at it. On every other world, round two is already the end.",
+     "text": "That is why people keep looking at it. On every planet after this one, round two is already the end.",
      "visual": "planet mars",
-     "visual2": "rocket launch",
+     "visual2": "astronaut red planet",
      "clips": [
-      "pb:149029",
-      "pb:228",
-      "pb:8"
+      "pb:149029"
      ]
     },
     {
      "text": "From here on, there is no ground to stand on.",
      "visual": "planet jupiter",
-     "visual2": "gas clouds",
+     "visual2": "planet jupiter clouds",
      "clips": [
-      "pb:24858",
-      "pb:64759"
+      "nasa:PIA04866"
      ]
     }
    ]
@@ -1252,70 +964,40 @@
    "heading": "Jupiter, the endless fall",
    "lines": [
     {
-     "text": "Before you even arrive at Jupiter, there is a problem on the way in.",
+     "text": "Jupiter tries to get you before you even arrive. It is wrapped in belts of trapped radiation.",
      "visual": "planet jupiter",
-     "visual2": "outer space stars",
+     "visual2": "icy moon",
      "clips": [
-      "pb:160398",
-      "pb:121799",
-      "pb:55982"
+      "nasa:PIA04866"
      ],
      "hook_clips": [
-      "pb:48563"
-     ]
-    },
-    {
-     "text": "The planet is wrapped in belts of trapped radiation.",
-     "visual": "planet jupiter",
-     "visual2": "magnetic field lines",
-     "clips": [
-      "pb:113440"
-     ]
-    },
-    {
-     "text": "Even the daylight is short. Jupiter spins once in about ten hours, so the Sun is gone again after five.",
-     "visual": "planet jupiter",
-     "visual2": "clock time lapse",
-     "clips": [
-      "pb:42691",
-      "pb:25429",
-      "pb:160178"
+      "nasa:PIA01384"
      ]
     },
     {
      "text": "The European Space Agency says an astronaut on its moon Europa would take a deadly dose within hours.",
      "visual": "icy moon",
-     "visual2": "radiation sign",
+     "visual2": "planet jupiter",
      "clips": [
-      "pb:396658",
-      "pb:172657",
-      "pb:350577"
+      "nasa:PIA19048",
+      "pb:350577",
+      "nasa:PIA03451"
      ]
     },
     {
-     "text": "We will be kind. The door opens inside the clouds, below all that.",
+     "text": "So we will be kind. The door opens below all that, inside the clouds, where the pressure is the same as at home.",
      "visual": "planet jupiter clouds",
      "visual2": "open door light",
      "clips": [
       "pb:101792",
-      "pb:20837",
-      "pb:6714"
+      "pb:6714",
+      "pb:111179"
      ]
     },
     {
-     "text": "We pick the height where the pressure is the same as at home. So nothing crushes you, and nothing boils.",
-     "visual": "gas clouds",
-     "visual2": "pressure gauge",
-     "clips": [
-      "pb:111179",
-      "pb:209885",
-      "pb:25780"
-     ]
-    },
-    {
-     "text": "It is about minus 160 degrees Fahrenheit. Already colder than Antarctica has ever been.",
+     "text": "Nothing crushes you, and nothing boils. It is about minus 160 degrees, already colder than Antarctica has ever been.",
      "visual": "frozen thermometer",
-     "visual2": "antarctica snow storm",
+     "visual2": "gas clouds",
      "clips": [
       "pb:63281",
       "pb:185273",
@@ -1323,49 +1005,29 @@
      ]
     },
     {
-     "text": "You are weightless for a moment, because there is no floor. You are falling.",
+     "text": "And there is no floor. You are falling, and gravity pulls more than twice as hard as on Earth.",
      "visual": "skydiver falling",
-     "visual2": "falling through clouds",
+     "visual2": "clouds",
      "clips": [
       "pb:9825",
-      "pb:204006",
-      "pb:1154"
-     ]
-    },
-    {
-     "text": "And you are falling fast. Gravity pulls more than twice as hard as on Earth.",
-     "visual": "skydiver falling",
-     "visual2": "planet jupiter clouds",
-     "clips": [
-      "pb:158384",
       "pb:64767",
-      "pb:64759"
+      "pb:158384"
      ]
     },
     {
-     "text": "You breathe in. What you get is almost pure hydrogen and helium.",
-     "visual": "gas clouds",
-     "visual2": "person gasping",
-     "clips": [
-      "pb:3186",
-      "pb:187138",
-      "pb:61292"
-     ]
-    },
-    {
-     "text": "There is no oxygen in it for your blood to pick up.",
+     "text": "You breathe in. What you get is almost pure hydrogen and helium, with no oxygen for your blood to pick up.",
      "visual": "red blood cells",
      "visual2": "gas clouds",
      "clips": [
+      "pb:187138",
       "pb:353619",
-      "pb:21617",
-      "pb:131701"
+      "pb:21617"
      ]
     },
     {
      "text": "Doctors have tested what that does. Volunteers took deep breaths of a gas with no oxygen in it, and they passed out after 17 to 20 seconds.",
      "visual": "stopwatch close up",
-     "visual2": "gas mask",
+     "visual2": "oxygen mask",
      "clips": [
       "pb:21222",
       "pb:141102",
@@ -1377,9 +1039,7 @@
      "visual": "vacuum chamber",
      "visual2": "stopwatch close up",
      "clips": [
-      "pb:158368",
-      "pb:21844",
-      "pb:216826"
+      "card:gas"
      ]
     },
     {
@@ -1389,17 +1049,17 @@
      "clips": [
       "pb:15522",
       "pb:26799",
-      "pb:159049"
+      "pb:131701"
      ]
     },
     {
-     "text": "So round one takes seconds again, on the planet with more air than any other.",
+     "text": "So on the planet with more air than any other, you pass out in under 20 seconds, for want of a single breath.",
      "visual": "planet jupiter",
-     "visual2": "stopwatch close up",
+     "visual2": "planet jupiter clouds",
      "clips": [
-      "pb:24858",
-      "pb:43613",
-      "pb:21952"
+      "pb:113440",
+      "pb:160398",
+      "nasa:PIA02873"
      ]
     }
    ]
@@ -1408,88 +1068,49 @@
    "heading": "Jupiter, round two",
    "lines": [
     {
-     "text": "You have oxygen, and you keep falling.",
+     "text": "Now you have oxygen, and you keep falling. And something odd happens. It gets warmer.",
      "visual": "skydiver falling",
-     "visual2": "oxygen tank",
+     "visual2": "warm light clouds",
      "clips": [
-      "pb:25780"
+      "pb:25780",
+      "pb:199558"
      ],
      "hook_clips": [
-      "pb:48563"
-     ]
-    },
-    {
-     "text": "Now something odd happens. It gets warmer.",
-     "visual": "warm light clouds",
-     "visual2": "thermometer hot",
-     "clips": [
-      "pb:199558"
+      "nasa:PIA02873"
      ]
     },
     {
      "text": "In 1995 a NASA probe fell this way, and it kept taking the temperature.",
      "visual": "jupiter probe",
-     "visual2": "planet jupiter clouds",
+     "visual2": "planet jupiter",
      "clips": [
-      "pb:256756",
-      "pb:101792",
-      "pb:55982"
+      "nasa:ARC-1989-AC89-0146-1",
+      "nasa:ARC-1989-AC89-0146-2"
      ]
     },
     {
      "text": "At 22 times Earth's pressure it was over 300 degrees Fahrenheit.",
      "visual": "thermometer hot",
-     "visual2": "pressure gauge",
+     "visual2": "molten metal",
      "clips": [
       "pb:168788",
-      "pb:209885",
-      "pb:140380"
+      "pb:209885"
      ]
     },
     {
-     "text": "You might even fall into the Great Red Spot. That is a storm wider than the whole Earth, and it reaches more than 200 miles down.",
-     "visual": "planet jupiter",
-     "visual2": "planet jupiter clouds",
-     "clips": [
-      "pb:160398",
-      "pb:160178",
-      "pb:113440"
-     ]
-    },
-    {
-     "text": "Its winds pass 400 miles an hour. And still, the storm would not be what stops you.",
-     "visual": "planet jupiter clouds",
-     "visual2": "storm clouds fast",
-     "clips": [
-      "pb:107336",
-      "pb:283426",
-      "pb:16160"
-     ]
-    },
-    {
-     "text": "So somewhere between the freezing top and that oven, there has to be a layer at room temperature.",
+     "text": "So somewhere between the freezing top and that oven, there has to be a layer at room temperature. We worked out where.",
      "visual": "warm light clouds",
-     "visual2": "gas clouds",
+     "visual2": "calculator writing",
      "clips": [
       "pb:22441",
-      "pb:111179",
-      "pb:204006"
+      "pb:204006",
+      "pb:20122"
      ]
     },
     {
-     "text": "We worked out where. It is where the pressure is six or seven times what you know.",
-     "visual": "calculator writing",
-     "visual2": "pressure gauge",
-     "clips": [
-      "pb:20122",
-      "pb:121213",
-      "pb:73144"
-     ]
-    },
-    {
-     "text": "A scuba diver feels that about 180 feet down. People have worked at that pressure.",
+     "text": "It is where the pressure is six or seven times what you know. A scuba diver feels that about 180 feet down.",
      "visual": "scuba diver",
-     "visual2": "deep sea diver",
+     "visual2": "deep ocean dark",
      "clips": [
       "pb:130236",
       "pb:314749",
@@ -1497,9 +1118,9 @@
      ]
     },
     {
-     "text": "So for a few minutes, falling through Jupiter, you would be warm, under a pressure that divers know.",
+     "text": "So for a few minutes, falling through Jupiter, you would be warm, under a pressure that divers have worked in.",
      "visual": "warm light clouds",
-     "visual2": "skydiver falling",
+     "visual2": "gas clouds",
      "clips": [
       "pb:1469",
       "pb:9825",
@@ -1509,49 +1130,56 @@
     {
      "text": "It does not last. Every mile down is hotter than the one before.",
      "visual": "lava close up",
-     "visual2": "thermometer hot",
+     "visual2": "molten metal",
      "clips": [
       "pb:262905",
-      "pb:206890",
-      "pb:144678"
+      "pb:206890"
+     ]
+    },
+    {
+     "text": "You might even fall through the Great Red Spot, a storm wider than the whole Earth, with winds past 400 miles an hour. That is still not what stops you.",
+     "visual": "planet jupiter",
+     "visual2": "planet jupiter clouds",
+     "clips": [
+      "nasa:PIA04866",
+      "pb:160178",
+      "pb:107336"
      ]
     },
     {
      "text": "And there is no bottom to hit. NASA says a spacecraft would have nowhere to land. It would just be crushed, melted and turned to gas.",
      "visual": "gas clouds",
-     "visual2": "molten metal",
+     "visual2": "broken machine",
      "clips": [
       "pb:1154",
       "pb:165041",
-      "pb:158384"
+      "pb:234084"
      ]
     },
     {
-     "text": "The probe sent data for 58 minutes. Then its radio failed, at more than 22 times the pressure you know.",
-     "visual": "broken machine",
-     "visual2": "molten metal",
+     "text": "The probe sent data for 58 minutes before it fell silent. It was built for this fall. You were not.",
+     "visual": "jupiter probe",
+     "visual2": "broken machine",
      "clips": [
+      "nasa:ARC-1995-ACD95-0126",
       "pb:118787",
-      "pb:234084",
       "pb:58013"
      ]
     },
     {
-     "text": "You would not beat the probe. On Jupiter, round two is an oven that you fall into.",
+     "text": "On Jupiter, round two is an oven that you fall into.",
      "visual": "molten metal",
-     "visual2": "falling through clouds",
+     "visual2": "lava close up",
      "clips": [
-      "pb:219833",
-      "pb:64767",
-      "pb:152174"
+      "pb:219833"
      ]
     },
     {
      "text": "The next planet looks calmer. It is not.",
      "visual": "planet saturn",
-     "visual2": "planet jupiter",
+     "visual2": "planet saturn rings",
      "clips": [
-      "pb:161333"
+      "nasa:PIA21046"
      ]
     }
    ]
@@ -1564,234 +1192,125 @@
      "visual": "planet saturn rings",
      "visual2": "planet saturn",
      "clips": [
-      "pb:129938",
-      "pb:10754"
+      "nasa:PIA11667"
      ],
      "hook_clips": [
-      "pb:147239"
+      "nasa:GSFC_20181217_Saturn_m12672_Rings"
      ]
     },
     {
-     "text": "If the door opened a little too early, you would be standing in the rings.",
-     "visual": "planet saturn rings",
-     "visual2": "planet saturn",
-     "clips": [
-      "pb:389190",
-      "pb:223763",
-      "pb:124488"
-     ]
-    },
-    {
-     "text": "They look solid, but they are pieces of ice and rock. Most are between a grain of dust and a house in size.",
+     "text": "Open the door a little too early, and you are in the rings. They look solid, but they are pieces of ice and rock, most of them between a grain of dust and a house in size.",
      "visual": "planet saturn rings",
      "visual2": "frozen ice close up",
      "clips": [
-      "pb:161333",
-      "pb:236893",
-      "pb:7491"
+      "nasa:PIA21628",
+      "pb:389190",
+      "nasa:PIA11142"
      ]
     },
     {
-     "text": "And they are thin. NASA says they are generally about 30 feet thick. That is about as tall as a three floor house.",
-     "visual": "planet saturn rings",
-     "visual2": "town houses",
-     "clips": [
-      "pb:14476",
-      "pb:204585",
-      "pb:5"
-     ]
-    },
-    {
-     "text": "But there is no air up there. That would be the vacuum chamber again, so we aim lower.",
+     "text": "There is no air up there, so that would be the 14 seconds again. We aim lower, where the pressure feels like home.",
      "visual": "outer space stars",
-     "visual2": "vacuum chamber",
+     "visual2": "gas clouds",
      "clips": [
+      "nasa:PIA17172",
       "pb:134308",
-      "pb:158368",
-      "pb:215697"
+      "pb:111179"
      ]
     },
     {
-     "text": "Again we open the door where the pressure feels like home.",
-     "visual": "gas clouds",
-     "visual2": "open door light",
-     "clips": [
-      "pb:111179",
-      "pb:20837"
-     ]
-    },
-    {
-     "text": "Your body feels strangely normal. The pull here is close to what you know on Earth.",
+     "text": "Your body feels strangely normal. Even the pull is close to what you know on Earth.",
      "visual": "person standing calm",
-     "visual2": "planet saturn",
+     "visual2": "clouds",
      "clips": [
       "pb:119600",
-      "pb:133435",
-      "pb:217933"
+      "pb:133435"
      ]
     },
     {
-     "text": "But the thermometer says minus 218 degrees Fahrenheit.",
+     "text": "But the thermometer says minus 218 degrees, and the winds near the equator blow at up to about 1,100 miles an hour.",
      "visual": "frozen thermometer",
-     "visual2": "frozen ice close up",
+     "visual2": "storm clouds fast",
      "clips": [
       "pb:151214",
-      "pb:213424"
-     ]
-    },
-    {
-     "text": "And the winds near the equator blow at up to about 1,100 miles an hour.",
-     "visual": "storm clouds fast",
-     "visual2": "tornado",
-     "clips": [
       "pb:3127",
-      "pb:22070",
-      "pb:107336"
+      "pb:22070"
      ]
     },
     {
-     "text": "You might think the wind is the killer. It sounds like it should be.",
-     "visual": "storm clouds fast",
-     "visual2": "tree in storm",
+     "text": "You might think the wind is the killer. But wind only hurts when you stand against it. A tree breaks because its roots hold it still.",
+     "visual": "tree in storm",
+     "visual2": "storm clouds fast",
      "clips": [
       "pb:283426",
-      "pb:189080",
-      "pb:16160"
-     ]
-    },
-    {
-     "text": "But wind only hurts when you stand against it. A tree breaks because its roots hold it still.",
-     "visual": "tree in storm",
-     "visual2": "strong wind person",
-     "clips": [
       "pb:234784",
-      "pb:122448",
-      "pb:225766"
+      "pb:122448"
      ]
     },
     {
-     "text": "Here nothing holds you still. After a short, violent moment you move with the wind, like a leaf.",
+     "text": "Here nothing holds you still. After a short, violent moment you move with the wind, like a leaf, while the whole sky carries you around the planet.",
      "visual": "leaf in wind",
      "visual2": "falling through clouds",
      "clips": [
       "pb:3258",
-      "pb:3186",
-      "pb:390823"
-     ]
-    },
-    {
-     "text": "Then it would feel like falling through calm air, while the whole sky carries you around the planet.",
-     "visual": "falling through clouds",
-     "visual2": "gas clouds",
-     "clips": [
       "pb:25780",
-      "pb:9825",
       "pb:204006"
      ]
     },
     {
-     "text": "So the wind does not win. The missing oxygen does. Saturn's air is about 96 percent hydrogen.",
-     "visual": "gas clouds",
-     "visual2": "person gasping",
-     "clips": [
-      "pb:1154",
-      "pb:366577",
-      "pb:158384"
-     ]
-    },
-    {
-     "text": "Less than 20 seconds, and the most beautiful view in the solar system fades out.",
+     "text": "So the wind does not win. The missing oxygen does. Less than 20 seconds, and the most beautiful view in the solar system fades out.",
      "visual": "planet saturn rings",
-     "visual2": "blurred vision",
+     "visual2": "gas clouds",
      "clips": [
-      "pb:78820",
-      "pb:1473",
-      "pb:11722"
-     ]
-    }
-   ]
-  },
-  {
-   "heading": "Saturn, round two",
-   "lines": [
-    {
-     "text": "With oxygen, it is the cold that gets you.",
-     "visual": "frozen ice close up",
-     "visual2": "frost close up",
-     "clips": [
-      "pb:27983"
-     ],
-     "hook_clips": [
-      "pb:147239"
+      "nasa:PIA22767",
+      "pb:366577",
+      "nasa:PIA21046"
      ]
     },
     {
-     "text": "It is 90 degrees colder than the coldest air ever measured on Earth.",
+     "text": "Give yourself oxygen, and the cold takes over. It is 90 degrees colder than the coldest air ever measured on Earth, and the fall strips the warmth from you even faster.",
      "visual": "antarctica snow storm",
-     "visual2": "frozen thermometer",
+     "visual2": "skydiver falling",
      "clips": [
+      "pb:27983",
       "pb:327101",
-      "pb:53906",
-      "pb:185273"
+      "pb:190370"
      ]
     },
     {
-     "text": "And you are falling through it at speed, which strips the warmth from you even faster.",
-     "visual": "skydiver falling",
-     "visual2": "frost close up",
+     "text": "Give yourself a warm suit, and you fall on, into the same rising heat and pressure as on Jupiter.",
+     "visual": "warm light clouds",
+     "visual2": "skydiver falling",
      "clips": [
       "pb:64767",
-      "pb:190370",
-      "pb:64759"
-     ]
-    },
-    {
-     "text": "If your suit is warm, you fall on, into the same rising heat and pressure as on Jupiter.",
-     "visual": "warm light clouds",
-     "visual2": "pressure gauge",
-     "clips": [
       "pb:199558",
-      "pb:35094",
-      "pb:22441"
+      "pb:35094"
      ]
     },
     {
-     "text": "We have even watched something go this way. In 2017 NASA steered the Cassini spacecraft into Saturn on purpose.",
+     "text": "We have even watched something go this way. In 2017 NASA steered the Cassini spacecraft into Saturn on purpose, to protect its icy moons from a crash.",
      "visual": "cassini",
-     "visual2": "planet saturn",
+     "visual2": "saturn moon",
      "clips": [
-      "pb:145736",
-      "pb:129938",
-      "pb:48852"
+      "nasa:PIA21440",
+      "pb:145736"
      ]
     },
     {
-     "text": "It had spent its last fuel on visits to the icy moons, and the team wanted to protect those moons from a crash.",
-     "visual": "saturn moon",
-     "visual2": "planet saturn rings",
-     "clips": [
-      "pb:133519",
-      "pb:10754",
-      "pb:350577"
-     ]
-    },
-    {
-     "text": "Now Cassini is gone. It became part of the planet it had studied for 13 years.",
+     "text": "Cassini had studied the planet for 13 years. Then it became part of it.",
      "visual": "planet saturn rings",
      "visual2": "cassini",
      "clips": [
-      "pb:389190",
-      "pb:124488",
-      "pb:223763"
+      "pb:129938",
+      "pb:124488"
      ]
     },
     {
-     "text": "But before we leave Saturn, there is one door we should not skip.",
-     "visual": "planet saturn rings",
+     "text": "But before we leave Saturn, there is one door you should not skip. It is the one where you only need a coat.",
+     "visual": "titan moon",
      "visual2": "open door light",
      "clips": [
-      "pb:161333",
-      "pb:6714",
+      "nasa:PIA21624",
       "pb:20837"
      ]
     }
@@ -1801,43 +1320,24 @@
    "heading": "Titan, the bonus door",
    "lines": [
     {
-     "text": "Saturn has a moon called Titan, and it is the strangest place in this whole video.",
+     "text": "Titan is a moon of Saturn. It is bigger than Mercury, and it has something Mercury does not. Real air.",
      "visual": "titan moon",
      "visual2": "orange haze",
      "clips": [
+      "nasa:PIA21624",
       "pb:132365",
-      "pb:73428",
       "pb:161328"
      ],
      "hook_clips": [
-      "pb:132363"
+      "nasa:GSFC_20170728_Titan_m12467_Discovery_4k"
      ]
     },
     {
-     "text": "It is not a planet. But it is bigger than Mercury, and it has something Mercury does not. Real air.",
-     "visual": "titan moon",
-     "visual2": "planet mercury",
-     "clips": [
-      "pb:226216",
-      "pb:25795",
-      "pb:33065"
-     ]
-    },
-    {
-     "text": "The pressure on the ground is about 45 percent higher than at home.",
-     "visual": "pressure gauge",
-     "visual2": "orange haze",
+     "text": "The pressure on the ground is about 45 percent higher than at home. That is like the bottom of a deep swimming pool, about 15 feet down.",
+     "visual": "swimming pool underwater",
+     "visual2": "pressure gauge",
      "clips": [
       "pb:209885",
-      "pb:1469",
-      "pb:121213"
-     ]
-    },
-    {
-     "text": "That is like the bottom of a deep swimming pool, about 15 feet down.",
-     "visual": "swimming pool underwater",
-     "visual2": "scuba diver",
-     "clips": [
       "pb:83059",
       "pb:314749"
      ]
@@ -1845,49 +1345,29 @@
     {
      "text": "So nothing boils here, and nothing crushes you. You could leave the pressure suit at home.",
      "visual": "orange haze",
-     "visual2": "space suit empty",
+     "visual2": "astronaut suit close up",
+     "clips": [
+      "nasa:PIA08113",
+      "pb:171362"
+     ]
+    },
+    {
+     "text": "Round one is still the breath. The air is about 95 percent nitrogen, with no oxygen you could use. Under 20 seconds, as usual.",
+     "visual": "orange haze",
+     "visual2": "stopwatch close up",
      "clips": [
       "pb:22441",
-      "pb:171362",
-      "pb:126662"
-     ]
-    },
-    {
-     "text": "Round one is still the breath. The air is about 95 percent nitrogen, with no oxygen you could use.",
-     "visual": "orange haze",
-     "visual2": "gas mask",
-     "clips": [
-      "pb:187140",
       "pb:187136",
-      "pb:141102"
-     ]
-    },
-    {
-     "text": "Under 20 seconds, as usual.",
-     "visual": "stopwatch close up",
-     "visual2": "orange haze",
-     "clips": [
       "pb:37006"
      ]
     },
     {
-     "text": "Then round two, and it is the cold. Titan is at minus 290 degrees Fahrenheit.",
-     "visual": "frozen thermometer",
-     "visual2": "frozen ice close up",
+     "text": "Round two is the cold. Titan is at minus 290 degrees. Water ice plays the part of rock there, and the lakes and the rain are liquid methane.",
+     "visual": "methane lake",
+     "visual2": "frozen thermometer",
      "clips": [
       "pb:32082",
-      "pb:47614",
-      "pb:385077"
-     ]
-    },
-    {
-     "text": "Water ice plays the part of rock there. The lakes and the rain are made of liquid methane.",
-     "visual": "methane lake",
-     "visual2": "rain on water",
-     "clips": [
-      "pb:119064",
-      "pb:8258",
-      "pb:126816"
+      "pb:47614"
      ]
     },
     {
@@ -1897,31 +1377,39 @@
      "clips": [
       "pb:187135",
       "pb:329674",
-      "pb:187138"
-     ]
-    },
-    {
-     "text": "Not a pressure suit. Not a capsule. A mask and a very good coat.",
-     "visual": "winter jacket",
-     "visual2": "snow walking",
-     "clips": [
-      "pb:189876",
-      "pb:188778",
-      "pb:100316"
+      "pb:189876"
      ]
     },
     {
      "text": "In all the places we have seen away from Earth, that is the shortest shopping list.",
      "visual": "shopping list",
-     "visual2": "titan moon",
+     "visual2": "starry sky",
      "clips": [
       "pb:47601",
-      "pb:73144",
-      "pb:133518"
+      "pb:73144"
      ]
     },
     {
-     "text": "NASA is sending a flying robot there. It is called Dragonfly, and it should arrive in 2034.",
+     "text": "And you could do more than stand there. The air is about four times as dense as ours, and gravity is only one seventh.",
+     "visual": "orange haze",
+     "visual2": "birds flying sunset",
+     "clips": [
+      "nasa:PIA17172",
+      "pb:19641",
+      "pb:121799"
+     ]
+    },
+    {
+     "text": "Some people have worked out that you could strap on a pair of wings, and simply fly.",
+     "visual": "birds flying sunset",
+     "visual2": "person jumping",
+     "clips": [
+      "pb:375658",
+      "pb:140113"
+     ]
+    },
+    {
+     "text": "NASA is sending a flying robot first. It is called Dragonfly, and it should arrive in 2034.",
      "visual": "drone flying",
      "visual2": "titan moon",
      "clips": [
@@ -1931,23 +1419,13 @@
      ]
     },
     {
-     "text": "Flying is easy there. The air is about four times as dense as ours, and gravity is only one seventh.",
-     "visual": "orange haze",
-     "visual2": "drone flying",
+     "text": "On the ground of Titan, you would last as long as your air and your coat hold out. No planet but home can offer you that.",
+     "visual": "titan moon",
+     "visual2": "winter jacket",
      "clips": [
-      "pb:19641",
-      "pb:121799",
-      "pb:5"
-     ]
-    },
-    {
-     "text": "Some people have worked out that you could strap on a pair of wings there, and simply fly.",
-     "visual": "birds flying sunset",
-     "visual2": "titan moon",
-     "clips": [
-      "pb:375658",
-      "pb:140113",
-      "pb:384946"
+      "pb:188778",
+      "pb:132363",
+      "pb:100316"
      ]
     },
     {
@@ -1955,9 +1433,7 @@
      "visual": "planet uranus",
      "visual2": "planet neptune",
      "clips": [
-      "pb:382004",
-      "pb:390869",
-      "pb:226381"
+      "nasa:PIA18182"
      ]
     }
    ]
@@ -1966,69 +1442,40 @@
    "heading": "Uranus, the one that smells",
    "lines": [
     {
-     "text": "Uranus is a pale blue green ball, tipped over on its side.",
+     "text": "Uranus is a pale blue green ball, tipped over on its side. Only one spacecraft has ever been there, Voyager 2, in January 1986.",
      "visual": "planet uranus",
-     "visual2": "planet uranus rings",
+     "visual2": "voyager spacecraft",
      "clips": [
-      "pb:382004",
       "pb:226381",
-      "pb:217933"
+      "pb:382004",
+      "nasa:PIA04495"
      ],
      "hook_clips": [
-      "pb:226381"
+      "nasa:PIA18182"
      ]
     },
     {
-     "text": "Only one spacecraft has ever been there to look. Voyager 2 flew past in January 1986.",
-     "visual": "voyager spacecraft",
-     "visual2": "planet uranus",
-     "clips": [
-      "pb:385798",
-      "pb:20042",
-      "pb:389188"
-     ]
-    },
-    {
-     "text": "In 2018 astronomers found out what is in its upper clouds. It is hydrogen sulfide.",
+     "text": "In 2018 astronomers found out what is in its upper clouds. It is hydrogen sulfide, the gas that gives rotten eggs their smell.",
      "visual": "telescope observatory",
-     "visual2": "planet uranus",
+     "visual2": "rotten eggs",
      "clips": [
       "pb:29342",
-      "pb:144178",
-      "pb:26967"
-     ]
-    },
-    {
-     "text": "That is the gas that gives rotten eggs their smell.",
-     "visual": "rotten eggs",
-     "visual2": "broken egg",
-     "clips": [
       "pb:322655",
       "pb:220476"
      ]
     },
     {
-     "text": "So the internet decided that the smell would be the worst part. The scientist who led the study disagreed.",
+     "text": "So is the smell the worst part? Patrick Irwin of Oxford, who led the study, said that suffocation and the cold would get you long before it did.",
      "visual": "person covering nose",
-     "visual2": "telescope observatory",
+     "visual2": "frost close up",
      "clips": [
       "pb:30706",
-      "pb:28243",
-      "pb:134308"
-     ]
-    },
-    {
-     "text": "Patrick Irwin of Oxford said that suffocation and the cold would get you long before the smell did.",
-     "visual": "frost close up",
-     "visual2": "person gasping",
-     "clips": [
       "pb:21146",
-      "pb:61292",
-      "pb:246894"
+      "pb:61292"
      ]
     },
     {
-     "text": "He is describing our two rounds exactly.",
+     "text": "That is our round one and our round two, in the right order.",
      "visual": "stopwatch close up",
      "visual2": "planet uranus",
      "clips": [
@@ -2036,51 +1483,32 @@
      ]
     },
     {
-     "text": "Round one. The air is hydrogen, helium and a little methane. No oxygen. Under 20 seconds, and you are out.",
+     "text": "Round one. The air is hydrogen, helium and a little methane. No oxygen, and under 20 seconds.",
      "visual": "gas clouds",
-     "visual2": "person gasping",
+     "visual2": "planet uranus",
      "clips": [
       "pb:111179",
       "pb:366577",
       "pb:3186"
      ]
-    }
-   ]
-  },
-  {
-   "heading": "Uranus, round two",
-   "lines": [
+    },
     {
-     "text": "Where the pressure is like home, it is about minus 323 degrees Fahrenheit.",
-     "visual": "frozen thermometer",
-     "visual2": "frozen ice close up",
+     "text": "Round two. Where the pressure is like home, it is about minus 323 degrees. That is cold enough to turn the air in your tank liquid.",
+     "visual": "liquid nitrogen",
+     "visual2": "frozen thermometer",
      "clips": [
       "pb:345020",
-      "pb:7141",
-      "pb:63281"
-     ],
-     "hook_clips": [
-      "pb:226381"
-     ]
-    },
-    {
-     "text": "That is cold enough to turn the air in your tank liquid.",
-     "visual": "liquid nitrogen",
-     "visual2": "oxygen tank",
-     "clips": [
       "pb:98025",
-      "pb:234416",
-      "pb:2344"
+      "pb:234416"
      ]
     },
     {
-     "text": "So we have to change the order here. On Uranus the cold attacks you and your rescue at the same time.",
+     "text": "So on Uranus the cold attacks you and your rescue at the same time.",
      "visual": "liquid nitrogen",
      "visual2": "frozen ice close up",
      "clips": [
       "pb:7105",
-      "pb:236893",
-      "pb:7491"
+      "pb:236893"
      ]
     },
     {
@@ -2088,54 +1516,33 @@
      "visual": "planet uranus",
      "visual2": "frozen thermometer",
      "clips": [
-      "pb:382004",
       "pb:142579",
       "pb:281915"
      ]
     },
     {
-     "text": "And if the door opens near the winter pole, it is dark as well.",
+     "text": "And near the winter pole it is dark as well. Because the planet lies on its side, one half can sit in darkness for 21 years.",
      "visual": "dark night sky",
-     "visual2": "planet uranus",
+     "visual2": "long dark winter",
      "clips": [
       "pb:183279",
       "pb:202877",
-      "pb:169951"
+      "pb:103801"
      ]
     },
     {
-     "text": "Because the planet lies on its side, one half can sit in winter darkness for 21 years.",
-     "visual": "long dark winter",
-     "visual2": "planet uranus rings",
-     "clips": [
-      "pb:103801",
-      "pb:385077",
-      "pb:32082"
-     ]
-    },
-    {
-     "text": "If you were born when the night began, you would be an adult at the first sunrise.",
+     "text": "If you were born when that night began, you would be an adult at the first sunrise.",
      "visual": "family walk",
-     "visual2": "long dark winter",
+     "visual2": "sunrise",
      "clips": [
       "pb:91853",
-      "pb:212511",
-      "pb:139362"
+      "pb:212511"
      ]
     },
     {
-     "text": "And then there is what may be happening far below you.",
-     "visual": "dark clouds lightning",
-     "visual2": "planet uranus",
-     "clips": [
-      "pb:28067",
-      "pb:3127"
-     ]
-    },
-    {
-     "text": "In lab tests, scientists hit plastic with powerful lasers to copy the pressure inside these planets, and tiny diamonds formed.",
+     "text": "Far below you, there may be diamonds. In lab tests, scientists hit plastic with powerful lasers to copy the pressure inside these planets, and tiny diamonds formed.",
      "visual": "diamonds falling",
-     "visual2": "laboratory laser",
+     "visual2": "laser laboratory",
      "clips": [
       "pb:3122",
       "pb:88226",
@@ -2143,33 +1550,21 @@
      ]
     },
     {
-     "text": "Some think diamonds sink through the deep layers of Uranus and Neptune like slow rain. Others are not convinced.",
+     "text": "Some think they sink through the deep layers like slow rain. Others are not convinced. Either way, it happens thousands of miles below the place where you ran out of time.",
      "visual": "diamonds falling",
-     "visual2": "planet neptune",
+     "visual2": "dark clouds lightning",
      "clips": [
       "pb:6152",
-      "pb:50040",
-      "pb:398"
-     ]
-    },
-    {
-     "text": "You would never see it. It happens thousands of miles below the place where you ran out of time.",
-     "visual": "dark clouds lightning",
-     "visual2": "deep ocean dark",
-     "clips": [
       "pb:16160",
-      "pb:918",
       "pb:364463"
      ]
     },
     {
      "text": "There is one more planet, and it is the farthest from any help.",
      "visual": "planet neptune",
-     "visual2": "deep space",
+     "visual2": "outer space stars",
      "clips": [
-      "pb:188508",
-      "pb:215697",
-      "pb:390869"
+      "nasa:PIA01492"
      ]
     }
    ]
@@ -2178,100 +1573,88 @@
    "heading": "Neptune, the far end",
    "lines": [
     {
-     "text": "Neptune is about 2.8 billion miles from the Sun.",
-     "visual": "planet neptune",
-     "visual2": "deep space",
+     "text": "The last door opens a little early, on Triton, the largest moon of Neptune. It is minus 391 degrees Fahrenheit there.",
+     "visual": "triton",
+     "visual2": "frozen ice close up",
      "clips": [
-      "pb:398",
-      "pb:133518"
+      "nasa:PIA00317",
+      "pb:47614",
+      "nasa:PIA01536"
      ],
      "hook_clips": [
-      "pb:50040"
+      "nasa:PIA00340"
      ]
     },
     {
-     "text": "One year there takes 165 of ours. The planet was found in 1846, and it finished its first full trip since then in 2011.",
-     "visual": "planet neptune",
-     "visual2": "solar system",
+     "text": "It is so cold that most of the ground is frozen nitrogen. And nitrogen is most of the air you are breathing right now.",
+     "visual": "frozen ice close up",
+     "visual2": "person breathing outdoors",
      "clips": [
-      "pb:188508",
-      "pb:281915",
+      "pb:7105",
+      "pb:184538",
+      "pb:1049"
+     ]
+    },
+    {
+     "text": "So you are standing on frozen air, with almost nothing above it. 14 seconds.",
+     "visual": "triton",
+     "visual2": "frozen ice close up",
+     "clips": [
+      "pb:236893",
+      "pb:27983"
+     ]
+    },
+    {
+     "text": "We try again, and this time we hit the planet. Neptune is about 2.8 billion miles from the Sun, and one year there takes 165 of ours.",
+     "visual": "planet neptune",
+     "visual2": "outer space stars",
+     "clips": [
+      "nasa:PIA01492",
+      "pb:133518",
       "pb:390869"
      ]
     },
     {
-     "text": "Noon here is about 900 times dimmer than noon on Earth. To you it would look like dusk.",
+     "text": "Noon is about 900 times dimmer than on Earth. To you it would look like dusk.",
      "visual": "dusk landscape",
-     "visual2": "planet neptune",
+     "visual2": "dark night sky",
      "clips": [
       "pb:201308",
-      "pb:22183",
-      "pb:93914"
+      "pb:22183"
      ]
     },
     {
-     "text": "The winds are the fastest of any planet. They pass 1,200 miles an hour.",
+     "text": "The winds are the fastest of any planet, past 1,200 miles an hour. As on Saturn, they would carry you more than they would hit you.",
      "visual": "storm clouds fast",
-     "visual2": "planet neptune",
+     "visual2": "leaf in wind",
      "clips": [
       "pb:107336",
       "pb:283426",
-      "pb:3127"
-     ]
-    },
-    {
-     "text": "As on Saturn, they would carry you more than they would hit you.",
-     "visual": "leaf in wind",
-     "visual2": "falling through clouds",
-     "clips": [
-      "pb:102513",
-      "pb:25780",
       "pb:3258"
      ]
     },
     {
-     "text": "The air is hydrogen and helium again. So round one is the same few seconds.",
-     "visual": "gas clouds",
-     "visual2": "person gasping",
+     "text": "Round one is the same few seconds. Round two is minus 330 degrees.",
+     "visual": "frozen ice close up",
+     "visual2": "gas clouds",
      "clips": [
       "pb:9825",
-      "pb:187140",
-      "pb:204006"
-     ]
-    },
-    {
-     "text": "Round two is minus 330 degrees Fahrenheit.",
-     "visual": "frozen ice close up",
-     "visual2": "frozen thermometer",
-     "clips": [
-      "pb:213424",
-      "pb:151214"
-     ]
-    },
-    {
-     "text": "Neptune is much farther from the Sun than Uranus, but it is hardly any colder. It still leaks heat from inside.",
-     "visual": "planet neptune",
-     "visual2": "glowing embers",
-     "clips": [
-      "pb:239511",
-      "pb:211718",
-      "pb:140380"
+      "pb:213424"
      ]
     },
     {
      "text": "So say everything works. You have air, heat and a suit. Then you are left with the distance.",
      "visual": "astronaut alone in space",
-     "visual2": "deep space",
+     "visual2": "planet neptune",
      "clips": [
       "pb:143016",
-      "pb:19641",
-      "pb:126662"
+      "pb:19641"
      ]
     },
     {
      "text": "The Sun is still up there. But it has shrunk to a tiny, bright point, more like a star than a sun.",
      "visual": "bright star night",
-     "visual2": "planet neptune",
+     "visual2": "starry sky",
      "clips": [
       "pb:18740",
       "pb:183279",
@@ -2279,23 +1662,21 @@
      ]
     },
     {
-     "text": "You call for help. The signal moves at the speed of light, and it still needs four hours to reach the Earth.",
+     "text": "You call for help. The signal moves at the speed of light, and it still needs four hours to reach the Earth. The answer needs four more.",
      "visual": "radio antenna",
      "visual2": "satellite dish",
      "clips": [
       "pb:40041",
-      "pb:179775",
-      "pb:42065"
+      "card:call",
+      "card:call@2"
      ]
     },
     {
-     "text": "The answer needs four more. That is eight hours to hear someone say hello.",
+     "text": "That is eight hours to hear someone say hello.",
      "visual": "satellite dish",
-     "visual2": "clock ticking",
+     "visual2": "stopwatch close up",
      "clips": [
-      "pb:144178",
-      "pb:201528",
-      "pb:66522"
+      "pb:144178"
      ]
     },
     {
@@ -2303,153 +1684,18 @@
      "visual": "voyager spacecraft",
      "visual2": "planet neptune",
      "clips": [
+      "nasa:PIA04495",
       "pb:256758",
-      "pb:385798",
-      "pb:20042"
+      "pb:385798"
      ]
     },
     {
-     "text": "On the way out, the last killer is not the air or the cold. It is being alone.",
+     "text": "At the far end, the last killer is not the air or the cold. It is being alone.",
      "visual": "astronaut alone in space",
-     "visual2": "deep space",
+     "visual2": "starry sky",
      "clips": [
       "pb:121799",
-      "pb:5",
-      "pb:217933"
-     ]
-    }
-   ]
-  },
-  {
-   "heading": "Triton, the last door",
-   "lines": [
-    {
-     "text": "Before we go home, there is one more door. It opens on Triton, the largest moon of Neptune.",
-     "visual": "triton",
-     "visual2": "planet neptune",
-     "clips": [
-      "pb:188507",
-      "pb:50040"
-     ],
-     "hook_clips": [
-      "pb:188511"
-     ]
-    },
-    {
-     "text": "Only Voyager 2 has ever seen it up close. It measured minus 391 degrees Fahrenheit.",
-     "visual": "voyager spacecraft",
-     "visual2": "triton",
-     "clips": [
-      "pb:389188",
-      "pb:188508",
-      "pb:256758"
-     ]
-    },
-    {
-     "text": "That is one of the coldest surfaces we know of in the whole solar system.",
-     "visual": "triton",
-     "visual2": "frozen ice close up",
-     "clips": [
-      "pb:27983",
-      "pb:47614",
-      "pb:7141"
-     ]
-    },
-    {
-     "text": "It is so cold that most of the ground is nitrogen, frozen solid.",
-     "visual": "frozen ice close up",
-     "visual2": "triton",
-     "clips": [
-      "pb:7105",
-      "pb:21146",
-      "pb:236893"
-     ]
-    },
-    {
-     "text": "Think about that for a second. Nitrogen is most of the air you are breathing right now.",
-     "visual": "person breathing outdoors",
-     "visual2": "triton",
-     "clips": [
-      "pb:184538",
-      "pb:1049",
-      "pb:184539"
-     ]
-    },
-    {
-     "text": "On Triton, you would be standing on frozen air.",
-     "visual": "triton",
-     "visual2": "triton",
-     "clips": [
-      "pb:188511"
-     ]
-    },
-    {
-     "text": "There is a very thin atmosphere above it, also mostly nitrogen. It is far too thin to help you.",
-     "visual": "triton",
-     "visual2": "dark night sky",
-     "clips": [
-      "pb:202877",
-      "pb:183279",
-      "pb:234080"
-     ]
-    },
-    {
-     "text": "So the first killer is an old friend. It is the vacuum chamber, and about 14 seconds.",
-     "visual": "stopwatch close up",
-     "visual2": "vacuum chamber",
-     "clips": [
-      "pb:68062",
-      "pb:137085",
-      "pb:7374"
-     ]
-    },
-    {
-     "text": "And the second one is the cold, coming up through your boots.",
-     "visual": "frozen ice close up",
-     "visual2": "snow walking",
-     "clips": [
-      "pb:7491",
-      "pb:329674",
-      "pb:213424"
-     ]
-    },
-    {
-     "text": "But even here, something moves. Voyager saw a dark plume shooting about five miles up into the sky.",
-     "visual": "voyager spacecraft",
-     "visual2": "triton",
-     "clips": [
-      "pb:385798",
-      "pb:20042",
-      "pb:134308"
-     ]
-    },
-    {
-     "text": "Scientists think that it was gas, bursting out from under the ice.",
-     "visual": "triton",
-     "visual2": "frozen ice close up",
-     "clips": [
-      "pb:385077",
-      "pb:215697",
-      "pb:133518"
-     ]
-    },
-    {
-     "text": "So the farthest door in this video opens on a place that is frozen, airless and still not dead.",
-     "visual": "triton",
-     "visual2": "frozen ice close up",
-     "clips": [
-      "pb:188510",
-      "pb:213424",
-      "pb:47614"
-     ]
-    },
-    {
-     "text": "Now we can go home.",
-     "visual": "earth from space",
-     "visual2": "earth from space",
-     "clips": [
-      "pb:232205",
-      "pb:2611"
+      "pb:5"
      ]
     }
    ]
@@ -2458,228 +1704,101 @@
    "heading": "The final score",
    "lines": [
     {
-     "text": "So let us count the results of round one.",
-     "visual": "writing on paper",
-     "visual2": "stopwatch close up",
+     "text": "So here is the score. Mercury and Mars, about 14 seconds.",
+     "visual": "cratered surface",
+     "visual2": "planet mars",
      "clips": [
-      "pb:8256"
+      "nasa:PIA15164",
+      "nasa:PIA00003"
      ],
      "hook_clips": [
-      "pb:131468"
+      "nasa:PIA18033"
      ]
     },
     {
-     "text": "On Mercury and Mars there is not enough pressure, and you have about 14 seconds.",
-     "visual": "cratered surface",
-     "visual2": "planet mars surface",
-     "clips": [
-      "pb:287865",
-      "pb:145733",
-      "pb:387175"
-     ]
-    },
-    {
-     "text": "On Jupiter and Saturn there is plenty of air, but none of it is oxygen.",
+     "text": "Jupiter, Saturn, Uranus and Neptune, under 20 seconds.",
      "visual": "planet jupiter",
-     "visual2": "planet saturn",
+     "visual2": "planet uranus",
      "clips": [
-      "pb:24858",
-      "pb:147239"
+      "nasa:PIA02873",
+      "nasa:PIA11667"
      ]
     },
     {
-     "text": "On Uranus and Neptune it is the same story. You get less than 20 seconds.",
-     "visual": "planet uranus",
-     "visual2": "planet neptune",
-     "clips": [
-      "pb:226381",
-      "pb:50040"
-     ]
-    },
-    {
-     "text": "And on Venus, the heat gets there before the gas does. Probably.",
+     "text": "And Venus, probably the shortest of all, because there the heat gets to you before the gas does.",
      "visual": "planet venus",
      "visual2": "lava close up",
      "clips": [
+      "nasa:PIA00254",
       "pb:262905",
-      "pb:144678",
-      "pb:234084"
+      "pb:144678"
      ]
     },
     {
-     "text": "Then round two, where the planets finally show who they are.",
-     "visual": "planet mars",
-     "visual2": "planet saturn",
-     "clips": [
-      "pb:32990"
-     ]
-    },
-    {
-     "text": "On Mercury, it is the ground, too hot by day and too cold by night.",
+     "text": "With a little help? On Mercury you last until you fall asleep. On Mars, until the first night.",
      "visual": "cratered surface",
-     "visual2": "planet mercury",
+     "visual2": "night desert stars",
      "clips": [
-      "pb:226216",
-      "pb:162916"
+      "nasa:PIA12998",
+      "pb:31569",
+      "pb:234080"
      ]
     },
     {
-     "text": "On Venus, it is a pressure no human has ever felt.",
-     "visual": "planet venus",
-     "visual2": "planet venus clouds",
+     "text": "On Venus, the pressure is past anything a body has been tested for. And on the four giants nothing helps for long, because there is nowhere to stand.",
+     "visual": "planet jupiter",
+     "visual2": "deep ocean dark",
      "clips": [
       "pb:385259",
-      "pb:254323"
+      "nasa:PIA01384",
+      "pb:160398"
      ]
     },
     {
-     "text": "On Mars, it is the first night.",
-     "visual": "night desert stars",
-     "visual2": "planet mars surface",
+     "text": "The best door away from home is Titan, with a mask and a coat. Second place, a balloon in the clouds of Venus.",
+     "visual": "titan moon",
+     "visual2": "planet venus clouds",
      "clips": [
-      "pb:31569"
-     ]
-    },
-    {
-     "text": "On Jupiter, it is the oven below you.",
-     "visual": "molten metal",
-     "visual2": "planet jupiter",
-     "clips": [
-      "pb:165041"
-     ]
-    },
-    {
-     "text": "And on Saturn, Uranus and Neptune, it is a cold deeper than any weather we have ever measured on the Earth.",
-     "visual": "frozen ice close up",
-     "visual2": "planet neptune",
-     "clips": [
-      "pb:27983",
-      "pb:390869",
-      "pb:47614"
+      "nasa:PIA21624",
+      "pb:132363",
+      "pb:353193"
      ]
     },
     {
      "text": "Six planets, one killer. You were never really fighting the planet. You were missing home.",
      "visual": "earth from space",
-     "visual2": "atmosphere from space",
+     "visual2": "astronaut alone in space",
      "clips": [
-      "pb:2611",
-      "pb:51560",
-      "pb:20763"
+      "nasa:as17-148-22727",
+      "nasa:iss074e0779393"
      ]
     },
     {
      "text": "The breath you just took has about 21 percent oxygen in it. Nobody handed it to you. It was simply there.",
      "visual": "person breathing outdoors",
-     "visual2": "forest sunlight",
+     "visual2": "forest",
      "clips": [
       "pb:184538",
-      "pb:49981",
-      "pb:1049"
+      "card:air",
+      "pb:49981"
      ]
     },
     {
      "text": "None of the other seven planets has that. Not one.",
      "visual": "starry sky",
-     "visual2": "planet mars",
-     "clips": [
-      "pb:10339",
-      "pb:65129",
-      "pb:202877"
-     ]
-    },
-    {
-     "text": "So where would you last the longest, if we helped you?",
-     "visual": "question mark light",
-     "visual2": "hourglass",
-     "clips": [
-      "pb:28243",
-      "pb:26452"
-     ]
-    },
-    {
-     "text": "On Titan, with a mask and a coat.",
-     "visual": "titan moon",
-     "visual2": "titan moon",
-     "clips": [
-      "pb:132363"
-     ]
-    },
-    {
-     "text": "In the clouds of Venus, with a balloon and some air.",
-     "visual": "planet venus clouds",
-     "visual2": "planet venus",
-     "clips": [
-      "pb:353193",
-      "pb:152085"
-     ]
-    },
-    {
-     "text": "On Mars, with a suit and a heater.",
-     "visual": "planet mars surface",
-     "visual2": "red desert",
-     "clips": [
-      "pb:149029"
-     ]
-    },
-    {
-     "text": "On Mercury, only if you never stop walking.",
-     "visual": "cratered surface",
-     "visual2": "planet mercury",
-     "clips": [
-      "pb:288329"
-     ]
-    },
-    {
-     "text": "And on the four giants, nothing helps for long, because there is nowhere to stand.",
-     "visual": "planet jupiter",
-     "visual2": "planet jupiter",
-     "clips": [
-      "pb:160398",
-      "pb:55982",
-      "pb:113440"
-     ]
-    },
-    {
-     "text": "Which planet surprised you most?",
-     "visual": "solar system",
-     "visual2": "solar system",
-     "clips": [
-      "pb:6714"
-     ]
-    },
-    {
-     "text": "Venus with its balloons?",
-     "visual": "planet venus",
-     "visual2": "planet venus clouds",
-     "clips": [
-      "pb:87888"
-     ]
-    },
-    {
-     "text": "Jupiter with its warm layer?",
-     "visual": "planet jupiter",
-     "visual2": "planet jupiter",
-     "clips": [
-      "pb:42691"
-     ]
-    },
-    {
-     "text": "Or Uranus with that smell?",
-     "visual": "planet uranus",
-     "visual2": "planet uranus",
-     "clips": [
-      "pb:382004"
-     ]
-    },
-    {
-     "text": "Tell me in the comments which one, and why.",
-     "visual": "planet saturn",
      "visual2": "earth from space",
      "clips": [
-      "pb:129938",
+      "pb:73144"
+     ]
+    },
+    {
+     "text": "So if you had to step through one of these doors, which one would you pick? Tell me in the comments.",
+     "visual": "open door light",
+     "visual2": "planet saturn",
+     "clips": [
+      "pb:6714",
       "pb:56751",
-      "pb:10754"
+      "nasa:PIA21046"
      ]
     }
    ]
@@ -2750,24 +1869,39 @@
  ],
  "evidence": [
   {
+   "at": "hook",
+   "url": "https://en.wikipedia.org/wiki/Space_exposure",
+   "access": "opened"
+  },
+  {
    "at": "1/1",
-   "calc": "our own transition"
+   "url": "https://en.wikipedia.org/wiki/Space_exposure",
+   "access": "opened"
   },
   {
    "at": "1/2",
-   "calc": "our own transition"
+   "url": "https://en.wikipedia.org/wiki/Space_exposure",
+   "access": "opened"
   },
   {
    "at": "1/3",
-   "calc": "our own transition"
+   "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
+   "access": "opened"
+  },
+  {
+   "at": "1/3",
+   "url": "https://en.wikipedia.org/wiki/Armstrong_limit",
+   "access": "opened"
   },
   {
    "at": "1/4",
-   "calc": "our own transition"
+   "url": "https://en.wikipedia.org/wiki/Space_exposure",
+   "access": "opened"
   },
   {
    "at": "1/5",
-   "calc": "our own transition"
+   "url": "https://www.nasa.gov/history/50-years-ago-remembering-the-crew-of-soyuz-11/",
+   "access": "opened"
   },
   {
    "at": "1/6",
@@ -2775,51 +1909,19 @@
    "access": "opened"
   },
   {
-   "at": "1/7",
-   "url": "https://en.wikipedia.org/wiki/Space_exposure",
-   "access": "opened"
-  },
-  {
-   "at": "1/8",
-   "url": "https://en.wikipedia.org/wiki/Space_exposure",
-   "access": "opened"
-  },
-  {
-   "at": "1/9",
-   "url": "https://en.wikipedia.org/wiki/Space_exposure",
-   "access": "opened"
-  },
-  {
-   "at": "1/10",
-   "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
-   "access": "opened"
-  },
-  {
-   "at": "1/10",
-   "url": "https://en.wikipedia.org/wiki/Armstrong_limit",
-   "access": "opened"
-  },
-  {
-   "at": "1/11",
-   "url": "https://en.wikipedia.org/wiki/Space_exposure",
-   "access": "opened"
-  },
-  {
-   "at": "1/12",
-   "url": "https://www.nasa.gov/history/50-years-ago-remembering-the-crew-of-soyuz-11/",
-   "access": "opened"
-  },
-  {
-   "at": "1/13",
-   "url": "https://en.wikipedia.org/wiki/Space_exposure",
-   "access": "opened"
-  },
-  {
-   "at": "1/13",
+   "at": "1/6",
    "calc": "90 seconds = a minute and a half"
   },
   {
-   "at": "1/14",
+   "at": "1/7",
+   "calc": "our own transition"
+  },
+  {
+   "at": "1/8",
+   "calc": "our own transition"
+  },
+  {
+   "at": "1/9",
    "calc": "our own transition"
   },
   {
@@ -2834,90 +1936,128 @@
   },
   {
    "at": "2/3",
+   "calc": "conclusion of this chapter"
+  },
+  {
+   "at": "2/4",
    "url": "https://science.nasa.gov/mercury/facts/",
    "access": "opened"
   },
   {
    "at": "2/4",
-   "calc": "conclusion of this chapter"
-  },
-  {
-   "at": "2/5",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "2/5",
    "calc": "no real atmosphere, so no sunlight is scattered"
   },
   {
-   "at": "2/6",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "2/7",
+   "at": "2/5",
    "url": "https://en.wikipedia.org/wiki/Space_exposure",
    "access": "opened"
   },
   {
+   "at": "2/5",
+   "url": "https://science.nasa.gov/mercury/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "2/6",
+   "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
+   "access": "opened"
+  },
+  {
+   "at": "2/6",
+   "url": "https://en.wikipedia.org/wiki/Uncontrolled_decompression",
+   "access": "opened"
+  },
+  {
    "at": "2/7",
+   "calc": "our own transition"
+  },
+  {
+   "at": "2/8",
    "url": "https://science.nasa.gov/mercury/facts/",
    "access": "opened"
   },
   {
    "at": "2/8",
-   "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
-   "access": "opened"
-  },
-  {
-   "at": "2/8",
-   "url": "https://en.wikipedia.org/wiki/Uncontrolled_decompression",
-   "access": "opened"
+   "calc": "800 F = 430 C, in the range of a hot pizza oven, everyday comparison"
   },
   {
    "at": "2/9",
-   "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
-   "access": "opened"
+   "calc": "our own transition"
   },
   {
    "at": "2/9",
-   "url": "https://en.wikipedia.org/wiki/Uncontrolled_decompression",
+   "url": "https://science.nasa.gov/mercury/facts/",
    "access": "opened"
   },
   {
    "at": "2/10",
-   "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
-   "access": "opened"
-  },
-  {
-   "at": "2/10",
-   "calc": "an open airway lets the expanding gas out"
+   "calc": "our own transition"
   },
   {
    "at": "2/11",
+   "url": "https://science.nasa.gov/mercury/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "2/11",
+   "calc": "radius 1,516 miles x 2 x 3.1416 = 9,525 miles; / (176 x 24 h = 4,224 h) = 2.3 mph"
+  },
+  {
+   "at": "2/12",
+   "calc": "2.3 mph is below a normal walking speed of about 3 mph"
+  },
+  {
+   "at": "2/13",
+   "url": "https://science.nasa.gov/mercury/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "2/13",
+   "calc": "radius 1,516 miles x 2 x 3.1416 = 9,525 miles; / (176 x 24 h = 4,224 h) = 2.3 mph"
+  },
+  {
+   "at": "2/13",
+   "calc": "9,525 miles around / 176 days = 54.1 miles a day; 2 x 26.2 = 52.4 miles"
+  },
+  {
+   "at": "2/14",
+   "calc": "our own conclusion"
+  },
+  {
+   "at": "2/15",
    "calc": "our own conclusion"
   },
   {
    "at": "3/1",
-   "calc": "our own transition"
-  },
-  {
-   "at": "3/2",
-   "url": "https://science.nasa.gov/mercury/facts/",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
    "access": "opened"
   },
   {
    "at": "3/2",
-   "calc": "800 F = 430 C, in the range of a hot pizza oven, everyday comparison"
-  },
-  {
-   "at": "3/3",
    "calc": "our own transition"
   },
   {
-   "at": "3/4",
+   "at": "3/3",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "access": "opened"
+  },
+  {
+   "at": "3/3",
    "url": "https://science.nasa.gov/mercury/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "3/3",
+   "calc": "0.72 / 0.4 astronomical units = 1.8 times as far; 872 F against 800 F"
+  },
+  {
+   "at": "3/4",
+   "url": "https://en.wikipedia.org/wiki/Venus",
+   "access": "opened"
+  },
+  {
+   "at": "3/4",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
    "access": "opened"
   },
   {
@@ -2925,87 +2065,95 @@
    "calc": "our own transition"
   },
   {
+   "at": "3/5",
+   "url": "https://en.wikipedia.org/wiki/Charles_Blagden",
+   "access": "opened"
+  },
+  {
    "at": "3/6",
-   "url": "https://science.nasa.gov/mercury/facts/",
+   "url": "https://en.wikipedia.org/wiki/Charles_Blagden",
+   "access": "opened"
+  },
+  {
+   "at": "3/6",
+   "calc": "dry air close to normal pressure, against Venus in line 10"
+  },
+  {
+   "at": "3/6",
+   "calc": "standard physics, heat transfer to skin rises with gas density"
+  },
+  {
+   "at": "3/7",
+   "url": "https://en.wikipedia.org/wiki/Venus",
    "access": "opened"
   },
   {
    "at": "3/7",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "opened"
+   "calc": "65 kg per cubic metre / 1.2 = 54"
+  },
+  {
+   "at": "3/7",
+   "calc": "standard physics, convective heating rises with density"
   },
   {
    "at": "3/8",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "3/8",
-   "calc": "radius 1,516 miles x 2 x 3.1416 = 9,525 miles; / (176 x 24 h = 4,224 h) = 2.3 mph"
+   "calc": "everyday comparison"
   },
   {
    "at": "3/9",
-   "calc": "2.3 mph is below a normal walking speed of about 3 mph"
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5380556",
+   "access": "opened"
+  },
+  {
+   "at": "3/9",
+   "url": "https://en.wikipedia.org/wiki/Venus",
+   "access": "opened"
+  },
+  {
+   "at": "3/9",
+   "calc": "96.5 / 30 = 3.2"
   },
   {
    "at": "3/10",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "opened"
+   "calc": "our own estimate, said as a guess"
   },
   {
    "at": "3/10",
-   "calc": "one full day and night cycle = 176 Earth days"
+   "calc": "our own estimate, said as a guess in line 13"
   },
   {
    "at": "3/11",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "opened"
+   "calc": "our own estimate, said as a guess in line 13"
   },
   {
    "at": "3/11",
-   "url": "https://science.nasa.gov/photojournal/permanent-darkness/",
-   "access": "opened"
-  },
-  {
-   "at": "3/11",
-   "url": "https://ntrs.nasa.gov/citations/20170002426",
-   "access": "opened"
-  },
-  {
-   "at": "3/12",
-   "url": "https://science.nasa.gov/photojournal/permanent-darkness/",
-   "access": "opened"
-  },
-  {
-   "at": "3/12",
-   "url": "https://ntrs.nasa.gov/citations/20170002426",
-   "access": "opened"
-  },
-  {
-   "at": "3/12",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "3/13",
-   "calc": "our own conclusion"
-  },
-  {
-   "at": "3/14",
-   "calc": "our own conclusion"
+   "calc": "our own estimate, said as probably"
   },
   {
    "at": "4/1",
+   "calc": "our own transition"
+  },
+  {
+   "at": "4/2",
    "url": "https://science.nasa.gov/venus/venus-facts/",
    "access": "opened"
   },
   {
    "at": "4/2",
-   "calc": "our own transition"
+   "calc": "930 metres = 3,050 feet"
   },
   {
    "at": "4/3",
-   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "url": "https://en.wikipedia.org/wiki/Saturation_diving",
+   "access": "opened"
+  },
+  {
+   "at": "4/3",
+   "calc": "701 m = 2,300 feet; 701 / 10 + 1 = 71 atmospheres"
+  },
+  {
+   "at": "4/4",
+   "url": "https://en.wikipedia.org/wiki/Saturation_diving",
    "access": "opened"
   },
   {
@@ -3015,22 +2163,21 @@
   },
   {
    "at": "4/4",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "4/4",
-   "calc": "0.72 / 0.4 astronomical units = 1.8 times as far; 872 F against 800 F"
+   "calc": "93 is more than 71"
   },
   {
    "at": "4/5",
-   "url": "https://en.wikipedia.org/wiki/Venus",
+   "url": "https://en.wikipedia.org/wiki/Venera_13",
    "access": "opened"
   },
   {
    "at": "4/5",
-   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "url": "https://en.wikipedia.org/wiki/Venera_7",
    "access": "opened"
+  },
+  {
+   "at": "4/5",
+   "calc": "23 to 127 minutes"
   },
   {
    "at": "4/6",
@@ -3038,64 +2185,58 @@
   },
   {
    "at": "4/7",
-   "url": "https://en.wikipedia.org/wiki/Charles_Blagden",
+   "url": "https://ntrs.nasa.gov/api/citations/20205008515/downloads/Venus_cities-AIAA-ASCEND-smaller.pdf",
+   "access": "opened"
+  },
+  {
+   "at": "4/7",
+   "calc": "56 km = 34.8 miles; 20 C = 68 F; 0.56 bar"
+  },
+  {
+   "at": "4/8",
+   "url": "https://ntrs.nasa.gov/citations/19930027379",
    "access": "opened"
   },
   {
    "at": "4/8",
-   "url": "https://en.wikipedia.org/wiki/Charles_Blagden",
+   "url": "https://en.wikipedia.org/wiki/Vega_program",
    "access": "opened"
   },
   {
    "at": "4/8",
-   "calc": "dry air close to normal pressure, against Venus in line 10"
+   "calc": "more than 46 hours at 54 km = 33.6 miles"
   },
   {
    "at": "4/9",
-   "calc": "standard physics, heat transfer to skin rises with gas density"
+   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "access": "opened"
+  },
+  {
+   "at": "4/9",
+   "url": "https://en.wikipedia.org/wiki/Vega_program",
+   "access": "opened"
+  },
+  {
+   "at": "4/9",
+   "url": "https://ntrs.nasa.gov/api/citations/20205008515/downloads/Venus_cities-AIAA-ASCEND-smaller.pdf",
+   "access": "opened"
+  },
+  {
+   "at": "4/9",
+   "calc": "our own judgement"
   },
   {
    "at": "4/10",
-   "url": "https://en.wikipedia.org/wiki/Venus",
+   "url": "https://ntrs.nasa.gov/api/citations/20205008515/downloads/Venus_cities-AIAA-ASCEND-smaller.pdf",
    "access": "opened"
   },
   {
    "at": "4/10",
-   "calc": "65 kg per cubic metre / 1.2 = 54"
+   "calc": "our own judgement"
   },
   {
    "at": "4/11",
-   "calc": "standard physics, convective heating rises with density"
-  },
-  {
-   "at": "4/12",
-   "calc": "everyday comparison"
-  },
-  {
-   "at": "4/13",
-   "calc": "our own estimate, said as a guess"
-  },
-  {
-   "at": "4/14",
-   "calc": "our own conclusion"
-  },
-  {
-   "at": "4/15",
-   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5380556",
-   "access": "opened"
-  },
-  {
-   "at": "4/16",
-   "url": "https://en.wikipedia.org/wiki/Venus",
-   "access": "opened"
-  },
-  {
-   "at": "4/16",
-   "calc": "96.5 / 30 = 3.2"
-  },
-  {
-   "at": "4/17",
-   "calc": "our own estimate, said as a guess in line 13"
+   "calc": "our own transition"
   },
   {
    "at": "5/1",
@@ -3103,248 +2244,202 @@
   },
   {
    "at": "5/2",
-   "url": "https://science.nasa.gov/venus/venus-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "5/3",
-   "url": "https://science.nasa.gov/venus/venus-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "5/3",
-   "calc": "930 metres = 3,050 feet"
-  },
-  {
-   "at": "5/4",
-   "url": "https://en.wikipedia.org/wiki/Saturation_diving",
-   "access": "opened"
-  },
-  {
-   "at": "5/5",
-   "url": "https://en.wikipedia.org/wiki/Saturation_diving",
-   "access": "opened"
-  },
-  {
-   "at": "5/5",
-   "calc": "701 m = 2,300 feet; 701 / 10 + 1 = 71 atmospheres"
-  },
-  {
-   "at": "5/6",
-   "url": "https://en.wikipedia.org/wiki/Saturation_diving",
-   "access": "opened"
-  },
-  {
-   "at": "5/6",
-   "url": "https://science.nasa.gov/venus/venus-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "5/6",
-   "calc": "93 is more than 71"
-  },
-  {
-   "at": "5/7",
-   "url": "https://en.wikipedia.org/wiki/Venera_13",
-   "access": "opened"
-  },
-  {
-   "at": "5/8",
-   "url": "https://en.wikipedia.org/wiki/Venera_7",
-   "access": "opened"
-  },
-  {
-   "at": "5/9",
-   "url": "https://en.wikipedia.org/wiki/Venera_13",
-   "access": "opened"
-  },
-  {
-   "at": "5/9",
-   "url": "https://en.wikipedia.org/wiki/Venera_7",
-   "access": "opened"
-  },
-  {
-   "at": "5/9",
-   "calc": "23 to 127 minutes"
-  },
-  {
-   "at": "5/10",
-   "calc": "our own transition"
-  },
-  {
-   "at": "5/11",
-   "url": "https://ntrs.nasa.gov/api/citations/20205008515/downloads/Venus_cities-AIAA-ASCEND-smaller.pdf",
-   "access": "opened"
-  },
-  {
-   "at": "5/11",
-   "calc": "56 km = 34.8 miles; 20 C = 68 F; 0.56 bar"
-  },
-  {
-   "at": "5/12",
-   "url": "https://ntrs.nasa.gov/citations/19930027379",
-   "access": "opened"
-  },
-  {
-   "at": "5/12",
-   "url": "https://en.wikipedia.org/wiki/Vega_program",
-   "access": "opened"
-  },
-  {
-   "at": "5/12",
-   "calc": "more than 46 hours at 54 km = 33.6 miles"
-  },
-  {
-   "at": "5/13",
-   "url": "https://science.nasa.gov/venus/venus-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "5/13",
-   "url": "https://en.wikipedia.org/wiki/Vega_program",
-   "access": "opened"
-  },
-  {
-   "at": "5/14",
-   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
-   "access": "opened"
-  },
-  {
-   "at": "5/15",
-   "url": "https://ntrs.nasa.gov/api/citations/20205008515/downloads/Venus_cities-AIAA-ASCEND-smaller.pdf",
-   "access": "opened"
-  },
-  {
-   "at": "5/15",
-   "calc": "our own judgement"
-  },
-  {
-   "at": "5/16",
-   "calc": "our own transition"
-  },
-  {
-   "at": "6/1",
-   "calc": "our own transition"
-  },
-  {
-   "at": "6/2",
    "url": "https://en.wikipedia.org/wiki/Ocean",
    "access": "opened"
   },
   {
-   "at": "6/3",
-   "url": "https://en.wikipedia.org/wiki/Ocean",
-   "access": "opened"
-  },
-  {
-   "at": "6/3",
+   "at": "5/2",
    "calc": "3,688 m = 2.3 miles"
   },
   {
-   "at": "6/4",
+   "at": "5/3",
    "url": "https://en.wikipedia.org/wiki/Cold_shock_response",
    "access": "opened"
   },
   {
-   "at": "6/5",
+   "at": "5/4",
    "url": "https://en.wikipedia.org/wiki/Cold_shock_response",
    "access": "opened"
   },
   {
-   "at": "6/6",
-   "url": "https://en.wikipedia.org/wiki/Ocean",
-   "access": "opened"
-  },
-  {
-   "at": "6/6",
-   "url": "https://en.wikipedia.org/wiki/Cold_shock_response",
-   "access": "opened"
-  },
-  {
-   "at": "6/6",
-   "calc": "follows from the 71 percent"
-  },
-  {
-   "at": "6/7",
+   "at": "5/5",
    "url": "https://en.wikipedia.org/wiki/Lowest_temperature_recorded_on_Earth",
    "access": "opened"
   },
   {
-   "at": "6/8",
+   "at": "5/6",
    "url": "https://en.wikipedia.org/wiki/Lowest_temperature_recorded_on_Earth",
    "access": "opened"
   },
   {
-   "at": "6/8",
+   "at": "5/6",
    "url": "https://en.wikipedia.org/wiki/Jupiter",
    "access": "opened"
   },
   {
-   "at": "6/8",
+   "at": "5/6",
    "url": "https://en.wikipedia.org/wiki/Saturn",
    "access": "opened"
   },
   {
-   "at": "6/8",
+   "at": "5/6",
    "url": "https://en.wikipedia.org/wiki/Uranus",
    "access": "opened"
   },
   {
-   "at": "6/8",
+   "at": "5/6",
    "url": "https://en.wikipedia.org/wiki/Neptune",
    "access": "opened"
   },
   {
-   "at": "6/8",
+   "at": "5/6",
    "calc": "Jupiter at 1 bar is 165 K = minus 162 F, Saturn 134 K = minus 218 F, Uranus 76 K = minus 323 F, Neptune 72 K = minus 330 F"
   },
   {
-   "at": "6/9",
-   "calc": "our own judgement"
-  },
-  {
-   "at": "6/10",
-   "calc": "our own conclusion"
-  },
-  {
-   "at": "6/11",
+   "at": "5/7",
    "calc": "our own transition"
   },
   {
-   "at": "6/12",
+   "at": "5/8",
    "url": "https://www.nasa.gov/wp-content/uploads/2015/04/dressing-for-altitude-ebook_tagged.pdf",
    "access": "opened"
   },
   {
-   "at": "6/12",
+   "at": "5/8",
    "url": "https://en.wikipedia.org/wiki/Armstrong_limit",
    "access": "opened"
   },
   {
-   "at": "6/13",
+   "at": "5/8",
+   "url": "https://en.wikipedia.org/wiki/Space_exposure",
+   "access": "opened"
+  },
+  {
+   "at": "5/9",
    "calc": "63,000 / 5,280 = 11.9 miles; at 48 mph that is 15 minutes"
   },
   {
-   "at": "6/14",
+   "at": "5/10",
    "calc": "Everest at 29,032 feet is less than half of 63,000 feet"
   },
   {
-   "at": "6/15",
+   "at": "5/10",
+   "calc": "our own conclusion"
+  },
+  {
+   "at": "5/11",
    "calc": "our own transition"
   },
   {
-   "at": "7/1",
+   "at": "6/1",
    "url": "https://science.nasa.gov/mars/facts/",
    "access": "opened"
   },
   {
-   "at": "7/2",
+   "at": "6/2",
    "url": "https://en.wikipedia.org/wiki/Mars",
    "access": "opened"
   },
   {
-   "at": "7/2",
+   "at": "6/2",
    "calc": "0.379 of the pull on Earth"
+  },
+  {
+   "at": "6/3",
+   "url": "https://science.nasa.gov/mars/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "6/4",
+   "calc": "our own remark"
+  },
+  {
+   "at": "6/4",
+   "calc": "our own transition"
+  },
+  {
+   "at": "6/5",
+   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars",
+   "access": "opened"
+  },
+  {
+   "at": "6/5",
+   "calc": "follows from the pressure in the next line"
+  },
+  {
+   "at": "6/5",
+   "url": "https://en.wikipedia.org/wiki/Venus",
+   "access": "opened"
+  },
+  {
+   "at": "6/5",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "access": "opened"
+  },
+  {
+   "at": "6/6",
+   "url": "https://www.nasa.gov/solar-system/the-fact-and-fiction-of-martian-dust-storms/",
+   "access": "opened"
+  },
+  {
+   "at": "6/6",
+   "calc": "air about 1 percent as dense, so the same wind pushes about 100 times weaker"
+  },
+  {
+   "at": "6/7",
+   "url": "https://en.wikipedia.org/wiki/Armstrong_limit",
+   "access": "opened"
+  },
+  {
+   "at": "6/7",
+   "calc": "47 mm Hg = 6.3 kPa = 63 millibars"
+  },
+  {
+   "at": "6/8",
+   "url": "https://en.wikipedia.org/wiki/Armstrong_limit",
+   "access": "opened"
+  },
+  {
+   "at": "6/8",
+   "url": "https://en.wikipedia.org/wiki/Mars",
+   "access": "opened"
+  },
+  {
+   "at": "6/8",
+   "calc": "63 / 6.36 = 9.9"
+  },
+  {
+   "at": "6/8",
+   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars",
+   "access": "opened"
+  },
+  {
+   "at": "6/9",
+   "url": "https://en.wikipedia.org/wiki/Space_exposure",
+   "access": "opened"
+  },
+  {
+   "at": "6/9",
+   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars",
+   "access": "opened"
+  },
+  {
+   "at": "6/9",
+   "url": "https://en.wikipedia.org/wiki/Armstrong_limit",
+   "access": "opened"
+  },
+  {
+   "at": "7/1",
+   "calc": "our own transition"
+  },
+  {
+   "at": "7/2",
+   "calc": "our own transition"
+  },
+  {
+   "at": "7/2",
+   "url": "https://science.nasa.gov/mars/facts/",
+   "access": "opened"
   },
   {
    "at": "7/3",
@@ -3352,238 +2447,261 @@
    "access": "opened"
   },
   {
+   "at": "7/3",
+   "calc": "our own conclusion"
+  },
+  {
    "at": "7/4",
-   "url": "https://science.nasa.gov/mars/facts/",
-   "access": "opened"
+   "calc": "our own judgement"
+  },
+  {
+   "at": "7/4",
+   "calc": "our own transition"
   },
   {
    "at": "7/5",
-   "calc": "our own remark"
+   "url": "https://arxiv.org/pdf/2101.04725",
+   "access": "opened"
   },
   {
    "at": "7/6",
    "calc": "our own transition"
   },
   {
+   "at": "7/6",
+   "url": "https://arxiv.org/pdf/2101.04725",
+   "access": "opened"
+  },
+  {
+   "at": "7/6",
+   "calc": "1,000 / 0.67 = 1,493 days = 4.1 years"
+  },
+  {
    "at": "7/7",
-   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars",
+   "url": "https://ntrs.nasa.gov/api/citations/20160009163/downloads/20160009163.pdf",
+   "access": "opened"
+  },
+  {
+   "at": "7/7",
+   "url": "https://en.wikipedia.org/wiki/Composition_of_Mars",
    "access": "opened"
   },
   {
    "at": "7/8",
-   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars",
-   "access": "opened"
-  },
-  {
-   "at": "7/8",
-   "calc": "follows from the pressure in the next line"
-  },
-  {
-   "at": "7/9",
-   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars",
+   "url": "https://en.wikipedia.org/wiki/Perchlorate",
    "access": "opened"
   },
   {
    "at": "7/9",
-   "url": "https://en.wikipedia.org/wiki/Mars",
-   "access": "opened"
+   "calc": "summary of this chapter"
   },
   {
    "at": "7/10",
-   "url": "https://www.nasa.gov/solar-system/the-fact-and-fiction-of-martian-dust-storms/",
+   "calc": "our own judgement"
+  },
+  {
+   "at": "7/11",
+   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
    "access": "opened"
   },
   {
    "at": "7/11",
-   "url": "https://www.nasa.gov/solar-system/the-fact-and-fiction-of-martian-dust-storms/",
-   "access": "opened"
-  },
-  {
-   "at": "7/11",
-   "calc": "air about 1 percent as dense, so the same wind pushes about 100 times weaker"
-  },
-  {
-   "at": "7/12",
-   "url": "https://en.wikipedia.org/wiki/Armstrong_limit",
-   "access": "opened"
-  },
-  {
-   "at": "7/12",
-   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars",
-   "access": "opened"
-  },
-  {
-   "at": "7/13",
-   "url": "https://en.wikipedia.org/wiki/Armstrong_limit",
-   "access": "opened"
-  },
-  {
-   "at": "7/13",
-   "calc": "47 mm Hg = 6.3 kPa = 63 millibars"
-  },
-  {
-   "at": "7/14",
-   "url": "https://en.wikipedia.org/wiki/Armstrong_limit",
-   "access": "opened"
-  },
-  {
-   "at": "7/14",
-   "url": "https://en.wikipedia.org/wiki/Mars",
-   "access": "opened"
-  },
-  {
-   "at": "7/14",
-   "calc": "63 / 6.36 = 9.9"
-  },
-  {
-   "at": "7/15",
-   "url": "https://en.wikipedia.org/wiki/Space_exposure",
-   "access": "opened"
-  },
-  {
-   "at": "7/15",
-   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars",
-   "access": "opened"
+   "calc": "NASA: no true surface"
   },
   {
    "at": "8/1",
    "calc": "our own transition"
   },
   {
+   "at": "8/1",
+   "url": "https://www.esa.int/articles/jupiter-s-radiation-belts-and-how-to-survive-them",
+   "access": "opened"
+  },
+  {
    "at": "8/2",
+   "url": "https://www.esa.int/articles/jupiter-s-radiation-belts-and-how-to-survive-them",
+   "access": "opened"
+  },
+  {
+   "at": "8/3",
    "calc": "our own transition"
   },
   {
    "at": "8/3",
-   "url": "https://science.nasa.gov/mars/facts/",
+   "calc": "our own choice of height, 1 bar"
+  },
+  {
+   "at": "8/4",
+   "calc": "our own choice of height, 1 bar"
+  },
+  {
+   "at": "8/4",
+   "url": "https://en.wikipedia.org/wiki/Jupiter",
    "access": "opened"
   },
   {
    "at": "8/4",
-   "url": "https://science.nasa.gov/mars/facts/",
+   "url": "https://en.wikipedia.org/wiki/Lowest_temperature_recorded_on_Earth",
    "access": "opened"
+  },
+  {
+   "at": "8/4",
+   "calc": "165 K = minus 108 C = minus 162 F"
   },
   {
    "at": "8/5",
-   "url": "https://science.nasa.gov/mars/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "8/5",
-   "calc": "our own conclusion"
-  },
-  {
-   "at": "8/6",
-   "calc": "our own judgement"
-  },
-  {
-   "at": "8/7",
-   "calc": "our own transition"
-  },
-  {
-   "at": "8/8",
-   "url": "https://arxiv.org/pdf/2101.04725",
-   "access": "opened"
-  },
-  {
-   "at": "8/9",
-   "calc": "our own transition"
-  },
-  {
-   "at": "8/10",
-   "url": "https://arxiv.org/pdf/2101.04725",
-   "access": "opened"
-  },
-  {
-   "at": "8/10",
-   "calc": "1,000 / 0.67 = 1,493 days = 4.1 years"
-  },
-  {
-   "at": "8/11",
-   "url": "https://ntrs.nasa.gov/api/citations/20160009163/downloads/20160009163.pdf",
-   "access": "opened"
-  },
-  {
-   "at": "8/11",
-   "url": "https://en.wikipedia.org/wiki/Composition_of_Mars",
-   "access": "opened"
-  },
-  {
-   "at": "8/12",
-   "url": "https://en.wikipedia.org/wiki/Perchlorate",
-   "access": "opened"
-  },
-  {
-   "at": "8/13",
-   "url": "https://en.wikipedia.org/wiki/Perchlorate",
-   "access": "opened"
-  },
-  {
-   "at": "8/14",
-   "url": "https://www.nasa.gov/solar-system/the-fact-and-fiction-of-martian-dust-storms/",
-   "access": "opened"
-  },
-  {
-   "at": "8/15",
-   "calc": "summary of this chapter"
-  },
-  {
-   "at": "8/16",
-   "calc": "our own judgement"
-  },
-  {
-   "at": "8/17",
    "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
    "access": "opened"
   },
   {
-   "at": "8/17",
-   "calc": "NASA: no true surface"
+   "at": "8/5",
+   "url": "https://en.wikipedia.org/wiki/Jupiter",
+   "access": "opened"
+  },
+  {
+   "at": "8/5",
+   "calc": "2.5 times"
+  },
+  {
+   "at": "8/6",
+   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
+   "access": "opened"
+  },
+  {
+   "at": "8/6",
+   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+   "access": "opened"
+  },
+  {
+   "at": "8/7",
+   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
+   "access": "opened"
+  },
+  {
+   "at": "8/8",
+   "url": "https://en.wikipedia.org/wiki/Space_exposure",
+   "access": "opened"
+  },
+  {
+   "at": "8/9",
+   "url": "https://en.wikipedia.org/wiki/Space_exposure",
+   "access": "opened"
+  },
+  {
+   "at": "8/9",
+   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
+   "access": "opened"
+  },
+  {
+   "at": "8/10",
+   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+   "access": "opened"
+  },
+  {
+   "at": "8/10",
+   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
+   "access": "opened"
+  },
+  {
+   "at": "8/10",
+   "calc": "Jupiter is the largest planet and mostly hydrogen and helium"
   },
   {
    "at": "9/1",
    "calc": "our own transition"
   },
   {
-   "at": "9/2",
-   "url": "https://www.esa.int/articles/jupiter-s-radiation-belts-and-how-to-survive-them",
-   "access": "opened"
-  },
-  {
-   "at": "9/3",
+   "at": "9/1",
    "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
    "access": "opened"
   },
   {
-   "at": "9/3",
-   "calc": "9.9 / 2 = 5 hours"
-  },
-  {
-   "at": "9/4",
-   "url": "https://www.esa.int/articles/jupiter-s-radiation-belts-and-how-to-survive-them",
+   "at": "9/1",
+   "url": "https://arxiv.org/pdf/1610.05506",
    "access": "opened"
   },
   {
-   "at": "9/5",
-   "calc": "our own transition"
+   "at": "9/2",
+   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
+   "access": "opened"
   },
   {
-   "at": "9/6",
-   "calc": "our own choice of height, 1 bar"
+   "at": "9/2",
+   "url": "https://arxiv.org/pdf/1610.05506",
+   "access": "opened"
   },
   {
-   "at": "9/7",
+   "at": "9/3",
+   "url": "https://arxiv.org/pdf/1610.05506",
+   "access": "opened"
+  },
+  {
+   "at": "9/3",
+   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
+   "access": "opened"
+  },
+  {
+   "at": "9/3",
+   "calc": "428 K = 155 C = 311 F"
+  },
+  {
+   "at": "9/4",
    "url": "https://en.wikipedia.org/wiki/Jupiter",
    "access": "opened"
   },
   {
-   "at": "9/7",
-   "url": "https://en.wikipedia.org/wiki/Lowest_temperature_recorded_on_Earth",
+   "at": "9/4",
+   "url": "https://arxiv.org/pdf/1610.05506",
    "access": "opened"
   },
   {
+   "at": "9/4",
+   "calc": "temperature rises steadily from 165 K to 428 K"
+  },
+  {
+   "at": "9/4",
+   "calc": "T rises as P to the power 0.31 (from 165 K at 1 bar to 428 K at 22 bar), so 293 K falls at (293/165)^(1/0.31) = 6.5 bar"
+  },
+  {
+   "at": "9/5",
+   "url": "https://en.wikipedia.org/wiki/Jupiter",
+   "access": "opened"
+  },
+  {
+   "at": "9/5",
+   "url": "https://arxiv.org/pdf/1610.05506",
+   "access": "opened"
+  },
+  {
+   "at": "9/5",
+   "calc": "T rises as P to the power 0.31 (from 165 K at 1 bar to 428 K at 22 bar), so 293 K falls at (293/165)^(1/0.31) = 6.5 bar"
+  },
+  {
+   "at": "9/5",
+   "url": "https://en.wikipedia.org/wiki/Saturation_diving",
+   "access": "opened"
+  },
+  {
+   "at": "9/5",
+   "calc": "(6.5 minus 1) x 10 m = 55 m = 180 feet; far below the 71 atmosphere record"
+  },
+  {
+   "at": "9/6",
+   "url": "https://en.wikipedia.org/wiki/Saturation_diving",
+   "access": "opened"
+  },
+  {
+   "at": "9/6",
+   "calc": "(6.5 minus 1) x 10 m = 55 m = 180 feet; far below the 71 atmosphere record"
+  },
+  {
+   "at": "9/6",
+   "calc": "follows from the two lines above"
+  },
+  {
    "at": "9/7",
-   "calc": "165 K = minus 108 C = minus 162 F"
+   "url": "https://arxiv.org/pdf/1610.05506",
+   "access": "opened"
   },
   {
    "at": "9/8",
@@ -3591,362 +2709,447 @@
    "access": "opened"
   },
   {
-   "at": "9/9",
-   "url": "https://en.wikipedia.org/wiki/Jupiter",
-   "access": "opened"
-  },
-  {
-   "at": "9/9",
-   "calc": "2.5 times"
-  },
-  {
-   "at": "9/10",
-   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
-   "access": "opened"
-  },
-  {
-   "at": "9/10",
-   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "9/11",
-   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
-   "access": "opened"
-  },
-  {
-   "at": "9/12",
-   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
-   "access": "opened"
-  },
-  {
-   "at": "9/13",
-   "url": "https://en.wikipedia.org/wiki/Space_exposure",
-   "access": "opened"
-  },
-  {
-   "at": "9/14",
-   "url": "https://en.wikipedia.org/wiki/Space_exposure",
-   "access": "opened"
-  },
-  {
-   "at": "9/14",
-   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
-   "access": "opened"
-  },
-  {
-   "at": "9/15",
-   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "9/15",
-   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
-   "access": "opened"
-  },
-  {
-   "at": "9/15",
-   "calc": "Jupiter is the largest planet and mostly hydrogen and helium"
-  },
-  {
-   "at": "10/1",
-   "calc": "our own transition"
-  },
-  {
-   "at": "10/2",
-   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "10/2",
-   "url": "https://arxiv.org/pdf/1610.05506",
-   "access": "opened"
-  },
-  {
-   "at": "10/3",
-   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
-   "access": "opened"
-  },
-  {
-   "at": "10/3",
-   "url": "https://arxiv.org/pdf/1610.05506",
-   "access": "opened"
-  },
-  {
-   "at": "10/4",
-   "url": "https://arxiv.org/pdf/1610.05506",
-   "access": "opened"
-  },
-  {
-   "at": "10/4",
-   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
-   "access": "opened"
-  },
-  {
-   "at": "10/4",
-   "calc": "428 K = 155 C = 311 F"
-  },
-  {
-   "at": "10/5",
-   "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "10/6",
+   "at": "9/8",
    "url": "https://science.nasa.gov/asset/hubble/winds-in-jupiters-great-red-spot/",
    "access": "opened"
   },
   {
-   "at": "10/6",
+   "at": "9/8",
    "calc": "comparison with the heat below, this chapter"
   },
   {
-   "at": "10/7",
-   "url": "https://en.wikipedia.org/wiki/Jupiter",
-   "access": "opened"
-  },
-  {
-   "at": "10/7",
-   "url": "https://arxiv.org/pdf/1610.05506",
-   "access": "opened"
-  },
-  {
-   "at": "10/7",
-   "calc": "temperature rises steadily from 165 K to 428 K"
-  },
-  {
-   "at": "10/8",
-   "url": "https://en.wikipedia.org/wiki/Jupiter",
-   "access": "opened"
-  },
-  {
-   "at": "10/8",
-   "url": "https://arxiv.org/pdf/1610.05506",
-   "access": "opened"
-  },
-  {
-   "at": "10/8",
-   "calc": "T rises as P to the power 0.31 (from 165 K at 1 bar to 428 K at 22 bar), so 293 K falls at (293/165)^(1/0.31) = 6.5 bar"
-  },
-  {
-   "at": "10/9",
-   "url": "https://en.wikipedia.org/wiki/Saturation_diving",
-   "access": "opened"
-  },
-  {
-   "at": "10/9",
-   "calc": "(6.5 minus 1) x 10 m = 55 m = 180 feet; far below the 71 atmosphere record"
-  },
-  {
-   "at": "10/10",
-   "calc": "follows from the two lines above"
-  },
-  {
-   "at": "10/11",
-   "url": "https://arxiv.org/pdf/1610.05506",
-   "access": "opened"
-  },
-  {
-   "at": "10/12",
+   "at": "9/9",
    "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
    "access": "opened"
   },
   {
-   "at": "10/13",
+   "at": "9/10",
    "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/",
    "access": "opened"
   },
   {
-   "at": "10/14",
+   "at": "9/10",
+   "calc": "the probe was built to enter Jupiter, you were not"
+  },
+  {
+   "at": "9/11",
    "calc": "our own conclusion"
   },
   {
-   "at": "10/15",
+   "at": "9/12",
    "calc": "our own transition"
   },
   {
-   "at": "11/1",
+   "at": "10/1",
    "calc": "our own opinion"
   },
   {
-   "at": "11/2",
+   "at": "10/2",
    "calc": "our own transition"
   },
   {
-   "at": "11/3",
+   "at": "10/2",
    "url": "https://science.nasa.gov/saturn/facts/",
    "access": "opened"
   },
   {
-   "at": "11/4",
-   "url": "https://science.nasa.gov/saturn/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "11/4",
-   "calc": "30 feet / 10 feet per floor = 3 floors"
-  },
-  {
-   "at": "11/5",
+   "at": "10/3",
    "calc": "the rings orbit in space, outside the atmosphere"
   },
   {
-   "at": "11/6",
+   "at": "10/3",
    "calc": "our own transition"
   },
   {
-   "at": "11/7",
+   "at": "10/4",
    "url": "https://en.wikipedia.org/wiki/Saturn",
    "access": "opened"
   },
   {
-   "at": "11/7",
+   "at": "10/4",
    "calc": "1.065 times the pull on Earth"
   },
   {
-   "at": "11/8",
+   "at": "10/5",
    "url": "https://en.wikipedia.org/wiki/Saturn",
    "access": "opened"
   },
   {
-   "at": "11/8",
+   "at": "10/5",
    "calc": "134 K = minus 139 C = minus 218 F"
   },
   {
-   "at": "11/9",
+   "at": "10/5",
    "url": "https://science.nasa.gov/saturn/facts/",
    "access": "opened"
   },
   {
-   "at": "11/9",
+   "at": "10/5",
    "calc": "1,600 feet per second x 3,600 / 5,280 = 1,091 mph"
   },
   {
-   "at": "11/10",
+   "at": "10/6",
    "calc": "our own transition"
   },
   {
-   "at": "11/11",
+   "at": "10/6",
    "calc": "mechanism, force depends on relative speed"
   },
   {
-   "at": "11/12",
+   "at": "10/7",
    "calc": "drag brings a falling body to the speed of the air around it"
   },
   {
-   "at": "11/13",
+   "at": "10/7",
    "calc": "same mechanism"
   },
   {
-   "at": "11/14",
+   "at": "10/8",
    "url": "https://en.wikipedia.org/wiki/Saturn",
    "access": "opened"
   },
   {
-   "at": "11/15",
+   "at": "10/8",
    "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
    "access": "opened"
   },
   {
-   "at": "11/15",
+   "at": "10/8",
    "calc": "17 to 20 seconds in the tests; faster at the pressure of a vacuum"
   },
   {
-   "at": "12/1",
+   "at": "10/9",
    "url": "https://en.wikipedia.org/wiki/Saturn",
    "access": "opened"
   },
   {
-   "at": "12/2",
+   "at": "10/9",
    "url": "https://en.wikipedia.org/wiki/Lowest_temperature_recorded_on_Earth",
    "access": "opened"
   },
   {
-   "at": "12/2",
-   "url": "https://en.wikipedia.org/wiki/Saturn",
-   "access": "opened"
-  },
-  {
-   "at": "12/2",
+   "at": "10/9",
    "calc": "minus 218 minus (minus 128.6) = 89 degrees Fahrenheit"
   },
   {
-   "at": "12/3",
+   "at": "10/9",
    "calc": "same effect as wind chill"
   },
   {
-   "at": "12/4",
+   "at": "10/10",
    "url": "https://science.nasa.gov/saturn/facts/",
    "access": "opened"
   },
   {
-   "at": "12/4",
+   "at": "10/10",
    "calc": "all four giant planets get hotter with depth"
   },
   {
-   "at": "12/5",
+   "at": "10/11",
    "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/",
+   "access": "opened"
+  },
+  {
+   "at": "10/12",
+   "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/",
+   "access": "opened"
+  },
+  {
+   "at": "10/13",
+   "calc": "our own transition"
+  },
+  {
+   "at": "11/1",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "11/2",
+   "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
+   "access": "opened"
+  },
+  {
+   "at": "11/2",
+   "calc": "1.45 atmospheres"
+  },
+  {
+   "at": "11/2",
+   "url": "https://science.nasa.gov/solar-system/titan-an-earthlike-alien/",
+   "access": "opened"
+  },
+  {
+   "at": "11/2",
+   "calc": "0.45 atmospheres x 33 feet of sea water per atmosphere = 15 feet"
+  },
+  {
+   "at": "11/3",
+   "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
+   "access": "opened"
+  },
+  {
+   "at": "11/3",
+   "url": "https://science.nasa.gov/solar-system/titan-an-earthlike-alien/",
+   "access": "opened"
+  },
+  {
+   "at": "11/3",
+   "calc": "1.45 atmospheres is an everyday pressure for divers"
+  },
+  {
+   "at": "11/4",
+   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Titan",
+   "access": "opened"
+  },
+  {
+   "at": "11/4",
+   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
+   "access": "opened"
+  },
+  {
+   "at": "11/5",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "11/6",
+   "calc": "our own conclusion"
+  },
+  {
+   "at": "11/7",
+   "calc": "compared over the places in this video"
+  },
+  {
+   "at": "11/8",
+   "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
+   "access": "opened"
+  },
+  {
+   "at": "11/8",
+   "calc": "0.138 of the pull on Earth = one seventh"
+  },
+  {
+   "at": "11/9",
+   "url": "https://en.wikipedia.org/wiki/Colonization_of_Titan",
+   "access": "opened"
+  },
+  {
+   "at": "11/10",
+   "url": "https://science.nasa.gov/missions/dragonfly/nasas-dragonfly-rotorcraft-mission-to-saturns-moon-titan-confirmed/",
+   "access": "opened"
+  },
+  {
+   "at": "11/11",
+   "calc": "our own conclusion"
+  },
+  {
+   "at": "11/11",
+   "calc": "compared over the places in this video"
+  },
+  {
+   "at": "11/11",
+   "calc": "our own conclusion from the two rounds"
+  },
+  {
+   "at": "11/12",
+   "calc": "our own transition"
+  },
+  {
+   "at": "12/1",
+   "url": "https://science.nasa.gov/uranus/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "12/1",
+   "url": "https://science.nasa.gov/mission/voyager/fact-sheet/",
+   "access": "opened"
+  },
+  {
+   "at": "12/1",
+   "url": "https://www.nasa.gov/solar-system/voyager-2-illuminates-boundary-of-interstellar-space/",
+   "access": "opened"
+  },
+  {
+   "at": "12/2",
+   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
+   "access": "opened"
+  },
+  {
+   "at": "12/3",
+   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
+   "access": "opened"
+  },
+  {
+   "at": "12/3",
+   "calc": "the first sentence is our own joke"
+  },
+  {
+   "at": "12/4",
+   "calc": "our own remark"
+  },
+  {
+   "at": "12/5",
+   "url": "https://science.nasa.gov/uranus/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "12/5",
+   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
    "access": "opened"
   },
   {
    "at": "12/6",
-   "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/",
+   "url": "https://en.wikipedia.org/wiki/Uranus",
    "access": "opened"
   },
   {
+   "at": "12/6",
+   "calc": "76 K = minus 197 C = minus 323 F"
+  },
+  {
+   "at": "12/6",
+   "url": "https://en.wikipedia.org/wiki/Liquid_nitrogen",
+   "access": "opened"
+  },
+  {
+   "at": "12/6",
+   "url": "https://en.wikipedia.org/wiki/Oxygen",
+   "access": "opened"
+  },
+  {
+   "at": "12/6",
+   "calc": "oxygen turns liquid at 90 K and nitrogen at 77 K, both above 76 K"
+  },
+  {
    "at": "12/7",
-   "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/",
+   "calc": "follows from the line above"
+  },
+  {
+   "at": "12/8",
+   "url": "https://science.nasa.gov/uranus/facts/",
    "access": "opened"
   },
   {
    "at": "12/8",
+   "url": "https://en.wikipedia.org/wiki/Uranus",
+   "access": "opened"
+  },
+  {
+   "at": "12/8",
+   "calc": "49 K = minus 224.2 C = minus 371 F; NASA: colder than Neptune in some places"
+  },
+  {
+   "at": "12/9",
+   "url": "https://science.nasa.gov/uranus/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "12/10",
+   "url": "https://science.nasa.gov/uranus/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "12/10",
+   "calc": "21 years"
+  },
+  {
+   "at": "12/11",
    "calc": "our own transition"
   },
   {
+   "at": "12/11",
+   "url": "https://en.wikipedia.org/wiki/Extraterrestrial_diamonds",
+   "access": "opened"
+  },
+  {
+   "at": "12/12",
+   "url": "https://en.wikipedia.org/wiki/Extraterrestrial_diamonds",
+   "access": "opened"
+  },
+  {
+   "at": "12/12",
+   "calc": "10,000 km = 6,200 miles"
+  },
+  {
+   "at": "12/13",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "access": "opened"
+  },
+  {
    "at": "13/1",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "access": "opened"
+  },
+  {
+   "at": "13/1",
+   "url": "https://science.nasa.gov/neptune/moons/triton/",
    "access": "opened"
   },
   {
    "at": "13/2",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "url": "https://science.nasa.gov/neptune/moons/triton/",
+   "access": "opened"
+  },
+  {
+   "at": "13/2",
+   "url": "https://en.wikipedia.org/wiki/Triton_(moon)",
+   "access": "opened"
+  },
+  {
+   "at": "13/2",
+   "url": "https://en.wikipedia.org/wiki/Earth%27s_atmosphere",
    "access": "opened"
   },
   {
    "at": "13/3",
-   "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
+   "url": "https://en.wikipedia.org/wiki/Triton_(moon)",
    "access": "opened"
   },
   {
    "at": "13/3",
-   "calc": "1.45 atmospheres"
+   "calc": "the ground is mostly nitrogen ice"
   },
   {
-   "at": "13/4",
-   "url": "https://science.nasa.gov/solar-system/titan-an-earthlike-alien/",
+   "at": "13/3",
+   "url": "https://science.nasa.gov/neptune/moons/triton/",
+   "access": "opened"
+  },
+  {
+   "at": "13/3",
+   "url": "https://en.wikipedia.org/wiki/Space_exposure",
    "access": "opened"
   },
   {
    "at": "13/4",
-   "calc": "0.45 atmospheres x 33 feet of sea water per atmosphere = 15 feet"
-  },
-  {
-   "at": "13/5",
-   "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
    "access": "opened"
   },
   {
    "at": "13/5",
-   "url": "https://science.nasa.gov/solar-system/titan-an-earthlike-alien/",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
    "access": "opened"
   },
   {
    "at": "13/5",
-   "calc": "1.45 atmospheres is an everyday pressure for divers"
+   "url": "https://science.nasa.gov/photojournal/neptunes-stormy-disposition/",
+   "access": "opened"
   },
   {
    "at": "13/6",
-   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Titan",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "access": "opened"
+  },
+  {
+   "at": "13/6",
+   "calc": "same mechanism as in the Saturn chapter"
+  },
+  {
+   "at": "13/7",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "access": "opened"
+  },
+  {
+   "at": "13/7",
+   "url": "https://en.wikipedia.org/wiki/Neptune",
    "access": "opened"
   },
   {
@@ -3955,585 +3158,184 @@
    "access": "opened"
   },
   {
+   "at": "13/7",
+   "calc": "72 K = minus 201 C = minus 330 F"
+  },
+  {
    "at": "13/8",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "calc": "our own transition"
+  },
+  {
+   "at": "13/9",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
    "access": "opened"
   },
   {
    "at": "13/9",
-   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "calc": "the Sun is half a degree wide from Earth; / 30 = 1 arc minute = a point to the eye"
+  },
+  {
+   "at": "13/10",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
    "access": "opened"
   },
   {
    "at": "13/10",
-   "calc": "our own conclusion"
+   "calc": "4 hours"
+  },
+  {
+   "at": "13/10",
+   "calc": "4 + 4 = 8 hours"
   },
   {
    "at": "13/11",
-   "calc": "our own conclusion"
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "access": "opened"
+  },
+  {
+   "at": "13/11",
+   "calc": "4 + 4 = 8 hours"
   },
   {
    "at": "13/12",
-   "calc": "compared over the places in this video"
+   "url": "https://www.nasa.gov/solar-system/voyager-2-illuminates-boundary-of-interstellar-space/",
+   "access": "opened"
+  },
+  {
+   "at": "13/12",
+   "url": "https://science.nasa.gov/neptune/neptune-facts/",
+   "access": "opened"
   },
   {
    "at": "13/13",
-   "url": "https://science.nasa.gov/missions/dragonfly/nasas-dragonfly-rotorcraft-mission-to-saturns-moon-titan-confirmed/",
-   "access": "opened"
-  },
-  {
-   "at": "13/14",
-   "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
-   "access": "opened"
-  },
-  {
-   "at": "13/14",
-   "calc": "0.138 of the pull on Earth = one seventh"
-  },
-  {
-   "at": "13/15",
-   "url": "https://en.wikipedia.org/wiki/Colonization_of_Titan",
-   "access": "opened"
-  },
-  {
-   "at": "13/16",
-   "calc": "our own transition"
+   "calc": "our own closing thought"
   },
   {
    "at": "14/1",
+   "url": "https://en.wikipedia.org/wiki/Space_exposure",
+   "access": "opened"
+  },
+  {
+   "at": "14/1",
+   "url": "https://science.nasa.gov/mercury/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "14/1",
+   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars",
+   "access": "opened"
+  },
+  {
+   "at": "14/2",
+   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
+   "access": "opened"
+  },
+  {
+   "at": "14/2",
+   "url": "https://en.wikipedia.org/wiki/Saturn",
+   "access": "opened"
+  },
+  {
+   "at": "14/2",
    "url": "https://science.nasa.gov/uranus/facts/",
    "access": "opened"
   },
   {
    "at": "14/2",
-   "url": "https://science.nasa.gov/mission/voyager/fact-sheet/",
+   "url": "https://en.wikipedia.org/wiki/Neptune",
    "access": "opened"
   },
   {
    "at": "14/2",
-   "url": "https://www.nasa.gov/solar-system/voyager-2-illuminates-boundary-of-interstellar-space/",
+   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
    "access": "opened"
   },
   {
    "at": "14/3",
-   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
+   "calc": "our own estimate from the Venus chapter"
+  },
+  {
+   "at": "14/4",
+   "url": "https://science.nasa.gov/mercury/facts/",
    "access": "opened"
   },
   {
    "at": "14/4",
-   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
-   "access": "opened"
-  },
-  {
-   "at": "14/5",
-   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
-   "access": "opened"
-  },
-  {
-   "at": "14/5",
-   "calc": "the first sentence is our own joke"
-  },
-  {
-   "at": "14/6",
-   "url": "https://science.nasa.gov/solar-system/what-uranus-cloud-tops-have-in-common-with-rotten-eggs/",
-   "access": "opened"
-  },
-  {
-   "at": "14/7",
-   "calc": "our own remark"
-  },
-  {
-   "at": "14/8",
-   "url": "https://science.nasa.gov/uranus/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "14/8",
-   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
-   "access": "opened"
-  },
-  {
-   "at": "15/1",
-   "url": "https://en.wikipedia.org/wiki/Uranus",
-   "access": "opened"
-  },
-  {
-   "at": "15/1",
-   "calc": "76 K = minus 197 C = minus 323 F"
-  },
-  {
-   "at": "15/2",
-   "url": "https://en.wikipedia.org/wiki/Uranus",
-   "access": "opened"
-  },
-  {
-   "at": "15/2",
-   "url": "https://en.wikipedia.org/wiki/Liquid_nitrogen",
-   "access": "opened"
-  },
-  {
-   "at": "15/2",
-   "url": "https://en.wikipedia.org/wiki/Oxygen",
-   "access": "opened"
-  },
-  {
-   "at": "15/2",
-   "calc": "oxygen turns liquid at 90 K and nitrogen at 77 K, both above 76 K"
-  },
-  {
-   "at": "15/3",
-   "calc": "follows from the line above"
-  },
-  {
-   "at": "15/4",
-   "url": "https://science.nasa.gov/uranus/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "15/4",
-   "url": "https://en.wikipedia.org/wiki/Uranus",
-   "access": "opened"
-  },
-  {
-   "at": "15/4",
-   "calc": "49 K = minus 224.2 C = minus 371 F; NASA: colder than Neptune in some places"
-  },
-  {
-   "at": "15/5",
-   "url": "https://science.nasa.gov/uranus/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "15/6",
-   "url": "https://science.nasa.gov/uranus/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "15/7",
-   "url": "https://science.nasa.gov/uranus/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "15/7",
-   "calc": "21 years"
-  },
-  {
-   "at": "15/8",
-   "calc": "our own transition"
-  },
-  {
-   "at": "15/9",
-   "url": "https://en.wikipedia.org/wiki/Extraterrestrial_diamonds",
-   "access": "opened"
-  },
-  {
-   "at": "15/10",
-   "url": "https://en.wikipedia.org/wiki/Extraterrestrial_diamonds",
-   "access": "opened"
-  },
-  {
-   "at": "15/11",
-   "url": "https://en.wikipedia.org/wiki/Extraterrestrial_diamonds",
-   "access": "opened"
-  },
-  {
-   "at": "15/11",
-   "calc": "10,000 km = 6,200 miles"
-  },
-  {
-   "at": "15/12",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "16/1",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "16/2",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "16/3",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "16/3",
-   "url": "https://science.nasa.gov/photojournal/neptunes-stormy-disposition/",
-   "access": "opened"
-  },
-  {
-   "at": "16/4",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "16/5",
-   "calc": "same mechanism as in the Saturn chapter"
-  },
-  {
-   "at": "16/6",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "16/6",
-   "url": "https://en.wikipedia.org/wiki/Neptune",
-   "access": "opened"
-  },
-  {
-   "at": "16/6",
-   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
-   "access": "opened"
-  },
-  {
-   "at": "16/7",
-   "url": "https://en.wikipedia.org/wiki/Neptune",
-   "access": "opened"
-  },
-  {
-   "at": "16/7",
-   "calc": "72 K = minus 201 C = minus 330 F"
-  },
-  {
-   "at": "16/8",
-   "url": "https://en.wikipedia.org/wiki/Neptune",
-   "access": "opened"
-  },
-  {
-   "at": "16/8",
-   "url": "https://en.wikipedia.org/wiki/Uranus",
-   "access": "opened"
-  },
-  {
-   "at": "16/8",
-   "calc": "72 K against 76 K at the 1 bar level; it gives off 2.6 times the energy it gets from the Sun"
-  },
-  {
-   "at": "16/9",
-   "calc": "our own transition"
-  },
-  {
-   "at": "16/10",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "16/10",
-   "calc": "the Sun is half a degree wide from Earth; / 30 = 1 arc minute = a point to the eye"
-  },
-  {
-   "at": "16/11",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "16/11",
-   "calc": "4 hours"
-  },
-  {
-   "at": "16/12",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "16/12",
-   "calc": "4 + 4 = 8 hours"
-  },
-  {
-   "at": "16/13",
-   "url": "https://www.nasa.gov/solar-system/voyager-2-illuminates-boundary-of-interstellar-space/",
-   "access": "opened"
-  },
-  {
-   "at": "16/13",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "16/14",
-   "calc": "our own closing thought"
-  },
-  {
-   "at": "17/1",
-   "url": "https://science.nasa.gov/neptune/neptune-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "17/1",
-   "url": "https://science.nasa.gov/neptune/moons/triton/",
-   "access": "opened"
-  },
-  {
-   "at": "17/2",
-   "url": "https://science.nasa.gov/neptune/moons/triton/",
-   "access": "opened"
-  },
-  {
-   "at": "17/3",
-   "url": "https://science.nasa.gov/neptune/moons/triton/",
-   "access": "opened"
-  },
-  {
-   "at": "17/4",
-   "url": "https://science.nasa.gov/neptune/moons/triton/",
-   "access": "opened"
-  },
-  {
-   "at": "17/4",
-   "url": "https://en.wikipedia.org/wiki/Triton_(moon)",
-   "access": "opened"
-  },
-  {
-   "at": "17/5",
-   "url": "https://en.wikipedia.org/wiki/Earth%27s_atmosphere",
-   "access": "opened"
-  },
-  {
-   "at": "17/6",
-   "url": "https://en.wikipedia.org/wiki/Triton_(moon)",
-   "access": "opened"
-  },
-  {
-   "at": "17/6",
-   "calc": "the ground is mostly nitrogen ice"
-  },
-  {
-   "at": "17/7",
-   "url": "https://science.nasa.gov/neptune/moons/triton/",
-   "access": "opened"
-  },
-  {
-   "at": "17/8",
-   "url": "https://en.wikipedia.org/wiki/Space_exposure",
-   "access": "opened"
-  },
-  {
-   "at": "17/8",
-   "url": "https://science.nasa.gov/neptune/moons/triton/",
-   "access": "opened"
-  },
-  {
-   "at": "17/9",
-   "url": "https://science.nasa.gov/neptune/moons/triton/",
-   "access": "opened"
-  },
-  {
-   "at": "17/9",
-   "calc": "contact with ground at minus 391 F, same reasoning as the Mercury chapter"
-  },
-  {
-   "at": "17/10",
-   "url": "https://en.wikipedia.org/wiki/Triton_(moon)",
-   "access": "opened"
-  },
-  {
-   "at": "17/10",
-   "calc": "8 km = 5 miles"
-  },
-  {
-   "at": "17/11",
-   "url": "https://en.wikipedia.org/wiki/Triton_(moon)",
-   "access": "opened"
-  },
-  {
-   "at": "17/12",
-   "calc": "summary of this chapter"
-  },
-  {
-   "at": "17/13",
-   "calc": "our own transition"
-  },
-  {
-   "at": "18/1",
-   "calc": "our own transition"
-  },
-  {
-   "at": "18/2",
-   "url": "https://en.wikipedia.org/wiki/Space_exposure",
-   "access": "opened"
-  },
-  {
-   "at": "18/2",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "18/2",
-   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars",
-   "access": "opened"
-  },
-  {
-   "at": "18/3",
-   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
-   "access": "opened"
-  },
-  {
-   "at": "18/3",
-   "url": "https://en.wikipedia.org/wiki/Saturn",
-   "access": "opened"
-  },
-  {
-   "at": "18/4",
-   "url": "https://science.nasa.gov/uranus/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "18/4",
-   "url": "https://en.wikipedia.org/wiki/Neptune",
-   "access": "opened"
-  },
-  {
-   "at": "18/4",
-   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
-   "access": "opened"
-  },
-  {
-   "at": "18/5",
-   "calc": "our own estimate from the Venus chapter"
-  },
-  {
-   "at": "18/6",
-   "calc": "our own transition"
-  },
-  {
-   "at": "18/7",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "access": "opened"
-  },
-  {
-   "at": "18/8",
-   "url": "https://science.nasa.gov/venus/venus-facts/",
-   "access": "opened"
-  },
-  {
-   "at": "18/8",
-   "url": "https://en.wikipedia.org/wiki/Saturation_diving",
-   "access": "opened"
-  },
-  {
-   "at": "18/9",
    "url": "https://science.nasa.gov/mars/facts/",
    "access": "opened"
   },
   {
-   "at": "18/10",
-   "url": "https://arxiv.org/pdf/1610.05506",
+   "at": "14/4",
+   "calc": "our own conclusion"
+  },
+  {
+   "at": "14/5",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
    "access": "opened"
   },
   {
-   "at": "18/11",
-   "url": "https://en.wikipedia.org/wiki/Lowest_temperature_recorded_on_Earth",
+   "at": "14/5",
+   "url": "https://en.wikipedia.org/wiki/Saturation_diving",
    "access": "opened"
   },
   {
-   "at": "18/11",
-   "url": "https://en.wikipedia.org/wiki/Saturn",
-   "access": "opened"
+   "at": "14/5",
+   "calc": "summary of the chapters before"
   },
   {
-   "at": "18/11",
-   "url": "https://en.wikipedia.org/wiki/Uranus",
-   "access": "opened"
+   "at": "14/6",
+   "calc": "summary of the chapters before"
   },
   {
-   "at": "18/11",
-   "url": "https://en.wikipedia.org/wiki/Neptune",
-   "access": "opened"
-  },
-  {
-   "at": "18/12",
+   "at": "14/7",
    "calc": "summary, 6 of the 7 planets = no usable oxygen"
   },
   {
-   "at": "18/13",
+   "at": "14/8",
    "url": "https://en.wikipedia.org/wiki/Earth%27s_atmosphere",
    "access": "opened"
   },
   {
-   "at": "18/14",
+   "at": "14/9",
    "url": "https://science.nasa.gov/mercury/facts/",
    "access": "opened"
   },
   {
-   "at": "18/14",
+   "at": "14/9",
    "url": "https://en.wikipedia.org/wiki/Venus",
    "access": "opened"
   },
   {
-   "at": "18/14",
+   "at": "14/9",
    "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars",
    "access": "opened"
   },
   {
-   "at": "18/14",
+   "at": "14/9",
    "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter",
    "access": "opened"
   },
   {
-   "at": "18/14",
+   "at": "14/9",
    "url": "https://en.wikipedia.org/wiki/Saturn",
    "access": "opened"
   },
   {
-   "at": "18/14",
+   "at": "14/9",
    "url": "https://science.nasa.gov/uranus/facts/",
    "access": "opened"
   },
   {
-   "at": "18/14",
+   "at": "14/9",
    "url": "https://en.wikipedia.org/wiki/Neptune",
    "access": "opened"
   },
   {
-   "at": "18/14",
+   "at": "14/9",
    "calc": "Mercury has some oxygen atoms but no real air"
   },
   {
-   "at": "18/15",
-   "calc": "our own transition"
-  },
-  {
-   "at": "18/16",
-   "calc": "summary of the chapters before"
-  },
-  {
-   "at": "18/17",
-   "calc": "summary of the chapters before"
-  },
-  {
-   "at": "18/18",
-   "calc": "summary of the chapters before"
-  },
-  {
-   "at": "18/19",
-   "calc": "summary of the chapters before"
-  },
-  {
-   "at": "18/20",
-   "calc": "summary of the chapters before"
-  },
-  {
-   "at": "18/21",
-   "calc": "our own transition"
-  },
-  {
-   "at": "18/22",
-   "calc": "our own transition"
-  },
-  {
-   "at": "18/23",
-   "calc": "our own transition"
-  },
-  {
-   "at": "18/24",
-   "calc": "our own transition"
-  },
-  {
-   "at": "18/25",
+   "at": "14/10",
    "calc": "our own transition"
   }
  ],
@@ -4542,7 +3344,7 @@
   "pass": 2,
   "by": "second session, not the writer: every page in evidence read on 2026-12-23, every calculation done again",
   "changed": [
-   "1/6: was \"In the 1960s a technician was testing a space suit in a NASA vacuum chamber when the suit lost its pressure.\"",
+   "1/6: was \"In the 1960s a technician was testing a space suit in a NASA vacuum chamber when the suit lost its pressure.\" (line number of the text before 2026-12-24)",
    "1/11: was \"NASA says a person could survive this if the air came back within about 60 to 90 seconds.\"",
    "1/13: was \"So keep that number in your head. About 14 seconds awake. A minute or two to be saved.\"",
    "3/12: was \"Some craters near the poles are so deep that sunlight never reaches the floor, and a NASA spacecraft found strong signs of water ice inside.\"",
@@ -4582,6 +3384,7 @@
    "18/11: was \"And on Saturn, Uranus and Neptune, it is a cold deeper than anything we have ever measured on the Earth.\"",
    "18/14: was \"No other planet we know of has that. Not one of the seven.\""
   ],
-  "note": "The NSSDCA fact sheets, OSHA, FAA, NIOSH, Guinness, SwRI, JPL, SLAC, WMO, the National Weather Service and the Planetary Society could not be opened. Their numbers were checked on NASA Science, NTRS, PubMed Central, arXiv and Wikipedia, or changed. Biggest corrections: 12 seconds without oxygen became 17 to 20 seconds (the only opened test of breathing pure nitrogen), the Galileo probe was stopped by pressure and not by heat, the Great Red Spot is more than 200 miles deep on NASA's page, the Sun seen from Neptune is a bright point and easy to notice."
+  "note": "The NSSDCA fact sheets, OSHA, FAA, NIOSH, Guinness, SwRI, JPL, SLAC, WMO, the National Weather Service and the Planetary Society could not be opened. Their numbers were checked on NASA Science, NTRS, PubMed Central, arXiv and Wikipedia, or changed. Biggest corrections: 12 seconds without oxygen became 17 to 20 seconds (the only opened test of breathing pure nitrogen), the Galileo probe was stopped by pressure and not by heat, the Great Red Spot is more than 200 miles deep on NASA's page, the Sun seen from Neptune is a bright point and easy to notice.",
+  "rewrite": "2026-12-24: watched again as a viewer and rewritten: new hook with the case of Jim LeBlanc, 18 chapters became 14, 4,010 words became about 3,200. The numbers and their sources stayed, line numbers under \"changed\" belong to the older text. New facts: the name, the date, the 14 seconds and the earache of Jim LeBlanc (Wikipedia, Space exposure, opened 2026-12-24) and one calculation (54 miles a day on Mercury)."
  }
 }

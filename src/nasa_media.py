@@ -33,7 +33,8 @@ https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 ENTRY  {"title", "shows" (one line, what it really shows), "credit", "center", "caption" (NASA's full text), "file" (url on
 images-assets.nasa.gov), "media_type": image|video, "orientation": landscape|portrait|square, "w", "h", "is_artist_concept": true|false,
- optional: "group", "focus": [x, y] 0-1 (what a crop keeps), "fit": pad|cover, "grow",
+ optional: "group", "focus": [x, y] 0-1 (what a crop keeps), "fit": pad|cover, "grow", "crop": [left, top, right, bottom] 0-1 (cuts off the
+ border of a scanned slide before anything else),
  "not_concept_because" (the caption has a word like "simulated", but this is a real picture: say why),
  "rights_ok_because" (an unknown name in the credit or caption, for example the astronomers of a Hubble picture: say what was checked),
  "people_ok_because" (the caption speaks of astronauts, a crew or a spacewalk: say what is really in the picture),
@@ -154,6 +155,8 @@ def _problem(aid, e):
     f = e.get("focus", [.5, .5])
     if not (isinstance(f, list) and len(f) == 2 and all(_number(v) and 0 <= v <= 1 for v in f)): return "focus is not [x, y] between 0 and 1"
     if e.get("fit", "pad") not in ("pad", "cover") or not (_number(e.get("grow", 1)) and 1 <= e.get("grow", 1) <= 4): return "odd fit or grow"
+    c = e.get("crop", [0, 0, 1, 1])
+    if not (isinstance(c, list) and len(c) == 4 and all(_number(v) for v in c) and 0 <= c[0] < c[2] - .3 and 0 <= c[1] < c[3] - .3 and c[2] <= 1 and c[3] <= 1): return "crop is not [left, top, right, bottom] between 0 and 1"
     return None
 
 
@@ -225,6 +228,7 @@ def _black(im, axis):
 def frame_picture(im, W, H, e, over=1.14):
     """The picture as a (W*over, H*over) canvas: cropped to fill, or whole on black when its sky is black."""
     im = im.convert("RGB"); cw, ch = round(W * over), round(H * over)
+    if e.get("crop"): im = im.crop([round(v * (im.height if i % 2 else im.width)) for i, v in enumerate(e["crop"])])
     iw, ih = im.size; wide = iw / ih > cw / ch   # wide: a crop would cut left and right
     fit = e.get("fit") or ("pad" if _black(im, 1 if wide else 0) else "cover")
     if fit == "pad":
