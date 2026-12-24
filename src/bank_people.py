@@ -68,10 +68,12 @@ class Person:
             fixed[wr] = h; hf = q2 @ rot(unit(W0 - E0), 0); tw_ = slerp(hf, h, .5); dd = unit(to - E); twn = tw_ @ frame(W0 - E0, rest_h); fixed[l2] = frame(dd, twn[:, 1]) @ frame(W0 - E0, rest_h).T
             s.palm0 = getattr(s, "palm0", {}); c = a.get("curl", .25); c = c if isinstance(c, (list, tuple)) else [c * .5, c, c, c, c]; ax = np.cross(fd0, palm0)
             for k in range(1, 6):
+                fk = unit(s.H[IX[f"finger{k}-2.{sd}"]] - s.H[IX[f"finger{k}-1.{sd}"]]); al = rot(np.cross(fk, fd0), math.degrees(math.acos(np.clip(fk @ fd0, -1, 1))) * min(1, c[k - 1] * 1.4)) if k > 1 else None   # the fingers close beside each other, the little one too
                 for j in range(1, 4):
                     amt = c[k - 1] * (78 if k > 1 else (30 if j == 1 else 45)); axx = ax
                     if k == 1: axx = unit(palm0 * -.2 * sgn + ax * .9)
-                    loc[IX[f"finger{k}-{j}.{sd}"]] = rot(axx, amt)
+                    elif j > 1: axx = unit(np.cross(fk, palm0))
+                    loc[IX[f"finger{k}-{j}.{sd}"]] = rot(axx, amt) @ al if k > 1 and j == 1 else rot(axx, amt)
             if a.get("thumb"):   # 0..1: the thumb closes over the palm, for a hand that holds something
                 t0 = unit(s.H[IX[f"finger1-2.{sd}"]] - s.H[IX[f"finger1-1.{sd}"]]); tg = unit(fd0 * .60 + palm0 * .62 + unit(across) * .10); ang = math.degrees(math.acos(np.clip(t0 @ tg, -1, 1))); loc[IX[f"finger1-1.{sd}"]] = rot(np.cross(t0, tg), ang * a["thumb"])
         for i in range(n): go(i)

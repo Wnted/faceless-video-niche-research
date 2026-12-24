@@ -1,1 +1,1 @@
-{"stage": "look", "scale": 0.4, "samples": 8, "machines": 16, "only": "signed,creative,mails,unread,card_lands,kill,realize,clause,bill,tweet,secret,newcard,pays,readers,theend,wall"}
+{"stage": "full", "scale": 1, "samples": 14, "machines": 16}
