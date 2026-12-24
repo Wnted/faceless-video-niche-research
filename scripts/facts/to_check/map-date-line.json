@@ -308,7 +308,7 @@
  },
  "insight": {
   "line": 6,
-  "math": "About 2 miles between the islands (NASA: 3 km = 1.9 miles; Wikipedia: 2.4 miles). 2 miles / 3 miles per hour = 0.67 hours = 40 minutes"
+  "math": "NASA: the islands are 3 km = 1.9 miles apart, about 2 miles. 2 miles / 3 miles per hour = 0.67 hours = 40 minutes"
  },
  "sources": [
   {
@@ -330,22 +330,13 @@
     5
    ],
    "checked": "opened"
-  },
-  {
-   "name": "Wikipedia, Little Diomede Island (2.4 miles from Big Diomede)",
-   "url": "https://en.wikipedia.org/wiki/Little_Diomede_Island",
-   "lines": [
-    3,
-    6
-   ],
-   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-23",
   "pass": 1,
   "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
-  "note": "The clocks on the two islands differ by less than 24 hours, so for a few hours a day the date is the same on both; the script says 'one day later' only for crossing the line, as NOAA does.",
+  "note": "The clocks on the two islands differ by less than 24 hours, so for a few hours a day the date is the same on both; the script says 'one day later' only for crossing the line, as NOAA does. Cross-read in Wikipedia (not a listed source): it gives 2.4 miles between the islands, NASA 3 km = 1.9; 'about two miles' covers both.",
   "changed": [
    "'less than two miles' -> 'about two miles', because sources differ (1.9 and 2.4 miles)",
    "last line: 40 minutes is the walk to the other island, not to the date line"
