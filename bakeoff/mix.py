@@ -20,7 +20,10 @@ def clip(name, lines, parts):
     ff.stdin.close(); ff.wait(); return pl["total"]
 up = lambda x: V.resample(x, 24000, R.SR)
 for d in sorted(p for p in takes.iterdir() if (p / "takes.json").exists()):
-    r = json.loads(Path(f"bakeoff/{d.name}.json").read_text()); j = json.loads((d / "takes.json").read_text()); parts = [sf.read(d / f"{i:02d}.wav", dtype="float32")[0] for i in range(len(r["lines"]))]; total = clip(d.name, r["lines"], [up(x) for x in parts])
+    r = json.loads(Path(f"bakeoff/{d.name}.json").read_text()); j = json.loads((d / "takes.json").read_text()); parts = [sf.read(d / f"{i:02d}.wav", dtype="float32")[0] for i in range(len(r["lines"]))]
+    solo = len(parts) == 8; want = 14.6 if solo else 18.5; k = min(1.28, max(1, (sum(map(len, parts)) / 24000 + .2 * len(parts) + .5) / want)); parts = [V.tempo(x, k) for x in parts]; print(d.name, 'faster', round(k, 2))
+    if solo and sum(map(len, parts)) / 24000 + .2 * 8 + .5 > 16.5: parts, r['lines'] = parts[:7], r['lines'][:7]
+    total = clip(d.name, r["lines"], [up(x) for x in parts])
     rows.append((d.name, total, V.measure(np.concatenate(parts)), min(q["match"] for q in j["lines"]), [q["line"] for q in j["lines"] if q["match"] < 1]))
 from make_video import tts_factory
 tts = tts_factory(1.0); parts = [tts(src[i]["text"], "bf_emma") for i in range(7)]; now = V.measure(np.concatenate([V.level(V.resample(x, R.SR, 24000)) for x in parts])); rows.insert(0, ("0-now", old["lines"][6][2], now, 1, []))
