@@ -96,7 +96,7 @@ Not everyone had to buy the grain. The state gave it away to a long list of citi
 In the big houses the first hour belongs to visitors. A rich man was called a patron, and he had clients, people who depended on him and who came by at dawn to say good morning. This was the salutatio. He received them in the atrium, and they could ask him for favors. Sometimes there was a small handout to take away, called the sportula. Afterwards the clients walked with him down to the Forum, and a large crowd of followers was a sign of his importance. It must have been hard to get anywhere quickly.
 
 ## The Second Hour: Wax and Numbers
-visuals: roman city morning 5-1, roman school 5-2, roman school 5-3, roman wax tablet 5-4, roman wax tablet 5-5, roman numerals 5-6, roman numerals 5-7, roman numerals 5-8, roman abacus 5-9, roman school 5-10, roman pb184069 5-11, roman school 5-12, roman potter 5-13, roman toys 5-14, roman toys 5-15, roman toys 5-16
+visuals: roman city morning 5-1, roman school 5-2, roman school 5-3, roman wax tablet 5-4, roman wax tablet 5-5, roman numerals 5-6, roman numerals 5-7, roman numerals 5-8, roman abacus 5-9, roman school 5-10, roman pb184069 5-11, roman school 5-12, roman potter 5-13, roman toys 5-14, roman toys 5-15
 
 The children have been out of bed for a while already. School began early, at around six o'clock in the morning, and they finished just after midday.
 
@@ -151,7 +151,7 @@ Make way, please. Here comes a litter, a couch held up on long poles, sometimes 
 High up on the slope of the next hill there is a curve of new red brick, with row upon row of arches. In the time of Trajan a great complex of rooms went up there, and it is mostly still standing. We call it Trajan's Market. The name may be wrong. Many people now believe that the arcades were mostly offices, full of clerks and lists. You can still go in and climb its stairs.
 
 ## The Potter, the Glassblower and the Fuller
-visuals: roman potter 8-1, roman potter 8-2, roman potter 8-3, roman pb45457 8-4, roman glass 8-5, roman glass 8-6, roman glass 8-7, roman loom 8-8, roman loom 8-9, roman fullers 8-10, roman fullers 8-11, roman pb110683 8-12, roman golden stone 8-13, roman builders 8-14, roman brick stamp 8-15, roman brick stamp 8-16, roman builders 8-17
+visuals: roman potter 8-1, roman potter 8-2, roman potter 8-3, roman potter 8-4, roman glass 8-5, roman glass 8-6, roman glass 8-7, roman loom 8-8, roman loom 8-9, roman fullers 8-10, roman fullers 8-11, roman pb110683 8-12, roman golden stone 8-13, roman builders 8-14, roman brick stamp 8-15, roman brick stamp 8-16, roman builders 8-17
 
 Behind the shops are the places where the things in the shops are made. You find them by ear.
 

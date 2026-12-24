@@ -1,6 +1,6 @@
 {
  "about": "Pictures for episode 003. Free stock footage cannot carry an hour of ancient Rome without modern people, cars and signs, so rooms, people, maps and buildings are drawn by tools/rome_scenes.py (ids art:, files in assets/rome) and stock clips (Pixabay) only show fire, sky, water, fields, animals and ruins. Every line has its own term, in the order of the script.",
- "note": "",
+ "note": "The filmed ruins and aqueducts are Roman remains in several countries, not always the place being described.",
  "pins": {
   "rome before sunrise": [
    "art:city_dawn",
@@ -36,7 +36,7 @@
   ],
   "roman moon window 1-8": [
    "art:moon_window",
-   "pb:229466"
+   "art:city_night.35-20-60"
   ],
   "roman seven hills 1-9": [
    "art:seven_hills.25-10-65",
@@ -48,7 +48,7 @@
   ],
   "roman night cart 1-11": [
    "art:night_cart.20-45-50",
-   "art:pantheon_front.30-40-55"
+   "art:night_cart.0-20-65"
   ],
   "roman city night 1-12": [
    "art:city_night.35-35-45",
@@ -162,7 +162,7 @@
   ],
   "roman daily acts 3-12": [
    "art:daily_acts.20-40-55",
-   "art:siesta.0-0-60"
+   "art:street.35-20-60"
   ],
   "roman clothes 3-13": [
    "art:clothes.18-25-45",
@@ -204,7 +204,7 @@
   ],
   "roman vesuvius 4-4": [
    "art:vesuvius.15-15-70",
-   "pb:172469"
+   "pb:338736"
   ],
   "roman donkey mill 4-5": [
    "art:donkey_mill.15-30-60",
@@ -216,7 +216,7 @@
   ],
   "roman donkey mill 4-7": [
    "art:donkey_mill.45-35-50",
-   "pb:135401"
+   "art:donkey_mill.0-20-60"
   ],
   "roman baker tomb 4-8": [
    "art:baker_tomb",
@@ -305,13 +305,11 @@
    "art:loom.45-40-50"
   ],
   "roman toys 5-14": [
+   "art:toys",
    "art:toys.5-45-50"
   ],
   "roman toys 5-15": [
-   "art:toys",
-   "art:toys.45-55-45"
-  ],
-  "roman toys 5-16": [
+   "art:toys.45-55-45",
    "art:toys.15-40-55"
   ],
   "roman forum 6-1": [
@@ -320,7 +318,7 @@
   ],
   "roman forum 6-2": [
    "art:forum.50-30-50",
-   "pb:130439"
+   "art:forum.0-20-60"
   ],
   "roman pb168742 6-3": [
    "pb:168742",
@@ -442,8 +440,8 @@
   "roman potter 8-3": [
    "art:potter.0-5-50"
   ],
-  "roman pb45457 8-4": [
-   "pb:45457",
+  "roman potter 8-4": [
+   "art:potter.40-20-55",
    "art:potter.5-0-65"
   ],
   "roman glass 8-5": [
@@ -571,14 +569,14 @@
   ],
   "roman clear channel 10-4": [
    "art:clear_channel",
-   "pb:149700"
+   "pb:282556"
   ],
   "roman clear channel 10-5": [
    "art:clear_channel.25-30-50"
   ],
   "roman aqueduct section 10-6": [
    "art:aqueduct_section.35-35-55",
-   "pb:256386"
+   "pb:281604"
   ],
   "roman aqueduct land 10-7": [
    "art:aqueduct_land",
@@ -679,7 +677,7 @@
   ],
   "roman painted statue 11-16": [
    "art:painted_statue.50-20-40",
-   "art:pantheon_front.50-45-50"
+   "art:painted_statue.10-5-70"
   ],
   "roman pb172455 11-17": [
    "pb:172455",
@@ -814,7 +812,7 @@
   ],
   "roman bath hall 14-4": [
    "art:bath_hall.0-45-50",
-   "art:ball_court.60-30-40"
+   "art:ball_court.45-35-55"
   ],
   "roman ball court 14-5": [
    "art:ball_court",
@@ -1142,7 +1140,7 @@
    "art:watchmen.0-20-70"
   ],
   "roman watchmen 20-3": [
-   "art:watchmen.45-20-55",
+   "art:watchmen.30-45-50",
    "art:torches_home.30-30-60"
   ],
   "roman river night 20-4": [
@@ -1155,7 +1153,7 @@
   ],
   "roman aqueduct evening 20-6": [
    "art:aqueduct_evening",
-   "art:clear_channel.20-35-60"
+   "art:aqueduct_evening.40-20-60"
   ],
   "roman aqueduct evening 20-7": [
    "art:aqueduct_evening.0-30-60",
@@ -1375,11 +1373,21 @@
     "lift": 1.35
    }
   },
-  "pb:229466": {
-   "url": "https://cdn.pixabay.com/video/2024/09/03/229466_medium.mp4",
-   "sec": 32,
-   "by": "Spacemonkii",
-   "page": "https://pixabay.com/videos/id-229466/"
+  "art:city_night.35-20-60": {
+   "file": "assets/rome/city_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.2,
+     0.95,
+     0.8
+    ],
+    "lift": 1.35
+   }
   },
   "art:seven_hills.25-10-65": {
    "file": "assets/rome/seven_hills.webp",
@@ -1447,19 +1455,20 @@
     "lift": 1.35
    }
   },
-  "art:pantheon_front.30-40-55": {
-   "file": "assets/rome/pantheon_front.webp",
+  "art:night_cart.0-20-65": {
+   "file": "assets/rome/night_cart.webp",
    "sec": 20,
    "by": "Drawn for this video",
-   "title": "pantheon front",
+   "title": "night cart",
    "frame": {
     "fit": "cover",
     "crop": [
-     0.3,
-     0.4,
-     0.85,
-     0.95
-    ]
+     0.0,
+     0.2,
+     0.65,
+     0.85
+    ],
+    "lift": 1.35
    }
   },
   "art:city_night.35-35-45": {
@@ -2141,18 +2150,18 @@
     ]
    }
   },
-  "art:siesta.0-0-60": {
-   "file": "assets/rome/siesta.webp",
+  "art:street.35-20-60": {
+   "file": "assets/rome/street.webp",
    "sec": 20,
    "by": "Drawn for this video",
-   "title": "siesta",
+   "title": "street",
    "frame": {
     "fit": "cover",
     "crop": [
-     0.0,
-     0.0,
-     0.6,
-     0.6
+     0.35,
+     0.2,
+     0.95,
+     0.8
     ]
    }
   },
@@ -2378,11 +2387,11 @@
     ]
    }
   },
-  "pb:172469": {
-   "url": "https://cdn.pixabay.com/video/2023/07/20/172469-847505237_medium.mp4",
-   "sec": 20,
-   "by": "Engin_Akyurt",
-   "page": "https://pixabay.com/videos/id-172469/"
+  "pb:338736": {
+   "url": "https://cdn.pixabay.com/video/2026/03/07/338736_medium.mp4",
+   "sec": 19,
+   "by": "spasspasov",
+   "page": "https://pixabay.com/videos/id-338736/"
   },
   "art:donkey_mill.15-30-60": {
    "file": "assets/rome/donkey_mill.webp",
@@ -2453,11 +2462,20 @@
     ]
    }
   },
-  "pb:135401": {
-   "url": "https://cdn.pixabay.com/video/2022/10/18/135401-761676487_medium.mp4",
-   "sec": 9,
-   "by": "oleg_golovin",
-   "page": "https://pixabay.com/videos/id-135401/"
+  "art:donkey_mill.0-20-60": {
+   "file": "assets/rome/donkey_mill.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "donkey mill",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ]
+   }
   },
   "art:baker_tomb": {
    "file": "assets/rome/baker_tomb.webp",
@@ -2975,6 +2993,15 @@
     ]
    }
   },
+  "art:toys": {
+   "file": "assets/rome/toys.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "toys",
+   "frame": {
+    "fit": "cover"
+   }
+  },
   "art:toys.5-45-50": {
    "file": "assets/rome/toys.webp",
    "sec": 20,
@@ -2988,15 +3015,6 @@
      0.55,
      0.95
     ]
-   }
-  },
-  "art:toys": {
-   "file": "assets/rome/toys.webp",
-   "sec": 20,
-   "by": "Drawn for this video",
-   "title": "toys",
-   "frame": {
-    "fit": "cover"
    }
   },
   "art:toys.45-55-45": {
@@ -3059,11 +3077,20 @@
     ]
    }
   },
-  "pb:130439": {
-   "url": "https://cdn.pixabay.com/video/2022/09/06/130439-746957179_medium.mp4",
-   "sec": 13,
-   "by": "samirsmier",
-   "page": "https://pixabay.com/videos/id-130439/"
+  "art:forum.0-20-60": {
+   "file": "assets/rome/forum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "forum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ]
+   }
   },
   "pb:168742": {
    "url": "https://cdn.pixabay.com/video/2023/06/25/168742-839542549_medium.mp4",
@@ -3785,11 +3812,20 @@
     ]
    }
   },
-  "pb:45457": {
-   "url": "https://cdn.pixabay.com/video/2020/07/24/45457-443244028_medium.mp4",
-   "sec": 11,
-   "by": "Josh_Malic",
-   "page": "https://pixabay.com/videos/id-45457/"
+  "art:potter.40-20-55": {
+   "file": "assets/rome/potter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "potter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.2,
+     0.95,
+     0.75
+    ]
+   }
   },
   "art:potter.5-0-65": {
    "file": "assets/rome/potter.webp",
@@ -4511,11 +4547,11 @@
     "fit": "cover"
    }
   },
-  "pb:149700": {
-   "url": "https://cdn.pixabay.com/video/2023/02/07/149700-796873457_medium.mp4",
-   "sec": 60,
-   "by": "davide_giordani",
-   "page": "https://pixabay.com/videos/id-149700/"
+  "pb:282556": {
+   "url": "https://cdn.pixabay.com/video/2025/05/29/282556_medium.mp4",
+   "sec": 37,
+   "by": "xat-ch",
+   "page": "https://pixabay.com/videos/id-282556/"
   },
   "art:clear_channel.25-30-50": {
    "file": "assets/rome/clear_channel.webp",
@@ -4547,11 +4583,11 @@
     ]
    }
   },
-  "pb:256386": {
-   "url": "https://cdn.pixabay.com/video/2025/02/04/256386_medium.mp4",
-   "sec": 23,
-   "by": "AudiovisuaisEU",
-   "page": "https://pixabay.com/videos/id-256386/"
+  "pb:281604": {
+   "url": "https://cdn.pixabay.com/video/2025/05/25/281604_medium.mp4",
+   "sec": 16,
+   "by": "xat-ch",
+   "page": "https://pixabay.com/videos/id-281604/"
   },
   "art:aqueduct_land": {
    "file": "assets/rome/aqueduct_land.webp",
@@ -5117,18 +5153,18 @@
     ]
    }
   },
-  "art:pantheon_front.50-45-50": {
-   "file": "assets/rome/pantheon_front.webp",
+  "art:painted_statue.10-5-70": {
+   "file": "assets/rome/painted_statue.webp",
    "sec": 20,
    "by": "Drawn for this video",
-   "title": "pantheon front",
+   "title": "painted statue",
    "frame": {
     "fit": "cover",
     "crop": [
-     0.5,
-     0.45,
-     1.0,
-     0.95
+     0.1,
+     0.05,
+     0.8,
+     0.75
     ]
    }
   },
@@ -5864,21 +5900,6 @@
     ]
    }
   },
-  "art:street.35-20-60": {
-   "file": "assets/rome/street.webp",
-   "sec": 20,
-   "by": "Drawn for this video",
-   "title": "street",
-   "frame": {
-    "fit": "cover",
-    "crop": [
-     0.35,
-     0.2,
-     0.95,
-     0.8
-    ]
-   }
-  },
   "art:bath_hall.50-40-50": {
    "file": "assets/rome/bath_hall.webp",
    "sec": 20,
@@ -5909,7 +5930,7 @@
     ]
    }
   },
-  "art:ball_court.60-30-40": {
+  "art:ball_court.45-35-55": {
    "file": "assets/rome/ball_court.webp",
    "sec": 20,
    "by": "Drawn for this video",
@@ -5917,10 +5938,10 @@
    "frame": {
     "fit": "cover",
     "crop": [
-     0.6,
-     0.3,
+     0.45,
+     0.35,
      1.0,
-     0.7
+     0.9
     ]
    }
   },
@@ -7688,22 +7709,6 @@
     "lift": 1.35
    }
   },
-  "art:night_cart.0-20-65": {
-   "file": "assets/rome/night_cart.webp",
-   "sec": 20,
-   "by": "Drawn for this video",
-   "title": "night cart",
-   "frame": {
-    "fit": "cover",
-    "crop": [
-     0.0,
-     0.2,
-     0.65,
-     0.85
-    ],
-    "lift": 1.35
-   }
-  },
   "art:night_cart.15-40-55": {
    "file": "assets/rome/night_cart.webp",
    "sec": 20,
@@ -7752,7 +7757,7 @@
     "lift": 1.35
    }
   },
-  "art:watchmen.45-20-55": {
+  "art:watchmen.30-45-50": {
    "file": "assets/rome/watchmen.webp",
    "sec": 20,
    "by": "Drawn for this video",
@@ -7760,10 +7765,10 @@
    "frame": {
     "fit": "cover",
     "crop": [
+     0.3,
      0.45,
-     0.2,
-     1.0,
-     0.75
+     0.8,
+     0.95
     ],
     "lift": 1.35
    }
@@ -7845,18 +7850,18 @@
     "fit": "cover"
    }
   },
-  "art:clear_channel.20-35-60": {
-   "file": "assets/rome/clear_channel.webp",
+  "art:aqueduct_evening.40-20-60": {
+   "file": "assets/rome/aqueduct_evening.webp",
    "sec": 20,
    "by": "Drawn for this video",
-   "title": "clear channel",
+   "title": "aqueduct evening",
    "frame": {
     "fit": "cover",
     "crop": [
+     0.4,
      0.2,
-     0.35,
-     0.8,
-     0.95
+     1.0,
+     0.8
     ]
    }
   },
