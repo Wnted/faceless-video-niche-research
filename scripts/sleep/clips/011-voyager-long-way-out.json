@@ -1,0 +1,5937 @@
+{
+ "about": "Clips approved by eye for this episode. pins: search term -> clip ids; lines: the start of a spoken line -> the exact clips for its cuts, in order; avoid: never use. frame, concept, video: see Clips in src/longform_sleep.py. NASA captions: scripts/sleep/sources/<episode>.captions.json, checked by tools/sleep_lint.py.",
+ "note": "Cassini, Galileo and Hubble pictures stand in where the Voyagers took none of that kind.",
+ "pins": {
+  "Asteroid Ida Galileo": [
+   "nasa:PIA00136",
+   "nasa:PIA00135"
+  ],
+  "Asteroid belt illustration NASA": [
+   "nasa:PIA17016",
+   "nasa:ARC-1974-AC73-9344"
+  ],
+  "Bright star seen from orbit": [
+   "nasa:iss006e28068",
+   "nasa:iss073e0982679"
+  ],
+  "Callisto Valhalla basin Voyager": [
+   "nasa:PIA02277",
+   "nasa:PIA00484",
+   "nasa:PIA02253",
+   "nasa:PIA00457"
+  ],
+  "Canberra Deep Space Station 43 upgrade": [
+   "nasa:PIA23795",
+   "nasa:PIA23796",
+   "nasa:PIA23797"
+  ],
+  "Canberra Deep Space antenna": [
+   "nasa:PIA23796",
+   "nasa:PIA23795",
+   "nasa:PIA23797"
+  ],
+  "Canopus star seen from orbit": [
+   "nasa:iss006e28068"
+  ],
+  "Comet in the outer dark NASA": [
+   "nasa:PIA20118"
+  ],
+  "Deep Space Network Canberra 70 meter antenna": [
+   "nasa:PIA23796",
+   "nasa:PIA23795",
+   "nasa:PIA23797"
+  ],
+  "Deep Space Network Madrid dish": [
+   "nasa:PIA25137",
+   "nasa:PIA24163",
+   "nasa:PIA25136"
+  ],
+  "Earth and Moon by Galileo 1992": [
+   "nasa:S92-52043"
+  ],
+  "Earth from the Space Station": [
+   "nasa:iss067e302248",
+   "nasa:iss044e022791",
+   "nasa:iss062e081621",
+   "nasa:iss073e0982783"
+  ],
+  "Enceladus Voyager 2 mosaic": [
+   "nasa:PIA00347",
+   "nasa:PIA01395",
+   "nasa:PIA01367"
+  ],
+  "Enceladus plume Cassini": [
+   "nasa:PIA17198",
+   "nasa:PIA11688"
+  ],
+  "Europa Voyager 2 closest approach": [
+   "nasa:PIA00459",
+   "nasa:PIA00325",
+   "nasa:PIA01503"
+  ],
+  "Europa linear features": [
+   "nasa:PIA01523",
+   "nasa:PIA23166",
+   "nasa:PIA19048"
+  ],
+  "Florida coast from orbit": [
+   "nasa:iss069e054120",
+   "nasa:iss071e130759",
+   "nasa:sts066-103-027"
+  ],
+  "Ganymede Voyager 1 image": [
+   "nasa:PIA01972",
+   "nasa:PIA00353",
+   "nasa:PIA01515",
+   "nasa:PIA00356"
+  ],
+  "Ganymede Voyager 2 grooved terrain": [
+   "nasa:PIA00380",
+   "nasa:PIA01516"
+  ],
+  "Golden Record gold plated disc": [
+   "nasa:PIA21741",
+   "nasa:PIA14113"
+  ],
+  "Golden Record held by engineers": [
+   "nasa:PIA21741",
+   "nasa:PIA17035",
+   "nasa:PIA21740"
+  ],
+  "Golden Record mounted on Voyager": [
+   "nasa:PIA21740",
+   "nasa:PIA17035"
+  ],
+  "Golden Record pulsar map": [
+   "nasa:PIA14113",
+   "nasa:PIA21740"
+  ],
+  "Goldstone 70 meter antenna construction": [
+   "nasa:PIA13277",
+   "nasa:PIA26716",
+   "nasa:PIA13321",
+   "nasa:PIA17790"
+  ],
+  "Goldstone antenna Mojave Desert": [
+   "nasa:PIA17792",
+   "nasa:PIA17790",
+   "nasa:PIA17793",
+   "nasa:PIA26717",
+   "nasa:PIA10953",
+   "nasa:PIA26718",
+   "nasa:PIA23214"
+  ],
+  "Goldstone dish at night": [
+   "nasa:PIA26716",
+   "nasa:PIA26718",
+   "nasa:PIA26719",
+   "nasa:PIA10953",
+   "nasa:PIA17792",
+   "nasa:PIA21114"
+  ],
+  "Goldstone dish at sunset": [
+   "nasa:PIA26150",
+   "nasa:PIA26717"
+  ],
+  "Heliopause artist concept NASA": [
+   "nasa:PIA13892",
+   "nasa:PIA17048",
+   "nasa:PIA22835"
+  ],
+  "Heliosphere diagram Voyager 1 Voyager 2": [
+   "nasa:PIA22566",
+   "nasa:PIA16482",
+   "nasa:PIA16485"
+  ],
+  "Heliosphere map with both Voyagers": [
+   "nasa:PIA22566",
+   "nasa:PIA22835",
+   "nasa:PIA13892",
+   "nasa:PIA17048"
+  ],
+  "Humpback whale in the ocean": [
+   "pb:244188"
+  ],
+  "Hyperion moon of Saturn": [
+   "nasa:PIA07740",
+   "nasa:PIA17193"
+  ],
+  "Iapetus two faces": [
+   "nasa:PIA11690"
+  ],
+  "Interstellar cloud around the Sun": [
+   "nasa:PIA13892",
+   "nasa:PIA17048"
+  ],
+  "Io Loki plume limb": [
+   "nasa:PIA00010",
+   "nasa:PIA01081",
+   "nasa:PIA00320"
+  ],
+  "Io Pele plume Voyager": [
+   "nasa:PIA01112",
+   "nasa:PIA01223"
+  ],
+  "Io Voyager 1 global mosaic": [
+   "nasa:PIA00319",
+   "nasa:PIA00023"
+  ],
+  "Io surface sulfur Voyager": [
+   "nasa:PIA00319",
+   "nasa:PIA00320",
+   "nasa:PIA00712"
+  ],
+  "Io volcanic vents Voyager 1": [
+   "nasa:PIA00320",
+   "nasa:PIA00292",
+   "nasa:PIA01112"
+  ],
+  "JPL mission control": [
+   "nasa:PIA21120"
+  ],
+  "Jet Propulsion Laboratory Pasadena": [
+   "nasa:PIA21118",
+   "nasa:PIA21120",
+   "nasa:PIA23310"
+  ],
+  "Jupiter Great Red Spot Voyager 1": [
+   "nasa:PIA00014",
+   "nasa:PIA00359",
+   "nasa:PIA00065",
+   "nasa:PIA01384"
+  ],
+  "Jupiter Voyager 1 approach image": [
+   "nasa:PIA00454",
+   "nasa:7994970",
+   "nasa:PIA00358"
+  ],
+  "Jupiter Voyager 1 cloud detail": [
+   "nasa:PIA01512",
+   "nasa:PIA01513",
+   "nasa:PIA00456",
+   "nasa:PIA01527"
+  ],
+  "Jupiter Voyager 2 approach": [
+   "nasa:PIA01369",
+   "nasa:PIA00371",
+   "nasa:PIA00022"
+  ],
+  "Jupiter and Io Voyager": [
+   "nasa:PIA00371",
+   "nasa:PIA00144",
+   "nasa:PIA02860"
+  ],
+  "Jupiter as the first stop": [
+   "nasa:PIA00358",
+   "nasa:PIA00235"
+  ],
+  "Jupiter cloud belts Voyager": [
+   "nasa:PIA00458",
+   "nasa:PIA00372",
+   "nasa:PIA00022"
+  ],
+  "Jupiter crescent Voyager 1": [
+   "nasa:PIA01324"
+  ],
+  "Jupiter ring backlit Voyager 2": [
+   "nasa:PIA09249",
+   "nasa:PIA00657",
+   "nasa:PIA01621"
+  ],
+  "Jupiter white ovals Voyager": [
+   "nasa:PIA01513",
+   "nasa:PIA00372",
+   "nasa:PIA00022"
+  ],
+  "Jupiter with Io and Europa Voyager 1": [
+   "nasa:PIA00144",
+   "nasa:PIA00235"
+  ],
+  "Madrid Deep Space Station 63": [
+   "nasa:PIA25137",
+   "nasa:PIA24163",
+   "nasa:PIA25136"
+  ],
+  "Mariner spacecraft JPL": [
+   "nasa:PIA23310",
+   "nasa:GRC-1964-C-70182",
+   "nasa:PIA04594"
+  ],
+  "Milky Way galaxy illustration Sun position": [
+   "nasa:PIA10748"
+  ],
+  "Milky Way star field NASA": [
+   "nasa:iss073e0516005",
+   "nasa:iss074e0521637",
+   "nasa:iss073e0982679",
+   "nasa:iss044e045215",
+   "nasa:PIA13932",
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
+  "Mimas Herschel crater": [
+   "nasa:PIA12570",
+   "nasa:PIA20523",
+   "nasa:PIA12574"
+  ],
+  "Miranda Voyager 2 mosaic": [
+   "nasa:PIA01490",
+   "nasa:PIA00043"
+  ],
+  "Miranda chevron Inverness Corona": [
+   "nasa:PIA00038",
+   "nasa:PIA00140",
+   "nasa:PIA01354",
+   "nasa:PIA00043"
+  ],
+  "Moons of Uranus Voyager 2": [
+   "nasa:PIA00041",
+   "nasa:PIA00036",
+   "nasa:PIA00039",
+   "nasa:PIA01534",
+   "nasa:PIA01361"
+  ],
+  "Neptune Great Dark Spot Voyager 2": [
+   "nasa:PIA01142",
+   "nasa:PIA00048",
+   "nasa:PIA00049"
+  ],
+  "Neptune Scooter cloud": [
+   "nasa:PIA00049",
+   "nasa:PIA02245"
+  ],
+  "Neptune Voyager 2 full disk": [
+   "nasa:PIA00046",
+   "nasa:PIA01492",
+   "nasa:PIA02210",
+   "nasa:8910708"
+  ],
+  "Neptune and Triton crescents Voyager 2": [
+   "nasa:PIA02215",
+   "nasa:PIA02247"
+  ],
+  "Neptune as the fourth stop": [
+   "nasa:PIA01492",
+   "nasa:PIA00046"
+  ],
+  "Neptune cirrus clouds shadows Voyager": [
+   "nasa:PIA00063",
+   "nasa:PIA02245"
+  ],
+  "Neptune rings Voyager 2": [
+   "nasa:PIA01493"
+  ],
+  "Neptune seen in departure Voyager 2": [
+   "nasa:PIA01539",
+   "nasa:PIA02215"
+  ],
+  "Neptune south polar image Voyager": [
+   "nasa:PIA01539",
+   "nasa:PIA02215"
+  ],
+  "Outer planets montage NASA": [
+   "nasa:PIA00545",
+   "nasa:PIA03153"
+  ],
+  "Pale Blue Dot Revisited 2020": [
+   "nasa:PIA23645"
+  ],
+  "Pale Blue Dot Voyager 1 1990": [
+   "nasa:PIA23645",
+   "nasa:PIA00450"
+  ],
+  "Phoebe moon of Saturn": [
+   "nasa:PIA06064",
+   "nasa:PIA18411"
+  ],
+  "Pioneer 10 in the asteroid belt painting": [
+   "nasa:ARC-1974-AC73-9344"
+  ],
+  "Planets of the Grand Tour": [
+   "nasa:PIA01341",
+   "nasa:PIA03153"
+  ],
+  "Prometheus and Pandora shepherd moons": [
+   "nasa:PIA06422",
+   "nasa:PIA17157",
+   "nasa:PIA18271"
+  ],
+  "Rho Ophiuchi star clouds": [
+   "nasa:PIA10181",
+   "nasa:PIA13974"
+  ],
+  "Saturn B ring spokes": [
+   "nasa:PIA08955",
+   "nasa:PIA08302",
+   "nasa:PIA07807"
+  ],
+  "Saturn F ring Voyager 1": [
+   "nasa:PIA01387",
+   "nasa:PIA17157"
+  ],
+  "Saturn Voyager 1 approach full disk": [
+   "nasa:PIA00024",
+   "nasa:PIA00400",
+   "nasa:PIA01364"
+  ],
+  "Saturn Voyager 2 image August 1981": [
+   "nasa:PIA01364",
+   "nasa:PIA00030",
+   "nasa:PIA00400"
+  ],
+  "Saturn as the second stop": [
+   "nasa:PIA01364",
+   "nasa:PIA00400"
+  ],
+  "Saturn crescent Voyager 1 departing": [
+   "nasa:PIA00335",
+   "nasa:PIA12726"
+  ],
+  "Saturn rings Voyager 2 color": [
+   "nasa:PIA01486",
+   "nasa:PIA01988"
+  ],
+  "Saturn rings Voyager close up": [
+   "nasa:PIA01486",
+   "nasa:PIA01988",
+   "nasa:PIA21627"
+  ],
+  "Saturn rings by starlight": [
+   "nasa:PIA21628",
+   "nasa:PIA02241",
+   "nasa:PIA21627"
+  ],
+  "Saturn rings dark side": [
+   "nasa:PIA12734",
+   "nasa:PIA08282",
+   "nasa:PIA08196"
+  ],
+  "Saturn seen in departure Voyager 1": [
+   "nasa:PIA00335",
+   "nasa:PIA17218"
+  ],
+  "Solar System Family Portrait Voyager mosaic": [
+   "nasa:PIA00451",
+   "nasa:PIA00453",
+   "nasa:PIA23681"
+  ],
+  "Southern sky stars from orbit": [
+   "nasa:iss006e28068",
+   "nasa:iss073e0982679",
+   "nasa:iss063e058447"
+  ],
+  "Termination shock and heliosheath illustration": [
+   "nasa:PIA17460",
+   "nasa:PIA15178",
+   "nasa:PIA17033",
+   "nasa:PIA16482",
+   "nasa:PIA15176",
+   "nasa:PIA13892"
+  ],
+  "Tethys Ithaca Chasma": [
+   "nasa:PIA08974",
+   "nasa:PIA20527"
+  ],
+  "The Sun as a star among stars": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "The Sun in ultraviolet light SDO": [
+   "nasa:PIA17669",
+   "nasa:PIA14093",
+   "nasa:GSFC_20171208_Archive_e000759",
+   "nasa:GSFC_20171208_Archive_e001517"
+  ],
+  "Titan Centaur rocket on pad": [
+   "nasa:PIA21739",
+   "nasa:PIA21742"
+  ],
+  "Titan Voyager 1 image": [
+   "nasa:PIA01532",
+   "nasa:PIA09833"
+  ],
+  "Titan crescent atmosphere": [
+   "nasa:PIA02290",
+   "nasa:PIA07774",
+   "nasa:PIA12320"
+  ],
+  "Titan haze layers": [
+   "nasa:PIA01533",
+   "nasa:PIA14913"
+  ],
+  "Titan methane lake artist concept": [
+   "nasa:PIA23172"
+  ],
+  "Titan orange disk": [
+   "nasa:PIA01532",
+   "nasa:PIA14602",
+   "nasa:PIA17177"
+  ],
+  "Titan seen by Huygens on its way down": [
+   "nasa:PIA08113"
+  ],
+  "Triton Voyager 2 color mosaic": [
+   "nasa:PIA00317",
+   "nasa:PIA02208"
+  ],
+  "Triton cantaloupe terrain": [
+   "nasa:PIA00061",
+   "nasa:PIA02234",
+   "nasa:PIA01537"
+  ],
+  "Triton south polar cap plumes": [
+   "nasa:PIA00059"
+  ],
+  "Uranus Voyager 2 approach": [
+   "nasa:PIA18182",
+   "nasa:PIA00032",
+   "nasa:PIA01360"
+  ],
+  "Uranus as the third stop": [
+   "nasa:PIA18182",
+   "nasa:PIA00032"
+  ],
+  "Uranus crescent Voyager 2 departing": [
+   "nasa:ARC-1986-AC86-7042",
+   "nasa:PIA00143",
+   "nasa:PIA01391"
+  ],
+  "Uranus rings Voyager 2": [
+   "nasa:PIA00142",
+   "nasa:PIA01977",
+   "nasa:PIA01983",
+   "nasa:PIA00035"
+  ],
+  "Venus in the Family Portrait": [
+   "nasa:PIA00450",
+   "nasa:PIA00453"
+  ],
+  "Voyager 1 crossing the border artist concept": [
+   "nasa:PIA17462",
+   "nasa:PIA17033"
+  ],
+  "Voyager 1 cruise phase artist concept": [
+   "nasa:PIA17049",
+   "nasa:PIA14111",
+   "nasa:PIA17036",
+   "nasa:PIA21839"
+  ],
+  "Voyager 1 entering interstellar space artist concept": [
+   "nasa:PIA17462",
+   "nasa:PIA26353",
+   "nasa:PIA17460"
+  ],
+  "Voyager 1 in deep space artist concept": [
+   "nasa:PIA17036",
+   "nasa:PIA21839",
+   "nasa:PIA17049",
+   "nasa:PIA04495",
+   "nasa:PIA22915"
+  ],
+  "Voyager 1 launch September 5 1977": [
+   "nasa:PIA21747",
+   "nasa:PIA21746",
+   "nasa:9141932",
+   "nasa:PIA17464"
+  ],
+  "Voyager 1 leaving Saturn": [
+   "nasa:PIA00335",
+   "nasa:PIA17049"
+  ],
+  "Voyager 1 leaving the Sun behind artist concept": [
+   "nasa:PIA21839",
+   "nasa:PIA17462",
+   "nasa:PIA26353"
+  ],
+  "Voyager 1 plasma wave chart": [
+   "nasa:PIA17045",
+   "nasa:PIA17462"
+  ],
+  "Voyager 1 silhouette stars artist concept": [
+   "nasa:PIA17036",
+   "nasa:PIA17462",
+   "nasa:PIA21839"
+  ],
+  "Voyager 2 in cruise artist concept": [
+   "nasa:ARC-1977-AC77-0849",
+   "nasa:PIA04495",
+   "nasa:PIA17049",
+   "nasa:PIA14111",
+   "nasa:PIA17036"
+  ],
+  "Voyager 2 in interstellar space artist concept": [
+   "nasa:PIA26353",
+   "nasa:PIA17049",
+   "nasa:PIA22835"
+  ],
+  "Voyager 2 launch Titan Centaur August 1977": [
+   "nasa:PIA01480",
+   "nasa:PIA21744",
+   "nasa:9141931"
+  ],
+  "Voyager Golden Record cover": [
+   "nasa:PIA14113",
+   "nasa:PIA17035"
+  ],
+  "Voyager RTG power source": [
+   "nasa:PIA25782",
+   "nasa:PIA21477"
+  ],
+  "Voyager after launch artist concept": [
+   "nasa:PIA14111",
+   "nasa:PIA04495",
+   "nasa:PIA17049"
+  ],
+  "Voyager antenna pointed at Earth": [
+   "nasa:PIA17036",
+   "nasa:PIA14111",
+   "nasa:PIA21736"
+  ],
+  "Voyager clean room technicians": [
+   "nasa:PIA21735",
+   "nasa:PIA21738",
+   "nasa:PIA21736",
+   "nasa:PIA21733"
+  ],
+  "Voyager encapsulated in shroud Kennedy": [
+   "nasa:PIA21728",
+   "nasa:PIA21731",
+   "nasa:PIA21730",
+   "nasa:PIA21743",
+   "nasa:PIA21727",
+   "nasa:77P-0210"
+  ],
+  "Voyager high gain antenna dish": [
+   "nasa:PIA21480",
+   "nasa:PIA21479",
+   "nasa:PIA21734"
+  ],
+  "Voyager looking back artist concept": [
+   "nasa:PIA17036",
+   "nasa:PIA21839",
+   "nasa:PIA23681"
+  ],
+  "Voyager magnetometer boom": [
+   "nasa:PIA21738",
+   "nasa:PIA21726"
+  ],
+  "Voyager narrow angle camera": [
+   "nasa:PIA21733",
+   "nasa:PIA21734"
+  ],
+  "Voyager proof test model space simulator": [
+   "nasa:PIA21734",
+   "nasa:PIA21735",
+   "nasa:PIA21477",
+   "nasa:PIA21476"
+  ],
+  "Voyager scan platform cameras": [
+   "nasa:PIA21733",
+   "nasa:PIA21734"
+  ],
+  "Voyager spacecraft artist concept": [
+   "nasa:PIA17036",
+   "nasa:PIA17049"
+  ],
+  "Voyager spacecraft assembly JPL 1977": [
+   "nasa:PIA21738",
+   "nasa:PIA21735",
+   "nasa:PIA21476",
+   "nasa:PIA21736"
+  ],
+  "Voyager spacecraft model JPL": [
+   "nasa:PIA21736",
+   "nasa:PIA14111",
+   "nasa:PIA21734",
+   "nasa:PIA21726"
+  ],
+  "Voyager team celebrates 2024 JPL": [
+   "nasa:PIA26275"
+  ],
+  "Crescent Earth and Moon Voyager 1": [
+   "nasa:PIA00013"
+  ]
+ },
+ "lines": {
+  "In a place with no air": [
+   "nasa:PIA21839",
+   "nasa:PIA17049"
+  ],
+  "In front of it is a": [
+   "nasa:PIA17462",
+   "nasa:PIA26353"
+  ],
+  "Somewhere close beside it, too faint": [
+   "nasa:PIA17792",
+   "nasa:PIA17790"
+  ],
+  "Call it the signal. It has": [
+   "nasa:PIA23796",
+   "nasa:PIA23795"
+  ],
+  "It slips off the edge of": [
+   "nasa:PIA21736",
+   "nasa:PIA14111"
+  ],
+  "It will get there in a": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "The machine that sent it is": [
+   "nasa:PIA17036",
+   "nasa:PIA04495"
+  ],
+  "On the eighteenth of November, twenty": [
+   "nasa:PIA17460",
+   "nasa:PIA17462"
+  ],
+  "Light itself needs a day to": [
+   "nasa:PIA17793",
+   "nasa:PIA26717"
+  ],
+  "The spacecraft took forty-nine years to": [
+   "nasa:PIA23797",
+   "nasa:PIA23796"
+  ],
+  "By the time it has been": [
+   "nasa:PIA21734",
+   "nasa:PIA21726",
+   "nasa:PIA21736"
+  ],
+  "We will look in on it": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "It has a student in it,": [
+   "nasa:PIA22915",
+   "nasa:PIA17049"
+  ],
+  "It has a few astonishing afternoons,": [
+   "nasa:PIA26353",
+   "nasa:PIA17460"
+  ],
+  "You may well lose count of": [
+   "nasa:PIA10953",
+   "nasa:PIA26718"
+  ],
+  "If you sleep through some of": [
+   "nasa:PIA23795",
+   "nasa:PIA23797"
+  ],
+  "The rocket that set each of": [
+   "nasa:PIA14111",
+   "nasa:PIA21734"
+  ],
+  "The first hour has already begun.": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "Ahead there is no landmark of": [
+   "nasa:PIA17036",
+   "nasa:PIA04495"
+  ],
+  "In the summer of nineteen sixty-five,": [
+   "nasa:NHQ201709050008",
+   "nasa:PIA00545"
+  ],
+  "His task sounded dull. He was": [
+   "nasa:PIA01341",
+   "nasa:PIA03153"
+  ],
+  "A spacecraft sent straight to Neptune,": [
+   "nasa:PIA00046",
+   "nasa:PIA01492"
+  ],
+  "No one wanted to plan a": [
+   "nasa:PIA21118",
+   "nasa:PIA00358"
+  ],
+  "When a spacecraft falls toward a": [
+   "nasa:PIA00235",
+   "nasa:PIA00454"
+  ],
+  "But a planet does not stand": [
+   "nasa:7994970",
+   "nasa:PIA00371"
+  ],
+  "The visitor leaves in a new": [
+   "nasa:PIA00144",
+   "nasa:PIA00372"
+  ],
+  "Engineers call it a gravity assist.": [
+   "nasa:PIA00235",
+   "nasa:PIA00358"
+  ],
+  "Flandro took this idea and began": [
+   "nasa:NHQ201709050008",
+   "nasa:PIA01341"
+  ],
+  "And late in that summer he": [
+   "nasa:PIA00545",
+   "nasa:PIA03153"
+  ],
+  "A single spacecraft could swing past": [
+   "nasa:PIA01364",
+   "nasa:PIA00358"
+  ],
+  "The journey to Neptune would shrink": [
+   "nasa:PIA01492",
+   "nasa:PIA02210"
+  ],
+  "The last time the planets stood": [
+   "nasa:PIA18182",
+   "nasa:PIA00032"
+  ],
+  "The next time would be in": [
+   "nasa:PIA01360",
+   "nasa:PIA01488"
+  ],
+  "An older colleague, Homer Joe Stewart,": [
+   "nasa:ARC-1986-AC86-7000",
+   "nasa:PIA01341"
+  ],
+  "Now a good name does not": [
+   "nasa:PIA23310",
+   "nasa:GRC-1964-C-70182"
+  ],
+  "The price was near one billion": [
+   "nasa:PIA21118",
+   "nasa:PIA00545"
+  ],
+  "The laboratory suggested something smaller. It": [
+   "nasa:PIA04594",
+   "nasa:PIA21122"
+  ],
+  "That could be afforded. The new": [
+   "nasa:PIA00400",
+   "nasa:PIA09235"
+  ],
+  "The curve was still there, waiting": [
+   "nasa:PIA00030",
+   "nasa:PIA18182"
+  ],
+  "They built it modestly, on paper,": [
+   "nasa:ARC-1977-AC77-0849",
+   "nasa:PIA21736"
+  ],
+  "Slowly they sifted them, one against": [
+   "nasa:PIA00010",
+   "nasa:PIA01532"
+  ],
+  "The other would reach Saturn in": [
+   "nasa:PIA00400",
+   "nasa:PIA18182"
+  ],
+  "Nobody promised anything. The door was": [
+   "nasa:PIA21476",
+   "nasa:PIA21738"
+  ],
+  "The two spacecraft would be called": [
+   "nasa:PIA17036"
+  ],
+  "Picture a clean, bright room, with": [
+   "nasa:PIA21735",
+   "nasa:PIA21733"
+  ],
+  "In the middle of the floor": [
+   "nasa:PIA21480",
+   "nasa:PIA21736"
+  ],
+  "It is a little over twelve": [
+   "nasa:PIA21479",
+   "nasa:PIA21477"
+  ],
+  "Its whole purpose is to face": [
+   "nasa:PIA14111",
+   "nasa:PIA17036"
+  ],
+  "Beneath the dish is the body,": [
+   "nasa:PIA21731",
+   "nasa:PIA21735"
+  ],
+  "From the body, long thin arms": [
+   "nasa:PIA21738",
+   "nasa:PIA21730"
+  ],
+  "It carries instruments that feel for": [
+   "nasa:PIA21736",
+   "nasa:PIA21726"
+  ],
+  "A second arm holds the cameras": [
+   "nasa:PIA21733",
+   "nasa:PIA21734"
+  ],
+  "The body of the craft stays": [
+   "nasa:PIA21733",
+   "nasa:PIA21476"
+  ],
+  "One sees wide, and the other": [
+   "nasa:PIA21730",
+   "nasa:PIA21480"
+  ],
+  "The cameras take their pictures in": [
+   "nasa:PIA14111",
+   "nasa:PIA21479"
+  ],
+  "Each picture is a square, eight": [
+   "nasa:PIA21733",
+   "nasa:PIA21477"
+  ],
+  "Another arm holds the power supply.": [
+   "nasa:PIA25782",
+   "nasa:PIA21839"
+  ],
+  "So each spacecraft carries three metal": [
+   "nasa:PIA25782",
+   "nasa:PIA21731"
+  ],
+  "The heat is turned into electricity": [
+   "nasa:PIA21477",
+   "nasa:PIA21735"
+  ],
+  "That is less than many a": [
+   "nasa:PIA21738",
+   "nasa:PIA21736"
+  ],
+  "And the cup was slowly draining": [
+   "nasa:PIA21726",
+   "nasa:PIA21734"
+  ],
+  "Together the six of them held": [
+   "nasa:PIA21476",
+   "nasa:PIA21730"
+  ],
+  "In that space lived everything the": [
+   "nasa:PIA21480",
+   "nasa:PIA21479"
+  ],
+  "It knew how to aim, how": [
+   "nasa:PIA21733",
+   "nasa:PIA21731"
+  ],
+  "Around Jupiter there are belts of": [
+   "nasa:PIA00358",
+   "nasa:PIA00144"
+  ],
+  "Then a little scout named Pioneer": [
+   "nasa:ARC-1973-AC73-4247-2",
+   "nasa:PIA00235"
+  ],
+  "So the engineers went back to": [
+   "nasa:PIA21477"
+  ],
+  "Some of those shields were made": [
+   "nasa:PIA21735",
+   "nasa:PIA21738"
+  ],
+  "Think of that for a moment.": [
+   "nasa:PIA21736",
+   "nasa:PIA21726"
+  ],
+  "When it was finished, each spacecraft": [
+   "nasa:PIA21734",
+   "nasa:PIA21476"
+  ],
+  "The two were as alike as": [
+   "nasa:PIA21730",
+   "nasa:PIA21480"
+  ],
+  "They were all elbows and struts.": [
+   "nasa:PIA21479",
+   "nasa:PIA21733"
+  ],
+  "One more thing was fixed to": [
+   "nasa:PIA21740",
+   "nasa:PIA21731"
+  ],
+  "The passenger was a phonograph record.": [
+   "nasa:PIA21741",
+   "nasa:PIA17035"
+  ],
+  "It came with a cover, and": [
+   "nasa:PIA21740",
+   "nasa:PIA18033"
+  ],
+  "The Voyagers would leave the solar": [
+   "nasa:PIA17036",
+   "nasa:PIA14113"
+  ],
+  "A small committee was gathered, with": [
+   "nasa:PIA21741",
+   "nasa:GSFC_20171208_Archive_e000678"
+  ],
+  "It is an odd question to": [
+   "nasa:s05-14-514",
+   "pb:244188"
+  ],
+  "It has birds. It has the": [
+   "nasa:PIA14113",
+   "nasa:as17-148-22727"
+  ],
+  "There are fifty-five languages in all.": [
+   "nasa:iss044e022791",
+   "nasa:iss067e302248"
+  ],
+  "Someone who spoke in Akkadian said,": [
+   "nasa:iss073e0982783",
+   "nasa:iss062e081621"
+  ],
+  "In English there is the voice": [
+   "nasa:PIA17035",
+   "nasa:PIA21740"
+  ],
+  "There were also printed messages, from": [
+   "nasa:PIA18033"
+  ],
+  "The President's begins by calling the": [
+   "nasa:PIA21741",
+   "nasa:GSFC_20171208_Archive_e000678"
+  ],
+  "Somebody sits down in front of": [
+   "nasa:s05-14-514",
+   "nasa:PIA14113"
+  ],
+  "Then they gather their coat and": [
+   "nasa:as17-148-22727",
+   "nasa:iss044e022791"
+  ],
+  "There is a court gamelan from": [
+   "nasa:iss067e302248",
+   "nasa:iss073e0982783"
+  ],
+  "Chuck Berry plays Johnny B. Goode,": [
+   "nasa:iss062e081621",
+   "nasa:PIA17035"
+  ],
+  "And there is a blues by": [
+   "nasa:PIA21740",
+   "nasa:PIA18033"
+  ],
+  "There is also a slow movement": [
+   "nasa:PIA21741",
+   "nasa:GSFC_20171208_Archive_e000678"
+  ],
+  "There are also pictures, one hundred": [
+   "nasa:s05-14-514",
+   "nasa:PIA14113"
+  ],
+  "But if you knew how to": [
+   "nasa:as17-148-22727",
+   "nasa:iss044e022791"
+  ],
+  "How would anyone know how to": [
+   "nasa:iss067e302248",
+   "nasa:iss073e0982783"
+  ],
+  "One shows the record seen from": [
+   "nasa:iss062e081621",
+   "nasa:PIA17035"
+  ],
+  "The time that change takes is": [
+   "nasa:PIA21740",
+   "nasa:PIA18033"
+  ],
+  "It looks like a burst of": [
+   "nasa:PIA21741",
+   "nasa:GSFC_20171208_Archive_e000678"
+  ],
+  "Someone who knew those pulsars could": [
+   "nasa:s05-14-514",
+   "nasa:PIA14113"
+  ],
+  "On the cover is a small": [
+   "nasa:as17-148-22727",
+   "nasa:iss044e022791"
+  ],
+  "Anyone who measured what was left": [
+   "nasa:iss067e302248",
+   "nasa:iss073e0982783"
+  ],
+  "The spaces out there are too": [
+   "nasa:iss062e081621",
+   "nasa:PIA17035"
+  ],
+  "There are worse ways of doing": [
+   "nasa:PIA21740"
+  ],
+  "The second one went first. That": [
+   "nasa:PIA21744",
+   "nasa:iss069e054120"
+  ],
+  "Voyager Two was launched on the": [
+   "nasa:PIA21745"
+  ],
+  "It rose from Cape Canaveral on": [
+   "nasa:PIA21742",
+   "nasa:iss071e130759"
+  ],
+  "Its twin would leave sixteen days": [
+   "nasa:PIA21739",
+   "nasa:PIA04495"
+  ],
+  "So the planners had given the": [
+   "nasa:sts066-103-027",
+   "nasa:PIA17049"
+  ],
+  "The first hours of Voyager Two": [
+   "nasa:PIA14111",
+   "nasa:PIA21738"
+  ],
+  "One of the computers that kept": [
+   "nasa:PIA21736",
+   "nasa:PIA21730"
+  ],
+  "There was also the matter of": [
+   "nasa:PIA21728",
+   "nasa:PIA21743"
+  ],
+  "The click never came. No signal": [
+   "nasa:PIA04495",
+   "nasa:PIA21727"
+  ],
+  "The engineers tried one test and": [
+   "nasa:PIA17049",
+   "nasa:PIA14111"
+  ],
+  "The little switch that was meant": [
+   "nasa:77P-0210",
+   "nasa:PIA21743"
+  ],
+  "It was taken out again. Workers": [
+   "nasa:PIA21731",
+   "nasa:PIA21730"
+  ],
+  "This cost a few days. The": [
+   "nasa:9141932",
+   "nasa:PIA21746"
+  ],
+  "It went up from the edge": [
+   "nasa:PIA17464",
+   "nasa:sts066-103-027"
+  ],
+  "What nobody could see from the": [
+   "nasa:PIA21747",
+   "nasa:iss069e054120"
+  ],
+  "There were some twelve hundred pounds": [
+   "nasa:9141932",
+   "nasa:iss071e130759"
+  ],
+  "It simply burned for longer. It": [
+   "nasa:PIA21738",
+   "nasa:PIA21736"
+  ],
+  "Three and a half seconds is": [
+   "nasa:PIA00010",
+   "nasa:PIA01532"
+  ],
+  "There is a gentle footnote to": [
+   "nasa:PIA01480",
+   "nasa:PIA21745"
+  ],
+  "Uranus and Neptune might still be": [
+   "nasa:PIA18182",
+   "nasa:PIA00046"
+  ],
+  "When the Centaur had done its": [
+   "nasa:PIA21746",
+   "nasa:PIA17049"
+  ],
+  "So both of them were on": [
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
+  "There was no more air to": [
+   "nasa:iss073e0516005",
+   "nasa:PIA22915"
+  ],
+  "From now on they would coast.": [
+   "nasa:PIA26353"
+  ],
+  "Three hours have gone by. The": [
+   "nasa:PIA17462",
+   "nasa:iss074e0521637"
+  ],
+  "What is it, exactly, this thing": [
+   "nasa:iss073e0982679",
+   "nasa:iss044e045215"
+  ],
+  "It rises and falls about eight": [
+   "nasa:PIA25137",
+   "nasa:PIA24163"
+  ],
+  "They might say how warm some": [
+   "nasa:PIA26716",
+   "nasa:PIA26719"
+  ],
+  "It is all said in noughts": [
+   "nasa:PIA22566",
+   "nasa:PIA22835"
+  ],
+  "In the course of a day,": [
+   "nasa:PIA17036",
+   "nasa:PIA14111",
+   "nasa:PIA21736"
+  ],
+  "If you shared the road out": [
+   "nasa:PIA21839",
+   "nasa:PIA26353"
+  ],
+  "Far in front of it is": [
+   "nasa:PIA23796",
+   "nasa:PIA17793"
+  ],
+  "It does not get tired. A": [
+   "nasa:PIA25136",
+   "nasa:PIA25137"
+  ],
+  "But it does spread. The dish": [
+   "nasa:PIA14111",
+   "nasa:PIA17049"
+  ],
+  "There is one thing here that": [
+   "nasa:PIA13892",
+   "nasa:PIA17048"
+  ],
+  "It would have been late in": [
+   "nasa:PIA17036",
+   "nasa:PIA21736"
+  ],
+  "All the same, on that day,": [
+   "nasa:PIA17462",
+   "nasa:PIA21839"
+  ],
+  "The day after, it was a": [
+   "nasa:PIA13932",
+   "nasa:GSFC_20171208_Archive_e000390"
+  ],
+  "Twenty-one hours are left. And in": [
+   "nasa:PIA17049",
+   "nasa:PIA04495"
+  ],
+  "Thirteen days out, Voyager One turned": [
+   "nasa:PIA21733",
+   "nasa:PIA21839"
+  ],
+  "It took a picture of the": [
+   "nasa:PIA00013"
+  ],
+  "The smaller one, above it, is": [
+   "nasa:PIA00013"
+  ],
+  "At that moment Voyager was standing": [
+   "nasa:iss072e340644",
+   "nasa:iss062e081621"
+  ],
+  "Then the camera was turned away": [
+   "nasa:ARC-1974-AC73-9344",
+   "nasa:PIA00136"
+  ],
+  "Voyager One entered it on the": [
+   "nasa:PIA17016",
+   "nasa:PIA00135"
+  ],
+  "Pioneer Ten had gone through before": [
+   "nasa:ARC-1973-AC73-4247-2",
+   "nasa:PIA17049"
+  ],
+  "There was nothing to see. They": [
+   "nasa:GSFC_20171208_Archive_e000717",
+   "nasa:iss073e0516005"
+  ],
+  "It took until the following September": [
+   "nasa:PIA00136",
+   "nasa:PIA00135"
+  ],
+  "In the middle of that calm,": [
+   "nasa:PIA23214",
+   "nasa:PIA13277"
+  ],
+  "The spacecraft had been taught to": [
+   "nasa:PIA26150",
+   "nasa:PIA17792"
+  ],
+  "On about the fifth or sixth": [
+   "nasa:PIA17790",
+   "nasa:PIA26717"
+  ],
+  "The engineers told the spacecraft to": [
+   "nasa:PIA10953",
+   "nasa:PIA23214"
+  ],
+  "Now there was no way to": [
+   "nasa:PIA26718",
+   "nasa:PIA23795"
+  ],
+  "But nothing anybody said could get": [
+   "nasa:PIA23797",
+   "nasa:PIA21477"
+  ],
+  "A week later, it did. It": [
+   "nasa:PIA21735",
+   "nasa:PIA21726"
+  ],
+  "This one could no longer follow.": [
+   "nasa:PIA21734",
+   "nasa:PIA21476"
+  ],
+  "Worse, the note itself wandered. When": [
+   "nasa:PIA21480",
+   "nasa:PIA21479"
+  ],
+  "So the engineers learned to think": [
+   "nasa:PIA21731",
+   "nasa:PIA21730"
+  ],
+  "Then they tuned their transmitter to": [
+   "nasa:PIA21738",
+   "nasa:PIA22915"
+  ],
+  "Every instruction that Voyager Two has": [
+   "nasa:PIA24163",
+   "nasa:PIA17049"
+  ],
+  "The team also did something thoughtful.": [
+   "nasa:PIA26716",
+   "nasa:PIA26353"
+  ],
+  "It was a kind of packed": [
+   "nasa:PIA23796",
+   "nasa:PIA17793"
+  ],
+  "Ahead of both of them, a": [
+   "nasa:PIA00454"
+  ],
+  "On the sixth of January, nineteen": [
+   "nasa:7994970",
+   "nasa:PIA00014"
+  ],
+  "In the pictures it was a": [
+   "nasa:PIA00358",
+   "nasa:PIA00359"
+  ],
+  "Because the pictures were always taken": [
+   "nasa:PIA00065",
+   "nasa:PIA01384"
+  ],
+  "The scientists ran the frames together": [
+   "nasa:PIA01512",
+   "nasa:PIA01513"
+  ],
+  "Small white storms drift along, catch": [
+   "nasa:PIA00456",
+   "nasa:PIA01527"
+  ],
+  "It looked less like a planet": [
+   "nasa:PIA00458",
+   "nasa:PIA01369"
+  ],
+  "By the third of February the": [
+   "nasa:PIA00371",
+   "nasa:PIA09235"
+  ],
+  "The Great Red Spot came up": [
+   "nasa:PIA00022",
+   "nasa:PIA00014"
+  ],
+  "In that year it measured fourteen": [
+   "nasa:PIA00359",
+   "nasa:PIA00065"
+  ],
+  "It has been shrinking since then,": [
+   "nasa:PIA01384",
+   "nasa:PIA00456"
+  ],
+  "There would have been no wind": [
+   "nasa:PIA00144",
+   "nasa:PIA00235"
+  ],
+  "Yet hour after hour the speed": [
+   "nasa:PIA00454",
+   "nasa:7994970"
+  ],
+  "The shutter was held open for": [
+   "nasa:PIA02251",
+   "nasa:PIA21733"
+  ],
+  "And across the middle there runs": [
+   "nasa:PIA00657",
+   "nasa:PIA00372"
+  ],
+  "It had been there all along,": [
+   "nasa:PIA00657",
+   "nasa:PIA01512"
+  ],
+  "The next day was the fifth": [
+   "nasa:PIA00358",
+   "nasa:PIA00371"
+  ],
+  "Our own Moon is farther from": [
+   "nasa:PIA01513",
+   "nasa:PIA01527"
+  ],
+  "Then came the moons, one after": [
+   "nasa:PIA00458"
+  ],
+  "After it came Io, and Europa,": [
+   "nasa:PIA00012",
+   "nasa:PIA00010"
+  ],
+  "A great invisible doughnut of charged": [
+   "nasa:PIA01081"
+  ],
+  "Voyager also looked back at the": [
+   "nasa:PIA22474",
+   "nasa:PIA01324"
+  ],
+  "It is a homely thing to": [
+   "nasa:PIA22474",
+   "nasa:PIA01369"
+  ],
+  "About nineteen thousand pictures came home": [
+   "nasa:PIA00022",
+   "nasa:PIA00014"
+  ],
+  "And all the while the planet": [
+   "nasa:PIA09235",
+   "nasa:PIA00359"
+  ],
+  "Jupiter, in return, had slowed down": [
+   "nasa:PIA01324"
+  ],
+  "The crescent grew thin. Everyone thought": [
+   "nasa:PIA00144",
+   "nasa:PIA00065"
+  ],
+  "Friday the ninth of March was": [
+   "nasa:PIA02860",
+   "nasa:iss074e0521637"
+  ],
+  "A young engineer named Linda Morabito": [
+   "nasa:iss073e0982679"
+  ],
+  "She was not looking for discoveries.": [
+   "nasa:iss044e045215",
+   "nasa:PIA13932"
+  ],
+  "By measuring the moon against the": [
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:PIA09653"
+  ],
+  "It showed Io as a crescent,": [
+   "nasa:PIA01081",
+   "nasa:PIA00371"
+  ],
+  "And at the edge of the": [
+   "nasa:PIA00010",
+   "nasa:PIA00319"
+  ],
+  "She looked at it for a": [
+   "nasa:iss063e058447",
+   "nasa:PIA03239"
+  ],
+  "Could it be a fault in": [
+   "nasa:GSFC_20171208_Archive_e000717",
+   "nasa:iss073e0516005"
+  ],
+  "Could it be a distant galaxy,": [
+   "nasa:PIA00235",
+   "nasa:PIA09235"
+  ],
+  "The cloud was coming from the": [
+   "nasa:PIA00010",
+   "nasa:PIA01223"
+  ],
+  "It was erupting as they looked": [
+   "nasa:PIA00320",
+   "nasa:PIA01112"
+  ],
+  "They went back to the other": [
+   "nasa:PIA00023",
+   "nasa:PIA00292"
+  ],
+  "In the close pictures it is": [
+   "nasa:PIA00712"
+  ],
+  "The colours come from sulphur and": [
+   "nasa:ARC-1979-A79-7022",
+   "nasa:PIA01081"
+  ],
+  "On Io, the marks are buried": [
+   "nasa:PIA00319",
+   "nasa:PIA00010"
+  ],
+  "What is most pleasing about this": [
+   "nasa:PIA01223",
+   "nasa:PIA00320"
+  ],
+  "They had been thinking about the": [
+   "nasa:PIA02860",
+   "nasa:PIA00012"
+  ],
+  "It is drawn a little nearer,": [
+   "nasa:PIA00144",
+   "nasa:PIA00371",
+   "nasa:PIA00235"
+  ],
+  "They wrote that much of Io": [
+   "nasa:PIA09235",
+   "nasa:PIA01112"
+  ],
+  "Three days later Voyager was there.": [
+   "nasa:PIA00023",
+   "nasa:PIA00292",
+   "nasa:PIA00712"
+  ],
+  "Io has gone on erupting ever": [
+   "nasa:ARC-1979-A79-7022",
+   "nasa:PIA01081"
+  ],
+  "They open out at the top": [
+   "nasa:PIA00319",
+   "nasa:PIA00010"
+  ],
+  "Linda Morabito's picture is not a": [
+   "nasa:PIA01223",
+   "nasa:PIA00320"
+  ],
+  "For as long as there had": [
+   "nasa:PIA02860",
+   "nasa:PIA00144"
+  ],
+  "Four months later, in July, the": [
+   "nasa:PIA00371",
+   "nasa:PIA01369"
+  ],
+  "It made its closest approach to": [
+   "nasa:PIA00371",
+   "nasa:PIA01384"
+  ],
+  "The storms had changed. The Great": [
+   "nasa:PIA00065"
+  ],
+  "In four months the bands around": [
+   "nasa:PIA00457",
+   "nasa:PIA00456"
+  ],
+  "Callisto came first, at a distance": [
+   "nasa:PIA02253",
+   "nasa:PIA02277"
+  ],
+  "Almost nothing seems to have happened": [
+   "nasa:PIA00484",
+   "nasa:PIA00362"
+  ],
+  "It is called Valhalla. Something large": [
+   "nasa:PIA02277",
+   "nasa:PIA00457"
+  ],
+  "Next was Ganymede, a good deal": [
+   "nasa:PIA01972",
+   "nasa:PIA00353"
+  ],
+  "But the light areas are combed.": [
+   "nasa:PIA01515",
+   "nasa:PIA00356"
+  ],
+  "The grooved land is younger than": [
+   "nasa:PIA01516",
+   "nasa:PIA01520"
+  ],
+  "Then there was Europa. The first": [
+   "nasa:PIA00012",
+   "nasa:PIA19048"
+  ],
+  "The second went much closer, to": [
+   "nasa:PIA00459",
+   "nasa:PIA00325"
+  ],
+  "And yet when the scientists looked": [
+   "nasa:PIA01503",
+   "nasa:PIA01523"
+  ],
+  "One of them said the marks": [
+   "nasa:PIA23166",
+   "nasa:PIA19048"
+  ],
+  "There were very few large craters,": [
+   "nasa:PIA00459",
+   "nasa:PIA00325"
+  ],
+  "A few people began to talk": [
+   "nasa:PIA01503",
+   "nasa:PIA01523"
+  ],
+  "Voyager could not settle the question.": [
+   "nasa:PIA00357",
+   "nasa:PIA00380"
+  ],
+  "The spacecraft were never able to": [
+   "nasa:PIA02253",
+   "nasa:PIA00484"
+  ],
+  "They saw each place once, for": [
+   "nasa:PIA00362",
+   "nasa:PIA02277"
+  ],
+  "Before leaving, Voyager Two flew into": [
+   "nasa:PIA01621",
+   "nasa:PIA01324"
+  ],
+  "And there, lit from behind, was": [
+   "nasa:PIA09249",
+   "nasa:PIA00657"
+  ],
+  "Fine dust is like that. With": [
+   "nasa:PIA01621",
+   "nasa:PIA00372"
+  ],
+  "In those pictures, close by the": [
+   "nasa:PIA00371",
+   "nasa:PIA01512"
+  ],
+  "They are small, dark lumps, hurrying": [
+   "nasa:PIA01513",
+   "nasa:PIA01527"
+  ],
+  "Then Jupiter let go. It had": [
+   "nasa:PIA00400",
+   "nasa:PIA00458"
+  ],
+  "A little after the seventh hour,": [
+   "nasa:PIA16734",
+   "nasa:PIA17033"
+  ],
+  "But the two sides are not": [
+   "nasa:PIA16482",
+   "nasa:PIA16485"
+  ],
+  "The Sun is always blowing off": [
+   "nasa:PIA17460",
+   "nasa:PIA22566"
+  ],
+  "The line where it stops is": [
+   "nasa:PIA17669",
+   "nasa:PIA14093"
+  ],
+  "A signal needs about seventeen hours": [
+   "nasa:PIA13892",
+   "nasa:PIA17048"
+  ],
+  "For a small particle this is": [
+   "nasa:iss074e0521637",
+   "nasa:iss073e0982679"
+  ],
+  "A radio wave takes no notice": [
+   "nasa:PIA22835",
+   "nasa:GSFC_20171208_Archive_e000759"
+  ],
+  "The spacecraft was here in the": [
+   "nasa:PIA16482",
+   "nasa:PIA16485"
+  ],
+  "We will come to that later": [
+   "nasa:PIA17462",
+   "nasa:PIA17033"
+  ],
+  "The planets all go around the": [
+   "nasa:GSFC_20171208_Archive_e001517",
+   "nasa:PIA17669"
+  ],
+  "Voyager One left that floor a": [
+   "nasa:PIA13892"
+  ],
+  "So the signal is not coming": [
+   "nasa:iss044e045215",
+   "nasa:PIA13932"
+  ],
+  "Think of somebody in thick wool": [
+   "nasa:PIA17048",
+   "nasa:PIA22835"
+  ],
+  "And in the house, so to": [
+   "nasa:PIA22566",
+   "nasa:PIA16482"
+  ],
+  "Where it was evening it is": [
+   "nasa:PIA17462",
+   "nasa:PIA17033"
+  ],
+  "In the older story, too, there": [
+   "nasa:PIA14093",
+   "nasa:GSFC_20171208_Archive_e000759"
+  ],
+  "It is a good place for": [
+   "nasa:PIA13892"
+  ],
+  "The long parts between the planets": [
+   "nasa:PIA14111",
+   "nasa:PIA17036"
+  ],
+  "Most of this voyage has been": [
+   "nasa:PIA04495",
+   "nasa:PIA21839"
+  ],
+  "Jupiter is far behind Voyager One,": [
+   "nasa:ARC-1977-AC77-0849",
+   "nasa:PIA22915"
+  ],
+  "The stars are very sharp and": [
+   "nasa:PIA00450",
+   "nasa:PIA26353"
+  ],
+  "The spacecraft is not quite still.": [
+   "nasa:PIA17049",
+   "nasa:GSFC_20171208_Archive_e000390"
+  ],
+  "One of them looks for the": [
+   "nasa:iss006e28068",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
+  "When it has leaned too far": [
+   "nasa:iss073e0516005",
+   "nasa:PIA14111"
+  ],
+  "That is all. There is a": [
+   "nasa:PIA17036",
+   "nasa:PIA04495"
+  ],
+  "All this uses surprisingly little. By": [
+   "nasa:PIA21730",
+   "nasa:PIA17049"
+  ],
+  "Inside, a tape recorder waits. It": [
+   "nasa:PIA21735",
+   "nasa:PIA24163"
+  ],
+  "Other instruments send word at once.": [
+   "nasa:iss006e28068",
+   "nasa:PIA09653"
+  ],
+  "In later years, astronomers from many": [
+   "nasa:PIA10181",
+   "nasa:PIA03239"
+  ],
+  "It was not always as smooth": [
+   "nasa:PIA25136",
+   "nasa:PIA25137"
+  ],
+  "These things were done with the": [
+   "nasa:PIA21839",
+   "nasa:ARC-1977-AC77-0849"
+  ],
+  "The team waited. No signal came.": [
+   "nasa:PIA22915",
+   "nasa:PIA26353"
+  ],
+  "The spacecraft was alive. But it": [
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
+  "The trouble was a star. Voyager": [
+   "nasa:iss006e28068",
+   "nasa:iss073e0982679"
+  ],
+  "But it had found Alpha Centauri": [
+   "nasa:GSFC_20171208_Archive_e000214",
+   "nasa:iss073e0516005"
+  ],
+  "So a message was sent out,": [
+   "nasa:PIA17036",
+   "nasa:PIA25137"
+  ],
+  "By then it was nearly the": [
+   "nasa:iss063e058447",
+   "nasa:iss074e0521637"
+  ],
+  "The weeks went over like slow": [
+   "nasa:iss044e045215",
+   "nasa:PIA13932"
+  ],
+  "The same stars would be standing": [
+   "nasa:PIA14111",
+   "nasa:PIA04495"
+  ],
+  "They only carry you along, while": [
+   "nasa:PIA17049"
+  ],
+  "It took Voyager One twenty months": [
+   "nasa:PIA00358",
+   "nasa:PIA00400"
+  ],
+  "It began to watch the planet": [
+   "nasa:PIA05380"
+  ],
+  "Everyone knows what Saturn looks like.": [
+   "nasa:PIA00030",
+   "nasa:PIA01486"
+  ],
+  "That is what people expected to": [
+   "nasa:PIA01988",
+   "nasa:PIA21627"
+  ],
+  "There were thousands of ringlets, some": [
+   "nasa:PIA21628",
+   "nasa:PIA02241"
+  ],
+  "What are they made of? They": [
+   "nasa:PIA08955",
+   "nasa:PIA08302"
+  ],
+  "Each piece is a tiny moon": [
+   "nasa:PIA07807",
+   "nasa:PIA08874"
+  ],
+  "There would be white boulders in": [
+   "nasa:PIA06422"
+  ],
+  "There were things in the rings": [
+   "nasa:PIA08302",
+   "nasa:PIA08955"
+  ],
+  "They formed, and lasted for a": [
+   "nasa:PIA08302",
+   "nasa:PIA07807"
+  ],
+  "It is the same force that": [
+   "nasa:PIA17157",
+   "nasa:PIA01387"
+  ],
+  "In Voyager's pictures it was kinked,": [
+   "nasa:PIA17157",
+   "nasa:PIA01486"
+  ],
+  "One of them keeps the ring": [
+   "nasa:PIA06422",
+   "nasa:PIA18271"
+  ],
+  "Their flock is very long and": [
+   "nasa:PIA01364",
+   "nasa:PIA01988"
+  ],
+  "Now each one became a place.": [
+   "nasa:PIA12570",
+   "nasa:PIA20523"
+  ],
+  "From the right side it looks": [
+   "nasa:PIA12574",
+   "nasa:PIA08974"
+  ],
+  "Hyperion was a tumbling, lopsided thing.": [
+   "nasa:PIA07740",
+   "nasa:PIA11690",
+   "nasa:PIA21627"
+  ],
+  "It had taken three hundred and": [
+   "nasa:PIA00024",
+   "nasa:PIA21628",
+   "nasa:PIA02241"
+  ],
+  "The winds below it, near the": [
+   "nasa:PIA06193",
+   "nasa:PIA00400"
+  ],
+  "It has the same bands as": [
+   "nasa:PIA05380",
+   "nasa:PIA00030"
+  ],
+  "It is the only one that": [
+   "nasa:PIA12734",
+   "nasa:PIA12726"
+  ],
+  "From the Earth we can only": [
+   "nasa:PIA00400",
+   "nasa:PIA00335"
+  ],
+  "No one had seen it from": [
+   "nasa:PIA17218",
+   "nasa:PIA08874"
+  ],
+  "Eighteen hours before it reached Saturn,": [
+   "nasa:PIA01533"
+  ],
+  "Titan is the largest of Saturn's": [
+   "nasa:PIA02290"
+  ],
+  "That made it a place of": [
+   "nasa:PIA14602",
+   "nasa:PIA17177"
+  ],
+  "To see Titan properly, Voyager One": [
+   "nasa:PIA14909",
+   "nasa:PIA00400"
+  ],
+  "There would be no Uranus, and": [
+   "nasa:PIA18182"
+  ],
+  "The visit to Titan would be": [
+   "nasa:PIA17049",
+   "nasa:PIA09833"
+  ],
+  "So a good deal hung on": [
+   "nasa:PIA14913",
+   "nasa:PIA12320"
+  ],
+  "On that November day the spacecraft": [
+   "nasa:PIA07774",
+   "nasa:PIA17163"
+  ],
+  "The camera was ready. The pictures": [
+   "nasa:PIA14602",
+   "nasa:PIA06230"
+  ],
+  "The haze was complete. It covered": [
+   "nasa:PIA01533",
+   "nasa:PIA02290"
+  ],
+  "Of the ground below, Voyager saw": [
+   "nasa:PIA14602"
+  ],
+  "For a time it was thought": [
+   "nasa:PIA01972",
+   "nasa:PIA17177"
+  ],
+  "If you had given up Pluto": [
+   "nasa:PIA14909",
+   "nasa:PIA09833"
+  ],
+  "The spacecraft also slipped behind Titan,": [
+   "nasa:PIA14913",
+   "nasa:PIA12320"
+  ],
+  "From these came a description of": [
+   "nasa:PIA07774",
+   "nasa:PIA17163"
+  ],
+  "There is methane in it too.": [
+   "nasa:PIA21624",
+   "nasa:PIA01532"
+  ],
+  "So there might be methane rain": [
+   "nasa:PIA01533",
+   "nasa:PIA02290"
+  ],
+  "Then a small probe named Huygens": [
+   "nasa:PIA14913",
+   "nasa:PIA17163"
+  ],
+  "On the way it took pictures,": [
+   "nasa:PIA08113",
+   "nasa:PIA14602"
+  ],
+  "Nobody had built it to survive": [
+   "nasa:PIA17177",
+   "nasa:PIA14909"
+  ],
+  "And in the years that followed,": [
+   "nasa:PIA20016",
+   "nasa:PIA23172"
+  ],
+  "It had asked the question so": [
+   "nasa:PIA08113"
+  ],
+  "Saturn's gravity bent the path to": [
+   "nasa:PIA00335",
+   "nasa:PIA17049"
+  ],
+  "Its work among the worlds was": [
+   "nasa:PIA00144",
+   "nasa:PIA00400"
+  ],
+  "It would never pass close to": [
+   "nasa:PIA21839",
+   "nasa:ARC-1977-AC77-0849"
+  ],
+  "Somebody might have switched it off": [
+   "nasa:PIA22915",
+   "nasa:PIA26353"
+  ],
+  "We will leave it there for": [
+   "nasa:GSFC_20171208_Archive_e000390"
+  ],
+  "Voyager Two came to Saturn in": [
+   "nasa:PIA00024",
+   "nasa:PIA06193"
+  ],
+  "One experiment was very simple and": [
+   "nasa:PIA10181",
+   "nasa:PIA02241"
+  ],
+  "An instrument that measures brightness was": [
+   "nasa:PIA07807",
+   "nasa:PIA01486"
+  ],
+  "When there was a gap, it": [
+   "nasa:PIA06422",
+   "nasa:PIA01988"
+  ],
+  "It showed detail far finer than": [
+   "nasa:PIA21627",
+   "nasa:PIA21628"
+  ],
+  "There were hardly any true gaps.": [
+   "nasa:PIA08874",
+   "nasa:PIA08955"
+  ],
+  "And at several places the edge": [
+   "nasa:PIA08302",
+   "nasa:PIA02241"
+  ],
+  "Voyager Two also went closer to": [
+   "nasa:PIA00347",
+   "nasa:PIA06191"
+  ],
+  "It reflects light better than anything": [
+   "nasa:PIA01395",
+   "nasa:PIA01367"
+  ],
+  "For such a little world, that": [
+   "nasa:PIA00347",
+   "nasa:PIA06191"
+  ],
+  "It was not until two thousand": [
+   "nasa:PIA11688",
+   "nasa:PIA17198"
+  ],
+  "The pass itself went well. Saturn": [
+   "nasa:PIA12726",
+   "nasa:PIA12734"
+  ],
+  "When it came out again, something": [
+   "nasa:PIA21733"
+  ],
+  "The platform that carried the cameras": [
+   "nasa:PIA21734",
+   "nasa:PIA21736"
+  ],
+  "It was a sad moment, on": [
+   "nasa:PIA01395",
+   "nasa:PIA08282"
+  ],
+  "And Uranus was next. A spacecraft": [
+   "nasa:PIA18182",
+   "nasa:PIA21733"
+  ],
+  "They thought about it slowly. The": [
+   "nasa:PIA21730",
+   "nasa:PIA21734"
+  ],
+  "The trouble, it seemed, was the": [
+   "nasa:PIA21730",
+   "nasa:PIA21477"
+  ],
+  "The gears had run dry, and": [
+   "nasa:PIA21730",
+   "nasa:PIA21733"
+  ],
+  "And bit by bit, the arm": [
+   "nasa:PIA06064",
+   "nasa:PIA18411"
+  ],
+  "From that time on the platform": [
+   "nasa:PIA21736",
+   "nasa:PIA04495"
+  ],
+  "For the largest turns they would": [
+   "nasa:PIA14111",
+   "nasa:PIA21726"
+  ],
+  "Voyager One had done well at": [
+   "nasa:PIA01532",
+   "nasa:PIA00400"
+  ],
+  "Voyager Two would hold to its": [
+   "nasa:PIA18182",
+   "nasa:PIA02210"
+  ],
+  "The first leg would take nearly": [
+   "nasa:PIA17049"
+  ],
+  "For almost four hours now the": [
+   "nasa:PIA15178",
+   "nasa:PIA15176"
+  ],
+  "Then, around the eleventh hour, there": [
+   "nasa:GSFC_20171208_Archive_e001517",
+   "nasa:PIA17669"
+  ],
+  "It blows outward, at around a": [
+   "nasa:PIA17036",
+   "nasa:PIA21839"
+  ],
+  "It would be hard to say": [
+   "nasa:PIA17048",
+   "nasa:PIA22835"
+  ],
+  "It met the first, the outer": [
+   "nasa:S92-52043",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
+  "For the signal it was the": [
+   "nasa:iss073e0982679",
+   "nasa:iss073e0516005"
+  ],
+  "One hour of light is about": [
+   "nasa:PIA17460",
+   "nasa:PIA16482"
+  ],
+  "If you would like something to": [
+   "nasa:PIA14093"
+  ],
+  "The twelfth is two thousand and": [
+   "nasa:PIA22915",
+   "nasa:PIA04495"
+  ],
+  "The signal will pass that by": [
+   "nasa:PIA22566",
+   "nasa:PIA13892"
+  ],
+  "At the twelfth hour there is": [
+   "nasa:S92-52043",
+   "nasa:ARC-1977-AC77-0849"
+  ],
+  "It is simply the point at": [
+   "nasa:iss074e0521637",
+   "nasa:iss044e045215"
+  ],
+  "In eleven hours, Voyager One has": [
+   "nasa:PIA17033",
+   "nasa:PIA15178"
+  ],
+  "Seen from here, it has hardly": [
+   "nasa:GSFC_20171208_Archive_e000759",
+   "nasa:GSFC_20171208_Archive_e001517"
+  ],
+  "The other has a mended arm": [
+   "nasa:PIA04495",
+   "nasa:PIA00032"
+  ],
+  "While Voyager Two was crossing the": [
+   "nasa:PIA17049",
+   "nasa:PIA21736"
+  ],
+  "Uranus is about twice as far": [
+   "nasa:PIA01360",
+   "nasa:PIA01488"
+  ],
+  "A camera in poor light must": [
+   "nasa:PIA21733",
+   "nasa:PIA00032"
+  ],
+  "At Uranus, some exposures would need": [
+   "nasa:PIA18182",
+   "nasa:PIA17049"
+  ],
+  "Second, it is far. The signal": [
+   "nasa:PIA23214"
+  ],
+  "A weak signal has to be": [
+   "nasa:PIA13277",
+   "nasa:PIA26150"
+  ],
+  "It seemed a pity to go": [
+   "nasa:PIA21476",
+   "nasa:PIA21480"
+  ],
+  "No new part could be bolted": [
+   "nasa:PIA21479",
+   "nasa:PIA21731"
+  ],
+  "It is one of the loveliest": [
+   "nasa:PIA21738",
+   "nasa:PIA21735"
+  ],
+  "To cure the blur, the engineers": [
+   "nasa:PIA26353",
+   "nasa:GSFC_20171208_Archive_e000390"
+  ],
+  "You do the same thing without": [
+   "nasa:PIA21734",
+   "nasa:PIA21477"
+  ],
+  "Until then, the brightness of every": [
+   "nasa:PIA21730",
+   "nasa:PIA14111"
+  ],
+  "So a spare computer was given": [
+   "nasa:PIA21726",
+   "nasa:PIA17036"
+  ],
+  "There was a new code as": [
+   "nasa:PIA21839",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
+  "The listeners on the ground made": [
+   "nasa:PIA17792"
+  ],
+  "In Australia, a radio telescope at": [
+   "nasa:PIA23796",
+   "nasa:PIA23797"
+  ],
+  "There are three stations, one in": [
+   "nasa:PIA10953",
+   "nasa:PIA25137"
+  ],
+  "As the Earth turns, a spacecraft": [
+   "nasa:PIA17790",
+   "nasa:PIA26717"
+  ],
+  "Someone is always awake. There has": [
+   "nasa:PIA26718",
+   "nasa:PIA23795"
+  ],
+  "There is a person at a": [
+   "nasa:PIA26716",
+   "nasa:PIA17793"
+  ],
+  "Nineteen eighty-two, eighty-three, eighty-four. The spacecraft": [
+   "nasa:PIA09653",
+   "nasa:PIA03239"
+  ],
+  "The team practised. They sent up": [
+   "nasa:iss063e058447"
+  ],
+  "What did they expect to find?": [
+   "nasa:ARC-1986-AC86-7000",
+   "nasa:PIA01360"
+  ],
+  "In all that time it had": [
+   "nasa:PIA01488",
+   "nasa:PIA00032"
+  ],
+  "They had given themselves away five": [
+   "nasa:PIA18182",
+   "nasa:iss073e0516005"
+  ],
+  "It was small, and close in": [
+   "nasa:PIA22915",
+   "nasa:ARC-1977-AC77-0849"
+  ],
+  "They called it Puck.": [
+   "nasa:PIA04495"
+  ],
+  "All of that practice was for": [
+   "nasa:ARC-1986-AC86-7000",
+   "nasa:PIA01360"
+  ],
+  "There could hardly have been a": [
+   "nasa:PIA01488",
+   "nasa:PIA00032",
+   "nasa:PIA18182"
+  ],
+  "The rings and the moons go": [
+   "nasa:PIA00142",
+   "nasa:PIA01977"
+  ],
+  "At Jupiter and at Saturn it": [
+   "nasa:PIA01361",
+   "nasa:PIA01983"
+  ],
+  "Voyager was the dart, and it": [
+   "nasa:ARC-1986-AC86-7000",
+   "nasa:PIA01360"
+  ],
+  "It was a smooth, pale, blue-green": [
+   "nasa:PIA01488"
+  ],
+  "But there is something restful in": [
+   "nasa:PIA00032",
+   "nasa:PIA18182"
+  ],
+  "The sunlit pole and the dark": [
+   "nasa:PIA00035",
+   "nasa:PIA00142"
+  ],
+  "Somehow the warmth is shared around.": [
+   "nasa:PIA00143",
+   "nasa:PIA01391"
+  ],
+  "On Uranus the two lines are": [
+   "nasa:ARC-1986-AC86-7042",
+   "nasa:ARC-1986-AC86-7000"
+  ],
+  "As the planet turns, once every": [
+   "nasa:PIA01360",
+   "nasa:PIA01488"
+  ],
+  "They are narrow, and as dark": [
+   "nasa:PIA01977",
+   "nasa:PIA01983"
+  ],
+  "There is a Juliet, and an": [
+   "nasa:PIA00035",
+   "nasa:PIA00142"
+  ],
+  "Of the five larger moons, each": [
+   "nasa:PIA00041"
+  ],
+  "Umbriel was the darkest of the": [
+   "nasa:ARC-1986-A86-7037",
+   "nasa:PIA00039"
+  ],
+  "The best was kept for a": [
+   "nasa:PIA01490",
+   "nasa:PIA00043"
+  ],
+  "The path that led onward passed": [
+   "nasa:PIA01490",
+   "nasa:PIA00032"
+  ],
+  "The turning trick worked. The pictures": [
+   "nasa:PIA00038",
+   "nasa:PIA00140"
+  ],
+  "There were old, rolling, cratered plains.": [
+   "nasa:PIA01354",
+   "nasa:PIA00044"
+  ],
+  "One had a bright mark like": [
+   "nasa:PIA00141",
+   "nasa:PIA02218"
+  ],
+  "There is also a cliff, along": [
+   "nasa:PIA00043",
+   "nasa:PIA01490"
+  ],
+  "You may, if you like, imagine": [
+   "nasa:PIA18182",
+   "nasa:PIA00038"
+  ],
+  "It would drift down past the": [
+   "nasa:PIA00140",
+   "nasa:PIA01354"
+  ],
+  "Another, which may be more likely,": [
+   "nasa:PIA00044",
+   "nasa:PIA00141"
+  ],
+  "Nobody is sure. No spacecraft has": [
+   "nasa:PIA00143",
+   "nasa:PIA01391"
+  ],
+  "They found a wrinkle that lasted": [
+   "nasa:ARC-1986-AC86-7042",
+   "nasa:ARC-1986-AC86-7000"
+  ],
+  "Then, in twenty twenty-four, others noticed": [
+   "nasa:PIA17669",
+   "nasa:PIA14093"
+  ],
+  "It is squeezed like that less": [
+   "nasa:PIA01360",
+   "nasa:PIA01488"
+  ],
+  "It is like meeting someone once,": [
+   "nasa:PIA00032",
+   "nasa:PIA18182"
+  ],
+  "It was a hard week for": [
+   "nasa:PIA00143",
+   "nasa:PIA01391"
+  ],
+  "Behind the spacecraft Uranus became a": [
+   "nasa:ARC-1986-AC86-7042",
+   "nasa:PIA01977"
+  ],
+  "Neptune is about two thousand eight": [
+   "nasa:8910708"
+  ],
+  "At noon there, the day is": [
+   "nasa:PIA01142",
+   "nasa:PIA00048"
+  ],
+  "It took a little over three": [
+   "nasa:PIA00049",
+   "nasa:PIA02245"
+  ],
+  "More dishes were added to the": [
+   "nasa:PIA23214",
+   "nasa:PIA13277"
+  ],
+  "It was linked to the stations": [
+   "nasa:PIA26150"
+  ],
+  "Working as one, they could take": [
+   "nasa:PIA17792",
+   "nasa:PIA10953"
+  ],
+  "In the summer of nineteen eighty-nine,": [
+   "nasa:PIA00063",
+   "nasa:ARC-1989-AC89-7001"
+  ],
+  "In the south there was a": [
+   "nasa:PIA01492",
+   "nasa:PIA00046"
+  ],
+  "It was soon known as the": [
+   "nasa:PIA02210",
+   "nasa:8910708"
+  ],
+  "The blue comes from methane, high": [
+   "nasa:PIA01142",
+   "nasa:PIA00048"
+  ],
+  "Near the dark spot they were": [
+   "nasa:PIA00049",
+   "nasa:PIA02245"
+  ],
+  "The sunlight there is about nine": [
+   "nasa:PIA00063",
+   "nasa:ARC-1989-AC89-7001"
+  ],
+  "It is still cooling, from the": [
+   "nasa:PIA01493",
+   "nasa:PIA01997"
+  ],
+  "It seemed as if there might": [
+   "nasa:PIA01492",
+   "nasa:PIA00046"
+  ],
+  "When Voyager came close it found": [
+   "nasa:PIA02210",
+   "nasa:8910708"
+  ],
+  "It found new moons, too, five": [
+   "nasa:PIA01493",
+   "nasa:PIA01142"
+  ],
+  "The largest was a dark, battered": [
+   "nasa:PIA00062"
+  ],
+  "The rotation of a planet with": [
+   "nasa:PIA00048"
+  ],
+  "But Voyager could hear Neptune's radio": [
+   "nasa:PIA00049",
+   "nasa:PIA02245"
+  ],
+  "The field, like that of Uranus,": [
+   "nasa:PIA00063"
+  ],
+  "Whatever makes the fields crooked had": [
+   "nasa:ARC-1989-AC89-7001",
+   "nasa:PIA01492"
+  ],
+  "The moment came at about nine": [
+   "nasa:PIA00046",
+   "nasa:PIA02210"
+  ],
+  "Only some three thousand miles were": [
+   "nasa:8910708",
+   "nasa:PIA01142"
+  ],
+  "It could afford to be bold.": [
+   "nasa:PIA00048",
+   "nasa:PIA00049"
+  ],
+  "So the navigators had chosen the": [
+   "nasa:PIA02245",
+   "nasa:PIA00063"
+  ],
+  "Nobody in the halls could know,": [
+   "nasa:ARC-1989-AC89-7001",
+   "nasa:PIA01492"
+  ],
+  "It was past midnight in California": [
+   "nasa:PIA00046"
+  ],
+  "Five hours after Neptune, Voyager Two": [
+   "nasa:PIA00317"
+  ],
+  "This was the last solid world": [
+   "nasa:PIA02208",
+   "nasa:PIA00061"
+  ],
+  "It goes around Neptune the wrong": [
+   "nasa:PIA02234",
+   "nasa:PIA01537"
+  ],
+  "Triton travels backward. So it was": [
+   "nasa:PIA00059",
+   "nasa:PIA01536"
+  ],
+  "It is also extraordinarily cold. When": [
+   "nasa:PIA01538",
+   "nasa:PIA02216"
+  ],
+  "The air we breathe is mostly": [
+   "nasa:PIA01994",
+   "nasa:PIA00317"
+  ],
+  "North of it the land is": [
+   "nasa:PIA02208",
+   "nasa:PIA00061"
+  ],
+  "It probably formed when blobs of": [
+   "nasa:PIA02234",
+   "nasa:PIA01537"
+  ],
+  "No one expected to see anything": [
+   "nasa:PIA00059",
+   "nasa:PIA01536"
+  ],
+  "They rose for about five miles,": [
+   "nasa:PIA00317"
+  ],
+  "At least four of them were": [
+   "nasa:PIA02216",
+   "nasa:PIA01538"
+  ],
+  "The difference is only a few": [
+   "nasa:PIA00059",
+   "nasa:PIA01994"
+  ],
+  "And so, on the coldest ground": [
+   "nasa:PIA01536",
+   "nasa:PIA00317"
+  ],
+  "Think how close it came to": [
+   "nasa:PIA21733",
+   "nasa:PIA00061"
+  ],
+  "Suppose the narrow radio window had": [
+   "nasa:PIA21741",
+   "nasa:PIA14113"
+  ],
+  "He played Johnny B. Goode, the": [
+   "nasa:PIA21740",
+   "nasa:PIA02208"
+  ],
+  "It was Carl Sagan who had": [
+   "nasa:PIA02234",
+   "nasa:PIA01537"
+  ],
+  "The camera looked back. There is": [
+   "nasa:PIA02215",
+   "nasa:PIA02216"
+  ],
+  "It looks very much like the": [
+   "nasa:PIA02215",
+   "nasa:PIA01538"
+  ],
+  "In October and December of that": [
+   "nasa:PIA21733",
+   "nasa:PIA01539"
+  ],
+  "There would be nothing more to": [
+   "nasa:PIA17049",
+   "nasa:PIA02247"
+  ],
+  "The path now led downward, out": [
+   "nasa:PIA02215",
+   "nasa:PIA00059"
+  ],
+  "Eighteen hours, and then a little": [
+   "nasa:PIA21114",
+   "nasa:PIA26719"
+  ],
+  "About five and a half hours": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "On the Earth a whole day's": [
+   "nasa:PIA23681",
+   "nasa:PIA17036"
+  ],
+  "The dish that is going to": [
+   "nasa:PIA01539",
+   "nasa:PIA02215"
+  ],
+  "The right piece of sky will": [
+   "nasa:PIA17218",
+   "nasa:PIA00335"
+  ],
+  "It is about three point seven": [
+   "nasa:PIA26353",
+   "nasa:GSFC_20171208_Archive_e000390"
+  ],
+  "But one winter, a long time": [
+   "nasa:PIA14111",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
+  "There was Jupiter, twice, and Saturn,": [
+   "nasa:PIA00144",
+   "nasa:PIA01364"
+  ],
+  "Its twin still had working eyes,": [
+   "nasa:iss073e0516005",
+   "nasa:PIA22915"
+  ],
+  "Nobody learned from it how hot": [
+   "nasa:ARC-1977-AC77-0849",
+   "nasa:PIA04495"
+  ],
+  "And it is very likely the": [
+   "nasa:PIA17049",
+   "nasa:PIA21839"
+  ],
+  "It was taken from here. The": [
+   "nasa:PIA17036",
+   "nasa:PIA26353"
+  ],
+  "Let us stay where we are": [
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:PIA14111"
+  ],
+  "Carl Sagan had been turning over": [
+   "nasa:PIA00451",
+   "nasa:PIA00453"
+  ],
+  "It would not be a picture": [
+   "nasa:PIA21736",
+   "nasa:PIA21476"
+  ],
+  "It was not an easy thing": [
+   "nasa:PIA21480",
+   "nasa:PIA21479"
+  ],
+  "There were always more pressing jobs.": [
+   "nasa:PIA21731",
+   "nasa:PIA21738"
+  ],
+  "So it came to the thirteenth": [
+   "nasa:PIA21839",
+   "nasa:PIA17036"
+  ],
+  "From up there it could look": [
+   "nasa:PIA23681",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
+  "The platform turned, slowly, from one": [
+   "nasa:PIA00453",
+   "nasa:PIA00451"
+  ],
+  "It found Venus. Mercury could not": [
+   "nasa:PIA00453",
+   "nasa:iss073e0516005"
+  ],
+  "And at twelve minutes to five": [
+   "nasa:PIA23645",
+   "nasa:PIA00450"
+  ],
+  "The pictures were stored on a": [
+   "nasa:PIA17790",
+   "nasa:PIA22915"
+  ],
+  "In the picture there are some": [
+   "nasa:PIA23681",
+   "nasa:ARC-1977-AC77-0849"
+  ],
+  "And in one of those bands,": [
+   "nasa:PIA00451",
+   "nasa:PIA00453"
+  ],
+  "That is the Earth. It is": [
+   "nasa:PIA04495",
+   "nasa:PIA23645"
+  ],
+  "Somebody was painting a fence. In": [
+   "nasa:PIA00450",
+   "nasa:PIA17049"
+  ],
+  "Every person who was alive was": [
+   "nasa:PIA26353",
+   "nasa:GSFC_20171208_Archive_e000390"
+  ],
+  "None of it could be seen.": [
+   "nasa:PIA14111",
+   "nasa:PIA21839"
+  ],
+  "Others find that it does something": [
+   "nasa:PIA17036",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
+  "Nothing that is troubling you tonight": [
+   "nasa:iss073e0516005",
+   "nasa:PIA22915"
+  ],
+  "Thirty years later, somebody took the": [
+   "nasa:PIA23681",
+   "nasa:ARC-1977-AC77-0849"
+  ],
+  "An engineer named Kevin Gill did": [
+   "nasa:PIA00451",
+   "nasa:PIA00453"
+  ],
+  "The dot was still there. It": [
+   "nasa:PIA04495",
+   "nasa:PIA23645"
+  ],
+  "It pointed where it had been": [
+   "nasa:PIA00450",
+   "nasa:PIA17049"
+  ],
+  "And then, having seen the place": [
+   "nasa:PIA17036"
+  ],
+  "On the first day of nineteen": [
+   "nasa:PIA16734",
+   "nasa:PIA16485"
+  ],
+  "The aim was to go on": [
+   "nasa:PIA17048",
+   "nasa:PIA22835"
+  ],
+  "The Sun has a wind. It": [
+   "nasa:GSFC_20171208_Archive_e000759",
+   "nasa:GSFC_20171208_Archive_e001517"
+  ],
+  "It blows past the Earth, and": [
+   "nasa:PIA00046",
+   "nasa:PIA17462"
+  ],
+  "So the Sun sits inside a": [
+   "nasa:PIA17460",
+   "nasa:PIA16482"
+  ],
+  "A bubble must have a skin.": [
+   "nasa:PIA22566",
+   "nasa:PIA13892"
+  ],
+  "It might be so distant that": [
+   "nasa:PIA17033",
+   "nasa:PIA16734"
+  ],
+  "In the summer of nineteen ninety-two,": [
+   "nasa:PIA16485",
+   "nasa:PIA17048"
+  ],
+  "A great storm had blown off": [
+   "nasa:PIA17669",
+   "nasa:PIA14093"
+  ],
+  "It was the first direct sign": [
+   "nasa:PIA22835",
+   "nasa:PIA17460"
+  ],
+  "The distance, they guessed, might be": [
+   "nasa:PIA16482",
+   "nasa:PIA22566"
+  ],
+  "That was still a long way": [
+   "nasa:ARC-1973-AC73-4247-2",
+   "nasa:PIA17049"
+  ],
+  "That made it the most distant": [
+   "nasa:PIA26353",
+   "nasa:GSFC_20171208_Archive_e000390"
+  ],
+  "It has held that place without": [
+   "nasa:PIA14111",
+   "nasa:PIA21839"
+  ],
+  "That is enough for three or": [
+   "nasa:PIA17790",
+   "nasa:PIA18033"
+  ],
+  "New desks came in, and new": [
+   "nasa:PIA04495",
+   "nasa:PIA22915"
+  ],
+  "Then, in December of two thousand": [
+   "nasa:PIA15173",
+   "nasa:PIA15177"
+  ],
+  "The solar wind, which had been": [
+   "nasa:PIA15176",
+   "nasa:PIA15178"
+  ],
+  "Turn on the tap, and look": [
+   "nasa:PIA17033",
+   "nasa:PIA17460"
+  ],
+  "The boundary around the Sun is": [
+   "nasa:PIA17036",
+   "nasa:PIA17462"
+  ],
+  "Voyager Two crossed the same line": [
+   "nasa:PIA13892",
+   "nasa:PIA16734"
+  ],
+  "So the bubble is not perfectly": [
+   "nasa:PIA16485",
+   "nasa:PIA17048"
+  ],
+  "By the middle of two thousand": [
+   "nasa:PIA15173",
+   "nasa:PIA15176"
+  ],
+  "The spacecraft slid on through it,": [
+   "nasa:GSFC_20171208_Archive_e000717",
+   "nasa:iss073e0516005"
+  ],
+  "It must be very near now,": [
+   "nasa:ARC-1977-AC77-0849"
+  ],
+  "In the summer of two thousand": [
+   "nasa:PIA26353",
+   "nasa:PIA17460"
+  ],
+  "Some come from inside the bubble,": [
+   "nasa:PIA22835",
+   "nasa:PIA17049"
+  ],
+  "On the twenty-eighth of July, the": [
+   "nasa:PIA13892",
+   "nasa:PIA17048"
+  ],
+  "Then it happened again. It was": [
+   "nasa:PIA22566",
+   "nasa:PIA16482"
+  ],
+  "On the twenty-fifth of August the": [
+   "nasa:PIA17462",
+   "nasa:PIA13932"
+  ],
+  "The cosmic rays climbed, and stayed": [
+   "nasa:PIA21735",
+   "nasa:PIA17036"
+  ],
+  "But on Voyager One it had": [
+   "nasa:PIA16485",
+   "nasa:PIA17462"
+  ],
+  "So they waited, and argued, very": [
+   "nasa:GSFC_20171208_Archive_e001517",
+   "nasa:PIA17045",
+   "nasa:PIA21839"
+  ],
+  "The gas around Voyager shivered. The": [
+   "nasa:PIA17033",
+   "nasa:PIA17045"
+  ],
+  "The thicker the gas, the higher": [
+   "nasa:PIA17462",
+   "nasa:PIA16734"
+  ],
+  "That could only mean one thing.": [
+   "nasa:PIA17045"
+  ],
+  "It had crossed over on or": [
+   "nasa:PIA17462",
+   "nasa:PIA26353"
+  ],
+  "So a thing that people had": [
+   "nasa:PIA17460",
+   "nasa:PIA22835"
+  ],
+  "There was no jolt. There was": [
+   "nasa:PIA17049",
+   "nasa:PIA13892"
+  ],
+  "Six years later, on the fifth": [
+   "nasa:PIA22835",
+   "nasa:PIA26353"
+  ],
+  "It had been feeling the wind": [
+   "nasa:PIA22835",
+   "nasa:PIA17048"
+  ],
+  "It was then about eleven billion": [
+   "nasa:PIA26353",
+   "nasa:PIA22566"
+  ],
+  "It is cooler. The galaxy's cosmic": [
+   "nasa:PIA17045",
+   "nasa:PIA17462"
+  ],
+  "In twenty twenty-one a group of": [
+   "nasa:PIA17036",
+   "nasa:PIA21839"
+  ],
+  "It had been there since about": [
+   "nasa:PIA17036",
+   "nasa:PIA16482"
+  ],
+  "Now and then a real gust": [
+   "nasa:GSFC_20171208_Archive_e000759",
+   "nasa:PIA17669"
+  ],
+  "From time to time, Voyager One": [
+   "nasa:PIA13892",
+   "nasa:PIA22835"
+  ],
+  "The two crossings had one odd": [
+   "nasa:PIA16485",
+   "nasa:PIA16482"
+  ],
+  "On Voyager One it did not.": [
+   "nasa:PIA17033",
+   "nasa:PIA16734"
+  ],
+  "The lines on either side of": [
+   "nasa:PIA16482",
+   "nasa:PIA17460"
+  ],
+  "No one is certain why. We": [
+   "nasa:PIA22566",
+   "nasa:PIA17046"
+  ],
+  "The Sun's gravity reaches far beyond": [
+   "nasa:PIA22566",
+   "nasa:PIA17049"
+  ],
+  "Crossing it may take thirty thousand": [
+   "nasa:PIA20118",
+   "nasa:PIA21122"
+  ],
+  "He had taken the job in": [
+   "nasa:PIA00010",
+   "nasa:PIA01532"
+  ],
+  "He laid the work down in": [
+   "nasa:PIA21839",
+   "nasa:PIA17048"
+  ],
+  "He had been born in Iowa,": [
+   "nasa:iss074e0521637"
+  ],
+  "It all happens rather quickly at": [
+   "nasa:PIA17036",
+   "nasa:PIA02210"
+  ],
+  "When there were four hours left,": [
+   "nasa:PIA00046",
+   "nasa:PIA18182"
+  ],
+  "With eighty minutes left it was": [
+   "nasa:PIA00400"
+  ],
+  "That is only a matter of": [
+   "nasa:PIA00545",
+   "nasa:PIA03153"
+  ],
+  "If one of them happened to": [
+   "nasa:PIA00358",
+   "nasa:PIA17049"
+  ],
+  "Voyager One needed twenty months to": [
+   "nasa:PIA00024",
+   "nasa:PIA00400"
+  ],
+  "Voyager Two was twelve years on": [
+   "nasa:PIA01492",
+   "nasa:PIA24163"
+  ],
+  "And on the ground, somebody is": [
+   "nasa:PIA25136",
+   "nasa:PIA23796"
+  ],
+  "It may be one of the": [
+   "nasa:PIA23797",
+   "nasa:PIA25137"
+  ],
+  "You would have to look away": [
+   "nasa:PIA26717",
+   "nasa:PIA26718"
+  ],
+  "If you stood beside it and": [
+   "nasa:PIA23795",
+   "nasa:PIA26716"
+  ],
+  "The people inside are not hoping": [
+   "nasa:PIA17793",
+   "nasa:PIA23214"
+  ],
+  "Nothing can run ahead of light": [
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:PIA14111"
+  ],
+  "We have about half an hour.": [
+   "nasa:PIA04495",
+   "nasa:PIA22915"
+  ],
+  "Every year, each of the Voyagers": [
+   "nasa:PIA25782",
+   "nasa:PIA21734"
+  ],
+  "That much would run a small": [
+   "nasa:PIA21477",
+   "nasa:PIA21730"
+  ],
+  "So the people on the ground": [
+   "nasa:PIA21726",
+   "nasa:PIA21733"
+  ],
+  "First went the cameras, and then": [
+   "nasa:PIA17036",
+   "nasa:PIA21736"
+  ],
+  "And yet five of them went": [
+   "nasa:PIA16487",
+   "nasa:PIA17049"
+  ],
+  "The little thrusters that keep the": [
+   "nasa:PIA21476",
+   "nasa:PIA21480"
+  ],
+  "It needed more and more puffs": [
+   "nasa:PIA21479",
+   "nasa:PIA21731"
+  ],
+  "It had not been used since": [
+   "nasa:PIA21738",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
+  "They lit at once, in pulses": [
+   "nasa:iss073e0516005",
+   "nasa:ARC-1977-AC77-0849"
+  ],
+  "Only one station on the Earth": [
+   "nasa:PIA23797",
+   "nasa:PIA17049"
+  ],
+  "In twenty twenty the big dish": [
+   "nasa:PIA23796",
+   "nasa:PIA23795"
+  ],
+  "On the twenty-ninth of October they": [
+   "nasa:PIA21735",
+   "nasa:PIA26353"
+  ],
+  "Then in July of twenty twenty-three,": [
+   "nasa:PIA21839",
+   "nasa:GSFC_20171208_Archive_e000390"
+  ],
+  "It does not sound like much.": [
+   "nasa:PIA14111",
+   "nasa:PIA04495"
+  ],
+  "But they did not care to": [
+   "nasa:PIA23797",
+   "nasa:PIA23796"
+  ],
+  "It took eighteen and a half": [
+   "nasa:PIA26353",
+   "nasa:PIA22915"
+  ],
+  "That same autumn it was the": [
+   "nasa:PIA21734",
+   "nasa:PIA21477"
+  ],
+  "It obeyed. But the messages it": [
+   "nasa:PIA21730",
+   "nasa:PIA21726"
+  ],
+  "In March they sent a small": [
+   "nasa:PIA21733",
+   "nasa:PIA17036"
+  ],
+  "About three parts in a hundred": [
+   "nasa:PIA21736",
+   "nasa:PIA21476"
+  ],
+  "There was no one place in": [
+   "nasa:PIA21480",
+   "nasa:PIA21479"
+  ],
+  "On the eighteenth of April, twenty": [
+   "nasa:GSFC_20171208_Archive_e000717",
+   "nasa:iss073e0516005"
+  ],
+  "And it was words again. It": [
+   "nasa:PIA26275"
+  ],
+  "There were other rescues. In October": [
+   "nasa:PIA13277",
+   "nasa:PIA26150"
+  ],
+  "It turned off its main transmitter,": [
+   "nasa:PIA17792",
+   "nasa:PIA10953"
+  ],
+  "For a while nobody could find": [
+   "nasa:PIA17790",
+   "nasa:PIA26717"
+  ],
+  "By the end of November the": [
+   "nasa:PIA26718",
+   "nasa:PIA26716"
+  ],
+  "They had to do it from": [
+   "nasa:PIA17793",
+   "nasa:PIA23214"
+  ],
+  "And still there was the slow": [
+   "nasa:PIA22915",
+   "nasa:PIA17049"
+  ],
+  "In March it was an instrument": [
+   "nasa:PIA16487",
+   "nasa:PIA26353"
+  ],
+  "It had been tested for half": [
+   "nasa:PIA16487",
+   "nasa:PIA21731"
+  ],
+  "In April of twenty twenty-six its": [
+   "nasa:PIA17462",
+   "nasa:PIA21738"
+  ],
+  "That summer the team did something": [
+   "nasa:PIA04495",
+   "nasa:PIA22915"
+  ],
+  "It worked. It gave the three": [
+   "nasa:PIA17792",
+   "nasa:ARC-1977-AC77-0849"
+  ],
+  "It is not a matter of": [
+   "nasa:PIA21839",
+   "nasa:GSFC_20171208_Archive_e000390"
+  ],
+  "You find a warmer blanket, and": [
+   "nasa:PIA14111"
+  ],
+  "The signal comes down through the": [
+   "nasa:PIA17793",
+   "nasa:iss044e045215"
+  ],
+  "It falls on the white dish": [
+   "nasa:PIA26716",
+   "nasa:PIA17792"
+  ],
+  "What does it say? On most": [
+   "nasa:PIA17036",
+   "nasa:PIA17049"
+  ],
+  "It is a report from a": [
+   "nasa:PIA21114",
+   "nasa:PIA26719"
+  ],
+  "All through that year the team": [
+   "nasa:PIA24163",
+   "nasa:PIA25136"
+  ],
+  "No line was painted there. But": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "In October there was a small": [
+   "nasa:PIA13892",
+   "nasa:PIA22835"
+  ],
+  "The dish at Canberra found the": [
+   "nasa:PIA23795",
+   "nasa:PIA23797"
+  ],
+  "But there were no words in": [
+   "nasa:PIA17790",
+   "nasa:PIA17793"
+  ],
+  "It was only humming a single": [
+   "nasa:PIA04495",
+   "nasa:PIA22915"
+  ],
+  "At sixteen minutes past five, by": [
+   "nasa:PIA10953",
+   "nasa:PIA26718"
+  ],
+  "That is around a hundred and": [
+   "nasa:PIA25137",
+   "nasa:PIA24163"
+  ],
+  "If you had left home that": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "The people who had been waiting": [
+   "nasa:PIA22566",
+   "nasa:PIA17048"
+  ],
+  "It appeared that a list of": [
+   "nasa:PIA21735",
+   "nasa:PIA17462"
+  ],
+  "The old papers were found and": [
+   "nasa:PIA17792",
+   "nasa:PIA17036"
+  ],
+  "On the eighth of December it": [
+   "nasa:PIA17049",
+   "nasa:PIA04495"
+  ],
+  "On the seventeenth they asked it": [
+   "nasa:PIA26716",
+   "nasa:PIA21114"
+  ],
+  "When these words were written, in": [
+   "nasa:PIA25136",
+   "nasa:PIA25137"
+  ],
+  "The plan was to see to": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "You may be hearing this a": [
+   "nasa:PIA13892",
+   "nasa:PIA22835"
+  ],
+  "But unexpected things do happen, and": [
+   "nasa:PIA26150",
+   "nasa:PIA26717"
+  ],
+  "Whoever asks the question goes home,": [
+   "nasa:iss067e302248",
+   "nasa:PIA09653"
+  ],
+  "The spacecraft answers at once. It": [
+   "nasa:PIA22915",
+   "nasa:PIA17036"
+  ],
+  "By then the spacecraft itself has": [
+   "nasa:PIA26719",
+   "nasa:PIA10953"
+  ],
+  "There is no loneliness in the": [
+   "nasa:PIA24163",
+   "nasa:PIA25136"
+  ],
+  "But it has been a remarkable": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "They have learned the old language": [
+   "nasa:PIA22566",
+   "nasa:PIA17048"
+  ],
+  "One day, not very far off,": [
+   "nasa:PIA13974",
+   "nasa:PIA03239"
+  ],
+  "A dish somewhere will be pointed": [
+   "nasa:iss006e28068",
+   "nasa:iss073e0982679"
+  ],
+  "It will not be the end": [
+   "nasa:PIA10748",
+   "nasa:iss063e058447"
+  ],
+  "There is no ground to land": [
+   "nasa:PIA17462",
+   "nasa:PIA10181"
+  ],
+  "Voyager Two will go on, a": [
+   "nasa:PIA26353",
+   "nasa:GSFC_20171208_Archive_e000671"
+  ],
+  "The cold will settle into them.": [
+   "nasa:GSFC_20171208_Archive_e000717",
+   "nasa:iss073e0516005"
+  ],
+  "The arms will still be held": [
+   "nasa:PIA17046",
+   "nasa:PIA20118"
+  ],
+  "After that come the long numbers,": [
+   "nasa:PIA13932",
+   "nasa:iss074e0521637"
+  ],
+  "It will not pass close to": [
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:iss044e045215"
+  ],
+  "At around the same period, Voyager": [
+   "nasa:PIA09653",
+   "nasa:PIA03239"
+  ],
+  "It is a good stretch of": [
+   "nasa:iss073e0982679",
+   "nasa:iss063e058447"
+  ],
+  "We do not know who it": [
+   "nasa:GSFC_20171208_Archive_e000717",
+   "nasa:iss073e0516005"
+  ],
+  "It will still be several light-years": [
+   "nasa:ARC-1977-AC77-0849",
+   "nasa:PIA14111"
+  ],
+  "The whole galaxy is turning, very": [
+   "nasa:PIA10748",
+   "nasa:PIA13932"
+  ],
+  "They will pass through the thin": [
+   "nasa:PIA17035",
+   "nasa:PIA17036"
+  ],
+  "The record will be there, under": [
+   "nasa:PIA21741",
+   "nasa:PIA14113"
+  ],
+  "There will be a guitar, and": [
+   "nasa:PIA21740",
+   "nasa:iss074e0521637"
+  ],
+  "Perhaps nobody will ever play it.": [
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:iss044e045215"
+  ],
+  "That is all of the outward": [
+   "nasa:PIA17793",
+   "nasa:PIA26716"
+  ],
+  "But the dish at the far": [
+   "nasa:PIA16485",
+   "nasa:PIA17033"
+  ],
+  "They are strung out behind each": [
+   "nasa:PIA16734",
+   "nasa:PIA16482"
+  ],
+  "One is passing the place where": [
+   "nasa:PIA23645",
+   "nasa:PIA17462"
+  ],
+  "You need not wait up for": [
+   "nasa:PIA23796",
+   "nasa:PIA13277"
+  ],
+  "As for you, there is nothing": [
+   "nasa:PIA09653"
+  ]
+ },
+ "clips": {
+  "nasa:77P-0210": {
+   "url": "https://images-assets.nasa.gov/image/77P-0210/77P-0210~large.jpg",
+   "sec": 0,
+   "by": "NASA or National Aeronautics and Space Administration",
+   "page": "https://images.nasa.gov/details/77P-0210",
+   "title": "77P-210",
+   "frame": {},
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:7994970": {
+   "url": "https://images-assets.nasa.gov/image/7994970/7994970~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/7994970",
+   "title": "Space Science",
+   "frame": {}
+  },
+  "nasa:8910708": {
+   "url": "https://images-assets.nasa.gov/image/8910708/8910708~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/8910708",
+   "title": "Space Science",
+   "frame": {}
+  },
+  "nasa:9141931": {
+   "url": "https://images-assets.nasa.gov/image/9141931/9141931~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/9141931",
+   "title": "Launch Vehicles",
+   "frame": {}
+  },
+  "nasa:9141932": {
+   "url": "https://images-assets.nasa.gov/image/9141932/9141932~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/9141932",
+   "title": "Launch Vehicles",
+   "frame": {}
+  },
+  "nasa:ARC-1973-AC73-4247-2": {
+   "url": "https://images-assets.nasa.gov/image/ARC-1973-AC73-4247-2/ARC-1973-AC73-4247-2~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/ARC-1973-AC73-4247-2",
+   "title": "ARC-1973-AC73-4247-2",
+   "frame": {
+    "crop": [
+     0.05,
+     0,
+     0.95,
+     1
+    ]
+   },
+   "concept": true,
+   "rights_ok_because": "Painting from the picture archive of NASA Ames (artist: Rick Guidice). No copyright or licence notice in NASA's record."
+  },
+  "nasa:ARC-1974-AC73-9344": {
+   "url": "https://images-assets.nasa.gov/image/ARC-1974-AC73-9344/ARC-1974-AC73-9344~large.jpg",
+   "sec": 0,
+   "by": "NASA/ARC/Rick Guidice",
+   "page": "https://images.nasa.gov/details/ARC-1974-AC73-9344",
+   "title": "ARC-1974-AC73-9344",
+   "frame": {
+    "crop": [
+     0.135,
+     0.125,
+     0.865,
+     0.875
+    ]
+   },
+   "concept": true,
+   "rights_ok_because": "Painting from the picture archive of NASA Ames (artist: Rick Guidice). No copyright or licence notice in NASA's record."
+  },
+  "nasa:ARC-1977-AC77-0849": {
+   "url": "https://images-assets.nasa.gov/image/ARC-1977-AC77-0849/ARC-1977-AC77-0849~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/ARC-1977-AC77-0849",
+   "title": "ARC-1977-AC77-0849",
+   "frame": {
+    "crop": [
+     0.17,
+     0.08,
+     0.83,
+     0.94
+    ]
+   },
+   "concept": true,
+   "rights_ok_because": "Painting made at NASA's JPL, from the picture archive of NASA Ames (artist not recorded). No copyright or licence notice in NASA's record."
+  },
+  "nasa:ARC-1979-A79-7022": {
+   "url": "https://images-assets.nasa.gov/image/ARC-1979-A79-7022/ARC-1979-A79-7022~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/ARC-1979-A79-7022",
+   "title": "ARC-1979-A79-7022",
+   "frame": {
+    "crop": [
+     0.141,
+     0.081,
+     0.865,
+     0.929
+    ]
+   }
+  },
+  "nasa:ARC-1986-A86-7037": {
+   "url": "https://images-assets.nasa.gov/image/ARC-1986-A86-7037/ARC-1986-A86-7037~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/ARC-1986-A86-7037",
+   "title": "ARC-1986-A86-7037",
+   "frame": {
+    "crop": [
+     0.13,
+     0.08,
+     0.87,
+     0.92
+    ]
+   }
+  },
+  "nasa:ARC-1986-AC86-7000": {
+   "url": "https://images-assets.nasa.gov/image/ARC-1986-AC86-7000/ARC-1986-AC86-7000~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/ARC-1986-AC86-7000",
+   "title": "ARC-1986-AC86-7000",
+   "frame": {
+    "crop": [
+     0.166,
+     0.112,
+     0.842,
+     0.922
+    ],
+    "lift": 1.35
+   }
+  },
+  "nasa:ARC-1986-AC86-7042": {
+   "url": "https://images-assets.nasa.gov/image/ARC-1986-AC86-7042/ARC-1986-AC86-7042~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/ARC-1986-AC86-7042",
+   "title": "ARC-1986-AC86-7042",
+   "frame": {
+    "crop": [
+     0.131,
+     0.065,
+     0.878,
+     0.96
+    ]
+   }
+  },
+  "nasa:ARC-1989-AC89-7001": {
+   "url": "https://images-assets.nasa.gov/image/ARC-1989-AC89-7001/ARC-1989-AC89-7001~large.jpg",
+   "sec": 0,
+   "by": "NASA/ARC",
+   "page": "https://images.nasa.gov/details/ARC-1989-AC89-7001",
+   "title": "ARC-1989-AC89-7001",
+   "frame": {
+    "crop": [
+     0.139,
+     0.081,
+     0.857,
+     0.938
+    ]
+   },
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:GRC-1964-C-70182": {
+   "url": "https://images-assets.nasa.gov/image/GRC-1964-C-70182/GRC-1964-C-70182~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/GRC-1964-C-70182",
+   "title": "Mariner-C Spacecraft Model",
+   "frame": {}
+  },
+  "nasa:GSFC_20171208_Archive_e000214": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000214/GSFC_20171208_Archive_e000214~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000214",
+   "title": "Hubble's Best Image of Alpha Centauri A and B",
+   "frame": {}
+  },
+  "nasa:GSFC_20171208_Archive_e000390": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000390/GSFC_20171208_Archive_e000390~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000390",
+   "title": "Hubble’s Journey to the Center of our Galaxy",
+   "frame": {}
+  },
+  "nasa:GSFC_20171208_Archive_e000671": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000671/GSFC_20171208_Archive_e000671~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000671",
+   "title": "Stormy seas in Sagittarius",
+   "frame": {},
+   "rights_ok_because": "NASA/ESA Hubble picture; the name is the astronomer who took it (J. Trauger, NASA's JPL). No copyright or licence notice in NASA's record."
+  },
+  "nasa:GSFC_20171208_Archive_e000678": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000678/GSFC_20171208_Archive_e000678~large.jpg",
+   "sec": 0,
+   "by": "NASA/GSFC",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000678",
+   "title": "NASA Captures 'EPIC' Earth Image",
+   "frame": {}
+  },
+  "nasa:GSFC_20171208_Archive_e000717": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000717/GSFC_20171208_Archive_e000717~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000717",
+   "title": "Hubble Peers into the Most Crowded Place in the Milky Way",
+   "frame": {}
+  },
+  "nasa:GSFC_20171208_Archive_e000759": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000759/GSFC_20171208_Archive_e000759~large.jpg",
+   "sec": 0,
+   "by": "NASA/GSFC",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000759",
+   "title": "Two Coronal Holes on the Sun Viewed by SDO",
+   "frame": {}
+  },
+  "nasa:GSFC_20171208_Archive_e001517": {
+   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001517/GSFC_20171208_Archive_e001517~large.jpg",
+   "sec": 0,
+   "by": "NASA/GSFC/SDO",
+   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001517",
+   "title": "The Sun: One Year in One Image",
+   "frame": {}
+  },
+  "nasa:NHQ201709050008": {
+   "url": "https://images-assets.nasa.gov/image/NHQ201709050008/NHQ201709050008~large.jpg",
+   "sec": 0,
+   "by": "NASA/Aubrey Gemignani",
+   "page": "https://images.nasa.gov/details/NHQ201709050008",
+   "title": "Voyager 40th Anniversary at Air and Space Museum",
+   "frame": {},
+   "rights_ok_because": "The credit is NASA's own photographer (Aubrey Gemignani); no other owner is named."
+  },
+  "nasa:PIA00010": {
+   "url": "https://images-assets.nasa.gov/image/PIA00010/PIA00010~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/USGS",
+   "page": "https://images.nasa.gov/details/PIA00010",
+   "title": "Io with Loki Plume on Bright Limb",
+   "frame": {}
+  },
+  "nasa:PIA00012": {
+   "url": "https://images-assets.nasa.gov/image/PIA00012/PIA00012~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00012",
+   "title": "Galilean Satellites",
+   "frame": {}
+  },
+  "nasa:PIA00014": {
+   "url": "https://images-assets.nasa.gov/image/PIA00014/PIA00014~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00014",
+   "title": "Jupiter Great Red Spot, Voyager 1",
+   "frame": {}
+  },
+  "nasa:PIA00022": {
+   "url": "https://images-assets.nasa.gov/image/PIA00022/PIA00022~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00022",
+   "title": "Jupiter Great Red Spot Mosaic",
+   "frame": {
+    "crop": [
+     0.12,
+     0.2,
+     0.88,
+     0.85
+    ],
+    "fit": "cover"
+   }
+  },
+  "nasa:PIA00023": {
+   "url": "https://images-assets.nasa.gov/image/PIA00023/PIA00023~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00023",
+   "title": "Io - Full Disk",
+   "frame": {}
+  },
+  "nasa:PIA00024": {
+   "url": "https://images-assets.nasa.gov/image/PIA00024/PIA00024~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00024",
+   "title": "Saturn With Tethys and Dione",
+   "frame": {}
+  },
+  "nasa:PIA00030": {
+   "url": "https://images-assets.nasa.gov/image/PIA00030/PIA00030~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00030",
+   "title": "Saturn With Rhea and Dione True Color",
+   "frame": {}
+  },
+  "nasa:PIA00032": {
+   "url": "https://images-assets.nasa.gov/image/PIA00032/PIA00032~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00032",
+   "title": "Uranus in True and False Color",
+   "frame": {
+    "crop": [
+     0,
+     0,
+     0.5,
+     1
+    ]
+   }
+  },
+  "nasa:PIA00035": {
+   "url": "https://images-assets.nasa.gov/image/PIA00035/PIA00035~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00035",
+   "title": "Uranus Tenth Ring",
+   "frame": {
+    "crop": [
+     0.04,
+     0.04,
+     0.96,
+     0.96
+    ]
+   }
+  },
+  "nasa:PIA00036": {
+   "url": "https://images-assets.nasa.gov/image/PIA00036/PIA00036~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00036",
+   "title": "Titania High-Resolution Color Composite",
+   "frame": {}
+  },
+  "nasa:PIA00038": {
+   "url": "https://images-assets.nasa.gov/image/PIA00038/PIA00038~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00038",
+   "title": "Miranda - Chevron Grooves",
+   "frame": {}
+  },
+  "nasa:PIA00039": {
+   "url": "https://images-assets.nasa.gov/image/PIA00039/PIA00039~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00039",
+   "title": "Titania - Highest Resolution Voyager Picture",
+   "frame": {}
+  },
+  "nasa:PIA00041": {
+   "url": "https://images-assets.nasa.gov/image/PIA00041/PIA00041~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00041",
+   "title": "Ariel - Highest Resolution Color Picture",
+   "frame": {}
+  },
+  "nasa:PIA00043": {
+   "url": "https://images-assets.nasa.gov/image/PIA00043/PIA00043~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00043",
+   "title": "Miranda - High Resolution Mosaic",
+   "frame": {}
+  },
+  "nasa:PIA00044": {
+   "url": "https://images-assets.nasa.gov/image/PIA00044/PIA00044~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00044",
+   "title": "Miranda High Resolution of Large Fault",
+   "frame": {}
+  },
+  "nasa:PIA00046": {
+   "url": "https://images-assets.nasa.gov/image/PIA00046/PIA00046~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00046",
+   "title": "Neptune Full Disk",
+   "frame": {
+    "grow": 1.3
+   }
+  },
+  "nasa:PIA00048": {
+   "url": "https://images-assets.nasa.gov/image/PIA00048/PIA00048~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00048",
+   "title": "Neptune - Great Dark Spot and Scooter",
+   "frame": {
+    "crop": [
+     0,
+     0.25,
+     1,
+     0.8
+    ],
+    "fit": "cover"
+   }
+  },
+  "nasa:PIA00049": {
+   "url": "https://images-assets.nasa.gov/image/PIA00049/PIA00049~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00049",
+   "title": "Neptune - Great Dark Spot, Scooter, Dark Spot 2",
+   "frame": {
+    "crop": [
+     0,
+     0,
+     0.93,
+     1
+    ]
+   },
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA00059": {
+   "url": "https://images-assets.nasa.gov/image/PIA00059/PIA00059~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00059",
+   "title": "Triton South Polar Terrain",
+   "frame": {}
+  },
+  "nasa:PIA00061": {
+   "url": "https://images-assets.nasa.gov/image/PIA00061/PIA00061~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00061",
+   "title": "Triton High Resolution View of Northern Hemisphere",
+   "frame": {}
+  },
+  "nasa:PIA00062": {
+   "url": "https://images-assets.nasa.gov/image/PIA00062/PIA00062~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00062",
+   "title": "1989N1 Surface Detail",
+   "frame": {}
+  },
+  "nasa:PIA00063": {
+   "url": "https://images-assets.nasa.gov/image/PIA00063/PIA00063~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00063",
+   "title": "Neptune - True Color of Clouds",
+   "frame": {}
+  },
+  "nasa:PIA00065": {
+   "url": "https://images-assets.nasa.gov/image/PIA00065/PIA00065~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00065",
+   "title": "Jupiter Great Red Spot Region",
+   "frame": {}
+  },
+  "nasa:PIA00135": {
+   "url": "https://images-assets.nasa.gov/image/PIA00135/PIA00135~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00135",
+   "title": "Asteroid Ida - Five Frame Mosaic",
+   "frame": {
+    "lift": 1.3
+   }
+  },
+  "nasa:PIA00136": {
+   "url": "https://images-assets.nasa.gov/image/PIA00136/PIA00136~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00136",
+   "title": "Asteroid Ida and Its Moon",
+   "frame": {
+    "lift": 1.3
+   }
+  },
+  "nasa:PIA00140": {
+   "url": "https://images-assets.nasa.gov/image/PIA00140/PIA00140~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00140",
+   "title": "Miranda Fractures, Grooves and Craters",
+   "frame": {}
+  },
+  "nasa:PIA00141": {
+   "url": "https://images-assets.nasa.gov/image/PIA00141/PIA00141~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00141",
+   "title": "Miranda Geologic History Variety of Terrain",
+   "frame": {}
+  },
+  "nasa:PIA00142": {
+   "url": "https://images-assets.nasa.gov/image/PIA00142/PIA00142~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00142",
+   "title": "Uranus Ring System",
+   "frame": {},
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA00143": {
+   "url": "https://images-assets.nasa.gov/image/PIA00143/PIA00143~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00143",
+   "title": "Uranus - Final Image",
+   "frame": {}
+  },
+  "nasa:PIA00144": {
+   "url": "https://images-assets.nasa.gov/image/PIA00144/PIA00144~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00144",
+   "title": "Jupiter with Satellites Io and Europa",
+   "frame": {}
+  },
+  "nasa:PIA00235": {
+   "url": "https://images-assets.nasa.gov/image/PIA00235/PIA00235~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00235",
+   "title": "Jupiter with Satellite Io",
+   "frame": {}
+  },
+  "nasa:PIA00292": {
+   "url": "https://images-assets.nasa.gov/image/PIA00292/PIA00292~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/USGS",
+   "page": "https://images.nasa.gov/details/PIA00292",
+   "title": "Three Views of Io",
+   "frame": {}
+  },
+  "nasa:PIA00317": {
+   "url": "https://images-assets.nasa.gov/image/PIA00317/PIA00317~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/USGS",
+   "page": "https://images.nasa.gov/details/PIA00317",
+   "title": "Global Color Mosaic of Triton",
+   "frame": {
+    "fit": "pad"
+   }
+  },
+  "nasa:PIA00319": {
+   "url": "https://images-assets.nasa.gov/image/PIA00319/PIA00319~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/USGS",
+   "page": "https://images.nasa.gov/details/PIA00319",
+   "title": "Global Mercator Mosaic",
+   "frame": {}
+  },
+  "nasa:PIA00320": {
+   "url": "https://images-assets.nasa.gov/image/PIA00320/PIA00320~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/USGS",
+   "page": "https://images.nasa.gov/details/PIA00320",
+   "title": "Loki Patera",
+   "frame": {}
+  },
+  "nasa:PIA00325": {
+   "url": "https://images-assets.nasa.gov/image/PIA00325/PIA00325~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/USGS",
+   "page": "https://images.nasa.gov/details/PIA00325",
+   "title": "Europa Crescent",
+   "frame": {},
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA00335": {
+   "url": "https://images-assets.nasa.gov/image/PIA00335/PIA00335~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/USGS",
+   "page": "https://images.nasa.gov/details/PIA00335",
+   "title": "Full-disk Color Image of Crescent Saturn with Rings and Ring Shadows",
+   "frame": {}
+  },
+  "nasa:PIA00347": {
+   "url": "https://images-assets.nasa.gov/image/PIA00347/PIA00347~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/USGS",
+   "page": "https://images.nasa.gov/details/PIA00347",
+   "title": "Voyager 2 Color Image of Enceladus, Almost Full Disk",
+   "frame": {}
+  },
+  "nasa:PIA00353": {
+   "url": "https://images-assets.nasa.gov/image/PIA00353/PIA00353~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00353",
+   "title": "Ganymede Full Disk",
+   "frame": {}
+  },
+  "nasa:PIA00356": {
+   "url": "https://images-assets.nasa.gov/image/PIA00356/PIA00356~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00356",
+   "title": "Ganymede Northern Hemisphere",
+   "frame": {}
+  },
+  "nasa:PIA00357": {
+   "url": "https://images-assets.nasa.gov/image/PIA00357/PIA00357~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00357",
+   "title": "Bright Halo Impact Crater on Ganymede",
+   "frame": {}
+  },
+  "nasa:PIA00358": {
+   "url": "https://images-assets.nasa.gov/image/PIA00358/PIA00358~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00358",
+   "title": "Jupiter and Three Galilean Satellites",
+   "frame": {}
+  },
+  "nasa:PIA00359": {
+   "url": "https://images-assets.nasa.gov/image/PIA00359/PIA00359~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00359",
+   "title": "Jupiter Great Red Spot and White Ovals",
+   "frame": {}
+  },
+  "nasa:PIA00362": {
+   "url": "https://images-assets.nasa.gov/image/PIA00362/PIA00362~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00362",
+   "title": "Callisto Icy Surface",
+   "frame": {}
+  },
+  "nasa:PIA00371": {
+   "url": "https://images-assets.nasa.gov/image/PIA00371/PIA00371~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00371",
+   "title": "Jupiter - Io In Front of Jupiter Turbulent Clouds",
+   "frame": {}
+  },
+  "nasa:PIA00372": {
+   "url": "https://images-assets.nasa.gov/image/PIA00372/PIA00372~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00372",
+   "title": "Jupiter - Region from the Great Red Spot to the South Pole",
+   "frame": {}
+  },
+  "nasa:PIA00380": {
+   "url": "https://images-assets.nasa.gov/image/PIA00380/PIA00380~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00380",
+   "title": "Ganymede At 150,000 Miles",
+   "frame": {}
+  },
+  "nasa:PIA00400": {
+   "url": "https://images-assets.nasa.gov/image/PIA00400/PIA00400~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/USGS",
+   "page": "https://images.nasa.gov/details/PIA00400",
+   "title": "Saturn and 4 Icy Moons in Natural Color",
+   "frame": {}
+  },
+  "nasa:PIA00450": {
+   "url": "https://images-assets.nasa.gov/image/PIA00450/PIA00450~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00450",
+   "title": "Solar System Portrait - View of the Sun, Earth and Venus",
+   "frame": {
+    "lift": 1.3
+   }
+  },
+  "nasa:PIA00451": {
+   "url": "https://images-assets.nasa.gov/image/PIA00451/PIA00451~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00451",
+   "title": "Solar System Portrait - 60 Frame Mosaic",
+   "frame": {}
+  },
+  "nasa:PIA00453": {
+   "url": "https://images-assets.nasa.gov/image/PIA00453/PIA00453~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00453",
+   "title": "Solar System Portrait - Views of 6 Planets",
+   "frame": {}
+  },
+  "nasa:PIA00454": {
+   "url": "https://images-assets.nasa.gov/image/PIA00454/PIA00454~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00454",
+   "title": "Early Voyager 1 Images of Jupiter",
+   "frame": {}
+  },
+  "nasa:PIA00456": {
+   "url": "https://images-assets.nasa.gov/image/PIA00456/PIA00456~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00456",
+   "title": "Jupiter Great Red Spot and South Equatorial Belt",
+   "frame": {}
+  },
+  "nasa:PIA00457": {
+   "url": "https://images-assets.nasa.gov/image/PIA00457/PIA00457~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00457",
+   "title": "Callisto False Color",
+   "frame": {}
+  },
+  "nasa:PIA00458": {
+   "url": "https://images-assets.nasa.gov/image/PIA00458/PIA00458~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00458",
+   "title": "Jupiter North Equatorial Belt",
+   "frame": {}
+  },
+  "nasa:PIA00459": {
+   "url": "https://images-assets.nasa.gov/image/PIA00459/PIA00459~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00459",
+   "title": "Europa During Voyager 2 Closest Approach",
+   "frame": {}
+  },
+  "nasa:PIA00484": {
+   "url": "https://images-assets.nasa.gov/image/PIA00484/PIA00484~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00484",
+   "title": "Concentric Rings Surrounding Valhalla",
+   "frame": {}
+  },
+  "nasa:PIA00545": {
+   "url": "https://images-assets.nasa.gov/image/PIA00545/PIA00545~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00545",
+   "title": "Solar System Montage",
+   "frame": {}
+  },
+  "nasa:PIA00657": {
+   "url": "https://images-assets.nasa.gov/image/PIA00657/PIA00657~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Cornell University",
+   "page": "https://images.nasa.gov/details/PIA00657",
+   "title": "Jupiter Main Ring",
+   "frame": {},
+   "rights_ok_because": "No copyright or licence notice in NASA's record; Cornell University belongs to the science team of this NASA mission and stands after NASA in the credit."
+  },
+  "nasa:PIA00712": {
+   "url": "https://images-assets.nasa.gov/image/PIA00712/PIA00712~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/USGS",
+   "page": "https://images.nasa.gov/details/PIA00712",
+   "title": "Resurfacing of the Jupiter-facing hemisphere of Io",
+   "frame": {}
+  },
+  "nasa:PIA01081": {
+   "url": "https://images-assets.nasa.gov/image/PIA01081/PIA01081~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/University of Arizona",
+   "page": "https://images.nasa.gov/details/PIA01081",
+   "title": "Color Mosaic and Active Volcanic Plumes on Io",
+   "frame": {}
+  },
+  "nasa:PIA01112": {
+   "url": "https://images-assets.nasa.gov/image/PIA01112/PIA01112~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Ames Research Center",
+   "page": "https://images.nasa.gov/details/PIA01112",
+   "title": "Pele Plume Deposit on Io",
+   "frame": {}
+  },
+  "nasa:PIA01142": {
+   "url": "https://images-assets.nasa.gov/image/PIA01142/PIA01142~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01142",
+   "title": "Neptune Scooter",
+   "frame": {},
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA01223": {
+   "url": "https://images-assets.nasa.gov/image/PIA01223/PIA01223~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/University of Arizona",
+   "page": "https://images.nasa.gov/details/PIA01223",
+   "title": "Changes on Io Loki-Pele hemisphere",
+   "frame": {}
+  },
+  "nasa:PIA01324": {
+   "url": "https://images-assets.nasa.gov/image/PIA01324/PIA01324~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01324",
+   "title": "Jupiter crescent, Voyager 1",
+   "frame": {}
+  },
+  "nasa:PIA01341": {
+   "url": "https://images-assets.nasa.gov/image/PIA01341/PIA01341~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01341",
+   "title": "Solar System Montage Updated",
+   "frame": {}
+  },
+  "nasa:PIA01354": {
+   "url": "https://images-assets.nasa.gov/image/PIA01354/PIA01354~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01354",
+   "title": "Uranus Innermost Satellite Miranda",
+   "frame": {}
+  },
+  "nasa:PIA01360": {
+   "url": "https://images-assets.nasa.gov/image/PIA01360/PIA01360~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01360",
+   "title": "Uranus, Toward the Planet Pole of Rotation",
+   "frame": {
+    "crop": [
+     0,
+     0,
+     0.5,
+     1
+    ]
+   },
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA01361": {
+   "url": "https://images-assets.nasa.gov/image/PIA01361/PIA01361~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01361",
+   "title": "Uranus - Montage of Uranus Five Largest Satellites",
+   "frame": {
+    "lift": 1.8
+   }
+  },
+  "nasa:PIA01364": {
+   "url": "https://images-assets.nasa.gov/image/PIA01364/PIA01364~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01364",
+   "title": "Saturn Taken from Voyager 2",
+   "frame": {}
+  },
+  "nasa:PIA01367": {
+   "url": "https://images-assets.nasa.gov/image/PIA01367/PIA01367~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01367",
+   "title": "The Saturnian Moon Enceladus",
+   "frame": {}
+  },
+  "nasa:PIA01369": {
+   "url": "https://images-assets.nasa.gov/image/PIA01369/PIA01369~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01369",
+   "title": "Jupiter from Voyager 2",
+   "frame": {}
+  },
+  "nasa:PIA01384": {
+   "url": "https://images-assets.nasa.gov/image/PIA01384/PIA01384~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01384",
+   "title": "Jupiter Great Red Spot, Voyager 1",
+   "frame": {
+    "focus": [
+     0.75,
+     0.1
+    ]
+   }
+  },
+  "nasa:PIA01387": {
+   "url": "https://images-assets.nasa.gov/image/PIA01387/PIA01387~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01387",
+   "title": "Image of Saturn F-ring",
+   "frame": {}
+  },
+  "nasa:PIA01391": {
+   "url": "https://images-assets.nasa.gov/image/PIA01391/PIA01391~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01391",
+   "title": "Uranus",
+   "frame": {}
+  },
+  "nasa:PIA01395": {
+   "url": "https://images-assets.nasa.gov/image/PIA01395/PIA01395~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01395",
+   "title": "Saturn - High-resolution Filtered Image of Enceladus",
+   "frame": {}
+  },
+  "nasa:PIA01480": {
+   "url": "https://images-assets.nasa.gov/image/PIA01480/PIA01480~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01480",
+   "title": "Voyager 2 Launch",
+   "frame": {}
+  },
+  "nasa:PIA01486": {
+   "url": "https://images-assets.nasa.gov/image/PIA01486/PIA01486~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01486",
+   "title": "Composition Differences within Saturn Rings",
+   "frame": {}
+  },
+  "nasa:PIA01488": {
+   "url": "https://images-assets.nasa.gov/image/PIA01488/PIA01488~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/USGS",
+   "page": "https://images.nasa.gov/details/PIA01488",
+   "title": "Uranus Upper Atmosphere",
+   "frame": {}
+  },
+  "nasa:PIA01490": {
+   "url": "https://images-assets.nasa.gov/image/PIA01490/PIA01490~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/USGS",
+   "page": "https://images.nasa.gov/details/PIA01490",
+   "title": "South Polar View of Miranda",
+   "frame": {}
+  },
+  "nasa:PIA01492": {
+   "url": "https://images-assets.nasa.gov/image/PIA01492/PIA01492~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01492",
+   "title": "Neptune with the Great Dark Spot",
+   "frame": {},
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA01493": {
+   "url": "https://images-assets.nasa.gov/image/PIA01493/PIA01493~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01493",
+   "title": "Neptune Rings",
+   "frame": {
+    "lift": 1.8
+   }
+  },
+  "nasa:PIA01503": {
+   "url": "https://images-assets.nasa.gov/image/PIA01503/PIA01503~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01503",
+   "title": "Europa Fractured Surface",
+   "frame": {}
+  },
+  "nasa:PIA01512": {
+   "url": "https://images-assets.nasa.gov/image/PIA01512/PIA01512~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01512",
+   "title": "Jupiter Great Red Spot and White Ovals",
+   "frame": {}
+  },
+  "nasa:PIA01513": {
+   "url": "https://images-assets.nasa.gov/image/PIA01513/PIA01513~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01513",
+   "title": "Jupiter - Southeast of Great Red Spot",
+   "frame": {}
+  },
+  "nasa:PIA01515": {
+   "url": "https://images-assets.nasa.gov/image/PIA01515/PIA01515~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01515",
+   "title": "Bright Ray Craters in Ganymede Northern Hemisphere",
+   "frame": {}
+  },
+  "nasa:PIA01516": {
+   "url": "https://images-assets.nasa.gov/image/PIA01516/PIA01516~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01516",
+   "title": "Cratering and Grooved Terrain on Ganymede",
+   "frame": {}
+  },
+  "nasa:PIA01520": {
+   "url": "https://images-assets.nasa.gov/image/PIA01520/PIA01520~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01520",
+   "title": "Ganymede Varied Terrain",
+   "frame": {}
+  },
+  "nasa:PIA01523": {
+   "url": "https://images-assets.nasa.gov/image/PIA01523/PIA01523~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01523",
+   "title": "Europa Linear Features from 246,000 kilometers",
+   "frame": {}
+  },
+  "nasa:PIA01527": {
+   "url": "https://images-assets.nasa.gov/image/PIA01527/PIA01527~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01527",
+   "title": "Jupiter Violent Storms",
+   "frame": {}
+  },
+  "nasa:PIA01532": {
+   "url": "https://images-assets.nasa.gov/image/PIA01532/PIA01532~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01532",
+   "title": "Titan Cloud Systems",
+   "frame": {}
+  },
+  "nasa:PIA01533": {
+   "url": "https://images-assets.nasa.gov/image/PIA01533/PIA01533~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01533",
+   "title": "Titan Haze",
+   "frame": {}
+  },
+  "nasa:PIA01534": {
+   "url": "https://images-assets.nasa.gov/image/PIA01534/PIA01534~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01534",
+   "title": "Ariel Densely Pitted Surface",
+   "frame": {
+    "lift": 1.3
+   }
+  },
+  "nasa:PIA01536": {
+   "url": "https://images-assets.nasa.gov/image/PIA01536/PIA01536~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01536",
+   "title": "Detail of Triton Surface",
+   "frame": {}
+  },
+  "nasa:PIA01537": {
+   "url": "https://images-assets.nasa.gov/image/PIA01537/PIA01537~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01537",
+   "title": "Triton Faults",
+   "frame": {}
+  },
+  "nasa:PIA01538": {
+   "url": "https://images-assets.nasa.gov/image/PIA01538/PIA01538~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01538",
+   "title": "Complex Geologic History of Triton",
+   "frame": {}
+  },
+  "nasa:PIA01539": {
+   "url": "https://images-assets.nasa.gov/image/PIA01539/PIA01539~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01539",
+   "title": "Post-encounter View of Neptune South Pole",
+   "frame": {
+    "lift": 1.35
+   }
+  },
+  "nasa:PIA01621": {
+   "url": "https://images-assets.nasa.gov/image/PIA01621/PIA01621~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Cornell",
+   "page": "https://images.nasa.gov/details/PIA01621",
+   "title": "Jupiter Ring System",
+   "frame": {
+    "lift": 2.2
+   },
+   "rights_ok_because": "No copyright or licence notice in NASA's record; Cornell University belongs to the science team of this NASA mission and stands after NASA in the credit."
+  },
+  "nasa:PIA01972": {
+   "url": "https://images-assets.nasa.gov/image/PIA01972/PIA01972~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01972",
+   "title": "Ganymede",
+   "frame": {}
+  },
+  "nasa:PIA01977": {
+   "url": "https://images-assets.nasa.gov/image/PIA01977/PIA01977~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01977",
+   "title": "Uranus Rings",
+   "frame": {}
+  },
+  "nasa:PIA01983": {
+   "url": "https://images-assets.nasa.gov/image/PIA01983/PIA01983~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01983",
+   "title": "Epsilon Ring of Uranus",
+   "frame": {}
+  },
+  "nasa:PIA01988": {
+   "url": "https://images-assets.nasa.gov/image/PIA01988/PIA01988~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01988",
+   "title": "Saturn A-Ring",
+   "frame": {}
+  },
+  "nasa:PIA01994": {
+   "url": "https://images-assets.nasa.gov/image/PIA01994/PIA01994~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01994",
+   "title": "Triton - Neptune Largest Satellite",
+   "frame": {},
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA01997": {
+   "url": "https://images-assets.nasa.gov/image/PIA01997/PIA01997~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01997",
+   "title": "Rings of Neptune",
+   "frame": {}
+  },
+  "nasa:PIA02208": {
+   "url": "https://images-assets.nasa.gov/image/PIA02208/PIA02208~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02208",
+   "title": "Triton",
+   "frame": {}
+  },
+  "nasa:PIA02210": {
+   "url": "https://images-assets.nasa.gov/image/PIA02210/PIA02210~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02210",
+   "title": "Neptune",
+   "frame": {
+    "grow": 1.7
+   }
+  },
+  "nasa:PIA02215": {
+   "url": "https://images-assets.nasa.gov/image/PIA02215/PIA02215~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02215",
+   "title": "Crescents of Neptune and Triton",
+   "frame": {}
+  },
+  "nasa:PIA02216": {
+   "url": "https://images-assets.nasa.gov/image/PIA02216/PIA02216~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02216",
+   "title": "Triton Mosaic",
+   "frame": {}
+  },
+  "nasa:PIA02218": {
+   "url": "https://images-assets.nasa.gov/image/PIA02218/PIA02218~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02218",
+   "title": "Miranda",
+   "frame": {}
+  },
+  "nasa:PIA02234": {
+   "url": "https://images-assets.nasa.gov/image/PIA02234/PIA02234~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02234",
+   "title": "Triton Surface Topography",
+   "frame": {}
+  },
+  "nasa:PIA02241": {
+   "url": "https://images-assets.nasa.gov/image/PIA02241/PIA02241~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02241",
+   "title": "Saturn Rings",
+   "frame": {}
+  },
+  "nasa:PIA02245": {
+   "url": "https://images-assets.nasa.gov/image/PIA02245/PIA02245~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02245",
+   "title": "Neptune Blue-green Atmosphere",
+   "frame": {}
+  },
+  "nasa:PIA02247": {
+   "url": "https://images-assets.nasa.gov/image/PIA02247/PIA02247~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02247",
+   "title": "Voyager Parting Shot of Triton",
+   "frame": {}
+  },
+  "nasa:PIA02251": {
+   "url": "https://images-assets.nasa.gov/image/PIA02251/PIA02251~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02251",
+   "title": "Jupiter Ring",
+   "frame": {},
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA02253": {
+   "url": "https://images-assets.nasa.gov/image/PIA02253/PIA02253~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02253",
+   "title": "Callisto",
+   "frame": {}
+  },
+  "nasa:PIA02277": {
+   "url": "https://images-assets.nasa.gov/image/PIA02277/PIA02277~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02277",
+   "title": "Callisto Basin",
+   "frame": {}
+  },
+  "nasa:PIA02290": {
+   "url": "https://images-assets.nasa.gov/image/PIA02290/PIA02290~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA02290",
+   "title": "Titan",
+   "frame": {}
+  },
+  "nasa:PIA02860": {
+   "url": "https://images-assets.nasa.gov/image/PIA02860/PIA02860~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/University of Arizona",
+   "page": "https://images.nasa.gov/details/PIA02860",
+   "title": "Io in Front of Jupiter",
+   "frame": {}
+  },
+  "nasa:PIA03153": {
+   "url": "https://images-assets.nasa.gov/image/PIA03153/PIA03153~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA03153",
+   "title": "Solar System Montage - High Resolution 2001 Version",
+   "frame": {
+    "grow": 1.0
+   }
+  },
+  "nasa:PIA03239": {
+   "url": "https://images-assets.nasa.gov/image/PIA03239/PIA03239~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/University of Wisconsin",
+   "page": "https://images.nasa.gov/details/PIA03239",
+   "title": "A Glimpse of the Milky Way",
+   "frame": {},
+   "rights_ok_because": "No copyright or licence notice in NASA's record; the University of Wisconsin belongs to the science team of this NASA mission and stands after NASA in the credit."
+  },
+  "nasa:PIA04495": {
+   "url": "https://images-assets.nasa.gov/image/PIA04495/PIA04495~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA04495",
+   "title": "Artist Concept of Voyager",
+   "frame": {
+    "focus": [
+     0.32,
+     0.5
+    ],
+    "lift": 1.5
+   },
+   "concept": true
+  },
+  "nasa:PIA04594": {
+   "url": "https://images-assets.nasa.gov/image/PIA04594/PIA04594~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA04594",
+   "title": "Mariner 2 Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA05380": {
+   "url": "https://images-assets.nasa.gov/image/PIA05380/PIA05380~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/SSI",
+   "page": "https://images.nasa.gov/details/PIA05380",
+   "title": "Approach to Saturn",
+   "frame": {
+    "grow": 1.8,
+    "lift": 1.3
+   }
+  },
+  "nasa:PIA06064": {
+   "url": "https://images-assets.nasa.gov/image/PIA06064/PIA06064~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA06064",
+   "title": "The Face of Phoebe",
+   "frame": {}
+  },
+  "nasa:PIA06191": {
+   "url": "https://images-assets.nasa.gov/image/PIA06191/PIA06191~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/SSI",
+   "page": "https://images.nasa.gov/details/PIA06191",
+   "title": "Enceladus Mosaic",
+   "frame": {}
+  },
+  "nasa:PIA06193": {
+   "url": "https://images-assets.nasa.gov/image/PIA06193/PIA06193~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/SSI",
+   "page": "https://images.nasa.gov/details/PIA06193",
+   "title": "The Greatest Saturn Portrait ...Yet",
+   "frame": {}
+  },
+  "nasa:PIA06422": {
+   "url": "https://images-assets.nasa.gov/image/PIA06422/PIA06422~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA06422",
+   "title": "Pretty in Pink",
+   "frame": {}
+  },
+  "nasa:PIA07740": {
+   "url": "https://images-assets.nasa.gov/image/PIA07740/PIA07740~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA07740",
+   "title": "Odd World",
+   "frame": {}
+  },
+  "nasa:PIA07774": {
+   "url": "https://images-assets.nasa.gov/image/PIA07774/PIA07774~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA07774",
+   "title": "Titan Halo",
+   "frame": {}
+  },
+  "nasa:PIA07807": {
+   "url": "https://images-assets.nasa.gov/image/PIA07807/PIA07807~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA07807",
+   "title": "Spokes Sighted Again!",
+   "frame": {}
+  },
+  "nasa:PIA08113": {
+   "url": "https://images-assets.nasa.gov/image/PIA08113/PIA08113~large.jpg",
+   "sec": 0,
+   "by": "ESA/NASA/JPL/University of Arizona",
+   "page": "https://images.nasa.gov/details/PIA08113",
+   "title": "Mercator Projection of Huygens View",
+   "frame": {},
+   "rights_ok_because": "No copyright or licence notice in NASA's record. NASA's caption says the camera (descent imager) was one of two instruments NASA supplied for ESA's probe; the University of Arizona belongs to its team."
+  },
+  "nasa:PIA08196": {
+   "url": "https://images-assets.nasa.gov/image/PIA08196/PIA08196~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA08196",
+   "title": "A Sight to Behold",
+   "frame": {}
+  },
+  "nasa:PIA08282": {
+   "url": "https://images-assets.nasa.gov/image/PIA08282/PIA08282~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA08282",
+   "title": "The Color of Darkness",
+   "frame": {}
+  },
+  "nasa:PIA08302": {
+   "url": "https://images-assets.nasa.gov/image/PIA08302/PIA08302~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA08302",
+   "title": "Spoke Sighting",
+   "frame": {}
+  },
+  "nasa:PIA08874": {
+   "url": "https://images-assets.nasa.gov/image/PIA08874/PIA08874~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA08874",
+   "title": "Faint Spokes",
+   "frame": {}
+  },
+  "nasa:PIA08955": {
+   "url": "https://images-assets.nasa.gov/image/PIA08955/PIA08955~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/SSI",
+   "page": "https://images.nasa.gov/details/PIA08955",
+   "title": "Spoke Set",
+   "frame": {}
+  },
+  "nasa:PIA08974": {
+   "url": "https://images-assets.nasa.gov/image/PIA08974/PIA08974~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA08974",
+   "title": "Band Becomes Bright",
+   "frame": {}
+  },
+  "nasa:PIA09235": {
+   "url": "https://images-assets.nasa.gov/image/PIA09235/PIA09235~large.jpg",
+   "sec": 0,
+   "by": "NASA/JHUAPL/SwRI",
+   "page": "https://images.nasa.gov/details/PIA09235",
+   "title": "On Approach: Jupiter and Io",
+   "frame": {},
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA09249": {
+   "url": "https://images-assets.nasa.gov/image/PIA09249/PIA09249~large.jpg",
+   "sec": 0,
+   "by": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest   Research Institute",
+   "page": "https://images.nasa.gov/details/PIA09249",
+   "title": "Jupiter Rings",
+   "frame": {},
+   "rights_ok_because": "No copyright or licence notice in NASA's record; the Southwest Research Institute belongs to the science team of this NASA mission and stands after NASA in the credit."
+  },
+  "nasa:PIA09653": {
+   "url": "https://images-assets.nasa.gov/image/PIA09653/PIA09653~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Univ. of Virginia",
+   "page": "https://images.nasa.gov/details/PIA09653",
+   "title": "Galaxy Evolution Explorer Spies Band of Stars",
+   "frame": {},
+   "rights_ok_because": "No copyright or licence notice in NASA's record; the University of Virginia belongs to the science team of this NASA mission and stands after NASA in the credit."
+  },
+  "nasa:PIA09833": {
+   "url": "https://images-assets.nasa.gov/image/PIA09833/PIA09833~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA09833",
+   "title": "A World of Questions",
+   "frame": {}
+  },
+  "nasa:PIA10181": {
+   "url": "https://images-assets.nasa.gov/image/PIA10181/PIA10181~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Harvard-Smithsonian CfA",
+   "page": "https://images.nasa.gov/details/PIA10181",
+   "title": "Young Stars in Their Baby Blanket of Dust",
+   "frame": {},
+   "rights_ok_because": "No copyright or licence notice in NASA's record; the Harvard-Smithsonian Center for Astrophysics belongs to the science team of this NASA mission and stands after NASA in the credit."
+  },
+  "nasa:PIA10748": {
+   "url": "https://images-assets.nasa.gov/image/PIA10748/PIA10748~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA10748",
+   "title": "Our Milky Way Gets a Makeover  Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA10953": {
+   "url": "https://images-assets.nasa.gov/image/PIA10953/PIA10953~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA10953",
+   "title": "70m Antenna at Goldstone, California",
+   "frame": {}
+  },
+  "nasa:PIA11688": {
+   "url": "https://images-assets.nasa.gov/image/PIA11688/PIA11688~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA11688",
+   "title": "Bursting at the Seams: the Geyser Basin of Enceladus",
+   "frame": {}
+  },
+  "nasa:PIA11690": {
+   "url": "https://images-assets.nasa.gov/image/PIA11690/PIA11690~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA11690",
+   "title": "Global View of Iapetus Dichotomy",
+   "frame": {}
+  },
+  "nasa:PIA12320": {
+   "url": "https://images-assets.nasa.gov/image/PIA12320/PIA12320~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA12320",
+   "title": "Enigmatic Titan",
+   "frame": {}
+  },
+  "nasa:PIA12570": {
+   "url": "https://images-assets.nasa.gov/image/PIA12570/PIA12570~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA12570",
+   "title": "Flying by the Death",
+   "frame": {}
+  },
+  "nasa:PIA12574": {
+   "url": "https://images-assets.nasa.gov/image/PIA12574/PIA12574~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA12574",
+   "title": "Mimas Three-Quarter Portrait",
+   "frame": {}
+  },
+  "nasa:PIA12726": {
+   "url": "https://images-assets.nasa.gov/image/PIA12726/PIA12726~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA12726",
+   "title": "Crescents Large and Small",
+   "frame": {}
+  },
+  "nasa:PIA12734": {
+   "url": "https://images-assets.nasa.gov/image/PIA12734/PIA12734~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA12734",
+   "title": "Light and Dark Tricks",
+   "frame": {}
+  },
+  "nasa:PIA13277": {
+   "url": "https://images-assets.nasa.gov/image/PIA13277/PIA13277~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA13277",
+   "title": "Tracks of a Giant",
+   "frame": {}
+  },
+  "nasa:PIA13321": {
+   "url": "https://images-assets.nasa.gov/image/PIA13321/PIA13321~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA13321",
+   "title": "Lifting the Runners",
+   "frame": {}
+  },
+  "nasa:PIA13892": {
+   "url": "https://images-assets.nasa.gov/image/PIA13892/PIA13892~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA13892",
+   "title": "Voyagers in the Heliosheath Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA13932": {
+   "url": "https://images-assets.nasa.gov/image/PIA13932/PIA13932~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA13932",
+   "title": "Stars Gather in Downtown Milky Way",
+   "frame": {}
+  },
+  "nasa:PIA13974": {
+   "url": "https://images-assets.nasa.gov/image/PIA13974/PIA13974~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/UCLA",
+   "page": "https://images.nasa.gov/details/PIA13974",
+   "title": "WISE Unveils a Treasure Trove of Beauty",
+   "frame": {}
+  },
+  "nasa:PIA14093": {
+   "url": "https://images-assets.nasa.gov/image/PIA14093/PIA14093~large.jpg",
+   "sec": 0,
+   "by": "NASA/GSFC/Solar Dynamics Observatory",
+   "page": "https://images.nasa.gov/details/PIA14093",
+   "title": "Lengthy Coronal Hole",
+   "frame": {},
+   "rights_ok_because": "SDO is NASA's own spacecraft and AIA and HMI are its instruments; no other owner is named."
+  },
+  "nasa:PIA14111": {
+   "url": "https://images-assets.nasa.gov/image/PIA14111/PIA14111~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA14111",
+   "title": "Model of Voyager Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA14113": {
+   "url": "https://images-assets.nasa.gov/image/PIA14113/PIA14113~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA14113",
+   "title": "Voyager Special Cargo: The Golden Record",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA14602": {
+   "url": "https://images-assets.nasa.gov/image/PIA14602/PIA14602~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA14602",
+   "title": "Hazy Orange Orb",
+   "frame": {}
+  },
+  "nasa:PIA14909": {
+   "url": "https://images-assets.nasa.gov/image/PIA14909/PIA14909~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/SSI",
+   "page": "https://images.nasa.gov/details/PIA14909",
+   "title": "Titan Up Front",
+   "frame": {}
+  },
+  "nasa:PIA14913": {
+   "url": "https://images-assets.nasa.gov/image/PIA14913/PIA14913~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA14913",
+   "title": "Orange and Blue Hazes",
+   "frame": {}
+  },
+  "nasa:PIA15173": {
+   "url": "https://images-assets.nasa.gov/image/PIA15173/PIA15173~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA15173",
+   "title": "Voyager 1 Encounters Stagnation Region Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA15176": {
+   "url": "https://images-assets.nasa.gov/image/PIA15176/PIA15176~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA15176",
+   "title": "Low-Energy Particles Leaking out of the Solar System Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA15177": {
+   "url": "https://images-assets.nasa.gov/image/PIA15177/PIA15177~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA15177",
+   "title": "Energetic Particles from Outside our Solar System Increase Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA15178": {
+   "url": "https://images-assets.nasa.gov/image/PIA15178/PIA15178~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA15178",
+   "title": "Magnetic Field Lines Intensifying Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA16482": {
+   "url": "https://images-assets.nasa.gov/image/PIA16482/PIA16482~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA16482",
+   "title": "The Sun Southern Wind Flows Northward Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA16485": {
+   "url": "https://images-assets.nasa.gov/image/PIA16485/PIA16485~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA16485",
+   "title": "Solar and Interstellar Magnetic Fields Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA16487": {
+   "url": "https://images-assets.nasa.gov/image/PIA16487/PIA16487~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/JHUAPL",
+   "page": "https://images.nasa.gov/details/PIA16487",
+   "title": "Low-Energy Charged Particle Instrument Assembly",
+   "frame": {}
+  },
+  "nasa:PIA16734": {
+   "url": "https://images-assets.nasa.gov/image/PIA16734/PIA16734~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA16734",
+   "title": "Magnetic Field Line Pile-Up Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA17016": {
+   "url": "https://images-assets.nasa.gov/image/PIA17016/PIA17016~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17016",
+   "title": "Asteroid Family Shattered Past Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA17033": {
+   "url": "https://images-assets.nasa.gov/image/PIA17033/PIA17033~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17033",
+   "title": "Voyagers in the Heliosheath Cropped",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA17035": {
+   "url": "https://images-assets.nasa.gov/image/PIA17035/PIA17035~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17035",
+   "title": "Mementos of Earth",
+   "frame": {
+    "crop": [
+     0.24,
+     0.76,
+     0.82,
+     1.0
+    ],
+    "fit": "cover"
+   }
+  },
+  "nasa:PIA17036": {
+   "url": "https://images-assets.nasa.gov/image/PIA17036/PIA17036~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17036",
+   "title": "Voyager the Explorer",
+   "frame": {
+    "lift": 1.35
+   },
+   "concept": true
+  },
+  "nasa:PIA17045": {
+   "url": "https://images-assets.nasa.gov/image/PIA17045/PIA17045~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/University of Iowa",
+   "page": "https://images.nasa.gov/details/PIA17045",
+   "title": "Voyager Captures Sounds of Interstellar Space",
+   "frame": {},
+   "rights_ok_because": "No copyright or licence notice in NASA's record; the University of Iowa belongs to the science team of this NASA mission and stands after NASA in the credit."
+  },
+  "nasa:PIA17046": {
+   "url": "https://images-assets.nasa.gov/image/PIA17046/PIA17046~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17046",
+   "title": "Voyager Goes Interstellar Artist Concept",
+   "frame": {
+    "crop": [
+     0,
+     0,
+     1,
+     0.86
+    ],
+    "fit": "pad"
+   },
+   "concept": true
+  },
+  "nasa:PIA17048": {
+   "url": "https://images-assets.nasa.gov/image/PIA17048/PIA17048~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17048",
+   "title": "One Voyager Out, One Voyager In Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA17049": {
+   "url": "https://images-assets.nasa.gov/image/PIA17049/PIA17049~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17049",
+   "title": "Voyager in Space Artist Concept",
+   "frame": {
+    "lift": 1.8
+   },
+   "concept": true
+  },
+  "nasa:PIA17157": {
+   "url": "https://images-assets.nasa.gov/image/PIA17157/PIA17157~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA17157",
+   "title": "Four Moons",
+   "frame": {}
+  },
+  "nasa:PIA17163": {
+   "url": "https://images-assets.nasa.gov/image/PIA17163/PIA17163~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA17163",
+   "title": "Titan Crescents",
+   "frame": {}
+  },
+  "nasa:PIA17177": {
+   "url": "https://images-assets.nasa.gov/image/PIA17177/PIA17177~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA17177",
+   "title": "Dusk in the South",
+   "frame": {}
+  },
+  "nasa:PIA17193": {
+   "url": "https://images-assets.nasa.gov/image/PIA17193/PIA17193~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA17193",
+   "title": "Farewell to Hyperion",
+   "frame": {}
+  },
+  "nasa:PIA17198": {
+   "url": "https://images-assets.nasa.gov/image/PIA17198/PIA17198~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/SSI",
+   "page": "https://images.nasa.gov/details/PIA17198",
+   "title": "Changing View of the Enceladus Plume",
+   "frame": {}
+  },
+  "nasa:PIA17218": {
+   "url": "https://images-assets.nasa.gov/image/PIA17218/PIA17218~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/SSI",
+   "page": "https://images.nasa.gov/details/PIA17218",
+   "title": "A Farewell to Saturn",
+   "frame": {
+    "lift": 2.2
+   }
+  },
+  "nasa:PIA17460": {
+   "url": "https://images-assets.nasa.gov/image/PIA17460/PIA17460~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17460",
+   "title": "Moving into Interstellar Space Artist Concept",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA17462": {
+   "url": "https://images-assets.nasa.gov/image/PIA17462/PIA17462~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17462",
+   "title": "Voyager 1 Entering Interstellar Space Artist Concept",
+   "frame": {
+    "lift": 1.35
+   },
+   "concept": true
+  },
+  "nasa:PIA17464": {
+   "url": "https://images-assets.nasa.gov/image/PIA17464/PIA17464~large.jpg",
+   "sec": 0,
+   "by": "NASA/KSC",
+   "page": "https://images.nasa.gov/details/PIA17464",
+   "title": "Voyager 1 Launch 1977",
+   "frame": {}
+  },
+  "nasa:PIA17669": {
+   "url": "https://images-assets.nasa.gov/image/PIA17669/PIA17669~large.jpg",
+   "sec": 0,
+   "by": "NASA/SDO/AIA",
+   "page": "https://images.nasa.gov/details/PIA17669",
+   "title": "Pulses from the Sun",
+   "frame": {},
+   "rights_ok_because": "SDO is NASA's own spacecraft and AIA and HMI are its instruments; no other owner is named."
+  },
+  "nasa:PIA17790": {
+   "url": "https://images-assets.nasa.gov/image/PIA17790/PIA17790~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17790",
+   "title": "Goldstone 70-Meter",
+   "frame": {}
+  },
+  "nasa:PIA17792": {
+   "url": "https://images-assets.nasa.gov/image/PIA17792/PIA17792~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17792",
+   "title": "Goldstone 70-m Antenna",
+   "frame": {
+    "lift": 1.5
+   }
+  },
+  "nasa:PIA17793": {
+   "url": "https://images-assets.nasa.gov/image/PIA17793/PIA17793~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA17793",
+   "title": "Dawn in the Apollo Valley",
+   "frame": {}
+  },
+  "nasa:PIA18033": {
+   "url": "https://images-assets.nasa.gov/image/PIA18033/PIA18033~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/PIA18033",
+   "title": "Earth",
+   "frame": {}
+  },
+  "nasa:PIA18182": {
+   "url": "https://images-assets.nasa.gov/image/PIA18182/PIA18182~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA18182",
+   "title": "Uranus as seen by NASA Voyager 2",
+   "frame": {}
+  },
+  "nasa:PIA18271": {
+   "url": "https://images-assets.nasa.gov/image/PIA18271/PIA18271~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA18271",
+   "title": "Shepherd and Flock",
+   "frame": {}
+  },
+  "nasa:PIA18411": {
+   "url": "https://images-assets.nasa.gov/image/PIA18411/PIA18411~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA18411",
+   "title": "Arrival and Departure at Phoebe",
+   "frame": {}
+  },
+  "nasa:PIA19048": {
+   "url": "https://images-assets.nasa.gov/image/PIA19048/PIA19048~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/SETI Institute",
+   "page": "https://images.nasa.gov/details/PIA19048",
+   "title": "Europa Stunning Surface",
+   "frame": {},
+   "rights_ok_because": "No copyright or licence notice in NASA's record; the SETI Institute belongs to the science team of this NASA mission and stands after NASA in the credit."
+  },
+  "nasa:PIA20016": {
+   "url": "https://images-assets.nasa.gov/image/PIA20016/PIA20016~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/University of Arizona/University of Idaho",
+   "page": "https://images.nasa.gov/details/PIA20016",
+   "title": "Peering Through Titan Haze",
+   "frame": {},
+   "rights_ok_because": "No copyright or licence notice in NASA's record; the University of Idaho belongs to the science team of this NASA mission and stands after NASA in the credit."
+  },
+  "nasa:PIA20118": {
+   "url": "https://images-assets.nasa.gov/image/PIA20118/PIA20118~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA20118",
+   "title": "NEOWISE View of Comet Christensen",
+   "frame": {}
+  },
+  "nasa:PIA20523": {
+   "url": "https://images-assets.nasa.gov/image/PIA20523/PIA20523~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA20523",
+   "title": "The Big One",
+   "frame": {}
+  },
+  "nasa:PIA20527": {
+   "url": "https://images-assets.nasa.gov/image/PIA20527/PIA20527~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA20527",
+   "title": "Dark Chasm",
+   "frame": {}
+  },
+  "nasa:PIA21114": {
+   "url": "https://images-assets.nasa.gov/image/PIA21114/PIA21114~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21114",
+   "title": "Goldstone Tracking the Echo Satelloon.",
+   "frame": {}
+  },
+  "nasa:PIA21118": {
+   "url": "https://images-assets.nasa.gov/image/PIA21118/PIA21118~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21118",
+   "title": "A Snowy Entrance",
+   "frame": {}
+  },
+  "nasa:PIA21120": {
+   "url": "https://images-assets.nasa.gov/image/PIA21120/PIA21120~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21120",
+   "title": "Mission Control, 1964",
+   "frame": {}
+  },
+  "nasa:PIA21122": {
+   "url": "https://images-assets.nasa.gov/image/PIA21122/PIA21122~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21122",
+   "title": "Voyager First Science Meeting",
+   "frame": {}
+  },
+  "nasa:PIA21476": {
+   "url": "https://images-assets.nasa.gov/image/PIA21476/PIA21476~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/KSC",
+   "page": "https://images.nasa.gov/details/PIA21476",
+   "title": "Voyager Proof Test Model and Cleanroom",
+   "frame": {}
+  },
+  "nasa:PIA21477": {
+   "url": "https://images-assets.nasa.gov/image/PIA21477/PIA21477~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/KSC",
+   "page": "https://images.nasa.gov/details/PIA21477",
+   "title": "Voyager Proof Test Model",
+   "frame": {}
+  },
+  "nasa:PIA21479": {
+   "url": "https://images-assets.nasa.gov/image/PIA21479/PIA21479~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21479",
+   "title": "Voyager: Antenna Dish Construction",
+   "frame": {}
+  },
+  "nasa:PIA21480": {
+   "url": "https://images-assets.nasa.gov/image/PIA21480/PIA21480~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21480",
+   "title": "Voyager: Antenna Dish Construction",
+   "frame": {}
+  },
+  "nasa:PIA21624": {
+   "url": "https://images-assets.nasa.gov/image/PIA21624/PIA21624~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/SSI",
+   "page": "https://images.nasa.gov/details/PIA21624",
+   "title": "Two Titans",
+   "frame": {}
+  },
+  "nasa:PIA21627": {
+   "url": "https://images-assets.nasa.gov/image/PIA21627/PIA21627~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/SSI",
+   "page": "https://images.nasa.gov/details/PIA21627",
+   "title": "Staggering Structure",
+   "frame": {}
+  },
+  "nasa:PIA21628": {
+   "url": "https://images-assets.nasa.gov/image/PIA21628/PIA21628~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/SSI",
+   "page": "https://images.nasa.gov/details/PIA21628",
+   "title": "Colorful Structure at Fine Scales",
+   "frame": {}
+  },
+  "nasa:PIA21726": {
+   "url": "https://images-assets.nasa.gov/image/PIA21726/PIA21726~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21726",
+   "title": "Voyager 2 Flight Hardware",
+   "frame": {}
+  },
+  "nasa:PIA21727": {
+   "url": "https://images-assets.nasa.gov/image/PIA21727/PIA21727~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/KSC",
+   "page": "https://images.nasa.gov/details/PIA21727",
+   "title": "Voyager 2 in Launch Vehicle",
+   "frame": {}
+  },
+  "nasa:PIA21728": {
+   "url": "https://images-assets.nasa.gov/image/PIA21728/PIA21728~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21728",
+   "title": "Voyager 2 Encapsulation",
+   "frame": {}
+  },
+  "nasa:PIA21730": {
+   "url": "https://images-assets.nasa.gov/image/PIA21730/PIA21730~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/KSC",
+   "page": "https://images.nasa.gov/details/PIA21730",
+   "title": "Voyager Development Test Model",
+   "frame": {}
+  },
+  "nasa:PIA21731": {
+   "url": "https://images-assets.nasa.gov/image/PIA21731/PIA21731~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/KSC",
+   "page": "https://images.nasa.gov/details/PIA21731",
+   "title": "Voyager Development Test Model",
+   "frame": {}
+  },
+  "nasa:PIA21733": {
+   "url": "https://images-assets.nasa.gov/image/PIA21733/PIA21733~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21733",
+   "title": "Voyager: Vibration Acoustics and Pyro Shock Testing",
+   "frame": {}
+  },
+  "nasa:PIA21734": {
+   "url": "https://images-assets.nasa.gov/image/PIA21734/PIA21734~large.jpg",
+   "sec": 0,
+   "by": "NASA/ASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21734",
+   "title": "Voyager Test Model Configuration",
+   "frame": {},
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA21735": {
+   "url": "https://images-assets.nasa.gov/image/PIA21735/PIA21735~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21735",
+   "title": "Voyager Test Model Configuration",
+   "frame": {}
+  },
+  "nasa:PIA21736": {
+   "url": "https://images-assets.nasa.gov/image/PIA21736/PIA21736~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21736",
+   "title": "Voyager 2 Testing",
+   "frame": {}
+  },
+  "nasa:PIA21738": {
+   "url": "https://images-assets.nasa.gov/image/PIA21738/PIA21738~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21738",
+   "title": "Voyager in Florida",
+   "frame": {}
+  },
+  "nasa:PIA21739": {
+   "url": "https://images-assets.nasa.gov/image/PIA21739/PIA21739~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/KSC",
+   "page": "https://images.nasa.gov/details/PIA21739",
+   "title": "Voyager 1's Launch Vehicle",
+   "frame": {}
+  },
+  "nasa:PIA21740": {
+   "url": "https://images-assets.nasa.gov/image/PIA21740/PIA21740~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21740",
+   "title": "Voyager 1's Launch Vehicle",
+   "frame": {}
+  },
+  "nasa:PIA21741": {
+   "url": "https://images-assets.nasa.gov/image/PIA21741/PIA21741~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21741",
+   "title": "Voyager: Preparing the Golden Record",
+   "frame": {}
+  },
+  "nasa:PIA21742": {
+   "url": "https://images-assets.nasa.gov/image/PIA21742/PIA21742~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21742",
+   "title": "Voyager 2 Preparing for Launch",
+   "frame": {}
+  },
+  "nasa:PIA21743": {
+   "url": "https://images-assets.nasa.gov/image/PIA21743/PIA21743~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/KSC",
+   "page": "https://images.nasa.gov/details/PIA21743",
+   "title": "Voyager 2 Encapsulation",
+   "frame": {}
+  },
+  "nasa:PIA21744": {
+   "url": "https://images-assets.nasa.gov/image/PIA21744/PIA21744~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21744",
+   "title": "Voyager 2 Launch",
+   "frame": {}
+  },
+  "nasa:PIA21745": {
+   "url": "https://images-assets.nasa.gov/image/PIA21745/PIA21745~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21745",
+   "title": "Voyager 2 Launch",
+   "frame": {}
+  },
+  "nasa:PIA21746": {
+   "url": "https://images-assets.nasa.gov/image/PIA21746/PIA21746~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/KSC",
+   "page": "https://images.nasa.gov/details/PIA21746",
+   "title": "Voyager 1 Launch",
+   "frame": {}
+  },
+  "nasa:PIA21747": {
+   "url": "https://images-assets.nasa.gov/image/PIA21747/PIA21747~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/KSC",
+   "page": "https://images.nasa.gov/details/PIA21747",
+   "title": "Voyager 1 Launch",
+   "frame": {}
+  },
+  "nasa:PIA21839": {
+   "url": "https://images-assets.nasa.gov/image/PIA21839/PIA21839~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA21839",
+   "title": "Voyager in Deep Space (Artist Concept)",
+   "frame": {
+    "lift": 1.35
+   },
+   "concept": true
+  },
+  "nasa:PIA22474": {
+   "url": "https://images-assets.nasa.gov/image/PIA22474/PIA22474~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/SwRI/JunoCam",
+   "page": "https://images.nasa.gov/details/PIA22474",
+   "title": "Artist's Concept of Jupiter Lightning",
+   "frame": {},
+   "concept": true,
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA22566": {
+   "url": "https://images-assets.nasa.gov/image/PIA22566/PIA22566~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22566",
+   "title": "Voyager Probes Heliosphere Chart",
+   "frame": {},
+   "concept": true,
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA22835": {
+   "url": "https://images-assets.nasa.gov/image/PIA22835/PIA22835~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22835",
+   "title": "Two Interstellar Travelers",
+   "frame": {
+    "focus": [
+     0.55,
+     0.5
+    ]
+   },
+   "concept": true,
+   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker."
+  },
+  "nasa:PIA22915": {
+   "url": "https://images-assets.nasa.gov/image/PIA22915/PIA22915~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22915",
+   "title": "Voyager 2 Spacecraft Instruments",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA23166": {
+   "url": "https://images-assets.nasa.gov/image/PIA23166/PIA23166~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech/University of Arizona",
+   "page": "https://images.nasa.gov/details/PIA23166",
+   "title": "Europa's Rhadamanthys Linea",
+   "frame": {
+    "crop": [
+     0.12,
+     0.08,
+     0.92,
+     0.8
+    ]
+   }
+  },
+  "nasa:PIA23172": {
+   "url": "https://images-assets.nasa.gov/image/PIA23172/PIA23172~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA23172",
+   "title": "Titan's Rimmed Lakes (Artist's Concept)",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA23214": {
+   "url": "https://images-assets.nasa.gov/image/PIA23214/PIA23214~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA23214",
+   "title": "NASA's Deep Space Network Goldstone Complex",
+   "frame": {}
+  },
+  "nasa:PIA23310": {
+   "url": "https://images-assets.nasa.gov/image/PIA23310/PIA23310~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA23310",
+   "title": "Mariner 1 in JPL's Spacecraft Assembly Facility",
+   "frame": {}
+  },
+  "nasa:PIA23645": {
+   "url": "https://images-assets.nasa.gov/image/PIA23645/PIA23645~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA23645",
+   "title": "Pale Blue Dot Revisited",
+   "frame": {},
+   "rights_ok_because": "The caption names Kevin M. Gill, an engineer at NASA's JPL, who made it for JPL; the credit is NASA/JPL-Caltech."
+  },
+  "nasa:PIA23681": {
+   "url": "https://images-assets.nasa.gov/image/PIA23681/PIA23681~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA23681",
+   "title": "Voyager 1 Perspective for Family Portrait",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA23795": {
+   "url": "https://images-assets.nasa.gov/image/PIA23795/PIA23795~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA23795",
+   "title": "Inside a Big Dish",
+   "frame": {}
+  },
+  "nasa:PIA23796": {
+   "url": "https://images-assets.nasa.gov/image/PIA23796/PIA23796~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA23796",
+   "title": "Swinging the Cone Into Place",
+   "frame": {}
+  },
+  "nasa:PIA23797": {
+   "url": "https://images-assets.nasa.gov/image/PIA23797/PIA23797~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA23797",
+   "title": "A Big Crane for a Big Dish",
+   "frame": {}
+  },
+  "nasa:PIA24163": {
+   "url": "https://images-assets.nasa.gov/image/PIA24163/PIA24163~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA24163",
+   "title": "New All-in-One Antenna for the Deep Space Network",
+   "frame": {}
+  },
+  "nasa:PIA25136": {
+   "url": "https://images-assets.nasa.gov/image/PIA25136/PIA25136~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA25136",
+   "title": "A New Antenna for NASA's Deep Space Network",
+   "frame": {}
+  },
+  "nasa:PIA25137": {
+   "url": "https://images-assets.nasa.gov/image/PIA25137/PIA25137~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA25137",
+   "title": "The Deep Space Network's New DSS-53 at Night",
+   "frame": {}
+  },
+  "nasa:PIA25782": {
+   "url": "https://images-assets.nasa.gov/image/PIA25782/PIA25782~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA25782",
+   "title": "Voyager's RTG",
+   "frame": {}
+  },
+  "nasa:PIA26150": {
+   "url": "https://images-assets.nasa.gov/image/PIA26150/PIA26150~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA26150",
+   "title": "The Goldstone Solar System Radar at Sunset",
+   "frame": {}
+  },
+  "nasa:PIA26275": {
+   "url": "https://images-assets.nasa.gov/image/PIA26275/PIA26275~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA26275",
+   "title": "Voyager Team Celebrates Engineering Data Return",
+   "frame": {}
+  },
+  "nasa:PIA26353": {
+   "url": "https://images-assets.nasa.gov/image/PIA26353/PIA26353~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA26353",
+   "title": "NASA's Voyager Probe Speeds Through Space (Artist's Concept)",
+   "frame": {},
+   "concept": true
+  },
+  "nasa:PIA26716": {
+   "url": "https://images-assets.nasa.gov/image/PIA26716/PIA26716~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA26716",
+   "title": "Goldstone’s 70-Meter Antenna Under the Stars",
+   "frame": {}
+  },
+  "nasa:PIA26717": {
+   "url": "https://images-assets.nasa.gov/image/PIA26717/PIA26717~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA26717",
+   "title": "Goldstone’s DSS-15 Antenna at Sunset",
+   "frame": {}
+  },
+  "nasa:PIA26718": {
+   "url": "https://images-assets.nasa.gov/image/PIA26718/PIA26718~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA26718",
+   "title": "Goldstone’s DSS-15 Antenna and the Milky Way",
+   "frame": {}
+  },
+  "nasa:PIA26719": {
+   "url": "https://images-assets.nasa.gov/image/PIA26719/PIA26719~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA26719",
+   "title": "A 34-meter Antenna at Goldstone",
+   "frame": {}
+  },
+  "nasa:S92-52043": {
+   "url": "https://images-assets.nasa.gov/image/S92-52043/S92-52043~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/S92-52043",
+   "title": "Galileo view of Moon orbiting the Earth taken from 3.9 million miles",
+   "frame": {}
+  },
+  "nasa:as17-148-22727": {
+   "url": "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/as17-148-22727",
+   "title": "View of the Earth seen by the Apollo 17 crew traveling toward the moon",
+   "frame": {
+    "grow": 1.3
+   }
+  },
+  "nasa:iss006e28068": {
+   "url": "https://images-assets.nasa.gov/image/iss006e28068/iss006e28068~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/iss006e28068",
+   "title": "Crew Earth Observations (CEO) taken during Expedition Six",
+   "frame": {}
+  },
+  "nasa:iss044e022791": {
+   "url": "https://images-assets.nasa.gov/image/iss044e022791/iss044e022791~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/iss044e022791",
+   "title": "Earth observations taken by Expedition 44 crewmember",
+   "frame": {}
+  },
+  "nasa:iss044e045215": {
+   "url": "https://images-assets.nasa.gov/image/iss044e045215/iss044e045215~large.jpg",
+   "sec": 0,
+   "by": "NASA/Kjell Lindgren",
+   "page": "https://images.nasa.gov/details/iss044e045215",
+   "title": "Milky Way time lapse",
+   "frame": {},
+   "rights_ok_because": "The credit is a NASA astronaut on the Space Station (Kjell Lindgren); no other owner is named."
+  },
+  "nasa:iss062e081621": {
+   "url": "https://images-assets.nasa.gov/image/iss062e081621/iss062e081621~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/iss062e081621",
+   "title": "iss062e081621",
+   "frame": {}
+  },
+  "nasa:iss063e058447": {
+   "url": "https://images-assets.nasa.gov/image/iss063e058447/iss063e058447~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/iss063e058447",
+   "title": "iss063e058447",
+   "frame": {}
+  },
+  "nasa:iss067e302248": {
+   "url": "https://images-assets.nasa.gov/image/iss067e302248/iss067e302248~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/iss067e302248",
+   "title": "iss067e302248",
+   "frame": {
+    "lift": 1.5
+   }
+  },
+  "nasa:iss069e054120": {
+   "url": "https://images-assets.nasa.gov/image/iss069e054120/iss069e054120~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/iss069e054120",
+   "title": "iss069e054120",
+   "frame": {}
+  },
+  "nasa:iss071e130759": {
+   "url": "https://images-assets.nasa.gov/image/iss071e130759/iss071e130759~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/iss071e130759",
+   "title": "iss071e130759",
+   "frame": {}
+  },
+  "nasa:iss072e340644": {
+   "url": "https://images-assets.nasa.gov/image/iss072e340644/iss072e340644~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/iss072e340644",
+   "title": "An orbital sunrise crowns Earth's horizon",
+   "frame": {
+    "lift": 1.35
+   }
+  },
+  "nasa:iss073e0516005": {
+   "url": "https://images-assets.nasa.gov/image/iss073e0516005/iss073e0516005~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/iss073e0516005",
+   "title": "The Milky Way appears above Earth's bright atmospheric glow",
+   "frame": {
+    "lift": 1.3
+   }
+  },
+  "nasa:iss073e0982679": {
+   "url": "https://images-assets.nasa.gov/image/iss073e0982679/iss073e0982679~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/iss073e0982679",
+   "title": "The Milky Way spans the night sky above a bright orange-yellow airglow",
+   "frame": {}
+  },
+  "nasa:iss073e0982783": {
+   "url": "https://images-assets.nasa.gov/image/iss073e0982783/iss073e0982783~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/iss073e0982783",
+   "title": "A red-yellow airglow blankets Earth as the last rays of an orbital sunset illuminate the atmosphere",
+   "frame": {}
+  },
+  "nasa:iss074e0521637": {
+   "url": "https://images-assets.nasa.gov/image/iss074e0521637/iss074e0521637~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/iss074e0521637",
+   "title": "The Milky Way rises above Earth's atmospheric glow",
+   "frame": {
+    "lift": 1.5
+   },
+   "rights_ok_because": "The credit is a NASA astronaut on the Space Station (Chris Williams); no other owner is named."
+  },
+  "pb:244188": {
+   "url": "https://cdn.pixabay.com/video/2024/12/01/244188_medium.mp4",
+   "sec": 8,
+   "by": "LisaOlivia",
+   "page": "https://pixabay.com/videos/id-244188/",
+   "title": "humpback whale, whale, marine mammal, underwater, ocean, sea, wildlife, nature, "
+  },
+  "nasa:s05-14-514": {
+   "url": "https://images-assets.nasa.gov/image/s05-14-514/s05-14-514~large.jpg",
+   "sec": 0,
+   "by": "NASA/JSC",
+   "page": "https://images.nasa.gov/details/s05-14-514",
+   "title": "Earth Observation of sun-glinted ocean and clouds",
+   "frame": {}
+  },
+  "nasa:sts066-103-027": {
+   "url": "https://images-assets.nasa.gov/image/sts066-103-027/sts066-103-027~large.jpg",
+   "sec": 0,
+   "by": "NASA",
+   "page": "https://images.nasa.gov/details/sts066-103-027",
+   "title": "Cape Canaveral, Florida as seen from STS-66 Atlantis",
+   "frame": {}
+  },
+  "nasa:PIA00013": {
+   "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79091/earth_voy_1977261.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://science.nasa.gov/earth/earth-observatory/a-voyager-far-from-home-79091/",
+   "title": "Crescent Earth and Moon",
+   "frame": {
+    "crop": [
+     0.28,
+     0,
+     0.72,
+     1
+    ],
+    "fit": "pad",
+    "lift": 1.2
+   }
+  },
+  "nasa:PIA06230": {
+   "url": "https://images-assets.nasa.gov/image/PIA06230/PIA06230~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA06230",
+   "title": "Cassini View of Titan: Natural Color Composite",
+   "frame": {}
+  }
+ },
+ "avoid": []
+}
