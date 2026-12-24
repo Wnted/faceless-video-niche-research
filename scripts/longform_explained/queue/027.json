@@ -435,8 +435,8 @@
      "visual2": "old camera",
      "clips": [
       "pb:5598",
-      "pb:108941",
-      "card:027-tiger"
+      "card:027-tiger",
+      "pb:108941"
      ]
     },
     {
@@ -490,8 +490,8 @@
      "visual2": "oxford museum",
      "clips": [
       "pb:19314",
-      "pb:29389",
-      "card:027-bird"
+      "card:027-bird",
+      "pb:29389"
      ],
      "hook_clips": [
       "pb:2265"
@@ -503,8 +503,8 @@
      "visual2": "lead shot pellets",
      "clips": [
       "pb:118729",
-      "pb:6282",
-      "card:027-shot"
+      "card:027-shot",
+      "pb:6282"
      ]
     },
     {
