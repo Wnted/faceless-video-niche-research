@@ -11,7 +11,6 @@
   "Chihuahua Desert Mexico from orbit": [
    "nasa:sts077-707-097",
    "pb:301757",
-   "pb:65781",
    "nasa:iss070e006918"
   ],
   "Allende meteorite pieces NASA Ames": [
@@ -31,8 +30,7 @@
    "nasa:iss074e0208832",
    "nasa:PIA03490",
    "pb:262187",
-   "pb:86259",
-   "nasa:PIA03212"
+   "pb:86259"
   ],
   "Solar System planets NASA montage": [
    "nasa:PIA03153",
@@ -145,8 +143,7 @@
    "nasa:iss074e0791011",
    "nasa:iss074e0362030",
    "nasa:PIA10118",
-   "nasa:PIA12210",
-   "nasa:PIA21090"
+   "nasa:PIA12210"
   ],
   "Jupiter portrait NASA": [
    "nasa:PIA02873",
@@ -218,7 +215,6 @@
    "nasa:PIA22661"
   ],
   "Fire catching on the Sun NASA": [
-   "pb:286668",
    "pb:24414",
    "pb:92956",
    "nasa:GSFC_20171208_Archive_e001137",
@@ -269,8 +265,7 @@
   "Restless young star NASA concept": [
    "nasa:PIA20690",
    "nasa:PIA21473",
-   "nasa:PIA08626",
-   "nasa:PIA26301"
+   "nasa:PIA08626"
   ],
   "Kappa Ceti night sky": [
    "pb:183279",
@@ -314,9 +309,7 @@
   ],
   "Solar wind leaving the Sun NASA SOHO": [
    "nasa:GSFC_20171208_Archive_e000972",
-   "nasa:GSFC_20171208_Archive_e000975",
-   "nasa:GSFC_20171208_Archive_e000977",
-   "nasa:GSFC_20171208_Archive_e000973"
+   "nasa:GSFC_20171208_Archive_e000975"
   ],
   "Quieter Sun NASA SDO": [
    "nasa:PIA21211",
@@ -332,7 +325,6 @@
    "nasa:PIA21582"
   ],
   "Frozen Earth sea ice NASA": [
-   "pb:37304",
    "pb:11186",
    "nasa:GSFC_20171208_Archive_e001711",
    "nasa:GSFC_20171208_Archive_e000643",
@@ -462,8 +454,7 @@
    "pb:128773",
    "pb:34507",
    "pb:306155",
-   "pb:128887",
-   "nasa:PIA26301"
+   "pb:128887"
   ],
   "Galileo at his desk Florence": [
    "pb:107189",
@@ -474,7 +465,6 @@
   ],
   "Turning Sun with spots NASA": [
    "nasa:GSFC_20171208_Archive_e000923",
-   "nasa:PIA26301",
    "nasa:PIA21783"
   ],
   "Galileo drawing sunspots by daylight": [
@@ -561,8 +551,8 @@
    "pb:909"
   ],
   "Silent space over Earth": [
-   "nasa:iss066e144602",
    "nasa:iss071e439624",
+   "nasa:iss041e067595",
    "pb:133840",
    "pb:909"
   ],
@@ -722,7 +712,6 @@
    "pb:388064",
    "pb:74888",
    "pb:206895",
-   "pb:206896",
    "pb:217514",
    "pb:101975"
   ],
@@ -802,7 +791,7 @@
    "pb:44699",
    "pb:61277",
    "pb:29316",
-   "nasa:PIA22196"
+   "nasa:GSFC_20171208_Archive_e001245"
   ],
   "Arcturus over the hedge": [
    "pb:6962",
@@ -812,7 +801,7 @@
   ],
   "Red giant neighborhood NASA Herschel": [
    "nasa:PIA22352",
-   "nasa:PIA22196",
+   "nasa:GSFC_20171208_Archive_e000790",
    "pb:191253"
   ],
   "Pluto and Neptune at the edge NASA": [
@@ -824,7 +813,6 @@
   "Titan moon of Saturn NASA Cassini": [
    "nasa:PIA09034",
    "nasa:PIA14909",
-   "nasa:PIA08114",
    "nasa:PIA20016",
    "nasa:PIA08113"
   ],
@@ -841,7 +829,7 @@
   ],
   "Red giant pulling NASA concept": [
    "nasa:PIA22352",
-   "nasa:PIA22196",
+   "nasa:PIA21207",
    "pb:191253"
   ],
   "Tides and coast from orbit": [
@@ -897,7 +885,7 @@
   "Red giant at its largest NASA concept": [
    "nasa:PIA22352",
    "nasa:PIA22350",
-   "nasa:PIA22196",
+   "nasa:PIA21783",
    "pb:191253"
   ],
   "Helium fire inside NASA": [
@@ -926,7 +914,7 @@
   "Pulsing old star NASA": [
    "nasa:PIA17552",
    "nasa:GSFC_20171208_Archive_e001840",
-   "nasa:PIA22196"
+   "nasa:PIA18143"
   ],
   "Mira in the constellation of the whale": [
    "nasa:PIA09961",
@@ -948,7 +936,6 @@
   "Uncovered heart of a star NASA Hubble": [
    "nasa:GSFC_20171208_Archive_e000210",
    "nasa:PIA14442",
-   "pb:37304",
    "pb:11186",
    "nasa:GSFC_20171208_Archive_e001840",
    "nasa:PIA03294"
@@ -1142,7 +1129,6 @@
   ],
   "He did it day after day. The spots": [
    "nasa:GSFC_20171208_Archive_e000923",
-   "nasa:PIA26301",
    "nasa:PIA21783"
   ],
   "What he had, at the end of that time": [
@@ -1185,7 +1171,6 @@
   ],
   "In the garden the shadows are long": [
    "pb:217514",
-   "pb:206896",
    "pb:101975"
   ],
   "It is a hundred thousand years old, that warmth": [
@@ -1284,13 +1269,6 @@
    "page": "https://pixabay.com/videos/id-301757/",
    "title": "meteor, shooting star, night sky, starfield, Milky Way, galaxy, space, astronomy, meteor shower, light trail, "
   },
-  "pb:65781": {
-   "url": "https://cdn.pixabay.com/video/2021/02/20/65781-515412168_medium.mp4",
-   "sec": 8,
-   "by": "Visual_Laurence",
-   "page": "https://pixabay.com/videos/id-65781/",
-   "title": "stars, meteor shower, night, sky, space, meteorite, animated, overlay"
-  },
   "nasa:iss070e006918": {
    "url": "https://images-assets.nasa.gov/image/iss070e006918/iss070e006918~large.jpg",
    "sec": 0,
@@ -1368,14 +1346,6 @@
    "page": "https://images.nasa.gov/details/PIA03490",
    "title": "Meteor Crater, AZ",
    "rights_ok_because": "ASTER is an instrument on NASA's Terra spacecraft, run together with Japan's agencies, and NASA publishes the picture with NASA first in the credit. No copyright or licence notice in NASA's record.",
-   "frame": {}
-  },
-  "nasa:PIA03212": {
-   "url": "https://images-assets.nasa.gov/image/PIA03212/PIA03212~large.jpg",
-   "sec": 0,
-   "by": "NASA/JPL",
-   "page": "https://images.nasa.gov/details/PIA03212",
-   "title": "Barringer Meteor Crater, Arizona",
    "frame": {}
   },
   "nasa:PIA03153": {
@@ -1913,18 +1883,10 @@
    "concept": true,
    "frame": {}
   },
-  "nasa:PIA21090": {
-   "url": "https://images-assets.nasa.gov/image/PIA21090/PIA21090~large.jpg",
-   "sec": 0,
-   "by": "NASA/JPL-Caltech",
-   "page": "https://images.nasa.gov/details/PIA21090",
-   "title": "Young Star HD 141569",
-   "frame": {}
-  },
   "nasa:PIA02873": {
    "url": "https://images-assets.nasa.gov/image/PIA02873/PIA02873~orig.jpg",
    "sec": 0,
-   "by": "NASA/JPL/University of Arizona",
+   "by": "NASA/JPL/Univ. of Ariz.",
    "page": "https://images.nasa.gov/details/PIA02873",
    "title": "High Resolution Globe of Jupiter",
    "frame": {
@@ -2039,7 +2001,7 @@
   "nasa:PIA05989": {
    "url": "https://images-assets.nasa.gov/image/PIA05989/PIA05989~large.jpg",
    "sec": 0,
-   "by": "NASA/JPL-Caltech/University of Wisconsin",
+   "by": "NASA/JPL-Caltech/Univ. of Wisconsin",
    "page": "https://images.nasa.gov/details/PIA05989",
    "title": "Stellar Jewels Shine in New Spitzer Image",
    "rights_ok_because": "No copyright or licence notice in NASA's record; the university or institute belongs to the science team of this NASA mission and stands after NASA in the credit.",
@@ -2233,13 +2195,6 @@
     "lift": 1.8
    },
    "rights_ok_because": "SDO is NASA's own spacecraft and AIA and HMI are its instruments; no other owner is named."
-  },
-  "pb:286668": {
-   "url": "https://cdn.pixabay.com/video/2025/06/19/286668_medium.mp4",
-   "sec": 16,
-   "by": "Matias_Luge",
-   "page": "https://pixabay.com/videos/id-286668/",
-   "title": "flame, fire, kindling, firewood, fire starter, wood, tinder, ignition, burning, flickering, night, darkness, b"
   },
   "pb:24414": {
    "url": "https://cdn.pixabay.com/video/2019/06/14/24414-342401520_medium.mp4",
@@ -2512,14 +2467,6 @@
    "concept": true,
    "frame": {}
   },
-  "nasa:PIA26301": {
-   "url": "https://images-assets.nasa.gov/image/PIA26301/PIA26301~large.jpg",
-   "sec": 0,
-   "by": "NASA/JPL-Caltech/SSI",
-   "page": "https://images.nasa.gov/details/PIA26301",
-   "title": "Perseverance Views Sunspots",
-   "frame": {}
-  },
   "pb:183279": {
    "url": "https://cdn.pixabay.com/video/2023/10/02/183279-870457579_medium.mp4",
    "sec": 10,
@@ -2774,24 +2721,6 @@
    "title": "Halo CME",
    "frame": {}
   },
-  "nasa:GSFC_20171208_Archive_e000977": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000977/GSFC_20171208_Archive_e000977~large.jpg",
-   "sec": 0,
-   "by": "ESA/NASA/SOHO",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000977",
-   "title": "Twisted Fields",
-   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker.",
-   "frame": {}
-  },
-  "nasa:GSFC_20171208_Archive_e000973": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000973/GSFC_20171208_Archive_e000973~orig.png",
-   "sec": 0,
-   "by": "NASA/GSFC/STEREO",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000973",
-   "title": "STEREO's View",
-   "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker.",
-   "frame": {}
-  },
   "nasa:PIA21211": {
    "url": "https://images-assets.nasa.gov/image/PIA21211/PIA21211~large.jpg",
    "sec": 0,
@@ -2858,13 +2787,6 @@
     "fit": "pad"
    }
   },
-  "pb:37304": {
-   "url": "https://cdn.pixabay.com/video/2020/04/26/37304-413555901_medium.mp4",
-   "sec": 12,
-   "by": "HazarMan",
-   "page": "https://pixabay.com/videos/id-37304/",
-   "title": "open book, book, reading, study, education, knowledge, question mark, curiosity, question, lamp, lampshade, wo"
-  },
   "pb:11186": {
    "url": "https://cdn.pixabay.com/video/2017/08/06/11186-228573647_medium.mp4",
    "sec": 11,
@@ -2884,7 +2806,7 @@
   "nasa:GSFC_20171208_Archive_e000643": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000643/GSFC_20171208_Archive_e000643~large.jpg",
    "sec": 0,
-   "by": "NASA/GSFC/Jeff Schmaltz/MODIS Land Rapid Response Team",
+   "by": "NASA/GSFC/Jeff Schmaltz",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000643",
    "title": "Sea ice in the Greenland Sea",
    "rights_ok_because": "Satellite picture credited NASA/GSFC/Jeff Schmaltz/MODIS Land Rapid Response Team, a team of NASA Goddard. No copyright or licence notice in NASA's record.",
@@ -2975,7 +2897,7 @@
   "nasa:GSFC_20171208_Archive_e001386": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001386/GSFC_20171208_Archive_e001386~large.jpg",
    "sec": 0,
-   "by": "NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring",
+   "by": "NASA/NOAA/Norman Kuring",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001386",
    "title": "Most Amazing High Definition Image of Earth - Blue Marble 2012",
    "rights_ok_because": "NASA's record credits NASA/NOAA and Norman Kuring of NASA Goddard; Suomi NPP is the satellite. No copyright or licence notice.",
@@ -3251,7 +3173,7 @@
   "nasa:PIA04379": {
    "url": "https://images-assets.nasa.gov/image/PIA04379/PIA04379~large.jpg",
    "sec": 0,
-   "by": "NASA/GSFC/LaRC/JPL, MISR Team",
+   "by": "NASA/GSFC/LaRC/JPL MISR",
    "page": "https://images.nasa.gov/details/PIA04379",
    "title": "Drought in the Black Hills",
    "rights_ok_because": "Read by hand: the words the check stopped at name a spacecraft, an instrument, a mission team or an institute of the mission, not an outside maker.",
@@ -3710,14 +3632,6 @@
    "by": "Vimeo-Free-Videos",
    "page": "https://pixabay.com/videos/id-909/",
    "title": "church, historic, architecture, Spain, village, bell tower, tile roof, exterior, interior, altar, religious ar"
-  },
-  "nasa:iss066e144602": {
-   "url": "https://images-assets.nasa.gov/image/iss066e144602/iss066e144602~large.jpg",
-   "sec": 0,
-   "by": "NASA/JSC",
-   "page": "https://images.nasa.gov/details/iss066e144602",
-   "title": "iss066e144602",
-   "frame": {}
   },
   "nasa:PIA18170": {
    "url": "https://images-assets.nasa.gov/image/PIA18170/PIA18170~large.jpg",
@@ -4316,13 +4230,6 @@
    "page": "https://pixabay.com/videos/id-206895/",
    "title": "brick, brick-wall, masonry, wall, texture, background, sunlight, sun-shadow, dappled-light, shadow, red, brown"
   },
-  "pb:206896": {
-   "url": "https://cdn.pixabay.com/video/2024/04/04/206896_medium.mp4",
-   "sec": 18,
-   "by": "Mohamed_hassan",
-   "page": "https://pixabay.com/videos/id-206896/",
-   "title": "brick wall, sunlight, shadow, leaf shadow, dappled light, beautiful wallpaper, brick, masonry, wall texture, s"
-  },
   "nasa:PIA00577": {
    "url": "https://images-assets.nasa.gov/image/PIA00577/PIA00577~large.jpg",
    "sec": 0,
@@ -4719,7 +4626,7 @@
   "nasa:PIA09034": {
    "url": "https://images-assets.nasa.gov/image/PIA09034/PIA09034~large.jpg",
    "sec": 0,
-   "by": "NASA/JPL/University of Arizona",
+   "by": "NASA/JPL/Univ. of Ariz.",
    "page": "https://images.nasa.gov/details/PIA09034",
    "title": "Exposing Titan Surface",
    "frame": {}
@@ -4732,18 +4639,10 @@
    "title": "Titan Up Front",
    "frame": {}
   },
-  "nasa:PIA08114": {
-   "url": "https://images-assets.nasa.gov/image/PIA08114/PIA08114~large.jpg",
-   "sec": 0,
-   "by": "ESA/NASA/JPL/University of Arizona",
-   "page": "https://images.nasa.gov/details/PIA08114",
-   "title": "Fish-eye View of Titan Surface",
-   "frame": {}
-  },
   "nasa:PIA20016": {
    "url": "https://images-assets.nasa.gov/image/PIA20016/PIA20016~large.jpg",
    "sec": 0,
-   "by": "NASA/JPL/University of Arizona/University of Idaho",
+   "by": "NASA/JPL/Univ. of Ariz./Idaho",
    "page": "https://images.nasa.gov/details/PIA20016",
    "title": "Peering Through Titan Haze",
    "frame": {},
@@ -4977,7 +4876,7 @@
   "nasa:GSFC_20171208_Archive_e001132": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001132/GSFC_20171208_Archive_e001132~orig.png",
    "sec": 0,
-   "by": "NASA/IRIS/Goddard Space Flight Center",
+   "by": "NASA/GSFC/IRIS",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001132",
    "title": "NASA's Best-Observed X-Class Flare of All Time",
    "rights_ok_because": "SDO is NASA's own spacecraft and AIA and HMI are its instruments; no other owner is named.",
