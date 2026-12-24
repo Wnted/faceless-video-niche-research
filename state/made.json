@@ -373,5 +373,27 @@
    "first_clip": null
   },
   "created": "2026-12-24T02:56:24.004348+00:00"
+ },
+ {
+  "ep": 22,
+  "title": "Guess it from the emojis \u2705",
+  "arms": {
+   "hook": "Guess it from the emojis",
+   "voice": "af_bella",
+   "count": "4",
+   "music": "bed",
+   "hook_style": "challenge",
+   "end_cta": "off",
+   "format": "emoji"
+  },
+  "fp": {
+   "title_pattern": "emoji guess it|L1",
+   "hook_layout": "Guess it from the emojis|challenge",
+   "caption_look": "emoji",
+   "voice": "af_bella",
+   "theme_format": "grape",
+   "first_clip": null
+  },
+  "created": "2026-12-24T17:29:55.880263+00:00"
  }
 ]

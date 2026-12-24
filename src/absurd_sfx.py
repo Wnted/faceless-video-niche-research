@@ -53,13 +53,19 @@ def snore(): d = 1.1; t = t_(d); return band(noise(d, 9), 90, 700) * (.55 + .45 
 def coins(): r = rng(10); return at([(.09 * k + r.uniform(0, .02), .8 * modal((3100 + 260 * k, 5200 + 300 * k, 7900), (.16, .10, .05), (1, .6, .3), .4)) for k in range(5)], .9)
 def steps(): return at([(.17 * k, .7 * thud()[:int(.12 * SR)] * adsr(int(.12 * SR), .003, .09, 0, .02)) for k in range(7)], 1.3)
 def shiver(): r = rng(11); return at([(.055 * k, modal((1900, 2700, 4300), (.012, .009, .006), (1, .6, .3), .04)) for k in range(13)], .8)
+def whip(): d = .20; x = np.linspace(0, 1, int(SR * d)); return band(noise(d, 14), 500, 9000) * np.sin(np.pi * x ** 1.8) ** 2 + .4 * band(noise(d, 15), 150, 900) * np.sin(np.pi * x) ** 2
+def slam(): d = .9; t = t_(d); return 1.2 * sweep_sine(115, 32, d, 9) * np.exp(-t * 5) + .9 * band(noise(d, 16), 80, 2600) * np.exp(-t * 20) + .25 * band(noise(d, 17), 1500, 7000) * np.exp(-t * 45)
+def splat(): d = .5; t = t_(d); return band(noise(d, 18), 200, 3200) * np.exp(-t * 16) + .8 * glide(lambda x: 420 - 330 * x ** .5, d) * np.exp(-t * 11) + .3 * band(noise(d, 19), 900, 3000) * (np.sin(2 * np.pi * 21 * t) > .3) * np.exp(-t * 7)
+def zip_up(): d = .26; return glide(lambda x: 320 + 1500 * x ** 1.6, d, ((1, 1), (2, .3))) * np.clip(np.minimum(t_(d) / .01, (d - t_(d)) / .05), 0, 1)
+def squeak(): d = .22; return glide(lambda x: 900 + 650 * math.sin(math.pi * x), d, ((1, 1), (2, .5), (3, .25))) * np.clip(np.minimum(t_(d) / .01, (d - t_(d)) / .06), 0, 1)
+def tapestop(): d = .38; return glide(lambda x: 520 * (1 - x) ** 1.7 + 25, d, ((1, 1), (2, .6), (3, .5), (4, .3), (5, .25))) * np.clip((d - t_(d)) / .05, 0, 1)
 def quack_horn():
     """Two sad notes for a joke that ends badly."""
     n = lambda f, d: band(glide(lambda x: f * (1 - .06 * x) + 5 * math.sin(34 * x * d), d, tuple((h, 1 / h) for h in range(1, 12))), 180, 1500) * np.clip(np.minimum(t_(d) / .03, (d - t_(d)) / .12), 0, 1)
     return at([(0, n(233, .30)), (.36, n(174, .85))], 1.3)
 
 
-NAMES = ("boing", "rise", "fall", "thud", "switch", "register", "bell", "cluck", "squawk", "rooster", "meow", "bark", "moo", "quack", "drill", "horn", "splash", "slurp", "bubbles", "creak", "powerdown", "typing", "snore", "coins", "steps", "shiver", "quack_horn")
+NAMES = ("boing", "rise", "fall", "thud", "switch", "register", "bell", "cluck", "squawk", "rooster", "meow", "bark", "moo", "quack", "drill", "horn", "splash", "slurp", "bubbles", "creak", "powerdown", "typing", "snore", "coins", "steps", "shiver", "whip", "slam", "splat", "zip_up", "squeak", "tapestop", "quack_horn")
 _c = {}
 def load(name):
     if name not in _c: _c[name] = norm(globals()[name]()) if name in NAMES else sfx.load(name)

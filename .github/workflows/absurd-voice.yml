@@ -1,0 +1,40 @@
+name: absurd-voice
+# Speaks a fast absurd story with a cast of scripts/absurd/voice/casts.json (src/absurd_voice.py), eight machines. Uploads nothing: the takes go to the branch
+# in "to" (overwritten each time, never merged), from where the chosen ones are copied with: python src/absurd_voice.py keep
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: story, default: abs-001, type: string}
+      cast: {description: name in casts.json, default: cartoon, type: string}
+      takes: {description: takes per line, default: "5", type: string}
+      to: {description: branch for the results, default: sprint/absurd-energy-out-takes, type: string}
+permissions: {contents: read}
+jobs:
+  speak:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7]}}
+    env: {ID: "${{ inputs.id || 'abs-001' }}", CAST: "${{ inputs.cast || 'cartoon' }}", TAKES: "${{ inputs.takes || '5' }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: bash scripts/apt_install.sh ffmpeg sox && bash scripts/absurd_voice_setup.sh "$(python -c "import json,os;print(json.load(open('scripts/absurd/voice/casts.json'))[os.environ['CAST']]['engine'])")"
+      - run: python src/absurd_voice.py story "$ID" --cast "$CAST" --takes "$TAKES" --shard ${{ matrix.part }}/8 --out "takes/${{ matrix.part }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "voice-${{ matrix.part }}", path: takes, retention-days: 7}
+  collect:
+    needs: speak
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: {contents: write}
+    env: {TO: "${{ inputs.to || 'sprint/absurd-energy-out-takes' }}"}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "voice-*", path: takes, merge-multiple: true}
+      - run: |
+          case "$TO" in */*-out-*) ;; *) echo "the branch must be named like sprint/x-out-y"; exit 1;; esac
+          cd takes && for p in */; do mv "$p/takes.json" "$p/takes-${p%/}.json" 2>/dev/null || true; done
+          git init -q -b x && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "takes of run $GITHUB_RUN_ID, never merge" && git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" "x:$TO"
