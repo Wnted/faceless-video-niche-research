@@ -27,6 +27,15 @@ A new story needs a new shot function for every shot. That is the cost of this f
 - **YouTube:** the upload sets `containsSyntheticMedia: true` (key `ai_label` in the video's json) and category 24, Entertainment. According to search excerpts of YouTube's help page (read 2026-12-24, the page itself did not open from here) clearly unrealistic animation does not need this label. We set it anyway, because the voice is AI.
 - **Description:** "Absurd fiction. Nothing in this video is true." and that the animation is made in Blender and the voice is AI.
 
+## State on 2026-12-24
+All three are rendered in full twice (runs 51545776931 and 51554496904). After the first render these were fixed: a first shot of the fridge from the kitchen, captions that lay on the price, the yoghurt pot and the green man, Colin hidden behind the crowd, a bare kitchen wall, the cat missing from the crash. Speech-to-text on the second render hears every word of all three; the only differences are figures and spelling (450 for four fifty, neighbor for neighbour). No person has listened yet.
+
+| Story | Length | Shots | Words | Builder's opinion, not a test with viewers |
+|---|---|---|---|---|
+| abs-001 Grandma Returned Gravity | 48.4 s | 21 | 122 | Best pictures and best end. Things only start to float at 4 s |
+| abs-002 Our Internet Is a Chicken | 45.7 s | 20 | 116 | Best first second, works without sound. Joke gets darker at the end: the family eats the chicken |
+| abs-003 The Man in Your Fridge Quit | 51.2 s | 23 | 121 | Good turn at the end, needs the voice more than the others, old basic idea |
+
 ## Turn it on
 1. The lead looks at the video and decides. A person listens to it. Put the file in scripts/absurd/ready/, copy `<id>-render.json` into the script as `render`, then `python src/absurd_core.py --looked abs-001 "name"`, `--heard abs-001 "name"` and `--approved abs-001 "name"`. Without all three it is never posted. The repository is public, so a file in ready/ can be seen by anyone.
 2. Set `"on": true` in data/absurd_shorts.json. `channel` = where they go, `gap` = other Shorts between two of them, `max` = size of the test.
