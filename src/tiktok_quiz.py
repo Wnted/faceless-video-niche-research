@@ -147,7 +147,7 @@ def flag_pool():
 
 
 def flag_rounds(rng):
-    pool = flag_pool(); h = set(_history("flags")); out = []
+    pool = flag_pool(); h = _history("flags"); out = []
     for lv in (0, 1):
         ok = [x for x in EASY[lv] if x[0] not in {r["code"] for r in out}]; rng.shuffle(ok)
         out.append(easy_flag(*min(ok, key=lambda x: f"{x[0]}:{x[1]}" in h)))
@@ -158,7 +158,7 @@ def flag_rounds(rng):
         hi = min(hi, out[-1]["vis"] - 0.5)  # never easier to see than the level before
         ok = [r for r in ok if lo <= r["vis"] <= hi] or [min(ok, key=lambda r: abs(r["vis"] - (lo + hi) / 2))]
         rng.shuffle(ok)
-        out.append(min(ok, key=lambda r: (r["key"] in h, r["kind"] == "shade" and "shade" in kinds, kinds.count(r["kind"]), r["kind"] == "shade")))
+        out.append(min(ok, key=lambda r: (r["kind"] == "shade" and "shade" in kinds, h.index(r["key"]) + 1 if r["key"] in h else 0, kinds.count(r["kind"]), r["kind"] == "shade")))
     _remember("flags", [r["key"] for r in out], 60)
     rounds, last = [], None
     for lv, r in enumerate(out):

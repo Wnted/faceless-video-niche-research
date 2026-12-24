@@ -57,7 +57,8 @@ class TikTokQuiz(unittest.TestCase):
 
     def test_flags_get_harder(self):
         for seed in range(12):
-            v = [r["vis"] for r in TQ.flag_rounds(random.Random(seed))][2:]; self.assertEqual(v, sorted(v, reverse=True), seed)
+            rs = TQ.flag_rounds(random.Random(seed)); self.assertLessEqual(sum(r["why"] == "Wrong shade!" for r in rs), 2, seed)  # the dullest trick
+            v = [r["vis"] for r in rs][2:]; self.assertEqual(v, sorted(v, reverse=True), seed)
 
     def test_fakes_are_fair(self):
         self.assertEqual(len(TQ.FAKES), TQ.N); flat = [x for l in TQ.FAKES for x in l]; self.assertEqual(len(flat), len(set(flat)))
