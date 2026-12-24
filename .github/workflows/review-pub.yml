@@ -18,9 +18,9 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt faster-whisper
-      - run: python src/longform_quiz.py --out out --now 2026-12-30T18:00 | tee render.log   # auto, as the cron would on that day; no upload step exists here
-      - run: python review_pub.py out/longquiz-pub-*.mp4 | tee heard.log
+      - run: python fault_pub.py | tee fault.log
       - run: |
-          mkdir -p review; mv render.log heard.log sheet-*.jpg review/; cp out/*.jpg out/*.json review/
+          (ls -la out; git status --short state; ffprobe -v error -show_entries format=duration out/*.mp4) | tee -a fault.log
+          mkdir -p review; mv fault.log review/
           git config user.name quiz-bot; git config user.email quiz-bot@users.noreply.github.com
-          git add -f review; git commit -qm "review sheets [skip ci]"; git push origin HEAD:tmp/pub-quiz-review
+          git add -f review/fault.log; git commit -qm "fault run [skip ci]"; git push origin HEAD:tmp/pub-quiz-review
