@@ -17,6 +17,7 @@ FPS, GAP = 30, .22
 FAST_GAP, INNER = .08, .15  # scripts with a shot list: air between lines (up to 50 ms more at both ends of a voice clip) and the longest silence inside one
 TIME_LIMIT = 6 * 3600  # Blender seconds
 YELLOW = (255, 221, 0)
+NOTE_FAST_PX = 70  # the same line in a fast video, shown once
 NOTE_PX = 54  # the assumption line: at least 5% of the picture width, readable on a phone
 
 
@@ -94,8 +95,8 @@ def plate_fast(text, label):
 
 
 def note_fast(text):
-    """The assumption, shown once and large: 70 px on a plate, up to two lines."""
-    im = Image.new("RGBA", (1080, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f, ls = R.wrap(d, text, "Bold", 70, 860, 2); w = max(map(f.getlength, ls)) + 70; h = 84 * len(ls) + 34
+    """The assumption, shown once and large, on a plate, up to two lines."""
+    im = Image.new("RGBA", (1080, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f, ls = R.wrap(d, text, "Bold", NOTE_FAST_PX, 860, 2); w = max(map(f.getlength, ls)) + 70; h = 84 * len(ls) + 34
     d.rounded_rectangle((500 - w / 2, 6, 500 + w / 2, 6 + h), 34, fill=(10, 14, 28, 225))
     for i, ln in enumerate(ls): d.text((500, 66 + i * 84), ln, font=f, fill=(255, 255, 255), anchor="mm")
     return im

@@ -101,6 +101,11 @@ def scene_cow():
         a = -2.3 + 4.75 * min(1, max(0, s - .30) / .42) + (.10 * osc(s, 13) if s > .72 else 0); needle.rotation_euler = (0, a, 0); S.show(dial, (.55, 1.05, 3.05), (0, .05 * osc(s, 6) * (s > .72), -.35), 1.05); S.put(chips, burst((.55, .8, 3.05), s - .78, 16, 3.4, .10, 5)); j = shake(s, .33, .12)
         B.put((300, (-3.2 + .5 * u, 1.5, 4.0)), loose=[(-1.6 + .3 * s, -1.6, .5 + 1.6 * s), (2.6, -2.0, 1.6 * s - .6)]); return V3(-3.6 + .9 * u, -5.2 + .8 * u, 1.65) + j, V3(-.12, 0, 2.0) + j, 29., .05 - .06 * u
 
+    @S.view("smug")
+    def _(s, u, d):  # nose to the lens, chewing, one wink
+        farm(); sky(); S.show(plate_, (0, 0, .11)); w = pulse(s, .72, .16); cowdo(s, (0, 0, .22), chew=s * 13, look=(-.05, -.12), blink=.38 + .1 * osc(s, .6), ears=(.5 * max(0, osc(s, 1.7)), .15), head=(0, .04, .16 * osc(s, .55)), neck=(0, 0, .05)); set_eye(C1["eyes"][0], (-.05, -.12), max(.38, w)); needle.rotation_euler = (0, 2.45 + .10 * osc(s, 13), 0); S.show(dial, (1.1, 1.9, 2.55), (0, .05 * osc(s, 6), -1.0), .9); B.put(loose=[(-2.0 + .3 * k, -1.3 + .8 * (k % 3), (k * .61 + s * 1.7) % 3.4 - .2) for k in range(5)])
+        return (-3.0 + .42 * u, -.55 + .15 * u, 1.62), (-1.0, .02, 1.66), 25., -.08 + .10 * u
+
     @S.view("tying")
     def _(s, u, d):  # time lapse: he runs round her, the heap grows until it fills the sky
         farm(); sky(((lerp(.16, .10, u), lerp(.46, .28, u), lerp(.90, .60, u)), (lerp(.74, .55, u), lerp(.90, .70, u), 1.0), 0, .75, .42)); n = 20000 + 36000 * u ** 1.6; cowdo(s, chew=s * 20, look=(.6 * osc(s, 1.7), .3), ears=(.3, .1)); B.put(heap_over((0, 0, 0), n, 1.8)); a = s * 9.5
