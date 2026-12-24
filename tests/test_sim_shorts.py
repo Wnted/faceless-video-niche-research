@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import pytest
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 import sim_core as C
 
 SCRIPTS = {p.stem: json.loads(p.read_text(encoding="utf-8")) for d in ("queue", "done") for p in sorted((C.QUEUE.parent / d).glob("*.json"))}
@@ -75,7 +75,7 @@ def test_counter_runs_up_and_ends_on_the_spoken_number(sid):
     assert C.count_at(plan, beats, 0) is None or s.get("hook_num")   # the question owns the first second
     for i, p in enumerate(plan):
         if not p or p.get("hold"): continue
-        got = [C.count_at(plan, beats, i * 5 + k * .1)[1] for k in range(50)] + [C.count_at(plan, beats, i * 5 + 4.99999)[1]]
+        got = [r[1] for k in range(50) if (r := C.count_at(plan, beats, i * 5 + k * .1)) or not p.get("wait")] + [C.count_at(plan, beats, i * 5 + 4.99999)[1]]
         up = p["to"] >= p["from"]
         assert all((b >= a - 1e-30) if up else (b <= a + 1e-30) for a, b in zip(got, got[1:])) and got[-1] == pytest.approx(p["to"], rel=1e-3)
     said = {round(y["is"], 12) for y in s["calc"]["says"]}
@@ -91,11 +91,12 @@ def test_tiny_numbers_are_written_out():
 def ready(s, folder):
     """s with a finished video in folder that somebody looked at."""
     folder.mkdir(parents=True, exist_ok=True); f = folder / f"{s['id']}.mp4"; f.write_bytes(s["id"].encode())
-    return s | {"render": {"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "key": C.render_key(s), "seconds": 26.0, "looked": "tester", "heard": "tester"}}
+    return s | {"render": {"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "key": C.render_key(s), "seconds": 26.0, "looked": "tester",
+                         "heard": {"how": "person", "by": "tester", "date": "2026-12-24", "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}}}
 
 
 @pytest.fixture(autouse=True)
-def _folder(tmp_path, monkeypatch): monkeypatch.setattr(C, "READY", tmp_path / "ready")
+def _folder(tmp_path, monkeypatch): monkeypatch.setattr(C, "READY", tmp_path / "ready"); monkeypatch.setattr(C, "past_views", list)
 
 
 def _queue(tmp_path, *scripts):
@@ -125,9 +126,64 @@ def test_gap_max_and_second_check(tmp_path):
 def test_only_the_video_somebody_looked_at_is_posted(tmp_path):
     q = _queue(tmp_path, checked(COW)); p = q / "sim-001.json"; s = json.loads(p.read_text()); on = {"on": True}
     assert C.ready_error(s) is None and C.pick([], on, q)
-    for bad in ({"render": None}, {"note": "NEW NOTE"}, {"voice": "bf_emma"}, {"render": s["render"] | {"looked": ""}}, {"render": s["render"] | {"heard": ""}}, {"render": s["render"] | {"sha256": "0"}}):
+    for bad in ({"render": None}, {"note": "NEW NOTE"}, {"voice": "bf_emma"}, {"render": s["render"] | {"looked": ""}}, {"render": s["render"] | {"heard": ""}}, {"render": s["render"] | {"heard": "Jacob"}}, {"render": s["render"] | {"heard": s["render"]["heard"] | {"how": "speech-to-text", "by": ", no person listened"}}}, {"render": s["render"] | {"heard": s["render"]["heard"] | {"sha256": "0"}}}, {"card_y": 500}, {"render": s["render"] | {"sha256": "0"}}):
         p.write_text(json.dumps(s | bad)); assert C.ready_error(s | bad) and C.pick([], on, q) is None
     p.write_text(json.dumps(s)); (tmp_path / "ready/sim-001.mp4").write_bytes(b"other"); assert C.pick([], on, q) is None
+
+
+def test_a_fault_in_the_next_approved_one_gives_a_normal_short(tmp_path):
+    q = _queue(tmp_path, checked(COW), checked(SCRIPTS["sim-002"])); on = {"on": True}; p = q / "sim-001.json"; good = p.read_text(); assert C.pick([], on, q)[1]["id"] == "sim-001"
+    s = json.loads(good)
+    for bad in (json.dumps(s | {"note": "NEW"}), json.dumps(s | {"render": None}), "{broken"): p.write_text(bad); assert C.pick([], on, q) is None    # not the next simulated one
+    p.write_text(json.dumps(s | {"fact_check": {"pass": 1, "by": "writer"}})); assert C.pick([], on, q)[1]["id"] == "sim-002"      # not approved yet is no fault
+
+
+REAL_READY = C.READY
+def test_every_approved_script_in_the_queue_can_be_posted():
+    """A fault here would hold the whole test back, so it must be seen before the slot comes."""
+    for p in sorted(C.QUEUE.glob("*.json")):
+        s = json.loads(p.read_text(encoding="utf-8"))
+        if C.approved(s): assert C.check(s) == [] and C.ready_error(s, REAL_READY) is None, p.name
+
+
+def test_a_source_must_state_the_number_and_back_one():
+    assert "the quote does not state" in _bad(lambda s: s["calc"]["inputs"][3].update(quote="Holstein cows are heavy"))
+    assert "backs no number" in _bad(lambda s: s["sources"].append({"name": "spare", "url": "https://example.org", "checked": "opened"}))
+    for v, q, u in (("12756000", "a diameter of 12,756 kilometers", "m"), ("365.25 * 86400", "365.25 days", "s"), ("8e9", "about 8 billion people", "people"), ("0.0291", "29.1 ± 2.8 g", "kg"), ("6.674184e-11", "values of 6.674184 x 10-11", ""),
+                    ("1335000000 * 1e9", "1,335,000,000 cubic kilometers", "cubic metres"), ("0.30", "cumulus .25-.30 g", "g per cubic metre"), ("0.038", "3.8 cm/year", "m per year"), ("0.0035", "3.5 to 4.0 g a day", "kg a day")): assert C.in_quote(v, q, u), v
+    for v, q, u in (("12756000", "12,742 kilometers", "m"), ("8e9", "billions of people", "people"), ("681", "6.81 kg", "kg"), ("6810", "681 kg", "kg"), ("1335000000 * 1e9", "about 10 oceans", "cubic metres"), ("12756", "12,756 kilometers", "m"), ("1335000000 * 1e6", "1,335,000,000 cubic kilometers", "cubic metres")): assert not C.in_quote(v, q, u), (v, q)
+
+
+def test_labels_on_the_picture_say_only_what_the_voice_says():
+    tag = lambda t, at=(0, 1): _bad(lambda s: s["lines"][2].update(tags=[{"text": t, "at": list(at)}]))
+    assert tag("56,000 BALLOONS") == "" and "not spoken there" in tag("57,000 BALLOONS") and "not spoken there" in tag("TEN COWS") and "a time inside" in tag("COW", (.5, 1.2))
+    a = copy.deepcopy(COW); a["lines"][2]["tags"] = [{"text": "COW", "at": [0, 1]}]; assert C.facts_key(a) != C.facts_key(COW) and C.render_key(a) != C.render_key(COW)
+
+
+def test_a_waiting_counter_shows_no_zero():
+    s = SCRIPTS["sim-010"]; plan = C.counter(s); beats = [[i * 5.0, i * 5.0 + 5] for i in range(len(plan))]
+    assert C.count_at(plan, beats, 20.5) is None and C.count_at(plan, beats, 24.99)[1] == 58
+
+
+def test_listening_record_names_the_model_and_the_file():
+    rep = {"sha256": "a", "models": [{"name": "whisper x", "words": 60, "misheard_words": 1, "misheard": [{"second": 2.0, "script": "balloons", "heard": "baboons"}]}]}
+    h = C.heard_record(rep, "a", "2026-12-24"); assert h["how"] == "speech-to-text" and "no person listened" in h["by"] and h["misheard"][0]["heard"] == "baboons"
+    with pytest.raises(ValueError): C.heard_record(rep, "b", "2026-12-24")
+    rep["models"][0]["misheard_words"] = 20
+    with pytest.raises(ValueError): C.heard_record(rep, "a", "2026-12-24")
+    for models in ([], [{"name": "", "words": 60, "misheard_words": 0, "misheard": []}], [{"name": "x", "words": 0, "misheard_words": 0, "misheard": []}]):   # nothing listened
+        with pytest.raises(ValueError): C.heard_record({"sha256": "a", "models": models}, "a", "2026-12-24")
+    assert C.heard_record("Anna", "a", "2026-12-24")["how"] == "person"
+    for s in SCRIPTS.values():   # what is stored: an approved render, or nothing
+        if s.get("fact_check", {}).get("pass") == 2 and (h := (s.get("render") or {}).get("heard")): assert h["sha256"] == s["render"]["sha256"] and h["how"] in ("speech-to-text", "person")
+
+
+def test_listening_tool_lists_the_misheard_words():
+    import sim_listen
+    said = sim_listen.spoken(COW); words = " ".join(said).split(); heard = [(w, k * .4) for k, w in enumerate(words)]
+    assert sim_listen.result("m", said, heard)["misheard"] == []
+    k = next(i for i, w in enumerate(words) if w.startswith("cow")); heard[k] = ("elephant", k * .4); bad = sim_listen.result("m", said, heard)["misheard"]
+    assert len(bad) == 1 and "elephant" in bad[0]["heard"] and "cow" in bad[0]["script"].lower()
 
 
 def test_frames_split_in_pieces_cover_every_frame_once():
@@ -146,6 +202,24 @@ def test_written_rule():
     assert C.verdict(old)[0] == "WAIT" and w([900] * 6, [500] * 5) == "WAIT" and w([900] * 5, [500] * 9) == "WAIT"
     assert w([900] * 6, [500] * 9) == "CONTINUE" and w([600] * 6, [500] * 9) == "STOP" and w([900] * 6, [500] * 9, eng=(.3, .4)) == "STOP"
     assert w([100] * 3, [500] * 9) == "STOP" and w([100, 100, 300], [500] * 9) == "WAIT"
+
+
+def test_pick_obeys_the_written_rule(tmp_path):
+    q = _queue(tmp_path, checked(COW)); sim, other = {"arms": {"format": "sim"}}, {"arms": {}}; six = ([sim] + [other] * 4) * 6; on = {"on": True, "gap": 4, "max": 12}
+    assert C.pick(six[:15], on, q, videos=_vids([100] * 3, [500] * 9)) is None and C.pick(six[:15], on, q, videos=_vids([900] * 3, [500] * 9))   # stop early
+    assert C.pick(six, on, q, videos=[]) is None and C.pick(six, on, q, videos=_vids([900] * 6, [500] * 3)) is None      # after six: not before the rule says CONTINUE
+    assert C.pick(six, on, q, videos=_vids([600] * 6, [500] * 9)) is None and C.pick(six, on, q, videos=_vids([900] * 6, [500] * 9))
+    assert C.pick(six, on | {"max": 6}, q, videos=_vids([900] * 6, [500] * 9)) is None
+
+
+def test_a_fault_while_picking_costs_no_slot(tmp_path, monkeypatch):
+    monkeypatch.setattr(C, "SWITCH", tmp_path / "broken.json"); (tmp_path / "broken.json").write_text("{broken"); assert C.pick([]) is None
+    monkeypatch.setattr(C, "verdict", lambda v: 1 / 0); assert C.pick([{"arms": {"format": "sim"}}], {"on": True}, _queue(tmp_path / "q", checked(COW)) if (tmp_path / "q").mkdir() is None else 0) is None
+
+
+def test_assumption_line_is_readable_on_a_phone():
+    import sim_shorts
+    assert sim_shorts.NOTE_PX >= 50   # of 1080: 5% of the width
 
 
 # ---------------------------------------------------------------- make_video

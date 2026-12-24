@@ -1,0 +1,273 @@
+{
+ "id": "sim-010",
+ "topic": "simulated what-if",
+ "scene": "popcorn",
+ "voice": "bf_emma",
+ "title": "How Much Popcorn Would Fill Your Bedroom?",
+ "hook": "How much popcorn would fill your whole bedroom?",
+ "hook_text": "A BEDROOM FULL OF POPCORN?",
+ "claim": "A bedroom of 30 cubic meters holds about 5 million pieces of popcorn, roughly 790 kilos",
+ "note": "ROOM 4 X 3 X 2.5 METERS. PIECES DRAWN TOO BIG",
+ "surprise": 4,
+ "lines": [
+  {
+   "text": "One piece is tiny. So let it rain.",
+   "num": {
+    "label": "PIECES",
+    "from": 0,
+    "to": 300,
+    "at": [
+     0,
+     1
+    ],
+    "ease": "in"
+   },
+   "sfx": [
+    [
+     0.05,
+     "pop1"
+    ],
+    [
+     0.25,
+     "pop2"
+    ],
+    [
+     0.45,
+     "pop3"
+    ],
+    [
+     0.65,
+     "pop1"
+    ]
+   ]
+  },
+  {
+   "text": "At 1 million pieces, it's half a meter deep. Goodbye, bed.",
+   "num": {
+    "label": "PIECES",
+    "from": 300,
+    "to": "million",
+    "at": [
+     0,
+     0.4
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "At 5 million pieces, it touches the ceiling.",
+   "num": {
+    "label": "PIECES",
+    "from": "million",
+    "to": "pieces",
+    "sig": 1,
+    "at": [
+     0,
+     0.8
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "That's 790 kilos of popcorn. One piece every second, day and night, and you finish in 58 days.",
+   "num": {
+    "label": "DAYS OF SNACKING",
+    "from": 0,
+    "to": "days",
+    "sig": 2,
+    "at": [
+     0.45,
+     0.92
+    ],
+    "ease": "lin",
+    "wait": true
+   },
+   "tags": [
+    {
+     "text": "790 KILOS OF POPCORN",
+     "at": [
+      0.05,
+      0.42
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Or you just open the door.",
+   "num": {
+    "hide": true
+   },
+   "sfx": [
+    [
+     0.45,
+     "whoosh"
+    ]
+   ]
+  }
+ ],
+ "calc": {
+  "inputs": [
+   {
+    "name": "piece",
+    "value": "6e-6",
+    "unit": "cubic metres",
+    "source": 0,
+    "quote": "everyday consumer: 5 to 7 cm3 for each popped kernel; we use the middle, 6"
+   },
+   {
+    "name": "per_gram",
+    "value": "38",
+    "unit": "cubic cm per gram",
+    "source": 0,
+    "quote": "everyday consumer: 36 to 40 cm3 for each gram; we use the middle, 38"
+   },
+   {
+    "name": "long",
+    "value": "4",
+    "unit": "m",
+    "source": "assumption",
+    "quote": "a bedroom 4 m long"
+   },
+   {
+    "name": "wide",
+    "value": "3",
+    "unit": "m",
+    "source": "assumption",
+    "quote": "and 3 m wide"
+   },
+   {
+    "name": "high",
+    "value": "2.5",
+    "unit": "m",
+    "source": "assumption",
+    "quote": "and 2.5 m high, no furniture taken off"
+   }
+  ],
+  "steps": [
+   {
+    "name": "room",
+    "expr": "long * wide * high",
+    "unit": "cubic metres"
+   },
+   {
+    "name": "pieces",
+    "expr": "room / piece",
+    "unit": "pieces"
+   },
+   {
+    "name": "million",
+    "expr": "1000000",
+    "unit": "pieces"
+   },
+   {
+    "name": "deep",
+    "expr": "million * piece / (long * wide)",
+    "unit": "m deep"
+   },
+   {
+    "name": "kilos",
+    "expr": "room * 1000000 / per_gram / 1000",
+    "unit": "kg"
+   },
+   {
+    "name": "days",
+    "expr": "pieces / 86400",
+    "unit": "days at one piece a second"
+   }
+  ],
+  "says": [
+   {
+    "line": 2,
+    "phrase": "1 million",
+    "value": "million",
+    "is": 1000000.0
+   },
+   {
+    "line": 2,
+    "phrase": "half",
+    "value": "deep",
+    "is": 0.5
+   },
+   {
+    "line": 3,
+    "phrase": "5 million",
+    "value": "pieces",
+    "is": 5000000.0
+   },
+   {
+    "line": 4,
+    "phrase": "790 kilos",
+    "value": "kilos",
+    "is": 790
+   },
+   {
+    "line": 4,
+    "phrase": "58 days",
+    "value": "days",
+    "is": 58
+   },
+   {
+    "line": "claim",
+    "phrase": "30 cubic meters",
+    "value": "room",
+    "is": 30
+   },
+   {
+    "line": "claim",
+    "phrase": "5 million",
+    "value": "pieces",
+    "is": 5000000.0
+   },
+   {
+    "line": "claim",
+    "phrase": "790 kilos",
+    "value": "kilos",
+    "is": 790
+   },
+   {
+    "line": "note",
+    "phrase": "4 X",
+    "value": "long",
+    "is": 4
+   },
+   {
+    "line": "note",
+    "phrase": "3 X",
+    "value": "wide",
+    "is": 3
+   },
+   {
+    "line": "note",
+    "phrase": "2.5 METERS",
+    "value": "high",
+    "is": 2.5
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "arXiv cond-mat/0409424, Increasing the Size of a Piece of Popcorn (full text)",
+   "url": "https://arxiv.org/abs/cond-mat/0409424",
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "by": "sim-shorts-go-live builder (writer)"
+ },
+ "render": {
+  "file": "sim-010.mp4",
+  "sha256": "5ffca2ec70f5228cd41366ada062b1962dee4890065d56bb469a763d52119ade",
+  "key": "2cd586bcafa3a6e1",
+  "seconds": 19.3,
+  "looked": "Claude (sprint/sim-shorts-go-live, who changed the scenes after the review) looked at the frames of this file, 2026-12-24",
+  "heard": {
+   "how": "speech-to-text",
+   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
+   "date": "2026-12-24",
+   "sha256": "5ffca2ec70f5228cd41366ada062b1962dee4890065d56bb469a763d52119ade",
+   "misheard": []
+  }
+ }
+}
