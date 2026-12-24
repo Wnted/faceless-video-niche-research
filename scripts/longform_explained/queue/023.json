@@ -28,37 +28,77 @@
     {
      "text": "Let us get one thing out of the way. We found no case of an astronaut who floated off and was lost.",
      "visual": "astronaut spacewalk",
-     "visual2": "space station"
+     "visual2": "space station",
+     "clips": [
+      "pb:7",
+      "pb:97979"
+     ],
+     "hook_clips": [
+      "pb:126663",
+      "pb:126662",
+      "pb:145367",
+      "pb:213648",
+      "pb:170275",
+      "pb:21224"
+     ]
     },
     {
      "text": "They wear tethers, and they move from one hold to the next. A veteran of seven spacewalks remembered just one person who was ever completely unhooked by mistake, for a few seconds.",
      "visual": "astronaut handrail",
-     "visual2": "climbing carabiner"
+     "visual2": "climbing carabiner",
+     "clips": [
+      "pb:7",
+      "pb:126663",
+      "pb:73228"
+     ]
     },
     {
      "text": "But NASA has thought about it very seriously. So imagine that everything that should hold you has failed.",
      "visual": "mission control",
-     "visual2": "broken rope"
+     "visual2": "broken rope",
+     "clips": [
+      "pb:103690",
+      "pb:221",
+      "pb:220"
+     ]
     },
     {
      "text": "Your hand slips. You push off by accident, no harder than you would push a door.",
      "visual": "astronaut glove",
-     "visual2": "hand pushing door"
+     "visual2": "hand pushing door",
+     "clips": [
+      "pb:226200",
+      "pb:95518"
+     ]
     },
     {
      "text": "Say you are leaving at one foot per second. A toddler could keep up with you.",
      "visual": "toddler walking",
-     "visual2": "astronaut floating"
+     "visual2": "astronaut floating",
+     "clips": [
+      "pb:126662",
+      "pb:136916"
+     ]
     },
     {
      "text": "Down on Earth, you would stop by yourself. Up here there is almost nothing to slow you down. After one minute, you are 60 feet away.",
      "visual": "earth from orbit",
-     "visual2": "astronaut floating"
+     "visual2": "astronaut floating",
+     "clips": [
+      "pb:204738",
+      "pb:213648",
+      "pb:228976"
+     ]
     },
     {
      "text": "And you are not falling out of the sky. You and the station are both still racing around the Earth at 17,500 miles an hour, side by side.",
      "visual": "earth from space station",
-     "visual2": "city lights from space"
+     "visual2": "city lights from space",
+     "clips": [
+      "pb:145367",
+      "pb:216981",
+      "pb:2611"
+     ]
     }
    ]
   },
@@ -68,27 +108,53 @@
     {
      "text": "Your first thought is that they will turn around and pick you up.",
      "visual": "space station",
-     "visual2": "steering wheel"
+     "visual2": "steering wheel",
+     "clips": [
+      "pb:83628",
+      "pb:133698"
+     ],
+     "hook_clips": [
+      "pb:83628"
+     ]
     },
     {
      "text": "In the days of the space shuttle, that really was the plan. The shuttle was a ship with a pilot. It could fly over to you until you could grab it.",
      "visual": "space shuttle orbit",
-     "visual2": "space shuttle cockpit"
+     "visual2": "space shuttle cockpit",
+     "clips": [
+      "pb:106240",
+      "pb:34053",
+      "pb:4"
+     ]
     },
     {
      "text": "The space station cannot do that. It is about as big as a football field, and it was never built to chase anybody.",
      "visual": "football field aerial",
-     "visual2": "space station solar panels"
+     "visual2": "space station solar panels",
+     "clips": [
+      "pb:271382",
+      "pb:175333",
+      "pb:231918"
+     ]
     },
     {
      "text": "So in the nineties, when NASA was getting ready for the station, its engineers saw the gap. If you come loose, there is no one to fetch you in time.",
      "visual": "engineers drawing plans",
-     "visual2": "nasa engineers"
+     "visual2": "nasa engineers",
+     "clips": [
+      "pb:145599",
+      "pb:42701",
+      "pb:216987"
+     ]
     },
     {
      "text": "Which leaves one person who can save you. You.",
      "visual": "astronaut helmet reflection",
-     "visual2": "astronaut portrait"
+     "visual2": "astronaut portrait",
+     "clips": [
+      "pb:132347",
+      "pb:226200"
+     ]
     }
    ]
   },
@@ -98,47 +164,90 @@
     {
      "text": "On the back of the suit sits a small jetpack. NASA calls it SAFER.",
      "visual": "astronaut backpack",
-     "visual2": "astronaut spacewalk"
+     "visual2": "astronaut spacewalk",
+     "clips": [
+      "pb:46971",
+      "pb:189455"
+     ],
+     "hook_clips": [
+      "pb:126663"
+     ]
     },
     {
      "text": "It weighs about 83 pounds on Earth, and it has 24 little jets that blow out cold gas. There is no fire in it at all.",
      "visual": "gas cylinder",
-     "visual2": "air blowing dust"
+     "visual2": "air blowing dust",
+     "clips": [
+      "pb:126663",
+      "pb:3068",
+      "pb:43629"
+     ]
     },
     {
      "text": "It was made for one job only. To bring back an astronaut who has come loose.",
      "visual": "astronaut floating",
-     "visual2": "life jacket"
+     "visual2": "life jacket",
+     "clips": [
+      "pb:213648",
+      "pb:162255"
+     ]
     },
     {
      "text": "Two astronauts tried it out in 1994, without a tether, beside the space shuttle. The test showed that it can stop a tumble and bring you back.",
      "visual": "space shuttle orbit",
-     "visual2": "astronaut floating free"
+     "visual2": "astronaut floating free",
+     "clips": [
+      "pb:106240",
+      "pb:222",
+      "pb:46971"
+     ]
     },
     {
      "text": "And tumbling is your first problem. A push is almost never perfectly straight, so you start to turn.",
      "visual": "spinning view",
-     "visual2": "earth spinning past"
+     "visual2": "earth spinning past",
+     "clips": [
+      "pb:126662",
+      "pb:21224"
+     ]
     },
     {
      "text": "Earth, black, station. Earth, black, station. You cannot steer home if you do not know where home is.",
      "visual": "earth from orbit",
-     "visual2": "black sky stars"
+     "visual2": "black sky stars",
+     "clips": [
+      "pb:204738",
+      "pb:42665",
+      "pb:83628"
+     ]
     },
     {
      "text": "So you switch on the automatic hold. It feels the turning, and it fires jets against it until you stand still.",
      "visual": "spinning top",
-     "visual2": "astronaut helmet"
+     "visual2": "astronaut helmet",
+     "clips": [
+      "pb:48111",
+      "pb:170275"
+     ]
     },
     {
      "text": "In 2006, a latch on one of these packs came open during a spacewalk, because it had been bumped by accident. A crewmate tied the pack to himself, to be safe, and they carried on working.",
      "visual": "astronaut spacewalk",
-     "visual2": "duct tape"
+     "visual2": "duct tape",
+     "clips": [
+      "pb:220",
+      "pb:222",
+      "pb:221"
+     ]
     },
     {
      "text": "But in a real emergency, nobody has ever had to use it.",
      "visual": "fire extinguisher wall",
-     "visual2": "space station"
+     "visual2": "space station",
+     "clips": [
+      "pb:175333",
+      "pb:270022"
+     ]
     }
    ]
   },
@@ -148,42 +257,79 @@
     {
      "text": "Now you can go home. But the tank is small, and that makes this a math problem.",
      "visual": "fuel gauge",
-     "visual2": "calculator"
+     "visual2": "calculator",
+     "clips": [
+      "pb:70400",
+      "pb:5438"
+     ],
+     "hook_clips": [
+      "pb:5438"
+     ]
     },
     {
      "text": "All the gas together can change your speed by about ten feet per second. That is everything you have.",
      "visual": "speedometer",
-     "visual2": "gas gauge empty"
+     "visual2": "gas gauge empty",
+     "clips": [
+      "pb:54897",
+      "pb:286930"
+     ]
     },
     {
      "text": "You are leaving at one foot per second. So the first push only stops you. That costs one.",
      "visual": "stop sign",
-     "visual2": "astronaut floating"
+     "visual2": "astronaut floating",
+     "clips": [
+      "pb:52430",
+      "pb:46971"
+     ]
     },
     {
      "text": "The second push sends you back at the same slow speed. That costs another one.",
      "visual": "astronaut spacewalk",
-     "visual2": "snail"
+     "visual2": "snail",
+     "clips": [
+      "pb:169471",
+      "pb:213648"
+     ]
     },
     {
      "text": "And the third one brakes, so that you do not crash into the station. Three out of ten.",
      "visual": "car brakes",
-     "visual2": "space station close up"
+     "visual2": "space station close up",
+     "clips": [
+      "pb:150406",
+      "pb:83628"
+     ]
     },
     {
      "text": "That looks like plenty. But what if you panic, and hold the stick down?",
      "visual": "joystick hand",
-     "visual2": "hand shaking"
+     "visual2": "hand shaking",
+     "clips": [
+      "pb:37255",
+      "pb:138875"
+     ]
     },
     {
      "text": "Every bit of speed that you add, you have to take away again. Rush home at five feet per second, and the trip costs you eleven. You do not have eleven.",
      "visual": "speeding car blur",
-     "visual2": "empty tank"
+     "visual2": "empty tank",
+     "clips": [
+      "pb:321831",
+      "pb:193",
+      "pb:54897"
+     ]
     },
     {
      "text": "That is why astronauts learn to fly it with short pulses. A little push. Then wait, and look.",
      "visual": "flight simulator",
-     "visual2": "clock ticking"
+     "visual2": "clock ticking",
+     "clips": [
+      "pb:103690",
+      "pb:43295",
+      "pb:189455"
+     ]
     }
    ]
   },
@@ -193,42 +339,81 @@
     {
      "text": "There is another reason not to wait too long. And it is the part that the movies leave out.",
      "visual": "movie theater",
-     "visual2": "swimming pool"
+     "visual2": "swimming pool",
+     "clips": [
+      "pb:9596",
+      "pb:28014"
+     ],
+     "hook_clips": [
+      "pb:1343"
+     ]
     },
     {
      "text": "In the first minutes, you can think of space as a big empty pool. You push, and you glide in a straight line.",
      "visual": "swimming pool",
-     "visual2": "swimmer gliding"
+     "visual2": "swimmer gliding",
+     "clips": [
+      "pb:78059",
+      "pb:1343"
+     ]
     },
     {
      "text": "But you are not in a pool. You are in an orbit. The station is on one track around the Earth, and your little push has put you on another.",
      "visual": "train tracks",
-     "visual2": "earth orbit animation"
+     "visual2": "earth orbit animation",
+     "clips": [
+      "pb:218494",
+      "pb:107991",
+      "pb:145367"
+     ]
     },
     {
      "text": "Suppose you were pushed forward, in the direction of flight. You would think that you are getting ahead.",
      "visual": "racing track",
-     "visual2": "runner ahead"
+     "visual2": "runner ahead",
+     "clips": [
+      "pb:15748",
+      "pb:42479"
+     ]
     },
     {
      "text": "You are not. The extra speed lifts you a little higher, and the higher track is longer and slower.",
      "visual": "mountain road curve",
-     "visual2": "running track aerial"
+     "visual2": "running track aerial",
+     "clips": [
+      "pb:205589",
+      "pb:18491",
+      "pb:77078"
+     ]
     },
     {
      "text": "So you climb, the station slides away beneath you, and it starts to pull ahead. You pushed forward, and you fall behind.",
      "visual": "space station",
-     "visual2": "car overtaking"
+     "visual2": "car overtaking",
+     "clips": [
+      "pb:83628",
+      "pb:2165",
+      "pb:54321"
+     ]
     },
     {
      "text": "After one lap around the Earth, that small push of one foot per second has left you more than three miles behind.",
      "visual": "empty road distance",
-     "visual2": "earth horizon"
+     "visual2": "earth horizon",
+     "clips": [
+      "pb:2611",
+      "pb:163757",
+      "pb:228976"
+     ]
     },
     {
      "text": "Every lap adds three more. In orbit, the way to fall behind is to speed up.",
      "visual": "road signs",
-     "visual2": "clock ticking"
+     "visual2": "clock ticking",
+     "clips": [
+      "pb:62004",
+      "pb:128506"
+     ]
     }
    ]
   },
@@ -238,57 +423,112 @@
     {
      "text": "But not every push is like that. And here is the strange piece of luck.",
      "visual": "lucky coin",
-     "visual2": "compass"
+     "visual2": "compass",
+     "clips": [
+      "pb:119",
+      "pb:28446"
+     ],
+     "hook_clips": [
+      "pb:744"
+     ]
     },
     {
      "text": "Suppose you were pushed straight up, away from the Earth. Or straight down. Or out to the side.",
      "visual": "arrows sign",
-     "visual2": "earth from orbit"
+     "visual2": "earth from orbit",
+     "clips": [
+      "pb:133604",
+      "pb:204739",
+      "pb:51560"
+     ]
     },
     {
      "text": "Then you do not go faster or slower along the track. You only bend it a little. And a lap on this new track takes almost exactly the same time.",
      "visual": "race track aerial",
-     "visual2": "stopwatch"
+     "visual2": "stopwatch",
+     "clips": [
+      "pb:151762",
+      "pb:205589",
+      "pb:43295"
+     ]
     },
     {
      "text": "So we ran the numbers. One foot per second, straight up. First you rise, almost 900 feet. Then you drop back, and you drift behind.",
      "visual": "calculator",
-     "visual2": "writing equations"
+     "visual2": "writing equations",
+     "clips": [
+      "pb:5438",
+      "pb:73144",
+      "pb:308799"
+     ]
     },
     {
      "text": "After 46 minutes, half a lap, you are two thirds of a mile away. The station still looks about ten times as wide as the full Moon.",
      "visual": "full moon",
-     "visual2": "clock ticking"
+     "visual2": "clock ticking",
+     "clips": [
+      "pb:148100",
+      "pb:205561",
+      "pb:236653"
+     ]
     },
     {
      "text": "Now do nothing at all. The station slowly begins to grow again.",
      "visual": "space station approaching",
-     "visual2": "waiting room clock"
+     "visual2": "waiting room clock",
+     "clips": [
+      "pb:34053",
+      "pb:231918"
+     ]
     },
     {
      "text": "And after 93 minutes, one full trip around the world, the same math puts you right back where you let go.",
      "visual": "earth sunrise from space",
-     "visual2": "space station close up"
+     "visual2": "space station close up",
+     "clips": [
+      "pb:20623",
+      "pb:62777",
+      "pb:145367"
+     ]
     },
     {
      "text": "You would drift into the station at the same slow crawl at which you left it. If you are quick, you grab a handle.",
      "visual": "astronaut handrail",
-     "visual2": "hand grabbing"
+     "visual2": "hand grabbing",
+     "clips": [
+      "pb:103691",
+      "pb:216987",
+      "pb:270022"
+     ]
     },
     {
      "text": "Please do not count on it. This is the simple version, with a perfect circle, no trace of air and a perfectly straight push. A push that is a little bit forward ruins it.",
      "visual": "warning sign",
-     "visual2": "crooked arrow"
+     "visual2": "crooked arrow",
+     "clips": [
+      "pb:52430",
+      "pb:744",
+      "pb:19512"
+     ]
     },
     {
      "text": "And if you were pushed out to the side, you would not even wait that long. Your path crosses the station's path again after only half a lap.",
      "visual": "crossing roads aerial",
-     "visual2": "earth orbit animation"
+     "visual2": "earth orbit animation",
+     "clips": [
+      "pb:132316",
+      "pb:370702",
+      "pb:117427"
+     ]
     },
     {
      "text": "It is real physics, and it is what spacecraft use when they plan how to meet each other.",
      "visual": "spacecraft docking",
-     "visual2": "mission control"
+     "visual2": "mission control",
+     "clips": [
+      "pb:175333",
+      "pb:103691"
+     ]
     }
    ]
   },
@@ -298,32 +538,63 @@
     {
      "text": "So say it went wrong. The jetpack is empty, and the station gets smaller with every lap. How long do you have?",
      "visual": "empty gauge",
-     "visual2": "dark space stars"
+     "visual2": "dark space stars",
+     "clips": [
+      "pb:70400",
+      "pb:97979",
+      "pb:215697"
+     ],
+     "hook_clips": [
+      "pb:152183"
+     ]
     },
     {
      "text": "A NASA space suit can keep you alive for about eight and a half hours. That includes half an hour of reserve.",
      "visual": "space suit",
-     "visual2": "oxygen tank"
+     "visual2": "oxygen tank",
+     "clips": [
+      "pb:169017",
+      "pb:170275"
+     ]
     },
     {
      "text": "In that time, you go around the Earth five times. You see a sunrise, and then a sunset, every hour and a half.",
      "visual": "earth sunrise from space",
-     "visual2": "sunset from space"
+     "visual2": "sunset from space",
+     "clips": [
+      "pb:20623",
+      "pb:62777",
+      "pb:308799"
+     ]
     },
     {
      "text": "And it is not silent out there. You hear the fan of your suit, and your own breath.",
      "visual": "astronaut helmet",
-     "visual2": "breathing fog glass"
+     "visual2": "breathing fog glass",
+     "clips": [
+      "pb:132347",
+      "pb:224276"
+     ]
     },
     {
      "text": "What runs out first is not food. The suit has to clean the air you breathe out and give you new oxygen. When that stops, you do not have long.",
      "visual": "oxygen mask",
-     "visual2": "air filter"
+     "visual2": "air filter",
+     "clips": [
+      "pb:74894",
+      "pb:187136",
+      "pb:136687"
+     ]
     },
     {
      "text": "And if you were on the forward track, you are now about 17 miles from the only door.",
      "visual": "closed door",
-     "visual2": "earth horizon"
+     "visual2": "earth horizon",
+     "clips": [
+      "pb:99847",
+      "pb:114254",
+      "pb:228976"
+     ]
     }
    ]
   },
@@ -333,37 +604,71 @@
     {
      "text": "It sounds like a story. But a space suit really has made this trip, all the way to the end.",
      "visual": "space suit museum",
-     "visual2": "storybook"
+     "visual2": "storybook",
+     "clips": [
+      "pb:153962",
+      "pb:137085"
+     ],
+     "hook_clips": [
+      "pb:170275"
+     ]
     },
     {
      "text": "In February 2006, two men on the space station pushed an old Russian suit out into space.",
      "visual": "russian space suit",
-     "visual2": "astronaut spacewalk"
+     "visual2": "astronaut spacewalk",
+     "clips": [
+      "pb:233053",
+      "pb:175333"
+     ]
     },
     {
      "text": "There was no one inside. They had put a radio in it, and it sent out messages for people on the ground. It was called SuitSat.",
      "visual": "ham radio",
-     "visual2": "radio antenna"
+     "visual2": "radio antenna",
+     "clips": [
+      "pb:40041",
+      "pb:179775",
+      "pb:26967"
+     ]
     },
     {
      "text": "For a while, it was a satellite of its own, in the shape of a person.",
      "visual": "satellite orbit",
-     "visual2": "human silhouette"
+     "visual2": "human silhouette",
+     "clips": [
+      "pb:37713",
+      "pb:187964"
+     ]
     },
     {
      "text": "And then the air began to win. Even at 250 miles up, there is still a trace of it.",
      "visual": "earth atmosphere",
-     "visual2": "thin clouds from space"
+     "visual2": "thin clouds from space",
+     "clips": [
+      "pb:73425",
+      "pb:204739"
+     ]
     },
     {
      "text": "It takes about a mile of height from the station every month, and the station has to use engines to climb back up. A suit has no engines.",
      "visual": "rocket engine",
-     "visual2": "falling leaf"
+     "visual2": "falling leaf",
+     "clips": [
+      "pb:10858",
+      "pb:231918",
+      "pb:81023"
+     ]
     },
     {
      "text": "So the empty suit sank, lap after lap, for seven months. On the seventh of September 2006, it came down over the ocean south west of Australia, and burned up like a shooting star.",
      "visual": "shooting star",
-     "visual2": "southern ocean"
+     "visual2": "southern ocean",
+     "clips": [
+      "pb:51559",
+      "pb:33194",
+      "pb:301757"
+     ]
     }
    ]
   },
@@ -373,37 +678,72 @@
     {
      "text": "Let us put it all together. You let go, and you have three answers, one after the other.",
      "visual": "three doors",
-     "visual2": "astronaut floating"
+     "visual2": "astronaut floating",
+     "clips": [
+      "pb:270022",
+      "pb:170790"
+     ],
+     "hook_clips": [
+      "pb:213648"
+     ]
     },
     {
      "text": "First there is the tether. Then the jetpack, which gives you a few slow tries, if you stay calm.",
      "visual": "climbing rope",
-     "visual2": "calm water"
+     "visual2": "calm water",
+     "clips": [
+      "pb:126663",
+      "pb:200657",
+      "pb:286278"
+     ]
     },
     {
      "text": "And after that, there is only the orbit itself. It may carry you back, or carry you off, and which one it is was decided by the direction of your very first push.",
      "visual": "compass",
-     "visual2": "earth orbit animation"
+     "visual2": "earth orbit animation",
+     "clips": [
+      "pb:28446",
+      "pb:18491",
+      "pb:107991"
+     ]
     },
     {
      "text": "There is a famous photo from 1984. An astronaut, alone in the black, with nothing holding him.",
      "visual": "old photograph",
-     "visual2": "astronaut floating free"
+     "visual2": "astronaut floating free",
+     "clips": [
+      "pb:5598",
+      "pb:97979"
+     ]
     },
     {
      "text": "His name was Bruce McCandless, and he was the first person ever to fly without a line. He went more than 300 feet away from the shuttle.",
      "visual": "space shuttle orbit",
-     "visual2": "astronaut jetpack"
+     "visual2": "astronaut jetpack",
+     "clips": [
+      "pb:106240",
+      "pb:65103"
+     ]
     },
     {
      "text": "He looks lost in that picture. He was not. He had a big jetpack, and a ship with a pilot that could come and get him.",
      "visual": "space shuttle orbit",
-     "visual2": "pilot cockpit"
+     "visual2": "pilot cockpit",
+     "clips": [
+      "pb:242",
+      "pb:83156",
+      "pb:34053"
+     ]
     },
     {
      "text": "That is the difference between floating and being lost. It is not the distance. It is having a way back.",
      "visual": "astronaut spacewalk",
-     "visual2": "open door light"
+     "visual2": "open door light",
+     "clips": [
+      "pb:213648",
+      "pb:6714",
+      "pb:7"
+     ]
     }
    ]
   }
