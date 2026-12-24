@@ -39,6 +39,9 @@ def rooster():
     return at([(0, s(480, 620, .16, 1)), (.20, s(600, 760, .14, 2)), (.38, s(640, 900, .20, 3)), (.60, s(900, 640, .62, 4))], 1.25)
 def meow(): d = .7; return _voice(lambda x: 420 + 330 * math.sin(math.pi * x ** .7), d, 950, 1900, 6, .03) * np.clip(np.minimum(t_(d) / .07, (d - t_(d)) / .2), 0, 1)
 def bark(): o = lambda k: _voice(lambda x: 330 - 170 * x, .14, 620, 1350, k, .25) * adsr(int(SR * .14), .004, .10, 0, .02); return at([(0, o(1)), (.26, o(2))], .42)
+def quack(): o = lambda k: _voice(lambda x: 270 - 70 * x, .15, 1050, 2300, k, .10) * adsr(int(SR * .15), .006, .11, 0, .02); return at([(0, o(1)), (.19, .8 * o(2))], .38)
+def drill(): d = 1.1; t = t_(d); return (glide(lambda x: 1500 + 500 * min(1, x * 6) + 60 * math.sin(70 * x), d, ((1, .5), (2, .35), (3, .25))) * (.8 + .2 * np.sin(2 * np.pi * 45 * t)) + .25 * band(noise(d, 12), 2500, 7000)) * np.clip(np.minimum(t / .08, (d - t) / .15), 0, 1)
+def horn(): o = lambda: glide(lambda x: 392, .16, ((1, 1), (2, .6), (3, .5), (4, .3), (5, .2))) * np.clip(np.minimum(t_(.16) / .01, (.16 - t_(.16)) / .03), 0, 1); return at([(0, o()), (.22, o())], .42)
 def moo(): d = 1.1; return _voice(lambda x: 118 + 34 * math.sin(math.pi * x ** .8), d, 330, 780, 7, .02) * np.clip(np.minimum(t_(d) / .12, (d - t_(d)) / .3), 0, 1)
 def splash(): d = .8; t = t_(d); x = band(noise(d, 4), 300, 6000) * np.exp(-t * 6); return x + at([(.08 + .07 * k, .5 * glide(lambda y, k=k: 420 + 90 * k + 700 * y, .06) * adsr(int(SR * .06), .004, .05, 0, .01)) for k in range(7)], d)
 def slurp(): d = .55; return band(noise(d, 5), 700, 4200) * (.5 + .5 * np.sin(2 * np.pi * 27 * t_(d))) * np.clip(np.minimum(t_(d) / .2, (d - t_(d)) / .05), 0, 1)
@@ -56,7 +59,7 @@ def quack_horn():
     return at([(0, n(233, .30)), (.36, n(174, .85))], 1.3)
 
 
-NAMES = ("boing", "rise", "fall", "thud", "switch", "register", "bell", "cluck", "squawk", "rooster", "meow", "bark", "moo", "splash", "slurp", "bubbles", "creak", "powerdown", "typing", "snore", "coins", "steps", "shiver", "quack_horn")
+NAMES = ("boing", "rise", "fall", "thud", "switch", "register", "bell", "cluck", "squawk", "rooster", "meow", "bark", "moo", "quack", "drill", "horn", "splash", "slurp", "bubbles", "creak", "powerdown", "typing", "snore", "coins", "steps", "shiver", "quack_horn")
 _c = {}
 def load(name):
     if name not in _c: _c[name] = norm(globals()[name]()) if name in NAMES else sfx.load(name)

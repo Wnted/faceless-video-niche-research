@@ -24,9 +24,9 @@ recordings). Our own work, **CC0 1.0**. `python src/absurd_sfx.py out/` writes t
 
 | Effect | What |
 |---|---|
-| cluck, squawk, rooster, meow, bark, moo | animals from a buzz with two formants |
+| cluck, squawk, rooster, meow, bark, moo, quack | animals from a buzz with two formants |
 | boing, rise, fall, thud, splash, slurp, bubbles, creak | movement and food |
-| switch, register, bell, coins, powerdown, typing | things |
+| switch, register, bell, coins, powerdown, typing, drill, horn | things |
 | snore, steps, shiver, quack_horn | people and the sad ending |
 | bed | the quiet plucked tune under the voice |
 

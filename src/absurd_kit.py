@@ -355,16 +355,54 @@ def shop(shelves=True):
     return counter, goods
 
 
-def fridge(out=False):
-    """Inside of a fridge as seen by somebody one metre tall. Shelf at z = 0, next shelf at z = 2.7. Returns the lamp material's strength setter."""
-    w = mat((.50, .68, .86), .6); y = 2.1
-    if not out:
-        for i in range(9): box((.05, .06, 9), mat((.42, .60, .80), .6), None, (-2.4 + .6 * i, y - .02, 1.5), .02)
-    if not out: box((7, .2, 9), w, None, (0, y + .1, 1.5))
-    for s in (-1, 1): box((.2, 5, 9), w, None, (s * 2.75, -.3, 1.5))
-    for s in (-1, 1):
-        for z in (-.2, 2.62): box((.10, 4.6, .16), mat("white", .5), None, (s * 2.62, -.3, z), .03)
-    box((5.4, 4.3, .10), mat((.40, .62, .74), .25, spec=.6), None, (0, 0, -.05), .02); box((5.4, 4.3, .08), mat((.75, .90, .96), .2), None, (0, 0, 2.75), .02); box((5.4, .10, .18), mat("white", .4), None, (0, -2.12 if not out else 2.12, -.03), .02)
-    m = bpy.data.materials.new("lamp"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (1, .9, .62, 1); b.inputs["Emission Color"].default_value = (1, .86, .5, 1)
-    lamp = empty(None, (0, .3 if not out else .8, 2.62)); capsule(.13, .7, m, lamp, seg=20).rotation_euler = (0, PI / 2, 0); box((1.3, .4, .10), mat("white", .4), lamp, (0, 0, .10), .03)
-    return lambda x: setattr(b.inputs["Emission Strength"], "default_value", 4 * x)
+# ---------------------------------------------------------------- shadows that have their own life
+def INK(): return mat((.018, .014, .035), .95, spec=0.0)
+
+
+def meshes(root): return [o for o in [root, *root.children_recursive] if o.type in ("MESH", "CURVE", "FONT") and o.data.materials]
+
+
+def ink_of(root, ink=None):
+    """Everything of a thing in one dark colour. Returns the thing."""
+    for o in meshes(root): o.data.materials.clear(); o.data.materials.append(ink or INK())
+    return root
+
+
+def shade_fig(who="you", at=(0, 0, 0), turn=0.0, size=1.0, ink=None):
+    """A figure as a shadow: dark all over, only the eyes are white."""
+    d = fig(who, at, turn, size); ink_of(d["root"], ink)
+    for e in d["eyes"]: e.data.materials.clear(); e.data.materials.append(mat("white", .3, emit=1.2)); e.location.y = -.205; e.location.x *= 1.05
+    return d
+
+
+def nude_of_shadow(d):
+    """A figure that has lost its shadow: its materials let the light through."""
+    for o in meshes(d["root"]):
+        m = o.data.materials[0]; n = m.name + " no shadow"
+        if n not in bpy.data.materials: c = m.copy(); c.name = n; S.sset(c, shadow_method="NONE")
+        o.data.materials[0] = bpy.data.materials[n]
+    return d
+
+
+def on_wall(root, y, x=0.0, size=1.0, turn=-PI / 2):
+    """Presses a thing flat on a wall at depth y, seen from the side."""
+    e = empty(None, (x, y, .03)); e.scale = (size, .012, size); root.parent = e; root.location = (0, 0, 0); root.rotation_euler = (0, 0, turn); ink_of(root); return e
+
+
+def duck(at=(0, 0, 0), turn=0.0, size=1.0):
+    """All black, with a flat bill. Looks along -y, poses like the hen."""
+    root = empty(None, at); root.rotation_euler = (0, 0, turn); root.scale = (size,) * 3; k = INK(); d = {"root": root}; body = empty(root, (0, 0, .22)); d["body"] = body
+    ball(.15, k, body, scale=(.85, 1.35, .85)); t = cyl(.075, .17, k, body, (0, .22, .07), seg=14, r2=.01); t.rotation_euler = (-1.0, 0, 0); neck = empty(body, (0, -.13, .06)); d["neck"] = neck; capsule(.050, .17, k, neck, (0, -.02, .09), 14); h = empty(neck, (0, -.04, .22)); d["head"] = h; ball(.085, k, h, seg=20)
+    ball(.055, k, h, (0, -.115, -.015), scale=(1, 1.35, .22), seg=16); d["bill"] = empty(h, (0, -.06, -.035)); ball(.050, k, d["bill"], (0, -.055, 0), scale=(1, 1.35, .20), seg=16)
+    for s in (-1, 1): ball(.018, mat("white", .3, emit=1.2), h, (s * .070, -.040, .025), seg=10); leg = empty(root, (s * .05, 0, .12)); d["leg" + "LR"[s > 0]] = leg; cyl(.013, .12, k, leg, (0, 0, -.05), seg=8); ball(.05, k, leg, (0, -.03, -.11), scale=(.9, 1.4, .2), seg=12)
+    return d
+
+
+def giraffe():
+    """About 3.1 m high, looks along -y."""
+    root = empty(); k = INK(); d = {"root": root, "legs": []}
+    for y in (-.30, -.20, .28, .38): g = empty(root, (0, y, 1.15)); capsule(.050, .95, k, g, (0, 0, -.55), 12); d["legs"].append(g)
+    o = ball(.30, k, root, (0, .04, 1.32), scale=(.7, 1.6, .85)); o.rotation_euler = (-.22, 0, 0); n = empty(root, (0, -.32, 1.45)); d["neck"] = n; c = capsule(.090, 1.25, k, n, (0, -.17, .62), 16, taper=.7); c.rotation_euler = (.26, 0, 0); h = empty(n, (0, -.36, 1.32)); d["head"] = h
+    ball(.115, k, h, scale=(.8, 1.15, .85)); ball(.080, k, h, (0, -.15, -.05), scale=(.85, 1.5, .8))
+    for s in (-1, 1): capsule(.016, .10, k, h, (s * .03, .03 + s * .02, .14), 8); ball(.022, k, h, (s * .03, .03 + s * .02, .21), seg=8); ball(.04, k, h, (s * .06, .10, .07), scale=(.6, 1.7, .6), seg=10)
+    t = empty(root, (0, .50, 1.38)); d["tail"] = t; capsule(.018, .5, k, t, (0, .06, -.25), 8); ball(.045, k, t, (0, .08, -.55), scale=(.8, .8, 1.6), seg=10); return d
