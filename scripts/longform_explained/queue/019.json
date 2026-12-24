@@ -224,7 +224,7 @@
      "clips": [
       "nasa:iss056e055758",
       "pb:12659",
-      "pb:3"
+      "pb:326934"
      ]
     },
     {
@@ -233,8 +233,7 @@
      "visual2": "stopwatch close up",
      "clips": [
       "card:clock",
-      "card:clock@2",
-      "pb:326934"
+      "card:clock@2"
      ]
     },
     {
@@ -744,7 +743,8 @@
      "visual2": "earth from space",
      "clips": [
       "nasa:iss074e0779393",
-      "pb:51560"
+      "pb:51560",
+      "pb:204739"
      ]
     },
     {
@@ -809,7 +809,8 @@
      "visual2": "empty desert wind",
      "clips": [
       "nasa:PIA00003",
-      "nasa:PIA18244"
+      "nasa:PIA18244",
+      "nasa:PIA24542"
      ]
     },
     {
@@ -874,7 +875,8 @@
      "visual2": "night desert stars",
      "clips": [
       "pb:38921",
-      "pb:32082"
+      "pb:32082",
+      "nasa:PIA24461"
      ]
     },
     {
@@ -901,7 +903,8 @@
      "visual2": "planet mars surface",
      "clips": [
       "pb:160402",
-      "nasa:PIA19808"
+      "nasa:PIA19808",
+      "nasa:PIA20316"
      ]
     },
     {
@@ -910,7 +913,8 @@
      "visual2": "mars rover",
      "clips": [
       "pb:197974",
-      "pb:359952"
+      "pb:359952",
+      "pb:197976"
      ]
     },
     {
@@ -947,7 +951,9 @@
      "visual": "planet mars",
      "visual2": "astronaut red planet",
      "clips": [
-      "pb:149029"
+      "pb:149029",
+      "pb:150605",
+      "pb:15298"
      ]
     },
     {
@@ -968,7 +974,9 @@
      "visual": "planet jupiter",
      "visual2": "icy moon",
      "clips": [
-      "nasa:PIA04866"
+      "nasa:PIA04866",
+      "nasa:PIA01081",
+      "nasa:PIA21771"
      ],
      "hook_clips": [
       "nasa:PIA01384"
@@ -1073,6 +1081,7 @@
      "visual2": "warm light clouds",
      "clips": [
       "pb:25780",
+      "pb:158384",
       "pb:199558"
      ],
      "hook_clips": [
@@ -1085,7 +1094,8 @@
      "visual2": "planet jupiter",
      "clips": [
       "nasa:ARC-1989-AC89-0146-1",
-      "nasa:ARC-1989-AC89-0146-2"
+      "nasa:ARC-1989-AC89-0146-2",
+      "pb:34517"
      ]
     },
     {
@@ -1293,7 +1303,8 @@
      "visual2": "saturn moon",
      "clips": [
       "nasa:PIA21440",
-      "pb:145736"
+      "pb:145736",
+      "nasa:PIA06254"
      ]
     },
     {
@@ -1311,7 +1322,8 @@
      "visual2": "open door light",
      "clips": [
       "nasa:PIA21624",
-      "pb:20837"
+      "pb:20837",
+      "pb:132363"
      ]
     }
    ]
@@ -1367,7 +1379,8 @@
      "visual2": "frozen thermometer",
      "clips": [
       "pb:32082",
-      "pb:47614"
+      "pb:47614",
+      "pb:292827"
      ]
     },
     {
@@ -1517,7 +1530,8 @@
      "visual2": "frozen thermometer",
      "clips": [
       "pb:142579",
-      "pb:281915"
+      "pb:281915",
+      "nasa:PIA18182"
      ]
     },
     {
