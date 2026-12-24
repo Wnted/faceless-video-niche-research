@@ -32,7 +32,7 @@
      "clips": [
       "pb:344326",
       "pb:29722",
-      "pb:176671"
+      "pb:184734"
      ],
      "hook_clips": [
       "pb:176671",
@@ -48,9 +48,9 @@
      "visual": "seismograph",
      "visual2": "cracked earth",
      "clips": [
-      "pb:89835",
-      "pb:70610",
-      "pb:117694"
+      "pb:117694",
+      "pb:21585",
+      "pb:128689"
      ]
     },
     {
@@ -79,7 +79,8 @@
      "visual2": "desert canyon aerial",
      "clips": [
       "pb:25752",
-      "pb:214949"
+      "pb:214949",
+      "pb:186517"
      ]
     },
     {
@@ -87,7 +88,7 @@
      "visual": "desert landscape",
      "visual2": "rock crack close up",
      "clips": [
-      "pb:176671"
+      "pb:207184"
      ]
     }
    ]
@@ -101,8 +102,7 @@
      "visual2": "earth from space",
      "clips": [
       "pb:284566",
-      "pb:70610",
-      "pb:5361"
+      "pb:70610"
      ],
      "hook_clips": [
       "pb:37713"
@@ -113,7 +113,6 @@
      "visual": "satellite in space",
      "visual2": "radar screen",
      "clips": [
-      "pb:37713",
       "pb:4511",
       "pb:107991"
      ]
@@ -134,7 +133,8 @@
      "visual2": "desert road aerial",
      "clips": [
       "pb:184734",
-      "pb:155218"
+      "pb:155218",
+      "pb:128506"
      ]
     },
     {
@@ -197,9 +197,9 @@
      "visual": "rock layers",
      "visual2": "geologist working",
      "clips": [
-      "pb:213025",
       "pb:40064",
-      "pb:73144"
+      "pb:73144",
+      "pb:204199"
      ]
     },
     {
@@ -209,7 +209,7 @@
      "clips": [
       "pb:20122",
       "pb:5438",
-      "pb:73144"
+      "pb:107425"
      ]
     },
     {
@@ -262,8 +262,8 @@
      "visual2": "lava close up",
      "clips": [
       "pb:252825",
-      "pb:219833",
-      "pb:111585"
+      "pb:111585",
+      "pb:65"
      ]
     },
     {
@@ -281,9 +281,9 @@
      "visual": "geologist rock",
      "visual2": "rock wall layers",
      "clips": [
-      "pb:219833",
       "pb:204199",
-      "pb:234084"
+      "pb:234084",
+      "pb:97289"
      ]
     },
     {
@@ -291,8 +291,9 @@
      "visual": "butter knife",
      "visual2": "sheet of paper",
      "clips": [
-      "pb:124522",
-      "pb:207994"
+      "pb:73144",
+      "pb:207994",
+      "pb:98238"
      ]
     },
     {
@@ -301,7 +302,8 @@
      "visual2": "deep canyon",
      "clips": [
       "pb:161623",
-      "pb:132397"
+      "pb:132397",
+      "pb:45341"
      ]
     },
     {
@@ -320,7 +322,8 @@
      "visual2": "glowing lava",
      "clips": [
       "pb:206895",
-      "pb:234084"
+      "pb:86629",
+      "pb:92287"
      ]
     },
     {
@@ -343,8 +346,8 @@
      "visual": "mountain time lapse",
      "visual2": "old rocks",
      "clips": [
-      "pb:197993",
-      "pb:228275"
+      "pb:228275",
+      "pb:360545"
      ],
      "hook_clips": [
       "pb:197993"
@@ -442,7 +445,8 @@
      "visual2": "ruler",
      "clips": [
       "pb:34766",
-      "pb:121293"
+      "pb:121293",
+      "pb:12794"
      ]
     },
     {
@@ -452,7 +456,7 @@
      "clips": [
       "pb:117694",
       "pb:204199",
-      "pb:165042"
+      "pb:40064"
      ]
     },
     {
@@ -507,7 +511,7 @@
      "visual": "flowing lava",
      "visual2": "volcano night",
      "clips": [
-      "pb:92287",
+      "pb:97291",
       "pb:65",
       "pb:219833"
      ]
@@ -528,7 +532,8 @@
      "visual2": "crowbar",
      "clips": [
       "pb:11001",
-      "pb:72830"
+      "pb:72830",
+      "pb:192743"
      ]
     },
     {
@@ -605,7 +610,8 @@
      "visual2": "old notebook",
      "clips": [
       "pb:331748",
-      "pb:41146"
+      "pb:41146",
+      "pb:37080"
      ]
     },
     {
@@ -613,9 +619,9 @@
      "visual": "ash cloud",
      "visual2": "airplane above clouds",
      "clips": [
-      "pb:266433",
-      "pb:9761",
-      "pb:30142"
+      "pb:30142",
+      "pb:44737",
+      "pb:9761"
      ]
     },
     {
@@ -658,8 +664,8 @@
      "visual": "africa map",
      "visual2": "ocean waves",
      "clips": [
-      "pb:12692",
       "pb:29722",
+      "pb:12693",
       "pb:344380"
      ],
      "hook_clips": [
@@ -734,8 +740,8 @@
      "visual": "salt flat",
      "visual2": "hand holding salt",
      "clips": [
-      "pb:128114",
-      "pb:128192"
+      "pb:128192",
+      "pb:140469"
      ],
      "hook_clips": [
       "pb:128114"
@@ -768,7 +774,7 @@
      "clips": [
       "pb:265140",
       "pb:90027",
-      "pb:128114"
+      "pb:88308"
      ]
     },
     {
@@ -787,7 +793,8 @@
      "visual2": "glowing lava",
      "clips": [
       "pb:89835",
-      "pb:219833"
+      "pb:219833",
+      "pb:234084"
      ]
     },
     {
