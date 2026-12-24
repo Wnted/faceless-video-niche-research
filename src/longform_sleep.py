@@ -281,9 +281,10 @@ class Clips:
         """pd: = a public domain picture from a museum's open access collection. The film must say that old art is old art."""
         used = {self.clips[i]["page"]: self.clips[i] for i in ids if i.startswith("pd:")}
         if not used: return []
-        by = [b for b, _ in collections.Counter(m["by"] for m in used.values() if m["by"] != "Unknown maker").most_common()]
-        return ["The pictures are historical art: paintings, prints, drawings, photographs and objects, not images of the day described. " + (self.note + " " if self.note else "") +
-                f"All are in the public domain, from the open access collections of {' and '.join(sorted({m['collection'] for m in used.values()}))}. By " + "; ".join(by) + "."]
+        by = [b for b, _ in collections.Counter(m["by"].split(" (")[0] for m in used.values() if m["by"] != "Unknown maker").most_common()]  # the full list is in the pin file
+        return ["The pictures are historical art, not images of the day described: old paintings, prints, drawings, photographs and objects. " + (self.note + " " if self.note else "") +
+                f"All are in the public domain, from the open access collections of {' and '.join(sorted({m['collection'] for m in used.values()}))}. By " + "; ".join(by[:14]) +
+                (" and others." if len(by) > 14 else ".")]
 
 
 def stamp_of(sec):
