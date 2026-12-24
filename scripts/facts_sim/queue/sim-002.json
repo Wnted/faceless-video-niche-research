@@ -4,76 +4,421 @@
  "scene": "stairs",
  "voice": "bf_emma",
  "title": "How Long Would It Take to Climb Stairs to the Moon?",
- "hook": "How long would it take to climb stairs to the Moon?",
+ "hook": "How long to climb stairs to the Moon?",
  "hook_text": "HOW LONG TO CLIMB TO THE MOON?",
  "claim": "At one step a second without a break, stairs to the Moon would take about 67 years",
- "note": "NOT TO SCALE. 7 INCH STEPS, NO BREAKS",
- "surprise": 4,
+ "note": "7 INCH STEPS, NO BREAKS, NOT TO SCALE",
+ "surprise": 9,
  "lines": [
   {
-   "text": "Normal steps, one every second. No sleep, no snacks.",
+   "text": "One step every second. You packed a sandwich.",
+   "num": {
+    "label": "STEPS",
+    "to": 10,
+    "from": 0,
+    "at": [
+     0,
+     0.9
+    ],
+    "ease": "lin"
+   },
+   "shots": [
+    {
+     "view": "feet",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "steps",
+       0.4
+      ]
+     ]
+    },
+    {
+     "view": "sandwich",
+     "at": "You packed",
+     "sfx": [
+      [
+       0,
+       "pop3",
+       0.3
+      ],
+      [
+       0.7,
+       "step",
+       0.3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One minute. A gull steals it.",
    "num": {
     "label": "STEPS",
     "to": 60,
+    "from": 10,
     "at": [
      0,
-     1
+     0.8
     ],
     "ease": "lin"
-   }
+   },
+   "shots": [
+    {
+     "view": "gull",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "cry",
+       0.32
+      ],
+      [
+       0.62,
+       "snap",
+       0.35
+      ],
+      [
+       0.75,
+       "whoosh",
+       0.3
+      ],
+      [
+       1.2,
+       "cry",
+       0.2
+      ],
+      [
+       1.02,
+       "steps",
+       0.3
+      ]
+     ]
+    }
+   ]
   },
   {
-   "text": "After a full day you're only 15 kilometers up.",
+   "text": "14 hours: you pass Everest.",
+   "say": "Fourteen hours. You pass Everest.",
    "num": {
     "label": "STEPS",
+    "to": "everest_steps",
     "from": 60,
-    "to": "day_steps",
     "at": [
      0,
-     0.7
+     0.6
     ],
-    "ease": "in"
-   }
+    "ease": "in",
+    "sig": 2
+   },
+   "shots": [
+    {
+     "view": "everest",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "gust",
+       0.4
+      ],
+      [
+       0.8,
+       "gasp",
+       0.35
+      ]
+     ]
+    }
+   ]
   },
   {
-   "text": "The Moon is 2.1 billion steps away. That's 67 years of climbing.",
+   "text": "26 days: the space station.",
+   "say": "Twenty-six days. The space station.",
    "num": {
     "label": "STEPS",
-    "from": "day_steps",
-    "to": "steps",
-    "sig": 2,
+    "to": "iss_steps",
+    "from": 50000,
+    "at": [
+     0,
+     0.6
+    ],
+    "ease": "in",
+    "sig": 2
+   },
+   "shots": [
+    {
+     "view": "iss",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "whoosh",
+       0.35
+      ],
+      [
+       0.55,
+       "ding",
+       0.18
+      ],
+      [
+       0.95,
+       "gasp",
+       0.3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A whole year. Almost there?",
+   "num": {
+    "hide": true
+   },
+   "shots": [
+    {
+     "view": "line",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "rocket",
+       0.3
+      ],
+      [
+       1.0,
+       "riser",
+       0.25
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nope. 1.5 percent.",
+   "say": "Nope. One point five percent.",
+   "tags": [
+    {
+     "text": "NOPE",
+     "at": [
+      0,
+      0.45
+     ],
+     "stamp": true,
+     "y": 560
+    },
+    {
+     "text": "1.5% OF THE WAY",
+     "at": [
+      0.45,
+      1
+     ],
+     "y": 500
+    }
+   ],
+   "shots": [
+    {
+     "view": "birthday",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "stamp",
+       0.45
+      ],
+      [
+       0.5,
+       "sad",
+       0.32
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Your beard grows 8 meters. You trip on it.",
+   "say": "Your beard grows eight meters. You trip on it.",
+   "num": {
+    "label": "METERS OF BEARD",
+    "to": "beard_m",
+    "from": 0,
     "at": [
      0,
      0.5
     ],
-    "ease": "in"
-   }
-  },
-  {
-   "text": "But the Moon drifts away, almost 4 centimeters a year. So when you reach the top, 14 steps are missing.",
-   "num": {
-    "label": "STEPS MISSING",
-    "from": 0,
-    "to": "missing",
-    "sig": 2,
-    "at": [
-     0.62,
-     0.95
-    ],
-    "ease": "lin"
+    "ease": "lin",
+    "sig": 1
    },
-   "sfx": [
-    [
-     0.6,
-     "impact"
-    ]
+   "shots": [
+    {
+     "view": "beard",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "slide_up",
+       0.3
+      ],
+      [
+       0.7,
+       "squeak",
+       0.2
+      ]
+     ]
+    },
+    {
+     "view": "trip",
+     "at": "You trip",
+     "sfx": [
+      [
+       0,
+       "boing",
+       0.2
+      ],
+      [
+       0.24,
+       "crowd",
+       0.14
+      ],
+      [
+       0.56,
+       "boom",
+       0.24
+      ]
+     ]
+    }
    ]
   },
   {
-   "text": "And someone down there already wants to know.",
+   "text": "67 years later, you made it!",
+   "say": "Sixty-seven years later, you made it!",
+   "num": {
+    "label": "STEPS",
+    "to": "steps",
+    "from": 0,
+    "at": [
+     0,
+     0.8
+    ],
+    "ease": "in",
+    "sig": 2
+   },
+   "shots": [
+    {
+     "view": "top",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "steps",
+       0.3
+      ],
+      [
+       0.68,
+       "fanfare",
+       0.32
+      ],
+      [
+       0.75,
+       "pops",
+       0.22
+      ],
+      [
+       1.09,
+       "stamp",
+       0.32
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "But the Moon moved. 14 steps are missing.",
+   "say": "But the Moon moved. Fourteen steps are missing.",
+   "num": {
+    "label": "STEPS MISSING",
+    "to": "missing",
+    "from": 0,
+    "at": [
+     0.35,
+     0.85
+    ],
+    "ease": "lin",
+    "sig": 2,
+    "wait": true
+   },
+   "shots": [
+    {
+     "view": "gap",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "scratch",
+       0.4
+      ],
+      [
+       0.75,
+       "pop1",
+       0.25
+      ],
+      [
+       1.05,
+       "pop2",
+       0.25
+      ],
+      [
+       1.35,
+       "pop3",
+       0.25
+      ],
+      [
+       1.7,
+       "pop4",
+       0.25
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Guess who's up there? So, jump!",
    "num": {
     "hide": true
-   }
+   },
+   "shots": [
+    {
+     "view": "gullmoon",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "cry",
+       0.35
+      ],
+      [
+       0.55,
+       "plop",
+       0.2
+      ]
+     ]
+    },
+    {
+     "view": "jump",
+     "at": "So",
+     "sfx": [
+      [
+       0,
+       "steps",
+       0.35
+      ],
+      [
+       0.4,
+       "boing",
+       0.3
+      ]
+     ]
+    }
+   ]
   }
  ],
  "calc": {
@@ -126,6 +471,28 @@
     "unit": "steps per second",
     "source": "assumption",
     "quote": "one step a second without a break, our rule for the question"
+   },
+   {
+    "name": "everest",
+    "value": "8848.86",
+    "unit": "m",
+    "source": 3,
+    "quote": "measured in 2020 through a joint survey by Nepalese and Chinese authorities as 8,848.86 m"
+   },
+   {
+    "name": "station",
+    "value": "400000",
+    "unit": "m",
+    "source": 4,
+    "quote": "The station orbits at an altitude of about 400 km (250 mi)"
+   },
+   {
+    "name": "hair",
+    "value": "1",
+    "unit": "cm per month",
+    "source": 5,
+    "quote": "hair grows about 1 cm per month on average",
+    "assumed": "we use it for a beard that is never cut and never stops growing"
    }
   ],
   "steps": [
@@ -143,16 +510,6 @@
     "name": "years",
     "expr": "steps / pace / year",
     "unit": "years"
-   },
-   {
-    "name": "day_steps",
-    "expr": "86400 * pace",
-    "unit": "steps in a day"
-   },
-   {
-    "name": "day_km",
-    "expr": "day_steps * step / 1000",
-    "unit": "km after a day"
    },
    {
     "name": "moved",
@@ -173,37 +530,71 @@
     "name": "inches",
     "expr": "step / 0.0254",
     "unit": "inches"
+   },
+   {
+    "name": "everest_steps",
+    "expr": "everest / step",
+    "unit": "steps, counted from sea level"
+   },
+   {
+    "name": "everest_h",
+    "expr": "everest_steps / pace / 3600",
+    "unit": "hours"
+   },
+   {
+    "name": "iss_steps",
+    "expr": "station / step",
+    "unit": "steps"
+   },
+   {
+    "name": "iss_days",
+    "expr": "iss_steps / pace / 86400",
+    "unit": "days"
+   },
+   {
+    "name": "year_pct",
+    "expr": "year * pace * step / climb * 100",
+    "unit": "percent of the way after one year"
+   },
+   {
+    "name": "beard_m",
+    "expr": "years * 12 * hair / 100",
+    "unit": "m of beard"
    }
   ],
   "says": [
    {
-    "line": 2,
-    "phrase": "15 kilometers",
-    "value": "day_km",
-    "is": 15,
-    "tol": 0.03
+    "line": 3,
+    "phrase": "14 hours",
+    "value": "everest_h",
+    "is": 14
    },
    {
-    "line": 3,
-    "phrase": "2.1 billion",
-    "value": "steps",
-    "is": 2100000000.0
+    "line": 4,
+    "phrase": "26 days",
+    "value": "iss_days",
+    "is": 26
    },
    {
-    "line": 3,
+    "line": 6,
+    "phrase": "1.5 percent",
+    "value": "year_pct",
+    "is": 1.5
+   },
+   {
+    "line": 7,
+    "phrase": "8 meters",
+    "value": "beard_m",
+    "is": 8
+   },
+   {
+    "line": 8,
     "phrase": "67 years",
     "value": "years",
     "is": 67
    },
    {
-    "line": 4,
-    "phrase": "4 centimeters",
-    "value": "drift_cm",
-    "is": 4,
-    "tol": 0.06
-   },
-   {
-    "line": 4,
+    "line": 9,
     "phrase": "14 steps",
     "value": "missing",
     "is": 14,
@@ -238,27 +629,108 @@
    "name": "arXiv 1001.0097, on the recession of the Moon (abstract)",
    "url": "https://arxiv.org/abs/1001.0097",
    "checked": "opened"
+  },
+  {
+   "name": "Wikipedia, Mount Everest",
+   "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+   "checked": "opened"
+  },
+  {
+   "name": "Wikipedia, International Space Station",
+   "url": "https://en.wikipedia.org/wiki/International_Space_Station",
+   "checked": "opened"
+  },
+  {
+   "name": "Wikipedia, Human hair growth",
+   "url": "https://en.wikipedia.org/wiki/Human_hair_growth",
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-24",
   "pass": 2,
-  "by": "sim-shorts-go-live, second check: every source opened, every number recalculated (Claude, not the writer)",
-  "key": "0aaec7c01a018e4b"
+  "by": "review agent of sprint/sim-shorts-pace (sources and sums), last corrections and open sources checked by the fixer (Claude, not the writer)",
+  "key": "bf3f9a05030999ba"
  },
+ "card_y": 1400,
+ "bed": "drift",
+ "speed": 0.99,
+ "note_line": 2,
+ "hook_shots": [
+  {
+   "view": "leap",
+   "at": 0,
+   "sfx": [
+    [
+     0,
+     "gust",
+     0.35
+    ],
+    [
+     0.35,
+     "crowd",
+     0.14
+    ]
+   ]
+  },
+  {
+   "view": "reach",
+   "at": "stairs",
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.28
+    ],
+    [
+     0.3,
+     "slide_up",
+     0.16
+    ]
+   ]
+  }
+ ],
  "render": {
   "file": "sim-002.mp4",
-  "sha256": "0fcb866e3bcfb5570b9bb2d4e99fa821006092670110a52df35658884b9e293f",
-  "key": "c53199bda2a84f27",
-  "seconds": 21.3,
-  "looked": "Claude (sprint/sim-shorts-go-live) looked at the frames of this file, 2026-12-24; the lead approved the look on the render before it",
+  "sha256": "81f360f349645b94e800e23082d99f0f498cdf5d1a2e25c70696db0342057631",
+  "key": "17b41dd07d6809f7",
+  "seconds": 23.4,
+  "looked": "Claude (fixer), three frames a second of the finished file, run 51598862016, 2026-12-24",
+  "pace": {
+   "shots": 15,
+   "cuts_seen": 16,
+   "longest_shot": 2.42,
+   "sounds": 39,
+   "words_a_minute": 187,
+   "longest_pause": 0.17,
+   "bed_db": -17.9
+  },
   "heard": {
    "how": "speech-to-text",
    "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
    "date": "2026-12-24",
-   "sha256": "0fcb866e3bcfb5570b9bb2d4e99fa821006092670110a52df35658884b9e293f",
-   "misheard": []
+   "sha256": "81f360f349645b94e800e23082d99f0f498cdf5d1a2e25c70696db0342057631",
+   "misheard": [
+    {
+     "model": "faster-whisper small.en",
+     "second": 12.8,
+     "script": "1.5 percent.",
+     "heard": "1 .5%."
+    },
+    {
+     "model": "faster-whisper medium.en",
+     "second": 7.9,
+     "script": "Everest.",
+     "heard": "everist"
+    },
+    {
+     "model": "faster-whisper medium.en",
+     "second": 12.8,
+     "script": "1.5 percent.",
+     "heard": "1 .5"
+    }
+   ]
   }
  },
- "card_y": 335
+ "note_y": 440
 }

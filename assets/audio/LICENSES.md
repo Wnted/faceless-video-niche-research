@@ -13,6 +13,7 @@ They are our own work and released as **CC0 1.0** (public domain dedication). Re
 | stamp.wav | stamp thud (spare) | src/sfx.py `stamp()` | CC0, own synthesis |
 | heartbeat.wav | genius countdown heartbeat | src/sfx.py `heartbeat()` | CC0, own synthesis |
 | riser.wav | short noise riser (spare) | src/sfx.py `riser()` | CC0, own synthesis |
+| (no file, made in memory) | cartoon sounds of the fast simulated Shorts: moo, bark, yelp, gull cry, crowd, gasp, cowbell, boing, snap, crack, splat, slides, rocket, balloon pops, squeak, propeller, gust, boom, steps, spring, fanfare, splash | src/sim_sounds.py | CC0, own synthesis, no samples |
 
 Music beds (`focus`, `bounce`, `drift`) are not stored: `sfx.music()` renders them at runtime from code
 (kick / clap / hats / bass / pad / arp, 112-124 BPM). Same licence: CC0, own synthesis.

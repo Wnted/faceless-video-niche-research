@@ -9,7 +9,7 @@ check(script) recalculates all of it, so a wrong number in the text or on the co
 A line's "num" runs the on-screen counter: {"label", "to": name or number, "from", "sig", "fmt": int | tiny, "at": [a, b], "ease": lin | in | out | exp}.
 "sig" rounds the number the counter ends on, the way the voice says it. "wait": true keeps the counter away until it starts to run.
 A line's "tags" are short labels under the counter: [{"text", "at": [a, b]}], a and b = parts of the line. A number in one must be spoken in that line."""
-import ast, datetime, hashlib, json, math, operator, re
+import ast, datetime, difflib, hashlib, json, math, operator, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,7 +37,9 @@ def values(script):
     """{name: number} of all inputs and steps."""
     out = {}
     for x in script["calc"]["inputs"]: out[x["name"]] = calc(x["value"], {})
-    for x in script["calc"]["steps"]: out[x["name"]] = calc(x["expr"], out)
+    for x in script["calc"]["steps"]:
+        if x["name"] in out: raise ValueError(f"{x['name']} is calculated twice")
+        out[x["name"]] = calc(x["expr"], out)
     return out
 
 
@@ -89,6 +91,83 @@ def count_at(plan, beats, t):
     return p["label"], v, text.rstrip("0") if x >= 1 and p["fmt"] == "tiny" and "." in text else text  # ends on 0.001, the way it is said
 
 
+# ---------------------------------------------------------------- shots and pace (docs/sim-shorts.md, "Pace")
+MAX_SHOT, MIN_SHOTS, SOUND_EVERY, LENGTH, WPM, PAUSE = 3.0, 11, 3.0, (22.0, 28.0), (165, 190), .20
+
+
+def lines_of(script):
+    """The hook and the lines as one list of {"text", "say", "shots", ...}, 0 = hook."""
+    return [{"text": script["hook"], "say": script.get("hook_say"), "shots": script.get("hook_shots") or [], "sfx": []}] + script["lines"]
+
+
+def word_times(text, say=None, stops=()):
+    """[[start, end]] of every written word as parts of the spoken line. Measured in letters of what is really said ("Twenty-six hundred", not
+    "2,600"), with room for the breath after a full stop. stops = [[start, end]] of the silences found in the voice, as parts of the line: the
+    breath that lies nearest to one is moved onto it."""
+    said, T = (say or text).split(), text.split(); plain = lambda w: re.sub(r"[^a-z0-9]", "", w.lower()); w = lambda x: (4 if re.fullmatch(r"[B-HJ-Z]\W*", x) else len(x)) + 1
+    rest = lambda x: 3 if x[-1] in ".?!:" else 1 if x[-1] == "," else 0; at, t = [], 0
+    for x in said: at.append([t, t + w(x)]); t += w(x) + rest(x)
+    total = t - rest(said[-1]); at = [[a / total, b / total] for a, b in at]; old, new, left = [0.0], [0.0], [list(q) for q in stops]
+    for k, x in enumerate(said[:-1]):
+        if not rest(x) or not left: continue
+        q = min(left, key=lambda q: abs((q[0] + q[1]) / 2 - (at[k][1] + at[k + 1][0]) / 2))
+        if abs(q[0] - at[k][1]) < .16 and q[0] > new[-1]: old += [at[k][1], at[k + 1][0]]; new += q; left = [z for z in left if z[0] > q[0]]
+    old.append(1.0); new.append(1.0)
+    def move(x): i = max(j for j in range(len(old) - 1) if old[j] <= x + 1e-9); return new[i] + (x - old[i]) / max(1e-9, old[i + 1] - old[i]) * (new[i + 1] - new[i])
+    at = [[move(a), move(b)] for a, b in at]; out = [None] * len(T)
+    for op, a, b, c, d in difflib.SequenceMatcher(None, [plain(x) for x in T], [plain(x) for x in said], False).get_opcodes():
+        if op == "equal": out[a:b] = at[c:d]; continue
+        s = at[c][0] if c < len(at) else 1.0; e = at[d - 1][1] if d > c else s; n = sum(w(x) for x in T[a:b]); z = 0
+        for k in range(a, b): out[k] = [s + (e - s) * z / n, s + (e - s) * (z + w(T[k])) / n]; z += w(T[k])
+    return out
+
+
+def word_at(text, at, say=None, times=None):
+    """Where in a line something happens, 0..1. at = a number, or words of the line: they start there, as they are spoken."""
+    if not isinstance(at, str): return float(at)
+    k = text.lower().find(at.lower())
+    if k < 0: raise ValueError(f"{at!r} is not in the line {text!r}")
+    return (times or word_times(text, say))[len((text[:k] + "x").split()) - 1][0]
+
+
+def shots_of(script, beats, words=None):
+    """[{"view", "line", "start", "end", "sfx": [[second, name, volume]]}] of the whole video from the "shots" of every line.
+    A shot: {"view": the picture in the scene, "at": 0..1 or words of the line, "sfx": [[seconds after the cut, name, volume]]}.
+    words: per line the seconds of its words (sim_shorts.words_of), when the voice exists."""
+    out = []
+    for i, l in enumerate(lines_of(script)):
+        a, b = beats[i]; tm = words and [[(x - a) / (b - a), (y - a) / (b - a)] for x, y in words[i]]
+        for x in l.get("shots") or []: s = a + word_at(l["text"], x.get("at", 0), l.get("say"), tm) * (b - a); out.append({**{k: v for k, v in x.items() if k not in ("at", "sfx")}, "line": i, "start": round(s, 4), "sfx": [[round(s + e[0], 3), e[1], e[2] if len(e) > 2 else .3] for e in x.get("sfx") or []]})
+    for x, y in zip(out, out[1:] + [{"start": beats[-1][1]}]): x["end"] = y["start"]
+    return out
+
+
+def spoken_words(script): return sum(len(re.findall(r"[A-Za-z0-9][\w',.]*", (l.get("say") or l["text"]).replace("-", " "))) for l in lines_of(script))
+
+
+def pace(shots, sounds, total, words=None, cuts=None):
+    """Why a video is too slow, as a list. shots from shots_of, sounds = seconds at which an effect was really mixed in, cuts = seconds of the
+    cuts found in the finished pictures (sim_shorts.find_cuts); without them the plan is judged alone."""
+    e = []
+    if not shots: return ["no shot list: a simulated Short needs \"shots\" on its lines"]
+    if shots[0]["start"] > 0: e.append("the first shot must start at 0")
+    for x in shots:
+        d = x["end"] - x["start"]
+        if d > MAX_SHOT: e.append(f"shot {x['view']} at {x['start']:.1f} s lasts {d:.1f} s, over {MAX_SHOT:.0f}")
+        if d < .45: e.append(f"shot {x['view']} at {x['start']:.1f} s lasts {d:.2f} s, too short to read")
+    e += [f"{y['view']} follows itself at {y['start']:.1f} s: no cut" for x, y in zip(shots, shots[1:]) if x["view"] == y["view"]]
+    if len(shots) < MIN_SHOTS: e.append(f"{len(shots)} shots, {MIN_SHOTS} needed")
+    if not LENGTH[0] <= total <= LENGTH[1]: e.append(f"{total:.1f} s long, want {LENGTH[0]:.0f} to {LENGTH[1]:.0f}")
+    if sounds is not None:
+        if len(sounds) < total / SOUND_EVERY: e.append(f"{len(sounds)} sounds in {total:.0f} s, under one per {SOUND_EVERY:.0f} s")
+        t = [0.0, *sorted(sounds), total]; e += [f"no sound from {a:.1f} to {b:.1f} s" for a, b in zip(t, t[1:]) if b - a > SOUND_EVERY]
+    if words and not WPM[0] <= words / total * 60 <= WPM[1]: e.append(f"{words / total * 60:.0f} words a minute, want {WPM[0]} to {WPM[1]}")
+    if cuts is not None:
+        t = [0.0, *cuts, total]; e += [f"the pictures show no cut from {a:.1f} to {b:.1f} s" for a, b in zip(t, t[1:]) if b - a > MAX_SHOT]
+        if len(cuts) + 1 < MIN_SHOTS: e.append(f"only {len(cuts)} cuts can be seen, {MIN_SHOTS - 1} needed")
+    return e
+
+
 # ---------------------------------------------------------------- rules
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _BIG = {"hundred": 100, "thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12, "hundredth": .01, "thousandth": .001, "millionth": 1e-6, "billionth": 1e-9, "trillionth": 1e-12}
@@ -137,7 +216,8 @@ def check(s, final=True):
     if s["scene"] not in SCENES: e.append(f"unknown scene {s['scene']}")
     if not s["hook"].rstrip().endswith("?"): e.append("the hook must be the question")
     if len(s["hook"].split()) > 12: e.append("hook over 12 words: the question must land in the first seconds")
-    if not 4 <= n <= 6: e.append(f"{n} lines (want 4-6)")
+    fast = bool(s.get("hook_shots"))  # a script with a shot list; the older ones have to be rebuilt before they may post
+    if not (7 <= n <= 14 if fast else 4 <= n <= 6): e.append(f"{n} lines (want {'7-14' if fast else '4-6'})")
     text = [s["hook"]] + [l["text"] for l in s["lines"]]; w = sum(len(t.split()) for t in text)
     if not 52 <= w <= 95: e.append(f"{w} words (want 52-95, 20 to 35 s)")
     if re.search("[\u2013\u2014]", json.dumps([s[k] for k in ("title", "hook", "hook_text", "claim", "note", "lines", "sources")], ensure_ascii=False)): e.append("no em or en dashes")
@@ -174,6 +254,14 @@ def check(s, final=True):
             elif len(g["text"]) > 40: e.append(f"line {i}: tag over 40 characters")
             for m in [*_NUM.finditer(g["text"]), *_WORD.finditer(g["text"])]:
                 if number_in(m[0]) not in [y["is"] for y in s["calc"].get("says") or [] if y["line"] == i]: e.append(f"line {i}: {m[0]} on a tag is not spoken there")
+    if fast:
+        for i, l in enumerate(lines_of(s)):
+            if not l.get("shots"): e.append(f"line {i} has no shot")
+            for x in l.get("shots") or []:
+                try: word_at(l["text"], x.get("at", 0))
+                except ValueError as y: e.append(f"line {i}: {y}")
+        if not isinstance(s.get("note_line"), int) or not 1 <= s["note_line"] <= n: e.append("note_line = the one line that shows the assumption")
+    elif final: e.append("no shot list: too slow for the pace rule, rebuild it first (docs/sim-shorts.md)")
     try: counter(s)
     except Exception as x: e.append(f"counter: {x!r}")
     if not any(c for c in ([s.get("hook_num")] + [l.get("num") for l in s["lines"]])): e.append("no running number")
@@ -184,8 +272,8 @@ def check(s, final=True):
 
 
 def approved(s):
-    """Somebody who did not write it did the second fact check. Whether it still counts is up to check()."""
-    p = (s.get("fact_check") or {}).get("pass"); return isinstance(p, int) and p >= 2
+    """Somebody who did not write it did the second fact check, and nothing holds it back ("hold": the reason). Whether it still counts is up to check()."""
+    p = (s.get("fact_check") or {}).get("pass"); return isinstance(p, int) and p >= 2 and not s.get("hold")
 
 
 def facts_key(s):
@@ -195,17 +283,18 @@ def facts_key(s):
 
 def render_key(s):
     """Changes with everything a viewer sees or hears of the script, so an edited script needs a new render."""
-    seen = [s.get(k) for k in ("scene", "voice", "card_y", "title", "hook", "hook_say", "hook_text", "hook_num", "note", "lines")] + [values(s)]
+    seen = [s.get(k) for k in ("scene", "voice", "card_y", "title", "hook", "hook_say", "hook_text", "hook_num", "note", "lines", *(k for k in ("hook_shots", "note_line", "note_y", "bed", "speed") if k in s))] + [values(s)]
     return hashlib.sha1(json.dumps(seen, sort_keys=True).encode()).hexdigest()[:16]
 
 
 def ready_error(s, folder=None):
-    """Why the finished video of a script may not be posted, or None. render = {"file", "sha256", "key", "seconds", "looked": who saw the frames and when,
+    """Why the finished video of a script may not be posted, or None. render = {"file", "sha256", "key", "seconds", "looked": who saw the frames and when, "pace": what finish() measured,
     "heard": {"how": "speech-to-text" or "person", "by", "date", "sha256": the file that was heard, "misheard": [...]}}."""
     r = s.get("render") or {}; f = Path(folder or READY) / str(r.get("file") or "none")
     if not r.get("file") or not f.is_file(): return "no finished video"
     if r.get("key") != render_key(s): return "the script changed after the render"
     if hashlib.sha256(f.read_bytes()).hexdigest() != r.get("sha256"): return "the video file is not the one that was looked at"
+    if s.get("hook_shots") and not (r.get("pace") or {}).get("cuts_seen"): return "the pace was not measured in the finished video (an animatic?)"
     if not str(r.get("looked") or "").strip(): return "nobody looked at the video"
     h = r.get("heard")
     if not isinstance(h, dict) or h.get("how") not in ("speech-to-text", "person") or not str(h.get("by") or "").split(", no person")[0].strip(" ,"): return "no listening check of the video"
