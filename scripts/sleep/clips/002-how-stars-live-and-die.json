@@ -158,7 +158,6 @@
    "nasa:GSFC_20171208_Archive_e002152"
   ],
   "protostar": [
-   "pb:208576",
    "nasa:PIA18168",
    "nasa:PIA14101",
    "nasa:GSFC_20171208_Archive_e000497"
@@ -1138,12 +1137,6 @@
    "sec": 26,
    "by": "AiVreaSaStii",
    "page": "https://pixabay.com/videos/id-133518/"
-  },
-  "pb:208576": {
-   "url": "https://cdn.pixabay.com/video/2024/04/19/208576_medium.mp4",
-   "sec": 14,
-   "by": "olenchic",
-   "page": "https://pixabay.com/videos/id-208576/"
   },
   "nasa:PIA18168": {
    "url": "https://images-assets.nasa.gov/image/PIA18168/PIA18168~large.jpg",
