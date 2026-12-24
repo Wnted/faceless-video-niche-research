@@ -2,11 +2,11 @@
  "id": "351",
  "topic": "the human body and everyday science",
  "title": "Do Newborn Babies Cry With an Accent?",
- "hook": "Newborn babies already cry with an accent.",
- "hook_text": "BABIES HAVE ACCENTS",
+ "hook": "Newborn babies seem to cry with an accent.",
+ "hook_text": "ACCENT AT BIRTH?",
  "pattern": "hidden_story",
  "hook_visual": "newborn baby crying",
- "claim": "The melody of a newborn's cry depends on the language its mother speaks",
+ "claim": "The melody of a newborn's cry seems to depend on the language its mother speaks",
  "lines": [
   {
    "text": "Scientists recorded 30 French and 30 German babies shortly after birth.",
@@ -52,7 +52,7 @@
    ]
   },
   {
-   "text": "That took 6,480 cries from 102 babies. About 64 each.",
+   "text": "That took 6,480 cries from 102 babies. Both studies come from one lab, so others still have to confirm it.",
    "visual": "baby crying",
    "visual2": "headphones listening",
    "label": "6,480 CRIES",
@@ -90,11 +90,19 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "changed": []
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [
+   "hook: was \"Newborn babies already cry with an accent.\"",
+   "hook_text: was \"BABIES HAVE ACCENTS\"",
+   "claim: was \"The melody of a newborn's cry depends on the language its mother speaks\"",
+   "5: was \"That took 6,480 cries from 102 babies. About 64 each.\""
+  ],
+  "note": "Every page in sources opened again and every line held against it. Both papers were read as abstracts on PubMed. Wermke's group (Wuerzburg) is behind both. A 2017 paper in Infancy (Gustafson et al., doi 10.1111/infa.12192) says in its title that cries are unique to individuals but not to language environment; only a search excerpt could be read, so it is not quoted, but the hook, claim and last line are now careful."
  },
  "hook_clips": [
   "pb:115458"
- ]
+ ],
+ "order": 253
 }

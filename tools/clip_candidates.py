@@ -150,13 +150,21 @@ def font(size, bold=False):
     except Exception: return ImageFont.load_default(size)
 
 
-def still(url, get=requests.get):
+def still(url, get=requests.get, sleep=time.sleep, tries=7):
+    """One preview still. The preview servers refuse for a while after some hundred quick downloads (24 Dec 2026: the second half of two
+    scripts came out as "no still"), so a refusal (429, 403, 5xx) is waited out: 5 s, 10 s, ... 60 s."""
     if not url: return None
-    try:
-        r = get(url, timeout=30, **({"params": {"auto": "compress", "w": 400}} if "pexels.com" in url and "?" not in url else {}))
-        return Image.open(io.BytesIO(r.content)).convert("RGB") if r.ok else None
-    except Exception:
-        return None
+    for n in range(tries):
+        try:
+            r = get(url, timeout=30, **({"params": {"auto": "compress", "w": 400}} if "pexels.com" in url and "?" not in url else {}))
+            if r.ok: return Image.open(io.BytesIO(r.content)).convert("RGB")
+            if r.status_code not in (403, 429) and r.status_code < 500: return None
+            why = r.status_code
+        except Exception as e:
+            why = type(e).__name__
+        if n + 1 < tries: sleep(min(60, 5 * 2 ** n))
+    print(f"no still after {tries} tries ({why}): {url}", flush=True)
+    return None
 
 
 def draw(out, title, rows, landscape, fetch=still):

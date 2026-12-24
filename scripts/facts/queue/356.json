@@ -82,14 +82,25 @@
     4
    ],
    "checked": "opened"
+  },
+  {
+   "name": "Contagious yawning is not a signal of empathy: no evidence of familiarity, gender or prosociality biases in dogs (Proceedings of the Royal Society B, 2020)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32075525/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "changed": []
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [],
+  "note": "Every page in sources opened again and every line held against it. The 21 of 29 dogs are one small study; a 2020 reanalysis of six studies also found that dogs catch yawns, and it was added as a source."
  },
  "hook_clips": [
   "pb:264363"
- ]
+ ],
+ "order": 242
 }

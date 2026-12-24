@@ -7,7 +7,7 @@ Spec: sprint item `longform-demand-pass`. Numbers: `research/longform-demand/res
 1. **We cannot say yet why our long videos get 0 to 15 views.** The number that would decide it, how often YouTube showed them and how many people clicked, is missing.
 2. **Our result is low, but not strange.** Most long videos of tiny channels get under 50 views. In our 12 topic searches with normal ranking the middle small channel got 6 to 204 views, except for Bible quizzes.
 3. **The clearest thing we can change is the topic and the promise in the title.** Several of our queued titles are made by dozens of tiny channels, and almost none of them gets watched. A few promises do break out on tiny channels: "how long you'd last on every planet", "lost in space", "what scientists found inside ...", Bible quizzes, daily life in an old city for sleep. This holds for the new title of 019 too: we found 46 small-channel videos like it, the middle one had 94 views, and only 10 passed 1,000. The chance of a hit is better there than elsewhere, but most tries still fail.
-4. So the queue is in a new order, 12 titles changed, and two new scripts are written for the strongest free topics.
+4. So the queue is in a new order, 12 titles changed, and four new scripts are written for the strongest free topics (two are in the queue, two wait for their second check).
 
 This does not promise views. It moves our tries to places where channels of our size have been watched.
 
@@ -150,10 +150,10 @@ Views are what small channels got, so they are the best cases and not a forecast
 
 | # | Topic and working title | Evidence (views, subscribers, age) | What makes ours different | State |
 |---|---|---|---|---|
-| 1 | What Happens If an Astronaut Drifts Away From the Space Station? | "What Actually Happens to an Astronaut Lost in Space?" 2,301,499 (3,820, 33 days, 11 min) | our own orbit calculation: which push brings you back after 93 minutes; the real empty suit of 2006 | written: 023 |
-| 2 | What Scientists Found Under the 37-Mile Crack in Ethiopia | "What Scientists Found Inside the 26-Foot Crack in Ethiopia" 377,196 (468, 22 days, 14 min). That channel's other videos got 283 to 967, so it was the topic | corrects the myth of one open canyon; pools of magma per second; what happened in 2025 | written: 022 |
-| 3 | How Long You'd Last Near Every Kind of Black Hole | "How Long You'd Last Near Every Black Hole" 61,350 (3,820, 16 days). The 197,163 (4 days) on the same channel is about how long the Earth would last, another angle. Against it: "How Long You'd Last Falling Into Different Black Holes" got 398 in 7 days on the 1,840 channel that had the 1.4 million hit | our own numbers for tides and time | idea |
-| 4 | How Long You'd Last in Every Era of Earth's History | 14,256,524 (Fossil, 65,600 subs, 135 days, 16 min): a middle-sized channel, no small one seen | same two-round game as 019, with the air of each era | idea |
+| 1 | What Happens If an Astronaut Drifts Away From the Space Station? | "What Actually Happens to an Astronaut Lost in Space?" 2,301,499 (3,820, 33 days, 11 min) | our own orbit calculation: which push brings you back after 93 minutes; the real empty suit of 2006 | 023, checked, in the queue, place 2 |
+| 2 | What Scientists Found Under the 37-Mile Crack in Ethiopia | "What Scientists Found Inside the 26-Foot Crack in Ethiopia" 377,196 (468, 22 days, 14 min). That channel's other videos got 283 to 967, so it was the topic | corrects the myth of one open canyon; pools of magma per second; what happened in 2025 | 022, checked, in the queue, place 4 |
+| 3 | How Long You'd Last Near Every Kind of Black Hole | "How Long You'd Last Near Every Black Hole" 61,350 (3,820, 16 days). The 197,163 (4 days) on the same channel is about how long the Earth would last, another angle. Against it: "How Long You'd Last Falling Into Different Black Holes" got 398 in 7 days on the 1,840 channel that had the 1.4 million hit | our own numbers: from the point where it hurts to the center is 0.095 seconds for every size; the gentlest one is the one whose light cooks you | written: 024, needs the second check |
+| 4 | How Long You'd Last in Every Era of Earth's History | 14,256,524 (Fossil, 65,600 subs, 135 days, 16 min): a middle-sized channel, no small one seen | same two-round game as 019, with the air of each era; on a one-year calendar the air is good only from 28 November | written: 025, needs the second check |
 | 5 | What Scientists Found Inside Ötzi, the 5,300-Year-Old Iceman | 352,964 (1,420, 28 days, 16 min); famous bodies 1,942,730 (4,270, 53 days) | last meal, arrow, tattoos and genes, only from the papers | written: 026 |
 | 6 | What Happens to the Planets Over a Trillion Years | 105,622 (880, 10 days, 14 min) | one clock on screen, one step per chapter | written: 028 |
 | 7 | What Scientists Found in the DNA of the Dodo and the Tasmanian Tiger | 697,613 (3,360, 72 days); 508,824 (2,000, 43 days). A repeat of the tiger on the same channel: 11,008 | what DNA can and cannot bring back | written: 027 |
@@ -161,7 +161,7 @@ Views are what small channels got, so they are the best cases and not a forecast
 | 9 | How Long You'd Last on Every Moon | 13,707 (1,840, 56 days); "earth moved to every planet's orbit" 14,886 (880, 8 days) | follow-up only if 019 works | idea |
 | 10 | The Rainforest That Grew Beside the South Pole | 3,286,890 (3.19M subs, 81 days); small: 20 discoveries in Antarctica 55,869 (1,420, 10 days) | the drill core, step by step | idea |
 
-For 3 to 10 no source has been opened yet. The claims in other people's titles were not checked. One of the "found" hits in the search is about a metal cube in a meteorite and looks invented. We copy the promise, never the claims.
+For 5 to 10 no source has been opened yet. The claims in other people's titles were not checked. One of the "found" hits in the search is about a metal cube in a meteorite and looks invented. We copy the promise, never the claims.
 
 ## 5. Limits of this measurement
 
@@ -173,7 +173,8 @@ For 3 to 10 no source has been opened yet. The claims in other people's titles w
 
 ## 6. Open
 
-- Second fact check of 022 and 023, then move them to `queue/` (their order numbers 25 and 28 put them behind 019 and 020). The voice now says Hayli Gubbi and Erta Ale the way Wikipedia writes them. For Dabbahu, Gabho and Krafla we found no English pronunciation, so those readings are unverified.
+- Done 24 December (sprint/longform-scripts-check): second fact check of 022 and 023. The order is now 019, 023, 020, 022, 012, 009, 005, 011: 023 has the strongest evidence of a small channel (2.3 million views at 3,820 subscribers with the same length), 022 the next (377,196 at 468). 020 is made one slot later, so read its Voyager post again before that day. Dabbahu, Gabho and Krafla are no longer spoken, because no source gives an English pronunciation; Hayli Gubbi and Erta Ale are.
+- Second fact check of 024 and 025 by somebody who did not write them, then their pictures and the queue. What to look at first stands in `fact_check.note` of each script.
 - The names in the Bible quiz (Shadrach, Balaam, Eutychus, Israelites and 14 more) were read wrong by the voice until 24 December. The respellings and their speech-to-text check come from sprint/voice-quiz-leftovers. A machine listened, no person did: hear the first Bible episode when it is up on 26 December.
 - Judge 019 and the first Bible quiz after 14 days. Three more Bible sets of 50 new questions are ready (sprint/bible-quiz-2): Easy Mix, Characters and Hard. By the simulation of 24 December they come on 23 January, 6 March and 1 May 2027. If the first Bible quiz stays under 100 views, move them down in ORDER of `src/quiz_theme.py`.
 - Test one quiz with five clearly different rounds against our plain list of 50 questions, on one theme or mixed (Quizink's numbers above: the variety of the rounds matters more than the theme).

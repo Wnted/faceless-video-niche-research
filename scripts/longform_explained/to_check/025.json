@@ -1,0 +1,740 @@
+{
+ "id": "025",
+ "order": 45,
+ "title": "How Long Would You Last in Every Era of Earth's History?",
+ "topic": "space and earth science",
+ "pattern": "every_kind",
+ "hook_text": "COULD YOU EVEN BREATHE?",
+ "thumb_text": "TWO BREATHS",
+ "thumb_subject": "quiz/skull",
+ "alt_title": "When Did Earth's Air Become Safe for You to Breathe?",
+ "hook": "Imagine a door that opens onto our own planet, but at any moment in its past. You step out in the clothes you are wearing now. Most of the time, you would be unconscious after one or two breaths. So when is the first moment you could stay, and what gets you after that?",
+ "description": "Step through a door into nine moments of Earth's past, in the clothes you are wearing now. For most of the history of our planet you would pass out after one or two breaths, on a beach that looks perfectly nice. We walk from the first hot ocean to the ice age, with the air, the heat and the animals of each time, and find the first evening you could have watched. The numbers for old air come from rocks and are still debated.",
+ "tags": [
+  "earth history",
+  "how long would you survive",
+  "prehistoric earth",
+  "snowball earth",
+  "cambrian",
+  "carboniferous",
+  "permian extinction",
+  "dinosaurs",
+  "ice age",
+  "oxygen"
+ ],
+ "insight": {
+  "chapter": 11,
+  "line": 3,
+  "math": "Earth 4,540 million years = 365 days; first charcoal, so enough oxygen, 420 million years ago: 420 / 4,540 x 365 = 33.8 days before the end = 28 November"
+ },
+ "chapters": [
+  {
+   "heading": "The rules",
+   "lines": [
+    {
+     "text": "Here are the rules. Same planet, your normal clothes, no tools and no food.",
+     "visual": "old wooden door",
+     "visual2": "earth from space"
+    },
+    {
+     "text": "The Earth is about four and a half billion years old. We will make nine stops, from the oldest to the newest.",
+     "visual": "earth from space",
+     "visual2": "hourglass"
+    },
+    {
+     "text": "And one number decides almost everything. The air in your room is 21 percent oxygen.",
+     "visual": "curtains wind window",
+     "visual2": "breathing deeply"
+    },
+    {
+     "text": "On top of Mount Everest, the air is so thin that you get only about a third of that. Climbers call it the death zone, and they do not stay long.",
+     "visual": "mount everest",
+     "visual2": "mountain climber snow"
+    },
+    {
+     "text": "So whenever the old air has little oxygen in it, we will tell you how high you would have to climb today to feel the same.",
+     "visual": "mountain aerial",
+     "visual2": "climbing stairs"
+    },
+    {
+     "text": "One warning. Nobody has a bottle of this old air. These numbers are read from rocks, and scientists still argue about them.",
+     "visual": "rock layers",
+     "visual2": "geologist rock"
+    }
+   ]
+  },
+  {
+   "heading": "The first ocean",
+   "lines": [
+    {
+     "text": "Stop one. More than four billion years ago, not long after the Moon was made.",
+     "visual": "moon surface",
+     "visual2": "volcano eruption"
+    },
+    {
+     "text": "The ground has only just become hard. By one estimate, the air is at 450 degrees Fahrenheit. That is a very hot oven.",
+     "visual": "oven",
+     "visual2": "lava flow"
+    },
+    {
+     "text": "It is also at least 27 times as heavy as our air. And that is the strange part, because under so much pressure, water stays liquid even at that heat.",
+     "visual": "boiling water",
+     "visual2": "pressure gauge"
+    },
+    {
+     "text": "So there may have been an ocean here, hotter than your oven at dinner time.",
+     "visual": "steam ocean",
+     "visual2": "ocean waves"
+    },
+    {
+     "text": "The air is probably mostly carbon dioxide. Doctors say that more than 30 percent of it knocks you out in seconds.",
+     "visual": "smoke",
+     "visual2": "man fainting"
+    },
+    {
+     "text": "The heat gets you just as fast. We give you a few seconds here, and that is a guess. Nobody will ever test it.",
+     "visual": "stopwatch",
+     "visual2": "fire close up"
+    }
+   ]
+  },
+  {
+   "heading": "The world that looks fine",
+   "lines": [
+    {
+     "text": "Stop two. Three billion years ago. And this time, it looks lovely.",
+     "visual": "ocean sunrise",
+     "visual2": "calm sea"
+    },
+    {
+     "text": "There is sea almost everywhere, and very little land. On average it is somewhere between freezing and a hot summer day.",
+     "visual": "ocean aerial",
+     "visual2": "small island"
+    },
+    {
+     "text": "You breathe in. Nothing hurts, and nothing smells wrong. And then you are on the floor.",
+     "visual": "breathing deeply",
+     "visual2": "blurred vision"
+    },
+    {
+     "text": "There is no oxygen. Less than one millionth of what we have now.",
+     "visual": "empty glass",
+     "visual2": "dark sky"
+    },
+    {
+     "text": "Safety experts in America warn that one or two breaths of air like that can be enough. You feel no alarm, because your body does not notice missing oxygen. It mostly notices carbon dioxide.",
+     "visual": "warning sign",
+     "visual2": "alarm light"
+    },
+    {
+     "text": "You would go down before you understood what was wrong.",
+     "visual": "falling down",
+     "visual2": "ocean waves"
+    },
+    {
+     "text": "And the only living things that could watch you are too small to see.",
+     "visual": "bacteria microscope",
+     "visual2": "microbes"
+    }
+   ]
+  },
+  {
+   "heading": "The billion boring years",
+   "lines": [
+    {
+     "text": "Then tiny living things in the water learned to make oxygen from sunlight. Around 2.4 billion years ago, it began to stay in the air.",
+     "visual": "sunlight underwater",
+     "visual2": "green algae"
+    },
+    {
+     "text": "So stop three, one and a half billion years ago, must be better. Right?",
+     "visual": "open door light",
+     "visual2": "ocean sunrise"
+    },
+    {
+     "text": "Not for you. Scientists call this time the Boring Billion, because for so long, so little seemed to change.",
+     "visual": "waiting room clock",
+     "visual2": "rock layers"
+    },
+    {
+     "text": "The oxygen is still far below what you need. Many estimates say less than a hundredth of today. Even the highest one says a tenth.",
+     "visual": "empty gauge",
+     "visual2": "pressure gauge"
+    },
+    {
+     "text": "No mountain on Earth is high enough to compare that with. At the top of Everest, you would have more than three times as much.",
+     "visual": "mount everest",
+     "visual2": "airplane window"
+    },
+    {
+     "text": "So you get a few breaths, again. We are two thirds of the way through the history of the Earth, and you still cannot stand up in it.",
+     "visual": "empty beach",
+     "visual2": "falling down"
+    }
+   ]
+  },
+  {
+   "heading": "The white planet",
+   "lines": [
+    {
+     "text": "Stop four, about 700 million years ago. You open the door, and everything is white.",
+     "visual": "snow storm",
+     "visual2": "frozen landscape"
+    },
+    {
+     "text": "The Earth has frozen over, almost completely. Even at the equator, it is as cold as Antarctica is now.",
+     "visual": "antarctica",
+     "visual2": "iceberg"
+    },
+    {
+     "text": "There may be more oxygen than before, up to about a third of today. That is still no better than the top of Everest.",
+     "visual": "mountain climber snow",
+     "visual2": "mount everest"
+    },
+    {
+     "text": "So you are at the highest place on Earth, in a T-shirt, and you are also at the beach.",
+     "visual": "frozen beach",
+     "visual2": "snow storm"
+    },
+    {
+     "text": "Then the ice ends, and it does not end gently. Volcanoes had been filling the air with carbon dioxide for millions of years.",
+     "visual": "volcano eruption",
+     "visual2": "ice melting"
+    },
+    {
+     "text": "Models say that the new, warm water on top of the sea could reach 140 degrees Fahrenheit at the equator. First it freezes you, and then it cooks you.",
+     "visual": "steam ocean",
+     "visual2": "boiling water"
+    }
+   ]
+  },
+  {
+   "heading": "The first day you survive",
+   "lines": [
+    {
+     "text": "Stop five. About 510 million years ago. The sea is suddenly full of animals.",
+     "visual": "underwater ocean",
+     "visual2": "coral reef"
+    },
+    {
+     "text": "By the estimates, the air now has between 3 and 14 percent oxygen. And that range is the difference between dying and living.",
+     "visual": "pressure gauge",
+     "visual2": "breathing deeply"
+    },
+    {
+     "text": "Take the low number, and you black out. Take the high number, and it feels like standing on a mountain at about 11,000 feet.",
+     "visual": "mountain hiker",
+     "visual2": "mountain aerial"
+    },
+    {
+     "text": "People have lived much higher than that. You would have a headache, and you would be out of breath. But you would still be there in the evening.",
+     "visual": "mountain village",
+     "visual2": "sunset sea"
+    },
+    {
+     "text": "So here is maybe the first evening in the history of the Earth that you could have watched.",
+     "visual": "ocean sunset",
+     "visual2": "starry sky"
+    },
+    {
+     "text": "Look behind you, though. There are no trees, no grass and no flowers. The land is almost bare rock.",
+     "visual": "rocky desert",
+     "visual2": "bare mountain"
+    },
+    {
+     "text": "Everything that you could eat is in the water. We hope that you like raw trilobite, which is a bit like a flat crab.",
+     "visual": "fossil trilobite",
+     "visual2": "crab"
+    },
+    {
+     "text": "If you find fresh water, you could last for days, maybe for weeks. And you would be the largest thing walking on land.",
+     "visual": "mountain stream",
+     "visual2": "footprints sand"
+    }
+   ]
+  },
+  {
+   "heading": "The forest that burns",
+   "lines": [
+    {
+     "text": "Stop six, 300 million years ago. And at last, you can breathe in deeply.",
+     "visual": "misty forest",
+     "visual2": "ferns forest"
+    },
+    {
+     "text": "There is more oxygen here than at home, perhaps 25 to 30 percent. You would feel fine.",
+     "visual": "breathing deeply",
+     "visual2": "ferns forest"
+    },
+    {
+     "text": "The first great forests stand in warm swamps. A lot of our coal comes from them.",
+     "visual": "swamp",
+     "visual2": "coal"
+    },
+    {
+     "text": "But oxygen feeds fire, too. With more of it in the air, fires start more easily and spread faster. After a storm, you do not want to be in these woods.",
+     "visual": "forest fire",
+     "visual2": "lightning storm"
+    },
+    {
+     "text": "And you have company. There is a relative of the dragonfly here with wings more than two feet across. And a kind of millipede that grew longer than a tall man.",
+     "visual": "dragonfly",
+     "visual2": "millipede"
+    },
+    {
+     "text": "They look like a nightmare, but there is no sign that they would hunt you.",
+     "visual": "insect close up",
+     "visual2": "man walking forest"
+    },
+    {
+     "text": "Food is the hard part. There is no fruit, because no flower has opened yet. You would live from fish and from insects, if you can catch them.",
+     "visual": "fishing river",
+     "visual2": "fern close up"
+    },
+    {
+     "text": "We think that a clever person could last for months. It is the first place on our list where you might get old.",
+     "visual": "campfire night",
+     "visual2": "old man"
+    }
+   ]
+  },
+  {
+   "heading": "The worst moment to arrive",
+   "lines": [
+    {
+     "text": "Stop seven looks like a small step. 252 million years ago. Do not get out here.",
+     "visual": "warning sign",
+     "visual2": "desert storm"
+    },
+    {
+     "text": "Giant eruptions in Siberia are pouring out gas. The carbon dioxide in the air has gone up about six times.",
+     "visual": "lava eruption",
+     "visual2": "smoke rising"
+    },
+    {
+     "text": "Near the equator, the sea is warmer than 95 degrees. It is the temperature of a bath, and the animals in it are suffocating.",
+     "visual": "dead fish",
+     "visual2": "steam ocean"
+    },
+    {
+     "text": "On land, the forests are dying, and the oxygen may be falling. Some estimates go below 15 percent.",
+     "visual": "dead trees",
+     "visual2": "burned forest"
+    },
+    {
+     "text": "About 8 out of 10 kinds of animals in the sea are gone at the end of this. It is the worst dying that we know of.",
+     "visual": "empty ocean",
+     "visual2": "fossil"
+    },
+    {
+     "text": "The air will not kill you on the first day. Hunger and heat will, a little later. We give you a few weeks.",
+     "visual": "dry cracked ground",
+     "visual2": "hot sun"
+    }
+   ]
+  },
+  {
+   "heading": "The good place with the bad date",
+   "lines": [
+    {
+     "text": "Stop eight. The last days of the dinosaurs, 66 million years ago. The air is good, it is warm, and there are flowers.",
+     "visual": "jungle",
+     "visual2": "flowers field"
+    },
+    {
+     "text": "There is also Tyrannosaurus rex. Its hips were 12 feet above the ground, and as far as we know, no land animal ever bit harder.",
+     "visual": "dinosaur",
+     "visual2": "dinosaur skeleton"
+    },
+    {
+     "text": "Could you run away? One recent study says that it reached about 16 to 18 miles an hour. A very good sprinter is faster. Most of us are not.",
+     "visual": "sprinter",
+     "visual2": "man running"
+    },
+    {
+     "text": "But the real danger here is the calendar. One day, a rock at least six miles wide falls into the sea near Mexico.",
+     "visual": "asteroid",
+     "visual2": "asteroid impact"
+    },
+    {
+     "text": "After that, it can stay dark for more than a year. In one model, the land gets colder by up to 50 degrees Fahrenheit.",
+     "visual": "dark sky",
+     "visual2": "snow falling"
+    },
+    {
+     "text": "So come a thousand years earlier, and you may live a long life. Come one day earlier, and you have one day, and then the dark.",
+     "visual": "calendar pages",
+     "visual2": "sunset"
+    }
+   ]
+  },
+  {
+   "heading": "The first place with people",
+   "lines": [
+    {
+     "text": "Stop nine is only 21,000 years ago. The middle of the last ice age.",
+     "visual": "glacier",
+     "visual2": "snow landscape"
+    },
+    {
+     "text": "The world is about 11 degrees Fahrenheit colder than now. The sea is 410 feet lower, because all that water sits on the land as ice.",
+     "visual": "iceberg",
+     "visual2": "low tide beach"
+    },
+    {
+     "text": "The air is fine. In your thin clothes, in the north, the cold could take you in one night.",
+     "visual": "snow storm",
+     "visual2": "man cold"
+    },
+    {
+     "text": "But look, there is smoke. For the first time on this whole trip, there is somebody else here.",
+     "visual": "campfire smoke",
+     "visual2": "campfire night"
+    },
+    {
+     "text": "They are people exactly like us. They have warm clothes and fire, and they know what you can eat.",
+     "visual": "cave painting",
+     "visual2": "hands fire"
+    },
+    {
+     "text": "If they let you in, you could stay for the rest of your life.",
+     "visual": "campfire night",
+     "visual2": "people sitting fire"
+    }
+   ]
+  },
+  {
+   "heading": "One year of Earth",
+   "lines": [
+    {
+     "text": "Now put all of it on one calendar. Say the whole history of the Earth is a single year, and right now it is midnight on New Year's Eve.",
+     "visual": "calendar pages",
+     "visual2": "fireworks"
+    },
+    {
+     "text": "When can we be fairly sure that you could breathe? The oldest charcoal from fires tells us. There was enough oxygen for fire about 420 million years ago.",
+     "visual": "burning wood",
+     "visual2": "charcoal"
+    },
+    {
+     "text": "We did the math. On our calendar, that is the 28th of November.",
+     "visual": "calculator",
+     "visual2": "calendar pages"
+    },
+    {
+     "text": "From January until almost December, stepping outside would most likely have been the end of you. Only the last 34 days are for you, and even those have some very bad ones.",
+     "visual": "empty beach",
+     "visual2": "earth from space"
+    },
+    {
+     "text": "And our own kind has been here for less than the last hour.",
+     "visual": "clock midnight",
+     "visual2": "people walking"
+    },
+    {
+     "text": "We say that the Earth is our home. For most of its life, it was somebody else's. The breath you are taking right now came very late in the story.",
+     "visual": "forest sunlight",
+     "visual2": "breathing deeply"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "Catling and Zahnle, The Archean atmosphere (2020): https://pmc.ncbi.nlm.nih.gov/articles/PMC7043912/",
+  "Stagewise oxygenation of the Earth's atmosphere and oceans (2026): https://pmc.ncbi.nlm.nih.gov/articles/PMC13556354/",
+  "Hoffman et al., Snowball Earth climate dynamics (2017): https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351/",
+  "Combined effects of photorespiration and fire strongly regulate atmospheric oxygen levels (2026): https://pmc.ncbi.nlm.nih.gov/articles/PMC12778039/",
+  "Bardeen et al., On transient climate change at the Cretaceous-Paleogene boundary (2017): https://pmc.ncbi.nlm.nih.gov/articles/PMC5594694/",
+  "Carbon dioxide poisoning, a literature review (2017): https://pmc.ncbi.nlm.nih.gov/articles/PMC5380556/",
+  "Wikipedia, Inert gas asphyxiation: https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
+  "Wikipedia, Age of Earth: https://en.wikipedia.org/wiki/Age_of_Earth",
+  "Wikipedia, Atmosphere of Earth: https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+  "Wikipedia, Death zone: https://en.wikipedia.org/wiki/Death_zone",
+  "Wikipedia, Effects of high altitude on humans: https://en.wikipedia.org/wiki/Effects_of_high_altitude_on_humans",
+  "Wikipedia, Geological history of oxygen: https://en.wikipedia.org/wiki/Geological_history_of_oxygen",
+  "Wikipedia, Hadean: https://en.wikipedia.org/wiki/Hadean",
+  "Wikipedia, Archean: https://en.wikipedia.org/wiki/Archean",
+  "Wikipedia, Great Oxidation Event: https://en.wikipedia.org/wiki/Great_Oxidation_Event",
+  "Wikipedia, Boring Billion: https://en.wikipedia.org/wiki/Boring_Billion",
+  "Wikipedia, Snowball Earth: https://en.wikipedia.org/wiki/Snowball_Earth",
+  "Wikipedia, Cambrian: https://en.wikipedia.org/wiki/Cambrian",
+  "Wikipedia, Evolutionary history of plants: https://en.wikipedia.org/wiki/Evolutionary_history_of_plants",
+  "Wikipedia, Carboniferous: https://en.wikipedia.org/wiki/Carboniferous",
+  "Wikipedia, Meganeura: https://en.wikipedia.org/wiki/Meganeura",
+  "Wikipedia, Arthropleura: https://en.wikipedia.org/wiki/Arthropleura",
+  "Wikipedia, Permian–Triassic extinction event: https://en.wikipedia.org/wiki/Permian–Triassic_extinction_event",
+  "Wikipedia, Cretaceous: https://en.wikipedia.org/wiki/Cretaceous",
+  "Wikipedia, Tyrannosaurus: https://en.wikipedia.org/wiki/Tyrannosaurus",
+  "Wikipedia, Cretaceous–Paleogene extinction event: https://en.wikipedia.org/wiki/Cretaceous–Paleogene_extinction_event",
+  "Wikipedia, Last Glacial Maximum: https://en.wikipedia.org/wiki/Last_Glacial_Maximum",
+  "Wikipedia, Homo sapiens: https://en.wikipedia.org/wiki/Homo_sapiens"
+ ],
+ "evidence": [
+  {
+   "at": "hook",
+   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
+   "access": "opened"
+  },
+  {
+   "at": "1/2",
+   "url": "https://en.wikipedia.org/wiki/Age_of_Earth",
+   "access": "opened"
+  },
+  {
+   "at": "1/3",
+   "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+   "access": "opened"
+  },
+  {
+   "at": "1/4",
+   "url": "https://en.wikipedia.org/wiki/Death_zone",
+   "access": "opened"
+  },
+  {
+   "at": "1/4",
+   "url": "https://en.wikipedia.org/wiki/Effects_of_high_altitude_on_humans",
+   "access": "opened"
+  },
+  {
+   "at": "1/6",
+   "url": "https://en.wikipedia.org/wiki/Geological_history_of_oxygen",
+   "access": "opened"
+  },
+  {
+   "at": "2/1",
+   "url": "https://en.wikipedia.org/wiki/Hadean",
+   "access": "opened"
+  },
+  {
+   "at": "2/2",
+   "url": "https://en.wikipedia.org/wiki/Hadean",
+   "access": "opened"
+  },
+  {
+   "at": "2/2",
+   "calc": "230 C x 1.8 + 32 = 446 F"
+  },
+  {
+   "at": "2/3",
+   "url": "https://en.wikipedia.org/wiki/Hadean",
+   "access": "opened"
+  },
+  {
+   "at": "2/5",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5380556/",
+   "access": "opened"
+  },
+  {
+   "at": "3/2",
+   "url": "https://en.wikipedia.org/wiki/Archean",
+   "access": "opened"
+  },
+  {
+   "at": "3/2",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7043912/",
+   "access": "opened"
+  },
+  {
+   "at": "3/4",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7043912/",
+   "access": "opened"
+  },
+  {
+   "at": "3/5",
+   "url": "https://en.wikipedia.org/wiki/Inert_gas_asphyxiation",
+   "access": "opened"
+  },
+  {
+   "at": "4/1",
+   "url": "https://en.wikipedia.org/wiki/Great_Oxidation_Event",
+   "access": "opened"
+  },
+  {
+   "at": "4/3",
+   "url": "https://en.wikipedia.org/wiki/Boring_Billion",
+   "access": "opened"
+  },
+  {
+   "at": "4/4",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13556354/",
+   "access": "opened"
+  },
+  {
+   "at": "4/4",
+   "url": "https://en.wikipedia.org/wiki/Boring_Billion",
+   "access": "opened"
+  },
+  {
+   "at": "4/5",
+   "calc": "Everest just under 1/3 = 33 percent, highest estimate 10 percent: 33 / 10 = 3.3 times"
+  },
+  {
+   "at": "4/6",
+   "calc": "(4.54 - 1.5) / 4.54 = 0.67"
+  },
+  {
+   "at": "5/1",
+   "url": "https://en.wikipedia.org/wiki/Snowball_Earth",
+   "access": "opened"
+  },
+  {
+   "at": "5/2",
+   "url": "https://en.wikipedia.org/wiki/Snowball_Earth",
+   "access": "opened"
+  },
+  {
+   "at": "5/3",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13556354/",
+   "access": "opened"
+  },
+  {
+   "at": "5/5",
+   "url": "https://en.wikipedia.org/wiki/Snowball_Earth",
+   "access": "opened"
+  },
+  {
+   "at": "5/6",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351/",
+   "access": "opened"
+  },
+  {
+   "at": "5/6",
+   "calc": "60 C x 1.8 + 32 = 140 F"
+  },
+  {
+   "at": "6/2",
+   "url": "https://en.wikipedia.org/wiki/Cambrian",
+   "access": "opened"
+  },
+  {
+   "at": "6/3",
+   "calc": "14 / 20.95 = 0.67 of our oxygen; standard atmosphere: 44,331 m x (1 - 0.67^0.1903) = 3,260 m = 10,700 feet; 3 / 20.95 = 0.14, half of what the top of Everest has"
+  },
+  {
+   "at": "6/4",
+   "url": "https://en.wikipedia.org/wiki/Death_zone",
+   "access": "opened"
+  },
+  {
+   "at": "6/6",
+   "url": "https://en.wikipedia.org/wiki/Evolutionary_history_of_plants",
+   "access": "opened"
+  },
+  {
+   "at": "7/2",
+   "url": "https://en.wikipedia.org/wiki/Carboniferous",
+   "access": "opened"
+  },
+  {
+   "at": "7/3",
+   "url": "https://en.wikipedia.org/wiki/Carboniferous",
+   "access": "opened"
+  },
+  {
+   "at": "7/4",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12778039/",
+   "access": "opened"
+  },
+  {
+   "at": "7/5",
+   "url": "https://en.wikipedia.org/wiki/Meganeura",
+   "access": "opened"
+  },
+  {
+   "at": "7/5",
+   "url": "https://en.wikipedia.org/wiki/Arthropleura",
+   "access": "opened"
+  },
+  {
+   "at": "7/7",
+   "url": "https://en.wikipedia.org/wiki/Evolutionary_history_of_plants",
+   "access": "opened"
+  },
+  {
+   "at": "8/2",
+   "url": "https://en.wikipedia.org/wiki/Permian–Triassic_extinction_event",
+   "access": "opened"
+  },
+  {
+   "at": "8/2",
+   "calc": "2,500 / 400 = 6.25 times"
+  },
+  {
+   "at": "8/3",
+   "url": "https://en.wikipedia.org/wiki/Permian–Triassic_extinction_event",
+   "access": "opened"
+  },
+  {
+   "at": "8/4",
+   "url": "https://en.wikipedia.org/wiki/Geological_history_of_oxygen",
+   "access": "opened"
+  },
+  {
+   "at": "8/5",
+   "url": "https://en.wikipedia.org/wiki/Permian–Triassic_extinction_event",
+   "access": "opened"
+  },
+  {
+   "at": "9/1",
+   "url": "https://en.wikipedia.org/wiki/Cretaceous",
+   "access": "opened"
+  },
+  {
+   "at": "9/2",
+   "url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+   "access": "opened"
+  },
+  {
+   "at": "9/3",
+   "url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+   "access": "opened"
+  },
+  {
+   "at": "9/4",
+   "url": "https://en.wikipedia.org/wiki/Cretaceous–Paleogene_extinction_event",
+   "access": "opened"
+  },
+  {
+   "at": "9/5",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5594694/",
+   "access": "opened"
+  },
+  {
+   "at": "9/5",
+   "calc": "28 C x 1.8 = 50 F"
+  },
+  {
+   "at": "10/2",
+   "url": "https://en.wikipedia.org/wiki/Last_Glacial_Maximum",
+   "access": "opened"
+  },
+  {
+   "at": "10/5",
+   "url": "https://en.wikipedia.org/wiki/Homo_sapiens",
+   "access": "opened"
+  },
+  {
+   "at": "11/2",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13556354/",
+   "access": "opened"
+  },
+  {
+   "at": "11/3",
+   "calc": "420 / 4,540 x 365 = 33.8 days before midnight on 31 December = 28 November"
+  },
+  {
+   "at": "11/5",
+   "calc": "0.3 / 4,540 x 8,760 h = 0.58 h = 35 minutes"
+  },
+  {
+   "at": "11/5",
+   "url": "https://en.wikipedia.org/wiki/Homo_sapiens",
+   "access": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "note": "Written and checked by the writer. Open for the second check: estimates of old oxygen differ a lot (a 2026 review puts 7 to 13 percent or more much earlier or later than others); how long a person lasts at stops 1, 5, 6, 7, 8 is our own guess and the script says 'we give you' or 'we think'; 6/4 headache at 11,000 feet; many pages are Wikipedia, better first sources are welcome."
+ }
+}

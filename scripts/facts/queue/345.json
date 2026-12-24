@@ -21,7 +21,7 @@
    "needs_visual": "No free clip shows it: the fabella itself (a knee check and beans shown instead)"
   },
   {
-   "text": "Researchers went through 58 studies from almost 150 years. In 1900, about 8 in 100 people had one. In 2000, it was 31.",
+   "text": "Researchers went through 58 studies from almost 150 years. By their estimate, about 8 in 100 people had one in 1900. In 2000, it was 31.",
    "visual": "old medical books library",
    "visual2": "crowd people walking",
    "label": "31 IN 100",
@@ -70,11 +70,16 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "changed": []
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [
+   "2: was \"Researchers went through 58 studies from almost 150 years. In 1900, about 8 in 100 people had one. In 2000, it was 31.\""
+  ],
+  "note": "Every page in sources opened again and every line held against it. Both rates come from a statistical model over the studies, so the line now says estimate."
  },
  "hook_clips": [
   "pb:52094"
- ]
+ ],
+ "order": 252
 }

@@ -397,6 +397,17 @@ def test_candidates_429_waits(world):
     S, t = cand(world.tmp, get); assert len(S.top("px", "a", True)) == 1 and t[0] == 1e9 + 1200
 
 
+def test_still_waits_out_a_refusal():
+    import io
+    b = io.BytesIO(); Image.new("RGB", (8, 8)).save(b, "PNG")
+    class R:
+        def __init__(self, code): self.status_code, self.ok, self.content = code, code == 200, b.getvalue()
+    codes, slept = [429, 503, 200], []
+    assert CC.still("https://x/a.jpg", get=lambda *a, **k: R(codes.pop(0)), sleep=slept.append).size == (8, 8) and slept == [5, 10]
+    assert CC.still("https://x/a.jpg", get=lambda *a, **k: R(404), sleep=slept.append) is None and len(slept) == 2
+    assert CC.still("https://x/a.jpg", get=lambda *a, **k: R(429), sleep=slept.append, tries=3) is None and len(slept) == 4
+
+
 def test_candidate_rows_all_kinds():
     p = sorted((CS.ROOT / "scripts/facts/queue").glob("*.json"))[0]
     t, r = CC.rows_of("shorts", p); assert t and r[0]["where"] == "HOOK" and len(r) >= 4 and all(x["queries"] for x in r)
