@@ -18,7 +18,7 @@ Drawings made by our own code, not photos. Never call them footage.
 
 ## NASA pictures
 
-168 assets (39 videos, 21 artist concepts). Artist concepts get the words "Artist's concept" on screen and in the description by themselves.
+193 assets (39 videos, 27 artist concepts). Artist concepts get the words "Artist's concept" on screen and in the description by themselves.
 
 ### Sun (10)
 
@@ -35,7 +35,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:PIA21208` | The lower part of the Sun in bronze ultraviolet light with a large dark coronal hole at the lower left (landscape) | NASA/GSFC/Solar Dynamics Observatory |
 | `nasa:double-photobomb_21389400576_o` | The Sun in golden ultraviolet light, partly covered by the Moon (left) and by the blurred edge of Earth (top) (square) | NASA/Goddard Space Flight Center/SDO |
 
-### Venus (6)
+### Venus (10)
 
 | Spec | Shows | Credit |
 |---|---|---|
@@ -45,6 +45,10 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:PIA00103` | Three impact craters on a plain of Venus, computer view made from real radar data, orange colour added (landscape) | NASA/JPL |
 | `nasa:PIA00106` | The volcano Maat Mons on Venus, computer view made from real radar data, heights exaggerated and orange colour added (landscape) | NASA/JPL |
 | `nasa:PIA00246` | Raised, flat-topped domes on Venus, computer view made from real radar data, orange colour added (landscape) | NASA/JPL |
+| `nasa:PIA00254` | The volcano Maat Mons on Venus seen from the front, computer view made from real radar data, heights exaggerated and orange colour added (landscape) | NASA/JPL |
+| `nasa:PIA00102` | An orange plain with a volcano on the horizon of Venus, computer view made from real radar data (landscape) | NASA/JPL |
+| `nasa:PIA00107` | A volcano with bright lava flows on Venus, computer view made from real radar data (landscape) | NASA/JPL |
+| `nasa:PIA00200` | Lava flows running down from a volcano on Venus, computer view made from real radar data (landscape) | NASA/JPL |
 
 ### Moon (14)
 
@@ -65,7 +69,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:as17-152-23272` | A crescent Earth coming up behind the steep edge of the Moon, from Apollo 17 (square) | NASA |
 | `nasa:NHQ202501130001` | A yellow full Moon over a stone bridge and the Lincoln Memorial in Washington at dusk (landscape) | NASA/Bill Ingalls |
 
-### Mercury (6)
+### Mercury (8)
 
 | Spec | Shows | Credit |
 |---|---|---|
@@ -75,6 +79,8 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:PIA17386` | Flat map of all of Mercury in strongly enhanced colours that show different rock types (landscape) | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington |
 | `nasa:PIA12998` | Mercury's cratered surface with the double-ringed Rachmaninoff basin, black and white (landscape) | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington |
 | `nasa:PIA19247` | The north pole region of Mercury coloured by temperature: red is hot, blue and purple crater floors stay cold (landscape) | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington |
+| `nasa:PIA15164` | The whole disk of Mercury in black and white, full of craters (square) | NASA/JHUAPL/Carnegie Institution of Washington |
+| `nasa:PIA19410` | A crater on Mercury with cracks running away from it in all directions (landscape) | NASA/JHUAPL/Carnegie Institution of Washington |
 
 ### Earth (8)
 
@@ -89,7 +95,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:iss074e0779393` | Orange sunrise behind the thin blue line of Earth's atmosphere, from the space station (landscape) | NASA/Chris Williams |
 | `nasa:iss072e189824` | Florida at night from the space station, golden city lights and clouds (landscape) | NASA |
 
-### Mars (15)
+### Mars (20)
 
 | Spec | Shows | Credit |
 |---|---|---|
@@ -108,6 +114,11 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:PIA22486` | The Curiosity rover on Mars under an orange, dusty sky during the 2018 dust storm (landscape) | NASA/JPL-Caltech/MSSS |
 | `nasa:PIA19808` | The Curiosity rover on Mars seen from below (landscape) | NASA/JPL-Caltech/MSSS |
 | `nasa:PIA20316` | The Curiosity rover beside a dark Martian sand dune, tall picture (portrait) | NASA/JPL-Caltech/MSSS |
+| `nasa:PIA24813` | A flat-topped reddish hill under a pale sky on Mars, from the Perseverance rover (landscape) | NASA/JPL-Caltech/ASU/MSSS |
+| `nasa:PIA16032` | A wide gravel plain and pale sky on Mars, from the Curiosity rover (landscape) | NASA/JPL-Caltech/MSSS |
+| `nasa:PIA16099` | The layered foot of Mount Sharp on Mars, from the Curiosity rover (landscape) | NASA/JPL-Caltech/MSSS |
+| `nasa:PIA19912` | Hills and buttes on the lower slope of Mount Sharp on Mars, from the Curiosity rover (landscape) | NASA/JPL-Caltech/MSSS |
+| `nasa:PIA22207` | The Curiosity rover on a slope under a brown sky on Mars (landscape) | NASA/JPL-Caltech/MSSS |
 
 ### Eclipses (9)
 
@@ -159,7 +170,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:as17-145-22162` | Moon boulders under a low Sun with lens flare, the rover tiny in the distance, Apollo 17 (square) | NASA |
 | `nasa:as17-140-21494` | The lunar rover parked beside a big rock on the Moon, Apollo 17 (landscape) | NASA |
 
-### International Space Station (5)
+### International Space Station (6)
 
 | Spec | Shows | Credit |
 |---|---|---|
@@ -168,8 +179,9 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:s134e010772` | The space station high over green land and clouds, 2011 (landscape) | NASA |
 | `nasa:s134e011533` | The whole space station against black space, one wing shining gold, 2011 (landscape) | NASA |
 | `nasa:s134e011413` | The space station's golden solar wings with the Sun flashing behind it, 2011 (landscape) | NASA |
+| `nasa:iss056e055758` | A Soyuz spacecraft docked to the space station above clouds, 2018 (landscape) | NASA/JSC |
 
-### Saturn and its moons (11)
+### Saturn and its moons (15)
 
 | Spec | Shows | Credit |
 |---|---|---|
@@ -184,6 +196,10 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:PIA12570` | Saturn's moon Mimas with the huge Herschel crater (square) | NASA/JPL-Caltech/Space Science Institute |
 | `nasa:PIA08384` | Saturn's moon Iapetus: the bright side with a giant crater and the dark edge, in false colour that makes the dark material redder than it is (square) | NASA/JPL/Space Science Institute |
 | `nasa:PIA07763` | Saturn's moon Rhea, almost whole and full of craters, grey (square) | NASA/JPL/Space Science Institute |
+| `nasa:PIA21628` | Fine beige lines of Saturn's rings, very close up, from Cassini (landscape) | NASA/JPL-Caltech/SSI |
+| `nasa:PIA21440` | **Artist concept.** Drawing of the Cassini spacecraft burning up in the top of Saturn's air (landscape) | NASA/JPL-Caltech |
+| `nasa:PIA22767` | **Artist concept.** Drawing of Cassini flying between Saturn and its rings (landscape) | NASA/JPL-Caltech |
+| `nasa:PIA08113` | The ground of Titan with hills and dry river channels, flattened view put together from Huygens pictures (landscape) | ESA/NASA/JPL/University of Arizona |
 
 ### Comets and asteroids (8)
 
@@ -250,7 +266,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:GSFC_20190627_TESS_m13223_L98-59D_Full_Rotation` | **Artist concept.** Video, 29 s. Animation: how the exoplanet L 98-59 d might look, an orange cloudy world turning; square file, so the globe is cut at the edges (square) | NASA/Goddard Space Flight Center |
 | `nasa:PIA21422` | **Artist concept.** Drawing of the seven planets of the star TRAPPIST-1 in a row; how they really look is not known (landscape) | NASA/JPL-Caltech |
 
-### Jupiter and its moons (8)
+### Jupiter and its moons (12)
 
 | Spec | Shows | Credit |
 |---|---|---|
@@ -262,8 +278,12 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:PIA19048` | Jupiter's icy moon Europa with long red-brown cracks, natural colour, from Galileo images (landscape) | NASA/JPL-Caltech/SETI Institute |
 | `nasa:PIA24681` | Jupiter's largest moon Ganymede in black and white, craters and bright streaks, from Juno in 2021 (portrait) | NASA/JPL-Caltech/SwRI/MSSS |
 | `nasa:PIA00080` | Jupiter's moon Callisto covered in bright craters, a mosaic of Voyager images with straight cut edges on one side (square) | NASA/JPL |
+| `nasa:PIA03451` | A thin crescent of Jupiter, from Cassini (portrait) | NASA/JPL/University of Arizona |
+| `nasa:ARC-1989-AC89-0146-2` | **Artist concept.** Painting of the Galileo probe falling into Jupiter in steps: heat shield, parachute, the probe below it (landscape) | NASA/ARC |
+| `nasa:ARC-1995-ACD95-0126` | **Artist concept.** Painting of the Galileo probe hanging under its parachute above the clouds of Jupiter (landscape) | NASA/ARC/Don Davis |
+| `nasa:ARC-1989-AC89-0146-1` | **Artist concept.** Painting of the Galileo probe burning through the top of Jupiter's air as a streak of light (landscape) | NASA/ARC |
 
-### Uranus and Neptune (4)
+### Uranus and Neptune (6)
 
 | Spec | Shows | Credit |
 |---|---|---|
@@ -271,6 +291,8 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:PIA01490` | Uranus's moon Miranda, grey with ridges and grooves, from Voyager 2 in 1986 (portrait) | NASA/JPL/USGS |
 | `nasa:PIA01492` | Neptune with the Great Dark Spot and white clouds, from Voyager 2 in 1989; the deep blue is exaggerated, the real planet is a much paler blue (landscape) | NASA/JPL |
 | `nasa:PIA00317` | The lit part of Neptune's largest moon Triton: pinkish ice cap with dark streaks, from Voyager 2 in 1989; the colours include ultraviolet (landscape) | NASA/JPL/USGS |
+| `nasa:PIA00340` | **Artist concept.** Neptune beside its moon Triton, a montage of Voyager 2 pictures (square) | NASA/JPL/USGS |
+| `nasa:PIA01536` | Neptune's moon Triton half lit, from Voyager 2 (portrait) | NASA/JPL |
 
 ### Pluto and Charon (4)
 
@@ -307,3 +329,16 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:PIA20468` | Trumpler 14, a cluster of bright blue-white stars in our galaxy, from Hubble (square) | NASA/STScI |
 | `nasa:PIA13121` | The Pleiades star cluster wrapped in dust, in infrared from WISE (landscape) | NASA/JPL-Caltech/UCLA |
 | `nasa:PIA13932` | The crowded centre of our Milky Way, stars and glowing dust, in infrared from Spitzer (landscape) | NASA/JPL-Caltech |
+
+### Vacuum chamber (1)
+
+| Spec | Shows | Credit |
+|---|---|---|
+| `nasa:jsc2022e045240` | People in orange pressure suits behind the round window of a vacuum chamber at Johnson, a suit test in June 2017 (landscape) | NASA / Radislav Sinyak |
+
+### Spacewalks (2)
+
+| Spec | Shows | Credit |
+|---|---|---|
+| `nasa:s84-27017` | Astronaut Bruce McCandless flying free with the big jetpack above the Earth, February 1984 (square) | NASA |
+| `nasa:S84-27031` | A tiny astronaut (Bruce McCandless) alone in the black above the Earth, without a line, February 1984 (square) | NASA |

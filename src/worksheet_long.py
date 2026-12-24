@@ -177,12 +177,12 @@ def build(sheets, hook, voice, out_path, tts, seed, timing_only=False):
     def fx(name, at): sfx.append((at, name))
 
     fx("impact", 0.0)
-    d = say(f"{hook}! {n_sh} worksheets, {n_q} questions, and each sheet goes from easy to hard. "
-            f"Grab a pen and paper, keep score, and tell me your total out of {n_q} in the comments.", 0.4)
-    t = max(10.5, d + 1.0)  # YouTube chapters must be >= 10 s
-    segs.append(dict(kind="intro", s=0, start=0.0, dur=t)); chapters.append((0, "Intro"))
+    # short on purpose: the first question comes within about ten seconds (the total and the comment are asked for at the end)
+    d = say(f"{hook if hook[-1] in '?!' else hook + '!'} {n_q} questions on {n_sh} worksheet{'s' if n_sh > 1 else ''}, each from easy to hard. Grab a pen.", 0.4)
+    t = max(4.5, d + 0.7)
+    segs.append(dict(kind="intro", s=0, start=0.0, dur=t))
     for s, (title, qs) in enumerate(sheets):
-        chapters.append((t, f"Worksheet {s + 1}: {title}"))
+        chapters.append((t if s else 0, f"Worksheet {s + 1}: {title}"))  # the first chapter must start at 0:00 and hold the short intro
         fx("whoosh", t); fx("stamp", t + 0.45)
         d = say(f"Worksheet {s + 1}. {title}.", t + 0.5)
         dur = max(2.6, 0.5 + d + 0.5)
