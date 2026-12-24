@@ -92,10 +92,10 @@ def night_cart():
     return o + tint("night") + person(1500, 965, 250, C["ochre"], carry="torch") + glow(1435, 770, 420, 3)
 
 
-def ox(x, y, s=1, f="#8a6a50", flip=False):
+def ox(x, y, s=1, f="#8a6a50", flip=False, ears=False):
     b = path("M-120 -150 C-60 -170 60 -166 110 -160 C150 -176 176 -164 196 -140 C206 -118 196 -100 170 -104 C150 -96 130 -90 118 -84 C60 -66 -60 -66 -112 -84 C-134 -100 -136 -138 -120 -150Z", f)
     for a in (-104, -70, 74, 104): b += path(f"M{a} -96 L{a + 4} 0 L{a + 24} 0 L{a + 24} -96Z", f)
-    b += path("M150 -164 C140 -196 160 -206 172 -206 M172 -162 C180 -190 196 -196 206 -192", stroke=C["cream"], stroke_width=8) + circ(172, -136, 4, C["ink"]) + path("M-124 -140 C-146 -110 -140 -70 -136 -50", stroke=f, stroke_width=7) + path("M-112 -84 C-60 -66 60 -66 118 -84 L118 -100 L-112 -100Z", "#000", opacity=.12) + rect(108, -178, 14, 70, C["brown2"])
+    b += (path("M140 -156 C128 -200 130 -226 142 -232 C156 -222 160 -190 158 -160Z M160 -160 C160 -204 170 -226 182 -230 C190 -214 184 -184 176 -156Z", f) if ears else path("M150 -164 C140 -196 160 -206 172 -206 M172 -162 C180 -190 196 -196 206 -192", stroke=C["cream"], stroke_width=8)) + circ(172, -136, 4, C["ink"]) + path("M-124 -140 C-146 -110 -140 -70 -136 -50", stroke=f, stroke_width=7) + path("M-112 -84 C-60 -66 60 -66 118 -84 L118 -100 L-112 -100Z", "#000", opacity=.12) + rect(108, -178, 14, 70, C["brown2"])
     return g(b, x, y, s, flip)
 
 
@@ -206,9 +206,10 @@ def toga_flat():
 
 @scene
 def sandals():
-    o = room(sky("morning"), wallf="#9c6a4a") + rect(120, 800, 1700, 40, C["brown"])
-    for x in (420, 760): o += g(path("M-170 0 C-180 -30 -120 -44 -60 -40 C20 -34 120 -44 160 -20 C180 0 150 14 100 12 L-140 12Z", C["brown2"]) + path("M-110 -34 C-90 -110 -20 -130 10 -34 M-60 -38 C-30 -160 60 -140 70 -32 M-120 -36 C-140 -120 -80 -170 -40 -150", stroke="#8a5a35", stroke_width=15) + path("M-110 -34 C-90 -110 -20 -130 10 -34", stroke=C["ochre"], stroke_width=3), x, 792, 1.1)
-    return o + path("M1040 800 C1040 700 1120 640 1240 650 C1420 640 1560 700 1600 800Z", C["wine"]) + path("M1100 790 C1140 700 1260 690 1330 780 M1240 790 C1300 700 1420 690 1520 790", stroke="#000", stroke_width=6, opacity=.25) + tint("morning")
+    """A pair of flat sandals from above, a rolled cloak beside them."""
+    o = frame("", "#9c6a4a", False) + "".join(line(0, 100 + i * 200, W, 106 + i * 200, C["brown"], 7, opacity=.5) for i in range(5)); sole = "M0 -300 C-90 -310 -120 -200 -104 -90 C-92 0 -84 60 -92 170 C-96 290 88 290 90 170 C92 60 96 0 110 -90 C126 -200 96 -300 0 -300Z"
+    for x, f in ((560, False), (900, True)): o += g(path(sole, "#000", opacity=.25, transform="translate(16 18)") + path(sole, "#6b4630", stroke="#4a2f20", stroke_width=9) + path(sole, "none", stroke="#a87b52", stroke_width=4, stroke_dasharray="12 12", transform="scale(.9)") + path("M20 -214 L-92 -60 M20 -214 L98 -60 M-94 -40 C-30 -80 40 -80 100 -40 M-84 90 C-30 50 40 50 86 90 M-90 170 C-30 130 40 130 90 170", stroke="#d3a06a", stroke_width=20, stroke_linecap="round"), x, 540, 1.15, f)
+    return o + path("M1240 400 C1300 340 1620 330 1700 400 L1720 700 C1640 760 1300 770 1230 700Z", C["wine"]) + "".join(path(f"M{1262 + i * 10} {430 + i * 62} C{1400} {380 + i * 62} {1560} {380 + i * 62} {1690} {430 + i * 62}", stroke="#000", stroke_width=6, opacity=.25) for i in range(5)) + tint("morning")
 
 
 @scene
@@ -233,7 +234,7 @@ def bakery():
 @scene
 def donkey_mill():
     o = rect(0, 0, W, H, "#8d6a4c") + rect(0, 0, W, 90, C["brown2"]) + rect(1450, 170, 260, 260, "#cfd9cf") + poly([(1450, 170), (1710, 170), (1100, 1080), (500, 1080)], "#fff3cf", opacity=.12) + floor(720, "#a08762") + ell(900, 940, 720, 110, "#7a6244", opacity=.5) + mill(900, 960, 1.5)
-    o += line(960, 620, 1330, 700, C["brown2"], 16) + ox(1400, 960, 1.25, "#9b8a78").replace(C["cream"], "#8a7a68") + person(420, 980, 400, C["terra"], carry="sack")
+    o += line(960, 620, 1330, 700, C["brown2"], 16) + ox(1400, 960, 1.25, "#9b8a78", ears=True) + person(420, 980, 400, C["terra"], carry="sack")
     return o
 
 
@@ -395,7 +396,7 @@ def portus():
     """The two harbours at the river mouth: Ostia, the basin of Claudius and the six-sided basin of Trajan. Sketch map, not to scale."""
     o = frame("", "#e8d8b2") + path("M88 80 L620 80 C560 300 640 420 600 560 C560 700 660 820 600 1000 L88 1000Z", C["water"]) + path("M1838 420 C1500 380 1320 560 1100 600 C900 640 760 800 610 830", stroke=C["water"], stroke_width=34) + path("M1040 610 C900 520 860 470 760 440", stroke=C["water"], stroke_width=16)
     o += path("M600 250 C380 200 330 330 360 430 C390 520 520 520 604 470", stroke=C["brown"], stroke_width=20) + rect(596, 280, 190, 150, C["water"]) + poly([(800 + 104 * math.cos(math.radians(a)), 356 + 104 * math.sin(math.radians(a))) for a in range(0, 360, 60)], C["water"], stroke=C["brown"], stroke_width=14)
-    o += text(480, 620, "sea", 50, C["teal2"], font_style="italic") + text(1010, 330, "Portus", 60, anchor="start") + text(1010, 380, "Trajan's six-sided basin", 40, anchor="start") + text(700, 910, "Ostia", 60, anchor="start") + text(1600, 520, "Tiber", 50, C["teal2"], font_style="italic") + text(1650, 350, "to Rome", 50) + "".join(rect(660 + i * 40, 850 + (i % 2) * 16, 30, 24, C["terra"]) for i in range(5))
+    o += text(480, 620, "sea", 50, C["teal2"], font_style="italic") + text(1010, 330, "Portus", 60, anchor="start") + text(1010, 380, "Trajan's six-sided basin", 40, anchor="start") + text(880, 906, "Ostia", 60, anchor="start") + text(1600, 520, "Tiber", 50, C["teal2"], font_style="italic") + text(1650, 350, "to Rome", 50) + "".join(rect(660 + i * 40, 850 + (i % 2) * 16, 30, 24, C["terra"]) for i in range(5))
     return o + g(barge(0, 0, .3, False) + path("M0 -20 L0 -110 M-50 -100 L50 -100 L40 -40 L-40 -40Z", C["cream"], stroke=C["brown2"], stroke_width=4), 470, 380) + g(path("M0 -20 L0 -110 M-50 -100 L50 -100 L40 -40 L-40 -40Z", C["cream"], stroke=C["brown2"], stroke_width=4) + barge(0, 0, .3, False), 260, 800)
 
 
@@ -643,7 +644,7 @@ def pantheon_late(): return pantheon((1290, 600, 74, 70))
 
 @scene
 def pantheon_front():
-    o = sky("morning") + rect(760, 330, 1000, 520, "#b8674a") + path("M760 340 C860 110 1660 110 1760 340Z", C["stone"]) + "".join(path(f"M{790 + i * 26} {320 - i * 30} L{1730 - i * 26} {320 - i * 30}", stroke=C["stone2"], stroke_width=8) for i in range(5)) + temple(300, 880, 780, 8, 420, steps=3) + rect(0, 880, W, 200, "#cfc0a0") + text(690, 372, "M AGRIPPA L F COS TERTIVM FECIT", 40, C["brown2"])
+    o = sky("morning") + rect(760, 330, 1000, 520, "#b8674a") + path("M760 340 C860 110 1660 110 1760 340Z", C["stone"]) + "".join(path(f"M{790 + i * 26} {320 - i * 30} L{1730 - i * 26} {320 - i * 30}", stroke=C["stone2"], stroke_width=8) for i in range(5)) + temple(300, 880, 780, 8, 420, steps=3) + rect(0, 880, W, 200, "#cfc0a0") + text(690, 404, "M AGRIPPA L F COS TERTIVM FECIT", 33, C["brown2"])
     return o + "".join(person(x, 1000 + (x % 3) * 8, 170, c, k, flip=f) for x, c, k, f in ((240, C["white"], "toga", 0), (560, C["terra"], "tunic", 0), (900, C["cream"], "toga", 1), (1300, C["teal"], "long", 1), (1390, C["ochre"], "tunic", 1), (1650, C["white"], "toga", 1))) + tint("morning")
 
 
@@ -674,7 +675,7 @@ def twelve_hours():
     """Twelve hours of daylight in winter and in summer: the same number, not the same length (about 45 and 75 of our minutes at Rome)."""
     o = frame("", "#e8d8b2")
     for y, a, t, c in ((400, 540, "midwinter", C["blue"]), (780, 900, "midsummer", C["terra"])):
-        x0 = 960 - a * .8; w = a * 1.6 / 12; o += "".join(rect(x0 + i * w, y - 70, w, 140, c if i % 2 else C["ochre"], opacity=.9) + text(x0 + (i + .5) * w, y + 14, ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII")[i], 40, C["cream"]) for i in range(12)) + text(960, y - 104, t, 60) + circ(x0 - 50, y, 30, C["gold"]) + circ(x0 + 12 * w + 50, y, 30, C["red"])
+        x0 = 960 - a * .8; w = a * 1.6 / 12; o += "".join(rect(x0 + i * w, y - 70, w, 140, c if i % 2 else C["ochre"], opacity=.9) + text(x0 + (i + .5) * w, y + 14, ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII")[i], 28 if a < 700 else 40, C["cream"]) for i in range(12)) + text(960, y - 104, t, 60) + circ(x0 - 50, y, 30, C["gold"]) + circ(x0 + 12 * w + 50, y, 30, C["red"])
     return o + text(960, 960, "twelve hours, from sunrise to sunset", 46)
 
 
@@ -693,7 +694,7 @@ def water_clock():
 @scene
 def siesta():
     y = 880; o = sky("noon") + insula(-60, y, 980, 3, C["sand"], 2, 0, 330) + insula(940, y, 1040, 3, "#cf9a72", 5, 0, 330) + poly([(0, y), (1920, y), (1920, 700), (1500, 560), (1500, 500), (0, 400)], "#2a2350", opacity=.12) + rect(0, y, W, 24, C["stone"]) + paving(y + 24, 6, "#cbbda4", "#a99a80")
-    return o + g(path("M-150 0 C-170 -60 -90 -90 -10 -84 C60 -84 110 -60 130 -30 C170 -50 200 -30 196 -8 C180 8 140 6 110 0Z", "#8a6a50") + path("M130 -34 C120 -60 150 -64 152 -40", stroke="#6b4630", stroke_width=12) + path("M-150 -6 C-190 -10 -190 -50 -160 -56", stroke="#8a6a50", stroke_width=14) + path("M168 -18 L184 -18", stroke=C["ink"], stroke_width=4), 960, 930, 1.35) + "".join(ell(x, 1020, 14, 10, C["brown2"]) + circ(x + 12, 1010, 6, C["brown2"]) for x in (420, 480, 1500, 1580, 1610)) + tint("noon")
+    return o + g(path("M-160 0 C-180 -70 -110 -104 -50 -96 C10 -100 70 -92 100 -56 C120 -70 160 -72 176 -46 C190 -40 214 -34 216 -20 C216 -8 196 -4 170 -4 L-40 0Z", "#8a6a50") + path("M40 -10 L190 -10 M50 2 L176 2", stroke="#7a5c44", stroke_width=15, stroke_linecap="round") + path("M-160 0 C-150 -50 -90 -66 -50 -20 L-30 2Z", "#7a5c44") + path("M126 -66 C108 -50 112 -22 128 -16 C142 -26 146 -52 140 -66Z", "#5f412c") + circ(212, -26, 7, C["ink"]) + path("M-150 -6 C-190 -10 -190 -50 -160 -56", stroke="#8a6a50", stroke_width=14) + path("M164 -40 C168 -36 174 -36 178 -40", stroke=C["ink"], stroke_width=4), 960, 930, 1.35) + "".join(ell(x, 1020, 14, 10, C["brown2"]) + circ(x + 12, 1010, 6, C["brown2"]) for x in (420, 480, 1500, 1580, 1610)) + tint("noon")
 
 
 # ---------------------------------------------------------------- the games
@@ -876,7 +877,7 @@ def dining_room():
 def couches_plan():
     o = frame("", "#e8d8b2") + "".join(el("rect", x=x, y=y, width=w, height=h, rx=16, fill=C["teal"]) for x, y, w, h in ((480, 230, 180, 560), (680, 180, 560, 180), (1260, 230, 180, 560))) + circ(960, 560, 130, C["brown"]) + circ(960, 560, 112, "#8b5a42")
     pts = [(570, 340), (570, 510), (570, 680), (770, 270), (960, 270), (1150, 270), (1350, 340), (1350, 510), (1350, 680)]
-    return o + "".join(circ(x, y, 34, C["cream"]) + circ(x, y, 34, "none", stroke=C["red"], stroke_width=5) + text(x, y + 14, t, 40) for (x, y), t in zip(pts, ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"))) + path("M960 960 L960 740 M930 780 L960 736 L990 780", stroke=C["red"], stroke_width=9) + text(1140, 930, "the open side, for serving", 48, anchor="start") + bowl(920, 580, 70, C["red"], C["olive"]) + bowl(1010, 570, 60, C["ochre"], C["wine"])
+    return o + "".join(circ(x, y, 34, C["cream"]) + circ(x, y, 34, "none", stroke=C["red"], stroke_width=5) + text(x, y + 11, t, 30) for (x, y), t in zip(pts, ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"))) + path("M960 960 L960 740 M930 780 L960 736 L990 780", stroke=C["red"], stroke_width=9) + text(1140, 930, "the open side, for serving", 48, anchor="start") + bowl(920, 580, 70, C["red"], C["olive"]) + bowl(1010, 570, 60, C["ochre"], C["wine"])
 
 
 @scene
@@ -887,7 +888,7 @@ def egg_to_apple():
 
 @scene
 def garum():
-    o = sky("noon") + water(520, 160) + rect(0, 660, W, 420, "#d8bd8b") + ridge(520, 26, "#7f9a96", 4).replace(str(H + 20), "524") + "".join(amphora(260 + i * 210, 960 + (i % 2) * 40, 1.5, (C["terra"], C["sand"], "#c97a55")[i % 3]) for i in range(5)) + rect(1330, 780, 500, 190, C["stone"]) + poly([(1350, 780), (1810, 780), (1840, 730), (1320, 730)], C["cream"]) + poly([(1370, 772), (1790, 772), (1806, 742), (1354, 742)], "#a5753e") + "".join(path(f"M{1390 + i * 80} 758 c14 -14 36 -14 46 0 l12 -9 v18 l-12 -9 c-10 14 -32 14 -46 0Z", "#c9d0d0") for i in range(5)) + person(1230, 990, 380, C["cream"], arm=0, flip=True) + line(1300, 760, 1420, 690, C["brown"], 9)
+    o = sky("noon") + water(520, 160) + rect(0, 660, W, 420, "#d8bd8b") + ridge(520, 26, "#7f9a96", 4).replace(str(H + 20), "524") + "".join(amphora(260 + i * 210, 960 + (i % 2) * 40, 1.5, (C["terra"], C["terra2"], "#b9603f")[i % 3]) for i in range(5)) + rect(1330, 780, 500, 190, C["stone"]) + poly([(1350, 780), (1810, 780), (1840, 730), (1320, 730)], C["cream"]) + poly([(1370, 772), (1790, 772), (1806, 742), (1354, 742)], "#a5753e") + "".join(path(f"M{1390 + i * 80} 758 c14 -14 36 -14 46 0 l12 -9 v18 l-12 -9 c-10 14 -32 14 -46 0Z", "#c9d0d0") for i in range(5)) + person(1230, 990, 380, C["cream"], arm=0, flip=True) + line(1300, 760, 1420, 690, C["brown"], 9)
     return o + tint("noon")
 
 
@@ -940,8 +941,8 @@ def saturnalia():
 # ---------------------------------------------------------------- night
 @scene
 def bedroom():
-    o = room(sky("night", 60, 4) + moon(480, 330, 70), wallf="#5b3a2e") + rect(150, 700, 820, 60, C["brown"]) + rect(170, 760, 34, 160, C["brown2"]) + rect(916, 760, 34, 160, C["brown2"]) + path("M150 560 C150 520 190 520 200 560 L200 760 L150 760Z", C["brown"]) + path("M190 700 C190 640 260 620 340 640 C480 590 760 600 930 660 L950 720 L190 720Z", C["teal"]) + path("M200 690 C200 630 330 620 360 680Z", C["cream"]) + path("M430 640 C560 640 700 660 900 700", stroke="#000", stroke_width=6, opacity=.15) + rect(1080, 780, 200, 22, C["brown"]) + rect(1100, 800, 18, 120, C["brown2"]) + rect(1244, 800, 18, 120, C["brown2"]) + lamp(1200, 780, .55) + path("M560 960 l90 -6 l14 16 l-100 6Z M700 980 l90 -6 l14 16 l-100 6Z", C["brown2"])
-    return o + tint("dusk") + glow(1120, 730, 620, 0)
+    o = room(sky("night", 60, 4) + moon(480, 330, 70), wallf="#5b3a2e") + rect(150, 700, 820, 60, C["brown"]) + rect(170, 760, 34, 160, C["brown2"]) + rect(916, 760, 34, 160, C["brown2"]) + path("M150 560 C150 520 190 520 200 560 L200 760 L150 760Z", C["brown"]) + path("M190 700 C190 640 260 620 340 640 C480 590 760 600 930 660 L950 720 L190 720Z", C["teal"]) + path("M200 690 C200 630 330 620 360 680Z", C["cream"]) + path("M430 640 C560 640 700 660 900 700", stroke="#000", stroke_width=6, opacity=.15) + rect(1080, 780, 200, 22, C["brown"]) + rect(1100, 800, 18, 120, C["brown2"]) + rect(1244, 800, 18, 120, C["brown2"]) + lamp(1200, 780, .75) + path("M560 960 l90 -6 l14 16 l-100 6Z M700 980 l90 -6 l14 16 l-100 6Z", C["brown2"])
+    return o + tint("dusk") + lamp(1200, 780, .75) + glow(1090, 720, 560, 3)
 
 
 @scene
@@ -986,7 +987,7 @@ def latin_stars():
 @scene
 def milky_road():
     r = random.Random(11); o = sky("night", 200, 8) + "".join(ell(960 + (y - 400) * .9 + r.uniform(-90, 90), y, r.uniform(60, 170), r.uniform(30, 70), "#cfd8f2", opacity=.07, filter="url(#soft2)") for y in range(-60, 760, 14)) + "".join(circ(960 + (y - 400) * .9 + r.gauss(0, 80), y, r.uniform(.8, 2), "#fff6dd", opacity=.6) for y in [r.uniform(0, 760) for _ in range(500)])
-    return o + ridge(800, 40, "#161d3a", 7) + temple(780, 800, 330, 6, steps=2) + pine(560, 830, 1.2, "#10162c") + pine(1330, 820, 1.4, "#10162c") + cypress(1200, 830, 1.1, "#10162c") + rect(0, 560, W, 520, "#0b1130", opacity=.5, style="mix-blend-mode:multiply")
+    return o + ridge(800, 40, "#161d3a", 7) + temple(780, 800, 330, 6, steps=2) + pine(560, 830, 1.2, "#10162c") + pine(1330, 820, 1.4, "#10162c") + cypress(1200, 830, 1.1, "#10162c") + rect(0, 0, W, H, "#0b1130", opacity=.4, style="mix-blend-mode:multiply")
 
 
 @scene
@@ -1005,6 +1006,31 @@ def quiet_ruins():
     """What is left today, at night: three columns, a wall, pines."""
     o = sky("night", 170, 6) + moon(1420, 250, 52) + ridge(780, 40, "#1c2546", 8) + rect(0, 880, W, 200, "#2b3350") + "".join(column(x, 880, 540, 58) for x in (640, 760, 880)) + rect(596, 306, 330, 46, C["cream"]) + path("M1100 880 L1100 640 L1180 600 L1260 700 L1360 690 L1400 880Z", C["terra"]) + rect(1160, 740, 60, 140, "#1b2140") + "".join(column(x, 880, h, 46) for x, h in ((300, 160), (420, 90), (1580, 220))) + pine(1740, 890, 1.8) + pine(150, 890, 1.6) + rect(480, 850, 90, 40, C["stone"])
     return o + rect(0, 0, W, H, "#0b1130", opacity=.55, style="mix-blend-mode:multiply") + moon(1420, 250, 52)
+
+
+@scene
+def barber():
+    o = wall("#c9a56a", 820, "#8e2f28") + floor(820, "#a5886a") + rect(1330, 0, 420, 820, C["cream"]) + el("svg", sky("morning") + insula(0, 1000, 420, 4, C["sand"], 4) , x=1360, y=30, width=360, height=790) + person(760, 960, 470, C["white"], "sit") + person(980, 980, 470, C["terra"], flip=True, arm=-50) + person(330, 990, 440, C["ochre"], "sit") + person(1200, 1000, 440, C["teal"], flip=True)
+    return o + rect(1500, 700, 180, 20, C["brown"]) + bowl(1590, 700, 120, C["bronze"], C["water"]) + tint("morning")
+
+
+@scene
+def shutters():
+    y = 860; o = sky("dusk") + "".join(insula(-40 + i * 500, y, 500, 4, c, i + 3, .3, 150, False) for i, c in enumerate((C["sand"], "#cf9a72", C["cream"], "#c98a66"))) + rect(0, y, W, 30, C["stone"]) + paving(y + 30)
+    for k, x in enumerate((60, 420, 780, 1140, 1500)): o += rect(x, 540, 300, 320, "#2b1c16") + rect(x - 14, 524, 328, 20, C["cream"]) + "".join(rect(x + i * 50, 544, 46, 316, C["brown"] if i % 2 else "#7a5236") for i in range(6 if k != 2 else 3))
+    return o + person(980, 960, 330, C["ochre"], arm=60, flip=True) + glow(1010, 700, 300, 3) + tint("dusk")
+
+
+@scene
+def story():
+    """An older woman tells two children a story by one lamp."""
+    return room(sky("dusk"), wallf="#7a4a36") + person(700, 1010, 520, C["wine"], "sit", hair="#cfc6b4") + person(1060, 1020, 330, C["teal"], "sit", flip=True) + person(1270, 1025, 310, C["ochre"], "sit", flip=True) + rect(1480, 780, 240, 24, C["brown"]) + rect(1500, 804, 18, 200, C["brown2"]) + rect(1684, 804, 18, 200, C["brown2"]) + lamp(1610, 780, .7) + glow(1400, 760, 900, 3)
+
+
+@scene
+def torches_home():
+    y = 840; o = sky("night", 120, 9) + moon(300, 190, 40) + "".join(insula(-60 + i * 520, y, 520, (4, 5, 3, 4)[i], c, i + 31, .1, 140) for i, c in enumerate(("#cf9a72", C["sand"], "#c98a66", C["cream"]))) + rect(0, y, W, 26, C["stone"]) + paving(y + 26) + tint("night")
+    return o + person(640, 985, 300, C["terra"], carry="torch") + person(860, 990, 320, C["white"], "toga") + person(1010, 992, 310, C["wine"], "long") + person(1230, 985, 300, C["ochre"], carry="torch") + glow(1180, 720, 480, 3) + glow(580, 720, 480, 3)
 
 
 # ---------------------------------------------------------------- from code to picture
