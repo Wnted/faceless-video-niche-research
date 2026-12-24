@@ -114,7 +114,7 @@
      "visual2": "steering wheel",
      "clips": [
       "pb:133698",
-      "pb:216981"
+      "pb:216981", "pb:145367"
      ],
      "hook_clips": [
       "pb:83628"
@@ -253,7 +253,7 @@
      "visual2": "space station",
      "clips": [
       "pb:175333",
-      "pb:270022"
+      "pb:270022", "pb:145367"
      ]
     }
    ]
@@ -320,7 +320,7 @@
      "visual2": "hand shaking",
      "clips": [
       "pb:37255",
-      "pb:138875"
+      "pb:138875", "pb:215697"
      ]
     },
     {
@@ -660,7 +660,7 @@
      "visual2": "human silhouette",
      "clips": [
       "pb:126662",
-      "pb:65103"
+      "pb:65103", "pb:51560"
      ]
     },
     {
