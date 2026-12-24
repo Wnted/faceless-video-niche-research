@@ -43,6 +43,7 @@ jobs:
     if: (needs.gate.outputs.go == 'true' || github.event_name == 'push' || inputs.upload == 'false') && needs.gate.outputs.recent != 'true' && vars.PAUSED != 'true' && vars.PAUSED_FACTS != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {id: ['027']}}
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ github.ref }}"}   # the branch as it is now: a run that waited in the queue must not reuse a script the run before it posted
@@ -56,29 +57,22 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
+      - name: Only this script
+        run: cd scripts/longform_explained/queue && ls | grep -v "^${{ matrix.id }}.json$" | xargs rm
       - name: Check scripts
         run: python src/check_scripts.py --kind explained
       - name: Render
         env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: python src/longform_explained.py --out out ${{ env.TEST == 'true' && '--test' || '' }} ${{ env.DRY == 'true' && '--dry' || '' }}
+      - name: Frame sheets to a draft release (dry branch only)
+        if: env.DRY == 'true'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p sheets; M=$(ls out/*.mp4 | head -1); ffprobe -v error -show_entries format=duration -of csv=p=0 "$M" | tee sheets/duration.txt
+          ffmpeg -y -loglevel error -ss 1 -i "$M" -vf "fps=1/2.5,scale=480:-1,tile=5x8" sheets/sheet-%02d.jpg
+          cp out/*.json out/*.jpg sheets/
+          gh release create "clip-candidates-$GITHUB_RUN_ID-${{ matrix.id }}" sheets/* --draft --title "Dry frames explained ${{ matrix.id }}" --notes "Draft for review, delete when done."
       - name: Keep test render
         if: env.TEST == 'true' || env.DRY == 'true'
         uses: actions/upload-artifact@v4
-        with: {name: longform-explained-test, path: "out/*", retention-days: 7}
-      - name: Upload to YouTube
-        if: env.TEST != 'true' && env.DRY != 'true' && hashFiles('out/*.json') != ''
-        env:
-          YT_TOKEN_CHANNEL: facts
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_FACTS }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
-          AFFILIATE_LINE: ${{ vars.AFFILIATE_FACTS }}
-          YT_CATEGORY: '27'
-          YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY || 'public' }}
-        run: python src/upload_youtube.py out/*.json
-      - name: Save state
-        if: env.TEST != 'true' && env.DRY != 'true'
-        run: |
-          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
-          git add state; git commit -qm "state: new explained long-form video" || exit 0
-          bash scripts/push_state.sh   # pull --rebase + retry: longform-facts.yml also writes state/videos_facts_long.json
+        with: {name: "longform-explained-test-${{ matrix.id }}", path: "out/*", retention-days: 7}
