@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       ids: {description: 'scripts to render, e.g. ["sim-001","sim-003"]', default: '["sim-001"]', type: string}
-      animatic: {description: 'quick low resolution look: every third frame, small, no release', default: false, type: boolean}
+      animatic: {description: 'quick low resolution look: every third frame, small, no speech check', default: false, type: boolean}
   push:   # a change only gets a look at a few frames of every script
     branches: [main]
     paths: [src/sim_scenes.py, src/sim_scenes2.py, src/sim_fast.py, src/sim_fast_scenes.py, src/sim_sounds.py, src/sim_shorts.py, src/sim_core.py, "scripts/facts_sim/queue/**", assets/sim/**, .github/workflows/sim-shorts.yml]
@@ -90,11 +90,10 @@ jobs:
         with: {name: "${{ matrix.id }}", path: "out/*", retention-days: 14}
   review:   # like space-library: a private draft release with everything to look at. Delete it after the review
     needs: [voice, video]
-    if: ${{ !inputs.animatic }}
     runs-on: ubuntu-latest
     permissions: {contents: write}
     steps:
       - uses: actions/download-artifact@v4
         with: {pattern: "sim-*", path: out, merge-multiple: true}
       - env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "sim-shorts-$GITHUB_RUN_ID" out/* --repo "$GITHUB_REPOSITORY" --draft --title "Simulated what-if Shorts for review" --notes "Draft for review, never published. Delete when done."
+        run: gh release create "sim-shorts-$GITHUB_RUN_ID${{ inputs.animatic && '-animatic' || '' }}" out/* --repo "$GITHUB_REPOSITORY" --draft --title "Simulated what-if Shorts for review" --notes "Draft for review, never published. Delete when done."

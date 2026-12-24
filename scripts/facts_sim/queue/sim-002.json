@@ -642,7 +642,7 @@
  },
  "card_y": 1330,
  "bed": "drift",
- "speed": 1.06,
+ "speed": 0.99,
  "note_line": 2,
  "hook_shots": [
   {

@@ -8,7 +8,7 @@
  "hook_text": "WHAT IF WE ALL JUMPED AT ONCE?",
  "claim": "If all 8 billion people jumped one foot in the same spot, Earth would move about 14,000 times less than the width of an air molecule",
  "note": "EVERYONE COUNTED AS A 62 KG ADULT",
- "surprise": 7,
+ "surprise": 8,
  "lines": [
   {
    "text": "First, squeeze everyone into Rhode Island.",
@@ -53,7 +53,7 @@
    ]
   },
   {
-   "text": "Three per square meter. We fit!",
+   "text": "Three per square meter. And yes, we fit!",
    "num": {
     "hide": true
    },
@@ -76,7 +76,7 @@
     },
     {
      "view": "edge",
-     "at": "We fit",
+     "at": "And yes",
      "sfx": [
       [
        0,
@@ -136,7 +136,7 @@
    ]
   },
   {
-   "text": "Three. Two. One.",
+   "text": "Three. Two. Dave, your shoe!",
    "num": {
     "hide": true
    },
@@ -159,7 +159,7 @@
     },
     {
      "view": "lace",
-     "at": "One",
+     "at": "Dave",
      "sfx": [
       [
        0,
@@ -234,45 +234,16 @@
    ]
   },
   {
-   "text": "Nope. It moves 14,000 times less than one air molecule.",
-   "say": "Nope. It moves fourteen thousand times less than one air molecule.",
-   "num": {
-    "label": "METERS EARTH MOVES",
-    "to": "moved",
-    "from": 0,
-    "at": [
-     0.22,
-     0.7
-    ],
-    "ease": "out",
-    "fmt": "tiny",
-    "wait": true
-   },
+   "text": "Nope. Still here.",
    "tags": [
     {
      "text": "NOPE",
      "at": [
-      0,
-      0.17
+      0.0,
+      0.9
      ],
      "stamp": true,
      "y": 560
-    },
-    {
-     "text": "ONE AIR MOLECULE",
-     "at": [
-      0.18,
-      0.52
-     ],
-     "y": 470
-    },
-    {
-     "text": "HOW FAR EARTH MOVES",
-     "at": [
-      0.62,
-      1
-     ],
-     "y": 470
     }
    ],
    "shots": [
@@ -291,10 +262,45 @@
        0.4
       ]
      ]
+    }
+   ]
+  },
+  {
+   "text": "It moves 14,000 times less than one air molecule.",
+   "say": "It moves fourteen thousand times less than one air molecule.",
+   "num": {
+    "label": "METERS EARTH MOVES",
+    "to": "moved",
+    "from": 0,
+    "at": [
+     0.05,
+     0.6
+    ],
+    "ease": "out",
+    "fmt": "tiny"
+   },
+   "tags": [
+    {
+     "text": "ONE AIR MOLECULE",
+     "at": [
+      0,
+      0.45
+     ],
+     "y": 470
     },
     {
+     "text": "HOW FAR EARTH MOVES",
+     "at": [
+      0.62,
+      1
+     ],
+     "y": 470
+    }
+   ],
+   "shots": [
+    {
      "view": "molecule",
-     "at": "It moves",
+     "at": 0,
      "sfx": [
       [
        0,
@@ -583,14 +589,14 @@
     "is": 0.5
    },
    {
-    "line": 7,
+    "line": 8,
     "phrase": "14,000",
     "value": "smaller",
     "is": 14000,
     "tol": 0.035
    },
    {
-    "line": 8,
+    "line": 9,
     "phrase": "350 tonnes",
     "value": "tnt",
     "is": 350
@@ -622,7 +628,7 @@
    }
   ],
   "not_numbers": [
-   "Three. Two. One"
+   "Three. Two"
   ]
  },
  "sources": [
@@ -673,7 +679,7 @@
  },
  "card_y": 1330,
  "bed": "focus",
- "speed": 1.06,
+ "speed": 0.97,
  "note_line": 3,
  "hook_shots": [
   {

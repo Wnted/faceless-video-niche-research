@@ -271,7 +271,7 @@ def prepare(script, tts, tmp, seed=7):
         print(f"{script['id']}: {pl['total']:.1f} s, {len(pl['shots'])} shots, longest {max(x['end'] - x['start'] for x in pl['shots']):.1f} s, {rep}")
         for x in pl["shots"]: print(f"   {x['start']:5.2f} {x['end'] - x['start']:.2f} s  {x['view']}")
         pl["key"] = C.render_key(script); (tmp / "plan.json").write_text(json.dumps(pl))
-        if bad: raise ValueError(f"{script['id']} is too slow: {'; '.join(bad)}")
+        if bad: raise ValueError(f"{script['id']} breaks the pace rule: {'; '.join(bad)}")
         return pl
     if not 18 <= pl["total"] <= 38: raise ValueError(f"{script['id']} runs {pl['total']:.1f} s, want 20 to 35")
     pl["audio"] = audio(script, beats, parts, tmp / "a.wav", seed); pl["key"] = C.render_key(script); (tmp / "plan.json").write_text(json.dumps(pl)); return pl
@@ -287,7 +287,7 @@ def finish(script, tmp, out_path, draft=False):
     pace = {}
     if not draft:  # measured in the finished pictures and sound, not in the plan
         cuts = find_cuts([fr / f"{k:05d}.jpg" for k in range(N)]) if pl.get("shots") else []; rep = pl.get("report") or {}; bad = C.pace(pl.get("shots"), rep.get("sounds", []), pl["total"], C.spoken_words(script), cuts)
-        if bad: raise ValueError(f"{script['id']} is too slow: {'; '.join(bad)}")
+        if bad: raise ValueError(f"{script['id']} breaks the pace rule: {'; '.join(bad)}")
         pace = {"shots": len(pl["shots"]), "cuts_seen": len(cuts), "longest_shot": round(max(x["end"] - x["start"] for x in pl["shots"]), 2), "sounds": len(rep["sounds"]), **{k: rep[k] for k in ("words_a_minute", "longest_pause", "bed_db")}}
     caps = captions(script, pl["beats"])
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", str(tmp / "a.wav"), "-c:v", "libx264", "-preset", "slow", "-crf", "23",
