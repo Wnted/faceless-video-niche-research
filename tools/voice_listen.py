@@ -2,14 +2,14 @@
 script is listed with its time. The sound is taken from the mp4 (voice, music and effects together), so this checks what a viewer gets.
 
 python tools/voice_listen.py out/mystery-short-*.mp4 out/mystery-long.mp4 --out heard.tsv [--models small.en,medium.en] [--cases 1]
---cases 1: only the intro and the first case of the long-form (0 = all). Needs faster-whisper (pip) and the json next to each mp4.
+--cases 1: only the intro and the first case of the long-form (0 = all). Needs ffmpeg, faster-whisper (pip) and the json next to each mp4.
 .github/workflows/voice-listen.yml runs it on the files of a mystery dry run.
 
 Result per row: "same sound" = another spelling that the voices read (nearly) the same way, like "gray" for "grey" or "2" for "two";
 "misheard" = really different words. A model guesses from the sentence, so a word it writes correctly can still sound odd, and a rare name it
 never writes correctly can still be right. Nobody listens here.
 """
-import argparse, difflib, json, re, sys
+import argparse, difflib, json, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 
@@ -57,8 +57,8 @@ def differences(said, heard):
 
 def listen(mp4, model, end=None):
     """[(word, second)] heard in the file, up to `end` seconds."""
-    from faster_whisper import decode_audio
-    x = decode_audio(str(mp4), sampling_rate=16000); x = x[:int(end * 16000)] if end else x
+    cmd = ["ffmpeg", "-loglevel", "error", "-i", str(mp4), *(["-t", str(end)] if end else []), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"]
+    x = np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32)
     segs, _ = model.transcribe(x, language="en", word_timestamps=True, condition_on_previous_text=False, beam_size=5)
     return [(w.word.strip(), w.start) for s in segs for w in s.words]
 

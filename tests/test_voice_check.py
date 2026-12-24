@@ -77,7 +77,7 @@ def test_words_of_the_original_quiz_bank_sound_right():
     import voice_words as V
     says = lambda t, lang: re.sub("[\u02c8\u02cc\u02d0]", "", V.phonemes(say_map.say(t), lang))
     for t, us, gb in (("reggae", "\u0279\u025b\u0261e\u026a", "\u0279\u025b\u0261e\u026a"), ("oboe", "o\u028abo\u028a", "\u0259\u028ab\u0259\u028a"), ("Leah", "li\u0259", "li\u0259"),
-                      ("goatherd", "\u0261o\u028ath\u025cd", "\u0261\u0259\u028ath\u025cd"), ("Lynyrd Skynyrd", "l\u025bn\u025ad sk\u026an\u025ad", "l\u025bn\u0259d sk\u026an\u0259d"),
+                      ("goatherd", "\u0261o\u028ath\u025cd", "\u0261\u0259\u028ath\u025cd"), ("Lynyrd Skynyrd", "l\u025bn\u025ad sk\u026an\u025cd", "l\u025bn\u0259d sk\u026an\u025cd"),
                       ("YMCA", "wa\u026a\u025bmsie\u026a", "wa\u026a\u025bmsie\u026a"), ("Notre-Dame", "no\u028at\u0279\u0259 d\u0251m", "n\u0259\u028at\u0279\u0259 d\u0251m"), ("all the Cs", "\u0254l \u00f0\u0259 siz", "\u0254l \u00f0\u0259 siz")):
         assert (says(t, V.US), says(t, V.GB)) == (us, gb), t
     assert say_map.say("all the CS students") == "all the CS students" and say_map.say("Notre Dame, Indiana").endswith("Dame, Indiana")
