@@ -87,6 +87,31 @@ def test_first_upload_is_not_before_friday():
     assert L.next_episode("2026-12-24") is None and L.next_episode("2026-12-25")["id"].startswith("002")
 
 
+def test_ocean_takes_new_years_day_and_the_forest_the_tuesday_after(tmp_path, monkeypatch):
+    ids = {e["id"][:3]: e["id"] for e in L.episodes()}; made = [ids[i] for i in ("002", "010") if i in ids]
+    monkeypatch.setattr(L, "STATE", tmp_path / "sleep.json")
+    out = lambda *more: L.STATE.write_text(json.dumps({"made": [{"episode": i} for i in made + list(more)]}))
+    out(); assert L.next_episode("2026-12-31") is None and L.next_episode("2027-01-01")["id"] == ids["001"]
+    out(ids["001"]); assert L.next_episode("2027-01-04") is None and L.next_episode("2027-01-05")["id"] == ids["006"]
+
+
+def test_ocean_and_forest_have_every_picture_pinned_and_nasa_stills_are_nasas_own():
+    import nasa_media
+    for name in ("001-deep-ocean", "006-a-forest-through-the-seasons"):
+        ep = L.load_episode(L.SLEEP_DIR / f"{name}.md"); d = json.loads((L.SLEEP_DIR / "clips" / f"{name}.json").read_text(encoding="utf-8"))
+        assert {x["visual"] for c in ep["chapters"] for x in c["lines"]} <= set(d["pins"]) and len(d["clips"]) >= 350, name
+        for i, m in d["clips"].items():
+            if i.startswith("nasa:"): assert "NASA" in m["by"] and not nasa_media.OTHERS.search(m["by"]) and not nasa_media.THIRD.search(m["by"]), i
+
+
+def test_planets_take_tuesday_29_december_and_no_earlier_day(tmp_path, monkeypatch):
+    ids = {e["id"][:3]: e["id"] for e in L.episodes()}
+    monkeypatch.setattr(L, "STATE", tmp_path / "sleep.json"); L.STATE.write_text(json.dumps({"made": [{"episode": ids["002"]}]}))
+    for day in ("2026-12-25", "2026-12-26", "2026-12-28"): assert L.next_episode(day) is None, day  # nothing else moves up either
+    assert L.next_episode("2026-12-29")["id"] == ids["010"]
+    L.STATE.write_text(json.dumps({"made": []})); assert L.next_episode("2026-12-29")["id"] == ids["002"]  # 002 failed on Friday: it stays first
+
+
 def test_short_episode_does_not_stall_the_queue(box, monkeypatch):
     monkeypatch.setattr(L, "EP_WORDS", 150)
     write(box, "001-short", "order: 1"); write(box, "002-long", "order: 2", body=PARA * 4)
@@ -95,7 +120,7 @@ def test_short_episode_does_not_stall_the_queue(box, monkeypatch):
 
 def test_real_episodes_order_and_headers():
     eps = L.episodes(); ids = [e["id"][:3] for e in eps]
-    assert ids[:3] == ["002", "001", "006"] and [i for i in ids if i in ("003", "004", "005")] == ids[-3:]
+    assert ids[:4] == ["002", "010", "001", "006"] and [i for i in ids if i in ("003", "004", "005")] == ids[-3:]
     subject = {"002": "Space", "001": "Ocean", "006": "Nature", "003": "History", "004": "History", "005": "History"}
     for e in eps:
         t = e["title"].replace("{length}", "1.5 Hour")
@@ -203,6 +228,27 @@ def test_dead_pin_falls_back_to_search_without_banned_or_repeated_clips(box, mon
     assert [x["how"] for x in c.log] == ["searched", "searched"]
 
 
+def test_term_with_only_dead_pins_reuses_an_approved_picture(box, monkeypatch):
+    m = lambda i: {"url": "u", "sec": 0, "by": "NASA"}
+    c, calls = clips(box, monkeypatch, {"pins": {"mars": [f"nasa:{i}" for i in range(6)], "road": ["pb:1"]},
+                                        "clips": {**{f"nasa:{i}": m(i) for i in range(6)}, "pb:1": {"url": "u", "sec": 20}}}, dead={"pb:1"})
+    for _ in range(6): c("mars", 9, box, set())
+    assert str(c("road", 9, box, set())) == "nasa:2" and not calls  # not one of the last three cuts, and no stock search
+    assert c.log[-1]["how"] == "pinned again" and c.log[-1]["id"] == "nasa:2"
+
+
+def test_busy_clip_server_is_asked_again(box, monkeypatch):
+    waits, codes = [], [429, 429, 200]
+    class R:
+        content = b"x"
+        def __init__(self, code): self.status_code, self.ok = code, code == 200
+        def raise_for_status(self): assert self.ok
+    monkeypatch.setattr(L.facts.requests, "get", lambda u, **k: R(codes.pop(0))); monkeypatch.setattr(L.time, "sleep", waits.append)
+    monkeypatch.setattr(L.facts, "_probe_ok", lambda p: True)
+    (box / "clips").mkdir(exist_ok=True); (box / "clips" / "ep.json").write_text(json.dumps({"clips": {"pb:1": {"url": "https://x/1", "sec": 9}}}))
+    assert L.Clips("ep", box).fetch("pb:1").read_bytes() == b"x" and waits == [10, 30]
+
+
 def test_nasa_still_falls_back_to_the_original_size(box, monkeypatch):
     url = "https://images-assets.nasa.gov/image/A/A~large.jpg"
     (box / "clips").mkdir(exist_ok=True); (box / "clips" / "ep.json").write_text(json.dumps({"clips": {"nasa:A": {"url": url}}}))
@@ -215,6 +261,89 @@ def test_nasa_still_falls_back_to_the_original_size(box, monkeypatch):
     monkeypatch.setattr(L.facts.requests, "get", lambda u, **k: asked.append(u) or R(False))
     with pytest.raises(RuntimeError): L.Clips("ep", box).fetch("nasa:A")
     assert [u.rsplit("~")[-1] for u in asked] == ["large.jpg", "orig.jpg", "medium.jpg"]
+
+
+def test_framed_nasa_still_is_cropped_kept_whole_and_labelled(box, monkeypatch):
+    import io, subprocess
+    from PIL import Image, ImageDraw
+    im = Image.new("RGB", (1000, 1000), (255, 255, 255)); d = ImageDraw.Draw(im)  # a white slide mount around a planet on black
+    d.rectangle([100, 100, 899, 899], fill=(0, 0, 0)); d.ellipse([200, 200, 799, 799], fill=(200, 120, 40))
+    buf = io.BytesIO(); im.save(buf, "JPEG", quality=95)
+
+    class R:
+        ok, content = True, buf.getvalue()
+        def raise_for_status(self): pass
+    monkeypatch.setattr(L.facts.requests, "get", lambda u, **k: R())
+    m = {"url": "https://images-assets.nasa.gov/image/A/A~large.jpg", "sec": 0, "frame": {"crop": [.11, .11, .89, .89]}}
+    (box / "clips").mkdir(exist_ok=True)
+    (box / "clips" / "ep.json").write_text(json.dumps({"clips": {"nasa:A": m, "nasa:B": dict(m, concept=True)}}))
+    c, shots = L.Clips("ep", box), []
+    for i in ("nasa:A", "nasa:B"):
+        png = box / f"{i[-1]}.png"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(c.fetch(i)), "-frames:v", "1", str(png)], check=True)
+        shots.append(Image.open(png).convert("RGB"))
+    a, b = shots
+    assert a.size == (1920, 1080) and max(max(a.getpixel(p)) for p in ((5, 5), (960, 5), (1914, 540), (5, 1074), (960, 1074))) < 30  # no white mount, top and bottom of the planet inside
+    assert a.getpixel((960, 540))[0] > 170
+    from PIL import ImageChops
+    box_ = ImageChops.difference(a, b).convert("L").point(lambda v: 255 * (v > 60)).getbbox()
+    assert box_ and box_[0] < 250 and box_[1] > 850 and box_[2] < 800  # the "Artist's concept" plate, bottom left
+
+
+def test_nasa_video_pin_uses_the_approved_stretch(box, monkeypatch):
+    import nasa_media
+    class R:
+        ok, content = True, b"x"
+        def raise_for_status(self): pass
+    monkeypatch.setattr(L.facts.requests, "get", lambda u, **k: R()); monkeypatch.setattr(L.facts, "_probe_ok", lambda p: True); got = []
+    monkeypatch.setattr(nasa_media, "video_clip", lambda src, out, sec, land, e: got.append((sec, land, e["start"], e["length"], e["is_artist_concept"])) or out.write_bytes(b"v"))
+    (box / "clips").mkdir(exist_ok=True)
+    (box / "clips" / "ep.json").write_text(json.dumps({"clips": {"nasa:V": {"url": "https://x/V~large.mp4", "sec": 12.6, "start": 56.4, "video": True}}}))
+    assert L.Clips("ep", box).fetch("nasa:V").exists() and got == [(12.6, True, 56.4, 12.6, False)]
+
+
+def test_planets_pins_are_nasas_own_and_concepts_are_marked():
+    import nasa_media
+    sys.path.insert(0, str(ROOT / "tools"))
+    import sleep_lint as S
+    d = json.loads((ROOT / "scripts/sleep/clips/010-a-slow-tour-of-the-planets.json").read_text(encoding="utf-8"))
+    caps = json.loads((ROOT / "scripts/sleep/sources/010-a-slow-tour-of-the-planets.captions.json").read_text(encoding="utf-8"))
+    for i, m in d["clips"].items():
+        if not i.startswith("nasa:"): continue
+        assert "NASA" in m["by"] and not nasa_media.THIRD.search(m["by"]), i
+        cap = caps[i[5:]]; why = m.get("rights_ok_because", "")  # NASA's own record decides, not the credit we typed
+        assert not nasa_media.THIRD.search(" ".join(cap.values())) and (len(why.split()) >= 4 or not S.owner_in(cap)), i
+        if re.search(r"artist|illustration|\(concept", m["title"], re.I): assert m.get("concept"), i
+
+
+def test_line_with_its_own_clips_shows_them_in_order(box, monkeypatch):
+    m = {"url": "u", "sec": 0, "by": "NASA"}
+    data = {"pins": {"roll call": ["nasa:mars", "nasa:venus"]}, "lines": {"Saturn is": ["nasa:saturn", "nasa:rings"]},
+            "clips": {f"nasa:{i}": m for i in ("mars", "venus", "saturn", "rings")}}
+    ch = lambda: [{"lines": [{"text": "Saturn is pale.", "visual": "roll call"}, {"text": "Mars is red.", "visual": "roll call"}]}]
+    c, calls = clips(box, monkeypatch, data); a, b = c.place(ch())[0]["lines"]
+    assert b["visual"] == "roll call"
+    for _ in range(3): c(b["visual"], 9, box, set())  # used pins do not change the order of the line
+    assert [str(c(a["visual"], 9, box, set())) for _ in range(3)] == ["nasa:saturn", "nasa:rings", "nasa:saturn"] and not calls
+    c, calls = clips(box, monkeypatch, data, dead={"nasa:saturn", "nasa:rings"}); a = c.place(ch())[0]["lines"][0]
+    assert str(c(a["visual"], 9, box, set())) == "nasa:mars" and not calls  # a dead one: an approved clip of the script's own term
+
+
+def test_download_waits_are_limited_for_the_whole_render(box, monkeypatch):
+    c = L.Clips("no-file", box, lambda *a: None); slept, asked = [], []
+    monkeypatch.setattr(L.time, "sleep", slept.append)
+
+    def down(u, timeout): asked.append(u); raise L.facts.requests.ConnectionError("reset")
+    monkeypatch.setattr(L.facts.requests, "get", down)
+    for _ in range(40):
+        with pytest.raises(L.facts.requests.ConnectionError): c.get("u")
+    assert sum(slept) <= c.WAIT_MAX and slept[:3] == [10, 30, 60] and len(asked) == 40 + len(slept)
+    ok = type("R", (), {"status_code": 200, "ok": True})(); answers = [L.facts.requests.Timeout("slow"), ok]; c.waited = 0
+
+    def second(u, timeout):
+        x = answers.pop(0)
+        if isinstance(x, Exception): raise x
+        return x
+    monkeypatch.setattr(L.facts.requests, "get", second); assert c.get("u") is ok
 
 
 def test_pin_files_are_complete():

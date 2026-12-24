@@ -147,13 +147,54 @@ def test_excerpt_script_fails_outside_held(tmp_path, capsys):
         assert code == 1 and "1 of 82 sourced claims rest on pages nobody opened" in out, out
 
 
+@pytest.mark.parametrize("cap,who", [
+    ({"caption": "Image credit: NASA/JPL-Caltech/SwRI/MSSS/Gerald Eichstadt"}, "Gerald"),
+    ({"caption": "Jupiter.", "creator": "NASA/JPL-Caltech/SwRI/MSSS/Gerald Eichstädt/Seán Doran"}, "Gerald"),
+    ({"caption": "This image was processed by Jason Major from JunoCam data."}, "Jason Major"),
+    ({"caption": "Citizen scientist Roman Tkachenko made this view."}, "Roman Tkachenko"),
+    ({"caption": "Saturn.", "creator": "NASA/JPL-Caltech/Space Science Institute"}, None),
+    ({"caption": "Taken by the rover's Mast Camera. More at https://nasa.gov/x", "creator": "NASA/JPL-Caltech/MSSS"}, None)])
+def test_owner_in_caption(cap, who):
+    got = S.owner_in(cap)
+    assert (got is None) if who is None else who in (got or ""), got
+
+
+def test_rights_and_lines_of_pinned_pictures(tmp_path):
+    make(tmp_path); d = tmp_path / "scripts/sleep"; (d / "held/010-x.md").rename(d / "010-x.md"); (d / "clips").mkdir()
+    ep = S.parse(d / "010-x.md"); said = chr(10).join(p for c in ep["path"].read_text().split("## ")[1:2] for p in c.split("\n\n")[1:])[:40]
+    def check(clip, cap, lines=None):
+        (d / "clips/010-x.json").write_text(json.dumps({"pins": {}, "lines": lines or {}, "clips": {"nasa:A": clip}}))
+        (d / "sources/010-x.captions.json").write_text(json.dumps(cap)); errs = []
+        S.lint_rights(ep, d, errs.append); S.lint_lines(ep, d, errs.append); return errs
+    cc, him = {"caption": "Credit Björn Jónsson, © CC NC SA"}, {"caption": "x", "creator": "NASA/JPL/Jason Major"}
+    assert "not in" in check({}, {})[0]
+    assert "Jason Major" in check({}, {"A": him})[0]
+    assert not check({"rights_ok_because": "He works for this NASA mission."}, {"A": him})
+    assert check({"rights_ok_because": "He works for this NASA mission."}, {"A": cc})  # never excused
+    ok = {"A": {"caption": "Saturn", "creator": "NASA/JPL"}}
+    assert not check({}, ok, {said: ["nasa:A"]})
+    assert "0 spoken lines" in check({}, ok, {"Nobody says this": ["nasa:A"]})[0] and "not in clips" in check({}, ok, {said: ["nasa:B"]})[0]
+
+
 def test_real_queue_has_only_pinned_and_opened_space_episodes():
     """The gate for the live upload queue: longform_sleep.py uploads whatever 010+ script lies directly in scripts/sleep."""
     home = S.ROOT / "scripts/sleep"; errs = []
     for p in home.glob("0[1-9][0-9]-*.md"):
         err = lambda m, p=p: errs.append(f"{p.name}: {m}")
         S.lint_pins(S.parse(p), home, err); S.lint_opened(S.parse(p), S.read_tsv(home / "sources" / f"{p.stem}.tsv", S.COLS, err), err)
+        S.lint_rights(S.parse(p), home, err); S.lint_lines(S.parse(p), home, err)
     assert not errs
+
+
+def test_one_hour_episodes_have_their_own_length_and_need_every_picture_pinned(tmp_path, capsys):
+    row = ["003-c01-90", "1", "found in sixteen ten", "date", "Wikipedia", "https://en.wikipedia.org/wiki/Io", "found in 1610", "opened"]
+    make(tmp_path, "003", head={"order": "3", "not_before": "2027-01-01"}, rows=[row]); code, out = run(tmp_path, capsys, "--final", "003")
+    assert code == 1 and "need 8000 to 11000" in out and "reputable host" not in out and "header field" not in out
+    short = lambda c: c.__setitem__(slice(1, None), [[t, ps[:7]] for t, ps in c[1:]])
+    d = make(tmp_path, "003", edit=short, head={"order": "3"}, rows=[row]); (d / "held/003-x.md").rename(d / "003-x.md"); (d / "clips").mkdir()
+    pins = lambda n: (d / "clips/003-x.json").write_text(json.dumps({"pins": {f"Io view {chr(97 + i)}": ["nasa:x"] for i in range(n)}}))
+    pins(5); assert "only 83% of its visuals are pinned (need 100%)" in run(tmp_path, capsys, "--final")[1]  # picked up because it has a check log
+    pins(6); code, out = run(tmp_path, capsys, "--final"); assert code == 0, out
 
 
 def test_picker_does_not_see_held_scripts():

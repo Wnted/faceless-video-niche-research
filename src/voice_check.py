@@ -3,7 +3,8 @@
 
 python src/voice_check.py                  -> one warning per unknown word in the English scripts and quiz banks (never fails a build)
 python src/voice_check.py --channel sleep  -> only that part: facts, facts_psych, motivation, explained, sleep, quiz
-check_scripts.py, check_explained.py and check_quiz.py print the same warnings, and every render prints them for the text it is about to
+check_scripts.py and check_explained.py print the same warnings. The quiz validators (check_quiz.py for every bank, check_original_trivia.py for
+new questions: set, merge, final) FAIL on an unchecked word instead: a question is written once, so there is time to look the word up. And every render prints them for the text it is about to
 speak (make_video.tts_factory), which also covers sleep episodes and live quiz questions.
 
 A word is KNOWN when it is one of
@@ -11,7 +12,7 @@ A word is KNOWN when it is one of
      (CMUdict or the misaki dictionaries) for the American AND the British voice; rebuilt with tools/voice_words.py build
   2. in data/voice_respellings.tsv, or covered by a rule in src/say_map.py
   3. in data/voice_checked.json: looked at by hand; the voice was right, or the odd reading was judged harmless
-Anything else is only a warning. Look up how the word is said (dictionary, Wikipedia) and compare it with tools/voice_words.py say WORD, then
+Anything else is only a warning outside the quiz validators. Look up how the word is said (dictionary, Wikipedia) and compare it with tools/voice_words.py say WORD, then
 add it to 2 or 3. Phonemes are not sound: a respelling should also survive the speech-to-text round trip in tools/voice_roundtrip.py.
 """
 import gzip, json, re, sys
@@ -149,6 +150,23 @@ def report(ch):
     for where, t in lines:
         for w in unknown(t): out.setdefault(w, []); where in out[w] or out[w].append(where)
     return out
+
+
+HOW = 'look up how it is said, compare python tools/voice_words.py say "{w}", then add it to data/voice_respellings.tsv or data/voice_checked.json'
+
+
+def errors(lines):
+    """For the quiz validators: one error per unchecked word in [(where, text), ...]. Missing word lists are an error too, never a pass."""
+    if not KNOWN.exists() or not CHECKED.exists(): return ["voice: the word lists in data/ are missing, nothing was checked"]
+    out = {}
+    for where, t in lines:
+        for w in unknown(t): out.setdefault(w, []); where in out[w] or out[w].append(where)
+    return [f'{", ".join(at[:3])}{"..." if len(at) > 3 else ""}: nobody has checked how the voice says "{w}": {HOW.format(w=w)}' for w, at in sorted(out.items())]
+
+
+def question_errors(items, short=None):
+    """errors() for quiz questions {id, q, answer, why} and their short lines {id: line}: everything that is spoken, not the wrong options."""
+    return errors([(it["id"], t) for it in items for t in _bank(it)] + [(i, t) for i, t in (short or {}).items()])
 
 
 def warn(ch, head="::warning::"):

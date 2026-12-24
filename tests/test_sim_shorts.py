@@ -137,10 +137,10 @@ def test_written_rule():
 def _make(tmp_path, monkeypatch, picked):
     import make_video as M, facts, learn, sim_shorts
     monkeypatch.setattr(M, "ROOT", tmp_path); monkeypatch.setattr(learn, "sp", lambda name, ch: tmp_path / f"{name}_{ch}.json")
-    monkeypatch.setattr(facts, "next_script", lambda ch: (tmp_path / "x.json", {"id": "900", "title": "T", **NEXT}))
+    monkeypatch.setattr(facts, "next_script", lambda ch, skip=(): (tmp_path / "x.json", {"id": "900", "title": "T", **NEXT}))
     monkeypatch.setattr(C, "pick", lambda made: picked); monkeypatch.setattr(sim_shorts, "sheet", lambda *a, **k: None)
     monkeypatch.setattr(learn, "choose", lambda *a, **k: (_ for _ in ()).throw(LookupError("normal Short")))
-    M.make_facts(SimpleNamespace(channel="facts", out="out"), 1, random.Random(1))
+    M.make_facts(SimpleNamespace(channel="facts", out="out", tries=1), 1, random.Random(1))
 
 
 NEXT = {}

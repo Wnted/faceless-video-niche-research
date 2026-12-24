@@ -1050,7 +1050,8 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
     import quiz_theme as QT
     from make_video import tts_factory
     inf = QT.info(theme); slug = inf["slug"] or "theme"
-    rounds = QT.pick_rounds(theme, rng, a.rounds or 5, a.per_round or 10)
+    # own draw per episode: when a run dies after the upload, the retry marks the questions that were really shown as used
+    rounds = QT.pick_rounds(theme, random.Random(f"{slug}:{ep}"), a.rounds or 5, a.per_round or 10)
     rest = [t for t in QT.next_themes() if t != theme]
     soon = f"{QT.info(rest[0])['adj']} Quiz" if rest else None
     hook_t, voice, theme_i = rng.choice(QT.HOOKS), rng.choice(VOICES), rng.randrange(len(THEMES))

@@ -3,7 +3,7 @@ name: smoke-test
 on:
   push:
     branches: [main]
-    paths: [src/facts.py, src/clip_source.py, src/guard.py, tools/contact_sheet.py, data/clip_bans.json, src/make_video.py, src/render.py, src/anim.py, src/sfx.py, "assets/audio/**", tools/quiz_qa.py, src/questions.py, src/quiz_formats.py, src/find_it.py, src/quiz_bank.py, src/flags.py, src/odd_flags.py, src/worksheet.py, data/worksheet_packs.json, src/check_scripts.py, src/check_quiz.py, src/claims_lint.py, src/learn.py, "scripts/facts_psych/queue/**", "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_de/queue/**", src/piper_tts.py, "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", "scripts/facts_ja/queue/**", src/ja_g2p.py, src/blender3d.py, src/blender_scenes.py, "scripts/motivation_pt/queue/**", data/questions_es.json, data/questions_pt.json, .github/workflows/smoke-test.yml]
+    paths: [src/facts.py, src/clip_source.py, src/guard.py, tools/contact_sheet.py, data/clip_bans.json, src/make_video.py, src/render_failures.py, src/render.py, src/anim.py, src/sfx.py, "assets/audio/**", tools/quiz_qa.py, src/questions.py, src/quiz_formats.py, src/find_it.py, src/quiz_bank.py, src/flags.py, src/odd_flags.py, src/worksheet.py, data/worksheet_packs.json, src/check_scripts.py, src/check_quiz.py, src/claims_lint.py, src/learn.py, "scripts/facts_psych/queue/**", "scripts/motivation/queue/**", "scripts/facts/queue/**", "scripts/facts_es/queue/**", "scripts/facts_pt/queue/**", "scripts/facts_fr/queue/**", "scripts/facts_de/queue/**", src/piper_tts.py, "scripts/facts_hi/queue/**", "scripts/motivation_es/queue/**", "scripts/facts_ja/queue/**", src/ja_g2p.py, src/blender3d.py, src/blender_scenes.py, "scripts/motivation_pt/queue/**", data/questions_es.json, data/questions_pt.json, .github/workflows/smoke-test.yml]
   workflow_dispatch:
 jobs:
   render:
@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libfribidi0 libraqm0
+      - run: bash scripts/apt_install.sh ffmpeg libfribidi0 libraqm0
       - uses: actions/cache@v4
         with: {path: models, key: kokoro-v1.0-int8}
       - run: |
@@ -39,10 +39,10 @@ jobs:
       - if: matrix.channel != 'quiz' && matrix.channel != 'quiz_es' && matrix.channel != 'quiz_pt'
         run: python src/check_scripts.py --channel ${{ matrix.channel }}
       - env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
-        run: python src/make_video.py --channel ${{ matrix.channel }} --out out ${{ matrix.channel == 'quiz' && '--format trivia' || '' }}
+        run: python src/make_video.py --channel ${{ matrix.channel }} --out out --tries 1 ${{ matrix.channel == 'quiz' && '--format trivia' || '' }}
       - if: matrix.channel == 'facts'
         env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
-        run: python src/make_video.py --channel facts --out out --cap-size small --opening guess
+        run: python src/make_video.py --channel facts --out out --tries 1 --cap-size small --opening guess
       - uses: actions/upload-artifact@v4
         with: {name: "smoke-${{ matrix.channel }}", path: "out/*", retention-days: 5}
   quiz-formats:
@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+      - run: bash scripts/apt_install.sh ffmpeg fonts-noto-color-emoji
       - uses: actions/cache@v4
         with: {path: models, key: kokoro-v1.0-int8}
       - run: |
