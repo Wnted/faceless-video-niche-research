@@ -61,10 +61,10 @@
   "california-island-hook": {
    "scene": "borders",
    "at": [
-    33,
+    35,
     -114.5
    ],
-   "km": 3200,
+   "km": 3600,
    "detail": "california",
    "shift": {
     "km": [
@@ -78,10 +78,10 @@
   "california-island-1653": {
    "scene": "borders",
    "at": [
-    33,
+    35,
     -114.5
    ],
-   "km": 3200,
+   "km": 3600,
    "detail": "california",
    "shift": {
     "km": [
@@ -159,7 +159,7 @@
    "scene": "route",
    "still": true,
    "at": [
-    30.9,
+    31.7,
     -112.9
    ],
    "km": 1150,
@@ -204,10 +204,10 @@
   "california-island-back": {
    "scene": "borders",
    "at": [
-    33,
+    35,
     -114.5
    ],
-   "km": 3200,
+   "km": 3600,
    "detail": "california",
    "shift": {
     "km": [
@@ -251,7 +251,7 @@
    "label": {
     "num": 52,
     "unit": "YEARS",
-    "sub": "between the two maps"
+    "sub": "from that map to his findings"
    }
   }
  },
@@ -293,6 +293,9 @@
   "date": "2026-12-23",
   "pass": 1,
   "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
-  "note": "Drawing: the island is today's shape of California and Baja California moved off the coast, not a copy of the 1653 map. Source 1 gives the area around Tucson, 1687 to 1701, as far as the mouth of the Colorado; the line on the map is a sketch of that, not his exact path."
+  "note": "Drawing: the island is today's shape of California and Baja California moved off the coast, not a copy of the 1653 map. Source 1 gives the area around Tucson, 1687 to 1701, as far as the mouth of the Colorado; the line on the map is a sketch of that, not his exact path.",
+  "changed": [
+   "label '52 years between the two maps' -> 'from that map to his findings'"
+  ]
  }
 }

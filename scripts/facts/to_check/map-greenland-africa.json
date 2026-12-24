@@ -59,19 +59,29 @@
  ],
  "maps": {
   "greenland-hook": {
-   "scene": "zoom",
-   "to": [
-    72,
-    -41
-   ],
-   "from": [
-    5,
+   "scene": "borders",
+   "proj": "flat",
+   "at": [
+    42,
     0
    ],
-   "km": 4300,
-   "glow": [
-    "GRL"
-   ]
+   "km": 18500,
+   "items": [
+    {
+     "t": "area",
+     "id": "GRL",
+     "color": "yellow",
+     "when": 0.02
+    },
+    {
+     "t": "area",
+     "id": "AFRICA",
+     "color": "orange",
+     "when": 0.3
+    }
+   ],
+   "note": "AS A WALL MAP SHOWS IT",
+   "plain": true
   },
   "greenland-wall": {
    "scene": "borders",
@@ -288,6 +298,9 @@
   "date": "2026-12-23",
   "pass": 1,
   "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
-  "note": "Greenland's 2.17 million square km is the World Factbook figure (2,166,086) as listed by Wikipedia; ESA only says more than 2 million."
+  "note": "Greenland's 2.17 million square km is the World Factbook figure (2,166,086) as listed by Wikipedia; ESA only says more than 2 million.",
+  "changed": [
+   "hook picture: the wall map with its oversized Greenland, no longer a globe that shows the true size"
+  ]
  }
 }

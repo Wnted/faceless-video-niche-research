@@ -455,4 +455,4 @@ def test_pin_arm_and_unpinned_warning(capsys, monkeypatch, tmp_path):
     assert CS.pin_state(long) == (3, 3, 0) and CS.pin_arm(long) == "yes"   # a long-form keeps its hook clips on the first line
     f = tmp_path / "1.json"; f.write_text(json.dumps(s)); K.print_unpinned([f]); assert "1(1)" in capsys.readouterr().out
     assert "pinned" not in inspect.getsource(learn)   # recorded only: nothing chooses on it
-    assert 'arms["pinned"] = facts.CS.pin_arm(sc)' in inspect.getsource(make_video.make_facts)
+    assert 'arms["pinned"] = facts.CS.pin_arm(sc)' in inspect.getsource(make_video.make_fact)

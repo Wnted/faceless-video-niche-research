@@ -161,25 +161,20 @@
  },
  "cards": {
   "308-roche": {
-   "card": "distance",
-   "from": {
+   "card": "approach",
+   "body": {
     "name": "Earth",
+    "num": 7918,
     "look": "earth"
    },
-   "to": {
-    "name": "Moon today",
+   "mover": {
+    "name": "Moon",
+    "num": 2159,
     "look": "moon"
    },
-   "num": 239000,
-   "start": 239000,
-   "end": 11000,
-   "marks": [
-    {
-     "num": 11000,
-     "name": "breaks apart",
-     "late": true
-    }
-   ],
+   "start": 30000,
+   "limit": 11000,
+   "limit_name": "breaks apart here",
    "label": {
     "count": true,
     "unit": "MILES",

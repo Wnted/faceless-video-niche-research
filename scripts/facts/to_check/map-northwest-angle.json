@@ -57,7 +57,7 @@
    ]
   },
   {
-   "text": "About 120 Americans live there. And four fifths of the Angle is water.",
+   "text": "Fewer than 200 Americans live there. And four fifths of the Angle is water.",
    "visual": "lake of the woods minnesota",
    "clips": [
     "map:angle-water",
@@ -386,12 +386,29 @@
     6
    ],
    "checked": "opened"
+  },
+  {
+   "name": "Wikipedia, Northwest Angle (149 people in the 2020 census, 119 in 2010)",
+   "url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+   "lines": [
+    6
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-23",
   "pass": 1,
   "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
-  "note": "'By road only through Canada' is NASA's sentence; the page adds that you can also cross the water."
+  "note": "'By road only through Canada' is NASA's sentence; the page adds that you can also cross the water.",
+  "changed": [
+   "'About 120' -> 'Fewer than 200' (119 in 2010, 149 in 2020)"
+  ]
+ },
+ "visual_check": {
+  "date": "2026-12-24",
+  "by": "second reviewer of sprint/drawn-visuals-maps (final frames at phone size, 2026-12-24)",
+  "score": 8,
+  "of": "bf07ba3a856c"
  }
 }

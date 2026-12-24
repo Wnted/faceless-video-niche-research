@@ -110,19 +110,51 @@ def set_thumbnail(yt, vid, path, tries=3):
     return err
 
 
+def latest_uploads(yt, minutes):
+    """[(id, publish time, snippet)] of the channel's uploads playlist, newest first, added in the last `minutes` (2 units)."""
+    up = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    items = [it["snippet"] for it in yt.playlistItems().list(part="snippet", playlistId=up, maxResults=50).execute().get("items", [])]
+    cut = dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=minutes)
+    rows = [(sn["resourceId"]["videoId"], dt.datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00")), sn) for sn in items]
+    return [r for r in rows if r[1] >= cut]
+
+
+LOST_QUIZ_H = 36  # catchup retries a long-form slot within 24 h, and that run can wait and render for hours
+
+
+def lost_quiz(yt):
+    """(id, publish time, snippet) of a quiz long-form that is on the channel but in none of our lists, or None (3 units).
+    The run that uploaded it died before Save state. Titles cannot tell: the retry draws other questions and another title."""
+    try:
+        known = {v.get("id") for f in VIDS.parent.glob("videos*.json") for v in json.loads(f.read_text()) if isinstance(v, dict)}
+        rows = [r for r in latest_uploads(yt, LOST_QUIZ_H * 60) if r[0] not in known
+                and re.search(r"quiz|trivia|question", r[2].get("title", ""), re.I) and CHAPTER.search(r[2].get("description", ""))]  # a Short has no chapters
+        if not rows: return None
+        st = {x["id"]: x.get("status") or {} for x in yt.videos().list(part="status", id=",".join(r[0] for r in rows)).execute().get("items", [])}
+        return next((r for r in rows if r[0] in st and st[r[0]].get("uploadStatus") not in ("rejected", "failed", "deleted")), None)
+    except Exception as e:
+        print("lost quiz lookup failed:", str(e)[:200]); return None
+
+
+def adopt_lost_quiz(meta, sn):
+    """meta of the video that is really on the channel: its own title and chapters. This run's arms and thumbnail belong to a video nobody will see."""
+    made = VIDS.parent / "made_quiz_native.json"
+    try:  # the episode list was written by this run's render
+        m = json.loads(made.read_text(encoding="utf-8"))
+        if CH == "quiz_long" and m and m[-1].get("title") == meta["title"]:
+            m[-1].update(title=sn["title"], arms={"format": "longform_native"}); made.write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding="utf-8")
+    except Exception as e: print("episode list not corrected:", str(e)[:200])
+    return {**{k: v for k, v in meta.items() if k not in ("thumbnail", "alt_title", "fp", "script")},
+            "title": sn["title"], "description": sn.get("description", ""), "arms": {"format": "longform_native"}, "thumb_check": True}
+
+
 def recent_upload(yt, title, minutes=30):
     """(id, publish time) of a video on the channel's uploads playlist with this exact title, added in the last `minutes`, or None.
     Used when the upload itself errored: the video may still exist, and an untracked ghost video is worse than a lost one.
     And before a script or long-form goes up, in case the run before uploaded it and then lost its state."""
     try:
-        up = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-        items = yt.playlistItems().list(part="snippet", playlistId=up, maxResults=50).execute().get("items", [])
-        cut = dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=minutes)
-        for it in items:
-            sn = it["snippet"]
-            at = dt.datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00"))
-            if sn.get("title") == title and at >= cut:
-                return sn["resourceId"]["videoId"], at
+        for vid, at, sn in latest_uploads(yt, minutes):
+            if sn.get("title") == title: return vid, at
     except Exception as e:
         print("recent upload lookup failed:", str(e)[:200])
     return None
@@ -195,6 +227,9 @@ def main(meta_path):
     vids = json.loads(VIDS.read_text()) if VIDS.exists() else []
     twin, twin_at = (recent_upload(yt, meta["title"], SAME_TITLE_H * 60) if once_only(meta) else None) or (None, None)  # 2 units
     if twin and in_other_list(twin): twin = None
+    if not twin and not once_only(meta) and (meta.get("arms") or {}).get("format") == "longform_native":
+        lost = lost_quiz(yt)
+        if lost: twin, twin_at = lost[:2]; print("lost quiz found:", lost[2]["title"]); meta = adopt_lost_quiz(meta, lost[2])
     if twin: nothing_new()
     if twin and any(v.get("id") == twin for v in vids):
         print(f"::error::NOT uploaded: {twin} on this channel has the same title and is under {SAME_TITLE_H} h old"); return  # the state is still saved: the script leaves the queue, catchup fills the slot with the next one
@@ -210,7 +245,7 @@ def main(meta_path):
     except Exception as e: print("slot arm skipped:", str(e)[:100])
     if thumb_err:
         arms.pop("thumb_style", None)  # the style never showed: the bandit must not learn from it
-    vids.append({"id": resp["id"], "published": now.isoformat(), "arms": arms, "fp": meta.get("fp"), **({"thumb_error": thumb_err} if thumb_err else {}),
+    vids.append({"id": resp["id"], "published": now.isoformat(), "arms": arms, "fp": meta.get("fp"), **({"thumb_error": thumb_err} if thumb_err else {}), **({"thumb_check": True} if meta.get("thumb_check") else {}),
                  **({"script": meta["script"]} if meta.get("script") else {}), "title": meta["title"],
                  **({"alt_title": meta["alt_title"][:100]} if meta.get("alt_title") else {})})  # funnel.retitle swaps to it if the video flops
     VIDS.write_text(json.dumps(vids, indent=1))

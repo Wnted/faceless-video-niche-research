@@ -8,6 +8,9 @@ number: leave out the line's "label", which would lie on top of it. "card:<scrip
 CARDS (all take "label": {"num"|"text", "unit", "sub"}, "note", "scale")
   size      which is bigger        {"shape": "disc"|"bar", "items": [{"name", "num", "unit", "look"|"color"}, ...]}  2-3 items
             disc = the width across is to scale, bar = the length is to scale
+            "fill": true (discs, two items, big one first): the big one fills the picture and the small one is laid across it side by side
+  approach  one body comes closer   {"body": {"name", "num": miles across, "look"}, "mover": {same}, "start", "limit", "limit_name"}
+            bodies, distance (middle to middle) and the dashed limit are all on one scale; at the limit the mover breaks into pieces
   distance  a line with a moving dot  {"from", "to", "num": the whole line, "marks": [{"num", "name"}], "start": 0, "end": num}
             the dot goes from "start" to "end" on the line's own scale; "label": {"count": true} counts along with it
   share     parts of one whole     {"parts": [{"name", "num", "color"}, ...], "unit"}  2-3 parts, first one at the left
@@ -15,7 +18,7 @@ TRUE SCALE: everything is drawn in proportion to its number (tests/test_fact_car
 to scale needs "scale": false and a "draw" number for each item; the card then says NOT TO SCALE. The end points of a distance line are
 only markers, and the card says so.
 """
-import functools, json, sys, time
+import functools, json, math, sys, time
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -64,6 +67,8 @@ def geometry(s, land):
         if s.get("shape", "bar") == "bar":
             row = h / n; k = w / max(v)
             return [{"x": x0, "y": y0 + row * i + 58, "len": k * a, "h": min(70, row - 78)} for i, a in enumerate(v)]
+        if s.get("fill"):   # the top of the big one stays under the label; the row across its middle stays above the captions
+            d = 740 if not land else 520; y = 958 if not land else 700; return [{"x": 495 if not land else 1250, "y": y, "len": d * a / v[0]} for a in v]
         gap = 90; k = min((w - gap * (n - 1)) / sum(v), (h - 60) / max(v)); slot = [max(a * k, 200) for a in v]
         if sum(slot) + gap * (n - 1) > w: slot = [a * k for a in v]
         x = (x0 + x1) / 2 - (sum(slot) + gap * (n - 1)) / 2; out = []
@@ -72,12 +77,15 @@ def geometry(s, land):
     if s["card"] == "distance":
         a, b = x0 + 40, x1 - 40; at = lambda v: a + (b - a) * v / s["num"]; y = y0 + h * .5
         return {"x0": a, "x1": b, "y": y, "start": at(s.get("start", 0)), "end": at(s.get("end", s["num"])), "marks": [at(m["num"]) for m in s.get("marks", [])]}
+    if s["card"] == "approach":
+        b, m = s["body"]["num"], s["mover"]["num"]; bx, y, k = (230, 772, 580 / s["limit"]) if not land else (1000, 560, 560 / s["limit"]); k = min(k, 420 / b)
+        return {"x": bx, "y": y, "k": k, "body": b * k, "mover": m * k, "limit": s["limit"] * k, "start": s["start"] * k}
     total = sum(p["num"] for p in s["parts"]); x = x0; out = []
     for p in s["parts"]: l = w * p["num"] / total; out.append({"x": x, "y": y0 + 60, "len": l, "h": 130}); x += l
     return out
 
 
-def small(s): return s.get("note") or ("NOT TO SCALE" if not s.get("scale", True) else {"size": "DRAWN TO SCALE", "distance": "LINE TO SCALE, DOTS ARE NOT", "share": "DRAWN TO SCALE"}[s["card"]])
+def small(s): return s.get("note") or ("NOT TO SCALE" if not s.get("scale", True) else {"size": "DRAWN TO SCALE", "distance": "LINE TO SCALE, DOTS ARE NOT", "share": "DRAWN TO SCALE", "approach": "DRAWN TO SCALE"}[s["card"]])
 
 
 def paste(page, look, x, y, d):
@@ -96,6 +104,7 @@ def num_text(i, s): return f"{M.number(i['num'], i['num'])} {i.get('unit', s.get
 
 def card_size(page, s, g, u, t):
     bar = s.get("shape", "bar") == "bar"
+    if s.get("fill"): return card_fill(page, s, g, u, t)
     for n, (i, q) in enumerate(zip(s["items"], g)):
         c = rgb(i.get("color"), n * 5)
         if bar:
@@ -110,6 +119,47 @@ def card_size(page, s, g, u, t):
             else: page.disc((q["x"], q["y"]), d / 2, fill=c)
             yb = AREA[page.land][3] - 16; page.text(i["name"].upper(), (q["x"], yb), 40, (255, 255, 255), "mm", "Bold", ease(span(t, .1, .5)))
             if q["len"] < 60: page.line(np.array([(q["x"], q["y"] + d / 2 + 14), (q["x"], yb - 34)]), (255, 255, 255, 150), 3)
+
+
+def rings(page, x, y, d, front):
+    """Saturn's rings, seen a little from above: the far half goes behind the ball, the near half in front. Edges at 1.24 and 2.27 ball widths."""
+    s = page.s; w, h = page.im.size; n = 2; im = Image.new("RGBA", (w // n, h // n)); p = ImageDraw.Draw(im); a = (0, 180) if front else (180, 360)
+    for lo, hi, c in ((1.24, 1.5, (150, 128, 100, 150)), (1.52, 1.95, (228, 206, 166, 215)), (2.03, 2.27, (190, 168, 134, 190))):
+        for i in range(round((hi - lo) * d * s / 2 / n) + 1):
+            r = lo * d * s / 2 / n + i; p.arc([x * s / n - r, y * s / n - r * .2, x * s / n + r, y * s / n + r * .2], *a, fill=c, width=2)
+    im = im.resize((w, h), Image.BILINEAR); page.im.paste(im, (0, 0), im); page.d = ImageDraw.Draw(page.im, "RGBA")
+
+
+def card_fill(page, s, g, u, t):
+    """The small disc alone, then the big one grows out of it, then small ones are laid across its full width."""
+    (big, sm), (gb, gs) = s["items"], g; e = ease(span(u, .12, .55)); d = gs["len"] + (gb["len"] - gs["len"]) * e; x, y = gb["x"], gb["y"]; r = max(3, gs["len"] / 2)
+    ringed = big.get("look") == "saturn" and e > .02
+    if ringed: rings(page, x, y, d, False)
+    if e > .01: paste(page, big["look"], x, y, d)
+    if ringed: rings(page, x, y, d, True)
+    a = 1 - ease(span(u, .12, .3)); page.text(sm["name"].upper(), (x, y - 78), 44, (255, 255, 255), "mm", "Bold", a)
+    if a > .02: paste(page, sm["look"], x, y, gs["len"]); page.disc((x, y), 34, edge=(*COL["cyan"], round(255 * a)), width=5)
+    k = round(gb["len"] / gs["len"]); shown = ease(span(u, .55, .92)) * k; x0 = x - gb["len"] / 2
+    if shown > 0:
+        page.d.rounded_rectangle([v * page.s for v in (x0 - 4, y - r - 7, x0 + 2 * r * shown + 4, y + r + 7)], (r + 7) * page.s, fill=(9, 16, 38, 200))
+        for i in range(math.ceil(shown)): page.disc((x0 + (2 * i + 1) * r, y), r * min(1, shown - i) * .94, fill=(238, 240, 246))
+    page.text(f"{k} x {sm['name']}".upper(), (x, y - r - 46), 48, (255, 255, 255), "mm", "Black", ease(span(u, .6, .75)), 8)
+
+
+def card_approach(page, s, g, u, t):
+    """The mover comes in from outside the picture, crosses its limit and is pulled into a string of pieces along its orbit."""
+    x, y, k = g["x"], g["y"], g["k"]; e = ease(span(u, 0, .62)); far = g["start"] + (g["limit"] - g["start"]) * e; br = ease(span(u, .6, 1)); R_ = g["limit"]
+    top = math.asin(min(.8, 175 / R_)); c = (*COL["cyan"], 235)
+    b = np.linspace(-top, top, 80); page.line(np.stack([x + R_ * np.cos(b), y + R_ * np.sin(b)], 1), c, 6, 18)
+    paste(page, s["body"]["look"], x, y, g["body"]); page.text(s["body"]["name"].upper(), (x, y), 48, (255, 255, 255), "mm", "Bold", ease(span(t, .1, .5)))
+    page.text(s["limit_name"].upper(), (x + R_ * math.cos(top), y + R_ * math.sin(top) + 34), 42, COL["cyan"], "mm", "Bold", ease(span(t, .1, .5)))
+    m = g["mover"]; r = np.random.default_rng(4); n = 46
+    if br > 0:   # pieces: together they are about as large as the mover was; inner ones run ahead, outer ones fall behind
+        for q, w, z, sh in zip(r.uniform(-1, 1, n), r.uniform(0, 2 * math.pi, n), r.uniform(.05, .17, n), r.uniform(.7, 1.3, (n, 8))):
+            f = R_ + q * m * (.42 + .25 * br) ; an = -q * .27 * br + math.sin(w) * m / R_ * .38 * (1 + br); px, py = x + f * math.cos(an), y + f * math.sin(an); v = np.linspace(0, 2 * math.pi, 9)[:-1] + w + br * 2
+            page.poly(np.stack([px + np.cos(v) * z * m * sh, py + np.sin(v) * z * m * sh], 1), tuple(round(j * (.8 + .2 * math.cos(w))) for j in (214, 216, 226)))
+    if br < .5: paste(page, s["mover"]["look"], x + far, y, m * (1 - 1.2 * br))
+    if br < .1: page.text(s["mover"]["name"].upper(), (x + far, y + m / 2 + 40), 44, (255, 255, 255), "mm", "Bold", 1 - br * 10, tied=True)
 
 
 def card_distance(page, s, g, u, t):
@@ -136,13 +186,14 @@ def card_share(page, s, g, u, t):
         page.text(num_text(p, s), (ax, q["y"] + q["h"] + 44), 56, text_col(c), an + "m", "Black", k); page.text(p["name"].upper(), (ax, q["y"] + q["h"] + 98), 38, (255, 255, 255), an + "m", "Bold", k)
 
 
-CARDS = {"size": card_size, "distance": card_distance, "share": card_share}
+CARDS = {"size": card_size, "distance": card_distance, "share": card_share, "approach": card_approach}
 
 
 def frame(s, u, t, w, h, scale=1.0):
     page = M.Page(w, h, scale); page.im.paste(sky(*page.im.size)); u = min(1.0, max(0.0, u))
     CARDS[s["card"]](page, s, geometry(s, page.land), u, t); lb = dict(s.get("label") or {})
     if s["card"] == "distance" and lb.pop("count", None): a, b = s.get("start", 0), s.get("end", s["num"]); lb["text"] = f"{M.number(a + (b - a) * ease(u), lb.get('like', b))} {lb.get('unit', '')}".strip()
+    if s["card"] == "approach" and lb.pop("count", None): lb["text"] = f"{round((s['start'] + (s['limit'] - s['start']) * ease(span(u, 0, .62))) / 100) * 100:,} {lb.get('unit', '')}".strip()
     M.label(page, lb, u, t)
     if page.land: page.text(small(s), (1808, 262), 40, COL["cyan"], "rm")
     else: M.note(page, small(s))
@@ -153,12 +204,20 @@ def problems(s):
     """What is wrong with a card, in words (used by check_scripts.py). Empty = it can be drawn."""
     if s.get("card") not in CARDS: return [f"card must be one of {sorted(CARDS)}"]
     out = []
+    if s["card"] == "approach":
+        try:
+            if not s["start"] > s["limit"] > (s["body"]["num"] + s["mover"]["num"]) / 2: return ["start must be further out than limit, and limit outside the body"]
+            for size in ((1080, 1920), (1920, 1080)): out += M.crossed(frame(s, 1.0, 9.0, *size, .25))
+        except Exception as e: out.append(f"cannot be drawn: {type(e).__name__} {str(e)[:120]}")
+        return out
     try:
         its = s.get({"size": "items", "share": "parts", "distance": "marks"}[s["card"]]) or []
         if s["card"] != "distance" and not 2 <= len(its) <= 3: out.append("needs 2-3 items")
+        if s.get("fill") and (len(its) != 2 or s.get("shape") != "disc" or not s.get("scale", True) or its[0]["num"] < its[1]["num"] or not all(i.get("look") for i in its)): out.append('"fill" needs two discs with a look, the big one first, to scale')
         if any(i["num"] <= 0 for i in its): out.append("numbers must be above 0")
         if s["card"] == "distance" and any(not 0 <= v <= s["num"] for v in [i["num"] for i in its] + [s.get("start", 0), s.get("end", s["num"])]): out.append("a mark, start or end lies off the line")
         if s.get("scale", True) and any("draw" in i for i in its): out.append('"draw" only goes with "scale": false')
+        if s.get("scale") is False and s["card"] == "size" and any("draw" not in i for i in its): out.append('"scale": false needs "draw" for every item')
         if s.get("scale") is False and "SCALE" not in small(s).upper(): out.append("must say that it is not to scale")
         if not out and s["card"] != "distance" and min(q["len"] for q in geometry(s, False)) < 6: out.append('the smallest part is under 6 pixels: use other numbers, or "scale": false with "draw"')
         if not out:
@@ -173,6 +232,7 @@ DEMO = {
     "demo-size": {"card": "size", "shape": "disc", "items": [{"name": "Earth", "num": 7918, "look": "earth"}, {"name": "Moon", "num": 2159, "look": "moon"}], "label": {"num": 3.7, "unit": "x", "sub": "as wide as the Moon"}},
     "demo-bars": {"card": "size", "shape": "bar", "unit": "DAYS", "items": [{"name": "One year", "num": 88}, {"name": "One day", "num": 176}], "label": {"num": 176, "unit": "DAYS", "sub": "from sunrise to sunrise"}},
     "demo-distance": {"card": "distance", "from": {"name": "Sun", "look": "sun"}, "to": {"name": "Earth", "look": "earth"}, "num": 93, "marks": [{"num": 67, "name": "Venus"}], "label": {"count": True, "unit": "MILLION MILES", "sub": "light needs 8 min 20 s"}},
+    "demo-approach": {"card": "approach", "body": {"name": "Earth", "num": 7918, "look": "earth"}, "mover": {"name": "Moon", "num": 2159, "look": "moon"}, "start": 30000, "limit": 11000, "limit_name": "breaks apart here", "label": {"count": True, "unit": "MILES", "sub": "from Earth to the Moon"}},
     "demo-share": {"card": "share", "unit": "%", "parts": [{"name": "Nitrogen", "num": 78}, {"name": "all the rest", "num": 22}], "label": {"num": 78, "unit": "%", "sub": "of the air is nitrogen"}},
 }
 

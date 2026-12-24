@@ -57,7 +57,7 @@
    ]
   },
   {
-   "text": "So that is three islands and two lakes, one inside the other. The largest one of this kind is a nameless speck in Arctic Canada, a thousand feet wide.",
+   "text": "So that is three islands and two lakes, one inside the other. The largest one known is a nameless speck in Arctic Canada, a thousand feet wide.",
    "visual": "volcano island in a lake",
    "clips": [
     "map:lake-island-victoria",
@@ -341,12 +341,29 @@
     6
    ],
    "checked": "opened"
+  },
+  {
+   "name": "Wikipedia, Taal Volcano Main Crater Lake (Vulcan Point survived the 2020 eruption)",
+   "url": "https://en.wikipedia.org/wiki/Vulcan_Point",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-23",
   "pass": 1,
   "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
-  "note": "The 2020 eruption nearly emptied the crater lake; NASA (an-ash-damaged-island-in-the-philippines-146444) says water came back in 2020. Whether Vulcan Point is an island today was not found, so line 5 says 'NASA pictured'. Volcano Island is drawn as a circle 5 km wide (NASA's width); the crater lake circle is a sketch."
+  "note": "The 2020 eruption nearly emptied the crater lake; NASA (an-ash-damaged-island-in-the-philippines-146444) says water came back in 2020. Wikipedia says Vulcan Point survived that eruption; line 5 still says 'NASA pictured', because no opened page shows it as an island today. Volcano Island is drawn as a circle 5 km wide (NASA's width); the crater lake circle is a sketch.",
+  "changed": [
+   "'the largest one of this kind' -> 'the largest one known' (NASA: a larger one may still be found)"
+  ]
+ },
+ "visual_check": {
+  "date": "2026-12-24",
+  "by": "second reviewer of sprint/drawn-visuals-maps (final frames at phone size, 2026-12-24)",
+  "score": 7,
+  "of": "ad1fbd4a34cb"
  }
 }

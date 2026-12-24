@@ -231,5 +231,11 @@
   "pass": 1,
   "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
   "note": "ESA rounds the Moon to 3,400 km; the script uses NASA's radius. Our own map shapes give 3,970 to 4,000 km for Australia, depending on the two coast points. Australia's 7.7 million square km: our shape measures 7.71."
+ },
+ "visual_check": {
+  "date": "2026-12-24",
+  "by": "second reviewer of sprint/drawn-visuals-maps (final frames at phone size, 2026-12-24)",
+  "score": 7,
+  "of": "2f73e2b89009"
  }
 }

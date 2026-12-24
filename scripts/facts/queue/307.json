@@ -164,10 +164,10 @@
     }
    ],
    "label": {
-    "num": 35,
-    "unit": "x WIDER",
-    "sub": "as seen from Earth, without rings"
-   }
+    "text": "35x WIDER",
+    "sub": "Saturn in your sky"
+   },
+   "fill": true
   }
  }
 }

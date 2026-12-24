@@ -8,13 +8,14 @@ scene, for example in a long-form. Keys must differ between scripts: the clip lo
 
 SCENES (all take "label", "items", "glow", "borders", "names")
   zoom     from the whole globe to one place             {"to": [lat, lon], "km": 600, "from": [lat, lon], "start_km": 14000, "out": true = backwards}
-  fill     countries fill with colour one after another  {"ids": ["CMR", ...], "at": [lat, lon], "km": 8000}
+  fill     countries fill with colour one after another  {"ids": ["CMR", ...], "at": [lat, lon], "km": 8000, "hold": 0.4 = the first one stands alone until then}
   route    a route being drawn, distance counted along   {"paths": [{"from", "to", "how": "arc"|"straight", "long": true, "when", "until", "part": [0, 0.5] = this stretch}], "proj": "globe"|"flat", "at", "km"}
            arc = the shortest way over the globe ("long": the other way round), straight = a straight line on a Mercator map
   size     true size: both start as a Mercator wall map shows them, then the mover slides over the other at one scale, equal area
            {"move": "GRL", "over": ["AUS"]|"AFRICA", "at": [lat, lon], "km": 9500}; "move": {"circle_km": 3474, "name": "THE MOON"} = a disc
   borders  things fade in or out on a still view         {"at", "km", "items": [...]} plus "shift": {"km": [east, north], "when", "until", "back"}
            (shift: California and Baja California leave the coast, as old maps drew them)
+PLAIN  "plain": true = coloured countries without a line between them (a whole continent in one colour).
 NOTE   "note": "SIMPLIFIED SHAPES" = a small line at the bottom.
 ITEMS  each has "when" / "until" (0-1 of the action): dateline (the international date line), text {"at", "name"}, state {"id": "MIN"} (Minnesota,
   only with "detail": "woods"), pin {"at", "name", "side": "r"|"l"|"t"|"b"}, line {"pts" (great-circle pieces), "dash", "name"},
@@ -265,7 +266,7 @@ def detail_for(cam, page, spec):
     k = spec.get("detail"); return world()["detail"][k] if k else None
 
 
-def land(page, cam, colors=None, edges=(), fade=1.0, detail=None, states=()):
+def land(page, cam, colors=None, edges=(), fade=1.0, detail=None, states=(), plain=False):
     """Coast, land, lakes. colors: {country code: rgb}, edges: country codes whose outline is drawn, or {code: opacity}."""
     colors = colors or {}; w = world(); edges = edges if isinstance(edges, dict) else {k: 1.0 for k in edges}
     mix = lambda c: tuple(round(SEA[i] + (c[i] - SEA[i]) * fade) for i in range(3)) if fade < 1 else c
@@ -273,7 +274,7 @@ def land(page, cam, colors=None, edges=(), fade=1.0, detail=None, states=()):
     for _, _, q in rs:
         if len(q) > 5: page.poly(q, None, mix(SHORE), 8)
     for k, _, q in rs:
-        c = mix(colors.get(k, LAND)); page.poly(q, c, mix(EDGE) if k in colors else c, 2 if k in colors else 1.2)
+        c = mix(colors.get(k, LAND)); e = k in colors and not plain and k not in GROUPS["SOMALIA"]; page.poly(q, c, mix(EDGE) if e else c, 2 if e else 1.2)
     for _, h, q in rings(w["water"], cam, page): page.poly(q, mix(LAND) if h else mix(LAKE))
     if detail:  # cover the coarse coast inside the box by the fine one
         (x0, y0, x1, y1), g = detail["box"], .004; x0, y0, x1, y1 = x0 + g, y0 + g, x1 - g, y1 - g; n = np.linspace(0, 1, 80); sh = detail["coast"]
@@ -403,7 +404,7 @@ def base(page, cam, s, u, t, colors=None):
             for k in codes(it["id"]): c = rgb(it.get("color", "yellow")); colors[k] = tuple(round(LAND[i] + (c[i] - LAND[i]) * a) for i in range(3))
         if it.get("t") == "border": edges.update({k: a for k in codes(it["ids"])})
     st = [(i["id"], rgb(i.get("color", "yellow")), when(i, u)) for i in its if i.get("t") == "state"]
-    sea(page, cam); land(page, cam, colors, edges, detail=detail_for(cam, page, s), states=st); grid(page, cam)
+    sea(page, cam); land(page, cam, colors, edges, detail=detail_for(cam, page, s), states=st, plain=s.get("plain", False)); grid(page, cam)
     if s.get("shift"): shifted(page, cam, s["shift"], u)
     dim = min(1.0, max(0.0, (1.3 - cam.k / page.h) / .7)) if cam.kind == "globe" else 0
     if dim > .02:  # the ball's shadow fades while the camera comes closer
@@ -419,7 +420,7 @@ def scene_zoom(page, s, u, t, zoom): base(page, zoom_cam(page, s, u, t, zoom), s
 
 
 def scene_fill(page, s, u, t, zoom):
-    ids = s["ids"]; n = len(ids); f = span(u, .04, .96) * n; col, names = {}, None; cam = view(page, s, zoom, t, s.get("proj", "true"))
+    ids = s["ids"]; n = len(ids); h = s.get("hold"); f = span(u, .04, .96) * n if not h else min(1, span(u, .04, .14)) + span(u, h, .96) * (n - 1); col, names = {}, None; cam = view(page, s, zoom, t, s.get("proj", "true"))
     for i, k in enumerate(ids):
         a = ease(span(f, i, i + .8)); c = RAMP[i * len(RAMP) // n] if not s.get("color") else rgb(s["color"])
         if a > 0:
@@ -429,7 +430,7 @@ def scene_fill(page, s, u, t, zoom):
     base(page, cam, s, u, t, col)
     if names is not None and s.get("names", True) and u < .999:
         cs = codes(ids[names]); q = max((r for r in rings(world()["land"], cam, page) if r[0] in cs), key=lambda r: np.ptp(r[2][:, 0]) * np.ptp(r[2][:, 1]), default=None)
-        if q: page.text(short(cs[0]).upper(), tuple((q[2].min(0) + q[2].max(0)) / 2), 46, (255, 255, 255), "mm", "Black", 1.0, 8)
+        if q: page.text(short(cs[0]).upper(), tuple((q[2].min(0) + q[2].max(0)) / 2), 46, (255, 255, 255), "mm", "Black", 1.0, 8, tied=True)   # no name rather than one on the wrong country
     lb = dict(s.get("label") or {}); done = sum(f >= i + .4 for i in range(n))
     if lb.pop("count", False): lb = {**lb, "text": f"{done} {lb.get('unit', '')}".strip(), "num": None}; lb.pop("num")
     label(page, lb, u, t)
@@ -569,6 +570,7 @@ def problems(s):
         if s["scene"] == "size":
             codes(s.get("over")); bad = [k for k in ([] if isinstance(s.get("move"), dict) else [s.get("move")]) + [k for k in ([s["over"]] if isinstance(s["over"], str) else s["over"]) if k != "AFRICA"] if k not in SIZE_OK]
             if bad: out.append(f"size of {bad} is not checked against a published area (SIZE_OK)")
+        if s["scene"] == "route" and any(p.get("from") == p.get("to") for p in s.get("paths") or []): out.append("a path starts and ends at the same place")
         if s.get("detail") and s["detail"] not in world()["detail"]: out.append(f"no detail box {s['detail']}")
         if not out:
             for size in ((1080, 1920), (1920, 1080)): out += crossed(frame(s, 1.0, 5.0, *size, scale=.25))
