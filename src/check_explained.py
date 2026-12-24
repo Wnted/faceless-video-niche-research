@@ -27,14 +27,16 @@ A second session opens every page in "evidence", corrects the lines and sets {"p
 """
 import datetime as dt, json, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 NEW_FROM = 19  # rules for new scripts start at this id; 001 "The Hidden History of the Zipper, Explained" is already live
 BANNED = re.compile(r"\b(explained|compilation)\b|#", re.I)
 STOP = set("""a an the and or but if of in on at to for from by with through into over under up down out off as is are was were be been do does did
 don't can't won't isn't it's you're you your yours it its he she they we our us me my this that these those there here what when where which who whom whose why
 how not no never ever so than then just only very would could should will can may might about after before while get gets got have has had""".split())
-QUEUE = Path(__file__).resolve().parent.parent / "scripts" / "longform_explained" / "queue"
-SUBJECTS = Path(__file__).resolve().parent.parent / "assets" / "thumb_subjects"
+ROOT = Path(__file__).resolve().parent.parent
+QUEUE = ROOT / "scripts" / "longform_explained" / "queue"
+SUBJECTS = ROOT / "assets" / "thumb_subjects"
 
 
 MAX_CHAPTER = 310  # words
@@ -101,16 +103,26 @@ def check_fact_check(s):
 
 
 def check_drawn(s):
-    """A clip "map:<key>" or "card:<key>" must stand in the script's own "maps" / "cards", else the renderer searches a random clip instead."""
+    """A clip "map:<key>" or "card:<key>" must stand in the script's own "maps" / "cards" (or, as "card:<id>/<key>", in that facts Short) and
+    must be drawable, else the renderer searches a random clip instead."""
     errs, shown = [], set()
     for i, c in enumerate(s.get("chapters", []), 1):
         for j, l in enumerate(c.get("lines", []), 1):
-            for spec in [x for k in ("hook_clips", "clips") for x in ([l[k]] if isinstance(l.get(k), str) else l.get(k) or [])]:
-                m = re.fullmatch(r"(map|card):([^@/]+)(@[23])?", str(spec))
-                if not m: continue
-                shown.add((m[1] + "s", m[2]))
-                if m[2] not in (s.get(m[1] + "s") or {}): errs.append(f'chapter {i} line {j} asks for {spec}, which is not in "{m[1]}s"')
-    return errs + [f'{k} "{n}" is not shown on any line' for k in ("maps", "cards") for n in s.get(k) or {} if (k, n) not in shown]
+            for spec in [str(x) for k in ("hook_clips", "clips") for x in ([l[k]] if isinstance(l.get(k), str) else l.get(k) or [])]:
+                if not spec.strip().startswith(("map:", "card:")): continue
+                m = re.fullmatch(r"(map|card):(?:([^@/]+)/)?([^@/]+)(@[23])?", spec)
+                if not m: errs.append(f"chapter {i} line {j}: {spec} is not map:<key> or card:<key> with nothing, @2 or @3 behind it"); continue
+                kind, f = m[1] + "s", next(iter(sorted((ROOT / "scripts" / "facts").glob(f"*/{m[2]}.json"))), None) if m[2] else None
+                src = s if not m[2] else json.loads(f.read_text(encoding="utf-8")) if f else {}
+                if not m[2]: shown.add((kind, m[3]))
+                if m[3] not in (src.get(kind) or {}): errs.append(f'chapter {i} line {j} asks for {spec}, which is not in "{kind}"' + (f" of {m[2]}" if m[2] else ""))
+    errs += [f'{k} "{n}" is not shown on any line' for k in ("maps", "cards") for n in s.get(k) or {} if (k, n) not in shown]
+    if s.get("maps") or s.get("cards"):
+        try:
+            import fact_cards, map_scenes   # not in the writer workflow, which has no numpy and Pillow
+        except ImportError: return errs
+        errs += [f"{k[:-1]} {n}: {e}" for k, mod in (("maps", map_scenes), ("cards", fact_cards)) for n, d in (s.get(k) or {}).items() for e in mod.problems(d)]
+    return errs
 
 
 def check(path):
