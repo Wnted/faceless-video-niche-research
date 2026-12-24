@@ -58,7 +58,7 @@ The dry run of 14 days puts sim-001 to 006 in slots 1, 6, 11, 16, 21 and 26 of 2
 Honest verdict on the frames: a clean, consistent toy look, simple cartoon 3D, not realistic 3D.
 
 ## The next six (sim-007 to 012), waiting
-How many mice weigh as much as an elephant, digging through Earth with a spoon, one noodle around Earth, a bedroom full of popcorn, a cloud on a scale, ants that carry you off in bed. Written and rendered 2026-12-24 (run 51522867161, 19.3 to 25.3 s). They stand at , so nothing can post them. The videos are only in the draft release : keep it until the later check, then put the approved files in ready/ and set  as written below.
+How many mice weigh as much as an elephant, digging through Earth with a spoon, one noodle around Earth, a bedroom full of popcorn, a cloud on a scale, ants that carry you off in bed. Written and rendered 2026-12-24 (run 51522867161, 19.3 to 25.3 s). They stand at `pass: 1`, so nothing can post them. The videos are only in the draft release `sim-shorts-51522867161`: keep it until the later check, then put the approved files in ready/ and set `max` as written below.
 
 Both speech-to-text models heard them. Misheard: sim-007 "seesaw" as "seashore" (small.en only), sim-008 "You'd pop out" as "You pop out" (both models; say "You would" if it is rendered again), sim-011 "tonnes. 3,400" as "tons, 3 ,400" (both, only the way it is written). sim-011 uses 0.3 g of water per cubic meter, the same number as facts script 156.
 
