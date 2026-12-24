@@ -12,31 +12,51 @@
    "text": "Taipei 101 in Taiwan is 1,667 feet tall, and strong wind makes a tower that tall sway.",
    "visual": "Taipei 101 tower",
    "label": "1,667 FEET",
-   "visual2": "trees strong wind"
+   "visual2": "trees strong wind",
+   "clips": [
+    "pb:182237",
+    "pb:32659"
+   ]
   },
   {
    "text": "Its engineers could have made it stiffer. Instead, they hung a giant pendulum near the top.",
    "visual": "swinging ball",
    "label": "A GIANT PENDULUM",
-   "visual2": "metal sphere"
+   "visual2": "metal sphere",
+   "clips": [
+    "pb:63040",
+    "pb:136345"
+   ]
   },
   {
    "text": "When the tower moves, the ball swings too, and calms it down. Eight giant dampers soak up the energy.",
    "visual": "shock absorber",
    "label": "8 DAMPERS",
-   "visual2": "skyscraper swaying"
+   "visual2": "skyscraper swaying",
+   "clips": [
+    "pb:55704",
+    "pb:231280"
+   ]
   },
   {
    "text": "The ball is 18 feet wide. When the tower opened, no building had a bigger one.",
    "visual": "giant steel ball",
    "label": "18 FEET WIDE",
-   "visual2": "measuring tape"
+   "visual2": "measuring tape",
+   "clips": [
+    "pb:3262",
+    "pb:80724"
+   ]
   },
   {
    "text": "Is it hollow? We did the math. A solid steel ball that wide weighs about 680 tonnes. So it's steel almost all the way through.",
    "visual": "shiny metal ball",
    "label": "SOLID STEEL",
-   "visual2": "steel ball"
+   "visual2": "steel ball",
+   "clips": [
+    "pb:199816",
+    "pb:496"
+   ]
   }
  ],
  "insight": {
@@ -92,5 +112,8 @@
    ]
   }
  },
- "order": 206.3
+ "order": 206.3,
+ "hook_clips": [
+  "pb:252672"
+ ]
 }

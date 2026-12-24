@@ -12,41 +12,69 @@
    "text": "Washington Roebling took over in 1869, when his father, the designer, died just before the work began.",
    "visual": "blueprint drawing",
    "label": "1869",
-   "visual2": "old bridge construction"
+   "visual2": "old bridge construction",
+   "clips": [
+    "pb:145599",
+    "pb:42701"
+   ]
   },
   {
    "text": "To dig under the river, his workers climbed into giant boxes full of compressed air.",
    "visual": "tunnel workers digging",
    "label": "GIANT AIR BOXES",
-   "visual2": "air bubbles underwater"
+   "visual2": "air bubbles underwater",
+   "clips": [
+    "pb:49883",
+    "pb:1635"
+   ]
   },
   {
    "text": "Seventy-eight feet down, the air was squeezed to more than three times normal pressure.",
    "visual": "pressure gauge",
    "label": "3X PRESSURE",
-   "visual2": "digging tunnel"
+   "visual2": "digging tunnel",
+   "clips": [
+    "pb:37712",
+    "pb:383141"
+   ]
   },
   {
    "text": "Men who came back up too fast got crippling pain, and some died. Now we call it the bends.",
    "visual": "knee pain",
    "label": "THE BENDS",
-   "visual2": "deep sea diver"
+   "visual2": "deep sea diver",
+   "clips": [
+    "pb:130239",
+    "pb:229071"
+   ]
   },
   {
    "text": "Roebling got it too, and stayed partly paralyzed. So he watched from his bedroom, through a telescope.",
    "visual": "man looking through telescope",
-   "visual2": "brass telescope"
+   "visual2": "brass telescope",
+   "clips": [
+    "pb:19799",
+    "pb:7260"
+   ]
   },
   {
    "text": "His wife Emily carried his orders to the builders, until the bridge opened in 1883.",
    "visual": "woman writing letter",
    "label": "EMILY",
-   "visual2": "brooklyn bridge walk"
+   "visual2": "brooklyn bridge walk",
+   "clips": [
+    "pb:107240",
+    "pb:64919"
+   ]
   },
   {
    "text": "And she got the first ride across it, with a rooster in her lap.",
    "visual": "rooster",
-   "label": "A ROOSTER"
+   "label": "A ROOSTER",
+   "clips": [
+    "pb:190144",
+    "pb:105226"
+   ]
   }
  ],
  "insight": {
@@ -132,5 +160,8 @@
    ]
   }
  },
- "order": 206.1
+ "order": 206.1,
+ "hook_clips": [
+  "pb:86347"
+ ]
 }

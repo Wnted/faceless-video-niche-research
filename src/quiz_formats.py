@@ -341,6 +341,9 @@ class CluesScene(R.Scene):
             if on:
                 f, lines = R.wrap(d, text, "Black", 66, 960 - 90, 2, min_size=48)
                 if len(lines) > 1: f, lines = R.wrap(d, text, "Black", 58, 960 - 90, 2, min_size=48)  # clear of the "CLUE 1" pill
+                if len(lines) == 2:  # even lines, no single short word below
+                    w = " ".join(lines).split(); wide = lambda k: max(d.textlength(" ".join(x), font=f) for x in (w[:k], w[k:]))
+                    k = min(range(1, len(w)), key=wide); lines = [" ".join(w[:k]), " ".join(w[k:])]
                 lh = f.size * 1.1; y0 = 20 + 84 + (self.ROW_H - 100) / 2 - lh * (len(lines) - 1) / 2
                 for j, l in enumerate(lines): R.text_layer(im, (im.width / 2, y0 + j * lh), l, f, R.INK)
             else:
@@ -477,7 +480,7 @@ def thisorthat_questions(n, rng):
 
 
 FAKE_KINDS = {"swap": "The colors are swapped.", "vflip": "It's upside down.", "mirror": "It's mirrored.",
-              "missing": "A detail is missing.", "shade": "One color is off."}
+              "missing": "A detail is missing."}  # no "shade": nobody can judge a tint without the real flag next to it (odd_flags still has it)
 
 
 def fakeflag_questions(n, rng):
@@ -497,7 +500,7 @@ def fakeflag_questions(n, rng):
         img, detail = F.alter(fake, kind, rng)
         if img is None: continue
         diff = F._diff(F.load(fake, img.size), img)
-        if diff < (0.05 if kind == "shade" else 0.035): continue  # change must be visible at tile size
+        if diff < 0.035: continue  # change must be visible at tile size
         sm = np.asarray(img.resize((60, 40), Image.LANCZOS), np.int16)
         if any(np.abs(sm - v).mean() / 255 < 0.04 for c, v in small.items() if c != fake): continue  # fake = a real flag (Guinea swapped = Mali)
         used.update(codes); kinds_used.append(kind)

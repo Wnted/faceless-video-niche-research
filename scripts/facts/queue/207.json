@@ -11,33 +11,57 @@
   {
    "text": "Flat glass used to be ground and polished by the sheet, and about a fifth of it ended up as waste.",
    "visual": "glass polishing factory",
-   "label": "20% WASTED"
+   "label": "20% WASTED",
+   "clips": [
+    "pb:11750",
+    "pb:11749"
+   ]
   },
   {
    "text": "So in 1950s Britain, Alastair Pilkington's team poured molten glass onto a bath of molten tin.",
    "visual": "molten metal pouring",
    "label": "MOLTEN TIN",
-   "visual2": "liquid metal"
+   "visual2": "liquid metal",
+   "clips": [
+    "pb:166027",
+    "pb:3612"
+   ]
   },
   {
    "text": "Tin is almost three times heavier, so the glass floats like a ship, about two thirds of it above the metal.",
    "visual": "ship floating on calm water",
-   "label": "GLASS FLOATS"
+   "label": "GLASS FLOATS",
+   "clips": [
+    "pb:208630",
+    "pb:163871"
+   ]
   },
   {
    "text": "It spreads out by itself and cools with nothing solid touching either side. So both faces come out almost perfectly flat.",
    "visual": "window pane light",
-   "visual2": "clean window glass"
+   "visual2": "clean window glass",
+   "clips": [
+    "pb:7954",
+    "pb:289966"
+   ]
   },
   {
    "text": "It took them seven years and four million pounds to make any glass they could sell.",
    "visual": "pound coins money",
    "label": "7 YEARS",
-   "visual2": "glass bottles production"
+   "visual2": "glass bottles production",
+   "clips": [
+    "pb:295524",
+    "pb:238542"
+   ]
   },
   {
    "text": "And a 2021 study says nothing better for making flat glass has been found since.",
-   "visual": "glass skyscraper windows"
+   "visual": "glass skyscraper windows",
+   "clips": [
+    "pb:45986",
+    "pb:272519"
+   ]
   }
  ],
  "insight": {
@@ -111,5 +135,8 @@
     "seven lines cut to six, second cost figure dropped, shorter sentences; no new fact"
    ]
   }
- }
+ },
+ "hook_clips": [
+  "pb:45"
+ ]
 }
