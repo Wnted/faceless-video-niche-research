@@ -1,0 +1,270 @@
+{
+ "id": "sim-011",
+ "topic": "simulated what-if",
+ "scene": "cloud",
+ "voice": "am_michael",
+ "title": "What If You Put a Cloud on a Scale?",
+ "hook": "What if you put a cloud on a scale?",
+ "hook_text": "HOW HEAVY IS A CLOUD?",
+ "claim": "The water in a cloud one kilometer wide, long and high weighs about 300 tonnes, as much as about 440 cows",
+ "note": "A FAIR WEATHER CLOUD. NOT TO SCALE",
+ "surprise": 4,
+ "lines": [
+  {
+   "text": "One cubic meter of cloud holds just 0.3 grams of water.",
+   "num": {
+    "label": "GRAMS OF WATER",
+    "from": 0,
+    "to": "lwc",
+    "fmt": "tiny",
+    "at": [
+     0.3,
+     0.8
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.3,
+     "pop1"
+    ]
+   ]
+  },
+  {
+   "text": "But this cloud is one kilometer wide, long and high.",
+   "num": {
+    "label": "CUBIC METERS",
+    "from": 1,
+    "to": "cube",
+    "at": [
+     0,
+     0.85
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "So its water weighs 300 tonnes. That's about 440 cows.",
+   "num": {
+    "label": "COWS",
+    "from": 0,
+    "to": "cows",
+    "at": [
+     0.35,
+     0.9
+    ],
+    "ease": "lin",
+    "sig": 2
+   },
+   "sfx": [
+    [
+     0.4,
+     "pop2"
+    ],
+    [
+     0.6,
+     "pop3"
+    ],
+    [
+     0.8,
+     "pop1"
+    ]
+   ]
+  },
+  {
+   "text": "And the air inside that same cloud? 1 million tonnes. 3,400 times more than the water.",
+   "num": {
+    "label": "TONNES OF AIR",
+    "from": 0,
+    "to": "air_t",
+    "sig": 1,
+    "at": [
+     0.3,
+     0.6
+    ],
+    "ease": "in"
+   },
+   "sfx": [
+    [
+     0.6,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "text": "So the scale gives up. Next cloud, please.",
+   "num": {
+    "hide": true
+   }
+  }
+ ],
+ "calc": {
+  "inputs": [
+   {
+    "name": "lwc",
+    "value": "0.30",
+    "unit": "g per cubic metre",
+    "source": 0,
+    "quote": "cumulus .25-.30 g per cubic metre; we use the high end, .30"
+   },
+   {
+    "name": "cow",
+    "value": "681",
+    "unit": "kg",
+    "source": 1,
+    "quote": "Mature BW of the HOL, H x G, and JER cattle was 681, 607, and 440 kg (HOL = Holstein)"
+   },
+   {
+    "name": "air",
+    "value": "1.0066",
+    "unit": "kg per cubic metre",
+    "source": 2,
+    "quote": "density at 2000 m: 1.0066 + 0 kg m-3"
+   },
+   {
+    "name": "side",
+    "value": "1000",
+    "unit": "m",
+    "source": "assumption",
+    "quote": "a cloud one kilometer wide, long and high, two kilometers up"
+   }
+  ],
+  "steps": [
+   {
+    "name": "cube",
+    "expr": "side ** 3",
+    "unit": "cubic metres"
+   },
+   {
+    "name": "km",
+    "expr": "side / 1000",
+    "unit": "km"
+   },
+   {
+    "name": "water_t",
+    "expr": "cube * lwc / 1000000",
+    "unit": "tonnes of water"
+   },
+   {
+    "name": "cows",
+    "expr": "water_t * 1000 / cow",
+    "unit": "cows"
+   },
+   {
+    "name": "air_t",
+    "expr": "cube * air / 1000",
+    "unit": "tonnes of air"
+   },
+   {
+    "name": "more",
+    "expr": "air_t / water_t",
+    "unit": "times more air than water"
+   }
+  ],
+  "says": [
+   {
+    "line": 1,
+    "phrase": "0.3 grams",
+    "value": "lwc",
+    "is": 0.3
+   },
+   {
+    "line": 2,
+    "phrase": "one kilometer",
+    "value": "km",
+    "is": 1
+   },
+   {
+    "line": 3,
+    "phrase": "300 tonnes",
+    "value": "water_t",
+    "is": 300
+   },
+   {
+    "line": 3,
+    "phrase": "440 cows",
+    "value": "cows",
+    "is": 440
+   },
+   {
+    "line": 4,
+    "phrase": "1 million tonnes",
+    "value": "air_t",
+    "is": 1000000.0
+   },
+   {
+    "line": 4,
+    "phrase": "3,400 times",
+    "value": "more",
+    "is": 3400
+   },
+   {
+    "line": "claim",
+    "phrase": "one kilometer",
+    "value": "km",
+    "is": 1
+   },
+   {
+    "line": "claim",
+    "phrase": "300 tonnes",
+    "value": "water_t",
+    "is": 300
+   },
+   {
+    "line": "claim",
+    "phrase": "440 cows",
+    "value": "cows",
+    "is": 440
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Wikipedia, Liquid water content (table by cloud type)",
+   "url": "https://en.wikipedia.org/wiki/Liquid_water_content",
+   "checked": "opened"
+  },
+  {
+   "name": "Journal of Dairy Science 2022, Body growth of replacement dairy heifers (abstract)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35151478/",
+   "checked": "opened"
+  },
+  {
+   "name": "U.S. Standard Atmosphere 1962, NASA, US Air Force and Weather Bureau",
+   "url": "https://ntrs.nasa.gov/citations/19630003300",
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "by": "sim-shorts-go-live builder (writer)"
+ },
+ "render": {
+  "file": "sim-011.mp4",
+  "sha256": "954909d065054e89a15fd7159e774f281cdfdf8ee0ba59057137ce5736d3f5d3",
+  "key": "dbddd53d8de8a10b",
+  "seconds": 25.4,
+  "looked": "Claude (sprint/sim-shorts-go-live, who changed the scenes after the review) looked at the frames of this file, 2026-12-24",
+  "heard": {
+   "how": "speech-to-text",
+   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
+   "date": "2026-12-24",
+   "sha256": "954909d065054e89a15fd7159e774f281cdfdf8ee0ba59057137ce5736d3f5d3",
+   "misheard": [
+    {
+     "model": "faster-whisper small.en",
+     "second": 18.3,
+     "script": "tonnes. 3400",
+     "heard": "tons, 3 ,400"
+    },
+    {
+     "model": "faster-whisper medium.en",
+     "second": 18.3,
+     "script": "tonnes. 3400",
+     "heard": "tons, 3 ,400"
+    }
+   ]
+  }
+ }
+}
