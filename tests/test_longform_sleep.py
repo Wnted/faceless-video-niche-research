@@ -289,6 +289,28 @@ def test_framed_nasa_still_is_cropped_kept_whole_and_labelled(box, monkeypatch):
     assert box_ and box_[0] < 250 and box_[1] > 850 and box_[2] < 800  # the "Artist's concept" plate, bottom left
 
 
+def test_museum_picture_is_cropped_downloaded_once_and_called_historical_art(box, monkeypatch):
+    import io, subprocess
+    from PIL import Image
+    im = Image.new("RGB", (1600, 900), (200, 30, 30)); im.paste((30, 200, 30), (800, 0, 1600, 900)); buf = io.BytesIO(); im.save(buf, "JPEG", quality=95); asked = []
+
+    class R:
+        ok, content = True, buf.getvalue()
+        def raise_for_status(self): pass
+    monkeypatch.setattr(L.facts.requests, "get", lambda u, **k: asked.append(u) or R())
+    m = {"url": "https://images.metmuseum.org/a.jpg", "sec": 0, "by": "Canaletto", "page": "https://www.metmuseum.org/1", "collection": "The Metropolitan Museum of Art, New York"}
+    crop = lambda x: {**m, "frame": {"crop": [x, .25, x + .5, .75]}}
+    (box / "clips").mkdir(exist_ok=True); (box / "clips" / "ep.json").write_text(json.dumps({"clips": {
+        "pd:met-1-a": crop(0), "pd:met-1-b": crop(.5), "pd:met-2": {**m, "by": "Unknown maker", "page": "p2"}}}))
+    c = L.Clips("ep", box)
+    for i, green in (("pd:met-1-a", False), ("pd:met-1-b", True)):
+        png = box / "x.png"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(c.fetch(i)), "-frames:v", "1", str(png)], check=True)
+        shot = Image.open(png).convert("RGB"); p = shot.getpixel((960, 540)); assert shot.size == (1920, 1080) and (p[1] > p[0]) == green
+    assert len(asked) == 1  # two crops of one museum file
+    c.log = [{"id": i} for i in ("pd:met-1-a", "pd:met-1-b", "pd:met-2")]; text = c.credit()
+    assert "historical art" in text and "public domain" in text and text.endswith("By Canaletto.") and "NASA" not in text and "Stock" not in text
+
+
 def test_own_drawing_is_read_from_the_repository_and_named_in_the_credit(box, monkeypatch):
     import subprocess
     from PIL import Image
@@ -364,13 +386,17 @@ def test_download_waits_are_limited_for_the_whole_render(box, monkeypatch):
 
 def test_pin_files_are_complete():
     for p in (ROOT / "scripts" / "sleep" / "clips").glob("*.json"):
-        d = json.loads(p.read_text(encoding="utf-8")); ep = L.load_episode(L.SLEEP_DIR / f"{p.stem}.md")
+        d = json.loads(p.read_text(encoding="utf-8")); ep = L.load_episode(next(L.SLEEP_DIR.glob(f"**/{p.stem}.md")))  # held/ too
         terms = {ep["intro_visual"]} | {l["visual"] for c in ep["chapters"] for l in c["lines"]}
         assert terms <= set(d["pins"]), terms - set(d["pins"])
         for q, ids in d["pins"].items():
             assert ids and all((ROOT / d["clips"][i]["file"]).is_file() if i.startswith("art:") else d["clips"][i]["url"].startswith("https://") for i in ids), q
             assert not set(ids) & set(d.get("avoid", [])), q
         assert all(c.get("by") for i, c in d["clips"].items() if i.startswith("nasa:"))
+        for i, c in d["clips"].items():  # every museum picture carries its rights: who made it, where it hangs, its number, licence and page
+            if not i.startswith("pd:"): continue
+            assert all(c.get(k) for k in ("by", "title", "collection", "accession", "licence", "page")) and "CC0" in c["licence"], i
+            assert c["url"].split("/")[2] in ("api.nga.gov", "images.metmuseum.org") and c["page"].split("/")[2] in ("www.nga.gov", "www.metmuseum.org") and c["sec"] == 0 and "frame" in c, i
 
 
 def test_two_crons_a_week_reach_catchup_and_report(monkeypatch):

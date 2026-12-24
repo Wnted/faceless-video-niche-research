@@ -1,0 +1,81 @@
+name: absurd-shorts
+# Finished videos of the absurd 3D stories (src/absurd_shorts.py, docs/absurd-shorts.md). Never uploads, never saves state: the videos are run artifacts.
+# The frames are shared between eight machines per story exactly as in sim-shorts.yml (frame k goes to machine k modulo 8, src/sim_scenes.py main).
+# ubuntu-24.04 on purpose: Blender 4.0, half the time of 5.0 and the look the shots were judged with.
+on:
+  workflow_dispatch:
+    inputs:
+      ids: {description: 'stories to render, e.g. ["abs-001","abs-002"]', default: '["abs-001","abs-002","abs-004"]', type: string}
+permissions: {contents: read}
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs: {ids: "${{ steps.m.outputs.ids }}", jobs: "${{ steps.m.outputs.jobs }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: bash scripts/apt_install.sh ffmpeg && pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with: {path: models, key: kokoro-v1.0-int8}
+      - run: |
+          mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
+          [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
+      - run: python src/absurd_core.py
+      - id: m
+        env:
+          IDS: ${{ inputs.ids }}
+        run: |
+          python - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          ids = json.loads(os.environ["IDS"]); assert ids and all(re.fullmatch(r"abs-\d{3}", x) for x in ids), ids
+          print("ids=" + json.dumps(ids)); print("jobs=" + json.dumps([{"id": x, "piece": k} for x in ids for k in range(8)]))
+          P
+          for x in $(python -c "import json,os;print(*json.loads(os.environ['IDS']))"); do python src/absurd_shorts.py --id "$x" --stage voice; done
+      - uses: actions/upload-artifact@v4
+        with: {name: absurd-plans, path: "work/*/*.*", retention-days: 3}
+  frames:
+    needs: voice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: {fail-fast: false, max-parallel: 14, matrix: {job: "${{ fromJSON(needs.voice.outputs.jobs) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: absurd-plans, path: work}
+      - run: bash scripts/apt_install.sh blender libegl1 libegl-mesa0 && blender --version | head -1
+      - run: blender -b --factory-startup -noaudio -P src/absurd_scenes.py -- --plan work/${{ matrix.job.id }}/plan.json --out frames/${{ matrix.job.id }}/frames --frames ${{ matrix.job.piece }}::8 --scale 1 --samples 8 | grep -E "SIM|rror|line "
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.job.id }}-${{ matrix.job.piece }}", path: frames, retention-days: 2}
+  video:
+    needs: [voice, frames]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {id: "${{ fromJSON(needs.voice.outputs.ids) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: bash scripts/apt_install.sh ffmpeg && pip install -q -r requirements.txt faster-whisper
+      - uses: actions/download-artifact@v4
+        with: {name: absurd-plans, path: work}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-${{ matrix.id }}-*", path: work, merge-multiple: true}
+      - run: python src/absurd_shorts.py --id ${{ matrix.id }} --stage finish --out out
+      - run: python src/absurd_shorts.py --id ${{ matrix.id }} --stage listen --out out   # speech-to-text, no person listens
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "${{ matrix.id }}", path: "out/*", retention-days: 30}
+  review:   # like sim-shorts: a private draft release with everything to look at. Delete it after the review
+    needs: [voice, video]
+    if: always() && needs.voice.result == 'success'
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "abs-*", path: out, merge-multiple: true}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "absurd-shorts-$GITHUB_RUN_ID" out/* --repo "$GITHUB_REPOSITORY" --draft --title "Absurd 3D stories for review" --notes "Draft for review, never published. Delete when done."

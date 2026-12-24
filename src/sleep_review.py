@@ -144,7 +144,7 @@ def pins(episode, out):
 
     def load(i):
         try:
-            f = flashes(c.fetch(i)) if c.clips[i].get("sec") and not i.startswith(("nasa:", "art:")) else []
+            f = flashes(c.fetch(i)) if c.clips[i].get("sec") and not i.startswith(("nasa:", "art:", "pd:")) else []
             if f: flash[i] = f
             r = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", "3", "-i", str(c.fetch(i)), "-frames:v", "1", "-vf",
                                 f"scale={tw}:{th}:force_original_aspect_ratio=increase,crop={tw}:{th}", "-f", "image2pipe", "-c:v", "png", "-"],

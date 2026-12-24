@@ -1,0 +1,563 @@
+{
+ "id": "abs-001",
+ "title": "Grandma Returned Gravity",
+ "voice": "bf_emma",
+ "seed": 1,
+ "tags": [
+  "absurd",
+  "3d animation",
+  "comedy",
+  "gravity",
+  "grandma"
+ ],
+ "lines": [
+  {
+   "text": "My grandmother found the receipt for gravity.",
+   "shots": [
+    [
+     "receipt_gravity",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.18
+    ],
+    [
+     0.12,
+     "meow",
+     0.2
+    ],
+    [
+     0.3,
+     "rise",
+     0.16
+    ],
+    [
+     0.55,
+     "pop2",
+     0.2
+    ]
+   ],
+   "cap": 1500
+  },
+  {
+   "text": "So she returned it.",
+   "shots": [
+    [
+     "return_counter",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.02,
+     "whoosh",
+     0.2
+    ],
+    [
+     0.34,
+     "thud",
+     0.5
+    ],
+    [
+     0.4,
+     "bell",
+     0.16
+    ],
+    [
+     0.55,
+     "rise",
+     0.16
+    ]
+   ],
+   "hold": 1.15
+  },
+  {
+   "text": "The shop gave her four fifty. It flew away.",
+   "shots": [
+    [
+     "four_fifty",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "register",
+     0.3
+    ],
+    [
+     0.3,
+     "coins",
+     0.2
+    ],
+    [
+     0.62,
+     "rise",
+     0.18
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "text": "Walking the dog got harder.",
+   "shots": [
+    [
+     "dog_kite",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.1,
+     "bark",
+     0.26
+    ],
+    [
+     0.6,
+     "rise",
+     0.14
+    ]
+   ],
+   "hold": 0.25
+  },
+  {
+   "text": "At lunch, the soup left.",
+   "shots": [
+    [
+     "soup_leaves",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.1,
+     "bubbles",
+     0.26
+    ],
+    [
+     0.6,
+     "rise",
+     0.12
+    ]
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Grandpa went after it.",
+   "shots": [
+    [
+     "ceiling_lunch",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.25,
+     "slurp",
+     0.26
+    ],
+    [
+     0.72,
+     "slurp",
+     0.26
+    ]
+   ],
+   "hold": 0.35
+  },
+  {
+   "text": "Our football match has no result.",
+   "shots": [
+    [
+     "match_up",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "rise",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Nobody came down for the second half.",
+   "shots": [
+    [
+     "second_half",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.05,
+     "whoosh",
+     0.14
+    ]
+   ]
+  },
+  {
+   "text": "The cow weighs nothing now. She told everyone.",
+   "shots": [
+    [
+     "cow_scale",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.05,
+     "tick",
+     0.2
+    ],
+    [
+     0.15,
+     "tick",
+     0.2
+    ],
+    [
+     0.25,
+     "tick",
+     0.2
+    ],
+    [
+     0.35,
+     "tick",
+     0.2
+    ],
+    [
+     0.45,
+     "bell",
+     0.18
+    ],
+    [
+     0.62,
+     "moo",
+     0.3
+    ]
+   ],
+   "hold": 0.35
+  },
+  {
+   "text": "And the cat still landed on its feet.",
+   "shots": [
+    [
+     "cat_monday",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.15,
+     "meow",
+     0.24
+    ]
+   ]
+  },
+  {
+   "text": "On Thursday.",
+   "shots": [
+    [
+     "cat_thursday",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.4,
+     "thud",
+     0.2
+    ],
+    [
+     0.5,
+     "meow",
+     0.2
+    ]
+   ],
+   "hold": 0.55
+  },
+  {
+   "text": "We tied the house down.",
+   "shots": [
+    [
+     "house_tied",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "creak",
+     0.24
+    ],
+    [
+     0.5,
+     "creak",
+     0.2
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "text": "The garden left without us.",
+   "shots": [
+    [
+     "garden_leaves",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "thud",
+     0.3
+    ],
+    [
+     0.2,
+     "rise",
+     0.16
+    ]
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "So we went back to buy it again. It was sold.",
+   "shots": [
+    [
+     "sold",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.05,
+     "creak",
+     0.12
+    ],
+    [
+     0.8,
+     "stamp",
+     0.3
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "text": "To Kevin. Next door.",
+   "shots": [
+    [
+     "kevin_has_it",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.25
+    ],
+    [
+     0.25,
+     "thud",
+     0.2
+    ],
+    [
+     0.4,
+     "moo",
+     0.22
+    ],
+    [
+     0.52,
+     "thud",
+     0.2
+    ],
+    [
+     0.66,
+     "boing",
+     0.2
+    ]
+   ],
+   "hold": 0.45
+  },
+  {
+   "text": "Kevin has great parties now. Nobody can leave.",
+   "shots": [
+    [
+     "kevin_party",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.05,
+     "pop1",
+     0.2
+    ],
+    [
+     0.12,
+     "pop3",
+     0.2
+    ],
+    [
+     0.5,
+     "boing",
+     0.24
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "text": "So Grandma bought it back. For four sixty.",
+   "shots": [
+    [
+     "buy_back",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.35,
+     "coins",
+     0.22
+    ],
+    [
+     0.72,
+     "register",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "And everything came down at once.",
+   "shots": [
+    [
+     "all_down",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "fall",
+     0.24
+    ],
+    [
+     0.14,
+     "moo",
+     0.2
+    ],
+    [
+     0.26,
+     "thud",
+     0.42
+    ],
+    [
+     0.36,
+     "thud",
+     0.36
+    ],
+    [
+     0.44,
+     "squawk",
+     0.2
+    ],
+    [
+     0.52,
+     "thud",
+     0.42
+    ],
+    [
+     0.64,
+     "impact",
+     0.3
+    ],
+    [
+     0.76,
+     "thud",
+     0.4
+    ],
+    [
+     0.88,
+     "boing",
+     0.22
+    ],
+    [
+     1.36,
+     "meow",
+     0.24
+    ]
+   ],
+   "hold": 1.0
+  },
+  {
+   "text": "Including the soup.",
+   "shots": [
+    [
+     "soup_back",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.0,
+     "fall",
+     0.18
+    ],
+    [
+     0.22,
+     "splash",
+     0.5
+    ]
+   ],
+   "hold": 0.75
+  },
+  {
+   "text": "Then Grandpa found the receipt for the sun.",
+   "shots": [
+    [
+     "receipt_sun",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.18
+    ],
+    [
+     0.7,
+     "pop2",
+     0.2
+    ]
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "",
+   "shots": [
+    [
+     "lights_out",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "register",
+     0.34
+    ],
+    [
+     0.02,
+     "powerdown",
+     0.34
+    ]
+   ],
+   "hold": 2.1
+  }
+ ]
+}
