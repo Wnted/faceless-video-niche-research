@@ -5,6 +5,7 @@ jobs:
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy: {matrix: {v: [am_michael, af_heart, am_adam, bm_george]}}
     env: {DRY: "true"}
     steps:
       - uses: actions/checkout@v4
@@ -18,12 +19,4 @@ jobs:
           [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
           [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
       - run: pip install -q -r requirements.txt
-      - run: python src/longform_quiz.py --out out --special pub --per-round 1 && rm -rf out && git checkout -q state
-      - run: python src/longform_quiz.py --out out --special pub
-      - run: |
-          python look.py
-          ffmpeg -hide_banner -i out/*.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -16
-          ffmpeg -hide_banner -i out/*.mp4 -af silencedetect=n=-45dB:d=2.5 -f null - 2>&1 | grep silence_ || true
-          ls -la out
-      - env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "pub-quiz-look-$GITHUB_RUN_ID" sheets/* out/* --draft --title "Pub quiz look" --notes "Draft for review, delete when done."
+      - run: python lens.py ${{ matrix.v }}

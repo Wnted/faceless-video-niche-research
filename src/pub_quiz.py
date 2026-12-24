@@ -56,7 +56,7 @@ SCORE_SAY = ["That was round one. How many of the {p} did you get?",
              "That's the last claim. How many did you call right, out of {p}? Write down your total, because the final can still turn it around."]
 SCORE_TOP = ["ROUND ONE DONE", "CODES CRACKED?", "GOOD EYE?", "FOOLED YOU?"]
 CLOCK = {"quick": {"easy": 3.0, "medium": 4.0, "hard": 5.0}, "emoji": {"easy": 4.0, "medium": 5.0, "hard": 6.0},
-         "odd": {"easy": 5.0, "medium": 6.0, "hard": 7.0}, "truth": {"easy": 4.0, "medium": 4.0, "hard": 4.0},
+         "odd": {"easy": 5.0, "medium": 6.0, "hard": 7.0}, "truth": {"easy": 5.0, "medium": 5.0, "hard": 5.0},
          "final": {"easy": 6.0, "medium": 6.0, "hard": 6.0}}
 OPEN = 8.0                       # final: seconds to answer before the choices show
 ASK = {"food": "Which food?", "sport": "Which sport?", "job": "Which job?", "book": "Which book?", "saying": "Which saying?", "animal": "Which animal?"}
