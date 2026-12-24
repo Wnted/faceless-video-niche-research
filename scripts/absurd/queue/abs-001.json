@@ -33,19 +33,19 @@
    4
   ],
   [
-   67,
+   69,
    0
   ],
   [
-   76,
+   78,
    2
   ],
   [
-   84.5,
+   86.5,
    4
   ],
   [
-   87.5,
+   90.5,
    0
   ]
  ],
@@ -871,7 +871,7 @@
   {
    "who": "K",
    "text": "Hiii! I'm KEVIN!",
-   "beats": 3,
+   "beats": 4,
    "shots": [
     [
      "en_kevin",
@@ -990,7 +990,7 @@
   {
    "who": "G",
    "text": "GIMME that!",
-   "beats": 2,
+   "beats": 3,
    "shots": [
     [
      "en_snatch",
@@ -1248,7 +1248,7 @@
   {
    "who": "G",
    "text": "Grandpa, NOOO!",
-   "beats": 3,
+   "beats": 4,
    "shots": [
     [
      "en_no",
