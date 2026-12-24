@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" width="1600" height="820">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="560" y1="0" x2="1040" y2="0"><stop offset="0" stop-color="#8d8a86"/><stop offset=".5" stop-color="#c3beb6"/><stop offset="1" stop-color="#6d6a68"/></linearGradient></defs>
+<path fill="url(#g)" d="M800 60 L842 150 L870 236 L908 330 L930 420 L972 540 L900 560 L858 600 L850 740 L800 764 L752 740 L744 604 L700 562 L630 544 L668 424 L694 330 L730 236 L758 150Z"/>
+<g fill="#5b5856" opacity=".45"><path d="M842 150 L800 210 L870 236Z"/><path d="M908 330 L812 330 L930 420Z"/><path d="M972 540 L850 480 L900 560Z"/><path d="M858 600 L806 620 L850 740Z"/><path d="M668 424 L770 420 L700 562Z"/></g>
+<g fill="#eeeae2" opacity=".5"><path d="M758 150 L800 210 L730 236Z"/><path d="M694 330 L790 330 L668 424Z"/><path d="M800 60 L800 210 L758 150Z"/><path d="M744 604 L800 620 L752 740Z"/><path d="M630 544 L740 490 L700 562Z"/></g>
+<path fill="none" stroke="#8a8682" stroke-width="5" d="M800 60 L800 210 L812 330 L786 430 L806 620 L800 764"/>
+</svg>

@@ -16,6 +16,8 @@ It may share at most ONE content word with the title: the title asks, the thumbn
 New scripts (id 019 and up): no "Explained", "Compilation" or "#" in title or alt_title, and one "insight": a line with our own
 calculation or conclusion that is not in the sources, as {"chapter": 5, "line": 12, "math": "63 / 6.36 = 9.9 times too thin"}
 (1-based; the first line of chapter 1 is 1/1; "math" shows the working with numbers and "=").
+"maps" / "cards" (optional): own drawings, used by a line as "clips": ["card:<key>", "card:<key>@2"]. Pin "hook_clips" on the first line of a
+chapter for its spoken heading, else the heading uses up the first clip of that line.
 "order" (number, optional): lower is made first (default 1000). "post_from" / "post_until" (UTC date or time, optional): the video is
 only made inside that window. "length_test": true (only for a planned length test): 3,000-4,300 words, about 18-25 min.
 A chapter has at most 310 words, the hook counted in the first one: the renderer holds one chapter in memory (about 15 GB for 270 words on a 16 GB runner).
@@ -25,14 +27,16 @@ A second session opens every page in "evidence", corrects the lines and sets {"p
 """
 import datetime as dt, json, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 NEW_FROM = 19  # rules for new scripts start at this id; 001 "The Hidden History of the Zipper, Explained" is already live
 BANNED = re.compile(r"\b(explained|compilation)\b|#", re.I)
 STOP = set("""a an the and or but if of in on at to for from by with through into over under up down out off as is are was were be been do does did
 don't can't won't isn't it's you're you your yours it its he she they we our us me my this that these those there here what when where which who whom whose why
 how not no never ever so than then just only very would could should will can may might about after before while get gets got have has had""".split())
-QUEUE = Path(__file__).resolve().parent.parent / "scripts" / "longform_explained" / "queue"
-SUBJECTS = Path(__file__).resolve().parent.parent / "assets" / "thumb_subjects"
+ROOT = Path(__file__).resolve().parent.parent
+QUEUE = ROOT / "scripts" / "longform_explained" / "queue"
+SUBJECTS = ROOT / "assets" / "thumb_subjects"
 
 
 MAX_CHAPTER = 310  # words
@@ -98,6 +102,29 @@ def check_fact_check(s):
     return ['fact_check pass 2 needs "by": who opened the sources'] if p >= 2 and not str(fc.get("by") or "").strip() else []
 
 
+def check_drawn(s):
+    """A clip "map:<key>" or "card:<key>" must stand in the script's own "maps" / "cards" (or, as "card:<id>/<key>", in that facts Short) and
+    must be drawable, else the renderer searches a random clip instead."""
+    errs, shown = [], set()
+    for i, c in enumerate(s.get("chapters", []), 1):
+        for j, l in enumerate(c.get("lines", []), 1):
+            for spec in [str(x) for k in ("hook_clips", "clips") for x in ([l[k]] if isinstance(l.get(k), str) else l.get(k) or [])]:
+                if not spec.strip().startswith(("map:", "card:")): continue
+                m = re.fullmatch(r"(map|card):(?:([^@/]+)/)?([^@/]+)(@[23])?", spec)
+                if not m: errs.append(f"chapter {i} line {j}: {spec} is not map:<key> or card:<key> with nothing, @2 or @3 behind it"); continue
+                kind, f = m[1] + "s", next(iter(sorted((ROOT / "scripts" / "facts").glob(f"*/{m[2]}.json"))), None) if m[2] else None
+                src = s if not m[2] else json.loads(f.read_text(encoding="utf-8")) if f else {}
+                if not m[2]: shown.add((kind, m[3]))
+                if m[3] not in (src.get(kind) or {}): errs.append(f'chapter {i} line {j} asks for {spec}, which is not in "{kind}"' + (f" of {m[2]}" if m[2] else ""))
+    errs += [f'{k} "{n}" is not shown on any line' for k in ("maps", "cards") for n in s.get(k) or {} if (k, n) not in shown]
+    if s.get("maps") or s.get("cards"):
+        try:
+            import fact_cards, map_scenes   # not in the writer workflow, which has no numpy and Pillow
+        except ImportError: return errs
+        errs += [f"{k[:-1]} {n}: {e}" for k, mod in (("maps", map_scenes), ("cards", fact_cards)) for n, d in (s.get(k) or {}).items() for e in mod.problems(d)]
+    return errs
+
+
 def check(path):
     try:
         s = json.loads(path.read_text(encoding="utf-8"))
@@ -122,7 +149,7 @@ def check(path):
         errs += [f"{k} may not contain Explained, Compilation or #" for k in ("title", "alt_title") if BANNED.search(str(s.get(k, "")))]
         errs += check_insight(s)
     if "order" in s and (isinstance(s["order"], bool) or not isinstance(s["order"], (int, float))): errs.append("order must be a number")
-    errs += check_dates(s) + check_fact_check(s)
+    errs += check_dates(s) + check_fact_check(s) + check_drawn(s)
     for i, c in enumerate(chs, 1):
         if not c.get("heading"): errs.append(f"chapter {i} needs heading")
         if not c.get("lines"): errs.append(f"chapter {i} has no lines")
