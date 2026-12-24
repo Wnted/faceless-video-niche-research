@@ -3,7 +3,7 @@ order: 16
 not_before: 2027-01-22
 title: Daily Life in Old Venice, Bell by Bell | {length} History Documentary for Sleep
 alt_title: A Day and a Night in Venice at Carnival Time | {length} History Documentary for Sleep
-thumb_text: OLD VENICE
+thumb_text: VENICE SLEEPS
 thumb_subject: masquerader
 intro: Tonight we are going to Venice, in the winter of seventeen fifty-one. The streets there are made of water, and the hours are kept by five bells in a tall brick tower. We will stay for one night and one day, and nothing will be asked of you.
 intro_visual: evening over the domes of Venice
