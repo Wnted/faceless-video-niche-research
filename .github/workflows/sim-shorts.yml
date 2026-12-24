@@ -1,4 +1,4 @@
-name: sim-shorts
+name: sim-shorts-dry
 # Finished videos of the simulated what-if Shorts (src/sim_shorts.py, docs/sim-shorts.md). Never uploads, never saves state: the videos are run artifacts and a private draft release.
 # One frame takes 3 to 9 s, so eight machines share the frames of a Short. ubuntu-24.04 on purpose: its Blender 4.0 needs half the time of
 # the Blender 5.0 on ubuntu-latest (measured 2026-12-23: 6.6 against 13.1 s a frame), and the scenes were judged with it.
@@ -7,7 +7,7 @@ on:
     inputs:
       ids: {description: 'scripts to render, e.g. ["sim-001","sim-003"]', default: '["sim-001"]', type: string}
   push:   # a change only gets a look at a few frames of every script
-    branches: [main]
+    branches: [sprint/simulated-whatif-shorts-dry]
     paths: [src/sim_scenes.py, src/sim_shorts.py, src/sim_core.py, "scripts/facts_sim/queue/**", assets/sim/**, .github/workflows/sim-shorts.yml]
 permissions: {contents: read}
 jobs:
@@ -26,7 +26,7 @@ jobs:
         if: always()
         with: {name: look, path: "look/*.jpg", retention-days: 7}
   voice:
-    if: github.event_name == 'workflow_dispatch'
+    if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs: {ids: "${{ steps.m.outputs.ids }}", jobs: "${{ steps.m.outputs.jobs }}"}
@@ -44,7 +44,7 @@ jobs:
       - run: python src/sim_core.py
       - id: m
         env:
-          IDS: ${{ inputs.ids }}
+          IDS: '["sim-002"]'
         run: |
           python - <<'P' >> "$GITHUB_OUTPUT"
           import json, os, re
@@ -85,12 +85,3 @@ jobs:
       - run: python src/sim_shorts.py --id ${{ matrix.id }} --stage finish --out out
       - uses: actions/upload-artifact@v4
         with: {name: "${{ matrix.id }}", path: "out/*", retention-days: 14}
-  review:   # like space-library: a private draft release with everything to look at. Delete it after the review
-    needs: [voice, video]
-    runs-on: ubuntu-latest
-    permissions: {contents: write}
-    steps:
-      - uses: actions/download-artifact@v4
-        with: {pattern: "sim-*", path: out, merge-multiple: true}
-      - env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "sim-shorts-$GITHUB_RUN_ID" out/* --repo "$GITHUB_REPOSITORY" --draft --title "Simulated what-if Shorts for review" --notes "Draft for review, never published. Delete when done."
