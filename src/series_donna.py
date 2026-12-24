@@ -85,7 +85,7 @@ def colleague(i, at, turn=0, face=None, pose=None):
     S = [dict(w=.28, h=.32, skin="#e8b796", top="#c8dbe6", bottom="#4a4152", brow=("#8a3f1c", .008, 1), iris="#3f7a5a", nose=(.026, .055, -.12), sh=(.18, 1.26, .062)), dict(w=.30, h=.31, skin="#5f3b28", top="#c98f2e", bottom="#2d2f3c", brow=("#120c0a", .008, 1), lip="#6b3029", sh=(.165, 1.22, .056), hc=1.45), dict(w=.27, h=.35, skin="#d79f78", top="#8b4a6a", bottom="#2f3a4c", brow=("#5d5a58", .009, 1), nose=(.032, .050, -.16), age=1.1, sh=(.185, 1.30, .064), hc=1.56)][i]
     bow = dict(hands=dict(L=((-.03, -.20, .86), (-1, .2, 0), (.6, -.1, -.7), (.6, .5, .4), "relax"), R=((.04, -.235, .87), (1, .2, 0), (-.6, -.1, -.7), (-.6, .5, .4), "relax")), head=(24, 0, 0)); ha = [cap_hair("#8a3f1c", d=.026, wave=.006), cap_hair("#120c0a", d=.045, wave=.008), cap_hair("#8a8784", d=.014, bald=.13)][i]
     def ex(r): ha(r); collar(r["up"], r["Z"]((0, 0, r["body"]["sh"][1] + .055))[2], .066, "#f3f3ee"); tie(r["up"], r["torso"], r["Z"]((0, 0, r["body"]["sh"][1] + .025))[2], .10, ("#1f5c6e", "#7a2436", "#2c2f55")[i], .026, .014, ("#e8c14a", "#d98a5a", "#a9b6e8")[i])
-    return human({**S, "seed": i + 2}, {**bow, **(pose or {})}, {**dict(up=2, lo=-12, smile=-.25, brow=(.004, 8)), **(face or {})}, at, turn, .006, extra=ex, hh=.004)
+    return human({**S, "seed": i + 2}, {**bow, **(pose or {})}, {**dict(up=-14, lo=-9, smile=-.25, brow=(.004, 8)), **(face or {})}, at, turn, .006, extra=ex, hh=.004)
 
 
 def portrait(loc, e, size=1.0):   # Keith, with a black ribbon over the corner
@@ -108,7 +108,7 @@ def office():
     # the shrine: portrait with a black ribbon, candles, lilies, his mug
     for x, h_ in ((-.66, .13), (-.12, .10), (-.05, .16)): cyl(.030, h_, mat("#f6ecd6", .5, sss=.3), (x, 1.93, .765)); ball((.008, .008, .020), glowing("#ffb347", 22), (x, 1.93, .765 + h_ + .022), n=16); point((x, 1.90, .80 + h_ + .03), .9, "#ff9a3c", .02)
     for (x, y) in ((.45, 2.05),): lathe([(1e-3, 0), (.05, 0), (.065, .10), (.045, .20), (.055, .24)], mat("#dfe7f2", .1, coat=1), (x, y, .765)); [tubes([(bez([(x, y, .95), (x + dx * .5, y, 1.08), (x + dx, y - .04, 1.20 + dz)], 8), .006, "#2f7d3c")], mat(None, .5)) or [ball((.022, .055, .018), mat("#fffaf0", .5, sss=.2), V(x + dx, y - .04, 1.22 + dz) + V(math.cos(a), -.3, math.sin(a)) * .040, (0, -a, math.pi / 2)) for a in np.arange(5) * 1.257] + [ball(.012, mat("#f0a92e", .5), (x + dx, y - .075, 1.22 + dz))] for dx, dz in ((-.12, .0), (.02, .09), (.14, .02))]
-    sign("DAYS\nSINCE\nKEITH", .56, .50, "#f3c21a", "#17130e", (-.53, 2.52, 2.32), size=.158, thick=.03, line=.84); sign("4", .56, .30, "#f7f5ee", "#d21f2c", (-.53, 2.52, 1.915), size=.30, thick=.03); portrait((.56, 2.50, 1.90), (0, 0, 0), 1.45)
+    sign("DAYS\nSINCE\nKEITH", .50, .44, "#f3c21a", "#17130e", (-.53, 2.52, 2.27), size=.140, thick=.03, line=.84); sign("4", .50, .25, "#f7f5ee", "#d21f2c", (-.53, 2.52, 1.925), size=.25, thick=.03); portrait((.56, 2.50, 1.86), (0, 0, 0), 1.45)
     for x in (-1.75, 1.75): box((.80, .05, 1.15), mat("#f3efe6", .5), (x, 2.53, 1.85)); box((.70, .055, 1.05), glowing("#ffcf8a", 1.7), (x, 2.525, 1.85), bev=0); [box((.74, .05, .012), mat("#f6efe0", .5), (x, 2.46, 1.36 + .062 * i), (.5, 0, 0), bev=.003) for i in range(17)]
     for x, y in ((1.95, 1.6),): cyl(.14, .26, mat("#e8dcc6", .5), (x, y, 0), r2=.17); [tubes([(bez([(x, y, .24), (x + .22 * math.cos(a), y + .16 * math.sin(a), .80), (x + .46 * math.cos(a), y + .32 * math.sin(a), .90 + .1 * (i % 3))], 10), .030 * np.sin(np.linspace(.4, 3.1, 10)) + .002, ("#1f6a3c", "#58b04a"))], mat(None, .4, coat=.2), 8) for i, a in enumerate(np.linspace(0, 6.0, 11))]
     for x in (-1.1, 1.1): box((.9, .22, .05), glowing("#eaf4ff", 2.0), (x, 1.3, 3.0), bev=.01)
@@ -119,6 +119,7 @@ def frame_():
     colleague(0, (-.56, .95, 0), 12); colleague(1, (.64, .85, 0), -14, dict(up=(74, 60), lo=-62, gaze=(-34, -2), brow=(.022, 14), open=.020, round=1, wide=.5, smile=0), dict(head=(8, 0, 12))); colleague(2, (1.18, 1.45, 0), -20)
     spot((-3.0, -2.2, 2.35), (.2, .8, 1.25), 1300, 42, "#FFC98A", .5, .035); [box((1.3, .012, .075), mat("#e9dcc0", .6), V(-2.35, -1.60, 1.72 + .125 * i) , (0, 0, math.atan2(-2.35 + 3.0, 1) * -1), bev=0) for i in range(9)]   # low sun through a blind
     area((-1.5, -2.8, 2.0), (.1, 0, 1.3), 74, .8, "#ffe6c4"); area((1.5, 1.2, 2.3), (0, 0, 1.4), 75, .5, "#ff7f3a"); area((-1.6, .3, 1.7), (0, -.1, 1.2), 34, .4, "#3fd6e0"); area((2.2, -2.4, 1.0), (0, 0, .9), 12, 1.4, "#8fb0ff"); area((0, .6, 2.9), (0, 2.5, 1.9), 42, 1.4, "#fff0d8")
+    area((-.3, -1.5, 2.9), (.05, -.1, 1.8), 26, .5, "#fff1c8", spread=60)
     camera((0, -4.7, 1.02), (0, 0, 1.105), 78, focus=(0, -.3, 1.2), fstop=3.2); return 1080, 1920, dict(caption=dict(words="forty seconds", hot="forty", y=1058, cx=560))
 
 

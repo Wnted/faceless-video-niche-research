@@ -289,6 +289,8 @@ def mat(c=None, rough=.5, metal=0.0, coat=0.0, sss=0.0, feel=None, amount=1.0, a
     if sss: inp.update({"Subsurface Weight": sss, "Subsurface Radius": (1.0, .38, .2), "Subsurface Scale": radius})
     if emit: inp.update({"Emission Color": base, "Emission Strength": emit})
     MATS[key] = N.done(N.n("BsdfPrincipled", inp)); return MATS[key]
+def mist(c="#fff1dc", a=.2):   # soft edges, for steam
+    N = Nodes("mist"); f = N.math("POWER", N.math("SUBTRACT", 1.0, N.n("LayerWeight", {"Blend": .5}).outputs["Facing"]), 3.5); return N.done(N.n("MixShader", {0: N.math("MULTIPLY", f, a), 1: N.n("BsdfTransparent").outputs[0], 2: N.n("Emission", {"Color": (*col(c), 1), "Strength": .9}).outputs[0]}))
 def glowing(c, s=1.0): N = Nodes("glow"); return N.done(N.n("Emission", {"Color": (*col(c), 1), "Strength": s}))
 def skin(): return mat(None, .46, sss=.28, feel="skin", coat=.08)
 
@@ -304,7 +306,7 @@ def tiles(a, b, size=.3, gap="#222222", rough=.25, checker=True, width=.012):   
     return N.done(N.n("BsdfPrincipled", {"Base Color": c, "Roughness": ro, "Normal": bu}))
 
 
-def eye_mat(white="#fbf7ee", iris="#7a4a1e", pupil=.36, ring=.62, box_=None, veins=0.0):
+def eye_mat(white="#fbf7ee", iris="#7a4a1e", pupil=.36, ring=.62, box_=None, gloss=1.0):
     """Eyeball that looks towards its own -Y. ring = edge of the iris, pupil = edge of the pupil, as sine of the angle. box_ = lying rectangle (half width, half height)."""
     N = Nodes("eye"); p = N.n("VectorMath", {0: N.n("TexCoord").outputs["Object"]}, operation="NORMALIZE").outputs[0]; x, y, z = N.n("SeparateXYZ", {0: p}).outputs; F = N.math("LESS_THAN", y, 0.0)
     st = lambda v, e, w=.012: N.n("MapRange", {0: v, 1: e - w, 2: e + w, 3: 1.0, 4: 0.0}, clamp=True).outputs[0]; mix = lambda f, a, b: N.n("Mix", {0: f, 6: a, 7: b}, data_type="RGBA").outputs[2]
@@ -315,7 +317,7 @@ def eye_mat(white="#fbf7ee", iris="#7a4a1e", pupil=.36, ring=.62, box_=None, vei
         fib = N.n("TexNoise", {"Vector": N.n("CombineXYZ", {0: N.math("MULTIPLY", N.math("SINE", a), 6.0), 1: N.math("MULTIPLY", N.math("COSINE", a), 6.0), 2: N.math("MULTIPLY", r, 1.5)}).outputs[0], "Scale": 3.0, "Detail": 3.0}).outputs[0]
         ir = mix(fib, rgb(iris, .45), rgb(iris, 1.9)); ir = mix(N.n("MapRange", {0: z, 1: -ring, 2: ring}).outputs[0], ir, mix(.55, ir, rgb(iris, .3)))
         ir = mix(st(r, ring * .86, ring * .1), rgb(iris, .16), ir); wh = mix(N.n("MapRange", {0: r, 1: .7, 2: 1.0}, clamp=True).outputs[0], rgb(white), rgb("#e8b9a4")); c = mix(N.math("MULTIPLY", F, st(r, ring)), wh, ir); c = mix(N.math("MULTIPLY", F, st(r, pupil)), c, rgb("#050304"))
-    return N.done(N.n("BsdfPrincipled", {"Base Color": c, "Roughness": .22, "Coat Weight": 1.0, "Coat Roughness": .02, "Subsurface Weight": .08, "Subsurface Scale": .004}))
+    return N.done(N.n("BsdfPrincipled", {"Base Color": c, "Roughness": lerp(.6, .22, gloss), "Specular IOR Level": .5 * gloss, "Coat Weight": gloss, "Coat Roughness": .02, "Subsurface Weight": .08, "Subsurface Scale": .004}))
 
 
 # ---------------------------------------------------------------- light, camera, picture
@@ -342,7 +344,7 @@ def cyc(c, y=1.6, w=12, floor=None):   # seamless paper background
 
 def render(out, w=1080, h=1920, samples=64, scale=1.0, exposure=0.0, clear=False, bloom=.35, sat=1.12):
     s = bpy.context.scene; r = s.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, int(scale * 100); c = s.cycles; c.samples, c.use_adaptive_sampling, c.adaptive_threshold = samples, True, .02
-    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces, c.sample_clamp_indirect, c.caustics_reflective, c.caustics_refractive = 6, 3, 3, 6, 12, 4, False, False
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces, c.sample_clamp_indirect, c.caustics_reflective, c.caustics_refractive = 6, 3, 3, 6, 40, 4, False, False
     try: c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"
     except TypeError: c.use_denoising = False
     r.film_transparent = clear; r.image_settings.file_format, r.image_settings.color_mode = "PNG", "RGBA" if clear else "RGB"; s.view_settings.view_transform = "AgX"
@@ -395,7 +397,7 @@ def run(shots, name):
     for k, f in shots.items():
         if k not in only: continue
         reset(); t = time.time(); w, h, o = f(); print(f"BUILD {name} {k} {time.time() - t:.0f}s", flush=True); cp = o.pop("caption", None); big = k in ("frame", "face"); p = d / f"{name}-{k}.png" if big else tmp / f"{k}.png"
-        o.setdefault("samples", 40 if big else 28)
+        o.setdefault("samples", 20 if big else 24)
         if a.samples: o["samples"] = a.samples
         render(p, w, h, scale=a.scale, **o)
         if cp: caption(p, **cp)

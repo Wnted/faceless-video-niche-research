@@ -42,7 +42,7 @@ def head(sp, face=None, parent=None, h=.0028):
             for i, (dz, k) in enumerate(((.42, 1), (.10, 1.1))):
                 p0 = o + V(q * er * 1.22, 0, er * (dz - .2)); p1 = p0 + V(q * er * .45, 0, er * (dz - .12) * .8); p0[1], p1[1] = base.front(p0[0], p0[2]), base.front(p1[0], p1[2]); C.cut(cap(p0, p1, .0022 * s["age"], .001), tuple(sk * .6), .004)
         E = ball(er, eye_mat(iris=s["iris"], pupil=s["pupil"], ring=s["ring"]), o, parent=R, n=64); g = f["gaze"]; E.rotation_euler = (math.radians(-g[1]), 0, math.radians(g[0]))
-        for d, k in (((-.42, -.80, .44), .15), ((.30, -.92, -.22), .07)): ball(er * k, glowing("#ffffff", 2.2), o + unit(d) * er * .99, parent=R, n=16)
+        for d, k in (((-.42, -.80, .44), .15), ((.42, -.80, -.36), .07)): ball(er * k, glowing("#ffffff", 2.2), o + unit(d) * er * .99, parent=R, n=16)
     # mouth
     mz, mw = s["mouth"][0] * c, s["mouth"][1] * W / 2; op, sm, sq = f["open"], f["smile"] * mw, f["skew"] * mw; rd = f["round"]
     mid = lambda u: mz + sm * (u * u - .35) + sq * u; arch = lambda u: np.maximum(1 - np.abs(u) ** lerp(2.4, 2.0, rd), 0)
@@ -64,7 +64,7 @@ def head(sp, face=None, parent=None, h=.0028):
         for r in ((1, -1) if f["teeth"] == "both" else (1,)):
             for i in range(n):
                 u = (i - (n - 1) / 2) * tw / mw; x = u * mw + (np.sign(u) * s["gap"] / 2); zz = (top(np.clip(u, -.9, .9)) + th * .15 - th / 2) if r > 0 else (bot(np.clip(u, -.9, .9)) - th * .15 + th / 2)
-                T.add(rbox((x, float(base.front(x, mz)) + .011 + .012 * u * u, float(zz)), (tw * .49, .0045, th * .62), .0035), k=.0006)
+                T.add(rbox((x, float(base.front(x, mz)) + .011 + .012 * u * u, float(zz)), (tw * .515, .0045, th * .62), .0030), k=.0004)
         T.mesh(mat(None, .2, coat=.6, sss=.1), min(h, .0014), R, "teeth")
     if op > .012 and f["tongue"]: ball((mw * .55, .025, op * .26), mat("#c8434a", .35, sss=.2), (0, y0 + .034, mz - op * .50), parent=R)
     # brows
@@ -120,7 +120,7 @@ def human(sp, pose=None, face=None, at=(0, 0, 0), turn=0.0, h=.004, torso=None, 
         if sl >= 1: T.add(cap(Z(a), Z(e), r1 * 1.12, r2 * 1.12), k=.03).add(cap(Z(e), Z(lerp(e, w, .93)), r2 * 1.12, r3 * 1.30), k=.012); T.add(ring(Z(lerp(e, w, .93)), r3 * 1.22, .007, frame(x=np.cross(w - e, (0, 1, .1)), z=w - e)), s.get("cuff", s["top"]), k=.004)
         else: x = lerp(a, e, min(sl * 2, 1)); x = x if sl <= .5 else lerp(e, w, sl * 2 - 1); T.add(cap(Z(a), Z(x), s1, s2), k=.03); T.add(ring(Z(x), s2 * .95, .010, frame(x=np.cross(x - a, (0, 1, .1)), z=x - a)), s.get("cuff", s["top"]), k=.004)
         A.add(cap(Z(a), Z(e), r1, r2), k=.01).add(cap(Z(e), Z(w), r2 * 1.02, r3), k=.02); hand(A, Z(w), d, n, name, -q if p.get("flip", {}).get(nm) else q, s["hand"], s.get("glove"), nail=s.get("nail"))
-        if s.get("glove"): A.tint(cap(Z(lerp(e, w, .70)), Z(w) + unit(d) * .3, r3 * 2.2, .2), s["glove"], .002); A.add(ring(Z(lerp(e, w, .71)), r3 * 1.12, .006, frame(x=np.cross(w - e, (0, 1, .1)), z=w - e)), s["glove"], k=.004)
+        if s.get("glove"): A.tint(cap(Z(lerp(e, w, .70)), Z(w) + unit(d) * .3, .085, .2), s["glove"], .002); A.add(ring(Z(lerp(e, w, .71)), r3 * 1.12, .006, frame(x=np.cross(w - e, (0, 1, .1)), z=w - e)), s["glove"], k=.004)
     if s["cloth"]: folds(T, .0045, .085, s.get("seed", 1))
     T.mesh(mat(None, s["cloth"] or .5, feel="cloth"), h, up, "top"); A.mesh(skin(), min(h, .0032), up, "arms")
     if legs: legs(s, root, h)
@@ -158,4 +158,4 @@ def tie(parent, base, z0, z1, c, w=.032, knot=.020, stripe=None):   # hangs on t
 
 
 def shell_hair(C, base, s, d, face_cut, c):   # hair as a thick layer over the skull, with the face cut out
-    p = free(lambda P: base.field(P) - np.clip(.0015 - face_cut.f(P) * .45, .0005, d), (-.4, -.4, -.4), (.4, .4, .4)); C.add(both(p, face_cut), c); return C
+    p = free(lambda P: base.field(P) - np.clip(.0040 - face_cut.f(P) * .45, .0030, d), (-.4, -.4, -.4), (.4, .4, .4)); C.add(both(p, face_cut), c); return C

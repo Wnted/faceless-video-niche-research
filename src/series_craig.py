@@ -1,8 +1,8 @@
 """Craig, the lobster with a lanyard: figure, his tank and his pictures. python src/series_craig.py --out DIR"""
 from series_people import *
 
-SHELL, SPOT, RUST, CREAM, SHIRT, TEAL, BAND = "#BE8C48", "#5A3C20", "#D0662A", "#E9DBB8", "#F7F7F2", "#00A7A0", "#FFC61A"
-STALKS = dict(up=((-.062, .0, 1), (.062, .0, 1)), lean=((-.055, -.75, .8), (.055, -.75, .8)), cross=((.62, -.12, .8), (-.62, .12, .8)), back=((-.2, .95, .25), (.2, .95, .25)), droop=((-.95, -.35, .05), (.95, -.35, .05)))
+SHELL, SPOT, RUST, CREAM, SHIRT, TEAL, BAND = "#BA8833", "#553317", "#D0662A", "#E9DBB8", "#F7F7F2", "#00A7A0", "#FFC61A"
+STALKS = dict(up=((-.062, .0, 1), (.062, .0, 1)), lean=((-.055, -.75, .8), (.055, -.75, .8)), cross=((.95, -.35, .62), (-.95, .25, .70)), back=((-.2, .95, .25), (.2, .95, .25)), droop=((-.95, -.35, .05), (.95, -.35, .05)))
 
 
 def speckle(C, m, amt=.42, size=.0075): return C.tint(free(lambda P: (amt - wob(P, size, 4)) * .01, [-9] * 3, [9] * 3), SPOT, .003, .85)
@@ -10,7 +10,7 @@ def speckle(C, m, amt=.42, size=.0075): return C.tint(free(lambda P: (amt - wob(
 
 def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), mouth=(.0, .0), hands=None, claws=None, tie_=False, h=.0013, blush=0.0, feel=None, lean=(0, 0, 0), size=1.0, head_e=(0, 0, 0), wide=1.0):
     """mouth = (open, smile). hands = {L/R: (target, palm, name)}. claws = {L/R: (wrist, direction)}. stalks = a name or two directions."""
-    root = empty(at, (0, 0, math.radians(turn)), size=size); up = empty((0, 0, .10), [math.radians(k) for k in lean], root); Z = lambda *q: V(*q) - V(0, 0, .10); sh, paint = mat(None, .33, coat=.55, feel="shell", sss=.06, radius=.004), mat(None, .33, coat=.5)
+    root = empty(at, (0, 0, math.radians(turn)), size=size); up = empty((0, 0, .10), [math.radians(k) for k in lean], root); Z = lambda *q: V(*q) - V(0, 0, .10); sh = mat(None, .33, coat=.55, feel="shell", sss=.06, radius=.004)
     # body under the shirt, two legs, tail that curls out to the right
     B = Clay(SHELL); B.add(ell(Z(0, .005, .13), (.066, .058, .050)))
     for i in range(3): B.add(ring(Z(0, .005, .125 - .017 * i), .060 - .008 * i, .008, (0, 0, 0), (1, .88)), CREAM if i % 2 else SHELL, k=.004)
@@ -26,7 +26,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), mouth=(.0, .0), hands=
     # shirt
     S = Clay(SHIRT); S.add(rbox(Z(0, .004, .205), (.075, .064, .088), .058, (0, 0, 0), .12)); S.cut(half(Z(0, 0, .128), (0, 0, -1)), k=.002)
     for q in (-1, 1): S.add(cap(Z(q * .050, .004, .262), Z(q * .104, -.012, .236), .030, .034), k=.018); S.cut(both(half(Z(q * .110, -.014, .232), (q * .9, -.1, -.35)), half(Z(q * .06, 0, .2), (q, 0, 0))), "#cfcfca", k=.0015)
-    base = Clay(SHIRT); base.ops = list(S.ops); S.add(path([V(0, base.front(0, z), z) for z in np.linspace(.026, .165, 9)], .0035), k=.003); 0
+    base = Clay(SHIRT); base.ops = list(S.ops); S.add(path([V(0, base.front(0, z), z) for z in np.linspace(.026, .165, 9)], .0035), k=.003)
     y = base.front(.040, .108); S.add(rbox((.040, y, .108), (.019, .0025, .020), .002, (0, 0, .42)), k=.0015).add(rbox((.040, y - .0008, .125), (.0195, .003, .003), .002, (0, 0, .42)), k=.0008)
     folds(S, .0016, .030, 2).mesh(mat(None, .62, feel="cloth", scale=3.2, amount=.8), h, up, "shirt")
     for z in (.045, .078, .140): cyl(.0042, .0018, mat("#d9d6cb", .3, coat=.5), (0, base.front(0, z) - .0028, z), (PI / 2, 0, 0), up)
@@ -40,7 +40,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), mouth=(.0, .0), hands=
     for q in (-1, 1): X = q * (.040 * (1 - np.linspace(0, 1, 9) ** 1.1) + .004); Y = base.front(X, zz) - .0035; pts = np.stack([X, Y, zz], 1); L.add(path(np.vstack([[q * .044, -.020, .186], pts]), .0043), k=0)
     yb = float(base.front(0, .060)) - .006; L.mesh(mat(None, .5, feel="cloth", scale=4), .0011, up, "lanyard"); bd = empty((0, yb - .003, .066), (-.10, .10, 0), up); box((.010, .004, .012), mat("#cfd4da", .2, metal=1), (0, 0, -.001), parent=bd, bev=.001)
     box((.064, .004, .082), mat("#ffffff", .35, coat=.5), (0, 0, -.046), parent=bd, bev=.003); box((.064, .0045, .017), mat(TEAL, .35, coat=.5), (0, -.0004, -.0135), parent=bd, bev=.002); ink = mat("#14131f", .6)
-    text("CRAI", .0225, ink, (-.0085, -.0030, -.046), (PI / 2, .05, 0), bd, "PermanentMarker.ttf"); text("G", .0180, ink, (.0240, -.0030, -.0435), (PI / 2, -.22, 0), bd, "PermanentMarker.ttf")
+    text("CRAI", .0225, ink, (-.0085, -.0030, -.046), (PI / 2, .05, 0), bd, "PermanentMarker.ttf"); text("G", .0200, ink, (.0222, -.0030, -.0435), (PI / 2, -.22, 0), bd, "PermanentMarker.ttf")
     # head
     he = empty(Z(0, 0, .345), [math.radians(k) for k in head_e], up); H = Clay(SHELL); H.add(ell((0, 0, .008), (.082, .070, .060))).add(ell((0, -.014, -.024), (.070, .060, .036)), k=.02).add(cap((0, .006, -.03), (0, .006, -.075), .045), CREAM, k=.01)
     H.add(ell((0, .012, .050), (.026, .044, .016)), k=.016).add(cap((0, -.045, .052), (0, -.078, .046), .0095, .0035), RUST, k=.007); H.tint(ell((0, -.040, -.045), (.060, .055, .026)), CREAM, .012); speckle(H, 0)
@@ -48,13 +48,13 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), mouth=(.0, .0), hands=
     U = np.linspace(-1, 1, 13); H.add(path(np.stack([U * mw * 1.08, hb.front(U * mw * 1.08, mid(U) - op * .6) + .001, mid(U) - op * .55 * arch(U) - .003], 1), .0035), k=.004)
     H.cut(free(lambda P: np.max([np.abs(P[:, 2] - mid(np.clip(P[:, 0] / mw, -1.1, 1.1)) + op * .1) - (.0014 + op / 2) * np.maximum(arch(np.clip(P[:, 0] / mw, -1.1, 1.1)), .02), np.abs(P[:, 0]) - mw, P[:, 1] - yy - .020], 0) * .8, (-mw, yy - .03, mz - .03), (mw, yy + .02, mz + .03)), "#33110f", .0025)
     for q in (-1, 1): H.add(ell((q * .062, -.028, -.012), (.016, .018, .013)), k=.010)   # cheeks where the feelers sit
-    H.mesh(sh, min(h, .0011), he, "head"); D = STALKS[stalks] if isinstance(stalks, str) else stalks; em = eye_mat("#FFF6DC", box_=(.46, .27)); F_ = Clay(SHELL)
+    H.mesh(sh, min(h, .0011), he, "head"); D = STALKS[stalks] if isinstance(stalks, str) else stalks; em = eye_mat("#FFF6DC", box_=(.46, .27), gloss=.12); F_ = Clay(SHELL)
     if op > .012: ball((.017 * wide, .012, op * .22), mat("#c9654a", .35, sss=.2), (0, yy + .016, mz - op * .46), parent=he)
     for q, d in zip((-1, 1), D):
         a, d = V(q * .046, -.018, .050), unit(d); e = a + d * .080 + V(0, -.010, 0) * (d[2] > .5); m = (a + e) / 2 + V(q * .006, .006, 0); F_.add(ell(a, (.014, .014, .010)), RUST, k=.006).add(path(bez([a, m, e], 7), np.linspace(.0085, .0068, 7), .004), k=.004).add(ell(e - d * .014, .0105), RUST, k=.004)
         g = V(gaze[0 if q < 0 else 1]) if hasattr(gaze[0], "__len__") else V(gaze); o = e + d * .010; b = ball(.0268, em, o, (math.radians(-g[1]), 0, math.radians(g[0])), he, 64); ball(.0036, glowing("#ffffff", 2.4), o + unit((-.56, -.52, .72)) * .0262, parent=he, n=16); ball(.0018, glowing("#ffffff", 2), o + unit((.35, -.90, -.25)) * .0268, parent=he, n=12)
     speckle(F_, 0).mesh(sh, h, he, "stalks"); fe = feel or (((-.068, -.045, -.004), (-.125, -.065, .090), (-.250, -.040, .250)), ((.068, -.045, -.004), (.125, -.065, .090), (.250, -.040, .250)))
-    for p in fe: pts = bez(p, 22); tubes([(pts, np.linspace(.0052, .0030, 22) * (1 + .10 * np.cos(np.arange(22) * PI)), [RUST, SPOT, RUST, "#e58a45"])], mat(None, .4, coat=.4), 12, he); ball(.0095, paint if False else mat(RUST, .35, coat=.5), p[0], parent=he, n=24)
+    for p in fe: pts = bez(p, 22); tubes([(pts, np.linspace(.0052, .0030, 22) * (1 + .10 * np.cos(np.arange(22) * PI)), [RUST, SPOT, RUST, "#e58a45"])], mat(None, .4, coat=.4), 12, he); ball(.0095, mat(RUST, .35, coat=.5), p[0], parent=he, n=24)
     # claws, held up like a man showing two fish
     cw = {**dict(L=((-.150, -.040, .235), (-.22, -.05, 1)), R=((.150, -.040, .235), (.22, -.05, 1))), **(claws or {})}
     for q, n, w, hh in ((-1, "L", .130, .200), (1, "R", .055, .150)):
@@ -108,7 +108,7 @@ def ripples(loc, at, power, c="#aef5e6", angle=70):   # light that has been thro
 
 
 def yvonne(at, turn=0, pose=None, face=None, h=.005):
-    sp = dict(w=.29, h=.32, d=.30, skin="#C48A66", jaw=.92, chin=.42, nose=(.029, .045, -.14), eye=(.42, .12, .032), brow=("#2a1a12", .008, 1.0), stubble="#7d5641", lip="#9c4f45", hc=1.69, sh=(.235, 1.44, .085), chest=(.235, .15), belly=(.215, .155), hip=(.19, .92), arm=(.30, .28), armr=(.070, .060, .044), leg=(.105, .075, .055), neck=(.075, .08), top="#1b1a20", sleeve=.42, bottom="#33363f", shoe="#1a1a1a", hand=.20, foot=.28, feet=.12, age=.7, iris="#4a3218")
+    sp = dict(w=.29, h=.32, d=.30, skin="#C48A66", jaw=.86, chin=.38, nose=(.029, .045, -.14), eye=(.42, .12, .032), brow=("#2a1a12", .008, 1.0), stubble="#7d5641", lip="#8e3b4a", lip_t=.0095, liner=.0026, hc=1.69, sh=(.235, 1.44, .085), chest=(.235, .15), belly=(.215, .155), hip=(.19, .92), arm=(.30, .28), armr=(.070, .060, .044), leg=(.105, .075, .055), neck=(.075, .08), top="#1b1a20", sleeve=.42, bottom="#33363f", shoe="#1a1a1a", hand=.20, foot=.28, feet=.12, age=.7, iris="#4a3218")
     def ap(r):
         A = Clay("#5E2750"); b, Z = r["torso"], r["Z"]; f = free(lambda P: np.max([b.field(P) - .012, P[:, 1] + .02, np.abs(P[:, 0]) - np.where(P[:, 2] > Z((0, 0, 1.16))[2], .135, .30), P[:, 2] - Z((0, 0, 1.40))[2]], 0), (-.3, -.35, -.1), (.3, 0, .55)); A.add(f); A.mesh(mat(None, .65, feel="cloth"), .005, r["up"], "apron")
         S = Clay("#5E2750").add(rbox((0, -.10, .66), (.20, .095, .28), .05, (0, 0, 0), .06)); folds(S, .006, .11, 6).mesh(mat(None, .65, feel="cloth"), .005, r["root"], "skirt"); tubes([(bez([Z((q * .11, -.155, 1.38)), Z((q * .10, -.11, 1.50)), Z((q * .07, .04, 1.55))], 8), .010, "#451a3a") for q in (-1, 1)], mat(None, .6), 8, r["up"])
@@ -117,7 +117,7 @@ def yvonne(at, turn=0, pose=None, face=None, h=.005):
 
 
 def kitchen(y):   # hot steel kitchen on the other side of the glass
-    steel = mat("#b9bcc0", .28, metal=1, feel="brushed"); box((5, .1, 3.2), tiles("#c9623a", "#d8743f", .16, "#7a3220", .25, False), (0, y + 1.9, 1.0)); box((5, .75, .06), steel, (0, y + .75, -.02)); box((5, .7, .9), mat("#4a4e57", .4, metal=.6), (0, y + .8, -.5)); box((5, .30, .04), steel, (0, y + 1.65, 1.02))
+    steel = mat("#b9bcc0", .28, metal=1, feel="brushed"); box((5, .1, 3.2), tiles("#a8482e", "#b85a34", .16, "#5a2418", .25, False), (0, y + 1.9, 1.0)); box((5, .75, .06), steel, (0, y + .75, -.02)); box((5, .7, .9), mat("#4a4e57", .4, metal=.6), (0, y + .8, -.5)); box((5, .30, .04), steel, (0, y + 1.65, 1.02))
     for i, x in enumerate((-1.1, -.75, -.42, .5, .82, 1.2)): lathe([(1e-3, 0), (.10, 0), (.12, .16 + .04 * (i % 3)), (.115, .16 + .04 * (i % 3)), (1e-3, .15)], mat(("#c98a3a", "#b9bcc0", "#d9d4c8")[i % 3], .25, metal=1), (x, y + 1.62, 1.04))
     for x in (-.62, 0, .62): cyl(.012, 1.2, mat("#22242a", .4), (x, y + .85, .80)); lathe([(.03, .16), (.05, .13), (.13, 0), (.125, 0), (.045, .125)], mat("#d8472a", .3, coat=.6), (x, y + .85, .66)); ball(.05, glowing("#FF9A3C", 14), (x, y + .85, .69)); spot((x, y + .85, .66), (x, y + .75, 0), 45, 95, "#FF9A3C", .8, .05)
     return steel
@@ -130,7 +130,8 @@ def pot(loc, steel, r=.2, H=.26, lid=True):
     for i in range(16): a = i * PI / 8; ball((.010, .010, .028), glowing("#4aa8ff", 5), V(loc) + (math.cos(a) * r * .7, math.sin(a) * r * .7, -.02), n=12)
 def steam(loc, n=9, seed=2, s=.09):
     rnd = np.random.RandomState(seed)
-    for i in range(n): k = i / n; ball(s * (.6 + k), mat("#fff1dc", 1, alpha=.10 * (1 - k * .5), emit=.3), V(loc) + (rnd.uniform(-.1, .1), rnd.uniform(-.05, .05), .08 + .42 * k), n=24)
+    m = mist(a=.15)
+    for i in range(n): k = i / n; ball(s * (1.0 + 1.3 * k), m, V(loc) + (rnd.normal() * .03 + .05 * math.sin(k * 5), rnd.uniform(-.05, .05), .06 + .55 * k), n=32)
 
 
 def tank():
@@ -144,17 +145,17 @@ def tank():
 def frame_():
     ambient("#2f8f86", .28); craig(stalks=((-.16, -.05, 1), (.16, -.05, 1)), gaze=((9, 4), (3, 4)), mouth=(.030, .50), wide=1.35, blush=.55, hands=dict(L=((-.010, -.108, .252), (.9, .3, 0), "flat"), R=((.012, -.116, .250), (-.9, .3, 0), "flat")), turn=-3, lean=(3, 0, 0), claws=dict(L=((-.140, -.040, .222), (-.10, -.05, 1)), R=((.140, -.040, .240), (.20, -.05, 1))),
           feel=(((-.068, -.045, -.004), (-.115, -.065, .105), (-.205, -.040, .275)), ((.068, -.045, -.004), (.110, -.065, .105), (.195, -.040, .280))))
-    tank(); st = kitchen(.6); pot((.20, 1.26, .03), st, .19, .25); steam((.20, 1.26, .28)); water(.80, 2.4, 1.2, .1)
-    yvonne((-.36, 1.72, -1.02), 14, dict(head=(8, 0, 0), hands=dict(R=((-.02, -.52, 1.30), (1, 0, -.6), (.5, -.6, .3), (0, 0, -1), "fist"))), dict(up=36, lo=-34, gaze=(12, -10), brow=(-.004, -9), smile=-.15))
+    tank(); st = kitchen(.6); pot((.20, 1.26, .03), st, .19, .25); steam((.20, 1.26, .28), 12); water(.80, 2.4, 1.2, .1)
+    yvonne((-.40, 1.72, -1.02), 14, dict(head=(8, 0, 0), hands=dict(R=((-.02, -.52, 1.30), (1, 0, -.6), (.5, -.6, .3), (0, 0, -1), "fist"))), dict(up=36, lo=-34, gaze=(12, -10), brow=(-.004, -9), smile=-.15))
     b = sign("NOBODY\nLEAVES HERE", .250, .098, "#e8c98e", "#1c1524", (.012, .20, .632), (.06, -.05, 0), font="PermanentMarker.ttf", size=.043, thick=.004, line=.80); tubes([(np.array([(x, .20, .68), (x * .8, .20, .82)]), .0016, "#e8e2d0") for x in (-.10, .10)], mat(None, .6))
     # the customer's finger on the glass
     A = Clay("#e2ab88"); w = V(.262, -.270, .492); d = unit((-1, .10, -.40)); hand(A, w, d, (-.1, .75, -.7), "point", 1, .165, nail="#f2c9b4", k=.005); A.add(cap(w - d * .13, w + d * .01, .030, .026), k=.02); A.mesh(skin(), .002); C = Clay("#7b2436").add(cap(w - d * .24, w - d * .055, .050, .042)).add(ring(w - d * .058, .040, .006, frame(x=(0, 1, 0), z=d)), "#f3efe6", k=.003); folds(C, .003, .04).mesh(mat(None, .7, feel="cloth"), .003)
-    ripples((-.25, -.55, 1.5), (0, 0, .25), 34); area((-.75, -1.0, .85), (0, 0, .33), 24, .45, "#fff3dc"); area((-1.0, 1.0, 1.0), (-.36, 1.75, .70), 20, .35, "#ffe2c0"); area((.1, 2.3, 1.1), (-.36, 1.7, .70), 14, .3, "#ff8a3a"); area((.55, .42, .62), (0, 0, .30), 13, .28, "#ff8a3a"); area((-.60, .40, .50), (0, 0, .32), 9, .28, "#35f0d0"); area((.6, -1.1, .15), (0, 0, .30), 4.5, .8, "#ffd9c0"); area((0, .5, .78), (0, .15, 0), 5, .9, "#3FA58A")
-    camera((0, -1.42, .325), (0, 0, .322), 55, focus=(0, -.05, .36), fstop=4.5); return 1080, 1920, dict(caption=dict(words="got the job", hot="job", y=1278))
+    ripples((-.25, -.55, 1.5), (0, 0, .25), 34); area((-.75, -1.0, .85), (0, 0, .33), 24, .45, "#fff3dc"); area((-1.0, 1.0, 1.0), (-.36, 1.75, .70), 42, .35, "#ffe2c0"); area((.1, 2.3, 1.1), (-.36, 1.7, .70), 14, .3, "#ff8a3a"); area((.55, .42, .62), (0, 0, .30), 13, .28, "#ff8a3a"); area((-.60, .40, .50), (0, 0, .32), 9, .28, "#35f0d0"); area((.6, -1.1, .15), (0, 0, .30), 4.5, .8, "#ffd9c0"); area((0, .5, .78), (0, .15, 0), 5, .9, "#3FA58A")
+    camera((0, -1.42, .325), (0, 0, .322), 55, focus=(0, -.05, .36), fstop=4.5); return 1080, 1920, dict(caption=dict(words="got the job", hot="job", y=1255))
 
 
 def studio(w=1.0, bg="#d9a441"):
-    cyc(bg, 1.0 * w); ambient("#c0a890", .30); area((-.9 * w, -1.2 * w, 1.35 * w), (0, 0, .28 * w), 22 * w * w, .55 * w, "#fff2de"); area((.85 * w, .55 * w, .8 * w), (0, 0, .3 * w), 16 * w * w, .35 * w, "#ff8a4a"); area((-.8 * w, .6 * w, .5 * w), (0, 0, .3 * w), 11 * w * w, .35 * w, "#3fe0d8"); area((.9 * w, -1.2 * w, .4 * w), (0, 0, .2 * w), 3 * w * w, .9 * w, "#a8c8ff")
+    cyc(bg, 1.0 * w); ambient("#c0a890", .30); area((-.9 * w, -1.2 * w, 1.35 * w), (0, 0, .28 * w), 36 * w * w, .55 * w, "#fff2de"); area((.85 * w, .55 * w, .8 * w), (0, 0, .3 * w), 16 * w * w, .35 * w, "#ff8a4a"); area((-.8 * w, .6 * w, .5 * w), (0, 0, .3 * w), 11 * w * w, .35 * w, "#3fe0d8"); area((.9 * w, -1.2 * w, .4 * w), (0, 0, .2 * w), 3 * w * w, .9 * w, "#a8c8ff")
 BG = "#2f7f86"
 def face():
     studio(1, BG); craig(stalks="up", gaze=((5, 3), (-3, 3)), mouth=(.026, .55), wide=1.3, blush=.6, turn=-8, h=.0011); camera((-.02, -1.1, .40), (0, 0, .405), 95); return 1080, 1080, {}
@@ -165,13 +166,13 @@ def front(clear=False):
 def side(): studio(1, BG); craig(turn=-90); camera((0, -2.2, .33), (.01, 0, .315), 88); return 540, 960, {}
 def feel(n):
     studio(1, BG)
-    if n == 1: craig(stalks=((.30, -.55, .8), (-.30, -.55, .8)), gaze=(0, -4), mouth=(.018, .5), wide=1.2, hands=dict(L=((-.012, -.14, .245), (.9, .1, .2), "flat"), R=((.012, -.14, .245), (-.9, .1, .2), "flat")), turn=6)
-    if n == 2: craig(stalks="cross", gaze=((-14, 14), (14, 14)), mouth=(.004, -.10), wide=.8, hands=dict(L=((-.004, -.118, .272), (0, 1, 0), "point")), head_e=(0, 7, 0), turn=-6)
+    if n == 1: craig(stalks=((.10, -.65, .8), (-.10, -.65, .8)), gaze=(0, -4), mouth=(.018, .5), wide=1.2, hands=dict(L=((-.012, -.14, .245), (.9, .1, .2), "flat"), R=((.012, -.14, .245), (-.9, .1, .2), "flat")), turn=6)
+    if n == 2: craig(stalks="cross", gaze=((10, 14), (-10, 14)), mouth=(.004, -.10), wide=.8, hands=dict(L=((-.004, -.118, .272), (0, 1, 0), "point")), head_e=(0, 7, 0), turn=-6)
     if n == 3: craig(stalks="droop", gaze=((-6, -22), (6, -22)), mouth=(.010, -.75), wide=.95, turn=4, head_e=(12, 0, 0), claws=dict(L=((-.150, -.055, .190), (-.55, -.45, .6)), R=((.150, -.055, .190), (.55, -.45, .6))), feel=(((-.068, -.045, -.004), (-.15, -.075, .03), (-.21, -.10, -.10)), ((.068, -.045, -.004), (.15, -.075, .03), (.21, -.10, -.10))))
     camera((0, -1.5, .40), (0, 0, .375), 92); return 540, 540, {}
 def friend():
     studio(1.9, BG); yvonne((.33, .30, 0), -10, dict(head=(4, 0, 6), lean=(0, 0, 0), hands=dict(L=((-.08, -.34, 1.10), (-1, 0, -.6), (-.7, -.5, .1), (0, 0, 1), "flat"), R=((.42, -.04, 1.00), (1, .3, 0), (-1, -.2, -.3), (0, 1, 0), "fist"))), dict(up=(34, 34), lo=-34, gaze=(-24, -14), brow=((.004, -.004), (6, -10)), skew=.10, smile=.12), h=.004)
-    box((.62, .5, .94), mat("#e9dcc3", .5), (-.40, .05, .47), bev=.02); craig((-.40, -.06, .94), 20, stalks=((.25, -.1, 1), (.40, -.1, 1)), gaze=(22, 12), mouth=(.022, .5), wide=1.2, tie_=True, size=1.15); camera((0, -4.0, 1.38), (0, 0, 1.36), 100); return 1090, 960, {}
+    box((.62, .5, .94), mat("#e9dcc3", .5), (-.40, .05, .47), bev=.02); craig((-.40, -.06, .94), 20, stalks=((.25, -.1, 1), (.40, -.1, 1)), gaze=(22, 12), mouth=(.022, .5), wide=1.2, tie_=True, size=1.15); camera((0, -4.2, 1.38), (.06, 0, 1.36), 92); return 1090, 960, {}
 
 
 if __name__ == "__main__": run(dict(frame=frame_, face=face, front=front, side=side, friend=friend, feel1=lambda: feel(1), feel2=lambda: feel(2), feel3=lambda: feel(3), clear=lambda: front(True)), "A")

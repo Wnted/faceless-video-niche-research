@@ -72,7 +72,7 @@ def flower(loc, parent=None, e=(0, 0, 0), s=1.0, c="#fff7ea", mid="#f0a92e", ste
 
 def patient(at):   # asleep, a sleeping mask on, perfectly happy
     sp = dict(w=.30, h=.33, d=.30, skin="#d99a74", jaw=.94, chin=.42, nose=(.032, .046, -.14), nose_w=1.1, ear=.070, brow=("#8b8078", .010, 1.05), lip="#b56a5c", age=1.0, stubble=None, mouth=(-.55, .09)); k = empty(at); hd = empty((.36, 0, .175), (0, 0, 0), k); hd.rotation_euler = Matrix(frame(x=(-.28, -.96, 0), z=(.94, -.27, .20))).to_euler()
-    H, b, s = head(sp, dict(up=-2, lo=-10, smile=.42, brow=(.006, 6)), hd, .0030); C = Clay("#8b8078"); shell_hair(C, b, s, .012, both(free(lambda P: -(P[:, 2] * .75 + P[:, 1] + .05 - .45 * np.abs(P[:, 0])), [-9] * 3, [9] * 3), free(lambda P: .135 - np.linalg.norm(P - (0, .0, .19), axis=1), [-9] * 3, [9] * 3), half((0, 0, -.09), (0, .3, 1))), "#8b8078"); C.bump(lambda P: .003 * np.sin(np.arctan2(P[:, 0], P[:, 1]) * 30)); C.mesh(mat(None, .5, feel="hair"), .0035, H, "hair")
+    H, b, s = head(sp, dict(up=-14, lo=-9, smile=.42, brow=(.006, 6)), hd, .0030); C = Clay("#8b8078"); shell_hair(C, b, s, .012, both(free(lambda P: -(P[:, 2] * .75 + P[:, 1] + .05 - .45 * np.abs(P[:, 0])), [-9] * 3, [9] * 3), free(lambda P: .135 - np.linalg.norm(P - (0, .0, .19), axis=1), [-9] * 3, [9] * 3), half((0, 0, -.09), (0, .3, 1))), "#8b8078"); C.bump(lambda P: .003 * np.sin(np.arctan2(P[:, 0], P[:, 1]) * 30)); C.mesh(mat(None, .5, feel="hair"), .0035, H, "hair")
     P = Clay("#fdfdf8").add(rbox((.44, .02, .045), (.21, .27, .060), .055)); P.cut(ell((.42, 0, .19), (.17, .20, .10)), k=.05); folds(P, .006, .08, 3).mesh(mat(None, .8, feel="cloth"), .005, k, "pillow"); D = Clay("#e9a9d2"); D.add(rbox((-.52, .0, .055), (.70, .30, .10), .07)).add(ell((-.05, 0, .10), (.22, .24, .13)), k=.10).add(rbox((-.42, -.31, -.22), (.80, .035, .34), .03), k=.05); folds(D, .010, .13, 11).mesh(mat(None, .75, feel="cloth"), .006, k, "drape")
     G = Clay("#bfe3f2").add(cap((.10, -.16, .14), (.10, .16, .14), .085), k=.03); folds(G, .005, .07, 2).mesh(mat(None, .8, feel="cloth"), .005, k, "gown"); return k
 
@@ -94,7 +94,7 @@ def theatre():
 
 
 def frame_():
-    ambient("#5f8fa8", .26); theatre(); patient((.085, -.70, .52)); box((2.1, .62, .10), mat("#d9dee4", .3, metal=.6), (-.2, -.70, .44), bev=.03)
+    ambient("#5f8fa8", .26); theatre(); patient((.03, -.70, .52)); box((2.1, .62, .10), mat("#d9dee4", .3, metal=.6), (-.2, -.70, .44), bev=.03)
     romy((-.145, -.04, 0), 0, dict(lean=(4, 0, 0), head=(-2, 0, 5), hands=dict(L=((-.32, -.33, 1.41), (-1, .5, -.55), (.02, .05, 1), (.35, .95, 0), "open"), R=((.330, -.33, 1.41), (1, .5, -.55), (.02, .02, 1), (-.35, .95, 0), "open"))), dict(up=(62, 62), lo=-46, gaze=(23, -1), brow=((.013, .016), (13, 15)), open=.024, smile=.16, teeth="both", wide=1.42), glove="#ffb0c8", h=.0034)
     nurse((.60, .62, 0), -16)
     area((-1.5, -2.2, 2.6), (-.1, 0, 1.35), 85, .7, "#fff1dc"); spot((-.42, .40, 1.96), (.1, -.6, .7), 45, 80, "#fff3d8", .8, .2); area((1.5, .9, 2.1), (0, 0, 1.4), 60, .5, "#ff7a4a"); area((-1.5, .8, 1.7), (0, 0, 1.3), 60, .5, "#59d8ff"); area((2.0, -2.2, 1.2), (0, 0, 1.1), 12, 1.4, "#a8c8ff"); area((.3, .9, 3.0), (.3, 2.3, 1.7), 34, 1.0, "#fff0d8"); area((.2, -.9, 2.4), (.7, .85, 1.3), 16, .5, "#ffe9d0")
