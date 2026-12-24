@@ -1,0 +1,115 @@
+"""The fast TikTok cut (src/tiktok_quiz.py, --pace tiktok): timing, fair rounds, nothing behind TikTok's buttons, off by default."""
+import random, sys, tempfile, unittest
+from pathlib import Path
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+import flags as F
+import quiz_formats as QF
+import render as R
+import tiktok_quiz as TQ
+
+EMOJI = QF.available("emoji")
+
+
+class TikTokQuiz(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory(); d = Path(self.dir.name); self.old = TQ.HIST, F.RECENT
+        TQ.HIST, F.RECENT = d / "tt.json", d / "flags.json"
+
+    def tearDown(self): TQ.HIST, F.RECENT = self.old; self.dir.cleanup()
+
+    def all_rounds(self): return {f: TQ.ROUNDS[f](random.Random(3)) for f in TQ.FORMATS if f != "emoji" or EMOJI}
+
+    def test_off_by_default(self):
+        self.assertIn('choices=["std", "tiktok"], default="std"', (ROOT / "src/make_video.py").read_text(encoding="utf-8"))
+        for w in (ROOT / ".github/workflows").glob("*.yml"): self.assertNotIn("--pace", w.read_text(encoding="utf-8"), w.name)
+
+    def test_timing(self):
+        self.assertAlmostEqual(TQ.THINK[0], 2.0); self.assertTrue(18 <= TQ.TOTAL <= 24 and 6 <= TQ.N <= 8)
+        self.assertTrue(all(2 <= t <= 2.5 for t in TQ.THINK)); self.assertLess(TQ.TOTAL - (TQ.ROUND * (TQ.N - 1) + TQ.THINK[-1]), 1)
+        self.assertEqual(round(TQ.TOTAL * TQ.FPS / 1.5) % 16, 0)  # the turning rays end where they start: no jump in the loop
+
+    def test_emoji_rounds(self):
+        if not EMOJI: self.skipTest("no colour emoji font")
+        for seed in range(40):
+            rs = TQ.emoji_rounds(random.Random(seed)); self.assertEqual(len({r["answer"] for r in rs}), TQ.N)
+            self.assertEqual([r["difficulty"] for r in rs], ["easy"] * 2 + ["medium"] * 3 + ["hard"] * 2); self.assertIn(rs[-1]["answer"], TQ.TOP)
+            for r in rs:
+                n = sum(c != " " for c in r["answer"]); self.assertEqual(len({k for _, k in r["hints"]}), len(r["hints"]))
+                self.assertLessEqual(len(r["hints"]), n / 2, r["answer"])  # the letters help, they do not give the answer away
+
+    def test_no_repeat_in_a_week(self):
+        if not EMOJI: self.skipTest("no colour emoji font")
+        seen = [r["answer"] for s in range(7) for r in TQ.emoji_rounds(random.Random(s))]; self.assertEqual(len(seen), len(set(seen)))
+
+    def test_one_odd_flag(self):
+        for seed in range(5):
+            rs = TQ.flag_rounds(random.Random(seed)); self.assertGreater(rs[1]["vis"], rs[-1]["vis"] + 10); self.assertFalse(any(r["tiles"][0] == "kr" for r in rs[:5] if r["why"] in ("Upside down!", "Turned around!"))); self.assertEqual(len({r["tiles"][0] for r in rs}), TQ.N)
+            for r in rs:
+                self.assertEqual(set(r["tiles"]), {r["tiles"][0]}); self.assertTrue(0 <= r["pos"] < r["grid"] ** 2 == len(r["tiles"]))
+                self.assertGreaterEqual(F.visibility(F.load(r["tiles"][0], r["img"].size), r["img"]), F.MIN_VIS, r["q"])
+
+    def test_easy_flags_are_fakes(self):
+        for code, kind in TQ.EASY[0] + TQ.EASY[1]:
+            r = TQ.easy_flag(code, kind); self.assertIsNone(F.real_match(r["odd"], code)); self.assertGreater(r["vis"], 38, r["key"])
+
+    def test_flags_get_harder(self):
+        for seed in range(12):
+            rs = TQ.flag_rounds(random.Random(seed)); self.assertLessEqual(sum(r["why"] == "Wrong shade!" for r in rs), 2, seed)  # the dullest trick
+            v = [r["vis"] for r in rs][2:]; self.assertEqual(v, sorted(v, reverse=True), seed)
+
+    def test_fakes_are_fair(self):
+        self.assertEqual(len(TQ.FAKES), TQ.N); flat = [x for l in TQ.FAKES for x in l]; self.assertEqual(len(flat), len(set(flat)))
+        vis = [[TQ.easy_flag(*x)["vis"] for x in l] for l in TQ.FAKES]
+        for x in flat:
+            self.assertNotIn(x, TQ.NOT_ME | QF.UNFAIR_FAKES | F.TOO_HARD); self.assertIsNone(F.real_match(TQ.easy_flag(*x)["odd"], x[0]), x)
+        self.assertGreater(min(vis[0]), 70); self.assertGreater(min(vis[1]), 38); self.assertLess(max(vis[5]), 50); self.assertLess(max(vis[6]), 41)
+        self.assertEqual([x for l in TQ.FAKES[1:] for x in l if x[1] == "missing"], [])  # a hole in the flag is no late level
+
+    def test_one_fake_flag(self):
+        alike = {frozenset(p) for p in F.LOOKALIKE}
+        for seed in range(12):
+            for lv, r in enumerate(TQ.fake_rounds(random.Random(seed))):
+                code = r["tiles"][r["pos"]]; self.assertEqual(F.NAMES[code], r["answer"]); self.assertEqual(len(set(r["tiles"])), 4)
+                self.assertIn(tuple(r["key"].split(":")), TQ.FAKES[lv]); self.assertFalse(any(frozenset((a, b)) in alike for a in r["tiles"] for b in r["tiles"]))
+        self.assertFalse(F.RECENT.exists())  # the YouTube rotation is not touched
+
+    def test_fakes_rest(self):
+        seen = [r["key"] for s in range(6) for r in TQ.fake_rounds(random.Random(s))]; self.assertEqual(len(seen), len(set(seen)))
+
+    def test_safe_area_and_loop(self):
+        for f, rs in self.all_rounds().items():
+            Ls = [TQ.layers(q) for q in rs]
+            for lv, q in enumerate(rs):
+                for lt in (0.6, 1.9, TQ.THINK[lv] + 0.4):
+                    own = {id(s.img) for s in R.confetti(lt - TQ.THINK[lv], TQ.CX, 1000, seed=lv * 13, n=26 if lv < 6 else 60)}
+                    for s in TQ.sprites(q, Ls[lv], lv, lt, TQ.THINK[lv]):
+                        if id(s.img) in own or max(s.img.size) < 40: continue
+                        x1, y1, y0 = s.cx + s.dx + s.img.width * s.scale / 2, s.cy + s.dy + s.img.height * s.scale / 2, s.cy + s.dy - s.img.height * s.scale / 2
+                        self.assertLessEqual(y1, TQ.SAFE["bottom"] + 5, (f, lv, lt))
+                        if y0 >= TQ.SAFE["right_from"]: self.assertLessEqual(x1, TQ.SAFE["right"] + 35, (f, lv, lt))
+            a, b = (np.asarray(TQ.frame(rs, Ls, k).resize((108, 192)), np.int16) for k in (0, 671))
+            mid = (slice(20, 150), slice(10, 98)); self.assertLess(np.abs(a[mid] - b[mid]).mean(), 30, f)  # the last frame is mostly the first one again
+
+    def test_every_answer_fits(self):
+        for cat, em, ans, d in TQ.emoji_pool():
+            q = dict(kind="emoji", emoji=em, cat=cat, answer=ans, hints=[])
+            for lv in (4, 6):
+                for s in TQ.sprites(q, {"pics": []}, lv, TQ.THINK[lv] + 0.75, TQ.THINK[lv]):
+                    if max(s.img.size) > 40: self.assertLessEqual(s.cy + s.dy + s.img.height * s.scale / 2, TQ.SAFE["bottom"], (ans, lv))
+
+    def test_something_moves_all_the_time(self):
+        for f, rs in self.all_rounds().items():
+            Ls = [TQ.layers(q) for q in rs]; fr = [np.asarray(TQ.frame(rs, Ls, k).resize((108, 192)), np.int16) for k in list(range(0, 10, 3)) + list(range(10, 672, 15))]
+            for k in range(len(fr) - 1): self.assertGreater(np.abs(fr[k] - fr[k + 1]).mean(), 0.4, (f, k))
+
+    def test_speech_never_overlaps(self):
+        rs = TQ.flag_rounds(random.Random(1)); tts = lambda t, v, speed=1: np.ones(int(R.SR * (0.25 + 0.06 * len(t)) / speed), np.float32) * 0.2
+        said = TQ.speech(rs, "af_heart", tts); self.assertEqual(said[0][0], 0); self.assertEqual(sum(x[2] == r["say_answer"] for r in rs for x in said) >= TQ.N, True)
+        for a, b in zip(said, said[1:]): self.assertLessEqual(a[0] + len(a[1]) / R.SR, b[0] + 1e-3)
+        self.assertLessEqual(said[-1][0] + len(said[-1][1]) / R.SR, TQ.TOTAL + 1e-3)
+
+
+if __name__ == "__main__": unittest.main()

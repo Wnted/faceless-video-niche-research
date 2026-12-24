@@ -154,6 +154,7 @@ def main():
     ap.add_argument("--tries", type=int, default=3, help="facts / motivation: how many scripts to try when a render fails (smoke test: 1, so it turns red)")
     ap.add_argument("--arm", action="append", default=[], metavar="DIM=VALUE",
                     help="quiz: force an A/B arm, e.g. --arm voice=af_bella --arm count=4 (smoke tests / reviews)")
+    ap.add_argument("--pace", choices=["std", "tiktok"], default="std", help="quiz emoji / flags / fakeflag: tiktok = seven fast levels in 22 s for TikTok (tiktok_quiz.py)")
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
@@ -161,6 +162,9 @@ def main():
         return make_facts(a, seed, rng)
     if a.channel in ("quiz_es", "quiz_pt"):
         return make_quiz_lang(a, seed, rng)
+    if a.pace == "tiktok":
+        import tiktok_quiz
+        return tiktok_quiz.make(a, seed, rng)
     made_p = learn.sp("made")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
