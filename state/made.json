@@ -351,5 +351,27 @@
    "first_clip": null
   },
   "created": "2026-12-23T18:08:18.724702+00:00"
+ },
+ {
+  "ep": 21,
+  "title": "Spot the odd flag out! \ud83d\udea9",
+  "arms": {
+   "hook": "Spot the odd flag out!",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "challenge",
+   "end_cta": "off",
+   "flags_version": "v5",
+   "format": "flags"
+  },
+  "fp": {
+   "title_pattern": "flags spot the|L1",
+   "hook_layout": "Spot the odd flag out!|challenge",
+   "caption_look": "flags",
+   "voice": "af_bella",
+   "theme_format": "ocean",
+   "first_clip": null
+  },
+  "created": "2026-12-24T02:56:24.004348+00:00"
  }
 ]
