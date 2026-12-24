@@ -149,7 +149,9 @@ class Clips:
     A NASA clip may also carry "frame": {} (how the picture is laid out: "crop" [x0, y0, x1, y1] as shares of the picture, "fit" pad or
     cover, "focus", "grow", see nasa_media.frame_picture, and "lift", a gamma over 1 for a dim picture that GRADE would turn black), so a
     planet on a black sky stays whole and visible; "concept": true (puts the
-    "Artist's concept" plate on it); and "video": true with "start" and "sec" for an approved stretch of a NASA video."""
+    "Artist's concept" plate on it); and "video": true with "start" and "sec" for an approved stretch of a NASA video.
+    An id "art:<name>" is a drawing of our own: "file" is its path in this repository (nothing is downloaded), "frame" as above, so
+    one drawing can be shown whole and in parts under different ids."""
     WAIT_MAX = 900  # seconds
 
     def __init__(self, episode, tmp, search=None):
@@ -183,6 +185,10 @@ class Clips:
     def fetch(self, cid):
         out = self.dir / (re.sub(r"\W", "_", cid) + ".mp4")
         if out.exists(): return out
+        if cid.startswith("art:"):
+            f = (ROOT / self.clips[cid]["file"]).resolve()
+            if ROOT.resolve() / "assets" not in f.parents: raise RuntimeError(f"{f} is not under assets/")
+            return self.still(cid, f.read_bytes(), out)
         url = self.clips[cid]["url"]
         for u in dict.fromkeys(url.replace("~large.", f"~{size}.") for size in ("large", "orig", "medium")):  # NASA has no ~large for smaller pictures
             r = self.get(u)
@@ -195,18 +201,24 @@ class Clips:
             N.video_clip(raw, out, m["sec"], True, {"start": m.get("start", 0), "length": m["sec"], "focus": m.get("frame", {}).get("focus"),
                                                     "is_artist_concept": bool(m.get("concept"))})
             raw.unlink(missing_ok=True)
-        elif cid.startswith("nasa:"):  # a still: 20 s of video, build() adds the slow zoom
-            jpg = out.with_suffix(".jpg"); jpg.write_bytes(r.content)
-            from PIL import Image
-            w = Image.open(jpg).width
-            if w < 600: raise RuntimeError(f"only {w} px wide")
-            fill = "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,format=yuv420p"
-            if "frame" in m:  # read and scaled once, then the frame repeats (under half the work of the line below)
-                self.lay_out(jpg, m); how = ["-framerate", "30", "-i", str(jpg), "-vf", fill + ",loop=599:1", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-g", "600"]
-            else: how = ["-loop", "1", "-t", "20", "-i", str(jpg), "-vf", fill, "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16"]
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *how, str(out)], check=True)
+        elif cid.startswith("nasa:"): return self.still(cid, r.content, out)
         else:
             out.write_bytes(r.content)
+        if facts._probe_ok(out): return out
+        out.unlink(missing_ok=True); raise RuntimeError("not a playable video")
+
+    def still(self, cid, data, out):
+        """One picture as 20 s of video; build() adds the slow zoom."""
+        m = self.clips[cid]
+        jpg = out.with_suffix(".jpg"); jpg.write_bytes(data)
+        from PIL import Image
+        w = Image.open(jpg).width
+        if w < 600: raise RuntimeError(f"only {w} px wide")
+        fill = "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,format=yuv420p"
+        if "frame" in m:  # read and scaled once, then the frame repeats (under half the work of the line below)
+            self.lay_out(jpg, m); how = ["-framerate", "30", "-i", str(jpg), "-vf", fill + ",loop=599:1", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-g", "600"]
+        else: how = ["-loop", "1", "-t", "20", "-i", str(jpg), "-vf", fill, "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16"]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *how, str(out)], check=True)
         if facts._probe_ok(out): return out
         out.unlink(missing_ok=True); raise RuntimeError("not a playable video")
 
@@ -266,6 +278,8 @@ class Clips:
         stock = [n for k, n in (("px:", "Pexels"), ("pb:", "Pixabay")) if any(i.startswith(k) for i in ids)]
         by = sorted({self.clips[i].get("by", "") for i in ids if i.startswith("nasa:")} - {""})
         return "\n".join(([f"Stock video: {' and '.join(stock)}."] if stock else []) +
+                         (["The drawn scenes were made for this video. They are pictures of ours, not photographs or ancient paintings." + (" " + self.note if self.note and not by else "")]
+                          if any(i.startswith("art:") for i in ids) else []) +
                          (["Space images from NASA's image library. Some are artist's concepts, not photographs. " + (self.note + " " if self.note else "") + "No endorsement implied. "
                            "Credits: " + "; ".join(by) + "."] if by else []))
 

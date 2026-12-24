@@ -289,6 +289,22 @@ def test_framed_nasa_still_is_cropped_kept_whole_and_labelled(box, monkeypatch):
     assert box_ and box_[0] < 250 and box_[1] > 850 and box_[2] < 800  # the "Artist's concept" plate, bottom left
 
 
+def test_own_drawing_is_read_from_the_repository_and_named_in_the_credit(box, monkeypatch):
+    import subprocess
+    from PIL import Image
+    monkeypatch.setattr(L, "ROOT", box); (box / "assets").mkdir(exist_ok=True)
+    im = Image.new("RGB", (1920, 1080), (200, 40, 40)); im.paste((40, 40, 200), (960, 0, 1920, 1080)); im.save(box / "assets" / "a.webp")
+    monkeypatch.setattr(L.facts.requests, "get", lambda *a, **k: pytest.fail("a drawing is never downloaded"))
+    half = {"file": "assets/a.webp", "sec": 20, "frame": {"crop": [.5, .25, 1, .75], "fit": "cover"}}
+    (box / "clips").mkdir(exist_ok=True)
+    (box / "clips" / "ep.json").write_text(json.dumps({"note": "Drawn in code.", "pins": {"q": ["art:a.2"]}, "clips": {"art:a.2": half, "art:out": {"file": "assets/../b.webp"}}}))
+    c = L.Clips("ep", box); png = box / "a.png"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(c("q", 5, box, set())), "-frames:v", "1", str(png)], check=True)
+    px = Image.open(png).convert("RGB"); assert px.size == (1920, 1080) and px.getpixel((20, 540))[2] > 150 > px.getpixel((20, 540))[0]
+    assert "made for this video" in c.credit() and "not photographs" in c.credit() and "NASA" not in c.credit() and c.credit().endswith("Drawn in code.")
+    with pytest.raises(RuntimeError): c.fetch("art:out")
+
+
 def test_nasa_video_pin_uses_the_approved_stretch(box, monkeypatch):
     import nasa_media
     class R:
@@ -352,7 +368,7 @@ def test_pin_files_are_complete():
         terms = {ep["intro_visual"]} | {l["visual"] for c in ep["chapters"] for l in c["lines"]}
         assert terms <= set(d["pins"]), terms - set(d["pins"])
         for q, ids in d["pins"].items():
-            assert ids and all(d["clips"][i]["url"].startswith("https://") for i in ids), q
+            assert ids and all((ROOT / d["clips"][i]["file"]).is_file() if i.startswith("art:") else d["clips"][i]["url"].startswith("https://") for i in ids), q
             assert not set(ids) & set(d.get("avoid", [])), q
         assert all(c.get("by") for i, c in d["clips"].items() if i.startswith("nasa:"))
 
