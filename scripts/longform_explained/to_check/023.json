@@ -5,10 +5,10 @@
  "topic": "space and earth science",
  "pattern": "what_if",
  "hook_text": "THE TETHER IS GONE",
- "thumb_text": "24 TINY JETS",
- "thumb_subject": "satellite",
+ "thumb_text": "93 MINUTES LATER",
+ "thumb_subject": "astronaut",
  "alt_title": "An Astronaut Lets Go of the Space Station. Where Do They End Up?",
- "hook": "You are outside the space station, and your tether is gone. You are drifting away at the speed of a slow crawl, and nobody can come and get you. You have about eight hours of air, a backpack with 24 tiny jets, and one strange piece of luck. In orbit, what drifts away sometimes comes back.",
+ "hook": "You are outside the space station, and your tether is gone. You are drifting away at the speed of a slow crawl, and nobody can come and get you. You have about eight hours of air at best, a backpack with 24 tiny jets, and one strange piece of luck. In orbit, what drifts away sometimes comes back.",
  "description": "What would happen if an astronaut came loose from the International Space Station? We go through it step by step: why the station cannot come after you, the small jetpack that NASA puts on spacewalkers, why you should not simply fly straight home later on, how the laws of orbits could carry you back after 93 minutes, and what happened to a real empty space suit that was pushed out in 2006.",
  "tags": [
   "astronaut lost in space",
@@ -131,7 +131,7 @@
      "visual2": "astronaut helmet"
     },
     {
-     "text": "In 2006, one of these packs came loose during a spacewalk, because somebody had bumped a latch. A crewmate tied it back on, and they carried on working.",
+     "text": "In 2006, a latch on one of these packs came open during a spacewalk, because it had been bumped by accident. A crewmate tied the pack to himself, to be safe, and they carried on working.",
      "visual": "astronaut spacewalk",
      "visual2": "duct tape"
     },
@@ -528,6 +528,6 @@
  "fact_check": {
   "date": "2026-12-24",
   "pass": 1,
-  "note": "Written 2026-12-24. Every URL in evidence was opened and the passage read (the 1994 flight test as an abstract). The orbit numbers are our own, from the matrix on the Clohessy-Wiltshire page: do them again. Look hardest at: 1/1 (\"has never happened\": the opened page says only that SAFER was never needed in an emergency), 1/2 (tethers and holds: common knowledge, only the use of tethers is in an opened page), 2/2, 2/4 (the abstract: the Orbiter would maneuver to the crew member), 7/4 (fans: PLSS page; \"the fan is in the PLSS page), 7/5 (what ends it), 9/6 (tanks and pilot). The picture for the thumbnail is a satellite: a cut-out of a floating astronaut would fit better."
+  "note": "Written 2026-12-24. Every URL in evidence was opened and the passage read (the 1994 flight test as an abstract). The orbit numbers are our own, from the matrix on the Clohessy-Wiltshire page: do them again. Look hardest at: 1/1 (\"has never happened\": the opened page says only that SAFER was never needed in an emergency), 1/2 (tethers and holds: common knowledge, only the use of tethers is in an opened page), 2/2, 2/4 (the abstract: the Orbiter would maneuver to the crew member), 7/4 (fans: PLSS page; \"the fan is in the PLSS page), 7/5 (what ends it), 9/6 (tanks and pilot)."
  }
 }

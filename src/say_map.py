@@ -19,7 +19,7 @@ _LIVE_AT = (r"(?:on|in|at|under|among|for|near|nearby|through|out|by|with|to|and
             r"alone|together|inside|outside|within|along|between|below|above|around|only)\b")
 _SHOW_RX = re.compile(r"\b(watch\w*|show\w*|see|seen|saw|broadcast|stream\w*|air\w*|perform\w*|play\w*)\b[^.!?]*$", re.I)  # "watch two of them live on TV"
 _WHO = r"\b(scientists|researchers|astronomers|experts|geologists|historians usually)"
-PHRASES = [(r"\bTycho Brahe\b", "Tycho Brah-hee"), (r"\bSagittarius A star\b", "Sagittarius A-star"),
+PHRASES = [(r"\bNotre-Dame\b", "Noatra-dom"), (r"\bTycho Brahe\b", "Tycho Brah-hee"), (r"\bSagittarius A star\b", "Sagittarius A-star"),
            (r"\bpeople read (on a glowing|a paper)\b", r"people red \1"), (r"\bpeople who read (on a glowing|a paper)\b", r"people who red \1"),
            (_WHO + r" estimate\b", r"\1 estimait"), (r"\bestimates (it|they|that|the) (has|have|had)\b", r"estimaits \1 \2"),
            (r"\b(?-i:AD) (?=\d)", "A.D. "), (r"\bHurricane Helene\b", "Hurricane Heleen"), (r"\bLyon County\b", "Lion County"), (r"\bDia dos\b", "Dee-ah doss"), (r"\bUC (?=Berkeley|Davis|San|Los|Irvine)", "U-C "), (r"\bCosta Rica(n?)\b", r"Coasta Reeka\1"), (r"\bTimor-Leste\b", "Teemor Lestay"),

@@ -6,7 +6,7 @@ Spec: sprint item `longform-demand-pass`. Numbers: `research/longform-demand/res
 
 1. **We cannot say yet why our long videos get 0 to 15 views.** The number that would decide it, how often YouTube showed them and how many people clicked, is missing.
 2. **Our result is low, but not strange.** Most long videos of tiny channels get under 50 views. In our 12 topic searches with normal ranking the middle small channel got 6 to 204 views, except for Bible quizzes.
-3. **The clearest thing we can change is the topic and the promise in the title.** Several of our queued titles are made by dozens of tiny channels, and almost none of them gets watched. A few promises do break out on tiny channels: "how long you'd last on every planet", "lost in space", "what scientists found inside ...", Bible quizzes, daily life in an old city for sleep.
+3. **The clearest thing we can change is the topic and the promise in the title.** Several of our queued titles are made by dozens of tiny channels, and almost none of them gets watched. A few promises do break out on tiny channels: "how long you'd last on every planet", "lost in space", "what scientists found inside ...", Bible quizzes, daily life in an old city for sleep. This holds for the new title of 019 too: we found 46 small-channel videos like it, the middle one had 94 views, and only 10 passed 1,000. The chance of a hit is better there than elsewhere, but most tries still fail.
 4. So the queue is in a new order, 12 titles changed, and two new scripts are written for the strongest free topics.
 
 This does not promise views. It moves our tries to places where channels of our size have been watched.
@@ -35,7 +35,7 @@ This does not promise views. It moves our tries to places where channels of our 
 - **Impressions and click rate.** The Analytics API refuses that question, and the Reporting API is still switched off in both Google projects (`local-tasks/011`). Until then "YouTube never showed it" and "people saw it and did not click" look the same.
 - **Time.** No long video was 7 days old on 23 December.
 - **Numbers.** Five or six videos cannot show whether length, title or topic made the difference.
-- **Thumbnails.** Nothing we have measures them. That is why no thumbnail words were changed here: all queued scripts already have a subject picture and at most three words.
+- **Thumbnails.** Nothing we have measures them. That is why the thumbnail words were left alone: all queued scripts already have a subject picture and at most three words. One exception: 018 now says DAYS, NOT WEEKS, because KIDNEYS SAVE WATER did not fit its new title.
 
 ## 2. Demand per topic
 
@@ -69,7 +69,7 @@ What stands out: two small channels tried both ways of asking the every-planet q
 | Theme | What people type | What small channels got |
 |---|---|---|
 | The Bible | "bible quiz questions and answers", "hard", "for kids" | 33 videos, middle **11,255**, 30 of them over 1,000. 1,318,830 and 1,062,785 (18,600 subs); 239,878 (8,550); 63,543 (4,030); 14,321 (84 subs) |
-| Animals | full list of phrases | 32 videos, middle 47, 5 of 35 in the whole search over 1,000. 260,571 (10,300, 104 days, 9 min); 9,053 (118, 297 days, 10 min) |
+| Animals | full list of phrases | 32 videos, middle 45, 5 of 35 in the whole search over 1,000. 260,571 (10,300, 104 days, 9 min); 9,053 (118, 297 days, 10 min) |
 | World Geography | "world geography quiz questions and answers", "hard" | no search. In the channel lists: question quizzes 1,359 to 7,375 (10,500 to 18,600 subs); country games without vowels or from A to Z 71,714 to 425,124 (10,300 subs, another format) |
 | The Human Body | "human body quiz hard", school grades | in the channel lists: 55,511 (10,300, 110 days) and 475 on the same channel, 4,456 (18,600); inside the animal search 867 (1,010) |
 | Space | "space quiz hard", "100 questions" | inside the animal search: up to 50 |
@@ -78,7 +78,17 @@ What stands out: two small channels tried both ways of asking the every-planet q
 
 Two warnings about the Bible. Almost all of those channels make only Bible quizzes, and only one had under 1,000 subscribers. So 11,255 is not what we should expect. It is still the only quiz theme where small channels are watched again and again.
 
-One more: Quizink (10,500 subscribers) gets 20,000 to 62,000 with five-round pub quizzes on mixed topics, and only 3,600 to 6,900 with 50 questions on one theme. That speaks against our one-theme episodes. Not changed here: it is a new format, see "Open" below.
+One more: Quizink (10,500 subscribers), the only channel of this kind that we looked at closely. Its videos from the last four months, 2 to 116 days old:
+
+| Kind of quiz | Videos | Views | Middle |
+|---|---|---|---|
+| Ten rounds on mixed topics, 27 minutes | 3 | 27,993 to 62,396 | 47,821 |
+| Ten rounds on video games, 27 minutes | 1 | 15,230 | |
+| Five rounds on mixed topics ("5 Round Pub Quiz"), 14 minutes | 14 | 9,507 to 26,551 | about 17,300 |
+| Five different rounds inside one theme or decade (TV, 1990s, animals, music, Halloween) | 26 | 6,904 to 31,111 | about 13,300 |
+| 50 questions of one kind in a row (one theme, general knowledge, or animal pictures) | 5 | 3,619 to 7,980 | 5,281 |
+
+So a theme by itself does not hurt: its TV quiz got 28,492, its 1990s quiz 20,237, its animal quizzes 9,221 and 16,703. What does worse there is one long list of the same kind of question, and that is how our episodes are built. Rounds that differ from each other (pictures, who said that, logos) do better, and the ten-round quizzes do best, which can be the length as well as the mix. Older videos had more time to collect views, and it is one channel. Not changed here: it is a new format, see "Open" below.
 
 ### Sleep
 
@@ -142,7 +152,7 @@ Views are what small channels got, so they are the best cases and not a forecast
 |---|---|---|---|---|
 | 1 | What Happens If an Astronaut Drifts Away From the Space Station? | "What Actually Happens to an Astronaut Lost in Space?" 2,301,499 (3,820, 33 days, 11 min) | our own orbit calculation: which push brings you back after 93 minutes; the real empty suit of 2006 | written: 023 |
 | 2 | What Scientists Found Under the 37-Mile Crack in Ethiopia | "What Scientists Found Inside the 26-Foot Crack in Ethiopia" 377,196 (468, 22 days, 14 min). That channel's other videos got 283 to 967, so it was the topic | corrects the myth of one open canyon; pools of magma per second; what happened in 2025 | written: 022 |
-| 3 | How Long You'd Last Near Every Kind of Black Hole | 197,163 (3,820, 4 days); 61,350 (same channel, 16 days) | our own numbers for tides and time | idea |
+| 3 | How Long You'd Last Near Every Kind of Black Hole | "How Long You'd Last Near Every Black Hole" 61,350 (3,820, 16 days). The 197,163 (4 days) on the same channel is about how long the Earth would last, another angle. Against it: "How Long You'd Last Falling Into Different Black Holes" got 398 in 7 days on the 1,840 channel that had the 1.4 million hit | our own numbers for tides and time | idea |
 | 4 | How Long You'd Last in Every Era of Earth's History | 14,256,524 (Fossil, 65,600 subs, 135 days, 16 min): a middle-sized channel, no small one seen | same two-round game as 019, with the air of each era | idea |
 | 5 | What Scientists Found Inside Ötzi, the 5,300-Year-Old Iceman | 352,964 (1,420, 28 days, 16 min); famous bodies 1,942,730 (4,270, 53 days) | last meal, arrow, tattoos and genes, only from the papers | idea |
 | 6 | What Happens to the Planets Over a Trillion Years | 105,622 (880, 10 days, 14 min) | one clock on screen, one step per chapter | idea |
@@ -163,7 +173,7 @@ For 3 to 10 no source has been opened yet. The claims in other people's titles w
 
 ## 6. Open
 
-- Second fact check of 022 and 023, then move them to `queue/` (their order numbers 25 and 28 put them behind 019 and 020). Names the voice is not checked for yet: Dabbahu, Gabho, Hayli Gubbi, Erta Ale, Krafla, Envisat, SuitSat (`python tools/voice_words.py say ...`).
-- Judge 019 and the first Bible quiz after 14 days. If the Bible quiz passes 100 views, make the next one from the same theme before other themes.
-- Test one mixed five-round pub quiz against the one-theme quiz (Quizink's numbers above).
+- Second fact check of 022 and 023, then move them to `queue/` (their order numbers 25 and 28 put them behind 019 and 020). The voice now says Hayli Gubbi and Erta Ale the way Wikipedia writes them. For Dabbahu, Gabho and Krafla we found no English pronunciation, so those readings are unverified.
+- Judge 019 and the first Bible quiz after 14 days. If the Bible quiz passes 100 views, write a second set of Bible questions first: the bank has exactly 50, and the first episode uses all of them.
+- Test one quiz with five clearly different rounds against our plain list of 50 questions, on one theme or mixed (Quizink's numbers above: the variety of the rounds matters more than the theme).
 - Impressions: switch on the Reporting API (`local-tasks/011`).
